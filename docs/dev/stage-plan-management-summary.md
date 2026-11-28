@@ -60,7 +60,7 @@ Der Kurs Lineare Algebra hat zwei weitere Einheiten und deckt jetzt die Vorlesun
   - die Schemata
   - `ExamLatexStorageConventionsTest` und `MitOcwFrontierWalkthroughTest`
 
-**Integration offen.** Das Paket baut auf PR #249 auf. Die frische erfolgreiche CI auf `main` steht noch aus. [PR #252](https://github.com/enpasos/skillpilot/pull/252)
+**Integration abgeschlossen.** [PR #252](https://github.com/enpasos/skillpilot/pull/252) kam am 28. November 2026 um 16:10 MEZ über den Merge-Commit `79f2f8e5b2` auf `main`; der PR-Stand `b8d3c75497` ist darin enthalten. Die PR-CI bestand mit 19 Prüfungen. Der vollständige Lauf auf dem Merge-Commit bestand um 17:12 MEZ mit 14 von 14 Jobs in 61 Minuten ([Lauf 46158501532](https://github.com/enpasos/skillpilot/actions/runs/46158501532)).
 
 ## 28. November 2026, 12:18 MEZ – MIT 18.06: nur noch ein Kurs
 
@@ -72,7 +72,7 @@ Der Product Owner hat Codex beauftragt, die alte Umsetzung von MIT 18.06 im Kurs
 
 **Nachweise.** Gebaut hat Codex. Die Graphprüfung für 548 Landschaften, die Einheitenprüfung (vier Einheiten, 40 von 40 atomaren Zielen) und die Formelprüfung bestehen, ebenso zwölf gezielte Backend-Tests. Vier davon laufen mit dem echten MIT-Katalog und bestätigen den Einstieg über den einen Kurs und die sechs übrigen Module. Ein Probe-Merge mit #249 gelingt.
 
-**Integration offen.** Die frische erfolgreiche CI auf `main` steht noch aus. [PR #251](https://github.com/enpasos/skillpilot/pull/251)
+**Integration abgeschlossen.** [PR #251](https://github.com/enpasos/skillpilot/pull/251) kam am 28. November 2026 um 16:02 MEZ über den Merge-Commit `6dfff3b8f7` auf `main`; der PR-Stand `085624b921` ist darin enthalten. Die PR-CI bestand mit 24 Prüfungen. Die Läufe auf dem Merge-Commit und dem folgenden Merge brachen die nächsten Merges ab. Der vollständige Lauf auf `main` mit diesem Paket bestand um 17:12 MEZ auf `79f2f8e5b2` mit 14 von 14 Jobs in 61 Minuten ([Lauf 46158501532](https://github.com/enpasos/skillpilot/actions/runs/46158501532)).
 
 ## 28. November 2026, 10:30 MEZ – Kurs Lineare Algebra: Titel mit MIT 18.06, U2 und U3 freigegeben
 
@@ -86,7 +86,7 @@ Der Product Owner hat bemerkt, dass in der Curriculum-Auswahl nur „Linear Alge
 
 **Nachweise.** Die Kataloge bestehen das Laufzeitschema. Die Prüfung der Lernkarte und der Einheitenprüfer (vier Einheiten, kein Befund) bestehen.
 
-**Integration offen.** Die frische erfolgreiche CI auf `main` steht noch aus. [PR #249](https://github.com/enpasos/skillpilot/pull/249)
+**Integration abgeschlossen.** [PR #249](https://github.com/enpasos/skillpilot/pull/249) kam am 28. November 2026 um 13:26 MEZ über den Merge-Commit `828a920054` auf `main`; der PR-Stand `0a932821e8` ist darin enthalten. Die PR-CI bestand mit 19 Prüfungen. Der vollständige Lauf auf dem Merge-Commit bestand um 14:26 MEZ mit 14 von 14 Jobs in 60 Minuten ([Lauf 46144679856](https://github.com/enpasos/skillpilot/actions/runs/46144679856)).
 
 ## 28. November 2026, 09:59 MEZ – Mathematik-Atlas: Sek-I-Stufe im Saarland
 
@@ -98,7 +98,7 @@ Der Mathematik-Atlas für ganz Deutschland zeigt für das Saarland jetzt auch di
 
 **Nachweise.** Gebaut hat Codex. Der Modelltest verlangt genau diese zwölf Seiten mit beiden Stufen und ihre genauen Stufenangaben. Ein Versuch mit einer dreizehnten Seite wird abgewiesen. Die vollständige Lernzielbuch-Pipeline besteht.
 
-**Integration offen.** Die frische erfolgreiche CI auf `main` steht noch aus. [PR #248](https://github.com/enpasos/skillpilot/pull/248)
+**Integration abgeschlossen.** [PR #248](https://github.com/enpasos/skillpilot/pull/248) kam am 28. November 2026 um 12:05 MEZ über den Merge-Commit `19322277c3` auf `main`; der PR-Stand `675963c7de` ist darin enthalten. Die PR-CI bestand mit 22 Prüfungen. Den Lauf auf dem Merge-Commit brach der nächste Merge ab. Der vollständige Lauf auf `main` mit diesem Paket bestand um 13:05 MEZ auf `c6541f448f` mit 14 von 14 Jobs in 58 Minuten ([Lauf 46138306572](https://github.com/enpasos/skillpilot/actions/runs/46138306572)).
 
 ## 28. November 2026, 08:09 MEZ – Vektorleiter in der Ebene, Paket V1
 
@@ -131,7 +131,7 @@ Mathematik hat jetzt eine Leiter für Vektoren in der Ebene: Verschiebungen zeic
 
 Alle acht sind umgesetzt, dazu der Atlasbefund der CI. Auf dem Endstand `6097f02eb9` bestand der vollständige CI-Lauf mit 14 von 14 Jobs. Codex' vollständiger Backendlauf ergab 3.308 bestandene und 24 übersprungene Tests ohne Fehler, und 340 echte Lernendenprofile ändern sich genau an den 20 beschlossenen Platzierungen. Der PR bringt den Stand als einen Commit mit identischem Baum.
 
-**Integration offen.** Die frische erfolgreiche CI auf `main` steht noch aus. [PR #246](https://github.com/enpasos/skillpilot/pull/246)
+**Integration abgeschlossen.** [PR #246](https://github.com/enpasos/skillpilot/pull/246) kam am 28. November 2026 um 09:29 MEZ über den Merge-Commit `ca21d690c6` auf `main`; der PR-Stand `73000e4d75` ist darin enthalten. Die PR-CI bestand mit 24 Prüfungen. Der vollständige Lauf auf dem Merge-Commit bestand um 10:32 MEZ mit 14 von 14 Jobs in 63 Minuten ([Lauf 46126046286](https://github.com/enpasos/skillpilot/actions/runs/46126046286)).
 
 ## 28. November 2026, 01:23 MEZ – Erweiterungen im persönlichen Curriculum, Stufe 1 (E1a)
 
