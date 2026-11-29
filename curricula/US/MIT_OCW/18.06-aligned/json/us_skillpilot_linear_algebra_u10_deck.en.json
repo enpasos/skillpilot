@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 2,
+  "deckId": "us_skillpilot_linear_algebra_u10",
+  "title": "Recall eigenvalues and diagonalization",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "cards": [
+    {
+      "id": "2640bb33-40d9-5c41-bd95-dd03488c594e",
+      "front": "When is a nonzero vector $\\mathbf{x}$ an eigenvector of a square matrix $A$, and which eigenvectors belong to the eigenvalue $0$?",
+      "back": "When $A\\mathbf{x} = \\lambda\\mathbf{x}$ for a number $\\lambda$, its eigenvalue. For $\\lambda = 0$ they are the nonzero vectors of $N(A)$, so $0$ is an eigenvalue exactly when $A$ is singular.",
+      "originGoalIds": [
+        "30cb20ef-76da-5c34-a777-fe936c986660"
+      ],
+      "tags": [
+        "goal:30cb20ef-76da-5c34-a777-fe936c986660"
+      ]
+    },
+    {
+      "id": "f0b1a538-fa9f-577d-afee-fc4e95559a40",
+      "front": "Which equation gives the eigenvalues of a square matrix $A$, and where are its eigenvectors?",
+      "back": "$\\det(A - \\lambda I) = 0$, because a nonzero solution of $(A - \\lambda I)\\mathbf{x} = \\mathbf{0}$ needs a singular $A - \\lambda I$. For each eigenvalue the eigenvectors are the nonzero vectors of $N(A - \\lambda I)$.",
+      "originGoalIds": [
+        "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47"
+      ],
+      "tags": [
+        "goal:cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47"
+      ]
+    },
+    {
+      "id": "46fc8226-94fc-572a-88f2-f27e27a2a651",
+      "front": "What do the eigenvalues of an $n \\times n$ matrix $A$, counted with repetition, add up to and multiply to?",
+      "back": "They add up to the trace $a_{11} + \\dots + a_{nn}$ and multiply to $\\det A$.",
+      "originGoalIds": [
+        "28654f60-be3f-51e6-aeec-0d35aa63bb07"
+      ],
+      "tags": [
+        "goal:28654f60-be3f-51e6-aeec-0d35aa63bb07"
+      ]
+    },
+    {
+      "id": "13b5ffbf-e6ca-52b9-bda0-fde5bb070189",
+      "front": "If $A\\mathbf{x} = \\lambda\\mathbf{x}$ for a nonzero $\\mathbf{x}$, what does $A + cI$ do to $\\mathbf{x}$, and when does the same work for $A + B$?",
+      "back": "$(A + cI)\\mathbf{x} = (\\lambda + c)\\mathbf{x}$: the same eigenvector with the eigenvalue $\\lambda + c$. For $A + B$ it works for an eigenvector that $A$ and $B$ share, and for all eigenvalues only when they share a basis of eigenvectors; otherwise the eigenvalues of $A + B$ are usually no sums.",
+      "originGoalIds": [
+        "c2fc0019-59a7-5882-872b-7ecb5c5ee124"
+      ],
+      "tags": [
+        "goal:c2fc0019-59a7-5882-872b-7ecb5c5ee124"
+      ]
+    },
+    {
+      "id": "65114025-e363-5252-967d-055da2d9668d",
+      "front": "When can an $n \\times n$ matrix $A$ be written as $S\\Lambda S^{-1}$, and when not?",
+      "back": "Exactly when it has $n$ independent eigenvectors, the columns of $S$, with the eigenvalues in $\\Lambda$ in the same order; $n$ different eigenvalues are enough. Not when a repeated eigenvalue has fewer independent eigenvectors than its multiplicity; and a turn of the plane by an angle other than a whole or a half turn has no real eigenvectors at all.",
+      "originGoalIds": [
+        "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+        "c5edbcd4-7568-569a-9981-682d356c0f13"
+      ],
+      "tags": [
+        "goal:db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+        "goal:c5edbcd4-7568-569a-9981-682d356c0f13"
+      ]
+    },
+    {
+      "id": "8a7bcb2e-f085-5ca0-b2f9-d01a4cee3c96",
+      "front": "For a diagonalizable $A = S\\Lambda S^{-1}$, what are $A^k$ and the solution of $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$?",
+      "back": "$A^k = S\\Lambda^kS^{-1}$, and $\\mathbf{u}_k = c_1\\lambda_1^k\\mathbf{x}_1 + \\dots + c_n\\lambda_n^k\\mathbf{x}_n$, where $\\mathbf{u}_0 = c_1\\mathbf{x}_1 + \\dots + c_n\\mathbf{x}_n$.",
+      "originGoalIds": [
+        "c2835cd9-1fa9-572f-b063-16375517c62b",
+        "c4be0896-3ff0-5d8e-b851-c8146ff8435c"
+      ],
+      "tags": [
+        "goal:c2835cd9-1fa9-572f-b063-16375517c62b",
+        "goal:c4be0896-3ff0-5d8e-b851-c8146ff8435c"
+      ]
+    }
+  ]
+}

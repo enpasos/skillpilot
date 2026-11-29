@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 2,
+  "deckId": "us_skillpilot_linear_algebra_u9",
+  "title": "Recall determinants",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "cards": [
+    {
+      "id": "712f1c41-e935-548b-aa5b-45f4cc418c3b",
+      "front": "Which three properties define the determinant of a square matrix?",
+      "back": "$\\det I = 1$; exchanging two rows reverses the sign; and the determinant is linear in each single row while the other rows stay the same.",
+      "originGoalIds": [
+        "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084"
+      ],
+      "tags": [
+        "goal:e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084"
+      ]
+    },
+    {
+      "id": "2415db70-94db-5442-ad8d-e2ac917d22fe",
+      "front": "How does elimination give $\\det A$ for an $n \\times n$ matrix $A$, and when is $\\det A = 0$?",
+      "back": "When elimination gives $n$ pivots, $\\det A$ is their product, with a factor $-1$ for each row exchange; subtracting multiples of rows changes nothing. When it ends with a row of zeros, fewer than $n$ pivots, $\\det A = 0$: exactly when $A$ is singular.",
+      "originGoalIds": [
+        "7ace2a94-4e1c-5263-bd4e-0fac768a3b93"
+      ],
+      "tags": [
+        "goal:7ace2a94-4e1c-5263-bd4e-0fac768a3b93"
+      ]
+    },
+    {
+      "id": "d29d5b27-819b-53af-a8d0-f849c07967ba",
+      "front": "What are $\\det AB$, $\\det A^{-1}$ and $\\det A^{\\mathrm T}$ for square matrices $A$ and $B$ of the same size, with $A$ invertible for $A^{-1}$?",
+      "back": "$(\\det A)(\\det B)$, $1/\\det A$ and $\\det A$.",
+      "originGoalIds": [
+        "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85"
+      ],
+      "tags": [
+        "goal:1a7cb3ab-cee9-5b26-badd-019d7c5b4e85"
+      ]
+    },
+    {
+      "id": "21256260-f4c7-5a6a-81e4-c751df96d88a",
+      "front": "Which products make up the big formula for an $n \\times n$ determinant, and how does the cofactor expansion along row $i$ read?",
+      "back": "The $n!$ products with one entry in every row and every column, each with the sign of its permutation matrix. $\\det A = a_{i1}C_{i1} + \\dots + a_{in}C_{in}$ with $C_{ij} = (-1)^{i+j}\\det M_{ij}$, where $M_{ij}$ is $A$ without row $i$ and column $j$.",
+      "originGoalIds": [
+        "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+        "dbad4786-edc2-5056-a590-97dda2f80606"
+      ],
+      "tags": [
+        "goal:07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+        "goal:dbad4786-edc2-5056-a590-97dda2f80606"
+      ]
+    },
+    {
+      "id": "19a092ac-d453-5dd9-8410-486295ae477f",
+      "front": "How do cofactors give $A^{-1}$ and the solution of $A\\mathbf{x} = \\mathbf{b}$ for a square $A$ with $\\det A \\neq 0$?",
+      "back": "$A^{-1} = C^{\\mathrm T}/\\det A$, with the transpose of the cofactor matrix. Cramer's rule: $x_j = \\det B_j/\\det A$, where $B_j$ is $A$ with column $j$ replaced by $\\mathbf{b}$.",
+      "originGoalIds": [
+        "549c406b-7dfc-547f-b9d7-1aaae650706c",
+        "7436cd38-d45c-556a-a5f2-232db16f5dc4"
+      ],
+      "tags": [
+        "goal:549c406b-7dfc-547f-b9d7-1aaae650706c",
+        "goal:7436cd38-d45c-556a-a5f2-232db16f5dc4"
+      ]
+    },
+    {
+      "id": "94f5c274-add0-5c54-961e-6740898d99cf",
+      "front": "What is the area of the parallelogram with the edges $(a, b)$ and $(c, d)$, and the volume of the box whose edges are the rows of a square matrix $A$?",
+      "back": "$|ad - bc|$, and $|\\det A|$.",
+      "originGoalIds": [
+        "1e83de1e-9574-5e17-8e49-45a9adb7225a"
+      ],
+      "tags": [
+        "goal:1e83de1e-9574-5e17-8e49-45a9adb7225a"
+      ]
+    }
+  ]
+}
