@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 2,
+  "deckId": "us_skillpilot_linear_algebra_u13",
+  "title": "Recall similar matrices, the Jordan form and the SVD",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "cards": [
+    {
+      "id": "37c2abaa-5a91-539f-9542-11963a64828b",
+      "front": "When are two square matrices $A$ and $B$ similar, and what do they share?",
+      "back": "When $B = M^{-1}AM$ for an invertible $M$. They have the same characteristic polynomial, so the same eigenvalues with the same multiplicities, the same trace and the same determinant, and each eigenvalue has the same number of independent eigenvectors; an eigenvector $\\mathbf{x}$ of $A$ gives the eigenvector $M^{-1}\\mathbf{x}$ of $B$.",
+      "originGoalIds": [
+        "f68f1b8d-60e7-555a-bb34-580c7b49fd15"
+      ],
+      "tags": [
+        "goal:f68f1b8d-60e7-555a-bb34-580c7b49fd15"
+      ]
+    },
+    {
+      "id": "7e11e05a-e35d-53b9-9208-3f30767b801f",
+      "front": "How do you connect two $n \\times n$ matrices with the same $n$ different eigenvalues?",
+      "back": "Diagonalize both with the eigenvalues in the same order: $S_A^{-1}AS_A = \\Lambda = S_B^{-1}BS_B$. Then $M = S_AS_B^{-1}$ gives $B = M^{-1}AM$; check it with $AM = MB$ and $\\det M \\neq 0$.",
+      "originGoalIds": [
+        "f68f1b8d-60e7-555a-bb34-580c7b49fd15"
+      ],
+      "tags": [
+        "goal:f68f1b8d-60e7-555a-bb34-580c7b49fd15"
+      ]
+    },
+    {
+      "id": "7eed5b78-5912-594d-8dff-d65a75e7f55c",
+      "front": "What is a Jordan block, and what does the number of blocks for an eigenvalue $\\lambda$ tell?",
+      "back": "A Jordan block has $\\lambda$ on its diagonal, $1$ in each place just above it and $0$ elsewhere, and only one independent eigenvector. The number of blocks for $\\lambda$ is the number of independent eigenvectors, $n$ minus the rank of $A - \\lambda I$, and their sizes add up to the multiplicity of $\\lambda$.",
+      "originGoalIds": [
+        "9e355811-8844-5b31-a4a7-f79d88dadf5b"
+      ],
+      "tags": [
+        "goal:9e355811-8844-5b31-a4a7-f79d88dadf5b"
+      ]
+    },
+    {
+      "id": "c2ba42f3-864d-51ac-b4b7-be2977d87dee",
+      "front": "Which $2 \\times 2$ matrices with the double eigenvalue $\\lambda$ are similar to each other, and how is $M$ built for one of them?",
+      "back": "$\\lambda I$ is similar only to itself. Every other one has one independent eigenvector and is similar to $J_2(\\lambda)$, with $\\lambda$ twice on the diagonal and $1$ above it: with $N = A - \\lambda I$, a vector $\\mathbf{x}_2$ with $N\\mathbf{x}_2 \\neq \\mathbf{0}$ and $\\mathbf{x}_1 = N\\mathbf{x}_2$, the matrix $M = \\begin{bmatrix} \\mathbf{x}_1 & \\mathbf{x}_2 \\end{bmatrix}$ gives $AM = MJ_2(\\lambda)$.",
+      "originGoalIds": [
+        "9e355811-8844-5b31-a4a7-f79d88dadf5b"
+      ],
+      "tags": [
+        "goal:9e355811-8844-5b31-a4a7-f79d88dadf5b"
+      ]
+    },
+    {
+      "id": "aa947177-c6a8-51d0-b586-cbaf4c234d93",
+      "front": "How do you find the singular values and singular vectors of $A$, and why take $\\mathbf{u}_i = A\\mathbf{v}_i/\\sigma_i$?",
+      "back": "Take orthonormal eigenvectors $\\mathbf{v}_i$ of $A^{\\mathrm T}A$ with the eigenvalues $\\sigma_i^2$, and the positive roots $\\sigma_i$. The vectors $\\mathbf{u}_i = A\\mathbf{v}_i/\\sigma_i$ for $\\sigma_i > 0$ are orthonormal, because $\\mathbf{u}_i^{\\mathrm T}\\mathbf{u}_j = \\sigma_j\\mathbf{v}_i^{\\mathrm T}\\mathbf{v}_j/\\sigma_i$, and they keep $A\\mathbf{v}_i = \\sigma_i\\mathbf{u}_i$, which an eigenvector of $AA^{\\mathrm T}$ found on its own can miss by a sign.",
+      "originGoalIds": [
+        "dc750adf-de41-529b-8eb0-cd96d85253dc"
+      ],
+      "tags": [
+        "goal:dc750adf-de41-529b-8eb0-cd96d85253dc"
+      ]
+    },
+    {
+      "id": "5a294601-aba5-5cf9-bbb7-e73f1f3bcd06",
+      "front": "Which bases does the full singular value decomposition of an $m \\times n$ matrix of rank $r$ give, and how does $A$ split into pieces?",
+      "back": "Orthonormal bases: $\\mathbf{v}_1, \\dots, \\mathbf{v}_r$ of the row space, $\\mathbf{v}_{r+1}, \\dots, \\mathbf{v}_n$ of the nullspace, $\\mathbf{u}_1, \\dots, \\mathbf{u}_r$ of the column space and $\\mathbf{u}_{r+1}, \\dots, \\mathbf{u}_m$ of the left nullspace. Then $A = U\\Sigma V^{\\mathrm T} = \\sigma_1\\mathbf{u}_1\\mathbf{v}_1^{\\mathrm T} + \\dots + \\sigma_r\\mathbf{u}_r\\mathbf{v}_r^{\\mathrm T}$, with $\\Sigma$ of size $m \\times n$.",
+      "originGoalIds": [
+        "099771da-10b1-57e1-9948-019c9341be2f"
+      ],
+      "tags": [
+        "goal:099771da-10b1-57e1-9948-019c9341be2f"
+      ]
+    }
+  ]
+}
