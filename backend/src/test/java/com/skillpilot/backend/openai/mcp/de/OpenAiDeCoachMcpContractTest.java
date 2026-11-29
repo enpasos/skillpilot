@@ -15,6 +15,8 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.skillpilot.backend.ai.CoachStateProjection;
+import com.skillpilot.backend.ai.ConversationLanguageGuidance;
+import com.skillpilot.backend.ai.ExamAttemptGuidance;
 import com.skillpilot.backend.ai.CoachToolFacade;
 import com.skillpilot.backend.api.ActiveGoalRequest;
 import com.skillpilot.backend.api.FrontierGoal;
@@ -1240,6 +1242,18 @@ class OpenAiDeCoachMcpContractTest {
                 .doesNotContain("SkillPilot-Kontext geladen");
         assertThat(result.structuredContent()).isInstanceOfSatisfying(Map.class, content -> assertThat(content)
                 .containsEntry("communicationLocale", "en-GB"));
+    }
+
+    @Test
+    void serverInstructionsRunAnExamAsOneAttemptAndSpeakTheLearnersLanguage() {
+        assertThat(contract.serverInstructions())
+                .contains(ExamAttemptGuidance.EN)
+                .contains(ConversationLanguageGuidance.EN)
+                .contains("otherwise as a faithful translation")
+                .contains("with the original in parentheses on first mention")
+                .doesNotContain("{{")
+                .doesNotContain("apparent language of a message")
+                .doesNotContain("reproduce taskContent verbatim");
     }
 
     @Test

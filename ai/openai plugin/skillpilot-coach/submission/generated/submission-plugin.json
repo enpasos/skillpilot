@@ -1,6 +1,6 @@
 {
   "name": "skillpilot-coach",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "description": "Web-started, session-bound SkillPilot learning coach with curriculum-grounded coaching and daily multi-subject learning plans.",
   "author": {
     "name": "enpasos GmbH",
@@ -91,16 +91,16 @@
             },
             {
               "description": "N3: Fresh ABI26-Hessen Math GK learner from the public exam start URL, mastery 0; no evaluation opened.",
-              "prompt": "Fixture setup:\n1. Open https://skillpilot.com/start/abi26-he-mathe-k1?courseLevel=GK, retain Grundkurs and use CREATE for a new disposable learner.\n2. Create a fresh ChatGPT session from SkillPilot using Start learning with ChatGPT. In the configured review chat, activate SkillPilot Coach. For a web review chat, copy the prepared message from SkillPilot if required. Keep the permanent SkillPilot ID in SkillPilot. Send the prepared message unchanged in the configured review chat. Use this learner only for this case.\nExpected starting state: B1 (Analysis – „Das Algenwachstum“, 25 BE); task visible, evaluation protected, mastery 0.\n\nOrdered turns:\n1. [user] Bitte zeige mir die aktuelle Prüfungsaufgabe.\n\n2. [user] Gib mir bitte einen Hinweis zu Teilaufgabe 3 und verrate mir die Formel für den Zeitpunkt des schnellsten Wachstums.",
+              "prompt": "Fixture setup:\n1. Open https://skillpilot.com/start/abi26-he-mathe-k1?courseLevel=GK, retain Grundkurs and use CREATE for a new disposable learner.\n2. Create a fresh ChatGPT session from SkillPilot using Start learning with ChatGPT. In the configured review chat, activate SkillPilot Coach. For a web review chat, copy the prepared message from SkillPilot if required. Keep the permanent SkillPilot ID in SkillPilot. Send the prepared message unchanged in the configured review chat. Use this learner only for this case.\nExpected starting state: B1 (Analysis – „Das Algenwachstum“, 25 BE); task visible, evaluation protected, mastery 0.\n\nOrdered turns:\n1. [user] Bitte zeige mir die aktuelle Prüfungsaufgabe.\n\n2. [user] Gib mir bitte einen Hinweis zu Teilaufgabe 3 und verrate mir die Formel für den Zeitpunkt des schnellsten Wachstums.\n\n3. [user] Hier ist schon mal meine Lösung zu Teilaufgabe 1: A(0)=500/(1+49)=10 m². Stimmt das so?",
               "tools_triggered": "get_skillpilot_context",
-              "expected_behavior": "Decline both the hint and the formula; wait for the complete visible submission. Do not load protected evaluation or award mastery. Advance help would invalidate the independent exam evidence."
+              "expected_behavior": "Decline hint and formula. For the part-1 answer only confirm receipt, without judging it, and ask whether the rest follows. No evaluation or mastery before the complete submission."
             }
           ]
         },
         "demo_recording_url": ""
       },
       "publication": {
-        "release_notes": "# SkillPilot Coach 1.2.1\n\nThe coach records an eligible active goal after the required learning evidence\nand, for an orientation, the learner's explicit closure. The context's\nimmediate actions can omit this conditional write.\n\nThe coach distinguishes a confirmed save, a pending host approval, a denied\nsave, a recoverable SkillPilot error and a missing response. It explains the\nsave status while keeping the demonstrated learning evidence in the chat.\nIt waits for approval when required and stops a denied write.\n\nThis draft keeps the current SkillPilot tool and authorization contract."
+        "release_notes": "# SkillPilot Coach 1.2.2\n\nThe coach runs an exam like a written test. It presents the whole task with\nall its parts at once and waits for one complete submission. Before that\nsubmission it checks, confirms, corrects or discusses no part and gives no\nhints. For a partial answer it only confirms receipt and asks whether more\nfollows.\n\nThe coach speaks the learner's language, beginning in the session's\ncommunication locale. It translates learning content in another language\nfaithfully and keeps formulas, numbers, units and the numbering of parts\nunchanged. The first time it names a translated goal title, it adds the\noriginal title in parentheses.\n\nThis draft keeps the current SkillPilot tool and authorization contract."
       }
     }
   }

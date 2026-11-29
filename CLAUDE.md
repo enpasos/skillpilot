@@ -229,6 +229,20 @@ need rules of their own. Note for later, no work order: besides the
 curricula, the Abitur exams actually held are a second norm for scope and
 level. See the decision at the top of `AGENTS.md`.
 
+**Exams and conversation language (Product Owner, 29 November 2026).** An
+exam runs like a written test: the whole task at once, the learner works alone
+and hands in once, then the grading, then the discussion of single points;
+before the complete submission the coach judges no part, even on request, and
+a partial submission is only acknowledged. The coach speaks the learner's
+language: it begins in the session language, follows the learner's clear
+switch, and translates titles, tasks, cards and solutions of a course in
+another language faithfully (formulas, numbers, units and part numbering
+unchanged; a translated goal title once with the original in parentheses).
+One backend source each (`ExamAttemptGuidance`,
+`ConversationLanguageGuidance`); both skills follow (Claude 1.1.16, ChatGPT
+1.2.2, unpublished). See the decisions of 29 November at the top of
+`AGENTS.md`.
+
 **Section selection of a plan (26 November 2026, issue #216).** A learning
 plan belongs to one subject. The complete selection of a section is the
 subject's own goals under it; a goal of another subject that has its learning

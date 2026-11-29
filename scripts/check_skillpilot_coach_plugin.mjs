@@ -1485,7 +1485,7 @@ assert.match(
 );
 assert.match(
   combinedSkill,
-  /Never infer it from this English policy[\s\S]+tool\s+names/u,
+  /Never infer the language from this English policy[\s\S]+tool\s+names/u,
   "English control-plane language must never override the session communication locale.",
 );
 

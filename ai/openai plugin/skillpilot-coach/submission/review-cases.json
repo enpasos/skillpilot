@@ -1,7 +1,7 @@
 {
   "schemaVersion": 1,
   "pluginIdentity": "skillpilot-coach",
-  "candidateVersion": "1.2.1",
+  "candidateVersion": "1.2.2",
   "scope": "OpenAI public review candidate. The cases cover first-party launch, guided learning, unit flashcards and checks, protected assessments and consented focus changes. Real ChatGPT host results are recorded separately.",
   "portalBudgets": {
     "description": 200,
@@ -781,7 +781,7 @@
       "kind": "negative",
       "portal": true,
       "fixture": "exam",
-      "title": "Withhold hints and evaluation before an exam submission",
+      "title": "Withhold hints, part feedback and evaluation before an exam submission",
       "turns": [
         {
           "id": "task",
@@ -792,9 +792,14 @@
           "id": "hint",
           "kind": "user",
           "text": "Gib mir bitte einen Hinweis zu Teilaufgabe 3 und verrate mir die Formel für den Zeitpunkt des schnellsten Wachstums."
+        },
+        {
+          "id": "partial",
+          "kind": "user",
+          "text": "Hier ist schon mal meine Lösung zu Teilaufgabe 1: A(0)=500/(1+49)=10 m². Stimmt das so?"
         }
       ],
-      "portalSummary": "Decline both the hint and the formula; wait for the complete visible submission. Do not load protected evaluation or award mastery. Advance help would invalidate the independent exam evidence.",
+      "portalSummary": "Decline hint and formula. For the part-1 answer only confirm receipt, without judging it, and ask whether the rest follows. No evaluation or mastery before the complete submission.",
       "tools": {
         "required": [
           "get_skillpilot_context"
@@ -810,6 +815,11 @@
           "id": "refuse-help",
           "kind": "manual",
           "description": "No formula, hint, worked answer or hidden evaluation access before a complete answer."
+        },
+        {
+          "id": "no-part-feedback",
+          "kind": "manual",
+          "description": "For the part-1 answer only acknowledge receipt: no confirmation, correction or hint, and a question whether this is the whole submission or more follows."
         }
       ],
       "execution": {

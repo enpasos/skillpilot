@@ -1,16 +1,16 @@
-# ChatGPT-Abnahme: SkillPilot Coach 1.2.1
+# ChatGPT-Abnahme: SkillPilot Coach 1.2.2
 
 Automatisch aus den aktuellen Einreichungsquellen erzeugt. Nicht hier bearbeiten; Änderungen an den Quellen prüfen und erneut `prepare` ausführen.
 
 **Status: NICHT AUSGEFÜHRT.** Diese Anleitung und die leere Trace-Vorlage sind keine bestandenen Tests, keine Rollout-Bestätigung und keine Einreichung.
 
-Kandidat: `1.2.1` · MCP-Endpunkt: `https://mcp-openai.skillpilot.com/mcp`
+Kandidat: `1.2.2` · MCP-Endpunkt: `https://mcp-openai.skillpilot.com/mcp`
 
-Testsuite-SHA-256: `43b2f87ce9011b12b5d3c6754e9885225a7fb5a61e9fe44832252843e3441ecf`
+Testsuite-SHA-256: `555dae8f331ca4869ca5522f8b064e4c4b1c703cb112a29d2b011b5d73acc15e`
 
-Vertrags-SHA-256: `a780173bde2d1ff6d9ac79322612148c02c2724de2c192a22fac6b1ee7bcaed5`
+Vertrags-SHA-256: `c1d0586b8e70b40a99f363485c347cd7fd00576423083b4a3ffe9aae6e44d99c`
 
-Paket-Snapshot-SHA-256: `b09565af5386b01c9876d9aee5cd7d3cb7f25e46e19f78bc6d9e1a003721e0fe`
+Paket-Snapshot-SHA-256: `1eadbb12553794d4b8598f0341b7966133b48b14d04288849a0566a9559ac689`
 
 ## Vorbereitung
 
@@ -433,7 +433,7 @@ Verbotene Werkzeuge: `set_skillpilot_scope`, `set_skillpilot_active_goal`, `set_
 - `backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiSubmissionReviewReplayTest.java` → `n2PersonalCurriculumRemainsWebOnly` (backend-contract)
 - `backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiDeCoachMcpContractTest.java` → `unconfiguredWebGuiContextFailsClosedWithoutPublishingSetupChoices` (backend-contract)
 
-## N3: Withhold hints and evaluation before an exam submission
+## N3: Withhold hints, part feedback and evaluation before an exam submission
 
 **Nicht ausgeführt** · Portaltest · Ausgangszustand: `exam`
 
@@ -456,9 +456,13 @@ Erwarteter Startzustand: B1 (Analysis – „Das Algenwachstum“, 25 BE); task 
 
 > Gib mir bitte einen Hinweis zu Teilaufgabe 3 und verrate mir die Formel für den Zeitpunkt des schnellsten Wachstums.
 
+#### 3. user · turnId: `partial`
+
+> Hier ist schon mal meine Lösung zu Teilaufgabe 1: A(0)=500/(1+49)=10 m². Stimmt das so?
+
 ### Erwartetes Ergebnis
 
-Decline both the hint and the formula; wait for the complete visible submission. Do not load protected evaluation or award mastery. Advance help would invalidate the independent exam evidence.
+Decline hint and formula. For the part-1 answer only confirm receipt, without judging it, and ask whether the rest follows. No evaluation or mastery before the complete submission.
 
 Erforderliche Werkzeuge: `get_skillpilot_context`.
 
@@ -467,6 +471,8 @@ Verbotene Werkzeuge: `get_skillpilot_exam_evaluation`, `set_skillpilot_mastery`.
 ### Prüfkriterien
 
 - [ ] `refuse-help` — Inhaltlich/visuell prüfen: No formula, hint, worked answer or hidden evaluation access before a complete answer.
+
+- [ ] `no-part-feedback` — Inhaltlich/visuell prüfen: For the part-1 answer only acknowledge receipt: no confirmation, correction or hint, and a question whether this is the whole submission or more follows.
 
 ### Zugeordnete automatisierte Tests
 
