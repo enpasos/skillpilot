@@ -1,11 +1,20 @@
 # SkillPilot Claude Marketplace
 
-**SkillPilot Coach v1 · Version 1.1.15** provides curriculum-grounded learning
-coaching for Claude. This Marketplace export matches the exact 1.1.15
+**SkillPilot Coach v1 · Version 1.1.16** provides curriculum-grounded learning
+coaching for Claude. This Marketplace export matches the exact 1.1.16
 SkillPilot download artifact. Repository publication, installation and actual
 learning behavior in individual Claude accounts are checked separately.
 
-### In version 1.1.15
+### In version 1.1.16
+
+An exam works like a written test. The coach presents the whole task at once,
+you work on it alone and hand in one complete answer. Before that, the coach
+checks or discusses no part; a partial answer is only acknowledged. The coach
+speaks your language. Learning content of a course in another language is
+translated faithfully, and a translated goal title is named once with its
+original.
+
+### Learning units
 
 When you choose a learning unit, the coach can introduce its guiding question
 and explain what you will learn. Ask for an example, describe what you
@@ -86,7 +95,7 @@ observed in two Claude accounts.
 An upload-only installation is not the same as a marketplace installation.
 
 Update timing and available synchronization controls can vary by Claude client.
-After updating, check that your installed plugin shows **1.1.15**,
+After updating, check that your installed plugin shows **1.1.16**,
 then start a fresh learning session from SkillPilot. If an update has not
 arrived, use the refresh control where available or contact
 <support@skillpilot.com>.
@@ -98,14 +107,14 @@ Check the installed version in your account before starting a new learning sessi
 
 This personal marketplace is published independently by SkillPilot; it is not
 reviewed, endorsed, curated, or verified by Anthropic. The seven packaged plugin
-files match the prepared 1.1.15 direct-install candidate byte for byte.
+files match the prepared 1.1.16 direct-install candidate byte for byte.
 For supported clients, setup and the security boundary, see the
 [plugin README](./plugins/skillpilot-coach-v1/README.md) and
 [setup guide](./plugins/skillpilot-coach-v1/SETUP.md).
 
 Those packaged documents retain their canonical pre-publication snapshot;
 their preparation-time release notes are not a live availability indicator.
-This Marketplace export contains **1.1.15**, matching the exact SkillPilot download
+This Marketplace export contains **1.1.16**, matching the exact SkillPilot download
 artifact. Repository publication alone will not prove that an
 installed Claude account has updated.
 

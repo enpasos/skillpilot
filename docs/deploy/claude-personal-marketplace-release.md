@@ -30,9 +30,20 @@ revision `4f8878a5758e4628fe62c352e95ea30973f765b7`. The 1.1.15 dossier is
 retained unchanged under `release/history/1.1.15/`, and its 47,454-byte
 archive was added unchanged to the retained download history.
 
-The Marketplace lane is `prepared_not_published`. The Marketplace export stays
-pinned to the 1.1.15 source, and `claude_marketplace_release.mjs check`
-reports 1.1.16 as a pending candidate. A backend build generates the website
+The Marketplace lane is `prepared_not_published`. The Marketplace export is
+pinned to SkillPilot source commit
+`cc613cf7c465e4c3c95a5ab7a8d3fb2e7785f0cc`. The 181 files in its plugin
+source directory have tree SHA-256
+`638d229914eebd5f5ba8ea57d0c6f306ffba8872c1ac7a69a9a6c8f33f386511`.
+`claude_marketplace_release.mjs check` reports version 1.1.16 with no pending
+candidate. The prepared twelve-file export has tree SHA-256
+`c21c552d4319b44742fe8e5f62fc9144df2103053d5385500ff4fc0d553d17e5`. Its
+workflow step, run locally against that commit's plugin directory, rebuilt the
+archive above byte for byte. On 29 November 2026 both strict validators of the
+local Claude Code 2.1.332 passed, and an isolated CLI profile installed 1.1.16
+from the local export; the Marketplace workflow keeps its pinned 2.1.241
+validator. The export stays unpublished until the Marketplace pull request is
+merged. A backend build generates the website
 download from the current candidate, so a deployment of a revision that
 contains 1.1.16 serves it on skillpilot.com. The package checks and the public
 source review are pending for this candidate. The passed coach web test, made
