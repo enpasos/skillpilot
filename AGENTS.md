@@ -157,8 +157,8 @@ Implementation: each rule has one source in the backend
 `com.skillpilot.backend.ai`), used by the Claude and ChatGPT server
 instructions and by the exam context of both coaches (`examData.attemptRule`
 for Claude, the exam instruction for ChatGPT). The skills of both plugins
-carry the same rules: Claude candidate 1.1.16 and ChatGPT candidate 1.2.2,
-both local and unpublished until their publication is authorized. The ChatGPT
+carry the same rules: Claude 1.1.16 and ChatGPT 1.2.2, both published on
+29 November 2026 on the Product Owner's explicit instruction (§0.1). The ChatGPT
 review case N3 checks a partial submission. The Gemini lane is unchanged.
 
 ## Strategy (Product Owner, 27 November 2026)
@@ -715,6 +715,16 @@ On **19 November 2026**, the Product Owner authorized publishing Claude
 seven installed files, reproducible archive and manual Claude Code update from
 1.1.14 have been verified. The learning flow in Claude Web and Android remains
 pending. See `docs/deploy/claude-personal-marketplace-release.md`.
+
+On **29 November 2026**, on the Product Owner's explicit instruction, Claude
+**1.1.16** was published in the personal Marketplace (revision `73202766`),
+with production serving SkillPilot `1c582f5759`. The public source, seven
+installed files, the 50,819-byte archive on skillpilot.com and the manual
+Claude Code update from 1.1.15 have been verified. The package checks and
+public source review of the plugin dossier, the real-account checks and the
+learning flow in Claude Web remain pending. ChatGPT Coach **1.2.2** was
+published the same day in its Git marketplace (tag `v1.2.2`) without host
+acceptance; see `docs/deploy/openai-beta-distribution-assessment.md`.
 
 On **27 November 2026**, the Product Owner approved the recommendation to use
 the official publication route as Anthropic documented it that day, and set
