@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.1.16 - 2026-11-29
+
+- Run an exam like a written test. The coach presents the whole task at once
+  and waits for one complete submission. It gives no feedback on a part before
+  that submission; a partial submission is only acknowledged.
+- Speak the learner's language. Learning content of a course in another
+  language is translated faithfully, and a translated goal title is named once
+  with its original.
+- The packaged README and SETUP no longer claim Android chat, which is
+  deferred, and name the route through Anthropic's developer portal.
+
 ## 1.1.15 - 2026-11-19
 
 - Introduce the learning unit when the learner chooses it. Ground conversation,

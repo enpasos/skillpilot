@@ -33,7 +33,7 @@ Language models excel at understanding natural language, spotting domain pattern
 | **SkillPilot Backend** | Identity, session, curriculum, personalization, focus, active goal, frontier, mastery, recall, exam unlock, IDs/capabilities, sets, order, state, concurrency, idempotency, persistence, continuation | open-ended natural-language parsing or semantic grading of visible learner work |
 | **App Widget** | Direct deterministic interaction inside its bounded UI workflow | replacement for backend truth or general chat orchestration |
 
-Interaction language (`communicationLocale` on the latest authoritative full result) is likewise backend state — never guessed from tool names, host locale, or curriculum language.
+The session language (`communicationLocale` on the latest authoritative full result) is backend state — never guessed from tool names, host locale, or curriculum language. The conversation begins in it. When the learner clearly speaks or writes another language, or asks for one, the coach follows the learner. It translates learning content in another language faithfully into the conversation language; formulas, numbers, units and the numbering of parts stay unchanged, and a translated goal title is named once with its original title in parentheses (Product Owner decision of 29 November 2026).
 
 #### Minimal turn contract
 

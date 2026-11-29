@@ -33,7 +33,7 @@ import {
 const scriptRoot = dirname(fileURLToPath(import.meta.url));
 const repositoryRoot = resolve(scriptRoot, "..");
 const canonicalPluginRoot = resolve(repositoryRoot, "ai/claude/plugin/skillpilot-coach-v1");
-const pinnedCanonicalRevision = "8fc046fc530de3c17c3251e4f5b2c81729d6eee7";
+const pinnedCanonicalRevision = "cc613cf7c465e4c3c95a5ab7a8d3fb2e7785f0cc";
 const marketplaceWorkflow = readFileSync(resolve(repositoryRoot,
   "ai/claude/marketplace/skillpilot-marketplace/validate.yml"), "utf8");
 function loadHistorical110MarketplaceLane() {
@@ -936,25 +936,47 @@ test("published verification is pinned to the configured repository", () => {
   );
 });
 
-test("published 1.1.15 reproduces the verified repository tree and awaits real-account acceptance", () => {
+test("prepared 1.1.16 reproduces its local export with independent publication and account evidence pending", () => {
   const result = checkClaudeMarketplace({ repositoryRoot });
   assert.equal(result.pluginName, "skillpilot-coach-v1");
-  assert.equal(result.version, "1.1.15");
+  assert.equal(result.version, "1.1.16");
   assert.equal(result.pendingCandidateVersion, undefined);
   assert.equal(typeof result.outputRoot, "string");
   assert.equal(result.files.length, 12);
   assert.equal(result.directInstallSha256, pinnedBaseline.archive.sha256);
-  assert.equal(result.treeSha256, "ef53ba5c07db031d57719e2e0a5390b7f450d70a06207a2d59235b5f4cfd26d2");
-  const { activation } = currentMarketplaceLane;
+  assert.equal(result.treeSha256, "c21c552d4319b44742fe8e5f62fc9144df2103053d5385500ff4fc0d553d17e5");
+  assert.equal(currentMarketplaceLane.plugin.version, "1.1.16");
+  assert.equal(currentMarketplaceLane.activation.state, "prepared_not_published");
+  assert.equal(currentMarketplaceLane.activation.firstPartyGuideDecision.status, "pending");
+  assert.equal(currentMarketplaceLane.activation.marketplaceUiSwitchAllowed, false);
+  assert.ok(currentMarketplaceLane.activation.evidence.every(({ status }) => status === "pending"));
+});
+
+test("published 1.1.15 retains its archive, repository revision and pending real-account checks", () => {
+  const historical = JSON.parse(readFileSync(resolve(canonicalPluginRoot,
+    "release/history/1.1.15/marketplace-publication.json"), "utf8"));
+  const baseline = JSON.parse(readFileSync(resolve(canonicalPluginRoot,
+    "release/history/1.1.15/contract-baseline.json"), "utf8"));
+  validateClaudeMarketplaceLane(historical);
+  const digest = "bec6045dbba0e399b01b223901527083a1c5c437d522211dd1c06f049aba3acb";
+  const bytes = readFileSync(resolve(repositoryRoot,
+    `backend/src/main/resources/claude-plugin-publication/skillpilot-coach-v1/1.1.15/sha256-${digest}/skillpilot-coach-v1-1.1.15.plugin`));
+  assert.equal(baseline.pluginVersion, "1.1.15");
+  assert.equal(baseline.archive.sha256, digest);
+  assert.equal(baseline.archive.bytes, 47454);
+  assert.equal(bytes.length, 47454);
+  assert.equal(createHash("sha256").update(bytes).digest("hex"), digest);
+  const { activation } = historical;
+  assert.equal(historical.plugin.directInstallSha256, digest);
   assert.equal(activation.state, "published_pending_acceptance");
   assert.equal(activation.firstPartyGuideDecision.status, "pending");
   assert.equal(activation.marketplaceUiSwitchAllowed, false);
   const [repositoryEvidence, ...accountEvidence] = activation.evidence;
   assert.equal(repositoryEvidence.status, "pass");
   assert.equal(repositoryEvidence.revision, "deb770b78978ad0afe1e1f99d1585f8cb290a76d");
-  assert.equal(repositoryEvidence.treeSha256, result.treeSha256);
-  assert.equal(repositoryEvidence.candidateVersion, result.version);
-  assert.equal(repositoryEvidence.candidateSha256, result.directInstallSha256);
+  assert.equal(repositoryEvidence.treeSha256, "ef53ba5c07db031d57719e2e0a5390b7f450d70a06207a2d59235b5f4cfd26d2");
+  assert.equal(repositoryEvidence.candidateVersion, "1.1.15");
+  assert.equal(repositoryEvidence.candidateSha256, digest);
   assert.equal(repositoryEvidence.verifiedAt, "2026-11-19T21:54:02.696Z");
   assert.ok(accountEvidence.every(({ status }) => status === "pending"));
 });
@@ -988,12 +1010,12 @@ test("published 1.1.14 retains its archive, repository revision and pending real
 test("an unpinned future candidate cannot use the published workflow export", () => {
   withOutput(({ root, outputRoot }) => {
     const futureLane = withoutPublicationEvidence(currentMarketplaceLane);
-    futureLane.plugin.version = "1.1.16";
+    futureLane.plugin.version = "1.1.17";
     const lanePath = resolve(root, "ai/claude/plugin/skillpilot-coach-v1/release/marketplace-publication.json");
     mkdirSync(dirname(lanePath), { recursive: true });
     writeFileSync(lanePath, JSON.stringify(futureLane));
     assert.throws(() => prepareCurrentMarketplace({ repositoryRoot: root, outputRoot }),
-      /export version 1\.1\.16 does not match pinned template version 1\.1\.15/u);
+      /export version 1\.1\.17 does not match pinned template version 1\.1\.16/u);
   });
 });
 
@@ -1068,7 +1090,7 @@ test("source CI always checks the marketplace and exports only an eligible candi
   assert.equal(current.output, "export_ready=true\n");
 
   const pending = runSourceWorkflowGate(checkStep,
-    "{ version: '1.1.14', pendingCandidateVersion: loadClaudeMarketplaceLane().plugin.version, outputRoot: null }");
+    "{ version: '1.1.15', pendingCandidateVersion: loadClaudeMarketplaceLane().plugin.version, outputRoot: null }");
   assert.equal(pending.status, 0, pending.stderr);
   assert.equal(pending.output, "export_ready=false\n");
 
@@ -1211,7 +1233,7 @@ async function createExportFixture() {
     }
     const syntheticSourceDigest = sourceHash.digest("hex");
     const syntheticRevision = "1".repeat(40);
-    const pinnedSourceDigest = "d55b1cffee03d7496b638ce7143c78e4cf2c8cb0b1cf6090670db0438cae1562";
+    const pinnedSourceDigest = "638d229914eebd5f5ba8ea57d0c6f306ffba8872c1ac7a69a9a6c8f33f386511";
     const workflow = marketplaceWorkflow
       .replaceAll(pinnedCanonicalRevision, syntheticRevision)
       .replaceAll(pinnedSourceDigest, syntheticSourceDigest)

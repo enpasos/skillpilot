@@ -1,6 +1,6 @@
 # SkillPilot Coach für ChatGPT Desktop
 
-Diese Anleitung gilt für **SkillPilot Coach 1.2.1** in der ChatGPT-Desktop-App
+Diese Anleitung gilt für **SkillPilot Coach 1.2.2** in der ChatGPT-Desktop-App
 unter Windows. Du installierst den Coach über den Git-Marketplace und lernst
 im **lokalen Codex-Chat** der App. Zum Lernen brauchst du kein Terminal.
 In einem verwalteten Workspace kann für die Installation eine Freigabe nötig sein.
@@ -16,7 +16,7 @@ In einem verwalteten Workspace kann für die Installation eine Freigabe nötig s
 
 3. Wähle den Marketplace **skillpilot-chatgpt-marketplace**. Installiere
    **SkillPilot Coach** und prüfe unter den installierten Plugins, dass
-   **Version 1.2.1** angezeigt wird und das Plugin aktiviert ist.
+   **Version 1.2.2** angezeigt wird und das Plugin aktiviert ist.
 4. Öffne beim installierten Plugin die SkillPilot-Verbindung. Wähle bei Bedarf
    **Verbinden** (**Connect**) und bestätige die Freigabe. Falls die App nach
    der Registrierungsmethode fragt, wähle **Auto** oder **CIMD**.
@@ -77,7 +77,7 @@ du mit deiner SkillPilot-ID in einer neu gestarteten Sitzung weiterverwenden.
    Speicherstatus offen.
 
 Ein Windows-Vorabtest mit 1.2.0 bestätigte den sichtbaren Lernstart im lokalen
-Codex-Chat. Die Host-Prüfung für 1.2.1 steht aus. Lernen in **Work** ist ein
+Codex-Chat. Die Host-Prüfung für 1.2.2 steht aus. Lernen in **Work** ist ein
 separater Testpfad.
 
 Falls sich kein Chat öffnet, wechsle in der Desktop-App zu **Codex** und
@@ -112,7 +112,7 @@ ChatGPT starten** und sende die Startnachricht im neuen lokalen **Codex**-Chat.
 
 Falls weiterhin **SkillPilot Coach v1** oder **1.1.2** angezeigt wird, prüfe
 die Marketplace-Adresse und wiederhole den manuellen Abruf. Sobald **SkillPilot
-Coach 1.2.1** installiert und verbunden ist, kannst du dieser Anleitung folgen.
+Coach 1.2.2** installiert und verbunden ist, kannst du dieser Anleitung folgen.
 
 ## Paket und Nachweise
 

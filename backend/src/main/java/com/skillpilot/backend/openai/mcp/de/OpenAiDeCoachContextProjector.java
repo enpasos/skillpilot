@@ -2,6 +2,7 @@ package com.skillpilot.backend.openai.mcp.de;
 
 import com.skillpilot.backend.openai.mcp.de.v1.OpenAiDeV1McpContractAdapter;
 import com.skillpilot.backend.ai.CoachStateProjection;
+import com.skillpilot.backend.ai.ExamAttemptGuidance;
 import com.skillpilot.backend.api.FrontierGoal;
 import com.skillpilot.backend.api.GoalSourceLink;
 import com.skillpilot.backend.api.GoalStats;
@@ -982,7 +983,7 @@ public final class OpenAiDeCoachContextProjector {
                     "Nutze bei ausdrücklich visuell, grafisch oder für GeoGebra markierten Zielen eine gelieferte sichtbare Ressource und lasse dort beobachten, eingeben, verändern oder ablesen; ersetze die geforderte Interaktion nicht durch reinen Text.",
                     "Speichere Mastery nur nach zwei unabhängigen Checks, etwa Erklärung plus neue Anwendung, oder nach echtem mehrschrittigem Transfer in verändertem Kontext. Prüfe alle Aspekte eines mehrteiligen Ziels; Selbsteinschätzung, Wiederholung und derselbe vorgerechnete Fall genügen nicht. Entscheide intern und speichere ausreichende Evidenz sofort ohne separate Abschlusszustimmung. Erst nach bestätigtem Speichern gib konkrete Rückmeldung zum Lösungsweg und Ergebnis, biete Rückfragen oder Weitergehen an und warte auf die Antwort. Das Urteil bleibt bestehen, außer bei neuer fachlicher Leistung, tatsächlichem Bewertungsfehler. Sende ausschließlich strukturierte Abschlussdaten; Antworten, Bewertungsbegründungen und Rückmeldungen bleiben im Chat. Ist die Kompetenz noch nicht gezeigt, bleibe beim aktiven Ziel. Hilf bei einer noch laufenden Aufgabe mit einer kurzen Zusatzfrage, einem gezielten Hinweis oder Teilschritt; fordere nach einem Fehler Korrektur und neue Evidenz. Nach einer abgeschlossenen Aufgabe beginne eine passende neue Aufgabe erst nach Rückmeldung und Zustimmung zum Weitergehen. Cluster- und Memorierungsziele werden nie manuell gemeistert."));
             case "exam" -> policies.addAll(List.of(
-                    "Prüfungsmodus: Gib die Aufgabe wortgetreu aus und ändere nur Dollar-TeX-Begrenzer. Gib keine Hinweise, Teilantworten, Lösungen oder Scaffolds und stelle während der Prüfung keine Rückfragen.",
+                    "Prüfungsmodus: Gib die ganze Aufgabe wortgetreu aus, wenn sie in der Gesprächssprache steht, sonst als treue Übersetzung, und ändere sonst nur Dollar-TeX-Begrenzer. Gib keine Hinweise, Teilantworten, Lösungen oder Scaffolds und stelle während der Prüfung keine Rückfragen.",
                     "Lade Lösung und Raster erst nach einer vollständigen sichtbaren Abgabe. Bewerte nur sichtbare Arbeit kriteriumsbezogen; die Musterlösung ist keine Wortlautvorgabe. Gleichwertige Wege, Darstellungen, Rundungen und Begründungen zählen voll, sofern die Aufgabe nichts Bestimmtes verlangt.",
                     "Ordne jeden Punktabzug konkret zu. Unterstelle bei Unleserlichkeit keinen Fachfehler. Lege Punktzahl und Ergebnis nach vollständiger Bewertung fest. Speichere bei Bestehen mit mindestens der ausgewiesenen Bestehenspunktzahl sofort Mastery mit der unveränderten evaluationCapability und earnedPoints, ohne separate Abschlusszustimmung. Behaupte Speicherung erst nach bestätigtem Erfolg. Bei Nichtbestehen speichere weder Versuch noch Mastery; dieselbe Prüfung darf unbegrenzt wiederholt werden. Gib danach die vollständige Rückmeldung und Punktzahl aus, besprich Aufgabe und Musterlösung, biete Rückfragen oder Weitergehen an und warte auf die Antwort. Bloßes Weitergehen ändert das Urteil nicht; nur neue fachliche Leistung oder ein tatsächlicher Bewertungsfehler rechtfertigen eine Neubewertung. Antworten, Bewertungsbegründungen und Rückmeldungen bleiben ausschließlich im Chat."));
             case "verifiedRecall" -> policies.addAll(List.of(
@@ -1061,7 +1062,8 @@ public final class OpenAiDeCoachContextProjector {
                             + "Pausiere bei missingRequiredImage=true oder einer im Chat fehlenden Pflichtabbildung. "
                     : "";
             return goalAnnouncement + "Prüfungsmodus: " + imageInstruction
-                    + "Gib taskContent wortgetreu aus und ändere nur Dollar-TeX-Begrenzer. Gib keine "
+                    + "Gib taskContent vollständig aus: wortgetreu, wenn er in der Gesprächssprache steht, sonst als treue "
+                    + "Übersetzung; ändere sonst nur Dollar-TeX-Begrenzer. " + ExamAttemptGuidance.DE + " Gib keine "
                     + "lösungslenkenden Hinweise und stelle während der Bearbeitung keine Nachfragen. Warte auf eine vollständige sichtbare "
                     + "Abgabe. Lade erst danach mit "
                     + OpenAiDeV1McpContractAdapter.GET_EXAM_EVALUATION
@@ -1168,7 +1170,7 @@ public final class OpenAiDeCoachContextProjector {
                     "For goals explicitly marked for visual, graph, or GeoGebra work, use a supplied visible resource and let the learner observe, enter, change, or read there; do not replace required interaction with pure text.",
                     "Save mastery only after two independent checks, such as explanation plus a new application, or genuine multi-step transfer in a changed context. Check all parts; self-assessment, repetition, and the same worked case are insufficient. Decide privately and save sufficient evidence immediately without separate closure consent. Only after confirmed persistence, give concrete feedback about work and outcome, invite questions or continuation, and wait for the reply. Keep the verdict fixed unless new substantive work, an actual grading error warrants reassessment. Send only structured completion facts; answers, assessment reasoning and feedback stay in the conversation. If competence has not yet been demonstrated, stay on the active goal. Within an unfinished task, continue with one short additional question, targeted hint or substep; after an error, require correction and fresh evidence. After a completed task, begin a suitable new exercise only following feedback and agreement to continue. Never manually master clusters or memorisation goals."));
             case "exam" -> policies.addAll(List.of(
-                    "Exam mode: reproduce the task verbatim except for replacing dollar TeX delimiters. Give no hints, partial answers, solutions, scaffolds, or follow-up questions during the exam.",
+                    "Exam mode: reproduce the whole task verbatim when it is in the conversation language, otherwise as a faithful translation, changing nothing else except dollar TeX delimiters. Give no hints, partial answers, solutions, scaffolds, or follow-up questions during the exam.",
                     "Load the solution and rubric only after a complete visible submission. Assess only visible work criterion by criterion; the sample solution does not prescribe wording. Equivalent approaches, representations, rounding, and justifications receive full credit unless the task requires something specific.",
                     "Assign every point deduction concretely. Do not infer a subject error from unreadable work. Fix the score and verdict after complete evaluation. On a pass with at least the published passing score, save mastery immediately, copying evaluationCapability unchanged and passing earnedPoints, without separate closure consent. Claim it was saved only after confirmed success. On failure, write neither the attempt nor mastery; the same exam may be retried without a limit. Then give full feedback and the score, discuss the task and sample solution, invite questions or continuation, and wait for the reply. A plain continuation does not change the verdict; only new substantive work or an actual grading error warrants reassessment. Answers, assessment reasoning and feedback stay exclusively in the conversation."));
             case "verifiedRecall" -> policies.addAll(List.of(
@@ -1227,7 +1229,7 @@ public final class OpenAiDeCoachContextProjector {
                             + "Pause when missingRequiredImage=true or a required figure is unavailable in chat. "
                     : "";
             return goalAnnouncement + "Exam mode: " + imageInstruction
-                    + "Reproduce taskContent verbatim except for replacing dollar TeX delimiters. Give no solution-leading hints or follow-up questions while the task is being solved. Wait for a complete visible submission, then load the approved evaluation with "
+                    + "Present taskContent completely: verbatim when it is in the conversation language, otherwise as a faithful translation; change nothing else except dollar TeX delimiters. " + ExamAttemptGuidance.EN + " Give no solution-leading hints or follow-up questions while the task is being solved. Wait for a complete visible submission, then load the approved evaluation with "
                     + OpenAiDeV1McpContractAdapter.GET_EXAM_EVALUATION
                     + " and complete the assessment.";
         }

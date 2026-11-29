@@ -121,6 +121,46 @@ goals that introduce a new kind of arrow and the 88 existing images the image
 QA lists as open, and A4, the Mathematics ladder. Record:
 `curricula/DE/Gymnasium/quality/learning-units/physics-directed-quantity-arrows-20261126-v1/`.
 
+## Product decisions of 29 November 2026: exams as a written test and the conversation language
+
+**An exam runs like a written test.** The Product Owner took the shortcut to
+the exam "Check your vector arithmetic" of the Linear Algebra course in
+ChatGPT. The coach asked for the four tasks one at a time, going through each
+before the next. The Product Owner decided: the coach shows the whole task with
+all its parts at once, the learner works alone and hands in once, the coach
+grades, and only then are single points discussed. Before the complete
+submission the coach checks, confirms, corrects or discusses no part, not even
+on request, and gives no hint. For a partial submission it only acknowledges
+receipt and asks whether more follows. A learner who is stuck may hand in what
+they have, which is graded as it stands, or leave the exam without a score.
+Feedback on one part would help with the next and weaken the independent
+evidence the exam records. The exam is one goal with one task text of four
+parts; the backend never split it, the model did.
+
+**The coach speaks the learner's language.** A course may be written in
+another language than the conversation, as in that test: an English course
+and a conversation in German. The coach begins in the session language
+(`communicationLocale`) and follows the learner when they clearly speak or
+write another language or ask for one. It translates goal titles,
+descriptions, tasks, cards, solutions and feedback faithfully into the
+conversation language: formulas, numbers, symbols, units, names and the
+numbering of parts stay unchanged, and nothing is added, omitted or
+simplified. A translated goal title is named once with its original title in
+parentheses, as the Cockpit shows it. A text the backend asks to quote
+verbatim is quoted as it stands in the conversation language and otherwise
+translated faithfully. This replaces the ChatGPT rule that the response
+language never follows the learner's messages. The card component still shows
+cards in the course language.
+
+Implementation: each rule has one source in the backend
+(`ExamAttemptGuidance`, `ConversationLanguageGuidance` in
+`com.skillpilot.backend.ai`), used by the Claude and ChatGPT server
+instructions and by the exam context of both coaches (`examData.attemptRule`
+for Claude, the exam instruction for ChatGPT). The skills of both plugins
+carry the same rules: Claude candidate 1.1.16 and ChatGPT candidate 1.2.2,
+both local and unpublished until their publication is authorized. The ChatGPT
+review case N3 checks a partial submission. The Gemini lane is unchanged.
+
 ## Strategy (Product Owner, 27 November 2026)
 
 Stated by the Product Owner on **27 November 2026**, about 08:15 to 08:20 CET,

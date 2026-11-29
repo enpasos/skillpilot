@@ -26,11 +26,11 @@ test("synthetic strictly verifies recorded and generated publications during rol
   const generatedRoot = join(temporaryRoot, "claude-plugin-publication");
   generateClaudePluginPublication({ repositoryRoot, publicationRoot: generatedRoot });
   const generatedIndex = JSON.parse(readFileSync(join(generatedRoot, "index.json"), "utf8"));
-  assert.equal(generatedIndex.preparedAt, "2026-11-19T00:00:00.000Z");
-  assert.equal(generatedIndex.plugins[0].version, "1.1.15");
-  assert.equal(generatedIndex.plugins[0].bytes, 47454);
+  assert.equal(generatedIndex.preparedAt, "2026-11-29T00:00:00.000Z");
+  assert.equal(generatedIndex.plugins[0].version, "1.1.16");
+  assert.equal(generatedIndex.plugins[0].bytes, 50819);
   assert.equal(generatedIndex.plugins[0].sha256,
-    "bec6045dbba0e399b01b223901527083a1c5c437d522211dd1c06f049aba3acb");
+    "94e870d362e2e4c003b323a56c15d19e08a7b3aa13b316cd628279ac98d47779");
 
   for (const [label, publicationRoot] of [["recorded publication before rollout", recordedRoot],
     ["deterministic build publication after rollout", generatedRoot]]) {
@@ -75,16 +75,16 @@ test("synthetic strictly verifies recorded and generated publications during rol
   assert.deepEqual(readFileSync(join(recordedRoot, "index.json")), recordedIndex);
 });
 
-test("synthetic verifies published 1.1.14 while the exact 1.1.15 successor is only prepared", async () => {
+test("synthetic verifies published 1.1.15 while the exact 1.1.16 successor is only prepared", async () => {
   const fixture = historicalPublicationFixture();
   const result = await verifyClaudeSupportSynthetic({ fetchImpl: fixture.fetchImpl });
   assert.deepEqual(result.candidate, {
-    version: "1.1.14",
-    sha256: "e957bf74c0a751605c9fcf86af0301b61d4d70cc3df019cadf15e8f2c134d3ee",
+    version: "1.1.15",
+    sha256: "bec6045dbba0e399b01b223901527083a1c5c437d522211dd1c06f049aba3acb",
   });
   assert.equal(result.outcome, "pass");
   assert.ok(fixture.requested.some(({ url }) => url.endsWith(fixture.plugin.downloadUrl)));
-  assert.equal(fixture.requested.some(({ url }) => url.includes("/1.1.15/")), false);
+  assert.equal(fixture.requested.some(({ url }) => url.includes("/1.1.16/")), false);
   assert.ok(fixture.requested.every(({ method }) => method === "GET"));
 });
 
@@ -93,7 +93,7 @@ test("published historical fallback rejects changed index metadata and archive b
     const fixture = historicalPublicationFixture({
       mutateIndex(index) {
         if (field === "sha256") index.plugins[0].sha256 = "f".repeat(64);
-        else if (field === "version") index.plugins[0].version = "1.1.15";
+        else if (field === "version") index.plugins[0].version = "1.1.16";
         else if (field === "testedSurfaces") index.plugins[0].requirements.testedSurfaces = ["claude-android"];
         else index.preparedAt = "2026-11-18T00:00:00.000Z";
       },
@@ -104,7 +104,7 @@ test("published historical fallback rejects changed index metadata and archive b
   }
   const fixture = historicalPublicationFixture({ corruptArchive: true });
   await assert.rejects(verifyPublicClaudeHistoricalBuildPublication({
-    version: "1.1.14", baseUrl: "https://skillpilot.com", fetchImpl: fixture.fetchImpl,
+    version: "1.1.15", baseUrl: "https://skillpilot.com", fetchImpl: fixture.fetchImpl,
   }), /artifact SHA-256/u);
   await assert.rejects(verifyClaudeSupportSynthetic({ fetchImpl: fixture.fetchImpl }),
     /public-plugin-publication failed/u);
@@ -112,7 +112,7 @@ test("published historical fallback rejects changed index metadata and archive b
 
 test("historical verification cannot adopt an unknown version or an unpublished successor", async () => {
   const requested = [];
-  for (const version of ["1.1.99", "1.1.15"]) {
+  for (const version of ["1.1.99", "1.1.16"]) {
     await assert.rejects(verifyPublicClaudeHistoricalBuildPublication({
       version, baseUrl: "https://skillpilot.com", fetchImpl: fixtureFetch({ requested }),
     }));
@@ -380,10 +380,10 @@ function historicalPublicationFixture(options = {}) {
   const index = JSON.parse(readFileSync(join(recordedRoot, "index.json"), "utf8"));
   index.preparedAt = "2026-11-19T00:00:00.000Z";
   Object.assign(index.plugins[0], {
-    version: "1.1.14", bytes: 47085,
-    sha256: "e957bf74c0a751605c9fcf86af0301b61d4d70cc3df019cadf15e8f2c134d3ee",
-    filename: "skillpilot-coach-v1-1.1.14.plugin",
-    downloadUrl: "/api/public/claude/plugins/skillpilot-coach-v1/1.1.14/sha256-e957bf74c0a751605c9fcf86af0301b61d4d70cc3df019cadf15e8f2c134d3ee/skillpilot-coach-v1-1.1.14.plugin",
+    version: "1.1.15", bytes: 47454,
+    sha256: "bec6045dbba0e399b01b223901527083a1c5c437d522211dd1c06f049aba3acb",
+    filename: "skillpilot-coach-v1-1.1.15.plugin",
+    downloadUrl: "/api/public/claude/plugins/skillpilot-coach-v1/1.1.15/sha256-bec6045dbba0e399b01b223901527083a1c5c437d522211dd1c06f049aba3acb/skillpilot-coach-v1-1.1.15.plugin",
   });
   return publicationFixture(recordedRoot, {
     ...options, indexBytes: Buffer.from(`${JSON.stringify(index, null, 2)}\n`),

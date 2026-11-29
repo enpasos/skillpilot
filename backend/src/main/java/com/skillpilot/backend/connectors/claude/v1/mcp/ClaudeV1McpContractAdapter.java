@@ -5,6 +5,8 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.skillpilot.backend.ai.CoachToolFacade;
+import com.skillpilot.backend.ai.ConversationLanguageGuidance;
+import com.skillpilot.backend.ai.ExamAttemptGuidance;
 import com.skillpilot.backend.ai.ExamGradingGuidance;
 import com.skillpilot.backend.api.ActiveGoalRequest;
 import com.skillpilot.backend.api.FrontierGoal;
@@ -666,8 +668,10 @@ public class ClaudeV1McpContractAdapter {
                 batch also completes the memory goal, the same feedback question and answer close
                 both together; do not request a second confirmation or save memory mastery separately.
 
-                Exams: present the task without hints, solutions or partial answers, and state at
-                most the maximum score. Wait for a complete learner submission present in the current
+                Exams: present the whole task faithfully, translated into the conversation language
+                when it is written in another one, without hints, solutions or partial answers, and
+                state at most the maximum score. {{EXAM_ATTEMPT}}
+                Wait for a complete learner submission present in the current
                 conversation, including any spoken or written response, then call
                 get_skillpilot_exam_evaluation. Assess criterion by criterion; the sample solution
                 does not prescribe wording, and an equivalent correct method earns full credit. Fix
@@ -681,8 +685,11 @@ public class ClaudeV1McpContractAdapter {
                 invite questions or a choice to continue or retry. Do not begin another task or goal
                 until the learner explicitly chooses to.
 
-                Answer in the learner's language; pass "de" or "en" as the language argument.
-                """ + (completionEnabled ? """
+                {{CONVERSATION_LANGUAGE}} Pass "de" or "en" as the language argument when the
+                conversation language is German or English.
+                """.replace("{{EXAM_ATTEMPT}}", ExamAttemptGuidance.EN)
+                .replace("{{CONVERSATION_LANGUAGE}}", ConversationLanguageGuidance.EN)
+                + (completionEnabled ? """
 
                 Assessment completion route: when context.levelCompletion is present, use its
                 exact backend statement and published choices. Section completion is scoped work
