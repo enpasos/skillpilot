@@ -24,7 +24,7 @@ The step ids of each rubric start with the prefix of the goal they assess, so th
 | Determinant of $N$ by elimination | **15/20, fail.** Has the other three goals but not the big formula. Finds $\det N = 3 - 9x$ and $x = \frac{1}{3}$ by elimination, which the item forbids, and lists no terms. Earns none of the five points. | — |
 | Cofactors replaced by elimination | — | **15/20, fail.** Has the formula for $A^{-1}$, Cramer's rule and volumes but not cofactors. Finds $\det K = -4s - 2$ and $s = -\frac{1}{2}$ by elimination, which the item does not accept, and gives no signs, minors or check along row 2. Earns none of the five points. |
 | Inverse by the cofactor matrix without its transpose | — | **16/20, fail.** Has cofactors but not the formula for $A^{-1}$. Computes the nine cofactors and $\det A = 7$, writes $A^{-1} = \frac{1}{7}C$ without the transpose, checks $0 \cdot 5 + 1 \cdot (-3) + 3 \cdot 1 = 0$ without naming a matrix, and takes $C_{12} = 6$ for entry $(1, 2)$ of $A_t^{-1}$, which is never $0$. Earns only the point for the cofactors. |
-| Cramer's rule replaced by elimination | — | **15/20, fail.** Has cofactors, the inverse and volumes but not Cramer's rule. Solves the system by elimination, which the item forbids, and states the rule without a reason. Earns none of the five points. |
+| Cramer's rule replaced by elimination | — | **15/20, fail.** Has cofactors, the inverse and volumes but not Cramer's rule. Solves the system by elimination, which the item forbids, finds $c = \frac{5}{2}$ from those values, which the rubric does not accept, and states the rule without a reason. Earns none of the five points. |
 | Areas by lengths and angles | — | **15/20, fail.** Has the other three goals but not volumes. Finds the area of the triangle from a base and a height, which the item forbids, gives one value of $y$ by a sketch, and computes new determinants for the slid and the stretched box without reading them as volumes. Earns none of the five points. |
 | Properties left out | **15/20, fail.** Item 1 is missing. | — |
 | Elimination left out | **15/20, fail.** Item 2 is missing. | — |
@@ -61,6 +61,7 @@ Each step with a refusal is tried in the lower-route row of its goal above. A re
 | `inv-entry` | $C_{12}$ in place of $C_{21}$, or elimination | Inverse by the cofactor matrix without its transpose |
 | `cramer-x3` | elimination | Cramer's rule replaced by elimination |
 | `cramer-x1` | elimination | Cramer's rule replaced by elimination |
+| `cramer-backward` | values of $x_1$ and $x_3$ from elimination | Cramer's rule replaced by elimination |
 | `cramer-reason` | the rule without a reason | Cramer's rule replaced by elimination |
 | `vol-triangle` | lengths and angles | Areas by lengths and angles |
 | `vol-backward` | one value alone | Areas by lengths and angles |
