@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 2,
+  "deckId": "us_skillpilot_linear_algebra_u11",
+  "title": "Recall differential equations and Markov matrices",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "cards": [
+    {
+      "id": "dcac3d83-b0b9-5006-85c1-60e83107d819",
+      "front": "What is the rate of change of $Ce^{\\lambda t}$, and what does the sign of $\\lambda$ say about $e^{\\lambda t}$ as $t$ grows?",
+      "back": "$\\lambda Ce^{\\lambda t}$, so $y = Ce^{\\lambda t}$ solves $\\frac{dy}{dt} = \\lambda y$ with $y(0) = C$. For $\\lambda > 0$ the exponential grows without bound, for $\\lambda < 0$ it decays toward $0$, and for $\\lambda = 0$ it stays $1$.",
+      "originGoalIds": [
+        "afffbbf4-e144-5585-a4d7-1ad9d4d094be"
+      ],
+      "tags": [
+        "goal:afffbbf4-e144-5585-a4d7-1ad9d4d094be"
+      ]
+    },
+    {
+      "id": "ea8b0d14-58a0-5687-b44a-3609786e6445",
+      "front": "How do you solve $\\frac{d\\mathbf{u}}{dt} = A\\mathbf{u}$ from $\\mathbf{u}(0)$ when $A$ has $n$ independent eigenvectors?",
+      "back": "Each eigenvector $\\mathbf{x}$ with its eigenvalue $\\lambda$ gives the solution $e^{\\lambda t}\\mathbf{x}$. Write $\\mathbf{u}(0) = c_1\\mathbf{x}_1 + \\dots + c_n\\mathbf{x}_n = S\\mathbf{c}$; then $\\mathbf{u}(t) = c_1e^{\\lambda_1t}\\mathbf{x}_1 + \\dots + c_ne^{\\lambda_nt}\\mathbf{x}_n$.",
+      "originGoalIds": [
+        "c8f5b75c-f131-59d1-9ab7-19293ceb0310"
+      ],
+      "tags": [
+        "goal:c8f5b75c-f131-59d1-9ab7-19293ceb0310"
+      ]
+    },
+    {
+      "id": "44d579b2-b29f-5630-bf71-388882849e0d",
+      "front": "For real eigenvalues and $n$ independent eigenvectors, when do the solutions of $\\frac{d\\mathbf{u}}{dt} = A\\mathbf{u}$ decay, settle or blow up?",
+      "back": "All decay to $\\mathbf{0}$ when every eigenvalue is negative. All approach a steady state when one eigenvalue is $0$ and the others are negative. A start with a part along an eigenvector of a positive eigenvalue blows up. A $2 \\times 2$ matrix with real eigenvalues has two negative ones exactly when its trace is negative and its determinant positive.",
+      "originGoalIds": [
+        "c8f5b75c-f131-59d1-9ab7-19293ceb0310"
+      ],
+      "tags": [
+        "goal:c8f5b75c-f131-59d1-9ab7-19293ceb0310"
+      ]
+    },
+    {
+      "id": "e95d2a9d-396e-5f42-9c8a-5c754d268659",
+      "front": "What is $e^{At}$ for $A = S\\Lambda S^{-1}$, and what does it do?",
+      "back": "$e^{At} = Se^{\\Lambda t}S^{-1}$, with $e^{\\lambda_1t}, \\dots, e^{\\lambda_nt}$ on the diagonal of $e^{\\Lambda t}$. It takes every start to the solution, $\\mathbf{u}(t) = e^{At}\\mathbf{u}(0)$; it is $I$ at $t = 0$, and its inverse is $e^{-At}$.",
+      "originGoalIds": [
+        "4e903d7a-e396-59e6-9de0-4f45f1349fdd"
+      ],
+      "tags": [
+        "goal:4e903d7a-e396-59e6-9de0-4f45f1349fdd"
+      ]
+    },
+    {
+      "id": "f91b296b-b712-5e1d-a53f-d2f0198be11f",
+      "front": "Which $2 \\times 2$ system replaces $y'' + by' + ky = 0$, and what are its solutions when $\\lambda^2 + b\\lambda + k = 0$ has two different real roots?",
+      "back": "With $\\mathbf{u} = (y', y)$: $\\frac{d\\mathbf{u}}{dt} = \\begin{bmatrix} -b & -k \\\\ 1 & 0 \\end{bmatrix}\\mathbf{u}$. Its eigenvalues are the roots $\\lambda_1$ and $\\lambda_2$, and $y = c_1e^{\\lambda_1t} + c_2e^{\\lambda_2t}$.",
+      "originGoalIds": [
+        "350ff224-daf5-5e61-89ca-733917cf3659"
+      ],
+      "tags": [
+        "goal:350ff224-daf5-5e61-89ca-733917cf3659"
+      ]
+    },
+    {
+      "id": "a2b79042-a7e3-58d8-b1c6-22ecc985a35b",
+      "front": "Why does a Markov matrix $A$ have the eigenvalue $1$, and what is the steady state of $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$?",
+      "back": "Its columns add up to $1$, so the rows of $A - I$ add up to the zero row and $A - I$ is singular. When $1$ is a simple eigenvalue, the other eigenvalues are smaller than $1$ in size and $A$ has $n$ independent eigenvectors, or when all entries are positive, $\\mathbf{u}_k$ approaches the eigenvector for $1$ scaled to the total of $\\mathbf{u}_0$.",
+      "originGoalIds": [
+        "570b3dce-c660-5ec6-8304-1440db235f70",
+        "f9aa65c8-7221-53d4-b9be-56419fe71eb1"
+      ],
+      "tags": [
+        "goal:570b3dce-c660-5ec6-8304-1440db235f70",
+        "goal:f9aa65c8-7221-53d4-b9be-56419fe71eb1"
+      ]
+    }
+  ]
+}

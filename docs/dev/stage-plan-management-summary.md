@@ -21,6 +21,46 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 29. November 2026, 17:58 MEZ – Kurs Lineare Algebra: Einheiten U11 und U12
+
+Teil III des Kurses beginnt. U11 folgt Vorlesung 23 und Vorlesung 24 bis 35:13, wo die Fourier-Reihe beginnt. U12 folgt den Vorlesungen 25 und 27 und Vorlesung 28 bis 11:14, wo ähnliche Matrizen beginnen. Der Product Owner hat entschieden, bis zum Fable-Reset mit Opus weiterzubauen und Codex überall einzusetzen, wo es sinnvoll ist. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Entscheidungen.**
+- **U11 · Differential equations and Markov matrices:** sechs Ziele.
+  - Ein eigenes Vorbereitungsziel zur Exponentialfunktion: Der Kurs setzt keine Analysis voraus. Er nennt die drei benutzten Tatsachen (Änderungsrate, Linearität, Eindeutigkeit) und verwendet sie ohne Beweis.
+  - $d\mathbf u/dt = A\mathbf u$ samt Langzeitverhalten.
+  - Die Matrixexponentielle.
+  - Gleichungen zweiter Ordnung.
+  - Markov-Matrizen und der stationäre Zustand.
+- **U12 · Symmetric and positive definite matrices:** fünf Ziele.
+  - Eigenwerte symmetrischer Matrizen und $A = Q\Lambda Q^{\mathrm T}$.
+  - Vorzeichen der Pivots.
+  - Positiv definite Matrizen prüfen und bauen.
+  - Die Ellipse $\mathbf x^{\mathrm T}A\mathbf x = 1$.
+  - Minima gibt es nur für quadratische Formen, über die quadratische Ergänzung aus U10.
+- **Ohne Video und ohne komplexe Eigenwerte:** Kein Zieltext verlangt eine Vorlesungsstelle. Komplexe Eigenwerte kommen erst in der Fourier-Einheit.
+
+**Zur Sichtung.** Jede Einheit hat einen Einstieg, ein Deck mit sechs Karten und zwei Abschlussaufgaben, die Entwurf bleiben. U12 hat eine eigene Figur, die Ellipse mit ihren Achsen. Codex hat die zehn Lernzielbilder der übrigen Verständnisziele erzeugt und unter eigener Qualitätssicherung geprüft; Claude hat sechs davon nachgerechnet. Die Bewertungsproben und die Nähe zu MIT-Stellen stehen in `unit-11-quality.md` und `unit-12-quality.md`.
+
+**Nachweise.** Gebaut hat Opus, unabhängig geprüft hat ein schreibgeschützter Codex-Lauf. Sein Urteil war „übernehmen mit Änderungen“; alle sechs Pflichtbefunde sind eingearbeitet.
+- **Keine vorgegebenen Formeln:** Die Aufgaben geben die Matrixexponentielle und die Zerlegung $\lambda_1P_1 + \lambda_2P_2$ nicht mehr vor. Die Lernenden leiten sie her.
+- **Neue Gewichte:** Die Gewichte sind so verteilt, dass jede Einreichung aus der Prüfung durchfällt.
+- **Voraussetzungen:** Allgemeine Aussagen nennen ihre Voraussetzungen.
+- **Neue Zahlen:** Zwei Normalenvektoren, ein Beispiel mit doppeltem Eigenwert und eine quadratische Form gingen durch Vorzeichen, Spiegelung oder Verschiebung aus MIT-Material hervor und haben neue Zahlen.
+- **Zusammengelegt:** Das Bauen positiv definiter Matrizen gehört jetzt zum Ziel „Test and build positive definite matrices“, weil es sich allein nicht schützen ließ.
+
+Es bestehen:
+- die Formelprüfung (Grenzen 477 und 567) und die Formeldarstellung (15.057 Formeln im Text, 251 abgesetzte);
+- die Einheitenprüfung (16 Einheiten, kein Befund);
+- die Kursprüfung: kein Problem; in jeder Aufgabe fällt durch, wer ein Ziel auslässt, und zwei kleine Fehler bestehen;
+- die Schemata und die Prüfung der Vorlesungsintervalle (72 Links);
+- `ExamLatexStorageConventionsTest` und `MitOcwFrontierWalkthroughTest`;
+- die Bildprüfung für alle 87 Kursbilder.
+
+Die Verwandlungsprüfung (91 Kursmatrizen gegen 254 MIT-Matrizen, dazu Vektoren gegen alle Spalten und Zeilen) findet keinen offenen Fall. Die Lizenzprüfung findet nur Vorlesungstitel.
+
+**Integration offen.** [PR #267](https://github.com/enpasos/skillpilot/pull/267). Bis #265 und #266 gemergt sind, enthält der PR auch deren Änderungen.
+
 ## 29. November 2026, 16:44 MEZ – Kurs Lineare Algebra: Abschlusseinheit und Prüfung zu Teil II
 
 Mit dieser Einheit ist Teil II des Kurses vollständig, also die Vorlesungen 14 bis 22 mit der Wiederholungsvorlesung 24b. Der Product Owner hat den Zuschnitt am 29. November freigegeben. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
