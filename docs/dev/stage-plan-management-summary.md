@@ -21,6 +21,24 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 29. November 2026, 09:01 MEZ – Bildprüfung für die Zielbilder eigenständiger Kurse
+
+Der Product Owner hat Codex am 29. November beauftragt, die Zielbilder des Kurses Lineare Algebra zu erzeugen, parallel zum Bau von U7 und U8. Beim ersten Bild fand Codex einen Fehler der CI-Prüfung `check:goal-visualization-assets`: Sie las nur die Gymnasialkataloge. Ein Rasterbild eines eigenständigen Kurses, das die Bereitstellung aus dem Kursordner kopiert, galt deshalb in beiden Laufzeitkopien als verwaist; die CI wäre mit dem ersten Kursbild rot geworden. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Zur Sichtung.**
+- **Kursordner:** Die Prüfung findet die Kursordner wie die Bereitstellung (`<Kurs>/static/assets/goal-visualizations/`).
+- **Verlinkung:** Für die Kursziele gelten dieselben Regeln wie im Gymnasium: ein primäres Zielbild je Ziel, Kennung gleich der Ziel-ID, Alternativtext und Prüfstatus.
+- **Kopien:** Das Bild im Kursordner und seine beiden Laufzeitkopien müssen bytegleich sein.
+- **Gemeinsame Figuren:** Eine Kursfigur darf mehreren Zielen dienen, wie die Graphenfigur dreien.
+- **Verwaiste Bilder:** Ein Rasterbild ohne Link ist auch im Kursordner verwaist.
+- **Tests:** Vier Testfälle mit kleinen Beispielordnern laufen im selben npm-Befehl vor der Prüfung, also in der CI und in `run_ci.sh`.
+
+Die Gymnasialregeln sind unverändert.
+
+**Nachweise.** Die vier Testfälle bestehen. Die erweiterte Prüfung besteht für die sechs vorhandenen Figuren des Kurses, mit Laufzeitkopien wie nach der Bereitstellung. Die Abschlüsse von #255 bis #258 sind in diesem PR nachgetragen.
+
+**Integration offen.** [PR #260](https://github.com/enpasos/skillpilot/pull/260).
+
 ## 29. November 2026, 06:52 MEZ – Kurs Lineare Algebra: Abschlusseinheit und Prüfung zu Teil I
 
 Mit dieser Einheit ist Teil I des Kurses vollständig, also die Vorlesungen 1 bis 13 von MIT 18.06. Der Product Owner hat den Zuschnitt am 29. November freigegeben. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
@@ -45,7 +63,7 @@ Mit dieser Einheit ist Teil I des Kurses vollständig, also die Vorlesungen 1 bi
 
 Die Lizenzprüfung gegen 804 Quellen findet keine gemeinsame Wortfolge, nur zwei Ziffernfolgen aus Nullen in Matrizen.
 
-**Integration offen.** [PR #258](https://github.com/enpasos/skillpilot/pull/258). Bis #256 und #257 gemergt sind, enthält der PR auch deren Änderungen.
+**Integration abgeschlossen.** [PR #258](https://github.com/enpasos/skillpilot/pull/258) kam am 29. November 2026 um 08:02 MEZ über den Merge-Commit `caa54332f1` auf `main`; der PR-Stand `a9a324afae` ist darin enthalten. Die PR-CI bestand mit 24 Prüfungen, eine optionale wurde übersprungen. Der vollständige Lauf auf diesem Merge-Commit bestand um 08:59 MEZ mit 14 von 14 Jobs in 56 Minuten ([Lauf 46236199737](https://github.com/enpasos/skillpilot/actions/runs/46236199737)).
 
 ## 29. November 2026, 06:40 MEZ – Kurs Lineare Algebra: Lernen ohne Video
 
@@ -61,7 +79,7 @@ Der Product Owner hat am 29. November bemerkt, dass der Kurs zu stark an die Vid
 
 **Nachweise.** Die Formelprüfung besteht, und die Grenzen 477 und 567 der Gymnasialkataloge halten. Die Formeldarstellung besteht mit 4.745 Formeln im Text und 96 abgesetzten. Ebenso bestehen `test_course_formulas.py`, die Projektion der Lernkarte, die Einheitenprüfung (acht Einheiten, kein Befund), das Laufzeitschema (kein Fehler), die Kursprüfung (kein Problem), `ExamLatexStorageConventionsTest` (3 von 3) und `MitOcwFrontierWalkthroughTest` (4 von 4).
 
-**Integration offen.** [PR #257](https://github.com/enpasos/skillpilot/pull/257). Bis #256 gemergt ist, enthält der PR auch dessen Änderungen.
+**Integration abgeschlossen.** [PR #257](https://github.com/enpasos/skillpilot/pull/257) kam am 29. November 2026 um 07:52 MEZ über den Merge-Commit `a4ba141526` auf `main`; der PR-Stand `42ff1bd221` ist darin enthalten. Die PR-CI bestand mit 24 Prüfungen, eine optionale wurde übersprungen. Den Lauf auf dem Merge-Commit brach der folgende Merge ab. Der vollständige Lauf auf `main` mit diesem Paket bestand um 08:59 MEZ auf `caa54332f1` mit 14 von 14 Jobs in 56 Minuten ([Lauf 46236199737](https://github.com/enpasos/skillpilot/actions/runs/46236199737)).
 
 ## 29. November 2026, 05:20 MEZ – MIT 18.06: alte Kartendecks nicht mehr abrufbar
 
@@ -77,9 +95,9 @@ Betroffen sind die Dateien `mit_ocw_18_06_ch1_deck.json` bis `mit_ocw_18_06_ch10
 
 **Nachweise.** Gebaut hat Codex, gelesen und übernommen hat Claude. Bei Codex bestanden 19 Backend-Tests, beide Paket-Selbsttests, der Paket-Isolationstest, TypeScript, ESLint, die globale Schemaprüfung über 119.143 JSON-Dateien und acht Symlink-Tests. Die damals fünf aktuellen Kursdecks waren nach zwei Kopierläufen bytegleich vorhanden. Auf dem Stand mit dem aktuellen `main` bestanden bei Claude `DeckResourceServiceTest` (14 von 14) und die drei neuen Tests. Die übrigen Fälle von `LandscapeServiceTest` brauchen Gymnasium-Dateien, die im verkürzten Arbeitsordner fehlen; sie laufen in der CI.
 
-**Integration offen.** [PR #256](https://github.com/enpasos/skillpilot/pull/256).
+**Integration abgeschlossen.** [PR #256](https://github.com/enpasos/skillpilot/pull/256) kam am 29. November 2026 um 07:17 MEZ über den Merge-Commit `8031f2d5a2` auf `main`; der PR-Stand `d6ac5a74d9` ist darin enthalten. Die PR-CI bestand mit 24 Prüfungen, eine optionale wurde übersprungen. Den Lauf auf dem Merge-Commit brach der folgende Merge ab. Der vollständige Lauf auf `main` mit diesem Paket bestand um 08:59 MEZ auf `caa54332f1` mit 14 von 14 Jobs in 56 Minuten ([Lauf 46236199737](https://github.com/enpasos/skillpilot/actions/runs/46236199737)).
 
-## 29. November 2026, 01:45 MEZ – Kurs Lineare Algebra: Einheiten U6 und U6b
+## 29. November 2026, 01:40 MEZ – Kurs Lineare Algebra: Einheiten U6 und U6b
 
 Der Kurs Lineare Algebra deckt jetzt die Vorlesungen 1 bis 12 von MIT 18.06 ab, also den Stoff von Teil I. Nur die Wiederholungsvorlesung 13 fehlt noch. Der Product Owner hat die Fortsetzung nach dem Kursplan am 28. November beauftragt. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
 
@@ -116,7 +134,7 @@ Der Kurs Lineare Algebra deckt jetzt die Vorlesungen 1 bis 12 von MIT 18.06 ab, 
   - `ExamLatexStorageConventionsTest` und `MitOcwFrontierWalkthroughTest`
   - die Bereitstellung der Bilder
 
-**Integration offen.** [PR #255](https://github.com/enpasos/skillpilot/pull/255).
+**Integration abgeschlossen.** [PR #255](https://github.com/enpasos/skillpilot/pull/255) kam am 29. November 2026 um 05:14 MEZ über den Merge-Commit `659f9f2f1f` auf `main`; der PR-Stand `0fd2243ded` ist darin enthalten. Die PR-CI bestand mit 19 Prüfungen, eine optionale wurde übersprungen. Der vollständige Lauf auf dem Merge-Commit bestand um 06:12 MEZ mit 14 von 14 Jobs in 58 Minuten ([Lauf 46223906340](https://github.com/enpasos/skillpilot/actions/runs/46223906340)).
 
 ## 28. November 2026, 12:20 MEZ – Kurs Lineare Algebra: Einheiten U4 und U5
 
