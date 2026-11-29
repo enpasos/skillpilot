@@ -5,8 +5,11 @@ import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import com.skillpilot.backend.controller.DeckDataController;
 import com.skillpilot.backend.curriculumpackage.PackageCurriculumResourceState;
 import com.skillpilot.backend.landscape.LandscapeProperties;
+import java.net.URL;
+import java.net.URLClassLoader;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.charset.StandardCharsets;
@@ -15,7 +18,9 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
+import org.springframework.core.io.ClassPathResource;
 import org.springframework.core.io.Resource;
+import org.springframework.http.HttpStatus;
 
 class DeckResourceServiceTest {
 
@@ -145,6 +150,56 @@ class DeckResourceServiceTest {
         assertThat(service.resolveDeckResource("/data/linked_regression_deck.de.json").getFile().toPath())
                 .isEqualTo(link);
         assertThat(service.resolveDeckResource("/data/directory_only_regression_deck.de.json")).isNull();
+    }
+
+    @Test
+    void retiredMitDecksAreUnavailableInLiveAndPinnedRepositoryModes() throws Exception {
+        Path deckDir = tempDir.resolve("US/MIT_OCW/json");
+        String current = "us_skillpilot_linear_algebra_u1_deck.en.json";
+        String neighboring = "mit_ocw_18_06_ch11_deck.json";
+        writeDeck(deckDir.resolve(current));
+        writeDeck(deckDir.resolve(neighboring));
+        var retired = new java.util.ArrayList<String>();
+        for (int chapter = 1; chapter <= 10; chapter++) {
+            for (String suffix : new String[]{"_deck.json", "_deck_en.json"}) {
+                String fileName = "mit_ocw_18_06_ch" + chapter + suffix;
+                writeDeck(deckDir.resolve(fileName));
+                retired.add(fileName);
+            }
+        }
+
+        DeckResourceService live = repositoryService(tempDir);
+        DeckResourceService pinned = repositoryService(tempDir);
+        pinned.pinRuntimeGeneration();
+        for (DeckResourceService service : new DeckResourceService[]{live, pinned}) {
+            DeckDataController controller = new DeckDataController(service);
+            for (String fileName : retired) {
+                assertThat(service.resolveDeckResource("old-goal", "/data/" + fileName)).isNull();
+                assertThat(controller.getDeck(fileName).getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
+            }
+            assertThat(controller.getDeck(current).getStatusCode()).isEqualTo(HttpStatus.OK);
+            assertThat(controller.getDeck(neighboring).getStatusCode()).isEqualTo(HttpStatus.OK);
+        }
+    }
+
+    @Test
+    void retiredMitDeckCannotFallBackToAnOldClasspathCopy() throws Exception {
+        String retired = "mit_ocw_18_06_ch1_deck.json";
+        String current = "us_skillpilot_linear_algebra_u1_deck.en.json";
+        Path classpath = tempDir.resolve("classpath");
+        writeDeck(classpath.resolve("static/data").resolve(retired));
+        writeDeck(classpath.resolve("static/data").resolve(current));
+        DeckDataController controller = new DeckDataController(repositoryService(tempDir.resolve("empty")));
+        Thread thread = Thread.currentThread();
+        ClassLoader original = thread.getContextClassLoader();
+        try (var testLoader = new URLClassLoader(new URL[]{classpath.toUri().toURL()}, original)) {
+            thread.setContextClassLoader(testLoader);
+            assertThat(new ClassPathResource("static/data/" + retired).exists()).isTrue();
+            assertThat(controller.getDeck(retired).getStatusCode()).isEqualTo(HttpStatus.NOT_FOUND);
+            assertThat(controller.getDeck(current).getStatusCode()).isEqualTo(HttpStatus.OK);
+        } finally {
+            thread.setContextClassLoader(original);
+        }
     }
 
     private Path writeDeck(Path file) throws Exception {

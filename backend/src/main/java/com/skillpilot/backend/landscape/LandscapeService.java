@@ -40,6 +40,7 @@ public class LandscapeService {
     private static final Path RETAINED_GYMNASIUM_INPUT_PATH = GYMNASIUM_PATH.resolve("input");
     // Retired from the runtime on 28 November 2026. Its bytes stay unchanged because sealed
     // goal-evidence capsules of 10 October 2026 link them; the course is no live landscape.
+    private static final String RETIRED_MIT_18_06_LANDSCAPE_ID = "2735b190-d8f0-5122-98a3-2e876447b4f2";
     private static final Path RETIRED_MIT_18_06_LANDSCAPE_PATH = Path.of(
             "US", "MIT_OCW", "json", "US_MAS_U_MIT_OCW_18_06.en.json");
     private static final int SUPPORTED_SOURCE_GOAL_CLOSURE_REGISTRY_VERSION = 1;
@@ -820,6 +821,11 @@ public class LandscapeService {
                     SkillLandscape landscape = objectMapper.treeToValue(root, SkillLandscape.class);
                     if (!StringUtils.hasText(landscape.getLandscapeId())) {
                         log.warn("Skipping landscape without id: {}", file);
+                        continue;
+                    }
+
+                    // The configured scan root may be narrower than the curricula directory.
+                    if (RETIRED_MIT_18_06_LANDSCAPE_ID.equals(landscape.getLandscapeId())) {
                         continue;
                     }
 
