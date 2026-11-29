@@ -34,6 +34,9 @@ const LANDSCAPE_JSON_FILE_PATTERN = /\.json$/i
 const APP_ROOT = fileURLToPath(new URL('.', import.meta.url))
 const REPO_ROOT = path.resolve(APP_ROOT, '..')
 const CURRICULA_ROOT = path.resolve(REPO_ROOT, 'curricula')
+const RETIRED_MIT_COURSE_DIRECTORY_SUFFIX = path.sep + path.join('US', 'MIT_OCW', 'json')
+const RETIRED_MIT_LANDSCAPE_FILENAME = 'US_MAS_U_MIT_OCW_18_06.en.json'
+const RETIRED_MIT_DECK_PATTERN = /^mit_ocw_18_06_ch(?:[1-9]|10)_deck(?:_en)?\.json$/u
 const CANONICAL_GYMNASIUM_ROOT = path.resolve(CURRICULA_ROOT, 'DE', 'Gymnasium', 'canonical')
 const COMPOSITION_VIEW_ROOT = path.resolve(CURRICULA_ROOT, 'DE', 'Gymnasium', 'composition-views')
 const SEMANTIC_ATOMICITY_ROOT = path.resolve(CURRICULA_ROOT, 'DE', 'Gymnasium', 'quality', 'semantic-atomicity')
@@ -283,7 +286,10 @@ const resolveDeckAbsolutePath = (candidatePath: string): string | null => {
   const absolutePath = path.resolve(REPO_ROOT, sanitizedPath)
   if (!isPathInside(absolutePath, CURRICULA_ROOT)) return null
   if (path.basename(path.dirname(absolutePath)) !== 'json') return null
-  if (!DECK_FILE_PATTERN.test(path.basename(absolutePath))) return null
+  const fileName = path.basename(absolutePath)
+  if (!DECK_FILE_PATTERN.test(fileName)) return null
+  if (RETIRED_MIT_DECK_PATTERN.test(fileName)
+    && path.dirname(absolutePath).endsWith(RETIRED_MIT_COURSE_DIRECTORY_SUFFIX)) return null
   return absolutePath
 }
 
@@ -298,6 +304,8 @@ const resolveLandscapeAbsolutePath = (candidatePath: string): string | null => {
   const fileName = path.basename(absolutePath)
   if (!LANDSCAPE_JSON_FILE_PATTERN.test(fileName)) return null
   if (DECK_FILE_PATTERN.test(fileName)) return null
+  if (fileName === RETIRED_MIT_LANDSCAPE_FILENAME
+    && path.dirname(absolutePath).endsWith(RETIRED_MIT_COURSE_DIRECTORY_SUFFIX)) return null
 
   return absolutePath
 }
@@ -532,12 +540,8 @@ const collectDeckFiles = async (directory: string, result: string[]): Promise<vo
     }
 
     if (!entry.isFile()) continue
-    if (path.basename(path.dirname(absolutePath)) !== 'json') continue
-    if (!DECK_FILE_PATTERN.test(entry.name)) continue
-    if (!isPathInside(absolutePath, CURRICULA_ROOT)) continue
-
-    const relativeToRepo = path.relative(REPO_ROOT, absolutePath)
-    result.push(toPosixPath(relativeToRepo))
+    const relativePath = toPosixPath(path.relative(REPO_ROOT, absolutePath))
+    if (resolveDeckAbsolutePath(relativePath)) result.push(relativePath)
   }
 }
 
@@ -928,10 +932,8 @@ const collectLandscapeFiles = async (directory: string, result: string[]): Promi
     }
 
     if (!entry.isFile()) continue
-    if (path.basename(path.dirname(absolutePath)) !== 'json') continue
-    if (!LANDSCAPE_JSON_FILE_PATTERN.test(entry.name)) continue
-    if (DECK_FILE_PATTERN.test(entry.name)) continue
-    if (!isPathInside(absolutePath, CURRICULA_ROOT)) continue
+    const relativePath = toPosixPath(path.relative(REPO_ROOT, absolutePath))
+    if (!resolveLandscapeAbsolutePath(relativePath)) continue
 
     try {
       const content = await fs.readFile(absolutePath, 'utf8')
@@ -941,8 +943,7 @@ const collectLandscapeFiles = async (directory: string, result: string[]): Promi
       continue
     }
 
-    const relativeToRepo = path.relative(REPO_ROOT, absolutePath)
-    result.push(toPosixPath(relativeToRepo))
+    result.push(relativePath)
   }
 }
 
@@ -2272,6 +2273,18 @@ const deckEditorDevPlugin = (useLocalApiProxy: boolean) => ({
   configureServer(server: ViteDevServer) {
     server.middlewares.use((req: IncomingMessage, res: ServerResponse, next: (err?: unknown) => void) => {
       const requestUrl = new URL(req.url ?? '/', 'http://localhost')
+      let requestPath: string
+      try {
+        requestPath = path.posix.normalize(decodeURI(requestUrl.pathname))
+      } catch {
+        next()
+        return
+      }
+      if (path.posix.dirname(requestPath) === '/data'
+          && RETIRED_MIT_DECK_PATTERN.test(path.posix.basename(requestPath))) {
+        sendJson(res, 404, { error: 'Deck not found.' })
+        return
+      }
       if (
         !requestUrl.pathname.startsWith('/__deck-editor')
         && !requestUrl.pathname.startsWith('/__graph-editor')

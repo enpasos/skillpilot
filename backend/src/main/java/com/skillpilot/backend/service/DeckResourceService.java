@@ -24,6 +24,9 @@ public class DeckResourceService {
     private static final Pattern DECK_FILENAME_PATTERN = Pattern.compile(
             "^[A-Za-z0-9._-]+(?:_deck|_flashcards_[A-Za-z0-9._-]+)(?:[._][a-z]{2})?\\.json$",
             Pattern.CASE_INSENSITIVE);
+    // These 20 former public decks remain in the repository as source evidence.
+    private static final Pattern RETIRED_MIT_DECK_FILENAME = Pattern.compile(
+            "mit_ocw_18_06_ch(?:[1-9]|10)_deck(?:_en)?\\.json");
     private static final long INDEX_REFRESH_INTERVAL_MS = 2_000L;
 
     private final LandscapeProperties landscapeProperties;
@@ -148,7 +151,7 @@ public class DeckResourceService {
         }
 
         String fileName = extractFileName(normalized);
-        if (fileName == null || !DECK_FILENAME_PATTERN.matcher(fileName).matches()) {
+        if (fileName == null || !isRuntimeDeckFileName(fileName)) {
             return null;
         }
         Map<String, byte[]> pinned = pinnedDecks;
@@ -244,7 +247,7 @@ public class DeckResourceService {
                     .filter(this::isDeckSourceFile)
                     .forEach(path -> {
                         String fileName = path.getFileName().toString();
-                        if (!DECK_FILENAME_PATTERN.matcher(fileName).matches()) {
+                        if (!isRuntimeDeckFileName(fileName)) {
                             return;
                         }
                         Path normalized = path.toAbsolutePath().normalize();
@@ -258,6 +261,11 @@ public class DeckResourceService {
             log.warn("Could not index deck files under {}", curriculaRoot, e);
         }
         return Map.copyOf(index);
+    }
+
+    private static boolean isRuntimeDeckFileName(String fileName) {
+        return DECK_FILENAME_PATTERN.matcher(fileName).matches()
+                && !RETIRED_MIT_DECK_FILENAME.matcher(fileName).matches();
     }
 
     private boolean isDeckSourceFile(Path path) {

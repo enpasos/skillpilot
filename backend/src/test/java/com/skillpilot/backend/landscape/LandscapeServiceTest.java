@@ -55,6 +55,34 @@ class LandscapeServiceTest {
         }
 
         @Test
+        void retiredMitCourseStaysOutOfRuntimeWhenTheRepositoryRootIsScoped(@TempDir Path curriculaDir)
+                        throws Exception {
+                Path mitRoot = curriculaDir.resolve("US/MIT_OCW");
+                Path json = Files.createDirectories(mitRoot.resolve("json"));
+                String retiredId = "2735b190-d8f0-5122-98a3-2e876447b4f2";
+                String currentId = "3bdc6a37-9468-50ab-aee4-0a6180db477b";
+                String landscape = """
+                        {"landscapeId":"%s","title":"Fixture","goals":[{"id":"%s","title":"Goal","contains":[]}]}
+                        """;
+                Files.writeString(json.resolve("US_MAS_U_MIT_OCW_18_06.en.json"),
+                        landscape.formatted(retiredId, "retired-goal"));
+                Files.writeString(json.resolve("current.en.json"), landscape.formatted(currentId, "current-goal"));
+
+                for (Path root : List.of(curriculaDir, mitRoot, json)) {
+                        LandscapeProperties properties = new LandscapeProperties();
+                        properties.setDirectory(Path.of("").toAbsolutePath().relativize(root).toString());
+                        LandscapeService service = new LandscapeService(properties, new ObjectMapper());
+                        service.pinRuntimeGeneration();
+
+                        assertThat(service.getAll()).extracting(SkillLandscape::getLandscapeId)
+                                .containsExactly(currentId);
+                        assertThat(service.getById(retiredId)).isNull();
+                        assertThat(service.getClosure(retiredId, "en")).isEmpty();
+                        assertThat(service.getLandscapeIdForGoal("retired-goal")).isNull();
+                }
+        }
+
+        @Test
         void deliveredCourseKeepsTheCoverageStatementOfItsUnitLayer(@TempDir Path curriculaDir) throws Exception {
                 Path course = Files.createDirectories(curriculaDir.resolve("Course"));
                 Files.writeString(course.resolve("course.json"), """
