@@ -21,6 +21,38 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 29. November 2026, 06:40 MEZ – Kurs Lineare Algebra: Lernen ohne Video
+
+Der Product Owner hat am 29. November bemerkt, dass der Kurs zu stark an die Videos gebunden war. 56 Zielbeschreibungen von U0 bis U6b endeten mit einer Anweisung, eine Stelle der Vorlesung anzusehen („At 1:21 in Lecture 1, listen for …“); bei den Einstiegszielen hing sogar die Aufgabe daran. Der Coach lehrt aus diesen Texten. Seine Vorgabe: Der Kurs muss funktionieren, ohne dass der Lernende ein Video öffnet, und der Coach darf das nicht verlangen. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Entscheidungen.** Eine Zielbeschreibung lehrt, was ihre Aufgaben verlangen, mit einem eigenen Beispiel, und fordert nie dazu auf, ein Video zu öffnen. Die Vorlesungsstellen bleiben als freiwilliges Material an jedem Ziel, als Links mit Zeitintervall und Stichworten, und in der Vorlesungsübersicht.
+
+**Zur Sichtung.**
+- **Zielbeschreibungen:** In allen 56 ist der Videoabsatz entfernt. Jede behält ihre Erklärung und ihr eigenes Zahlenbeispiel. Aufgaben und Karten verwiesen schon vorher auf kein Video.
+- **Versprecher in Vorlesung 9:** Der Hinweis auf den dritten Vektor bei 28:07 steht jetzt in den Stichworten des Links auf diese Stelle.
+- **Kurstexte:** Kursbeschreibung, Wurzelziel, README und Vorlesungsübersicht sagen, dass die Videos freiwillig sind und der Kurs ohne sie funktioniert.
+- **Lizenzprüfung:** Das Prüfskript außerhalb des Repositorys fand aus einem Arbeitsordner das lokale MIT-Material nicht und meldete dann ein leeres Ergebnis. Es sucht das Material jetzt im Hauptordner und bricht ab, wenn es weniger als 100 Quellen findet. Neu gelaufen gegen 803 Quellen, teilt der Kurs keine Folge von acht Wörtern mit dem MIT-Material außer Vorlesungstiteln und der Lizenzadresse.
+
+**Nachweise.** Die Formelprüfung besteht, und die Grenzen 477 und 567 der Gymnasialkataloge halten. Die Formeldarstellung besteht mit 4.745 Formeln im Text und 96 abgesetzten. Ebenso bestehen `test_course_formulas.py`, die Projektion der Lernkarte, die Einheitenprüfung (acht Einheiten, kein Befund), das Laufzeitschema (kein Fehler), die Kursprüfung (kein Problem), `ExamLatexStorageConventionsTest` (3 von 3) und `MitOcwFrontierWalkthroughTest` (4 von 4).
+
+**Integration offen.** [PR #257](https://github.com/enpasos/skillpilot/pull/257). Bis #256 gemergt ist, enthält der PR auch dessen Änderungen.
+
+## 29. November 2026, 05:20 MEZ – MIT 18.06: alte Kartendecks nicht mehr abrufbar
+
+Nach PR #251 waren die 20 Kapiteldecks des früheren 18.06-Kurses über ihre öffentlichen Adressen weiter abrufbar. Codex hat das bei seiner Nachprüfung am 29. November gefunden und behoben. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Zur Sichtung.**
+- **Backend:** Es nimmt die 20 Decks nicht mehr in seinen Deckindex auf und lehnt sie im laufenden wie im festgeschriebenen Repository-Modus ab. Auch eine alte Kopie im Klassenpfad liefert es nicht mehr aus. Die alte Kursdatei überspringt es auch dann, wenn der Suchpfad enger ist als der Ordner `curricula`.
+- **Bereitstellung:** Der Python-Kopierschritt `scripts/deploy_decks.py` kopiert die Decks nicht mehr und entfernt alte Kopien aus `app/public/data` und `backend/src/main/resources/static/data`. Der TypeScript-Schritt tat das schon.
+- **Entwicklungsserver:** Er antwortet auf diese Adressen mit 404. Die Editoren lehnen Laden und Speichern der Originale ab.
+- **Prüfsummen:** Die gebundene Prüfsumme von `app/vite.config.ts` ist in beiden Paket-Smoke-Skripten und ihren Bereitschaftsrichtlinien nachgezogen.
+
+Betroffen sind die Dateien `mit_ocw_18_06_ch1_deck.json` bis `mit_ocw_18_06_ch10_deck.json` und `mit_ocw_18_06_ch1_deck_en.json` bis `mit_ocw_18_06_ch10_deck_en.json` in `curricula/US/MIT_OCW/json/`. Sie bleiben bytegleich im Repository, weil zwei versiegelte Nachweis-Kapseln vom 10. Oktober 2026 (Wirtschaft) mit 42 Verweisen auf sie zeigen. Keine Datei wird gelöscht.
+
+**Nachweise.** Gebaut hat Codex, gelesen und übernommen hat Claude. Bei Codex bestanden 19 Backend-Tests, beide Paket-Selbsttests, der Paket-Isolationstest, TypeScript, ESLint, die globale Schemaprüfung über 119.143 JSON-Dateien und acht Symlink-Tests. Die damals fünf aktuellen Kursdecks waren nach zwei Kopierläufen bytegleich vorhanden. Auf dem Stand mit dem aktuellen `main` bestanden bei Claude `DeckResourceServiceTest` (14 von 14) und die drei neuen Tests. Die übrigen Fälle von `LandscapeServiceTest` brauchen Gymnasium-Dateien, die im verkürzten Arbeitsordner fehlen; sie laufen in der CI.
+
+**Integration offen.** [PR #256](https://github.com/enpasos/skillpilot/pull/256).
+
 ## 29. November 2026, 01:45 MEZ – Kurs Lineare Algebra: Einheiten U6 und U6b
 
 Der Kurs Lineare Algebra deckt jetzt die Vorlesungen 1 bis 12 von MIT 18.06 ab, also den Stoff von Teil I. Nur die Wiederholungsvorlesung 13 fehlt noch. Der Product Owner hat die Fortsetzung nach dem Kursplan am 28. November beauftragt. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
