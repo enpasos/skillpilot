@@ -4,7 +4,8 @@ import crypto from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url))
-const repoRoot = path.resolve(scriptDir, '..')
+// The test points the check at a small fixture repository; CI and run_ci.sh use the real one.
+const repoRoot = path.resolve(process.env.GOAL_VISUALIZATION_CHECK_ROOT || path.join(scriptDir, '..'))
 const canonicalDir = path.join(
   repoRoot,
   'curricula/DE/Gymnasium/canonical',
@@ -14,6 +15,10 @@ const runtimeRoots = [
   'backend/src/main/resources/static/assets/goal-visualizations',
 ]
 const canonicalRoot = 'curricula/DE/Gymnasium/visualizations'
+// A course outside the Gymnasium catalogs keeps its images beside its own data, under
+// <course>/static/assets/goal-visualizations/, as scripts/deploy_goal_visualizations.ts finds them.
+const courseAssetSuffix = path.join('static', 'assets', 'goal-visualizations')
+const skippedCourseDirectories = new Set(['Gymnasium', 'quality', 'input', 'visualizations', 'provenance', 'node_modules'])
 const allowedExtensions = new Set(['.png', '.jpg', '.jpeg', '.webp', '.svg'])
 // Existing SVG reference/source files are not all goal-primary assets. Keep
 // the historical orphan scan scoped to raster assets; linked SVGs are checked
@@ -60,6 +65,18 @@ function imageFilesBelow(rootPath) {
     }
   }
   return files.sort()
+}
+
+function findCourseVisualizationDirectories(directory, depth = 0) {
+  if (depth > 8 || !fs.existsSync(directory)) return []
+  const found = []
+  for (const entry of fs.readdirSync(directory, { withFileTypes: true })) {
+    if (!entry.isDirectory() || skippedCourseDirectories.has(entry.name)) continue
+    const fullPath = path.join(directory, entry.name)
+    if (fullPath.endsWith(courseAssetSuffix)) found.push(fullPath)
+    else found.push(...findCourseVisualizationDirectories(fullPath, depth + 1))
+  }
+  return found.sort()
 }
 
 function resolveWithinRoot(rootPath, relativePath) {
@@ -225,6 +242,85 @@ for (const landscapePath of landscapePaths) {
   }
 }
 
+// Courses: the same link rules, with the asset in the course's own folder and its two
+// runtime copies. A course may show one figure for several of its goals.
+const courseVisualizationDirectories = findCourseVisualizationDirectories(path.join(repoRoot, 'curricula'))
+for (const courseAssetRoot of courseVisualizationDirectories) {
+  const courseRoot = path.resolve(courseAssetRoot, '..', '..', '..')
+  const jsonDir = path.join(courseRoot, 'json')
+  const coursePaths = fs.existsSync(jsonDir)
+    ? fs.readdirSync(jsonDir).filter((name) => name.endsWith('.json')).sort().map((name) => path.join(jsonDir, name))
+    : []
+  for (const coursePath of coursePaths) {
+    const course = JSON.parse(fs.readFileSync(coursePath, 'utf8'))
+    if (!Array.isArray(course.goals)) continue
+    checkedLandscapes += 1
+    const courseLabel = repoRelative(coursePath)
+    for (const goal of course.goals) {
+      const visualizationLinks = (goal.resourceLinks ?? []).filter((link) => (
+        link?.type === 'goal-visualization' || link?.resourceType === 'goal-visualization'
+      ))
+      if (visualizationLinks.length > 1) {
+        fail(`${courseLabel}:${goal.id}: expected at most one primary goal-visualization link, found ${visualizationLinks.length}.`)
+      }
+      for (const link of visualizationLinks) {
+        checkedLinks += 1
+        const prefix = `${courseLabel}:${goal.id}`
+        if (link.resourceType !== 'image') fail(`${prefix}: goal-visualization link must use resourceType=image.`)
+        if (link.role !== 'primary') fail(`${prefix}: goal-visualization link must use role=primary.`)
+        if (link.skillpilotId !== goal.id) fail(`${prefix}: skillpilotId must equal the containing goal id.`)
+        if (typeof link.altText !== 'string' || link.altText.trim() === '') fail(`${prefix}: goal-visualization link is missing altText.`)
+        if (typeof link.reviewStatus !== 'string' || link.reviewStatus.trim() === '') fail(`${prefix}: goal-visualization link is missing reviewStatus.`)
+        if (typeof link.url !== 'string' || !link.url.startsWith('/assets/goal-visualizations/')) {
+          fail(`${prefix}: url must start with /assets/goal-visualizations/.`)
+          continue
+        }
+        const extension = path.extname(link.url).toLowerCase()
+        if (!allowedExtensions.has(extension)) fail(`${prefix}: unsupported image extension ${extension}.`)
+        const assetRelativePath = link.url.replace('/assets/goal-visualizations/', '')
+        if (assetRelativePath.split('/').some((segment) => segment === '' || segment === '.' || segment === '..' || segment.includes('\\'))) {
+          fail(`${prefix}: url has an invalid path segment.`)
+          continue
+        }
+        const owner = `course ${repoRelative(courseRoot)}`
+        const previousOwner = assetOwners.get(assetRelativePath)
+        if (previousOwner && previousOwner !== owner) {
+          fail(`${prefix}: asset ${assetRelativePath} is already owned by ${previousOwner}.`)
+        } else {
+          assetOwners.set(assetRelativePath, owner)
+        }
+        expectedAssetRelativePaths.add(assetRelativePath)
+
+        const assetCopies = []
+        const coursePathOfAsset = resolveWithinRoot(courseAssetRoot, assetRelativePath)
+        if (!coursePathOfAsset || !fs.existsSync(coursePathOfAsset)) {
+          fail(`${prefix}: missing course asset ${repoRelative(path.join(courseAssetRoot, assetRelativePath))}.`)
+        } else if (!realPathIsWithinRoot(courseAssetRoot, coursePathOfAsset)) {
+          fail(`${prefix}: course asset escapes ${repoRelative(courseAssetRoot)} through a symlink.`)
+        } else {
+          assetCopies.push(coursePathOfAsset)
+          if (extension === '.svg' && !safeStandaloneSvg(coursePathOfAsset)) {
+            fail(`${prefix}: SVG must be standalone and contain no active or external content.`)
+          }
+        }
+        for (const runtimeRoot of runtimeRoots) {
+          const runtimePath = resolveWithinRoot(path.join(repoRoot, runtimeRoot), assetRelativePath)
+          if (!runtimePath || !fs.existsSync(runtimePath)) {
+            fail(`${prefix}: missing runtime asset ${runtimeRoot}/${assetRelativePath}.`)
+          } else if (!realPathIsWithinRoot(path.join(repoRoot, runtimeRoot), runtimePath)) {
+            fail(`${prefix}: runtime asset escapes ${runtimeRoot} through a symlink.`)
+          } else {
+            assetCopies.push(runtimePath)
+          }
+        }
+        if (assetCopies.length === runtimeRoots.length + 1 && new Set(assetCopies.map(sha256)).size !== 1) {
+          fail(`${prefix}: course/public/backend asset hashes differ for ${assetRelativePath}.`)
+        }
+      }
+    }
+  }
+}
+
 // Exact, hash-bound exceptions retain old published or review-bound URLs after
 // a primary replacement or assessment-material relocation. They are not evidence
 // for current image QA; current primary paths still use the exact UUID filename.
@@ -243,7 +339,7 @@ for (const [relativePath, expectedHash] of historicalAssets) {
   }
 }
 
-for (const root of [canonicalRoot, ...runtimeRoots]) {
+for (const root of [canonicalRoot, ...runtimeRoots, ...courseVisualizationDirectories.map(repoRelative)]) {
   const absoluteRoot = path.join(repoRoot, root)
   for (const imagePath of imageFilesBelow(absoluteRoot)) {
     const relativeAssetPath = path.relative(absoluteRoot, imagePath).split(path.sep).join('/')
