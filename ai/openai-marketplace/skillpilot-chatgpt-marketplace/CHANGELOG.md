@@ -1,5 +1,10 @@
 # Changelog
 
+## SkillPilot Coach 1.2.2 — ChatGPT beta
+
+- Run an exam like a written test: the whole task at once, one complete submission, and no feedback on a part before it.
+- Speak the learner's language and translate learning content of a course in another language faithfully, naming a translated goal title once with its original title.
+
 ## SkillPilot Coach 1.2.1 — unpublished beta candidate
 
 - Explain when an active goal can be saved and how to interpret the save status.
