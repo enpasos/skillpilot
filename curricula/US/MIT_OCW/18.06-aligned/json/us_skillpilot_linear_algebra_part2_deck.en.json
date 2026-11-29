@@ -6,8 +6,8 @@
   "cards": [
     {
       "id": "ee578d55-a845-5495-93c1-0015400811c7",
-      "front": "Which eigenvalues can a matrix with $P^2 = P$ have, and why?",
-      "back": "Only $0$ and $1$. From $P\\mathbf{x} = \\lambda\\mathbf{x}$ with $\\mathbf{x} \\neq \\mathbf{0}$, the rule $P^2 = P$ gives $\\lambda^2\\mathbf{x} = \\lambda\\mathbf{x}$, so $\\lambda^2 = \\lambda$.",
+      "front": "Which eigenvalues can a square matrix with $P^2 = P$ have, and why?",
+      "back": "Only $0$ and $1$. From $P\\mathbf{x} = \\lambda\\mathbf{x}$ with $\\mathbf{x} \\neq \\mathbf{0}$, the rule $P^2 = P$ gives $\\lambda^2\\mathbf{x} = \\lambda\\mathbf{x}$, so $\\lambda^2 = \\lambda$. Which of them occur, and how often, $P^2 = P$ alone does not say.",
       "originGoalIds": [
         "8a01847e-f45a-511a-941d-0f4b0845a062"
       ],
@@ -17,8 +17,8 @@
     },
     {
       "id": "76793d83-b825-54ca-be7a-571fa75ad1f2",
-      "front": "What are the eigenvalues and the determinant of $2P - I$ when $P$ projects $\\mathbf{R}^n$ onto a subspace of dimension $k$?",
-      "back": "The eigenvalue $1$ on the subspace, $k$ times, and $-1$ on its orthogonal complement, $n - k$ times, so $\\det(2P - I) = (-1)^{n-k}$. It is symmetric with $(2P - I)^2 = I$, so it is orthogonal.",
+      "front": "What are the eigenvalues and the determinant of $2P - I$ when $P$ is the matrix of the orthogonal projection of $\\mathbf{R}^n$ onto a subspace of dimension $k$?",
+      "back": "The eigenvalue $1$ on the subspace, $k$ times, and $-1$ on its orthogonal complement, $n - k$ times, so $\\det(2P - I) = (-1)^{n-k}$. Because $P^{\\mathrm T} = P$ and $P^2 = P$, the matrix $2P - I$ is symmetric with $(2P - I)^2 = I$, so it is orthogonal.",
       "originGoalIds": [
         "8a01847e-f45a-511a-941d-0f4b0845a062"
       ],
@@ -28,8 +28,8 @@
     },
     {
       "id": "2e34bacd-1e03-5e63-85c2-13676f29a52e",
-      "front": "Which recursion do cofactors give for the determinants $D_n$ of the matrices with $d$ on the diagonal, $b$ just above it and $c$ just below it?",
-      "back": "Along the first row, $D_n = dD_{n-1} - bc\\,D_{n-2}$ for $n \\geq 3$: the minor of the entry $b$ has a first column with the single entry $c$. Only the product $bc$ enters.",
+      "front": "Which recursion do cofactors give for the determinants $D_n$ of the $n \\times n$ matrices with $d$ on the main diagonal, $b$ just above it, $c$ just below it and $0$ everywhere else?",
+      "back": "Along the first row, $D_n = dD_{n-1} - bc\\,D_{n-2}$ for $n \\geq 3$: the minor of the entry $b$ has a first column with the single entry $c$. Only the product $bc$ enters, and $D_1 = d$, $D_2 = d^2 - bc$.",
       "originGoalIds": [
         "b0ec5a72-7a25-5d9f-892f-57c9499ec60a"
       ],
@@ -39,8 +39,8 @@
     },
     {
       "id": "bf43cc4a-9f38-5c01-a6be-2e1a6a2cc7b7",
-      "front": "How do the eigenvalues of the recursion matrix give the determinants of such a family?",
-      "back": "With $\\mathbf{u}_n = (D_{n+1}, D_n)$, the matrix $\\begin{bmatrix} d & -bc \\\\ 1 & 0 \\end{bmatrix}$ has the trace $d$ and the determinant $bc$. With real, distinct eigenvalues, $D_n = \\alpha\\lambda_1^n + \\beta\\lambda_2^n$, and an eigenvalue strictly larger in size than the other, with a nonzero weight, sets the growth.",
+      "front": "How do eigenvalues give the determinants $D_n$ of the $n \\times n$ matrices with $d$ on the main diagonal, $b$ just above it, $c$ just below it and $0$ everywhere else?",
+      "back": "With $\\mathbf{u}_n = (D_{n+1}, D_n)$, the recursion is $\\mathbf{u}_{n+1} = A\\mathbf{u}_n$ with $A = \\begin{bmatrix} d & -bc \\\\ 1 & 0 \\end{bmatrix}$, the trace $d$ and the determinant $bc$. If $A$ has two real, distinct eigenvalues, split $\\mathbf{u}_1 = (D_2, D_1)$ into eigenvectors: $D_n = \\alpha\\lambda_1^{n-1} + \\beta\\lambda_2^{n-1}$. An eigenvalue strictly larger in size than the other, with a nonzero weight, sets the growth.",
       "originGoalIds": [
         "b0ec5a72-7a25-5d9f-892f-57c9499ec60a"
       ],
@@ -50,7 +50,7 @@
     },
     {
       "id": "535c7b5e-20df-5375-92c3-a2223573ab10",
-      "front": "How do the orthogonal vectors of Gram–Schmidt measure areas and volumes?",
+      "front": "How do the orthogonal vectors of Gram–Schmidt measure the area of a parallelogram and the volume of a box with independent edges?",
       "back": "Each new orthogonal vector is the height above what the earlier edges span: the area is $\\|\\mathbf{A}\\|\\,\\|\\mathbf{B}\\|$ and the volume $\\|\\mathbf{A}\\|\\,\\|\\mathbf{B}\\|\\,\\|\\mathbf{C}\\|$. For a square $A = QR$ these lengths are the diagonal entries of $R$, and $|\\det A|$ is their product.",
       "originGoalIds": [
         "04845c0d-90f1-5270-bc21-0f587ff2a5e8"
@@ -62,7 +62,7 @@
     {
       "id": "99b9c689-1eae-5375-a593-41b2c2159ba5",
       "front": "How do you find the area of a parallelogram in $\\mathbf{R}^3$ with a determinant?",
-      "back": "Put the two edges into the columns of a $3 \\times 2$ matrix $A$. Then $A^{\\mathrm T}A = R^{\\mathrm T}R$, so $\\det(A^{\\mathrm T}A) = (r_{11}r_{22})^2$ is the area squared.",
+      "back": "Put the two independent edges into the columns of a $3 \\times 2$ matrix $A$. Then $A = QR$ gives $A^{\\mathrm T}A = R^{\\mathrm T}R$, so $\\det(A^{\\mathrm T}A) = (r_{11}r_{22})^2$ is the area squared.",
       "originGoalIds": [
         "04845c0d-90f1-5270-bc21-0f587ff2a5e8"
       ],
