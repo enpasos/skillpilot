@@ -21,6 +21,46 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 29. November 2026, 10:13 MEZ – Kurs Lineare Algebra: Einheiten U7 und U8
+
+Teil II des Kurses beginnt. U7 folgt den Vorlesungen 14 und 15 von MIT 18.06, U8 den Vorlesungen 16 und 17. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Entscheidungen.**
+- **U7 · Orthogonality and projections:** acht Ziele.
+  - Orthogonale Vektoren und Unterräume, die vier Unterräume im rechten Winkel und orthogonale Komplemente.
+  - Wann $A^{\mathrm T}A$ invertierbar ist.
+  - Die Projektion auf eine Gerade und auf einen Spaltenraum, die Projektionsmatrix.
+- **U8 · Least squares, orthogonal matrices and Gram–Schmidt:** sechs Ziele.
+  - Kleinste Quadrate, eine Gerade an Daten anpassen.
+  - Orthonormale Spalten und orthogonale Matrizen, Projizieren mit ihnen.
+  - Gram–Schmidt und $A = QR$.
+- **Schnitt:** Vorlesung 15 gehört bis 41:58 zu U7. Von Vorlesung 16 gehören die Wiederholung bis 08:30 und der Beweis zur Invertierbarkeit von $A^{\mathrm T}A$ zu U7, der Rest zu U8.
+- **Ohne Video:** Kein Zieltext verlangt eine Vorlesungsstelle, wie seit #257.
+- **Prüfung:** Fable hatte sein Kontingent erreicht. Unabhängig geprüft hat deshalb ein schreibgeschützter Codex-Lauf. Der Product Owner hat entschieden, mit Opus weiterzubauen und die Fable-Prüfung nachzuholen; Änderungen daraus kommen in einem eigenen PR.
+
+**Zur Sichtung.**
+- **Einheiten:** Jede Einheit hat einen Einstieg, ein Deck mit sechs Karten, eine eigene Figur und zwei Abschlussaufgaben, die Entwurf bleiben, bis der Product Owner sie abnimmt.
+  - Die Figur von U7 zeigt die Projektion auf eine Gerade, die von U8 die Ausgleichsgerade.
+  - Die Aufgaben von U7 haben je 20 Punkte und sind ab 17 bestanden, die von U8 je 15 Punkte und sind ab 12 bestanden.
+- **Qualitätskarten:** `unit-7-quality.md` und `unit-8-quality.md` enthalten die Bewertungsproben und die Nähe zu MIT-Stellen.
+
+**Nachweise.** Gebaut hat Opus. Codex prüfte unabhängig und empfahl „übernehmen mit Änderungen“. Alle sechs Pflichtbefunde und der Zusatzpunkt sind eingearbeitet.
+- **Kern des Ziels:** Die Projektionsmatrix, das Minimum der kleinsten Quadrate und das Dreieckssystem aus $A = QR$ müssen jetzt hergeleitet werden.
+- **Richtige Wege:** Die Bewertung nimmt jeden richtigen Weg an.
+- **Voraussetzungen:** Allgemeine Aussagen nennen ihre Voraussetzungen.
+- **MIT-Nähe:** Zeitreihen, Vektoren und eine Matrix, die MIT-Aufgaben glichen, haben neue Zahlen.
+
+Es bestehen:
+- die Formelprüfung (Grenzen 477 und 567 gehalten) und die Formeldarstellung (8.130 Formeln im Text, 141 abgesetzte);
+- die Einheitenprüfung (elf Einheiten, kein Befund);
+- die Kursprüfung (kein Problem; in jeder Aufgabe fällt durch, wer ein Ziel auslässt, und zwei kleine Fehler bestehen);
+- beide Schemata und die Prüfung der Vorlesungsintervalle (54 Links);
+- `ExamLatexStorageConventionsTest` und `MitOcwFrontierWalkthroughTest`.
+
+Die Lizenzprüfung gegen 804 Quellen findet keine gemeinsame Wortfolge außer Vorlesungstiteln.
+
+**Integration offen.** [PR #261](https://github.com/enpasos/skillpilot/pull/261). Bis #260 gemergt ist, enthält der PR auch dessen Änderungen.
+
 ## 29. November 2026, 09:01 MEZ – Bildprüfung für die Zielbilder eigenständiger Kurse
 
 Der Product Owner hat Codex am 29. November beauftragt, die Zielbilder des Kurses Lineare Algebra zu erzeugen, parallel zum Bau von U7 und U8. Beim ersten Bild fand Codex einen Fehler der CI-Prüfung `check:goal-visualization-assets`: Sie las nur die Gymnasialkataloge. Ein Rasterbild eines eigenständigen Kurses, das die Bereitstellung aus dem Kursordner kopiert, galt deshalb in beiden Laufzeitkopien als verwaist; die CI wäre mit dem ersten Kursbild rot geworden. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.

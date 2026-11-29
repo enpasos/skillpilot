@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 2,
+  "deckId": "us_skillpilot_linear_algebra_u8",
+  "title": "Recall least squares, orthogonal matrices and Gram–Schmidt",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "cards": [
+    {
+      "id": "313677f9-8e48-5601-afea-6a3cc4166b5b",
+      "front": "What does the least squares solution $\\hat{\\mathbf{x}}$ of $A\\mathbf{x} = \\mathbf{b}$ make as small as possible, and which equations give it?",
+      "back": "$\\|A\\mathbf{x} - \\mathbf{b}\\|^2$, the sum of the squared errors. It solves $A^{\\mathrm T}A\\hat{\\mathbf{x}} = A^{\\mathrm T}\\mathbf{b}$, and $A\\hat{\\mathbf{x}}$ is the projection of $\\mathbf{b}$ onto $C(A)$.",
+      "originGoalIds": [
+        "228639dc-0c39-5266-a6ea-7ac250441d83"
+      ],
+      "tags": [
+        "goal:228639dc-0c39-5266-a6ea-7ac250441d83"
+      ]
+    },
+    {
+      "id": "c9664d77-7515-594c-b000-50682e550ad2",
+      "front": "Which two equations give the best line $b = C + Dt$ through the points $(t_i, b_i)$, $i = 1, \\dots, m$?",
+      "back": "$mC + (\\sum t_i)D = \\sum b_i$ and $(\\sum t_i)C + (\\sum t_i^2)D = \\sum t_ib_i$, the normal equations for the column of ones and the column of times.",
+      "originGoalIds": [
+        "d02a25f0-ee57-5556-b8f5-815566cbaa6a"
+      ],
+      "tags": [
+        "goal:d02a25f0-ee57-5556-b8f5-815566cbaa6a"
+      ]
+    },
+    {
+      "id": "c85b3664-17f1-54da-9a65-fdb145f747e7",
+      "front": "What does $Q^{\\mathrm T}Q = I$ say about $Q$, and what more holds when $Q$ is square?",
+      "back": "The columns of $Q$ are orthonormal. A square $Q$ is an orthogonal matrix: $Q^{\\mathrm T} = Q^{-1}$, so $QQ^{\\mathrm T} = I$ too.",
+      "originGoalIds": [
+        "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312"
+      ],
+      "tags": [
+        "goal:e4dd5d90-4f3a-5aac-aa93-63c78a5c4312"
+      ]
+    },
+    {
+      "id": "9c405eec-4bbb-5550-8c1c-f4db9b129890",
+      "front": "What are $\\hat{\\mathbf{x}}$, $\\mathbf{p}$ and $P$ when the columns of $Q$ are orthonormal?",
+      "back": "$\\hat{\\mathbf{x}} = Q^{\\mathrm T}\\mathbf{b}$, $\\mathbf{p} = (\\mathbf{q}_1^{\\mathrm T}\\mathbf{b})\\mathbf{q}_1 + \\dots + (\\mathbf{q}_n^{\\mathrm T}\\mathbf{b})\\mathbf{q}_n$ and $P = QQ^{\\mathrm T}$.",
+      "originGoalIds": [
+        "d7420c0d-a0b1-547f-aadb-55047cc51350"
+      ],
+      "tags": [
+        "goal:d7420c0d-a0b1-547f-aadb-55047cc51350"
+      ]
+    },
+    {
+      "id": "3466c469-a404-54d9-b2d4-a301bb686559",
+      "front": "How does the Gram–Schmidt process make a second vector $\\mathbf{b}$ orthogonal to the first vector $\\mathbf{A} = \\mathbf{a}$?",
+      "back": "It subtracts the projection of $\\mathbf{b}$ onto the line through $\\mathbf{A}$: $\\mathbf{B} = \\mathbf{b} - \\frac{\\mathbf{A}^{\\mathrm T}\\mathbf{b}}{\\mathbf{A}^{\\mathrm T}\\mathbf{A}}\\mathbf{A}$. The division by the lengths comes last.",
+      "originGoalIds": [
+        "00c5180c-f41a-5a3e-84fa-65035cc042df"
+      ],
+      "tags": [
+        "goal:00c5180c-f41a-5a3e-84fa-65035cc042df"
+      ]
+    },
+    {
+      "id": "9da4f64b-2599-5e3a-90b7-9ca7c5bcc043",
+      "front": "Why is $R$ upper triangular in $A = QR$?",
+      "back": "Its entries are $\\mathbf{q}_i^{\\mathrm T}\\mathbf{a}_j$, and each $\\mathbf{q}_i$ is orthogonal to the earlier columns $\\mathbf{a}_1, \\dots, \\mathbf{a}_{i-1}$.",
+      "originGoalIds": [
+        "7c59107d-6dfb-596a-9d7c-9532891b36ed"
+      ],
+      "tags": [
+        "goal:7c59107d-6dfb-596a-9d7c-9532891b36ed"
+      ]
+    }
+  ]
+}
