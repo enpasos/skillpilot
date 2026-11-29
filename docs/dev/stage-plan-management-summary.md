@@ -35,7 +35,7 @@ Mit dieser Einheit ist Teil II des Kurses vollständig, also die Vorlesungen 14 
 - **Geänderte Aufgabe 1:** Die Verwandlungsprüfung zeigte, dass der vorgeschlagene Normalenvektor $(2, -1, 2)$ die Projektionsgerade aus Vorlesung 24b mit einem anderen Vorzeichen ist. Aufgabe 1 nutzt deshalb eine eigene Ebene im $\mathbf R^4$. Statt nach wiederholter Projektion fragt sie nach $aP + bI$ und nach $\det(2P - I)$.
 - **Geänderte Aufgabe 3:** Ein Vektor ist geändert, weil sonst ein Gram–Schmidt-Vektor einer MIT-Lösung entstand.
 
-**Zur Sichtung.** Die Einheit hat einen Einstieg, die drei Ziele mit eigenen Beispielen, ein Deck mit sechs Karten und die Prüfung zu Teil II. Die Prüfung bleibt Entwurf, bis der Product Owner sie abnimmt. Die Bewertungsproben und die Nähe zu MIT-Stellen stehen in `part-2-quality.md`.
+**Zur Sichtung.** Die Einheit hat einen Einstieg, die drei Ziele mit eigenen Beispielen, ein Deck mit sechs Karten und die Prüfung zu Teil II. Die Prüfung bleibt Entwurf, bis der Product Owner sie abnimmt. Codex hat die drei Lernzielbilder der Ziele erzeugt und unter eigener Qualitätssicherung geprüft, im Stil der übrigen Kursbilder; Claude hat sie nachgerechnet. Die Bewertungsproben und die Nähe zu MIT-Stellen stehen in `part-2-quality.md`.
 
 **Nachweise.** Gebaut hat Opus, unabhängig geprüft hat ein schreibgeschützter Codex-Lauf. Sein Urteil war „übernehmen mit Änderungen“; alle sieben Pflichtbefunde sind eingearbeitet.
 - **Kern der Ziele:** Vier bis fünf Punkte je Ziel verlangen jetzt den Kern. Das sind Begründungen mit $P^2 = P$, der Weg von der Rekursion zu den Eigenwerten und die Herleitung von Fläche und Volumen.
