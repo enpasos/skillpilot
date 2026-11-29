@@ -40,7 +40,7 @@ Teil III des Kurses beginnt. U11 folgt Vorlesung 23 und Vorlesung 24 bis 35:13, 
   - Minima gibt es nur für quadratische Formen, über die quadratische Ergänzung aus U10.
 - **Ohne Video und ohne komplexe Eigenwerte:** Kein Zieltext verlangt eine Vorlesungsstelle. Komplexe Eigenwerte kommen erst in der Fourier-Einheit.
 
-**Zur Sichtung.** Jede Einheit hat einen Einstieg, ein Deck mit sechs Karten und zwei Abschlussaufgaben, die Entwurf bleiben. U12 hat eine eigene Figur, die Ellipse mit ihren Achsen. Die Bewertungsproben und die Nähe zu MIT-Stellen stehen in `unit-11-quality.md` und `unit-12-quality.md`.
+**Zur Sichtung.** Jede Einheit hat einen Einstieg, ein Deck mit sechs Karten und zwei Abschlussaufgaben, die Entwurf bleiben. U12 hat eine eigene Figur, die Ellipse mit ihren Achsen. Codex hat die zehn Lernzielbilder der übrigen Verständnisziele erzeugt und unter eigener Qualitätssicherung geprüft; Claude hat sechs davon nachgerechnet. Die Bewertungsproben und die Nähe zu MIT-Stellen stehen in `unit-11-quality.md` und `unit-12-quality.md`.
 
 **Nachweise.** Gebaut hat Opus, unabhängig geprüft hat ein schreibgeschützter Codex-Lauf. Sein Urteil war „übernehmen mit Änderungen“; alle sechs Pflichtbefunde sind eingearbeitet.
 - **Keine vorgegebenen Formeln:** Die Aufgaben geben die Matrixexponentielle und die Zerlegung $\lambda_1P_1 + \lambda_2P_2$ nicht mehr vor. Die Lernenden leiten sie her.
