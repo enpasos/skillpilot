@@ -21,6 +21,22 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 29. November 2026, 05:20 MEZ – MIT 18.06: alte Kartendecks nicht mehr abrufbar
+
+Nach PR #251 waren die 20 Kapiteldecks des früheren 18.06-Kurses über ihre öffentlichen Adressen weiter abrufbar. Codex hat das bei seiner Nachprüfung am 29. November gefunden und behoben. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Zur Sichtung.**
+- **Backend:** Es nimmt die 20 Decks nicht mehr in seinen Deckindex auf und lehnt sie im laufenden wie im festgeschriebenen Repository-Modus ab. Auch eine alte Kopie im Klassenpfad liefert es nicht mehr aus. Die alte Kursdatei überspringt es auch dann, wenn der Suchpfad enger ist als der Ordner `curricula`.
+- **Bereitstellung:** Der Python-Kopierschritt `scripts/deploy_decks.py` kopiert die Decks nicht mehr und entfernt alte Kopien aus `app/public/data` und `backend/src/main/resources/static/data`. Der TypeScript-Schritt tat das schon.
+- **Entwicklungsserver:** Er antwortet auf diese Adressen mit 404. Die Editoren lehnen Laden und Speichern der Originale ab.
+- **Prüfsummen:** Die gebundene Prüfsumme von `app/vite.config.ts` ist in beiden Paket-Smoke-Skripten und ihren Bereitschaftsrichtlinien nachgezogen.
+
+Betroffen sind die Dateien `mit_ocw_18_06_ch1_deck.json` bis `mit_ocw_18_06_ch10_deck.json` und `mit_ocw_18_06_ch1_deck_en.json` bis `mit_ocw_18_06_ch10_deck_en.json` in `curricula/US/MIT_OCW/json/`. Sie bleiben bytegleich im Repository, weil zwei versiegelte Nachweis-Kapseln vom 10. Oktober 2026 (Wirtschaft) mit 42 Verweisen auf sie zeigen. Keine Datei wird gelöscht.
+
+**Nachweise.** Gebaut hat Codex, gelesen und übernommen hat Claude. Bei Codex bestanden 19 Backend-Tests, beide Paket-Selbsttests, der Paket-Isolationstest, TypeScript, ESLint, die globale Schemaprüfung über 119.143 JSON-Dateien und acht Symlink-Tests. Die damals fünf aktuellen Kursdecks waren nach zwei Kopierläufen bytegleich vorhanden. Auf dem Stand mit dem aktuellen `main` bestanden bei Claude `DeckResourceServiceTest` (14 von 14) und die drei neuen Tests. Die übrigen Fälle von `LandscapeServiceTest` brauchen Gymnasium-Dateien, die im verkürzten Arbeitsordner fehlen; sie laufen in der CI.
+
+**Integration offen.** [PR #256](https://github.com/enpasos/skillpilot/pull/256).
+
 ## 29. November 2026, 01:45 MEZ – Kurs Lineare Algebra: Einheiten U6 und U6b
 
 Der Kurs Lineare Algebra deckt jetzt die Vorlesungen 1 bis 12 von MIT 18.06 ab, also den Stoff von Teil I. Nur die Wiederholungsvorlesung 13 fehlt noch. Der Product Owner hat die Fortsetzung nach dem Kursplan am 28. November beauftragt. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
