@@ -2941,8 +2941,8 @@
           "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
           "2110ccc4-c980-5557-8ed4-ae8c058f107d"
         ],
-        "taskContent": "Items 1 to 3 use\n\n$$\nA = \\begin{bmatrix} 1 & 3 & 0 \\\\ -2 & 1 & 1 \\end{bmatrix}, \\qquad B = \\begin{bmatrix} 2 & -1 \\\\ 0 & 1 \\\\ 1 & 4 \\end{bmatrix}\n$$\n\n1. Give the shapes of $AB$ and $BA$. Compute the entry in row 2, column 1 of $AB$ and the entry in row 3, column 3 of $BA$. For this question only, replace the entry $-2$ of $A$ by a number $t$. For which $t$ is the entry in row 2, column 2 of $AB$ zero?\n\n2. Write column 2 of $AB$ as a combination of the columns of $A$, name the weights and evaluate it. Write row 1 of $AB$ as a combination of the rows of $B$ and evaluate it. Then give a column $\\mathbf{w}$ that, appended to $B$ as a third column, makes the third column of the new product equal to the sum of its first two columns. Explain in one sentence why your $\\mathbf{w}$ works.\n\n3. Write $AB$ as a sum of three matrices, each the product of one column of $A$ with the matching row of $B$, and check that the sum is $AB$. Find a column and a row whose product is $\\begin{bmatrix} 6 & -3 & 9 \\\\ -4 & 2 & -6 \\end{bmatrix}$. Explain in one sentence why $\\begin{bmatrix} 2 & 1 \\\\ 6 & 4 \\end{bmatrix}$ is not a column times a row.\n\n4. Cut the matrix\n\n   $$\n   M = \\begin{bmatrix} 1 & 0 & 2 & 1 \\\\ 0 & 1 & 0 & 3 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 1 \\end{bmatrix}\n   $$\n\n   into four $2 \\times 2$ blocks and name them. Compute $M^2$ by blocks and write it out. Then find the $2 \\times 2$ block $Y$ for which $M$ times $\\begin{bmatrix} I & Y \\\\ 0 & I \\end{bmatrix}$ is the $4 \\times 4$ identity, and check it by blocks.\n\nShow your work. Method points follow through from the earlier values you show, and a single arithmetic slip is charged once.",
-        "solutionContent": "1. $AB$ is $2 \\times 2$ and $BA$ is $3 \\times 3$. Row 2 of $A$ with column 1 of $B$ gives $(-2)(2) + (1)(0) + (1)(1) = -3$. Row 3 of $B$ with column 3 of $A$ gives $(1)(0) + (4)(1) = 4$. With $t$ in place of $-2$, the entry in row 2, column 2 of $AB$ is $-t + 1 + 4 = 5 - t$. It is zero for $t = 5$.\n\n2. Column 2 of $AB$ is $A$ times column 2 of $B$:\n\n   $$\n   -1\\begin{bmatrix} 1 \\\\ -2 \\end{bmatrix} + 1\\begin{bmatrix} 3 \\\\ 1 \\end{bmatrix} + 4\\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} 2 \\\\ 7 \\end{bmatrix}\n   $$\n\n   Row 1 of $AB$ is $1\\begin{bmatrix} 2 & -1 \\end{bmatrix} + 3\\begin{bmatrix} 0 & 1 \\end{bmatrix} + 0\\begin{bmatrix} 1 & 4 \\end{bmatrix} = \\begin{bmatrix} 2 & 2 \\end{bmatrix}$, so $AB = \\begin{bmatrix} 2 & 2 \\\\ -3 & 7 \\end{bmatrix}$. The sum of the first two columns of $B$ is $\\mathbf{w} = (1, 1, 5)$, and $A\\mathbf{w} = (4, 4) = (2, -3) + (2, 7)$. It works because the new third column of the product is $A\\mathbf{w}$, and $A$ times a sum of two columns is the sum of $A$ times each of them: the weights on the columns of $A$ add. Any $\\mathbf{w}$ with $A\\mathbf{w} = (4, 4)$ is correct.\n\n3. The three products are\n\n   $$\n   \\begin{bmatrix} 1 \\\\ -2 \\end{bmatrix}\\begin{bmatrix} 2 & -1 \\end{bmatrix} = \\begin{bmatrix} 2 & -1 \\\\ -4 & 2 \\end{bmatrix}, \\quad \\begin{bmatrix} 3 \\\\ 1 \\end{bmatrix}\\begin{bmatrix} 0 & 1 \\end{bmatrix} = \\begin{bmatrix} 0 & 3 \\\\ 0 & 1 \\end{bmatrix}, \\quad \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix}\\begin{bmatrix} 1 & 4 \\end{bmatrix} = \\begin{bmatrix} 0 & 0 \\\\ 1 & 4 \\end{bmatrix}\n   $$\n\n   Their sum is $\\begin{bmatrix} 2 & 2 \\\\ -3 & 7 \\end{bmatrix}$, which is $AB$. The rows of the given $2 \\times 3$ matrix are $3$ and $-2$ times $\\begin{bmatrix} 2 & -1 & 3 \\end{bmatrix}$, so it is the column $(3, -2)$ times that row. Any rescaling of the column with the inverse rescaling of the row also works. In $\\begin{bmatrix} 2 & 1 \\\\ 6 & 4 \\end{bmatrix}$ the second row is not a multiple of the first, because $3$ times the first row is $\\begin{bmatrix} 6 & 3 \\end{bmatrix}$. So it is not a column times a row.\n\n4. The blocks of $M$ are $M_1 = I$, $M_2 = \\begin{bmatrix} 2 & 1 \\\\ 0 & 3 \\end{bmatrix}$, $M_3 = 0$ and $M_4 = I$, all $2 \\times 2$. Both factors of $M^2$ are cut after row 2 and after column 2, so the cuts match. By blocks,\n\n   $$\n   M^2 = \\begin{bmatrix} M_1M_1 + M_2M_3 & M_1M_2 + M_2M_4 \\\\ M_3M_1 + M_4M_3 & M_3M_2 + M_4M_4 \\end{bmatrix} = \\begin{bmatrix} I & 2M_2 \\\\ 0 & I \\end{bmatrix} = \\begin{bmatrix} 1 & 0 & 4 & 2 \\\\ 0 & 1 & 0 & 6 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 1 \\end{bmatrix}\n   $$\n\n   By blocks, $M$ times $\\begin{bmatrix} I & Y \\\\ 0 & I \\end{bmatrix}$ is $\\begin{bmatrix} I & Y + M_2 \\\\ 0 & I \\end{bmatrix}$. This is the identity exactly when $Y = -M_2 = \\begin{bmatrix} -2 & -1 \\\\ 0 & -3 \\end{bmatrix}$.",
+        "taskContent": "Items 1 to 3 use\n\n$$\nA = \\begin{bmatrix} 1 & 3 & 0 \\\\ -2 & 1 & 1 \\end{bmatrix}, \\qquad B = \\begin{bmatrix} 2 & -1 \\\\ 0 & 1 \\\\ 1 & 4 \\end{bmatrix}\n$$\n\n1. Give the shapes of $AB$ and $BA$. Compute the entry in row 2, column 1 of $AB$ and the entry in row 3, column 3 of $BA$. For this question only, replace the entry $-2$ of $A$ by a number $t$. For which $t$ is the entry in row 2, column 2 of $AB$ zero?\n\n2. Write column 2 of $AB$ as a combination of the columns of $A$, name the weights and evaluate it. Write row 1 of $AB$ as a combination of the rows of $B$ and evaluate it. Then give a column $\\mathbf{w}$ that, appended to $B$ as a third column, makes the third column of the new product equal to the sum of its first two columns. Explain in one sentence why your $\\mathbf{w}$ works.\n\n3. Write $AB$ as a sum of three matrices, each the product of one column of $A$ with the matching row of $B$, and check that the sum is $AB$. Find a column and a row whose product is $\\begin{bmatrix} 10 & -5 & 20 \\\\ -4 & 2 & -8 \\end{bmatrix}$. Explain in one sentence why $\\begin{bmatrix} 2 & 1 \\\\ 6 & 4 \\end{bmatrix}$ is not a column times a row.\n\n4. Cut the matrix\n\n   $$\n   M = \\begin{bmatrix} 1 & 0 & 2 & 1 \\\\ 0 & 1 & 0 & 3 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 1 \\end{bmatrix}\n   $$\n\n   into four $2 \\times 2$ blocks and name them. Compute $M^2$ by blocks and write it out. Then find the $2 \\times 2$ block $Y$ for which $M$ times $\\begin{bmatrix} I & Y \\\\ 0 & I \\end{bmatrix}$ is the $4 \\times 4$ identity, and check it by blocks.\n\nShow your work. Method points follow through from the earlier values you show, and a single arithmetic slip is charged once.",
+        "solutionContent": "1. $AB$ is $2 \\times 2$ and $BA$ is $3 \\times 3$. Row 2 of $A$ with column 1 of $B$ gives $(-2)(2) + (1)(0) + (1)(1) = -3$. Row 3 of $B$ with column 3 of $A$ gives $(1)(0) + (4)(1) = 4$. With $t$ in place of $-2$, the entry in row 2, column 2 of $AB$ is $-t + 1 + 4 = 5 - t$. It is zero for $t = 5$.\n\n2. Column 2 of $AB$ is $A$ times column 2 of $B$:\n\n   $$\n   -1\\begin{bmatrix} 1 \\\\ -2 \\end{bmatrix} + 1\\begin{bmatrix} 3 \\\\ 1 \\end{bmatrix} + 4\\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix} = \\begin{bmatrix} 2 \\\\ 7 \\end{bmatrix}\n   $$\n\n   Row 1 of $AB$ is $1\\begin{bmatrix} 2 & -1 \\end{bmatrix} + 3\\begin{bmatrix} 0 & 1 \\end{bmatrix} + 0\\begin{bmatrix} 1 & 4 \\end{bmatrix} = \\begin{bmatrix} 2 & 2 \\end{bmatrix}$, so $AB = \\begin{bmatrix} 2 & 2 \\\\ -3 & 7 \\end{bmatrix}$. The sum of the first two columns of $B$ is $\\mathbf{w} = (1, 1, 5)$, and $A\\mathbf{w} = (4, 4) = (2, -3) + (2, 7)$. It works because the new third column of the product is $A\\mathbf{w}$, and $A$ times a sum of two columns is the sum of $A$ times each of them: the weights on the columns of $A$ add. Any $\\mathbf{w}$ with $A\\mathbf{w} = (4, 4)$ is correct.\n\n3. The three products are\n\n   $$\n   \\begin{bmatrix} 1 \\\\ -2 \\end{bmatrix}\\begin{bmatrix} 2 & -1 \\end{bmatrix} = \\begin{bmatrix} 2 & -1 \\\\ -4 & 2 \\end{bmatrix}, \\quad \\begin{bmatrix} 3 \\\\ 1 \\end{bmatrix}\\begin{bmatrix} 0 & 1 \\end{bmatrix} = \\begin{bmatrix} 0 & 3 \\\\ 0 & 1 \\end{bmatrix}, \\quad \\begin{bmatrix} 0 \\\\ 1 \\end{bmatrix}\\begin{bmatrix} 1 & 4 \\end{bmatrix} = \\begin{bmatrix} 0 & 0 \\\\ 1 & 4 \\end{bmatrix}\n   $$\n\n   Their sum is $\\begin{bmatrix} 2 & 2 \\\\ -3 & 7 \\end{bmatrix}$, which is $AB$. The rows of the given $2 \\times 3$ matrix are $5$ and $-2$ times $\\begin{bmatrix} 2 & -1 & 4 \\end{bmatrix}$, so it is the column $(5, -2)$ times that row. Any rescaling of the column with the inverse rescaling of the row also works. In $\\begin{bmatrix} 2 & 1 \\\\ 6 & 4 \\end{bmatrix}$ the second row is not a multiple of the first, because $3$ times the first row is $\\begin{bmatrix} 6 & 3 \\end{bmatrix}$. So it is not a column times a row.\n\n4. The blocks of $M$ are $M_1 = I$, $M_2 = \\begin{bmatrix} 2 & 1 \\\\ 0 & 3 \\end{bmatrix}$, $M_3 = 0$ and $M_4 = I$, all $2 \\times 2$. Both factors of $M^2$ are cut after row 2 and after column 2, so the cuts match. By blocks,\n\n   $$\n   M^2 = \\begin{bmatrix} M_1M_1 + M_2M_3 & M_1M_2 + M_2M_4 \\\\ M_3M_1 + M_4M_3 & M_3M_2 + M_4M_4 \\end{bmatrix} = \\begin{bmatrix} I & 2M_2 \\\\ 0 & I \\end{bmatrix} = \\begin{bmatrix} 1 & 0 & 4 & 2 \\\\ 0 & 1 & 0 & 6 \\\\ 0 & 0 & 1 & 0 \\\\ 0 & 0 & 0 & 1 \\end{bmatrix}\n   $$\n\n   By blocks, $M$ times $\\begin{bmatrix} I & Y \\\\ 0 & I \\end{bmatrix}$ is $\\begin{bmatrix} I & Y + M_2 \\\\ 0 & I \\end{bmatrix}$. This is the identity exactly when $Y = -M_2 = \\begin{bmatrix} -2 & -1 \\\\ 0 & -3 \\end{bmatrix}$.",
         "scoring": {
           "maxPoints": 16,
           "passingPoints": 13,
@@ -3000,7 +3000,7 @@
             {
               "id": "outer-factor",
               "points": 1,
-              "description": "Give a column and a row whose product is the given matrix, for example $(3, -2)$ and $\\begin{bmatrix} 2 & -1 & 3 \\end{bmatrix}$. Accept every valid rescaling."
+              "description": "Give a column and a row whose product is the given matrix, for example $(5, -2)$ and $\\begin{bmatrix} 2 & -1 & 4 \\end{bmatrix}$. Accept every valid rescaling."
             },
             {
               "id": "outer-reason",
@@ -8644,6 +8644,19 @@
       "nodeKind": "tutor",
       "resourceLinks": [
         {
+          "type": "goal-visualization",
+          "resourceType": "image",
+          "role": "primary",
+          "skillpilotId": "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
+          "title": "A right triangle from two orthogonal vectors",
+          "url": "/assets/goal-visualizations/mit-1806/u7-orthogonal-vectors.png",
+          "provider": "SkillPilot",
+          "altText": "A right triangle has sides x = (4, −2, 1) and y = (2, 5, 2) and hypotenuse x + y. The dot product is zero. The squared lengths are 21, 33 and 54.",
+          "lang": "en",
+          "license": "CC BY 4.0",
+          "reviewStatus": "pilot"
+        },
+        {
           "type": "concept",
           "provider": "MIT OpenCourseWare",
           "lang": "en",
@@ -8692,6 +8705,19 @@
       "nodeKind": "tutor",
       "resourceLinks": [
         {
+          "type": "goal-visualization",
+          "resourceType": "image",
+          "role": "primary",
+          "skillpilotId": "f1f9d76b-e2fd-52de-9013-2febc372092f",
+          "title": "One vector perpendicular to a whole plane",
+          "url": "/assets/goal-visualizations/mit-1806/u7-orthogonal-subspaces.png",
+          "provider": "SkillPilot",
+          "altText": "Two arrows in plane S represent (1, 3, 0) and (0, 1, 1). Line T has direction (3, −1, 1). Both dot products with the line direction are zero, so the subspaces are orthogonal.",
+          "lang": "en",
+          "license": "CC BY 4.0",
+          "reviewStatus": "pilot"
+        },
+        {
           "type": "concept",
           "provider": "MIT OpenCourseWare",
           "lang": "en",
@@ -8739,6 +8765,19 @@
       },
       "nodeKind": "tutor",
       "resourceLinks": [
+        {
+          "type": "goal-visualization",
+          "resourceType": "image",
+          "role": "primary",
+          "skillpilotId": "78cd130e-e9fe-5f15-81f9-1291833533fe",
+          "title": "The two orthogonal pairs",
+          "url": "/assets/goal-visualizations/mit-1806/u7-four-subspaces-orthogonal.png",
+          "provider": "SkillPilot",
+          "altText": "The four-by-three matrix A connects two ambient spaces. Its rows are orthogonal to nullspace direction (3, 1, 0). Its columns are orthogonal to both left nullspace directions (4, −2, 1, 0) and (3, −1, 0, 1).",
+          "lang": "en",
+          "license": "CC BY 4.0",
+          "reviewStatus": "pilot"
+        },
         {
           "type": "concept",
           "provider": "MIT OpenCourseWare",
@@ -8813,6 +8852,19 @@
       "nodeKind": "tutor",
       "resourceLinks": [
         {
+          "type": "goal-visualization",
+          "resourceType": "image",
+          "role": "primary",
+          "skillpilotId": "bd1ef377-6c4c-5364-afff-c2c8abc1821b",
+          "title": "Two dimensions left for the complement",
+          "url": "/assets/goal-visualizations/mit-1806/u7-orthogonal-complements.png",
+          "provider": "SkillPilot",
+          "altText": "The rows of B span V in four dimensions. Two columns, (−2, −1, 1, 0) and (1, −1, 0, 1), form a basis of its orthogonal complement. Multiplication of B by the two columns gives the two-by-two zero matrix.",
+          "lang": "en",
+          "license": "CC BY 4.0",
+          "reviewStatus": "pilot"
+        },
+        {
           "type": "concept",
           "provider": "MIT OpenCourseWare",
           "lang": "en",
@@ -8861,6 +8913,19 @@
       },
       "nodeKind": "tutor",
       "resourceLinks": [
+        {
+          "type": "goal-visualization",
+          "resourceType": "image",
+          "role": "primary",
+          "skillpilotId": "00a19968-f0d5-5e88-9aa1-3593075692ac",
+          "title": "Independent columns and the Gram matrix",
+          "url": "/assets/goal-visualizations/mit-1806/u7-ata.png",
+          "provider": "SkillPilot",
+          "altText": "Independent columns of A give an invertible Gram matrix with rank 2. The second column of B is minus twice the first, and its Gram matrix has rank 1.",
+          "lang": "en",
+          "license": "CC BY 4.0",
+          "reviewStatus": "pilot"
+        },
         {
           "type": "concept",
           "provider": "MIT OpenCourseWare",
@@ -8998,6 +9063,19 @@
       "nodeKind": "tutor",
       "resourceLinks": [
         {
+          "type": "goal-visualization",
+          "resourceType": "image",
+          "role": "primary",
+          "skillpilotId": "9fe43b35-ead9-56c0-b51f-a49955ab9074",
+          "title": "The residual is perpendicular to the plane",
+          "url": "/assets/goal-visualizations/mit-1806/u7-projection-subspace.png",
+          "provider": "SkillPilot",
+          "altText": "The plane spanned by a₁ and a₂ contains p = 2a₁ − a₂ = (2, 5, −1). The arrow e = (3, −1, 1) runs from the tip of p to the tip of b = (5, 4, 0). Solving the normal equations gives weights 2 and −1.",
+          "lang": "en",
+          "license": "CC BY 4.0",
+          "reviewStatus": "pilot"
+        },
+        {
           "type": "concept",
           "provider": "MIT OpenCourseWare",
           "lang": "en",
@@ -9046,6 +9124,19 @@
       },
       "nodeKind": "tutor",
       "resourceLinks": [
+        {
+          "type": "goal-visualization",
+          "resourceType": "image",
+          "role": "primary",
+          "skillpilotId": "96f30cd1-5100-538d-8afb-34ce59bd8221",
+          "title": "One matrix, two projections",
+          "url": "/assets/goal-visualizations/mit-1806/u7-projection-matrix.png",
+          "provider": "SkillPilot",
+          "altText": "The projection matrix P sends (5, 4, 0) to (2, 5, −1) in the column space and sends the normal direction (3, −1, 1) to zero.",
+          "lang": "en",
+          "license": "CC BY 4.0",
+          "reviewStatus": "pilot"
+        },
         {
           "type": "concept",
           "provider": "MIT OpenCourseWare",
@@ -9571,6 +9662,19 @@
       "nodeKind": "tutor",
       "resourceLinks": [
         {
+          "type": "goal-visualization",
+          "resourceType": "image",
+          "role": "primary",
+          "skillpilotId": "228639dc-0c39-5266-a6ea-7ac250441d83",
+          "title": "The shortest residual",
+          "url": "/assets/goal-visualizations/mit-1806/u8-least-squares.png",
+          "provider": "SkillPilot",
+          "altText": "In the plane of the two residuals, the shortest error from p to b has squared length 14. The competing prediction A(4, 2) lies in the column space at squared distance 35 from p. Its error to b is the hypotenuse, with squared length 49.",
+          "lang": "en",
+          "license": "CC BY 4.0",
+          "reviewStatus": "pilot"
+        },
+        {
           "type": "concept",
           "provider": "MIT OpenCourseWare",
           "lang": "en",
@@ -9808,6 +9912,19 @@
       "nodeKind": "tutor",
       "resourceLinks": [
         {
+          "type": "goal-visualization",
+          "resourceType": "image",
+          "role": "primary",
+          "skillpilotId": "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
+          "title": "Unit columns give the identity",
+          "url": "/assets/goal-visualizations/mit-1806/u8-orthonormal-columns.png",
+          "provider": "SkillPilot",
+          "altText": "The columns q₁ and q₂ are one fifth times the two highlighted columns. In their two-by-two dot-product table, the matching-column entries are 1 and the mixed-column entries are 0. Thus QᵀQ is the identity.",
+          "lang": "en",
+          "license": "CC BY 4.0",
+          "reviewStatus": "pilot"
+        },
+        {
           "type": "concept",
           "provider": "MIT OpenCourseWare",
           "lang": "en",
@@ -9909,6 +10026,19 @@
       "nodeKind": "tutor",
       "resourceLinks": [
         {
+          "type": "goal-visualization",
+          "resourceType": "image",
+          "role": "primary",
+          "skillpilotId": "d7420c0d-a0b1-547f-aadb-55047cc51350",
+          "title": "Two dot products give the projection",
+          "url": "/assets/goal-visualizations/mit-1806/u8-orthonormal-projection.png",
+          "provider": "SkillPilot",
+          "altText": "Projection adds 3q₁ and 6q₂ to form p = (3, 0, 6, 0). Their coefficients are the two dot products with b = (5, 0, 5, 0). The residual e runs from p to b.",
+          "lang": "en",
+          "license": "CC BY 4.0",
+          "reviewStatus": "pilot"
+        },
+        {
           "type": "concept",
           "provider": "MIT OpenCourseWare",
           "lang": "en",
@@ -9956,6 +10086,19 @@
       },
       "nodeKind": "tutor",
       "resourceLinks": [
+        {
+          "type": "goal-visualization",
+          "resourceType": "image",
+          "role": "primary",
+          "skillpilotId": "00c5180c-f41a-5a3e-84fa-65035cc042df",
+          "title": "Remove the component along the first vector",
+          "url": "/assets/goal-visualizations/mit-1806/u8-gram-schmidt.png",
+          "provider": "SkillPilot",
+          "altText": "For the first two vectors, b splits into A = a = (1, 2, 0, 2) and B = b − A = (2, 0, 1, −1). The two components are perpendicular. Dividing A by 3 and B by √6 gives q₁ and q₂.",
+          "lang": "en",
+          "license": "CC BY 4.0",
+          "reviewStatus": "pilot"
+        },
         {
           "type": "concept",
           "provider": "MIT OpenCourseWare",
@@ -10030,6 +10173,19 @@
       },
       "nodeKind": "tutor",
       "resourceLinks": [
+        {
+          "type": "goal-visualization",
+          "resourceType": "image",
+          "role": "primary",
+          "skillpilotId": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
+          "title": "Rebuild the second column",
+          "url": "/assets/goal-visualizations/mit-1806/u8-qr.png",
+          "provider": "SkillPilot",
+          "altText": "The second column of the course matrix A is highlighted. It is the sum of 3 times column q₁ of Q and √6 times column q₂ of Q. Those two weights form column 2 in the upper triangular matrix R.",
+          "lang": "en",
+          "license": "CC BY 4.0",
+          "reviewStatus": "pilot"
+        },
         {
           "type": "concept",
           "provider": "MIT OpenCourseWare",
@@ -10563,6 +10719,19 @@
       "nodeKind": "tutor",
       "resourceLinks": [
         {
+          "type": "goal-visualization",
+          "resourceType": "image",
+          "role": "primary",
+          "skillpilotId": "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
+          "title": "Split the first row of a determinant",
+          "url": "/assets/goal-visualizations/mit-1806/u9-properties.png",
+          "provider": "SkillPilot",
+          "altText": "The highlighted first row (3, 1) splits into (1, 3) plus (2, −2). The second row stays (2, 3) in both determinants. The values −3 and 10 add to 7.",
+          "lang": "en",
+          "license": "CC BY 4.0",
+          "reviewStatus": "pilot"
+        },
+        {
           "type": "concept",
           "provider": "MIT OpenCourseWare",
           "lang": "en",
@@ -10663,6 +10832,19 @@
       "nodeKind": "tutor",
       "resourceLinks": [
         {
+          "type": "goal-visualization",
+          "resourceType": "image",
+          "role": "primary",
+          "skillpilotId": "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
+          "title": "One exchange changes the sign",
+          "url": "/assets/goal-visualizations/mit-1806/u9-elimination.png",
+          "provider": "SkillPilot",
+          "altText": "The zero in the top left of A leads to one row exchange. After elimination, the highlighted pivots of U are 3, 2, and 4. The exchange changes the sign, giving det A = −24.",
+          "lang": "en",
+          "license": "CC BY 4.0",
+          "reviewStatus": "pilot"
+        },
+        {
           "type": "concept",
           "provider": "MIT OpenCourseWare",
           "lang": "en",
@@ -10737,6 +10919,19 @@
       "nodeKind": "tutor",
       "resourceLinks": [
         {
+          "type": "goal-visualization",
+          "resourceType": "image",
+          "role": "primary",
+          "skillpilotId": "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
+          "title": "A transpose preserves the determinant",
+          "url": "/assets/goal-visualizations/mit-1806/u9-product-transpose.png",
+          "provider": "SkillPilot",
+          "altText": "In A and its transpose the highlighted off-diagonal entries 1 and 2 switch places. A transpose keeps determinant 7. With det B⁻¹ = −1/2, the determinant of AᵀB⁻¹ is −7/2.",
+          "lang": "en",
+          "license": "CC BY 4.0",
+          "reviewStatus": "pilot"
+        },
+        {
           "type": "concept",
           "provider": "MIT OpenCourseWare",
           "lang": "en",
@@ -10809,6 +11004,19 @@
       },
       "nodeKind": "tutor",
       "resourceLinks": [
+        {
+          "type": "goal-visualization",
+          "resourceType": "image",
+          "role": "primary",
+          "skillpilotId": "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+          "title": "The two surviving permutation products",
+          "url": "/assets/goal-visualizations/mit-1806/u9-big-formula.png",
+          "provider": "SkillPilot",
+          "altText": "Two copies of M highlight its only nonzero permutation products. Both use 3 in row 2, column 1. Column orders (2, 1, 3, 4) and (4, 1, 2, 3) are odd, giving −120 and −6. The determinant is −126.",
+          "lang": "en",
+          "license": "CC BY 4.0",
+          "reviewStatus": "pilot"
+        },
         {
           "type": "concept",
           "provider": "MIT OpenCourseWare",
@@ -10910,6 +11118,19 @@
       "nodeKind": "tutor",
       "resourceLinks": [
         {
+          "type": "goal-visualization",
+          "resourceType": "image",
+          "role": "primary",
+          "skillpilotId": "dbad4786-edc2-5056-a590-97dda2f80606",
+          "title": "From a minor to its signed cofactor",
+          "url": "/assets/goal-visualizations/mit-1806/u9-cofactors.png",
+          "provider": "SkillPilot",
+          "altText": "To compute C₂₃, the diagram crosses out row 2 and column 3. The remaining 2 by 2 determinant is 2 times 0 minus 1 times 4. The negative cofactor sign changes −4 to 4.",
+          "lang": "en",
+          "license": "CC BY 4.0",
+          "reviewStatus": "pilot"
+        },
+        {
           "type": "concept",
           "provider": "MIT OpenCourseWare",
           "lang": "en",
@@ -10983,6 +11204,19 @@
       "nodeKind": "tutor",
       "resourceLinks": [
         {
+          "type": "goal-visualization",
+          "resourceType": "image",
+          "role": "primary",
+          "skillpilotId": "549c406b-7dfc-547f-b9d7-1aaae650706c",
+          "title": "Transpose the cofactor matrix",
+          "url": "/assets/goal-visualizations/mit-1806/u9-inverse-formula.png",
+          "provider": "SkillPilot",
+          "altText": "The highlighted 3 in the cofactor matrix C moves from entry (1, 3) to (3, 1) under transposition. The inverse is the displayed transposed matrix scaled by −1/7.",
+          "lang": "en",
+          "license": "CC BY 4.0",
+          "reviewStatus": "pilot"
+        },
+        {
           "type": "concept",
           "provider": "MIT OpenCourseWare",
           "lang": "en",
@@ -11029,6 +11263,19 @@
       },
       "nodeKind": "tutor",
       "resourceLinks": [
+        {
+          "type": "goal-visualization",
+          "resourceType": "image",
+          "role": "primary",
+          "skillpilotId": "7436cd38-d45c-556a-a5f2-232db16f5dc4",
+          "title": "Replace the second column",
+          "url": "/assets/goal-visualizations/mit-1806/u9-cramer.png",
+          "provider": "SkillPilot",
+          "altText": "The vector b = (9, 9) replaces the second column of A, giving B₂. Its determinant 18 divided by det A = 9 gives x₂ = 2.",
+          "lang": "en",
+          "license": "CC BY 4.0",
+          "reviewStatus": "pilot"
+        },
         {
           "type": "concept",
           "provider": "MIT OpenCourseWare",
@@ -11780,6 +12027,19 @@
       "nodeKind": "tutor",
       "resourceLinks": [
         {
+          "type": "goal-visualization",
+          "resourceType": "image",
+          "role": "primary",
+          "skillpilotId": "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47",
+          "title": "The two zeros of the characteristic polynomial",
+          "url": "/assets/goal-visualizations/mit-1806/u10-characteristic-equation.png",
+          "provider": "SkillPilot",
+          "altText": "Subtract λ from each diagonal entry of A. The determinant is λ² − 5λ + 6. The curve crosses zero at λ = 2 and λ = 3, the two eigenvalues.",
+          "lang": "en",
+          "license": "CC BY 4.0",
+          "reviewStatus": "pilot"
+        },
+        {
           "type": "concept",
           "provider": "MIT OpenCourseWare",
           "lang": "en",
@@ -11852,6 +12112,19 @@
       },
       "nodeKind": "tutor",
       "resourceLinks": [
+        {
+          "type": "goal-visualization",
+          "resourceType": "image",
+          "role": "primary",
+          "skillpilotId": "28654f60-be3f-51e6-aeec-0d35aa63bb07",
+          "title": "Add and multiply the eigenvalues",
+          "url": "/assets/goal-visualizations/mit-1806/u10-trace-determinant.png",
+          "provider": "SkillPilot",
+          "altText": "The matrix A has rows [6, 1] and [−12, −1]. Its eigenvalues 3 and 2 add to the trace 5 and multiply to the determinant 6.",
+          "lang": "en",
+          "license": "CC BY 4.0",
+          "reviewStatus": "pilot"
+        },
         {
           "type": "concept",
           "provider": "MIT OpenCourseWare",
@@ -11926,6 +12199,19 @@
       "nodeKind": "tutor",
       "resourceLinks": [
         {
+          "type": "goal-visualization",
+          "resourceType": "image",
+          "role": "primary",
+          "skillpilotId": "c2fc0019-59a7-5882-872b-7ecb5c5ee124",
+          "title": "Shift the eigenvalues by two",
+          "url": "/assets/goal-visualizations/mit-1806/u10-shift.png",
+          "provider": "SkillPilot",
+          "altText": "For A, the eigenvalues along (1, −3) and (1, −4) are 3 and 2. Adding 2I keeps both eigenvectors and changes the corresponding eigenvalues to 5 and 4.",
+          "lang": "en",
+          "license": "CC BY 4.0",
+          "reviewStatus": "pilot"
+        },
+        {
           "type": "concept",
           "provider": "MIT OpenCourseWare",
           "lang": "en",
@@ -11972,6 +12258,19 @@
       },
       "nodeKind": "tutor",
       "resourceLinks": [
+        {
+          "type": "goal-visualization",
+          "resourceType": "image",
+          "role": "primary",
+          "skillpilotId": "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
+          "title": "A double eigenvalue with one eigenline",
+          "url": "/assets/goal-visualizations/mit-1806/u10-missing-eigenvectors.png",
+          "provider": "SkillPilot",
+          "altText": "Both matrices have double eigenvalue 2. For A with rows [5, −9] and [1, −1], the eigenspace is the line t(3, 1). For 2I it is the entire plane. There are respectively one and two independent eigenvector directions in a basis of each eigenspace.",
+          "lang": "en",
+          "license": "CC BY 4.0",
+          "reviewStatus": "pilot"
+        },
         {
           "type": "concept",
           "provider": "MIT OpenCourseWare",
@@ -12046,6 +12345,19 @@
       "nodeKind": "tutor",
       "resourceLinks": [
         {
+          "type": "goal-visualization",
+          "resourceType": "image",
+          "role": "primary",
+          "skillpilotId": "c5edbcd4-7568-569a-9981-682d356c0f13",
+          "title": "Match each eigenvector to its diagonal entry",
+          "url": "/assets/goal-visualizations/mit-1806/u10-diagonalization.png",
+          "provider": "SkillPilot",
+          "altText": "The columns of S are (1, −3) and (1, −4). Their colors match eigenvalues 3 and 2 in the corresponding diagonal positions of Λ. With the displayed inverse of S, the product SΛS⁻¹ gives A with rows [6, 1] and [−12, −1].",
+          "lang": "en",
+          "license": "CC BY 4.0",
+          "reviewStatus": "pilot"
+        },
+        {
           "type": "concept",
           "provider": "MIT OpenCourseWare",
           "lang": "en",
@@ -12119,6 +12431,19 @@
       "nodeKind": "tutor",
       "resourceLinks": [
         {
+          "type": "goal-visualization",
+          "resourceType": "image",
+          "role": "primary",
+          "skillpilotId": "c2835cd9-1fa9-572f-b063-16375517c62b",
+          "title": "One entry of the third power",
+          "url": "/assets/goal-visualizations/mit-1806/u10-powers.png",
+          "provider": "SkillPilot",
+          "altText": "In A³ = SΛ³S⁻¹ the diagonal entries 3 and 2 become 27 and 8. Multiplying row 1 of S, [1, 1], by that diagonal and by column 2 of S⁻¹, (1, −1), gives entry (1, 2) of A³ as 27 − 8 = 19.",
+          "lang": "en",
+          "license": "CC BY 4.0",
+          "reviewStatus": "pilot"
+        },
+        {
           "type": "concept",
           "provider": "MIT OpenCourseWare",
           "lang": "en",
@@ -12165,6 +12490,19 @@
       },
       "nodeKind": "tutor",
       "resourceLinks": [
+        {
+          "type": "goal-visualization",
+          "resourceType": "image",
+          "role": "primary",
+          "skillpilotId": "c4be0896-3ff0-5d8e-b851-c8146ff8435c",
+          "title": "A sequence from the powers of five and three",
+          "url": "/assets/goal-visualizations/mit-1806/u10-difference-equations.png",
+          "provider": "SkillPilot",
+          "altText": "The recursion with y₀ = 0 and y₁ = 1 resolves into powers of 5 and 3. Subtract their values at each k and divide by 2. For k from 0 to 4 the resulting sequence is 0, 1, 8, 49 and 272.",
+          "lang": "en",
+          "license": "CC BY 4.0",
+          "reviewStatus": "pilot"
+        },
         {
           "type": "concept",
           "provider": "MIT OpenCourseWare",
