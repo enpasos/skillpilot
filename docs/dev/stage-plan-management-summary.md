@@ -21,6 +21,32 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 29. November 2026, 06:52 MEZ – Kurs Lineare Algebra: Abschlusseinheit und Prüfung zu Teil I
+
+Mit dieser Einheit ist Teil I des Kurses vollständig, also die Vorlesungen 1 bis 13 von MIT 18.06. Der Product Owner hat den Zuschnitt am 29. November freigegeben. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Entscheidungen.**
+- **Drei verbindende Ziele, nach dem Inhalt gewählt:** Die Prüfung fragt nur, was über eine Einheit hinausgeht. Eine Zusatzregel für Teilprüfungen gibt es nicht; die Zahl der Ziele folgt dem Inhalt (Product Owner).
+  - Eine Matrix aus der vollständigen Lösung von $A\mathbf{x} = \mathbf{b}$ zurückgewinnen.
+  - Über einen invertierbaren Faktor lösen, ohne auszumultiplizieren, auch mit Blockmatrizen.
+  - Eine allgemeine Aussage beurteilen: wahr mit Grund oder falsch mit Gegenbeispiel.
+- **Aufbau:** Die Einheit „Part I · Review and exam“ steht flach nach U6b. Die Verschachtelung der Einheiten unter Teil I folgt später mit #234. Die Konstruktion mit vorgegebenem Spaltenraum und Nullraum gehört zu U6 und kam mit #255.
+- **Bewertung:** Es gilt die übliche Regel. Die Prüfung hat 20 Punkte und ist ab 17 bestanden. Wer ein Ziel auslässt, fällt durch; zwei kleine Fehler kosten das Bestehen nicht. Den Weg der rechten Seite durch den invertierbaren Faktor kann man nicht durch Ausmultiplizieren ersetzen, ohne durchzufallen.
+- **Videos:** Sie sind freiwillig wie in #257. Kein Zieltext verlangt eine Vorlesungsstelle.
+
+**Zur Sichtung.** Die Einheit enthält einen Einstieg, drei Ziele mit eigenen Beispielen, ein Deck mit fünf Karten und die Prüfung mit drei Aufgaben. Die Prüfung bleibt Entwurf, bis der Product Owner sie abnimmt. Als Übungsmaterial verlinkt sind Vorlesung 13 und Prüfung 1 von 2010. Die Bewertungsproben stehen in `part-1-quality.md`.
+
+**Nachweise.** Gebaut hat Opus. Fable 5.2 hat unabhängig geprüft und „übernehmen mit Änderungen“ empfohlen; alle vier Pflichtbefunde und fünf Zusatzpunkte sind eingearbeitet. Es bestehen:
+- die Formelprüfung (Grenzen 477 und 567 gehalten) und die Formeldarstellung (5.499 Formeln im Text, 107 abgesetzte);
+- die Einheitenprüfung (neun Einheiten, kein Befund), die Kursprüfung (kein Problem) und beide Schemata;
+- die Prüfung der Vorlesungsintervalle (13 Links, kein Problem);
+- `ExamLatexStorageConventionsTest` (3 von 3) und `MitOcwFrontierWalkthroughTest` (4 von 4);
+- 1.004 sympy-Prüfungen.
+
+Die Lizenzprüfung gegen 804 Quellen findet keine gemeinsame Wortfolge, nur zwei Ziffernfolgen aus Nullen in Matrizen.
+
+**Integration offen.** [PR #258](https://github.com/enpasos/skillpilot/pull/258). Bis #256 und #257 gemergt sind, enthält der PR auch deren Änderungen.
+
 ## 29. November 2026, 06:40 MEZ – Kurs Lineare Algebra: Lernen ohne Video
 
 Der Product Owner hat am 29. November bemerkt, dass der Kurs zu stark an die Videos gebunden war. 56 Zielbeschreibungen von U0 bis U6b endeten mit einer Anweisung, eine Stelle der Vorlesung anzusehen („At 1:21 in Lecture 1, listen for …“); bei den Einstiegszielen hing sogar die Aufgabe daran. Der Coach lehrt aus diesen Texten. Seine Vorgabe: Der Kurs muss funktionieren, ohne dass der Lernende ein Video öffnet, und der Coach darf das nicht verlangen. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
