@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 2,
+  "deckId": "us_skillpilot_linear_algebra_u14",
+  "title": "Recall linear transformations, change of basis and the pseudoinverse",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "cards": [
+    {
+      "id": "8366afb8-e2ed-5abe-b8b8-cc4b44d76839",
+      "front": "When is a transformation $T$ linear, and how does a basis decide it?",
+      "back": "When $T(c\\mathbf{v} + d\\mathbf{w}) = cT(\\mathbf{v}) + dT(\\mathbf{w})$ for all vectors and numbers; then $T(\\mathbf{0}) = \\mathbf{0}$. If $\\mathbf{v} = c_1\\mathbf{v}_1 + \\dots + c_n\\mathbf{v}_n$ in a basis, $T(\\mathbf{v}) = c_1T(\\mathbf{v}_1) + \\dots + c_nT(\\mathbf{v}_n)$; for a basis of $\\mathbf{R}^n$ in the columns of $W$, the coordinates solve $W\\mathbf{c} = \\mathbf{v}$.",
+      "originGoalIds": [
+        "9d5cda6e-e53f-59ae-887e-256de2f51f11"
+      ],
+      "tags": [
+        "goal:9d5cda6e-e53f-59ae-887e-256de2f51f11"
+      ]
+    },
+    {
+      "id": "2352ec1f-4356-5c20-a009-4bf4a17a98da",
+      "front": "How do you build the matrix of a linear transformation in an input basis and an output basis?",
+      "back": "Column $j$ holds the coordinates of $T(\\mathbf{v}_j)$ in the output basis. Then the matrix times the input coordinates gives the output coordinates; one transformation after another has the product of their matrices when the output basis of the first is the input basis of the second.",
+      "originGoalIds": [
+        "c867d5d7-2d00-5a4d-88b7-eea861922b90"
+      ],
+      "tags": [
+        "goal:c867d5d7-2d00-5a4d-88b7-eea861922b90"
+      ]
+    },
+    {
+      "id": "96e3a3ae-5383-58d4-877f-e6a2ed2617d6",
+      "front": "What is the matrix of $T(\\mathbf{x}) = A\\mathbf{x}$ in the basis of the columns of an invertible $W$, and which basis makes it diagonal?",
+      "back": "$B = W^{-1}AW$, similar to $A$, with the same eigenvalues, trace and determinant; backward $A = WBW^{-1}$. A basis of $n$ independent eigenvectors of $A$ gives the diagonal matrix $\\Lambda$.",
+      "originGoalIds": [
+        "c867d5d7-2d00-5a4d-88b7-eea861922b90"
+      ],
+      "tags": [
+        "goal:c867d5d7-2d00-5a4d-88b7-eea861922b90"
+      ]
+    },
+    {
+      "id": "c18b8cc9-947e-5a22-a07a-1e059e4804fd",
+      "front": "How do you compress a signal $\\mathbf{x}$ in an orthogonal basis, and which coefficients do you keep?",
+      "back": "Take $c_i = \\mathbf{w}_i^{\\mathrm T}\\mathbf{x}/\\mathbf{w}_i^{\\mathrm T}\\mathbf{w}_i$ and keep the pieces with the largest $c_i^2\\,\\mathbf{w}_i^{\\mathrm T}\\mathbf{w}_i$; the squared error is the sum of these values for the dropped pieces, by the law of Pythagoras.",
+      "originGoalIds": [
+        "069eaba9-9bcf-591b-a2bf-a3a48fc7edaf"
+      ],
+      "tags": [
+        "goal:069eaba9-9bcf-591b-a2bf-a3a48fc7edaf"
+      ]
+    },
+    {
+      "id": "c374a5a0-2504-5475-9dd4-6b509e9987f8",
+      "front": "Which one-sided inverses does a matrix of full rank have, and what are the products in the other order?",
+      "back": "Independent columns: $L = (A^{\\mathrm T}A)^{-1}A^{\\mathrm T}$ with $LA = I$, and $AL$ is the projection onto $C(A)$. Independent rows: $R = A^{\\mathrm T}(AA^{\\mathrm T})^{-1}$ with $AR = I$, and $RA$ is the projection onto the row space.",
+      "originGoalIds": [
+        "ba4e43fb-ca69-545c-b20d-5821e155e99c"
+      ],
+      "tags": [
+        "goal:ba4e43fb-ca69-545c-b20d-5821e155e99c"
+      ]
+    },
+    {
+      "id": "c7d16e9c-61d5-51ea-bc42-9f90f02eea10",
+      "front": "What is the pseudoinverse $A^+$, and what does $A^+\\mathbf{b}$ give?",
+      "back": "$A^+ = V\\Sigma^+U^{\\mathrm T}$, with $\\frac{1}{\\sigma_i}$ for the nonzero singular values in $\\Sigma^+$; it takes each vector of $C(A)$ back to the one vector of $C(A^{\\mathrm T})$ that $A$ sends to it, and sends $N(A^{\\mathrm T})$ to $\\mathbf{0}$. $A^+\\mathbf{b}$ is the shortest least squares solution.",
+      "originGoalIds": [
+        "ba4e43fb-ca69-545c-b20d-5821e155e99c"
+      ],
+      "tags": [
+        "goal:ba4e43fb-ca69-545c-b20d-5821e155e99c"
+      ]
+    }
+  ]
+}
