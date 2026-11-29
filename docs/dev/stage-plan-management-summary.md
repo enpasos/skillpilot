@@ -21,6 +21,21 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 29. November 2026, 16:10 MEZ – Kurs Lineare Algebra: Lernzielbilder für U7 bis U10 und eine Lizenzkorrektur in U2
+
+Codex hat die Lernzielbilder für U7 bis U10 erzeugt; der Product Owner möchte Codex überall einsetzen, wo es sinnvoll ist. Eine Verwandlungsprüfung aller früheren Einheiten fand eine Matrix in U2, die einer MIT-Matrix zu nahe kam. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Zur Sichtung.**
+- **Bilder:** 26 neue Lernzielbilder im Tuschestil der 47 Bilder aus #263, eines für jedes Verständnisziel von U7 bis U10 ohne Figur. Die vier genauen SVG-Figuren dieser Einheiten bleiben. Alle Bilder sind als `pilot` verlinkt, bis der Product Owner sie abnimmt.
+- **Lizenzkorrektur in U2:** Die Rang-1-Matrix in U2, Abschlussaufgabe 1, Teil 3, war das Rang-1-Beispiel der MIT-ZoomNotes mit vertauschten Zeilen und Spalten und geänderten Vorzeichen. Neu ist $(5, -2)$ mal $\begin{bmatrix} 2 & -1 & 4 \end{bmatrix}$. Ziel und Bewertung bleiben.
+- **Verwandlungsprüfung:** Sie verglich 401 Kursmatrizen und 367 Vektoren von U0 bis U8 und Teil I mit rund 1.600 MIT-Matrizen und -Vektoren, auch nach Zeilen- und Spaltentausch, Vorzeichen, Skalierung, Verschiebung, gleicher Stufenform und zentrierten Daten. Ihre acht Kontrollfälle erkennt sie alle. Es gab einen echten Fund, keiner ist offen. Der Bericht liegt außerhalb des Repositorys in `tmp/la-licence/transform-scan/report-u0-u8.md`.
+
+**Nachweise.** Zwei unabhängige Prüfer von Codex bestätigen jedes neue Bild in Originalgröße und bei 360 Pixeln, auch im Vergleich mit den früheren 47 Bildern. Claude hat sechs Bilder nachgerechnet. Die Bildprüfung besteht für alle 83 Kursbilder samt Laufzeitkopien. Die Formelprüfung und die Formeldarstellung bestehen. Für die neue U2-Matrix meldet die Verwandlungsprüfung nichts.
+
+Die Abschlüsse von #260, #261, #263 und #264 sind in diesem PR nachgetragen.
+
+**Integration offen.** [PR #265](https://github.com/enpasos/skillpilot/pull/265).
+
 ## 29. November 2026, 12:26 MEZ – Kurs Lineare Algebra: Einheiten U9 und U10
 
 Teil II des Kurses geht weiter: U9 folgt den Vorlesungen 18 bis 20 von MIT 18.06, U10 den Vorlesungen 21 und 22. Der Product Owner hat entschieden, mit Opus weiterzubauen und die Fable-Prüfung nachzuholen. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
@@ -57,7 +72,7 @@ Es bestehen:
 
 Die Lizenzprüfung gegen 804 Quellen findet keine gemeinsame Wortfolge außer Vorlesungstiteln.
 
-**Integration offen.** [PR #264](https://github.com/enpasos/skillpilot/pull/264). Bis #260, #261 und #263 gemergt sind, enthält der PR auch deren Änderungen.
+**Integration abgeschlossen.** [PR #264](https://github.com/enpasos/skillpilot/pull/264) kam am 29. November 2026 um 14:42 MEZ über den Merge-Commit `4030841e0c` auf `main`; der PR-Stand `f004aa3fe8` ist darin enthalten. Die PR-CI bestand mit 19 Prüfungen, eine optionale wurde übersprungen. Der vollständige Lauf auf diesem Merge-Commit bestand um 15:55 MEZ mit 14 von 14 Jobs in 73 Minuten ([Lauf 46268884387](https://github.com/enpasos/skillpilot/actions/runs/46268884387)).
 
 ## 29. November 2026, 11:12 MEZ – Kurs Lineare Algebra: Lernzielbilder für U0 bis Teil I
 
@@ -79,7 +94,7 @@ Der Product Owner hat Codex am 29. November beauftragt, die Lernzielbilder des K
 
 **Nachweise.** Codex hat 101 Fassungen gesichtet. Zwei unabhängige Prüfer bestätigen jedes endgültige Bild in Originalgröße und bei 360 Pixeln; dazu kommt ein Stilvergleich des ganzen Satzes. Die Prüfberichte liegen außerhalb des Repositorys unter `tmp/e1-handover/reviews/la-zielbilder/`. Claude hat zehn Bilder gegen ihre Zieltexte nachgerechnet. Die Bildprüfung aus #260 besteht für alle 55 Kursbilder mit ihren Laufzeitkopien. Formelprüfung, Laufzeitschema und Einheitenprüfung bestehen.
 
-**Integration offen.** [PR #263](https://github.com/enpasos/skillpilot/pull/263). Bis #260 und #261 gemergt sind, enthält der PR auch deren Änderungen.
+**Integration abgeschlossen.** [PR #263](https://github.com/enpasos/skillpilot/pull/263) kam am 29. November 2026 um 14:42 MEZ über den Merge-Commit `e72fe90854` auf `main`; der PR-Stand `e9eb7b6e27` ist darin enthalten. Die PR-CI bestand mit 19 Prüfungen, eine optionale wurde übersprungen. Den Lauf auf dem Merge-Commit brach der folgende Merge ab. Der vollständige Lauf auf `main` mit diesem Paket bestand um 15:55 MEZ auf `4030841e0c` mit 14 von 14 Jobs in 73 Minuten ([Lauf 46268884387](https://github.com/enpasos/skillpilot/actions/runs/46268884387)).
 
 ## 29. November 2026, 10:13 MEZ – Kurs Lineare Algebra: Einheiten U7 und U8
 
@@ -119,7 +134,7 @@ Es bestehen:
 
 Die Lizenzprüfung gegen 804 Quellen findet keine gemeinsame Wortfolge außer Vorlesungstiteln.
 
-**Integration offen.** [PR #261](https://github.com/enpasos/skillpilot/pull/261). Bis #260 gemergt ist, enthält der PR auch dessen Änderungen.
+**Integration abgeschlossen.** [PR #261](https://github.com/enpasos/skillpilot/pull/261) kam am 29. November 2026 um 14:42 MEZ über den Merge-Commit `4a9b1b1be9` auf `main`; der PR-Stand `1e739fe511` ist darin enthalten. Die PR-CI bestand mit 19 Prüfungen, eine optionale wurde übersprungen; ein Job war nach einer Zeitüberschreitung beim Installieren der PDF-Werkzeuge neu gestartet worden. Den Lauf auf dem Merge-Commit brach der folgende Merge ab. Der vollständige Lauf auf `main` mit diesem Paket bestand um 15:55 MEZ auf `4030841e0c` mit 14 von 14 Jobs in 73 Minuten ([Lauf 46268884387](https://github.com/enpasos/skillpilot/actions/runs/46268884387)).
 
 ## 29. November 2026, 09:01 MEZ – Bildprüfung für die Zielbilder eigenständiger Kurse
 
@@ -137,7 +152,7 @@ Die Gymnasialregeln sind unverändert.
 
 **Nachweise.** Die vier Testfälle bestehen. Die erweiterte Prüfung besteht für die sechs vorhandenen Figuren des Kurses, mit Laufzeitkopien wie nach der Bereitstellung. Die Abschlüsse von #255 bis #258 sind in diesem PR nachgetragen.
 
-**Integration offen.** [PR #260](https://github.com/enpasos/skillpilot/pull/260).
+**Integration abgeschlossen.** [PR #260](https://github.com/enpasos/skillpilot/pull/260) kam am 29. November 2026 um 13:06 MEZ über den Merge-Commit `a489d82706` auf `main`; der PR-Stand `4c5ee265ce` ist darin enthalten. Die PR-CI bestand mit 24 Prüfungen, eine optionale wurde übersprungen. Den Lauf auf dem Merge-Commit brach der folgende Merge (#262) ab. Der vollständige Lauf auf `001f45480d`, der #260 enthält, bestand um 14:11 MEZ mit 14 von 14 Jobs in 64 Minuten ([Lauf 46260603515](https://github.com/enpasos/skillpilot/actions/runs/46260603515)).
 
 ## 29. November 2026, 06:52 MEZ – Kurs Lineare Algebra: Abschlusseinheit und Prüfung zu Teil I
 
