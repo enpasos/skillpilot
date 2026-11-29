@@ -18,7 +18,7 @@
     {
       "id": "f0b1a538-fa9f-577d-afee-fc4e95559a40",
       "front": "Which equation gives the eigenvalues of a square matrix $A$, and where are its eigenvectors?",
-      "back": "$\\det(A - \\lambda I) = 0$. For each eigenvalue the eigenvectors are the nonzero vectors of $N(A - \\lambda I)$.",
+      "back": "$\\det(A - \\lambda I) = 0$, because a nonzero solution of $(A - \\lambda I)\\mathbf{x} = \\mathbf{0}$ needs a singular $A - \\lambda I$. For each eigenvalue the eigenvectors are the nonzero vectors of $N(A - \\lambda I)$.",
       "originGoalIds": [
         "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47"
       ],
@@ -39,8 +39,8 @@
     },
     {
       "id": "13b5ffbf-e6ca-52b9-bda0-fde5bb070189",
-      "front": "If $A\\mathbf{x} = \\lambda\\mathbf{x}$, what does $A + cI$ do to $\\mathbf{x}$, and why does this not carry over to $A + B$ for any matrix $B$?",
-      "back": "$(A + cI)\\mathbf{x} = (\\lambda + c)\\mathbf{x}$: the same eigenvector with the eigenvalue $\\lambda + c$. For a general $B$, $\\mathbf{x}$ is usually no eigenvector of $B$, so the eigenvalues of $A + B$ are usually not sums.",
+      "front": "If $A\\mathbf{x} = \\lambda\\mathbf{x}$ for a nonzero $\\mathbf{x}$, what does $A + cI$ do to $\\mathbf{x}$, and when does the same work for $A + B$?",
+      "back": "$(A + cI)\\mathbf{x} = (\\lambda + c)\\mathbf{x}$: the same eigenvector with the eigenvalue $\\lambda + c$. For $A + B$ it works for an eigenvector that $A$ and $B$ share, and for all eigenvalues only when they share a basis of eigenvectors; otherwise the eigenvalues of $A + B$ are usually no sums.",
       "originGoalIds": [
         "c2fc0019-59a7-5882-872b-7ecb5c5ee124"
       ],
@@ -51,7 +51,7 @@
     {
       "id": "65114025-e363-5252-967d-055da2d9668d",
       "front": "When can an $n \\times n$ matrix $A$ be written as $S\\Lambda S^{-1}$, and when not?",
-      "back": "Exactly when it has $n$ independent eigenvectors, the columns of $S$, with the eigenvalues in $\\Lambda$ in the same order; $n$ different eigenvalues are enough. Not when a repeated eigenvalue has fewer independent eigenvectors than its multiplicity, and a turn of the plane has no real eigenvectors at all.",
+      "back": "Exactly when it has $n$ independent eigenvectors, the columns of $S$, with the eigenvalues in $\\Lambda$ in the same order; $n$ different eigenvalues are enough. Not when a repeated eigenvalue has fewer independent eigenvectors than its multiplicity; and a turn of the plane by an angle other than a whole or a half turn has no real eigenvectors at all.",
       "originGoalIds": [
         "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
         "c5edbcd4-7568-569a-9981-682d356c0f13"
