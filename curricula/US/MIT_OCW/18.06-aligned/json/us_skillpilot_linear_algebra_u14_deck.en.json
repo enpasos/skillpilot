@@ -39,13 +39,13 @@
     },
     {
       "id": "c18b8cc9-947e-5a22-a07a-1e059e4804fd",
-      "front": "How do you compress a signal $\\mathbf{x}$ in an orthogonal basis, and which coefficients do you keep?",
-      "back": "Take $c_i = \\mathbf{w}_i^{\\mathrm T}\\mathbf{x}/\\mathbf{w}_i^{\\mathrm T}\\mathbf{w}_i$ and keep the pieces with the largest $c_i^2\\,\\mathbf{w}_i^{\\mathrm T}\\mathbf{w}_i$; the squared error is the sum of these values for the dropped pieces, by the law of Pythagoras.",
+      "front": "How do you compress a signal $\\mathbf{x}$ in a basis, and which coefficients do you keep?",
+      "back": "Take $\\mathbf{c} = W^{-1}\\mathbf{x}$, keep a few coefficients and rebuild $\\hat{\\mathbf{x}}$ from the kept pieces $c_i\\mathbf{w}_i$. In an orthogonal basis $c_i = \\mathbf{w}_i^{\\mathrm T}\\mathbf{x}/\\mathbf{w}_i^{\\mathrm T}\\mathbf{w}_i$, the squared error is the sum of the values $c_i^2\\,\\mathbf{w}_i^{\\mathrm T}\\mathbf{w}_i$ of the dropped pieces, so keep the largest pieces; in another basis the dropped pieces also cost their cross terms, and $\\hat{\\mathbf{x}}$ is not the closest vector of the span of the kept vectors.",
       "originGoalIds": [
-        "069eaba9-9bcf-591b-a2bf-a3a48fc7edaf"
+        "c867d5d7-2d00-5a4d-88b7-eea861922b90"
       ],
       "tags": [
-        "goal:069eaba9-9bcf-591b-a2bf-a3a48fc7edaf"
+        "goal:c867d5d7-2d00-5a4d-88b7-eea861922b90"
       ]
     },
     {
