@@ -936,7 +936,7 @@ test("published verification is pinned to the configured repository", () => {
   );
 });
 
-test("prepared 1.1.16 reproduces its local export with independent publication and account evidence pending", () => {
+test("published 1.1.16 reproduces the verified repository tree and awaits real-account acceptance", () => {
   const result = checkClaudeMarketplace({ repositoryRoot });
   assert.equal(result.pluginName, "skillpilot-coach-v1");
   assert.equal(result.version, "1.1.16");
@@ -946,10 +946,18 @@ test("prepared 1.1.16 reproduces its local export with independent publication a
   assert.equal(result.directInstallSha256, pinnedBaseline.archive.sha256);
   assert.equal(result.treeSha256, "c21c552d4319b44742fe8e5f62fc9144df2103053d5385500ff4fc0d553d17e5");
   assert.equal(currentMarketplaceLane.plugin.version, "1.1.16");
-  assert.equal(currentMarketplaceLane.activation.state, "prepared_not_published");
-  assert.equal(currentMarketplaceLane.activation.firstPartyGuideDecision.status, "pending");
-  assert.equal(currentMarketplaceLane.activation.marketplaceUiSwitchAllowed, false);
-  assert.ok(currentMarketplaceLane.activation.evidence.every(({ status }) => status === "pending"));
+  const { activation } = currentMarketplaceLane;
+  assert.equal(activation.state, "published_pending_acceptance");
+  assert.equal(activation.firstPartyGuideDecision.status, "pending");
+  assert.equal(activation.marketplaceUiSwitchAllowed, false);
+  const [repositoryEvidence, ...accountEvidence] = activation.evidence;
+  assert.equal(repositoryEvidence.status, "pass");
+  assert.equal(repositoryEvidence.revision, "73202766e5ccd563561d143321bed06d5a133f59");
+  assert.equal(repositoryEvidence.treeSha256, result.treeSha256);
+  assert.equal(repositoryEvidence.candidateVersion, result.version);
+  assert.equal(repositoryEvidence.candidateSha256, result.directInstallSha256);
+  assert.equal(repositoryEvidence.verifiedAt, "2026-11-29T09:00:40.270Z");
+  assert.ok(accountEvidence.every(({ status }) => status === "pending"));
 });
 
 test("published 1.1.15 retains its archive, repository revision and pending real-account checks", () => {
