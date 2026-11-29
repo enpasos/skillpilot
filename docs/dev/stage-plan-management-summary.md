@@ -21,6 +21,22 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 29. November 2026, 06:40 MEZ – Kurs Lineare Algebra: Lernen ohne Video
+
+Der Product Owner hat am 29. November bemerkt, dass der Kurs zu stark an die Videos gebunden war. 56 Zielbeschreibungen von U0 bis U6b endeten mit einer Anweisung, eine Stelle der Vorlesung anzusehen („At 1:21 in Lecture 1, listen for …“); bei den Einstiegszielen hing sogar die Aufgabe daran. Der Coach lehrt aus diesen Texten. Seine Vorgabe: Der Kurs muss funktionieren, ohne dass der Lernende ein Video öffnet, und der Coach darf das nicht verlangen. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Entscheidungen.** Eine Zielbeschreibung lehrt, was ihre Aufgaben verlangen, mit einem eigenen Beispiel, und fordert nie dazu auf, ein Video zu öffnen. Die Vorlesungsstellen bleiben als freiwilliges Material an jedem Ziel, als Links mit Zeitintervall und Stichworten, und in der Vorlesungsübersicht.
+
+**Zur Sichtung.**
+- **Zielbeschreibungen:** In allen 56 ist der Videoabsatz entfernt. Jede behält ihre Erklärung und ihr eigenes Zahlenbeispiel. Aufgaben und Karten verwiesen schon vorher auf kein Video.
+- **Versprecher in Vorlesung 9:** Der Hinweis auf den dritten Vektor bei 28:07 steht jetzt in den Stichworten des Links auf diese Stelle.
+- **Kurstexte:** Kursbeschreibung, Wurzelziel, README und Vorlesungsübersicht sagen, dass die Videos freiwillig sind und der Kurs ohne sie funktioniert.
+- **Lizenzprüfung:** Das Prüfskript außerhalb des Repositorys fand aus einem Arbeitsordner das lokale MIT-Material nicht und meldete dann ein leeres Ergebnis. Es sucht das Material jetzt im Hauptordner und bricht ab, wenn es weniger als 100 Quellen findet. Neu gelaufen gegen 803 Quellen, teilt der Kurs keine Folge von acht Wörtern mit dem MIT-Material außer Vorlesungstiteln und der Lizenzadresse.
+
+**Nachweise.** Die Formelprüfung besteht, und die Grenzen 477 und 567 der Gymnasialkataloge halten. Die Formeldarstellung besteht mit 4.745 Formeln im Text und 96 abgesetzten. Ebenso bestehen `test_course_formulas.py`, die Projektion der Lernkarte, die Einheitenprüfung (acht Einheiten, kein Befund), das Laufzeitschema (kein Fehler), die Kursprüfung (kein Problem), `ExamLatexStorageConventionsTest` (3 von 3) und `MitOcwFrontierWalkthroughTest` (4 von 4).
+
+**Integration offen.** [PR #257](https://github.com/enpasos/skillpilot/pull/257). Bis #256 gemergt ist, enthält der PR auch dessen Änderungen.
+
 ## 29. November 2026, 05:20 MEZ – MIT 18.06: alte Kartendecks nicht mehr abrufbar
 
 Nach PR #251 waren die 20 Kapiteldecks des früheren 18.06-Kurses über ihre öffentlichen Adressen weiter abrufbar. Codex hat das bei seiner Nachprüfung am 29. November gefunden und behoben. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
