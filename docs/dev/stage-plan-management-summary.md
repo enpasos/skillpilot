@@ -21,6 +21,39 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 29. November 2026, 16:44 MEZ – Kurs Lineare Algebra: Abschlusseinheit und Prüfung zu Teil II
+
+Mit dieser Einheit ist Teil II des Kurses vollständig, also die Vorlesungen 14 bis 22 mit der Wiederholungsvorlesung 24b. Der Product Owner hat den Zuschnitt am 29. November freigegeben. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Entscheidungen.**
+- **Drei verbindende Ziele, nach dem Inhalt gewählt:**
+  - Projektions- und Spiegelungsmatrizen über ihre Eigenwerte verstehen.
+  - Determinanten einer Matrixfamilie über Rekursion und Eigenwerte bestimmen.
+  - Flächen und Volumen mit orthogonalen Vektoren messen.
+- **Aufbau:** Die Einheit „Part II · Review and exam“ steht flach nach U10. Vorlesung 24b ist freiwilliges Material.
+- **Bewertung:** Die Prüfung hat 20 Punkte und ist ab 17 bestanden, die Gewichte sind 7, 8 und 5. Wer ein Ziel auslässt, fällt durch, auch wenn er alle Schritte mitnimmt, die frühere Aufgaben schon prüfen. Zwei kleine Fehler kosten das Bestehen nicht.
+- **Geänderte Aufgabe 1:** Die Verwandlungsprüfung zeigte, dass der vorgeschlagene Normalenvektor $(2, -1, 2)$ die Projektionsgerade aus Vorlesung 24b mit einem anderen Vorzeichen ist. Aufgabe 1 nutzt deshalb eine eigene Ebene im $\mathbf R^4$. Statt nach wiederholter Projektion fragt sie nach $aP + bI$ und nach $\det(2P - I)$.
+- **Geänderte Aufgabe 3:** Ein Vektor ist geändert, weil sonst ein Gram–Schmidt-Vektor einer MIT-Lösung entstand.
+
+**Zur Sichtung.** Die Einheit hat einen Einstieg, die drei Ziele mit eigenen Beispielen, ein Deck mit sechs Karten und die Prüfung zu Teil II. Die Prüfung bleibt Entwurf, bis der Product Owner sie abnimmt. Codex hat die drei Lernzielbilder der Ziele erzeugt und unter eigener Qualitätssicherung geprüft, im Stil der übrigen Kursbilder; Claude hat sie nachgerechnet. Die Bewertungsproben und die Nähe zu MIT-Stellen stehen in `part-2-quality.md`.
+
+**Nachweise.** Gebaut hat Opus, unabhängig geprüft hat ein schreibgeschützter Codex-Lauf. Sein Urteil war „übernehmen mit Änderungen“; alle sieben Pflichtbefunde sind eingearbeitet.
+- **Kern der Ziele:** Vier bis fünf Punkte je Ziel verlangen jetzt den Kern. Das sind Begründungen mit $P^2 = P$, der Weg von der Rekursion zu den Eigenwerten und die Herleitung von Fläche und Volumen.
+- **Lizenz:** Eine frei wählbare Nebenfrage, die bei bestimmten Zahlen auf eine MIT-Übung führte, ist durch eine eigene Rückwärtsaufgabe ersetzt.
+- **Links:** Die Link-Stichworte verraten keine Antworten.
+
+Es bestehen:
+- die Formelprüfung (Grenzen 477 und 567) und die Formeldarstellung (12.092 Formeln im Text, 211 abgesetzte);
+- die Einheitenprüfung (14 Einheiten, kein Befund);
+- die Kursprüfung (kein Problem) und beide Schemata;
+- die Prüfung der Vorlesungsintervalle (14 Links);
+- `ExamLatexStorageConventionsTest` und `MitOcwFrontierWalkthroughTest`;
+- die Bildprüfung für alle 83 Kursbilder.
+
+Die Lizenzprüfung gegen 804 Quellen findet keine neue Wortfolge. Die Verwandlungsprüfung findet keinen offenen Fall.
+
+**Integration offen.** [PR #266](https://github.com/enpasos/skillpilot/pull/266). Bis #265 gemergt ist, enthält der PR auch dessen Änderungen.
+
 ## 29. November 2026, 16:10 MEZ – Kurs Lineare Algebra: Lernzielbilder für U7 bis U10 und eine Lizenzkorrektur in U2
 
 Codex hat die Lernzielbilder für U7 bis U10 erzeugt; der Product Owner möchte Codex überall einsetzen, wo es sinnvoll ist. Eine Verwandlungsprüfung aller früheren Einheiten fand eine Matrix in U2, die einer MIT-Matrix zu nahe kam. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
