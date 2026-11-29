@@ -21,6 +21,44 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 29. November 2026, 12:26 MEZ – Kurs Lineare Algebra: Einheiten U9 und U10
+
+Teil II des Kurses geht weiter: U9 folgt den Vorlesungen 18 bis 20 von MIT 18.06, U10 den Vorlesungen 21 und 22. Der Product Owner hat entschieden, mit Opus weiterzubauen und die Fable-Prüfung nachzuholen. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Entscheidungen.**
+- **U9 · Determinants:** acht Ziele.
+  - Die drei Grundeigenschaften und die Elimination mit $\det A$ als Produkt der Pivots bis aufs Vorzeichen.
+  - Produkt und Transponierte.
+  - Die große Formel und die Kofaktoren.
+  - $A^{-1} = C^{\mathrm T}/\det A$.
+  - Die Cramersche Regel, Flächen und Volumen.
+- **U10 · Eigenvalues and diagonalization:** acht Ziele.
+  - Eigenvektoren, die charakteristische Gleichung samt quadratischer Ergänzung, Spur und Determinante, Verschiebungen um $cI$.
+  - Drehungen und mehrfache Eigenwerte.
+  - Diagonalisierung, Potenzen und Differenzengleichungen.
+- **Keine Vermischung:** Keine Aufgabe verbindet Projektionen oder kleinste Quadrate mit Determinanten oder Eigenwerten. Diese Verbindung bleibt der Prüfung zu Teil II vorbehalten.
+- **Ohne Video:** Kein Zieltext verlangt eine Vorlesungsstelle.
+
+**Zur Sichtung.** Jede Einheit hat einen Einstieg, ein Deck mit sechs Karten, eine eigene Figur und zwei Abschlussaufgaben mit je 20 Punkten, bestanden ab 17. Die Aufgaben bleiben Entwurf bis zur Abnahme. Die Figur von U9 zeigt das Parallelogramm zu $|\det A|$, die von U10 die Eigenrichtungen. Die Bewertungsproben und die Nähe zu MIT-Stellen stehen in `unit-9-quality.md` und `unit-10-quality.md`.
+
+**Nachweise.** Gebaut hat Opus, unabhängig geprüft hat ein schreibgeschützter Codex-Lauf. Sein Urteil war „übernehmen mit Änderungen“; alle sieben Pflichtbefunde sind eingearbeitet.
+- **Kern des Ziels:** Die schützenden Punkte liegen beim Kern jedes Ziels. Die charakteristische Determinante wird nicht vorgegeben.
+- **Teil-II-Prüfung:** Die Eigenwertfrage zu einer Projektion ist ersetzt.
+- **Quadratische Ergänzung:** Der Kurs bringt sie selbst bei, weil er beim Einstieg nur lineare Gleichungen voraussetzt.
+- **Verwandelte MIT-Matrizen:** Matrizen, die aus MIT-Matrizen durch $aI + bM$, Achsentausch, Vorzeichenwechsel oder Transponieren hervorgingen, haben neue Zahlen, ebenso beide Figuren. Ein neuer Abgleich prüft 99 Kursmatrizen gegen 199 MIT-Matrizen auf solche Verwandlungen und gemeinsame Eigenrichtungen. Kein Fall ist offen.
+
+Es bestehen:
+- die Formelprüfung (Grenzen 477 und 567) und die Formeldarstellung (10.878 Formeln im Text, 190 abgesetzte);
+- die Einheitenprüfung (13 Einheiten, kein Befund);
+- die Kursprüfung (in jeder Aufgabe fällt durch, wer ein Ziel auslässt, und zwei kleine Fehler bestehen);
+- die Schemata und die Prüfung der Vorlesungsintervalle (64 Links);
+- `ExamLatexStorageConventionsTest` und `MitOcwFrontierWalkthroughTest`;
+- die Bildprüfung für alle 57 Kursbilder.
+
+Die Lizenzprüfung gegen 804 Quellen findet keine gemeinsame Wortfolge außer Vorlesungstiteln.
+
+**Integration offen.** [PR #264](https://github.com/enpasos/skillpilot/pull/264). Bis #260, #261 und #263 gemergt sind, enthält der PR auch deren Änderungen.
+
 ## 29. November 2026, 11:12 MEZ – Kurs Lineare Algebra: Lernzielbilder für U0 bis Teil I
 
 Der Product Owner hat Codex am 29. November beauftragt, die Lernzielbilder des Kurses zu erzeugen, und dann entschieden, dass Codex die Bilder unter eigener Qualitätssicherung so lange überarbeitet, bis das Zielniveau erreicht ist. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
