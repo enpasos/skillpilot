@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 2,
+  "deckId": "us_skillpilot_linear_algebra_u12",
+  "title": "Recall symmetric and positive definite matrices",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "cards": [
+    {
+      "id": "a1ea2eaf-ab64-58a4-8e67-9e0d035d98ee",
+      "front": "What do the eigenvalues and eigenvectors of a real symmetric matrix look like, and why are eigenvectors for different eigenvalues perpendicular?",
+      "back": "The eigenvalues are real, and the eigenvectors can be chosen perpendicular. If $A\\mathbf{x} = \\lambda_1\\mathbf{x}$ and $A\\mathbf{y} = \\lambda_2\\mathbf{y}$ with $\\lambda_1 \\neq \\lambda_2$, then $\\lambda_1\\mathbf{x}^{\\mathrm T}\\mathbf{y} = \\mathbf{x}^{\\mathrm T}A\\mathbf{y} = \\lambda_2\\mathbf{x}^{\\mathrm T}\\mathbf{y}$, so $\\mathbf{x}^{\\mathrm T}\\mathbf{y} = 0$.",
+      "originGoalIds": [
+        "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9"
+      ],
+      "tags": [
+        "goal:afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9"
+      ]
+    },
+    {
+      "id": "3d77b3c3-687e-5234-85e6-b5f2537f6a54",
+      "front": "How does a symmetric matrix factor with its unit eigenvectors?",
+      "back": "$A = Q\\Lambda Q^{\\mathrm T} = \\lambda_1\\mathbf{q}_1\\mathbf{q}_1^{\\mathrm T} + \\dots + \\lambda_n\\mathbf{q}_n\\mathbf{q}_n^{\\mathrm T}$, with orthonormal eigenvectors in $Q$, so $Q^{-1} = Q^{\\mathrm T}$; each $\\mathbf{q}_i\\mathbf{q}_i^{\\mathrm T}$ projects onto the line through $\\mathbf{q}_i$.",
+      "originGoalIds": [
+        "68878913-a88e-5ff2-84ff-290d47629067"
+      ],
+      "tags": [
+        "goal:68878913-a88e-5ff2-84ff-290d47629067"
+      ]
+    },
+    {
+      "id": "2c12015c-7d0a-5fb5-92ca-6394ef8b4b5d",
+      "front": "What do the pivots of a symmetric matrix tell about its eigenvalues?",
+      "back": "Without row exchanges, the numbers of positive, negative and zero pivots equal the numbers of positive, negative and zero eigenvalues. The pivots of $A - cI$ count the eigenvalues above $c$ in the same way.",
+      "originGoalIds": [
+        "4603a52f-da4a-5b04-8282-0131cc1ee23c"
+      ],
+      "tags": [
+        "goal:4603a52f-da4a-5b04-8282-0131cc1ee23c"
+      ]
+    },
+    {
+      "id": "dcb4ddbc-45ce-5a75-b9e7-c64faf76c977",
+      "front": "Which tests decide that a symmetric matrix is positive definite, and how does completing the square show the pivots?",
+      "back": "All eigenvalues positive, all pivots positive, all upper left determinants positive, or $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} > 0$ for every nonzero $\\mathbf{x}$. For $2 \\times 2$: $ax^2 + 2bxy + cy^2 = a\\left(x + \\frac{b}{a}y\\right)^2 + \\frac{ac - b^2}{a}y^2$, with the pivots outside the squares.",
+      "originGoalIds": [
+        "567c2eec-eb0e-5824-ac06-7fe3a681994f"
+      ],
+      "tags": [
+        "goal:567c2eec-eb0e-5824-ac06-7fe3a681994f"
+      ]
+    },
+    {
+      "id": "3b01f391-a697-5b9a-a87b-2d10309df546",
+      "front": "What are the axes of the ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$ for a positive definite $2 \\times 2$ matrix $A$?",
+      "back": "They lie along the unit eigenvectors $\\mathbf{q}_1$ and $\\mathbf{q}_2$, with the half-lengths $\\frac{1}{\\sqrt{\\lambda_1}}$ and $\\frac{1}{\\sqrt{\\lambda_2}}$, because $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = \\lambda_1y_1^2 + \\lambda_2y_2^2$ for $\\mathbf{y} = Q^{\\mathrm T}\\mathbf{x}$.",
+      "originGoalIds": [
+        "3a806116-f7ac-5dee-943b-7588ba9d3b59"
+      ],
+      "tags": [
+        "goal:3a806116-f7ac-5dee-943b-7588ba9d3b59"
+      ]
+    },
+    {
+      "id": "65d8bb41-b1a2-5d7e-a576-207b72a0e792",
+      "front": "When is $A^{\\mathrm T}A$ positive definite, and why?",
+      "back": "When the columns of $A$ are independent: $\\mathbf{x}^{\\mathrm T}A^{\\mathrm T}A\\mathbf{x} = \\lVert A\\mathbf{x}\\rVert^2$ is positive unless $A\\mathbf{x} = \\mathbf{0}$, which then needs $\\mathbf{x} = \\mathbf{0}$. With dependent columns $A^{\\mathrm T}A$ is only semidefinite.",
+      "originGoalIds": [
+        "aa85ab49-6329-5037-a8da-60638a3d5997"
+      ],
+      "tags": [
+        "goal:aa85ab49-6329-5037-a8da-60638a3d5997"
+      ]
+    }
+  ]
+}
