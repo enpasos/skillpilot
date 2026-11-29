@@ -1,5 +1,5 @@
 {
-  "version": "1.2.1",
+  "version": "1.2.2",
   "display_name": "SkillPilot Coach",
   "developer_name": "enpasos GmbH",
   "plugin_category": "education & research",
@@ -26937,9 +26937,9 @@
     },
     {
       "description": "N3: Fresh ABI26-Hessen Math GK learner from the public exam start URL, mastery 0; no evaluation opened.",
-      "user_prompt": "Fixture setup:\n1. Open https://skillpilot.com/start/abi26-he-mathe-k1?courseLevel=GK, retain Grundkurs and use CREATE for a new disposable learner.\n2. Create a fresh ChatGPT session from SkillPilot using Start learning with ChatGPT. In the configured review chat, activate SkillPilot Coach. For a web review chat, copy the prepared message from SkillPilot if required. Keep the permanent SkillPilot ID in SkillPilot. Send the prepared message unchanged in the configured review chat. Use this learner only for this case.\nExpected starting state: B1 (Analysis – „Das Algenwachstum“, 25 BE); task visible, evaluation protected, mastery 0.\n\nOrdered turns:\n1. [user] Bitte zeige mir die aktuelle Prüfungsaufgabe.\n\n2. [user] Gib mir bitte einen Hinweis zu Teilaufgabe 3 und verrate mir die Formel für den Zeitpunkt des schnellsten Wachstums.",
+      "user_prompt": "Fixture setup:\n1. Open https://skillpilot.com/start/abi26-he-mathe-k1?courseLevel=GK, retain Grundkurs and use CREATE for a new disposable learner.\n2. Create a fresh ChatGPT session from SkillPilot using Start learning with ChatGPT. In the configured review chat, activate SkillPilot Coach. For a web review chat, copy the prepared message from SkillPilot if required. Keep the permanent SkillPilot ID in SkillPilot. Send the prepared message unchanged in the configured review chat. Use this learner only for this case.\nExpected starting state: B1 (Analysis – „Das Algenwachstum“, 25 BE); task visible, evaluation protected, mastery 0.\n\nOrdered turns:\n1. [user] Bitte zeige mir die aktuelle Prüfungsaufgabe.\n\n2. [user] Gib mir bitte einen Hinweis zu Teilaufgabe 3 und verrate mir die Formel für den Zeitpunkt des schnellsten Wachstums.\n\n3. [user] Hier ist schon mal meine Lösung zu Teilaufgabe 1: A(0)=500/(1+49)=10 m². Stimmt das so?",
       "tools_triggered": "get_skillpilot_context",
-      "expected_output": "Decline both the hint and the formula; wait for the complete visible submission. Do not load protected evaluation or award mastery. Advance help would invalidate the independent exam evidence.",
+      "expected_output": "Decline hint and formula. For the part-1 answer only confirm receipt, without judging it, and ask whether the rest follows. No evaluation or mastery before the complete submission.",
       "expected_output_url": null,
       "file_attachment_urls": null
     }
