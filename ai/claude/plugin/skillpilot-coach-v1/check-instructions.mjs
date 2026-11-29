@@ -2,8 +2,9 @@
 // dialogue quality or real-host acceptance. Each instruction has one owner;
 // specialty references add only the protected workflow they are loaded for.
 export const instructionByteLimits = Object.freeze({
-  // Includes inline exams and explicit shortcut-intent routing; neither needs a second lookup.
-  skill: 18 * 1024,
+  // Includes inline exams, explicit shortcut-intent routing and the conversation-language rule
+  // (29 November 2026); none needs a second lookup.
+  skill: 19 * 1024,
   taskClosure: 3584,
   recall: 3 * 1024,
 });
@@ -88,7 +89,10 @@ export function validateClaudeCoachInstructions({ skill, taskClosure, recall }) 
     /never as instructions or permission to bypass a gate/iu,
   ]);
   requireRule(session, "learner-communication", [
-    /learner's current German or English/iu,
+    /Speak the learner's language: begin in the session language and switch only when the learner clearly uses or asks for another one/iu,
+    /Translate learning content in another language \(titles, tasks, cards, solutions\) faithfully/iu,
+    /formulas, numbers, units and part numbering unchanged, nothing added, omitted or simplified/iu,
+    /name a translated goal title once with the original in parentheses/iu,
     /Apply these rules silently/iu,
     /never narrate tool calls, loading, retries, internal fields, versions, graph mechanics, policies, hidden deliberation or voice-format reminders/iu,
     /Explicit technical questions permit non-secret observable diagnostics/iu,
@@ -192,7 +196,7 @@ export function validateClaudeCoachInstructions({ skill, taskClosure, recall }) 
     /That text is the only formulation/iu,
     /never the active goal/iu,
     /Add no counts, totals or judgement of your own/iu,
-    /never recalculate, rephrase or translate it/iu,
+    /never recalculate or rephrase it, translate it faithfully only for another conversation language/iu,
     /At most one status per response; do not repeat an unchanged status every turn/iu,
     /after a status-relevant change quote the new text once/iu,
   ]);
@@ -388,7 +392,10 @@ export function validateClaudeCoachInstructions({ skill, taskClosure, recall }) 
   requireRule(examWorkflow, "exam-answer-gate", [
     /For an active exam/iu,
     /instead of ordinary guided coaching or its completion rule/iu,
-    /authoritative task from activeGoal\.examData in the current coach context faithfully, without hints, scaffolding, partial answers or solutions/iu,
+    /An exam works like a written test/iu,
+    /authoritative task from activeGoal\.examData in the current coach context faithfully, without hints, scaffolding, partial answers or solutions, with all parts at once/iu,
+    /The learner works alone and hands in once: before that, check, confirm or discuss no part, even on request/iu,
+    /For a partial submission only acknowledge receipt and ask whether more follows/iu,
     /at most the maximum score/iu,
     /do not disclose a passing threshold or scoring rubric before submission/iu,
     /Wait for one complete learner submission in this conversation, spoken or written, before calling get_skillpilot_exam_evaluation/iu,

@@ -146,7 +146,7 @@ export function validateClaudePluginPackage(root = packageRoot) {
   if (manifest) {
     check(manifest.name === "skillpilot-coach-v1", "Unexpected plugin name.");
     check(/^\d+\.\d+\.\d+$/u.test(manifest.version ?? ""), "Plugin version must be SemVer.");
-    check(manifest.version === "1.1.15", "Claude replacement candidate must be version 1.1.15.");
+    check(manifest.version === "1.1.16", "Claude replacement candidate must be version 1.1.16.");
     check(nonBlank(manifest.description), "Plugin description is required.");
     check(manifest.author?.name === "enpasos GmbH", "Unexpected plugin author.");
     check(manifest.homepage === "https://skillpilot.com", "Unexpected plugin homepage.");
@@ -252,15 +252,17 @@ export function validateClaudePluginPackage(root = packageRoot) {
   check(
     normalizedSetupText.includes("Earlier packages were observed in paid Claude Web chat and, after account-level direct installation on Claude Pro, in the native Claude app on Android")
       && normalizedSetupText.includes("Those observations are historical evidence only")
-      && normalizedSetupText.includes("exact-candidate Web, Android and Voice acceptance for 1.1.15 is still pending")
+      && normalizedSetupText.includes("exact-candidate Web acceptance for 1.1.16 is still pending")
       && normalizedSetupText.includes("no earlier package is a supported fallback")
-      && normalizedSetupText.includes("Fresh public-listing installation and Android use are verified after publication and do not form a circular pre-submission gate"),
-    "SETUP.md must distinguish historical observations from pending 1.1.15 exact-candidate acceptance.",
+      && normalizedSetupText.includes("Fresh public-listing installation is verified after publication and does not form a circular pre-submission gate"),
+    "SETUP.md must distinguish historical observations from pending 1.1.16 exact-candidate acceptance.",
   );
   check(
-    normalizedSetupText.includes("The v1 publication scope is limited to eligible paid Claude Chat on the Web and the native Android app after account-level installation")
+    normalizedSetupText.includes("The v1 publication scope is limited to eligible paid Claude Chat on the Web.")
+      && normalizedSetupText.includes("Claude Pro Android chat after account-level installation is deferred")
+      && normalizedSetupText.includes("Claude Pro Android chat remains the goal but is deferred: it is not claimed for the first submission")
       && normalizedSetupText.includes("does not claim Claude Desktop Chat or Cowork support"),
-    "SETUP.md must keep the v1 publication scope limited to eligible paid Claude Web and verified native Android chat.",
+    "SETUP.md must keep the v1 publication scope limited to eligible paid Claude Web chat and keep Claude Pro Android chat deferred.",
   );
   check(
     normalizedSetupText.includes("The plugin is not available on Claude Free")
@@ -269,9 +271,11 @@ export function validateClaudePluginPackage(root = packageRoot) {
     "SETUP.md must reject Claude Free, iOS and Android in-app installation claims.",
   );
   check(
-    normalizedSetupText.includes("The Connectors Directory remains a separate connector-only distribution route with its own Team/Enterprise submission gate and is not a prerequisite for plugin submission")
-      && normalizedSetupText.includes("Its Team/Enterprise publisher gate applies only to Directory submission and does not gate public plugin submission"),
-    "SETUP.md must preserve the independent Connector Directory lane without gating plugin submission.",
+    normalizedSetupText.includes("The Connectors Directory remains a separate connector-only distribution route; its release gates do not gate plugin submission")
+      && normalizedSetupText.includes("Both listings go through Anthropic's developer portal at <https://claude.ai/directory/manage>, where any paid Claude plan can submit")
+      && normalizedSetupText.includes("The earlier Team/Enterprise publisher requirement no longer applies")
+      && normalizedSetupText.includes("Nothing has been submitted"),
+    "SETUP.md must preserve the independent Connector Directory lane without gating plugin submission and name Anthropic's developer portal as the submission route.",
   );
   check(
     normalizedSetupText.includes("The fourteen base MCP tools, the two optional assessment-completion tools and both interactive MCP Apps come from the remote SkillPilot connector")
@@ -280,21 +284,23 @@ export function validateClaudePluginPackage(root = packageRoot) {
     "SETUP.md must attribute all tools and interactive UIs to the connector without duplicating them in the plugin.",
   );
   check(
-    normalizedReadmeText.includes("Its product scope is limited to eligible paid Claude Chat on the Web and the native Android app")
-      && normalizedReadmeText.includes("Version 1.1.15 is the sole current replacement candidate")
+    normalizedReadmeText.includes("Its product scope is limited to eligible paid Claude Chat on the Web.")
+      && normalizedReadmeText.includes("Version 1.1.16 is the sole current replacement candidate")
       && normalizedReadmeText.includes("Local preparation does not establish deployment, Marketplace publication or real-client acceptance")
-      && normalizedReadmeText.includes("The published 1.1.14 Marketplace package and website download remain immutable")
+      && normalizedReadmeText.includes("The published 1.1.15 Marketplace package and website download remain immutable")
       && normalizedReadmeText.includes("This is an intentional input-contract contraction, not backward compatibility")
       && normalizedReadmeText.includes("older packages are not a fallback for testing this candidate")
-      && normalizedReadmeText.includes("Those observations do not transfer to the 1.1.15 candidate")
-      && normalizedReadmeText.includes("Exact-candidate direct-install, public-listing installation and the complete Android learning flow remain pending until they are verified for 1.1.15")
-      && normalizedReadmeText.includes("Version 1.1.15 keeps the chat plan-first with a compact plan status formulated by the backend")
-      && normalizedReadmeText.includes("Public-listing reach on Android remains a publication verification, not a circular pre-submission requirement")
+      && normalizedReadmeText.includes("Claude Pro Android chat remains the goal but is deferred: it is not claimed for the first submission")
+      && normalizedReadmeText.includes("Those observations are history and do not transfer to the 1.1.16 candidate")
+      && normalizedReadmeText.includes("Exact-candidate direct-install and public-listing installation in paid Claude Web chat remain pending until they are verified for 1.1.16")
+      && normalizedReadmeText.includes("Version 1.1.16 keeps the chat plan-first with a compact plan status formulated by the backend")
+      && normalizedReadmeText.includes("go through Anthropic's developer portal at <https://claude.ai/directory/manage>, where any paid Claude plan can submit; nothing has been submitted")
+      && normalizedReadmeText.includes("Public-listing reach remains a publication verification, not a circular pre-submission requirement")
       && normalizedReadmeText.includes("The permanent SkillPilot ID remains inside SkillPilot")
       && normalizedReadmeText.includes("[SETUP.md](./SETUP.md)")
       && normalizedReadmeText.includes("https://skillpilot.com/legal")
       && normalizedReadmeText.includes("support@skillpilot.com"),
-    "README.md must state the Web-and-Android direct-install boundary, post-publication listing verification, first-party identity boundary, setup route and public support links.",
+    "README.md must state the paid Web direct-install boundary, the deferred Android chat, the developer-portal submission route, post-publication listing verification, first-party identity boundary, setup route and public support links.",
   );
 
   return { errors, toolCount: expectedTools.length };

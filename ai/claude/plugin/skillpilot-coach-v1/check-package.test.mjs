@@ -18,15 +18,15 @@ test("validates the checked-in Claude plugin package", () => {
   assert.deepEqual(validateClaudePluginPackage(packageRoot), { errors: [], toolCount: 14 });
 });
 
-test("rejects a replacement candidate version other than 1.1.15", () => {
+test("rejects a replacement candidate version other than 1.1.16", () => {
   withPackageCopy((root) => {
     mutate(root, ".claude-plugin/plugin.json", (value) => value.replace(
-      '"version": "1.1.15"',
+      '"version": "1.1.16"',
       '"version": "1.0.4"',
     ));
     assert.match(
       validateClaudePluginPackage(root).errors.join("\n"),
-      /replacement candidate must be version 1\.1\.15/u,
+      /replacement candidate must be version 1\.1\.16/u,
     );
   });
 });
@@ -125,7 +125,9 @@ for (const [name, owner, original, unsafeReplacement, invariant] of [
   ["marking a parked goal complete on subject change", "skill", "previous goal is parked, not\ncompleted", "previous goal is automatically completed", "subject-choice"],
   ["paraphrasing the backend status", "skill", "by quoting\n\x60learningPlanToday.text\x60 verbatim", "by paraphrasing \x60learningPlanToday.text\x60", "verbatim-status"],
   ["adding own counts to the status", "skill", "Add no counts, totals or judgement of", "Add counts, totals and judgement of", "verbatim-status"],
-  ["recalculating or translating the status", "skill", "never recalculate, rephrase or translate it", "freely recalculate, rephrase or translate it", "verbatim-status"],
+  ["recalculating or translating the status", "skill", "never recalculate or rephrase it", "freely recalculate or rephrase it", "verbatim-status"],
+  ["keeping learning content in the course language", "skill", "Translate learning\n  content in another language", "Keep learning\n  content in another language", "learner-communication"],
+  ["hiding the original title of a translated goal", "skill", "name a translated goal title once with the original in\n  parentheses", "name a translated goal title without the original", "learner-communication"],
   ["repeating an unchanged status every turn", "skill", "do not repeat an unchanged status every turn", "repeat an unchanged status every turn", "verbatim-status"],
   ["keeping a stale status after a change", "skill", "quote the new text once", "keep the earlier text", "verbatim-status"],
   ["presenting unevaluable plans as zero workload", "skill", "never present “0 of 0”", "present “0 of 0”", "status-accuracy"],
@@ -199,6 +201,8 @@ for (const [name, owner, original, unsafeReplacement, invariant] of [
   ["continuing Recall without learner agreement", "recall", "only if the learner agreed to continue", "even if the learner asked to pause", "recall-results"],
   ["showing another Recall batch after closure and pause", "recall", "acknowledge the closure without showing another batch or image", "show another batch and image", "recall-results"],
   ["continuing the stale memory goal after Recall", "recall", "Do not continue\n   the old memory goal", "Continue the old memory goal", "recall-results"],
+  ["discussing exam parts before the complete submission", "skill", "check, confirm or\n   discuss no part, even on request", "discuss each part\n   as it comes", "exam-answer-gate"],
+  ["grading a partial exam submission", "skill", "For a partial submission only acknowledge\n   receipt", "For a partial submission grade that part", "exam-answer-gate"],
   ["fetching exam evaluation before a complete submission", "skill", "before calling \x60get_skillpilot_exam_evaluation\x60", "after calling \x60get_skillpilot_exam_evaluation\x60", "exam-answer-gate"],
   ["revealing the exam rubric before submission", "skill", "do not disclose a passing threshold or scoring\n   rubric", "disclose the passing threshold and scoring rubric", "exam-answer-gate"],
   ["rejecting equivalent correct exam methods", "skill", "receive equal\n   credit", "receive no credit", "exam-evaluation"],
@@ -393,7 +397,7 @@ test("rejects loss of same-server coexistence and custom-connector boundaries", 
   });
 });
 
-test("rejects conflation of historical observations with 1.1.15 acceptance", () => {
+test("rejects conflation of historical observations with 1.1.16 acceptance", () => {
   withPackageCopy((root) => {
     mutate(root, "SETUP.md", (value) => value.replace(
       /Earlier packages were\s+observed in paid Claude Web chat and, after account-level direct installation\s+on Claude Pro, in the native Claude app on Android/u,
@@ -401,33 +405,49 @@ test("rejects conflation of historical observations with 1.1.15 acceptance", () 
     ));
     assert.match(
       validateClaudePluginPackage(root).errors.join("\n"),
-      /distinguish historical observations from pending 1\.1\.15 exact-candidate acceptance/u,
+      /distinguish historical observations from pending 1\.1\.16 exact-candidate acceptance/u,
     );
   });
 });
 
-test("rejects expansion beyond the Claude Web and Android publication scope", () => {
+test("rejects expansion beyond the paid Claude Web publication scope", () => {
   withPackageCopy((root) => {
     mutate(root, "SETUP.md", (value) => value.replace(
-      /The v1 publication scope is limited to eligible paid Claude Chat on the Web and\s+the native Android app after account-level installation/u,
-      "SkillPilot Coach v1 is supported everywhere",
+      /The v1 publication scope is limited to eligible paid Claude Chat on the Web\./u,
+      "SkillPilot Coach v1 is supported everywhere.",
     ));
     assert.match(
       validateClaudePluginPackage(root).errors.join("\n"),
-      /v1 publication scope limited to eligible paid Claude Web and verified native Android chat/u,
+      /v1 publication scope limited to eligible paid Claude Web chat and keep Claude Pro Android chat deferred/u,
     );
   });
+});
+
+test("rejects claiming Claude Pro Android chat while it is deferred", () => {
+  for (const [file, deferral, claim, error] of [
+    ["SETUP.md", /Claude Pro Android chat after account-level installation is deferred/u,
+      "Claude Pro Android chat after account-level installation is supported",
+      /keep Claude Pro Android chat deferred/u],
+    ["README.md", /Claude Pro Android chat remains the goal but is deferred: it is not claimed\s+for the first submission/u,
+      "Claude Pro Android chat is supported",
+      /README.md must state the paid Web direct-install boundary, the deferred Android chat/u],
+  ]) {
+    withPackageCopy((root) => {
+      mutate(root, file, (value) => value.replace(deferral, claim));
+      assert.match(validateClaudePluginPackage(root).errors.join("\n"), error);
+    });
+  }
 });
 
 test("rejects loss of the public README release boundary", () => {
   withPackageCopy((root) => {
     mutate(root, "README.md", (value) => value.replace(
-      /Its product scope is limited to eligible paid\s+Claude Chat on the Web and the native Android app/u,
-      "available on every Claude surface",
+      /Its product scope is limited to eligible paid\s+Claude Chat on the Web\./u,
+      "It is available on every Claude surface.",
     ));
     assert.match(
       validateClaudePluginPackage(root).errors.join("\n"),
-      /README.md must state the Web-and-Android direct-install boundary/u,
+      /README.md must state the paid Web direct-install boundary/u,
     );
   });
 });
@@ -435,7 +455,7 @@ test("rejects loss of the public README release boundary", () => {
 test("rejects loss of the independent Connector Directory lane", () => {
   withPackageCopy((root) => {
     mutate(root, "SETUP.md", (value) => value.replace(
-      /The Connectors Directory remains a\s+separate connector-only distribution route with its own Team\/Enterprise\s+submission gate and is not a prerequisite for plugin submission/u,
+      /The Connectors Directory remains\s+a separate connector-only distribution route; its release gates do not gate\s+plugin submission/u,
       "The Connectors Directory submission is required before plugin submission",
     ));
     assert.match(
@@ -443,6 +463,25 @@ test("rejects loss of the independent Connector Directory lane", () => {
       /independent Connector Directory lane/u,
     );
   });
+});
+
+test("rejects restoring the retired Team or Enterprise publisher gate", () => {
+  for (const [file, original, replacement, error] of [
+    ["SETUP.md", /The earlier\s+Team\/Enterprise publisher requirement no longer applies/u,
+      "Its Team/Enterprise publisher gate applies to submission",
+      /name Anthropic's developer portal as the submission route/u],
+    ["SETUP.md", /where any paid Claude plan can submit:/u,
+      "where only Team or Enterprise can submit:",
+      /name Anthropic's developer portal as the submission route/u],
+    ["README.md", /where any paid Claude plan can submit;\s+nothing has been submitted/u,
+      "where only Team or Enterprise can submit",
+      /the developer-portal submission route/u],
+  ]) {
+    withPackageCopy((root) => {
+      mutate(root, file, (value) => value.replace(original, replacement));
+      assert.match(validateClaudePluginPackage(root).errors.join("\n"), error);
+    });
+  }
 });
 
 test("rejects Claude Free, iOS or Android in-app installation claims", () => {

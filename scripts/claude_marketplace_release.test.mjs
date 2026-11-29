@@ -82,8 +82,12 @@ const marketplaceTemplate = JSON.parse(
 );
 const publishedMarketplaceLane = loadHistorical110MarketplaceLane();
 const currentMarketplaceLane = loadClaudeMarketplaceLane(repositoryRoot);
+// The Marketplace export stays pinned to the published 1.1.15 source while the
+// 1.1.16 successor is only prepared; the pinned dossier is retained in history.
+const pinnedMarketplaceLane = JSON.parse(readFileSync(resolve(canonicalPluginRoot,
+  "release/history/1.1.15/marketplace-publication.json"), "utf8"));
 const pinnedBaseline = JSON.parse(readFileSync(resolve(canonicalPluginRoot,
-  "release/contract-baseline.json"), "utf8"));
+  "release/history/1.1.15/contract-baseline.json"), "utf8"));
 // Export behavior uses the current validator and an explicitly synthetic local
 // source pin. The real published workflow and pending-candidate guard are tested
 // separately below; no synthetic evidence is written into the repository.
@@ -664,7 +668,7 @@ candidateExportTest("synthetically pinned current source exports its exact allow
 });
 
 test("current Marketplace CI pins canonical source content and credentials without depending on the public download", () => {
-  const lane = currentMarketplaceLane;
+  const lane = pinnedMarketplaceLane;
   validateClaudeMarketplaceWorkflow(marketplaceWorkflow, lane);
   assert.doesNotMatch(marketplaceWorkflow, /curl|api\/public\/claude\/plugins/u);
   for (const replacement of ["main", "a".repeat(40)]) {
@@ -685,7 +689,7 @@ test("current Marketplace CI pins canonical source content and credentials witho
 });
 
 test("current Marketplace workflow contract fails closed when integrity or either strict validation is weakened", () => {
-  const lane = currentMarketplaceLane;
+  const lane = pinnedMarketplaceLane;
   for (const requiredLine of [
     "Pinned canonical source tree", "Canonical source symlink forbidden",
     "Pinned dossier archive bytes", "Pinned dossier archive digest",
@@ -936,25 +940,42 @@ test("published verification is pinned to the configured repository", () => {
   );
 });
 
-test("published 1.1.15 reproduces the verified repository tree and awaits real-account acceptance", () => {
+test("prepared 1.1.16 leaves the published 1.1.15 export in place with publication and account evidence pending", () => {
   const result = checkClaudeMarketplace({ repositoryRoot });
   assert.equal(result.pluginName, "skillpilot-coach-v1");
   assert.equal(result.version, "1.1.15");
-  assert.equal(result.pendingCandidateVersion, undefined);
-  assert.equal(typeof result.outputRoot, "string");
+  assert.equal(result.pendingCandidateVersion, "1.1.16");
+  assert.equal(result.outputRoot, null);
   assert.equal(result.files.length, 12);
-  assert.equal(result.directInstallSha256, pinnedBaseline.archive.sha256);
   assert.equal(result.treeSha256, "ef53ba5c07db031d57719e2e0a5390b7f450d70a06207a2d59235b5f4cfd26d2");
-  const { activation } = currentMarketplaceLane;
+  assert.equal(currentMarketplaceLane.plugin.version, "1.1.16");
+  assert.equal(currentMarketplaceLane.activation.state, "prepared_not_published");
+  assert.equal(currentMarketplaceLane.activation.firstPartyGuideDecision.status, "pending");
+  assert.equal(currentMarketplaceLane.activation.marketplaceUiSwitchAllowed, false);
+  assert.ok(currentMarketplaceLane.activation.evidence.every(({ status }) => status === "pending"));
+});
+
+test("published 1.1.15 retains its archive, repository revision and pending real-account checks", () => {
+  validateClaudeMarketplaceLane(pinnedMarketplaceLane);
+  const digest = "bec6045dbba0e399b01b223901527083a1c5c437d522211dd1c06f049aba3acb";
+  const bytes = readFileSync(resolve(repositoryRoot,
+    `backend/src/main/resources/claude-plugin-publication/skillpilot-coach-v1/1.1.15/sha256-${digest}/skillpilot-coach-v1-1.1.15.plugin`));
+  assert.equal(pinnedBaseline.pluginVersion, "1.1.15");
+  assert.equal(pinnedBaseline.archive.sha256, digest);
+  assert.equal(pinnedBaseline.archive.bytes, 47454);
+  assert.equal(bytes.length, 47454);
+  assert.equal(createHash("sha256").update(bytes).digest("hex"), digest);
+  const { activation } = pinnedMarketplaceLane;
+  assert.equal(pinnedMarketplaceLane.plugin.directInstallSha256, digest);
   assert.equal(activation.state, "published_pending_acceptance");
   assert.equal(activation.firstPartyGuideDecision.status, "pending");
   assert.equal(activation.marketplaceUiSwitchAllowed, false);
   const [repositoryEvidence, ...accountEvidence] = activation.evidence;
   assert.equal(repositoryEvidence.status, "pass");
   assert.equal(repositoryEvidence.revision, "deb770b78978ad0afe1e1f99d1585f8cb290a76d");
-  assert.equal(repositoryEvidence.treeSha256, result.treeSha256);
-  assert.equal(repositoryEvidence.candidateVersion, result.version);
-  assert.equal(repositoryEvidence.candidateSha256, result.directInstallSha256);
+  assert.equal(repositoryEvidence.treeSha256, "ef53ba5c07db031d57719e2e0a5390b7f450d70a06207a2d59235b5f4cfd26d2");
+  assert.equal(repositoryEvidence.candidateVersion, "1.1.15");
+  assert.equal(repositoryEvidence.candidateSha256, digest);
   assert.equal(repositoryEvidence.verifiedAt, "2026-11-19T21:54:02.696Z");
   assert.ok(accountEvidence.every(({ status }) => status === "pending"));
 });
@@ -1063,12 +1084,13 @@ test("source CI always checks the marketplace and exports only an eligible candi
     assert.match(exportStep, new RegExp("node scripts/claude_marketplace_release\\.mjs " + action, "u"));
   }
 
+  // The prepared 1.1.16 candidate is not exported while 1.1.15 stays the pinned export.
   const current = runSourceWorkflowGate(checkStep);
   assert.equal(current.status, 0, current.stderr);
-  assert.equal(current.output, "export_ready=true\n");
+  assert.equal(current.output, "export_ready=false\n");
 
   const pending = runSourceWorkflowGate(checkStep,
-    "{ version: '1.1.14', pendingCandidateVersion: loadClaudeMarketplaceLane().plugin.version, outputRoot: null }");
+    "{ version: '1.1.15', pendingCandidateVersion: loadClaudeMarketplaceLane().plugin.version, outputRoot: null }");
   assert.equal(pending.status, 0, pending.stderr);
   assert.equal(pending.output, "export_ready=false\n");
 

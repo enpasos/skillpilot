@@ -4,27 +4,28 @@
 
 SkillPilot has two deliberately separate Claude package routes:
 
-- **Current 1.1.15 replacement candidate:** install it only through an explicitly
+- **Current 1.1.16 replacement candidate:** install it only through an explicitly
   opened SkillPilot candidate test. It contains the coaching Skill and one
   declaration for the same remote SkillPilot connector. Earlier packages were
   observed in paid Claude Web chat and, after account-level direct installation
   on Claude Pro, in the native Claude app on Android. Those observations are
-  historical evidence only: exact-candidate Web, Android and Voice acceptance
-  for 1.1.15 is still pending, and no earlier package is a supported fallback
-  for candidate acceptance. Preparing this candidate does not update existing
-  installations, the published Marketplace release or the deployed download.
-- **Separate connector-only installation:** use the published **SkillPilot**
-  entry in the **Connectors Directory** only when a connector without the
-  coaching Skill is deliberately required. The Connectors Directory remains a
-  separate connector-only distribution route with its own Team/Enterprise
-  submission gate and is not a prerequisite for plugin submission.
+  historical evidence only: exact-candidate Web acceptance for 1.1.16 is still
+  pending, and no earlier package is a supported fallback for candidate
+  acceptance. Preparing this candidate does not update existing installations,
+  the published Marketplace release or the deployed download.
+- **Separate connector-only installation:** use the **SkillPilot** entry in the
+  **Connectors Directory**, once it is listed, only when a connector without
+  the coaching Skill is deliberately required. The Connectors Directory remains
+  a separate connector-only distribution route; its release gates do not gate
+  plugin submission.
 
 SkillPilot Coach v1 does not broaden its support scope to Claude Desktop Chat,
-Cowork or public Claude Code. The observed Android use does not establish
-installation from inside Android or availability through a future public
-listing. Official submission requires exact-candidate Web and Android
-real-client acceptance. Fresh public-listing installation and Android use are
-verified after publication and do not form a circular pre-submission gate.
+Cowork or public Claude Code. Claude Pro Android chat remains the goal but is
+deferred: it is not claimed for the first submission and will be tried later
+on a real device, with its own acceptance record. Official submission requires
+exact-candidate acceptance in paid Claude Web chat. Fresh public-listing
+installation is verified after publication and does not form a circular
+pre-submission gate.
 
 A plugin and Directory installation that reference this exact remote MCP URL may coexist; Claude exposes one set of tools for the shared server.
 Do not add a second manual custom SkillPilot connector with the same URL when the plugin or Directory connection already supplies it.
@@ -33,17 +34,16 @@ The fourteen base MCP tools, the two optional assessment-completion tools and bo
 SkillPilot connector. The Skill provides coaching instructions only. Neither
 the Skill nor the plugin shell implements or duplicates the tools or UIs.
 
-## Current 1.1.15 candidate test
+## Current 1.1.16 candidate test
 
-1. This 1.1.15 candidate is local and unpublished. During an explicitly authorized
+1. This 1.1.16 candidate is local and unpublished. During an explicitly authorized
    candidate test on an eligible paid Claude account, use the exact prepared
-   **SkillPilot Coach v1** 1.1.15 package and enable it. At preparation time, the public Marketplace at
+   **SkillPilot Coach v1** 1.1.16 package and enable it. At preparation time, the public Marketplace at
    `https://github.com/enpasos/skillpilot-claude-marketplace` and the website
-   download continue to provide published 1.1.14 until a
+   download continue to provide published 1.1.15 until a
    separately authorized publication and rollout.
    Do not use an earlier package as a fallback. Do not describe this
-   account-level direct installation as an official Directory publication or
-   as installation from inside Android.
+   account-level direct installation as an official Directory publication.
    The retained privacy correction requires the corrected backend and a refreshed
    connector tool catalog. Its mastery and Verified Recall inputs no longer
    accept assessment prose; old cached schemas are not compatible. Feedback
@@ -70,13 +70,13 @@ the Skill nor the plugin shell implements or duplicates the tools or UIs.
    > SkillPilot-Lernkontext weiter.
 
 An earlier account-level package was used successfully with Claude Pro in the
-native Claude app on Android. Exact-candidate 1.1.15 acceptance must still
-exercise the verbatim multi-subject plan status, automatic plan resume, bundled
-connector, an explicit switch between two planned subjects, OAuth, intended
-SkillPilot learning flow and both interactive MCP Apps. The current SkillPilot
-handoff remains the reviewed
-`https://claude.ai/new` Web URL; Android support does not add or claim a native
-deep-link contract.
+native Claude app on Android; that observation is history. Exact-candidate
+1.1.16 acceptance in paid Claude Web chat must still exercise the verbatim
+multi-subject plan status, automatic plan resume, bundled connector, an
+explicit switch between two planned subjects, OAuth, intended SkillPilot
+learning flow and both interactive MCP Apps. The current SkillPilot handoff
+remains the reviewed `https://claude.ai/new` Web URL; no native deep-link
+contract is claimed.
 
 Every SkillPilot tool call in that chat uses the generated `learningSessionId`.
 The Web handoff places it transiently in the exact `q` parameter of
@@ -98,6 +98,24 @@ The server supplies fourteen base tools and, when completion is enabled,
 `choose_skillpilot_completion_route`. The technical receipt stays silent; it
 never replaces your assessment choice. Use a fresh SkillPilot session after
 the matching server rollout. Exact-candidate host behavior remains pending.
+
+## Exams and conversation language
+
+An exam works like a written test. The coach shows the whole task with all its
+parts at once. Work alone and hand in one complete answer, spoken or written;
+before that, the coach checks, confirms or discusses no part, even when asked,
+and gives no hint. If you send only part of your answer, the coach confirms
+receipt and asks whether more follows. If you are stuck, hand in what you have
+or leave the exam without a score. Single points are discussed after the
+evaluation.
+
+Speak or write in the language you prefer. The coach begins in the language of
+your SkillPilot session and switches when you clearly use or ask for another
+one. Learning content written in another language, such as goal titles, tasks,
+cards and solutions, is translated faithfully: formulas, numbers, units and
+the numbering of parts stay unchanged, and nothing is added, omitted or
+simplified. A translated goal title is named once with its original title in
+parentheses.
 
 ## Learning with an existing plan
 
@@ -130,10 +148,11 @@ transport; the separate 24-hour `spc_...` session authorizes learner access.
 
 ## Supported plugin surfaces
 
-The v1 publication scope is limited to eligible paid Claude Chat on the Web and
-the native Android app after account-level installation. This v1 package does
-not claim Claude Desktop Chat or Cowork support and contains no hooks or
-subagents. Each additional surface requires separate acceptance evidence and a
+The v1 publication scope is limited to eligible paid Claude Chat on the Web.
+Claude Pro Android chat after account-level installation is deferred; it
+remains the goal and is claimed only with its own acceptance record. This v1
+package does not claim Claude Desktop Chat or Cowork support and contains no
+hooks or subagents. Each additional surface requires separate acceptance evidence and a
 later reviewed release before SkillPilot advertises it.
 
 The plugin uses the connector-owned tools and MCP Apps without copying their
@@ -144,7 +163,7 @@ governed by Anthropic.
 
 Historical direct-install evidence demonstrates the Web surface and a native
 Android use on Claude Pro for an earlier package, but it does not validate
-1.1.15 or settle whether Anthropic's official plugin distribution serves either
+1.1.16 or settle whether Anthropic's official plugin distribution serves either
 surface. Public-listing reach is verified after publication against the exact
 candidate.
 
@@ -160,8 +179,11 @@ connector-only route is published and deliberately selected, connect it through
 the exact same remote MCP URL, and Claude exposes one set of tools for that
 shared server. Do not add a separate manual custom connection for the same URL.
 The Directory route supplies the same base tools, optional assessment-completion tools and two MCP Apps UIs, but not
-the coaching Skill. Its Team/Enterprise publisher gate applies only to
-Directory submission and does not gate public plugin submission.
+the coaching Skill. Both listings go through Anthropic's developer portal at
+<https://claude.ai/directory/manage>, where any paid Claude plan can submit: the server as an MCP connector first, then this plugin as a plugin
+bundle with the same URL, and the two listings are paired. The earlier
+Team/Enterprise publisher requirement no longer applies. Nothing has been
+submitted.
 
 ## If no learning context is available
 
@@ -194,7 +216,7 @@ claude plugin validate ai/claude/plugin/skillpilot-coach-v1 --strict
 ```
 
 The local check does not replace the exact-candidate Claude OAuth and tool-flow
-acceptance runs on Web and Android. Neither validation nor a successful direct
+acceptance run in paid Claude Web chat. Neither validation nor a successful direct
 upload proves public-listing availability; that is verified after publication.
 
 Compatible package improvements increment the plugin's semantic version while the

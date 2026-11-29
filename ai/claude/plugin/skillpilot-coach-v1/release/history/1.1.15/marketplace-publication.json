@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "lane": "personal_git_marketplace",
+  "target": {
+    "repository": "enpasos/skillpilot-claude-marketplace",
+    "repositoryUrl": "https://github.com/enpasos/skillpilot-claude-marketplace",
+    "defaultBranch": "main",
+    "marketplaceName": "skillpilot-marketplace"
+  },
+  "source": {
+    "templateRoot": "ai/claude/marketplace/skillpilot-marketplace",
+    "pluginRoot": "ai/claude/plugin/skillpilot-coach-v1",
+    "licenseFile": "LICENSE",
+    "publicationFiles": [
+      ".claude-plugin/plugin.json",
+      ".mcp.json",
+      "README.md",
+      "SETUP.md",
+      "skills/skillpilot-coach-v1/SKILL.md",
+      "skills/skillpilot-coach-v1/references/task-closure.md",
+      "skills/skillpilot-coach-v1/references/verified-recall.md"
+    ]
+  },
+  "plugin": {
+    "name": "skillpilot-coach-v1",
+    "source": "./plugins/skillpilot-coach-v1",
+    "version": "1.1.15",
+    "directInstallSha256": "bec6045dbba0e399b01b223901527083a1c5c437d522211dd1c06f049aba3acb"
+  },
+  "activation": {
+    "state": "published_pending_acceptance",
+    "firstPartyUiRoute": "controlled_direct_install_beta",
+    "marketplaceUiSwitchAllowed": false,
+    "firstPartyGuideDecision": {
+      "status": "pending",
+      "approvedAt": null,
+      "approvedBy": null,
+      "candidateVersion": null,
+      "candidateSha256": null,
+      "repositoryRevision": null,
+      "repositoryTreeSha256": null,
+      "evidenceRef": null
+    },
+    "evidence": [
+      {
+        "id": "public-repository-default-branch",
+        "status": "pass",
+        "revision": "deb770b78978ad0afe1e1f99d1585f8cb290a76d",
+        "treeSha256": "ef53ba5c07db031d57719e2e0a5390b7f450d70a06207a2d59235b5f4cfd26d2",
+        "candidateVersion": "1.1.15",
+        "candidateSha256": "bec6045dbba0e399b01b223901527083a1c5c437d522211dd1c06f049aba3acb",
+        "verifiedAt": "2026-11-19T21:54:02.696Z",
+        "evidenceRef": "https://github.com/enpasos/skillpilot-claude-marketplace/pull/18; https://github.com/enpasos/skillpilot-claude-marketplace/actions/runs/44621072960; https://github.com/enpasos/skillpilot-claude-marketplace/actions/runs/44623318665; verifyPublishedClaudeMarketplace PASS against public main and HTTPS installation"
+      },
+      {
+        "id": "clean-account-marketplace-install",
+        "status": "pending",
+        "revision": null,
+        "treeSha256": null,
+        "candidateVersion": null,
+        "candidateSha256": null,
+        "verifiedAt": null,
+        "evidenceRef": null
+      },
+      {
+        "id": "uploaded-plugin-migration-and-marketplace-refresh",
+        "status": "pending",
+        "revision": null,
+        "treeSha256": null,
+        "candidateVersion": null,
+        "candidateSha256": null,
+        "verifiedAt": null,
+        "evidenceRef": null
+      }
+    ]
+  }
+}
