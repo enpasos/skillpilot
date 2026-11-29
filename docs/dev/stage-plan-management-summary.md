@@ -21,6 +21,45 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 29. November 2026, 01:45 MEZ – Kurs Lineare Algebra: Einheiten U6 und U6b
+
+Der Kurs Lineare Algebra deckt jetzt die Vorlesungen 1 bis 12 von MIT 18.06 ab, also den Stoff von Teil I. Nur die Wiederholungsvorlesung 13 fehlt noch. Der Product Owner hat die Fortsetzung nach dem Kursplan am 28. November beauftragt. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Entscheidungen.**
+- **U6 · Independence, basis, dimension and the four subspaces:** folgt Vorlesung 9 und Vorlesung 10 bis 42:30.
+- **U6b · Matrix spaces, rank one, graphs and networks:** folgt Vorlesung 10 ab 42:33 und den Vorlesungen 11 und 12. Der Kursplan nannte 43:04 als Schnitt. Das wäre mitten in einem Satz gewesen, deshalb beginnt U6b an der Satzgrenze kurz davor.
+- **Konstruktion mit vorgegebenem Spaltenraum und Nullraum:** Die Aufgabe, eine Matrix mit beidem zugleich zu bauen oder sie durch Zählen der Dimensionen auszuschließen, gehört inhaltlich nach U6. Sie steht in der zweiten Abschlussaufgabe von U6. Die Teilklausur von Teil I prüft sie nicht noch einmal.
+- **Teilklausur von Teil I:** Ein Entwurf auf Papier liegt vor. Der Product Owner hat am 29. November entschieden, dass verbindende Ziele keine Sonderregel bekommen und dass sich die Zahl der Ziele nach dem Inhalt richtet. Der Entwurf wird danach neu zugeschnitten.
+- **Entwurf:** Die vier Abschlussaufgaben und das Bild stehen auf Entwurf, bis der Product Owner sie abnimmt.
+
+**Zur Sichtung.**
+- **U6** hat eine Eröffnung, acht Lernziele, sechs Karten und zwei Abschlussaufgaben (Bestehen jeweils ab 17 von 20).
+- **U6b** hat eine Eröffnung, sechs Lernziele, sechs Karten und zwei Abschlussaufgaben (Bestehen jeweils ab 10 von 12). Dazu kommt ein maßstäbliches Bild eines eigenen gerichteten Graphen mit 5 Knoten und 6 Kanten.
+- **Bewertung:** Wer ein Ziel auslässt, besteht nicht; zwei kleine Fehler kosten das Bestehen nicht. Jedes Ziel hat höchstens einen Schritt, den man auch ohne das Ziel erreicht. Die Qualitätskarten nennen diesen Schritt.
+
+**Nachweise.**
+- **Bau und Prüfung:** Gebaut hat ein Opus-Auftrag. Eine unabhängige Lesung durch Fable 5.2 hat 127 Rechenaussagen bestätigt und 10 Änderungen verlangt:
+  - vier Lücken in der Bewertung
+  - Bewertungsschritte, die mehr verlangten als die Aufgabe
+  - drei Stellen zu nah an MIT: ein Unterraum aus Vorlesung 11, ein Lösungssatz aus Problem Set 2 und der Graph nahe an Strangs Tafelbild in Vorlesung 12
+  - ein Lösungsschritt außerhalb der Voraussetzungen der Aufgabe
+  - ein Hinweis auf eine Stelle in Vorlesung 9, die Vorlesung 10 berichtigt
+  - der Schnitt bei 43:04
+  - drei Hinweise an Übungslinks
+
+  Alle 10 und ausgewählte Vorschläge sind umgesetzt. Claude hat die neue Konstruktionsaufgabe danach selbst nachgerechnet.
+- **Prüfungen:**
+  - `check_course_formulas.py`, mit gehaltenen Grenzen 477 und 567
+  - `test:course-formula-rendering` (4.781 Formeln)
+  - die Lernkarte
+  - der Einheitenprüfer (acht Einheiten, kein Befund)
+  - die Kursprüfung mit Schutzregel und Minimalität
+  - die Schemata
+  - `ExamLatexStorageConventionsTest` und `MitOcwFrontierWalkthroughTest`
+  - die Bereitstellung der Bilder
+
+**Integration offen.** [PR #255](https://github.com/enpasos/skillpilot/pull/255).
+
 ## 28. November 2026, 12:20 MEZ – Kurs Lineare Algebra: Einheiten U4 und U5
 
 Der Kurs Lineare Algebra hat zwei weitere Einheiten und deckt jetzt die Vorlesungen 1 bis 8 von MIT 18.06 ab. Der Product Owner hat sie am 28. November beauftragt und zugleich den Plan für den ganzen Kurs entschieden. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
