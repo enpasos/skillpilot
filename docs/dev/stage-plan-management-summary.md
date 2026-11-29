@@ -21,6 +21,28 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 29. November 2026, 11:12 MEZ – Kurs Lineare Algebra: Lernzielbilder für U0 bis Teil I
+
+Der Product Owner hat Codex am 29. November beauftragt, die Lernzielbilder des Kurses zu erzeugen, und dann entschieden, dass Codex die Bilder unter eigener Qualitätssicherung so lange überarbeitet, bis das Zielniveau erreicht ist. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Zielniveau.** Jedes Bild erfüllt sechs Kriterien:
+1. Die Mathematik ist exakt und stimmt mit dem Rechenbeispiel des Ziels überein.
+2. Der ganze Satz hat einen comicartigen Stil wie die Mathematik- und Physikbilder, ohne Effekte.
+3. Jedes Bild zeigt eine Idee und ist keine Textseite.
+4. Es gilt die Schreibweise des Kurses.
+5. Die Bilder sind auch bei 360 Pixel Breite lesbar.
+6. Kein Bild bezieht sich auf MIT, Strang, eine Vorlesung oder ein Video.
+
+**Zur Sichtung.**
+- **Neue Bilder:** 47 neue Bilder in einem Tuschestil, eines für jedes Verständnisziel von U0 bis U6b und der Abschlusseinheit, das noch keines hatte.
+- **Vorhandene Figuren:** Die sechs genauen SVG-Figuren bleiben.
+- **Verlinkung:** Alle Bilder sind als `pilot` verlinkt, bis der Product Owner sie abnimmt.
+- **Übernahme:** Der PR übernimmt nur den Endstand von Codex' Branch, ohne die verworfenen Zwischenfassungen: 17 MiB statt 45 MiB.
+
+**Nachweise.** Codex hat 101 Fassungen gesichtet. Zwei unabhängige Prüfer bestätigen jedes endgültige Bild in Originalgröße und bei 360 Pixeln; dazu kommt ein Stilvergleich des ganzen Satzes. Die Prüfberichte liegen außerhalb des Repositorys unter `tmp/e1-handover/reviews/la-zielbilder/`. Claude hat zehn Bilder gegen ihre Zieltexte nachgerechnet. Die Bildprüfung aus #260 besteht für alle 55 Kursbilder mit ihren Laufzeitkopien. Formelprüfung, Laufzeitschema und Einheitenprüfung bestehen.
+
+**Integration offen.** [PR #263](https://github.com/enpasos/skillpilot/pull/263). Bis #260 und #261 gemergt sind, enthält der PR auch deren Änderungen.
+
 ## 29. November 2026, 10:13 MEZ – Kurs Lineare Algebra: Einheiten U7 und U8
 
 Teil II des Kurses beginnt. U7 folgt den Vorlesungen 14 und 15 von MIT 18.06, U8 den Vorlesungen 16 und 17. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
