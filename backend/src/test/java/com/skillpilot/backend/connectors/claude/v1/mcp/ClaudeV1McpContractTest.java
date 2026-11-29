@@ -1,5 +1,7 @@
 package com.skillpilot.backend.connectors.claude.v1.mcp;
 
+import com.skillpilot.backend.ai.ConversationLanguageGuidance;
+import com.skillpilot.backend.ai.ExamAttemptGuidance;
 import com.skillpilot.backend.api.FrontierGoal;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1Contract;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1Properties;
@@ -430,6 +432,15 @@ class ClaudeV1McpContractTest {
         assertEquals(Set.of("cardId", "passed"), itemProperties.keySet());
         assertEquals(Set.of("cardId", "passed"), Set.copyOf((List<String>) items.get("required")));
         assertEquals(Boolean.FALSE, items.get("additionalProperties"));
+    }
+
+    @Test
+    void serverInstructionsRunAnExamAsOneAttemptAndSpeakTheLearnersLanguage() {
+        String instructions = contractAdapter.serverInstructions().replaceAll("\\s+", " ");
+        assertTrue(instructions.contains(ExamAttemptGuidance.EN));
+        assertTrue(instructions.contains(ConversationLanguageGuidance.EN));
+        assertTrue(instructions.contains("translated into the conversation language when it is written in another one"));
+        assertFalse(instructions.contains("{{"));
     }
 
     @Test

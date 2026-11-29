@@ -1,5 +1,6 @@
 package com.skillpilot.backend.connectors.claude.v1.mcp;
 
+import com.skillpilot.backend.ai.ExamAttemptGuidance;
 import com.skillpilot.backend.completion.CompletionRouteChoices;
 import com.skillpilot.backend.ai.CoachStateProjection;
 import com.skillpilot.backend.ai.CoachToolFacade;
@@ -547,6 +548,7 @@ public class ClaudeV1CoachContextProjector {
                 // tool so the coaching context cannot leak the pass mark.
                 exam.put("maxPoints", goal.examData().getScoring().getMaxPoints());
             }
+            exam.put("attemptRule", ExamAttemptGuidance.EN);
             formatted.put("examData", exam);
         }
         return formatted;

@@ -33,7 +33,7 @@ Ein Sprachmodell ist stark beim Verstehen freier Sprache, beim Erkennen fachlich
 | **SkillPilot-Backend** | Identität, Session, Curriculum, Personalisierung, Fokus, aktives Ziel, Frontier, Mastery, Recall, Prüfungsfreigabe, IDs/Capabilities, Mengen, Reihenfolge, State, Concurrency, Idempotenz, Persistenz, Fortsetzung | freie Sprachinterpretation oder semantische Beurteilung sichtbarer Lernendenarbeit |
 | **App-Widget** | direkte deterministische Interaktion innerhalb seines engen UI-Workflows | Ersatz für Backendzustand oder allgemeine Chat-Orchestrierung |
 
-Die Interaktionssprache (`communicationLocale` des jüngsten autoritativen Vollergebnisses) ist ebenfalls Backendzustand und wird nie aus Toolnamen, Hostlocale oder Curriculumsprache erraten.
+Die Sitzungssprache (`communicationLocale` des jüngsten autoritativen Vollergebnisses) ist Backendzustand und wird nie aus Toolnamen, Hostlocale oder Curriculumsprache erraten. Mit ihr beginnt das Gespräch. Spricht oder schreibt die lernende Person erkennbar eine andere Sprache oder wünscht sie eine, folgt der Coach ihr. Lerninhalte in einer anderen Sprache übersetzt er treu in die Gesprächssprache; Formeln, Zahlen, Einheiten und die Nummerierung von Teilaufgaben bleiben unverändert, und einen übersetzten Zieltitel nennt er einmal mit dem Originaltitel in Klammern (Entscheidung des Product Owners vom 29. November 2026).
 
 #### Der minimale Turn-Vertrag
 

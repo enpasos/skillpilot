@@ -1,6 +1,7 @@
 package com.skillpilot.backend.connectors.claude.v1.mcp;
 
 import com.skillpilot.backend.ai.CoachToolFacade;
+import com.skillpilot.backend.ai.ExamAttemptGuidance;
 import com.skillpilot.backend.api.FrontierGoal;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1TestFixtures;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1TestProperties;
@@ -108,6 +109,7 @@ class ClaudeV1ExamContractTest {
         assertEquals(10.0, exam.get("maxPoints"));
         assertTrue(exam.containsKey("taskDe"));
         assertTrue(exam.containsKey("taskEn"));
+        assertEquals(ExamAttemptGuidance.EN, exam.get("attemptRule"));
 
         // The pass mark, the step rubric and the sample solution are released only by
         // get_skillpilot_exam_evaluation.

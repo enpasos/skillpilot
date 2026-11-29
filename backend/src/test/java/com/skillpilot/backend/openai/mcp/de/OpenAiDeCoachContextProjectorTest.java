@@ -4,6 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.skillpilot.backend.ai.CoachStateProjection;
+import com.skillpilot.backend.ai.ExamAttemptGuidance;
 import com.skillpilot.backend.domain.CopySource;
 import com.skillpilot.backend.api.FrontierGoal;
 import com.skillpilot.backend.api.GoalSourceLink;
@@ -517,7 +518,9 @@ class OpenAiDeCoachContextProjectorTest {
         assertThat(context.instruction())
                 .contains("Pausiere bei missingRequiredImage=true")
                 .doesNotContain("activeGoal.cockpitUrl")
-                .contains("wortgetreu");
+                .contains("wortgetreu")
+                .contains("sonst als treue")
+                .contains(ExamAttemptGuidance.DE);
         assertThat(context.policies())
                 .anySatisfy(policy -> assertThat(policy)
                         .contains("Fehlt ein freigegebener Link, gib keinen Link aus")
@@ -548,7 +551,10 @@ class OpenAiDeCoachContextProjectorTest {
         assertThat(context.activeGoal().exam().taskContent()).isEqualTo("Task \\(x\\).\n\n"
                 + "![Figure 1](https://skillpilot.test/ai-assets/abi/2026_1/image1.en.png)\n\n"
                 + "Task 2.\n\n![Figure 2](https://skillpilot.test/ai-assets/abi/2026_1/image2.en.png)");
-        assertThat(context.instruction()).contains("in chat in their supplied positions and order");
+        assertThat(context.instruction())
+                .contains("in chat in their supplied positions and order")
+                .contains("otherwise as a faithful translation")
+                .contains(ExamAttemptGuidance.EN);
         assertThat(new ObjectMapper().writeValueAsString(context))
                 .doesNotContain("NICHT IM KONTEXT", "passingPoints", "taskDe", ".de.png");
     }
