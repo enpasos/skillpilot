@@ -3,12 +3,12 @@
 This runbook governs the repository-backed personal marketplace for
 `skillpilot-coach-v1`. It distributes one exact Claude plugin candidate; the
 marketplace mechanism itself does not alter that candidate. It is not an
-Anthropic-curated or Anthropic-verified listing. Version 1.1.15 is published in
+Anthropic-curated or Anthropic-verified listing. Version 1.1.16 is published in
 the personal Marketplace. Claude Code installation and the manual update from
-1.1.14 have been verified. Acceptance in a learner’s Claude Web or Android
-session remains open.
+1.1.15 have been verified. Acceptance in a learner’s Claude Web session remains
+open; Android chat is deferred.
 
-## 1.1.16 candidate (local, unpublished)
+## 1.1.16 written-test exams and the learner's language
 
 On 29 November 2026 the Product Owner decided that an exam runs like a written
 test and that the coach speaks the learner's language. Version 1.1.16 carries
@@ -30,24 +30,49 @@ revision `4f8878a5758e4628fe62c352e95ea30973f765b7`. The 1.1.15 dossier is
 retained unchanged under `release/history/1.1.15/`, and its 47,454-byte
 archive was added unchanged to the retained download history.
 
-The Marketplace lane is `prepared_not_published`. The Marketplace export is
-pinned to SkillPilot source commit
-`cc613cf7c465e4c3c95a5ab7a8d3fb2e7785f0cc`. The 181 files in its plugin
-source directory have tree SHA-256
-`638d229914eebd5f5ba8ea57d0c6f306ffba8872c1ac7a69a9a6c8f33f386511`.
-`claude_marketplace_release.mjs check` reports version 1.1.16 with no pending
-candidate. The prepared twelve-file export has tree SHA-256
+The published export contains twelve files with tree SHA-256
 `c21c552d4319b44742fe8e5f62fc9144df2103053d5385500ff4fc0d553d17e5`. Its
+workflow checks out SkillPilot source commit
+`cc613cf7c465e4c3c95a5ab7a8d3fb2e7785f0cc`. The 181 files in the plugin
+source directory have tree SHA-256
+`638d229914eebd5f5ba8ea57d0c6f306ffba8872c1ac7a69a9a6c8f33f386511`. The
 workflow step, run locally against that commit's plugin directory, rebuilt the
-archive above byte for byte. On 29 November 2026 both strict validators of the
-local Claude Code 2.1.332 passed, and an isolated CLI profile installed 1.1.16
-from the local export; the Marketplace workflow keeps its pinned 2.1.241
-validator. The export stays unpublished until the Marketplace pull request is
-merged. A backend build generates the website
-download from the current candidate, so a deployment of a revision that
-contains 1.1.16 serves it on skillpilot.com. The package checks and the public
-source review are pending for this candidate. The passed coach web test, made
-with 1.1.15, carries over (decision of 28 November 2026).
+archive above byte for byte.
+
+The Product Owner explicitly ordered the rollout on 29 November 2026.
+Production has served SkillPilot `main` commit
+`1c582f5759164c61f5c386b7b752b3d7174b9920`, the merge of
+[SkillPilot PR #259](https://github.com/enpasos/skillpilot/pull/259), since
+08:54 UTC. Its download on skillpilot.com matched the archive above, and all
+eight public synthetic checks passed. The Marketplace pull request was
+squash-merged with a head-SHA guard as public revision
+`73202766e5ccd563561d143321bed06d5a133f59`. A fresh HTTPS clone of that
+revision passed both strict validators of the local Claude Code 2.1.332; the
+Marketplace workflow keeps its pinned 2.1.241 validator. An isolated profile
+installed the plugin from the public source, and the remote head stayed
+unchanged throughout. Repository verification was recorded at
+`2026-11-29T09:00:40.270Z`.
+
+A separate disposable Claude Code 2.1.332 profile added the public Marketplace
+pinned to the 1.1.15 revision `deb770b78978ad0afe1e1f99d1585f8cb290a76d` and
+installed 1.1.15; its seven files matched the 1.1.15 archive. The profile's
+Marketplace source was then declared as the public default branch without a
+ref and added again from it. Then
+`claude plugin marketplace update skillpilot-marketplace` followed by
+`claude plugin update skillpilot-coach-v1@skillpilot-marketplace --scope user`
+updated that installation from 1.1.15 to 1.1.16 at revision `73202766`. It remained enabled
+with the exact SkillPilot MCP endpoint. All seven installed files matched the
+published 1.1.16 archive. This proves the explicit CLI update route, not
+automatic delivery, an uploaded-plugin migration or a learning flow in Claude
+Web.
+
+The release record marks this version as `published_pending_acceptance`; only
+the public repository evidence passes. The first-party guide decision and the
+real-account checks remain pending, as do the package checks and the public
+source review of the plugin dossier. The Web learning-flow acceptance remains
+pending. The passed coach web test, made with 1.1.15, carries over (decision of
+28 November 2026).
+[Marketplace PR #19](https://github.com/enpasos/skillpilot-claude-marketplace/pull/19) · [PR validation](https://github.com/enpasos/skillpilot-claude-marketplace/actions/runs/46237982017) · [Published revision validation](https://github.com/enpasos/skillpilot-claude-marketplace/actions/runs/46244899477)
 
 ## 1.1.15 unit context and contextual assessments
 
@@ -1196,7 +1221,7 @@ bound in the marketplace lane.
 
 - Marketplace name: `skillpilot-marketplace`
 - Stable technical plugin name: `skillpilot-coach-v1`
-- Published personal Marketplace version: `1.1.15`
+- Published personal Marketplace version: `1.1.16`
 - Plugin source: `./plugins/skillpilot-coach-v1`
 - Version authority:
   `plugins/skillpilot-coach-v1/.claude-plugin/plugin.json` only
