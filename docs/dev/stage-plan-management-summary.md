@@ -21,6 +21,20 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 30. November 2026, 08:42 MEZ – Kurs Lineare Algebra: Lernzielbilder für U12 bis U14
+
+Codex hat die neun fehlenden Lernzielbilder von U12, U13 und U14 erzeugt und unter eigener Qualitätssicherung geprüft. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Zur Sichtung.**
+- **U12:** drei neu gezeichnete Bilder zum laufenden Beispiel $\begin{bmatrix} 7 & 14 \\ 14 & 52 \end{bmatrix}$ mit den Eigenwerten 56 und 3, das in #269 das verwandelte MIT-Beispiel ersetzt hat: symmetrische Eigenwerte, Spektralsatz und positive Definitheit. Das vorhandene Bild der Pivotvorzeichen und die Ellipsenfigur passen zu den jetzigen Zahlen und bleiben.
+- **U13:** ähnliche Matrizen, die Jordankette und die vollständige SVD mit den vier Unterräumen. Die Figur zu den Singulärwerten bleibt.
+- **U14:** Basisgewichte einer linearen Abbildung, eine Spiegelung in gewählter Basis und die Pseudoinverse als „erst projizieren, dann umkehren“.
+- Damit hat jedes Verständnisziel von U0 bis U14 und beiden Teilen ein Bild. U15 folgt.
+
+**Nachweise.** Zwei unabhängige Prüfer von Codex haben die neun Bilder und ihre Alternativtexte bei voller Auflösung und bei 360 Pixeln angenommen. Claude hat zwei Bilder nachgerechnet (Spektralsatz von U12, Pseudoinverse von U14); beide stimmen. Die Bildprüfung bestand bei Codex für 104 Kurslinks und 2.697 Links in 22 Landschaften, die Formelprüfung und die Schemata ebenfalls.
+
+**Integration offen.** [PR #272](https://github.com/enpasos/skillpilot/pull/272).
+
 ## 30. November 2026, 07:13 MEZ – Kurs Lineare Algebra: Einheit U15 zu komplexen Zahlen, Fourier-Reihen und FFT
 
 Teil III bekommt seine letzte Einheit. U15 folgt Vorlesung 24 ab 35:13 und Vorlesung 26. Sie steht nach U14, weil U10 bis U14 komplexe Zahlen schon „in der Fourier-Einheit“ ankündigen; so bleiben diese Texte richtig, und keine Einheit wird umnummeriert. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
