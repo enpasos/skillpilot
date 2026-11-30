@@ -216,6 +216,12 @@ for (const fixture of fixtures.cases) {
     { b: ['a'] }), [['LU-E3', 'b', /the declared order does not put b after a/u]])
   expectOrder('demand into a nested sibling is demand on its parent', orderFindings([part, orderUnit('x', { order: 1 }), k1, k2, orderUnit('y', { order: 2, after: ['x'] })],
     { k2: ['k1'], x: ['k1'] }), [['LU-E3', 'x', /x needs p \(1 atomic edge\(s\), e\.g\. Qx requires Qk1\)/u]])
+  // The shipped linear algebra course declares its order on every level and is valid with it;
+  // validate:learning-units reads the Gymnasium catalog, so this gate holds the course.
+  const course = json('curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.en.json') as UnitGraphLandscape
+  const courseOrder = (course.programUnits ?? []).flatMap((unit) => ((unit.after ?? []) as string[]).map((previous) => `${previous}<${String(unit.id)}`))
+  assert.equal(courseOrder.length, 16, `the course declares 16 order steps: ${courseOrder.join(' ')}`)
+  assert.deepEqual(lines(validateLearningUnits([course], new UnitGraph([course])).findings), [], 'the shipped course is valid with its declared order')
   // Only a learning unit carries an order of this kind.
   expectOrder('after on a calendar unit', orderFindings([a, { id: 'y5', kind: 'year', label: 'J5', order: 5, after: ['y4'] }]),
     [['LU-UNIT', undefined, /carries learning-unit fields: after/u]])

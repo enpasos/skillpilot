@@ -676,7 +676,7 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
 // against it and the dashed derived arrow for demand between siblings without a declared order.
 {
   const courseId = 'course-with-unit-order'
-  const node = (id: string, contains: string[], requires: string[] = []) => goal(id, contains, requires, courseId)
+  const node = (id: string, contains: string[] = [], requires: string[] = []) => goal(id, contains, requires, courseId)
   const course = tree([node('o-root', ['o-a', 'o-b', 'o-c', 'o-d'], []), node('o-a', ['a-goal', 'a-late']), node('o-b', ['b-goal']),
     node('o-c', ['c-goal']), node('o-d', ['d-goal']), node('a-goal'), node('a-late', [], ['c-goal']), node('b-goal', [], ['a-goal']),
     node('c-goal', [], ['a-goal', 'b-goal']), node('d-goal', [], ['a-goal'])].map(item => item.id === 'o-root' ? { ...item, tags: ['root'] } : item), ['o-root'])
