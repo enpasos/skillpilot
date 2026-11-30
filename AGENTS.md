@@ -1911,7 +1911,19 @@ curricular-level terminology. Personalization Levels 1–4, QA maturity and goal
   order does not cover (E3), `test:learning-unit-contracts` holds the Linear
   Algebra course to these rules, and package contract 1.2 does not carry the
   field, so a 1.2 build of such a landscape fails closed until a later package
-  version adds it.
+  version adds it. **The order of a board (Product Owner, 30 November 2026).**
+  A board is a unit with its nodes: its child units and its own atomic goals
+  (the top-level units of a landscape form a board too). The declared `after`
+  among the child units, the demand lifted from the `requires` of the goals to
+  the nodes, and the rule that the unit's opening comes first generate the
+  order of the board; they must be acyclic (E2, `LU-E2`, each cycle reported
+  with a `requires` that lies on it), and the Hasse diagram of that order is
+  what is modelled and drawn. The order of own goals is derived and no field
+  stores it; decks get no place from their cards yet. One pure function holds
+  the rule (`app/src/utils/boardOrder.ts`) for the validator, the learner map
+  and the goal book, whose page order must be a linear extension of the order
+  on every board (`GBU-011`). For the Gymnasium the rule runs as a report only
+  (`npm --prefix app run report:board-order`). See Graph Definition §11.5.
 - **Unit validator (12 November 2026).** `npm --prefix app run
   validate:learning-units` enforces R1, R3 and R4 plus the declaration rules
   fail-closed for every learning unit in the canonical landscapes and runs in
@@ -2137,7 +2149,14 @@ curricular-level terminology. Personalization Levels 1–4, QA maturity and goal
   implies, keeps the red backward mark for demand against it and the dashed
   derived arrow for demand between siblings without a declared order, and the
   Linear Algebra course declares its order on every level (3 steps at the
-  root, 6 in Part I, 3 in Part II, 4 in Part III).
+  root, 6 in Part I, 3 in Part II, 4 in Part III). The board of a course unit
+  draws exactly its modelled order (the order of a board, above): the
+  declared order and the derived order between a child unit and an own goal of
+  the parent as solid arrows, no arrow that follows from a longer path (four
+  arrows of the course are gone, Part I draws 13), the opening's arrows on a
+  board with child units only and never to a deck. Gymnasium boards keep
+  their arrows. An arrow that is alone on a side of a box leaves and enters
+  at the middle of that side.
 
 
 - **Stage authority and normative precedence (15 November 2026).** The F7
