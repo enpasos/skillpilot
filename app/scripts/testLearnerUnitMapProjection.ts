@@ -435,13 +435,17 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
   const atoms = goals.filter(item => item.type === 'atomic').map(item => item.id).sort()
   assert.deepEqual(atomsBelow(fixture.rootId).sort(), atoms, 'every atomic goal of the course lies in one of its units')
   assert.deepEqual(fixture.findings, [])
-  // Since 30 November 2026 the three parts are units that contain their units; U0 stays at the root.
-  assert.deepEqual(children(fixture, fixture.rootId), ['u0', 'part-1', 'part-2', 'part-3'].map(boardOf),
-    'four top-level boards: U0 and the three parts')
-  const partChildren = { 'part-1': ['u1', 'u2', 'u3', 'u4', 'u5', 'u6', 'u6b'], 'part-2': ['u7', 'u8', 'u9', 'u10'],
-    'part-3': ['u11', 'u12', 'u13', 'u14', 'u15'] }
+  // Since 30 November 2026 the three parts are units that contain their units, and the whole course is
+  // one unit that contains U0 and the three parts and starts at its own opening.
   const ownedBy = (unitId: string) => new Set((meta.goalPlacements as { goalId: string; unitId: string }[])
     .filter(placement => placement.unitId === unitId).map(placement => placement.goalId))
+  assert.deepEqual(children(fixture, fixture.rootId), [boardOf('course')], 'one top-level board: the course')
+  const courseOpening = fixture.unitOpeningIds?.[boardOf('course')]
+  assert(courseOpening && ownedBy('course').has(courseOpening), 'the course has its own opening')
+  assert.deepEqual(children(fixture, boardOf('course')), [courseOpening, ...['u0', 'part-1', 'part-2', 'part-3'].map(boardOf)],
+    'the course board: its opening, then U0 and the three parts')
+  const partChildren = { 'part-1': ['u1', 'u2', 'u3', 'u4', 'u5', 'u6', 'u6b'], 'part-2': ['u7', 'u8', 'u9', 'u10'],
+    'part-3': ['u11', 'u12', 'u13', 'u14', 'u15'] }
   const sorted = buildSortedChildrenMap(course.visibleChildrenByParent, course.goalIndexAll, 'learner', fixture)
   const elk = new Elk()
   for (const [part, units] of Object.entries(partChildren)) {

@@ -43,6 +43,12 @@ class MitOcwFrontierWalkthroughTest {
     private static final String RETIRED_18_06_ID = "2735b190-d8f0-5122-98a3-2e876447b4f2";
     private static final String LINEAR_ALGEBRA_CURRICULUM_ID = "3bdc6a37-9468-50ab-aee4-0a6180db477b";
     private static final String LANDSCAPE_6_100L = "157803a5-e13c-5ab9-9d9d-fd6a060e6023";
+    private static final String LINEAR_ALGEBRA_COURSE_OPENING_ID = "836fcf37-e661-5eeb-926c-b53ae0227ef4";
+    private static final List<String> LINEAR_ALGEBRA_TOP_OPENINGS = List.of(
+            "af04325b-61dd-5b5a-a156-27483f60ec4d",
+            "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd",
+            "aafe5810-dc5f-502d-8532-bf36bca29308",
+            "40278126-380a-503d-b33d-69461ef8415b");
 
     private static final String MODULE_18_01SC_ID = "f9b9191b-5623-571b-a742-a628bc4b1f75";
     private static final String MODULE_18_02SC_ID = "2c4a2a63-d3ff-5660-8e8e-d0fa245925cf";
@@ -140,6 +146,20 @@ class MitOcwFrontierWalkthroughTest {
                 .isSubsetOf(landscapeService.getById(LINEAR_ALGEBRA_CURRICULUM_ID).getGoals().stream()
                         .map(LearningGoal::getId)
                         .toList());
+    }
+
+    /**
+     * Since 30 November 2026 the linear algebra course is a learning unit of its own: the start offers
+     * exactly its opening, and after it the openings of U0 and of the three parts.
+     */
+    @Test
+    void linearAlgebraStartsAtTheCourseOpeningAndThenOffersTheOpeningsOfItsParts() {
+        learner.setSelectedCurriculum(LINEAR_ALGEBRA_CURRICULUM_ID);
+        setMasteredGoals(Set.of());
+        assertThat(frontierIds()).containsExactly(LINEAR_ALGEBRA_COURSE_OPENING_ID);
+
+        setMasteredGoals(Set.of(LINEAR_ALGEBRA_COURSE_OPENING_ID));
+        assertThat(frontierIds()).containsExactlyInAnyOrderElementsOf(LINEAR_ALGEBRA_TOP_OPENINGS);
     }
 
     @Test

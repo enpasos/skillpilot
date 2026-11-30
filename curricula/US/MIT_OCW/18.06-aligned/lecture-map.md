@@ -2,6 +2,12 @@
 
 Gilbert Strang’s lecture videos in MIT OpenCourseWare’s Spring 2010 18.06 collection. Each interval uses MIT’s caption timings. The video link opens at the start of the indicated second. The course links to the original materials and uses its own tasks and prompts. The passages are optional: every goal teaches its content in its own text, and the course works without the videos.
 
+## The course
+
+| Atom | Lecture and caption interval | Keywords and study prompt |
+|---|---|---|
+| Start Linear Algebra | — | SkillPilot orientation with the plan of the whole course: U0, the three parts with their exams and the final review. No lecture introduces the course; the final review is listed at the end of this map. |
+
 ## U0
 
 | Atom | Lecture and caption interval | Keywords and study prompt |
