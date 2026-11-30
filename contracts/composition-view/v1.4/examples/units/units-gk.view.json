@@ -1,0 +1,160 @@
+{
+  "$schema": "https://skillpilot.com/schemas/composition-view/v1.4/composition-view.schema.json",
+  "viewFormatVersion": "1.4",
+  "viewId": "units-gk",
+  "landscapeId": "2d02f197-c55d-5e1c-8dd3-f0b471d5883c",
+  "language": "de",
+  "scope": {
+    "schoolForm": "Gymnasium",
+    "stage": "SekII",
+    "courseProfile": "GK"
+  },
+  "electionGroups": [
+    {
+      "id": "wahlthemen",
+      "label": "Wahlthemen",
+      "labelEn": "Elective topics",
+      "origin": "official",
+      "minSelections": 0,
+      "rule": {
+        "text": "Wahlthemen können nach Bedarf gewählt werden.",
+        "textEn": "Elective topics may be selected as needed.",
+        "edition": "Synthetic test edition 1",
+        "location": "Section 1"
+      }
+    }
+  ],
+  "learningUnitCoverage": "partial",
+  "rootNodes": [
+    {
+      "kind": "structure",
+      "id": "fach",
+      "label": "Einheitenfach",
+      "labelEn": "Unit subject",
+      "children": [
+        {
+          "kind": "structure",
+          "id": "mechanik",
+          "label": "Mechanik",
+          "labelEn": "Mechanics",
+          "learningUnit": {
+            "promise": "Ich kann Bewegungen beschreiben und mit Kräften erklären.",
+            "promiseEn": "I can describe motions and explain them with forces.",
+            "revision": "2026-12-01-v1"
+          },
+          "children": [
+            {
+              "kind": "goalEntry",
+              "goalId": "c082072b-eff9-555b-8e82-f8ae49b64669"
+            },
+            {
+              "kind": "structure",
+              "id": "bewegung",
+              "label": "Bewegung",
+              "labelEn": "Motion",
+              "learningUnit": {
+                "promise": "Ich kann Bewegungen mit Geschwindigkeit und Beschleunigung beschreiben.",
+                "promiseEn": "I can describe motions with velocity and acceleration.",
+                "revision": "2026-12-01-v1"
+              },
+              "children": [
+                {
+                  "kind": "goalEntry",
+                  "goalId": "4f6b7bb5-8c32-5387-92e2-a62969554bae"
+                },
+                {
+                  "kind": "structure",
+                  "id": "bewegung-groessen",
+                  "label": "Größen der Bewegung",
+                  "labelEn": "Quantities of motion",
+                  "children": [
+                    {
+                      "kind": "goalEntry",
+                      "goalId": "b5ece0a4-403d-51b7-bcc3-40d5cde767b4"
+                    },
+                    {
+                      "kind": "goalEntry",
+                      "goalId": "70a97dd3-af18-58ac-88f7-ff7994ec7c7f"
+                    }
+                  ]
+                },
+                {
+                  "kind": "goalEntry",
+                  "goalId": "29f67321-2e3a-516c-978e-9782e1e25832"
+                },
+                {
+                  "kind": "goalEntry",
+                  "goalId": "53f7bc6b-e72e-50dd-8a7d-b71d41914b9d",
+                  "projectionRole": "prerequisiteOnly",
+                  "acquisitionPlacement": true
+                }
+              ]
+            },
+            {
+              "kind": "structure",
+              "id": "kraft",
+              "label": "Kraft",
+              "labelEn": "Force",
+              "extension": {
+                "id": "kraft",
+                "groupId": "wahlthemen",
+                "previouslyRegular": true
+              },
+              "learningUnit": {
+                "promise": "Ich kann Kraft und Beschleunigung verknüpfen.",
+                "promiseEn": "I can relate force and acceleration.",
+                "revision": "2026-12-01-v1"
+              },
+              "children": [
+                {
+                  "kind": "goalEntry",
+                  "goalId": "a186e117-d35e-5431-a026-463b14b9f210"
+                },
+                {
+                  "kind": "goalEntry",
+                  "goalId": "c24102c9-f170-5b03-af46-dcb360b29ee4"
+                },
+                {
+                  "kind": "goalEntry",
+                  "goalId": "9e1665a8-24db-5d63-9e4e-732d8628c196"
+                }
+              ]
+            },
+            {
+              "kind": "goalEntry",
+              "goalId": "4872dc56-bb53-563d-948c-47ae4d3c9e73"
+            },
+            {
+              "kind": "goalEntry",
+              "goalId": "0ddf0919-1f41-5e8b-97f1-c0afa7136fa2"
+            },
+            {
+              "kind": "goalEntry",
+              "goalId": "1e5418f9-8b50-5fc6-bc7a-24a59ef6c948"
+            }
+          ],
+          "childOrder": {
+            "after": [
+              {
+                "unit": "kraft",
+                "after": "bewegung"
+              }
+            ]
+          }
+        },
+        {
+          "kind": "structure",
+          "id": "werkstatt",
+          "label": "Werkstatt",
+          "labelEn": "Workshop",
+          "children": [
+            {
+              "kind": "goalEntry",
+              "goalId": "78c41792-14fe-589b-95e0-d57cb4f1a13d"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
