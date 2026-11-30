@@ -6,6 +6,8 @@ import tailwindcss from '@tailwindcss/vite'
 import { startViteTestServer } from './viteTestServer'
 import type { GoalBookOriginalSourcesPayload } from '../src/utils/goalBookOriginalSources'
 import { parseGoalBookRuntimeModel } from '../src/utils/goalBookRuntime'
+import { buildGoalBookUnitChaptersModel } from './goalBookModel'
+import { UNIT_FIXTURE_FIGURE, UNIT_FIXTURE_FIGURE_URL, unitChaptersFixtureInput } from './testGoalBookUnitChaptersModel'
 
 const FIRST_GOAL_ID = '11111111-1111-4111-8111-111111111111'
 const SECOND_GOAL_ID = '22222222-2222-4222-8222-222222222222'
@@ -346,6 +348,24 @@ const sourcesFixture: GoalBookOriginalSourcesPayload = {
     })))]
   })),
 }
+// The course book (edition unit-chapters-v1, English): chapters from declared units, Markdown, TeX labels.
+const COURSE_BOOK_ID = 'us-linear-algebra-mit-1806-aligned'
+const COURSE_LANDSCAPE_ID = '3bdc6a37-9468-50ab-aee4-0a6180db477b'
+const COURSE_SOLUTION = 'The secret solution: x = 7.'
+const courseInput = unitChaptersFixtureInput()
+const courseLandscape = courseInput.landscape as { landscapeId: string; title: string; programUnits: Array<Record<string, unknown>>;
+  goals: Array<Record<string, unknown>> }
+courseLandscape.landscapeId = COURSE_LANDSCAPE_ID
+courseLandscape.title = 'Linear Algebra · aligned with MIT 18.06 (MIT OpenCourseWare)'
+courseLandscape.programUnits.find(({ id }) => id === 'u1')!.labelEn = 'Solving $A\\mathbf{x} = \\mathbf{0}$'
+courseLandscape.goals.find(({ id }) => id === 'a-1')!.description = 'The learner can do a-1:\n\n1. read the row picture,\n2. solve by elimination.\n\n$$\nA = LU\n$$'
+;(courseInput.goalVisualizationQa as { records: Array<Record<string, unknown>> }).records
+  .forEach((record) => { record.landscapeId = COURSE_LANDSCAPE_ID })
+courseInput.config = { ...courseInput.config, bookId: COURSE_BOOK_ID, title: courseLandscape.title }
+const courseModel = buildGoalBookUnitChaptersModel(courseInput)
+const courseFixture = `${JSON.stringify(courseModel, null, 2)}\n`
+const courseFixtureSha256 = `sha256:${createHash('sha256').update(courseFixture).digest('hex')}`
+
 const index = JSON.parse(singleBookIndexFixture) as {
   schemaVersion: 1
   books: Array<Record<string, unknown>>
@@ -387,6 +407,17 @@ index.books.push({
   model: { url: ECONOMICS_MODEL_PATH, sha256: economicsFixtureSha256, modelDigest: economicsModel.digest },
   pdf: { url: ECONOMICS_PDF_PATH, sha256: `sha256:${'e'.repeat(64)}`,
     renderManifestUrl: `${ECONOMICS_PDF_PATH}.render-manifest.json`,
+    renderManifestSha256: `sha256:${'f'.repeat(64)}` },
+})
+index.books.push({
+  bookId: COURSE_BOOK_ID,
+  title: courseModel.book.title,
+  locale: 'en-US',
+  publicationMode: 'review',
+  pageCount: courseModel.pages.length,
+  model: { url: `/lernzielbuch/${COURSE_BOOK_ID}.book-model.json`, sha256: courseFixtureSha256, modelDigest: courseModel.digest },
+  pdf: { url: `/lernzielbuch/${COURSE_BOOK_ID}.pdf`, sha256: `sha256:${'e'.repeat(64)}`,
+    renderManifestUrl: `/lernzielbuch/${COURSE_BOOK_ID}.pdf.render-manifest.json`,
     renderManifestSha256: `sha256:${'f'.repeat(64)}` },
 })
 const indexFixture = JSON.stringify(index)
@@ -554,6 +585,18 @@ try {
       }) })
     })
   }
+  await page.route(`**/lernzielbuch/${COURSE_BOOK_ID}.book-model.json`, async (route) => {
+    await route.fulfill({ status: 200, contentType: 'application/json', body: courseFixture })
+  })
+  await page.route(`**/lernzielbuch/${COURSE_BOOK_ID}.original-sources.json`, async (route) => {
+    await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
+      schemaVersion: '1.0.0', bookId: COURSE_BOOK_ID, bookDigest: courseModel.digest, documents: [], evidence: [],
+      goals: Object.fromEntries(courseModel.pages.map(({ goalId }) => [goalId, []])),
+    }) })
+  })
+  await page.route(`**${UNIT_FIXTURE_FIGURE_URL}`, async (route) => {
+    await route.fulfill({ status: 200, contentType: 'image/svg+xml', body: UNIT_FIXTURE_FIGURE })
+  })
   await page.route(`**${SOURCES_PATH}`, async (route) => {
     sourceRequests += 1
     await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify(sourcesFixture) })
@@ -1307,6 +1350,39 @@ try {
   assert(await page.getByTestId('goal-book-page').count() === 1
     && await qualityStatus.locator('[data-maturity]').count() === 0,
     'a failed quality read withdraws the previous status while the book remains usable')
+
+  // The course book: its own label and subtitle, English content, Markdown, TeX labels, chapter introductions.
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.goto(`${fixtureUrl}?book=${COURSE_BOOK_ID}`)
+  await page.getByRole('heading', { name: courseModel.book.title }).waitFor()
+  await page.getByTestId(`goal-book-select-${COURSE_BOOK_ID}`).getByText('Lineare Algebra (Uni)', { exact: true }).waitFor()
+  await page.getByText('Universitätskurs · ausgerichtet an MIT 18.06 (MIT OpenCourseWare), ohne Verbindung zum MIT', { exact: true }).waitFor()
+  assert((await page.getByTestId('goal-book-content-language').innerText()) === 'Die Buchinhalte liegen auf Englisch vor.',
+    'a German page names the English book content')
+  const coursePage = page.getByTestId('goal-book-page')
+  await coursePage.getByTestId('goal-book-description').locator('ol > li').nth(1).waitFor()
+  assert(await coursePage.getByTestId('goal-book-description').locator('.katex-display').count() === 1,
+    'a displayed formula of a course goal is rendered by KaTeX')
+  await coursePage.getByTestId('goal-book-linked-material').getByText('Lecture 1 · lecture page').waitFor()
+  assert((await page.getByTestId('goal-book-license-linked-material').innerText()).includes('MIT OpenCourseWare (CC BY-NC-SA 4.0)'),
+    'the licence notice names the linked material and its own licence')
+  assert(await page.locator('nav[aria-label="Kapitel"] .katex').count() > 0, 'a TeX chapter label is typeset in the tree')
+  await page.locator('nav[aria-label="Kapitel"]:visible button[aria-pressed]').filter({ hasText: 'Solving' }).click()
+  const introduction = page.getByTestId('goal-book-chapter-introduction')
+  await introduction.getByTestId('goal-book-chapter-promise').getByText('Do one.').waitFor()
+  await introduction.getByText('Unit opening.').waitFor()
+  await page.goto(`${fixtureUrl}?book=${COURSE_BOOK_ID}#goal-task`)
+  const assessment = page.getByTestId('goal-book-assessment')
+  await assessment.getByText('Bestanden ab 5 von 6 Punkten').waitFor()
+  await assessment.getByTestId('goal-book-task').getByText('Solve the unit task.').waitFor()
+  assert(!(await page.content()).includes(COURSE_SOLUTION), 'no solution reaches the web view')
+  await assertNoHorizontalOverflow(page, 360)
+  await page.setViewportSize({ width: 1440, height: 900 })
+  await page.getByRole('button', { name: 'EN', exact: true }).click()
+  await page.getByTestId(`goal-book-select-${COURSE_BOOK_ID}`).getByText('Linear Algebra (university)', { exact: true }).waitFor()
+  assert(await page.getByTestId('goal-book-content-language').count() === 0, 'an English page needs no content-language notice')
+  await page.getByRole('button', { name: 'DE', exact: true }).click()
+
   assert(browserErrors.length === 0, `browser errors: ${browserErrors.join('\n')}`)
 } finally {
   try {

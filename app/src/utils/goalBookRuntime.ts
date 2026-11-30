@@ -103,6 +103,18 @@ export interface GoalBookRuntimeAssessment {
 
 export const GOAL_BOOK_UNIT_CHAPTERS_EDITION = 'unit-chapters-v1' as const
 
+/** One entry per provider and licence of the lecture passages a book links. */
+export const goalBookLinkedMaterialNotices = (
+  model: Pick<GoalBookRuntimeModel, 'pages'>,
+): Array<{ provider: string; license: string }> => {
+  const seen = new Map<string, { provider: string; license: string }>()
+  for (const page of model.pages) {
+    for (const { provider, license } of page.linkedMaterial ?? []) seen.set(`${provider}\u0000${license}`, { provider, license })
+  }
+  return [...seen.values()].sort((left, right) => left.provider.localeCompare(right.provider, 'en')
+    || left.license.localeCompare(right.license, 'en'))
+}
+
 export type GoalBookProjectionNodeKind = 'structure' | 'cluster' | 'goal'
 
 /**

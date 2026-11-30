@@ -4,6 +4,8 @@ import type {
   GoalBookResolvedChapterProjection,
   GoalBookResolvedChapterProjectionNode,
 } from '../utils/goalBookRuntime'
+import { InlineMathText } from './InlineMathText'
+import { goalBookPlainText } from '../utils/goalBookPlainText'
 
 interface GoalBookChapterTreeProps {
   projection: GoalBookResolvedChapterProjection
@@ -202,7 +204,7 @@ export const GoalBookChapterTree: React.FC<GoalBookChapterTreeProps> = ({
               {hasChildren ? (
                 <button
                   type="button"
-                  aria-label={expanded ? collapseLabel(node.label) : expandLabel(node.label)}
+                  aria-label={expanded ? collapseLabel(goalBookPlainText(node.label, { strict: false })) : expandLabel(goalBookPlainText(node.label, { strict: false }))}
                   aria-expanded={expanded}
                   aria-controls={expanded
                     ? `${treeId}-children-${nodeIndexes.get(node.nodeId) ?? 0}`
@@ -222,7 +224,7 @@ export const GoalBookChapterTree: React.FC<GoalBookChapterTreeProps> = ({
                   aria-current={activeGoal ? 'page' : undefined}
                   onClick={onSelectGoal}
                 >
-                  <span className="block break-words font-medium [overflow-wrap:anywhere]">{node.label}</span>
+                  <InlineMathText className="block break-words font-medium [overflow-wrap:anywhere]" text={node.label} />
                   <span className="mt-0.5 block break-all font-mono text-[10px] opacity-65">{node.goalId}</span>
                 </a>
               ) : (
@@ -232,7 +234,7 @@ export const GoalBookChapterTree: React.FC<GoalBookChapterTreeProps> = ({
                   aria-pressed={selected}
                   onClick={() => onSelectNode(node.nodeId)}
                 >
-                  <span className="block break-words font-medium [overflow-wrap:anywhere]">{node.label}</span>
+                  <InlineMathText className="block break-words font-medium [overflow-wrap:anywhere]" text={node.label} />
                   <span className="mt-0.5 block text-xs opacity-70">
                     {node.descendantGoalCount} {goalsLabel}
                   </span>

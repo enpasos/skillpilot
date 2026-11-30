@@ -17,6 +17,8 @@ const copy = {
     licensing: 'Lizenzhinweise',
     logoCredit: 'OER-Logo: Quelle & Lizenz',
     logoAlt: 'Globales Logo für Open Educational Resources (OER)',
+    courseFigures: 'Die Abbildungen stammen von SkillPilot: im Code gezeichnet oder mit KI erzeugt und von SkillPilot kuratiert; auch für sie gilt CC BY 4.0.',
+    linkedMaterial: (sources: string, providers: string) => `Die Vorlesungsabschnitte verlinken auf ${sources}. Diese Materialien sind nicht Teil dieses Buchs und nicht von seiner Lizenz erfasst; sie behalten ihre eigenen Bedingungen. SkillPilot ist nicht mit ${providers} verbunden und wird nicht von dort unterstützt.`,
   },
   en: {
     title: 'Open Educational Resource (OER)',
@@ -30,6 +32,8 @@ const copy = {
     licensing: 'Licensing notes',
     logoCredit: 'OER logo: source & license',
     logoAlt: 'Global Open Educational Resources (OER) logo',
+    courseFigures: "The figures are SkillPilot's own, drawn in code or generated with AI and curated by SkillPilot; CC BY 4.0 applies to them as well.",
+    linkedMaterial: (sources: string, providers: string) => `Lecture passages link to ${sources}. The linked material is not part of this book and not covered by its licence; it keeps its own terms. SkillPilot is not affiliated with or endorsed by ${providers}.`,
   },
 }
 
@@ -37,6 +41,10 @@ interface GoalBookLicenseNoticeProps {
   language: 'de' | 'en'
   /** Title, edition and route of the loaded book; without them the notice omits the credit line. */
   book?: { title: string; edition: string; route: string }
+  /** Providers and licences of the lecture passages the book links (a course book). */
+  linkedMaterial?: ReadonlyArray<{ provider: string; license: string }>
+  /** A course book's figures: drawn in code or generated with AI. */
+  courseFigures?: boolean
 }
 
 /**
@@ -44,7 +52,7 @@ interface GoalBookLicenseNoticeProps {
  * content is CC BY 4.0. The OER logo is a third-party asset under CC BY 3.0 with its credit
  * at /legal#oer-logo.
  */
-export const GoalBookLicenseNotice = ({ language, book }: GoalBookLicenseNoticeProps) => {
+export const GoalBookLicenseNotice = ({ language, book, linkedMaterial = [], courseFigures = false }: GoalBookLicenseNoticeProps) => {
   const c = copy[language]
   return (
     <section
@@ -83,9 +91,17 @@ export const GoalBookLicenseNotice = ({ language, book }: GoalBookLicenseNoticeP
         </h2>
         <p className="mt-1">{c.grant} {c.scope}</p>
         <p className="mt-1" data-testid="goal-book-license-images">
-          {c.images} {c.openData}{' '}
+          {courseFigures ? c.courseFigures : c.images} {c.openData}{' '}
           <a href={OPEN_DATA_URL} className="underline underline-offset-2 hover:text-text-primary">{c.openDataLink}</a>.
         </p>
+        {linkedMaterial.length > 0 && (
+          <p className="mt-1" data-testid="goal-book-license-linked-material">
+            {c.linkedMaterial(
+              linkedMaterial.map(({ provider, license }) => `${provider} (${license})`).join(', '),
+              [...new Set(linkedMaterial.map(({ provider }) => provider))].join(language === 'de' ? ' oder ' : ' or '),
+            )}
+          </p>
+        )}
         {book && (
           <details className="mt-2">
             <summary className="cursor-pointer font-medium text-text-primary">{c.attributionSummary}</summary>

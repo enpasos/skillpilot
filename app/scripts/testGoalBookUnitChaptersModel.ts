@@ -74,6 +74,9 @@ const qaRecord = (goalId: string, imageUrl: string, publicAssetPath: string, ass
   humanApproved: 'no', humanIssueIdentified: 'no', aiApproved: 'no', aiApprovedAssetSha256: '', aiReviewedAt: null,
 })
 
+/** The build input of a small nested course (a part with one unit), to adapt in other suites. */
+export const unitChaptersFixtureInput = (): GoalBookUnitChaptersBuildInput => fixtureInput()
+
 const fixtureInput = (): GoalBookUnitChaptersBuildInput => ({
   landscape: fixtureLandscape(),
   goalVisualizationQa: { records: [qaRecord('a-1', UNIT_FIXTURE_FIGURE_URL,
