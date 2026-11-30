@@ -389,7 +389,7 @@ const orderWithinUnit = (
  * its prerequisites and otherwise by placement. The walk is depth first, so a chapter's
  * pages are contiguous; the result is refused if any page would come before a page it
  * requires, or if the page order is no linear extension of the order of a unit's board
- * (Graph Definition §11.5: declared order, lifted demand and the opening rule).
+ * (Graph Definition §11.5: declared order, lifted demand, the opening rule and the closing rule).
  */
 export const compileGoalBookUnitChapterProjection = (
   input: GoalBookUnitCourseInput,
@@ -525,8 +525,9 @@ export const compileGoalBookUnitChapterProjection = (
     }
   }
   if (placements.length === 0) refuse('GBU-009', `Landscape ${input.landscapeId} has no page goals in its learning units.`)
-  // The order of every board (declared order, lifted demand, opening first; `deriveBoardOrder`) holds
-  // for the pages: where one node of a board precedes another, all its pages come before the other's.
+  // The order of every board (declared order, lifted demand, opening first, closing goals after every
+  // child unit; `deriveBoardOrder`) holds for the pages: where one node of a board precedes another, all
+  // its pages come before the other's.
   // A node without a page (an opening, a deck) still passes its place on to the nodes around it.
   const pagesOf = (goalIds: readonly string[]) => {
     const pages = goalIds.flatMap((id) => pageNumberOf.get(id) ?? [])

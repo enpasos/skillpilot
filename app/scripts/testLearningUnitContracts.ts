@@ -237,6 +237,10 @@ for (const fixture of fixtures.cases) {
   expectOrder('an own goal of the parent between two child units, against their declared order', boardFindings([part, k1, km, k3],
     { p: ['B'], k1: ['a'], km: ['m'], k3: ['c'] }, { B: ['c'], a: ['B'] }),
   [['LU-E2', 'p', /board of p has a cycle k1 -> km -> k3 -> B -> k1: k1 before km \(declared after\), km before k3 \(declared after\), k3 before B \(B requires c\), B before k1 \(a requires B\) \(rule E2\)/u]])
+  // The closing rule (a unit's closing goals follow every child unit) closes no cycle of its own: an own goal
+  // that a child unit needs is no closing goal, it lies between the units.
+  expectOrder('an own goal of the parent that a later child unit needs', boardFindings([part, k1, km, k3],
+    { p: ['B', 'exam'], k1: ['a'], km: ['m'], k3: ['c'] }, { B: ['a'], c: ['B'], exam: ['c'] }), [])
   expectOrder('child units that need each other without a declared order', boardFindings(
     [part, orderUnit('k1', { parentUnitId: 'p', order: 0 }), orderUnit('k2', { parentUnitId: 'p', order: 1 })],
     { k1: ['a1', 'a2'], k2: ['b1', 'b2'] }, { a2: ['b1'], b2: ['a1'] }),

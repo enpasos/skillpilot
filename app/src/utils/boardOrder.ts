@@ -8,10 +8,13 @@
  *   D_P = {(m, n) : m ≠ n, (T(m) × T(n)) ∩ R ≠ ∅}     lifted demand
  *   A_P = {(m, n) : "n after m" is declared}           declared order
  *   S_P = {o} × (N(P) \ {o})                           the opening o comes first (a rule, not demand)
- *   ≤_P = (A_P ∪ D_P ∪ S_P)*                           board order
+ *   Z(P) = own goals other than o that no child unit follows through A_P ∪ D_P     closing goals
+ *   C_P = Children(P) × Z(P)                           every child unit comes before the closing goals (a rule)
+ *   ≤_P = (A_P ∪ D_P ∪ S_P ∪ C_P)*                     board order
  *   H_P = the Hasse diagram of ≤_P                     modelled order
  *
  * The generators must be acyclic; then ≤_P is a partial order and H_P its transitive reduction.
+ * C_P never closes a cycle: a closing goal precedes no child unit, by its definition.
  * Direct demand suffices: where every board of a course is acyclic, a chain of `requires` between
  * two goals of one board cannot leave the board, so demand lifted from the transitive closure of R
  * already lies in ≤_P. This module is pure; the unit validator (`LU-E2`), the goal book (`GBU-011`),
@@ -23,9 +26,11 @@ export interface BoardOrderNode {
   id: string
   /** T(n) of a child unit. Absent for an own atomic goal, which is its own only goal. */
   goalIds?: readonly string[]
+  /** Whether the node is a child unit. A node with `goalIds` is one; a caller that lifts the demand itself says so here. */
+  unit?: boolean
 }
 
-export type BoardOrderKind = 'after' | 'demand' | 'opening'
+export type BoardOrderKind = 'after' | 'demand' | 'opening' | 'closing'
 
 /** One authored `requires`: `goalId` requires `requiredGoalId`. */
 export interface BoardOrderWitness {
@@ -37,7 +42,7 @@ export interface BoardOrderWitness {
 export interface BoardOrderEdge {
   source: string
   target: string
-  /** Why: declared `after`, lifted demand, the opening rule; in this order where several hold. */
+  /** Why: declared `after`, lifted demand, the opening rule, the closing rule; in this order where several hold. */
   kinds: BoardOrderKind[]
   /** The authored `requires` that lift to this pair, where the demand was lifted here. */
   witnesses: BoardOrderWitness[]
@@ -67,7 +72,9 @@ export interface BoardOrderCycle {
 export interface BoardOrderResult {
   /** D_P, one edge per ordered pair of nodes. */
   demand: BoardOrderEdge[]
-  /** A_P ∪ D_P ∪ S_P, one edge per ordered pair of nodes, in order of first appearance. */
+  /** Z(P): the own goals, other than the opening, that no child unit follows; empty on a board without child units. */
+  closingGoals: string[]
+  /** A_P ∪ D_P ∪ S_P ∪ C_P, one edge per ordered pair of nodes, in order of first appearance. */
   generators: BoardOrderEdge[]
   /** One cycle for every set of nodes that lie on common cycles; empty exactly when ≤_P is a partial order. */
   cycles: BoardOrderCycle[]
@@ -81,7 +88,7 @@ export interface BoardOrderResult {
   implied: Array<BoardOrderEdge & { via: string }>
 }
 
-const KIND_ORDER: readonly BoardOrderKind[] = ['after', 'demand', 'opening']
+const KIND_ORDER: readonly BoardOrderKind[] = ['after', 'demand', 'opening', 'closing']
 const pairKey = (source: string, target: string) => `${source}\u0000${target}`
 
 export function deriveBoardOrder(input: BoardOrderInput): BoardOrderResult {
@@ -123,8 +130,28 @@ export function deriveBoardOrder(input: BoardOrderInput): BoardOrderResult {
   }
   for (const pair of input.demand ?? []) add(pair.source, pair.target, 'demand', pair.witnesses)
   // S_P
-  if (input.openingId !== undefined && known.has(input.openingId)) {
-    for (const id of nodeIds) add(input.openingId, id, 'opening')
+  const opening = input.openingId !== undefined && known.has(input.openingId) ? input.openingId : undefined
+  if (opening !== undefined) for (const id of nodeIds) add(opening, id, 'opening')
+  // C_P: a closing goal is an own goal, not the opening, from which declared order and demand lead to no child unit.
+  const unitIds = new Set(input.nodes.filter(node => node.unit ?? node.goalIds !== undefined).map(node => node.id))
+  const closingGoals: string[] = []
+  if (unitIds.size) {
+    const leads = new Map<string, string[]>(nodeIds.map(id => [id, []]))
+    for (const edge of byPair.values()) if (edge.kinds.includes('after') || edge.kinds.includes('demand')) leads.get(edge.source)!.push(edge.target)
+    for (const id of nodeIds) {
+      if (unitIds.has(id) || id === opening) continue
+      const seen = new Set<string>([id]), pending = [...leads.get(id)!]
+      let unitFollows = false
+      while (pending.length && !unitFollows) {
+        const next = pending.pop()!
+        if (seen.has(next)) continue
+        seen.add(next)
+        if (unitIds.has(next)) unitFollows = true
+        else pending.push(...leads.get(next)!)
+      }
+      if (!unitFollows) closingGoals.push(id)
+    }
+    for (const unit of nodeIds) if (unitIds.has(unit)) for (const goal of closingGoals) add(unit, goal, 'closing')
   }
 
   const generators = [...byPair.values()]
@@ -177,5 +204,5 @@ export function deriveBoardOrder(input: BoardOrderInput): BoardOrderResult {
     if (via === undefined) hasse.push(edge)
     else implied.push({ ...edge, via })
   }
-  return { demand: generators.filter(edge => edge.kinds.includes('demand')), generators, cycles, following, precedes, hasse, implied }
+  return { demand: generators.filter(edge => edge.kinds.includes('demand')), closingGoals, generators, cycles, following, precedes, hasse, implied }
 }

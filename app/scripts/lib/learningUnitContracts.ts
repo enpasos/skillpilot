@@ -16,8 +16,9 @@
  * those siblings, and `order` must list them in that order. Package contract
  * 1.2 does not carry `after`, so its validator still rejects the field.
  * On every board (a unit with its child units and own goals, and the top level
- * of a landscape) the declared order, the lifted demand and the opening rule
- * together are acyclic (rule E2, `LU-E2`; the rule itself is `boardOrder.ts`).
+ * of a landscape) the declared order, the lifted demand, the opening rule and
+ * the closing rule together are acyclic (rule E2, `LU-E2`; the rule itself is
+ * `boardOrder.ts`).
  *
  * This module validates static contracts only. It reads no learner state and
  * derives no recognition: R2 (reviewed coverage) is reported as evidence
@@ -628,8 +629,10 @@ function checkUnitOrder(units: ResolvedUnit[], scopes: ReadonlyMap<string, Reado
  * The order of every board (Graph Definition §11.5, rule E2). A board is a unit with its nodes, the
  * child units and the unit's own atomic goals; the top level of a landscape is the board of its
  * top-level units. The declared order among the child units, the demand lifted from the authored
- * `requires` to the nodes and the rule that the unit's opening comes first generate the board order;
+ * `requires` to the nodes, the rule that the unit's opening comes first and the rule that its closing
+ * goals (own goals that no child unit follows) come after every child unit generate the board order;
  * together they must be acyclic. Each cycle is reported once, with a `requires` that lies on it.
+ * The closing rule closes no cycle of its own: an own goal that a child unit needs is no closing goal.
  * A board whose declared order is cyclic by itself is left to `LU-ORDER`.
  */
 function checkBoardOrder(units: ResolvedUnit[], scopes: ReadonlyMap<string, ReadonlySet<string>>, graph: UnitGraph,
@@ -665,6 +668,7 @@ function checkBoardOrder(units: ResolvedUnit[], scopes: ReadonlyMap<string, Read
       ...(edge.kinds.includes('after') ? ['declared after'] : []),
       ...edge.witnesses.slice(0, 1).map((witness) => `${idOf(witness.goalId)} requires ${idOf(witness.requiredGoalId)}`),
       ...(edge.kinds.includes('opening') ? ['the opening comes first'] : []),
+      ...(edge.kinds.includes('closing') ? ['a closing goal follows every child unit'] : []),
     ].join(', ')
     for (const cycle of order.cycles) {
       const path = [...cycle.nodes, cycle.nodes[0]].map(idOf).join(' -> ')
