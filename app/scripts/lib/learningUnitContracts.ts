@@ -11,6 +11,10 @@
  *   R3  an assessment claims coverage only for goals it requires
  *   R4  every acquisition target has exactly one directly owning unit
  * plus non-empty total scope, an acyclic unit hierarchy and atomic own goals.
+ * A learning unit of the runtime landscape may also name the sibling units it
+ * comes `after` (B9: order only); the ordering rules E3 and E4 then hold among
+ * those siblings, and `order` must list them in that order. Package contract
+ * 1.2 does not carry `after`, so its validator still rejects the field.
  *
  * This module validates static contracts only. It reads no learner state and
  * derives no recognition: R2 (reviewed coverage) is reported as evidence
@@ -60,6 +64,10 @@ export interface LearningUnit {
   ownGoalIds: string[]
   childUnitIds: string[]
   coverageReviews: CoverageReview[]
+  /** Sibling units this unit comes after, as declared; absent when the unit declares no order. */
+  after?: string[]
+  /** Its integer place among its siblings, where declared. */
+  order?: number
 }
 /** The learning units of one landscape. */
 export interface LearningUnitCatalog {
@@ -70,7 +78,7 @@ export interface LearningUnitCatalog {
 
 export type UnitFindingCode =
   | 'LU-UNIT' | 'LU-UNIT-ID' | 'LU-PLACEMENT' | 'LU-REF' | 'LU-ATOMIC' | 'LU-KIND' | 'LU-GRAPH'
-  | 'LU-CHILD' | 'LU-HIERARCHY' | 'LU-EMPTY-SCOPE'
+  | 'LU-CHILD' | 'LU-HIERARCHY' | 'LU-EMPTY-SCOPE' | 'LU-ORDER' | 'LU-E3'
   | 'LU-R1' | 'LU-R1-OFFERED' | 'LU-R2-EVIDENCE' | 'LU-R3' | 'LU-R4-MULTIPLE' | 'LU-R4-UNOWNED'
 export interface UnitFinding {
   code: UnitFindingCode
@@ -312,8 +320,8 @@ export const LEARNING_UNIT_KIND = 'learningUnit'
 export const OWN_RELATION = 'own'
 /** An own placement is closed like the unit declaration: nothing can ride along on it. */
 const ownPlacementFields = new Set(['goalId', 'unitId', 'relation'])
-const unitFields = new Set(['id', 'kind', 'label', 'labelEn', 'promise', 'promiseEn', 'revision', 'parentUnitId', 'order', 'coverageReviews'])
-const unitOnlyFields = ['labelEn', 'promise', 'promiseEn', 'revision', 'coverageReviews']
+const unitFields = new Set(['id', 'kind', 'label', 'labelEn', 'promise', 'promiseEn', 'revision', 'parentUnitId', 'order', 'after', 'coverageReviews'])
+const unitOnlyFields = ['labelEn', 'promise', 'promiseEn', 'revision', 'after', 'coverageReviews']
 const reviewFields = new Set(['assessmentGoalId', 'goalIds', 'reference', 'taskRevision', 'rubricRevision'])
 const slug = /^[a-z0-9]+(?:-[a-z0-9]+)*$/u
 const revision = /^[0-9]{4}-[0-9]{2}-[0-9]{2}-v[1-9][0-9]*$/u
@@ -357,6 +365,12 @@ export function deriveLearningUnits(landscapes: UnitGraphLandscape[]): DerivedLe
         continue
       }
       units.set(id, { id, ownGoalIds: [], childUnitIds: [], coverageReviews: [] })
+      if (typeof unit.order === 'number' && Number.isInteger(unit.order)) units.get(id)!.order = unit.order
+      if ('after' in unit) {
+        const declared = unit.after
+        if (Array.isArray(declared) && declared.length > 0 && declared.every(hasText)) units.get(id)!.after = [...declared]
+        else report('LU-ORDER', `Learning unit ${id}: after is a non-empty list of the IDs of sibling units`, { unitId: id })
+      }
       const problems = [
         ...(slug.test(id) ? [] : ['id is not a lowercase slug']),
         ...['label', 'labelEn', 'promise', 'promiseEn'].filter((field) => !hasText(unit[field])).map((field) => `${field} is missing`),
@@ -507,6 +521,98 @@ function checkHierarchy(units: ResolvedUnit[], fail: Fail) {
   return scopes
 }
 
+/**
+ * Declared order among sibling units (`after`, Graph Definition §13, rules E3 and E4), with the
+ * checks of composition child order: every entry names a sibling (the same parent, or both at the
+ * top level of the landscape) once, the order is acyclic and transitively reduced, and `order`
+ * lists the siblings in that order. Where a set of siblings declares an order, it is complete for
+ * their actual demand (E3): an atom of one sibling that requires an atom of another lies in a unit
+ * that comes after the other through the declared order. Order only (B9): it changes no scope.
+ */
+function checkUnitOrder(units: ResolvedUnit[], scopes: ReadonlyMap<string, ReadonlySet<string>>, graph: UnitGraph, fail: Fail) {
+  const byKey = new Map(units.map((entry) => [entry.key, entry]))
+  const parentOf = new Map<string, string>()
+  for (const entry of units) for (const child of entry.unit.childUnitIds) parentOf.set(unitKey(entry.catalog.landscapeId, child), entry.key)
+  // The top level of a landscape is one set of siblings too.
+  const groupOf = (entry: ResolvedUnit) => parentOf.get(entry.key) ?? `${entry.catalog.landscapeId}\u0000`
+  const later = new Map<string, Set<string>>(units.map((entry) => [entry.key, new Set<string>()]))
+  const ordered = new Set<string>()
+  for (const entry of units) {
+    const declared = entry.unit.after ?? [], seen = new Set<string>()
+    if (declared.length) ordered.add(groupOf(entry))
+    for (const id of declared) {
+      const order = (message: string) => fail(entry, { code: 'LU-ORDER', message: `${entry.unit.id} after ${id}: ${message}` })
+      if (seen.has(id)) { order('the entry is declared more than once'); continue }
+      seen.add(id)
+      if (id === entry.unit.id) { order('a unit cannot come after itself'); continue }
+      const earlier = byKey.get(unitKey(entry.catalog.landscapeId, id))
+      if (!earlier) { order(`${id} is not a learning unit of this landscape`); continue }
+      if (groupOf(earlier) !== groupOf(entry)) { order('the two units are not siblings (the same parentUnitId, or both at the top level)'); continue }
+      if (earlier.unit.order === undefined || entry.unit.order === undefined) order('both units need an integer order')
+      else if (earlier.unit.order >= entry.unit.order) order(`order ${entry.unit.order} does not come after order ${earlier.unit.order}`)
+      later.get(earlier.key)!.add(entry.key)
+    }
+  }
+  /** Units that come after the given unit through the declared order, never the unit itself unless cyclic. */
+  const following = new Map<string, Set<string>>()
+  for (const entry of units) {
+    const seen = new Set<string>(), pending = [...later.get(entry.key)!]
+    while (pending.length) {
+      const next = pending.pop()!
+      if (seen.has(next)) continue
+      seen.add(next)
+      pending.push(...later.get(next)!)
+    }
+    following.set(entry.key, seen)
+  }
+  const cyclicGroups = new Set<string>()
+  for (const entry of units) {
+    if (!following.get(entry.key)!.has(entry.key)) continue
+    cyclicGroups.add(groupOf(entry))
+    fail(entry, { code: 'LU-ORDER', message: `${entry.unit.id} lies on a cycle of the declared order` })
+  }
+  for (const entry of units) {
+    if (cyclicGroups.has(groupOf(entry))) continue
+    for (const next of later.get(entry.key)!) {
+      const through = [...later.get(entry.key)!].find((middle) => middle !== next && following.get(middle)!.has(next))
+      if (through) fail(byKey.get(next)!, { code: 'LU-ORDER',
+        message: `${idOf(next)} after ${entry.unit.id}: already follows through ${idOf(through)} (rule E4)` })
+    }
+  }
+  // E3 within every acyclic set of siblings that declares an order.
+  const groups = new Map<string, ResolvedUnit[]>()
+  for (const entry of units) groups.set(groupOf(entry), [...groups.get(groupOf(entry)) ?? [], entry])
+  for (const [group, members] of groups) {
+    if (!ordered.has(group) || cyclicGroups.has(group)) continue
+    const memberOf = new Map<string, string>()
+    for (const member of members) for (const goal of scopes.get(member.key) ?? []) memberOf.set(goal, member.key)
+    const demand = new Map<string, { needing: ResolvedUnit; needed: string; edges: number; example: [string, string] }>()
+    for (const member of members) for (const goal of scopes.get(member.key) ?? []) {
+      let required: string[]
+      try { required = graph.directAtomicRequires(goal) } catch (error) {
+        if (error instanceof UnitGraphError) continue
+        throw error
+      }
+      for (const prerequisite of required) {
+        const needed = memberOf.get(prerequisite)
+        if (needed === undefined || needed === member.key) continue
+        const key = `${member.key}\u0000${needed}`
+        const known = demand.get(key) ?? { needing: member, needed, edges: 0, example: [goal, prerequisite] as [string, string] }
+        known.edges++
+        demand.set(key, known)
+      }
+    }
+    for (const { needing, needed, edges, example: [goal, prerequisite] } of demand.values()) {
+      if (following.get(needed)!.has(needing.key)) continue
+      const against = following.get(needing.key)!.has(needed)
+      fail(needing, { code: 'LU-E3', goalId: idOf(goal), message: `${needing.unit.id} needs ${idOf(needed)} (${edges} atomic edge(s), `
+        + `e.g. ${idOf(goal)} requires ${idOf(prerequisite)}), but ${against
+          ? `${idOf(needed)} comes after ${needing.unit.id} in the declared order`
+          : `the declared order does not put ${needing.unit.id} after ${idOf(needed)}`} (rule E3)` })
+    }
+  }
+}
+
 function coveredGoalKeys(graph: UnitGraph, assessmentKey: string): { keys: string[]; problems: string[] } {
   const declared = graph.goal(assessmentKey).examData?.coveredGoalIds
   if (declared === undefined || declared === null) return { keys: [], problems: [] }
@@ -540,6 +646,7 @@ export function validateLearningUnits(
   }
   const units = resolveUnits(catalogs, graph, derived.invalidUnits, fail)
   const scopes = checkHierarchy(units, fail)
+  checkUnitOrder(units, scopes, graph, fail)
 
   // R4, first half: no goal has two directly owning units.
   const owners = new Map<string, ResolvedUnit[]>()

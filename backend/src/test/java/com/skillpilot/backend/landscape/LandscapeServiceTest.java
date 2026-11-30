@@ -87,10 +87,13 @@ class LandscapeServiceTest {
                 Path course = Files.createDirectories(curriculaDir.resolve("Course"));
                 Files.writeString(course.resolve("course.json"), """
                         {"landscapeId":"course","title":"Kurs","titleEn":"Course","learningUnitCoverage":"complete",
-                         "programUnits":[{"id":"u0","kind":"learningUnit","label":"Einheit"}],
-                         "goalPlacements":[{"goalId":"course-goal","unitId":"u0","relation":"own"}],
-                         "goals":[{"id":"course-root","title":"Kurs","tags":["root"],"contains":["course-goal"]},
-                                  {"id":"course-goal","title":"Ziel","contains":[]}]}
+                         "programUnits":[{"id":"u0","kind":"learningUnit","label":"Einheit","order":0},
+                                         {"id":"u1","kind":"learningUnit","label":"Einheit 1","order":1,"after":["u0"]}],
+                         "goalPlacements":[{"goalId":"course-goal","unitId":"u0","relation":"own"},
+                                           {"goalId":"course-next","unitId":"u1","relation":"own"}],
+                         "goals":[{"id":"course-root","title":"Kurs","tags":["root"],"contains":["course-goal","course-next"]},
+                                  {"id":"course-goal","title":"Ziel","contains":[]},
+                                  {"id":"course-next","title":"Nächstes Ziel","contains":[],"requires":["course-goal"]}]}
                         """);
                 LandscapeProperties properties = new LandscapeProperties();
                 properties.setDirectory(curriculaDir.toString());
@@ -102,8 +105,11 @@ class LandscapeServiceTest {
                 for (String lang : List.of("de", "en")) {
                         SkillLandscape delivered = service.getClosure("course", lang).getFirst();
                         assertThat(delivered.getLearningUnitCoverage()).isEqualTo("complete");
-                        assertThat(delivered.getProgramUnits()).extracting(ProgramUnit::getId).containsExactly("u0");
-                        assertThat(delivered.getGoalPlacements()).hasSize(1);
+                        assertThat(delivered.getProgramUnits()).extracting(ProgramUnit::getId).containsExactly("u0", "u1");
+                        // The declared order of the units reaches the Cockpit with the unit layer (B9: order only).
+                        assertThat(delivered.getProgramUnits()).extracting(ProgramUnit::getAfter)
+                                .containsExactly(null, List.of("u0"));
+                        assertThat(delivered.getGoalPlacements()).hasSize(2);
                 }
         }
 

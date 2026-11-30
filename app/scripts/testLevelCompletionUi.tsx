@@ -272,7 +272,7 @@ const learningEntry: LearningMapEntry = { id: 'goal', title: 'Ziel', description
 const renderMapRow = (progress: LearningEntryProgress, childCount = 0, activeLearningGoal = false) => renderToStaticMarkup(
   <ReactFlowProvider>
     <MapNode id={learningEntry.id} type="learningUnit" data={{ entry: learningEntry, language: 'de', childCount, progress, activeLearningGoal,
-      outsideCount: 0, ports: [], active: false, related: false, muted: false, onSelect() {}, onOpen() {} }}
+      ports: [], active: false, related: false, muted: false, onSelect() {}, onOpen() {} }}
       zIndex={0} dragging={false} selected={false} selectable={false} draggable={false} deletable={false}
       isConnectable={false} positionAbsoluteX={0} positionAbsoluteY={0} />
   </ReactFlowProvider>,

@@ -1900,7 +1900,16 @@ curricular-level terminology. Personalization Levels 1–4, QA maturity and goal
   1.1 project them out completely, and published files of earlier versions
   stay unchanged. The completion profiles and scopes of contract 1.1 implement
   the superseded waiver semantics and remain in operation only until the
-  runtime switches.
+  runtime switches. Since 30 November 2026 a learning unit of the runtime
+  landscape may name the sibling learning units (the same `parentUnitId`, or
+  both at the top level) that it comes `after`, order only under B9; the unit
+  validator rejects unknown, self, duplicate, non-sibling, cyclic and
+  transitively redundant entries (E4), an `order` that does not follow them
+  and, where a set of siblings declares an order, demand between them that the
+  order does not cover (E3), `test:learning-unit-contracts` holds the Linear
+  Algebra course to these rules, and package contract 1.2 does not carry the
+  field, so a 1.2 build of such a landscape fails closed until a later package
+  version adds it.
 - **Unit validator (12 November 2026).** `npm --prefix app run
   validate:learning-units` enforces R1, R3 and R4 plus the declaration rules
   fail-closed for every learning unit in the canonical landscapes and runs in
@@ -2088,8 +2097,10 @@ curricular-level terminology. Personalization Levels 1–4, QA maturity and goal
   units, then its other own goals; a parent without own goals still holds its
   children, a cluster that encloses another with the same goals opens the
   enclosing unit, and a parent's progress counts every atom of its total
-  scope. In the goal tree a goal never precedes the sibling branch that holds
-  one of its visible prerequisites. One deck rule holds across the Cockpit
+  scope. Under a declared course unit the goal tree never puts a goal before
+  the sibling branch that holds one of its visible prerequisites; the
+  Gymnasium trees keep their present order until that rule has its own review.
+  One deck rule holds across the Cockpit
   (map, card actions, goal card, detail view and learning book), the
   backend's: a `vocabularySource`, an `srs-deck` tag or the `memorization`
   tag, so a course deck needs no `srs-deck:` tag. A deck that lies in the unit
@@ -2109,6 +2120,22 @@ curricular-level terminology. Personalization Levels 1–4, QA maturity and goal
   stages across the subjects through a provisional table of view node ids
   (`PROVISIONAL_STAGE_PLAN_UNITS`), to be removed once plan units are
   declared. `buildLearnerMapProjection` is kept but no longer rendered.
+  Since 30 November 2026 a selected atomic goal shows its direct
+  prerequisites from other units on a rail at the board's left edge ("Braucht
+  aus anderen Einheiten") and the goals of other units that need it on a rail
+  at the right edge ("Wird gebraucht in anderen Einheiten"), two rows above
+  the footer at phone width, each entry with its check mark, title and unit
+  path, more than six on one side bundled by unit and a prerequisite from a
+  later unit with the red backward mark; a click selects that goal on its own
+  board and starts and writes nothing, a goal the map does not show is named
+  only, and the former "Waypoints" panel and the chain icon on the boxes are
+  gone (`app/src/components/learningUnitMap/outsideConnections.ts`).
+  Since 30 November 2026 the map draws the declared `after` of sibling course
+  units as solid declared arrows and no derived arrow that this order already
+  implies, keeps the red backward mark for demand against it and the dashed
+  derived arrow for demand between siblings without a declared order, and the
+  Linear Algebra course declares its order on every level (3 steps at the
+  root, 6 in Part I, 3 in Part II, 4 in Part III).
 
 
 - **Stage authority and normative precedence (15 November 2026).** The F7

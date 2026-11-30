@@ -9,7 +9,9 @@ import java.util.List;
  * One entry of the landscape placement layer. Kind {@code learningUnit} (curriculum-package
  * runtime contract 1.2) additionally carries an English label, a learning promise in both
  * languages, a dated revision and the reviewed coverage of its own assessments; those fields are
- * absent for every other kind and are only serialized when present.
+ * absent for every other kind and are only serialized when present. A learning unit of the runtime
+ * landscape may also name the sibling learning units it comes {@code after}: order only (B9), which
+ * the learner map draws; it adds no prerequisite or lock and changes neither frontier nor mastery.
  */
 @JsonIgnoreProperties(ignoreUnknown = true)
 public class ProgramUnit {
@@ -29,6 +31,8 @@ public class ProgramUnit {
     private String promiseEn;
     @JsonInclude(JsonInclude.Include.NON_NULL)
     private String revision;
+    @JsonInclude(JsonInclude.Include.NON_NULL)
+    private List<String> after;
     @JsonInclude(JsonInclude.Include.NON_NULL)
     private List<CoverageReview> coverageReviews;
 
@@ -110,6 +114,14 @@ public class ProgramUnit {
 
     public void setRevision(String revision) {
         this.revision = revision;
+    }
+
+    public List<String> getAfter() {
+        return after;
+    }
+
+    public void setAfter(List<String> after) {
+        this.after = after;
     }
 
     public List<CoverageReview> getCoverageReviews() {

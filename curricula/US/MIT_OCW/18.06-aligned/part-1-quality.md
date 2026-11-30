@@ -74,3 +74,19 @@ Checked on 29 November 2026 against the captions of Lecture 13, Exam 1 with its 
 | Item 3 (d), (e) and the last question | Lecture 13, a matrix whose square is zero (from 20:36); Problem Set 2, Section 3.1, Problem 32; Problem Set 3, Section 3.3, Problem 17 (solution) | The $2 \times 2$ matrix of the lecture and of Problem 32 has its column space equal to its nullspace, but no compared place asks for this property or for the sizes it allows. Our $2 \times 2$ block is ours; another matrix of this kind stands in the solution of Problem 17, and the build avoided it. |
 | Cards | the solutions of Problem Sets 3 and 4, Exam 1 and the transcript of Lecture 13 | No card sentence repeats a sentence of an MIT solution; the audit finds no shared run. |
 | Words | All captions and PDFs of the local copy, TeX removed | No run of eight or more words. One sentence of the rebuilding goal was reworded during the build, because read with symbols as words it shared eight words with a solution of Problem Set 2. Read with symbols as words, two runs of digits remain, both mostly zeros and without their signs: entries of $D$ in another matrix of the ZoomNotes, and entries of the $4 \times 4$ matrix of (e) in another matrix of the Exam 1 solutions. The audit after the review read 803 sources of the local copy and leaves out the textbook PDF of its download folder. |
+
+## Order of the units
+
+Since 30 November 2026 the units of the course declare their order with `after`: order only, no prerequisite and no lock, and no change of frontier or mastery (decision B9). Each step below carries demand between its two units or, where there is none, follows the course plan. The steps are transitively minimal, cover every demand between the sibling units (rule E3), and the unit validator checks both. The learner map draws exactly these steps.
+
+| Step | Justification |
+|---|---|
+| Part I after U0 | 6 atomic edges, for example "Interpret the row picture" of U1 requires "Read and write vector components" of U0. |
+| U2 after U1 | 2 atomic edges, for example "Compute an entry of a matrix product" requires "Multiply a matrix by a vector". |
+| U3 after U2 | 5 atomic edges, for example "Write elimination steps as matrices" requires "Decide whether a square matrix is invertible". |
+| U4 after U3 | No direct demand. The course follows the lectures: Lecture 5 finishes permutations and transposes, which belong to U3, at 20:00 and turns to vector spaces, which begin U4, at 20:17. The opening of Part I lists the units in this order. |
+| U5 after U4 | 2 atomic edges, for example "Find the pivots and the rank of a rectangular matrix" requires "Find the nullspace of a matrix and show that it is a subspace". |
+| U6 after U5 | 1 atomic edge: "Decide whether vectors are independent" requires "Tell from the rank how many solutions $A\mathbf{x} = \mathbf{b}$ has". |
+| U6b after U6 | 4 atomic edges, for example "Find a basis and the dimension of a space of matrices" requires "Find the dimension of a space". |
+
+The steps imply five further pairs with demand, which get no step of their own: U1 before U4 (4 atomic edges), U2 before U5 (2), U2 before U6b (1), U3 before U6 (2) and U3 before U6b (1). No unit of Part I needs a later one. The board of Part I draws the six steps instead of ten derived arrows; the atomic edges stay on the two rails of a selected goal.
