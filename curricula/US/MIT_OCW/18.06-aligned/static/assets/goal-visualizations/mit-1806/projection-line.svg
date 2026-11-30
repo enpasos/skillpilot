@@ -1,55 +1,65 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="800" height="460" viewBox="0 0 800 460" role="img" aria-labelledby="title desc">
+<svg xmlns="http://www.w3.org/2000/svg" width="650" height="415" viewBox="0 0 650 415" role="img" aria-labelledby="title desc">
 <title id="title">Projection onto a line</title>
-<desc id="desc">The graph shows x from -1 to 4 and y from -0.5 to 3.5, with one grid interval per unit on both axes. The line through the origin and a = (3, 1) is drawn. The vector b = (1, 3) points from the origin. Its projection p = (1.8, 0.6) lies on the line, and the error e = b - p = (-0.8, 2.4) runs from the tip of p to the tip of b. A square mark at p shows the right angle between e and the line.</desc>
+<desc id="desc">The vector a, with coordinates (3, 1), determines a line through the origin. The projection p of b = (1, 3) lands at (1.8, 0.6) on the line. The dashed error arrow e points from p to the tip of b, at a right angle to the line. Its coordinates are (−0.8, 2.4). Both axes use the same scale.</desc>
 <defs>
-<marker id="ink" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#1d2a36"/></marker>
-<marker id="red" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#a33c27"/></marker>
-<marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0 0L10 5L0 10Z" fill="#006c70"/></marker>
+  <marker id="input" viewBox="0 -6 24 12" refX="24" refY="0" markerWidth="24" markerHeight="12" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M0 -6L24 0L0 6Z" fill="#1d2a36"/>
+  </marker>
+  <marker id="direction" viewBox="0 -7 22 14" refX="22" refY="0" markerWidth="22" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M0 -7L22 0L0 7Z" fill="#006c70"/>
+  </marker>
+  <marker id="projection" viewBox="0 -7 22 14" refX="22" refY="0" markerWidth="22" markerHeight="14" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M0 -7L22 0L0 7Z" fill="#a33c27"/>
+  </marker>
+  <marker id="error" viewBox="0 -10 31 20" refX="30" refY="0" markerWidth="31" markerHeight="20" markerUnits="userSpaceOnUse" orient="auto">
+    <path d="M1 -6L30 0L1 6" fill="none" stroke="#a33c27" stroke-width="3" stroke-linejoin="round"/>
+  </marker>
 </defs>
-<rect width="800" height="460" fill="#fff"/>
-<g font-family="DejaVu Sans, Arial, sans-serif">
-<text x="30" y="41" fill="#1d2a36" font-size="32" text-anchor="start" font-weight="700">Projection onto a line</text>
-<text x="30" y="76" fill="#475767" font-size="21" text-anchor="start">b = (1, 3) is projected onto the line through a = (3, 1).</text>
-<line x1="70" y1="115" x2="70" y2="395" stroke="#d9dfe4" stroke-width="2" />
-<line x1="140" y1="115" x2="140" y2="395" stroke="#d9dfe4" stroke-width="2" />
-<line x1="210" y1="115" x2="210" y2="395" stroke="#d9dfe4" stroke-width="2" />
-<line x1="280" y1="115" x2="280" y2="395" stroke="#d9dfe4" stroke-width="2" />
-<line x1="350" y1="115" x2="350" y2="395" stroke="#d9dfe4" stroke-width="2" />
-<line x1="420" y1="115" x2="420" y2="395" stroke="#d9dfe4" stroke-width="2" />
-<line x1="70" y1="360" x2="420" y2="360" stroke="#d9dfe4" stroke-width="2" />
-<line x1="70" y1="290" x2="420" y2="290" stroke="#d9dfe4" stroke-width="2" />
-<line x1="70" y1="220" x2="420" y2="220" stroke="#d9dfe4" stroke-width="2" />
-<line x1="70" y1="150" x2="420" y2="150" stroke="#d9dfe4" stroke-width="2" />
-<line x1="70" y1="360" x2="432" y2="360" stroke="#1d2a36" stroke-width="2" />
-<line x1="140" y1="395" x2="140" y2="103" stroke="#1d2a36" stroke-width="2" />
-<text x="436" y="367" fill="#1d2a36" font-size="22" text-anchor="start">x</text>
-<text x="132" y="101" fill="#1d2a36" font-size="22" text-anchor="end">y</text>
-<text x="210" y="385" fill="#475767" font-size="19" text-anchor="middle">1</text>
-<text x="280" y="385" fill="#475767" font-size="19" text-anchor="middle">2</text>
-<text x="350" y="385" fill="#475767" font-size="19" text-anchor="middle">3</text>
-<text x="420" y="385" fill="#475767" font-size="19" text-anchor="middle">4</text>
-<text x="132" y="297" fill="#475767" font-size="19" text-anchor="end">1</text>
-<text x="132" y="227" fill="#475767" font-size="19" text-anchor="end">2</text>
-<text x="132" y="157" fill="#475767" font-size="19" text-anchor="end">3</text>
-<text x="132" y="385" fill="#475767" font-size="19" text-anchor="end">0</text>
-<line x1="87.5" y1="377.5" x2="420" y2="266.67" stroke="#006c70" stroke-width="3" />
-<line x1="140" y1="360" x2="350" y2="290" stroke="#006c70" stroke-width="4" marker-end="url(#teal)"/>
-<line x1="140" y1="360" x2="210" y2="150" stroke="#1d2a36" stroke-width="4" marker-end="url(#ink)"/>
-<line x1="140" y1="360" x2="266" y2="318" stroke="#a33c27" stroke-width="5" marker-end="url(#red)"/>
-<line x1="266" y1="318" x2="210" y2="150" stroke="#a33c27" stroke-width="4" stroke-dasharray="9 6" marker-end="url(#red)"/>
-<polyline points="252.72,322.43 248.29,309.15 261.57,304.72" fill="none" stroke="#1d2a36" stroke-width="2"/>
-<text x="358" y="320" fill="#006c70" font-size="22" text-anchor="start">a</text>
-<text x="220" y="154" fill="#1d2a36" font-size="22" text-anchor="start">b</text>
-<text x="272" y="350" fill="#a33c27" font-size="22" text-anchor="start">p</text>
-<text x="251.5" y="234" fill="#a33c27" font-size="22" text-anchor="start">e</text>
-<line x1="465" y1="140" x2="510" y2="140" stroke="#1d2a36" stroke-width="4" marker-end="url(#ink)"/>
-<text x="525" y="148" fill="#1d2a36" font-size="22" text-anchor="start">b = (1, 3)</text>
-<line x1="465" y1="190" x2="510" y2="190" stroke="#006c70" stroke-width="4" marker-end="url(#teal)"/>
-<text x="525" y="198" fill="#1d2a36" font-size="22" text-anchor="start">a = (3, 1) on its line</text>
-<line x1="465" y1="240" x2="510" y2="240" stroke="#a33c27" stroke-width="5" marker-end="url(#red)"/>
-<text x="525" y="248" fill="#1d2a36" font-size="22" text-anchor="start">p = (1.8, 0.6)</text>
-<line x1="465" y1="290" x2="510" y2="290" stroke="#a33c27" stroke-width="4" stroke-dasharray="9 6" marker-end="url(#red)"/>
-<text x="525" y="298" fill="#1d2a36" font-size="22" text-anchor="start">e = b − p = (−0.8, 2.4)</text>
-<text x="30" y="445" fill="#1d2a36" font-size="24" text-anchor="start">The error e is at a right angle to the line through a.</text>
+<rect width="650" height="415" fill="#fff"/>
+<g font-family="DejaVu Sans, Arial, sans-serif" fill="#1d2a36">
+  <text x="28" y="47" font-size="36" font-weight="700">Projection onto a line</text>
+  <g transform="translate(-15 -8)">
+    <path d="M70 115V395 M140 115V395 M210 115V395 M280 115V395 M350 115V395 M420 115V395 M70 360H420 M70 290H420 M70 220H420 M70 150H420" fill="none" stroke="#d9dfe4" stroke-width="2"/>
+    <path d="M70 360H432 M140 395V103" fill="none" stroke="#1d2a36" stroke-width="2"/>
+    <g font-size="25" font-style="italic">
+      <text x="437" y="369">x</text>
+      <text x="127" y="101" text-anchor="end">y</text>
+    </g>
+    <g fill="#475767" font-size="22">
+      <g text-anchor="middle">
+        <text x="210" y="389">1</text>
+        <text x="280" y="389">2</text>
+        <text x="350" y="389">3</text>
+        <text x="420" y="389">4</text>
+      </g>
+      <g text-anchor="end">
+        <text x="128" y="299">1</text>
+        <text x="128" y="229">2</text>
+        <text x="128" y="159">3</text>
+        <text x="128" y="389">0</text>
+      </g>
+    </g>
+    <path d="M71 383L419 267" fill="none" stroke="#7babb0" stroke-width="2.5"/>
+    <g fill="none">
+      <line x1="140" y1="360" x2="350" y2="290" stroke="#006c70" stroke-width="4" marker-end="url(#direction)"/>
+      <line x1="140" y1="360" x2="210" y2="150" stroke="#1d2a36" stroke-width="4" marker-end="url(#input)"/>
+      <line x1="140" y1="360" x2="266" y2="318" stroke="#a33c27" stroke-width="5" marker-end="url(#projection)"/>
+      <line x1="266" y1="318" x2="210" y2="150" stroke="#a33c27" stroke-width="4" stroke-dasharray="10 7" marker-end="url(#error)"/>
+      <polyline points="251,323 246,308 261,303" stroke="#1d2a36" stroke-width="2.5"/>
+    </g>
+    <g font-size="30" font-weight="700">
+      <text x="359" y="316" fill="#006c70">a</text>
+      <text x="208" y="132" text-anchor="middle">b</text>
+      <text x="268" y="351" fill="#a33c27">p</text>
+      <text x="251" y="232" fill="#a33c27">e</text>
+    </g>
+  </g>
+  <g font-size="27">
+    <text x="445" y="152"><tspan font-weight="700">b</tspan> = (1, 3)</text>
+    <text x="445" y="197"><tspan font-weight="700" fill="#006c70">a</tspan> = (3, 1)</text>
+    <text x="445" y="242"><tspan font-weight="700" fill="#a33c27">p</tspan> = (1.8, 0.6)</text>
+    <text x="445" y="287"><tspan font-weight="700" fill="#a33c27">e</tspan> = <tspan font-weight="700">b</tspan> − <tspan font-weight="700" fill="#a33c27">p</tspan></text>
+    <text x="456" y="321">= (−0.8, 2.4)</text>
+  </g>
 </g>
 </svg>
