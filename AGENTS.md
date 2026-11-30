@@ -2078,16 +2078,26 @@ curricular-level terminology. Personalization Levels 1–4, QA maturity and goal
   delivered landscape. A course whose tree comes through a composition view
   does not qualify yet. Since 30 November 2026 the map draws nested declared
   units (issue #234): a unit that names a `parentUnitId` lies inside its
-  parent at any depth, sibling units follow their declared `order` (without
-  it the present tree order), and a parent's board starts at its own opening,
-  then shows its child units, then its other own goals; a parent without own
-  goals still holds its children, and its progress counts every atom of its
-  total scope. The goal tree starts such a parent's cluster at the same
-  opening. The Cockpit recognizes a deck goal by the backend's rule (a
-  `vocabularySource`, an `srs-deck` tag or the `memorization` tag), so a course
-  deck needs no `srs-deck:` tag, and a deck that lies in the unit of its own
-  goals offers its full deck there (also for three Mathematics decks in 36
-  Gymnasium views). Tree siblings follow the shared
+  parent at any depth; sibling units take their declared `order` (without it
+  the present tree order) in the map's children, the laid-out board and the
+  goal tree alike; a parent's board starts at its own opening (semantic kind
+  `orientation`, or the legacy tag, as in the backend), then shows its child
+  units, then its other own goals; a parent without own goals still holds its
+  children, a cluster that encloses another with the same goals opens the
+  enclosing unit, and a parent's progress counts every atom of its total
+  scope. In the goal tree a goal never precedes the sibling branch that holds
+  one of its visible prerequisites. One deck rule holds across the Cockpit
+  (map, card actions, goal card, detail view and learning book), the
+  backend's: a `vocabularySource`, an `srs-deck` tag or the `memorization`
+  tag, so a course deck needs no `srs-deck:` tag. A deck that lies in the unit
+  of its own goals offers its full deck there (also for three Mathematics
+  decks in 36 Gymnasium views), and card practice on a unit's board waits for
+  that unit's own opening. In the backend a learner who chose a parent unit
+  keeps it as focus while descending to a child's opening that the guided
+  path offers, with or without AutoPilot; entering a child's opening that the
+  path does not offer yet makes the child the focus (22 November 2026). A
+  course whose declared units own all its goals offers its top-level units as
+  initial scope options. Tree siblings follow the shared
   projected prerequisite and study order wherever the map shows those siblings. The Gymnasium curricula do not declare
   their units completely yet, so for Mathematics and Physics this preview
   takes the sections of the Land views as stand-ins, always at the deepest

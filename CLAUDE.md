@@ -311,10 +311,13 @@ coverage (`learningUnitCoverage: "complete"`) and whose delivered atomic goals
 each have exactly one owning learning unit, first Linear Algebra; no list of
 subjects is extended for a new course. A course under a composition view does
 not qualify yet. Since 30 November 2026 the map draws nested declared units
-(`parentUnitId`, sibling `order`; a parent starts at its own opening, then its
-child units, then its other goals), and the Cockpit recognizes a course deck by
-the backend's rule and offers its full deck in the unit of its own goals
-(issue #234). The learner tree places visible prerequisites and authored unit steps before their successors, including within nested units. Independent siblings retain a stable order.
+(`parentUnitId`; sibling `order` holds in the map, its layout and the tree; a
+parent starts at its own opening, then its child units, then its other goals);
+the Cockpit recognizes a deck by the backend's rule everywhere, offers a course
+deck's full deck in the unit of its own goals, and card practice on a unit's
+board waits for that unit's opening. A learner who chose a parent unit keeps it
+as focus through the guided descent into its children, with or without
+AutoPilot (issue #234). The learner tree places visible prerequisites and authored unit steps before their successors, including within nested units. Independent siblings retain a stable order.
 
 Across subjects and pilot settings, green checks identify the learner's own
 successful goal evidence. The same checks in gray identify evidence-backed
