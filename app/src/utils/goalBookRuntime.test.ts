@@ -444,7 +444,8 @@ assert.equal(selectGoalBookPublication(publicationIndex,
   `?book=us-linear-algebra-mit-1806-aligned-de&landscape=${LINEAR_ALGEBRA_LANDSCAPE_ID}`).bookId,
 'us-linear-algebra-mit-1806-aligned-de', 'an edition agrees with its own landscape')
 assert.equal(goalBookRoute('us-linear-algebra-mit-1806-aligned-de'), '/lernzielbuch?book=us-linear-algebra-mit-1806-aligned-de')
-assert.deepEqual([goalBookLanguageOfLocale('de-DE'), goalBookLanguageOfLocale('en-US')], ['de', 'en'])
+assert.deepEqual(['de-DE', 'en-US', 'EN_us', 'de', 'fr-FR', 'enigma', 'english', ''].map(goalBookLanguageOfLocale),
+  ['de', 'en', 'en', 'de', null, null, null, null], 'only the primary subtag de or en names a book language')
 // Until the course's locale is German the German edition is unlisted: both interface languages open the English book.
 for (const language of ['de', 'en'] as const) {
   assert.equal(goalBookDefinitionForLanguage(LINEAR_ALGEBRA_LANDSCAPE_ID, language)?.bookId, 'us-linear-algebra-mit-1806-aligned')

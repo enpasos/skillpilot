@@ -123,6 +123,17 @@ assert.match(germanHtml, /Die verlinkten Vorlesungsabschnitte und das Übungsmat
 assert.equal(/Learning-goal|Direct prerequisites|Directly required|Pass mark|Linked lecture|Front matter|Back to cover|Open contents|Book digest|Goal fingerprint|continued ·|>Page |Licence|Chapter introduction/u.test(germanHtml),
   false, 'no fixed English word remains in the German edition')
 assert.equal(/\(englisch\)|englischsprachig|\(English\)|is in English/u.test(html), false, 'the English edition names no language for its English material')
+
+// The approved cover of the German course edition: the book's own notice names the lecturer, printed verbatim.
+const APPROVED_NOTICE = 'Die verlinkten Vorlesungen von Prof. Gilbert Strang und das Übungsmaterial stammen von MIT OpenCourseWare (CC BY-NC-SA 4.0), sind englischsprachig, gehören nicht zu diesem Buch und behalten ihre eigenen Bedingungen. SkillPilot steht in keiner Verbindung zum MIT und wird vom MIT nicht empfohlen.'
+const noticedHtml = renderGoalBookUnitHtml(buildGoalBookUnitChaptersModel({ ...germanInput, config: { ...germanInput.config,
+  bookId: 'fixture-course-book-de', title: 'Fixture-Kursbuch', language: 'de', linkedMaterialNotice: APPROVED_NOTICE } }), options)
+assert.ok(noticedHtml.includes(`<dt>Verlinktes Material</dt><dd>${APPROVED_NOTICE}</dd>`), 'the cover prints the approved notice verbatim')
+assert.ok(noticedHtml.includes('<dt>Lizenz</dt><dd>Freies Bildungsmaterial unter CC BY 4.0; das gilt für die eigenen Inhalte von SkillPilot.'),
+  'the licence sentence of the approved cover')
+assert.throws(() => buildGoalBookUnitChaptersModel({ ...germanInput, config: { ...germanInput.config, language: 'de',
+  linkedMaterialNotice: 'Die verlinkten Vorlesungen stammen vom MIT.' } }), /linkedMaterialNotice does not name MIT OpenCourseWare \(CC BY-NC-SA 4\.0\)/u,
+'a book\'s own notice must name every provider and licence of its printed links')
 assert.throws(() => renderGoalBookUnitHtml(model, { ...options, visualizations: new Map() }), /Figure of a-1 is not loaded/u)
 assert.throws(() => renderGoalBookUnitHtml(unitChaptersFixtureModel((landscape) => {
   landscape.goals.find(({ id }) => id === 'a-1')!.description = 'Unknown $\\farc{1}{2}$ command.'
@@ -141,6 +152,26 @@ try {
   writeFileSync(figurePath, UNIT_FIXTURE_FIGURE.replace('black', 'red'))
   await assert.rejects(loadGoalBookUnitVisualizations(model, qa, root), /differs from the model's/u)
   await assert.rejects(loadGoalBookUnitVisualizations(model, { records: [] }, root), /No QA record names the file/u)
+
+  // Two editions, two figures: each edition loads the file of the URL it selects.
+  writeFileSync(figurePath, UNIT_FIXTURE_FIGURE)
+  const englishFigure = UNIT_FIXTURE_FIGURE.replace('black', 'navy')
+  const englishUrl = UNIT_FIXTURE_FIGURE_URL.replace('.svg', '.en.svg')
+  writeFileSync(join(root, `curricula/fixture/static${englishUrl}`), englishFigure)
+  const twoFigureInput = unitChaptersFixtureInput()
+  Object.assign(((twoFigureInput.landscape as { goals: Array<Record<string, unknown>> }).goals.find(({ id }) => id === 'a-1')!
+    .resourceLinks as Array<Record<string, unknown>>).find(({ type }) => type === 'goal-visualization')!, { urlEn: englishUrl })
+  const ledger = twoFigureInput.goalVisualizationQa as { records: Array<Record<string, unknown>> }
+  ledger.records.push({ ...ledger.records[0], imageUrl: englishUrl, publicAssetPath: `curricula/fixture/static${englishUrl}`, assetSha256: sha256(englishFigure) })
+  twoFigureInput.goalVisualizationAssetDigests = { ...twoFigureInput.goalVisualizationAssetDigests, [englishUrl]: sha256(englishFigure) }
+  const englishEdition = buildGoalBookUnitChaptersModel({ ...twoFigureInput, config: { ...twoFigureInput.config, language: 'en' } })
+  const germanEdition = buildGoalBookUnitChaptersModel({ ...twoFigureInput, config: { ...twoFigureInput.config, bookId: 'fixture-de', language: 'de' } })
+  const englishFigures = await loadGoalBookUnitVisualizations(englishEdition, ledger, root)
+  const germanFigures = await loadGoalBookUnitVisualizations(germanEdition, ledger, root)
+  assert.deepEqual([...englishFigures.keys(), ...germanFigures.keys()], [englishUrl, UNIT_FIXTURE_FIGURE_URL])
+  assert.equal(englishFigures.get(englishUrl)?.body.toString('utf8'), englishFigure)
+  assert.match(renderGoalBookUnitHtml(englishEdition, { ...options, visualizations: englishFigures }), new RegExp(`<img src="${englishUrl.replaceAll('.', '\\.')}"`, 'u'))
+  assert.match(renderGoalBookUnitHtml(germanEdition, { ...options, visualizations: germanFigures }), /<img src="\/assets\/goal-visualizations\/fixture-course\/a-1\.svg"/u)
 } finally {
   rmSync(root, { recursive: true, force: true })
 }

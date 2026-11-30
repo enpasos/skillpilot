@@ -115,10 +115,14 @@ export const goalBookDefinitionByLandscapeId = (
   GOAL_BOOK_PUBLICATION_REGISTRY.find((definition) => definition.landscapeId === landscapeId)
 )
 
-/** The language of a locale such as de-DE or en-US, as the goal books read it. */
-export const goalBookLanguageOfLocale = (locale: string): GoalBookLanguage => (
-  locale.trim().toLowerCase().startsWith('en') ? 'en' : 'de'
-)
+/**
+ * The language of a locale such as de-DE or en-US by its primary subtag; null for any other language
+ * (fr-FR) and for a string that is no locale (enigma).
+ */
+export const goalBookLanguageOfLocale = (locale: string): GoalBookLanguage | null => {
+  const primary = /^([a-z]{2,3})(?:[-_][a-z0-9]{1,8})*$/iu.exec(locale.trim())?.[1].toLowerCase()
+  return primary === 'de' || primary === 'en' ? primary : null
+}
 
 /**
  * The edition of a course for an interface language: its listed edition in that language, otherwise

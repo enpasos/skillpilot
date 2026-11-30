@@ -1434,6 +1434,10 @@ try {
   assert(await page.getByTestId('goal-book-content-language').count() === 0, 'an English page needs no content-language notice')
   await page.evaluate(() => { window.location.hash = '#goal-task' })
   await page.getByTestId('goal-book-assessment').getByText('a-1 · p. 1', { exact: true }).waitFor()
+  const englishPrerequisites = page.getByTestId('goal-book-page').locator('section')
+    .filter({ has: page.getByRole('heading', { name: 'Direct prerequisites', exact: true }) })
+  await englishPrerequisites.getByText('a-2 · p. 2', { exact: true }).waitFor()
+  assert(!(await englishPrerequisites.innerText()).includes('S. '), 'an English relation link prints p., not S.')
   await page.getByRole('button', { name: 'DE', exact: true }).click()
 
   // The German edition at its own address: the course tab stays active, the MIT lectures are marked as English.

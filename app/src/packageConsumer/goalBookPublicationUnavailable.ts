@@ -15,9 +15,10 @@ export const goalBookDefinitionByLandscapeId: typeof RepositoryPublication.goalB
 export const goalBookDefinitionForLanguage: typeof RepositoryPublication.goalBookDefinitionForLanguage = () => undefined
 export const goalBookEditionForLanguage: typeof RepositoryPublication.goalBookEditionForLanguage = () => undefined
 export const goalBookCourseTabs: typeof RepositoryPublication.goalBookCourseTabs = () => []
-export const goalBookLanguageOfLocale: typeof RepositoryPublication.goalBookLanguageOfLocale = (locale) => (
-  locale.trim().toLowerCase().startsWith('en') ? 'en' : 'de'
-)
+export const goalBookLanguageOfLocale: typeof RepositoryPublication.goalBookLanguageOfLocale = (locale) => {
+  const primary = /^([a-z]{2,3})(?:[-_][a-z0-9]{1,8})*$/iu.exec(locale.trim())?.[1].toLowerCase()
+  return primary === 'de' || primary === 'en' ? primary : null
+}
 
 const unavailable = (): never => {
   throw new Error('Repository goal books are unavailable in package-consumer mode')

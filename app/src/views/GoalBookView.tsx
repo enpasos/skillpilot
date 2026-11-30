@@ -442,7 +442,7 @@ const RelationList: React.FC<{
               >
                 <InlineMathText className="block font-medium text-sky-800 dark:text-sky-200" text={relation.title} />
                 <span className="mt-1 block break-all font-mono text-[11px] text-text-secondary">
-                  {relation.goalId} · S. {relation.pageNumber}
+                  {relation.goalId} · {c.pageShort} {relation.pageNumber}
                 </span>
               </a>
             </li>
@@ -502,7 +502,7 @@ const materialHeading = (
   language: 'de' | 'en',
   c: typeof copy.de | typeof copy.en,
 ): string => {
-  const languages = new Set(materials.map(({ lang }) => lang ?? goalBookLanguageOfLocale(bookLocale)))
+  const languages = new Set(materials.map(({ lang }) => lang ?? goalBookLanguageOfLocale(bookLocale) ?? language))
   const [only] = languages
   return languages.size === 1 && only !== language ? `${heading} (${c.materialLanguage(only)})` : heading
 }

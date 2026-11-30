@@ -411,6 +411,51 @@ const testLanguages = (input: GoalBookUnitChaptersBuildInput): void => {
     'both editions bind the same goals to the same fingerprint, which covers both languages')
   assert.notEqual(en.pages[0].goalFingerprint, buildGoalBookUnitChaptersModel(input).pages[0].goalFingerprint,
     'converting a goal changes its fingerprint')
+
+  // A translated figure: German `url`, English `urlEn`, each with its own QA record bound to its own bytes.
+  const ENGLISH_FIGURE = UNIT_FIXTURE_FIGURE.replace('black', 'navy')
+  const ENGLISH_FIGURE_URL = UNIT_FIXTURE_FIGURE_URL.replace('.svg', '.en.svg')
+  const twoFigures = structuredClone(converted)
+  Object.assign(((twoFigures.landscape as { goals: Array<Record<string, unknown>> }).goals.find(({ id }) => id === 'a-1')!
+    .resourceLinks as Array<Record<string, unknown>>).find(({ type }) => type === 'goal-visualization')!, { urlEn: ENGLISH_FIGURE_URL })
+  const englishQa = qaRecord('a-1', ENGLISH_FIGURE_URL, `curricula/fixture/static${ENGLISH_FIGURE_URL}`, sha256(ENGLISH_FIGURE))
+  const withQa = (copy: GoalBookUnitChaptersBuildInput, records: unknown[]) => ({ ...copy, goalVisualizationQa: { records },
+    goalVisualizationAssetDigests: { ...copy.goalVisualizationAssetDigests, [ENGLISH_FIGURE_URL]: sha256(ENGLISH_FIGURE) } })
+  const germanQa = (twoFigures.goalVisualizationQa as { records: unknown[] }).records[0]
+  const bothFigures = withQa(twoFigures, [germanQa, englishQa])
+  const [enFigure, deFigure] = [english(bothFigures).pages[0].visualization, german(bothFigures).pages[0].visualization]
+  assert.deepEqual([enFigure?.url, enFigure?.originalDigest, enFigure?.altText], [ENGLISH_FIGURE_URL, sha256(ENGLISH_FIGURE), 'A line.'])
+  assert.deepEqual([deFigure?.url, deFigure?.originalDigest, deFigure?.altText], [UNIT_FIXTURE_FIGURE_URL, sha256(UNIT_FIXTURE_FIGURE), 'Eine Linie.'],
+    'each edition binds the figure it prints to that figure\'s QA record and digest')
+  assert.throws(() => english(withQa(twoFigures, [germanQa])), /a-1 primary visualization URL does not match its QA record/u,
+    'the English figure needs its own QA record')
+  assert.equal(german(withQa(twoFigures, [germanQa])).pages[0].visualization?.url, UNIT_FIXTURE_FIGURE_URL)
+  assert.throws(() => english(withQa(twoFigures, [germanQa, englishQa, englishQa])), /duplicate record for a-1/u,
+    'one record per goal and image')
+  // The approval of each figure binds the bytes it saw: a changed English file loses its approval, the German one keeps it.
+  const approvedBoth = { ...withQa(twoFigures, [{ ...germanQa as object, humanApproved: 'yes' }, { ...englishQa, humanApproved: 'yes' }]),
+    config: { ...twoFigures.config, publicationMode: 'public' as const } }
+  assert.equal(english(approvedBoth).pages[0].visualization?.url, ENGLISH_FIGURE_URL)
+  const changedEnglishFile = { ...approvedBoth, goalVisualizationAssetDigests: { ...approvedBoth.goalVisualizationAssetDigests,
+    [ENGLISH_FIGURE_URL]: sha256('changed English bytes') } }
+  assert.equal(english(changedEnglishFile).pages[0].visualization, null, 'a public English book withholds a figure whose bytes changed')
+  assert.equal(german(changedEnglishFile).pages[0].visualization?.url, UNIT_FIXTURE_FIGURE_URL)
+
+  // An English alternative text survives where the German link has none.
+  const englishAltOnly = structuredClone(input)
+  const englishAltLink = ((englishAltOnly.landscape as { goals: Array<Record<string, unknown>> }).goals.find(({ id }) => id === 'a-1')!
+    .resourceLinks as Array<Record<string, unknown>>).find(({ type }) => type === 'goal-visualization')!
+  delete englishAltLink.altText
+  englishAltLink.altTextEn = 'A line, in English only.'
+  assert.equal(english(englishAltOnly).pages[0].visualization?.altText, 'A line, in English only.')
+  assert.equal(german(englishAltOnly).pages[0].visualization?.altText, undefined)
+
+  // A book is German or English: a landscape in another language or no locale is refused.
+  for (const locale of ['fr-FR', 'enigma']) {
+    const foreign = structuredClone(input)
+    ;(foreign.landscape as Record<string, unknown>).locale = locale
+    assert.throws(() => buildGoalBookUnitChaptersModel(foreign), /neither German nor English/u, `locale ${locale} is refused`)
+  }
 }
 
 /** The shipped linear algebra course builds as the first unit-chapters book (not registered yet). */

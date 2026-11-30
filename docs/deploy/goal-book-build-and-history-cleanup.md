@@ -64,6 +64,11 @@ Chromium, Schriftumgebung und Werkzeuge müssen zur Cachebindung passen;
 zusätzlich werden sämtliche Ausgabedateien und die normale Publikationsprüfung
 kontrolliert. Zeitstempel oder die bloße Existenz einer PDF reichen nicht aus.
 Fehlende oder veränderte Artefakte werden neu gebaut, nicht durchgewunken.
+Unterscheidet sich ein neu gerendertes PDF samt Render-Manifest bei byte-gleichem
+Modell und byte-gleichen Originalquellen von der bisherigen Veröffentlichung nur im
+Erzeugungszeitpunkt (Chromiums Datumsangaben und der Digest der Gliederungsmarke),
+übernimmt der Build die bisherigen Bytes; die Publikationsprüfung prüft sie wie jedes
+andere Artefakt. Ein unverändertes Buch behält so über Neubauten hinweg seine Bytes.
 
 Alle registrierten Bücher entstehen zunächst in einem benachbarten Stagingverzeichnis.
 Erst nach erfolgreicher Prüfung aller Bücher wird die Veröffentlichung ersetzt.

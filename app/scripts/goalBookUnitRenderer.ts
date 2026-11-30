@@ -210,7 +210,8 @@ const UNIT_COPY: Record<'de' | 'en', GoalBookUnitCopy> = {
     coverCounts: (goals, assessments) => `${goals} ${goals === 1 ? 'Lernziel' : 'Lernziele'}, ${assessments} ${assessments === 1 ? 'Prüfung' : 'Prüfungen'}`,
     chapters: (count) => `${count} Kapitel`,
     licence: 'Lizenz',
-    licenceText: `Freies Bildungsmaterial unter ${OWN_LICENCE} (creativecommons.org/licenses/by/4.0): nutzen, teilen und bearbeiten, auch kommerziell, mit Namensnennung und Hinweis auf Änderungen; das gilt für die eigenen Inhalte von SkillPilot.`,
+    // The approved wording of the German edition (concept of 30 November 2026), with the licence address.
+    licenceText: `Freies Bildungsmaterial unter ${OWN_LICENCE}; das gilt für die eigenen Inhalte von SkillPilot. Lizenztext: creativecommons.org/licenses/by/4.0`,
     credit: 'Quellenangabe',
     figures: 'Abbildungen',
     figuresText: `Die Abbildungen stammen von SkillPilot: im Code gezeichnet oder mit KI erzeugt und von SkillPilot kuratiert; auch für sie gilt ${OWN_LICENCE}.`,
@@ -634,7 +635,8 @@ const renderFrontMatter = (model: GoalBookUnitChaptersModel, notices: readonly G
       <div class="cover-license"><dt>${words(c.licence)}</dt><dd>${words(c.licenceText)}</dd></div>
       <div class="cover-license"><dt>${words(c.credit)}</dt><dd>${escapeHtml(`SkillPilot — ${model.book.title}, ${model.book.edition}, ${bookAddress}, ${OWN_LICENCE}`)}</dd></div>
       <div class="cover-license"><dt>${words(c.figures)}</dt><dd>${words(c.figuresText)}</dd></div>
-      ${notices.length ? `<div class="cover-license"><dt>${words(c.linkedMaterial)}</dt><dd>${words(c.notice(notices, materialLanguage ? c.materialLanguage(materialLanguage) : null))}</dd></div>` : ''}
+      ${notices.length ? `<div class="cover-license"><dt>${words(c.linkedMaterial)}</dt><dd>${words(model.book.linkedMaterialNotice
+        ?? c.notice(notices, materialLanguage ? c.materialLanguage(materialLanguage) : null))}</dd></div>` : ''}
       <div class="cover-license"><dt>${words(c.openData)}</dt><dd>${words(c.openDataText)}</dd></div>
     </dl>
     <a class="cover-contents-link" href="#contents">${words(c.openContents)}</a>
