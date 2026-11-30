@@ -250,13 +250,14 @@ One backend source each (`ExamAttemptGuidance`,
 **Authored text of the session language (Product Owner, 30 November 2026).**
 In every subject the coach gets the authored text of the session language
 where one exists: an English session reads the `*En` fields of goals, exams,
-rubric steps (`descriptionEn`) and links (`titleEn`, `descriptionEn`,
-`altTextEn`, `urlEn` for images), else the main field; a German session the
-main field (`SessionLanguage`, `CoachStateProjection.project(state,
-language)`; Claude's exam context has one `task`). A landscape with
-`bilingualCheck: "gate"` must pass `npm run check:two-languages` (formulas of
-both languages, deck pairs); all others are reported. See the decision at the
-top of `AGENTS.md`.
+rubric steps (`descriptionEn`), view structures (`labelEn`) and links
+(`titleEn`, `descriptionEn`, `altTextEn`; `urlEn` for an image only with its
+own `reviewStatusEn`), else the main field; a German session the main field
+(`SessionLanguage`, `CoachStateProjection.project(state, language)`; Claude's
+exam context has one `task`). The package builder refuses English link and
+rubric fields until the lossless package successor carries them. A landscape
+with `bilingualCheck: "gate"` must pass `npm run check:two-languages`; all
+others are reported. See the decision at the top of `AGENTS.md`.
 
 **Section selection of a plan (26 November 2026, issue #216).** A learning
 plan belongs to one subject. The complete selection of a section is the

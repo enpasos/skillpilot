@@ -436,6 +436,8 @@ interface ResolvedExternalLandscapes {
 
 interface GoalVisualizationQaRecord {
   goalId: string
+  /** `en` for the QA record of a goal image's English file; absent for the main file. */
+  language?: 'en'
   imageUrl: string
   assetSha256: string
   qaStatus: GoalBookVisualizationQaStatus
@@ -935,7 +937,11 @@ export const parseSemanticKindLedger = (
   return { semanticKindByGoalId, directedQuantityArrowsByGoalId, ledgerId }
 }
 
-const parseGoalVisualizationQa = (
+/** The key of a QA record: one record per goal and language edition of its image. */
+export const goalVisualizationQaKey = (goalId: string, language?: 'en'): string =>
+  language ? `${goalId}#${language}` : goalId
+
+export const parseGoalVisualizationQa = (
   value: unknown,
   landscapeId: string,
   assetDigestsByUrl: Readonly<Record<string, string>>,
@@ -956,8 +962,14 @@ const parseGoalVisualizationQa = (
       fail(`goal-visualization QA record ${index} targets ${recordLandscapeId}, expected ${landscapeId}.`)
     }
     const goalId = nonEmptyString(qaRecord.goalId, `goalVisualizationQa.records[${index}].goalId`)
-    if (seenGoalIds.has(goalId)) fail(`goal-visualization QA contains duplicate record for ${goalId}.`)
-    seenGoalIds.add(goalId)
+    const language = qaRecord.language === undefined ? undefined
+      : qaRecord.language === 'en' ? 'en' as const
+        : fail(`goalVisualizationQa.records[${index}].language must be en when present.`)
+    const key = goalVisualizationQaKey(goalId, language)
+    if (seenGoalIds.has(key)) {
+      fail(`goal-visualization QA contains duplicate record for ${goalId}${language ? ` (${language})` : ''}.`)
+    }
+    seenGoalIds.add(key)
     if (qaRecord.visualizationState !== 'available') return
     const ledgerAssetSha256 = sha256Digest(
       qaRecord.assetSha256,
@@ -981,8 +993,9 @@ const parseGoalVisualizationQa = (
       : qaMatchesCurrentAsset && (humanRejected || aiStatus === 'rejected')
         ? 'rejected'
         : 'review_candidate'
-    recordsByGoalId.set(goalId, {
+    recordsByGoalId.set(key, {
       goalId,
+      ...(language ? { language } : {}),
       imageUrl,
       assetSha256,
       qaStatus,
@@ -1475,7 +1488,12 @@ const topologicallyOrderTargets = (
 /** The book's language: its links read their English fields in an English book (`resourceLinkInLanguage`). */
 const bookLanguage = (locale: string): 'de' | 'en' => (locale.toLowerCase().startsWith('en') ? 'en' : 'de')
 
-const primaryVisualization = (
+/**
+ * The primary image of a goal page. An English book shows the English file only through its own
+ * QA record (goal, `en`, that URL and the digest of its bytes) and, in a public book, only when
+ * that record is approved; otherwise the main image with its own record, under English text.
+ */
+export const primaryVisualization = (
   goal: CanonicalAuthoringGoal,
   qaRecordsByGoalId: ReadonlyMap<string, GoalVisualizationQaRecord>,
   mode: GoalBookPublicationMode,
@@ -1502,16 +1520,25 @@ const primaryVisualization = (
   if (linkedGoalId && linkedGoalId !== goal.id) {
     fail(`goal ${goal.id} primary visualization carries mismatching skillpilotId ${linkedGoalId}.`)
   }
-  const qaRecord = qaRecordsByGoalId.get(goal.id)
-    ?? fail(`goal ${goal.id} primary visualization has no current available QA record.`)
-  if (qaRecord.imageUrl !== link.url) {
+  const authored = asRecord(rawLinks[primaryLinks[0].index], `goal ${goal.id} primary visualization`)
+  const englishUrl = language === 'en' ? optionalString(authored.urlEn) : undefined
+  const englishRecord = englishUrl ? qaRecordsByGoalId.get(goalVisualizationQaKey(goal.id, 'en')) : undefined
+  if (englishRecord && englishRecord.imageUrl !== englishUrl) {
+    fail(`goal ${goal.id} English primary visualization URL does not match its QA record.`)
+  }
+  const english = englishRecord !== undefined && (mode !== 'public' || englishRecord.approvedForPublication)
+  const mainUrl = nonEmptyString(authored.url, `goal ${goal.id} primary visualization URL`)
+  const qaRecord = english ? englishRecord : (qaRecordsByGoalId.get(goal.id)
+    ?? fail(`goal ${goal.id} primary visualization has no current available QA record.`))
+  const url = english ? englishRecord.imageUrl : mainUrl
+  if (qaRecord.imageUrl !== url) {
     fail(`goal ${goal.id} primary visualization URL does not match its QA record.`)
   }
   if (mode === 'public' && !qaRecord.approvedForPublication) return null
   return {
     resourceType: 'image',
     title: nonEmptyString(link.title, `goal ${goal.id} primary visualization title`),
-    url: nonEmptyString(link.url, `goal ${goal.id} primary visualization URL`),
+    url,
     ...(optionalString(link.altText) ? { altText: optionalString(link.altText) } : {}),
     originalDigest: qaRecord.assetSha256,
     qaStatus: qaRecord.qaStatus,

@@ -30,6 +30,22 @@ class LandscapeLinkLanguageTest {
     }
 
     @Test
+    void anEnglishImageWithoutItsOwnApprovalKeepsTheMainFile() {
+        for (String status : new String[] {null, "review_candidate"}) {
+            Map<String, Object> image = image();
+            if (status == null) image.remove("reviewStatusEn");
+            else image.put("reviewStatusEn", status);
+
+            Map<String, Object> english = LandscapeService.localizeResourceLinks(List.of(image), true).getFirst();
+
+            assertThat(english).containsEntry("url", "/assets/goal-visualizations/mathematik/g/g.png")
+                    .containsEntry("reviewStatus", "approved")
+                    .containsEntry("title", "Figure: roots")
+                    .containsEntry("altText", "Parabola with two roots");
+        }
+    }
+
+    @Test
     void germanAndLinksWithoutEnglishFieldsStayAsAuthored() {
         Map<String, Object> plain = new LinkedHashMap<>(Map.of("type", "concept", "title", "Lecture 2",
                 "url", "https://ocw.mit.edu/lecture-2", "resourceType", "webpage"));
@@ -51,6 +67,8 @@ class LandscapeLinkLanguageTest {
         link.put("titleEn", "Figure: roots");
         link.put("altTextEn", "Parabola with two roots");
         link.put("urlEn", "/assets/goal-visualizations/mathematik/g/g.en.png");
+        link.put("reviewStatus", "approved");
+        link.put("reviewStatusEn", "approved");
         return link;
     }
 

@@ -25,7 +25,6 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
@@ -78,8 +77,6 @@ public class ClaudeV1CoachContextProjector {
                     + "Host discovery is not a SkillPilot tool call.";
     private static final String GOAL_VISUALIZATION_ASSET_PREFIX =
             "/assets/goal-visualizations/";
-    private static final Set<String> CURATED_GOAL_VISUALIZATION_STATUSES = Set.of(
-            "pilot", "accepted", "approved", "release_approved", "released");
 
     private final CoachStateProjection coachStateProjection;
     private final CoachToolFacade coachToolFacade;
@@ -516,9 +513,7 @@ public class ClaudeV1CoachContextProjector {
     }
 
     private static boolean isCuratedGoalVisualizationStatus(String reviewStatus) {
-        return reviewStatus != null
-                && CURATED_GOAL_VISUALIZATION_STATUSES.contains(
-                        reviewStatus.trim().toLowerCase(Locale.ROOT));
+        return GoalSourceLink.curatedImageStatus(reviewStatus);
     }
 
     public Map<String, Object> formatGoal(FrontierGoal goal) {

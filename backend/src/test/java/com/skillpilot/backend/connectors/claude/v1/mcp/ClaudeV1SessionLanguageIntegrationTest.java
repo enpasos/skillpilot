@@ -4,6 +4,8 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.skillpilot.backend.ai.CoachStateProjection;
+import com.skillpilot.backend.api.SessionLanguage;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1Contract;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1TestFixtures;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1TestProperties;
@@ -69,6 +71,7 @@ class ClaudeV1SessionLanguageIntegrationTest {
     @Autowired private ClaudeV1LearningSessionRepository sessionRepository;
     @Autowired private LandscapeService landscapeService;
     @Autowired private ObjectMapper objectMapper;
+    @Autowired private CoachStateProjection stateProjection;
 
     @AfterEach
     void clearSecurityContext() {
@@ -141,38 +144,112 @@ class ClaudeV1SessionLanguageIntegrationTest {
     }
 
     @Test
-    void theEnglishAuthoredLinearAlgebraCourseReadsTheSameInBothSessions() throws Exception {
+    void theLinearAlgebraCourseGivesEachSessionTheAuthoredTextOfItsLanguage() throws Exception {
+        // Compared with the live course per authored locale: today English in the main fields only,
+        // after the translation German in the main fields and English in the *En fields. The fixed
+        // English-only fallback is CoachSessionLanguageTest.anEnglishAuthoredCourseReadsTheSameInBothSessions.
+        LearningGoal exam = landscapeService.getGoalDefinition(LINEAR_ALGEBRA_EXAM_ID);
         String learner = linearAlgebraLearner(LINEAR_ALGEBRA_EXAM_ID);
 
-        Map<String, Object> german = activeGoal(session(learner, "de"));
-        Map<String, Object> english = activeGoal(session(learner, "en"));
-        assertThat(english).isEqualTo(german);
-        assertThat(german.get("title").toString()).isEqualTo(landscapeService
-                .getGoalDefinition(LINEAR_ALGEBRA_EXAM_ID).getTitle());
-        assertThat(examData(german).get("task").toString())
-                .isEqualTo(examData(english).get("task").toString());
+        for (String language : List.of("de", "en")) {
+            String session = session(learner, language);
+            Map<String, Object> active = activeGoal(session);
+            assertThat(active.get("title")).as(language).isEqualTo(stateProjection.projectReleasedEvaluationContent(
+                    SessionLanguage.authoredText(language, exam.getTitle(), exam.getTitleEn())));
+            assertThat(plain(examData(active).get("task").toString())).as(language).isEqualTo(plain(
+                    SessionLanguage.authoredText(language, exam.getExamData().getTaskContent(),
+                            exam.getExamData().getTaskContentEn())));
 
-        Map<String, Object> germanEvaluation = call(session(learner, "de"), ClaudeV1Contract.TOOL_GET_EXAM_EVALUATION,
-                Map.of("goalId", LINEAR_ALGEBRA_EXAM_ID));
-        Map<String, Object> englishEvaluation = call(session(learner, "en"), ClaudeV1Contract.TOOL_GET_EXAM_EVALUATION,
-                Map.of("goalId", LINEAR_ALGEBRA_EXAM_ID, "language", "en"));
-        assertThat(englishEvaluation.get("solutionContent")).isEqualTo(germanEvaluation.get("solutionContent"));
-        assertThat(steps(englishEvaluation)).isEqualTo(steps(germanEvaluation));
+            Map<String, Object> evaluation = call(session, ClaudeV1Contract.TOOL_GET_EXAM_EVALUATION,
+                    Map.of("goalId", LINEAR_ALGEBRA_EXAM_ID));
+            assertThat(evaluation.get("solutionContent")).as(language).isEqualTo(
+                    stateProjection.projectReleasedEvaluationContent(SessionLanguage.authoredText(language,
+                            exam.getExamData().getSolutionContent(), exam.getExamData().getSolutionContentEn())));
+            List<?> steps = steps(evaluation);
+            for (int index = 0; index < steps.size(); index++) {
+                var step = exam.getExamData().getScoring().getSteps().get(index);
+                assertThat(((Map<?, ?>) steps.get(index)).get("description")).as(language)
+                        .isEqualTo(SessionLanguage.authoredText(language, step.getDescription(), step.descriptionEn()));
+            }
+        }
+    }
+
+    @Test
+    void anOmittedLanguageArgumentFollowsTheSessionLanguage() throws Exception {
+        String learner = learner(MATH_ID, "GK", BILINGUAL_EXAM_ID);
+
+        Map<String, Object> english = call(session(learner, "en"), ClaudeV1Contract.TOOL_GET_EXAM_EVALUATION,
+                Map.of("goalId", BILINGUAL_EXAM_ID));
+        assertThat(english.get("instruction").toString()).contains("whole submission");
+        assertThat(english.get("solutionContent").toString()).startsWith("1.").contains("so x = 2 or x = 3");
+        Map<String, Object> german = call(session(learner, "de"), ClaudeV1Contract.TOOL_GET_EXAM_EVALUATION,
+                Map.of("goalId", BILINGUAL_EXAM_ID));
+        assertThat(german.get("instruction").toString()).contains("gesamten Abgabe");
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void viewStructureLabelsOfTheNavigationReadInTheSessionLanguage() throws Exception {
+        // Hesse Physics: the composition view carries labelEn for its structures ("Uniform motion").
+        Map<String, String> englishByLabel = new java.util.HashMap<>();
+        try (var views = java.nio.file.Files.list(java.nio.file.Path.of(
+                "../curricula/DE/Gymnasium/composition-views/physik"))) {
+            for (var path : views.filter(file -> file.getFileName().toString().startsWith("de-he-")).toList()) {
+                collectLabels(objectMapper.readTree(path.toFile()), englishByLabel);
+            }
+        }
+        String learner = learnerIn("DE-HE", "SekII", PHYSICS_ID, "GK", PHYSICS_GOAL_ID);
+
+        List<Map<String, Object>> german = (List<Map<String, Object>>) call(session(learner, "de"),
+                ClaudeV1Contract.TOOL_GET_NAVIGATION_OPTIONS, Map.of()).get("navigationOptions");
+        List<Map<String, Object>> english = (List<Map<String, Object>>) call(session(learner, "en"),
+                ClaudeV1Contract.TOOL_GET_NAVIGATION_OPTIONS, Map.of()).get("navigationOptions");
+        assertThat(english).hasSameSizeAs(german);
+        int labelled = 0;
+        for (int index = 0; index < german.size(); index++) {
+            String label = german.get(index).get("title").toString();
+            if (!englishByLabel.containsKey(label)) continue;
+            labelled++;
+            assertThat(english.get(index)).containsEntry("id", german.get(index).get("id"))
+                    .containsEntry("title", englishByLabel.get(label));
+        }
+        assertThat(labelled).as("navigation options with a view label: %s", german).isPositive();
+    }
+
+    private static void collectLabels(com.fasterxml.jackson.databind.JsonNode node, Map<String, String> target) {
+        if (node.isObject()) {
+            if (node.path("label").isTextual() && node.path("labelEn").isTextual()) {
+                target.putIfAbsent(node.path("label").asText(), node.path("labelEn").asText());
+            }
+            node.forEach(child -> collectLabels(child, target));
+        } else if (node.isArray()) {
+            node.forEach(child -> collectLabels(child, target));
+        }
+    }
+
+    /** A task as text, without images, formula delimiters and line layout. */
+    private static String plain(String text) {
+        return text.replaceAll("(?m)^IMAGE_PATH: .*$", "").replaceAll("!\\[[^\\]]*\\]\\([^)]+\\)", "")
+                .replaceAll("\\\\[()\\[\\]]|\\$", "").replaceAll("\\s+", " ").trim();
     }
 
     private String learner(String subjectId, String filterId, String activeGoalId) {
+        return learnerIn("DE-BW", "SekI", subjectId, filterId, activeGoalId);
+    }
+
+    private String learnerIn(String land, String stage, String subjectId, String filterId, String activeGoalId) {
         var bound = ClaudeV1TestFixtures.createBoundLearner(learnerRepository, sessionRepository, 0L);
         Learner learner = learnerRepository.findById(bound.learnerId()).orElseThrow();
         learner.setSelectedCurriculum(ROOT_ID);
         learner.setPersonalCurriculum("""
                 {
-                  "%s": {"selected": true, "filterId": "DE-BW", "durationModel": "G9", "stage": "SekI"},
+                  "%s": {"selected": true, "filterId": "%s", "durationModel": "G9", "stage": "%s"},
                   "%s": {"selected": true, "filterId": "%s"},
                   "__skillpilotPersonalizationFlow": {
                     "rootLandscapeId": "%s", "completedOptionIds": [], "migrationCompleted": true
                   }
                 }
-                """.formatted(ROOT_ID, subjectId, filterId, ROOT_ID));
+                """.formatted(ROOT_ID, land, stage, subjectId, filterId, ROOT_ID));
         return activate(learner, activeGoalId);
     }
 
@@ -219,7 +296,6 @@ class ClaudeV1SessionLanguageIntegrationTest {
     private Map<String, Object> call(String sessionId, String tool, Map<String, Object> arguments) throws Exception {
         Map<String, Object> request = new LinkedHashMap<>(arguments);
         request.put("learningSessionId", sessionId);
-        request.putIfAbsent("language", "de");
         var specification = contractAdapter.toolSpecifications().stream()
                 .filter(candidate -> tool.equals(candidate.tool().name())).findFirst().orElseThrow();
         McpSchema.CallToolResult result = specification.callHandler().apply(McpTransportContext.EMPTY,

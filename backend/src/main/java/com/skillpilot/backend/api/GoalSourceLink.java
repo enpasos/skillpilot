@@ -1,11 +1,13 @@
 package com.skillpilot.backend.api;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
+import java.util.Locale;
+import java.util.Set;
 
 /**
  * A resource link of a goal. The optional English fields carry the authored English edition of
- * the link's own text (and, for an image, of its file); {@link #inLanguage(String)} swaps them in
- * the way goal texts are swapped.
+ * the link's own text and, for an image, of its file with that file's own review status;
+ * {@link #inLanguage(String)} swaps them in the way goal texts are swapped.
  */
 public record GoalSourceLink(
         String type,
@@ -24,39 +26,65 @@ public record GoalSourceLink(
         @JsonInclude(JsonInclude.Include.NON_NULL) String titleEn,
         @JsonInclude(JsonInclude.Include.NON_NULL) String descriptionEn,
         @JsonInclude(JsonInclude.Include.NON_NULL) String altTextEn,
-        @JsonInclude(JsonInclude.Include.NON_NULL) String urlEn) {
+        @JsonInclude(JsonInclude.Include.NON_NULL) String urlEn,
+        @JsonInclude(JsonInclude.Include.NON_NULL) String reviewStatusEn) {
+
+    /** Review statuses under which a curated goal image may be shown. */
+    public static final Set<String> CURATED_IMAGE_STATUSES = Set.of(
+            "pilot", "accepted", "approved", "release_approved", "released");
+
+    public static boolean curatedImageStatus(String reviewStatus) {
+        return reviewStatus != null && CURATED_IMAGE_STATUSES.contains(reviewStatus.trim().toLowerCase(Locale.ROOT));
+    }
+
+    /** A link with English text fields and, for an image, an English file without its own review status. */
+    public GoalSourceLink(String type, String title, String url, String resourceType, String provider,
+            java.util.List<String> sections, String description, String lang, String license,
+            String skillpilotId, String role, String altText, String reviewStatus, String titleEn,
+            String descriptionEn, String altTextEn, String urlEn) {
+        this(type, title, url, resourceType, provider, sections, description, lang, license, skillpilotId, role,
+                altText, reviewStatus, titleEn, descriptionEn, altTextEn, urlEn, null);
+    }
 
     /** A link without authored English fields. */
     public GoalSourceLink(String type, String title, String url, String resourceType, String provider,
             java.util.List<String> sections, String description, String lang, String license,
             String skillpilotId, String role, String altText, String reviewStatus) {
         this(type, title, url, resourceType, provider, sections, description, lang, license, skillpilotId, role,
-                altText, reviewStatus, null, null, null, null);
+                altText, reviewStatus, null, null, null, null, null);
     }
 
     /** The same link at another address, every other field kept. */
     public GoalSourceLink withUrl(String newUrl) {
         return new GoalSourceLink(type, title, newUrl, resourceType, provider, sections, description, lang, license,
-                skillpilotId, role, altText, reviewStatus, titleEn, descriptionEn, altTextEn, urlEn);
+                skillpilotId, role, altText, reviewStatus, titleEn, descriptionEn, altTextEn, urlEn, reviewStatusEn);
     }
 
     /**
-     * The link in the session language: in an English session its English title, description,
-     * alternative text and, for an image, its English file wherever one is authored; otherwise
-     * the main fields unchanged.
+     * The link in the session language: in an English session its English title, description and
+     * alternative text wherever authored. An image shows its English file only when that file
+     * carries its own curated review status ({@code reviewStatusEn}); the main file's approval is
+     * never inherited by other bytes, and without its own approval the main image stays.
      */
     public GoalSourceLink inLanguage(String language) {
         if (!SessionLanguage.english(language)
                 || (titleEn == null && descriptionEn == null && altTextEn == null && urlEn == null)) {
             return this;
         }
+        boolean englishFile = englishImageApproved();
         return new GoalSourceLink(type,
                 SessionLanguage.authoredText(language, title, titleEn),
-                "image".equals(resourceType) ? SessionLanguage.authoredText(language, url, urlEn) : url,
+                englishFile ? urlEn : url,
                 resourceType, provider, sections,
                 SessionLanguage.authoredText(language, description, descriptionEn),
                 lang, license, skillpilotId, role,
                 SessionLanguage.authoredText(language, altText, altTextEn),
-                reviewStatus, titleEn, descriptionEn, altTextEn, urlEn);
+                englishFile ? reviewStatusEn : reviewStatus,
+                titleEn, descriptionEn, altTextEn, urlEn, reviewStatusEn);
+    }
+
+    /** An image whose English file is authored together with its own curated review status. */
+    public boolean englishImageApproved() {
+        return "image".equals(resourceType) && urlEn != null && !urlEn.isBlank() && curatedImageStatus(reviewStatusEn);
     }
 }

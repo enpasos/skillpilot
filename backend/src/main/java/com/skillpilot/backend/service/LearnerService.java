@@ -2912,8 +2912,8 @@ public class LearnerService {
             String practiceScopeId, String language, Learner learner) {
         if (practiceScopeId == null) {
             VerifiedRecallContext full = resolveVerifiedRecallContext(skillpilotId, goalId, language, learner);
-            return new MemoryPracticeContext(full.goal(), full.goal().getTitle(), full.cards(), full.release(),
-                    full.states());
+            return new MemoryPracticeContext(full.goal(), coachGoalTitle(full.goal(), language), full.cards(),
+                    full.release(), full.states());
         }
         if (goalId == null || !hasCompletedPersonalCurriculum(learner)) {
             throw new ResponseStatusException(org.springframework.http.HttpStatus.CONFLICT,
@@ -10082,8 +10082,10 @@ public class LearnerService {
             GoalProjection projection, String language) {
         LearningGoal goal = projection.visibleGoals().get(section.syntheticGoalId());
         if (section.syntheticGoalId().equals(section.nodeId()) && goal == null) return null;
-        if ("en".equals(language) && goal != null && org.springframework.util.StringUtils.hasText(goal.getTitleEn())) {
-            return goal.getTitleEn();
+        if (com.skillpilot.backend.api.SessionLanguage.english(language)) {
+            if (goal != null && org.springframework.util.StringUtils.hasText(goal.getTitleEn())) return goal.getTitleEn();
+            if (org.springframework.util.StringUtils.hasText(section.label())
+                    && org.springframework.util.StringUtils.hasText(section.labelEn())) return section.labelEn();
         }
         return org.springframework.util.StringUtils.hasText(section.label()) ? section.label() : null;
     }
@@ -12453,6 +12455,9 @@ public class LearnerService {
         String description = resolution == null || resolution.referencedGoalIds().isEmpty()
                 ? ""
                 : "Geplanter Lernbereich aus der Curriculum-Ansicht.";
+        String titleEn = resolution == null || resolution.label() == null || resolution.label().isBlank()
+                ? "Planned learning area"
+                : resolution.labelEn();
         return new FrontierGoal(
                 goalId,
                 title,
@@ -12465,7 +12470,8 @@ public class LearnerService {
                 null,
                 null,
                 null,
-                null);
+                null)
+                .withEnglishText(titleEn, description.isEmpty() ? null : "Planned learning area from the curriculum view.");
     }
 
     private FrontierGoal toFrontierGoal(LearningGoal goal, String reason, com.skillpilot.backend.landscape.ExamData examData) {
@@ -12591,7 +12597,8 @@ public class LearnerService {
                 trimToNull(readString(rawLink.get("titleEn"))),
                 trimToNull(readString(rawLink.get("descriptionEn"))),
                 trimToNull(readString(rawLink.get("altTextEn"))),
-                trimToNull(readString(rawLink.get("urlEn"))));
+                trimToNull(readString(rawLink.get("urlEn"))),
+                trimToNull(readString(rawLink.get("reviewStatusEn"))));
     }
 
     private String extractLicenseFromTags(List<String> tags) {

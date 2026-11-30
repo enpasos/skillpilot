@@ -50,6 +50,30 @@ class CoachSessionLanguageTest {
     }
 
     @Test
+    void anEnglishImageWithoutItsOwnApprovalNeverInheritsTheMainImagesApproval() {
+        GoalSourceLink approvedEnglish = new GoalSourceLink("goal-visualization", "Abbildung",
+                "/assets/goal-visualizations/mathematik/g/g.png", "image", "SkillPilot", List.of(), null, "de", null,
+                "g", "primary", "Bild", "approved", "Figure", null, "Image",
+                "/assets/goal-visualizations/mathematik/g/g.en.png", "approved");
+        assertThat(approvedEnglish.inLanguage("en").url()).endsWith("g.en.png");
+        assertThat(approvedEnglish.inLanguage("en").reviewStatus()).isEqualTo("approved");
+        assertThat(approvedEnglish.inLanguage("de").url()).endsWith("g.png");
+
+        for (String englishStatus : new String[] {null, "review_candidate", "rejected"}) {
+            GoalSourceLink english = new GoalSourceLink("goal-visualization", "Abbildung",
+                    "/assets/goal-visualizations/mathematik/g/g.png", "image", "SkillPilot", List.of(), null, "de",
+                    null, "g", "primary", "Bild", "approved", "Figure", null, "Image",
+                    "/assets/goal-visualizations/mathematik/g/g.en.png", englishStatus);
+            GoalSourceLink shown = english.inLanguage("en");
+            // The English session keeps the approved main file and its status, with English text.
+            assertThat(shown.url()).as("status %s", englishStatus).endsWith("/g.png");
+            assertThat(shown.reviewStatus()).isEqualTo("approved");
+            assertThat(shown.title()).isEqualTo("Figure");
+            assertThat(shown.altText()).isEqualTo("Image");
+        }
+    }
+
+    @Test
     void aGermanSessionGetsTheMainFieldsAndOnlyTheGermanTask() {
         UnifiedLearnerStateResponse projected = projection.project(state(bilingualExam(), bilingualGoal()), "de");
 
@@ -192,7 +216,7 @@ class CoachSessionLanguageTest {
                                 "/assets/goal-visualizations/mathematik/exam/exam.png", "image", "SkillPilot",
                                 List.of(), null, "de", null, "exam", "primary", "Parabel mit zwei Nullstellen",
                                 "approved", "Figure: roots", null, "Parabola with two roots",
-                                "/assets/goal-visualizations/mathematik/exam/exam.en.png")),
+                                "/assets/goal-visualizations/mathematik/exam/exam.en.png", "approved")),
                 null, null, null, exam, true)
                 .withEnglishText("Find roots", "The learner can find the roots of $f$.");
     }

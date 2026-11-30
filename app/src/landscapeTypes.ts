@@ -149,6 +149,8 @@ export interface ResourceLink {
   altTextEn?: string
   /** Images only: the English edition of the file. */
   urlEn?: string
+  /** Images only: the English file's own review status; without a curated one the main file is shown. */
+  reviewStatusEn?: string
 }
 
 export interface ExperimentData {

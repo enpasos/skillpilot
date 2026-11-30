@@ -684,8 +684,10 @@ public class LandscapeService {
 
     /**
      * Resource links in the requested language, swapped like goal texts: in English the authored
-     * {@code titleEn}, {@code descriptionEn}, {@code altTextEn} and, for an image, {@code urlEn}
-     * take the place of the main fields where they exist. The English fields themselves stay.
+     * {@code titleEn}, {@code descriptionEn} and {@code altTextEn} take the place of the main
+     * fields where they exist. An image shows its English file ({@code urlEn}) only when that file
+     * carries its own curated {@code reviewStatusEn}, which then replaces {@code reviewStatus};
+     * otherwise the main file stays. The English fields themselves stay.
      */
     static List<Map<String, Object>> localizeResourceLinks(List<Map<String, Object>> links, boolean english) {
         if (!english || links == null || links.isEmpty()) {
@@ -705,9 +707,12 @@ public class LandscapeService {
                 }
             }
             if ("image".equals(link.get("resourceType"))
-                    && link.get("urlEn") instanceof String url && StringUtils.hasText(url)) {
+                    && link.get("urlEn") instanceof String url && StringUtils.hasText(url)
+                    && link.get("reviewStatusEn") instanceof String status
+                    && com.skillpilot.backend.api.GoalSourceLink.curatedImageStatus(status)) {
                 if (copy == null) copy = new LinkedHashMap<>(link);
                 copy.put("url", url);
+                copy.put("reviewStatus", status);
             }
             localized.add(copy == null ? link : copy);
         }

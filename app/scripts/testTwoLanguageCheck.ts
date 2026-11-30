@@ -39,12 +39,16 @@ const exam = (task: string, taskEn: string, solution = '$x=1$', solutionEn = '$x
 
 // What may differ between the languages compares equal (glossary rule 5).
 equal(formulaKey('7{,}2'), formulaKey('7.2'), 'decimal comma with braces')
-equal(formulaKey('0,5'), formulaKey('0.5'), 'decimal comma without braces')
 equal(formulaKey('(0{,}5;\\ 1{,}5)'), formulaKey('(0.5, 1.5)'), 'semicolon in a tuple with decimals')
 equal(formulaKey('25\\,\\text{m}^2/\\text{Tag}'), formulaKey('25\\,\\text{m}^2/\\text{day}'), 'words inside \\text')
 equal(formulaKey('\\int f(x)\\,dx'), formulaKey('\\int f(x) dx'), 'spacing')
 equal(formulaKey('x = 1.'), formulaKey('x=1'), 'sentence punctuation at the end')
 ensure(formulaKey('x^2') !== formulaKey('x^3'), 'a different exponent stays different')
+ensure(formulaKey('(1,2)') !== formulaKey('(1.2)'), 'a bare comma is a separator, never a decimal comma')
+ensure(formulaKey('0,5') !== formulaKey('0.5'), 'a decimal comma is written {,} (glossary rule 5)')
+ensure(formulaKey('(1; 2)') !== formulaKey('(1, 2)'), 'a semicolon counts only in a tuple with a decimal')
+ensure(formulaKey('2\\,\\text{m/s}') !== formulaKey('2\\,\\text{km/h}'), 'units inside \\text stay significant')
+equal(formulaKey('2\\,\\text{m/s}'), formulaKey('2\\text{m / s}'), 'spacing inside a unit does not count')
 ensure(formulaKey('A = LU') !== formulaKey('A = LR'), 'a different factor name stays different')
 ensure(formulaKey('E_\\mathrm{ges}') !== formulaKey('E_\\mathrm{tot}'), 'an index word outside \\text stays different')
 
@@ -120,6 +124,30 @@ equal(run([{ id: 'g', title: 'Titel $x$', titleEn: 'Title $x$', description: 'Nu
     ['deck /data/d.en.json cannot be read'], 'an unreadable deck')
 }
 
+// Gated negative tests: every kind of change fails a declaring landscape.
+{
+  const failing = (label: string, value: Record<string, unknown>, kind: string) => {
+    const result = checkTwoLanguages({ landscapeId: 'G', title: 'Gate', bilingualCheck: 'gate', goals: [], ...value }, noDecks)
+    equal(gateFailures([result]).length, 1, `${label} fails the gate`)
+    equal(result.findings.map((finding) => finding.kind), [kind], `${label} is named`)
+  }
+  failing('a tuple read as a decimal', { goals: [exam('Der Punkt $(1,2)$.', 'The point $(1.2)$.')] }, 'task')
+  failing('a changed unit', { goals: [exam('$v = 2\\,\\text{m/s}$', '$v = 2\\,\\text{km/h}$')] }, 'task')
+  const unit = { id: 'u1', kind: 'learningUnit', label: 'Rang $r$', labelEn: 'Rank $r$',
+    promise: 'Du bestimmst $\\operatorname{rank}(A)$.', promiseEn: 'You find $\\operatorname{rank}(A)$.' }
+  equal(checkTwoLanguages({ landscapeId: 'G', bilingualCheck: 'gate', goals: [], programUnits: [unit] }, noDecks).findings,
+    [], 'equal unit texts pass')
+  failing('a changed unit promise', { programUnits: [{ ...unit, promiseEn: 'You find $\\dim N(A)$.' }] }, 'unitText')
+  failing('a changed unit label', { programUnits: [{ ...unit, labelEn: 'Rank $n$' }] }, 'unitText')
+  const link = { type: 'concept', title: 'Vorlesung $A = LU$', titleEn: 'Lecture $A = LU$', url: 'https://example.org',
+    description: 'Zerlegung $PA = LU$', descriptionEn: 'Factorization $PA = LU$' }
+  equal(run([{ id: 'g', title: 'T', resourceLinks: [link] }], true).findings, [], 'equal link texts pass')
+  failing('a changed link title', { goals: [{ id: 'g', resourceLinks: [{ ...link, titleEn: 'Lecture $A = LR$' }] }] },
+    'linkText')
+  failing('a changed link description', { goals: [{ id: 'g',
+    resourceLinks: [{ ...link, descriptionEn: 'Factorization $A = QR$' }] }] }, 'linkText')
+}
+
 // Only a declaring landscape gates; a reported landscape never fails.
 {
   const differing = [exam('$x^2$', '$x^3$')]
@@ -166,7 +194,8 @@ equal(run([{ id: 'g', title: 'Titel $x$', titleEn: 'Title $x$', description: 'Nu
     .compile({ $schema: 'https://json-schema.org/draft/2020-12/schema', ...fragment, $defs: schema.$defs })
   const link = compile({ $ref: '#/$defs/resourceLink' })
   const englishLink = { type: 'goal-visualization', title: 'Abbildung', url: '/assets/a.png', resourceType: 'image',
-    altText: 'Bild', titleEn: 'Figure', descriptionEn: 'A figure', altTextEn: 'Image', urlEn: '/assets/a.en.png' }
+    altText: 'Bild', titleEn: 'Figure', descriptionEn: 'A figure', altTextEn: 'Image', urlEn: '/assets/a.en.png',
+    reviewStatusEn: 'approved' }
   ensure(link(englishLink), 'the runtime schema accepts the English link fields')
   ensure(!link({ ...englishLink, titleDe: 'Abbildung' }), 'the link schema stays closed')
   ensure(!link({ ...englishLink, urlEn: 2 }), 'an English link field is text')

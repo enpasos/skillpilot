@@ -1,5 +1,5 @@
 import type { ResourceLink } from '../landscapeTypes'
-import { isEnglishLanguage, resourceLinkInLanguage } from './resourceLinkLanguage'
+import { englishImageApproved, isEnglishLanguage, resourceLinkInLanguage } from './resourceLinkLanguage'
 
 const assert = {
   equal(actual: unknown, expected: unknown, message: string) {
@@ -13,9 +13,11 @@ const image: ResourceLink = {
   url: '/assets/goal-visualizations/mathematik/g/g.png',
   resourceType: 'image',
   altText: 'Parabel mit zwei Nullstellen',
+  reviewStatus: 'approved',
   titleEn: 'Figure: roots',
   altTextEn: 'Parabola with two roots',
   urlEn: '/assets/goal-visualizations/mathematik/g/g.en.png',
+  reviewStatusEn: 'approved',
 }
 
 const lecture: ResourceLink = {
@@ -34,8 +36,19 @@ const englishImage = resourceLinkInLanguage(image, 'en')
 assert.equal(englishImage.title, 'Figure: roots', 'English image title')
 assert.equal(englishImage.altText, 'Parabola with two roots', 'English alternative text')
 assert.equal(englishImage.url, '/assets/goal-visualizations/mathematik/g/g.en.png', 'English image file')
+assert.equal(englishImage.reviewStatus, 'approved', 'the English file carries its own status')
 assert.equal(englishImage.urlEn, image.urlEn, 'the English field stays on the link')
 assert.equal(image.title, 'Abbildung: Nullstellen', 'the authored link is not changed')
+
+// An English file without its own approval never inherits the main file's approval.
+for (const reviewStatusEn of [undefined, 'review_candidate', 'rejected']) {
+  const unapproved = resourceLinkInLanguage({ ...image, reviewStatusEn }, 'en')
+  assert.equal(unapproved.url, image.url, `English status ${String(reviewStatusEn)} keeps the main file`)
+  assert.equal(unapproved.reviewStatus, 'approved', 'and the main status')
+  assert.equal(unapproved.title, 'Figure: roots', 'the English text is still read')
+  assert.equal(englishImageApproved({ ...image, reviewStatusEn }), false, 'not approved')
+}
+assert.equal(englishImageApproved(image), true, 'approved English image')
 
 const englishLecture = resourceLinkInLanguage(lecture, 'en-US')
 assert.equal(englishLecture.title, 'Lecture 1', 'English lecture title')

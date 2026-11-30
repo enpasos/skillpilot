@@ -93,11 +93,12 @@ export function runTwoLanguageCheck(root = repositoryRoot): TwoLanguageLandscape
 }
 
 const bilingual = (counts: TwoLanguageCounts) =>
-  counts.goalTexts + counts.exams + counts.rubricSteps + counts.deckPairs > 0
+  counts.goalTexts + counts.unitTexts + counts.linkTexts + counts.exams + counts.rubricSteps + counts.deckPairs > 0
 
 const summary = (counts: TwoLanguageCounts) =>
   `goal texts ${counts.goalTextsDiffering} of ${counts.goalTextsWithFormulas} with formulas`
-  + ` (${counts.goalTexts} bilingual), exams ${counts.examsDiffering} of ${counts.exams},`
+  + ` (${counts.goalTexts} bilingual), unit texts ${counts.unitTextsDiffering} of ${counts.unitTexts},`
+  + ` link texts ${counts.linkTextsDiffering} of ${counts.linkTexts}, exams ${counts.examsDiffering} of ${counts.exams},`
   + ` rubric steps ${counts.rubricStepsDiffering} of ${counts.rubricSteps},`
   + ` deck pairs ${counts.deckPairsDiffering} of ${counts.deckPairs} (cards ${counts.cardsDiffering} of ${counts.cards})`
 

@@ -56,6 +56,7 @@ export interface FrontierGoal {
     descriptionEn?: string;
     altTextEn?: string;
     urlEn?: string;
+    reviewStatusEn?: string;
   }>;
   sourceRef?: string;
   sourceLicense?: string;

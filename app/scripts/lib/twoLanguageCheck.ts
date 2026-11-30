@@ -2,24 +2,27 @@
 /**
  * The two-language check: an element authored in both languages (German in the main field,
  * English in the `*En` field, the way the Gymnasium carries both) states the same formulas in
- * both. Goal texts compare the set of their formulas, tasks, solutions, rubric steps and cards
- * the multiset, one formula against one. A deck pair (`vocabularySource` and
- * `vocabularySourceEn`) shares its deck id, its card ids in the same order and each card's
- * `originGoalIds`.
+ * both. Goal texts, unit labels and promises and link texts compare the set of their formulas;
+ * tasks, solutions, rubric steps and cards the multiset, one formula against one. A deck pair
+ * (`vocabularySource` and `vocabularySourceEn`) shares its deck id, its card ids in the same
+ * order and each card's `originGoalIds`.
  *
- * A formula is the text between `$…$` or `$$…$$` (`splitMath`). Its comparison ignores what may
- * differ between the languages (glossary rule 5 of the Linear Algebra edition): spacing, the
- * decimal comma (`7{,}2` against `7.2`), a semicolon between the components of a tuple, the words
- * inside `\text{…}`, and sentence punctuation at the end of a formula.
+ * A formula is the text between `$…$` or `$$…$$` (`splitMath`). Its comparison ignores only what
+ * glossary rule 5 of the Linear Algebra edition lets differ: the decimal comma written `{,}` inside
+ * a number (`7{,}2` against `7.2`), a semicolon between the components of a tuple that holds such
+ * a decimal, the words inside `\text{…}`, spacing, and sentence punctuation at the end. A bare
+ * comma stays a separator, so `(1,2)` and `(1.2)` differ, and units inside `\text{…}` stay
+ * significant, so `2\,\text{m/s}` and `2\,\text{km/h}` differ.
  */
 import { splitMath } from '../../src/utils/mathSegments'
 
-export type TwoLanguageElementKind = 'goalText' | 'task' | 'solution' | 'rubricStep' | 'card' | 'deck'
+export type TwoLanguageElementKind =
+  | 'goalText' | 'unitText' | 'linkText' | 'task' | 'solution' | 'rubricStep' | 'card' | 'deck'
 
 export interface TwoLanguageFinding {
   kind: TwoLanguageElementKind
   goalId: string
-  /** The field, step or card concerned. */
+  /** The field, step, card, unit or link concerned. */
   element: string
   message: string
   /** Formulas, as authored, only in the main (German) text. */
@@ -32,6 +35,10 @@ export interface TwoLanguageCounts {
   goalTexts: number
   goalTextsWithFormulas: number
   goalTextsDiffering: number
+  unitTexts: number
+  unitTextsDiffering: number
+  linkTexts: number
+  linkTextsDiffering: number
   exams: number
   examsDiffering: number
   rubricSteps: number
@@ -66,16 +73,30 @@ const object = (value: unknown): value is JsonObject =>
 const text = (value: unknown): string | undefined =>
   typeof value === 'string' && value.trim() !== '' ? value : undefined
 
+/** Unit symbols: inside `\text{…}` they are part of the formula, not words of a language. */
+const UNIT_SYMBOLS = new Set([
+  'm', 'km', 'dm', 'cm', 'mm', 'µm', 'nm', 'pm', 's', 'ms', 'µs', 'ns', 'min', 'h', 'd', 'a', 'g', 'kg', 'mg', 't',
+  'N', 'kN', 'J', 'kJ', 'MJ', 'W', 'kW', 'MW', 'Wh', 'kWh', 'V', 'mV', 'kV', 'A', 'mA', 'Pa', 'hPa', 'kPa', 'bar',
+  'Hz', 'kHz', 'MHz', 'mol', 'K', 'L', 'l', 'ml', 'mL', 'C', 'eV', 'keV', 'MeV', 'T', 'Wb', 'F', 'H', 'Ω', 'rad', 'sr',
+  'cd', 'lm', 'lx', 'Bq', 'Gy', 'Sv', 'dB', 'u', 'pc', 'ly', 'AU', 'au',
+])
+
+/** The content of a `\text{…}`: kept when it is a unit expression, emptied when it holds words. */
+const textContentKey = (content: string): string => {
+  const tokens = content.match(/[A-Za-zµΩ]+/gu) ?? []
+  const unit = tokens.every((token) => UNIT_SYMBOLS.has(token)) && /^[A-Za-zµΩ°%0-9\s/·*^{}()+\-.,_]*$/u.test(content)
+  return unit ? content.replace(/\s+/gu, '') : ''
+}
+
 /** The comparison form of one formula; see the module comment. */
 export function formulaKey(formula: string): string {
-  return formula
-    .replace(/\\text\s*\{[^{}]*\}/gu, '\\text{}')
+  const decimal = formula.includes('{,}')
+  const key = formula
+    .replace(/\\text\s*\{([^{}]*)\}/gu, (_, content: string) => `\\text{${textContentKey(content)}}`)
     .replace(/\\(?:quad|qquad)(?![A-Za-z])|\\[,;:! ]/gu, '')
     .replace(/\s+/gu, '')
-    .replace(/\{,\}/gu, '.')
-    .replace(/;/gu, ',')
-    .replace(/(\d),(?=\d)/gu, '$1.')
-    .replace(/[.,;:]+$/u, '')
+    .replace(/(\d)\{,\}(?=\d)/gu, '$1.')
+  return (decimal ? key.replace(/;/gu, ',') : key).replace(/[.,;:]+$/u, '')
 }
 
 /** The formulas of a text as authored, in order. */
@@ -141,7 +162,8 @@ export function compareFormulas(main: readonly string[], english: readonly strin
 }
 
 const emptyCounts = (): TwoLanguageCounts => ({
-  goalTexts: 0, goalTextsWithFormulas: 0, goalTextsDiffering: 0, exams: 0, examsDiffering: 0,
+  goalTexts: 0, goalTextsWithFormulas: 0, goalTextsDiffering: 0, unitTexts: 0, unitTextsDiffering: 0,
+  linkTexts: 0, linkTextsDiffering: 0, exams: 0, examsDiffering: 0,
   rubricSteps: 0, rubricStepsDiffering: 0, deckPairs: 0, deckPairsDiffering: 0, cards: 0, cardsDiffering: 0,
 })
 
@@ -173,9 +195,37 @@ export function checkTwoLanguages(
     return true
   }
 
+  /** The fields of a record whose English edition exists, compared as sets. Returns null without one. */
+  const compareTextPairs = (kind: TwoLanguageElementKind, owner: string, element: string,
+    record: JsonObject, fields: readonly string[]): boolean | null => {
+    const pairs = fields.filter((field) => text(record[`${field}En`]) !== undefined)
+    if (pairs.length === 0) return null
+    return compare(kind, owner, `${element}${pairs.join('+')}`,
+      pairs.map((field) => record[field]), pairs.map((field) => record[`${field}En`]), 'set')
+  }
+
+  // Unit labels and promises.
+  for (const unit of Array.isArray(landscape.programUnits) ? landscape.programUnits : []) {
+    if (!object(unit)) continue
+    const differing = compareTextPairs('unitText', String(unit.id ?? ''), 'unit ', unit, ['label', 'promise'])
+    if (differing === null) continue
+    tally.unitTexts += 1
+    if (differing) tally.unitTextsDiffering += 1
+  }
+
   for (const goal of Array.isArray(landscape.goals) ? landscape.goals : []) {
     if (!object(goal)) continue
     const goalId = String(goal.id ?? '')
+
+    // Link texts: title, description and alternative text of each link with English fields.
+    const links = Array.isArray(goal.resourceLinks) ? goal.resourceLinks : []
+    links.forEach((link, index) => {
+      if (!object(link)) return
+      const differing = compareTextPairs('linkText', goalId, `link ${index} `, link, ['title', 'description', 'altText'])
+      if (differing === null) return
+      tally.linkTexts += 1
+      if (differing) tally.linkTextsDiffering += 1
+    })
 
     // Goal text: the fields whose English edition exists, compared as sets.
     const pairs = (['title', 'description'] as const).filter((field) => text(goal[`${field}En`]) !== undefined)

@@ -83,7 +83,7 @@ class OpenAiDeCoachContextProjectorTest {
                 "/assets/goal-visualizations/physik/goal-with-image/goal-with-image.jpg", "image", "SkillPilot",
                 List.of(), null, "de", null, "goal-with-image", "primary", "Skizze zur Energieerhaltung.",
                 "approved", "Visualization: energy", null, "Sketch of energy conservation.",
-                "/assets/goal-visualizations/physik/goal-with-image/goal-with-image.en.jpg");
+                "/assets/goal-visualizations/physik/goal-with-image/goal-with-image.en.jpg", "approved");
         UnifiedLearnerStateResponse state = goalVisualizationState("atomic", image);
         FrontierGoal bilingual = state.activeGoal().withEnglishText(
                 "Conserve energy", "The learner can explain energy conservation.");
