@@ -1,6 +1,7 @@
 import {
   DEFAULT_GOAL_BOOK_ID,
   GOAL_BOOK_INDEX_URL,
+  MAX_GOAL_BOOK_DESCRIPTION_LENGTH,
   GOAL_BOOK_PUBLICATION_REGISTRY,
   goalBookDefinitionById,
   goalBookDefinitionByLandscapeId,
@@ -749,7 +750,7 @@ export const parseGoalBookRuntimeModel = (value: unknown): GoalBookRuntimeModel 
     ensure(nonBlank(page.goalId, 500) && SAFE_GOAL_ID.test(page.goalId))
     ensure(nonBlank(page.anchor, 505) && page.anchor === `goal-${page.goalId}`)
     ensure(nonBlank(page.title, 1_000))
-    ensure(nonBlank(page.description, 20_000))
+    ensure(nonBlank(page.description, MAX_GOAL_BOOK_DESCRIPTION_LENGTH))
     ensure(breadcrumbs !== null)
     ensure(chapterIds !== null)
     ensure(requires !== null)

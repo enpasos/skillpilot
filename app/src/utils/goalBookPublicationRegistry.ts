@@ -53,6 +53,8 @@ export const GOAL_BOOK_PUBLICATION_REGISTRY = Object.freeze([
 ]) satisfies readonly GoalBookPublicationDefinition[]
 
 export const DEFAULT_GOAL_BOOK_ID = GOAL_BOOK_PUBLICATION_REGISTRY[0].bookId
+/** Longest goal text a book page may carry; the backend feedback registry accepts the same. */
+export const MAX_GOAL_BOOK_DESCRIPTION_LENGTH = 20_000
 export const GOAL_BOOK_INDEX_URL = '/lernzielbuch/index.json'
 
 export const goalBookDefinitionById = (

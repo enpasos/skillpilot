@@ -8,6 +8,7 @@ import type * as RepositoryPublication from '../utils/goalBookPublicationRegistr
 export const GOAL_BOOK_PUBLICATION_REGISTRY: readonly RepositoryPublication.GoalBookPublicationDefinition[] = Object.freeze([])
 export const DEFAULT_GOAL_BOOK_ID = ''
 export const GOAL_BOOK_INDEX_URL = ''
+export const MAX_GOAL_BOOK_DESCRIPTION_LENGTH: typeof RepositoryPublication.MAX_GOAL_BOOK_DESCRIPTION_LENGTH = 20_000
 
 export const goalBookDefinitionById: typeof RepositoryPublication.goalBookDefinitionById = () => undefined
 export const goalBookDefinitionByLandscapeId: typeof RepositoryPublication.goalBookDefinitionByLandscapeId = () => undefined

@@ -189,6 +189,13 @@ assert.equal(parseGoalBookFeedbackResolvedContext({
   ...resolved,
   context: { ...resolved.context, canonicalUrl: 'https://example.org/forged' },
 }), null)
+// A course goal text longer than 8,000 characters resolves, up to the backend's 20,000.
+const longGoal = (length: number) => parseGoalBookFeedbackResolvedContext({
+  ...resolvedPayload, goal: { ...resolvedPayload.goal, description: 'A'.repeat(length) },
+})
+assert(longGoal(10_130))
+assert(longGoal(20_000))
+assert.equal(longGoal(20_001), null)
 
 const submission = createGoalBookFeedbackSubmission({
   context: resolved.context,
