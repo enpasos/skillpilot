@@ -165,8 +165,9 @@ const assertSeparateArrows = (layout: LearningScopeLayout, label: string) => {
 
 // The shipped linear algebra course, all 21 boards in both directions: the laid-out arrows are, by their two ends,
 // exactly the modelled order of the board (the Hasse diagram of `deriveBoardOrder`, derived here from the course data;
-// without the opening's arrows on a board without child units and without an arrow from the opening to a deck), every
-// arrow is drawn on its own, and an arrow that is alone on its side sits at the middle.
+// without the opening's arrows on a board without child units and without an arrow that a rule alone would draw to a
+// deck), every arrow is drawn on its own, and an arrow that is alone on its side sits at the middle. With the closing
+// rule every child unit of a board except the last has exactly one outgoing arrow, to the next unit.
 {
   const directory = new URL('../../curricula/US/MIT_OCW/18.06-aligned/json/', import.meta.url)
   const { goals: rawGoals, ...meta } = JSON.parse(await readFile(fileURLToPath(new URL('US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.en.json', directory)), 'utf8'))
@@ -181,7 +182,7 @@ const assertSeparateArrows = (layout: LearningScopeLayout, label: string) => {
   const tree = { rootGoals, goalIndexAll, canonicalGoalIndexAll: goalIndexAll, visibleGoalIds, visibleChildrenByParent }
   const preview = deriveLearnerUnitMapPreview({ ...tree, landscapeSources: [{ goals, meta }], language: 'en' })
   const course = buildLearnerUnitMapProjection({ ...tree, units: preview.units, after: preview.after, memberUnits: preview.memberUnits })
-  const units = meta.programUnits as { id: string; parentUnitId?: string; after?: string[] }[]
+  const units = meta.programUnits as { id: string; parentUnitId?: string; order?: number; after?: string[] }[]
   const boardOf = (unit: string) => course.unitEntryIds[`learning-unit:${meta.landscapeId}:${unit}`]
   const ownOf = (unit: string) => (meta.goalPlacements as { goalId: string; unitId: string }[]).filter(placement => placement.unitId === unit).map(placement => placement.goalId)
   const scopeOf = (unit: string): string[] => [...ownOf(unit), ...units.filter(child => child.parentUnitId === unit).flatMap(child => scopeOf(child.id))]
@@ -197,24 +198,30 @@ const assertSeparateArrows = (layout: LearningScopeLayout, label: string) => {
       after: childUnits.flatMap(child => (child.after ?? []).map(previous => ({ unit: boardOf(child.id), after: boardOf(previous) }))),
       requiresOf: id => goalIndexAll.get(id)!.requires, openingId: openings[0] })
     assert.deepEqual(order.cycles, [], `${unit.id}: the board order has no cycle`)
-    const modelled = order.hasse.filter(edge => edge.kinds.join() !== 'opening'
+    const byRuleAlone = (edge: { kinds: string[] }) => edge.kinds.length === 1 && edge.kinds[0] !== 'after' && edge.kinds[0] !== 'demand'
+    const modelled = order.hasse.filter(edge => !byRuleAlone(edge)
       || (childUnits.length > 0 && goalIndexAll.get(edge.target)?.nodeKind !== 'memory')).map(pair).sort()
     assert.deepEqual(getLearningScopeRelations(course, boardOf(unit.id)).map(pair).sort(), modelled, `${unit.id}: the drawn relations are the modelled order`)
     arrows += modelled.length
+    const chain = [...childUnits].sort((left, right) => (left.order ?? 0) - (right.order ?? 0)).map(child => boardOf(child.id))
     for (const direction of ['RIGHT', 'DOWN'] as const) {
       const layout = await computeLearningScopeLayout(elk, course, boardOf(unit.id), direction)
       assert.deepEqual(layout.edges.map(pair).sort(), modelled, `${unit.id} ${direction}: the laid-out arrows are the modelled order`)
+      chain.slice(0, -1).forEach((child, index) => assert.deepEqual(layout.edges.filter(edge => edge.source === child).map(edge => edge.target), [chain[index + 1]],
+        `${unit.id} ${direction}: exactly one arrow leaves ${course.entries[child].title}, to the next unit`))
       assertSeparateArrows(layout, `${unit.id} ${direction}`)
       const single = assertCentredPorts(layout, direction, unit.id)
       if (childUnits.length) singles.push(single)
     }
   }
   assert.equal(arrows, 178, 'the 21 boards of the course draw 178 arrows')
-  assert.deepEqual(singles, [8, 8, 18, 18, 13, 13, 15, 15], 'sides with a single arrow on the course board and the three part boards')
-  // On the board of Part II the unit Determinants has two arrows under the rule as it stands, to the next unit and to
-  // the integrating goal that needs it and no goal of the last unit; each is a route of its own.
-  const determinants = boardOf('u9')
-  assert.equal(getLearningScopeRelations(course, boardOf('part-2')).filter(relation => relation.source === determinants).length, 2)
+  assert.deepEqual(singles, [8, 8, 20, 20, 14, 14, 16, 16], 'sides with a single arrow on the course board and the three part boards')
+  // The Product Owner's case on the board of Part II: one arrow leaves "Determinants", to the next unit. The goal
+  // "Measure areas and volumes", which needs goals of U8 and U9 only, hangs on the last unit U10 as a closing goal.
+  const measure = (rawGoals as { id: string; shortKey?: string }[]).find(goal => goal.shortKey === 'linear-algebra-part-2-gram-schmidt-volume')!.id
+  const partTwo = getLearningScopeRelations(course, boardOf('part-2'))
+  assert.deepEqual(partTwo.filter(relation => relation.source === boardOf('u9')).map(relation => relation.target), [boardOf('u10')])
+  assert.deepEqual(partTwo.filter(relation => relation.target === measure).map(relation => [relation.source, relation.unitOrder]), [[boardOf('u10'), 'closing']])
 }
 
 // Real views: on every board of Bavaria's Sekundarstufe I at step 2, each declared order

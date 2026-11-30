@@ -375,7 +375,8 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
     // an own goal of the board) is solid, demand against it (Rückgriff) is red and dotted.
     const backward = !!relation?.backward
     const lifted = relation?.unitOrder === 'lifted'
-    const declared = relation?.unitOrder === 'declared' || lifted
+    const closing = relation?.unitOrder === 'closing'
+    const declared = relation?.unitOrder === 'declared' || lifted || closing
     const guided = relation?.kind === 'unitEntry' || relation?.kind === 'guidedStudy'
     const recommended = relation?.kind === 'studyRecommendation'
     const color = backward ? highlighted ? '#b42318' : '#d4553a' : highlighted ? '#2870b0' : declared ? '#6f8193' : '#9aa4ae'
@@ -397,6 +398,8 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
         : `Rückgriff: ${targetTitle} braucht Ziele aus ${sourceTitle}, das erst danach kommt`
         : lifted ? language === 'en' ? `${targetTitle} comes after ${sourceTitle} (order from the goals' prerequisites)`
           : `${targetTitle} kommt nach ${sourceTitle} (Reihenfolge aus den Voraussetzungen der Lernziele)`
+        : closing ? language === 'en' ? `${targetTitle} comes after ${sourceTitle} (a closing goal follows every unit)`
+          : `${targetTitle} kommt nach ${sourceTitle} (ein Abschlussziel folgt auf alle Einheiten)`
         : declared ? language === 'en' ? `${targetTitle} comes after ${sourceTitle} (declared order)`
           : `${targetTitle} kommt nach ${sourceTitle} (erklärte Reihenfolge)`
           : relation?.unitOrder === 'derived' ? language === 'en'
@@ -412,7 +415,7 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
   // The board of a course unit draws its modelled order: one solid kind, and dashed arrows only where they occur.
   const modelledOrder = !!scope.boardOrder
   const dashedRelations = !modelledOrder || scopeRelations.some(relation => relation.kind === 'summary' && !relation.backward
-    && relation.unitOrder !== 'declared' && relation.unitOrder !== 'lifted')
+    && relation.unitOrder !== 'declared' && relation.unitOrder !== 'lifted' && relation.unitOrder !== 'closing')
 
   useEffect(() => {
     if (!active) return
@@ -557,8 +560,8 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
           </div>
           <div className="lum-map-footer">
             {unitOrderRelations && <span className="lum-order-legend" data-testid="learning-map-order-legend">
-              {modelledOrder ? <span title={label('Ein durchgezogener Pfeil zeigt die Reihenfolge: Was an seinem Ende steht, kommt nach dem, was an seinem Anfang steht. Zwischen zwei Einheiten ist sie erklärt, sonst folgt sie aus den Voraussetzungen der Lernziele. Pfeile, die sich aus anderen ergeben, sind nicht gezeichnet.',
-                'A solid arrow shows the order: what stands at its end comes after what stands at its start. Between two units it is declared, otherwise it follows from the prerequisites of the goals. Arrows that follow from others are not drawn.')}>
+              {modelledOrder ? <span title={label('Ein durchgezogener Pfeil zeigt die Reihenfolge: Was an seinem Ende steht, kommt nach dem, was an seinem Anfang steht. Zwischen zwei Einheiten ist sie erklärt, sonst folgt sie aus den Voraussetzungen der Lernziele; die Abschlussziele einer Einheit kommen nach allen ihren Einheiten. Pfeile, die sich aus anderen ergeben, sind nicht gezeichnet.',
+                'A solid arrow shows the order: what stands at its end comes after what stands at its start. Between two units it is declared, otherwise it follows from the prerequisites of the goals; the closing goals of a unit come after all its units. Arrows that follow from others are not drawn.')}>
                 <i className="lum-legend-line lum-legend-line--declared" />{label('Reihenfolge', 'order')}</span>
                 : <span title={label('Zwischen zwei Einheiten zeigt ein durchgezogener Pfeil die erklärte Reihenfolge: Die eine Einheit kommt nach der anderen.',
                   'Between two units, a solid arrow shows the declared order: one unit comes after the other.')}>

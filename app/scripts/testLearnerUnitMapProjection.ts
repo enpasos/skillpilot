@@ -501,9 +501,10 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
   assert(step('part-1', 'u1', 'u2')!.provenance.length > 0, 'a declared step carries the demand between its two units')
   assert.equal(step('part-1', 'u1', 'u4'), undefined, 'demand that the declared order implies draws no arrow of its own')
   // The order of a board (rule E2, 30 November 2026): every board of the course draws exactly its modelled
-  // order, the Hasse diagram of the order that the declared `after`, the demand lifted from `requires` and
-  // the opening rule generate. The opening's arrows are drawn on a board with child units only, and never
-  // to a deck. The expectation is derived here from the course data, not from the map.
+  // order, the Hasse diagram of the order that the declared `after`, the demand lifted from `requires`, the
+  // opening rule and the closing rule generate. The opening's arrows are drawn on a board with child units
+  // only, and no rule draws an arrow to a deck. The expectation is derived here from the course data, not
+  // from the map.
   const pair = (edge: { source: string; target: string }) => `${edge.source} -> ${edge.target}`
   const scopeOf = (unitId: string): string[] => [...ownedBy(unitId),
     ...programUnits.filter(unit => unit.parentUnitId === unitId).flatMap(unit => scopeOf(unit.id))]
@@ -517,30 +518,51 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
       after: childUnits.flatMap(child => (child.after ?? []).map(previous => ({ unit: boardOf(child.id), after: boardOf(previous) }))),
       requiresOf: id => course.goalIndexAll.get(id)!.requires, openingId: openings[0] })
     assert.deepEqual(order.cycles, [], `${unit.id}: the board order has no cycle`)
-    const modelled = order.hasse.filter(edge => edge.kinds.join() !== 'opening'
+    const byRuleAlone = (edge: { kinds: string[] }) => edge.kinds.length === 1 && edge.kinds[0] !== 'after' && edge.kinds[0] !== 'demand'
+    const modelled = order.hasse.filter(edge => !byRuleAlone(edge)
       || (childUnits.length > 0 && course.goalIndexAll.get(edge.target)?.nodeKind !== 'memory'))
     assert.deepEqual(drawnBy(unit.id).map(pair).sort(), modelled.map(pair).sort(), `${unit.id}: the board draws exactly its modelled order`)
     assert.equal(fixture.entries[boardOf(unit.id)].boardOrder, true)
+    const closingOnly = new Set(modelled.filter(edge => edge.kinds.join() === 'closing').map(pair))
     for (const relation of drawnBy(unit.id)) {
       const kinds = [relation.source, relation.target].map(id => fixture.entries[id].kind === 'unit')
-      assert.equal(relation.unitOrder, relation.kind === 'unitEntry' ? undefined : kinds[0] && kinds[1] ? 'declared' : kinds[0] !== kinds[1] ? 'lifted' : undefined,
-        `${unit.id}: ${pair(relation)} is the opening's arrow, declared order, order lifted from the goals, or a requirement between goals`)
+      assert.equal(relation.unitOrder, relation.kind === 'unitEntry' ? undefined : kinds[0] && kinds[1] ? 'declared'
+        : kinds[0] === kinds[1] ? undefined : closingOnly.has(pair(relation)) ? 'closing' : 'lifted',
+      `${unit.id}: ${pair(relation)} is the opening's arrow, declared order, order lifted from the goals, the closing rule alone, or a requirement between goals`)
       assert.equal(relation.backward, undefined)
+    }
+    // The closing rule: the closing goals of a parent come after all its child units. With the units in one declared
+    // chain, each unit except the last has exactly one outgoing arrow, to the next unit, and the closing goals hang on the last.
+    if (!childUnits.length) continue
+    const chain = [...childUnits].sort((left, right) => (left.order ?? 0) - (right.order ?? 0)).map(child => boardOf(child.id))
+    chain.slice(0, -1).forEach((child, index) => assert.deepEqual(drawnBy(unit.id).filter(relation => relation.source === child).map(relation => relation.target),
+      [chain[index + 1]], `${unit.id}: exactly one arrow leaves ${fixture.entries[child].title}, to the next unit`))
+    for (const relation of drawnBy(unit.id)) {
+      if (fixture.entries[relation.target].kind !== 'unit' && fixture.entries[relation.source].kind === 'unit') {
+        assert.equal(relation.source, chain.at(-1), `${unit.id}: ${fixture.entries[relation.target].title} hangs on the last unit`)
+      }
     }
   }
   assert.deepEqual(boards.map(parent => drawnBy(parent).length), [4, 13, 10, 11],
-    'the course, Part I, Part II and Part III draw 4, 13, 10 and 11 arrows (14, 11 and 13 on the parts before the rule)')
-  // The four arrows the rule drops, each implied by the declared order and the arrow from a later unit.
-  const lifted = (parent: string, from: string, shortKey: string) => findRelation(fixture, boardOf(parent), boardOf(from), keyGoal(shortKey))
-  for (const [parent, implied, kept, shortKey] of [['part-1', 'u3', 'u5', 'linear-algebra-part-1-invertible-factor'],
-    ['part-2', 'u8', 'u9', 'linear-algebra-part-2-gram-schmidt-volume'], ['part-3', 'u11', 'u15', 'linear-algebra-part-3-long-run'],
-    ['part-3', 'u13', 'u15', 'linear-algebra-part-3-long-run']] as const) {
-    assert.equal(lifted(parent, implied, shortKey), undefined, `${parent}: ${implied} -> ${shortKey} follows from the order and is not drawn`)
-    assert.equal(lifted(parent, kept, shortKey)?.unitOrder, 'lifted', `${parent}: ${kept} -> ${shortKey} is the modelled step`)
-  }
+    'the course, Part I, Part II and Part III draw 4, 13, 10 and 11 arrows')
+  // The three integrating goals of every part hang on its last unit: as order lifted from the goals where the goal needs
+  // a goal of that unit, by the closing rule alone otherwise. The Product Owner's case is "Measure areas and volumes" in
+  // Part II, which needs goals of U8 and U9 and none of U10: it hangs on U10, and one arrow leaves U9 "Determinants".
+  const arrowInto = (parent: string, shortKey: string) => drawnBy(parent).filter(relation => relation.target === keyGoal(shortKey))
+    .map(relation => `${Object.entries(fixture.unitEntryIds).find(([, id]) => id === relation.source)![0].split(':').at(-1)} ${relation.unitOrder}`)
+  assert.deepEqual([['part-1', 'rebuild-matrix'], ['part-1', 'invertible-factor'], ['part-1', 'true-false'], ['part-2', 'projection-eigenvalues'],
+    ['part-2', 'determinant-recursion'], ['part-2', 'gram-schmidt-volume'], ['part-3', 'eigenvalues-singular-values'], ['part-3', 'long-run'],
+    ['part-3', 'simplest-bases']].map(([parent, key]) => arrowInto(parent, `linear-algebra-${parent}-${key}`).join()),
+  ['u6b closing', 'u6b closing', 'u6b closing', 'u10 lifted', 'u10 lifted', 'u10 closing', 'u15 closing', 'u15 lifted', 'u15 closing'])
+  assert.deepEqual(drawnBy('part-2').filter(relation => relation.source === boardOf('u9')).map(relation => relation.target), [boardOf('u10')],
+    'exactly one arrow leaves Determinants')
   assert.deepEqual(drawnBy('part-1').filter(relation => relation.kind === 'unitEntry').map(relation => relation.target), [boardOf('u1')],
     'the opening of Part I leads to its first unit only: every other node follows something, and its deck has no place in the order')
   assert.equal(drawnBy('u1').some(relation => relation.kind === 'unitEntry'), false, 'a board without child units draws no arrow from its opening')
+  for (const part of ['part-1', 'part-2', 'part-3']) {
+    const deck = keyGoal(`linear-algebra-${part}-deck`)
+    assert.equal(drawnBy(part).some(relation => relation.source === deck || relation.target === deck), false, `${part}: its deck has no arrow`)
+  }
   assert.deepEqual(filterLearnerUnitMapToSubjects(fixture, new Set(fixture.subjectIds)).scopeRelations, fixture.scopeRelations,
     'the subject filter keeps the modelled order of a course that stays')
   // The atomic detail stays available on request: the rails of a selected goal still list the implied demand.
@@ -762,7 +784,8 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
 
 // The order of a board (rule E2): the board of a course unit draws the Hasse diagram of its order. Part P has
 // the opening, the child units A and B (B after A) and own goals: x requires a goal of A and a goal of B, the
-// exam requires nothing on the board, one deck requires x and one deck requires nothing.
+// exam requires nothing on the board, one deck requires x and one deck requires nothing. No child unit follows
+// these four goals, so they are the closing goals of P and come after both units.
 {
   const courseId = 'course-with-board-order'
   const node = (id: string, contains: string[] = [], requires: string[] = [], extra: Partial<UiGoal> = {}) => ({ ...goal(id, contains, requires, courseId), ...extra })
@@ -785,8 +808,9 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
       + `${relation.backward ? 'backward' : relation.unitOrder ?? relation.kind}`).sort() }
   }
   const sound = project([])
-  assert.deepEqual(sound.arrows, ['A->B declared', 'B->x lifted', 'r-open->A unitEntry', 'r-open->r-exam unitEntry', 'x->r-deck requirement'],
-    'A->x follows from A->B->x; the opening leads to the unit and the exam nothing precedes, not to the deck; authored demand of a deck is drawn')
+  assert.deepEqual(sound.arrows, ['A->B declared', 'B->r-exam closing', 'B->x lifted', 'r-open->A unitEntry', 'x->r-deck requirement'],
+    'A->x follows from A->B->x; the exam needs nothing and still follows the last unit as a closing goal; the opening leads to the first unit only; '
+    + 'no rule draws an arrow to a deck, authored demand of a deck is drawn')
   assert.equal(sound.fixture.entries[sound.board].boardOrder, true)
   assertArrowsAmongChildren(sound.fixture, 'board order')
   // A goal of A that requires x closes a cycle A -> B -> x -> A: there is no order to reduce, the board keeps every arrow.

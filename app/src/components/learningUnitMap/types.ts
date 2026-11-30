@@ -59,9 +59,11 @@ export interface LearningMapRelation {
    * `after` (target lies after source); `derived` stems from goal demand that
    * no `after` covers yet. Between a child unit and an own goal of the board's
    * unit, on the board of a course unit: `lifted` is their order, derived from
-   * the demand between their goals. Absent for every other relation.
+   * the demand between their goals; `closing` is the order of a closing goal
+   * after a child unit by rule alone, without demand between the two. Absent
+   * for every other relation.
    */
-  unitOrder?: 'declared' | 'derived' | 'lifted'
+  unitOrder?: 'declared' | 'derived' | 'lifted' | 'closing'
   /** Unit map only: demand against the declared order (Rückgriff). The source lies after the target. */
   backward?: true
 }
@@ -78,8 +80,8 @@ export interface LearningMapEntry {
    * units); the layout and the goal tree follow it (`declaredChildOrderRelations`). */
   declaredChildOrder?: true
   /** Unit map only: the board of a course unit. Its relations are exactly its modelled order (the Hasse
-   * diagram of `deriveBoardOrder`: declared order, lifted demand, opening first), the opening's arrows
-   * included, so that nothing is added when the board is drawn. */
+   * diagram of `deriveBoardOrder`: declared order, lifted demand, opening first, closing goals last), the
+   * opening's arrows included, so that nothing is added when the board is drawn. */
   boardOrder?: true
   guidedStudyOrder?: readonly string[]
   studyRecommendations?: readonly UnitStudyRecommendation[]

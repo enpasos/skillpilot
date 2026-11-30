@@ -5,7 +5,9 @@
  * arrows; this report says what the rule would change on each board and where a board breaks it:
  *
  *   implied   drawn arrows that follow from a longer path of the board order (the rule would drop them)
- *   cycles    boards whose declared order, demand and opening rule together are cyclic
+ *   closing   steps of the closing rule that have no arrow today: a closing goal (an own goal of the board
+ *             that no child unit follows) comes after every child unit and would hang on the last of them
+ *   cycles    boards whose declared order, demand, opening rule and closing rule together are cyclic
  *   uncovered demand between two units of a board that declares an order which that order does not cover (E3)
  *   redundant declared order that already follows from the other declared order (E4)
  *
@@ -88,7 +90,7 @@ for (const [subject, canonicalPath] of Object.entries(subjects)) {
       const after = order.filter(relation => relation.unitOrder === 'declared').map(relation => ({ unit: relation.target, after: relation.source }))
       const demand = order.filter(relation => relation.unitOrder !== 'declared' || relation.provenance.length > 0)
       const opening = board.orientationGoalId !== undefined && nodes.includes(board.orientationGoalId) ? board.orientationGoalId : undefined
-      const result = deriveBoardOrder({ nodes: nodes.map(id => ({ id })), after, demand, ...(opening !== undefined ? { openingId: opening } : {}) })
+      const result = deriveBoardOrder({ nodes: nodes.map(id => ({ id, unit: isUnit(id) })), after, demand, ...(opening !== undefined ? { openingId: opening } : {}) })
       const modelled = new Set(result.hasse.map(pair))
       const implied = drawn.filter(relation => !modelled.has(pair(relation)))
       const drawnPairs = new Set(drawn.map(pair))
@@ -111,14 +113,14 @@ for (const [subject, canonicalPath] of Object.entries(subjects)) {
       }
       const where = title(board.id)
       for (const relation of implied) note(`${subject}: implied arrows`, `${where} :: ${title(relation.source)} -> ${title(relation.target)} [${shape(relation)}]`)
-      for (const edge of added) note(`${subject}: order without an arrow`, `${where} :: ${title(edge.source)} -> ${title(edge.target)} [${edge.kinds.join('+')}]`)
+      for (const edge of added) note(`${subject}: steps of the closing rule without an arrow`, `${where} :: ${title(edge.source)} -> ${title(edge.target)} [${edge.kinds.join('+')}]`)
       for (const cycle of result.cycles) note(`${subject}: cycles`, `${where} :: ${[...cycle.nodes, cycle.nodes[0]].map(title).join(' -> ')}`)
       for (const edge of uncovered) note(`${subject}: demand the declared order does not cover (E3)`, `${where} :: ${title(edge.source)} -> ${title(edge.target)}`)
       for (const edge of declaredOnly.implied) note(`${subject}: redundant declared order (E4)`, `${where} :: ${title(edge.source)} -> ${title(edge.target)}`)
     }
     total.views++
     console.log(`${subject}/${file}: boards ${view.boards} (with units ${view.boardsWithUnits}, declaring an order ${view.boardsDeclaringOrder}), `
-      + `arrows drawn ${view.drawn}, modelled ${view.modelled}, implied ${view.implied}, boards with a cycle ${view.cycleBoards}, `
+      + `arrows drawn ${view.drawn}, modelled ${view.modelled}, implied ${view.implied}, closing steps without an arrow ${view.added}, boards with a cycle ${view.cycleBoards}, `
       + `backward ${view.backward}, uncovered demand (E3) ${view.uncovered}, redundant order (E4) ${view.redundant}`)
   }
 }
@@ -126,7 +128,7 @@ for (const [subject, canonicalPath] of Object.entries(subjects)) {
 console.log()
 for (const [subject, total] of Object.entries(totals)) {
   console.log(`${subject}: ${total.views} views, ${total.boards} boards (${total.boardsWithUnits} with units, ${total.boardsDeclaringOrder} declaring an order); `
-    + `${total.drawn} arrows drawn, ${total.implied} implied on ${total.boardsChanged} boards, ${total.added} order pairs without an arrow; `
+    + `${total.drawn} arrows drawn, ${total.implied} implied, ${total.added} steps of the closing rule without an arrow, ${total.boardsChanged} boards would change; `
     + `${total.cycleBoards} board(s) with a cycle, ${total.backward} backward arrow(s), ${total.uncovered} uncovered demand(s) (E3), ${total.redundant} redundant order step(s) (E4)`)
 }
 for (const [group, lines] of [...distinct].sort(([left], [right]) => left < right ? -1 : 1)) {
