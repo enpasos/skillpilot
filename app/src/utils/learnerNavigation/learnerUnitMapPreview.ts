@@ -357,7 +357,8 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
   }
 
   // Declared learning units (contract 1.2 `own` placements) where the data carries them, with
-  // their parent unit (`parentUnitId`) and their place among their siblings (`order`).
+  // their parent unit (`parentUnitId`), their place among their siblings (`order`) and the sibling
+  // units they come after (`after`), which the map draws as declared order.
   const memberUnits: LearnerMapMemberUnit[] = []
   for (const source of landscapeSources) {
     const meta = source.meta
@@ -378,6 +379,12 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
         label: language === 'en' ? unit.labelEn ?? unit.label : unit.label, goalIds: ownGoals.get(unit.id)!,
         withAssessments: (unit.coverageReviews?.length ?? 0) > 0,
         ...(parent !== undefined ? { parentKey: keyOf(parent) } : {}), ...(typeof unit.order === 'number' ? { order: unit.order } : {}) })
+      // The projection checks the pairs again and reports what it cannot apply.
+      for (const previous of Array.isArray(unit.after) ? unit.after : []) {
+        if (typeof previous === 'string' && unitIds.has(previous) && hierarchy.scopeGoalIds(previous).length) {
+          after.push({ unit: keyOf(unit.id), after: keyOf(previous) })
+        }
+      }
     }
   }
   return { maxStep, step, units, after, memberUnits }
