@@ -21,6 +21,18 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 1. Dezember 2026, 00:16 MEZ – Kurs Lineare Algebra: Teil I nach der deutschen Prüfung im Englischen berichtigt
+
+Die unabhängige Prüfung des deutschen Teils I (Codex, 30. November 2026) fand inhaltliche Fehler, die in beiden Sprachen standen. Damit beide Sprachen dasselbe sagen, berichtigt dieses Paket das englische Original; die deutsche Fassung übernimmt den berichtigten Text später in ihre `*En`-Felder.
+
+**Entscheidungen.**
+- **Inhalt:** 59 Kursfelder und 6 Kartenseiten, unter anderem: U6 bestimmt die Dimension mit der Zahl der Pivots von $U$, die Basis des Spaltenraums kommt aus der Ausgangsmatrix; U6b unterscheidet Spannbaum, Kreise und den Kreisraum der Dimension zwei; LDU verlangt Pivots ungleich null; die Reihenfolge der Zeilenvertauschungen in $PA = LU$; Gauß-Jordan verlangt eine invertierbare Matrix; Unterräume sind nicht leer.
+- **Bewertung:** Gesamtpunkte, Bestehensgrenzen und Gewichte bleiben. Zwei Schritte bewerten anders: U6 `colbasis-dimension` nimmt auch das Zählen der Pivotspalten von $U$ an; U6b `kcl-backward` nimmt anders normierte Maschenströme mit demselben Kantenstromvektor an. Die Qualitätskarten von U1 bis U6b und Teil I vermerken alte und neue Zeilen; in U6 bleibt die Erprobung „Basis aus $U$“ mit 16 von 20 Punkten ein Nichtbestehen.
+
+**Nachweise.** Gebaut von Opus nach Codex' Befunden und der berichtigten deutschen Fassung. Die Formeln jedes englischen Texts gleichen denen der deutschen Fassung (1.050 Paare, 0 Abweichungen). Es bestehen `validate_schemas.py`, `check_course_formulas.py`, `check_exam_pass_marks.py`, `test:learning-unit-contracts`, der Lernzielbuch-Modelltest, `test:course-formula-rendering` und die Bild-Asset-Prüfung.
+
+**Integration offen.** [PR #287](https://github.com/enpasos/skillpilot/pull/287).
+
 ## 30. November 2026, 20:30 MEZ – Kurs Lineare Algebra: Prüfung von Teil III freigegeben, Bilder für Teil III, stabiler Backend-Test
 
 Die Abschlüsse von #272 und #275 bis #281 sind in diesem PR nachgetragen.
