@@ -21,6 +21,21 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 30. November 2026, 11:00 MEZ – Lernkarte: Verbindungen eines Ziels in andere Einheiten
+
+Der Product Owner wollte die konkreten Verbindungen zwischen einzelnen Zielen sehen, die eine Einheit verlassen, einfach und nur auf Nachfrage, und dafür die Detailsicht hinter dem Wegpunkte-Symbol aufgeben. Fable 5.2 hat „Anschlüsse am Rand“ vorgeschlagen, der Product Owner hat Schritt 1 freigegeben. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Zur Sichtung.**
+- Die Lernkarte bleibt im Normalzustand unverändert. Erst wenn ein einzelnes Ziel ausgewählt ist, erscheinen zwei Leisten am Rand der Fläche: links „Braucht aus anderen Einheiten“ mit den direkten Voraussetzungen außerhalb der Fläche, rechts „Wird gebraucht in anderen Einheiten“ mit den direkten Nachfolgern außerhalb. Jeder Eintrag zeigt Haken, Titel und den Weg seiner Einheit, bei verschachtelten Einheiten zum Beispiel „Part I › U6“.
+- Ein Klick springt zu diesem Ziel; dort steht das Ausgangsziel auf der Gegenseite. Der Sprung ändert nur die Auswahl und schreibt nichts.
+- Mehr als sechs Einträge auf einer Seite werden nach Einheit gebündelt. Eine Voraussetzung aus einer späteren Einheit trägt die rote Rückgriff-Marke. Ziele, die die Karte nicht zeigt, sind genannt, aber nicht anklickbar. Auf dem Handy werden die Leisten zu zwei Zeilen.
+- Entfernt sind die Detailsicht hinter dem Wegpunkte-Symbol und die Kettenmarke an den Kästchen; ihre zwei Erklärungen stehen jetzt als Hinweis an der Legende.
+- Zahlen: Im Kurs Lineare Algebra haben 62 Ziele Voraussetzungen aus anderen Einheiten, 48 werden in anderen Einheiten gebraucht, 73 Verbindungen gehen über Einheitsgrenzen. In Hessen G9 werden bei 37 Zielen Seiten gebündelt.
+
+**Nachweise.** Gebaut hat Opus nach Fables Entwurf. Es bestehen der neue Test `testLearnerMapOutsideConnections.ts`, eine Browserprüfung in `testNativeLearnerMapUi.ts` (beide Leisten, Sprung hin und zurück, keine Schreibzugriffe; Desktop, 320 und 390 Pixel), die Suiten der Lernkarte, `testLevelCompletionUi.tsx`, Lint und Typprüfung. Claude hat die Ansicht lokal mit den verschachtelten Teilen geprüft und sie dem Product Owner zur Sichtung gestartet.
+
+**Integration offen.** [PR #274](https://github.com/enpasos/skillpilot/pull/274).
+
 ## 30. November 2026, 10:49 MEZ – Kurs Lineare Algebra: Teile als verschachtelte Einheiten
 
 Der Product Owner hat am 30. November 2026 entschieden, dass die drei Teile des Kurses echte Einheiten werden, die ihre Einheiten enthalten, für alle Teile auf einmal. Dieses Paket baut das in den Daten und im Cockpit (Issue #234). Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.

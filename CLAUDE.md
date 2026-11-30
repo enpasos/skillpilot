@@ -307,7 +307,11 @@ The learner-facing Cockpit tree and graphical map should share one unit and
 atomic-goal hierarchy in the same scope. Present an atomic goal directly
 when a presentation group would merely wrap it. Keep its assessed identity,
 actions and prerequisite context. The hierarchy is distinct from requirement
-arrows and links to materials. The map covers Mathematics and Physics of the
+arrows and links to materials. A selected atomic goal shows its direct
+prerequisites from other units and the goals of other units that need it on
+two rails at the board's edges; a click selects that goal on its own board and
+writes nothing, and the "Waypoints" panel and the chain icon on the boxes are
+gone (30 November 2026). The map covers Mathematics and Physics of the
 Gymnasium and, since 27 November 2026, every course that states complete unit
 coverage (`learningUnitCoverage: "complete"`) and whose delivered atomic goals
 each have exactly one owning learning unit, first Linear Algebra; no list of
