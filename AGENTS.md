@@ -3032,6 +3032,18 @@ Rules:
   build.
 * Never clip, truncate, silently shrink, or continue a goal onto a second page.
   A layout overflow names the affected goal and fails closed.
+* Edition `unit-chapters-v1` (Product Owner, 30 November 2026; model 1.2,
+  `contracts/goal-book/v1/goal-book-model-1.2.schema.json`) is the book of a
+  course whose own data declares every atomic goal in exactly one learning unit
+  (the learner map's test, fail-closed; never a list of courses). Its chapters
+  are the declared units at any depth in their `order`; a unit's promise and
+  opening introduce its chapter, then come the own goals a child unit requires,
+  the child units, and the remaining own goals. Understanding goals and
+  assessments get a page each (covered goals, points, pass mark and task, never
+  the solution); decks wait for a later edition. In this edition only, a goal
+  text too long for one A4 page continues on the next page; the Gymnasium
+  books keep one page per goal. Linear Algebra is the first; it is published
+  only once the course is complete.
 * Keep detailed didactic coverage in separate bilingual, fingerprint-bound goal
   evidence profiles. AI output can create review candidates only; current human
   approval is required before a profile may become authoritative.
