@@ -144,10 +144,11 @@ export function projectedOrientationGoalId(fixture: LearningMapFixture, parentId
 
 /** Tree rows may refer to a merged map unit by an alias. Project only edges
  * with unique endpoints among these siblings. Reference nodes on other boards
- * cannot change the tree's hierarchy. With the tree's children, an endpoint the
- * map shows directly on the board resolves to the sibling branch that contains it,
- * so that a goal never precedes the branch of its visible prerequisite. A declared
- * child order of the board joins the relations. */
+ * cannot change the tree's hierarchy. On a board whose children follow a declared
+ * order (declared course units), an endpoint the map shows directly on the board
+ * resolves, with the tree's children, to the sibling branch that contains it, so
+ * that a goal never precedes the branch of its visible prerequisite; the declared
+ * child order joins the relations. Other boards keep their rows unchanged. */
 export function projectedSiblingOrder(fixture: LearningMapFixture, parentId: string, childIds: readonly string[],
   treeChildren?: (id: string) => readonly string[] | undefined): SiblingRelation[] | undefined {
   const entryId = (id: string) => fixture.entries[id] ? id : fixture.entryPaths?.[id]?.filter(step => !!fixture.entries[step]).at(-1)
@@ -160,7 +161,7 @@ export function projectedSiblingOrder(fixture: LearningMapFixture, parentId: str
     const entry = entryId(id)
     if (entry) rowsByEntry.set(entry, rowsByEntry.has(entry) ? null : id)
   }
-  if (treeChildren) {
+  if (treeChildren && fixture.entries[scopeId].declaredChildOrder) {
     const branchRows = new Map<string, Set<string>>()
     for (const row of childIds) {
       if (boardChildren.has(entryId(row) ?? '')) continue

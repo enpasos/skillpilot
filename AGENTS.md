@@ -2088,8 +2088,10 @@ curricular-level terminology. Personalization Levels 1–4, QA maturity and goal
   units, then its other own goals; a parent without own goals still holds its
   children, a cluster that encloses another with the same goals opens the
   enclosing unit, and a parent's progress counts every atom of its total
-  scope. In the goal tree a goal never precedes the sibling branch that holds
-  one of its visible prerequisites. One deck rule holds across the Cockpit
+  scope. Under a declared course unit the goal tree never puts a goal before
+  the sibling branch that holds one of its visible prerequisites; the
+  Gymnasium trees keep their present order until that rule has its own review.
+  One deck rule holds across the Cockpit
   (map, card actions, goal card, detail view and learning book), the
   backend's: a `vocabularySource`, an `srs-deck` tag or the `memorization`
   tag, so a course deck needs no `srs-deck:` tag. A deck that lies in the unit
