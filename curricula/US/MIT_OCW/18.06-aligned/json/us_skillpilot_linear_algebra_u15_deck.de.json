@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 2,
+  "deckId": "us_skillpilot_linear_algebra_u15",
+  "title": "Komplexe Vektoren und Matrizen, Fourier-Reihen und die FFT aus dem Gedächtnis abrufen",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "cards": [
+    {
+      "id": "a82f7b55-6901-5991-9092-4c7dcd3d6a81",
+      "front": "Wie dividierst du durch eine komplexe Zahl $w \\neq 0$, und was ist $\\lvert z\\rvert$?",
+      "back": "Multipliziere Zähler und Nenner mit $\\bar w$. So erhältst du $\\frac{z}{w} = \\frac{z\\bar w}{\\lvert w\\rvert^2}$ mit reellem Nenner. Für $z = a + bi$ gilt $z\\bar z = a^2 + b^2 = \\lvert z\\rvert^2$, das Quadrat des Abstands des Punkts $(a, b)$ von $0$. Der Betrag ist die nichtnegative Quadratwurzel dieses Abstandsquadrats. Außerdem gilt $\\lvert zw\\rvert = \\lvert z\\rvert\\lvert w\\rvert$.",
+      "originGoalIds": [
+        "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1"
+      ],
+      "tags": [
+        "goal:136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1"
+      ]
+    },
+    {
+      "id": "64c7401a-e06e-5681-ae19-9d848162da24",
+      "front": "Welche Lösungen hat $z^n = 1$ für einen positiven ganzzahligen Exponenten, und was ist $w = e^{2\\pi i/n}$?",
+      "back": "Es gibt $n$ Lösungen, alle mit $\\lvert z\\rvert = 1$. Es sind die Potenzen $1, w, \\dots, w^{n-1}$ von $w$. Sie liegen von $1$ aus gleichmäßig verteilt auf dem Einheitskreis, mit $w^n = 1$ und $\\bar w = w^{n-1}$. Für $n = 4$ gilt $w = i$, für $n = 8$ gilt $w = \\frac{1 + i}{\\sqrt{2}}$ und für $n = 3$ gilt $w = \\frac{-1 + i\\sqrt{3}}{2}$. Das kannst du durch Multiplikation prüfen.",
+      "originGoalIds": [
+        "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1"
+      ],
+      "tags": [
+        "goal:136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1"
+      ]
+    },
+    {
+      "id": "0e0c2d1f-3b01-5df1-9090-11768437fee8",
+      "front": "Wie bestimmst du die Länge und das Skalarprodukt komplexer Vektoren, und wann ist eine komplexe Matrix unitär?",
+      "back": "Verwende die konjugiert Transponierte. Das Längenquadrat ist $\\lVert\\mathbf{z}\\rVert^2 = \\mathbf{z}^{\\mathrm H}\\mathbf{z} = \\lvert z_1\\rvert^2 + \\dots + \\lvert z_n\\rvert^2$ und das Skalarprodukt $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$. Orthogonale Vektoren haben das Skalarprodukt null. Eine quadratische Matrix $U$ ist unitär, wenn $U^{\\mathrm H}U = I$ gilt. Dann gelten $U^{-1} = U^{\\mathrm H}$ und $\\lVert U\\mathbf{x}\\rVert = \\lVert\\mathbf{x}\\rVert$, und ihre Eigenwerte erfüllen $\\lvert\\lambda\\rvert = 1$.",
+      "originGoalIds": [
+        "382c60b6-1f7e-51ce-b7d8-b999fd4288c2"
+      ],
+      "tags": [
+        "goal:382c60b6-1f7e-51ce-b7d8-b999fd4288c2"
+      ]
+    },
+    {
+      "id": "515580c1-0cc7-5ed7-b923-5f8b3895f153",
+      "front": "Warum hat eine hermitesche Matrix mit $A^{\\mathrm H} = A$ reelle Eigenwerte, und warum sind ihre Eigenvektoren zu verschiedenen Eigenwerten orthogonal?",
+      "back": "$\\mathbf{x}^{\\mathrm H}A\\mathbf{x}$ ist gleich der dazu konjugiert komplexen Zahl $\\mathbf{x}^{\\mathrm H}A^{\\mathrm H}\\mathbf{x}$, also reell. Aus $A\\mathbf{x} = \\lambda\\mathbf{x}$ mit $\\mathbf{x} \\neq \\mathbf{0}$ folgt der reelle Eigenwert $\\lambda = \\mathbf{x}^{\\mathrm H}A\\mathbf{x}/\\mathbf{x}^{\\mathrm H}\\mathbf{x}$. Für verschiedene reelle Eigenwerte $\\lambda_1 \\neq \\lambda_2$ folgt aus $\\lambda_1\\mathbf{x}^{\\mathrm H}\\mathbf{y} = \\mathbf{x}^{\\mathrm H}A\\mathbf{y} = \\lambda_2\\mathbf{x}^{\\mathrm H}\\mathbf{y}$ zwingend $\\mathbf{x}^{\\mathrm H}\\mathbf{y} = 0$. Mit einer Basis aus Eigenvektoren, deren Existenz wir ohne Beweis verwenden, gilt $A = U\\Lambda U^{\\mathrm H}$ mit einer unitären Matrix $U$.",
+      "originGoalIds": [
+        "e67f23d0-1071-54cc-a792-6183efdd54db"
+      ],
+      "tags": [
+        "goal:e67f23d0-1071-54cc-a792-6183efdd54db"
+      ]
+    },
+    {
+      "id": "62583d0e-3b67-5ade-8899-d2f15ffa5fe7",
+      "front": "Wie bestimmst du die Fourier-Koeffizienten einer Funktion $f$ auf $[0, 2\\pi]$?",
+      "back": "Für eine reelle Funktion $f$ projizierst du auf die orthogonalen Basisfunktionen. Dabei ist $(f, g)$ das Integral von $fg$. Du erhältst $a_0 = \\frac{(f, 1)}{2\\pi}$, $a_k = \\frac{(f, \\cos kx)}{\\pi}$ und $b_k = \\frac{(f, \\sin kx)}{\\pi}$, weil $\\lVert 1\\rVert^2 = 2\\pi$ und $\\lVert\\cos kx\\rVert^2 = \\lVert\\sin kx\\rVert^2 = \\pi$ gelten. Die ersten Terme bilden die nächstgelegene Linearkombination, mit dem Abstandsquadrat $\\lVert f\\rVert^2 - 2\\pi a_0^2 - \\pi\\sum(a_k^2 + b_k^2)$.",
+      "originGoalIds": [
+        "4162f580-d1b3-5818-9123-099029c9750e"
+      ],
+      "tags": [
+        "goal:4162f580-d1b3-5818-9123-099029c9750e"
+      ]
+    },
+    {
+      "id": "103d8812-8d17-531b-97a4-4da81f7469d8",
+      "front": "Welche Einträge und welche Inverse hat $F_n$, und wie zerlegt die schnelle Fourier-Transformation die Multiplikation mit dieser Matrix?",
+      "back": "Es gilt $(F_n)_{jk} = w_n^{jk}$ für $j, k = 0, \\dots, n - 1$. Die Spalten sind orthogonal und es gelten $F_n^{\\mathrm H}F_n = nI$ und $F_n^{-1} = \\frac{1}{n}\\bar F_n$. Für $n = 2m$ transformierst du die Koeffizienten mit geradem und mit ungeradem Index getrennt mit $F_m$. Dann gelten $y_j = y'_j + w_n^jy''_j$ und $y_{j+m} = y'_j - w_n^jy''_j$. Wiederholst du die Aufteilung bis zur Größe $1$, erfordert das für $n = 2^{\\ell}$ insgesamt $\\frac{1}{2}n\\log_2 n$ Multiplikationen mit Einträgen der Diagonalmatrizen.",
+      "originGoalIds": [
+        "ac1720f0-c992-592b-83d2-79caf49217d8",
+        "20884d6a-05a0-536f-9ed2-dd489c04d09b"
+      ],
+      "tags": [
+        "goal:ac1720f0-c992-592b-83d2-79caf49217d8",
+        "goal:20884d6a-05a0-536f-9ed2-dd489c04d09b"
+      ]
+    }
+  ]
+}
