@@ -139,3 +139,31 @@ test('regular study leads from observations to interpretation and then to the as
   assert.deepEqual(relations.filter(r => r.kind === 'unitEntry').map(r => [r.source, r.target]), [['intro', 'protocol']])
   assert.deepEqual(relations.filter(r => r.kind === 'requirement'), fixture.scopeRelations.unit)
 })
+
+test('a single arrow leaves and enters a card at the middle of its side, also beside an undrawn order edge', async () => {
+  // A board with a declared child order: the units a, b and c follow one another, the goal x follows the last unit.
+  // The declared steps are drawn; the order edge c -> x is not, and it must not push the drawn arrows off the middle.
+  const unit = id => ({ ...goal(id, 'unit'), children: [`${id}-goal`] })
+  const fixture = { entries: { board: { ...goal('board', 'unit'), children: ['a', 'b', 'c', 'x'], declaredChildOrder: true },
+    a: unit('a'), b: unit('b'), c: unit('c'), x: goal('x') }, scopeRelations: { board: [
+    { source: 'a', target: 'b', kind: 'summary', provenance: [], unitOrder: 'declared' },
+    { source: 'b', target: 'c', kind: 'summary', provenance: [], unitOrder: 'declared' },
+    { source: 'b', target: 'x', kind: 'summary', provenance: [], unitOrder: 'lifted' },
+  ] } }
+  const elk = new Elk()
+  for (const direction of ['RIGHT', 'DOWN']) {
+    const layout = await computeLearningScopeLayout(elk, fixture, 'board', direction)
+    const along = port => direction === 'RIGHT' ? port.y : port.x
+    const middle = (direction === 'RIGHT' ? NODE_HEIGHT : NODE_WIDTH) / 2
+    assert.deepEqual(layout.ports.a.map(along), [middle], `${direction}: one arrow leaves a`)
+    assert.deepEqual(layout.ports.c.map(along), [middle], `${direction}: one arrow enters c; the order edge to x has no port`)
+    assert.deepEqual(layout.ports.x.map(along), [middle], `${direction}: one arrow enters x`)
+    // b carries one arrow in and two out: the two share their side evenly around the middle.
+    const out = layout.ports.b.filter(port => port.side === (direction === 'RIGHT' ? 'EAST' : 'SOUTH')).map(along).sort((p, q) => p - q)
+    assert.equal(out.length, 2)
+    assert.ok(Math.abs(out[0] + out[1] - 2 * middle) < epsilon, `${direction}: two arrows are spread around the middle`)
+    assert.equal(layout.edges.length, 3, 'only the drawn relations are routed')
+    const axis = direction === 'RIGHT' ? 'x' : 'y'
+    assert.ok(layout.positions.c[axis] < layout.positions.x[axis], `${direction}: x still follows the last unit`)
+  }
+})

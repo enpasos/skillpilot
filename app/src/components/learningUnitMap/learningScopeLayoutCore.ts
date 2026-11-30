@@ -91,14 +91,34 @@ export async function computeLearningScopeLayout(
     }
     return false
   }
+  // A constraint that the laid-out edges already imply needs no edge of its own.
   const orderEdges = declaredChildOrderRelations(fixture, scopeId).filter(({ source, target }) => {
-    if (!siblings.has(source) || !siblings.has(target) || reaches(target, source)) return false
+    if (!siblings.has(source) || !siblings.has(target) || reaches(target, source) || reaches(source, target)) return false
     laidOut.get(source)!.add(target)
     return true
   })
   const sourceSide: LayoutPortSide = direction === 'RIGHT' ? 'EAST' : 'SOUTH'
   const targetSide: LayoutPortSide = direction === 'RIGHT' ? 'WEST' : 'NORTH'
   const portSides = new Map<string, LayoutPortSide>()
+  // ELK spreads the ports of a side evenly, so that a single arrow leaves and enters a card at the middle
+  // of its side. An undrawn order edge must therefore take no place of its own there: it ends in the port
+  // of a drawn edge on that side, or, where the side has no drawn edge, in one hidden port.
+  const drawnPorts = new Map<string, string>()
+  for (const edge of edges) {
+    if (!drawnPorts.has(`out:${edge.source}`)) drawnPorts.set(`out:${edge.source}`, edge.sourceHandle)
+    if (!drawnPorts.has(`in:${edge.target}`)) drawnPorts.set(`in:${edge.target}`, edge.targetHandle)
+  }
+  const hiddenPorts = new Map<string, { id: string; side: LayoutPortSide }[]>()
+  const orderPort = (id: string, end: 'out' | 'in') => {
+    const drawn = drawnPorts.get(`${end}:${id}`)
+    if (drawn) return drawn
+    const port = { id: `order-${end}:${id}`, side: end === 'out' ? sourceSide : targetSide }
+    const ports = hiddenPorts.get(id) ?? []
+    if (!ports.some(known => known.id === port.id)) hiddenPorts.set(id, [...ports, port])
+    return port.id
+  }
+  const orderEdgeDefinitions = orderEdges.map(({ source, target }) => ({ id: `order:${source}->${target}`,
+    sources: [orderPort(source, 'out')], targets: [orderPort(target, 'in')] }))
 
   const graph: ElkNode = {
     id: `scope:${scopeId}`,
@@ -129,18 +149,18 @@ export async function computeLearningScopeLayout(
       layoutOptions: { 'elk.portConstraints': 'FIXED_SIDE', 'elk.nodeSize.constraints': '[]',
         ...(id === scope.orientationGoalId && { 'elk.layered.layering.layerConstraint': 'FIRST_SEPARATE' }),
         ...(terminalAssessments.has(id) && { 'elk.layered.layering.layerConstraint': 'LAST' }) },
-      ports: edges.flatMap(edge => {
+      ports: [...edges.flatMap(edge => {
         const portId = edge.source === id ? edge.sourceHandle : edge.target === id ? edge.targetHandle : null
         if (!portId) return []
         const side = edge.source === id ? sourceSide : targetSide
         portSides.set(portId, side)
         return [{ id: portId, width: 0, height: 0, layoutOptions: { 'elk.port.side': side } }]
-      }),
+      }), ...(hiddenPorts.get(id) ?? []).map(port => ({ id: port.id, width: 0, height: 0, layoutOptions: { 'elk.port.side': port.side } }))],
     })),
     edges: [...edges.map(edge => declared.has(edge.id)
       ? { id: edge.id, sources: [edge.sourceHandle], targets: [edge.targetHandle], layoutOptions: { 'elk.layered.priority.direction': '10' } }
       : { id: edge.id, sources: [edge.sourceHandle], targets: [edge.targetHandle] }),
-    ...orderEdges.map(({ source, target }) => ({ id: `order:${source}->${target}`, sources: [source], targets: [target] }))],
+    ...orderEdgeDefinitions],
   }
 
   const result = await elk.layout(graph)
@@ -149,7 +169,7 @@ export async function computeLearningScopeLayout(
   for (const node of result.children ?? []) {
     if (!Number.isFinite(node.x) || !Number.isFinite(node.y)) throw new Error(`Missing ELK position: ${node.id}`)
     positions[node.id] = { x: node.x!, y: node.y! }
-    ports[node.id] = (node.ports ?? []).map(port => {
+    ports[node.id] = (node.ports ?? []).filter(port => portSides.has(port.id)).map(port => {
       if (!Number.isFinite(port.x) || !Number.isFinite(port.y)) throw new Error(`Missing ELK port: ${port.id}`)
       return { id: port.id, x: port.x!, y: port.y!, side: portSides.get(port.id)! }
     })
