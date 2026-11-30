@@ -11,6 +11,13 @@ export interface LearnerMapUnitIdentity {
   key: string
   label?: string
   presentationGroup?: true
+  /** A learning unit declared on the tree node (view format 1.4): its board starts at this own opening. */
+  openingGoalId?: string
+  /** A declared unit's board draws exactly its modelled order (Graph Definition §11.5, `deriveBoardOrder`),
+   * as the board of a course unit does. */
+  boardOrder?: true
+  /** The keys of its declared child units in their order, when it has any. */
+  childUnitKeys?: readonly string[]
 }
 
 /** Declared order between two units: `unit` lies after `after`. */
@@ -395,6 +402,31 @@ export function buildLearnerUnitMapProjection(input: LearnerUnitMapProjectionInp
     if (opening !== undefined) board.orientationGoalId = opening
   }
 
+  // Units declared on view nodes (view format 1.4) keep their tree entry and get the course's board rule:
+  // their own opening first, then their declared child units in their order, then their other goals.
+  const declaredTreeUnitIds = new Set<string>()
+  for (const [nodeId, identity] of units) {
+    if (!identity.boardOrder && identity.openingGoalId === undefined) continue
+    const id = unitEntryIdByKey.get(identity.key)
+    if (id === undefined || !entries[id] || (nodesByKey.get(identity.key)?.length ?? 1) !== 1 || id !== nodeId) continue
+    if (identity.boardOrder) declaredTreeUnitIds.add(id)
+    const board = entries[id]
+    const opening = identity.openingGoalId !== undefined && board.children!.includes(identity.openingGoalId) ? identity.openingGoalId : undefined
+    if (opening !== undefined) {
+      board.orientationGoalId = opening
+      unitOpeningIds[id] = opening
+    }
+    const childIds = (identity.childUnitKeys ?? []).flatMap(key => {
+      const childId = unitEntryIdByKey.get(key)
+      return childId !== undefined && parentOf.get(childId) === id ? [childId] : []
+    })
+    if (!childIds.length) continue
+    const childSetOf = new Set(childIds)
+    board.children = [...opening !== undefined ? [opening] : [], ...childIds,
+      ...board.children!.filter(child => child !== opening && !childSetOf.has(child))]
+    board.declaredChildOrder = true
+  }
+
   // Declared order: accepted only between children of one unit, without cycles.
   const knownKeys = new Set([...[...units.values()].map(identity => identity.key), ...memberUnits.map(unit => unit.key)])
   const orderEdges = new Map<string, Map<string, Set<string>>>() // parent -> earlier -> later
@@ -709,7 +741,7 @@ export function buildLearnerUnitMapProjection(input: LearnerUnitMapProjectionInp
   // its backward mark. A board with a cycle has no such order and keeps every arrow.
   const boardOrderKeys = new Set(memberUnits.filter(unit => unit.boardOrder).map(unit => unit.key))
   for (const [key, boardId] of unitEntryIdByKey) {
-    if (!boardOrderKeys.has(key) || !memberUnitEntryIds.has(boardId)) continue
+    if (!(boardOrderKeys.has(key) && memberUnitEntryIds.has(boardId)) && !declaredTreeUnitIds.has(boardId)) continue
     const board = entries[boardId]
     const relations = scopeRelations[boardId] ?? []
     const forward = relations.filter(relation => !relation.backward)
