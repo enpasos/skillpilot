@@ -21,6 +21,27 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 30. November 2026, 07:13 MEZ – Kurs Lineare Algebra: Einheit U15 zu komplexen Zahlen, Fourier-Reihen und FFT
+
+Teil III bekommt seine letzte Einheit. U15 folgt Vorlesung 24 ab 35:13 und Vorlesung 26. Sie steht nach U14, weil U10 bis U14 komplexe Zahlen schon „in der Fourier-Einheit“ ankündigen; so bleiben diese Texte richtig, und keine Einheit wird umnummeriert. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Entscheidungen.**
+- **Vorbereitungsziel (Product Owner, 30. November 2026):** U15 beginnt mit einem eigenen kurzen Ziel zu komplexen Zahlen. Es behandelt $i$, den konjugierten Wert, den Betrag, die Division, konjugierte Wurzeln und Eigenwerte (auch die von U10 angekündigte Vierteldrehung) und $z^n = 1$ für kleine $n$. Jeder Wert wird durch Ausmultiplizieren geprüft, ohne Winkelfunktionen.
+- **Grenze ohne Analysis und Winkelfunktionen:** Fourier-Reihen werden als lineare Algebra gelehrt. Ein Koeffizient ist das Skalarprodukt mit der Basisfunktion, geteilt durch deren Längenquadrat. Die Integralwerte nennt das Ziel als Tatsachen, keine Aufgabe verlangt ein Integral.
+- **Ziele:** komplexe Zahlen; komplexe Vektoren mit unitären Matrizen; hermitesche Matrizen mit dem in U12 angekündigten Beweis, dass ihre Eigenwerte reell sind; Fourier-Reihen; die Fourier-Matrix; die schnelle Fourier-Transformation (FFT).
+- **Keine Figur:** Das zuerst gezeichnete Bild der achten Einheitswurzeln gibt es so in MITs ZoomNotes; es ist entfernt. Die Lernzielbilder folgen später.
+- **Vorverweise:** Die Hinweise in U11, U13 und U14 sind berichtigt, die zu viel versprachen (Analysis zu Problem Set 10, Abschnitt 8.5, Aufgabe 12; die Exponentialfunktion komplexer Zahlen in Exam 3, Aufgabe 3(b)).
+
+**Zur Sichtung.** Die Einheit hat einen Einstieg, sechs Verständnisziele, ein Deck mit sechs Karten und zwei Abschlussaufgaben zu je 20 Punkten mit Bestehensgrenze 17, die Entwurf bleiben. Die Bewertungsproben und die Nähe zu MIT-Stellen stehen in `unit-15-quality.md`.
+
+**Nachweise.** Gebaut hat Opus, unabhängig geprüft hat Codex (nur lesend). Sein Urteil war „überarbeiten“:
+- Die hermitesche Matrix der Aufgabe 1 war eine Phasenverwandlung einer Matrix aus Problem Set 8; sie ist ersetzt. Die Verwandlungsprüfung vergleicht komplexe Daten jetzt auch nach Phasen $1, -1, i, -i$ je Koordinate: 108 Kursgrößen, kein offener Fall.
+- Beide Bewertungen sind umgebaut: Wer ein Ziel auslässt, kommt auf höchstens 16 von 20 Punkten und fällt durch; zwei kleine Fehler ergeben 18 und bestehen.
+- Fehlende Voraussetzungen (verschiedene Eigenwerte, quadratisches $U$, reelle Signale) sind ergänzt, richtige Wege werden angenommen, eine Lücke im Graphen ist geschlossen.
+Claude hat die neuen Beispiele nachgerechnet. Es bestehen die Formelprüfung (Grenzen 477 und 567), die Einheitenprüfung (19 Einheiten, kein Befund), die Kursprüfung, die Schemata, die Vorlesungsintervalle (46 Links), `ExamLatexStorageConventionsTest` und `MitOcwFrontierWalkthroughTest`. Die Lizenzprüfung gegen 804 Quellen findet nur Vorlesungstitel und Standardschreibweisen.
+
+**Integration offen.** [PR #271](https://github.com/enpasos/skillpilot/pull/271). Er baut auf PR #270 auf und enthält dessen Änderungen, bis #270 gemergt ist.
+
 ## 30. November 2026, 06:46 MEZ – Kurs Lineare Algebra: Prüfungen freigegeben, Lizenz klargestellt
 
 Der Product Owner hat am 30. November 2026 alle Prüfungen freigegeben, die auf ihn warteten („Du hast erstmal meine Freigabe für alle offenen Prüfungen bei mir“). Zur Lizenz folgt er der Empfehlung einer Fable-Prüfung: Der Kurs bleibt unter CC BY 4.0, weil er nach dieser Einschätzung keine Bearbeitung von MIT 18.06 ist. Eine Anfrage bei MIT gibt es vorerst nicht. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
