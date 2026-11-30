@@ -1,8 +1,9 @@
 import React, { useState } from 'react'
-import { Target, Send, Check, Circle, CircleDot, Square, SquareX } from 'lucide-react'
+import { Send, Check, Circle, CircleDot, Square, SquareX } from 'lucide-react'
 import { useTranslation } from '../hooks/useTranslation'
 import { useLanguage } from '../contexts/LanguageContext'
-import type { UiGoal } from '../goalTypes'
+import { learnerGoalPresentationKind, type UiGoal } from '../goalTypes'
+import { getKindLabels, openMarkIcon, statusMarkLabel } from './goalKindMarks'
 import { buildSortedChildrenMap } from '../utils/learnerNavigation/treeSiblingOrder'
 import type { LearningMapFixture } from './learningUnitMap/types'
 import { isMastered, masteryColorClass } from '../goalUiUtils'
@@ -237,6 +238,10 @@ const TreeNode: React.FC<TreeNodeProps> = ({
     ? completionWaivers?.get(goal.id)
     : undefined
   const hasProgress = mastery > 0
+  // A leaf's mark, as on the map: check or active, otherwise what is to be done there; its name says kind and state.
+  const leafKind = learnerGoalPresentationKind(goal)
+  const markLabel = (state: Parameters<typeof statusMarkLabel>[1]) =>
+    statusMarkLabel(getKindLabels(localizedLanguage)[leafKind], state, localizedLanguage)
   const isPlanned = plannedGoals.has(goal.id)
   const isLearnerFocusControl = audience === 'learner'
   const isInPlannedScope = plannedScopeGoalIds.has(goal.id)
@@ -375,13 +380,13 @@ const TreeNode: React.FC<TreeNodeProps> = ({
               }`}
           >
             {directEvidence ? (
-              <Check data-testid="completion-tree-direct-evidence" role="img" aria-label={localizedLanguage === 'en' ? 'Directly demonstrated' : 'Direkt nachgewiesen'} size={16} strokeWidth={3} />
+              <Check data-testid="completion-tree-direct-evidence" role="img" aria-label={markLabel('explicit')} size={16} strokeWidth={3} />
             ) : completionWaiver?.reason === 'assessment' ? (
-              <CompletionWaiverIcon waiver={completionWaiver} language={localizedLanguage} />
+              <CompletionWaiverIcon waiver={completionWaiver} language={localizedLanguage} markLabel={markLabel('implicit')} />
             ) : activeGoalId === goal.id ? (
-              <Send size={16} className="text-amber-500" />
+              <Send size={16} className="text-amber-500" role="img" aria-label={markLabel('active')} />
             ) : (
-              <Target size={16} className={targetIconClassName} />
+              React.createElement(openMarkIcon(leafKind), { size: 16, className: targetIconClassName, role: 'img', 'aria-label': markLabel('open') })
             )}
           </div>
         )}
