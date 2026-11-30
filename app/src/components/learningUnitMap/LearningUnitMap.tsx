@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
 import { createPortal } from 'react-dom'
 import { ArrowDown, ArrowLeft, ArrowRight, ChevronRight, Compass, Expand,
-  Minus, Plus, Search, Waypoints, X } from 'lucide-react'
+  Minus, Plus, Search, X } from 'lucide-react'
 import { Background, BackgroundVariant, MarkerType, MiniMap, ReactFlow, ReactFlowProvider,
   getViewportForBounds, useReactFlow, useStore, type Edge, type Viewport } from '@xyflow/react'
 import '@xyflow/react/dist/style.css'
@@ -14,6 +14,8 @@ import { layoutLearningScope, NODE_HEIGHT, NODE_WIDTH, restartLearningScopeLayou
 import { ElkRoutedEdge } from './ElkRoutedEdge'
 import { mapEntryPath } from './mapEntryPath'
 import { getLearningScopeRelations } from './scopeRelations'
+import { getOutsideConnections } from './outsideConnections'
+import { OutsideConnectionRails } from './OutsideConnectionRails'
 import './learningUnitMap.css'
 
 const nodeTypes = { learningUnit: MapNode }
@@ -145,9 +147,6 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
   const [selection, setSelection] = useState<{ scope: string; id: string } | null>(null)
   const [query, setQuery] = useState('')
   const [searchOpen, setSearchOpen] = useState(false)
-  const [contextTrail, setContextTrail] = useState<string[]>([])
-  const [contextLimit, setContextLimit] = useState(12)
-  const [contextOpen, setContextOpen] = useState(false)
   const searchInput = useRef<HTMLInputElement>(null)
   const gestureTarget = useRef<string | null>(null)
   const gestureOnMap = useRef(true)
@@ -188,8 +187,6 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
     pendingReveal.current = null
     // Local intent supersedes any still-routed baseline while its echo is pending.
     if (command) lastCommand.current = `${command.nonce}:${command.entryId}`
-    setContextTrail([])
-    setContextLimit(12)
     pendingSelectionEcho.current = { entryId: id, nonce: command?.nonce ?? 0,
       baselineKey: command ? `${command.nonce}:${command.entryId}` : null }
     highlight(id)
@@ -200,7 +197,6 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
     if (!entry) return
     if (entry.children?.length) {
       pendingNodeFocus.current = null
-      setContextTrail([])
       setSelection(null)
       enter(id)
     }
@@ -208,10 +204,24 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
   const focusNode = useCallback((id: string, center = false) => {
     if (!visible.has(id)) return
     pendingNodeFocus.current = { id, center }
-    setContextTrail([])
     highlight(id)
     setSearchOpen(false)
   }, [highlight, visible])
+  // A rail entry on another board: like a local selection, its host echo is acknowledged,
+  // never routed again. It only changes the selection; it starts and writes nothing.
+  const jumpTo = useCallback((id: string) => {
+    const path = fixture.entries[id] ? mapEntryPath(fixture, id) : null
+    if (!path || nav.isTransitioning) return
+    const ownerId = path.length > 1 ? path[path.length - 2] : fixture.rootId
+    const baselineKey = command ? `${command.nonce}:${command.entryId}` : null
+    if (baselineKey) lastCommand.current = baselineKey
+    pendingReveal.current = null
+    pendingSelectionEcho.current = { entryId: id, nonce: command?.nonce ?? 0, baselineKey }
+    pendingNodeFocus.current = { id, center: true }
+    setSelection({ scope: ownerId, id })
+    if (ownerId !== nav.scopeId) goToScope(ownerId)
+    onEntrySelect?.(id)
+  }, [fixture, nav.isTransitioning, nav.scopeId, command, goToScope, onEntrySelect])
   const selectSearchResult = useCallback((id: string) => {
     // A borrowed deck or exam opens through its own button. Searching for it
     // positions its node on this board without routing to its home scope.
@@ -331,6 +341,11 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
     })
     return { incoming, outgoing }
   }, [scopeRelations])
+  // Only a selected atomic goal shows its connections to other units.
+  const outside = useMemo(() => selectedId && !fixture.entries[selectedId].children?.length
+    ? getOutsideConnections(fixture, nav.scopeId, selectedId) : null, [fixture, nav.scopeId, selectedId])
+  const railAnchor = selectedId && outside && (outside.needs.length || outside.neededBy.length) && !nav.isTransitioning
+    ? activeLayout?.positions[selectedId] : undefined
   const related = useMemo(() => new Set(selectedId ? [selectedId,
     ...(connections.incoming.get(selectedId) ?? []), ...(connections.outgoing.get(selectedId) ?? [])] : []), [connections, selectedId])
 
@@ -342,15 +357,12 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
     return { id, type: 'learningUnit', position: activeLayout.positions[id],
       ...nodeDimensions, measured: nodeDimensions, draggable: false, selectable: false,
       data: { entry, childCount: entry.children?.length ?? 0,
-        outsideCount: fixture.scopeContext
-          ? new Set(fixture.scopeContext[nav.scopeId]?.[id]?.map(context => context.requiredGoalId)).size
-          : entry.requires.filter(ref => !visible.has(ref)).length,
         ports: activeLayout.ports[id], active: selectedId === id,
         progress: learnerProgress?.[id], activeLearningGoal: activeGoalId === id, unitEntry: id === scope.orientationGoalId, language,
         related: selectedId !== id && related.has(id), muted: !!selectedId && !related.has(id) && !goalAction && !assessmentPeer,
         goalAction,
         onSelect: select, onOpen: open } }
-  }) : [], [activeLayout, fixture, nav.scopeId, scope.orientationGoalId, visible, visibleIds, selectedId, inspected, related, select, open,
+  }) : [], [activeLayout, fixture, nav.scopeId, scope.orientationGoalId, visibleIds, selectedId, inspected, related, select, open,
     learnerProgress, activeGoalId, language, getGoalAction])
 
   const edges = useMemo<Edge[]>(() => activeLayout?.edges.map(edge => {
@@ -393,8 +405,6 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
   }) ?? [], [activeLayout, fixture, selectedId, relationByEndpoints, language])
   const unitOrderRelations = scopeRelations.some(relation => relation.unitOrder || relation.backward)
   const backwardCount = scopeRelations.filter(relation => relation.backward).length
-  const fixtureHasUnitOrder = useMemo(() => Object.values(fixture.scopeRelations ?? {})
-    .some(relations => relations.some(relation => relation.unitOrder || relation.backward)), [fixture])
 
   useEffect(() => {
     if (!active) return
@@ -410,7 +420,6 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
       } else if (event.key === 'Escape') {
         // A consumed Escape must not also close an enclosing dialog.
         if (searchOpen) { event.preventDefault(); setSearchOpen(false); mapSurface.current?.focus({ preventScroll: true }) }
-        else if (contextOpen) { event.preventDefault(); setContextOpen(false) }
         else if (onEscape) { event.preventDefault(); onEscape() }
         else if (selectedId) setSelection(null)
         else goUp()
@@ -418,10 +427,10 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
     }
     window.addEventListener('keydown', keys)
     return () => window.removeEventListener('keydown', keys)
-  }, [active, contextOpen, goUp, locationBarContainer, onEscape, searchOpen, selectedId])
+  }, [active, goUp, locationBarContainer, onEscape, searchOpen, selectedId])
 
   const setGestureTarget = (target: EventTarget | null) => {
-    if (target instanceof Element && target.closest('.react-flow__minimap, .lum-map-controls, .lum-requirement-context')) {
+    if (target instanceof Element && target.closest('.react-flow__minimap, .lum-map-controls, .lum-connections')) {
       gestureOnMap.current = false
       return
     }
@@ -438,23 +447,6 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
     return visibleIds.filter(id => !text || [fixture.entries[id].title, getGoalAction?.(nav.scopeId, id)?.title,
       ...(fixture.entries[id].sourceSections ?? []).map(section => section.title)].some(title => title && plainMapTitle(title).toLocaleLowerCase(language).includes(text)))
   }, [fixture, query, visibleIds, language, nav.scopeId, getGoalAction])
-  const selectedRelations = selectedId ? scopeRelations.filter(relation => relation.source === selectedId || relation.target === selectedId) : []
-  const selectedOutside = selectedId ? fixture.scopeContext?.[nav.scopeId]?.[selectedId] ?? [] : []
-  const contextTitle = (id: string) => fixture.entries[id]?.title ?? fixture.contextGoalTitles?.[id] ?? id
-  const contextTitleText = (id: string) => <MathText text={contextTitle(id)} />
-  // Follow original hidden prerequisites one step at a time. These records are
-  // deliberately never fed back into the board's directed edges or progress.
-  const inspectedContextId = contextTrail[contextTrail.length - 1]
-  const inspectedContext = inspectedContextId ? fixture.getRequirementContext?.(inspectedContextId) ?? [] : []
-  const explainRequirements = (requirements: typeof selectedOutside) => requirements.slice(0, contextLimit).map((requirement, index) =>
-    <div className="lum-requirement-row" key={`${requirement.dependentGoalId}:${requirement.requiredGoalId}:${requirement.authoredOnGoalId ?? ''}:${index}`}>
-      <p><strong>{contextTitleText(requirement.dependentGoalId)}</strong> {label('benötigt', 'requires')} <strong>{contextTitleText(requirement.requiredGoalId)}</strong>.</p>
-      <small>{requirement.inherited ? `${label('Übernommen', 'Inherited')}${requirement.authoredOnGoalId ? ` ${label('aus', 'from')} „${plainMapTitle(contextTitle(requirement.authoredOnGoalId))}“` : ` ${label('aus vorhandenen Voraussetzungen', 'from existing prerequisites')}`}. ` : ''}
-        {requirement.sourceGoalIds.length} {label(`atomare Vorbereitung${requirement.sourceGoalIds.length === 1 ? '' : 'en'}`, `atomic prerequisite${requirement.sourceGoalIds.length === 1 ? '' : 's'}`)}{requirement.unresolved ? label(' · Quelldaten unvollständig', ' · incomplete source data') : ''}.</small>
-      {fixture.getRequirementContext && contextTrail.length < 8 && !contextTrail.includes(requirement.requiredGoalId)
-        && <button type="button" onClick={() => { setContextLimit(12); setContextTrail(current => [...current, requirement.requiredGoalId]) }}>{label('Vorbereitung ansehen:', 'Inspect prerequisites:')} {contextTitleText(requirement.requiredGoalId)}</button>}
-    </div>)
-
   const locationBar = <div className={`lum-location-bar${toolbar ? ' lum-location-bar--toolbar' : ''}${locationBarContainer ? ' lum-location-bar--hosted' : ''}`}>
       <button type="button" className="lum-back" disabled={nav.path.length === 1 || nav.isTransitioning}
         onClick={goUp} title={label('Eine Ebene auftauchen · Shift + Doppelklick', 'Go up one level · Shift + double-click')} aria-label={label('Eine Ebene auftauchen', 'Go up one level')}><ArrowLeft size={17} /></button>
@@ -489,11 +481,6 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
           aria-label={label('Lernrichtung drehen', 'Rotate learning direction')} title={direction === 'RIGHT' ? label('Von links nach rechts · zum Drehen klicken', 'Left to right · click to rotate') : label('Von oben nach unten · zum Drehen klicken', 'Top to bottom · click to rotate')}>
           {direction === 'RIGHT' ? <ArrowRight size={17} /> : <ArrowDown size={17} />}
         </button>}
-        {fixture.scopeRelations && <button type="button" className="lum-context-toggle" data-testid="learning-map-requirement-toggle"
-          aria-expanded={contextOpen} aria-controls="lum-requirement-context" onClick={() => setContextOpen(open => !open)}
-          aria-label={label('Verbindungen und Voraussetzungen', 'Connections and prerequisites')} title={label('Verbindungen und Voraussetzungen', 'Connections and prerequisites')}>
-          <Waypoints size={16} />
-        </button>}
       </div>
       {toolbar && <div className="lum-toolbar">{toolbar}</div>}
     </div>
@@ -527,43 +514,6 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
         {headingMode === 'standard' && <div className="lum-map-summary"><h1>{scopeTitle}</h1>
           <span>{visibleIds.length} Bereiche · {activeLayout?.edges.length ?? '…'} Verbindungen</span>
         </div>}
-        {fixture.scopeRelations && contextOpen && <aside id="lum-requirement-context" className="lum-requirement-context" data-testid="learning-map-requirement-context"
-          aria-label={label('Verbindungen und Voraussetzungen', 'Connections and prerequisites')}>
-          <div className="lum-requirement-head">
-            <strong>{label('Verbindungen und Voraussetzungen', 'Connections and prerequisites')}{selectedId ? <> · {contextTitleText(selectedId)}</> : ''}</strong>
-            <button type="button" aria-label={label('Schließen', 'Close')} onClick={() => setContextOpen(false)}><X size={15} /></button>
-          </div>
-          <div className="lum-requirement-body">
-            <p>{label('Pfeile führen von der Vorbereitung zur Anwendung. Gestrichelte Pfeile fassen einzelne Anforderungen zusammen; sie beschreiben Zusammenhänge zwischen Bereichen.', 'Arrows lead from preparation to application. Dashed arrows summarize individual requirements and provide context between sections.')}</p>
-            {fixtureHasUnitOrder && <p>{label('Zwischen zwei Einheiten zeigt ein durchgezogener Pfeil die erklärte Reihenfolge: Die eine Einheit kommt nach der anderen. Ein rot gepunkteter Pfeil ist ein Rückgriff: Ziele einer Einheit brauchen Ziele aus einer Einheit, die erst danach kommt.',
-              'Between two units, a solid arrow shows the declared order: one unit comes after the other. A red dotted arrow is a backward dependency: goals of one unit need goals from a unit that only comes later.')}</p>}
-            {inspectedContextId ? <>
-              <button type="button" onClick={() => { setContextLimit(12); setContextTrail(current => current.slice(0, -1)) }}>{label('Zurück', 'Back')}</button>
-              <h2>{label('Vorbereitung von', 'Prerequisites for')} {contextTitleText(inspectedContextId)}</h2>
-              {explainRequirements(inspectedContext)}
-              {!inspectedContext.length && <p>{label('Keine weiteren Voraussetzungen in den verfügbaren Quelldaten.', 'No further prerequisites in the available source data.')}</p>}
-            </> : <>
-              {selectedRelations.slice(0, contextLimit).map(relation => <div key={`${relation.source}:${relation.target}`}>
-                <h2>{contextTitleText(relation.source)} → {contextTitleText(relation.target)}{relation.kind === 'studyRecommendation' ? label(' · Empfohlene Lernreihenfolge', ' · Recommended study order')
-                  : relation.kind === 'unitEntry' || relation.kind === 'guidedStudy' ? label(' · Geführter Lernweg', ' · Guided learning')
-                  : relation.backward ? label(' · Rückgriff', ' · Backward dependency')
-                  : relation.unitOrder === 'declared' ? label(' · Erklärte Reihenfolge', ' · Declared order')
-                    : relation.unitOrder === 'derived' ? label(' · Noch nicht erklärte Abhängigkeit', ' · Dependency not declared yet')
-                      : relation.kind === 'summary' ? label(' · Zusammenfassung', ' · Summary') : ''}</h2>
-                {explainRequirements(relation.provenance)}
-              </div>)}
-              {selectedOutside.length > 0 && <><h2>{label('Vorbereitung außerhalb dieser Ebene', 'Prerequisites outside this level')}</h2>{explainRequirements(selectedOutside)}</>}
-              {selectedId && !selectedRelations.length && !selectedOutside.length && <p>{label('Keine Verbindungen außerhalb dieses Bereichs in dieser Ebene.', 'No connections outside this section at this level.')}</p>}
-              {!selectedId && <p>{label('Wähle einen Bereich oder ein Lernziel, um die Herkunft seiner Voraussetzungen zu sehen.', 'Select a section or learning goal to inspect the origin of its prerequisites.')}</p>}
-              {selectedId && fixture.getRequirementContext && <button type="button" onClick={() => {
-                setContextLimit(12); setContextTrail([selectedId])
-              }}>{label('Ursprüngliche Voraussetzungen ansehen', 'Inspect original prerequisites')}</button>}
-            </>}
-            {(inspectedContextId ? inspectedContext.length > contextLimit : selectedRelations.length > contextLimit
-              || selectedOutside.length > contextLimit || selectedRelations.some(relation => relation.provenance.length > contextLimit))
-              && <button type="button" onClick={() => setContextLimit(value => value + 12)}>{label('Weitere Einträge anzeigen', 'Show more entries')}</button>}
-          </div>
-        </aside>}
         <div ref={mapSurface} tabIndex={-1} className={`lum-flow lum-flow--${nav.phase}`} onDoubleClickCapture={event => {
           if (!event.shiftKey) return
           event.preventDefault()
@@ -581,6 +531,8 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
             proOptions={{ hideAttribution: true }} preventScrolling>
             <Background variant={BackgroundVariant.Dots} gap={24} size={0.65} color="#e3e6e9" />
           </ReactFlow>
+          {outside && railAnchor && <OutsideConnectionRails key={selectedId} connections={outside} anchor={narrowScreen ? null : railAnchor}
+            learnerProgress={learnerProgress} activeGoalId={activeGoalId} language={language} onJump={jumpTo} />}
         </div>
         {layoutError && <div className="lum-layout-error" role="alert" data-testid="learner-map-layout-error"><p>{layoutError}</p>
           <button type="button" onClick={() => { restartLearningScopeLayoutWorker(); setLayoutError(null); setLayoutAttempt(value => value + 1) }}>{label('Erneut versuchen', 'Try again')}</button>
@@ -597,14 +549,17 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
           </div>
           <div className="lum-map-footer">
             {unitOrderRelations && <span className="lum-order-legend" data-testid="learning-map-order-legend">
-              <span><i className="lum-legend-line lum-legend-line--declared" />{label('erklärte Reihenfolge', 'declared order')}</span>
+              <span title={label('Zwischen zwei Einheiten zeigt ein durchgezogener Pfeil die erklärte Reihenfolge: Die eine Einheit kommt nach der anderen.',
+                'Between two units, a solid arrow shows the declared order: one unit comes after the other.')}>
+                <i className="lum-legend-line lum-legend-line--declared" />{label('erklärte Reihenfolge', 'declared order')}</span>
               <span title={label('Lernziele am Ende des Pfeils brauchen Lernziele an seinem Anfang. Zwischen zwei Einheiten ist dafür noch keine Reihenfolge erklärt.',
                 'Goals at the end of the arrow need goals at its start. Between two units, no order has been declared for this yet.')}>
                 <i className="lum-legend-line lum-legend-line--derived" />{label('Bedarf der Lernziele', 'need of the goals')}</span>
               {backwardCount > 0 && <span className="lum-legend-backward" title={label('Früheres braucht Späteres: Ein Ziel braucht ein Ziel aus einer Einheit, die nach seiner eigenen Einheit kommt.', 'Earlier needs later: a goal needs a goal from a unit that comes after its own unit.')}>
                 <i className="lum-legend-line lum-legend-line--backward" />{backwardCount} {label(backwardCount === 1 ? 'Rückgriff' : 'Rückgriffe', backwardCount === 1 ? 'backward dependency' : 'backward dependencies')}</span>}
             </span>}
-            <span className="lum-map-hint">{direction === 'RIGHT' ? '→' : '↓'} {label('Vorbereitung zur Anwendung', 'Preparation to application')}<span> · {label('Doppelklick hinein · Shift + Doppelklick heraus', 'Double-click in · Shift + double-click out')}</span></span>
+            <span className="lum-map-hint" title={label('Pfeile führen von der Vorbereitung zur Anwendung. Gestrichelte Pfeile fassen einzelne Anforderungen zusammen; sie beschreiben Zusammenhänge zwischen Bereichen.',
+              'Arrows lead from preparation to application. Dashed arrows summarize individual requirements and provide context between sections.')}>{direction === 'RIGHT' ? '→' : '↓'} {label('Vorbereitung zur Anwendung', 'Preparation to application')}<span> · {label('Doppelklick hinein · Shift + Doppelklick heraus', 'Double-click in · Shift + double-click out')}</span></span>
           </div>
           {showMinimap && <MiniMap pannable zoomable style={{ width: narrowScreen ? 100 : 144, height: narrowScreen ? 44 : 56 }}
             nodeColor="#d5e1ec" nodeStrokeColor="#9db2c4" nodeBorderRadius={2}

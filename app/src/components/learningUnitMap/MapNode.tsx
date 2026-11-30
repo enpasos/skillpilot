@@ -1,5 +1,5 @@
 import React from 'react'
-import { ArrowDownRight, Check, Layers3, Link2, Send, Target } from 'lucide-react'
+import { ArrowDownRight, Check, Layers3, Send, Target } from 'lucide-react'
 import { Handle, Position, useUpdateNodeInternals, type Node, type NodeProps } from '@xyflow/react'
 import type { LearningEntryProgress, LearningMapEntry } from './types'
 import type { LayoutPort } from './layoutLearningScope'
@@ -12,7 +12,6 @@ export type LearningMapGoalAction = { title: string; context?: string; label: st
 export type MapNodeData = {
   entry: LearningMapEntry
   childCount: number
-  outsideCount: number
   ports: LayoutPort[]
   active: boolean
   related: boolean
@@ -58,7 +57,7 @@ function entryPresentation(entry: LearningMapEntry, childCount: number, progress
 }
 
 export const MapNode = React.memo(function MapNode({ data }: NodeProps<LearningFlowNode>) {
-  const { entry, childCount, outsideCount, ports, active, related, muted, progress, activeLearningGoal,
+  const { entry, childCount, ports, active, related, muted, progress, activeLearningGoal,
     goalAction, onSelect, onOpen } = data
   const updateNodeInternals = useUpdateNodeInternals()
   React.useLayoutEffect(() => {
@@ -95,9 +94,6 @@ export const MapNode = React.memo(function MapNode({ data }: NodeProps<LearningF
       <span className="is-explicit" style={{ width: `${(progress?.explicitRatio ?? explicit / total) * 100}%` }} />
       <span className="is-implicit" style={{ width: `${(progress?.implicitRatio ?? implicit / total) * 100}%` }} />
     </div>}
-    {outsideCount > 0 && <span className="lum-context-count" title={`${outsideCount} ${english ? 'prerequisites outside this level' : 'Voraussetzungen außerhalb dieser Ebene'}`}>
-      <Link2 size={11} /><span className="lum-sr-only">{outsideCount} {english ? 'prerequisites outside this level' : 'Voraussetzungen außerhalb dieser Ebene'}</span>
-    </span>}
     {expandable && <button type="button" className="lum-node-open nodrag" onClick={event => {
       event.stopPropagation()
       if (!event.shiftKey) onOpen(entry.id)
