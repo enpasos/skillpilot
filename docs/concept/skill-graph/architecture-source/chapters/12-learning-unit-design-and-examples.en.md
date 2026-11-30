@@ -181,7 +181,7 @@ Subject trials are particularly important in three places. Do task and rubric ac
 ### Short Design Sheet {#sec:sga-ud-sheet anchors="7-short-design-sheet"}
 
 1. Which question invites curiosity? What should learners be able to do independently, and at what level?
-2. Which goals and required children belong to the unit? Where can it meaningfully begin and end? Do unit order, canonical prerequisites, knowledge context and learning placement fit the relevant views?
+2. Which goals and required children belong to the unit? Where can it meaningfully begin and end? Do unit order, canonical prerequisites, knowledge context and learning placement fit the relevant views? Does each declared `after` rest on demand between its two units, or on a didactic reason recorded in a quality card ([Graph Definition §11.5](repo:docs/concept/skill-graph/learning-unit-progression.md#sec-declared-unit-order))?
 3. How does the coach explain a new idea? What can they demonstrate, and how can learners try it with decreasing support?
 4. Which required performances and valid prior results are visible before a direct attempt? Which concrete task demands the promised decision in an integrated situation?
 5. Which sample answer must pass, and which must fail despite correct incidental calculations? Does the version justify each proposed atomic planning effect? What may the overall judgment leave open?

@@ -21,6 +21,22 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 30. November 2026, 16:54 MEZ – Die Reihenfolge einer Fläche: eine Regel für Daten, Lernkarte und Lernzielbuch
+
+Der Product Owner hat am 30. November 2026 an seinem Beispiel festgehalten: A = U3, C = U5, B = das verbindende Ziel „Solve through an invertible factor without multiplying out“; C kommt nach A, b braucht a ∈ A und c ∈ C, also kommt B nach A und nach C, und wegen transitiver Minimalität wird nur „B after C“ modelliert. Er wollte das als harte mathematische Regel mit deterministischer Prüfung. Fable 5.2 hat sie formuliert und gebaut; der Product Owner hat die Entscheidungen bestätigt. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Entscheidungen.**
+- **Die Regel je Fläche P:** Knoten sind die Kindeinheiten und die eigenen Ziele von P. Der Bedarf $D_P$ wird aus `requires` auf die Knoten gehoben, $A_P$ ist die erklärte Reihenfolge (`after` zwischen Kindeinheiten), $S_P$ stellt die Eröffnung an den Anfang. Die Reihenfolge der Fläche ist $\le_P = (A_P \cup D_P \cup S_P)^*$; modelliert und gezeichnet wird ihr Hasse-Diagramm $H_P$. Gefordert: zyklenfrei (neue Prüfung `LU-E2`), Bedarf zwischen Einheiten durch `after` gedeckt (E3), `after` transitiv reduziert (E4).
+- **Abgeleitet, nicht geschrieben:** Die Reihenfolge eigener Ziele entsteht aus `requires`; kein neues Feld.
+- **Lernkarte:** Kursflächen zeichnen genau $H_P$, durchgezogen; Pfeile, die schon aus anderen folgen, entfallen (Teil I 14 → 13, Teil II 11 → 10, Teil III 13 → 11). Pfeile treffen die Kästchen mittig. Kartenstapel bekommen vorerst keinen Platz in der Reihenfolge, einfache Flächen keine Pfeile von der Eröffnung.
+- **Lernzielbuch:** `GBU-011` verlangt, dass die Seiten jeder Fläche der Reihenfolge folgen; das Kursbuch erfüllt es.
+- **Gymnasium:** Die Regel läuft nur als Bericht (`npm --prefix app run report:board-order`); Karten und Bäume bleiben unverändert. Hessen: Mathematik 8 mitgemeinte Pfeile, Physik 69, dazu 1 Zyklus und 9 nicht gedeckte Bedarfe.
+- **Graph-Definition:** Der Abschnitt „Die Reihenfolge einer Fläche“ (§11.5) und die Beschreibung der Lernkarte (§6.3) führen die Regel in mathematischer Schreibweise mit dem Beispiel des Product Owners, dazu verschachtelte Einheiten im Kurs, `LU-E2` und `GBU-011` in den Registern.
+
+**Nachweise.** Gebaut hat Fable 5.2. Es bestehen die Tests der Regel (das Beispiel in sechs Varianten, Zyklen mit Beleg), `test:learning-unit-contracts` (0 Befunde im Kurs auf 21 Flächen), die Suiten der Lernkarte mit Browserprüfung, die Layoutprüfung (Pfeile mittig), die Kapitelprojektion des Lernzielbuchs, Lint und Typprüfung. Der Vergleich aller 190 Mathematik- und Physiksichten zeigt keine Änderung an Karten, Bäumen, Kartenstapeln und Layouts. Alle neun verbindenden Ziele des Kurses brauchen über die Hülle Ziele aus mindestens zwei Einheiten.
+
+**Integration offen.** [PR #281](https://github.com/enpasos/skillpilot/pull/281).
+
 ## 30. November 2026, 16:04 MEZ – Lernkarte: drei Titelzeilen und einheitlich höhere Kästchen
 
 Der Product Owner wollte drei Zeilen für die Titel in der Lernkarte und einheitlich etwas höhere Kästchen. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.

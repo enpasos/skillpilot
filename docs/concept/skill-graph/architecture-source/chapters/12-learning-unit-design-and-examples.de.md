@@ -181,7 +181,7 @@ Fachliche Erprobung ist insbesondere an drei Stellen nötig. Verlangen Aufgaben 
 ### Kurzes Entwurfsblatt {#sec:sga-ud-sheet anchors="7-short-design-sheet"}
 
 1. Welche Frage weckt Interesse? Was soll die Person am Ende auf welchem Niveau selbstständig meistern?
-2. Welche Ziele und Pflichtkinder gehören zur Einheit? An welcher Stelle kann sie fachlich sinnvoll beginnen und enden? Stimmen Einheitsfolge, kanonische Voraussetzungen, Wissenskontext und Lernort in den betreffenden Sichten?
+2. Welche Ziele und Pflichtkinder gehören zur Einheit? An welcher Stelle kann sie fachlich sinnvoll beginnen und enden? Stimmen Einheitsfolge, kanonische Voraussetzungen, Wissenskontext und Lernort in den betreffenden Sichten? Beruht jedes erklärte `after` auf Bedarf zwischen seinen beiden Einheiten oder auf einem didaktischen Grund, der in einer Qualitätskarte festgehalten ist ([Graph-Definition §11.5](repo:docs/concept/skill-graph/learning-unit-progression.md#sec-declared-unit-order))?
 3. Wie erklärt der Coach einen neuen Gedanken, was kann er vormachen und woran können Lernende ihn mit abnehmender Hilfe erproben?
 4. Welche erforderlichen Leistungen und gültigen Vorleistungen sieht eine Person vor dem Direktversuch? Welche konkrete Aufgabe verlangt die versprochene Entscheidung im Zusammenspiel?
 5. Welche Beispielantwort muss bestehen, welche trotz richtiger Nebenrechnungen scheitern? Rechtfertigt die Fassung jede vorgeschlagene atomare Planungswirkung? Was darf für das Gesamturteil offenbleiben?

@@ -26,7 +26,7 @@ A simplified example with two content goals shows how the graph represents a lea
 
 **Proposed edge rule.** Every atomic goal the unit owns, apart from orientation goals, reaches its motivation goal along a prerequisite path. This also applies to exercises represented as own goals. The motivation goal requires no content goals. Direct references to it come from within its unit. Starting from the other prerequisites, a tool adds the desired connections and writes direct motivation edges only where no other path provides the connection. This lets the first content goal require both the opening and prior knowledge from a child unit or another subject. The complete graph must be acyclic and transitively minimal.
 
-**Nested units.** A learner starting the parent and then descending into a child on the guided path encounters both openings in that order. When entering the child directly, its own opening explains the connection to the parent in one sentence. This adds no prerequisite between the two orientation goals. Pure groupings show their location and children. Assessments may be attempted directly. After leaving before submission, guided study resumes with the chosen unit’s outstanding opening.
+**Nested units.** A learner starting the parent and then descending into a child on the guided path encounters both openings in that order and keeps the parent as focus, with or without Autopilot. When entering the child directly, its own opening explains the connection to the parent in one sentence, and the child becomes the focus. This adds no prerequisite between the two orientation goals. Pure groupings show their location and children. Assessments may be attempted directly. After leaving before submission, guided study resumes with the chosen unit’s outstanding opening.
 
 The unit boundary follows a meaningful conceptual transition. A few well-founded prerequisites can support such a transition. A questionable edge is reviewed on its subject-matter merits independently of the desired grouping. The [design criteria](repo:docs/concept/skill-graph/learning-unit-design-and-examples.md) give examples.
 
@@ -62,6 +62,12 @@ The entry in the placement layer references the cluster and carries the learning
 **Implementation status.** The three subject units in [package contract 1.2](repo:contracts/curriculum-package/v1.2/README.md) use `learningUnitsV1`. E.1 and its free-fall child identify their own canonical orientation through `unit.orientationGoalId`, available from [unit material version 2](repo:contracts/unit-learning-material/v2/material.schema.json) on. Existing version 1 materials remain readable. The validator checks R1, R3 and unique assignment through `own`, among other requirements. The [stage-plan foundation](repo:contracts/curriculum-package/v1.3/README.md) is separate. Before a subject-wide anchor is replaced, the route checks must recognise unit openings within the relevant scope.
 
 Introduction of the new unit structure follows measurement F8. F9 to F13 include package representation, validation and the learning runtime. Subject-matter repairs to goals, prerequisites and assessments under K1 to K13 can proceed in parallel with current independent evidence. Changing a goal listed in the frozen V9 registry ends the historical review transfer for that goal.
+
+#### Nested Units in a Course {#sec:nested-course-units}
+
+**Built on 30 November 2026.** A course whose own data place every atomic goal in exactly one learning unit (`learningUnitCoverage: "complete"`) may nest its units. A unit that names a `parentUnitId` lies inside its parent at any depth. A parent owns goals of its own beside its child units. The learner map and the goal tree show a parent's own opening first, then its child units in their declared `order`, then its other own goals, such as integrating goals, the deck and the part exam. A parent's progress counts every atom of its total scope $T(U)$ (Equation~@eqref{eq:unit-targets}); no unit result is stored. A [learning-goal book](repo:docs/concept/skill-graph/learning-goal-book-and-evidence-review-pipeline.md#sec-sga-gb-bookmodel) built from such units has one chapter per unit at any depth, in the same declared order.
+
+At the start, a course whose units own all its goals offers only its top-level units; every unit stays reachable as a navigation option. Guided descent and direct entry follow Section~@ref{sec:unit-claims}. A course may itself be one unit. The Linear Algebra course aligned with MIT 18.06 is the unit `course` with the opening “Start Linear Algebra”. It contains U0 and Parts I to III, which contain U1 to U6b, U7 to U10 and U11 to U15. Its learner map opens directly on the course board, and the coach begins with this one opening before offering U0 and the three parts. The Gymnasium maps keep the sections of the Land views as stand-ins until their units are declared.
 
 ### Completion Without Additional Stored Unit Mastery {#sec:unit-completion}
 
@@ -114,13 +120,41 @@ Figure~@ref{fig:orientation-outcome} shows how an open assessment or memory goal
 | E4 Sparse | Among the children of the same unit, no declared `after` follows already from the other `after` declarations there. Canonical and Land structures are checked separately. |
 :::
 
-For E2, inspect the children of each unit, including the children of the imaginary root. Child $X$ depends on child $Y$ if $X$ declares `after` $Y$ or an atom in $X$ requires one in $Y$. This graph must be acyclic at every level. To see why this is a separate check, take $a\to b\to c$. The learning order is $c,b,a$. If $a$ and $c$ belong to one unit and $b$ to another, learners must leave the first unit and return to it later. The grouping then needs subject review.
+For E2, inspect the children of each unit, including the children of the imaginary root. Child $X$ depends on child $Y$ if $X$ declares `after` $Y$ or an atom in $X$ requires one in $Y$. This graph must be acyclic at every level; Section~@ref{sec:declared-unit-order} states it as the order of a board. To see why this is a separate check, take $a\to b\to c$. The learning order is $c,b,a$. If $a$ and $c$ belong to one unit and $b$ to another, learners must leave the first unit and return to it later. The grouping then needs subject review.
 
 E3 checks the order against the goals’ actual prerequisites. E4 checks each hierarchy separately for redundant ordering. A subject order can still be needed even when two years already follow the same order in a Land plan. Minimality of atomic prerequisites has its own check (G17).
 
 :::principle {title="Selection Among Reachable Goals"}
 `after` orders suggestions among already reachable goals. Explicit learner choice and the dated learning plan retain priority. Focus rules and direct assessment access continue to apply. B9 thereby supersedes the former access profile `GD-U14` with `Open` and `Cleared`.
 :::
+
+#### The Order of a Board {#sec:declared-unit-order}
+
+A **board** is a unit $P$ with its children $N(P)=\Children(P)\cup\Own(P)$ (Section~@ref{sec:unit-own-children}); the children of the imaginary root form a board too. $T(n)$ is the set of atoms beneath a child $n$, with $T(g)=\{g\}$ for an own goal $g$. Four relations on $N(P)$ generate the order of the board:
+
+:::equation {#eq:board-order}
+\begin{aligned}
+D_P &= \{(m,n)\mid m\neq n,\ \exists a\in T(n),\,b\in T(m):(a,b)\in\Rat\},\\
+A_P &= \{(m,n)\mid n\ \mathrm{after}\ m\},\\
+S_P &= \{o\}\times\bigl(N(P)\setminus\{o\}\bigr),\\
+Z(P) &= \{g\in\Own(P)\setminus\{o\}\mid \nexists c\in\Children(P):(g,c)\in(A_P\cup D_P)^{+}\},\\
+C_P &= \Children(P)\times Z(P),\\
+{\le_P} &= (A_P\cup D_P\cup S_P\cup C_P)^{*},\\
+H_P &= \{(m,n)\mid m<_P n,\ \nexists k: m<_P k<_P n\}.
+\end{aligned}
+:::
+
+$D_P$ is the **lifted demand**: a requirement between goals of two different children counts between these children. $A_P$ is the **declared order**, authored between child units only. $S_P$ puts the unit's own opening $o$ first as a rule, without demand; it is empty unless the unit has exactly one own opening. $Z(P)$ holds the **closing goals**: the own goals, other than the opening, that no child unit follows through declared order and demand. $C_P$ puts every child unit before them, again as a rule. $X^{*}$ is the reflexive and transitive closure. $\le_P$ is the **board order**. Its Hasse diagram $H_P$ is the **modelled order**: the pairs with nothing between them. The order of an own goal is derived, and no field stores it.
+
+The rules read as follows on a board. E2 holds when $A_P\cup D_P\cup S_P\cup C_P$ has no cycle; $\le_P$ is then a partial order. $C_P$ closes no cycle of its own, because a goal that a child unit needs is no closing goal. E3 holds when demand between two child units follows from the declared order alone. E4 holds when no pair of $A_P$ follows from the others. A pair that follows from a longer path is neither declared nor drawn: exactly $H_P$ is modelled. Direct requirements suffice for $D_P$. Where every board is acyclic, a chain of requirements between two goals of $T(P)$ stays inside $T(P)$, since a goal outside would close a cycle on the board where the chain leaves and returns. Demand lifted from $\Rat^{+}$ therefore already lies in $\le_P$.
+
+**Example of demand.** On the board of Part I of the Linear Algebra course, let A be U3, C be U5 and B the integrating goal “Solve through an invertible factor without multiplying out”, an own goal of the part. C comes after A through the declared steps from U3 to U4 and from U4 to U5. B requires a goal of A and a goal of C, so B comes after A and after C. Because A already precedes C, “B after A” follows from the path through C. Of these two only “B after C” would be modelled. B is also a closing goal of the part, and U6 and U6b come after U5. So B hangs on the last unit U6b, and “B after C” follows too.
+
+**Example of the closing rule.** On the board of Part II the goal “Measure areas and volumes with the orthogonal vectors of Gram–Schmidt” requires a goal of U8 and a goal of U9 “Determinants”, and no goal of the last unit U10. Demand alone would hang it on U9, which would then have two arrows. As a closing goal it comes after every unit of the part. It hangs on U10, “after U9” follows from the declared step from U9 to U10, and exactly one arrow leaves U9.
+
+**Built for course units on 30 November 2026.** A learning unit in `programUnits` may list the sibling units it comes `after`: units with the same `parentUnitId`, or both at the top level. The unit validator rejects unknown, self, duplicate, non-sibling, cyclic and transitively redundant entries and an `order` that is not a topological order of `after` (`LU-ORDER`). On every board of a landscape with learning units, also among its top-level units, it reports each cycle of declared order, lifted demand, opening rule and closing rule with a `requires` that lies on it (`LU-E2`). Where a set of siblings declares `after`, it also rejects demand between them that runs against the order or that the order does not cover (`LU-E3`). A set of siblings without `after` is not yet checked against E3. The learning-goal book refuses an `after` that names no sibling or contradicts `order` (`GBU-010`), and a page order that is not a linear extension of $\le_P$ on every board (`GBU-011`). One function derives $D_P$, $\le_P$ and $H_P$ for the validator, the book and the learner map ([source](repo:app/src/utils/boardOrder.ts)). B9 holds: `after` changes neither frontier, mastery nor access. Composition views express the same concept as `structure.childOrder.after` pairs of direct structure children ([schema](repo:contracts/composition-view/v1.2/composition-view.schema.json)). Package contract 1.2 does not carry `after` yet, so a 1.2 package build of a landscape with `after` fails closed until a later package version adds the field.
+
+An `after` without demand between its two units needs a didactic reason, such as the order of the lectures or the course plan, recorded in a quality card. The Linear Algebra course declares 16 steps: three among U0 and the parts, six in Part I, three in Part II and four in Part III. Three steps carry no direct demand: U3 to U4 and U11 to U12 follow the lectures, U14 to U15 the course plan. The [Part I card](repo:curricula/US/MIT_OCW/18.06-aligned/part-1-quality.md) justifies each of its steps. All 21 boards of the course are acyclic, and the learner map draws $H_P$ on each of them (Section~@ref{sec:goal-tree-learner-map}). For the Gymnasium the rule runs as a report only (`report:board-order`). On 30 November 2026 it names, on the maps of the 20 Hessian views, 16 implied arrows in Mathematics and 204 in Physics, 407 and 221 steps of the closing rule that have no arrow, one cycle and nine demands between units that the declared order does not cover.
 
 #### “Unit by unit” learning mode. {#sec:unit-by-unit}
 

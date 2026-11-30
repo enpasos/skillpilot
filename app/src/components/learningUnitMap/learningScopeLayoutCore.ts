@@ -26,6 +26,33 @@ function sectionPoints(sections: ElkEdgeSection[]): LayoutPoint[] {
     .map(point => ({ x: point.x, y: point.y }))
 }
 
+/**
+ * The layer of each card when it stands directly behind the last card it follows: 0 without a
+ * predecessor, otherwise one more than its latest predecessor. `null` when the relations have a cycle.
+ */
+function layersBehindPredecessors(ids: readonly string[], relations: readonly { source: string; target: string }[]): Map<string, number> | null {
+  const predecessors = new Map<string, string[]>(ids.map(id => [id, []]))
+  for (const { source, target } of relations) predecessors.get(target)!.push(source)
+  const layers = new Map<string, number>()
+  const open = new Set<string>()
+  const layerOf = (id: string): number | null => {
+    const known = layers.get(id)
+    if (known !== undefined) return known
+    if (open.has(id)) return null
+    open.add(id)
+    let layer = 0
+    for (const predecessor of predecessors.get(id)!) {
+      const before = layerOf(predecessor)
+      if (before === null) return null
+      layer = Math.max(layer, before + 1)
+    }
+    open.delete(id)
+    layers.set(id, layer)
+    return layer
+  }
+  return ids.every(id => layerOf(id) !== null) ? layers : null
+}
+
 /** Pure graph/route boundary shared by the real Worker and geometry checks. */
 export async function computeLearningScopeLayout(
   elk: Pick<ELK, 'layout'>,
@@ -91,11 +118,28 @@ export async function computeLearningScopeLayout(
     }
     return false
   }
-  const orderEdges = declaredChildOrderRelations(fixture, scopeId).filter(({ source, target }) => {
-    if (!siblings.has(source) || !siblings.has(target) || reaches(target, source)) return false
+  // A constraint that the laid-out edges already imply adds nothing.
+  const orderConstraints = declaredChildOrderRelations(fixture, scopeId).filter(({ source, target }) => {
+    if (!siblings.has(source) || !siblings.has(target) || reaches(target, source) || reaches(source, target)) return false
     laidOut.get(source)!.add(target)
     return true
   })
+  // The remaining constraints fix layers and must never become edges of the laid-out graph. An edge needs
+  // a port: a port of its own takes a place on the card's side and pushes a single arrow off the middle,
+  // and a port shared with a drawn arrow makes ELK route both as one line with a common trunk, which shows
+  // connections that do not exist. So each card gets its layer here, directly behind the last card it
+  // follows through a drawn relation or a constraint, and ELK receives the layers as partitions, which
+  // order the layers and leave ports and routes to the drawn relations alone. The two layer rules ELK
+  // would otherwise apply itself are part of these layers, because ELK cannot combine them with
+  // partitions: the unit's opening stands alone in the first layer, and terminal assessments stand in the
+  // last. Drawn relations with a cycle have no such layers; that board is laid out by its drawn relations.
+  const opening = scope.orientationGoalId !== undefined && siblings.has(scope.orientationGoalId) ? scope.orientationGoalId : undefined
+  const layers = orderConstraints.length ? layersBehindPredecessors(ids, [...edges, ...orderConstraints,
+    ...(opening === undefined ? [] : ids.filter(id => id !== opening).map(target => ({ source: opening, target })))]) : null
+  if (layers) {
+    const last = Math.max(...layers.values())
+    for (const id of terminalAssessments) layers.set(id, last)
+  }
   const sourceSide: LayoutPortSide = direction === 'RIGHT' ? 'EAST' : 'SOUTH'
   const targetSide: LayoutPortSide = direction === 'RIGHT' ? 'WEST' : 'NORTH'
   const portSides = new Map<string, LayoutPortSide>()
@@ -123,12 +167,16 @@ export async function computeLearningScopeLayout(
       'elk.separateConnectedComponents': scope.orientationGoalId || scope.declaredChildOrder ? 'false' : 'true',
       ...(scope.declaredChildOrder && { 'elk.layered.considerModelOrder.strategy': 'NODES_AND_EDGES',
         'elk.layered.crossingMinimization.forceNodeModelOrder': 'true' }),
+      ...(layers && { 'elk.partitioning.activate': 'true' }),
     },
     children: ids.map(id => ({
       id, width: nodeWidth, height: nodeHeight,
       layoutOptions: { 'elk.portConstraints': 'FIXED_SIDE', 'elk.nodeSize.constraints': '[]',
-        ...(id === scope.orientationGoalId && { 'elk.layered.layering.layerConstraint': 'FIRST_SEPARATE' }),
-        ...(terminalAssessments.has(id) && { 'elk.layered.layering.layerConstraint': 'LAST' }) },
+        ...(layers ? { 'elk.partitioning.partition': String(layers.get(id)) } : {
+          ...(id === scope.orientationGoalId && { 'elk.layered.layering.layerConstraint': 'FIRST_SEPARATE' }),
+          ...(terminalAssessments.has(id) && { 'elk.layered.layering.layerConstraint': 'LAST' }) }) },
+      // Every drawn relation has its own two ports and nothing else has one: ELK spreads the ports of a
+      // side evenly, so a single arrow leaves and enters a card at the middle of its side.
       ports: edges.flatMap(edge => {
         const portId = edge.source === id ? edge.sourceHandle : edge.target === id ? edge.targetHandle : null
         if (!portId) return []
@@ -137,10 +185,9 @@ export async function computeLearningScopeLayout(
         return [{ id: portId, width: 0, height: 0, layoutOptions: { 'elk.port.side': side } }]
       }),
     })),
-    edges: [...edges.map(edge => declared.has(edge.id)
+    edges: edges.map(edge => declared.has(edge.id)
       ? { id: edge.id, sources: [edge.sourceHandle], targets: [edge.targetHandle], layoutOptions: { 'elk.layered.priority.direction': '10' } }
       : { id: edge.id, sources: [edge.sourceHandle], targets: [edge.targetHandle] }),
-    ...orderEdges.map(({ source, target }) => ({ id: `order:${source}->${target}`, sources: [source], targets: [target] }))],
   }
 
   const result = await elk.layout(graph)

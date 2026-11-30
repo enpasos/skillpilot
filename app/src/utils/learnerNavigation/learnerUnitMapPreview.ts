@@ -137,8 +137,14 @@ export interface LearnerUnitMapLandscapeSource {
  */
 export function learnerUnitMapSubjectIds(landscapeSources: readonly LearnerUnitMapLandscapeSource[] = [],
   goalIndexAll?: ReadonlyMap<string, UiGoal>): string[] {
-  const ids = new Set(UNIT_MAP_PREVIEW_SUBJECT_IDS)
-  if (!UNIT_MAP_INCLUDES_DECLARED_UNIT_COURSES) return [...ids]
+  return [...new Set([...UNIT_MAP_PREVIEW_SUBJECT_IDS, ...declaredUnitCourseIds(landscapeSources, goalIndexAll)])]
+}
+
+/** The courses among the sources: landscapes whose own data declares a learning unit for each atomic goal. */
+function declaredUnitCourseIds(landscapeSources: readonly LearnerUnitMapLandscapeSource[],
+  goalIndexAll?: ReadonlyMap<string, UiGoal>): Set<string> {
+  const ids = new Set<string>()
+  if (!UNIT_MAP_INCLUDES_DECLARED_UNIT_COURSES) return ids
   // The landscape's goals as the reader sees them, composition views applied; the shared test refuses a viewed course.
   const viewGoals = new Map<string, UiGoal[]>()
   for (const goal of goalIndexAll?.values() ?? []) {
@@ -150,7 +156,7 @@ export function learnerUnitMapSubjectIds(landscapeSources: readonly LearnerUnitM
       ids.add(meta.landscapeId)
     }
   }
-  return [...ids]
+  return ids
 }
 
 /** A selected plan and its verified v1.3 index records, not a second placement source.
@@ -241,7 +247,8 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
   // Sections of a Land view stand in for units in the two preview subjects only. A course
   // shows the units it declares; its sections never join the stages of the Gymnasium.
   const sectionSubjects = new Set(UNIT_MAP_PREVIEW_SUBJECT_IDS)
-  const subjects = new Set(learnerUnitMapSubjectIds(landscapeSources, goalIndexAll))
+  const courses = declaredUnitCourseIds(landscapeSources, goalIndexAll)
+  const subjects = new Set([...UNIT_MAP_PREVIEW_SUBJECT_IDS, ...courses])
   const isSection = (goal: UiGoal | undefined): goal is UiGoal => !!goal && isCompositionStructureNode(goal)
     // A single-stage projection may expose its actual stage as a root. Its
     // explicit identity still belongs to the shared stage calendar; a subject
@@ -372,7 +379,9 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
       memberUnits.push({ key: keyOf(unit.id),
         label: language === 'en' ? unit.labelEn ?? unit.label : unit.label, goalIds: ownGoals.get(unit.id)!,
         withAssessments: (unit.coverageReviews?.length ?? 0) > 0,
-        ...(parent !== undefined ? { parentKey: keyOf(parent) } : {}), ...(typeof unit.order === 'number' ? { order: unit.order } : {}) })
+        ...(parent !== undefined ? { parentKey: keyOf(parent) } : {}), ...(typeof unit.order === 'number' ? { order: unit.order } : {}),
+        // The board of a course unit draws its modelled order; a unit of a partial unit layer keeps the present arrows.
+        ...(courses.has(meta.landscapeId) ? { boardOrder: true } : {}) })
       // The projection checks the pairs again and reports what it cannot apply.
       for (const previous of Array.isArray(unit.after) ? unit.after : []) {
         if (typeof previous === 'string' && unitIds.has(previous) && hierarchy.scopeGoalIds(previous).length) {

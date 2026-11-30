@@ -532,8 +532,18 @@
       "en": "`after`"
     },
     "meaning": {
-      "de": "Erklärte Reihenfolge zwischen Geschwistereinheiten: die vorausgehende Einheit ist im vorgesehenen Lernfluss vollständig abgeschlossen, bevor die andere beginnt. Vererbt Ordnung, keinen Bedarf; keine Sperre, Mastery oder Umfangserweiterung.",
-      "en": "Declared order between sibling units: the preceding unit is fully complete in the intended flow before the other starts. Inherits order, not demand; no lock, mastery, or scope expansion."
+      "de": "Erklärte Reihenfolge zwischen Geschwistereinheiten: die vorausgehende Einheit ist im vorgesehenen Lernfluss vollständig abgeschlossen, bevor die andere beginnt. Vererbt Ordnung, keinen Bedarf; keine Sperre, Mastery oder Umfangserweiterung. Lerneinheiten führen es in `programUnits`, Kompositionssichten als `structure.childOrder.after`.",
+      "en": "Declared order between sibling units: the preceding unit is fully complete in the intended flow before the other starts. Inherits order, not demand; no lock, mastery, or scope expansion. Learning units carry it in `programUnits`, composition views as `structure.childOrder.after`."
+    }
+  },
+  {
+    "term": {
+      "de": "Fläche, Reihenfolge einer Fläche, Abschlussziel, modellierte Reihenfolge (*board*, *board order*, *closing goal*, *modelled order*)",
+      "en": "board, board order, closing goal, modelled order (*Fläche*, *Reihenfolge einer Fläche*, *Abschlussziel*, *modellierte Reihenfolge*)"
+    },
+    "meaning": {
+      "de": "Eine Einheit mit ihren Kindern: Kindeinheiten und eigene Ziele. Erklärtes `after`, der auf die Kinder gehobene Bedarf, die Regel „Auftakt zuerst“ und die Abschlussregel erzeugen ihre Reihenfolge $\\le_P$; sie muss zyklenfrei sein (E2, `LU-E2`). Abschlussziele sind die eigenen Ziele außer dem Auftakt, denen keine Kindeinheit folgt; sie kommen nach allen Kindeinheiten. Modelliert und gezeichnet wird ihr Hasse-Diagramm $H_P$; die Seiten eines Lernzielbuchs folgen ihr (`GBU-011`).",
+      "en": "A unit with its children: child units and own goals. Declared `after`, the demand lifted to the children, the rule “opening first” and the closing rule generate its order $\\le_P$, which must have no cycle (E2, `LU-E2`). Closing goals are the own goals, other than the opening, that no child unit follows; they come after all child units. Its Hasse diagram $H_P$ is what is modelled and drawn; the pages of a learning-goal book follow the order (`GBU-011`)."
     }
   },
   {
@@ -602,8 +612,8 @@
       "en": "goal tree, learner map (*Lernzielbaum*, *Lernkarte*)"
     },
     "meaning": {
-      "de": "Zwei koordinierte Darstellungen derselben Projektion: Der Lernzielbaum zeigt alle Cluster, Einheiten und Ziele; die Lernkarte kontrahiert alle Nicht-Einheits-Cluster entlang `contains`, zeigt nur Einheiten und atomare Ziele und zeichnet Pfeile zwischen direkten Kindern einer geöffneten Einheit aus `after` und atomarem Bedarf.",
-      "en": "Two coordinated presentations of the same projection: the goal tree shows all clusters, units, and goals; the learner map contracts all non-unit clusters along `contains`, displays only units and atomic goals, and draws arrows between direct children of an opened unit from `after` and atomic demand."
+      "de": "Zwei koordinierte Darstellungen derselben Projektion: Der Lernzielbaum zeigt alle Cluster, Einheiten und Ziele; die Lernkarte kontrahiert alle Nicht-Einheits-Cluster entlang `contains`, zeigt nur Einheiten und atomare Ziele und zeichnet Pfeile zwischen direkten Kindern einer geöffneten Einheit aus `after` und atomarem Bedarf; die Fläche einer Kurseinheit zeichnet genau ihre modellierte Reihenfolge, ohne Pfeile, die aus einem längeren Weg folgen, und die atomaren Verbindungen eines ausgewählten Ziels erscheinen auf zwei Leisten.",
+      "en": "Two coordinated presentations of the same projection: the goal tree shows all clusters, units, and goals; the learner map contracts all non-unit clusters along `contains`, displays only units and atomic goals, and draws arrows between direct children of an opened unit from `after` and atomic demand; the board of a course unit draws exactly its modelled order, without arrows that follow from a longer path, and the atomic connections of a selected goal appear on two rails."
     }
   },
   {
@@ -805,6 +815,13 @@
       "meaning": {
         "de": "Lerneinheit, eigene atomare Erwerbsziele und Gesamtumfang einschließlich der Kinder; $\\Children(U)$ sind die Pflichtkinder.",
         "en": "Learning unit, directly owned atomic acquisition targets, and total recursive scope including child units; $\\Children(U)$ denotes its required child units."
+      }
+    },
+    {
+      "symbol": "$N(P)$, $D_P$, $A_P$, $S_P$, $Z(P)$, $C_P$, $\\le_P$, $H_P$",
+      "meaning": {
+        "de": "Kinder einer Fläche $P$, gehobener Bedarf, erklärte Reihenfolge, Auftaktregel, Abschlussziele und Abschlussregel, Reihenfolge der Fläche und ihr Hasse-Diagramm (Gleichung~@eqref{eq:board-order}).",
+        "en": "Children of a board $P$, lifted demand, declared order, opening rule, closing goals and closing rule, board order and its Hasse diagram (Equation~@eqref{eq:board-order})."
       }
     },
     {
