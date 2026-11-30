@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 2,
+  "deckId": "us_skillpilot_linear_algebra_part2",
+  "title": "Lernkarten · Zusammenhänge zwischen den Einheiten von Teil II",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "cards": [
+    {
+      "id": "ee578d55-a845-5495-93c1-0015400811c7",
+      "front": "Welche Eigenwerte kann eine quadratische Matrix mit $P^2 = P$ haben? Warum?",
+      "back": "Nur $0$ und $1$. Aus $P\\mathbf{x} = \\lambda\\mathbf{x}$ mit $\\mathbf{x} \\neq \\mathbf{0}$ folgt wegen $P^2 = P$ die Gleichung $\\lambda^2\\mathbf{x} = \\lambda\\mathbf{x}$, also $\\lambda^2 = \\lambda$. Welche der beiden Zahlen tatsächlich auftritt und mit welcher Vielfachheit, lässt sich aus $P^2 = P$ allein nicht ablesen.",
+      "originGoalIds": [
+        "8a01847e-f45a-511a-941d-0f4b0845a062"
+      ],
+      "tags": [
+        "goal:8a01847e-f45a-511a-941d-0f4b0845a062"
+      ]
+    },
+    {
+      "id": "76793d83-b825-54ca-be7a-571fa75ad1f2",
+      "front": "$P$ ist die Matrix der orthogonalen Projektion von $\\mathbf{R}^n$ auf einen Unterraum der Dimension $k$. Welche Eigenwerte und welche Determinante hat $2P - I$?",
+      "back": "Auf dem Unterraum tritt der Eigenwert $1$ mit Vielfachheit $k$ auf, auf seinem orthogonalen Komplement der Eigenwert $-1$ mit Vielfachheit $n - k$. Also gilt $\\det(2P - I) = (-1)^{n-k}$. Wegen $P^{\\mathrm T} = P$ und $P^2 = P$ ist $2P - I$ symmetrisch und erfüllt $(2P - I)^2 = I$. Sie ist damit orthogonal.",
+      "originGoalIds": [
+        "8a01847e-f45a-511a-941d-0f4b0845a062"
+      ],
+      "tags": [
+        "goal:8a01847e-f45a-511a-941d-0f4b0845a062"
+      ]
+    },
+    {
+      "id": "2e34bacd-1e03-5e63-85c2-13676f29a52e",
+      "front": "Welche Rekursion ergibt die Kofaktorentwicklung für die Determinanten $D_n$ der $n \\times n$-Matrizen mit $d$ auf der Hauptdiagonalen, $b$ unmittelbar darüber, $c$ unmittelbar darunter und $0$ an allen übrigen Stellen?",
+      "back": "Die Entwicklung nach der ersten Zeile liefert $D_n = dD_{n-1} - bc\\,D_{n-2}$ für $n \\geq 3$. Die Untermatrix zum Eintrag $b$ hat in der ersten Spalte allein den Eintrag $c$. In die Rekursion geht nur das Produkt $bc$ ein. Die Anfangswerte sind $D_1 = d$ und $D_2 = d^2 - bc$.",
+      "originGoalIds": [
+        "b0ec5a72-7a25-5d9f-892f-57c9499ec60a"
+      ],
+      "tags": [
+        "goal:b0ec5a72-7a25-5d9f-892f-57c9499ec60a"
+      ]
+    },
+    {
+      "id": "bf43cc4a-9f38-5c01-a6be-2e1a6a2cc7b7",
+      "front": "Wie liefern Eigenwerte die Determinanten $D_n$ der $n \\times n$-Matrizen mit $d$ auf der Hauptdiagonalen, $b$ unmittelbar darüber, $c$ unmittelbar darunter und $0$ an allen übrigen Stellen?",
+      "back": "Mit $\\mathbf{u}_n = (D_{n+1}, D_n)$ lautet die Rekursion $\\mathbf{u}_{n+1} = A\\mathbf{u}_n$. Die Matrix $A = \\begin{bmatrix} d & -bc \\\\ 1 & 0 \\end{bmatrix}$ hat die Spur $d$ und die Determinante $bc$. Hat $A$ zwei verschiedene reelle Eigenwerte, zerlegst du $\\mathbf{u}_1 = (D_2, D_1)$ in Eigenvektoren und erhältst $D_n = \\alpha\\lambda_1^{n-1} + \\beta\\lambda_2^{n-1}$. Übertrifft ein Eigenwert den anderen im Betrag und hat er dabei einen von null verschiedenen Koeffizienten, bestimmt er das Wachstum.",
+      "originGoalIds": [
+        "b0ec5a72-7a25-5d9f-892f-57c9499ec60a"
+      ],
+      "tags": [
+        "goal:b0ec5a72-7a25-5d9f-892f-57c9499ec60a"
+      ]
+    },
+    {
+      "id": "535c7b5e-20df-5375-92c3-a2223573ab10",
+      "front": "Wie liefern die orthogonalen Vektoren aus dem Gram-Schmidt-Verfahren den Flächeninhalt eines Parallelogramms und das Volumen eines Spats mit linear unabhängigen Kantenvektoren?",
+      "back": "Die Länge jedes neuen orthogonalen Vektors ist die Höhe über dem Raum, den die vorherigen Kanten aufspannen. Der Flächeninhalt ist $\\|\\mathbf{A}\\|\\,\\|\\mathbf{B}\\|$, das Volumen $\\|\\mathbf{A}\\|\\,\\|\\mathbf{B}\\|\\,\\|\\mathbf{C}\\|$. Bei einer quadratischen Matrix mit der Zerlegung $A = QR$ stehen diese Längen auf der Diagonalen von $R$. Ihr Produkt ist $|\\det A|$.",
+      "originGoalIds": [
+        "04845c0d-90f1-5270-bc21-0f587ff2a5e8"
+      ],
+      "tags": [
+        "goal:04845c0d-90f1-5270-bc21-0f587ff2a5e8"
+      ]
+    },
+    {
+      "id": "99b9c689-1eae-5375-a593-41b2c2159ba5",
+      "front": "Wie bestimmst du mit einer Determinante den Flächeninhalt eines Parallelogramms in $\\mathbf{R}^3$?",
+      "back": "Schreibe die beiden linear unabhängigen Kantenvektoren als Spalten in eine $3 \\times 2$-Matrix $A$. Aus $A = QR$ folgt $A^{\\mathrm T}A = R^{\\mathrm T}R$. Daher ist $\\det(A^{\\mathrm T}A) = (r_{11}r_{22})^2$ das Quadrat des Flächeninhalts.",
+      "originGoalIds": [
+        "04845c0d-90f1-5270-bc21-0f587ff2a5e8"
+      ],
+      "tags": [
+        "goal:04845c0d-90f1-5270-bc21-0f587ff2a5e8"
+      ]
+    }
+  ]
+}
