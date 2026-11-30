@@ -992,4 +992,57 @@ assert.throws(
   'external references stay bound to the canonical atlas origin and edition',
 )
 
-console.log('goal-book runtime tests passed')
+// Edition unit-chapters-v1 (model 1.2.0): chapters from declared learning units. The fixture
+// comes from the model builder in scripts/, outside the app's type check, hence the computed path.
+const unitFixtureModule = new URL('../../scripts/testGoalBookUnitChaptersModel.ts', import.meta.url).href
+const { unitChaptersFixtureModel } = await import(unitFixtureModule) as { unitChaptersFixtureModel: () => unknown }
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const unitModel = () => JSON.parse(JSON.stringify(unitChaptersFixtureModel())) as Record<string, any>
+const unitRuntime = parseGoalBookRuntimeModel(unitModel())
+assert.equal(unitRuntime.schemaVersion, '1.2.0')
+assert.equal(unitRuntime.book.goalTextContinuation, true)
+assert.equal(unitRuntime.navigation.canonicalProjectionSource, undefined)
+assert.equal(unitRuntime.navigation.unitProjectionSource?.source, 'declared-learning-units-v1')
+assert.deepEqual(unitRuntime.chapters.map(({ chapterId, unitId, introduction }) => [chapterId, unitId, introduction?.opening?.goalId]),
+  [['unit:part', 'part', 'o-part'], ['unit:u1', 'u1', 'o-1']])
+assert.deepEqual(unitRuntime.pages.map(({ goalId, semanticKind }) => [goalId, semanticKind]), [
+  ['a-1', 'curricularAtomic'], ['a-2', 'curricularAtomic'], ['task', 'practiceAssessment'],
+  ['link', 'curricularAtomic'], ['exam', 'practiceAssessment'],
+])
+assert.deepEqual(unitRuntime.pages[2].assessment?.coveredGoals.map(({ pageNumber }) => pageNumber), [1, 2])
+assert.equal(unitRuntime.pages[0].linkedMaterial?.[0].provider, 'MIT OpenCourseWare')
+assert.equal(resolveGoalBookChapterProjection({
+  model: unitRuntime,
+  applicability: { jurisdiction: null, stage: null, durationModel: null, courseProfile: null },
+}).goalIds.length, 5, 'the read-only tree shows every page of a unit-chapters book')
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const unitRefusals: Array<[string, (model: Record<string, any>) => void]> = [
+  ['a unit book names a view', (model) => { model.book.viewId = 'a-view' }],
+  ['a unit book without continuation', (model) => { delete model.book.goalTextContinuation }],
+  ['another edition in model 1.2', (model) => { model.book.edition = 'curricular-atomic-v1' }],
+  ['a view-based book claims continuation', (model) => { model.schemaVersion = '1.1.0' }],
+  ['a unit book binds a view source', (model) => { model.source.compositionViewPath = 'a-view.json' }],
+  ['a chapter without its introduction', (model) => { delete model.chapters[0].introduction }],
+  ['a chapter that names another unit', (model) => { model.chapters[1].unitId = 'part' }],
+  ['an assessment page without its assessment', (model) => { model.pages[2].assessment = null }],
+  ['an understanding page with an assessment', (model) => { model.pages[0].assessment = model.pages[2].assessment }],
+  ['a pass mark above the points', (model) => { model.pages[2].assessment.passingPoints = 99 }],
+  ['an assessment that covers a later page', (model) => {
+    model.pages[2].assessment.coveredGoals[0] = { goalId: 'link', title: 'Goal link', anchor: 'goal-link', pageNumber: 4 }
+  }],
+  ['a solution field on the assessment', (model) => { model.pages[2].assessment.solution = 'x = 7' }],
+  ['linked material outside HTTPS', (model) => { model.pages[0].linkedMaterial[0].url = 'http://ocw.mit.edu/' }],
+  ['linked material without its time range', (model) => { model.pages[0].linkedMaterial[0].sections = [] }],
+]
+for (const [label, change] of unitRefusals) {
+  const model = unitModel()
+  change(model)
+  assert.throws(() => parseGoalBookRuntimeModel(model), /nicht sicher gelesen/u, label)
+}
+const longUnitText = unitModel()
+longUnitText.pages[0].description = 'x'.repeat(20_000)
+assert.equal(parseGoalBookRuntimeModel(longUnitText).pages[0].description.length, 20_000)
+longUnitText.pages[0].description += 'x'
+assert.throws(() => parseGoalBookRuntimeModel(longUnitText), /nicht sicher gelesen/u, 'the page text limit is 20,000 characters')
+
+console.log('goal-book runtime tests passed (view-based 1.1 and unit-chapters 1.2 books)')

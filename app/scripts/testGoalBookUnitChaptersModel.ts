@@ -1,0 +1,282 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { mkdir, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
+import { tmpdir } from 'node:os'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath, pathToFileURL } from 'node:url'
+import {
+  buildGoalBookUnitChaptersModel,
+  loadAnyGoalBookBuildInputs,
+  loadGoalBookBuildInputs,
+  parseAndValidateGoalBookModel,
+  parseAndValidateGoalBookUnitChaptersModel,
+  stableGoalBookJson,
+  type GoalBookUnitChaptersBuildInput,
+  type GoalBookUnitChaptersModel,
+} from './goalBookModel'
+import { parseGoalBookRuntimeModel } from '../src/utils/goalBookRuntime'
+
+const REPOSITORY_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
+const COURSE_PATH = 'curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.en.json'
+const sha256 = (bytes: Uint8Array | string) => `sha256:${createHash('sha256').update(bytes).digest('hex')}`
+const FIGURE = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 4"><line x1="0" y1="0" x2="4" y2="4" stroke="black"/></svg>'
+const FIGURE_URL = '/assets/goal-visualizations/fixture-course/a-1.svg'
+const SOLUTION = 'The secret solution: x = 7.'
+
+const atom = (id: string, semanticKind: string, extra: Record<string, unknown> = {}) => ({
+  id, title: `Goal ${id}`, description: `The learner can do ${id}.`, type: 'atomic', semanticKind,
+  contains: [], requires: [], ...extra,
+})
+
+const fixtureLandscape = () => ({
+  landscapeId: 'fixture-course',
+  title: 'Fixture course',
+  locale: 'en-US',
+  learningUnitCoverage: 'complete',
+  programUnits: [
+    { id: 'u1', kind: 'learningUnit', label: 'Unit one', labelEn: 'Unit one', promise: 'Do one.', promiseEn: 'Do one.',
+      parentUnitId: 'part', order: 1 },
+    { id: 'part', kind: 'learningUnit', label: 'Part', labelEn: 'Part', promise: 'Combine.', promiseEn: 'Combine.', order: 0 },
+  ],
+  goalPlacements: [['o-part', 'part'], ['link', 'part'], ['deck', 'part'], ['exam', 'part'], ['o-1', 'u1'], ['a-1', 'u1'],
+    ['a-2', 'u1'], ['task', 'u1']].map(([goalId, unitId]) => ({ goalId, unitId, relation: 'own' })),
+  goals: [
+    { id: 'tree', title: 'Tree', description: 'Structure.', type: 'cluster', semanticKind: 'programStructure',
+      contains: ['o-part', 'link', 'deck', 'exam', 'o-1', 'a-1', 'a-2', 'task'], requires: [] },
+    atom('o-part', 'orientation', { description: 'Part opening: what the part builds towards.' }),
+    atom('link', 'curricularAtomic', { requires: ['a-2'] }),
+    atom('deck', 'memory'),
+    atom('exam', 'practiceAssessment', { requires: ['link'], examData: {
+      reviewStatus: 'draft', coveredGoalIds: ['link', 'a-1'], taskContent: 'Solve the part task.',
+      solutionContent: SOLUTION, scoring: { maxPoints: 10, passingPoints: 8, steps: [{ id: 's', points: 10, description: SOLUTION }] },
+    } }),
+    atom('o-1', 'orientation', { description: 'Unit opening.' }),
+    atom('a-2', 'curricularAtomic', { requires: ['a-1'] }),
+    atom('a-1', 'curricularAtomic', { resourceLinks: [
+      { type: 'goal-visualization', resourceType: 'image', role: 'primary', skillpilotId: 'a-1', title: 'Figure',
+        url: FIGURE_URL, altText: 'A line.' },
+      { type: 'concept', resourceType: 'webpage', provider: 'MIT OpenCourseWare', license: 'CC BY-NC-SA 4.0',
+        sections: ['02:27.990–04:13.790'], title: 'Lecture 1 · lecture page', url: 'https://ocw.mit.edu/lecture-1/' },
+      { type: 'concept', resourceType: 'video', provider: 'MIT OpenCourseWare', license: 'CC BY-NC-SA 4.0',
+        sections: ['02:27.990–04:13.790'], title: 'Lecture 1 · 02:27.990–04:13.790', url: 'https://www.youtube.com/watch?v=x' },
+      { type: 'concept', resourceType: 'webpage', provider: 'MIT OpenCourseWare', license: 'CC BY-NC-SA 4.0',
+        title: 'Course home', url: 'https://ocw.mit.edu/' },
+    ] }),
+    atom('task', 'practiceAssessment', { requires: ['a-2'], examData: {
+      reviewStatus: 'released', coveredGoalIds: ['a-2', 'a-1'], taskContent: 'Solve the unit task.',
+      solutionContent: SOLUTION, scoring: { maxPoints: 6, passingPoints: 5, steps: [] },
+    } }),
+  ],
+})
+
+const qaRecord = (goalId: string, imageUrl: string, publicAssetPath: string, assetSha256: string) => ({
+  goalId, landscapeId: 'fixture-course', visualizationState: 'available', imageUrl, publicAssetPath, assetSha256,
+  humanApproved: 'no', humanIssueIdentified: 'no', aiApproved: 'no', aiApprovedAssetSha256: '', aiReviewedAt: null,
+})
+
+const fixtureInput = (): GoalBookUnitChaptersBuildInput => ({
+  landscape: fixtureLandscape(),
+  goalVisualizationQa: { records: [qaRecord('a-1', FIGURE_URL,
+    `curricula/fixture/static${FIGURE_URL}`, sha256(FIGURE))] },
+  goalVisualizationAssetDigests: { [FIGURE_URL]: sha256(FIGURE) },
+  evidenceReviewSources: [],
+  config: {
+    edition: 'unit-chapters-v1',
+    bookId: 'fixture-course-book',
+    title: 'Fixture course book',
+    landscapePath: 'curricula/fixture/course.json',
+    goalVisualizationQaPath: 'curricula/fixture/goal-visualization-qa.json',
+    publicationMode: 'review',
+    atlasBaseUrl: 'https://skillpilot.com/lernzielbuch',
+    evidenceReviewPaths: [],
+  },
+})
+
+/** A small nested course book (a part with one unit), for the runtime and publication suites. */
+export const unitChaptersFixtureModel = (): GoalBookUnitChaptersModel => buildGoalBookUnitChaptersModel(fixtureInput())
+
+const withGoal = (input: GoalBookUnitChaptersBuildInput, goalId: string, change: (goal: Record<string, unknown>) => void) => {
+  const copy = structuredClone(input)
+  change((copy.landscape as { goals: Array<Record<string, unknown>> }).goals.find(({ id }) => id === goalId)!)
+  return copy
+}
+
+const restamp = (model: GoalBookUnitChaptersModel): GoalBookUnitChaptersModel => {
+  const { digest: _digest, ...rest } = model
+  void _digest
+  return { ...rest, digest: `sha256:${createHash('sha256').update(stableGoalBookJson(rest)).digest('hex')}` }
+}
+
+/** A course's own images: every linked image a review candidate, bound to its current bytes. */
+export const reviewCandidateCourseQa = async (landscape: { landscapeId: string; goals: Array<Record<string, unknown>> }, courseRoot: string) => {
+  const records: unknown[] = []
+  const assetDigests: Record<string, string> = {}
+  for (const goal of landscape.goals) {
+    for (const link of (goal.resourceLinks as Array<Record<string, unknown>> | undefined) ?? []) {
+      if (link.type !== 'goal-visualization' || link.role !== 'primary') continue
+      const imageUrl = String(link.url)
+      const publicAssetPath = `${courseRoot}/static${imageUrl}`
+      const assetSha256 = sha256(await readFile(resolve(REPOSITORY_ROOT, publicAssetPath)))
+      assetDigests[imageUrl] = assetSha256
+      records.push({ ...qaRecord(String(goal.id), imageUrl, publicAssetPath, assetSha256), landscapeId: landscape.landscapeId })
+    }
+  }
+  return { qa: { records }, assetDigests }
+}
+
+export const testGoalBookUnitChaptersModel = async (): Promise<void> => {
+  const input = fixtureInput()
+  const model = buildGoalBookUnitChaptersModel(input)
+  assert.equal(stableGoalBookJson(model), stableGoalBookJson(buildGoalBookUnitChaptersModel(structuredClone(fixtureInput()))))
+  parseAndValidateGoalBookUnitChaptersModel(JSON.stringify(model))
+  assert.equal(model.schemaVersion, '1.2.0')
+  assert.equal(model.book.edition, 'unit-chapters-v1')
+  assert.equal(model.book.goalTextContinuation, true)
+  assert.equal('viewId' in model.book, false, 'a unit-chapters book binds no navigation view')
+  assert.equal(model.source.semanticKindSource, 'inline-goal-semantic-kind-v1')
+  assert.deepEqual(model.pages.map(({ goalId, semanticKind }) => [goalId, semanticKind]), [
+    ['a-1', 'curricularAtomic'], ['a-2', 'curricularAtomic'], ['task', 'practiceAssessment'],
+    ['link', 'curricularAtomic'], ['exam', 'practiceAssessment'],
+  ], 'the unit nested in the part comes before the part\'s integrating goal and exam; openings and the deck get no page')
+  // The same units side by side: the part's integrating goal would come before the goal it requires.
+  const flat = fixtureInput()
+  ;(flat.landscape as { programUnits: Array<Record<string, unknown>> }).programUnits.forEach((unit) => { delete unit.parentUnitId })
+  assert.throws(() => buildGoalBookUnitChaptersModel(flat), /GBU-008 link: Goal link would come before its prerequisite a-2/u)
+  await testFixtureDetails(input, model)
+  await testShippedCourse()
+  console.log('Goal-book unit-chapters model tests passed (fixture, file loaders, shipped linear algebra course).')
+}
+
+const testFixtureDetails = async (input: GoalBookUnitChaptersBuildInput, model: GoalBookUnitChaptersModel): Promise<void> => {
+  assert.deepEqual(model.chapters.map(({ chapterId, parentChapterId, pageNumbers }) => [chapterId, parentChapterId, pageNumbers]),
+    [['unit:part', null, [1, 2, 3, 4, 5]], ['unit:u1', 'unit:part', [1, 2, 3]]])
+  assert.deepEqual(model.pages[0].breadcrumbs, ['Part', 'Unit one'])
+  assert.deepEqual(model.chapters[1].introduction, { promise: 'Do one.', opening: {
+    goalId: 'o-1', title: 'Goal o-1', description: 'Unit opening.' } })
+  assert.deepEqual(model.excludedTargetGoals.map(({ goalId, reason }) => [goalId, reason]),
+    [['o-part', 'chapter-introduction'], ['deck', 'not-in-edition'], ['o-1', 'chapter-introduction']])
+  assert.equal(model.book.projectedAtomicGoalCount, 8)
+  const [a1, a2, task, link, exam] = model.pages
+  assert.deepEqual(a1.linkedMaterial, [{ title: 'Lecture 1 · lecture page', url: 'https://ocw.mit.edu/lecture-1/',
+    provider: 'MIT OpenCourseWare', license: 'CC BY-NC-SA 4.0', sections: ['02:27.990–04:13.790'] }],
+  'a lecture passage keeps title, time range, provider, licence and URL; the video twin and section-less links stay online')
+  assert.equal(a1.visualization?.url, FIGURE_URL)
+  assert.equal(a1.visualization?.qaStatus, 'review_candidate')
+  assert.deepEqual(a2.requires.map(({ goalId, pageNumber }) => [goalId, pageNumber]), [['a-1', 1]])
+  assert.deepEqual(link.reverseRequires.map(({ goalId }) => goalId), ['exam'])
+  assert.equal(a1.assessment, null)
+  assert.deepEqual(task.assessment, {
+    reviewStatus: 'released',
+    coveredGoals: [
+      { goalId: 'a-1', title: 'Goal a-1', anchor: 'goal-a-1', pageNumber: 1 },
+      { goalId: 'a-2', title: 'Goal a-2', anchor: 'goal-a-2', pageNumber: 2 },
+    ],
+    maxPoints: 6,
+    passingPoints: 5,
+    task: 'Solve the unit task.',
+  })
+  assert.equal(exam.assessment?.reviewStatus, 'draft')
+  assert.equal(JSON.stringify(model).includes(SOLUTION), false, 'no solution and no scoring step reaches the book')
+  assert.ok(exam.externalPrerequisites.length === 0 && link.externalPrerequisites.length === 0)
+
+  // Public books: only released assessments, only approved images.
+  assert.throws(() => buildGoalBookUnitChaptersModel({ ...input, config: { ...input.config, publicationMode: 'public' } }),
+    /assessment exam with review status draft/u)
+  const releasedPublic = withGoal(input, 'exam', (goal) => { (goal.examData as Record<string, unknown>).reviewStatus = 'released' })
+  const publicModel = buildGoalBookUnitChaptersModel({ ...releasedPublic, config: { ...input.config, publicationMode: 'public' } })
+  assert.equal(publicModel.pages[0].visualization, null, 'a review candidate image is withheld from a public book')
+
+  // Fail closed on the course data.
+  const refuse = (change: (copy: GoalBookUnitChaptersBuildInput) => GoalBookUnitChaptersBuildInput, pattern: RegExp) => {
+    assert.throws(() => buildGoalBookUnitChaptersModel(change(structuredClone(input))), pattern)
+  }
+  refuse((copy) => { (copy.landscape as Record<string, unknown>).learningUnitCoverage = 'partial'; return copy }, /GBU-001/u)
+  refuse((copy) => withGoal(copy, 'deck', (goal) => { delete goal.semanticKind }), /no supported inline semanticKind/u)
+  refuse((copy) => withGoal(copy, 'task', (goal) => {
+    (goal.examData as Record<string, unknown>).coveredGoalIds = ['link']
+  }), /covers link, which has no earlier page/u)
+  refuse((copy) => withGoal(copy, 'task', (goal) => {
+    ((goal.examData as Record<string, unknown>).scoring as Record<string, unknown>).passingPoints = 7
+  }), /pass mark above its points/u)
+  refuse((copy) => withGoal(copy, 'task', (goal) => { delete goal.examData }), /examData must be an object/u)
+  refuse((copy) => ({ ...copy, semanticKindLedger: {} }), /exactly when config.semanticKindLedgerPath/u)
+  refuse((copy) => ({ ...copy, config: { ...copy.config, edition: 'curricular-atomic-v1' as never } }), /config.edition must be unit-chapters-v1/u)
+
+  // The validator binds what the builder derived.
+  const invalid = (change: (copy: GoalBookUnitChaptersModel) => void, pattern: RegExp) => {
+    const copy = structuredClone(model)
+    change(copy)
+    assert.throws(() => parseAndValidateGoalBookUnitChaptersModel(restamp(copy)), pattern)
+  }
+  invalid((copy) => { copy.pages[2].assessment!.task = 'Changed task.' }, /stale pageFingerprint/u)
+  invalid((copy) => { copy.pages[2].assessment!.coveredGoals[0].pageNumber = 2 }, /does not cover a-1 on an earlier page|stale pageFingerprint/u)
+  invalid((copy) => { copy.chapters[1].introduction.promise = 'Other.' }, /unit chapter projection has stale fingerprint/u)
+  invalid((copy) => { copy.excludedTargetGoals[1].reason = 'chapter-introduction' }, /contradict/u)
+  invalid((copy) => { (copy.pages[0] as unknown as Record<string, unknown>).applicability = [] }, /closed JSON Schema/u)
+  invalid((copy) => { (copy.book as unknown as Record<string, unknown>).viewId = 'a-view' }, /closed JSON Schema/u)
+  invalid((copy) => { copy.pages[0].description = 'x'.repeat(20_001) }, /closed JSON Schema/u)
+  assert.throws(() => parseAndValidateGoalBookModel(model), /closed JSON Schema/u, 'the 1.1 contract does not accept the unit edition')
+
+  // The file loaders: a course image beside its data, the edition dispatch, and the older loader's refusal.
+  const root = await mkdtemp(join(tmpdir(), 'skillpilot-unit-goal-book.'))
+  try {
+    const write = async (path: string, value: string) => {
+      await mkdir(dirname(join(root, path)), { recursive: true })
+      await writeFile(join(root, path), value, 'utf8')
+    }
+    await write('curricula/fixture/course.json', JSON.stringify(input.landscape))
+    await write(`curricula/fixture/static${FIGURE_URL}`, FIGURE)
+    await write('curricula/fixture/goal-visualization-qa.json', JSON.stringify(input.goalVisualizationQa))
+    await write('book.json', JSON.stringify({ schemaVersion: 1, ...input.config, outputPath: 'out/book-model.json' }))
+    const loaded = await loadAnyGoalBookBuildInputs('book.json', root)
+    assert.equal(loaded.model.digest, model.digest, 'the loader reads a course image from <course>/static')
+    await assert.rejects(loadGoalBookBuildInputs('book.json', root), /use loadAnyGoalBookBuildInputs/u)
+    await write('curricula/fixture/goal-visualization-qa.json', JSON.stringify({ records: [
+      qaRecord('a-1', FIGURE_URL, `curricula/elsewhere${FIGURE_URL}`, sha256(FIGURE))] }))
+    await write(`curricula/elsewhere${FIGURE_URL}`, FIGURE)
+    await assert.rejects(loadAnyGoalBookBuildInputs('book.json', root), /publicAssetPath does not match imageUrl/u)
+  } finally {
+    await rm(root, { recursive: true, force: true })
+  }
+}
+
+/** The shipped linear algebra course builds as the first unit-chapters book (not registered yet). */
+const testShippedCourse = async (): Promise<void> => {
+  const landscape = JSON.parse(await readFile(resolve(REPOSITORY_ROOT, COURSE_PATH), 'utf8'))
+  const { qa, assetDigests } = await reviewCandidateCourseQa(landscape, 'curricula/US/MIT_OCW/18.06-aligned')
+  const model = buildGoalBookUnitChaptersModel({
+    landscape,
+    goalVisualizationQa: { records: qa.records.map((record) => ({ ...(record as object), landscapeId: landscape.landscapeId })) },
+    goalVisualizationAssetDigests: assetDigests,
+    evidenceReviewSources: [],
+    config: {
+      edition: 'unit-chapters-v1',
+      bookId: 'us-skillpilot-linear-algebra',
+      title: 'Linear Algebra · aligned with MIT 18.06 (MIT OpenCourseWare)',
+      landscapePath: COURSE_PATH,
+      goalVisualizationQaPath: 'curricula/US/MIT_OCW/18.06-aligned/goal-visualization-qa.json',
+      publicationMode: 'review',
+      atlasBaseUrl: 'https://skillpilot.com/lernzielbuch',
+      evidenceReviewPaths: [],
+    },
+  })
+  parseAndValidateGoalBookUnitChaptersModel(JSON.stringify(model))
+  assert.equal(parseGoalBookRuntimeModel(JSON.parse(JSON.stringify(model))).pages.length, model.pages.length,
+    'the browser reader accepts the course model')
+  const goals = landscape.goals as Array<{ id: string; type: string; semanticKind: string }>
+  const atomsOf = (kind: string) => goals.filter((goal) => goal.type === 'atomic' && goal.semanticKind === kind).length
+  assert.equal(model.pages.length, atomsOf('curricularAtomic') + atomsOf('practiceAssessment'))
+  assert.equal(model.excludedTargetGoals.filter(({ reason }) => reason === 'chapter-introduction').length, atomsOf('orientation'))
+  assert.equal(model.excludedTargetGoals.filter(({ reason }) => reason === 'not-in-edition').length, atomsOf('memory'))
+  const units = (landscape.programUnits as Array<{ id: string; kind: string; parentUnitId?: string }>)
+    .filter(({ kind }) => kind === 'learningUnit')
+  assert.equal(model.chapters.length, units.length, 'every unit of the course is a chapter')
+  assert.deepEqual(model.chapters.filter(({ parentChapterId }) => parentChapterId === null).map(({ unitId }) => unitId),
+    units.filter(({ parentUnitId }) => parentUnitId === undefined).map(({ id }) => id), 'U0 and the parts at the root')
+  assert.ok(model.pages.some(({ description }) => description.length > 8_000), 'the course carries goal texts beyond 8,000 characters')
+  assert.ok(model.pages.some(({ visualization }) => visualization?.url.endsWith('.svg')), 'the course links SVG figures')
+}
+
+if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
+  await testGoalBookUnitChaptersModel()
+}

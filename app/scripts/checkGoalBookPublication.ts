@@ -10,11 +10,14 @@ import {
   type VerifiedPrerequisiteReductionContext,
 } from './prerequisiteReductionProof'
 import {
-  loadGoalBookBuildInputs,
-  parseAndValidateGoalBookModel,
+  GOAL_BOOK_UNIT_CHAPTERS_EDITION,
+  loadAnyGoalBookBuildInputs,
+  parseAndValidateAnyGoalBookModel,
   stableGoalBookJson,
   type GoalBookConfigFile,
+  type GoalBookExternalReference,
   type GoalBookModel,
+  type GoalBookUnitChaptersModel,
 } from './goalBookModel'
 import {
   goalBookFrontMatterPageCount,
@@ -27,6 +30,7 @@ import {
   assertGoalBookPublicationBinding,
   parseGoalBookPublicationIndex as parseGoalBookRuntimePublicationIndex,
   parseGoalBookRuntimeModel,
+  type GoalBookRuntimePublication,
 } from '../src/utils/goalBookRuntime'
 import {
   DEFAULT_GOAL_BOOK_ID,
@@ -275,7 +279,13 @@ const assertNoLearnerDataKeys = (value: unknown, path = '$') => {
   }
 }
 
-export const assertCanonicalRelationUrls = (model: GoalBookModel) => {
+type GoalBookRelationModel = {
+  book: { landscapeId: string; edition: string }
+  source: { externalLandscapes?: Array<{ landscapeId: string }> }
+  pages: Array<{ externalPrerequisites: GoalBookExternalReference[]; externalReverseRequires: GoalBookExternalReference[] }>
+}
+
+export const assertCanonicalRelationUrls = (model: GoalBookRelationModel) => {
   const externalLandscapeIds = new Set(
     (model.source.externalLandscapes ?? []).map(({ landscapeId }) => landscapeId),
   )
@@ -350,6 +360,47 @@ export const verifyGoalBookSourceAtlasInputs = (
   return { sourceAtlasConfig, sourceAtlasInputs }
 }
 
+/**
+ * The model checks every edition passes: the browser runtime budget and reader, the
+ * closed contract of its schema version, the closed registry's landscape and edition,
+ * no learner data, safe relation URLs, and byte identity with the current build.
+ */
+export const verifyPublishedGoalBookModel = (
+  publishedModelRaw: string,
+  definition: GoalBookPublicationDefinition,
+  runtimePublication: GoalBookRuntimePublication,
+  currentModel: GoalBookModel | GoalBookUnitChaptersModel,
+): GoalBookModel | GoalBookUnitChaptersModel => {
+  if (Buffer.byteLength(publishedModelRaw, 'utf8') > MAX_MODEL_BYTES) {
+    fail('published BookModel exceeds the browser runtime size budget')
+  }
+  // Publication must pass the same consumer boundary as GoalBookView. The
+  // build schema alone cannot detect drift in the browser's stricter parser.
+  try {
+    const runtimeModel = parseGoalBookRuntimeModel(parseJson(publishedModelRaw, 'BookModel'))
+    assertGoalBookPublicationBinding(runtimePublication, runtimeModel)
+  } catch (error) {
+    fail(`BookModel is incompatible with the browser runtime: ${definition.bookId}: ${error instanceof Error ? error.message : String(error)}`)
+  }
+  const publishedModel = parseAndValidateAnyGoalBookModel(publishedModelRaw)
+  if (publishedModel.book.landscapeId !== definition.landscapeId) {
+    fail('BookModel landscapeId differs from the closed publication registry')
+  }
+  if (publishedModel.book.edition !== definition.edition) {
+    fail('BookModel edition differs from the closed publication registry')
+  }
+  assertNoLearnerDataKeys(publishedModel)
+  assertCanonicalRelationUrls(publishedModel)
+  const expectedSerializedModel = `${JSON.stringify(currentModel, null, 2)}\n`
+  if (publishedModelRaw !== expectedSerializedModel) {
+    fail('published BookModel is stale relative to its canonical config and inputs')
+  }
+  if (stableGoalBookJson(publishedModel) !== stableGoalBookJson(currentModel)) {
+    fail('published BookModel semantics differ from the current canonical build')
+  }
+  return publishedModel
+}
+
 export const verifyPublishedGoalBook = async (
   paths: GoalBookPublicationPaths = defaultGoalBookPublicationPaths,
   prerequisiteReductionContext?: VerifiedPrerequisiteReductionContext,
@@ -368,12 +419,12 @@ export const verifyPublishedGoalBook = async (
     readFile(paths.pdfPath),
     readFile(paths.renderManifestPath, 'utf8'),
     readFile(paths.renderManifestSchemaPath, 'utf8'),
-    loadGoalBookBuildInputs(paths.configPath, undefined, prerequisiteReductionContext),
+    loadAnyGoalBookBuildInputs(paths.configPath, undefined, prerequisiteReductionContext),
   ])
   if (sourceAtlasInputs && sourceAtlasConfig) {
-    assertGoalBookSourceAtlasConfigBinding(sourceAtlasConfig, currentBuild.config)
+    assertGoalBookSourceAtlasConfigBinding(sourceAtlasConfig, currentBuild.config as GoalBookConfigFile)
     const checkedPaths = new Set(Object.keys(sourceAtlasInputs.outputs))
-    const source = currentBuild.model.source
+    const source = (currentBuild.model as GoalBookModel).source
     if ([source.compositionViewManifestPath, source.navigationViewPath,
       ...(source.compositionViewSources ?? []).map(({ path }) => path),
     ].some((path) => !path || !checkedPaths.has(path))) {
@@ -386,36 +437,16 @@ export const verifyPublishedGoalBook = async (
   if (!indexBook) fail(`registered book ${paths.bookId} is missing from index.json`)
   const definition = goalBookDefinitionById(paths.bookId)
   if (!definition) fail(`book ${paths.bookId} is missing from the publication registry`)
-  if (Buffer.byteLength(publishedModelRaw, 'utf8') > MAX_MODEL_BYTES) {
-    fail('published BookModel exceeds the browser runtime size budget')
-  }
-  // Publication must pass the same consumer boundary as GoalBookView. The
-  // build schema alone cannot detect drift in the browser's stricter parser.
+  // Publication must pass the same consumer boundary as GoalBookView.
   const runtimeIndex = parseGoalBookRuntimePublicationIndex(index)
   const runtimePublication = runtimeIndex.books.find(({ bookId }) => bookId === paths.bookId)
   if (!runtimePublication) fail(`registered book ${paths.bookId} is missing from the browser catalog`)
-  try {
-    const runtimeModel = parseGoalBookRuntimeModel(parseJson(publishedModelRaw, 'BookModel'))
-    assertGoalBookPublicationBinding(runtimePublication, runtimeModel)
-  } catch (error) {
-    fail(`BookModel is incompatible with the browser runtime: ${paths.bookId}: ${error instanceof Error ? error.message : String(error)}`)
+  const verifiedModel = verifyPublishedGoalBookModel(publishedModelRaw, definition, runtimePublication, currentBuild.model)
+  if (verifiedModel.book.edition === GOAL_BOOK_UNIT_CHAPTERS_EDITION) {
+    // Its PDF renderer, render manifest and original-source index follow in the next package.
+    fail(`edition ${GOAL_BOOK_UNIT_CHAPTERS_EDITION} has no PDF publication yet: ${paths.bookId}`)
   }
-  const publishedModel = parseAndValidateGoalBookModel(publishedModelRaw)
-  if (publishedModel.book.landscapeId !== definition.landscapeId) {
-    fail('BookModel landscapeId differs from the closed publication registry')
-  }
-  if (publishedModel.book.edition !== definition.edition) {
-    fail('BookModel edition differs from the closed publication registry')
-  }
-  assertNoLearnerDataKeys(publishedModel)
-  assertCanonicalRelationUrls(publishedModel)
-  const expectedSerializedModel = `${JSON.stringify(currentBuild.model, null, 2)}\n`
-  if (publishedModelRaw !== expectedSerializedModel) {
-    fail('published BookModel is stale relative to its canonical config and inputs')
-  }
-  if (stableGoalBookJson(publishedModel) !== stableGoalBookJson(currentBuild.model)) {
-    fail('published BookModel semantics differ from the current canonical build')
-  }
+  const publishedModel = verifiedModel as GoalBookModel
 
   // The supplement contains evidence only. It cannot alter the shared goal,
   // applicability, PDF or feedback model, and must match current source inputs.

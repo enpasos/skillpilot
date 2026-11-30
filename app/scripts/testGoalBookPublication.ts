@@ -10,8 +10,10 @@ import {
   goalBookPublicationPaths,
   parseGoalBookPublicationIndex,
   verifyPublishedGoalBook,
+  verifyPublishedGoalBookModel,
   verifyPublishedGoalBooks,
 } from './checkGoalBookPublication'
+import { unitChaptersFixtureModel } from './testGoalBookUnitChaptersModel'
 import { serviceWorkerPrecacheGlobIgnores } from '../serviceWorkerNavigationPolicy'
 import { GOAL_BOOK_PUBLICATION_REGISTRY } from '../src/utils/goalBookPublicationRegistry'
 import { buildApplicabilityCompilation } from './applicabilityCompiler'
@@ -34,6 +36,34 @@ for (const key of ['bookId', 'landscapePath', 'semanticKindLedgerPath', 'manifes
     `a source-input companion cannot verify another ${key}`,
   )
 }
+
+// Edition unit-chapters-v1 (model 1.2): the model checks of the publication gate, without a published book.
+const unitModel = unitChaptersFixtureModel()
+const unitModelRaw = `${JSON.stringify(unitModel, null, 2)}\n`
+const unitDefinition = {
+  bookId: unitModel.book.id, landscapeId: unitModel.book.landscapeId, edition: 'unit-chapters-v1',
+  subject: 'mathematics' as const, artifactStem: unitModel.book.id, configPath: 'scripts/config/goal-books/fixture-course.json',
+}
+const unitPublication = {
+  bookId: unitModel.book.id, landscapeId: unitModel.book.landscapeId, edition: unitModel.book.edition,
+  title: unitModel.book.title, locale: unitModel.book.locale, publicationMode: unitModel.book.publicationMode,
+  pageCount: unitModel.pages.length, modelUrl: '/lernzielbuch/fixture.book-model.json', modelSha256: `sha256:${'a'.repeat(64)}`,
+  modelDigest: unitModel.digest, pdfUrl: '/lernzielbuch/fixture.pdf',
+}
+assert.equal(verifyPublishedGoalBookModel(unitModelRaw, unitDefinition, unitPublication, unitModel).digest, unitModel.digest)
+assert.throws(() => verifyPublishedGoalBookModel(unitModelRaw, { ...unitDefinition, edition: 'curricular-atomic-v1' },
+  unitPublication, unitModel), /edition differs from the closed publication registry/u)
+assert.throws(() => verifyPublishedGoalBookModel(unitModelRaw, unitDefinition, { ...unitPublication, pageCount: 4 }, unitModel),
+  /incompatible with the browser runtime/u)
+assert.throws(() => verifyPublishedGoalBookModel(unitModelRaw.trimEnd(), unitDefinition, unitPublication, unitModel),
+  /stale relative to its canonical config/u)
+const unitWithLearnerKey = JSON.parse(unitModelRaw) as { pages: Array<Record<string, unknown>> }
+unitWithLearnerKey.pages[0].mastery = 1
+assert.throws(() => verifyPublishedGoalBookModel(JSON.stringify(unitWithLearnerKey), unitDefinition, unitPublication, unitModel),
+  /incompatible with the browser runtime|closed JSON Schema|learner-private key/u)
+assert.throws(() => verifyPublishedGoalBookModel(' '.repeat(8 * 1024 * 1024 + 1), unitDefinition, unitPublication, unitModel),
+  /size budget/u)
+console.log('Goal-book publication model checks passed for edition unit-chapters-v1 (fixture).')
 
 const prerequisiteReductionContext = await loadVerifiedPrerequisiteReductionContext()
 const verifiedBooks = await verifyPublishedGoalBooks(prerequisiteReductionContext)
