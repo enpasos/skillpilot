@@ -98,7 +98,7 @@ Der Product Owner wollte die konkreten Verbindungen zwischen einzelnen Zielen se
 
 **Nachweise.** Gebaut hat Opus nach Fables Entwurf. Es bestehen der neue Test `testLearnerMapOutsideConnections.ts`, eine Browserprüfung in `testNativeLearnerMapUi.ts` (beide Leisten, Sprung hin und zurück, keine Schreibzugriffe; Desktop, 320 und 390 Pixel), die Suiten der Lernkarte, `testLevelCompletionUi.tsx`, Lint und Typprüfung. Claude hat die Ansicht lokal mit den verschachtelten Teilen geprüft und sie dem Product Owner zur Sichtung gestartet.
 
-**Integration offen.** [PR #274](https://github.com/enpasos/skillpilot/pull/274).
+**Integration abgeschlossen.** [PR #274](https://github.com/enpasos/skillpilot/pull/274) kam am 30. November 2026 um 12:34 MEZ über den Merge-Commit `240cfc5d4f` auf `main`; der PR-Stand `e74412b1d0` ist darin enthalten. Im letzten PR-Lauf scheiterte `backend-ci` einmal an `SubjectExtensionPersonalizationIntegrationTest`, einem Test ohne Bezug zu diesem Paket; derselbe Stand bestand ihn in #275 und auf `main`. Der vollständige Lauf auf `main` mit diesem Paket, auf `240cfc5d4f`, bestand um 13:55 MEZ mit 14 von 14 Jobs ([Lauf 46410635868](https://github.com/enpasos/skillpilot/actions/runs/46410635868)).
 
 ## 30. November 2026, 10:49 MEZ – Kurs Lineare Algebra: Teile als verschachtelte Einheiten
 
@@ -122,7 +122,7 @@ Der Product Owner hat am 30. November 2026 entschieden, dass die drei Teile des 
 
 Die Abschlüsse von #270 und #271 sind in diesem PR nachgetragen.
 
-**Integration offen.** [PR #273](https://github.com/enpasos/skillpilot/pull/273).
+**Integration abgeschlossen.** [PR #273](https://github.com/enpasos/skillpilot/pull/273) kam am 30. November 2026 um 12:31 MEZ über den Merge-Commit `c8cd1bc982` auf `main`; der PR-Stand `ee2d174184` ist darin enthalten. Die PR-CI bestand mit 24 Prüfungen, eine optionale wurde übersprungen. Den Lauf auf dem Merge-Commit brach der Merge von #274 ab. Der vollständige Lauf auf `main` mit diesem Paket, auf `240cfc5d4f`, bestand um 13:55 MEZ mit 14 von 14 Jobs ([Lauf 46410635868](https://github.com/enpasos/skillpilot/actions/runs/46410635868)).
 
 ## 30. November 2026, 08:42 MEZ – Kurs Lineare Algebra: Lernzielbilder für U12 bis U15
 
