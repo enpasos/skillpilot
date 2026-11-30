@@ -1,4 +1,5 @@
 import type { GoalPlacement, GoalPlacementContext, ProgramUnit } from '../landscapeTypes'
+import { deriveBoardOrder, type BoardOrderNode } from './boardOrder'
 import { checkSiblingOrderDeclarations, declaresEveryAtomInOneLearningUnit, deriveLearningUnitHierarchy } from './learningUnitHierarchy'
 import {
   normalizeCanonicalLandscape,
@@ -387,7 +388,8 @@ const orderWithinUnit = (
  * the remaining own page goals (integrating goals, assessments), each group ordered by
  * its prerequisites and otherwise by placement. The walk is depth first, so a chapter's
  * pages are contiguous; the result is refused if any page would come before a page it
- * requires.
+ * requires, or if the page order is no linear extension of the order of a unit's board
+ * (Graph Definition §11.5: declared order, lifted demand and the opening rule).
  */
 export const compileGoalBookUnitChapterProjection = (
   input: GoalBookUnitCourseInput,
@@ -523,6 +525,45 @@ export const compileGoalBookUnitChapterProjection = (
     }
   }
   if (placements.length === 0) refuse('GBU-009', `Landscape ${input.landscapeId} has no page goals in its learning units.`)
+  // The order of every board (declared order, lifted demand, opening first; `deriveBoardOrder`) holds
+  // for the pages: where one node of a board precedes another, all its pages come before the other's.
+  // A node without a page (an opening, a deck) still passes its place on to the nodes around it.
+  const pagesOf = (goalIds: readonly string[]) => {
+    const pages = goalIds.flatMap((id) => pageNumberOf.get(id) ?? [])
+    return pages.length > 0 ? { first: Math.min(...pages), last: Math.max(...pages) } : null
+  }
+  for (const boardId of [undefined, ...units.map(({ id }) => id)]) {
+    const nodes: BoardOrderNode[] = [
+      ...hierarchy.orderedChildren(boardId).map((child) => ({ id: `unit:${child}`, goalIds: hierarchy.scopeGoalIds(child) })),
+      ...(boardId === undefined ? [] : ownGoalIds.get(boardId) ?? []).map((id) => ({ id })),
+    ]
+    const opening = boardId === undefined ? null : openingOf.get(boardId) ?? null
+    const order = deriveBoardOrder({
+      nodes,
+      after: siblingOrder.edges.filter(({ unit }) => hierarchy.parentOf.get(unit) === boardId)
+        .map(({ unit, after }) => ({ unit: `unit:${unit}`, after: `unit:${after}` })),
+      requiresOf,
+      ...(opening !== null ? { openingId: opening } : {}),
+    })
+    const board = boardId === undefined ? 'the top-level learning units' : `learning unit ${boardId}`
+    for (const cycle of order.cycles) {
+      const witness = cycle.witness ? ` (${cycle.witness.goalId} requires ${cycle.witness.requiredGoalId})` : ''
+      refuse('GBU-011', `The order on the board of ${board} has a cycle ${[...cycle.nodes, cycle.nodes[0]].join(' -> ')}${witness}.`,
+        cycle.witness?.goalId)
+    }
+    if (order.cycles.length > 0) continue
+    const pages = new Map(nodes.map((node) => [node.id, pagesOf(node.goalIds ?? [node.id])]))
+    for (const [earlier, following] of order.following) {
+      const before = pages.get(earlier)
+      if (!before) continue
+      for (const later of following) {
+        const after = pages.get(later)
+        if (after && before.last >= after.first) {
+          refuse('GBU-011', `On the board of ${board} ${later} comes after ${earlier}, but its pages do not all follow.`)
+        }
+      }
+    }
+  }
   if (findings.length > 0) return { projection: null, findings }
 
   // Every unit keeps its chapter, also one without a page of its own: its introduction is printed.

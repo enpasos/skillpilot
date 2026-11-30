@@ -206,6 +206,20 @@ refusal((input) => ({ ...input, programUnits: input.programUnits.map((unit) => (
   unit.id === 'b' ? { ...unit, after: ['a', 'a'] } : unit)) }), 'GBU-010', 'an after that names its sibling twice')
 refusal((input) => ({ ...input, programUnits: input.programUnits.map((unit) => (
   unit.id === 'b' ? { ...unit, after: [] } : unit)) }), 'GBU-010', 'an empty after')
+// GBU-011: the page order is a linear extension of the order of every board (declared order, lifted demand, opening first).
+refusal((input) => ({ ...input, goals: input.goals.map((goal) => (
+  goal.id === 'p-open' ? { ...goal, requires: ['a-1'] } : goal)) }), 'GBU-011', 'an opening that requires a goal of a child unit')
+{
+  // p-link precedes the deck and the deck precedes unit A, so the page of p-link must come before the chapter of A.
+  // The deck has no page: no page comes before a page it requires, and only the board order sees the wrong place.
+  const result = compileGoalBookUnitChapterProjection({ ...course(), goals: course().goals.map((goal) => (goal.id === 'p-link' ? { ...goal, requires: [] }
+    : goal.id === 'p-deck' ? { ...goal, requires: ['p-link'] } : goal.id === 'a-1' ? { ...goal, requires: ['p-base', 'p-deck'] } : goal)) })
+  assert.equal(result.projection, null)
+  assert.deepEqual(result.findings.map(({ code, message }) => [code, message]), [
+    ['GBU-011', 'On the board of learning unit part unit:a comes after p-link, but its pages do not all follow.'],
+    ['GBU-011', 'On the board of learning unit part unit:b comes after p-link, but its pages do not all follow.']],
+  'a place that a goal without a page passes on is kept')
+}
 // The learner map's complete test: both ends of every placement, no composition-view structure.
 refusal((input) => ({ ...input, goalPlacements: [...input.goalPlacements, { goalId: 'a-1', unitId: 'missing', relation: 'own' }] }),
   'GBU-001', 'an own placement into a unit that is not declared')
