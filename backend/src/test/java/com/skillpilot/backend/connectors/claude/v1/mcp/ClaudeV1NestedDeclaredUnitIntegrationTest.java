@@ -9,11 +9,12 @@ import com.skillpilot.backend.connectors.claude.v1.ClaudeV1Contract;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1TestProperties;
 import com.skillpilot.backend.connectors.claude.v1.session.ClaudeV1LearningSessionService;
 import com.skillpilot.backend.connectors.claude.v1.web.ClaudeV1CoachStartRequest;
+import com.skillpilot.backend.api.FrontierGoal;
 import com.skillpilot.backend.domain.Learner;
 import com.skillpilot.backend.repository.LearnerRepository;
+import com.skillpilot.backend.service.LearnerService;
 import io.modelcontextprotocol.common.McpTransportContext;
 import io.modelcontextprotocol.spec.McpSchema;
-import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -21,12 +22,15 @@ import java.util.UUID;
 import java.util.stream.StreamSupport;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.util.ReflectionTestUtils;
 
 /**
  * Nested declared course units (issue #234) in coach chat: a part unit with its own opening,
@@ -60,6 +64,7 @@ class ClaudeV1NestedDeclaredUnitIntegrationTest {
     @Autowired ClaudeV1McpContractAdapter adapter;
     @Autowired ClaudeV1LearningSessionService sessions;
     @Autowired LearnerRepository learners;
+    @Autowired LearnerService learnerService;
     @Autowired ObjectMapper mapper;
     private String learnerId;
     private String session;
@@ -70,80 +75,72 @@ class ClaudeV1NestedDeclaredUnitIntegrationTest {
     }
 
     @Test
+    @SuppressWarnings("unchecked")
     void initialChoicesAreTheTopLevelUnitsAndEveryUnitStaysReachable() throws Exception {
         createLearner(false);
         newChat();
+        // The fixture lists the part cluster before its course root: the first container of the file is no root.
+        Object projection = ReflectionTestUtils.invokeMethod(learnerService, "getGoalProjection", COURSE,
+                learners.findById(learnerId).orElseThrow().getPersonalCurriculum());
+        List<FrontierGoal> options = (List<FrontierGoal>) ReflectionTestUtils.invokeMethod(learnerService,
+                "getInitialScopeOptions", COURSE, projection);
+        assertThat(options).extracting(FrontierGoal::title).containsExactly("Refresher", "Part");
         // The whole course starts at the openings of its top-level units only.
         assertThat(frontierIds(context())).containsExactly(REFRESHER_OPENING, PART_OPENING);
-        JsonNode options = navigation();
-        assertThat(titles(options)).contains("Refresher", "Part", "Child A", "Child B");
+        JsonNode navigation = navigation();
+        assertThat(titles(navigation)).contains("Refresher", "Part", "Child A", "Child B");
         Map<String, String> unitIds = new LinkedHashMap<>();
-        options.forEach(option -> unitIds.putIfAbsent(option.path("title").asText(), option.path("id").asText()));
+        navigation.forEach(option -> unitIds.putIfAbsent(option.path("title").asText(), option.path("id").asText()));
+        assertThat(options).extracting(FrontierGoal::id).containsExactly(unitIds.get("Refresher"), unitIds.get("Part"));
         assertThat(focus("Part")).containsExactly(unitIds.get("Part"));
         assertThat(titles(navigation())).contains("Refresher", "Child A", "Child B").doesNotContain("Part");
         assertThat(focus("Child B")).containsExactly(unitIds.get("Child B"));
         assertThat(titles(navigation())).contains("Refresher", "Part", "Child A");
     }
 
-    @Test
-    void guidedEntryIntoThePartStartsAtItsOpeningAndEveryStepRunsInChat() throws Exception {
-        createLearner(false);
+    /** Manual choice and AutoPilot descend through the part alike: the chosen part stays the focus. */
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void guidedEntryIntoThePartStartsAtItsOpeningAndKeepsThePartThroughItsChildren(boolean autoPilot) throws Exception {
+        createLearner(autoPilot);
         newChat();
-        focus("Part");
+        List<String> partFocus = focus("Part");
         JsonNode entry = context();
-        assertThat(frontierIds(entry)).containsExactly(PART_OPENING);
         assertProgress(entry, 0, PART_ATOMS.size());
-        complete(activatePublished(entry, PART_OPENING));
+        assertThat(frontierIds(entry).isEmpty() ? List.of(activeId(entry)) : frontierIds(entry)).containsExactly(PART_OPENING);
+        complete(next(entry, PART_OPENING, autoPilot));
+
+        // The child opening, not the parent's deck, decides whether card work in Child A may start.
+        assertThat(learnerService.getRequiredUnitOrientationGoalId(learnerId, A_OPENING)).isEqualTo(A_OPENING);
+        assertThat(learnerService.getRequiredUnitOrientationGoalId(learnerId, DECK)).isNull();
 
         JsonNode afterOpening = context();
-        assertThat(frontierIds(afterOpening)).contains(A_OPENING, B_OPENING).doesNotContain(A_GOAL, B_GOAL, INTEGRATING_GOAL);
-        // Entering a child unit at its opening makes that child the focus (guided entry of 22 November 2026).
-        complete(activatePublished(afterOpening, A_OPENING));
-        JsonNode childA = context();
-        assertProgress(childA, 1, 2);
-        assertThat(frontierIds(childA)).containsExactly(A_GOAL);
-        complete(activatePublished(childA, A_GOAL));
-        JsonNode childDone = context();
-        assertThat(frontierIds(childDone)).isEmpty();
-        assertThat(childDone.path("stateMachine").path("requiredAction").asText()).isEqualTo("setScope");
-        assertThat(titles(navigation()).getFirst()).isEqualTo("Part");
-
-        focus("Part");
-        JsonNode backInPart = context();
-        assertProgress(backInPart, 3, PART_ATOMS.size());
-        assertThat(frontierIds(backInPart)).contains(B_OPENING).doesNotContain(PART_OPENING, A_OPENING, B_GOAL, INTEGRATING_GOAL);
-        complete(activatePublished(backInPart, B_OPENING));
-        complete(activatePublished(context(), B_GOAL));
-        focus("Part");
-        JsonNode integration = context();
-        assertThat(frontierIds(integration)).contains(INTEGRATING_GOAL);
-        complete(activatePublished(integration, INTEGRATING_GOAL));
-        JsonNode closing = context();
-        assertThat(frontierIds(closing)).contains(EXAM);
-        assertProgress(closing, 6, PART_ATOMS.size());
-    }
-
-    @Test
-    void autopilotEntersThePartAtItsOpeningAndEachChildAtItsOwnOpening() throws Exception {
-        createLearner(true);
-        newChat();
-        focus("Part");
-        var order = new ArrayList<String>();
-        for (int step = 0; step < 6; step++) {
-            JsonNode context = context();
-            String active = activeId(context);
-            if (active.isBlank()) {
-                active = frontierIds(context).getFirst();
-                context = activatePublished(context, active);
-            }
-            order.add(active);
-            complete(context);
+        if (!autoPilot) {
+            assertThat(frontierIds(afterOpening)).containsExactly(A_OPENING, B_OPENING);
         }
-        assertThat(order.getFirst()).isEqualTo(PART_OPENING);
-        assertThat(order).containsExactlyInAnyOrder(PART_OPENING, A_OPENING, A_GOAL, B_OPENING, B_GOAL, INTEGRATING_GOAL);
-        assertThat(order.indexOf(A_OPENING)).isLessThan(order.indexOf(A_GOAL));
-        assertThat(order.indexOf(B_OPENING)).isLessThan(order.indexOf(B_GOAL));
-        assertThat(order.getLast()).isEqualTo(INTEGRATING_GOAL);
+        complete(next(afterOpening, A_OPENING, autoPilot));
+        assertThat(learnerService.getPlannedGoals(learnerId)).containsExactlyElementsOf(partFocus);
+        JsonNode childA = context();
+        assertProgress(childA, 2, PART_ATOMS.size());
+        complete(next(childA, A_GOAL, autoPilot));
+
+        // After the child the part stays the focus and its next child is the next step, in both modes.
+        assertThat(learnerService.getPlannedGoals(learnerId)).containsExactlyElementsOf(partFocus);
+        assertThat(learnerService.getFrontier(learnerId)).containsExactly(B_OPENING);
+        JsonNode afterChild = context();
+        assertProgress(afterChild, 3, PART_ATOMS.size());
+        if (autoPilot) {
+            assertThat(activeId(afterChild)).isEqualTo(B_OPENING);
+        } else {
+            assertThat(frontierIds(afterChild)).containsExactly(B_OPENING);
+        }
+        complete(next(afterChild, B_OPENING, autoPilot));
+        complete(next(context(), B_GOAL, autoPilot));
+        complete(next(context(), INTEGRATING_GOAL, autoPilot));
+        assertThat(learnerService.getPlannedGoals(learnerId)).containsExactlyElementsOf(partFocus);
+        JsonNode closing = context();
+        assertProgress(closing, 6, PART_ATOMS.size());
+        assertThat(learnerService.getFrontier(learnerId)).contains(EXAM);
     }
 
     @Test
@@ -226,6 +223,15 @@ class ClaudeV1NestedDeclaredUnitIntegrationTest {
                 .map(JsonNode::asText).toList();
         write(ClaudeV1Contract.TOOL_SET_FOCUS, navigation, Map.of("goalIds", goalIds));
         return goalIds;
+    }
+
+    /** The backend's next step: in AutoPilot the goal it activated itself, otherwise the learner's choice from the frontier. */
+    private JsonNode next(JsonNode context, String expectedGoalId, boolean autoPilot) throws Exception {
+        if (autoPilot) {
+            assertThat(activeId(context)).as("AutoPilot activates the next goal itself").isEqualTo(expectedGoalId);
+            return context;
+        }
+        return activatePublished(context, expectedGoalId);
     }
 
     private JsonNode activatePublished(JsonNode context, String expectedGoalId) throws Exception {
