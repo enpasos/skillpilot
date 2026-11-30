@@ -21,6 +21,66 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 30. November 2026, 08:42 MEZ – Kurs Lineare Algebra: Lernzielbilder für U12 bis U15
+
+Codex hat die neun fehlenden Lernzielbilder von U12, U13 und U14 und die sechs von U15 erzeugt und unter eigener Qualitätssicherung geprüft. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Zur Sichtung.**
+- **U12:** drei neu gezeichnete Bilder zum laufenden Beispiel $\begin{bmatrix} 7 & 14 \\ 14 & 52 \end{bmatrix}$ mit den Eigenwerten 56 und 3, das in #269 das verwandelte MIT-Beispiel ersetzt hat: symmetrische Eigenwerte, Spektralsatz und positive Definitheit. Das vorhandene Bild der Pivotvorzeichen und die Ellipsenfigur passen zu den jetzigen Zahlen und bleiben.
+- **U13:** ähnliche Matrizen, die Jordankette und die vollständige SVD mit den vier Unterräumen. Die Figur zu den Singulärwerten bleibt.
+- **U14:** Basisgewichte einer linearen Abbildung, eine Spiegelung in gewählter Basis und die Pseudoinverse als „erst projizieren, dann umkehren“.
+- **U15:** die Division komplexer Zahlen, ein inneres Produkt komplexer Vektoren, die hermitesche Matrix mit den Eigenwerten 7 und $-4$ und ihren orthogonalen Eigenvektoren, die Abnahme des quadratischen Fehlers einer Fourier-Projektion, Hin- und Rückweg des Dreipunkt-Beispiels der Fourier-Matrix und die Vierpunkt-FFT von $(3, 1, -2, 5)$. Kein Bild zeichnet Einheitswurzeln auf dem Kreis, weil MITs ZoomNotes dieses Bild haben.
+- Damit hat jedes Verständnisziel des Kurses ein Bild.
+
+**Nachweise.** Zwei unabhängige Prüfer von Codex haben die neun Bilder und ihre Alternativtexte bei voller Auflösung und bei 360 Pixeln angenommen. Die sechs U15-Bilder haben ebenfalls zwei Prüfer von Codex angenommen. Claude hat vier Bilder nachgerechnet (Spektralsatz von U12, Pseudoinverse von U14, hermitesche Matrix und FFT von U15); alle stimmen. Die Bildprüfung bestand bei Codex für alle Kurslinks und 2.697 Links in 22 Landschaften, die Formelprüfung und die Schemata ebenfalls.
+
+**Integration offen.** [PR #272](https://github.com/enpasos/skillpilot/pull/272).
+
+## 30. November 2026, 07:13 MEZ – Kurs Lineare Algebra: Einheit U15 zu komplexen Zahlen, Fourier-Reihen und FFT
+
+Teil III bekommt seine letzte Einheit. U15 folgt Vorlesung 24 ab 35:13 und Vorlesung 26. Sie steht nach U14, weil U10 bis U14 komplexe Zahlen schon „in der Fourier-Einheit“ ankündigen; so bleiben diese Texte richtig, und keine Einheit wird umnummeriert. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Entscheidungen.**
+- **Vorbereitungsziel (Product Owner, 30. November 2026):** U15 beginnt mit einem eigenen kurzen Ziel zu komplexen Zahlen. Es behandelt $i$, den konjugierten Wert, den Betrag, die Division, konjugierte Wurzeln und Eigenwerte (auch die von U10 angekündigte Vierteldrehung) und $z^n = 1$ für kleine $n$. Jeder Wert wird durch Ausmultiplizieren geprüft, ohne Winkelfunktionen.
+- **Grenze ohne Analysis und Winkelfunktionen:** Fourier-Reihen werden als lineare Algebra gelehrt. Ein Koeffizient ist das Skalarprodukt mit der Basisfunktion, geteilt durch deren Längenquadrat. Die Integralwerte nennt das Ziel als Tatsachen, keine Aufgabe verlangt ein Integral.
+- **Ziele:** komplexe Zahlen; komplexe Vektoren mit unitären Matrizen; hermitesche Matrizen mit dem in U12 angekündigten Beweis, dass ihre Eigenwerte reell sind; Fourier-Reihen; die Fourier-Matrix; die schnelle Fourier-Transformation (FFT).
+- **Keine Figur:** Das zuerst gezeichnete Bild der achten Einheitswurzeln gibt es so in MITs ZoomNotes; es ist entfernt. Die Lernzielbilder folgen später.
+- **Vorverweise:** Die Hinweise in U11, U13 und U14 sind berichtigt, die zu viel versprachen (Analysis zu Problem Set 10, Abschnitt 8.5, Aufgabe 12; die Exponentialfunktion komplexer Zahlen in Exam 3, Aufgabe 3(b)).
+
+**Zur Sichtung.** Die Einheit hat einen Einstieg, sechs Verständnisziele, ein Deck mit sechs Karten und zwei Abschlussaufgaben zu je 20 Punkten mit Bestehensgrenze 17, die Entwurf bleiben. Die Bewertungsproben und die Nähe zu MIT-Stellen stehen in `unit-15-quality.md`.
+
+**Nachweise.** Gebaut hat Opus, unabhängig geprüft hat Codex (nur lesend). Sein Urteil war „überarbeiten“:
+- Die hermitesche Matrix der Aufgabe 1 war eine Phasenverwandlung einer Matrix aus Problem Set 8; sie ist ersetzt. Die Verwandlungsprüfung vergleicht komplexe Daten jetzt auch nach Phasen $1, -1, i, -i$ je Koordinate: 108 Kursgrößen, kein offener Fall.
+- Beide Bewertungen sind umgebaut: Wer ein Ziel auslässt, kommt auf höchstens 16 von 20 Punkten und fällt durch; zwei kleine Fehler ergeben 18 und bestehen.
+- Fehlende Voraussetzungen (verschiedene Eigenwerte, quadratisches $U$, reelle Signale) sind ergänzt, richtige Wege werden angenommen, eine Lücke im Graphen ist geschlossen.
+Claude hat die neuen Beispiele nachgerechnet. Es bestehen die Formelprüfung (Grenzen 477 und 567), die Einheitenprüfung (19 Einheiten, kein Befund), die Kursprüfung, die Schemata, die Vorlesungsintervalle (46 Links), `ExamLatexStorageConventionsTest` und `MitOcwFrontierWalkthroughTest`. Die Lizenzprüfung gegen 804 Quellen findet nur Vorlesungstitel und Standardschreibweisen.
+
+**Integration offen.** [PR #271](https://github.com/enpasos/skillpilot/pull/271). Er baut auf PR #270 auf und enthält dessen Änderungen, bis #270 gemergt ist.
+
+## 30. November 2026, 06:46 MEZ – Kurs Lineare Algebra: Prüfungen freigegeben, Lizenz klargestellt
+
+Der Product Owner hat am 30. November 2026 alle Prüfungen freigegeben, die auf ihn warteten („Du hast erstmal meine Freigabe für alle offenen Prüfungen bei mir“). Zur Lizenz folgt er der Empfehlung einer Fable-Prüfung: Der Kurs bleibt unter CC BY 4.0, weil er nach dieser Einschätzung keine Bearbeitung von MIT 18.06 ist. Eine Anfrage bei MIT gibt es vorerst nicht. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Zur Sichtung.**
+- **Freigabe:** 26 Prüfungen stehen jetzt auf `released`: die 24 Abschlussaufgaben von U4 bis U14 mit U6b und die Prüfungen von Teil I und Teil II. Damit bietet das Backend alle 33 Prüfungen des Kurses an; keine steht mehr auf Entwurf. Ein Vergleich der beiden Kursstände zeigt, dass sich nur dieses eine Feld in genau diesen 26 Zielen geändert hat. U15 ist noch in Prüfung und nicht Teil dieser Freigabe.
+- **Qualitätskarten:** Die Karten von U4 bis U14, U6b und beiden Teilen nennen die Freigabe vom 30. November. Die Karte von U1 sagte noch, die Lücken beim Einstieg in die Einheit und beim Kartenschritt seien offen; PR #229 hat sie am 27. November geschlossen, und ein lokaler Lauf schloss danach 17 von 17 Zielen ab. Die Figuren von U5, U6b, U7 bis U10, U12 und U13 bleiben Entwurf, denn die Freigabe galt den Prüfungen.
+- **Lizenz:**
+  - Die README-Überschrift „Rules for this course (CC BY-NC-SA 4.0, strictly)“ las sich wie die Lizenz des Kurses. Sie heißt jetzt „Rules for using MIT's material (CC BY-NC-SA 4.0, strictly)“.
+  - Neu ist der Satz, dass SkillPilots CC BY 4.0 nur den eigenen Beitrag deckt und das MIT-Material hinter den Links unter MITs Lizenz bleibt.
+  - Neu ist außerdem das wörtliche Zitat aus MITs Nutzungsbedingungen zu kostenpflichtigen Kursen auf Grundlage von OCW-Material (Seite „Privacy and Terms of Use“, Stand 11. August 2026, gelesen am 30. November 2026).
+- **Stichwörter der Vorlesungslinks:** 39 Beschreibungen folgten zu eng den gesprochenen Worten der Vorlesung, darunter die Eröffnung von Vorlesung 21. Sie sind in 78 Links und 39 Zeilen der Vorlesungsübersicht neu gefasst. Beschreibungen mit mindestens sechs Wörtern in Folge aus den Untertiteln der eigenen Vorlesung: vorher 26, nachher 18. Die verbliebenen Folgen sind Fachwendungen wie „the row space and the column space“.
+
+**Nachweise.** Umgesetzt hat Opus; Claude hat die Formulierung der Abnahme in den Karten auf die Prüfungen begrenzt. Es bestehen:
+- die Formelprüfung und die Formeldarstellung (18.134 Formeln im Text, 298 abgesetzte);
+- die Einheitenprüfung (18 Einheiten, kein Befund) und die Kursprüfung (kein Problem);
+- die Schemata, die Vorlesungsintervalle (242) und die Suche nach Video-Anweisungen (keine);
+- `MitOcwFrontierWalkthroughTest` und `ExamLatexStorageConventionsTest`;
+- die Bildprüfung für alle 95 Kursbilder und die fünf Dokumentationsprüfungen.
+
+Die Lizenzprüfung gegen 804 Quellen findet keine neue Wortfolge. Die Abschlüsse von #268 und #269 sind in diesem PR nachgetragen.
+
+**Integration offen.** [PR #270](https://github.com/enpasos/skillpilot/pull/270).
+
 ## 30. November 2026, 02:35 MEZ – Kurs Lineare Algebra: Fable-Nachprüfung von U7 bis U14 und Teil II
 
 Solange Fable sein Kontingent erschöpft hatte, wurden U7 bis U14 und die Abschlusseinheit zu Teil II von Opus gebaut und von Codex oder einem zweiten Opus-Agenten geprüft. Der Product Owner hatte eine Fable-Kontrolle im Nachhinein angeordnet. Drei Fable-Prüfer haben sie nach dem Reset geprüft, alle mit „übernehmen mit Änderungen“. Dieses Paket arbeitet ihre Befunde ein. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
@@ -56,7 +116,7 @@ Solange Fable sein Kontingent erschöpft hatte, wurden U7 bis U14 und die Abschl
 
 Die Lizenzprüfung gegen 804 Quellen findet keine neue Wortfolge. Die Prüfberichte und das erweiterte Prüfskript liegen außerhalb des Repositorys in `tmp/la-fable-after/` und `tmp/la-licence/transform-scan/all/`.
 
-**Integration offen.** [PR #269](https://github.com/enpasos/skillpilot/pull/269). Bis #268 gemergt ist, enthält der PR auch dessen Änderungen.
+**Integration abgeschlossen.** [PR #269](https://github.com/enpasos/skillpilot/pull/269) kam am 30. November 2026 um 05:17 MEZ über den Merge-Commit `e4870ecda2` auf `main`; der PR-Stand `670033c92f` ist darin enthalten. Die PR-CI bestand mit 19 Prüfungen, eine optionale wurde übersprungen. Der vollständige Lauf auf `main` mit diesem Paket, auf `e4870ecda2`, bestand um 06:18 MEZ mit 14 von 14 Jobs ([Lauf 46352281859](https://github.com/enpasos/skillpilot/actions/runs/46352281859)).
 
 ## 29. November 2026, 22:04 MEZ – Kurs Lineare Algebra: Einheiten U13 und U14
 
@@ -94,7 +154,7 @@ Die Verwandlungsprüfung findet keinen offenen Fall. Die Lizenzprüfung findet n
 
 Die Abschlüsse von #265, #266 und #267 sind in diesem PR nachgetragen.
 
-**Integration offen.** [PR #268](https://github.com/enpasos/skillpilot/pull/268).
+**Integration abgeschlossen.** [PR #268](https://github.com/enpasos/skillpilot/pull/268) kam am 30. November 2026 um 05:16 MEZ über den Merge-Commit `4c18216ca2` auf `main`; der PR-Stand `b9482ab576` ist darin enthalten. Die PR-CI bestand mit 19 Prüfungen, eine optionale wurde übersprungen. Den Lauf auf dem Merge-Commit brach der Merge von #269 ab. Der vollständige Lauf auf `main` mit diesem Paket, auf `e4870ecda2`, bestand um 06:18 MEZ mit 14 von 14 Jobs ([Lauf 46352281859](https://github.com/enpasos/skillpilot/actions/runs/46352281859)).
 
 ## 29. November 2026, 17:58 MEZ – Kurs Lineare Algebra: Einheiten U11 und U12
 
