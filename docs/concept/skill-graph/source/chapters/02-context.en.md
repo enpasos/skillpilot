@@ -52,9 +52,13 @@ The closure condition from Section~@ref{par:projection-closure} applies even whe
 
 
 
-#### Goal tree and learner map.
+#### Goal tree and learner map. {#sec:goal-tree-learner-map}
 
 The same resolved projection drives two coordinated presentations without a second data source. The **goal tree** (*Lernzielbaum*) displays all structure nodes, units, non-unit clusters, and atomic goals. The **learner map** (*Lernkarte*) displays **units and atomic goals only**: every cluster that is not declared as a unit is contracted along `contains`, so indirectly contained child units and atomic goals move up as direct children of the nearest enclosing unit (or the root), while subjects act as filters rather than units of their own. Inside an opened unit on the learner map, arrows run exclusively between its direct children from aggregated sibling `after` declarations and crossing atomic `requires` paths; any backflows against unit order remain visible and are never hidden.
+
+**Arrows between sibling units (built 30 November 2026).** A declared `after` between two sibling units is drawn as a solid arrow. A derived demand arrow that the declared order already implies is not drawn. Demand against the declared order keeps the red dotted backward mark, and demand between siblings without a declared order stays a dashed derived arrow. In the Linear Algebra course the Part I board thus draws its six declared steps instead of ten derived arrows, and Part II three instead of four (Section~@ref{sec:declared-unit-order}). A course with a single top-level unit opens directly on that unit's board.
+
+**Connections of a goal on request.** The atomic connections behind these arrows appear only when the learner selects an atomic goal. A rail at the left edge of the board, “Needs from other units”, lists its direct prerequisites from other units. A rail at the right edge, “Needed in other units”, lists the goals of other units that need it. At phone width the rails become two rows above the footer. Each entry shows the learner's check mark, the title and the unit path, such as “Part I › U6”. More than six entries on one side are bundled by unit, and a prerequisite from a later unit carries the backward mark. A click selects that goal on its own board, where the starting goal stands on the opposite rail, so one click leads back. A goal the map does not show is named only. Selecting and jumping write nothing. The former detail panel and the chain icon on the boxes are gone.
 
 #### Land Authority, Source Assignment, and Learning Placement.
 

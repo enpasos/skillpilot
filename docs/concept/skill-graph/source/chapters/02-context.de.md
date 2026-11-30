@@ -52,9 +52,13 @@ Die Hüllenbedingung aus Abschnitt~@ref{par:projection-closure} gilt auch dann, 
 
 
 
-#### Lernzielbaum und Lernkarte.
+#### Lernzielbaum und Lernkarte. {#sec:goal-tree-learner-map}
 
 Dieselbe aufgelöste Projektion speist zwei koordinierte Darstellungen ohne zweite Datenquelle. Der **Lernzielbaum** zeigt sämtliche Gliederungsknoten, Einheiten, gewöhnlichen Cluster und atomaren Ziele. Die **Lernkarte** zeigt ausschließlich **Einheiten und atomare Ziele**: Jeder Cluster, der nicht als Einheit erklärt ist, wird entlang `contains` kontrahiert, sodass indirekt enthaltene Kindeinheiten und atomare Ziele als direkte Kinder der nächstliegenden umfassenden Einheit (oder der Wurzel) nachrücken; Fächer wirken als Filter und sind selbst keine Einheiten. In einer geöffneten Einheit der Lernkarte verlaufen Pfeile ausschließlich zwischen ihren direkten Kindern aus aggregiertem Geschwister-`after` und kreuzenden atomaren `requires`-Pfaden; vorhandene Rückgriffe gegen die Einheitsfolge bleiben sichtbar und werden niemals ausgeblendet.
+
+**Pfeile zwischen Geschwistereinheiten (umgesetzt am 30. November 2026).** Ein erklärtes `after` zwischen zwei Geschwistereinheiten erscheint als durchgezogener Pfeil. Ein abgeleiteter Bedarfspfeil, den die erklärte Reihenfolge schon abdeckt, entfällt. Bedarf gegen die erklärte Reihenfolge behält die rote gepunktete Rückgriff-Marke, Bedarf zwischen Geschwistern ohne erklärte Reihenfolge bleibt ein gestrichelter abgeleiteter Pfeil. Im Kurs Lineare Algebra zeigt die Fläche von Teil I so ihre sechs erklärten Schritte statt zehn abgeleiteter Pfeile, Teil II drei statt vier (Abschnitt~@ref{sec:declared-unit-order}). Hat ein Kurs genau eine oberste Einheit, öffnet die Karte gleich deren Fläche.
+
+**Verbindungen eines Ziels auf Nachfrage.** Die atomaren Verbindungen hinter diesen Pfeilen erscheinen erst, wenn die Person ein atomares Ziel auswählt. Eine Leiste am linken Rand der Fläche, „Braucht aus anderen Einheiten“, nennt seine direkten Voraussetzungen aus anderen Einheiten. Eine Leiste am rechten Rand, „Wird gebraucht in anderen Einheiten“, nennt die Ziele anderer Einheiten, die es brauchen. Auf dem Handy werden die Leisten zu zwei Zeilen über der Fußzeile. Jeder Eintrag zeigt den Haken der Person, den Titel und den Weg seiner Einheit, etwa „Part I › U6“. Mehr als sechs Einträge auf einer Seite werden nach Einheit gebündelt, und eine Voraussetzung aus einer späteren Einheit trägt die Rückgriff-Marke. Ein Klick wählt dieses Ziel auf seiner eigenen Fläche aus; dort steht das Ausgangsziel auf der Gegenseite, sodass ein Klick zurückführt. Ein Ziel, das die Karte nicht zeigt, wird nur genannt. Auswahl und Sprung schreiben nichts. Die frühere Detailsicht und die Kettenmarke an den Kästchen sind entfallen.
 
 #### Landesautorität, Quellenzuordnung und Lernplatz.
 
