@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 2,
+  "deckId": "us_skillpilot_linear_algebra_u15",
+  "title": "Recall complex vectors and matrices, Fourier series and the FFT",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "cards": [
+    {
+      "id": "a82f7b55-6901-5991-9092-4c7dcd3d6a81",
+      "front": "How do you divide by a complex number $w \\neq 0$, and what is $\\lvert z\\rvert$?",
+      "back": "Multiply above and below by $\\bar w$: $\\frac{z}{w} = \\frac{z\\bar w}{\\lvert w\\rvert^2}$, with a real denominator. For $z = a + bi$, $z\\bar z = a^2 + b^2 = \\lvert z\\rvert^2$, the squared distance of the point $(a, b)$ from $0$; and $\\lvert zw\\rvert = \\lvert z\\rvert\\lvert w\\rvert$.",
+      "originGoalIds": [
+        "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1"
+      ],
+      "tags": [
+        "goal:136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1"
+      ]
+    },
+    {
+      "id": "64c7401a-e06e-5681-ae19-9d848162da24",
+      "front": "What are the solutions of $z^n = 1$, and what is $w = e^{2\\pi i/n}$?",
+      "back": "There are $n$ of them, all with $\\lvert z\\rvert = 1$: the powers $1, w, \\dots, w^{n-1}$ of $w$, equally spaced on the unit circle from $1$, with $w^n = 1$ and $\\bar w = w^{n-1}$. For $n = 4$, $w = i$; for $n = 8$, $w = \\frac{1 + i}{\\sqrt{2}}$; for $n = 3$, $w = \\frac{-1 + i\\sqrt{3}}{2}$, checked by multiplication.",
+      "originGoalIds": [
+        "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1"
+      ],
+      "tags": [
+        "goal:136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1"
+      ]
+    },
+    {
+      "id": "0e0c2d1f-3b01-5df1-9090-11768437fee8",
+      "front": "How do you measure complex vectors, and when is a complex matrix unitary?",
+      "back": "With the conjugate transpose: $\\lVert\\mathbf{z}\\rVert^2 = \\mathbf{z}^{\\mathrm H}\\mathbf{z} = \\lvert z_1\\rvert^2 + \\dots + \\lvert z_n\\rvert^2$ and the inner product $\\mathbf{x}^{\\mathrm H}\\mathbf{y}$, zero for orthogonal vectors. A square $U$ is unitary when $U^{\\mathrm H}U = I$; then $U^{-1} = U^{\\mathrm H}$, $\\lVert U\\mathbf{x}\\rVert = \\lVert\\mathbf{x}\\rVert$, and its eigenvalues have $\\lvert\\lambda\\rvert = 1$.",
+      "originGoalIds": [
+        "382c60b6-1f7e-51ce-b7d8-b999fd4288c2"
+      ],
+      "tags": [
+        "goal:382c60b6-1f7e-51ce-b7d8-b999fd4288c2"
+      ]
+    },
+    {
+      "id": "515580c1-0cc7-5ed7-b923-5f8b3895f153",
+      "front": "Why does a Hermitian matrix, $A^{\\mathrm H} = A$, have real eigenvalues, and orthogonal eigenvectors for different eigenvalues?",
+      "back": "$\\mathbf{x}^{\\mathrm H}A\\mathbf{x}$ equals its conjugate $\\mathbf{x}^{\\mathrm H}A^{\\mathrm H}\\mathbf{x}$, so it is real, and $A\\mathbf{x} = \\lambda\\mathbf{x}$ with $\\mathbf{x} \\neq \\mathbf{0}$ gives the real $\\lambda = \\mathbf{x}^{\\mathrm H}A\\mathbf{x}/\\mathbf{x}^{\\mathrm H}\\mathbf{x}$. For real $\\lambda_1 \\neq \\lambda_2$, $\\lambda_1\\mathbf{x}^{\\mathrm H}\\mathbf{y} = \\mathbf{x}^{\\mathrm H}A\\mathbf{y} = \\lambda_2\\mathbf{x}^{\\mathrm H}\\mathbf{y}$ forces $\\mathbf{x}^{\\mathrm H}\\mathbf{y} = 0$. With the complete set of eigenvectors, used without proof, $A = U\\Lambda U^{\\mathrm H}$ with a unitary $U$.",
+      "originGoalIds": [
+        "e67f23d0-1071-54cc-a792-6183efdd54db"
+      ],
+      "tags": [
+        "goal:e67f23d0-1071-54cc-a792-6183efdd54db"
+      ]
+    },
+    {
+      "id": "62583d0e-3b67-5ade-8899-d2f15ffa5fe7",
+      "front": "How do you find the Fourier coefficients of a function $f$ on $[0, 2\\pi]$?",
+      "back": "For a real $f$, by projection onto the orthogonal functions, with $(f, g)$ the integral of $fg$: $a_0 = \\frac{(f, 1)}{2\\pi}$, $a_k = \\frac{(f, \\cos kx)}{\\pi}$, $b_k = \\frac{(f, \\sin kx)}{\\pi}$, because $\\lVert 1\\rVert^2 = 2\\pi$ and $\\lVert\\cos kx\\rVert^2 = \\lVert\\sin kx\\rVert^2 = \\pi$. The first terms are the closest combination, with the squared distance $\\lVert f\\rVert^2 - 2\\pi a_0^2 - \\pi\\sum(a_k^2 + b_k^2)$.",
+      "originGoalIds": [
+        "4162f580-d1b3-5818-9123-099029c9750e"
+      ],
+      "tags": [
+        "goal:4162f580-d1b3-5818-9123-099029c9750e"
+      ]
+    },
+    {
+      "id": "103d8812-8d17-531b-97a4-4da81f7469d8",
+      "front": "What are the entries and the inverse of $F_n$, and how does the fast Fourier transform split it?",
+      "back": "$(F_n)_{jk} = w_n^{jk}$ for $j, k = 0, \\dots, n - 1$; the columns are orthogonal, $F_n^{\\mathrm H}F_n = nI$ and $F_n^{-1} = \\frac{1}{n}\\bar F_n$. For $n = 2m$, with the even- and odd-numbered coefficients transformed by $F_m$, $y_j = y'_j + w_n^jy''_j$ and $y_{j+m} = y'_j - w_n^jy''_j$; repeated down to size $1$ for $n = 2^{\\ell}$, $\\frac{1}{2}n\\log_2 n$ multiplications by entries of the diagonal matrices.",
+      "originGoalIds": [
+        "ac1720f0-c992-592b-83d2-79caf49217d8",
+        "20884d6a-05a0-536f-9ed2-dd489c04d09b"
+      ],
+      "tags": [
+        "goal:ac1720f0-c992-592b-83d2-79caf49217d8",
+        "goal:20884d6a-05a0-536f-9ed2-dd489c04d09b"
+      ]
+    }
+  ]
+}
