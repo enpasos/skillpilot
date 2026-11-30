@@ -9,3 +9,17 @@
 | Has a person accepted it? | The Product Owner decided on 30 November 2026 that the three parts become learning units that contain their units, built for all parts at once, with his feedback later. The opening of Part III is new and awaits his feedback; no independent review has read it. |
 | Have learners tried it? | Not yet. The adult learner trial on Claude is pending. |
 | Can a learner complete it in coach chat? | Not tested for the part. A backend probe on the nested catalog (30 November 2026) offers the openings of U0 and of the three parts as the first steps, starts the focus of the part at its own opening, lists every unit as a navigation option and starts a direct entry into one of its units at that unit's opening. The learner map draws the nesting only with the platform package of issue #234. |
+
+## Order of the units
+
+Since 30 November 2026 the units of the course declare their order with `after`: order only, no prerequisite and no lock, and no change of frontier or mastery (decision B9). Each step below carries demand between its two units or, where there is none, follows the course plan. The steps are transitively minimal, cover every demand between the sibling units (rule E3), and the unit validator checks both. The learner map draws exactly these steps.
+
+| Step | Justification |
+|---|---|
+| Part III after Part II | 14 atomic edges, for example "Solve $d\mathbf{u}/dt = A\mathbf{u}$ and tell how its solutions behave as $t$ grows" of U11 requires "Solve difference equations $\mathbf{u}_{k+1} = A\mathbf{u}_k$" of U10. |
+| U12 after U11 | No direct demand. The course follows the lectures: U11 uses Lecture 23 and Lecture 24 up to 35:13, U12 Lectures 25, 27 and the start of 28. The opening of Part III lists the units in this order. |
+| U13 after U12 | 1 atomic edge: "Find the singular values and singular vectors of a matrix" requires "Find the axes of the ellipse $\mathbf{x}^{\mathrm T}A\mathbf{x} = 1$". |
+| U14 after U13 | 2 atomic edges, for example "Find the matrix of a linear transformation, change its basis and compress a signal" requires "Decide whether two matrices are similar and connect them". |
+| U15 after U14 | No direct demand. The course plan of the Product Owner (28 November 2026) puts the small Fourier unit last in Part III, and the opening of Part III ends with it: U14 compresses a signal in a better basis, and U15 ends with the Fourier basis and the FFT. In 2010 Lecture 26 came before Lectures 30 and 31, so this step follows the course plan, not the lecture order. |
+
+The steps imply one further pair with demand, which gets no step of its own: U12 before U15 ("Show that a Hermitian matrix has real eigenvalues and orthogonal eigenvectors for different eigenvalues" requires "Factor a symmetric matrix as $A = Q\Lambda Q^{\mathrm T}$"). No unit of Part III needs a later one. The board of Part III draws the four steps instead of three derived arrows; the atomic edges stay on the two rails of a selected goal.
