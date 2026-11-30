@@ -13,6 +13,9 @@ public final class CompositionViewExtensions {
     public static final String HISTORICAL_ASSESSMENT_PLACEMENTS = HistoricalAssessmentPlacements.FIELD;
     public static final String VERSION = "1.3";
     public static final String SCHEMA = "https://skillpilot.com/schemas/composition-view/v1.3/composition-view.schema.json";
+    /** Format 1.4 is format 1.3 plus learning units declared on structure nodes ({@link CompositionViewUnits}). */
+    public static final String UNITS_VERSION = CompositionViewUnits.VERSION;
+    public static final String UNITS_SCHEMA = CompositionViewUnits.SCHEMA;
 
     private static final Set<String> RULE_FIELDS = Set.of("text", "textEn", "edition", "location");
 
@@ -25,8 +28,19 @@ public final class CompositionViewExtensions {
 
     public record Selection(Map<String, Object> view, List<Map<String, Object>> excludedNodes) {}
 
+    /** Format 1.3 and its successor 1.4 carry election groups. */
     public static boolean supports(Map<String, Object> view) {
-        return view != null && VERSION.equals(view.get("viewFormatVersion"));
+        return view != null && (VERSION.equals(view.get("viewFormatVersion")) || UNITS_VERSION.equals(view.get("viewFormatVersion")));
+    }
+
+    /** The schema address that binds the given format; null for formats without election groups. */
+    public static String schemaFor(Object version) {
+        return VERSION.equals(version) ? SCHEMA : UNITS_VERSION.equals(version) ? UNITS_SCHEMA : null;
+    }
+
+    /** Either schema address of a format with election groups. */
+    public static boolean isExtensionSchema(Object schema) {
+        return SCHEMA.equals(schema) || UNITS_SCHEMA.equals(schema);
     }
 
     /** The historical assessment that leaves a matched view after an explicit selection. */
@@ -47,7 +61,8 @@ public final class CompositionViewExtensions {
 
     private static List<Group> groups(Map<String, Object> view, boolean merged) {
         if (!supports(view)) return List.of();
-        require(SCHEMA.equals(view.get("$schema")), "invalid 1.3 schema binding");
+        require(schemaFor(view.get("viewFormatVersion")).equals(view.get("$schema")),
+                "invalid " + view.get("viewFormatVersion") + " schema binding");
         require(field(view, "language").matches("[A-Za-z]{2,8}(?:-[A-Za-z0-9]{1,8})*"), "invalid language");
         Map<String, Group> groups = new LinkedHashMap<>();
         for (Map<String, Object> raw : maps(view.get("electionGroups"))) {

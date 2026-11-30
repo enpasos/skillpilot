@@ -680,6 +680,10 @@ public final class CourseProfileCompositionViewMerger {
         }
 
         List<String> ids = sources.stream().map(source -> text(source.get("id"))).toList();
+        // A declared learning unit (view format 1.4) keeps its node id: the unit id cannot become a combined id.
+        if (!allEqual(ids) && merged.containsKey(CompositionViewUnits.DECLARATION)) {
+            throw conflict(sources.getFirst());
+        }
         if (!allEqual(ids)) {
             if (allProfileEquivalentIds(ids)) {
                 merged.put("id", combinedId(ids.getFirst()));

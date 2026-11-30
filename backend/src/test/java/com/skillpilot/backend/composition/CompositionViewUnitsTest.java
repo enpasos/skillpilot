@@ -1,0 +1,221 @@
+package com.skillpilot.backend.composition;
+
+import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
+
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.function.Consumer;
+import org.junit.jupiter.api.Test;
+
+/** Learning units declared on view nodes (composition view 1.4): the source reading and the load checks, on the shared fixture. */
+class CompositionViewUnitsTest {
+    static final Path FIXTURE = Path.of("../contracts/composition-view/v1.4/examples/units");
+    private static final ObjectMapper JSON = new ObjectMapper();
+
+    static Map<String, Object> read(String file) throws Exception {
+        return JSON.readValue(FIXTURE.resolve(file).toFile(), new TypeReference<>() {});
+    }
+
+    @SuppressWarnings("unchecked")
+    static Map<String, Object> expected() throws Exception {
+        return read("expected-units.json");
+    }
+
+    static Object selection(String key) {
+        return switch (key) {
+            case "absent" -> null;
+            case "basis" -> List.of();
+            case "maximum" -> "maximum";
+            default -> throw new IllegalArgumentException(key);
+        };
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void eachViewAndStoredChoiceReadsTheUnitsOfTheSharedFixture() throws Exception {
+        int checked = 0;
+        for (Map<String, Object> fixture : (List<Map<String, Object>>) expected().get("cases")) {
+            List<String> files = (List<String>) fixture.get("views");
+            if (files.size() != 1) continue;
+            for (String key : (List<String>) fixture.get("selections")) {
+                Map<String, Object> view = CompositionViewExtensions.select(read(files.getFirst()), selection(key)).view();
+                var units = CompositionViewUnits.units(view);
+                List<Map<String, Object>> expectedUnits = (List<Map<String, Object>>) fixture.get("units");
+                assertThat(units).extracting(CompositionViewUnits.Unit::nodeId)
+                        .containsExactlyElementsOf(expectedUnits.stream().map(unit -> (String) unit.get("id")).toList());
+                for (int index = 0; index < units.size(); index++) {
+                    var unit = units.get(index);
+                    var want = expectedUnits.get(index);
+                    String at = fixture.get("id") + " " + key + " " + unit.nodeId();
+                    assertThat(unit.label()).as(at).isEqualTo(want.get("label"));
+                    assertThat(unit.labelEn()).as(at).isEqualTo(want.get("labelEn"));
+                    assertThat(unit.parentNodeId()).as(at).isEqualTo(want.get("parentUnitId"));
+                    assertThat(unit.after()).as(at).containsExactlyInAnyOrderElementsOf((List<String>) want.get("after"));
+                    assertThat(unit.firstChildGoalId()).as(at).isEqualTo(want.get("openingGoalId"));
+                    assertThat(unit.preparationGoalIds()).as(at).containsExactlyInAnyOrderElementsOf((List<String>) want.get("preparationGoalIds"));
+                    // The fixture's subject is atomic throughout: the named targets are the own goals.
+                    assertThat(unit.targetGoalIds()).as(at).containsExactlyInAnyOrderElementsOf((List<String>) want.get("ownGoalIds"));
+                    assertThat(unit.focusId()).isEqualTo("composition:" + view.get("viewId") + ":structure:" + unit.nodeId());
+                }
+                CompositionViewUnits.validateSource(view, at(fixture, key));
+                checked++;
+            }
+        }
+        assertThat(checked).isEqualTo(6);
+        CompositionViewUnits.validateFamily(List.of(read("units-gk.view.json"), read("units-lk.view.json")), "fixture");
+    }
+
+    private static String at(Map<String, Object> fixture, String key) {
+        return fixture.get("id") + " " + key;
+    }
+
+    @Test
+    void aLowerFormatRefusesEitherField() throws Exception {
+        var view = read("units-gk.view.json");
+        view.put("viewFormatVersion", "1.3");
+        view.put("$schema", CompositionViewExtensions.SCHEMA);
+        assertThatThrownBy(() -> CompositionViewUnits.validateSource(view, "lower")).hasMessageContaining("require composition view 1.4");
+        view.remove(CompositionViewUnits.COVERAGE);
+        assertThatThrownBy(() -> CompositionViewUnits.validateSource(view, "lower")).hasMessageContaining("require composition view 1.4");
+        var coverageOnly = read("units-gk.view.json");
+        coverageOnly.put("viewFormatVersion", "1.2");
+        stripDeclarations(coverageOnly.get("rootNodes"));
+        assertThatThrownBy(() -> CompositionViewUnits.validateSource(coverageOnly, "lower")).hasMessageContaining("require composition view 1.4");
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void theLoadChecksRefuseEachBrokenDeclaration() throws Exception {
+        assertRefused(view -> node(view, "bewegung").remove("labelEn"), "label and labelEn");
+        assertRefused(view -> node(view, "kraft").put("id", "Kraft"), "lowercase slug");
+        assertRefused(view -> ((Map<String, Object>) node(view, "mechanik").get("learningUnit")).put("openingGoalId", "x"),
+                "exactly promise, promiseEn and revision");
+        assertRefused(view -> ((Map<String, Object>) node(view, "mechanik").get("learningUnit")).put("revision", "v1"), "YYYY-MM-DD-vN");
+        assertRefused(view -> view.remove(CompositionViewUnits.COVERAGE), "\"partial\" or \"complete\"");
+        assertRefused(view -> view.put(CompositionViewUnits.COVERAGE, "complete"), "complete coverage");
+        // Rule 1: a declared node under an undeclared node of its unit, and topmost declared nodes that are no siblings.
+        assertRefused(view -> {
+            var mechanik = node(view, "mechanik");
+            var children = children(mechanik);
+            var kraft = node(view, "kraft");
+            children.set(children.indexOf(kraft), new LinkedHashMap<>(Map.of("kind", "structure", "id", "zwischen", "label", "Zwischen",
+                    "children", new ArrayList<>(List.of(kraft)))));
+            mechanik.remove("childOrder");
+        }, "(connected)");
+        assertRefused(view -> {
+            var kraft = node(view, "kraft");
+            children(node(view, "mechanik")).remove(kraft);
+            node(view, "mechanik").remove("childOrder");
+            children(node(view, "fach")).add(new LinkedHashMap<>(Map.of("kind", "structure", "id", "anhang", "label", "Anhang",
+                    "children", new ArrayList<>(List.of(kraft)))));
+        }, "topmost declared nodes are siblings");
+        // Rule 3: a goal named as a target under two declared nodes.
+        assertRefused(view -> children(node(view, "kraft")).add(new LinkedHashMap<>(Map.of("kind", "goalEntry",
+                "goalId", children(node(view, "bewegung-groessen")).getFirst().get("goalId")))), "(one place)");
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void theFamilyAgreesOnSharedNodesAndCarriesOneFormat() throws Exception {
+        assertFamilyRefused(lk -> node(lk, "bewegung").put("label", "Bewegungen"), "differs");
+        assertFamilyRefused(lk -> {
+            var g0 = children(node(lk, "mechanik")).stream().filter(child -> "goalEntry".equals(child.get("kind"))).toList().get(1);
+            children(node(lk, "mechanik")).remove(g0);
+            children(node(lk, "bewegung")).add(g0);
+        }, "belongs to unit");
+        assertFamilyRefused(lk -> node(lk, "kraft").remove("learningUnit"), "merged for one learner");
+        assertFamilyRefused(lk -> {
+            lk.put("viewFormatVersion", "1.2");
+            lk.remove(CompositionViewUnits.COVERAGE);
+        }, "carries format 1.4");
+        // A view that is not merged with the other may leave shared nodes undeclared (a G8 stand-in).
+        var gk = read("units-gk.view.json");
+        var other = read("units-lk.view.json");
+        ((Map<String, Object>) other.get("scope")).put("durationModel", "G8");
+        for (String id : List.of("mechanik", "bewegung", "kraft")) node(other, id).remove("learningUnit");
+        CompositionViewUnits.validateFamily(List.of(gk, other), "not merged");
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void theBackendLoadsTheFamilyAndMergesTheProfilesWithTheirUnits(@org.junit.jupiter.api.io.TempDir Path directory) throws Exception {
+        Path views = java.nio.file.Files.createDirectories(directory.resolve("DE/Gymnasium/composition-views/einheitenfach"));
+        for (String file : List.of("units-gk.view.json", "units-lk.view.json")) java.nio.file.Files.copy(FIXTURE.resolve(file), views.resolve(file));
+        var properties = new com.skillpilot.backend.landscape.LandscapeProperties();
+        properties.setDirectory(directory.toString());
+        var service = new com.skillpilot.backend.service.CompositionViewService(properties, JSON);
+        String landscape = (String) read("units-gk.view.json").get("landscapeId");
+        var merged = service.findLearnerScopeView(landscape, Map.of("schoolForm", "Gymnasium", "stage", "SekII", "courseProfile", "GK+LK"));
+        assertThat(merged.get("viewFormatVersion")).isEqualTo(CompositionViewUnits.VERSION);
+        assertThat(merged.get(CompositionViewUnits.COVERAGE)).isEqualTo("partial");
+        var units = CompositionViewUnits.units(merged);
+        assertThat(units).extracting(CompositionViewUnits.Unit::nodeId).containsExactly("mechanik", "bewegung", "kraft");
+        var bewegung = units.get(1);
+        Map<String, String> goals = (Map<String, String>) expected().get("goals");
+        // The merged unit holds the goals of both profiles, the Leistungskurs goals included.
+        assertThat(bewegung.targetGoalIds()).contains(goals.get("L1"), goals.get("TL"), goals.get("G1"));
+        assertThat(units.get(2).after()).containsExactly("bewegung");
+
+        // A family whose views disagree on a shared unit does not load.
+        var lk = read("units-lk.view.json");
+        node(lk, "bewegung").put("labelEn", "Movement");
+        JSON.writeValue(views.resolve("units-lk.view.json").toFile(), lk);
+        var broken = new com.skillpilot.backend.service.CompositionViewService(properties, JSON);
+        assertThatThrownBy(() -> broken.findLearnerScopeView(landscape, Map.of("schoolForm", "Gymnasium", "stage", "SekII", "courseProfile", "GK")))
+                .hasMessageContaining("(family)");
+    }
+
+    @Test
+    void theProfileMergeKeepsTheNodeIdOfADeclaredUnit() {
+        Map<String, Object> declaration = Map.of("promise", "p", "promiseEn", "p", "revision", "2026-12-01-v1");
+        java.util.function.Function<String, Map<String, Object>> section = id -> new LinkedHashMap<>(Map.of("kind", "structure", "id", id,
+                "label", "Abschnitt", "labelEn", "Section", "learningUnit", declaration,
+                "children", List.of(Map.of("kind", "goalEntry", "goalId", "a"))));
+        assertThatThrownBy(() -> CourseProfileCompositionViewMerger.merge(List.of(section.apply("unit-gk"), section.apply("unit-lk"))))
+                .hasMessageContaining("Conflicting node metadata");
+    }
+
+    private static void assertRefused(Consumer<Map<String, Object>> mutate, String message) throws Exception {
+        var view = read("units-gk.view.json");
+        mutate.accept(view);
+        assertThatThrownBy(() -> CompositionViewUnits.validateSource(view, "mutated")).hasMessageContaining(message);
+    }
+
+    private static void assertFamilyRefused(Consumer<Map<String, Object>> mutate, String message) throws Exception {
+        var gk = read("units-gk.view.json");
+        var lk = read("units-lk.view.json");
+        mutate.accept(lk);
+        assertThatThrownBy(() -> CompositionViewUnits.validateFamily(List.of(gk, lk), "family")).hasMessageContaining(message);
+    }
+
+    @SuppressWarnings("unchecked")
+    static Map<String, Object> node(Map<String, Object> view, String id) {
+        List<List<Map<String, Object>>> pending = new ArrayList<>(List.of((List<Map<String, Object>>) view.get("rootNodes")));
+        while (!pending.isEmpty()) {
+            for (Map<String, Object> node : pending.removeLast()) {
+                if (id.equals(node.get("id"))) return node;
+                if (node.get("children") instanceof List<?>) pending.add((List<Map<String, Object>>) node.get("children"));
+            }
+        }
+        throw new AssertionError("no node " + id);
+    }
+
+    @SuppressWarnings("unchecked")
+    static List<Map<String, Object>> children(Map<String, Object> node) {
+        return (List<Map<String, Object>>) node.get("children");
+    }
+
+    @SuppressWarnings("unchecked")
+    private static void stripDeclarations(Object nodes) {
+        for (Map<String, Object> node : (List<Map<String, Object>>) nodes) {
+            node.remove("learningUnit");
+            if (node.get("children") instanceof List<?> list) stripDeclarations(list);
+        }
+    }
+}

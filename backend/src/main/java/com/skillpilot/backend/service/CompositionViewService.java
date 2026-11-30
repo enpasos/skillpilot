@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.skillpilot.backend.composition.CourseProfileCompositionViewMerger;
 import com.skillpilot.backend.composition.CompositionViewExtensions;
 import com.skillpilot.backend.composition.CompositionViewFormatMetadata;
+import com.skillpilot.backend.composition.CompositionViewUnits;
 import com.skillpilot.backend.composition.StagePlanRuntimeIndex;
 import com.skillpilot.backend.curriculumpackage.PackageCompositionViewState;
 import com.skillpilot.backend.landscape.LandscapeProperties;
@@ -857,6 +858,12 @@ public class CompositionViewService {
             Map<String, List<Map<String, Object>>> byLandscapeId =
                     new LinkedHashMap<>();
             mutableByLandscapeId.forEach((landscapeId, landscapeViews) -> {
+                // Rule 4 of learning units declared in views: one format per subject and Land once a view is 1.4,
+                // and agreement on the shared nodes.
+                Map<String, List<Map<String, Object>>> family = new LinkedHashMap<>();
+                landscapeViews.forEach(view -> family.computeIfAbsent(
+                        normalizeValue(asString(asMap(view.get("scope")).get("jurisdiction"))), ignored -> new ArrayList<>()).add(view));
+                family.forEach((jurisdiction, members) -> CompositionViewUnits.validateFamily(members, landscapeId + " / " + jurisdiction));
                 Map<String, List<Map<String, Object>>> byJurisdiction = new LinkedHashMap<>();
                 landscapeViews.stream().filter(CompositionViewExtensions::supports).forEach(view -> {
                     String jurisdiction = normalizeValue(asString(asMap(view.get("scope")).get("jurisdiction")));
@@ -887,11 +894,12 @@ public class CompositionViewService {
             boolean extensionFormat = CompositionViewExtensions.supports(view);
             if (!extensionFormat && (view.containsKey("electionGroups")
                     || view.containsKey(CompositionViewExtensions.HISTORICAL_ASSESSMENT_PLACEMENTS)
-                    || CompositionViewExtensions.SCHEMA.equals(view.get("$schema")))) {
+                    || CompositionViewExtensions.isExtensionSchema(view.get("$schema")))) {
                 throw extensionFormatRequired(path, "root");
             }
             validateProjectionRoles(view.get("rootNodes"), path, "rootNodes", extensionFormat);
             CompositionViewExtensions.sourceGroups(view);
+            CompositionViewUnits.validateSource(view, path.toString());
             return stagePlanRuntimeIndex().instrument(path, view);
         } catch (IOException e) {
             throw new IllegalStateException("Failed to parse composition view " + path, e);
@@ -1117,6 +1125,10 @@ public class CompositionViewService {
         merged.put("scope", Collections.unmodifiableMap(new LinkedHashMap<>(requestedScope)));
         merged.put("rootNodes", mergedRootNodes);
         merged.put("mergedFromViewIds", sourceViewIds);
+        if (views.stream().allMatch(CompositionViewUnits::isUnitsFormat)) {
+            merged.put(CompositionViewUnits.COVERAGE,
+                    views.stream().allMatch(CompositionViewUnits::statesCompleteCoverage) ? "complete" : "partial");
+        }
         if (hasExtensions) {
             merged.put("electionGroups", electionGroups);
             String migrationField = CompositionViewExtensions.HISTORICAL_ASSESSMENT_PLACEMENTS;

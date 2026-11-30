@@ -8959,6 +8959,8 @@ public class LearnerService {
         List<ProjectedUnit> units = new ArrayList<>();
         if (unitLearningMaterialService != null) {
             for (var binding : unitLearningMaterialService.orientationBindings(projection.compositionViewIds())) {
+                // A unit declared on the view node opens through its own declaration: one source of openings.
+                if (projection.declaredUnits().focus(binding.sectionGoalId()) != null) continue;
                 units.add(new ProjectedUnit(binding.landscapeId(), binding.viewId(), binding.sectionGoalId(), binding.compositionNodeId(),
                         binding.orientationGoalId(), null, null));
             }
@@ -13382,10 +13384,11 @@ public class LearnerService {
         if (!closeLearningScope) return seeds;
         GoalProjection projection = closePersonalCurriculumLearningScope(curriculumId, seeds);
         // A foundation restored by prerequisite closure belongs to its unit and releases its cards there.
+        // Units of a course's own placement layer, and units declared on the nodes of the learner's filtered views (1.4).
         DeclaredCourseUnits declared = DeclaredCourseUnits.build(runtimeLandscapes, projection.visibleGoals(),
                 projection.targetGoalIds(), id -> compositionViewService != null
                         && (compositionViewService.isAuthoritativeForLandscape(id) || compositionViewService.hasRepositoryViews(id)),
-                id -> projectedAtomicTargetIds(List.of(id), projection));
+                id -> projectedAtomicTargetIds(List.of(id), projection), projection.learnerViews().values());
         if (declared == DeclaredCourseUnits.EMPTY) return projection;
         return new GoalProjection(projection.visibleGoals(), projection.targetGoalIds(), projection.prerequisiteOnlyGoalIds(),
                 projection.structuralGoals(), projection.compositionViewIds(), projection.presentationRootGoalIds(),
