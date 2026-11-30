@@ -253,6 +253,10 @@ run_curriculum_frontend_ci() {
   echo "--> Testing Exam Markdown Conventions"
   npm run test:exam-markdown
 
+  echo "--> Checking Formulas and Deck Pairs of Elements in Both Languages"
+  npm run test:two-languages
+  npm run check:two-languages
+
   echo "--> Running View-Filter Validation"
   npm run validate:view-filters
 

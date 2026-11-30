@@ -161,6 +161,25 @@ carry the same rules: Claude 1.1.16 and ChatGPT 1.2.2, both published on
 29 November 2026 on the Product Owner's explicit instruction (§0.1). The ChatGPT
 review case N3 checks a partial submission. The Gemini lane is unchanged.
 
+## Product decision of 30 November 2026: the coach gets the authored text of the session language
+
+In every subject the coach gets the authored text of the session language
+where one exists, instead of translating. An English session reads `titleEn`,
+`descriptionEn`, `taskContentEn`, `solutionContentEn`, the rubric step's
+`descriptionEn` and the English link fields, each falling back to the main
+field; a German session reads the main field. One rule, `SessionLanguage` in
+`com.skillpilot.backend.api`, applied by `CoachStateProjection.project(state,
+language)` for the Claude and ChatGPT lanes (Gemini keeps its own projection);
+Claude's exam context carries one `task` instead of `taskDe`/`taskEn`, and both
+lanes hand out solution and rubric in the session language. New optional
+fields: a rubric step's `descriptionEn`, a link's `titleEn`, `descriptionEn`,
+`altTextEn` and, for an image, `urlEn` (`LandscapeService.localize` and the
+goal-book builder swap them like goal texts; the closed link schema of the
+curriculum-package contract does not carry them yet and rejects them), and a
+landscape's `bilingualCheck: "gate"`, which makes `npm run check:two-languages`
+(formulas of both languages and deck pairs) block that landscape; every other
+landscape is reported only.
+
 ## Strategy (Product Owner, 27 November 2026)
 
 Stated by the Product Owner on **27 November 2026**, about 08:15 to 08:20 CET,

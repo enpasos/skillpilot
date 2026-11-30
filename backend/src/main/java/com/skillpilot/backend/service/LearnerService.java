@@ -3459,7 +3459,7 @@ public class LearnerService {
                             : verifiedRecallWaitingInstruction(language, status, context.unitScope()),
                     skillpilotId,
                     context.goal().getId(),
-                    context.goal().getTitle(),
+                    coachGoalTitle(context.goal(), language),
                     context.cards().size(),
                     status.verifiedCards(),
                     status.pendingCards(),
@@ -3485,7 +3485,7 @@ public class LearnerService {
                         : verifiedRecallPromptInstruction(language),
                 skillpilotId,
                 context.goal().getId(),
-                context.goal().getTitle(),
+                coachGoalTitle(context.goal(), language),
                 context.cards().size(),
                 status.verifiedCards(),
                 status.pendingCards(),
@@ -10089,8 +10089,7 @@ public class LearnerService {
     }
 
     private String coachGoalTitle(LearningGoal goal, String language) {
-        return "en".equals(language) && org.springframework.util.StringUtils.hasText(goal.getTitleEn())
-                ? goal.getTitleEn() : goal.getTitle();
+        return com.skillpilot.backend.api.SessionLanguage.authoredText(language, goal.getTitle(), goal.getTitleEn());
     }
 
     /** One unit-practice activity per deck goal with cards in the box of the learner's card context. */
@@ -12440,7 +12439,8 @@ public class LearnerService {
 
     private FrontierGoal toDeclaredUnitFrontierGoal(DeclaredCourseUnits.Unit unit, String reason) {
         return new FrontierGoal(unit.focusId(), unit.label(), "", "cluster", "tutor", reason,
-                List.of("synthetic:program-unit"), List.of(), null, null, null, null);
+                List.of("synthetic:program-unit"), List.of(), null, null, null, null)
+                .withEnglishText(unit.labelEn(), null);
     }
 
     private FrontierGoal toCompositionStructureFrontierGoal(String goalId, String reason, GoalProjection projection) {
@@ -12497,7 +12497,8 @@ public class LearnerService {
                 provenance.sourceLicense(),
                 provenance.sourceLicenseUrl(),
                 examData,
-                isExamGoal(goal) && isExamDataReadyForHardCheck(goal.getExamData()));
+                isExamGoal(goal) && isExamDataReadyForHardCheck(goal.getExamData()))
+                .withEnglishText(goal.getTitleEn(), goal.getDescriptionEn());
     }
 
     private record ProvenanceInfo(String sourceRef, String sourceLicense, String sourceLicenseUrl) {
@@ -12586,7 +12587,11 @@ public class LearnerService {
                 trimToNull(readString(rawLink.get("skillpilotId"))),
                 trimToNull(readString(rawLink.get("role"))),
                 trimToNull(readString(rawLink.get("altText"))),
-                trimToNull(readString(rawLink.get("reviewStatus"))));
+                trimToNull(readString(rawLink.get("reviewStatus"))),
+                trimToNull(readString(rawLink.get("titleEn"))),
+                trimToNull(readString(rawLink.get("descriptionEn"))),
+                trimToNull(readString(rawLink.get("altTextEn"))),
+                trimToNull(readString(rawLink.get("urlEn"))));
     }
 
     private String extractLicenseFromTags(List<String> tags) {

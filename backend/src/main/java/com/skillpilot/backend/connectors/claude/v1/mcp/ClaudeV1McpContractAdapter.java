@@ -11,6 +11,7 @@ import com.skillpilot.backend.ai.ExamGradingGuidance;
 import com.skillpilot.backend.api.ActiveGoalRequest;
 import com.skillpilot.backend.api.FrontierGoal;
 import com.skillpilot.backend.api.LevelCompletionResponse;
+import com.skillpilot.backend.api.SessionLanguage;
 import com.skillpilot.backend.api.LearnerLearningPlanApi;
 import com.skillpilot.backend.api.LearnerPlanTodayStatus;
 import com.skillpilot.backend.api.MasteryUpdateRequest;
@@ -1617,7 +1618,8 @@ public class ClaudeV1McpContractAdapter {
                 }
             }
             List<FrontierGoal> options = coachToolFacade.getScopeOptions(ctx.skillpilotId());
-            List<FrontierGoal> projectedOptions = contextProjector.projectNavigationGoals(options);
+            List<FrontierGoal> projectedOptions = contextProjector.projectNavigationGoals(
+                    options, ctx.communicationLocale());
             Map<String, Object> response = new LinkedHashMap<>();
             response.put("stateVersion", ctx.stateVersion());
             response.put("language", language);
@@ -1757,11 +1759,11 @@ public class ClaudeV1McpContractAdapter {
 
             Map<String, Object> response = new LinkedHashMap<>();
             response.put("goalId", evaluation.goalId());
-            response.put("solutionContent",
-                    contextProjector.projectReleasedEvaluationContent(evaluation.solutionContent()));
-            response.put("solutionContentEn",
-                    contextProjector.projectReleasedEvaluationContent(evaluation.solutionContentEn()));
-            response.put("scoring", evaluation.scoring());
+            // The authored solution and rubric of the session language (SessionLanguage).
+            response.put("solutionContent", contextProjector.projectReleasedEvaluationContent(
+                    SessionLanguage.authoredText(ctx.communicationLocale(),
+                            evaluation.solutionContent(), evaluation.solutionContentEn())));
+            response.put("scoring", evaluation.scoring().inLanguage(ctx.communicationLocale()));
             response.put("instruction", LANGUAGE_EN.equals(evaluationLanguage) ? ExamGradingGuidance.EN : ExamGradingGuidance.DE);
             response.put("evaluationCapability", capabilityService.mintExamEvaluationCapability(
                     connectionId, evaluation.goalId(), ctx.stateVersion(), released.revision().fingerprint()));

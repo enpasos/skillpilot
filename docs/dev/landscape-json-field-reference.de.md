@@ -28,6 +28,7 @@ Dieses Kapitel dokumentiert den feldscharfen Authoring- und Laufzeitvertrag für
 | `frameworkId`, `filters` | Optional | Institutioneller Rahmenbezeichner und auswählbare Scope-Filter (z. B. `GK`, `LK`, Bundesland). |
 | `programUnits`, `goalPlacements`, `competencyCatalog` | Optional | Additive Projektions-Arrays ([3](skill-graph-minimal-schema-runtime-fallback-and-math-pilot.de.md#sec-dev-minimal-schema)); `programUnits` und `goalPlacements` deklarieren auch Lerneinheiten ([2.3](#sec-dev-lj-units)). |
 | `learningUnitCoverage` | Optional | `partial` oder `complete`; fehlt es, gilt `partial` ([2.3](#sec-dev-lj-units)). |
+| `bilingualCheck` | Optional | `gate`: Die Zweisprachenprüfung (`npm run check:two-languages`) sperrt die Landschaft, wenn ein in beiden Sprachen verfasstes Element im englischen Feld andere Formeln nennt oder ein Deckpaar sich in Deck-ID, Karten-IDs, Reihenfolge oder `originGoalIds` unterscheidet. Fehlt es, berichtet die Prüfung nur. |
 | `goals` | Ja | Geordnetes Array von `LearningGoal`-Einträgen der `contains`- und `requires`-DAGs. |
 
 <a id="sec-dev-lj-goal"></a>
@@ -38,9 +39,9 @@ Dieses Kapitel dokumentiert den feldscharfen Authoring- und Laufzeitvertrag für
 | **Identität & Texte** | `id` (stabile UUID, nie für neue Bedeutung wiederverwendet), optional landschaftsweit eindeutiges `shortKey`, `title` (`titleEn`), `description` (`descriptionEn`). |
 | **Graphrelationen** | `contains` (geordnete Kind-IDs; leer `[]` = atomares Ziel, nichtleer = Cluster-Ziel) und `requires` (Voraussetzungs-IDs; Zielzustand rein atomar-zu-atomar). |
 | **Klassifikation & Gewicht** | `weight` (Aufwands-/Fortschrittsgewicht), optional `core` (`boolean`), `courseLevel`, `tags` (`string[]`), `semanticKind` / `nodeKind` / `type`, `applicability` und `competencyRefs`. |
-| **Fachliche Nutzdaten** | `examples`, `extendedData` (inkl. `applicabilityOverrides` und Sortierhinweisen), `examData` (`taskContent`, `solutionContent`, `scoring`) sowie `experimentData`. |
+| **Fachliche Nutzdaten** | `examples`, `extendedData` (inkl. `applicabilityOverrides` und Sortierhinweisen), `examData` (`taskContent`, `solutionContent`, `scoring` mit optionalem `descriptionEn` je Schritt, dazu englisch `taskContentEn`, `solutionContentEn`) sowie `experimentData`. |
 | **`dimensionTags`** | Strukturiertes Metadatenobjekt: `phase` (`E`, `Q1`–`Q4`, `SekI`, `GLOBAL`, Kompatibilitäts-/Badge-Feld), `demandLevel` (`AB1`–`AB3`), `processCompetencies`, `guidingIdeas`, `framework`, `area`, `topicCode`. |
-| **Provenienz & Medien** | `sourceRef` (amtliche Fundstelle) und `resourceLinks` (`type: "curriculum"` oder `"goal-visualization"`, keine neuen Drittanbieterlinks an kanonischen Zielen; siehe [Quellen- & Ressourcenlinks](../concept/skill-graph/source-and-resource-links.de.md)). |
+| **Provenienz & Medien** | `sourceRef` (amtliche Fundstelle) und `resourceLinks` (`type: "curriculum"` oder `"goal-visualization"`, keine neuen Drittanbieterlinks an kanonischen Zielen; siehe [Quellen- & Ressourcenlinks](../concept/skill-graph/source-and-resource-links.de.md)). Ein Link kann seine englische Fassung in `titleEn`, `descriptionEn`, `altTextEn` und, bei einem Bild, `urlEn` tragen; englische Leser sehen sie an Stelle der Hauptfelder. |
 
 Zur Laufzeit überführen Frontend-Loader `LearningGoal`-Objekte in `UiGoal` (`goalTypes.ts`) und werten Scope-Filter, Frontier-Verfügbarkeit, SRS-Decks und Mastery-Aggregation aus, ohne die stabilen JSON-Identitäten zu verändern.
 

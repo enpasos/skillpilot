@@ -99,6 +99,13 @@
       ],
       "description": "Claim about the learning units of this landscape: complete asserts that every atomic goal has exactly one owning learning unit. Absent means no claim and is treated as partial."
     },
+    "bilingualCheck": {
+      "type": "string",
+      "enum": [
+        "gate"
+      ],
+      "description": "Declares the two-language check (npm run check:two-languages) a gate for this landscape: every element authored in both languages (main field and *En field) must state the same formulas, and its deck pairs the same deck id, card ids, order and originGoalIds. Absent: the check reports differences without blocking."
+    },
     "competencyCatalog": {
       "type": "array",
       "description": "Optional catalog of orthogonal competency-axis entries such as process competencies.",
@@ -856,6 +863,10 @@
                       },
                       "description": {
                         "type": "string"
+                      },
+                      "descriptionEn": {
+                        "type": "string",
+                        "description": "Optional authored English text of the step; the coach of an English session reads it."
                       }
                     }
                   }
@@ -1135,9 +1146,17 @@
           "type": "string",
           "description": "Short user-facing label."
         },
+        "titleEn": {
+          "type": "string",
+          "description": "Optional authored English title; replaces title in English, like titleEn of a goal."
+        },
         "url": {
           "type": "string",
           "description": "Absolute target URL or app-relative asset URL."
+        },
+        "urlEn": {
+          "type": "string",
+          "description": "Images only: the English edition of the file; replaces url in English."
         },
         "resourceType": {
           "type": "string",
@@ -1155,6 +1174,10 @@
           "type": "string",
           "description": "Optional accessible image description for visual resources."
         },
+        "altTextEn": {
+          "type": "string",
+          "description": "Optional authored English accessible image description."
+        },
         "reviewStatus": {
           "type": "string",
           "description": "Optional editorial/review status for generated resources."
@@ -1170,6 +1193,10 @@
         },
         "description": {
           "type": "string"
+        },
+        "descriptionEn": {
+          "type": "string",
+          "description": "Optional authored English description."
         },
         "lang": {
           "type": "string",

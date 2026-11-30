@@ -34,6 +34,7 @@ import {
   type GoalBookNavigationGoalGraph,
 } from '../src/utils/goalBookChapterProjection'
 import { aiApprovalStatus } from '../src/utils/goalVisualizationQaStatus'
+import { resourceLinkInLanguage } from '../src/utils/resourceLinkLanguage'
 import { goalBookReferenceEdition } from '../src/utils/goalBookPublicationRegistry'
 import {
   goalBookLinkMarksSolution,
@@ -1471,14 +1472,21 @@ const topologicallyOrderTargets = (
   return ordered
 }
 
+/** The book's language: its links read their English fields in an English book (`resourceLinkInLanguage`). */
+const bookLanguage = (locale: string): 'de' | 'en' => (locale.toLowerCase().startsWith('en') ? 'en' : 'de')
+
 const primaryVisualization = (
   goal: CanonicalAuthoringGoal,
   qaRecordsByGoalId: ReadonlyMap<string, GoalVisualizationQaRecord>,
   mode: GoalBookPublicationMode,
+  language: 'de' | 'en',
 ): GoalBookVisualization | null => {
   const rawLinks = Array.isArray(goal.resourceLinks) ? goal.resourceLinks : []
   const primaryLinks = rawLinks
-    .map((link, index) => ({ record: asRecord(link, `goal ${goal.id} resourceLinks[${index}]`), index }))
+    .map((link, index) => ({
+      record: resourceLinkInLanguage(asRecord(link, `goal ${goal.id} resourceLinks[${index}]`), language),
+      index,
+    }))
     .filter(({ record }) => record.type === 'goal-visualization' && record.role === 'primary')
 
   if (primaryLinks.length > 1) {
@@ -2165,7 +2173,7 @@ export const buildGoalBookModel = ({
           canonicalGoalUrl(normalizedAtlasBaseUrl, landscapeId, dependentId, { landscapeId, edition: GOAL_BOOK_EDITION }),
           mode,
         )),
-      visualization: primaryVisualization(goal, goalVisualizationQaRecords, mode),
+      visualization: primaryVisualization(goal, goalVisualizationQaRecords, mode, bookLanguage(locale)),
       evidenceReview: evidenceReviews.summaryByGoalId.get(goalId) ?? null,
     }
   })
@@ -3087,10 +3095,11 @@ const inlineSemanticKinds = (rawLandscape: unknown): Map<string, string> => {
  * its review material (practice webpages), each naming sections. A link to a URL the course
  * designates as a solution is never printed, nor review material that marks itself as solutions.
  */
-const linkedMaterial = (goal: CanonicalAuthoringGoal, kind: 'lecture' | 'practice', solutionUrls: ReadonlySet<string>): GoalBookLinkedMaterial[] => {
+const linkedMaterial = (goal: CanonicalAuthoringGoal, kind: 'lecture' | 'practice', solutionUrls: ReadonlySet<string>,
+  language: 'de' | 'en'): GoalBookLinkedMaterial[] => {
   const links = Array.isArray(goal.resourceLinks) ? goal.resourceLinks : []
   return links
-    .map((link, index) => asRecord(link, `goal ${goal.id} resourceLinks[${index}]`))
+    .map((link, index) => resourceLinkInLanguage(asRecord(link, `goal ${goal.id} resourceLinks[${index}]`), language))
     .filter((link) => link.type === (kind === 'lecture' ? 'concept' : 'practice') && link.resourceType === 'webpage'
       && !solutionUrls.has(goalBookNormalizedLinkUrl(String(link.url)))
       && (kind === 'lecture' || !goalBookLinkMarksSolution(String(link.title), String(link.url)))
@@ -3210,7 +3219,7 @@ export const buildGoalBookUnitChaptersModel = ({
   const projectionResult = compileGoalBookUnitChapterProjection({
     landscapeId,
     title: nonEmptyString(landscape.title, 'landscape.title'),
-    language: locale.toLowerCase().startsWith('en') ? 'en' : 'de',
+    language: bookLanguage(locale),
     goals: primaryGoals.map((goal) => ({
       id: goal.id,
       title: goal.title,
@@ -3307,9 +3316,9 @@ export const buildGoalBookUnitChaptersModel = ({
       externalReverseRequires: [...allDependentsById.get(goalId) ?? []]
         .filter((id) => !pageNumberById.has(id) && !unreleasedAssessmentIds.has(id)).sort(compareStrings)
         .map((id) => resolvedExternalReference(id, graph.goalById, undefined, goalUrl(landscapeId, id), mode)),
-      linkedMaterial: linkedMaterial(goal, 'lecture', solutionUrls),
+      linkedMaterial: linkedMaterial(goal, 'lecture', solutionUrls, bookLanguage(locale)),
       assessment,
-      visualization: primaryVisualization(goal, goalVisualizationQaRecords, mode),
+      visualization: primaryVisualization(goal, goalVisualizationQaRecords, mode, bookLanguage(locale)),
       evidenceReview: evidenceReviews.summaryByGoalId.get(goalId) ?? null,
     }
     const pageWithGoalFingerprint = {
@@ -3361,7 +3370,7 @@ export const buildGoalBookUnitChaptersModel = ({
           title: nonEmptyString(opening.title, `opening ${opening.id} title`),
           description: nonEmptyString(opening.description, `opening ${opening.id} description`),
         } : null,
-        practiceMaterial: structureNode ? linkedMaterial(structureNode, 'practice', solutionUrls) : [],
+        practiceMaterial: structureNode ? linkedMaterial(structureNode, 'practice', solutionUrls, bookLanguage(locale)) : [],
       },
       goalIds: chapterPages.map(({ goalId }) => goalId),
       pageNumbers: chapterPages.map(({ pageNumber }) => pageNumber),

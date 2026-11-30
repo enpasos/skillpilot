@@ -689,6 +689,11 @@ jobs:
         run: npm run validate:graph
       - name: Check complete canonical G17 domain
         run: npm run check:transitive-minimality
+      - name: Check formulas and deck pairs of elements in both languages
+        # A gate for landscapes declaring bilingualCheck "gate"; a report for every other landscape.
+        run: |
+          npm run test:two-languages
+          npm run check:two-languages
       - name: Test direct curriculum and scope obligations
         run: npm run test:curriculum-maturity-floors
       - name: Validate Competency Wording

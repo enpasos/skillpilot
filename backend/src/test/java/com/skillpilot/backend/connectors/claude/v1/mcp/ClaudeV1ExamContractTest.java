@@ -107,8 +107,10 @@ class ClaudeV1ExamContractTest {
         Map<String, Object> exam = (Map<String, Object>) projected.get("examData");
         assertNotNull(exam);
         assertEquals(10.0, exam.get("maxPoints"));
-        assertTrue(exam.containsKey("taskDe"));
-        assertTrue(exam.containsKey("taskEn"));
+        // One task, the one of the session language; never a German-named field for any language.
+        assertEquals("Berechne die Nullstellen von f(x) = x^2 - 4.", exam.get("task"));
+        assertFalse(exam.containsKey("taskDe"));
+        assertFalse(exam.containsKey("taskEn"));
         assertEquals(ExamAttemptGuidance.EN, exam.get("attemptRule"));
 
         // The pass mark, the step rubric and the sample solution are released only by

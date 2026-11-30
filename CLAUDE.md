@@ -247,6 +247,17 @@ One backend source each (`ExamAttemptGuidance`,
 1.2.2, published 29 November 2026). See the decisions of 29 November at the top of
 `AGENTS.md`.
 
+**Authored text of the session language (Product Owner, 30 November 2026).**
+In every subject the coach gets the authored text of the session language
+where one exists: an English session reads the `*En` fields of goals, exams,
+rubric steps (`descriptionEn`) and links (`titleEn`, `descriptionEn`,
+`altTextEn`, `urlEn` for images), else the main field; a German session the
+main field (`SessionLanguage`, `CoachStateProjection.project(state,
+language)`; Claude's exam context has one `task`). A landscape with
+`bilingualCheck: "gate"` must pass `npm run check:two-languages` (formulas of
+both languages, deck pairs); all others are reported. See the decision at the
+top of `AGENTS.md`.
+
 **Section selection of a plan (26 November 2026, issue #216).** A learning
 plan belongs to one subject. The complete selection of a section is the
 subject's own goals under it; a goal of another subject that has its learning
