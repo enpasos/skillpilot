@@ -56,11 +56,14 @@ try {
   }), /font preflight failed.*fc-match unavailable.*fontconfig/u)
 
   assert.deepEqual(GOAL_BOOK_PUBLICATION_REGISTRY.map(({ subject }) => subject), [
-    'mathematics', 'physics', 'chemistry', 'biology', 'economics', 'mathematics',
+    'mathematics', 'physics', 'chemistry', 'biology', 'economics', 'mathematics', 'mathematics',
   ])
   assert.deepEqual(GOAL_BOOK_PUBLICATION_REGISTRY.map(({ edition }) => edition), [
-    ...Array(5).fill('curricular-atomic-v1'), 'unit-chapters-v1',
-  ], 'the five Gymnasium books keep their edition; the linear algebra course is the first unit-chapters book')
+    ...Array(5).fill('curricular-atomic-v1'), 'unit-chapters-v1', 'unit-chapters-v1',
+  ], 'the five Gymnasium books keep their edition; the linear algebra course is the first unit-chapters book, in two editions')
+  assert.deepEqual(GOAL_BOOK_PUBLICATION_REGISTRY.map(({ language }) => language), ['de', 'de', 'de', 'de', 'de', 'en', 'de'])
+  assert.deepEqual(GOAL_BOOK_PUBLICATION_REGISTRY.filter(({ listed }) => listed === false).map(({ bookId }) => bookId),
+    ['us-linear-algebra-mit-1806-aligned-de'], 'the German course edition is built and gated, but no tab offers it before the locale flips')
   const names = GOAL_BOOK_PUBLICATION_REGISTRY.flatMap(goalBookBuildArtifactNames)
   assert.equal(names.length, GOAL_BOOK_PUBLICATION_REGISTRY.length * 4,
     'every registered book has model, original sources, PDF and render manifest')
@@ -117,6 +120,22 @@ try {
   const courseRuntime = await parseVerifiedGoalBookRuntimeModel(new TextEncoder().encode(JSON.stringify(courseBook)).buffer,
     hashGoalBookBuildBytes(new TextEncoder().encode(JSON.stringify(courseBook))))
   assert.equal(courseRuntime.pages.length, courseBook.pages.length, 'the browser reads the course book')
+  assert.ok(courseBook.pages.every(({ linkedMaterial }) => linkedMaterial.every(({ lang }) => lang === undefined)),
+    'the English edition marks no lecture as foreign')
+  // The German edition: the same course in the main fields, English text until a unit is converted.
+  const germanCourseBook = (await loadGoalBookUnitChaptersBuildInputs(fileURLToPath(new URL(
+    './config/goal-books/us-linear-algebra-mit-1806-aligned-de.json', import.meta.url,
+  )), undefined, prerequisiteReductionContext)).model
+  assert.equal(germanCourseBook.book.id, 'us-linear-algebra-mit-1806-aligned-de')
+  assert.equal(germanCourseBook.book.locale, 'de-DE')
+  assert.equal(germanCourseBook.book.title, 'Lineare Algebra · angelehnt an MIT 18.06 (MIT OpenCourseWare)')
+  assert.deepEqual(germanCourseBook.pages.map(({ goalId, goalFingerprint }) => [goalId, goalFingerprint]),
+    courseBook.pages.map(({ goalId, goalFingerprint }) => [goalId, goalFingerprint]),
+    'both editions print the same goals in the same order, bound to the same goal fingerprints')
+  assert.deepEqual(germanCourseBook.chapters.map(({ chapterId }) => chapterId), courseBook.chapters.map(({ chapterId }) => chapterId))
+  assert.ok(germanCourseBook.pages.some(({ linkedMaterial }) => linkedMaterial.length > 0)
+    && germanCourseBook.pages.every(({ linkedMaterial }) => linkedMaterial.every(({ lang }) => lang === 'en')),
+  'the German edition marks the MIT lectures as English')
 
   const economicsConfigPath = fileURLToPath(new URL(
     './config/goal-books/de-gym-economics-current-canonical.json',

@@ -14,7 +14,7 @@ import { TEACHER_COURSE_PLAN_MAX_REVISION_HISTORY, type TeacherCoursePlan } from
 import type { ActivateLearnerLearningPlansRequest } from '../src/learnerLearningPlanTypes'
 import type { ClassSession } from '../src/trainerTypes'
 import { convertLearningGoal } from '../src/goalTypes'
-import { GOAL_BOOK_PUBLICATION_REGISTRY, goalBookRoute } from '../src/utils/goalBookPublicationRegistry'
+import { GOAL_BOOK_PUBLICATION_REGISTRY, goalBookDefinitionForLanguage, goalBookRoute } from '../src/utils/goalBookPublicationRegistry'
 import {
   getTeacherCoursePlanStorageId,
   teacherCoursePlanStoragePrefixForClass,
@@ -786,9 +786,13 @@ for (const definition of GOAL_BOOK_PUBLICATION_REGISTRY) {
     goals: new Map([[selectedGoal.id, selectedGoal]]),
     options: [{ goal: outside, count: 1, totalCount: 1, atomicGoalIds: [outside.id] },
       { goal: selectedGoal, count: 1, totalCount: 1, atomicGoalIds: [selectedGoal.id] }],
-    plannedGoalIds: new Set<string>(), language: 'de', onPrepareGoal: () => { throw new Error('render cannot prepare or save a plan') },
+    plannedGoalIds: new Set<string>(), language: definition.language, onPrepareGoal: () => { throw new Error('render cannot prepare or save a plan') },
   }))
-  assert(markup.includes(`${goalBookRoute(definition.bookId)}#goal-${selectedGoal.id}`), 'compatible ordinary atoms link to the exact registered public book route')
+  // A course in two languages links the edition of the interface language; an unlisted edition is never offered.
+  const edition = goalBookDefinitionForLanguage(definition.landscapeId, definition.language)!
+  assert(definition.listed === false ? edition.bookId !== definition.bookId : edition.bookId === definition.bookId,
+    'the language lookup offers every listed edition and no unlisted one')
+  assert(markup.includes(`${goalBookRoute(edition.bookId)}#goal-${selectedGoal.id}`), 'compatible ordinary atoms link to the exact registered public book route')
   assert(markup.includes('rel="noopener noreferrer"'), 'public book links keep new-tab navigation isolated')
   assert(!markup.includes(outside.title), 'the authoritative goal map excludes a foreign picker option')
 }

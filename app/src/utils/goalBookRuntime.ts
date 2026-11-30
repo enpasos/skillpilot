@@ -94,6 +94,8 @@ export interface GoalBookRuntimeLinkedMaterial {
   provider: string
   license: string
   sections: string[]
+  /** The language of the material where it differs from the book's (the MIT lectures in the German edition). */
+  lang?: string
 }
 
 /** The printable part of an assessment page: covered goals, points, pass mark and task, never a solution. */
@@ -767,11 +769,13 @@ const parseLinkedMaterial = (value: unknown): GoalBookRuntimeLinkedMaterial[] | 
   for (const item of value) {
     const material = record(item)
     const sections = stringList(material?.sections, 50, 100)
-    if (!material || !exactKeys(material, ['title', 'url', 'provider', 'license', 'sections'])
+    if (!material || !exactKeys(material, ['title', 'url', 'provider', 'license', 'sections', 'lang'])
       || !nonBlank(material.title, 1_000) || !nonBlank(material.url, 2_000) || !/^https:\/\/\S+$/u.test(material.url)
       || !nonBlank(material.provider, 500) || !nonBlank(material.license, 200)
-      || sections === null || sections.length === 0) return undefined
-    result.push({ title: material.title, url: material.url, provider: material.provider, license: material.license, sections })
+      || sections === null || sections.length === 0
+      || (material.lang !== undefined && (typeof material.lang !== 'string' || !/^[a-z]{2,3}$/u.test(material.lang)))) return undefined
+    result.push({ title: material.title, url: material.url, provider: material.provider, license: material.license, sections,
+      ...(typeof material.lang === 'string' ? { lang: material.lang } : {}) })
   }
   return result
 }
@@ -1153,8 +1157,9 @@ export const selectGoalBookPublication = (
     : undefined
   if (requestedBookIds.length === 1) ensure(requestedBookDefinition !== undefined)
   if (requestedLandscapeIds.length === 1) ensure(requestedLandscapeDefinition !== undefined)
+  // A book and a landscape agree when the book is an edition of that landscape (a course in two languages).
   if (requestedBookDefinition && requestedLandscapeDefinition) {
-    ensure(requestedBookDefinition.bookId === requestedLandscapeDefinition.bookId)
+    ensure(requestedBookDefinition.landscapeId === requestedLandscapeDefinition.landscapeId)
   }
   const selectedBookId = requestedBookDefinition?.bookId
     ?? requestedLandscapeDefinition?.bookId

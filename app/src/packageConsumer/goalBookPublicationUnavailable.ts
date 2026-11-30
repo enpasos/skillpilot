@@ -12,6 +12,12 @@ export const MAX_GOAL_BOOK_DESCRIPTION_LENGTH: typeof RepositoryPublication.MAX_
 
 export const goalBookDefinitionById: typeof RepositoryPublication.goalBookDefinitionById = () => undefined
 export const goalBookDefinitionByLandscapeId: typeof RepositoryPublication.goalBookDefinitionByLandscapeId = () => undefined
+export const goalBookDefinitionForLanguage: typeof RepositoryPublication.goalBookDefinitionForLanguage = () => undefined
+export const goalBookEditionForLanguage: typeof RepositoryPublication.goalBookEditionForLanguage = () => undefined
+export const goalBookCourseTabs: typeof RepositoryPublication.goalBookCourseTabs = () => []
+export const goalBookLanguageOfLocale: typeof RepositoryPublication.goalBookLanguageOfLocale = (locale) => (
+  locale.trim().toLowerCase().startsWith('en') ? 'en' : 'de'
+)
 
 const unavailable = (): never => {
   throw new Error('Repository goal books are unavailable in package-consumer mode')

@@ -191,6 +191,7 @@ export const testGoalBookUnitChaptersModel = async (): Promise<void> => {
   ;(flat.landscape as { programUnits: Array<Record<string, unknown>> }).programUnits.forEach((unit) => { delete unit.parentUnitId })
   assert.throws(() => buildGoalBookUnitChaptersModel(flat), /GBU-008 link: Goal link would come before its prerequisite a-2/u)
   await testFixtureDetails(input, model)
+  testLanguages(input)
   await testShippedCourse()
   console.log('Goal-book unit-chapters model tests passed (fixture, file loaders, shipped linear algebra course).')
 }
@@ -344,6 +345,10 @@ const testFixtureDetails = async (input: GoalBookUnitChaptersBuildInput, model: 
     await write('book.json', JSON.stringify({ schemaVersion: 1, ...input.config, outputPath: 'out/book-model.json' }))
     const loaded = await loadAnyGoalBookBuildInputs('book.json', root)
     assert.equal(loaded.model.digest, model.digest, 'the loader reads a course image from <course>/static')
+    await write('book-de.json', JSON.stringify({ schemaVersion: 1, ...input.config, language: 'de', outputPath: 'out/book-model.json' }))
+    assert.equal((await loadAnyGoalBookBuildInputs('book-de.json', root)).model.book.locale, 'de-DE', 'the loader reads the book language')
+    await write('book-fr.json', JSON.stringify({ schemaVersion: 1, ...input.config, language: 'fr', outputPath: 'out/book-model.json' }))
+    await assert.rejects(loadAnyGoalBookBuildInputs('book-fr.json', root), /config\.language must be de or en/u)
     await assert.rejects(loadGoalBookBuildInputs('book.json', root), /use loadAnyGoalBookBuildInputs/u)
     await write('curricula/fixture/goal-visualization-qa.json', JSON.stringify({ records: [
       qaRecord('a-1', UNIT_FIXTURE_FIGURE_URL, `curricula/elsewhere${UNIT_FIXTURE_FIGURE_URL}`, sha256(UNIT_FIXTURE_FIGURE))] }))
@@ -352,6 +357,60 @@ const testFixtureDetails = async (input: GoalBookUnitChaptersBuildInput, model: 
   } finally {
     await rm(root, { recursive: true, force: true })
   }
+}
+
+/**
+ * One course in two languages, the Gymnasium way: a converted unit carries German in the main fields
+ * and its English text in the `*En` fields. The English edition reads `*En` and falls back to the main
+ * field; the German edition reads the main fields, so an unconverted goal shows its English text.
+ */
+const testLanguages = (input: GoalBookUnitChaptersBuildInput): void => {
+  const english = (copy: GoalBookUnitChaptersBuildInput) => buildGoalBookUnitChaptersModel({ ...copy, config: { ...copy.config, language: 'en' } })
+  const german = (copy: GoalBookUnitChaptersBuildInput) => buildGoalBookUnitChaptersModel({ ...copy,
+    config: { ...copy.config, bookId: 'fixture-course-book-de', title: 'Fixture-Kursbuch', language: 'de' } })
+  assert.equal(english(input).digest, buildGoalBookUnitChaptersModel(input).digest,
+    'an English-authored course gives the same English book with or without the configured language')
+  const before = german(input)
+  assert.equal(before.book.locale, 'de-DE', 'the German edition names its language although the course is still English')
+  assert.deepEqual(before.pages.map(({ title }) => title), buildGoalBookUnitChaptersModel(input).pages.map(({ title }) => title),
+    'before its conversion the German edition prints the English text')
+
+  const converted = structuredClone(input)
+  const course = converted.landscape as { programUnits: Array<Record<string, unknown>>; goals: Array<Record<string, unknown>> }
+  Object.assign(course.programUnits.find(({ id }) => id === 'u1')!, { label: 'Einheit eins', promise: 'Mache eins.' })
+  const a1 = course.goals.find(({ id }) => id === 'a-1')!
+  Object.assign(a1, { title: 'Ziel a-1', titleEn: 'Goal a-1', description: 'Die lernende Person kann a-1.', descriptionEn: 'The learner can do a-1.' })
+  const links = a1.resourceLinks as Array<Record<string, unknown>>
+  Object.assign(links.find(({ type }) => type === 'goal-visualization')!, { altText: 'Eine Linie.', altTextEn: 'A line.' })
+  Object.assign(links.find(({ title }) => title === 'Lecture 1 · lecture page')!, { lang: 'en', titleEn: 'Lecture 1 · lecture page (EN)' })
+  Object.assign(course.goals.find(({ id }) => id === 'task')!.examData as Record<string, unknown>,
+    { taskContent: 'Löse die Aufgabe der Einheit.', taskContentEn: 'Solve the unit task.' })
+  const en = english(converted)
+  const de = german(converted)
+  parseAndValidateGoalBookUnitChaptersModel(JSON.stringify(en))
+  parseAndValidateGoalBookUnitChaptersModel(JSON.stringify(de))
+  assert.equal(parseGoalBookRuntimeModel(JSON.parse(JSON.stringify(de))).pages[0].linkedMaterial?.[0].lang, 'en',
+    'the browser reads the language of foreign material')
+  assert.deepEqual([en.book.locale, de.book.locale], ['en-US', 'de-DE'])
+  assert.deepEqual([en.pages[0].title, de.pages[0].title], ['Goal a-1', 'Ziel a-1'])
+  assert.deepEqual([en.pages[0].description, de.pages[0].description], ['The learner can do a-1.', 'Die lernende Person kann a-1.'])
+  assert.deepEqual([en.pages[1].title, de.pages[1].title], ['Goal a-2', 'Goal a-2'], 'an unconverted goal keeps its English text in both')
+  assert.deepEqual([en.pages[2].assessment?.task, de.pages[2].assessment?.task], ['Solve the unit task.', 'Löse die Aufgabe der Einheit.'])
+  assert.deepEqual([en, de].map((model) => model.pages[2].assessment?.coveredGoals.map(({ title }) => title)),
+    [['Goal a-1', 'Goal a-2'], ['Ziel a-1', 'Goal a-2']], 'references print the title of the book language')
+  assert.deepEqual([en, de].map((model) => model.pages[1].requires.map(({ title }) => title)), [['Goal a-1'], ['Ziel a-1']])
+  assert.deepEqual([en.pages[0].breadcrumbs, de.pages[0].breadcrumbs], [['Part', 'Unit one'], ['Part', 'Einheit eins']])
+  assert.deepEqual([en.chapters[1].introduction.promise, de.chapters[1].introduction.promise], ['Do one.', 'Mache eins.'])
+  assert.deepEqual([en.pages[0].visualization?.altText, de.pages[0].visualization?.altText], ['A line.', 'Eine Linie.'])
+  assert.deepEqual([en, de].map((model) => model.pages[0].linkedMaterial.map(({ title, lang }) => [title, lang])),
+    [[['Lecture 1 · lecture page (EN)', undefined]], [['Lecture 1 · lecture page', 'en']]],
+  'English reads a link\'s English title; the German edition keeps the MIT title and marks the lecture as English')
+  assert.equal(de.navigation.goalGraph.goals.find(({ id }) => id === 'a-1')?.title, 'Ziel a-1')
+  assert.deepEqual(de.pages.map(({ goalId, goalFingerprint }) => [goalId, goalFingerprint]),
+    en.pages.map(({ goalId, goalFingerprint }) => [goalId, goalFingerprint]),
+    'both editions bind the same goals to the same fingerprint, which covers both languages')
+  assert.notEqual(en.pages[0].goalFingerprint, buildGoalBookUnitChaptersModel(input).pages[0].goalFingerprint,
+    'converting a goal changes its fingerprint')
 }
 
 /** The shipped linear algebra course builds as the first unit-chapters book (not registered yet). */
