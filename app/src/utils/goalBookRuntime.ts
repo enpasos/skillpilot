@@ -81,6 +81,8 @@ export interface GoalBookRuntimeChapter {
 export interface GoalBookRuntimeChapterIntroduction {
   promise: string
   opening: { goalId: string; title: string; description: string } | null
+  /** Practice links of the unit's structure node (a course's final review), never solutions. */
+  practiceMaterial: GoalBookRuntimeLinkedMaterial[]
 }
 
 /** A lecture passage a goal links (edition unit-chapters-v1). */
@@ -105,12 +107,12 @@ export const GOAL_BOOK_UNIT_CHAPTERS_EDITION = 'unit-chapters-v1' as const
 
 /** One entry per provider and licence of the lecture passages a book links. */
 export const goalBookLinkedMaterialNotices = (
-  model: Pick<GoalBookRuntimeModel, 'pages'>,
+  model: Pick<GoalBookRuntimeModel, 'pages' | 'chapters'>,
 ): Array<{ provider: string; license: string }> => {
   const seen = new Map<string, { provider: string; license: string }>()
-  for (const page of model.pages) {
-    for (const { provider, license } of page.linkedMaterial ?? []) seen.set(`${provider}\u0000${license}`, { provider, license })
-  }
+  const materials = [...model.pages.flatMap(({ linkedMaterial }) => linkedMaterial ?? []),
+    ...model.chapters.flatMap(({ introduction }) => introduction?.practiceMaterial ?? [])]
+  for (const { provider, license } of materials) seen.set(`${provider}\u0000${license}`, { provider, license })
   return [...seen.values()].sort((left, right) => left.provider.localeCompare(right.provider, 'en')
     || left.license.localeCompare(right.license, 'en'))
 }
@@ -156,6 +158,15 @@ export interface GoalBookResolvedChapterProjection {
   nodes: GoalBookResolvedChapterProjectionNode[]
   rootNodeIds: string[]
   goalIds: string[]
+}
+
+/** A single root chapter that holds every goal is not listed in the tree: "all goals" stands for it. */
+export const goalBookAllGoalsRootNode = (
+  projection: GoalBookResolvedChapterProjection,
+): GoalBookResolvedChapterProjectionNode | null => {
+  if (projection.rootNodeIds.length !== 1) return null
+  const root = projection.nodes.find(({ nodeId }) => nodeId === projection.rootNodeIds[0])
+  return root && root.kind !== 'goal' && root.descendantGoalCount === projection.goalIds.length ? root : null
 }
 
 export interface GoalBookApplicabilityScope {
@@ -736,13 +747,16 @@ const parseGoalBookNavigation = (
 
 const parseChapterIntroduction = (value: unknown): GoalBookRuntimeChapterIntroduction | undefined => {
   const introduction = record(value)
-  if (!introduction || !exactKeys(introduction, ['promise', 'opening']) || !nonBlank(introduction.promise, 4_000)) return undefined
-  if (introduction.opening === null) return { promise: introduction.promise, opening: null }
+  if (!introduction || !exactKeys(introduction, ['promise', 'opening', 'practiceMaterial']) || !nonBlank(introduction.promise, 4_000)) return undefined
+  const practiceMaterial = parseLinkedMaterial(introduction.practiceMaterial)
+  if (practiceMaterial === undefined
+    || practiceMaterial.some(({ title, url }) => /solution|answer/iu.test(`${title} ${url}`))) return undefined
+  if (introduction.opening === null) return { promise: introduction.promise, opening: null, practiceMaterial }
   const opening = record(introduction.opening)
   if (!opening || !exactKeys(opening, ['goalId', 'title', 'description'])
     || !nonBlank(opening.goalId, 500) || !SAFE_GOAL_ID.test(opening.goalId)
     || !nonBlank(opening.title, 1_000) || !nonBlank(opening.description, MAX_GOAL_BOOK_DESCRIPTION_LENGTH)) return undefined
-  return { promise: introduction.promise, opening: { goalId: opening.goalId, title: opening.title, description: opening.description } }
+  return { promise: introduction.promise, opening: { goalId: opening.goalId, title: opening.title, description: opening.description }, practiceMaterial }
 }
 
 const parseLinkedMaterial = (value: unknown): GoalBookRuntimeLinkedMaterial[] | undefined => {

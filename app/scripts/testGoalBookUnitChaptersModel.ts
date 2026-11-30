@@ -23,6 +23,17 @@ export const UNIT_FIXTURE_FIGURE = '<svg xmlns="http://www.w3.org/2000/svg" view
 export const UNIT_FIXTURE_FIGURE_URL = '/assets/goal-visualizations/fixture-course/a-1.svg'
 const SOLUTION = 'The secret solution: x = 7.'
 
+const OCW = { resourceType: 'webpage', provider: 'MIT OpenCourseWare', license: 'CC BY-NC-SA 4.0' }
+/** One printable review link among links that stay online: solutions (by type, title or URL), unsectioned, video. */
+const PART_PRACTICE_LINKS = [
+  { type: 'practice', ...OCW, sections: ['00:09.050–42:43.470'], title: 'Lecture 9 · Part review', url: 'https://ocw.mit.edu/lecture-9/' },
+  { type: 'practice', ...OCW, sections: ['Problem 1'], title: 'Part exam with solutions', url: 'https://ocw.mit.edu/exam-key/' },
+  { type: 'practice', ...OCW, sections: ['Problem 1'], title: 'Part exam key', url: 'https://ocw.mit.edu/exam_answers.pdf' },
+  { type: 'practice', ...OCW, title: 'Assignments', url: 'https://ocw.mit.edu/assignments/' },
+  { type: 'practice', ...OCW, resourceType: 'video', sections: ['00:09.050–42:43.470'], title: 'Lecture 9 · video', url: 'https://www.youtube.com/watch?v=y' },
+  { type: 'solution', ...OCW, sections: ['Problem 1'], title: 'Part exam key', url: 'https://ocw.mit.edu/key/' },
+]
+
 const atom = (id: string, semanticKind: string, extra: Record<string, unknown> = {}) => ({
   id, title: `Goal ${id}`, description: `The learner can do ${id}.`, type: 'atomic', semanticKind,
   contains: [], requires: [], ...extra,
@@ -42,7 +53,12 @@ const fixtureLandscape = () => ({
     ['a-2', 'u1'], ['task', 'u1']].map(([goalId, unitId]) => ({ goalId, unitId, relation: 'own' })),
   goals: [
     { id: 'tree', title: 'Tree', description: 'Structure.', type: 'cluster', semanticKind: 'programStructure',
-      contains: ['o-part', 'link', 'deck', 'exam', 'o-1', 'a-1', 'a-2', 'task'], requires: [] },
+      contains: ['part-node'], requires: [] },
+    // The part's structure node: its atomic children are exactly the part's own goals.
+    { id: 'part-node', title: 'Part', description: 'Part structure.', type: 'cluster', semanticKind: 'programStructure',
+      contains: ['o-part', 'link', 'deck', 'exam', 'unit-node'], requires: [], resourceLinks: PART_PRACTICE_LINKS },
+    { id: 'unit-node', title: 'Unit one', description: 'Unit structure.', type: 'cluster', semanticKind: 'programStructure',
+      contains: ['o-1', 'a-1', 'a-2', 'task'], requires: [] },
     atom('o-part', 'orientation', { description: 'Part opening: what the part builds towards.' }),
     atom('link', 'curricularAtomic', { requires: ['a-2'] }),
     atom('deck', 'memory'),
@@ -159,7 +175,11 @@ const testFixtureDetails = async (input: GoalBookUnitChaptersBuildInput, model: 
     [['unit:part', null, [1, 2, 3, 4, 5]], ['unit:u1', 'unit:part', [1, 2, 3]]])
   assert.deepEqual(model.pages[0].breadcrumbs, ['Part', 'Unit one'])
   assert.deepEqual(model.chapters[1].introduction, { promise: 'Do one.', opening: {
-    goalId: 'o-1', title: 'Goal o-1', description: 'Unit opening.' } })
+    goalId: 'o-1', title: 'Goal o-1', description: 'Unit opening.' }, practiceMaterial: [] })
+  assert.deepEqual(model.chapters[0].introduction.practiceMaterial, [{ title: 'Lecture 9 · Part review',
+    url: 'https://ocw.mit.edu/lecture-9/', provider: 'MIT OpenCourseWare', license: 'CC BY-NC-SA 4.0', sections: ['00:09.050–42:43.470'] }],
+  'the part prints the sectioned practice link of its structure node; solutions by type, title or URL, unsectioned links and videos stay online')
+  assert.equal(/key|answers/u.test(JSON.stringify(model.chapters)), false, 'no solution link reaches a chapter')
   assert.deepEqual(model.excludedTargetGoals.map(({ goalId, reason }) => [goalId, reason]),
     [['o-part', 'chapter-introduction'], ['deck', 'not-in-edition'], ['o-1', 'chapter-introduction']])
   assert.equal(model.book.projectedAtomicGoalCount, 8)
@@ -224,6 +244,7 @@ const testFixtureDetails = async (input: GoalBookUnitChaptersBuildInput, model: 
   invalid((copy) => { copy.pages[2].assessment!.coveredGoals[0].pageNumber = 2 }, /does not cover a-1 on an earlier page|stale pageFingerprint/u)
   invalid((copy) => { copy.chapters[1].introduction.promise = 'Other.' }, /unit chapter projection has stale fingerprint/u)
   invalid((copy) => { copy.excludedTargetGoals[1].reason = 'chapter-introduction' }, /contradict/u)
+  invalid((copy) => { copy.chapters[0].introduction.practiceMaterial[0].url = 'https://ocw.mit.edu/final_solutions.pdf' }, /prints a solution link/u)
   invalid((copy) => { copy.excludedTargetGoals[1].reason = 'unreleased-assessment' }, /for kind memory/u)
   invalid((copy) => { copy.pages[2].assessment!.reviewStatus = 'draft' }, /stale pageFingerprint|unreleased assessment/u)
   invalid((copy) => { (copy.pages[0] as unknown as Record<string, unknown>).applicability = [] }, /closed JSON Schema/u)
@@ -292,6 +313,10 @@ const testShippedCourse = async (): Promise<void> => {
   assert.deepEqual(model.chapters.filter(({ parentChapterId }) => parentChapterId === null).map(({ unitId }) => unitId),
     units.filter(({ parentUnitId }) => parentUnitId === undefined).map(({ id }) => id), 'U0 and the parts at the root')
   assert.ok(model.pages.some(({ description }) => description.length > 8_000), 'the course carries goal texts beyond 8,000 characters')
+  assert.deepEqual(model.chapters.find(({ parentChapterId }) => parentChapterId === null)?.introduction.practiceMaterial
+    .map(({ title }) => title), ['MIT 18.06 Lecture 34 · Final course review', 'MIT 18.06 Final exam · Problems 1 to 9'],
+  'the course chapter shows the final review its opening promises')
+  assert.equal(JSON.stringify(model).includes('final_answers'), false, 'the final exam solutions stay online')
   assert.ok(model.pages.some(({ visualization }) => visualization?.url.endsWith('.svg')), 'the course links SVG figures')
 }
 

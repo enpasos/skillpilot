@@ -1371,6 +1371,13 @@ try {
   const introduction = page.getByTestId('goal-book-chapter-introduction')
   await introduction.getByTestId('goal-book-chapter-promise').getByText('Do one.').waitFor()
   await introduction.getByText('Unit opening.').waitFor()
+  // The single root chapter is not listed in the tree; "all goals" shows its introduction with its final review.
+  await page.locator('nav[aria-label="Kapitel"]:visible button[aria-pressed]').filter({ hasText: 'Alle Lernziele' }).click()
+  await introduction.getByTestId('goal-book-chapter-promise').getByText('Combine.').waitFor()
+  const review = page.getByTestId('goal-book-chapter-practice')
+  await review.getByRole('heading', { name: 'Schlussrückblick' }).waitFor()
+  await review.getByRole('link', { name: 'Lecture 9 · Part review' }).waitFor()
+  assert(!/exam-key|exam_answers|ocw\.mit\.edu\/key\//u.test(await page.content()), 'no solution link reaches the web view')
   await page.goto(`${fixtureUrl}?book=${COURSE_BOOK_ID}#goal-task`)
   const assessment = page.getByTestId('goal-book-assessment')
   await assessment.getByText('Bestanden ab 5 von 6 Punkten').waitFor()

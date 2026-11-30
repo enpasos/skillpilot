@@ -213,8 +213,10 @@ export const loadGoalBookUnitVisualizations = async (
 /** One notice per provider and licence of the links the book actually prints. */
 export const goalBookUnitThirdPartyNotices = (model: GoalBookUnitChaptersModel): GoalBookUnitThirdPartyNotice[] => {
   const counts = new Map<string, GoalBookUnitThirdPartyNotice>()
-  for (const page of model.pages) {
-    for (const material of page.linkedMaterial) {
+  const printed = [...model.pages.map(({ linkedMaterial }) => linkedMaterial),
+    ...model.chapters.map(({ introduction }) => introduction.practiceMaterial)]
+  for (const materials of printed) {
+    for (const material of materials) {
       const key = `${material.provider}\u0000${material.license}`
       const notice = counts.get(key) ?? { provider: material.provider, license: material.license, linkCount: 0 }
       notice.linkCount += 1
@@ -228,7 +230,7 @@ export const goalBookUnitThirdPartyNotices = (model: GoalBookUnitChaptersModel):
 const noticeText = (notices: readonly GoalBookUnitThirdPartyNotice[]) => {
   const parts = notices.map(({ provider, license }) => `${provider} (${license})`)
   const providers = [...new Set(notices.map(({ provider }) => provider))]
-  return `Lecture passages link to ${parts.join(', ')}. The linked material is not part of this book and not covered by its licence; it keeps its own terms. SkillPilot is not affiliated with or endorsed by ${providers.join(' or ')}.`
+  return `Lecture passages and review material link to ${parts.join(', ')}. The linked material is not part of this book and not covered by its licence; it keeps its own terms. SkillPilot is not affiliated with or endorsed by ${providers.join(' or ')}.`
 }
 
 // --- HTML -------------------------------------------------------------------------------------
@@ -309,6 +311,12 @@ const externalSection = (heading: string, references: readonly GoalBookExternalR
       : `<span>${renderMathText(reference.title, `external ${reference.goalId}`)}</span> <code>${escapeHtml(reference.goalId)}</code>`}</li>`
   )).join('')}</ul></section>`)
 
+/** Linked material as printed: title, sections (time range or problems), provider, licence and URL. */
+const materialSection = (heading: string, materials: GoalBookUnitChaptersPage['linkedMaterial']) => (materials.length ? `
+    <section class="split-children"><p class="unit-heading keep-with-next">${escapeHtml(heading)}</p><ul class="passages">${materials.map((material) => (
+      `<li><a href="${escapeHtml(material.url)}">${escapeHtml(material.title)}</a> <span class="passage-meta">· ${escapeHtml(material.sections.join(', '))} · ${escapeHtml(material.provider)} · ${escapeHtml(material.license)}</span><span class="passage-url">${escapeHtml(material.url)}</span></li>`
+    )).join('')}</ul></section>` : '')
+
 const markdownBlocks = (text: string, label: string, className = '') => (
   `<div class="md split-children${className ? ` ${className}` : ''}">${renderGoalBookMarkdown(text, label)}</div>`
 )
@@ -353,6 +361,7 @@ const renderChapterFlow = (
     ${markdownBlocks(chapter.introduction.promise, `chapter ${chapter.chapterId} promise`, 'chapter-promise')}
     ${opening ? `<p class="unit-heading keep-with-next">${renderMathText(opening.title, `opening ${opening.goalId}`)}</p>
     ${markdownBlocks(opening.description, `opening ${opening.goalId}`)}` : ''}
+    ${materialSection(parents.length ? 'Review and practice' : 'Final review', chapter.introduction.practiceMaterial)}
     <p class="unit-heading keep-with-next">In this chapter</p>
     <ul class="chapter-contents">${children.join('')}</ul>
   </div>
@@ -382,10 +391,7 @@ const renderGoalFlow = (
     <p class="unit-heading keep-with-next">Task</p>
     ${markdownBlocks(assessment.task, `assessment ${page.goalId} task`)}
     <section class="covered-goals split-children"><p class="unit-heading keep-with-next">Learning goals this assessment covers</p><ul class="reference-list">${referenceItems(assessment.coveredGoals)}</ul></section>` : ''
-  const passages = page.linkedMaterial.length ? `
-    <section class="split-children"><p class="unit-heading keep-with-next">Linked lecture passages</p><ul class="passages">${page.linkedMaterial.map((material) => (
-      `<li><a href="${escapeHtml(material.url)}">${escapeHtml(material.title)}</a> <span class="passage-meta">· ${escapeHtml(material.sections.join(', '))} · ${escapeHtml(material.provider)} · ${escapeHtml(material.license)}</span><span class="passage-url">${escapeHtml(material.url)}</span></li>`
-    )).join('')}</ul></section>` : ''
+  const passages = materialSection('Linked lecture passages', page.linkedMaterial)
   return `<section class="flow" data-flow="goal" data-id="${escapeHtml(page.goalId)}" data-anchor="${escapeHtml(page.anchor)}">
   <template class="first-header">${breadcrumbs(page.breadcrumbs, page.chapterIds)}
     <h2 class="goal-title" id="${escapeHtml(page.anchor)}-title" aria-label="${escapeHtml(goalBookPlainText(page.title))}"><a class="goal-self-link" href="#${escapeHtml(page.anchor)}">${titleHtml}</a></h2>
@@ -912,6 +918,9 @@ export const inspectGoalBookUnitPdfArtifact = async (
   }
   for (const chapter of model.chapters) {
     const anchor = chapterAnchor(chapter.chapterId)
+    for (const { url } of chapter.introduction.practiceMaterial) {
+      if (!sheetXml(anchor).includes(`href="${href(url)}"`)) missing.push(`${chapter.chapterId}->${url}`)
+    }
     if (!linksTo(xmlByPage.get(GOAL_BOOK_COVER_PAGE_COUNT + 1 + Math.floor(model.chapters.indexOf(chapter) / GOAL_BOOK_TOC_ENTRIES_PER_PAGE)) ?? '', firstPageOf.get(anchor)!)) {
       missing.push(`contents->${chapter.chapterId}`)
     }

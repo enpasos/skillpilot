@@ -61,8 +61,11 @@ assert.match(html, /Solve the unit task\./u)
 assert.equal(html.includes(SOLUTION), false, 'no solution and no scoring step reaches the PDF')
 assert.match(html, /Lecture 1 · lecture page<\/a> <span class="passage-meta">· 02:27\.990–04:13\.790 · MIT OpenCourseWare · CC BY-NC-SA 4\.0<\/span><span class="passage-url">https:\/\/ocw\.mit\.edu\/lecture-1\/<\/span>/u)
 assert.equal(html.includes('youtube'), false, 'the video twin of a passage stays online only')
-assert.deepEqual(goalBookUnitThirdPartyNotices(model), [{ provider: 'MIT OpenCourseWare', license: 'CC BY-NC-SA 4.0', linkCount: 1 }])
-assert.match(html, /Lecture passages link to MIT OpenCourseWare \(CC BY-NC-SA 4\.0\)\. The linked material is not part of this book and not covered by its licence; it keeps its own terms\. SkillPilot is not affiliated with or endorsed by MIT OpenCourseWare\./u)
+assert.match(html, /<p class="unit-heading keep-with-next">Final review<\/p><ul class="passages"><li><a href="https:\/\/ocw\.mit\.edu\/lecture-9\/">Lecture 9 · Part review<\/a> <span class="passage-meta">· 00:09\.050–42:43\.470 · MIT OpenCourseWare · CC BY-NC-SA 4\.0<\/span>/u,
+  'the top-level chapter prints its final review like a lecture passage')
+assert.equal(/exam-key|exam_answers|ocw\.mit\.edu\/key\//u.test(html), false, 'no solution link reaches the PDF')
+assert.deepEqual(goalBookUnitThirdPartyNotices(model), [{ provider: 'MIT OpenCourseWare', license: 'CC BY-NC-SA 4.0', linkCount: 2 }])
+assert.match(html, /Lecture passages and review material link to MIT OpenCourseWare \(CC BY-NC-SA 4\.0\)\. The linked material is not part of this book and not covered by its licence; it keeps its own terms\. SkillPilot is not affiliated with or endorsed by MIT OpenCourseWare\./u)
 assert.match(html, /<img src="\/assets\/goal-visualizations\/fixture-course\/a-1\.svg" alt="A line\.">/u)
 assert.throws(() => renderGoalBookUnitHtml(model, { ...options, visualizations: new Map() }), /Figure of a-1 is not loaded/u)
 assert.throws(() => renderGoalBookUnitHtml(unitChaptersFixtureModel((landscape) => {
@@ -116,4 +119,4 @@ const runChromiumSmoke = async (required: boolean) => {
 if (process.argv.includes('--chromium') || process.argv.includes('--chromium-if-installed')) {
   await runChromiumSmoke(process.argv.includes('--chromium'))
 }
-console.log('Goal-book unit renderer tests passed (plain outline text, Markdown and TeX, chapter introductions, assessment block without solution, lecture passages and notice, bound inert figures).')
+console.log('Goal-book unit renderer tests passed (plain outline text, Markdown and TeX, chapter introductions with their final review, assessment block without solution, lecture passages and notice, bound inert figures).')

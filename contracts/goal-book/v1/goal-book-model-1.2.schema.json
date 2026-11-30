@@ -573,7 +573,8 @@
       "additionalProperties": false,
       "required": [
         "promise",
-        "opening"
+        "opening",
+        "practiceMaterial"
       ],
       "properties": {
         "promise": {
@@ -605,6 +606,13 @@
               "type": "null"
             }
           ]
+        },
+        "practiceMaterial": {
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/linkedMaterial"
+          },
+          "description": "Practice links of the unit's structure node that name sections (for a course its final review); never a link marked as solutions."
         }
       }
     },

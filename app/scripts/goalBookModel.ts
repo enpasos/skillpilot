@@ -2972,6 +2972,8 @@ export interface GoalBookUnitChaptersPage extends Omit<GoalBookPage, 'applicabil
 export interface GoalBookChapterIntroduction {
   promise: string
   opening: { goalId: string; title: string; description: string } | null
+  /** The practice links of the unit's structure node (for a course: its final review), never solutions. */
+  practiceMaterial: GoalBookLinkedMaterial[]
 }
 
 export interface GoalBookUnitChaptersChapter extends GoalBookChapter {
@@ -3072,11 +3074,15 @@ const inlineSemanticKinds = (rawLandscape: unknown): Map<string, string> => {
   return result
 }
 
-const linkedMaterial = (goal: CanonicalAuthoringGoal): GoalBookLinkedMaterial[] => {
+/** A link that marks itself as solutions, by title or URL, is never printed. */
+const SOLUTION_LINK = /solution|answer/iu
+
+const linkedMaterial = (goal: CanonicalAuthoringGoal, kind: 'lecture' | 'practice' = 'lecture'): GoalBookLinkedMaterial[] => {
   const links = Array.isArray(goal.resourceLinks) ? goal.resourceLinks : []
   return links
     .map((link, index) => asRecord(link, `goal ${goal.id} resourceLinks[${index}]`))
-    .filter((link) => link.type === 'concept' && link.resourceType === 'webpage'
+    .filter((link) => link.type === (kind === 'lecture' ? 'concept' : 'practice') && link.resourceType === 'webpage'
+      && (kind === 'lecture' || !SOLUTION_LINK.test(`${String(link.title)} ${String(link.url)}`))
       && Array.isArray(link.sections) && link.sections.length > 0)
     .map((link) => {
       const url = nonEmptyString(link.url, `goal ${goal.id} linked material URL`)
@@ -3299,8 +3305,24 @@ export const buildGoalBookUnitChaptersModel = ({
     }
   })
 
+  // A unit's structure node: the one cluster whose atomic children are exactly the unit's own goals.
+  const ownGoalsByUnit = new Map<string, string[]>()
+  for (const placement of Array.isArray(landscapeRecord.goalPlacements) ? landscapeRecord.goalPlacements as GoalPlacement[] : []) {
+    if (placement.relation === 'own') ownGoalsByUnit.set(placement.unitId, [...ownGoalsByUnit.get(placement.unitId) ?? [], placement.goalId])
+  }
+  const clusterKeys = new Map<string, CanonicalAuthoringGoal[]>()
+  for (const cluster of primaryGoals.filter((goal) => resolveCanonicalNodeType(goal) === 'cluster')) {
+    const atoms = cluster.contains.map(normalizeGoalRef)
+      .filter((id) => graph.goalById.get(id) && resolveCanonicalNodeType(graph.goalById.get(id)!) === 'atomic').sort(compareStrings)
+    if (atoms.length) clusterKeys.set(atoms.join('\u0000'), [...clusterKeys.get(atoms.join('\u0000')) ?? [], cluster])
+  }
+  const structureNodeOf = (unitId: string) => {
+    const matches = clusterKeys.get([...ownGoalsByUnit.get(unitId) ?? []].sort(compareStrings).join('\u0000')) ?? []
+    return matches.length === 1 ? matches[0] : null
+  }
   const chapters: GoalBookUnitChaptersChapter[] = projection.chapters.map((chapter) => {
     const chapterPages = pages.filter((page) => page.chapterIds.includes(chapter.chapterId))
+    const structureNode = structureNodeOf(chapter.unitId)
     const openingId = chapter.introduction.openingGoalId
     const opening = openingId ? graph.goalById.get(openingId) ?? fail(`cannot resolve opening ${openingId}.`) : null
     return {
@@ -3317,6 +3339,7 @@ export const buildGoalBookUnitChaptersModel = ({
           title: nonEmptyString(opening.title, `opening ${opening.id} title`),
           description: nonEmptyString(opening.description, `opening ${opening.id} description`),
         } : null,
+        practiceMaterial: structureNode ? linkedMaterial(structureNode, 'practice') : [],
       },
       goalIds: chapterPages.map(({ goalId }) => goalId),
       pageNumbers: chapterPages.map(({ pageNumber }) => pageNumber),
@@ -3465,6 +3488,9 @@ export const parseAndValidateGoalBookUnitChaptersModel = (raw: unknown): GoalBoo
   assertChapterMembership(model.chapters, model.pages)
   model.chapters.forEach((chapter) => {
     if (chapter.chapterId !== `unit:${chapter.unitId}`) fail(`chapter ${chapter.chapterId} does not name its unit.`)
+    if (chapter.introduction.practiceMaterial.some(({ title, url }) => SOLUTION_LINK.test(`${title} ${url}`))) {
+      fail(`chapter ${chapter.chapterId} prints a solution link.`)
+    }
     // Chapters are contiguous: their pages follow one another.
     if (chapter.pageNumbers.some((pageNumber, index) => index > 0 && pageNumber !== chapter.pageNumbers[index - 1] + 1)) {
       fail(`chapter ${chapter.chapterId} is not contiguous.`)

@@ -1,8 +1,9 @@
 import React, { useId, useMemo, useRef, useState } from 'react'
 import { ChevronDown, ChevronRight } from 'lucide-react'
-import type {
-  GoalBookResolvedChapterProjection,
-  GoalBookResolvedChapterProjectionNode,
+import {
+  goalBookAllGoalsRootNode,
+  type GoalBookResolvedChapterProjection,
+  type GoalBookResolvedChapterProjectionNode,
 } from '../utils/goalBookRuntime'
 import { InlineMathText } from './InlineMathText'
 import { goalBookPlainText } from '../utils/goalBookPlainText'
@@ -21,19 +22,9 @@ interface GoalBookChapterTreeProps {
 
 const EMPTY_EXPANSION_OVERRIDES = new Map<string, boolean>()
 
-const effectiveRootNodeIds = (
-  projection: GoalBookResolvedChapterProjection,
-  nodesById: ReadonlyMap<string, GoalBookResolvedChapterProjectionNode>,
-): string[] => {
-  if (projection.rootNodeIds.length !== 1) return projection.rootNodeIds
-  const root = nodesById.get(projection.rootNodeIds[0])
-  if (
-    !root
-    || root.kind === 'goal'
-    || root.descendantGoalCount !== projection.goalIds.length
-  ) return projection.rootNodeIds
-  return root.childNodeIds
-}
+const effectiveRootNodeIds = (projection: GoalBookResolvedChapterProjection): string[] => (
+  goalBookAllGoalsRootNode(projection)?.childNodeIds ?? projection.rootNodeIds
+)
 
 export const GoalBookChapterTree: React.FC<GoalBookChapterTreeProps> = ({
   projection,
@@ -60,8 +51,8 @@ export const GoalBookChapterTree: React.FC<GoalBookChapterTreeProps> = ({
     [activeGoalId, projection.nodes],
   )
   const rootNodeIds = useMemo(
-    () => effectiveRootNodeIds(projection, nodesById),
-    [nodesById, projection],
+    () => effectiveRootNodeIds(projection),
+    [projection],
   )
   const expansionContextKey = `${projection.projectionId}\u0000${activeGoalId ?? ''}`
   const [expansionState, setExpansionState] = useState<{

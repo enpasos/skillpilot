@@ -29,6 +29,7 @@ import {
   assertGoalBookPublicationBinding,
   filterGoalBookPages,
   GOAL_BOOK_INDEX_URL,
+  goalBookAllGoalsRootNode,
   goalBookLinkedMaterialNotices,
   goalBookApplicabilityOptions,
   goalBookExternalReferenceFromHash,
@@ -156,6 +157,8 @@ const copy = {
     task: 'Aufgabe',
     coveredGoals: 'Geprüfte Lernziele',
     linkedPassages: 'Verlinkte Vorlesungsabschnitte',
+    finalReview: 'Schlussrückblick',
+    reviewAndPractice: 'Wiederholung und Übung',
   },
   en: {
     back: 'Back to home',
@@ -252,6 +255,8 @@ const copy = {
     task: 'Task',
     coveredGoals: 'Learning goals this assessment covers',
     linkedPassages: 'Linked lecture passages',
+    finalReview: 'Final review',
+    reviewAndPractice: 'Review and practice',
   },
 } as const
 
@@ -502,6 +507,19 @@ const ChapterIntroduction: React.FC<{
           <h3 className="mt-5 text-lg font-semibold text-text-primary"><InlineMathText text={introduction.opening.title} /></h3>
           <GoalBookMarkdown text={introduction.opening.description} className="mt-1" />
         </>
+      )}
+      {introduction.practiceMaterial.length > 0 && (
+        <section data-testid="goal-book-chapter-practice" className="mt-5">
+          <h3 className="text-lg font-semibold text-text-primary">{chapter.parentChapterId === null ? c.finalReview : c.reviewAndPractice}</h3>
+          <ul className="mt-2 space-y-2 text-sm text-text-primary">
+            {introduction.practiceMaterial.map((material) => (
+              <li key={`${material.url}|${material.sections.join(',')}`}>
+                <a href={material.url} rel="noreferrer noopener" className="font-medium text-sky-700 underline underline-offset-2 dark:text-sky-300">{material.title}</a>
+                <span className="text-text-secondary"> · {material.sections.join(', ')} · {material.provider} · {material.license}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
     </section>
   )
@@ -1039,9 +1057,12 @@ export const GoalBookView: React.FC<GoalBookViewProps> = ({ suppliedChapterProje
   const selectedProjectionNode = activeProjection?.nodes.find(
     ({ nodeId, kind }) => nodeId === effectiveSelectedChapterNodeId && kind !== 'goal',
   ) ?? null
-  // A unit-chapters book introduces a chosen chapter with the unit's promise and opening.
-  const selectedChapterIntroduction = selectedProjectionNode
-    ? model?.chapters.find(({ chapterId, introduction }) => chapterId === selectedProjectionNode.nodeId && introduction) ?? null
+  // A unit-chapters book introduces a chosen chapter with the unit's promise and opening; with all
+  // goals shown, a single root chapter that the tree leaves out (the whole course) introduces them.
+  const introducedChapterNode = selectedProjectionNode
+    ?? (effectiveSelectedChapterNodeId === null && activeProjection ? goalBookAllGoalsRootNode(activeProjection) : null)
+  const selectedChapterIntroduction = introducedChapterNode
+    ? model?.chapters.find(({ chapterId, introduction }) => chapterId === introducedChapterNode.nodeId && introduction) ?? null
     : null
   const filteredPages = useMemo(
     () => model ? filterGoalBookPages({

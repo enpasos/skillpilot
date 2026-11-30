@@ -5,6 +5,7 @@ import {
   goalBookApplicabilityOptions,
   goalBookChapterDepths,
   goalBookExternalReferenceFromHash,
+  goalBookLinkedMaterialNotices,
   goalBookPageFromHash,
   parseGoalBookPublicationIndex,
   parseGoalBookRuntimeModel,
@@ -1013,6 +1014,9 @@ assert.deepEqual(unitRuntime.pages.map(({ goalId, semanticKind }) => [goalId, se
 ])
 assert.deepEqual(unitRuntime.pages[2].assessment?.coveredGoals.map(({ pageNumber }) => pageNumber), [1, 2])
 assert.equal(unitRuntime.pages[0].linkedMaterial?.[0].provider, 'MIT OpenCourseWare')
+assert.deepEqual(unitRuntime.chapters.map(({ introduction }) => introduction?.practiceMaterial.map(({ title }) => title)),
+  [['Lecture 9 · Part review'], []], 'the part chapter carries its final review')
+assert.deepEqual(goalBookLinkedMaterialNotices(unitRuntime), [{ provider: 'MIT OpenCourseWare', license: 'CC BY-NC-SA 4.0' }])
 assert.equal(resolveGoalBookChapterProjection({
   model: unitRuntime,
   applicability: { jurisdiction: null, stage: null, durationModel: null, courseProfile: null },
@@ -1035,6 +1039,8 @@ const unitRefusals: Array<[string, (model: Record<string, any>) => void]> = [
   ['a solution field on the assessment', (model) => { model.pages[2].assessment.solution = 'x = 7' }],
   ['linked material outside HTTPS', (model) => { model.pages[0].linkedMaterial[0].url = 'http://ocw.mit.edu/' }],
   ['linked material without its time range', (model) => { model.pages[0].linkedMaterial[0].sections = [] }],
+  ['a chapter without its review list', (model) => { delete model.chapters[0].introduction.practiceMaterial }],
+  ['a review link to solutions', (model) => { model.chapters[0].introduction.practiceMaterial[0].url = 'https://ocw.mit.edu/final_solutions.pdf' }],
 ]
 for (const [label, change] of unitRefusals) {
   const model = unitModel()

@@ -18,7 +18,7 @@ const copy = {
     logoCredit: 'OER-Logo: Quelle & Lizenz',
     logoAlt: 'Globales Logo für Open Educational Resources (OER)',
     courseFigures: 'Die Abbildungen stammen von SkillPilot: im Code gezeichnet oder mit KI erzeugt und von SkillPilot kuratiert; auch für sie gilt CC BY 4.0.',
-    linkedMaterial: (sources: string, providers: string) => `Die Vorlesungsabschnitte verlinken auf ${sources}. Diese Materialien sind nicht Teil dieses Buchs und nicht von seiner Lizenz erfasst; sie behalten ihre eigenen Bedingungen. SkillPilot ist nicht mit ${providers} verbunden und wird nicht von dort unterstützt.`,
+    linkedMaterial: (sources: string, providers: string) => `Die Vorlesungsabschnitte und das Material zur Wiederholung verlinken auf ${sources}. Diese Materialien sind nicht Teil dieses Buchs und nicht von seiner Lizenz erfasst; sie behalten ihre eigenen Bedingungen. SkillPilot ist nicht mit ${providers} verbunden und wird nicht von dort unterstützt.`,
   },
   en: {
     title: 'Open Educational Resource (OER)',
@@ -33,7 +33,7 @@ const copy = {
     logoCredit: 'OER logo: source & license',
     logoAlt: 'Global Open Educational Resources (OER) logo',
     courseFigures: "The figures are SkillPilot's own, drawn in code or generated with AI and curated by SkillPilot; CC BY 4.0 applies to them as well.",
-    linkedMaterial: (sources: string, providers: string) => `Lecture passages link to ${sources}. The linked material is not part of this book and not covered by its licence; it keeps its own terms. SkillPilot is not affiliated with or endorsed by ${providers}.`,
+    linkedMaterial: (sources: string, providers: string) => `Lecture passages and review material link to ${sources}. The linked material is not part of this book and not covered by its licence; it keeps its own terms. SkillPilot is not affiliated with or endorsed by ${providers}.`,
   },
 }
 

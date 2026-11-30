@@ -3048,6 +3048,9 @@ Rules:
   one page per goal. Linear Algebra (`us-linear-algebra-mit-1806-aligned`) is
   the first, registered in review mode; its lecture passages print with their
   provider and licence and a derived notice that they are not part of the book.
+  A chapter introduction also lists the sectioned practice links of its unit's
+  structure node, never a solution link: for the course its final review
+  (Lecture 34 and the problems of the 2010 final exam).
 * Keep detailed didactic coverage in separate bilingual, fingerprint-bound goal
   evidence profiles. AI output can create review candidates only; current human
   approval is required before a profile may become authoritative.
