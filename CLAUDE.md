@@ -323,7 +323,11 @@ the Cockpit recognizes a deck by the backend's rule everywhere, offers a course
 deck's full deck in the unit of its own goals, and card practice on a unit's
 board waits for that unit's opening. A learner who chose a parent unit keeps it
 as focus through the guided descent into its children, with or without
-AutoPilot (issue #234). The learner tree places visible prerequisites and authored unit steps before their successors, including within nested units. Independent siblings retain a stable order.
+AutoPilot (issue #234). Course units may name the sibling units they come
+`after` (B9: order only; the unit validator checks E3 and E4, and
+`test:learning-unit-contracts` holds the Linear Algebra course to it; package
+contract 1.2 does not carry the field), and the map draws that order as solid
+arrows without the derived arrows it implies. The learner tree places visible prerequisites and authored unit steps before their successors, including within nested units. Independent siblings retain a stable order.
 
 Across subjects and pilot settings, green checks identify the learner's own
 successful goal evidence. The same checks in gray identify evidence-backed
