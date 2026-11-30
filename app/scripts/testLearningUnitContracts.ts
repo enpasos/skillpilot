@@ -13,6 +13,7 @@ import {
   type UnitFinding, type UnitGraphGoal, type UnitGraphLandscape,
 } from './lib/learningUnitContracts'
 import { deriveRecognition } from './lib/learningUnitRecognition'
+import { deriveBoardOrder } from '../src/utils/boardOrder'
 import { assertLearningUnitAssessmentReview, readLearningUnitAssessmentSource } from './lib/learningUnitAssessmentSource'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
@@ -211,17 +212,78 @@ for (const fixture of fixtures.cases) {
   expectOrder('an order that contradicts after', orderFindings([{ ...a, order: 5 }, b]), [['LU-ORDER', 'b', /order 1 does not come after order 5/u]])
   // E3 against the actual demand between the siblings.
   expectOrder('demand against the declared order', orderFindings([a, b], { a: ['b'] }),
-    [['LU-E3', 'a', /a needs b \(1 atomic edge\(s\), e\.g\. Qa requires Qb\), but b comes after a in the declared order/u]])
+    [['LU-E3', 'a', /a needs b \(1 atomic edge\(s\), e\.g\. Qa requires Qb\), but b comes after a in the declared order/u],
+      ['LU-E2', 'a', /board of the top-level units has a cycle a -> b -> a: a before b \(declared after\), b before a \(Qa requires Qb\) \(rule E2\)/u]])
   expectOrder('demand the declared order does not cover', orderFindings([a, orderUnit('b', { order: 1 }), orderUnit('c', { order: 2, after: ['a'] })],
     { b: ['a'] }), [['LU-E3', 'b', /the declared order does not put b after a/u]])
   expectOrder('demand into a nested sibling is demand on its parent', orderFindings([part, orderUnit('x', { order: 1 }), k1, k2, orderUnit('y', { order: 2, after: ['x'] })],
     { k2: ['k1'], x: ['k1'] }), [['LU-E3', 'x', /x needs p \(1 atomic edge\(s\), e\.g\. Qx requires Qk1\)/u]])
+  // The order of a board (rule E2): declared order, lifted demand and the opening rule together are acyclic.
+  // `own` names the goals of each unit, `requires` their prerequisites; a goal listed in `openings` is an orientation.
+  const boardFindings = (programUnits: Record<string, unknown>[], own: Record<string, string[]>, requires: Record<string, string[]> = {},
+    openings: string[] = []): UnitFinding[] => {
+    const landscape: UnitGraphLandscape = { landscapeId: 'L', learningUnitCoverage: 'complete', programUnits,
+      goals: Object.values(own).flat().map((id) => ({ id, requires: requires[id] ?? [],
+        ...(openings.includes(id) ? { semanticKind: 'orientation' } : { nodeKind: 'exam' }) })),
+      goalPlacements: Object.entries(own).flatMap(([unitId, ids]) => ids.map((goalId) => ({ goalId, unitId, relation: 'own' }))) }
+    const result = validateLearningUnits([landscape], new UnitGraph([landscape]))
+    for (const finding of result.findings) coveredCodes.add(finding.code)
+    return result.findings
+  }
+  const km = orderUnit('km', { parentUnitId: 'p', order: 1, after: ['k1'] }), k3 = orderUnit('k3', { parentUnitId: 'p', order: 2, after: ['km'] })
+  // The Product Owner's example: the integrating goal B of the parent requires a goal of A = k1 and a goal of C = k3.
+  expectOrder('an own goal of the parent after two of its child units', boardFindings([part, k1, km, k3],
+    { p: ['start', 'B', 'exam'], k1: ['a'], km: ['m'], k3: ['c'] }, { B: ['a', 'c'], exam: ['B'], m: ['a'], c: ['m'] }, ['start']), [])
+  expectOrder('an own goal of the parent between two child units, against their declared order', boardFindings([part, k1, km, k3],
+    { p: ['B'], k1: ['a'], km: ['m'], k3: ['c'] }, { B: ['c'], a: ['B'] }),
+  [['LU-E2', 'p', /board of p has a cycle k1 -> km -> k3 -> B -> k1: k1 before km \(declared after\), km before k3 \(declared after\), k3 before B \(B requires c\), B before k1 \(a requires B\) \(rule E2\)/u]])
+  expectOrder('child units that need each other without a declared order', boardFindings(
+    [part, orderUnit('k1', { parentUnitId: 'p', order: 0 }), orderUnit('k2', { parentUnitId: 'p', order: 1 })],
+    { k1: ['a1', 'a2'], k2: ['b1', 'b2'] }, { a2: ['b1'], b2: ['a1'] }),
+  [['LU-E2', 'p', /cycle k1 -> k2 -> k1: k1 before k2 \(b2 requires a1\), k2 before k1 \(a2 requires b1\)/u]])
+  expectOrder('an opening that requires a goal of a child unit', boardFindings([part, k1], { p: ['start'], k1: ['a'] }, { start: ['a'] }, ['start']),
+    [['LU-E2', 'p', /cycle k1 -> start -> k1: k1 before start \(start requires a\), start before k1 \(the opening comes first\)/u]])
+  expectOrder('an opening that requires another own goal of its unit', boardFindings([orderUnit('u')], { u: ['start', 'first'] },
+    { start: ['first'] }, ['start']), [['LU-E2', 'u', /cycle start -> first -> start: start before first \(the opening comes first\), first before start \(start requires first\)/u]])
+  expectOrder('two openings give no opening rule', boardFindings([orderUnit('u')], { u: ['start', 'second'] }, { start: ['second'] }, ['start', 'second']), [])
   // The shipped linear algebra course declares its order on every level and is valid with it;
   // validate:learning-units reads the Gymnasium catalog, so this gate holds the course.
   const course = json('curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.en.json') as UnitGraphLandscape
   const courseOrder = (course.programUnits ?? []).flatMap((unit) => ((unit.after ?? []) as string[]).map((previous) => `${previous}<${String(unit.id)}`))
   assert.equal(courseOrder.length, 16, `the course declares 16 order steps: ${courseOrder.join(' ')}`)
-  assert.deepEqual(lines(validateLearningUnits([course], new UnitGraph([course])).findings), [], 'the shipped course is valid with its declared order')
+  const courseGraph = new UnitGraph([course])
+  assert.deepEqual(lines(validateLearningUnits([course], courseGraph).findings), [], 'the shipped course is valid with its declared order')
+  // Direct demand suffices (Graph Definition §11.5): on every board of the course, demand lifted from
+  // the transitive closure of `requires` already lies in the order generated from the direct `requires`.
+  {
+    const key = (goalId: string) => `${course.landscapeId}:${goalId}`
+    const courseUnits = (course.programUnits ?? []).map((unit) => ({ id: String(unit.id), parent: unit.parentUnitId as string | undefined,
+      after: (unit.after ?? []) as string[] }))
+    const ownOf = (unitId: string) => (course.goalPlacements ?? []).filter((placement) => placement.unitId === unitId).map((placement) => String(placement.goalId))
+    const childrenOf = (unitId: string) => courseUnits.filter((unit) => unit.parent === unitId)
+    const scopeOf = (unitId: string): string[] => [...ownOf(unitId), ...childrenOf(unitId).flatMap((child) => scopeOf(child.id))]
+    let pairs = 0, modelled = 0, implied = 0
+    for (const board of courseUnits) {
+      const nodes = [...childrenOf(board.id).map((child) => ({ id: child.id, goalIds: scopeOf(child.id) })), ...ownOf(board.id).map((id) => ({ id }))]
+      const openings = ownOf(board.id).filter((id) => courseGraph.kind(key(id)) === 'orientation')
+      const order = deriveBoardOrder({ nodes, openingId: openings[0],
+        after: childrenOf(board.id).flatMap((child) => child.after.map((previous) => ({ unit: child.id, after: previous }))),
+        requiresOf: (goalId) => courseGraph.directAtomicRequires(key(goalId)).map(idOfKey) })
+      assert.deepEqual(order.cycles, [], `board ${board.id}`)
+      modelled += order.hasse.length
+      implied += order.implied.length
+      const nodeOf = new Map(nodes.flatMap((node) => (node.goalIds ?? [node.id]).map((goalId) => [goalId, node.id] as const)))
+      for (const [goalId, target] of nodeOf) for (const required of courseGraph.reach(key(goalId))) {
+        const source = nodeOf.get(idOfKey(required))
+        if (source === undefined || source === target) continue
+        pairs++
+        assert(order.precedes(source, target), `board ${board.id}: ${goalId} requires ${idOfKey(required)} transitively, so ${source} comes before ${target}`)
+      }
+    }
+    assert.equal(courseUnits.length, 21, 'the course has 21 boards')
+    assert(pairs > 1000 && implied > 0 && modelled > implied,
+      `transitive demand was checked on ${pairs} goal pairs; ${modelled} pairs are modelled, ${implied} generating pairs follow from longer paths`)
+  }
   // Only a learning unit carries an order of this kind.
   expectOrder('after on a calendar unit', orderFindings([a, { id: 'y5', kind: 'year', label: 'J5', order: 5, after: ['y4'] }]),
     [['LU-UNIT', undefined, /carries learning-unit fields: after/u]])

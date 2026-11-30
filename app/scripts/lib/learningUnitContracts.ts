@@ -15,12 +15,16 @@
  * comes `after` (B9: order only); the ordering rules E3 and E4 then hold among
  * those siblings, and `order` must list them in that order. Package contract
  * 1.2 does not carry `after`, so its validator still rejects the field.
+ * On every board (a unit with its child units and own goals, and the top level
+ * of a landscape) the declared order, the lifted demand and the opening rule
+ * together are acyclic (rule E2, `LU-E2`; the rule itself is `boardOrder.ts`).
  *
  * This module validates static contracts only. It reads no learner state and
  * derives no recognition: R2 (reviewed coverage) is reported as evidence
  * status, and R5 (versioned binding) belongs to the runtime.
  */
 import { createHash } from 'node:crypto'
+import { deriveBoardOrder, type BoardOrderEdge, type BoardOrderNode } from '../../src/utils/boardOrder'
 import { checkSiblingOrderDeclarations } from '../../src/utils/learningUnitHierarchy'
 
 export interface UnitGraphGoal {
@@ -79,7 +83,7 @@ export interface LearningUnitCatalog {
 
 export type UnitFindingCode =
   | 'LU-UNIT' | 'LU-UNIT-ID' | 'LU-PLACEMENT' | 'LU-REF' | 'LU-ATOMIC' | 'LU-KIND' | 'LU-GRAPH'
-  | 'LU-CHILD' | 'LU-HIERARCHY' | 'LU-EMPTY-SCOPE' | 'LU-ORDER' | 'LU-E3'
+  | 'LU-CHILD' | 'LU-HIERARCHY' | 'LU-EMPTY-SCOPE' | 'LU-ORDER' | 'LU-E2' | 'LU-E3'
   | 'LU-R1' | 'LU-R1-OFFERED' | 'LU-R2-EVIDENCE' | 'LU-R3' | 'LU-R4-MULTIPLE' | 'LU-R4-UNOWNED'
 export interface UnitFinding {
   code: UnitFindingCode
@@ -460,6 +464,14 @@ interface ResolvedUnit {
   valid: boolean
 }
 type Fail = (entry: ResolvedUnit, finding: Omit<UnitFinding, 'landscapeId' | 'unitId'>) => void
+/** The top level of a landscape as one set of siblings. */
+const topLevelGroup = (landscapeId: string): string => `${landscapeId}\u0000`
+/** The accepted declared order: each unit's set of siblings, the units declared directly after a unit, and the sets with a cycle. */
+interface DeclaredUnitOrder {
+  groupOf: (entry: ResolvedUnit) => string
+  later: ReadonlyMap<string, ReadonlySet<string>>
+  cyclicGroups: ReadonlySet<string>
+}
 
 function resolveUnits(catalogs: LearningUnitCatalog[], graph: UnitGraph, invalidUnits: ReadonlySet<string>, fail: Fail): ResolvedUnit[] {
   const resolved: ResolvedUnit[] = []
@@ -530,12 +542,12 @@ function checkHierarchy(units: ResolvedUnit[], fail: Fail) {
  * their actual demand (E3): an atom of one sibling that requires an atom of another lies in a unit
  * that comes after the other through the declared order. Order only (B9): it changes no scope.
  */
-function checkUnitOrder(units: ResolvedUnit[], scopes: ReadonlyMap<string, ReadonlySet<string>>, graph: UnitGraph, fail: Fail) {
+function checkUnitOrder(units: ResolvedUnit[], scopes: ReadonlyMap<string, ReadonlySet<string>>, graph: UnitGraph, fail: Fail): DeclaredUnitOrder {
   const byKey = new Map(units.map((entry) => [entry.key, entry]))
   const parentOf = new Map<string, string>()
   for (const entry of units) for (const child of entry.unit.childUnitIds) parentOf.set(unitKey(entry.catalog.landscapeId, child), entry.key)
   // The top level of a landscape is one set of siblings too.
-  const groupOf = (entry: ResolvedUnit) => parentOf.get(entry.key) ?? `${entry.catalog.landscapeId}\u0000`
+  const groupOf = (entry: ResolvedUnit) => parentOf.get(entry.key) ?? topLevelGroup(entry.catalog.landscapeId)
   const later = new Map<string, Set<string>>(units.map((entry) => [entry.key, new Set<string>()]))
   const ordered = new Set<string>()
   for (const entry of units) if (entry.unit.after?.length) ordered.add(groupOf(entry))
@@ -609,6 +621,58 @@ function checkUnitOrder(units: ResolvedUnit[], scopes: ReadonlyMap<string, Reado
           : `the declared order does not put ${needing.unit.id} after ${idOf(needed)}`} (rule E3)` })
     }
   }
+  return { groupOf, later, cyclicGroups }
+}
+
+/**
+ * The order of every board (Graph Definition §11.5, rule E2). A board is a unit with its nodes, the
+ * child units and the unit's own atomic goals; the top level of a landscape is the board of its
+ * top-level units. The declared order among the child units, the demand lifted from the authored
+ * `requires` to the nodes and the rule that the unit's opening comes first generate the board order;
+ * together they must be acyclic. Each cycle is reported once, with a `requires` that lies on it.
+ * A board whose declared order is cyclic by itself is left to `LU-ORDER`.
+ */
+function checkBoardOrder(units: ResolvedUnit[], scopes: ReadonlyMap<string, ReadonlySet<string>>, graph: UnitGraph,
+  declared: DeclaredUnitOrder, fail: Fail) {
+  const byKey = new Map(units.map((entry) => [entry.key, entry]))
+  const requiresOf = (goal: string): string[] => {
+    try { return graph.directAtomicRequires(goal) } catch (error) {
+      if (error instanceof UnitGraphError) return []
+      throw error
+    }
+  }
+  const boards = new Map<string, { unit?: ResolvedUnit; children: ResolvedUnit[] }>()
+  for (const entry of units) boards.set(entry.key, { unit: entry, children: [] })
+  for (const entry of units) {
+    const group = declared.groupOf(entry)
+    const board = boards.get(group) ?? { children: [] }
+    boards.set(group, board)
+    board.children.push(entry)
+  }
+  for (const [group, { unit, children }] of boards) {
+    if (declared.cyclicGroups.has(group) || children.some((child) => !scopes.has(child.key)) || (unit && !scopes.has(unit.key))) continue
+    const nodes: BoardOrderNode[] = [
+      ...children.map((child) => ({ id: child.key, goalIds: [...scopes.get(child.key)!] })),
+      ...[...unit?.own.keys() ?? []].map((id) => ({ id })),
+    ]
+    if (nodes.length < 2) continue
+    const openings = [...unit?.own ?? []].filter(([, kind]) => kind === 'orientation').map(([key]) => key)
+    const order = deriveBoardOrder({
+      nodes, requiresOf, ...(openings.length === 1 ? { openingId: openings[0] } : {}),
+      after: children.flatMap((child) => [...declared.later.get(child.key) ?? []].map((later) => ({ unit: later, after: child.key }))),
+    })
+    const reason = (edge: BoardOrderEdge) => [
+      ...(edge.kinds.includes('after') ? ['declared after'] : []),
+      ...edge.witnesses.slice(0, 1).map((witness) => `${idOf(witness.goalId)} requires ${idOf(witness.requiredGoalId)}`),
+      ...(edge.kinds.includes('opening') ? ['the opening comes first'] : []),
+    ].join(', ')
+    for (const cycle of order.cycles) {
+      const path = [...cycle.nodes, cycle.nodes[0]].map(idOf).join(' -> ')
+      const steps = cycle.edges.map((edge) => `${idOf(edge.source)} before ${idOf(edge.target)} (${reason(edge)})`).join(', ')
+      fail(unit ?? byKey.get(cycle.nodes[0])!, { code: 'LU-E2', ...(cycle.witness ? { goalId: idOf(cycle.witness.goalId) } : {}),
+        message: `The order on the board of ${unit ? unit.unit.id : 'the top-level units'} has a cycle ${path}: ${steps} (rule E2)` })
+    }
+  }
 }
 
 function coveredGoalKeys(graph: UnitGraph, assessmentKey: string): { keys: string[]; problems: string[] } {
@@ -644,7 +708,7 @@ export function validateLearningUnits(
   }
   const units = resolveUnits(catalogs, graph, derived.invalidUnits, fail)
   const scopes = checkHierarchy(units, fail)
-  checkUnitOrder(units, scopes, graph, fail)
+  checkBoardOrder(units, scopes, graph, checkUnitOrder(units, scopes, graph, fail), fail)
 
   // R4, first half: no goal has two directly owning units.
   const owners = new Map<string, ResolvedUnit[]>()
