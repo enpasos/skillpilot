@@ -11,7 +11,22 @@ import { elkRoutePath } from './edgePath.ts'
 const epsilon = 0.001
 const goal = (id, kind = 'goal', requires = []) => ({ id, title: id, kind, requires })
 
+/** Different arrows never run together: their routes may cross, but share no stretch of a line. */
+function verifySeparateRoutes(layout) {
+  const segments = layout.edges.flatMap(edge => edge.points.slice(1).map((to, index) => ({ id: edge.id, from: edge.points[index], to })))
+  const along = ({ from, to }) => Math.abs(from.x - to.x) < epsilon
+    ? { line: `x${from.x}`, low: Math.min(from.y, to.y), high: Math.max(from.y, to.y) }
+    : { line: `y${from.y}`, low: Math.min(from.x, to.x), high: Math.max(from.x, to.x) }
+  segments.forEach((first, index) => segments.slice(index + 1).forEach(second => {
+    if (first.id === second.id) return
+    const a = along(first), b = along(second)
+    assert.ok(a.line !== b.line || Math.min(a.high, b.high) - Math.max(a.low, b.low) < epsilon,
+      `${first.id} and ${second.id} run together along ${a.line}`)
+  }))
+}
+
 function verifyGeometry(layout, fixture, scopeId) {
+  verifySeparateRoutes(layout)
   const ids = fixture.entries[scopeId].children ?? []
   const siblings = new Set(ids)
   assert.deepEqual(Object.keys(layout.positions).sort(), [...ids].sort())
@@ -165,5 +180,51 @@ test('a single arrow leaves and enters a card at the middle of its side, also be
     assert.equal(layout.edges.length, 3, 'only the drawn relations are routed')
     const axis = direction === 'RIGHT' ? 'x' : 'y'
     assert.ok(layout.positions.c[axis] < layout.positions.x[axis], `${direction}: x still follows the last unit`)
+    // The order between c and x fixes their layers only. It has no port and no route, so the arrow from b to x
+    // shares no line with another arrow.
+    assert.equal(Object.values(layout.ports).flat().length, 6, 'three arrows have six ports')
+    verifySeparateRoutes(layout)
+  }
+})
+
+test('an order without an arrow never joins the routes of two arrows', async () => {
+  // The board of Part II of the linear algebra course: four units in declared order, two goals that follow the last
+  // unit d, one goal v that follows the unit c, a deck and the exam of the three goals. All goals stand behind d.
+  // Routed as an edge that shared the ports of drawn arrows, the order between d and v once joined the arrow from
+  // c to v and an arrow from d into one line with a common trunk.
+  const unit = id => ({ ...goal(id, 'unit'), children: [`${id}-goal`] })
+  const arrow = (source, target, unitOrder) => ({ source, target, kind: unitOrder ? 'summary' : 'requirement', provenance: [], ...(unitOrder && { unitOrder }) })
+  const fixture = { entries: { board: { ...goal('board', 'unit'), children: ['open', 'a', 'b', 'c', 'd', 'p', 'q', 'v', 'deck', 'exam'],
+    declaredChildOrder: true, orientationGoalId: 'open', boardOrder: true }, open: goal('open'), a: unit('a'), b: unit('b'), c: unit('c'), d: unit('d'),
+  p: goal('p'), q: goal('q'), v: goal('v'), deck: goal('deck', 'memory'), exam: goal('exam', 'assessment') },
+  scopeRelations: { board: [{ source: 'open', target: 'a', kind: 'unitEntry', provenance: [] },
+    arrow('a', 'b', 'declared'), arrow('b', 'c', 'declared'), arrow('c', 'd', 'declared'),
+    arrow('d', 'p', 'lifted'), arrow('d', 'q', 'lifted'), arrow('c', 'v', 'lifted'), arrow('p', 'exam'), arrow('q', 'exam'), arrow('v', 'exam')] } }
+  const elk = new Elk()
+  for (const direction of ['RIGHT', 'DOWN']) {
+    const layout = await computeLearningScopeLayout(elk, fixture, 'board', direction)
+    assert.equal(layout.edges.length, 10)
+    assert.equal(Object.values(layout.ports).flat().length, 20, 'ten arrows have twenty ports, the order without an arrow has none')
+    assert.deepEqual(layout.ports.deck, [])
+    verifySeparateRoutes(layout)
+    const axis = direction === 'RIGHT' ? 'x' : 'y'
+    const size = direction === 'RIGHT' ? NODE_WIDTH : NODE_HEIGHT
+    for (const [first, second] of [['open', 'a'], ['a', 'b'], ['b', 'c'], ['c', 'd'], ['d', 'p'], ['d', 'q'], ['d', 'v'], ['d', 'deck'], ['v', 'exam']]) {
+      assert.ok(layout.positions[first][axis] + size <= layout.positions[second][axis], `${direction}: ${first} before ${second}`)
+    }
+    assert.deepEqual(['q', 'v', 'deck'].map(id => layout.positions[id][axis]), Array(3).fill(layout.positions.p[axis]),
+      `${direction}: the goals and the deck share the layer behind the last unit`)
+  }
+  // Two goals behind the last unit c that follow the earlier units a and b: with shared ports the two arrows ran
+  // together along one line.
+  const fan = { entries: { board: { ...goal('board', 'unit'), children: ['open', 'a', 'b', 'c', 'x', 'deck'], declaredChildOrder: true,
+    orientationGoalId: 'open', boardOrder: true }, open: goal('open'), a: unit('a'), b: unit('b'), c: unit('c'), x: goal('x'), deck: goal('deck', 'memory') },
+  scopeRelations: { board: [{ source: 'open', target: 'a', kind: 'unitEntry', provenance: [] }, arrow('a', 'b', 'declared'), arrow('b', 'c', 'declared'),
+    arrow('b', 'x', 'lifted'), arrow('a', 'deck', 'lifted')] } }
+  for (const direction of ['RIGHT', 'DOWN']) {
+    const layout = await computeLearningScopeLayout(elk, fan, 'board', direction)
+    verifySeparateRoutes(layout)
+    const axis = direction === 'RIGHT' ? 'x' : 'y'
+    assert.ok(layout.positions.c[axis] < layout.positions.x[axis] && layout.positions.c[axis] < layout.positions.deck[axis])
   }
 })

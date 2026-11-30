@@ -2156,7 +2156,12 @@ curricular-level terminology. Personalization Levels 1–4, QA maturity and goal
   arrows of the course are gone, Part I draws 13), the opening's arrows on a
   board with child units only and never to a deck. Gymnasium boards keep
   their arrows. An arrow that is alone on a side of a box leaves and enters
-  at the middle of that side.
+  at the middle of that side. Every arrow has its own two ports and its own
+  route; an order that has no arrow (the units in their declared order, a
+  parent's other goals behind its last unit) only fixes the layers of the
+  layout and is never routed, because a route shared with a drawn arrow
+  shows a connection that does not exist (`testLearnerUnitMapLayout.ts`
+  checks all 21 boards of the Linear Algebra course).
 
 
 - **Stage authority and normative precedence (15 November 2026).** The F7

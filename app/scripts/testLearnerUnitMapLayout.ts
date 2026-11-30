@@ -7,6 +7,8 @@ import { NODE_HEIGHT, NODE_WIDTH, type LayoutDirection, type LearningScopeLayout
 import { buildLearnerUnitMapProjection } from '../src/utils/learnerNavigation/learnerUnitMapProjection'
 import { deriveLearnerUnitMapPreview } from '../src/utils/learnerNavigation/learnerUnitMapPreview'
 import type { LearningMapFixture, LearningMapRelation } from '../src/components/learningUnitMap/types'
+import { getLearningScopeRelations } from '../src/components/learningUnitMap/scopeRelations'
+import { deriveBoardOrder } from '../src/utils/boardOrder'
 import { prepareLandscapeEntries, type LandscapeEntry } from '../src/hooks/useLandscapes'
 import { applyCompositionViewProjection } from '../src/utils/compositionViewRuntime'
 import { collapseLearnerSubjectRoots, normalizeLearnerProjectedEntries } from '../src/utils/learnerTreeProjection'
@@ -57,11 +59,12 @@ const assertCentredPorts = (layout: LearningScopeLayout, direction: LayoutDirect
     assert(direction === 'RIGHT' ? side === 'WEST' || side === 'EAST' : side === 'NORTH' || side === 'SOUTH', `${label}: ports lie on the sides of the flow`)
     const along = ports.map(port => direction === 'RIGHT' ? port.y : port.x).sort((left, right) => left - right)
     if (along.length === 1) single++
-    // One port sits at the middle; several are spread evenly around it.
-    along.forEach((value, index) => assert(Math.abs(value + along[along.length - 1 - index] - 2 * middle) < 0.01,
+    // One port sits exactly at the middle; several are spread evenly around it (ELK rounds each to a whole pixel).
+    const tolerance = along.length === 1 ? 0.01 : 1
+    along.forEach((value, index) => assert(Math.abs(value + along[along.length - 1 - index] - 2 * middle) <= tolerance,
       `${label} ${direction}: ${along.length} port(s) on ${side} at ${along.join(', ')} are not centred on ${middle}`))
-    for (let index = 2; index < along.length; index++) assert(Math.abs((along[index] - along[index - 1]) - (along[1] - along[0])) < 0.01,
-      `${label} ${direction}: ports on ${side} are evenly spaced`)
+    for (let index = 2; index < along.length; index++) assert(Math.abs((along[index] - along[index - 1]) - (along[1] - along[0])) <= 1,
+      `${label} ${direction}: ports on ${side} at ${along.join(', ')} are evenly spaced`)
   }
   for (const edge of layout.edges) {
     const start = layout.ports[edge.source].find(port => port.id === edge.sourceHandle)!, end = layout.ports[edge.target].find(port => port.id === edge.targetHandle)!
@@ -79,6 +82,36 @@ const assertCentredPorts = (layout: LearningScopeLayout, direction: LayoutDirect
     }
   }
   return single
+}
+// Every arrow is drawn on its own (30 November 2026): its two ports belong to it alone, its route shares no stretch
+// with the route of another arrow, and it passes through no point where another arrow starts or ends. Two routes may
+// cross. Routes that run together would show a connection between the wrong cards.
+const assertSeparateArrows = (layout: LearningScopeLayout, label: string) => {
+  const handles = layout.edges.flatMap(edge => [`${edge.source} ${edge.sourceHandle}`, `${edge.target} ${edge.targetHandle}`])
+  assert.equal(new Set(handles).size, handles.length, `${label}: every arrow has its own two ports`)
+  for (const [id, ports] of Object.entries(layout.ports)) {
+    assert.equal(new Set(ports.map(port => `${port.x} ${port.y}`)).size, ports.length, `${label}: the ports of ${id} lie apart`)
+    assert.equal(ports.length, handles.filter(handle => handle.startsWith(`${id} `)).length, `${label}: ${id} has no port without an arrow`)
+  }
+  const segments = layout.edges.flatMap(edge => edge.points.slice(1).map((to, index) => ({ edge, from: edge.points[index], to })))
+  const along = (segment: typeof segments[number]) => segment.from.x === segment.to.x
+    ? { line: `x${segment.from.x}`, low: Math.min(segment.from.y, segment.to.y), high: Math.max(segment.from.y, segment.to.y) }
+    : { line: `y${segment.from.y}`, low: Math.min(segment.from.x, segment.to.x), high: Math.max(segment.from.x, segment.to.x) }
+  segments.forEach((first, index) => segments.slice(index + 1).forEach(second => {
+    if (first.edge === second.edge) return
+    const a = along(first), b = along(second)
+    assert(a.line !== b.line || Math.min(a.high, b.high) - Math.max(a.low, b.low) <= 0,
+      `${label}: ${first.edge.id} and ${second.edge.id} run together along ${a.line}`)
+  }))
+  for (const edge of layout.edges) for (const point of [edge.points[0], edge.points.at(-1)!]) {
+    for (const segment of segments) {
+      if (segment.edge === edge) continue
+      const onSegment = segment.from.x === segment.to.x
+        ? point.x === segment.from.x && point.y >= Math.min(segment.from.y, segment.to.y) && point.y <= Math.max(segment.from.y, segment.to.y)
+        : point.y === segment.from.y && point.x >= Math.min(segment.from.x, segment.to.x) && point.x <= Math.max(segment.from.x, segment.to.x)
+      assert(!onSegment, `${label}: ${segment.edge.id} runs through an end of ${edge.id}`)
+    }
+  }
 }
 {
   // A parent board like a part of a course: opening, three units in declared order, then an integrating goal and a deck.
@@ -110,11 +143,30 @@ const assertCentredPorts = (layout: LearningScopeLayout, direction: LayoutDirect
     const fan = await computeLearningScopeLayout(elk, parent([entryArrow, declared('a', 'b'), declared('b', 'c'), lifted('b', 'x'), lifted('a', 'deck')]), 'root', direction)
     assertCentredPorts(fan, direction, 'fan')
     assert(before(fan, direction, 'c', 'x'), `${direction}: the goal still follows the last unit`)
+    for (const [label, layout] of [['chain', chain], ['order only', orderOnly], ['fan', fan]] as const) assertSeparateArrows(layout, `${label} ${direction}`)
+  }
+  // The shape of Part II of the linear algebra course, where two arrows were once drawn as one line: the goal x follows
+  // the unit b, the goal y follows the last unit c, and the layout still puts x behind c. The arrow from b to x and
+  // the arrow from c to y stay two routes with their own ports.
+  const closing = (relations: LearningMapRelation[]): LearningMapFixture => {
+    const fixture = parent(relations)
+    return { ...fixture, entries: { ...fixture.entries, root: { ...fixture.entries.root, children: ['open', 'a', 'b', 'c', 'x', 'y', 'deck'] },
+      y: entry('y', 'goal') } }
+  }
+  for (const direction of ['RIGHT', 'DOWN'] as const) {
+    const layout = await computeLearningScopeLayout(elk, closing([entryArrow, declared('a', 'b'), declared('b', 'c'), lifted('b', 'x'), lifted('c', 'y')]), 'root', direction)
+    assert.deepEqual(layout.edges.map(edge => `${edge.source}->${edge.target}`).sort(), ['a->b', 'b->c', 'b->x', 'c->y', 'open->a'])
+    assertSeparateArrows(layout, `closing goals ${direction}`)
+    assertCentredPorts(layout, direction, 'closing goals')
+    for (const [first, second] of [['c', 'x'], ['c', 'y'], ['c', 'deck']]) assert(before(layout, direction, first, second), `${direction}: ${second} stands behind the last unit`)
+    assert(!before(layout, direction, 'x', 'y') && !before(layout, direction, 'y', 'x'), `${direction}: the two goals share a layer`)
   }
 }
 
-// The shipped linear algebra course: on the boards of the course and its three parts every arrow that is alone on its
-// side sits at the middle, in both directions.
+// The shipped linear algebra course, all 21 boards in both directions: the laid-out arrows are, by their two ends,
+// exactly the modelled order of the board (the Hasse diagram of `deriveBoardOrder`, derived here from the course data;
+// without the opening's arrows on a board without child units and without an arrow from the opening to a deck), every
+// arrow is drawn on its own, and an arrow that is alone on its side sits at the middle.
 {
   const directory = new URL('../../curricula/US/MIT_OCW/18.06-aligned/json/', import.meta.url)
   const { goals: rawGoals, ...meta } = JSON.parse(await readFile(fileURLToPath(new URL('US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.en.json', directory)), 'utf8'))
@@ -129,13 +181,40 @@ const assertCentredPorts = (layout: LearningScopeLayout, direction: LayoutDirect
   const tree = { rootGoals, goalIndexAll, canonicalGoalIndexAll: goalIndexAll, visibleGoalIds, visibleChildrenByParent }
   const preview = deriveLearnerUnitMapPreview({ ...tree, landscapeSources: [{ goals, meta }], language: 'en' })
   const course = buildLearnerUnitMapProjection({ ...tree, units: preview.units, after: preview.after, memberUnits: preview.memberUnits })
+  const units = meta.programUnits as { id: string; parentUnitId?: string; after?: string[] }[]
+  const boardOf = (unit: string) => course.unitEntryIds[`learning-unit:${meta.landscapeId}:${unit}`]
+  const ownOf = (unit: string) => (meta.goalPlacements as { goalId: string; unitId: string }[]).filter(placement => placement.unitId === unit).map(placement => placement.goalId)
+  const scopeOf = (unit: string): string[] => [...ownOf(unit), ...units.filter(child => child.parentUnitId === unit).flatMap(child => scopeOf(child.id))]
+  const pair = (edge: { source: string; target: string }) => `${edge.source} -> ${edge.target}`
   const singles: number[] = []
-  for (const unit of ['course', 'part-1', 'part-2', 'part-3']) for (const direction of ['RIGHT', 'DOWN'] as const) {
-    const board = course.unitEntryIds[`learning-unit:${meta.landscapeId}:${unit}`]
-    assert(course.entries[board]?.declaredChildOrder, `${unit} is a board with a declared child order`)
-    singles.push(assertCentredPorts(await computeLearningScopeLayout(elk, course, board, direction), direction, unit))
+  let arrows = 0
+  assert.equal(units.length, 21)
+  for (const unit of units) {
+    const childUnits = units.filter(child => child.parentUnitId === unit.id)
+    const openings = ownOf(unit.id).filter(id => goalIndexAll.get(id)!.semanticKind === 'orientation')
+    const order = deriveBoardOrder({
+      nodes: [...childUnits.map(child => ({ id: boardOf(child.id), goalIds: scopeOf(child.id) })), ...ownOf(unit.id).map(id => ({ id }))],
+      after: childUnits.flatMap(child => (child.after ?? []).map(previous => ({ unit: boardOf(child.id), after: boardOf(previous) }))),
+      requiresOf: id => goalIndexAll.get(id)!.requires, openingId: openings[0] })
+    assert.deepEqual(order.cycles, [], `${unit.id}: the board order has no cycle`)
+    const modelled = order.hasse.filter(edge => edge.kinds.join() !== 'opening'
+      || (childUnits.length > 0 && goalIndexAll.get(edge.target)?.nodeKind !== 'memory')).map(pair).sort()
+    assert.deepEqual(getLearningScopeRelations(course, boardOf(unit.id)).map(pair).sort(), modelled, `${unit.id}: the drawn relations are the modelled order`)
+    arrows += modelled.length
+    for (const direction of ['RIGHT', 'DOWN'] as const) {
+      const layout = await computeLearningScopeLayout(elk, course, boardOf(unit.id), direction)
+      assert.deepEqual(layout.edges.map(pair).sort(), modelled, `${unit.id} ${direction}: the laid-out arrows are the modelled order`)
+      assertSeparateArrows(layout, `${unit.id} ${direction}`)
+      const single = assertCentredPorts(layout, direction, unit.id)
+      if (childUnits.length) singles.push(single)
+    }
   }
+  assert.equal(arrows, 178, 'the 21 boards of the course draw 178 arrows')
   assert.deepEqual(singles, [8, 8, 18, 18, 13, 13, 15, 15], 'sides with a single arrow on the course board and the three part boards')
+  // On the board of Part II the unit Determinants has two arrows under the rule as it stands, to the next unit and to
+  // the integrating goal that needs it and no goal of the last unit; each is a route of its own.
+  const determinants = boardOf('u9')
+  assert.equal(getLearningScopeRelations(course, boardOf('part-2')).filter(relation => relation.source === determinants).length, 2)
 }
 
 // Real views: on every board of Bavaria's Sekundarstufe I at step 2, each declared order
@@ -167,4 +246,5 @@ for (const relation of relations) {
 }
 
 console.log(`Learner unit map layout passed: declared order directs, Rückgriffe are drawn back (RIGHT and DOWN), declared order outranks derived demand, `
-  + `arrows centred on their side (synthetic part board and the linear algebra course), real BY Sek I board (${relations.length} relations).`)
+  + `arrows centred on their side and each drawn on its own (synthetic part boards and all 21 boards of the linear algebra course, whose laid-out `
+  + `arrows are the modelled order), real BY Sek I board (${relations.length} relations).`)
