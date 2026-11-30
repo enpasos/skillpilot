@@ -1,6 +1,12 @@
 name: Assessment completion
 
 on:
+  workflow_call:
+    inputs:
+      specialized_only:
+        description: Run just the PostgreSQL and backend browser tests for complete CI.
+        type: boolean
+        default: false
   workflow_dispatch:
     inputs:
       benchmark:
@@ -45,11 +51,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: assessment-completion-${{ github.event_name }}-${{ github.ref }}
+  group: assessment-completion-${{ inputs.specialized_only && 'specialized' || 'standalone' }}-${{ github.event_name }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
   authoring-and-ui:
+    if: ${{ !inputs.specialized_only }}
     name: Completion profiles, shared fixtures and Cockpit
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -116,6 +123,11 @@ jobs:
           retention-days: 14
 
   backend-and-postgres:
+    # On complete main CI this lane is called by ci.yml in the same run.
+    # Draft, non-main PR, and explicit standalone runs retain all assessment tests.
+    if: >-
+      ${{ inputs.specialized_only || github.event_name == 'workflow_dispatch' ||
+          (github.event_name == 'pull_request' && (github.base_ref != 'main' || github.event.pull_request.draft)) }}
     name: Completion core, HTTP browser, sessions and PostgreSQL snapshots
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -194,110 +206,13 @@ jobs:
           SKILLPILOT_COMPLETION_BACKEND_BROWSER: 'true'
         run: >-
           ./gradlew test --console=plain --rerun-tasks
-          --tests 'com.skillpilot.backend.completion.CompletionCoreTest'
-          --tests 'com.skillpilot.backend.completion.CompletionApplicationServiceTest'
-          --tests 'com.skillpilot.backend.completion.CompletionCatalogTest'
-          --tests 'com.skillpilot.backend.completion.CompletionApplicabilityTest'
-          --tests 'com.skillpilot.backend.completion.CompletionTelemetryTest'
-          --tests 'com.skillpilot.backend.completion.CompletionResponseProjectionTest'
-          --tests 'com.skillpilot.backend.completion.CompletionWarmupRunnerTest'
-          --tests 'com.skillpilot.backend.completion.LearningPlanCompletionProjectionTest'
-          --tests 'com.skillpilot.backend.completion.AutomaticCompletionTest'
-          --tests 'com.skillpilot.backend.completion.AutomaticLearningPlanCompletionProjectionTest'
-          --tests 'com.skillpilot.backend.completion.AutomaticCompletionApplicationServiceTest'
-          --tests 'com.skillpilot.backend.ai.AssessmentShortcutDiscoveryTest'
-          --tests 'com.skillpilot.backend.ai.CoachToolFacadeTest.automaticOverviewDoesNotPauseUnsupportedProvidersOrOptedOutOrdinaryLearning'
-          --tests 'com.skillpilot.backend.ai.CoachToolFacadeTest.selectedAutomaticAndHistoricalRoutesStillRequireASupportedCoachSession'
-          --tests 'com.skillpilot.backend.curriculumpackage.CompletionPackageLoaderTest'
-          --tests 'com.skillpilot.backend.service.AssessmentCompletionIntegrationTest'
-          --tests 'com.skillpilot.backend.service.AutomaticCompletionIntegrationTest'
-          --tests 'com.skillpilot.backend.service.AutomaticCompletionFrontierTest'
-          --tests 'com.skillpilot.backend.service.CompositionViewServiceCacheTest'
-          --tests 'com.skillpilot.backend.landscape.LandscapeServiceTest.completionMetadataDirectoriesCannotIntroduceRuntimeLandscapes'
-          --tests 'com.skillpilot.backend.service.LearningPlanAssessmentCreditTest'
-          --tests 'com.skillpilot.backend.migration.LearningPlanCountingPreferenceMigrationTest'
-          --tests 'com.skillpilot.backend.ui.LearnerUiControllerPersonalizationTest.preferencesForwardExplicitPlanCounting'
-          --tests 'com.skillpilot.backend.ui.LearnerUiControllerPersonalizationTest.olderClientsCanSendTheRetiredShortcutField'
-          --tests 'com.skillpilot.backend.service.AssessmentCompletionSrsIntegrationTest'
-          --tests 'com.skillpilot.backend.service.SrsMasteryBatchQueryTest'
-          --tests 'com.skillpilot.backend.service.AssessmentCompletionPostgresIntegrationTest'
-          --tests 'com.skillpilot.backend.service.AssessmentCompletionRestartIntegrationTest'
-          --tests 'com.skillpilot.backend.service.AssessmentCompletionBackendBrowserIntegrationTest'
-          --tests 'com.skillpilot.backend.connectors.claude.v1.mcp.ClaudeV1CompletionProjectionTest'
-          --tests 'com.skillpilot.backend.connectors.claude.v1.mcp.ClaudeV1CompletionRouteIntegrationTest'
-          --tests 'com.skillpilot.backend.connectors.claude.v1.mcp.ClaudeV1CompletionContractRegistryTest'
-          --tests 'com.skillpilot.backend.connectors.claude.v1.mcp.ClaudeV1CompletionReceiptCapabilityTest'
-          --tests 'com.skillpilot.backend.connectors.claude.v1.mcp.ClaudeV1CapabilityServiceTest'
-          --tests 'com.skillpilot.backend.connectors.claude.v1.mcp.ClaudeV1CompletionContractReceiptIntegrationTest'
-          --tests 'com.skillpilot.backend.connectors.claude.v1.mcp.ClaudeV1McpContractTest'
-          --tests 'com.skillpilot.backend.connectors.claude.v1.mcp.ClaudeV1SessionCoordinatorTest'
-          --tests 'com.skillpilot.backend.service.srs.SrsPracticeStateGuardTest'
-          --tests 'com.skillpilot.backend.service.LearnerServiceTest.*PracticeSync*'
-          --tests 'com.skillpilot.backend.service.LearnerServiceTest.signedLearnerExportRestoresAuthoritativeCardStateAndRejectsTampering'
-          --tests 'com.skillpilot.backend.service.LearnerServiceTest.anOlderSignedCardBackupCannotEraseAnAlreadySavedRecallSuccess'
-          --tests 'com.skillpilot.backend.service.LearnerServiceTest.legacyArchiveWithUnrestorableRecallMasteryIsRejectedBeforeMutation'
-          --tests 'com.skillpilot.backend.service.LearnerServiceTest.unreadableStoredCardStateIsATechnicalFailure'
-          --tests 'com.skillpilot.backend.service.LearnerServiceTest.planCountingPreferencePreservesLegacySignaturesAndRoundTripsExplicitChoice'
+          -PbackendTestPartition=${{ inputs.specialized_only && 'specialized' || 'assessment-standalone' }}
       - name: Require executed integration evidence, including every PostgreSQL contract
         if: always()
-        run: |
-          python3 - <<'PY'
-          from pathlib import Path
-          import xml.etree.ElementTree as ET
-
-          required = {
-              'com.skillpilot.backend.completion.CompletionCoreTest': 20,
-              'com.skillpilot.backend.completion.CompletionApplicationServiceTest': 6,
-              'com.skillpilot.backend.completion.CompletionCatalogTest': 14,
-              'com.skillpilot.backend.completion.CompletionApplicabilityTest': 3,
-              'com.skillpilot.backend.completion.CompletionTelemetryTest': 4,
-              'com.skillpilot.backend.completion.CompletionResponseProjectionTest': 2,
-              'com.skillpilot.backend.completion.CompletionWarmupRunnerTest': 8,
-              'com.skillpilot.backend.completion.LearningPlanCompletionProjectionTest': 8,
-              'com.skillpilot.backend.completion.AutomaticCompletionTest': 12,
-              'com.skillpilot.backend.completion.AutomaticLearningPlanCompletionProjectionTest': 7,
-              'com.skillpilot.backend.completion.AutomaticCompletionApplicationServiceTest': 6,
-              'com.skillpilot.backend.ai.AssessmentShortcutDiscoveryTest': 6,
-              'com.skillpilot.backend.ai.CoachToolFacadeTest': 2,
-              'com.skillpilot.backend.curriculumpackage.CompletionPackageLoaderTest': 6,
-              'com.skillpilot.backend.service.AssessmentCompletionIntegrationTest': 35,
-              'com.skillpilot.backend.service.AutomaticCompletionIntegrationTest': 7,
-              'com.skillpilot.backend.service.AutomaticCompletionFrontierTest': 12,
-              'com.skillpilot.backend.service.CompositionViewServiceCacheTest': 8,
-              'com.skillpilot.backend.landscape.LandscapeServiceTest': 1,
-              'com.skillpilot.backend.service.LearningPlanAssessmentCreditTest': 12,
-              'com.skillpilot.backend.migration.LearningPlanCountingPreferenceMigrationTest': 1,
-              'com.skillpilot.backend.ui.LearnerUiControllerPersonalizationTest': 2,
-              'com.skillpilot.backend.service.AssessmentCompletionSrsIntegrationTest': 7,
-              'com.skillpilot.backend.service.SrsMasteryBatchQueryTest': 6,
-              'com.skillpilot.backend.service.AssessmentCompletionPostgresIntegrationTest': 4,
-              'com.skillpilot.backend.service.AssessmentCompletionRestartIntegrationTest': 1,
-              'com.skillpilot.backend.service.AssessmentCompletionBackendBrowserIntegrationTest': 4,
-              'com.skillpilot.backend.connectors.claude.v1.mcp.ClaudeV1CompletionProjectionTest': 7,
-              'com.skillpilot.backend.connectors.claude.v1.mcp.ClaudeV1CompletionRouteIntegrationTest': 1,
-              'com.skillpilot.backend.connectors.claude.v1.mcp.ClaudeV1CompletionContractRegistryTest': 5,
-              'com.skillpilot.backend.connectors.claude.v1.mcp.ClaudeV1CompletionReceiptCapabilityTest': 2,
-              'com.skillpilot.backend.connectors.claude.v1.mcp.ClaudeV1CapabilityServiceTest': 16,
-              'com.skillpilot.backend.connectors.claude.v1.mcp.ClaudeV1CompletionContractReceiptIntegrationTest': 11,
-              'com.skillpilot.backend.connectors.claude.v1.mcp.ClaudeV1McpContractTest': 29,
-              'com.skillpilot.backend.connectors.claude.v1.mcp.ClaudeV1SessionCoordinatorTest': 18,
-              'com.skillpilot.backend.service.srs.SrsPracticeStateGuardTest': 6,
-              'com.skillpilot.backend.service.LearnerServiceTest': 8,
-          }
-          for name, minimum in required.items():
-              path = Path('backend/build/test-results/test') / f'TEST-{name}.xml'
-              if not path.is_file():
-                  raise SystemExit(f'Missing required report: {name}')
-              suite = ET.parse(path).getroot()
-              cases = suite.findall('testcase')
-              if suite.get('name') != name or len(cases) < minimum or len(cases) != int(suite.get('tests', '0')):
-                  raise SystemExit(f'Incomplete or misidentified report: {name}')
-              if any(int(suite.get(field, '0')) for field in ('skipped', 'failures', 'errors')):
-                  raise SystemExit(f'Skipped or failed suite: {name}')
-              if any(suite.findall(f'.//{tag}') for tag in ('skipped', 'failure', 'error')):
-                  raise SystemExit(f'Skipped or failed test case: {name}')
-              print(f'{name}: {len(cases)} executed tests, no skips or failures')
-          PY
+        run: >-
+          python3 -B scripts/verify_backend_test_partition.py
+          ${{ inputs.specialized_only && 'specialized' || 'assessment-standalone' }}
+          backend/build/test-results/test
       - name: Stop disposable PostgreSQL
         if: always()
         uses: ./.github/actions/postgres-service
@@ -319,7 +234,7 @@ jobs:
 
   benchmark:
     name: Optional completion performance measurements
-    if: github.event_name == 'workflow_dispatch' && inputs.benchmark
+    if: ${{ !inputs.specialized_only && github.event_name == 'workflow_dispatch' && inputs.benchmark }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
