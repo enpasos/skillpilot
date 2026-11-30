@@ -1,6 +1,6 @@
 # Composition view 1.3 · elective extensions
 
-A source view can declare curriculum blocks that learners choose when setting up a Personal Curriculum. The repository backend reads this format. Curriculum-package profiles, authoring tools and interchange formats require their own transport update before they can carry it. Until the Cockpit tree and map read learner-filtered views, the catalog check refuses any view under `curricula/` in this format, so only the synthetic examples use it.
+A source view can declare curriculum blocks that learners choose when setting up a Personal Curriculum. The repository backend reads this format. Curriculum-package profiles, authoring tools and interchange formats require their own transport update before they can carry it. Until the Cockpit tree and map read learner-filtered views, the catalog check refuses every extension declaration under `curricula/`, so only the synthetic examples declare extensions. Since 30 November 2026 it admits the 1.3 and [1.4](../v1.4/README.md) headers with an empty `electionGroups`, so that a real view can declare learning units first.
 
 An earlier, different format 1.3 with the projection role `voluntary` was on `main` from 05:11 to 06:29 CET on 27 November 2026 (pull request #221, reverted in `b1a85141d1`). No view used it and it was never published under its schema address. This document is the only valid 1.3: its schema and the backend reject the role `voluntary` and a view without `electionGroups`, and the package boundaries reject every 1.3 view.
 
@@ -36,4 +36,4 @@ The legacy subject ZIP, standalone DPK and FWU-OWL routes reject 1.3 declaration
 
 The Hessian Physics catalog still uses the released 1.2 views. Its subject ZIP is built with `npm --prefix app run export:subject-package -- --subject Physik --version 0.1.0`. The [synthetic views](examples/extensions) exercise 1.3 through the learner runtime. Activating real declarations and deciding on their package transport are separate steps.
 
-The CI check blocks 1.3 views and extension declarations under `curricula/` until E1b makes the Cockpit tree use the learner’s selection.
+The CI check blocks extensions, a non-empty `electionGroups` and the historical assessment record under `curricula/` until E1b makes the Cockpit tree use the learner’s selection.

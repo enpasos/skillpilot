@@ -1271,6 +1271,34 @@ adopt the separate unit-assessment proposal of 19 November. The [discussion
 paper](docs/concept/skill-graph/unit-assessment-discussion-2026-11-19.de.md)
 sets out the changes that adoption would require.
 
+**Learning units declared in a view, composition view 1.4 (built 30 November
+2026, lane B of P1; contract `contracts/composition-view/v1.4/README.md`).** A
+`structure` node of a view becomes a learning unit through one object,
+`learningUnit: {promise, promiseEn, revision}`; the view root states
+`learningUnitCoverage` (`"partial"` or `"complete"`). Label, parent unit (nearest
+declared ancestor), order and `after` (the parent's `childOrder.after` projected onto
+the declared siblings), own goals (atomic targets under the node and under no deeper
+declared node) and the opening (the first child, when it is the unit's one own
+orientation goal) are read from the view; a preparation counts on the unit's board
+for cards and focus but is no own goal. Rules: connected, opening, one place, family
+(one format per subject and Land once a view is 1.4; shared nodes agree).
+**Readers:** `validate:composition-views` (CPV-012 to CPV-017), the unit validator
+through one projection into the course model per view, merged pair of course
+profiles and stored extension choice (`validate:learning-units`, R4 counts the
+view's targets), the learner map, goal tree and `report:board-order` (declared
+boards draw the Hasse diagram of `boardOrder.ts` and leave the report), the
+backend's view loading and profile merge, and its unit access through
+`DeclaredCourseUnits` (focus = the section's focus ID, scope = the node ID).
+**Refusals (Product Owner decision 2 of 30 November 2026):** the package builder
+and consumers (subject ZIP, DPK compiler and validators, FWU-OWL, backend package
+loader), the stage-plan materializer and the view editor refuse a 1.4 view or
+either field, also under a relabelled header. The catalog gate against extensions
+admits a 1.4 header with an empty `electionGroups`. No view under `curricula/`
+declares units yet; before Mathematics declares units (P5) a lossless package
+transport is due, because the required curriculum job compiles every Mathematics
+view through package profile 1.3. The material-binding unit source stays until
+the Hessian Physics files move to 1.4 (B5).
+
 **Guided unit entry, Product Owner decision of 22 November 2026.** Each
 pedagogical unit with assessments of its own has one atomic orientation goal.
 On entering the unit, show its place, an illustrated situation, a short topic

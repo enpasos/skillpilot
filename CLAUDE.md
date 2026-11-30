@@ -247,6 +247,16 @@ One backend source each (`ExamAttemptGuidance`,
 1.2.2, published 29 November 2026). See the decisions of 29 November at the top of
 `AGENTS.md`.
 
+**Learning units in views, composition view 1.4 (30 November 2026).** A view
+declares a unit on a `structure` node with `learningUnit: {promise, promiseEn,
+revision}` and states `learningUnitCoverage` at its root; everything else is
+read from the view. The unit validator, `validate:composition-views` (rules
+connected, opening, one place, family), the learner map, tree and board-order
+report and the backend (view loading, profile merge, `DeclaredCourseUnits`)
+read it; packages, the stage-plan tool and the view editor refuse it (decision
+2). No Hessian view declares units yet. See `AGENTS.md` §2.4 and
+`contracts/composition-view/v1.4/README.md`.
+
 **Section selection of a plan (26 November 2026, issue #216).** A learning
 plan belongs to one subject. The complete selection of a section is the
 subject's own goals under it; a goal of another subject that has its learning
