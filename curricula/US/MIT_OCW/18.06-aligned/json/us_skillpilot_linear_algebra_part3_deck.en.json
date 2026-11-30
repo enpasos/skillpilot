@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 2,
+  "deckId": "us_skillpilot_linear_algebra_part3",
+  "title": "Recall the links between the units of Part III",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "cards": [
+    {
+      "id": "64179628-21f6-54be-9a5e-ad15539bc7b9",
+      "front": "How do the real eigenvalues of a square matrix compare with its singular values, and why?",
+      "back": "Every real eigenvalue $\\lambda$ has $\\sigma_{\\min} \\leq \\lvert\\lambda\\rvert \\leq \\sigma_{\\max}$: an eigenvector has $\\lVert A\\mathbf{x}\\rVert = \\lvert\\lambda\\rvert\\,\\lVert\\mathbf{x}\\rVert$, and no vector is stretched by more than $\\sigma_{\\max}$ or by less than $\\sigma_{\\min}$. When all eigenvalues are real, their product is $\\det A$, so $\\lvert\\lambda_1\\cdots\\lambda_n\\rvert = \\sigma_1\\cdots\\sigma_n$.",
+      "originGoalIds": [
+        "70d01dae-c0de-55d5-bd77-c2a2d77120ca"
+      ],
+      "tags": [
+        "goal:70d01dae-c0de-55d5-bd77-c2a2d77120ca"
+      ]
+    },
+    {
+      "id": "b21c50c1-a598-50d5-974a-e0bfcdf80796",
+      "front": "When does a square matrix have a singular value decomposition with $U = V$?",
+      "back": "Exactly when it is symmetric and positive semidefinite. $A = U\\Sigma U^{\\mathrm T}$ gives $A^{\\mathrm T} = A$, and $AU = U\\Sigma$ makes the $\\sigma_j \\geq 0$ its eigenvalues; conversely a positive semidefinite $Q\\Lambda Q^{\\mathrm T}$ is already such a decomposition. A symmetric $S$ plus $cI$ has one exactly for $c \\geq -\\lambda_{\\min}$.",
+      "originGoalIds": [
+        "70d01dae-c0de-55d5-bd77-c2a2d77120ca"
+      ],
+      "tags": [
+        "goal:70d01dae-c0de-55d5-bd77-c2a2d77120ca"
+      ]
+    },
+    {
+      "id": "f6f2a5b2-3450-517c-88bb-1c0ee6e74a05",
+      "front": "For a real matrix with $n$ independent eigenvectors, when do the solutions of $d\\mathbf{u}/dt = A\\mathbf{u}$ and of $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ decay, also with complex eigenvalues?",
+      "back": "The differential equation decays exactly when every eigenvalue has a negative real part, because $e^{\\lambda t}$ has the size $e^{at}$ for $\\lambda = a + bi$. The powers decay exactly when every eigenvalue has $\\lvert\\lambda\\rvert < 1$, because $\\lvert\\lambda^k\\rvert = \\lvert\\lambda\\rvert^k$. Conjugate eigenvalues of a real matrix have conjugate parts, so a real start gives real solutions.",
+      "originGoalIds": [
+        "d2e4d5bd-9885-594f-9668-14a93ce7a592"
+      ],
+      "tags": [
+        "goal:d2e4d5bd-9885-594f-9668-14a93ce7a592"
+      ]
+    },
+    {
+      "id": "4f88a70e-b196-5915-afca-f80f42db1d64",
+      "front": "A real $2 \\times 2$ matrix has the trace $\\tau$ and the determinant $\\delta$ with $\\tau^2 < 4\\delta$. When do its two long-run tests pass?",
+      "back": "Its eigenvalues $a \\pm bi$ are not real, their sum is $\\tau = 2a$ and their product is $\\delta = a^2 + b^2 = \\lvert\\lambda\\rvert^2$. So $d\\mathbf{u}/dt = A\\mathbf{u}$ decays exactly when $\\tau < 0$, and $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ decays exactly when $\\delta < 1$.",
+      "originGoalIds": [
+        "d2e4d5bd-9885-594f-9668-14a93ce7a592"
+      ],
+      "tags": [
+        "goal:d2e4d5bd-9885-594f-9668-14a93ce7a592"
+      ]
+    },
+    {
+      "id": "1d1f36ca-1ab2-5b6b-baab-7ddfb9460612",
+      "front": "In which bases is the matrix of $T(\\mathbf{x}) = A\\mathbf{x}$ diagonal?",
+      "back": "In one basis of eigenvectors for inputs and outputs it is $\\Lambda = W^{-1}AW$, if $A$ is square with $n$ independent eigenvectors. In the input basis $\\mathbf{v}_1, \\dots, \\mathbf{v}_n$ and the output basis $\\mathbf{u}_1, \\dots, \\mathbf{u}_m$ of $A = U\\Sigma V^{\\mathrm T}$ it is $U^{\\mathrm T}AV = \\Sigma$, for every matrix, because $A\\mathbf{v}_j = \\sigma_j\\mathbf{u}_j$.",
+      "originGoalIds": [
+        "ae0c2615-ca17-54bd-911f-55202d1046d8"
+      ],
+      "tags": [
+        "goal:ae0c2615-ca17-54bd-911f-55202d1046d8"
+      ]
+    },
+    {
+      "id": "49816227-422f-5955-a68b-ccfba0c8ae40",
+      "front": "Why is $\\Sigma = U^{\\mathrm T}AV$ in general not similar to $A$, and which matrix does the pseudoinverse have in the reversed bases?",
+      "back": "Similar matrices describe one transformation in one basis used for inputs and outputs; $U^{\\mathrm T}AV$ uses two different bases, so its diagonal holds the singular values, not the eigenvalues. In the input basis $\\mathbf{u}_1, \\dots, \\mathbf{u}_m$ and the output basis $\\mathbf{v}_1, \\dots, \\mathbf{v}_n$ the matrix of $A^+$ is $\\Sigma^+$, with $\\frac{1}{\\sigma_1}, \\dots, \\frac{1}{\\sigma_r}$ on its diagonal; for an invertible $A$ it is $\\Sigma^{-1}$.",
+      "originGoalIds": [
+        "ae0c2615-ca17-54bd-911f-55202d1046d8"
+      ],
+      "tags": [
+        "goal:ae0c2615-ca17-54bd-911f-55202d1046d8"
+      ]
+    }
+  ]
+}
