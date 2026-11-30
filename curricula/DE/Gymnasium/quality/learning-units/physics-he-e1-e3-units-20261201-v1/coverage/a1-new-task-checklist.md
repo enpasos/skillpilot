@@ -15,7 +15,7 @@ Recomputed with `readLearningUnitAssessmentSource` (`app/scripts/lib/learningUni
 |---|---|---|---|---|---|
 | N1 `n1-gang-im-flur` | `ae738de0-ef12-5e93-8451-150d6adf2881` | `2a1280594736f71320ef71fa0c235e6b59316096ba944170d1f29b88702b7907` | `57e2bf17b1d4184fde93c118394f19758013ad8504f740f0849eb2a2ca1920d8` | `sha256:2f6d6e234b24966c0f2683fffe43c2c22c3c50e55dcc222eccd7632384df5bbb` | `sha256:219b65562aa3b573444f21c3b94b7b809060d16f7e5474ecfbd6c1440be8e2dd` |
 | N2 `n2-fall-im-zeitlupenvideo` | `11181525-072f-53cf-8c9a-6d9e8008a443` | `91fd8eb52ae2a0dae1bebf1599152e1da61f3414790d73cfa89d25383349f114` | `6eefe29b526ff113fd12e2b17896823c27cc18280e5c18bff4c7a613bdae6e3d` | `sha256:50631295b19e192e145d26b2a625ec8b1a8bbba5b7b6912da5a28413f4b9d37b` | `sha256:248f7881b870fcd78c0ac68d042b32bc13202f314c00c557eb468e734ec4d0ca` |
-| N3 `n3-kugel-und-feder` | `1445bb91-3427-5d5e-840a-852e27083eaf` | `d6ce86278cead80944fed6c92936ce39f92498d3991cca5b2160597f620e5fa1` | `a2342aab1e9b769d3666d17135fecd777919d671668c6a832f813da941dcfbe2` | `sha256:cc5cfffd0bc09c2b85854113fc11de5fbce18691a3e47f124217003808bd285d` | `sha256:e40f195fb5856f0061cff66c08956c4682817c15407153adef01266698628187` |
+| N3 `n3-kugel-und-feder` | `1445bb91-3427-5d5e-840a-852e27083eaf` | `af67ec5cbb576b5050499c66e9eb7487fd58fa8359dd34510bc2a8b921cca682` | `a9d3e3b962ff5a54373286bbf7d5a54fbeaac62514bff4e95f1c868abd2936dc` | `sha256:09823e1b2356a134e1516bab733c68c95720e25bcb92380bfc571e8bfea4988c` | `sha256:e40f195fb5856f0061cff66c08956c4682817c15407153adef01266698628187` |
 
 Parse output (steps as `id:BE`):
 
@@ -33,8 +33,8 @@ Sealed author scores (marked blind against the sample files):
 | `../trials/a1-n1-author-scores.md` | `743f901e5ae795a80317334993a8e5ed38e4a8313e7ac9da2815e567418d6b5d` |
 | `../trials/a1-n2-samples.md` | `d93ef6855f904e2a6d92a094e328bbf8996c96eb61de1d18dd874ff1cec8656f` |
 | `../trials/a1-n2-author-scores.md` | `f503ebfb3525cecb0f3525ca28cdce0233fd981af77e7e365e6b673d1a6879c1` |
-| `../trials/a1-n3-samples.md` | `bbaaba150dcc5130b75d6979908feea99c50e245c1e337eb0a16a0b204b2f75a` |
-| `../trials/a1-n3-author-scores.md` | `187a6c6c10c1009c9f63c3944aba5f9a290a7c795b57b836fbb67b1572e89df3` |
+| `../trials/a1-n3-samples.md` | `2f8a5cce091b6c67bfc99123c56f1e6edf6a38dab0ec88fdf4e398f5bf881ced` |
+| `../trials/a1-n3-author-scores.md` | `5064eccae4a66e69540ac3d9df7d04629124dfd08eee91aa9f352de57433981b` |
 
 ## Rules of section 1, per task
 

@@ -23,7 +23,7 @@ on it; nothing else is charged.
 **S3, 4/12.** The sample explains the slower fall with the mass, the misconception `d9a6ea85` removes. Row 1 (c) is lost
 (the lighter body is "schwächer angezogen", a mass explanation outside the context of the goal), and (b) is lost
 because the crumpled sheet is called "etwas langsamer" without the measurement accuracy. Row 2: (a) invents a mass
-difference of the same sheet, (b) denies the equal fall within the accuracy, (c) agrees with Jan. Row 3: the feather
+difference between two equal sheets, (b) denies the equal fall within the accuracy, (c) agrees with Jan. Row 3: the feather
 still falls more slowly in the evacuated tube, so (a) and (b) are lost; (c) holds. Row 4: (a) and (b) hold, (c) blames
 the small mass.
 
