@@ -310,8 +310,11 @@ Gymnasium and, since 27 November 2026, every course that states complete unit
 coverage (`learningUnitCoverage: "complete"`) and whose delivered atomic goals
 each have exactly one owning learning unit, first Linear Algebra; no list of
 subjects is extended for a new course. A course under a composition view does
-not qualify yet. Nested declared units and card practice for a course deck in
-the Cockpit are open (issue #234). The learner tree places visible prerequisites and authored unit steps before their successors, including within nested units. Independent siblings retain a stable order.
+not qualify yet. Since 30 November 2026 the map draws nested declared units
+(`parentUnitId`, sibling `order`; a parent starts at its own opening, then its
+child units, then its other goals), and the Cockpit recognizes a course deck by
+the backend's rule and offers its full deck in the unit of its own goals
+(issue #234). The learner tree places visible prerequisites and authored unit steps before their successors, including within nested units. Independent siblings retain a stable order.
 
 Across subjects and pilot settings, green checks identify the learner's own
 successful goal evidence. The same checks in gray identify evidence-backed

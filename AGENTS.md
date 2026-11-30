@@ -2076,9 +2076,18 @@ curricular-level terminology. Personalization Levels 1–4, QA maturity and goal
   declares; its view sections never join the stages of the Gymnasium. The
   backend passes the coverage statement on with the unit layer of the
   delivered landscape. A course whose tree comes through a composition view
-  does not qualify yet. Not drawn yet: nested declared units (`parentUnitId`)
-  and their declared `order`; the Cockpit offers no card practice for a course
-  deck that lacks an `srs-deck:` tag (issue #234). Tree siblings follow the shared
+  does not qualify yet. Since 30 November 2026 the map draws nested declared
+  units (issue #234): a unit that names a `parentUnitId` lies inside its
+  parent at any depth, sibling units follow their declared `order` (without
+  it the present tree order), and a parent's board starts at its own opening,
+  then shows its child units, then its other own goals; a parent without own
+  goals still holds its children, and its progress counts every atom of its
+  total scope. The goal tree starts such a parent's cluster at the same
+  opening. The Cockpit recognizes a deck goal by the backend's rule (a
+  `vocabularySource`, an `srs-deck` tag or the `memorization` tag), so a course
+  deck needs no `srs-deck:` tag, and a deck that lies in the unit of its own
+  goals offers its full deck there (also for three Mathematics decks in 36
+  Gymnasium views). Tree siblings follow the shared
   projected prerequisite and study order wherever the map shows those siblings. The Gymnasium curricula do not declare
   their units completely yet, so for Mathematics and Physics this preview
   takes the sections of the Land views as stand-ins, always at the deepest
