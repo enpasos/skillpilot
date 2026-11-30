@@ -2132,6 +2132,16 @@ const openValidatedGoalBookPage = async (
   }
 }
 
+/**
+ * The Chromium of every goal-book render and of its publication check: the explicit path, else
+ * GOAL_BOOK_CHROMIUM_EXECUTABLE_PATH, else Playwright's full Chromium. Playwright's default launch
+ * would start its headless shell instead, which sets text slightly differently (a formula the full
+ * browser narrows to 98 percent, the shell narrows to 97), so render and check must name one browser.
+ */
+export const goalBookChromiumExecutablePath = async (explicit?: string): Promise<string> => (
+  explicit ?? process.env.GOAL_BOOK_CHROMIUM_EXECUTABLE_PATH ?? (await import('playwright')).chromium.executablePath()
+)
+
 export const launchGoalBookBrowser = async (options: Pick<GoalBookPdfOptions, 'chromiumExecutablePath' | 'allowNoSandbox'>) => {
   const { chromium } = await import('playwright')
   return chromium.launch({

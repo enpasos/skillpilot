@@ -3057,7 +3057,9 @@ Rules:
   it; points may be fractional. Every unit keeps its chapter, also one with only
   its introduction, and a goal of another subject links into that subject's
   book in its edition. The publication gate binds the render manifest to the
-  model's figures and re-measures the narrowing of formulas and tables.
+  model's figures and re-measures the narrowing of formulas and tables in the
+  rendering browser (Playwright's full Chromium, not its headless shell),
+  allowing one percentage point.
 * Keep detailed didactic coverage in separate bilingual, fingerprint-bound goal
   evidence profiles. AI output can create review candidates only; current human
   approval is required before a profile may become authoritative.

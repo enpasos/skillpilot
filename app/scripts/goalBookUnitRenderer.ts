@@ -37,6 +37,7 @@ import {
   injectGoalBookPdfOutline,
   inspectGoalBookPdfOutline,
   katexStyles,
+  goalBookChromiumExecutablePath,
   launchGoalBookBrowser,
   renderMathText,
 } from './goalBookRenderer'
@@ -710,6 +711,12 @@ const outlineModel = (model: GoalBookUnitChaptersModel): GoalBookModel => ({
   pages: model.pages.map((page) => ({ ...page, title: goalBookPlainText(page.title) })),
 }) as unknown as GoalBookModel
 
+/** The unit books render and are checked in one browser (goalBookChromiumExecutablePath). */
+const launchUnitBrowser = async (options: GoalBookUnitRenderOptions) => launchGoalBookBrowser({
+  ...options,
+  chromiumExecutablePath: await goalBookChromiumExecutablePath(options.chromiumExecutablePath),
+})
+
 /** Runs a browser function in the page; the bundler's name helper is supplied. */
 const evaluateInPage = (page: Page, run: () => unknown) => page.evaluate(
   `(() => { const __name = (target) => target; return (${run.toString()})() })()`)
@@ -833,7 +840,7 @@ export const writeGoalBookUnitPdf = async (
   const temporaryOutput = join(temporaryDirectory, basename(outputPath))
   let browser: Browser | null = null
   try {
-    browser = await launchGoalBookBrowser(options)
+    browser = await launchUnitBrowser(options)
     const { page, layout } = await openPaginatedPage(browser, model, html, options)
     let sheets: GoalBookUnitSheetRange[]
     const narrowedBlocks = layout.narrowedBlocks
@@ -870,7 +877,7 @@ export const measureGoalBookUnitNarrowing = async (
   model: GoalBookUnitChaptersModel,
   options: GoalBookUnitRenderOptions,
 ): Promise<GoalBookUnitRenderManifest['narrowedBlocks']> => {
-  const browser = await launchGoalBookBrowser(options)
+  const browser = await launchUnitBrowser(options)
   try {
     const { page, layout } = await openPaginatedPage(browser, model, renderGoalBookUnitHtml(model, options), options, false)
     await page.close()
@@ -886,7 +893,7 @@ export const screenshotGoalBookUnitSheets = async (
   options: GoalBookUnitRenderOptions,
   shots: ReadonlyArray<{ physicalPage: number; path: string }>,
 ) => {
-  const browser = await launchGoalBookBrowser(options)
+  const browser = await launchUnitBrowser(options)
   try {
     const { page } = await openPaginatedPage(browser, model, renderGoalBookUnitHtml(model, options), options)
     try {

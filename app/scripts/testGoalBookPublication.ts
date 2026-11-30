@@ -8,6 +8,7 @@ import {
   assertCanonicalRelationUrls,
   assertGoalBookSourceAtlasConfigBinding,
   defaultGoalBookPublicationPaths,
+  goalBookNarrowingDifferences,
   goalBookPublicationPaths,
   parseGoalBookPublicationIndex,
   verifyPublishedGoalBook,
@@ -60,13 +61,32 @@ async function verifyUnitManifestBinding() {
       await assert.rejects(verifyPublishedGoalBook(copy, prerequisiteReductionContext), pattern)
     }
     await tamper((manifest) => { manifest.assets = manifest.assets.slice(1) }, /render manifest assets differ from the figures of the model/u)
+    await tamper((manifest) => { manifest.assets = [] }, /render manifest assets differ from the figures of the model|closed schema/u)
     await tamper((manifest) => {
       manifest.narrowedBlocks = manifest.narrowedBlocks.length ? []
         : [{ anchor: (manifest.pages[0] as { anchor: string }).anchor, kind: 'formula', percent: 90 }]
-    }, /render manifest narrowedBlocks differ from the layout of the model/u)
+    }, /render manifest narrowedBlocks differ from the layout of the model: block 1: recorded/u)
+    const firstNarrowed = (JSON.parse(await readFile(published.renderManifestPath, 'utf8')) as { narrowedBlocks: Array<{ percent: number }> })
+      .narrowedBlocks[0]
+    if (firstNarrowed) {
+      const changed = firstNarrowed.percent >= 75 ? firstNarrowed.percent - 5 : firstNarrowed.percent + 5
+      await tamper((manifest) => { (manifest.narrowedBlocks[0] as { percent: number }).percent = changed },
+        new RegExp(`narrowedBlocks differ from the layout of the model: .*recorded ${changed}%, measured ${firstNarrowed.percent}%`, 'u'))
+    }
   } finally {
     await rm(directory, { recursive: true, force: true })
   }
+}
+
+// The recorded narrowing of formulas and tables must match the layout: same blocks, at most one point apart.
+{
+  const block = { anchor: 'goal-a', kind: 'formula', percent: 97 }
+  assert.deepEqual(goalBookNarrowingDifferences([block], [block]), [])
+  assert.deepEqual(goalBookNarrowingDifferences([block], [{ ...block, percent: 98 }]), [], 'one point is sub-pixel text width')
+  assert.deepEqual(goalBookNarrowingDifferences([block], [{ ...block, percent: 99 }]), ['goal-a formula: recorded 97%, measured 99%'])
+  assert.deepEqual(goalBookNarrowingDifferences([], [block]), ['block 1: recorded none, measured goal-a formula 97%'])
+  assert.deepEqual(goalBookNarrowingDifferences([block], [{ ...block, kind: 'table' }]),
+    ['block 1: recorded goal-a formula 97%, measured goal-a table 97%'])
 }
 
 // Edition unit-chapters-v1 (model 1.2): the model checks of the publication gate, without a published book.

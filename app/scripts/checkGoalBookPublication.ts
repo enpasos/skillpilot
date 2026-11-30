@@ -418,6 +418,8 @@ export const verifyPublishedGoalBookModel = (
 export const verifyPublishedGoalBook = async (
   paths: GoalBookPublicationPaths = defaultGoalBookPublicationPaths,
   prerequisiteReductionContext?: VerifiedPrerequisiteReductionContext,
+  /** The browser the books were rendered with; by default the one goalBookChromiumExecutablePath names. */
+  layoutOptions: { chromiumExecutablePath?: string } = {},
 ) => {
   const { sourceAtlasConfig, sourceAtlasInputs } = verifyGoalBookSourceAtlasInputs(paths, REPOSITORY_ROOT, prerequisiteReductionContext)
   const [
@@ -458,7 +460,7 @@ export const verifyPublishedGoalBook = async (
   const verifiedModel = verifyPublishedGoalBookModel(publishedModelRaw, definition, runtimePublication, currentBuild.model)
   if (isGoalBookUnitChaptersModel(verifiedModel)) {
     return verifyPublishedUnitChaptersBook(paths, index, verifiedModel,
-      { publishedModelRaw, pdf, renderManifestRaw })
+      { publishedModelRaw, pdf, renderManifestRaw }, layoutOptions)
   }
   const publishedModel = verifiedModel as GoalBookModel
 
@@ -563,12 +565,38 @@ export const verifyPublishedGoalBook = async (
   }
 }
 
+/** How far a recorded narrowing may lie from the measured one, in percentage points (sub-pixel text widths). */
+export const GOAL_BOOK_NARROWING_TOLERANCE_PERCENT = 1
+
+/**
+ * The differences between the narrowing a render manifest records and the one measured now: each
+ * block (anchor and kind, in order) must be in both, its percentages at most the tolerance apart.
+ */
+export const goalBookNarrowingDifferences = (
+  recorded: ReadonlyArray<{ anchor: string; kind: string; percent: number }>,
+  measured: ReadonlyArray<{ anchor: string; kind: string; percent: number }>,
+): string[] => {
+  const differences: string[] = []
+  const key = ({ anchor, kind }: { anchor: string; kind: string }) => `${anchor} ${kind}`
+  for (let index = 0; index < Math.max(recorded.length, measured.length); index += 1) {
+    const was = recorded[index]
+    const now = measured[index]
+    if (!was || !now || key(was) !== key(now)) {
+      differences.push(`block ${index + 1}: recorded ${was ? `${key(was)} ${was.percent}%` : 'none'}, measured ${now ? `${key(now)} ${now.percent}%` : 'none'}`)
+    } else if (Math.abs(was.percent - now.percent) > GOAL_BOOK_NARROWING_TOLERANCE_PERCENT) {
+      differences.push(`${key(was)}: recorded ${was.percent}%, measured ${now.percent}%`)
+    }
+  }
+  return differences
+}
+
 /** The publication checks of a unit-chapters book after its model checks: sources, PDF, manifest v3, index. */
 const verifyPublishedUnitChaptersBook = async (
   paths: GoalBookPublicationPaths,
   index: GoalBookPublicationIndex,
   model: GoalBookUnitChaptersModel,
   artifacts: { publishedModelRaw: string; pdf: Buffer; renderManifestRaw: string },
+  layoutOptions: { chromiumExecutablePath?: string },
 ) => {
   const indexBook = index.books.find(({ bookId }) => bookId === paths.bookId)
     ?? fail(`registered book ${paths.bookId} is missing from index.json`)
@@ -641,14 +669,16 @@ const verifyPublishedUnitChaptersBook = async (
     || stableGoalBookJson(manifest.assets) !== stableGoalBookJson(expectedAssets)) {
     fail('render manifest assets differ from the figures of the model')
   }
-  // The narrowing the manifest records is the one the layout applies to this model, measured afresh.
+  // The narrowing the manifest records is the one the layout applies to this model, measured afresh
+  // in the rendering browser: the same blocks, each within one percentage point.
   const narrowedBlocks = await measureGoalBookUnitNarrowing(model, {
     feedbackBaseUrl: FEEDBACK_URL,
     visualizations,
-    ...(process.env.GOAL_BOOK_CHROMIUM_EXECUTABLE_PATH ? { chromiumExecutablePath: process.env.GOAL_BOOK_CHROMIUM_EXECUTABLE_PATH } : {}),
+    ...(layoutOptions.chromiumExecutablePath ? { chromiumExecutablePath: layoutOptions.chromiumExecutablePath } : {}),
   })
-  if (stableGoalBookJson(manifest.narrowedBlocks) !== stableGoalBookJson(narrowedBlocks)) {
-    fail('render manifest narrowedBlocks differ from the layout of the model')
+  const narrowingDifferences = goalBookNarrowingDifferences(manifest.narrowedBlocks, narrowedBlocks)
+  if (narrowingDifferences.length) {
+    fail(`render manifest narrowedBlocks differ from the layout of the model: ${narrowingDifferences.join('; ')}`)
   }
   await inspectGoalBookUnitPdfArtifact(paths.pdfPath, model, manifest, FEEDBACK_URL)
   if (indexBook.bookId !== model.book.id || indexBook.title !== model.book.title || indexBook.locale !== model.book.locale

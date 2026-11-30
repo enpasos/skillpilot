@@ -3,7 +3,6 @@ import { copyFile, mkdir, mkdtemp, realpath, rm, rmdir, writeFile } from 'node:f
 import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { promisify } from 'node:util'
-import { chromium } from 'playwright'
 import {
   GOAL_BOOK_PUBLICATION_REGISTRY,
   goalBookModelUrl,
@@ -35,7 +34,7 @@ import {
   type VerifiedPrerequisiteReductionContext,
 } from './prerequisiteReductionProof'
 import { serializeGoalBookOriginalSources } from './goalBookOriginalSources'
-import { writeGoalBookRenderManifest } from './goalBookRenderer'
+import { goalBookChromiumExecutablePath, writeGoalBookRenderManifest } from './goalBookRenderer'
 import {
   GOAL_BOOK_BUILD_CACHE_FILE,
   goalBookBuildCacheMatches,
@@ -237,9 +236,8 @@ export const buildGoalBookPublications = async (options: GoalBookPublicationsBui
   if ([REPOSITORY_ROOT, APP_ROOT, DEFAULT_PUBLIC_ROOT, resolve('/')].includes(outputDirectory)) {
     throw new Error('Goal-book output must be a dedicated generated publication directory')
   }
-  const executablePath = options.chromiumExecutablePath
-    ?? process.env.GOAL_BOOK_CHROMIUM_EXECUTABLE_PATH
-    ?? chromium.executablePath()
+  // One browser for rendering and for the publication check that re-measures the layout.
+  const executablePath = await goalBookChromiumExecutablePath(options.chromiumExecutablePath)
   const lockPath = join(dirname(outputDirectory), `.${basename(outputDirectory)}.build-lock`)
   await mkdir(dirname(outputDirectory), { recursive: true })
   try {
@@ -312,7 +310,8 @@ export const buildGoalBookPublications = async (options: GoalBookPublicationsBui
     await writeFile(join(stagingDirectory, 'index.json'), indexBytes, 'utf8')
     await writeFile(join(stagingDirectory, GOAL_BOOK_BUILD_CACHE_FILE), serialize(nextCache), 'utf8')
     for (const definition of GOAL_BOOK_PUBLICATION_REGISTRY) {
-      await verifyPublishedGoalBook(goalBookPublicationPaths(definition, stagingDirectory), options.prerequisiteReductionContext)
+      await verifyPublishedGoalBook(goalBookPublicationPaths(definition, stagingDirectory), options.prerequisiteReductionContext,
+        { chromiumExecutablePath: executablePath })
       console.log(`Goal-book publication verified: ${definition.bookId}`)
     }
     // No book becomes visible until the complete registry passes the original strict gate.
