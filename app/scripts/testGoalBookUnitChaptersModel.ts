@@ -19,8 +19,8 @@ import { parseGoalBookRuntimeModel } from '../src/utils/goalBookRuntime'
 const REPOSITORY_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const COURSE_PATH = 'curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.en.json'
 const sha256 = (bytes: Uint8Array | string) => `sha256:${createHash('sha256').update(bytes).digest('hex')}`
-const FIGURE = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 4"><line x1="0" y1="0" x2="4" y2="4" stroke="black"/></svg>'
-const FIGURE_URL = '/assets/goal-visualizations/fixture-course/a-1.svg'
+export const UNIT_FIXTURE_FIGURE = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 4"><line x1="0" y1="0" x2="4" y2="4" stroke="black"/></svg>'
+export const UNIT_FIXTURE_FIGURE_URL = '/assets/goal-visualizations/fixture-course/a-1.svg'
 const SOLUTION = 'The secret solution: x = 7.'
 
 const atom = (id: string, semanticKind: string, extra: Record<string, unknown> = {}) => ({
@@ -47,14 +47,14 @@ const fixtureLandscape = () => ({
     atom('link', 'curricularAtomic', { requires: ['a-2'] }),
     atom('deck', 'memory'),
     atom('exam', 'practiceAssessment', { requires: ['link'], examData: {
-      reviewStatus: 'draft', coveredGoalIds: ['link', 'a-1'], taskContent: 'Solve the part task.',
+      reviewStatus: 'released', coveredGoalIds: ['link', 'a-1'], taskContent: 'Solve the part task.',
       solutionContent: SOLUTION, scoring: { maxPoints: 10, passingPoints: 8, steps: [{ id: 's', points: 10, description: SOLUTION }] },
     } }),
     atom('o-1', 'orientation', { description: 'Unit opening.' }),
     atom('a-2', 'curricularAtomic', { requires: ['a-1'] }),
     atom('a-1', 'curricularAtomic', { resourceLinks: [
       { type: 'goal-visualization', resourceType: 'image', role: 'primary', skillpilotId: 'a-1', title: 'Figure',
-        url: FIGURE_URL, altText: 'A line.' },
+        url: UNIT_FIXTURE_FIGURE_URL, altText: 'A line.' },
       { type: 'concept', resourceType: 'webpage', provider: 'MIT OpenCourseWare', license: 'CC BY-NC-SA 4.0',
         sections: ['02:27.990–04:13.790'], title: 'Lecture 1 · lecture page', url: 'https://ocw.mit.edu/lecture-1/' },
       { type: 'concept', resourceType: 'video', provider: 'MIT OpenCourseWare', license: 'CC BY-NC-SA 4.0',
@@ -76,9 +76,9 @@ const qaRecord = (goalId: string, imageUrl: string, publicAssetPath: string, ass
 
 const fixtureInput = (): GoalBookUnitChaptersBuildInput => ({
   landscape: fixtureLandscape(),
-  goalVisualizationQa: { records: [qaRecord('a-1', FIGURE_URL,
-    `curricula/fixture/static${FIGURE_URL}`, sha256(FIGURE))] },
-  goalVisualizationAssetDigests: { [FIGURE_URL]: sha256(FIGURE) },
+  goalVisualizationQa: { records: [qaRecord('a-1', UNIT_FIXTURE_FIGURE_URL,
+    `curricula/fixture/static${UNIT_FIXTURE_FIGURE_URL}`, sha256(UNIT_FIXTURE_FIGURE))] },
+  goalVisualizationAssetDigests: { [UNIT_FIXTURE_FIGURE_URL]: sha256(UNIT_FIXTURE_FIGURE) },
   evidenceReviewSources: [],
   config: {
     edition: 'unit-chapters-v1',
@@ -92,8 +92,12 @@ const fixtureInput = (): GoalBookUnitChaptersBuildInput => ({
   },
 })
 
-/** A small nested course book (a part with one unit), for the runtime and publication suites. */
-export const unitChaptersFixtureModel = (): GoalBookUnitChaptersModel => buildGoalBookUnitChaptersModel(fixtureInput())
+/** A small nested course book (a part with one unit), for the runtime, renderer and publication suites. */
+export const unitChaptersFixtureModel = (change?: (landscape: { goals: Array<Record<string, unknown>> }) => void): GoalBookUnitChaptersModel => {
+  const input = fixtureInput()
+  change?.(input.landscape as { goals: Array<Record<string, unknown>> })
+  return buildGoalBookUnitChaptersModel(input)
+}
 
 const withGoal = (input: GoalBookUnitChaptersBuildInput, goalId: string, change: (goal: Record<string, unknown>) => void) => {
   const copy = structuredClone(input)
@@ -160,7 +164,7 @@ const testFixtureDetails = async (input: GoalBookUnitChaptersBuildInput, model: 
   assert.deepEqual(a1.linkedMaterial, [{ title: 'Lecture 1 · lecture page', url: 'https://ocw.mit.edu/lecture-1/',
     provider: 'MIT OpenCourseWare', license: 'CC BY-NC-SA 4.0', sections: ['02:27.990–04:13.790'] }],
   'a lecture passage keeps title, time range, provider, licence and URL; the video twin and section-less links stay online')
-  assert.equal(a1.visualization?.url, FIGURE_URL)
+  assert.equal(a1.visualization?.url, UNIT_FIXTURE_FIGURE_URL)
   assert.equal(a1.visualization?.qaStatus, 'review_candidate')
   assert.deepEqual(a2.requires.map(({ goalId, pageNumber }) => [goalId, pageNumber]), [['a-1', 1]])
   assert.deepEqual(link.reverseRequires.map(({ goalId }) => goalId), ['exam'])
@@ -175,15 +179,20 @@ const testFixtureDetails = async (input: GoalBookUnitChaptersBuildInput, model: 
     passingPoints: 5,
     task: 'Solve the unit task.',
   })
-  assert.equal(exam.assessment?.reviewStatus, 'draft')
+  assert.equal(exam.assessment?.reviewStatus, 'released')
+  // A draft assessment gets no page until it is released, in review books too.
+  const draft = buildGoalBookUnitChaptersModel(withGoal(input, 'exam', (goal) => {
+    (goal.examData as Record<string, unknown>).reviewStatus = 'draft'
+  }))
+  assert.deepEqual(draft.pages.map(({ goalId }) => goalId), ['a-1', 'a-2', 'task', 'link'])
+  assert.deepEqual(draft.excludedTargetGoals.find(({ goalId }) => goalId === 'exam'),
+    { goalId: 'exam', title: 'Goal exam', semanticKind: 'practiceAssessment', reason: 'unreleased-assessment' })
+  parseAndValidateGoalBookUnitChaptersModel(draft)
   assert.equal(JSON.stringify(model).includes(SOLUTION), false, 'no solution and no scoring step reaches the book')
   assert.ok(exam.externalPrerequisites.length === 0 && link.externalPrerequisites.length === 0)
 
-  // Public books: only released assessments, only approved images.
-  assert.throws(() => buildGoalBookUnitChaptersModel({ ...input, config: { ...input.config, publicationMode: 'public' } }),
-    /assessment exam with review status draft/u)
-  const releasedPublic = withGoal(input, 'exam', (goal) => { (goal.examData as Record<string, unknown>).reviewStatus = 'released' })
-  const publicModel = buildGoalBookUnitChaptersModel({ ...releasedPublic, config: { ...input.config, publicationMode: 'public' } })
+  // Public books: only approved images.
+  const publicModel = buildGoalBookUnitChaptersModel({ ...input, config: { ...input.config, publicationMode: 'public' } })
   assert.equal(publicModel.pages[0].visualization, null, 'a review candidate image is withheld from a public book')
 
   // Fail closed on the course data.
@@ -212,6 +221,8 @@ const testFixtureDetails = async (input: GoalBookUnitChaptersBuildInput, model: 
   invalid((copy) => { copy.pages[2].assessment!.coveredGoals[0].pageNumber = 2 }, /does not cover a-1 on an earlier page|stale pageFingerprint/u)
   invalid((copy) => { copy.chapters[1].introduction.promise = 'Other.' }, /unit chapter projection has stale fingerprint/u)
   invalid((copy) => { copy.excludedTargetGoals[1].reason = 'chapter-introduction' }, /contradict/u)
+  invalid((copy) => { copy.excludedTargetGoals[1].reason = 'unreleased-assessment' }, /for kind memory/u)
+  invalid((copy) => { copy.pages[2].assessment!.reviewStatus = 'draft' }, /stale pageFingerprint|unreleased assessment/u)
   invalid((copy) => { (copy.pages[0] as unknown as Record<string, unknown>).applicability = [] }, /closed JSON Schema/u)
   invalid((copy) => { (copy.book as unknown as Record<string, unknown>).viewId = 'a-view' }, /closed JSON Schema/u)
   invalid((copy) => { copy.pages[0].description = 'x'.repeat(20_001) }, /closed JSON Schema/u)
@@ -225,15 +236,15 @@ const testFixtureDetails = async (input: GoalBookUnitChaptersBuildInput, model: 
       await writeFile(join(root, path), value, 'utf8')
     }
     await write('curricula/fixture/course.json', JSON.stringify(input.landscape))
-    await write(`curricula/fixture/static${FIGURE_URL}`, FIGURE)
+    await write(`curricula/fixture/static${UNIT_FIXTURE_FIGURE_URL}`, UNIT_FIXTURE_FIGURE)
     await write('curricula/fixture/goal-visualization-qa.json', JSON.stringify(input.goalVisualizationQa))
     await write('book.json', JSON.stringify({ schemaVersion: 1, ...input.config, outputPath: 'out/book-model.json' }))
     const loaded = await loadAnyGoalBookBuildInputs('book.json', root)
     assert.equal(loaded.model.digest, model.digest, 'the loader reads a course image from <course>/static')
     await assert.rejects(loadGoalBookBuildInputs('book.json', root), /use loadAnyGoalBookBuildInputs/u)
     await write('curricula/fixture/goal-visualization-qa.json', JSON.stringify({ records: [
-      qaRecord('a-1', FIGURE_URL, `curricula/elsewhere${FIGURE_URL}`, sha256(FIGURE))] }))
-    await write(`curricula/elsewhere${FIGURE_URL}`, FIGURE)
+      qaRecord('a-1', UNIT_FIXTURE_FIGURE_URL, `curricula/elsewhere${UNIT_FIXTURE_FIGURE_URL}`, sha256(UNIT_FIXTURE_FIGURE))] }))
+    await write(`curricula/elsewhere${UNIT_FIXTURE_FIGURE_URL}`, UNIT_FIXTURE_FIGURE)
     await assert.rejects(loadAnyGoalBookBuildInputs('book.json', root), /publicAssetPath does not match imageUrl/u)
   } finally {
     await rm(root, { recursive: true, force: true })
@@ -265,7 +276,11 @@ const testShippedCourse = async (): Promise<void> => {
     'the browser reader accepts the course model')
   const goals = landscape.goals as Array<{ id: string; type: string; semanticKind: string }>
   const atomsOf = (kind: string) => goals.filter((goal) => goal.type === 'atomic' && goal.semanticKind === kind).length
-  assert.equal(model.pages.length, atomsOf('curricularAtomic') + atomsOf('practiceAssessment'))
+  const released = goals.filter((goal) => goal.semanticKind === 'practiceAssessment'
+    && (goal as { examData?: { reviewStatus?: string } }).examData?.reviewStatus === 'released').length
+  assert.equal(model.pages.length, atomsOf('curricularAtomic') + released, 'understanding goals and released assessments')
+  assert.equal(model.excludedTargetGoals.filter(({ reason }) => reason === 'unreleased-assessment').length,
+    atomsOf('practiceAssessment') - released)
   assert.equal(model.excludedTargetGoals.filter(({ reason }) => reason === 'chapter-introduction').length, atomsOf('orientation'))
   assert.equal(model.excludedTargetGoals.filter(({ reason }) => reason === 'not-in-edition').length, atomsOf('memory'))
   const units = (landscape.programUnits as Array<{ id: string; kind: string; parentUnitId?: string }>)

@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "https://skillpilot.com/schemas/goal-book/v1/goal-book-model-1.2.schema.json",
   "title": "SkillPilot goal book model v1.2 (edition unit-chapters-v1)",
-  "description": "A course book whose chapters are its declared learning units. Understanding goals and assessments get one page each; a unit's promise and opening introduce its chapter; decks are not part of this edition. Assessment pages carry covered goals, points, pass mark and task, never a solution. The view-based Gymnasium books keep model 1.1.",
+  "description": "A course book whose chapters are its declared learning units. Understanding goals and assessments get one page each; a unit's promise and opening introduce its chapter; decks are not part of this edition. Only released assessments get a page; it carries covered goals, points, pass mark and task, never a solution. The view-based Gymnasium books keep model 1.1.",
   "type": "object",
   "additionalProperties": false,
   "required": [
@@ -840,6 +840,7 @@
           "enum": [
             "orientation",
             "curricularArea",
+            "practiceAssessment",
             "memory",
             "programStructure",
             "runtimeSupport"
@@ -848,7 +849,8 @@
         "reason": {
           "enum": [
             "chapter-introduction",
-            "not-in-edition"
+            "not-in-edition",
+            "unreleased-assessment"
           ]
         }
       }

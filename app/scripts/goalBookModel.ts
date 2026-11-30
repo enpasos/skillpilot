@@ -2670,6 +2670,8 @@ const loadGoalVisualizationAssetDigests = async (
     ? qa.records
     : fail('goalVisualizationQa.records must be an array.')
   const result: Record<string, string> = {}
+  // A course may show one figure for several goals: each URL names exactly one file.
+  const assetPathByUrl = new Map<string, string>()
 
   await Promise.all(records.map(async (rawRecord, index) => {
     const record = asRecord(rawRecord, `goalVisualizationQa.records[${index}]`)
@@ -2678,13 +2680,18 @@ const loadGoalVisualizationAssetDigests = async (
     if (!imageUrl.startsWith('/assets/goal-visualizations/')) {
       fail(`goalVisualizationQa.records[${index}].imageUrl is outside the goal-visualization asset root.`)
     }
-    if (Object.prototype.hasOwnProperty.call(result, imageUrl)) {
-      fail(`goalVisualizationQa contains duplicate available image URL ${imageUrl}.`)
-    }
     const configuredAssetPath = nonEmptyString(
       record.publicAssetPath,
       `goalVisualizationQa.records[${index}].publicAssetPath`,
     )
+    const claimedAssetPath = assetPathByUrl.get(imageUrl)
+    if (claimedAssetPath !== undefined) {
+      if (claimedAssetPath !== configuredAssetPath) {
+        fail(`goalVisualizationQa contains duplicate available image URL ${imageUrl}.`)
+      }
+      return
+    }
+    assetPathByUrl.set(imageUrl, configuredAssetPath)
     const assetPath = resolveRepositoryPath(
       repositoryRoot,
       configuredAssetPath,
@@ -2976,7 +2983,7 @@ export interface GoalBookUnitChaptersExcludedGoal {
   goalId: string
   title: string
   semanticKind: string
-  reason: 'chapter-introduction' | 'not-in-edition'
+  reason: 'chapter-introduction' | 'not-in-edition' | 'unreleased-assessment'
 }
 
 export interface GoalBookUnitChaptersModel {
@@ -3166,9 +3173,13 @@ export const buildGoalBookUnitChaptersModel = ({
   const primaryGoals = landscape.goals.filter(({ id }) => primaryGoalIds.has(id))
   const semanticKindOf = (goalId: string) => semanticKindByGoalId.get(goalId)
     ?? fail(`goal ${goalId} has no authoritative semanticKind.`)
+  // Only released assessments appear; a draft stays out until it is released.
+  const isUnreleasedAssessment = (goal: CanonicalAuthoringGoal) => semanticKindOf(goal.id) === 'practiceAssessment'
+    && asRecord(goal.examData, `assessment ${goal.id} examData`).reviewStatus !== 'released'
   const pageGoalIds = new Set(primaryGoals
     .filter((goal) => resolveCanonicalNodeType(goal) === 'atomic'
-      && (UNIT_CHAPTERS_PAGE_KINDS as readonly string[]).includes(semanticKindOf(goal.id)))
+      && (UNIT_CHAPTERS_PAGE_KINDS as readonly string[]).includes(semanticKindOf(goal.id))
+      && !isUnreleasedAssessment(goal))
     .map(({ id }) => id))
   const landscapeRecord = landscape as Record<string, unknown>
   const projectionResult = compileGoalBookUnitChapterProjection({
@@ -3228,9 +3239,6 @@ export const buildGoalBookUnitChaptersModel = ({
       const passingPoints = positiveInteger(scoring.passingPoints, `assessment ${goalId} passingPoints`)
       if (passingPoints > maxPoints) fail(`assessment ${goalId} has a pass mark above its points.`)
       const reviewStatus = nonEmptyString(examData.reviewStatus, `assessment ${goalId} reviewStatus`)
-      if (mode === 'public' && reviewStatus !== 'released') {
-        fail(`public book contains assessment ${goalId} with review status ${reviewStatus}.`)
-      }
       assessment = {
         reviewStatus,
         coveredGoals: uniqueStringArray(examData.coveredGoalIds, `assessment ${goalId} coveredGoalIds`)
@@ -3322,7 +3330,8 @@ export const buildGoalBookUnitChaptersModel = ({
       goalId: goal.id,
       title: nonEmptyString(goal.title, `goal ${goal.id} title`),
       semanticKind: semanticKindOf(goal.id),
-      reason: introducingGoalIds.has(goal.id) ? 'chapter-introduction' as const : 'not-in-edition' as const,
+      reason: introducingGoalIds.has(goal.id) ? 'chapter-introduction' as const
+        : semanticKindOf(goal.id) === 'practiceAssessment' ? 'unreleased-assessment' as const : 'not-in-edition' as const,
     }))
 
   const book = {
@@ -3425,9 +3434,7 @@ export const parseAndValidateGoalBookUnitChaptersModel = (raw: unknown): GoalBoo
       if (page.assessment.passingPoints > page.assessment.maxPoints) {
         fail(`assessment ${page.goalId} has a pass mark above its points.`)
       }
-      if (model.book.publicationMode === 'public' && page.assessment.reviewStatus !== 'released') {
-        fail(`public model contains unreleased assessment ${page.goalId}.`)
-      }
+      if (page.assessment.reviewStatus !== 'released') fail(`model contains unreleased assessment ${page.goalId}.`)
     }
     if (page.visualization) {
       if (page.visualization.approvedForPublication !== (page.visualization.qaStatus === 'approved')) {
@@ -3477,11 +3484,14 @@ export const parseAndValidateGoalBookUnitChaptersModel = (raw: unknown): GoalBoo
   })
   const introducingGoalIds = new Set(model.chapters.flatMap(({ introduction }) => introduction.opening?.goalId ?? []))
   const excludedGoalIds = new Set<string>()
-  model.excludedTargetGoals.forEach(({ goalId, reason }) => {
+  model.excludedTargetGoals.forEach(({ goalId, reason, semanticKind }) => {
     if (excludedGoalIds.has(goalId)) fail(`duplicate excluded target goal ${goalId}.`)
     if (pageByGoalId.has(goalId)) fail(`goal ${goalId} is both included and excluded.`)
     if ((reason === 'chapter-introduction') !== introducingGoalIds.has(goalId)) {
       fail(`excluded goal ${goalId} has reason ${reason}, which its chapters contradict.`)
+    }
+    if ((reason === 'unreleased-assessment') !== (semanticKind === 'practiceAssessment')) {
+      fail(`excluded goal ${goalId} has reason ${reason} for kind ${semanticKind}.`)
     }
     excludedGoalIds.add(goalId)
   })
