@@ -2,6 +2,7 @@ import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } fro
 import { getViewportForBounds, useReactFlow, useStoreApi, type OnMove, type Viewport } from '@xyflow/react'
 import type { LearningMapFixture } from './types'
 import { defaultMapScopePath, mapEntryPath, validMapScopePath } from './mapEntryPath'
+import { NODE_HEIGHT, NODE_WIDTH } from './layoutTypes'
 
 type Phase = 'idle' | 'leaving' | 'entering'
 type Gesture = { direction: number; at: number }
@@ -64,8 +65,8 @@ export function useMapNavigation(fixture: LearningMapFixture, reducedMotion: boo
           const anchor = window.matchMedia('(max-width: 760px)').matches || (!overview && nodes.length > 16) || overviewWouldCrop
           const first = anchor && (introduction ?? nodes.find(node => fixture.entries[node.id]?.children?.length) ?? nodes[0])
           if (first) {
-            const centerX = first.position.x + (first.width ?? 220) / 2
-            const centerY = first.position.y + (first.height ?? 72) / 2
+            const centerX = first.position.x + (first.width ?? NODE_WIDTH) / 2
+            const centerY = first.position.y + (first.height ?? NODE_HEIGHT) / 2
             if (introduction || (nodes.length > 16 && width > 760)) {
               await flow.setViewport(direction === 'RIGHT'
                 ? { x: 36 - first.position.x, y: height / 2 - centerY, zoom: 1 }
@@ -112,8 +113,8 @@ export function useMapNavigation(fixture: LearningMapFixture, reducedMotion: boo
     setPhase('leaving')
     if (towardId && !reducedMotion) {
       const node = flow.getNode(towardId)
-      if (node) void flow.setCenter(node.position.x + (node.width ?? 220) / 2,
-        node.position.y + (node.height ?? 72) / 2, {
+      if (node) void flow.setCenter(node.position.x + (node.width ?? NODE_WIDTH) / 2,
+        node.position.y + (node.height ?? NODE_HEIGHT) / 2, {
         zoom: Math.min(2.5, flow.getZoom() * 1.3), duration: 160,
       })
     }

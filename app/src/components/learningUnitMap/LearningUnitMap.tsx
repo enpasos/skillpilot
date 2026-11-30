@@ -311,15 +311,15 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
         pendingNodeFocus.current = null
         if (requested?.center) {
           const zoom = Math.max(0.95, Math.min(current.zoom, 1.25))
-          void flow.setViewport({ x: width / 2 - (node.position.x + 110) * zoom,
-            y: height / 2 - (node.position.y + 36) * zoom, zoom }, { duration: reducedMotion ? 0 : 180 })
+          void flow.setViewport({ x: width / 2 - (node.position.x + NODE_WIDTH / 2) * zoom,
+            y: height / 2 - (node.position.y + NODE_HEIGHT / 2) * zoom, zoom }, { duration: reducedMotion ? 0 : 180 })
           return
         }
         // Keep a requested node within the visible drawing without changing graph layout.
         const left = node.position.x * current.zoom + current.x
         const top = node.position.y * current.zoom + current.y
-        const right = left + 220 * current.zoom
-        const bottom = top + 72 * current.zoom
+        const right = left + NODE_WIDTH * current.zoom
+        const bottom = top + NODE_HEIGHT * current.zoom
         const dx = left < 20 ? 20 - left : right > width - 20 ? width - 20 - right : 0
         const dy = top < 20 ? 20 - top : bottom > height - 20 ? height - 20 - bottom : 0
         if (dx || dy) void flow.setViewport({ ...current, x: current.x + dx, y: current.y + dy },

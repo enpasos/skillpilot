@@ -21,6 +21,16 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 30. November 2026, 16:04 MEZ – Lernkarte: drei Titelzeilen und einheitlich höhere Kästchen
+
+Der Product Owner wollte drei Zeilen für die Titel in der Lernkarte und einheitlich etwas höhere Kästchen. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Zur Sichtung.** Jedes Kästchen der Lernkarte, ob Einheit oder Lernziel und in allen Fächern, zeigt bis zu drei Titelzeilen und ist einheitlich 88 statt 72 Pixel hoch; die zusätzliche Höhe ist genau eine Titelzeile, Breite, Abstände und die Zeile darunter bleiben gleich. Abgeschnittene Titel (Segoe UI, wie unter Windows): Lineare Algebra 25 von 203 → 2, Hessen Mathematik G9 GK 261 von 958 → 34, Hessen Physik G9 GK 159 von 670 → 9. Formeln im Titel bleiben gesetzt; ein hoher Ausdruck darf das Polster nutzen und schiebt die Zeile darunter nicht mehr aus dem Kästchen.
+
+**Nachweise.** Gebaut hat Opus. Es bestehen die Suiten der Lernkarte mit der Browserprüfung (Desktop, 320 und 390 Pixel), die Layoutprüfungen, Lint und Typprüfung. Eine feste Höhe in `testLearningUnitMapPrototype.ts` ist von 72 auf 88 angepasst.
+
+**Integration offen.** [PR #280](https://github.com/enpasos/skillpilot/pull/280).
+
 ## 30. November 2026, 13:16 MEZ – Lernzielbuch für Kurse mit erklärten Einheiten, zuerst Lineare Algebra
 
 Der Product Owner wollte ein Lernzielbuch für den Kurs Lineare Algebra auf `/lernzielbuch`, mit Kapiteln aus den erklärten Einheiten: Der Kurs ist die erste Landschaft, die Einheiten vollständig nutzt. Seine Entscheidungen vom 30. November 2026: nur Englisch als Inhalt, ein Buch für den ganzen Kurs, Seiten für die Verständnisziele und die freigegebenen Prüfungen (ohne Lösungen), die Eröffnung als Kapiteleinleitung, Kartenstapel erst später, lange Texte laufen weiter, je Ziel die Vorlesungsabschnitte, Bilder als Prüfkandidaten. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
