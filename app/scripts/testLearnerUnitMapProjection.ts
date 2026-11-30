@@ -8,7 +8,9 @@ import { deriveLearnerUnitMapPreview, learnerUnitMapSubjectIds, MATHEMATICS_LAND
   PHYSICS_LANDSCAPE_ID } from '../src/utils/learnerNavigation/learnerUnitMapPreview'
 import { buildSortedChildrenMap } from '../src/utils/learnerNavigation/treeSiblingOrder'
 import { buildTreeCompletionProgressMap } from '../src/utils/treeCompletionProgress'
-import { buildUnitFlashcardActions, mapDeckGoalIds } from '../src/components/learningUnitMap/unitLearningMaterialActions'
+import { buildUnitFlashcardActions, mapDeckGoalIds, unitStudyScopeGoalId } from '../src/components/learningUnitMap/unitLearningMaterialActions'
+import { computeLearningScopeLayout } from '../src/components/learningUnitMap/learningScopeLayoutCore'
+import Elk from 'elkjs/lib/elk.bundled.js'
 import { isFlashcardDeckGoal } from '../src/utils/srsTags'
 
 // Small hand-made learner trees: every cluster is a tree node, every leaf an atomic goal.
@@ -457,6 +459,10 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
   const opening = (id: string, treeOrder: number) => node(id, [], [], { semanticKind: 'orientation', tags: ['orientation'] }, treeOrder)
   const deck = (id: string, requires: string[], treeOrder: number) => node(id, [], requires,
     { nodeKind: 'memory', semanticKind: 'memory', extendedData: { vocabularySource: `/data/${id}.json` } }, treeOrder)
+  // A deck named only by its deck file, and an opening named only by the legacy tag, follow the backend's rules.
+  const fileDeck = (id: string, requires: string[], treeOrder: number) => node(id, [], requires,
+    { extendedData: { vocabularySource: `/data/${id}.json` } }, treeOrder)
+  const legacyOpening = (id: string, treeOrder: number) => node(id, [], [], { tags: ['orientation'] }, treeOrder)
   // The authored contains and tree hints put the part's opening after its child units and
   // child B before child A; the declared units decide the order.
   const goals = [
@@ -464,9 +470,9 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
     node('n-u0', ['u0-open', 'u0-a'], [], {}, 1), opening('u0-open', 2), node('u0-a', [], [], {}, 3),
     node('n-part', ['n-cb', 'p-int', 'n-ca', 'p-open', 'p-deck', 'p-exam'], [], {}, 10),
     node('n-ca', ['ca-open', 'ca-goal', 'ca-deck'], [], {}, 11), opening('ca-open', 12), node('ca-goal', [], ['u0-a'], {}, 13),
-    deck('ca-deck', ['ca-goal'], 14),
+    fileDeck('ca-deck', ['ca-goal'], 14),
     node('n-cb', ['cb-open', 'cb-goal'], [], {}, 15), opening('cb-open', 16), node('cb-goal', [], ['ca-goal'], {}, 17),
-    opening('p-open', 20), node('p-int', [], ['ca-goal', 'cb-goal'], {}, 21), deck('p-deck', ['p-int'], 22),
+    legacyOpening('p-open', 20), node('p-int', [], ['ca-goal', 'cb-goal'], {}, 21), deck('p-deck', ['p-int'], 22),
     node('p-exam', [], ['p-int'], { nodeKind: 'exam' }, 23),
     node('n-box', ['n-inner'], [], {}, 30), node('n-inner', ['box-a', 'box-b'], [], {}, 31),
     node('box-a', [], [], {}, 32), node('box-b', [], ['box-a'], {}, 33),
@@ -507,6 +513,14 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
   assert.deepEqual(fixture.entryPaths!['n-ca'], [fixture.rootId, board('part'), board('ca'), 'n-ca'], 'a child cluster opens its own board')
   assert.deepEqual(fixture.entryPaths!['n-part'], [fixture.rootId, board('part'), 'n-part'], 'a part cluster opens the part board')
   assert.deepEqual(fixture.entryPaths!['n-inner'], [fixture.rootId, board('box'), board('inner'), 'n-inner'])
+  assert.deepEqual(fixture.entryPaths!['n-box'], [fixture.rootId, board('box'), 'n-box'],
+    'containment decides between two clusters with equal goals: the enclosing cluster opens the enclosing unit')
+  assert.equal(fixture.entries[fixture.rootId].declaredChildOrder, true)
+  assert.equal(fixture.entries[board('part')].declaredChildOrder, true)
+  assert.equal(fixture.entries[board('ca')].declaredChildOrder, undefined, 'a board without declared children keeps the free layout')
+  assert.deepEqual({ ...fixture.unitOpeningIds }, { [board('u0')]: 'u0-open', [board('part')]: 'p-open', [board('cb')]: 'cb-open',
+    [board('ca')]: 'ca-open' }, 'each declared unit names its own opening; a parent without goals has none')
+  assert.equal(fixture.entries['ca-deck'].kind, 'memory', 'a goal with a deck file is a deck on the map without nodeKind')
   assert.equal(findRelation(fixture, board('part'), board('ca'), board('cb'))?.unitOrder, 'derived', 'demand between child units stays on the parent board')
   assert(findRelation(fixture, board('part'), board('cb'), 'p-int'), 'an integrating goal of the parent depends on its child units')
   assert.equal(findRelation(fixture, fixture.rootId, board('u0'), board('part'))?.unitOrder, 'derived', 'demand into a child unit leads to its parent on the board above')
@@ -538,7 +552,13 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
     [board('ca'), 'Practice flashcards for Child A', 1]])
   assert.equal(buildUnitFlashcardActions('ca-deck', fixture, course.goalIndexAll, course.visibleGoalIds,
     [{ id: 'other', originGoalIds: ['outside-the-map'] }], 'de').size, 0, 'a deck without a card of a shown unit offers nothing')
-  assert.deepEqual([...mapDeckGoalIds(fixture, course.visibleGoalIds)].sort(), ['ca-deck', 'p-deck'])
+  assert.deepEqual([...mapDeckGoalIds(fixture, course.visibleGoalIds, course.goalIndexAll)].sort(), ['ca-deck', 'p-deck'])
+  // Study started on a board waits for the opening of that board's unit, never only for the practised deck's.
+  assert.equal(unitStudyScopeGoalId(fixture, board('ca'), 'p-deck', course.goalIndexAll), 'ca-open',
+    'practising the parent deck in Child A is gated by the opening of Child A')
+  assert.equal(unitStudyScopeGoalId(fixture, board('part'), 'p-deck', course.goalIndexAll), 'p-open')
+  assert.equal(unitStudyScopeGoalId(fixture, board('inner'), 'box-a', course.goalIndexAll), 'box-a',
+    'a unit without an opening keeps the requested goal')
   // Without parentUnitId the same units stand side by side, as before.
   const flatUnits = preview.memberUnits.map(entry => ({ key: entry.key, label: entry.label, goalIds: entry.goalIds, withAssessments: entry.withAssessments }))
   const flat = buildLearnerUnitMapProjection({ ...course, units: preview.units, after: preview.after, memberUnits: flatUnits })
@@ -551,6 +571,74 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
   assert.deepEqual(cycleMap.entryPaths!['cb-goal'], [cycleMap.rootId, cycleMap.unitEntryIds[keyOf('part')],
     cycleMap.unitEntryIds[keyOf('cb')], 'cb-goal'], 'a child outside the cycle stays nested')
   assert.equal(cycleMap.entryPaths!['ca-goal'].length, 3, 'a unit on the cycle stands where its own goals lie')
+  const selfParent = preview.memberUnits.map(entry => entry.key === keyOf('u0') ? { ...entry, parentKey: keyOf('u0') } : entry)
+  assert.deepEqual(buildLearnerUnitMapProjection({ ...course, units: preview.units, after: preview.after, memberUnits: selfParent })
+    .findings.map(finding => [finding.kind, finding.unitKeys]), [['memberUnitCycle', [keyOf('u0')]]], 'a self-parent is reported')
+}
+
+// Declared order reaches what the learner sees: two independent child units swap their places in the
+// map's children, the tree rows and the laid-out board when their `order` swaps.
+{
+  const courseId = 'course-with-independent-children'
+  const node = (id: string, contains: string[], extra: Partial<UiGoal> = {}, treeOrder?: number): UiGoal => ({
+    ...goal(id, contains, [], courseId), ...extra, extendedData: treeOrder === undefined ? undefined : { treeOrder } })
+  const goals = [node('i-root', ['i-part'], { tags: ['root'] }), node('i-part', ['i-open', 'i-a', 'i-b', 'i-int'], {}, 1),
+    node('i-open', [], { semanticKind: 'orientation' }, 2), node('i-a', ['a-1'], {}, 3), node('i-b', ['b-1'], {}, 4),
+    node('a-1', [], {}, 5), node('b-1', [], {}, 6), node('i-int', [], {}, 7)]
+  const course = tree(goals, ['i-root'])
+  const project = (orderA: number, orderB: number) => {
+    const meta = { landscapeId: courseId, learningUnitCoverage: 'complete' as const, programUnits: [
+      { id: 'part', kind: 'learningUnit' as const, label: 'Part', order: 0 },
+      { id: 'a', kind: 'learningUnit' as const, label: 'A', parentUnitId: 'part', order: orderA },
+      { id: 'b', kind: 'learningUnit' as const, label: 'B', parentUnitId: 'part', order: orderB }],
+    goalPlacements: [['i-open', 'part'], ['i-int', 'part'], ['a-1', 'a'], ['b-1', 'b']]
+      .map(([goalId, unitId]) => ({ goalId, unitId, relation: 'own' as const })) }
+    const preview = deriveLearnerUnitMapPreview({ ...course, landscapeSources: [{ meta }], language: 'en' })
+    return buildLearnerUnitMapProjection({ ...course, units: preview.units, after: preview.after, memberUnits: preview.memberUnits })
+  }
+  const elk = new Elk()
+  const layouts = []
+  for (const [orderA, orderB] of [[0, 1], [1, 0]]) {
+    const fixture = project(orderA, orderB)
+    const part = fixture.unitEntryIds[`learning-unit:${courseId}:part`]
+    const [a, b] = ['a', 'b'].map(id => fixture.unitEntryIds[`learning-unit:${courseId}:${id}`])
+    const first = orderA < orderB ? a : b, second = orderA < orderB ? b : a
+    assert.deepEqual(children(fixture, part), ['i-open', first, second, 'i-int'])
+    const rows = buildSortedChildrenMap(course.visibleChildrenByParent, course.goalIndexAll, 'learner', fixture).get('i-part')
+    assert.deepEqual(rows, ['i-open', ...orderA < orderB ? ['i-a', 'i-b'] : ['i-b', 'i-a'], 'i-int'], 'the tree rows follow the declared order')
+    for (const direction of ['RIGHT', 'DOWN'] as const) {
+      const { positions } = await computeLearningScopeLayout(elk, fixture, part, direction)
+      const axis = direction === 'RIGHT' ? 'x' : 'y'
+      assert(positions[first][axis] < positions[second][axis], `${direction}: the first declared child comes first`)
+      assert(positions[second][axis] < positions['i-int'][axis], `${direction}: the parent's other goals follow its children`)
+      layouts.push(positions)
+    }
+  }
+  assert.notDeepEqual(layouts[0], layouts[2], 'swapping the order swaps the coordinates')
+}
+
+// A goal never precedes the branch of its visible prerequisite: a part's tree order is
+// group, exam, opening, child; the group holds the part's goals x and y, and the exam requires x.
+{
+  const courseId = 'course-with-grouped-goals'
+  const node = (id: string, contains: string[], requires: string[] = [], extra: Partial<UiGoal> = {}, treeOrder?: number): UiGoal => ({
+    ...goal(id, contains, requires, courseId), ...extra, extendedData: treeOrder === undefined ? undefined : { treeOrder } })
+  const goals = [node('g-root', ['g-part'], [], { tags: ['root'] }), node('g-part', ['group', 'exam', 'opening', 'child'], [], {}, 1),
+    node('group', ['x', 'y'], [], {}, 2), node('exam', [], ['x'], { nodeKind: 'exam' }, 3),
+    node('opening', [], [], { semanticKind: 'orientation' }, 4), node('child', ['c-1'], [], {}, 5),
+    node('x', [], [], {}, 6), node('y', [], [], {}, 7), node('c-1', [], [], {}, 8)]
+  const course = tree(goals, ['g-root'])
+  const meta = { landscapeId: courseId, learningUnitCoverage: 'complete' as const, programUnits: [
+    { id: 'part', kind: 'learningUnit' as const, label: 'Part', order: 0 },
+    { id: 'child', kind: 'learningUnit' as const, label: 'Child', parentUnitId: 'part', order: 0 }],
+  goalPlacements: [['opening', 'part'], ['x', 'part'], ['y', 'part'], ['exam', 'part'], ['c-1', 'child']]
+    .map(([goalId, unitId]) => ({ goalId, unitId, relation: 'own' as const })) }
+  const preview = deriveLearnerUnitMapPreview({ ...course, landscapeSources: [{ meta }], language: 'en' })
+  const fixture = buildLearnerUnitMapProjection({ ...course, units: preview.units, after: preview.after, memberUnits: preview.memberUnits })
+  const rows = buildSortedChildrenMap(course.visibleChildrenByParent, course.goalIndexAll, 'learner', fixture).get('g-part')!
+  assert.equal(rows[0], 'opening')
+  assert(rows.indexOf('group') < rows.indexOf('exam'), `the exam follows the branch of its prerequisite x: ${rows.join(', ')}`)
+  assert.deepEqual(rows, ['opening', 'child', 'group', 'exam'])
 }
 
 // One deck recognition for the Cockpit, as in the backend: a deck file, an srs-deck tag or the memorization tag.

@@ -1,6 +1,7 @@
 import type { ELK, ElkEdgeSection, ElkNode } from 'elkjs/lib/elk-api'
 import type { LearningMapFixture } from './types'
 import { getLearningScopeRelations } from './scopeRelations'
+import { declaredChildOrderRelations } from '../../utils/unitStudyOrder'
 import { NODE_HEIGHT, NODE_WIDTH, type LayoutDirection, type LayoutPoint,
   type LayoutPortSide, type LearningLayoutEdge, type LearningLayoutOptions,
   type LearningScopeLayout } from './layoutTypes'
@@ -35,7 +36,8 @@ export async function computeLearningScopeLayout(
 ): Promise<LearningScopeLayout> {
   const scope = fixture.entries[scopeId]
   if (!scope) throw new Error(`Unknown learning-map scope: ${scopeId}`)
-  const ids = [...(scope.children ?? [])].sort()
+  // A declared child order is the model order; otherwise the identifiers make the layout independent of input order.
+  const ids = scope.declaredChildOrder ? [...(scope.children ?? [])] : [...(scope.children ?? [])].sort()
   if (new Set(ids).size !== ids.length) throw new Error(`Duplicate child in scope: ${scopeId}`)
   const siblings = new Set(ids)
   const nodeWidth = options.nodeWidth ?? NODE_WIDTH
@@ -75,6 +77,25 @@ export async function computeLearningScopeLayout(
   const sourcesWithOutgoingEdges = new Set(edges.map(edge => edge.source))
   const terminalAssessments = new Set(hasAssessmentRecommendation
     ? ids.filter(id => isLocalAssessment(id) && !sourcesWithOutgoingEdges.has(id)) : [])
+  // A declared child order constrains the layers without drawing a relation; it never reverses a drawn one.
+  const laidOut = new Map<string, Set<string>>(ids.map(id => [id, new Set<string>()]))
+  for (const edge of edges) laidOut.get(edge.source)!.add(edge.target)
+  const reaches = (from: string, to: string) => {
+    const pending = [from], seen = new Set<string>()
+    while (pending.length) {
+      const id = pending.pop()!
+      if (id === to) return true
+      if (seen.has(id)) continue
+      seen.add(id)
+      pending.push(...laidOut.get(id) ?? [])
+    }
+    return false
+  }
+  const orderEdges = declaredChildOrderRelations(fixture, scopeId).filter(({ source, target }) => {
+    if (!siblings.has(source) || !siblings.has(target) || reaches(target, source)) return false
+    laidOut.get(source)!.add(target)
+    return true
+  })
   const sourceSide: LayoutPortSide = direction === 'RIGHT' ? 'EAST' : 'SOUTH'
   const targetSide: LayoutPortSide = direction === 'RIGHT' ? 'WEST' : 'NORTH'
   const portSides = new Map<string, LayoutPortSide>()
@@ -99,7 +120,9 @@ export async function computeLearningScopeLayout(
       'elk.layered.mergeEdges': 'false',
       // A unit entry needs one leading layer across the board, including its
       // disconnected resources and assessments that can be attempted directly.
-      'elk.separateConnectedComponents': scope.orientationGoalId ? 'false' : 'true',
+      'elk.separateConnectedComponents': scope.orientationGoalId || scope.declaredChildOrder ? 'false' : 'true',
+      ...(scope.declaredChildOrder && { 'elk.layered.considerModelOrder.strategy': 'NODES_AND_EDGES',
+        'elk.layered.crossingMinimization.forceNodeModelOrder': 'true' }),
     },
     children: ids.map(id => ({
       id, width: nodeWidth, height: nodeHeight,
@@ -114,9 +137,10 @@ export async function computeLearningScopeLayout(
         return [{ id: portId, width: 0, height: 0, layoutOptions: { 'elk.port.side': side } }]
       }),
     })),
-    edges: edges.map(edge => declared.has(edge.id)
+    edges: [...edges.map(edge => declared.has(edge.id)
       ? { id: edge.id, sources: [edge.sourceHandle], targets: [edge.targetHandle], layoutOptions: { 'elk.layered.priority.direction': '10' } }
       : { id: edge.id, sources: [edge.sourceHandle], targets: [edge.targetHandle] }),
+    ...orderEdges.map(({ source, target }) => ({ id: `order:${source}->${target}`, sources: [source], targets: [target] }))],
   }
 
   const result = await elk.layout(graph)

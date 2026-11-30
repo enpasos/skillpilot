@@ -3,6 +3,7 @@ import type { StagePlan, StagePlanStructureBinding, StagePlanUnit } from '../sta
 import type { UiGoal } from '../../goalTypes'
 import type { GoalPlacement, ProgramUnit } from '../../landscapeTypes'
 import { isCompositionStructureNode } from '../treeProjectionRuntime'
+import { deriveLearningUnitHierarchy } from '../learningUnitHierarchy'
 import { compositionSiblingOrder } from '../unitStudyOrder'
 import { learnerMapProjectionSignature } from './learnerMapProjection'
 import { buildLearnerUnitMapProjection, type LearnerMapMemberUnit, type LearnerMapUnitIdentity,
@@ -364,25 +365,19 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
     const learningUnits = (meta.programUnits ?? []).filter(unit => unit.kind === 'learningUnit')
     const unitIds = new Set(learningUnits.map(unit => unit.id))
     const keyOf = (id: string) => `learning-unit:${meta.landscapeId}:${id}`
-    const ownGoals = new Map<string, string[]>()
-    const childUnits = new Map<string, string[]>()
+    const ownGoals = new Map(learningUnits.map(unit => [unit.id, (meta.goalPlacements ?? [])
+      .filter(placement => placement.unitId === unit.id && placement.relation === 'own').map(placement => placement.goalId)]))
+    // A unit appears when its total scope holds a goal; a parent without goals of its own still holds its children.
+    const hierarchy = deriveLearningUnitHierarchy(learningUnits.map(unit => ({ key: unit.id, parentKey: unit.parentUnitId,
+      goalIds: ownGoals.get(unit.id)! })))
     for (const unit of learningUnits) {
-      ownGoals.set(unit.id, (meta.goalPlacements ?? []).filter(placement => placement.unitId === unit.id && placement.relation === 'own')
-        .map(placement => placement.goalId))
-      if (unit.parentUnitId && unit.parentUnitId !== unit.id && unitIds.has(unit.parentUnitId)) {
-        childUnits.set(unit.parentUnitId, [...childUnits.get(unit.parentUnitId) ?? [], unit.id])
-      }
-    }
-    // A unit appears when it or a unit inside it owns a goal; a parent without goals of its own still holds its children.
-    const holdsGoal = (id: string, path: ReadonlySet<string> = new Set()): boolean => !path.has(id)
-      && (!!ownGoals.get(id)?.length || (childUnits.get(id) ?? []).some(child => holdsGoal(child, new Set([...path, id]))))
-    for (const unit of learningUnits) {
-      if (!holdsGoal(unit.id)) continue
-      const parent = unit.parentUnitId && unit.parentUnitId !== unit.id && unitIds.has(unit.parentUnitId) ? unit.parentUnitId : undefined
+      if (!hierarchy.scopeGoalIds(unit.id).length) continue
+      // The declared parent passes on unchanged, so that the projection reports a cycle or a self-parent.
+      const parent = unit.parentUnitId !== undefined && unitIds.has(unit.parentUnitId) ? unit.parentUnitId : undefined
       memberUnits.push({ key: keyOf(unit.id),
         label: language === 'en' ? unit.labelEn ?? unit.label : unit.label, goalIds: ownGoals.get(unit.id)!,
         withAssessments: (unit.coverageReviews?.length ?? 0) > 0,
-        ...(parent ? { parentKey: keyOf(parent) } : {}), ...(typeof unit.order === 'number' ? { order: unit.order } : {}) })
+        ...(parent !== undefined ? { parentKey: keyOf(parent) } : {}), ...(typeof unit.order === 'number' ? { order: unit.order } : {}) })
     }
   }
   return { maxStep, step, units, after, memberUnits }

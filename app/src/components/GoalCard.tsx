@@ -10,6 +10,7 @@ import { InlineMathText } from './InlineMathText'
 import { useLanguage } from '../contexts/LanguageContext'
 import { formatApplicabilityDimensionLabel, formatFilterValueLabel } from '../utils/filterLabels'
 import { getGoalCardCopy } from '../utils/goalCardCopy'
+import { isFlashcardDeckGoal } from '../utils/srsTags'
 import { getAudienceGoalTitle } from '../utils/treeProjectionRuntime'
 import { useRuntimeCurriculumCatalog } from '../hooks/useRuntimeCurriculumCatalog'
 import { resolveGoalResourceHref } from '../utils/runtimeCurriculumCatalog'
@@ -485,7 +486,7 @@ export const GoalCard: React.FC<GoalCardProps> = ({
 
   // Detect if Atomic Goal (no children)
   const isAtomic = goal.type !== 'cluster' && (!goal.contains || goal.contains.length === 0)
-  const isMemoryGoal = goal.nodeKind === 'memory' || (goal.tags ?? []).some((tag) => tag === 'memorization' || tag.startsWith('srs-deck:'))
+  const isMemoryGoal = goal.nodeKind === 'memory' || isFlashcardDeckGoal(goal)
   const semanticKind = goal.semanticKind?.trim().toLowerCase()
   const isOrientationGoal = semanticKind
     ? semanticKind === 'orientation'

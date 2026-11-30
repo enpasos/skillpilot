@@ -1,10 +1,11 @@
 import { isUnitMaterialSource } from '../../utils/unitLearningMaterial'
 import type { UiGoal } from '../../goalTypes'
-import { getSrsFilterTagsForGoal } from '../../utils/srsTags'
+import { getSrsFilterTagsForGoal, isFlashcardDeckGoal } from '../../utils/srsTags'
 import { selectPracticeCards, type FlashcardPracticeRequest } from '../../utils/flashcardPractice'
 import type { MemoryCardOriginFields } from '../../utils/memoryCardOrigins'
 import { projectUnitStudyRecommendations, type UnitStudyOrder } from '../../utils/unitStudyOrder'
 import type { LearningMapFixture, LearningMapRelation, LearningMapRequirement, MapPracticeMaterial } from './types'
+import { mapEntryPath } from './mapEntryPath'
 export function findUnitMaterialScopes(
   material: MapPracticeMaterial, fixture: LearningMapFixture, goalIndex: ReadonlyMap<string, UiGoal>, visibleGoalIds: ReadonlySet<string>,
 ): Set<string> {
@@ -36,10 +37,12 @@ export function buildUnitAssessmentActions(
   return actions
 }
 
-/** Deck goals of the map that can offer card practice: visible learner targets, not prerequisite closure additions. */
-export function mapDeckGoalIds(fixture: LearningMapFixture, visibleGoalIds: ReadonlySet<string>): string[] {
+/** Deck goals of the map that can offer card practice: visible learner targets that are decks by the
+ * backend's rule (`isFlashcardDeckGoal`), not prerequisite closure additions. */
+export function mapDeckGoalIds(fixture: LearningMapFixture, visibleGoalIds: ReadonlySet<string>,
+  goalIndex: ReadonlyMap<string, UiGoal>): string[] {
   return Object.values(fixture.entries).flatMap(entry => entry.kind === 'memory' && !entry.preparation
-    && visibleGoalIds.has(entry.id) ? [entry.id] : [])
+    && visibleGoalIds.has(entry.id) && isFlashcardDeckGoal(goalIndex.get(entry.id)) ? [entry.id] : [])
 }
 
 /**
@@ -99,6 +102,22 @@ export function buildUnitFlashcardActions(
   if (!units.size && !ownUnitCards) return units
   return new Map([[deckHome, { goalId: memoryId,
     title: language === 'en' ? 'Practice the full deck' : 'Gesamten Lernkartenstapel üben' }], ...units])
+}
+
+/**
+ * The goal whose unit introduction the backend checks before study starts on a board: the own
+ * opening of the nearest declared unit on the board's path, otherwise the nearest goal of the
+ * learner's tree on it, otherwise the goal itself. A synthetic unit board is never skipped in favour
+ * of the practised deck, so card practice in a child unit waits for that child's opening.
+ */
+export function unitStudyScopeGoalId(fixture: LearningMapFixture & { unitOpeningIds?: Readonly<Record<string, string>> },
+  scopeId: string, goalId: string, goalIndex: ReadonlyMap<string, UiGoal>): string {
+  for (const id of [...(mapEntryPath(fixture, scopeId) ?? [])].reverse()) {
+    const opening = fixture.unitOpeningIds?.[id]
+    if (opening !== undefined) return opening
+    if (goalIndex.has(id)) return id
+  }
+  return goalId
 }
 
 /** The deck goals that offer card practice on each board, per board in deck order. */

@@ -42,7 +42,8 @@ export function buildSortedChildrenMap(
         ?? (parent && unitFixture ? projectedOrientationGoalId(unitFixture, parentId, childIds) : undefined),
       guidedStudyOrder: material?.guidedStudyOrder,
       studyRecommendations: studyRecommendationsByScope.get(parentId),
-      siblingOrder: parent && ((unitFixture && projectedSiblingOrder(unitFixture, parentId, childIds))
+      siblingOrder: parent && ((unitFixture && projectedSiblingOrder(unitFixture, parentId, childIds,
+        id => visibleChildrenByParent.get(id)))
         ?? compositionSiblingOrder(parent, goals)),
     })
     sortedChildrenByParent.set(parentId, sorted.map((goal) => goal.id))
