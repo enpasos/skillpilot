@@ -23,7 +23,19 @@ import {
   goalBookFrontMatterPageCount,
   inspectGoalBookPdfArtifact,
 } from './goalBookRenderer'
-import { buildGoalBookOriginalSources, goalBookOriginalSourceMappingPaths, serializeGoalBookOriginalSources } from './goalBookOriginalSources'
+import {
+  buildGoalBookOriginalSources,
+  emptyGoalBookOriginalSources,
+  goalBookOriginalSourceMappingPaths,
+  serializeGoalBookOriginalSources,
+} from './goalBookOriginalSources'
+import {
+  GOAL_BOOK_UNIT_ARTIFACT_SIZE_LIMIT_BYTES,
+  goalBookUnitFrontMatterPageCount,
+  goalBookUnitThirdPartyNotices,
+  inspectGoalBookUnitPdfArtifact,
+  type GoalBookUnitRenderManifest,
+} from './goalBookUnitRenderer'
 import { checkGoalBookSourceAtlasInputs, readGoalBookSourceAtlasInputConfig, type GoalBookSourceAtlasInputConfig } from './goalBookSourceAtlasInputs'
 import { MAX_GOAL_BOOK_ORIGINAL_SOURCES_BYTES, parseGoalBookOriginalSources } from '../src/utils/goalBookOriginalSources'
 import {
@@ -48,6 +60,10 @@ const PUBLICATION_ROOT = resolve(APP_ROOT, 'public', 'lernzielbuch')
 const RENDER_MANIFEST_SCHEMA_PATH = resolve(
   REPOSITORY_ROOT,
   'contracts/goal-book/v1/goal-book-render-manifest-v2.schema.json',
+)
+const UNIT_RENDER_MANIFEST_SCHEMA_PATH = resolve(
+  REPOSITORY_ROOT,
+  'contracts/goal-book/v1/goal-book-render-manifest-v3.schema.json',
 )
 
 const SHA256_PATTERN = /^sha256:[0-9a-f]{64}$/u
@@ -443,8 +459,8 @@ export const verifyPublishedGoalBook = async (
   if (!runtimePublication) fail(`registered book ${paths.bookId} is missing from the browser catalog`)
   const verifiedModel = verifyPublishedGoalBookModel(publishedModelRaw, definition, runtimePublication, currentBuild.model)
   if (verifiedModel.book.edition === GOAL_BOOK_UNIT_CHAPTERS_EDITION) {
-    // Its PDF renderer, render manifest and original-source index follow in the next package.
-    fail(`edition ${GOAL_BOOK_UNIT_CHAPTERS_EDITION} has no PDF publication yet: ${paths.bookId}`)
+    return verifyPublishedUnitChaptersBook(paths, index, verifiedModel as GoalBookUnitChaptersModel,
+      { publishedModelRaw, pdf, renderManifestRaw })
   }
   const publishedModel = verifiedModel as GoalBookModel
 
@@ -548,6 +564,82 @@ export const verifyPublishedGoalBook = async (
     pdfSha256,
     renderManifestSha256,
   }
+}
+
+/** The publication checks of a unit-chapters book after its model checks: sources, PDF, manifest v3, index. */
+const verifyPublishedUnitChaptersBook = async (
+  paths: GoalBookPublicationPaths,
+  index: GoalBookPublicationIndex,
+  model: GoalBookUnitChaptersModel,
+  artifacts: { publishedModelRaw: string; pdf: Buffer; renderManifestRaw: string },
+) => {
+  const indexBook = index.books.find(({ bookId }) => bookId === paths.bookId)
+    ?? fail(`registered book ${paths.bookId} is missing from index.json`)
+  // A course has no official curriculum documents: its source supplement is empty for every page.
+  const originalSourcesRaw = await readFile(paths.originalSourcesPath, 'utf8')
+  if (originalSourcesRaw !== serializeGoalBookOriginalSources(emptyGoalBookOriginalSources(model))) {
+    fail('original sources of a unit-chapters book must be the empty supplement of its pages')
+  }
+  parseGoalBookOriginalSources(JSON.parse(originalSourcesRaw), model)
+  const modelSha256 = sha256(Buffer.from(artifacts.publishedModelRaw, 'utf8'))
+  const pdfSha256 = sha256(artifacts.pdf)
+  const renderManifestSha256 = sha256(Buffer.from(artifacts.renderManifestRaw, 'utf8'))
+  if (indexBook.model.sha256 !== modelSha256) fail('BookModel byte digest does not match index.json')
+  if (indexBook.pdf.sha256 !== pdfSha256) fail('PDF byte digest does not match index.json')
+  if (indexBook.pdf.renderManifestSha256 !== renderManifestSha256) fail('render-manifest byte digest does not match index.json')
+  verifyPdfHeaderAndTrailer(artifacts.pdf)
+
+  const manifest = parseJson(artifacts.renderManifestRaw, 'PDF render manifest') as GoalBookUnitRenderManifest
+  const ajv = new Ajv2020({ allErrors: true, strict: true })
+  addFormats(ajv)
+  const validate = ajv.compile(JSON.parse(readFileSync(UNIT_RENDER_MANIFEST_SCHEMA_PATH, 'utf8')) as Record<string, unknown>)
+  if (!validate(manifest)) fail(`PDF render manifest violates its closed schema: ${ajv.errorsText(validate.errors, { separator: '; ' })}`)
+  if (manifest.artifactSha256 !== pdfSha256) fail('render manifest PDF digest is stale')
+  if (manifest.modelDigest !== model.digest || manifest.bookId !== model.book.id || manifest.bookEdition !== model.book.edition
+    || manifest.atlasBaseUrl !== model.book.atlasBaseUrl || manifest.publicationMode !== model.book.publicationMode) {
+    fail('render manifest book binding is stale')
+  }
+  if (manifest.feedbackBaseUrl !== FEEDBACK_URL) fail('render manifest feedbackBaseUrl is unsafe')
+  if (manifest.artifactSizeLimitBytes !== GOAL_BOOK_UNIT_ARTIFACT_SIZE_LIMIT_BYTES || artifacts.pdf.length > manifest.artifactSizeLimitBytes) {
+    fail('PDF exceeds the unit-chapters artifact budget')
+  }
+  if (manifest.goalPageCount !== model.pages.length) fail('render manifest goalPageCount is stale')
+  if (manifest.frontMatterPageCount !== goalBookUnitFrontMatterPageCount(model)) fail('render manifest frontMatterPageCount is stale')
+  // Chapter introductions and pages in reading order, each on consecutive sheets after the front matter.
+  const expectedOrder = [
+    ...model.chapters.map(({ chapterId, treeOrder }) => ({ kind: 'chapter', id: chapterId, treeOrder })),
+    ...model.pages.map(({ goalId, treeOrder }) => ({ kind: 'goal', id: goalId, treeOrder })),
+  ].sort((left, right) => left.treeOrder - right.treeOrder)
+  let nextPage = manifest.frontMatterPageCount + 1
+  if (manifest.sheets.length !== expectedOrder.length) fail('render manifest sheets do not cover every chapter and page')
+  manifest.sheets.forEach((sheet, position) => {
+    const expected = expectedOrder[position]
+    if (sheet.kind !== expected.kind || sheet.id !== expected.id || sheet.firstPhysicalPage !== nextPage) {
+      fail(`render manifest sheet ${position + 1} is out of reading order`)
+    }
+    nextPage += sheet.physicalPageCount
+  })
+  if (manifest.physicalPageCount !== nextPage - 1) fail('render manifest physicalPageCount is stale')
+  if (manifest.continuedGoalPageCount !== manifest.sheets.filter(({ kind, physicalPageCount }) => kind === 'goal' && physicalPageCount > 1).length) {
+    fail('render manifest continuedGoalPageCount is stale')
+  }
+  if (stableGoalBookJson(manifest.thirdPartyNotices) !== stableGoalBookJson(goalBookUnitThirdPartyNotices(model))) {
+    fail('render manifest third-party notices are stale')
+  }
+  if (stableGoalBookJson(manifest.pages) !== stableGoalBookJson(expectedPageBindings(model as unknown as GoalBookModel))) {
+    fail('render manifest page bindings are stale')
+  }
+  if (stableGoalBookJson(manifest.chapters) !== stableGoalBookJson(model.chapters.map(({ chapterId, unitId, label,
+    parentChapterId, order, treeOrder, goalIds, pageNumbers }) => ({ chapterId, unitId, label, parentChapterId, order, treeOrder, goalIds, pageNumbers })))) {
+    fail('render manifest chapter bindings are stale')
+  }
+  await inspectGoalBookUnitPdfArtifact(paths.pdfPath, model, manifest, FEEDBACK_URL)
+  if (indexBook.bookId !== model.book.id || indexBook.title !== model.book.title || indexBook.locale !== model.book.locale
+    || indexBook.publicationMode !== model.book.publicationMode || indexBook.pageCount !== model.pages.length
+    || indexBook.model.modelDigest !== model.digest) {
+    fail('index entry is stale')
+  }
+  return { index, model, modelSha256, pdfSha256, renderManifestSha256 }
 }
 
 export const verifyPublishedGoalBooks = async (

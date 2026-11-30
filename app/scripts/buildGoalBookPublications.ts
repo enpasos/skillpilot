@@ -1,5 +1,5 @@
 import { execFile } from 'node:child_process'
-import { copyFile, mkdir, mkdtemp, realpath, rm, rmdir, writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, mkdtemp, readFile, realpath, rm, rmdir, writeFile } from 'node:fs/promises'
 import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { promisify } from 'node:util'
@@ -19,13 +19,25 @@ import {
   verifyPublishedGoalBook,
   type GoalBookPublicationIndex,
 } from './checkGoalBookPublication'
-import { loadGoalBookBuildInputs, type GoalBookModel } from './goalBookModel'
+import {
+  GOAL_BOOK_UNIT_CHAPTERS_EDITION,
+  loadGoalBookBuildInputs,
+  loadGoalBookUnitChaptersBuildInputs,
+  type GoalBookModel,
+  type GoalBookUnitChaptersModel,
+} from './goalBookModel'
 import {
   loadVerifiedPrerequisiteReductionContext,
   type VerifiedPrerequisiteReductionContext,
 } from './prerequisiteReductionProof'
-import { buildGoalBookOriginalSources, goalBookOriginalSourceMappingPaths, serializeGoalBookOriginalSources } from './goalBookOriginalSources'
+import {
+  buildGoalBookOriginalSources,
+  emptyGoalBookOriginalSources,
+  goalBookOriginalSourceMappingPaths,
+  serializeGoalBookOriginalSources,
+} from './goalBookOriginalSources'
 import { writeGoalBookPdf, writeGoalBookRenderManifest } from './goalBookRenderer'
+import { loadGoalBookUnitVisualizations, writeGoalBookUnitPdf } from './goalBookUnitRenderer'
 import {
   GOAL_BOOK_BUILD_CACHE_FILE,
   goalBookBuildCacheMatches,
@@ -125,11 +137,13 @@ const renderEnvironmentDigest = async (chromiumExecutablePath: string): Promise<
     'scripts/goalBookBuildCache.ts',
     'scripts/goalBookModel.ts',
     'scripts/goalBookRenderer.ts',
+    'scripts/goalBookUnitRenderer.ts',
     'scripts/goalBookOriginalSources.ts',
     'scripts/checkGoalBookPublication.ts',
     'src/utils/goalBookPublicationRegistry.ts',
     'package-lock.json',
     '../contracts/goal-book/v1/goal-book-render-manifest-v2.schema.json',
+    '../contracts/goal-book/v1/goal-book-render-manifest-v3.schema.json',
   ]
   const code = await Promise.all(paths.map(async (path) => [path, await hashGoalBookBuildFile(resolve(APP_ROOT, path))]))
   let fontList: string
@@ -171,7 +185,7 @@ const renderEnvironmentDigest = async (chromiumExecutablePath: string): Promise<
 
 const publicationIndexEntry = async (
   definition: GoalBookPublicationDefinition,
-  model: GoalBookModel,
+  model: GoalBookModel | GoalBookUnitChaptersModel,
   publicationDirectory: string,
 ): Promise<GoalBookPublicationIndex['books'][number]> => {
   const paths = goalBookPublicationPaths(definition, publicationDirectory)
@@ -226,10 +240,18 @@ export const buildGoalBookPublications = async (options: GoalBookPublicationsBui
     let rendered = 0
     for (const definition of GOAL_BOOK_PUBLICATION_REGISTRY) {
       const paths = goalBookPublicationPaths(definition, stagingDirectory)
-      const { model } = await loadGoalBookBuildInputs(paths.configPath, undefined, options.prerequisiteReductionContext)
+      // A unit-chapters book (a course) has its own loader and renderer and no official source documents.
+      const unitBook = definition.edition === GOAL_BOOK_UNIT_CHAPTERS_EDITION
+        ? await loadGoalBookUnitChaptersBuildInputs(paths.configPath, undefined, options.prerequisiteReductionContext)
+        : null
+      const model: GoalBookModel | GoalBookUnitChaptersModel = unitBook
+        ? unitBook.model
+        : (await loadGoalBookBuildInputs(paths.configPath, undefined, options.prerequisiteReductionContext)).model
       const modelBytes = serialize(model)
-      const originalSources = buildGoalBookOriginalSources(model, REPOSITORY_ROOT,
-        goalBookOriginalSourceMappingPaths(model, REPOSITORY_ROOT, paths.configPath))
+      const originalSources = unitBook
+        ? emptyGoalBookOriginalSources(unitBook.model)
+        : buildGoalBookOriginalSources(model as GoalBookModel, REPOSITORY_ROOT,
+          goalBookOriginalSourceMappingPaths(model as GoalBookModel, REPOSITORY_ROOT, paths.configPath))
       parseGoalBookOriginalSources(originalSources, model)
       const sourceBytes = serializeGoalBookOriginalSources(originalSources)
       if (Buffer.byteLength(sourceBytes) > MAX_GOAL_BOOK_ORIGINAL_SOURCES_BYTES) {
@@ -253,12 +275,19 @@ export const buildGoalBookPublications = async (options: GoalBookPublicationsBui
         console.log(`Building goal book: ${definition.bookId}; ${model.pages.length} goal pages`)
         await writeFile(paths.modelPath, modelBytes, 'utf8')
         await writeFile(paths.originalSourcesPath, sourceBytes, 'utf8')
-        const manifest = await writeGoalBookPdf(model, paths.pdfPath, {
-          feedbackBaseUrl: FEEDBACK_BASE_URL,
-          publicRoot: DEFAULT_PUBLIC_ROOT,
-          printDerivativeProfile: 'bounded-atlas',
-          chromiumExecutablePath: executablePath,
-        })
+        const manifest = unitBook
+          ? await writeGoalBookUnitPdf(unitBook.model, paths.pdfPath, {
+            feedbackBaseUrl: FEEDBACK_BASE_URL,
+            visualizations: await loadGoalBookUnitVisualizations(unitBook.model, JSON.parse(await readFile(
+              resolve(REPOSITORY_ROOT, unitBook.config.goalVisualizationQaPath), 'utf8')), REPOSITORY_ROOT),
+            chromiumExecutablePath: executablePath,
+          })
+          : await writeGoalBookPdf(model as GoalBookModel, paths.pdfPath, {
+            feedbackBaseUrl: FEEDBACK_BASE_URL,
+            publicRoot: DEFAULT_PUBLIC_ROOT,
+            printDerivativeProfile: 'bounded-atlas',
+            chromiumExecutablePath: executablePath,
+          })
         await writeGoalBookRenderManifest(manifest, paths.renderManifestPath)
         rendered += 1
       }

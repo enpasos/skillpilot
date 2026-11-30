@@ -38,6 +38,7 @@ for (const key of ['bookId', 'landscapePath', 'semanticKindLedgerPath', 'manifes
 }
 
 // Edition unit-chapters-v1 (model 1.2): the model checks of the publication gate, without a published book.
+// The full gate of the registered course book (sources, PDF, manifest v3) runs below with the real publication.
 const unitModel = unitChaptersFixtureModel()
 const unitModelRaw = `${JSON.stringify(unitModel, null, 2)}\n`
 const unitDefinition = {
@@ -75,7 +76,8 @@ assert.deepEqual(
 const applicabilityReportByLandscapeId = new Map(
   buildApplicabilityCompilation().reports.map((report) => [report.landscapeId, report] as const),
 )
-verifiedBooks.forEach(({ model }) => {
+// A course book has no applicability across German states; the Gymnasium books must agree with the compiler.
+verifiedBooks.filter(({ model }) => model.book.edition !== 'unit-chapters-v1').forEach(({ model }) => {
   const report = applicabilityReportByLandscapeId.get(model.book.landscapeId)
   assert.ok(report, `missing compiled applicability for ${model.book.landscapeId}`)
   const compiledJurisdictionsByGoalId = new Map(report.goals.map(({ goalId, compiledApplicability }) => [
@@ -95,6 +97,10 @@ verifiedBooks.forEach(({ model }) => {
     )
   })
 })
+const courseBook = verifiedBooks.find(({ model }) => model.book.id === 'us-linear-algebra-mit-1806-aligned')
+assert.ok(courseBook, 'the real publication contains the linear algebra course book')
+assert.equal(courseBook.model.book.edition, 'unit-chapters-v1')
+assert.equal(courseBook.index.books.at(-1)?.bookId, 'us-linear-algebra-mit-1806-aligned')
 const verified = verifiedBooks.find(({ model }) => model.book.id === 'de-gym-mathematik-bundesweit')
 assert.ok(verified, 'the real publication contains the registered mathematics atlas')
 assert.equal(verified.model.book.id, 'de-gym-mathematik-bundesweit')
@@ -124,8 +130,8 @@ const registryFixture = {
 }
 assert.equal(
   parseGoalBookPublicationIndex(JSON.stringify(registryFixture)).books.length,
-  5,
-  'the closed registry accepts all five registered subject books',
+  6,
+  'the closed registry accepts all six registered books',
 )
 const nationwideJurisdictions = [
   'DE-BB', 'DE-BE', 'DE-BW', 'DE-BY', 'DE-HB', 'DE-HE', 'DE-HH', 'DE-MV',
