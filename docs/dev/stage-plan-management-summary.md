@@ -21,6 +21,43 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 30. November 2026, 02:35 MEZ – Kurs Lineare Algebra: Fable-Nachprüfung von U7 bis U14 und Teil II
+
+Solange Fable sein Kontingent erschöpft hatte, wurden U7 bis U14 und die Abschlusseinheit zu Teil II von Opus gebaut und von Codex oder einem zweiten Opus-Agenten geprüft. Der Product Owner hatte eine Fable-Kontrolle im Nachhinein angeordnet. Drei Fable-Prüfer haben sie nach dem Reset geprüft, alle mit „übernehmen mit Änderungen“. Dieses Paket arbeitet ihre Befunde ein. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Zur Sichtung.**
+- **Lizenz:**
+  - Das laufende Beispiel von U12 war die Matrix $A^{\mathrm T}A$ aus Vorlesung 29, mit vertauschten Achsen und plus $9I$. Es ist durch eigene Zahlen ersetzt: $\begin{bmatrix} 7 & 14 \\ 14 & 52 \end{bmatrix}$ mit den Eigenwerten 56 und 3. Die Ellipsenfigur ist neu gezeichnet.
+  - In U7 waren zwei Vektoren MIT-Vektoren mit einem eingefügten Eintrag.
+  - Die erweiterte Verwandlungsprüfung fand zwei weitere Fälle: In U10 lag eine Matrix bis aufs Vorzeichen in Vorlesung 28, in U14 ein Basispaar transponiert in Vorlesung 3.
+  - Alle Fälle haben neue Zahlen.
+- **Erweiterte Verwandlungsprüfung:** Sie vergleicht jetzt alle Einheiten mit allen MIT-Quellen aller Vorlesungen, auch nach Einfügen oder Streichen eines Eintrags, einer Zeile oder Spalte: 3.705 Kursgrößen gegen 38.458 MIT-Größen, kein offener Fall. Ihre zwölf Kontrollfälle erkennt sie alle.
+- **Schutz und Bewertung:**
+  - Mehrere Bewertungsstellen in U7, U8, U9, U10, U12 und U13 sind nachgeschärft oder nehmen richtige Wege an.
+  - U8, Abschlussaufgabe 1, hat jetzt 17 Punkte und ist ab 14 bestanden.
+  - Jede Probe „Ziel ausgelassen“ oder „anderer Weg“ fällt durch, zwei kleine Fehler kosten das Bestehen nicht.
+- **Aussagen:**
+  - Korrigiert sind der Satz zur Pseudoinversen und „gemeinsame Eigenbasis“, die hinreichend und nicht notwendig ist.
+  - Ergänzt sind „verschiedene reelle Eigenwerte“ und die fehlenden Voraussetzungen.
+  - Der Kosinus, den der Kurs nicht lehrt, ist entfernt.
+- **Texte:**
+  - Jedes Symbol hat in einer Aufgabe nur eine Bedeutung.
+  - 71 Alternativtexte sind in schlichten Worten geschrieben, ohne Hoch- und Tiefzeichen.
+  - Die Bildtitel nutzen die Begriffe der Vorlesung.
+  - Falsche Angaben in Qualitätskarten und Links sind korrigiert.
+- **Bilder:** Drei Lernzielbilder von U12 zeigten die alten Zahlen. Sie sind vorläufig entfernt, bis Codex sie nach dem 6. Dezember neu zeichnet.
+
+**Nachweise.** Die Korrekturen hat Opus eingearbeitet. Claude hat die neuen Zahlen von U12 und U10 nachgerechnet. Es bestehen:
+- die Formelprüfung (Grenzen 477 und 567) und die Formeldarstellung (18.101 Formeln im Text, 298 abgesetzte);
+- die Einheitenprüfung (18 Einheiten, kein Befund) und die Kursprüfung (kein Problem);
+- die Schemata und die Prüfung der Vorlesungsintervalle;
+- `ExamLatexStorageConventionsTest` und `MitOcwFrontierWalkthroughTest`;
+- die Bildprüfung für alle 95 Kursbilder.
+
+Die Lizenzprüfung gegen 804 Quellen findet keine neue Wortfolge. Die Prüfberichte und das erweiterte Prüfskript liegen außerhalb des Repositorys in `tmp/la-fable-after/` und `tmp/la-licence/transform-scan/all/`.
+
+**Integration offen.** [PR #269](https://github.com/enpasos/skillpilot/pull/269). Bis #268 gemergt ist, enthält der PR auch dessen Änderungen.
+
 ## 29. November 2026, 22:04 MEZ – Kurs Lineare Algebra: Einheiten U13 und U14
 
 Teil III geht weiter. U13 folgt Vorlesung 28 ab 11:14 und Vorlesung 29. U14 folgt den Vorlesungen 30, 31 und 33. Codex hatte sein Nutzungslimit erreicht und ist bis zum 6. Dezember nicht verfügbar; deshalb hat ein frischer Opus-Agent unabhängig geprüft, wie der Product Owner es für diese Zeit entschieden hat. Fable prüft nachträglich. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
