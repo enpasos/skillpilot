@@ -21,6 +21,19 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 30. November 2026, 20:30 MEZ – Kurs Lineare Algebra: Prüfung von Teil III freigegeben, Bilder für Teil III, stabiler Backend-Test
+
+Die Abschlüsse von #272 und #275 bis #281 sind in diesem PR nachgetragen.
+
+**Entscheidungen.**
+- **Prüfung von Teil III:** Der Product Owner hat sie am 30. November 2026 abgenommen („Abgenommen“). Sie ist freigegeben; damit sind alle Prüfungen des Kurses freigegeben. README und Qualitätskarte von Teil III nennen sie nicht mehr als Entwurf.
+- **Bilder für Teil III:** Die drei verbindenden Ziele zeigen je ein Bild ihres eigenen Beispiels: Eigenwerte und Singulärwerte von $A$ auf dem Zahlenstrahl, das Langzeitverhalten für $\lambda = -1 \pm i$ und zwei Diagonalformen derselben Abbildung. Codex hat sie gezeichnet, zwei unabhängige Prüfer haben sie in voller Größe und bei 360 Pixeln angenommen, das Kursregister `goal-visualization-qa.json` bindet beide Protokolle; Claude hat die drei Rechnungen nachgeprüft. Jedes verstehende Ziel des Kurses hat nun ein Bild.
+- **Unzuverlässiger Backend-Test:** `SubjectExtensionPersonalizationIntegrationTest` scheiterte am 30. November dreimal an seiner ersten Prüfung. Ursache ist eine Wettlaufsituation im Test: Geplante Hintergrundjobs (`CurriculaService.refreshMetrics`, `CurriculumQualityUiAdvice.refreshProjection`) rufen die beiden Spione des Tests auf, während er sie belegt, und Mockito ist dabei nicht threadsicher; eine Belegung landet dann still beim Aufruf des Hintergrundjobs. Der Test erhält einen Zeitplaner, der nichts ausführt, wie `OpenAiDeOAuthFlowIntegrationTest`. Das Produkt ist nicht betroffen: Alle 96 Reihenfolgen der gespeicherten Schlüssel bestehen.
+
+**Nachweise.** Es bestehen `testGoalBookUnitChaptersModel.ts` (mit dem ausgelieferten Kurs), `testDeployGoalVisualizations.ts` (113 verlinkte Kursbilder), `check_exam_pass_marks.py` und `check_course_formulas.py`. Eine erzwungene Verschränkung reproduziert den CI-Fehler genau (Plan ungültig mit `personalization-root-unknown`); mit der Korrektur bestand der Test zehn von zehn frischen Läufen.
+
+**Integration offen.** [PR #282](https://github.com/enpasos/skillpilot/pull/282).
+
 ## 30. November 2026, 16:54 MEZ – Die Reihenfolge einer Fläche: eine Regel für Daten, Lernkarte und Lernzielbuch
 
 Der Product Owner hat am 30. November 2026 an seinem Beispiel festgehalten: A = U3, C = U5, B = das verbindende Ziel „Solve through an invertible factor without multiplying out“; C kommt nach A, b braucht a ∈ A und c ∈ C, also kommt B nach A und nach C, und wegen transitiver Minimalität wird nur „B after C“ modelliert. Er wollte das als harte mathematische Regel mit deterministischer Prüfung. Fable 5.2 hat sie formuliert und gebaut; der Product Owner hat die Entscheidungen bestätigt. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
@@ -35,7 +48,7 @@ Der Product Owner hat am 30. November 2026 an seinem Beispiel festgehalten: A = 
 
 **Nachweise.** Gebaut hat Fable 5.2. Es bestehen die Tests der Regel (das Beispiel in sechs Varianten, Zyklen mit Beleg), `test:learning-unit-contracts` (0 Befunde im Kurs auf 21 Flächen), die Suiten der Lernkarte mit Browserprüfung, die Layoutprüfung (Pfeile mittig), die Kapitelprojektion des Lernzielbuchs, Lint und Typprüfung. Der Vergleich aller 190 Mathematik- und Physiksichten zeigt keine Änderung an Karten, Bäumen, Kartenstapeln und Layouts. Alle neun verbindenden Ziele des Kurses brauchen über die Hülle Ziele aus mindestens zwei Einheiten.
 
-**Integration offen.** [PR #281](https://github.com/enpasos/skillpilot/pull/281).
+**Integration abgeschlossen.** [PR #281](https://github.com/enpasos/skillpilot/pull/281) kam am 30. November 2026 um 19:45 MEZ über den Merge-Commit `4a10b10cbe` auf `main`; der PR-Stand `24e224cb76` ist darin enthalten. Die PR-CI bestand mit 24 Prüfungen, eine optionale wurde übersprungen; `backend-ci` bestand im Neustart, nachdem `SubjectExtensionPersonalizationIntegrationTest` einmal gescheitert war (Ursache und Korrektur im Eintrag vom 30. November, 20:30 MEZ). Der vollständige Lauf auf `main` auf `4a10b10cbe` bestand um 20:59 MEZ mit 14 von 14 Jobs ([Lauf 46487799670](https://github.com/enpasos/skillpilot/actions/runs/46487799670)).
 
 ## 30. November 2026, 16:04 MEZ – Lernkarte: drei Titelzeilen und einheitlich höhere Kästchen
 
@@ -45,7 +58,7 @@ Der Product Owner wollte drei Zeilen für die Titel in der Lernkarte und einheit
 
 **Nachweise.** Gebaut hat Opus. Es bestehen die Suiten der Lernkarte mit der Browserprüfung (Desktop, 320 und 390 Pixel), die Layoutprüfungen, Lint und Typprüfung. Eine feste Höhe in `testLearningUnitMapPrototype.ts` ist von 72 auf 88 angepasst.
 
-**Integration offen.** [PR #280](https://github.com/enpasos/skillpilot/pull/280).
+**Integration abgeschlossen.** [PR #280](https://github.com/enpasos/skillpilot/pull/280) kam am 30. November 2026 um 16:43 MEZ über den Merge-Commit `48a8527f9a` auf `main`; der PR-Stand `79896dacee` ist darin enthalten. Die PR-CI bestand mit 22 Prüfungen, eine optionale wurde übersprungen. Der vollständige Lauf auf `main` mit diesem Paket, auf `48a8527f9a` (mit #275, #277, #279 und #280), bestand um 18:01 MEZ mit 14 von 14 Jobs ([Lauf 46453625571](https://github.com/enpasos/skillpilot/actions/runs/46453625571)).
 
 ## 30. November 2026, 13:16 MEZ – Lernzielbuch für Kurse mit erklärten Einheiten, zuerst Lineare Algebra
 
@@ -61,7 +74,7 @@ Der Product Owner wollte ein Lernzielbuch für den Kurs Lineare Algebra auf `/le
 
 **Nachweise.** Gebaut hat Opus in zwei Paketen. Die Modelle der fünf bestehenden Bücher sind bytegleich mit dem Stand davor, ihr Seitenlayout ist unverändert. Es bestehen die Suiten des Lernzielbuchs (Kapitelbildung, Modell, Laufzeit, Darstellung mit Chromium, Webansicht, Rückmeldung), die Veröffentlichungsprüfung des Kursbuchs gegen ein echtes Register mit sechs Büchern, 51 Backend-Tests der Rückmeldefunktion, Lint und Typprüfung. Der lokale Bau des Kursbuchs dauert etwa eine Minute.
 
-**Integration offen.** [PR #279](https://github.com/enpasos/skillpilot/pull/279). Er baut im Stack auf PR #277 auf und enthält bis zu dessen Merge auch PR #276.
+**Integration abgeschlossen.** [PR #279](https://github.com/enpasos/skillpilot/pull/279) kam am 30. November 2026 um 16:39 MEZ über den Merge-Commit `9358336a54` auf `main`; der PR-Stand `08bbc6ec6b` ist darin enthalten. Im letzten PR-Lauf bestanden 23 Prüfungen; `backend-ci` scheiterte an `SubjectExtensionPersonalizationIntegrationTest`, dessen Ursache der Eintrag vom 30. November, 20:30 MEZ, nennt und behebt. Der vollständige Lauf auf `main` mit diesem Paket, auf `48a8527f9a` (mit #275, #277, #279 und #280), bestand um 18:01 MEZ mit 14 von 14 Jobs ([Lauf 46453625571](https://github.com/enpasos/skillpilot/actions/runs/46453625571)).
 
 ## 30. November 2026, 12:50 MEZ – Kurs Lineare Algebra: Abschluss von Teil III, der Kurs als Einheit, Schlussrückblick und Freigaben
 
@@ -85,7 +98,7 @@ Mit diesem Paket ist der Kurs inhaltlich vollständig. Teil III hat seinen Absch
 - Übungslinks verraten keine Lösungen mehr, auch in U10, U11, U13 und U15.
 Claude hat die neuen Matrizen nachgerechnet. Es bestehen die Einheitenprüfung (21 Einheiten, kein Befund, mit den `after`-Prüfungen), die Kursprüfung, die Formel- und Schemaprüfungen, die Vorlesungsintervalle, die Suiten der Lernkarte und die Backend-Tests des Kurses und der erklärten Einheiten.
 
-**Integration offen.** [PR #277](https://github.com/enpasos/skillpilot/pull/277). Er baut im Stack auf PR #275 auf.
+**Integration abgeschlossen.** [PR #277](https://github.com/enpasos/skillpilot/pull/277) kam am 30. November 2026 um 16:39 MEZ über den Merge-Commit `5fffd3f015` auf `main`; der PR-Stand `be4db79281` ist darin enthalten. Die PR-CI bestand mit 24 Prüfungen, eine optionale wurde übersprungen. Der vollständige Lauf auf `main` mit diesem Paket, auf `48a8527f9a` (mit #275, #277, #279 und #280), bestand um 18:01 MEZ mit 14 von 14 Jobs ([Lauf 46453625571](https://github.com/enpasos/skillpilot/actions/runs/46453625571)).
 
 ## 30. November 2026, 12:24 MEZ – Kurs Lineare Algebra: zehn Präzisionsfiguren geprüft und geklärt
 
@@ -95,7 +108,7 @@ Das Lernzielbuch des Kurses bindet jedes Bild an zwei unabhängige Prüfvermerke
 
 **Nachweise.** Die Prüfprotokolle beider Runden liegen außerhalb des Repositorys unter `tmp/e1-handover/reviews/la-figuren-svg/` mit SHA-256. Bei Codex bestanden die Bildprüfung für 110 Kurslinks und 2.703 Bildlinks in 22 Landschaften, die Schemata und die Formelprüfung.
 
-**Integration offen.** [PR #276](https://github.com/enpasos/skillpilot/pull/276).
+**Integration abgeschlossen.** [PR #276](https://github.com/enpasos/skillpilot/pull/276) kam am 30. November 2026 um 15:21 MEZ über den Merge-Commit `77feedabb2` auf `main`; der PR-Stand `66300e9bf8` ist darin enthalten. Die PR-CI bestand mit 24 Prüfungen, eine optionale wurde übersprungen. Der vollständige Lauf auf `main` auf `77feedabb2` bestand um 16:30 MEZ mit 14 von 14 Jobs ([Lauf 46438065118](https://github.com/enpasos/skillpilot/actions/runs/46438065118)).
 
 ## 30. November 2026, 11:54 MEZ – Kurseinheiten: erklärte Reihenfolge (`after`) und Pfeile ohne mitgemeinte
 
@@ -109,7 +122,7 @@ Der Product Owner hat am 30. November 2026 festgehalten: Brauchen Ziele von C Zi
 
 **Nachweise.** Gebaut hat Opus. Es bestehen die Prüfskripte der Lerneinheiten (34 Fälle, 18 Fehlerarten; 0 Befunde im Gymnasialkatalog und im Kurs), die Suiten der Lernkarte, die Browserprüfung (Desktop, 320 und 390 Pixel), Lint und Typprüfung, die Schemaprüfung (6.752 Dateien) und 89 Backend-Tests. Der Vergleich aller 190 Mathematik- und Physiksichten zeigt keine Änderung an Karte, Baum und Kartenstapeln.
 
-**Integration offen.** [PR #275](https://github.com/enpasos/skillpilot/pull/275). Bis #273 und #274 gemergt sind, enthält der PR auch deren Änderungen.
+**Integration abgeschlossen.** [PR #275](https://github.com/enpasos/skillpilot/pull/275) kam am 30. November 2026 um 16:38 MEZ über den Merge-Commit `961f896dda` auf `main`; der PR-Stand `44d21601ee` ist darin enthalten. Im letzten PR-Lauf bestanden 19 Prüfungen; zwei Jobs brachen ab, weil die Installation der PDF-Werkzeuge nach zehn Minuten in eine Zeitüberschreitung lief (`Curriculum package contracts`, `Learning-goal book build`). Der vollständige Lauf auf `main` mit diesem Paket, auf `48a8527f9a` (mit #275, #277, #279 und #280), bestand um 18:01 MEZ mit 14 von 14 Jobs ([Lauf 46453625571](https://github.com/enpasos/skillpilot/actions/runs/46453625571)).
 
 ## 30. November 2026, 11:00 MEZ – Lernkarte: Verbindungen eines Ziels in andere Einheiten
 
@@ -163,7 +176,7 @@ Codex hat die neun fehlenden Lernzielbilder von U12, U13 und U14 und die sechs v
 
 **Nachweise.** Zwei unabhängige Prüfer von Codex haben die neun Bilder und ihre Alternativtexte bei voller Auflösung und bei 360 Pixeln angenommen. Die sechs U15-Bilder haben ebenfalls zwei Prüfer von Codex angenommen. Claude hat vier Bilder nachgerechnet (Spektralsatz von U12, Pseudoinverse von U14, hermitesche Matrix und FFT von U15); alle stimmen. Die Bildprüfung bestand bei Codex für alle Kurslinks und 2.697 Links in 22 Landschaften, die Formelprüfung und die Schemata ebenfalls.
 
-**Integration offen.** [PR #272](https://github.com/enpasos/skillpilot/pull/272).
+**Integration abgeschlossen.** [PR #272](https://github.com/enpasos/skillpilot/pull/272) kam am 30. November 2026 um 10:01 MEZ über den Merge-Commit `4d83d23a3c` auf `main`; der PR-Stand `b56faa06ec` ist darin enthalten. Die PR-CI bestand mit 19 Prüfungen, eine optionale wurde übersprungen. Der vollständige Lauf auf `main` auf `4d83d23a3c` bestand um 11:07 MEZ mit 14 von 14 Jobs ([Lauf 46386790761](https://github.com/enpasos/skillpilot/actions/runs/46386790761)).
 
 ## 30. November 2026, 07:13 MEZ – Kurs Lineare Algebra: Einheit U15 zu komplexen Zahlen, Fourier-Reihen und FFT
 
