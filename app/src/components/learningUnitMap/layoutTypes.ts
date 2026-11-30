@@ -1,5 +1,6 @@
+/** Every box of the learner map has this size: up to three title lines and the meta line (`.lum-node` in learningUnitMap.css). */
 export const NODE_WIDTH = 220
-export const NODE_HEIGHT = 72
+export const NODE_HEIGHT = 88
 
 export type LayoutDirection = 'RIGHT' | 'DOWN'
 export type LayoutPoint = { x: number; y: number }

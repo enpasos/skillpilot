@@ -113,7 +113,7 @@ async function complexGeometry(page: Page, direction: 'RIGHT' | 'DOWN') {
   for (const box of boxes) {
     assert.ok(Object.values(box).every(Number.isFinite))
     assert.equal(box.width, 220)
-    assert.equal(box.height, 72)
+    assert.equal(box.height, 88)
   }
   for (let a = 0; a < boxes.length; a++) for (let b = a + 1; b < boxes.length; b++) {
     const first = boxes[a], second = boxes[b]
