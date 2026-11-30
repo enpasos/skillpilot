@@ -21,3 +21,9 @@ export const goalBookRoute: typeof RepositoryPublication.goalBookRoute = unavail
 export const goalBookModelUrl: typeof RepositoryPublication.goalBookModelUrl = unavailable
 export const goalBookPdfUrl: typeof RepositoryPublication.goalBookPdfUrl = unavailable
 export const goalBookRenderManifestUrl: typeof RepositoryPublication.goalBookRenderManifestUrl = unavailable
+// With no registered books every reference keeps the linking book's edition,
+// exactly what the repository function returns for an unregistered landscape.
+export const goalBookReferenceEdition: typeof RepositoryPublication.goalBookReferenceEdition = (
+  _referenceLandscapeId,
+  linkingBook,
+) => linkingBook.edition
