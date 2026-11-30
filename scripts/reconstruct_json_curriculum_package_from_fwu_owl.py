@@ -825,6 +825,10 @@ def walk_objects(value: Any, path: tuple[str, ...] = ()) -> Iterable[tuple[tuple
 
 def assert_legacy_rdf_composition_view(store: TripleStore, root: str) -> None:
     extension_schema = "https://skillpilot.com/schemas/composition-view/v1.3/composition-view.schema.json"
+    units_schema = "https://skillpilot.com/schemas/composition-view/v1.4/composition-view.schema.json"
+    if (any(term.value == "1.4" for term in store.objects(root, SP + "compositionViewFormatVersion"))
+            or any(term.value == units_schema for term in store.objects(root, SP + "compositionViewSchema"))):
+        fail(f"{root}: composition view format 1.4 is unsupported")
     if (any(term.value == "1.3" for term in store.objects(root, SP + "compositionViewFormatVersion"))
             or any(term.value == extension_schema for term in store.objects(root, SP + "compositionViewSchema"))):
         fail(f"{root}: composition view format 1.3 is unsupported")

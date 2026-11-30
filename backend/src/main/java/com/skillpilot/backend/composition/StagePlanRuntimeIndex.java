@@ -102,9 +102,10 @@ public final class StagePlanRuntimeIndex {
                     && "1.1".equals(authority.get("viewFormatVersion")) && id.equals(authority.get("viewId"))
                     && Objects.equals(entry.get("landscapeId"), authority.get("landscapeId")), "view source is not its declared v1.3 authority");
             Map<String, Object> artifact = pin(object(entry.get("artifact")));
-            require(!CompositionViewExtensions.supports(artifact) && !CompositionViewExtensions.SCHEMA.equals(artifact.get("$schema"))
+            require(!CompositionViewExtensions.supports(artifact) && !CompositionViewExtensions.isExtensionSchema(artifact.get("$schema"))
                     && !artifact.containsKey("electionGroups")
-                    && !artifact.containsKey(CompositionViewExtensions.HISTORICAL_ASSESSMENT_PLACEMENTS), "composition view 1.3 cannot supply a stage-plan artifact");
+                    && !artifact.containsKey(CompositionViewExtensions.HISTORICAL_ASSESSMENT_PLACEMENTS)
+                    && !CompositionViewUnits.carriesUnitFields(artifact), "composition view 1.3 or 1.4 cannot supply a stage-plan artifact");
             require(id.equals(artifact.get("viewId")) && Objects.equals(entry.get("scope"), artifact.get("scope"))
                     && Objects.equals(entry.get("landscapeId"), artifact.get("landscapeId")), "indexed view envelope differs from artifact " + id);
             String artifactPath = string(object(entry.get("artifact")).get("path"));

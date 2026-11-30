@@ -64,6 +64,16 @@ try {
     assert.throws(() => writeViewSemantics(() => {}, archiveRoot, [entry('data/views/unsupported.view.json', view)],
       emptyCounts(), { semanticIris: true }), /composition view format 1\.3 is unsupported/u)
   }
+  for (const view of [
+    await readJson('contracts/composition-view/v1.4/examples/units/units-lk.view.json'),
+    { viewFormatVersion: '1.4' },
+    { $schema: 'https://skillpilot.com/schemas/composition-view/v1.4/composition-view.schema.json' },
+    { viewFormatVersion: '1.0', learningUnitCoverage: 'complete' },
+    { viewFormatVersion: '1.0', rootNodes: [{ kind: 'structure', learningUnit: {} }] },
+  ]) {
+    assert.throws(() => writeViewSemantics(() => {}, archiveRoot, [entry('data/views/unsupported.view.json', view)],
+      emptyCounts(), { semanticIris: true }), /composition view format 1\.4 is unsupported/u)
+  }
   const markedRdf = join(directory, 'unsupported-view.nt')
   const sp = 'https://skillpilot.de/ns/roundtrip#'
   const type = 'http://www.w3.org/1999/02/22-rdf-syntax-ns#type'
@@ -82,6 +92,12 @@ try {
     const { model } = await readRdfModel(markedRdf)
     assert.throws(() => reconstructViews(model), /composition view format 1\.3 is unsupported/u)
   }
+  await writeFile(markedRdf, [
+    `${root} <${type}> <${sp}CompositionView> .`,
+    `${root} <${sp}compositionViewFormatVersion> "1.4" .`,
+  ].join('\n') + '\n')
+  const unitModel = (await readRdfModel(markedRdf)).model
+  assert.throws(() => reconstructViews(unitModel), /composition view format 1\.4 is unsupported/u)
 
   const reviewPaths = [
     ['DE-BW', 'de-bw_math_upper_secondary_bf17_bounded_source.review.json'],

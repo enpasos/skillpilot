@@ -22,7 +22,10 @@ class JsonCurriculumPackageLoaderTest {
     @Test
     void refusesExtensionViewsEvenWhenRelabelledAsAnOlderPackageFormat() throws Exception {
         String schema = com.skillpilot.backend.composition.CompositionViewExtensions.SCHEMA;
-        for (String marker : List.of("version", "schema", "electionGroups", "historicalAssessmentPlacements", "extension")) {
+        String unitsSchema = com.skillpilot.backend.composition.CompositionViewExtensions.UNITS_SCHEMA;
+        // Format 1.4 (learning units declared on view nodes) and either of its fields are refused like 1.3.
+        for (String marker : List.of("version", "schema", "electionGroups", "historicalAssessmentPlacements", "extension",
+                "version-1.4", "schema-1.4", "learningUnit", "learningUnitCoverage")) {
             ObjectNode view = objectMapper.createObjectNode();
             view.put("viewId", "view-alpha");
             view.put("landscapeId", "landscape-alpha");
@@ -32,6 +35,10 @@ class JsonCurriculumPackageLoaderTest {
                 case "version" -> view.put("viewFormatVersion", "1.3");
                 case "schema" -> view.put("$schema", schema);
                 case "extension" -> section.putObject(marker);
+                case "version-1.4" -> view.put("viewFormatVersion", "1.4");
+                case "schema-1.4" -> view.put("$schema", unitsSchema);
+                case "learningUnit" -> section.putObject(marker).put("promise", "p").put("promiseEn", "p").put("revision", "2026-12-01-v1");
+                case "learningUnitCoverage" -> view.put(marker, "partial");
                 default -> view.putArray(marker);
             }
             var fixture = new CurriculumPackageTestFixture(objectMapper,
