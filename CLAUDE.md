@@ -268,11 +268,15 @@ W1 receipts of the vector ladder are read goal by goal like registry V9: a
 frozen index
 (`curricula/DE/Gymnasium/quality/learning-units/w1-goal-scoped-reading-20261130-v1/`)
 holds one digest per goal row, semantic-kind decision, scored Physics payload
-and preparation pin; a changed goal leaves the proof, new goals, tasks and
-view placements are unbound, and a changed scored Physics payload needs an
-entry with its successor record in
-`scripts/config/w1-scored-payload-successors.json`. See the decisions of
-30 November at the top of `AGENTS.md`.
+and preparation pin; a changed goal leaves the proof, new goals and tasks and
+placements of new goals are unbound, but placing an already indexed goal in
+another frozen view still changes a checked set; a changed scored Physics
+payload needs an entry in `scripts/config/w1-scored-payload-successors.json`
+naming a JSON record of that task's previous and current payload digest. A
+package that adds a Physics goal updates in that test only present-state
+literals (semantic-kind ledger and `EXPECTED_COUNTS`, atomicity and atlas
+expectations where they apply) and rebuilds the K4 receipt by its function.
+See the decisions of 30 November at the top of `AGENTS.md`.
 
 **Section selection of a plan (26 November 2026, issue #216).** A learning
 plan belongs to one subject. The complete selection of a section is the

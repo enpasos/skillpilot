@@ -164,15 +164,35 @@ proposed by the agents with the measurement of the Hessian gap that day.
    checked there against the receipts' aggregate hashes) holds a digest per
    Physics and Mathematics goal row, per semantic-kind decision, per scored
    Physics payload and per chained preparation pin. A goal with its digest
-   keeps the receipt statements, a changed goal has left the proof, and new
-   goals, tasks and view placements are unbound. A changed scored Physics
-   payload needs an entry naming its successor record in
-   `scripts/config/w1-scored-payload-successors.json`. The receipts stay
-   verified byte for byte, no live input file is hashed, the 51 `CQR-104`
-   metrics are still compared with current values, the accepted-warnings
-   registry keeps its prefix and its three W1 row digests without a total,
-   and the replay of the sealed applicability verifier has ended. The index
-   is immutable evidence.
+   keeps the receipt statements (an unchanged goal also keeps its normalized
+   digest), a changed goal has left the proof, and new goals and tasks are
+   unbound. A witness edge (`requires`, `contains`) of a retained claim is
+   checked on the live graph; a missing one takes that claim out of the proof
+   by name. The target and support sets of the 72 frozen views are compared
+   on the goals of the index: placing a new goal anywhere is unbound, but
+   placing an already indexed goal in another frozen view, or removing one,
+   still changes a checked set. A changed scored Physics payload needs an
+   entry in `scripts/config/w1-scored-payload-successors.json` naming a JSON
+   successor record with that task's previous and current payload digest.
+   The receipts stay verified byte for byte, no live input file is hashed,
+   the 51 `CQR-104` metrics are still compared with current values, the
+   accepted-warnings registry keeps its prefix and its three W1 row digests
+   without a total, and the replay of the sealed applicability verifier has
+   ended. The two sealed verifiers of the force tasks
+   (`physics-e2-forces-20261126-w1`: `assessments/v5/verify-current.mts`,
+   `routes/applicability/check-current.kb5-kg4.mts`) stay unchanged and bound
+   but are no longer run, because they bind 877 ledger rows and 90 views;
+   the test checks the same statements for the two tasks itself (offers in
+   the sealed source views, compiled jurisdictions, exact warning, registry
+   row, countermodels, released payload) and keeps their present-state rules
+   without totals (every semantic-kind fingerprint current, no unaccepted
+   Physics warning). A package that adds a Physics goal therefore updates in
+   this test only present-state literals: the semantic-kind ledger with its
+   counts and `EXPECTED_COUNTS`; the atomicity records, the atlas target and
+   navigation expectations and the counts 496 and 111 where the goal enters
+   them; outside it, the K4 receipt is rebuilt by its function
+   (`scripts/physics_arrow_applicability_review.ts`). The index is immutable
+   evidence.
 
 ## Product decisions of 29 November 2026: exams as a written test and the conversation language
 

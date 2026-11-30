@@ -82,6 +82,26 @@ export function readW1Rows(section: W1RowSection, rows: ReadonlyArray<Record<str
   return { kept, left, unbound: [...live.keys()].filter(id => !frozen.has(id)) }
 }
 
+/** A successor record is a JSON record that names the reviewed transition of
+ * one task: an object with its `goalId`, `previousExamDataSha256` (the frozen
+ * payload) and `currentExamDataSha256` (the reviewed payload), each the
+ * SHA-256 of JSON.stringify(examData), with or without a `sha256:` prefix. */
+export function recordsW1Transition(record: unknown, goalId: string, previous: string, current: string | null): boolean {
+  const bare = (value: unknown) => (typeof value === 'string' ? value.replace(/^sha256:/u, '') : value)
+  const stack = [record]
+  while (stack.length > 0) {
+    const node = stack.pop()
+    if (Array.isArray(node)) stack.push(...node)
+    else if (node !== null && typeof node === 'object') {
+      const row = node as Record<string, unknown>
+      if (row.goalId === goalId && bare(row.previousExamDataSha256) === previous
+        && (row.currentExamDataSha256 === null ? current === null : bare(row.currentExamDataSha256) === current)) return true
+      stack.push(...Object.values(row))
+    }
+  }
+  return false
+}
+
 export interface W1ScoredSuccessor {
   goalId: string
   frozenExamDataSha256: string
@@ -112,7 +132,10 @@ export function assertW1ScoredPayloads(
     assert.equal(entry.currentExamDataSha256, current, `${goalId}: successor entry names another current payload`)
     const record = readFileSync(resolve(repoRoot, entry.successorRecord.path))
     assert.equal(w1Digest(record), entry.successorRecord.sha256, `${goalId}: successor record bytes`)
-    assert(record.toString('utf8').includes(goalId), `${goalId}: successor record does not name the task`)
+    let parsed: unknown
+    try { parsed = JSON.parse(record.toString('utf8')) } catch { parsed = undefined }
+    assert(recordsW1Transition(parsed, goalId, digest, current),
+      `${goalId}: successor record does not record the reviewed transition of this task`)
     changed += 1
   }
   return { unchanged: frozen.length - changed, successors: changed, unbound: [...live.keys()].filter(id => !frozenById.has(id)).length }
