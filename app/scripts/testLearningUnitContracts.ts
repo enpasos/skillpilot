@@ -13,7 +13,7 @@ import {
   type UnitFinding, type UnitGraphGoal, type UnitGraphLandscape,
 } from './lib/learningUnitContracts'
 import { deriveRecognition } from './lib/learningUnitRecognition'
-import { deriveBoardOrder } from '../src/utils/boardOrder'
+import { deriveBoardOrder, type BoardOrderNode } from '../src/utils/boardOrder'
 import { assertLearningUnitAssessmentReview, readLearningUnitAssessmentSource } from './lib/learningUnitAssessmentSource'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
@@ -264,7 +264,7 @@ for (const fixture of fixtures.cases) {
     const scopeOf = (unitId: string): string[] => [...ownOf(unitId), ...childrenOf(unitId).flatMap((child) => scopeOf(child.id))]
     let pairs = 0, modelled = 0, implied = 0
     for (const board of courseUnits) {
-      const nodes = [...childrenOf(board.id).map((child) => ({ id: child.id, goalIds: scopeOf(child.id) })), ...ownOf(board.id).map((id) => ({ id }))]
+      const nodes: BoardOrderNode[] = [...childrenOf(board.id).map((child) => ({ id: child.id, goalIds: scopeOf(child.id) })), ...ownOf(board.id).map((id) => ({ id }))]
       const openings = ownOf(board.id).filter((id) => courseGraph.kind(key(id)) === 'orientation')
       const order = deriveBoardOrder({ nodes, openingId: openings[0],
         after: childrenOf(board.id).flatMap((child) => child.after.map((previous) => ({ unit: child.id, after: previous }))),

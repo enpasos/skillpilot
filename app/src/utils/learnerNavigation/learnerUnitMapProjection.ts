@@ -1,4 +1,5 @@
 import { isOrientationGoal, type UiGoal } from '../../goalTypes'
+import { deriveBoardOrder } from '../boardOrder'
 import { deriveLearningUnitHierarchy } from '../learningUnitHierarchy'
 import { getAudienceGoalTitle } from '../treeProjectionRuntime'
 import { createLearnerRequirementResolver, learnerMapEntryKind, learnerMapRootId,
@@ -30,6 +31,9 @@ export interface LearnerMapMemberUnit {
   parentKey?: string
   /** Its place among its sibling units (contract 1.2 `order`); without it the present tree order holds. */
   order?: number
+  /** A unit of a course that declares every atomic goal in exactly one learning unit: its board draws
+   * exactly its modelled order (Graph Definition §11.5, `deriveBoardOrder`). */
+  boardOrder?: boolean
 }
 
 export interface LearnerUnitMapProjectionInput extends LearnerMapProjectionInput {
@@ -696,6 +700,43 @@ export function buildLearnerUnitMapProjection(input: LearnerUnitMapProjectionInp
     target.requires = [...new Set(target.requires)]
   }
 
+  // The board of a course unit draws exactly its modelled order (Graph Definition §11.5): the Hasse
+  // diagram of the order that the declared `after`, the lifted demand and the opening rule generate.
+  // An arrow that follows from a longer path is dropped. Order between a child unit and an own goal is
+  // drawn like the declared order; the opening leads to the nodes nothing else precedes, on a board with
+  // child units only, and never to a deck, which has no place in the order yet. Demand against the
+  // declared order keeps its backward mark. A board with a cycle has no such order and keeps every arrow.
+  const boardOrderKeys = new Set(memberUnits.filter(unit => unit.boardOrder).map(unit => unit.key))
+  for (const [key, boardId] of unitEntryIdByKey) {
+    if (!boardOrderKeys.has(key) || !memberUnitEntryIds.has(boardId)) continue
+    const board = entries[boardId]
+    const relations = scopeRelations[boardId] ?? []
+    const forward = relations.filter(relation => !relation.backward)
+    const opening = unitOpeningIds[boardId]
+    const order = deriveBoardOrder({
+      nodes: board.children!.map(id => ({ id })),
+      after: forward.filter(relation => relation.unitOrder === 'declared').map(relation => ({ unit: relation.target, after: relation.source })),
+      demand: forward.filter(relation => relation.unitOrder !== 'declared' || relation.provenance.length > 0),
+      ...(opening !== undefined ? { openingId: opening } : {}),
+    })
+    if (order.cycles.length) continue
+    const modelled = new Set(order.hasse.map(edge => `${edge.source}\u0000${edge.target}`))
+    const isUnit = (id: string) => entries[id].kind === 'unit'
+    const drawn = relations.filter(relation => relation.backward || modelled.has(`${relation.source}\u0000${relation.target}`))
+      .map((relation): LearningMapRelation => !relation.backward && !relation.unitOrder && isUnit(relation.source) !== isUnit(relation.target)
+        ? { ...relation, unitOrder: 'lifted' } : relation)
+    if (opening !== undefined && board.orientationGoalId === opening) {
+      for (const edge of order.hasse) {
+        if (edge.kinds.length === 1 && edge.kinds[0] === 'opening' && entries[edge.target].kind !== 'memory') {
+          drawn.push({ source: opening, target: edge.target, kind: 'unitEntry', provenance: [] })
+        }
+      }
+    }
+    if (drawn.length) scopeRelations[boardId] = drawn
+    else delete scopeRelations[boardId]
+    board.boardOrder = true
+  }
+
   // A removed cluster or a merged tree node still leads to the board that holds its content.
   for (const [alias, owner] of aliasOwner) {
     if (!entries[alias] && entryPaths[owner]) entryPaths[alias] = [...entryPaths[owner], alias]
@@ -829,7 +870,8 @@ export function filterLearnerUnitMapToSubjects(fixture: LearnerUnitMapFixture, s
           for (let depth = 1; depth < boardPath.length; depth++) addContext(boardPath[depth - 1], boardPath[depth], { ...requirement, sourceGoalIds: hidden })
         }
       }
-      if (sourceKept && (provenance.length || relation.unitOrder === 'declared')) {
+      // A declared order and the opening's arrow on the board of a course unit carry no demand of their own.
+      if (sourceKept && (provenance.length || relation.unitOrder === 'declared' || relation.kind === 'unitEntry')) {
         ;(scopeRelations[scopeId] ??= []).push({ ...relation, provenance })
       }
     }

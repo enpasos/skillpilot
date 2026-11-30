@@ -14,6 +14,8 @@ import Elk from 'elkjs/lib/elk.bundled.js'
 import { isFlashcardDeckGoal } from '../src/utils/srsTags'
 import { getOutsideConnections } from '../src/components/learningUnitMap/outsideConnections'
 import { defaultMapScopePath } from '../src/components/learningUnitMap/mapEntryPath'
+import { getLearningScopeRelations } from '../src/components/learningUnitMap/scopeRelations'
+import { deriveBoardOrder } from '../src/utils/boardOrder'
 
 // Small hand-made learner trees: every cluster is a tree node, every leaf an atomic goal.
 const subjectA = 'subject-a'
@@ -494,11 +496,54 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
   assert.deepEqual(boards.map(parent => unitArrows(boardOf(parent)).length), [3, 6, 3, 4],
     'the course, Part I, Part II and Part III draw 3, 6, 3 and 4 unit arrows')
   const step = (parent: string, from: string, to: string) => findRelation(fixture, boardOf(parent), boardOf(from), boardOf(to))
+  const keyGoal = (shortKey: string) => (rawGoals as (RawGoal & { shortKey?: string })[]).find(item => item.shortKey === shortKey)!.id
   assert.equal(step('part-1', 'u3', 'u4')?.provenance.length, 0, 'an order step without demand is drawn without atomic provenance')
   assert(step('part-1', 'u1', 'u2')!.provenance.length > 0, 'a declared step carries the demand between its two units')
   assert.equal(step('part-1', 'u1', 'u4'), undefined, 'demand that the declared order implies draws no arrow of its own')
+  // The order of a board (rule E2, 30 November 2026): every board of the course draws exactly its modelled
+  // order, the Hasse diagram of the order that the declared `after`, the demand lifted from `requires` and
+  // the opening rule generate. The opening's arrows are drawn on a board with child units only, and never
+  // to a deck. The expectation is derived here from the course data, not from the map.
+  const pair = (edge: { source: string; target: string }) => `${edge.source} -> ${edge.target}`
+  const scopeOf = (unitId: string): string[] => [...ownedBy(unitId),
+    ...programUnits.filter(unit => unit.parentUnitId === unitId).flatMap(unit => scopeOf(unit.id))]
+  const drawnBy = (unitId: string) => getLearningScopeRelations(fixture, boardOf(unitId))
+  for (const unit of programUnits) {
+    const childUnits = programUnits.filter(child => child.parentUnitId === unit.id)
+    const own = [...ownedBy(unit.id)]
+    const openings = own.filter(id => course.goalIndexAll.get(id)!.semanticKind === 'orientation')
+    const order = deriveBoardOrder({
+      nodes: [...childUnits.map(child => ({ id: boardOf(child.id), goalIds: scopeOf(child.id) })), ...own.map(id => ({ id }))],
+      after: childUnits.flatMap(child => (child.after ?? []).map(previous => ({ unit: boardOf(child.id), after: boardOf(previous) }))),
+      requiresOf: id => course.goalIndexAll.get(id)!.requires, openingId: openings[0] })
+    assert.deepEqual(order.cycles, [], `${unit.id}: the board order has no cycle`)
+    const modelled = order.hasse.filter(edge => edge.kinds.join() !== 'opening'
+      || (childUnits.length > 0 && course.goalIndexAll.get(edge.target)?.nodeKind !== 'memory'))
+    assert.deepEqual(drawnBy(unit.id).map(pair).sort(), modelled.map(pair).sort(), `${unit.id}: the board draws exactly its modelled order`)
+    assert.equal(fixture.entries[boardOf(unit.id)].boardOrder, true)
+    for (const relation of drawnBy(unit.id)) {
+      const kinds = [relation.source, relation.target].map(id => fixture.entries[id].kind === 'unit')
+      assert.equal(relation.unitOrder, relation.kind === 'unitEntry' ? undefined : kinds[0] && kinds[1] ? 'declared' : kinds[0] !== kinds[1] ? 'lifted' : undefined,
+        `${unit.id}: ${pair(relation)} is the opening's arrow, declared order, order lifted from the goals, or a requirement between goals`)
+      assert.equal(relation.backward, undefined)
+    }
+  }
+  assert.deepEqual(boards.map(parent => drawnBy(parent).length), [4, 13, 10, 11],
+    'the course, Part I, Part II and Part III draw 4, 13, 10 and 11 arrows (14, 11 and 13 on the parts before the rule)')
+  // The four arrows the rule drops, each implied by the declared order and the arrow from a later unit.
+  const lifted = (parent: string, from: string, shortKey: string) => findRelation(fixture, boardOf(parent), boardOf(from), keyGoal(shortKey))
+  for (const [parent, implied, kept, shortKey] of [['part-1', 'u3', 'u5', 'linear-algebra-part-1-invertible-factor'],
+    ['part-2', 'u8', 'u9', 'linear-algebra-part-2-gram-schmidt-volume'], ['part-3', 'u11', 'u15', 'linear-algebra-part-3-long-run'],
+    ['part-3', 'u13', 'u15', 'linear-algebra-part-3-long-run']] as const) {
+    assert.equal(lifted(parent, implied, shortKey), undefined, `${parent}: ${implied} -> ${shortKey} follows from the order and is not drawn`)
+    assert.equal(lifted(parent, kept, shortKey)?.unitOrder, 'lifted', `${parent}: ${kept} -> ${shortKey} is the modelled step`)
+  }
+  assert.deepEqual(drawnBy('part-1').filter(relation => relation.kind === 'unitEntry').map(relation => relation.target), [boardOf('u1')],
+    'the opening of Part I leads to its first unit only: every other node follows something, and its deck has no place in the order')
+  assert.equal(drawnBy('u1').some(relation => relation.kind === 'unitEntry'), false, 'a board without child units draws no arrow from its opening')
+  assert.deepEqual(filterLearnerUnitMapToSubjects(fixture, new Set(fixture.subjectIds)).scopeRelations, fixture.scopeRelations,
+    'the subject filter keeps the modelled order of a course that stays')
   // The atomic detail stays available on request: the rails of a selected goal still list the implied demand.
-  const keyGoal = (shortKey: string) => (rawGoals as (RawGoal & { shortKey?: string })[]).find(item => item.shortKey === shortKey)!.id
   const subspaces = keyGoal('linear-algebra-u4-subspaces'), rowPicture = keyGoal('linear-algebra-u1-row-picture')
   assert(getOutsideConnections(fixture, boardOf('u4'), subspaces).needs.some(connection => connection.goalId === rowPicture && !connection.backward),
     'the rail of a goal in U4 names its prerequisite in U1')
@@ -715,6 +760,41 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
   assertArrowsAmongChildren(ordered, 'declared course order')
 }
 
+// The order of a board (rule E2): the board of a course unit draws the Hasse diagram of its order. Part P has
+// the opening, the child units A and B (B after A) and own goals: x requires a goal of A and a goal of B, the
+// exam requires nothing on the board, one deck requires x and one deck requires nothing.
+{
+  const courseId = 'course-with-board-order'
+  const node = (id: string, contains: string[] = [], requires: string[] = [], extra: Partial<UiGoal> = {}) => ({ ...goal(id, contains, requires, courseId), ...extra })
+  const deck = (id: string, requires: string[] = []) => node(id, [], requires, { nodeKind: 'memory', extendedData: { vocabularySource: `/data/${id}.json` } })
+  const project = (aRequires: string[]) => {
+    const course = tree([node('r-root', ['r-part'], [], { tags: ['root'] }), node('r-part', ['r-open', 'r-a', 'r-b', 'x', 'r-exam', 'r-deck', 'r-free-deck']),
+      node('r-open', [], [], { semanticKind: 'orientation' }), node('r-a', ['a']), node('r-b', ['b']), node('a', [], aRequires), node('b', [], ['a']),
+      node('x', [], ['a', 'b']), node('r-exam', [], [], { nodeKind: 'exam' }), deck('r-deck', ['x']), deck('r-free-deck')], ['r-root'])
+    const meta = { landscapeId: courseId, learningUnitCoverage: 'complete' as const, programUnits: [
+      { id: 'p', kind: 'learningUnit' as const, label: 'P', order: 0 }, { id: 'a', kind: 'learningUnit' as const, label: 'A', parentUnitId: 'p', order: 0 },
+      { id: 'b', kind: 'learningUnit' as const, label: 'B', parentUnitId: 'p', order: 1, after: ['a'] }],
+    goalPlacements: [['r-open', 'p'], ['x', 'p'], ['r-exam', 'p'], ['r-deck', 'p'], ['r-free-deck', 'p'], ['a', 'a'], ['b', 'b']]
+      .map(([goalId, unitId]) => ({ goalId, unitId, relation: 'own' as const })) }
+    const preview = deriveLearnerUnitMapPreview({ ...course, landscapeSources: [{ meta }], language: 'en' })
+    assert(preview.memberUnits.every(unit => unit.boardOrder), 'every unit of a course follows the board order')
+    const fixture = buildLearnerUnitMapProjection({ ...course, units: preview.units, after: preview.after, memberUnits: preview.memberUnits })
+    const board = fixture.unitEntryIds[`learning-unit:${courseId}:p`]
+    const title = (id: string) => fixture.entries[id].title
+    return { fixture, board, arrows: getLearningScopeRelations(fixture, board).map(relation => `${title(relation.source)}->${title(relation.target)} `
+      + `${relation.backward ? 'backward' : relation.unitOrder ?? relation.kind}`).sort() }
+  }
+  const sound = project([])
+  assert.deepEqual(sound.arrows, ['A->B declared', 'B->x lifted', 'r-open->A unitEntry', 'r-open->r-exam unitEntry', 'x->r-deck requirement'],
+    'A->x follows from A->B->x; the opening leads to the unit and the exam nothing precedes, not to the deck; authored demand of a deck is drawn')
+  assert.equal(sound.fixture.entries[sound.board].boardOrder, true)
+  assertArrowsAmongChildren(sound.fixture, 'board order')
+  // A goal of A that requires x closes a cycle A -> B -> x -> A: there is no order to reduce, the board keeps every arrow.
+  const cyclic = project(['x'])
+  assert.equal(cyclic.fixture.entries[cyclic.board].boardOrder, undefined)
+  assert.deepEqual(cyclic.arrows, ['A->B declared', 'A->x summary', 'B->x summary', 'x->A summary', 'x->r-deck requirement'])
+}
+
 // A course whose top level is one declared unit opens on that unit's board: the root would show a
 // single box. The breadcrumb keeps the root above it, and going up still reaches the root.
 {
@@ -784,5 +864,6 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
 console.log('Learner unit map projection passed: units and goals only, unequal depth, removed clusters, merged keys, '
   + 'subject filter, arrows among children, declared/derived/backward order, bad after, preparation, member units, '
   + 'courses with declared units, nested declared units with their order, declared course unit order (after), '
+  + 'the modelled order of course boards (rule E2), '
   + 'the start board of a course with one top-level unit, '
   + 'course deck practice and deck recognition.')

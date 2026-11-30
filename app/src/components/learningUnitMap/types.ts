@@ -55,11 +55,13 @@ export interface LearningMapRelation {
   kind: 'requirement' | 'summary' | 'unitEntry' | 'guidedStudy' | 'studyRecommendation'
   provenance: LearningMapRequirement[]
   /**
-   * Unit map only, between two child units of one unit: `declared` follows an
+   * Unit map only. Between two child units of one unit: `declared` follows an
    * `after` (target lies after source); `derived` stems from goal demand that
-   * no `after` covers yet. Absent for every other relation.
+   * no `after` covers yet. Between a child unit and an own goal of the board's
+   * unit, on the board of a course unit: `lifted` is their order, derived from
+   * the demand between their goals. Absent for every other relation.
    */
-  unitOrder?: 'declared' | 'derived'
+  unitOrder?: 'declared' | 'derived' | 'lifted'
   /** Unit map only: demand against the declared order (Rückgriff). The source lies after the target. */
   backward?: true
 }
@@ -75,6 +77,10 @@ export interface LearningMapEntry {
   /** Unit map only: the order of `children` is declared (contract 1.2 `order` and nesting of learning
    * units); the layout and the goal tree follow it (`declaredChildOrderRelations`). */
   declaredChildOrder?: true
+  /** Unit map only: the board of a course unit. Its relations are exactly its modelled order (the Hasse
+   * diagram of `deriveBoardOrder`: declared order, lifted demand, opening first), the opening's arrows
+   * included, so that nothing is added when the board is drawn. */
+  boardOrder?: true
   guidedStudyOrder?: readonly string[]
   studyRecommendations?: readonly UnitStudyRecommendation[]
   individualAssessmentOffers?: readonly { targetGoalId: string; assessmentGoalId: string }[]

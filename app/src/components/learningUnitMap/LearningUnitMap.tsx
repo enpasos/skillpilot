@@ -371,9 +371,11 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
     const relationSource = edge.reversed ? edge.target : edge.source
     const relationTarget = edge.reversed ? edge.source : edge.target
     const relation = relationByEndpoints.get(`${relationSource}\u0000${relationTarget}`)
-    // Unit maps only: a declared order is solid, demand against it (Rückgriff) is red and dotted.
+    // Unit maps only: the order (declared between units, or lifted from the goals between a unit and
+    // an own goal of the board) is solid, demand against it (Rückgriff) is red and dotted.
     const backward = !!relation?.backward
-    const declared = relation?.unitOrder === 'declared'
+    const lifted = relation?.unitOrder === 'lifted'
+    const declared = relation?.unitOrder === 'declared' || lifted
     const guided = relation?.kind === 'unitEntry' || relation?.kind === 'guidedStudy'
     const recommended = relation?.kind === 'studyRecommendation'
     const color = backward ? highlighted ? '#b42318' : '#d4553a' : highlighted ? '#2870b0' : declared ? '#6f8193' : '#9aa4ae'
@@ -393,6 +395,8 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
         : guided ? `${language === 'en' ? 'Guided learning' : 'Geführter Lernweg'}: ${sourceTitle} → ${targetTitle}` : backward ? language === 'en'
         ? `Backward dependency: ${targetTitle} needs goals from ${sourceTitle}, which comes later`
         : `Rückgriff: ${targetTitle} braucht Ziele aus ${sourceTitle}, das erst danach kommt`
+        : lifted ? language === 'en' ? `${targetTitle} comes after ${sourceTitle} (order from the goals' prerequisites)`
+          : `${targetTitle} kommt nach ${sourceTitle} (Reihenfolge aus den Voraussetzungen der Lernziele)`
         : declared ? language === 'en' ? `${targetTitle} comes after ${sourceTitle} (declared order)`
           : `${targetTitle} kommt nach ${sourceTitle} (erklärte Reihenfolge)`
           : relation?.unitOrder === 'derived' ? language === 'en'
@@ -405,6 +409,10 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
   }) ?? [], [activeLayout, fixture, selectedId, relationByEndpoints, language])
   const unitOrderRelations = scopeRelations.some(relation => relation.unitOrder || relation.backward)
   const backwardCount = scopeRelations.filter(relation => relation.backward).length
+  // The board of a course unit draws its modelled order: one solid kind, and dashed arrows only where they occur.
+  const modelledOrder = !!scope.boardOrder
+  const dashedRelations = !modelledOrder || scopeRelations.some(relation => relation.kind === 'summary' && !relation.backward
+    && relation.unitOrder !== 'declared' && relation.unitOrder !== 'lifted')
 
   useEffect(() => {
     if (!active) return
@@ -549,12 +557,15 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
           </div>
           <div className="lum-map-footer">
             {unitOrderRelations && <span className="lum-order-legend" data-testid="learning-map-order-legend">
-              <span title={label('Zwischen zwei Einheiten zeigt ein durchgezogener Pfeil die erklärte Reihenfolge: Die eine Einheit kommt nach der anderen.',
-                'Between two units, a solid arrow shows the declared order: one unit comes after the other.')}>
-                <i className="lum-legend-line lum-legend-line--declared" />{label('erklärte Reihenfolge', 'declared order')}</span>
-              <span title={label('Lernziele am Ende des Pfeils brauchen Lernziele an seinem Anfang. Zwischen zwei Einheiten ist dafür noch keine Reihenfolge erklärt.',
+              {modelledOrder ? <span title={label('Ein durchgezogener Pfeil zeigt die Reihenfolge: Was an seinem Ende steht, kommt nach dem, was an seinem Anfang steht. Zwischen zwei Einheiten ist sie erklärt, sonst folgt sie aus den Voraussetzungen der Lernziele. Pfeile, die sich aus anderen ergeben, sind nicht gezeichnet.',
+                'A solid arrow shows the order: what stands at its end comes after what stands at its start. Between two units it is declared, otherwise it follows from the prerequisites of the goals. Arrows that follow from others are not drawn.')}>
+                <i className="lum-legend-line lum-legend-line--declared" />{label('Reihenfolge', 'order')}</span>
+                : <span title={label('Zwischen zwei Einheiten zeigt ein durchgezogener Pfeil die erklärte Reihenfolge: Die eine Einheit kommt nach der anderen.',
+                  'Between two units, a solid arrow shows the declared order: one unit comes after the other.')}>
+                  <i className="lum-legend-line lum-legend-line--declared" />{label('erklärte Reihenfolge', 'declared order')}</span>}
+              {dashedRelations && <span title={label('Lernziele am Ende des Pfeils brauchen Lernziele an seinem Anfang. Zwischen zwei Einheiten ist dafür noch keine Reihenfolge erklärt.',
                 'Goals at the end of the arrow need goals at its start. Between two units, no order has been declared for this yet.')}>
-                <i className="lum-legend-line lum-legend-line--derived" />{label('Bedarf der Lernziele', 'need of the goals')}</span>
+                <i className="lum-legend-line lum-legend-line--derived" />{label('Bedarf der Lernziele', 'need of the goals')}</span>}
               {backwardCount > 0 && <span className="lum-legend-backward" title={label('Früheres braucht Späteres: Ein Ziel braucht ein Ziel aus einer Einheit, die nach seiner eigenen Einheit kommt.', 'Earlier needs later: a goal needs a goal from a unit that comes after its own unit.')}>
                 <i className="lum-legend-line lum-legend-line--backward" />{backwardCount} {label(backwardCount === 1 ? 'Rückgriff' : 'Rückgriffe', backwardCount === 1 ? 'backward dependency' : 'backward dependencies')}</span>}
             </span>}
