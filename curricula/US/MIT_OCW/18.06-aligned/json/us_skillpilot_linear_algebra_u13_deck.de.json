@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 2,
+  "deckId": "us_skillpilot_linear_algebra_u13",
+  "title": "Ähnliche Matrizen, jordansche Normalform und SVD abrufen",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "cards": [
+    {
+      "id": "37c2abaa-5a91-539f-9542-11963a64828b",
+      "front": "Wann sind zwei quadratische Matrizen $A$ und $B$ ähnlich, und was haben sie gemeinsam?",
+      "back": "Wenn $B = M^{-1}AM$ für ein invertierbares $M$ gilt. Sie haben dasselbe charakteristische Polynom, also dieselben Eigenwerte mit denselben Vielfachheiten, dieselbe Spur und dieselbe Determinante. Zu jedem Eigenwert haben sie gleich viele unabhängige Eigenvektoren. Ein Eigenvektor $\\mathbf{x}$ von $A$ liefert den Eigenvektor $M^{-1}\\mathbf{x}$ von $B$.",
+      "originGoalIds": [
+        "f68f1b8d-60e7-555a-bb34-580c7b49fd15"
+      ],
+      "tags": [
+        "goal:f68f1b8d-60e7-555a-bb34-580c7b49fd15"
+      ]
+    },
+    {
+      "id": "7e11e05a-e35d-53b9-9208-3f30767b801f",
+      "front": "Wie verbindest du zwei $n \\times n$-Matrizen mit denselben $n$ paarweise verschiedenen Eigenwerten?",
+      "back": "Diagonalisiere beide mit den Eigenwerten in derselben Reihenfolge: $S_A^{-1}AS_A = \\Lambda = S_B^{-1}BS_B$. Dann liefert $M = S_AS_B^{-1}$ die Gleichung $B = M^{-1}AM$. Prüfe sie anhand von $AM = MB$ und $\\det M \\neq 0$.",
+      "originGoalIds": [
+        "f68f1b8d-60e7-555a-bb34-580c7b49fd15"
+      ],
+      "tags": [
+        "goal:f68f1b8d-60e7-555a-bb34-580c7b49fd15"
+      ]
+    },
+    {
+      "id": "7eed5b78-5912-594d-8dff-d65a75e7f55c",
+      "front": "Was ist ein Jordan-Block, und was sagt die Anzahl der Blöcke zu einem Eigenwert $\\lambda$ aus?",
+      "back": "Ein Jordan-Block hat $\\lambda$ auf seiner Diagonalen, $1$ jeweils direkt darüber und $0$ an allen übrigen Stellen. Er hat genau einen unabhängigen Eigenvektor. Die Anzahl der Blöcke zu $\\lambda$ ist die Anzahl unabhängiger Eigenvektoren, also $n$ minus dem Rang von $A - \\lambda I$. Die Summe der Blockgrößen ist die Vielfachheit von $\\lambda$.",
+      "originGoalIds": [
+        "9e355811-8844-5b31-a4a7-f79d88dadf5b"
+      ],
+      "tags": [
+        "goal:9e355811-8844-5b31-a4a7-f79d88dadf5b"
+      ]
+    },
+    {
+      "id": "c2ba42f3-864d-51ac-b4b7-be2977d87dee",
+      "front": "Welche $2 \\times 2$-Matrizen mit dem doppelten Eigenwert $\\lambda$ sind zueinander ähnlich, und wie stellst du für eine von ihnen $M$ auf?",
+      "back": "Die Matrix $\\lambda I$ ist nur zu sich selbst ähnlich. Jede andere hat einen unabhängigen Eigenvektor und ist zu $J_2(\\lambda)$ ähnlich, mit zweimal $\\lambda$ auf der Diagonalen und $1$ darüber. Mit $N = A - \\lambda I$, einem Vektor $\\mathbf{x}_2$ mit $N\\mathbf{x}_2 \\neq \\mathbf{0}$ und $\\mathbf{x}_1 = N\\mathbf{x}_2$ liefert die Matrix $M = \\begin{bmatrix} \\mathbf{x}_1 & \\mathbf{x}_2 \\end{bmatrix}$ die Gleichung $AM = MJ_2(\\lambda)$.",
+      "originGoalIds": [
+        "9e355811-8844-5b31-a4a7-f79d88dadf5b"
+      ],
+      "tags": [
+        "goal:9e355811-8844-5b31-a4a7-f79d88dadf5b"
+      ]
+    },
+    {
+      "id": "aa947177-c6a8-51d0-b586-cbaf4c234d93",
+      "front": "Wie findest du die Singulärwerte und Singulärvektoren von $A$, und warum verwendest du $\\mathbf{u}_i = A\\mathbf{v}_i/\\sigma_i$?",
+      "back": "Wähle Orthonormalvektoren $\\mathbf{v}_i$ als Eigenvektoren von $A^{\\mathrm T}A$ mit den Eigenwerten $\\sigma_i^2$ und die positiven Wurzeln $\\sigma_i$. Die Vektoren $\\mathbf{u}_i = A\\mathbf{v}_i/\\sigma_i$ für $\\sigma_i > 0$ sind orthonormal, weil $\\mathbf{u}_i^{\\mathrm T}\\mathbf{u}_j = \\sigma_j\\mathbf{v}_i^{\\mathrm T}\\mathbf{v}_j/\\sigma_i$ gilt. Sie erfüllen $A\\mathbf{v}_i = \\sigma_i\\mathbf{u}_i$. Ein unabhängig bestimmter Eigenvektor von $AA^{\\mathrm T}$ kann das falsche Vorzeichen haben. Bei mehrfachen Singulärwerten kann er im gemeinsamen Eigenraum auch in eine andere Richtung zeigen.",
+      "originGoalIds": [
+        "dc750adf-de41-529b-8eb0-cd96d85253dc"
+      ],
+      "tags": [
+        "goal:dc750adf-de41-529b-8eb0-cd96d85253dc"
+      ]
+    },
+    {
+      "id": "5a294601-aba5-5cf9-bbb7-e73f1f3bcd06",
+      "front": "Welche Basen liefert die vollständige Singulärwertzerlegung einer $m \\times n$-Matrix vom Rang $r$, und in welche Summanden zerfällt $A$?",
+      "back": "Orthonormalbasen $\\mathbf{v}_1, \\dots, \\mathbf{v}_r$ des Zeilenraums, $\\mathbf{v}_{r+1}, \\dots, \\mathbf{v}_n$ des Nullraums, $\\mathbf{u}_1, \\dots, \\mathbf{u}_r$ des Spaltenraums und $\\mathbf{u}_{r+1}, \\dots, \\mathbf{u}_m$ des linken Nullraums. Dann gilt $A = U\\Sigma V^{\\mathrm T} = \\sigma_1\\mathbf{u}_1\\mathbf{v}_1^{\\mathrm T} + \\dots + \\sigma_r\\mathbf{u}_r\\mathbf{v}_r^{\\mathrm T}$ mit $\\Sigma$ der Größe $m \\times n$.",
+      "originGoalIds": [
+        "099771da-10b1-57e1-9948-019c9341be2f"
+      ],
+      "tags": [
+        "goal:099771da-10b1-57e1-9948-019c9341be2f"
+      ]
+    }
+  ]
+}
