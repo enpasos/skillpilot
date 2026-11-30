@@ -3012,7 +3012,7 @@ Rules:
 * Commit the curriculum, publication configuration, reviewed source bindings,
   visualization sources and renderer, not the generated publications under
   `app/public/lernzielbuch/`. `npm --prefix app run build:goal-books` generates
-  the registered PDFs (five subjects in
+  the registered PDFs (six books in
   `app/src/utils/goalBookPublicationRegistry.ts`), BookModels, source indexes, render manifests and
   publication index before application packaging. CI shares one verified
   publication artifact across jobs; neither missing output nor a stale cache
@@ -3032,6 +3032,34 @@ Rules:
   build.
 * Never clip, truncate, silently shrink, or continue a goal onto a second page.
   A layout overflow names the affected goal and fails closed.
+* Edition `unit-chapters-v1` (Product Owner, 30 November 2026; model 1.2,
+  `contracts/goal-book/v1/goal-book-model-1.2.schema.json`; renderer
+  `app/scripts/goalBookUnitRenderer.ts`, render manifest v3) is the book of a
+  course whose own data declares every atomic goal in exactly one learning unit
+  (the learner map's test, fail-closed; never a list of courses). Its chapters
+  are the declared units at any depth in their `order`; a unit's promise and
+  opening introduce its chapter, then come the own goals a child unit requires,
+  the child units, and the remaining own goals. Understanding goals and
+  released assessments get a page each (covered goals, points, pass mark and
+  task, never the solution; a draft assessment gets none); decks wait for a
+  later edition. In this edition only, a goal or assessment page continues onto
+  as many A4 pages as its text needs, the image row on its first page only and
+  the title repeated as a running header ("continued"). The Gymnasium books keep
+  one page per goal. Linear Algebra (`us-linear-algebra-mit-1806-aligned`) is
+  the first, registered in review mode; its lecture passages print with their
+  provider and licence and a derived notice that they are not part of the book.
+  A chapter introduction also lists the sectioned practice links of its unit's
+  structure node, never a solution link: for the course its final review
+  (Lecture 34 and the problems of the 2010 final exam). No printed link leads
+  to a URL the course designates as a solution, and a link in a goal text or
+  task must be material the book prints with provider and licence; the notice
+  counts every printed link. A draft assessment gets no page and no page names
+  it; points may be fractional. Every unit keeps its chapter, also one with only
+  its introduction, and a goal of another subject links into that subject's
+  book in its edition. The publication gate binds the render manifest to the
+  model's figures and re-measures the narrowing of formulas and tables in the
+  rendering browser (Playwright's full Chromium, not its headless shell),
+  allowing one percentage point.
 * Keep detailed didactic coverage in separate bilingual, fingerprint-bound goal
   evidence profiles. AI output can create review candidates only; current human
   approval is required before a profile may become authoritative.

@@ -289,4 +289,12 @@ export const buildGoalBookOriginalSources = (
   return index
 }
 
+/** A course without official curriculum documents: an empty citation list for every page. */
+export const emptyGoalBookOriginalSources = (
+  model: { book: { id: string }; digest: string; pages: ReadonlyArray<{ goalId: string }> },
+): GoalBookOriginalSourcesIndex => ({
+  schemaVersion: '1.0.0', bookId: model.book.id, bookDigest: model.digest,
+  documents: [], evidence: [], goals: Object.fromEntries(model.pages.map(({ goalId }) => [goalId, []])),
+})
+
 export const serializeGoalBookOriginalSources = (index: GoalBookOriginalSourcesIndex): string => `${JSON.stringify(index)}\n`

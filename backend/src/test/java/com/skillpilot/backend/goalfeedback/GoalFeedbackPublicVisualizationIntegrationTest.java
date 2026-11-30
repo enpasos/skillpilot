@@ -1,6 +1,8 @@
 package com.skillpilot.backend.goalfeedback;
 
+import static java.nio.charset.StandardCharsets.UTF_8;
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -140,6 +142,61 @@ class GoalFeedbackPublicVisualizationIntegrationTest {
     }
 
     @Test
+    void acceptsCourseLengthGoalTextsAndVectorFiguresUpToTheBrowserLimit() throws Exception {
+        String bookId = "goal-feedback-course-figure-test";
+        String modelUrl = "/lernzielbuch/goal-feedback-course-figure-test.book-model.json";
+        String figureUrl = "/assets/goal-visualizations/test/course-figure.svg";
+        byte[] figure = ("<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 10 10\">"
+                + "<line x1=\"0\" y1=\"0\" x2=\"10\" y2=\"10\" stroke=\"black\"/></svg>").getBytes(UTF_8);
+        // The browser's goal-book reader accepts 20,000 characters; two course goals have more than 8,000.
+        String description = "A".repeat(GoalFeedbackPublicationRegistry.MAX_DESCRIPTION_LENGTH);
+        assertThat(GoalFeedbackPublicationRegistry.MAX_DESCRIPTION_LENGTH).isEqualTo(20_000);
+
+        GoalFeedbackPublicationRegistry registry = registry(bookId, modelUrl, figureUrl, figure, description);
+        registry.afterPropertiesSet();
+        LinkBinding binding = new LinkBinding(
+                bookId, EDITION, GOAL_ID, GOAL_FINGERPRINT, PAGE_FINGERPRINT, MODEL_DIGEST, 1);
+        assertThat(registry.resolve(binding).orElseThrow().goal().description()).isEqualTo(description);
+        GoalFeedbackPublicationRegistry.VisualizationAsset asset = registry
+                .resolvePublicVisualization(sha256(figure).substring("sha256:".length()))
+                .orElseThrow();
+        assertThat(asset.mediaType()).isEqualTo("image/svg+xml");
+        assertThat(asset.bytes()).isEqualTo(figure);
+
+        // The static index loads in the constructor: a longer text stops the start, as before for 8,000.
+        assertThatThrownBy(() -> registry(bookId, modelUrl, figureUrl, figure, description + "A"))
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("description");
+        assertThatThrownBy(() -> registry(bookId, modelUrl,
+                        "/assets/goal-visualizations/test/course-figure.gif", figure, "Short text."))
+                .isInstanceOf(IllegalStateException.class)
+                .hasMessageContaining("media type");
+    }
+
+    private GoalFeedbackPublicationRegistry registry(
+            String bookId, String modelUrl, String imageUrl, byte[] imageBytes, String description) throws Exception {
+        byte[] modelBytes = modelBytes(bookId, imageUrl, imageBytes, description);
+        byte[] indexBytes = indexBytes(bookId, modelUrl, modelBytes);
+        ResourceLoader resources = new DefaultResourceLoader(getClass().getClassLoader()) {
+            @Override
+            public Resource getResource(String location) {
+                if ("classpath:static/lernzielbuch/index.json".equals(location)) {
+                    return new ByteArrayResource(indexBytes, "course figure test index");
+                }
+                if (("classpath:static" + modelUrl).equals(location)) {
+                    return new ByteArrayResource(modelBytes, "course figure test model");
+                }
+                if (("classpath:static" + imageUrl).equals(location)) {
+                    return new ByteArrayResource(imageBytes, "course figure test image");
+                }
+                return super.getResource(location);
+            }
+        };
+        return new GoalFeedbackPublicationRegistry(
+                objectMapper, canonicalJson, resources, jdbc, transactionManager, "https://skillpilot.com");
+    }
+
+    @Test
     void acceptsAndPreservesThePreviouslyPublishedNoticeVersionForCachedForms() throws Exception {
         JsonNode index;
         try (var input = new ClassPathResource("static/lernzielbuch/index.json").getInputStream()) {
@@ -188,9 +245,13 @@ class GoalFeedbackPublicVisualizationIntegrationTest {
     }
 
     private byte[] modelBytes() throws Exception {
+        return modelBytes(BOOK_ID, IMAGE_URL, IMAGE_BYTES, "Die lernende Person kann das Testziel nachvollziehen.");
+    }
+
+    private byte[] modelBytes(String bookId, String imageUrl, byte[] imageBytes, String description) throws Exception {
         ObjectNode model = objectMapper.createObjectNode();
         ObjectNode book = model.putObject("book");
-        book.put("id", BOOK_ID);
+        book.put("id", bookId);
         book.put("title", "Lernzielbuch-Visualisierungstest");
         book.put("locale", "de-DE");
         book.put("pageCount", 1);
@@ -200,14 +261,14 @@ class GoalFeedbackPublicVisualizationIntegrationTest {
         page.put("pageNumber", 1);
         page.put("goalId", GOAL_ID);
         page.put("title", "Testziel");
-        page.put("description", "Die lernende Person kann das Testziel nachvollziehen.");
+        page.put("description", description);
         page.putArray("breadcrumbs").add("Testkapitel");
         ObjectNode visualization = page.putObject("visualization");
         visualization.put("resourceType", "image");
         visualization.put("title", "Visualisierung: Testziel");
-        visualization.put("url", IMAGE_URL);
+        visualization.put("url", imageUrl);
         visualization.put("altText", "Didaktische Visualisierung zum Testziel.");
-        visualization.put("originalDigest", sha256(IMAGE_BYTES));
+        visualization.put("originalDigest", sha256(imageBytes));
         visualization.put("qaStatus", "approved");
         visualization.put("approvedForPublication", true);
         page.put("goalFingerprint", GOAL_FINGERPRINT);
@@ -216,15 +277,19 @@ class GoalFeedbackPublicVisualizationIntegrationTest {
     }
 
     private byte[] indexBytes(byte[] modelBytes) throws Exception {
+        return indexBytes(BOOK_ID, MODEL_URL, modelBytes);
+    }
+
+    private byte[] indexBytes(String bookId, String modelUrl, byte[] modelBytes) throws Exception {
         ObjectNode index = objectMapper.createObjectNode();
         index.put("schemaVersion", 1);
         ObjectNode book = index.putArray("books").addObject();
-        book.put("bookId", BOOK_ID);
+        book.put("bookId", bookId);
         book.put("title", "Lernzielbuch-Visualisierungstest");
         book.put("locale", "de-DE");
         book.put("pageCount", 1);
         ObjectNode model = book.putObject("model");
-        model.put("url", MODEL_URL);
+        model.put("url", modelUrl);
         model.put("sha256", sha256(modelBytes));
         model.put("modelDigest", MODEL_DIGEST);
         book.putObject("pdf").put("renderManifestSha256", MANIFEST_DIGEST);

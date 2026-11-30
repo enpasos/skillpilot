@@ -120,9 +120,12 @@ public class GoalFeedbackPublicController {
                 .orElseThrow(() -> new ResponseStatusException(
                         HttpStatus.NOT_FOUND,
                         "Published visualization not found"));
+        // An image never needs scripts; the policy also keeps an SVG opened directly inert.
         return ResponseEntity.ok()
                 .cacheControl(VERSIONED_IMAGE_CACHE)
                 .eTag('"' + asset.digest() + '"')
+                .header("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; sandbox")
+                .header("X-Content-Type-Options", "nosniff")
                 .contentType(MediaType.parseMediaType(asset.mediaType()))
                 .body(asset.bytes());
     }

@@ -1,4 +1,4 @@
-import { goalBookDefinitionById } from './goalBookPublicationRegistry'
+import { goalBookDefinitionById, MAX_GOAL_BOOK_DESCRIPTION_LENGTH } from './goalBookPublicationRegistry'
 
 export const GOAL_BOOK_FEEDBACK_SCHEMA_URL =
   'https://skillpilot.com/schemas/goal-evidence/v2/goal-public-feedback.schema.json'
@@ -322,7 +322,7 @@ export const parseGoalBookFeedbackResolvedContext = (
   }
   if (!nonBlank(context.publicationManifestFingerprint, 71)
     || !SAFE_SHA256.test(context.publicationManifestFingerprint)) return null
-  if (!nonBlank(goal.title, 1_000) || !nonBlank(goal.description, 8_000)) return null
+  if (!nonBlank(goal.title, 1_000) || !nonBlank(goal.description, MAX_GOAL_BOOK_DESCRIPTION_LENGTH)) return null
   if (!Array.isArray(goal.breadcrumbs)
     || !goal.breadcrumbs.every((item) => nonBlank(item, 1_000))) return null
   let visualization: GoalBookFeedbackResolvedContext['goal']['visualization'] = null

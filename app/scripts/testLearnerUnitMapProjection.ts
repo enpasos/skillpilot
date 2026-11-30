@@ -361,6 +361,11 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
   assert(!learnerUnitMapSubjectIds([{ goals: delivered, meta: { ...meta,
     goalPlacements: [...meta.goalPlacements, { goalId: 'c-a', unitId: 'u1', relation: 'own' as const }] } }]).includes(courseId),
   'an atomic goal owned by two units disqualifies the course')
+  for (const [label, placement] of [['an own placement into a unit the course does not declare', { goalId: 'c-a', unitId: 'missing' }],
+    ['a placement of a goal the course does not deliver', { goalId: 'missing-goal', unitId: 'u1' }]] as const) {
+    assert(!learnerUnitMapSubjectIds([{ goals: delivered, meta: { ...meta,
+      goalPlacements: [...meta.goalPlacements, { ...placement, relation: 'own' as const }] } }]).includes(courseId), `${label} disqualifies the course`)
+  }
   assert(learnerUnitMapSubjectIds([{ goals: delivered.filter(item => item.id !== 'c-task'), meta: { ...meta,
     goalPlacements: meta.goalPlacements.filter(placement => placement.goalId !== 'c-task') } }]).includes(courseId),
   'a learner scope that leaves a goal and its placement out keeps the course on the map')

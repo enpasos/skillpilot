@@ -5,6 +5,7 @@ import {
   goalBookApplicabilityOptions,
   goalBookChapterDepths,
   goalBookExternalReferenceFromHash,
+  goalBookLinkedMaterialNotices,
   goalBookPageFromHash,
   parseGoalBookPublicationIndex,
   parseGoalBookRuntimeModel,
@@ -409,8 +410,9 @@ const publicationIndexFixture = {
     ['de-gym-chemie-bundesweit', 'Chemie'],
     ['de-gym-biologie-bundesweit', 'Biologie'],
     ['de-gym-wirtschaftswissenschaften-bundesweit', 'Wirtschaftswissenschaften'],
+    ['us-linear-algebra-mit-1806-aligned', 'Linear Algebra · aligned with MIT 18.06 (MIT OpenCourseWare)'],
   ].map(([bookId, title]) => ({
-    bookId, title, locale: 'de-DE', publicationMode: 'review', pageCount: 2,
+    bookId, title, locale: bookId.startsWith('us-') ? 'en-US' : 'de-DE', publicationMode: 'review', pageCount: 2,
     model: { url: `/lernzielbuch/${bookId}.book-model.json`, sha256: sha, modelDigest: sha },
     pdf: { url: `/lernzielbuch/${bookId}.pdf`, sha256: sha,
       renderManifestUrl: `/lernzielbuch/${bookId}.pdf.render-manifest.json`, renderManifestSha256: sha },
@@ -421,6 +423,7 @@ for (const [bookId, landscapeId] of [
   ['de-gym-chemie-bundesweit', 'c436b994-8f44-5134-b9f8-0c9f5d6a5ba0'],
   ['de-gym-biologie-bundesweit', '08a43a1b-d97e-522c-9dfa-c950a493364e'],
   ['de-gym-wirtschaftswissenschaften-bundesweit', '605bdaf6-32d5-56fd-8d92-5a80c2fd2901'],
+  ['us-linear-algebra-mit-1806-aligned', '3bdc6a37-9468-50ab-aee4-0a6180db477b'],
 ]) {
   assert.equal(selectGoalBookPublication(publicationIndex, `?book=${bookId}`).bookId, bookId)
   assert.equal(selectGoalBookPublication(publicationIndex, `?landscape=${landscapeId}`).bookId, bookId)
@@ -992,4 +995,79 @@ assert.throws(
   'external references stay bound to the canonical atlas origin and edition',
 )
 
-console.log('goal-book runtime tests passed')
+// Edition unit-chapters-v1 (model 1.2.0): chapters from declared learning units. The fixture
+// comes from the model builder in scripts/, outside the app's type check, hence the computed path.
+const unitFixtureModule = new URL('../../scripts/testGoalBookUnitChaptersModel.ts', import.meta.url).href
+const { unitChaptersFixtureModel, unitChaptersCrossSubjectFixtureModel } = await import(unitFixtureModule) as {
+  unitChaptersFixtureModel: () => unknown
+  unitChaptersCrossSubjectFixtureModel: () => unknown
+}
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const unitModel = () => JSON.parse(JSON.stringify(unitChaptersFixtureModel())) as Record<string, any>
+const unitRuntime = parseGoalBookRuntimeModel(unitModel())
+assert.equal(unitRuntime.schemaVersion, '1.2.0')
+assert.equal(unitRuntime.book.goalTextContinuation, true)
+assert.equal(unitRuntime.navigation.canonicalProjectionSource, undefined)
+assert.equal(unitRuntime.navigation.unitProjectionSource?.source, 'declared-learning-units-v1')
+assert.deepEqual(unitRuntime.chapters.map(({ chapterId, unitId, introduction }) => [chapterId, unitId, introduction?.opening?.goalId]),
+  [['unit:part', 'part', 'o-part'], ['unit:u1', 'u1', 'o-1']])
+assert.deepEqual(unitRuntime.pages.map(({ goalId, semanticKind }) => [goalId, semanticKind]), [
+  ['a-1', 'curricularAtomic'], ['a-2', 'curricularAtomic'], ['task', 'practiceAssessment'],
+  ['link', 'curricularAtomic'], ['exam', 'practiceAssessment'],
+])
+assert.deepEqual(unitRuntime.pages[2].assessment?.coveredGoals.map(({ pageNumber }) => pageNumber), [1, 2])
+assert.equal(unitRuntime.pages[0].linkedMaterial?.[0].provider, 'MIT OpenCourseWare')
+assert.deepEqual(unitRuntime.chapters.map(({ introduction }) => introduction?.practiceMaterial.map(({ title }) => title)),
+  [['Lecture 9 · Part review'], []], 'the part chapter carries its final review')
+assert.deepEqual(goalBookLinkedMaterialNotices(unitRuntime), [{ provider: 'MIT OpenCourseWare', license: 'CC BY-NC-SA 4.0' }])
+assert.equal(resolveGoalBookChapterProjection({
+  model: unitRuntime,
+  applicability: { jurisdiction: null, stage: null, durationModel: null, courseProfile: null },
+}).goalIds.length, 5, 'the read-only tree shows every page of a unit-chapters book')
+// eslint-disable-next-line @typescript-eslint/no-explicit-any
+const unitRefusals: Array<[string, (model: Record<string, any>) => void]> = [
+  ['a unit book names a view', (model) => { model.book.viewId = 'a-view' }],
+  ['a unit book without continuation', (model) => { delete model.book.goalTextContinuation }],
+  ['another edition in model 1.2', (model) => { model.book.edition = 'curricular-atomic-v1' }],
+  ['a view-based book claims continuation', (model) => { model.schemaVersion = '1.1.0' }],
+  ['a unit book binds a view source', (model) => { model.source.compositionViewPath = 'a-view.json' }],
+  ['a chapter without its introduction', (model) => { delete model.chapters[0].introduction }],
+  ['a chapter that names another unit', (model) => { model.chapters[1].unitId = 'part' }],
+  ['an assessment page without its assessment', (model) => { model.pages[2].assessment = null }],
+  ['an understanding page with an assessment', (model) => { model.pages[0].assessment = model.pages[2].assessment }],
+  ['a pass mark above the points', (model) => { model.pages[2].assessment.passingPoints = 99 }],
+  ['an assessment that covers a later page', (model) => {
+    model.pages[2].assessment.coveredGoals[0] = { goalId: 'link', title: 'Goal link', anchor: 'goal-link', pageNumber: 4 }
+  }],
+  ['a solution field on the assessment', (model) => { model.pages[2].assessment.solution = 'x = 7' }],
+  ['linked material outside HTTPS', (model) => { model.pages[0].linkedMaterial[0].url = 'http://ocw.mit.edu/' }],
+  ['linked material without its time range', (model) => { model.pages[0].linkedMaterial[0].sections = [] }],
+  ['a chapter without its review list', (model) => { delete model.chapters[0].introduction.practiceMaterial }],
+  ['a draft assessment', (model) => { model.pages[2].assessment.reviewStatus = 'draft' }],
+  ['a text that links material the book does not print', (model) => { model.pages[0].description += ' See https://example.org/notes.' }],
+  ['a task that links a solution', (model) => { model.pages[2].assessment.task += ' [Key](https://ocw.mit.edu/lecture-1/answers)' }],
+  ['a review link to solutions', (model) => { model.chapters[0].introduction.practiceMaterial[0].url = 'https://ocw.mit.edu/final_solutions.pdf' }],
+]
+for (const [label, change] of unitRefusals) {
+  const model = unitModel()
+  change(model)
+  assert.throws(() => parseGoalBookRuntimeModel(model), /nicht sicher gelesen/u, label)
+}
+// Fractional points are valid; a text may link the material the book prints.
+const fractional = unitModel()
+fractional.pages[2].assessment.passingPoints = 4.5
+fractional.pages[0].description += ' See [the lecture](https://ocw.mit.edu/lecture-1/).'
+assert.equal(parseGoalBookRuntimeModel(fractional).pages[2].assessment?.passingPoints, 4.5)
+// A goal of another subject opens in that subject's book, in its edition (curricular-atomic-v1), never in the course's.
+const crossSubject = JSON.parse(JSON.stringify(unitChaptersCrossSubjectFixtureModel())) as Record<string, any> // eslint-disable-line @typescript-eslint/no-explicit-any
+assert.equal(/edition=curricular-atomic-v1#goal-math-goal$/u.test(parseGoalBookRuntimeModel(crossSubject).pages[0].externalPrerequisites[0].canonicalUrl ?? ''), true)
+crossSubject.pages[0].externalPrerequisites[0].canonicalUrl = crossSubject.pages[0].externalPrerequisites[0].canonicalUrl
+  .replace('curricular-atomic-v1', 'unit-chapters-v1')
+assert.throws(() => parseGoalBookRuntimeModel(crossSubject), /nicht sicher gelesen/u, 'a cross-subject link in the course edition is refused')
+const longUnitText = unitModel()
+longUnitText.pages[0].description = 'x'.repeat(20_000)
+assert.equal(parseGoalBookRuntimeModel(longUnitText).pages[0].description.length, 20_000)
+longUnitText.pages[0].description += 'x'
+assert.throws(() => parseGoalBookRuntimeModel(longUnitText), /nicht sicher gelesen/u, 'the page text limit is 20,000 characters')
+
+console.log('goal-book runtime tests passed (view-based 1.1 and unit-chapters 1.2 books)')

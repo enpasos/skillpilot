@@ -21,6 +21,22 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 30. November 2026, 13:16 MEZ – Lernzielbuch für Kurse mit erklärten Einheiten, zuerst Lineare Algebra
+
+Der Product Owner wollte ein Lernzielbuch für den Kurs Lineare Algebra auf `/lernzielbuch`, mit Kapiteln aus den erklärten Einheiten: Der Kurs ist die erste Landschaft, die Einheiten vollständig nutzt. Seine Entscheidungen vom 30. November 2026: nur Englisch als Inhalt, ein Buch für den ganzen Kurs, Seiten für die Verständnisziele und die freigegebenen Prüfungen (ohne Lösungen), die Eröffnung als Kapiteleinleitung, Kartenstapel erst später, lange Texte laufen weiter, je Ziel die Vorlesungsabschnitte, Bilder als Prüfkandidaten. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Entscheidungen.**
+- **Kapitel aus Einheiten, allgemein:** Ein Buch bekommt Einheitskapitel, wenn seine Daten es hergeben (derselbe Test wie die Lernkarte: vollständig erklärte Einheiten, jedes Ziel genau einer Einheit, saubere Verschachtelung, `order` und `after` passen). Jede Einheit wird ein Kapitel in ihrer Reihenfolge; ihre Zusage, ihre Eröffnung und gegebenenfalls ihr Schlussrückblick leiten es ein. Ziele anderer Einheiten erscheinen nur als Verweis mit Seitenzahl. Kein Kurs ist als Sonderfall im Code genannt.
+- **Neue Ausgabe `unit-chapters-v1`** mit Modellschema 1.2: Prüfungsseiten zeigen Punkte, Bestehensgrenze, Aufgabe und abgedeckte Ziele, nie die Lösung; nur freigegebene Prüfungen; ein Ziel läuft über so viele Seiten wie nötig (Bild nur auf der ersten, Titel als Kopfzeile). Die Gymnasialbücher bleiben bei einer Seite je Ziel.
+- **Backend:** Die Rückmeldefunktion nimmt Zieltexte bis 20.000 Zeichen und SVG-Bilder an (mit abgeschirmter Auslieferung); mit der alten Grenze von 8.000 Zeichen hätte ein Kursbuch den Start des Backends verhindert.
+- **Bildprüfliste:** alle 110 Kursbilder mit je zwei unabhängigen Annahmen (die PNGs aus Codex' Prüfläufen, die zehn Präzisionsfiguren aus seiner zweiten Runde), gebunden an SHA-256.
+
+**Zur Sichtung.** Das Kursbuch hat 148 Buchseiten in 21 Kapiteln und 274 A4-Seiten; 96 Ziele laufen über mehr als eine Seite. Die Kapiteleinleitung des Kurses zeigt „Start Linear Algebra“ und den Schlussrückblick (Vorlesung 34, Abschlussklausur 2010, ohne Lösungslink). Die Prüfung zu Teil III steht als Entwurf noch nicht im Buch.
+
+**Nachweise.** Gebaut hat Opus in zwei Paketen. Die Modelle der fünf bestehenden Bücher sind bytegleich mit dem Stand davor, ihr Seitenlayout ist unverändert. Es bestehen die Suiten des Lernzielbuchs (Kapitelbildung, Modell, Laufzeit, Darstellung mit Chromium, Webansicht, Rückmeldung), die Veröffentlichungsprüfung des Kursbuchs gegen ein echtes Register mit sechs Büchern, 51 Backend-Tests der Rückmeldefunktion, Lint und Typprüfung. Der lokale Bau des Kursbuchs dauert etwa eine Minute.
+
+**Integration offen.** [PR #279](https://github.com/enpasos/skillpilot/pull/279). Er baut im Stack auf PR #277 auf und enthält bis zu dessen Merge auch PR #276.
+
 ## 30. November 2026, 12:50 MEZ – Kurs Lineare Algebra: Abschluss von Teil III, der Kurs als Einheit, Schlussrückblick und Freigaben
 
 Mit diesem Paket ist der Kurs inhaltlich vollständig. Teil III hat seinen Abschluss wie Teil I und II, der ganze Kurs ist eine Einheit mit eigenem Startziel (Product Owner, 30. November 2026), und der Schlussrückblick ist an der Kurswurzel verlinkt. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
@@ -82,7 +98,7 @@ Der Product Owner wollte die konkreten Verbindungen zwischen einzelnen Zielen se
 
 **Nachweise.** Gebaut hat Opus nach Fables Entwurf. Es bestehen der neue Test `testLearnerMapOutsideConnections.ts`, eine Browserprüfung in `testNativeLearnerMapUi.ts` (beide Leisten, Sprung hin und zurück, keine Schreibzugriffe; Desktop, 320 und 390 Pixel), die Suiten der Lernkarte, `testLevelCompletionUi.tsx`, Lint und Typprüfung. Claude hat die Ansicht lokal mit den verschachtelten Teilen geprüft und sie dem Product Owner zur Sichtung gestartet.
 
-**Integration offen.** [PR #274](https://github.com/enpasos/skillpilot/pull/274).
+**Integration abgeschlossen.** [PR #274](https://github.com/enpasos/skillpilot/pull/274) kam am 30. November 2026 um 12:34 MEZ über den Merge-Commit `240cfc5d4f` auf `main`; der PR-Stand `e74412b1d0` ist darin enthalten. Im letzten PR-Lauf scheiterte `backend-ci` einmal an `SubjectExtensionPersonalizationIntegrationTest`, einem Test ohne Bezug zu diesem Paket; derselbe Stand bestand ihn in #275 und auf `main`. Der vollständige Lauf auf `main` mit diesem Paket, auf `240cfc5d4f`, bestand um 13:55 MEZ mit 14 von 14 Jobs ([Lauf 46410635868](https://github.com/enpasos/skillpilot/actions/runs/46410635868)).
 
 ## 30. November 2026, 10:49 MEZ – Kurs Lineare Algebra: Teile als verschachtelte Einheiten
 
@@ -106,7 +122,7 @@ Der Product Owner hat am 30. November 2026 entschieden, dass die drei Teile des 
 
 Die Abschlüsse von #270 und #271 sind in diesem PR nachgetragen.
 
-**Integration offen.** [PR #273](https://github.com/enpasos/skillpilot/pull/273).
+**Integration abgeschlossen.** [PR #273](https://github.com/enpasos/skillpilot/pull/273) kam am 30. November 2026 um 12:31 MEZ über den Merge-Commit `c8cd1bc982` auf `main`; der PR-Stand `ee2d174184` ist darin enthalten. Die PR-CI bestand mit 24 Prüfungen, eine optionale wurde übersprungen. Den Lauf auf dem Merge-Commit brach der Merge von #274 ab. Der vollständige Lauf auf `main` mit diesem Paket, auf `240cfc5d4f`, bestand um 13:55 MEZ mit 14 von 14 Jobs ([Lauf 46410635868](https://github.com/enpasos/skillpilot/actions/runs/46410635868)).
 
 ## 30. November 2026, 08:42 MEZ – Kurs Lineare Algebra: Lernzielbilder für U12 bis U15
 
