@@ -6,8 +6,8 @@
   "cards": [
     {
       "id": "64179628-21f6-54be-9a5e-ad15539bc7b9",
-      "front": "How do the real eigenvalues of a square matrix compare with its singular values, and why?",
-      "back": "Every real eigenvalue $\\lambda$ has $\\sigma_{\\min} \\leq \\lvert\\lambda\\rvert \\leq \\sigma_{\\max}$: an eigenvector has $\\lVert A\\mathbf{x}\\rVert = \\lvert\\lambda\\rvert\\,\\lVert\\mathbf{x}\\rVert$, and no vector is stretched by more than $\\sigma_{\\max}$ or by less than $\\sigma_{\\min}$. When all eigenvalues are real, their product is $\\det A$, so $\\lvert\\lambda_1\\cdots\\lambda_n\\rvert = \\sigma_1\\cdots\\sigma_n$.",
+      "front": "How do the real eigenvalues of a real square matrix compare with its singular values, and why?",
+      "back": "Every real eigenvalue $\\lambda$ has $\\sigma_{\\min} \\leq \\lvert\\lambda\\rvert \\leq \\sigma_{\\max}$: an eigenvector has $\\lVert A\\mathbf{x}\\rVert = \\lvert\\lambda\\rvert\\,\\lVert\\mathbf{x}\\rVert$, and no vector is stretched by more than $\\sigma_{\\max}$ or by less than $\\sigma_{\\min}$. When all eigenvalues are real, their product is $\\det A$, so $\\lvert\\lambda_1\\cdots\\lambda_n\\rvert = \\sigma_1\\cdots\\sigma_n$; for $2 \\times 2$ matrices these two facts decide which eigenvalues are possible.",
       "originGoalIds": [
         "70d01dae-c0de-55d5-bd77-c2a2d77120ca"
       ],
@@ -17,8 +17,8 @@
     },
     {
       "id": "b21c50c1-a598-50d5-974a-e0bfcdf80796",
-      "front": "When does a square matrix have a singular value decomposition with $U = V$?",
-      "back": "Exactly when it is symmetric and positive semidefinite. $A = U\\Sigma U^{\\mathrm T}$ gives $A^{\\mathrm T} = A$, and $AU = U\\Sigma$ makes the $\\sigma_j \\geq 0$ its eigenvalues; conversely a positive semidefinite $Q\\Lambda Q^{\\mathrm T}$ is already such a decomposition. A symmetric $S$ plus $cI$ has one exactly for $c \\geq -\\lambda_{\\min}$.",
+      "front": "When does a real square matrix have a singular value decomposition with $U = V$?",
+      "back": "Exactly when it is symmetric and positive semidefinite. $A = U\\Sigma U^{\\mathrm T}$ gives $A^{\\mathrm T} = A$, and $AU = U\\Sigma$ makes the $\\sigma_j \\geq 0$ its eigenvalues; conversely a positive semidefinite $Q\\Lambda Q^{\\mathrm T}$ is already such a decomposition. A symmetric $S$ plus $\\mu I$ has one exactly for $\\mu \\geq -\\lambda_{\\min}$.",
       "originGoalIds": [
         "70d01dae-c0de-55d5-bd77-c2a2d77120ca"
       ],
@@ -29,7 +29,7 @@
     {
       "id": "f6f2a5b2-3450-517c-88bb-1c0ee6e74a05",
       "front": "For a real matrix with $n$ independent eigenvectors, when do the solutions of $d\\mathbf{u}/dt = A\\mathbf{u}$ and of $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ decay, also with complex eigenvalues?",
-      "back": "The differential equation decays exactly when every eigenvalue has a negative real part, because $e^{\\lambda t}$ has the size $e^{at}$ for $\\lambda = a + bi$. The powers decay exactly when every eigenvalue has $\\lvert\\lambda\\rvert < 1$, because $\\lvert\\lambda^k\\rvert = \\lvert\\lambda\\rvert^k$. Conjugate eigenvalues of a real matrix have conjugate parts, so a real start gives real solutions.",
+      "back": "The differential equation decays exactly when every eigenvalue has a negative real part, as U11 states. The powers decay exactly when every eigenvalue has $\\lvert\\lambda\\rvert < 1$, because $\\lvert\\lambda^k\\rvert = \\lvert\\lambda\\rvert^k$ and the eigenvectors are independent. Conjugate eigenvalues of a real matrix have conjugate parts, so a real start gives real solutions.",
       "originGoalIds": [
         "d2e4d5bd-9885-594f-9668-14a93ce7a592"
       ],
@@ -51,7 +51,7 @@
     {
       "id": "1d1f36ca-1ab2-5b6b-baab-7ddfb9460612",
       "front": "In which bases is the matrix of $T(\\mathbf{x}) = A\\mathbf{x}$ diagonal?",
-      "back": "In one basis of eigenvectors for inputs and outputs it is $\\Lambda = W^{-1}AW$, if $A$ is square with $n$ independent eigenvectors. In the input basis $\\mathbf{v}_1, \\dots, \\mathbf{v}_n$ and the output basis $\\mathbf{u}_1, \\dots, \\mathbf{u}_m$ of $A = U\\Sigma V^{\\mathrm T}$ it is $U^{\\mathrm T}AV = \\Sigma$, for every matrix, because $A\\mathbf{v}_j = \\sigma_j\\mathbf{u}_j$.",
+      "back": "In one basis of eigenvectors for inputs and outputs it is $\\Lambda = W^{-1}AW$, if $A$ is square with $n$ independent eigenvectors. In the input basis $\\mathbf{v}_1, \\dots, \\mathbf{v}_n$ and the output basis $\\mathbf{u}_1, \\dots, \\mathbf{u}_m$ of $A = U\\Sigma V^{\\mathrm T}$ it is $U^{\\mathrm T}AV = \\Sigma$, for every matrix of rank $r$, because $A\\mathbf{v}_j = \\sigma_j\\mathbf{u}_j$ for $j \\leq r$ and $A\\mathbf{v}_j = \\mathbf{0}$ for $j > r$.",
       "originGoalIds": [
         "ae0c2615-ca17-54bd-911f-55202d1046d8"
       ],
