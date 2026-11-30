@@ -21,6 +21,44 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 29. November 2026, 22:04 MEZ – Kurs Lineare Algebra: Einheiten U13 und U14
+
+Teil III geht weiter. U13 folgt Vorlesung 28 ab 11:14 und Vorlesung 29. U14 folgt den Vorlesungen 30, 31 und 33. Codex hatte sein Nutzungslimit erreicht und ist bis zum 6. Dezember nicht verfügbar; deshalb hat ein frischer Opus-Agent unabhängig geprüft, wie der Product Owner es für diese Zeit entschieden hat. Fable prüft nachträglich. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Entscheidungen.**
+- **U13 · Similar matrices, the Jordan form and the SVD:** vier Ziele.
+  - Ähnliche Matrizen.
+  - Die Jordan-Form für kleine Größen, mit dem Satz ohne Beweis.
+  - Singulärwerte.
+  - Die vollständige SVD mit den vier Unterräumen.
+  - Eine eigene Figur zeigt den Einheitskreis und sein Bild, eine Ellipse.
+- **U14 · Linear transformations, change of basis, compression and the pseudoinverse:** drei Ziele.
+  - Lineare Abbildungen.
+  - Matrizen in gewählten Basen mit Basiswechsel und Kompression.
+  - Einseitige Inverse und die Pseudoinverse.
+  - Kompression und einseitige Inverse sind keine eigenen Ziele, weil sie sich allein nicht schützen ließen.
+- **Ersetzte Beispiele:** Das Ableitungsbeispiel aus Vorlesung 30 bräuchte Analysis, die Fourier-Basis aus Vorlesung 31 komplexe Zahlen. Eigene reelle Beispiele treten an ihre Stelle.
+
+**Zur Sichtung.** Jede Einheit hat einen Einstieg, ein Deck mit sechs Karten und zwei Abschlussaufgaben, die Entwurf bleiben. Die Lernzielbilder warten, bis Codex wieder verfügbar ist. Die Bewertungsproben und die Nähe zu MIT-Stellen stehen in `unit-13-quality.md` und `unit-14-quality.md`.
+
+**Nachweise.** Gebaut hat Opus, unabhängig geprüft hat ein zweiter Opus-Agent. Sein Urteil war „übernehmen mit Änderungen“; alle vier Pflichtbefunde und die vier Zusatzpunkte sind eingearbeitet.
+- **Kompressionsaufgabe:** Sie nutzt jetzt eine nicht orthogonale Basis und verlangt den Kreuzterm.
+- **SVD-Aufgabe:** Sie nennt die Formate nicht mehr. Sie verlangt die Ergänzung der Nullräume mit neuen Zahlen.
+- **Neue Voraussetzung:** Gram–Schmidt ist als Voraussetzung ergänzt.
+- **Link-Texte:** Falsche Angaben in den Link-Texten sind korrigiert.
+
+Es bestehen:
+- die Formelprüfung (Grenzen 477 und 567) und die Formeldarstellung (17.863 Formeln im Text, 298 abgesetzte);
+- die Einheitenprüfung (18 Einheiten, kein Befund) und die Kursprüfung (kein Problem); in jeder Aufgabe fällt durch, wer ein Ziel auslässt oder einen anderen Weg geht, und zwei kleine Fehler bestehen;
+- die Schemata und die Vorlesungsintervalle (68 Links);
+- `ExamLatexStorageConventionsTest` und `MitOcwFrontierWalkthroughTest`.
+
+Die Verwandlungsprüfung findet keinen offenen Fall. Die Lizenzprüfung findet nur Vorlesungstitel.
+
+Die Abschlüsse von #265, #266 und #267 sind in diesem PR nachgetragen.
+
+**Integration offen.** [PR #268](https://github.com/enpasos/skillpilot/pull/268).
+
 ## 29. November 2026, 17:58 MEZ – Kurs Lineare Algebra: Einheiten U11 und U12
 
 Teil III des Kurses beginnt. U11 folgt Vorlesung 23 und Vorlesung 24 bis 35:13, wo die Fourier-Reihe beginnt. U12 folgt den Vorlesungen 25 und 27 und Vorlesung 28 bis 11:14, wo ähnliche Matrizen beginnen. Der Product Owner hat entschieden, bis zum Fable-Reset mit Opus weiterzubauen und Codex überall einzusetzen, wo es sinnvoll ist. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
@@ -59,7 +97,7 @@ Es bestehen:
 
 Die Verwandlungsprüfung (91 Kursmatrizen gegen 254 MIT-Matrizen, dazu Vektoren gegen alle Spalten und Zeilen) findet keinen offenen Fall. Die Lizenzprüfung findet nur Vorlesungstitel.
 
-**Integration offen.** [PR #267](https://github.com/enpasos/skillpilot/pull/267). Bis #265 und #266 gemergt sind, enthält der PR auch deren Änderungen.
+**Integration abgeschlossen.** [PR #267](https://github.com/enpasos/skillpilot/pull/267) kam am 29. November 2026 um 19:48 MEZ über den Merge-Commit `0e4af9f931` auf `main`; der PR-Stand `913a7c2d75` ist darin enthalten. Die PR-CI bestand mit 19 Prüfungen, eine optionale wurde übersprungen. Der vollständige Lauf auf `main` mit diesem Paket, auf `0e4af9f931`, bestand um 21:46 MEZ mit 14 von 14 Jobs; der Job `backend-ci` war zuvor an einer Drosselung von Maven Central („429 Too Many Requests“) gescheitert und lief nach einem Neustart durch ([Lauf 46297335853](https://github.com/enpasos/skillpilot/actions/runs/46297335853)).
 
 ## 29. November 2026, 16:44 MEZ – Kurs Lineare Algebra: Abschlusseinheit und Prüfung zu Teil II
 
@@ -92,7 +130,7 @@ Es bestehen:
 
 Die Lizenzprüfung gegen 804 Quellen findet keine neue Wortfolge. Die Verwandlungsprüfung findet keinen offenen Fall.
 
-**Integration offen.** [PR #266](https://github.com/enpasos/skillpilot/pull/266). Bis #265 gemergt ist, enthält der PR auch dessen Änderungen.
+**Integration abgeschlossen.** [PR #266](https://github.com/enpasos/skillpilot/pull/266) kam am 29. November 2026 um 18:59 MEZ über den Merge-Commit `170a984f3e` auf `main`; der PR-Stand `9e1e6a07a2` ist darin enthalten. Die PR-CI bestand mit 19 Prüfungen, eine optionale wurde übersprungen. Den Lauf auf dem Merge-Commit brach der Merge von #267 ab. Der vollständige Lauf auf `main` mit diesem Paket, auf `0e4af9f931`, bestand um 21:46 MEZ mit 14 von 14 Jobs; der Job `backend-ci` war zuvor an einer Drosselung von Maven Central („429 Too Many Requests“) gescheitert und lief nach einem Neustart durch ([Lauf 46297335853](https://github.com/enpasos/skillpilot/actions/runs/46297335853)).
 
 ## 29. November 2026, 16:10 MEZ – Kurs Lineare Algebra: Lernzielbilder für U7 bis U10 und eine Lizenzkorrektur in U2
 
@@ -107,7 +145,7 @@ Codex hat die Lernzielbilder für U7 bis U10 erzeugt; der Product Owner möchte 
 
 Die Abschlüsse von #260, #261, #263 und #264 sind in diesem PR nachgetragen.
 
-**Integration offen.** [PR #265](https://github.com/enpasos/skillpilot/pull/265).
+**Integration abgeschlossen.** [PR #265](https://github.com/enpasos/skillpilot/pull/265) kam am 29. November 2026 um 18:59 MEZ über den Merge-Commit `62a143c249` auf `main`; der PR-Stand `48c9d04396` ist darin enthalten. Die PR-CI bestand mit 19 Prüfungen, eine optionale wurde übersprungen. Den Lauf auf dem Merge-Commit brach der folgende Merge ab. Der vollständige Lauf auf `main` mit diesem Paket, auf `0e4af9f931`, bestand um 21:46 MEZ mit 14 von 14 Jobs; der Job `backend-ci` war zuvor an einer Drosselung von Maven Central („429 Too Many Requests“) gescheitert und lief nach einem Neustart durch ([Lauf 46297335853](https://github.com/enpasos/skillpilot/actions/runs/46297335853)).
 
 ## 29. November 2026, 12:26 MEZ – Kurs Lineare Algebra: Einheiten U9 und U10
 
