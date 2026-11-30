@@ -83,6 +83,43 @@ public class DeclaredCourseUnitsTest {
         assertThat(units.focus(CHILD_ALIAS)).isNull();
     }
 
+    /**
+     * Issue #234: a part unit with its own opening, integrating goal, deck and exam holds two child
+     * units. The paths run from the innermost unit outwards, the part holds all atoms of its children,
+     * each unit opens at its own opening, and only the outermost units start a path (the initial
+     * scope options).
+     */
+    @Test
+    void nestedUnitsResolvePathsOpeningsAliasesAndTopLevelUnits() throws Exception {
+        ObjectNode authored;
+        try (var stream = DeclaredCourseUnitsTest.class.getResourceAsStream("/nested-unit-course/json/course.en.json")) {
+            authored = (ObjectNode) mapper.readTree(stream);
+        }
+        mapper.writeValue(directory.resolve("course.en.json").toFile(), authored);
+        var properties = new LandscapeProperties();
+        properties.setDirectory(directory.toString());
+        var units = build(new LandscapeService(properties, mapper).getById("e72074bb-cec2-5ed8-9db9-db676079d797"));
+
+        String partOpening = "f571ff7b-149d-57a2-a15f-541f8efa0c66";
+        String childAOpening = "e51b8543-4ffd-5466-abdb-eccba01c1f43";
+        String childAGoal = "62ccf89f-9d92-5c3d-82fe-b01c2de878d0";
+        String integratingGoal = "d2cd9f0a-37d1-5feb-965a-5c9c5c4fd0f4";
+        assertThat(units.units()).extracting(DeclaredCourseUnits.Unit::label)
+                .containsExactly("Refresher", "Part", "Child A", "Child B");
+        assertThat(units.path(childAGoal)).extracting(DeclaredCourseUnits.Unit::label).containsExactly("Child A", "Part");
+        assertThat(units.path(integratingGoal)).extracting(DeclaredCourseUnits.Unit::label).containsExactly("Part");
+        var part = units.path(integratingGoal).getFirst();
+        assertThat(part.atoms()).hasSize(8).contains(childAOpening, childAGoal, integratingGoal, partOpening);
+        assertThat(part.openingId()).isEqualTo(partOpening);
+        assertThat(units.path(childAGoal).getFirst().openingId()).isEqualTo(childAOpening);
+        assertThat(units.focus("5db289b1-b17f-5720-b7a6-b41760901c7f")).isEqualTo(part);
+        assertThat(units.focus("a30fb7fe-39e7-5ff6-9968-7bde001d46ac")).isEqualTo(units.path(childAGoal).getFirst());
+        assertThat(units.units().stream().filter(unit -> unit.atoms().stream().map(units::path)
+                .anyMatch(path -> unit.equals(path.getLast()))))
+                .extracting(DeclaredCourseUnits.Unit::label).containsExactly("Refresher", "Part");
+        assertThat(units.rejectedOpenings()).isEmpty();
+    }
+
     /** The prior catalog gave Child an exact canonical cluster alias. */
     public static String childFocusFromPriorCatalog(Path directory) throws IOException {
         ObjectMapper mapper = new SkillpilotApplication().objectMapper();

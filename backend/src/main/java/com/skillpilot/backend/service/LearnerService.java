@@ -11975,7 +11975,12 @@ public class LearnerService {
                 List<PlannedGoal> coveringFocus = existingFocus.stream().filter(item -> computeScope(
                         resolveProjectedTargetScopeIds(List.of(item.getGoalId()), entryProjection),
                         entryProjection.structuralGoals(), Map.of()).contains(requestedGoalId)).toList();
-                if (existingFocus.stream().noneMatch(item -> binding.focusId().equals(item.getGoalId()))) {
+                // Guided descent keeps the chosen parent, as automatic activation does: an opening the
+                // frontier offers under that focus is its next step. Direct entry into a child (an
+                // opening the guided path does not offer yet) makes the child the focus (22 Nov 2026).
+                boolean guidedDescent = !coveringFocus.isEmpty() && filterAtomicFrontier(
+                        getUncompactedRichFrontier(skillpilotId)).stream().anyMatch(goal -> requestedGoalId.equals(goal.id()));
+                if (!guidedDescent && existingFocus.stream().noneMatch(item -> binding.focusId().equals(item.getGoalId()))) {
                     plannedGoalRepository.deleteAll(coveringFocus);
                     plannedGoalRepository.save(new PlannedGoal(learner, binding.focusId()));
                     unitFocusChanged = true;
@@ -15167,6 +15172,17 @@ public class LearnerService {
                 : Integer.MAX_VALUE;
     }
 
+    /** The course states complete unit coverage, and each of its visible atomic targets lies in a declared unit. */
+    private boolean declaredUnitsCoverCourse(String curriculumId, GoalProjection projection) {
+        SkillLandscape course = landscapeService.getById(curriculumId);
+        if (course == null || !"complete".equals(course.getLearningUnitCoverage())) return false;
+        DeclaredCourseUnits declared = projection.declaredUnits();
+        return projection.visibleGoals().entrySet().stream()
+                .filter(entry -> projection.targetGoalIds().contains(entry.getKey()) && isAtomicGoal(entry.getValue()))
+                .filter(entry -> curriculumId.equals(landscapeService.getLandscapeIdForGoal(entry.getKey())))
+                .allMatch(entry -> !declared.path(entry.getKey()).isEmpty());
+    }
+
     private List<FrontierGoal> getInitialScopeOptions(
             String curriculumId,
             GoalProjection projection) {
@@ -15184,6 +15200,8 @@ public class LearnerService {
             if (option != null) options.putIfAbsent(option.id(), option);
         }
         if (!projection.compositionViewApplied()) {
+            // A course whose declared units own every goal starts at its top-level units alone.
+            if (!options.isEmpty() && declaredUnitsCoverCourse(curriculumId, projection)) return new ArrayList<>(options.values());
             List<FrontierGoal> legacyOptions = getTopLevelModules(curriculumId, projection.visibleGoals());
             if (options.isEmpty()) return legacyOptions;
             for (FrontierGoal option : legacyOptions) {

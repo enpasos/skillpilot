@@ -72,6 +72,9 @@ export interface LearningMapEntry {
   children?: string[]
   /** The authored first atomic step for guided learning on this board. */
   orientationGoalId?: string
+  /** Unit map only: the order of `children` is declared (contract 1.2 `order` and nesting of learning
+   * units); the layout and the goal tree follow it (`declaredChildOrderRelations`). */
+  declaredChildOrder?: true
   guidedStudyOrder?: readonly string[]
   studyRecommendations?: readonly UnitStudyRecommendation[]
   individualAssessmentOffers?: readonly { targetGoalId: string; assessmentGoalId: string }[]
