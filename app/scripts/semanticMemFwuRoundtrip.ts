@@ -1816,23 +1816,30 @@ const rebuildViewNode = (model: RdfModel, resource: string, versionedNodes = fal
   return node
 }
 
-const rejectExtensionViewPredicates = (model: RdfModel, root: string, path: string) => {
-  const markers = [
-    'electionGroups', 'compositionViewElectionGroupsJson',
+/** Field predicates of the formats no package profile transports, whatever the header says: 1.4 (learning units
+ * declared on view nodes, the root coverage statement) and 1.3 (elective extensions). */
+const UNSUPPORTED_VIEW_PREDICATES: ReadonlyArray<readonly [string, readonly string[]]> = [
+  ['1.4', ['learningUnitCoverage', 'compositionViewLearningUnitCoverage', 'compositionViewLearningUnitCoverageJson',
+    'learningUnit', 'compositionNodeLearningUnitJson']],
+  ['1.3', ['electionGroups', 'compositionViewElectionGroupsJson',
     'historicalAssessmentPlacements', 'compositionViewHistoricalAssessmentPlacementsJson',
-    'extension', 'compositionNodeExtensionJson',
-  ]
+    'extension', 'compositionNodeExtensionJson']],
+]
+
+const rejectExtensionViewPredicates = (model: RdfModel, root: string, path: string) => {
   const pending = [root]
   const seen = new Set<string>()
   while (pending.length) {
     const resource = pending.pop()!
     if (seen.has(resource)) continue
     seen.add(resource)
-    if (markers.some((marker) => (
-      literalObjects(model, resource, `${SP}${marker}`).length > 0
-      || iris(model, resource, `${SP}${marker}`).length > 0
-    ))) {
-      throw new UnsupportedCompositionViewFormatError(`${path}: composition view format 1.3 is unsupported`)
+    for (const [format, markers] of UNSUPPORTED_VIEW_PREDICATES) {
+      if (markers.some((marker) => (
+        literalObjects(model, resource, `${SP}${marker}`).length > 0
+        || iris(model, resource, `${SP}${marker}`).length > 0
+      ))) {
+        throw new UnsupportedCompositionViewFormatError(`${path}: composition view format ${format} is unsupported`)
+      }
     }
     pending.push(...iris(model, resource, P.hasCompositionChild))
   }

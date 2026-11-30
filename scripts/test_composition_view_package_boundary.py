@@ -182,8 +182,13 @@ class CompositionViewPackageBoundary(unittest.TestCase):
             with self.subTest(predicate=predicate), self.assertRaisesRegex(
                     reverse.ReverseCompilerError, "composition view format 1.3 is unsupported"):
                 reverse.assert_legacy_rdf_composition_view(store, root)
-        for predicate, value in (("compositionViewFormatVersion", "1.4"), ("compositionViewSchema", UNITS_VIEW_SCHEMA)):
-            triples = {(root, reverse.SP + predicate): [reverse.Term("literal", value)]}
+        for subject, predicate, value in (
+                (root, "compositionViewFormatVersion", "1.4"), (root, "compositionViewSchema", UNITS_VIEW_SCHEMA),
+                (root, "compositionViewLearningUnitCoverage", "complete"), (root, "learningUnitCoverage", "partial"),
+                (child, "compositionNodeLearningUnitJson", "{}"), (child, "learningUnit", "{}")):
+            triples = {(root, reverse.SP + "compositionViewFormatVersion"): [reverse.Term("literal", "1.0")],
+                       (root, reverse.SP + "hasCompositionChild"): [reverse.Term("iri", child)],
+                       (subject, reverse.SP + predicate): [reverse.Term("literal", value)]}
             store = SimpleNamespace(objects=lambda node, property_iri: triples.get((node, property_iri), []))
             with self.subTest(predicate=predicate), self.assertRaisesRegex(
                     reverse.ReverseCompilerError, "composition view format 1.4 is unsupported"):

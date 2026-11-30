@@ -98,6 +98,22 @@ try {
   ].join('\n') + '\n')
   const unitModel = (await readRdfModel(markedRdf)).model
   assert.throws(() => reconstructViews(unitModel), /composition view format 1\.4 is unsupported/u)
+  // The fields of 1.4 under an older header are refused too, never silently dropped.
+  for (const [owner, predicate, literal] of [
+    [root, 'compositionViewLearningUnitCoverage', 'complete'],
+    [root, 'learningUnitCoverage', 'partial'],
+    [child, 'compositionNodeLearningUnitJson', '{}'],
+    [child, 'learningUnit', '{}'],
+  ]) {
+    await writeFile(markedRdf, [
+      `${root} <${type}> <${sp}CompositionView> .`,
+      `${root} <${sp}compositionViewFormatVersion> "1.0" .`,
+      `${root} <${sp}hasCompositionChild> ${child} .`,
+      `${owner} <${sp}${predicate}> ${JSON.stringify(literal)} .`,
+    ].join('\n') + '\n')
+    const relabelled = (await readRdfModel(markedRdf)).model
+    assert.throws(() => reconstructViews(relabelled), /composition view format 1\.4 is unsupported/u, predicate)
+  }
 
   const reviewPaths = [
     ['DE-BW', 'de-bw_math_upper_secondary_bf17_bounded_source.review.json'],
