@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 2,
+  "deckId": "us_skillpilot_linear_algebra_u14",
+  "title": "Lineare Abbildungen, Basiswechsel und Pseudoinverse abrufen",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "cards": [
+    {
+      "id": "8366afb8-e2ed-5abe-b8b8-cc4b44d76839",
+      "front": "Wann ist eine Abbildung $T$ linear, und wie bestimmt eine Basis die Abbildung?",
+      "back": "Wenn $T(c\\mathbf{v} + d\\mathbf{w}) = cT(\\mathbf{v}) + dT(\\mathbf{w})$ für alle Vektoren und Zahlen gilt. Dann gilt $T(\\mathbf{0}) = \\mathbf{0}$. Für $\\mathbf{v} = c_1\\mathbf{v}_1 + \\dots + c_n\\mathbf{v}_n$ in einer Basis gilt $T(\\mathbf{v}) = c_1T(\\mathbf{v}_1) + \\dots + c_nT(\\mathbf{v}_n)$. Steht eine Basis von $\\mathbf{R}^n$ in den Spalten von $W$, lösen die Koordinaten $W\\mathbf{c} = \\mathbf{v}$.",
+      "originGoalIds": [
+        "9d5cda6e-e53f-59ae-887e-256de2f51f11"
+      ],
+      "tags": [
+        "goal:9d5cda6e-e53f-59ae-887e-256de2f51f11"
+      ]
+    },
+    {
+      "id": "2352ec1f-4356-5c20-a009-4bf4a17a98da",
+      "front": "Wie stellst du die Matrix einer linearen Abbildung in einer Basis des Definitionsraums und einer Basis des Zielraums auf?",
+      "back": "Spalte $j$ enthält die Koordinaten von $T(\\mathbf{v}_j)$ in der Basis des Zielraums. Das Produkt der Matrix mit den Eingabekoordinaten ergibt die Ausgabekoordinaten. Die Matrix einer Verkettung ist das Produkt der beiden Matrizen, wenn die Basis des Zielraums der ersten Abbildung mit der Basis des Definitionsraums der zweiten übereinstimmt.",
+      "originGoalIds": [
+        "c867d5d7-2d00-5a4d-88b7-eea861922b90"
+      ],
+      "tags": [
+        "goal:c867d5d7-2d00-5a4d-88b7-eea861922b90"
+      ]
+    },
+    {
+      "id": "96e3a3ae-5383-58d4-877f-e6a2ed2617d6",
+      "front": "Wie lautet die Matrix von $T(\\mathbf{x}) = A\\mathbf{x}$ in der Basis aus den Spalten eines invertierbaren $W$, und in welcher Basis ist sie diagonal?",
+      "back": "Die Matrix ist $B = W^{-1}AW$, ähnlich zu $A$ mit denselben Eigenwerten, derselben Spur und derselben Determinante. Umgekehrt gilt $A = WBW^{-1}$. Eine Basis aus $n$ unabhängigen Eigenvektoren von $A$ liefert die Diagonalmatrix $\\Lambda$.",
+      "originGoalIds": [
+        "c867d5d7-2d00-5a4d-88b7-eea861922b90"
+      ],
+      "tags": [
+        "goal:c867d5d7-2d00-5a4d-88b7-eea861922b90"
+      ]
+    },
+    {
+      "id": "c18b8cc9-947e-5a22-a07a-1e059e4804fd",
+      "front": "Wie komprimierst du ein Signal $\\mathbf{x}$ in einer Basis, und welche Koeffizienten behältst du?",
+      "back": "Bestimme $\\mathbf{c} = W^{-1}\\mathbf{x}$, behalte einige Koeffizienten und rekonstruiere $\\hat{\\mathbf{x}}$ aus den behaltenen Anteilen $c_i\\mathbf{w}_i$. In einer orthogonalen Basis $c_i = \\mathbf{w}_i^{\\mathrm T}\\mathbf{x}/\\mathbf{w}_i^{\\mathrm T}\\mathbf{w}_i$ ist der quadrierte Fehler die Summe der Werte $c_i^2\\,\\mathbf{w}_i^{\\mathrm T}\\mathbf{w}_i$ der weggelassenen Anteile. Behalte deshalb die größten Anteile. In einer nicht orthogonalen Basis können Kreuzterme zwischen den weggelassenen Anteilen hinzukommen. Der Vektor $\\hat{\\mathbf{x}}$ ist dann im Allgemeinen nicht der nächstgelegene Vektor in der linearen Hülle der behaltenen Vektoren.",
+      "originGoalIds": [
+        "c867d5d7-2d00-5a4d-88b7-eea861922b90"
+      ],
+      "tags": [
+        "goal:c867d5d7-2d00-5a4d-88b7-eea861922b90"
+      ]
+    },
+    {
+      "id": "c374a5a0-2504-5475-9dd4-6b509e9987f8",
+      "front": "Welche einseitigen Inversen hat eine Matrix mit vollem Rang, und was ergeben die Produkte in der anderen Reihenfolge?",
+      "back": "Unabhängige Spalten: $L = (A^{\\mathrm T}A)^{-1}A^{\\mathrm T}$ mit $LA = I$, und $AL$ ist die Projektion auf $C(A)$. Unabhängige Zeilen: $R = A^{\\mathrm T}(AA^{\\mathrm T})^{-1}$ mit $AR = I$, und $RA$ ist die Projektion auf den Zeilenraum.",
+      "originGoalIds": [
+        "ba4e43fb-ca69-545c-b20d-5821e155e99c"
+      ],
+      "tags": [
+        "goal:ba4e43fb-ca69-545c-b20d-5821e155e99c"
+      ]
+    },
+    {
+      "id": "c7d16e9c-61d5-51ea-bc42-9f90f02eea10",
+      "front": "Was ist die Pseudoinverse $A^+$, und was liefert $A^+\\mathbf{b}$?",
+      "back": "Die Pseudoinverse ist $A^+ = V\\Sigma^+U^{\\mathrm T}$, mit $\\frac{1}{\\sigma_i}$ für die von null verschiedenen Singulärwerte in $\\Sigma^+$. Sie bildet jeden Vektor aus $C(A)$ auf genau den Vektor aus $C(A^{\\mathrm T})$ zurück, den $A$ auf ihn abbildet. Sie bildet $N(A^{\\mathrm T})$ auf $\\mathbf{0}$ ab. Der Vektor $A^+\\mathbf{b}$ ist die kürzeste Lösung im Sinne der kleinsten Quadrate.",
+      "originGoalIds": [
+        "ba4e43fb-ca69-545c-b20d-5821e155e99c"
+      ],
+      "tags": [
+        "goal:ba4e43fb-ca69-545c-b20d-5821e155e99c"
+      ]
+    }
+  ]
+}
