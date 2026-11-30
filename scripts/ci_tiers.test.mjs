@@ -1,7 +1,5 @@
 // SPDX-License-Identifier: Apache-2.0
-// The CI workflow has a quick tier for every push and a complete check for
-// main and for pull requests that are not drafts. These tests keep the two
-// tiers apart and keep the parallel jobs of the complete check complete.
+// Cover the full and focused routes, their shared contracts and the original shadow gates.
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { createRequire } from 'node:module'
@@ -21,48 +19,55 @@ const quickTier = [
   'quick-checks',
   'backend-quick-checks',
 ]
-const completeCondition = "${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}"
-const completeJobs = Object.keys(jobs).filter(name => !quickTier.includes(name))
+const completeJobs = [
+  'goal-book-publication', 'frontend-ci', 'goal-book-contracts', 'graph-validation',
+  'curriculum-assessment-proofs', 'curriculum-integrated-build', 'curriculum-package-contracts', 'backend-ci',
+]
 const commands = (name) => (jobs[name].steps ?? []).map(step => step.run ?? '').join('\n')
 const needs = (name) => [jobs[name].needs ?? []].flat()
 
 test('marking a draft ready starts the complete check for that head', () => {
-  assert.deepEqual(workflow.on.pull_request.types, ['opened', 'synchronize', 'reopened', 'ready_for_review'])
+  assert.deepEqual(workflow.on.pull_request.types, ['opened', 'synchronize', 'reopened', 'ready_for_review', 'edited'])
   assert.deepEqual(workflow.on.pull_request.branches, ['main'])
   assert.deepEqual(workflow.on.push.branches, ['main'])
   assert.ok('workflow_dispatch' in workflow.on, 'A complete check must be startable by hand')
   assert.deepEqual(workflow.on.pull_request.paths, workflow.on.push.paths)
 })
 
-test('the quick tier always runs and never waits for another job', () => {
-  for (const name of quickTier) {
-    assert.ok(jobs[name], `Missing quick-tier job: ${name}`)
-    assert.equal(jobs[name].if, undefined, `${name} must run for draft pull requests too`)
-    assert.deepEqual(needs(name), [], `${name} must not wait for another job`)
-    assert.equal(jobs[name]['continue-on-error'], undefined, `${name} must be able to fail the run`)
-  }
+test('focus runs on every main PR and only the owner variable activates its gate', () => {
+  assert.equal(workflow.on.pull_request.paths, undefined)
+  assert.equal(workflow.on.push.paths, undefined)
+  assert.ok(workflow.on.schedule.length)
+  assert.equal(jobs.focus.uses, './.github/workflows/ci-focus.yml')
+  assert.equal(jobs.route.uses, './.github/workflows/ci-route.yml')
+  const focus = loadYaml(read('.github/workflows/ci-focus.yml')).jobs.focus
+  assert.match(focus['continue-on-error'], /pull_request.*vars.HESSEN_FOCUS_CI_ENABLED != 'true'/u)
+  assert.deepEqual([...focus.strategy.matrix.lane].sort(), ['books', 'cockpit', 'contracts', 'course', 'learner'])
+  assert.deepEqual(needs('claude-connector-v1-ci'), ['route'])
+  assert.equal(jobs['claude-connector-v1-ci'].if, undefined)
+  assert.match(jobs['claude-connector-v1-ci']['continue-on-error'], /needs.route.outputs.quick != 'true'/u)
 })
 
-test('every other job belongs to the complete check and cannot be skipped otherwise', () => {
-  assert.ok(completeJobs.length >= 8, 'The complete check lost jobs')
-  for (const name of completeJobs) {
-    assert.equal(jobs[name].if, completeCondition, `${name} must run exactly when the complete check runs`)
-    assert.equal(jobs[name]['continue-on-error'], undefined, `${name} must be able to fail the run`)
-    for (const dependency of needs(name)) {
-      assert.ok(completeJobs.includes(dependency), `${name} may only wait for a complete-check job`)
+test('prior gates block their original tiers in shadow and selected jobs block when active', () => {
+  for (const [tier, ids] of [['quick', quickTier.filter(id => id !== 'claude-connector-v1-ci')], ['complete', completeJobs]]) {
+    for (const id of ids) {
+      assert.ok(needs(id).includes('route'))
+      assert.ok(jobs[id].if.includes(`needs.route.outputs.${tier} == 'true'`), `${id} must retain the full tier`)
+      assert.ok(jobs[id].if.includes(`contains(fromJSON(needs.route.outputs.extras), '${id}')`))
+      assert.equal(jobs[id]['continue-on-error'], undefined)
     }
   }
 })
 
 test('jobs that consume the goal books wait for the same-run verified build', () => {
   for (const name of ['graph-validation', 'curriculum-assessment-proofs', 'curriculum-package-contracts', 'backend-ci']) {
-    assert.deepEqual(needs(name), [], `${name} can start without the book build`)
+    assert.deepEqual(needs(name), ['route'], `${name} can start without the book build`)
   }
   const consumers = completeJobs.filter(name => (jobs[name].steps ?? []).some(
     step => /^actions\/download-artifact@/u.test(step.uses ?? '') && /^goal-book-/u.test(step.with?.name ?? '')))
   assert.deepEqual(consumers.sort(), ['curriculum-integrated-build', 'frontend-ci', 'goal-book-contracts'])
   for (const name of consumers) {
-    assert.deepEqual(needs(name), ['goal-book-publication'], `${name} must wait for the goal-book build`)
+    assert.deepEqual(needs(name), ['route', 'goal-book-publication'], `${name} must wait for the goal-book build`)
     const artifact = jobs[name].steps.find(step => /^actions\/download-artifact@/u.test(step.uses ?? ''))
     assert.match(artifact.with.name, /^goal-book-publication-\$\{\{ github\.sha \}\}$/u,
       `${name} must restore the artifact of its own run`)
@@ -122,20 +127,14 @@ test('the complete check keeps complementary backend partitions and the speciali
 
 test('assessment-only events retain the standalone lane and all main trigger paths are covered', () => {
   const assessment = loadYaml(read('.github/workflows/assessment-completion.yml'))
-  const docs = 'docs/dev/assessment-gated-completion-implementation-plan.md'
-  for (const event of ['push', 'pull_request']) {
-    const patterns = workflow.on[event].paths
-    assert.equal(patterns[0], '**')
-    assert.ok(patterns.indexOf(docs) > patterns.indexOf('!docs/**'))
-    assert.ok(assessment.on[event].paths.every(path =>
-      path === docs || !patterns.filter(pattern => pattern.startsWith('!')).some(pattern =>
-        path.startsWith(pattern.slice(1).replace(/\*\*$/u, '')))))
-  }
-  assert.equal(assessment.jobs['authoring-and-ui'].if, '${{ !inputs.specialized_only }}')
+  assert.ok(assessment.on.pull_request.paths.includes('docs/dev/assessment-gated-completion-implementation-plan.md'))
+  assert.match(assessment.jobs['authoring-and-ui'].if, /inputs.authoring_only/u)
   const route = assessment.jobs['backend-and-postgres'].if
-  assert.match(route, /inputs\.specialized_only \|\| github\.event_name == 'workflow_dispatch'/u)
-  assert.match(route, /github\.base_ref != 'main' \|\| github\.event\.pull_request\.draft/u)
-  assert.match(assessment.concurrency.group, /'specialized' \|\| 'standalone'/u)
+  for (const term of ['inputs.specialized_only', "github.event_name == 'workflow_dispatch'", "github.base_ref != 'main'",
+    'github.event.pull_request.draft', "vars.HESSEN_FOCUS_CI_ENABLED != 'true'"]) assert.ok(route.includes(term))
+  assert.equal(jobs['assessment-authoring'].with.authoring_only, true)
+  assert.match(jobs['backend-assessment-specialized'].if, /backend-and-postgres.*backend-ci/u)
+  assert.match(assessment.concurrency.group, /specialized.*authoring.*standalone/u)
 })
 
 test('split jobs keep the environment of the job they were split from', () => {
