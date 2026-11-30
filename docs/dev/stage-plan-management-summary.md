@@ -21,6 +21,16 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 30. November 2026, 16:04 MEZ – Lernkarte: drei Titelzeilen und einheitlich höhere Kästchen
+
+Der Product Owner wollte drei Zeilen für die Titel in der Lernkarte und einheitlich etwas höhere Kästchen. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Zur Sichtung.** Jedes Kästchen der Lernkarte, ob Einheit oder Lernziel und in allen Fächern, zeigt bis zu drei Titelzeilen und ist einheitlich 88 statt 72 Pixel hoch; die zusätzliche Höhe ist genau eine Titelzeile, Breite, Abstände und die Zeile darunter bleiben gleich. Abgeschnittene Titel (Segoe UI, wie unter Windows): Lineare Algebra 25 von 203 → 2, Hessen Mathematik G9 GK 261 von 958 → 34, Hessen Physik G9 GK 159 von 670 → 9. Formeln im Titel bleiben gesetzt; ein hoher Ausdruck darf das Polster nutzen und schiebt die Zeile darunter nicht mehr aus dem Kästchen.
+
+**Nachweise.** Gebaut hat Opus. Es bestehen die Suiten der Lernkarte mit der Browserprüfung (Desktop, 320 und 390 Pixel), die Layoutprüfungen, Lint und Typprüfung. Eine feste Höhe in `testLearningUnitMapPrototype.ts` ist von 72 auf 88 angepasst.
+
+**Integration offen.** [PR #280](https://github.com/enpasos/skillpilot/pull/280).
+
 ## 30. November 2026, 12:24 MEZ – Kurs Lineare Algebra: zehn Präzisionsfiguren geprüft und geklärt
 
 Das Lernzielbuch des Kurses bindet jedes Bild an zwei unabhängige Prüfvermerke. Die zehn SVG-Figuren des Kurses hatten keine. Codex hat sie mit zwei Prüfern als Präzisionsfiguren geprüft (maßstabsgetreu nach den Rechenbeispielen, lesbar bei voller Größe und bei 360 Pixeln, nichts abgeschnitten, wahre Beschriftungen, schlichte Alternativtexte), die gefundenen Mängel behoben und in einer zweiten Runde alle zehn angenommen. Den handgezeichneten Kursstil verlangen diese Figuren nicht; der Product Owner hat am 27. November 2026 die präzisen Zeilen- und Spaltenbilder beibehalten. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
