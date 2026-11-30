@@ -214,7 +214,7 @@ class LearningUnitPackageLoaderTest {
         // Calendar units keep exactly their previous serialization: no learning-unit field appears.
         JsonNode calendar = written.path("programUnits").get(0);
         assertThat(calendar.has("labelEn") || calendar.has("promise") || calendar.has("promiseEn")
-                || calendar.has("revision") || calendar.has("coverageReviews")).isFalse();
+                || calendar.has("revision") || calendar.has("coverageReviews") || calendar.has("after")).isFalse();
         assertThat(calendar.has("shortLabel")).isTrue();
         assertThat(mapper.treeToValue(year, ProgramUnit.class).isLearningUnit()).isFalse();
     }

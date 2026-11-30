@@ -160,6 +160,73 @@ for (const fixture of fixtures.cases) {
     }
   }
 }
+// Declared order of sibling units (`after`): a field of the runtime landscape, which package
+// contract 1.2 and its shared fixtures do not carry. Every unit owns one assessment Q<id>;
+// `demand` names, per unit, the units whose assessment its own assessment requires.
+{
+  const orderUnit = (id: string, extra: Record<string, unknown> = {}) => ({ id, kind: 'learningUnit', label: `Einheit ${id}`,
+    labelEn: `Unit ${id}`, promise: 'Ich kann es.', promiseEn: 'I can do it.', revision: '2026-11-30-v1', ...extra })
+  const orderFindings = (programUnits: Record<string, unknown>[], demand: Record<string, string[]> = {}): UnitFinding[] => {
+    const learning = programUnits.filter((unit) => unit.kind === 'learningUnit').map((unit) => String(unit.id))
+    const landscape: UnitGraphLandscape = { landscapeId: 'L', learningUnitCoverage: 'complete', programUnits,
+      goals: learning.map((id) => ({ id: `Q${id}`, nodeKind: 'exam', requires: (demand[id] ?? []).map((other) => `Q${other}`) })),
+      goalPlacements: learning.map((id) => ({ goalId: `Q${id}`, unitId: id, relation: 'own' })) }
+    const result = validateLearningUnits([landscape], new UnitGraph([landscape]))
+    for (const finding of result.findings) coveredCodes.add(finding.code)
+    for (const unit of result.units) assert.equal(unit.structurallyValid, !result.findings.some((finding) => finding.unitId === unit.unitId))
+    return result.findings
+  }
+  const lines = (findings: UnitFinding[]) => findings.map((finding) => `${finding.code} ${finding.unitId ?? '-'}: ${finding.message}`)
+  const expectOrder = (label: string, findings: UnitFinding[], expected: [string, string | undefined, RegExp][]) => {
+    assert.equal(findings.length, expected.length, `${label}: ${lines(findings).join(' | ') || 'no finding'}`)
+    for (const [code, unitId, message] of expected) {
+      assert(findings.some((finding) => finding.code === code && finding.unitId === unitId && message.test(finding.message)),
+        `${label}: missing ${code} ${unitId} ${message}; got ${lines(findings).join(' | ') || 'no finding'}`)
+    }
+  }
+  // The Product Owner's example (30 November 2026): b and c require a, c requires b; B after A, C after B.
+  const a = orderUnit('a', { order: 0 }), b = orderUnit('b', { order: 1, after: ['a'] }), c = orderUnit('c', { order: 2, after: ['b'] })
+  expectOrder('a declared chain covering every demand', orderFindings([a, b, c], { b: ['a'], c: ['a', 'b'] }), [])
+  expectOrder('an order step without demand of its own', orderFindings([a, b, c], { c: ['a'] }), [])
+  expectOrder('siblings without a declared order keep the legacy behavior', orderFindings(
+    [orderUnit('a', { order: 0 }), orderUnit('b', { order: 1 })], { a: ['b'] }), [])
+  const part = orderUnit('p', { order: 0 }), x = orderUnit('x', { order: 1, after: ['p'] })
+  const k1 = orderUnit('k1', { parentUnitId: 'p', order: 0 }), k2 = orderUnit('k2', { parentUnitId: 'p', order: 1, after: ['k1'] })
+  expectOrder('nested siblings and top-level siblings each carry their own order', orderFindings([part, x, k1, k2], { k2: ['k1'], x: ['k1'] }), [])
+  // Each failure kind of the declaration.
+  expectOrder('an empty after', orderFindings([a, { ...b, after: [] }]), [['LU-ORDER', 'b', /non-empty list/u]])
+  expectOrder('an after that is no list', orderFindings([a, { ...b, after: 'a' }]), [['LU-ORDER', 'b', /non-empty list/u]])
+  expectOrder('an unknown unit', orderFindings([a, { ...b, after: ['z'] }]), [['LU-ORDER', 'b', /z is not a learning unit/u]])
+  expectOrder('a unit after a calendar unit', orderFindings([a, { ...b, after: ['y5'] }, { id: 'y5', kind: 'year', label: 'J5', order: 5 }]),
+    [['LU-ORDER', 'b', /y5 is not a learning unit/u]])
+  expectOrder('a unit after itself', orderFindings([a, { ...b, after: ['b'] }]), [['LU-ORDER', 'b', /after itself/u]])
+  expectOrder('a duplicate entry', orderFindings([a, { ...b, after: ['a', 'a'] }]), [['LU-ORDER', 'b', /more than once/u]])
+  expectOrder('units that are no siblings', orderFindings([part, k1, { ...k2, after: ['k1', 'p'] }]),
+    [['LU-ORDER', 'k2', /k2 after p: the two units are not siblings/u]])
+  expectOrder('a cycle', orderFindings([{ ...a, after: ['c'] }, b, c]), [['LU-ORDER', 'a', /a after c: order 0 does not come after order 2/u],
+    ['LU-ORDER', 'a', /cycle/u], ['LU-ORDER', 'b', /cycle/u], ['LU-ORDER', 'c', /cycle/u]])
+  expectOrder('a transitively redundant entry (E4)', orderFindings([a, b, { ...c, after: ['b', 'a'] }]),
+    [['LU-ORDER', 'c', /c after a: already follows through b \(rule E4\)/u]])
+  expectOrder('an order missing on one end', orderFindings([orderUnit('a'), b]), [['LU-ORDER', 'b', /both units need an integer order/u]])
+  expectOrder('an order that contradicts after', orderFindings([{ ...a, order: 5 }, b]), [['LU-ORDER', 'b', /order 1 does not come after order 5/u]])
+  // E3 against the actual demand between the siblings.
+  expectOrder('demand against the declared order', orderFindings([a, b], { a: ['b'] }),
+    [['LU-E3', 'a', /a needs b \(1 atomic edge\(s\), e\.g\. Qa requires Qb\), but b comes after a in the declared order/u]])
+  expectOrder('demand the declared order does not cover', orderFindings([a, orderUnit('b', { order: 1 }), orderUnit('c', { order: 2, after: ['a'] })],
+    { b: ['a'] }), [['LU-E3', 'b', /the declared order does not put b after a/u]])
+  expectOrder('demand into a nested sibling is demand on its parent', orderFindings([part, orderUnit('x', { order: 1 }), k1, k2, orderUnit('y', { order: 2, after: ['x'] })],
+    { k2: ['k1'], x: ['k1'] }), [['LU-E3', 'x', /x needs p \(1 atomic edge\(s\), e\.g\. Qx requires Qk1\)/u]])
+  // The shipped linear algebra course declares its order on every level and is valid with it;
+  // validate:learning-units reads the Gymnasium catalog, so this gate holds the course.
+  const course = json('curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.en.json') as UnitGraphLandscape
+  const courseOrder = (course.programUnits ?? []).flatMap((unit) => ((unit.after ?? []) as string[]).map((previous) => `${previous}<${String(unit.id)}`))
+  assert.equal(courseOrder.length, 16, `the course declares 16 order steps: ${courseOrder.join(' ')}`)
+  assert.deepEqual(lines(validateLearningUnits([course], new UnitGraph([course])).findings), [], 'the shipped course is valid with its declared order')
+  // Only a learning unit carries an order of this kind.
+  expectOrder('after on a calendar unit', orderFindings([a, { id: 'y5', kind: 'year', label: 'J5', order: 5, after: ['y4'] }]),
+    [['LU-UNIT', undefined, /carries learning-unit fields: after/u]])
+}
+
 // Every finding code the validator can emit is exercised by at least one fixture.
 const source = readFileSync(resolve(root, 'app/scripts/lib/learningUnitContracts.ts'), 'utf8')
 const declaredCodes = [...source.matchAll(/'(LU-[A-Z0-9-]+)'/gu)].map((match) => match[1])
@@ -180,7 +247,12 @@ for (const [label, unit] of Object.entries({
   'a learning unit with a free-form revision': { ...learningUnit, revision: 'latest' },
   'a learning unit whose ID is no slug': { ...learningUnit, id: 'Unit_A' },
   'a learning promise on a year unit': { ...yearUnit, promise: 'Kein Lernversprechen.' },
+  'a declared order on a year unit': { ...yearUnit, after: ['y4'] },
+  'an empty declared order': { ...learningUnit, after: [] },
+  'a declared order that is no list': { ...learningUnit, after: 'v' },
+  'a declared order with a repeated unit': { ...learningUnit, after: ['v', 'v'] },
 })) assert(!programUnitSchema(JSON.parse(JSON.stringify(unit))), `Runtime schema must reject ${label}`)
+assert(programUnitSchema({ ...learningUnit, order: 2, after: ['v', 'w'] }), 'A learning unit may name the sibling units it comes after')
 assert(goalPlacementSchema({ goalId: 'A', unitId: 'u', relation: 'own' }))
 assert(goalPlacementSchema({ goalId: 'A', unitId: 'y5', relation: 'primary', context: { jurisdiction: 'DE-HE' } }))
 assert(!goalPlacementSchema({ goalId: 'A', unitId: 'u', relation: 'own', context: { jurisdiction: 'DE-HE' } }), 'Ownership carries no context')

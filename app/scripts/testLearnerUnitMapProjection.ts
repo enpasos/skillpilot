@@ -12,6 +12,8 @@ import { buildUnitFlashcardActions, mapDeckGoalIds, unitStudyScopeGoalId } from 
 import { computeLearningScopeLayout } from '../src/components/learningUnitMap/learningScopeLayoutCore'
 import Elk from 'elkjs/lib/elk.bundled.js'
 import { isFlashcardDeckGoal } from '../src/utils/srsTags'
+import { getOutsideConnections } from '../src/components/learningUnitMap/outsideConnections'
+import { defaultMapScopePath } from '../src/components/learningUnitMap/mapEntryPath'
 
 // Small hand-made learner trees: every cluster is a tree node, every leaf an atomic goal.
 const subjectA = 'subject-a'
@@ -408,7 +410,7 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
     'the shipped course without the placement of its first goal would not get the map')
   const preview = deriveLearnerUnitMapPreview({ ...course, landscapeSources: [{ goals, meta }], language: 'en' })
   const fixture = buildLearnerUnitMapProjection({ ...course, units: preview.units, after: preview.after, memberUnits: preview.memberUnits })
-  type CourseUnit = { id: string; labelEn: string; order?: number; parentUnitId?: string }
+  type CourseUnit = { id: string; labelEn: string; order?: number; parentUnitId?: string; after?: string[] }
   const programUnits = meta.programUnits as CourseUnit[]
   const boardOf = (id: string) => fixture.unitEntryIds[`learning-unit:${meta.landscapeId}:${id}`]
   const byOrder = (units: CourseUnit[]) => [...units].sort((left, right) => (left.order ?? 0) - (right.order ?? 0))
@@ -435,6 +437,7 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
   const atoms = goals.filter(item => item.type === 'atomic').map(item => item.id).sort()
   assert.deepEqual(atomsBelow(fixture.rootId).sort(), atoms, 'every atomic goal of the course lies in one of its units')
   assert.deepEqual(fixture.findings, [])
+  assert.equal(fixture.startScopeId, undefined, 'a course with several top-level units opens at the root')
   // Since 30 November 2026 the three parts are units that contain their units; U0 stays at the root.
   assert.deepEqual(children(fixture, fixture.rootId), ['u0', 'part-1', 'part-2', 'part-3'].map(boardOf),
     'four top-level boards: U0 and the three parts')
@@ -463,6 +466,31 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
     for (const id of board.slice(units.length + 1)) assert(positions[lastUnit].x < positions[id].x,
       `${part}: ${course.goalIndexAll.get(id)?.title} comes after the last unit`)
   }
+  // Since 30 November 2026 the course declares the order of its sibling units (`after`): each board
+  // draws exactly these pairs as solid declared arrows, and no derived arrow that the order implies.
+  const unitArrows = (board: string) => (fixture.scopeRelations?.[board] ?? [])
+    .filter(relation => fixture.entries[relation.source].kind === 'unit' && fixture.entries[relation.target].kind === 'unit')
+    .map(relation => `${relation.source} -> ${relation.target}${relation.backward ? ' backward' : relation.unitOrder === 'derived' ? ' derived' : ''}`).sort()
+  const boards = [undefined, 'part-1', 'part-2', 'part-3'] as const
+  for (const parent of boards) {
+    const declared = programUnits.filter(unit => unit.parentUnitId === parent)
+      .flatMap(unit => (unit.after ?? []).map(previous => `${boardOf(previous)} -> ${boardOf(unit.id)}`)).sort()
+    assert.deepEqual(unitArrows(parent ? boardOf(parent) : fixture.rootId), declared, `${parent ?? 'root'}: the unit arrows are the declared order`)
+    for (const relation of fixture.scopeRelations?.[parent ? boardOf(parent) : fixture.rootId] ?? []) {
+      if (fixture.entries[relation.source].kind === 'unit' && fixture.entries[relation.target].kind === 'unit') assert.equal(relation.unitOrder, 'declared')
+    }
+  }
+  assert.deepEqual(boards.map(parent => unitArrows(parent ? boardOf(parent) : fixture.rootId).length), [3, 6, 3, 4],
+    'root, Part I, Part II and Part III draw 3, 6, 3 and 4 unit arrows')
+  const step = (parent: string, from: string, to: string) => findRelation(fixture, boardOf(parent), boardOf(from), boardOf(to))
+  assert.equal(step('part-1', 'u3', 'u4')?.provenance.length, 0, 'an order step without demand is drawn without atomic provenance')
+  assert(step('part-1', 'u1', 'u2')!.provenance.length > 0, 'a declared step carries the demand between its two units')
+  assert.equal(step('part-1', 'u1', 'u4'), undefined, 'demand that the declared order implies draws no arrow of its own')
+  // The atomic detail stays available on request: the rails of a selected goal still list the implied demand.
+  const keyGoal = (shortKey: string) => (rawGoals as (RawGoal & { shortKey?: string })[]).find(item => item.shortKey === shortKey)!.id
+  const subspaces = keyGoal('linear-algebra-u4-subspaces'), rowPicture = keyGoal('linear-algebra-u1-row-picture')
+  assert(getOutsideConnections(fixture, boardOf('u4'), subspaces).needs.some(connection => connection.goalId === rowPicture && !connection.backward),
+    'the rail of a goal in U4 names its prerequisite in U1')
   // Issue #234: each course deck lies in the unit of its own goals and offers the full deck there.
   const decks = goals.filter(item => item.nodeKind === 'memory')
   assert(decks.length > 0 && decks.every(isFlashcardDeckGoal) && decks.every(item => !item.tags.some(tag => tag.startsWith('srs-deck'))))
@@ -645,6 +673,68 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
   assert.notDeepEqual(layouts[0], layouts[2], 'swapping the order swaps the coordinates')
 }
 
+// Declared order of course units (`after`, 30 November 2026): the map draws the declared pairs as solid
+// arrows, no derived arrow between siblings that the order implies, the red backward mark for demand
+// against it and the dashed derived arrow for demand between siblings without a declared order.
+{
+  const courseId = 'course-with-unit-order'
+  const node = (id: string, contains: string[] = [], requires: string[] = []) => goal(id, contains, requires, courseId)
+  const course = tree([node('o-root', ['o-a', 'o-b', 'o-c', 'o-d'], []), node('o-a', ['a-goal', 'a-late']), node('o-b', ['b-goal']),
+    node('o-c', ['c-goal']), node('o-d', ['d-goal']), node('a-goal'), node('a-late', [], ['c-goal']), node('b-goal', [], ['a-goal']),
+    node('c-goal', [], ['a-goal', 'b-goal']), node('d-goal', [], ['a-goal'])].map(item => item.id === 'o-root' ? { ...item, tags: ['root'] } : item), ['o-root'])
+  const unit = (id: string, order: number, after?: string[]) => ({ id, kind: 'learningUnit' as const, label: id.toUpperCase(), order, ...(after ? { after } : {}) })
+  const placements = [['a-goal', 'a'], ['a-late', 'a'], ['b-goal', 'b'], ['c-goal', 'c'], ['d-goal', 'd']]
+    .map(([goalId, unitId]) => ({ goalId, unitId, relation: 'own' as const }))
+  const map = (programUnits: ReturnType<typeof unit>[]) => {
+    const meta = { landscapeId: courseId, learningUnitCoverage: 'complete' as const, programUnits, goalPlacements: placements }
+    const preview = deriveLearnerUnitMapPreview({ ...course, landscapeSources: [{ meta }], language: 'en' })
+    return buildLearnerUnitMapProjection({ ...course, units: preview.units, after: preview.after, memberUnits: preview.memberUnits })
+  }
+  const arrows = (fixture: LearnerUnitMapFixture) => {
+    const title = (id: string) => fixture.entries[id].title
+    return (fixture.scopeRelations?.[fixture.rootId] ?? []).map(relation => `${title(relation.source)}->${title(relation.target)} `
+      + `${relation.backward ? 'backward' : relation.unitOrder} ${relation.provenance.length}`).sort()
+  }
+  const ordered = map([unit('a', 0), unit('b', 1, ['a']), unit('c', 2, ['b']), unit('d', 3)])
+  assert.deepEqual(ordered.findings, [])
+  assert.deepEqual(arrows(ordered), ['A->B declared 1', 'A->D derived 1', 'B->C declared 1', 'C->A backward 1'],
+    'declared pairs are solid, A->C is implied and not drawn, demand against the order is backward, unordered demand stays derived')
+  assert.deepEqual(arrows(map([unit('a', 0), unit('b', 1), unit('c', 2), unit('d', 3)])),
+    ['A->B derived 1', 'A->C derived 1', 'A->D derived 1', 'B->C derived 1', 'C->A derived 1'], 'without after every demand is a derived arrow')
+  assertArrowsAmongChildren(ordered, 'declared course order')
+}
+
+// A course whose top level is one declared unit opens on that unit's board: the root would show a
+// single box. The breadcrumb keeps the root above it, and going up still reaches the root.
+{
+  const courseId = 'course-with-one-top-unit'
+  const node = (id: string, contains: string[] = [], requires: string[] = []) => goal(id, contains, requires, courseId)
+  const course = tree([{ ...node('s-root', ['s-course']), tags: ['root'] }, node('s-course', ['s-open', 's-a', 's-b']),
+    { ...node('s-open'), semanticKind: 'orientation' }, node('s-a', ['a-1']), node('s-b', ['b-1']), node('a-1'), node('b-1', [], ['a-1'])], ['s-root'])
+  const unit = (id: string, order: number, extra: Record<string, unknown> = {}) => ({ id, kind: 'learningUnit' as const, label: id, order, ...extra })
+  const placements = [['s-open', 'course'], ['a-1', 'a'], ['b-1', 'b']].map(([goalId, unitId]) => ({ goalId, unitId, relation: 'own' as const }))
+  const map = (programUnits: ReturnType<typeof unit>[], goalPlacements = placements) => {
+    const meta = { landscapeId: courseId, learningUnitCoverage: 'complete' as const, programUnits, goalPlacements }
+    const preview = deriveLearnerUnitMapPreview({ ...course, landscapeSources: [{ meta }], language: 'en' })
+    return buildLearnerUnitMapProjection({ ...course, units: preview.units, after: preview.after, memberUnits: preview.memberUnits })
+  }
+  const single = map([unit('course', 0), unit('a', 1, { parentUnitId: 'course' }), unit('b', 2, { parentUnitId: 'course', after: ['a'] })])
+  const courseBoard = single.unitEntryIds[`learning-unit:${courseId}:course`]
+  assert.deepEqual(single.findings, [])
+  assert.deepEqual(children(single, single.rootId), [courseBoard], 'the top level holds one declared unit')
+  assert.deepEqual(children(single, courseBoard)!.map(id => single.entries[id].title), ['s-open', 'a', 'b'], 'its board holds its opening and its two children')
+  assert.equal(single.unitOpeningIds?.[courseBoard], 's-open')
+  assert.equal(single.startScopeId, courseBoard, 'the map opens on the board of the single top-level unit')
+  assert.deepEqual(defaultMapScopePath(single), [single.rootId, courseBoard], 'the breadcrumb keeps the root above the course board')
+  assert.deepEqual(defaultMapScopePath(filterLearnerUnitMapToSubjects(single, new Set([courseId]))), [single.rootId, courseBoard])
+  // Several top-level units keep the root.
+  const several = map([unit('course', 0), unit('a', 1), unit('b', 2, { after: ['a'] })],
+    [['s-open', 'course'], ['a-1', 'a'], ['b-1', 'b']].map(([goalId, unitId]) => ({ goalId, unitId, relation: 'own' as const })))
+  assert.equal(several.startScopeId, undefined)
+  assert.deepEqual(defaultMapScopePath(several), [several.rootId])
+  assert.deepEqual(defaultMapScopePath({ ...single, startScopeId: 'unknown' }), [single.rootId], 'an unknown start board falls back to the root')
+}
+
 // A goal never precedes the branch of its visible prerequisite: a part's tree order is
 // group, exam, opening, child; the group holds the part's goals x and y, and the exam requires x.
 {
@@ -682,4 +772,6 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
 
 console.log('Learner unit map projection passed: units and goals only, unequal depth, removed clusters, merged keys, '
   + 'subject filter, arrows among children, declared/derived/backward order, bad after, preparation, member units, '
-  + 'courses with declared units, nested declared units with their order, course deck practice and deck recognition.')
+  + 'courses with declared units, nested declared units with their order, declared course unit order (after), '
+  + 'the start board of a course with one top-level unit, '
+  + 'course deck practice and deck recognition.')

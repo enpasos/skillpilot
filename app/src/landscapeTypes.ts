@@ -42,6 +42,8 @@ export interface ProgramUnit {
   order?: number
   /** For a learning unit: the learning unit that requires it as a child. */
   parentUnitId?: string
+  /** Learning units only: the sibling learning units this unit comes after (B9: order only, no prerequisite or lock). */
+  after?: string[]
   /** Learning units only: English title. */
   labelEn?: string
   /** Learning units only: what learners can do independently afterwards and why it matters. */

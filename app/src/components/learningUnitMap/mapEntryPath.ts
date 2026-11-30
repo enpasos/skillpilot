@@ -17,6 +17,13 @@ export function mapEntryPath(fixture: LearningMapFixture, entryId: string): stri
   return null
 }
 
+/** The path the map opens on until the learner navigates: the fixture's start board, else the root. */
+export function defaultMapScopePath(fixture: LearningMapFixture): string[] {
+  const start = fixture.startScopeId
+  return start !== undefined && fixture.entries[fixture.rootId]?.children?.includes(start) && fixture.entries[start]?.children?.length
+    ? [fixture.rootId, start] : [fixture.rootId]
+}
+
 /** Project a saved camera path onto the hierarchy available in this render. */
 export function validMapScopePath(fixture: LearningMapFixture, requested: readonly string[]): string[] {
   const path = [fixture.rootId]

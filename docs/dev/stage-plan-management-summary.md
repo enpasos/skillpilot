@@ -31,6 +31,20 @@ Das Lernzielbuch des Kurses bindet jedes Bild an zwei unabhängige Prüfvermerke
 
 **Integration offen.** [PR #276](https://github.com/enpasos/skillpilot/pull/276).
 
+## 30. November 2026, 11:54 MEZ – Kurseinheiten: erklärte Reihenfolge (`after`) und Pfeile ohne mitgemeinte
+
+Der Product Owner hat am 30. November 2026 festgehalten: Brauchen Ziele von C Ziele von B und A und Ziele von B Ziele von A, dann ist die Reihenfolge A → B → C, gesteuert durch „C after B“ und „B after A“. Das folgt der Regel B9 vom 14. November 2026 (nur ein erklärtes `after` legt die Reihenfolge ganzer Einheiten fest; es sperrt nichts und ändert weder Frontier noch Bewertung) und der Kinderreihenfolge der Zielsichten. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Entscheidungen.**
+- **Format:** Lerneinheiten eines Kurses können `after` tragen, eine Liste von Geschwistereinheiten, nach denen sie kommen. Das Prüfskript weist unbekannte, eigene, doppelte, nicht geschwisterliche, zyklische und überflüssige Einträge ab (E4), ebenso Bedarf zwischen Geschwistern, der gegen die Reihenfolge läuft oder von ihr nicht abgedeckt ist (E3). `order` muss eine zur Reihenfolge passende Sortierung sein. Das veröffentlichte Paketformat 1.2 kennt `after` noch nicht; ein Paket-Build des Kurses würde sauber abbrechen, und heute baut keine Konfiguration den Kurs als Paket.
+- **Kursdaten:** Die Kurswurzel und jeder Teil haben eine `after`-Kette. Jede Kante ist in den Qualitätskarten begründet: meist durch Bedarf, ohne Bedarf bei U3 → U4 und U11 → U12 durch die Reihenfolge der Vorlesungen und bei U14 → U15 durch den Kursplan.
+- **Lernkarte:** Die erklärte Reihenfolge erscheint als durchgezogener Pfeil; ein abgeleiteter Bedarfspfeil, den sie schon abdeckt, entfällt. Teil I zeigt 6 statt 10 Pfeile, Teil II 3 statt 4. Die Verbindungen der einzelnen Ziele bleiben über die Anschlüsse am Rand sichtbar. Hat ein Kurs genau eine oberste Einheit, öffnet die Karte gleich deren Fläche.
+- **Backend:** Es liest `after` mit; Frontier, AutoPilot und Bewertung bleiben unverändert.
+
+**Nachweise.** Gebaut hat Opus. Es bestehen die Prüfskripte der Lerneinheiten (34 Fälle, 18 Fehlerarten; 0 Befunde im Gymnasialkatalog und im Kurs), die Suiten der Lernkarte, die Browserprüfung (Desktop, 320 und 390 Pixel), Lint und Typprüfung, die Schemaprüfung (6.752 Dateien) und 89 Backend-Tests. Der Vergleich aller 190 Mathematik- und Physiksichten zeigt keine Änderung an Karte, Baum und Kartenstapeln.
+
+**Integration offen.** [PR #275](https://github.com/enpasos/skillpilot/pull/275). Bis #273 und #274 gemergt sind, enthält der PR auch deren Änderungen.
+
 ## 30. November 2026, 11:00 MEZ – Lernkarte: Verbindungen eines Ziels in andere Einheiten
 
 Der Product Owner wollte die konkreten Verbindungen zwischen einzelnen Zielen sehen, die eine Einheit verlassen, einfach und nur auf Nachfrage, und dafür die Detailsicht hinter dem Wegpunkte-Symbol aufgeben. Fable 5.2 hat „Anschlüsse am Rand“ vorgeschlagen, der Product Owner hat Schritt 1 freigegeben. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
