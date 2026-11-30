@@ -435,6 +435,34 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
   const atoms = goals.filter(item => item.type === 'atomic').map(item => item.id).sort()
   assert.deepEqual(atomsBelow(fixture.rootId).sort(), atoms, 'every atomic goal of the course lies in one of its units')
   assert.deepEqual(fixture.findings, [])
+  // Since 30 November 2026 the three parts are units that contain their units; U0 stays at the root.
+  assert.deepEqual(children(fixture, fixture.rootId), ['u0', 'part-1', 'part-2', 'part-3'].map(boardOf),
+    'four top-level boards: U0 and the three parts')
+  const partChildren = { 'part-1': ['u1', 'u2', 'u3', 'u4', 'u5', 'u6', 'u6b'], 'part-2': ['u7', 'u8', 'u9', 'u10'],
+    'part-3': ['u11', 'u12', 'u13', 'u14', 'u15'] }
+  const ownedBy = (unitId: string) => new Set((meta.goalPlacements as { goalId: string; unitId: string }[])
+    .filter(placement => placement.unitId === unitId).map(placement => placement.goalId))
+  const sorted = buildSortedChildrenMap(course.visibleChildrenByParent, course.goalIndexAll, 'learner', fixture)
+  const elk = new Elk()
+  for (const [part, units] of Object.entries(partChildren)) {
+    const board = children(fixture, boardOf(part))!
+    const opening = fixture.unitOpeningIds?.[boardOf(part)]
+    assert(opening && ownedBy(part).has(opening), `${part} has its own opening`)
+    assert.deepEqual(board.slice(0, units.length + 1), [opening, ...units.map(boardOf)], `${part}: opening, then its units in order`)
+    assert(board.slice(units.length + 1).every(id => ownedBy(part).has(id)), `${part}: its other own goals come after its units`)
+    assert.equal(fixture.entries[boardOf(part)].declaredChildOrder, true)
+    // The tree rows of the part cluster follow the same order.
+    const cluster = clusters.find(item => fixture.entryPaths![item.id]?.at(-2) === boardOf(part))!
+    const rows = sorted.get(cluster.id)!
+    const unitRows = units.map(unit => clusters.find(item => fixture.entryPaths![item.id]?.at(-2) === boardOf(unit))!.id)
+    assert.deepEqual(rows.slice(0, units.length + 1), [opening, ...unitRows], `${part}: tree rows start at the opening, then the unit clusters`)
+    // The laid-out board puts the opening first and every other own goal after the last unit.
+    const { positions } = await computeLearningScopeLayout(elk, fixture, boardOf(part), 'RIGHT')
+    const lastUnit = boardOf(units.at(-1)!)
+    for (const id of units.map(boardOf)) assert(positions[opening].x < positions[id].x, `${part}: the opening comes before ${id}`)
+    for (const id of board.slice(units.length + 1)) assert(positions[lastUnit].x < positions[id].x,
+      `${part}: ${course.goalIndexAll.get(id)?.title} comes after the last unit`)
+  }
   // Issue #234: each course deck lies in the unit of its own goals and offers the full deck there.
   const decks = goals.filter(item => item.nodeKind === 'memory')
   assert(decks.length > 0 && decks.every(isFlashcardDeckGoal) && decks.every(item => !item.tags.some(tag => tag.startsWith('srs-deck'))))
