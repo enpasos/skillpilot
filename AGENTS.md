@@ -229,10 +229,13 @@ decision of that day below.
    per unit with two closing tasks. Three parts follow what the 2010 exams
    test: Part I = U1–U6b, Part II = U7–U10, Part III = U11–U14 and the Fourier
    unit; the final exam and Lecture 34 are practice material at the course
-   root. First flat: each part ends with a review unit (opening, three to five
-   integrating goals of its own, the part exam, the review lecture as
-   material); nesting the parts as containers comes later and needs nested
-   declared units in the learner map (issue #234). An integrating goal is one
+   root. Since 30 November 2026 the parts are nested units (Part I contains
+   U1–U6b, Part II U7–U10, Part III U11–U15; U0 at the root), the former
+   review units being the parts themselves: each part owns its opening with
+   the plan of the part and, at its end, its review (three to five integrating
+   goals of its own, the part exam, the review lecture as material); the
+   review of Part III is built later. The learner map draws the nested units
+   since 30 November 2026 (issue #234). An integrating goal is one
    performance on one object that needs atomic goals of at least two units and
    is assessed by no child task; a part exam covers three to five of them.
    Every learning goal later gets a goal image in the comic-like style of the
@@ -2076,9 +2079,30 @@ curricular-level terminology. Personalization Levels 1–4, QA maturity and goal
   declares; its view sections never join the stages of the Gymnasium. The
   backend passes the coverage statement on with the unit layer of the
   delivered landscape. A course whose tree comes through a composition view
-  does not qualify yet. Not drawn yet: nested declared units (`parentUnitId`)
-  and their declared `order`; the Cockpit offers no card practice for a course
-  deck that lacks an `srs-deck:` tag (issue #234). Tree siblings follow the shared
+  does not qualify yet. Since 30 November 2026 the map draws nested declared
+  units (issue #234): a unit that names a `parentUnitId` lies inside its
+  parent at any depth; sibling units take their declared `order` (without it
+  the present tree order) in the map's children, the laid-out board and the
+  goal tree alike; a parent's board starts at its own opening (semantic kind
+  `orientation`, or the legacy tag, as in the backend), then shows its child
+  units, then its other own goals; a parent without own goals still holds its
+  children, a cluster that encloses another with the same goals opens the
+  enclosing unit, and a parent's progress counts every atom of its total
+  scope. Under a declared course unit the goal tree never puts a goal before
+  the sibling branch that holds one of its visible prerequisites; the
+  Gymnasium trees keep their present order until that rule has its own review.
+  One deck rule holds across the Cockpit
+  (map, card actions, goal card, detail view and learning book), the
+  backend's: a `vocabularySource`, an `srs-deck` tag or the `memorization`
+  tag, so a course deck needs no `srs-deck:` tag. A deck that lies in the unit
+  of its own goals offers its full deck there (also for three Mathematics
+  decks in 36 Gymnasium views), and card practice on a unit's board waits for
+  that unit's own opening. In the backend a learner who chose a parent unit
+  keeps it as focus while descending to a child's opening that the guided
+  path offers, with or without AutoPilot; entering a child's opening that the
+  path does not offer yet makes the child the focus (22 November 2026). A
+  course whose declared units own all its goals offers its top-level units as
+  initial scope options. Tree siblings follow the shared
   projected prerequisite and study order wherever the map shows those siblings. The Gymnasium curricula do not declare
   their units completely yet, so for Mathematics and Physics this preview
   takes the sections of the Land views as stand-ins, always at the deepest

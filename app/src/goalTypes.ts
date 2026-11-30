@@ -1,4 +1,5 @@
 import type { LearningGoal } from './landscapeTypes'
+import { isFlashcardDeckGoal } from './utils/srsTags'
 
 export type CourseLevel = string
 export type PhaseCode =
@@ -61,12 +62,23 @@ export interface UiGoal {
   nodeKind?: 'exam' | 'tutor' | 'memory'
 }
 
-/** A displayed cluster retains its kind when its children are hidden. */
+/** A displayed cluster retains its kind when its children are hidden. A deck goal is a memory goal by the
+ * backend's deck rule (`isFlashcardDeckGoal`), also without `nodeKind: "memory"`. */
 export function learnerGoalPresentationKind(goal: UiGoal, original?: UiGoal, visibleChildCount = 0) {
   const cluster = goal.type === 'cluster' || goal.contains.length > 0 || visibleChildCount > 0
     || original?.type === 'cluster' || (original?.contains.length ?? 0) > 0
   return cluster ? 'cluster' : goal.nodeKind === 'exam' || goal.examData ? 'assessment'
-    : goal.nodeKind === 'memory' ? 'memory' : goal.tags?.some(tag => tag === 'motivation' || tag === 'orientation') ? 'motivation' : 'goal'
+    : goal.nodeKind === 'memory' || isFlashcardDeckGoal(goal) ? 'memory'
+      : goal.tags?.some(tag => tag === 'motivation' || tag === 'orientation') ? 'motivation' : 'goal'
+}
+
+/** A unit's opening, by the backend's rule (`LearnerService.isOrientationGoal`): the semantic kind
+ * `orientation`, or without a semantic kind the legacy `orientation` or `motivation` tag. */
+export function isOrientationGoal(goal: Pick<UiGoal, 'semanticKind' | 'tags'> | null | undefined): boolean {
+  if (!goal) return false
+  const semanticKind = goal.semanticKind?.trim()
+  if (semanticKind) return semanticKind.toLowerCase() === 'orientation'
+  return (goal.tags ?? []).some(tag => typeof tag === 'string' && ['orientation', 'motivation'].includes(tag.trim().toLowerCase()))
 }
 
 function demandLevelToNumber(level: string): number {

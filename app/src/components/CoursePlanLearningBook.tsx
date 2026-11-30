@@ -2,6 +2,7 @@ import React, { useMemo, useState } from 'react'
 
 import type { UiGoal } from '../goalTypes'
 import { goalBookDefinitionByLandscapeId, goalBookRoute } from '../utils/goalBookPublicationRegistry'
+import { isFlashcardDeckGoal } from '../utils/srsTags'
 import { InlineMathText } from './InlineMathText'
 
 interface PlanningGoalOption {
@@ -42,7 +43,7 @@ export const CoursePlanLearningBook: React.FC<CoursePlanLearningBookProps> = ({ 
   const ordinaryAtom = selectedGoal?.semanticKind === 'curricularAtomic'
     || (selectedGoal?.semanticKind === undefined && selectedGoal?.type === 'atomic'
       && selectedGoal.nodeKind === 'tutor' && !selectedGoal.examData
-      && !selectedGoal.tags?.some((tag) => tag === 'memorization' || tag.startsWith('srs-deck:')))
+      && !isFlashcardDeckGoal(selectedGoal))
   const bookLink = definition && selectedGoal && ordinaryAtom
     && /^[A-Za-z0-9][A-Za-z0-9._:-]{0,499}$/u.test(selectedGoal.id)
     ? `${goalBookRoute(definition.bookId)}#goal-${selectedGoal.id}` : null

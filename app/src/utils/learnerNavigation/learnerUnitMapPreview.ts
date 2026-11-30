@@ -3,6 +3,7 @@ import type { StagePlan, StagePlanStructureBinding, StagePlanUnit } from '../sta
 import type { UiGoal } from '../../goalTypes'
 import type { GoalPlacement, ProgramUnit } from '../../landscapeTypes'
 import { isCompositionStructureNode } from '../treeProjectionRuntime'
+import { deriveLearningUnitHierarchy } from '../learningUnitHierarchy'
 import { compositionSiblingOrder } from '../unitStudyOrder'
 import { learnerMapProjectionSignature } from './learnerMapProjection'
 import { buildLearnerUnitMapProjection, type LearnerMapMemberUnit, type LearnerMapUnitIdentity,
@@ -355,18 +356,28 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
     }
   }
 
-  // Declared learning units (contract 1.2 `own` placements) where the data carries them.
+  // Declared learning units (contract 1.2 `own` placements) where the data carries them, with
+  // their parent unit (`parentUnitId`) and their place among their siblings (`order`).
   const memberUnits: LearnerMapMemberUnit[] = []
   for (const source of landscapeSources) {
     const meta = source.meta
     if (!meta?.landscapeId || !subjects.has(meta.landscapeId)) continue
-    for (const unit of meta.programUnits ?? []) {
-      if (unit.kind !== 'learningUnit') continue
-      const goalIds = (meta.goalPlacements ?? []).filter(placement => placement.unitId === unit.id && placement.relation === 'own')
-        .map(placement => placement.goalId)
-      if (goalIds.length) memberUnits.push({ key: `learning-unit:${meta.landscapeId}:${unit.id}`,
-        label: language === 'en' ? unit.labelEn ?? unit.label : unit.label, goalIds,
-        withAssessments: (unit.coverageReviews?.length ?? 0) > 0 })
+    const learningUnits = (meta.programUnits ?? []).filter(unit => unit.kind === 'learningUnit')
+    const unitIds = new Set(learningUnits.map(unit => unit.id))
+    const keyOf = (id: string) => `learning-unit:${meta.landscapeId}:${id}`
+    const ownGoals = new Map(learningUnits.map(unit => [unit.id, (meta.goalPlacements ?? [])
+      .filter(placement => placement.unitId === unit.id && placement.relation === 'own').map(placement => placement.goalId)]))
+    // A unit appears when its total scope holds a goal; a parent without goals of its own still holds its children.
+    const hierarchy = deriveLearningUnitHierarchy(learningUnits.map(unit => ({ key: unit.id, parentKey: unit.parentUnitId,
+      goalIds: ownGoals.get(unit.id)! })))
+    for (const unit of learningUnits) {
+      if (!hierarchy.scopeGoalIds(unit.id).length) continue
+      // The declared parent passes on unchanged, so that the projection reports a cycle or a self-parent.
+      const parent = unit.parentUnitId !== undefined && unitIds.has(unit.parentUnitId) ? unit.parentUnitId : undefined
+      memberUnits.push({ key: keyOf(unit.id),
+        label: language === 'en' ? unit.labelEn ?? unit.label : unit.label, goalIds: ownGoals.get(unit.id)!,
+        withAssessments: (unit.coverageReviews?.length ?? 0) > 0,
+        ...(parent !== undefined ? { parentKey: keyOf(parent) } : {}), ...(typeof unit.order === 'number' ? { order: unit.order } : {}) })
     }
   }
   return { maxStep, step, units, after, memberUnits }
