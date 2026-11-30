@@ -21,6 +21,16 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 30. November 2026, 12:24 MEZ – Kurs Lineare Algebra: zehn Präzisionsfiguren geprüft und geklärt
+
+Das Lernzielbuch des Kurses bindet jedes Bild an zwei unabhängige Prüfvermerke. Die zehn SVG-Figuren des Kurses hatten keine. Codex hat sie mit zwei Prüfern als Präzisionsfiguren geprüft (maßstabsgetreu nach den Rechenbeispielen, lesbar bei voller Größe und bei 360 Pixeln, nichts abgeschnitten, wahre Beschriftungen, schlichte Alternativtexte), die gefundenen Mängel behoben und in einer zweiten Runde alle zehn angenommen. Den handgezeichneten Kursstil verlangen diese Figuren nicht; der Product Owner hat am 27. November 2026 die präzisen Zeilen- und Spaltenbilder beibehalten. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Zur Sichtung.** Geändert sind die zehn SVG-Dateien mit ihren zwei Laufzeitkopien und acht Alternativtexte. Beispiele: Die Spaltenbilder von U1 haben einen gemeinsamen Maßstab, die Legende von U5 ist ganz sichtbar, die Spannbaumkanten 2, 3, 4 und 6 sind auch ohne Farbe erkennbar, die Ausgleichsgerade heißt „Least-squares fit to four points“, und die Beschriftungen von Ellipse und SVD passen auf dem Handy zu den richtigen Pfeilen. Die Lernzieltexte sind unverändert.
+
+**Nachweise.** Die Prüfprotokolle beider Runden liegen außerhalb des Repositorys unter `tmp/e1-handover/reviews/la-figuren-svg/` mit SHA-256. Bei Codex bestanden die Bildprüfung für 110 Kurslinks und 2.703 Bildlinks in 22 Landschaften, die Schemata und die Formelprüfung.
+
+**Integration offen.** [PR #276](https://github.com/enpasos/skillpilot/pull/276).
+
 ## 30. November 2026, 11:00 MEZ – Lernkarte: Verbindungen eines Ziels in andere Einheiten
 
 Der Product Owner wollte die konkreten Verbindungen zwischen einzelnen Zielen sehen, die eine Einheit verlassen, einfach und nur auf Nachfrage, und dafür die Detailsicht hinter dem Wegpunkte-Symbol aufgeben. Fable 5.2 hat „Anschlüsse am Rand“ vorgeschlagen, der Product Owner hat Schritt 1 freigegeben. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
