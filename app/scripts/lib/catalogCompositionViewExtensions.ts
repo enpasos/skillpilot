@@ -1,16 +1,17 @@
 import { readdirSync, readFileSync } from 'node:fs'
 import { join, relative } from 'node:path'
 
-const extensionViewSchema = 'https://skillpilot.com/schemas/composition-view/v1.3/composition-view.schema.json'
-const extensionMarkers = new Set(['electionGroups', 'extension', 'historicalAssessmentPlacements'])
-
+/**
+ * The markers of an elective extension. Since view format 1.4 a real view may carry the 1.3/1.4
+ * header with an empty `electionGroups` list, so that it can declare learning units before E1b;
+ * an extension, a non-empty election group list or the historical assessment record stay refused.
+ */
 function findExtensionMarker(value: unknown): string | undefined {
   if (value === null || typeof value !== 'object') return undefined
 
   for (const [key, nested] of Object.entries(value)) {
-    if (extensionMarkers.has(key)) return key
-    if (key === 'viewFormatVersion' && nested === '1.3') return 'viewFormatVersion 1.3'
-    if (key === '$schema' && nested === extensionViewSchema) return '$schema 1.3'
+    if (key === 'extension' || key === 'historicalAssessmentPlacements') return key
+    if (key === 'electionGroups' && !(Array.isArray(nested) && nested.length === 0)) return 'electionGroups'
 
     const marker = findExtensionMarker(nested)
     if (marker) return marker

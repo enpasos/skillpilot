@@ -1,0 +1,195 @@
+// SPDX-License-Identifier: Apache-2.0
+// Learning units declared on structure nodes of a view (composition view 1.4): schema, the one projection into
+// the course model against the shared fixture, the unchanged unit validator on views, and one negative test per
+// view rule (connected, opening, one place, family) and per coverage statement.
+import assert from 'node:assert/strict'
+import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import Ajv2020 from 'ajv/dist/2020.js'
+import type { SkillLandscape } from '../src/landscapeTypes'
+import { selectCompositionViewExtensions, viewUnitPreparationPlacements, type ExtensionSelection } from '../src/utils/authoring/compositionViewLearningUnits'
+import { mergeViewUnitProjections, viewUnitsAsCourse, type ViewUnitProjection } from '../src/utils/compositionViewUnits'
+import { UnitGraph, validateLearningUnits } from './lib/learningUnitContracts'
+import { checkViewLearningUnits, projectSourceViewUnits } from './lib/viewLearningUnits'
+import { collectViewLearningUnitFindings } from './lib/viewLearningUnitRules'
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
+export const VIEW_UNITS_FIXTURE = 'contracts/composition-view/v1.4/examples/units'
+const read = (path: string) => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
+type View = Record<string, unknown> & { rootNodes: Node[]; viewId: string }
+type Node = Record<string, unknown> & { kind: string; id?: string; goalId?: string; children?: Node[] }
+
+const subject = read(`${VIEW_UNITS_FIXTURE}/subject.json`) as SkillLandscape
+const expected = read(`${VIEW_UNITS_FIXTURE}/expected-units.json`) as {
+  goals: Record<string, string>
+  cases: Array<{ id: string; views: string[]; selections: string[]; learningUnitCoverage: string; targetsOutsideUnits: string[]
+    units: Array<{ id: string; label: string; labelEn: string; parentUnitId: string | null; order: number; after: string[]
+      openingGoalId: string; ownGoalIds: string[]; preparationGoalIds: string[] }> }>
+}
+const G = expected.goals
+const views = () => ({ gk: read(`${VIEW_UNITS_FIXTURE}/units-gk.view.json`) as View, lk: read(`${VIEW_UNITS_FIXTURE}/units-lk.view.json`) as View })
+const selectionValue: Record<string, ExtensionSelection> = { absent: undefined, basis: [], maximum: 'maximum' }
+const graph = new UnitGraph([subject as never])
+const canonical = new Map([[subject.landscapeId, subject]])
+
+// 1. Schema: format 1.4 is format 1.3 plus the declaration and the coverage statement.
+const ajv = new Ajv2020({ allErrors: true, strict: false })
+const schema14 = ajv.compile(read('contracts/composition-view/v1.4/composition-view.schema.json'))
+const schema13 = ajv.compile(read('contracts/composition-view/v1.3/composition-view.schema.json'))
+for (const view of Object.values(views())) {
+  assert(schema14(view), `${view.viewId}: ${JSON.stringify(schema14.errors)}`)
+  assert(!schema13(view), `${view.viewId}: format 1.3 refuses the declaration`)
+}
+const node = (view: View, id: string): Node => {
+  const find = (nodes: Node[]): Node[] => nodes.flatMap(item => item.id === id ? [item] : find(item.children ?? []))
+  return find(view.rootNodes)[0]
+}
+const schemaNegatives: Array<[string, (view: View) => void]> = [
+  ['labelEn on a declared node', view => { delete node(view, 'bewegung').labelEn }],
+  ['a lowercase slug id', view => { node(view, 'kraft').id = 'Kraft' }],
+  ['the coverage statement', view => { delete view.learningUnitCoverage }],
+  ['a closed declaration', view => { (node(view, 'mechanik').learningUnit as Record<string, unknown>).openingGoalId = G.O1 }],
+  ['a dated revision', view => { (node(view, 'mechanik').learningUnit as Record<string, unknown>).revision = 'v1' }],
+]
+for (const [what, mutate] of schemaNegatives) {
+  const view = views().gk
+  mutate(view)
+  assert(!schema14(view), `The 1.4 schema requires ${what}`)
+}
+
+// 2. The projection of each view, merged pair and stored choice equals the shared fixture.
+const project = (view: View, selection: string) => projectSourceViewUnits(subject, selectCompositionViewExtensions(view, selectionValue[selection]))
+for (const fixture of expected.cases) {
+  for (const selection of fixture.selections) {
+    const sources = fixture.views.map(file => read(`${VIEW_UNITS_FIXTURE}/${file}`) as View)
+    const projections = sources.map(view => project(view, selection))
+    const projection: ViewUnitProjection = projections.length === 1 ? projections[0] : mergeViewUnitProjections(projections)
+    const label = `${fixture.id} (${selection})`
+    assert.deepEqual(projections.flatMap(item => item.findings), [], `${label}: view rules`)
+    assert.equal(projection.coverage, fixture.learningUnitCoverage, `${label}: coverage`)
+    assert.deepEqual(projection.goalIdsOutsideUnits, fixture.targetsOutsideUnits, `${label}: targets outside units`)
+    const preparations = new Map<string, Set<string>>()
+    for (const view of sources) for (const [unit, goals] of viewUnitPreparationPlacements(selectCompositionViewExtensions(view, selectionValue[selection]))) {
+      preparations.set(unit, new Set([...preparations.get(unit) ?? [], ...goals]))
+    }
+    assert.deepEqual(projection.units.map(unit => ({
+      id: unit.id, label: unit.label, labelEn: unit.labelEn, parentUnitId: unit.parentUnitId ?? null, order: unit.order,
+      after: [...unit.after].sort(), openingGoalId: unit.openingGoalId, ownGoalIds: unit.ownGoalIds,
+      preparationGoalIds: [...preparations.get(unit.id) ?? []].sort(),
+    })), fixture.units, `${label}: units`)
+  }
+}
+
+// 3. The unchanged unit validator on every configuration; R4 counts the view's targets.
+const check = checkViewLearningUnits(Object.values(views()), canonical, graph)
+assert.deepEqual(check.configurations.map(configuration => configuration.label), [
+  'units-gk:absent+maximum', 'units-gk:basis', 'units-lk:absent+maximum', 'units-lk:basis',
+  'units-gk+units-lk:absent+maximum', 'units-gk+units-lk:basis'])
+assert.deepEqual(check.viewFindings, [])
+assert.deepEqual(check.unitFindings, [])
+const lkLedger = check.results.get('units-lk:absent+maximum')!.ledgers[0]
+assert.deepEqual([lkLedger.completeness, lkLedger.atomicGoals, lkLedger.ownedGoals], ['complete', 13, 13],
+  'R4 counts the 13 targets of the Leistungskurs view, not the 16 atoms of the catalog')
+
+// 4. One negative test per rule: the view rules of validate:composition-views and the unit rules of the validator.
+const directory = mkdtempSync(join(tmpdir(), 'view-units-'))
+const canonicalPath = join(directory, 'subject.json')
+writeFileSync(canonicalPath, JSON.stringify(subject))
+const viewRuleCodes = (sources: View[]) => collectViewLearningUnitFindings({
+  views: sources.map(view => ({ path: `${view.viewId}.view.json`, view })), canonicalPath: () => canonicalPath,
+}).map(finding => `${finding.code} ${finding.viewId}`).sort()
+const unitCodes = (sources: View[]) => [...new Set(checkViewLearningUnits(sources, canonical, graph).unitFindings
+  .map(finding => `${finding.code} ${finding.unitId ?? '-'}`))].sort()
+try {
+  assert.deepEqual(viewRuleCodes(Object.values(views())), [], 'The fixture passes the view rules')
+  const mutated = (mutate: (sources: { gk: View; lk: View }) => void) => {
+    const sources = views()
+    mutate(sources)
+    return Object.values(sources)
+  }
+  const negatives: Array<[string, (sources: { gk: View; lk: View }) => void, string[]]> = [
+    ['rule 1: a declared node under an undeclared node of its unit', ({ gk }) => {
+      const mechanik = node(gk, 'mechanik')
+      const kraft = node(gk, 'kraft')
+      mechanik.children = mechanik.children!.map(child => child === kraft
+        ? { kind: 'structure', id: 'zwischen', label: 'Zwischen', labelEn: 'Between', children: [kraft] } : child)
+      mechanik.childOrder = { after: [{ unit: 'zwischen', after: 'bewegung' }] }
+    }, ['CPV-013 units-gk', 'CPV-017 units-lk']],
+    ['rule 1: topmost declared nodes that are no siblings', ({ gk }) => {
+      const mechanik = node(gk, 'mechanik'), fach = node(gk, 'fach'), kraft = node(gk, 'kraft')
+      mechanik.children = mechanik.children!.filter(child => child !== kraft)
+      delete mechanik.childOrder
+      fach.children!.push({ kind: 'structure', id: 'anhang', label: 'Anhang', labelEn: 'Appendix', children: [kraft] })
+    }, ['CPV-013 units-gk', 'CPV-017 units-lk']],
+    ['rule 2: an opening that is not the first child', ({ gk }) => {
+      const bewegung = node(gk, 'bewegung')
+      bewegung.children = [...bewegung.children!.slice(1, 2), bewegung.children![0], ...bewegung.children!.slice(2)]
+    }, ['CPV-014 units-gk', 'CPV-017 units-lk']],
+    ['rule 2: a unit with own goals and no opening', ({ gk }) => {
+      node(gk, 'kraft').children = node(gk, 'kraft').children!.filter(child => child.goalId !== G.O3)
+    }, ['CPV-014 units-gk', 'CPV-017 units-lk']],
+    ['rule 2: two own orientation goals', ({ lk }) => {
+      node(lk, 'kraft').children!.push({ kind: 'goalEntry', goalId: G.O2 })
+      node(lk, 'bewegung').children = node(lk, 'bewegung').children!.filter(child => child.goalId !== G.O2)
+    }, ['CPV-014 units-lk', 'CPV-014 units-lk', 'CPV-017 units-lk', 'CPV-017 units-lk', 'CPV-017 units-lk']],
+    ['rule 3: a goal that is a target under two declared nodes', ({ gk }) => {
+      node(gk, 'kraft').children!.push({ kind: 'goalEntry', goalId: G.G1 })
+    }, ['CPV-015 units-gk']],
+    ['coverage: a complete statement with a target outside the units', ({ gk }) => {
+      gk.learningUnitCoverage = 'complete'
+    }, ['CPV-016 units-gk']],
+    ['rule 4: labels differ on a shared node', ({ lk }) => {
+      node(lk, 'bewegung').label = 'Bewegungen'
+    }, ['CPV-017 units-lk']],
+    ['rule 4: a goal owned by different units', ({ lk }) => {
+      const bewegung = node(lk, 'bewegung'), mechanik = node(lk, 'mechanik')
+      mechanik.children = mechanik.children!.filter(child => child.goalId !== G.G0)
+      bewegung.children!.push({ kind: 'goalEntry', goalId: G.G0 })
+    }, ['CPV-017 units-lk']],
+    ['rule 4: a merged pair that declares a shared node in one view only', ({ gk, lk }) => {
+      for (const view of [gk, lk]) node(view, 'kraft').children = [{ kind: 'structure', id: 'kraft-inhalt', label: 'Inhalt', labelEn: 'Content',
+        learningUnit: { promise: 'p', promiseEn: 'p', revision: '2026-12-01-v1' }, children: node(view, 'kraft').children! }]
+      delete node(lk, 'kraft').learningUnit
+    }, ['CPV-013 units-lk', 'CPV-017 units-lk', 'CPV-017 units-lk']],
+    ['rule 4: one format per family', ({ lk }) => {
+      lk.viewFormatVersion = '1.2'
+      lk.$schema = 'https://skillpilot.com/schemas/composition-view/v1.2/composition-view.schema.json'
+      delete lk.electionGroups
+      delete lk.learningUnitCoverage
+      delete node(lk, 'kraft').extension
+      for (const id of ['mechanik', 'bewegung', 'kraft']) delete node(lk, id).learningUnit
+    }, ['CPV-017 units-lk']],
+    ['format: a declaration in a lower format', ({ gk, lk }) => {
+      for (const view of [gk, lk]) view.viewFormatVersion = '1.3'
+    }, ['CPV-012 units-gk', 'CPV-012 units-gk', 'CPV-012 units-lk', 'CPV-012 units-lk']],
+  ]
+  for (const [what, mutate, codes] of negatives) {
+    const actual = viewRuleCodes(mutated(mutate))
+    if (process.env.SHOW_VIEW_RULES) console.log(what, JSON.stringify(actual))
+    else assert.deepEqual(actual, codes, what)
+  }
+
+  // The unchanged validator on the projected views.
+  assert.deepEqual(unitCodes(mutated(({ gk }) => {
+    node(gk, 'bewegung').children = node(gk, 'bewegung').children!.filter(child => child.goalId !== G.T1)
+  })), [`LU-R1 bewegung`], 'R1: own goals of a unit without its assessment')
+  assert.deepEqual(unitCodes(mutated(({ gk }) => {
+    const mechanik = node(gk, 'mechanik'), bewegung = node(gk, 'bewegung'), kraft = node(gk, 'kraft')
+    mechanik.children = mechanik.children!.map(child => child === bewegung ? kraft : child === kraft ? bewegung : child)
+    mechanik.childOrder = { after: [{ unit: 'bewegung', after: 'kraft' }] }
+  }).slice(0, 1)), ['LU-E2 mechanik', 'LU-E3 kraft'], 'E3 and E2: kraft needs bewegung, but the order puts it first')
+  assert.deepEqual(unitCodes(mutated(({ gk }) => {
+    node(gk, 'mechanik').childOrder = { after: [{ unit: 'bewegung', after: 'kraft' }] }
+  }).slice(0, 1)), ['LU-E2 mechanik', 'LU-E3 kraft', 'LU-ORDER bewegung'], 'An authored order against the tree order')
+  // R4 counts the view's targets: against the catalog's atoms the complete Leistungskurs view would leave W and P unowned.
+  const lkProjection = check.configurations.find(configuration => configuration.label === 'units-lk:absent+maximum')!.projection
+  const againstCatalog = validateLearningUnits([{ ...viewUnitsAsCourse(lkProjection), goals: [] }], graph)
+  assert.deepEqual(againstCatalog.findings.filter(finding => finding.code === 'LU-R4-UNOWNED').map(finding => finding.goalId).sort(), [G.P, G.W].sort())
+} finally {
+  rmSync(directory, { recursive: true, force: true })
+}
+
+console.log(`View learning units passed: schema 1.4 (${schemaNegatives.length} refusals), ${expected.cases.length} fixture cases, `
+  + `${check.configurations.length} validated configurations, view rules 1 to 4 and coverage with negative tests, R1 and E3 on views.`)

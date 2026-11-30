@@ -11,6 +11,7 @@ import {
   type CompositionView,
   type CompositionViewNode,
 } from './authoring/compositionViewAuthoring'
+import { readViewLearningUnitMetadata } from './authoring/compositionViewLearningUnits'
 import { CANONICAL_GYMNASIUM_ROOT_ID } from './curriculumDisplay'
 import { normalizeDurationModel } from './durationModel'
 import { splitFilterIds } from './goalFilters'
@@ -472,6 +473,8 @@ const createSyntheticStructureGoal = ({
     ...(node.childOrder !== undefined ? { compositionChildOrder: readCompositionChildOrder(
       node.childOrder, node.children.filter(child => child.kind === 'structure').map(child => child.id),
     ), compositionChildOrderChildIds: node.children.filter(child => child.kind === 'structure').map(child => child.id) } : {}),
+    // A learning unit declared on the node (view format 1.4); compositionViewUnits reads it.
+    ...readViewLearningUnitMetadata(view, node),
     // Runtime metadata is resolved from the raw-pinned v1.3 index by the same
     // composition endpoint, including native GK/LK merges. It is not inferred
     // from a label, canonical phase or the position of a support reference.

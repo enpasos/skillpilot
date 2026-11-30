@@ -1,0 +1,119 @@
+// SPDX-License-Identifier: Apache-2.0
+/**
+ * Source side of learning units declared on structure nodes of a view (composition view 1.4).
+ * A structure node becomes a unit through one object, `learningUnit: { promise, promiseEn, revision }`;
+ * the view root states `learningUnitCoverage`. Everything else (label, parent unit, sibling order,
+ * own goals, opening) is read from the view, see `compositionViewUnits.ts`.
+ */
+import { projectCompositionChildOrder, readCompositionChildOrder, type CompositionView, type CompositionViewNode } from './compositionViewAuthoring'
+
+export const VIEW_UNITS_FORMAT_VERSION = '1.4'
+export const VIEW_UNITS_SCHEMA = 'https://skillpilot.com/schemas/composition-view/v1.4/composition-view.schema.json'
+export const EXTENSION_VIEW_FORMAT_VERSION = '1.3'
+
+/** The declaration a structure node carries; label and labelEn stay on the node. */
+export interface ViewLearningUnitDeclaration {
+  promise: string
+  promiseEn: string
+  revision: string
+}
+
+export type LearningUnitCoverageStatement = 'partial' | 'complete'
+
+const isRecord = (value: unknown): value is Record<string, unknown> =>
+  value !== null && typeof value === 'object' && !Array.isArray(value)
+
+/** The declaration as authored, or undefined; the fields are checked by the view rules. */
+export function readViewLearningUnit(node: unknown): ViewLearningUnitDeclaration | undefined {
+  if (!isRecord(node) || !isRecord(node.learningUnit)) return undefined
+  const { promise, promiseEn, revision } = node.learningUnit
+  return { promise: String(promise ?? ''), promiseEn: String(promiseEn ?? ''), revision: String(revision ?? '') }
+}
+
+/** Metadata a projected structure goal carries for the readers of declared units. */
+export function readViewLearningUnitMetadata(view: CompositionView, node: CompositionViewNode): Record<string, unknown> {
+  const declaration = readViewLearningUnit(node)
+  if (!declaration) return {}
+  const coverage = view.learningUnitCoverage
+  return {
+    compositionLearningUnit: declaration,
+    ...(typeof node.labelEn === 'string' ? { compositionLabelEn: node.labelEn } : {}),
+    ...(coverage === 'partial' || coverage === 'complete' ? { compositionLearningUnitCoverage: coverage } : {}),
+  }
+}
+
+/** Whether a source view declares a learning unit on any structure node. */
+export function viewDeclaresLearningUnits(view: unknown): boolean {
+  if (!isRecord(view)) return false
+  const visit = (nodes: unknown): boolean => Array.isArray(nodes) && nodes.some(node =>
+    isRecord(node) && ('learningUnit' in node || visit(node.children)))
+  return visit(view.rootNodes)
+}
+
+/** A stored extension choice (Personal Curriculum `extensionSelection`): absent, `[]` (Basis) or `"maximum"`. */
+export type ExtensionSelection = undefined | readonly [] | 'maximum'
+export const EXTENSION_SELECTIONS: ReadonlyArray<{ key: 'absent' | 'basis' | 'maximum'; value: ExtensionSelection }> = [
+  { key: 'absent', value: undefined }, { key: 'basis', value: [] }, { key: 'maximum', value: 'maximum' },
+]
+
+const viewSupportsExtensions = (view: Record<string, unknown>) =>
+  view.viewFormatVersion === EXTENSION_VIEW_FORMAT_VERSION || view.viewFormatVersion === VIEW_UNITS_FORMAT_VERSION
+
+/**
+ * The learner's view after the extension choice, as the backend filters it
+ * (`CompositionViewExtensions.select`): an absent choice keeps the extensions marked
+ * `previouslyRegular`, `[]` keeps none, `"maximum"` keeps all. A removed extension takes its
+ * whole subtree; a parent's child order keeps its reachability through removed siblings.
+ * The Hessian historical assessment record is not modelled here; the catalog gate refuses it.
+ */
+export function selectCompositionViewExtensions<V extends Record<string, unknown>>(view: V, selection: ExtensionSelection): V {
+  if (!viewSupportsExtensions(view) || selection === 'maximum') return view
+  if ('historicalAssessmentPlacements' in view) throw new Error('The unit projection does not model historicalAssessmentPlacements')
+  const legacy = selection === undefined
+  let changed = false
+  const prune = (nodes: unknown): unknown[] => (Array.isArray(nodes) ? nodes : []).flatMap((node) => {
+    if (!isRecord(node)) return [node]
+    if (isRecord(node.extension) && !(legacy && node.extension.previouslyRegular === true)) {
+      changed = true
+      return []
+    }
+    if (node.kind !== 'structure') return [node]
+    const originalChildren = Array.isArray(node.children) ? node.children : []
+    const children = prune(originalChildren)
+    if (children.length === 0 && originalChildren.length > 0) return []
+    const copy: Record<string, unknown> = { ...node, children }
+    if (node.childOrder !== undefined && children.length !== originalChildren.length) {
+      const structureIds = (list: unknown[]) => list.filter(isRecord).filter(child => child.kind === 'structure').map(child => String(child.id))
+      const declared = readCompositionChildOrder(node.childOrder, structureIds(originalChildren))!
+      copy.childOrder = projectCompositionChildOrder(declared, structureIds(children))
+    }
+    return [copy]
+  })
+  const rootNodes = prune(view.rootNodes)
+  return changed ? { ...view, rootNodes } : view
+}
+
+/**
+ * The preparation places of each declared node: prerequisite-only goal entries with
+ * `acquisitionPlacement` under the node and under no deeper declared node. Such a goal stands on the
+ * unit's board and counts there for cards and focus once the prerequisite closure takes it in; it is
+ * no own goal of the unit.
+ */
+export function viewUnitPreparationPlacements(view: unknown): Map<string, string[]> {
+  const placements = new Map<string, string[]>()
+  const visit = (nodes: unknown, unit: string | undefined) => {
+    for (const node of Array.isArray(nodes) ? nodes : []) {
+      if (!isRecord(node)) continue
+      if (node.kind === 'structure') {
+        const declared = 'learningUnit' in node && typeof node.id === 'string' ? node.id : undefined
+        if (declared) placements.set(declared, placements.get(declared) ?? [])
+        visit(node.children, declared ?? unit)
+      } else if (unit && node.kind === 'goalEntry' && node.projectionRole === 'prerequisiteOnly'
+        && node.acquisitionPlacement === true && typeof node.goalId === 'string') {
+        placements.set(unit, [...placements.get(unit) ?? [], node.goalId])
+      }
+    }
+  }
+  if (isRecord(view)) visit(view.rootNodes, undefined)
+  return placements
+}
