@@ -1915,11 +1915,18 @@ curricular-level terminology. Personalization Levels 1–4, QA maturity and goal
   A board is a unit with its nodes: its child units and its own atomic goals
   (the top-level units of a landscape form a board too). The declared `after`
   among the child units, the demand lifted from the `requires` of the goals to
-  the nodes, and the rule that the unit's opening comes first generate the
-  order of the board; they must be acyclic (E2, `LU-E2`, each cycle reported
-  with a `requires` that lies on it), and the Hasse diagram of that order is
-  what is modelled and drawn. The order of own goals is derived and no field
-  stores it; decks get no place from their cards yet. One pure function holds
+  the nodes, the rule that the unit's opening comes first and the closing rule
+  generate the order of the board; they must be acyclic (E2, `LU-E2`, each
+  cycle reported with a `requires` that lies on it), and the Hasse diagram of
+  that order is what is modelled and drawn. Closing rule (Product Owner, 30
+  November 2026, "Von Determinants dürfte nur ein Pfeil ausgehen"): the
+  closing goals of a unit are its own goals, other than the opening, that no
+  child unit follows through declared order and demand; every child unit
+  comes before them, so they hang on the last unit and each earlier unit of a
+  declared chain has one outgoing arrow. The rule closes no cycle of its own
+  (a goal that a child unit needs is no closing goal). The order of own goals
+  is derived and no field stores it; decks get no place from their cards yet
+  and no rule draws an arrow to a deck. One pure function holds
   the rule (`app/src/utils/boardOrder.ts`) for the validator, the learner map
   and the goal book, whose page order must be a linear extension of the order
   on every board (`GBU-011`). For the Gymnasium the rule runs as a report only
@@ -2152,10 +2159,13 @@ curricular-level terminology. Personalization Levels 1–4, QA maturity and goal
   root, 6 in Part I, 3 in Part II, 4 in Part III). The board of a course unit
   draws exactly its modelled order (the order of a board, above): the
   declared order and the derived order between a child unit and an own goal of
-  the parent as solid arrows, no arrow that follows from a longer path (four
-  arrows of the course are gone, Part I draws 13), the opening's arrows on a
-  board with child units only and never to a deck. Gymnasium boards keep
-  their arrows. An arrow that is alone on a side of a box leaves and enters
+  the parent as solid arrows, no arrow that follows from a longer path, the
+  closing goals on the last unit (Part I draws 13 arrows: six declared steps,
+  U6b to the three integrating goals, these to the part exam, the opening to
+  U1; in Part II "Measure areas and volumes" hangs on U10 and one arrow leaves
+  U9 "Determinants"), the opening's arrows on a board with child units only,
+  and no arrow by rule to a deck. The units an integrating goal draws on are
+  on the rails of the selected goal. Gymnasium boards keep their arrows. An arrow that is alone on a side of a box leaves and enters
   at the middle of that side. Every arrow has its own two ports and its own
   route; an order that has no arrow (the units in their declared order, a
   parent's other goals behind its last unit) only fixes the layers of the

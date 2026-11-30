@@ -330,13 +330,16 @@ AutoPilot (issue #234). Course units may name the sibling units they come
 `test:learning-unit-contracts` holds the Linear Algebra course to it; package
 contract 1.2 does not carry the field). The order of a board (a unit with its
 child units and own goals) is one rule since 30 November 2026: declared
-`after`, the demand lifted from `requires` to the board's nodes and "opening
-first" generate it, they must be acyclic (`LU-E2`), and its Hasse diagram is
-what is modelled (`app/src/utils/boardOrder.ts`; the order of own goals is
-derived, no field). The board of a course unit draws exactly that, the
-declared order and the order between a unit and an own goal both solid, and
-the goal book's pages follow it (`GBU-011`); for the Gymnasium the rule is a
-report only (`npm --prefix app run report:board-order`). The learner tree places visible prerequisites and authored unit steps before their successors, including within nested units. Independent siblings retain a stable order.
+`after`, the demand lifted from `requires` to the board's nodes, "opening
+first" and "closing goals last" generate it (a closing goal is an own goal,
+not the opening, that no child unit follows; every child unit comes before
+it), they must be acyclic (`LU-E2`), and its Hasse diagram is what is modelled
+(`app/src/utils/boardOrder.ts`; the order of own goals is derived, no field).
+The board of a course unit draws exactly that, the declared order and the
+order between a unit and an own goal both solid, the closing goals on the
+last unit, every arrow on its own route, and the goal book's pages follow it
+(`GBU-011`); for the Gymnasium the rule is a report only
+(`npm --prefix app run report:board-order`). The learner tree places visible prerequisites and authored unit steps before their successors, including within nested units. Independent siblings retain a stable order.
 
 Across subjects and pilot settings, green checks identify the learner's own
 successful goal evidence. The same checks in gray identify evidence-backed
