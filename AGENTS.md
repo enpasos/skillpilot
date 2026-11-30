@@ -2087,6 +2087,16 @@ curricular-level terminology. Personalization Levels 1–4, QA maturity and goal
   stages across the subjects through a provisional table of view node ids
   (`PROVISIONAL_STAGE_PLAN_UNITS`), to be removed once plan units are
   declared. `buildLearnerMapProjection` is kept but no longer rendered.
+  Since 30 November 2026 a selected atomic goal shows its direct
+  prerequisites from other units on a rail at the board's left edge ("Braucht
+  aus anderen Einheiten") and the goals of other units that need it on a rail
+  at the right edge ("Wird gebraucht in anderen Einheiten"), two rows above
+  the footer at phone width, each entry with its check mark, title and unit
+  path, more than six on one side bundled by unit and a prerequisite from a
+  later unit with the red backward mark; a click selects that goal on its own
+  board and starts and writes nothing, a goal the map does not show is named
+  only, and the former "Waypoints" panel and the chain icon on the boxes are
+  gone (`app/src/components/learningUnitMap/outsideConnections.ts`).
 
 
 - **Stage authority and normative precedence (15 November 2026).** The F7
