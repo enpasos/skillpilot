@@ -27,7 +27,7 @@ const GOAL_BOOK_VIRTUAL_ORIGIN = 'https://goal-book.skillpilot.invalid'
 const GOAL_BOOK_VISUALIZATION_HEIGHT_MM = 106
 const GOAL_BOOK_VISUALIZATION_HEIGHT_CSS_PX = GOAL_BOOK_VISUALIZATION_HEIGHT_MM * 96 / 25.4
 const GOAL_BOOK_LAYOUT_TOLERANCE_PX = 1
-const GOAL_BOOK_COVER_PAGE_COUNT = 1
+export const GOAL_BOOK_COVER_PAGE_COUNT = 1
 const GOAL_BOOK_PDF_OUTLINE_MARKER = 'SKILLPILOT-GOAL-BOOK-OUTLINE-V1'
 const MAX_GOAL_BOOK_PDF_OBJECTS = 1_000_000
 const MAX_GOAL_BOOK_PDF_REVISIONS = 4
@@ -422,7 +422,7 @@ const visualizationMediaType = (sourcePath: string) => {
   }
 }
 
-const assertImageSignature = (
+export const assertImageSignature = (
   content: Buffer,
   mediaType: 'image/jpeg' | 'image/png' | 'image/webp',
   sourcePath: string,
@@ -481,7 +481,7 @@ const embeddedImageBytes = (dataUrl: string, goalId: string) => {
   return { content, mediaType }
 }
 
-const escapeHtml = (value: string) => value
+export const escapeHtml = (value: string) => value
   .replaceAll('&', '&amp;')
   .replaceAll('<', '&lt;')
   .replaceAll('>', '&gt;')
@@ -509,7 +509,7 @@ const goalBookKatexStyles = () => {
 }
 
 let embeddedKatexStyles: string | null = null
-const katexStyles = () => (embeddedKatexStyles ??= goalBookKatexStyles())
+export const katexStyles = () => (embeddedKatexStyles ??= goalBookKatexStyles())
 
 type MathDelimiter = { open: string; close: string; displayMode: boolean }
 const MATH_DELIMITERS: readonly MathDelimiter[] = [
@@ -531,7 +531,7 @@ const findUnescaped = (value: string, delimiter: string, start: number): number 
   return index
 }
 
-const renderMathText = (value: string, label: string): string => {
+export const renderMathText = (value: string, label: string): string => {
   let rendered = ''
   let position = 0
   while (position < value.length) {
@@ -574,10 +574,10 @@ const assertNonEmpty = (value: string, label: string) => {
   }
 }
 
-const feedbackUrl = (
+export const feedbackUrl = (
   baseUrl: string,
-  model: GoalBookModel,
-  goal: GoalBookPage,
+  model: { book: { id: string; edition: string }; digest: string },
+  goal: Pick<GoalBookPage, 'goalId' | 'goalFingerprint' | 'pageFingerprint' | 'pageNumber'>,
 ) => {
   let url: URL
   try {
@@ -953,7 +953,7 @@ export const goalBookFrontMatterPageCount = (model: GoalBookModel) => (
     + Math.ceil(model.chapters.length / GOAL_BOOK_TOC_ENTRIES_PER_PAGE)
 )
 
-const chapterAnchor = (chapterId: string) => (
+export const chapterAnchor = (chapterId: string) => (
   `chapter-${createHash('sha256').update(chapterId).digest('hex').slice(0, 24)}`
 )
 
@@ -1180,7 +1180,7 @@ const renderPage = (
   </article>`
 }
 
-const STYLES = `
+export const GOAL_BOOK_STYLES = `
     @page { size: A4 portrait; margin: 0; }
     :root {
       color-scheme: light;
@@ -1699,7 +1699,7 @@ export const renderGoalBookHtml = (
   <meta name="skillpilot-goal-book-print-profile" content="${escapeHtml(JSON.stringify(printDerivativePolicy))}">
   <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'unsafe-inline'; font-src ${hasMath ? 'data:' : "'none'"}; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
   <title>${escapeHtml(model.book.title)}</title>
-  <style>${STYLES}</style>
+  <style>${GOAL_BOOK_STYLES}</style>
   ${hasMath ? `<style>${katexStyles()}</style>` : ''}
 </head>
 <body>
@@ -1782,7 +1782,7 @@ const createGoalBookRenderManifest = (
 })
 
 export const writeGoalBookRenderManifest = async (
-  manifest: GoalBookRenderManifest,
+  manifest: GoalBookRenderManifest | { schemaVersion: 3 },
   outputPath: string,
 ) => {
   if (!outputPath.toLowerCase().endsWith('.json')) {
@@ -2132,7 +2132,7 @@ const openValidatedGoalBookPage = async (
   }
 }
 
-const launchGoalBookBrowser = async (options: GoalBookPdfOptions) => {
+export const launchGoalBookBrowser = async (options: Pick<GoalBookPdfOptions, 'chromiumExecutablePath' | 'allowNoSandbox'>) => {
   const { chromium } = await import('playwright')
   return chromium.launch({
     headless: true,

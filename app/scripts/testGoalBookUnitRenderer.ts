@@ -1,0 +1,119 @@
+import assert from 'node:assert/strict'
+import { createHash } from 'node:crypto'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+import Ajv2020 from 'ajv/dist/2020.js'
+import {
+  goalBookPlainText,
+  goalBookUnitThirdPartyNotices,
+  loadGoalBookUnitVisualizations,
+  renderGoalBookMarkdown,
+  renderGoalBookUnitHtml,
+  writeGoalBookUnitPdf,
+  type GoalBookUnitRenderOptions,
+} from './goalBookUnitRenderer'
+import { UNIT_FIXTURE_FIGURE, UNIT_FIXTURE_FIGURE_URL, unitChaptersFixtureModel } from './testGoalBookUnitChaptersModel'
+
+const sha256 = (value: string | Buffer) => `sha256:${createHash('sha256').update(value).digest('hex')}`
+const SOLUTION = 'The secret solution: x = 7.'
+// A goal text long enough for three A4 pages: paragraphs, a numbered list and a displayed formula.
+const LONG_TEXT = [
+  ...Array.from({ length: 9 }, (_, index) => `Paragraph ${index + 1}. ${'The learner can relate $A\\mathbf{x} = \\mathbf{b}$ to the columns of $A$ and explain each step. '.repeat(7)}`),
+  '1. First item of a numbered list that runs on for a while.\n2. Second item.\n3. Third item.',
+  '$$\nA = \\begin{bmatrix} 1 & 2 \\\\ 3 & 4 \\end{bmatrix}\n$$',
+  ...Array.from({ length: 9 }, (_, index) => `Closing paragraph ${index + 1}. ${'Each pivot is the first nonzero entry of its row after elimination. '.repeat(8)}`),
+].join('\n\n')
+
+const model = unitChaptersFixtureModel((landscape) => {
+  const goal = landscape.goals.find(({ id }) => id === 'a-2')!
+  goal.description = LONG_TEXT
+})
+const options: GoalBookUnitRenderOptions = {
+  feedbackBaseUrl: 'https://skillpilot.com/lernziel-feedback',
+  visualizations: new Map([[UNIT_FIXTURE_FIGURE_URL, {
+    publicPath: UNIT_FIXTURE_FIGURE_URL, contentType: 'image/svg+xml' as const,
+    body: Buffer.from(UNIT_FIXTURE_FIGURE), sha256: sha256(UNIT_FIXTURE_FIGURE),
+  }]]),
+}
+
+// Plain text for the PDF outline and accessible names.
+assert.equal(goalBookPlainText('Write a system as $A\\mathbf{x} = \\mathbf{b}$'), 'Write a system as Ax = b')
+assert.equal(goalBookPlainText('Decide when $A^{\\mathrm T}A$ is invertible'), 'Decide when A^TA is invertible')
+assert.equal(goalBookPlainText('Solve $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$'), 'Solve u_(k+1) = Au_k')
+assert.equal(goalBookPlainText('Find $\\det(A - \\lambda I) = 0$'), 'Find det (A - λ I) = 0')
+assert.throws(() => goalBookPlainText('Use $\\unknowncommand x$'), /No plain form for TeX command/u)
+
+// Markdown and TeX through the Cockpit pipeline; raw HTML stays text, links stay on HTTPS.
+assert.match(renderGoalBookMarkdown('One $x$.\n\n$$\nA = LU\n$$\n\n- item', 'fixture'), /<p>One <span class="katex">[\s\S]*class="katex-display"[\s\S]*<ul>/u)
+assert.match(renderGoalBookMarkdown('Text <script>alert(1)</script>', 'fixture'), /&lt;script&gt;/u)
+assert.throws(() => renderGoalBookMarkdown('[link](http://example.org)', 'fixture'), /outside HTTPS/u)
+assert.throws(() => renderGoalBookMarkdown('Broken $\\frac{1$', 'fixture'), /invalid TeX/u)
+
+// The book HTML: chapter introductions before their pages, figures by their bound digest, no solution.
+const html = renderGoalBookUnitHtml(model, options)
+const flowOrder = [...html.matchAll(/<section class="flow" data-flow="(chapter|goal)" data-id="([^"]+)"/gu)].map((match) => `${match[1]}:${match[2]}`)
+assert.deepEqual(flowOrder, ['chapter:unit:part', 'chapter:unit:u1', 'goal:a-1', 'goal:a-2', 'goal:task', 'goal:link', 'goal:exam'])
+assert.match(html, /class="md split-children chapter-promise"><p>Combine\.<\/p>/u, 'the promise opens its chapter')
+assert.match(html, /Part opening: what the part builds towards\./u, 'the opening introduces its chapter')
+assert.match(html, /<p class="assessment-facts"><span>6 points<\/span><span>Pass mark: 5 of 6 points<\/span><\/p>/u)
+assert.match(html, /Solve the unit task\./u)
+assert.equal(html.includes(SOLUTION), false, 'no solution and no scoring step reaches the PDF')
+assert.match(html, /Lecture 1 · lecture page<\/a> <span class="passage-meta">· 02:27\.990–04:13\.790 · MIT OpenCourseWare · CC BY-NC-SA 4\.0<\/span><span class="passage-url">https:\/\/ocw\.mit\.edu\/lecture-1\/<\/span>/u)
+assert.equal(html.includes('youtube'), false, 'the video twin of a passage stays online only')
+assert.deepEqual(goalBookUnitThirdPartyNotices(model), [{ provider: 'MIT OpenCourseWare', license: 'CC BY-NC-SA 4.0', linkCount: 1 }])
+assert.match(html, /Lecture passages link to MIT OpenCourseWare \(CC BY-NC-SA 4\.0\)\. The linked material is not part of this book and not covered by its licence; it keeps its own terms\. SkillPilot is not affiliated with or endorsed by MIT OpenCourseWare\./u)
+assert.match(html, /<img src="\/assets\/goal-visualizations\/fixture-course\/a-1\.svg" alt="A line\.">/u)
+assert.throws(() => renderGoalBookUnitHtml(model, { ...options, visualizations: new Map() }), /Figure of a-1 is not loaded/u)
+assert.throws(() => renderGoalBookUnitHtml(unitChaptersFixtureModel((landscape) => {
+  landscape.goals.find(({ id }) => id === 'a-1')!.description = 'Unknown $\\farc{1}{2}$ command.'
+}), options), /invalid TeX/u)
+
+// Figures load from the file their QA record names and must match the model's digest; SVG must be inert.
+const root = mkdtempSync(join(tmpdir(), 'skillpilot-unit-renderer.'))
+try {
+  const qa = { records: [{ visualizationState: 'available', imageUrl: UNIT_FIXTURE_FIGURE_URL, publicAssetPath: `curricula/fixture/static${UNIT_FIXTURE_FIGURE_URL}` }] }
+  const figurePath = join(root, `curricula/fixture/static${UNIT_FIXTURE_FIGURE_URL}`)
+  mkdirSync(join(figurePath, '..'), { recursive: true })
+  writeFileSync(figurePath, UNIT_FIXTURE_FIGURE)
+  assert.equal((await loadGoalBookUnitVisualizations(model, qa, root)).get(UNIT_FIXTURE_FIGURE_URL)?.contentType, 'image/svg+xml')
+  writeFileSync(figurePath, UNIT_FIXTURE_FIGURE.replace('</svg>', '<script>alert(1)</script></svg>'))
+  await assert.rejects(loadGoalBookUnitVisualizations(model, qa, root), /not self-contained and inert/u)
+  writeFileSync(figurePath, UNIT_FIXTURE_FIGURE.replace('black', 'red'))
+  await assert.rejects(loadGoalBookUnitVisualizations(model, qa, root), /differs from the model's/u)
+  await assert.rejects(loadGoalBookUnitVisualizations(model, { records: [] }, root), /No QA record names the file/u)
+} finally {
+  rmSync(root, { recursive: true, force: true })
+}
+
+// Chromium smoke: the long goal continues onto further pages with its running header.
+const runChromiumSmoke = async (required: boolean) => {
+  const { chromium } = await import('playwright')
+  if (!existsSync(chromium.executablePath())) {
+    if (required) throw new Error(`Chromium is not installed at ${chromium.executablePath()}`)
+    console.log('Unit goal-book Chromium smoke skipped: no browser')
+    return
+  }
+  const directory = mkdtempSync(join(tmpdir(), 'skillpilot-unit-goal-book-pdf.'))
+  try {
+    const manifest = await writeGoalBookUnitPdf(model, join(directory, 'book.pdf'), options)
+    const schema = JSON.parse(readFileSync(new URL('../../contracts/goal-book/v1/goal-book-render-manifest-v3.schema.json', import.meta.url), 'utf8'))
+    const validate = new Ajv2020({ allErrors: true, strict: true }).compile(schema)
+    assert.equal(validate(manifest), true, JSON.stringify(validate.errors))
+    const longGoal = manifest.sheets.find(({ id }) => id === 'a-2')!
+    assert.ok(longGoal.physicalPageCount >= 2, `the long goal continues (${longGoal.physicalPageCount} pages)`)
+    assert.equal(manifest.continuedGoalPageCount, manifest.sheets.filter(({ kind, physicalPageCount }) => kind === 'goal' && physicalPageCount > 1).length)
+    assert.deepEqual(manifest.sheets.map(({ kind, id }) => `${kind}:${id}`), flowOrder)
+    assert.equal(manifest.physicalPageCount, manifest.frontMatterPageCount + manifest.sheets.reduce((sum, { physicalPageCount }) => sum + physicalPageCount, 0))
+    const text = await import('node:child_process').then(({ execFileSync }) => execFileSync('pdftotext', ['-layout',
+      '-f', String(longGoal.firstPhysicalPage + 1), '-l', String(longGoal.firstPhysicalPage + 1), join(directory, 'book.pdf'), '-'], { encoding: 'utf8' }))
+    assert.match(text, /Goal a-2[\s\S]*continued · 2 \/ \d/u, 'a continuation page repeats the goal title as its running header')
+    console.log(`Unit goal-book Chromium smoke passed: ${manifest.physicalPageCount} pages, long goal on ${longGoal.physicalPageCount}`)
+  } finally {
+    rmSync(directory, { recursive: true, force: true })
+  }
+}
+if (process.argv.includes('--chromium') || process.argv.includes('--chromium-if-installed')) {
+  await runChromiumSmoke(process.argv.includes('--chromium'))
+}
+console.log('Goal-book unit renderer tests passed (plain outline text, Markdown and TeX, chapter introductions, assessment block without solution, lecture passages and notice, bound inert figures).')
