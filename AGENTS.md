@@ -3012,7 +3012,7 @@ Rules:
 * Commit the curriculum, publication configuration, reviewed source bindings,
   visualization sources and renderer, not the generated publications under
   `app/public/lernzielbuch/`. `npm --prefix app run build:goal-books` generates
-  the registered PDFs (five subjects in
+  the registered PDFs (six books in
   `app/src/utils/goalBookPublicationRegistry.ts`), BookModels, source indexes, render manifests and
   publication index before application packaging. CI shares one verified
   publication artifact across jobs; neither missing output nor a stale cache
@@ -3033,17 +3033,21 @@ Rules:
 * Never clip, truncate, silently shrink, or continue a goal onto a second page.
   A layout overflow names the affected goal and fails closed.
 * Edition `unit-chapters-v1` (Product Owner, 30 November 2026; model 1.2,
-  `contracts/goal-book/v1/goal-book-model-1.2.schema.json`) is the book of a
+  `contracts/goal-book/v1/goal-book-model-1.2.schema.json`; renderer
+  `app/scripts/goalBookUnitRenderer.ts`, render manifest v3) is the book of a
   course whose own data declares every atomic goal in exactly one learning unit
   (the learner map's test, fail-closed; never a list of courses). Its chapters
   are the declared units at any depth in their `order`; a unit's promise and
   opening introduce its chapter, then come the own goals a child unit requires,
   the child units, and the remaining own goals. Understanding goals and
-  assessments get a page each (covered goals, points, pass mark and task, never
-  the solution); decks wait for a later edition. In this edition only, a goal
-  text too long for one A4 page continues on the next page; the Gymnasium
-  books keep one page per goal. Linear Algebra is the first; it is published
-  only once the course is complete.
+  released assessments get a page each (covered goals, points, pass mark and
+  task, never the solution; a draft assessment gets none); decks wait for a
+  later edition. In this edition only, a goal or assessment page continues onto
+  as many A4 pages as its text needs, the image row on its first page only and
+  the title repeated as a running header ("continued"). The Gymnasium books keep
+  one page per goal. Linear Algebra (`us-linear-algebra-mit-1806-aligned`) is
+  the first, registered in review mode; its lecture passages print with their
+  provider and licence and a derived notice that they are not part of the book.
 * Keep detailed didactic coverage in separate bilingual, fingerprint-bound goal
   evidence profiles. AI output can create review candidates only; current human
   approval is required before a profile may become authoritative.
