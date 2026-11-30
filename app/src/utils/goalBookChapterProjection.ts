@@ -377,7 +377,8 @@ const orderWithinUnit = (
  * Only a course whose data declares every atomic goal in exactly one learning unit
  * qualifies (the learner map's test), and it must declare its units consistently: each
  * parent a declared learning unit, no cycle, an integer `order` distinct among siblings,
- * at most one own opening per unit. Anything else fails closed. Each unit becomes a
+ * at most one own opening per unit, a declared `after` that names an earlier sibling. Anything
+ * else fails closed. Each unit becomes a
  * chapter at its depth, siblings in `order`. Inside a chapter: the unit's own page goals
  * that a child unit requires (with their own prerequisites), then the child units, then
  * the remaining own page goals (integrating goals, assessments), each group ordered by
@@ -433,6 +434,15 @@ export const compileGoalBookUnitChapterProjection = (
     const orders = siblings.map((id) => unitById.get(id)?.order)
     if (orders.some((order) => !Number.isInteger(order)) || new Set(orders).size !== orders.length) {
       refuse('GBU-004', `Sibling learning units ${siblings.join(', ')} must each declare a distinct integer order.`)
+    }
+  }
+  // Declared sibling order (`after`, an order only): every unit comes after earlier siblings.
+  for (const unit of units) {
+    for (const previous of unit.after ?? []) {
+      const earlier = unitById.get(previous)
+      if (!earlier || earlier.parentUnitId !== unit.parentUnitId || !((earlier.order ?? Infinity) < (unit.order ?? -Infinity))) {
+        refuse('GBU-010', `Learning unit ${unit.id} comes after ${previous}, which is no earlier sibling by order.`)
+      }
     }
   }
   const openingOf = new Map<string, string | null>()

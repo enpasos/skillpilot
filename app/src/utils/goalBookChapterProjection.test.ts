@@ -135,7 +135,7 @@ const course = (): GoalBookUnitCourseInput => ({
     { id: 'refresher', kind: 'learningUnit', label: 'Auffrischung', labelEn: 'Refresher', promise: 'Auffrischen.', promiseEn: 'Refresh.', order: 0 },
     { id: 'part', kind: 'learningUnit', label: 'Teil', labelEn: 'Part', promise: 'Verbinden.', promiseEn: 'Combine the units.', order: 1 },
     // Declared before its sibling, placed after it by order.
-    { id: 'b', kind: 'learningUnit', label: 'B', promise: 'B lernen.', promiseEn: 'Learn B.', parentUnitId: 'part', order: 5 },
+    { id: 'b', kind: 'learningUnit', label: 'B', promise: 'B lernen.', promiseEn: 'Learn B.', parentUnitId: 'part', order: 5, after: ['a'] },
     { id: 'a', kind: 'learningUnit', label: 'A', promise: 'A lernen.', promiseEn: 'Learn A.', parentUnitId: 'part', order: 4 },
     { id: 'empty', kind: 'learningUnit', label: 'Empty', promise: 'Nothing yet.', parentUnitId: 'part', order: 6 },
   ],
@@ -196,5 +196,9 @@ refusal((input) => ({ ...input, goals: input.goals.map((goal) => (
 refusal((input) => ({ ...input, programUnits: input.programUnits.map((unit) => (
   unit.id === 'a' ? { ...unit, promiseEn: ' ', promise: undefined } : unit)) }), 'GBU-006', 'a chapter without its promise')
 refusal((input) => ({ ...input, pageGoalIds: new Set([...input.pageGoalIds, 'cluster']) }), 'GBU-007', 'a page goal outside the units')
+refusal((input) => ({ ...input, programUnits: input.programUnits.map((unit) => (
+  unit.id === 'a' ? { ...unit, after: ['b'] } : unit)) }), 'GBU-010', 'a unit declared after a later sibling')
+refusal((input) => ({ ...input, programUnits: input.programUnits.map((unit) => (
+  unit.id === 'b' ? { ...unit, after: ['refresher'] } : unit)) }), 'GBU-010', 'a unit declared after a unit that is no sibling')
 
 console.log('Goal-book chapter projection tests passed (composition view and declared learning units).')
