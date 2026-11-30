@@ -21,6 +21,23 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 30. November 2026, 23:53 MEZ – Hessen auf das Niveau des Kurses: Entscheidungen und zielweise gelesene W1-Belege
+
+Der Product Owner will Hessen Mathematik und Physik „in jeder Hinsicht“ auf das Niveau des Kurses Lineare Algebra bringen und hat am 30. November 2026 um etwa 22:45 MEZ alle offenen Punkte freigegeben. Fable 5.2 hat die Lücke gemessen: Der Kurs hat 21 erklärte Einheiten, die alle 189 Ziele besitzen; Hessen hat drei kanonische Einheiten mit 13 Zielen, die Karte zeigt davon eine; gebraucht werden etwa 260 Einheiten mit etwa 250 Einstiegen.
+
+**Entscheidungen.**
+1. **Einheiten gehören zum hessischen Kurs, Ziele bleiben gemeinsam.** Eine Einheit wird in der hessischen Sicht erklärt, nicht im gemeinsamen Katalog; das ändert den Satz vom 14. November, nach dem Fach-Einheiten in jedem Land gelten. Der Vertrag dafür folgt als eigenes Paket.
+2. **Alte Paketformate lehnen Sichten mit Einheiten oder Erweiterungen vorerst ab;** der verlustfreie Nachfolger kommt, wenn ein Paketnutzer ihn braucht (für Mathematik vor deren Einheiten).
+3. **Nach dem Pilot Physik E.1 bis E.3** folgt die Qualifikationsphase beider Fächer, die Unterstufe zuletzt.
+4. **G8 bekommt keine eigene Einheitenarbeit.**
+5. **Die W1-Belege werden zielweise gelesen,** wie die eingefrorene Registry V9 (dieses Paket).
+
+**Was gebaut ist.** `testPhysicsGoalBookInputs.ts` vergleicht keine ganzen Dateien mehr mit den Belegen der Vektorleiter vom 28. November. Ein eingefrorener Index (3.534 Digests: 877 Physik-, 1.317 Mathematik- und 877 Ledger-Zeilen, 239 bewertete Aufgaben, 224 Vorbereitungs-Pins; Einfrierstand `6b09e53522`) trägt den Beweis Ziel für Ziel: Ein geändertes gewöhnliches Ziel verlässt den Beweis, eine geänderte bewertete Aufgabe braucht einen Zeiger auf einen Nachfolgebeleg genau dieses Übergangs, neue Ziele, Aufgaben und Platzierungen sind frei. Belege, Registry V9 und alle versiegelten Dateien sind unverändert. Die Liste der geänderten Zusicherungen steht im PR.
+
+**Nachweise.** Gebaut von Opus nach Fables Spezifikation; eine unabhängige Codex-Prüfung verlangte Änderungen (Nachfolgebeleg genau dieses Übergangs, Zeugenkanten, Normalisierungsdrift, zwei Prüfprogramme mit Live-Hashes), alle eingearbeitet. `testPhysicsGoalBookInputs.ts` besteht mit allen Kontrollen, darunter ein neues Physik-Ziel mit Aufgabe und Platzierung. Offen und vorgemerkt: Die 51 CQR-104-Kennzahlen der Unterstufen-Routen bleiben an den Beleg gebunden; das betrifft erst neue Unterstufenziele.
+
+**Integration offen.** [PR #285](https://github.com/enpasos/skillpilot/pull/285).
+
 ## 30. November 2026, 20:30 MEZ – Kurs Lineare Algebra: Prüfung von Teil III freigegeben, Bilder für Teil III, stabiler Backend-Test
 
 Die Abschlüsse von #272 und #275 bis #281 sind in diesem PR nachgetragen.
