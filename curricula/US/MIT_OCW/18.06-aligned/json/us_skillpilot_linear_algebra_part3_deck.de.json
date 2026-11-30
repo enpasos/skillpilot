@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 2,
+  "deckId": "us_skillpilot_linear_algebra_part3",
+  "title": "Zusammenhänge zwischen den Einheiten von Teil III abrufen",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "cards": [
+    {
+      "id": "64179628-21f6-54be-9a5e-ad15539bc7b9",
+      "front": "Wie hängen die reellen Eigenwerte einer reellen quadratischen Matrix mit ihren Singulärwerten zusammen? Warum?",
+      "back": "Für jeden reellen Eigenwert $\\lambda$ gilt $\\sigma_{\\min} \\leq \\lvert\\lambda\\rvert \\leq \\sigma_{\\max}$. Ein Eigenvektor erfüllt $\\lVert A\\mathbf{x}\\rVert = \\lvert\\lambda\\rvert\\,\\lVert\\mathbf{x}\\rVert$, und kein Vektor wird um mehr als $\\sigma_{\\max}$ oder weniger als $\\sigma_{\\min}$ gestreckt. Sind alle Eigenwerte reell, ist ihr Produkt $\\det A$. Daraus folgt $\\lvert\\lambda_1\\cdots\\lambda_n\\rvert = \\sigma_1\\cdots\\sigma_n$. Bei $2 \\times 2$-Matrizen entscheiden diese beiden Bedingungen, welche Eigenwerte infrage kommen.",
+      "originGoalIds": [
+        "70d01dae-c0de-55d5-bd77-c2a2d77120ca"
+      ],
+      "tags": [
+        "goal:70d01dae-c0de-55d5-bd77-c2a2d77120ca"
+      ]
+    },
+    {
+      "id": "b21c50c1-a598-50d5-974a-e0bfcdf80796",
+      "front": "Wann besitzt eine reelle quadratische Matrix eine Singulärwertzerlegung mit $U = V$?",
+      "back": "Genau dann, wenn sie symmetrisch und positiv semidefinit ist. Aus $A = U\\Sigma U^{\\mathrm T}$ folgt $A^{\\mathrm T} = A$. Wegen $AU = U\\Sigma$ sind die $\\sigma_j \\geq 0$ ihre Eigenwerte. Umgekehrt ist bei einer positiv semidefiniten Matrix die Zerlegung $Q\\Lambda Q^{\\mathrm T}$ bereits eine solche Singulärwertzerlegung, wenn die Eigenwerte absteigend geordnet sind. Für eine symmetrische Matrix $S$, zu der man $\\mu I$ addiert, ist das genau für $\\mu \\geq -\\lambda_{\\min}$ möglich.",
+      "originGoalIds": [
+        "70d01dae-c0de-55d5-bd77-c2a2d77120ca"
+      ],
+      "tags": [
+        "goal:70d01dae-c0de-55d5-bd77-c2a2d77120ca"
+      ]
+    },
+    {
+      "id": "f6f2a5b2-3450-517c-88bb-1c0ee6e74a05",
+      "front": "Eine reelle Matrix hat $n$ linear unabhängige Eigenvektoren. Wann klingen die Lösungen von $d\\mathbf{u}/dt = A\\mathbf{u}$ und von $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ ab, auch wenn komplexe Eigenwerte vorkommen?",
+      "back": "Die Lösungen der Differentialgleichung klingen genau dann ab, wenn jeder Eigenwert einen negativen Realteil hat, wie in U11. Die Potenzen klingen genau dann ab, wenn jeder Eigenwert $\\lvert\\lambda\\rvert < 1$ erfüllt, denn $\\lvert\\lambda^k\\rvert = \\lvert\\lambda\\rvert^k$ gilt und die Eigenvektoren sind linear unabhängig. Bei einer reellen Matrix gehören zu konjugierten Eigenwerten konjugierte Beiträge. Ein reeller Anfangsvektor liefert deshalb reelle Lösungen.",
+      "originGoalIds": [
+        "d2e4d5bd-9885-594f-9668-14a93ce7a592"
+      ],
+      "tags": [
+        "goal:d2e4d5bd-9885-594f-9668-14a93ce7a592"
+      ]
+    },
+    {
+      "id": "4f88a70e-b196-5915-afca-f80f42db1d64",
+      "front": "Eine reelle $2 \\times 2$-Matrix hat die Spur $\\tau$ und die Determinante $\\delta$ mit $\\tau^2 < 4\\delta$. Welche Bedingungen für das Langzeitverhalten der beiden Systeme folgen daraus?",
+      "back": "Ihre Eigenwerte $a \\pm bi$ sind nicht reell. Ihre Summe ist $\\tau = 2a$, ihr Produkt $\\delta = a^2 + b^2 = \\lvert\\lambda\\rvert^2$. Also klingt $d\\mathbf{u}/dt = A\\mathbf{u}$ genau dann ab, wenn $\\tau < 0$ gilt, und $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ genau dann, wenn $\\delta < 1$ gilt.",
+      "originGoalIds": [
+        "d2e4d5bd-9885-594f-9668-14a93ce7a592"
+      ],
+      "tags": [
+        "goal:d2e4d5bd-9885-594f-9668-14a93ce7a592"
+      ]
+    },
+    {
+      "id": "1d1f36ca-1ab2-5b6b-baab-7ddfb9460612",
+      "front": "In welchen Basen ist die Darstellungsmatrix von $T(\\mathbf{x}) = A\\mathbf{x}$ diagonal?",
+      "back": "In einer gemeinsamen Eigenbasis für Eingabe und Ausgabe ist die Darstellungsmatrix $\\Lambda = W^{-1}AW$. Voraussetzung dafür ist, dass $A$ quadratisch ist und $n$ linear unabhängige Eigenvektoren hat. In der Eingabebasis $\\mathbf{v}_1, \\dots, \\mathbf{v}_n$ und der Ausgabebasis $\\mathbf{u}_1, \\dots, \\mathbf{u}_m$ aus $A = U\\Sigma V^{\\mathrm T}$ lautet die Darstellungsmatrix $U^{\\mathrm T}AV = \\Sigma$. Das gilt für jede Matrix vom Rang $r$, denn es gilt $A\\mathbf{v}_j = \\sigma_j\\mathbf{u}_j$ für $j \\leq r$ und $A\\mathbf{v}_j = \\mathbf{0}$ für $j > r$.",
+      "originGoalIds": [
+        "ae0c2615-ca17-54bd-911f-55202d1046d8"
+      ],
+      "tags": [
+        "goal:ae0c2615-ca17-54bd-911f-55202d1046d8"
+      ]
+    },
+    {
+      "id": "49816227-422f-5955-a68b-ccfba0c8ae40",
+      "front": "Betrachte zunächst eine quadratische Matrix. Warum ist $\\Sigma = U^{\\mathrm T}AV$ im Allgemeinen nicht ähnlich zu $A$? Welche Darstellungsmatrix hat die Pseudoinverse in den vertauschten Basen, auch für eine nichtquadratische Matrix?",
+      "back": "Ähnliche Matrizen beschreiben dieselbe Abbildung, wobei jeweils eine gemeinsame Basis für Eingabe und Ausgabe verwendet wird. Bei $U^{\\mathrm T}AV$ dürfen Eingabe- und Ausgabebasis verschieden sein. Auf der Diagonalen stehen die Singulärwerte, die mit den Eigenwerten nicht übereinstimmen müssen. Für nichtquadratische Matrizen ist Ähnlichkeit nicht definiert. In der Eingabebasis $\\mathbf{u}_1, \\dots, \\mathbf{u}_m$ und der Ausgabebasis $\\mathbf{v}_1, \\dots, \\mathbf{v}_n$ hat $A^+$ die Matrix $\\Sigma^+$ mit $\\frac{1}{\\sigma_1}, \\dots, \\frac{1}{\\sigma_r}$ auf der Diagonalen. Ist $A$ invertierbar, lautet die Darstellungsmatrix der Pseudoinversen in diesen vertauschten Basen auch $\\Sigma^{-1}$.",
+      "originGoalIds": [
+        "ae0c2615-ca17-54bd-911f-55202d1046d8"
+      ],
+      "tags": [
+        "goal:ae0c2615-ca17-54bd-911f-55202d1046d8"
+      ]
+    }
+  ]
+}
