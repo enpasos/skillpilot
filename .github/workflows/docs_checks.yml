@@ -1,43 +1,9 @@
 name: Docs Checks
 
-# The main CI workflow deliberately skips docs-only changes, so its documentation
-# gates never run for exactly the changes they are meant to protect. This workflow
-# runs the documentation checks and the Claude direct-install publication guard
-# for documentation- or dossier-only pushes and pull requests.
 on:
-  push:
-    branches: [ main ]
-    paths:
-      - 'docs/**'
-      - 'README.md'
-      - 'AGENTS.md'
-      - 'mkdocs.yml'
-      - 'requirements-docs.txt'
-      - '.github/workflows/docs_deploy.yml'
-      - 'ai/README.md'
-      - 'ai/claude/app/**'
-      - 'ai/claude/connector-v1/**'
-      - 'ai/claude/plugin/**'
-      - 'backend/src/main/java/com/skillpilot/backend/connectors/claude/v1/**'
-      - 'backend/src/main/resources/claude-connector-v1/**'
-      - 'backend/src/main/resources/claude-plugin-publication/**'
-      - 'backend/src/main/resources/db/changelog/**'
-      - 'backend/src/main/resources/application.yml'
-      - 'backend/src/test/java/com/skillpilot/backend/connectors/claude/v1/**'
-      - 'deploy/nginx/skillpilot-claude-*.conf'
-      - 'scripts/check_claude_connector_v1_release.mjs'
-      - 'scripts/check_claude_connector_v1_release.test.mjs'
-      - 'scripts/claude_direct_install_beta_release.mjs'
-      - 'scripts/claude_direct_install_beta_release.test.mjs'
-      - 'scripts/claude_v1_revoke.py'
-      - 'scripts/test_claude_v1_revoke.py'
-      - '.github/actions/ubuntu-apt/**'
-      - 'scripts/ci_ubuntu_apt.test.mjs'
-      - 'scripts/build_compendia.py'
-      - 'scripts/doc_compendium/**'
-      - '.github/workflows/docs_checks.yml'
-      - '.github/actions/postgres-service/**'
+  workflow_call:
   pull_request:
+    types: [opened, synchronize, reopened, edited]
     branches: [ main ]
     paths:
       - 'docs/**'
@@ -74,7 +40,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: docs_checks-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: true
 
 jobs:

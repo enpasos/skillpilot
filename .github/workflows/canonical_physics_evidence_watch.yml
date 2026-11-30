@@ -1,23 +1,10 @@
 name: Canonical Physics Evidence Watch
 
 on:
+  workflow_call:
   workflow_dispatch:
-  schedule:
-    - cron: '17 5 * * *'
-  push:
-    branches: [ main ]
-    paths:
-      - '.github/workflows/canonical_physics_evidence_watch.yml'
-      - 'scripts/capture_canonical_physics_evidence_watch_baseline.py'
-      - 'scripts/check_canonical_physics_evidence_watch_delta.py'
-      - 'scripts/render_canonical_physics_evidence_watch_delta.py'
-      - 'scripts/render_canonical_physics_evidence_watch_status.py'
-      - 'scripts/run_canonical_physics_evidence_watch.sh'
-      - 'curricula/DE/Gymnasium/provenance/physics-evidence-watch-manifest.json'
-      - 'curricula/DE/Gymnasium/provenance/physics-evidence-watch-baseline.json'
-      - 'curricula/DE/Gymnasium/provenance/physics-bundesland-rollout-tracker.json'
-      - 'curricula/DE/Gymnasium/input/**/source-json/*PHYSIK*.json.snapshot'
   pull_request:
+    types: [opened, synchronize, reopened, edited]
     branches: [ main ]
     paths:
       - '.github/workflows/canonical_physics_evidence_watch.yml'
@@ -35,7 +22,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: canonical_physics_evidence_watch-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: true
 
 jobs:

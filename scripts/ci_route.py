@@ -1,0 +1,121 @@
+"""Select supplemental pull-request checks from the merge actually being tested."""
+
+import json
+import re
+import subprocess
+import sys
+from pathlib import PurePosixPath
+
+BOOK = {"goal-book-publication", "goal-book-contracts"}
+CURRICULUM = BOOK | {
+    "quick-checks", "graph-validation", "curriculum-assessment-proofs",
+    "curriculum-integrated-build", "curriculum-package-contracts", "backend-ci",
+}
+COMPLETION = {"authoring-and-ui", "backend-and-postgres"}
+FRONTEND = {"frontend-ci", "goal-book-publication", "quick-checks"}
+BACKEND = {"backend-ci", "backend-quick-checks"} | COMPLETION
+OPENAI = {"openai-mcp-app-ci", "openai-v1-public-edge-ci", "action-regression-ci"}
+OPTIONAL = {"package-ci", "fwu-owl-ci", "subject-export-release-gate"}
+ALL = CURRICULUM | FRONTEND | BACKEND | OPENAI | OPTIONAL | {"claude-connector-v1-ci"}
+FOCUS_VIEW = re.compile(r"curricula/DE/Gymnasium/composition-views/(mathematik|physik)/de-he-[\w-]+\.view\.json")
+FOCUS_CATALOG = re.compile(r"curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_(MATHEMATIK|PHYSIK)\.de\.json")
+FOCUS_PLATFORM = {
+    "backend/src/main/java/com/skillpilot/backend/service/LearnerService.java",
+    "backend/src/main/java/com/skillpilot/backend/service/LearnerLearningPlanService.java",
+    "app/src/views/LearnerView.tsx", "app/src/views/LearnerViewPresentation.tsx",
+    "app/src/views/GoalBookView.tsx", "app/src/components/LearnerMapBoundary.tsx",
+    "app/src/components/PersonalCurriculumEditor.tsx", "app/src/components/PersonalCurriculumSetup.tsx",
+}
+PROTECTED_DOCS = ("docs/qa-ci/status/", "docs/concept/skill-graph/examples/")
+
+
+def legacy_ci(path):
+    if path.startswith(PROTECTED_DOCS) or path in {"docs/legal/ai-transparency-inventory.json", "docs/dev/assessment-gated-completion-implementation-plan.md"}:
+        return True
+    return path not in {"README.md", "AGENTS.md"} and not path.startswith(("docs/", "tmp/", "sandbox/"))
+
+
+def jobs_for(path):
+    # The focus runs on every PR, also for the empty set of supplemental jobs.
+    if path in FOCUS_PLATFORM or FOCUS_VIEW.fullmatch(path) or FOCUS_CATALOG.fullmatch(path):
+        return set()
+    if path.startswith("curricula/US/MIT_OCW/18.06-aligned/"):
+        return set()
+    lower = path.lower()
+    if path.startswith("curricula/"):
+        return CURRICULUM
+    if path.startswith("app/src/packageConsumer/"):
+        return FRONTEND | OPTIONAL | {"curriculum-package-contracts"}
+    if path.startswith("contracts/"):
+        if path.startswith("contracts/curriculum-package/"):
+            return OPTIONAL | {"curriculum-package-contracts", "curriculum-integrated-build", "goal-book-publication"}
+        if path.startswith("contracts/goal-book/"):
+            return BOOK | FRONTEND
+        if path.startswith("contracts/openai/"):
+            return OPENAI | BACKEND
+        return CURRICULUM | FRONTEND | BACKEND
+    if path.startswith("backend/"):
+        result = BACKEND.copy()
+        if "openai" in lower or "action" in lower:
+            result |= OPENAI
+        if "gemini" in lower:
+            result.add("action-regression-ci")
+        return result
+    if path.startswith(("ai/openai", "app/public/plugins/openai", "deploy/openai")):
+        return OPENAI | FRONTEND
+    if path.startswith(("ai/gemini/", "app/public/plugins/gemini", "deploy/gemini")):
+        return {"action-regression-ci"} | FRONTEND
+    if path.startswith("ai/claude/"):
+        return {"claude-connector-v1-ci"}
+    if path.startswith(("app/scripts/config/goal-books/", "app/scripts/config/goal-book")):
+        return BOOK | FRONTEND
+    if path.startswith(("app/src/", "app/public/")):
+        return FRONTEND
+    if path.startswith("docs/") and any(k in lower for k in ("openai", "custom-gpt", "gemini", "claude")):
+        return ALL
+    if not legacy_ci(path):
+        return set()
+    # CI definitions, shared tools, lockfiles and unrecognized inputs can span lanes.
+    return ALL
+
+
+def select(paths):
+    if not paths:
+        return ALL | {"legacy-ci", "*"}
+    selected = set()
+    for path in paths:
+        if not path or path.startswith("/") or ".." in PurePosixPath(path).parts:
+            return ALL | {"legacy-ci", "*"}
+        selected.update(jobs_for(path))
+        if legacy_ci(path):
+            selected.add("legacy-ci")
+    if selected & {"frontend-ci", "goal-book-contracts", "curriculum-integrated-build"}:
+        selected.add("goal-book-publication")
+    return selected
+
+
+def git(*args):
+    return subprocess.check_output(["git", *args])
+
+
+def committed_paths(base, head, merge):
+    if not all(re.fullmatch(r"[a-f0-9]{40}", sha) for sha in (base, head, merge)):
+        raise ValueError("the event must supply three Git commit IDs")
+    if git("rev-parse", "HEAD").decode().strip() != merge:
+        raise ValueError("checkout does not match the event")
+    if git("show", "-s", "--format=%P", merge).decode().split() != [base, head]:
+        raise ValueError("the tested merge does not have the event's parents")
+    # Disabling rename detection includes both filenames in moves across scopes.
+    diff = git("diff", "--no-ext-diff", "--no-renames", "--name-only", "-z", base, merge, "--")
+    return [p.decode("utf-8") for p in diff.split(b"\0") if p]
+
+
+if __name__ == "__main__":
+    try:
+        if len(sys.argv) != 4:
+            raise ValueError("expected base, head and tested merge")
+        jobs = select(committed_paths(*sys.argv[1:]))
+    except (ValueError, subprocess.CalledProcessError) as error:
+        print(f"Using full CI because the changed paths could not be verified ({error}).", file=sys.stderr)
+        jobs = ALL | {"legacy-ci", "*"}
+    print(json.dumps(sorted(jobs), separators=(",", ":")))

@@ -3,7 +3,7 @@
  * Fail-closed check of the learning units authored in the canonical landscapes
  * (rules R1, R3, R4 and structure; see lib/learningUnitContracts.ts).
  *
- *   tsx scripts/validateLearningUnits.ts
+ *   tsx scripts/validateLearningUnits.ts [--root <landscape-id> ...]
  *   tsx scripts/validateLearningUnits.ts --offered tmp/learning-units/offered-membership.json
  *
  * Exit code 0: valid, 1: rule findings, 2: unreadable or malformed input.
@@ -27,14 +27,16 @@ function canonicalFiles(directory: string): string[] {
   }).sort()
 }
 
-interface Options { canonical: string; offered?: string }
+interface Options { canonical: string; offered?: string; roots: Set<string> }
 function parseArgs(args: string[]): Options {
-  const options: Options = { canonical: 'curricula/DE/Gymnasium/canonical' }
+  const options: Options = { canonical: 'curricula/DE/Gymnasium/canonical', roots: new Set() }
   for (let index = 0; index < args.length; index++) {
     const flag = args[index], value = args[index + 1]
-    if (!['--canonical', '--offered'].includes(flag)) throw new Error(`Unknown argument: ${flag}`)
+    if (!['--canonical', '--offered', '--root'].includes(flag)) throw new Error(`Unknown argument: ${flag}`)
     if (!value || value.startsWith('--')) throw new Error(`${flag} requires a value`)
-    options[flag.slice(2) as keyof Options] = value
+    if (flag === '--root') options.roots.add(value)
+    else if (flag === '--canonical') options.canonical = value
+    else options.offered = value
     index++
   }
   return options
@@ -69,6 +71,14 @@ async function main(): Promise<number> {
     if (landscapes.length === 0) throw new Error(`No canonical landscape under ${options.canonical}`)
     graph = new UnitGraph(landscapes)
     if (options.offered) offered = await offeredClasses(options.offered)
+    if (options.roots.size) {
+      // Retain every catalog in the reference graph; restrict only the units being evaluated.
+      landscapes = landscapes.filter(landscape => options.roots.has(landscape.landscapeId))
+      for (const id of options.roots) {
+        if (!landscapes.some(landscape => landscape.landscapeId === id)) throw new Error(`Unknown root landscape: ${id}`)
+      }
+      offered = offered?.filter(membership => options.roots.has(membership.landscapeId))
+    }
   } catch (error) {
     console.error(`invalid-input: ${error instanceof Error ? error.message : String(error)}`)
     return 2

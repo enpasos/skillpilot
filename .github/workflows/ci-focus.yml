@@ -1,0 +1,193 @@
+name: Focus curriculum and learner paths
+
+on:
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  focus:
+    name: Focus · ${{ matrix.lane }}
+    runs-on: ubuntu-24.04
+    continue-on-error: ${{ github.event_name == 'pull_request' && vars.HESSEN_FOCUS_CI_ENABLED != 'true' }}
+    strategy:
+      fail-fast: false
+      matrix:
+        lane: [course, contracts, learner, cockpit, books]
+    steps:
+      - name: Checkout focus runtime and curriculum sources
+        uses: actions/checkout@v6
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/curricula/DE/Gymnasium/quality/goal-evidence/**
+            !/curricula/DE/Gymnasium/quality/goal-visualization-review/
+            !/curricula/DE/Gymnasium/quality/goal-description-review/**
+            /curricula/DE/Gymnasium/quality/goal-description-review/mathematik/rollout-v1/2026-09-22/m7-coordinate-rotation-lk-endpoint-v1/**
+            !/curricula/DE/Gymnasium/visualizations/*/
+            /curricula/DE/Gymnasium/visualizations/physik/
+            !/app/public/assets/goal-visualizations/*/
+            /app/public/assets/goal-visualizations/physik/
+            ${{ (matrix.lane == 'books' || matrix.lane == 'contracts') && '/curricula/DE/Gymnasium/visualizations/mathematik/' || '' }}
+            ${{ (matrix.lane == 'books' || matrix.lane == 'contracts') && '/app/public/assets/goal-visualizations/mathematik/' || '' }}
+      - name: Restore active applicability evidence from the reviewed registry
+        if: matrix.lane != 'learner'
+        shell: python
+        run: |
+          import json
+          import subprocess
+          from pathlib import Path
+          root = Path.cwd().resolve()
+          registry = root / "curricula/DE/Gymnasium/quality/deep-understanding-rollout/de-gymnasium-math-physics.config.json"
+          def tracked(relative):
+              path = root / relative
+              if Path(relative).is_absolute() or not path.resolve().is_relative_to(root / "curricula"):
+                  raise ValueError(f"Unexpected curriculum evidence path: {relative}")
+              if not path.is_file():
+                  subprocess.run(["git", "restore", "--ignore-skip-worktree-bits", "--source=HEAD",
+                                  "--worktree", "--", relative], check=True)
+              return path
+          for subject in json.loads(registry.read_text())["subjects"]:
+              config = json.loads(tracked(subject["memoryReviewConfigPath"]).read_text())
+              tracked(config["reviewPath"])
+      - uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+          cache-dependency-path: app/package-lock.json
+      - if: matrix.lane != 'learner'
+        run: npm --prefix app ci
+      - if: matrix.lane == 'contracts'
+        uses: actions/setup-python@v6
+        with:
+          python-version: '3.10'
+      - if: matrix.lane == 'contracts'
+        run: python -m pip install -r scripts/curriculum_package_validation_requirements.txt
+      - uses: ./.github/actions/ubuntu-apt
+      - name: Install pinned Chromium for the learner UI
+        if: matrix.lane == 'cockpit'
+        working-directory: app
+        timeout-minutes: 10
+        run: npx --no-install playwright install --with-deps chromium
+      - name: Check Hessian course projections, tree and cards
+        if: matrix.lane == 'course'
+        working-directory: app
+        run: |
+          npm run check:he-math-duration-projection
+          npm run test:curriculum-offering-source
+          npx --no-install tsx scripts/testHessePhysicsTree.ts
+          npx --no-install tsx scripts/testHessePhysicsFlashcardActions.ts
+          python3 -B ../scripts/generate_hessen_physics_stage_views.py --check
+          python3 -B ../scripts/generate_hessen_physics_stage_views.py --check --duration-views
+      - name: Validate every Hessian Mathematics and Physics view against its published schema
+        if: matrix.lane == 'contracts'
+        shell: python
+        run: |
+          import json
+          from pathlib import Path
+          from jsonschema import Draft202012Validator
+
+          schemas = {}
+          for path in Path('contracts/composition-view').glob('v*/composition-view.schema.json'):
+              schema = json.loads(path.read_text())
+              schemas[schema['$id']] = Draft202012Validator(schema)
+          gym = Path('curricula/DE/Gymnasium')
+          profiles = {'gk', 'lk', 'gk-g8', 'lk-g8', 'gk-g9', 'lk-g9', 'seki-g8', 'seki-g9', 'sekii-gk', 'sekii-lk'}
+          catalogs = {subject: json.loads((gym / 'canonical' / f'DE_DEU_S_GYM_CANONICAL_{subject.upper()}.de.json').read_text())
+                      for subject in ('mathematik', 'physik')}
+          goals = {goal['id'] for catalog in catalogs.values() for goal in catalog['goals']}
+          for subject, catalog in catalogs.items():
+              directory = gym / 'composition-views' / subject
+              paths = sorted(directory.glob('de-he-*.view.json'))
+              missing = {f'de-he-{profile}.view.json' for profile in profiles} - {p.name for p in paths}
+              if missing:
+                  raise ValueError(f'{subject}: missing Hessian profiles {sorted(missing)}')
+              for path in paths:
+                  view = json.loads(path.read_text())
+                  schemas[view['$schema']].validate(view)
+                  if view['landscapeId'] != catalog['landscapeId'] or view['scope']['jurisdiction'] != 'DE-HE':
+                      raise ValueError(f'{path}: wrong landscape or jurisdiction')
+                  nodes = list(view['rootNodes'])
+                  while nodes:
+                      node = nodes.pop()
+                      if 'goalId' in node and node['goalId'] not in goals:
+                          raise ValueError(f"{path}: unknown reference {node['goalId']}")
+                      nodes.extend(node.get('children', []))
+              print(f'{subject}: validated {len(paths)} Hessian views')
+      - name: Check focus graph, unit contracts and course formulas
+        if: matrix.lane == 'contracts'
+        working-directory: app
+        run: |
+          npm run check:transitive-minimality -- --root 68a8ac50-f5f5-4e24-8aa9-5e408ca01ced --root 7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a
+          npm run validate:learning-units -- --root 68a8ac50-f5f5-4e24-8aa9-5e408ca01ced --root 7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a
+          npm run validate:learning-units -- --canonical curricula/US/MIT_OCW/18.06-aligned/json
+          python3 -B ../scripts/check_course_formulas.py
+          python3 -B ../scripts/test_ci_route.py
+          npm run test:math-q25-central-dilation-scope
+          npm run test:hessen-math-q24-q25-scope
+          npm run test:math-q2-m7-assessment-projection
+          npx --no-install tsx scripts/testPhysicsStageViewProjection.ts --jurisdiction=HE
+      - name: Check revised assessment pass marks against the event base
+        if: matrix.lane == 'contracts'
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.before || github.sha }}
+        run: |
+          git fetch --no-tags --depth=1 origin "$BASE"
+          python3 -B scripts/check_exam_pass_marks.py --base "$BASE"
+      - name: Exercise Cockpit, learner map, goal-book reader and Claude entry in Chromium
+        if: matrix.lane == 'cockpit'
+        working-directory: app
+        run: |
+          npx --no-install tsc -b
+          npm run test:learner-cockpit-startup
+          npm run test:learner-map-native-ui
+          npm run test:learner-map-unit-view
+          npm run test:claude-v1-start
+          npm run test:goal-book-ui
+      - name: Check the published focus editions
+        if: matrix.lane == 'books'
+        working-directory: app
+        run: npx --no-install tsx scripts/checkFocusGoalBooks.ts
+      - if: matrix.lane == 'learner'
+        uses: actions/setup-java@v5
+        with:
+          distribution: corretto
+          java-version-file: .java-version
+          cache: gradle
+      - name: Use the exact production Corretto build
+        if: matrix.lane == 'learner'
+        run: |
+          set -euo pipefail
+          version="$(tr -d '[:space:]' < .corretto-version)"
+          jdk="$RUNNER_TEMP/skillpilot-corretto"
+          mkdir -p "$jdk"
+          curl -fsSL --retry 2 "https://corretto.aws/downloads/resources/$version/amazon-corretto-$version-linux-x64.tar.gz" -o "$RUNNER_TEMP/corretto.tar.gz"
+          tar -xzf "$RUNNER_TEMP/corretto.tar.gz" --strip-components=1 -C "$jdk"
+          echo "JAVA_HOME=$jdk" >> "$GITHUB_ENV"
+          echo "$jdk/bin" >> "$GITHUB_PATH"
+      - name: Exercise learner routes and the independent linear algebra course
+        if: matrix.lane == 'learner'
+        working-directory: backend
+        run: |
+          bash ./gradlew test --console=plain -PbackendTestForks=3 \
+            --tests '*UnitIntroductionForeignFocusReviewTest' \
+            --tests '*ClaudeV1CardStepContractTest' \
+            --tests '*LearnerFrontierInvariantTest' \
+            --tests '*LearningPlanAssessmentCreditTest' \
+            --tests '*CanonicalRequiredLearningGateTest.canonicalProbeUsesClosedLearningBasisAndMissingAcquisitionTargetsFailClosed' \
+            --tests '*UnitOrientationPlanningCreditTest' \
+            --tests '*LearnerPersonalizationProgressionIntegrationTest.hessenMathLkSekTwoG9FlowResolvesReviewedViewInAuthoredLevelTwoOrder' \
+            --tests '*LearnerPlanningScopeServiceTest.combinedHessenG9MathPlanningScopeIncludesCrossPhaseCompositionTargetAtoms' \
+            --tests '*LearnerControllerIntegrationTest.registerChampionUsesLearnerFacingLegacyEquivalentPhysicsTotalsForHessenView' \
+            --tests '*ClaudeV1CompletionRouteIntegrationTest.hessianMotionAssessmentNeedsFourVersionedExamPassesAndKeepsIndividualGoalsOpen' \
+            --tests '*ClaudeV1CompletionRouteIntegrationTest.guidedUnitOpeningSurvivesAResumedCoachSessionAndItsConfirmationResumesTheChosenGoal' \
+            --tests '*MitOcwFrontierWalkthroughTest.onlyUnitBasedLinearAlgebraIsOffered' \
+            --tests '*MitOcwFrontierWalkthroughTest.linearAlgebraStartsAtTheCourseOpeningAndThenOffersTheOpeningsOfItsParts'
+      - name: Report lane result including shadow failures
+        if: always()
+        env:
+          LANE: ${{ matrix.lane }}
+          OUTCOME: ${{ job.status }}
+        run: echo "Focus · $LANE — $OUTCOME" >> "$GITHUB_STEP_SUMMARY"

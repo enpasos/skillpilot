@@ -1,12 +1,11 @@
 name: Gemini PoC local protocol checks
 
 on:
+  workflow_call:
   workflow_dispatch:
   pull_request:
+    types: [opened, synchronize, reopened, edited]
     paths: ['ai/gemini/poc/**', 'docs/deploy/gemini-custom-apps-poc.md', '.github/workflows/gemini-poc.yml']
-  push:
-    branches: [main]
-    paths: ['ai/gemini/poc/**', '.github/workflows/gemini-poc.yml']
 
 permissions:
   contents: read
