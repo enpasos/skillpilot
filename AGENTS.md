@@ -229,12 +229,14 @@ decision of that day below.
    per unit with two closing tasks. Three parts follow what the 2010 exams
    test: Part I = U1–U6b, Part II = U7–U10, Part III = U11–U14 and the Fourier
    unit; the final exam and Lecture 34 are practice material at the course
-   root. Since 30 November 2026 the parts are nested units (Part I contains
-   U1–U6b, Part II U7–U10, Part III U11–U15; U0 at the root), the former
+   root. Since 30 November 2026 the course is a learning unit (`course`) that
+   contains U0 and the three parts and owns its opening "Start Linear
+   Algebra", so the coach starts the course with one opening; the parts are
+   nested units (Part I U1–U6b, Part II U7–U10, Part III U11–U15), the former
    review units being the parts themselves: each part owns its opening with
    the plan of the part and, at its end, its review (three to five integrating
-   goals of its own, the part exam, the review lecture as material); the
-   review of Part III is built later. The learner map draws the nested units
+   goals of its own, the part exam, the review lecture as material). Sibling
+   units follow a declared `after` order (B9). The learner map draws the nested units
    since 30 November 2026 (issue #234). An integrating goal is one
    performance on one object that needs atomic goals of at least two units and
    is assessed by no child task; a part exam covers three to five of them.

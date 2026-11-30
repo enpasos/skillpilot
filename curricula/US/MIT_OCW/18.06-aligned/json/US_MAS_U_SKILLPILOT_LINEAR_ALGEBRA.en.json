@@ -1,7 +1,7 @@
 {
   "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
   "title": "Linear Algebra · aligned with MIT 18.06 (MIT OpenCourseWare)",
-  "description": "A SkillPilot course aligned with MIT 18.06 Linear Algebra from MIT OpenCourseWare, with links to the lectures of Professor Gilbert Strang as optional material. This pilot covers vector arithmetic, linear systems, matrix multiplication and inverses, the factorizations $A = LU$ and $PA = LU$ with permutations and transposes, vector spaces with the column space and the nullspace of a matrix, the complete solution of $A\\mathbf{x} = \\mathbf{b}$ with the rank, independence, bases, dimension and the four fundamental subspaces, and spaces of matrices, matrices of rank one and the incidence matrices of graphs. Three integrating goals and the Part I exam complete Part I, the part of the course on $A\\mathbf{x} = \\mathbf{b}$. Part II covers orthogonal vectors and subspaces, orthogonal complements, projections onto lines and column spaces, least squares, orthogonal matrices, the Gram–Schmidt process and $A = QR$, determinants with their properties, cofactors, the formula for the inverse, Cramer's rule and volumes, and eigenvalues and eigenvectors with diagonalization, powers of a matrix and difference equations. Three integrating goals and the Part II exam complete Part II, the part of the course on orthogonality, determinants and eigenvalues. Part III begins with differential equations $\\frac{d\\mathbf{u}}{dt} = A\\mathbf{u}$, solved with eigenvalues and eigenvectors and with the matrix exponential $e^{At}$, Markov matrices and their steady states, and symmetric and positive definite matrices with the factorization $A = Q\\Lambda Q^{\\mathrm T}$, the tests of positive definiteness and the ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$, and similar matrices with the Jordan form and the singular value decomposition $A = U\\Sigma V^{\\mathrm T}$ with orthonormal bases of the four subspaces, linear transformations with their matrices in chosen bases and changes of basis, the compression of a signal in a better basis, left, right and pseudoinverses, and, after a short preparation on complex numbers, complex vectors with unitary matrices, Hermitian matrices with real eigenvalues and orthogonal eigenvectors for different eigenvalues, Fourier series as expansions in orthogonal functions, the Fourier matrix and the fast Fourier transform.",
+  "description": "A SkillPilot course aligned with MIT 18.06 Linear Algebra from MIT OpenCourseWare, with links to the lectures of Professor Gilbert Strang as optional material. This pilot covers vector arithmetic, linear systems, matrix multiplication and inverses, the factorizations $A = LU$ and $PA = LU$ with permutations and transposes, vector spaces with the column space and the nullspace of a matrix, the complete solution of $A\\mathbf{x} = \\mathbf{b}$ with the rank, independence, bases, dimension and the four fundamental subspaces, and spaces of matrices, matrices of rank one and the incidence matrices of graphs. Three integrating goals and the Part I exam complete Part I, the part of the course on $A\\mathbf{x} = \\mathbf{b}$. Part II covers orthogonal vectors and subspaces, orthogonal complements, projections onto lines and column spaces, least squares, orthogonal matrices, the Gram–Schmidt process and $A = QR$, determinants with their properties, cofactors, the formula for the inverse, Cramer's rule and volumes, and eigenvalues and eigenvectors with diagonalization, powers of a matrix and difference equations. Three integrating goals and the Part II exam complete Part II, the part of the course on orthogonality, determinants and eigenvalues. Part III begins with differential equations $\\frac{d\\mathbf{u}}{dt} = A\\mathbf{u}$, solved with eigenvalues and eigenvectors and with the matrix exponential $e^{At}$, Markov matrices and their steady states, and symmetric and positive definite matrices with the factorization $A = Q\\Lambda Q^{\\mathrm T}$, the tests of positive definiteness and the ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$, and similar matrices with the Jordan form and the singular value decomposition $A = U\\Sigma V^{\\mathrm T}$ with orthonormal bases of the four subspaces, linear transformations with their matrices in chosen bases and changes of basis, the compression of a signal in a better basis, left, right and pseudoinverses, and, after a short preparation on complex numbers, complex vectors with unitary matrices, Hermitian matrices with real eigenvalues and orthogonal eigenvectors for different eigenvalues, Fourier series as expansions in orthogonal functions, the Fourier matrix and the fast Fourier transform. Three integrating goals and the Part III exam complete Part III, the part of the course on eigenvalues at work and good bases, and the course closes with its final review, Lecture 34 and the final exam of 2010, linked as practice.",
   "locale": "en-US",
   "subject": "Mathematics",
   "frameworkId": "skillpilot-linear-algebra",
@@ -11,6 +11,16 @@
   "learningUnitCoverage": "complete",
   "programUnits": [
     {
+      "id": "course",
+      "kind": "learningUnit",
+      "label": "Linear Algebra",
+      "labelEn": "Linear Algebra",
+      "promise": "Learn linear algebra from vectors and linear systems to eigenvalues, the singular value decomposition and the fast Fourier transform: a short refresher and three parts aligned with MIT 18.06, each part closed by its exam.",
+      "promiseEn": "Learn linear algebra from vectors and linear systems to eigenvalues, the singular value decomposition and the fast Fourier transform: a short refresher and three parts aligned with MIT 18.06, each part closed by its exam.",
+      "revision": "2026-11-30-v1",
+      "order": 0
+    },
+    {
       "id": "u0",
       "kind": "learningUnit",
       "label": "Vector arithmetic refresher",
@@ -18,7 +28,8 @@
       "promise": "Read and write vector components, compute a displacement, and use linear combinations and dot products.",
       "promiseEn": "Read and write vector components, compute a displacement, and use linear combinations and dot products.",
       "revision": "2026-11-27-v2",
-      "order": 0
+      "parentUnitId": "course",
+      "order": 1
     },
     {
       "id": "part-1",
@@ -28,7 +39,8 @@
       "promise": "Solve linear systems by elimination, multiply, invert and factor matrices as $A = LU$ and $PA = LU$, write the complete solution of $A\\mathbf{x} = \\mathbf{b}$ with the rank, find bases and dimensions of the four subspaces, and combine these skills across the units of the part.",
       "promiseEn": "Solve linear systems by elimination, multiply, invert and factor matrices as $A = LU$ and $PA = LU$, write the complete solution of $A\\mathbf{x} = \\mathbf{b}$ with the rank, find bases and dimensions of the four subspaces, and combine these skills across the units of the part.",
       "revision": "2026-11-30-v1",
-      "order": 1,
+      "parentUnitId": "course",
+      "order": 2,
       "after": [
         "u0"
       ]
@@ -42,7 +54,7 @@
       "promiseEn": "Read a system as an intersection and as a column combination, solve by elimination, and classify the real solutions.",
       "revision": "2026-11-30-v1",
       "parentUnitId": "part-1",
-      "order": 2
+      "order": 3
     },
     {
       "id": "u2",
@@ -53,7 +65,7 @@
       "promiseEn": "Multiply matrices in four ways and by blocks, use the laws of multiplication, and decide when a square matrix has an inverse and compute it.",
       "revision": "2026-11-30-v1",
       "parentUnitId": "part-1",
-      "order": 3,
+      "order": 4,
       "after": [
         "u1"
       ]
@@ -67,7 +79,7 @@
       "promiseEn": "Write elimination as $A = LU$ and $PA = LU$, estimate its cost, and use permutations, transposes and symmetric matrices.",
       "revision": "2026-11-30-v1",
       "parentUnitId": "part-1",
-      "order": 4,
+      "order": 5,
       "after": [
         "u2"
       ]
@@ -81,7 +93,7 @@
       "promiseEn": "Test sets of vectors for the two requirements of a subspace, build the column space and the nullspace of a matrix, and decide with the column space for which right-hand sides $A\\mathbf{x} = \\mathbf{b}$ is solvable.",
       "revision": "2026-11-30-v1",
       "parentUnitId": "part-1",
-      "order": 5,
+      "order": 6,
       "after": [
         "u3"
       ]
@@ -95,7 +107,7 @@
       "promiseEn": "Find pivots, rank and special solutions, reduce a matrix to $R$, write the complete solution of $A\\mathbf{x} = \\mathbf{b}$, and tell from the rank how many solutions there are.",
       "revision": "2026-11-30-v1",
       "parentUnitId": "part-1",
-      "order": 6,
+      "order": 7,
       "after": [
         "u4"
       ]
@@ -109,7 +121,7 @@
       "promiseEn": "Decide whether vectors are independent and form a basis, find the dimension of a space, and find bases and dimensions for the four fundamental subspaces of a matrix.",
       "revision": "2026-11-30-v1",
       "parentUnitId": "part-1",
-      "order": 7,
+      "order": 8,
       "after": [
         "u5"
       ]
@@ -123,7 +135,7 @@
       "promiseEn": "Find bases and dimensions of spaces of matrices, intersect and add subspaces, write matrices of rank one as a column times a row, and read the four subspaces of the incidence matrix of a graph.",
       "revision": "2026-11-30-v1",
       "parentUnitId": "part-1",
-      "order": 8,
+      "order": 9,
       "after": [
         "u6"
       ]
@@ -136,7 +148,8 @@
       "promise": "Project onto subspaces and fit data by least squares, build $A = QR$ by Gram–Schmidt, compute determinants and use them for inverses and volumes, diagonalize a matrix for its powers, and combine these skills across the units of the part.",
       "promiseEn": "Project onto subspaces and fit data by least squares, build $A = QR$ by Gram–Schmidt, compute determinants and use them for inverses and volumes, diagonalize a matrix for its powers, and combine these skills across the units of the part.",
       "revision": "2026-11-30-v1",
-      "order": 9,
+      "parentUnitId": "course",
+      "order": 10,
       "after": [
         "part-1"
       ]
@@ -150,7 +163,7 @@
       "promiseEn": "Test whether vectors and subspaces are orthogonal, find orthogonal complements, decide when $A^{\\mathrm T}A$ is invertible, and project a vector onto a line or a column space with the normal equations and the projection matrix.",
       "revision": "2026-11-30-v1",
       "parentUnitId": "part-2",
-      "order": 10
+      "order": 11
     },
     {
       "id": "u8",
@@ -161,7 +174,7 @@
       "promiseEn": "Find least squares solutions and fit straight lines to data, use orthonormal columns and orthogonal matrices, and build $A = QR$ by the Gram–Schmidt process.",
       "revision": "2026-11-30-v1",
       "parentUnitId": "part-2",
-      "order": 11,
+      "order": 12,
       "after": [
         "u7"
       ]
@@ -175,7 +188,7 @@
       "promiseEn": "Compute determinants from their properties, by elimination, by the big formula and by cofactors, and use them for $A^{-1}$, Cramer's rule, areas and volumes.",
       "revision": "2026-11-30-v1",
       "parentUnitId": "part-2",
-      "order": 12,
+      "order": 13,
       "after": [
         "u8"
       ]
@@ -189,7 +202,7 @@
       "promiseEn": "Find eigenvalues and eigenvectors, check them with the trace and the determinant, diagonalize a matrix as $A = S\\Lambda S^{-1}$, and use it for powers and difference equations.",
       "revision": "2026-11-30-v1",
       "parentUnitId": "part-2",
-      "order": 13,
+      "order": 14,
       "after": [
         "u9"
       ]
@@ -199,10 +212,11 @@
       "kind": "learningUnit",
       "label": "Part III · Eigenvalues at work, the SVD and changes of basis",
       "labelEn": "Part III · Eigenvalues at work, the SVD and changes of basis",
-      "promise": "Solve $d\\mathbf{u}/dt = A\\mathbf{u}$ and find the steady states of Markov matrices with eigenvalues, factor symmetric matrices and test positive definiteness, find the Jordan form and the singular value decomposition, describe linear transformations in chosen bases, and expand vectors and functions in the Fourier basis with the FFT.",
-      "promiseEn": "Solve $d\\mathbf{u}/dt = A\\mathbf{u}$ and find the steady states of Markov matrices with eigenvalues, factor symmetric matrices and test positive definiteness, find the Jordan form and the singular value decomposition, describe linear transformations in chosen bases, and expand vectors and functions in the Fourier basis with the FFT.",
-      "revision": "2026-11-30-v1",
-      "order": 14,
+      "promise": "Solve $d\\mathbf{u}/dt = A\\mathbf{u}$ and find the steady states of Markov matrices with eigenvalues, factor symmetric matrices and test positive definiteness, find the Jordan form and the singular value decomposition, describe linear transformations in chosen bases, expand vectors and functions in the Fourier basis with the FFT, and combine these skills across the units of the part.",
+      "promiseEn": "Solve $d\\mathbf{u}/dt = A\\mathbf{u}$ and find the steady states of Markov matrices with eigenvalues, factor symmetric matrices and test positive definiteness, find the Jordan form and the singular value decomposition, describe linear transformations in chosen bases, expand vectors and functions in the Fourier basis with the FFT, and combine these skills across the units of the part.",
+      "revision": "2026-11-30-v2",
+      "parentUnitId": "course",
+      "order": 15,
       "after": [
         "part-2"
       ]
@@ -216,7 +230,7 @@
       "promiseEn": "Solve $d\\mathbf{u}/dt = A\\mathbf{u}$ with eigenvalues and eigenvectors and with $e^{At}$, tell its long run, turn second-order equations into systems, and find the steady state of a Markov matrix.",
       "revision": "2026-11-30-v1",
       "parentUnitId": "part-3",
-      "order": 15
+      "order": 16
     },
     {
       "id": "u12",
@@ -227,7 +241,7 @@
       "promiseEn": "Use the real eigenvalues and perpendicular eigenvectors of symmetric matrices, factor them as $A = Q\\Lambda Q^{\\mathrm T}$, test positive definiteness, and read the ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$.",
       "revision": "2026-11-30-v1",
       "parentUnitId": "part-3",
-      "order": 16,
+      "order": 17,
       "after": [
         "u11"
       ]
@@ -241,7 +255,7 @@
       "promiseEn": "Decide whether two matrices are similar, find the Jordan form of a small matrix, and factor every matrix as $A = U\\Sigma V^{\\mathrm T}$ with its singular values and orthonormal bases of its four subspaces.",
       "revision": "2026-11-30-v1",
       "parentUnitId": "part-3",
-      "order": 17,
+      "order": 18,
       "after": [
         "u12"
       ]
@@ -255,7 +269,7 @@
       "promiseEn": "Decide whether a transformation is linear, find its matrix in chosen bases and in a new basis, compress a signal in a better basis, and invert matrices with left, right and pseudoinverses.",
       "revision": "2026-11-30-v1",
       "parentUnitId": "part-3",
-      "order": 18,
+      "order": 19,
       "after": [
         "u13"
       ]
@@ -269,13 +283,18 @@
       "promiseEn": "Compute with complex numbers, measure complex vectors, show that Hermitian matrices have real eigenvalues and orthogonal eigenvectors for different eigenvalues, expand a function in its Fourier series by projections, and multiply by the Fourier matrix fast with the FFT.",
       "revision": "2026-11-30-v2",
       "parentUnitId": "part-3",
-      "order": 19,
+      "order": 20,
       "after": [
         "u14"
       ]
     }
   ],
   "goalPlacements": [
+    {
+      "goalId": "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "unitId": "course",
+      "relation": "own"
+    },
     {
       "goalId": "af04325b-61dd-5b5a-a156-27483f60ec4d",
       "unitId": "u0",
@@ -1190,6 +1209,31 @@
       "goalId": "d2985512-5931-5a9b-a456-06c60181f95e",
       "unitId": "u15",
       "relation": "own"
+    },
+    {
+      "goalId": "70d01dae-c0de-55d5-bd77-c2a2d77120ca",
+      "unitId": "part-3",
+      "relation": "own"
+    },
+    {
+      "goalId": "d2e4d5bd-9885-594f-9668-14a93ce7a592",
+      "unitId": "part-3",
+      "relation": "own"
+    },
+    {
+      "goalId": "ae0c2615-ca17-54bd-911f-55202d1046d8",
+      "unitId": "part-3",
+      "relation": "own"
+    },
+    {
+      "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
+      "unitId": "part-3",
+      "relation": "own"
+    },
+    {
+      "goalId": "ceabf136-8405-54d0-86e6-3e44b5e995fb",
+      "unitId": "part-3",
+      "relation": "own"
     }
   ],
   "goals": [
@@ -1198,7 +1242,7 @@
       "dimensionTags": { "phase": "Module" },
       "shortKey": "linear-algebra-root",
       "title": "Linear Algebra",
-      "description": "A SkillPilot course aligned with MIT 18.06 Linear Algebra from MIT OpenCourseWare. Each learning goal teaches its content in its own text with its own example, so the course works without the videos. Each goal also links the matching moments of the lectures by Professor Gilbert Strang, whose exceptionally clear and patient teaching has made this course a classic for learners around the world, as optional material. SkillPilot wrote the goals, tasks and cards and links to the lectures, which MIT OpenCourseWare publishes under CC BY-NC-SA 4.0; SkillPilot is not affiliated with MIT, and MIT does not endorse this course. This pilot covers vector arithmetic, linear systems, matrix multiplication and inverses, the factorizations $A = LU$ and $PA = LU$ with permutations and transposes, vector spaces with the column space and the nullspace of a matrix, the complete solution of $A\\mathbf{x} = \\mathbf{b}$ with the rank, independence, bases, dimension and the four fundamental subspaces, and spaces of matrices, matrices of rank one and the incidence matrices of graphs. Three integrating goals and the Part I exam complete Part I, the part of the course on $A\\mathbf{x} = \\mathbf{b}$. Part II covers orthogonal vectors and subspaces, orthogonal complements, projections onto lines and column spaces, least squares, orthogonal matrices, the Gram–Schmidt process and $A = QR$, determinants with their properties, cofactors, the formula for the inverse, Cramer's rule and volumes, and eigenvalues and eigenvectors with diagonalization, powers of a matrix and difference equations. Three integrating goals and the Part II exam complete Part II, the part of the course on orthogonality, determinants and eigenvalues. Part III begins with differential equations $\\frac{d\\mathbf{u}}{dt} = A\\mathbf{u}$, solved with eigenvalues and eigenvectors and with the matrix exponential $e^{At}$, Markov matrices and their steady states, and symmetric and positive definite matrices with the factorization $A = Q\\Lambda Q^{\\mathrm T}$, the tests of positive definiteness and the ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$, and similar matrices with the Jordan form and the singular value decomposition $A = U\\Sigma V^{\\mathrm T}$ with orthonormal bases of the four subspaces, linear transformations with their matrices in chosen bases and changes of basis, the compression of a signal in a better basis, left, right and pseudoinverses, and, after a short preparation on complex numbers, complex vectors with unitary matrices, Hermitian matrices with real eigenvalues and orthogonal eigenvectors for different eigenvalues, Fourier series as expansions in orthogonal functions, the Fourier matrix and the fast Fourier transform.",
+      "description": "A SkillPilot course aligned with MIT 18.06 Linear Algebra from MIT OpenCourseWare. Each learning goal teaches its content in its own text with its own example, so the course works without the videos. Each goal also links the matching moments of the lectures by Professor Gilbert Strang, whose exceptionally clear and patient teaching has made this course a classic for learners around the world, as optional material. SkillPilot wrote the goals, tasks and cards and links to the lectures, which MIT OpenCourseWare publishes under CC BY-NC-SA 4.0; SkillPilot is not affiliated with MIT, and MIT does not endorse this course. This pilot covers vector arithmetic, linear systems, matrix multiplication and inverses, the factorizations $A = LU$ and $PA = LU$ with permutations and transposes, vector spaces with the column space and the nullspace of a matrix, the complete solution of $A\\mathbf{x} = \\mathbf{b}$ with the rank, independence, bases, dimension and the four fundamental subspaces, and spaces of matrices, matrices of rank one and the incidence matrices of graphs. Three integrating goals and the Part I exam complete Part I, the part of the course on $A\\mathbf{x} = \\mathbf{b}$. Part II covers orthogonal vectors and subspaces, orthogonal complements, projections onto lines and column spaces, least squares, orthogonal matrices, the Gram–Schmidt process and $A = QR$, determinants with their properties, cofactors, the formula for the inverse, Cramer's rule and volumes, and eigenvalues and eigenvectors with diagonalization, powers of a matrix and difference equations. Three integrating goals and the Part II exam complete Part II, the part of the course on orthogonality, determinants and eigenvalues. Part III begins with differential equations $\\frac{d\\mathbf{u}}{dt} = A\\mathbf{u}$, solved with eigenvalues and eigenvectors and with the matrix exponential $e^{At}$, Markov matrices and their steady states, and symmetric and positive definite matrices with the factorization $A = Q\\Lambda Q^{\\mathrm T}$, the tests of positive definiteness and the ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$, and similar matrices with the Jordan form and the singular value decomposition $A = U\\Sigma V^{\\mathrm T}$ with orthonormal bases of the four subspaces, linear transformations with their matrices in chosen bases and changes of basis, the compression of a signal in a better basis, left, right and pseudoinverses, and, after a short preparation on complex numbers, complex vectors with unitary matrices, Hermitian matrices with real eigenvalues and orthogonal eigenvectors for different eigenvalues, Fourier series as expansions in orthogonal functions, the Fourier matrix and the fast Fourier transform. Three integrating goals and the Part III exam complete Part III, the part of the course on eigenvalues at work and good bases, and the course closes with its final review, Lecture 34 and the final exam of 2010, linked as practice.",
       "type": "cluster",
       "semanticKind": "programStructure",
       "weight": 1,
@@ -1206,6 +1250,7 @@
         "root"
       ],
       "contains": [
+        "836fcf37-e661-5eeb-926c-b53ae0227ef4",
         "0910a75b-c873-5463-9b31-4c2a291b3dba",
         "93009908-73e0-50ad-823b-4ba5ed0d465c",
         "d2bba998-03f4-50f0-a566-f72539b4453d",
@@ -1233,8 +1278,82 @@
           "provider": "MIT OpenCourseWare",
           "lang": "en",
           "license": "CC BY-NC-SA 4.0"
+        },
+        {
+          "type": "practice",
+          "provider": "MIT OpenCourseWare",
+          "lang": "en",
+          "license": "CC BY-NC-SA 4.0",
+          "sections": [
+            "00:09.050–42:43.470"
+          ],
+          "description": "the final review of the whole course, worked from old final exams at the board · a matrix known only from whether two systems can be solved: its shape, its rank and true or false statements about $A^{\\mathrm T}A$, $AA^{\\mathrm T}$ and the transposed system · a system whose right side is a combination of the columns · the eigenvalues and the steady state of a Markov matrix · the projection onto a line · a matrix built from its eigenvalues and eigenvectors, and which matrices have orthogonal eigenvectors · a least squares problem asked backward, with its projection and its straight line. Pause the video at each question and answer it before the lecturer does. From 18.06 Linear Algebra, Spring 2010, Gilbert Strang, MIT OpenCourseWare, licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).",
+          "resourceType": "webpage",
+          "title": "MIT 18.06 Lecture 34 · Final course review",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-34-final-course-review/"
+        },
+        {
+          "type": "practice",
+          "provider": "MIT OpenCourseWare",
+          "lang": "en",
+          "license": "CC BY-NC-SA 4.0",
+          "sections": [
+            "Problem 1",
+            "Problem 2",
+            "Problem 3",
+            "Problem 4",
+            "Problem 5",
+            "Problem 6",
+            "Problem 7",
+            "Problem 8",
+            "Problem 9"
+          ],
+          "description": "$A = LU$, the reduced form, a basis for the nullspace and the complete solution · a least squares fit of a curve to three points · a matrix known by what it does to $n$ vectors · a Markov matrix and its limit, a system of differential equations and its solutions on a line · a rotation of space about an axis with its eigenvalues, and the eigenvectors of a projection onto a plane · the eigenvalues of $A^{\\mathrm T}A$ and $AA^{\\mathrm T}$, Gram–Schmidt and positive definiteness · three determinants by cofactors and by linearity · similar matrices and their powers, and the matrices that one $S$ diagonalizes · a network with its incidence matrix and Kirchhoff's current law. In 9 (c) apply current balance at the free nodes. Work through all nine problems in one sitting before you open the solutions; the exam was set for three hours. The units of the course linked single parts of it; here it serves as a rehearsal of the whole course. From 18.06 Linear Algebra, Spring 2010, Gilbert Strang, MIT OpenCourseWare, licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).",
+          "resourceType": "webpage",
+          "title": "MIT 18.06 Final exam · Problems 1 to 9",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/mit18_06s10_final_exam/"
+        },
+        {
+          "type": "solution",
+          "provider": "MIT OpenCourseWare",
+          "lang": "en",
+          "license": "CC BY-NC-SA 4.0",
+          "sections": [
+            "Problem 1",
+            "Problem 2",
+            "Problem 3",
+            "Problem 4",
+            "Problem 5",
+            "Problem 6",
+            "Problem 7",
+            "Problem 8",
+            "Problem 9"
+          ],
+          "description": "short answers of Problems 1 to 9. Open them after your own attempt. Some printed answers need a check: in 4 (b) the last line does not agree with the start written just before it, so check the solution at the time $0$; 5 (b) writes its answer with powers of $e$, which the course checks by multiplication; in 5 (c) one eigenvalue of the printed answer is wrong, so check every eigenvalue against what a projection does; 8 (a) argues through the eigenvalues, a route that this course proves only for matrices with enough independent eigenvectors; and the answer of 9 (c) changes the problem statement. From 18.06 Linear Algebra, Spring 2010, Gilbert Strang, MIT OpenCourseWare, licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).",
+          "resourceType": "webpage",
+          "title": "MIT 18.06 Final exam with solutions · Problems 1 to 9",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/mit18_06s10_final_answers/"
         }
       ]
+    },
+    {
+      "id": "836fcf37-e661-5eeb-926c-b53ae0227ef4",
+      "dimensionTags": { "phase": "Module" },
+      "shortKey": "linear-algebra-course-opening",
+      "title": "Start Linear Algebra",
+      "description": "The learner can say what this course is, how it is learned with the coach and how its parts follow each other, and makes a first plan. Linear Algebra is a SkillPilot course aligned with MIT 18.06 Linear Algebra from MIT OpenCourseWare, Spring 2010, taught by Professor Gilbert Strang; SkillPilot is not affiliated with MIT, and MIT does not endorse this course. Every learning goal teaches its content in its own text with its own worked example, and the coach teaches from these texts and checks the work; where a passage of Strang’s lectures fits a goal, the goal links it as optional material. The course assumes only linear equations in one unknown. It starts with U0, a short refresher of vector arithmetic with its opening, four skills and one check. Part I, on $A\\mathbf{x} = \\mathbf{b}$, solves linear systems by elimination, multiplies, inverts and factors matrices and finds the four fundamental subspaces, in U1 to U6b. Part II, on orthogonality, determinants and eigenvalues, projects onto subspaces, fits data by least squares, computes determinants and diagonalizes matrices, in U7 to U10. Part III puts eigenvalues and good bases to work: differential equations, symmetric and positive definite matrices, the singular value decomposition, linear transformations in chosen bases, complex matrices and the fast Fourier transform, in U11 to U15. Each unit from U1 on and each part begins with its own opening; each of these units ends with its closing tasks and has a deck of recall cards, and each part ends with three integrating goals, a deck of recall cards and its part exam. At the end the course links its final review, the session that closes 18.06 and the final exam of 2010, as practice; it has no exam of its own. To start, make a plan with the coach: which parts to learn and in which order, usually the order above, how much time to give each week, and where to begin, with the refresher U0 or with the part whose first unit is new.",
+      "type": "atomic",
+      "semanticKind": "orientation",
+      "weight": 1,
+      "tags": [
+        "orientation"
+      ],
+      "contains": [],
+      "requires": [],
+      "extendedData": {
+        "treeOrder": 2
+      },
+      "nodeKind": "tutor"
     },
     {
       "id": "0910a75b-c873-5463-9b31-4c2a291b3dba",
@@ -1256,7 +1375,7 @@
       ],
       "requires": [],
       "extendedData": {
-        "treeOrder": 2
+        "treeOrder": 3
       }
     },
     {
@@ -1274,7 +1393,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 3
+        "treeOrder": 4
       },
       "nodeKind": "tutor"
     },
@@ -1291,7 +1410,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 4
+        "treeOrder": 5
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -1377,7 +1496,7 @@
         "b8e742fe-ead8-519e-aa79-847b9fae6c71"
       ],
       "extendedData": {
-        "treeOrder": 5
+        "treeOrder": 6
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -1411,7 +1530,7 @@
         "b8e742fe-ead8-519e-aa79-847b9fae6c71"
       ],
       "extendedData": {
-        "treeOrder": 6
+        "treeOrder": 7
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -1471,7 +1590,7 @@
         "b8e742fe-ead8-519e-aa79-847b9fae6c71"
       ],
       "extendedData": {
-        "treeOrder": 7
+        "treeOrder": 8
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -1533,7 +1652,7 @@
         "1cec0d1b-48a9-5b39-ad06-698217acab51"
       ],
       "extendedData": {
-        "treeOrder": 8
+        "treeOrder": 9
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -1656,7 +1775,7 @@
       ],
       "requires": [],
       "extendedData": {
-        "treeOrder": 9
+        "treeOrder": 10
       },
       "resourceLinks": [
         {
@@ -1685,7 +1804,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 10
+        "treeOrder": 11
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -1742,7 +1861,7 @@
       ],
       "requires": [],
       "extendedData": {
-        "treeOrder": 11
+        "treeOrder": 12
       },
       "resourceLinks": [
         {
@@ -1780,7 +1899,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 12
+        "treeOrder": 13
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -1827,7 +1946,7 @@
         "b8e742fe-ead8-519e-aa79-847b9fae6c71"
       ],
       "extendedData": {
-        "treeOrder": 13
+        "treeOrder": 14
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -1913,7 +2032,7 @@
         "b8e742fe-ead8-519e-aa79-847b9fae6c71"
       ],
       "extendedData": {
-        "treeOrder": 14
+        "treeOrder": 15
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -1975,7 +2094,7 @@
         "52d2d088-ed2e-5908-9864-e257918a6c49"
       ],
       "extendedData": {
-        "treeOrder": 15
+        "treeOrder": 16
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -2063,7 +2182,7 @@
         "1cec0d1b-48a9-5b39-ad06-698217acab51"
       ],
       "extendedData": {
-        "treeOrder": 16
+        "treeOrder": 17
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -2123,7 +2242,7 @@
         "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3"
       ],
       "extendedData": {
-        "treeOrder": 17
+        "treeOrder": 18
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -2233,7 +2352,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 18
+        "treeOrder": 19
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -2295,7 +2414,7 @@
         "66baaa16-632c-5e19-8132-e56b5fa087bc"
       ],
       "extendedData": {
-        "treeOrder": 19
+        "treeOrder": 20
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -2405,7 +2524,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 20,
+        "treeOrder": 21,
         "vocabularySource": "/data/us_skillpilot_linear_algebra_u1_deck.en.json"
       },
       "nodeKind": "memory"
@@ -2426,7 +2545,7 @@
         "63f47380-7d68-5310-b020-5a8a8f708d13"
       ],
       "extendedData": {
-        "treeOrder": 21
+        "treeOrder": 22
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -2558,7 +2677,7 @@
         "f6667c63-035d-559c-a1d4-d9232a79e8bd"
       ],
       "extendedData": {
-        "treeOrder": 22
+        "treeOrder": 23
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -2720,7 +2839,7 @@
       ],
       "requires": [],
       "extendedData": {
-        "treeOrder": 23
+        "treeOrder": 24
       },
       "resourceLinks": [
         {
@@ -2749,7 +2868,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 24
+        "treeOrder": 25
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -2796,7 +2915,7 @@
         "63f47380-7d68-5310-b020-5a8a8f708d13"
       ],
       "extendedData": {
-        "treeOrder": 25
+        "treeOrder": 26
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -2856,7 +2975,7 @@
         "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131"
       ],
       "extendedData": {
-        "treeOrder": 26
+        "treeOrder": 27
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -2916,7 +3035,7 @@
         "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131"
       ],
       "extendedData": {
-        "treeOrder": 27
+        "treeOrder": 28
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -2976,7 +3095,7 @@
         "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131"
       ],
       "extendedData": {
-        "treeOrder": 28
+        "treeOrder": 29
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -3036,7 +3155,7 @@
         "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131"
       ],
       "extendedData": {
-        "treeOrder": 29
+        "treeOrder": 30
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -3149,7 +3268,7 @@
         "f6667c63-035d-559c-a1d4-d9232a79e8bd"
       ],
       "extendedData": {
-        "treeOrder": 30
+        "treeOrder": 31
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -3236,7 +3355,7 @@
         "abab02f7-cb47-594a-b28c-ba6186ffbd77"
       ],
       "extendedData": {
-        "treeOrder": 31
+        "treeOrder": 32
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -3320,7 +3439,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 32,
+        "treeOrder": 33,
         "vocabularySource": "/data/us_skillpilot_linear_algebra_u2_deck.en.json"
       },
       "nodeKind": "memory"
@@ -3342,7 +3461,7 @@
         "2110ccc4-c980-5557-8ed4-ae8c058f107d"
       ],
       "extendedData": {
-        "treeOrder": 33
+        "treeOrder": 34
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -3473,7 +3592,7 @@
         "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da"
       ],
       "extendedData": {
-        "treeOrder": 34
+        "treeOrder": 35
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -3625,7 +3744,7 @@
       ],
       "requires": [],
       "extendedData": {
-        "treeOrder": 35
+        "treeOrder": 36
       },
       "resourceLinks": [
         {
@@ -3663,7 +3782,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 36
+        "treeOrder": 37
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -3711,7 +3830,7 @@
         "abab02f7-cb47-594a-b28c-ba6186ffbd77"
       ],
       "extendedData": {
-        "treeOrder": 37
+        "treeOrder": 38
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -3823,7 +3942,7 @@
         "abab02f7-cb47-594a-b28c-ba6186ffbd77"
       ],
       "extendedData": {
-        "treeOrder": 38
+        "treeOrder": 39
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -3884,7 +4003,7 @@
         "57b00a02-4d1c-5e73-85de-e8ad8a277a84"
       ],
       "extendedData": {
-        "treeOrder": 39
+        "treeOrder": 40
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -3970,7 +4089,7 @@
         "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089"
       ],
       "extendedData": {
-        "treeOrder": 40
+        "treeOrder": 41
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -4056,7 +4175,7 @@
         "abab02f7-cb47-594a-b28c-ba6186ffbd77"
       ],
       "extendedData": {
-        "treeOrder": 41
+        "treeOrder": 42
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -4143,7 +4262,7 @@
         "ca5fadbe-bc02-5b8f-93f6-260d282567d6"
       ],
       "extendedData": {
-        "treeOrder": 42
+        "treeOrder": 43
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -4256,7 +4375,7 @@
         "8d30c055-e9cc-5242-bf1c-163a5c334e95"
       ],
       "extendedData": {
-        "treeOrder": 43
+        "treeOrder": 44
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -4316,7 +4435,7 @@
         "1f688a50-a204-52e7-97df-f402b10830e5"
       ],
       "extendedData": {
-        "treeOrder": 44
+        "treeOrder": 45
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -4400,7 +4519,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 45,
+        "treeOrder": 46,
         "vocabularySource": "/data/us_skillpilot_linear_algebra_u3_deck.en.json"
       },
       "nodeKind": "memory"
@@ -4420,7 +4539,7 @@
         "d9919c53-38d2-5113-82ae-51f599c240d7"
       ],
       "extendedData": {
-        "treeOrder": 46
+        "treeOrder": 47
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -4566,7 +4685,7 @@
         "e239cd87-daf7-5096-bddd-a97544f91fb7"
       ],
       "extendedData": {
-        "treeOrder": 47
+        "treeOrder": 48
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -4706,7 +4825,7 @@
       ],
       "requires": [],
       "extendedData": {
-        "treeOrder": 48
+        "treeOrder": 49
       },
       "resourceLinks": [
         {
@@ -4744,7 +4863,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 49
+        "treeOrder": 50
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -4791,7 +4910,7 @@
         "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf"
       ],
       "extendedData": {
-        "treeOrder": 50
+        "treeOrder": 51
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -4878,7 +4997,7 @@
         "52d2d088-ed2e-5908-9864-e257918a6c49"
       ],
       "extendedData": {
-        "treeOrder": 51
+        "treeOrder": 52
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -4965,7 +5084,7 @@
         "63f47380-7d68-5310-b020-5a8a8f708d13"
       ],
       "extendedData": {
-        "treeOrder": 52
+        "treeOrder": 53
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -5052,7 +5171,7 @@
         "f6667c63-035d-559c-a1d4-d9232a79e8bd"
       ],
       "extendedData": {
-        "treeOrder": 53
+        "treeOrder": 54
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -5113,7 +5232,7 @@
         "f6667c63-035d-559c-a1d4-d9232a79e8bd"
       ],
       "extendedData": {
-        "treeOrder": 54
+        "treeOrder": 55
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -5197,7 +5316,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 55,
+        "treeOrder": 56,
         "vocabularySource": "/data/us_skillpilot_linear_algebra_u4_deck.en.json"
       },
       "nodeKind": "memory"
@@ -5217,7 +5336,7 @@
         "cc4d650f-120b-5e3e-836b-614bf900407a"
       ],
       "extendedData": {
-        "treeOrder": 56
+        "treeOrder": 57
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -5344,7 +5463,7 @@
         "34155562-0cfc-54e7-b6e4-29b65670497e"
       ],
       "extendedData": {
-        "treeOrder": 57
+        "treeOrder": 58
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -5500,7 +5619,7 @@
       ],
       "requires": [],
       "extendedData": {
-        "treeOrder": 58
+        "treeOrder": 59
       },
       "resourceLinks": [
         {
@@ -5538,7 +5657,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 59
+        "treeOrder": 60
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -5585,7 +5704,7 @@
         "34155562-0cfc-54e7-b6e4-29b65670497e"
       ],
       "extendedData": {
-        "treeOrder": 60
+        "treeOrder": 61
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -5671,7 +5790,7 @@
         "a3faa9ea-7ee2-59cb-9071-8ce11758795a"
       ],
       "extendedData": {
-        "treeOrder": 61
+        "treeOrder": 62
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -5759,7 +5878,7 @@
         "2110ccc4-c980-5557-8ed4-ae8c058f107d"
       ],
       "extendedData": {
-        "treeOrder": 62
+        "treeOrder": 63
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -5846,7 +5965,7 @@
         "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2"
       ],
       "extendedData": {
-        "treeOrder": 63
+        "treeOrder": 64
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -5861,7 +5980,7 @@
           "altText": "On x and y axes, for the matrix A with rows (1, 1) and (2, 2), the nullspace line x + y = 0 passes through the origin, and the parallel line x + y = 1 of all solutions passes through (1, 0) and (-1, 2). The arrow from the origin to (1, 0) also leads from (-2, 2) to (-1, 2).",
           "lang": "en",
           "license": "CC BY 4.0",
-          "reviewStatus": "draft"
+          "reviewStatus": "released"
         },
         {
           "type": "concept",
@@ -5932,7 +6051,7 @@
         "0340b3b5-2b1c-5663-86b5-0ae8033eb626"
       ],
       "extendedData": {
-        "treeOrder": 64
+        "treeOrder": 65
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -6016,7 +6135,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 65,
+        "treeOrder": 66,
         "vocabularySource": "/data/us_skillpilot_linear_algebra_u5_deck.en.json"
       },
       "nodeKind": "memory"
@@ -6036,7 +6155,7 @@
         "4e361263-14a5-5100-a819-7607d88a0f1f"
       ],
       "extendedData": {
-        "treeOrder": 66
+        "treeOrder": 67
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -6188,7 +6307,7 @@
         "51a51fa2-ecfb-52d2-8e70-32b1fcd9d3ad"
       ],
       "extendedData": {
-        "treeOrder": 67
+        "treeOrder": 68
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -6344,7 +6463,7 @@
       ],
       "requires": [],
       "extendedData": {
-        "treeOrder": 68
+        "treeOrder": 69
       },
       "resourceLinks": [
         {
@@ -6382,7 +6501,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 69
+        "treeOrder": 70
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -6429,7 +6548,7 @@
         "51a51fa2-ecfb-52d2-8e70-32b1fcd9d3ad"
       ],
       "extendedData": {
-        "treeOrder": 70
+        "treeOrder": 71
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -6541,7 +6660,7 @@
         "0d15a74e-b8ec-5613-8f6d-371e9ef7229a"
       ],
       "extendedData": {
-        "treeOrder": 71
+        "treeOrder": 72
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -6627,7 +6746,7 @@
         "d0f11a75-a3a3-59e8-96ee-25af8818b5a2"
       ],
       "extendedData": {
-        "treeOrder": 72
+        "treeOrder": 73
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -6713,7 +6832,7 @@
         "5f240566-e802-56df-8a49-cb317cf5b360"
       ],
       "extendedData": {
-        "treeOrder": 73
+        "treeOrder": 74
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -6799,7 +6918,7 @@
         "5f240566-e802-56df-8a49-cb317cf5b360"
       ],
       "extendedData": {
-        "treeOrder": 74
+        "treeOrder": 75
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -6887,7 +7006,7 @@
         "1f688a50-a204-52e7-97df-f402b10830e5"
       ],
       "extendedData": {
-        "treeOrder": 75
+        "treeOrder": 76
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -7025,7 +7144,7 @@
         "eea0eb22-f4bf-5795-becc-3bc6f0a08609"
       ],
       "extendedData": {
-        "treeOrder": 76
+        "treeOrder": 77
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -7112,7 +7231,7 @@
         "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd"
       ],
       "extendedData": {
-        "treeOrder": 77
+        "treeOrder": 78
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -7196,7 +7315,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 78,
+        "treeOrder": 79,
         "vocabularySource": "/data/us_skillpilot_linear_algebra_u6_deck.en.json"
       },
       "nodeKind": "memory"
@@ -7216,7 +7335,7 @@
         "69f6c0a5-d2e5-5be5-81ba-f621c47ad040"
       ],
       "extendedData": {
-        "treeOrder": 79
+        "treeOrder": 80
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -7369,7 +7488,7 @@
         "8ceef420-8235-525a-9f7c-35ed503b83af"
       ],
       "extendedData": {
-        "treeOrder": 80
+        "treeOrder": 81
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -7558,7 +7677,7 @@
       ],
       "requires": [],
       "extendedData": {
-        "treeOrder": 81
+        "treeOrder": 82
       },
       "resourceLinks": [
         {
@@ -7605,7 +7724,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 82
+        "treeOrder": 83
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -7679,7 +7798,7 @@
         "e239cd87-daf7-5096-bddd-a97544f91fb7"
       ],
       "extendedData": {
-        "treeOrder": 83
+        "treeOrder": 84
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -7765,7 +7884,7 @@
         "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4"
       ],
       "extendedData": {
-        "treeOrder": 84
+        "treeOrder": 85
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -7827,7 +7946,7 @@
         "1e5dd502-17e1-515f-b70a-635c2bbe0f1c"
       ],
       "extendedData": {
-        "treeOrder": 85
+        "treeOrder": 86
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -7913,7 +8032,7 @@
         "4913d74a-0d6a-585d-9cfa-156828bd6d0c"
       ],
       "extendedData": {
-        "treeOrder": 86
+        "treeOrder": 87
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -7928,7 +8047,7 @@
           "altText": "Five nodes form a house. Each numbered edge gives a row and each node gives a column. Edges 1 through 6 go from node 1 to 2, 3 to 2, 4 to 3, 1 to 4, 3 to 5, and 5 to 4, respectively. Each row has minus one at its starting node and plus one at its ending node. The solid arrows on edges 2, 3, 4 and 6 identify the spanning tree.",
           "lang": "en",
           "license": "CC BY 4.0",
-          "reviewStatus": "draft"
+          "reviewStatus": "released"
         },
         {
           "type": "concept",
@@ -8000,7 +8119,7 @@
         "8ceef420-8235-525a-9f7c-35ed503b83af"
       ],
       "extendedData": {
-        "treeOrder": 87
+        "treeOrder": 88
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -8015,7 +8134,7 @@
           "altText": "Five nodes form a house. Edges 1 through 6 go from node 1 to 2, 3 to 2, 4 to 3, 1 to 4, 3 to 5, and 5 to 4, respectively. The square loop follows edge 1 and goes against edges 2, 3 and 4. The roof loop follows edges 5, 6 and 3. Edges 4 and 6 enter node 4, and edge 3 leaves it.",
           "lang": "en",
           "license": "CC BY 4.0",
-          "reviewStatus": "draft"
+          "reviewStatus": "released"
         },
         {
           "type": "concept",
@@ -8086,7 +8205,7 @@
         "872326b4-4e60-59d5-be6e-7e46dd40c95c"
       ],
       "extendedData": {
-        "treeOrder": 88
+        "treeOrder": 89
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -8101,7 +8220,7 @@
           "altText": "Five nodes form a house. The thick solid edges 2, 3, 4 and 6 form a spanning tree, joining nodes 1, 4, 3 and 2 in order and attaching node 5 to node 4. Adding dashed edge 1 closes the square of edges 1, 2, 3 and 4. The second dashed edge, edge 5, closes the roof triangle of edges 3, 5 and 6.",
           "lang": "en",
           "license": "CC BY 4.0",
-          "reviewStatus": "draft"
+          "reviewStatus": "released"
         },
         {
           "type": "concept",
@@ -8144,7 +8263,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 89,
+        "treeOrder": 90,
         "vocabularySource": "/data/us_skillpilot_linear_algebra_u6b_deck.en.json"
       },
       "nodeKind": "memory"
@@ -8165,7 +8284,7 @@
         "42c9307e-3f57-5a10-adb2-056a04d1263d"
       ],
       "extendedData": {
-        "treeOrder": 90
+        "treeOrder": 91
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -8318,7 +8437,7 @@
         "079e5e62-0525-5a8c-96cb-4c7de9dd08d1"
       ],
       "extendedData": {
-        "treeOrder": 91
+        "treeOrder": 92
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -8454,7 +8573,7 @@
         "4913d74a-0d6a-585d-9cfa-156828bd6d0c"
       ],
       "extendedData": {
-        "treeOrder": 92
+        "treeOrder": 93
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -8515,7 +8634,7 @@
         "0340b3b5-2b1c-5663-86b5-0ae8033eb626"
       ],
       "extendedData": {
-        "treeOrder": 93
+        "treeOrder": 94
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -8601,7 +8720,7 @@
         "eea0eb22-f4bf-5795-becc-3bc6f0a08609"
       ],
       "extendedData": {
-        "treeOrder": 94
+        "treeOrder": 95
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -8685,7 +8804,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 95,
+        "treeOrder": 96,
         "vocabularySource": "/data/us_skillpilot_linear_algebra_part1_deck.en.json"
       },
       "nodeKind": "memory"
@@ -8707,7 +8826,7 @@
         "dac07628-86fb-5280-8764-a414cc136b59"
       ],
       "extendedData": {
-        "treeOrder": 96
+        "treeOrder": 97
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -8898,7 +9017,7 @@
       ],
       "requires": [],
       "extendedData": {
-        "treeOrder": 97
+        "treeOrder": 98
       },
       "resourceLinks": [
         {
@@ -8927,7 +9046,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 98
+        "treeOrder": 99
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -8985,7 +9104,7 @@
       ],
       "requires": [],
       "extendedData": {
-        "treeOrder": 99
+        "treeOrder": 100
       },
       "resourceLinks": [
         {
@@ -9023,7 +9142,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 100
+        "treeOrder": 101
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -9070,7 +9189,7 @@
         "1f688a50-a204-52e7-97df-f402b10830e5"
       ],
       "extendedData": {
-        "treeOrder": 101
+        "treeOrder": 102
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -9131,7 +9250,7 @@
         "5f240566-e802-56df-8a49-cb317cf5b360"
       ],
       "extendedData": {
-        "treeOrder": 102
+        "treeOrder": 103
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -9192,7 +9311,7 @@
         "eea0eb22-f4bf-5795-becc-3bc6f0a08609"
       ],
       "extendedData": {
-        "treeOrder": 103
+        "treeOrder": 104
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -9278,7 +9397,7 @@
         "78cd130e-e9fe-5f15-81f9-1291833533fe"
       ],
       "extendedData": {
-        "treeOrder": 104
+        "treeOrder": 105
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -9340,7 +9459,7 @@
         "eea0eb22-f4bf-5795-becc-3bc6f0a08609"
       ],
       "extendedData": {
-        "treeOrder": 105
+        "treeOrder": 106
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -9427,7 +9546,7 @@
         "42c9307e-3f57-5a10-adb2-056a04d1263d"
       ],
       "extendedData": {
-        "treeOrder": 106
+        "treeOrder": 107
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -9468,7 +9587,7 @@
           "altText": "On x and y axes, the line through the origin and the point a = (3, 1) is drawn. The vector b = (1, 3) points up from the origin. Its projection p = (1.8, 0.6) lies on the line. The error e runs from the tip of p to the tip of b, at a right angle to the line, and equals (-0.8, 2.4).",
           "lang": "en",
           "license": "CC BY 4.0",
-          "reviewStatus": "draft"
+          "reviewStatus": "released"
         }
       ]
     },
@@ -9489,7 +9608,7 @@
         "78cd130e-e9fe-5f15-81f9-1291833533fe"
       ],
       "extendedData": {
-        "treeOrder": 107
+        "treeOrder": 108
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -9551,7 +9670,7 @@
         "57b00a02-4d1c-5e73-85de-e8ad8a277a84"
       ],
       "extendedData": {
-        "treeOrder": 108
+        "treeOrder": 109
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -9635,7 +9754,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 109,
+        "treeOrder": 110,
         "vocabularySource": "/data/us_skillpilot_linear_algebra_u7_deck.en.json"
       },
       "nodeKind": "memory"
@@ -9655,7 +9774,7 @@
         "bd1ef377-6c4c-5364-afff-c2c8abc1821b"
       ],
       "extendedData": {
-        "treeOrder": 110
+        "treeOrder": 111
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -9809,7 +9928,7 @@
         "96f30cd1-5100-538d-8afb-34ce59bd8221"
       ],
       "extendedData": {
-        "treeOrder": 111
+        "treeOrder": 112
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -10003,7 +10122,7 @@
       ],
       "requires": [],
       "extendedData": {
-        "treeOrder": 112
+        "treeOrder": 113
       },
       "resourceLinks": [
         {
@@ -10041,7 +10160,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 113
+        "treeOrder": 114
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -10088,7 +10207,7 @@
         "9fe43b35-ead9-56c0-b51f-a49955ab9074"
       ],
       "extendedData": {
-        "treeOrder": 114
+        "treeOrder": 115
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -10200,7 +10319,7 @@
         "228639dc-0c39-5266-a6ea-7ac250441d83"
       ],
       "extendedData": {
-        "treeOrder": 115
+        "treeOrder": 116
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -10319,7 +10438,7 @@
           "altText": "The line b equals 1 plus t fits the points (0, minus 1), (1, 3), (2, 5) and (5, 5). At the four t values its heights are 1, 2, 3 and 6. The vertical segments show signed errors of minus 2, 1, 2 and minus 1. Squaring and adding them gives 10, the smallest sum for any line.",
           "lang": "en",
           "license": "CC BY 4.0",
-          "reviewStatus": "draft"
+          "reviewStatus": "released"
         }
       ]
     },
@@ -10338,7 +10457,7 @@
         "00a19968-f0d5-5e88-9aa1-3593075692ac"
       ],
       "extendedData": {
-        "treeOrder": 116
+        "treeOrder": 117
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -10452,7 +10571,7 @@
         "d02a25f0-ee57-5556-b8f5-815566cbaa6a"
       ],
       "extendedData": {
-        "treeOrder": 117
+        "treeOrder": 118
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -10513,7 +10632,7 @@
         "f650ceda-a170-571f-9c78-655ab9821d96"
       ],
       "extendedData": {
-        "treeOrder": 118
+        "treeOrder": 119
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -10600,7 +10719,7 @@
         "228639dc-0c39-5266-a6ea-7ac250441d83"
       ],
       "extendedData": {
-        "treeOrder": 119
+        "treeOrder": 120
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -10658,7 +10777,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 120,
+        "treeOrder": 121,
         "vocabularySource": "/data/us_skillpilot_linear_algebra_u8_deck.en.json"
       },
       "nodeKind": "memory"
@@ -10678,7 +10797,7 @@
         "d7420c0d-a0b1-547f-aadb-55047cc51350"
       ],
       "extendedData": {
-        "treeOrder": 121
+        "treeOrder": 122
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -10868,7 +10987,7 @@
         "7c59107d-6dfb-596a-9d7c-9532891b36ed"
       ],
       "extendedData": {
-        "treeOrder": 122
+        "treeOrder": 123
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -11061,7 +11180,7 @@
       ],
       "requires": [],
       "extendedData": {
-        "treeOrder": 123
+        "treeOrder": 124
       },
       "resourceLinks": [
         {
@@ -11108,7 +11227,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 124
+        "treeOrder": 125
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -11155,7 +11274,7 @@
         "8d30c055-e9cc-5242-bf1c-163a5c334e95"
       ],
       "extendedData": {
-        "treeOrder": 125
+        "treeOrder": 126
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -11268,7 +11387,7 @@
         "eeefb5a0-a3c1-5b74-b040-be4a591c2a99"
       ],
       "extendedData": {
-        "treeOrder": 126
+        "treeOrder": 127
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -11355,7 +11474,7 @@
         "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312"
       ],
       "extendedData": {
-        "treeOrder": 127
+        "treeOrder": 128
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -11441,7 +11560,7 @@
         "7ace2a94-4e1c-5263-bd4e-0fac768a3b93"
       ],
       "extendedData": {
-        "treeOrder": 128
+        "treeOrder": 129
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -11554,7 +11673,7 @@
         "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34"
       ],
       "extendedData": {
-        "treeOrder": 129
+        "treeOrder": 130
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -11640,7 +11759,7 @@
         "dbad4786-edc2-5056-a590-97dda2f80606"
       ],
       "extendedData": {
-        "treeOrder": 130
+        "treeOrder": 131
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -11700,7 +11819,7 @@
         "549c406b-7dfc-547f-b9d7-1aaae650706c"
       ],
       "extendedData": {
-        "treeOrder": 131
+        "treeOrder": 132
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -11760,7 +11879,7 @@
         "dbad4786-edc2-5056-a590-97dda2f80606"
       ],
       "extendedData": {
-        "treeOrder": 132
+        "treeOrder": 133
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -11775,7 +11894,7 @@
           "altText": "On x and y axes, the parallelogram with the corners (0, 0), (5, 1), (6, 3) and (1, 2) is drawn from the edges (5, 1) and (1, 2). Its area is 9, the determinant 5 times 2 minus 1 times 1. The diagonal from (5, 1) to (1, 2) cuts it into two triangles of area 9/2 each.",
           "lang": "en",
           "license": "CC BY 4.0",
-          "reviewStatus": "draft"
+          "reviewStatus": "released"
         },
         {
           "type": "concept",
@@ -11844,7 +11963,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 133,
+        "treeOrder": 134,
         "vocabularySource": "/data/us_skillpilot_linear_algebra_u9_deck.en.json"
       },
       "nodeKind": "memory"
@@ -11865,7 +11984,7 @@
         "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34"
       ],
       "extendedData": {
-        "treeOrder": 134
+        "treeOrder": 135
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -12074,7 +12193,7 @@
         "1e83de1e-9574-5e17-8e49-45a9adb7225a"
       ],
       "extendedData": {
-        "treeOrder": 135
+        "treeOrder": 136
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -12291,7 +12410,7 @@
       ],
       "requires": [],
       "extendedData": {
-        "treeOrder": 136
+        "treeOrder": 137
       },
       "resourceLinks": [
         {
@@ -12329,7 +12448,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 137
+        "treeOrder": 138
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -12376,7 +12495,7 @@
         "96f30cd1-5100-538d-8afb-34ce59bd8221"
       ],
       "extendedData": {
-        "treeOrder": 138
+        "treeOrder": 139
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -12391,7 +12510,7 @@
           "altText": "The matrix with rows (6, 1) and (minus 12, minus 1) sends (1, minus 3) to (3, minus 9) on the same line, with eigenvalue 3. It sends (1, minus 4) to (2, minus 8) on the same line, with eigenvalue 2. It sends (0, 1) to (1, minus 1), off its line. A matrix multiplies an eigenvector by its eigenvalue. A negative eigenvalue reverses its direction and a zero eigenvalue sends it to the zero vector.",
           "lang": "en",
           "license": "CC BY 4.0",
-          "reviewStatus": "draft"
+          "reviewStatus": "released"
         },
         {
           "type": "concept",
@@ -12463,7 +12582,7 @@
         "dbad4786-edc2-5056-a590-97dda2f80606"
       ],
       "extendedData": {
-        "treeOrder": 139
+        "treeOrder": 140
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -12549,7 +12668,7 @@
         "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47"
       ],
       "extendedData": {
-        "treeOrder": 140
+        "treeOrder": 141
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -12635,7 +12754,7 @@
         "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47"
       ],
       "extendedData": {
-        "treeOrder": 141
+        "treeOrder": 142
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -12695,7 +12814,7 @@
         "28654f60-be3f-51e6-aeec-0d35aa63bb07"
       ],
       "extendedData": {
-        "treeOrder": 142
+        "treeOrder": 143
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -12781,7 +12900,7 @@
         "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc"
       ],
       "extendedData": {
-        "treeOrder": 143
+        "treeOrder": 144
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -12867,7 +12986,7 @@
         "c5edbcd4-7568-569a-9981-682d356c0f13"
       ],
       "extendedData": {
-        "treeOrder": 144
+        "treeOrder": 145
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -12927,7 +13046,7 @@
         "c2835cd9-1fa9-572f-b063-16375517c62b"
       ],
       "extendedData": {
-        "treeOrder": 145
+        "treeOrder": 146
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -13011,7 +13130,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 146,
+        "treeOrder": 147,
         "vocabularySource": "/data/us_skillpilot_linear_algebra_u10_deck.en.json"
       },
       "nodeKind": "memory"
@@ -13032,7 +13151,7 @@
         "c2fc0019-59a7-5882-872b-7ecb5c5ee124"
       ],
       "extendedData": {
-        "treeOrder": 147
+        "treeOrder": 148
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -13101,7 +13220,7 @@
           "sections": [
             "Problem 5 (c)"
           ],
-          "description": "short answer of Problem 5 (c). Open it after your own attempt; it gives the wrong eigenvalue for the two vectors in the plane, so check them against what a projection does to a vector of its plane. From 18.06 Linear Algebra, Spring 2010, Gilbert Strang, MIT OpenCourseWare, licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).",
+          "description": "short answer of Problem 5 (c). Open it after your own attempt; one eigenvalue of the printed answer is wrong, so check every eigenvalue against what a projection does. From 18.06 Linear Algebra, Spring 2010, Gilbert Strang, MIT OpenCourseWare, licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).",
           "resourceType": "webpage",
           "title": "MIT 18.06 Final exam with solutions · Problem 5 (c)",
           "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/mit18_06s10_final_answers/"
@@ -13240,7 +13359,7 @@
         "c4be0896-3ff0-5d8e-b851-c8146ff8435c"
       ],
       "extendedData": {
-        "treeOrder": 148
+        "treeOrder": 149
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -13453,7 +13572,7 @@
         "c2fc0019-59a7-5882-872b-7ecb5c5ee124"
       ],
       "extendedData": {
-        "treeOrder": 149
+        "treeOrder": 150
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -13539,7 +13658,7 @@
         "c4be0896-3ff0-5d8e-b851-c8146ff8435c"
       ],
       "extendedData": {
-        "treeOrder": 150
+        "treeOrder": 151
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -13626,7 +13745,7 @@
         "1e83de1e-9574-5e17-8e49-45a9adb7225a"
       ],
       "extendedData": {
-        "treeOrder": 151
+        "treeOrder": 152
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -13710,7 +13829,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 152,
+        "treeOrder": 153,
         "vocabularySource": "/data/us_skillpilot_linear_algebra_part2_deck.en.json"
       },
       "nodeKind": "memory"
@@ -13732,7 +13851,7 @@
         "04845c0d-90f1-5270-bc21-0f587ff2a5e8"
       ],
       "extendedData": {
-        "treeOrder": 153
+        "treeOrder": 154
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -13902,7 +14021,7 @@
       "dimensionTags": { "phase": "Module" },
       "shortKey": "linear-algebra-part-3",
       "title": "Part III · Eigenvalues at work, the SVD and changes of basis",
-      "description": "Part III of the course, the part that puts eigenvalues and good bases to work: solve differential equations and find the steady states of Markov matrices, factor symmetric matrices and test positive definiteness, find the Jordan form and the singular value decomposition, describe linear transformations in chosen bases and change the basis, compress signals and use pseudoinverses, and compute with complex matrices, Fourier series and the FFT, in U11 to U15.",
+      "description": "Part III of the course, the part that puts eigenvalues and good bases to work: solve differential equations and find the steady states of Markov matrices, factor symmetric matrices and test positive definiteness, find the Jordan form and the singular value decomposition, describe linear transformations in chosen bases and change the basis, compress signals and use pseudoinverses, and compute with complex matrices, Fourier series and the FFT, in U11 to U15. Three integrating goals and the Part III exam link the units and close the part.",
       "type": "cluster",
       "semanticKind": "programStructure",
       "weight": 1,
@@ -13913,19 +14032,35 @@
         "b2960393-9679-56e7-8803-3d3056010a51",
         "37a275b6-7e31-5396-9e53-fe45ab88edc7",
         "e55e49e3-f9de-5fe1-8461-81012eaeb083",
-        "864ba1c6-4412-5295-a85c-6e57f4e05006"
+        "864ba1c6-4412-5295-a85c-6e57f4e05006",
+        "70d01dae-c0de-55d5-bd77-c2a2d77120ca",
+        "d2e4d5bd-9885-594f-9668-14a93ce7a592",
+        "ae0c2615-ca17-54bd-911f-55202d1046d8",
+        "ed84a79b-571a-50e2-980d-76dde86df192",
+        "ceabf136-8405-54d0-86e6-3e44b5e995fb"
       ],
       "requires": [],
       "extendedData": {
-        "treeOrder": 154
-      }
+        "treeOrder": 155
+      },
+      "resourceLinks": [
+        {
+          "type": "concept",
+          "resourceType": "video",
+          "title": "Lecture 32 · Quiz 3 review",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-32-quiz-3-review/",
+          "provider": "MIT OpenCourseWare",
+          "lang": "en",
+          "license": "CC BY-NC-SA 4.0"
+        }
+      ]
     },
     {
       "id": "40278126-380a-503d-b33d-69461ef8415b",
       "dimensionTags": { "phase": "Module" },
       "shortKey": "linear-algebra-part-3-opening",
       "title": "Start Part III",
-      "description": "The learner can state what Part III of the course builds towards and the plan of its units. Part III puts eigenvalues and good bases to work. It builds towards the singular value decomposition $A = U\\Sigma V^{\\mathrm T}$, which gives every matrix, square or rectangular, orthonormal bases of its four subspaces, and towards bases in which a matrix or a signal becomes simple, up to the Fourier basis and the fast Fourier transform. U11 solves systems of differential equations $\\frac{d\\mathbf{u}}{dt} = A\\mathbf{u}$ with eigenvalues and eigenvectors and with the matrix exponential $e^{At}$, after the facts of calculus that it uses, and finds the steady state of a Markov matrix. U12 shows that a symmetric matrix has real eigenvalues and perpendicular eigenvectors, factors it as $A = Q\\Lambda Q^{\\mathrm T}$, tests whether it is positive definite and reads the ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$. U13 decides whether two matrices are similar, finds the Jordan form of small matrices and factors every matrix as $A = U\\Sigma V^{\\mathrm T}$. U14 describes a linear transformation by its matrix in chosen bases, changes the basis, compresses a signal in a better basis and inverts matrices with left, right and pseudoinverses. U15 computes with complex numbers, vectors and matrices, shows that Hermitian matrices have real eigenvalues, expands a function in its Fourier series and multiplies by the Fourier matrix fast with the FFT. Each unit begins with its own opening and ends with its own closing tasks.",
+      "description": "The learner can state what Part III of the course builds towards, the plan of its units and what closes the part. Part III puts eigenvalues and good bases to work. It builds towards the singular value decomposition $A = U\\Sigma V^{\\mathrm T}$, which gives every matrix, square or rectangular, orthonormal bases of its four subspaces, and towards bases in which a matrix or a signal becomes simple, up to the Fourier basis and the fast Fourier transform. U11 solves systems of differential equations $\\frac{d\\mathbf{u}}{dt} = A\\mathbf{u}$ with eigenvalues and eigenvectors and with the matrix exponential $e^{At}$, after the facts of calculus that it uses, and finds the steady state of a Markov matrix. U12 shows that a symmetric matrix has real eigenvalues and perpendicular eigenvectors, factors it as $A = Q\\Lambda Q^{\\mathrm T}$, tests whether it is positive definite and reads the ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$. U13 decides whether two matrices are similar, finds the Jordan form of small matrices and factors every matrix as $A = U\\Sigma V^{\\mathrm T}$. U14 describes a linear transformation by its matrix in chosen bases, changes the basis, compresses a signal in a better basis and inverts matrices with left, right and pseudoinverses. U15 computes with complex numbers, vectors and matrices, shows that Hermitian matrices have real eigenvalues, expands a function in its Fourier series and multiplies by the Fourier matrix fast with the FFT. Each unit begins with its own opening and ends with its own closing tasks. Then three integrating goals ask what goes beyond one unit: how the eigenvalues and the singular values of a square matrix compare, and when its decomposition uses one orthogonal matrix; how the eigenvalues, also complex ones, decide the long run of differential and difference equations; and in which bases the matrix of a linear transformation, its inverse and its pseudoinverse are diagonal. The Part III exam checks these three links and closes the part. Like the closing tasks it asks backward, for a number, a vector, a matrix or a basis with a property, and for reasons in one sentence that name the objects of the task. After Part III the course ends with its final review, linked at the start of the course.",
       "type": "atomic",
       "semanticKind": "orientation",
       "weight": 1,
@@ -13935,9 +14070,37 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 155
+        "treeOrder": 156
       },
-      "nodeKind": "tutor"
+      "nodeKind": "tutor",
+      "resourceLinks": [
+        {
+          "type": "concept",
+          "provider": "MIT OpenCourseWare",
+          "lang": "en",
+          "license": "CC BY-NC-SA 4.0",
+          "sections": [
+            "00:07.930–04:40.460"
+          ],
+          "description": "review of Part III up to the third quiz · eigenvalues, also through shortcuts · differential equations · symmetric and positive definite matrices · similar matrices · the singular value decomposition · linear transformations are left to the final review; in this course they belong to Part III",
+          "resourceType": "webpage",
+          "title": "Lecture 32 · Quiz 3 review · lecture page",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-32-quiz-3-review/"
+        },
+        {
+          "type": "concept",
+          "provider": "MIT OpenCourseWare",
+          "lang": "en",
+          "license": "CC BY-NC-SA 4.0",
+          "sections": [
+            "00:07.930–04:40.460"
+          ],
+          "description": "review of Part III up to the third quiz · eigenvalues, also through shortcuts · differential equations · symmetric and positive definite matrices · similar matrices · the singular value decomposition · linear transformations are left to the final review; in this course they belong to Part III",
+          "resourceType": "video",
+          "title": "Lecture 32 · Quiz 3 review · 00:07.930–04:40.460",
+          "url": "https://www.youtube.com/watch?v=HgC1l_6ySkc&t=7s"
+        }
+      ]
     },
     {
       "id": "59134b59-0941-5d10-b1be-d343c6ba8b77",
@@ -13963,7 +14126,7 @@
       ],
       "requires": [],
       "extendedData": {
-        "treeOrder": 156
+        "treeOrder": 157
       },
       "resourceLinks": [
         {
@@ -14001,7 +14164,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 157
+        "treeOrder": 158
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -14072,7 +14235,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 158
+        "treeOrder": 159
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -14107,7 +14270,7 @@
         "c4be0896-3ff0-5d8e-b851-c8146ff8435c"
       ],
       "extendedData": {
-        "treeOrder": 159
+        "treeOrder": 160
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -14297,7 +14460,7 @@
         "c8f5b75c-f131-59d1-9ab7-19293ceb0310"
       ],
       "extendedData": {
-        "treeOrder": 160
+        "treeOrder": 161
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -14409,7 +14572,7 @@
         "c8f5b75c-f131-59d1-9ab7-19293ceb0310"
       ],
       "extendedData": {
-        "treeOrder": 161
+        "treeOrder": 162
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -14469,7 +14632,7 @@
         "28654f60-be3f-51e6-aeec-0d35aa63bb07"
       ],
       "extendedData": {
-        "treeOrder": 162
+        "treeOrder": 163
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -14608,7 +14771,7 @@
         "c4be0896-3ff0-5d8e-b851-c8146ff8435c"
       ],
       "extendedData": {
-        "treeOrder": 163
+        "treeOrder": 164
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -14718,7 +14881,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 164,
+        "treeOrder": 165,
         "vocabularySource": "/data/us_skillpilot_linear_algebra_u11_deck.en.json"
       },
       "nodeKind": "memory"
@@ -14739,7 +14902,7 @@
         "350ff224-daf5-5e61-89ca-733917cf3659"
       ],
       "extendedData": {
-        "treeOrder": 165
+        "treeOrder": 166
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -14779,7 +14942,7 @@
             "Problem 4 (b)",
             "Problem 4 (c)"
           ],
-          "description": "short answers of Problem 4 (b) and (c). Open them after your own attempt; in the last line of 4 (b) the part along the second eigenvector carries a plus sign, while the start written just before it needs a minus sign, so check the solution at the time $0$. From 18.06 Linear Algebra, Spring 2010, Gilbert Strang, MIT OpenCourseWare, licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).",
+          "description": "short answers of Problem 4 (b) and (c). Open them after your own attempt; in 4 (b) the last line of the printed answer does not agree with the start written just before it, so check the solution at the time $0$. From 18.06 Linear Algebra, Spring 2010, Gilbert Strang, MIT OpenCourseWare, licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).",
           "resourceType": "webpage",
           "title": "MIT 18.06 Final exam with solutions · Problem 4 (b) and (c)",
           "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/mit18_06s10_final_answers/"
@@ -14918,7 +15081,7 @@
         "f9aa65c8-7221-53d4-b9be-56419fe71eb1"
       ],
       "extendedData": {
-        "treeOrder": 166
+        "treeOrder": 167
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -15063,7 +15226,7 @@
       ],
       "requires": [],
       "extendedData": {
-        "treeOrder": 167
+        "treeOrder": 168
       },
       "resourceLinks": [
         {
@@ -15110,7 +15273,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 168
+        "treeOrder": 169
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -15183,7 +15346,7 @@
         "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc"
       ],
       "extendedData": {
-        "treeOrder": 169
+        "treeOrder": 170
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -15270,7 +15433,7 @@
         "c5edbcd4-7568-569a-9981-682d356c0f13"
       ],
       "extendedData": {
-        "treeOrder": 170
+        "treeOrder": 171
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -15357,7 +15520,7 @@
         "c2fc0019-59a7-5882-872b-7ecb5c5ee124"
       ],
       "extendedData": {
-        "treeOrder": 171
+        "treeOrder": 172
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -15418,7 +15581,7 @@
         "c2835cd9-1fa9-572f-b063-16375517c62b"
       ],
       "extendedData": {
-        "treeOrder": 172
+        "treeOrder": 173
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -15661,7 +15824,7 @@
         "68878913-a88e-5ff2-84ff-290d47629067"
       ],
       "extendedData": {
-        "treeOrder": 173
+        "treeOrder": 174
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -15676,7 +15839,7 @@
           "altText": "The ellipse is given by 7 x squared plus 28 x y plus 52 y squared equals 1. The grid uses equal scales. The teal arrow shows the long half-axis along (minus 7, 2), with eigenvalue 3 and length 1 over the square root of 3. The rust arrow shows the short half-axis along (2, 7), with eigenvalue 56 and length 1 over the square root of 56. The two directions are perpendicular.",
           "lang": "en",
           "license": "CC BY 4.0",
-          "reviewStatus": "draft"
+          "reviewStatus": "released"
         },
         {
           "type": "concept",
@@ -15745,7 +15908,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 174,
+        "treeOrder": 175,
         "vocabularySource": "/data/us_skillpilot_linear_algebra_u12_deck.en.json"
       },
       "nodeKind": "memory"
@@ -15766,7 +15929,7 @@
         "4603a52f-da4a-5b04-8282-0131cc1ee23c"
       ],
       "extendedData": {
-        "treeOrder": 175
+        "treeOrder": 176
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -15893,7 +16056,7 @@
         "3a806116-f7ac-5dee-943b-7588ba9d3b59"
       ],
       "extendedData": {
-        "treeOrder": 176
+        "treeOrder": 177
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -16111,7 +16274,7 @@
       ],
       "requires": [],
       "extendedData": {
-        "treeOrder": 177
+        "treeOrder": 178
       },
       "resourceLinks": [
         {
@@ -16149,7 +16312,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 178
+        "treeOrder": 179
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -16222,7 +16385,7 @@
         "c5edbcd4-7568-569a-9981-682d356c0f13"
       ],
       "extendedData": {
-        "treeOrder": 179
+        "treeOrder": 180
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -16308,7 +16471,7 @@
         "f68f1b8d-60e7-555a-bb34-580c7b49fd15"
       ],
       "extendedData": {
-        "treeOrder": 180
+        "treeOrder": 181
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -16394,7 +16557,7 @@
         "3a806116-f7ac-5dee-943b-7588ba9d3b59"
       ],
       "extendedData": {
-        "treeOrder": 181
+        "treeOrder": 182
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -16409,7 +16572,7 @@
           "altText": "The left panel shows two perpendicular unit vectors on the unit circle. The rust vector v one is (minus 7, minus 4) divided by the square root of 65. The teal vector v two is (4, minus 7) divided by the square root of 65. On the right, the circle maps to an ellipse drawn at one tenth of the scale of the left panel. The rust vector becomes the long half-axis of length 9 in the direction (1, 8). The teal vector becomes the perpendicular short half-axis of length 4 in the direction (8, minus 1).",
           "lang": "en",
           "license": "CC BY 4.0",
-          "reviewStatus": "draft"
+          "reviewStatus": "released"
         },
         {
           "type": "concept",
@@ -16533,7 +16696,7 @@
         "00c5180c-f41a-5a3e-84fa-65035cc042df"
       ],
       "extendedData": {
-        "treeOrder": 182
+        "treeOrder": 183
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -16643,7 +16806,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 183,
+        "treeOrder": 184,
         "vocabularySource": "/data/us_skillpilot_linear_algebra_u13_deck.en.json"
       },
       "nodeKind": "memory"
@@ -16663,7 +16826,7 @@
         "9e355811-8844-5b31-a4a7-f79d88dadf5b"
       ],
       "extendedData": {
-        "treeOrder": 184
+        "treeOrder": 185
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -16821,7 +16984,7 @@
         "099771da-10b1-57e1-9948-019c9341be2f"
       ],
       "extendedData": {
-        "treeOrder": 185
+        "treeOrder": 186
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -16848,7 +17011,7 @@
           "sections": [
             "Problem 3 (c)"
           ],
-          "description": "the three factors of the singular value decomposition of one two by two matrix, found in two steps. Parts (a) and (b) have complex eigenvalues and can be skipped here: part (a) fits after U15, the Fourier unit, which links it, and part (b) also needs the exponential of a complex number, which the course does not treat. Try it before you open the solutions. From 18.06 Linear Algebra, Spring 2010, Gilbert Strang, MIT OpenCourseWare, licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).",
+          "description": "the three factors of the singular value decomposition of one two by two matrix, found in two steps. Parts (a) and (b) can be skipped here: part (a) fits after U15, the Fourier unit, which links it, and part (b) needs a step that the course does not treat. Try it before you open the solutions. From 18.06 Linear Algebra, Spring 2010, Gilbert Strang, MIT OpenCourseWare, licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).",
           "resourceType": "webpage",
           "title": "MIT 18.06 Exam 3 · Problem 3 (c)",
           "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/mit18_06s10_exam3_s10/"
@@ -16861,7 +17024,7 @@
           "sections": [
             "Problem 3 (c)"
           ],
-          "description": "worked answer of Problem 3 (c). Open it after your own attempt. The posted solution writes $A\\mathbf{u}_i = \\sigma_i\\mathbf{v}_i$ where $A\\mathbf{v}_i = \\sigma_i\\mathbf{u}_i$ is meant. From 18.06 Linear Algebra, Spring 2010, Gilbert Strang, MIT OpenCourseWare, licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).",
+          "description": "worked answer of Problem 3 (c). Open it after your own attempt. One equation of the posted solution exchanges the roles of the two sets of singular vectors; check it against your own decomposition. From 18.06 Linear Algebra, Spring 2010, Gilbert Strang, MIT OpenCourseWare, licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).",
           "resourceType": "webpage",
           "title": "MIT 18.06 Exam 3 solutions · Problem 3 (c)",
           "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/mit18_06s10_exam3_s10_soln/"
@@ -17005,7 +17168,7 @@
       ],
       "requires": [],
       "extendedData": {
-        "treeOrder": 186
+        "treeOrder": 187
       },
       "resourceLinks": [
         {
@@ -17052,7 +17215,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 187
+        "treeOrder": 188
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -17151,7 +17314,7 @@
         "f650ceda-a170-571f-9c78-655ab9821d96"
       ],
       "extendedData": {
-        "treeOrder": 188
+        "treeOrder": 189
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -17265,7 +17428,7 @@
         "d7420c0d-a0b1-547f-aadb-55047cc51350"
       ],
       "extendedData": {
-        "treeOrder": 189
+        "treeOrder": 190
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -17560,7 +17723,7 @@
         "099771da-10b1-57e1-9948-019c9341be2f"
       ],
       "extendedData": {
-        "treeOrder": 190
+        "treeOrder": 191
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -17722,7 +17885,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 191,
+        "treeOrder": 192,
         "vocabularySource": "/data/us_skillpilot_linear_algebra_u14_deck.en.json"
       },
       "nodeKind": "memory"
@@ -17742,7 +17905,7 @@
         "c867d5d7-2d00-5a4d-88b7-eea861922b90"
       ],
       "extendedData": {
-        "treeOrder": 192
+        "treeOrder": 193
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -17913,7 +18076,7 @@
         "ba4e43fb-ca69-545c-b20d-5821e155e99c"
       ],
       "extendedData": {
-        "treeOrder": 193
+        "treeOrder": 194
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -18098,7 +18261,7 @@
       ],
       "requires": [],
       "extendedData": {
-        "treeOrder": 194
+        "treeOrder": 195
       },
       "resourceLinks": [
         {
@@ -18136,7 +18299,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 195
+        "treeOrder": 196
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -18209,7 +18372,7 @@
         "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc"
       ],
       "extendedData": {
-        "treeOrder": 196
+        "treeOrder": 197
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -18347,7 +18510,7 @@
         "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1"
       ],
       "extendedData": {
-        "treeOrder": 197
+        "treeOrder": 198
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -18460,7 +18623,7 @@
         "68878913-a88e-5ff2-84ff-290d47629067"
       ],
       "extendedData": {
-        "treeOrder": 198
+        "treeOrder": 199
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -18546,7 +18709,7 @@
         "d7420c0d-a0b1-547f-aadb-55047cc51350"
       ],
       "extendedData": {
-        "treeOrder": 199
+        "treeOrder": 200
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -18685,7 +18848,7 @@
         "4162f580-d1b3-5818-9123-099029c9750e"
       ],
       "extendedData": {
-        "treeOrder": 200
+        "treeOrder": 201
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -18823,7 +18986,7 @@
         "ac1720f0-c992-592b-83d2-79caf49217d8"
       ],
       "extendedData": {
-        "treeOrder": 201
+        "treeOrder": 202
       },
       "nodeKind": "tutor",
       "resourceLinks": [
@@ -18959,7 +19122,7 @@
       "contains": [],
       "requires": [],
       "extendedData": {
-        "treeOrder": 202,
+        "treeOrder": 203,
         "vocabularySource": "/data/us_skillpilot_linear_algebra_u15_deck.en.json"
       },
       "nodeKind": "memory"
@@ -18979,7 +19142,7 @@
         "e67f23d0-1071-54cc-a792-6183efdd54db"
       ],
       "extendedData": {
-        "treeOrder": 203
+        "treeOrder": 204
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -19007,7 +19170,7 @@
           "sections": [
             "Problem 3 (a)"
           ],
-          "description": "the eigenvalues and eigenvectors of a real $2 \\times 2$ matrix, and a start written as a combination of the eigenvectors. Try it before you open the solutions. Part (b) also needs the exponential of a complex number, which the course does not treat, and part (c) belongs to U13. From 18.06 Linear Algebra, Spring 2010, Gilbert Strang, MIT OpenCourseWare, licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).",
+          "description": "the eigenvalues and eigenvectors of a real $2 \\times 2$ matrix, and a start written as a combination of the eigenvectors. Try it before you open the solutions. Part (b) needs a step that the course does not treat, and part (c) belongs to U13. From 18.06 Linear Algebra, Spring 2010, Gilbert Strang, MIT OpenCourseWare, licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).",
           "resourceType": "webpage",
           "title": "MIT 18.06 Exam 3 · Problem 3 (a)",
           "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/mit18_06s10_exam3_s10/"
@@ -19046,14 +19209,14 @@
           "sections": [
             "Problem 5 (b)"
           ],
-          "description": "short answer of Problem 5 (b). Open it after your own attempt. The answer writes the eigenvalues with powers of $e$; the course checks the same numbers by multiplication. From 18.06 Linear Algebra, Spring 2010, Gilbert Strang, MIT OpenCourseWare, licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).",
+          "description": "short answer of Problem 5 (b). Open it after your own attempt. The answer is written with powers of $e$; the course checks such numbers by multiplication. From 18.06 Linear Algebra, Spring 2010, Gilbert Strang, MIT OpenCourseWare, licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).",
           "resourceType": "webpage",
           "title": "MIT 18.06 Final exam with solutions · Problem 5 (b)",
           "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/mit18_06s10_final_answers/"
         }
       ],
       "examData": {
-        "reviewStatus": "draft",
+        "reviewStatus": "released",
         "coveredGoalIds": [
           "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1",
           "382c60b6-1f7e-51ce-b7d8-b999fd4288c2",
@@ -19184,7 +19347,7 @@
         "20884d6a-05a0-536f-9ed2-dd489c04d09b"
       ],
       "extendedData": {
-        "treeOrder": 204
+        "treeOrder": 205
       },
       "nodeKind": "exam",
       "resourceLinks": [
@@ -19203,7 +19366,7 @@
         }
       ],
       "examData": {
-        "reviewStatus": "draft",
+        "reviewStatus": "released",
         "coveredGoalIds": [
           "4162f580-d1b3-5818-9123-099029c9750e",
           "ac1720f0-c992-592b-83d2-79caf49217d8",
@@ -19314,6 +19477,403 @@
               "id": "fft-reason",
               "points": 1,
               "description": "Say that the split needs an even size $n = 2m$ because the even-numbered and the odd-numbered components must form two vectors of size $m$ with $w_n^2 = w_m$, and that it repeats down to size $1$ exactly for the powers $n = 2^{\\ell}$, because then every size on the way is even. Both parts are needed."
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "70d01dae-c0de-55d5-bd77-c2a2d77120ca",
+      "dimensionTags": { "phase": "Module" },
+      "shortKey": "linear-algebra-part-3-eigenvalues-singular-values",
+      "title": "Compare the eigenvalues and the singular values of a square matrix",
+      "description": "The learner can compare the eigenvalues and the singular values of a real square matrix: show that every real eigenvalue lies in size between the smallest and the largest singular value and that both have the same product in size, decide with these two facts which numbers can be the eigenvalues and the singular values of one $2 \\times 2$ matrix, and say exactly when a singular value decomposition uses one orthogonal matrix on both sides. Let $A$ be a real $n \\times n$ matrix. Count also the zero eigenvalues of $A^{\\mathrm T}A$, as the full decomposition of U13 does, so that $A$ has $n$ singular values $\\sigma_1 \\geq \\sigma_2 \\geq \\dots \\geq \\sigma_n \\geq 0$; the smallest is $0$ exactly when $A$ is singular. By the stretching of U13, a vector $\\mathbf{x} = c_1\\mathbf{v}_1 + \\dots + c_n\\mathbf{v}_n$ has\n\n$$\n\\lVert A\\mathbf{x}\\rVert^2 = c_1^2\\sigma_1^2 + \\dots + c_n^2\\sigma_n^2\n$$\n\nso $\\sigma_n\\lVert\\mathbf{x}\\rVert \\leq \\lVert A\\mathbf{x}\\rVert \\leq \\sigma_1\\lVert\\mathbf{x}\\rVert$: no vector is stretched by more than $\\sigma_1$ or by less than $\\sigma_n$. If $A\\mathbf{x} = \\lambda\\mathbf{x}$ for a real number $\\lambda$ and a real vector $\\mathbf{x} \\neq \\mathbf{0}$, then $\\lVert A\\mathbf{x}\\rVert = \\lvert\\lambda\\rvert\\,\\lVert\\mathbf{x}\\rVert$, and dividing by $\\lVert\\mathbf{x}\\rVert$ gives\n\n$$\n\\sigma_n \\leq \\lvert\\lambda\\rvert \\leq \\sigma_1\n$$\n\nfor every real eigenvalue of every real square matrix. The products agree in size: when all $n$ eigenvalues are real, counted as often as they repeat, $\\det A = \\lambda_1\\lambda_2\\cdots\\lambda_n$ (U10), and $\\lvert\\det A\\rvert = \\sigma_1\\sigma_2\\cdots\\sigma_n$ (U13), so $\\lvert\\lambda_1\\lambda_2\\cdots\\lambda_n\\rvert = \\sigma_1\\sigma_2\\cdots\\sigma_n$. For a $2 \\times 2$ matrix two facts of U13, that $\\sigma_1^2 + \\sigma_2^2$ is the sum of the squares of the four entries and that $\\sigma_1\\sigma_2 = \\lvert\\det A\\rvert$, give the singular values without $A^{\\mathrm T}A$: $(\\sigma_1 + \\sigma_2)^2$ and $(\\sigma_1 - \\sigma_2)^2$ are that sum plus and minus $2\\lvert\\det A\\rvert$.\n\n**Equal or not.** For a real symmetric matrix the two lists agree: $A = Q\\Lambda Q^{\\mathrm T}$ gives $A^{\\mathrm T}A = Q\\Lambda^2Q^{\\mathrm T}$, so the singular values are the sizes $\\lvert\\lambda_i\\rvert$, with $\\mathbf{v}_i = \\mathbf{q}_i$ and $\\mathbf{u}_i = \\mathbf{q}_i$ or $-\\mathbf{q}_i$ by the sign of $\\lambda_i$, as in U13. For a matrix that is not symmetric the singular values are in general not the sizes of the eigenvalues. So numbers that break one of the two facts cannot be the eigenvalues and the singular values of one matrix. For $2 \\times 2$ matrices the two facts are also enough: an upper triangular matrix $\\begin{bmatrix} \\lambda_1 & t \\\\ 0 & \\lambda_2 \\end{bmatrix}$ has the eigenvalues $\\lambda_1$ and $\\lambda_2$ (U10), $\\sigma_1\\sigma_2 = \\lvert\\lambda_1\\lambda_2\\rvert$ and $\\sigma_1^2 + \\sigma_2^2 = \\lambda_1^2 + \\lambda_2^2 + t^2$. When given numbers $\\sigma_1 \\geq \\sigma_2$ have the product $\\lvert\\lambda_1\\lambda_2\\rvert$ and both $\\lvert\\lambda_1\\rvert$ and $\\lvert\\lambda_2\\rvert$ lie between them, then $t^2 = \\sigma_1^2 + \\sigma_2^2 - \\lambda_1^2 - \\lambda_2^2$ is not negative, because with $\\lambda_2^2 = \\frac{\\sigma_1^2\\sigma_2^2}{\\lambda_1^2}$ it equals $-\\frac{(\\lambda_1^2 - \\sigma_2^2)(\\lambda_1^2 - \\sigma_1^2)}{\\lambda_1^2}$, and the sum of the squares and the product fix the two singular values of a $2 \\times 2$ matrix. For larger matrices the two facts are necessary but not enough, and the course does not treat the further conditions.\n\n**One orthogonal matrix on both sides.** If a real square matrix has $A = U\\Sigma U^{\\mathrm T}$ with an orthogonal $U$ and a diagonal $\\Sigma$ with the entries $\\sigma_i \\geq 0$, then $A^{\\mathrm T} = U\\Sigma^{\\mathrm T}U^{\\mathrm T} = A$, so $A$ is symmetric, and $AU = U\\Sigma$ makes the columns of $U$ eigenvectors with the eigenvalues $\\sigma_i \\geq 0$, so $A$ is positive semidefinite (U12). Conversely, a positive semidefinite $A = Q\\Lambda Q^{\\mathrm T}$ with its eigenvalues ordered from the largest down is already a singular value decomposition with $U = V = Q$. So a real square matrix has a singular value decomposition with $U = V$ exactly when it is symmetric and positive semidefinite. A symmetric matrix with a negative eigenvalue has none, also where two of its singular values are equal and its singular vectors are not fixed. For a symmetric $S$ with the smallest eigenvalue $\\lambda_{\\min}$, the matrix $S + \\mu I$ has the eigenvalues $\\lambda_i + \\mu$ with the same eigenvectors (U10), so it has such a decomposition exactly when $\\mu \\geq -\\lambda_{\\min}$.\n\nFor example, $A = \\begin{bmatrix} -11 & -1 \\\\ 6 & -6 \\end{bmatrix}$ has the trace $-17$ and the determinant $66 + 6 = 72$, so $\\lambda^2 + 17\\lambda + 72 = (\\lambda + 8)(\\lambda + 9) = 0$ and the eigenvalues are $-8$ and $-9$. The squares of its entries add up to $121 + 1 + 36 + 36 = 194$ and $\\lvert\\det A\\rvert = 72$, so $(\\sigma_1 + \\sigma_2)^2 = 194 + 144 = 338$ and $(\\sigma_1 - \\sigma_2)^2 = 194 - 144 = 50$: $\\sigma_1 + \\sigma_2 = 13\\sqrt{2}$, $\\sigma_1 - \\sigma_2 = 5\\sqrt{2}$, so $\\sigma_1 = 9\\sqrt{2}$ and $\\sigma_2 = 4\\sqrt{2}$. Indeed $32 \\leq 64 \\leq 81 \\leq 162$ compares the squares, so $4\\sqrt{2} \\leq 8 \\leq 9 \\leq 9\\sqrt{2}$, and $8 \\cdot 9 = 72 = 9\\sqrt{2} \\cdot 4\\sqrt{2}$. Backward, no $2 \\times 2$ matrix has the singular values $9\\sqrt{2}$ and $4\\sqrt{2}$ and the eigenvalues $4$ and $18$: the products agree, $72 = 72$, but $18^2 = 324$ is larger than $\\sigma_1^2 = 162$. None has the eigenvalues $6$ and $10$ either, because $60 \\neq 72$. The real numbers that can be an eigenvalue of such a matrix are exactly those with $32 \\leq \\lambda^2 \\leq 162$, each with the partner $\\pm\\frac{72}{\\lambda}$. For the eigenvalues $-9$ and $-8$ the triangular form needs $t^2 = 162 + 32 - 81 - 64 = 49$, so $\\begin{bmatrix} -9 & 7 \\\\ 0 & -8 \\end{bmatrix}$, or $t = -7$, has the same singular values as $A$. Next, $S = \\begin{bmatrix} 16 & 15 \\\\ 15 & 0 \\end{bmatrix}$ has the trace $16$ and the determinant $-225$, so $\\lambda^2 - 16\\lambda - 225 = (\\lambda - 25)(\\lambda + 9) = 0$, with the eigenvectors $(5, 3)$ for $25$ and $(3, -5)$ for $-9$. Its singular values are $25$ and $9$, with $\\mathbf{u} = -\\mathbf{v}$ on the line through $(3, -5)$, so its decomposition needs two different orthogonal matrices. The matrix $S + \\mu I$ has the eigenvalues $25 + \\mu$ and $\\mu - 9$, so it has a singular value decomposition with $U = V$ exactly when $\\mu \\geq 9$. At $\\mu = 9$ it is $\\begin{bmatrix} 25 & 15 \\\\ 15 & 9 \\end{bmatrix}$, positive semidefinite and singular, with the singular values $34$ and $0$. At $\\mu = -8$ its eigenvalues are $17$ and $-17$, so both singular values are $17$ and the singular vectors are not fixed, but it has a negative eigenvalue, so it still has no decomposition with $U = V$.",
+      "type": "atomic",
+      "semanticKind": "curricularAtomic",
+      "weight": 1,
+      "tags": [],
+      "contains": [],
+      "requires": [
+        "099771da-10b1-57e1-9948-019c9341be2f"
+      ],
+      "extendedData": {
+        "treeOrder": 206
+      },
+      "nodeKind": "tutor",
+      "resourceLinks": [
+        {
+          "type": "concept",
+          "provider": "MIT OpenCourseWare",
+          "lang": "en",
+          "license": "CC BY-NC-SA 4.0",
+          "sections": [
+            "33:54.040–38:36.720"
+          ],
+          "description": "a singular value decomposition given in pieces · a negative number in the middle factor is no singular value · a zero singular value and what it says about the rank and the nullspace · the subspaces read from the factors",
+          "resourceType": "webpage",
+          "title": "Lecture 32 · Quiz 3 review · lecture page",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-32-quiz-3-review/"
+        },
+        {
+          "type": "concept",
+          "provider": "MIT OpenCourseWare",
+          "lang": "en",
+          "license": "CC BY-NC-SA 4.0",
+          "sections": [
+            "33:54.040–38:36.720"
+          ],
+          "description": "a singular value decomposition given in pieces · a negative number in the middle factor is no singular value · a zero singular value and what it says about the rank and the nullspace · the subspaces read from the factors",
+          "resourceType": "video",
+          "title": "Lecture 32 · Quiz 3 review · 33:54.040–38:36.720",
+          "url": "https://www.youtube.com/watch?v=HgC1l_6ySkc&t=2034s"
+        },
+        {
+          "type": "concept",
+          "provider": "MIT OpenCourseWare",
+          "lang": "en",
+          "license": "CC BY-NC-SA 4.0",
+          "sections": [
+            "38:47.800–42:03.090"
+          ],
+          "description": "true or false about a matrix that is symmetric and orthogonal · real eigenvalues from the symmetry · the size of an eigenvalue of an orthogonal matrix from the lengths on both sides of the eigenvalue equation",
+          "resourceType": "webpage",
+          "title": "Lecture 32 · Quiz 3 review · lecture page",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-32-quiz-3-review/"
+        },
+        {
+          "type": "concept",
+          "provider": "MIT OpenCourseWare",
+          "lang": "en",
+          "license": "CC BY-NC-SA 4.0",
+          "sections": [
+            "38:47.800–42:03.090"
+          ],
+          "description": "true or false about a matrix that is symmetric and orthogonal · real eigenvalues from the symmetry · the size of an eigenvalue of an orthogonal matrix from the lengths on both sides of the eigenvalue equation",
+          "resourceType": "video",
+          "title": "Lecture 32 · Quiz 3 review · 38:47.800–42:03.090",
+          "url": "https://www.youtube.com/watch?v=HgC1l_6ySkc&t=2327s"
+        }
+      ]
+    },
+    {
+      "id": "d2e4d5bd-9885-594f-9668-14a93ce7a592",
+      "dimensionTags": { "phase": "Module" },
+      "shortKey": "linear-algebra-part-3-long-run",
+      "title": "Decide the long run of $d\\mathbf{u}/dt = A\\mathbf{u}$ and of $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ from the eigenvalues, also complex ones",
+      "description": "The learner can decide from the eigenvalues of a real matrix whether the solutions of $\\frac{d\\mathbf{u}}{dt} = A\\mathbf{u}$ and of $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ decay, stay bounded or grow, also when the eigenvalues are complex, and decide it for a real $2 \\times 2$ matrix from its trace and its determinant. Let the real $n \\times n$ matrix $A$ have $n$ independent eigenvectors $\\mathbf{x}_1, \\dots, \\mathbf{x}_n$, real or complex (U15), with the eigenvalues $\\lambda_1, \\dots, \\lambda_n$. A start $c_1\\mathbf{x}_1 + \\dots + c_n\\mathbf{x}_n$ gives, as in U10 and U11,\n\n$$\n\\mathbf{u}_k = c_1\\lambda_1^k\\mathbf{x}_1 + \\dots + c_n\\lambda_n^k\\mathbf{x}_n, \\qquad \\mathbf{u}(t) = c_1e^{\\lambda_1t}\\mathbf{x}_1 + \\dots + c_ne^{\\lambda_nt}\\mathbf{x}_n\n$$\n\nBecause the eigenvectors are independent, the numbers $c_j\\lambda_j^k$ are the coordinates of $\\mathbf{u}_k$ in the basis $\\mathbf{x}_1, \\dots, \\mathbf{x}_n$, so $\\mathbf{u}_k$ shrinks to $\\mathbf{0}$ exactly when each of them does, and it grows without bound when one of them does. **Powers.** For every complex number, $\\lvert\\lambda^k\\rvert = \\lvert\\lambda\\rvert^k$, because $\\lvert zw\\rvert = \\lvert z\\rvert\\lvert w\\rvert$ (U15). So a coordinate $c_j\\lambda_j^k$ with $c_j \\neq 0$ shrinks to $0$ when $\\lvert\\lambda_j\\rvert < 1$, keeps the size $\\lvert c_j\\rvert$ when $\\lvert\\lambda_j\\rvert = 1$ and grows like $\\lvert\\lambda_j\\rvert^k$ when $\\lvert\\lambda_j\\rvert > 1$: every solution of $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ decays exactly when every eigenvalue, real or complex, has $\\lvert\\lambda\\rvert < 1$. **Differential equations.** As U11 states, the real part decides: every solution of $\\frac{d\\mathbf{u}}{dt} = A\\mathbf{u}$ decays exactly when every eigenvalue has a negative real part, an eigenvalue with a positive real part makes solutions grow, and the imaginary parts only make the solutions turn. The two tests differ: the powers ask for the size of $\\lambda$, the differential equation for its real part.\n\n**Real matrices.** A real matrix has its eigenvalues that are not real in conjugate pairs $\\lambda$, $\\bar\\lambda$, with conjugate eigenvectors $\\mathbf{x}$, $\\bar{\\mathbf{x}}$ (U15). A real start has conjugate weights $\\gamma$ and $\\bar\\gamma$ on them, so the two parts $\\gamma\\lambda^k\\mathbf{x}$ and $\\bar\\gamma\\bar\\lambda^k\\bar{\\mathbf{x}}$ are conjugate and their sum is real; so is every $A^k\\mathbf{u}_0$ of a real start, as multiplying real numbers shows. For a real $2 \\times 2$ matrix with the trace $\\tau$ and the determinant $\\delta$, completing the square in $\\lambda^2 - \\tau\\lambda + \\delta = 0$ gives $\\left(\\lambda - \\frac{\\tau}{2}\\right)^2 = \\frac{\\tau^2}{4} - \\delta$, so the eigenvalues are not real exactly when $\\tau^2 < 4\\delta$ (U10, U15). Then they are $a \\pm bi$ with $b \\neq 0$, their sum is $\\tau = 2a$, and their product is\n\n$$\n\\delta = \\lambda\\bar\\lambda = a^2 + b^2 = \\lvert\\lambda\\rvert^2\n$$\n\nSo for a real $2 \\times 2$ matrix whose eigenvalues are not real, the solutions of $\\frac{d\\mathbf{u}}{dt} = A\\mathbf{u}$ decay exactly when $\\tau < 0$, and those of $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ decay exactly when $\\delta < 1$. With real eigenvalues the tests of U10 and U11 apply to each of the two numbers. A matrix $B = M^{-1}AM$ that is similar to $A$ (U13) has the same eigenvalues and so the same long run: its powers $B^k = M^{-1}A^kM$ and its solutions $\\mathbf{v} = M^{-1}\\mathbf{u}$ of $\\frac{d\\mathbf{v}}{dt} = B\\mathbf{v}$ decay, stay bounded or grow exactly when those of $A$ do, although their lengths differ, because $M$ changes lengths.\n\nFor example, $A = \\begin{bmatrix} 1 & -5 \\\\ 1 & -3 \\end{bmatrix}$ has $\\tau = -2$ and $\\delta = -3 + 5 = 2$, so $(\\lambda + 1)^2 = 1 - 2 = -1$ and $\\lambda = -1 \\pm i$. The eigenvector for $-1 + i$ is $\\mathbf{x} = (5, 2 - i)$, because the first row of $A - \\lambda I$ gives $(2 - i)5 - 5(2 - i) = 0$, and the one for $-1 - i$ is $\\bar{\\mathbf{x}} = (5, 2 + i)$. Both real parts are $-1$, negative, so every solution of $\\frac{d\\mathbf{u}}{dt} = A\\mathbf{u}$ decays. But $\\lvert\\lambda\\rvert^2 = 1 + 1 = 2 = \\delta$, so $\\lvert\\lambda^k\\rvert = 2^{k/2}$, and every $\\mathbf{u}_k = A^k\\mathbf{u}_0$ with $\\mathbf{u}_0 \\neq \\mathbf{0}$ grows, since its two coordinates in the basis $\\mathbf{x}$, $\\bar{\\mathbf{x}}$ have the size $\\lvert\\gamma\\rvert 2^{k/2}$ with $\\gamma \\neq 0$. The matrix $\\frac{1}{2}A$ has the eigenvalues $\\frac{-1 \\pm i}{2}$ with $\\lvert\\lambda\\rvert^2 = \\frac{2}{4} = \\frac{1}{2} < 1$: its powers decay, and its differential equation decays too. For $sA$ with a real number $s$ the eigenvalues are $-s \\pm si$: the differential equation decays exactly when $s > 0$, and the powers decay exactly when $2s^2 < 1$.",
+      "type": "atomic",
+      "semanticKind": "curricularAtomic",
+      "weight": 1,
+      "tags": [],
+      "contains": [],
+      "requires": [
+        "c8f5b75c-f131-59d1-9ab7-19293ceb0310",
+        "382c60b6-1f7e-51ce-b7d8-b999fd4288c2",
+        "f68f1b8d-60e7-555a-bb34-580c7b49fd15"
+      ],
+      "extendedData": {
+        "treeOrder": 207
+      },
+      "nodeKind": "tutor",
+      "resourceLinks": [
+        {
+          "type": "concept",
+          "provider": "MIT OpenCourseWare",
+          "lang": "en",
+          "license": "CC BY-NC-SA 4.0",
+          "sections": [
+            "02:59.290–04:21.209"
+          ],
+          "description": "similar matrices · one transformation in two bases · the same eigenvalues · the same growth or decay of their powers · the powers of one from the powers of the other",
+          "resourceType": "webpage",
+          "title": "Lecture 32 · Quiz 3 review · lecture page",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-32-quiz-3-review/"
+        },
+        {
+          "type": "concept",
+          "provider": "MIT OpenCourseWare",
+          "lang": "en",
+          "license": "CC BY-NC-SA 4.0",
+          "sections": [
+            "02:59.290–04:21.209"
+          ],
+          "description": "similar matrices · one transformation in two bases · the same eigenvalues · the same growth or decay of their powers · the powers of one from the powers of the other",
+          "resourceType": "video",
+          "title": "Lecture 32 · Quiz 3 review · 02:59.290–04:21.209",
+          "url": "https://www.youtube.com/watch?v=HgC1l_6ySkc&t=179s"
+        },
+        {
+          "type": "concept",
+          "provider": "MIT OpenCourseWare",
+          "lang": "en",
+          "license": "CC BY-NC-SA 4.0",
+          "sections": [
+            "04:43.360–12:41.450"
+          ],
+          "description": "a differential equation with a $3 \\times 3$ matrix whose transpose is its negative · one zero and two imaginary eigenvalues · solutions that neither decay nor blow up · the time after which every solution comes back to its start",
+          "resourceType": "webpage",
+          "title": "Lecture 32 · Quiz 3 review · lecture page",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-32-quiz-3-review/"
+        },
+        {
+          "type": "concept",
+          "provider": "MIT OpenCourseWare",
+          "lang": "en",
+          "license": "CC BY-NC-SA 4.0",
+          "sections": [
+            "04:43.360–12:41.450"
+          ],
+          "description": "a differential equation with a $3 \\times 3$ matrix whose transpose is its negative · one zero and two imaginary eigenvalues · solutions that neither decay nor blow up · the time after which every solution comes back to its start",
+          "resourceType": "video",
+          "title": "Lecture 32 · Quiz 3 review · 04:43.360–12:41.450",
+          "url": "https://www.youtube.com/watch?v=HgC1l_6ySkc&t=283s"
+        }
+      ]
+    },
+    {
+      "id": "ae0c2615-ca17-54bd-911f-55202d1046d8",
+      "dimensionTags": { "phase": "Module" },
+      "shortKey": "linear-algebra-part-3-simplest-bases",
+      "title": "Find the matrix of a linear transformation in the bases that make it simplest",
+      "description": "The learner can find the bases in which the matrix of a linear transformation $T(\\mathbf{x}) = A\\mathbf{x}$, for a real matrix $A$, is diagonal: one basis of eigenvectors for the inputs and the outputs, which gives $\\Lambda$ when there are enough eigenvectors, or two orthonormal bases of singular vectors, which give $\\Sigma$ for every matrix, and the reversed bases, in which the inverse or the pseudoinverse has the diagonal matrix $\\Sigma^{-1}$ or $\\Sigma^+$. As in U14, column $j$ of the matrix of $T$ in an input basis and an output basis holds the output coordinates of $T$ applied to input basis vector $j$.\n\n**One basis.** For a square $A$ and one basis for inputs and outputs, the columns of an invertible $W$, the matrix of $T$ is $W^{-1}AW$, a matrix similar to $A$ (U14). It is diagonal exactly when the columns of $W$ are eigenvectors, and then it is $\\Lambda$, the diagonalization of U10. This needs $n$ independent eigenvectors: a matrix with a repeated eigenvalue and too few eigenvectors has no basis in which its matrix is diagonal, because $W^{-1}AW = D$ with a diagonal $D$ would make the $n$ columns of $W$ independent eigenvectors; U13 gives its Jordan form instead. A real matrix that is not symmetric has no complete orthonormal basis of eigenvectors (U12), so this $W$ is not orthogonal and $W^{-1}$ needs elimination. In this basis $T$ applied $k$ times has the matrix $\\Lambda^k$, and when $A$ is invertible its inverse has the matrix $\\Lambda^{-1}$.\n\n**Two bases.** For an $m \\times n$ matrix $A = U\\Sigma V^{\\mathrm T}$ of rank $r$, take the input basis $\\mathbf{v}_1, \\dots, \\mathbf{v}_n$ of $\\mathbf{R}^n$ and the output basis $\\mathbf{u}_1, \\dots, \\mathbf{u}_m$ of $\\mathbf{R}^m$. Then $A\\mathbf{v}_j = \\sigma_j\\mathbf{u}_j$ for $j \\leq r$ and $A\\mathbf{v}_j = \\mathbf{0}$ for $j > r$, so column $j$ of the matrix of $T$ holds $\\sigma_j$ in place $j$ for $j \\leq r$ and zeros elsewhere: the matrix is $\\Sigma$, with nonnegative entries in decreasing order. Because $U$ is orthogonal, the output coordinates of a vector $\\mathbf{y}$ are $U^{\\mathrm T}\\mathbf{y}$, and the same matrix is\n\n$$\nU^{-1}AV = U^{\\mathrm T}AV = \\Sigma\n$$\n\nThis works for every matrix, square or rectangular, with or without enough eigenvectors, and both bases are orthonormal, so coordinates are dot products. Changing the sign of one $\\mathbf{u}_j$ alone would change the sign of $\\sigma_j$ in the matrix; the decomposition keeps the entries nonnegative. Because the input basis and the output basis differ, $\\Sigma$ is in general not similar to $A$: its diagonal holds the singular values, not the eigenvalues. The rule of U14 that the matrices of one transformation are similar holds when one basis describes the inputs and the outputs. For the same reason $\\Sigma$ gives no powers: the output basis of the first step is not the input basis of the second. For a symmetric positive semidefinite matrix the two pictures meet, with $U = V = Q$ and $\\Sigma = \\Lambda$ (U13).\n\n**Reversed bases.** The pseudoinverse $A^+ = V\\Sigma^+U^{\\mathrm T}$ of U14 takes $\\mathbf{u}_j$ to $\\mathbf{v}_j/\\sigma_j$ for $j \\leq r$ and the other $\\mathbf{u}$’s to $\\mathbf{0}$. So in the input basis $\\mathbf{u}_1, \\dots, \\mathbf{u}_m$ and the output basis $\\mathbf{v}_1, \\dots, \\mathbf{v}_n$ its matrix is $V^{\\mathrm T}A^+U = \\Sigma^+$, the $n \\times m$ matrix with $\\frac{1}{\\sigma_1}, \\dots, \\frac{1}{\\sigma_r}$ in its first $r$ diagonal places and zeros elsewhere. For an invertible square $A$ this is $\\Sigma^{-1}$, and $A^{-1} = V\\Sigma^{-1}U^{\\mathrm T}$ needs no elimination.\n\nFor example, $B = \\begin{bmatrix} 4 & 15 \\\\ 0 & -4 \\end{bmatrix}$ has the eigenvalues $4$ and $-4$ with the eigenvectors $\\mathbf{w}_1 = (1, 0)$ and $\\mathbf{w}_2 = (15, -8)$; in this basis, which is not orthogonal, its matrix is $\\begin{bmatrix} 4 & 0 \\\\ 0 & -4 \\end{bmatrix}$. Its singular values follow from $16 + 225 + 16 = 257$ and $\\lvert\\det B\\rvert = 16$: $(\\sigma_1 + \\sigma_2)^2 = 289$ and $(\\sigma_1 - \\sigma_2)^2 = 225$, so $\\sigma_1 = 16$ and $\\sigma_2 = 1$. The matrix $B^{\\mathrm T}B = \\begin{bmatrix} 16 & 60 \\\\ 60 & 241 \\end{bmatrix}$ has the unit eigenvectors $\\mathbf{v}_1 = \\frac{1}{\\sqrt{17}}(1, 4)$ for $256$ and $\\mathbf{v}_2 = \\frac{1}{\\sqrt{17}}(4, -1)$ for $1$, and $B\\mathbf{v}_1 = \\frac{1}{\\sqrt{17}}(64, -16)$ and $B\\mathbf{v}_2 = \\frac{1}{\\sqrt{17}}(1, 4)$ give $\\mathbf{u}_1 = \\frac{1}{\\sqrt{17}}(4, -1)$ and $\\mathbf{u}_2 = \\frac{1}{\\sqrt{17}}(1, 4)$. In the input basis $\\mathbf{v}_1$, $\\mathbf{v}_2$ and the output basis $\\mathbf{u}_1$, $\\mathbf{u}_2$ the matrix of $T(\\mathbf{x}) = B\\mathbf{x}$ is\n\n$$\nU^{\\mathrm T}BV = \\frac{1}{17}\\begin{bmatrix} 4 & -1 \\\\ 1 & 4 \\end{bmatrix}\\begin{bmatrix} 4 & 15 \\\\ 0 & -4 \\end{bmatrix}\\begin{bmatrix} 1 & 4 \\\\ 4 & -1 \\end{bmatrix} = \\begin{bmatrix} 16 & 0 \\\\ 0 & 1 \\end{bmatrix}\n$$\n\nwith the trace $17$, not the trace $0$ of $B$: the two diagonal matrices of the same $T$ are not similar. In the reversed bases the inverse has the matrix $\\begin{bmatrix} \\frac{1}{16} & 0 \\\\ 0 & 1 \\end{bmatrix}$, and $B^{-1} = V\\Sigma^{-1}U^{\\mathrm T} = \\frac{1}{16}\\begin{bmatrix} 4 & 15 \\\\ 0 & -4 \\end{bmatrix}$, which here is $\\frac{1}{16}B$, because $B^2 = 16I$. The matrix $J = \\begin{bmatrix} 15 & -9 \\\\ 1 & 9 \\end{bmatrix}$ has the trace $24$ and the determinant $135 + 9 = 144$, so $(\\lambda - 12)^2 = 0$: the eigenvalue $12$ twice. $J - 12I$ has the rows $(3, -9)$ and $(1, -3)$ and rank one, so the eigenvectors of $J$ fill only the line through $(3, 1)$, and no basis makes its matrix diagonal. Its singular values follow from $225 + 81 + 1 + 81 = 388$ and $\\lvert\\det J\\rvert = 144$: $(\\sigma_1 + \\sigma_2)^2 = 676$ and $(\\sigma_1 - \\sigma_2)^2 = 100$, so $\\sigma_1 = 18$ and $\\sigma_2 = 8$. $J^{\\mathrm T}J = \\begin{bmatrix} 226 & -126 \\\\ -126 & 162 \\end{bmatrix}$ has the unit eigenvectors $\\mathbf{v}_1 = \\frac{1}{\\sqrt{130}}(9, -7)$ for $324$ and $\\mathbf{v}_2 = \\frac{1}{\\sqrt{130}}(7, 9)$ for $64$, and $J(9, -7) = (198, -54)$ and $J(7, 9) = (24, 88)$ give $\\mathbf{u}_1 = \\frac{1}{\\sqrt{130}}(11, -3)$ and $\\mathbf{u}_2 = \\frac{1}{\\sqrt{130}}(3, 11)$. In these two bases the matrix of $\\mathbf{x} \\mapsto J\\mathbf{x}$ is $\\begin{bmatrix} 18 & 0 \\\\ 0 & 8 \\end{bmatrix}$, with the trace $26$, not $24$. A zero row under $J$ gives a $3 \\times 2$ matrix $K$ with the same input basis, the output basis $(\\mathbf{u}_1, 0)$, $(\\mathbf{u}_2, 0)$, $(0, 0, 1)$ of $\\mathbf{R}^3$, whose last vector spans the left nullspace, and the $3 \\times 2$ matrix $\\Sigma_K$ with the rows $(18, 0)$, $(0, 8)$ and $(0, 0)$. In the reversed bases its pseudoinverse has the matrix $\\Sigma_K^+$ with the rows $(\\frac{1}{18}, 0, 0)$ and $(0, \\frac{1}{8}, 0)$, so $K^+ = \\begin{bmatrix} J^{-1} & \\mathbf{0} \\end{bmatrix}$ with $J^{-1} = \\frac{1}{144}\\begin{bmatrix} 9 & 9 \\\\ -1 & 15 \\end{bmatrix}$, the inverse of $J$ next to a zero column.",
+      "type": "atomic",
+      "semanticKind": "curricularAtomic",
+      "weight": 1,
+      "tags": [],
+      "contains": [],
+      "requires": [
+        "c867d5d7-2d00-5a4d-88b7-eea861922b90",
+        "ba4e43fb-ca69-545c-b20d-5821e155e99c"
+      ],
+      "extendedData": {
+        "treeOrder": 208
+      },
+      "nodeKind": "tutor",
+      "resourceLinks": [
+        {
+          "type": "concept",
+          "provider": "MIT OpenCourseWare",
+          "lang": "en",
+          "license": "CC BY-NC-SA 4.0",
+          "sections": [
+            "25:50.790–33:54.040"
+          ],
+          "description": "the singular value decomposition through $A^{\\mathrm T}A$ · its eigenvectors give $V$ · the sign of each $\\mathbf{u}$ from $A\\mathbf{v} = \\sigma\\mathbf{u}$ · $AV = U\\Sigma$ as a diagonal form with two bases",
+          "resourceType": "webpage",
+          "title": "Lecture 32 · Quiz 3 review · lecture page",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-32-quiz-3-review/"
+        },
+        {
+          "type": "concept",
+          "provider": "MIT OpenCourseWare",
+          "lang": "en",
+          "license": "CC BY-NC-SA 4.0",
+          "sections": [
+            "25:50.790–33:54.040"
+          ],
+          "description": "the singular value decomposition through $A^{\\mathrm T}A$ · its eigenvectors give $V$ · the sign of each $\\mathbf{u}$ from $A\\mathbf{v} = \\sigma\\mathbf{u}$ · $AV = U\\Sigma$ as a diagonal form with two bases",
+          "resourceType": "video",
+          "title": "Lecture 32 · Quiz 3 review · 25:50.790–33:54.040",
+          "url": "https://www.youtube.com/watch?v=HgC1l_6ySkc&t=1550s"
+        },
+        {
+          "type": "concept",
+          "provider": "MIT OpenCourseWare",
+          "lang": "en",
+          "license": "CC BY-NC-SA 4.0",
+          "sections": [
+            "02:59.290–03:21.980"
+          ],
+          "description": "similar matrices as one transformation described in different bases · the link to the chapter on linear transformations",
+          "resourceType": "webpage",
+          "title": "Lecture 32 · Quiz 3 review · lecture page",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-32-quiz-3-review/"
+        },
+        {
+          "type": "concept",
+          "provider": "MIT OpenCourseWare",
+          "lang": "en",
+          "license": "CC BY-NC-SA 4.0",
+          "sections": [
+            "02:59.290–03:21.980"
+          ],
+          "description": "similar matrices as one transformation described in different bases · the link to the chapter on linear transformations",
+          "resourceType": "video",
+          "title": "Lecture 32 · Quiz 3 review · 02:59.290–03:21.980",
+          "url": "https://www.youtube.com/watch?v=HgC1l_6ySkc&t=179s"
+        }
+      ]
+    },
+    {
+      "id": "ed84a79b-571a-50e2-980d-76dde86df192",
+      "dimensionTags": { "phase": "Module" },
+      "shortKey": "linear-algebra-part-3-deck",
+      "title": "Recall the links between the units of Part III",
+      "description": "Retrieve how the real eigenvalues of a real square matrix compare with its singular values, which eigenvalues a $2 \\times 2$ matrix with given singular values can have, when a singular value decomposition uses one orthogonal matrix on both sides, when the solutions of $d\\mathbf{u}/dt = A\\mathbf{u}$ and of $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ decay for complex eigenvalues and for the trace and the determinant of a real $2 \\times 2$ matrix, and in which bases a linear transformation, its inverse and its pseudoinverse have diagonal matrices.",
+      "type": "atomic",
+      "semanticKind": "memory",
+      "weight": 1,
+      "tags": [],
+      "contains": [],
+      "requires": [],
+      "extendedData": {
+        "treeOrder": 209,
+        "vocabularySource": "/data/us_skillpilot_linear_algebra_part3_deck.en.json"
+      },
+      "nodeKind": "memory"
+    },
+    {
+      "id": "ceabf136-8405-54d0-86e6-3e44b5e995fb",
+      "dimensionTags": { "phase": "Module" },
+      "shortKey": "linear-algebra-part-3-exam",
+      "title": "Part III exam",
+      "description": "Compare the eigenvalues and the singular values of a square matrix, decide which eigenvalues one $2 \\times 2$ matrix with given singular values can have and when a decomposition uses one orthogonal matrix, decide the long run of a differential and a difference equation from complex eigenvalues, also for a family and from the trace and the determinant, and find the bases in which a matrix without enough eigenvectors, its inverse and a pseudoinverse have diagonal matrices. The pass mark is 17 of 20.",
+      "type": "atomic",
+      "semanticKind": "practiceAssessment",
+      "weight": 1,
+      "tags": [],
+      "contains": [],
+      "requires": [
+        "70d01dae-c0de-55d5-bd77-c2a2d77120ca",
+        "d2e4d5bd-9885-594f-9668-14a93ce7a592",
+        "ae0c2615-ca17-54bd-911f-55202d1046d8"
+      ],
+      "extendedData": {
+        "treeOrder": 210
+      },
+      "nodeKind": "exam",
+      "resourceLinks": [
+        {
+          "type": "practice",
+          "provider": "MIT OpenCourseWare",
+          "lang": "en",
+          "license": "CC BY-NC-SA 4.0",
+          "sections": [
+            "Problem 1",
+            "Problem 2",
+            "Problem 3"
+          ],
+          "description": "a symmetric matrix built from one unit vector, with its square, its eigenvalues, how often they repeat and its trace · positive definite matrices under the inverse, under an orthogonal matrix on both sides and in a block pattern · a $2 \\times 2$ matrix with its eigenvalues and eigenvectors, a differential equation from a start and its singular value decomposition. Work through all three problems in one sitting before you open the solutions. U10 to U15 linked single parts of this exam; here it serves as a rehearsal of the whole part. Part 3 (b) needs a step that the course does not treat; you can skip it. From 18.06 Linear Algebra, Spring 2010, Gilbert Strang, MIT OpenCourseWare, licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).",
+          "resourceType": "webpage",
+          "title": "MIT 18.06 Exam 3 · Problems 1 to 3",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/mit18_06s10_exam3_s10/"
+        },
+        {
+          "type": "solution",
+          "provider": "MIT OpenCourseWare",
+          "lang": "en",
+          "license": "CC BY-NC-SA 4.0",
+          "sections": [
+            "Problem 1",
+            "Problem 2",
+            "Problem 3"
+          ],
+          "description": "worked answers and rubrics of Problems 1 to 3. Open them after your own attempt. In Problem 3 (c) one equation of the posted solution exchanges the roles of the two sets of singular vectors; check it against your own decomposition. From 18.06 Linear Algebra, Spring 2010, Gilbert Strang, MIT OpenCourseWare, licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).",
+          "resourceType": "webpage",
+          "title": "MIT 18.06 Exam 3 solutions · Problems 1 to 3",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/mit18_06s10_exam3_s10_soln/"
+        },
+        {
+          "type": "practice",
+          "provider": "MIT OpenCourseWare",
+          "lang": "en",
+          "license": "CC BY-NC-SA 4.0",
+          "sections": [
+            "00:07.930–46:57.230"
+          ],
+          "description": "questions from old exams worked at the board · a differential equation with a matrix whose transpose is its negative, and the size of its solutions · a $3 \\times 3$ matrix known by its eigenvalues and orthogonal eigenvectors: diagonalizable, symmetric, positive definite, Markov or a projection · the singular value decomposition through $A^{\\mathrm T}A$, the sign of each $\\mathbf{u}$, and what given pieces of it say · a matrix that is symmetric and orthogonal. Pause the video at each question and answer it before the lecturer does. The lecture leaves linear transformations to the final review; this course has them in Part III. From 18.06 Linear Algebra, Spring 2010, Gilbert Strang, MIT OpenCourseWare, licensed CC BY-NC-SA 4.0 (https://creativecommons.org/licenses/by-nc-sa/4.0/).",
+          "resourceType": "webpage",
+          "title": "MIT 18.06 Lecture 32 · Quiz 3 review",
+          "url": "https://ocw.mit.edu/courses/18-06-linear-algebra-spring-2010/resources/lecture-32-quiz-3-review/"
+        }
+      ],
+      "examData": {
+        "reviewStatus": "draft",
+        "coveredGoalIds": [
+          "70d01dae-c0de-55d5-bd77-c2a2d77120ca",
+          "d2e4d5bd-9885-594f-9668-14a93ce7a592",
+          "ae0c2615-ca17-54bd-911f-55202d1046d8"
+        ],
+        "taskContent": "This exam asks how the units of Part III work together. Answer backward where a question asks for a number, a vector, a matrix or a basis with a property. Give each reason in one sentence that names the vectors, matrices, eigenvalues, singular values or bases of the task. Show your work. Method points follow through from the earlier values you show, and a single arithmetic slip is charged once.\n\n1. Let $A = \\begin{bmatrix} -9 & 12 \\\\ 10 & 10 \\end{bmatrix}$.\n\n   Find the eigenvalues and the singular values of $A$. How does the size of a real eigenvalue of a real square matrix compare with the smallest and the largest singular value of that matrix? Show it for every real square matrix, and check it for $A$.\n\n   A $2 \\times 2$ matrix has the singular values $25$ and $9$. Using the comparison you showed and the products of the eigenvalues and of the singular values, decide for each pair whether it can be the pair of eigenvalues of such a matrix: (a) $15$ and $-15$, (b) $5$ and $45$, (c) $10$ and $20$. For a possible pair, give an upper triangular matrix with these eigenvalues and singular values, and check its singular values. Which real numbers can be an eigenvalue of a $2 \\times 2$ matrix with the singular values $25$ and $9$? Say why no other number can, and why each of them can.\n\n   Let $S = \\begin{bmatrix} 16 & 6 \\\\ 6 & -19 \\end{bmatrix}$. For which numbers $\\mu$ does $S + \\mu I$ have a singular value decomposition with $U = V$? Show why exactly these $\\mu$.\n\n2. Let $M = \\begin{bmatrix} 3 & -2 \\\\ 13 & -7 \\end{bmatrix}$.\n\n   Find the eigenvalues of $M$. Do the solutions of $\\frac{d\\mathbf{u}}{dt} = M\\mathbf{u}$ decay to $\\mathbf{0}$, and why? Do the vectors $\\mathbf{u}_k = M^k\\mathbf{u}_0$ decay, stay bounded or grow for every real start $\\mathbf{u}_0 \\neq \\mathbf{0}$? Answer from the eigenvalues, without computing a power of $M$.\n\n   For which real numbers $c$ do the solutions of $\\frac{d\\mathbf{u}}{dt} = cM\\mathbf{u}$ decay to $\\mathbf{0}$? For which $c$ do the vectors $(cM)^k\\mathbf{u}_0$ decay to $\\mathbf{0}$ for every start, and for which $c$ do both decay?\n\n   A real $2 \\times 2$ matrix $G$ has the trace $\\tau$ and the determinant $\\delta$ with $\\tau^2 < 4\\delta$. Say in terms of $\\tau$ and $\\delta$ exactly when the solutions of $\\frac{d\\mathbf{u}}{dt} = G\\mathbf{u}$ decay to $\\mathbf{0}$, and exactly when those of $\\mathbf{u}_{k+1} = G\\mathbf{u}_k$ do, with the reasons.\n\n3. Let $N = \\begin{bmatrix} 10 & -3 \\\\ 12 & -2 \\end{bmatrix}$ and $T(\\mathbf{x}) = N\\mathbf{x}$ for $\\mathbf{x}$ in $\\mathbf{R}^2$.\n\n   Is there a basis of $\\mathbf{R}^2$, used for the inputs and the outputs, in which the matrix of $T$ is diagonal? Say why. Find the singular values of $N$ and orthonormal bases $\\mathbf{v}_1, \\mathbf{v}_2$ for the inputs and $\\mathbf{u}_1, \\mathbf{u}_2$ for the outputs in which the matrix $\\Sigma_N$ of $T$ is diagonal with nonnegative entries in decreasing order, and build $\\Sigma_N$ column by column from $T(\\mathbf{v}_1)$ and $T(\\mathbf{v}_2)$ written in the output basis. Is $\\Sigma_N$ similar to $N$? Say why your answer does not contradict the rule that the matrices of one transformation in different bases are similar.\n\n   In which input and output bases is the matrix of the inverse transformation $T^{-1}$ diagonal with nonnegative entries, and what is that matrix? Write $N^{-1}$ from it, without elimination and without the formula for the inverse of a $2 \\times 2$ matrix, and check one column. Finally, let $R$ be the $3 \\times 2$ matrix whose first two rows are the rows of $N$ and whose third row is zero. Give orthonormal bases in which the matrix $\\Sigma_R$ of $\\mathbf{x} \\mapsto R\\mathbf{x}$ is diagonal with nonnegative entries in decreasing order, the bases in which the matrix of the pseudoinverse $R^+$ is diagonal, both matrices, and $R^+$ written from them.",
+        "solutionContent": "1. $A$ has the trace $1$ and the determinant $-90 - 120 = -210$, so $\\lambda^2 - \\lambda - 210 = (\\lambda - 15)(\\lambda + 14) = 0$ and the eigenvalues are $15$ and $-14$. The squares of its entries add up to $81 + 144 + 100 + 100 = 425$, which is $\\sigma_1^2 + \\sigma_2^2$, and $\\sigma_1\\sigma_2 = \\lvert\\det A\\rvert = 210$, so $(\\sigma_1 + \\sigma_2)^2 = 425 + 420 = 845$ and $(\\sigma_1 - \\sigma_2)^2 = 425 - 420 = 5$: $\\sigma_1 + \\sigma_2 = 13\\sqrt{5}$ and $\\sigma_1 - \\sigma_2 = \\sqrt{5}$, so $\\sigma_1 = 7\\sqrt{5}$ and $\\sigma_2 = 6\\sqrt{5}$, the square roots of the eigenvalues $245$ and $180$ of $A^{\\mathrm T}A$. For every real $n \\times n$ matrix $X$ with the singular values $\\sigma_1 \\geq \\dots \\geq \\sigma_n \\geq 0$, a vector $\\mathbf{x} = c_1\\mathbf{v}_1 + \\dots + c_n\\mathbf{v}_n$ has $\\lVert X\\mathbf{x}\\rVert^2 = c_1^2\\sigma_1^2 + \\dots + c_n^2\\sigma_n^2$, which lies between $\\sigma_n^2\\lVert\\mathbf{x}\\rVert^2$ and $\\sigma_1^2\\lVert\\mathbf{x}\\rVert^2$. For a real eigenvector, $\\lVert X\\mathbf{x}\\rVert = \\lvert\\lambda\\rvert\\,\\lVert\\mathbf{x}\\rVert$, so\n\n   $$\n   \\sigma_n \\leq \\lvert\\lambda\\rvert \\leq \\sigma_1\n   $$\n\n   for every real eigenvalue. For $A$ the squares compare as $180 \\leq 196 \\leq 225 \\leq 245$, so $6\\sqrt{5} \\leq 14 \\leq 15 \\leq 7\\sqrt{5}$.\n\n   Every $2 \\times 2$ matrix with real eigenvalues has $\\lvert\\lambda_1\\lambda_2\\rvert = \\lvert\\det\\rvert = \\sigma_1\\sigma_2$, and each $\\lvert\\lambda\\rvert$ lies between $\\sigma_2$ and $\\sigma_1$; here $\\sigma_1\\sigma_2 = 225$. (b) is impossible: $5 \\cdot 45 = 225$ agrees, but $45$ is larger than $\\sigma_1 = 25$, and $5$ is smaller than $\\sigma_2 = 9$. (c) is impossible: $10$ and $20$ lie between $9$ and $25$, but $10 \\cdot 20 = 200 \\neq 225$. (a) is possible: $\\lvert 15 \\cdot (-15)\\rvert = 225$ and $9 \\leq 15 \\leq 25$. The upper triangular matrix $\\begin{bmatrix} 15 & t \\\\ 0 & -15 \\end{bmatrix}$ has the eigenvalues $15$ and $-15$ and $\\lvert\\det\\rvert = 225$, and it needs $\\sigma_1^2 + \\sigma_2^2 = 625 + 81 = 706 = 225 + 225 + t^2$, so $t^2 = 256$ and $t = 16$ or $t = -16$. Check for $\\begin{bmatrix} 15 & 16 \\\\ 0 & -15 \\end{bmatrix}$: the squares add up to $225 + 256 + 225 = 706$ and $\\lvert\\det\\rvert = 225$, so $(\\sigma_1 + \\sigma_2)^2 = 1156 = 34^2$ and $(\\sigma_1 - \\sigma_2)^2 = 256 = 16^2$, which give $\\sigma_1 = 25$ and $\\sigma_2 = 9$. A real eigenvalue $\\lambda$ of a $2 \\times 2$ matrix with these singular values needs $9 \\leq \\lvert\\lambda\\rvert \\leq 25$ by the comparison, and every such $\\lambda$ occurs: its partner $\\frac{225}{\\lambda}$ also has a size between $9$ and $25$, and $\\begin{bmatrix} \\lambda & t \\\\ 0 & \\frac{225}{\\lambda} \\end{bmatrix}$ with $t^2 = 706 - \\lambda^2 - \\frac{50625}{\\lambda^2} = -\\frac{(\\lambda^2 - 81)(\\lambda^2 - 625)}{\\lambda^2} \\geq 0$ has the singular values $25$ and $9$. So exactly the real numbers with $9 \\leq \\lvert\\lambda\\rvert \\leq 25$ can be an eigenvalue.\n\n   If $X = U\\Sigma U^{\\mathrm T}$ with an orthogonal $U$ and the diagonal $\\Sigma$ with the entries $\\sigma_j \\geq 0$, then $X^{\\mathrm T} = U\\Sigma^{\\mathrm T}U^{\\mathrm T} = X$, so $X$ is symmetric, and $XU = U\\Sigma$ makes the columns of $U$ eigenvectors with the eigenvalues $\\sigma_j \\geq 0$, so $X$ is positive semidefinite; conversely, a positive semidefinite $Q\\Lambda Q^{\\mathrm T}$ with its eigenvalues ordered from the largest down is such a decomposition. $S$ has the trace $-3$ and the determinant $-304 - 36 = -340$, so $\\lambda^2 + 3\\lambda - 340 = (\\lambda - 17)(\\lambda + 20) = 0$, with the eigenvectors $(6, 1)$ for $17$ and $(1, -6)$ for $-20$. $S + \\mu I$ has the same eigenvectors with the eigenvalues $17 + \\mu$ and $\\mu - 20$. For $\\mu \\geq 20$ both are at least $0$, so $S + \\mu I = Q\\begin{bmatrix} 17 + \\mu & 0 \\\\ 0 & \\mu - 20 \\end{bmatrix}Q^{\\mathrm T}$ with $Q = \\frac{1}{\\sqrt{37}}\\begin{bmatrix} 6 & 1 \\\\ 1 & -6 \\end{bmatrix}$ is a decomposition with $U = V = Q$. For $\\mu < 20$ the eigenvalue $\\mu - 20$ is negative, so $S + \\mu I$ is not positive semidefinite, and no decomposition with $U = V$ exists. This holds also at $\\mu = \\frac{3}{2}$, where the eigenvalues are $\\frac{37}{2}$ and $-\\frac{37}{2}$, both singular values are $\\frac{37}{2}$ and the singular vectors are not fixed. So exactly the $\\mu \\geq 20$ work.\n\n2. $M$ has the trace $-4$ and the determinant $-21 + 26 = 5$, so $\\lambda^2 + 4\\lambda + 5 = 0$, $(\\lambda + 2)^2 = -1$ and $\\lambda = -2 + i$ or $\\lambda = -2 - i$. Both real parts are $-2$, negative, so every solution of $\\frac{d\\mathbf{u}}{dt} = M\\mathbf{u}$ decays to $\\mathbf{0}$. Both eigenvalues have $\\lvert\\lambda\\rvert^2 = \\lambda\\bar\\lambda = 4 + 1 = 5$, which is $\\det M$, so $\\lvert\\lambda^k\\rvert = 5^{k/2}$ grows. A real start $\\mathbf{u}_0 \\neq \\mathbf{0}$ is $\\gamma\\mathbf{x} + \\bar\\gamma\\bar{\\mathbf{x}}$ with the conjugate eigenvectors $\\mathbf{x}$ and $\\bar{\\mathbf{x}}$ of $M$ and $\\gamma \\neq 0$, so $\\mathbf{u}_k = \\gamma\\lambda^k\\mathbf{x} + \\bar\\gamma\\bar\\lambda^k\\bar{\\mathbf{x}}$; because $\\mathbf{x}$ and $\\bar{\\mathbf{x}}$ are independent, the two coordinates of $\\mathbf{u}_k$ in this basis have the size $\\lvert\\gamma\\rvert 5^{k/2}$, and $\\mathbf{u}_k$ grows without bound.\n\n   The eigenvalues of $cM$ are $c\\lambda = -2c \\pm ci$, with the real part $-2c$. The solutions of $\\frac{d\\mathbf{u}}{dt} = cM\\mathbf{u}$ decay exactly when $c > 0$; for $c = 0$ they stay at $\\mathbf{u}(0)$, and for $c < 0$ they grow. The powers decay exactly when $\\lvert c\\lambda\\rvert^2 = 5c^2 < 1$, that is $-\\frac{1}{\\sqrt{5}} < c < \\frac{1}{\\sqrt{5}}$ (for $c = 0$ every $(cM)^k\\mathbf{u}_0$ with $k \\geq 1$ is $\\mathbf{0}$). Both decay exactly when $0 < c < \\frac{1}{\\sqrt{5}}$.\n\n   For $G$, completing the square gives $\\left(\\lambda - \\frac{\\tau}{2}\\right)^2 = \\frac{\\tau^2}{4} - \\delta < 0$, so the eigenvalues are $a \\pm bi$ with $b \\neq 0$. Their sum is $\\tau = 2a$ and their product is $\\delta = \\lambda\\bar\\lambda = a^2 + b^2 = \\lvert\\lambda\\rvert^2$. So the differential equation decays exactly when the real part $a = \\frac{\\tau}{2}$ is negative, that is $\\tau < 0$, and the difference equation decays exactly when $\\lvert\\lambda\\rvert^2 = \\delta < 1$.\n\n3. $N$ has the trace $8$ and the determinant $-20 + 36 = 16$, so $(\\lambda - 4)^2 = 0$: the eigenvalue $4$ twice. $N - 4I$ has the rows $(6, -3)$ and $(12, -6)$ and rank one, so the eigenvectors of $N$ fill only the line through $(1, 2)$. A basis $W$ with a diagonal $W^{-1}NW$ would consist of two independent eigenvectors, so no basis used for inputs and outputs makes the matrix of $T$ diagonal. The squares of the entries of $N$ add up to $100 + 9 + 144 + 4 = 257$ and $\\lvert\\det N\\rvert = 16$, so $(\\sigma_1 + \\sigma_2)^2 = 257 + 32 = 289 = 17^2$ and $(\\sigma_1 - \\sigma_2)^2 = 257 - 32 = 225 = 15^2$: $\\sigma_1 = 16$ and $\\sigma_2 = 1$. The matrix $N^{\\mathrm T}N = \\begin{bmatrix} 244 & -54 \\\\ -54 & 13 \\end{bmatrix}$ has the unit eigenvectors $\\mathbf{v}_1 = \\frac{1}{\\sqrt{85}}(9, -2)$ for $256$ and $\\mathbf{v}_2 = \\frac{1}{\\sqrt{85}}(2, 9)$ for $1$. Then $N(9, -2) = (96, 112)$ and $N(2, 9) = (-7, 6)$ give $\\mathbf{u}_1 = N\\mathbf{v}_1/16 = \\frac{1}{\\sqrt{85}}(6, 7)$ and $\\mathbf{u}_2 = N\\mathbf{v}_2 = \\frac{1}{\\sqrt{85}}(-7, 6)$. So $T(\\mathbf{v}_1) = 16\\mathbf{u}_1$ has the output coordinates $(16, 0)$ and $T(\\mathbf{v}_2) = \\mathbf{u}_2$ the output coordinates $(0, 1)$: in these bases\n\n   $$\n   \\Sigma_N = \\begin{bmatrix} 16 & 0 \\\\ 0 & 1 \\end{bmatrix}\n   $$\n\n   $\\Sigma_N$ is not similar to $N$: similar matrices have the same eigenvalues and the same trace, but $\\Sigma_N$ has $16$ and $1$ and the trace $17$, $N$ the eigenvalue $4$ twice and the trace $8$; also, $\\Sigma_N$ is diagonal, and a matrix similar to it would have two independent eigenvectors, which $N$ has not. There is no contradiction, because the rule on similar matrices concerns one basis used for the inputs and the outputs, and $\\Sigma_N$ describes $T$ with two different bases.\n\n   $T^{-1}$ takes $\\mathbf{u}_1$ to $\\mathbf{v}_1/16$ and $\\mathbf{u}_2$ to $\\mathbf{v}_2$, so in the input basis $\\mathbf{u}_1, \\mathbf{u}_2$ and the output basis $\\mathbf{v}_1, \\mathbf{v}_2$ its matrix is $\\Sigma_N^{-1} = \\begin{bmatrix} \\frac{1}{16} & 0 \\\\ 0 & 1 \\end{bmatrix}$, and\n\n   $$\n   N^{-1} = V\\Sigma_N^{-1}U^{\\mathrm T} = \\frac{1}{85}\\left(\\frac{1}{16}\\begin{bmatrix} 9 \\\\ -2 \\end{bmatrix}\\begin{bmatrix} 6 & 7 \\end{bmatrix} + \\begin{bmatrix} 2 \\\\ 9 \\end{bmatrix}\\begin{bmatrix} -7 & 6 \\end{bmatrix}\\right) = \\frac{1}{16}\\begin{bmatrix} -2 & 3 \\\\ -12 & 10 \\end{bmatrix}\n   $$\n\n   Check one column: $N^{-1}(6, 7) = \\frac{1}{16}(-12 + 21, -72 + 70) = \\frac{1}{16}(9, -2)$, which agrees with $N(9, -2) = (96, 112) = 16(6, 7)$. The matrix $R$ has $R^{\\mathrm T}R = N^{\\mathrm T}N$, so the same singular values and the same input basis $\\mathbf{v}_1, \\mathbf{v}_2$. Its outputs lie in the plane of the first two coordinates, $R\\mathbf{v}_1 = 16(\\mathbf{u}_1, 0)$ and $R\\mathbf{v}_2 = (\\mathbf{u}_2, 0)$, and $(0, 0, 1)$ completes the output basis of $\\mathbf{R}^3$ by the left nullspace. In the input basis $\\mathbf{v}_1, \\mathbf{v}_2$ and the output basis $(\\mathbf{u}_1, 0)$, $(\\mathbf{u}_2, 0)$, $(0, 0, 1)$ the matrix of $\\mathbf{x} \\mapsto R\\mathbf{x}$ is the $3 \\times 2$ matrix $\\Sigma_R$ with the rows $(16, 0)$, $(0, 1)$, $(0, 0)$. In the reversed bases the pseudoinverse takes $(\\mathbf{u}_1, 0)$ to $\\mathbf{v}_1/16$, $(\\mathbf{u}_2, 0)$ to $\\mathbf{v}_2$ and $(0, 0, 1)$ to $\\mathbf{0}$, so its matrix is the $2 \\times 3$ matrix $\\Sigma_R^+$ with the rows $(\\frac{1}{16}, 0, 0)$ and $(0, 1, 0)$, and\n\n   $$\n   R^+ = V\\Sigma_R^+U_R^{\\mathrm T} = \\begin{bmatrix} N^{-1} & \\mathbf{0} \\end{bmatrix} = \\frac{1}{16}\\begin{bmatrix} -2 & 3 & 0 \\\\ -12 & 10 & 0 \\end{bmatrix}\n   $$\n\n   where the columns of $U_R$ are the three output vectors.",
+        "scoring": {
+          "maxPoints": 20,
+          "passingPoints": 17,
+          "steps": [
+            {
+              "id": "cmp-numbers",
+              "points": 1,
+              "description": "Give the eigenvalues $15$ and $-14$ of $A$, from the trace $1$ and the determinant $-210$, and its singular values $\\sigma_1 = 7\\sqrt{5}$ and $\\sigma_2 = 6\\sqrt{5}$, from $\\sigma_1^2 + \\sigma_2^2 = 425$ and $\\sigma_1\\sigma_2 = \\lvert\\det A\\rvert = 210$ or from the eigenvalues $245$ and $180$ of $A^{\\mathrm T}A$. The eigenvalues given as singular values do not earn the point."
+            },
+            {
+              "id": "cmp-bound",
+              "points": 2,
+              "description": "Say that every real eigenvalue $\\lambda$ of every real square matrix has $\\sigma_{\\min} \\leq \\lvert\\lambda\\rvert \\leq \\sigma_{\\max}$, and show it: for a real eigenvector $\\mathbf{x} \\neq \\mathbf{0}$, $\\lVert X\\mathbf{x}\\rVert = \\lvert\\lambda\\rvert\\,\\lVert\\mathbf{x}\\rVert$, while every vector has $\\sigma_{\\min}\\lVert\\mathbf{x}\\rVert \\leq \\lVert X\\mathbf{x}\\rVert \\leq \\sigma_{\\max}\\lVert\\mathbf{x}\\rVert$ by the expansion in the $\\mathbf{v}$’s, or because $\\lVert X\\mathbf{x}\\rVert^2 = \\mathbf{x}^{\\mathrm T}X^{\\mathrm T}X\\mathbf{x}$ lies between the smallest and the largest eigenvalue of $X^{\\mathrm T}X$ times $\\lVert\\mathbf{x}\\rVert^2$; and check $6\\sqrt{5} \\leq 14 \\leq 15 \\leq 7\\sqrt{5}$ for $A$. Both points need the statement for every real square matrix with this reason; the check for $A$ alone, or the inequality without the reason, earns no point. Follow through from the learner’s singular values."
+            },
+            {
+              "id": "cmp-refuse",
+              "points": 1,
+              "description": "Say that (b) is impossible because $45$ is larger than the largest singular value $25$ (and $5$ smaller than the smallest, $9$), which the comparison forbids for every matrix, although the products agree, $5 \\cdot 45 = 25 \\cdot 9$. The item asks for the comparison as the reason; another refusal, such as one only for upper triangular matrices or one through the trace and the squared entries, does not earn the point. Follow through from the learner’s comparison."
+            },
+            {
+              "id": "cmp-range",
+              "points": 1,
+              "description": "Give exactly the real numbers with $9 \\leq \\lvert\\lambda\\rvert \\leq 25$: no other number by the comparison, and each of them with its partner $\\frac{225}{\\lambda}$ in an upper triangular matrix with $t^2 = 706 - \\lambda^2 - \\frac{50625}{\\lambda^2}$, which is not negative because it equals $-\\frac{(\\lambda^2 - 81)(\\lambda^2 - 625)}{\\lambda^2}$, or with the two singular values fixed by the sum of the squares and the product. Both parts are needed. Follow through from the learner’s comparison."
+            },
+            {
+              "id": "cmp-pairs",
+              "points": 1,
+              "description": "Say that (c) is impossible because a $2 \\times 2$ matrix with the eigenvalues $10$ and $20$ has $\\lvert\\det\\rvert = 200$, while its singular values would give $\\lvert\\det\\rvert = \\sigma_1\\sigma_2 = 225$, and for (a) give an upper triangular matrix with the diagonal entries $15$ and $-15$, in either order, and the entry $t = 16$ or $t = -16$ above them, from $225 + 225 + t^2 = 625 + 81$, with a check of its singular values, from the sum of the squares $706$ and $\\lvert\\det\\rvert = 225$ or from the eigenvalues of its product with its transpose. Both parts are needed."
+            },
+            {
+              "id": "cmp-shift",
+              "points": 1,
+              "description": "Give exactly $\\mu \\geq 20$, with a reason for both directions: $S$ has the eigenvalues $17$ and $-20$, so $S + \\mu I$ has $17 + \\mu$ and $\\mu - 20$ with the same eigenvectors $(6, 1)$ and $(1, -6)$; for $\\mu \\geq 20$ its factorization $Q(\\Lambda + \\mu I)Q^{\\mathrm T}$ is a decomposition with $U = V = Q$; for $\\mu < 20$ a decomposition with $U = V$ would make $S + \\mu I$ symmetric with the nonnegative eigenvalues $\\sigma_j$ (or $\\mathbf{y}^{\\mathrm T}(S + \\mu I)\\mathbf{y} = \\mathbf{z}^{\\mathrm T}\\Sigma\\mathbf{z} \\geq 0$), but $\\mu - 20$ is a negative eigenvalue. The reason for $\\mu < 20$ must hold also at $\\mu = \\frac{3}{2}$, where both singular values are $\\frac{37}{2}$ and the singular vectors are not fixed; the sign of one $\\mathbf{u}$ for one choice of singular vectors does not show it there. Follow through from the learner’s eigenvalues."
+            },
+            {
+              "id": "run-eigen-de",
+              "points": 1,
+              "description": "Give $\\lambda = -2 + i$ and $\\lambda = -2 - i$, from the trace $-4$ and the determinant $5$, so that $(\\lambda + 2)^2 = -1$, and say that every solution of $\\frac{d\\mathbf{u}}{dt} = M\\mathbf{u}$ decays to $\\mathbf{0}$ because both real parts are negative, and that those of $\\frac{d\\mathbf{u}}{dt} = cM\\mathbf{u}$ decay exactly for $c > 0$, because the eigenvalues $-2c \\pm ci$ have the real part $-2c$; for $c = 0$ the solutions stay at $\\mathbf{u}(0)$. \"Both real parts are negative, so every solution decays\" is a complete reason. Both parts are needed. Follow through from the learner’s eigenvalues."
+            },
+            {
+              "id": "run-powers",
+              "points": 2,
+              "description": "Say that every $\\mathbf{u}_k$ with a real $\\mathbf{u}_0 \\neq \\mathbf{0}$ grows, because $\\lvert\\lambda\\rvert^2 = \\lambda\\bar\\lambda = 5 > 1$, which is $\\det M$, so $\\lvert\\lambda^k\\rvert = \\lvert\\lambda\\rvert^k = 5^{k/2}$ grows, and say why the sum of the two parts grows: $\\mathbf{u}_k = \\gamma\\lambda^k\\mathbf{x} + \\bar\\gamma\\bar\\lambda^k\\bar{\\mathbf{x}}$ with $\\gamma \\neq 0$, and its coordinates in the basis of the independent eigenvectors $\\mathbf{x}$, $\\bar{\\mathbf{x}}$ have the size $\\lvert\\gamma\\rvert 5^{k/2}$. Both points need both parts. A growth read from the real part, or from computed powers of $M$, which the item forbids, earns no point. Follow through from the learner’s eigenvalues."
+            },
+            {
+              "id": "run-scale",
+              "points": 1,
+              "description": "Give $-\\frac{1}{\\sqrt{5}} < c < \\frac{1}{\\sqrt{5}}$ for the powers, because $\\lvert c\\lambda\\rvert^2 = 5c^2 < 1$ (for $c = 0$ the vectors are $\\mathbf{0}$ from $k = 1$ on), and $0 < c < \\frac{1}{\\sqrt{5}}$ for both. The border without the reason through $\\lvert c\\lambda\\rvert$, or a part for both without both conditions, does not earn the point. Follow through from the learner’s eigenvalues and from the step on the differential equation."
+            },
+            {
+              "id": "run-criteria",
+              "points": 2,
+              "description": "Say that the eigenvalues of $G$ are $a \\pm bi$ with $b \\neq 0$, because $\\tau^2 < 4\\delta$ makes $\\left(\\lambda - \\frac{\\tau}{2}\\right)^2 = \\frac{\\tau^2}{4} - \\delta$ negative, and give both conditions with their reasons: the differential equation decays exactly when $\\tau < 0$, because the sum of the eigenvalues is $\\tau = 2a$ (or by the rule of U11 of a negative trace and a positive determinant, since $\\delta > \\frac{\\tau^2}{4} \\geq 0$ here), and the difference equation decays exactly when $\\delta < 1$, because the product of the eigenvalues is $\\delta = a^2 + b^2 = \\lvert\\lambda\\rvert^2$. Both points need both conditions, each with its reason; a condition for the difference equation without the product $\\lambda\\bar\\lambda = \\delta$ earns no point."
+            },
+            {
+              "id": "bas-none",
+              "points": 1,
+              "description": "Say that no basis makes the matrix of $T$ diagonal: $N$ has the eigenvalue $4$ twice, and $N - 4I$ has rank one, so its eigenvectors fill only the line through $(1, 2)$, while a diagonal $W^{-1}NW$ needs two independent eigenvectors in the columns of $W$. The Jordan form of U13 as the reason earns the point as well."
+            },
+            {
+              "id": "bas-sigma",
+              "points": 1,
+              "description": "Give $\\sigma_1 = 16$ and $\\sigma_2 = 1$, from $257$ and $\\lvert\\det N\\rvert = 16$ or from the eigenvalues $256$ and $1$ of $N^{\\mathrm T}N$, the bases $\\mathbf{v}_1 = \\frac{1}{\\sqrt{85}}(9, -2)$, $\\mathbf{v}_2 = \\frac{1}{\\sqrt{85}}(2, 9)$, $\\mathbf{u}_1 = \\frac{1}{\\sqrt{85}}(6, 7)$ and $\\mathbf{u}_2 = \\frac{1}{\\sqrt{85}}(-7, 6)$, or the same with the signs of a pair $\\mathbf{v}_j$, $\\mathbf{u}_j$ changed together, and $\\Sigma_N = \\begin{bmatrix} 16 & 0 \\\\ 0 & 1 \\end{bmatrix}$ from the output coordinates $(16, 0)$ of $T(\\mathbf{v}_1)$ and $(0, 1)$ of $T(\\mathbf{v}_2)$. A diagonal with a negative entry or in increasing order does not earn the point, because the item asks for nonnegative entries in decreasing order. Follow through from the learner’s $\\mathbf{v}$’s."
+            },
+            {
+              "id": "bas-similar",
+              "points": 1,
+              "description": "Say that $\\Sigma_N$ is not similar to $N$, by the eigenvalues or the trace ($16$ and $1$, trace $17$, against $4$ twice, trace $8$), or because a matrix similar to the diagonal $\\Sigma_N$ would have two independent eigenvectors, and say that the rule on similar matrices concerns one basis for inputs and outputs, while $\\Sigma_N$ uses two different bases. Both parts are needed."
+            },
+            {
+              "id": "bas-inverse",
+              "points": 2,
+              "description": "Give the input basis $\\mathbf{u}_1, \\mathbf{u}_2$ and the output basis $\\mathbf{v}_1, \\mathbf{v}_2$, in which $T^{-1}$ has the matrix $\\Sigma_N^{-1} = \\begin{bmatrix} \\frac{1}{16} & 0 \\\\ 0 & 1 \\end{bmatrix}$ because $T^{-1}(\\mathbf{u}_j) = \\mathbf{v}_j/\\sigma_j$ (both bases reordered together earn the points as well), then $N^{-1} = V\\Sigma_N^{-1}U^{\\mathrm T} = \\frac{1}{16}\\begin{bmatrix} -2 & 3 \\\\ -12 & 10 \\end{bmatrix}$, and check one column, such as $N^{-1}(6, 7) = \\frac{1}{16}(9, -2)$, or check $NN^{-1} = I$. Both points need the bases, the matrix and $N^{-1}$ written from them; an inverse found by elimination or by the formula for $2 \\times 2$ matrices earns no point, because the item forbids it. Follow through from the learner’s bases."
+            },
+            {
+              "id": "bas-pinv",
+              "points": 2,
+              "description": "Give for $R$ the input basis $\\mathbf{v}_1, \\mathbf{v}_2$ and the output basis $(\\mathbf{u}_1, 0)$, $(\\mathbf{u}_2, 0)$, $(0, 0, 1)$ with $\\Sigma_R$, whose rows are $(16, 0)$, $(0, 1)$, $(0, 0)$, the reversed bases for $R^+$ with the $2 \\times 3$ matrix $\\Sigma_R^+$, whose rows are $(\\frac{1}{16}, 0, 0)$ and $(0, 1, 0)$, and $R^+ = \\frac{1}{16}\\begin{bmatrix} -2 & 3 & 0 \\\\ -12 & 10 & 0 \\end{bmatrix}$. Both points need the bases and the two diagonal matrices; a pseudoinverse without them earns no point. Follow through from the learner’s vectors."
             }
           ]
         }
