@@ -21,17 +21,18 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
-## 30. November 2026, 08:42 MEZ – Kurs Lineare Algebra: Lernzielbilder für U12 bis U14
+## 30. November 2026, 08:42 MEZ – Kurs Lineare Algebra: Lernzielbilder für U12 bis U15
 
-Codex hat die neun fehlenden Lernzielbilder von U12, U13 und U14 erzeugt und unter eigener Qualitätssicherung geprüft. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+Codex hat die neun fehlenden Lernzielbilder von U12, U13 und U14 und die sechs von U15 erzeugt und unter eigener Qualitätssicherung geprüft. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
 
 **Zur Sichtung.**
 - **U12:** drei neu gezeichnete Bilder zum laufenden Beispiel $\begin{bmatrix} 7 & 14 \\ 14 & 52 \end{bmatrix}$ mit den Eigenwerten 56 und 3, das in #269 das verwandelte MIT-Beispiel ersetzt hat: symmetrische Eigenwerte, Spektralsatz und positive Definitheit. Das vorhandene Bild der Pivotvorzeichen und die Ellipsenfigur passen zu den jetzigen Zahlen und bleiben.
 - **U13:** ähnliche Matrizen, die Jordankette und die vollständige SVD mit den vier Unterräumen. Die Figur zu den Singulärwerten bleibt.
 - **U14:** Basisgewichte einer linearen Abbildung, eine Spiegelung in gewählter Basis und die Pseudoinverse als „erst projizieren, dann umkehren“.
-- Damit hat jedes Verständnisziel von U0 bis U14 und beiden Teilen ein Bild. U15 folgt.
+- **U15:** die Division komplexer Zahlen, ein inneres Produkt komplexer Vektoren, die hermitesche Matrix mit den Eigenwerten 7 und $-4$ und ihren orthogonalen Eigenvektoren, die Abnahme des quadratischen Fehlers einer Fourier-Projektion, Hin- und Rückweg des Dreipunkt-Beispiels der Fourier-Matrix und die Vierpunkt-FFT von $(3, 1, -2, 5)$. Kein Bild zeichnet Einheitswurzeln auf dem Kreis, weil MITs ZoomNotes dieses Bild haben.
+- Damit hat jedes Verständnisziel des Kurses ein Bild.
 
-**Nachweise.** Zwei unabhängige Prüfer von Codex haben die neun Bilder und ihre Alternativtexte bei voller Auflösung und bei 360 Pixeln angenommen. Claude hat zwei Bilder nachgerechnet (Spektralsatz von U12, Pseudoinverse von U14); beide stimmen. Die Bildprüfung bestand bei Codex für 104 Kurslinks und 2.697 Links in 22 Landschaften, die Formelprüfung und die Schemata ebenfalls.
+**Nachweise.** Zwei unabhängige Prüfer von Codex haben die neun Bilder und ihre Alternativtexte bei voller Auflösung und bei 360 Pixeln angenommen. Die sechs U15-Bilder haben ebenfalls zwei Prüfer von Codex angenommen. Claude hat vier Bilder nachgerechnet (Spektralsatz von U12, Pseudoinverse von U14, hermitesche Matrix und FFT von U15); alle stimmen. Die Bildprüfung bestand bei Codex für alle Kurslinks und 2.697 Links in 22 Landschaften, die Formelprüfung und die Schemata ebenfalls.
 
 **Integration offen.** [PR #272](https://github.com/enpasos/skillpilot/pull/272).
 
