@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import type { UiGoal } from '../goalTypes'
 import { calculateCardBoxStats, countedDeckCards, readExcludedCardIds, readLockedCardIds } from '../components/srs/cardBox'
-import { getSrsFilterTags } from '../utils/srsTags'
+import { getSrsFilterTags, isFlashcardDeckGoal } from '../utils/srsTags'
 import { waitForSrsPracticeWrites } from '../utils/srsPracticeSync'
 
 type VocabCard = {
@@ -68,7 +68,7 @@ export function useFlashcardSetStatus(
     let cancelled = false
 
     const load = async () => {
-      if (!goal || !skillpilotId || !goal.tags?.some((tag) => tag.startsWith('srs-deck'))) {
+      if (!goal || !skillpilotId || !isFlashcardDeckGoal(goal)) {
         setStatus(null)
         return
       }

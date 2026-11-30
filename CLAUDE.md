@@ -161,8 +161,10 @@ its first complete unit being the first piece for the trial with learners
 (MIT OpenCourseWare is CC BY-NC-SA 4.0: link, never copy; own wording;
 "aligned with"; it is the only entry for 18.06, titled "Linear Algebra ·
 aligned with MIT 18.06 (MIT OpenCourseWare)"; units U0–U14 with U6b and a
-Fourier unit, three parts by the 2010 exams, each first ending with a flat
-review unit with its part exam; nesting later; goal images per goal in the
+Fourier unit, three parts by the 2010 exams; since 30 November 2026 the parts
+are nested units (Part I contains U1–U6b, Part II U7–U10, Part III U11–U15;
+U0 at the root), the former review units being the parts themselves, each
+part ending with its integrating goals and part exam; goal images per goal in the
 Mathematics and Physics style, see `AGENTS.md`). Automated scenario tests of plugin and backend with cheap
 models, nightly and at low cost, are decided and not built. See the strategy
 at the top of `AGENTS.md`.
@@ -305,13 +307,23 @@ The learner-facing Cockpit tree and graphical map should share one unit and
 atomic-goal hierarchy in the same scope. Present an atomic goal directly
 when a presentation group would merely wrap it. Keep its assessed identity,
 actions and prerequisite context. The hierarchy is distinct from requirement
-arrows and links to materials. The map covers Mathematics and Physics of the
+arrows and links to materials. A selected atomic goal shows its direct
+prerequisites from other units and the goals of other units that need it on
+two rails at the board's edges; a click selects that goal on its own board and
+writes nothing, and the "Waypoints" panel and the chain icon on the boxes are
+gone (30 November 2026). The map covers Mathematics and Physics of the
 Gymnasium and, since 27 November 2026, every course that states complete unit
 coverage (`learningUnitCoverage: "complete"`) and whose delivered atomic goals
 each have exactly one owning learning unit, first Linear Algebra; no list of
 subjects is extended for a new course. A course under a composition view does
-not qualify yet. Nested declared units and card practice for a course deck in
-the Cockpit are open (issue #234). The learner tree places visible prerequisites and authored unit steps before their successors, including within nested units. Independent siblings retain a stable order.
+not qualify yet. Since 30 November 2026 the map draws nested declared units
+(`parentUnitId`; sibling `order` holds in the map, its layout and the tree; a
+parent starts at its own opening, then its child units, then its other goals);
+the Cockpit recognizes a deck by the backend's rule everywhere, offers a course
+deck's full deck in the unit of its own goals, and card practice on a unit's
+board waits for that unit's opening. A learner who chose a parent unit keeps it
+as focus through the guided descent into its children, with or without
+AutoPilot (issue #234). The learner tree places visible prerequisites and authored unit steps before their successors, including within nested units. Independent siblings retain a stable order.
 
 Across subjects and pilot settings, green checks identify the learner's own
 successful goal evidence. The same checks in gray identify evidence-backed

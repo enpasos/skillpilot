@@ -5,7 +5,6 @@ import type { LearnerGoalNavigationMapProps } from '../../views/LearnerView'
 import { buildTreeCompletionProgressMap } from '../../utils/treeCompletionProgress'
 import { completionLabel } from '../../utils/levelCompletionApi'
 import { LearningUnitMap } from './LearningUnitMap'
-import { mapEntryPath } from './mapEntryPath'
 import { UNIT_MAP_LEARNING_MATERIALS } from '../../utils/learnerNavigation/learnerUnitMapPreviewSubjects'
 import { filterLearnerUnitMapToSubjects } from '../../utils/learnerNavigation/learnerUnitMapProjection'
 import { learnerUnitMapSubjectIds, MATHEMATICS_LANDSCAPE_ID, PHYSICS_LANDSCAPE_ID,
@@ -13,7 +12,7 @@ import { learnerUnitMapSubjectIds, MATHEMATICS_LANDSCAPE_ID, PHYSICS_LANDSCAPE_I
 import { useLearnerUnitFixture } from '../../utils/learnerNavigation/useLearnerUnitFixture'
 import type { LearningEntryProgress } from './types'
 import { buildUnitAssessmentActions, buildUnitFlashcardActions, cardDeckIdsByScope, findUnitMaterialScopes, mapDeckGoalIds,
-  placeUnitLearningResources, unitResourcePlacements } from './unitLearningMaterialActions'
+  placeUnitLearningResources, unitResourcePlacements, unitStudyScopeGoalId } from './unitLearningMaterialActions'
 
 /** A course outside the two preview subjects is named by its own title. */
 const subjectLabel = (landscapeId: string, english: boolean, courseTitles: ReadonlyMap<string, string>) =>
@@ -52,7 +51,7 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
     return scopes.size ? [{ material, scopes }] : []
   }), [progressFixture, goalIndexAll, visibleGoalIds])
   // Card practice follows the deck goals in the learner's scope (#85), not unit material files.
-  const deckSources = useMemo(() => new Map(canPracticeFlashcards ? mapDeckGoalIds(progressFixture, visibleGoalIds).flatMap(id => {
+  const deckSources = useMemo(() => new Map(canPracticeFlashcards ? mapDeckGoalIds(progressFixture, visibleGoalIds, goalIndexAll).flatMap(id => {
     const deckGoal = goalIndexAll.get(id)
     const source = deckGoal && getFlashcardSource?.(deckGoal)
     return source ? [[id, source] as const] : []
@@ -97,8 +96,7 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
   }, [resources, cardActions, materialScopes])
   const fixture = useMemo(() => placeUnitLearningResources(progressFixture, JSON.parse(placementKey)), [progressFixture, placementKey])
   const requestStudy = useCallback(async (scopeId: string, goalId: string) => {
-    const scopeGoalId = [...(mapEntryPath(progressFixture, scopeId) ?? [])].reverse().find(id => goalIndexAll.has(id)) ?? goalId
-    return !onRequestUnitStudy || await onRequestUnitStudy(scopeGoalId)
+    return !onRequestUnitStudy || await onRequestUnitStudy(unitStudyScopeGoalId(progressFixture, scopeId, goalId, goalIndexAll))
   }, [progressFixture, goalIndexAll, onRequestUnitStudy])
   const getGoalAction = useCallback((scopeId: string, id: string) => {
     const homeId = progressFixture.entryPaths?.[id]?.at(-2)

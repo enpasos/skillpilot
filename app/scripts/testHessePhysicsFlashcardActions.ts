@@ -328,7 +328,7 @@ for (const scope of ['', '-g8', '-g9', '-sekii']) for (const course of ['gk', 'l
       assert.equal(JSON.stringify(original), snapshot, 'map actions do not mutate the original completion/demand fixture')
       if (language === 'de') {
         // Every deck goal of the projection follows the same rule.
-        for (const deckId of mapDeckGoalIds(original, value.visibleGoalIds)) {
+        for (const deckId of mapDeckGoalIds(original, value.visibleGoalIds, value.goalIndexAll)) {
           const source = value.goalIndexAll.get(deckId)!.extendedData!.vocabularySource as string
           const otherDeck = await deckFor(source)
           const otherActions = buildUnitFlashcardActions(deckId, original, value.goalIndexAll, value.visibleGoalIds, otherDeck.cards, 'de')

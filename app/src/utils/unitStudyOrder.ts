@@ -115,22 +115,73 @@ export function compositionSiblingOrder(parent: UiGoal, children: readonly UiGoa
     .map(pair => ({ source: byNodeId.get(pair.after)!, target: byNodeId.get(pair.unit)! }))
 }
 
+/**
+ * The constraints of a board whose children follow a declared order: its child units follow one
+ * another in that order, and the board's other goals placed after the units follow the last one.
+ * They order the layout and the goal tree; they are no drawn relation and add no prerequisite.
+ */
+export function declaredChildOrderRelations(fixture: LearningMapFixture, scopeId: string): SiblingRelation[] {
+  const scope = fixture.entries[scopeId]
+  if (!scope?.declaredChildOrder) return []
+  const children = (scope.children ?? []).filter(id => !!fixture.entries[id])
+  const units = children.filter(id => fixture.entries[id].kind === 'unit')
+  const relations = units.slice(1).map((target, index) => ({ source: units[index], target }))
+  const last = units.at(-1)
+  if (last !== undefined) for (const target of children.slice(children.indexOf(last) + 1)) {
+    if (fixture.entries[target].kind !== 'unit') relations.push({ source: last, target })
+  }
+  return relations
+}
+
+/** A tree node the map shows only through the board of its declared unit starts with that board's
+ * own opening, as the board does; a tree node that is a map node itself keeps its own order. */
+export function projectedOrientationGoalId(fixture: LearningMapFixture, parentId: string, childIds: readonly string[]): string | undefined {
+  if (fixture.entries[parentId]) return
+  const board = fixture.entryPaths?.[parentId]?.filter(step => !!fixture.entries[step]).at(-1)
+  const opening = board === undefined ? undefined : fixture.entries[board].orientationGoalId
+  return opening !== undefined && childIds.includes(opening) ? opening : undefined
+}
+
 /** Tree rows may refer to a merged map unit by an alias. Project only edges
  * with unique endpoints among these siblings. Reference nodes on other boards
- * cannot change the tree's hierarchy. */
-export function projectedSiblingOrder(fixture: LearningMapFixture, parentId: string, childIds: readonly string[]): SiblingRelation[] | undefined {
+ * cannot change the tree's hierarchy. On a board whose children follow a declared
+ * order (declared course units), an endpoint the map shows directly on the board
+ * resolves, with the tree's children, to the sibling branch that contains it, so
+ * that a goal never precedes the branch of its visible prerequisite; the declared
+ * child order joins the relations. Other boards keep their rows unchanged. */
+export function projectedSiblingOrder(fixture: LearningMapFixture, parentId: string, childIds: readonly string[],
+  treeChildren?: (id: string) => readonly string[] | undefined): SiblingRelation[] | undefined {
   const entryId = (id: string) => fixture.entries[id] ? id : fixture.entryPaths?.[id]?.filter(step => !!fixture.entries[step]).at(-1)
   const scopeId = entryId(parentId)
   if (!scopeId) return
-  const relations = fixture.scopeRelations?.[scopeId] ?? []
+  const boardChildren = new Set(fixture.entries[scopeId].children ?? [])
+  const relations = [...fixture.scopeRelations?.[scopeId] ?? [], ...declaredChildOrderRelations(fixture, scopeId)]
   const rowsByEntry = new Map<string, string | null>()
   for (const id of childIds) {
     const entry = entryId(id)
     if (entry) rowsByEntry.set(entry, rowsByEntry.has(entry) ? null : id)
   }
-  if (![...rowsByEntry.keys()].some(id => fixture.entries[scopeId].children?.includes(id))) return
+  if (treeChildren && fixture.entries[scopeId].declaredChildOrder) {
+    const branchRows = new Map<string, Set<string>>()
+    for (const row of childIds) {
+      if (boardChildren.has(entryId(row) ?? '')) continue
+      const seen = new Set<string>()
+      const visit = (id: string) => {
+        for (const child of treeChildren(id) ?? []) {
+          if (seen.has(child)) continue
+          seen.add(child)
+          const entry = entryId(child)
+          if (entry && boardChildren.has(entry) && !rowsByEntry.has(entry)) branchRows.set(entry, new Set([...branchRows.get(entry) ?? [], row]))
+          visit(child)
+        }
+      }
+      visit(row)
+    }
+    for (const [entry, rows] of branchRows) rowsByEntry.set(entry, rows.size === 1 ? [...rows][0] : null)
+  }
+  if (![...rowsByEntry.keys()].some(id => boardChildren.has(id))) return
   return relations.flatMap(edge => {
     const source = rowsByEntry.get(edge.source), target = rowsByEntry.get(edge.target)
-    return source && target && !edge.backward ? [{ source, target }] : []
+    return source && target && source !== target && !('backward' in edge && edge.backward) ? [{ source, target }] : []
   })
 }

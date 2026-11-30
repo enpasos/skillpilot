@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import type { UiGoal } from '../goalTypes'
-import { getSrsFilterTags } from '../utils/srsTags'
+import { getSrsFilterTags, isFlashcardDeckGoal } from '../utils/srsTags'
 import { waitForSrsPracticeWrites } from '../utils/srsPracticeSync'
 import { calculateCardBoxStats, countedDeckCards, readExcludedCardIds, readLockedCardIds } from '../components/srs/cardBox'
 
@@ -34,7 +34,6 @@ type ClientStateSnapshot = {
 type SrsMasteryMap = Record<string, number>
 export type SrsDeckSourceResolver = (goal: UiGoal, language: 'de' | 'en') => string | undefined
 
-const SRS_TAG_PREFIX = 'srs-deck'
 
 export function useSrsMastery(
   goals: UiGoal[],
@@ -107,7 +106,7 @@ export function useSrsMastery(
     for (const goal of goals) {
       if (runId !== runRef.current) return
 
-      if (!goal.tags || !goal.tags.some((tag) => tag.startsWith(SRS_TAG_PREFIX))) {
+      if (!isFlashcardDeckGoal(goal)) {
         continue
       }
 

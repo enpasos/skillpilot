@@ -31,6 +31,45 @@ Das Lernzielbuch des Kurses bindet jedes Bild an zwei unabhängige Prüfvermerke
 
 **Integration offen.** [PR #276](https://github.com/enpasos/skillpilot/pull/276).
 
+## 30. November 2026, 11:00 MEZ – Lernkarte: Verbindungen eines Ziels in andere Einheiten
+
+Der Product Owner wollte die konkreten Verbindungen zwischen einzelnen Zielen sehen, die eine Einheit verlassen, einfach und nur auf Nachfrage, und dafür die Detailsicht hinter dem Wegpunkte-Symbol aufgeben. Fable 5.2 hat „Anschlüsse am Rand“ vorgeschlagen, der Product Owner hat Schritt 1 freigegeben. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Zur Sichtung.**
+- Die Lernkarte bleibt im Normalzustand unverändert. Erst wenn ein einzelnes Ziel ausgewählt ist, erscheinen zwei Leisten am Rand der Fläche: links „Braucht aus anderen Einheiten“ mit den direkten Voraussetzungen außerhalb der Fläche, rechts „Wird gebraucht in anderen Einheiten“ mit den direkten Nachfolgern außerhalb. Jeder Eintrag zeigt Haken, Titel und den Weg seiner Einheit, bei verschachtelten Einheiten zum Beispiel „Part I › U6“.
+- Ein Klick springt zu diesem Ziel; dort steht das Ausgangsziel auf der Gegenseite. Der Sprung ändert nur die Auswahl und schreibt nichts.
+- Mehr als sechs Einträge auf einer Seite werden nach Einheit gebündelt. Eine Voraussetzung aus einer späteren Einheit trägt die rote Rückgriff-Marke. Ziele, die die Karte nicht zeigt, sind genannt, aber nicht anklickbar. Auf dem Handy werden die Leisten zu zwei Zeilen.
+- Entfernt sind die Detailsicht hinter dem Wegpunkte-Symbol und die Kettenmarke an den Kästchen; ihre zwei Erklärungen stehen jetzt als Hinweis an der Legende.
+- Zahlen: Im Kurs Lineare Algebra haben 62 Ziele Voraussetzungen aus anderen Einheiten, 48 werden in anderen Einheiten gebraucht, 73 Verbindungen gehen über Einheitsgrenzen. In Hessen G9 werden bei 37 Zielen Seiten gebündelt.
+
+**Nachweise.** Gebaut hat Opus nach Fables Entwurf. Es bestehen der neue Test `testLearnerMapOutsideConnections.ts`, eine Browserprüfung in `testNativeLearnerMapUi.ts` (beide Leisten, Sprung hin und zurück, keine Schreibzugriffe; Desktop, 320 und 390 Pixel), die Suiten der Lernkarte, `testLevelCompletionUi.tsx`, Lint und Typprüfung. Claude hat die Ansicht lokal mit den verschachtelten Teilen geprüft und sie dem Product Owner zur Sichtung gestartet.
+
+**Integration offen.** [PR #274](https://github.com/enpasos/skillpilot/pull/274).
+
+## 30. November 2026, 10:49 MEZ – Kurs Lineare Algebra: Teile als verschachtelte Einheiten
+
+Der Product Owner hat am 30. November 2026 entschieden, dass die drei Teile des Kurses echte Einheiten werden, die ihre Einheiten enthalten, für alle Teile auf einmal. Dieses Paket baut das in den Daten und im Cockpit (Issue #234). Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Entscheidungen.**
+- **Kleinste Lösung:** Die bisherigen Abschlusseinheiten `part-1` und `part-2` sind selbst die Teile geworden. Teil I enthält U1 bis U6b, Teil II U7 bis U10, der neue Teil III U11 bis U15. U0 bleibt vor den Teilen. Die Eröffnungen von Teil I und II sind zu Eröffnungen des ganzen Teils umgeschrieben, Teil III hat eine neue. Verbindende Ziele, Kartenstapel und Teilprüfung bleiben am Ende ihres Teils. Keine Kennung, keine Prüfung und keine Voraussetzung hat sich geändert.
+- **Reihenfolge:** Die erklärte Reihenfolge der Einheiten (`order`) gilt jetzt in der Lernkarte, in ihrem Layout und im Zielbaum.
+- **Fokus beim Abstieg:** Wer einen Teil gewählt hat und eine Einheit darin beginnt, behält den Teil als Fokus, von Hand wie mit AutoPilot. Nach der Einheit bietet das Backend die nächste Einheit des Teils an. Wer eine Einheit direkt wählt, beginnt wie bisher mit ihrer Eröffnung (Entscheidung vom 22. November 2026).
+- **Einstieg:** Ein Kurs mit vollständig erklärten Einheiten bietet zum Start nur seine obersten Einheiten an: U0 und die drei Teile statt 19 Einheiten.
+- **Kartenstapel:** Das Cockpit erkennt einen Kartenstapel nach derselben Regel wie das Backend. Ein Kursstapel bietet „Gesamten Lernkartenstapel üben“ in seiner eigenen Einheit an.
+- **Gymnasium:** Die Zielbäume und Karten von Mathematik und Physik bleiben unverändert. Zwei kleine Wirkungen bleiben bewusst: Drei Mathematik-Stapel bieten das Üben des ganzen Stapels auch auf ihrer eigenen Fläche an, und 100 Einheitsflächen prüfen das Üben gegen ihre eigene Eröffnung. Eine strengere Baumregel (kein Ziel vor seiner sichtbaren Voraussetzung) hätte 7.366 Geschwisterlisten verändert. Sie gilt vorerst nur für Kurse; eine Stichprobe für eine spätere Sichtung liegt bereit.
+
+**Zur Sichtung.** Die Lernkarte des Kurses zeigt vier oberste Flächen: U0, Teil I (80 Ziele), Teil II (52) und Teil III (45). Die Qualitätskarten `part-1-quality.md`, `part-2-quality.md` und die neue `part-3-quality.md` beschreiben die Teile.
+
+**Nachweise.** Gebaut haben zwei Opus-Agenten, einer für die Plattform, einer für die Daten. Codex hat die Plattform unabhängig geprüft (nur lesend). Sein Urteil war „überarbeiten“; alle acht Befunde sind eingearbeitet, darunter die Reihenfolge in Layout und Baum, eine Regel für Kartenstapel im ganzen Cockpit und der gleiche Fokus mit und ohne AutoPilot. Es bestehen:
+- 22 Skripte der Lernkarte und des Zielbaums, Lint und Typprüfung;
+- 526 Backend-Tests vor der Zusammenführung, danach erneut die Kurs- und Einheitentests;
+- die Einheitenprüfung (20 Einheiten, kein Befund), die Kursprüfung, die Formelprüfung und die Schemata;
+- der Vergleich aller 190 Mathematik- und Physiksichten: keine Änderung an Karten und Zielbäumen.
+
+Die Abschlüsse von #270 und #271 sind in diesem PR nachgetragen.
+
+**Integration offen.** [PR #273](https://github.com/enpasos/skillpilot/pull/273).
+
 ## 30. November 2026, 08:42 MEZ – Kurs Lineare Algebra: Lernzielbilder für U12 bis U15
 
 Codex hat die neun fehlenden Lernzielbilder von U12, U13 und U14 und die sechs von U15 erzeugt und unter eigener Qualitätssicherung geprüft. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
@@ -65,7 +104,7 @@ Teil III bekommt seine letzte Einheit. U15 folgt Vorlesung 24 ab 35:13 und Vorle
 - Fehlende Voraussetzungen (verschiedene Eigenwerte, quadratisches $U$, reelle Signale) sind ergänzt, richtige Wege werden angenommen, eine Lücke im Graphen ist geschlossen.
 Claude hat die neuen Beispiele nachgerechnet. Es bestehen die Formelprüfung (Grenzen 477 und 567), die Einheitenprüfung (19 Einheiten, kein Befund), die Kursprüfung, die Schemata, die Vorlesungsintervalle (46 Links), `ExamLatexStorageConventionsTest` und `MitOcwFrontierWalkthroughTest`. Die Lizenzprüfung gegen 804 Quellen findet nur Vorlesungstitel und Standardschreibweisen.
 
-**Integration offen.** [PR #271](https://github.com/enpasos/skillpilot/pull/271). Er baut auf PR #270 auf und enthält dessen Änderungen, bis #270 gemergt ist.
+**Integration abgeschlossen.** [PR #271](https://github.com/enpasos/skillpilot/pull/271) kam am 30. November 2026 um 08:39 MEZ über den Merge-Commit `000c5bab5a` auf `main`; der PR-Stand `36c6cee35d` ist darin enthalten. Die PR-CI bestand mit 19 Prüfungen, eine optionale wurde übersprungen. Der vollständige Lauf auf `main` mit diesem Paket, auf `000c5bab5a`, bestand um 09:45 MEZ mit 14 von 14 Jobs ([Lauf 46375405670](https://github.com/enpasos/skillpilot/actions/runs/46375405670)).
 
 ## 30. November 2026, 06:46 MEZ – Kurs Lineare Algebra: Prüfungen freigegeben, Lizenz klargestellt
 
@@ -89,7 +128,7 @@ Der Product Owner hat am 30. November 2026 alle Prüfungen freigegeben, die auf 
 
 Die Lizenzprüfung gegen 804 Quellen findet keine neue Wortfolge. Die Abschlüsse von #268 und #269 sind in diesem PR nachgetragen.
 
-**Integration offen.** [PR #270](https://github.com/enpasos/skillpilot/pull/270).
+**Integration abgeschlossen.** [PR #270](https://github.com/enpasos/skillpilot/pull/270) kam am 30. November 2026 um 07:58 MEZ über den Merge-Commit `ed488719ad` auf `main`; der PR-Stand `09a27707e7` ist darin enthalten. Die PR-CI bestand mit 19 Prüfungen, eine optionale wurde übersprungen. Den Lauf auf dem Merge-Commit brach der Merge von #271 ab. Der vollständige Lauf auf `main` mit diesem Paket, auf `000c5bab5a`, bestand um 09:45 MEZ mit 14 von 14 Jobs ([Lauf 46375405670](https://github.com/enpasos/skillpilot/actions/runs/46375405670)).
 
 ## 30. November 2026, 02:35 MEZ – Kurs Lineare Algebra: Fable-Nachprüfung von U7 bis U14 und Teil II
 
