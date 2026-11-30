@@ -41,7 +41,7 @@ import { hasUnsignedLegacySrsData, SRS_STATE_RELOADED_EVENT, type SrsPracticeSna
 import { isMastered } from '../goalUiUtils'
 import { useSrsMastery } from '../hooks/useSrsMastery'
 import { useFlashcardSetStatus } from '../hooks/useFlashcardSetStatus'
-import { getSrsFilterTagsForGoal } from '../utils/srsTags'
+import { getSrsFilterTagsForGoal, isFlashcardDeckGoal } from '../utils/srsTags'
 import type { FlashcardPracticeRequest } from '../utils/flashcardPractice'
 import { interpolateTemplate } from '../utils/interpolateTemplate'
 import { goalMatchesFilter, isWildcardFilter, splitFilterIds } from '../utils/goalFilters'
@@ -818,14 +818,16 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
   const srsGoals = useMemo(() => {
     return Array.from(goalIndexAll.values()).filter((goal) => {
       if (landscapeId && goal.landscapeId && goal.landscapeId !== landscapeId) return false
-      if (!goal.tags || !goal.tags.some((tag) => tag.startsWith('srs-deck'))) return false
+      if (!isFlashcardDeckGoal(goal)) return false
       return typeof getSrsSource(goal) === 'string'
     })
   }, [goalIndexAll, landscapeId, getSrsSource])
 
   const srsMasteryByGoal = useSrsMastery(srsGoals, skillpilotId, srsMasteryTick, localizedLanguage, getSrsSource)
+  // One deck recognition, the backend's rule: a course deck needs no srs-deck tag (issue #234).
+  const currentGoalIsFlashcardDeck = isFlashcardDeckGoal(currentGoal)
   const currentFlashcardSetStatus = useFlashcardSetStatus(
-    currentGoal?.tags?.some((tag) => tag.startsWith('srs-deck')) ? currentGoal : null,
+    currentGoalIsFlashcardDeck ? currentGoal : null,
     skillpilotId,
     srsReloadCounter,
     localizedLanguage,
@@ -844,7 +846,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
     : VERIFIED_RECALL_DEFAULT_BATCH_SIZE
 
   useEffect(() => {
-    if (!currentGoal?.tags?.some((tag) => tag.startsWith('srs-deck'))) return
+    if (!currentGoal || !currentGoalIsFlashcardDeck) return
     setVerifiedRecallBatchSizeByGoal((current) => {
       if (current[currentGoal.id] !== undefined) return current
       const stored = localStorage.getItem(verifiedRecallBatchStorageKey(skillpilotId, currentGoal.id))
@@ -854,7 +856,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
         [currentGoal.id]: clampVerifiedRecallBatchSize(parsed),
       }
     })
-  }, [currentGoal, skillpilotId])
+  }, [currentGoal, currentGoalIsFlashcardDeck, skillpilotId])
 
   const handleVerifiedRecallBatchSizeChange = useCallback((goalId: string, value: number) => {
     const next = clampVerifiedRecallBatchSize(value)
@@ -3349,7 +3351,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
   useEffect(() => {
     const goalId = currentGoal?.id
     if (!goalId) return
-    if (!currentGoal?.tags?.some((tag) => tag.startsWith('srs-deck'))) return
+    if (!currentGoalIsFlashcardDeck) return
 
     const mastery = srsMasteryByGoal[goalId]
     if (mastery === undefined) return
@@ -3376,7 +3378,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
         srsCompletionInFlightRef.current.delete(goalId)
       }
     })()
-  }, [currentGoal?.id, currentGoal?.tags, skillpilotId, srsMasteryByGoal, refreshState, onRefresh, syncClientData])
+  }, [currentGoal?.id, currentGoalIsFlashcardDeck, skillpilotId, srsMasteryByGoal, refreshState, onRefresh, syncClientData])
 
   const handleFileChange = useCallback(async (event: React.ChangeEvent<HTMLInputElement>) => {
     const file = event.target.files?.[0];
@@ -4018,7 +4020,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
                   nextStep={introductionNextGoal ? { title: getLearnerGoalTitle(introductionNextGoal), open: () => onSelectGoal(introductionNextGoal.id) } : undefined}
                   active={!isLearningMapOpen && !isSetupOpen && !isDataManagementOpen && !isModalOpen
                     && learnerStateLoadStatus === 'ready' && !isPersonalConfigHydrating}
-                  onContinue={startFromIntroduction ? continueUnitIntroduction : undefined} /> : currentGoal.tags && currentGoal.tags.some(t => t.startsWith('srs-deck')) ? (
+                  onContinue={startFromIntroduction ? continueUnitIntroduction : undefined} /> : currentGoalIsFlashcardDeck ? (
                     <div className="bg-white dark:bg-slate-900 rounded-xl shadow-sm border border-border-color p-6">
                       <div className="mb-6 border-b border-border-color pb-4">
                         <h1 className="text-2xl font-bold text-sky-600 dark:text-sky-400 mb-2">

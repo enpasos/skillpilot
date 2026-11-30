@@ -2,7 +2,7 @@ import type { UiGoal } from '../../goalTypes'
 import type { LearningMapFixture, MapPracticeMaterial, UnitStudyRecommendation } from '../../components/learningUnitMap/types'
 import { sortGoalsTopologically } from '../goalSorter'
 import { isUnitMaterialSource, UNIT_MAP_LEARNING_MATERIALS } from '../unitLearningMaterial'
-import { compositionSiblingOrder, projectedSiblingOrder, projectUnitStudyRecommendations } from '../unitStudyOrder'
+import { compositionSiblingOrder, projectedOrientationGoalId, projectedSiblingOrder, projectUnitStudyRecommendations } from '../unitStudyOrder'
 import type { TreeAudience } from '../treeProjectionRuntime'
 
 export function buildSortedChildrenMap(
@@ -38,7 +38,8 @@ export function buildSortedChildrenMap(
     const material = materialByScope.get(parentId)
     const sorted = sortGoalsTopologically(goals, {
       allGoalsById: allGoals,
-      orientationGoalId: material?.unit.orientationGoalId,
+      orientationGoalId: material?.unit.orientationGoalId
+        ?? (parent && unitFixture ? projectedOrientationGoalId(unitFixture, parentId, childIds) : undefined),
       guidedStudyOrder: material?.guidedStudyOrder,
       studyRecommendations: studyRecommendationsByScope.get(parentId),
       siblingOrder: parent && ((unitFixture && projectedSiblingOrder(unitFixture, parentId, childIds))

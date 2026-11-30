@@ -115,6 +115,15 @@ export function compositionSiblingOrder(parent: UiGoal, children: readonly UiGoa
     .map(pair => ({ source: byNodeId.get(pair.after)!, target: byNodeId.get(pair.unit)! }))
 }
 
+/** A tree node the map shows only through the board of its declared unit starts with that board's
+ * own opening, as the board does; a tree node that is a map node itself keeps its own order. */
+export function projectedOrientationGoalId(fixture: LearningMapFixture, parentId: string, childIds: readonly string[]): string | undefined {
+  if (fixture.entries[parentId]) return
+  const board = fixture.entryPaths?.[parentId]?.filter(step => !!fixture.entries[step]).at(-1)
+  const opening = board === undefined ? undefined : fixture.entries[board].orientationGoalId
+  return opening !== undefined && childIds.includes(opening) ? opening : undefined
+}
+
 /** Tree rows may refer to a merged map unit by an alias. Project only edges
  * with unique endpoints among these siblings. Reference nodes on other boards
  * cannot change the tree's hierarchy. */

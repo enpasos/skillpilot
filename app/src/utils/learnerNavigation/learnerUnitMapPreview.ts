@@ -355,18 +355,34 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
     }
   }
 
-  // Declared learning units (contract 1.2 `own` placements) where the data carries them.
+  // Declared learning units (contract 1.2 `own` placements) where the data carries them, with
+  // their parent unit (`parentUnitId`) and their place among their siblings (`order`).
   const memberUnits: LearnerMapMemberUnit[] = []
   for (const source of landscapeSources) {
     const meta = source.meta
     if (!meta?.landscapeId || !subjects.has(meta.landscapeId)) continue
-    for (const unit of meta.programUnits ?? []) {
-      if (unit.kind !== 'learningUnit') continue
-      const goalIds = (meta.goalPlacements ?? []).filter(placement => placement.unitId === unit.id && placement.relation === 'own')
-        .map(placement => placement.goalId)
-      if (goalIds.length) memberUnits.push({ key: `learning-unit:${meta.landscapeId}:${unit.id}`,
-        label: language === 'en' ? unit.labelEn ?? unit.label : unit.label, goalIds,
-        withAssessments: (unit.coverageReviews?.length ?? 0) > 0 })
+    const learningUnits = (meta.programUnits ?? []).filter(unit => unit.kind === 'learningUnit')
+    const unitIds = new Set(learningUnits.map(unit => unit.id))
+    const keyOf = (id: string) => `learning-unit:${meta.landscapeId}:${id}`
+    const ownGoals = new Map<string, string[]>()
+    const childUnits = new Map<string, string[]>()
+    for (const unit of learningUnits) {
+      ownGoals.set(unit.id, (meta.goalPlacements ?? []).filter(placement => placement.unitId === unit.id && placement.relation === 'own')
+        .map(placement => placement.goalId))
+      if (unit.parentUnitId && unit.parentUnitId !== unit.id && unitIds.has(unit.parentUnitId)) {
+        childUnits.set(unit.parentUnitId, [...childUnits.get(unit.parentUnitId) ?? [], unit.id])
+      }
+    }
+    // A unit appears when it or a unit inside it owns a goal; a parent without goals of its own still holds its children.
+    const holdsGoal = (id: string, path: ReadonlySet<string> = new Set()): boolean => !path.has(id)
+      && (!!ownGoals.get(id)?.length || (childUnits.get(id) ?? []).some(child => holdsGoal(child, new Set([...path, id]))))
+    for (const unit of learningUnits) {
+      if (!holdsGoal(unit.id)) continue
+      const parent = unit.parentUnitId && unit.parentUnitId !== unit.id && unitIds.has(unit.parentUnitId) ? unit.parentUnitId : undefined
+      memberUnits.push({ key: keyOf(unit.id),
+        label: language === 'en' ? unit.labelEn ?? unit.label : unit.label, goalIds: ownGoals.get(unit.id)!,
+        withAssessments: (unit.coverageReviews?.length ?? 0) > 0,
+        ...(parent ? { parentKey: keyOf(parent) } : {}), ...(typeof unit.order === 'number' ? { order: unit.order } : {}) })
     }
   }
   return { maxStep, step, units, after, memberUnits }

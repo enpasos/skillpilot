@@ -21,9 +21,14 @@ export interface LearnerMapUnitOrder {
 export interface LearnerMapMemberUnit {
   key: string
   label: string
+  /** Its own goals; a unit with child units also holds the goals of its descendants. */
   goalIds: readonly string[]
   /** Its entry names coverage reviews of its own assessments (concept B2). */
   withAssessments?: boolean
+  /** Key of the member unit that contains it (contract 1.2 `parentUnitId`). */
+  parentKey?: string
+  /** Its place among its sibling units (contract 1.2 `order`); without it the present tree order holds. */
+  order?: number
 }
 
 export interface LearnerUnitMapProjectionInput extends LearnerMapProjectionInput {
@@ -55,6 +60,8 @@ export type LearnerUnitMapFindingKind =
   | 'memberUnitSplit'
   /** No own goal of a member unit is in this map. */
   | 'memberUnitAbsent'
+  /** Member units name each other as parent in a cycle; each of them stands where its own goals lie. */
+  | 'memberUnitCycle'
 
 export interface LearnerUnitMapFinding {
   kind: LearnerUnitMapFindingKind
@@ -252,9 +259,44 @@ export function buildLearnerUnitMapProjection(input: LearnerUnitMapProjectionInp
   })
   const leafDependents = (id: string) => resolver.isCanonicalCluster(id) ? [...new Set([id, ...resolver.atoms(id)])] : [id]
 
-  // Member units: shown only where all their present own goals share one parent.
-  for (const unit of memberUnits) {
-    const present = [...new Set(unit.goalIds)].filter(id => entries[id] && entries[id].kind !== 'unit' && parentOf.has(id))
+  // Nested member units (contract 1.2 `parentUnitId`): a unit holds its own goals and those
+  // of its descendants. Parents are placed first, so that each child unit is carved out of
+  // its parent's board, at any depth. A cycle of parent declarations nests nothing.
+  const memberByKey = new Map<string, LearnerMapMemberUnit>()
+  for (const unit of memberUnits) if (!memberByKey.has(unit.key)) memberByKey.set(unit.key, unit)
+  const parentUnitKey = new Map<string, string>()
+  for (const [key, unit] of memberByKey) {
+    if (unit.parentKey && unit.parentKey !== key && memberByKey.has(unit.parentKey)) parentUnitKey.set(key, unit.parentKey)
+  }
+  const cyclic = [...parentUnitKey.keys()].filter(key => {
+    const seen = new Set<string>()
+    for (let current = parentUnitKey.get(key); current && !seen.has(current); current = parentUnitKey.get(current)) {
+      if (current === key) return true
+      seen.add(current)
+    }
+    return false
+  })
+  if (cyclic.length) {
+    cyclic.forEach(key => parentUnitKey.delete(key))
+    report({ kind: 'memberUnitCycle', unitKeys: cyclic,
+      message: `Units ${cyclic.join(', ')} name each other as parent; they are not nested.` })
+  }
+  const childUnitKeys = new Map<string, string[]>()
+  for (const [key, parent] of parentUnitKey) childUnitKeys.set(parent, [...childUnitKeys.get(parent) ?? [], key])
+  const scopeGoalIds = (key: string, own: readonly string[]): string[] =>
+    [...own, ...(childUnitKeys.get(key) ?? []).flatMap(child => scopeGoalIds(child, memberByKey.get(child)!.goalIds))]
+  const unitDepth = (key: string): number => {
+    const parent = parentUnitKey.get(key)
+    return parent ? unitDepth(parent) + 1 : 0
+  }
+  const placementOrder = memberUnits.map((unit, index) => ({ unit, index, depth: unitDepth(unit.key) }))
+    .sort((left, right) => left.depth - right.depth || left.index - right.index).map(({ unit }) => unit)
+  const declaredOrder = new Map<string, number>()
+
+  // Member units: shown only where all their present goals share one parent.
+  for (const unit of placementOrder) {
+    const present = [...new Set(scopeGoalIds(unit.key, unit.goalIds))]
+      .filter(id => entries[id] && entries[id].kind !== 'unit' && parentOf.has(id))
     if (!present.length) {
       report({ kind: 'memberUnitAbsent', unitKeys: [unit.key], message: `No own goal of unit ${unit.key} is in this map.` })
       continue
@@ -292,10 +334,13 @@ export function buildLearnerUnitMapProjection(input: LearnerUnitMapProjectionInp
     entries[parentId].children!.splice(Math.min(firstIndex, entries[parentId].children!.length), 0, id)
     childSet.set(parentId, new Set(entries[parentId].children))
     parentOf.set(id, parentId)
-    for (const goalId of present) addChild(id, goalId)
+    // A parent's board keeps the tree order of the goals it takes over from the board above.
+    const moved = childUnitKeys.has(unit.key) ? [...present].sort((left, right) => siblings.indexOf(left) - siblings.indexOf(right)) : present
+    for (const goalId of moved) addChild(id, goalId)
     unitEntryIdByKey.set(unit.key, id)
     unitKeyByEntryId.set(id, unit.key)
     memberUnitEntryIds.add(id)
+    if (unit.order !== undefined) declaredOrder.set(id, unit.order)
     // A removed cluster whose shown goals all moved onto this board leads there,
     // so that selecting it in the tree opens the unit instead of the board above.
     for (const [alias, owner] of aliasOwner) {
@@ -303,6 +348,31 @@ export function buildLearnerUnitMapProjection(input: LearnerUnitMapProjectionInp
       const shown = resolver.atoms(alias).filter(atom => entries[atom])
       if (shown.length && shown.every(atom => present.includes(atom))) aliasOwner.set(alias, id)
     }
+  }
+  // Sibling member units that declare an `order` take their slots in that order; the others keep their place.
+  for (const board of new Set([...declaredOrder.keys()].map(id => parentOf.get(id)!))) {
+    const children = entries[board].children!
+    const slots = children.flatMap((id, index) => declaredOrder.has(id) ? [index] : [])
+    const ordered = slots.map(index => children[index]).sort((left, right) => declaredOrder.get(left)! - declaredOrder.get(right)!)
+    slots.forEach((slot, index) => { children[slot] = ordered[index] })
+  }
+  // A parent's board starts at its own opening, then shows its child units in their order,
+  // then its other goals in their present order.
+  for (const [key, childKeys] of childUnitKeys) {
+    const boardId = unitEntryIdByKey.get(key)
+    if (!boardId || !memberUnitEntryIds.has(boardId)) continue
+    const board = entries[boardId]
+    const childIds = new Set(childKeys.flatMap(child => {
+      const id = unitEntryIdByKey.get(child)
+      return id && parentOf.get(id) === boardId ? [id] : []
+    }))
+    if (!childIds.size) continue
+    const own = new Set(memberByKey.get(key)!.goalIds)
+    const openings = board.children!.filter(id => own.has(id) && canonicalGoalIndexAll.get(id)?.semanticKind === 'orientation')
+    const opening = openings.length === 1 ? openings[0] : undefined
+    board.children = [...opening ? [opening] : [], ...board.children!.filter(id => childIds.has(id)),
+      ...board.children!.filter(id => id !== opening && !childIds.has(id))]
+    if (opening) board.orientationGoalId = opening
   }
 
   // Declared order: accepted only between children of one unit, without cycles.

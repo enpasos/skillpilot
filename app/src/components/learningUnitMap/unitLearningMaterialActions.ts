@@ -47,8 +47,9 @@ export function mapDeckGoalIds(fixture: LearningMapFixture, visibleGoalIds: Read
  * backend's unit cards: a unit offers the deck's cards whose understanding
  * goals are atomic content goals of the unit at any depth. A unit material
  * file is no condition. On its own board the deck node offers the full deck
- * once the deck offers unit practice, otherwise it stays an ordinary goal;
- * the boards above reach the deck through that board and get no second copy.
+ * once the deck offers unit practice or that board is a unit holding goals of
+ * its cards, otherwise it stays an ordinary goal; the boards above reach the
+ * deck through that board and get no second copy.
  * Which of these cards are released is the server's decision, shown by the
  * drill: the map has no card state.
  *
@@ -93,7 +94,9 @@ export function buildUnitFlashcardActions(
     for (const child of entry.children ?? []) visit(child)
   }
   visit(fixture.rootId)
-  if (!units.size) return units
+  // A deck that lies in the unit of its own goals offers the full deck there (issue #234).
+  const ownUnitCards = fixture.entries[deckHome].kind === 'unit' && selectPracticeCards(cards, filterTags, collect(deckHome)).length > 0
+  if (!units.size && !ownUnitCards) return units
   return new Map([[deckHome, { goalId: memoryId,
     title: language === 'en' ? 'Practice the full deck' : 'Gesamten Lernkartenstapel üben' }], ...units])
 }
