@@ -700,9 +700,12 @@ export function buildLearnerUnitMapProjection(input: LearnerUnitMapProjectionInp
   for (const [alias, owner] of aliasOwner) {
     if (!entries[alias] && entryPaths[owner]) entryPaths[alias] = [...entryPaths[owner], alias]
   }
+  // A course whose top level is one declared unit opens on that unit's board instead of a single box.
+  const top = entries[rootId].children ?? []
+  const startScopeId = top.length === 1 && memberUnitEntryIds.has(top[0]) && entries[top[0]].children?.length ? top[0] : undefined
   return promoteSingleGoalGroups({ rootId, title: 'Meine Lernziele', entries, entryPaths, scopeRelations, scopeContext, contextGoalTitles,
     getRequirementContext: resolver.getRequirementContext, findings, subjectIds,
-    unitEntryIds: Object.fromEntries(unitEntryIdByKey), unitOpeningIds })
+    unitEntryIds: Object.fromEntries(unitEntryIdByKey), unitOpeningIds, ...(startScopeId !== undefined ? { startScopeId } : {}) })
 }
 
 /**

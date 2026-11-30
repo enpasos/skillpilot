@@ -13,6 +13,7 @@ import { computeLearningScopeLayout } from '../src/components/learningUnitMap/le
 import Elk from 'elkjs/lib/elk.bundled.js'
 import { isFlashcardDeckGoal } from '../src/utils/srsTags'
 import { getOutsideConnections } from '../src/components/learningUnitMap/outsideConnections'
+import { defaultMapScopePath } from '../src/components/learningUnitMap/mapEntryPath'
 
 // Small hand-made learner trees: every cluster is a tree node, every leaf an atomic goal.
 const subjectA = 'subject-a'
@@ -436,6 +437,7 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
   const atoms = goals.filter(item => item.type === 'atomic').map(item => item.id).sort()
   assert.deepEqual(atomsBelow(fixture.rootId).sort(), atoms, 'every atomic goal of the course lies in one of its units')
   assert.deepEqual(fixture.findings, [])
+  assert.equal(fixture.startScopeId, undefined, 'a course with several top-level units opens at the root')
   // Since 30 November 2026 the three parts are units that contain their units; U0 stays at the root.
   assert.deepEqual(children(fixture, fixture.rootId), ['u0', 'part-1', 'part-2', 'part-3'].map(boardOf),
     'four top-level boards: U0 and the three parts')
@@ -702,6 +704,37 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
   assertArrowsAmongChildren(ordered, 'declared course order')
 }
 
+// A course whose top level is one declared unit opens on that unit's board: the root would show a
+// single box. The breadcrumb keeps the root above it, and going up still reaches the root.
+{
+  const courseId = 'course-with-one-top-unit'
+  const node = (id: string, contains: string[] = [], requires: string[] = []) => goal(id, contains, requires, courseId)
+  const course = tree([{ ...node('s-root', ['s-course']), tags: ['root'] }, node('s-course', ['s-open', 's-a', 's-b']),
+    { ...node('s-open'), semanticKind: 'orientation' }, node('s-a', ['a-1']), node('s-b', ['b-1']), node('a-1'), node('b-1', [], ['a-1'])], ['s-root'])
+  const unit = (id: string, order: number, extra: Record<string, unknown> = {}) => ({ id, kind: 'learningUnit' as const, label: id, order, ...extra })
+  const placements = [['s-open', 'course'], ['a-1', 'a'], ['b-1', 'b']].map(([goalId, unitId]) => ({ goalId, unitId, relation: 'own' as const }))
+  const map = (programUnits: ReturnType<typeof unit>[], goalPlacements = placements) => {
+    const meta = { landscapeId: courseId, learningUnitCoverage: 'complete' as const, programUnits, goalPlacements }
+    const preview = deriveLearnerUnitMapPreview({ ...course, landscapeSources: [{ meta }], language: 'en' })
+    return buildLearnerUnitMapProjection({ ...course, units: preview.units, after: preview.after, memberUnits: preview.memberUnits })
+  }
+  const single = map([unit('course', 0), unit('a', 1, { parentUnitId: 'course' }), unit('b', 2, { parentUnitId: 'course', after: ['a'] })])
+  const courseBoard = single.unitEntryIds[`learning-unit:${courseId}:course`]
+  assert.deepEqual(single.findings, [])
+  assert.deepEqual(children(single, single.rootId), [courseBoard], 'the top level holds one declared unit')
+  assert.deepEqual(children(single, courseBoard)!.map(id => single.entries[id].title), ['s-open', 'a', 'b'], 'its board holds its opening and its two children')
+  assert.equal(single.unitOpeningIds?.[courseBoard], 's-open')
+  assert.equal(single.startScopeId, courseBoard, 'the map opens on the board of the single top-level unit')
+  assert.deepEqual(defaultMapScopePath(single), [single.rootId, courseBoard], 'the breadcrumb keeps the root above the course board')
+  assert.deepEqual(defaultMapScopePath(filterLearnerUnitMapToSubjects(single, new Set([courseId]))), [single.rootId, courseBoard])
+  // Several top-level units keep the root.
+  const several = map([unit('course', 0), unit('a', 1), unit('b', 2, { after: ['a'] })],
+    [['s-open', 'course'], ['a-1', 'a'], ['b-1', 'b']].map(([goalId, unitId]) => ({ goalId, unitId, relation: 'own' as const })))
+  assert.equal(several.startScopeId, undefined)
+  assert.deepEqual(defaultMapScopePath(several), [several.rootId])
+  assert.deepEqual(defaultMapScopePath({ ...single, startScopeId: 'unknown' }), [single.rootId], 'an unknown start board falls back to the root')
+}
+
 // A goal never precedes the branch of its visible prerequisite: a part's tree order is
 // group, exam, opening, child; the group holds the part's goals x and y, and the exam requires x.
 {
@@ -740,4 +773,5 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
 console.log('Learner unit map projection passed: units and goals only, unequal depth, removed clusters, merged keys, '
   + 'subject filter, arrows among children, declared/derived/backward order, bad after, preparation, member units, '
   + 'courses with declared units, nested declared units with their order, declared course unit order (after), '
+  + 'the start board of a course with one top-level unit, '
   + 'course deck practice and deck recognition.')
