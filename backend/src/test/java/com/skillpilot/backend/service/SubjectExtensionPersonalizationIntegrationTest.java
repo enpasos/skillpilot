@@ -18,12 +18,17 @@ import com.skillpilot.backend.repository.LearnerRepository;
 import com.skillpilot.backend.ui.LearnerUiController;
 import jakarta.persistence.EntityManager;
 import java.nio.file.Path;
+import java.time.Clock;
 import java.util.List;
 import java.util.Map;
 import org.junit.jupiter.api.Test;
+import org.mockito.Mockito;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.context.TestConfiguration;
+import org.springframework.context.annotation.Bean;
 import org.springframework.http.MediaType;
+import org.springframework.scheduling.TaskScheduler;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 import org.springframework.test.web.servlet.MockMvc;
@@ -44,6 +49,23 @@ class SubjectExtensionPersonalizationIntegrationTest {
     @Autowired ObjectMapper json;
     @MockitoSpyBean LandscapeService landscapes;
     @MockitoSpyBean CompositionViewService views;
+
+    /**
+     * Scheduled jobs read the two spied services on the scheduling thread, for example
+     * {@code CurriculaService.refreshMetrics} right after the context starts. Mockito stubbing is
+     * not thread-safe: a spy call that ends while {@code doReturn} registers its answer takes that
+     * answer, and the intended stub silently does not exist. No scheduled job runs in this
+     * context; production scheduling is unchanged.
+     */
+    @TestConfiguration(proxyBeanMethods = false)
+    static class WithoutScheduledJobs {
+        @Bean
+        TaskScheduler taskScheduler() {
+            TaskScheduler scheduler = Mockito.mock(TaskScheduler.class);
+            Mockito.when(scheduler.getClock()).thenReturn(Clock.systemUTC());
+            return scheduler;
+        }
+    }
 
     @Test
     void bothPathsPersistBaseAndMaximumThroughFlowOne() throws Exception {
