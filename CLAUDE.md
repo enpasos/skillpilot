@@ -161,10 +161,12 @@ its first complete unit being the first piece for the trial with learners
 (MIT OpenCourseWare is CC BY-NC-SA 4.0: link, never copy; own wording;
 "aligned with"; it is the only entry for 18.06, titled "Linear Algebra ·
 aligned with MIT 18.06 (MIT OpenCourseWare)"; units U0–U14 with U6b and a
-Fourier unit, three parts by the 2010 exams; since 30 November 2026 the parts
-are nested units (Part I contains U1–U6b, Part II U7–U10, Part III U11–U15;
-U0 at the root), the former review units being the parts themselves, each
-part ending with its integrating goals and part exam; goal images per goal in the
+Fourier unit, three parts by the 2010 exams; since 30 November 2026 the course
+is a learning unit (`course`) that contains U0 and the three parts and owns its
+opening "Start Linear Algebra"; the parts are nested units (Part I U1–U6b,
+Part II U7–U10, Part III U11–U15), the former review units being the parts
+themselves, each part ending with its integrating goals and part exam; sibling
+units follow a declared `after` order; goal images per goal in the
 Mathematics and Physics style, see `AGENTS.md`). Automated scenario tests of plugin and backend with cheap
 models, nightly and at low cost, are decided and not built. See the strategy
 at the top of `AGENTS.md`.
