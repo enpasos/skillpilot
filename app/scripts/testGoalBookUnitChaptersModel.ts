@@ -32,6 +32,9 @@ const PART_PRACTICE_LINKS = [
   { type: 'practice', ...OCW, title: 'Assignments', url: 'https://ocw.mit.edu/assignments/' },
   { type: 'practice', ...OCW, resourceType: 'video', sections: ['00:09.050–42:43.470'], title: 'Lecture 9 · video', url: 'https://www.youtube.com/watch?v=y' },
   { type: 'solution', ...OCW, sections: ['Problem 1'], title: 'Part exam key', url: 'https://ocw.mit.edu/key/' },
+  // The course designates /key/ as a solution: a second entry to it stays online whatever its type or title.
+  { type: 'practice', ...OCW, sections: ['Problem 1'], title: 'Part exam · review sheet', url: 'https://ocw.mit.edu/key' },
+  { type: 'practice', ...OCW, sections: ['Problem 1'], title: 'Musterlösung · Exam key', url: 'https://ocw.mit.edu/sheet/' },
 ]
 
 const atom = (id: string, semanticKind: string, extra: Record<string, unknown> = {}) => ({
@@ -111,6 +114,17 @@ const fixtureInput = (): GoalBookUnitChaptersBuildInput => ({
   },
 })
 
+/** The fixture course whose first goal requires a goal of the registered Mathematics book (another edition). */
+export const unitChaptersCrossSubjectFixtureModel = (): GoalBookUnitChaptersModel => {
+  const mathematics = { landscapeId: '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', title: 'Mathematik', locale: 'de-DE',
+    goals: [{ id: 'math-goal', title: 'Ein Ziel der Mathematik', description: 'Die lernende Person kann rechnen.', type: 'atomic',
+      contains: [], requires: [] }] }
+  const input = withGoal(fixtureInput(), 'a-1', (goal) => { goal.requires = ['math-goal'] })
+  input.externalLandscapeSources = [{ path: 'curricula/fixture/mathematics.json', landscape: mathematics }]
+  input.config = { ...input.config, externalLandscapePaths: ['curricula/fixture/mathematics.json'] }
+  return buildGoalBookUnitChaptersModel(input)
+}
+
 /** A small nested course book (a part with one unit), for the runtime, renderer and publication suites. */
 export const unitChaptersFixtureModel = (change?: (landscape: { goals: Array<Record<string, unknown>> }) => void): GoalBookUnitChaptersModel => {
   const input = fixtureInput()
@@ -122,6 +136,17 @@ const withGoal = (input: GoalBookUnitChaptersBuildInput, goalId: string, change:
   const copy = structuredClone(input)
   change((copy.landscape as { goals: Array<Record<string, unknown>> }).goals.find(({ id }) => id === goalId)!)
   return copy
+}
+
+/** Re-binds one changed page by its fingerprint, then the model by its digest. */
+const restampPage = (model: GoalBookUnitChaptersModel, goalId: string): GoalBookUnitChaptersModel => {
+  const page = model.pages.find((candidate) => candidate.goalId === goalId)!
+  const { pageFingerprint: _old, ...rest } = page
+  void _old
+  page.pageFingerprint = `sha256:${createHash('sha256').update(stableGoalBookJson({
+    modelSchemaVersion: model.schemaVersion, edition: model.book.edition, page: rest,
+  })).digest('hex')}`
+  return restamp(model)
 }
 
 const restamp = (model: GoalBookUnitChaptersModel): GoalBookUnitChaptersModel => {
@@ -211,6 +236,60 @@ const testFixtureDetails = async (input: GoalBookUnitChaptersBuildInput, model: 
   assert.deepEqual(draft.excludedTargetGoals.find(({ goalId }) => goalId === 'exam'),
     { goalId: 'exam', title: 'Goal exam', semanticKind: 'practiceAssessment', reason: 'unreleased-assessment' })
   parseAndValidateGoalBookUnitChaptersModel(draft)
+  assert.deepEqual(draft.pages.find(({ goalId }) => goalId === 'link')!.externalReverseRequires, [],
+    'a draft assessment vanishes from the pages that it requires: no title, no link to an exclusion notice')
+  assert.equal(draft.pages.some(({ externalPrerequisites, externalReverseRequires }) => (
+    [...externalPrerequisites, ...externalReverseRequires].some(({ goalId }) => goalId === 'exam'))), false)
+  const draftNamed = structuredClone(draft)
+  draftNamed.pages.find(({ goalId }) => goalId === 'link')!.externalReverseRequires = [{ goalId: 'exam', title: 'Goal exam',
+    canonicalUrl: 'https://skillpilot.com/lernzielbuch?landscape=fixture-course&edition=unit-chapters-v1#goal-exam' }]
+  assert.throws(() => parseAndValidateGoalBookUnitChaptersModel(restampPage(draftNamed, 'link')), /names the unreleased assessment exam/u)
+
+  // Fractional points are valid.
+  const fractional = buildGoalBookUnitChaptersModel(withGoal(input, 'task', (goal) => {
+    Object.assign(((goal.examData as Record<string, unknown>).scoring as Record<string, unknown>), { maxPoints: 6, passingPoints: 4.5 })
+  }))
+  assert.deepEqual([fractional.pages[2].assessment?.maxPoints, fractional.pages[2].assessment?.passingPoints], [6, 4.5])
+  parseAndValidateGoalBookUnitChaptersModel(JSON.stringify(fractional))
+
+  // Printed links: a text may link only the material the book prints with provider and licence, never a solution.
+  const textLink = (url: string) => withGoal(input, 'task', (goal) => {
+    (goal.examData as Record<string, unknown>).taskContent = `Solve the unit task; see [the sheet](${url}).`
+  })
+  assert.throws(() => buildGoalBookUnitChaptersModel(textLink('https://ocw.mit.edu/key/')), /task links a solution: https:\/\/ocw\.mit\.edu\/key\//u,
+    'a task link to the designated solution URL is refused')
+  assert.throws(() => buildGoalBookUnitChaptersModel(textLink('https://example.org/notes')),
+    /links https:\/\/example\.org\/notes, which the book does not print as material with provider and licence/u,
+    'a link to material the book does not print with provider and licence is refused')
+  const linked = buildGoalBookUnitChaptersModel(textLink('https://ocw.mit.edu/lecture-1/'))
+  assert.match(linked.pages[2].assessment!.task, /lecture-1/u, 'a link to printed material is kept')
+  const unlisted = structuredClone(model)
+  unlisted.pages[0].description = 'See https://example.org/answers.'
+  assert.throws(() => parseAndValidateGoalBookUnitChaptersModel(restampPage(unlisted, 'a-1')), /links a solution/u)
+
+  // A unit with an opening but no page of its own keeps its chapter for its introduction.
+  const openingOnly = structuredClone(input)
+  const openingCourse = openingOnly.landscape as { programUnits: Array<Record<string, unknown>>; goalPlacements: Array<Record<string, unknown>>;
+    goals: Array<Record<string, unknown>> }
+  openingCourse.programUnits.push({ id: 'u2', kind: 'learningUnit', label: 'Unit two', promise: 'Do two.', parentUnitId: 'part', order: 2 })
+  openingCourse.goalPlacements.push({ goalId: 'o-2', unitId: 'u2', relation: 'own' })
+  openingCourse.goals.push(atom('o-2', 'orientation', { description: 'Unit two opening.' }))
+  ;(openingCourse.goals.find(({ id }) => id === 'tree')!.contains as string[]).push('o-2')
+  const withOpeningOnly = buildGoalBookUnitChaptersModel(openingOnly)
+  assert.deepEqual(withOpeningOnly.chapters.map(({ chapterId, goalIds }) => [chapterId, goalIds.length]),
+    [['unit:part', 5], ['unit:u1', 3], ['unit:u2', 0]])
+  assert.equal(withOpeningOnly.chapters[2].introduction.opening?.description, 'Unit two opening.')
+  parseAndValidateGoalBookUnitChaptersModel(JSON.stringify(withOpeningOnly))
+
+  // A goal of another subject links into that subject's book in its edition.
+  const crossModel = unitChaptersCrossSubjectFixtureModel()
+  assert.equal(crossModel.pages[0].externalPrerequisites[0].canonicalUrl,
+    'https://skillpilot.com/lernzielbuch?landscape=68a8ac50-f5f5-4e24-8aa9-5e408ca01ced&edition=curricular-atomic-v1#goal-math-goal')
+  parseAndValidateGoalBookUnitChaptersModel(JSON.stringify(crossModel))
+  const ownEdition = structuredClone(crossModel)
+  ownEdition.pages[0].externalPrerequisites[0].canonicalUrl = ownEdition.pages[0].externalPrerequisites[0].canonicalUrl!
+    .replace('curricular-atomic-v1', 'unit-chapters-v1')
+  assert.throws(() => parseAndValidateGoalBookUnitChaptersModel(restampPage(ownEdition, 'a-1')), /invalid external canonical URL/u)
   assert.equal(JSON.stringify(model).includes(SOLUTION), false, 'no solution and no scoring step reaches the book')
   assert.ok(exam.externalPrerequisites.length === 0 && link.externalPrerequisites.length === 0)
 
@@ -246,7 +325,7 @@ const testFixtureDetails = async (input: GoalBookUnitChaptersBuildInput, model: 
   invalid((copy) => { copy.excludedTargetGoals[1].reason = 'chapter-introduction' }, /contradict/u)
   invalid((copy) => { copy.chapters[0].introduction.practiceMaterial[0].url = 'https://ocw.mit.edu/final_solutions.pdf' }, /prints a solution link/u)
   invalid((copy) => { copy.excludedTargetGoals[1].reason = 'unreleased-assessment' }, /for kind memory/u)
-  invalid((copy) => { copy.pages[2].assessment!.reviewStatus = 'draft' }, /stale pageFingerprint|unreleased assessment/u)
+  invalid((copy) => { (copy.pages[2].assessment as { reviewStatus: string }).reviewStatus = 'draft' }, /constant|unreleased assessment/u)
   invalid((copy) => { (copy.pages[0] as unknown as Record<string, unknown>).applicability = [] }, /closed JSON Schema/u)
   invalid((copy) => { (copy.book as unknown as Record<string, unknown>).viewId = 'a-view' }, /closed JSON Schema/u)
   invalid((copy) => { copy.pages[0].description = 'x'.repeat(20_001) }, /closed JSON Schema/u)

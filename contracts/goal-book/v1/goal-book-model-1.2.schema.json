@@ -547,14 +547,13 @@
         },
         "goalIds": {
           "type": "array",
-          "minItems": 1,
           "items": {
             "$ref": "#/$defs/goalId"
-          }
+          },
+          "description": "The chapter's pages; empty for a unit whose chapter holds only its introduction."
         },
         "pageNumbers": {
           "type": "array",
-          "minItems": 1,
           "items": {
             "type": "integer",
             "minimum": 1
@@ -662,7 +661,8 @@
       ],
       "properties": {
         "reviewStatus": {
-          "$ref": "#/$defs/nonBlank"
+          "const": "released",
+          "description": "Only a released assessment gets a page; a draft has none and no page names it."
         },
         "coveredGoals": {
           "type": "array",
@@ -672,12 +672,14 @@
           }
         },
         "maxPoints": {
-          "type": "integer",
-          "minimum": 1
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Points of the assessment; fractional points are valid."
         },
         "passingPoints": {
-          "type": "integer",
-          "minimum": 1
+          "type": "number",
+          "exclusiveMinimum": 0,
+          "description": "Pass mark, at most maxPoints (checked by the validator)."
         },
         "task": {
           "$ref": "#/$defs/nonBlank"

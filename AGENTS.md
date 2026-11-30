@@ -3050,7 +3050,14 @@ Rules:
   provider and licence and a derived notice that they are not part of the book.
   A chapter introduction also lists the sectioned practice links of its unit's
   structure node, never a solution link: for the course its final review
-  (Lecture 34 and the problems of the 2010 final exam).
+  (Lecture 34 and the problems of the 2010 final exam). No printed link leads
+  to a URL the course designates as a solution, and a link in a goal text or
+  task must be material the book prints with provider and licence; the notice
+  counts every printed link. A draft assessment gets no page and no page names
+  it; points may be fractional. Every unit keeps its chapter, also one with only
+  its introduction, and a goal of another subject links into that subject's
+  book in its edition. The publication gate binds the render manifest to the
+  model's figures and re-measures the narrowing of formulas and tables.
 * Keep detailed didactic coverage in separate bilingual, fingerprint-bound goal
   evidence profiles. AI output can create review candidates only; current human
   approval is required before a profile may become authoritative.

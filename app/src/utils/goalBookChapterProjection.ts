@@ -1,5 +1,5 @@
 import type { GoalPlacement, GoalPlacementContext, ProgramUnit } from '../landscapeTypes'
-import { declaresEveryAtomInOneLearningUnit, deriveLearningUnitHierarchy } from './learningUnitHierarchy'
+import { checkSiblingOrderDeclarations, declaresEveryAtomInOneLearningUnit, deriveLearningUnitHierarchy } from './learningUnitHierarchy'
 import {
   normalizeCanonicalLandscape,
   resolveCanonicalNodeType,
@@ -312,6 +312,9 @@ export interface GoalBookUnitCourseGoal {
   type: 'atomic' | 'cluster'
   requires: readonly string[]
   semanticKind: string
+  /** As authored; a composition view's structure node disqualifies the course (the learner map's test). */
+  tags?: readonly string[]
+  extendedData?: Record<string, unknown>
 }
 
 export interface GoalBookUnitCourseInput {
@@ -436,14 +439,21 @@ export const compileGoalBookUnitChapterProjection = (
       refuse('GBU-004', `Sibling learning units ${siblings.join(', ')} must each declare a distinct integer order.`)
     }
   }
-  // Declared sibling order (`after`, an order only): every unit comes after earlier siblings.
+  // Declared sibling order (`after`, an order only), by the rules the unit validator applies.
   for (const unit of units) {
-    for (const previous of unit.after ?? []) {
-      const earlier = unitById.get(previous)
-      if (!earlier || earlier.parentUnitId !== unit.parentUnitId || !((earlier.order ?? Infinity) < (unit.order ?? -Infinity))) {
-        refuse('GBU-010', `Learning unit ${unit.id} comes after ${previous}, which is no earlier sibling by order.`)
-      }
+    if (unit.after !== undefined && (!Array.isArray(unit.after) || unit.after.length === 0
+      || unit.after.some((id) => typeof id !== 'string' || !id.trim()))) {
+      refuse('GBU-010', `Learning unit ${unit.id}: after is a non-empty list of the IDs of sibling units.`)
     }
+  }
+  const siblingOrder = checkSiblingOrderDeclarations(units.map((unit) => ({
+    id: unit.id,
+    group: hierarchy.parentOf.get(unit.id) ?? '',
+    ...(unit.order !== undefined ? { order: unit.order } : {}),
+    ...(Array.isArray(unit.after) ? { after: unit.after } : {}),
+  })))
+  for (const { unitId, afterId, message } of siblingOrder.problems) {
+    refuse('GBU-010', `Learning unit ${unitId} after ${afterId}: ${message}.`)
   }
   const openingOf = new Map<string, string | null>()
   for (const unit of units) {
@@ -515,26 +525,15 @@ export const compileGoalBookUnitChapterProjection = (
   if (placements.length === 0) refuse('GBU-009', `Landscape ${input.landscapeId} has no page goals in its learning units.`)
   if (findings.length > 0) return { projection: null, findings }
 
-  // A unit without any page in its scope has no chapter; tree positions close the gaps.
-  const activeChapterIds = new Set(placements.flatMap(({ chapterIds }) => chapterIds))
-  const activeTreeOrders = [
-    ...chapterDrafts.filter(({ chapterId }) => activeChapterIds.has(chapterId)).map(({ treeOrder }) => treeOrder),
-    ...placements.map(({ treeOrder }) => treeOrder),
-  ].sort((left, right) => left - right)
-  const normalizedTreeOrder = new Map(activeTreeOrders.map((treeOrder, index) => [treeOrder, index]))
+  // Every unit keeps its chapter, also one without a page of its own: its introduction is printed.
   return {
     projection: {
       schemaVersion: GOAL_BOOK_CHAPTER_PROJECTION_SCHEMA_VERSION,
       source: GOAL_BOOK_UNIT_CHAPTER_SOURCE,
       landscapeId: input.landscapeId,
       title: input.title,
-      chapters: chapterDrafts
-        .filter(({ chapterId }) => activeChapterIds.has(chapterId))
-        .map((chapter, order) => ({ ...chapter, order, treeOrder: normalizedTreeOrder.get(chapter.treeOrder)! })),
-      placements: placements.map((placement) => ({
-        ...placement,
-        treeOrder: normalizedTreeOrder.get(placement.treeOrder)!,
-      })),
+      chapters: chapterDrafts.map((chapter, order) => ({ ...chapter, order })),
+      placements,
     },
     findings,
   }

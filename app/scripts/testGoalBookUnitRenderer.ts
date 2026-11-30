@@ -25,9 +25,31 @@ const LONG_TEXT = [
   ...Array.from({ length: 9 }, (_, index) => `Closing paragraph ${index + 1}. ${'Each pivot is the first nonzero entry of its row after elimination. '.repeat(8)}`),
 ].join('\n\n')
 
+// A tight list whose nested item is too long for the page: its parent line must survive the break.
+const NESTED_TASK = [
+  'Answer in order.',
+  '',
+  '1. Submit both answers, the value and its check:',
+  `   - ${'The value comes from elimination and is checked by substituting it back into every equation of the system. '.repeat(45)}Last nested words.`,
+  '   - Name the pivot columns.',
+  '2. State the rank.',
+].join('\n')
+
 const model = unitChaptersFixtureModel((landscape) => {
   const goal = landscape.goals.find(({ id }) => id === 'a-2')!
   goal.description = LONG_TEXT
+  const exam = landscape.goals.find(({ id }) => id === 'exam')!
+  ;(exam.examData as Record<string, unknown>).taskContent = NESTED_TASK
+  // A text link to a passage the book prints counts in the notice.
+  const first = landscape.goals.find(({ id }) => id === 'a-1')!
+  first.description = `${String(first.description)} See [the lecture](https://ocw.mit.edu/lecture-1/).`
+  // A unit with an opening and no page of its own keeps its chapter.
+  const course = landscape as unknown as { programUnits: unknown[]; goalPlacements: unknown[] }
+  course.programUnits.push({ id: 'u2', kind: 'learningUnit', label: 'Unit two', promise: 'Do two.', parentUnitId: 'part', order: 2 })
+  course.goalPlacements.push({ goalId: 'o-2', unitId: 'u2', relation: 'own' })
+  landscape.goals.push({ id: 'o-2', title: 'Goal o-2', description: 'Unit two opening.', type: 'atomic', semanticKind: 'orientation',
+    contains: [], requires: [] })
+  ;(landscape.goals.find(({ id }) => id === 'tree')!.contains as string[]).push('o-2')
 })
 const options: GoalBookUnitRenderOptions = {
   feedbackBaseUrl: 'https://skillpilot.com/lernziel-feedback',
@@ -53,7 +75,8 @@ assert.throws(() => renderGoalBookMarkdown('Broken $\\frac{1$', 'fixture'), /inv
 // The book HTML: chapter introductions before their pages, figures by their bound digest, no solution.
 const html = renderGoalBookUnitHtml(model, options)
 const flowOrder = [...html.matchAll(/<section class="flow" data-flow="(chapter|goal)" data-id="([^"]+)"/gu)].map((match) => `${match[1]}:${match[2]}`)
-assert.deepEqual(flowOrder, ['chapter:unit:part', 'chapter:unit:u1', 'goal:a-1', 'goal:a-2', 'goal:task', 'goal:link', 'goal:exam'])
+assert.deepEqual(flowOrder, ['chapter:unit:part', 'chapter:unit:u1', 'goal:a-1', 'goal:a-2', 'goal:task', 'chapter:unit:u2', 'goal:link', 'goal:exam'])
+assert.match(html, /data-id="unit:u2"[\s\S]*?Unit two opening\.[\s\S]*?<\/section>/u, 'a unit without a page keeps its chapter introduction')
 assert.match(html, /class="md split-children chapter-promise"><p>Combine\.<\/p>/u, 'the promise opens its chapter')
 assert.match(html, /Part opening: what the part builds towards\./u, 'the opening introduces its chapter')
 assert.match(html, /<p class="assessment-facts"><span>6 points<\/span><span>Pass mark: 5 of 6 points<\/span><\/p>/u)
@@ -64,7 +87,8 @@ assert.equal(html.includes('youtube'), false, 'the video twin of a passage stays
 assert.match(html, /<p class="unit-heading keep-with-next">Final review<\/p><ul class="passages"><li><a href="https:\/\/ocw\.mit\.edu\/lecture-9\/">Lecture 9 · Part review<\/a> <span class="passage-meta">· 00:09\.050–42:43\.470 · MIT OpenCourseWare · CC BY-NC-SA 4\.0<\/span>/u,
   'the top-level chapter prints its final review like a lecture passage')
 assert.equal(/exam-key|exam_answers|ocw\.mit\.edu\/key\//u.test(html), false, 'no solution link reaches the PDF')
-assert.deepEqual(goalBookUnitThirdPartyNotices(model), [{ provider: 'MIT OpenCourseWare', license: 'CC BY-NC-SA 4.0', linkCount: 2 }])
+assert.deepEqual(goalBookUnitThirdPartyNotices(model), [{ provider: 'MIT OpenCourseWare', license: 'CC BY-NC-SA 4.0', linkCount: 3 }],
+  'the notice counts every printed link: the passage, the final review and the link in a goal text')
 assert.match(html, /Lecture passages and review material link to MIT OpenCourseWare \(CC BY-NC-SA 4\.0\)\. The linked material is not part of this book and not covered by its licence; it keeps its own terms\. SkillPilot is not affiliated with or endorsed by MIT OpenCourseWare\./u)
 assert.match(html, /<img src="\/assets\/goal-visualizations\/fixture-course\/a-1\.svg" alt="A line\.">/u)
 assert.throws(() => renderGoalBookUnitHtml(model, { ...options, visualizations: new Map() }), /Figure of a-1 is not loaded/u)
@@ -111,6 +135,14 @@ const runChromiumSmoke = async (required: boolean) => {
     const text = await import('node:child_process').then(({ execFileSync }) => execFileSync('pdftotext', ['-layout',
       '-f', String(longGoal.firstPhysicalPage + 1), '-l', String(longGoal.firstPhysicalPage + 1), join(directory, 'book.pdf'), '-'], { encoding: 'utf8' }))
     assert.match(text, /Goal a-2[\s\S]*continued · 2 \/ \d/u, 'a continuation page repeats the goal title as its running header')
+    const exam = manifest.sheets.find(({ id }) => id === 'exam')!
+    assert.ok(exam.physicalPageCount >= 2, 'the nested list breaks the exam onto a second page')
+    const examText = (await import('node:child_process').then(({ execFileSync }) => execFileSync('pdftotext', ['-f', String(exam.firstPhysicalPage),
+      '-l', String(exam.firstPhysicalPage + exam.physicalPageCount - 1), join(directory, 'book.pdf'), '-'], { encoding: 'utf8' }))).replace(/\s+/gu, ' ')
+    assert.equal(examText.split('Submit both answers, the value and its check:').length - 1, 1, 'the parent line of a split list item survives exactly once')
+    for (const words of ['Answer in order.', 'Last nested words.', 'Name the pivot columns.', 'State the rank.']) {
+      assert.ok(examText.includes(words), `the split task keeps "${words}"`)
+    }
     console.log(`Unit goal-book Chromium smoke passed: ${manifest.physicalPageCount} pages, long goal on ${longGoal.physicalPageCount}`)
   } finally {
     rmSync(directory, { recursive: true, force: true })

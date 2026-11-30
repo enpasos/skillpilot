@@ -7,8 +7,10 @@ import {
   goalBookDefinitionByLandscapeId,
   goalBookModelUrl,
   goalBookPdfUrl,
+  goalBookReferenceEdition,
   goalBookRenderManifestUrl,
 } from './goalBookPublicationRegistry'
+import { goalBookLinkMarksSolution, goalBookPrintedLinkProblems } from './goalBookLinks'
 import {
   GOAL_BOOK_CHAPTER_PROJECTION_SCHEMA_VERSION,
   type GoalBookNavigationGoalGraph,
@@ -96,7 +98,7 @@ export interface GoalBookRuntimeLinkedMaterial {
 
 /** The printable part of an assessment page: covered goals, points, pass mark and task, never a solution. */
 export interface GoalBookRuntimeAssessment {
-  reviewStatus: string
+  reviewStatus: 'released'
   coveredGoals: GoalBookRuntimeReference[]
   maxPoints: number
   passingPoints: number
@@ -379,7 +381,7 @@ const parseExternalReferences = (
           || !parameterKeys.includes('landscape')
           || !parameterKeys.includes('edition')
           || url.searchParams.get('landscape') !== (referenceLandscapeId ?? binding.landscapeId)
-          || url.searchParams.get('edition') !== binding.edition
+          || url.searchParams.get('edition') !== goalBookReferenceEdition(referenceLandscapeId ?? binding.landscapeId, binding)
         ) return null
         canonicalUrl = url.href
       } catch {
@@ -750,7 +752,7 @@ const parseChapterIntroduction = (value: unknown): GoalBookRuntimeChapterIntrodu
   if (!introduction || !exactKeys(introduction, ['promise', 'opening', 'practiceMaterial']) || !nonBlank(introduction.promise, 4_000)) return undefined
   const practiceMaterial = parseLinkedMaterial(introduction.practiceMaterial)
   if (practiceMaterial === undefined
-    || practiceMaterial.some(({ title, url }) => /solution|answer/iu.test(`${title} ${url}`))) return undefined
+    || practiceMaterial.some(({ title, url }) => goalBookLinkMarksSolution(title, url))) return undefined
   if (introduction.opening === null) return { promise: introduction.promise, opening: null, practiceMaterial }
   const opening = record(introduction.opening)
   if (!opening || !exactKeys(opening, ['goalId', 'title', 'description'])
@@ -777,13 +779,15 @@ const parseLinkedMaterial = (value: unknown): GoalBookRuntimeLinkedMaterial[] | 
 const parseAssessment = (value: unknown): GoalBookRuntimeAssessment | undefined => {
   const assessment = record(value)
   const coveredGoals = parseInternalReferences(assessment?.coveredGoals)
+  const points = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value) && value > 0
+  // Only a released assessment has a page; points may be fractional.
   if (!assessment || !exactKeys(assessment, ['reviewStatus', 'coveredGoals', 'maxPoints', 'passingPoints', 'task'])
-    || !nonBlank(assessment.reviewStatus, 100) || coveredGoals === null || coveredGoals.length === 0
-    || !Number.isSafeInteger(assessment.maxPoints) || !Number.isSafeInteger(assessment.passingPoints)
-    || (assessment.passingPoints as number) < 1 || (assessment.passingPoints as number) > (assessment.maxPoints as number)
+    || assessment.reviewStatus !== 'released' || coveredGoals === null || coveredGoals.length === 0
+    || !points(assessment.maxPoints) || !points(assessment.passingPoints)
+    || assessment.passingPoints > assessment.maxPoints
     || !nonBlank(assessment.task, MAX_GOAL_BOOK_DESCRIPTION_LENGTH)) return undefined
   return {
-    reviewStatus: assessment.reviewStatus,
+    reviewStatus: 'released',
     coveredGoals,
     maxPoints: assessment.maxPoints as number,
     passingPoints: assessment.passingPoints as number,
@@ -1024,6 +1028,8 @@ export const parseGoalBookRuntimeModel = (value: unknown): GoalBookRuntimeModel 
     }
     if (page.assessment?.coveredGoals.some(({ pageNumber }) => pageNumber >= page.pageNumber)) fail()
   }
+  // A unit-chapters book links in its texts only the material it prints with provider and licence.
+  if (unitChapters && goalBookPrintedLinkProblems({ pages, chapters }).length > 0) fail()
 
   return {
     schemaVersion: unitChapters ? '1.2.0' : '1.1.0',

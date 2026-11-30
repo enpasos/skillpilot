@@ -41,6 +41,7 @@ import {
   renderMathText,
 } from './goalBookRenderer'
 import { goalBookPlainText } from '../src/utils/goalBookPlainText'
+import { goalBookNormalizedLinkUrl, goalBookPrintedTexts, goalBookTextUrls } from '../src/utils/goalBookLinks'
 
 export { goalBookPlainText }
 
@@ -210,18 +211,22 @@ export const loadGoalBookUnitVisualizations = async (
 
 // --- Notices ----------------------------------------------------------------------------------
 
-/** One notice per provider and licence of the links the book actually prints. */
+/**
+ * One notice per provider and licence of every link the book prints: its lecture passages, its
+ * review material and the links in its texts (which name printed material; the model refuses others).
+ */
 export const goalBookUnitThirdPartyNotices = (model: GoalBookUnitChaptersModel): GoalBookUnitThirdPartyNotice[] => {
   const counts = new Map<string, GoalBookUnitThirdPartyNotice>()
-  const printed = [...model.pages.map(({ linkedMaterial }) => linkedMaterial),
-    ...model.chapters.map(({ introduction }) => introduction.practiceMaterial)]
-  for (const materials of printed) {
-    for (const material of materials) {
-      const key = `${material.provider}\u0000${material.license}`
-      const notice = counts.get(key) ?? { provider: material.provider, license: material.license, linkCount: 0 }
-      notice.linkCount += 1
-      counts.set(key, notice)
-    }
+  const materials = [...model.pages.flatMap(({ linkedMaterial }) => linkedMaterial),
+    ...model.chapters.flatMap(({ introduction }) => introduction.practiceMaterial)]
+  const materialByUrl = new Map(materials.map((material) => [goalBookNormalizedLinkUrl(material.url), material]))
+  const textLinks = goalBookPrintedTexts(model).flatMap(({ text }) => goalBookTextUrls(text))
+    .flatMap((url) => materialByUrl.get(goalBookNormalizedLinkUrl(url)) ?? [])
+  for (const material of [...materials, ...textLinks]) {
+    const key = `${material.provider}\u0000${material.license}`
+    const notice = counts.get(key) ?? { provider: material.provider, license: material.license, linkCount: 0 }
+    notice.linkCount += 1
+    counts.set(key, notice)
   }
   return [...counts.values()].sort((left, right) => left.provider.localeCompare(right.provider, 'en')
     || left.license.localeCompare(right.license, 'en'))
@@ -362,8 +367,8 @@ const renderChapterFlow = (
     ${opening ? `<p class="unit-heading keep-with-next">${renderMathText(opening.title, `opening ${opening.goalId}`)}</p>
     ${markdownBlocks(opening.description, `opening ${opening.goalId}`)}` : ''}
     ${materialSection(parents.length ? 'Review and practice' : 'Final review', chapter.introduction.practiceMaterial)}
-    <p class="unit-heading keep-with-next">In this chapter</p>
-    <ul class="chapter-contents">${children.join('')}</ul>
+    ${children.length ? `<p class="unit-heading keep-with-next">In this chapter</p>
+    <ul class="chapter-contents">${children.join('')}</ul>` : ''}
   </div>
 </section>`
 }
@@ -509,6 +514,38 @@ type PaginationResult = {
 }
 
 /**
+ * A displayed formula or table wider than the line is set smaller, to at least 70 percent, never
+ * clipped; anything wider fails. Runs in the browser before pagination and in the publication
+ * gate, which compares the result with the manifest's record.
+ */
+const narrowGoalBookUnitBlocks = (): PaginationResult['narrowedBlocks'] => {
+  const narrowedBlocks: PaginationResult['narrowedBlocks'] = []
+  const probe = document.createElement('article')
+  probe.className = 'unit-sheet'
+  probe.innerHTML = '<header class="sheet-header"></header><div class="sheet-body"><div class="md"></div></div><footer></footer>'
+  document.body.appendChild(probe)
+  const probeHost = probe.querySelector('.md')!
+  for (const flow of [...document.querySelectorAll<HTMLElement>('section.flow')]) {
+    for (const wide of [...flow.querySelectorAll<HTMLElement>('.flow-blocks .katex-display, .flow-blocks .md table')]) {
+      const copy = wide.cloneNode(true) as HTMLElement
+      probeHost.replaceChildren(copy)
+      const width = probeHost.clientWidth
+      if (copy.scrollWidth <= width + 1) continue
+      let percent = Math.floor((width / copy.scrollWidth) * 100)
+      for (; percent >= 70; percent -= 1) {
+        copy.style.fontSize = `${percent}%`
+        if (copy.scrollWidth <= width + 1) break
+      }
+      if (percent < 70) throw new Error(`A ${wide.tagName === 'TABLE' ? 'table' : 'formula'} of ${flow.dataset.anchor} is too wide for the page: ${(wide.textContent ?? '').slice(0, 80)}`)
+      wide.style.fontSize = `${percent}%`
+      narrowedBlocks.push({ anchor: flow.dataset.anchor!, kind: wide.tagName === 'TABLE' ? 'table' : 'formula', percent })
+    }
+  }
+  probe.remove()
+  return narrowedBlocks
+}
+
+/**
  * Lays each flow out on fixed A4 sheets: blocks fill a sheet in order; a paragraph or list that
  * does not fit is split at a word or item, a table, formula or figure moves whole, and a heading
  * stays with what follows. A block taller than an empty page fails. Afterwards page numbers fill
@@ -524,8 +561,13 @@ const paginateGoalBookUnitSheets = (): PaginationResult => {
     if (node.matches('li')) return node.querySelector(':scope > p, :scope > ul, :scope > ol') ? 'children' : 'words'
     return null
   }
+  // A container splits between its child nodes in document order, text included (the line of a
+  // tight list item before its nested list); whitespace is a token only inside a list item's line.
   const tokensOf = (node: Element, kind: Exclude<Kind, null>): Node[] => {
-    if (kind === 'children') return [...node.children]
+    if (kind === 'children') {
+      return [...node.childNodes].filter((child) => child.nodeType === Node.ELEMENT_NODE
+        || (child.nodeType === Node.TEXT_NODE && (node.matches('li') || (child.textContent ?? '').trim() !== '')))
+    }
     const tokens: Node[] = []
     for (const child of [...node.childNodes]) {
       if (child.nodeType === Node.TEXT_NODE) {
@@ -555,7 +597,7 @@ const paginateGoalBookUnitSheets = (): PaginationResult => {
     }
     fill(low)
     let partial: { placed: boolean; rest: Element | null } | null = null
-    if (kind === 'children' && low < tokens.length) {
+    if (kind === 'children' && low < tokens.length && tokens[low].nodeType === Node.ELEMENT_NODE) {
       const next = tokens[low].cloneNode(true) as Element
       partial = fit(next, head, body)
       if (!partial.placed) partial = null
@@ -577,35 +619,11 @@ const paginateGoalBookUnitSheets = (): PaginationResult => {
       if (rest.firstChild?.nodeType === Node.TEXT_NODE) rest.firstChild.textContent = (rest.firstChild.textContent ?? '').trimStart()
     }
     if (block instanceof HTMLOListElement) (rest as HTMLOListElement).start = (block.start || 1) + low
-    const empty = kind === 'words' ? !(rest.textContent ?? '').trim() : rest.children.length === 0
+    const empty = kind === 'words' ? !(rest.textContent ?? '').trim()
+      : ![...rest.childNodes].some((child) => child.nodeType === Node.ELEMENT_NODE || (child.textContent ?? '').trim())
     return { placed: true, rest: empty ? null : rest }
   }
 
-  // A displayed formula or table wider than the line is set smaller, to at least 70 percent,
-  // never clipped; anything wider fails.
-  const narrowedBlocks: PaginationResult['narrowedBlocks'] = []
-  const probe = document.createElement('article')
-  probe.className = 'unit-sheet'
-  probe.innerHTML = '<header class="sheet-header"></header><div class="sheet-body"><div class="md"></div></div><footer></footer>'
-  document.body.appendChild(probe)
-  const probeHost = probe.querySelector('.md')!
-  for (const flow of [...document.querySelectorAll<HTMLElement>('section.flow')]) {
-    for (const wide of [...flow.querySelectorAll<HTMLElement>('.flow-blocks .katex-display, .flow-blocks .md table')]) {
-      const copy = wide.cloneNode(true) as HTMLElement
-      probeHost.replaceChildren(copy)
-      const width = probeHost.clientWidth
-      if (copy.scrollWidth <= width + 1) continue
-      let percent = Math.floor((width / copy.scrollWidth) * 100)
-      for (; percent >= 70; percent -= 1) {
-        copy.style.fontSize = `${percent}%`
-        if (copy.scrollWidth <= width + 1) break
-      }
-      if (percent < 70) throw new Error(`A ${wide.tagName === 'TABLE' ? 'table' : 'formula'} of ${flow.dataset.anchor} is too wide for the page: ${(wide.textContent ?? '').slice(0, 80)}`)
-      wide.style.fontSize = `${percent}%`
-      narrowedBlocks.push({ anchor: flow.dataset.anchor!, kind: wide.tagName === 'TABLE' ? 'table' : 'formula', percent })
-    }
-  }
-  probe.remove()
 
   const flows: PaginationResult['flows'] = []
   const sheetsOf = new Map<string, HTMLElement[]>()
@@ -680,7 +698,7 @@ const paginateGoalBookUnitSheets = (): PaginationResult => {
       ?? [...sheet.querySelectorAll('.katex-display, .unit-figure, table')].find(tooWide)
     return part ? [`page ${index + 1} (${sheet.id || sheet.dataset.flowAnchor || 'front matter'}: ${part.className || part.tagName} ${part.scrollWidth}x${part.scrollHeight} > ${part.clientWidth}x${part.clientHeight})`] : []
   })
-  return { flows, physicalPageCount: all.length, overflows: problems, narrowedBlocks }
+  return { flows, physicalPageCount: all.length, overflows: problems, narrowedBlocks: [] }
 }
 
 // --- PDF ---------------------------------------------------------------------------------------
@@ -692,8 +710,12 @@ const outlineModel = (model: GoalBookUnitChaptersModel): GoalBookModel => ({
   pages: model.pages.map((page) => ({ ...page, title: goalBookPlainText(page.title) })),
 }) as unknown as GoalBookModel
 
+/** Runs a browser function in the page; the bundler's name helper is supplied. */
+const evaluateInPage = (page: Page, run: () => unknown) => page.evaluate(
+  `(() => { const __name = (target) => target; return (${run.toString()})() })()`)
+
 const openPaginatedPage = async (browser: Browser, model: GoalBookUnitChaptersModel, html: string,
-  options: GoalBookUnitRenderOptions): Promise<{ page: Page; layout: PaginationResult }> => {
+  options: GoalBookUnitRenderOptions, paginate = true): Promise<{ page: Page; layout: PaginationResult }> => {
   const page = await browser.newPage({ locale: model.book.locale })
   const unexpected = new Set<string>()
   await page.route(`${VIRTUAL_ORIGIN}/**`, async (route) => {
@@ -734,7 +756,9 @@ const openPaginatedPage = async (browser: Browser, model: GoalBookUnitChaptersMo
     if (broken.length) throw new Error(`Goal-book figures did not load: ${broken.join(', ')}`)
     if (unexpected.size) throw new Error(`Goal-book rendering attempted network access: ${[...unexpected].join(', ')}`)
     // The bundler names inner functions with a helper the page does not have; supply it.
-    const layout = await page.evaluate(`(() => { const __name = (target) => target; return (${paginateGoalBookUnitSheets.toString()})() })()`) as PaginationResult
+    const narrowedBlocks = await evaluateInPage(page, narrowGoalBookUnitBlocks) as PaginationResult['narrowedBlocks']
+    if (!paginate) return { page, layout: { flows: [], physicalPageCount: 0, overflows: [], narrowedBlocks } }
+    const layout = { ...await evaluateInPage(page, paginateGoalBookUnitSheets) as PaginationResult, narrowedBlocks }
     if (layout.overflows.length) throw new Error(`Goal-book layout overflows: ${layout.overflows.join('; ')}`)
     if (layout.physicalPageCount > MAX_PHYSICAL_PAGES) throw new Error(`Goal book has ${layout.physicalPageCount} pages; the page slots hold three digits`)
     return { page, layout }
@@ -835,6 +859,24 @@ export const writeGoalBookUnitPdf = async (
     } finally {
       await rm(temporaryDirectory, { recursive: true, force: true })
     }
+  }
+}
+
+/**
+ * The narrowing of displayed formulas and tables that the layout applies to this model, measured
+ * afresh in the browser without paginating; the publication gate compares it with the manifest.
+ */
+export const measureGoalBookUnitNarrowing = async (
+  model: GoalBookUnitChaptersModel,
+  options: GoalBookUnitRenderOptions,
+): Promise<GoalBookUnitRenderManifest['narrowedBlocks']> => {
+  const browser = await launchGoalBookBrowser(options)
+  try {
+    const { page, layout } = await openPaginatedPage(browser, model, renderGoalBookUnitHtml(model, options), options, false)
+    await page.close()
+    return layout.narrowedBlocks
+  } finally {
+    await browser.close()
   }
 }
 

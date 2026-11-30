@@ -34,6 +34,12 @@ import {
   type GoalBookNavigationGoalGraph,
 } from '../src/utils/goalBookChapterProjection'
 import { aiApprovalStatus } from '../src/utils/goalVisualizationQaStatus'
+import { goalBookReferenceEdition } from '../src/utils/goalBookPublicationRegistry'
+import {
+  goalBookLinkMarksSolution,
+  goalBookNormalizedLinkUrl,
+  goalBookPrintedLinkProblems,
+} from '../src/utils/goalBookLinks'
 import {
   fingerprintGoalForEvidence,
   type GoalEvidenceReviewStatus,
@@ -522,12 +528,13 @@ const canonicalGoalUrl = (
   baseUrl: string | undefined,
   landscapeId: string,
   goalId: string,
-  edition: string = GOAL_BOOK_EDITION,
+  linkingBook: { landscapeId: string; edition: string },
 ): string | null => {
   if (!baseUrl) return null
   const url = new URL(baseUrl)
   url.searchParams.set('landscape', landscapeId)
-  url.searchParams.set('edition', edition)
+  // A goal of another landscape opens in that landscape's book and edition.
+  url.searchParams.set('edition', goalBookReferenceEdition(landscapeId, linkingBook))
   url.hash = goalAnchor(goalId)
   return url.toString()
 }
@@ -2143,7 +2150,8 @@ export const buildGoalBookModel = ({
             prerequisiteId,
             graph.goalById,
             referenceLandscapeId,
-            canonicalGoalUrl(normalizedAtlasBaseUrl, referenceLandscapeId ?? landscapeId, prerequisiteId),
+            canonicalGoalUrl(normalizedAtlasBaseUrl, referenceLandscapeId ?? landscapeId, prerequisiteId,
+              { landscapeId, edition: GOAL_BOOK_EDITION }),
             mode,
           )
         }),
@@ -2154,7 +2162,7 @@ export const buildGoalBookModel = ({
           dependentId,
           graph.goalById,
           undefined,
-          canonicalGoalUrl(normalizedAtlasBaseUrl, landscapeId, dependentId),
+          canonicalGoalUrl(normalizedAtlasBaseUrl, landscapeId, dependentId, { landscapeId, edition: GOAL_BOOK_EDITION }),
           mode,
         )),
       visualization: primaryVisualization(goal, goalVisualizationQaRecords, mode),
@@ -2338,7 +2346,7 @@ const assertExactPageReferences = (
         book.atlasBaseUrl ?? undefined,
         reference.landscapeId ?? book.landscapeId,
         goalId,
-        book.edition,
+        book,
       )
       if (reference.canonicalUrl !== expectedUrl) {
         fail(`${page.goalId} has invalid external canonical URL for ${goalId}.`)
@@ -3074,15 +3082,18 @@ const inlineSemanticKinds = (rawLandscape: unknown): Map<string, string> => {
   return result
 }
 
-/** A link that marks itself as solutions, by title or URL, is never printed. */
-const SOLUTION_LINK = /solution|answer/iu
-
-const linkedMaterial = (goal: CanonicalAuthoringGoal, kind: 'lecture' | 'practice' = 'lecture'): GoalBookLinkedMaterial[] => {
+/**
+ * The printed links of a goal: its lecture passages (concept webpages) or, for a structure node,
+ * its review material (practice webpages), each naming sections. A link to a URL the course
+ * designates as a solution is never printed, nor review material that marks itself as solutions.
+ */
+const linkedMaterial = (goal: CanonicalAuthoringGoal, kind: 'lecture' | 'practice', solutionUrls: ReadonlySet<string>): GoalBookLinkedMaterial[] => {
   const links = Array.isArray(goal.resourceLinks) ? goal.resourceLinks : []
   return links
     .map((link, index) => asRecord(link, `goal ${goal.id} resourceLinks[${index}]`))
     .filter((link) => link.type === (kind === 'lecture' ? 'concept' : 'practice') && link.resourceType === 'webpage'
-      && (kind === 'lecture' || !SOLUTION_LINK.test(`${String(link.title)} ${String(link.url)}`))
+      && !solutionUrls.has(goalBookNormalizedLinkUrl(String(link.url)))
+      && (kind === 'lecture' || !goalBookLinkMarksSolution(String(link.title), String(link.url)))
       && Array.isArray(link.sections) && link.sections.length > 0)
     .map((link) => {
       const url = nonEmptyString(link.url, `goal ${goal.id} linked material URL`)
@@ -3097,8 +3108,9 @@ const linkedMaterial = (goal: CanonicalAuthoringGoal, kind: 'lecture' | 'practic
     })
 }
 
-const positiveInteger = (value: unknown, label: string): number => {
-  if (!Number.isSafeInteger(value) || (value as number) < 1) fail(`${label} must be a positive integer.`)
+/** Points of an assessment: positive and finite; fractional points are valid. */
+const positivePoints = (value: unknown, label: string): number => {
+  if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0) fail(`${label} must be a positive number.`)
   return value as number
 }
 
@@ -3182,11 +3194,18 @@ export const buildGoalBookUnitChaptersModel = ({
   // Only released assessments appear; a draft stays out until it is released.
   const isUnreleasedAssessment = (goal: CanonicalAuthoringGoal) => semanticKindOf(goal.id) === 'practiceAssessment'
     && asRecord(goal.examData, `assessment ${goal.id} examData`).reviewStatus !== 'released'
+  const unreleasedAssessmentIds = new Set(primaryGoals.filter(isUnreleasedAssessment).map(({ id }) => id))
   const pageGoalIds = new Set(primaryGoals
     .filter((goal) => resolveCanonicalNodeType(goal) === 'atomic'
       && (UNIT_CHAPTERS_PAGE_KINDS as readonly string[]).includes(semanticKindOf(goal.id))
-      && !isUnreleasedAssessment(goal))
+      && !unreleasedAssessmentIds.has(goal.id))
     .map(({ id }) => id))
+  // Links the course designates as solutions; no printed link may lead there.
+  const solutionUrls = new Set(primaryGoals.flatMap((goal) => (Array.isArray(goal.resourceLinks) ? goal.resourceLinks : [])
+    .flatMap((link) => {
+      const record = link && typeof link === 'object' ? link as Record<string, unknown> : {}
+      return record.type === 'solution' && typeof record.url === 'string' ? [goalBookNormalizedLinkUrl(record.url)] : []
+    })))
   const landscapeRecord = landscape as Record<string, unknown>
   const projectionResult = compileGoalBookUnitChapterProjection({
     landscapeId,
@@ -3198,6 +3217,8 @@ export const buildGoalBookUnitChaptersModel = ({
       type: resolveCanonicalNodeType(goal),
       requires: goal.requires.map(normalizeGoalRef),
       semanticKind: semanticKindOf(goal.id),
+      ...(Array.isArray(goal.tags) ? { tags: goal.tags as string[] } : {}),
+      ...(goal.extendedData && typeof goal.extendedData === 'object' ? { extendedData: goal.extendedData as Record<string, unknown> } : {}),
     })),
     programUnits: Array.isArray(landscapeRecord.programUnits) ? landscapeRecord.programUnits as ProgramUnit[] : [],
     goalPlacements: Array.isArray(landscapeRecord.goalPlacements) ? landscapeRecord.goalPlacements as GoalPlacement[] : [],
@@ -3228,7 +3249,7 @@ export const buildGoalBookUnitChaptersModel = ({
     || compareStrings(leftId, rightId)
   )
   const goalUrl = (referenceLandscapeId: string, goalId: string) => (
-    canonicalGoalUrl(normalizedAtlasBaseUrl, referenceLandscapeId, goalId, GOAL_BOOK_UNIT_CHAPTERS_EDITION)
+    canonicalGoalUrl(normalizedAtlasBaseUrl, referenceLandscapeId, goalId, { landscapeId, edition: GOAL_BOOK_UNIT_CHAPTERS_EDITION })
   )
 
   const pages: GoalBookUnitChaptersPage[] = orderedGoalIds.map((goalId, index) => {
@@ -3241,12 +3262,12 @@ export const buildGoalBookUnitChaptersModel = ({
     if (semanticKind === 'practiceAssessment') {
       const examData = asRecord(goal.examData, `assessment ${goalId} examData`)
       const scoring = asRecord(examData.scoring, `assessment ${goalId} examData.scoring`)
-      const maxPoints = positiveInteger(scoring.maxPoints, `assessment ${goalId} maxPoints`)
-      const passingPoints = positiveInteger(scoring.passingPoints, `assessment ${goalId} passingPoints`)
+      const maxPoints = positivePoints(scoring.maxPoints, `assessment ${goalId} maxPoints`)
+      const passingPoints = positivePoints(scoring.passingPoints, `assessment ${goalId} passingPoints`)
       if (passingPoints > maxPoints) fail(`assessment ${goalId} has a pass mark above its points.`)
-      const reviewStatus = nonEmptyString(examData.reviewStatus, `assessment ${goalId} reviewStatus`)
+      if (examData.reviewStatus !== 'released') fail(`assessment ${goalId} is not released.`)
       assessment = {
-        reviewStatus,
+        reviewStatus: 'released',
         coveredGoals: uniqueStringArray(examData.coveredGoalIds, `assessment ${goalId} coveredGoalIds`)
           .map((coveredId) => {
             const coveredPage = pageNumberById.get(coveredId)
@@ -3277,15 +3298,16 @@ export const buildGoalBookUnitChaptersModel = ({
         .map((id) => resolvedInternalReference(id, graph.goalById, pageNumberById)),
       reverseRequires: [...internalDependentsById.get(goalId) ?? []].sort(compareByPage)
         .map((id) => resolvedInternalReference(id, graph.goalById, pageNumberById)),
-      externalPrerequisites: prerequisiteIds.filter((id) => !pageNumberById.has(id)).map((id) => {
+      // A draft assessment is not in the book yet: no title, no link.
+      externalPrerequisites: prerequisiteIds.filter((id) => !pageNumberById.has(id) && !unreleasedAssessmentIds.has(id)).map((id) => {
         const referenceLandscapeId = externalLandscapeIdByGoalId.get(id)
         return resolvedExternalReference(id, graph.goalById, referenceLandscapeId,
           goalUrl(referenceLandscapeId ?? landscapeId, id), mode)
       }),
       externalReverseRequires: [...allDependentsById.get(goalId) ?? []]
-        .filter((id) => !pageNumberById.has(id)).sort(compareStrings)
+        .filter((id) => !pageNumberById.has(id) && !unreleasedAssessmentIds.has(id)).sort(compareStrings)
         .map((id) => resolvedExternalReference(id, graph.goalById, undefined, goalUrl(landscapeId, id), mode)),
-      linkedMaterial: linkedMaterial(goal),
+      linkedMaterial: linkedMaterial(goal, 'lecture', solutionUrls),
       assessment,
       visualization: primaryVisualization(goal, goalVisualizationQaRecords, mode),
       evidenceReview: evidenceReviews.summaryByGoalId.get(goalId) ?? null,
@@ -3339,12 +3361,15 @@ export const buildGoalBookUnitChaptersModel = ({
           title: nonEmptyString(opening.title, `opening ${opening.id} title`),
           description: nonEmptyString(opening.description, `opening ${opening.id} description`),
         } : null,
-        practiceMaterial: structureNode ? linkedMaterial(structureNode, 'practice') : [],
+        practiceMaterial: structureNode ? linkedMaterial(structureNode, 'practice', solutionUrls) : [],
       },
       goalIds: chapterPages.map(({ goalId }) => goalId),
       pageNumbers: chapterPages.map(({ pageNumber }) => pageNumber),
     }
   })
+  // Every link a printed text names is printed material with its provider and licence, never a solution.
+  const textLinkProblems = goalBookPrintedLinkProblems({ pages, chapters }, solutionUrls)
+  if (textLinkProblems.length) fail(`printed texts link outside the book's material: ${textLinkProblems.join(' | ')}.`)
   const introducingGoalIds = new Set(chapters.flatMap(({ introduction }) => introduction.opening?.goalId ?? []))
   const projectedAtomicGoals = primaryGoals.filter((goal) => resolveCanonicalNodeType(goal) === 'atomic')
   const excludedTargetGoals: GoalBookUnitChaptersExcludedGoal[] = projectedAtomicGoals
@@ -3488,7 +3513,7 @@ export const parseAndValidateGoalBookUnitChaptersModel = (raw: unknown): GoalBoo
   assertChapterMembership(model.chapters, model.pages)
   model.chapters.forEach((chapter) => {
     if (chapter.chapterId !== `unit:${chapter.unitId}`) fail(`chapter ${chapter.chapterId} does not name its unit.`)
-    if (chapter.introduction.practiceMaterial.some(({ title, url }) => SOLUTION_LINK.test(`${title} ${url}`))) {
+    if (chapter.introduction.practiceMaterial.some(({ title, url }) => goalBookLinkMarksSolution(title, url))) {
       fail(`chapter ${chapter.chapterId} prints a solution link.`)
     }
     // Chapters are contiguous: their pages follow one another.
@@ -3524,6 +3549,13 @@ export const parseAndValidateGoalBookUnitChaptersModel = (raw: unknown): GoalBoo
   if ([...introducingGoalIds].some((goalId) => !excludedGoalIds.has(goalId))) {
     fail('every chapter opening must be listed as a chapter introduction.')
   }
+  // A draft assessment is not in the book yet: no page names it.
+  const draftIds = new Set(model.excludedTargetGoals.filter(({ reason }) => reason === 'unreleased-assessment').map(({ goalId }) => goalId))
+  model.pages.forEach((page) => [...page.externalPrerequisites, ...page.externalReverseRequires].forEach(({ goalId }) => {
+    if (draftIds.has(goalId)) fail(`page ${page.goalId} names the unreleased assessment ${goalId}.`)
+  }))
+  const textLinkProblems = goalBookPrintedLinkProblems(model)
+  if (textLinkProblems.length) fail(`printed texts link outside the book's material: ${textLinkProblems.join(' | ')}.`)
   const evidenceSourcePaths = model.source.evidenceReviewSources.map(({ path }) => path)
   if (new Set(evidenceSourcePaths).size !== evidenceSourcePaths.length) {
     fail('source.evidenceReviewSources contains duplicate paths.')

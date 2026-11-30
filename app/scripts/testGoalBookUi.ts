@@ -1383,6 +1383,19 @@ try {
   await assessment.getByText('Bestanden ab 5 von 6 Punkten').waitFor()
   await assessment.getByTestId('goal-book-task').getByText('Solve the unit task.').waitFor()
   assert(!(await page.content()).includes(COURSE_SOLUTION), 'no solution reaches the web view')
+  // A goal link scrolls to its goal, past the course introduction shown above it.
+  await page.getByTestId('goal-book-chapter-introduction').waitFor()
+  await page.waitForFunction(() => {
+    const top = document.getElementById('goal-task')?.getBoundingClientRect().top
+    return top !== undefined && top >= 0 && top < 200
+  })
+  // On a phone the collapsed chapter picker typesets the TeX of the chosen chapter's label.
+  await page.setViewportSize({ width: 360, height: 800 })
+  const mobilePicker = page.locator('details:visible').filter({ has: page.locator('nav[aria-label="Kapitel"]') })
+  await mobilePicker.locator('summary').click()
+  await mobilePicker.locator('button[aria-pressed]').filter({ hasText: 'Solving' }).click()
+  await mobilePicker.locator('summary .katex').first().waitFor()
+  assert(!(await mobilePicker.locator('summary').innerText()).includes('\\mathbf'), 'no literal TeX in the collapsed chapter label')
   await assertNoHorizontalOverflow(page, 360)
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.getByRole('button', { name: 'EN', exact: true }).click()

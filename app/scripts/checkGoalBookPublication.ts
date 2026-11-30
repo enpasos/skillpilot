@@ -10,7 +10,6 @@ import {
   type VerifiedPrerequisiteReductionContext,
 } from './prerequisiteReductionProof'
 import {
-  GOAL_BOOK_UNIT_CHAPTERS_EDITION,
   loadAnyGoalBookBuildInputs,
   parseAndValidateAnyGoalBookModel,
   stableGoalBookJson,
@@ -23,17 +22,15 @@ import {
   goalBookFrontMatterPageCount,
   inspectGoalBookPdfArtifact,
 } from './goalBookRenderer'
-import {
-  buildGoalBookOriginalSources,
-  emptyGoalBookOriginalSources,
-  goalBookOriginalSourceMappingPaths,
-  serializeGoalBookOriginalSources,
-} from './goalBookOriginalSources'
+import { serializeGoalBookOriginalSources } from './goalBookOriginalSources'
+import { goalBookPublicationOriginalSources, isGoalBookUnitChaptersModel } from './goalBookEditions'
 import {
   GOAL_BOOK_UNIT_ARTIFACT_SIZE_LIMIT_BYTES,
   goalBookUnitFrontMatterPageCount,
   goalBookUnitThirdPartyNotices,
   inspectGoalBookUnitPdfArtifact,
+  loadGoalBookUnitVisualizations,
+  measureGoalBookUnitNarrowing,
   type GoalBookUnitRenderManifest,
 } from './goalBookUnitRenderer'
 import { checkGoalBookSourceAtlasInputs, readGoalBookSourceAtlasInputConfig, type GoalBookSourceAtlasInputConfig } from './goalBookSourceAtlasInputs'
@@ -50,6 +47,7 @@ import {
   goalBookDefinitionById,
   goalBookModelUrl,
   goalBookPdfUrl,
+  goalBookReferenceEdition,
   goalBookRenderManifestUrl,
   type GoalBookPublicationDefinition,
 } from '../src/utils/goalBookPublicationRegistry'
@@ -330,7 +328,7 @@ export const assertCanonicalRelationUrls = (model: GoalBookRelationModel) => {
       || !parameterKeys.includes('landscape')
       || !parameterKeys.includes('edition')
       || url.searchParams.get('landscape') !== landscapeId
-      || url.searchParams.get('edition') !== model.book.edition
+      || url.searchParams.get('edition') !== goalBookReferenceEdition(landscapeId, model.book)
     ) {
       fail(`external relation ${reference.goalId} has an unsafe canonical URL`)
     }
@@ -458,16 +456,15 @@ export const verifyPublishedGoalBook = async (
   const runtimePublication = runtimeIndex.books.find(({ bookId }) => bookId === paths.bookId)
   if (!runtimePublication) fail(`registered book ${paths.bookId} is missing from the browser catalog`)
   const verifiedModel = verifyPublishedGoalBookModel(publishedModelRaw, definition, runtimePublication, currentBuild.model)
-  if (verifiedModel.book.edition === GOAL_BOOK_UNIT_CHAPTERS_EDITION) {
-    return verifyPublishedUnitChaptersBook(paths, index, verifiedModel as GoalBookUnitChaptersModel,
+  if (isGoalBookUnitChaptersModel(verifiedModel)) {
+    return verifyPublishedUnitChaptersBook(paths, index, verifiedModel,
       { publishedModelRaw, pdf, renderManifestRaw })
   }
   const publishedModel = verifiedModel as GoalBookModel
 
   // The supplement contains evidence only. It cannot alter the shared goal,
   // applicability, PDF or feedback model, and must match current source inputs.
-  const originalSources = buildGoalBookOriginalSources(publishedModel, REPOSITORY_ROOT,
-    goalBookOriginalSourceMappingPaths(publishedModel, REPOSITORY_ROOT, paths.configPath))
+  const originalSources = goalBookPublicationOriginalSources(publishedModel, REPOSITORY_ROOT, paths.configPath)
   const originalSourcesRaw = await readFile(paths.originalSourcesPath, 'utf8')
   if (Buffer.byteLength(originalSourcesRaw) > MAX_GOAL_BOOK_ORIGINAL_SOURCES_BYTES) {
     fail('original sources exceed the browser runtime size budget')
@@ -577,7 +574,7 @@ const verifyPublishedUnitChaptersBook = async (
     ?? fail(`registered book ${paths.bookId} is missing from index.json`)
   // A course has no official curriculum documents: its source supplement is empty for every page.
   const originalSourcesRaw = await readFile(paths.originalSourcesPath, 'utf8')
-  if (originalSourcesRaw !== serializeGoalBookOriginalSources(emptyGoalBookOriginalSources(model))) {
+  if (originalSourcesRaw !== serializeGoalBookOriginalSources(goalBookPublicationOriginalSources(model, REPOSITORY_ROOT, paths.configPath))) {
     fail('original sources of a unit-chapters book must be the empty supplement of its pages')
   }
   parseGoalBookOriginalSources(JSON.parse(originalSourcesRaw), model)
@@ -632,6 +629,26 @@ const verifyPublishedUnitChaptersBook = async (
   if (stableGoalBookJson(manifest.chapters) !== stableGoalBookJson(model.chapters.map(({ chapterId, unitId, label,
     parentChapterId, order, treeOrder, goalIds, pageNumbers }) => ({ chapterId, unitId, label, parentChapterId, order, treeOrder, goalIds, pageNumbers })))) {
     fail('render manifest chapter bindings are stale')
+  }
+  // The figures the PDF was rendered with are the model's: each URL once, with its SHA-256 and the bytes on disk.
+  const visualizations = await loadGoalBookUnitVisualizations(model,
+    JSON.parse(await readFile(resolve(REPOSITORY_ROOT, model.source.goalVisualizationQaPath), 'utf8')), REPOSITORY_ROOT)
+  const expectedAssets = [...visualizations.values()].sort((left, right) => left.publicPath.localeCompare(right.publicPath, 'en'))
+    .map(({ publicPath, contentType, sha256: assetSha256, body }) => ({ publicPath, contentType, sha256: assetSha256, bytes: body.length }))
+  const modelAssets = [...new Map(model.pages.flatMap(({ visualization }) => visualization
+    ? [[visualization.url, visualization.originalDigest] as const] : [])).entries()].sort(([left], [right]) => left.localeCompare(right, 'en'))
+  if (stableGoalBookJson(manifest.assets.map(({ publicPath, sha256: assetSha256 }) => [publicPath, assetSha256])) !== stableGoalBookJson(modelAssets)
+    || stableGoalBookJson(manifest.assets) !== stableGoalBookJson(expectedAssets)) {
+    fail('render manifest assets differ from the figures of the model')
+  }
+  // The narrowing the manifest records is the one the layout applies to this model, measured afresh.
+  const narrowedBlocks = await measureGoalBookUnitNarrowing(model, {
+    feedbackBaseUrl: FEEDBACK_URL,
+    visualizations,
+    ...(process.env.GOAL_BOOK_CHROMIUM_EXECUTABLE_PATH ? { chromiumExecutablePath: process.env.GOAL_BOOK_CHROMIUM_EXECUTABLE_PATH } : {}),
+  })
+  if (stableGoalBookJson(manifest.narrowedBlocks) !== stableGoalBookJson(narrowedBlocks)) {
+    fail('render manifest narrowedBlocks differ from the layout of the model')
   }
   await inspectGoalBookUnitPdfArtifact(paths.pdfPath, model, manifest, FEEDBACK_URL)
   if (indexBook.bookId !== model.book.id || indexBook.title !== model.book.title || indexBook.locale !== model.book.locale

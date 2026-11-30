@@ -139,11 +139,16 @@ export function learnerUnitMapSubjectIds(landscapeSources: readonly LearnerUnitM
   goalIndexAll?: ReadonlyMap<string, UiGoal>): string[] {
   const ids = new Set(UNIT_MAP_PREVIEW_SUBJECT_IDS)
   if (!UNIT_MAP_INCLUDES_DECLARED_UNIT_COURSES) return [...ids]
-  const viewed = new Set<string>()
-  for (const goal of goalIndexAll?.values() ?? []) if (goal.landscapeId && isCompositionStructureNode(goal)) viewed.add(goal.landscapeId)
+  // The landscape's goals as the reader sees them, composition views applied; the shared test refuses a viewed course.
+  const viewGoals = new Map<string, UiGoal[]>()
+  for (const goal of goalIndexAll?.values() ?? []) {
+    if (goal.landscapeId && isCompositionStructureNode(goal)) viewGoals.set(goal.landscapeId, [...viewGoals.get(goal.landscapeId) ?? [], goal])
+  }
   for (const source of landscapeSources) {
     const meta = source.meta
-    if (meta?.landscapeId && !viewed.has(meta.landscapeId) && declaresEveryAtomInOneLearningUnit(source)) ids.add(meta.landscapeId)
+    if (meta?.landscapeId && declaresEveryAtomInOneLearningUnit({ ...source, viewGoals: viewGoals.get(meta.landscapeId) ?? [] })) {
+      ids.add(meta.landscapeId)
+    }
   }
   return [...ids]
 }

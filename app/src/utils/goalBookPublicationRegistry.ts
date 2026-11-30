@@ -103,3 +103,14 @@ export const goalBookRoute = (bookId: string): string => (
     ? '/lernzielbuch'
     : `/lernzielbuch?book=${encodeURIComponent(bookId)}`
 )
+
+/**
+ * The edition a goal link opens: a goal of the linking book's own landscape opens in that book; a
+ * goal of another landscape opens in that landscape's registered book, in its edition.
+ */
+export const goalBookReferenceEdition = (
+  referenceLandscapeId: string,
+  linkingBook: { landscapeId: string; edition: string },
+): string => (referenceLandscapeId === linkingBook.landscapeId
+  ? linkingBook.edition
+  : goalBookDefinitionByLandscapeId(referenceLandscapeId)?.edition ?? linkingBook.edition)

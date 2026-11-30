@@ -62,7 +62,8 @@ try {
     ...Array(5).fill('curricular-atomic-v1'), 'unit-chapters-v1',
   ], 'the five Gymnasium books keep their edition; the linear algebra course is the first unit-chapters book')
   const names = GOAL_BOOK_PUBLICATION_REGISTRY.flatMap(goalBookBuildArtifactNames)
-  assert.equal(names.length, 24, 'all six books have model, original sources, PDF and render manifest')
+  assert.equal(names.length, GOAL_BOOK_PUBLICATION_REGISTRY.length * 4,
+    'every registered book has model, original sources, PDF and render manifest')
   assert.equal(new Set(names).size, names.length, 'publication artifact names cannot collide')
   for (const definition of GOAL_BOOK_PUBLICATION_REGISTRY) {
     assert.ok(goalBookBuildArtifactNames(definition).includes(`${definition.artifactStem}.pdf`))

@@ -21,6 +21,7 @@
  * status, and R5 (versioned binding) belongs to the runtime.
  */
 import { createHash } from 'node:crypto'
+import { checkSiblingOrderDeclarations } from '../../src/utils/learningUnitHierarchy'
 
 export interface UnitGraphGoal {
   id: string
@@ -537,21 +538,18 @@ function checkUnitOrder(units: ResolvedUnit[], scopes: ReadonlyMap<string, Reado
   const groupOf = (entry: ResolvedUnit) => parentOf.get(entry.key) ?? `${entry.catalog.landscapeId}\u0000`
   const later = new Map<string, Set<string>>(units.map((entry) => [entry.key, new Set<string>()]))
   const ordered = new Set<string>()
-  for (const entry of units) {
-    const declared = entry.unit.after ?? [], seen = new Set<string>()
-    if (declared.length) ordered.add(groupOf(entry))
-    for (const id of declared) {
-      const order = (message: string) => fail(entry, { code: 'LU-ORDER', message: `${entry.unit.id} after ${id}: ${message}` })
-      if (seen.has(id)) { order('the entry is declared more than once'); continue }
-      seen.add(id)
-      if (id === entry.unit.id) { order('a unit cannot come after itself'); continue }
-      const earlier = byKey.get(unitKey(entry.catalog.landscapeId, id))
-      if (!earlier) { order(`${id} is not a learning unit of this landscape`); continue }
-      if (groupOf(earlier) !== groupOf(entry)) { order('the two units are not siblings (the same parentUnitId, or both at the top level)'); continue }
-      if (earlier.unit.order === undefined || entry.unit.order === undefined) order('both units need an integer order')
-      else if (earlier.unit.order >= entry.unit.order) order(`order ${entry.unit.order} does not come after order ${earlier.unit.order}`)
-      later.get(earlier.key)!.add(entry.key)
+  for (const entry of units) if (entry.unit.after?.length) ordered.add(groupOf(entry))
+  // The declaration rules are shared with the goal book (learningUnitHierarchy); they hold per landscape.
+  const landscapes = new Map<string, ResolvedUnit[]>()
+  for (const entry of units) landscapes.set(entry.catalog.landscapeId, [...landscapes.get(entry.catalog.landscapeId) ?? [], entry])
+  for (const [landscapeId, members] of landscapes) {
+    const check = checkSiblingOrderDeclarations(members.map((entry) => ({
+      id: entry.unit.id, group: groupOf(entry), order: entry.unit.order, after: entry.unit.after,
+    })))
+    for (const { unitId, afterId, message } of check.problems) {
+      fail(byKey.get(unitKey(landscapeId, unitId))!, { code: 'LU-ORDER', message: `${unitId} after ${afterId}: ${message}` })
     }
+    for (const { unit, after } of check.edges) later.get(unitKey(landscapeId, after))!.add(unitKey(landscapeId, unit))
   }
   /** Units that come after the given unit through the declared order, never the unit itself unless cyclic. */
   const following = new Map<string, Set<string>>()

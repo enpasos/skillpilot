@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict'
 import { loadVerifiedPrerequisiteReductionContext } from './prerequisiteReductionProof'
-import { mkdtemp, rm, writeFile } from 'node:fs/promises'
+import { createHash } from 'node:crypto'
+import { copyFile, mkdtemp, readFile, rm, writeFile } from 'node:fs/promises'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import {
@@ -35,6 +36,37 @@ for (const key of ['bookId', 'landscapePath', 'semanticKindLedgerPath', 'manifes
     /input companion does not match/u,
     `a source-input companion cannot verify another ${key}`,
   )
+}
+
+/**
+ * The gate binds a unit-chapters manifest to the model's figures (URL and SHA-256) and to the
+ * narrowing its layout applies: an emptied or invented record fails with an unchanged PDF.
+ */
+async function verifyUnitManifestBinding() {
+  const definition = GOAL_BOOK_PUBLICATION_REGISTRY.find(({ edition }) => edition === 'unit-chapters-v1')!
+  const published = goalBookPublicationPaths(definition)
+  const directory = await mkdtemp(join(tmpdir(), 'skillpilot-unit-gate.'))
+  try {
+    const copy = goalBookPublicationPaths(definition, directory)
+    for (const key of ['indexPath', 'modelPath', 'originalSourcesPath', 'pdfPath'] as const) await copyFile(published[key], copy[key])
+    const tamper = async (change: (manifest: Record<string, unknown[]>) => void, pattern: RegExp) => {
+      const manifest = JSON.parse(await readFile(published.renderManifestPath, 'utf8')) as Record<string, unknown[]>
+      change(manifest)
+      const raw = `${JSON.stringify(manifest, null, 2)}\n`
+      await writeFile(copy.renderManifestPath, raw, 'utf8')
+      const index = JSON.parse(await readFile(published.indexPath, 'utf8')) as { books: Array<{ bookId: string; pdf: { renderManifestSha256: string } }> }
+      index.books.find(({ bookId }) => bookId === definition.bookId)!.pdf.renderManifestSha256 = `sha256:${createHash('sha256').update(raw).digest('hex')}`
+      await writeFile(copy.indexPath, `${JSON.stringify(index, null, 2)}\n`, 'utf8')
+      await assert.rejects(verifyPublishedGoalBook(copy, prerequisiteReductionContext), pattern)
+    }
+    await tamper((manifest) => { manifest.assets = manifest.assets.slice(1) }, /render manifest assets differ from the figures of the model/u)
+    await tamper((manifest) => {
+      manifest.narrowedBlocks = manifest.narrowedBlocks.length ? []
+        : [{ anchor: (manifest.pages[0] as { anchor: string }).anchor, kind: 'formula', percent: 90 }]
+    }, /render manifest narrowedBlocks differ from the layout of the model/u)
+  } finally {
+    await rm(directory, { recursive: true, force: true })
+  }
 }
 
 // Edition unit-chapters-v1 (model 1.2): the model checks of the publication gate, without a published book.
@@ -100,7 +132,9 @@ verifiedBooks.filter(({ model }) => model.book.edition !== 'unit-chapters-v1').f
 const courseBook = verifiedBooks.find(({ model }) => model.book.id === 'us-linear-algebra-mit-1806-aligned')
 assert.ok(courseBook, 'the real publication contains the linear algebra course book')
 assert.equal(courseBook.model.book.edition, 'unit-chapters-v1')
-assert.equal(courseBook.index.books.at(-1)?.bookId, 'us-linear-algebra-mit-1806-aligned')
+assert.ok(courseBook.index.books.some(({ bookId }) => bookId === 'us-linear-algebra-mit-1806-aligned'),
+  'the publication index lists the course book, wherever the registry places it')
+await verifyUnitManifestBinding()
 const verified = verifiedBooks.find(({ model }) => model.book.id === 'de-gym-mathematik-bundesweit')
 assert.ok(verified, 'the real publication contains the registered mathematics atlas')
 assert.equal(verified.model.book.id, 'de-gym-mathematik-bundesweit')

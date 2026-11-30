@@ -154,7 +154,9 @@ assert.deepEqual(unitResult.projection.chapters.map(({ chapterId, label, parentC
   ['unit:part', 'Part', null, 2],
   ['unit:a', 'A', 'unit:part', 4],
   ['unit:b', 'B', 'unit:part', 7],
-], 'chapters follow the declared order at every depth; a unit without pages has no chapter')
+  ['unit:empty', 'Empty', 'unit:part', 10],
+], 'chapters follow the declared order at every depth; a unit without a page keeps its chapter for its introduction')
+assert.deepEqual(unitResult.projection.chapters[4].introduction, { promise: 'Nothing yet.', openingGoalId: null })
 assert.deepEqual(unitResult.projection.chapters[1].introduction, { promise: 'Combine the units.', openingGoalId: 'p-open' })
 assert.equal(unitResult.projection.chapters[0].introduction.openingGoalId, null)
 assert.deepEqual(unitResult.projection.placements.map(({ goalId }) => goalId),
@@ -164,7 +166,7 @@ assert.deepEqual(unitResult.projection.placements.map(({ goalId }) => goalId),
 assert.deepEqual(unitResult.projection.placements[4].breadcrumbs, ['Part', 'B'])
 assert.deepEqual(unitResult.projection.placements[4].chapterIds, ['unit:part', 'unit:b'])
 assert.deepEqual(unitResult.projection.placements.map(({ navigationOrder }) => navigationOrder), [0, 1, 2, 3, 4, 5, 6, 7])
-assert.deepEqual(unitResult.projection.placements.map(({ treeOrder }) => treeOrder), [1, 3, 5, 6, 8, 9, 10, 11])
+assert.deepEqual(unitResult.projection.placements.map(({ treeOrder }) => treeOrder), [1, 3, 5, 6, 8, 9, 11, 12])
 const german = compileGoalBookUnitChapterProjection({ ...course(), language: 'de' })
 assert.deepEqual(german.projection?.chapters.map(({ label, introduction }) => [label, introduction.promise])[1], ['Teil', 'Verbinden.'])
 
@@ -200,5 +202,17 @@ refusal((input) => ({ ...input, programUnits: input.programUnits.map((unit) => (
   unit.id === 'a' ? { ...unit, after: ['b'] } : unit)) }), 'GBU-010', 'a unit declared after a later sibling')
 refusal((input) => ({ ...input, programUnits: input.programUnits.map((unit) => (
   unit.id === 'b' ? { ...unit, after: ['refresher'] } : unit)) }), 'GBU-010', 'a unit declared after a unit that is no sibling')
+refusal((input) => ({ ...input, programUnits: input.programUnits.map((unit) => (
+  unit.id === 'b' ? { ...unit, after: ['a', 'a'] } : unit)) }), 'GBU-010', 'an after that names its sibling twice')
+refusal((input) => ({ ...input, programUnits: input.programUnits.map((unit) => (
+  unit.id === 'b' ? { ...unit, after: [] } : unit)) }), 'GBU-010', 'an empty after')
+// The learner map's complete test: both ends of every placement, no composition-view structure.
+refusal((input) => ({ ...input, goalPlacements: [...input.goalPlacements, { goalId: 'a-1', unitId: 'missing', relation: 'own' }] }),
+  'GBU-001', 'an own placement into a unit that is not declared')
+refusal((input) => ({ ...input, goalPlacements: [...input.goalPlacements, { goalId: 'missing-goal', unitId: 'a', relation: 'own' }] }),
+  'GBU-001', 'a placement of a goal the course does not have')
+refusal((input) => ({ ...input, goals: [...input.goals, { id: 'view-node', title: 'View', type: 'cluster', requires: [],
+  semanticKind: 'programStructure', tags: ['synthetic:program-unit'], extendedData: { syntheticStructureKind: 'compositionView' } }] }),
+'GBU-001', 'a course under a composition view')
 
 console.log('Goal-book chapter projection tests passed (composition view and declared learning units).')

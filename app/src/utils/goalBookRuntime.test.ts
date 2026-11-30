@@ -998,7 +998,10 @@ assert.throws(
 // Edition unit-chapters-v1 (model 1.2.0): chapters from declared learning units. The fixture
 // comes from the model builder in scripts/, outside the app's type check, hence the computed path.
 const unitFixtureModule = new URL('../../scripts/testGoalBookUnitChaptersModel.ts', import.meta.url).href
-const { unitChaptersFixtureModel } = await import(unitFixtureModule) as { unitChaptersFixtureModel: () => unknown }
+const { unitChaptersFixtureModel, unitChaptersCrossSubjectFixtureModel } = await import(unitFixtureModule) as {
+  unitChaptersFixtureModel: () => unknown
+  unitChaptersCrossSubjectFixtureModel: () => unknown
+}
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 const unitModel = () => JSON.parse(JSON.stringify(unitChaptersFixtureModel())) as Record<string, any>
 const unitRuntime = parseGoalBookRuntimeModel(unitModel())
@@ -1040,6 +1043,9 @@ const unitRefusals: Array<[string, (model: Record<string, any>) => void]> = [
   ['linked material outside HTTPS', (model) => { model.pages[0].linkedMaterial[0].url = 'http://ocw.mit.edu/' }],
   ['linked material without its time range', (model) => { model.pages[0].linkedMaterial[0].sections = [] }],
   ['a chapter without its review list', (model) => { delete model.chapters[0].introduction.practiceMaterial }],
+  ['a draft assessment', (model) => { model.pages[2].assessment.reviewStatus = 'draft' }],
+  ['a text that links material the book does not print', (model) => { model.pages[0].description += ' See https://example.org/notes.' }],
+  ['a task that links a solution', (model) => { model.pages[2].assessment.task += ' [Key](https://ocw.mit.edu/lecture-1/answers)' }],
   ['a review link to solutions', (model) => { model.chapters[0].introduction.practiceMaterial[0].url = 'https://ocw.mit.edu/final_solutions.pdf' }],
 ]
 for (const [label, change] of unitRefusals) {
@@ -1047,6 +1053,17 @@ for (const [label, change] of unitRefusals) {
   change(model)
   assert.throws(() => parseGoalBookRuntimeModel(model), /nicht sicher gelesen/u, label)
 }
+// Fractional points are valid; a text may link the material the book prints.
+const fractional = unitModel()
+fractional.pages[2].assessment.passingPoints = 4.5
+fractional.pages[0].description += ' See [the lecture](https://ocw.mit.edu/lecture-1/).'
+assert.equal(parseGoalBookRuntimeModel(fractional).pages[2].assessment?.passingPoints, 4.5)
+// A goal of another subject opens in that subject's book, in its edition (curricular-atomic-v1), never in the course's.
+const crossSubject = JSON.parse(JSON.stringify(unitChaptersCrossSubjectFixtureModel())) as Record<string, any> // eslint-disable-line @typescript-eslint/no-explicit-any
+assert.equal(/edition=curricular-atomic-v1#goal-math-goal$/u.test(parseGoalBookRuntimeModel(crossSubject).pages[0].externalPrerequisites[0].canonicalUrl ?? ''), true)
+crossSubject.pages[0].externalPrerequisites[0].canonicalUrl = crossSubject.pages[0].externalPrerequisites[0].canonicalUrl
+  .replace('curricular-atomic-v1', 'unit-chapters-v1')
+assert.throws(() => parseGoalBookRuntimeModel(crossSubject), /nicht sicher gelesen/u, 'a cross-subject link in the course edition is refused')
 const longUnitText = unitModel()
 longUnitText.pages[0].description = 'x'.repeat(20_000)
 assert.equal(parseGoalBookRuntimeModel(longUnitText).pages[0].description.length, 20_000)

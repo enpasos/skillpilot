@@ -152,8 +152,8 @@ const copy = {
     chapterIntroduction: 'Einführung ins Kapitel',
     aboutAssessment: 'Zur Prüfung',
     assessment: 'Prüfung',
-    points: (max: number) => `${max} Punkte`,
-    passMark: (pass: number, max: number) => `Bestanden ab ${pass} von ${max} Punkten`,
+    points: (max: number) => `${max.toLocaleString('de-DE')} Punkte`,
+    passMark: (pass: number, max: number) => `Bestanden ab ${pass.toLocaleString('de-DE')} von ${max.toLocaleString('de-DE')} Punkten`,
     task: 'Aufgabe',
     coveredGoals: 'Geprüfte Lernziele',
     linkedPassages: 'Verlinkte Vorlesungsabschnitte',
@@ -250,8 +250,8 @@ const copy = {
     chapterIntroduction: 'Chapter introduction',
     aboutAssessment: 'About this assessment',
     assessment: 'Assessment',
-    points: (max: number) => `${max} points`,
-    passMark: (pass: number, max: number) => `Pass mark: ${pass} of ${max} points`,
+    points: (max: number) => `${max.toLocaleString('en-US')} points`,
+    passMark: (pass: number, max: number) => `Pass mark: ${pass.toLocaleString('en-US')} of ${max.toLocaleString('en-US')} points`,
     task: 'Task',
     coveredGoals: 'Learning goals this assessment covers',
     linkedPassages: 'Linked lecture passages',
@@ -556,15 +556,19 @@ const GoalPage: React.FC<{
       data-testid="goal-book-page"
       tabIndex={-1}
       aria-labelledby={`${page.anchor}-title`}
-      className="min-w-0 rounded-2xl border border-border-color bg-white/85 p-5 shadow-sm outline-none dark:bg-slate-900/70 sm:p-7"
+      className={model.schemaVersion === '1.2.0'
+        ? 'min-w-0 scroll-mt-28 rounded-2xl border border-border-color bg-white/85 p-5 shadow-sm outline-none dark:bg-slate-900/70 sm:p-7'
+        : 'min-w-0 rounded-2xl border border-border-color bg-white/85 p-5 shadow-sm outline-none dark:bg-slate-900/70 sm:p-7'}
     >
       <nav aria-label="Breadcrumb" className="text-sm text-text-secondary">
-        {page.breadcrumbs.map((crumb, index) => (
-          <React.Fragment key={`${index}:${crumb}`}>
-            {index > 0 && ' › '}
-            <InlineMathText text={crumb} />
-          </React.Fragment>
-        ))}
+        {model.schemaVersion === '1.2.0'
+          ? page.breadcrumbs.map((crumb, index) => (
+            <React.Fragment key={`${index}:${crumb}`}>
+              {index > 0 && ' › '}
+              <InlineMathText text={crumb} />
+            </React.Fragment>
+          ))
+          : page.breadcrumbs.join(' › ')}
       </nav>
       {outsideCurrentSelection && (
         <p
@@ -1064,6 +1068,8 @@ export const GoalBookView: React.FC<GoalBookViewProps> = ({ suppliedChapterProje
   const selectedChapterIntroduction = introducedChapterNode
     ? model?.chapters.find(({ chapterId, introduction }) => chapterId === introducedChapterNode.nodeId && introduction) ?? null
     : null
+  // Edition unit-chapters-v1 typesets TeX in its labels; the other books show them as before.
+  const unitChaptersBook = model?.schemaVersion === '1.2.0'
   const filteredPages = useMemo(
     () => model ? filterGoalBookPages({
       model,
@@ -1135,14 +1141,17 @@ export const GoalBookView: React.FC<GoalBookViewProps> = ({ suppliedChapterProje
     suppliedChapterProjection,
   ])
 
+  const introducesSelection = selectedChapterIntroduction !== null
   useEffect(() => {
     if (!selectedPage || linkedPage?.goalId !== selectedPage.goalId) return
     const frame = window.requestAnimationFrame(() => {
-      detailRef.current?.scrollIntoView({ block: 'start' })
+      // A chapter introduction above the page is skipped: the link scrolls to its goal.
+      const target = introducesSelection ? document.getElementById(selectedPage.anchor) : detailRef.current
+      target?.scrollIntoView({ block: 'start' })
       document.getElementById(selectedPage.anchor)?.focus({ preventScroll: true })
     })
     return () => window.cancelAnimationFrame(frame)
-  }, [linkedPage, selectedPage])
+  }, [introducesSelection, linkedPage, selectedPage])
 
   return (
     <div
@@ -1329,7 +1338,9 @@ export const GoalBookView: React.FC<GoalBookViewProps> = ({ suppliedChapterProje
                   {c.chapters}
                   <span className="text-right normal-case tracking-normal">
                     <span className="block">
-                      {selectedProjectionNode?.label ?? c.allGoals}
+                      {selectedProjectionNode && unitChaptersBook
+                        ? <InlineMathText text={selectedProjectionNode.label} />
+                        : selectedProjectionNode?.label ?? c.allGoals}
                     </span>
                     <span className="mt-0.5 block text-xs font-normal text-sky-700 dark:text-sky-300">
                       {activeViewLabel}
@@ -1354,6 +1365,7 @@ export const GoalBookView: React.FC<GoalBookViewProps> = ({ suppliedChapterProje
                       setSelectedChapterNodeId(null)
                       mobileChapterRef.current?.removeAttribute('open')
                     }}
+                    typesetLabels={unitChaptersBook}
                   />
                 </nav>
               </details>
@@ -1376,6 +1388,7 @@ export const GoalBookView: React.FC<GoalBookViewProps> = ({ suppliedChapterProje
                     setSelectedChapterNodeId(nextNodeId)
                   }}
                   onSelectGoal={() => setSelectedChapterNodeId(null)}
+                  typesetLabels={unitChaptersBook}
                 />
               </nav>
 
