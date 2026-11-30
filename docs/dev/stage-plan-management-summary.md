@@ -31,6 +31,46 @@ Der Product Owner wollte drei Zeilen für die Titel in der Lernkarte und einheit
 
 **Integration offen.** [PR #280](https://github.com/enpasos/skillpilot/pull/280).
 
+## 30. November 2026, 13:16 MEZ – Lernzielbuch für Kurse mit erklärten Einheiten, zuerst Lineare Algebra
+
+Der Product Owner wollte ein Lernzielbuch für den Kurs Lineare Algebra auf `/lernzielbuch`, mit Kapiteln aus den erklärten Einheiten: Der Kurs ist die erste Landschaft, die Einheiten vollständig nutzt. Seine Entscheidungen vom 30. November 2026: nur Englisch als Inhalt, ein Buch für den ganzen Kurs, Seiten für die Verständnisziele und die freigegebenen Prüfungen (ohne Lösungen), die Eröffnung als Kapiteleinleitung, Kartenstapel erst später, lange Texte laufen weiter, je Ziel die Vorlesungsabschnitte, Bilder als Prüfkandidaten. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Entscheidungen.**
+- **Kapitel aus Einheiten, allgemein:** Ein Buch bekommt Einheitskapitel, wenn seine Daten es hergeben (derselbe Test wie die Lernkarte: vollständig erklärte Einheiten, jedes Ziel genau einer Einheit, saubere Verschachtelung, `order` und `after` passen). Jede Einheit wird ein Kapitel in ihrer Reihenfolge; ihre Zusage, ihre Eröffnung und gegebenenfalls ihr Schlussrückblick leiten es ein. Ziele anderer Einheiten erscheinen nur als Verweis mit Seitenzahl. Kein Kurs ist als Sonderfall im Code genannt.
+- **Neue Ausgabe `unit-chapters-v1`** mit Modellschema 1.2: Prüfungsseiten zeigen Punkte, Bestehensgrenze, Aufgabe und abgedeckte Ziele, nie die Lösung; nur freigegebene Prüfungen; ein Ziel läuft über so viele Seiten wie nötig (Bild nur auf der ersten, Titel als Kopfzeile). Die Gymnasialbücher bleiben bei einer Seite je Ziel.
+- **Backend:** Die Rückmeldefunktion nimmt Zieltexte bis 20.000 Zeichen und SVG-Bilder an (mit abgeschirmter Auslieferung); mit der alten Grenze von 8.000 Zeichen hätte ein Kursbuch den Start des Backends verhindert.
+- **Bildprüfliste:** alle 110 Kursbilder mit je zwei unabhängigen Annahmen (die PNGs aus Codex' Prüfläufen, die zehn Präzisionsfiguren aus seiner zweiten Runde), gebunden an SHA-256.
+
+**Zur Sichtung.** Das Kursbuch hat 148 Buchseiten in 21 Kapiteln und 274 A4-Seiten; 96 Ziele laufen über mehr als eine Seite. Die Kapiteleinleitung des Kurses zeigt „Start Linear Algebra“ und den Schlussrückblick (Vorlesung 34, Abschlussklausur 2010, ohne Lösungslink). Die Prüfung zu Teil III steht als Entwurf noch nicht im Buch.
+
+**Nachweise.** Gebaut hat Opus in zwei Paketen. Die Modelle der fünf bestehenden Bücher sind bytegleich mit dem Stand davor, ihr Seitenlayout ist unverändert. Es bestehen die Suiten des Lernzielbuchs (Kapitelbildung, Modell, Laufzeit, Darstellung mit Chromium, Webansicht, Rückmeldung), die Veröffentlichungsprüfung des Kursbuchs gegen ein echtes Register mit sechs Büchern, 51 Backend-Tests der Rückmeldefunktion, Lint und Typprüfung. Der lokale Bau des Kursbuchs dauert etwa eine Minute.
+
+**Integration offen.** [PR #279](https://github.com/enpasos/skillpilot/pull/279). Er baut im Stack auf PR #277 auf und enthält bis zu dessen Merge auch PR #276.
+
+## 30. November 2026, 12:50 MEZ – Kurs Lineare Algebra: Abschluss von Teil III, der Kurs als Einheit, Schlussrückblick und Freigaben
+
+Mit diesem Paket ist der Kurs inhaltlich vollständig. Teil III hat seinen Abschluss wie Teil I und II, der ganze Kurs ist eine Einheit mit eigenem Startziel (Product Owner, 30. November 2026), und der Schlussrückblick ist an der Kurswurzel verlinkt. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Entscheidungen.**
+- **Freigaben des Product Owners vom 30. November 2026:** die zwei Abschlussaufgaben von U15 und die zehn SVG-Figuren, die noch Entwurf waren.
+- **Der Kurs als Einheit:** Die neue Einheit `course` enthält U0 und die drei Teile und besitzt das Startziel „Start Linear Algebra“. Es erklärt, was der Kurs ist, wie man ohne Videos mit dem Coach lernt, und den Plan. Der Coach beginnt den Kurs damit mit einem einzigen Einstieg; danach bietet er U0 und die drei Teile an. Die Lernkarte öffnet gleich die Fläche des Kurses.
+- **Abschluss von Teil III:** drei verbindende Ziele als eigene Ziele von `part-3`, ein Kartenstapel mit sechs Karten und die Prüfung zu Teil III (Entwurf, 20 Punkte, bestanden ab 17):
+  - Eigenwerte und Singulärwerte einer quadratischen Matrix vergleichen (U12 und U13): $\sigma_{\min} \le |\lambda| \le \sigma_{\max}$, gleiches Produkt $|\det A|$, wann die SVD gleich $Q\Lambda Q^{\mathrm T}$ ist. Das zuerst geplante Ziel prüfte U13 schon selbst und wurde ersetzt.
+  - Das Langzeitverhalten von $d\mathbf u/dt = A\mathbf u$ und $\mathbf u_{k+1} = A\mathbf u_k$ aus den Eigenwerten entscheiden, auch bei komplexen (U11, U13, U15).
+  - Die Basen finden, in denen eine Abbildung am einfachsten ist: $\Lambda$ in einer Eigenvektorbasis, $\Sigma$ in den zwei Singulärbasen, die Pseudoinverse in den umgekehrten Basen (U12, U13, U14).
+- **Schlussrückblick:** Vorlesung 34 und die Abschlussklausur 2010 sind als Übungsmaterial an der Kurswurzel verlinkt, ohne eigene Kursprüfung (Entscheidung vom 28. November 2026).
+
+**Zur Sichtung.** Die Prüfung zu Teil III bleibt Entwurf, bis der Product Owner sie gesehen hat. Bewertungsproben und Nähe zu MIT-Stellen stehen in `part-3-quality.md`, das Startziel in `course-quality.md`.
+
+**Nachweise.** Gebaut hat Opus, unabhängig geprüft hat Codex (nur lesend). Sein Urteil war „überarbeiten“; alle sieben Pflichtbefunde sind eingearbeitet:
+- Wer ein verbindendes Ziel auslässt, kommt auf höchstens 16 von 20 Punkten; die drei Lösungswege, mit denen Codex noch bestand, scheitern jetzt. Zwei kleine Fehler ergeben 18.
+- Zwei Matrizen waren verwandeltes Fremdmaterial (die Jordan-Matrix aus Vorlesung 28 und eine Abwandlung des SVD-Beispiels aus dem Lehrbuch); sie und weitere Kandidaten sind durch eigene ersetzt. Die Verwandlungsprüfung erkennt jetzt auch Matrizen mit einem geänderten Eintrag und dieselbe Richtung nicht reeller Eigenwerte.
+- Allgemeine Aussagen nennen ihre Voraussetzungen; die Bewertung bleibt in der Grenze, die U11 setzt.
+- Übungslinks verraten keine Lösungen mehr, auch in U10, U11, U13 und U15.
+Claude hat die neuen Matrizen nachgerechnet. Es bestehen die Einheitenprüfung (21 Einheiten, kein Befund, mit den `after`-Prüfungen), die Kursprüfung, die Formel- und Schemaprüfungen, die Vorlesungsintervalle, die Suiten der Lernkarte und die Backend-Tests des Kurses und der erklärten Einheiten.
+
+**Integration offen.** [PR #277](https://github.com/enpasos/skillpilot/pull/277). Er baut im Stack auf PR #275 auf.
+
 ## 30. November 2026, 12:24 MEZ – Kurs Lineare Algebra: zehn Präzisionsfiguren geprüft und geklärt
 
 Das Lernzielbuch des Kurses bindet jedes Bild an zwei unabhängige Prüfvermerke. Die zehn SVG-Figuren des Kurses hatten keine. Codex hat sie mit zwei Prüfern als Präzisionsfiguren geprüft (maßstabsgetreu nach den Rechenbeispielen, lesbar bei voller Größe und bei 360 Pixeln, nichts abgeschnitten, wahre Beschriftungen, schlichte Alternativtexte), die gefundenen Mängel behoben und in einer zweiten Runde alle zehn angenommen. Den handgezeichneten Kursstil verlangen diese Figuren nicht; der Product Owner hat am 27. November 2026 die präzisen Zeilen- und Spaltenbilder beibehalten. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
@@ -40,6 +80,20 @@ Das Lernzielbuch des Kurses bindet jedes Bild an zwei unabhängige Prüfvermerke
 **Nachweise.** Die Prüfprotokolle beider Runden liegen außerhalb des Repositorys unter `tmp/e1-handover/reviews/la-figuren-svg/` mit SHA-256. Bei Codex bestanden die Bildprüfung für 110 Kurslinks und 2.703 Bildlinks in 22 Landschaften, die Schemata und die Formelprüfung.
 
 **Integration offen.** [PR #276](https://github.com/enpasos/skillpilot/pull/276).
+
+## 30. November 2026, 11:54 MEZ – Kurseinheiten: erklärte Reihenfolge (`after`) und Pfeile ohne mitgemeinte
+
+Der Product Owner hat am 30. November 2026 festgehalten: Brauchen Ziele von C Ziele von B und A und Ziele von B Ziele von A, dann ist die Reihenfolge A → B → C, gesteuert durch „C after B“ und „B after A“. Das folgt der Regel B9 vom 14. November 2026 (nur ein erklärtes `after` legt die Reihenfolge ganzer Einheiten fest; es sperrt nichts und ändert weder Frontier noch Bewertung) und der Kinderreihenfolge der Zielsichten. Am Stand von K1–K13 und F1–F7 ändert das Paket nichts.
+
+**Entscheidungen.**
+- **Format:** Lerneinheiten eines Kurses können `after` tragen, eine Liste von Geschwistereinheiten, nach denen sie kommen. Das Prüfskript weist unbekannte, eigene, doppelte, nicht geschwisterliche, zyklische und überflüssige Einträge ab (E4), ebenso Bedarf zwischen Geschwistern, der gegen die Reihenfolge läuft oder von ihr nicht abgedeckt ist (E3). `order` muss eine zur Reihenfolge passende Sortierung sein. Das veröffentlichte Paketformat 1.2 kennt `after` noch nicht; ein Paket-Build des Kurses würde sauber abbrechen, und heute baut keine Konfiguration den Kurs als Paket.
+- **Kursdaten:** Die Kurswurzel und jeder Teil haben eine `after`-Kette. Jede Kante ist in den Qualitätskarten begründet: meist durch Bedarf, ohne Bedarf bei U3 → U4 und U11 → U12 durch die Reihenfolge der Vorlesungen und bei U14 → U15 durch den Kursplan.
+- **Lernkarte:** Die erklärte Reihenfolge erscheint als durchgezogener Pfeil; ein abgeleiteter Bedarfspfeil, den sie schon abdeckt, entfällt. Teil I zeigt 6 statt 10 Pfeile, Teil II 3 statt 4. Die Verbindungen der einzelnen Ziele bleiben über die Anschlüsse am Rand sichtbar. Hat ein Kurs genau eine oberste Einheit, öffnet die Karte gleich deren Fläche.
+- **Backend:** Es liest `after` mit; Frontier, AutoPilot und Bewertung bleiben unverändert.
+
+**Nachweise.** Gebaut hat Opus. Es bestehen die Prüfskripte der Lerneinheiten (34 Fälle, 18 Fehlerarten; 0 Befunde im Gymnasialkatalog und im Kurs), die Suiten der Lernkarte, die Browserprüfung (Desktop, 320 und 390 Pixel), Lint und Typprüfung, die Schemaprüfung (6.752 Dateien) und 89 Backend-Tests. Der Vergleich aller 190 Mathematik- und Physiksichten zeigt keine Änderung an Karte, Baum und Kartenstapeln.
+
+**Integration offen.** [PR #275](https://github.com/enpasos/skillpilot/pull/275). Bis #273 und #274 gemergt sind, enthält der PR auch deren Änderungen.
 
 ## 30. November 2026, 11:00 MEZ – Lernkarte: Verbindungen eines Ziels in andere Einheiten
 
@@ -54,7 +108,7 @@ Der Product Owner wollte die konkreten Verbindungen zwischen einzelnen Zielen se
 
 **Nachweise.** Gebaut hat Opus nach Fables Entwurf. Es bestehen der neue Test `testLearnerMapOutsideConnections.ts`, eine Browserprüfung in `testNativeLearnerMapUi.ts` (beide Leisten, Sprung hin und zurück, keine Schreibzugriffe; Desktop, 320 und 390 Pixel), die Suiten der Lernkarte, `testLevelCompletionUi.tsx`, Lint und Typprüfung. Claude hat die Ansicht lokal mit den verschachtelten Teilen geprüft und sie dem Product Owner zur Sichtung gestartet.
 
-**Integration offen.** [PR #274](https://github.com/enpasos/skillpilot/pull/274).
+**Integration abgeschlossen.** [PR #274](https://github.com/enpasos/skillpilot/pull/274) kam am 30. November 2026 um 12:34 MEZ über den Merge-Commit `240cfc5d4f` auf `main`; der PR-Stand `e74412b1d0` ist darin enthalten. Im letzten PR-Lauf scheiterte `backend-ci` einmal an `SubjectExtensionPersonalizationIntegrationTest`, einem Test ohne Bezug zu diesem Paket; derselbe Stand bestand ihn in #275 und auf `main`. Der vollständige Lauf auf `main` mit diesem Paket, auf `240cfc5d4f`, bestand um 13:55 MEZ mit 14 von 14 Jobs ([Lauf 46410635868](https://github.com/enpasos/skillpilot/actions/runs/46410635868)).
 
 ## 30. November 2026, 10:49 MEZ – Kurs Lineare Algebra: Teile als verschachtelte Einheiten
 
@@ -78,7 +132,7 @@ Der Product Owner hat am 30. November 2026 entschieden, dass die drei Teile des 
 
 Die Abschlüsse von #270 und #271 sind in diesem PR nachgetragen.
 
-**Integration offen.** [PR #273](https://github.com/enpasos/skillpilot/pull/273).
+**Integration abgeschlossen.** [PR #273](https://github.com/enpasos/skillpilot/pull/273) kam am 30. November 2026 um 12:31 MEZ über den Merge-Commit `c8cd1bc982` auf `main`; der PR-Stand `ee2d174184` ist darin enthalten. Die PR-CI bestand mit 24 Prüfungen, eine optionale wurde übersprungen. Den Lauf auf dem Merge-Commit brach der Merge von #274 ab. Der vollständige Lauf auf `main` mit diesem Paket, auf `240cfc5d4f`, bestand um 13:55 MEZ mit 14 von 14 Jobs ([Lauf 46410635868](https://github.com/enpasos/skillpilot/actions/runs/46410635868)).
 
 ## 30. November 2026, 08:42 MEZ – Kurs Lineare Algebra: Lernzielbilder für U12 bis U15
 

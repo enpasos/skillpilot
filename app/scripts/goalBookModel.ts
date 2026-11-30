@@ -5,7 +5,7 @@ import { dirname, isAbsolute, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import Ajv2020 from 'ajv/dist/2020.js'
 import addFormats from 'ajv-formats'
-import type { LearningGoal } from '../src/landscapeTypes'
+import type { GoalPlacement, LearningGoal, ProgramUnit } from '../src/landscapeTypes'
 import { reviewBindingGoal, type VerifiedPrerequisiteReductionContext } from './prerequisiteReductionProof'
 import {
   buildCanonicalGraphIndex,
@@ -27,11 +27,19 @@ import {
 } from '../src/utils/authoring/compositionViewAuthoring'
 import {
   compileGoalBookChapterProjection,
+  compileGoalBookUnitChapterProjection,
   GOAL_BOOK_CHAPTER_PROJECTION_SCHEMA_VERSION,
+  GOAL_BOOK_UNIT_CHAPTER_SOURCE,
   type GoalBookChapterProjection,
   type GoalBookNavigationGoalGraph,
 } from '../src/utils/goalBookChapterProjection'
 import { aiApprovalStatus } from '../src/utils/goalVisualizationQaStatus'
+import { goalBookReferenceEdition } from '../src/utils/goalBookPublicationRegistry'
+import {
+  goalBookLinkMarksSolution,
+  goalBookNormalizedLinkUrl,
+  goalBookPrintedLinkProblems,
+} from '../src/utils/goalBookLinks'
 import {
   fingerprintGoalForEvidence,
   type GoalEvidenceReviewStatus,
@@ -520,11 +528,13 @@ const canonicalGoalUrl = (
   baseUrl: string | undefined,
   landscapeId: string,
   goalId: string,
+  linkingBook: { landscapeId: string; edition: string },
 ): string | null => {
   if (!baseUrl) return null
   const url = new URL(baseUrl)
   url.searchParams.set('landscape', landscapeId)
-  url.searchParams.set('edition', GOAL_BOOK_EDITION)
+  // A goal of another landscape opens in that landscape's book and edition.
+  url.searchParams.set('edition', goalBookReferenceEdition(landscapeId, linkingBook))
   url.hash = goalAnchor(goalId)
   return url.toString()
 }
@@ -2140,7 +2150,8 @@ export const buildGoalBookModel = ({
             prerequisiteId,
             graph.goalById,
             referenceLandscapeId,
-            canonicalGoalUrl(normalizedAtlasBaseUrl, referenceLandscapeId ?? landscapeId, prerequisiteId),
+            canonicalGoalUrl(normalizedAtlasBaseUrl, referenceLandscapeId ?? landscapeId, prerequisiteId,
+              { landscapeId, edition: GOAL_BOOK_EDITION }),
             mode,
           )
         }),
@@ -2151,7 +2162,7 @@ export const buildGoalBookModel = ({
           dependentId,
           graph.goalById,
           undefined,
-          canonicalGoalUrl(normalizedAtlasBaseUrl, landscapeId, dependentId),
+          canonicalGoalUrl(normalizedAtlasBaseUrl, landscapeId, dependentId, { landscapeId, edition: GOAL_BOOK_EDITION }),
           mode,
         )),
       visualization: primaryVisualization(goal, goalVisualizationQaRecords, mode),
@@ -2275,6 +2286,152 @@ export const buildGoalBookModel = ({
     ...modelWithoutDigest,
     digest: digest(modelWithoutDigest),
   }
+}
+
+type GoalBookReferencePage = Pick<GoalBookPage, 'goalId' | 'title' | 'anchor' | 'pageNumber' | 'requires'
+  | 'reverseRequires' | 'externalPrerequisites' | 'externalReverseRequires'>
+
+/** In-book references resolve exactly, point backward (requires) or forward (reverse), and are reciprocal. */
+const assertExactPageReferences = (
+  pages: readonly GoalBookReferencePage[],
+  pageByGoalId: ReadonlyMap<string, GoalBookReferencePage>,
+  externalLandscapeIds: ReadonlySet<string>,
+  book: { landscapeId: string; atlasBaseUrl: string | null; publicationMode: GoalBookPublicationMode; edition: string },
+): void => {
+  const exactInternalReference = (
+    owner: GoalBookReferencePage,
+    relation: 'requires' | 'reverseRequires',
+    reference: GoalBookReference,
+  ) => {
+    const target = pageByGoalId.get(reference.goalId)
+      ?? fail(`${owner.goalId}.${relation} references missing in-book goal ${reference.goalId}.`)
+    if (
+      reference.title !== target.title
+      || reference.anchor !== target.anchor
+      || reference.pageNumber !== target.pageNumber
+    ) {
+      fail(`${owner.goalId}.${relation} does not resolve exactly to ${reference.goalId}.`)
+    }
+    if (relation === 'requires' && target.pageNumber >= owner.pageNumber) {
+      fail(`${owner.goalId}.requires points forward to ${reference.goalId}.`)
+    }
+    if (relation === 'reverseRequires' && target.pageNumber <= owner.pageNumber) {
+      fail(`${owner.goalId}.reverseRequires points backward to ${reference.goalId}.`)
+    }
+    const reciprocal = relation === 'requires' ? target.reverseRequires : target.requires
+    if (!reciprocal.some(({ goalId }) => goalId === owner.goalId)) {
+      fail(`${owner.goalId}.${relation} has no reciprocal reference at ${reference.goalId}.`)
+    }
+  }
+
+  pages.forEach((page) => {
+    page.requires.forEach((reference) => exactInternalReference(page, 'requires', reference))
+    page.reverseRequires.forEach((reference) => (
+      exactInternalReference(page, 'reverseRequires', reference)
+    ))
+    const validateExternalReference = (reference: GoalBookExternalReference) => {
+      const { goalId } = reference
+      if (pageByGoalId.has(goalId)) {
+        fail(`${page.goalId} contains in-book goal ${goalId} as external reference.`)
+      }
+      if (reference.landscapeId !== undefined) {
+        if (
+          reference.landscapeId === book.landscapeId
+          || !externalLandscapeIds.has(reference.landscapeId)
+        ) {
+          fail(`${page.goalId} references unbound external landscape ${reference.landscapeId}.`)
+        }
+      }
+      const expectedUrl = canonicalGoalUrl(
+        book.atlasBaseUrl ?? undefined,
+        reference.landscapeId ?? book.landscapeId,
+        goalId,
+        book,
+      )
+      if (reference.canonicalUrl !== expectedUrl) {
+        fail(`${page.goalId} has invalid external canonical URL for ${goalId}.`)
+      }
+      if (book.publicationMode === 'public' && reference.canonicalUrl === null) {
+        fail(`public model has no external canonical URL for ${goalId}.`)
+      }
+    }
+    page.externalPrerequisites.forEach(validateExternalReference)
+    page.externalReverseRequires.forEach(validateExternalReference)
+  })
+}
+
+type GoalBookChapterPage = Pick<GoalBookPage, 'goalId' | 'pageNumber' | 'breadcrumbs' | 'chapterIds' | 'treeOrder'>
+
+/** Chapters list exactly their pages, parents come first, and chapters and pages form one preorder. */
+const assertChapterMembership = (chapters: readonly GoalBookChapter[], pages: readonly GoalBookChapterPage[]): void => {
+  const chapterById = new Map<string, GoalBookChapter>()
+  chapters.forEach((chapter, index) => {
+    if (chapterById.has(chapter.chapterId)) fail(`duplicate chapter ${chapter.chapterId}.`)
+    if (chapter.order !== index) {
+      fail(`chapter ${chapter.chapterId} has non-contiguous order ${chapter.order}.`)
+    }
+    if (chapter.parentChapterId !== null && !chapterById.has(chapter.parentChapterId)) {
+      fail(`chapter ${chapter.chapterId} has missing or forward parent ${chapter.parentChapterId}.`)
+    }
+    const expectedPages = pages.filter((page) => page.chapterIds.includes(chapter.chapterId))
+    if (
+      stableGoalBookJson(chapter.goalIds) !== stableGoalBookJson(expectedPages.map(({ goalId }) => goalId))
+      || stableGoalBookJson(chapter.pageNumbers)
+        !== stableGoalBookJson(expectedPages.map(({ pageNumber }) => pageNumber))
+    ) {
+      fail(`chapter ${chapter.chapterId} page membership is inconsistent.`)
+    }
+    expectedPages.forEach((page) => {
+      const pathIndex = page.chapterIds.indexOf(chapter.chapterId)
+      if (page.breadcrumbs[pathIndex] !== chapter.label) {
+        fail(`page ${page.goalId} has inconsistent label for chapter ${chapter.chapterId}.`)
+      }
+      const expectedParent = pathIndex === 0 ? null : page.chapterIds[pathIndex - 1]
+      if (chapter.parentChapterId !== expectedParent) {
+        fail(`page ${page.goalId} has inconsistent parent for chapter ${chapter.chapterId}.`)
+      }
+    })
+    chapterById.set(chapter.chapterId, chapter)
+  })
+  pages.forEach((page) => page.chapterIds.forEach((chapterId) => {
+    if (!chapterById.has(chapterId)) fail(`page ${page.goalId} references missing chapter ${chapterId}.`)
+  }))
+  const treeOrders = [
+    ...chapters.map(({ treeOrder }) => treeOrder),
+    ...pages.map(({ treeOrder }) => treeOrder),
+  ].sort((left, right) => left - right)
+  if (treeOrders.some((order, index) => order !== index)) {
+    fail('chapter and page treeOrder values must form one unique contiguous preorder from zero.')
+  }
+}
+
+/** The navigation `goalGraph` is bound by its digest and closed under `contains`. */
+const assertNavigationGoalGraph = (goalGraph: GoalBookNavigationGoalGraph): void => {
+  const { digest: graphDigest, ...goalGraphWithoutDigest } = goalGraph
+  if (graphDigest !== digest(goalGraphWithoutDigest)) {
+    fail(`navigation.goalGraph has stale digest; expected ${digest(goalGraphWithoutDigest)}.`)
+  }
+  const graphGoalIds = goalGraph.goals.map(({ id }) => id)
+  if (new Set(graphGoalIds).size !== graphGoalIds.length) {
+    fail('navigation.goalGraph contains duplicate goal IDs.')
+  }
+  const graphGoalIdSet = new Set(graphGoalIds)
+  goalGraph.goals.forEach((goal) => {
+    if (new Set(goal.contains).size !== goal.contains.length) {
+      fail(`navigation goal ${goal.id} contains duplicate children.`)
+    }
+    goal.contains.forEach((childId) => {
+      if (!graphGoalIdSet.has(childId)) {
+        fail(`navigation goal ${goal.id} references missing child ${childId}.`)
+      }
+    })
+    if (goal.type === 'atomic' && goal.contains.length > 0) {
+      fail(`navigation atomic goal ${goal.id} contains children.`)
+    }
+    if (goal.type === 'cluster' && goal.contains.length === 0) {
+      fail(`navigation cluster goal ${goal.id} has no children.`)
+    }
+  })
 }
 
 export const parseAndValidateGoalBookModel = (raw: unknown): GoalBookModel => {
@@ -2414,105 +2571,9 @@ export const parseAndValidateGoalBookModel = (raw: unknown): GoalBookModel => {
     fail('page navigationOrder values must be unique and contiguous from zero.')
   }
 
-  const exactInternalReference = (
-    owner: GoalBookPage,
-    relation: 'requires' | 'reverseRequires',
-    reference: GoalBookReference,
-  ) => {
-    const target = pageByGoalId.get(reference.goalId)
-      ?? fail(`${owner.goalId}.${relation} references missing in-book goal ${reference.goalId}.`)
-    if (
-      reference.title !== target.title
-      || reference.anchor !== target.anchor
-      || reference.pageNumber !== target.pageNumber
-    ) {
-      fail(`${owner.goalId}.${relation} does not resolve exactly to ${reference.goalId}.`)
-    }
-    if (relation === 'requires' && target.pageNumber >= owner.pageNumber) {
-      fail(`${owner.goalId}.requires points forward to ${reference.goalId}.`)
-    }
-    if (relation === 'reverseRequires' && target.pageNumber <= owner.pageNumber) {
-      fail(`${owner.goalId}.reverseRequires points backward to ${reference.goalId}.`)
-    }
-    const reciprocal = relation === 'requires' ? target.reverseRequires : target.requires
-    if (!reciprocal.some(({ goalId }) => goalId === owner.goalId)) {
-      fail(`${owner.goalId}.${relation} has no reciprocal reference at ${reference.goalId}.`)
-    }
-  }
+  assertExactPageReferences(model.pages, pageByGoalId, externalLandscapeIds, model.book)
 
-  model.pages.forEach((page) => {
-    page.requires.forEach((reference) => exactInternalReference(page, 'requires', reference))
-    page.reverseRequires.forEach((reference) => (
-      exactInternalReference(page, 'reverseRequires', reference)
-    ))
-    const validateExternalReference = (reference: GoalBookExternalReference) => {
-      const { goalId } = reference
-      if (pageByGoalId.has(goalId)) {
-        fail(`${page.goalId} contains in-book goal ${goalId} as external reference.`)
-      }
-      if (reference.landscapeId !== undefined) {
-        if (
-          reference.landscapeId === model.book.landscapeId
-          || !externalLandscapeIds.has(reference.landscapeId)
-        ) {
-          fail(`${page.goalId} references unbound external landscape ${reference.landscapeId}.`)
-        }
-      }
-      const expectedUrl = canonicalGoalUrl(
-        model.book.atlasBaseUrl ?? undefined,
-        reference.landscapeId ?? model.book.landscapeId,
-        goalId,
-      )
-      if (reference.canonicalUrl !== expectedUrl) {
-        fail(`${page.goalId} has invalid external canonical URL for ${goalId}.`)
-      }
-      if (model.book.publicationMode === 'public' && reference.canonicalUrl === null) {
-        fail(`public model has no external canonical URL for ${goalId}.`)
-      }
-    }
-    page.externalPrerequisites.forEach(validateExternalReference)
-    page.externalReverseRequires.forEach(validateExternalReference)
-  })
-
-  const chapterById = new Map<string, GoalBookChapter>()
-  model.chapters.forEach((chapter, index) => {
-    if (chapterById.has(chapter.chapterId)) fail(`duplicate chapter ${chapter.chapterId}.`)
-    if (chapter.order !== index) {
-      fail(`chapter ${chapter.chapterId} has non-contiguous order ${chapter.order}.`)
-    }
-    if (chapter.parentChapterId !== null && !chapterById.has(chapter.parentChapterId)) {
-      fail(`chapter ${chapter.chapterId} has missing or forward parent ${chapter.parentChapterId}.`)
-    }
-    const expectedPages = model.pages.filter((page) => page.chapterIds.includes(chapter.chapterId))
-    if (
-      stableGoalBookJson(chapter.goalIds) !== stableGoalBookJson(expectedPages.map(({ goalId }) => goalId))
-      || stableGoalBookJson(chapter.pageNumbers)
-        !== stableGoalBookJson(expectedPages.map(({ pageNumber }) => pageNumber))
-    ) {
-      fail(`chapter ${chapter.chapterId} page membership is inconsistent.`)
-    }
-    expectedPages.forEach((page) => {
-      const pathIndex = page.chapterIds.indexOf(chapter.chapterId)
-      if (page.breadcrumbs[pathIndex] !== chapter.label) {
-        fail(`page ${page.goalId} has inconsistent label for chapter ${chapter.chapterId}.`)
-      }
-      const expectedParent = pathIndex === 0 ? null : page.chapterIds[pathIndex - 1]
-      if (chapter.parentChapterId !== expectedParent) {
-        fail(`page ${page.goalId} has inconsistent parent for chapter ${chapter.chapterId}.`)
-      }
-    })
-    chapterById.set(chapter.chapterId, chapter)
-  })
-  model.pages.forEach((page) => page.chapterIds.forEach((chapterId) => {
-    if (!chapterById.has(chapterId)) fail(`page ${page.goalId} references missing chapter ${chapterId}.`)
-  }))
-  const treeOrders = [
-    ...model.chapters.map(({ treeOrder }) => treeOrder),
-    ...model.pages.map(({ treeOrder }) => treeOrder),
-  ].sort((left, right) => left - right)
-  if (treeOrders.some((order, index) => order !== index)) {
-    fail('chapter and page treeOrder values must form one unique contiguous preorder from zero.')
-  }
+  assertChapterMembership(model.chapters, model.pages)
 
   if (model.navigation.schemaVersion !== GOAL_BOOK_CHAPTER_PROJECTION_SCHEMA_VERSION) {
     fail(`navigation.schemaVersion must be ${GOAL_BOOK_CHAPTER_PROJECTION_SCHEMA_VERSION}.`)
@@ -2520,31 +2581,7 @@ export const parseAndValidateGoalBookModel = (raw: unknown): GoalBookModel => {
   if (model.navigation.goalGraph.landscapeId !== model.book.landscapeId) {
     fail('navigation.goalGraph landscapeId does not match the book landscapeId.')
   }
-  const { digest: graphDigest, ...goalGraphWithoutDigest } = model.navigation.goalGraph
-  if (graphDigest !== digest(goalGraphWithoutDigest)) {
-    fail(`navigation.goalGraph has stale digest; expected ${digest(goalGraphWithoutDigest)}.`)
-  }
-  const graphGoalIds = model.navigation.goalGraph.goals.map(({ id }) => id)
-  if (new Set(graphGoalIds).size !== graphGoalIds.length) {
-    fail('navigation.goalGraph contains duplicate goal IDs.')
-  }
-  const graphGoalIdSet = new Set(graphGoalIds)
-  model.navigation.goalGraph.goals.forEach((goal) => {
-    if (new Set(goal.contains).size !== goal.contains.length) {
-      fail(`navigation goal ${goal.id} contains duplicate children.`)
-    }
-    goal.contains.forEach((childId) => {
-      if (!graphGoalIdSet.has(childId)) {
-        fail(`navigation goal ${goal.id} references missing child ${childId}.`)
-      }
-    })
-    if (goal.type === 'atomic' && goal.contains.length > 0) {
-      fail(`navigation atomic goal ${goal.id} contains children.`)
-    }
-    if (goal.type === 'cluster' && goal.contains.length === 0) {
-      fail(`navigation cluster goal ${goal.id} has no children.`)
-    }
-  })
+  assertNavigationGoalGraph(model.navigation.goalGraph)
   const canonicalSource = model.navigation.canonicalProjectionSource
   const expectedNavigationPath = hasManifestSources
     ? model.source.navigationViewPath
@@ -2641,6 +2678,8 @@ const loadGoalVisualizationAssetDigests = async (
     ? qa.records
     : fail('goalVisualizationQa.records must be an array.')
   const result: Record<string, string> = {}
+  // A course may show one figure for several goals: each URL names exactly one file.
+  const assetPathByUrl = new Map<string, string>()
 
   await Promise.all(records.map(async (rawRecord, index) => {
     const record = asRecord(rawRecord, `goalVisualizationQa.records[${index}]`)
@@ -2649,13 +2688,18 @@ const loadGoalVisualizationAssetDigests = async (
     if (!imageUrl.startsWith('/assets/goal-visualizations/')) {
       fail(`goalVisualizationQa.records[${index}].imageUrl is outside the goal-visualization asset root.`)
     }
-    if (Object.prototype.hasOwnProperty.call(result, imageUrl)) {
-      fail(`goalVisualizationQa contains duplicate available image URL ${imageUrl}.`)
-    }
     const configuredAssetPath = nonEmptyString(
       record.publicAssetPath,
       `goalVisualizationQa.records[${index}].publicAssetPath`,
     )
+    const claimedAssetPath = assetPathByUrl.get(imageUrl)
+    if (claimedAssetPath !== undefined) {
+      if (claimedAssetPath !== configuredAssetPath) {
+        fail(`goalVisualizationQa contains duplicate available image URL ${imageUrl}.`)
+      }
+      return
+    }
+    assetPathByUrl.set(imageUrl, configuredAssetPath)
     const assetPath = resolveRepositoryPath(
       repositoryRoot,
       configuredAssetPath,
@@ -2666,7 +2710,11 @@ const loadGoalVisualizationAssetDigests = async (
       `app/public${imageUrl}`,
       `goalVisualizationQa.records[${index}].imageUrl`,
     )
-    if (assetPath !== expectedAssetPath) {
+    // A course outside the Gymnasium catalogs keeps its images beside its data in
+    // <course>/static/assets/goal-visualizations/ (scripts/deploy_goal_visualizations.ts).
+    const courseAssetPath = /^curricula\/(?:[A-Za-z0-9._-]+\/)+static\/assets\/goal-visualizations\//u
+      .test(configuredAssetPath) && configuredAssetPath.endsWith(`/static${imageUrl}`)
+    if (assetPath !== expectedAssetPath && !courseAssetPath) {
       fail(`goalVisualizationQa.records[${index}] publicAssetPath does not match imageUrl.`)
     }
     result[imageUrl] = digestBytes(await readFile(assetPath))
@@ -2678,6 +2726,9 @@ const parseGoalBookConfig = (value: unknown): GoalBookConfigFile => {
   const record = asRecord(value, 'config')
   if (record.schemaVersion !== GOAL_BOOK_CONFIG_SCHEMA_VERSION) {
     fail(`config.schemaVersion must be ${GOAL_BOOK_CONFIG_SCHEMA_VERSION}.`)
+  }
+  if (record.edition !== undefined && record.edition !== GOAL_BOOK_EDITION) {
+    fail(`config.edition ${String(record.edition)} is not built from a composition view; use loadAnyGoalBookBuildInputs.`)
   }
   const compositionViewPath = optionalString(record.compositionViewPath)
   const compositionViewManifestPath = optionalString(record.compositionViewManifestPath)
@@ -2869,7 +2920,10 @@ export const loadGoalBookBuildInputs = async (
   }
 }
 
-export const writeGoalBookModel = async (model: GoalBookModel, outputPath: string): Promise<void> => {
+export const writeGoalBookModel = async (
+  model: GoalBookModel | GoalBookUnitChaptersModel,
+  outputPath: string,
+): Promise<void> => {
   const parentDirectory = dirname(outputPath)
   await mkdir(parentDirectory, { recursive: true })
   const temporaryPath = `${outputPath}.tmp-${process.pid}`
@@ -2879,4 +2933,729 @@ export const writeGoalBookModel = async (model: GoalBookModel, outputPath: strin
   } finally {
     await rm(temporaryPath, { force: true })
   }
+}
+
+// ---------------------------------------------------------------------------
+// Edition unit-chapters-v1: a course book whose chapters are its declared
+// learning units (model schema 1.2.0, contract goal-book-model-1.2).
+// ---------------------------------------------------------------------------
+
+export const GOAL_BOOK_UNIT_CHAPTERS_MODEL_SCHEMA_VERSION = '1.2.0' as const
+export const GOAL_BOOK_UNIT_CHAPTERS_EDITION = 'unit-chapters-v1' as const
+export const GOAL_BOOK_INLINE_SEMANTIC_KIND_SOURCE = 'inline-goal-semantic-kind-v1' as const
+export const GOAL_BOOK_LEDGER_SEMANTIC_KIND_SOURCE = 'semantic-kind-ledger-v1' as const
+const GOAL_BOOK_UNIT_CHAPTERS_MODEL_SCHEMA_PATH = resolve(
+  REPOSITORY_ROOT,
+  'contracts/goal-book/v1/goal-book-model-1.2.schema.json',
+)
+/** Understanding goals and assessments get pages; openings introduce chapters; decks wait for a later edition. */
+const UNIT_CHAPTERS_PAGE_KINDS = ['curricularAtomic', 'practiceAssessment'] as const
+type GoalBookUnitChaptersPageKind = typeof UNIT_CHAPTERS_PAGE_KINDS[number]
+let cachedUnitChaptersSchemaValidator: ReturnType<typeof createSchemaValidator> | null = null
+
+/** A lecture passage a goal links: shown with its time sections, provider and licence. */
+export interface GoalBookLinkedMaterial {
+  title: string
+  url: string
+  provider: string
+  license: string
+  sections: string[]
+}
+
+/** The printable part of an assessment: never its solution or its scoring steps. */
+export interface GoalBookAssessment {
+  reviewStatus: string
+  coveredGoals: GoalBookReference[]
+  maxPoints: number
+  passingPoints: number
+  task: string
+}
+
+export interface GoalBookUnitChaptersPage extends Omit<GoalBookPage, 'applicability'> {
+  semanticKind: GoalBookUnitChaptersPageKind
+  linkedMaterial: GoalBookLinkedMaterial[]
+  assessment: GoalBookAssessment | null
+}
+
+export interface GoalBookChapterIntroduction {
+  promise: string
+  opening: { goalId: string; title: string; description: string } | null
+  /** The practice links of the unit's structure node (for a course: its final review), never solutions. */
+  practiceMaterial: GoalBookLinkedMaterial[]
+}
+
+export interface GoalBookUnitChaptersChapter extends GoalBookChapter {
+  unitId: string
+  introduction: GoalBookChapterIntroduction
+}
+
+export interface GoalBookUnitChaptersExcludedGoal {
+  goalId: string
+  title: string
+  semanticKind: string
+  reason: 'chapter-introduction' | 'not-in-edition' | 'unreleased-assessment'
+}
+
+export interface GoalBookUnitChaptersModel {
+  schemaVersion: typeof GOAL_BOOK_UNIT_CHAPTERS_MODEL_SCHEMA_VERSION
+  book: {
+    id: string
+    title: string
+    locale: string
+    landscapeId: string
+    pageCount: number
+    projectedAtomicGoalCount: number
+    excludedTargetAtomicGoalCount: number
+    edition: typeof GOAL_BOOK_UNIT_CHAPTERS_EDITION
+    publicationMode: GoalBookPublicationMode
+    atlasBaseUrl: string | null
+    /** No page carries two goals. */
+    oneGoalPerPage: true
+    /** A goal text too long for one A4 page continues on the next page (this edition only). */
+    goalTextContinuation: true
+  }
+  source: {
+    landscapePath: string
+    landscapeDigest: string
+    chapterSource: typeof GOAL_BOOK_UNIT_CHAPTER_SOURCE
+    semanticKindSource: typeof GOAL_BOOK_INLINE_SEMANTIC_KIND_SOURCE | typeof GOAL_BOOK_LEDGER_SEMANTIC_KIND_SOURCE
+    semanticKindLedgerPath?: string
+    semanticKindLedgerDigest?: string
+    goalVisualizationQaPath: string
+    goalVisualizationQaDigest: string
+    externalLandscapes?: GoalBookExternalLandscapeSource[]
+    evidenceReviewSources: GoalBookEvidenceReviewSource[]
+    goalFingerprintRuleVersion: typeof GOAL_BOOK_GOAL_FINGERPRINT_RULE_VERSION
+  }
+  navigation: {
+    schemaVersion: typeof GOAL_BOOK_CHAPTER_PROJECTION_SCHEMA_VERSION
+    unitProjectionSource: {
+      source: typeof GOAL_BOOK_UNIT_CHAPTER_SOURCE
+      title: string
+      projectionFingerprint: string
+    }
+    goalGraph: GoalBookNavigationGoalGraph
+  }
+  chapters: GoalBookUnitChaptersChapter[]
+  pages: GoalBookUnitChaptersPage[]
+  excludedTargetGoals: GoalBookUnitChaptersExcludedGoal[]
+  digest: string
+}
+
+export interface GoalBookUnitChaptersConfigFile {
+  schemaVersion: typeof GOAL_BOOK_CONFIG_SCHEMA_VERSION
+  edition: typeof GOAL_BOOK_UNIT_CHAPTERS_EDITION
+  bookId: string
+  title: string
+  landscapePath: string
+  /** Without a ledger every goal must carry its own semanticKind. */
+  semanticKindLedgerPath?: string
+  goalVisualizationQaPath: string
+  publicationMode: GoalBookPublicationMode
+  atlasBaseUrl?: string
+  evidenceReviewPaths: string[]
+  externalLandscapePaths?: string[]
+  outputPath: string
+}
+
+export interface GoalBookUnitChaptersBuildInput {
+  prerequisiteReductionContext?: VerifiedPrerequisiteReductionContext
+  landscape: unknown
+  externalLandscapeSources?: GoalBookExternalLandscapeBuildSource[]
+  semanticKindLedger?: unknown
+  goalVisualizationQa: unknown
+  goalVisualizationAssetDigests: Record<string, string>
+  evidenceReviewSources: GoalBookEvidenceReviewBuildSource[]
+  config: Omit<GoalBookUnitChaptersConfigFile, 'schemaVersion' | 'outputPath'>
+}
+
+const inlineSemanticKinds = (rawLandscape: unknown): Map<string, string> => {
+  const goals = asRecord(rawLandscape, 'landscape').goals as unknown[]
+  const result = new Map<string, string>()
+  goals.forEach((rawGoal, index) => {
+    const goal = asRecord(rawGoal, `landscape.goals[${index}]`)
+    const semanticKind = typeof goal.semanticKind === 'string' && SEMANTIC_KINDS.has(goal.semanticKind)
+      ? goal.semanticKind
+      : fail(`goal ${String(goal.id)} has no supported inline semanticKind; configure a semantic-kind ledger instead.`)
+    result.set(String(goal.id), semanticKind)
+  })
+  return result
+}
+
+/**
+ * The printed links of a goal: its lecture passages (concept webpages) or, for a structure node,
+ * its review material (practice webpages), each naming sections. A link to a URL the course
+ * designates as a solution is never printed, nor review material that marks itself as solutions.
+ */
+const linkedMaterial = (goal: CanonicalAuthoringGoal, kind: 'lecture' | 'practice', solutionUrls: ReadonlySet<string>): GoalBookLinkedMaterial[] => {
+  const links = Array.isArray(goal.resourceLinks) ? goal.resourceLinks : []
+  return links
+    .map((link, index) => asRecord(link, `goal ${goal.id} resourceLinks[${index}]`))
+    .filter((link) => link.type === (kind === 'lecture' ? 'concept' : 'practice') && link.resourceType === 'webpage'
+      && !solutionUrls.has(goalBookNormalizedLinkUrl(String(link.url)))
+      && (kind === 'lecture' || !goalBookLinkMarksSolution(String(link.title), String(link.url)))
+      && Array.isArray(link.sections) && link.sections.length > 0)
+    .map((link) => {
+      const url = nonEmptyString(link.url, `goal ${goal.id} linked material URL`)
+      if (!/^https:\/\/[^\s]+$/u.test(url)) fail(`goal ${goal.id} links material outside HTTPS: ${url}.`)
+      return {
+        title: nonEmptyString(link.title, `goal ${goal.id} linked material title`),
+        url,
+        provider: nonEmptyString(link.provider, `goal ${goal.id} linked material provider`),
+        license: nonEmptyString(link.license, `goal ${goal.id} linked material licence`),
+        sections: uniqueStringArray(link.sections, `goal ${goal.id} linked material sections`),
+      }
+    })
+}
+
+/** Points of an assessment: positive and finite; fractional points are valid. */
+const positivePoints = (value: unknown, label: string): number => {
+  if (typeof value !== 'number' || !Number.isFinite(value) || value <= 0) fail(`${label} must be a positive number.`)
+  return value as number
+}
+
+const reconstructUnitChapterProjection = (
+  model: Pick<GoalBookUnitChaptersModel, 'book' | 'chapters' | 'pages'> & { navigation: { unitProjectionSource: { title: string } } },
+) => ({
+  schemaVersion: GOAL_BOOK_CHAPTER_PROJECTION_SCHEMA_VERSION,
+  source: GOAL_BOOK_UNIT_CHAPTER_SOURCE,
+  landscapeId: model.book.landscapeId,
+  title: model.navigation.unitProjectionSource.title,
+  chapters: model.chapters.map(({ chapterId, unitId, label, parentChapterId, order, treeOrder, introduction }) => ({
+    chapterId,
+    unitId,
+    label,
+    parentChapterId,
+    order,
+    treeOrder,
+    introduction: { promise: introduction.promise, openingGoalId: introduction.opening?.goalId ?? null },
+  })),
+  placements: model.pages.map(({ goalId, breadcrumbs, chapterIds, navigationOrder, treeOrder }) => ({
+    goalId,
+    breadcrumbs,
+    chapterIds,
+    navigationOrder,
+    treeOrder,
+  })),
+})
+
+/**
+ * Builds the BookModel of edition unit-chapters-v1. Chapters come from the course's
+ * declared learning units (compileGoalBookUnitChapterProjection); understanding goals and
+ * assessments get one page each in that order; a unit's opening introduces its chapter;
+ * decks are left out. Assessment pages carry covered goals, points, pass mark and the task,
+ * never the solution. Only a course that declares its units completely qualifies.
+ */
+export const buildGoalBookUnitChaptersModel = ({
+  prerequisiteReductionContext,
+  landscape: rawLandscape,
+  externalLandscapeSources: rawExternalLandscapeSources,
+  semanticKindLedger: rawSemanticKindLedger,
+  goalVisualizationQa: rawGoalVisualizationQa,
+  goalVisualizationAssetDigests,
+  evidenceReviewSources: rawEvidenceReviewSources,
+  config,
+}: GoalBookUnitChaptersBuildInput): GoalBookUnitChaptersModel => {
+  if (config.edition !== GOAL_BOOK_UNIT_CHAPTERS_EDITION) {
+    fail(`config.edition must be ${GOAL_BOOK_UNIT_CHAPTERS_EDITION}.`)
+  }
+  const bookId = nonEmptyString(config.bookId, 'config.bookId')
+  const bookTitle = nonEmptyString(config.title, 'config.title')
+  const landscapePath = nonEmptyString(config.landscapePath, 'config.landscapePath')
+  const semanticKindLedgerPath = optionalString(config.semanticKindLedgerPath)
+  if ((semanticKindLedgerPath === undefined) !== (rawSemanticKindLedger === undefined)) {
+    fail('semanticKindLedger must be given exactly when config.semanticKindLedgerPath is.')
+  }
+  const goalVisualizationQaPath = nonEmptyString(config.goalVisualizationQaPath, 'config.goalVisualizationQaPath')
+  const mode = publicationMode(config.publicationMode, 'config.publicationMode')
+  const normalizedAtlasBaseUrl = atlasBaseUrl(config.atlasBaseUrl, 'config.atlasBaseUrl')
+  const evidenceReviewPaths = uniqueStringArray(config.evidenceReviewPaths, 'config.evidenceReviewPaths')
+  const externalLandscapePaths = config.externalLandscapePaths
+    ? uniqueStringArray(config.externalLandscapePaths, 'config.externalLandscapePaths')
+    : []
+  const externalLandscapeSources = rawExternalLandscapeSources ?? []
+  if (externalLandscapeSources.length !== externalLandscapePaths.length
+    || externalLandscapeSources.some((source, index) => source.path !== externalLandscapePaths[index])) {
+    fail('externalLandscapeSources must match config.externalLandscapePaths exactly.')
+  }
+
+  const { landscape, primaryGoalIds, externalLandscapeIdByGoalId, sourceBindings: externalLandscapeBindings }
+    = resolveExternalLandscapes(rawLandscape, externalLandscapeSources, [])
+  const locale = nonEmptyString((landscape as Record<string, unknown>).locale, 'landscape.locale')
+  const landscapeId = nonEmptyString(landscape.landscapeId, 'landscape.landscapeId')
+  const semanticKindByGoalId = semanticKindLedgerPath
+    ? parseSemanticKindLedger(rawSemanticKindLedger, rawLandscape, landscapeId, landscapePath,
+      prerequisiteReductionContext).semanticKindByGoalId
+    : inlineSemanticKinds(rawLandscape)
+  const graph = buildCanonicalGraphIndex(landscape)
+  const primaryGoals = landscape.goals.filter(({ id }) => primaryGoalIds.has(id))
+  const semanticKindOf = (goalId: string) => semanticKindByGoalId.get(goalId)
+    ?? fail(`goal ${goalId} has no authoritative semanticKind.`)
+  // Only released assessments appear; a draft stays out until it is released.
+  const isUnreleasedAssessment = (goal: CanonicalAuthoringGoal) => semanticKindOf(goal.id) === 'practiceAssessment'
+    && asRecord(goal.examData, `assessment ${goal.id} examData`).reviewStatus !== 'released'
+  const unreleasedAssessmentIds = new Set(primaryGoals.filter(isUnreleasedAssessment).map(({ id }) => id))
+  const pageGoalIds = new Set(primaryGoals
+    .filter((goal) => resolveCanonicalNodeType(goal) === 'atomic'
+      && (UNIT_CHAPTERS_PAGE_KINDS as readonly string[]).includes(semanticKindOf(goal.id))
+      && !unreleasedAssessmentIds.has(goal.id))
+    .map(({ id }) => id))
+  // Links the course designates as solutions; no printed link may lead there.
+  const solutionUrls = new Set(primaryGoals.flatMap((goal) => (Array.isArray(goal.resourceLinks) ? goal.resourceLinks : [])
+    .flatMap((link) => {
+      const record = link && typeof link === 'object' ? link as Record<string, unknown> : {}
+      return record.type === 'solution' && typeof record.url === 'string' ? [goalBookNormalizedLinkUrl(record.url)] : []
+    })))
+  const landscapeRecord = landscape as Record<string, unknown>
+  const projectionResult = compileGoalBookUnitChapterProjection({
+    landscapeId,
+    title: nonEmptyString(landscape.title, 'landscape.title'),
+    language: locale.toLowerCase().startsWith('en') ? 'en' : 'de',
+    goals: primaryGoals.map((goal) => ({
+      id: goal.id,
+      title: goal.title,
+      type: resolveCanonicalNodeType(goal),
+      requires: goal.requires.map(normalizeGoalRef),
+      semanticKind: semanticKindOf(goal.id),
+      ...(Array.isArray(goal.tags) ? { tags: goal.tags as string[] } : {}),
+      ...(goal.extendedData && typeof goal.extendedData === 'object' ? { extendedData: goal.extendedData as Record<string, unknown> } : {}),
+    })),
+    programUnits: Array.isArray(landscapeRecord.programUnits) ? landscapeRecord.programUnits as ProgramUnit[] : [],
+    goalPlacements: Array.isArray(landscapeRecord.goalPlacements) ? landscapeRecord.goalPlacements as GoalPlacement[] : [],
+    ...(landscapeRecord.learningUnitCoverage === 'complete' || landscapeRecord.learningUnitCoverage === 'partial'
+      ? { learningUnitCoverage: landscapeRecord.learningUnitCoverage } : {}),
+    pageGoalIds,
+  })
+  const projection = projectionResult.projection ?? fail(`declared learning units cannot form chapters: ${
+    projectionResult.findings.map((finding) => `${finding.code}${finding.goalId ? ` ${finding.goalId}` : ''}: ${finding.message}`)
+      .join(' | ')}`)
+
+  const goalVisualizationQaRecords = parseGoalVisualizationQa(rawGoalVisualizationQa, landscapeId, goalVisualizationAssetDigests)
+  const evidenceReviews = parseEvidenceReviewSources(rawEvidenceReviewSources, evidenceReviewPaths, landscape,
+    semanticKindByGoalId, goalVisualizationQaRecords, rawLandscape, prerequisiteReductionContext)
+  const orderedGoalIds = projection.placements.map(({ goalId }) => goalId)
+  const pageNumberById = new Map(orderedGoalIds.map((goalId, index) => [goalId, index + 1]))
+  const placementById = new Map(projection.placements.map((placement) => [placement.goalId, placement]))
+  const internalDependentsById = new Map<string, string[]>()
+  const allDependentsById = new Map<string, string[]>()
+  primaryGoals.forEach((goal) => directRequires(goal, graph.goalById).forEach((prerequisiteId) => {
+    allDependentsById.set(prerequisiteId, [...allDependentsById.get(prerequisiteId) ?? [], goal.id])
+    if (pageNumberById.has(goal.id) && pageNumberById.has(prerequisiteId)) {
+      internalDependentsById.set(prerequisiteId, [...internalDependentsById.get(prerequisiteId) ?? [], goal.id])
+    }
+  }))
+  const compareByPage = (leftId: string, rightId: string) => (
+    (pageNumberById.get(leftId) ?? Number.MAX_SAFE_INTEGER) - (pageNumberById.get(rightId) ?? Number.MAX_SAFE_INTEGER)
+    || compareStrings(leftId, rightId)
+  )
+  const goalUrl = (referenceLandscapeId: string, goalId: string) => (
+    canonicalGoalUrl(normalizedAtlasBaseUrl, referenceLandscapeId, goalId, { landscapeId, edition: GOAL_BOOK_UNIT_CHAPTERS_EDITION })
+  )
+
+  const pages: GoalBookUnitChaptersPage[] = orderedGoalIds.map((goalId, index) => {
+    const goal = graph.goalById.get(goalId) ?? fail(`cannot materialize page goal ${goalId}.`)
+    const placement = placementById.get(goalId)!
+    const semanticKind = semanticKindOf(goalId) as GoalBookUnitChaptersPageKind
+    const prerequisiteIds = directRequires(goal, graph.goalById)
+    const shortKey = optionalString(goal.shortKey)
+    let assessment: GoalBookAssessment | null = null
+    if (semanticKind === 'practiceAssessment') {
+      const examData = asRecord(goal.examData, `assessment ${goalId} examData`)
+      const scoring = asRecord(examData.scoring, `assessment ${goalId} examData.scoring`)
+      const maxPoints = positivePoints(scoring.maxPoints, `assessment ${goalId} maxPoints`)
+      const passingPoints = positivePoints(scoring.passingPoints, `assessment ${goalId} passingPoints`)
+      if (passingPoints > maxPoints) fail(`assessment ${goalId} has a pass mark above its points.`)
+      if (examData.reviewStatus !== 'released') fail(`assessment ${goalId} is not released.`)
+      assessment = {
+        reviewStatus: 'released',
+        coveredGoals: uniqueStringArray(examData.coveredGoalIds, `assessment ${goalId} coveredGoalIds`)
+          .map((coveredId) => {
+            const coveredPage = pageNumberById.get(coveredId)
+            if (coveredPage === undefined || coveredPage >= index + 1) {
+              fail(`assessment ${goalId} covers ${coveredId}, which has no earlier page.`)
+            }
+            return resolvedInternalReference(coveredId, graph.goalById, pageNumberById)
+          })
+          .sort((left, right) => left.pageNumber! - right.pageNumber!),
+        maxPoints,
+        passingPoints,
+        task: nonEmptyString(examData.taskContent, `assessment ${goalId} taskContent`),
+      }
+    }
+    const pageWithoutFingerprints = {
+      pageNumber: index + 1,
+      navigationOrder: placement.navigationOrder,
+      treeOrder: placement.treeOrder,
+      goalId,
+      ...(shortKey ? { shortKey } : {}),
+      anchor: goalAnchor(goalId),
+      title: nonEmptyString(goal.title, `goal ${goalId} title`),
+      description: nonEmptyString(goal.description, `goal ${goalId} description`),
+      semanticKind,
+      breadcrumbs: [...placement.breadcrumbs],
+      chapterIds: [...placement.chapterIds],
+      requires: prerequisiteIds.filter((id) => pageNumberById.has(id)).sort(compareByPage)
+        .map((id) => resolvedInternalReference(id, graph.goalById, pageNumberById)),
+      reverseRequires: [...internalDependentsById.get(goalId) ?? []].sort(compareByPage)
+        .map((id) => resolvedInternalReference(id, graph.goalById, pageNumberById)),
+      // A draft assessment is not in the book yet: no title, no link.
+      externalPrerequisites: prerequisiteIds.filter((id) => !pageNumberById.has(id) && !unreleasedAssessmentIds.has(id)).map((id) => {
+        const referenceLandscapeId = externalLandscapeIdByGoalId.get(id)
+        return resolvedExternalReference(id, graph.goalById, referenceLandscapeId,
+          goalUrl(referenceLandscapeId ?? landscapeId, id), mode)
+      }),
+      externalReverseRequires: [...allDependentsById.get(goalId) ?? []]
+        .filter((id) => !pageNumberById.has(id) && !unreleasedAssessmentIds.has(id)).sort(compareStrings)
+        .map((id) => resolvedExternalReference(id, graph.goalById, undefined, goalUrl(landscapeId, id), mode)),
+      linkedMaterial: linkedMaterial(goal, 'lecture', solutionUrls),
+      assessment,
+      visualization: primaryVisualization(goal, goalVisualizationQaRecords, mode),
+      evidenceReview: evidenceReviews.summaryByGoalId.get(goalId) ?? null,
+    }
+    const pageWithGoalFingerprint = {
+      ...pageWithoutFingerprints,
+      goalFingerprint: fingerprintGoalForEvidence(goal as unknown as LearningGoal,
+        GOAL_BOOK_GOAL_FINGERPRINT_RULE_VERSION, semanticKind),
+    }
+    return {
+      ...pageWithGoalFingerprint,
+      pageFingerprint: digest({
+        modelSchemaVersion: GOAL_BOOK_UNIT_CHAPTERS_MODEL_SCHEMA_VERSION,
+        edition: GOAL_BOOK_UNIT_CHAPTERS_EDITION,
+        page: pageWithGoalFingerprint,
+      }),
+    }
+  })
+
+  // A unit's structure node: the one cluster whose atomic children are exactly the unit's own goals.
+  const ownGoalsByUnit = new Map<string, string[]>()
+  for (const placement of Array.isArray(landscapeRecord.goalPlacements) ? landscapeRecord.goalPlacements as GoalPlacement[] : []) {
+    if (placement.relation === 'own') ownGoalsByUnit.set(placement.unitId, [...ownGoalsByUnit.get(placement.unitId) ?? [], placement.goalId])
+  }
+  const clusterKeys = new Map<string, CanonicalAuthoringGoal[]>()
+  for (const cluster of primaryGoals.filter((goal) => resolveCanonicalNodeType(goal) === 'cluster')) {
+    const atoms = cluster.contains.map(normalizeGoalRef)
+      .filter((id) => graph.goalById.get(id) && resolveCanonicalNodeType(graph.goalById.get(id)!) === 'atomic').sort(compareStrings)
+    if (atoms.length) clusterKeys.set(atoms.join('\u0000'), [...clusterKeys.get(atoms.join('\u0000')) ?? [], cluster])
+  }
+  const structureNodeOf = (unitId: string) => {
+    const matches = clusterKeys.get([...ownGoalsByUnit.get(unitId) ?? []].sort(compareStrings).join('\u0000')) ?? []
+    return matches.length === 1 ? matches[0] : null
+  }
+  const chapters: GoalBookUnitChaptersChapter[] = projection.chapters.map((chapter) => {
+    const chapterPages = pages.filter((page) => page.chapterIds.includes(chapter.chapterId))
+    const structureNode = structureNodeOf(chapter.unitId)
+    const openingId = chapter.introduction.openingGoalId
+    const opening = openingId ? graph.goalById.get(openingId) ?? fail(`cannot resolve opening ${openingId}.`) : null
+    return {
+      chapterId: chapter.chapterId,
+      unitId: chapter.unitId,
+      label: chapter.label,
+      parentChapterId: chapter.parentChapterId,
+      order: chapter.order,
+      treeOrder: chapter.treeOrder,
+      introduction: {
+        promise: chapter.introduction.promise,
+        opening: opening ? {
+          goalId: opening.id,
+          title: nonEmptyString(opening.title, `opening ${opening.id} title`),
+          description: nonEmptyString(opening.description, `opening ${opening.id} description`),
+        } : null,
+        practiceMaterial: structureNode ? linkedMaterial(structureNode, 'practice', solutionUrls) : [],
+      },
+      goalIds: chapterPages.map(({ goalId }) => goalId),
+      pageNumbers: chapterPages.map(({ pageNumber }) => pageNumber),
+    }
+  })
+  // Every link a printed text names is printed material with its provider and licence, never a solution.
+  const textLinkProblems = goalBookPrintedLinkProblems({ pages, chapters }, solutionUrls)
+  if (textLinkProblems.length) fail(`printed texts link outside the book's material: ${textLinkProblems.join(' | ')}.`)
+  const introducingGoalIds = new Set(chapters.flatMap(({ introduction }) => introduction.opening?.goalId ?? []))
+  const projectedAtomicGoals = primaryGoals.filter((goal) => resolveCanonicalNodeType(goal) === 'atomic')
+  const excludedTargetGoals: GoalBookUnitChaptersExcludedGoal[] = projectedAtomicGoals
+    .filter(({ id }) => !pageNumberById.has(id))
+    .map((goal) => ({
+      goalId: goal.id,
+      title: nonEmptyString(goal.title, `goal ${goal.id} title`),
+      semanticKind: semanticKindOf(goal.id),
+      reason: introducingGoalIds.has(goal.id) ? 'chapter-introduction' as const
+        : semanticKindOf(goal.id) === 'practiceAssessment' ? 'unreleased-assessment' as const : 'not-in-edition' as const,
+    }))
+
+  const book = {
+    id: bookId,
+    title: bookTitle,
+    locale,
+    landscapeId,
+    pageCount: pages.length,
+    projectedAtomicGoalCount: projectedAtomicGoals.length,
+    excludedTargetAtomicGoalCount: excludedTargetGoals.length,
+    edition: GOAL_BOOK_UNIT_CHAPTERS_EDITION,
+    publicationMode: mode,
+    atlasBaseUrl: normalizedAtlasBaseUrl ?? null,
+    oneGoalPerPage: true as const,
+    goalTextContinuation: true as const,
+  }
+  const unitProjectionTitle = projection.title
+  const modelWithoutDigest = {
+    schemaVersion: GOAL_BOOK_UNIT_CHAPTERS_MODEL_SCHEMA_VERSION,
+    book,
+    source: {
+      landscapePath,
+      landscapeDigest: digest(rawLandscape),
+      chapterSource: GOAL_BOOK_UNIT_CHAPTER_SOURCE,
+      ...(semanticKindLedgerPath ? {
+        semanticKindSource: GOAL_BOOK_LEDGER_SEMANTIC_KIND_SOURCE,
+        semanticKindLedgerPath,
+        semanticKindLedgerDigest: digest(rawSemanticKindLedger),
+      } : { semanticKindSource: GOAL_BOOK_INLINE_SEMANTIC_KIND_SOURCE }),
+      goalVisualizationQaPath,
+      goalVisualizationQaDigest: digest(rawGoalVisualizationQa),
+      ...(externalLandscapeBindings.length > 0 ? { externalLandscapes: externalLandscapeBindings } : {}),
+      evidenceReviewSources: evidenceReviews.sources,
+      goalFingerprintRuleVersion: GOAL_BOOK_GOAL_FINGERPRINT_RULE_VERSION,
+    },
+    navigation: {
+      schemaVersion: GOAL_BOOK_CHAPTER_PROJECTION_SCHEMA_VERSION,
+      unitProjectionSource: {
+        source: GOAL_BOOK_UNIT_CHAPTER_SOURCE,
+        title: unitProjectionTitle,
+        projectionFingerprint: digest(reconstructUnitChapterProjection({
+          book, chapters, pages, navigation: { unitProjectionSource: { title: unitProjectionTitle } },
+        })),
+      },
+      goalGraph: buildNavigationGoalGraph(landscape, primaryGoalIds, semanticKindByGoalId),
+    },
+    chapters,
+    pages,
+    excludedTargetGoals,
+  }
+  return { ...modelWithoutDigest, digest: digest(modelWithoutDigest) } as GoalBookUnitChaptersModel
+}
+
+export const parseAndValidateGoalBookUnitChaptersModel = (raw: unknown): GoalBookUnitChaptersModel => {
+  const value = typeof raw === 'string' ? parseJson(raw, 'goal-book model') : raw
+  const schemaValidator = cachedUnitChaptersSchemaValidator
+    ?? (cachedUnitChaptersSchemaValidator = createSchemaValidator(GOAL_BOOK_UNIT_CHAPTERS_MODEL_SCHEMA_PATH))
+  if (!schemaValidator.validate(value)) {
+    fail(`model violates its closed JSON Schema: ${schemaValidator.ajv.errorsText(
+      schemaValidator.validate.errors,
+      { separator: '; ' },
+    )}.`)
+  }
+  const model = value as GoalBookUnitChaptersModel
+  if (model.book.pageCount !== model.pages.length) {
+    fail(`book.pageCount ${model.book.pageCount} does not match ${model.pages.length} pages.`)
+  }
+  if (model.book.projectedAtomicGoalCount !== model.book.pageCount + model.book.excludedTargetAtomicGoalCount
+    || model.book.excludedTargetAtomicGoalCount !== model.excludedTargetGoals.length) {
+    fail('projected atomic goal counts are inconsistent.')
+  }
+  const ledgerBinding = [model.source.semanticKindLedgerPath, model.source.semanticKindLedgerDigest]
+  if ((model.source.semanticKindSource === GOAL_BOOK_LEDGER_SEMANTIC_KIND_SOURCE) !== ledgerBinding.every(Boolean)
+    || (ledgerBinding.some(Boolean) && !ledgerBinding.every(Boolean))) {
+    fail('semantic-kind source binding is inconsistent.')
+  }
+  const externalLandscapeIds = new Set<string>()
+  ;(model.source.externalLandscapes ?? []).forEach(({ path, landscapeId }) => {
+    if (landscapeId === model.book.landscapeId || externalLandscapeIds.has(landscapeId)
+      || (model.source.externalLandscapes ?? []).filter((source) => source.path === path).length > 1) {
+      fail('source.externalLandscapes must bind unique foreign paths and landscape IDs.')
+    }
+    externalLandscapeIds.add(landscapeId)
+  })
+  const pageByGoalId = new Map<string, GoalBookUnitChaptersPage>()
+  model.pages.forEach((page, index) => {
+    if (pageByGoalId.has(page.goalId)) fail(`duplicate page for goal ${page.goalId}.`)
+    pageByGoalId.set(page.goalId, page)
+    if (page.pageNumber !== index + 1) fail(`page ${page.goalId} has non-contiguous pageNumber ${page.pageNumber}.`)
+    // In this edition the page order is the navigation order.
+    if (page.navigationOrder !== index) fail(`page ${page.goalId} has navigationOrder ${page.navigationOrder}; expected ${index}.`)
+    if (page.anchor !== goalAnchor(page.goalId)) fail(`page ${page.goalId} has invalid anchor ${page.anchor}.`)
+    if (page.breadcrumbs.length !== page.chapterIds.length || page.chapterIds.length === 0) {
+      fail(`page ${page.goalId} must lie in a chapter with one breadcrumb per chapter.`)
+    }
+    if ((page.semanticKind === 'practiceAssessment') !== (page.assessment !== null)) {
+      fail(`page ${page.goalId} carries an assessment exactly when it is one.`)
+    }
+    if (page.assessment) {
+      if (page.assessment.passingPoints > page.assessment.maxPoints) {
+        fail(`assessment ${page.goalId} has a pass mark above its points.`)
+      }
+      if (page.assessment.reviewStatus !== 'released') fail(`model contains unreleased assessment ${page.goalId}.`)
+    }
+    if (page.visualization) {
+      if (page.visualization.approvedForPublication !== (page.visualization.qaStatus === 'approved')) {
+        fail(`page ${page.goalId} visualization QA approval fields disagree.`)
+      }
+      if (model.book.publicationMode === 'public' && !page.visualization.approvedForPublication) {
+        fail(`public model contains an unapproved visualization for ${page.goalId}.`)
+      }
+    }
+    const { pageFingerprint, ...pageWithoutFingerprint } = page
+    const expectedPageFingerprint = digest({
+      modelSchemaVersion: model.schemaVersion,
+      edition: model.book.edition,
+      page: pageWithoutFingerprint,
+    })
+    if (pageFingerprint !== expectedPageFingerprint) {
+      fail(`page ${page.goalId} has stale pageFingerprint; expected ${expectedPageFingerprint}.`)
+    }
+  })
+  model.pages.forEach((page) => page.assessment?.coveredGoals.forEach((covered) => {
+    const target = pageByGoalId.get(covered.goalId)
+    if (!target || target.pageNumber !== covered.pageNumber || target.title !== covered.title
+      || target.anchor !== covered.anchor || target.pageNumber >= page.pageNumber) {
+      fail(`assessment ${page.goalId} does not cover ${covered.goalId} on an earlier page.`)
+    }
+  }))
+  assertExactPageReferences(model.pages, pageByGoalId, externalLandscapeIds, model.book)
+  assertChapterMembership(model.chapters, model.pages)
+  model.chapters.forEach((chapter) => {
+    if (chapter.chapterId !== `unit:${chapter.unitId}`) fail(`chapter ${chapter.chapterId} does not name its unit.`)
+    if (chapter.introduction.practiceMaterial.some(({ title, url }) => goalBookLinkMarksSolution(title, url))) {
+      fail(`chapter ${chapter.chapterId} prints a solution link.`)
+    }
+    // Chapters are contiguous: their pages follow one another.
+    if (chapter.pageNumbers.some((pageNumber, index) => index > 0 && pageNumber !== chapter.pageNumbers[index - 1] + 1)) {
+      fail(`chapter ${chapter.chapterId} is not contiguous.`)
+    }
+  })
+  if (model.navigation.goalGraph.landscapeId !== model.book.landscapeId) {
+    fail('navigation.goalGraph landscapeId does not match the book landscapeId.')
+  }
+  assertNavigationGoalGraph(model.navigation.goalGraph)
+  const expectedProjectionFingerprint = digest(reconstructUnitChapterProjection(model))
+  if (model.navigation.unitProjectionSource.projectionFingerprint !== expectedProjectionFingerprint) {
+    fail(`unit chapter projection has stale fingerprint; expected ${expectedProjectionFingerprint}.`)
+  }
+  const graphKinds = new Map(model.navigation.goalGraph.goals.map(({ id, semanticKind }) => [id, semanticKind]))
+  model.pages.forEach((page) => {
+    if (graphKinds.get(page.goalId) !== page.semanticKind) fail(`page ${page.goalId} semanticKind differs from navigation.goalGraph.`)
+  })
+  const introducingGoalIds = new Set(model.chapters.flatMap(({ introduction }) => introduction.opening?.goalId ?? []))
+  const excludedGoalIds = new Set<string>()
+  model.excludedTargetGoals.forEach(({ goalId, reason, semanticKind }) => {
+    if (excludedGoalIds.has(goalId)) fail(`duplicate excluded target goal ${goalId}.`)
+    if (pageByGoalId.has(goalId)) fail(`goal ${goalId} is both included and excluded.`)
+    if ((reason === 'chapter-introduction') !== introducingGoalIds.has(goalId)) {
+      fail(`excluded goal ${goalId} has reason ${reason}, which its chapters contradict.`)
+    }
+    if ((reason === 'unreleased-assessment') !== (semanticKind === 'practiceAssessment')) {
+      fail(`excluded goal ${goalId} has reason ${reason} for kind ${semanticKind}.`)
+    }
+    excludedGoalIds.add(goalId)
+  })
+  if ([...introducingGoalIds].some((goalId) => !excludedGoalIds.has(goalId))) {
+    fail('every chapter opening must be listed as a chapter introduction.')
+  }
+  // A draft assessment is not in the book yet: no page names it.
+  const draftIds = new Set(model.excludedTargetGoals.filter(({ reason }) => reason === 'unreleased-assessment').map(({ goalId }) => goalId))
+  model.pages.forEach((page) => [...page.externalPrerequisites, ...page.externalReverseRequires].forEach(({ goalId }) => {
+    if (draftIds.has(goalId)) fail(`page ${page.goalId} names the unreleased assessment ${goalId}.`)
+  }))
+  const textLinkProblems = goalBookPrintedLinkProblems(model)
+  if (textLinkProblems.length) fail(`printed texts link outside the book's material: ${textLinkProblems.join(' | ')}.`)
+  const evidenceSourcePaths = model.source.evidenceReviewSources.map(({ path }) => path)
+  if (new Set(evidenceSourcePaths).size !== evidenceSourcePaths.length) {
+    fail('source.evidenceReviewSources contains duplicate paths.')
+  }
+  const { digest: modelDigest, ...modelWithoutDigest } = model
+  const expectedModelDigest = digest(modelWithoutDigest)
+  if (modelDigest !== expectedModelDigest) fail(`model has stale digest; expected ${expectedModelDigest}.`)
+  return model
+}
+
+/** Validates a model of either contract: 1.1.0 (view-based editions) or 1.2.0 (unit-chapters-v1). */
+export const parseAndValidateAnyGoalBookModel = (raw: unknown): GoalBookModel | GoalBookUnitChaptersModel => {
+  const value = typeof raw === 'string' ? parseJson(raw, 'goal-book model') : raw
+  return (value as { schemaVersion?: unknown } | null)?.schemaVersion === GOAL_BOOK_UNIT_CHAPTERS_MODEL_SCHEMA_VERSION
+    ? parseAndValidateGoalBookUnitChaptersModel(value)
+    : parseAndValidateGoalBookModel(value)
+}
+
+const parseGoalBookUnitChaptersConfig = (value: unknown): GoalBookUnitChaptersConfigFile => {
+  const record = asRecord(value, 'config')
+  if (record.schemaVersion !== GOAL_BOOK_CONFIG_SCHEMA_VERSION) {
+    fail(`config.schemaVersion must be ${GOAL_BOOK_CONFIG_SCHEMA_VERSION}.`)
+  }
+  if (record.edition !== GOAL_BOOK_UNIT_CHAPTERS_EDITION) fail(`config.edition must be ${GOAL_BOOK_UNIT_CHAPTERS_EDITION}.`)
+  for (const key of ['compositionViewPath', 'compositionViewManifestPath', 'atlasCourseProfilePolicy']) {
+    if (record[key] !== undefined) fail(`config.${key} does not apply to edition ${GOAL_BOOK_UNIT_CHAPTERS_EDITION}.`)
+  }
+  const semanticKindLedgerPath = optionalString(record.semanticKindLedgerPath)
+  const normalizedAtlasBaseUrl = atlasBaseUrl(record.atlasBaseUrl, 'config.atlasBaseUrl')
+  return {
+    schemaVersion: GOAL_BOOK_CONFIG_SCHEMA_VERSION,
+    edition: GOAL_BOOK_UNIT_CHAPTERS_EDITION,
+    bookId: nonEmptyString(record.bookId, 'config.bookId'),
+    title: nonEmptyString(record.title, 'config.title'),
+    landscapePath: nonEmptyString(record.landscapePath, 'config.landscapePath'),
+    ...(semanticKindLedgerPath ? { semanticKindLedgerPath } : {}),
+    goalVisualizationQaPath: nonEmptyString(record.goalVisualizationQaPath, 'config.goalVisualizationQaPath'),
+    publicationMode: publicationMode(record.publicationMode, 'config.publicationMode'),
+    ...(normalizedAtlasBaseUrl ? { atlasBaseUrl: normalizedAtlasBaseUrl } : {}),
+    evidenceReviewPaths: uniqueStringArray(record.evidenceReviewPaths, 'config.evidenceReviewPaths'),
+    ...(record.externalLandscapePaths === undefined ? {} : {
+      externalLandscapePaths: uniqueStringArray(record.externalLandscapePaths, 'config.externalLandscapePaths'),
+    }),
+    outputPath: nonEmptyString(record.outputPath, 'config.outputPath'),
+  }
+}
+
+export interface LoadedGoalBookUnitChaptersBuildInputs {
+  config: GoalBookUnitChaptersConfigFile
+  configPath: string
+  outputPath: string
+  model: GoalBookUnitChaptersModel
+}
+
+export const loadGoalBookUnitChaptersBuildInputs = async (
+  configPath: string,
+  repositoryRoot = REPOSITORY_ROOT,
+  prerequisiteReductionContext?: VerifiedPrerequisiteReductionContext,
+): Promise<LoadedGoalBookUnitChaptersBuildInputs> => {
+  const absoluteConfigPath = resolveRepositoryPath(repositoryRoot, configPath, 'configPath')
+  const config = parseGoalBookUnitChaptersConfig(parseJson(await readFile(absoluteConfigPath, 'utf8'), absoluteConfigPath))
+  const read = async (path: string, label: string) => readFile(resolveRepositoryPath(repositoryRoot, path, label), 'utf8')
+  const goalVisualizationQa = parseJson(await read(config.goalVisualizationQaPath, 'config.goalVisualizationQaPath'),
+    config.goalVisualizationQaPath)
+  const model = buildGoalBookUnitChaptersModel({
+    prerequisiteReductionContext,
+    landscape: parseJson(await read(config.landscapePath, 'config.landscapePath'), config.landscapePath),
+    ...(config.externalLandscapePaths ? {
+      externalLandscapeSources: await Promise.all(config.externalLandscapePaths.map(async (path, index) => ({
+        path, landscape: parseJson(await read(path, `config.externalLandscapePaths[${index}]`), path),
+      }))),
+    } : {}),
+    ...(config.semanticKindLedgerPath ? {
+      semanticKindLedger: parseJson(await read(config.semanticKindLedgerPath, 'config.semanticKindLedgerPath'),
+        config.semanticKindLedgerPath),
+    } : {}),
+    goalVisualizationQa,
+    goalVisualizationAssetDigests: await loadGoalVisualizationAssetDigests(goalVisualizationQa, repositoryRoot),
+    evidenceReviewSources: await Promise.all(config.evidenceReviewPaths.map(async (path, index) => ({
+      path, text: await read(path, `config.evidenceReviewPaths[${index}]`),
+    }))),
+    config,
+  })
+  return {
+    config,
+    configPath: absoluteConfigPath,
+    outputPath: resolveRepositoryPath(repositoryRoot, config.outputPath, 'config.outputPath'),
+    model,
+  }
+}
+
+/** Reads a goal-book config of either edition and builds its model. */
+export const loadAnyGoalBookBuildInputs = async (
+  configPath: string,
+  repositoryRoot = REPOSITORY_ROOT,
+  prerequisiteReductionContext?: VerifiedPrerequisiteReductionContext,
+): Promise<LoadedGoalBookBuildInputs | LoadedGoalBookUnitChaptersBuildInputs> => {
+  const absoluteConfigPath = resolveRepositoryPath(repositoryRoot, configPath, 'configPath')
+  const config = asRecord(parseJson(await readFile(absoluteConfigPath, 'utf8'), absoluteConfigPath), 'config')
+  return config.edition === GOAL_BOOK_UNIT_CHAPTERS_EDITION
+    ? loadGoalBookUnitChaptersBuildInputs(configPath, repositoryRoot, prerequisiteReductionContext)
+    : loadGoalBookBuildInputs(configPath, repositoryRoot, prerequisiteReductionContext)
 }

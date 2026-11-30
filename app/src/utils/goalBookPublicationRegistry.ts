@@ -7,6 +7,9 @@ export interface GoalBookPublicationDefinition {
   subject: GoalBookSubject
   artifactStem: string
   configPath: string
+  /** The book's own tab label and subtitle; without them the subject's Gymnasium wording applies. */
+  label?: { de: string; en: string }
+  subtitle?: { de: string; en: string }
 }
 
 export const GOAL_BOOK_PUBLICATION_REGISTRY = Object.freeze([
@@ -50,9 +53,25 @@ export const GOAL_BOOK_PUBLICATION_REGISTRY = Object.freeze([
     artifactStem: 'de-gym-wirtschaftswissenschaften-bundesweit',
     configPath: 'scripts/config/goal-books/de-gym-economics-current-canonical.json',
   }),
+  Object.freeze({
+    bookId: 'us-linear-algebra-mit-1806-aligned',
+    landscapeId: '3bdc6a37-9468-50ab-aee4-0a6180db477b',
+    edition: 'unit-chapters-v1',
+    subject: 'mathematics',
+    artifactStem: 'us-linear-algebra-mit-1806-aligned',
+    configPath: 'scripts/config/goal-books/us-linear-algebra-mit-1806-aligned.json',
+    label: { de: 'Lineare Algebra (Uni)', en: 'Linear Algebra (university)' },
+    // Aligned with the MIT course, never affiliated with or endorsed by MIT.
+    subtitle: {
+      de: 'Universitätskurs · ausgerichtet an MIT 18.06 (MIT OpenCourseWare), ohne Verbindung zum MIT',
+      en: 'University course · aligned with MIT 18.06 (MIT OpenCourseWare), not affiliated with MIT',
+    },
+  }),
 ]) satisfies readonly GoalBookPublicationDefinition[]
 
 export const DEFAULT_GOAL_BOOK_ID = GOAL_BOOK_PUBLICATION_REGISTRY[0].bookId
+/** Longest goal text a book page may carry; the backend feedback registry accepts the same. */
+export const MAX_GOAL_BOOK_DESCRIPTION_LENGTH = 20_000
 export const GOAL_BOOK_INDEX_URL = '/lernzielbuch/index.json'
 
 export const goalBookDefinitionById = (
@@ -84,3 +103,14 @@ export const goalBookRoute = (bookId: string): string => (
     ? '/lernzielbuch'
     : `/lernzielbuch?book=${encodeURIComponent(bookId)}`
 )
+
+/**
+ * The edition a goal link opens: a goal of the linking book's own landscape opens in that book; a
+ * goal of another landscape opens in that landscape's registered book, in its edition.
+ */
+export const goalBookReferenceEdition = (
+  referenceLandscapeId: string,
+  linkingBook: { landscapeId: string; edition: string },
+): string => (referenceLandscapeId === linkingBook.landscapeId
+  ? linkingBook.edition
+  : goalBookDefinitionByLandscapeId(referenceLandscapeId)?.edition ?? linkingBook.edition)

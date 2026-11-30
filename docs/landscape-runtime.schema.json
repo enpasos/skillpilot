@@ -895,6 +895,16 @@
           "type": "string",
           "description": "Parent unit. For a learning unit: the learning unit that requires it as a child."
         },
+        "after": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "description": "Learning units only: IDs of sibling learning units (the same parentUnitId, or both at the top level) that this unit comes after. Order only (B9): no prerequisite, access lock, frontier or mastery change. The learning-unit validator rejects unknown, self, duplicate, non-sibling, cyclic and transitively redundant entries (E4), demand between the siblings that the order does not cover (E3) and an order that does not follow it. Not carried by curriculum-package contract 1.2."
+        },
         "labelEn": {
           "type": "string",
           "description": "English title. Learning units only."
@@ -993,6 +1003,7 @@
                 "revision",
                 "parentUnitId",
                 "order",
+                "after",
                 "coverageReviews"
               ]
             }
@@ -1023,6 +1034,11 @@
                 {
                   "required": [
                     "coverageReviews"
+                  ]
+                },
+                {
+                  "required": [
+                    "after"
                   ]
                 }
               ]

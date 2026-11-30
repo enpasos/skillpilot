@@ -161,10 +161,12 @@ its first complete unit being the first piece for the trial with learners
 (MIT OpenCourseWare is CC BY-NC-SA 4.0: link, never copy; own wording;
 "aligned with"; it is the only entry for 18.06, titled "Linear Algebra ·
 aligned with MIT 18.06 (MIT OpenCourseWare)"; units U0–U14 with U6b and a
-Fourier unit, three parts by the 2010 exams; since 30 November 2026 the parts
-are nested units (Part I contains U1–U6b, Part II U7–U10, Part III U11–U15;
-U0 at the root), the former review units being the parts themselves, each
-part ending with its integrating goals and part exam; goal images per goal in the
+Fourier unit, three parts by the 2010 exams; since 30 November 2026 the course
+is a learning unit (`course`) that contains U0 and the three parts and owns its
+opening "Start Linear Algebra"; the parts are nested units (Part I U1–U6b,
+Part II U7–U10, Part III U11–U15), the former review units being the parts
+themselves, each part ending with its integrating goals and part exam; sibling
+units follow a declared `after` order; goal images per goal in the
 Mathematics and Physics style, see `AGENTS.md`). Automated scenario tests of plugin and backend with cheap
 models, nightly and at low cost, are decided and not built. See the strategy
 at the top of `AGENTS.md`.
@@ -323,7 +325,11 @@ the Cockpit recognizes a deck by the backend's rule everywhere, offers a course
 deck's full deck in the unit of its own goals, and card practice on a unit's
 board waits for that unit's opening. A learner who chose a parent unit keeps it
 as focus through the guided descent into its children, with or without
-AutoPilot (issue #234). The learner tree places visible prerequisites and authored unit steps before their successors, including within nested units. Independent siblings retain a stable order.
+AutoPilot (issue #234). Course units may name the sibling units they come
+`after` (B9: order only; the unit validator checks E3 and E4, and
+`test:learning-unit-contracts` holds the Linear Algebra course to it; package
+contract 1.2 does not carry the field), and the map draws that order as solid
+arrows without the derived arrows it implies. The learner tree places visible prerequisites and authored unit steps before their successors, including within nested units. Independent siblings retain a stable order.
 
 Across subjects and pilot settings, green checks identify the learner's own
 successful goal evidence. The same checks in gray identify evidence-backed

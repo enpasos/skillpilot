@@ -3,7 +3,7 @@ import type { StagePlan, StagePlanStructureBinding, StagePlanUnit } from '../sta
 import type { UiGoal } from '../../goalTypes'
 import type { GoalPlacement, ProgramUnit } from '../../landscapeTypes'
 import { isCompositionStructureNode } from '../treeProjectionRuntime'
-import { deriveLearningUnitHierarchy } from '../learningUnitHierarchy'
+import { declaresEveryAtomInOneLearningUnit, deriveLearningUnitHierarchy } from '../learningUnitHierarchy'
 import { compositionSiblingOrder } from '../unitStudyOrder'
 import { learnerMapProjectionSignature } from './learnerMapProjection'
 import { buildLearnerUnitMapProjection, type LearnerMapMemberUnit, type LearnerMapUnitIdentity,
@@ -126,16 +126,6 @@ export interface LearnerUnitMapLandscapeSource {
     learningUnitCoverage?: 'partial' | 'complete' }
 }
 
-/** True when every delivered atomic goal is owned by exactly one declared learning unit. */
-function everyAtomHasItsUnit(source: LearnerUnitMapLandscapeSource): boolean {
-  const units = new Set((source.meta?.programUnits ?? []).filter(unit => unit.kind === 'learningUnit').map(unit => unit.id))
-  const owners = new Map<string, number>()
-  for (const placement of source.meta?.goalPlacements ?? []) {
-    if (placement.relation === 'own' && units.has(placement.unitId)) owners.set(placement.goalId, (owners.get(placement.goalId) ?? 0) + 1)
-  }
-  return (source.goals ?? []).every(goal => goal.type !== 'atomic' || owners.get(goal.id) === 1)
-}
-
 /**
  * Landscapes the map covers: the preview subjects, and every course whose own data
  * declares a learning unit for each atomic goal (`learningUnitCoverage: 'complete'`).
@@ -149,12 +139,16 @@ export function learnerUnitMapSubjectIds(landscapeSources: readonly LearnerUnitM
   goalIndexAll?: ReadonlyMap<string, UiGoal>): string[] {
   const ids = new Set(UNIT_MAP_PREVIEW_SUBJECT_IDS)
   if (!UNIT_MAP_INCLUDES_DECLARED_UNIT_COURSES) return [...ids]
-  const viewed = new Set<string>()
-  for (const goal of goalIndexAll?.values() ?? []) if (goal.landscapeId && isCompositionStructureNode(goal)) viewed.add(goal.landscapeId)
+  // The landscape's goals as the reader sees them, composition views applied; the shared test refuses a viewed course.
+  const viewGoals = new Map<string, UiGoal[]>()
+  for (const goal of goalIndexAll?.values() ?? []) {
+    if (goal.landscapeId && isCompositionStructureNode(goal)) viewGoals.set(goal.landscapeId, [...viewGoals.get(goal.landscapeId) ?? [], goal])
+  }
   for (const source of landscapeSources) {
     const meta = source.meta
-    if (meta?.landscapeId && !viewed.has(meta.landscapeId) && meta.learningUnitCoverage === 'complete'
-      && meta.programUnits?.some(unit => unit.kind === 'learningUnit') && everyAtomHasItsUnit(source)) ids.add(meta.landscapeId)
+    if (meta?.landscapeId && declaresEveryAtomInOneLearningUnit({ ...source, viewGoals: viewGoals.get(meta.landscapeId) ?? [] })) {
+      ids.add(meta.landscapeId)
+    }
   }
   return [...ids]
 }
@@ -357,7 +351,8 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
   }
 
   // Declared learning units (contract 1.2 `own` placements) where the data carries them, with
-  // their parent unit (`parentUnitId`) and their place among their siblings (`order`).
+  // their parent unit (`parentUnitId`), their place among their siblings (`order`) and the sibling
+  // units they come after (`after`), which the map draws as declared order.
   const memberUnits: LearnerMapMemberUnit[] = []
   for (const source of landscapeSources) {
     const meta = source.meta
@@ -378,6 +373,12 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
         label: language === 'en' ? unit.labelEn ?? unit.label : unit.label, goalIds: ownGoals.get(unit.id)!,
         withAssessments: (unit.coverageReviews?.length ?? 0) > 0,
         ...(parent !== undefined ? { parentKey: keyOf(parent) } : {}), ...(typeof unit.order === 'number' ? { order: unit.order } : {}) })
+      // The projection checks the pairs again and reports what it cannot apply.
+      for (const previous of Array.isArray(unit.after) ? unit.after : []) {
+        if (typeof previous === 'string' && unitIds.has(previous) && hierarchy.scopeGoalIds(previous).length) {
+          after.push({ unit: keyOf(unit.id), after: keyOf(previous) })
+        }
+      }
     }
   }
   return { maxStep, step, units, after, memberUnits }

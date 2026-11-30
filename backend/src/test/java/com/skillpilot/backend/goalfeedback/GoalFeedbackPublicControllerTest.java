@@ -141,6 +141,8 @@ class GoalFeedbackPublicControllerTest {
         mvc.perform(get("/api/public/goal-feedback/v1/visualizations/{digest}", imageDigest))
                 .andExpect(status().isOk())
                 .andExpect(header().string("ETag", "\"sha256:" + imageDigest + "\""))
+                .andExpect(header().string("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; sandbox"))
+                .andExpect(header().string("X-Content-Type-Options", "nosniff"))
                 .andExpect(content().contentType(MediaType.IMAGE_PNG))
                 .andExpect(content().bytes(imageBytes));
 

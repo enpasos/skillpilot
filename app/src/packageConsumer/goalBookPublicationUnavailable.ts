@@ -8,6 +8,7 @@ import type * as RepositoryPublication from '../utils/goalBookPublicationRegistr
 export const GOAL_BOOK_PUBLICATION_REGISTRY: readonly RepositoryPublication.GoalBookPublicationDefinition[] = Object.freeze([])
 export const DEFAULT_GOAL_BOOK_ID = ''
 export const GOAL_BOOK_INDEX_URL = ''
+export const MAX_GOAL_BOOK_DESCRIPTION_LENGTH: typeof RepositoryPublication.MAX_GOAL_BOOK_DESCRIPTION_LENGTH = 20_000
 
 export const goalBookDefinitionById: typeof RepositoryPublication.goalBookDefinitionById = () => undefined
 export const goalBookDefinitionByLandscapeId: typeof RepositoryPublication.goalBookDefinitionByLandscapeId = () => undefined
@@ -20,3 +21,9 @@ export const goalBookRoute: typeof RepositoryPublication.goalBookRoute = unavail
 export const goalBookModelUrl: typeof RepositoryPublication.goalBookModelUrl = unavailable
 export const goalBookPdfUrl: typeof RepositoryPublication.goalBookPdfUrl = unavailable
 export const goalBookRenderManifestUrl: typeof RepositoryPublication.goalBookRenderManifestUrl = unavailable
+// With no registered books every reference keeps the linking book's edition,
+// exactly what the repository function returns for an unregistered landscape.
+export const goalBookReferenceEdition: typeof RepositoryPublication.goalBookReferenceEdition = (
+  _referenceLandscapeId,
+  linkingBook,
+) => linkingBook.edition

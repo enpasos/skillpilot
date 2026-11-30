@@ -5,6 +5,7 @@ import { readdir, readFile } from 'node:fs/promises'
 import { fileURLToPath } from 'node:url'
 import Ajv2020 from 'ajv/dist/2020.js'
 import { testGoalBookInputIsolation } from './testGoalBookInputIsolation'
+import { testGoalBookUnitChaptersModel } from './testGoalBookUnitChaptersModel'
 import {
   normalizeCanonicalLandscape,
   resolveCanonicalNodeType,
@@ -33,6 +34,8 @@ import {
 import { deriveBavariaOptionalOnlyGoalIds } from './mathBavariaOptionalCourseProjection'
 import { parseGoalBookPublicationIndex } from './checkGoalBookPublication'
 
+// Edition unit-chapters-v1 (model 1.2) needs no published book; it runs first.
+await testGoalBookUnitChaptersModel()
 const prerequisiteReductionContext = await loadVerifiedPrerequisiteReductionContext()
 await testGoalBookInputIsolation(prerequisiteReductionContext)
 

@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url'
 import { GOAL_BOOK_PUBLICATION_REGISTRY } from '../src/utils/goalBookPublicationRegistry'
 import { parseVerifiedGoalBookRuntimeModel } from '../src/utils/goalBookRuntime'
 import { buildGoalBookPublications, goalBookBuildArtifactNames, verifyGoalBookPrintFonts } from './buildGoalBookPublications'
-import { loadGoalBookBuildInputs } from './goalBookModel'
+import { loadGoalBookBuildInputs, loadGoalBookUnitChaptersBuildInputs } from './goalBookModel'
 import { loadVerifiedPrerequisiteReductionContext } from './prerequisiteReductionProof'
 import {
   GOAL_BOOK_BUILD_CACHE_FILE,
@@ -56,10 +56,14 @@ try {
   }), /font preflight failed.*fc-match unavailable.*fontconfig/u)
 
   assert.deepEqual(GOAL_BOOK_PUBLICATION_REGISTRY.map(({ subject }) => subject), [
-    'mathematics', 'physics', 'chemistry', 'biology', 'economics',
+    'mathematics', 'physics', 'chemistry', 'biology', 'economics', 'mathematics',
   ])
+  assert.deepEqual(GOAL_BOOK_PUBLICATION_REGISTRY.map(({ edition }) => edition), [
+    ...Array(5).fill('curricular-atomic-v1'), 'unit-chapters-v1',
+  ], 'the five Gymnasium books keep their edition; the linear algebra course is the first unit-chapters book')
   const names = GOAL_BOOK_PUBLICATION_REGISTRY.flatMap(goalBookBuildArtifactNames)
-  assert.equal(names.length, 20, 'all five books have model, original sources, PDF and render manifest')
+  assert.equal(names.length, GOAL_BOOK_PUBLICATION_REGISTRY.length * 4,
+    'every registered book has model, original sources, PDF and render manifest')
   assert.equal(new Set(names).size, names.length, 'publication artifact names cannot collide')
   for (const definition of GOAL_BOOK_PUBLICATION_REGISTRY) {
     assert.ok(goalBookBuildArtifactNames(definition).includes(`${definition.artifactStem}.pdf`))
@@ -100,6 +104,19 @@ try {
     'an active Biology image must be bound to its current QA record in the review book')
   assert.equal(biologyMethodsPage?.visualization?.approvedForPublication, false,
     'machine image review must not imply human publication approval')
+
+  // The course book: chapters from its declared units, pages for goals and released assessments only.
+  const courseBook = (await loadGoalBookUnitChaptersBuildInputs(fileURLToPath(new URL(
+    './config/goal-books/us-linear-algebra-mit-1806-aligned.json', import.meta.url,
+  )), undefined, prerequisiteReductionContext)).model
+  assert.equal(courseBook.book.edition, 'unit-chapters-v1')
+  assert.equal(courseBook.book.locale, 'en-US')
+  assert.ok(courseBook.pages.every(({ assessment }) => !assessment || assessment.reviewStatus === 'released'),
+    'a draft assessment never reaches the course book')
+  assert.ok(courseBook.chapters.some(({ parentChapterId }) => parentChapterId !== null), 'the parts nest their units')
+  const courseRuntime = await parseVerifiedGoalBookRuntimeModel(new TextEncoder().encode(JSON.stringify(courseBook)).buffer,
+    hashGoalBookBuildBytes(new TextEncoder().encode(JSON.stringify(courseBook))))
+  assert.equal(courseRuntime.pages.length, courseBook.pages.length, 'the browser reads the course book')
 
   const economicsConfigPath = fileURLToPath(new URL(
     './config/goal-books/de-gym-economics-current-canonical.json',

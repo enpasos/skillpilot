@@ -1,13 +1,16 @@
 import {
   DEFAULT_GOAL_BOOK_ID,
   GOAL_BOOK_INDEX_URL,
+  MAX_GOAL_BOOK_DESCRIPTION_LENGTH,
   GOAL_BOOK_PUBLICATION_REGISTRY,
   goalBookDefinitionById,
   goalBookDefinitionByLandscapeId,
   goalBookModelUrl,
   goalBookPdfUrl,
+  goalBookReferenceEdition,
   goalBookRenderManifestUrl,
 } from './goalBookPublicationRegistry'
+import { goalBookLinkMarksSolution, goalBookPrintedLinkProblems } from './goalBookLinks'
 import {
   GOAL_BOOK_CHAPTER_PROJECTION_SCHEMA_VERSION,
   type GoalBookNavigationGoalGraph,
@@ -72,6 +75,48 @@ export interface GoalBookRuntimeChapter {
   treeOrder: number
   goalIds: string[]
   pageNumbers: number[]
+  /** Edition unit-chapters-v1: the learning unit of the chapter and its introduction. */
+  unitId?: string
+  introduction?: GoalBookRuntimeChapterIntroduction
+}
+
+export interface GoalBookRuntimeChapterIntroduction {
+  promise: string
+  opening: { goalId: string; title: string; description: string } | null
+  /** Practice links of the unit's structure node (a course's final review), never solutions. */
+  practiceMaterial: GoalBookRuntimeLinkedMaterial[]
+}
+
+/** A lecture passage a goal links (edition unit-chapters-v1). */
+export interface GoalBookRuntimeLinkedMaterial {
+  title: string
+  url: string
+  provider: string
+  license: string
+  sections: string[]
+}
+
+/** The printable part of an assessment page: covered goals, points, pass mark and task, never a solution. */
+export interface GoalBookRuntimeAssessment {
+  reviewStatus: 'released'
+  coveredGoals: GoalBookRuntimeReference[]
+  maxPoints: number
+  passingPoints: number
+  task: string
+}
+
+export const GOAL_BOOK_UNIT_CHAPTERS_EDITION = 'unit-chapters-v1' as const
+
+/** One entry per provider and licence of the lecture passages a book links. */
+export const goalBookLinkedMaterialNotices = (
+  model: Pick<GoalBookRuntimeModel, 'pages' | 'chapters'>,
+): Array<{ provider: string; license: string }> => {
+  const seen = new Map<string, { provider: string; license: string }>()
+  const materials = [...model.pages.flatMap(({ linkedMaterial }) => linkedMaterial ?? []),
+    ...model.chapters.flatMap(({ introduction }) => introduction?.practiceMaterial ?? [])]
+  for (const { provider, license } of materials) seen.set(`${provider}\u0000${license}`, { provider, license })
+  return [...seen.values()].sort((left, right) => left.provider.localeCompare(right.provider, 'en')
+    || left.license.localeCompare(right.license, 'en'))
 }
 
 export type GoalBookProjectionNodeKind = 'structure' | 'cluster' | 'goal'
@@ -115,6 +160,15 @@ export interface GoalBookResolvedChapterProjection {
   nodes: GoalBookResolvedChapterProjectionNode[]
   rootNodeIds: string[]
   goalIds: string[]
+}
+
+/** A single root chapter that holds every goal is not listed in the tree: "all goals" stands for it. */
+export const goalBookAllGoalsRootNode = (
+  projection: GoalBookResolvedChapterProjection,
+): GoalBookResolvedChapterProjectionNode | null => {
+  if (projection.rootNodeIds.length !== 1) return null
+  const root = projection.nodes.find(({ nodeId }) => nodeId === projection.rootNodeIds[0])
+  return root && root.kind !== 'goal' && root.descendantGoalCount === projection.goalIds.length ? root : null
 }
 
 export interface GoalBookApplicabilityScope {
@@ -171,10 +225,15 @@ export interface GoalBookRuntimePage {
   } | null
   goalFingerprint: string
   pageFingerprint: string
+  /** Edition unit-chapters-v1 only. */
+  semanticKind?: 'curricularAtomic' | 'practiceAssessment'
+  linkedMaterial?: GoalBookRuntimeLinkedMaterial[]
+  assessment?: GoalBookRuntimeAssessment | null
 }
 
 export interface GoalBookRuntimeModel {
-  schemaVersion: '1.1.0'
+  /** 1.1.0: chapters from a navigation view; 1.2.0: edition unit-chapters-v1, chapters from declared learning units. */
+  schemaVersion: '1.1.0' | '1.2.0'
   book: {
     id: string
     title: string
@@ -185,6 +244,8 @@ export interface GoalBookRuntimeModel {
     pageCount: number
     publicationMode: 'review' | 'public'
     oneGoalPerPage: true
+    /** Edition unit-chapters-v1: a long goal text continues on the next page. */
+    goalTextContinuation?: true
   }
   source: {
     externalLandscapes: GoalBookRuntimeExternalLandscapeSource[]
@@ -192,12 +253,19 @@ export interface GoalBookRuntimeModel {
   }
   navigation: {
     schemaVersion: typeof GOAL_BOOK_CHAPTER_PROJECTION_SCHEMA_VERSION
-    canonicalProjectionSource: {
+    /** The navigation view of a 1.1.0 book. */
+    canonicalProjectionSource?: {
       path: string
       viewId: string
       title: string
       scope: Record<string, string>
       digest: string
+      projectionFingerprint: string
+    }
+    /** The declared learning units of a 1.2.0 book. */
+    unitProjectionSource?: {
+      source: 'declared-learning-units-v1'
+      title: string
       projectionFingerprint: string
     }
     goalGraph: GoalBookNavigationGoalGraph
@@ -313,7 +381,7 @@ const parseExternalReferences = (
           || !parameterKeys.includes('landscape')
           || !parameterKeys.includes('edition')
           || url.searchParams.get('landscape') !== (referenceLandscapeId ?? binding.landscapeId)
-          || url.searchParams.get('edition') !== binding.edition
+          || url.searchParams.get('edition') !== goalBookReferenceEdition(referenceLandscapeId ?? binding.landscapeId, binding)
         ) return null
         canonicalUrl = url.href
       } catch {
@@ -539,40 +607,8 @@ const parseCompositionViewSources = (
   return sources
 }
 
-const parseGoalBookNavigation = (
-  value: unknown,
-  landscapeId: string,
-): GoalBookRuntimeModel['navigation'] | null => {
-  const navigation = record(value)
-  if (!navigation || !exactKeys(navigation, [
-    'schemaVersion',
-    'canonicalProjectionSource',
-    'goalGraph',
-  ])) return null
-  if (navigation.schemaVersion !== GOAL_BOOK_CHAPTER_PROJECTION_SCHEMA_VERSION) return null
-
-  const source = record(navigation.canonicalProjectionSource)
-  if (!source || !exactKeys(source, [
-    'path',
-    'viewId',
-    'title',
-    'scope',
-    'digest',
-    'projectionFingerprint',
-  ])) return null
-  const sourceScope = parseStringScope(source.scope)
-  if (
-    !nonBlank(source.path, 2_000)
-    || !nonBlank(source.viewId, 500)
-    || !nonBlank(source.title, 1_000)
-    || sourceScope === null
-    || !nonBlank(source.digest, 71)
-    || !SAFE_SHA256.test(source.digest)
-    || !nonBlank(source.projectionFingerprint, 71)
-    || !SAFE_SHA256.test(source.projectionFingerprint)
-  ) return null
-
-  const graph = record(navigation.goalGraph)
+const parseNavigationGoalGraph = (value: unknown, landscapeId: string): GoalBookNavigationGoalGraph | null => {
+  const graph = record(value)
   if (!graph || !exactKeys(graph, [
     'schemaVersion',
     'landscapeId',
@@ -633,6 +669,69 @@ const parseGoalBookNavigation = (
     })
   }
   if (goals.some(({ contains }) => contains.some((goalId) => !goalIds.has(goalId)))) return null
+  return {
+    schemaVersion: GOAL_BOOK_CHAPTER_PROJECTION_SCHEMA_VERSION,
+    landscapeId,
+    title: graph.title,
+    goals,
+    digest: graph.digest,
+  }
+}
+
+const parseGoalBookNavigation = (
+  value: unknown,
+  landscapeId: string,
+  unitChapters = false,
+): GoalBookRuntimeModel['navigation'] | null => {
+  const navigation = record(value)
+  if (!navigation || !exactKeys(navigation, [
+    'schemaVersion',
+    unitChapters ? 'unitProjectionSource' : 'canonicalProjectionSource',
+    'goalGraph',
+  ])) return null
+  if (navigation.schemaVersion !== GOAL_BOOK_CHAPTER_PROJECTION_SCHEMA_VERSION) return null
+  if (unitChapters) {
+    const unitSource = record(navigation.unitProjectionSource)
+    if (!unitSource || !exactKeys(unitSource, ['source', 'title', 'projectionFingerprint'])
+      || unitSource.source !== 'declared-learning-units-v1'
+      || !nonBlank(unitSource.title, 1_000)
+      || !nonBlank(unitSource.projectionFingerprint, 71)
+      || !SAFE_SHA256.test(unitSource.projectionFingerprint)) return null
+    const goalGraph = parseNavigationGoalGraph(navigation.goalGraph, landscapeId)
+    return goalGraph && {
+      schemaVersion: GOAL_BOOK_CHAPTER_PROJECTION_SCHEMA_VERSION,
+      unitProjectionSource: {
+        source: 'declared-learning-units-v1',
+        title: unitSource.title,
+        projectionFingerprint: unitSource.projectionFingerprint,
+      },
+      goalGraph,
+    }
+  }
+
+  const source = record(navigation.canonicalProjectionSource)
+  if (!source || !exactKeys(source, [
+    'path',
+    'viewId',
+    'title',
+    'scope',
+    'digest',
+    'projectionFingerprint',
+  ])) return null
+  const sourceScope = parseStringScope(source.scope)
+  if (
+    !nonBlank(source.path, 2_000)
+    || !nonBlank(source.viewId, 500)
+    || !nonBlank(source.title, 1_000)
+    || sourceScope === null
+    || !nonBlank(source.digest, 71)
+    || !SAFE_SHA256.test(source.digest)
+    || !nonBlank(source.projectionFingerprint, 71)
+    || !SAFE_SHA256.test(source.projectionFingerprint)
+  ) return null
+
+  const goalGraph = parseNavigationGoalGraph(navigation.goalGraph, landscapeId)
+  if (!goalGraph) return null
 
   return {
     schemaVersion: GOAL_BOOK_CHAPTER_PROJECTION_SCHEMA_VERSION,
@@ -644,20 +743,75 @@ const parseGoalBookNavigation = (
       digest: source.digest,
       projectionFingerprint: source.projectionFingerprint,
     },
-    goalGraph: {
-      schemaVersion: GOAL_BOOK_CHAPTER_PROJECTION_SCHEMA_VERSION,
-      landscapeId,
-      title: graph.title,
-      goals,
-      digest: graph.digest,
-    },
+    goalGraph,
   }
+}
+
+const parseChapterIntroduction = (value: unknown): GoalBookRuntimeChapterIntroduction | undefined => {
+  const introduction = record(value)
+  if (!introduction || !exactKeys(introduction, ['promise', 'opening', 'practiceMaterial']) || !nonBlank(introduction.promise, 4_000)) return undefined
+  const practiceMaterial = parseLinkedMaterial(introduction.practiceMaterial)
+  if (practiceMaterial === undefined
+    || practiceMaterial.some(({ title, url }) => goalBookLinkMarksSolution(title, url))) return undefined
+  if (introduction.opening === null) return { promise: introduction.promise, opening: null, practiceMaterial }
+  const opening = record(introduction.opening)
+  if (!opening || !exactKeys(opening, ['goalId', 'title', 'description'])
+    || !nonBlank(opening.goalId, 500) || !SAFE_GOAL_ID.test(opening.goalId)
+    || !nonBlank(opening.title, 1_000) || !nonBlank(opening.description, MAX_GOAL_BOOK_DESCRIPTION_LENGTH)) return undefined
+  return { promise: introduction.promise, opening: { goalId: opening.goalId, title: opening.title, description: opening.description }, practiceMaterial }
+}
+
+const parseLinkedMaterial = (value: unknown): GoalBookRuntimeLinkedMaterial[] | undefined => {
+  if (!Array.isArray(value) || value.length > 100) return undefined
+  const result: GoalBookRuntimeLinkedMaterial[] = []
+  for (const item of value) {
+    const material = record(item)
+    const sections = stringList(material?.sections, 50, 100)
+    if (!material || !exactKeys(material, ['title', 'url', 'provider', 'license', 'sections'])
+      || !nonBlank(material.title, 1_000) || !nonBlank(material.url, 2_000) || !/^https:\/\/\S+$/u.test(material.url)
+      || !nonBlank(material.provider, 500) || !nonBlank(material.license, 200)
+      || sections === null || sections.length === 0) return undefined
+    result.push({ title: material.title, url: material.url, provider: material.provider, license: material.license, sections })
+  }
+  return result
+}
+
+const parseAssessment = (value: unknown): GoalBookRuntimeAssessment | undefined => {
+  const assessment = record(value)
+  const coveredGoals = parseInternalReferences(assessment?.coveredGoals)
+  const points = (value: unknown): value is number => typeof value === 'number' && Number.isFinite(value) && value > 0
+  // Only a released assessment has a page; points may be fractional.
+  if (!assessment || !exactKeys(assessment, ['reviewStatus', 'coveredGoals', 'maxPoints', 'passingPoints', 'task'])
+    || assessment.reviewStatus !== 'released' || coveredGoals === null || coveredGoals.length === 0
+    || !points(assessment.maxPoints) || !points(assessment.passingPoints)
+    || assessment.passingPoints > assessment.maxPoints
+    || !nonBlank(assessment.task, MAX_GOAL_BOOK_DESCRIPTION_LENGTH)) return undefined
+  return {
+    reviewStatus: 'released',
+    coveredGoals,
+    maxPoints: assessment.maxPoints as number,
+    passingPoints: assessment.passingPoints as number,
+    task: assessment.task,
+  }
+}
+
+/** The fields an edition unit-chapters-v1 page adds; an assessment exactly on an assessment page. */
+const parseUnitChaptersPage = (page: Record<string, unknown>): Pick<GoalBookRuntimePage,
+  'semanticKind' | 'linkedMaterial' | 'assessment'> | undefined => {
+  const linkedMaterial = parseLinkedMaterial(page.linkedMaterial)
+  if (linkedMaterial === undefined) return undefined
+  if (page.semanticKind === 'curricularAtomic' && page.assessment === null) {
+    return { semanticKind: 'curricularAtomic', linkedMaterial, assessment: null }
+  }
+  const assessment = page.semanticKind === 'practiceAssessment' ? parseAssessment(page.assessment) : undefined
+  return assessment ? { semanticKind: 'practiceAssessment', linkedMaterial, assessment } : undefined
 }
 
 export const parseGoalBookRuntimeModel = (value: unknown): GoalBookRuntimeModel => {
   const root = record(value)
   ensure(root !== null)
-  ensure(root.schemaVersion === '1.1.0')
+  ensure(root.schemaVersion === '1.1.0' || root.schemaVersion === '1.2.0')
+  const unitChapters = root.schemaVersion === '1.2.0'
   ensure(typeof root.digest === 'string' && SAFE_SHA256.test(root.digest))
   const rawBook = record(root.book)
   ensure(rawBook !== null)
@@ -671,6 +825,9 @@ export const parseGoalBookRuntimeModel = (value: unknown): GoalBookRuntimeModel 
   ensure(rawBook.pageCount >= 1 && rawBook.pageCount <= MAX_PAGES)
   ensure(rawBook.publicationMode === 'review' || rawBook.publicationMode === 'public')
   ensure(rawBook.oneGoalPerPage === true)
+  ensure(unitChapters
+    ? rawBook.edition === GOAL_BOOK_UNIT_CHAPTERS_EDITION && rawBook.goalTextContinuation === true && rawBook.viewId === undefined
+    : rawBook.goalTextContinuation === undefined)
 
   const rawSource = record(root.source)
   ensure(rawSource !== null)
@@ -680,10 +837,21 @@ export const parseGoalBookRuntimeModel = (value: unknown): GoalBookRuntimeModel 
   )
   ensure(externalLandscapes !== null)
   const externalLandscapeIds = new Set(externalLandscapes.map(({ landscapeId }) => landscapeId))
-  const navigation = parseGoalBookNavigation(root.navigation, rawBook.landscapeId)
+  const navigation = parseGoalBookNavigation(root.navigation, rawBook.landscapeId, unitChapters)
   ensure(navigation !== null)
   let compositionViewSources: GoalBookRuntimeCompositionViewSource[]
-  if (rawSource.compositionViewSources === undefined) {
+  if (unitChapters) {
+    // Chapters come from the course's declared learning units; no view is bound.
+    ensure(rawSource.chapterSource === 'declared-learning-units-v1')
+    ensure([
+      'compositionViewPath',
+      'compositionViewDigest',
+      'compositionViewSources',
+      'compositionViewManifestPath',
+      'navigationViewPath',
+    ].every((key) => rawSource[key] === undefined))
+    compositionViewSources = []
+  } else if (rawSource.compositionViewSources === undefined) {
     // A single-view book binds its canonical navigation directly, without an
     // atlas manifest or separately published personalization views.
     ensure([
@@ -697,9 +865,9 @@ export const parseGoalBookRuntimeModel = (value: unknown): GoalBookRuntimeModel 
       'durationModelPolicyPath',
       'durationModelPolicyDigest',
     ].every((key) => rawSource[key] === undefined))
-    ensure(rawSource.compositionViewPath === navigation.canonicalProjectionSource.path)
-    ensure(rawSource.compositionViewDigest === navigation.canonicalProjectionSource.digest)
-    ensure(rawBook.viewId === navigation.canonicalProjectionSource.viewId)
+    ensure(rawSource.compositionViewPath === navigation.canonicalProjectionSource?.path)
+    ensure(rawSource.compositionViewDigest === navigation.canonicalProjectionSource?.digest)
+    ensure(rawBook.viewId === navigation.canonicalProjectionSource?.viewId)
     compositionViewSources = []
   } else {
     const parsedSources = parseCompositionViewSources(rawSource.compositionViewSources)
@@ -749,7 +917,9 @@ export const parseGoalBookRuntimeModel = (value: unknown): GoalBookRuntimeModel 
     ensure(nonBlank(page.goalId, 500) && SAFE_GOAL_ID.test(page.goalId))
     ensure(nonBlank(page.anchor, 505) && page.anchor === `goal-${page.goalId}`)
     ensure(nonBlank(page.title, 1_000))
-    ensure(nonBlank(page.description, 20_000))
+    ensure(nonBlank(page.description, MAX_GOAL_BOOK_DESCRIPTION_LENGTH))
+    const unitPage = unitChapters ? parseUnitChaptersPage(page) : undefined
+    ensure(!unitChapters || unitPage !== undefined)
     ensure(breadcrumbs !== null)
     ensure(chapterIds !== null)
     ensure(requires !== null)
@@ -779,6 +949,7 @@ export const parseGoalBookRuntimeModel = (value: unknown): GoalBookRuntimeModel 
       evidenceReview,
       goalFingerprint: page.goalFingerprint,
       pageFingerprint: page.pageFingerprint,
+      ...unitPage,
     })
   }
 
@@ -812,6 +983,9 @@ export const parseGoalBookRuntimeModel = (value: unknown): GoalBookRuntimeModel 
       && Number.isSafeInteger(chapter.treeOrder)
       && chapter.treeOrder >= 0
     )
+    const introduction = unitChapters ? parseChapterIntroduction(chapter.introduction) : undefined
+    ensure(!unitChapters || (introduction !== undefined && nonBlank(chapter.unitId, 500)
+      && chapter.chapterId === `unit:${chapter.unitId}`))
     chapters.push({
       chapterId: chapter.chapterId,
       label: chapter.label,
@@ -820,6 +994,7 @@ export const parseGoalBookRuntimeModel = (value: unknown): GoalBookRuntimeModel 
       treeOrder: chapter.treeOrder,
       goalIds,
       pageNumbers,
+      ...(introduction ? { unitId: chapter.unitId as string, introduction } : {}),
     })
   }
 
@@ -847,14 +1022,17 @@ export const parseGoalBookRuntimeModel = (value: unknown): GoalBookRuntimeModel 
   }
   for (const page of pages) {
     if (page.chapterIds.some((chapterId) => !chapterIds.has(chapterId))) fail()
-    for (const reference of [...page.requires, ...page.reverseRequires]) {
+    for (const reference of [...page.requires, ...page.reverseRequires, ...page.assessment?.coveredGoals ?? []]) {
       const target = pages[reference.pageNumber - 1]
       if (!target || target.goalId !== reference.goalId || target.anchor !== reference.anchor) fail()
     }
+    if (page.assessment?.coveredGoals.some(({ pageNumber }) => pageNumber >= page.pageNumber)) fail()
   }
+  // A unit-chapters book links in its texts only the material it prints with provider and licence.
+  if (unitChapters && goalBookPrintedLinkProblems({ pages, chapters }).length > 0) fail()
 
   return {
-    schemaVersion: '1.1.0',
+    schemaVersion: unitChapters ? '1.2.0' : '1.1.0',
     book: {
       id: rawBook.id,
       title: rawBook.title,
@@ -865,6 +1043,7 @@ export const parseGoalBookRuntimeModel = (value: unknown): GoalBookRuntimeModel 
       pageCount: rawBook.pageCount,
       publicationMode: rawBook.publicationMode,
       oneGoalPerPage: true,
+      ...(unitChapters ? { goalTextContinuation: true as const } : {}),
     },
     source: { externalLandscapes, compositionViewSources },
     navigation,

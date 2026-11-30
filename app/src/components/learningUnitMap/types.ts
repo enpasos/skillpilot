@@ -103,6 +103,9 @@ export interface LearningMapFixture {
   scopeContext?: Record<string, Record<string, LearningMapRequirement[]>>
   contextGoalTitles?: Record<string, string>
   entryPaths?: Record<string, string[]>
+  /** The board the map opens on until the learner navigates, a direct child of the root: the single
+   * top-level declared unit of a course. Absent, the map opens at the root. */
+  startScopeId?: string
   /** Original direct demand, expanded only when the learner inspects context. */
   getRequirementContext?: (goalId: string) => LearningMapRequirement[]
 }

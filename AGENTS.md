@@ -229,12 +229,14 @@ decision of that day below.
    per unit with two closing tasks. Three parts follow what the 2010 exams
    test: Part I = U1–U6b, Part II = U7–U10, Part III = U11–U14 and the Fourier
    unit; the final exam and Lecture 34 are practice material at the course
-   root. Since 30 November 2026 the parts are nested units (Part I contains
-   U1–U6b, Part II U7–U10, Part III U11–U15; U0 at the root), the former
+   root. Since 30 November 2026 the course is a learning unit (`course`) that
+   contains U0 and the three parts and owns its opening "Start Linear
+   Algebra", so the coach starts the course with one opening; the parts are
+   nested units (Part I U1–U6b, Part II U7–U10, Part III U11–U15), the former
    review units being the parts themselves: each part owns its opening with
    the plan of the part and, at its end, its review (three to five integrating
-   goals of its own, the part exam, the review lecture as material); the
-   review of Part III is built later. The learner map draws the nested units
+   goals of its own, the part exam, the review lecture as material). Sibling
+   units follow a declared `after` order (B9). The learner map draws the nested units
    since 30 November 2026 (issue #234). An integrating goal is one
    performance on one object that needs atomic goals of at least two units and
    is assessed by no child task; a part exam covers three to five of them.
@@ -1900,7 +1902,16 @@ curricular-level terminology. Personalization Levels 1–4, QA maturity and goal
   1.1 project them out completely, and published files of earlier versions
   stay unchanged. The completion profiles and scopes of contract 1.1 implement
   the superseded waiver semantics and remain in operation only until the
-  runtime switches.
+  runtime switches. Since 30 November 2026 a learning unit of the runtime
+  landscape may name the sibling learning units (the same `parentUnitId`, or
+  both at the top level) that it comes `after`, order only under B9; the unit
+  validator rejects unknown, self, duplicate, non-sibling, cyclic and
+  transitively redundant entries (E4), an `order` that does not follow them
+  and, where a set of siblings declares an order, demand between them that the
+  order does not cover (E3), `test:learning-unit-contracts` holds the Linear
+  Algebra course to these rules, and package contract 1.2 does not carry the
+  field, so a 1.2 build of such a landscape fails closed until a later package
+  version adds it.
 - **Unit validator (12 November 2026).** `npm --prefix app run
   validate:learning-units` enforces R1, R3 and R4 plus the declaration rules
   fail-closed for every learning unit in the canonical landscapes and runs in
@@ -2121,6 +2132,12 @@ curricular-level terminology. Personalization Levels 1–4, QA maturity and goal
   board and starts and writes nothing, a goal the map does not show is named
   only, and the former "Waypoints" panel and the chain icon on the boxes are
   gone (`app/src/components/learningUnitMap/outsideConnections.ts`).
+  Since 30 November 2026 the map draws the declared `after` of sibling course
+  units as solid declared arrows and no derived arrow that this order already
+  implies, keeps the red backward mark for demand against it and the dashed
+  derived arrow for demand between siblings without a declared order, and the
+  Linear Algebra course declares its order on every level (3 steps at the
+  root, 6 in Part I, 3 in Part II, 4 in Part III).
 
 
 - **Stage authority and normative precedence (15 November 2026).** The F7
@@ -2995,7 +3012,7 @@ Rules:
 * Commit the curriculum, publication configuration, reviewed source bindings,
   visualization sources and renderer, not the generated publications under
   `app/public/lernzielbuch/`. `npm --prefix app run build:goal-books` generates
-  the registered PDFs (five subjects in
+  the registered PDFs (six books in
   `app/src/utils/goalBookPublicationRegistry.ts`), BookModels, source indexes, render manifests and
   publication index before application packaging. CI shares one verified
   publication artifact across jobs; neither missing output nor a stale cache
@@ -3015,6 +3032,34 @@ Rules:
   build.
 * Never clip, truncate, silently shrink, or continue a goal onto a second page.
   A layout overflow names the affected goal and fails closed.
+* Edition `unit-chapters-v1` (Product Owner, 30 November 2026; model 1.2,
+  `contracts/goal-book/v1/goal-book-model-1.2.schema.json`; renderer
+  `app/scripts/goalBookUnitRenderer.ts`, render manifest v3) is the book of a
+  course whose own data declares every atomic goal in exactly one learning unit
+  (the learner map's test, fail-closed; never a list of courses). Its chapters
+  are the declared units at any depth in their `order`; a unit's promise and
+  opening introduce its chapter, then come the own goals a child unit requires,
+  the child units, and the remaining own goals. Understanding goals and
+  released assessments get a page each (covered goals, points, pass mark and
+  task, never the solution; a draft assessment gets none); decks wait for a
+  later edition. In this edition only, a goal or assessment page continues onto
+  as many A4 pages as its text needs, the image row on its first page only and
+  the title repeated as a running header ("continued"). The Gymnasium books keep
+  one page per goal. Linear Algebra (`us-linear-algebra-mit-1806-aligned`) is
+  the first, registered in review mode; its lecture passages print with their
+  provider and licence and a derived notice that they are not part of the book.
+  A chapter introduction also lists the sectioned practice links of its unit's
+  structure node, never a solution link: for the course its final review
+  (Lecture 34 and the problems of the 2010 final exam). No printed link leads
+  to a URL the course designates as a solution, and a link in a goal text or
+  task must be material the book prints with provider and licence; the notice
+  counts every printed link. A draft assessment gets no page and no page names
+  it; points may be fractional. Every unit keeps its chapter, also one with only
+  its introduction, and a goal of another subject links into that subject's
+  book in its edition. The publication gate binds the render manifest to the
+  model's figures and re-measures the narrowing of formulas and tables in the
+  rendering browser (Playwright's full Chromium, not its headless shell),
+  allowing one percentage point.
 * Keep detailed didactic coverage in separate bilingual, fingerprint-bound goal
   evidence profiles. AI output can create review candidates only; current human
   approval is required before a profile may become authoritative.

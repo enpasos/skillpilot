@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react'
 import { getViewportForBounds, useReactFlow, useStoreApi, type OnMove, type Viewport } from '@xyflow/react'
 import type { LearningMapFixture } from './types'
-import { mapEntryPath, validMapScopePath } from './mapEntryPath'
+import { defaultMapScopePath, mapEntryPath, validMapScopePath } from './mapEntryPath'
 import { NODE_HEIGHT, NODE_WIDTH } from './layoutTypes'
 
 type Phase = 'idle' | 'leaving' | 'entering'
@@ -14,13 +14,15 @@ export function useMapNavigation(fixture: LearningMapFixture, reducedMotion: boo
   overviewScopes?: ReadonlySet<string>, onScopeEnter?: (scopeId: string) => void) {
   const flow = useReactFlow()
   const store = useStoreApi()
-  const [requestedPath, setPath] = useState(() => {
+  // Until the learner navigates, the map follows the fixture's start board (the root, or the
+  // single top-level declared unit of a course); going up from there reaches the root.
+  const [requestedPath, setPath] = useState<string[] | null>(() => {
     const requested = initialScopeId ? mapEntryPath(fixture, initialScopeId) : null
-    return requested && fixture.entries[requested[requested.length - 1]]?.children?.length ? requested : [fixture.rootId]
+    return requested && fixture.entries[requested[requested.length - 1]]?.children?.length ? requested : null
   })
   // Validate synchronously: a projection may temporarily omit the current scope.
   // Retain its saved path/cameras so an unchanged scope can return after hydration.
-  const path = useMemo(() => validMapScopePath(fixture, requestedPath), [fixture, requestedPath])
+  const path = useMemo(() => validMapScopePath(fixture, requestedPath ?? defaultMapScopePath(fixture)), [fixture, requestedPath])
   const [phase, setPhase] = useState<Phase>('entering')
   const [zoom, setZoom] = useState(1)
   const cameras = useRef(new Map<string, Viewport>())

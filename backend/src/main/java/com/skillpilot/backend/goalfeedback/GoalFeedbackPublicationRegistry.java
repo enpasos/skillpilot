@@ -61,6 +61,8 @@ public class GoalFeedbackPublicationRegistry implements InitializingBean {
             Pattern.compile("/assets/goal-visualizations/[A-Za-z0-9/_.-]+");
     private static final Pattern SHA256_HEX = Pattern.compile("[0-9a-f]{64}");
     private static final int MAX_VISUALIZATION_BYTES = 8 * 1024 * 1024;
+    /** The browser's goal-book reader accepts the same length (goalBookRuntime.ts); course goal texts exceed 8,000. */
+    static final int MAX_DESCRIPTION_LENGTH = 20_000;
 
     private final URI publicBaseUri;
     private final ObjectMapper objectMapper;
@@ -508,7 +510,7 @@ public class GoalFeedbackPublicationRegistry implements InitializingBean {
             String goalFingerprint = requiredDigest(page, "goalFingerprint");
             String pageFingerprint = requiredDigest(page, "pageFingerprint");
             String pageTitle = requiredText(page, "title", 1_000);
-            String description = requiredText(page, "description", 8_000);
+            String description = requiredText(page, "description", MAX_DESCRIPTION_LENGTH);
             JsonNode breadcrumbEntries = page.get("breadcrumbs");
             require(breadcrumbEntries != null && breadcrumbEntries.isArray()
                             && breadcrumbEntries.size() <= 100,
@@ -550,6 +552,9 @@ public class GoalFeedbackPublicationRegistry implements InitializingBean {
             mediaType = "image/jpeg";
         } else if (url.endsWith(".png")) {
             mediaType = "image/png";
+        } else if (url.endsWith(".svg")) {
+            // Course figures are vector drawings; the public endpoint serves them with a sandboxing policy.
+            mediaType = "image/svg+xml";
         } else {
             throw new IllegalStateException(
                     "Unsupported goal-book visualization media type: " + bookId + "/" + pageNumber);
