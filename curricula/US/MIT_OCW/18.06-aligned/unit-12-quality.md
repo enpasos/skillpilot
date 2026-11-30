@@ -40,11 +40,11 @@ Each step with a refusal is tried in the row of its goal above. A refused route 
 | `sym-perp` | the statement without the reason | Symmetric eigenvalues from the formula only |
 | `sym-k` | a $k$ without the perpendicularity | Symmetric eigenvalues from the formula only |
 | `sym-repeat` | vectors that are not perpendicular, or vectors without the reason | Symmetric eigenvalues from the formula only |
-| `spec-factor` | $S\Lambda S^{-1}$ without unit columns | Diagonalization in place of projections (the point is earned there with unit columns) |
+| `spec-factor` | a diagonalization without unit columns | Diagonalization in place of projections (the point is earned there with unit columns) |
 | `spec-derive` | a combination guessed and checked, or found by matching entries | Diagonalization in place of projections |
 | `spec-pieces` | numbers found by matching the entries of a guessed combination | Diagonalization in place of projections |
 | `spec-inverse` | elimination or the $2 \times 2$ formula | Diagonalization in place of projections |
-| `spec-build` | entries from equations, or $S\Lambda S^{-1}$ with an inverse | Diagonalization in place of projections |
+| `spec-build` | entries from equations, or a diagonalization with an inverse | Diagonalization in place of projections |
 | `piv-count` | counts from the trace and the determinant, or from the characteristic polynomial | Signs of pivots unknown |
 | `piv-shift` | a count from the trace and the determinant of $T - 2I$ | Signs of pivots unknown |
 | `piv-between` | a count without a reason; the counts of both eliminations are a reason, as is the remark on $0$ and $2$ | Signs of pivots unknown |
