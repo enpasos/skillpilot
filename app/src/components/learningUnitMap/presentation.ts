@@ -1,16 +1,7 @@
-import type { LearningMapEntry, MapEntryKind } from './types'
+import type { LearningMapEntry } from './types'
+import { getKindLabels } from '../goalKindMarks'
 
-export const kindLabels: Record<MapEntryKind, string> = {
-  unit: 'Lerneinheit', cluster: 'Bereich', motivation: 'Motivation', goal: 'Fachziel',
-  assessment: 'Prüfung', memory: 'Lernkarten',
-}
-
-const englishKindLabels: Record<MapEntryKind, string> = {
-  unit: 'Learning unit', cluster: 'Section', motivation: 'Motivation', goal: 'Learning goal',
-  assessment: 'Assessment', memory: 'Flashcards',
-}
-
-export const getKindLabels = (language: 'de' | 'en') => language === 'en' ? englishKindLabels : kindLabels
+export { getKindLabels, kindLabels, openMarkIcon, statusMarkLabel } from '../goalKindMarks'
 
 /** The concept's names for units in the unit map (§3.1); other maps keep their kind labels. */
 const unitTypeLabels = {

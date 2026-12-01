@@ -1309,7 +1309,14 @@ means that assessed work on another goal gives a
 documented credit for this one. On 23 November 2026 the Product Owner removed
 the minus sign. An atom with no individual evidence or reviewed credit keeps
 its open or active mark, including when the current assignment can finish
-without it. Tree, map, counts and accessible labels report this consistently.
+without it. Since 30 November 2026 (Product Owner, on Fable's proposal) the
+open mark shows what is to be done there: `Signpost` for an opening,
+`ClipboardList` for an assessment, `GalleryVerticalEnd` for a deck, `Target`
+for a subject goal, `Layers3` for units and sections; the check and the active
+mark are unchanged, and every mark has an accessible name of kind and state
+(`app/src/components/goalKindMarks.ts`). The meta line names "Einstieg",
+"Prüfung" and "Lernkarten"; "Fachziel" and "Motivation" are gone. An opening is
+recognized by `semanticKind: "orientation"` first. Tree, map, counts and accessible labels report this consistently.
 Goal and unit tiles offer ordinary navigation without practice buttons.
 Show a certified section's completion separately from how many individual
 goals have their own evidence. Display choices never write mastery.

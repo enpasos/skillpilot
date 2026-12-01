@@ -271,7 +271,7 @@ try {
   await openMap(page, data.mathScopeId)
   const ordinaryNode = page.locator(`[data-entry-id="${data.ordinaryId}"]`)
   const examNode = page.locator(`[data-entry-id="${data.assessmentId}"]`)
-  await ordinaryNode.getByRole('img', { name: 'Aktives Lernziel' }).waitFor()
+  await ordinaryNode.getByRole('img', { name: 'Fachziel, aktiv', exact: true }).waitFor()
   assert.equal(await ordinaryNode.locator('.lucide-shield-check, .lucide-check').count(), 0)
   await examNode.getByTestId('learning-map-direct-evidence').locator('.lucide-check').waitFor()
   await unchangedMain(page)

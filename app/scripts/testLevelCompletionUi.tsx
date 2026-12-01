@@ -269,9 +269,9 @@ assert.match(emptyTreeHtml, /Keine Lernziele in dieser Ansicht/u)
 assert.doesNotMatch(emptyTreeHtml, /100 %|NaN|Infinity/u)
 
 const learningEntry: LearningMapEntry = { id: 'goal', title: 'Ziel', description: '', kind: 'goal', requires: [], position: { x: 0, y: 0 } }
-const renderMapRow = (progress: LearningEntryProgress, childCount = 0, activeLearningGoal = false) => renderToStaticMarkup(
+const renderMapRow = (progress: LearningEntryProgress, childCount = 0, activeLearningGoal = false, entry = learningEntry) => renderToStaticMarkup(
   <ReactFlowProvider>
-    <MapNode id={learningEntry.id} type="learningUnit" data={{ entry: learningEntry, language: 'de', childCount, progress, activeLearningGoal,
+    <MapNode id={entry.id} type="learningUnit" data={{ entry, language: 'de', childCount, progress, activeLearningGoal,
       ports: [], active: false, related: false, muted: false, onSelect() {}, onOpen() {} }}
       zIndex={0} dragging={false} selected={false} selectable={false} draggable={false} deletable={false}
       isConnectable={false} positionAbsoluteX={0} positionAbsoluteY={0} />
@@ -298,6 +298,19 @@ const clusterRow = renderMapRow({ total: 17, explicit: 4, implicit: 2, sectionTi
 assert.match(clusterRow, /6\/17 mit Nachweis/u)
 assert.match(clusterRow, /aria-description="4 direkt nachgewiesen, 2 fachlich angerechnet, 11 offen\. Geltungsbereich: E\.1"/u)
 assert.doesNotMatch(clusterRow, /learning-map-(?:credited|direct)-evidence/u, 'a cluster reports descendant results without assigning itself proof')
+// The mark of an open box shows what is to be done there and names kind and state; the meta line drops only "Fachziel".
+const kindMarks = [['goal', 'target', 'Fachziel'], ['motivation', 'signpost', 'Einstieg'], ['assessment', 'clipboard-list', 'Prüfung'],
+  ['memory', 'gallery-vertical-end', 'Lernkarten']] as const
+for (const [kind, icon, label] of kindMarks) {
+  const entry = { ...learningEntry, kind }
+  const open = renderMapRow({ total: 1, explicit: 0, implicit: 0 }, 0, false, entry)
+  assert.match(open, new RegExp(`class="lucide lucide-${icon}"`, 'u'), `an open ${kind} box shows its kind`)
+  assert.match(open, new RegExp(`role="img" aria-label="${label}, noch offen"`, 'u'))
+  const meta = /class="lum-node-meta"[^>]*>([^<]*)</u.exec(open)?.[1]
+  assert.equal(meta, kind === 'goal' ? '' : label, `the meta line of a ${kind} box`)
+  assert.match(renderMapRow({ total: 1, explicit: 0, implicit: 0 }, 0, true, entry), new RegExp(`aria-label="${label}, aktiv"[^]*lucide-send`, 'u'))
+  assert.match(renderMapRow({ total: 1, explicit: 1, implicit: 0 }, 0, false, entry), new RegExp(`aria-label="${label}, direkt nachgewiesen"[^]*lucide-check`, 'u'))
+}
 for (const reason of ['assessment', 'no_remaining_demand', 'preparation_waived'] as const) {
   const html = renderToStaticMarkup(<CompletionWaiverIcon waiver={{ reason, sectionTitle: { de: 'Physik' }, assessments: [] }} language="de" />)
   assert.ok(!html.includes('lucide-shield-check'))
@@ -328,6 +341,15 @@ try {
   assert.match(trainerTree, /width:50%/u, 'Trainer averages retain fractional progress')
   assert.doesNotMatch(trainerTree, /completion-tree-progress|completion-tree-waiver/u,
     'Learner completion overlays must never reinterpret trainer averages')
+  // The tree shows the same open marks; an opening is recognized by its semantic kind alone.
+  const kindGoals = { goal: {}, motivation: { semanticKind: 'orientation' }, assessment: { nodeKind: 'exam' }, memory: { nodeKind: 'memory' } } as const
+  for (const [kind, icon, label] of kindMarks) {
+    const leaf: UiGoal = { ...atom, ...kindGoals[kind] }
+    const row = renderToStaticMarkup(<LanguageProvider><CompetenceTree rootGoals={[leaf]} allGoals={new Map([[leaf.id, leaf]])}
+      getMastery={() => 0} plannedGoals={new Set()} onTogglePlan={() => undefined} onSelect={() => undefined} selectedId="" audience="learner"
+    /></LanguageProvider>)
+    assert.match(row, new RegExp(`class="lucide lucide-${icon}"[^>]*role="img" aria-label="${label}, noch offen"`, 'u'), `the tree's open ${kind} mark`)
+  }
 } finally {
   if (savedStorage) Object.defineProperty(globalThis, 'localStorage', savedStorage)
   else Reflect.deleteProperty(globalThis, 'localStorage')
