@@ -6,12 +6,15 @@ import com.skillpilot.backend.api.LevelCompletionResponse;
 import com.skillpilot.backend.completion.CompletionRouteChoices;
 import com.skillpilot.backend.landscape.LandscapeSummary;
 import com.skillpilot.backend.service.srs.SrsCardStepFacts;
+import com.skillpilot.backend.service.srs.UnitCheckStart;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
 import java.util.function.BiFunction;
+import org.springframework.http.HttpStatus;
+import org.springframework.web.server.ResponseStatusException;
 
 /** Publishes the same learner-facing unit and card choices to compatible coach adapters. */
 public final class CoachUnitProjection {
@@ -69,6 +72,8 @@ public final class CoachUnitProjection {
             "Status-only questions, pauses, explicit subject or goal requests, feedback or questions still owed "
                     + "for completed work and a completion route that owns navigation keep their priority. "
                     + "Never show, answer or rate card content in the chat.";
+    private static final String CHECK_COPY =
+            "copying its arguments unchanged and adding only the current learningSessionId";
     private static final String CARD_STEP_MOMENT =
             "Card step, at most once for each offerKey in this conversation: when teaching is about to start or "
                     + "continue (a normal learning start, a resume, or the learner's request to continue after a "
@@ -107,22 +112,45 @@ public final class CoachUnitProjection {
                     "arguments", arguments));
         }
         if (check) {
-            // The server derives the deck goal, the unit and the cards; the call names none of them.
+            // The server derives the deck goal and the cards; the call names the offered unit and
+            // revision so that a changed state never starts another check (issue #230).
+            Map<String, Object> arguments = new LinkedHashMap<>();
+            arguments.put("practiceScopeId", step.practiceScopeId());
+            arguments.put("expectedStateVersion", stateVersion);
             projected.put("checkAction", Map.of("tool", "start_skillpilot_verified_recall",
-                    "arguments", Map.of()));
+                    "arguments", arguments));
         }
         projected.put("instruction", cardStepInstruction(practice, check, propose, step.backendChooses()));
         return projected;
     }
 
+    /**
+     * The one start of the published unit card check for every coach lane (issue #230). The lane
+     * first binds the call to the revision of its offer; the service then refuses the check while an
+     * exam or a deck goal is active and, with {@code practiceScopeId}, starts only the check of that
+     * unit. A missing or changed check is a conflict: the coach reloads its context.
+     *
+     * @param practiceScopeId the unit of the published {@code checkAction}; {@code null} only for the
+     *        empty call of the Claude transition release, which starts the check published now
+     */
+    public UnitCheckStart startUnitCheck(String skillpilotId, String language, String practiceScopeId) {
+        UnitCheckStart unit = coachToolFacade.startVerifiedRecallUnitCheck(skillpilotId, language, practiceScopeId);
+        if (unit == null || unit.goalId() == null || unit.practiceScopeId() == null || unit.prompt() == null
+                || !unit.goalId().equals(unit.prompt().goalId())
+                || (practiceScopeId != null && !practiceScopeId.equals(unit.practiceScopeId()))) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "The published unit card check has changed.");
+        }
+        return unit;
+    }
+
     private static String cardStepInstruction(boolean practice, boolean check, boolean propose, boolean backendChooses) {
         String onRequest = check && !propose
-                ? " If the learner explicitly asks to check this unit's flashcards, call checkAction and follow the "
-                        + "Verified Recall workflow; do not propose the check yourself yet."
+                ? " If the learner explicitly asks to check this unit's flashcards, call checkAction, " + CHECK_COPY
+                        + ", and follow the Verified Recall workflow; do not propose the check yourself yet."
                 : "";
         String proposal = " The learner knew every card of this unit on at least two days: also propose the unit "
-                + "card check and call checkAction only after the learner agrees, then follow the Verified Recall "
-                + "workflow.";
+                + "card check and call checkAction only after the learner agrees, " + CHECK_COPY + ", then follow "
+                + "the Verified Recall workflow.";
         if (practice && backendChooses) {
             return CARD_STEP_MOMENT + "call practiceAction first, before the next goal's content or image, copying "
                     + "its arguments unchanged and adding only the current learningSessionId. Say only that dueCards "
@@ -139,8 +167,9 @@ public final class CoachUnitProjection {
         }
         if (propose) {
             return CARD_STEP_MOMENT + "first propose the unit card check: the learner knew every card of this unit on "
-                    + "at least two days and none is due. Call checkAction only after the learner agrees and follow the "
-                    + "Verified Recall workflow; otherwise continue with the active goal or next step of the context. "
+                    + "at least two days and none is due. Call checkAction only after the learner agrees, " + CHECK_COPY
+                    + ", and follow the Verified Recall workflow; otherwise continue with the active goal or next step "
+                    + "of the context. "
                     + CARD_STEP_PRIORITY;
         }
         return "No flashcards are due in the current learning context: continue without a card step." + onRequest;
