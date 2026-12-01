@@ -21,6 +21,16 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 1. Dezember 2026, 10:56 MEZ – Issue #230, Paket P3: der Kartenschritt startet nur, was angeboten wurde
+
+Fable 5.2 hat #230 analysiert: Der Coach kann Lernschritte starten, die das Backend nicht angeboten hat. Der Product Owner hat am 1. Dezember 2026 entschieden; unter anderem beginnt während einer Prüfung oder eines aktiven Decks keine Kartenarbeit der Einheit. Dieses Paket behebt Befund 4, den Kartenschritt; die Lernzielwahl (P1, P2, P4) folgt in einem eigenen PR.
+
+**Was sich ändert.** Die Kartenabfrage einer Einheit wird mit ihrer Einheit (`practiceScopeId`) und ihrem Stand (`expectedStateVersion`) angeboten und nur so gestartet, in Claude und ChatGPT über eine gemeinsame Startfunktion. Während einer Prüfung oder eines aktiven Decks beginnen keine Kartenabfrage und kein Kartenüben der Einheit. Ein veralteter Stand gibt `STALE_STATE`, eine andere Einheit `CONFLICT`. Der leere Aufruf bleibt für eine Fassung des Claude-Plugins erlaubt, mit einer festgehaltenen Abbaubedingung. In ChatGPT startet jetzt auch eine angebotene Übung für ein zweites Deck.
+
+**Nachweise.** Gebaut von Opus, unabhängig gelesen von einem zweiten Claude-Agenten („mit Änderungen übernehmen“, kein Fehler in der Sache; die vier Punkte sind umgesetzt). Neue Tests über den echten MCP-Handler und den Dienst; die vollständige Backend-Suite (3.413 Tests) lief bis auf Tests, die im verkleinerten Arbeitsbaum fehlende Dateien brauchen, grün; Claude- und OpenAI-Freigabeprüfungen bestehen.
+
+**Integration offen.** [PR #302](https://github.com/enpasos/skillpilot/pull/302).
+
 ## 1. Dezember 2026, 07:16 MEZ – Ein Kurs in zwei Sprachen: die Lineare Algebra auf Deutsch
 
 Der Product Owner wollte die Lineare Algebra als einen Kurs in zwei Sprachen, wie die Gymnasialfächer, mit deutschem Lernzielbuch, und den Umbau ohne Zwischenstände (30. November 2026). Dieses Paket bringt ihn vollständig: Deutsch in den Hauptfeldern, Englisch in den `*En`-Feldern, deutsche Bilder, deutsches Buch.

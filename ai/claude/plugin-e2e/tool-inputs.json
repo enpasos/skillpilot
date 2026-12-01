@@ -15,7 +15,7 @@
     "set_skillpilot_focus": { "required": ["clientRequestId", "expectedStateVersion", "goalIds", "learningSessionId"], "optional": ["language"] },
     "set_skillpilot_mastery": { "required": ["clientRequestId", "expectedStateVersion", "goalId", "learningSessionId"], "optional": ["earnedPoints", "evaluationCapability", "language"], "resultMarker": "savedGoalId" },
     "start_skillpilot_memory_practice": { "required": ["expectedStateVersion", "goalId", "learningSessionId"], "optional": ["language", "practiceScopeId"] },
-    "start_skillpilot_verified_recall": { "required": ["learningSessionId"], "optional": ["language"], "resultMarker": "batchCapability" },
+    "start_skillpilot_verified_recall": { "required": ["learningSessionId"], "optional": ["expectedStateVersion", "language", "practiceScopeId"], "resultMarker": "batchCapability" },
     "switch_skillpilot_learning_plan_subject": { "required": ["clientRequestId", "expectedStateVersion", "learningSessionId", "subject"], "optional": ["language"] }
   }
 }
