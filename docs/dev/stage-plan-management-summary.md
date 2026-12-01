@@ -21,6 +21,33 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 1. Dezember 2026, 11:14 MEZ – Hessen Physik E.1 bis E.3: Einstiege, Karten und Bilder des Piloten eingebaut
+
+Der Product Owner will Hessen Mathematik und Physik auf das Niveau des Kurses Lineare Algebra bringen; der Pilot sind die 13 Einheiten der Physik E.1 bis E.3. Lane A hat die Inhalte geschrieben, Codex hat sie unabhängig geprüft („mit Änderungen übernehmen“), Revision 2 setzt die Befunde um. Dieses Paket baut sie in Katalog und Sichten ein, ohne die Abschlussaufgaben schon freizugeben.
+
+**Was sich ändert.**
+- **Einstiege:** elf neue Einstiege für die Einheiten von E.1, E.2 und E.3, je mit Bild und beschreibendem Alternativtext, in den acht hessischen Physiksichten an erster Stelle ihrer Einheit; zusammen mit den zwei bestehenden hat jede der 13 Einheiten ihren Einstieg.
+- **Karten:** neun neue Karten für Ziele ohne Karte; das Deck der E-Phase wächst von 94 auf 103.
+- **Bewertung:** die gemeinsamen Regeln (sichtbarer Rechenweg, Querverweise, „Folgefehler kosten keine weiteren Punkte“) gelten auch für N7, N9, N11 und N14.
+- **Backend:** Übt jemand ein einzelnes Ziel gezielt, startet nur noch der Einstieg der Einheit, die das Ziel enthält.
+- **Anrechnung:** Eine Abschnittswahl von E.1 zählt jetzt 23 Positionen in der Sek II und 22 stufenübergreifend (vorher 20 und 19).
+
+**Zurückgehalten.** Die 13 Abschlussaufgaben (N4 bis N12, die neue K3-Ausgabe, N14 bis N16) stehen als `needs_review` und kommen erst nach der laufenden Prüfrunde von Codex in Katalog und Sichten; N1 bis N3 und N13 sind noch nicht platziert. Die Einheiten sind noch nicht im Sichtformat 1.4 erklärt, weil dessen Familienregel die GK/LK-Paare der hessischen Sichten ablehnt; das ist ein eigenes Paket.
+
+**Nachweise.** Bestehende Ziele ändern sich nur in drei Clustern (ihr `contains` nimmt die Einstiege auf), Teile A bis D, die Planungsfreigabe, die Registry V9 und veröffentlichte Verträge sind bytegleich. Der vollständige Export-Gate auf dem Zweig zeigt die Physik bei M7 (888 Ziele, 756 atomar); die Statusdateien sind daraus übernommen. Sichtenvalidierung, Einheiten, Graph, Minimalität, W1, Physikprojektion, Karten und rund 1.100 Backend-Tests in 16 Klassen sind grün.
+
+**Integration offen.** [PR #305](https://github.com/enpasos/skillpilot/pull/305).
+
+## 1. Dezember 2026, 10:56 MEZ – Issue #230, Paket P3: der Kartenschritt startet nur, was angeboten wurde
+
+Fable 5.2 hat #230 analysiert: Der Coach kann Lernschritte starten, die das Backend nicht angeboten hat. Der Product Owner hat am 1. Dezember 2026 entschieden; unter anderem beginnt während einer Prüfung oder eines aktiven Decks keine Kartenarbeit der Einheit. Dieses Paket behebt Befund 4, den Kartenschritt; die Lernzielwahl (P1, P2, P4) folgt in einem eigenen PR.
+
+**Was sich ändert.** Die Kartenabfrage einer Einheit wird mit ihrer Einheit (`practiceScopeId`) und ihrem Stand (`expectedStateVersion`) angeboten und nur so gestartet, in Claude und ChatGPT über eine gemeinsame Startfunktion. Während einer Prüfung oder eines aktiven Decks beginnen keine Kartenabfrage und kein Kartenüben der Einheit. Ein veralteter Stand gibt `STALE_STATE`, eine andere Einheit `CONFLICT`. Der leere Aufruf bleibt für eine Fassung des Claude-Plugins erlaubt, mit einer festgehaltenen Abbaubedingung. In ChatGPT startet jetzt auch eine angebotene Übung für ein zweites Deck.
+
+**Nachweise.** Gebaut von Opus, unabhängig gelesen von einem zweiten Claude-Agenten („mit Änderungen übernehmen“, kein Fehler in der Sache; die vier Punkte sind umgesetzt). Neue Tests über den echten MCP-Handler und den Dienst; die vollständige Backend-Suite (3.413 Tests) lief bis auf Tests, die im verkleinerten Arbeitsbaum fehlende Dateien brauchen, grün; Claude- und OpenAI-Freigabeprüfungen bestehen.
+
+**Integration offen.** [PR #302](https://github.com/enpasos/skillpilot/pull/302).
+
 ## 1. Dezember 2026, 07:16 MEZ – Ein Kurs in zwei Sprachen: die Lineare Algebra auf Deutsch
 
 Der Product Owner wollte die Lineare Algebra als einen Kurs in zwei Sprachen, wie die Gymnasialfächer, mit deutschem Lernzielbuch, und den Umbau ohne Zwischenstände (30. November 2026). Dieses Paket bringt ihn vollständig: Deutsch in den Hauptfeldern, Englisch in den `*En`-Feldern, deutsche Bilder, deutsches Buch.
@@ -35,7 +62,7 @@ Der Product Owner wollte die Lineare Algebra als einen Kurs in zwei Sprachen, wi
 
 **Für den Product Owner.** Die deutschen Bilddateien stehen auf `pilot`, auch bei den zwölf SVG, deren englische Fassung er freigegeben hat (`released`): eine Freigabe bindet die geprüften Bytes und geht nicht auf andere Dateien über.
 
-**Integration offen.** [PR #297](https://github.com/enpasos/skillpilot/pull/297).
+**Integration abgeschlossen.** [PR #297](https://github.com/enpasos/skillpilot/pull/297) kam am 1. Dezember 2026 um 07:35 MEZ über den Merge-Commit `8940c00a3b` (geprüfter Kopf `9633a5b915`) auf `main`. Die Läufe auf den einzelnen Merges wurden abgebrochen, weil spätere Merges sie ablösten; der vollständige CI-Lauf [46616338690](https://github.com/enpasos/skillpilot/actions/runs/46616338690) auf `722acd0a8a`, der diesen Merge enthält, war um 11:33 MEZ grün (41 Jobs erfolgreich, 5 übersprungen).
 
 ## 1. Dezember 2026, 06:50 MEZ – Hessen E.1 bis E.3: 20 Mechanikbilder ersetzt
 
@@ -61,7 +88,7 @@ Der Product Owner hat am 30. November 2026 entschieden, dass Einheiten zum hessi
 
 **Nachweise.** Gebaut von Opus. Codex hat dreimal unabhängig geprüft: erst „überarbeiten“, dann zweimal „mit Änderungen übernehmen“; alle Befunde sind geschlossen bis auf einen Randfall, der nur in künstlichen Beispielen auftritt: Vorbereitungen, die nur in einer Erweiterung liegen, beim Zusammenführen von GK und LK in dieser Erweiterung halten ([Issue #288](https://github.com/enpasos/skillpilot/issues/288)). Alle 380 bisherigen Karten und Bäume sind bytegleich, die 387 Sichten des Katalogs haben 0 Fehler.
 
-**Integration offen.** [PR #292](https://github.com/enpasos/skillpilot/pull/292).
+**Integration abgeschlossen.** [PR #292](https://github.com/enpasos/skillpilot/pull/292) kam am 1. Dezember 2026 um 06:06 MEZ über den Merge-Commit `7b03e2342f` (geprüfter Kopf `c5dce1c924`) auf `main`. Die Läufe auf den einzelnen Merges wurden abgebrochen, weil spätere Merges sie ablösten; der vollständige CI-Lauf [46616338690](https://github.com/enpasos/skillpilot/actions/runs/46616338690) auf `722acd0a8a`, der diesen Merge enthält, war um 11:33 MEZ grün (41 Jobs erfolgreich, 5 übersprungen).
 
 ## 1. Dezember 2026, 05:29 MEZ – Kürzere CI, Schritt 2: die Fokusstufe im Schattenbetrieb
 
@@ -76,7 +103,7 @@ Der Product Owner hat die zweistufige CI am 30. November 2026 begrüßt und die 
 
 **Nachweise.** Gebaut von Codex (Commit `e8bac8a3a2`, unverändert übernommen). Lokal bestehen `test_ci_route.py` (6 Tests) und die Workflow-Tests `ci_tiers`, `plugin_ci_workflows` und `oauth_client_auth_ci` (29 von 29); alle 16 Workflows sind gültiges YAML. Die Laufzeit der Fokusstufe auf GitHub misst erst der Schattenlauf.
 
-**Integration offen.** [PR #290](https://github.com/enpasos/skillpilot/pull/290).
+**Integration abgeschlossen.** [PR #290](https://github.com/enpasos/skillpilot/pull/290) kam am 1. Dezember 2026 um 05:41 MEZ über den Merge-Commit `c9f0ce3f02` (geprüfter Kopf `5096f87562`) auf `main`. Die Läufe auf den einzelnen Merges wurden abgebrochen, weil spätere Merges sie ablösten; der vollständige CI-Lauf [46616338690](https://github.com/enpasos/skillpilot/actions/runs/46616338690) auf `722acd0a8a`, der diesen Merge enthält, war um 11:33 MEZ grün (41 Jobs erfolgreich, 5 übersprungen).
 
 ## 1. Dezember 2026, 05:26 MEZ – Ein Kurs in zwei Sprachen, Paket D: das Lernzielbuch der Linearen Algebra in zwei Ausgaben
 
@@ -90,7 +117,7 @@ Der Product Owner will die Lineare Algebra als einen Kurs in zwei Sprachen, wie 
 
 **Nachweise.** Gebaut von Opus. Eine unabhängige Codex-Prüfung urteilte „mit Änderungen übernehmen“; alle sechs Befunde sind umgesetzt. In der Prüfung blieben das englische Buchmodell und die fünf Gymnasialbücher bytegleich. Beim Zusammenführen mit #286 entfiel der eigene QS-Schlüssel je Bild-URL zugunsten der gemergten Regel je Sprache; danach bestehen lokal die Typprüfung und die Modell-, Renderer-, Laufzeit- und Oberflächentests des Buchs, den vollständigen Buchbau prüft die CI.
 
-**Integration offen.** [PR #289](https://github.com/enpasos/skillpilot/pull/289).
+**Integration abgeschlossen.** [PR #289](https://github.com/enpasos/skillpilot/pull/289) kam am 1. Dezember 2026 um 05:39 MEZ über den Merge-Commit `da26476142` (geprüfter Kopf `c0bcc17810`) auf `main`. Die Läufe auf den einzelnen Merges wurden abgebrochen, weil spätere Merges sie ablösten; der vollständige CI-Lauf [46616338690](https://github.com/enpasos/skillpilot/actions/runs/46616338690) auf `722acd0a8a`, der diesen Merge enthält, war um 11:33 MEZ grün (41 Jobs erfolgreich, 5 übersprungen).
 
 ## 1. Dezember 2026, 00:16 MEZ – Kurs Lineare Algebra: Teil I nach der deutschen Prüfung im Englischen berichtigt
 
@@ -102,7 +129,7 @@ Die unabhängige Prüfung des deutschen Teils I (Codex, 30. November 2026) fand 
 
 **Nachweise.** Gebaut von Opus nach Codex' Befunden und der berichtigten deutschen Fassung. Die Formeln jedes englischen Texts gleichen denen der deutschen Fassung (1.050 Paare, 0 Abweichungen). Es bestehen `validate_schemas.py`, `check_course_formulas.py`, `check_exam_pass_marks.py`, `test:learning-unit-contracts`, der Lernzielbuch-Modelltest, `test:course-formula-rendering` und die Bild-Asset-Prüfung.
 
-**Integration offen.** [PR #287](https://github.com/enpasos/skillpilot/pull/287).
+**Integration abgeschlossen.** [PR #287](https://github.com/enpasos/skillpilot/pull/287) kam am 1. Dezember 2026 um 05:20 MEZ über den Merge-Commit `4cf670d98b` (geprüfter Kopf `fb0c9e4431`) auf `main`. Die Läufe auf den einzelnen Merges wurden abgebrochen, weil spätere Merges sie ablösten; der vollständige CI-Lauf [46616338690](https://github.com/enpasos/skillpilot/actions/runs/46616338690) auf `722acd0a8a`, der diesen Merge enthält, war um 11:33 MEZ grün (41 Jobs erfolgreich, 5 übersprungen).
 
 ## 1. Dezember 2026, 00:12 MEZ – Ein Kurs in zwei Sprachen, Paket B: der Coach bekommt den Text der Sitzungssprache
 
@@ -116,7 +143,7 @@ Der Product Owner wünschte am 30. November 2026 eine echt deutschsprachige Fass
 
 **Nachweise.** Gebaut von Opus nach Fables Konzept; eine unabhängige Codex-Prüfung verlangte sechs Änderungen, alle eingearbeitet. Es bestehen 2.194 Backend-Tests, `test:two-languages` mit Negativtests, `test:learning-unit-contracts`, der Lernzielbuch-Modelltest, die Bild-Asset-Prüfung, `validate_schemas.py` und die Paketprüfungen.
 
-**Integration offen.** [PR #286](https://github.com/enpasos/skillpilot/pull/286).
+**Integration abgeschlossen.** [PR #286](https://github.com/enpasos/skillpilot/pull/286) kam am 1. Dezember 2026 um 05:19 MEZ über den Merge-Commit `29ff63d7fd` (geprüfter Kopf `b23a23e8e9`) auf `main`. Die Läufe auf den einzelnen Merges wurden abgebrochen, weil spätere Merges sie ablösten; der vollständige CI-Lauf [46616338690](https://github.com/enpasos/skillpilot/actions/runs/46616338690) auf `722acd0a8a`, der diesen Merge enthält, war um 11:33 MEZ grün (41 Jobs erfolgreich, 5 übersprungen).
 
 ## 30. November 2026, 23:53 MEZ – Hessen auf das Niveau des Kurses: Entscheidungen und zielweise gelesene W1-Belege
 
@@ -133,7 +160,7 @@ Der Product Owner will Hessen Mathematik und Physik „in jeder Hinsicht“ auf 
 
 **Nachweise.** Gebaut von Opus nach Fables Spezifikation; eine unabhängige Codex-Prüfung verlangte Änderungen (Nachfolgebeleg genau dieses Übergangs, Zeugenkanten, Normalisierungsdrift, zwei Prüfprogramme mit Live-Hashes), alle eingearbeitet. `testPhysicsGoalBookInputs.ts` besteht mit allen Kontrollen, darunter ein neues Physik-Ziel mit Aufgabe und Platzierung. Offen und vorgemerkt: Die 51 CQR-104-Kennzahlen der Unterstufen-Routen bleiben an den Beleg gebunden; das betrifft erst neue Unterstufenziele.
 
-**Integration offen.** [PR #285](https://github.com/enpasos/skillpilot/pull/285).
+**Integration abgeschlossen.** [PR #285](https://github.com/enpasos/skillpilot/pull/285) kam am 1. Dezember 2026 um 05:15 MEZ über den Merge-Commit `b6e6ae20d2` (geprüfter Kopf `0c2bb3889e`) auf `main`. Die Läufe auf den einzelnen Merges wurden abgebrochen, weil spätere Merges sie ablösten; der vollständige CI-Lauf [46616338690](https://github.com/enpasos/skillpilot/actions/runs/46616338690) auf `722acd0a8a`, der diesen Merge enthält, war um 11:33 MEZ grün (41 Jobs erfolgreich, 5 übersprungen).
 
 ## 30. November 2026, 23:28 MEZ – Kürzere CI, Schritt 1: jeder Backend-Fall einmal, kleinere Checkouts
 
@@ -147,7 +174,7 @@ Die Abschlüsse von #282 sind in diesem PR nachgetragen.
 
 **Nachweise.** Gebaut von Codex (Pakete A1 und A3 vom 27. November, auf den aktuellen Stand gebracht). Lokal bestanden 58 ausgeführte Stichproben aus beiden Teilen, die Produktprüfungen der vier verkleinerten Checkouts, Actionlint, elf Workflowprüfungen, sieben Prüfungen der Plattenreserve und 27 Prüfungen des Gradle-Aufrufs. Die Zeitersparnis misst der gehostete Lauf dieses PR.
 
-**Integration offen.** [PR #284](https://github.com/enpasos/skillpilot/pull/284).
+**Integration abgeschlossen.** [PR #284](https://github.com/enpasos/skillpilot/pull/284) kam am 1. Dezember 2026 um 05:18 MEZ über den Merge-Commit `3794153a4f` (geprüfter Kopf `0b5970b9cd`) auf `main`. Die Läufe auf den einzelnen Merges wurden abgebrochen, weil spätere Merges sie ablösten; der vollständige CI-Lauf [46616338690](https://github.com/enpasos/skillpilot/actions/runs/46616338690) auf `722acd0a8a`, der diesen Merge enthält, war um 11:33 MEZ grün (41 Jobs erfolgreich, 5 übersprungen).
 
 ## 30. November 2026, 22:50 MEZ – Lernkarte und Baum: das Zeichen eines offenen Ziels zeigt, was zu tun ist
 
@@ -160,7 +187,7 @@ Der Product Owner fragte, ob Zielarten Icons bekommen sollen, weil die Art bishe
 
 **Nachweise.** Gebaut hat Opus nach Fables Vorschlag (`app/src/components/goalKindMarks.ts`, 15 Dateien). Es bestehen Lint, Typprüfung, `test:level-completion`, `test:level-completion-browser` und alle Skripte von `test:learner-map`; je Art prüft `testLevelCompletionUi.tsx` Karte und Baum. Claude hat es dem Product Owner lokal zur Ansicht gestartet.
 
-**Integration offen.** [PR #283](https://github.com/enpasos/skillpilot/pull/283).
+**Integration abgeschlossen.** [PR #283](https://github.com/enpasos/skillpilot/pull/283) kam am 1. Dezember 2026 um 05:07 MEZ über den Merge-Commit `67081e31dc` (geprüfter Kopf `f3d61e4cbb`) auf `main`. Die Läufe auf den einzelnen Merges wurden abgebrochen, weil spätere Merges sie ablösten; der vollständige CI-Lauf [46616338690](https://github.com/enpasos/skillpilot/actions/runs/46616338690) auf `722acd0a8a`, der diesen Merge enthält, war um 11:33 MEZ grün (41 Jobs erfolgreich, 5 übersprungen).
 
 ## 30. November 2026, 20:30 MEZ – Kurs Lineare Algebra: Prüfung von Teil III freigegeben, Bilder für Teil III, stabiler Backend-Test
 

@@ -13,7 +13,11 @@ import type { SkillLandscape } from '../src/landscapeTypes'
 import { nativeMapIds as id, nativeMapLandscapes, nativeMapProfile } from './fixtures/nativeLearningMapData'
 import { readUnitMapMaterials } from './lib/unitLearningMaterialCatalog'
 
+// The fixture below stands in for E.2 with one goal on the real E.2 node. The real E.2 and its children
+// have their own openings and materials since the pilot integration (1 Dec 2026); they would turn that
+// one-goal section into a unit, so this E.1 regression serves the E.1 materials only.
 const materials = readUnitMapMaterials(fileURLToPath(new URL('../../curricula/', import.meta.url)))
+  .filter(item => !item.unit.compositionNodeId.startsWith('physics-e2-'))
 // The shipped E.1 parent material names no closing exam since the mixed exam "Bewegungsanalyse und
 // freier Fall" was retired for all Länder (25 Nov 2026). The map still supports a unit material that
 // names an exam placed on another board. This regression keeps that path covered: it adds a
@@ -97,10 +101,25 @@ function monitorBoard(dialog: Locator) {
   }, LEARNER_UI_REFRESH_EVENT)
 }
 
+/**
+ * Two map controls move the camera in later animation frames that they request during the action:
+ * "Diese Ebene einpassen" calls fitView, which @xyflow/react 12 applies in the next frame when the nodes are
+ * unchanged, and centering a search result runs two frames after the selection. Frames run their callbacks in
+ * order, so after two more frames the camera has arrived and a later zoom or camera reading cannot be overtaken.
+ */
+async function cameraSettled(page: Page) {
+  await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
+}
+
+async function fitLevel(dialog: Locator) {
+  await dialog.getByRole('button', { name: 'Diese Ebene einpassen', exact: true }).click()
+  await cameraSettled(dialog.page())
+}
+
 async function checkTabReturn(page: Page, dialog: Locator, phaseScope: string) {
   const board = dialog.locator(`.lum-canvas[data-scope-id="${phaseScope}"][aria-busy="false"]`)
   await board.waitFor()
-  await dialog.getByRole('button', { name: 'Diese Ebene einpassen', exact: true }).click()
+  await fitLevel(dialog)
   await dialog.getByRole('button', { name: 'Karte verkleinern', exact: true }).click()
   const arrowSelector = '.react-flow__edge:has(path.react-flow__edge-path)'
   const arrows = board.locator(arrowSelector)
@@ -187,7 +206,7 @@ async function centerGoal(dialog: Locator, title: string) {
   const search = dialog.getByRole('textbox', { name: 'In dieser Ebene suchen' })
   if (await search.count() === 0) {
     // Small overview/child boards intentionally omit search; use their visible fit control.
-    await dialog.getByRole('button', { name: 'Diese Ebene einpassen', exact: true }).click()
+    await fitLevel(dialog)
     await dialog.locator('.lum-node-main').filter({ hasText: title }).first().waitFor()
     return
   }
@@ -195,6 +214,7 @@ async function centerGoal(dialog: Locator, title: string) {
   await search.fill(title)
   await dialog.getByRole('option').first().waitFor()
   await search.press('Enter')
+  await cameraSettled(dialog.page())
 }
 
 async function checkProjectionGraph(page: Page, dialog: Locator, releaseDeck: () => void, updateProgress: () => void,
@@ -252,7 +272,7 @@ async function checkProjectionGraph(page: Page, dialog: Locator, releaseDeck: ()
     assert.equal(await camera(), chosenCamera, 'reopening the previously closed map preserves the learner camera rather than reframing its selected assessment')
   }
   const count = graph.locator('[data-entry-kind="assessment"]')
-  await dialog.getByRole('button', { name: 'Diese Ebene einpassen', exact: true }).click()
+  await fitLevel(dialog)
   await page.waitForFunction(() => document.querySelectorAll('.lum-flow [data-entry-kind="assessment"]').length === 6)
   assert.equal(await count.count(), 6)
   assert(await count.evaluateAll(nodes => nodes.every(node => getComputedStyle(node).opacity === '1')),
@@ -299,15 +319,16 @@ async function checkNestedProjectionGraph(page: Page, dialog: Locator, releaseDe
   const parent = dialog.locator(`.lum-canvas[data-scope-id="${parentScope}"][aria-busy="false"]`)
   const camera = () => dialog.locator('.react-flow__viewport').evaluate(element => (element as HTMLElement).style.transform)
   const children = [
-    { id: 'physics-e1-uniform-motion', title: 'Gleichförmige Bewegung', assessments: [requiredAssessmentIds[0]] },
+    // Since the pilot integration (1 Dec 2026) part A stands beside part D at the end of U2, so U1 has no task of its own.
+    { id: 'physics-e1-uniform-motion', title: 'Gleichförmige Bewegung', assessments: [] as string[] },
     { id: 'physics-e1-accelerated-and-free-fall', title: 'Freier Fall schwerer Kugeln',
-      assessments: [requiredAssessmentIds[3], 'f41e4e30-794e-5ce4-ba5e-cc72712cd691'] },
+      assessments: [requiredAssessmentIds[3], requiredAssessmentIds[0], 'f41e4e30-794e-5ce4-ba5e-cc72712cd691'] },
     { id: 'physics-e1-air-and-vacuum', title: 'Kugel und Feder, Luft und Vakuum', assessments: [requiredAssessmentIds[2]] },
     { id: 'physics-e1-two-motions', title: 'Zwei Bewegungen zugleich',
       assessments: [requiredAssessmentIds[1], horizontalThrowAdditionalAssessmentId] },
   ]
   await parent.waitFor()
-  await dialog.getByRole('button', { name: 'Diese Ebene einpassen', exact: true }).click()
+  await fitLevel(dialog)
   await page.waitForFunction(() => document.querySelectorAll('.lum-flow [data-entry-kind="unit"]').length === 4)
   assert.deepEqual((await parent.locator('[data-entry-kind="unit"]').evaluateAll(nodes =>
     nodes.map(node => node.getAttribute('data-entry-id')))).sort(),
@@ -341,7 +362,7 @@ async function checkNestedProjectionGraph(page: Page, dialog: Locator, releaseDe
     await unit.getByRole('button', { name: `In ${child.title} hineinzoomen`, exact: true }).press('Enter')
     const board = dialog.locator(`.lum-canvas[data-scope-id="${scopeId}"][aria-busy="false"]`)
     await board.waitFor()
-    await dialog.getByRole('button', { name: 'Diese Ebene einpassen', exact: true }).click()
+    await fitLevel(dialog)
     await page.waitForFunction(count => document.querySelectorAll('.lum-flow [data-entry-kind="assessment"]').length === count,
       child.assessments.length)
     const leaves = board.locator('[data-entry-kind="assessment"]')
@@ -349,6 +370,11 @@ async function checkNestedProjectionGraph(page: Page, dialog: Locator, releaseDe
     assert.deepEqual(ids.sort(), [...child.assessments].sort(), `${child.id}: exact declared assessment membership`)
     observed.push(...ids)
     await board.locator(`[data-entry-id="${memoryId}"]`).waitFor()
+    if (child.assessments.length === 0) {
+      await dialog.getByRole('button', { name: 'Eine Ebene auftauchen', exact: true }).click()
+      await parent.waitFor()
+      continue
+    }
     const selectedAssessment = child.assessments.at(-1)!
     await centerGoal(dialog, canonical.goals.find(goal => goal.id === selectedAssessment)!.title)
     await board.locator(`[data-entry-id="${selectedAssessment}"] .lum-node-main`).press('Enter')
@@ -624,8 +650,12 @@ try {
       await dialog.getByRole('button', { name: 'Eine Ebene auftauchen', exact: true }).click()
       await checkTabReturn(page, dialog, `composition:${dataView.viewId}:structure:physics-e-phase`)
       await dialog.locator(`[data-entry-id="${dataTopic}"] .lum-node-open`).press('Enter')
-      await dialog.locator(`.lum-canvas[data-scope-id="${dataTopic}"][aria-busy="false"]`).waitFor()
+      const topicBoard = dialog.locator(`.lum-canvas[data-scope-id="${dataTopic}"][aria-busy="false"]`)
+      await topicBoard.waitFor()
       releaseDeck()
+      // The released deck adds its node and lays the E.1 board out anew. Its nodes appear before its camera
+      // is placed, and the map ignores a zoom-in pressed in between, so zoom only once the deck sits on the ready board.
+      await topicBoard.locator(`[data-entry-id="${memoryId}"]`).waitFor()
       const nestedScope = `composition:${dataView.viewId}:structure:physics-e1-accelerated-and-free-fall`
       const title = 'Freier Fall schwerer Kugeln'
       await centerGoal(dialog, title)

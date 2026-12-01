@@ -54,6 +54,9 @@ jobs:
         with:
           distribution: corretto
           java-version-file: .java-version
+          # The package conformance test builds the backend with Gradle; cached dependencies keep a
+          # short outage of Maven Central or the Gradle Plugin Portal from failing it (1 Dec 2026).
+          cache: gradle
       - name: Use exact production Corretto build
         run: |
           set -euo pipefail

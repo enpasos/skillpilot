@@ -340,12 +340,22 @@ test('all declared atlas views compile with the real cross-subject goal universe
 // The all-view measurement and its mutations test scope and timing contracts,
 // while the independent K4 markers establish the task's subject adequacy.
 test('reviewed arrow consumer successor retains the exact A2 cohort and rejects unreviewed changes', async () => {
-  const {buildPhysicsArrowConsumerSuccessor, w1ArrowConsumerIds} = await import('./physics_arrow_route_validation')
+  const {buildPhysicsArrowConsumerSuccessor, w1ArrowConsumerIds, heP1ArrowConsumerIds} = await import('./physics_arrow_route_validation')
   const ledger = readJson('curricula/DE/Gymnasium/quality/release-model/physik.semantic-kinds.json')
   const result = buildPhysicsArrowConsumerSuccessor(root, landscapes, ledger)
   assert.equal(result.predecessorConsumerGoalIds.length, 24)
-  assert.equal(result.consumerGoalIds.length, 28)
+  // 24 of A2, four of the W1 cut and, once released into the catalog, the closing tasks N7 and N16 of the
+  // Hessian pilot (1 Dec 2026); they enter together.
+  const pilotPresent = heP1ArrowConsumerIds.filter(id => landscapes.some(landscape => landscape.goals.some(goal => goal.id === id)))
+  assert([0, heP1ArrowConsumerIds.length].includes(pilotPresent.length))
+  assert.equal(result.consumerGoalIds.length, 28 + pilotPresent.length)
   assert.deepEqual(result.addedGoalIds, w1ArrowConsumerIds)
+  assert.deepEqual(result.heP1AddedGoalIds, pilotPresent)
+  if (pilotPresent.length) {
+    const withoutPilot = structuredClone(ledger)
+    withoutPilot.decisions = withoutPilot.decisions.filter((row: any) => row.goalId !== heP1ArrowConsumerIds[0])
+    assert.throws(() => buildPhysicsArrowConsumerSuccessor(root, landscapes, withoutPilot), /Current arrow consumer set/)
+  }
   const missing = structuredClone(ledger)
   missing.decisions = missing.decisions.filter((row: any) => row.goalId !== w1ArrowConsumerIds[0])
   assert.throws(() => buildPhysicsArrowConsumerSuccessor(root, landscapes, missing), /Current arrow consumer set/)

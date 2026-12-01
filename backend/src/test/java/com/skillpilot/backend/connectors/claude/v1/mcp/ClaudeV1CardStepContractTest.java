@@ -115,15 +115,17 @@ class ClaudeV1CardStepContractTest {
                 .containsEntry("proposeCheck", false).containsEntry("offerKey", "cs-1234");
         assertThat(step.get("practiceAction")).isEqualTo(Map.of("tool", ClaudeV1Contract.TOOL_START_MEMORY_PRACTICE,
                 "arguments", Map.of("goalId", DECK, "practiceScopeId", UNIT, "expectedStateVersion", STATE_VERSION)));
+        // Issue #230: the check names its unit and revision, as the ChatGPT lane always did.
         assertThat(step.get("checkAction")).isEqualTo(Map.of("tool", ClaudeV1Contract.TOOL_START_VERIFIED_RECALL,
-                "arguments", Map.of()));
+                "arguments", Map.of("practiceScopeId", UNIT, "expectedStateVersion", STATE_VERSION)));
         assertThat(step.get("instruction").toString())
                 .contains("at most once for each offerKey", "normal learning start", "a resume",
                         "continue after a completed goal", "call practiceAction first",
                         "before the next goal's content or image", "copying its arguments unchanged",
                         "Status-only questions, pauses, explicit subject or goal requests",
                         "feedback or questions still owed", "completion route", "Never show, answer or rate card content",
-                        "explicitly asks to check this unit's flashcards", "do not propose the check yourself yet")
+                        "explicitly asks to check this unit's flashcards", "do not propose the check yourself yet",
+                        "call checkAction, copying its arguments unchanged")
                 .doesNotContain("first option");
     }
 
@@ -178,11 +180,12 @@ class ClaudeV1CardStepContractTest {
     }
 
     @Test
-    void outsideAnActiveMemoryGoalRecallStartsTheServerChosenUnitCheckBoundToItsUnit() throws Exception {
-        when(coachToolFacade.startVerifiedRecallUnitCheck(learnerId, "de"))
+    void outsideAnActiveMemoryGoalRecallStartsThePublishedUnitCheckBoundToItsUnit() throws Exception {
+        when(coachToolFacade.startVerifiedRecallUnitCheck(learnerId, "de", UNIT))
                 .thenReturn(new UnitCheckStart(DECK, UNIT, prompt("ready", CARDS, null)));
 
-        McpSchema.CallToolResult started = call(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL, Map.of("language", "de"));
+        McpSchema.CallToolResult started = call(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL, Map.of(
+                "practiceScopeId", UNIT, "expectedStateVersion", STATE_VERSION, "language", "de"));
 
         assertThat(started.isError()).isFalse();
         Map<String, Object> batch = payload(started);
@@ -241,6 +244,74 @@ class ClaudeV1CardStepContractTest {
         verify(coachToolFacade, never()).setActiveGoal(any(), any());
     }
 
+    /** Issue #230: the published check is bound to its revision and unit; a changed state starts no other check. */
+    @Test
+    void aBoundUnitCheckRefusesAStaleRevisionAnIncompleteCopyAndAnotherUnit() throws Exception {
+        McpSchema.CallToolResult stale = call(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL, Map.of(
+                "practiceScopeId", UNIT, "expectedStateVersion", STATE_VERSION - 1, "language", "de"));
+        assertThat(stale.isError()).isTrue();
+        assertThat(payload(stale)).containsEntry("errorCode", "STALE_STATE");
+        // Unit and revision travel together, as checkAction publishes them.
+        for (Map<String, Object> half : List.<Map<String, Object>>of(Map.of("practiceScopeId", UNIT),
+                Map.of("expectedStateVersion", STATE_VERSION))) {
+            McpSchema.CallToolResult incomplete = call(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL, half);
+            assertThat(incomplete.isError()).isTrue();
+            assertThat(payload(incomplete)).containsEntry("errorCode", "INVALID_INPUT");
+        }
+        verify(coachToolFacade, never()).startVerifiedRecallUnitCheck(any(), any(), any());
+        verify(coachToolFacade, never()).getLearnerState(learnerId);
+
+        // The service refuses another unit; a start that issues another unit than the published one is refused too.
+        when(coachToolFacade.startVerifiedRecallUnitCheck(learnerId, "de", "other-unit")).thenThrow(
+                new ResponseStatusException(HttpStatus.CONFLICT, "Not the check of the current card context"));
+        when(coachToolFacade.startVerifiedRecallUnitCheck(learnerId, "de", UNIT))
+                .thenReturn(new UnitCheckStart(DECK, "other-unit", prompt("ready", CARDS, null)));
+        for (String scope : List.of("other-unit", UNIT)) {
+            McpSchema.CallToolResult conflict = call(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL, Map.of(
+                    "practiceScopeId", scope, "expectedStateVersion", STATE_VERSION, "language", "de"));
+            assertThat(conflict.isError()).as(scope).isTrue();
+            assertThat(payload(conflict)).containsEntry("errorCode", "CONFLICT");
+            assertThat(payload(conflict).toString()).contains("cardStep.checkAction", "exam or a deck goal");
+        }
+        verify(coachToolFacade, never()).startVerifiedRecallBatch(any(), any(), any());
+    }
+
+    /**
+     * With an active deck goal the empty call keeps checking the whole deck; a bound unit check is the
+     * service's to refuse (Product Owner, 1 December 2026: no unit card check while a deck goal is active).
+     */
+    @Test
+    void withAnActiveDeckGoalTheEmptyCallChecksTheDeckAndABoundUnitCheckIsRefused() throws Exception {
+        when(coachToolFacade.getLearnerState(learnerId)).thenReturn(state(goal(DECK, "memory")));
+        when(coachToolFacade.startVerifiedRecallBatch(learnerId, "de", DECK)).thenReturn(prompt("ready", CARDS, null));
+        when(coachToolFacade.startVerifiedRecallUnitCheck(learnerId, "de", UNIT)).thenThrow(
+                new ResponseStatusException(HttpStatus.CONFLICT, "No unit card check starts while an exam or a deck goal is active."));
+
+        Map<String, Object> deck = payload(call(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL, Map.of("language", "de")));
+        var claim = capabilityService.verifyRecallBatchCapability(
+                (String) deck.get("batchCapability"), connectionId, DECK, STATE_VERSION);
+        assertThat(claim.practiceScopeId()).as("the deck goal's own check has no unit").isNull();
+
+        McpSchema.CallToolResult unit = call(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL, Map.of(
+                "practiceScopeId", UNIT, "expectedStateVersion", STATE_VERSION, "language", "de"));
+        assertThat(unit.isError()).isTrue();
+        assertThat(payload(unit)).containsEntry("errorCode", "CONFLICT");
+        verify(coachToolFacade).startVerifiedRecallBatch(learnerId, "de", DECK);
+    }
+
+    /** Transition release (issue #230): an empty call still starts the unit check the current state publishes. */
+    @Test
+    void forOneReleaseAnEmptyCallStartsTheCheckPublishedNow() throws Exception {
+        when(coachToolFacade.startVerifiedRecallUnitCheck(learnerId, "de", null))
+                .thenReturn(new UnitCheckStart(DECK, UNIT, prompt("ready", CARDS, null)));
+
+        Map<String, Object> batch = payload(call(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL, Map.of("language", "de")));
+
+        assertThat(capabilityService.verifyRecallBatchCapability((String) batch.get("batchCapability"), connectionId,
+                null, STATE_VERSION).practiceScopeId()).isEqualTo(UNIT);
+        verify(coachToolFacade, never()).startVerifiedRecallBatch(any(), any(), any());
+    }
+
     @Test
     void anEnglishSessionKeepsItsRecallBatchAndInstructionsInEnglishWhenTheLanguageIsOmittedOrConflicting()
             throws Exception {
@@ -249,11 +320,12 @@ class ClaudeV1CardStepContractTest {
                 english, "unused", List.of(
                         new SimpleGrantedAuthority("SCOPE_" + ClaudeV1Contract.SCOPE_READ),
                         new SimpleGrantedAuthority("SCOPE_" + ClaudeV1Contract.SCOPE_WRITE))));
-        when(coachToolFacade.startVerifiedRecallUnitCheck(learnerId, "en"))
+        when(coachToolFacade.startVerifiedRecallUnitCheck(learnerId, "en", UNIT))
                 .thenReturn(new UnitCheckStart(DECK, UNIT, prompt("ready", CARDS, null)));
 
         // Omitted language: the batch starts in the session language.
-        Map<String, Object> batch = payload(callIn(english, ClaudeV1Contract.TOOL_START_VERIFIED_RECALL, Map.of()));
+        Map<String, Object> batch = payload(callIn(english, ClaudeV1Contract.TOOL_START_VERIFIED_RECALL,
+                Map.of("practiceScopeId", UNIT, "expectedStateVersion", STATE_VERSION)));
         assertThat(batch).containsEntry("status", "ready");
 
         // A conflicting language cannot split the batch across deck editions.
@@ -285,7 +357,7 @@ class ClaudeV1CardStepContractTest {
                 "language", "de"));
         assertThat(recorded.isError()).as("%s", recorded.content()).isFalse();
         assertThat(payload(recorded).get("next").toString()).contains("do not announce a continuation tomorrow");
-        verify(coachToolFacade, never()).startVerifiedRecallUnitCheck(learnerId, "de");
+        verify(coachToolFacade, never()).startVerifiedRecallUnitCheck(eq(learnerId), eq("de"), any());
         verify(coachToolFacade, never()).getVerifiedRecallAnswersBatch(eq(learnerId), eq("de"),
                 any(VerifiedRecallBatchAnswerRequest.class), any());
         verify(coachToolFacade, never()).recordVerifiedRecallResultsBatch(eq(learnerId), eq("de"),
@@ -302,7 +374,7 @@ class ClaudeV1CardStepContractTest {
 
     @Test
     void withoutAPublishedUnitCheckTheStartIsAConflictAndAMemoryGoalBatchNeedsItsGoal() throws Exception {
-        when(coachToolFacade.startVerifiedRecallUnitCheck(learnerId, "de")).thenThrow(
+        when(coachToolFacade.startVerifiedRecallUnitCheck(eq(learnerId), eq("de"), any())).thenThrow(
                 new ResponseStatusException(HttpStatus.CONFLICT, "No unit card check is available"));
 
         McpSchema.CallToolResult refused = call(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL, Map.of("language", "de"));

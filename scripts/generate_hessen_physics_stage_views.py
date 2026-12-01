@@ -17,7 +17,7 @@ from functools import cache
 from pathlib import Path
 from generate_physics_partial_orders import partial_order, acquisition_placements, contextual_targets, course_seeds
 from generate_physics_arrow_places import apply_arrow_places, with_arrow_places
-from generate_physics_force_places import apply_force_places, complete_force_authoring, with_clean_force_input, GOALS as FORCE_GOAL_IDS
+from generate_physics_force_places import apply_force_places, complete_force_authoring, with_clean_force_input, GOALS as FORCE_GOAL_IDS, DECISIONS as FORCE_DECISIONS
 
 ROOT = Path(__file__).resolve().parents[1]
 DIRECTORY = ROOT / "curricula/DE/Gymnasium/composition-views/physik"
@@ -32,6 +32,11 @@ E_PHASE_TOPICS = {
     "he-physics-topic-0ade0d10-8b32-5a95-a1a9-8ac64e2a8089": "E.5 Gravitation (nicht verbindlich)",
     "he-physics-topic-df11eb33-4900-52bf-93b3-eb82ff0f9a28": "E.6 Grundlagen der Thermodynamik (nicht verbindlich)",
     "he-physics-topic-9743baad-9371-52b6-98ee-72bc6dc68701": "E.7 Drehbewegungen (nicht verbindlich)",
+}
+E_PHASE_TOPICS_EN = {
+    "physics-e1-motion": "E.1 Motion and its description",
+    "physics-e2-newton-and-conservation": "E.2 Newton's laws and conservation laws",
+    "he-physics-topic-287739a3-6143-55d0-abe7-1a08889e9b49": "E.3 Circular motion (throw in E.1)",
 }
 E_PHASE_PLANNING_POLICY = [
     ("physics-e2-newton-and-conservation", "physics-e1-motion"),
@@ -59,22 +64,65 @@ HESSEN_E1_CHILD_ASSESSMENT_VARIANTS = {
 E3_TOPIC = "he-physics-topic-287739a3-6143-55d0-abe7-1a08889e9b49"
 E2_TOPIC = "physics-e2-newton-and-conservation"
 HESSEN_E1_FREE_FALL_ASSESSMENT = "f41e4e30-794e-5ce4-ba5e-cc72712cd691"
+# Pilot E.1 to E.3 (integration of 1 December 2026, lane A record
+# curricula/DE/Gymnasium/quality/learning-units/physics-he-e1-e3-units-20261201-v1):
+# E.1, its four children, E.2, its six children and E.3 are learning units with
+# guided entry, bound by the learning materials of the shared catalog. Each
+# starts with its opening and ends with its closing tasks; the unit a task closes
+# is its place here. Openings and closing tasks that an input view lacks are
+# added as goal entries. The closing tasks N1 to N3 of the E.1 children wait for
+# the E.1 section assessment policy, which allows exactly the parts A to D and two
+# other tasks in a section; composition view 1.4 waits for rule 4 (record README).
+HESSEN_UNIT_GOALS = {
+    # Openings.
+    "d848a3f7-b4a8-51f4-8488-709ed645a82e", "a8ed16f6-c907-590d-8dc4-0ee08c7b949d",
+    "2f16e818-e631-54a8-8da4-c63aa7507550", "4efac441-84c2-5f00-8662-b60e187782c1",
+    "a470456b-a93c-5668-884b-3621b4bbbc43", "7d956a48-cc3f-5edb-80ad-f717d4fdb961",
+    "e831c4f3-4b14-5b76-8232-2f084741683f", "1e8447ae-a678-5333-8a3f-461111bd2dba",
+    "c25dd416-008f-5b33-81b3-abbb57b88464", "0df4a2dd-31e9-5e37-8c0b-989ba27ef12b",
+    "1e587f49-93ac-5142-8f4b-fedb0ad3b255",
+    # Closing tasks N4 to N12, N14 to N16 and the K3 edition.
+    "13fffbeb-529c-5dd9-8c35-e6b777469f86",
+    "bec98215-8718-5065-8abb-6401926e143a", "cc941074-42f5-5c0a-8416-adc2ea6ad5c8",
+    "90c1eaca-f54d-5d18-8639-d7c6a0d0abf6", "e4a5a5a3-d97a-5dc6-8386-80fa8f3d5ba3",
+    "9ec0f399-1b95-5b4f-8bbe-81b33a3c1b05", "367dd1be-5f2d-5d95-878c-7e0c8da57da3",
+    "5aec5059-3d82-581b-82fe-e27ef10c5e9a", "212ef2a4-33ab-5572-8ddd-15a864ff957d",
+    "206ef70e-1e96-5320-8340-bebcd5f59bbf", "82b6a779-8126-5090-8ca2-ec1efebe09f9",
+    "3bd5cf5e-bf2d-5229-8e48-34dbf843449a", "ff194dd3-4c7d-509f-89ff-279aaa34957f",
+}
+# A closing task enters the catalog, and so the views, once it is released, after
+# the markers and coverage reviewers (app/scripts/applyLearningUnitAssessments.mjs).
+def placed_unit_goals():
+    return {identifier for identifier in HESSEN_UNIT_GOALS if identifier in GOALS
+            and (not GOALS[identifier].get("examData") or GOALS[identifier]["examData"].get("reviewStatus") == "released")}
+# The Leistungskurs closing task N14 stands only where its goal f524f05c is a target.
+HESSEN_UNIT_GOAL_CONDITIONS = {"82b6a779-8126-5090-8ca2-ec1efebe09f9": "f524f05c-4456-4fc3-a1f7-f40741fc1f16"}
+HESSEN_E2_OPENING = "4efac441-84c2-5f00-8662-b60e187782c1"
+HESSEN_E3_OPENING = "1e587f49-93ac-5142-8f4b-fedb0ad3b255"
+HESSEN_E3_CIRCULAR_TASK = "3bd5cf5e-bf2d-5229-8e48-34dbf843449a"
+HESSEN_E3_FRAMES_TASK = "ff194dd3-4c7d-509f-89ff-279aaa34957f"
 HESSEN_E1_CHILD_UNITS = (
     ("physics-e1-uniform-motion", "Gleichförmige Bewegung", "Uniform motion", (
+        "d848a3f7-b4a8-51f4-8488-709ed645a82e",
         "ce431132-dfc4-42c2-aff6-bd72035190f8", "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd",
         # "Eigene Bewegungsmessung und unabhängiges Geschwindigkeitsprotokoll" stays in
         # the E-phase methods: it is not released, so it cannot be offered in E.1.
-        "bf8517a9-142b-5789-826a-767f3b277998", "ee7d5f3d-858f-59d6-89b0-e5a7f437f458")),
+        "bf8517a9-142b-5789-826a-767f3b277998")),
+    # Part A also asks for measurement deviations and reading limits of this
+    # child unit, so it stands at its end beside part D (record, U1 card).
     ("physics-e1-accelerated-and-free-fall", "Freier Fall schwerer Kugeln", "Free fall of heavy balls", (
         "b4e95dce-8537-5e38-8aa6-0d9cfaa2b19e", "e0004439-ed34-5caf-858a-6107918224eb",
         "1e459a1b-4159-5049-84eb-9928129c1610", "e4b38061-1f28-43ad-8371-a3e7c0e81856",
         "262f807a-30d0-503e-986f-856cbd048e8e", "8aff7aac-321b-5172-ac55-877876bfd2cd",
         "f6b1d812-ce8b-5852-b417-e6c29b533c7a", "09029573-864f-40ca-bf8a-cee7bf6dcb73",
-        HESSEN_E1_ACCELERATION_LOG_ASSESSMENT, HESSEN_E1_FREE_FALL_ASSESSMENT)),
+        HESSEN_E1_ACCELERATION_LOG_ASSESSMENT, "ee7d5f3d-858f-59d6-89b0-e5a7f437f458",
+        HESSEN_E1_FREE_FALL_ASSESSMENT)),
     ("physics-e1-air-and-vacuum", "Kugel und Feder, Luft und Vakuum", "Ball and feather, air and vacuum", (
+        "a8ed16f6-c907-590d-8dc4-0ee08c7b949d",
         "d9a6ea85-f7e8-5cbd-afe9-62596e22040d", "d6dc0e02-831d-4894-a61a-852bcc74f147",
         HESSEN_E1_VERTICAL_THROW_ASSESSMENT)),
     ("physics-e1-two-motions", "Zwei Bewegungen zugleich", "Two motions at once", (
+        "2f16e818-e631-54a8-8da4-c63aa7507550",
         "89a8cf15-7ba4-46c1-b1dc-fd161b20d9c2", "39f52dcb-ff1d-5cad-9ccb-30da803cfa85",
         "bcc56921-7107-5f5f-b721-3d5e0d7e1cd9")),
 )
@@ -86,30 +134,49 @@ E5_TOPIC = "he-physics-topic-0ade0d10-8b32-5a95-a1a9-8ac64e2a8089"
 HESSEN_MOMENTUM = "53afbda1-5776-502b-8867-471975d7b766"
 HESSEN_ENERGY_DERIVATION = "2d3f849e-20b1-5b3e-90d0-63d98c6b2b1b"
 HESSEN_ENERGY_DERIVATION_ASSESSMENT = "e0085acf-af64-5c73-8abf-85a5bbfbdaa6"
+# The K3 edition closes the derivation in its child unit once released. The
+# released K3 keeps its results and stays a target of the views (the W1 index binds
+# their target sets): until the edition is released it closes the derivation as
+# before, afterwards it stands in E.2 after the children and counts for no coverage.
+HESSEN_ENERGY_DERIVATION_EDITION = "367dd1be-5f2d-5d95-878c-7e0c8da57da3"
 HESSEN_E2_CHILD_UNITS = (
     ("physics-e2-inertia", "Trägheit: Was ohne Kraft geschieht", "Inertia: what happens without a force", (
+        "a470456b-a93c-5668-884b-3621b4bbbc43",
         "31a2ef52-114b-4d2c-a720-6ef5a390b6dc", "32b896b9-f2f1-4d4e-96ad-e869ac3d3759",
-        "00245a43-eb89-47d2-92d7-21799dbec9f3")),
+        "00245a43-eb89-47d2-92d7-21799dbec9f3", "13fffbeb-529c-5dd9-8c35-e6b777469f86")),
     ("physics-e2-force-mass-acceleration", "Kraft, Masse und Beschleunigung", "Force, mass and acceleration", (
-        "a94cfe1c-6f87-47ff-b4f3-31a58d4c6c20", "5f289cdc-fda1-4058-b44f-041ba1398e79")),
+        "7d956a48-cc3f-5edb-80ad-f717d4fdb961",
+        "a94cfe1c-6f87-47ff-b4f3-31a58d4c6c20", "5f289cdc-fda1-4058-b44f-041ba1398e79",
+        "bec98215-8718-5065-8abb-6401926e143a")),
     ("physics-e2-force-and-counterforce", "Kraft und Gegenkraft", "Force and counterforce", (
-        "ad984bb6-e225-432a-952d-d83cda40b7f8", "a0aaedcb-41f8-4891-af77-a69a76b8c10d")),
-    ("physics-e2-several-forces", "Mehrere Kräfte zugleich: schiefe Ebene, Reibung, Bremsen",
-     "Several forces at once: inclined plane, friction, braking", (
-        "5fd45dbc-0eb1-591b-99a9-7386336f1456", "4a2bf015-052b-4af0-aed7-324259fa1a8a")),
+        "e831c4f3-4b14-5b76-8232-2f084741683f",
+        "ad984bb6-e225-432a-952d-d83cda40b7f8", "a0aaedcb-41f8-4891-af77-a69a76b8c10d",
+        "cc941074-42f5-5c0a-8416-adc2ea6ad5c8")),
+    # The balance of forces on a line and its task d513289a are placed by the
+    # W1 force places before their first consumer, the friction task N7.
+    ("physics-e2-several-forces", "Mehrere Kräfte zugleich: Kräftebilanz, Reibung, Bremsen",
+     "Several forces at once: balance of forces, friction, braking", (
+        "1e8447ae-a678-5333-8a3f-461111bd2dba",
+        "5fd45dbc-0eb1-591b-99a9-7386336f1456", "4a2bf015-052b-4af0-aed7-324259fa1a8a",
+        "90c1eaca-f54d-5d18-8639-d7c6a0d0abf6", "e4a5a5a3-d97a-5dc6-8386-80fa8f3d5ba3")),
     ("physics-e2-energy", "Energie bleibt erhalten", "Energy is conserved", (
+        "c25dd416-008f-5b33-81b3-abbb57b88464",
         "c1c71daa-042b-4f4c-8c31-0ac366f5149e", HESSEN_ENERGY_DERIVATION,
-        HESSEN_ENERGY_DERIVATION_ASSESSMENT, "7eeff2de-6015-49a6-a96e-a488d886dc9f",
-        "6affc2ea-ecd2-4fcd-8877-3ffa15b0425b", "94784e0a-7ddc-48be-91fb-dc82b78eb322",
-        "91c49019-ea51-4ce5-a919-c91c45b25e83", "253a71d2-e751-4c63-acbe-238b71463cd8")),
+        HESSEN_ENERGY_DERIVATION_EDITION, HESSEN_ENERGY_DERIVATION_ASSESSMENT, "7eeff2de-6015-49a6-a96e-a488d886dc9f",
+        "6affc2ea-ecd2-4fcd-8877-3ffa15b0425b", "9ec0f399-1b95-5b4f-8bbe-81b33a3c1b05",
+        "94784e0a-7ddc-48be-91fb-dc82b78eb322", "91c49019-ea51-4ce5-a919-c91c45b25e83",
+        "253a71d2-e751-4c63-acbe-238b71463cd8", "5aec5059-3d82-581b-82fe-e27ef10c5e9a")),
     ("physics-e2-momentum", "Impuls und Stöße", "Momentum and collisions", (
+        "0df4a2dd-31e9-5e37-8c0b-989ba27ef12b",
         HESSEN_MOMENTUM, "839ecc8f-3a60-418b-bc92-64bfeef33824", "e790de73-f8e5-4027-bc05-9f12a0e8c9cb",
         "d168ae5d-f36f-4ad4-b070-d5931f8d70d1", "0da13365-02c2-44f1-8a81-d524ca0ac3ae",
-        "2eecd0e2-a7ca-4568-9b12-3d47706c65fb", "1232febe-868a-4dac-b4c2-e35789434601",
+        "2eecd0e2-a7ca-4568-9b12-3d47706c65fb", "206ef70e-1e96-5320-8340-bebcd5f59bbf",
+        "1232febe-868a-4dac-b4c2-e35789434601", "212ef2a4-33ab-5572-8ddd-15a864ff957d",
         # Stays until the mixed exams that require it have their successors (E.2 step 3).
+        # Its closing task N13 requires the E.3 goal 68c90ba6 and is not placed.
         "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
         # Leistungskurs deepening; the E.5 Leistungskurs exam requires it in the Einführungsphase.
-        "f524f05c-4456-4fc3-a1f7-f40741fc1f16")),
+        "f524f05c-4456-4fc3-a1f7-f40741fc1f16", "82b6a779-8126-5090-8ca2-ec1efebe09f9")),
 )
 # Gravitation is E.5 content. The Leistungskurs energy goal needs the
 # potential and follows it; it stands after the three gravitation goals.
@@ -234,6 +301,9 @@ def generate(view):
     before["target"].update(HESSEN_E1_ASSESSMENTS)
     if motion is not None:
         before["target"].add(HESSEN_E1_FREE_FALL_ASSESSMENT)
+        placed = placed_unit_goals()
+        before["target"].update(identifier for identifier in placed
+                                if HESSEN_UNIT_GOAL_CONDITIONS.get(identifier, identifier) in before["target"] | placed)
     # Opening Gravitation must retain its three reviewed GK scope exclusions,
     # including their authored reference kinds, once each. In particular, a
     # same-distance target reference must not expose the LK worldview container.
@@ -528,6 +598,7 @@ def generate(view):
             target["children"].append(take(identifier))
     author_e1_child_units(view["viewId"], phases[0], motion, find)
     author_e2_child_units(view["viewId"], find, extract, atoms, selected)
+    author_e3_unit(view["viewId"], find(E3_TOPIC)[2], atoms)
     pull_earlier(phases, atoms, lambda identifier: extract(identifier, upper["children"]), shifts)
     for phase in phases:
         pull_earlier([node for node in phase["children"] if node["kind"] == "structure" and atoms(node)], atoms,
@@ -606,6 +677,10 @@ def author_e1_child_units(view_id, phase, motion, find):
             node = take_target(identifier)
             if node is None and identifier == HESSEN_E1_FREE_FALL_ASSESSMENT and GOALS[identifier].get("examData"):
                 node = {"kind": "canonicalSubtree", "goalId": identifier}
+            if node is None and identifier in placed_unit_goals():
+                node = {"kind": "goalEntry", "goalId": identifier}
+            if node is None and identifier in HESSEN_UNIT_GOALS:
+                continue
             if node is None:
                 raise ValueError(f"{view_id}: missing E.1 child-unit target {identifier}")
             nodes.append(node)
@@ -639,6 +714,17 @@ def author_e2_child_units(view_id, find, extract, atoms, selected):
     different learning places. The mixed E.2 exams stay at E.2 level.
     """
     e2, e5 = find(E2_TOPIC)[2], find(E5_TOPIC)[2]
+    # The opening of E.2 is its first child; it belongs to no child structure.
+    openings = [node for node in e2["children"] if node.get("goalId") == HESSEN_E2_OPENING]
+    for node in openings:
+        e2["children"].remove(node)
+    opening = openings[0] if openings else {"kind": "goalEntry", "goalId": HESSEN_E2_OPENING}
+    # The released K3 counts for no coverage once the edition closes the derivation; it
+    # stays a target of these views and stands after the children like the integrating tasks.
+    edition_placed = HESSEN_ENERGY_DERIVATION_EDITION in placed_unit_goals()
+    released_k3 = extract(HESSEN_ENERGY_DERIVATION_ASSESSMENT, e2["children"]) if edition_placed else None
+    if released_k3 is not None:
+        e2["children"].append(released_k3)
     # Re-append on every run, so that the following sort starts from the same order.
     moved = []
     for identifier in E2_TO_E5:
@@ -652,7 +738,11 @@ def author_e2_child_units(view_id, find, extract, atoms, selected):
     for unit_id, label, label_en, members in HESSEN_E2_CHILD_UNITS:
         nodes = []
         for identifier in members:
+            if identifier == HESSEN_ENERGY_DERIVATION_ASSESSMENT and edition_placed:
+                continue
             node = extract(identifier, e2["children"])
+            if node is None and identifier in placed_unit_goals() and identifier in selected:
+                node = {"kind": "goalEntry", "goalId": identifier}
             if node is None and identifier in selected:
                 raise ValueError(f"{view_id}: missing E.2 child-structure target {identifier}")
             if node is not None:
@@ -680,8 +770,29 @@ def author_e2_child_units(view_id, find, extract, atoms, selected):
                    if not GOALS[identifier].get("examData"))
     if stray:
         raise ValueError(f"{view_id}: E.2 content outside its child structures: {stray}")
-    e2["children"] = ([node for node in leftovers if not atoms(node)] + collected
+    e2["children"] = ([opening] + [node for node in leftovers if not atoms(node)] + collected
                       + [node for node in leftovers if atoms(node)])
+
+
+def author_e3_unit(view_id, e3, atoms):
+    """E.3 starts with its opening; N15 follows the circular motion, N16 closes the unit."""
+    placed = placed_unit_goals()
+    def take(identifier):
+        nodes = [node for node in e3["children"] if node.get("goalId") == identifier]
+        for node in nodes:
+            e3["children"].remove(node)
+        if identifier not in placed:
+            return None
+        return nodes[0] if nodes else {"kind": "goalEntry", "goalId": identifier}
+    opening, circular, frames = (take(identifier) for identifier in
+                                 (HESSEN_E3_OPENING, HESSEN_E3_CIRCULAR_TASK, HESSEN_E3_FRAMES_TASK))
+    if circular is not None:
+        after = [index for index, node in enumerate(e3["children"])
+                 if prerequisites(HESSEN_E3_CIRCULAR_TASK) & atoms(node)]
+        if not after:
+            raise ValueError(f"{view_id}: E.3 lacks the circular motion its closing task requires")
+        e3["children"].insert(max(after) + 1, circular)
+    e3["children"] = [opening] + e3["children"] + ([frames] if frames is not None else [])
 
 
 @cache
@@ -1066,12 +1177,12 @@ def duration_outputs():
         g9["viewId"] += "-g9"
         g9["scope"]["durationModel"] = "G9"
         for duration, generated in (("g8", g8), ("g9", g9)):
-            generated = complete_force_authoring(apply_arrow_places(generated, GOALS), GOALS)
+            generated = complete_authoring(apply_arrow_places(generated, GOALS))
             outputs.append((DIRECTORY / f"de-he-{profile}-{duration}.view.json", generated,
                             report if duration == "g8" else {}))
             if profile == "gk":
                 excerpt, excerpt_report = seki_excerpt(generated, duration)
-                outputs.append((DIRECTORY / f"de-he-seki-{duration}.view.json", complete_force_authoring(excerpt, GOALS), excerpt_report))
+                outputs.append((DIRECTORY / f"de-he-seki-{duration}.view.json", complete_authoring(excerpt), excerpt_report))
     return outputs
 
 
@@ -1084,9 +1195,45 @@ generate_g8 = with_clean_force_input(generate_g8)
 seki_excerpt = with_clean_force_input(seki_excerpt)
 
 
+def order_unit_entries(view):
+    """A structure node bound by a learning material of the shared catalog is a
+    unit with guided entry: its opening stands first and a W1 force task follows
+    its goal. E.1 to E.3 carry their English labels."""
+    result = copy.deepcopy(view)
+    if result["scope"].get("jurisdiction") != "DE-HE":
+        raise ValueError("Hessen Physics units require a DE-HE view")
+    nodes = {node["id"]: node for node in walk(result["rootNodes"]) if node["kind"] == "structure"}
+    catalog = json.loads((ROOT / "curricula/unit-learning-materials.json").read_text())
+    for material_path in catalog["materials"]:
+        material = json.loads((ROOT / "curricula" / material_path).read_text())
+        binding = material["unit"]
+        if result["viewId"] not in binding["viewIds"]:
+            continue
+        node = nodes.get(binding["compositionNodeId"])
+        openings = [child for child in (node or {}).get("children", [])
+                    if child.get("goalId") == binding.get("orientationGoalId")]
+        if node is None or len(openings) != 1:
+            raise ValueError(f"{result['viewId']}: unit {binding['compositionNodeId']} needs its node and one opening")
+        node["children"].remove(openings[0])
+        node["children"].insert(0, openings[0])
+        # A W1 force task follows its goal directly, before the unit's own closing tasks.
+        for key, task in FORCE_DECISIONS["assessmentGoalIds"].items():
+            atom = FORCE_DECISIONS["goalIds"][key]
+            children = node["children"]
+            tasks = [child for child in children if child.get("goalId") == task and child["kind"] != "structure"]
+            atoms = [child for child in children if child.get("goalId") == atom and child["kind"] != "structure"]
+            if len(tasks) == 1 and len(atoms) == 1:
+                children.remove(tasks[0])
+                children.insert(children.index(atoms[0]) + 1, tasks[0])
+        node.setdefault("labelEn", E_PHASE_TOPICS_EN.get(node["id"]))
+        if not node["labelEn"]:
+            raise ValueError(f"{result['viewId']}: unit {node['id']} lacks its English label")
+    return result
+
+
 def complete_authoring(view):
     """Public final source/role/acquisition/order completion used by main."""
-    return complete_force_authoring(view, GOALS)
+    return order_unit_entries(complete_force_authoring(view, GOALS))
 
 
 def generate_complete(view):
