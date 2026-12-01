@@ -113,6 +113,10 @@ class OpenAiDeCoachEndToEndIntegrationTest {
     private static final String PHYSICS_CURRICULUM_ID = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
     private static final String PHYSICS_ORIENTATION_ID = "5c44b9ba-9b05-4774-95d5-073230d3fc4f";
     private static final String MOMENTUM_ID = "53afbda1-5776-502b-8867-471975d7b766";
+    // Since the pilot integration of 1 Dec 2026 (#305) E.2 and its child "momentum and collisions" open
+    // with their own openings before the momentum goal.
+    private static final String E2_OPENING_ID = "4efac441-84c2-5f00-8662-b60e187782c1";
+    private static final String MOMENTUM_OPENING_ID = "0df4a2dd-31e9-5e37-8c0b-989ba27ef12b";
     private static final String CANONICAL_MATHEMATICS_ROOT_FOCUS_ID =
             "c01b1ce9-a667-4a46-b251-ec33ae602b15";
     private static final String E_ONE_FOCUS_ID =
@@ -1704,7 +1708,18 @@ class OpenAiDeCoachEndToEndIntegrationTest {
                 objectMapper.createObjectNode().put("goalId", PHYSICS_ORIENTATION_ID).toString(), session)
                 .path("context");
         assertThat(afterOrientation.path("cardStep").path("dueCards").asInt()).isZero();
-        JsonNode understanding = activateReviewGoal(token, session, afterOrientation, MOMENTUM_ID);
+        // Guided entry (AGENTS.md §2.4): the opening of E.2, then the opening of the goal's own child.
+        JsonNode afterOpenings = afterOrientation;
+        int openingRequest = 4050;
+        for (String opening : List.of(E2_OPENING_ID, MOMENTUM_OPENING_ID)) {
+            JsonNode opened = activateReviewGoal(token, session, afterOpenings, opening);
+            assertThat(opened.at("/activeGoal/goalId").asText()).isEqualTo(opening);
+            assertThat(opened.path("interactionMode").asText()).isEqualTo("orientation");
+            afterOpenings = successfulTool(token, openingRequest++, OpenAiDeV1McpContractAdapter.SET_MASTERY,
+                    objectMapper.createObjectNode().put("goalId", opening).toString(), session).path("context");
+            assertThat(afterOpenings.path("cardStep").path("dueCards").asInt()).isZero();
+        }
+        JsonNode understanding = activateReviewGoal(token, session, afterOpenings, MOMENTUM_ID);
         assertThat(understanding.at("/activeGoal/title").asText())
                 .isEqualTo("Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen");
         JsonNode afterUnderstanding = successfulTool(token, 406, OpenAiDeV1McpContractAdapter.SET_MASTERY,
