@@ -77,8 +77,8 @@ for the check without prior practice.
 
 - **Release.** A card enters the box only when its understanding goal is
   passed. With several understanding goals, all that lie in the learner's
-  Personal Curriculum must be passed. A credited goal (gray check) counts like
-  a passed one.
+  Personal Curriculum must be passed. A credited goal (gray ring with a check)
+  counts like a passed one.
 - **Context.** The cards of a unit are the cards of its atomic goals, at every
   level of the unit hierarchy. In the current context all due cards are
   practised.
@@ -1487,8 +1487,9 @@ its personal completion or a valid, version-bound planning credit for that
 orientation. A learner can speculate, ask a question or go straight to the
 closing offer. The coach summarizes the outlook and records the binary result
 only after the learner accepts that offer. On return, use existing evidence
-and offer the next step. A green check records a personally completed opening.
-An indirect credit has a gray check. A preparation waiver grants neither.
+and offer the next step. The green disc with a check records a personally
+completed opening. An indirect credit has the gray ring with the check. A
+preparation waiver grants neither.
 
 Apply the rule to the unit actually entered. Guided descent from a parent
 introduces the parent and then the child. Direct entry into a child introduces
@@ -1510,23 +1511,47 @@ source scope and independent unit promises, assessments and ordering intact.
 Verify parity against actual displayed parent paths in the same scope as the
 tree and map converge. The learner tree places visible prerequisites and authored unit steps before their successors, including within nested units. Independent siblings retain a stable order.
 
-**Learner-facing evidence marks for all subjects and scopes.** A green check
-means the learner has their own successful evidence for this goal. The same check in gray
-means that assessed work on another goal gives a
-documented credit for this one. On 23 November 2026 the Product Owner removed
-the minus sign. An atom with no individual evidence or reviewed credit keeps
-its open or active mark, including when the current assignment can finish
-without it. Since 30 November 2026 (Product Owner, on Fable's proposal) the
-open mark shows what is to be done there: `Signpost` for an opening,
-`ClipboardList` for an assessment, `GalleryVerticalEnd` for a deck, `Target`
-for a subject goal, `Layers3` for units and sections; the check and the active
-mark are unchanged, and every mark has an accessible name of kind and state
-(`app/src/components/goalKindMarks.ts`). The meta line names "Einstieg",
-"Prüfung" and "Lernkarten"; "Fachziel" and "Motivation" are gone. An opening is
-recognized by `semanticKind: "orientation"` first. Tree, map, counts and accessible labels report this consistently.
-Goal and unit tiles offer ordinary navigation without practice buttons.
-Show a certified section's completion separately from how many individual
-goals have their own evidence. Display choices never write mastery.
+**Learner-facing goal marks for all subjects and scopes (Product Owner,
+1 December 2026, on Fable's proposal).** Every learner-facing goal, unit and
+section has one mark with two channels
+([goal marks](docs/concept/skill-graph/goal-marks.md); one component
+`app/src/components/GoalMark.tsx` with the pure `resolveMarkState` in
+`app/src/components/goalKindMarks.ts`, used by the tree, the map with its rails
+and search results, the goal card and the header counter). The glyph says the
+kind and no state ever replaces it: `Target` for a subject goal, `Signpost`
+for an opening, `ClipboardList` for an assessment, `GalleryVerticalEnd` for a
+deck and `Layers3` for every grouping node. Declared learning units and
+sections share that one glyph: after the conversion to units every goal lies
+in a unit, and the few grouping nodes above the top units (a stage or a phase,
+for example) use the same glyph. Colour and a small badge at the lower right
+say the state: open is the ink colour without a badge; active is amber with a
+filled paper plane; the learner's own successful evidence is green (one green,
+`#059669` light and `#34d399` dark) with a filled disc and a check; a
+documented credit, where assessed work on another goal counts for this one, is
+gray with an open ring around the same check. When a goal is active and
+already has evidence, the active badge wins and the accessible name carries
+both. Units and sections have no result of their own: their badge is a pie of
+the own (green) and credited (gray) share of their atomic goals, and the disc
+or, as soon as one goal is credited, the ring when all have evidence; the
+goal card counts a unit the same way. On 23 November 2026 the Product Owner
+removed the minus sign. An atom with no individual evidence or reviewed credit
+keeps its open or active mark, including when the current assignment can
+finish without it. No mark is ever red (only successes are stored, so a goal
+or unit has no state that red could show; red appears only apart from the
+marks, see `docs/concept/skill-graph/goal-marks.md`), light colours have at least 3:1 on white, and "not yet reachable" is
+not shown, never as a lock. The learning focus shows on the tree row (the sky
+dot and a line at its left), never on the mark; outside the focus an open mark
+and its title are softened, still at least 3:1. Every mark has an accessible
+name of kind and state ("Prüfung, noch offen", "Lerneinheit, 6 von 11 mit
+Nachweis: …"). The learning map's board follows the dark mode. The meta line
+names "Einstieg", "Prüfung" and "Lernkarten"; "Fachziel" and "Motivation" are
+gone. An opening is recognized by `semanticKind: "orientation"` first. Tree,
+map, counts and accessible labels report this consistently. Goal and unit
+tiles offer ordinary navigation without practice buttons. A certified
+section's completion stays a separate seal beside the unit title; the mark
+counts only the goals. Display choices never write mastery. This replaces the
+rule of 30 November 2026, under which only the open mark showed the kind and a
+check or paper plane took its place.
 
 **Hessian E.1 pilot decision, 20 November 2026.** For an explicitly selected
 unit-qualification assignment, passing the four designated versions A–D ends

@@ -54,6 +54,11 @@ Sections 11 and 13 distinguish the recognition contract in force since 4/11 Nove
 - [Knowledge Context (§13)](knowledge-context.md):
   what a learner can be assumed to know at a goal ($W(g)$), the interface interplay of `requires` and `after`, and prerequisite sufficiency as the property the graph must gain.
 
+## Learner-Facing Presentation
+
+- [Goal Marks: Kind and State](goal-marks.md):
+  one mark for every goal, unit and section in tree, map and goal card. The glyph says the kind, colour and a corner badge say the state (decision of 1 December 2026).
+
 See the [Concept Documentation Index](../index.md) for didactic concepts and runtime workflows, and the [Glossary](../glossary.md) for shared terminology.
 
 ## Build Web & PDF Compendia from the Canonical Single Source
@@ -127,6 +132,11 @@ Die §§11 und 13 unterscheiden den geltenden Anerkennungsvertrag vom 4./11. Nov
   Wie aus einem Lernversprechen Aufgaben und Bestehenskriterien werden. Mit der geschachtelten Kinematik-Einheit E.1 in Hessen als Prüfstein.
 - [Wissenskontext (§13)](knowledge-context.de.md):
   was bei Lernenden an einem Ziel vorausgesetzt werden darf ($W(g)$), das Zusammenspiel von `requires` und `after` an Einheitsgrenzen und die Hinlänglichkeit als Eigenschaft, die der Graph gewinnen muss.
+
+## Darstellung für Lernende
+
+- [Lernziel-Marken: Typ und Zustand (EN)](goal-marks.md):
+  eine Marke für jedes Lernziel, jede Einheit und jeden Bereich in Baum, Karte und Zielkarte. Das Zeichen sagt den Typ, Farbe und ein Abzeichen in der Ecke sagen den Zustand (Entscheidung vom 1. Dezember 2026).
 
 Siehe die [Konzept-Übersicht](../index.md) für didaktische Konzepte und Laufzeit-Workflows sowie das [Glossar](../glossary.de.md) für die gemeinsame Terminologie.
 

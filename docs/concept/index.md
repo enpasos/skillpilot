@@ -79,6 +79,8 @@ Sections 11 and 13 describe the recognition contract in force since 4/11 Novembe
   How to turn a learning promise into tasks and passing criteria, with the nested Hessian kinematics unit E.1 as a worked case.
 - [Knowledge Context](skill-graph/knowledge-context.md)
   What a learner can be assumed to know at a goal. Deterministic derivation is implemented as a repository tool; validation gates, generation pipelines and live coach delivery remain separate implementation stages.
+- [Goal Marks: Kind and State](skill-graph/goal-marks.md)
+  One mark for every goal, unit and section in tree, map and goal card: the glyph says the kind, colour and a corner badge say the state.
 
 ## Didactic & Planning Concepts
 
@@ -201,6 +203,8 @@ Die §§11 und 13 beschreiben den geltenden Anerkennungsvertrag vom 4./11. Novem
   Wie aus einem Lernversprechen Aufgaben und Bestehenskriterien werden. Mit der geschachtelten Kinematik-Einheit E.1 in Hessen als Prüfstein.
 - [Wissenskontext](skill-graph/knowledge-context.de.md)
   Was bei Lernenden an einem Ziel vorausgesetzt werden darf. Die deterministische Ableitung ist als Repository-Werkzeug umgesetzt; Gates, Erzeugungspipelines und Live-Übergabe an den Coach folgen gesondert.
+- [Lernziel-Marken: Typ und Zustand (EN)](skill-graph/goal-marks.md)
+  Eine Marke für jedes Lernziel, jede Einheit und jeden Bereich in Baum, Karte und Zielkarte: Das Zeichen sagt den Typ, Farbe und ein Abzeichen in der Ecke sagen den Zustand.
 
 ## Didaktik & Planung
 

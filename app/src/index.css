@@ -248,6 +248,47 @@ html.light {
   --input-bg: #40414f;
 }
 
+/*
+ * Goal marks (docs/concept/skill-graph/goal-marks.md, GoalMark.tsx): the glyph says the kind, these tones and a
+ * corner badge say the state. One green; no mark is ever red (only successes are stored). Light values have at least
+ * 3:1 on white. goalKindMarks.ts names the same values as fallbacks for pages without this sheet.
+ */
+:root {
+  --mark-open: #475569;
+  --mark-active: #b45309;
+  --mark-own: #059669;
+  --mark-credited: #525252;
+  --mark-dim: #7c899b;
+  --mark-on: #ffffff;
+  --mark-track: #e8edf2;
+  --mark-ring: #64748b;
+  --mark-focus: #0284c7;
+}
+
+.dark {
+  --mark-open: #cbd5e1;
+  --mark-active: #fbbf24;
+  --mark-own: #34d399;
+  --mark-credited: #a3a3a3;
+  --mark-dim: #7f8ba0;
+  --mark-on: #111827;
+  --mark-track: #2d3340;
+  --mark-ring: #94a3b8;
+  --mark-focus: #38bdf8;
+}
+
+/* The learning focus shows on the row, a line at its left, never on the mark. */
+.tree-row-in-focus {
+  box-shadow: inset 2px 0 0 var(--mark-focus);
+  border-top-left-radius: 0;
+  border-bottom-left-radius: 0;
+}
+
+/* Outside the focus a row is softened, but keeps at least 3:1. */
+.mark-dim-text {
+  color: var(--mark-dim);
+}
+
 @layer base {
   * {
     font-family: inherit;
