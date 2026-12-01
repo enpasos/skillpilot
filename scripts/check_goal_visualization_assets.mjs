@@ -2,6 +2,8 @@ import fs from 'node:fs'
 import path from 'node:path'
 import crypto from 'node:crypto'
 import { fileURLToPath } from 'node:url'
+import { normalizeGoalVisualizationSubject } from './goal_visualization_scope.mjs'
+import { getReviewedGoalVisualizationEditionSha256 } from './reviewed_goal_visualization_edition.mjs'
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url))
 // The test points the check at a small fixture repository; CI and run_ci.sh use the real one.
@@ -190,6 +192,7 @@ for (const landscapePath of landscapePaths) {
   checkedLandscapes += 1
   const landscape = JSON.parse(fs.readFileSync(landscapePath, 'utf8'))
   const landscapeLabel = repoRelative(landscapePath)
+  const landscapeSubject = normalizeGoalVisualizationSubject(landscape.subject)
 
   for (const goal of landscape.goals ?? []) {
     const visualizationLinks = (goal.resourceLinks ?? []).filter((link) => (
@@ -232,8 +235,11 @@ for (const landscapePath of landscapePaths) {
         fail(`${prefix}: unsupported image extension ${extension}.`)
       }
       const expectedFileName = `${goal.id}${extension}`
-      if (path.basename(link.url) !== expectedFileName) {
-        fail(`${prefix}: image filename must be ${expectedFileName}.`)
+      const matchesDefaultFileName = path.basename(link.url) === expectedFileName
+      const editionSha256 = matchesDefaultFileName ? undefined
+        : getReviewedGoalVisualizationEditionSha256(repoRoot, landscapeSubject, goal.id, link.url)
+      if (!editionSha256 && !matchesDefaultFileName) {
+        fail(`${prefix}: image filename must be ${expectedFileName} or a QA-bound dated PNG edition.`)
       }
 
       const assetRelativePath = link.url.replace('/assets/goal-visualizations/', '')
@@ -243,7 +249,7 @@ for (const landscapePath of landscapePaths) {
         assetSegments.length !== 3
         || !/^[a-z0-9][a-z0-9-]*$/u.test(subjectSegment)
         || assetSegments[1] !== goal.id
-        || assetSegments[2] !== expectedFileName
+        || (!editionSha256 && assetSegments[2] !== expectedFileName)
         || assetSegments.some((segment) => segment === '.' || segment === '..' || segment.includes('\\'))
       ) {
         fail(`${prefix}: url must use the exact path schema <subject>/${goal.id}/${expectedFileName}.`)
@@ -300,6 +306,9 @@ for (const landscapePath of landscapePaths) {
         const hashes = assetCopies.map(sha256)
         if (new Set(hashes).size !== 1) {
           fail(`${prefix}: canonical/public/backend asset hashes differ for ${assetRelativePath}.`)
+        }
+        if (editionSha256 && hashes.some((hash) => hash !== editionSha256)) {
+          fail(`${prefix}: dated PNG edition hash differs from QA for ${assetRelativePath}.`)
         }
       }
       checkEnglishEdition(link, prefix, prefix, path.join(repoRoot, canonicalRoot), 'canonical',
@@ -390,7 +399,7 @@ for (const courseAssetRoot of courseVisualizationDirectories) {
 
 // Exact, hash-bound exceptions retain old published or review-bound URLs after
 // a primary replacement or assessment-material relocation. They are not evidence
-// for current image QA; current primary paths still use the exact UUID filename.
+// for current image QA. The active primary is checked independently above.
 for (const [relativePath, expectedHash] of historicalAssets) {
   if (expectedAssetRelativePaths.has(relativePath)) {
     fail(`${relativePath}: historical asset is still a current primary link.`)
