@@ -11,6 +11,7 @@ import com.skillpilot.backend.ai.ExamGradingGuidance;
 import com.skillpilot.backend.api.ActiveGoalRequest;
 import com.skillpilot.backend.api.FrontierGoal;
 import com.skillpilot.backend.api.LevelCompletionResponse;
+import com.skillpilot.backend.api.SessionLanguage;
 import com.skillpilot.backend.api.LearnerLearningPlanApi;
 import com.skillpilot.backend.api.LearnerPlanTodayStatus;
 import com.skillpilot.backend.api.MasteryUpdateRequest;
@@ -1515,7 +1516,7 @@ public class ClaudeV1McpContractAdapter {
         String practiceScopeId = arguments.containsKey(ARG_PRACTICE_SCOPE_ID)
                 ? requiredIdentifier(arguments, ARG_PRACTICE_SCOPE_ID) : null;
         long expectedStateVersion = requiredStateVersion(arguments);
-        String requestedLanguage = arguments.get(ARG_LANGUAGE) == null ? null : language(arguments);
+        String requestedLanguage = requestedLanguage(arguments);
         return sessionCoordinator.read(connectionId, ctx -> {
             requireCurrentStateVersion(expectedStateVersion, ctx.stateVersion());
             String language = requestedLanguage == null ? ctx.communicationLocale() : requestedLanguage;
@@ -1603,8 +1604,9 @@ public class ClaudeV1McpContractAdapter {
     }
 
     private Map<String, Object> getNavigationOptions(String connectionId, Map<String, Object> arguments) {
-        String language = language(arguments);
+        String requestedLanguage = requestedLanguage(arguments);
         return sessionCoordinator.read(connectionId, ctx -> {
+            String language = requestedLanguage == null ? ctx.communicationLocale() : requestedLanguage;
             if (completionEnabled) {
                 UnifiedLearnerStateResponse state = coachToolFacade.getLearnerState(ctx.skillpilotId());
                 if (state != null && CompletionRouteChoices.active(state.levelCompletion())) {
@@ -1617,7 +1619,8 @@ public class ClaudeV1McpContractAdapter {
                 }
             }
             List<FrontierGoal> options = coachToolFacade.getScopeOptions(ctx.skillpilotId());
-            List<FrontierGoal> projectedOptions = contextProjector.projectNavigationGoals(options);
+            List<FrontierGoal> projectedOptions = contextProjector.projectNavigationGoals(
+                    options, ctx.communicationLocale());
             Map<String, Object> response = new LinkedHashMap<>();
             response.put("stateVersion", ctx.stateVersion());
             response.put("language", language);
@@ -1649,8 +1652,11 @@ public class ClaudeV1McpContractAdapter {
     }
 
     private Map<String, Object> startVerifiedRecall(String connectionId, Map<String, Object> arguments) {
-        String language = language(arguments);
+        language(arguments);
         return sessionCoordinator.read(connectionId, ctx -> {
+            // A recall batch reads the deck of the session language from its start to its grading,
+            // so prompts, answers and results always belong to one deck edition.
+            String language = ctx.communicationLocale();
             UnifiedLearnerStateResponse state = coachToolFacade.getLearnerState(ctx.skillpilotId());
             FrontierGoal active = state == null ? null : state.activeGoal();
             if (!isMemoryGoal(active)) {
@@ -1712,9 +1718,10 @@ public class ClaudeV1McpContractAdapter {
 
     private Map<String, Object> getVerifiedRecallAnswers(String connectionId, Map<String, Object> arguments) {
         String batchCapability = requiredString(arguments, ARG_BATCH_CAPABILITY);
-        String language = language(arguments);
+        language(arguments);
 
         return sessionCoordinator.read(connectionId, ctx -> {
+            String language = ctx.communicationLocale();
             ClaudeV1CapabilityService.RecallBatchClaim claim = verifyRecallClaim(
                     batchCapability, connectionId, ctx.skillpilotId(), ctx.stateVersion(), false);
             VerifiedRecallBatchAnswerRequest answerRequest = new VerifiedRecallBatchAnswerRequest(
@@ -1745,8 +1752,9 @@ public class ClaudeV1McpContractAdapter {
 
     private Map<String, Object> getExamEvaluation(String connectionId, Map<String, Object> arguments) {
         String goalId = requiredIdentifier(arguments, ARG_GOAL_ID);
-        String evaluationLanguage = language(arguments);
+        String requestedLanguage = requestedLanguage(arguments);
         return sessionCoordinator.read(connectionId, ctx -> {
+            String evaluationLanguage = requestedLanguage == null ? ctx.communicationLocale() : requestedLanguage;
             UnifiedLearnerStateResponse state = coachToolFacade.getLearnerState(ctx.skillpilotId());
             FrontierGoal active = state == null ? null : state.activeGoal();
             if (active == null || !goalId.equals(active.id()) || !isExamGoal(active)) {
@@ -1757,11 +1765,11 @@ public class ClaudeV1McpContractAdapter {
 
             Map<String, Object> response = new LinkedHashMap<>();
             response.put("goalId", evaluation.goalId());
-            response.put("solutionContent",
-                    contextProjector.projectReleasedEvaluationContent(evaluation.solutionContent()));
-            response.put("solutionContentEn",
-                    contextProjector.projectReleasedEvaluationContent(evaluation.solutionContentEn()));
-            response.put("scoring", evaluation.scoring());
+            // The authored solution and rubric of the session language (SessionLanguage).
+            response.put("solutionContent", contextProjector.projectReleasedEvaluationContent(
+                    SessionLanguage.authoredText(ctx.communicationLocale(),
+                            evaluation.solutionContent(), evaluation.solutionContentEn())));
+            response.put("scoring", evaluation.scoring().inLanguage(ctx.communicationLocale()));
             response.put("instruction", LANGUAGE_EN.equals(evaluationLanguage) ? ExamGradingGuidance.EN : ExamGradingGuidance.DE);
             response.put("evaluationCapability", capabilityService.mintExamEvaluationCapability(
                     connectionId, evaluation.goalId(), ctx.stateVersion(), released.revision().fingerprint()));
@@ -2277,7 +2285,7 @@ public class ClaudeV1McpContractAdapter {
         String gradingCapability = requiredString(arguments, ARG_GRADING_CAPABILITY);
         long expectedStateVersion = requiredStateVersion(arguments);
         String clientRequestId = requiredClientRequestId(arguments);
-        String language = language(arguments);
+        language(arguments);
 
         ClaudeV1SessionCoordinator.Outcome<Map<String, Object>> outcome = sessionCoordinator.mutate(
                 connectionId,
@@ -2286,6 +2294,7 @@ public class ClaudeV1McpContractAdapter {
                 expectedStateVersion,
                 arguments,
                 ctx -> {
+                    String language = ctx.communicationLocale();
                     ClaudeV1CapabilityService.RecallBatchClaim claim = verifyRecallClaim(
                             gradingCapability, connectionId, ctx.skillpilotId(), ctx.stateVersion(), true);
                     requireRecallResultCardOrder(results, claim.cardIds());
@@ -2900,6 +2909,11 @@ public class ClaudeV1McpContractAdapter {
         return authentication.getAuthorities().stream()
                 .map(GrantedAuthority::getAuthority)
                 .collect(java.util.stream.Collectors.toSet());
+    }
+
+    /** The explicitly requested language, or {@code null} when the optional argument is omitted. */
+    private String requestedLanguage(Map<String, Object> arguments) {
+        return arguments.get(ARG_LANGUAGE) == null ? null : language(arguments);
     }
 
     private String language(Map<String, Object> arguments) {

@@ -770,6 +770,11 @@ jobs:
         run: npm run validate:graph
       - name: Check complete canonical G17 domain
         run: npm run check:transitive-minimality
+      - name: Check formulas and deck pairs of elements in both languages
+        # A gate for landscapes declaring bilingualCheck "gate"; a report for every other landscape.
+        run: |
+          npm run test:two-languages
+          npm run check:two-languages
       - name: Test direct curriculum and scope obligations
         run: npm run test:curriculum-maturity-floors
       - name: Validate Competency Wording
@@ -1061,6 +1066,9 @@ jobs:
       - name: Test memory deck schema gate
         working-directory: .
         run: python -B scripts/test_memory_deck_schema.py -v
+      - name: Test the package refusal of English link and rubric fields
+        working-directory: .
+        run: python -B scripts/test_package_language_fields.py -v
       - name: Test portable curriculum symlinks
         working-directory: .
         run: python -B scripts/test_validate_schemas_symlinks.py -v

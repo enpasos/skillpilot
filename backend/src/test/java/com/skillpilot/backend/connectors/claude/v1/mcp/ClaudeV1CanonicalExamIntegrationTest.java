@@ -209,7 +209,8 @@ class ClaudeV1CanonicalExamIntegrationTest {
         Map<String, Object> active = nestedMap(context, "activeGoal");
         assertThat(active).containsEntry("id", EXAM_ID);
         Map<String, Object> task = nestedMap(active, "examData");
-        assertThat(task.get("taskDe").toString()).contains("Ein Quader", "Netz", "Schrägbild", "P");
+        assertThat(task.get("task").toString()).contains("Ein Quader", "Netz", "Schrägbild", "P");
+        assertThat(task).doesNotContainKeys("taskDe", "taskEn");
         assertThat(((Number) task.get("maxPoints")).doubleValue()).isEqualTo(10.0);
         assertThat(objectMapper.writeValueAsString(context))
                 .doesNotContain("solutionContent", "passingPoints", "sourceArtifactPath", "evaluationCapability",

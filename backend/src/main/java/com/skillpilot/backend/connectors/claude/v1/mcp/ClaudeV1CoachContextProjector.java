@@ -25,7 +25,6 @@ import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
 import java.util.LinkedHashMap;
 import java.util.List;
-import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
@@ -78,8 +77,6 @@ public class ClaudeV1CoachContextProjector {
                     + "Host discovery is not a SkillPilot tool call.";
     private static final String GOAL_VISUALIZATION_ASSET_PREFIX =
             "/assets/goal-visualizations/";
-    private static final Set<String> CURATED_GOAL_VISUALIZATION_STATUSES = Set.of(
-            "pilot", "accepted", "approved", "release_approved", "released");
 
     private final CoachStateProjection coachStateProjection;
     private final CoachToolFacade coachToolFacade;
@@ -109,7 +106,7 @@ public class ClaudeV1CoachContextProjector {
 
     Map<String, Object> projectContext(String skillpilotId, long stateVersion, String language, int choicePage) {
         UnifiedLearnerStateResponse rawState = coachToolFacade.getLearnerState(skillpilotId);
-        UnifiedLearnerStateResponse projectedState = coachStateProjection.project(rawState);
+        UnifiedLearnerStateResponse projectedState = coachStateProjection.project(rawState, language);
         return projectContext(skillpilotId, stateVersion, language, projectedState, false, choicePage);
     }
 
@@ -119,7 +116,7 @@ public class ClaudeV1CoachContextProjector {
             String language,
             LandscapeSummary curriculum,
             MasteryUpdateResponse update) {
-        MasteryUpdateResponse projectedUpdate = coachStateProjection.project(update);
+        MasteryUpdateResponse projectedUpdate = coachStateProjection.project(update, language);
         if (projectedUpdate == null) {
             throw new IllegalArgumentException("Mastery update is required for successor projection.");
         }
@@ -516,9 +513,7 @@ public class ClaudeV1CoachContextProjector {
     }
 
     private static boolean isCuratedGoalVisualizationStatus(String reviewStatus) {
-        return reviewStatus != null
-                && CURATED_GOAL_VISUALIZATION_STATUSES.contains(
-                        reviewStatus.trim().toLowerCase(Locale.ROOT));
+        return GoalSourceLink.curatedImageStatus(reviewStatus);
     }
 
     public Map<String, Object> formatGoal(FrontierGoal goal) {
@@ -537,11 +532,10 @@ public class ClaudeV1CoachContextProjector {
 
         if (goal.examData() != null) {
             Map<String, Object> exam = new LinkedHashMap<>();
+            // The projection publishes only the task of the session language: the authored
+            // English task in an English session where one exists, otherwise the main field.
             if (goal.examData().getTaskContent() != null) {
-                exam.put("taskDe", goal.examData().getTaskContent());
-            }
-            if (goal.examData().getTaskContentEn() != null) {
-                exam.put("taskEn", goal.examData().getTaskContentEn());
+                exam.put("task", goal.examData().getTaskContent());
             }
             if (goal.examData().getScoring() != null) {
                 // maxPoints only. passingPoints and the step rubric stay behind the evaluation
@@ -661,6 +655,11 @@ public class ClaudeV1CoachContextProjector {
 
     public List<FrontierGoal> projectNavigationGoals(List<FrontierGoal> goals) {
         return coachStateProjection.projectNavigationGoals(goals == null ? List.of() : goals);
+    }
+
+    /** Navigation options with their titles and descriptions in the session language. */
+    public List<FrontierGoal> projectNavigationGoals(List<FrontierGoal> goals, String language) {
+        return coachStateProjection.projectNavigationGoals(goals == null ? List.of() : goals, language);
     }
 
     public String projectReleasedEvaluationContent(String content) {

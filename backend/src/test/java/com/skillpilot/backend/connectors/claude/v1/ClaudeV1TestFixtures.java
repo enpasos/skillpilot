@@ -25,7 +25,15 @@ public final class ClaudeV1TestFixtures {
         learner.setSelectedCurriculum("KC_HE_GYM_MATHE_2024");
         learner.setCoachStateRevision(initialRevision);
         learnerRepository.save(learner);
+        return new BoundLearner(learnerId, bindSession(sessionRepository, learnerId, initialRevision, "de"));
+    }
 
+    /** One more 24-hour session of an existing learner, started in the given session language. */
+    public static String bindSession(
+            ClaudeV1LearningSessionRepository sessionRepository,
+            String learnerId,
+            long initialRevision,
+            String communicationLocale) {
         ClaudeV1Properties properties = new ClaudeV1Properties();
         properties.setSigningSecret(ClaudeV1TestProperties.SIGNING_SECRET_VALUE);
         ClaudeV1SessionTokenCodec tokenCodec = new ClaudeV1SessionTokenCodec(properties);
@@ -36,10 +44,9 @@ public final class ClaudeV1TestFixtures {
                 learnerId,
                 startedAt,
                 startedAt.plus(ClaudeV1LearningSessionService.SESSION_TTL),
-                "de",
+                communicationLocale,
                 initialRevision));
-
-        return new BoundLearner(learnerId, connectionId);
+        return connectionId;
     }
 
     private ClaudeV1TestFixtures() {

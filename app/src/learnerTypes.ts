@@ -52,6 +52,11 @@ export interface FrontierGoal {
     role?: string;
     altText?: string;
     reviewStatus?: string;
+    titleEn?: string;
+    descriptionEn?: string;
+    altTextEn?: string;
+    urlEn?: string;
+    reviewStatusEn?: string;
   }>;
   sourceRef?: string;
   sourceLicense?: string;

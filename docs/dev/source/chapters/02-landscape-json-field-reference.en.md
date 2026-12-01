@@ -13,6 +13,7 @@ This chapter documents the field-level authoring and runtime contract for `Skill
 | `frameworkId`, `filters` | Optional | Institutional framework tag and selectable scope filter definitions (for example `GK`, `LK`, jurisdiction). |
 | `programUnits`, `goalPlacements`, `competencyCatalog` | Optional | Additive projection-layer arrays (@ref{sec:dev-minimal-schema}); `programUnits` and `goalPlacements` also declare learning units (@ref{sec:dev-lj-units}). |
 | `learningUnitCoverage` | Optional | `partial` or `complete`; absent means `partial` (@ref{sec:dev-lj-units}). |
+| `bilingualCheck` | Optional | `gate`: the two-language check (`npm run check:two-languages`) blocks the landscape when an element authored in both languages states other formulas in its English field, or a deck pair differs in deck id, card ids, order or `originGoalIds`. Absent: the check only reports. |
 | `goals` | Yes | Ordered array of `LearningGoal` records forming the `contains` and `requires` DAGs. |
 {cols="26%,14%,60%"}
 
@@ -23,9 +24,9 @@ This chapter documents the field-level authoring and runtime contract for `Skill
 | **Identity & text** | `id` (stable UUID, never reused for new meaning), optional landscape-unique `shortKey`, `title` (`titleEn`), `description` (`descriptionEn`). |
 | **Graph relations** | `contains` (ordered child goal IDs; empty `[]` = atomic goal, non-empty = cluster goal) and `requires` (prerequisite goal IDs; target state strictly atomic-to-atomic). |
 | **Classification & weight** | `weight` (numeric workload/progress weight), optional `core` (`boolean`), `courseLevel`, `tags` (`string[]`), `semanticKind` / `nodeKind` / `type`, `applicability`, and `competencyRefs`. |
-| **Pedagogical payloads** | `examples`, `extendedData` (including `applicabilityOverrides` and manual tree-order hints), `examData` (`taskContent`, `solutionContent`, `scoring`), and `experimentData`. |
+| **Pedagogical payloads** | `examples`, `extendedData` (including `applicabilityOverrides` and manual tree-order hints), `examData` (`taskContent`, `solutionContent`, `scoring` with optional `descriptionEn` per step, and the English `taskContentEn`, `solutionContentEn`), and `experimentData`. |
 | **`dimensionTags`** | Structured metadata object: `phase` (`E`, `Q1`–`Q4`, `SekI`, `GLOBAL`, compatibility/badge field), `demandLevel` (`AB1`–`AB3`), `processCompetencies`, `guidingIdeas`, `framework`, `area`, `topicCode`. |
-| **Provenance & media** | `sourceRef` (official curriculum locator) and `resourceLinks` (`type: "curriculum"` or `"goal-visualization"`, never new external provider links on canonical goals; see [Source & Resource Links](repo:docs/concept/skill-graph/source-and-resource-links.md)). |
+| **Provenance & media** | `sourceRef` (official curriculum locator) and `resourceLinks` (`type: "curriculum"` or `"goal-visualization"`, never new external provider links on canonical goals; see [Source & Resource Links](repo:docs/concept/skill-graph/source-and-resource-links.md)). A link may carry its English edition in `titleEn`, `descriptionEn`, `altTextEn` and, for an image, `urlEn` with its own `reviewStatusEn`; English readers see them in place of the main fields, the English image only with its own approval. Curriculum packages 1.0 to 1.3 refuse these fields. |
 {cols="26%,74%"}
 
 At runtime, frontend loaders normalize `LearningGoal` entries into `UiGoal` (`goalTypes.ts`) and evaluate scope filters, frontier availability, SRS decks, and mastery aggregation without mutating authored JSON identities.

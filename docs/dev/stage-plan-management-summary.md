@@ -21,6 +21,20 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 1. Dezember 2026, 00:12 MEZ – Ein Kurs in zwei Sprachen, Paket B: der Coach bekommt den Text der Sitzungssprache
+
+Der Product Owner wünschte am 30. November 2026 eine echt deutschsprachige Fassung des Kurses Lineare Algebra und entschied: ein Kurs in zwei Sprachen wie die Gymnasialfächer (Deutsch in den Hauptfeldern, Englisch in den `*En`-Feldern), deutsche Bilder, „du“, und in jedem Fach bekommt der Coach den verfassten Text der Sitzungssprache, wo es ihn gibt. Dieses Paket baut die Plattform dafür; der Kurs selbst ändert sich hier noch nicht.
+
+**Entscheidungen.**
+- **Coach in der Sitzungssprache:** Eine englische Sitzung bekommt die `*En`-Felder (Ziel, Grenze, Plan, Navigation, Bilder, Prüfungsaufgabe, Lösung, Bewertungsschritte, Verified Recall), sonst das Hauptfeld; eine deutsche Sitzung die Hauptfelder. In Hessen bekommen englische Sitzungen damit 1.679 Zieltitel, 1.680 Beschreibungen und 169 Aufgaben aus den vorhandenen englischen Feldern, statt dass der Coach übersetzt. Der Prüfungskontext hat ein Feld `task` statt `taskDe`/`taskEn`; kein veröffentlichtes Plugin hängt davon ab.
+- **Neue Felder:** Bewertungsschritte `descriptionEn`; Links `titleEn`, `descriptionEn`, `altTextEn`, für Bilder `urlEn`. Ein englisches Bild wird nur mit eigener Freigabe gezeigt.
+- **Pakete:** Das Paketformat lehnt Landschaften mit diesen Feldern vorerst mit klarer Meldung ab (Entscheidung 2 vom 30. November); der verlustfreie Nachfolger muss sie tragen.
+- **Zwei-Sprachen-Prüfung:** `check:two-languages` vergleicht die Formeln beider Sprachen und die Kartenpaare; sie blockiert nur Landschaften, die das erklären, und berichtet sonst. Gymnasium Mathematik und Physik heute: 26 von 214 Prüfungen, 8 von 122 Zieltexten, 14 von 162 Karten mit Abweichungen.
+
+**Nachweise.** Gebaut von Opus nach Fables Konzept; eine unabhängige Codex-Prüfung verlangte sechs Änderungen, alle eingearbeitet. Es bestehen 2.194 Backend-Tests, `test:two-languages` mit Negativtests, `test:learning-unit-contracts`, der Lernzielbuch-Modelltest, die Bild-Asset-Prüfung, `validate_schemas.py` und die Paketprüfungen.
+
+**Integration offen.** [PR #286](https://github.com/enpasos/skillpilot/pull/286).
+
 ## 30. November 2026, 23:53 MEZ – Hessen auf das Niveau des Kurses: Entscheidungen und zielweise gelesene W1-Belege
 
 Der Product Owner will Hessen Mathematik und Physik „in jeder Hinsicht“ auf das Niveau des Kurses Lineare Algebra bringen und hat am 30. November 2026 um etwa 22:45 MEZ alle offenen Punkte freigegeben. Fable 5.2 hat die Lücke gemessen: Der Kurs hat 21 erklärte Einheiten, die alle 189 Ziele besitzen; Hessen hat drei kanonische Einheiten mit 13 Zielen, die Karte zeigt davon eine; gebraucht werden etwa 260 Einheiten mit etwa 250 Einstiegen.

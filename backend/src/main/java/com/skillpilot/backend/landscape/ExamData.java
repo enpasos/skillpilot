@@ -187,5 +187,15 @@ public class ExamData {
         public void setDescription(String description) {
             this.description = description;
         }
+
+        /**
+         * The optional authored English text of this step ({@code descriptionEn}). It stays one of
+         * the retained rubric fields, so the rubric revision binds it; deliberately no bean getter,
+         * which would make Jackson treat it as a typed property and drop it from that binding.
+         */
+        public String descriptionEn() {
+            JsonNode value = additionalReviewFields().get("descriptionEn");
+            return value != null && value.isTextual() && !value.asText().isBlank() ? value.asText() : null;
+        }
     }
 }
