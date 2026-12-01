@@ -68,6 +68,8 @@ public class DeclaredCourseUnitsTest {
         // and a card scope stored under the computed ID still selects the unit.
         assertThat(reloadedChild.scopeId()).isEqualTo(CHILD_ALIAS);
         assertThat(after.scope(child.scopeId())).isEqualTo(reloadedChild);
+        // The card step's offer key keeps the scope of before, so a declined offer stays declined.
+        assertThat(reloadedChild.legacyScopeId()).isEqualTo(child.scopeId());
         assertThat(reloadedChild.atoms()).containsExactlyInAnyOrder(CHILD_OPENING, CHILD_GOAL, ADDED_GOAL);
         assertThat(after.focus(CHILD_ALIAS)).isEqualTo(reloadedChild);
         assertThat(after.focus(PARENT_ALIAS).focusId()).isEqualTo(parent.focusId());
@@ -178,20 +180,58 @@ public class DeclaredCourseUnitsTest {
         assertThat(StoredUnitIds.table()).hasSize(42);
         var unitIds = course.getProgramUnits().stream().map(unit -> unit.getId()).toList();
         assertThat(unitIds).hasSize(21);
+        // The expected cluster of each unit comes from the catalog alone: the one cluster whose atoms are the unit's.
+        Map<String, String> clusterOf = clustersByEqualAtoms(course);
+        assertThat(clusterOf).hasSize(21).containsEntry("u1", "7306eed2-7efa-5f27-a91f-af2443aa26ca")
+                .containsEntry("u2", "d0e61447-a6e7-5baa-b0a4-9265bbaee0e1")
+                .containsEntry("course", "a8a56fa9-3f55-57fc-ab16-963750ebce0e");
+        var rowsByUnit = new java.util.HashMap<String, List<String>>();
         for (JsonNode row : table.path("rows")) {
             String unitId = row.path("unitId").asText(), kind = row.path("kind").asText();
             String computed = row.path("computedId").asText(), cluster = row.path("clusterId").asText();
+            rowsByUnit.computeIfAbsent(unitId, ignored -> new java.util.ArrayList<>()).add(kind);
             assertThat(unitIds).contains(unitId);
             assertThat(computed).isEqualTo("focus".equals(kind) ? DeclaredCourseUnits.computedFocusId(LINEAR_ALGEBRA, unitId)
                     : DeclaredCourseUnits.computedScopeId(LINEAR_ALGEBRA, unitId));
+            assertThat(cluster).as("%s %s", unitId, kind).isEqualTo(clusterOf.get(unitId));
             var unit = units.focus(cluster);
             assertThat(unit).as(unitId).isNotNull();
             assertThat(unit.focusId()).isEqualTo(cluster);
             assertThat(StoredUnitIds.translate(computed)).isEqualTo(cluster);
             assertThat("focus".equals(kind) ? units.focus(computed) : units.scope(computed)).isEqualTo(unit);
+            // The card step's offer key keeps the card scope of before the change.
+            assertThat(StoredUnitIds.legacyScopeId(cluster)).isEqualTo(DeclaredCourseUnits.computedScopeId(LINEAR_ALGEBRA, unitId));
+            assertThat(unit.legacyScopeId()).isEqualTo(DeclaredCourseUnits.computedScopeId(LINEAR_ALGEBRA, unitId));
         }
+        assertThat(rowsByUnit).hasSize(21).allSatisfy((unitId, kinds) -> assertThat(kinds).containsExactlyInAnyOrder("focus", "scope"));
         assertThat(StoredUnitIds.translate("an-unknown-id")).isEqualTo("an-unknown-id");
+        assertThat(StoredUnitIds.legacyScopeId("an-unknown-id")).isEqualTo("an-unknown-id");
         assertThat(StoredUnitIds.translate(null)).isNull();
+    }
+
+    /** Each unit of the old form and the one cluster of the catalog whose atoms are the unit's total scope. */
+    private static Map<String, String> clustersByEqualAtoms(SkillLandscape course) {
+        Map<String, LearningGoal> goals = course.getGoals().stream()
+                .collect(Collectors.toMap(LearningGoal::getId, Function.identity()));
+        var own = new java.util.HashMap<String, Set<String>>();
+        course.getGoalPlacements().stream().filter(placement -> placement.isOwnership())
+                .forEach(placement -> own.computeIfAbsent(placement.getUnitId(), ignored -> new LinkedHashSet<>()).add(placement.getGoalId()));
+        var result = new java.util.LinkedHashMap<String, String>();
+        for (var unit : course.getProgramUnits()) {
+            Set<String> scope = scope(unit.getId(), course, own);
+            List<String> matches = goals.values().stream().filter(goal -> !LearnerService.isAtomicGoal(goal))
+                    .filter(goal -> atoms(goal.getId(), goals).equals(scope)).map(LearningGoal::getId).toList();
+            assertThat(matches).as(unit.getId()).hasSize(1);
+            result.put(unit.getId(), matches.getFirst());
+        }
+        return result;
+    }
+
+    private static Set<String> scope(String unitId, SkillLandscape course, Map<String, Set<String>> own) {
+        var result = new LinkedHashSet<>(own.getOrDefault(unitId, Set.of()));
+        course.getProgramUnits().stream().filter(unit -> unitId.equals(unit.getParentUnitId()))
+                .forEach(child -> result.addAll(scope(child.getId(), course, own)));
+        return result;
     }
 
     /**
@@ -204,12 +244,8 @@ public class DeclaredCourseUnitsTest {
         Path source = linearAlgebraDirectory();
         var before = build(linearAlgebra(source));
         ObjectNode authored = (ObjectNode) mapper.readTree(source.resolve(LINEAR_ALGEBRA_FILE).toFile());
-        JsonNode table;
-        try (var stream = StoredUnitIds.class.getResourceAsStream(StoredUnitIds.RESOURCE)) {
-            table = mapper.readTree(stream);
-        }
-        Map<String, String> clusterOf = new java.util.HashMap<>();
-        table.path("rows").forEach(row -> clusterOf.put(row.path("unitId").asText(), row.path("clusterId").asText()));
+        // The clusters come from the catalog's atom sets, not from the table, so a swapped row would show below.
+        Map<String, String> clusterOf = clustersByEqualAtoms(linearAlgebra(source));
         for (JsonNode unit : authored.withArray("programUnits")) {
             ObjectNode declaration = objectById(authored, "goals", clusterOf.get(unit.path("id").asText())).putObject("learningUnit")
                     .put("promise", unit.path("promise").asText()).put("promiseEn", unit.path("promiseEn").asText())
@@ -238,9 +274,12 @@ public class DeclaredCourseUnitsTest {
             assertThat(after.path(atom)).extracting(DeclaredCourseUnits.Unit::focusId)
                     .containsExactlyElementsOf(before.path(atom).stream().map(DeclaredCourseUnits.Unit::focusId).toList());
         }
-        for (var entry : StoredUnitIds.table().entrySet()) {
-            assertThat(after.focus(entry.getKey())).isEqualTo(after.focus(entry.getValue()));
-            assertThat(after.scope(entry.getKey())).isEqualTo(after.focus(entry.getValue()));
+        for (var entry : clusterOf.entrySet()) {
+            // Without the old form only the table leads a stored computed ID to its unit, and to the right one.
+            var unit = after.focus(entry.getValue());
+            assertThat(after.focus(DeclaredCourseUnits.computedFocusId(LINEAR_ALGEBRA, entry.getKey()))).as(entry.getKey()).isEqualTo(unit);
+            assertThat(after.scope(DeclaredCourseUnits.computedScopeId(LINEAR_ALGEBRA, entry.getKey()))).as(entry.getKey()).isEqualTo(unit);
+            assertThat(unit.legacyScopeId()).isEqualTo(DeclaredCourseUnits.computedScopeId(LINEAR_ALGEBRA, entry.getKey()));
         }
         assertThat(after.rejectedOpenings()).isEmpty();
     }
@@ -257,6 +296,7 @@ public class DeclaredCourseUnitsTest {
                 .containsExactly("Refresher", "Part", "Child A", "Child B");
         assertThat(units.units()).allSatisfy(unit -> {
             assertThat(unit.scopeId()).isEqualTo(unit.focusId());
+            assertThat(unit.legacyScopeId()).as("a unit without a row of the table keeps its cluster").isEqualTo(unit.focusId());
             var before = old.focus(unit.focusId());
             assertThat(before).as(unit.label()).isNotNull();
             assertThat(unit.atoms()).isEqualTo(before.atoms());

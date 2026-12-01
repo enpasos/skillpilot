@@ -25,8 +25,12 @@ record DeclaredCourseUnits(List<Unit> units, Map<String, Unit> byFocus, Map<Stri
         Map<String, List<Unit>> byAtom, Set<String> rejectedOpenings) {
     static final DeclaredCourseUnits EMPTY = new DeclaredCourseUnits(List.of(), Map.of(), Map.of(), Map.of(), Set.of());
 
+    /**
+     * One declared unit. {@code legacyScopeId} is the card scope the unit had before 1 December 2026 (a computed ID
+     * for a course unit, else its scope); only the card step's offer key reads it, so an offer stays the same offer.
+     */
     record Unit(String landscapeId, String focusId, String scopeId, String label, String labelEn,
-            Set<String> atoms, String openingId) {}
+            Set<String> atoms, String openingId, String legacyScopeId) {}
 
     /** The unit a stored or requested focus names; a computed ID of the frozen table reads as its cluster. */
     Unit focus(String id) {
@@ -156,7 +160,8 @@ record DeclaredCourseUnits(List<Unit> units, Map<String, Unit> byFocus, Map<Stri
                         ? openings.getFirst() : null;
                 if (opening == null) rejectedOpenings.addAll(openings);
                 Unit unit = new Unit(landscape, focusId, scopeId, declaration.getLabel(), declaration.getLabelEn(),
-                        Collections.unmodifiableSet(new LinkedHashSet<>(atoms)), opening);
+                        Collections.unmodifiableSet(new LinkedHashSet<>(atoms)), opening,
+                        catalogForm ? StoredUnitIds.legacyScopeId(id) : scopeId);
                 byLocalId.put(id, unit);
             });
             if (catalogForm) {
@@ -192,7 +197,7 @@ record DeclaredCourseUnits(List<Unit> units, Map<String, Unit> byFocus, Map<Stri
             byLocalId.replaceAll((id, computed) -> {
                 List<String> aliases = aliasesByUnit.getOrDefault(id, List.of());
                 Unit unit = aliases.isEmpty() ? computed : new Unit(landscape, aliases.getFirst(), aliases.getFirst(),
-                        computed.label(), computed.labelEn(), computed.atoms(), computed.openingId());
+                        computed.label(), computed.labelEn(), computed.atoms(), computed.openingId(), computed.scopeId());
                 units.put(unit.focusId(), unit);
                 focuses.put(unit.focusId(), unit);
                 scopes.putIfAbsent(unit.scopeId(), unit);
@@ -266,7 +271,7 @@ record DeclaredCourseUnits(List<Unit> units, Map<String, Unit> byFocus, Map<Stri
                     ? orientations.getFirst() : null;
             if (opening == null) rejectedOpenings.addAll(orientations);
             Unit projected = new Unit(landscape, focusId, unit.nodeId(), unit.label(), unit.labelEn(),
-                    Collections.unmodifiableSet(new LinkedHashSet<>(atoms)), opening);
+                    Collections.unmodifiableSet(new LinkedHashSet<>(atoms)), opening, unit.nodeId());
             units.put(focusId, projected);
             focuses.put(focusId, projected);
             byNode.put(unit.nodeId(), projected);

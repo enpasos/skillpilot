@@ -5,6 +5,7 @@ import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.skillpilot.backend.ai.CoachToolFacade;
+import com.skillpilot.backend.service.StoredUnitIds;
 import com.skillpilot.backend.ai.ConversationLanguageGuidance;
 import com.skillpilot.backend.ai.ExamAttemptGuidance;
 import com.skillpilot.backend.ai.ExamGradingGuidance;
@@ -1527,8 +1528,10 @@ public class ClaudeV1McpContractAdapter {
             String connectionId,
             Map<String, Object> arguments) {
         String goalId = requiredIdentifier(arguments, ARG_GOAL_ID);
+        // A practice action published before 1 December 2026 names its unit by the computed card scope; the
+        // practice and its review capabilities carry the unit's cluster.
         String practiceScopeId = arguments.containsKey(ARG_PRACTICE_SCOPE_ID)
-                ? requiredIdentifier(arguments, ARG_PRACTICE_SCOPE_ID) : null;
+                ? StoredUnitIds.translate(requiredIdentifier(arguments, ARG_PRACTICE_SCOPE_ID)) : null;
         long expectedStateVersion = requiredStateVersion(arguments);
         String requestedLanguage = requestedLanguage(arguments);
         return sessionCoordinator.read(connectionId, ctx -> {
@@ -1588,12 +1591,13 @@ public class ClaudeV1McpContractAdapter {
                         response = coachToolFacade.reviewMemoryPracticeCard(
                                 ctx.skillpilotId(),
                                 language,
-                                new MemoryPracticeReviewRequest(goalId, cardId, rating, claim.practiceScopeId()));
+                                new MemoryPracticeReviewRequest(goalId, cardId, rating,
+                                        StoredUnitIds.translate(claim.practiceScopeId())));
                     } catch (ResponseStatusException e) {
                         throw mapMemoryPracticeError(e);
                     }
                     validateMemoryPracticeResponse(response, goalId);
-                    return memoryPracticeReceipt(response, claim.practiceScopeId());
+                    return memoryPracticeReceipt(response, StoredUnitIds.translate(claim.practiceScopeId()));
                 });
 
         Map<String, Object> receipt = new LinkedHashMap<>(outcome.value());
@@ -1765,7 +1769,8 @@ public class ClaudeV1McpContractAdapter {
 
             Map<String, Object> response = projectRecallAnswers(language, answers);
             // A separate capability for the grading step, so releasing answers and writing results
-            // are two distinct, individually bound authorizations.
+            // are two distinct, individually bound authorizations. A batch issued before 1 December 2026 names its
+            // unit by the computed card scope; the new capability carries the unit's cluster.
             response.put("gradingCapability", capabilityService.mintRecallGradingCapability(
                     connectionId,
                     claim.goalId(),
@@ -1773,7 +1778,7 @@ public class ClaudeV1McpContractAdapter {
                     claim.configuredBatchSize(),
                     ctx.stateVersion(),
                     claim.issuedAt(),
-                    claim.practiceScopeId()));
+                    StoredUnitIds.translate(claim.practiceScopeId())));
             return response;
         }).value();
     }

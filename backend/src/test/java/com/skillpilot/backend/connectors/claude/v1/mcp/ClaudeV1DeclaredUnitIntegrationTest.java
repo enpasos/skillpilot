@@ -20,6 +20,8 @@ import com.skillpilot.backend.landscape.GoalPlacement;
 import com.skillpilot.backend.landscape.LearningGoal;
 import com.skillpilot.backend.service.DeclaredCourseUnitsTest;
 import com.skillpilot.backend.service.LearnerService;
+import com.skillpilot.backend.service.srs.SrsCardStepFacts;
+import com.skillpilot.backend.repository.LearnerGoalCompletionRepository;
 import com.skillpilot.backend.repository.LearnerLearningPlanRepository;
 import com.skillpilot.backend.repository.LearnerRepository;
 import com.skillpilot.backend.repository.PlannedGoalRepository;
@@ -71,6 +73,7 @@ class ClaudeV1DeclaredUnitIntegrationTest {
     @Autowired LearnerRepository learners;
     @Autowired PlannedGoalRepository plannedGoals;
     @Autowired LearnerLearningPlanRepository learningPlans;
+    @Autowired LearnerGoalCompletionRepository completions;
     @Autowired LearnerService learnerService;
     @Autowired ObjectMapper mapper;
     private String learnerId;
@@ -271,6 +274,10 @@ class ClaudeV1DeclaredUnitIntegrationTest {
         complete(activatePublished(context(), PARENT_GOAL));
         JsonNode boundary = context();
         assertThat(practiceScope(boundary)).isEqualTo(PARENT_ALIAS);
+        // The offer key keeps the card scope of before the change, so an offer declined then stays declined.
+        var completion = completions.findFirstByLearner_SkillpilotIdOrderByOccurredAtDesc(learnerId).orElseThrow();
+        assertThat(boundary.path("cardStep").path("offerKey").asText()).isEqualTo(SrsCardStepFacts.offerKey(
+                completion.getId() + "@" + completion.getOccurredAt().toEpochMilli(), computedScope, DECK));
         markKnown(boundary, openPractice(boundary, PARENT_CARD));
         JsonNode check = context();
         assertBox(check, 0, 1);
@@ -319,6 +326,52 @@ class ClaudeV1DeclaredUnitIntegrationTest {
         });
         assertThat(learnerService.resolveLearningPlanGoalIds(learnerId, COURSE, List.of(computedFocus)))
                 .as("a stored section under the computed ID still resolves").contains(PARENT_GOAL);
+    }
+
+    /**
+     * Continuing a stored plan section that names the parent unit by its computed ID writes the cluster as the focus
+     * and parks the unit entry with the cluster (only cluster IDs are written since 1 December 2026).
+     */
+    @Test
+    void continuingASectionUnderTheComputedIdWritesTheCluster() throws Exception {
+        String computedFocus = DeclaredCourseUnitsTest.computedFocusId("parent");
+        createLearner(false);
+        learnerService.applyLearningPlanScopeTransition(learnerId, false, true, List.of(computedFocus), PARENT_GOAL,
+                false, "TEST_PLAN_CONTINUATION");
+        assertThat(plannedGoals.findByLearner_SkillpilotId(learnerId)).extracting(PlannedGoal::getGoalId)
+                .containsExactly(PARENT_ALIAS);
+        Learner learner = learners.findById(learnerId).orElseThrow();
+        assertThat(learner.getActiveGoalId()).as("the unit opens at its opening first").isEqualTo(PARENT_OPENING);
+        assertThat(learner.getPendingUnitEntry()).contains(PARENT_ALIAS, PARENT_GOAL).doesNotContain(computedFocus);
+    }
+
+    /** A backup made today names a unit by its cluster only, also where a stored focus or section holds a computed ID. */
+    @Test
+    void anExportWritesTheClusterForAStoredComputedId() throws Exception {
+        String computedFocus = DeclaredCourseUnitsTest.computedFocusId("parent");
+        createLearner(false);
+        Learner learner = learners.findById(learnerId).orElseThrow();
+        plannedGoals.saveAndFlush(new PlannedGoal(learner, computedFocus));
+        var block = new LearnerLearningPlanApi.Block("parent-unit", "learning", computedFocus, "Parent unit",
+                LocalDate.parse("2026-12-07"), LocalDate.parse("2026-12-18"), null,
+                List.of(PARENT_OPENING, PARENT_GOAL), List.of(computedFocus));
+        var plan = new LearnerLearningPlan();
+        plan.setLearner(learner);
+        plan.setLandscapeId(COURSE);
+        plan.setCurriculumId(COURSE);
+        plan.setScopeFingerprint("sha256:" + "0".repeat(64));
+        plan.setRevision(1);
+        plan.setBlocksJson(mapper.writeValueAsString(List.of(block)));
+        plan.setCapturedAt(java.time.Instant.parse("2026-11-30T12:00:00Z"));
+        learningPlans.saveAndFlush(plan);
+
+        var exported = learnerService.exportLearner(learnerId).data();
+        assertThat(exported.plannedGoals()).doesNotContain(computedFocus);
+        assertThat(exported.learningPlans()).singleElement().satisfies(portable -> assertThat(portable.blocks())
+                .singleElement().satisfies(exportedBlock -> {
+                    assertThat(exportedBlock.goalIds()).containsExactly(PARENT_ALIAS);
+                    assertThat(exportedBlock.goalId()).isEqualTo(PARENT_ALIAS);
+                }));
     }
 
     private void createLearner(boolean autoPilot) throws Exception {
