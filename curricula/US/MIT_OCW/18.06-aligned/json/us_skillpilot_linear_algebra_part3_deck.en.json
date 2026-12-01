@@ -18,7 +18,7 @@
     {
       "id": "b21c50c1-a598-50d5-974a-e0bfcdf80796",
       "front": "When does a real square matrix have a singular value decomposition with $U = V$?",
-      "back": "Exactly when it is symmetric and positive semidefinite. $A = U\\Sigma U^{\\mathrm T}$ gives $A^{\\mathrm T} = A$, and $AU = U\\Sigma$ makes the $\\sigma_j \\geq 0$ its eigenvalues; conversely a positive semidefinite $Q\\Lambda Q^{\\mathrm T}$ is already such a decomposition. A symmetric $S$ plus $\\mu I$ has one exactly for $\\mu \\geq -\\lambda_{\\min}$.",
+      "back": "Exactly when it is symmetric and positive semidefinite. $A = U\\Sigma U^{\\mathrm T}$ gives $A^{\\mathrm T} = A$, and $AU = U\\Sigma$ makes the $\\sigma_j \\geq 0$ its eigenvalues; conversely a positive semidefinite $Q\\Lambda Q^{\\mathrm T}$ is already such a decomposition when its eigenvalues are ordered from largest to smallest. A symmetric $S$ plus $\\mu I$ has one exactly for $\\mu \\geq -\\lambda_{\\min}$.",
       "originGoalIds": [
         "70d01dae-c0de-55d5-bd77-c2a2d77120ca"
       ],
@@ -39,7 +39,7 @@
     },
     {
       "id": "4f88a70e-b196-5915-afca-f80f42db1d64",
-      "front": "A real $2 \\times 2$ matrix has the trace $\\tau$ and the determinant $\\delta$ with $\\tau^2 < 4\\delta$. When do its two long-run tests pass?",
+      "front": "A real $2 \\times 2$ matrix has the trace $\\tau$ and the determinant $\\delta$ with $\\tau^2 < 4\\delta$. When do the solutions of its differential equation and of its difference equation decay?",
       "back": "Its eigenvalues $a \\pm bi$ are not real, their sum is $\\tau = 2a$ and their product is $\\delta = a^2 + b^2 = \\lvert\\lambda\\rvert^2$. So $d\\mathbf{u}/dt = A\\mathbf{u}$ decays exactly when $\\tau < 0$, and $\\mathbf{u}_{k+1} = A\\mathbf{u}_k$ decays exactly when $\\delta < 1$.",
       "originGoalIds": [
         "d2e4d5bd-9885-594f-9668-14a93ce7a592"
@@ -61,8 +61,8 @@
     },
     {
       "id": "49816227-422f-5955-a68b-ccfba0c8ae40",
-      "front": "Why is $\\Sigma = U^{\\mathrm T}AV$ in general not similar to $A$, and which matrix does the pseudoinverse have in the reversed bases?",
-      "back": "Similar matrices describe one transformation in one basis used for inputs and outputs; $U^{\\mathrm T}AV$ uses two different bases, so its diagonal holds the singular values, not the eigenvalues. In the input basis $\\mathbf{u}_1, \\dots, \\mathbf{u}_m$ and the output basis $\\mathbf{v}_1, \\dots, \\mathbf{v}_n$ the matrix of $A^+$ is $\\Sigma^+$, with $\\frac{1}{\\sigma_1}, \\dots, \\frac{1}{\\sigma_r}$ on its diagonal; for an invertible $A$ it is $\\Sigma^{-1}$.",
+      "front": "For a square matrix, why is $\\Sigma = U^{\\mathrm T}AV$ in general not similar to $A$? And which matrix does the pseudoinverse have in the reversed bases, also for a matrix that is not square?",
+      "back": "Similar matrices describe one transformation in one basis used for inputs and outputs; $U^{\\mathrm T}AV$ may use two different bases, so its diagonal holds the singular values, which need not be the eigenvalues. Similarity is not defined for matrices that are not square. In the input basis $\\mathbf{u}_1, \\dots, \\mathbf{u}_m$ and the output basis $\\mathbf{v}_1, \\dots, \\mathbf{v}_n$ the matrix of $A^+$ is $\\Sigma^+$, with $\\frac{1}{\\sigma_1}, \\dots, \\frac{1}{\\sigma_r}$ on its diagonal; for an invertible $A$ the matrix of the pseudoinverse in these swapped bases is $\\Sigma^{-1}$.",
       "originGoalIds": [
         "ae0c2615-ca17-54bd-911f-55202d1046d8"
       ],
