@@ -1,10 +1,12 @@
 import { mapEntryPath } from './mapEntryPath'
-import type { LearningMapFixture } from './types'
+import type { LearningMapFixture, MapEntryKind } from './types'
 
 /** An atomic goal at the far end of a direct prerequisite that leaves the board. */
 export interface OutsideConnection {
   goalId: string
   title: string
+  /** The goal's kind on the map, which the open mark shows; absent when the map does not show the goal. */
+  kind?: MapEntryKind
   /** Titles of the units that hold the goal, outermost first ("Part I", "U6"); empty at the top level. */
   unitPath: string[]
   /** The board that holds the goal; bundling groups by it. */
@@ -70,6 +72,7 @@ export function getOutsideConnections(fixture: LearningMapFixture, scopeId: stri
   const describe = (id: string, backward: boolean): OutsideConnection => {
     const path = pathOf(id)
     return { goalId: id, title: fixture.entries[id]?.title ?? fixture.contextGoalTitles?.[id] ?? id,
+      ...(fixture.entries[id] && { kind: fixture.entries[id].kind }),
       unitPath: path ? path.slice(1, -1).map(unit => fixture.entries[unit]?.title ?? unit) : [],
       ...(path && { unitId: path[path.length - 2] }), onMap: !!path, backward }
   }

@@ -375,7 +375,11 @@ last unit, every arrow on its own route, and the goal book's pages follow it
 Across subjects and pilot settings, green checks identify the learner's own
 successful goal evidence. The same checks in gray identify evidence-backed
 indirect credit. A goal without evidence keeps the open or active mark,
-including when the current assignment can finish without it. Show section
+including when the current assignment can finish without it. Since 30 November
+2026 the open mark shows what is to be done: a signpost for an opening, a task
+sheet for an assessment, a card stack for a deck, the target for a subject
+goal (map, rails and tree; the meta line names "Einstieg", "Prüfung" and
+"Lernkarten" and no longer "Fachziel"). Show section
 certification separately from individual goal progress. Experimental content
 is regular learning. Offer a feasible investigation at home or suitable data
 the learner can investigate in chat, and attribute only their own performance.

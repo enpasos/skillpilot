@@ -38,6 +38,19 @@ Der Product Owner will Hessen Mathematik und Physik „in jeder Hinsicht“ auf 
 
 **Integration offen.** [PR #285](https://github.com/enpasos/skillpilot/pull/285).
 
+## 30. November 2026, 22:50 MEZ – Lernkarte und Baum: das Zeichen eines offenen Ziels zeigt, was zu tun ist
+
+Der Product Owner fragte, ob Zielarten Icons bekommen sollen, weil die Art bisher nur in einer zarten grauen Unterzeile stand. Fable 5.2 schlug vor, kein zusätzliches Icon einzuführen, sondern das vorhandene Standzeichen offener Ziele die Art zeigen zu lassen; der Product Owner hat die offenen Punkte am 30. November 2026 pauschal freigegeben.
+
+**Entscheidungen.**
+- **Offene Marke nach Art:** Einstieg `Signpost`, Prüfung `ClipboardList`, Lernkarten `GalleryVerticalEnd`, Fachziel `Target` wie bisher, Einheit und Bereich `Layers3` wie bisher. Haken (grün eigener Nachweis, grau Anrechnung) und Papierflieger bleiben. Karte, beide Leisten und Baum folgen derselben Regel; das Lernzielbuch bleibt unverändert.
+- **Unterzeile:** „Fachziel“ entfällt, „Motivation“ heißt einheitlich „Einstieg“; Farbe `#62778b` (Kontrast 4,6 : 1 statt 2,9 : 1). Jedes Zeichen hat einen zugänglichen Namen aus Art und Stand. Die Randfarben der Arten bleiben vorerst.
+- **Einstiege:** Die Karte erkennt einen Einstieg jetzt zuerst an `semanticKind: "orientation"`, wie das Backend. In allen 190 Mathematik- und Physik-Sichten wechseln genau die sechs Einstiegsziele von „Fachziel“ zu „Einstieg“, an 316 Baumstellen; kein anderes Ziel ändert seine Art.
+
+**Nachweise.** Gebaut hat Opus nach Fables Vorschlag (`app/src/components/goalKindMarks.ts`, 15 Dateien). Es bestehen Lint, Typprüfung, `test:level-completion`, `test:level-completion-browser` und alle Skripte von `test:learner-map`; je Art prüft `testLevelCompletionUi.tsx` Karte und Baum. Claude hat es dem Product Owner lokal zur Ansicht gestartet.
+
+**Integration offen.** [PR #283](https://github.com/enpasos/skillpilot/pull/283).
+
 ## 30. November 2026, 20:30 MEZ – Kurs Lineare Algebra: Prüfung von Teil III freigegeben, Bilder für Teil III, stabiler Backend-Test
 
 Die Abschlüsse von #272 und #275 bis #281 sind in diesem PR nachgetragen.
