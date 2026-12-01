@@ -640,14 +640,6 @@ export const GoalCard: React.FC<GoalCardProps> = ({
           <h2 className={shouldShowVisibleTitle ? 'text-2xl font-semibold text-text-primary leading-tight' : 'sr-only'}>
             <InlineMathText text={displayTitle} />
           </h2>
-          {isLearnerAudience && focusRegion && <p data-testid="goal-card-focus-region" data-focus-region={focusRegion}
-            className={`mt-1 flex items-center gap-1.5 text-sm ${focusRegion === 'inside' ? 'text-slate-700 dark:text-slate-200' : 'focus-ink-outside'}`}>
-            {focusRegion === 'inside'
-              ? <CircleDot size={14} aria-hidden="true" className="shrink-0 text-sky-600 dark:text-sky-400" />
-              : <Circle size={14} aria-hidden="true" className="shrink-0" />}
-            <span className="min-w-0">{focusRegionLabel(focusRegion, localizedLanguage)}
-              {focusRegion === 'inside' && focusTitle && <>: <InlineMathText text={focusTitle} /></>}</span>
-          </p>}
           {!isLearnerAudience && isProjectedStructureNode && !hideTechnicalStructureUi && (
             <div className="mt-2 flex flex-wrap gap-2">
               <span className="inline-flex items-center rounded-full border border-slate-300 dark:border-slate-600 px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide text-slate-600 dark:text-slate-300">
@@ -693,6 +685,15 @@ export const GoalCard: React.FC<GoalCardProps> = ({
           ))}
         </div>
       </div>
+      {/* The learning focus region, below the title row so that it has the card's whole width. */}
+      {isLearnerAudience && focusRegion && <p data-testid="goal-card-focus-region" data-focus-region={focusRegion}
+        className={`-mt-1 mb-2 flex items-start gap-1.5 text-sm ${focusRegion === 'inside' ? 'text-slate-700 dark:text-slate-200' : 'focus-ink-outside'}`}>
+        {focusRegion === 'inside'
+          ? <CircleDot size={14} aria-hidden="true" className="mt-[3px] shrink-0 text-sky-600 dark:text-sky-400" />
+          : <Circle size={14} aria-hidden="true" className="mt-[3px] shrink-0" />}
+        <span className="min-w-0">{focusRegionLabel(focusRegion, localizedLanguage)}
+          {focusRegion === 'inside' && focusTitle && <>: <InlineMathText text={focusTitle} /></>}</span>
+      </p>}
 
       {!isLearnerAudience && isProjectedStructureNode && !hideTechnicalStructureUi && (
         <div className="mb-4 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 text-sm text-text-secondary dark:border-slate-700 dark:bg-slate-800/40">
