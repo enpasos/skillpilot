@@ -11,6 +11,7 @@ import com.skillpilot.backend.landscape.LandscapeService;
 import com.skillpilot.backend.landscape.LearningGoal;
 import com.skillpilot.backend.landscape.SkillLandscape;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -120,11 +121,35 @@ public class DeclaredCourseUnitsTest {
         assertThat(part.openingId()).isEqualTo(partOpening);
         assertThat(units.path(childAGoal).getFirst().openingId()).isEqualTo(childAOpening);
         assertThat(units.focus("5db289b1-b17f-5720-b7a6-b41760901c7f")).isEqualTo(part);
+        assertThat(part.focusId()).isEqualTo("5db289b1-b17f-5720-b7a6-b41760901c7f");
         assertThat(units.focus("a30fb7fe-39e7-5ff6-9968-7bde001d46ac")).isEqualTo(units.path(childAGoal).getFirst());
+        assertThat(units.path(childAGoal).getFirst().focusId()).isEqualTo("a30fb7fe-39e7-5ff6-9968-7bde001d46ac");
         assertThat(units.units().stream().filter(unit -> unit.atoms().stream().map(units::path)
                 .anyMatch(path -> unit.equals(path.getLast()))))
                 .extracting(DeclaredCourseUnits.Unit::label).containsExactly("Refresher", "Part");
         assertThat(units.rejectedOpenings()).isEmpty();
+    }
+
+    /**
+     * Every unit of the linear algebra course is the catalog cluster the Cockpit tree shows, so a focus on a
+     * unit stays marked in the tree (production fault of 1 December 2026).
+     */
+    @Test
+    void everyUnitOfTheLinearAlgebraCourseIsItsCatalogCluster() {
+        Path catalog = Path.of("..", "curricula", "US", "MIT_OCW", "18.06-aligned", "json");
+        if (!Files.isDirectory(catalog)) catalog = Path.of("curricula", "US", "MIT_OCW", "18.06-aligned", "json");
+        var properties = new LandscapeProperties();
+        properties.setDirectory(catalog.toString());
+        SkillLandscape course = new LandscapeService(properties, mapper).getById("3bdc6a37-9468-50ab-aee4-0a6180db477b");
+        Map<String, LearningGoal> goals = course.getGoals().stream()
+                .collect(Collectors.toMap(LearningGoal::getId, Function.identity()));
+        var units = build(course);
+        assertThat(units.units()).hasSize(21).allSatisfy(unit -> {
+            assertThat(goals.get(unit.focusId())).isNotNull();
+            assertThat(LearnerService.isAtomicGoal(goals.get(unit.focusId()))).isFalse();
+            assertThat(atoms(unit.focusId(), goals)).isEqualTo(unit.atoms());
+            assertThat(units.focus(unit.focusId())).isEqualTo(unit);
+        });
     }
 
     /** The computed ID under which a focus on a declared unit was stored from 27 November to 1 December 2026. */
