@@ -21,6 +21,16 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 1. Dezember 2026, 06:50 MEZ – Hessen E.1 bis E.3: 20 Mechanikbilder ersetzt
+
+Die unabhängige Prüfung des hessischen Physikpiloten (Codex, 30. November 2026) fand bei 20 von 32 Bestandsbildern der Einheiten E.1 bis E.3 fachliche oder zeichnerische Fehler, darunter drei, die ihrer eigenen Aussage widersprechen (Kraftpfeil beim dritten Axiom, Pfeillängen beim inelastischen Stoß, ungleiche Flächen beim Kraftstoß der Knautschzone), und 18 Alternativtexte, die nur das Lernziel wiederholen.
+
+**Was sich ändert.** Die 20 Bilder sind ersetzt, mit dem Pfeilkriterium vom 25. November 2026 (Ansatzpunkt am Körper, eigener Maßstab mit Legende, gleiche Achsenmaßstäbe beim Flächenvergleich), lesbar bei 360 Pixeln, und mit Alternativtexten, die beschreiben, was das Bild zeigt. Im Physikkatalog ändern sich nur 21 Bildlinks (20 Bilder und ein reiner Alttextwechsel beim Kraftstoß); die alten Bilddateien bleiben mit ihren Hashes erhalten. Der W1-Test vergleicht seine Kontrolle „nur der Elternknoten verlässt den Beweis“ jetzt als Menge, denn Ziele, die sich seit dem Einfrieren geändert haben, stehen zu Recht schon außerhalb.
+
+**Nachweise.** Gebaut von Codex, je Bild eine eigene und eine unabhängige Zweitsicht (`physik-batch-103.md`, zwei Einzelbelege mit aktuellen und früheren Hashes). Lokal grün: `test:physics-goal-book-inputs` (W1 zielweise), die Physik-Bildprüfungen (Rollout-Status und -Abdeckung, QA-Parität, Freigabeabdeckung, Deploy-Test), die Pfeilprüfung, `validate:graph` und `validate_schemas.py`.
+
+**Integration offen.** [PR #295](https://github.com/enpasos/skillpilot/pull/295).
+
 ## 1. Dezember 2026, 05:42 MEZ – Einheiten in Sichten: Kompositionssicht 1.4
 
 Der Product Owner hat am 30. November 2026 entschieden, dass Einheiten zum hessischen Kurs gehören und die Ziele gemeinsam bleiben (Entscheidung 1 in #285). Dieses Paket baut den Vertrag dafür: Eine Sicht erklärt eine Einheit auf einem `structure`-Knoten mit `learningUnit {promise, promiseEn, revision}`, die Wurzel nennt `learningUnitCoverage`. Alles andere wird aus der Sicht gelesen, nichts doppelt gespeichert. Noch erklärt keine hessische Sicht eine Einheit; das folgt mit den 13 Einheiten des Physikpiloten E.1 bis E.3.
