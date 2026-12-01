@@ -10,6 +10,8 @@ The `.github/workflows/ci.yml` workflow runs on:
 - pull requests targeting `main` (when opened, updated, reopened, or marked ready for review),
 - manual dispatch (`workflow_dispatch`).
 
+A newer commit of the same pull request or of `main` cancels the older run of `ci.yml`, so `main` keeps one complete run, for its newest commit (Product Owner, 1 December 2026). Scheduled and manual runs are never cancelled by another run.
+
 Documentation-only and temporary changes (`README.md`, `AGENTS.md`, `docs/**`, `sandbox/**`, `tmp/**`) do not trigger `ci.yml`; documentation is gated by its dedicated `.github/workflows/docs_checks.yml` workflow.
 
 Execution is organized into two tiers whose invariants are enforced by `scripts/ci_tiers.test.mjs` inside `quick-checks`:

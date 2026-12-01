@@ -170,7 +170,7 @@ const assertSeparateArrows = (layout: LearningScopeLayout, label: string) => {
 // rule every child unit of a board except the last has exactly one outgoing arrow, to the next unit.
 {
   const directory = new URL('../../curricula/US/MIT_OCW/18.06-aligned/json/', import.meta.url)
-  const { goals: rawGoals, ...meta } = JSON.parse(await readFile(fileURLToPath(new URL('US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.en.json', directory)), 'utf8'))
+  const { goals: rawGoals, ...meta } = JSON.parse(await readFile(fileURLToPath(new URL('US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json', directory)), 'utf8'))
   const prepared = prepareLandscapeEntries([{ ...meta, goals: rawGoals }])
   const goals = prepared.flatMap(entry => entry.goals)
   const goalIndexAll = new Map(goals.map(goal => [goal.id, goal]))

@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 2,
+  "deckId": "us_skillpilot_linear_algebra_u9",
+  "title": "Lernkarten · Determinanten",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "cards": [
+    {
+      "id": "712f1c41-e935-548b-aa5b-45f4cc418c3b",
+      "front": "Welche drei Eigenschaften legen die Determinante einer quadratischen Matrix fest?",
+      "back": "Es gilt $\\det I = 1$. Vertauschst du zwei Zeilen, kehrt sich das Vorzeichen um. In jeder einzelnen Zeile ist die Determinante linear, solange die übrigen Zeilen fest bleiben.",
+      "originGoalIds": [
+        "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084"
+      ],
+      "tags": [
+        "goal:e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084"
+      ]
+    },
+    {
+      "id": "2415db70-94db-5442-ad8d-e2ac917d22fe",
+      "front": "Wie erhältst du $\\det A$ einer $n \\times n$-Matrix $A$ durch Elimination, und wann gilt $\\det A = 0$?",
+      "back": "Gibt es $n$ Pivots, ist $\\det A$ ihr Produkt mit einem Faktor $-1$ für jede Zeilenvertauschung. Das Abziehen von Zeilenvielfachen ändert die Determinante nicht. Entsteht eine Nullzeile, gibt es weniger als $n$ Pivots und es gilt $\\det A = 0$. Das ist genau dann der Fall, wenn $A$ singulär ist.",
+      "originGoalIds": [
+        "7ace2a94-4e1c-5263-bd4e-0fac768a3b93"
+      ],
+      "tags": [
+        "goal:7ace2a94-4e1c-5263-bd4e-0fac768a3b93"
+      ]
+    },
+    {
+      "id": "d29d5b27-819b-53af-a8d0-f849c07967ba",
+      "front": "Wie lauten $\\det AB$, $\\det A^{-1}$ und $\\det A^{\\mathrm T}$ für gleich große quadratische Matrizen $A$ und $B$, wenn $A$ für den Ausdruck $A^{-1}$ als invertierbar vorausgesetzt wird?",
+      "back": "$(\\det A)(\\det B)$, $1/\\det A$ und $\\det A$.",
+      "originGoalIds": [
+        "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85"
+      ],
+      "tags": [
+        "goal:1a7cb3ab-cee9-5b26-badd-019d7c5b4e85"
+      ]
+    },
+    {
+      "id": "21256260-f4c7-5a6a-81e4-c751df96d88a",
+      "front": "Welche Produkte kommen in der Leibniz-Formel für eine $n \\times n$-Determinante vor, und wie lautet die Entwicklung nach Kofaktoren entlang der Zeile $i$?",
+      "back": "Die $n!$ Produkte mit je einem Eintrag aus jeder Zeile und jeder Spalte. Jedes trägt das Vorzeichen seiner Permutationsmatrix. Es gilt $\\det A = a_{i1}C_{i1} + \\dots + a_{in}C_{in}$ mit $C_{ij} = (-1)^{i+j}\\det M_{ij}$. Dabei entsteht $M_{ij}$ aus $A$ durch Streichen von Zeile $i$ und Spalte $j$.",
+      "originGoalIds": [
+        "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+        "dbad4786-edc2-5056-a590-97dda2f80606"
+      ],
+      "tags": [
+        "goal:07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
+        "goal:dbad4786-edc2-5056-a590-97dda2f80606"
+      ]
+    },
+    {
+      "id": "19a092ac-d453-5dd9-8410-486295ae477f",
+      "front": "Wie erhältst du mit Kofaktoren die Inverse $A^{-1}$ und die Lösung von $A\\mathbf{x} = \\mathbf{b}$ für eine quadratische Matrix $A$ mit $\\det A \\neq 0$?",
+      "back": "$A^{-1} = C^{\\mathrm T}/\\det A$, wobei die Kofaktormatrix transponiert wird. Die cramersche Regel lautet $x_j = \\det B_j/\\det A$. Für $B_j$ nimmst du $A$ und ersetzt die Spalte $j$ durch $\\mathbf{b}$.",
+      "originGoalIds": [
+        "549c406b-7dfc-547f-b9d7-1aaae650706c",
+        "7436cd38-d45c-556a-a5f2-232db16f5dc4"
+      ],
+      "tags": [
+        "goal:549c406b-7dfc-547f-b9d7-1aaae650706c",
+        "goal:7436cd38-d45c-556a-a5f2-232db16f5dc4"
+      ]
+    },
+    {
+      "id": "94f5c274-add0-5c54-961e-6740898d99cf",
+      "front": "Wie groß sind der Flächeninhalt des Parallelogramms mit den Kanten $(a, b)$ und $(c, d)$ sowie das Volumen des Spats, dessen Kanten die Zeilen einer quadratischen Matrix $A$ sind?",
+      "back": "$|ad - bc|$ beziehungsweise $|\\det A|$.",
+      "originGoalIds": [
+        "1e83de1e-9574-5e17-8e49-45a9adb7225a"
+      ],
+      "tags": [
+        "goal:1e83de1e-9574-5e17-8e49-45a9adb7225a"
+      ]
+    }
+  ]
+}

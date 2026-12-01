@@ -21,6 +21,32 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 1. Dezember 2026, 07:16 MEZ – Ein Kurs in zwei Sprachen: die Lineare Algebra auf Deutsch
+
+Der Product Owner wollte die Lineare Algebra als einen Kurs in zwei Sprachen, wie die Gymnasialfächer, mit deutschem Lernzielbuch, und den Umbau ohne Zwischenstände (30. November 2026). Dieses Paket bringt ihn vollständig: Deutsch in den Hauptfeldern, Englisch in den `*En`-Feldern, deutsche Bilder, deutsches Buch.
+
+**Was sich ändert.**
+- **Text:** alle drei Teile, 2.654 deutsche Felder (Teil I 1.090, Teil II 721, Teil III 843), dazu Kurstitel, Wurzelziel und Kurseinheit; 19 deutsche Decks mit 112 Karten, gleiche IDs, Bindungen und Tags. Je Element sind die Formeln in beiden Sprachen gleich (17.100 je Seite, kein Unterschied).
+- **Englisch:** die Fehler, die die deutsche Arbeit im Original fand, sind auch im Englischen behoben (Teil I schon mit #287, Teile II und III hier: 56 Ersetzungen; drei Bewertungszeilen umformuliert, Punkte und Bestehensgrenzen unverändert, in den Qualitätskarten vermerkt).
+- **Umstellung:** `locale: de-DE`, Datei `…/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json` (30 Verweise nachgeführt), Titel „Lineare Algebra · angelehnt an MIT 18.06 (MIT OpenCourseWare)“, `bilingualCheck: "gate"`; die deutsche Ausgabe des Lernzielbuchs ist gelistet, der Kursreiter öffnet die Ausgabe der Oberflächensprache. `landscapeId`, Ziel- und Karten-IDs bleiben, Lernstände sind unberührt.
+- **Bilder:** 80 deutsche Fassungen (70 PNG, 10 SVG) von Codex für 82 Ziele, die englische Datei als `urlEn`; 31 sprachneutrale Bilder bleiben gemeinsam. QS je Ziel und Sprache (Regel aus #286), 195 Einträge.
+
+**Nachweise.** Deutsch von einem Claude-Bauagenten (Teil I, von Codex geprüft) und von Codex (Teile II und III, von drei unabhängigen Claude-Prüfern gelesen); alle Befunde umgesetzt. `check:two-languages` als Gate ohne Unterschied (210 Zieltexte, 21 Einheitentexte, 767 Linktexte, 36 Prüfungen, 609 Bewertungsschritte, 19 Deckpaare); beide Bücher gebaut und gerendert (deutsch 296, englisch 281 Seiten); Schemata, Kursformeln, Bestehensgrenzen, Einheitenverträge, Lernzielbuch- und Laufzeittests, Typprüfung und 157 Backend-Tests (Sitzungssprache, Kurs, Decks) grün.
+
+**Für den Product Owner.** Die deutschen Bilddateien stehen auf `pilot`, auch bei den zwölf SVG, deren englische Fassung er freigegeben hat (`released`): eine Freigabe bindet die geprüften Bytes und geht nicht auf andere Dateien über.
+
+**Integration offen.** [PR #297](https://github.com/enpasos/skillpilot/pull/297).
+
+## 1. Dezember 2026, 06:50 MEZ – Hessen E.1 bis E.3: 20 Mechanikbilder ersetzt
+
+Die unabhängige Prüfung des hessischen Physikpiloten (Codex, 30. November 2026) fand bei 20 von 32 Bestandsbildern der Einheiten E.1 bis E.3 fachliche oder zeichnerische Fehler, darunter drei, die ihrer eigenen Aussage widersprechen (Kraftpfeil beim dritten Axiom, Pfeillängen beim inelastischen Stoß, ungleiche Flächen beim Kraftstoß der Knautschzone), und 18 Alternativtexte, die nur das Lernziel wiederholen.
+
+**Was sich ändert.** Die 20 Bilder sind ersetzt, mit dem Pfeilkriterium vom 25. November 2026 (Ansatzpunkt am Körper, eigener Maßstab mit Legende, gleiche Achsenmaßstäbe beim Flächenvergleich), lesbar bei 360 Pixeln, und mit Alternativtexten, die beschreiben, was das Bild zeigt. Im Physikkatalog ändern sich nur 21 Bildlinks (20 Bilder und ein reiner Alttextwechsel beim Kraftstoß); die alten Bilddateien bleiben mit ihren Hashes erhalten. Der W1-Test vergleicht seine Kontrolle „nur der Elternknoten verlässt den Beweis“ jetzt als Menge, denn Ziele, die sich seit dem Einfrieren geändert haben, stehen zu Recht schon außerhalb.
+
+**Nachweise.** Gebaut von Codex, je Bild eine eigene und eine unabhängige Zweitsicht (`physik-batch-103.md`, zwei Einzelbelege mit aktuellen und früheren Hashes). Lokal grün: `test:physics-goal-book-inputs` (W1 zielweise), die Physik-Bildprüfungen (Rollout-Status und -Abdeckung, QA-Parität, Freigabeabdeckung, Deploy-Test), die Pfeilprüfung, `validate:graph` und `validate_schemas.py`.
+
+**Zurückgenommen.** [PR #295](https://github.com/enpasos/skillpilot/pull/295) kam am 1. Dezember 2026 auf `main` und senkte die Physik von M7 auf M6: Die neuen Bilder und Alternativtexte änderten bei allen 21 Zielen den Fingerabdruck, an den ihre positiven Verständnisbelege gebunden sind (CQR-303: 99 von 497 Zielen nicht mehr vollständig, 24 blockierende Belege). Der vollständige Export-Gate auf `main` fand das. [PR #299](https://github.com/enpasos/skillpilot/pull/299) nimmt die Änderung vollständig zurück. Die Bilder kommen als eigenes Paket wieder, zusammen mit neuen Belegen für die 21 Ziele, und ein Paket, das Ziele ändert, prüft künftig vor dem PR `quality:curriculum-status:check`.
+
 ## 1. Dezember 2026, 05:42 MEZ – Einheiten in Sichten: Kompositionssicht 1.4
 
 Der Product Owner hat am 30. November 2026 entschieden, dass Einheiten zum hessischen Kurs gehören und die Ziele gemeinsam bleiben (Entscheidung 1 in #285). Dieses Paket baut den Vertrag dafür: Eine Sicht erklärt eine Einheit auf einem `structure`-Knoten mit `learningUnit {promise, promiseEn, revision}`, die Wurzel nennt `learningUnitCoverage`. Alles andere wird aus der Sicht gelesen, nichts doppelt gespeichert. Noch erklärt keine hessische Sicht eine Einheit; das folgt mit den 13 Einheiten des Physikpiloten E.1 bis E.3.

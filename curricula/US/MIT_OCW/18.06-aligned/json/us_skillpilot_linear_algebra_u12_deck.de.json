@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 2,
+  "deckId": "us_skillpilot_linear_algebra_u12",
+  "title": "Lernkarten · Symmetrische und positiv definite Matrizen",
+  "landscapeId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+  "cards": [
+    {
+      "id": "a1ea2eaf-ab64-58a4-8e67-9e0d035d98ee",
+      "front": "Was gilt für Eigenwerte und Eigenvektoren einer reellen symmetrischen Matrix? Warum stehen Eigenvektoren zu verschiedenen Eigenwerten senkrecht aufeinander?",
+      "back": "Die Eigenwerte sind reell, und die Eigenvektoren lassen sich orthogonal wählen. Aus $A\\mathbf{x} = \\lambda_1\\mathbf{x}$ und $A\\mathbf{y} = \\lambda_2\\mathbf{y}$ mit $\\lambda_1 \\neq \\lambda_2$ folgt $\\lambda_1\\mathbf{x}^{\\mathrm T}\\mathbf{y} = \\mathbf{x}^{\\mathrm T}A\\mathbf{y} = \\lambda_2\\mathbf{x}^{\\mathrm T}\\mathbf{y}$, also $\\mathbf{x}^{\\mathrm T}\\mathbf{y} = 0$.",
+      "originGoalIds": [
+        "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9"
+      ],
+      "tags": [
+        "goal:afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9"
+      ]
+    },
+    {
+      "id": "3d77b3c3-687e-5234-85e6-b5f2537f6a54",
+      "front": "Wie stellst du eine symmetrische Matrix mit ihren normierten Eigenvektoren dar?",
+      "back": "$A = Q\\Lambda Q^{\\mathrm T} = \\lambda_1\\mathbf{q}_1\\mathbf{q}_1^{\\mathrm T} + \\dots + \\lambda_n\\mathbf{q}_n\\mathbf{q}_n^{\\mathrm T}$, mit orthonormalen Eigenvektoren in $Q$, sodass $Q^{-1} = Q^{\\mathrm T}$ gilt. Jedes $\\mathbf{q}_i\\mathbf{q}_i^{\\mathrm T}$ projiziert auf die Gerade durch $\\mathbf{q}_i$.",
+      "originGoalIds": [
+        "68878913-a88e-5ff2-84ff-290d47629067"
+      ],
+      "tags": [
+        "goal:68878913-a88e-5ff2-84ff-290d47629067"
+      ]
+    },
+    {
+      "id": "2c12015c-7d0a-5fb5-92ca-6394ef8b4b5d",
+      "front": "Was sagen die Pivots einer symmetrischen Matrix über ihre Eigenwerte aus?",
+      "back": "Kommt die Elimination ohne Zeilentausch aus und liefert sie $n$ Pivots ungleich null, sind die Anzahlen positiver und negativer Pivots gleich den jeweiligen Anzahlen positiver und negativer Eigenwerte. Die Anzahl der positiven Pivots von $A - cI$ gibt an, wie viele Eigenwerte der ursprünglichen Matrix oberhalb von $c$ liegen. Auch die Elimination der verschobenen Matrix muss ohne Zeilentausch auskommen und ebenso viele Pivots ungleich null wie Zeilen liefern.",
+      "originGoalIds": [
+        "4603a52f-da4a-5b04-8282-0131cc1ee23c"
+      ],
+      "tags": [
+        "goal:4603a52f-da4a-5b04-8282-0131cc1ee23c"
+      ]
+    },
+    {
+      "id": "dcb4ddbc-45ce-5a75-b9e7-c64faf76c977",
+      "front": "Wie prüfst du, ob eine symmetrische Matrix positiv definit ist? Wo erscheinen die Pivots nach quadratischer Ergänzung?",
+      "back": "Alle Eigenwerte positiv, $n$ positive Pivots ohne Zeilentausch, alle führenden Hauptminoren positiv oder $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} > 0$ für jeden Vektor $\\mathbf{x}$ ungleich null. Für $2 \\times 2$ erhältst du $ax^2 + 2bxy + cy^2 = a\\left(x + \\frac{b}{a}y\\right)^2 + \\frac{ac - b^2}{a}y^2$, mit den Pivots als Koeffizienten vor den Quadraten.",
+      "originGoalIds": [
+        "567c2eec-eb0e-5824-ac06-7fe3a681994f"
+      ],
+      "tags": [
+        "goal:567c2eec-eb0e-5824-ac06-7fe3a681994f"
+      ]
+    },
+    {
+      "id": "3b01f391-a697-5b9a-a87b-2d10309df546",
+      "front": "Wie verlaufen die Achsen der Ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$ zu einer positiv definiten $2 \\times 2$-Matrix $A$?",
+      "back": "Sie verlaufen in Richtung der normierten Eigenvektoren $\\mathbf{q}_1$ und $\\mathbf{q}_2$, mit den Halbachsenlängen $\\frac{1}{\\sqrt{\\lambda_1}}$ und $\\frac{1}{\\sqrt{\\lambda_2}}$, denn es gilt $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = \\lambda_1y_1^2 + \\lambda_2y_2^2$ für $\\mathbf{y} = Q^{\\mathrm T}\\mathbf{x}$.",
+      "originGoalIds": [
+        "3a806116-f7ac-5dee-943b-7588ba9d3b59"
+      ],
+      "tags": [
+        "goal:3a806116-f7ac-5dee-943b-7588ba9d3b59"
+      ]
+    },
+    {
+      "id": "65d8bb41-b1a2-5d7e-a576-207b72a0e792",
+      "front": "Wann ist $A^{\\mathrm T}A$ positiv definit, und warum?",
+      "back": "Wenn die Spalten von $A$ linear unabhängig sind. Dann ist $\\mathbf{x}^{\\mathrm T}A^{\\mathrm T}A\\mathbf{x} = \\lVert A\\mathbf{x}\\rVert^2$ positiv, außer wenn $A\\mathbf{x} = \\mathbf{0}$ gilt, und das erzwingt $\\mathbf{x} = \\mathbf{0}$. Bei linear abhängigen Spalten ist $A^{\\mathrm T}A$ nur positiv semidefinit.",
+      "originGoalIds": [
+        "567c2eec-eb0e-5824-ac06-7fe3a681994f"
+      ],
+      "tags": [
+        "goal:567c2eec-eb0e-5824-ac06-7fe3a681994f"
+      ]
+    }
+  ]
+}
