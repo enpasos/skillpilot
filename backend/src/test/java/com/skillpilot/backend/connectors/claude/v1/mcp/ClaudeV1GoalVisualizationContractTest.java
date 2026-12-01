@@ -1,6 +1,8 @@
 package com.skillpilot.backend.connectors.claude.v1.mcp;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
 
 import com.fasterxml.jackson.core.type.TypeReference;
@@ -9,7 +11,10 @@ import com.skillpilot.backend.ai.CoachToolFacade;
 import com.skillpilot.backend.api.FrontierGoal;
 import com.skillpilot.backend.api.GoalSourceLink;
 import com.skillpilot.backend.api.LearnerGoals;
+import com.skillpilot.backend.api.MasteryUpdateRequest;
+import com.skillpilot.backend.api.MasteryUpdateResponse;
 import com.skillpilot.backend.api.PersonalizationPlan;
+import com.skillpilot.backend.api.StateMachineInfo;
 import com.skillpilot.backend.api.UnifiedLearnerStateResponse;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1Contract;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1TestFixtures;
@@ -53,6 +58,7 @@ class ClaudeV1GoalVisualizationContractTest {
     private static final long STATE_VERSION = 10L;
     private static final String GOAL_ID = "visual-goal";
     private static final String OTHER_GOAL_ID = "other-visual-goal";
+    private static final String PLAIN_GOAL_ID = "goal-without-image";
 
     @Autowired
     private ClaudeV1McpContractAdapter contractAdapter;
@@ -263,8 +269,14 @@ class ClaudeV1GoalVisualizationContractTest {
         assertThat(context(learningSessionId)).doesNotContainKey("goalVisualization");
     }
 
+    /**
+     * Decided behaviour of an explicit "show the image again" request under the published skill
+     * 1.1.16: the reloaded context offers no image, so the coach does not re-render and the image
+     * stays visible above in the chat; the render tool itself still serves a direct call.
+     */
     @Test
-    void theRenderToolStillServesAnExplicitCallAfterTheImageLeftTheContext() throws Exception {
+    void explicitReShowRequestFindsNoImageInTheReloadedContextWhileADirectRenderCallStillServes()
+            throws Exception {
         assertThat(render(learningSessionId, GOAL_ID, STATE_VERSION).isError()).isFalse();
         assertThat(context(learningSessionId)).doesNotContainKey("goalVisualization");
 
@@ -276,6 +288,79 @@ class ClaudeV1GoalVisualizationContractTest {
                 .hasEntrySatisfying(
                         "goalVisualization",
                         visualization -> assertThat(map(visualization)).containsEntry("goalId", GOAL_ID));
+    }
+
+    @Test
+    void aRealMasteryWriteKeepsTheImageOfItsNewSuccessorGoal() throws Exception {
+        grantWriteScope();
+        assertThat(render(learningSessionId, GOAL_ID, STATE_VERSION).isError()).isFalse();
+        completeActiveGoalHandingOffTo(visualGoal(OTHER_GOAL_ID, "Use degrees"));
+
+        Map<String, Object> written = payload(masteryWrite(GOAL_ID, STATE_VERSION));
+
+        assertThat(written)
+                .containsEntry("savedGoalId", GOAL_ID)
+                .containsEntry("presentationInstruction", ClaudeV1McpContractAdapter.MASTERY_CONTINUATION_INSTRUCTION);
+        Map<String, Object> successor = map(written.get("context"));
+        assertThat(map(successor.get("activeGoal"))).containsEntry("id", OTHER_GOAL_ID);
+        assertThat(map(successor.get("goalVisualization"))).containsEntry("goalId", OTHER_GOAL_ID);
+        assertThat(successor).containsEntry(
+                "presentationInstruction", ClaudeV1CoachContextProjector.GOAL_VISUALIZATION_PRESENTATION_INSTRUCTION);
+    }
+
+    @Test
+    void aRealMasteryWriteLeavesOutTheImageOfAnAlreadyRenderedSuccessorGoal() throws Exception {
+        grantWriteScope();
+        // The learner saw this goal's image, then left it for a goal without an image.
+        assertThat(render(learningSessionId, GOAL_ID, STATE_VERSION).isError()).isFalse();
+        activate(plainGoal());
+        completeActiveGoalHandingOffTo(visualGoal(GOAL_ID, "Use radians"));
+
+        Map<String, Object> written = payload(masteryWrite(PLAIN_GOAL_ID, STATE_VERSION + 1));
+
+        assertThat(written)
+                .containsEntry("savedGoalId", PLAIN_GOAL_ID)
+                .containsEntry("presentationInstruction", ClaudeV1McpContractAdapter.MASTERY_CONTINUATION_INSTRUCTION);
+        Map<String, Object> successor = map(written.get("context"));
+        assertThat(map(successor.get("activeGoal"))).containsEntry("id", GOAL_ID);
+        assertThat(successor).doesNotContainKeys("goalVisualization", "presentationInstruction");
+    }
+
+    @Test
+    void aPresentationInstructionOtherThanTheImageInstructionIsKept() {
+        Map<String, Object> renderedImage = Map.of("goalId", GOAL_ID);
+        Map<String, Object> context = new LinkedHashMap<>();
+        context.put("goalVisualization", renderedImage);
+        context.put("presentationInstruction", "an instruction of its own");
+        Map<String, Object> result = new LinkedHashMap<>();
+        result.put("goalVisualization", renderedImage);
+        result.put("presentationInstruction", "a write continuation");
+        result.put("context", context);
+
+        Map<String, Object> filtered = ClaudeV1SessionCoordinator.withoutRenderedGoalImage(result, GOAL_ID);
+
+        assertThat(filtered)
+                .doesNotContainKey("goalVisualization")
+                .containsEntry("presentationInstruction", "a write continuation");
+        assertThat(map(filtered.get("context")))
+                .doesNotContainKey("goalVisualization")
+                .containsEntry("presentationInstruction", "an instruction of its own");
+        assertThat(result).containsKey("goalVisualization");
+        assertThat(context).containsKey("goalVisualization");
+    }
+
+    @Test
+    void aRenderRefusedByThePausedCompletionContractRecordsNothing() throws Exception {
+        setCompletionWorkflow("automatic:personal-curriculum");
+
+        McpSchema.CallToolResult refused = render(learningSessionId, GOAL_ID, STATE_VERSION);
+
+        assertThat(refused.isError()).isTrue();
+        assertThat(refused.content().toString()).contains("completion route is paused");
+        assertThat(connectionRepository.findByTokenHash(sessionTokens.hash(learningSessionId)).orElseThrow()
+                .lastRenderedGoalId()).isNull();
+        setCompletionWorkflow(null);
+        assertThat(context(learningSessionId)).containsKeys("goalVisualization", "presentationInstruction");
     }
 
     @Test
@@ -328,8 +413,77 @@ class ClaudeV1GoalVisualizationContractTest {
     }
 
     private void activate(String goalId, String title) {
-        when(coachToolFacade.getLearnerState(learnerId)).thenReturn(visualState(visualGoal(goalId, title)));
+        activate(visualGoal(goalId, title));
+    }
+
+    private void activate(FrontierGoal goal) {
+        when(coachToolFacade.getLearnerState(learnerId)).thenReturn(visualState(goal));
         advanceRevision();
+    }
+
+    private void grantWriteScope() {
+        SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(
+                learningSessionId,
+                "unused",
+                List.of(
+                        new SimpleGrantedAuthority("SCOPE_" + ClaudeV1Contract.SCOPE_READ),
+                        new SimpleGrantedAuthority("SCOPE_" + ClaudeV1Contract.SCOPE_WRITE))));
+    }
+
+    private void setCompletionWorkflow(String workflow) {
+        Learner learner = learnerRepository.findById(learnerId).orElseThrow();
+        learner.setCompletionWorkflow(workflow);
+        learnerRepository.save(learner);
+    }
+
+    /** The canonical write advances the revision and hands the learner to the given next goal. */
+    private void completeActiveGoalHandingOffTo(FrontierGoal next) {
+        when(coachToolFacade.setMastery(eq(learnerId), any(MasteryUpdateRequest.class))).thenAnswer(invocation -> {
+            MasteryUpdateRequest request = invocation.getArgument(1);
+            advanceRevision();
+            return new CoachToolFacade.MasteryResult(
+                    CoachToolFacade.MasteryStatus.UPDATED,
+                    new MasteryUpdateResponse(
+                            true,
+                            request.goalId(),
+                            1.0,
+                            List.of(next),
+                            List.of("setMastery"),
+                            "TEACHING",
+                            next,
+                            new StateMachineInfo("TEACHING", "teachActiveGoal", List.of(next), List.of(), next),
+                            null),
+                    null,
+                    null);
+        });
+    }
+
+    private McpSchema.CallToolResult masteryWrite(String goalId, long expectedStateVersion) {
+        McpSchema.CallToolResult result = call(ClaudeV1Contract.TOOL_SET_MASTERY, Map.of(
+                "goalId", goalId,
+                "expectedStateVersion", expectedStateVersion,
+                "clientRequestId", UUID.randomUUID().toString(),
+                "language", "de"));
+        assertThat(result.isError()).as(result.content().toString()).isFalse();
+        return result;
+    }
+
+    private FrontierGoal plainGoal() {
+        return new FrontierGoal(
+                PLAIN_GOAL_ID,
+                "Measure angles",
+                "Measure angles with a protractor.",
+                "atomic",
+                "tutor",
+                "content",
+                null,
+                List.of(),
+                List.of(),
+                null,
+                null,
+                null,
+                null,
+                false);
     }
 
     private McpSchema.CallToolResult call(String toolName, Map<String, Object> arguments) {
