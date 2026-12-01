@@ -127,7 +127,8 @@ const cartId = '971beafa-6ba5-4c82-ac8b-7ebf66eec3dd'
 // independent image review. The goal is accepted only if putting the former image link back gives exactly the
 // reviewed bytes, so its text, prerequisites and learning obligation are unchanged.
 type ImageSuccessor = { goalId: string; goalSha256Before: string; goalSha256After: string
-  supersedes: { path: string; sha256: string }; imageReview: { path: string; sha256: string }
+  supersedes: { path: string; sha256: string }
+  imageReview: { qaLedger: string; imageUrl: string; publicAssetPath: string; assetSha256: string }
   allowedDelta: { path: string; before: unknown; after: unknown } }
 const imageSuccessorPaths = [
   'curricula/DE/Gymnasium/quality/learning-units/physics-he-e1-materials-2026-11-24/image-successor-20261201-v1/regular-study-goal-971beafa.actual.json',
@@ -135,7 +136,13 @@ const imageSuccessorPaths = [
 const imageSuccessors = new Map(imageSuccessorPaths.map((path) => {
   const successor = read(path) as ImageSuccessor
   assert.equal(imageHash(successor.supersedes.path), successor.supersedes.sha256, 'The superseded review keeps its exact bytes')
-  assert.equal(imageHash(successor.imageReview.path), successor.imageReview.sha256, 'The image review matches its receipt')
+  // The image is bound by the QA ledger record of its goal and the bytes of the file (both in every checkout).
+  const qaRecord = read(successor.imageReview.qaLedger).records
+    .find((record: { goalId: string }) => record.goalId === successor.goalId)
+  assert.equal(qaRecord?.imageUrl, successor.imageReview.imageUrl, 'The QA ledger names the replaced image')
+  assert.equal(qaRecord?.assetSha256, successor.imageReview.assetSha256, 'The QA ledger binds the replaced bytes')
+  assert.equal(`sha256:${imageHash(successor.imageReview.publicAssetPath)}`, successor.imageReview.assetSha256)
+  assert.equal(successor.imageReview.imageUrl, (successor.allowedDelta.after as { url?: string }).url)
   assert.equal(successor.allowedDelta.path, '/resourceLinks/0')
   return [successor.goalId, successor]
 }))
