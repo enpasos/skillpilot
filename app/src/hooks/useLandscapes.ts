@@ -3,6 +3,7 @@ import { useEffect, useState } from 'react'
 import type { SkillLandscape } from '../landscapeTypes'
 import type { UiGoal as Goal } from '../goalTypes'
 import { convertLearningGoal } from '../goalTypes'
+import { withCatalogLearningUnits } from '../utils/catalogLearningUnits'
 
 export interface LandscapeEntry {
   meta: SkillLandscape
@@ -37,7 +38,8 @@ function isSelfRef(ref: string, goalId: string): boolean {
 export function normalizeLandscape(raw: SkillLandscape | undefined): LandscapeEntry | null {
   if (!raw || !Array.isArray(raw.goals)) return null
   return {
-    meta: raw,
+    // Units declared on catalog clusters join the course model that every reader of `meta` reads.
+    meta: withCatalogLearningUnits(raw),
     goals: raw.goals.map((goal) => convertLearningGoal(goal, { landscapeId: raw.landscapeId })),
   }
 }

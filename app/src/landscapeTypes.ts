@@ -1,3 +1,5 @@
+import type { CatalogLearningUnitDeclaration } from './utils/catalogLearningUnits'
+
 export type DemandLevel = 'AB1' | 'AB2' | 'AB3'
 
 export type SemanticKind =
@@ -204,6 +206,12 @@ export interface LearningGoal {
   type?: 'atomic' | 'cluster'
   /** Explicit node kind ("exam" | "tutor" | "memory"), optional for backward compatibility. */
   nodeKind?: 'exam' | 'tutor' | 'memory'
+  /**
+   * A cluster of a course landscape that is a learning unit (1 December 2026). Parent, sibling order, own
+   * goals, opening and name are read from the catalog (utils/catalogLearningUnits.ts); the cluster ID is the
+   * unit's only ID.
+   */
+  learningUnit?: CatalogLearningUnitDeclaration
 }
 
 export interface SkillLandscape {

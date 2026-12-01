@@ -14,6 +14,7 @@
  * comma stays a separator, so `(1,2)` and `(1.2)` differ, and units inside `\text{…}` stay
  * significant, so `2\,\text{m/s}` and `2\,\text{km/h}` differ.
  */
+import { withCatalogLearningUnits, type CatalogUnitLandscape } from '../../src/utils/catalogLearningUnits'
 import { splitMath } from '../../src/utils/mathSegments'
 
 export type TwoLanguageElementKind =
@@ -204,8 +205,9 @@ export function checkTwoLanguages(
       pairs.map((field) => record[field]), pairs.map((field) => record[`${field}En`]), 'set')
   }
 
-  // Unit labels and promises.
-  for (const unit of Array.isArray(landscape.programUnits) ? landscape.programUnits : []) {
+  // Unit labels and promises, in both forms: a unit declared on its catalog cluster joins the course model.
+  const courseModel = withCatalogLearningUnits(landscape as unknown as CatalogUnitLandscape) as unknown as JsonObject
+  for (const unit of Array.isArray(courseModel.programUnits) ? courseModel.programUnits : []) {
     if (!object(unit)) continue
     const differing = compareTextPairs('unitText', String(unit.id ?? ''), 'unit ', unit, ['label', 'promise'])
     if (differing === null) continue

@@ -35,3 +35,21 @@ export function assertSupportedCompositionViewFormat(view: unknown, context?: st
     refuse('1.3')
   }
 }
+
+export class UnsupportedCatalogLearningUnitError extends Error {}
+
+/**
+ * A unit declared on a catalog cluster (`learningUnit` on a goal, Product Owner, 1 December 2026) has no lossless
+ * package transport yet. A package path refuses the field by name, with its goal and landscape, as it refuses the
+ * units of a view (format 1.4).
+ */
+export function assertNoCatalogLearningUnits(landscape: unknown, context?: string): void {
+  if (!landscape || typeof landscape !== 'object' || !('goals' in landscape) || !Array.isArray(landscape.goals)) return
+  const landscapeId = 'landscapeId' in landscape ? String(landscape.landscapeId) : '(unknown)'
+  for (const goal of landscape.goals) {
+    if (!goal || typeof goal !== 'object' || !('learningUnit' in goal) || goal.learningUnit === undefined || goal.learningUnit === null) continue
+    const message = `goal ${'id' in goal ? String(goal.id) : '(unknown)'} of landscape ${landscapeId} declares learningUnit on its cluster; `
+      + 'this curriculum package format cannot carry a unit declared on a catalog cluster'
+    throw new UnsupportedCatalogLearningUnitError(context ? `${context}: ${message}` : message)
+  }
+}

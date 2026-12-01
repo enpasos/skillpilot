@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url'
 import Ajv2020 from 'ajv/dist/2020.js'
 import addFormats from 'ajv-formats'
 import type { GoalPlacement, LearningGoal, ProgramUnit } from '../src/landscapeTypes'
+import { withCatalogLearningUnits, type CatalogUnitLandscape } from '../src/utils/catalogLearningUnits'
 import { reviewBindingGoal, type VerifiedPrerequisiteReductionContext } from './prerequisiteReductionProof'
 import {
   buildCanonicalGraphIndex,
@@ -3329,7 +3330,8 @@ export const buildGoalBookUnitChaptersModel = ({
       const record = link && typeof link === 'object' ? link as Record<string, unknown> : {}
       return record.type === 'solution' && typeof record.url === 'string' ? [goalBookNormalizedLinkUrl(record.url)] : []
     })))
-  const landscapeRecord = landscape as Record<string, unknown>
+  // Units declared on catalog clusters join the course model of the old form (catalogLearningUnits.ts).
+  const landscapeRecord = withCatalogLearningUnits(landscape as unknown as CatalogUnitLandscape) as unknown as Record<string, unknown>
   const landscapeTitle = nonEmptyString(goalBookText(landscapeRecord, 'title', language), 'landscape.title')
   const projectionResult = compileGoalBookUnitChapterProjection({
     landscapeId,
@@ -3464,6 +3466,10 @@ export const buildGoalBookUnitChaptersModel = ({
     if (atoms.length) clusterKeys.set(atoms.join('\u0000'), [...clusterKeys.get(atoms.join('\u0000')) ?? [], cluster])
   }
   const structureNodeOf = (unitId: string) => {
+    // A unit declared on its catalog cluster is that cluster.
+    const declared = primaryGoals.find((goal) => goal.id === unitId && resolveCanonicalNodeType(goal) === 'cluster'
+      && (goal as { learningUnit?: unknown }).learningUnit !== undefined)
+    if (declared) return declared
     const matches = clusterKeys.get([...ownGoalsByUnit.get(unitId) ?? []].sort(compareStrings).join('\u0000')) ?? []
     return matches.length === 1 ? matches[0] : null
   }

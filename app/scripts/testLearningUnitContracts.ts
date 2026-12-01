@@ -9,9 +9,12 @@ import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import Ajv2020 from 'ajv/dist/2020.js'
 import {
-  UnitGraph, assessmentReviewRevisions, validateLearningUnits, validateOfferedScopes,
+  LEGACY_LEARNING_UNIT_DECLARATIONS, UnitGraph, assessmentReviewRevisions, validateLearningUnits, validateOfferedScopes,
   type UnitFinding, type UnitGraphGoal, type UnitGraphLandscape,
 } from './lib/learningUnitContracts'
+import { catalogUnitsAsCourse, projectCatalogLearningUnits } from '../src/utils/catalogLearningUnits'
+import { convertCourseUnitsToClusters } from './lib/courseUnitsOnClusters'
+import { assertNoCatalogLearningUnits, UnsupportedCatalogLearningUnitError } from '../src/utils/legacyCurriculumFormats'
 import { deriveRecognition } from './lib/learningUnitRecognition'
 import { deriveBoardOrder, type BoardOrderNode } from '../src/utils/boardOrder'
 import { assertLearningUnitAssessmentReview, readLearningUnitAssessmentSource } from './lib/learningUnitAssessmentSource'
@@ -293,6 +296,134 @@ for (const fixture of fixtures.cases) {
     [['LU-UNIT', undefined, /carries learning-unit fields: after/u]])
 }
 
+// Learning units declared on catalog clusters (Product Owner, 1 December 2026; concept
+// docs/dev/course-units-on-clusters-concept-2026-12-01.md): the cluster is the unit, the rest is read from the
+// catalog, and the unchanged validator runs on the projected course model. The old form is refused outside its list.
+{
+  type Goal = UnitGraphGoal & { learningUnit?: unknown; type?: string }
+  const catalogFindings = (landscapes: UnitGraphLandscape[]): UnitFinding[] => {
+    const result = validateLearningUnits(landscapes, new UnitGraph(landscapes))
+    for (const finding of result.findings) coveredCodes.add(finding.code)
+    for (const unit of result.units) assert.equal(unit.structurallyValid, !result.findings.some((finding) => finding.unitId === unit.unitId))
+    return result.findings
+  }
+  const lines = (findings: UnitFinding[]) => findings.map((finding) => `${finding.code} ${finding.unitId ?? '-'}: ${finding.message}`)
+  const expectCatalog = (label: string, findings: UnitFinding[], expected: [string, string | undefined, RegExp][]) => {
+    assert.equal(findings.length, expected.length, `${label}: ${lines(findings).join(' | ') || 'no finding'}`)
+    for (const [code, unitId, message] of expected) {
+      assert(findings.some((finding) => finding.code === code && finding.unitId === unitId && message.test(finding.message)),
+        `${label}: missing ${code} ${unitId} ${message}; got ${lines(findings).join(' | ') || 'no finding'}`)
+    }
+  }
+  const declaration = (extra: Record<string, unknown> = {}) => ({ promise: 'Ich kann es.', promiseEn: 'I can do it.', revision: '2026-12-01-v1', ...extra })
+  const cluster = (id: string, contains: string[], learningUnit?: Record<string, unknown>, extra: Partial<Goal> = {}): Goal =>
+    ({ id, type: 'cluster', title: `Einheit ${id}`, titleEn: `Unit ${id}`, contains, ...(learningUnit ? { learningUnit } : {}), ...extra })
+  const openingGoal = (id: string): Goal => ({ id, semanticKind: 'orientation' })
+  const exam = (id: string, requires: string[] = []): Goal => ({ id, nodeKind: 'exam', requires })
+  // Two sibling units under the root, the second declared after the first; the opening of each comes first.
+  const course = (goals: Goal[] = [], replace: Record<string, Goal> = {}): UnitGraphLandscape => ({ landscapeId: 'C', learningUnitCoverage: 'complete',
+    goals: [cluster('r', ['a', 'b'], undefined, { tags: ['root'] }), cluster('a', ['oa', 'qa'], declaration()),
+      cluster('b', ['ob', 'qb'], declaration({ after: ['a'] })), openingGoal('oa'), exam('qa'), openingGoal('ob'), exam('qb', ['qa']), ...goals]
+      .map((goal) => replace[goal.id] ?? goal) })
+  expectCatalog('two units declared on their clusters', catalogFindings([course()]), [])
+  {
+    const projection = projectCatalogLearningUnits(course([cluster('nested', ['z-open', 'm-goal', 'a-goal'], declaration()),
+      openingGoal('z-open'), exam('m-goal'), exam('a-goal')], { b: cluster('b', ['ob', 'qb', 'nested'], declaration({ after: ['a'] })) }))
+    assert.deepEqual(projection.findings, [])
+    assert.deepEqual(projection.units.map((unit) => [unit.id, unit.parentUnitId ?? null, unit.order, unit.label, unit.labelEn, unit.openingGoalId]),
+      [['a', null, 0, 'Einheit a', 'Unit a', 'oa'], ['b', null, 1, 'Einheit b', 'Unit b', 'ob'], ['nested', 'b', 0, 'Einheit nested', 'Unit nested', 'z-open']],
+      'the cluster ID is the unit ID; parent, order, name and opening are read from the catalog')
+    assert.deepEqual(projection.units.find((unit) => unit.id === 'nested')!.ownGoalIds, ['z-open', 'm-goal', 'a-goal'],
+      'own goals keep the contains order and are never sorted by ID')
+    assert.deepEqual(catalogUnitsAsCourse(projection).programUnits.find((unit) => unit.id === 'b')!.after, ['a'])
+  }
+  // Each rule of the declaration.
+  expectCatalog('a present empty after', catalogFindings([course([], { b: cluster('b', ['ob', 'qb'], declaration({ after: [] })) })]),
+    [['LU-ORDER', 'b', /after is a non-empty list/u]])
+  expectCatalog('a declared cluster with two parents', catalogFindings([course([cluster('r2', ['a'], undefined, { tags: ['root'] })])]),
+    [['LU-CATALOG', 'a', /Catalog rule connected: Unit a lies in the contains of 2 goals/u],
+      ['LU-ORDER', 'b', /a is not a learning unit of this landscape/u],
+      ['LU-R4-UNOWNED', undefined, /Goal oa has no owning unit/u], ['LU-R4-UNOWNED', undefined, /Goal qa has no owning unit/u]])
+  expectCatalog('a split ownership path', catalogFindings([course([], { b: cluster('b', ['ob', 'qb', 'qa'], declaration({ after: ['a'] })) })]),
+    [['LU-CATALOG', 'b', /Catalog rule onePlace: Goal qa is an own goal of the units a and b/u]])
+  expectCatalog('an undeclared cluster between two units', catalogFindings([course([cluster('g', ['c']), cluster('c', ['oc', 'qc'], declaration()),
+    openingGoal('oc'), exam('qc')], { a: cluster('a', ['oa', 'qa', 'g'], declaration()) })]),
+  [['LU-CATALOG', 'c', /Catalog rule connected: Unit c lies inside unit a under the undeclared cluster g/u]])
+  expectCatalog('an opening that is not the first child', catalogFindings([course([], { a: cluster('a', ['qa', 'oa'], declaration()) })]),
+    [['LU-CATALOG', 'a', /Catalog rule opening: The opening oa of unit a is not its first child/u]])
+  expectCatalog('a unit without an opening', catalogFindings([course([], { oa: exam('oa') })]),
+    [['LU-CATALOG', 'a', /Catalog rule opening: Unit a has own goals but no opening/u]])
+  expectCatalog('a declaration on an atomic goal', catalogFindings([course([], { qa: { ...exam('qa'), learningUnit: declaration() } })]),
+    [['LU-CATALOG', 'qa', /Catalog rule declaration: Goal qa declares learningUnit but is no cluster/u]])
+  expectCatalog('a field outside the declaration', catalogFindings([course([], { a: cluster('a', ['oa', 'qa'], declaration({ access: 'open' })) })]),
+    [['LU-CATALOG', 'a', /field learningUnit\.access is not part of the declaration/u]])
+  expectCatalog('a cluster without English title', catalogFindings([course([], { a: cluster('a', ['oa', 'qa'], declaration(), { titleEn: undefined }) })]),
+    [['LU-UNIT', 'a', /labelEn is missing/u]])
+  const oldForm = (landscapeId: string): UnitGraphLandscape => ({ landscapeId, learningUnitCoverage: 'complete',
+    goals: [cluster('r', ['oa', 'qa'], undefined, { tags: ['root'] }), openingGoal('oa'), exam('qa')],
+    programUnits: [{ id: 'u', kind: 'learningUnit', label: 'Einheit', labelEn: 'Unit', promise: 'Ich kann es.', promiseEn: 'I can do it.', revision: '2026-12-01-v1' }],
+    goalPlacements: [{ goalId: 'oa', unitId: 'u', relation: 'own' }, { goalId: 'qa', unitId: 'u', relation: 'own' }] })
+  expectCatalog('an old-form unit outside the list', catalogFindings([oldForm('X')]), [['LU-LEGACY', 'u', /Learning unit u is declared in programUnits/u]])
+  expectCatalog('an old-form unit of a listed fixture landscape', catalogFindings([oldForm('L')]), [])
+  expectCatalog('both forms in one landscape', catalogFindings([{ ...course(), programUnits: oldForm('C').programUnits, goalPlacements: [] }]),
+    [['LU-CATALOG', undefined, /declares learning units on its clusters and in programUnits/u], ['LU-LEGACY', 'u', /declared in programUnits/u],
+      ['LU-EMPTY-SCOPE', 'u', /Total scope is empty/u]])
+  assert.deepEqual(LEGACY_LEARNING_UNIT_DECLARATIONS.filter((entry) => entry.until !== 'fixture').map((entry) =>
+    [entry.landscapeId, entry.unitIds === '*' ? '*' : entry.unitIds.length]), [['3bdc6a37-9468-50ab-aee4-0a6180db477b', 21],
+    ['68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', 2], ['7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a', 1]],
+  'the old form is kept for the Linear Algebra course and the three Gymnasium units only')
+
+  // The same course in both forms gives the same units: the nested backend fixture and the shipped Linear Algebra course.
+  const toCatalogForm = (landscape: UnitGraphLandscape) => {
+    const { converted, clusterOf } = convertCourseUnitsToClusters(landscape as never)
+    const units = (landscape.programUnits ?? []) as Array<{ id: string; parentUnitId?: string; after?: string[]; order?: unknown }>
+    const own = (unitId: string) => (landscape.goalPlacements ?? []).filter((placement) => placement.unitId === unitId).map((placement) => String(placement.goalId))
+    return { converted: converted as UnitGraphLandscape, clusterOf, units, own }
+  }
+  const sameUnits = (label: string, old: UnitGraphLandscape, converted: UnitGraphLandscape, clusterOf: Map<string, string>,
+    units: Array<{ id: string; parentUnitId?: string; after?: string[]; order?: unknown }>, own: (unitId: string) => string[]) => {
+    // The same findings in both forms, by code, unit and goal (the nested fixture is a runtime fixture without R1).
+    const findingKeys = (findings: UnitFinding[], id: (unitId: string) => string) =>
+      findings.map((finding) => `${finding.code} ${finding.unitId === undefined ? '-' : id(finding.unitId)} ${finding.goalId ?? '-'}`).sort()
+    assert.deepEqual(findingKeys(catalogFindings([converted]), (id) => id), findingKeys(catalogFindings([old]), (id) => clusterOf.get(id)!),
+      `${label}: the same findings in both forms`)
+    const projection = projectCatalogLearningUnits(converted)
+    assert.equal(projection.units.length, units.length, `${label}: every unit`)
+    const siblingRank = (list: Array<{ id: string; parentUnitId?: string; order?: unknown }>, id: string) => {
+      const unit = list.find((entry) => entry.id === id)!
+      return list.filter((entry) => entry.parentUnitId === unit.parentUnitId).sort((left, right) => Number(left.order) - Number(right.order))
+        .findIndex((entry) => entry.id === id)
+    }
+    for (const unit of units) {
+      const projected = projection.units.find((entry) => entry.id === clusterOf.get(unit.id))!
+      assert.deepEqual(projected.ownGoalIds, own(unit.id), `${label}/${unit.id}: own goals in the same order`)
+      assert.equal(projected.parentUnitId, unit.parentUnitId === undefined ? undefined : clusterOf.get(unit.parentUnitId), `${label}/${unit.id}: parent`)
+      assert.deepEqual(projected.after, unit.after?.map((id) => clusterOf.get(id)), `${label}/${unit.id}: after`)
+      assert.equal(projected.order, siblingRank(units, unit.id), `${label}/${unit.id}: place among its siblings`)
+      assert.equal(projected.label, (converted.goals.find((goal) => goal.id === projected.id)!).title, `${label}/${unit.id}: the cluster's title`)
+    }
+    const summaries = (landscape: UnitGraphLandscape, id: (unitId: string) => string) =>
+      validateLearningUnits([landscape], new UnitGraph([landscape])).units.map((unit) => ({ ...unit, unitId: id(unit.unitId) }))
+        .sort((left, right) => left.unitId.localeCompare(right.unitId))
+    assert.deepEqual(summaries(converted, (id) => id), summaries(old, (id) => clusterOf.get(id)!), `${label}: the same unit summaries`)
+  }
+  const nestedOld = json('backend/src/test/resources/nested-unit-course/json/course.en.json') as UnitGraphLandscape
+  const nestedNew = json('backend/src/test/resources/nested-unit-course-clusters/json/course.en.json') as UnitGraphLandscape
+  const nested = toCatalogForm(nestedOld)
+  assert.deepEqual(nested.converted.goals.map((goal) => (goal as Goal).learningUnit ?? null),
+    nestedNew.goals.map((goal) => (goal as Goal).learningUnit ?? null), 'the new-form fixture is the nested fixture with its units on their clusters')
+  sameUnits('the nested fixture', nestedOld, nestedNew, nested.clusterOf, nested.units, nested.own)
+  const linearAlgebra = json('curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json') as UnitGraphLandscape
+  const converted = toCatalogForm(linearAlgebra)
+  assert.equal(converted.clusterOf.size, 21, 'every unit of the Linear Algebra course has its cluster')
+  sameUnits('the Linear Algebra course', linearAlgebra, converted.converted, converted.clusterOf, converted.units, converted.own)
+  expectCatalog('the Linear Algebra course in the new form', catalogFindings([converted.converted]), [])
+  // No package format carries the declaration yet: FWU-OWL and the other package paths refuse it by name.
+  assert.doesNotThrow(() => assertNoCatalogLearningUnits(linearAlgebra, 'course.json'))
+  assert.throws(() => assertNoCatalogLearningUnits(course(), 'course.json'), (error: unknown) => error instanceof UnsupportedCatalogLearningUnitError
+    && /^course\.json: goal a of landscape C declares learningUnit on its cluster; /u.test(error.message))
+}
+
 // Every finding code the validator can emit is exercised by at least one fixture.
 const source = readFileSync(resolve(root, 'app/scripts/lib/learningUnitContracts.ts'), 'utf8')
 const declaredCodes = [...source.matchAll(/'(LU-[A-Z0-9-]+)'/gu)].map((match) => match[1])
@@ -338,6 +469,18 @@ const examGoal = { id: 'Q', title: 'Q', description: 'Q', weight: 1, contains: [
   examData: { taskContent: 'Task', solutionContent: 'Solution', scoring: { maxPoints: 2, passingPoints: 1, steps: [] } } }
 assert(goalSchema(examGoal), JSON.stringify(goalSchema.errors))
 assert.equal('coverageReview' in (runtimeSchema.$defs.goal as { properties: { examData: { properties: object } } }).properties.examData.properties, false)
+// A unit declared on its catalog cluster (1 December 2026): a closed object on the cluster goal.
+const unitCluster = { id: 'C', title: 'U1 · Einheit', titleEn: 'U1 · Unit', description: 'C', weight: 1, contains: ['Q'], requires: [],
+  dimensionTags: { phase: 'Q2' }, type: 'cluster', learningUnit: { promise: 'Ich kann es.', promiseEn: 'I can do it.', revision: '2026-12-01-v1' } }
+assert(goalSchema(unitCluster), JSON.stringify(goalSchema.errors))
+assert(goalSchema({ ...unitCluster, learningUnit: { ...unitCluster.learningUnit, after: ['B'] } }), JSON.stringify(goalSchema.errors))
+for (const [label, learningUnit] of Object.entries({
+  'an empty declared order': { ...unitCluster.learningUnit, after: [] },
+  'a repeated sibling': { ...unitCluster.learningUnit, after: ['B', 'B'] },
+  'a missing English promise': { ...unitCluster.learningUnit, promiseEn: undefined },
+  'a free-form revision': { ...unitCluster.learningUnit, revision: 'latest' },
+  'a field outside the declaration': { ...unitCluster.learningUnit, label: 'Unit' },
+})) assert(!goalSchema(JSON.parse(JSON.stringify({ ...unitCluster, learningUnit }))), `Runtime schema must reject ${label}`)
 
 // Goal kinds mirror the backend completion semantics, including legacy encodings.
 const kindOf = (goal: Omit<UnitGraphGoal, 'id'>) => new UnitGraph([{ landscapeId: 'L', goals: [{ id: 'g', ...goal }] }]).kinds('L:g')
