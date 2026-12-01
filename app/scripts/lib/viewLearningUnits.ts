@@ -9,7 +9,7 @@ import { isOrientationGoal, type UiGoal } from '../../src/goalTypes'
 import { prepareLandscapeEntries } from '../../src/hooks/useLandscapes'
 import type { SkillLandscape } from '../../src/landscapeTypes'
 import {
-  EXTENSION_SELECTIONS, VIEW_UNITS_FORMAT_VERSION, selectCompositionViewExtensions, viewDeclaresLearningUnits,
+  EXTENSION_SELECTIONS, VIEW_UNITS_FORMAT_VERSION, selectCompositionViewExtensions,
 } from '../../src/utils/authoring/compositionViewLearningUnits'
 import { applyCompositionViewProjection } from '../../src/utils/compositionViewRuntime'
 import {
@@ -30,7 +30,9 @@ export function projectSourceViewUnits(canonical: SkillLandscape, view: SourceVi
   const children = buildDirectChildrenMap(goals)
   const viewId = String(view.viewId ?? '')
   const roots = [...goals.values()].filter(goal => goal.landscapeId === view.landscapeId && (goal.tags ?? []).includes('root')).map(goal => goal.id)
-  return projectViewLearningUnits({ goals, childrenOf: id => children.get(id) ?? [], roots, isOrientation, viewId })
+  const coverage = view.learningUnitCoverage === 'partial' || view.learningUnitCoverage === 'complete' ? view.learningUnitCoverage : undefined
+  return projectViewLearningUnits({ goals, childrenOf: id => children.get(id) ?? [], roots, isOrientation, viewId,
+    ...(coverage ? { coverage } : {}) })
 }
 
 const scopeOf = (view: SourceView): Record<string, string> =>
@@ -63,7 +65,8 @@ export function checkViewLearningUnits(views: readonly SourceView[], canonicalBy
   const unitFindings: ViewUnitCheck['unitFindings'] = []
   const results = new Map<string, UnitValidationResult>()
   const configurations: ViewUnitConfiguration[] = []
-  const declaring = views.filter(view => view.viewFormatVersion === VIEW_UNITS_FORMAT_VERSION && viewDeclaresLearningUnits(view))
+  // Every view of format 1.4, with or without declarations: its coverage statement reaches R4.
+  const declaring = views.filter(view => view.viewFormatVersion === VIEW_UNITS_FORMAT_VERSION)
   // Rule 4 on the authored views; the format half covers every view of a family.
   const projectedAuthored = new Map<SourceView, ViewUnitProjection>()
   for (const view of declaring) {
@@ -82,7 +85,7 @@ export function checkViewLearningUnits(views: readonly SourceView[], canonicalBy
   const validate = (label: string, viewIds: string[], selections: string[], projection: ViewUnitProjection) => {
     configurations.push({ label, viewIds, selections, projection })
     viewFindings.push(...projection.findings.map(finding => ({ ...finding, message: `${label}: ${finding.message}` })))
-    const course = viewUnitsAsCourse(projection)
+    const course = viewUnitsAsCourse({ ...projection, landscapeId: projection.landscapeId || String(viewIds.length ? views.find(view => String(view.viewId) === viewIds[0])?.landscapeId ?? '' : '') })
     const targets = [...projection.units.flatMap(unit => unit.ownGoalIds), ...projection.goalIdsOutsideUnits]
     const result = validateLearningUnits([{ ...course, goals: [] }], graph, { atomicGoalIds: new Map([[course.landscapeId, targets]]) })
     results.set(label, result)

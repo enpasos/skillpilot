@@ -10,7 +10,6 @@ import { getLearningScopeRelations } from '../src/components/learningUnitMap/sco
 import { prepareLandscapeEntries, type LandscapeEntry } from '../src/hooks/useLandscapes'
 import type { SkillLandscape } from '../src/landscapeTypes'
 import { selectCompositionViewExtensions, type ExtensionSelection } from '../src/utils/authoring/compositionViewLearningUnits'
-import { deriveBoardOrder } from '../src/utils/boardOrder'
 import { applyCompositionViewProjection } from '../src/utils/compositionViewRuntime'
 import { deriveLearnerUnitMapPreview, learnerUnitMapSubjectIds } from '../src/utils/learnerNavigation/learnerUnitMapPreview'
 import { buildLearnerUnitMapProjection, type LearnerUnitMapFixture } from '../src/utils/learnerNavigation/learnerUnitMapProjection'
@@ -23,15 +22,18 @@ const FIXTURE = 'contracts/composition-view/v1.4/examples/units'
 const read = (path: string) => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
 const subject = read(`${FIXTURE}/subject.json`) as SkillLandscape
 const expected = read(`${FIXTURE}/expected-units.json`) as {
+  goals: Record<string, string>
   cases: Array<{ id: string; views: string[]; selections: string[]
     units: Array<{ id: string; label: string; labelEn: string; parentUnitId: string | null; order: number; after: string[]
-      openingGoalId: string; ownGoalIds: string[] }> }>
+      openingGoalId: string; ownGoalIds: string[]; boardEdges: string[][] }> }>
 }
+const G = expected.goals
+const PHYSICS = '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a'
 const selectionValue: Record<string, ExtensionSelection> = { absent: undefined, basis: [], maximum: 'maximum' }
 
 /** The learner map of one view, as the Cockpit builds it. */
-function map(view: Record<string, unknown>, language: 'de' | 'en' = 'de') {
-  const canonical: LandscapeEntry[] = prepareLandscapeEntries([structuredClone(subject)])
+function map(view: Record<string, unknown>, language: 'de' | 'en' = 'de', source: SkillLandscape = subject) {
+  const canonical: LandscapeEntry[] = prepareLandscapeEntries([structuredClone(source)])
   const canonicalGoalIndexAll = new Map(canonical.flatMap(entry => entry.goals).map(goal => [goal.id, goal]))
   const projected = normalizeLearnerProjectedEntries(applyCompositionViewProjection(canonical, view))
   const goals = new Map(projected.flatMap(entry => entry.goals).map(goal => [goal.id, goal]))
@@ -53,14 +55,25 @@ function map(view: Record<string, unknown>, language: 'de' | 'en' = 'de') {
 const focusId = (viewId: string, nodeId: string) => `composition:${viewId}:structure:${nodeId}`
 const units = (fixture: LearnerUnitMapFixture) => Object.values(fixture.entries).filter(entry => entry.kind === 'unit')
 
+/** The arrows the map draws on a board, named by the fixture's keys ("unit:<id>" or a goal key). */
+function boardEdges(fixture: LearnerUnitMapFixture, boardId: string, viewId: string): string[] {
+  const name = (id: string) => id.startsWith(`composition:${viewId}:structure:`) ? `unit:${id.slice(`composition:${viewId}:structure:`.length)}`
+    : Object.entries(G).find(([, goalId]) => goalId === id)?.[0] ?? id
+  return getLearningScopeRelations(fixture, boardId).filter(relation => !relation.backward)
+    .map(relation => `${name(relation.source)} -> ${name(relation.target)}`).sort()
+}
+
 let boards = 0
+// The fixture's own subject, and the same subject under the Physics landscape ID, where undeclared sections stand in for units.
+for (const landscapeId of [subject.landscapeId, PHYSICS])
 for (const fixtureCase of expected.cases.filter(item => item.views.length === 1)) {
   for (const selection of fixtureCase.selections) {
-    const source = read(`${FIXTURE}/${fixtureCase.views[0]}`) as Record<string, unknown> & { viewId: string }
+    const authored = read(`${FIXTURE}/${fixtureCase.views[0]}`) as Record<string, unknown> & { viewId: string }
+    const source = { ...authored, landscapeId }
     const view = selectCompositionViewExtensions(source, selectionValue[selection])
-    const { fixture, goalIndexAll, visibleChildrenByParent } = map(view)
+    const { fixture, goalIndexAll, visibleChildrenByParent } = map(view, 'de', { ...subject, landscapeId })
     const tree = buildSortedChildrenMap(new Map([...visibleChildrenByParent].map(([id, children]) => [id, [...children]])), goalIndexAll, 'learner', fixture)
-    const label = `${fixtureCase.id} (${selection})`
+    const label = `${fixtureCase.id} (${selection}, ${landscapeId === PHYSICS ? 'Physics ID' : 'own ID'})`
     assert.deepEqual(fixture.findings, [], `${label}: map findings`)
     // Exactly the declared nodes are units; the grouping node and the undeclared section of this subject only group.
     assert.deepEqual(units(fixture).map(entry => entry.id).sort(),
@@ -82,19 +95,9 @@ for (const fixtureCase of expected.cases.filter(item => item.views.length === 1)
       assert.deepEqual(children.slice(1, 1 + childUnits.length), childUnits.map(child => focusId(source.viewId, child.id)))
       assert.deepEqual(children.filter(child => fixture.entries[child].kind !== 'unit').sort(), unit.ownGoalIds,
         `${label}/${unit.id}: the board's goals are the unit's own goals`)
-      // Exactly the Hasse diagram of the board order (declared order, lifted demand, opening, closing rule).
-      const relations = getLearningScopeRelations(fixture, id)
-      const isUnit = (node: string) => fixture.entries[node].kind === 'unit'
-      const order = deriveBoardOrder({ nodes: children.map(node => ({ id: node, unit: isUnit(node) })),
-        after: relations.filter(relation => relation.unitOrder === 'declared').map(relation => ({ unit: relation.target, after: relation.source })),
-        demand: relations.filter(relation => relation.kind === 'requirement' || relation.kind === 'summary'),
-        openingId: unit.openingGoalId })
-      assert.deepEqual(order.cycles, [])
-      const drawn = new Set(relations.filter(relation => !relation.backward).map(relation => `${relation.source} ${relation.target}`))
-      // A deck has no place in the order by rule alone (no rule draws an arrow to it), only through its demand.
-      const hasse = new Set(order.hasse.filter(edge => fixture.entries[edge.target].kind !== 'memory' || edge.kinds.includes('demand'))
-        .map(edge => `${edge.source} ${edge.target}`))
-      assert.deepEqual([...drawn].sort(), [...hasse].sort(), `${label}/${unit.id}: the board draws exactly its Hasse diagram`)
+      // Exactly the arrows of the board's Hasse diagram, as written down by hand in the fixture (not derived from the map).
+      assert.deepEqual(boardEdges(fixture, id, source.viewId), [...unit.boardEdges].map(([from, to]) => `${from} -> ${to}`).sort(),
+        `${label}/${unit.id}: the board draws exactly its Hasse diagram`)
       boards++
       // The goal tree follows the board: the opening first, a declared child unit after the units it comes after.
       const sorted = tree.get(id) ?? []
@@ -104,12 +107,18 @@ for (const fixtureCase of expected.cases.filter(item => item.views.length === 1)
           `${label}/${child.id}: the tree puts ${before} before it`)
       }
     }
-    // Ordered siblings: kraft comes after bewegung on the board of mechanik, as declared.
-    const mechanik = focusId(source.viewId, 'mechanik')
-    const declared = getLearningScopeRelations(fixture, mechanik).filter(relation => relation.unitOrder === 'declared')
-      .map(relation => `${relation.source} -> ${relation.target}`)
-    assert.deepEqual(declared, selection === 'basis' ? [] : [`${focusId(source.viewId, 'bewegung')} -> ${focusId(source.viewId, 'kraft')}`])
   }
+}
+
+// Without a childOrder the declared siblings stay unordered: no declared arrow, each starts from the opening.
+const unordered = read(`${FIXTURE}/units-gk.view.json`)
+delete (unordered.rootNodes[0].children[0] as Record<string, unknown>).childOrder
+const independent = { ...subject, goals: subject.goals.map(goal => goal.id === G.G3 ? { ...goal, requires: [] } : goal) }
+for (const landscapeId of [subject.landscapeId, PHYSICS]) {
+  const { fixture } = map({ ...unordered, landscapeId }, 'de', { ...independent, landscapeId })
+  assert.deepEqual(boardEdges(fixture, 'composition:units-gk:structure:mechanik', 'units-gk'), [
+    'G0 -> T0', 'O1 -> unit:bewegung', 'O1 -> unit:kraft', 'unit:bewegung -> D', 'unit:bewegung -> G0', 'unit:kraft -> G0'],
+    'independent declared siblings gain no order')
 }
 
 // English labels come from labelEn.

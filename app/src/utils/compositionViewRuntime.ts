@@ -1026,9 +1026,11 @@ export const applyCompositionViewProjection = (
       return { ...projected, compositionPreparationPlacements: placements }
     }
 
+    // A declared root (view format 1.4) keeps its node and focus id: it is never unwrapped into the canonical root.
+    const declaredRoot = view.rootNodes.length === 1 && view.rootNodes[0]?.kind === 'structure' && 'learningUnit' in view.rootNodes[0]
     if (authoredRootGoal) {
       const rootProjectionNodes = view.rootNodes.length === 1
-        && view.rootNodes[0]?.kind === 'structure'
+        && view.rootNodes[0]?.kind === 'structure' && !declaredRoot
         && normalizeComparableToken(view.rootNodes[0].label) === normalizeComparableToken(authoredRootGoal.title)
         ? view.rootNodes[0].children
         : view.rootNodes
@@ -1054,7 +1056,7 @@ export const applyCompositionViewProjection = (
 
     const stageAnchorGoal = strippedGoals.find((goal) => isStageAnchorGoal(goal, view.scope.stage))
 
-    if (stageAnchorGoal && view.rootNodes.length === 1 && view.rootNodes[0]?.kind === 'structure') {
+    if (stageAnchorGoal && view.rootNodes.length === 1 && view.rootNodes[0]?.kind === 'structure' && !declaredRoot) {
       const rootStructure = view.rootNodes[0]
       const anchoredStageEntry = applyAnchoredProjection({
         entry,

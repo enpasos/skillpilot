@@ -31,15 +31,39 @@ export function readViewLearningUnit(node: unknown): ViewLearningUnitDeclaration
 }
 
 /** Metadata a projected structure goal carries for the readers of declared units. */
+/**
+ * Metadata a projected structure goal carries for the readers of declared units: the view's coverage
+ * statement on every structure node of a view that states it, and on a declared node its declaration,
+ * its English label and its authored first child (the opening is the first child as authored, which a
+ * projected tree may not show when it is a preparation).
+ */
 export function readViewLearningUnitMetadata(view: CompositionView, node: CompositionViewNode): Record<string, unknown> {
-  const declaration = readViewLearningUnit(node)
-  if (!declaration) return {}
   const coverage = view.learningUnitCoverage
+  const statement = coverage === 'partial' || coverage === 'complete' ? { compositionLearningUnitCoverage: coverage } : {}
+  const declaration = readViewLearningUnit(node)
+  if (!declaration) return statement
+  const first = Array.isArray(node.children) ? node.children[0] : undefined
   return {
     compositionLearningUnit: declaration,
     ...(typeof node.labelEn === 'string' ? { compositionLabelEn: node.labelEn } : {}),
-    ...(coverage === 'partial' || coverage === 'complete' ? { compositionLearningUnitCoverage: coverage } : {}),
+    ...statement,
+    compositionFirstChild: authoredChild(first),
   }
+}
+
+/** The authored identity of a node: its kind, and for a goal reference its goal and projection role. */
+export interface AuthoredChild { kind: string; goalId?: string; projectionRole?: string; id?: string }
+export function authoredChild(node: unknown): AuthoredChild | null {
+  if (!isRecord(node)) return null
+  return { kind: String(node.kind ?? ''), ...(typeof node.goalId === 'string' ? { goalId: node.goalId } : {}),
+    ...(typeof node.projectionRole === 'string' ? { projectionRole: node.projectionRole } : {}),
+    ...(typeof node.id === 'string' ? { id: node.id } : {}) }
+}
+
+/** The opening candidate of a declared node: its authored first child, when that names a goal as a target. */
+export function openingCandidate(first: AuthoredChild | null | undefined): string | undefined {
+  return first && (first.kind === 'goalEntry' || first.kind === 'canonicalSubtree') && first.projectionRole !== 'prerequisiteOnly'
+    ? first.goalId : undefined
 }
 
 /** Whether a source view declares a learning unit on any structure node. */

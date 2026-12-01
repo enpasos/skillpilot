@@ -26,7 +26,7 @@ const expected = read(`${VIEW_UNITS_FIXTURE}/expected-units.json`) as {
   goals: Record<string, string>
   cases: Array<{ id: string; views: string[]; selections: string[]; learningUnitCoverage: string; targetsOutsideUnits: string[]
     units: Array<{ id: string; label: string; labelEn: string; parentUnitId: string | null; order: number; after: string[]
-      openingGoalId: string; ownGoalIds: string[]; preparationGoalIds: string[] }> }>
+      openingGoalId: string; ownGoalIds: string[]; preparationGoalIds: string[]; boardEdges: string[][] }> }>
 }
 const G = expected.goals
 const views = () => ({ gk: read(`${VIEW_UNITS_FIXTURE}/units-gk.view.json`) as View, lk: read(`${VIEW_UNITS_FIXTURE}/units-lk.view.json`) as View })
@@ -78,18 +78,19 @@ for (const fixture of expected.cases) {
       id: unit.id, label: unit.label, labelEn: unit.labelEn, parentUnitId: unit.parentUnitId ?? null, order: unit.order,
       after: [...unit.after].sort(), openingGoalId: unit.openingGoalId, ownGoalIds: unit.ownGoalIds,
       preparationGoalIds: [...preparations.get(unit.id) ?? []].sort(),
-    })), fixture.units, `${label}: units`)
+    })), fixture.units.map(unit => ({ id: unit.id, label: unit.label, labelEn: unit.labelEn, parentUnitId: unit.parentUnitId,
+      order: unit.order, after: unit.after, openingGoalId: unit.openingGoalId, ownGoalIds: unit.ownGoalIds,
+      preparationGoalIds: unit.preparationGoalIds })), `${label}: units`)
   }
 }
 
 // 3. The unchanged unit validator on every configuration; R4 counts the view's targets.
 const check = checkViewLearningUnits(Object.values(views()), canonical, graph)
 assert.deepEqual(check.configurations.map(configuration => configuration.label), [
-  'units-gk:absent+maximum', 'units-gk:basis', 'units-lk:absent+maximum', 'units-lk:basis',
-  'units-gk+units-lk:absent+maximum', 'units-gk+units-lk:basis'])
+  'units-gk:absent+maximum', 'units-gk:basis', 'units-lk:absent+basis+maximum', 'units-gk+units-lk:absent+basis+maximum'])
 assert.deepEqual(check.viewFindings, [])
 assert.deepEqual(check.unitFindings, [])
-const lkLedger = check.results.get('units-lk:absent+maximum')!.ledgers[0]
+const lkLedger = check.results.get('units-lk:absent+basis+maximum')!.ledgers[0]
 assert.deepEqual([lkLedger.completeness, lkLedger.atomicGoals, lkLedger.ownedGoals], ['complete', 13, 13],
   'R4 counts the 13 targets of the Leistungskurs view, not the 16 atoms of the catalog')
 
@@ -116,7 +117,7 @@ try {
       mechanik.children = mechanik.children!.map(child => child === kraft
         ? { kind: 'structure', id: 'zwischen', label: 'Zwischen', labelEn: 'Between', children: [kraft] } : child)
       mechanik.childOrder = { after: [{ unit: 'zwischen', after: 'bewegung' }] }
-    }, ['CPV-013 units-gk', 'CPV-017 units-lk']],
+    }, ['CPV-013 units-gk', 'CPV-017 units-lk', 'CPV-017 units-lk']],
     ['rule 1: topmost declared nodes that are no siblings', ({ gk }) => {
       const mechanik = node(gk, 'mechanik'), fach = node(gk, 'fach'), kraft = node(gk, 'kraft')
       mechanik.children = mechanik.children!.filter(child => child !== kraft)
@@ -134,6 +135,14 @@ try {
       node(lk, 'kraft').children!.push({ kind: 'goalEntry', goalId: G.O2 })
       node(lk, 'bewegung').children = node(lk, 'bewegung').children!.filter(child => child.goalId !== G.O2)
     }, ['CPV-014 units-lk', 'CPV-014 units-lk', 'CPV-017 units-lk', 'CPV-017 units-lk', 'CPV-017 units-lk']],
+    ['rule 2: a preparation before the opening (the authored first child, absent from the projected tree)', ({ gk }) => {
+      const bewegung = node(gk, 'bewegung')
+      const preparation = bewegung.children!.find(child => child.projectionRole === 'prerequisiteOnly')!
+      bewegung.children = [preparation, ...bewegung.children!.filter(child => child !== preparation)]
+    }, ['CPV-014 units-gk', 'CPV-017 units-lk']],
+    ['rule 2: a first-child canonicalSubtree that names the atomic orientation goal is the opening', ({ gk }) => {
+      node(gk, 'bewegung').children![0] = { kind: 'canonicalSubtree', goalId: G.O2 }
+    }, []],
     ['rule 3: a goal that is a target under two declared nodes', ({ gk }) => {
       node(gk, 'kraft').children!.push({ kind: 'goalEntry', goalId: G.G1 })
     }, ['CPV-015 units-gk']],
@@ -153,6 +162,23 @@ try {
         learningUnit: { promise: 'p', promiseEn: 'p', revision: '2026-12-01-v1' }, children: node(view, 'kraft').children! }]
       delete node(lk, 'kraft').learningUnit
     }, ['CPV-013 units-lk', 'CPV-017 units-lk', 'CPV-017 units-lk']],
+    ['rule 4: a shared target owned by a unit in one view and outside every unit in the other', ({ gk }) => {
+      const mechanik = node(gk, 'mechanik')
+      const g0 = mechanik.children!.find(child => child.goalId === G.G0)!
+      mechanik.children = mechanik.children!.filter(child => child !== g0)
+      node(gk, 'werkstatt').children!.push(g0)
+    }, ['CPV-017 units-lk']],
+    ['rule 4: shared declared siblings in a different relative order', ({ gk, lk }) => {
+      for (const view of [gk, lk]) delete node(view, 'mechanik').childOrder
+      const mechanik = node(lk, 'mechanik'), bewegung = node(lk, 'bewegung'), kraft = node(lk, 'kraft')
+      mechanik.children = mechanik.children!.map(child => child === bewegung ? kraft : child === kraft ? bewegung : child)
+    }, ['CPV-017 units-lk']],
+    ['coverage: a complete statement without any declaration', ({ gk, lk }) => {
+      for (const view of [gk, lk]) {
+        view.learningUnitCoverage = 'complete'
+        for (const id of ['mechanik', 'bewegung', 'kraft']) delete node(view, id).learningUnit
+      }
+    }, [...Array(12).fill('CPV-016 units-gk'), ...Array(13).fill('CPV-016 units-lk')]],
     ['rule 4: one format per family', ({ lk }) => {
       lk.viewFormatVersion = '1.2'
       lk.$schema = 'https://skillpilot.com/schemas/composition-view/v1.2/composition-view.schema.json'
@@ -183,8 +209,29 @@ try {
   assert.deepEqual(unitCodes(mutated(({ gk }) => {
     node(gk, 'mechanik').childOrder = { after: [{ unit: 'bewegung', after: 'kraft' }] }
   }).slice(0, 1)), ['LU-E2 mechanik', 'LU-E3 kraft', 'LU-ORDER bewegung'], 'An authored order against the tree order')
+  // A complete statement without declarations reaches R4: every target of the view is unowned.
+  const undeclared = mutated(({ gk, lk }) => {
+    for (const view of [gk, lk]) {
+      view.learningUnitCoverage = 'complete'
+      for (const id of ['mechanik', 'bewegung', 'kraft']) delete node(view, id).learningUnit
+    }
+  })
+  const undeclaredCheck = checkViewLearningUnits(undeclared, canonical, graph)
+  assert.equal(undeclaredCheck.unitFindings.filter(finding => finding.code === 'LU-R4-UNOWNED'
+    && finding.configuration === 'units-gk:absent+basis+maximum').length, 12, 'R4 reports each of the 12 targets of the Grundkurs view')
+  // A declared root keeps its declaration and focus ID, also when its label is the canonical root's title.
+  const rooted = structuredClone(subject)
+  rooted.goals.push({ id: 'b2f0c0de-0000-5000-8000-00000000f0c4', type: 'cluster', title: 'Einheitenfach', description: 'Wurzel',
+    weight: 1, contains: subject.goals.map(goal => goal.id), requires: [], tags: ['root'] } as never)
+  const rootView = views().lk
+  Object.assign(node(rootView, 'fach'), { learningUnit: { promise: 'Ich kenne das Fach.', promiseEn: 'I know the subject.', revision: '2026-12-01-v1' } })
+  const rootProjection = projectSourceViewUnits(rooted, rootView)
+  assert.deepEqual(rootProjection.units.map(unit => [unit.id, unit.goalId, unit.parentUnitId ?? null]), [
+    ['fach', 'composition:units-lk:structure:fach', null], ['mechanik', 'composition:units-lk:structure:mechanik', 'fach'],
+    ['bewegung', 'composition:units-lk:structure:bewegung', 'mechanik'], ['kraft', 'composition:units-lk:structure:kraft', 'mechanik']])
+  assert.deepEqual(rootProjection.findings, [])
   // R4 counts the view's targets: against the catalog's atoms the complete Leistungskurs view would leave W and P unowned.
-  const lkProjection = check.configurations.find(configuration => configuration.label === 'units-lk:absent+maximum')!.projection
+  const lkProjection = check.configurations.find(configuration => configuration.label === 'units-lk:absent+basis+maximum')!.projection
   const againstCatalog = validateLearningUnits([{ ...viewUnitsAsCourse(lkProjection), goals: [] }], graph)
   assert.deepEqual(againstCatalog.findings.filter(finding => finding.code === 'LU-R4-UNOWNED').map(finding => finding.goalId).sort(), [G.P, G.W].sort())
 } finally {

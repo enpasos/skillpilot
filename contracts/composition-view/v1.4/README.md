@@ -20,8 +20,8 @@ Nothing is stored twice. The rest of the unit is read from the view, as the Line
 | `parentUnitId` | The nearest declared ancestor node. |
 | `order`, `after` | The position among the declared siblings, and the parent's `childOrder.after` projected onto them. |
 | Own goals | The atomic targets under the node and under no deeper declared node. Undeclared nodes and clusters in between only group. A preparation (`prerequisiteOnly` with `acquisitionPlacement`) stands on the unit's board and counts there for cards and focus, but is no own goal. |
-| Opening | The unit's one own orientation goal, the node's first child. There is no field. |
-| `learningUnitCoverage` | The view's statement; `"complete"` means every atomic target lies under a declared node. Readers check it. |
+| Opening | The unit's one own orientation goal, the node's first child as authored (a `goalEntry` or a `canonicalSubtree` naming that atomic goal). A preparation or a group before it breaks the rule. There is no field. |
+| `learningUnitCoverage` | The view's statement; `"complete"` means every atomic target lies under a declared node. Readers check it, also in a view without any declaration. |
 
 ## Rules
 
@@ -29,8 +29,8 @@ Nothing is stored twice. The rest of the unit is read from the view, as the Line
 
 1. **Connected.** The parent of a declared node is declared. Only the topmost declared nodes have an undeclared parent, and they are siblings.
 2. **Opening.** A unit has at most one own orientation goal, as its first child, and needs one once it has another own goal.
-3. **One place.** A goal is a target under at most one declared node of a view.
-4. **Family.** The views of a subject and Land (`landscapeId`, `scope.jurisdiction`) carry one format once one of them is 1.4. On node IDs they share, they agree on the declaration and labels, the declared parent, the opening, the owning unit of every goal that is a target in both, and the order of the declared siblings. Own goals may differ by course profile. A view may leave a shared node undeclared, unless the two views are merged for one learner.
+3. **One place.** A goal is a target under at most one declared node of a view; a canonical subtree counts with its atoms.
+4. **Family.** The views of a subject and Land (`landscapeId`, `scope.jurisdiction`) carry one format once one of them is 1.4. On node IDs they share, they agree on the declaration and labels, the declared parent, the opening, the order of the declared siblings (their `after` and their relative place), and the owner of every goal that is a target in both, an owner outside every unit included. Own goals may differ by course profile. A view may leave a shared node undeclared (a goal it then holds outside every unit may belong to that node's unit in the other view), unless the two views are merged for one learner.
 
 `validate:learning-units` turns each view into the course model and runs the unchanged unit validator (E1 to E4, R1, R3, R4 and `LU-E2`) per view, per merged pair of course profiles and per stored extension choice (field absent, `[]`, `"maximum"`). R4 counts the view's targets, not the catalog's atoms.
 
@@ -42,8 +42,8 @@ Units are read after the learner's extension choice. An extension may be a unit,
 |---|---|
 | Unit validator, `validate:composition-views` | Accept, with the rules above. |
 | Cockpit projection, learner map, goal tree, `report:board-order` | Accept. A declared node keeps its map entry, loses the stand-in mark, gets its opening and draws the order of its board (`app/src/utils/boardOrder.ts`). Undeclared sections stay stand-ins. Declared boards leave the board-order report. |
-| Backend views and profile merge | Accept. The merge carries `learningUnit` like `extension`; rule 4 runs where the election groups are compared. |
-| Backend unit access | Accept. Openings, the card step and the focus through the guided descent read the learner's filtered view through the same path as course units (`DeclaredCourseUnits`). |
+| Backend views and profile merge | Accept. The merge keeps a declared unit once, with its id; where one profile makes it an extension and the other a regular part, it is regular. Every merged or selected view is checked again. Rule 4 runs where the election groups are compared. |
+| Backend unit access | Accept. Openings, the card step, the focus through the guided descent and the coach's unit introduction read the learner's filtered view through the same path as course units (`DeclaredCourseUnits`); a learning material of the same node cannot name another opening. |
 | Goal book | Refuses a partial view as before (`GBU-001`). |
 | Packages (release-model compiler and its validators, subject ZIP, standalone DPK, FWU-OWL, backend package loader), stage-plan materializer, view editor | Refuse, by header and by either field, also under a relabelled header. |
 
@@ -51,6 +51,6 @@ Before Mathematics declares units, the package profiles need a lossless transpor
 
 ## Example
 
-The [artificial family](examples/units) has a Grundkurs and a Leistungskurs view of one synthetic subject: a parent unit `mechanik` with its opening, a closing task and a deck, two child units `bewegung` and `kraft` (an extension), an undeclared grouping node, a preparation, two goals of the Leistungskurs only and an undeclared section outside the units in the Grundkurs. [`expected-units.json`](examples/units/expected-units.json) lists the units per view, merged pair and stored choice; the projection of the unit validator, the learner map and the backend assert this one fixture.
+The [artificial family](examples/units) has a Grundkurs and a Leistungskurs view of one synthetic subject: a parent unit `mechanik` with its opening, a closing task and a deck, two child units `bewegung` and `kraft` (an extension in the Grundkurs, regular in the Leistungskurs), an undeclared grouping node, a preparation, two goals of the Leistungskurs only and an undeclared section outside the units in the Grundkurs. [`expected-units.json`](examples/units/expected-units.json) lists the units per view, merged pair and stored choice, with the arrows of each board written down by hand; the projection of the unit validator, the learner map and the backend assert this one fixture.
 
 No view under `curricula/` declares units yet.

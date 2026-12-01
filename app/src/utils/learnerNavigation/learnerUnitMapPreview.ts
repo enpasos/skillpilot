@@ -278,8 +278,10 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
   const subjects = new Set([...UNIT_MAP_PREVIEW_SUBJECT_IDS, ...courses])
   // Learning units declared on view nodes (view format 1.4), read through the one projection of the unit
   // validator. They are units in any subject; the sections around them keep their present role.
-  const viewUnits = declaredViewUnitsOf(input)
+  const { units: viewUnits, grouping: viewGrouping } = declaredViewUnitsOf(input)
   const isSection = (goal: UiGoal | undefined): goal is UiGoal => !!goal && isCompositionStructureNode(goal)
+    // An undeclared node inside a declared unit only groups: its goals stand on the unit's board.
+    && !viewGrouping.has(goal.id)
     // A single-stage projection may expose its actual stage as a root. Its
     // explicit identity still belongs to the shared stage calendar; a subject
     // root or an unknown structure never gains a unit from its title or tag.
@@ -370,9 +372,19 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
     const ordered = [...calendar.values()].sort((left, right) => left.position - right.position)
     for (let index = 1; index < ordered.length; index++) after.push({ unit: ordered[index].key, after: ordered[index - 1].key })
   }
+  // Declared units take their order from the projection alone (`after`, the parent's childOrder projected onto
+  // the declared siblings); without a childOrder, independent siblings stay unordered.
+  for (const [id, unit] of viewUnits) {
+    if (!units.has(id)) continue
+    const goal = goalIndexAll.get(id)!
+    for (const previous of unit.after) {
+      const before = `${goal.landscapeId}:${viewId(goal)}:${previous}`
+      if ([...units.values()].some(identity => identity.key === before)) after.push({ unit: units.get(id)!.key, after: before })
+    }
+  }
   for (const { parent, sections } of siblingSections) {
     const parentGoal = goalIndexAll.get(parent)!
-    const unboundSections = sections.filter(id => units.has(id) && !planBoundViewIds.has(viewId(goalIndexAll.get(id)!)))
+    const unboundSections = sections.filter(id => units.has(id) && !viewUnits.has(id) && !planBoundViewIds.has(viewId(goalIndexAll.get(id)!)))
     // A source declaration is the complete partial planning order for this
     // parent. Missing pairs impose no order; actual requires remain visible
     // through the independent map projection. Bound plans always take priority.
@@ -434,19 +446,21 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
  * their node, from the projection the unit validator reads. A preparation placed in the tree is no target.
  */
 function declaredViewUnitsOf(input: Pick<LearnerUnitMapPreviewInput, 'goalIndexAll' | 'visibleGoalIds' | 'visibleChildrenByParent' | 'rootGoals'>,
-): Map<string, ProjectedViewUnit> {
+): { units: Map<string, ProjectedViewUnit>; grouping: Set<string> } {
   const units = new Map<string, ProjectedViewUnit>()
+  const grouping = new Set<string>()
   const viewIds = new Set<string>()
   for (const goal of input.goalIndexAll.values()) if (viewLearningUnitOf(goal) && input.visibleGoalIds.has(goal.id)) viewIds.add(viewId(goal))
-  if (!viewIds.size) return units
+  if (!viewIds.size) return { units, grouping }
   const childrenOf = (id: string) => (input.visibleChildrenByParent.get(id) ?? []).filter(child => input.visibleGoalIds.has(child))
   for (const view of [...viewIds].sort()) {
     const projection = projectViewLearningUnits({ goals: input.goalIndexAll, childrenOf, roots: input.rootGoals.map(goal => goal.id),
       isOrientation: isOrientationGoal, viewId: view,
       isTarget: goal => !goal.preparationSource && !goal.personalCurriculumProjection?.presentationOnly })
     for (const unit of projection.units) units.set(unit.goalId, unit)
+    for (const id of projection.groupingGoalIds) grouping.add(id)
   }
-  return units
+  return { units, grouping }
 }
 
 export type LearnerUnitMapViewInput = LearnerUnitMapPreviewInput & {
