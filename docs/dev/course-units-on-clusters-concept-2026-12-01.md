@@ -1,6 +1,6 @@
 # Kurseinheiten am Katalog-Knoten: Konzept, 1. Dezember 2026
 
-**Stand: 1. Dezember 2026, 15:10 MEZ.** Die Richtung hat der Product Owner am
+**Stand: 1. Dezember 2026, 14:00 MEZ, vom Product Owner entschieden** (Abschnitt 9). Die Richtung hat der Product Owner am
 1. Dezember 2026 gewählt: Eine Kurseinheit wird an ihrem Katalog-Knoten
 erklärt, so wie eine Ansicht im Format 1.4 ihre Einheiten an einem
 Strukturknoten erklärt. Dieses Papier legt die Form, die Leser, die
@@ -234,10 +234,14 @@ eingearbeitet:
 - die vollständige Leserliste mit ihren zwei Fallen (Abschnitt 6);
 - die Bindungen der drei Gymnasial-Einheiten (Abschnitt 5).
 
-## 9. Offene Punkte für den Product Owner
+## 9. Entscheidung
+
+Der Product Owner hat am 1. Dezember 2026 um 14:00 MEZ beide offenen Punkte
+bestätigt:
 
 - **Namen:** Die Einheit trägt den Titel ihres Knotens mit Nummer („U1 ·
-  …“). Baum, Karte und Lernzielbuch zeigen dann denselben Namen. Vorschlag:
-  ja.
+  …“). Baum, Karte und Lernzielbuch zeigen denselben Namen.
 - **Alte Form:** Sie bleibt nur für die drei Gymnasial-Einheiten lesbar, bis
-  S3. Vorschlag: ja.
+  S3.
+
+Die Umsetzung beginnt mit S1.
