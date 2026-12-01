@@ -36,6 +36,12 @@ import org.springframework.transaction.annotation.Transactional;
  * <p>The reusable OAuth principal never selects a learner. Every operation hashes the explicit
  * {@code learningSessionId}, locks the canonical learner and its provider-specific session, checks
  * the absolute expiry, and scopes replay protection to that session hash.</p>
+ *
+ * <p>It is also the single place where a goal image is shown once per goal: every coach context it
+ * hands back, whether read, written or replayed, omits {@code goalVisualization} and its
+ * {@code presentationInstruction} while that image's goal is the goal this session rendered last
+ * (issue of 1 December 2026: a mid-goal write advances {@code stateVersion} and would otherwise form
+ * a new pair for the published rule). Only the explicit render call is served unsuppressed.</p>
  */
 @Component
 @ConditionalOnClaudeV1Enabled
@@ -128,6 +134,10 @@ public class ClaudeV1SessionCoordinator {
                 locked.session().expiresAt(), completionContract.isConfirmed(locked.session().completionContract()));
     }
 
+    private static final String GOAL_VISUALIZATION = "goalVisualization";
+    private static final String PRESENTATION_INSTRUCTION = "presentationInstruction";
+    private static final String SUCCESSOR_CONTEXT = "context";
+
     private final LearnerRepository learners;
     private final ClaudeV1LearningSessionRepository sessions;
     private final ClaudeV1IdempotencyRepository idempotency;
@@ -163,24 +173,35 @@ public class ClaudeV1SessionCoordinator {
 
     @Transactional
     public <T> Outcome<T> read(String learningSessionId, Function<ReadContext, T> operation) {
-        return readInternal(learningSessionId, operation, false);
+        return readInternal(learningSessionId, operation, false, null);
     }
 
     /** Only the context endpoint can expose the technical receipt while the profile route is paused. */
     @Transactional
     public <T> Outcome<T> readForCoachContext(String learningSessionId, Function<ReadContext, T> operation) {
-        return readInternal(learningSessionId, operation, true);
+        return readInternal(learningSessionId, operation, true, null);
+    }
+
+    /**
+     * The explicit render call of a goal image. Its result is served without the once-per-goal
+     * suppression, and a successful operation records {@code goalId} as the goal this session
+     * rendered last. That is presentation metadata of the session: it changes no learner result
+     * and no revision. An operation that throws records nothing.
+     */
+    @Transactional
+    public <T> Outcome<T> renderGoalVisualization(
+            String learningSessionId, String goalId, Function<ReadContext, T> operation) {
+        return readInternal(learningSessionId, operation, false, Objects.requireNonNull(goalId, "goalId"));
     }
 
     private <T> Outcome<T> readInternal(String learningSessionId, Function<ReadContext, T> operation,
-            boolean allowContractOffer) {
+            boolean allowContractOffer, String renderedGoalId) {
         LockedSession locked = requireCurrentSession(learningSessionId);
         Learner learner = locked.learner();
         if (!allowContractOffer) requireCompletionContract(locked, false);
         long stateVersion = learner.getCoachStateRevision();
-        return new Outcome<>(
-                com.skillpilot.backend.completion.CompletionCallContext.with(
-                        completionContext(locked), () -> operation.apply(new ReadContext(
+        T value = com.skillpilot.backend.completion.CompletionCallContext.with(
+                completionContext(locked), () -> operation.apply(new ReadContext(
                         locked.tokenHash(),
                         learner.getSkillpilotId(),
                         stateVersion,
@@ -188,8 +209,12 @@ public class ClaudeV1SessionCoordinator {
                         CompletionNavigationPolicy.ownsNavigation(learner)
                                 && !completionContract.isConfirmed(locked.session().completionContract()),
                         completionContract.isPending(locked.session().completionContract())
-                                ? completionContract.bindingDigest() : null))),
-                stateVersion);
+                                ? completionContract.bindingDigest() : null)));
+        if (renderedGoalId != null) {
+            sessions.updateLastRenderedGoalId(locked.tokenHash(), renderedGoalId);
+            return new Outcome<>(value, stateVersion);
+        }
+        return new Outcome<>(withoutRenderedGoalImage(value, locked.session().lastRenderedGoalId()), stateVersion);
     }
 
     /** Idempotent session metadata, deliberately outside the learner-write/revision/replay protocol. */
@@ -256,7 +281,10 @@ public class ClaudeV1SessionCoordinator {
                 recordCompletionRevisionConflict(learner, toolName);
                 throw new StaleStateException(record.stateVersion(), versionBefore);
             }
-            return new Outcome<>(deserializeResult(record.responsePayload()), record.stateVersion());
+            return new Outcome<>(
+                    withoutRenderedGoalImage(deserializeResult(record.responsePayload()),
+                            locked.session().lastRenderedGoalId()),
+                    record.stateVersion());
         }
         if (expectedStateVersion != versionBefore) {
             recordCompletionRevisionConflict(learner, toolName);
@@ -292,7 +320,47 @@ public class ClaudeV1SessionCoordinator {
                 versionAfter,
                 now,
                 replayExpiresAt(toolName, now, locked.session().expiresAt())));
-        return new Outcome<>(result, versionAfter);
+        // The replay record keeps the full result; suppression is applied on every return instead,
+        // so a later replay follows the session's render record at that time.
+        return new Outcome<>(withoutRenderedGoalImage(result, locked.session().lastRenderedGoalId()), versionAfter);
+    }
+
+    /**
+     * Omits the image of the goal this session rendered last from a coach context: from the result
+     * itself (the coach context read) and from its embedded successor {@code context} (write
+     * results). The image's {@code goalId} is always the context's active goal, so another active
+     * goal keeps its image, and so does an earlier goal once a different image was rendered.
+     * Results without such an image, and non-map results, are returned unchanged.
+     */
+    @SuppressWarnings("unchecked")
+    static <T> T withoutRenderedGoalImage(T value, String lastRenderedGoalId) {
+        if (lastRenderedGoalId == null || !(value instanceof Map<?, ?> result)) {
+            return value;
+        }
+        return (T) stripRenderedGoalImage((Map<String, Object>) result, lastRenderedGoalId);
+    }
+
+    private static Map<String, Object> stripRenderedGoalImage(
+            Map<String, Object> result, String lastRenderedGoalId) {
+        Map<String, Object> filtered = result;
+        if (result.get(GOAL_VISUALIZATION) instanceof Map<?, ?> visualization
+                && lastRenderedGoalId.equals(visualization.get("goalId"))) {
+            filtered = new LinkedHashMap<>(result);
+            filtered.remove(GOAL_VISUALIZATION);
+            if (ClaudeV1CoachContextProjector.GOAL_VISUALIZATION_PRESENTATION_INSTRUCTION.equals(
+                    filtered.get(PRESENTATION_INSTRUCTION))) {
+                filtered.remove(PRESENTATION_INSTRUCTION);
+            }
+        }
+        if (result.get(SUCCESSOR_CONTEXT) instanceof Map<?, ?> context) {
+            Map<String, Object> filteredContext =
+                    stripRenderedGoalImage((Map<String, Object>) context, lastRenderedGoalId);
+            if (filteredContext != context) {
+                if (filtered == result) filtered = new LinkedHashMap<>(result);
+                filtered.put(SUCCESSOR_CONTEXT, filteredContext);
+            }
+        }
+        return filtered;
     }
 
     private void recordCompletionRevisionConflict(Learner learner, String toolName) {

@@ -1503,7 +1503,9 @@ public class ClaudeV1McpContractAdapter {
         String goalId = requiredIdentifier(arguments, ARG_GOAL_ID);
         long expectedStateVersion = requiredStateVersion(arguments);
         language(arguments);
-        return sessionCoordinator.read(connectionId, ctx -> {
+        // The explicit render reads the unsuppressed context and records this goal as the session's
+        // last rendered image; every later coach context of this goal omits it (coordinator).
+        return sessionCoordinator.renderGoalVisualization(connectionId, goalId, ctx -> {
             requireCurrentStateVersion(expectedStateVersion, ctx.stateVersion());
             String communicationLocale = ctx.communicationLocale();
             Map<String, Object> context = contextProjector.projectContext(
