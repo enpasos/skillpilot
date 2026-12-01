@@ -1,11 +1,12 @@
 # Kurseinheiten am Katalog-Knoten: Konzept, 1. Dezember 2026
 
-**Stand: 1. Dezember 2026, 14:30 MEZ.** Die Richtung hat der Product Owner am
+**Stand: 1. Dezember 2026, 15:10 MEZ.** Die Richtung hat der Product Owner am
 1. Dezember 2026 gewählt: Eine Kurseinheit wird an ihrem Katalog-Knoten
 erklärt, so wie eine Ansicht im Format 1.4 ihre Einheiten an einem
 Strukturknoten erklärt. Dieses Papier legt die Form, die Leser, die
-Schritte und die Liste dessen vor, was wegfällt. Gebaut ist noch nichts. Die
-Zahlen sind an `main@c11f5251f3` gemessen.
+Schritte und die Liste dessen vor, was wegfällt. Gebaut ist noch nichts.
+Die Zahlen sind an `main@c11f5251f3` gemessen. Ein unabhängiges Review
+(Codex, nur lesend) ist eingearbeitet (Abschnitt 8).
 
 ## 1. Anlass
 
@@ -14,33 +15,43 @@ Kurses Lineare Algebra sofort aus dem Baum (behoben mit #306). Der Grund:
 Eine Kurseinheit war zweimal beschrieben, und ihre Kennung wurde nicht
 festgelegt, sondern berechnet.
 
-- **Erste Beschreibung:** Der Katalog-Knoten (`contains`) ist die Einheit, die
-  der Baum zeigt.
+- **Erste Beschreibung:** der Katalog-Knoten (`contains`). Ihn zeigt der Baum.
 - **Zweite Beschreibung:** ein Eintrag in `programUnits` mit den
   Eigentumszuordnungen in `goalPlacements`.
-- **Die Kennung:** Das Backend gab der zweiten Beschreibung eine eigene,
-  berechnete Kennung. Den zugehörigen Knoten fand es nur über die Gleichheit
-  der Zielmengen.
+- **Die Kennungen:** Das Backend gab der zweiten Beschreibung zwei
+  berechnete Kennungen, eine für den Fokus und eine für den Kartenumfang.
+  Den zugehörigen Knoten fand es nur über die Gleichheit der Zielmengen.
 
-#306 macht den Knoten zur Kennung der Einheit. Die Zuordnung bleibt aber
+Die Einheit U1 hat heute also drei Kennungen:
+
+| Kennung | Beispiel | Wofür |
+|---|---|---|
+| Knoten | `7306eed2…` | Baum und Katalog |
+| berechneter Fokus | `b2718d00…` | Fokus |
+| berechneter Kartenumfang | `f30aa6d3…` | Kartenumfang |
+
+#306 macht den Knoten zur Fokus-Kennung. Die Zuordnung bleibt aber
 abgeleitet. Weicht ein Kurs später davon ab, fällt die Einheit still auf die
 berechnete Kennung zurück, und der Fehler wäre wieder da.
 
 ## 2. Messung am Kurs Lineare Algebra
 
-Der Katalog trägt die ganze Einheitenstruktur bereits selbst:
+Der Katalog trägt die ganze Einheitenstruktur bereits selbst. Die Zahlen hat
+das Review unabhängig nachgerechnet.
 
-| Vergleich zwischen `programUnits`/`goalPlacements` und dem Knoten | Abweichungen |
+| Vergleich zwischen `programUnits`/`goalPlacements` und dem Knoten | Ergebnis |
 |---|---|
 | Einheiten mit genau einem Knoten gleicher Zielmenge | 21 von 21 |
 | Knoten, die keine Einheit sind | 0 von 21 |
-| Eigene Ziele einer Einheit = direkte atomare Kinder des Knotens | 0 |
-| `parentUnitId` = umschließender Knoten | 0 |
-| `order` = Reihenfolge im `contains` des Elternknotens | 0 |
+| Eigene Ziele einer Einheit = direkte atomare Kinder des Knotens, in derselben Reihenfolge | 189 von 189 |
+| `parentUnitId` = umschließender Knoten | 20 von 20 |
+| Geschwisterreihenfolge (`order`) = relative Reihenfolge im `contains` des Elternknotens | 4 von 4 Geschwisterlisten. `order` zählt über den ganzen Kurs, daher weichen 18 von 20 Werten vom Index im Elternknoten ab; die Reihenfolge ist dieselbe. |
 | Einstieg = erstes Kind des Knotens, einziges eigenes Orientierungsziel | 21 von 21 |
+| Name der Einheit = Titel des Knotens | 4 von 21. Bei den 17 anderen trägt der Knoten die Nummer vorn („U0 · Auffrischung: …“, die Einheit nur „Auffrischung: …“). U15 kürzt im Knotentitel „die schnelle Fourier-Transformation“ zu „die FFT“. |
 
 Nur vier Angaben stehen allein in `programUnits`: `promise`, `promiseEn`,
-`revision` und `after` (16 Einheiten).
+`revision` und `after` (16 Einheiten). `coverageReviews` hat der Kurs
+keine.
 
 ## 3. Die Form
 
@@ -48,109 +59,185 @@ Ein Knoten eines Kurses wird durch ein Objekt zur Einheit, wie ein
 Strukturknoten einer Ansicht im Format 1.4:
 
 ```json
-{ "id": "0910a75b-…", "type": "cluster", "title": "U0 · Auffrischung: Rechnen mit Vektoren",
-  "titleEn": "U0 · Vector arithmetic refresher",
-  "learningUnit": { "promise": "…", "promiseEn": "…", "revision": "2026-11-30-v1" },
+{ "id": "7306eed2-…", "type": "cluster",
+  "title": "U1 · Lineare Gleichungssysteme: Geometrie und Elimination",
+  "titleEn": "U1 · Linear systems: geometry and elimination",
+  "learningUnit": { "promise": "…", "promiseEn": "…", "revision": "2026-11-30-v1",
+                    "after": ["0910a75b-…"] },
   "contains": [ … ] }
 ```
 
-Alles Übrige wird aus dem Katalog gelesen, nach denselben Regeln wie bei
-einer Ansicht:
+Alles Übrige wird aus dem Katalog gelesen:
 
 | Angabe einer Einheit | Im Katalog |
 |---|---|
-| Kennung | die Ziel-ID des Knotens, eine stabile Katalog-ID |
-| Titel | `title` und `titleEn` des Knotens |
+| Kennung | die Ziel-ID des Knotens, für Fokus und Kartenumfang dieselbe |
+| Name | `title` und `titleEn` des Knotens, mit der Nummer („U1 · …“). Baum, Karte und Lernzielbuch zeigen damit denselben Namen. |
 | Elterneinheit | der nächste umschließende Knoten mit `learningUnit` |
-| Reihenfolge | die Stelle im `contains` des Elternknotens; dazu `learningUnit.after` mit den IDs der Geschwistereinheiten (Regel B9: nur Reihenfolge) |
-| Eigene Ziele | die atomaren Ziele unter dem Knoten und unter keinem tieferen Knoten mit `learningUnit` |
+| Reihenfolge | die Stelle im `contains` des Elternknotens; dazu `learningUnit.after` mit den Ziel-IDs von Geschwistereinheiten (Regel B9: nur Reihenfolge). Fehlt `after`, gibt es keine erklärte Ordnung über die Stelle hinaus; eine leere Liste ist nicht erlaubt. |
+| Eigene Ziele | die atomaren Ziele unter dem Knoten und unter keinem tieferen Knoten mit `learningUnit`, in der Reihenfolge des `contains` |
 | Einstieg | das eine eigene Orientierungsziel, als erstes Kind des Knotens. Es gibt kein Feld dafür. |
 | `learningUnitCoverage` | bleibt die Angabe an der Wurzel der Landschaft |
 
 Bei einer Ansicht steht die Geschwisterreihenfolge am Elternknoten
 (`childOrder.after`, seit Format 1.2), weil sie dort für alle
 Strukturknoten gilt. Ein Katalogziel hat kein solches Feld. Deshalb steht
-`after` hier in der Erklärung der Einheit selbst. Die Bedeutung ist dieselbe.
+`after` hier in der Erklärung der Einheit selbst; die Bedeutung ist dieselbe.
 
-**Regeln.** Es gelten die Regeln 1 bis 3 der Ansichten 1.4 (zusammenhängend,
-Einstieg, ein Ort) und unverändert der Einheiten-Validator (E1 bis E4, R1,
-R3, R4, `LU-E2`). „Ein Ort“ heißt hier: Ein Ziel liegt unter höchstens
-einem Knoten mit `learningUnit`, an dem es eigenes Ziel ist. Ein Kurs mit
-`learningUnitCoverage: "complete"` hat jedes atomare Ziel unter einer
-Einheit.
+**Regeln.** Es gelten die Regeln der Ansichten 1.4 und unverändert der
+Einheiten-Validator (E1 bis E4, R1, R3, R4, `LU-E2`):
 
-## 4. Was wegfällt
+1. **Zusammenhängend:** Jeder Knoten mit `learningUnit` hat genau einen
+   Elternknoten im Katalog. Ein Katalog, in dem ein Knoten in zwei
+   `contains` steht (im Mathematik-Katalog stehen etwa `0c5ab1e7…` und
+   `6377e1e3…` beide über `8dd5199b…`), darf dort keine Einheit erklären.
+2. **Einstieg:** wie in Format 1.4.
+3. **Ein Ort:** Jeder Weg von einem Knoten mit `learningUnit` zu einem Ziel
+   führt zur selben besitzenden Einheit. Damit hat jedes Ziel genau eine
+   Einheit, bei der es eigenes Ziel ist.
 
-**Im Kurs Lineare Algebra:**
-- 21 Einträge in `programUnits` (jeweils `id`, `kind`, `label`, `labelEn`
-  und `order`; `parentUnitId` bei 20 von ihnen);
+Ein Kurs mit `learningUnitCoverage: "complete"` hat jedes atomare Ziel unter
+einer Einheit. `after` nennt nur Geschwister, der Validator prüft es auf dem
+Brett des Elternknotens.
+
+**Revisionsnachweise (R2) und Planungsfreigaben** sind in Format 1.4 noch
+nicht geregelt. Der Kurs Lineare Algebra braucht keine. Für die drei
+Gymnasial-Einheiten (Abschnitt 5) wird das vor S3 entschieden.
+
+## 4. Gespeicherte Kennungen der Lernenden
+
+Lernergebnisse hängen nicht an Einheitenkennungen. Der Kartenstand ist je
+Lernendem, Stapelziel und Karte gespeichert (`learner_card_state`). Die
+berechneten Kennungen stehen aber an fünf Stellen:
+
+- in gespeicherten Fokussen;
+- in Fokussen von Planblöcken;
+- im geparkten Einheiten-Einstieg;
+- im Umfang einer bereits ausgegebenen Kartenprüfung;
+- in Sicherungen, die Lernende als Datei halten.
+
+Deshalb bleibt eine kleine, eingefrorene Übersetzungstabelle dauerhaft
+lesbar, ohne Ablaufdatum. Sie bildet die berechneten Fokus- und
+Kartenumfangs-Kennungen der 21 Einheiten auf die Knoten-ID ab, also 42
+Zeilen. Jeder Leser einer gespeicherten Kennung übersetzt über sie.
+Geschrieben wird nur noch die Knoten-ID. Damit entfällt die Frage nach einer
+Übergangszeit.
+
+## 5. Was wegfällt und was bleibt
+
+**Im Kurs Lineare Algebra fällt weg:**
+- 21 Einträge in `programUnits` (`id`, `kind`, `label`, `labelEn`,
+  `order`, bei 20 `parentUnitId`);
 - 189 Eigentumszuordnungen in `goalPlacements`;
-- beide Felder entfallen damit ganz aus der Datei.
+- beide Felder ganz aus der Datei.
 
-`promise`, `promiseEn`, `revision` und `after` wandern an den Knoten.
+`promise`, `promiseEn`, `revision` und `after` wandern an den Knoten. `after`
+nennt dann Ziel-IDs statt Kürzeln. Die 17 kurzen Namen entfallen. Der Titel
+von U15 erhält den vollen Namen „… und die schnelle Fourier-Transformation“.
 
-**Im Backend:**
-- **`DeclaredCourseUnits`:** Der Kurszweig entfällt, nämlich das Lesen der
-  Eigentumszuordnungen, die Ahnenkette über `parentUnitId`, die Ableitung
-  über gleiche Zielmengen und die berechneten Kennungen. Kurseinheiten
-  laufen dann durch denselben Weg wie die Einheiten der Ansichten.
-- **Gespeicherte Fokusse unter der berechneten Kennung**
-  (27. November bis 1. Dezember) werden noch eine Übergangszeit gelesen und
-  umgeschrieben. Danach fällt auch diese Lesehilfe weg.
+**Im Backend:** In `DeclaredCourseUnits` entfällt der Kurszweig:
+- das Lesen der Eigentumszuordnungen;
+- die Ahnenkette über `parentUnitId`;
+- die Ableitung über gleiche Zielmengen;
+- die Berechnung neuer Kennungen.
 
-**Im Cockpit und in den Werkzeugen:** Für Kurse entfällt das Lesen von
-`programUnits` und `goalPlacements`. Betroffen sind die Lernkarte, der
-Baum, die Kapitel des Lernzielbuchs und der Einheiten-Validator. Sie lesen
-Kurseinheiten über eine Projektion in dasselbe Kursmodell, das
-`viewLearningUnits.ts` heute für Ansichten baut.
+Kurseinheiten laufen dann durch denselben Weg wie die Einheiten der
+Ansichten.
 
-**In den Testfixturen:** `declared-unit-course` und `nested-unit-course`
-gehen in die neue Form über.
+**In Cockpit und Werkzeugen:** Für Kurse entfällt das Lesen von
+`programUnits` und `goalPlacements`. Kurseinheiten werden in dasselbe
+Kursmodell projiziert, das `viewLearningUnits.ts` heute für Ansichten baut.
 
-## 5. Was bleibt
-
+**Es bleibt:**
 - **Die Gliederungsknoten der Gymnasialkataloge** (`program`, `stage`,
-  `year`, `phase`, `exam`) und ihre Zuordnungen `primary`, `secondary`
-  und `assessed` sind keine Einheiten und bleiben unverändert.
-- **Die drei Katalog-Einheiten des Gymnasiums** haben keinen Knoten gleicher
-  Zielmenge: zwei in Mathematik (`math-natural-numbers`,
-  `math-dot-product-projection`) und eine in Physik
-  (`physics-constant-acceleration`, „Freier Fall schwerer Kugeln“). Nach
-  der Entscheidung vom 30. November 2026 gehören sie in die hessischen
-  Ansichten. Dorthin können sie erst, wenn Regel 4 der Ansichten 1.4 die
-  hessischen GK/LK-Paare annimmt. Bis dahin bleibt die alte Form mit
-  `programUnits` für genau diese drei lesbar. Der Validator lehnt sie für
-  jede andere Landschaft ab.
-- **Pakete** lehnen das neue Feld ab, wie bei den Ansichten 1.4, bis ein
-  verlustfreier Nachfolger es trägt.
+  `year`, `phase`, `exam`) mit ihren Zuordnungen `primary`, `secondary` und
+  `assessed`. Sie sind keine Einheiten.
+- **Die drei Katalog-Einheiten des Gymnasiums.** Sie haben keinen Knoten
+  gleicher Zielmenge: `math-natural-numbers` (7 eigene Ziele),
+  `math-dot-product-projection` (2) und `physics-constant-acceleration`
+  („Freier Fall schwerer Kugeln“, 4). Zusammen tragen sie fünf
+  `coverageReviews`. Das Lernmaterial `he-e1-motion-practice.json` bindet
+  die Revision der Physik-Einheit für sechs Ansichten, und die
+  Planungsfreigabe (`UnitPlanningRelease.java`) prüft ihre Kennung und
+  Revision. Nach der Entscheidung vom 30. November 2026 gehören sie in die
+  hessischen Ansichten. Bis dahin bleibt ein Leser der alten Form, aber nur
+  für genau diese drei Paare aus Landschaft und Einheit; jede andere alte
+  Erklärung lehnt der Validator ab. Vor dem Umzug brauchen sie Regel 4 der
+  Ansichten für die hessischen GK/LK-Paare. Die beiden
+  Mathematik-Einheiten brauchen dafür außerdem einen Einstieg und einen
+  verlustfreien Pakettransport.
+- **Veröffentlichte Pakete** bleiben lesbar. Neue Pakete lehnen das neue
+  Feld ab, wie bei den Ansichten 1.4, bis ein verlustfreier Nachfolger es
+  trägt.
 
-## 6. Schritte
+## 6. Leser
 
-1. **S1, ein PR.**
-   - Den Vertrag ergänzen: Schema der Landschaft, Feldreferenz §2.3 und die
-     Quellkapitel der Graph Definition.
-   - Alle Leser stellen auf die neue Form um: Validator, Backend, Lernkarte
-     und Baum, Lernzielbuch.
-   - Ein Skript bringt den Kurs Lineare Algebra in die neue Form; der Kurs
-     verliert dabei beide alten Felder.
+Nach dem Review sind es diese. Jeder liest danach die neue Form, die drei
+Gymnasial-Ausnahmen oder lehnt das Feld ausdrücklich ab:
+
+| Bereich | Dateien |
+|---|---|
+| Backend | `service/DeclaredCourseUnits.java` und die Leser gespeicherter Kennungen in `service/LearnerService.java`; `landscape/LandscapeService.java` (Lokalisierung der Einheitenschicht); `completion/UnitPlanningRelease.java`; `curriculumpackage/JsonCurriculumPackageLoader.java` |
+| Cockpit | `app/src/utils/learningUnitHierarchy.ts`, `learnerNavigation/learnerUnitMapPreview.ts`, `learnerNavigation/learnerUnitMapProjection.ts`, `compositionViewUnits.ts`, `goalBookChapterProjection.ts`, `boardOrder.ts` |
+| Werkzeuge | `app/scripts/lib/learningUnitContracts.ts`, `validateLearningUnits.ts`, `lib/viewLearningUnits.ts`, `goalBookModel.ts` (Übungsmaterial je Knoten), `lib/twoLanguageCheck.ts`, `checkUnitPlanningReleases.ts`, `learningUnitLayerProjection.ts`, `fwuOwlSemanticCompiler.ts`, `fwuOwlLearningUnitSemantics.ts` |
+| Python | `scripts/curriculum_learning_units.py`, `compile_curriculum_release_model.py`, `validate_curriculum_release_model.py`, `validate_full_standalone_curriculum_package.py`, `reconstruct_json_curriculum_package_from_fwu_owl.py` |
+| Verträge | `docs/landscape-runtime.schema.json`, `contracts/curriculum-package/v1.2/compiled-landscape.schema.json` (Ablehnung), Feldreferenz §2.3, Quellkapitel der Graph Definition |
+| Fixturen | `declared-unit-course`, `nested-unit-course` |
+
+Zwei Fallen nennt das Review ausdrücklich:
+- **Sortierung:** `compositionViewUnits.ts` sortiert eigene Ziele nach ID.
+  Für Kurse muss die Reihenfolge des `contains` gelten, sonst rückt in U0
+  das Skalarprodukt vor die Verschiebung.
+- **Brettreihenfolge:** `report:board-order` liest nur
+  Gymnasial-Ansichten. Die 21 Bretter des Kurses werden deshalb eigens
+  verglichen.
+
+## 7. Schritte
+
+1. **S1, Leser zuerst.**
+   - Alle Leser aus Abschnitt 6 nehmen beide Formen an.
+   - Die Einheit hat in beiden Formen die Knoten-ID als einzige Kennung, für
+     Fokus und Kartenumfang.
+   - Die Übersetzungstabelle aus Abschnitt 4 kommt dazu.
+   - Der Kurs selbst ändert sich nicht.
    - Prüfungen:
-     - Alle 21 Einheiten haben als Kennung ihren Knoten.
-     - Der Klick-Test im Cockpit lässt jeden Fokus stehen.
-     - Die Brettreihenfolge (`report:board-order`) ist gleich.
-     - Das Lernzielbuch hat dieselben Seiten in derselben Reihenfolge.
-     - Ein Fokus, der unter der berechneten Kennung gespeichert wurde, wird
-       umgeschrieben.
-   - Keine Lernergebnisse ändern sich, keine Kennung eines Ziels ändert sich.
-2. **S2:** Die drei Gymnasial-Einheiten ziehen in die hessischen Ansichten
-   um, sobald Regel 4 es zulässt. Danach bekommt der Product Owner die
-   konkrete Liste zum Entfernen der alten Form (Leser, Schema, Tests); erst
+     - Eine vor dem Deploy ausgegebene Kartenprüfung lässt sich danach
+       einreichen.
+     - Eine Sicherung von vor S1 mit einem Planblock auf einer Einheit
+       lässt sich wiederherstellen.
+     - Jeder Fokus bleibt im Klick-Test stehen.
+2. **S2, Umstellung des Kurses.**
+   - Ein Skript bringt den Kurs in die neue Form; die alten Felder
+     entfallen.
+   - Golden-Vergleich vorher/nachher:
+     - alle 21 Bretter der Lernkarte;
+     - beide Ausgaben des Lernzielbuchs (Seiten, Reihenfolge, Übungsmaterial;
+       die Kapitelanker wechseln von `unit:u0` zur Knoten-ID);
+     - der Kurs-Validator.
+   - Sichtbare Änderung: die Namen mit Nummer und der volle Titel von U15.
+3. **S3:** Die drei Gymnasial-Einheiten ziehen in die hessischen Ansichten
+   um, sobald die Bedingungen aus Abschnitt 5 erfüllt sind. Danach bekommt
+   der Product Owner die konkrete Liste zum Entfernen der alten Form; erst
    nach seiner Zusage wird sie entfernt.
-3. **S3, nach einer Übergangszeit:** Die Lesehilfe für berechnete Kennungen
-   entfällt.
 
-## 7. Offene Punkte für den Product Owner
+## 8. Review
 
-- **Übergangszeit für gespeicherte berechnete Kennungen:** Vorschlag bis
-  zum 31. Dezember 2026.
-- **Die alte Form für die drei Gymnasial-Einheiten bis S2:** Vorschlag ja,
-  wie in Abschnitt 5.
+Das Review (Codex, nur lesend, 1. Dezember 2026) bestätigt die
+Knoten-ID als Kennung und hat sechs Punkte ergänzt, alle hier
+eingearbeitet:
+
+- die dritte Kennung (Kartenumfang) und die gespeicherten Kennungen ohne
+  Ablaufdatum (Abschnitt 4);
+- die Teilung von S1 in Leser und Umstellung (Abschnitt 7);
+- die Namen (Abschnitt 2 und 3);
+- die Regeln für Knoten mit zwei Eltern und für `after` (Abschnitt 3);
+- die vollständige Leserliste mit ihren zwei Fallen (Abschnitt 6);
+- die Bindungen der drei Gymnasial-Einheiten (Abschnitt 5).
+
+## 9. Offene Punkte für den Product Owner
+
+- **Namen:** Die Einheit trägt den Titel ihres Knotens mit Nummer („U1 ·
+  …“). Baum, Karte und Lernzielbuch zeigen dann denselben Namen. Vorschlag:
+  ja.
+- **Alte Form:** Sie bleibt nur für die drei Gymnasial-Einheiten lesbar, bis
+  S3. Vorschlag: ja.
