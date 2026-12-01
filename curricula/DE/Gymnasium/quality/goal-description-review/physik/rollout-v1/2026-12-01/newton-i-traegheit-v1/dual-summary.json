@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:e0c5b4775fba22003cc03618c763b1e0ab213cf4e8631e4813181ba190519ba5",
+  "reviewInputFingerprint": "sha256:33ad4ce0e6b95634128cfdf2302319d7b8028e4c793d2a2da19e1227e7c8a345",
+  "goalCount": 1,
+  "rounds": {
+    "first": {
+      "campaignId": "physics-newton-i-traegheit-20261201-v1-a",
+      "roundId": "physics-newton-i-traegheit-20261201-v1-first-pass-a",
+      "independenceGroupId": "physics-newton-i-traegheit-20261201-v1-independent-a",
+      "runIds": [
+        "physics-newton-i-traegheit-20261201-v1-a-interactive-1db38d3a38b4bd7a"
+      ],
+      "providers": [
+        "OpenAI"
+      ],
+      "modelIdentities": [
+        "OpenAI::gpt-6.2-sol::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "physics-newton-i-traegheit-20261201-v1-b",
+      "roundId": "physics-newton-i-traegheit-20261201-v1-first-pass-b",
+      "independenceGroupId": "physics-newton-i-traegheit-20261201-v1-independent-b",
+      "runIds": [
+        "physics-newton-i-traegheit-20261201-v1-b-interactive-c810f928364c2370"
+      ],
+      "providers": [
+        "OpenAI"
+      ],
+      "modelIdentities": [
+        "OpenAI::GPT-6::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [
+      "OpenAI"
+    ],
+    "sharedModelIdentities": [],
+    "distinctProviderOrModel": true,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 1,
+    "unavailable": 0,
+    "requiresSynthesis": 1
+  },
+  "goals": [
+    {
+      "goalId": "32b896b9-f2f1-4d4e-96ad-e869ac3d3759",
+      "firstRecordId": "physics-newton-i-traegheit-20261201-v1-a-interactive-1db38d3a38b4bd7a-32b896b9-f2f1-4d4e-96ad-e869ac3d3759",
+      "secondRecordId": "physics-newton-i-traegheit-20261201-v1-b-interactive-c810f928364c2370-32b896b9-f2f1-4d4e-96ad-e869ac3d3759",
+      "firstRunId": "physics-newton-i-traegheit-20261201-v1-a-interactive-1db38d3a38b4bd7a",
+      "secondRunId": "physics-newton-i-traegheit-20261201-v1-b-interactive-c810f928364c2370",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}
