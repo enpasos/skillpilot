@@ -10386,6 +10386,20 @@ public class LearnerService {
             FrontierGoal option = focusNavigationGoal(unit.focusId(), projection, "Module");
             if (option != null) options.putIfAbsent(option.id(), option);
         }
+        // A unit whose opening is bound by learning material (Hessian E.1 and its child unit, until the
+        // view declares them) is a focus choice as well: direct entry into a child unit starts at the
+        // child's own opening (22 November 2026), and a coach starts only what was offered (issue #230).
+        // A declared unit is listed above and is skipped here by projectedOpenings.
+        Map<String, Set<String>> guidedOpenings = guidedUnitOrientationScopes(projection);
+        List<String> targetOrder = List.copyOf(projection.targetGoalIds());
+        projectedOpenings(projection).stream()
+                .filter(unit -> unit.declaration() == null && guidedOpenings.containsKey(unit.openingId()))
+                .filter(unit -> !currentFocusIds.contains(unit.focusId()))
+                .sorted(Comparator.comparingInt(unit -> targetOrder.indexOf(unit.openingId())))
+                .forEach(unit -> {
+                    FrontierGoal option = focusNavigationGoal(unit.focusId(), projection, "Module");
+                    if (option != null) options.putIfAbsent(option.id(), option);
+                });
 
         Set<String> currentTargetAtoms = projectedAtomicTargetIds(
                 currentFocusIds,

@@ -1,0 +1,203 @@
+package com.skillpilot.backend.connectors.claude.v1.mcp;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.skillpilot.backend.api.FrontierGoal;
+import com.skillpilot.backend.api.LearnerLearningPlanApi;
+import com.skillpilot.backend.api.LevelCompletionActionRequest;
+import com.skillpilot.backend.completion.CompletionProfileCompiler;
+import com.skillpilot.backend.connectors.claude.v1.ClaudeV1Contract;
+import com.skillpilot.backend.connectors.claude.v1.ClaudeV1TestProperties;
+import com.skillpilot.backend.connectors.claude.v1.session.ClaudeV1LearningSessionService;
+import com.skillpilot.backend.connectors.claude.v1.web.ClaudeV1CoachStartRequest;
+import com.skillpilot.backend.domain.Learner;
+import com.skillpilot.backend.domain.LearningState;
+import com.skillpilot.backend.domain.Mastery;
+import com.skillpilot.backend.repository.LearnerRepository;
+import com.skillpilot.backend.repository.MasteryRepository;
+import com.skillpilot.backend.service.CompositionViewService;
+import com.skillpilot.backend.service.LearnerLearningPlanService;
+import com.skillpilot.backend.service.LearnerService;
+import io.modelcontextprotocol.common.McpTransportContext;
+import io.modelcontextprotocol.spec.McpSchema;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.ZoneId;
+import java.util.HashMap;
+import java.util.HashSet;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.stream.StreamSupport;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.CsvSource;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.transaction.support.TransactionTemplate;
+
+/**
+ * Issue #230 on the real catalog, Hesse E.1 (Product Owner decision of 1 December 2026): the Claude
+ * coach starts only what the backend offered, the child unit is a focus choice, and with a followed
+ * plan and AutoPilot off the learner chooses on every path.
+ */
+@SpringBootTest(properties = {
+        ClaudeV1TestProperties.ENABLED, ClaudeV1TestProperties.SIGNING_SECRET,
+        ClaudeV1TestProperties.CAPABILITY_SECRET, ClaudeV1TestProperties.BETA_DISABLED,
+        "spring.datasource.url=jdbc:h2:mem:hessian-offer-bound;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;NON_KEYWORDS=VALUE",
+        "skillpilot.claude.connector.v1.max-tool-calls-per-connection-per-minute=600"
+})
+@ActiveProfiles("test")
+class ClaudeV1HessianOfferBoundSelectionIntegrationTest {
+    private static final String MOTION_OPENING = "a4d4efe1-7d30-526b-ac9c-806113da4363";
+    private static final String FALL_OPENING = "b4e95dce-8537-5e38-8aa6-0d9cfaa2b19e";
+    private static final String ROOT = "a0e13c56-c25f-4742-9272-3a1a603ee52e";
+    private static final String MATH = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
+    private static final String PHYSICS = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
+    private static final String MEASUREMENT_ERRORS = "8aff7aac-321b-5172-ac55-877876bfd2cd";
+    private static final String RETIRED_EXAM = "a9562b05-c54d-5635-9244-3f7dd24a8642";
+    private static final String UNKNOWN = "00000000-0000-4000-8000-000000000230";
+
+    @Autowired ClaudeV1McpContractAdapter adapter;
+    @Autowired ClaudeV1LearningSessionService sessions;
+    @Autowired LearnerService learners;
+    @Autowired LearnerLearningPlanService learningPlans;
+    @Autowired CompositionViewService compositionViews;
+    @Autowired com.skillpilot.backend.landscape.LandscapeService landscapeDefinitions;
+    @Autowired LearnerRepository learnerRepository;
+    @Autowired MasteryRepository masteryRepository;
+    @Autowired ObjectMapper mapper;
+    @Autowired TransactionTemplate transactions;
+    private String learnerId;
+    private String session;
+
+    @AfterEach void clearAuthentication() { SecurityContextHolder.clearContext(); }
+
+    /** Finding 2: the child unit is a focus choice, and choosing it starts the child's own opening. */
+    @ParameterizedTest
+    @CsvSource({"G8,GK", "G8,LK", "G9,GK", "G9,LK"})
+    void theChildUnitIsAFocusChoiceAndItsOpeningStartsThere(String duration, String course) throws Exception {
+        createLearner();
+        String parent = configurePhysicsUnit(duration, "SekII", course, "DE-HE", "physics-e1-motion", null);
+        String child = parent.replace(":structure:physics-e1-motion", ":structure:physics-e1-accelerated-and-free-fall");
+        learners.setPreferences(learnerId, null, false, false);
+        newSession();
+        JsonNode entry = context();
+        assertThat(frontierIds(entry)).containsExactly(MOTION_OPENING);
+        JsonNode navigation = navigation();
+        assertThat(StreamSupport.stream(navigation.spliterator(), false)
+                .map(option -> ids(option.path("goalIds"))).toList()).contains(List.of(child));
+        assertThat(learners.getPlannedGoals(learnerId)).containsExactly(parent);
+
+        successful(ClaudeV1Contract.TOOL_SET_FOCUS, writeArgs(Map.of("goalIds", List.of(child))));
+        JsonNode childEntry = context();
+        assertThat(frontierIds(childEntry)).containsExactly(FALL_OPENING);
+        successful(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, writeArgs(Map.of("goalId", FALL_OPENING)));
+        assertThat(learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(FALL_OPENING);
+        assertThat(learners.getPlannedGoals(learnerId)).containsExactly(child);
+        assertThat(learners.getMastery(learnerId)).doesNotContainKey(MOTION_OPENING);
+    }
+
+    private void createLearner() throws Exception {
+        Learner learner = new Learner();
+        learnerId = "hessian-offer-" + UUID.randomUUID();
+        learner.setSkillpilotId(learnerId);
+        learner.setSelectedCurriculum(ROOT);
+        learner.setStrictMode(true);
+        learner.setAutoPilot(false);
+        learner.setPersonalCurriculum(mapper.writeValueAsString(Map.of(
+                ROOT, Map.of("selected", true, "filterId", "DE-HE", "stage", "SekII", "durationModel", "G9"),
+                "__skillpilot_stage_scope_sek1__", Map.of("selected", true),
+                "__skillpilot_stage_scope_sek2__", Map.of("selected", true),
+                "__skillpilotPersonalizationFlow", Map.of("rootLandscapeId", ROOT,
+                        "completedOptionIds", List.of(), "migrationCompleted", true))));
+        learnerRepository.saveAndFlush(learner);
+    }
+
+    private String configurePhysicsUnit(String duration, String stage, String course, String jurisdiction,
+            String structureId, String mathCourse) throws Exception {
+        Learner learner = learnerRepository.findById(learnerId).orElseThrow();
+        Map<String, Object> scope = new HashMap<>(Map.of("selected", true, "filterId", jurisdiction, "stage", stage));
+        if (duration != null) scope.put("durationModel", duration);
+        Map<String, Object> curriculum = new LinkedHashMap<>();
+        curriculum.put(ROOT, scope);
+        curriculum.put(PHYSICS, Map.of("selected", true, "filterId", course));
+        if (mathCourse != null) curriculum.put(MATH, Map.of("selected", true, "filterId", mathCourse));
+        curriculum.put("__skillpilot_stage_scope_sek1__", Map.of("selected", true));
+        curriculum.put("__skillpilot_stage_scope_sek2__", Map.of("selected", true));
+        curriculum.put("__skillpilotPersonalizationFlow", Map.of("rootLandscapeId", ROOT,
+                "completedOptionIds", List.of(), "migrationCompleted", true));
+        learner.setPersonalCurriculum(mapper.writeValueAsString(curriculum));
+        learner.setFollowLearningPlans(false);
+        learner.setUseAssessmentShortcuts(false);
+        learnerRepository.saveAndFlush(learner);
+        var requested = new HashMap<>(Map.of("schoolForm", "Gymnasium", "jurisdiction", jurisdiction,
+                "stage", stage, "courseProfile", course));
+        if (duration != null) requested.put("durationModel", duration);
+        String view = (String) compositionViews.findLearnerScopeView(PHYSICS, requested).get("viewId");
+        String unitFocus = "composition:" + view + ":structure:" + structureId;
+        learners.setPlannedGoals(learnerId, Set.of(unitFocus));
+        return unitFocus;
+    }
+
+    private void newSession() throws Exception {
+        session = sessions.createFirstPartyLaunch(learnerId, new ClaudeV1CoachStartRequest("de", "web-start")).learningSessionId();
+        SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(session, "unused", List.of(
+                new SimpleGrantedAuthority("SCOPE_" + ClaudeV1Contract.SCOPE_READ),
+                new SimpleGrantedAuthority("SCOPE_" + ClaudeV1Contract.SCOPE_WRITE))));
+        JsonNode pending = context().path("completionContract").path("receiptCapability");
+        if (pending.isTextual()) {
+            successful(ClaudeV1CompletionContractRegistry.TOOL_CONFIRM, Map.of("receiptCapability", pending.asText()));
+        }
+    }
+
+    private String activeGoalId() { return learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId(); }
+    private long version() { return learnerRepository.findById(learnerId).orElseThrow().getCoachStateRevision(); }
+    private JsonNode context() throws Exception { return mapper.valueToTree(successful(ClaudeV1Contract.TOOL_GET_COACH_CONTEXT, Map.of())); }
+    private JsonNode navigation() throws Exception {
+        return mapper.valueToTree(successful(ClaudeV1Contract.TOOL_GET_NAVIGATION_OPTIONS, Map.of())).path("navigationOptions");
+    }
+
+    private Map<String, Object> writeArgs(Map<String, Object> extra) {
+        Map<String, Object> result = new LinkedHashMap<>(extra);
+        result.put("clientRequestId", UUID.randomUUID().toString());
+        result.put("expectedStateVersion", version());
+        return result;
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> successful(String tool, Map<String, Object> arguments) throws Exception {
+        McpSchema.CallToolResult response = call(tool, arguments);
+        assertThat(response.isError()).as("%s: %s", tool, response.content()).isNotEqualTo(Boolean.TRUE);
+        return mapper.convertValue(json(response), Map.class);
+    }
+
+    private JsonNode json(McpSchema.CallToolResult response) throws Exception {
+        if (response.structuredContent() != null) return mapper.valueToTree(response.structuredContent());
+        return mapper.readTree(((McpSchema.TextContent) response.content().getFirst()).text());
+    }
+
+    private McpSchema.CallToolResult call(String name, Map<String, Object> arguments) {
+        Map<String, Object> request = new LinkedHashMap<>(arguments);
+        request.put("learningSessionId", session);
+        request.put("language", "de");
+        var tool = adapter.toolSpecifications().stream().filter(spec -> name.equals(spec.tool().name())).findFirst().orElseThrow();
+        return tool.callHandler().apply(McpTransportContext.EMPTY, new McpSchema.CallToolRequest(name, request));
+    }
+
+    private static List<String> frontierIds(JsonNode context) { return ids(context.path("frontier")); }
+    private static List<String> ids(JsonNode entries) {
+        return StreamSupport.stream(entries.spliterator(), false)
+                .map(entry -> entry.isTextual() ? entry.asText() : entry.path("id").asText()).toList();
+    }
+}
