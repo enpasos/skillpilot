@@ -10,6 +10,8 @@ Der Workflow `.github/workflows/ci.yml` startet bei:
 - Pull Requests gegen `main` (beim Öffnen, Aktualisieren, Wiederöffnen oder Wechsel auf `ready for review`),
 - manuellem Start (`workflow_dispatch`).
 
+Ein neuerer Commit desselben Pull Requests oder von `main` bricht den älteren Lauf von `ci.yml` ab, sodass `main` einen vollständigen Lauf behält, den des neuesten Commits (Product Owner, 1. Dezember 2026). Nächtliche und manuell gestartete Läufe bricht kein anderer Lauf ab.
+
 Reine Dokumentations- und temporäre Änderungen (`README.md`, `AGENTS.md`, `docs/**`, `sandbox/**`, `tmp/**`) lösen `ci.yml` nicht aus; für die Dokumentation greift der eigene Workflow `.github/workflows/docs_checks.yml`.
 
 Die Ausführung ist in zwei Stufen gegliedert, deren Struktur durch `scripts/ci_tiers.test.mjs` in `quick-checks` erzwungen wird:
