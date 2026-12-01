@@ -123,6 +123,35 @@ assert.equal(imageHash(individualReview.taskPath), individualReview.taskSha256)
 assert.deepEqual(individualExam.examData.coveredGoalIds, [protocolId])
 assert.deepEqual(individualExam.requires, [protocolId])
 const cartId = '971beafa-6ba5-4c82-ac8b-7ebf66eec3dd'
+// 1 Dec 2026: one reviewed one-field successor per required study goal whose image was replaced after the
+// independent image review. The goal is accepted only if putting the former image link back gives exactly the
+// reviewed bytes, so its text, prerequisites and learning obligation are unchanged.
+type ImageSuccessor = { goalId: string; goalSha256Before: string; goalSha256After: string
+  supersedes: { path: string; sha256: string }; imageReview: { path: string; sha256: string }
+  allowedDelta: { path: string; before: unknown; after: unknown } }
+const imageSuccessorPaths = [
+  'curricula/DE/Gymnasium/quality/learning-units/physics-he-e1-materials-2026-11-24/image-successor-20261201-v1/regular-study-goal-971beafa.actual.json',
+]
+const imageSuccessors = new Map(imageSuccessorPaths.map((path) => {
+  const successor = read(path) as ImageSuccessor
+  assert.equal(imageHash(successor.supersedes.path), successor.supersedes.sha256, 'The superseded review keeps its exact bytes')
+  assert.equal(imageHash(successor.imageReview.path), successor.imageReview.sha256, 'The image review matches its receipt')
+  assert.equal(successor.allowedDelta.path, '/resourceLinks/0')
+  return [successor.goalId, successor]
+}))
+function reviewedStudyGoalSha256(goalId: string): string {
+  const goal = landscape.goals.find((entry: { id: string }) => entry.id === goalId)
+  const current = hash(goal)
+  const successor = imageSuccessors.get(goalId)
+  if (!successor) return current
+  assert.equal(current, successor.goalSha256After, 'The study goal changed beyond its reviewed image successor')
+  assert.deepEqual(goal.resourceLinks[0], successor.allowedDelta.after, 'The current image link is the reviewed replacement')
+  assert.equal((goal.resourceLinks[0] as { type?: string; role?: string }).type, 'goal-visualization')
+  const before = structuredClone(goal)
+  before.resourceLinks[0] = successor.allowedDelta.before
+  assert.equal(hash(before), successor.goalSha256Before, 'The goal changes in exactly its primary image link')
+  return successor.goalSha256Before
+}
 const exercises: ReviewedExercise[] = regularStudyReview.scope.exercises
 const openings: ReviewedOpening[] = regularStudyReview.scope.openings
 assert.deepEqual(regularStudyReview.requiredCorrections, [])
@@ -165,7 +194,7 @@ for (const opening of review.scope.openings) {
     assert(approved)
     assert.equal(hash(exercise), approved.exerciseSha256,
       'The regular study task must retain its independently reviewed bilingual content and learning obligation')
-    assert.equal(hash(landscape.goals.find((goal: { id: string }) => goal.id === exercise.goalId)), approved.goalSha256)
+    assert.equal(reviewedStudyGoalSha256(exercise.goalId), approved.goalSha256)
   }
   assert(landscape.goalPlacements.some((entry: { goalId: string }) => entry.goalId === goal.id))
   for (const language of ['de', 'en']) {
