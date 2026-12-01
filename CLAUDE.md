@@ -418,14 +418,21 @@ last unit, every arrow on its own route, and the goal book's pages follow it
 (`GBU-011`); for the Gymnasium the rule is a report only
 (`npm --prefix app run report:board-order`). The learner tree places visible prerequisites and authored unit steps before their successors, including within nested units. Independent siblings retain a stable order.
 
-Across subjects and pilot settings, green checks identify the learner's own
-successful goal evidence. The same checks in gray identify evidence-backed
-indirect credit. A goal without evidence keeps the open or active mark,
-including when the current assignment can finish without it. Since 30 November
-2026 the open mark shows what is to be done: a signpost for an opening, a task
-sheet for an assessment, a card stack for a deck, the target for a subject
-goal (map, rails and tree; the meta line names "Einstieg", "Prüfung" and
-"Lernkarten" and no longer "Fachziel"). Show section
+Goal marks (Product Owner, 1 December 2026; `docs/concept/skill-graph/goal-marks.md`):
+one component `GoalMark` with two channels in tree, map, rails, search,
+goal card and header. The glyph always says the kind (target subject goal,
+signpost opening, task sheet assessment, card stack deck, `Layers3` for every
+unit and section) and no state replaces it. Colour and a badge at the lower
+right say the state: open ink without badge, active amber with a paper plane,
+the learner's own successful evidence green with a filled disc and check,
+evidence-backed indirect credit gray with an open ring and the same check;
+active wins over evidence and the name carries both. Units and sections show
+a pie of own and credited shares, a disc or ring when complete; the goal card
+counts the same way. A goal without evidence keeps the open or active mark,
+including when the current assignment can finish without it. No red for
+anything not done; the focus shows on the tree row, never on the mark; the
+map board follows dark mode; the meta line names "Einstieg", "Prüfung" and
+"Lernkarten" and no longer "Fachziel". Show section
 certification separately from individual goal progress. Experimental content
 is regular learning. Offer a feasible investigation at home or suitable data
 the learner can investigate in chat, and attribute only their own performance.
