@@ -131,8 +131,11 @@ public final class UnifiedLearningPlanStatusFormatter {
                 : count + " Fachpläne nicht auswertbar (" + list + ").";
     }
 
+    /** Names where a plan is set up: "Kurse planen" on skillpilot.com, not the Cockpit (1 Dec 2026). */
     public static String formatNoPlansNotice(String locale) {
-        return isEnglish(locale) ? "No learning plan set up." : "Kein Lernplan eingerichtet.";
+        return isEnglish(locale)
+                ? "No learning plan set up. You set one up on skillpilot.com under “Plan courses”."
+                : "Kein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.";
     }
 
     /** A valid plan whose active sections schedule no goals has no meaningful balance. */

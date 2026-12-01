@@ -121,6 +121,29 @@ goals that introduce a new kind of arrow and the 88 existing images the image
 QA lists as open, and A4, the Mathematics ladder. Record:
 `curricula/DE/Gymnasium/quality/learning-units/physics-directed-quantity-arrows-20261126-v1/`.
 
+## Product decision of 1 December 2026: a course unit is declared on its catalog cluster
+
+A learning unit of a course landscape has one identity, the catalog cluster
+the learner sees in the tree. It is declared on that cluster by a
+`learningUnit` object (`promise`, `promiseEn`, `revision`, optional `after`
+with the goal IDs of sibling units), the same way composition view 1.4
+declares a unit on a structure node; parent, sibling order, own goals and
+opening are read from the catalog, and the unit's name is the cluster's
+`title`/`titleEn` with its number ("U1 · …"). The cluster ID is the unit's
+only ID, for focus and card scope; the computed focus and card-scope IDs
+written from 27 November to 1 December 2026 are translated by a frozen table
+without an expiry date, so stored foci, plan blocks, issued card checks and
+learner backups stay valid. The form with `programUnits`/`goalPlacements`
+stays readable only for the three Gymnasium catalog units
+(`math-natural-numbers`, `math-dot-product-projection`,
+`physics-constant-acceleration`) until they move into the Hessian views.
+Cause: the production fault of 1 December 2026, when every unit focus of the
+Linear Algebra course vanished from the tree (fixed by #306). Steps S1
+(readers accept both forms), S2 (the course is converted, with a before and
+after comparison of its 21 boards and both goal-book editions) and S3 (the
+three Gymnasium units move); concept and reader list in
+`docs/dev/course-units-on-clusters-concept-2026-12-01.md`.
+
 ## Product decisions of 30 November 2026: units of the Hessian course, order of work, goal-scoped W1 receipts
 
 The Product Owner gave a blanket approval for all open points on

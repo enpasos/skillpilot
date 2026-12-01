@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
+import { createHash } from 'node:crypto'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -16,7 +17,7 @@ function link(goalId, url, extra = {}) {
 }
 
 // A repository with an empty Gymnasium catalog and one course whose images are deployed to both runtime roots.
-function fixture({ goals, courseFiles, runtimeOverrides = {} }) {
+function fixture({ goals = [], courseFiles = {}, runtimeOverrides = {}, gymnasiumFiles = {} }) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'goal-visualization-check-'))
   const write = (relativePath, content) => {
     fs.mkdirSync(path.dirname(path.join(root, relativePath)), { recursive: true })
@@ -34,6 +35,7 @@ function fixture({ goals, courseFiles, runtimeOverrides = {} }) {
       write(`${runtimeRoot}/${relativePath}`, runtimeOverrides[relativePath] ?? content)
     }
   }
+  for (const [relativePath, content] of Object.entries(gymnasiumFiles)) write(relativePath, content)
   return root
 }
 
@@ -113,4 +115,58 @@ test('an English image edition without its own status, with a stray copy or as t
   assert.match(result.output, /needs its own reviewStatusEn/)
   assert.match(result.output, /asset hashes differ for course\/b\.en\.png/)
   assert.match(result.output, /urlEn must name a file of its own/)
+})
+
+const datedGoalId = 'c6059499-0c5f-484d-8be3-3fb882c245ab'
+const datedUrl = `/assets/goal-visualizations/physik/${datedGoalId}/${datedGoalId}.he-p3-20261201.png`
+const datedBytes = 'fixture image bytes'
+const datedHash = `sha256:${createHash('sha256').update(datedBytes).digest('hex')}`
+
+function datedFixture({ url = datedUrl, qaUrl = url, qaSubject = 'physik', qaState = 'available',
+  hash = datedHash } = {}) {
+  const relativePath = url.slice('/assets/goal-visualizations/'.length)
+  const gymnasiumFiles = {
+    'curricula/DE/Gymnasium/canonical/PHYSIK.json': JSON.stringify({
+      subject: 'Physik',
+      goals: [{ id: datedGoalId, resourceLinks: [link(datedGoalId, url)] }],
+    }),
+    'curricula/DE/Gymnasium/quality/goal-visualization-qa/physik.qa.json': JSON.stringify({
+      schemaVersion: 1,
+      subject: 'physik',
+      records: [{
+        subject: qaSubject, goalId: datedGoalId, imageUrl: qaUrl,
+        visualizationState: qaState, assetSha256: hash,
+      }],
+    }),
+    [`curricula/DE/Gymnasium/visualizations/${relativePath}`]: datedBytes,
+    [`curricula/DE/Gymnasium/visualizations/${path.dirname(relativePath)}/prompt.de.md`]: 'Fixture prompt',
+  }
+  for (const runtime of runtimeRoots) gymnasiumFiles[`${runtime}/${relativePath}`] = datedBytes
+  return fixture({ gymnasiumFiles })
+}
+
+test('a dated Gymnasium image can use its active subject QA binding', () => {
+  const result = check(datedFixture())
+  assert.equal(result.status, 0, result.output)
+})
+
+test('identical dated image copies must still match the active QA digest', () => {
+  const result = check(datedFixture({ hash: `sha256:${'0'.repeat(64)}` }))
+  assert.equal(result.status, 1)
+  assert.match(result.output, /dated PNG edition hash differs from QA/)
+})
+
+test('a dated Gymnasium image fails if its scope, path, or QA binding is invalid', () => {
+  for (const options of [
+    { qaUrl: datedUrl.replace('20261201', '20261202') },
+    { qaSubject: 'chemie' },
+    { qaState: 'missing' },
+    { url: datedUrl.replace('/physik/', '/chemie/') },
+    { url: datedUrl.replace('.he-p3-20261201.png', '.he.p3-20261201.png') },
+    { url: datedUrl.replace('.png', '.jpeg') },
+  ]) {
+    const result = check(datedFixture(options))
+    assert.equal(result.status, 1, result.output)
+    assert.match(result.output, /image filename must be .* or a QA-bound dated PNG edition/)
+  }
 })
