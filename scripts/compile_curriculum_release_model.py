@@ -36,7 +36,7 @@ import curriculum_package_completion_contracts as completion_contracts
 import curriculum_learning_units as learning_units
 import curriculum_package_learning_unit_contracts as learning_unit_contracts
 import curriculum_package_v13_contracts as v13_contracts
-from legacy_composition_view import has_extension_declarations, unsupported_view_format
+from legacy_composition_view import catalog_learning_unit_refusal, has_extension_declarations, unsupported_view_format
 from curriculum_assessment_materials import validate_static_assessment_svg
 from semantic_kind_ledger_contracts import semantic_kind_ledger_schema_path
 from prerequisite_reduction_semantic_kind import (
@@ -239,6 +239,14 @@ def refuse_untransportable_language_fields(landscape: Mapping[str, Any], source:
                         f"carries {field}; this curriculum package format cannot carry the English fields of "
                         "links or rubric steps. The lossless package successor must carry them first."
                     )
+
+
+def refuse_catalog_learning_units(landscape: Mapping[str, Any], source: str) -> None:
+    """Refuse, before any projection, a landscape with a unit declared on a catalog cluster
+    (``learningUnit`` on a goal, 1 December 2026): no package format carries the field yet."""
+    message = catalog_learning_unit_refusal(landscape)
+    if message is not None:
+        raise CompilationError(f"Landscape {landscape.get('landscapeId')} ({source}): {message}")
 
 
 def validate_json_scalars(value: Any, source: str) -> None:
@@ -3022,6 +3030,7 @@ def compile_model(profile_path: Path, output_root: Path) -> dict[str, Any]:
     if not isinstance(source_landscape, dict):
         raise CompilationError("Canonical landscape must be an object")
     refuse_untransportable_language_fields(source_landscape, profile["canonicalLandscape"]["sourcePath"])
+    refuse_catalog_learning_units(source_landscape, profile["canonicalLandscape"]["sourcePath"])
     if source_landscape.get("landscapeId") != profile["canonicalLandscape"]["landscapeId"]:
         raise CompilationError("Canonical landscape identity does not match build profile")
     if source_landscape.get("subject") != package["subject"]:

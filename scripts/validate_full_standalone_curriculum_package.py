@@ -45,7 +45,8 @@ import curriculum_package_contract_selection as contract_selection  # noqa: E402
 import curriculum_package_learning_unit_contracts as learning_unit_contracts  # noqa: E402
 import curriculum_learning_units as learning_units  # noqa: E402
 from curriculum_assessment_materials import MAX_SVG_BYTES, validate_static_assessment_svg  # noqa: E402
-from legacy_composition_view import has_extension_declarations, unsupported_view_format  # noqa: E402
+from legacy_composition_view import (  # noqa: E402
+    catalog_learning_unit_refusal, has_extension_declarations, unsupported_view_format)
 
 
 REPO_ROOT = Path(__file__).resolve().parents[1]
@@ -3282,6 +3283,9 @@ def derive_expected_closure(
         role, logical_id, landscape = logical
         if landscape.get("landscapeId") != landscape_id or logical_id != landscape_id:
             raise ValidationFailure(f"canonical landscape identity mismatch: {artifact_path}")
+        refusal = catalog_learning_unit_refusal(landscape)
+        if refusal is not None:
+            raise ValidationFailure(f"{artifact_path}: {refusal}")
         if landscape_id in landscape_keys:
             raise ValidationFailure(f"duplicate landscape ID {landscape_id!r}")
         landscape_key = {"kind": "landscape", "id": landscape_id}

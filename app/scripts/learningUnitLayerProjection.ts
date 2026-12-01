@@ -44,10 +44,25 @@ function learningUnitIdentifier(unit: JsonObject): string | null {
   return id
 }
 
+/**
+ * A unit declared on a catalog cluster (`learningUnit` on a goal, 1 December 2026) lies on the goal object
+ * itself. This projection never touches a goal, and the package formats it serves cannot carry the field,
+ * so such a landscape cannot be projected and fails closed, naming the goal and the landscape.
+ */
+function refuseCatalogLearningUnits(landscape: JsonObject): void {
+  for (const goal of Array.isArray(landscape.goals) ? landscape.goals : []) {
+    if (object(goal) && goal.learningUnit !== undefined && goal.learningUnit !== null)
+      throw new LearningUnitProjectionError(`Goal ${String(goal.id)} of landscape ${String(landscape.landscapeId)} declares `
+        + 'learningUnit on its cluster; the learning-unit layer projection cannot carry a unit declared on a catalog cluster')
+  }
+}
+
 /** True when the landscape carries any learning-unit field. */
 export function hasLearningUnitLayer(landscape: unknown): boolean {
   if (!object(landscape)) return false
   if (Object.hasOwn(landscape, 'learningUnitCoverage')) return true
+  if (Array.isArray(landscape.goals) && landscape.goals.some(goal => object(goal) && goal.learningUnit !== undefined
+    && goal.learningUnit !== null)) return true
   if (Array.isArray(landscape.programUnits) && landscape.programUnits.some(isLearningUnit)) return true
   return Array.isArray(landscape.goalPlacements)
     && landscape.goalPlacements.some(item => object(item) && item.relation === OWN_RELATION)
@@ -57,11 +72,12 @@ export function hasLearningUnitLayer(landscape: unknown): boolean {
  * Return the landscape as it reads without its learning-unit layer; the input is not
  * modified. A list that becomes empty only because of the projection is removed, so
  * the result equals the landscape as authored before its first learning unit. A
- * calendar unit below a learning unit cannot be projected and fails closed. A value
- * that is not a JSON object is returned unchanged.
+ * calendar unit below a learning unit, and a unit declared on a catalog cluster, cannot
+ * be projected and fail closed. A value that is not a JSON object is returned unchanged.
  */
 export function projectOutLearningUnits<T>(landscape: T): T {
   if (!object(landscape)) return landscape
+  refuseCatalogLearningUnits(landscape)
   const result: JsonObject = structuredClone(landscape)
   delete result.learningUnitCoverage
   const units = result.programUnits
