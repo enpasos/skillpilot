@@ -87,7 +87,9 @@ export function checkViewLearningUnits(views: readonly SourceView[], canonicalBy
     viewFindings.push(...projection.findings.map(finding => ({ ...finding, message: `${label}: ${finding.message}` })))
     const course = viewUnitsAsCourse({ ...projection, landscapeId: projection.landscapeId || String(viewIds.length ? views.find(view => String(view.viewId) === viewIds[0])?.landscapeId ?? '' : '') })
     const targets = [...projection.units.flatMap(unit => unit.ownGoalIds), ...projection.goalIdsOutsideUnits]
-    const result = validateLearningUnits([{ ...course, goals: [] }], graph, { atomicGoalIds: new Map([[course.landscapeId, targets]]) })
+    // A course model projected from a view, never a raw catalog: the old-form list does not apply.
+    const result = validateLearningUnits([{ ...course, goals: [] }], graph,
+      { atomicGoalIds: new Map([[course.landscapeId, targets]]), viewProjection: true })
     results.set(label, result)
     unitFindings.push(...result.findings.map(finding => ({ ...finding, configuration: label })))
   }

@@ -275,17 +275,50 @@ export function catalogUnitsAsCourse(projection: CatalogUnitProjection): { progr
 
 type CourseModelSource = CatalogUnitLandscape & { programUnits?: readonly unknown[] | null; goalPlacements?: readonly unknown[] | null }
 
+/** The course model of a landscape in either form, as every reader reads it. */
+export interface CourseModel {
+  programUnits: unknown[]
+  goalPlacements: unknown[]
+  /** The units declared on clusters, when the landscape declares any. */
+  catalogUnits?: CatalogUnitProjection
+  /**
+   * The landscape declares units on its clusters and also carries a learning unit or an `own` placement of the old
+   * form. The old learning-unit layer is then left out of the model, as the backend leaves it out; the unit validator
+   * refuses the landscape.
+   */
+  mixedForms: boolean
+}
+
 /**
- * The landscape with its catalog units added to its course model: the old form's `programUnits` and
- * `goalPlacements` stay as authored, the units declared on clusters follow them. A landscape without a
- * declaration is returned unchanged. Readers of the course model read both forms through this one call.
+ * The course model of a landscape: the old form as authored, or, where the landscape declares a unit on a cluster,
+ * the authored placement layer without its learning units and `own` placements (calendar units and their
+ * placements stay) plus the units read from the clusters. The Cockpit, the tools and the unit validator read this
+ * one model, and the backend reads the same (`DeclaredCourseUnits`).
+ */
+export function courseModelOf(landscape: CourseModelSource): CourseModel {
+  const authoredUnits = Array.isArray(landscape.programUnits) ? [...landscape.programUnits] : []
+  const authoredPlacements = Array.isArray(landscape.goalPlacements) ? [...landscape.goalPlacements] : []
+  if (!declaresCatalogLearningUnits(landscape)) return { programUnits: authoredUnits, goalPlacements: authoredPlacements, mixedForms: false }
+  const isOldUnit = (unit: unknown) => isObject(unit) && unit.kind === 'learningUnit'
+  const oldUnitIds = new Set(authoredUnits.filter(isOldUnit).map(unit => (unit as { id?: unknown }).id))
+  const isOldPlacement = (placement: unknown) => isObject(placement)
+    && (placement.relation === 'own' || oldUnitIds.has(placement.unitId))
+  const catalogUnits = projectCatalogLearningUnits(landscape)
+  const course = catalogUnitsAsCourse(catalogUnits)
+  return {
+    programUnits: [...authoredUnits.filter(unit => !isOldUnit(unit)), ...course.programUnits],
+    goalPlacements: [...authoredPlacements.filter(placement => !isOldPlacement(placement)), ...course.goalPlacements],
+    catalogUnits,
+    mixedForms: authoredUnits.some(isOldUnit) || authoredPlacements.some(isOldPlacement),
+  }
+}
+
+/**
+ * The landscape with the course model of `courseModelOf` as its `programUnits` and `goalPlacements`. A landscape
+ * without a declaration on a cluster is returned unchanged.
  */
 export function withCatalogLearningUnits<L extends CourseModelSource>(landscape: L): L {
   if (!declaresCatalogLearningUnits(landscape)) return landscape
-  const course = catalogUnitsAsCourse(projectCatalogLearningUnits(landscape))
-  return {
-    ...landscape,
-    programUnits: [...Array.isArray(landscape.programUnits) ? landscape.programUnits : [], ...course.programUnits],
-    goalPlacements: [...Array.isArray(landscape.goalPlacements) ? landscape.goalPlacements : [], ...course.goalPlacements],
-  }
+  const model = courseModelOf(landscape)
+  return { ...landscape, programUnits: model.programUnits, goalPlacements: model.goalPlacements }
 }

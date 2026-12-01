@@ -330,7 +330,7 @@ try {
   assert.deepEqual(rootProjection.findings, [])
   // R4 counts the view's targets: against the catalog's atoms the complete Leistungskurs view would leave W and P unowned.
   const lkProjection = check.configurations.find(configuration => configuration.label === 'units-lk:absent+basis+maximum')!.projection
-  const againstCatalog = validateLearningUnits([{ ...viewUnitsAsCourse(lkProjection), goals: [] }], graph)
+  const againstCatalog = validateLearningUnits([{ ...viewUnitsAsCourse(lkProjection), goals: [] }], graph, { viewProjection: true })
   assert.deepEqual(againstCatalog.findings.filter(finding => finding.code === 'LU-R4-UNOWNED').map(finding => finding.goalId).sort(), [G.P, G.W].sort())
 } finally {
   rmSync(directory, { recursive: true, force: true })

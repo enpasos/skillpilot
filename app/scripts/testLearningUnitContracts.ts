@@ -12,7 +12,7 @@ import {
   LEGACY_LEARNING_UNIT_DECLARATIONS, UnitGraph, assessmentReviewRevisions, validateLearningUnits, validateOfferedScopes,
   type UnitFinding, type UnitGraphGoal, type UnitGraphLandscape,
 } from './lib/learningUnitContracts'
-import { catalogUnitsAsCourse, projectCatalogLearningUnits } from '../src/utils/catalogLearningUnits'
+import { catalogUnitsAsCourse, courseModelOf, projectCatalogLearningUnits, withCatalogLearningUnits } from '../src/utils/catalogLearningUnits'
 import { convertCourseUnitsToClusters } from './lib/courseUnitsOnClusters'
 import { assertNoCatalogLearningUnits, UnsupportedCatalogLearningUnitError } from '../src/utils/legacyCurriculumFormats'
 import { deriveRecognition } from './lib/learningUnitRecognition'
@@ -365,11 +365,32 @@ for (const fixture of fixtures.cases) {
     goalPlacements: [{ goalId: 'oa', unitId: 'u', relation: 'own' }, { goalId: 'qa', unitId: 'u', relation: 'own' }] })
   expectCatalog('an old-form unit outside the list', catalogFindings([oldForm('X')]), [['LU-LEGACY', 'u', /Learning unit u is declared in programUnits/u]])
   expectCatalog('an old-form unit of a listed fixture landscape', catalogFindings([oldForm('L')]), [])
+  // Both forms in one landscape are refused, and every reader leaves the old learning-unit layer out of the model.
   expectCatalog('both forms in one landscape', catalogFindings([{ ...course(), programUnits: oldForm('C').programUnits, goalPlacements: [] }]),
-    [['LU-CATALOG', undefined, /declares learning units on its clusters and in programUnits/u], ['LU-LEGACY', 'u', /declared in programUnits/u],
-      ['LU-EMPTY-SCOPE', 'u', /Total scope is empty/u]])
+    [['LU-CATALOG', undefined, /declares learning units on its clusters and also carries learning units or own placements/u],
+      ['LU-LEGACY', 'u', /declared in programUnits/u]])
+  {
+    // A complete catalog with an exam outside its units: a stray own placement neither owns it nor hides the refusal.
+    const stray: UnitGraphLandscape = { ...course([exam('qz')], { r: cluster('r', ['a', 'b', 'qz'], undefined, { tags: ['root'] }) }),
+      goalPlacements: [{ goalId: 'qz', unitId: 'a', relation: 'own' }] }
+    expectCatalog('a stray own placement beside units on clusters', catalogFindings([stray]),
+      [['LU-CATALOG', undefined, /also carries learning units or own placements/u], ['LU-R4-UNOWNED', undefined, /Goal qz has no owning unit/u]])
+    const model = courseModelOf(stray)
+    assert.equal(model.mixedForms, true)
+    assert.deepEqual((model.goalPlacements as { goalId: string; unitId: string }[]).filter((placement) => placement.goalId === 'qz'), [],
+      'the Cockpit, like the backend, reads only the units on the clusters')
+    assert.deepEqual(withCatalogLearningUnits(stray).goalPlacements, model.goalPlacements)
+  }
+  // The validator's flag for course models projected from views is an option of the caller, never a field of the data.
+  expectCatalog('a raw catalog that names itself a view projection', catalogFindings([{ ...oldForm('X'), learningUnitForm: 'compositionView' } as UnitGraphLandscape]),
+    [['LU-LEGACY', 'u', /declared in programUnits/u]])
+  assert.deepEqual(validateLearningUnits([oldForm('X')], new UnitGraph([oldForm('X')]), { viewProjection: true }).findings, [],
+    'a course model projected from a view is no old form')
+  expectCatalog('an old-form unit of a fixture landscape under another ID', catalogFindings([{ ...oldForm('L'),
+    programUnits: [{ ...oldForm('L').programUnits![0], id: 'unlisted' }], goalPlacements: [{ goalId: 'oa', unitId: 'unlisted', relation: 'own' },
+      { goalId: 'qa', unitId: 'unlisted', relation: 'own' }] }]), [['LU-LEGACY', 'unlisted', /declared in programUnits/u]])
   assert.deepEqual(LEGACY_LEARNING_UNIT_DECLARATIONS.filter((entry) => entry.until !== 'fixture').map((entry) =>
-    [entry.landscapeId, entry.unitIds === '*' ? '*' : entry.unitIds.length]), [['3bdc6a37-9468-50ab-aee4-0a6180db477b', 21],
+    [entry.landscapeId, entry.unitIds.length]), [['3bdc6a37-9468-50ab-aee4-0a6180db477b', 21],
     ['68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', 2], ['7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a', 1]],
   'the old form is kept for the Linear Algebra course and the three Gymnasium units only')
 

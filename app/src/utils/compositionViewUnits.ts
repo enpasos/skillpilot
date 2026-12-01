@@ -430,14 +430,10 @@ export function mergeViewUnitProjections(projections: readonly ViewUnitProjectio
   }
 }
 
-/**
- * The units of a view in the course model of the unit validator: `programUnits`, `goalPlacements`, `learningUnitCoverage`,
- * marked as projected from a view so that the validator does not take them for the old form of a course.
- */
+/** The units of a view in the course model of the unit validator: `programUnits`, `goalPlacements`, `learningUnitCoverage`. */
 export function viewUnitsAsCourse(projection: ViewUnitProjection) {
   return {
     landscapeId: projection.landscapeId,
-    learningUnitForm: 'compositionView' as const,
     programUnits: projection.units.map(unit => ({
       id: unit.id, kind: 'learningUnit', label: unit.label, labelEn: unit.labelEn ?? '',
       promise: unit.declaration.promise, promiseEn: unit.declaration.promiseEn, revision: unit.declaration.revision,
