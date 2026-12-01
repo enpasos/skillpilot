@@ -5492,7 +5492,8 @@ assert.equal(w1ReceiptResult.negativeControls, 10)
   ]
   const physicsRows = assertW1VectorPayload(w1VectorCatalog.physics, w1GoalIndex.physics, physicsGoals)
   assert.deepEqual(physicsRows.unbound, [newGoalId, newTaskId], 'the new goal and task are unbound')
-  assert.deepEqual(physicsRows.left, [...w1PhysicsRows.left, parentId].filter((id, index, all) => all.indexOf(id) === index),
+  // Compared as sets: the reader lists goals in catalog order, and goals changed since the freeze are already left.
+  assert.deepEqual([...physicsRows.left].sort(), [...new Set([...w1PhysicsRows.left, parentId])].sort(),
     'only the parent that gained them leaves the proof')
   const ledgerRows = assertW1VectorPayload(w1VectorCatalog.semanticLedger, w1GoalIndex.semanticLedger,
     decisions as unknown as Array<Record<string, unknown>>)
