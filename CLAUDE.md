@@ -442,7 +442,12 @@ active wins over evidence and the name carries both. Units and sections show
 a pie of own and credited shares, a disc or ring when complete; the goal card
 counts the same way. A goal without evidence keeps the open or active mark,
 including when the current assignment can finish without it. No mark is
-ever red (only successes are stored); the focus shows on the tree row, never on the mark; the
+ever red (only successes are stored). Product Owner, 1 December 2026: the
+focus region by intensity (variant C): outside the learning focus every glyph
+is pale (`#76869c` / dark `#718197`) with its badge in full state colour and
+a regular gray title, inside the title is strong (600), the same on tree,
+map boxes, rails, search and goal card ("Im Lernfokus: …" / "Außerhalb des
+Lernfokus"); no sky line at the rows; one region from `focusRegion.ts`; the
 map board follows dark mode; the meta line names "Einstieg", "Prüfung" and
 "Lernkarten" and no longer "Fachziel". Show section
 certification separately from individual goal progress. Experimental content
