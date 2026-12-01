@@ -21,6 +21,23 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 1. Dezember 2026, 11:14 MEZ – Hessen Physik E.1 bis E.3: Einstiege, Karten und Bilder des Piloten eingebaut
+
+Der Product Owner will Hessen Mathematik und Physik auf das Niveau des Kurses Lineare Algebra bringen; der Pilot sind die 13 Einheiten der Physik E.1 bis E.3. Lane A hat die Inhalte geschrieben, Codex hat sie unabhängig geprüft („mit Änderungen übernehmen“), Revision 2 setzt die Befunde um. Dieses Paket baut sie in Katalog und Sichten ein, ohne die Abschlussaufgaben schon freizugeben.
+
+**Was sich ändert.**
+- **Einstiege:** elf neue Einstiege für die Einheiten von E.1, E.2 und E.3, je mit Bild und beschreibendem Alternativtext, in den acht hessischen Physiksichten an erster Stelle ihrer Einheit; zusammen mit den zwei bestehenden hat jede der 13 Einheiten ihren Einstieg.
+- **Karten:** neun neue Karten für Ziele ohne Karte; das Deck der E-Phase wächst von 94 auf 103.
+- **Bewertung:** die gemeinsamen Regeln (sichtbarer Rechenweg, Querverweise, „Folgefehler kosten keine weiteren Punkte“) gelten auch für N7, N9, N11 und N14.
+- **Backend:** Übt jemand ein einzelnes Ziel gezielt, startet nur noch der Einstieg der Einheit, die das Ziel enthält.
+- **Anrechnung:** Eine Abschnittswahl von E.1 zählt jetzt 23 Positionen in der Sek II und 22 stufenübergreifend (vorher 20 und 19).
+
+**Zurückgehalten.** Die 13 Abschlussaufgaben (N4 bis N12, die neue K3-Ausgabe, N14 bis N16) stehen als `needs_review` und kommen erst nach der laufenden Prüfrunde von Codex in Katalog und Sichten; N1 bis N3 und N13 sind noch nicht platziert. Die Einheiten sind noch nicht im Sichtformat 1.4 erklärt, weil dessen Familienregel die GK/LK-Paare der hessischen Sichten ablehnt; das ist ein eigenes Paket.
+
+**Nachweise.** Bestehende Ziele ändern sich nur in drei Clustern (ihr `contains` nimmt die Einstiege auf), Teile A bis D, die Planungsfreigabe, die Registry V9 und veröffentlichte Verträge sind bytegleich. Der vollständige Export-Gate auf dem Zweig zeigt die Physik bei M7 (888 Ziele, 756 atomar); die Statusdateien sind daraus übernommen. Sichtenvalidierung, Einheiten, Graph, Minimalität, W1, Physikprojektion, Karten und rund 1.100 Backend-Tests in 16 Klassen sind grün.
+
+**Integration offen.** [PR #305](https://github.com/enpasos/skillpilot/pull/305).
+
 ## 1. Dezember 2026, 10:56 MEZ – Issue #230, Paket P3: der Kartenschritt startet nur, was angeboten wurde
 
 Fable 5.2 hat #230 analysiert: Der Coach kann Lernschritte starten, die das Backend nicht angeboten hat. Der Product Owner hat am 1. Dezember 2026 entschieden; unter anderem beginnt während einer Prüfung oder eines aktiven Decks keine Kartenarbeit der Einheit. Dieses Paket behebt Befund 4, den Kartenschritt; die Lernzielwahl (P1, P2, P4) folgt in einem eigenen PR.

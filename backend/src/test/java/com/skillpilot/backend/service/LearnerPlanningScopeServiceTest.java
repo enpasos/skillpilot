@@ -369,7 +369,10 @@ class LearnerPlanningScopeServiceTest {
         assertThat(learner.getPendingUnitEntry()).contains(selectedGoal);
         assertThat(masteryRepository.findByLearner_SkillpilotId(LEARNER_ID)).singleElement()
                 .satisfies(result -> assertThat(result.getGoalKey()).isEqualTo(MOTION_OPENING));
-        assertThat(learnerService.getRequiredUnitOrientationGoalId(LEARNER_ID, MODEL_GOAL)).isNull();
+        // Since the pilot integration of 1 Dec 2026 the model goal's own child "Kugel und Feder, Luft und
+        // Vakuum" opens with its own opening.
+        assertThat(learnerService.getRequiredUnitOrientationGoalId(LEARNER_ID, MODEL_GOAL))
+                .isEqualTo("a8ed16f6-c907-590d-8dc4-0ee08c7b949d");
         assertThat(learnerService.getRequiredUnitOrientationGoalId(LEARNER_ID, FALL_GOAL)).isEqualTo(FALL_OPENING);
         learnerService.setMastery(LEARNER_ID, new MasteryUpdateRequest(Map.of(FALL_OPENING, 1.0), FALL_OPENING));
         assertThat(learner.getActiveGoalId()).isEqualTo(selectedGoal);

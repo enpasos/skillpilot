@@ -761,7 +761,9 @@ class LearnerServiceCrossSubjectPilotTest {
                 landscapeService, List.of(CANONICAL_PHYSICS_DIAGRAMS_ID),
                 List.of(LEGACY_PHYSICS_WHY_ID, CANONICAL_MATH_FUNCTION_CONCEPT_ID,
                         CANONICAL_MATH_READ_VALUES_ID, LEGACY_SEK1_PHYSICS_MOTION_ID), Set.of());
-        assertThat(preparedIds).doesNotContain(parentOpening, childOpening, CANONICAL_PHYSICS_DIAGRAMS_ID);
+        // Since the pilot integration of 1 Dec 2026 the diagram goal's own unit is the uniform-motion child.
+        String ownOpening = "d848a3f7-b4a8-51f4-8488-709ed645a82e";
+        assertThat(preparedIds).doesNotContain(parentOpening, ownOpening, childOpening, CANONICAL_PHYSICS_DIAGRAMS_ID);
         List<Mastery> priorKnowledge = preparedIds.stream().map(id -> new Mastery(learner, id, 1.0)).toList();
         when(masteryRepository.findByLearner_SkillpilotId(LEARNER_ID))
                 .thenReturn(priorKnowledge);
@@ -771,10 +773,14 @@ class LearnerServiceCrossSubjectPilotTest {
         assertThat(service.getRichFrontier(LEARNER_ID)).extracting(FrontierGoal::id)
                 .contains(parentOpening).doesNotContain(CANONICAL_PHYSICS_DIAGRAMS_ID);
 
-        // A separately confirmed parent entry opens the diagram route. The child
-        // entry stays open and is never fabricated from prior subject knowledge.
+        // A separately confirmed parent entry leads to the opening of the diagram goal's own child,
+        // whose confirmation opens the diagram route. The free-fall child's entry stays open and is
+        // never fabricated from prior subject knowledge.
         List<Mastery> withConfirmedEntry = new java.util.ArrayList<>(priorKnowledge);
         withConfirmedEntry.add(new Mastery(learner, parentOpening, 1.0));
+        when(masteryRepository.findByLearner_SkillpilotId(LEARNER_ID)).thenReturn(withConfirmedEntry);
+        assertThat(service.getRequiredUnitOrientationGoalId(LEARNER_ID, CANONICAL_PHYSICS_DIAGRAMS_ID)).isEqualTo(ownOpening);
+        withConfirmedEntry.add(new Mastery(learner, ownOpening, 1.0));
         when(masteryRepository.findByLearner_SkillpilotId(LEARNER_ID)).thenReturn(withConfirmedEntry);
         assertThat(service.getRequiredUnitOrientationGoalId(LEARNER_ID, CANONICAL_PHYSICS_DIAGRAMS_ID)).isNull();
 
@@ -1520,7 +1526,10 @@ class LearnerServiceCrossSubjectPilotTest {
     }
 
     @Test
-    void canonicalPhysicsPilotFrontierUnlocksSuperpositionGoalFromProjectedLegacyFundamentalEquation() {
+    void canonicalPhysicsPilotFrontierUnlocksSuperpositionGoalFromProjectedLegacyFundamentalEquation() throws Exception {
+        // Since the pilot integration of 1 Dec 2026 E.3 holds a Hessian unit opening. In the direct
+        // canonical curriculum with no HE composition view it is no subject-wide introduction.
+        withRepositoryUnitMaterials(learnerService);
         when(plannedGoalRepository.findByLearner_SkillpilotId(LEARNER_ID))
                 .thenReturn(List.of(new PlannedGoal(learner, LEGACY_PHYSICS_E3_CLUSTER_ID)));
         when(masteryRepository.findByLearner_SkillpilotId(LEARNER_ID))
@@ -1551,7 +1560,11 @@ class LearnerServiceCrossSubjectPilotTest {
     }
 
     @Test
-    void canonicalPhysicsPilotFrontierUnlocksFirstLawFromProjectedLegacyE2Scope() {
+    void canonicalPhysicsPilotFrontierUnlocksFirstLawFromProjectedLegacyE2Scope() throws Exception {
+        // Since the pilot integration of 1 Dec 2026 E.2 holds the Hessian unit openings of E.2 and its
+        // six children. In the direct canonical curriculum with no HE composition view they are no
+        // subject-wide introduction.
+        withRepositoryUnitMaterials(learnerService);
         when(plannedGoalRepository.findByLearner_SkillpilotId(LEARNER_ID))
                 .thenReturn(List.of(new PlannedGoal(learner, LEGACY_PHYSICS_E2_CLUSTER_ID)));
         when(masteryRepository.findByLearner_SkillpilotId(LEARNER_ID))

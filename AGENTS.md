@@ -1486,7 +1486,8 @@ by its applicable assessment policy. This applies when reading an existing
 plan as well as creating a new one. An old E.1 section selection that captured
 the voluntary horizontal-throw exam contributes 20 positions instead of 21
 in the Sek II GK example since the E.1 cut described below (19 instead of 20
-in the cross-stage view). An explicit selection of that exam still counts, including
+in the cross-stage view), and 23 instead of 24 (22 instead of 23) since the
+three new openings of the E.1 children of 1 December 2026. An explicit selection of that exam still counts, including
 in older plans that stored it only once across overlapping blocks. Stored
 selections, assessment receipts and individual mastery are preserved. With
 the pilot disabled, plans use their stored goal lists. A plan that still
@@ -1497,11 +1498,20 @@ the E.1 cut below.
 Hessian section E.1 into four child structures in learning order:
 "Gleichförmige Bewegung", "Freier Fall schwerer Kugeln", "Kugel und Feder,
 Luft und Vakuum" and "Zwei Bewegungen zugleich". Only "Freier Fall schwerer
-Kugeln" is a declared unit with its own opening. The other three are view
-structures until they have opening goals and coverage reviews. Since the
-decision of 30 November 2026 such units are declared in the Hessian view, not
-in the canonical catalog; composition view 1.4 carries that declaration, and
-no Hessian view uses it yet. Reference
+Kugeln" is a declared unit of the catalog. Since the integration of the pilot
+E.1 to E.3 (1 December 2026, record
+`curricula/DE/Gymnasium/quality/learning-units/physics-he-e1-e3-units-20261201-v1/`)
+every child of E.1, E.2, its six children and E.3 has its own opening, bound
+like the free fall by a learning material of `curricula/unit-learning-materials.json`
+(eleven new openings, thirteen with E.1 and the free fall). Thirteen closing
+tasks of E.2 and E.3 are declared in `app/scripts/applyLearningUnitAssessments.mjs`
+and enter the catalog and their units only when released after review. N1 to N3
+of the E.1 children wait for the E.1 section assessment policy. Since the decision of 30 November 2026
+such units are declared in the Hessian view, not in the canonical catalog;
+composition view 1.4 carries that declaration, and no Hessian view uses it
+yet: its rule 4 refuses the Hessian Grundkurs and Leistungskurs pairs, whose
+stage wrappers differ by the profile token, and the force goal of the fourth
+E.2 child, which the Sek I excerpts place in Jahrgangsstufe 8. Reference
 frames and the velocity vector of the horizontal throw belong to E.3. Road
 traffic follows friction in E.2 and has no canonical friction prerequisite,
 because Bavaria assesses it kinematically in Jahrgangsstufe 10. The cut split
@@ -1509,7 +1519,10 @@ four atomic goals out of existing ones: the t-v diagram with displacement as
 area, the time-position and time-velocity laws, the fall of light and heavy
 bodies, and the velocity vector of the throw.
 
-Parts A–D remain the four required parts of the E.1 assignment. The voluntary
+Parts A–D remain the four required parts of the E.1 assignment. Since the
+pilot integration of 1 December 2026 part A stands at the end of "Freier Fall
+schwerer Kugeln" beside part D, because it also asks for reading limits and
+deviations of that child; its bytes and its requires are unchanged. The voluntary
 additions are the horizontal-throw exam and the own task with two free-fall
 series. The horizontal-throw exam is offered in a revised edition since
 24 November 2026: its task 6 and grading now evidence the model-limits goal.

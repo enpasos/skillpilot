@@ -18,6 +18,8 @@ from generate_physics_partial_orders import acquisition_placements, partial_orde
 QUALITY_LEARNING_UNITS = authoring.ROOT / "curricula/DE/Gymnasium/quality/learning-units"
 W1_ROUTES = QUALITY_LEARNING_UNITS / "physics-e2-forces-20261126-w1/source-roles/active-bg-v5"
 V1_PLACEMENTS = QUALITY_LEARNING_UNITS / "physics-planar-vector-acquisition-20261128-v1/reference-place-successor.actual.json"
+# Successor of V1 for the Hessian pilot E.1 to E.3 (1 December 2026): current view bytes, added unit goals, moves.
+HE_P1_PLACEMENTS = QUALITY_LEARNING_UNITS / "physics-he-e1-e3-units-20261201-v1/integration/reference-place-successor.actual.json"
 V1_VECTOR_GOALS = {
     "06194412-59dc-5768-96e0-71ca206b473c",
     "bffb05f4-9887-54d8-99f0-5ec670e8e04c",
@@ -253,6 +255,27 @@ def force_balance_delta(view, roles):
     return expected
 
 
+def hesse_unit_delta(view, roles):
+    """Pilot E.1 to E.3 (integration of 1 December 2026): openings and closing tasks of the Hessian units.
+
+    They are reviewed additions of the eight Hessian E-phase views only (N14 where its
+    Leistungskurs goal is a target), a closing task only once released, and appear in no other view.
+    """
+    goals = authoring.graph.placed_unit_goals()
+    if (set(authoring.graph.HESSEN_UNIT_GOALS) - goals) & (roles["target"] | roles["prerequisiteOnly"]):
+        raise AssertionError("An unreleased Hessian closing task is offered: " + view["viewId"])
+    stage = view["scope"]["stage"]
+    if view["scope"].get("jurisdiction") != "DE-HE" or stage not in ("CrossStage", "SekII"):
+        if goals & (roles["target"] | roles["prerequisiteOnly"]):
+            raise AssertionError("A Hessian unit opening or closing task left Hesse: " + view["viewId"])
+        return set()
+    expected = {goal for goal in goals
+                if authoring.graph.HESSEN_UNIT_GOAL_CONDITIONS.get(goal, goal) in roles["target"] | goals}
+    if roles["target"] & goals != expected or goals & roles["prerequisiteOnly"]:
+        raise AssertionError("Changed Hessian unit openings or closing tasks: " + view["viewId"])
+    return expected
+
+
 def retained_authority_seeds(view, roles, baseline):
     """Remove only explicit reviewed additions, then enforce the old authority."""
     allowed_new_task = set()
@@ -276,6 +299,7 @@ def retained_authority_seeds(view, roles, baseline):
     allowed_new_task.update(energy_derivation_delta(view, roles))
     allowed_new_task.update(arrow_delta(view, roles))
     allowed_new_task.update(force_balance_delta(view, roles))
+    allowed_new_task.update(hesse_unit_delta(view, roles))
     if not allowed_new_task <= roles["target"]:
         raise AssertionError("A reviewed addition is missing")
     retained = roles["target"] - allowed_new_task
@@ -540,19 +564,35 @@ class PhysicsStageAuthoring(unittest.TestCase):
         predecessor = W1_ROUTES / "reference-place-successor.actual.json"
         self.assertEqual(successor["predecessorPath"], str(predecessor.relative_to(authoring.ROOT)))
         self.assertEqual(successor["predecessorSha256"], hashlib.sha256(predecessor.read_bytes()).hexdigest())
+        # The Hessian pilot continues V1: its record binds V1, the current bytes of all views, the added
+        # unit goals and each moved regular reference with its new place; nothing else may change.
+        pilot = json.loads(HE_P1_PLACEMENTS.read_text())
+        self.assertEqual(pilot["predecessorPath"], str(V1_PLACEMENTS.relative_to(authoring.ROOT)))
+        self.assertEqual(pilot["predecessorSha256"], hashlib.sha256(V1_PLACEMENTS.read_bytes()).hexdigest())
+        self.assertEqual(set(pilot["addedGoalIds"]), authoring.graph.placed_unit_goals())
+        self.assertEqual([row["path"] for row in pilot["views"]], [row["path"] for row in successor["views"]])
+        moved = {(move["path"], move["goalId"]): tuple(move["toPath"]) for move in pilot["moves"]}
+        moved_ids = {goal for _, goal in moved}
         previous = retained_w1_views()
         self.assertEqual(len(successor["views"]), len(previous))
         self.assertEqual({row["path"] for row in successor["views"]}, set(previous))
-        for row in successor["views"]:
+        for row, v1_row in zip(pilot["views"], successor["views"]):
             with self.subTest(view=row["path"]):
                 raw = (authoring.ROOT / row["path"]).read_bytes()
                 self.assertEqual(hashlib.sha256(raw).hexdigest(), row["currentSourceSha256"])
                 view = json.loads(raw)
                 references = ordered_reference_places(view)
-                def regular(items):
+                def regular(items, delta):
                     return [item for item in items
-                            if item["reference"].get("projectionRole") != "prerequisiteOnly"]
-                self.assertEqual(regular(references), regular(ordered_reference_places(json.loads(previous[row["path"]]))))
+                            if item["reference"].get("projectionRole") != "prerequisiteOnly"
+                            and not (delta and item["reference"].get("goalId") in set(pilot["addedGoalIds"]) | moved_ids)]
+                changed = row["currentSourceSha256"] != v1_row["currentSourceSha256"]
+                self.assertEqual(regular(references, changed),
+                                 regular(ordered_reference_places(json.loads(previous[row["path"]])), changed))
+                for item in regular(references, False):
+                    key = (row["path"], item["reference"].get("goalId"))
+                    if changed and key[1] in moved_ids:
+                        self.assertEqual(tuple(item["path"]), moved[key])
                 targets = authoring.graph.role_atoms(view)["target"]
                 seeds = course_seeds(targets, authoring.graph.GOALS, view["scope"])
                 demanded = V1_VECTOR_GOALS & {p for goal in seeds for p in authoring.graph.prerequisites(goal)}

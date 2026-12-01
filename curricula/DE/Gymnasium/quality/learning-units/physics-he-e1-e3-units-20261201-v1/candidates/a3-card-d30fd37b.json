@@ -1,0 +1,49 @@
+{
+  "slice": "A3",
+  "date": "2026-12-01",
+  "goalId": "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
+  "goalTitle": "Elastische Stöße im Schwerpunktsystem analysieren",
+  "decks": {
+    "de": "curricula/DE/Gymnasium/memory-decks/de_gymnasium_physics_flashcards_mechanics_ephase.de.json",
+    "en": "curricula/DE/Gymnasium/memory-decks/de_gymnasium_physics_flashcards_mechanics_ephase.en.json"
+  },
+  "placement": "append to cards of both language files; the deck has 94 cards today, pinned in app/scripts/testHessePhysicsFlashcardActions.ts; the card-review record that check:memory-deck-origins and quality:memory-card-review:check:all ask for is written at integration (A5)",
+  "knowledgeContext": "npm --prefix app run knowledge-context -- d30fd37b-1f05-44e3-a40a-4c5a88fa28c2 --full (1 December 2026): 86 secured. The card uses the goal itself (centre-of-mass frame, relative velocities, transformation back to the laboratory frame) and Elastische Stöße (d168ae5d) with Impulserhaltung (839ecc8f) and Kinetische Energie (7eeff2de). Bezugssysteme und Geschwindigkeitsüberlagerung (68c90ba6, E.3) and Inertialsysteme und Bezugssysteme (00245a43) are not secured: the card states the change of frame only as the subtraction and addition of the one velocity $v_\\mathrm S$, which the goal itself develops (finding in quality-cards/a3-source-note-d30fd37b.md).",
+  "tagsNote": "The goal carries GK, LK and course:advanced and stands in all eight Hessian views while it waits for its source decision; the card follows the goal and moves with it if it becomes an extension.",
+  "schemaCheck": "each language deck with the card appended validates against contracts/memory-deck/v2/memory-deck.schema.json",
+  "cards": {
+    "de": {
+      "id": "physics_e2_elastic_collision_centre_of_mass",
+      "front": "Gerader, zentraler elastischer Stoß zweier Körper auf einer Geraden im Schwerpunktsystem: Wie findest du die Geschwindigkeiten nach dem Stoß?",
+      "back": "Schwerpunktgeschwindigkeit: $v_\\mathrm S = \\frac{m_1 v_1 + m_2 v_2}{m_1 + m_2}$. Im Schwerpunktsystem gilt $u_i = v_i - v_\\mathrm S$; der Gesamtimpuls ist dort null.\n\nBeim geraden, zentralen elastischen Stoß auf einer Geraden kehrt jede Geschwindigkeit im Schwerpunktsystem nur ihr Vorzeichen um: $u_i' = -u_i$. Die Relativgeschwindigkeit kehrt sich um: $v_2' - v_1' = -(v_2 - v_1)$. Bei einem schiefen Stoß in der Ebene gilt das nicht: Dort bleiben im Schwerpunktsystem nur die Beträge, die Richtungen können sich ändern.\n\nZurück ins Laborsystem: $v_i' = u_i' + v_\\mathrm S = 2 v_\\mathrm S - v_i$.",
+      "originGoalIds": [
+        "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2"
+      ],
+      "category": "E-Phase Mechanik",
+      "tags": [
+        "GK",
+        "LK",
+        "goal:d30fd37b-1f05-44e3-a40a-4c5a88fa28c2"
+      ]
+    },
+    "en": {
+      "id": "physics_e2_elastic_collision_centre_of_mass",
+      "front": "Straight, central elastic collision of two bodies on a line in the centre-of-mass frame: how do you find the velocities after the collision?",
+      "back": "Velocity of the centre of mass: $v_\\mathrm S = \\frac{m_1 v_1 + m_2 v_2}{m_1 + m_2}$. In the centre-of-mass frame $u_i = v_i - v_\\mathrm S$; the total momentum there is zero.\n\nIn a straight, central elastic collision on a line each velocity in the centre-of-mass frame only reverses its sign: $u_i' = -u_i$. The relative velocity reverses: $v_2' - v_1' = -(v_2 - v_1)$. This does not hold for an oblique collision in the plane: there only the magnitudes stay the same in the centre-of-mass frame, and the directions may change.\n\nBack to the laboratory frame: $v_i' = u_i' + v_\\mathrm S = 2 v_\\mathrm S - v_i$.",
+      "originGoalIds": [
+        "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2"
+      ],
+      "category": "E-Phase Mechanics",
+      "tags": [
+        "GK",
+        "LK",
+        "goal:d30fd37b-1f05-44e3-a40a-4c5a88fa28c2"
+      ]
+    }
+  },
+  "revision": {
+    "number": 2,
+    "date": "2026-12-01",
+    "change": "Question and answer in both languages name the straight (central, one-dimensional) elastic collision; the answer says that in an oblique collision only the magnitudes, not the reversed directions, are certain (independent review of 1 December 2026, row A3)."
+  }
+}
