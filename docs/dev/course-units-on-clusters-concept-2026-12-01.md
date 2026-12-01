@@ -4,9 +4,20 @@
 1. Dezember 2026 gewählt: Eine Kurseinheit wird an ihrem Katalog-Knoten
 erklärt, so wie eine Ansicht im Format 1.4 ihre Einheiten an einem
 Strukturknoten erklärt. Dieses Papier legt die Form, die Leser, die
-Schritte und die Liste dessen vor, was wegfällt. Gebaut ist noch nichts.
-Die Zahlen sind an `main@c11f5251f3` gemessen. Ein unabhängiges Review
-(Codex, nur lesend) ist eingearbeitet (Abschnitt 8).
+Schritte und die Liste dessen vor, was wegfällt. Die Zahlen sind an
+`main@c11f5251f3` gemessen. Ein unabhängiges Review (Codex, nur lesend)
+ist eingearbeitet (Abschnitt 8).
+
+**Umsetzung:** S1 (Leser zuerst) ist mit #314 auf `main`
+(`9c1dd16df4`). S2 (Umstellung des Kurses) ist am 1. Dezember 2026
+gebaut: Der Kurs Lineare Algebra erklärt seine 21 Einheiten an seinen
+Knoten, `programUnits` und `goalPlacements` sind aus der Datei entfernt,
+U15 trägt den vollen Namen in beiden Sprachen, und der Kurs steht nicht
+mehr in der Liste der alten Form. Der Golden-Vergleich vorher/nachher
+(`app/scripts/testLinearAlgebraUnitsOnClusters.ts`) zeigt dieselben 21
+Bretter der Lernkarte und beide Ausgaben des Lernzielbuchs mit derselben
+Reihenfolge und demselben Übungsmaterial; nur Schlüssel und Namen der
+Einheiten haben sich geändert. Offen ist S3.
 
 ## 1. Anlass
 
