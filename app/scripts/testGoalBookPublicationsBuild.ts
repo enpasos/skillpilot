@@ -145,7 +145,9 @@ try {
     courseBook.pages.map(({ goalId, goalFingerprint }) => [goalId, goalFingerprint]),
     'both editions print the same goals in the same order, bound to the same goal fingerprints')
   assert.deepEqual(germanCourseBook.chapters.map(({ chapterId }) => chapterId), courseBook.chapters.map(({ chapterId }) => chapterId))
-  assert.deepEqual([germanCourseBook, courseBook].map(({ chapters }) => chapters.find(({ chapterId }) => chapterId === 'unit:course')?.label),
+  // Since S2 (1 Dec 2026) the course unit is declared on its root cluster, so its chapter anchor is that cluster's ID.
+  const courseUnitChapter = 'unit:a8a56fa9-3f55-57fc-ab16-963750ebce0e'
+  assert.deepEqual([germanCourseBook, courseBook].map(({ chapters }) => chapters.find(({ chapterId }) => chapterId === courseUnitChapter)?.label),
     ['Lineare Algebra', 'Linear Algebra'], 'each edition names the course unit in its own language')
   assert.ok(germanCourseBook.pages.some(({ linkedMaterial }) => linkedMaterial.length > 0)
     && germanCourseBook.pages.every(({ linkedMaterial }) => linkedMaterial.every(({ lang }) => lang === 'en')),
