@@ -2,7 +2,7 @@
 
 Parent node `physics-e1-motion` in the eight Hessian views `de-he-gym-physics-{gk,lk}{,-g8,-g9}` and `de-he-gym-sekii-physics-{gk,lk}` (files `curricula/DE/Gymnasium/composition-views/physik/de-he-{gk,lk}{,-g8,-g9}.view.json`, `de-he-sekii-{gk,lk}.view.json`); canonical cluster `65ddd780`. Lane A record on the base commit `4a10b10cbe` (`origin/main` of 30 November 2026) with the four slice branches A1 `feat/hessen-physik-p1-a1` (`b44aa8bc56`), A2 `feat/hessen-physik-p1-a2` (`c0b132e6fb`), A3 `feat/hessen-physik-p1-a3` (`062367ca96`) and A4 `feat/hessen-physik-p1-a4`. Nothing is integrated: every opening, task and card below is a candidate in `../candidates/` and `curricula/DE/Gymnasium/assessments/physik/he-e1-e3-units-20261201-v1/`, and slice A5 merges the four branches.
 
-**Revision 2, 1 December 2026, after the independent review.** The five slices A1, A2, A3, A4 and A6 are merged on `feat/hessen-physik-p1` from `origin/main` `c9f0ce3f02`. This section supersedes the rows below where they differ; the details are in `../coverage/r2-review-rework.md` and `../trials/r2-rescoring.md`.
+**Revision 2, 1 December 2026, after the independent review.** The five slices A1, A2, A3, A4 and A6 are merged on `feat/hessen-physik-p1` from `origin/main` `d82831cf7b`. This section supersedes the rows below where they differ; the details are in `../coverage/r2-review-rework.md` and `../trials/r2-rescoring.md`.
 
 **Land attribution.** The goals of the four children are Hessian targets with the rows named below, except `8aff7aac` and `f6b1d812`, preparations of `09029573`, and `d9a6ea85`, carried by the free-fall row (A1 source notes). The openings `a4d4efe1`, `d848a3f7`, `a8ed16f6` and `2f16e818` are SkillPilot's own orientation, Hesse only.
 
