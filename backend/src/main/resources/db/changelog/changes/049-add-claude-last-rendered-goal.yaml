@@ -1,0 +1,15 @@
+databaseChangeLog:
+  - changeSet:
+      id: 049-add-claude-last-rendered-goal
+      author: skillpilot
+      changes:
+        - addColumn:
+            tableName: claude_v1_learning_session
+            columns:
+              - column:
+                  name: last_rendered_goal_id
+                  type: VARCHAR(255)
+      rollback:
+        - dropColumn:
+            tableName: claude_v1_learning_session
+            columnName: last_rendered_goal_id
