@@ -252,7 +252,7 @@ for (const fixture of fixtures.cases) {
   expectOrder('two openings give no opening rule', boardFindings([orderUnit('u')], { u: ['start', 'second'] }, { start: ['second'] }, ['start', 'second']), [])
   // The shipped linear algebra course declares its order on every level and is valid with it;
   // validate:learning-units reads the Gymnasium catalog, so this gate holds the course.
-  const course = json('curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.en.json') as UnitGraphLandscape
+  const course = json('curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json') as UnitGraphLandscape
   const courseOrder = (course.programUnits ?? []).flatMap((unit) => ((unit.after ?? []) as string[]).map((previous) => `${previous}<${String(unit.id)}`))
   assert.equal(courseOrder.length, 16, `the course declares 16 order steps: ${courseOrder.join(' ')}`)
   const courseGraph = new UnitGraph([course])

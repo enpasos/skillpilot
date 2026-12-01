@@ -72,7 +72,7 @@ try {
   ], 'the five Gymnasium books keep their edition; the linear algebra course is the first unit-chapters book, in two editions')
   assert.deepEqual(GOAL_BOOK_PUBLICATION_REGISTRY.map(({ language }) => language), ['de', 'de', 'de', 'de', 'de', 'en', 'de'])
   assert.deepEqual(GOAL_BOOK_PUBLICATION_REGISTRY.filter((definition: GoalBookPublicationDefinition) => definition.listed === false).map(({ bookId }) => bookId),
-    ['us-linear-algebra-mit-1806-aligned-de'], 'the German course edition is built and gated, but no tab offers it before the locale flips')
+    [], 'both course editions are listed since the course\'s locale is German')
   const names = GOAL_BOOK_PUBLICATION_REGISTRY.flatMap(goalBookBuildArtifactNames)
   assert.equal(names.length, GOAL_BOOK_PUBLICATION_REGISTRY.length * 4,
     'every registered book has model, original sources, PDF and render manifest')
@@ -131,7 +131,7 @@ try {
   assert.equal(courseRuntime.pages.length, courseBook.pages.length, 'the browser reads the course book')
   assert.ok(courseBook.pages.every(({ linkedMaterial }) => linkedMaterial.every(({ lang }) => lang === undefined)),
     'the English edition marks no lecture as foreign')
-  // The German edition: the same course in the main fields, English text until a unit is converted.
+  // The German edition: the same course in the main fields, the edition of the course's own locale.
   const germanCourseBook = (await loadGoalBookUnitChaptersBuildInputs(fileURLToPath(new URL(
     './config/goal-books/us-linear-algebra-mit-1806-aligned-de.json', import.meta.url,
   )), undefined, prerequisiteReductionContext)).model
@@ -145,6 +145,8 @@ try {
     courseBook.pages.map(({ goalId, goalFingerprint }) => [goalId, goalFingerprint]),
     'both editions print the same goals in the same order, bound to the same goal fingerprints')
   assert.deepEqual(germanCourseBook.chapters.map(({ chapterId }) => chapterId), courseBook.chapters.map(({ chapterId }) => chapterId))
+  assert.deepEqual([germanCourseBook, courseBook].map(({ chapters }) => chapters.find(({ chapterId }) => chapterId === 'unit:course')?.label),
+    ['Lineare Algebra', 'Linear Algebra'], 'each edition names the course unit in its own language')
   assert.ok(germanCourseBook.pages.some(({ linkedMaterial }) => linkedMaterial.length > 0)
     && germanCourseBook.pages.every(({ linkedMaterial }) => linkedMaterial.every(({ lang }) => lang === 'en')),
   'the German edition marks the MIT lectures as English')

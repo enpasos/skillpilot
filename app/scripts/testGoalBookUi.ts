@@ -365,7 +365,7 @@ courseInput.config = { ...courseInput.config, bookId: COURSE_BOOK_ID, title: cou
 const courseModel = buildGoalBookUnitChaptersModel(courseInput)
 const courseFixture = `${JSON.stringify(courseModel, null, 2)}\n`
 const courseFixtureSha256 = `sha256:${createHash('sha256').update(courseFixture).digest('hex')}`
-// The German edition of the course (unlisted until the course's locale flips): German words, English MIT lectures.
+// The German edition of the course, listed since its locale is German: German words, English MIT lectures.
 const GERMAN_COURSE_BOOK_ID = 'us-linear-algebra-mit-1806-aligned-de'
 const germanCourseInput = structuredClone(courseInput)
 for (const goal of (germanCourseInput.landscape as { goals: Array<{ resourceLinks?: Array<Record<string, unknown>> }> }).goals) {
@@ -1382,10 +1382,10 @@ try {
   await page.getByRole('heading', { name: courseModel.book.title }).waitFor()
   await page.getByTestId(`goal-book-select-${COURSE_BOOK_ID}`).getByText('Lineare Algebra (Uni)', { exact: true }).waitFor()
   await page.getByText('Universitätskurs · angelehnt an MIT 18.06 (MIT OpenCourseWare), ohne Verbindung zum MIT', { exact: true }).waitFor()
-  // One tab per course; until the course's locale flips it opens the English edition in both interface languages.
-  assert(await page.getByTestId(`goal-book-select-${GERMAN_COURSE_BOOK_ID}`).count() === 0, 'the unlisted German edition gets no tab')
-  assert(await page.getByTestId(`goal-book-select-${COURSE_BOOK_ID}`).getAttribute('href') === `/lernzielbuch?book=${COURSE_BOOK_ID}`,
-    'the course tab opens the listed English edition')
+  // One tab per course, named by its first edition; it opens the edition of the interface language.
+  assert(await page.getByTestId(`goal-book-select-${GERMAN_COURSE_BOOK_ID}`).count() === 0, 'both editions share one tab')
+  assert(await page.getByTestId(`goal-book-select-${COURSE_BOOK_ID}`).getAttribute('href') === `/lernzielbuch?book=${GERMAN_COURSE_BOOK_ID}`,
+    'in a German page the course tab opens the German edition')
   assert((await page.getByTestId('goal-book-content-language').innerText()) === 'Die Buchinhalte liegen auf Englisch vor.',
     'a German page names the English book content')
   const coursePage = page.getByTestId('goal-book-page')
@@ -1431,6 +1431,8 @@ try {
   await page.setViewportSize({ width: 1440, height: 900 })
   await page.getByRole('button', { name: 'EN', exact: true }).click()
   await page.getByTestId(`goal-book-select-${COURSE_BOOK_ID}`).getByText('Linear Algebra (university)', { exact: true }).waitFor()
+  assert(await page.getByTestId(`goal-book-select-${COURSE_BOOK_ID}`).getAttribute('href') === `/lernzielbuch?book=${COURSE_BOOK_ID}`,
+    'in an English page the course tab opens the English edition')
   assert(await page.getByTestId('goal-book-content-language').count() === 0, 'an English page needs no content-language notice')
   await page.evaluate(() => { window.location.hash = '#goal-task' })
   await page.getByTestId('goal-book-assessment').getByText('a-1 · p. 1', { exact: true }).waitFor()
