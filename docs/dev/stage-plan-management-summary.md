@@ -21,6 +21,64 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 1. Dezember 2026, 00:12 MEZ – Ein Kurs in zwei Sprachen, Paket B: der Coach bekommt den Text der Sitzungssprache
+
+Der Product Owner wünschte am 30. November 2026 eine echt deutschsprachige Fassung des Kurses Lineare Algebra und entschied: ein Kurs in zwei Sprachen wie die Gymnasialfächer (Deutsch in den Hauptfeldern, Englisch in den `*En`-Feldern), deutsche Bilder, „du“, und in jedem Fach bekommt der Coach den verfassten Text der Sitzungssprache, wo es ihn gibt. Dieses Paket baut die Plattform dafür; der Kurs selbst ändert sich hier noch nicht.
+
+**Entscheidungen.**
+- **Coach in der Sitzungssprache:** Eine englische Sitzung bekommt die `*En`-Felder (Ziel, Grenze, Plan, Navigation, Bilder, Prüfungsaufgabe, Lösung, Bewertungsschritte, Verified Recall), sonst das Hauptfeld; eine deutsche Sitzung die Hauptfelder. In Hessen bekommen englische Sitzungen damit 1.679 Zieltitel, 1.680 Beschreibungen und 169 Aufgaben aus den vorhandenen englischen Feldern, statt dass der Coach übersetzt. Der Prüfungskontext hat ein Feld `task` statt `taskDe`/`taskEn`; kein veröffentlichtes Plugin hängt davon ab.
+- **Neue Felder:** Bewertungsschritte `descriptionEn`; Links `titleEn`, `descriptionEn`, `altTextEn`, für Bilder `urlEn`. Ein englisches Bild wird nur mit eigener Freigabe gezeigt.
+- **Pakete:** Das Paketformat lehnt Landschaften mit diesen Feldern vorerst mit klarer Meldung ab (Entscheidung 2 vom 30. November); der verlustfreie Nachfolger muss sie tragen.
+- **Zwei-Sprachen-Prüfung:** `check:two-languages` vergleicht die Formeln beider Sprachen und die Kartenpaare; sie blockiert nur Landschaften, die das erklären, und berichtet sonst. Gymnasium Mathematik und Physik heute: 26 von 214 Prüfungen, 8 von 122 Zieltexten, 14 von 162 Karten mit Abweichungen.
+
+**Nachweise.** Gebaut von Opus nach Fables Konzept; eine unabhängige Codex-Prüfung verlangte sechs Änderungen, alle eingearbeitet. Es bestehen 2.194 Backend-Tests, `test:two-languages` mit Negativtests, `test:learning-unit-contracts`, der Lernzielbuch-Modelltest, die Bild-Asset-Prüfung, `validate_schemas.py` und die Paketprüfungen.
+
+**Integration offen.** [PR #286](https://github.com/enpasos/skillpilot/pull/286).
+
+## 30. November 2026, 23:53 MEZ – Hessen auf das Niveau des Kurses: Entscheidungen und zielweise gelesene W1-Belege
+
+Der Product Owner will Hessen Mathematik und Physik „in jeder Hinsicht“ auf das Niveau des Kurses Lineare Algebra bringen und hat am 30. November 2026 um etwa 22:45 MEZ alle offenen Punkte freigegeben. Fable 5.2 hat die Lücke gemessen: Der Kurs hat 21 erklärte Einheiten, die alle 189 Ziele besitzen; Hessen hat drei kanonische Einheiten mit 13 Zielen, die Karte zeigt davon eine; gebraucht werden etwa 260 Einheiten mit etwa 250 Einstiegen.
+
+**Entscheidungen.**
+1. **Einheiten gehören zum hessischen Kurs, Ziele bleiben gemeinsam.** Eine Einheit wird in der hessischen Sicht erklärt, nicht im gemeinsamen Katalog; das ändert den Satz vom 14. November, nach dem Fach-Einheiten in jedem Land gelten. Der Vertrag dafür folgt als eigenes Paket.
+2. **Alte Paketformate lehnen Sichten mit Einheiten oder Erweiterungen vorerst ab;** der verlustfreie Nachfolger kommt, wenn ein Paketnutzer ihn braucht (für Mathematik vor deren Einheiten).
+3. **Nach dem Pilot Physik E.1 bis E.3** folgt die Qualifikationsphase beider Fächer, die Unterstufe zuletzt.
+4. **G8 bekommt keine eigene Einheitenarbeit.**
+5. **Die W1-Belege werden zielweise gelesen,** wie die eingefrorene Registry V9 (dieses Paket).
+
+**Was gebaut ist.** `testPhysicsGoalBookInputs.ts` vergleicht keine ganzen Dateien mehr mit den Belegen der Vektorleiter vom 28. November. Ein eingefrorener Index (3.534 Digests: 877 Physik-, 1.317 Mathematik- und 877 Ledger-Zeilen, 239 bewertete Aufgaben, 224 Vorbereitungs-Pins; Einfrierstand `6b09e53522`) trägt den Beweis Ziel für Ziel: Ein geändertes gewöhnliches Ziel verlässt den Beweis, eine geänderte bewertete Aufgabe braucht einen Zeiger auf einen Nachfolgebeleg genau dieses Übergangs, neue Ziele, Aufgaben und Platzierungen sind frei. Belege, Registry V9 und alle versiegelten Dateien sind unverändert. Die Liste der geänderten Zusicherungen steht im PR.
+
+**Nachweise.** Gebaut von Opus nach Fables Spezifikation; eine unabhängige Codex-Prüfung verlangte Änderungen (Nachfolgebeleg genau dieses Übergangs, Zeugenkanten, Normalisierungsdrift, zwei Prüfprogramme mit Live-Hashes), alle eingearbeitet. `testPhysicsGoalBookInputs.ts` besteht mit allen Kontrollen, darunter ein neues Physik-Ziel mit Aufgabe und Platzierung. Offen und vorgemerkt: Die 51 CQR-104-Kennzahlen der Unterstufen-Routen bleiben an den Beleg gebunden; das betrifft erst neue Unterstufenziele.
+
+**Integration offen.** [PR #285](https://github.com/enpasos/skillpilot/pull/285).
+
+## 30. November 2026, 23:28 MEZ – Kürzere CI, Schritt 1: jeder Backend-Fall einmal, kleinere Checkouts
+
+Der Product Owner hat die zweistufige CI am 30. November 2026 begrüßt („klingt sehr gut“) und die offenen Punkte freigegeben. Dieser erste Schritt entfernt keine Prüfung: Er beschleunigt den heutigen vollständigen Lauf. Die zwei Stufen selbst (Fokus blockiert, Rest nachts) folgen als eigener PR mit der konkreten Liste für den Product Owner; erst er schaltet sie ein.
+
+Die Abschlüsse von #282 sind in diesem PR nachgetragen.
+
+**Entscheidungen.**
+- **Jeder Backend-Fall einmal:** Der große Backend-Lauf und der eigenständige Assessment-Lauf führten 539 identische Fälle doppelt aus. Eine Aufteilung (`backend/backend-assessment-tests.tsv`, geprüft von `scripts/verify_backend_test_partition.py`) ordnet jeden der 3.274 Fälle genau einem Lauf zu; PostgreSQL- und Browserfälle behalten ihre eigene Umgebung.
+- **Kleinere Checkouts:** Vier Jobs holen nur noch, was ihre Prüfungen lesen, statt 43 GiB.
+
+**Nachweise.** Gebaut von Codex (Pakete A1 und A3 vom 27. November, auf den aktuellen Stand gebracht). Lokal bestanden 58 ausgeführte Stichproben aus beiden Teilen, die Produktprüfungen der vier verkleinerten Checkouts, Actionlint, elf Workflowprüfungen, sieben Prüfungen der Plattenreserve und 27 Prüfungen des Gradle-Aufrufs. Die Zeitersparnis misst der gehostete Lauf dieses PR.
+
+**Integration offen.** [PR #284](https://github.com/enpasos/skillpilot/pull/284).
+
+## 30. November 2026, 22:50 MEZ – Lernkarte und Baum: das Zeichen eines offenen Ziels zeigt, was zu tun ist
+
+Der Product Owner fragte, ob Zielarten Icons bekommen sollen, weil die Art bisher nur in einer zarten grauen Unterzeile stand. Fable 5.2 schlug vor, kein zusätzliches Icon einzuführen, sondern das vorhandene Standzeichen offener Ziele die Art zeigen zu lassen; der Product Owner hat die offenen Punkte am 30. November 2026 pauschal freigegeben.
+
+**Entscheidungen.**
+- **Offene Marke nach Art:** Einstieg `Signpost`, Prüfung `ClipboardList`, Lernkarten `GalleryVerticalEnd`, Fachziel `Target` wie bisher, Einheit und Bereich `Layers3` wie bisher. Haken (grün eigener Nachweis, grau Anrechnung) und Papierflieger bleiben. Karte, beide Leisten und Baum folgen derselben Regel; das Lernzielbuch bleibt unverändert.
+- **Unterzeile:** „Fachziel“ entfällt, „Motivation“ heißt einheitlich „Einstieg“; Farbe `#62778b` (Kontrast 4,6 : 1 statt 2,9 : 1). Jedes Zeichen hat einen zugänglichen Namen aus Art und Stand. Die Randfarben der Arten bleiben vorerst.
+- **Einstiege:** Die Karte erkennt einen Einstieg jetzt zuerst an `semanticKind: "orientation"`, wie das Backend. In allen 190 Mathematik- und Physik-Sichten wechseln genau die sechs Einstiegsziele von „Fachziel“ zu „Einstieg“, an 316 Baumstellen; kein anderes Ziel ändert seine Art.
+
+**Nachweise.** Gebaut hat Opus nach Fables Vorschlag (`app/src/components/goalKindMarks.ts`, 15 Dateien). Es bestehen Lint, Typprüfung, `test:level-completion`, `test:level-completion-browser` und alle Skripte von `test:learner-map`; je Art prüft `testLevelCompletionUi.tsx` Karte und Baum. Claude hat es dem Product Owner lokal zur Ansicht gestartet.
+
+**Integration offen.** [PR #283](https://github.com/enpasos/skillpilot/pull/283).
+
 ## 30. November 2026, 20:30 MEZ – Kurs Lineare Algebra: Prüfung von Teil III freigegeben, Bilder für Teil III, stabiler Backend-Test
 
 Die Abschlüsse von #272 und #275 bis #281 sind in diesem PR nachgetragen.
@@ -32,7 +90,7 @@ Die Abschlüsse von #272 und #275 bis #281 sind in diesem PR nachgetragen.
 
 **Nachweise.** Es bestehen `testGoalBookUnitChaptersModel.ts` (mit dem ausgelieferten Kurs), `testDeployGoalVisualizations.ts` (113 verlinkte Kursbilder), `check_exam_pass_marks.py` und `check_course_formulas.py`. Eine erzwungene Verschränkung reproduziert den CI-Fehler genau (Plan ungültig mit `personalization-root-unknown`); mit der Korrektur bestand der Test zehn von zehn frischen Läufen.
 
-**Integration offen.** [PR #282](https://github.com/enpasos/skillpilot/pull/282).
+**Integration abgeschlossen.** [PR #282](https://github.com/enpasos/skillpilot/pull/282) kam am 30. November 2026 um 22:16 MEZ über den Merge-Commit `6b09e53522` auf `main`; der PR-Stand `19ffc57c0f` ist darin enthalten. Die PR-CI bestand mit 24 Prüfungen, eine optionale wurde übersprungen; `backend-ci` bestand ohne Neustart. Der vollständige Lauf auf `main` auf `6b09e53522` bestand um 23:24 MEZ mit 14 von 14 Jobs ([Lauf 46515060089](https://github.com/enpasos/skillpilot/actions/runs/46515060089)).
 
 ## 30. November 2026, 16:54 MEZ – Die Reihenfolge einer Fläche: eine Regel für Daten, Lernkarte und Lernzielbuch
 

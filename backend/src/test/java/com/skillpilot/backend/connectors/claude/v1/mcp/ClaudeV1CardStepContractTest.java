@@ -242,6 +242,65 @@ class ClaudeV1CardStepContractTest {
     }
 
     @Test
+    void anEnglishSessionKeepsItsRecallBatchAndInstructionsInEnglishWhenTheLanguageIsOmittedOrConflicting()
+            throws Exception {
+        String english = ClaudeV1TestFixtures.bindSession(sessionRepository, learnerId, STATE_VERSION, "en");
+        SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(
+                english, "unused", List.of(
+                        new SimpleGrantedAuthority("SCOPE_" + ClaudeV1Contract.SCOPE_READ),
+                        new SimpleGrantedAuthority("SCOPE_" + ClaudeV1Contract.SCOPE_WRITE))));
+        when(coachToolFacade.startVerifiedRecallUnitCheck(learnerId, "en"))
+                .thenReturn(new UnitCheckStart(DECK, UNIT, prompt("ready", CARDS, null)));
+
+        // Omitted language: the batch starts in the session language.
+        Map<String, Object> batch = payload(callIn(english, ClaudeV1Contract.TOOL_START_VERIFIED_RECALL, Map.of()));
+        assertThat(batch).containsEntry("status", "ready");
+
+        // A conflicting language cannot split the batch across deck editions.
+        when(coachToolFacade.getVerifiedRecallAnswersBatch(eq(learnerId), eq("en"),
+                any(VerifiedRecallBatchAnswerRequest.class), eq(UNIT)))
+                .thenReturn(new VerifiedRecallBatchAnswerResponse("untrusted", DECK, List.of(
+                        new VerifiedRecallBatchAnswerCard("card-1", "Q1", "A1", null),
+                        new VerifiedRecallBatchAnswerCard("card-2", "Q2", "A2", null))));
+        McpSchema.CallToolResult answered = callIn(english, ClaudeV1Contract.TOOL_GET_VERIFIED_RECALL_ANSWERS,
+                Map.of("batchCapability", batch.get("batchCapability"), "language", "de"));
+        assertThat(answered.isError()).as("%s", answered.content()).isFalse();
+        String grading = (String) payload(answered).get("gradingCapability");
+
+        when(coachToolFacade.recordVerifiedRecallResultsBatch(eq(learnerId), eq("en"),
+                any(VerifiedRecallBatchResultRequest.class), eq(UNIT))).thenAnswer(invocation -> {
+                    Learner learner = learnerRepository.findById(learnerId).orElseThrow();
+                    learner.setCoachStateRevision(learner.getCoachStateRevision() + 1);
+                    learnerRepository.save(learner);
+                    return new VerifiedRecallBatchResultResponse(List.of(
+                            new VerifiedRecallBatchSavedResult("card-1", true),
+                            new VerifiedRecallBatchSavedResult("card-2", true)), 2, 5, false, null,
+                            prompt("waiting", List.of(), null), state(goal(ACTIVE, "tutor")));
+                });
+        McpSchema.CallToolResult recorded = callIn(english, ClaudeV1Contract.TOOL_RECORD_VERIFIED_RECALL_RESULTS, Map.of(
+                "gradingCapability", grading,
+                "results", List.of(Map.of("cardId", "card-1", "passed", true), Map.of("cardId", "card-2", "passed", true)),
+                "expectedStateVersion", STATE_VERSION,
+                "clientRequestId", UUID.randomUUID().toString(),
+                "language", "de"));
+        assertThat(recorded.isError()).as("%s", recorded.content()).isFalse();
+        assertThat(payload(recorded).get("next").toString()).contains("do not announce a continuation tomorrow");
+        verify(coachToolFacade, never()).startVerifiedRecallUnitCheck(learnerId, "de");
+        verify(coachToolFacade, never()).getVerifiedRecallAnswersBatch(eq(learnerId), eq("de"),
+                any(VerifiedRecallBatchAnswerRequest.class), any());
+        verify(coachToolFacade, never()).recordVerifiedRecallResultsBatch(eq(learnerId), eq("de"),
+                any(VerifiedRecallBatchResultRequest.class), any());
+
+        // Navigation instructions follow the session when the language is omitted, an explicit one otherwise.
+        Map<String, Object> navigation = payload(callIn(english, ClaudeV1Contract.TOOL_GET_NAVIGATION_OPTIONS, Map.of()));
+        assertThat(navigation).containsEntry("language", "en");
+        assertThat(navigation.get("instruction").toString()).startsWith("SkillPilot currently offers no alternative");
+        Map<String, Object> german = payload(callIn(english, ClaudeV1Contract.TOOL_GET_NAVIGATION_OPTIONS,
+                Map.of("language", "de")));
+        assertThat(german.get("instruction").toString()).startsWith("SkillPilot bietet derzeit");
+    }
+
+    @Test
     void withoutAPublishedUnitCheckTheStartIsAConflictAndAMemoryGoalBatchNeedsItsGoal() throws Exception {
         when(coachToolFacade.startVerifiedRecallUnitCheck(learnerId, "de")).thenThrow(
                 new ResponseStatusException(HttpStatus.CONFLICT, "No unit card check is available"));
@@ -292,8 +351,12 @@ class ClaudeV1CardStepContractTest {
     }
 
     private McpSchema.CallToolResult call(String toolName, Map<String, Object> arguments) {
+        return callIn(connectionId, toolName, arguments);
+    }
+
+    private McpSchema.CallToolResult callIn(String session, String toolName, Map<String, Object> arguments) {
         Map<String, Object> sessionArguments = new LinkedHashMap<>(arguments);
-        sessionArguments.put("learningSessionId", connectionId);
+        sessionArguments.put("learningSessionId", session);
         return contractAdapter.toolSpecifications().stream()
                 .filter(specification -> toolName.equals(specification.tool().name()))
                 .findFirst().orElseThrow().callHandler()

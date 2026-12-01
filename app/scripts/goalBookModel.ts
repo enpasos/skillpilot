@@ -34,6 +34,7 @@ import {
   type GoalBookNavigationGoalGraph,
 } from '../src/utils/goalBookChapterProjection'
 import { aiApprovalStatus } from '../src/utils/goalVisualizationQaStatus'
+import { resourceLinkInLanguage } from '../src/utils/resourceLinkLanguage'
 import { goalBookLanguageOfLocale, goalBookReferenceEdition, type GoalBookLanguage } from '../src/utils/goalBookPublicationRegistry'
 import {
   goalBookLinkMarksSolution,
@@ -435,17 +436,13 @@ interface ResolvedExternalLandscapes {
 
 interface GoalVisualizationQaRecord {
   goalId: string
+  /** `en` for the QA record of a goal image's English file; absent for the main file. */
+  language?: 'en'
   imageUrl: string
   assetSha256: string
   qaStatus: GoalBookVisualizationQaStatus
   approvedForPublication: boolean
 }
-
-/**
- * The current image QA of each goal by the image URL a book selects: one record per goal and image,
- * so a course in two languages reviews its German (`url`) and English (`urlEn`) figure separately.
- */
-type GoalVisualizationQaIndex = ReadonlyMap<string, ReadonlyMap<string, GoalVisualizationQaRecord>>
 
 interface EvidenceReviewParseResult {
   summaryByGoalId: Map<string, GoalBookEvidenceReviewSummary>
@@ -940,17 +937,21 @@ export const parseSemanticKindLedger = (
   return { semanticKindByGoalId, directedQuantityArrowsByGoalId, ledgerId }
 }
 
-const parseGoalVisualizationQa = (
+/** The key of a QA record: one record per goal and language edition of its image. */
+export const goalVisualizationQaKey = (goalId: string, language?: 'en'): string =>
+  language ? `${goalId}#${language}` : goalId
+
+export const parseGoalVisualizationQa = (
   value: unknown,
   landscapeId: string,
   assetDigestsByUrl: Readonly<Record<string, string>>,
-): GoalVisualizationQaIndex => {
+): Map<string, GoalVisualizationQaRecord> => {
   const record = asRecord(value, 'goalVisualizationQa')
   const records = Array.isArray(record.records)
     ? record.records
     : fail('goalVisualizationQa.records must be an array.')
-  const recordsByGoalId = new Map<string, Map<string, GoalVisualizationQaRecord>>()
-  const seenRecordKeys = new Set<string>()
+  const recordsByGoalId = new Map<string, GoalVisualizationQaRecord>()
+  const seenGoalIds = new Set<string>()
   records.forEach((rawQaRecord, index) => {
     const qaRecord = asRecord(rawQaRecord, `goalVisualizationQa.records[${index}]`)
     const recordLandscapeId = nonEmptyString(
@@ -961,10 +962,14 @@ const parseGoalVisualizationQa = (
       fail(`goal-visualization QA record ${index} targets ${recordLandscapeId}, expected ${landscapeId}.`)
     }
     const goalId = nonEmptyString(qaRecord.goalId, `goalVisualizationQa.records[${index}].goalId`)
-    // One record per goal and image: a second image of a goal (its English figure) has its own record.
-    const recordKey = `${goalId}\u0000${typeof qaRecord.imageUrl === 'string' ? qaRecord.imageUrl : ''}`
-    if (seenRecordKeys.has(recordKey)) fail(`goal-visualization QA contains duplicate record for ${goalId}.`)
-    seenRecordKeys.add(recordKey)
+    const language = qaRecord.language === undefined ? undefined
+      : qaRecord.language === 'en' ? 'en' as const
+        : fail(`goalVisualizationQa.records[${index}].language must be en when present.`)
+    const key = goalVisualizationQaKey(goalId, language)
+    if (seenGoalIds.has(key)) {
+      fail(`goal-visualization QA contains duplicate record for ${goalId}${language ? ` (${language})` : ''}.`)
+    }
+    seenGoalIds.add(key)
     if (qaRecord.visualizationState !== 'available') return
     const ledgerAssetSha256 = sha256Digest(
       qaRecord.assetSha256,
@@ -988,15 +993,14 @@ const parseGoalVisualizationQa = (
       : qaMatchesCurrentAsset && (humanRejected || aiStatus === 'rejected')
         ? 'rejected'
         : 'review_candidate'
-    const recordsOfGoal = recordsByGoalId.get(goalId) ?? new Map<string, GoalVisualizationQaRecord>()
-    recordsOfGoal.set(imageUrl, {
+    recordsByGoalId.set(key, {
       goalId,
+      ...(language ? { language } : {}),
       imageUrl,
       assetSha256,
       qaStatus,
       approvedForPublication,
     })
-    recordsByGoalId.set(goalId, recordsOfGoal)
   })
   return recordsByGoalId
 }
@@ -1006,7 +1010,7 @@ const parseEvidenceReviewSources = (
   configuredPaths: string[],
   landscape: CanonicalAuthoringLandscape,
   semanticKindByGoalId: ReadonlyMap<string, string>,
-  qaRecordsByGoalId: GoalVisualizationQaIndex,
+  qaRecordsByGoalId: ReadonlyMap<string, GoalVisualizationQaRecord>,
   rawLandscape: unknown,
   prerequisiteReductionContext?: VerifiedPrerequisiteReductionContext,
 ): EvidenceReviewParseResult => {
@@ -1050,7 +1054,9 @@ const parseEvidenceReviewSources = (
         ?? fail(`${label} references unclassified goal ${goalId}.`)
 
       const resourceDigests: Record<string, string> = {}
-      for (const qaRecord of qaRecordsByGoalId.get(goalId)?.values() ?? []) resourceDigests[qaRecord.imageUrl] = qaRecord.assetSha256
+      for (const qaRecord of [qaRecordsByGoalId.get(goalId), qaRecordsByGoalId.get(goalVisualizationQaKey(goalId, 'en'))]) {
+        if (qaRecord) resourceDigests[qaRecord.imageUrl] = qaRecord.assetSha256
+      }
       const semanticErrors = validateGoalBookEvidenceReviewRecordSemantics(
         record,
         goal as unknown as LearningGoal,
@@ -1480,18 +1486,26 @@ const topologicallyOrderTargets = (
   return ordered
 }
 
+/** The book's language: its links read their English fields in an English book (`resourceLinkInLanguage`). */
+const bookLanguage = (locale: string): 'de' | 'en' => (locale.toLowerCase().startsWith('en') ? 'en' : 'de')
+
 /**
- * The primary figure of a goal as the book selects it (for an English course book its `urlEn` where
- * one exists), bound to the QA record of that goal and that image URL and to its asset digest.
+ * The primary image of a goal page. An English book shows the English file only through its own
+ * QA record (goal, `en`, that URL and the digest of its bytes) and, in a public book, only when
+ * that record is approved; otherwise the main image with its own record, under English text.
  */
-const primaryVisualization = (
+export const primaryVisualization = (
   goal: CanonicalAuthoringGoal,
-  qaRecordsByGoalId: GoalVisualizationQaIndex,
+  qaRecordsByGoalId: ReadonlyMap<string, GoalVisualizationQaRecord>,
   mode: GoalBookPublicationMode,
+  language: 'de' | 'en',
 ): GoalBookVisualization | null => {
   const rawLinks = Array.isArray(goal.resourceLinks) ? goal.resourceLinks : []
   const primaryLinks = rawLinks
-    .map((link, index) => ({ record: asRecord(link, `goal ${goal.id} resourceLinks[${index}]`), index }))
+    .map((link, index) => ({
+      record: resourceLinkInLanguage(asRecord(link, `goal ${goal.id} resourceLinks[${index}]`), language),
+      index,
+    }))
     .filter(({ record }) => record.type === 'goal-visualization' && record.role === 'primary')
 
   if (primaryLinks.length > 1) {
@@ -1507,15 +1521,25 @@ const primaryVisualization = (
   if (linkedGoalId && linkedGoalId !== goal.id) {
     fail(`goal ${goal.id} primary visualization carries mismatching skillpilotId ${linkedGoalId}.`)
   }
-  const qaRecordsOfGoal = qaRecordsByGoalId.get(goal.id)
-  if (!qaRecordsOfGoal?.size) fail(`goal ${goal.id} primary visualization has no current available QA record.`)
-  const qaRecord = qaRecordsOfGoal?.get(String(link.url))
-    ?? fail(`goal ${goal.id} primary visualization URL does not match its QA record.`)
+  const authored = asRecord(rawLinks[primaryLinks[0].index], `goal ${goal.id} primary visualization`)
+  const englishUrl = language === 'en' ? optionalString(authored.urlEn) : undefined
+  const englishRecord = englishUrl ? qaRecordsByGoalId.get(goalVisualizationQaKey(goal.id, 'en')) : undefined
+  if (englishRecord && englishRecord.imageUrl !== englishUrl) {
+    fail(`goal ${goal.id} English primary visualization URL does not match its QA record.`)
+  }
+  const english = englishRecord !== undefined && (mode !== 'public' || englishRecord.approvedForPublication)
+  const mainUrl = nonEmptyString(authored.url, `goal ${goal.id} primary visualization URL`)
+  const qaRecord = english ? englishRecord : (qaRecordsByGoalId.get(goal.id)
+    ?? fail(`goal ${goal.id} primary visualization has no current available QA record.`))
+  const url = english ? englishRecord.imageUrl : mainUrl
+  if (qaRecord.imageUrl !== url) {
+    fail(`goal ${goal.id} primary visualization URL does not match its QA record.`)
+  }
   if (mode === 'public' && !qaRecord.approvedForPublication) return null
   return {
     resourceType: 'image',
     title: nonEmptyString(link.title, `goal ${goal.id} primary visualization title`),
-    url: nonEmptyString(link.url, `goal ${goal.id} primary visualization URL`),
+    url,
     ...(optionalString(link.altText) ? { altText: optionalString(link.altText) } : {}),
     originalDigest: qaRecord.assetSha256,
     qaStatus: qaRecord.qaStatus,
@@ -2177,7 +2201,7 @@ export const buildGoalBookModel = ({
           canonicalGoalUrl(normalizedAtlasBaseUrl, landscapeId, dependentId, { landscapeId, edition: GOAL_BOOK_EDITION }),
           mode,
         )),
-      visualization: primaryVisualization(goal, goalVisualizationQaRecords, mode),
+      visualization: primaryVisualization(goal, goalVisualizationQaRecords, mode, bookLanguage(locale)),
       evidenceReview: evidenceReviews.summaryByGoalId.get(goalId) ?? null,
     }
   })
@@ -3118,13 +3142,16 @@ const goalBookText = (record: Record<string, unknown>, key: string, language: Go
   return language === 'en' && typeof english === 'string' && english.trim() ? english : record[key]
 }
 
-/** The link fields a book prints in its language; an English book reads each one's `*En` field. */
-const GOAL_BOOK_LINK_TEXT_FIELDS = ['title', 'description', 'altText', 'url'] as const
+/**
+ * The link texts a book prints in its language; an English book reads each one's `*En` field. The
+ * English image file (`urlEn`) is chosen by `primaryVisualization` through its own QA record only.
+ */
+const GOAL_BOOK_LINK_TEXT_FIELDS = ['title', 'description', 'altText'] as const
 
 /**
  * A goal with its printed texts in the book's language: title, description, an assessment's task and
- * the title, description, alternative text and image of each link (also where only the English field
- * exists). Structure, requirements and the goal fingerprint stay with the authored goal.
+ * the title, description and alternative text of each link (also where only the English field exists).
+ * Structure, requirements, the image file and the goal fingerprint stay with the authored goal.
  */
 export const goalBookGoalInLanguage = (goal: CanonicalAuthoringGoal, language: GoalBookLanguage): CanonicalAuthoringGoal => {
   if (language !== 'en') return goal
@@ -3155,10 +3182,10 @@ export const goalBookGoalInLanguage = (goal: CanonicalAuthoringGoal, language: G
  * A link in another language than the book's keeps that language.
  */
 const linkedMaterial = (goal: CanonicalAuthoringGoal, kind: 'lecture' | 'practice', solutionUrls: ReadonlySet<string>,
-  bookLanguage: GoalBookLanguage): GoalBookLinkedMaterial[] => {
+  language: GoalBookLanguage): GoalBookLinkedMaterial[] => {
   const links = Array.isArray(goal.resourceLinks) ? goal.resourceLinks : []
   return links
-    .map((link, index) => asRecord(link, `goal ${goal.id} resourceLinks[${index}]`))
+    .map((link, index) => resourceLinkInLanguage(asRecord(link, `goal ${goal.id} resourceLinks[${index}]`), language))
     .filter((link) => link.type === (kind === 'lecture' ? 'concept' : 'practice') && link.resourceType === 'webpage'
       && !solutionUrls.has(goalBookNormalizedLinkUrl(String(link.url)))
       && (kind === 'lecture' || !goalBookLinkMarksSolution(String(link.title), String(link.url)))
@@ -3173,7 +3200,7 @@ const linkedMaterial = (goal: CanonicalAuthoringGoal, kind: 'lecture' | 'practic
         provider: nonEmptyString(link.provider, `goal ${goal.id} linked material provider`),
         license: nonEmptyString(link.license, `goal ${goal.id} linked material licence`),
         sections: uniqueStringArray(link.sections, `goal ${goal.id} linked material sections`),
-        ...(materialLanguage && materialLanguage !== bookLanguage ? { lang: materialLanguage } : {}),
+        ...(materialLanguage && materialLanguage !== language ? { lang: materialLanguage } : {}),
       }
     })
 }
@@ -3407,7 +3434,7 @@ export const buildGoalBookUnitChaptersModel = ({
         .map((id) => resolvedExternalReference(id, textGoalById, undefined, goalUrl(landscapeId, id), mode)),
       linkedMaterial: linkedMaterial(text, 'lecture', solutionUrls, language),
       assessment,
-      visualization: primaryVisualization(text, goalVisualizationQaRecords, mode),
+      visualization: primaryVisualization(goal, goalVisualizationQaRecords, mode, language),
       evidenceReview: evidenceReviews.summaryByGoalId.get(goalId) ?? null,
     }
     const pageWithGoalFingerprint = {

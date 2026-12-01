@@ -412,13 +412,15 @@ const testLanguages = (input: GoalBookUnitChaptersBuildInput): void => {
   assert.notEqual(en.pages[0].goalFingerprint, buildGoalBookUnitChaptersModel(input).pages[0].goalFingerprint,
     'converting a goal changes its fingerprint')
 
-  // A translated figure: German `url`, English `urlEn`, each with its own QA record bound to its own bytes.
+  // A translated figure: German `url`, English `urlEn`, each with its own QA record bound to its own bytes
+  // (the English one marked `language: en`, the rule of `primaryVisualization`).
   const ENGLISH_FIGURE = UNIT_FIXTURE_FIGURE.replace('black', 'navy')
   const ENGLISH_FIGURE_URL = UNIT_FIXTURE_FIGURE_URL.replace('.svg', '.en.svg')
   const twoFigures = structuredClone(converted)
   Object.assign(((twoFigures.landscape as { goals: Array<Record<string, unknown>> }).goals.find(({ id }) => id === 'a-1')!
     .resourceLinks as Array<Record<string, unknown>>).find(({ type }) => type === 'goal-visualization')!, { urlEn: ENGLISH_FIGURE_URL })
-  const englishQa = qaRecord('a-1', ENGLISH_FIGURE_URL, `curricula/fixture/static${ENGLISH_FIGURE_URL}`, sha256(ENGLISH_FIGURE))
+  const englishQa = { ...qaRecord('a-1', ENGLISH_FIGURE_URL, `curricula/fixture/static${ENGLISH_FIGURE_URL}`, sha256(ENGLISH_FIGURE)),
+    language: 'en' }
   const withQa = (copy: GoalBookUnitChaptersBuildInput, records: unknown[]) => ({ ...copy, goalVisualizationQa: { records },
     goalVisualizationAssetDigests: { ...copy.goalVisualizationAssetDigests, [ENGLISH_FIGURE_URL]: sha256(ENGLISH_FIGURE) } })
   const germanQa = (twoFigures.goalVisualizationQa as { records: unknown[] }).records[0]
@@ -427,18 +429,22 @@ const testLanguages = (input: GoalBookUnitChaptersBuildInput): void => {
   assert.deepEqual([enFigure?.url, enFigure?.originalDigest, enFigure?.altText], [ENGLISH_FIGURE_URL, sha256(ENGLISH_FIGURE), 'A line.'])
   assert.deepEqual([deFigure?.url, deFigure?.originalDigest, deFigure?.altText], [UNIT_FIXTURE_FIGURE_URL, sha256(UNIT_FIXTURE_FIGURE), 'Eine Linie.'],
     'each edition binds the figure it prints to that figure\'s QA record and digest')
-  assert.throws(() => english(withQa(twoFigures, [germanQa])), /a-1 primary visualization URL does not match its QA record/u,
-    'the English figure needs its own QA record')
+  assert.deepEqual([english(withQa(twoFigures, [germanQa])).pages[0].visualization?.url,
+    english(withQa(twoFigures, [germanQa])).pages[0].visualization?.altText], [UNIT_FIXTURE_FIGURE_URL, 'A line.'],
+  'without its own QA record the English figure is not shown: the English book keeps the main figure under English text')
+  assert.throws(() => english(withQa(twoFigures, [germanQa, { ...englishQa, imageUrl: UNIT_FIXTURE_FIGURE_URL }])),
+    /a-1 English primary visualization URL does not match its QA record/u, 'an English record of another file')
   assert.equal(german(withQa(twoFigures, [germanQa])).pages[0].visualization?.url, UNIT_FIXTURE_FIGURE_URL)
   assert.throws(() => english(withQa(twoFigures, [germanQa, englishQa, englishQa])), /duplicate record for a-1/u,
-    'one record per goal and image')
+    'one record per goal and edition')
   // The approval of each figure binds the bytes it saw: a changed English file loses its approval, the German one keeps it.
   const approvedBoth = { ...withQa(twoFigures, [{ ...germanQa as object, humanApproved: 'yes' }, { ...englishQa, humanApproved: 'yes' }]),
     config: { ...twoFigures.config, publicationMode: 'public' as const } }
   assert.equal(english(approvedBoth).pages[0].visualization?.url, ENGLISH_FIGURE_URL)
   const changedEnglishFile = { ...approvedBoth, goalVisualizationAssetDigests: { ...approvedBoth.goalVisualizationAssetDigests,
     [ENGLISH_FIGURE_URL]: sha256('changed English bytes') } }
-  assert.equal(english(changedEnglishFile).pages[0].visualization, null, 'a public English book withholds a figure whose bytes changed')
+  assert.equal(english(changedEnglishFile).pages[0].visualization?.url, UNIT_FIXTURE_FIGURE_URL,
+    'a public English book does not show an English figure whose bytes changed; it keeps the approved main figure')
   assert.equal(german(changedEnglishFile).pages[0].visualization?.url, UNIT_FIXTURE_FIGURE_URL)
 
   // An English alternative text survives where the German link has none.

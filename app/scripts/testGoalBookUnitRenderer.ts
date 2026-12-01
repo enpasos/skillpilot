@@ -162,7 +162,7 @@ try {
   Object.assign(((twoFigureInput.landscape as { goals: Array<Record<string, unknown>> }).goals.find(({ id }) => id === 'a-1')!
     .resourceLinks as Array<Record<string, unknown>>).find(({ type }) => type === 'goal-visualization')!, { urlEn: englishUrl })
   const ledger = twoFigureInput.goalVisualizationQa as { records: Array<Record<string, unknown>> }
-  ledger.records.push({ ...ledger.records[0], imageUrl: englishUrl, publicAssetPath: `curricula/fixture/static${englishUrl}`, assetSha256: sha256(englishFigure) })
+  ledger.records.push({ ...ledger.records[0], language: 'en', imageUrl: englishUrl, publicAssetPath: `curricula/fixture/static${englishUrl}`, assetSha256: sha256(englishFigure) })
   twoFigureInput.goalVisualizationAssetDigests = { ...twoFigureInput.goalVisualizationAssetDigests, [englishUrl]: sha256(englishFigure) }
   const englishEdition = buildGoalBookUnitChaptersModel({ ...twoFigureInput, config: { ...twoFigureInput.config, language: 'en' } })
   const germanEdition = buildGoalBookUnitChaptersModel({ ...twoFigureInput, config: { ...twoFigureInput.config, bookId: 'fixture-de', language: 'de' } })

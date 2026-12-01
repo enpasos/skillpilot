@@ -283,7 +283,7 @@ async function checkProjectionGraph(page: Page, dialog: Locator, releaseDeck: ()
   await page.evaluate(() => window.dispatchEvent(new CustomEvent('test-learner-update', { detail: 'MASTERY_UPDATE' })))
   await page.waitForFunction(({ state, previous }) => (state.refreshCounts.MASTERY_UPDATE ?? 0) > previous,
     { state: probe, previous: masteryUpdates })
-  const directEvidence = goal.getByRole('img', { name: 'Direkt nachgewiesen', exact: true })
+  const directEvidence = goal.getByRole('img', { name: 'Fachziel, direkt nachgewiesen', exact: true })
   await directEvidence.waitFor()
   assert.equal(await directEvidence.getAttribute('data-testid'), 'learning-map-direct-evidence')
   assert.deepEqual(await probe.evaluate(value => value.activity), afterDeck, 'mastery updates without rearranging the graph')
@@ -379,7 +379,7 @@ async function checkNestedProjectionGraph(page: Page, dialog: Locator, releaseDe
       await page.evaluate(() => window.dispatchEvent(new CustomEvent('test-learner-update', { detail: 'MASTERY_UPDATE' })))
       await page.waitForFunction(({ state, previous }) => (state.refreshCounts.MASTERY_UPDATE ?? 0) > previous,
         { state: progressProbe, previous: masteryUpdates })
-      await goal.getByRole('img', { name: 'Direkt nachgewiesen', exact: true }).waitFor()
+      await goal.getByRole('img', { name: 'Fachziel, direkt nachgewiesen', exact: true }).waitFor()
       assert.deepEqual(await progressProbe.evaluate(value => value.activity), { layouts: 0, busy: 0, loading: 0 },
         'mastery refresh preserves the real child graph without a second layout')
       assert(await original?.evaluate(element => element.isConnected))

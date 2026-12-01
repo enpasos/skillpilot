@@ -89,12 +89,19 @@ public class CompositionViewService {
         this.canonicalGraphSupplier = null;
     }
 
+    /** A learner-facing structure of a view; {@code labelEn} is its authored English label, if any. */
     public record CompositionStructureResolution(
             String syntheticGoalId,
             String viewId,
             String nodeId,
             String label,
-            List<String> referencedGoalIds) {
+            List<String> referencedGoalIds,
+            String labelEn) {
+
+        public CompositionStructureResolution(String syntheticGoalId, String viewId, String nodeId, String label,
+                List<String> referencedGoalIds) {
+            this(syntheticGoalId, viewId, nodeId, label, referencedGoalIds, null);
+        }
     }
 
     public CompositionStructureResolution resolveStructureReference(String syntheticGoalId) {
@@ -129,7 +136,8 @@ public class CompositionViewService {
                 reference.viewId(),
                 reference.nodeId(),
                 asString(node.get("label")),
-                List.copyOf(referencedGoalIds));
+                List.copyOf(referencedGoalIds),
+                asString(node.get("labelEn")));
     }
 
     public List<CompositionStructureResolution> findRootScopeOptions(String viewId) {
@@ -266,10 +274,12 @@ public class CompositionViewService {
                 String ancestorGoalId = canonicalPath.get(index);
                 LearningGoal ancestor = structuralGoals.get(ancestorGoalId);
                 String label = ancestor == null ? "" : ancestor.getTitle();
+                String labelEn = ancestor == null ? null : ancestor.getTitleEn();
                 if (index == 0) {
                     String displayLabel = asString(selectedPath.referenceNode().get("displayLabel"));
                     if (StringUtils.hasText(displayLabel)) {
                         label = displayLabel;
+                        labelEn = asString(selectedPath.referenceNode().get("displayLabelEn"));
                     }
                 }
                 ancestors.putIfAbsent(
@@ -279,7 +289,8 @@ public class CompositionViewService {
                                 resolvedViewId,
                                 ancestorGoalId,
                                 label,
-                                List.of(ancestorGoalId)));
+                                List.of(ancestorGoalId),
+                                labelEn));
             }
         }
         return resolveEnclosingStructures(
@@ -512,7 +523,8 @@ public class CompositionViewService {
                     viewId,
                     siblingNodeId,
                     asString(node.get("label")),
-                    List.copyOf(referencedGoalIds));
+                    List.copyOf(referencedGoalIds),
+                    asString(node.get("labelEn")));
         }
 
         if ("canonicalSubtree".equals(kind) || "goalEntry".equals(kind)) {
@@ -525,7 +537,8 @@ public class CompositionViewService {
                     viewId,
                     goalId,
                     asString(node.get("label")),
-                    List.of(goalId));
+                    List.of(goalId),
+                    asString(node.get("labelEn")));
         }
 
         return null;

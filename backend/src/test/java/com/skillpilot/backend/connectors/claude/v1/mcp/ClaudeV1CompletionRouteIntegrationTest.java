@@ -350,7 +350,7 @@ class ClaudeV1CompletionRouteIntegrationTest {
         assertThat(activity.path("goalId").asText()).isEqualTo(exam);
         assertThat(activity.path("sectionTitle").asText()).isEqualTo("Freier Fall schwerer Kugeln · E.1 Bewegungen und ihre Beschreibung");
         assertThat(activity.path("route").asText()).isEqualTo("directAssessment");
-        assertThat(response.toString()).doesNotContain("taskDe", "taskEn", "solutionContent", "evaluationCapability");
+        assertThat(response.toString()).doesNotContain("examData", "taskDe", "taskEn", "solutionContent", "evaluationCapability");
         assertThat(version()).isEqualTo(before);
         var start = successful(activity.path("action").path("tool").asText(), writeArgs("he-exam-" + duration, before,
                 Map.of("choice", activity.path("action").path("arguments").path("choice").asText())));

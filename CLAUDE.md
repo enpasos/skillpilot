@@ -74,8 +74,10 @@ the pilot disabled the stored lists apply.
 
 **E.1 cut (23 and 24 November 2026).** E.1 has four child structures in
 learning order; only "Freier Fall schwerer Kugeln" is a declared unit with its
-own opening. Reference frames and the velocity vector of the throw belong to
-E.3, road traffic follows friction in E.2. Voluntary E.1 exams are the
+own opening. Since 30 November 2026 such units are declared in the Hessian
+view, not in the canonical catalog (contract not built yet). Reference frames
+and the velocity vector of the throw belong to E.3, road traffic follows
+friction in E.2. Voluntary E.1 exams are the
 horizontal-throw exam and the own task with two free-fall series; the
 multiphase exam is retired until an edition passes independent review. The
 horizontal-throw exam has a revised edition with its own id since 24 November;
@@ -247,6 +249,47 @@ One backend source each (`ExamAttemptGuidance`,
 1.2.2, published 29 November 2026). See the decisions of 29 November at the top of
 `AGENTS.md`.
 
+**Product Owner decisions of 30 November 2026 (blanket approval, about
+22:45 CET).** Units belong to the Hessian course and goals stay shared: a unit
+is declared in the Hessian view on a `structure` node, not in the shared
+canonical catalog. This amends the 14 November sentence that subject units
+hold in every Land; the accepted E.1 and E.2 cuts already have this shape,
+and the declaration contract follows in its own package. Old package formats
+refuse views with units or extensions for now (the transport question of
+E1b); a lossless successor comes when a package consumer needs it. After the
+pilot Physics E.1 to E.3 the Qualifikationsphase of both subjects comes next
+(Q1 to Q3, then Q4), the lower stage last. G8 gets no unit work of its own.
+The Hessian focus plan is the level of the linear algebra course in every
+respect; measured that day, the course has 21 declared units, 21 openings and
+36 closing tasks inside its units, while the Hessian views show no declared
+unit in Mathematics and one in Physics, two bound unit openings in Physics
+and none in Mathematics, and no task inside a Mathematics topic section. The
+W1 receipts of the vector ladder are read goal by goal like registry V9: a
+frozen index
+(`curricula/DE/Gymnasium/quality/learning-units/w1-goal-scoped-reading-20261130-v1/`)
+holds one digest per goal row, semantic-kind decision, scored Physics payload
+and preparation pin; a changed goal leaves the proof, new goals and tasks and
+placements of new goals are unbound, but placing an already indexed goal in
+another frozen view still changes a checked set; a changed scored Physics
+payload needs an entry in `scripts/config/w1-scored-payload-successors.json`
+naming a JSON record of that task's previous and current payload digest. A
+package that adds a Physics goal updates in that test only present-state
+literals (semantic-kind ledger and `EXPECTED_COUNTS`, atomicity and atlas
+expectations where they apply) and rebuilds the K4 receipt by its function.
+See the decisions of 30 November at the top of `AGENTS.md`.
+
+**Authored text of the session language (Product Owner, 30 November 2026).**
+In every subject the coach gets the authored text of the session language
+where one exists: an English session reads the `*En` fields of goals, exams,
+rubric steps (`descriptionEn`), view structures (`labelEn`) and links
+(`titleEn`, `descriptionEn`, `altTextEn`; `urlEn` for an image only with its
+own `reviewStatusEn`), else the main field; a German session the main field
+(`SessionLanguage`, `CoachStateProjection.project(state, language)`; Claude's
+exam context has one `task`). The package builder refuses English link and
+rubric fields until the lossless package successor carries them. A landscape
+with `bilingualCheck: "gate"` must pass `npm run check:two-languages`; all
+others are reported. See the decision at the top of `AGENTS.md`.
+
 **Section selection of a plan (26 November 2026, issue #216).** A learning
 plan belongs to one subject. The complete selection of a section is the
 subject's own goals under it; a goal of another subject that has its learning
@@ -344,7 +387,11 @@ last unit, every arrow on its own route, and the goal book's pages follow it
 Across subjects and pilot settings, green checks identify the learner's own
 successful goal evidence. The same checks in gray identify evidence-backed
 indirect credit. A goal without evidence keeps the open or active mark,
-including when the current assignment can finish without it. Show section
+including when the current assignment can finish without it. Since 30 November
+2026 the open mark shows what is to be done: a signpost for an opening, a task
+sheet for an assessment, a card stack for a deck, the target for a subject
+goal (map, rails and tree; the meta line names "Einstieg", "Prüfung" and
+"Lernkarten" and no longer "Fachziel"). Show section
 certification separately from individual goal progress. Experimental content
 is regular learning. Offer a feasible investigation at home or suitable data
 the learner can investigate in chat, and attribute only their own performance.

@@ -63,13 +63,14 @@ export interface UiGoal {
 }
 
 /** A displayed cluster retains its kind when its children are hidden. A deck goal is a memory goal by the
- * backend's deck rule (`isFlashcardDeckGoal`), also without `nodeKind: "memory"`. */
+ * backend's deck rule (`isFlashcardDeckGoal`), also without `nodeKind: "memory"`; an opening by the backend's
+ * opening rule (`isOrientationGoal`), also without the legacy tags. */
 export function learnerGoalPresentationKind(goal: UiGoal, original?: UiGoal, visibleChildCount = 0) {
   const cluster = goal.type === 'cluster' || goal.contains.length > 0 || visibleChildCount > 0
     || original?.type === 'cluster' || (original?.contains.length ?? 0) > 0
   return cluster ? 'cluster' : goal.nodeKind === 'exam' || goal.examData ? 'assessment'
     : goal.nodeKind === 'memory' || isFlashcardDeckGoal(goal) ? 'memory'
-      : goal.tags?.some(tag => tag === 'motivation' || tag === 'orientation') ? 'motivation' : 'goal'
+      : isOrientationGoal(goal) ? 'motivation' : 'goal'
 }
 
 /** A unit's opening, by the backend's rule (`LearnerService.isOrientationGoal`): the semantic kind
