@@ -351,7 +351,7 @@ public class LandscapeService {
                                 resolveGoalApplicability(g),
                                 derivedJurisdictionsByGoalId.get(g.getId())));
                 gc.setSourceRef(g.getSourceRef());
-                gc.setResourceLinks(g.getResourceLinks());
+                gc.setResourceLinks(localizeResourceLinks(g.getResourceLinks(), english));
                 gc.setCompetencyRefs(g.getCompetencyRefs());
                 gc.setExtendedData(g.getExtendedData());
                 gc.setRelease(g.getRelease());
@@ -678,6 +678,45 @@ public class LandscapeService {
             return ref.substring(separatorIndex + 1);
         }
         return ref;
+    }
+
+    private static final List<String> LINK_TEXT_FIELDS = List.of("title", "description", "altText");
+
+    /**
+     * Resource links in the requested language, swapped like goal texts: in English the authored
+     * {@code titleEn}, {@code descriptionEn} and {@code altTextEn} take the place of the main
+     * fields where they exist. An image shows its English file ({@code urlEn}) only when that file
+     * carries its own curated {@code reviewStatusEn}, which then replaces {@code reviewStatus};
+     * otherwise the main file stays. The English fields themselves stay.
+     */
+    static List<Map<String, Object>> localizeResourceLinks(List<Map<String, Object>> links, boolean english) {
+        if (!english || links == null || links.isEmpty()) {
+            return links;
+        }
+        List<Map<String, Object>> localized = new ArrayList<>(links.size());
+        for (Map<String, Object> link : links) {
+            if (link == null) {
+                localized.add(null);
+                continue;
+            }
+            Map<String, Object> copy = null;
+            for (String field : LINK_TEXT_FIELDS) {
+                if (link.get(field + "En") instanceof String text && StringUtils.hasText(text)) {
+                    if (copy == null) copy = new LinkedHashMap<>(link);
+                    copy.put(field, text);
+                }
+            }
+            if ("image".equals(link.get("resourceType"))
+                    && link.get("urlEn") instanceof String url && StringUtils.hasText(url)
+                    && link.get("reviewStatusEn") instanceof String status
+                    && com.skillpilot.backend.api.GoalSourceLink.curatedImageStatus(status)) {
+                if (copy == null) copy = new LinkedHashMap<>(link);
+                copy.put("url", url);
+                copy.put("reviewStatus", status);
+            }
+            localized.add(copy == null ? link : copy);
+        }
+        return localized;
     }
 
     private ExamData localizeExamData(ExamData original, String lang) {

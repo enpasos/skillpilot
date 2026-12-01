@@ -1,6 +1,7 @@
 name: Claude Support Synthetic
 
 on:
+  workflow_call:
   workflow_dispatch:
     inputs:
       exercise_alert:
@@ -10,18 +11,8 @@ on:
         type: boolean
   schedule:
     - cron: '17 * * * *'
-  push:
-    branches: [ main ]
-    paths:
-      - '.nvmrc'
-      - '.github/workflows/claude-support-synthetic.yml'
-      - 'ai/claude/plugin/skillpilot-coach-v1/**'
-      - 'scripts/claude_support_synthetic.mjs'
-      - 'scripts/claude_support_synthetic.test.mjs'
-      - 'scripts/claude_direct_install_beta_release.mjs'
-      - 'scripts/generate_claude_plugin_publication.mjs'
-      - 'backend/src/main/resources/claude-plugin-publication/**'
   pull_request:
+    types: [opened, synchronize, reopened, edited]
     branches: [ main ]
     paths:
       - '.nvmrc'
@@ -37,7 +28,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event_name }}-${{ github.ref }}
+  group: claude-support-synthetic-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: false
 
 jobs:
@@ -63,7 +54,7 @@ jobs:
 
   live:
     name: Live Read-Only Synthetic
-    if: ${{ github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+    if: ${{ github.event.schedule == '17 * * * *' || github.event_name == 'workflow_dispatch' }}
     needs: unit
     runs-on: ubuntu-latest
     timeout-minutes: 5

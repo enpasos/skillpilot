@@ -1,24 +1,10 @@
 name: Canonical Chemistry Evidence Watch
 
 on:
+  workflow_call:
   workflow_dispatch:
-  schedule:
-    - cron: '47 5 * * *'
-  push:
-    branches: [ main ]
-    paths:
-      - '.github/workflows/canonical_chemistry_evidence_watch.yml'
-      - 'scripts/canonical_chemistry_evidence_watch.py'
-      - 'scripts/run_canonical_chemistry_evidence_watch.sh'
-      - 'curricula/DE/Gymnasium/provenance/chemistry-evidence-watch-manifest.json'
-      - 'curricula/DE/Gymnasium/provenance/chemistry-evidence-watch-baseline.json'
-      - 'curricula/DE/Gymnasium/provenance/chemistry-bundesland-rollout-tracker.json'
-      - 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json'
-      - 'curricula/DE/Gymnasium/input/**/source-extraction/*CHEM*.source-extraction.json'
-      - 'curricula/DE/Gymnasium/input/**/source-json/*CHEMIE*.json.snapshot'
-      - 'curricula/DE/Gymnasium/mapping/**/*canonical_chemistry*.json'
-      - 'curricula/DE/Gymnasium/composition-views/chemie/*.view.json'
   pull_request:
+    types: [opened, synchronize, reopened, edited]
     branches: [ main ]
     paths:
       - '.github/workflows/canonical_chemistry_evidence_watch.yml'
@@ -37,7 +23,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: canonical_chemistry_evidence_watch-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: true
 
 jobs:

@@ -49,6 +49,28 @@ class StagePlanRuntimeIndexTest {
         assertThatThrownBy(f::reader).hasMessageContaining("composition view 1.3");
     }
 
+    @ParameterizedTest
+    @ValueSource(strings = {"artifact-unit", "artifact-coverage", "source-unit", "source-coverage", "source-extension"})
+    void rejectsLearningUnitFieldsInTheArtifactAndInItsPinnedSource(String field, @TempDir Path root) throws Exception {
+        Fixture f = fixture(root);
+        var entry = objects(f.index().get("views")).getFirst();
+        var pinned = object(entry.get(field.startsWith("source") ? "source" : "artifact"));
+        String path = (String) pinned.get("path");
+        var view = read(root.resolve(path));
+        if (field.endsWith("unit")) {
+            objects(view.get("rootNodes")).getFirst().put("learningUnit",
+                    Map.of("promise", "p", "promiseEn", "p", "revision", "2026-12-01-v1"));
+        } else if (field.endsWith("coverage")) {
+            view.put("learningUnitCoverage", "partial");
+        } else {
+            objects(view.get("rootNodes")).getFirst().put("extension", Map.of("id", "a", "groupId", "g", "previouslyRegular", true));
+        }
+        write(root, path, view);
+        pinned.putAll(pin(root, path));
+        f.save();
+        assertThatThrownBy(f::reader).hasMessageContaining(field.startsWith("source") ? "stage-plan source" : "stage-plan artifact");
+    }
+
     @Test
     void nativePublicReaderSelectsAndMergesOneDeclaredPlan(@TempDir Path root) throws Exception {
         Fixture f = fixture(root);

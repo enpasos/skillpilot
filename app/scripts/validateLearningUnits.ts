@@ -1,10 +1,14 @@
 // SPDX-License-Identifier: Apache-2.0
 /**
  * Fail-closed check of the learning units authored in the canonical landscapes
- * (rules R1, R3, R4 and structure; see lib/learningUnitContracts.ts).
+ * (rules R1, R3, R4 and structure; see lib/learningUnitContracts.ts) and of the
+ * units declared on structure nodes of the views (composition view 1.4): the
+ * unchanged validator runs per view, per merged pair of course profiles and per
+ * stored extension choice, R4 counting the view's targets (lib/viewLearningUnits.ts).
  *
- *   tsx scripts/validateLearningUnits.ts
+ *   tsx scripts/validateLearningUnits.ts [--root <landscape-id> ...]
  *   tsx scripts/validateLearningUnits.ts --offered tmp/learning-units/offered-membership.json
+ *   tsx scripts/validateLearningUnits.ts --views <directory of *.view.json>
  *
  * Exit code 0: valid, 1: rule findings, 2: unreadable or malformed input.
  */
@@ -15,6 +19,8 @@ import {
   UnitGraph, validateLearningUnits, validateOfferedScopes,
   type OfferedMembershipClass, type UnitFinding, type UnitGraphLandscape,
 } from './lib/learningUnitContracts'
+import { checkViewLearningUnits } from './lib/viewLearningUnits'
+import type { SkillLandscape } from '../src/landscapeTypes'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 
@@ -27,14 +33,28 @@ function canonicalFiles(directory: string): string[] {
   }).sort()
 }
 
-interface Options { canonical: string; offered?: string }
+function viewFiles(directory: string): string[] {
+  if (!existsSync(directory)) return []
+  return readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
+    const path = resolve(directory, entry.name)
+    if (entry.isDirectory()) return viewFiles(path)
+    return entry.isFile() && /\.view\.json$/iu.test(entry.name) ? [path] : []
+  }).sort()
+}
+
+interface Options { canonical: string; offered?: string; views: string; roots: Set<string> }
 function parseArgs(args: string[]): Options {
-  const options: Options = { canonical: 'curricula/DE/Gymnasium/canonical' }
+  const options: Options = {
+    canonical: 'curricula/DE/Gymnasium/canonical', views: 'curricula/DE/Gymnasium/composition-views', roots: new Set(),
+  }
   for (let index = 0; index < args.length; index++) {
     const flag = args[index], value = args[index + 1]
-    if (!['--canonical', '--offered'].includes(flag)) throw new Error(`Unknown argument: ${flag}`)
+    if (!['--canonical', '--offered', '--views', '--root'].includes(flag)) throw new Error(`Unknown argument: ${flag}`)
     if (!value || value.startsWith('--')) throw new Error(`${flag} requires a value`)
-    options[flag.slice(2) as keyof Options] = value
+    if (flag === '--root') options.roots.add(value)
+    else if (flag === '--canonical') options.canonical = value
+    else if (flag === '--views') options.views = value
+    else options.offered = value
     index++
   }
   return options
@@ -61,14 +81,27 @@ async function offeredClasses(path: string): Promise<OfferedMembershipClass[]> {
 
 async function main(): Promise<number> {
   let landscapes: UnitGraphLandscape[], graph: UnitGraph, offered: OfferedMembershipClass[] | undefined
+  let views: Record<string, unknown>[], allLandscapes: UnitGraphLandscape[]
   try {
     const options = parseArgs(process.argv.slice(2))
+    views = viewFiles(resolve(root, options.views)).map((path) => JSON.parse(readFileSync(path, 'utf8')) as Record<string, unknown>)
     landscapes = canonicalFiles(resolve(root, options.canonical))
       .map((path) => JSON.parse(readFileSync(path, 'utf8')) as Partial<UnitGraphLandscape>)
       .filter((value): value is UnitGraphLandscape => typeof value.landscapeId === 'string' && Array.isArray(value.goals))
     if (landscapes.length === 0) throw new Error(`No canonical landscape under ${options.canonical}`)
     graph = new UnitGraph(landscapes)
+    allLandscapes = landscapes
     if (options.offered) offered = await offeredClasses(options.offered)
+    if (options.roots.size) {
+      // Retain every catalog in the reference graph; restrict only the units being evaluated.
+      landscapes = landscapes.filter(landscape => options.roots.has(landscape.landscapeId))
+      for (const id of options.roots) {
+        if (!landscapes.some(landscape => landscape.landscapeId === id)) throw new Error(`Unknown root landscape: ${id}`)
+      }
+      offered = offered?.filter(membership => options.roots.has(membership.landscapeId))
+      // The views of the evaluated roots only; their canonical references still resolve in every catalog.
+      views = views.filter((view) => options.roots.has(String(view.landscapeId)))
+    }
   } catch (error) {
     console.error(`invalid-input: ${error instanceof Error ? error.message : String(error)}`)
     return 2
@@ -78,6 +111,8 @@ async function main(): Promise<number> {
     reviewRecordExists: (path) => existsSync(resolve(root, path)),
   })
   const findings: UnitFinding[] = [...result.findings, ...(offered ? validateOfferedScopes(result.catalogs, graph, offered) : [])]
+  const canonicalByLandscape = new Map(allLandscapes.map((landscape) => [landscape.landscapeId, landscape as unknown as SkillLandscape]))
+  const viewCheck = checkViewLearningUnits(views, canonicalByLandscape, graph)
   for (const ledger of result.ledgers) {
     const open = ledger.unownedGoals
     console.log(`${ledger.landscapeId} (${ledger.completeness}): ${ledger.ownedGoals}/${ledger.atomicGoals} atomic goals owned;`
@@ -90,12 +125,25 @@ async function main(): Promise<number> {
           : `missing for ${unit.goalsWithoutReviewedCoverage.length} goal(s)`}`)
     }
   }
+  for (const configuration of viewCheck.configurations) {
+    const units = viewCheck.results.get(configuration.label)?.units ?? []
+    console.log(`view ${configuration.label} (${configuration.projection.coverage ?? 'partial'}): ${units.length} unit(s), `
+      + `${units.filter((unit) => unit.structurallyValid).length} valid, ${configuration.projection.goalIdsOutsideUnits.length} target(s) outside units`)
+  }
   for (const finding of findings) {
     console.error(`${finding.code} ${finding.landscapeId}${finding.unitId ? `/${finding.unitId}` : ''}: ${finding.message}`)
   }
+  for (const finding of viewCheck.viewFindings) {
+    console.error(`view rule ${finding.rule} ${finding.viewId}${finding.unitId ? `/${finding.unitId}` : ''}: ${finding.message}`)
+  }
+  for (const finding of viewCheck.unitFindings) {
+    console.error(`${finding.code} view ${finding.configuration}${finding.unitId ? `/${finding.unitId}` : ''}: ${finding.message}`)
+  }
+  const total = findings.length + viewCheck.viewFindings.length + viewCheck.unitFindings.length
   const offeredNote = offered ? `, ${offered.length} offered membership classes checked` : ''
-  console.log(`Learning-unit validation ${findings.length ? 'FAILED' : 'passed'}: ${landscapes.length} landscape(s), ${result.units.length} unit(s), ${findings.length} finding(s)${offeredNote}`)
-  return findings.length ? 1 : 0
+  const viewNote = `, ${viewCheck.configurations.length} view configuration(s) with declared units`
+  console.log(`Learning-unit validation ${total ? 'FAILED' : 'passed'}: ${landscapes.length} landscape(s), ${result.units.length} unit(s), ${total} finding(s)${offeredNote}${viewNote}`)
+  return total ? 1 : 0
 }
 
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {

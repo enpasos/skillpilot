@@ -10,7 +10,7 @@ import {
   requestCurrentGoalBookFeedbackBinding,
 } from '../utils/goalBookFeedback'
 import { LEARNER_COCKPIT_GOAL_FEEDBACK_NAVIGATION_STATE } from '../utils/goalFeedbackReturnNavigation'
-import { goalBookDefinitionByLandscapeId } from '../utils/goalBookPublicationRegistry'
+import { goalBookDefinitionByLandscapeId, goalBookDefinitionForLanguage } from '../utils/goalBookPublicationRegistry'
 
 const copy = {
   de: {
@@ -54,8 +54,9 @@ export const LearnerGoalFeedbackAction: React.FC<{ goal: FeedbackGoal }> = ({ go
   const abortControllerRef = useRef<AbortController | null>(null)
   const [busy, setBusy] = useState(false)
   const [failed, setFailed] = useState(false)
+  // Feedback goes to the edition the interface language opens.
   const definition = typeof goal.landscapeId === 'string'
-    ? goalBookDefinitionByLandscapeId(goal.landscapeId)
+    ? goalBookDefinitionForLanguage(goal.landscapeId, language === 'en' ? 'en' : 'de')
     : undefined
 
   useEffect(() => () => {

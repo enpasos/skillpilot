@@ -42,8 +42,9 @@ assert.equal(unavailable.GOAL_BOOK_INDEX_URL, '')
 
 for (const definition of publication.GOAL_BOOK_PUBLICATION_REGISTRY) {
   assert.equal(publication.goalBookDefinitionById(definition.bookId), definition)
-  assert.equal(publication.goalBookDefinitionByLandscapeId(definition.landscapeId), definition,
-    'the ordinary WebGUI retains its registered book definitions')
+  assert.equal(publication.goalBookDefinitionByLandscapeId(definition.landscapeId),
+    publication.GOAL_BOOK_PUBLICATION_REGISTRY.find(({ landscapeId }) => landscapeId === definition.landscapeId),
+    'the ordinary WebGUI retains its registered book definitions; a course in two languages resolves to its first edition')
   assert.match(publication.goalBookRoute(definition.bookId), /^\/lernzielbuch(?:\?book=|$)/u,
     'the ordinary WebGUI retains its public book routes')
 }
@@ -54,9 +55,13 @@ for (const input of ['', 'unknown-package-goal', ...publication.GOAL_BOOK_PUBLIC
     'package mode cannot resolve a repository book by ID')
   assert.equal(unavailable.goalBookDefinitionByLandscapeId(input), undefined,
     'package mode never fabricates a repository book definition')
+  assert.equal(unavailable.goalBookDefinitionForLanguage(input, 'de'), undefined,
+    'package mode offers no edition for an interface language')
   assert.throws(() => unavailable.goalBookRoute(input), /unavailable.*package-consumer/iu,
     'an accidental package-mode route call fails closed instead of navigating')
 }
+assert.deepEqual(unavailable.goalBookCourseTabs('de'), [], 'package mode lists no repository course tab')
+
 for (const builder of [unavailable.goalBookModelUrl, unavailable.goalBookPdfUrl, unavailable.goalBookRenderManifestUrl]) {
   for (const definition of [...publication.GOAL_BOOK_PUBLICATION_REGISTRY, undefined]) {
     assert.throws(() => Reflect.apply(builder, undefined, [definition]), /unavailable.*package-consumer/iu,

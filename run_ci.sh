@@ -253,6 +253,10 @@ run_curriculum_frontend_ci() {
   echo "--> Testing Exam Markdown Conventions"
   npm run test:exam-markdown
 
+  echo "--> Checking Formulas and Deck Pairs of Elements in Both Languages"
+  npm run test:two-languages
+  npm run check:two-languages
+
   echo "--> Running View-Filter Validation"
   npm run validate:view-filters
 
@@ -399,6 +403,7 @@ run_curriculum_schema_ci() {
   SKILLPILOT_FULL_PACKAGE_CONFORMANCE=false \
     bash scripts/run_curriculum_release_model_conformance.sh
   python3 -B scripts/test_memory_deck_schema.py
+  python3 -B scripts/test_package_language_fields.py
   python3 scripts/validate_schemas.py
   echo "--> Validating Curriculum Goal IDs (UUIDs)"
   python3 scripts/validate_goal_ids_uuid.py

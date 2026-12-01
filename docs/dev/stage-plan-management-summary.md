@@ -21,6 +21,108 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 1. Dezember 2026, 05:42 MEZ – Einheiten in Sichten: Kompositionssicht 1.4
+
+Der Product Owner hat am 30. November 2026 entschieden, dass Einheiten zum hessischen Kurs gehören und die Ziele gemeinsam bleiben (Entscheidung 1 in #285). Dieses Paket baut den Vertrag dafür: Eine Sicht erklärt eine Einheit auf einem `structure`-Knoten mit `learningUnit {promise, promiseEn, revision}`, die Wurzel nennt `learningUnitCoverage`. Alles andere wird aus der Sicht gelesen, nichts doppelt gespeichert. Noch erklärt keine hessische Sicht eine Einheit; das folgt mit den 13 Einheiten des Physikpiloten E.1 bis E.3.
+
+**Was gebaut ist.**
+- **Eine Projektion für alle Leser:** `compositionViewUnits.ts` macht aus einer Sicht das Kursmodell, wie der Kurs Lineare Algebra es aus `programUnits` liest; der unveränderte Einheitenvalidator (E1 bis E4, R1, R3, R4, `LU-E2`) prüft es je Sicht, je zusammengeführtem GK/LK-Paar und je gespeicherter Erweiterungswahl.
+- **Vier Regeln** in `validate:composition-views` und beim Laden im Backend (CPV-012 bis CPV-017): zusammenhängend, ein Einstieg als erstes Kind, ein Platz je Ziel, eine Familie je Fach und Land.
+- **Lernkarte, Baum und Reihenfolgebericht** lesen die erklärten Einheiten; das Backend (`DeclaredCourseUnits`) liest die Sicht als zweite Quelle, der Coach bekommt den erklärten Einstieg.
+- **Ablehnungen nach Entscheidung 2:** Pakete, das DPK, FWU-OWL (beide Rückleser), das Stufenplanwerkzeug und der Sichteneditor lehnen Format 1.4 sichtbar ab.
+
+**Verhaltensänderungen.** GK- und LK-Sichten, deren Einheiten sich widersprechen, werden beim Zusammenführen abgelehnt statt still verdoppelt. Die Einstiegsprüfung des Backends läuft im Repository-Modus; der Paketmodus lehnt 1.4 ohnehin ab.
+
+**Nachweise.** Gebaut von Opus. Codex hat dreimal unabhängig geprüft: erst „überarbeiten“, dann zweimal „mit Änderungen übernehmen“; alle Befunde sind geschlossen bis auf einen Randfall, der nur in künstlichen Beispielen auftritt: Vorbereitungen, die nur in einer Erweiterung liegen, beim Zusammenführen von GK und LK in dieser Erweiterung halten ([Issue #288](https://github.com/enpasos/skillpilot/issues/288)). Alle 380 bisherigen Karten und Bäume sind bytegleich, die 387 Sichten des Katalogs haben 0 Fehler.
+
+**Integration offen.** [PR #292](https://github.com/enpasos/skillpilot/pull/292).
+
+## 1. Dezember 2026, 05:29 MEZ – Kürzere CI, Schritt 2: die Fokusstufe im Schattenbetrieb
+
+Der Product Owner hat die zweistufige CI am 30. November 2026 begrüßt und die offenen Punkte freigegeben. Schritt 1 (#284) entfernte doppelte Backend-Läufe und verkleinerte Checkouts. Dieser Schritt baut die beiden Stufen, schaltet sie aber noch nicht scharf.
+
+**Was gebaut ist.**
+- **Fokusstufe** (`ci-focus.yml`): Mathematik und Physik in allen hessischen Sichten, der Kurs Lineare Algebra und deren Lernweg in Backend, Cockpit, Lernkarte, Lernzielbuch und Claude-Anbindung, bei jedem PR. Ziel: unter 15 Minuten.
+- **Pfadwahl** (`ci-route.yml`, `scripts/ci_route.py`): Ein anderes Land, Fach, ein weiterer Anbieter oder ein Paketvertrag bringt die zugehörigen Jobs in den PR; nicht eindeutig zuordenbare Änderungen lösen den Vollweg aus.
+- **Vollbericht auf `main`:** nach jedem Push und täglich um 02:11 UTC, mit den Spezialworkflows als aufgerufene Teile.
+
+**Schattenbetrieb.** Solange die Repository-Variable `HESSEN_FOCUS_CI_ENABLED` nicht `true` ist, laufen bei PRs dieselben Checks wie bisher, die Fokusstufe läuft nur daneben und misst. Erst der Product Owner setzt die Variable, nach Sichtung der Einzelliste (437 Schritte aus zehn Workflows, je Schritt der neue Platz). Danach blockieren 278 Schritte einen PR nur noch, wenn er ihre Pfade ändert; Fehler außerhalb des Fokus zeigt sonst der Vollbericht nach dem Merge oder der nächste Nachtlauf.
+
+**Nachweise.** Gebaut von Codex (Commit `e8bac8a3a2`, unverändert übernommen). Lokal bestehen `test_ci_route.py` (6 Tests) und die Workflow-Tests `ci_tiers`, `plugin_ci_workflows` und `oauth_client_auth_ci` (29 von 29); alle 16 Workflows sind gültiges YAML. Die Laufzeit der Fokusstufe auf GitHub misst erst der Schattenlauf.
+
+**Integration offen.** [PR #290](https://github.com/enpasos/skillpilot/pull/290).
+
+## 1. Dezember 2026, 05:26 MEZ – Ein Kurs in zwei Sprachen, Paket D: das Lernzielbuch der Linearen Algebra in zwei Ausgaben
+
+Der Product Owner will die Lineare Algebra als einen Kurs in zwei Sprachen, wie die Gymnasialfächer, mit einem deutschen Lernzielbuch (30. November 2026). Dieses Paket gibt dem Buch zwei Ausgaben; der deutsche Text selbst folgt in einem eigenen Paket.
+
+**Was gebaut ist.**
+- **Sprache der Ausgabe:** Eine Unit-Chapters-Konfiguration nennt ihre Sprache (`language`). Die englische Ausgabe liest die `*En`-Felder, die deutsche die Hauptfelder; beide drucken dieselben Ziele in derselben Reihenfolge, gebunden an denselben Ziel-Fingerprint.
+- **Die deutsche Ausgabe** (`us-linear-algebra-mit-1806-aligned-de`, „Lineare Algebra · angelehnt an MIT 18.06 (MIT OpenCourseWare)“) wird gebaut und geprüft, ist aber nicht gelistet, bis der Kurs auf Deutsch umgestellt ist. Das Titelblatt druckt den freigegebenen Hinweis, der Prof. Gilbert Strang und die Lizenz CC BY-NC-SA 4.0 der verlinkten MIT-Vorlesungen nennt; diese tragen ihre Sprache (`lang`).
+- **Bilder:** Das Buch folgt der Regel aus #286: Die englische Datei eines Bildes hat einen eigenen QS-Eintrag (`language: "en"`) und wird nur über ihn gedruckt, öffentlich nur, wenn er freigegeben ist; sonst bleibt das Hauptbild.
+- **Unveränderte Bücher behalten ihre Bytes:** Unterscheidet sich ein neues PDF nur im Erzeugungszeitpunkt, übernimmt der Build die veröffentlichten Bytes.
+
+**Nachweise.** Gebaut von Opus. Eine unabhängige Codex-Prüfung urteilte „mit Änderungen übernehmen“; alle sechs Befunde sind umgesetzt. In der Prüfung blieben das englische Buchmodell und die fünf Gymnasialbücher bytegleich. Beim Zusammenführen mit #286 entfiel der eigene QS-Schlüssel je Bild-URL zugunsten der gemergten Regel je Sprache; danach bestehen lokal die Typprüfung und die Modell-, Renderer-, Laufzeit- und Oberflächentests des Buchs, den vollständigen Buchbau prüft die CI.
+
+**Integration offen.** [PR #289](https://github.com/enpasos/skillpilot/pull/289).
+
+## 1. Dezember 2026, 00:16 MEZ – Kurs Lineare Algebra: Teil I nach der deutschen Prüfung im Englischen berichtigt
+
+Die unabhängige Prüfung des deutschen Teils I (Codex, 30. November 2026) fand inhaltliche Fehler, die in beiden Sprachen standen. Damit beide Sprachen dasselbe sagen, berichtigt dieses Paket das englische Original; die deutsche Fassung übernimmt den berichtigten Text später in ihre `*En`-Felder.
+
+**Entscheidungen.**
+- **Inhalt:** 59 Kursfelder und 6 Kartenseiten, unter anderem: U6 bestimmt die Dimension mit der Zahl der Pivots von $U$, die Basis des Spaltenraums kommt aus der Ausgangsmatrix; U6b unterscheidet Spannbaum, Kreise und den Kreisraum der Dimension zwei; LDU verlangt Pivots ungleich null; die Reihenfolge der Zeilenvertauschungen in $PA = LU$; Gauß-Jordan verlangt eine invertierbare Matrix; Unterräume sind nicht leer.
+- **Bewertung:** Gesamtpunkte, Bestehensgrenzen und Gewichte bleiben. Zwei Schritte bewerten anders: U6 `colbasis-dimension` nimmt auch das Zählen der Pivotspalten von $U$ an; U6b `kcl-backward` nimmt anders normierte Maschenströme mit demselben Kantenstromvektor an. Die Qualitätskarten von U1 bis U6b und Teil I vermerken alte und neue Zeilen; in U6 bleibt die Erprobung „Basis aus $U$“ mit 16 von 20 Punkten ein Nichtbestehen.
+
+**Nachweise.** Gebaut von Opus nach Codex' Befunden und der berichtigten deutschen Fassung. Die Formeln jedes englischen Texts gleichen denen der deutschen Fassung (1.050 Paare, 0 Abweichungen). Es bestehen `validate_schemas.py`, `check_course_formulas.py`, `check_exam_pass_marks.py`, `test:learning-unit-contracts`, der Lernzielbuch-Modelltest, `test:course-formula-rendering` und die Bild-Asset-Prüfung.
+
+**Integration offen.** [PR #287](https://github.com/enpasos/skillpilot/pull/287).
+
+## 1. Dezember 2026, 00:12 MEZ – Ein Kurs in zwei Sprachen, Paket B: der Coach bekommt den Text der Sitzungssprache
+
+Der Product Owner wünschte am 30. November 2026 eine echt deutschsprachige Fassung des Kurses Lineare Algebra und entschied: ein Kurs in zwei Sprachen wie die Gymnasialfächer (Deutsch in den Hauptfeldern, Englisch in den `*En`-Feldern), deutsche Bilder, „du“, und in jedem Fach bekommt der Coach den verfassten Text der Sitzungssprache, wo es ihn gibt. Dieses Paket baut die Plattform dafür; der Kurs selbst ändert sich hier noch nicht.
+
+**Entscheidungen.**
+- **Coach in der Sitzungssprache:** Eine englische Sitzung bekommt die `*En`-Felder (Ziel, Grenze, Plan, Navigation, Bilder, Prüfungsaufgabe, Lösung, Bewertungsschritte, Verified Recall), sonst das Hauptfeld; eine deutsche Sitzung die Hauptfelder. In Hessen bekommen englische Sitzungen damit 1.679 Zieltitel, 1.680 Beschreibungen und 169 Aufgaben aus den vorhandenen englischen Feldern, statt dass der Coach übersetzt. Der Prüfungskontext hat ein Feld `task` statt `taskDe`/`taskEn`; kein veröffentlichtes Plugin hängt davon ab.
+- **Neue Felder:** Bewertungsschritte `descriptionEn`; Links `titleEn`, `descriptionEn`, `altTextEn`, für Bilder `urlEn`. Ein englisches Bild wird nur mit eigener Freigabe gezeigt.
+- **Pakete:** Das Paketformat lehnt Landschaften mit diesen Feldern vorerst mit klarer Meldung ab (Entscheidung 2 vom 30. November); der verlustfreie Nachfolger muss sie tragen.
+- **Zwei-Sprachen-Prüfung:** `check:two-languages` vergleicht die Formeln beider Sprachen und die Kartenpaare; sie blockiert nur Landschaften, die das erklären, und berichtet sonst. Gymnasium Mathematik und Physik heute: 26 von 214 Prüfungen, 8 von 122 Zieltexten, 14 von 162 Karten mit Abweichungen.
+
+**Nachweise.** Gebaut von Opus nach Fables Konzept; eine unabhängige Codex-Prüfung verlangte sechs Änderungen, alle eingearbeitet. Es bestehen 2.194 Backend-Tests, `test:two-languages` mit Negativtests, `test:learning-unit-contracts`, der Lernzielbuch-Modelltest, die Bild-Asset-Prüfung, `validate_schemas.py` und die Paketprüfungen.
+
+**Integration offen.** [PR #286](https://github.com/enpasos/skillpilot/pull/286).
+
+## 30. November 2026, 23:53 MEZ – Hessen auf das Niveau des Kurses: Entscheidungen und zielweise gelesene W1-Belege
+
+Der Product Owner will Hessen Mathematik und Physik „in jeder Hinsicht“ auf das Niveau des Kurses Lineare Algebra bringen und hat am 30. November 2026 um etwa 22:45 MEZ alle offenen Punkte freigegeben. Fable 5.2 hat die Lücke gemessen: Der Kurs hat 21 erklärte Einheiten, die alle 189 Ziele besitzen; Hessen hat drei kanonische Einheiten mit 13 Zielen, die Karte zeigt davon eine; gebraucht werden etwa 260 Einheiten mit etwa 250 Einstiegen.
+
+**Entscheidungen.**
+1. **Einheiten gehören zum hessischen Kurs, Ziele bleiben gemeinsam.** Eine Einheit wird in der hessischen Sicht erklärt, nicht im gemeinsamen Katalog; das ändert den Satz vom 14. November, nach dem Fach-Einheiten in jedem Land gelten. Der Vertrag dafür folgt als eigenes Paket.
+2. **Alte Paketformate lehnen Sichten mit Einheiten oder Erweiterungen vorerst ab;** der verlustfreie Nachfolger kommt, wenn ein Paketnutzer ihn braucht (für Mathematik vor deren Einheiten).
+3. **Nach dem Pilot Physik E.1 bis E.3** folgt die Qualifikationsphase beider Fächer, die Unterstufe zuletzt.
+4. **G8 bekommt keine eigene Einheitenarbeit.**
+5. **Die W1-Belege werden zielweise gelesen,** wie die eingefrorene Registry V9 (dieses Paket).
+
+**Was gebaut ist.** `testPhysicsGoalBookInputs.ts` vergleicht keine ganzen Dateien mehr mit den Belegen der Vektorleiter vom 28. November. Ein eingefrorener Index (3.534 Digests: 877 Physik-, 1.317 Mathematik- und 877 Ledger-Zeilen, 239 bewertete Aufgaben, 224 Vorbereitungs-Pins; Einfrierstand `6b09e53522`) trägt den Beweis Ziel für Ziel: Ein geändertes gewöhnliches Ziel verlässt den Beweis, eine geänderte bewertete Aufgabe braucht einen Zeiger auf einen Nachfolgebeleg genau dieses Übergangs, neue Ziele, Aufgaben und Platzierungen sind frei. Belege, Registry V9 und alle versiegelten Dateien sind unverändert. Die Liste der geänderten Zusicherungen steht im PR.
+
+**Nachweise.** Gebaut von Opus nach Fables Spezifikation; eine unabhängige Codex-Prüfung verlangte Änderungen (Nachfolgebeleg genau dieses Übergangs, Zeugenkanten, Normalisierungsdrift, zwei Prüfprogramme mit Live-Hashes), alle eingearbeitet. `testPhysicsGoalBookInputs.ts` besteht mit allen Kontrollen, darunter ein neues Physik-Ziel mit Aufgabe und Platzierung. Offen und vorgemerkt: Die 51 CQR-104-Kennzahlen der Unterstufen-Routen bleiben an den Beleg gebunden; das betrifft erst neue Unterstufenziele.
+
+**Integration offen.** [PR #285](https://github.com/enpasos/skillpilot/pull/285).
+
+## 30. November 2026, 23:28 MEZ – Kürzere CI, Schritt 1: jeder Backend-Fall einmal, kleinere Checkouts
+
+Der Product Owner hat die zweistufige CI am 30. November 2026 begrüßt („klingt sehr gut“) und die offenen Punkte freigegeben. Dieser erste Schritt entfernt keine Prüfung: Er beschleunigt den heutigen vollständigen Lauf. Die zwei Stufen selbst (Fokus blockiert, Rest nachts) folgen als eigener PR mit der konkreten Liste für den Product Owner; erst er schaltet sie ein.
+
+Die Abschlüsse von #282 sind in diesem PR nachgetragen.
+
+**Entscheidungen.**
+- **Jeder Backend-Fall einmal:** Der große Backend-Lauf und der eigenständige Assessment-Lauf führten 539 identische Fälle doppelt aus. Eine Aufteilung (`backend/backend-assessment-tests.tsv`, geprüft von `scripts/verify_backend_test_partition.py`) ordnet jeden der 3.274 Fälle genau einem Lauf zu; PostgreSQL- und Browserfälle behalten ihre eigene Umgebung.
+- **Kleinere Checkouts:** Vier Jobs holen nur noch, was ihre Prüfungen lesen, statt 43 GiB.
+
+**Nachweise.** Gebaut von Codex (Pakete A1 und A3 vom 27. November, auf den aktuellen Stand gebracht). Lokal bestanden 58 ausgeführte Stichproben aus beiden Teilen, die Produktprüfungen der vier verkleinerten Checkouts, Actionlint, elf Workflowprüfungen, sieben Prüfungen der Plattenreserve und 27 Prüfungen des Gradle-Aufrufs. Die Zeitersparnis misst der gehostete Lauf dieses PR.
+
+**Integration offen.** [PR #284](https://github.com/enpasos/skillpilot/pull/284).
+
 ## 30. November 2026, 22:50 MEZ – Lernkarte und Baum: das Zeichen eines offenen Ziels zeigt, was zu tun ist
 
 Der Product Owner fragte, ob Zielarten Icons bekommen sollen, weil die Art bisher nur in einer zarten grauen Unterzeile stand. Fable 5.2 schlug vor, kein zusätzliches Icon einzuführen, sondern das vorhandene Standzeichen offener Ziele die Art zeigen zu lassen; der Product Owner hat die offenen Punkte am 30. November 2026 pauschal freigegeben.
@@ -45,7 +147,7 @@ Die Abschlüsse von #272 und #275 bis #281 sind in diesem PR nachgetragen.
 
 **Nachweise.** Es bestehen `testGoalBookUnitChaptersModel.ts` (mit dem ausgelieferten Kurs), `testDeployGoalVisualizations.ts` (113 verlinkte Kursbilder), `check_exam_pass_marks.py` und `check_course_formulas.py`. Eine erzwungene Verschränkung reproduziert den CI-Fehler genau (Plan ungültig mit `personalization-root-unknown`); mit der Korrektur bestand der Test zehn von zehn frischen Läufen.
 
-**Integration offen.** [PR #282](https://github.com/enpasos/skillpilot/pull/282).
+**Integration abgeschlossen.** [PR #282](https://github.com/enpasos/skillpilot/pull/282) kam am 30. November 2026 um 22:16 MEZ über den Merge-Commit `6b09e53522` auf `main`; der PR-Stand `19ffc57c0f` ist darin enthalten. Die PR-CI bestand mit 24 Prüfungen, eine optionale wurde übersprungen; `backend-ci` bestand ohne Neustart. Der vollständige Lauf auf `main` auf `6b09e53522` bestand um 23:24 MEZ mit 14 von 14 Jobs ([Lauf 46515060089](https://github.com/enpasos/skillpilot/actions/runs/46515060089)).
 
 ## 30. November 2026, 16:54 MEZ – Die Reihenfolge einer Fläche: eine Regel für Daten, Lernkarte und Lernzielbuch
 

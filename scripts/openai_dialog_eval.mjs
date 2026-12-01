@@ -47,10 +47,11 @@ export function validateConfig(config, now = new Date(), { requireCurrentPricing
 
 /** Reserve BEFORE requests; ambiguous failures keep their full reservation. No paid retries. */
 export class ResponsesClient {
-  constructor({ apiKey, config, fetchImpl = fetch }) {
+  // `now` exists for tests only; a real run checks the price verification against the current date.
+  constructor({ apiKey, config, fetchImpl = fetch, now = new Date() }) {
     assert.ok(typeof apiKey === 'string' && apiKey.trim(), 'OPENAI_EVAL_API_KEY is missing; no API tests executed')
     this.apiKey = apiKey
-    this.config = validateConfig(config)
+    this.config = validateConfig(config, now)
     this.fetchImpl = fetchImpl
     this.usage = { requests: 0, inputTokens: 0, outputTokens: 0, estimatedUsd: 0, requestsWithUncertainUsage: 0 }
     this.requests = []

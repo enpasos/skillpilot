@@ -59,7 +59,11 @@ public class RepositoryCurriculumConfiguration {
                 }
                 return graph;
             }
-        });
+        }, () -> landscapeService.getAll().stream().flatMap(landscape -> landscape.getGoals() == null ? java.util.stream.Stream.empty()
+                : landscape.getGoals().stream())
+                .filter(com.skillpilot.backend.completion.CompletionProfileCompiler::isOrientation)
+                .map(com.skillpilot.backend.landscape.LearningGoal::getId)
+                .collect(java.util.stream.Collectors.toUnmodifiableSet()));
     }
 
     @Bean

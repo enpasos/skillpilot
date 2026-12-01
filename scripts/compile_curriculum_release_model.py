@@ -36,7 +36,7 @@ import curriculum_package_completion_contracts as completion_contracts
 import curriculum_learning_units as learning_units
 import curriculum_package_learning_unit_contracts as learning_unit_contracts
 import curriculum_package_v13_contracts as v13_contracts
-from legacy_composition_view import has_extension_declarations
+from legacy_composition_view import has_extension_declarations, unsupported_view_format
 from curriculum_assessment_materials import validate_static_assessment_svg
 from semantic_kind_ledger_contracts import semantic_kind_ledger_schema_path
 from prerequisite_reduction_semantic_kind import (
@@ -198,6 +198,47 @@ def build_runtime_scope_contract(
 
     offered_scopes.sort(key=lambda offering: offering["offeringId"])
     return scope_dimensions, offered_scopes
+
+
+# The English editions of link texts, of an image file and of a rubric step text
+# (landscape runtime schema, 30 November 2026). The compiled-landscape contracts of
+# packages 1.0 to 1.3 close their link and rubric-step definitions without them, so
+# they cannot carry them; the lossless package successor must (AGENTS.md).
+UNTRANSPORTABLE_LINK_LANGUAGE_FIELDS = ("titleEn", "descriptionEn", "altTextEn", "urlEn", "reviewStatusEn")
+UNTRANSPORTABLE_STEP_LANGUAGE_FIELDS = ("descriptionEn",)
+
+
+def refuse_untransportable_language_fields(landscape: Mapping[str, Any], source: str) -> None:
+    """Refuse, before any projection, a landscape whose English link or rubric fields
+    this package format would have to drop or fail on deep in schema validation."""
+    landscape_id = landscape.get("landscapeId")
+    for goal in landscape.get("goals") or []:
+        if not isinstance(goal, Mapping):
+            continue
+        goal_id = goal.get("id")
+        for index, link in enumerate(goal.get("resourceLinks") or []):
+            if not isinstance(link, Mapping):
+                continue
+            for field in UNTRANSPORTABLE_LINK_LANGUAGE_FIELDS:
+                if field in link:
+                    raise CompilationError(
+                        f"Landscape {landscape_id} ({source}): goal {goal_id} resource link {index} carries "
+                        f"{field}; this curriculum package format cannot carry the English fields of links "
+                        "or rubric steps. The lossless package successor must carry them first."
+                    )
+        exam = goal.get("examData")
+        steps = exam.get("scoring", {}).get("steps") if isinstance(exam, Mapping) and isinstance(
+            exam.get("scoring"), Mapping) else None
+        for step in steps or []:
+            if not isinstance(step, Mapping):
+                continue
+            for field in UNTRANSPORTABLE_STEP_LANGUAGE_FIELDS:
+                if field in step:
+                    raise CompilationError(
+                        f"Landscape {landscape_id} ({source}): goal {goal_id} rubric step {step.get('id')} "
+                        f"carries {field}; this curriculum package format cannot carry the English fields of "
+                        "links or rubric steps. The lossless package successor must carry them first."
+                    )
 
 
 def validate_json_scalars(value: Any, source: str) -> None:
@@ -1127,7 +1168,7 @@ def compile_composition_view(value: dict[str, Any], locale: str, context: str,
     provenance remains source-bound; planning pairs remain runtime content.
     """
     if has_extension_declarations(value):
-        raise CompilationError(f"{context}: composition view format 1.3 is unsupported by the selected DPK profile; refusing downgrade")
+        raise CompilationError(f"{context}: composition view format {unsupported_view_format(value)} is unsupported by the selected DPK profile; refusing downgrade")
     partial = value.get("$schema") == v13_contracts.SOURCE_VIEW_SCHEMA_ID and value.get("viewFormatVersion") == "1.2"
     if not (allow_partial_order and partial) and (value.get("$schema", SCHEMA_IDS["composition-view"]) != SCHEMA_IDS["composition-view"]
             or value.get("viewFormatVersion", "1.0") != "1.0"):
@@ -2980,6 +3021,7 @@ def compile_model(profile_path: Path, output_root: Path) -> dict[str, Any]:
     source_landscape = load_json(source_landscape_path)
     if not isinstance(source_landscape, dict):
         raise CompilationError("Canonical landscape must be an object")
+    refuse_untransportable_language_fields(source_landscape, profile["canonicalLandscape"]["sourcePath"])
     if source_landscape.get("landscapeId") != profile["canonicalLandscape"]["landscapeId"]:
         raise CompilationError("Canonical landscape identity does not match build profile")
     if source_landscape.get("subject") != package["subject"]:

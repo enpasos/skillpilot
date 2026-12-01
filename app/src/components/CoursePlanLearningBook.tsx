@@ -1,7 +1,7 @@
 import React, { useMemo, useState } from 'react'
 
 import type { UiGoal } from '../goalTypes'
-import { goalBookDefinitionByLandscapeId, goalBookRoute } from '../utils/goalBookPublicationRegistry'
+import { goalBookDefinitionForLanguage, goalBookRoute } from '../utils/goalBookPublicationRegistry'
 import { isFlashcardDeckGoal } from '../utils/srsTags'
 import { InlineMathText } from './InlineMathText'
 
@@ -39,7 +39,8 @@ export const CoursePlanLearningBook: React.FC<CoursePlanLearningBookProps> = ({ 
   }, [de, goals, onlyUnplanned, options, plannedGoalIds, query, unplanned])
   const selected = matches.find(({ goal }) => goal.id === selectedId) ?? matches[0]
   const selectedGoal = selected ? goals.get(selected.goal.id) : undefined
-  const definition = selectedGoal?.landscapeId ? goalBookDefinitionByLandscapeId(selectedGoal.landscapeId) : undefined
+  // A course in two languages opens the edition of the interface language.
+  const definition = selectedGoal?.landscapeId ? goalBookDefinitionForLanguage(selectedGoal.landscapeId, language) : undefined
   const ordinaryAtom = selectedGoal?.semanticKind === 'curricularAtomic'
     || (selectedGoal?.semanticKind === undefined && selectedGoal?.type === 'atomic'
       && selectedGoal.nodeKind === 'tutor' && !selectedGoal.examData

@@ -349,7 +349,7 @@ class ClaudeV1CoachContextProjectorTest {
                         LearnerPlanTodayStatusFixtures.unevaluableSubject(
                                 "private-invalid", "Private invalid subject", false, false)));
         when(toolFacade.getLearnerState("internal-learner")).thenReturn(state);
-        when(stateProjection.project(state)).thenReturn(state);
+        when(stateProjection.project(org.mockito.ArgumentMatchers.eq(state), org.mockito.ArgumentMatchers.any())).thenReturn(state);
         when(toolFacade.getPersonalizationPlan("internal-learner"))
                 .thenReturn(PersonalizationPlan.complete(List.of()));
         when(toolFacade.getLearningPlanTodayStatus("internal-learner", "de")).thenReturn(today);
@@ -477,7 +477,7 @@ class ClaudeV1CoachContextProjectorTest {
         ClaudeV1CoachContextProjector projector = new ClaudeV1CoachContextProjector(stateProjection, facade);
         UnifiedLearnerStateResponse state = state(null, List.of(goal("tomorrows-goal", List.of())), "setActiveGoal");
         when(facade.getLearnerState("learner")).thenReturn(state);
-        when(stateProjection.project(state)).thenReturn(state);
+        when(stateProjection.project(org.mockito.ArgumentMatchers.eq(state), org.mockito.ArgumentMatchers.any())).thenReturn(state);
         when(facade.getPersonalizationPlan("learner")).thenReturn(PersonalizationPlan.complete(List.of()));
         when(facade.getLearningPlanTodayStatus("learner", "de")).thenReturn(dailyStatus(true, false, 0, 0, 0));
 
@@ -659,7 +659,7 @@ class ClaudeV1CoachContextProjectorTest {
         ClaudeV1CoachContextProjector projector = new ClaudeV1CoachContextProjector(stateProjection, facade);
         UnifiedLearnerStateResponse state = state(null, List.of(goal("regular-goal", List.of())), "setActiveGoal");
         when(facade.getLearnerState("learner")).thenReturn(state);
-        when(stateProjection.project(state)).thenReturn(state);
+        when(stateProjection.project(org.mockito.ArgumentMatchers.eq(state), org.mockito.ArgumentMatchers.any())).thenReturn(state);
         when(facade.getPersonalizationPlan("learner")).thenReturn(PersonalizationPlan.complete(List.of()));
         when(facade.getLearningPlanTodayStatus("learner", "de")).thenReturn(dailyStatus(false, false, 2, 0, 0));
 
@@ -695,7 +695,7 @@ class ClaudeV1CoachContextProjectorTest {
         FrontierGoal activeGoal = orientationGoal();
         UnifiedLearnerStateResponse state = stateWithActiveGoal(activeGoal);
         when(toolFacade.getLearnerState("internal-learner")).thenReturn(state);
-        when(stateProjection.project(state)).thenReturn(state);
+        when(stateProjection.project(org.mockito.ArgumentMatchers.eq(state), org.mockito.ArgumentMatchers.any())).thenReturn(state);
         when(toolFacade.getPersonalizationPlan("internal-learner"))
                 .thenReturn(PersonalizationPlan.complete(List.of()));
         when(toolFacade.getOrientationOutlook("internal-learner", "de")).thenReturn(null);
@@ -725,7 +725,7 @@ class ClaudeV1CoachContextProjectorTest {
                                 "internal-goal-id", "Funkwellen untersuchen")),
                         List.of("internal-transition-goal"))));
         when(toolFacade.getLearnerState("internal-learner")).thenReturn(state);
-        when(stateProjection.project(state)).thenReturn(state);
+        when(stateProjection.project(org.mockito.ArgumentMatchers.eq(state), org.mockito.ArgumentMatchers.any())).thenReturn(state);
         when(toolFacade.getPersonalizationPlan("internal-learner"))
                 .thenReturn(PersonalizationPlan.complete(List.of()));
         when(toolFacade.getOrientationOutlook("internal-learner", "de")).thenReturn(outlook);
@@ -764,7 +764,7 @@ class ClaudeV1CoachContextProjectorTest {
                 List.of(backendSelected, competingA, competingB),
                 "teachActiveGoal");
         when(toolFacade.getLearnerState("internal-learner")).thenReturn(state);
-        when(stateProjection.project(state)).thenReturn(state);
+        when(stateProjection.project(org.mockito.ArgumentMatchers.eq(state), org.mockito.ArgumentMatchers.any())).thenReturn(state);
         when(toolFacade.getPersonalizationPlan("internal-learner"))
                 .thenReturn(PersonalizationPlan.complete(List.of()));
 
@@ -795,7 +795,7 @@ class ClaudeV1CoachContextProjectorTest {
                 List.of(candidateA, candidateB),
                 "setActiveGoal");
         when(toolFacade.getLearnerState("internal-learner")).thenReturn(state);
-        when(stateProjection.project(state)).thenReturn(state);
+        when(stateProjection.project(org.mockito.ArgumentMatchers.eq(state), org.mockito.ArgumentMatchers.any())).thenReturn(state);
         when(toolFacade.getPersonalizationPlan("internal-learner"))
                 .thenReturn(PersonalizationPlan.complete(List.of()));
 
@@ -845,7 +845,7 @@ class ClaudeV1CoachContextProjectorTest {
                 activeGoal,
                 null);
         when(toolFacade.getLearnerState("internal-learner")).thenReturn(rawState);
-        when(stateProjection.project(rawState)).thenReturn(rawState);
+        when(stateProjection.project(org.mockito.ArgumentMatchers.eq(rawState), org.mockito.ArgumentMatchers.any())).thenReturn(rawState);
         when(toolFacade.getPersonalizationPlan("internal-learner"))
                 .thenReturn(PersonalizationPlan.complete(List.of()));
 
@@ -894,7 +894,7 @@ class ClaudeV1CoachContextProjectorTest {
                 activeGoal,
                 null);
         when(toolFacade.getLearnerState("internal-learner")).thenReturn(rawState);
-        when(stateProjection.project(rawState)).thenReturn(rawState);
+        when(stateProjection.project(org.mockito.ArgumentMatchers.eq(rawState), org.mockito.ArgumentMatchers.any())).thenReturn(rawState);
         when(toolFacade.getPersonalizationPlan("internal-learner"))
                 .thenReturn(PersonalizationPlan.complete(List.of()));
         when(toolFacade.showGoalVisualizationsInChat("internal-learner")).thenReturn(true);

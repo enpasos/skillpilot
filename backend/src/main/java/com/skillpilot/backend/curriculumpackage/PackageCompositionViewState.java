@@ -309,7 +309,8 @@ public final class PackageCompositionViewState {
         }
         CurriculumPackageJson.requirePackageViewFormat(
                 document.get("viewFormatVersion"), document.get("$schema"),
-                document.containsKey("electionGroups") || document.containsKey("historicalAssessmentPlacements"));
+                document.containsKey("electionGroups") || document.containsKey("historicalAssessmentPlacements")
+                        || com.skillpilot.backend.composition.CompositionViewUnits.carriesUnitFields(document));
         requireExactText(document, "viewId", descriptor.viewId(), descriptor.viewId());
         requireExactText(document, "landscapeId", descriptor.landscapeId(), descriptor.viewId());
         Map<String, String> payloadScope = stringMap(document.get("scope"), "view scope " + descriptor.viewId());

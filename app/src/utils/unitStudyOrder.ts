@@ -99,7 +99,7 @@ export function unitStudyRelations(
 }
 
 /** Project a parent's authored partial order onto the structural siblings that survived filtering. */
-export function compositionSiblingOrder(parent: UiGoal, children: readonly UiGoal[]): SiblingRelation[] {
+export function compositionSiblingOrder(parent: Pick<UiGoal, 'extendedData'>, children: readonly Pick<UiGoal, 'id' | 'extendedData'>[]): SiblingRelation[] {
   const declaration = parent.extendedData?.compositionChildOrder
   if (declaration === undefined) return []
   const sourceIds = parent.extendedData?.compositionChildOrderChildIds

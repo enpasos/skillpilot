@@ -1,30 +1,10 @@
 name: OAuth client authentication
 
 on:
+  workflow_call:
   workflow_dispatch:
-  schedule:
-    - cron: '15 5 * * *'
   pull_request:
-    paths:
-      - 'backend/**'
-      - 'docs/deploy/oauth-client-authentication.md'
-      - 'docs/deploy/oauth-provider-followups.md'
-      - 'contracts/oauth/**'
-      - 'app/package.json'
-      - 'app/package-lock.json'
-      - 'scripts/check_oauth_profile_release*.mjs'
-      - 'scripts/openai_portal_consent_browser.mjs'
-      - 'scripts/validate_openai_v1_runtime_config*.mjs'
-      - 'scripts/lib/openai_v1_service_environment.sh'
-      - 'scripts/oauth_client_auth_ci.test.mjs'
-      - '.github/workflows/oauth-client-authentication.yml'
-      - '.github/actions/postgres-service/**'
-      - '.github/actions/ubuntu-apt/**'
-      - '.java-version'
-      - '.corretto-version'
-      - '.nvmrc'
-  push:
-    branches: [main]
+    types: [opened, synchronize, reopened, edited]
     paths:
       - 'backend/**'
       - 'docs/deploy/oauth-client-authentication.md'
@@ -48,7 +28,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: oauth-client-authentication-${{ github.event_name }}-${{ github.ref }}
+  group: oauth-client-authentication-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: true
 
 jobs:

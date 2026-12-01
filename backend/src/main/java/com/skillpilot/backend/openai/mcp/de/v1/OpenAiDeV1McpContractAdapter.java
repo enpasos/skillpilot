@@ -13,6 +13,7 @@ import com.skillpilot.backend.api.FrontierGoal;
 import com.skillpilot.backend.api.LevelCompletionResponse;
 import com.skillpilot.backend.api.LearnerLearningPlanApi;
 import com.skillpilot.backend.api.MasteryUpdateRequest;
+import com.skillpilot.backend.api.SessionLanguage;
 import com.skillpilot.backend.ai.CoachUnitProjection;
 import com.skillpilot.backend.api.MemoryPracticeCard;
 import com.skillpilot.backend.api.MemoryPracticeProgress;
@@ -2279,7 +2280,7 @@ public final class OpenAiDeV1McpContractAdapter {
             case "scope" -> {
                 requiredAction = "setScope";
                 List<FrontierGoal> candidates = contextProjector.projectNavigationGoals(
-                        coachTools.getScopeOptions(skillpilotId));
+                        coachTools.getScopeOptions(skillpilotId), communicationLocale(metadata));
                 List<FrontierGoal> clusters = candidates.stream()
                         .filter(goal -> "cluster".equals(goal.type()))
                         .toList();
@@ -2306,7 +2307,8 @@ public final class OpenAiDeV1McpContractAdapter {
                     if ((source == null || source.isEmpty()) && rawState.stateMachine() != null) {
                         source = rawState.stateMachine().goalOptions();
                     }
-                    List<FrontierGoal> candidates = contextProjector.projectNavigationGoals(source);
+                    List<FrontierGoal> candidates = contextProjector.projectNavigationGoals(
+                            source, communicationLocale(metadata));
                     List<FrontierGoal> atomic = candidates.stream()
                             .filter(goal -> "atomic".equals(goal.type()))
                             .filter(goal -> currentActiveGoal == null
@@ -2332,9 +2334,10 @@ public final class OpenAiDeV1McpContractAdapter {
         }
         String instruction;
         if ("goal".equals(target) && currentActiveGoal != null && !explicitGoalRedirect) {
-            String activeTitle = currentActiveGoal.title() == null || currentActiveGoal.title().isBlank()
+            String activeTitle = CoachStateProjection.title(currentActiveGoal, communicationLocale(metadata));
+            activeTitle = activeTitle == null || activeTitle.isBlank()
                     ? localized(metadata, "das aktive Lernziel", "the active learning goal")
-                    : currentActiveGoal.title();
+                    : activeTitle;
             instruction = localized(metadata,
                     "Es besteht bereits ein aktives Lernziel: " + activeTitle + ". Beim normalen Fortsetzen bleibt "
                             + "der neueste vollständige SkillPilot-Kontext autoritativ. Folge unverändert dessen "
@@ -2620,7 +2623,7 @@ public final class OpenAiDeV1McpContractAdapter {
                 result.update() == null ? null : result.update().savedMastery(),
                 new CompletionHandoff(
                         result.update() == null ? goalId : result.update().savedGoalId(),
-                        active.title(),
+                        CoachStateProjection.title(active, communicationLocale(metadata)),
                         earnedPoints,
                         examMaxPoints,
                         successorTitle,
@@ -2680,7 +2683,7 @@ public final class OpenAiDeV1McpContractAdapter {
                     "Mastery was not saved; use the current successor state.");
         }
         String successSummary = completionSummary(
-                active.title(),
+                CoachStateProjection.title(active, communicationLocale(metadata)),
                 earnedPoints,
                 examMaxPoints,
                 transitionSummary,
@@ -3018,13 +3021,16 @@ public final class OpenAiDeV1McpContractAdapter {
                 ? coachTools.getExamEvaluation(skillpilotId, request, state)
                 : coachTools.getExamEvaluation(skillpilotId, request);
         AssessmentMaterialRevision material = examMaterial(activeGoal(state), response);
+        // The authored solution and rubric of the session language (SessionLanguage).
+        String language = communicationLocale(metadata);
         ExamEvaluationResult result = new ExamEvaluationResult(
                 response.goalId(),
-                stateProjection.projectReleasedEvaluationContent(response.solutionContent()),
+                stateProjection.projectReleasedEvaluationContent(SessionLanguage.authoredText(
+                        language, response.solutionContent(), response.solutionContentEn())),
                 new ExamScoring(
                         response.scoring().maxPoints(),
                         response.scoring().passingPoints(),
-                        response.scoring().steps().stream()
+                        response.scoring().inLanguage(language).steps().stream()
                                 .map(step -> new ExamScoringStep(
                                         step.id(),
                                         step.points(),

@@ -1,20 +1,25 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { loadHessenPhysicsW1Bindings, replayHessenPhysicsW1Input,
-  w1ViewEvidenceSha256 } from './lib/hessenPhysicsW1ViewEvidence'
+import {
+  assertW1RegistryRows, assertW1ScoredPayloads, assertW1SectionMatchesReceipt, loadW1GoalIndex, parseW1GoalIndex,
+  readW1Rows, w1Digest, w1RowDigest, W1_GOAL_INDEX_PATH, W1_SCORED_SUCCESSORS_PATH,
+  type W1RegistryRows, type W1RowSection, type W1ScoredSuccessor,
+} from './lib/w1GoalScopedIndex'
 import './testHePhysicsQuantumTemplate'
 import { achievableReviewRoot, coachScoringReviewRoot, verifiedCoachScoringReviewChain } from './lib/e1AchievableScoringReviews'
 import { beforeReleasedMarkingHeadings, releasedHeadingsRoot } from './lib/e1ReleasedMarkingHeadings'
 import { assertFinalPhysicsAtlasPublishedTargets, assertFinalPhysicsAtlasDraftTargets } from './lib/physicsFinalGoalBookAtlasTargets'
 import { assessmentReviewRevisions } from './lib/learningUnitContracts'
 import { createHash } from 'node:crypto'
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
-import { dirname, resolve } from 'node:path'
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import Ajv2020 from 'ajv/dist/2020.js'
 import addFormats from 'ajv-formats'
 import { prepareLandscapeEntries } from '../src/hooks/useLandscapes'
 import { applyCompositionViewProjection, applyPersonalCurriculumProjection } from '../src/utils/compositionViewRuntime'
+import { goalMatchesFilters } from '../src/utils/goalFilters'
 import { normalizeLearnerProjectedEntries } from '../src/utils/learnerTreeProjection'
 import {
   normalizeCanonicalLandscape,
@@ -1680,6 +1685,22 @@ const currentStagePreparation = readJson<{ payloads: Array<{ goalId: string; raw
 const rawStagePreparationById = new Map(preparationLandscape.goals.map(goal => [goal.id, goal]))
 const normalizedStagePreparationById = new Map(normalizeCanonicalLandscape(preparationLandscape as unknown as CanonicalAuthoringLandscape)
   .goals.map(goal => [goal.id, goal]))
+// Goal-scoped reading of the W1 receipts (decision of 30 November 2026): the
+// frozen index holds the digest of every Physics and Mathematics row and of
+// the 224 chained preparation pins at the freeze commit. A goal that still has
+// its frozen digest keeps the receipt statements below; a changed goal has
+// left the proof and is not compared again; a goal outside the index is unbound.
+const w1GoalIndex = loadW1GoalIndex(repoRoot)
+const w1FrozenRowDigests = new Map<string, string>([...w1GoalIndex.physics.rows, ...w1GoalIndex.mathematics.rows,
+  ...w1GoalIndex.preparationPins.map(([goalId, rawSha256]) => [goalId, rawSha256] as [string, string])])
+const keepsW1Proof = (goalId: string): boolean => {
+  const frozen = w1FrozenRowDigests.get(goalId)
+  return frozen !== undefined && w1RowDigest(rawStagePreparationById.get(goalId)) === frozen
+}
+// A witness edge (`requires` or `contains`) of a retained claim is checked on
+// the live graph whatever its source row's digest. A missing witness takes only
+// its own claim out of the proof, and the claim is named here, never skipped.
+const w1WitnessClaimsLeft: string[] = []
 assert.equal(currentStagePreparation.payloads.length, 216)
 type PreparationPin = { goalId: string; rawSha256: string; normalizedSha256: string }
 const e2PreparationPath = 'curricula/DE/Gymnasium/quality/learning-units/e2-impuls-newton2-bindings-20261125-v1/inventory/current-stage-preparation.successor.actual.json'
@@ -1797,7 +1818,7 @@ for (const change of energyPreparation.changes) {
   assert.deepEqual(change.changedFields, ['requires'])
   assert.equal(sha256(JSON.stringify(change.beforeGoal)), change.before.rawSha256)
   assert.equal(sha256(JSON.stringify(change.currentGoal)), change.current.rawSha256)
-  assert.deepEqual(change.currentGoal, rawStagePreparationById.get(change.goalId))
+  if (keepsW1Proof(change.goalId)) assert.deepEqual(change.currentGoal, rawStagePreparationById.get(change.goalId))
   assert.deepEqual(change.currentGoal, {...change.beforeGoal, requires: change.currentGoal.requires})
   currentPreparationPins[index] = change.current
 }
@@ -1823,7 +1844,7 @@ for (const change of arrowPreparation.changes) {
   const i = currentPreparationPins.findIndex(row => row.goalId === change.goalId)
   const prior = currentPreparationPins[i]
   assert.deepEqual(change.before, {goalId: prior.goalId, rawSha256: prior.rawSha256, normalizedSha256: prior.normalizedSha256})
-  assert.deepEqual(change.currentGoal, rawStagePreparationById.get(change.goalId))
+  if (keepsW1Proof(change.goalId)) assert.deepEqual(change.currentGoal, rawStagePreparationById.get(change.goalId))
   const changedField = change.goalId.startsWith('ad984bb6') ? 'resourceLinks' : 'requires'
   assert.deepEqual(change.changedFields, [changedField])
   assert.deepEqual(change.currentGoal, {...change.beforeGoal, [changedField]: change.currentGoal[changedField]})
@@ -1858,7 +1879,7 @@ for (const change of forcePreparation.changes) {
   assert.deepEqual(change.changedFields, change.goalId.startsWith('5f289cdc')
     ? ['description', 'descriptionEn', 'resourceLinks'] : ['requires'])
   assert.equal(sha256(JSON.stringify(change.beforeGoal)), change.before.rawSha256)
-  assert.deepEqual(change.currentGoal, rawStagePreparationById.get(change.goalId))
+  if (keepsW1Proof(change.goalId)) assert.deepEqual(change.currentGoal, rawStagePreparationById.get(change.goalId))
   currentPreparationPins[index] = change.current
 }
 assert.deepEqual(forcePreparation.additionalPreparationPayloads.map(row => row.goalId), [FORCE_BALANCE_GOAL_ID])
@@ -1899,23 +1920,24 @@ for (const [index, row] of vectorE2Preparation.paths.entries()) {
   assert.equal(row.path[0], vectorE2ExamId)
   assert(row.reason.trim())
   assert.equal(row.change, index < vectorE2Added.length ? 'added' : 'removed')
-  for (const [edgeIndex, id] of row.path.slice(0, -1).entries()) {
+  const witnessed = row.path.slice(0, -1).every((id, edgeIndex) => {
     const missingEdge = row.change === 'removed' && id === 'f524f05c-4456-4fc3-a1f7-f40741fc1f16'
-    assert.equal(rawStagePreparationById.get(id)?.requires?.includes(row.path[edgeIndex + 1]), !missingEdge)
-  }
+    return (rawStagePreparationById.get(id)?.requires?.includes(row.path[edgeIndex + 1]) ?? false) === !missingEdge
+  })
+  if (!witnessed) w1WitnessClaimsLeft.push(`E.2 preparation path ${row.change} ${row.path.at(-1)}`)
 }
 const vectorE2CurrentPin = (id: string): PreparationPin => ({
   goalId: id,
   rawSha256: sha256(JSON.stringify(rawStagePreparationById.get(id))),
   normalizedSha256: sha256(JSON.stringify(normalizedStagePreparationById.get(id))),
 })
-assert.deepEqual(vectorE2Preparation.assessment, vectorE2CurrentPin(vectorE2ExamId))
+if (keepsW1Proof(vectorE2ExamId)) assert.deepEqual(vectorE2Preparation.assessment, vectorE2CurrentPin(vectorE2ExamId))
 assert.deepEqual(vectorE2Preparation.changes.map(change => change.before.goalId).sort(compareCodePoints),
   ['c63bbffd-8d1c-5fe2-a428-db194e6fe592', 'f524f05c-4456-4fc3-a1f7-f40741fc1f16', 'fb7a4fa0-03b5-53b4-bd86-608480b748a1'])
 for (const change of vectorE2Preparation.changes) {
   const index = currentPreparationPins.findIndex(row => row.goalId === change.before.goalId)
   assert.deepEqual(currentPreparationPins[index], change.before)
-  assert.deepEqual(change.current, vectorE2CurrentPin(change.before.goalId))
+  if (keepsW1Proof(change.before.goalId)) assert.deepEqual(change.current, vectorE2CurrentPin(change.before.goalId))
   currentPreparationPins[index] = change.current
 }
 const vectorJurisdictionRoot = 'curricula/DE/Gymnasium/quality/learning-units/math-planar-vector-ladder-20261128-v1/round-0336/jurisdiction'
@@ -1938,23 +1960,29 @@ assert.deepEqual(vectorPreparationSuccessor.changes.map(row => ({
 assert.deepEqual(vectorE2Preparation.additionalPreparationPayloads.map(row => row.goalId), vectorE2Added)
 for (const previous of vectorE2Preparation.additionalPreparationPayloads) {
   const row = vectorPreparationSuccessor.changes.find(change => change.goalId === previous.goalId)
-  const current = vectorE2CurrentPin(previous.goalId)
+  const pinned = row?.current ?? previous
+  const keepsProof = keepsW1Proof(previous.goalId)
   if (row) {
     assert.deepEqual(row.before, previous)
-    for (const [goal, historicalHash] of [
+    for (const [goal, historicalHash] of keepsProof ? [
       [rawStagePreparationById.get(row.goalId), previous.rawSha256],
       [normalizedStagePreparationById.get(row.goalId), previous.normalizedSha256],
-    ] as const) {
+    ] as const : []) {
       assert(goal)
       const { applicability, ...priorGoal } = goal
       assert.deepEqual(applicability, row.applicability)
       assert.equal(sha256(JSON.stringify(priorGoal)), historicalHash)
     }
   }
-  assert.deepEqual(current, row?.current ?? previous)
-  currentPreparationPins.push(current)
+  if (keepsProof) assert.deepEqual(vectorE2CurrentPin(previous.goalId), pinned)
+  currentPreparationPins.push(pinned)
 }
 assert.equal(new Set(currentPreparationPins.map(row => row.goalId)).size, 224)
+// The chained pins are the frozen index entries; no further successor hop.
+assert.deepEqual(currentPreparationPins.map(({ goalId, rawSha256, normalizedSha256 }) => ({ goalId, rawSha256, normalizedSha256 })),
+  w1GoalIndex.preparationPins.map(([goalId, rawSha256, normalizedSha256]) => ({
+  goalId, rawSha256, normalizedSha256,
+})), 'the frozen W1 index holds exactly the 224 chained preparation pins')
 const vectorE2ForceGoalIds = [FORCE_BALANCE_GOAL_ID, '41d35667-0296-5f84-bc12-202ffc440be0']
 assert.deepEqual(vectorE2Preparation.forceGoals.map(row => row.goalId), vectorE2ForceGoalIds)
 for (const row of vectorE2Preparation.forceGoals) {
@@ -1970,9 +1998,8 @@ assert.equal(vectorE2HessePaths.length, 10)
 assert.deepEqual(vectorE2Preparation.hesseViews.map(row => row.path), vectorE2HessePaths)
 for (const row of vectorE2Preparation.hesseViews) {
   const path = resolve(repoRoot, row.path)
-  const raw = readFileSync(path, 'utf8')
-  assert.equal(sha256(raw), row.sha256, row.viewId)
-  const view = normalizeCompositionView(JSON.parse(raw))
+  // Only the visibility statements computed from the view are bound, not its bytes.
+  const view = normalizeCompositionView(JSON.parse(readFileSync(path, 'utf8')))
   assert.equal(view.viewId, row.viewId)
   const filters = [view.scope.courseProfile, view.scope.durationModel]
     .filter((value): value is NonNullable<typeof value> => Boolean(value))
@@ -1994,11 +2021,15 @@ for (const [index, closure] of forcePreparation.closures.entries()) {
   assert.deepEqual([...actual.atomicGoalIds].sort(compareCodePoints),
     hasVectorSuccessor ? vectorE2Preparation.currentIds : closure.currentIds, closure.goalId)
 }
-for (const payload of currentPreparationPins) {
-  assert.equal(sha256(JSON.stringify(rawStagePreparationById.get(payload.goalId))), payload.rawSha256,
-    `${payload.goalId}: stale actual source-stage prerequisite bytes`)
-  assert.equal(sha256(JSON.stringify(normalizedStagePreparationById.get(payload.goalId))), payload.normalizedSha256)
-}
+// Per pin: a goal with its frozen raw digest keeps the source-stage statement
+// and must keep its frozen normalized digest too (normalization drift fails);
+// a goal whose raw row changed has left the statement.
+const w1PreparationPinsLeft = currentPreparationPins.filter(payload => {
+  if (w1RowDigest(rawStagePreparationById.get(payload.goalId)) !== payload.rawSha256) return true
+  assert.equal(w1RowDigest(normalizedStagePreparationById.get(payload.goalId)), payload.normalizedSha256,
+    `${payload.goalId}: an unchanged goal keeps its frozen normalized preparation digest`)
+  return false
+}).length
 for (const kind of ['assessments', 'rejected'] as const) {
   const before = currentStagePreparation[kind]
   const after = e2Preparation.closures.filter(row => row.priorDisposition === kind)
@@ -4177,7 +4208,8 @@ const w1AssessmentCorrection = readJson<{
   goalsCompared: number
   changedGoals: Array<{goalId: string; changedFields: string[]}>
 }>(w1AssessmentCorrectionPath)
-assert.equal(w1AssessmentCorrection.goalsCompared, rawLandscape.goals.length)
+// The receipt totals (goalsCompared, ledgerDecisionsCompared) are compared with
+// the next receipt below, not with the live catalog: new goals are unbound.
 assert.deepEqual(w1AssessmentCorrection.changedGoals.map(row => row.goalId).sort(compareCodePoints),
   [...W1_ADDED_CATALOG_IDS.slice(2)].sort(compareCodePoints))
 assert.ok(w1AssessmentCorrection.changedGoals.every(row =>
@@ -4228,57 +4260,61 @@ assert.deepEqual(w1VectorCatalog.predecessor, { path: w1AssessmentCorrectionPath
 assert.deepEqual(w1VectorCatalog.physics.previous, w1AssessmentCorrection.currentCatalog)
 assert.deepEqual(w1VectorCatalog.semanticLedger.previous, w1AssessmentCorrection.currentSemanticLedger)
 
-function assertW1VectorPayload(pin: W1VectorPayloadPin, rows: ReadonlyArray<Record<string, unknown>>, idKey: string): void {
+// Goal-scoped (30 November 2026): the frozen index replaces the file hash, the
+// row count and the hash over all unchanged rows. The index is checked against
+// the receipt; per live row only the frozen digest decides whether the receipt
+// statement still applies. New rows are unbound.
+function assertW1VectorPayload(pin: W1VectorPayloadPin, section: W1RowSection,
+  rows: ReadonlyArray<Record<string, unknown>>): ReturnType<typeof readW1Rows> {
   assert.equal(pin.previous.path, pin.current.path)
-  assert.equal(sha256(readFileSync(resolve(repoRoot, pin.current.path), 'utf8')), currentW1Binding(pin.current).sha256)
-  assert.equal(rows.length, pin.currentCount)
-  const byId = new Map(rows.map(row => [row[idKey], row]))
-  const changedIds = new Set(pin.changed.map(row => row.id))
-  assert.equal(changedIds.size, pin.changed.length)
-  assert.equal(byId.size, pin.currentCount)
-  const retained = rows.filter(row => !changedIds.has(String(row[idKey])))
-  assert.equal(retained.length, pin.unchangedCount)
-  assert.equal(retained.length + pin.changed.filter(row => row.before !== null).length, pin.previousCount)
-  assert.equal(sha256(JSON.stringify(retained)), pin.unchangedSha256)
-  for (const { id, changedFields, before, reason, currentRowSha256 } of pin.changed) {
+  assert.equal(new Set(pin.changed.map(row => row.id)).size, pin.changed.length)
+  assert.equal(pin.unchangedCount + pin.changed.filter(row => row.before !== null).length, pin.previousCount)
+  assertW1SectionMatchesReceipt(section, pin, currentW1Binding(pin.current).sha256, v1CorrectionW1.goals)
+  const live = readW1Rows(section, rows)
+  for (const { id, changedFields, before, reason } of pin.changed) {
     assert(reason.trim())
-    const current = byId.get(id)
-    assert(current, id)
+    if (before) assert.equal(before[section.idKey], id)
+    const current = live.kept.get(id)
+    if (!current) continue
     const correction = v1CorrectionW1.goals.find(goal => goal.id === id)
-    if (correction) assert.equal(correction.previousRowSha256, currentRowSha256, id)
-    assert.equal(sha256(JSON.stringify(current)), correction?.currentRowSha256 ?? currentRowSha256, id)
-    if (before) assert.equal(before[idKey], id)
     const previous = before ?? {}
     assert.deepEqual([...new Set([...Object.keys(previous), ...Object.keys(current)])]
       .filter(key => JSON.stringify(previous[key]) !== JSON.stringify(current[key])).sort(compareCodePoints),
       [...changedFields, ...(correction?.addedFields ?? [])].sort(compareCodePoints), id)
   }
+  return live
 }
 
-assertW1VectorPayload(w1VectorCatalog.physics, rawLandscape.goals, 'id')
-assertW1VectorPayload(w1VectorCatalog.mathematics, rawMathLandscape.goals, 'id')
-assertW1VectorPayload(w1VectorCatalog.semanticLedger, ledger.decisions as unknown as Array<Record<string, unknown>>, 'goalId')
+assert.deepEqual(w1GoalIndex.receipts, [
+  { path: w1VectorCatalogPath, sha256: w1VectorCatalogSha },
+  { path: 'curricula/DE/Gymnasium/quality/learning-units/math-planar-vector-ladder-20261128-v1/goal-book-w1-atlas.actual.json',
+    sha256: '10856250e58af12c2791e1a621c233df873eea0e991dffee46a4267ddb4ebc66' },
+  { path: 'curricula/DE/Gymnasium/quality/learning-units/math-planar-vector-ladder-20261128-v1/goal-book-w1-cqr104.actual.json',
+    sha256: '514a2493c87e876157a8cb32d1e3aa9da52878eb55adddee132b3d633f032c99' },
+  { path: 'curricula/DE/Gymnasium/quality/learning-units/math-planar-vector-ladder-20261128-v1/goal-book-w1-applicability.actual.json',
+    sha256: '3e08211fb2558b35d3dbb4c485ccbe360ec3b90579a0400e6e58f38042fa7e4f' },
+  { path: v1CorrectionW1Path, sha256: 'a67babc6136e6ef07a61550c31db8df13dbaab987441ba83f12be5f64cc7f263' },
+])
+const w1PhysicsRows = assertW1VectorPayload(w1VectorCatalog.physics, w1GoalIndex.physics, rawLandscape.goals)
+const w1MathRows = assertW1VectorPayload(w1VectorCatalog.mathematics, w1GoalIndex.mathematics, rawMathLandscape.goals)
+const w1LedgerRows = assertW1VectorPayload(w1VectorCatalog.semanticLedger, w1GoalIndex.semanticLedger,
+  ledger.decisions as unknown as Array<Record<string, unknown>>)
 assert.equal(w1VectorCatalog.physics.previousCount, w1AssessmentCorrection.goalsCompared)
 assert.equal(w1VectorCatalog.semanticLedger.previousCount, w1AssessmentCorrection.ledgerDecisionsCompared)
-const activeW1PhysicsAssessments = rawLandscape.goals.filter(goal => goal.examData).map(goal => [goal.id, goal.examData])
-assert.equal(activeW1PhysicsAssessments.length, w1VectorCatalog.physicsPerformance.count)
-assert.equal(sha256(JSON.stringify(activeW1PhysicsAssessments)), w1VectorCatalog.physicsPerformance.sha256,
-  'V1 retains every previously scored Physics assessment payload')
+// Per scored task: the frozen payload digest, or an entry in the pointer file
+// that names the successor record of exactly this change. New tasks are unbound.
+assert.equal(w1GoalIndex.scoredPhysicsPayloads.length, w1VectorCatalog.physicsPerformance.count)
+const w1ScoredSuccessors = readJson<{ successors: W1ScoredSuccessor[] }>(W1_SCORED_SUCCESSORS_PATH).successors
+const w1ScoredPayloads = assertW1ScoredPayloads(repoRoot, w1GoalIndex.scoredPhysicsPayloads, rawLandscape.goals, w1ScoredSuccessors)
 
-assert.equal(w1AssessmentCorrection.ledgerDecisionsCompared, decisionByGoalId.size)
 assert.deepEqual(w1AssessmentCorrection.changedLedgerDecisions.map(row => row.goalId).sort(compareCodePoints),
   [...W1_ADDED_CATALOG_IDS.slice(2)].sort(compareCodePoints))
 for (const row of w1AssessmentCorrection.changedLedgerDecisions) {
-  assert.equal(decisionByGoalId.get(row.goalId)?.sourceFingerprint, row.currentFingerprint)
+  // A ledger decision with its frozen digest keeps the receipt's fingerprint.
+  if (w1LedgerRows.kept.has(row.goalId)) assert.equal(decisionByGoalId.get(row.goalId)?.sourceFingerprint, row.currentFingerprint)
 }
 assert.equal(w1AssessmentCorrection.currentSemanticLedger.path, w1AssessmentCorrection.previousSemanticLedger.path)
 
-const hessenW1Bindings = loadHessenPhysicsW1Bindings(repoRoot)
-const w1InputBytes = (path: string, current: Buffer) =>
-  replayHessenPhysicsW1Input(repoRoot, path, current, hessenW1Bindings)
-const replayInputBinding = (path: string) => ({ path,
-  sha256: w1ViewEvidenceSha256(w1InputBytes(path, readFileSync(resolve(repoRoot, path)))),
-})
 type W1VectorInputTransition = { predecessor: EvidenceFile; previous: EvidenceFile; current: EvidenceFile }
 
 function assertW1SuccessorInputs(
@@ -4292,8 +4328,8 @@ function assertW1SuccessorInputs(
   assert.deepEqual(transitions.map(({ predecessor }) => predecessor), inputs)
   for (const { predecessor, previous, current } of transitions) {
     assert.deepEqual(previous, bindings.get(predecessor.path) ?? predecessor)
+    // Only the receipts and their predecessors are verified; no live input file is hashed.
     assert.equal(current.path, previous.path)
-    assert.deepEqual(replayInputBinding(current.path), currentW1Binding(current), current.path)
   }
 }
 
@@ -4348,12 +4384,23 @@ for (const row of forceAtlas.sourceViews) {
 }
 assert.deepEqual([...w1VectorAtlasViews.keys()].sort(compareCodePoints),
   forceAtlas.inputs.filter(row => row.path.endsWith('.view.json')).map(row => row.path).sort(compareCodePoints))
-for (const row of w1VectorAtlas.views) {
-  const raw = readFileSync(resolve(repoRoot, row.path), 'utf8')
-  assert.equal(sha256(raw), row.currentSha256, row.path)
-  const view = normalizeCompositionView(JSON.parse(raw))
+// Goal-scoped: the target and support sets of each view are compared on the
+// goals of the frozen index (Physics, Mathematics and the few goals of other
+// subjects the 72 views held); the view bytes are not bound.
+const w1FrozenPhysicsIds = new Set(w1GoalIndex.physics.rows.map(([id]) => id))
+const w1FrozenViewGoalIds = new Set([...w1FrozenPhysicsIds, ...w1GoalIndex.mathematics.rows.map(([id]) => id),
+  ...w1GoalIndex.viewGoalsOfOtherSubjects])
+const w1FrozenOnly = (ids: ReadonlySet<string>) => new Set([...ids].filter(id => w1FrozenViewGoalIds.has(id)))
+type W1AtlasViewRow = (typeof w1VectorAtlas.views)[number]
+// Per frozen view: target and support sets on the goals of the index; each
+// added support goal is a claim whose witness path is checked on the live
+// graph. A missing witness edge takes that claim out of the proof, by name.
+function checkW1AtlasView(row: W1AtlasViewRow, viewSource: unknown,
+  goalsById: ReadonlyMap<string, { requires?: readonly string[]; contains?: readonly string[] }>): string[] {
+  const view = normalizeCompositionView(viewSource as Parameters<typeof normalizeCompositionView>[0])
   assert.equal(view.viewId, row.viewId)
-  const roles = collectCompositionProjectionRoleGoalIds(view.rootNodes, rawStagePreparationById)
+  const liveRoles = collectCompositionProjectionRoleGoalIds(view.rootNodes, goalsById)
+  const roles = { targetGoalIds: w1FrozenOnly(liveRoles.targetGoalIds), prerequisiteOnlyGoalIds: w1FrozenOnly(liveRoles.prerequisiteOnlyGoalIds) }
   assert.equal(roles.targetGoalIds.size, row.priorTargetCount, row.viewId)
   assert.equal(sha256(JSON.stringify([...roles.targetGoalIds].sort(compareCodePoints))), row.targetIdsSha256, row.viewId)
   const newerSupport = [...row.addedSupport, ...row.addedByContainment]
@@ -4364,18 +4411,26 @@ for (const row of w1VectorAtlas.views) {
   const retainedSupport = [...roles.prerequisiteOnlyGoalIds].filter(id => !newerIds.has(id)).sort(compareCodePoints)
   assert.equal(retainedSupport.length, row.priorSupportCount, row.viewId)
   assert.equal(sha256(JSON.stringify(retainedSupport)), row.priorSupportIdsSha256, row.viewId)
+  const claimsLeft: string[] = []
   for (const support of row.addedSupport) {
     assert.equal(support.path.at(-1), support.goalId)
     assert(roles.targetGoalIds.has(support.path[0]))
-    assert(rawGoalById.has(support.path[0]))
-    for (const [index, id] of support.path.slice(0, -1).entries()) {
-      assert(rawStagePreparationById.get(id)?.requires?.includes(support.path[index + 1]))
-    }
+    assert(w1FrozenPhysicsIds.has(support.path[0]))
+    const witnessed = support.path.slice(0, -1)
+      .every((id, index) => goalsById.get(id)?.requires?.includes(support.path[index + 1]) ?? false)
+    if (!witnessed) claimsLeft.push(`${row.viewId}: support ${support.goalId} (requires path)`)
   }
   for (const support of row.addedByContainment) {
     assert(retainedSupport.includes(support.existingSupportRoot))
-    assert(rawStagePreparationById.get(support.existingSupportRoot)?.contains?.includes(support.goalId))
+    if (!(goalsById.get(support.existingSupportRoot)?.contains?.includes(support.goalId) ?? false)) {
+      claimsLeft.push(`${row.viewId}: support ${support.goalId} (contains ${support.existingSupportRoot})`)
+    }
   }
+  return claimsLeft
+}
+for (const row of w1VectorAtlas.views) {
+  w1WitnessClaimsLeft.push(...checkW1AtlasView(row, JSON.parse(readFileSync(resolve(repoRoot, row.path), 'utf8')),
+    rawStagePreparationById))
 }
 assert.equal(atlasCurricularAtomicGoalIds.size, EXPECTED_ATLAS_TARGET_COUNT)
 assert(atlasPreparationOnlyOccurrences > 0, 'the omitted target page must have a real authored prerequisite-only placement')
@@ -5059,16 +5114,54 @@ assert.equal(sha256(readFileSync(resolve(repoRoot, forceWarningRoot, 'verificati
   '63f64c1bb4f148dfcee253ba230838b68dc78685baf9cd00e4fe29c45ea9410c')
 assert.equal(sha256(readFileSync(resolve(repoRoot, forceWarningRoot, 'verification.kb5-kg4-arrow.actual.json'), 'utf8')),
   '08f962c4a687719e65f4452750ff75282b8ca3e12ec1b3b0c0080837e2dc7173')
-const currentForceTaskOutput = execFileSync(process.execPath, [
-  resolve(repoRoot, 'app/node_modules/tsx/dist/cli.mjs'),
-  resolve(repoRoot, forceWarningRoot, '../../assessments/v5/verify-current.mts'),
-], {cwd: repoRoot, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024}).trim()
-const currentForceTaskCheck = JSON.parse(currentForceTaskOutput) as {
+// Maintained successor of the sealed V5 verifier
+// (physics-e2-forces-20261126-w1/assessments/v5/verify-current.mts, bound by
+// its digest and no longer executed, because it binds the total of 877 ledger
+// rows). Its sealed result stays a receipt; it holds for each of the two tasks
+// while the task keeps its frozen digest. Present state, without a total: every
+// semantic-kind decision carries the fingerprint of its current goal.
+const forceTaskRoot = 'curricula/DE/Gymnasium/quality/learning-units/physics-e2-forces-20261126-w1/assessments/v5'
+for (const [file, digest] of [
+  ['verify-current.mts', '40b041dd88485af1189c308302d56727c651eff5d80af0ea5578d646a554a119'],
+  ['native-material-checks.actual.json', 'e6fdee38b0830a27fa9910d2e897e516029801cf4393b652242b787c547f86bf'],
+  ['content-acceptance.actual.json', '2f80ef3a5f13c8187628d27db1c0e0e40ba595ce3c9c00495909df09e781cfaf'],
+] as const) assert.equal(w1Digest(readFileSync(resolve(repoRoot, forceTaskRoot, file))), digest, file)
+const sealedForceTasks = readJson<{
   status: string; independentCriterionRatingsVerified: number; nativeSemanticRowsVerified: number
+  tasks: Array<{ key: string; assessmentGoalId: string; assetBindings: EvidenceFile[] }>
+}>(`${forceTaskRoot}/native-material-checks.actual.json`)
+assert.equal(sealedForceTasks.status, 'PASS')
+assert.equal(sealedForceTasks.independentCriterionRatingsVerified, 240)
+assert.equal(sealedForceTasks.nativeSemanticRowsVerified, 877)
+const forceTaskContent = readJson<{ finalAssessments: Array<{ key: string; assessmentGoalId: string; releasedPayload: EvidenceFile }> }>(
+  `${forceTaskRoot}/content-acceptance.actual.json`)
+assert.deepEqual(forceTaskContent.finalAssessments.map(({ key, assessmentGoalId }) => ({ key, assessmentGoalId })),
+  sealedForceTasks.tasks.map(({ key, assessmentGoalId }) => ({ key, assessmentGoalId })))
+const w1FrozenPhysicsDigests = new Map(w1GoalIndex.physics.rows)
+function checkW1ForceTasks(keptPhysicsRows: ReadonlyMap<string, unknown>,
+  decisions: ReadonlyArray<SemanticKindDecision>, goalsById: ReadonlyMap<string, Record<string, unknown>>): string[] {
+  const kept: string[] = []
+  for (const entry of forceTaskContent.finalAssessments) {
+    const released = readFileSync(resolve(repoRoot, entry.releasedPayload.path))
+    assert.equal(w1Digest(released), entry.releasedPayload.sha256, entry.releasedPayload.path)
+    assert.equal(w1RowDigest(JSON.parse(released.toString('utf8'))), w1FrozenPhysicsDigests.get(entry.assessmentGoalId),
+      `${entry.key}: the frozen index holds the released task`)
+    if (!keptPhysicsRows.has(entry.assessmentGoalId)) continue
+    kept.push(entry.key)
+    for (const asset of sealedForceTasks.tasks.find(row => row.assessmentGoalId === entry.assessmentGoalId)!.assetBindings) {
+      assert.equal(w1Digest(readFileSync(resolve(repoRoot, asset.path))), asset.sha256, asset.path)
+    }
+  }
+  for (const decision of decisions) {
+    const goal = goalsById.get(decision.goalId)
+    assert(goal, `obsolete semantic-kind decision ${decision.goalId}`)
+    assert.equal(decision.sourceFingerprint, fingerprintSemanticKindSourceGoal(goal as Parameters<typeof fingerprintSemanticKindSourceGoal>[0]),
+      `${decision.goalId}: semantic-kind fingerprint of the current goal`)
+  }
+  return kept
 }
-assert.equal(currentForceTaskCheck.status, 'PASS')
-assert.equal(currentForceTaskCheck.independentCriterionRatingsVerified, 240)
-assert.equal(currentForceTaskCheck.nativeSemanticRowsVerified, 877)
+const w1ForceTasksKept = checkW1ForceTasks(w1PhysicsRows.kept, ledger.decisions,
+  rawGoalById as ReadonlyMap<string, Record<string, unknown>>)
 const w1VectorWarningPath = 'curricula/DE/Gymnasium/quality/learning-units/math-planar-vector-ladder-20261128-v1/goal-book-w1-applicability.actual.json'
 assert.equal(sha256(readFileSync(resolve(repoRoot, w1VectorWarningPath), 'utf8')), '3e08211fb2558b35d3dbb4c485ccbe360ec3b90579a0400e6e58f38042fa7e4f')
 type W1WarningResult = {
@@ -5117,27 +5210,31 @@ assert.deepEqual(w1VectorWarning.exactSealedInputs.map(({ previous }) => previou
 assert.deepEqual(w1VectorWarning.exactCompilationInputs.map(({ previous }) => previous), previousW1WarningCompilation.inputs)
 for (const { previous, current } of [...w1VectorWarning.exactSealedInputs, ...w1VectorWarning.exactCompilationInputs]) {
   assert.equal(current.path, previous.path)
-  assert.deepEqual(replayInputBinding(current.path), currentW1Binding(current))
 }
 const currentW1WarningRegistry = w1VectorWarning.registryTransition
 assert.equal(currentW1WarningRegistry.current.path, 'docs/qa-ci/applicability-accepted-warnings.json')
 assert.deepEqual(currentW1WarningRegistry.previous, previousW1WarningCompilation.registry)
-assert.deepEqual(currentW1Binding(currentW1WarningRegistry.current), warningBinding(currentW1WarningRegistry.current.path))
-const w1WarningRegistryBytes = readFileSync(resolve(repoRoot, currentW1WarningRegistry.current.path))
-assert.equal(createHash('sha256').update(w1WarningRegistryBytes.subarray(0, currentW1WarningRegistry.retainedPrefixBytes)).digest('hex'),
-  currentW1WarningRegistry.retainedPrefixSha256)
-const w1WarningRegistry = readJson<{ acceptedWarnings: Array<{ goalId: string; code: string }> }>(currentW1WarningRegistry.current.path)
 assert.deepEqual([currentW1WarningRegistry.previousRowCount, currentW1WarningRegistry.currentRowCount], [131, 132])
-assert.equal(w1WarningRegistry.acceptedWarnings.length, 134)
-assert.equal(sha256(JSON.stringify(w1WarningRegistry.acceptedWarnings.slice(0, currentW1WarningRegistry.previousRowCount))),
-  currentW1WarningRegistry.retainedRowsSha256)
 assert.equal(sha256(JSON.stringify(currentW1WarningRegistry.addedMathRow)), v1CorrectionW1.drawingWarning.previousRowSha256)
 const currentDrawingWarning = { ...currentW1WarningRegistry.addedMathRow,
   evidence: { ...currentW1WarningRegistry.addedMathRow.evidence, ...v1CorrectionW1.drawingWarning.evidenceUpdates } }
 assert.equal(sha256(JSON.stringify(currentDrawingWarning)), v1CorrectionW1.drawingWarning.currentRowSha256)
+// Goal-scoped: the registry keeps its retained prefix, its 131 retained rows and
+// the three W1 row digests; no file hash and no total, so later rows are unbound.
+const w1RegistryRows: W1RegistryRows = {
+  retainedPrefixBytes: currentW1WarningRegistry.retainedPrefixBytes,
+  retainedPrefixSha256: currentW1WarningRegistry.retainedPrefixSha256,
+  retainedRowCount: currentW1WarningRegistry.previousRowCount,
+  retainedRowsSha256: currentW1WarningRegistry.retainedRowsSha256,
+  addedRowSha256s: [v1CorrectionW1.drawingWarning.currentRowSha256,
+    ...v1CorrectionW1.addedJurisdictionWarnings.map(({ rowSha256 }) => rowSha256)],
+}
+const w1WarningRegistryBytes = readFileSync(resolve(repoRoot, currentW1WarningRegistry.current.path))
+assertW1RegistryRows(w1WarningRegistryBytes, w1RegistryRows)
+const w1WarningRegistry = readJson<{ acceptedWarnings: Array<{ goalId: string; code: string }> }>(currentW1WarningRegistry.current.path)
 assert.deepEqual(w1WarningRegistry.acceptedWarnings[currentW1WarningRegistry.previousRowCount], currentDrawingWarning)
-const jurisdictionWarnings = w1WarningRegistry.acceptedWarnings.slice(currentW1WarningRegistry.currentRowCount)
-assert.equal(jurisdictionWarnings.length, 2)
+const jurisdictionWarnings = w1WarningRegistry.acceptedWarnings.slice(currentW1WarningRegistry.currentRowCount,
+  currentW1WarningRegistry.currentRowCount + v1CorrectionW1.addedJurisdictionWarnings.length)
 assert.deepEqual(jurisdictionWarnings.map(row => row.goalId).sort(compareCodePoints),
   ['06194412-59dc-5768-96e0-71ca206b473c', 'bffb05f4-9887-54d8-99f0-5ec670e8e04c'])
 assert.deepEqual(jurisdictionWarnings.map(row => ({ goalId: row.goalId, code: row.code, rowSha256: sha256(JSON.stringify(row)) })),
@@ -5165,34 +5262,280 @@ for (const measured of w1VectorWarning.scopedOffers) {
 }
 assert.deepEqual(w1VectorWarning.previousNativeResult, oldW1Warning.nativeResult)
 assert.deepEqual(w1VectorWarning.currentNativeResult, { ...oldW1Warning.nativeResult, registryRows: 132 })
-const historicalWarningOutput = execFileSync(process.execPath, [
-  resolve(repoRoot, 'app/node_modules/tsx/dist/cli.mjs'), resolve(repoRoot, 'app/scripts/replayHessenPhysicsW1Applicability.mts'),
-  '--mode=verify',
-], { cwd: repoRoot, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }).trim().split(/\r?\n/u)
-assert.equal(historicalWarningOutput.length, 2)
-assert.deepEqual(JSON.parse(historicalWarningOutput[0]), oldW1Warning.envelope)
-assert.deepEqual(JSON.parse(historicalWarningOutput[1]), oldW1Warning.nativeResult)
-const forceWarningOutput = execFileSync(process.execPath, [
-  resolve(repoRoot, 'app/node_modules/tsx/dist/cli.mjs'), resolve(repoRoot, forceWarningRoot, 'check-current.kb5-kg4.mts'),
-  '--mode=verify',
-], {cwd: repoRoot, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024}).trim()
-const forceWarningCheck = JSON.parse(forceWarningOutput) as W1WarningResult
-assert.deepEqual(forceWarningCheck, { ...w1VectorWarning.currentNativeResult, registryRows: 134 })
-assert.equal(forceWarningCheck.status, 'PASS')
-assert.equal(forceWarningCheck.views, 90)
-assert.deepEqual(forceWarningCheck.ownAcceptedKeys.map(key => key.split('|')[2]).sort(compareCodePoints),
+// The replay of the sealed W1 verifier ended with the goal-scoped reading; the
+// sealed envelope and result above stay bound as receipts.
+// Maintained successor of check-current.kb5-kg4.mts --mode=verify (the sealed
+// script stays bound by its digest above and is no longer executed, because it
+// binds 90 views and the registry total). For each of the two W1 tasks: the
+// offers in the sealed source views, the compiled jurisdictions, the exact
+// APV-201 warning, its single registry row and five countermodels. A task that
+// no longer has its reviewed digest has left the proof; views outside the
+// sealed source decisions and new goals are unbound.
+const w1WarningTaskIds = { KB: 'd513289a-80a3-5e48-95d3-5791736cddba', KG: '4af06e7e-c566-566d-bc99-53ada98fbf0e' } as const
+type W1WarningLabel = keyof typeof w1WarningTaskIds
+const w1WarningPhysicsId = '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a'
+const w1WarningSourcePath = 'curricula/DE/Gymnasium/quality/learning-units/physics-e2-forces-20261126-w1/source-roles/active-bg-v5/source-decisions.actual.json'
+assert.equal(w1Digest(readFileSync(resolve(repoRoot, w1WarningSourcePath))), 'e346d64967c61d032cfbf325205dccfd66a3e89a2c6cadaeb37170e2ca6f83aa')
+const w1WarningSource = readJson<{ views: Array<{ viewId: string
+  placements: Array<{ assessmentGoalId: string; assessmentOffered: boolean }> }> }>(w1WarningSourcePath)
+const w1SealedSourceViewIds = new Set(w1WarningSource.views.map(view => view.viewId))
+const w1DesiredOffers = (label: W1WarningLabel) => w1WarningSource.views.filter(view => view.placements.some(placement =>
+  placement.assessmentGoalId === w1WarningTaskIds[label] && placement.assessmentOffered)).map(view => view.viewId).sort()
+const w1WarningKey = (finding: { code: string; landscapeId: string; goalId?: string; dimension?: string; value?: string }) =>
+  [finding.code, finding.landscapeId, finding.goalId ?? '', finding.dimension ?? '', finding.value ?? ''].join('|')
+const w1CatalogPaths = readdirSync(resolve(repoRoot, 'curricula/DE/Gymnasium/canonical')).filter(name => name.endsWith('.json'))
+  .sort().map(name => `curricula/DE/Gymnasium/canonical/${name}`)
+type W1CatalogDoc = { landscapeId: string; goals: Array<Record<string, unknown> & { id: string }> }
+type CompositionViewDocument = { viewId: string; rootNodes: CompositionViewNode[]
+  scope: { courseProfile?: string; jurisdiction?: string; durationModel?: string } }
+function w1WarningOfferFlags(prepared: ReturnType<typeof prepareLandscapeEntries>,
+  goals: ReadonlyMap<string, { contains?: readonly string[] }>, view: CompositionViewDocument): Record<W1WarningLabel, boolean> {
+  const roles = collectCompositionProjectionRoleGoalIds(view.rootNodes, goals)
+  const projected = applyCompositionViewProjection(prepared, view).find(entry => entry.meta.landscapeId === w1WarningPhysicsId)!
+  const visible = new Set(projected.goals.flatMap(goal => goal.contains ?? []))
+  const filters = [view.scope.courseProfile, view.scope.jurisdiction, view.scope.durationModel].filter((value): value is string => Boolean(value))
+  return Object.fromEntries((Object.keys(w1WarningTaskIds) as W1WarningLabel[]).map(label => [label,
+    roles.targetGoalIds.has(w1WarningTaskIds[label]) && visible.has(w1WarningTaskIds[label])
+      && goalMatchesFilters(goals.get(w1WarningTaskIds[label]) as Parameters<typeof goalMatchesFilters>[0], filters)])) as Record<W1WarningLabel, boolean>
+}
+type W1WarningControl = 'current' | 'withoutOverride' | 'withoutBoundary' | 'explicitWidening'
+function compileW1WarningTask(docs: readonly W1CatalogDoc[], label: W1WarningLabel, control: W1WarningControl = 'current') {
+  const copies = structuredClone(docs) as W1CatalogDoc[]
+  const goal = copies.find(doc => doc.landscapeId === w1WarningPhysicsId)!.goals.find(row => row.id === w1WarningTaskIds[label]) as unknown as
+    Record<string, unknown> & { applicability: { jurisdiction: string[] }; extendedData: Record<string, unknown> & {
+      applicabilityOverrides?: { jurisdiction: string[] } } }
+  if (control === 'withoutOverride') delete goal.extendedData.applicabilityOverrides
+  if (control === 'withoutBoundary') delete goal.extendedData.applicabilityMappingInheritance
+  if (control === 'explicitWidening') {
+    const extra = label === 'KB' ? 'DE-BW' : 'DE-HE'
+    goal.applicability.jurisdiction = [...goal.applicability.jurisdiction, extra].sort()
+    goal.extendedData.applicabilityOverrides!.jurisdiction = [...goal.extendedData.applicabilityOverrides!.jurisdiction, extra].sort()
+  }
+  const report = buildApplicabilityCompilation(copies.map((landscape, index) => ({ file: resolve(repoRoot, w1CatalogPaths[index]),
+    landscape: landscape as unknown as SkillLandscape }))).reports.find(row => row.landscapeId === w1WarningPhysicsId)!
+  const compiled = report.goals.find(row => row.goalId === goal.id)!
+  return { goal, findings: report.findings.filter(row => row.goalId === goal.id),
+    compiledJurisdictions: compiled.compiledApplicability.jurisdiction ?? [],
+    physicsWarnings: report.findings.filter(row => row.severity === 'warning') }
+}
+const w1BoundedAccept = (warning: { code: string; landscapeId: string; goalId?: string; message: string }, goal: unknown,
+  compiled: readonly string[], offers: readonly string[], decision: W1WarningOffer) =>
+  w1WarningKey(warning) === decision.exactWarningKey && warning.message === (decision.exactWarning as { message: string }).message
+  && sha256(JSON.stringify(goal)) === decision.currentGoalJsonStringifySha256
+  && JSON.stringify(compiled) === JSON.stringify(decision.compiledJurisdictions) && JSON.stringify(offers) === JSON.stringify(decision.offeredViewIds)
+const w1CatalogDocs = w1CatalogPaths.map(path => readJson<W1CatalogDoc>(path))
+const w1Prepared = prepareLandscapeEntries(w1CatalogDocs as unknown as SkillLandscape[])
+const w1PreparedGoals = new Map(w1Prepared.flatMap(entry => entry.goals.map(goal => [goal.id, goal])))
+const w1PhysicsViewSources = readdirSync(resolve(repoRoot, COMPOSITION_VIEW_DIRECTORY)).filter(name => name.endsWith('.view.json')).sort()
+  .map(name => readJson<CompositionViewDocument>(`${COMPOSITION_VIEW_DIRECTORY}/${name}`))
+const w1OfferFlagsByView = new Map(w1PhysicsViewSources.map(view => [view.viewId, w1WarningOfferFlags(w1Prepared, w1PreparedGoals, view)]))
+const w1Offers = (label: W1WarningLabel) => [...w1OfferFlagsByView].filter(([viewId, flags]) =>
+  flags[label] && w1SealedSourceViewIds.has(viewId)).map(([viewId]) => viewId).sort()
+const w1WarningRegistryRows = (JSON.parse(w1WarningRegistryBytes.toString('utf8')) as {
+  acceptedWarnings: Array<{ goalId: string; landscapeId: string; evidence?: Record<string, unknown> }> }).acceptedWarnings
+const w1WarningReviewPath = `${forceWarningRoot}/warning-review.kb5-kg4.actual.json`
+let w1NegativeControls = 0
+const w1WarningTasksLeft: string[] = []
+const w1CurrentTaskCompilations: Array<ReturnType<typeof compileW1WarningTask>> = []
+for (const label of Object.keys(w1WarningTaskIds) as W1WarningLabel[]) {
+  const offers = w1Offers(label)
+  assert.deepEqual(offers, w1DesiredOffers(label), `${label}: offers in the sealed source views`)
+  const decision = oldW1WarningReview.decisions.find(row => row.goalId === w1WarningTaskIds[label])!
+  const current = compileW1WarningTask(w1CatalogDocs, label)
+  w1CurrentTaskCompilations.push(current)
+  if (sha256(JSON.stringify(current.goal)) !== decision.currentGoalJsonStringifySha256) {
+    w1WarningTasksLeft.push(label)
+    continue
+  }
+  const warnings = current.findings.filter(row => row.severity === 'warning' && row.code === 'APV-201')
+  assert.equal(warnings.length, 1, `${label}: exactly one APV-201 warning`)
+  const [warning] = warnings
+  assert(w1BoundedAccept(warning, current.goal, current.compiledJurisdictions, offers, decision), `${label}: exact disposition is stale`)
+  const rows = w1WarningRegistryRows.filter(row => row.goalId === w1WarningTaskIds[label] && row.landscapeId === w1WarningPhysicsId)
+  assert.equal(rows.length, 1, `${label}: one registry row`)
+  assert.deepEqual(rows[0].evidence && {
+    reviewPath: rows[0].evidence.reviewPath, reviewFileSha256: rows[0].evidence.reviewFileSha256,
+    exactWarningKey: rows[0].evidence.exactWarningKey, currentGoalJsonStringifySha256: rows[0].evidence.currentGoalJsonStringifySha256,
+    exactWarningMessage: rows[0].evidence.exactWarningMessage, exactOverrideJurisdictions: rows[0].evidence.exactOverrideJurisdictions,
+    offeredViewIds: rows[0].evidence.offeredViewIds,
+  }, {
+    reviewPath: w1WarningReviewPath, reviewFileSha256: '038bbf9fcf54b3109dd0a83e3233ffe4b64336a0fb1b04ecd15bc9ef53ab31a3',
+    exactWarningKey: decision.exactWarningKey, currentGoalJsonStringifySha256: decision.currentGoalJsonStringifySha256,
+    exactWarningMessage: (decision.exactWarning as { message: string }).message,
+    exactOverrideJurisdictions: (decision as W1WarningOffer & { authoredJurisdictions: string[] }).authoredJurisdictions,
+    offeredViewIds: decision.offeredViewIds,
+  }, `${label}: registry row`)
+  assert(!w1BoundedAccept({ ...warning, message: `${warning.message} altered` }, current.goal, current.compiledJurisdictions, offers, decision))
+  assert(!w1BoundedAccept({ ...warning, goalId: '77b44d13-4368-5950-a943-decb377c7302' }, current.goal, current.compiledJurisdictions, offers, decision))
+  w1NegativeControls += 2
+  for (const control of ['withoutOverride', 'withoutBoundary', 'explicitWidening'] as const) {
+    const altered = compileW1WarningTask(w1CatalogDocs, label, control)
+    const finding = altered.findings.find(row => row.code === 'APV-201') ?? { ...warning, code: 'APV-203' }
+    assert(!w1BoundedAccept(finding, altered.goal, altered.compiledJurisdictions, offers, decision), `${label}: countermodel ${control}`)
+    w1NegativeControls += 1
+  }
+}
+// Present state, no totals: the registry keeps its 129 earlier rows, G is not
+// accepted by this lane, and no Physics warning is left unaccepted.
+const w1PriorWarningRows = readJson<{ acceptedWarnings: unknown[] }>(`${forceWarningRoot}/accepted-warnings.predecessor.json`).acceptedWarnings
+assert.deepEqual(w1WarningRegistryRows.slice(0, w1PriorWarningRows.length), w1PriorWarningRows)
+assert(!w1WarningRegistryRows.some(row => row.goalId === '77b44d13-4368-5950-a943-decb377c7302'))
+const w1AcceptedWarningKeys = new Set(w1WarningRegistryRows.map(row => w1WarningKey(row as unknown as Parameters<typeof w1WarningKey>[0])))
+assert.deepEqual(w1CurrentTaskCompilations[0].physicsWarnings.filter(row => !w1AcceptedWarningKeys.has(w1WarningKey(row))), [],
+  'no Physics applicability warning is left unaccepted')
+const w1ReceiptResult = w1VectorWarning.currentNativeResult
+assert.equal(w1ReceiptResult.status, 'PASS')
+assert.deepEqual(w1ReceiptResult.ownAcceptedKeys, oldW1WarningReview.decisions.map(row => row.exactWarningKey))
+assert.deepEqual(w1ReceiptResult.ownAcceptedKeys.map(key => key.split('|')[2]).sort(compareCodePoints),
   W1_ADDED_CATALOG_IDS.slice(2).sort(compareCodePoints))
-assert.deepEqual(forceWarningCheck.offers, {KB: 61, KG: 18})
-assert.equal(forceWarningCheck.negativeControls, 10)
-assert.equal(forceWarningCheck.priorRows, 129)
-assert.equal(forceWarningCheck.registryRows, 134)
-assert.equal(forceWarningCheck.GAccepted, false)
-for (const { current } of [...w1VectorWarning.exactSealedInputs, ...w1VectorWarning.exactCompilationInputs]) {
-  assert.deepEqual(replayInputBinding(current.path), currentW1Binding(current))
+assert.deepEqual(w1ReceiptResult.offers, { KB: w1DesiredOffers('KB').length, KG: w1DesiredOffers('KG').length })
+assert.deepEqual(w1ReceiptResult.offers, { KB: 61, KG: 18 })
+assert.equal(w1ReceiptResult.priorRows, w1PriorWarningRows.length)
+assert.equal(w1ReceiptResult.priorRows, 129)
+assert.equal(w1ReceiptResult.GAccepted, false)
+assert.equal(w1NegativeControls, 5 * (2 - w1WarningTasksLeft.length))
+assert.equal(w1ReceiptResult.negativeControls, 10)
+
+// Controls of the goal-scoped W1 reading. The index controls use the frozen
+// index and the receipts; the scored-payload and registry controls run on
+// isolated fixtures, so a legitimate live change never trips them.
+{
+  const indexBytes = readFileSync(resolve(repoRoot, W1_GOAL_INDEX_PATH))
+  const firstDigest = w1GoalIndex.physics.rows[0][1]
+  const wrongDigest = Buffer.from(indexBytes.toString('utf8').replace(firstDigest, `${firstDigest.slice(0, -1)}${firstDigest.endsWith('0') ? '1' : '0'}`))
+  assert.throws(() => parseW1GoalIndex(wrongDigest), /immutable evidence/u, 'a wrong index digest fails')
+  const changedRow = w1VectorCatalog.physics.changed[0].id
+  assert.throws(() => assertW1SectionMatchesReceipt({ ...w1GoalIndex.physics,
+    rows: w1GoalIndex.physics.rows.map(([id, digest]) => [id, id === changedRow ? w1Digest(digest) : digest] as [string, string]) },
+  w1VectorCatalog.physics, currentW1Binding(w1VectorCatalog.physics.current).sha256, v1CorrectionW1.goals),
+  /index digest differs from the receipt/u, 'a wrong index digest of a changed row fails against its receipt')
+}
+{
+  const fixtureId = (n: number) => `ffffffff-0000-4000-8000-00000000010${n}`
+  const task = (n: number, text: string) => ({ id: fixtureId(n), examData: { taskContent: text, scoring: { maxPoints: 4 } } })
+  const frozen = [task(1, 'A'), task(2, 'B'), task(3, 'C')]
+  const frozenDigests = frozen.map(goal => [goal.id, w1RowDigest(goal.examData)!] as [string, string])
+  const changed = [task(1, 'A, typeset'), task(2, 'B, typeset'), task(3, 'C')]
+  const transition = (n: number) => ({ goalId: fixtureId(n), previousExamDataSha256: frozenDigests[n - 1][1],
+    currentExamDataSha256: `sha256:${w1RowDigest(changed[n - 1].examData)}` })
+  const scratch = mkdtempSync(join(tmpdir(), 'skillpilot-w1-successor-'))
+  try {
+    const write = (name: string, value: unknown) => {
+      const path = join(scratch, name)
+      writeFileSync(path, JSON.stringify(value))
+      return { path, sha256: w1Digest(readFileSync(path)) }
+    }
+    const record = write('batch-record.json', { batch: 'fixture', tasks: [transition(1), transition(2)] })
+    const entry = (n: number, successorRecord: { path: string; sha256: string }): W1ScoredSuccessor => ({
+      goalId: fixtureId(n), frozenExamDataSha256: frozenDigests[n - 1][1],
+      currentExamDataSha256: w1RowDigest(changed[n - 1].examData), successorRecord })
+    assert.throws(() => assertW1ScoredPayloads(repoRoot, frozenDigests, changed, []),
+      /changed without a successor record/u, 'a changed scored payload without pointer entry fails')
+    assert.deepEqual(assertW1ScoredPayloads(repoRoot, frozenDigests, changed, [entry(1, record), entry(2, record)]),
+      { unchanged: 1, successors: 2, unbound: 0 }, 'two valid successors pass together')
+    const unrelated = { path: resolve(repoRoot, W1_GOAL_INDEX_PATH), sha256: w1Digest(readFileSync(resolve(repoRoot, W1_GOAL_INDEX_PATH))) }
+    assert.throws(() => assertW1ScoredPayloads(repoRoot, frozenDigests, changed, [entry(1, record), entry(2, unrelated)]),
+      /does not record the reviewed transition/u, 'an unrelated record cannot authorize a scored change')
+    const namesOnly = write('names-only.json', { goalIds: [fixtureId(1), fixtureId(2)] })
+    assert.throws(() => assertW1ScoredPayloads(repoRoot, frozenDigests, changed, [entry(1, record), entry(2, namesOnly)]),
+      /does not record the reviewed transition/u, 'a record that only names the task cannot authorize its change')
+    const otherTransition = write('other.json', [{ ...transition(2), currentExamDataSha256: w1RowDigest({ taskContent: 'other' }) }])
+    assert.throws(() => assertW1ScoredPayloads(repoRoot, frozenDigests, changed, [entry(1, record), entry(2, otherTransition)]),
+      /does not record the reviewed transition/u, 'a record of another transition of the task cannot authorize this one')
+    assert.throws(() => assertW1ScoredPayloads(repoRoot, frozenDigests, frozen, [entry(1, record)]),
+      /stale successor entry/u, 'a pointer entry for an unchanged payload fails')
+    assert.equal(assertW1ScoredPayloads(repoRoot, frozenDigests, [...changed, task(4, 'D')], [entry(1, record), entry(2, record)]).unbound, 1,
+      'a new task passes unbound')
+  } finally {
+    rmSync(scratch, { recursive: true, force: true })
+  }
+}
+{
+  const row = (n: number) => ({ code: 'APV-201', landscapeId: 'fixture', goalId: `fixture-${n}`, rationale: `row ${n}` })
+  const serialize = (rows: unknown[]) => `${JSON.stringify({ version: 1, acceptedWarnings: rows }, null, 2)}\n`
+  const retained = [0, 1, 2, 3].map(row)
+  const added = [4, 5, 6].map(row)
+  const previous = serialize(retained)
+  const prefix = previous.slice(0, previous.lastIndexOf('\n  ]'))
+  const expected: W1RegistryRows = { retainedPrefixBytes: Buffer.byteLength(prefix), retainedPrefixSha256: w1Digest(prefix),
+    retainedRowCount: retained.length, retainedRowsSha256: w1Digest(JSON.stringify(retained)),
+    addedRowSha256s: added.map(value => w1RowDigest(value)!) }
+  const all = [...retained, ...added]
+  assertW1RegistryRows(Buffer.from(serialize(all)), expected)
+  assertW1RegistryRows(Buffer.from(`${serialize(all)}\n`), expected)
+  assertW1RegistryRows(Buffer.from(serialize([...all, row(7)])), expected)
+  for (const index of [1, retained.length, retained.length + added.length - 1]) {
+    assert.throws(() => assertW1RegistryRows(Buffer.from(serialize(all.filter((_, position) => position !== index))), expected),
+      /accepted-warnings registry keeps/u, `removing registry row ${index} fails`)
+  }
+  assertW1RegistryRows(Buffer.concat([w1WarningRegistryBytes, Buffer.from('\n')]), w1RegistryRows)
+}
+// Positive control: one new Physics goal with its ledger decision, one new task
+// on it, and a new placement of the new goal in a frozen view need nothing here.
+{
+  const newGoalId = 'ffffffff-0000-4000-8000-000000000201'
+  const newTaskId = 'ffffffff-0000-4000-8000-000000000202'
+  const parentId = parentIdsByChild.get(DIRECTED_QUANTITY_GOAL_ID)![0]
+  const [taskTemplateId] = w1GoalIndex.scoredPhysicsPayloads[0]
+  const newGoal = { ...structuredClone(rawGoalById.get(DIRECTED_QUANTITY_GOAL_ID)!), id: newGoalId, title: 'Kontrollziel',
+    requires: [DIRECTED_QUANTITY_GOAL_ID] }
+  const taskTemplate = structuredClone(rawGoalById.get(taskTemplateId)!) as Record<string, unknown> & { examData: Record<string, unknown> }
+  const newTask = { ...taskTemplate, id: newTaskId, requires: [newGoalId], examData: { ...taskTemplate.examData, coveredGoalIds: [newGoalId] } }
+  const physicsGoals = [...rawLandscape.goals.map(goal => goal.id === parentId
+    ? { ...goal, contains: [...(goal.contains as string[]), newGoalId, newTaskId] } : goal), newGoal, newTask]
+  const physicsById = new Map(physicsGoals.map(goal => [String(goal.id), goal as Record<string, unknown>]))
+  const fingerprint = (id: string) => fingerprintSemanticKindSourceGoal(physicsById.get(id) as Parameters<typeof fingerprintSemanticKindSourceGoal>[0])
+  const decisions: SemanticKindDecision[] = [
+    ...ledger.decisions.map(decision => decision.goalId === parentId ? { ...decision, sourceFingerprint: fingerprint(parentId) } : decision),
+    { ...decisionByGoalId.get(DIRECTED_QUANTITY_GOAL_ID)!, goalId: newGoalId, sourceFingerprint: fingerprint(newGoalId) },
+    { ...decisionByGoalId.get(taskTemplateId)!, goalId: newTaskId, sourceFingerprint: fingerprint(newTaskId) },
+  ]
+  const physicsRows = assertW1VectorPayload(w1VectorCatalog.physics, w1GoalIndex.physics, physicsGoals)
+  assert.deepEqual(physicsRows.unbound, [newGoalId, newTaskId], 'the new goal and task are unbound')
+  assert.deepEqual(physicsRows.left, [...w1PhysicsRows.left, parentId].filter((id, index, all) => all.indexOf(id) === index),
+    'only the parent that gained them leaves the proof')
+  const ledgerRows = assertW1VectorPayload(w1VectorCatalog.semanticLedger, w1GoalIndex.semanticLedger,
+    decisions as unknown as Array<Record<string, unknown>>)
+  assert.deepEqual(ledgerRows.unbound, [newGoalId, newTaskId])
+  assert.equal(assertW1ScoredPayloads(repoRoot, w1GoalIndex.scoredPhysicsPayloads, physicsGoals, w1ScoredSuccessors).unbound,
+    w1ScoredPayloads.unbound + 1, 'the new task is unbound')
+  assert.deepEqual(checkW1ForceTasks(physicsRows.kept, decisions, physicsById), w1ForceTasksKept)
+  const preparationById = new Map<string, { requires?: readonly string[]; contains?: readonly string[] }>(rawStagePreparationById)
+  for (const id of [parentId, newGoalId, newTaskId]) preparationById.set(id, physicsById.get(id) as { requires?: string[] })
+  const viewRow = w1VectorAtlas.views[0]
+  const view = readJson<CompositionViewDocument & { rootNodes: Array<{ kind: string; children?: unknown[] }> }>(viewRow.path)
+  const placed = { ...view, rootNodes: [{ ...view.rootNodes[0], children: [...(view.rootNodes[0].children ?? []),
+    { kind: 'goalEntry', goalId: newGoalId }] }, ...view.rootNodes.slice(1)] } as CompositionViewDocument
+  assert.deepEqual(checkW1AtlasView(viewRow, placed, preparationById),
+    checkW1AtlasView(viewRow, view, rawStagePreparationById), 'a new placement of a new goal leaves the frozen view statements')
+  const witnessRow = w1VectorAtlas.views.find(row => row.addedSupport.length > 0)!
+  const [witnessed] = witnessRow.addedSupport
+  const witnessSource = witnessed.path[witnessed.path.length - 2]
+  const withoutWitness = new Map<string, { requires?: readonly string[]; contains?: readonly string[] }>(rawStagePreparationById)
+  withoutWitness.set(witnessSource, { ...rawStagePreparationById.get(witnessSource)!,
+    requires: (rawStagePreparationById.get(witnessSource)!.requires ?? []).filter(id => id !== witnessed.goalId) })
+  assert(checkW1AtlasView(witnessRow, readJson(witnessRow.path), withoutWitness)
+    .includes(`${witnessRow.viewId}: support ${witnessed.goalId} (requires path)`), 'a removed witness edge names its claim as left')
+  const docs = w1CatalogDocs.map(doc => doc.landscapeId === w1WarningPhysicsId ? { ...doc, goals: physicsGoals } as W1CatalogDoc : doc)
+  const prepared = prepareLandscapeEntries(docs as unknown as SkillLandscape[])
+  const preparedGoals = new Map(prepared.flatMap(entry => entry.goals.map(goal => [goal.id, goal])))
+  assert.deepEqual(w1WarningOfferFlags(prepared, preparedGoals, placed), w1OfferFlagsByView.get(view.viewId))
+  for (const [index, label] of (Object.keys(w1WarningTaskIds) as W1WarningLabel[]).entries()) {
+    const compiled = compileW1WarningTask(docs, label)
+    assert.deepEqual(compiled.compiledJurisdictions, w1CurrentTaskCompilations[index].compiledJurisdictions, label)
+    assert.deepEqual(compiled.findings, w1CurrentTaskCompilations[index].findings, label)
+  }
 }
 
 console.log(
   `Physics goal-book inputs verified: ${EXPECTED_COUNTS.total} semantic-kind decisions; `
   + `${EXPECTED_COUNTS.curricularAtomic} ordinary curricular atoms, ${EXPECTED_ATLAS_TARGET_COUNT} atlas targets in 64 neutral plus six HE duration state views; `
-  + `${EXPECTED_JURISDICTIONS.length} reviewed duration decisions.`,
+  + `${EXPECTED_JURISDICTIONS.length} reviewed duration decisions; `
+  + `W1 read goal by goal: ${w1PhysicsRows.kept.size}/${w1MathRows.kept.size}/${w1LedgerRows.kept.size} Physics/Mathematics/ledger rows `
+  + `keep the proof, ${w1PhysicsRows.left.length + w1MathRows.left.length + w1LedgerRows.left.length} left it, `
+  + `${w1PhysicsRows.unbound.length + w1MathRows.unbound.length + w1LedgerRows.unbound.length} unbound; `
+  + `${w1ScoredPayloads.unchanged} scored payloads unchanged, ${w1ScoredPayloads.successors} with successor record; `
+  + `${currentPreparationPins.length - w1PreparationPinsLeft}/${currentPreparationPins.length} preparation pins kept; `
+  + `force tasks kept: ${w1ForceTasksKept.join(', ') || 'none'}; warning tasks left: ${w1WarningTasksLeft.join(', ') || 'none'}; `
+  + `witness claims left: ${w1WitnessClaimsLeft.length === 0 ? 'none' : w1WitnessClaimsLeft.join('; ')}.`,
 )

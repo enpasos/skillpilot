@@ -81,7 +81,7 @@ public final class OpenAiDeCoachContextProjector {
             boolean includeGoalVisualization,
             String communicationLocale,
             OrientationOutlook authoritativeOrientationOutlook) {
-        UnifiedLearnerStateResponse state = stateProjection.project(rawState);
+        UnifiedLearnerStateResponse state = stateProjection.project(rawState, communicationLocale);
         if (state == null) {
             return null;
         }
@@ -355,7 +355,12 @@ public final class OpenAiDeCoachContextProjector {
     }
 
     public List<FrontierGoal> projectNavigationGoals(List<FrontierGoal> goals) {
-        List<FrontierGoal> projected = stateProjection.projectNavigationGoals(goals);
+        return projectNavigationGoals(goals, null);
+    }
+
+    /** Navigation options with their titles and descriptions in the session language. */
+    public List<FrontierGoal> projectNavigationGoals(List<FrontierGoal> goals, String communicationLocale) {
+        List<FrontierGoal> projected = stateProjection.projectNavigationGoals(goals, communicationLocale);
         return projected == null ? List.of() : projected;
     }
 

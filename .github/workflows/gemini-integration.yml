@@ -1,29 +1,10 @@
 name: Gemini integration local checks
 
 on:
+  workflow_call:
   workflow_dispatch:
   pull_request:
-    paths:
-      - 'ai/gemini/gateway/**'
-      - 'ai/gemini/coach/**'
-      - 'backend/**'
-      - 'app/**'
-      - 'curricula/unit-learning-materials.json'
-      - 'curricula/**/materials/**'
-      - 'deploy/gemini-v1/**'
-      - 'scripts/install_gemini_v1_gateway.py'
-      - 'scripts/verify_gemini_v1_runtime.py'
-      - 'scripts/test_gemini_v1_deployment.py'
-      - 'scripts/verify_gemini_skill_download*'
-      - 'scripts/deploy.sh'
-      - 'LICENSE'
-      - 'docs/deploy/gemini-integration.md'
-      - '.github/workflows/gemini-integration.yml'
-      - '.github/actions/ubuntu-apt/**'
-      - '.java-version'
-      - '.corretto-version'
-  push:
-    branches: [main]
+    types: [opened, synchronize, reopened, edited]
     paths:
       - 'ai/gemini/gateway/**'
       - 'ai/gemini/coach/**'
@@ -48,7 +29,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: gemini-integration-${{ github.ref }}
+  group: gemini-integration-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: true
 
 jobs:

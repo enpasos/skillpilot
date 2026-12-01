@@ -20,6 +20,7 @@ import {
   collectCanonicalMathSek1AssessmentCollectionFindings,
 } from './lib/canonicalMathSek1ReviewedExamRoutes'
 import { validateCatalogCompositionViewExtensions } from './lib/catalogCompositionViewExtensions'
+import { collectViewLearningUnitFindings } from './lib/viewLearningUnitRules'
 
 interface CompositionViewValidationFinding extends CompositionViewFinding {
   viewId: string
@@ -984,6 +985,15 @@ for (const viewPath of compositionViewFiles) {
     })
   }
 }
+
+// Learning units declared on structure nodes (view format 1.4): rules 1 to 4 and the coverage statement.
+collectViewLearningUnitFindings({
+  views: compositionViewFiles.flatMap((viewPath) => {
+    try { return [{ path: viewPath, view: JSON.parse(readFileSync(viewPath, 'utf8')) as Record<string, unknown> }] } catch { return [] }
+  }),
+  canonicalPath: (landscapeId) => canonicalByLandscapeId.get(landscapeId)?.path,
+  semanticKind: (landscapeId, goalId) => semanticKindsByLandscapeId.get(landscapeId)?.get(goalId),
+}).forEach((finding) => findings.push(finding))
 
 const canonicalMathViews = normalizedViews.filter((view) => view.landscapeId === CANONICAL_DE_MATH_ID)
 const canonicalMathViewsByScopeKey = new Map<string, typeof canonicalMathViews>()
