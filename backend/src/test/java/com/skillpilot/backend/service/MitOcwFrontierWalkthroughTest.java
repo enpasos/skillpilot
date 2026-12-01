@@ -162,6 +162,37 @@ class MitOcwFrontierWalkthroughTest {
         assertThat(frontierIds()).containsExactlyInAnyOrderElementsOf(LINEAR_ALGEBRA_TOP_OPENINGS);
     }
 
+    /**
+     * Since 1 December 2026 the course is German-first: each deck goal names its German deck in
+     * {@code vocabularySource} and its English deck in {@code vocabularySourceEn}, and the repository
+     * resolves both, so a German and an English session each find the deck of their language.
+     */
+    @Test
+    void linearAlgebraDecksResolveInBothLanguages() throws Exception {
+        SkillLandscape course = landscapeService.getById(LINEAR_ALGEBRA_CURRICULUM_ID);
+        assertThat(course.getLocale()).isEqualTo("de-DE");
+        LandscapeProperties properties = new LandscapeProperties();
+        properties.setDirectory(resolveCurriculaDir().toString());
+        DeckResourceService decks = new DeckResourceService(properties);
+        int deckGoals = 0;
+        for (LearningGoal goal : course.getGoals()) {
+            Object german = goal.getExtendedData() == null ? null : goal.getExtendedData().get("vocabularySource");
+            Object english = goal.getExtendedData() == null ? null : goal.getExtendedData().get("vocabularySourceEn");
+            if (german == null && english == null) continue;
+            deckGoals++;
+            assertThat(german).as(goal.getId()).asString().endsWith("_deck.de.json");
+            assertThat(english).as(goal.getId()).asString().endsWith("_deck.en.json");
+            for (Object source : List.of(german, english)) {
+                var resource = decks.resolveDeckResource(goal.getId(), source.toString());
+                assertThat(resource).as("%s %s", goal.getId(), source).isNotNull();
+                var deck = objectMapper.readTree(resource.getInputStream());
+                assertThat(deck.path("landscapeId").asText()).isEqualTo(LINEAR_ALGEBRA_CURRICULUM_ID);
+                assertThat(deck.path("cards").size()).as("%s %s", goal.getId(), source).isPositive();
+            }
+        }
+        assertThat(deckGoals).isEqualTo(19);
+    }
+
     @Test
     void frontierStartsWithCourseEntryGoals() {
         setMasteredGoals(Set.of());

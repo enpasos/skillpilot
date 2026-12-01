@@ -104,7 +104,7 @@ const brief = (fixture: LearningMapFixture, id: string) => {
 // The shipped linear algebra course (MIT 18.06 aligned): every outside connection, counted on its own board.
 {
   const source = JSON.parse(readFileSync(new URL(
-    '../../curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.en.json', import.meta.url), 'utf8'))
+    '../../curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json', import.meta.url), 'utf8'))
   const { goals: rawGoals, ...meta } = source
   const goals = (rawGoals as { id: string; title: string; type: string; tags?: string[]; contains?: string[]; requires?: string[] }[])
     .map(raw => ({ ...goal(raw.id, raw.contains ?? [], raw.requires ?? [], meta.landscapeId, raw.title), tags: raw.tags ?? [],

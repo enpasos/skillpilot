@@ -17,7 +17,7 @@ import {
 import { parseGoalBookRuntimeModel } from '../src/utils/goalBookRuntime'
 
 const REPOSITORY_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
-const COURSE_PATH = 'curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.en.json'
+const COURSE_PATH = 'curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json'
 const sha256 = (bytes: Uint8Array | string) => `sha256:${createHash('sha256').update(bytes).digest('hex')}`
 export const UNIT_FIXTURE_FIGURE = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 4 4"><line x1="0" y1="0" x2="4" y2="4" stroke="black"/></svg>'
 export const UNIT_FIXTURE_FIGURE_URL = '/assets/goal-visualizations/fixture-course/a-1.svg'
@@ -464,19 +464,25 @@ const testLanguages = (input: GoalBookUnitChaptersBuildInput): void => {
   }
 }
 
-/** The shipped linear algebra course builds as the first unit-chapters book (not registered yet). */
+/**
+ * The shipped linear algebra course builds as the first unit-chapters book: German by default, the
+ * language of its locale, and English from the `*En` fields.
+ */
 const testShippedCourse = async (): Promise<void> => {
   const landscape = JSON.parse(await readFile(resolve(REPOSITORY_ROOT, COURSE_PATH), 'utf8'))
+  assert.equal(landscape.locale, 'de-DE', 'the course is German-first')
   const { qa, assetDigests } = await reviewCandidateCourseQa(landscape, 'curricula/US/MIT_OCW/18.06-aligned')
-  const model = buildGoalBookUnitChaptersModel({
+  const build = (language?: 'en') => buildGoalBookUnitChaptersModel({
     landscape,
     goalVisualizationQa: { records: qa.records.map((record) => ({ ...(record as object), landscapeId: landscape.landscapeId })) },
     goalVisualizationAssetDigests: assetDigests,
     evidenceReviewSources: [],
     config: {
       edition: 'unit-chapters-v1',
-      bookId: 'us-skillpilot-linear-algebra',
-      title: 'Linear Algebra · aligned with MIT 18.06 (MIT OpenCourseWare)',
+      bookId: language ? 'us-skillpilot-linear-algebra' : 'us-skillpilot-linear-algebra-de',
+      title: language ? 'Linear Algebra · aligned with MIT 18.06 (MIT OpenCourseWare)'
+        : 'Lineare Algebra · angelehnt an MIT 18.06 (MIT OpenCourseWare)',
+      ...(language ? { language } : {}),
       landscapePath: COURSE_PATH,
       goalVisualizationQaPath: 'curricula/US/MIT_OCW/18.06-aligned/goal-visualization-qa.json',
       publicationMode: 'review',
@@ -484,6 +490,8 @@ const testShippedCourse = async (): Promise<void> => {
       evidenceReviewPaths: [],
     },
   })
+  const model = build()
+  assert.equal(model.book.locale, 'de-DE', 'without a language the book takes the locale of the course')
   parseAndValidateGoalBookUnitChaptersModel(JSON.stringify(model))
   assert.equal(parseGoalBookRuntimeModel(JSON.parse(JSON.stringify(model))).pages.length, model.pages.length,
     'the browser reader accepts the course model')
@@ -503,8 +511,16 @@ const testShippedCourse = async (): Promise<void> => {
     units.filter(({ parentUnitId }) => parentUnitId === undefined).map(({ id }) => id), 'U0 and the parts at the root')
   assert.ok(model.pages.some(({ description }) => description.length > 8_000), 'the course carries goal texts beyond 8,000 characters')
   assert.deepEqual(model.chapters.find(({ parentChapterId }) => parentChapterId === null)?.introduction.practiceMaterial
-    .map(({ title }) => title), ['MIT 18.06 Lecture 34 · Final course review', 'MIT 18.06 Final exam · Problems 1 to 9'],
+    .map(({ title }) => title), ['MIT 18.06 Lecture 34 · Final course review', 'MIT 18.06 Final exam · Aufgaben 1 bis 9'],
   'the course chapter shows the final review its opening promises')
+  const englishModel = build('en')
+  assert.equal(englishModel.book.locale, 'en-US', 'the English edition names its own language')
+  parseAndValidateGoalBookUnitChaptersModel(JSON.stringify(englishModel))
+  assert.deepEqual(englishModel.chapters.find(({ parentChapterId }) => parentChapterId === null)?.introduction.practiceMaterial
+    .map(({ title }) => title), ['MIT 18.06 Lecture 34 · Final course review', 'MIT 18.06 Final exam · Problems 1 to 9'],
+  'the English course chapter shows the final review in English')
+  assert.deepEqual([model, englishModel].map(({ chapters }) => chapters.find(({ unitId }) => unitId === 'course')?.label),
+    ['Lineare Algebra', 'Linear Algebra'], 'each edition names the course in its own language')
   assert.equal(JSON.stringify(model).includes('final_answers'), false, 'the final exam solutions stay online')
   assert.ok(model.pages.some(({ visualization }) => visualization?.url.endsWith('.svg')), 'the course links SVG figures')
 }

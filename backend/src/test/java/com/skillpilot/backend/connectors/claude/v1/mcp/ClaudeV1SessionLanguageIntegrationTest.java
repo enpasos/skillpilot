@@ -145,10 +145,14 @@ class ClaudeV1SessionLanguageIntegrationTest {
 
     @Test
     void theLinearAlgebraCourseGivesEachSessionTheAuthoredTextOfItsLanguage() throws Exception {
-        // Compared with the live course per authored locale: today English in the main fields only,
-        // after the translation German in the main fields and English in the *En fields. The fixed
-        // English-only fallback is CoachSessionLanguageTest.anEnglishAuthoredCourseReadsTheSameInBothSessions.
+        // Compared with the live course: German-first since 1 December 2026 (locale de-DE), German in the
+        // main fields and English in the *En fields. The fixed English-only fallback is
+        // CoachSessionLanguageTest.anEnglishAuthoredCourseReadsTheSameInBothSessions.
         LearningGoal exam = landscapeService.getGoalDefinition(LINEAR_ALGEBRA_EXAM_ID);
+        assertThat(landscapeService.getById(LINEAR_ALGEBRA_ID).getLocale()).isEqualTo("de-DE");
+        assertThat(exam.getTitleEn()).isNotBlank().isNotEqualTo(exam.getTitle());
+        assertThat(exam.getExamData().getTaskContentEn()).isNotBlank()
+                .isNotEqualTo(exam.getExamData().getTaskContent());
         String learner = linearAlgebraLearner(LINEAR_ALGEBRA_EXAM_ID);
 
         for (String language : List.of("de", "en")) {

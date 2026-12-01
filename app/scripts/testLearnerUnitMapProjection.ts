@@ -404,7 +404,7 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
 // The shipped linear algebra course (MIT 18.06 aligned) is such a course, with flat or nested units.
 {
   const courseDirectory = new URL('../../curricula/US/MIT_OCW/18.06-aligned/json/', import.meta.url)
-  const source = JSON.parse(readFileSync(new URL('US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.en.json', courseDirectory), 'utf8'))
+  const source = JSON.parse(readFileSync(new URL('US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json', courseDirectory), 'utf8'))
   const { goals: rawGoals, ...meta } = source
   type RawGoal = { id: string; title: string; type: string; tags?: string[]; contains?: string[]; requires?: string[]
     nodeKind?: UiGoal['nodeKind']; semanticKind?: string; extendedData?: Record<string, unknown> }
