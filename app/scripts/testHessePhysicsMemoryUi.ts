@@ -13,7 +13,11 @@ import type { SkillLandscape } from '../src/landscapeTypes'
 import { nativeMapIds as id, nativeMapLandscapes, nativeMapProfile } from './fixtures/nativeLearningMapData'
 import { readUnitMapMaterials } from './lib/unitLearningMaterialCatalog'
 
+// The fixture below stands in for E.2 with one goal on the real E.2 node. The real E.2 and its children
+// have their own openings and materials since the pilot integration (1 Dec 2026); they would turn that
+// one-goal section into a unit, so this E.1 regression serves the E.1 materials only.
 const materials = readUnitMapMaterials(fileURLToPath(new URL('../../curricula/', import.meta.url)))
+  .filter(item => !item.unit.compositionNodeId.startsWith('physics-e2-'))
 // The shipped E.1 parent material names no closing exam since the mixed exam "Bewegungsanalyse und
 // freier Fall" was retired for all Länder (25 Nov 2026). The map still supports a unit material that
 // names an exam placed on another board. This regression keeps that path covered: it adds a
@@ -366,7 +370,11 @@ async function checkNestedProjectionGraph(page: Page, dialog: Locator, releaseDe
     assert.deepEqual(ids.sort(), [...child.assessments].sort(), `${child.id}: exact declared assessment membership`)
     observed.push(...ids)
     await board.locator(`[data-entry-id="${memoryId}"]`).waitFor()
-    if (child.assessments.length === 0) continue
+    if (child.assessments.length === 0) {
+      await dialog.getByRole('button', { name: 'Eine Ebene auftauchen', exact: true }).click()
+      await parent.waitFor()
+      continue
+    }
     const selectedAssessment = child.assessments.at(-1)!
     await centerGoal(dialog, canonical.goals.find(goal => goal.id === selectedAssessment)!.title)
     await board.locator(`[data-entry-id="${selectedAssessment}"] .lum-node-main`).press('Enter')
