@@ -125,6 +125,10 @@ are folded in. Nothing on this list is done in lane A.
 - [ ] The authored order satisfies E3 for the actual demand of the new tasks: N7 needs `6ba20688` in U8; N16 needs
   `b77a7e93`, a preparation in the Hessian views that must be placed before U11; N13 needs `68c90ba6` of U11, so an
   extension holding N13 stands after it.
+- [ ] The units are declared in the eight Hessian views, not in the catalog: composition view 1.4 (on `main` since
+  30 November 2026) puts `learningUnit: {promise, promiseEn, revision}` on the structure nodes of E.1 to E.3 and
+  `learningUnitCoverage` at the root (`contracts/composition-view/v1.4/README.md`); the promises come from the
+  introduction records, and `validate:composition-views` checks the rules connected, opening, one place and family.
 - [ ] Part A `ee7d5f3d` moves in the views to the end of U2, beside part D, after `8aff7aac` and `f6b1d812` (U1 card);
   its bytes do not change.
 
