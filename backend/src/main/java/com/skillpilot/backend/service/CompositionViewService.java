@@ -5,6 +5,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import com.skillpilot.backend.composition.CourseProfileCompositionViewMerger;
 import com.skillpilot.backend.composition.CompositionViewExtensions;
 import com.skillpilot.backend.composition.CompositionViewFormatMetadata;
+import com.skillpilot.backend.composition.CompositionViewUnits;
 import com.skillpilot.backend.composition.StagePlanRuntimeIndex;
 import com.skillpilot.backend.curriculumpackage.PackageCompositionViewState;
 import com.skillpilot.backend.landscape.LandscapeProperties;
@@ -61,6 +62,8 @@ public class CompositionViewService {
     private final ObjectMapper objectMapper;
     private final PackageCompositionViewState packageState;
     private final Supplier<Map<String, List<String>>> canonicalGraphSupplier;
+    /** The orientation goals of the catalog, for rule 2 of view-declared units at load; null where unknown. */
+    private final Supplier<Set<String>> orientationGoalSupplier;
     private volatile RepositoryViewIndex repositoryViewIndex;
     private volatile StagePlanRuntimeIndex stagePlanRuntimeIndex;
     private final Object mergedViewCacheLock = new Object();
@@ -76,10 +79,19 @@ public class CompositionViewService {
             LandscapeProperties properties,
             ObjectMapper objectMapper,
             Supplier<Map<String, List<String>>> canonicalGraphSupplier) {
+        this(properties, objectMapper, canonicalGraphSupplier, null);
+    }
+
+    public CompositionViewService(
+            LandscapeProperties properties,
+            ObjectMapper objectMapper,
+            Supplier<Map<String, List<String>>> canonicalGraphSupplier,
+            Supplier<Set<String>> orientationGoalSupplier) {
         this.properties = Objects.requireNonNull(properties, "properties");
         this.objectMapper = Objects.requireNonNull(objectMapper, "objectMapper");
         this.packageState = null;
         this.canonicalGraphSupplier = canonicalGraphSupplier;
+        this.orientationGoalSupplier = orientationGoalSupplier;
     }
 
     public CompositionViewService(PackageCompositionViewState packageState) {
@@ -87,6 +99,7 @@ public class CompositionViewService {
         this.objectMapper = null;
         this.packageState = Objects.requireNonNull(packageState, "packageState");
         this.canonicalGraphSupplier = null;
+        this.orientationGoalSupplier = null;
     }
 
     /** A learner-facing structure of a view; {@code labelEn} is its authored English label, if any. */
@@ -686,6 +699,14 @@ public class CompositionViewService {
 
     public CompositionViewExtensions.Selection selectExtensionsForLearnerScope(
             Map<String, Object> view, Object selection) {
+        var result = selectExtensions(view, selection);
+        // The units a learner receives are those of the tree actually built for the stored choice, with one opening each.
+        CompositionViewUnits.validateSource(result.view(), "learner view " + view.get("viewId") + " with choice " + selection,
+                unitContainsGraph(result.view()), unitOrientation(result.view()));
+        return result;
+    }
+
+    private CompositionViewExtensions.Selection selectExtensions(Map<String, Object> view, Object selection) {
         var selected = CompositionViewExtensions.select(view, selection);
         if (selected.excludedNodes().isEmpty() || !(view.get("mergedFromViewIds") instanceof List<?> sourceIds)) {
             return selected;
@@ -870,6 +891,13 @@ public class CompositionViewService {
             Map<String, List<Map<String, Object>>> byLandscapeId =
                     new LinkedHashMap<>();
             mutableByLandscapeId.forEach((landscapeId, landscapeViews) -> {
+                // Rule 4 of learning units declared in views: one format per subject and Land once a view is 1.4,
+                // and agreement on the shared nodes.
+                Map<String, List<Map<String, Object>>> family = new LinkedHashMap<>();
+                landscapeViews.forEach(view -> family.computeIfAbsent(
+                        normalizeValue(asString(asMap(view.get("scope")).get("jurisdiction"))), ignored -> new ArrayList<>()).add(view));
+                family.forEach((jurisdiction, members) -> CompositionViewUnits.validateFamily(members, landscapeId + " / " + jurisdiction,
+                        members.stream().anyMatch(CompositionViewUnits::isUnitsFormat) ? unitContainsGraph(members.getFirst()) : null));
                 Map<String, List<Map<String, Object>>> byJurisdiction = new LinkedHashMap<>();
                 landscapeViews.stream().filter(CompositionViewExtensions::supports).forEach(view -> {
                     String jurisdiction = normalizeValue(asString(asMap(view.get("scope")).get("jurisdiction")));
@@ -900,15 +928,36 @@ public class CompositionViewService {
             boolean extensionFormat = CompositionViewExtensions.supports(view);
             if (!extensionFormat && (view.containsKey("electionGroups")
                     || view.containsKey(CompositionViewExtensions.HISTORICAL_ASSESSMENT_PLACEMENTS)
-                    || CompositionViewExtensions.SCHEMA.equals(view.get("$schema")))) {
+                    || CompositionViewExtensions.isExtensionSchema(view.get("$schema")))) {
                 throw extensionFormatRequired(path, "root");
             }
             validateProjectionRoles(view.get("rootNodes"), path, "rootNodes", extensionFormat);
             CompositionViewExtensions.sourceGroups(view);
+            CompositionViewUnits.validateSource(view, path.toString(), unitContainsGraph(view), unitOrientation(view));
+            if (CompositionViewUnits.isUnitsFormat(view)) {
+                // Each stored choice builds its own tree: a removed preparation override can expose a second opening.
+                for (Object choice : java.util.Arrays.asList(null, List.of(), "maximum")) {
+                    CompositionViewUnits.validateSource(CompositionViewExtensions.select(view, choice).view(),
+                            path + " with the choice " + (choice == null ? "absent" : choice instanceof List<?> ? "[]" : choice),
+                            unitContainsGraph(view), unitOrientation(view));
+                }
+            }
             return stagePlanRuntimeIndex().instrument(path, view);
         } catch (IOException e) {
             throw new IllegalStateException("Failed to parse composition view " + path, e);
         }
+    }
+
+    /** The orientation goals for rule 2 of a 1.4 view at load, where the service knows them. */
+    private java.util.function.Predicate<String> unitOrientation(Map<String, Object> view) {
+        if (orientationGoalSupplier == null || !CompositionViewUnits.isUnitsFormat(view)) return null;
+        Set<String> orientation = orientationGoalSupplier.get();
+        return orientation == null ? null : orientation::contains;
+    }
+
+    /** The canonical contains graph for the unit checks of a 1.4 view, where the service has one. */
+    private Map<String, List<String>> unitContainsGraph(Map<String, Object> view) {
+        return canonicalGraphSupplier != null && CompositionViewUnits.isUnitsFormat(view) ? canonicalGraphSupplier.get() : null;
     }
 
     private static Map<String, Object> asMap(Object value) {
@@ -1130,6 +1179,10 @@ public class CompositionViewService {
         merged.put("scope", Collections.unmodifiableMap(new LinkedHashMap<>(requestedScope)));
         merged.put("rootNodes", mergedRootNodes);
         merged.put("mergedFromViewIds", sourceViewIds);
+        if (views.stream().allMatch(CompositionViewUnits::isUnitsFormat)) {
+            merged.put(CompositionViewUnits.COVERAGE,
+                    views.stream().allMatch(CompositionViewUnits::statesCompleteCoverage) ? "complete" : "partial");
+        }
         if (hasExtensions) {
             merged.put("electionGroups", electionGroups);
             String migrationField = CompositionViewExtensions.HISTORICAL_ASSESSMENT_PLACEMENTS;
@@ -1140,6 +1193,8 @@ public class CompositionViewService {
             if (migrations.getFirst() != null) merged.put(migrationField, migrations.getFirst());
             CompositionViewExtensions.groups(merged);
         }
+        CompositionViewUnits.validateSource(merged, "merged view " + merged.get("viewId"), unitContainsGraph(merged),
+                unitOrientation(merged));
         return Collections.unmodifiableMap(merged);
     }
 

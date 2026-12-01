@@ -82,7 +82,24 @@ try {
   await relabelledDestination.arrayBuffer()
   assert.equal(await readFile(file, 'utf8'), relabelledBytes)
 
-  console.log('Composition view editor rejects stale saves against upgraded views.')
+  // A view that declares learning units (format 1.4) is neither written nor opened by the editor.
+  await writeFile(file, JSON.stringify(legacyView))
+  const unitView = { ...legacyView, $schema: 'https://skillpilot.com/schemas/composition-view/v1.4/composition-view.schema.json',
+    viewFormatVersion: '1.4', electionGroups: [], learningUnitCoverage: 'partial' }
+  const unitPayload = await save(unitView)
+  assert.equal(unitPayload.status, 422)
+  assert.match((await unitPayload.json()).error, /composition view format 1\.4 is unsupported/)
+  const relabelledUnit = await save({ ...legacyView, rootNodes: [{ kind: 'structure', id: 'unit', label: 'Unit',
+    learningUnit: { promise: 'p', promiseEn: 'p', revision: '2026-12-01-v1' }, children: legacyView.rootNodes }] })
+  assert.equal(relabelledUnit.status, 422)
+  assert.match((await relabelledUnit.json()).error, /composition view format 1\.4 is unsupported/)
+  assert.deepEqual(JSON.parse(await readFile(file, 'utf8')), legacyView)
+  await writeFile(file, JSON.stringify(unitView))
+  const unitEditor = await fetch(`${endpoint}/load?path=${encodeURIComponent(path)}`)
+  assert.equal(unitEditor.status, 422)
+  await unitEditor.arrayBuffer()
+
+  console.log('Composition view editor rejects stale saves against upgraded views and views that declare learning units.')
 } finally {
   try {
     await vite?.close()

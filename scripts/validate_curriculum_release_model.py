@@ -35,7 +35,7 @@ import curriculum_package_completion_contracts as completion_contracts
 import curriculum_learning_units as learning_units
 import curriculum_package_learning_unit_contracts as learning_unit_contracts
 import curriculum_package_v13_contracts as v13_contracts
-from legacy_composition_view import has_extension_declarations
+from legacy_composition_view import has_extension_declarations, unsupported_view_format
 from curriculum_assessment_materials import validate_static_assessment_svg
 from prerequisite_reduction_semantic_kind import (
     PrerequisiteReductionBindingError,
@@ -1798,7 +1798,7 @@ def expected_composition_view(value: dict[str, Any], locale: str,
                               *, partial_order_validator: Draft202012Validator | None = None) -> dict[str, Any]:
     """Independently reconstruct a view supported by the selected DPK profile."""
     require(not has_extension_declarations(value),
-            f"{context}: composition view format 1.3 is unsupported by the selected DPK profile; refusing downgrade")
+            f"{context}: composition view format {unsupported_view_format(value)} is unsupported by the selected DPK profile; refusing downgrade")
     partial = value.get("$schema") == v13_contracts.SOURCE_VIEW_SCHEMA_ID and value.get("viewFormatVersion") == "1.2"
     require((partial_order_validator is not None and partial)
             or (value.get("$schema", SCHEMA_IDS["composition-view"]) == SCHEMA_IDS["composition-view"]

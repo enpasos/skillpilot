@@ -805,7 +805,10 @@ public final class JsonCurriculumPackageLoader {
             CurriculumPackageJson.requirePackageViewFormat(
                     document.path("viewFormatVersion").asText(), document.path("$schema").asText(),
                     document.has("electionGroups") || document.has("historicalAssessmentPlacements")
+                            || document.has("learningUnitCoverage")
                             || document.path("rootNodes").findParents("extension").stream()
+                                    .anyMatch(node -> "structure".equals(node.path("kind").asText()))
+                            || document.path("rootNodes").findParents("learningUnit").stream()
                                     .anyMatch(node -> "structure".equals(node.path("kind").asText())));
             requireExactText(document, "viewId", id, "composition view " + id);
             requireExactText(document, "landscapeId", landscapeId, "composition view " + id);

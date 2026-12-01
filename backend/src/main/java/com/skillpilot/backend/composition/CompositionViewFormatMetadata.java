@@ -28,13 +28,13 @@ public final class CompositionViewFormatMetadata {
         for (Map<String, Object> view : views) {
             Object raw = view.get("viewFormatVersion");
             String version = raw == null ? "1.0" : raw instanceof String text ? text : "";
-            boolean extensionFormat = repository && CompositionViewExtensions.VERSION.equals(version);
+            boolean extensionFormat = repository && CompositionViewExtensions.schemaFor(version) != null;
             if (!extensionFormat && !Set.of("1.0", "1.1", "1.2").contains(version)) {
                 throw new IllegalStateException("Unsupported merged composition view format: " + raw);
             }
             versions.add(version);
             if ("1.2".equals(version) || extensionFormat) {
-                String requiredSchema = extensionFormat ? CompositionViewExtensions.SCHEMA : schema;
+                String requiredSchema = extensionFormat ? CompositionViewExtensions.schemaFor(version) : schema;
                 if (!requiredSchema.equals(view.get("$schema"))) {
                     throw new IllegalStateException("Invalid composition view " + version + " schema binding");
                 }

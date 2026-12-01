@@ -126,9 +126,9 @@ export interface CompositionView extends Record<string, unknown> {
   rootNodes: CompositionViewNode[]
 }
 
-/** Both current source formats preserve authored preparation places and child order. */
+/** The current source formats preserve authored preparation places and child order. */
 export const supportsCompositionLearningPlacements = (version: unknown): boolean =>
-  version === '1.2' || version === '1.3'
+  version === '1.2' || version === '1.3' || version === '1.4'
 
 export interface CompositionViewFinding {
   code: string
@@ -443,7 +443,7 @@ export const compileCompositionView = (
       || node.kind !== 'goalEntry' || node.acquisitionPlacement !== true
       || node.projectionRole !== 'prerequisiteOnly' || path.length < 2)) {
       findings.push({ code: 'CPV-011', severity: 'error', nodePath: pathKey,
-        message: 'acquisitionPlacement requires a nested explicit prerequisiteOnly goalEntry in view format 1.2 or 1.3.' })
+        message: 'acquisitionPlacement requires a nested explicit prerequisiteOnly goalEntry in view format 1.2, 1.3 or 1.4.' })
     }
 
     if (node.kind === 'structure') {

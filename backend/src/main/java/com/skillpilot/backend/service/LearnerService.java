@@ -8949,8 +8949,7 @@ public class LearnerService {
     private record ProjectedUnit(String landscapeId, String viewId, String focusId, String scopeId, String openingId,
             String title, DeclaredCourseUnits.Unit declaration) {
         private static ProjectedUnit declared(DeclaredCourseUnits.Unit unit, String language) {
-            String title = "en".equals(language) && org.springframework.util.StringUtils.hasText(unit.labelEn())
-                    ? unit.labelEn() : unit.label();
+            String title = com.skillpilot.backend.api.SessionLanguage.authoredText(language, unit.label(), unit.labelEn());
             return new ProjectedUnit(unit.landscapeId(), null, unit.focusId(), unit.scopeId(), unit.openingId(), title, unit);
         }
     }
@@ -8959,6 +8958,8 @@ public class LearnerService {
         List<ProjectedUnit> units = new ArrayList<>();
         if (unitLearningMaterialService != null) {
             for (var binding : unitLearningMaterialService.orientationBindings(projection.compositionViewIds())) {
+                // A unit declared on the view node opens through its own declaration: one source of openings.
+                if (projection.declaredUnits().focus(binding.sectionGoalId()) != null) continue;
                 units.add(new ProjectedUnit(binding.landscapeId(), binding.viewId(), binding.sectionGoalId(), binding.compositionNodeId(),
                         binding.orientationGoalId(), null, null));
             }
@@ -10004,7 +10005,9 @@ public class LearnerService {
                 String title = coachSectionTitle(section, projection, language);
                 if (title == null) continue;
                 var intro = material.get().introduction(language);
-                String openingId = material.get().orientationGoalId();
+                // A unit declared on the view node opens through its validated declaration, not through the material.
+                var declaredUnit = projection.declaredUnits().focus(section.syntheticGoalId());
+                String openingId = declaredUnit != null ? declaredUnit.openingId() : material.get().orientationGoalId();
                 String entryState = null;
                 if (openingId != null) {
                     if (activeId != null && !openingId.equals(activeId)) entryState = "learning";
@@ -10082,6 +10085,9 @@ public class LearnerService {
             GoalProjection projection, String language) {
         LearningGoal goal = projection.visibleGoals().get(section.syntheticGoalId());
         if (section.syntheticGoalId().equals(section.nodeId()) && goal == null) return null;
+        // A unit declared on the node is named by its declaration, in the learner's language.
+        var declared = projection.declaredUnits().focus(section.syntheticGoalId());
+        if (declared != null) return ProjectedUnit.declared(declared, language).title();
         if (com.skillpilot.backend.api.SessionLanguage.english(language)) {
             if (goal != null && org.springframework.util.StringUtils.hasText(goal.getTitleEn())) return goal.getTitleEn();
             if (org.springframework.util.StringUtils.hasText(section.label())
@@ -13394,10 +13400,11 @@ public class LearnerService {
         if (!closeLearningScope) return seeds;
         GoalProjection projection = closePersonalCurriculumLearningScope(curriculumId, seeds);
         // A foundation restored by prerequisite closure belongs to its unit and releases its cards there.
+        // Units of a course's own placement layer, and units declared on the nodes of the learner's filtered views (1.4).
         DeclaredCourseUnits declared = DeclaredCourseUnits.build(runtimeLandscapes, projection.visibleGoals(),
                 projection.targetGoalIds(), id -> compositionViewService != null
                         && (compositionViewService.isAuthoritativeForLandscape(id) || compositionViewService.hasRepositoryViews(id)),
-                id -> projectedAtomicTargetIds(List.of(id), projection));
+                id -> projectedAtomicTargetIds(List.of(id), projection), projection.learnerViews().values());
         if (declared == DeclaredCourseUnits.EMPTY) return projection;
         return new GoalProjection(projection.visibleGoals(), projection.targetGoalIds(), projection.prerequisiteOnlyGoalIds(),
                 projection.structuralGoals(), projection.compositionViewIds(), projection.presentationRootGoalIds(),

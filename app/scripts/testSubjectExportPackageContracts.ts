@@ -407,6 +407,21 @@ for (const view of mislabelledViews) {
   assert.throws(() => collectExternalCompositionGoalReferences([view], local, externalOwners, []), legacyViewError)
   assert.throws(() => validateExternalCompositionGoalReferences(undefined, [view], local), legacyViewError)
 }
+// Learning units declared on view nodes (view format 1.4) wait for a lossless package transport.
+const unitViewError = /composition view format 1\.4 is unsupported/u
+const unitFixturePath = 'contracts/composition-view/v1.4/examples/units/units-gk.view.json'
+assert.throws(() => packageContentForRepoSource(resolve(repoRoot, unitFixturePath), 'composition-view'), unitViewError)
+const unitViews: Parameters<typeof validateExternalCompositionGoalReferences>[1] = [
+  { path: 'data/views/units.view.json', data: readJson(unitFixturePath) },
+  { path: 'data/views/mislabelled-coverage.view.json', data: { viewFormatVersion: '1.0', learningUnitCoverage: 'partial' } },
+  { path: 'data/views/mislabelled-unit.view.json', data: {
+    viewFormatVersion: '1.0', rootNodes: [{ kind: 'structure', children: [{ kind: 'structure', learningUnit: {} }] }],
+  } },
+]
+for (const view of unitViews) {
+  assert.throws(() => collectExternalCompositionGoalReferences([view], local, externalOwners, []), unitViewError)
+  assert.throws(() => validateExternalCompositionGoalReferences(undefined, [view], local), unitViewError)
+}
 const partialOrderSchema = 'https://skillpilot.com/schemas/composition-view/v1.2/composition-view.schema.json'
 const partialOrderViews = physicsViews.filter(({ data }) => data.$schema === partialOrderSchema)
 assert.equal(partialOrderViews.filter(({ path }) => /\/de-he-/.test(path)).length, 10,

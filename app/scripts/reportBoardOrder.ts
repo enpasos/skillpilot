@@ -13,6 +13,8 @@
  *
  * Usage: npm --prefix app run report:board-order -- [--views=<file prefix>] [--detail]
  * The prefix selects view files by name (default `de-he-`, the Hessian views; `--views=` reads all).
+ * Boards of learning units declared on view nodes (view format 1.4) draw the rule already and are gated by
+ * `validate:learning-units` (LU-E2); they leave the report and are only counted.
  */
 import { readFileSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -54,7 +56,7 @@ function projectView(canonical: LandscapeEntry[], view: CompositionView): Learni
   return filterLearnerUnitMapToSubjects(fixture, new Set(fixture.subjectIds))
 }
 
-const zero = () => ({ views: 0, boards: 0, boardsWithUnits: 0, boardsDeclaringOrder: 0, drawn: 0, modelled: 0, implied: 0, added: 0,
+const zero = () => ({ views: 0, declaredBoards: 0, boards: 0, boardsWithUnits: 0, boardsDeclaringOrder: 0, drawn: 0, modelled: 0, implied: 0, added: 0,
   boardsChanged: 0, cycleBoards: 0, backward: 0, uncovered: 0, redundant: 0 })
 type Totals = ReturnType<typeof zero>
 const totals: Record<string, Totals> = {}
@@ -84,6 +86,10 @@ for (const [subject, canonicalPath] of Object.entries(subjects)) {
     for (const board of Object.values(fixture.entries)) {
       const nodes = (board.children ?? []).filter(id => !!fixture.entries[id])
       if (!nodes.length) continue
+      if (board.boardOrder) {
+        for (const count of [total, view]) count.declaredBoards++
+        continue
+      }
       const drawn = getLearningScopeRelations(fixture, board.id)
       // The arrows the map lifts from the goals are the demand; arrows of the guided path are no part of the order.
       const order: LearningMapRelation[] = drawn.filter(relation => relation.kind === 'requirement' || relation.kind === 'summary')
@@ -119,7 +125,8 @@ for (const [subject, canonicalPath] of Object.entries(subjects)) {
       for (const edge of declaredOnly.implied) note(`${subject}: redundant declared order (E4)`, `${where} :: ${title(edge.source)} -> ${title(edge.target)}`)
     }
     total.views++
-    console.log(`${subject}/${file}: boards ${view.boards} (with units ${view.boardsWithUnits}, declaring an order ${view.boardsDeclaringOrder}), `
+    console.log(`${subject}/${file}: boards ${view.boards} (with units ${view.boardsWithUnits}, declaring an order ${view.boardsDeclaringOrder}`
+      + `${view.declaredBoards ? `; ${view.declaredBoards} declared, gated` : ''}), `
       + `arrows drawn ${view.drawn}, modelled ${view.modelled}, implied ${view.implied}, closing steps without an arrow ${view.added}, boards with a cycle ${view.cycleBoards}, `
       + `backward ${view.backward}, uncovered demand (E3) ${view.uncovered}, redundant order (E4) ${view.redundant}`)
   }
@@ -127,7 +134,8 @@ for (const [subject, canonicalPath] of Object.entries(subjects)) {
 
 console.log()
 for (const [subject, total] of Object.entries(totals)) {
-  console.log(`${subject}: ${total.views} views, ${total.boards} boards (${total.boardsWithUnits} with units, ${total.boardsDeclaringOrder} declaring an order); `
+  console.log(`${subject}: ${total.views} views, ${total.boards} boards (${total.boardsWithUnits} with units, ${total.boardsDeclaringOrder} declaring an order`
+    + `${total.declaredBoards ? `; ${total.declaredBoards} boards of declared units, gated` : ''}); `
     + `${total.drawn} arrows drawn, ${total.implied} implied, ${total.added} steps of the closing rule without an arrow, ${total.boardsChanged} boards would change; `
     + `${total.cycleBoards} board(s) with a cycle, ${total.backward} backward arrow(s), ${total.uncovered} uncovered demand(s) (E3), ${total.redundant} redundant order step(s) (E4)`)
 }
