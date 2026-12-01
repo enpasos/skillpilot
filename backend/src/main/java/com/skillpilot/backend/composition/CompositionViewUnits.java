@@ -39,7 +39,7 @@ public final class CompositionViewUnits {
     /** One declared unit of a view, as read from the (possibly extension-filtered) source tree. */
     public record Unit(String viewId, String nodeId, String label, String labelEn, String parentNodeId,
             Map<String, Object> declaration, String firstChildGoalId, List<String> targetGoalIds,
-            List<String> preparationGoalIds, List<String> childUnitIds, List<String> after) {
+            List<String> preparationGoalIds, List<String> childUnitIds, List<String> after, int order) {
         /** The projected structure goal of the node: the unit's focus in the learner's tree. */
         public String focusId() {
             return "composition:" + viewId + ":structure:" + nodeId;
@@ -83,6 +83,7 @@ public final class CompositionViewUnits {
             Map<String, Set<String>> projected = projectOrder(order.get("after"), declared);
             for (Builder unit : entry.getValue()) unit.after.addAll(projected.getOrDefault(unit.nodeId, Set.of()));
         }
+        siblingsByParent.values().forEach(siblings -> { for (int i = 0; i < siblings.size(); i++) siblings.get(i).order = i; });
         return builders.stream().map(Builder::build).toList();
     }
 
@@ -99,6 +100,7 @@ public final class CompositionViewUnits {
         final List<String> preparations = new ArrayList<>();
         final List<String> children = new ArrayList<>();
         final Set<String> after = new TreeSet<>();
+        int order;
 
         Builder(String viewId, Map<String, Object> node, String parentNodeId, String treeParentId) {
             this.viewId = viewId;
@@ -109,14 +111,15 @@ public final class CompositionViewUnits {
             this.declaration = node.get(DECLARATION) instanceof Map<?, ?> map ? copy(map) : Map.of();
             List<Map<String, Object>> children = nodes(node.get("children"));
             Map<String, Object> first = children.isEmpty() ? null : children.getFirst();
-            this.firstChildGoalId = first != null && "goalEntry".equals(first.get("kind")) && isTarget(first)
-                    && first.get("goalId") instanceof String goal ? goal : null;
+            // The opening candidate is the authored first child when it names a goal as a target (goalEntry or canonicalSubtree).
+            this.firstChildGoalId = first != null && ("goalEntry".equals(first.get("kind")) || "canonicalSubtree".equals(first.get("kind")))
+                    && isTarget(first) && first.get("goalId") instanceof String goal ? goal : null;
             this.treeParentId = treeParentId;
         }
 
         Unit build() {
             return new Unit(viewId, nodeId, label, labelEn, parentNodeId, declaration, firstChildGoalId,
-                    List.copyOf(targets), List.copyOf(preparations), List.copyOf(children), List.copyOf(after));
+                    List.copyOf(targets), List.copyOf(preparations), List.copyOf(children), List.copyOf(after), order);
         }
     }
 
@@ -177,11 +180,75 @@ public final class CompositionViewUnits {
     }
 
     /**
-     * The checks of one source view at load. A lower format may carry neither field; a 1.4 view states
-     * its coverage, declares well-formed units (rule 1, rule 3 for the goals it names) and, when it
-     * states complete coverage, names no target outside its declared nodes.
+     * The owner of every atomic target of a view: its declared unit, or null outside every declared node. A
+     * canonical subtree counts with its atoms where the contains graph is given; a goal the view names as a
+     * preparation is no target there. The first place of a goal wins; a second place is reported in {@code duplicates}.
      */
+    public static Map<String, String> ownership(Map<String, Object> view, Map<String, List<String>> contains, List<String> duplicates) {
+        Set<String> preparations = new HashSet<>();
+        collectPreparations(nodes(view.get("rootNodes")), preparations);
+        Map<String, String> owners = new LinkedHashMap<>();
+        collectOwnership(nodes(view.get("rootNodes")), null, contains, preparations, owners, duplicates);
+        return owners;
+    }
+
+    private static void collectPreparations(List<Map<String, Object>> nodes, Set<String> preparations) {
+        for (Map<String, Object> node : nodes) {
+            if ("structure".equals(node.get("kind"))) collectPreparations(nodes(node.get("children")), preparations);
+            else if (!isTarget(node) && node.get("goalId") instanceof String goal) preparations.add(goal);
+        }
+    }
+
+    private static void collectOwnership(List<Map<String, Object>> nodes, String unit, Map<String, List<String>> contains,
+            Set<String> preparations, Map<String, String> owners, List<String> duplicates) {
+        for (Map<String, Object> node : nodes) {
+            String kind = String.valueOf(node.get("kind"));
+            if ("structure".equals(kind)) {
+                collectOwnership(nodes(node.get("children")), node.containsKey(DECLARATION) ? String.valueOf(node.get("id")) : unit,
+                        contains, preparations, owners, duplicates);
+                continue;
+            }
+            if (!isTarget(node) || !(node.get("goalId") instanceof String goal)) continue;
+            List<String> atoms = "canonicalSubtree".equals(kind) ? atomsOf(goal, contains, preparations) : List.of(goal);
+            for (String atom : atoms) {
+                if (!owners.containsKey(atom)) owners.put(atom, unit);
+                else if (!java.util.Objects.equals(owners.get(atom), unit)) {
+                    duplicates.add(atom + " under " + (owners.get(atom) == null ? "no unit" : owners.get(atom)) + " and "
+                            + (unit == null ? "no unit" : unit));
+                }
+            }
+        }
+    }
+
+    private static List<String> atomsOf(String goal, Map<String, List<String>> contains, Set<String> preparations) {
+        if (contains == null) return List.of(goal);
+        List<String> atoms = new ArrayList<>();
+        Set<String> seen = new HashSet<>();
+        List<String> pending = new ArrayList<>(List.of(goal));
+        while (!pending.isEmpty()) {
+            String current = pending.removeLast();
+            if (!seen.add(current)) continue;
+            List<String> children = contains.getOrDefault(current, List.of());
+            if (children.isEmpty()) {
+                if (current.equals(goal) || !preparations.contains(current)) atoms.add(current);
+            } else {
+                pending.addAll(children.reversed());
+            }
+        }
+        return atoms;
+    }
+
     public static void validateSource(Map<String, Object> view, String location) {
+        validateSource(view, location, null);
+    }
+
+    /**
+     * The checks of one view at load and of every merged or selected view the backend builds. A lower format
+     * may carry neither field; a 1.4 view states its coverage, declares well-formed units once each (rule 1;
+     * rule 3 on its atomic targets, canonical subtrees expanded through the contains graph where given) and,
+     * when it states complete coverage, has no atomic target outside its declared nodes.
+     */
+    public static void validateSource(Map<String, Object> view, String location, Map<String, List<String>> contains) {
         if (!isUnitsFormat(view)) {
             require(!carriesUnitFields(view), location, "learning units on structure nodes require composition view " + VERSION);
             return;
@@ -191,26 +258,24 @@ public final class CompositionViewUnits {
         require("partial".equals(coverage) || "complete".equals(coverage), location, COVERAGE + " is \"partial\" or \"complete\"");
         List<Unit> units = units(view);
         Set<String> top = new LinkedHashSet<>();
-        Map<String, String> owner = new HashMap<>();
+        Set<String> ids = new HashSet<>();
         checkConnected(nodes(view.get("rootNodes")), null, null, location, top);
         require(top.size() <= 1, location, "the topmost declared nodes are siblings");
         for (Unit unit : units) {
             String at = location + " unit " + unit.nodeId();
+            require(ids.add(unit.nodeId()), at, "the node is declared more than once");
             require(SLUG.matcher(unit.nodeId()).matches(), at, "the id of a declared node is a lowercase slug");
             require(text(unit.label()) && text(unit.labelEn()), at, "a declared node has label and labelEn");
             require(unit.declaration().keySet().equals(DECLARATION_FIELDS), at, "learningUnit has exactly promise, promiseEn and revision");
             require(text(unit.declaration().get("promise")) && text(unit.declaration().get("promiseEn")), at, "promise and promiseEn are text");
             require(unit.declaration().get("revision") instanceof String revision && REVISION.matcher(revision).matches(), at,
                     "revision is YYYY-MM-DD-vN");
-            for (String goal : unit.targetGoalIds()) {
-                String previous = owner.putIfAbsent(goal, unit.nodeId());
-                require(previous == null || previous.equals(unit.nodeId()), at, "goal " + goal + " is a target under "
-                        + previous + " and " + unit.nodeId() + " (one place)");
-            }
         }
+        List<String> duplicates = new ArrayList<>();
+        Map<String, String> owners = ownership(view, contains, duplicates);
+        require(duplicates.isEmpty(), location, "goals are targets in two places: " + duplicates + " (one place)");
         if ("complete".equals(coverage)) {
-            List<String> outside = new ArrayList<>();
-            collectOutside(nodes(view.get("rootNodes")), false, outside);
+            List<String> outside = owners.entrySet().stream().filter(entry -> entry.getValue() == null).map(Map.Entry::getKey).toList();
             require(outside.isEmpty(), location, "the view states complete coverage, but " + outside + " lie under no declared node");
         }
     }
@@ -232,23 +297,19 @@ public final class CompositionViewUnits {
         }
     }
 
-    private static void collectOutside(List<Map<String, Object>> nodes, boolean inside, List<String> outside) {
-        for (Map<String, Object> node : nodes) {
-            if ("structure".equals(node.get("kind"))) {
-                collectOutside(nodes(node.get("children")), inside || node.containsKey(DECLARATION), outside);
-            } else if (!inside && node.get("goalId") instanceof String goal && isTarget(node)) {
-                outside.add(goal);
-            }
-        }
+    public static void validateFamily(Collection<Map<String, Object>> views, String family) {
+        validateFamily(views, family, null);
     }
 
     /**
      * Rule 4 for the views of one subject and Land: one format once a view is 1.4; on shared node IDs the
-     * declaration, labels, parent, opening and order of the declared siblings agree, and a goal that is a
-     * target in two views belongs to the same unit; two views merged for one learner (equal scope but the
-     * course profile) do not differ in which shared nodes they declare.
+     * declaration, labels, parent, opening and the order of the declared siblings (their after and their
+     * relative place) agree, and the owner of every atomic target in two views agrees, an owner outside every
+     * unit included. A view may leave a shared node undeclared (a G8 stand-in): a goal it holds outside every
+     * unit may then belong to that node's unit in the other view. Two views merged for one learner (equal scope
+     * but the course profile) differ in none of this.
      */
-    public static void validateFamily(Collection<Map<String, Object>> views, String family) {
+    public static void validateFamily(Collection<Map<String, Object>> views, String family, Map<String, List<String>> contains) {
         if (views.stream().noneMatch(CompositionViewUnits::isUnitsFormat)) return;
         for (Map<String, Object> view : views) {
             require(isUnitsFormat(view), family, "view " + view.get("viewId") + " has format " + view.get("viewFormatVersion")
@@ -257,12 +318,12 @@ public final class CompositionViewUnits {
         List<Map<String, Object>> list = List.copyOf(views);
         for (int left = 0; left < list.size(); left++) {
             for (int right = left + 1; right < list.size(); right++) {
-                compare(list.get(left), list.get(right), family);
+                compare(list.get(left), list.get(right), family, contains);
             }
         }
     }
 
-    private static void compare(Map<String, Object> a, Map<String, Object> b, String family) {
+    private static void compare(Map<String, Object> a, Map<String, Object> b, String family, Map<String, List<String>> contains) {
         String pair = family + " " + a.get("viewId") + " / " + b.get("viewId");
         Map<String, Unit> unitsA = byNode(units(a)), unitsB = byNode(units(b));
         boolean merged = mergeKey(a) != null && mergeKey(a).equals(mergeKey(b));
@@ -281,14 +342,29 @@ public final class CompositionViewUnits {
             require(unitsA.containsKey(id) || !merged || !nodesA.contains(id), pair, "node " + id
                     + " is declared in one of two views merged for one learner (family)");
         }
-        Map<String, String> ownerA = new HashMap<>();
-        unitsA.values().forEach(unit -> unit.targetGoalIds().forEach(goal -> ownerA.putIfAbsent(goal, unit.nodeId())));
-        for (Unit unit : unitsB.values()) {
-            for (String goal : unit.targetGoalIds()) {
-                String owner = ownerA.get(goal);
-                require(owner == null || owner.equals(unit.nodeId()), pair, "goal " + goal + " belongs to unit " + owner
-                        + " and to unit " + unit.nodeId() + " (family)");
+        // The relative place of two shared declared siblings agrees.
+        for (Unit unit : unitsA.values()) {
+            for (Unit sibling : unitsA.values()) {
+                if (unit.nodeId().compareTo(sibling.nodeId()) >= 0
+                        || !java.util.Objects.equals(unit.parentNodeId(), sibling.parentNodeId())) continue;
+                Unit x = unitsB.get(unit.nodeId()), y = unitsB.get(sibling.nodeId());
+                if (x == null || y == null || !java.util.Objects.equals(x.parentNodeId(), y.parentNodeId())
+                        || !java.util.Objects.equals(x.parentNodeId(), unit.parentNodeId())) continue;
+                require(Integer.signum(unit.order() - sibling.order()) == Integer.signum(x.order() - y.order()), pair,
+                        "units " + unit.nodeId() + " and " + sibling.nodeId() + " stand in a different order (family)");
             }
+        }
+        // The owner of every shared target agrees, an owner outside every unit included.
+        Map<String, String> ownerA = ownership(a, contains, new ArrayList<>());
+        Map<String, String> ownerB = ownership(b, contains, new ArrayList<>());
+        for (var entry : ownerB.entrySet()) {
+            if (!ownerA.containsKey(entry.getKey())) continue;
+            String owner = entry.getValue(), other = ownerA.get(entry.getKey());
+            if (java.util.Objects.equals(owner, other)) continue;
+            boolean standIn = !merged && ((other == null && owner != null && !unitsA.containsKey(owner))
+                    || (owner == null && other != null && !unitsB.containsKey(other)));
+            require(standIn, pair, "goal " + entry.getKey() + " belongs to " + (other == null ? "no unit" : "unit " + other)
+                    + " and to " + (owner == null ? "no unit" : "unit " + owner) + " (family)");
         }
     }
 

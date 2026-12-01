@@ -10006,7 +10006,9 @@ public class LearnerService {
                 String title = coachSectionTitle(section, projection, language);
                 if (title == null) continue;
                 var intro = material.get().introduction(language);
-                String openingId = material.get().orientationGoalId();
+                // A unit declared on the view node opens through its validated declaration, not through the material.
+                var declaredUnit = projection.declaredUnits().focus(section.syntheticGoalId());
+                String openingId = declaredUnit != null ? declaredUnit.openingId() : material.get().orientationGoalId();
                 String entryState = null;
                 if (openingId != null) {
                     if (activeId != null && !openingId.equals(activeId)) entryState = "learning";
@@ -10084,6 +10086,9 @@ public class LearnerService {
             GoalProjection projection, String language) {
         LearningGoal goal = projection.visibleGoals().get(section.syntheticGoalId());
         if (section.syntheticGoalId().equals(section.nodeId()) && goal == null) return null;
+        // A unit declared on the node is named by its declaration, in the learner's language.
+        var declared = projection.declaredUnits().focus(section.syntheticGoalId());
+        if (declared != null) return ProjectedUnit.declared(declared, language).title();
         if ("en".equals(language) && goal != null && org.springframework.util.StringUtils.hasText(goal.getTitleEn())) {
             return goal.getTitleEn();
         }

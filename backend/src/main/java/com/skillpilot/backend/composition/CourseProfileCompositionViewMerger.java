@@ -70,6 +70,9 @@ public final class CourseProfileCompositionViewMerger {
     /** Each elective placement survives, since a learner may drop any sibling extension. */
     public static List<Map<String, Object>> mergeExtensionViews(List<List<Map<String, Object>>> sourceRoots,
             Map<String, List<String>> canonicalChildren) {
+        // A declared learning unit (view format 1.4) is one unit with one id in the merged tree. Where one profile
+        // makes it an extension and the other a regular part, it is regular: no stored choice can remove it.
+        sourceRoots = unifyDeclaredUnits(sourceRoots);
         // A legacy profile can still use the same structural ID for a regular
         // placement. Keep that occurrence distinct from a selectable block.
         Set<String> regularIds = new HashSet<>();
@@ -102,6 +105,54 @@ public final class CourseProfileCompositionViewMerger {
             }
             return id;
         }));
+    }
+
+    private static boolean declaresUnit(Map<String, Object> node) {
+        return "structure".equals(node.get("kind")) && node.containsKey(CompositionViewUnits.DECLARATION);
+    }
+
+    private static List<List<Map<String, Object>>> unifyDeclaredUnits(List<List<Map<String, Object>>> sourceRoots) {
+        Map<String, Set<Object>> extensions = new HashMap<>();
+        Map<String, Integer> regular = new HashMap<>();
+        List<List<Map<String, Object>>> pending = new ArrayList<>(sourceRoots);
+        while (!pending.isEmpty()) {
+            for (var node : pending.removeLast()) {
+                if (!"structure".equals(node.get("kind"))) continue;
+                if (declaresUnit(node)) {
+                    String id = text(node.get("id"));
+                    if (node.get("extension") instanceof Map<?, ?> extension) {
+                        extensions.computeIfAbsent(id, ignored -> new HashSet<>()).add(text(extension.get("id")));
+                    } else {
+                        regular.merge(id, 1, Integer::sum);
+                    }
+                }
+                pending.add(nodeMaps(node.get("children")));
+            }
+        }
+        for (var entry : extensions.entrySet()) {
+            if (entry.getValue().size() > 1) {
+                throw new IllegalStateException("Conflicting extensions of declared learning unit " + entry.getKey());
+            }
+        }
+        Set<String> regularWins = new HashSet<>(regular.keySet());
+        regularWins.retainAll(extensions.keySet());
+        if (regularWins.isEmpty()) return sourceRoots;
+        return sourceRoots.stream().map(roots -> withoutExtension(roots, regularWins)).toList();
+    }
+
+    private static List<Map<String, Object>> withoutExtension(List<Map<String, Object>> nodes, Set<String> ids) {
+        var result = new ArrayList<Map<String, Object>>();
+        for (var node : nodes) {
+            if (!"structure".equals(node.get("kind"))) {
+                result.add(node);
+                continue;
+            }
+            var copy = new LinkedHashMap<>(node);
+            if (declaresUnit(node) && ids.contains(text(node.get("id")))) copy.remove("extension");
+            copy.put("children", withoutExtension(nodeMaps(node.get("children")), ids));
+            result.add(copy);
+        }
+        return result;
     }
 
     private static void collectStructureIds(List<Map<String, Object>> nodes, String enclosingExtension,
@@ -138,7 +189,8 @@ public final class CourseProfileCompositionViewMerger {
             }
             String extension = extensionId(node, enclosingExtension);
             var copy = new LinkedHashMap<>(node);
-            copy.put("id", resolveId.apply(text(node.get("id")), extension));
+            // A declared learning unit keeps its id in every placement.
+            if (!declaresUnit(node)) copy.put("id", resolveId.apply(text(node.get("id")), extension));
             var originalChildren = nodeMaps(node.get("children"));
             var children = rewriteStructureIds(originalChildren, extension, resolveId);
             copy.put("children", children);
@@ -1074,6 +1126,9 @@ public final class CourseProfileCompositionViewMerger {
     private static String groupingKey(Map<String, Object> node) {
         if (!"structure".equals(text(node.get("kind")))) {
             return leafIdentity(node);
+        }
+        if (declaresUnit(node)) {
+            return "unit:" + text(node.get("id"));
         }
         if (node.get("extension") instanceof Map<?, ?> extension) {
             return "extension:" + text(extension.get("id"));

@@ -70,10 +70,24 @@ class ClaudeV1ViewUnitIntegrationTest {
             for (String view : List.of("units-gk.view.json", "units-lk.view.json")) Files.copy(FIXTURE.resolve(view), views.resolve(view));
             Files.writeString(directory.resolve("curriculum_manifest.json"),
                     "{\"curricula\": [{\"id\": \"" + SUBJECT + "\", \"title\": \"Einheitenfach\"}]}");
+            // A learning material bound to the declared node Bewegung names another opening (G1). The declaration wins.
+            Path materials = Files.createDirectories(directory.resolve("materials"));
+            Files.writeString(materials.resolve("bewegung.json"), conflictingMaterial());
+            Files.writeString(directory.resolve("unit-learning-materials.json"),
+                    "{\"schemaVersion\": 1, \"materials\": [\"materials/bewegung.json\"]}");
             registry.add("skillpilot.landscapes.directory", directory::toString);
         } catch (IOException e) {
             throw new UncheckedIOException(e);
         }
+    }
+
+    private static String conflictingMaterial() throws IOException {
+        Map<String, Object> intro = Map.of("question", "Wie bewegt sich der Wagen?", "promise", "Bewegungen beschreiben",
+                "scene", "Ein Wagen rollt.", "imageUrl", "/assets/units/bewegung.png", "imageAlt", "Ein rollender Wagen",
+                "topics", List.of("Geschwindigkeit"));
+        return JSON.writeValueAsString(Map.of("schemaVersion", 2, "unit", Map.of("landscapeId", SUBJECT, "compositionNodeId", "bewegung",
+                "viewIds", List.of("units-gk", "units-lk"), "orientationGoalId", goals().get("G1")),
+                "intro", Map.of("de", intro, "en", intro)));
     }
 
     @SuppressWarnings("unchecked")
@@ -170,6 +184,32 @@ class ClaudeV1ViewUnitIntegrationTest {
             assertBox(forceBoundary, 1, 1);
             openPractice(forceBoundary, CARD_FORCE);
         }
+    }
+
+    @org.junit.jupiter.api.Test
+    void theCoachIntroducesTheDeclaredOpeningAlthoughAMaterialNamesAnother() throws Exception {
+        createLearner(true, "maximum");
+        newChat();
+        complete(activatePublished(context(), G.get("O1")));
+        JsonNode opening = context();
+        assertThat(activeId(opening)).isEqualTo(G.get("O2"));
+        assertThat(frontierIds(opening)).doesNotContain(G.get("G1"));
+        JsonNode introduction = opening.path("activeGoalContext").path("unitIntroduction");
+        assertThat(introduction.path("sectionTitle").asText()).isEqualTo("Motion");
+        assertThat(introduction.path("orientationGoalId").asText()).isEqualTo(G.get("O2"));
+        assertThat(introduction.path("state").asText()).isEqualTo("orientation");
+        complete(opening);
+        // AutoPilot leads on (Kraft's opening, the preparation) until the first goal of Bewegung is active.
+        JsonNode learning = context();
+        for (int step = 0; step < 4 && !activeId(learning).equals(G.get("G1")); step++) {
+            if (activeId(learning).isBlank()) learning = activatePublished(learning, frontierIds(learning).getFirst());
+            complete(learning);
+            learning = context();
+        }
+        assertThat(activeId(learning)).isEqualTo(G.get("G1"));
+        JsonNode later = learning.path("activeGoalContext").path("unitIntroduction");
+        assertThat(later.path("orientationGoalId").asText()).isEqualTo(G.get("O2"));
+        assertThat(later.path("state").asText()).isEqualTo("learning");
     }
 
     private List<String> focusIds() {

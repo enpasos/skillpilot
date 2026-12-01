@@ -674,6 +674,14 @@ public class CompositionViewService {
 
     public CompositionViewExtensions.Selection selectExtensionsForLearnerScope(
             Map<String, Object> view, Object selection) {
+        var result = selectExtensions(view, selection);
+        // The units a learner receives are those of the tree actually built for the stored choice.
+        CompositionViewUnits.validateSource(result.view(), "learner view " + view.get("viewId") + " with choice " + selection,
+                unitContainsGraph(result.view()));
+        return result;
+    }
+
+    private CompositionViewExtensions.Selection selectExtensions(Map<String, Object> view, Object selection) {
         var selected = CompositionViewExtensions.select(view, selection);
         if (selected.excludedNodes().isEmpty() || !(view.get("mergedFromViewIds") instanceof List<?> sourceIds)) {
             return selected;
@@ -863,7 +871,8 @@ public class CompositionViewService {
                 Map<String, List<Map<String, Object>>> family = new LinkedHashMap<>();
                 landscapeViews.forEach(view -> family.computeIfAbsent(
                         normalizeValue(asString(asMap(view.get("scope")).get("jurisdiction"))), ignored -> new ArrayList<>()).add(view));
-                family.forEach((jurisdiction, members) -> CompositionViewUnits.validateFamily(members, landscapeId + " / " + jurisdiction));
+                family.forEach((jurisdiction, members) -> CompositionViewUnits.validateFamily(members, landscapeId + " / " + jurisdiction,
+                        members.stream().anyMatch(CompositionViewUnits::isUnitsFormat) ? unitContainsGraph(members.getFirst()) : null));
                 Map<String, List<Map<String, Object>>> byJurisdiction = new LinkedHashMap<>();
                 landscapeViews.stream().filter(CompositionViewExtensions::supports).forEach(view -> {
                     String jurisdiction = normalizeValue(asString(asMap(view.get("scope")).get("jurisdiction")));
@@ -899,11 +908,16 @@ public class CompositionViewService {
             }
             validateProjectionRoles(view.get("rootNodes"), path, "rootNodes", extensionFormat);
             CompositionViewExtensions.sourceGroups(view);
-            CompositionViewUnits.validateSource(view, path.toString());
+            CompositionViewUnits.validateSource(view, path.toString(), unitContainsGraph(view));
             return stagePlanRuntimeIndex().instrument(path, view);
         } catch (IOException e) {
             throw new IllegalStateException("Failed to parse composition view " + path, e);
         }
+    }
+
+    /** The canonical contains graph for the unit checks of a 1.4 view, where the service has one. */
+    private Map<String, List<String>> unitContainsGraph(Map<String, Object> view) {
+        return canonicalGraphSupplier != null && CompositionViewUnits.isUnitsFormat(view) ? canonicalGraphSupplier.get() : null;
     }
 
     private static Map<String, Object> asMap(Object value) {
@@ -1139,6 +1153,7 @@ public class CompositionViewService {
             if (migrations.getFirst() != null) merged.put(migrationField, migrations.getFirst());
             CompositionViewExtensions.groups(merged);
         }
+        CompositionViewUnits.validateSource(merged, "merged view " + merged.get("viewId"), unitContainsGraph(merged));
         return Collections.unmodifiableMap(merged);
     }
 

@@ -130,6 +130,23 @@ class CompositionViewUnitsTest {
             children(node(lk, "bewegung")).add(g0);
         }, "belongs to unit");
         assertFamilyRefused(lk -> node(lk, "kraft").remove("learningUnit"), "merged for one learner");
+        // A shared target owned by Mechanik in one view and outside every unit in the other.
+        assertFamilyRefused(lk -> {
+            var g0 = children(node(lk, "mechanik")).stream().filter(child -> "goalEntry".equals(child.get("kind"))).toList().get(1);
+            children(node(lk, "mechanik")).remove(g0);
+            children(node(lk, "fach")).add(new LinkedHashMap<>(Map.of("kind", "structure", "id", "anhang", "label", "Anhang",
+                    "children", new ArrayList<>(List.of(g0)))));
+        }, "and to no unit");
+        // Shared declared siblings in another relative order.
+        assertFamilyRefused(lk -> {
+            node(lk, "mechanik").remove("childOrder");
+            var mechanik = children(node(lk, "mechanik"));
+            var bewegungNode = node(lk, "bewegung");
+            var kraftNode = node(lk, "kraft");
+            int b = mechanik.indexOf(bewegungNode), k = mechanik.indexOf(kraftNode);
+            mechanik.set(b, kraftNode);
+            mechanik.set(k, bewegungNode);
+        }, "order (family)");
         assertFamilyRefused(lk -> {
             lk.put("viewFormatVersion", "1.2");
             lk.remove(CompositionViewUnits.COVERAGE);
@@ -154,13 +171,24 @@ class CompositionViewUnitsTest {
         var merged = service.findLearnerScopeView(landscape, Map.of("schoolForm", "Gymnasium", "stage", "SekII", "courseProfile", "GK+LK"));
         assertThat(merged.get("viewFormatVersion")).isEqualTo(CompositionViewUnits.VERSION);
         assertThat(merged.get(CompositionViewUnits.COVERAGE)).isEqualTo("partial");
-        var units = CompositionViewUnits.units(merged);
-        assertThat(units).extracting(CompositionViewUnits.Unit::nodeId).containsExactly("mechanik", "bewegung", "kraft");
-        var bewegung = units.get(1);
-        Map<String, String> goals = (Map<String, String>) expected().get("goals");
-        // The merged unit holds the goals of both profiles, the Leistungskurs goals included.
-        assertThat(bewegung.targetGoalIds()).contains(goals.get("L1"), goals.get("TL"), goals.get("G1"));
-        assertThat(units.get(2).after()).containsExactly("bewegung");
+        // Kraft is an extension in the Grundkurs and regular in the Leistungskurs: the merged tree holds it once, with its
+        // id, under every stored choice, and its units equal the fixture's merged case.
+        Map<String, Object> mergedCase = ((List<Map<String, Object>>) expected().get("cases")).stream()
+                .filter(item -> "gk+lk:absent+basis+maximum".equals(item.get("id"))).findFirst().orElseThrow();
+        for (String key : List.of("absent", "basis", "maximum")) {
+            var view = service.selectExtensionsForLearnerScope(merged, selection(key)).view();
+            var units = CompositionViewUnits.units(view);
+            List<Map<String, Object>> want = (List<Map<String, Object>>) mergedCase.get("units");
+            assertThat(units).as(key).extracting(CompositionViewUnits.Unit::nodeId)
+                    .containsExactlyElementsOf(want.stream().map(unit -> (String) unit.get("id")).toList());
+            for (int index = 0; index < units.size(); index++) {
+                assertThat(units.get(index).targetGoalIds()).as(key + " " + units.get(index).nodeId())
+                        .containsExactlyInAnyOrderElementsOf((List<String>) want.get(index).get("ownGoalIds"));
+                assertThat(units.get(index).after()).as(key).containsExactlyInAnyOrderElementsOf((List<String>) want.get(index).get("after"));
+                assertThat(units.get(index).firstChildGoalId()).as(key).isEqualTo(want.get(index).get("openingGoalId"));
+            }
+            assertThat(String.valueOf(view)).doesNotContain(":placement-");
+        }
 
         // A family whose views disagree on a shared unit does not load.
         var lk = read("units-lk.view.json");
@@ -172,13 +200,51 @@ class CompositionViewUnitsTest {
     }
 
     @Test
-    void theProfileMergeKeepsTheNodeIdOfADeclaredUnit() {
+    @SuppressWarnings("unchecked")
+    void theProfileMergeKeepsOneDeclaredUnitWithItsId() {
         Map<String, Object> declaration = Map.of("promise", "p", "promiseEn", "p", "revision", "2026-12-01-v1");
-        java.util.function.Function<String, Map<String, Object>> section = id -> new LinkedHashMap<>(Map.of("kind", "structure", "id", id,
-                "label", "Abschnitt", "labelEn", "Section", "learningUnit", declaration,
-                "children", List.of(Map.of("kind", "goalEntry", "goalId", "a"))));
-        assertThatThrownBy(() -> CourseProfileCompositionViewMerger.merge(List.of(section.apply("unit-gk"), section.apply("unit-lk"))))
-                .hasMessageContaining("Conflicting node metadata");
+        java.util.function.BiFunction<String, Boolean, Map<String, Object>> section = (goal, elective) -> {
+            var node = new LinkedHashMap<String, Object>(Map.of("kind", "structure", "id", "einheit", "label", "Einheit",
+                    "labelEn", "Unit", "learningUnit", declaration, "children", List.of(Map.of("kind", "goalEntry", "goalId", goal))));
+            if (elective) node.put("extension", Map.of("id", "einheit", "groupId", "g", "previouslyRegular", true));
+            return node;
+        };
+        var merged = CourseProfileCompositionViewMerger.mergeExtensionViews(
+                List.of(List.of(section.apply("a", true)), List.of(section.apply("b", false))), null);
+        assertThat(merged).hasSize(1);
+        assertThat(merged.getFirst().get("id")).isEqualTo("einheit");
+        assertThat(merged.getFirst()).doesNotContainKey("extension");
+        assertThat((List<Map<String, Object>>) merged.getFirst().get("children")).extracting(child -> child.get("goalId"))
+                .containsExactlyInAnyOrder("a", "b");
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void theOpeningIsTheAuthoredFirstChildAndOwnershipCountsExpandedAtoms() throws Exception {
+        Map<String, String> goals = (Map<String, String>) expected().get("goals");
+        // A canonicalSubtree that names the atomic orientation goal is the opening candidate, as in TypeScript.
+        var subtree = read("units-gk.view.json");
+        children(node(subtree, "bewegung")).set(0, new LinkedHashMap<>(Map.of("kind", "canonicalSubtree", "goalId", goals.get("O2"))));
+        assertThat(CompositionViewUnits.units(subtree).get(1).firstChildGoalId()).isEqualTo(goals.get("O2"));
+        // A preparation before the opening leaves no candidate.
+        var preparationFirst = read("units-gk.view.json");
+        var bewegung = children(node(preparationFirst, "bewegung"));
+        var preparation = bewegung.stream().filter(child -> "prerequisiteOnly".equals(child.get("projectionRole"))).findFirst().orElseThrow();
+        bewegung.remove(preparation);
+        bewegung.addFirst(preparation);
+        assertThat(CompositionViewUnits.units(preparationFirst).get(1).firstChildGoalId()).isNull();
+        // A canonical subtree in Kraft whose atoms include G1 of Bewegung: the expanded ownership finds the second place.
+        var hidden = read("units-gk.view.json");
+        children(node(hidden, "kraft")).add(new LinkedHashMap<>(Map.of("kind", "canonicalSubtree", "goalId", "cluster-x")));
+        Map<String, List<String>> contains = Map.of("cluster-x", List.of(goals.get("G1"), goals.get("G3")));
+        CompositionViewUnits.validateSource(hidden, "named only");
+        assertThatThrownBy(() -> CompositionViewUnits.validateSource(hidden, "expanded", contains)).hasMessageContaining("(one place)");
+        // A node declared twice.
+        var twice = read("units-gk.view.json");
+        var workshop = node(twice, "werkstatt");
+        workshop.put("learningUnit", node(twice, "bewegung").get("learningUnit"));
+        workshop.put("id", "kraft");
+        assertThatThrownBy(() -> CompositionViewUnits.validateSource(twice, "twice")).hasMessageContaining("declared more than once");
     }
 
     private static void assertRefused(Consumer<Map<String, Object>> mutate, String message) throws Exception {
