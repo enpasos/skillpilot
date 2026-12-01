@@ -36,7 +36,7 @@ Der Product Owner will Hessen Mathematik und Physik auf das Niveau des Kurses Li
 
 **Nachweise.** Bestehende Ziele ändern sich nur in drei Clustern (ihr `contains` nimmt die Einstiege auf), Teile A bis D, die Planungsfreigabe, die Registry V9 und veröffentlichte Verträge sind bytegleich. Der vollständige Export-Gate auf dem Zweig zeigt die Physik bei M7 (888 Ziele, 756 atomar); die Statusdateien sind daraus übernommen. Sichtenvalidierung, Einheiten, Graph, Minimalität, W1, Physikprojektion, Karten und rund 1.100 Backend-Tests in 16 Klassen sind grün.
 
-**Integration offen.** [PR #304](https://github.com/enpasos/skillpilot/pull/304).
+**Integration offen.** [PR #305](https://github.com/enpasos/skillpilot/pull/305).
 
 ## 1. Dezember 2026, 07:16 MEZ – Ein Kurs in zwei Sprachen: die Lineare Algebra auf Deutsch
 
