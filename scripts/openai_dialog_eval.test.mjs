@@ -15,6 +15,8 @@ const response = (data, status = 200) => ({ ok: status === 200, status, headers:
 const complete = overrides => ({ id: 'resp_fixture', model: config().model, status: 'completed', usage: { input_tokens: 20, output_tokens: 10 }, output: [{ type: 'message', content: [{ type: 'output_text', text: 'Hello' }] }], ...overrides })
 const payload = () => ({ model: config().model, input: [{ role: 'user', content: 'Hello' }] })
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex')
+// The client tests below use fake networks; they run on the last day of the verified prices, not on the wall clock.
+const pricedDay = () => new Date(`${config().pricing.validThrough}T12:00:00Z`)
 
 test('build, Git and verification children never inherit API or production credentials', () => {
   assert.deepEqual(childEnvironment({ PATH: '/usr/bin', JAVA_HOME: '/jdk', OPENAI_EVAL_API_KEY: 'secret', DATABASE_URL: 'credentials', JAVA_TOOL_OPTIONS: 'untrusted' }), { PATH: '/usr/bin', JAVA_HOME: '/jdk' })
@@ -101,6 +103,7 @@ test('missing API key and expired/unbounded configuration fail closed', () => {
   expired.setUTCDate(expired.getUTCDate() + 1)
   assert.throws(() => validateConfig(config(), expired), /expired/u)
   assert.doesNotThrow(() => validateConfig(config(), expired, { requireCurrentPricing: false }))
+  assert.throws(() => new ResponsesClient({ apiKey: 'fixture', config: config(), now: expired }), /expired/u)
   for (const changes of [{ maxEstimatedUsd: 0 }, { maxRequests: 0 }, { maxOutputTokens: 9000 }, { repetitions: 0 }, { model: 'unpriced-model' }]) {
     assert.throws(() => validateConfig({ ...config(), ...changes }))
   }
@@ -108,7 +111,7 @@ test('missing API key and expired/unbounded configuration fail closed', () => {
 
 test('Responses requests use fixed origin, no storage, no redirect, bounded output and explicit usage', async () => {
   let seen
-  const client = new ResponsesClient({ apiKey: 'test-only-key', config: config(), fetchImpl: async (url, request) => { seen = { url, request }; return response(complete()) } })
+  const client = new ResponsesClient({ apiKey: 'test-only-key', config: config(), now: pricedDay(), fetchImpl: async (url, request) => { seen = { url, request }; return response(complete()) } })
   await client.respond(payload(), 'test')
   assert.equal(seen.url, 'https://api.openai.com/v1/responses')
   assert.equal(seen.request.redirect, 'error')
@@ -125,7 +128,7 @@ test('Responses requests use fixed origin, no storage, no redirect, bounded outp
 
 test('cost reservation blocks before network, including a single oversized-cost request', async () => {
   let called = false
-  const client = new ResponsesClient({ apiKey: 'fixture', config: { ...config(), maxEstimatedUsd: 0.001 }, fetchImpl: async () => { called = true } })
+  const client = new ResponsesClient({ apiKey: 'fixture', config: { ...config(), maxEstimatedUsd: 0.001 }, now: pricedDay(), fetchImpl: async () => { called = true } })
   await assert.rejects(client.respond(payload(), 'test'), /reservation/u)
   assert.equal(called, false)
   assert.equal(client.usage.requests, 0)
@@ -140,7 +143,7 @@ test('timeouts, HTTP errors and incomplete/invalid usage halt with no hidden ret
     async () => response(complete({ usage: { input_tokens: 1e9, output_tokens: 10 } })),
   ]) {
     let calls = 0
-    const client = new ResponsesClient({ apiKey: 'fixture', config: config(), fetchImpl: async () => { calls++; return fake() } })
+    const client = new ResponsesClient({ apiKey: 'fixture', config: config(), now: pricedDay(), fetchImpl: async () => { calls++; return fake() } })
     await assert.rejects(client.respond(payload(), 'test'))
     await assert.rejects(client.respond(payload(), 'test2'), /halted/u)
     assert.equal(calls, 1)
@@ -149,10 +152,10 @@ test('timeouts, HTTP errors and incomplete/invalid usage halt with no hidden ret
 })
 
 test('request and byte ceilings cannot be bypassed', async () => {
-  const client = new ResponsesClient({ apiKey: 'fixture', config: { ...config(), maxRequests: 1 }, fetchImpl: async () => response(complete()) })
+  const client = new ResponsesClient({ apiKey: 'fixture', config: { ...config(), maxRequests: 1 }, now: pricedDay(), fetchImpl: async () => response(complete()) })
   await client.respond(payload(), 'first')
   await assert.rejects(client.respond(payload(), 'second'), /request limit/u)
-  const other = new ResponsesClient({ apiKey: 'fixture', config: config(), fetchImpl: async () => { assert.fail('must not send oversized request') } })
+  const other = new ResponsesClient({ apiKey: 'fixture', config: config(), now: pricedDay(), fetchImpl: async () => { assert.fail('must not send oversized request') } })
   await assert.rejects(other.respond({ ...payload(), instructions: 'x'.repeat(200001) }, 'large'), /size limit/u)
 })
 
