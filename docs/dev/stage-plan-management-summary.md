@@ -38,6 +38,20 @@ Der Product Owner will Hessen Mathematik und Physik „in jeder Hinsicht“ auf 
 
 **Integration offen.** [PR #285](https://github.com/enpasos/skillpilot/pull/285).
 
+## 30. November 2026, 23:28 MEZ – Kürzere CI, Schritt 1: jeder Backend-Fall einmal, kleinere Checkouts
+
+Der Product Owner hat die zweistufige CI am 30. November 2026 begrüßt („klingt sehr gut“) und die offenen Punkte freigegeben. Dieser erste Schritt entfernt keine Prüfung: Er beschleunigt den heutigen vollständigen Lauf. Die zwei Stufen selbst (Fokus blockiert, Rest nachts) folgen als eigener PR mit der konkreten Liste für den Product Owner; erst er schaltet sie ein.
+
+Die Abschlüsse von #282 sind in diesem PR nachgetragen.
+
+**Entscheidungen.**
+- **Jeder Backend-Fall einmal:** Der große Backend-Lauf und der eigenständige Assessment-Lauf führten 539 identische Fälle doppelt aus. Eine Aufteilung (`backend/backend-assessment-tests.tsv`, geprüft von `scripts/verify_backend_test_partition.py`) ordnet jeden der 3.274 Fälle genau einem Lauf zu; PostgreSQL- und Browserfälle behalten ihre eigene Umgebung.
+- **Kleinere Checkouts:** Vier Jobs holen nur noch, was ihre Prüfungen lesen, statt 43 GiB.
+
+**Nachweise.** Gebaut von Codex (Pakete A1 und A3 vom 27. November, auf den aktuellen Stand gebracht). Lokal bestanden 58 ausgeführte Stichproben aus beiden Teilen, die Produktprüfungen der vier verkleinerten Checkouts, Actionlint, elf Workflowprüfungen, sieben Prüfungen der Plattenreserve und 27 Prüfungen des Gradle-Aufrufs. Die Zeitersparnis misst der gehostete Lauf dieses PR.
+
+**Integration offen.** [PR #284](https://github.com/enpasos/skillpilot/pull/284).
+
 ## 30. November 2026, 22:50 MEZ – Lernkarte und Baum: das Zeichen eines offenen Ziels zeigt, was zu tun ist
 
 Der Product Owner fragte, ob Zielarten Icons bekommen sollen, weil die Art bisher nur in einer zarten grauen Unterzeile stand. Fable 5.2 schlug vor, kein zusätzliches Icon einzuführen, sondern das vorhandene Standzeichen offener Ziele die Art zeigen zu lassen; der Product Owner hat die offenen Punkte am 30. November 2026 pauschal freigegeben.
@@ -62,7 +76,7 @@ Die Abschlüsse von #272 und #275 bis #281 sind in diesem PR nachgetragen.
 
 **Nachweise.** Es bestehen `testGoalBookUnitChaptersModel.ts` (mit dem ausgelieferten Kurs), `testDeployGoalVisualizations.ts` (113 verlinkte Kursbilder), `check_exam_pass_marks.py` und `check_course_formulas.py`. Eine erzwungene Verschränkung reproduziert den CI-Fehler genau (Plan ungültig mit `personalization-root-unknown`); mit der Korrektur bestand der Test zehn von zehn frischen Läufen.
 
-**Integration offen.** [PR #282](https://github.com/enpasos/skillpilot/pull/282).
+**Integration abgeschlossen.** [PR #282](https://github.com/enpasos/skillpilot/pull/282) kam am 30. November 2026 um 22:16 MEZ über den Merge-Commit `6b09e53522` auf `main`; der PR-Stand `19ffc57c0f` ist darin enthalten. Die PR-CI bestand mit 24 Prüfungen, eine optionale wurde übersprungen; `backend-ci` bestand ohne Neustart. Der vollständige Lauf auf `main` auf `6b09e53522` bestand um 23:24 MEZ mit 14 von 14 Jobs ([Lauf 46515060089](https://github.com/enpasos/skillpilot/actions/runs/46515060089)).
 
 ## 30. November 2026, 16:54 MEZ – Die Reihenfolge einer Fläche: eine Regel für Daten, Lernkarte und Lernzielbuch
 

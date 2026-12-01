@@ -11,6 +11,7 @@ on:
       - '!AGENTS.md'
       - '!docs/**'
       - 'docs/qa-ci/status/**'
+      - 'docs/dev/assessment-gated-completion-implementation-plan.md'
       - 'docs/concept/skill-graph/examples/**'
       - 'docs/legal/ai-transparency-inventory.json'
       - '!sandbox/**'
@@ -26,11 +27,12 @@ on:
       - '!AGENTS.md'
       - '!docs/**'
       - 'docs/qa-ci/status/**'
+      - 'docs/dev/assessment-gated-completion-implementation-plan.md'
       - 'docs/concept/skill-graph/examples/**'
       - 'docs/legal/ai-transparency-inventory.json'
       - '!sandbox/**'
       - '!tmp/**'
-     
+
 permissions:
   contents: read
 
@@ -49,46 +51,23 @@ jobs:
   action-regression-ci:
     runs-on: ubuntu-latest
     steps:
-      # Full checkouts include the immutable curriculum QA archives. Keep all
-      # repository inputs; remove only unused SDKs from this disposable runner.
-      - &reserve_repository_disk
-        name: Reserve disk space for the complete repository
-        working-directory: ${{ runner.temp }}
-        shell: bash
-        run: |
-          set -euo pipefail
-          test "${RUNNER_ENVIRONMENT:-}" = github-hosted
-          test "${RUNNER_OS:-}" = Linux
-          df -h "${GITHUB_WORKSPACE}"
-          df -i "${GITHUB_WORKSPACE}"
-          # Keep Python, Java/JDK and Node caches plus system build tools.
-          sudo rm -rf -- \
-            /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup \
-            /usr/share/swift /usr/local/julia* /usr/share/miniconda \
-            /opt/az /opt/microsoft/powershell /usr/local/share/powershell \
-            /usr/local/share/boost /usr/local/share/vcpkg \
-            /home/linuxbrew "${HOME}/.rustup" "${HOME}/.cargo"
-          if [ -d /opt/hostedtoolcache ]; then
-            sudo find /opt/hostedtoolcache -mindepth 1 -maxdepth 1 \
-              ! -name Python ! -name 'Java*' ! -iname 'node*' -exec rm -rf -- {} +
-          fi
-          if ! sudo docker image prune --all --force; then
-            echo "::warning::Docker image cleanup unavailable; the disk budget is still required."
-          fi
-          sudo apt-get clean
-          df -h "${GITHUB_WORKSPACE}"
-          df -i "${GITHUB_WORKSPACE}"
-          # 43 GiB worktree + 15 GiB shallow Git reserve + 8 GiB dependencies/builds.
-          required_bytes=$((66 * 1024 * 1024 * 1024))
-          available_bytes="$(df -B1 --output=avail "${GITHUB_WORKSPACE}" | tail -n 1)"
-          if [ "${available_bytes}" -lt "${required_bytes}" ]; then
-            echo "::error::Full checkout needs ${required_bytes} free bytes; only ${available_bytes} are available after cleanup."
-            exit 1
-          fi
       - name: Checkout
         uses: actions/checkout@v6
-      - &verify_repository_disk
-        name: Verify disk reserve after the complete checkout
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.github/
+            /ai/
+            /deploy/
+            /docs/deploy/
+            /scripts/
+            /tools/demo-video/
+            /app/package.json
+            /app/package-lock.json
+      - &verify_sparse_checkout_disk
+        name: Verify disk reserve after sparse checkout
         working-directory: ${{ github.workspace }}
         shell: bash
         run: |
@@ -96,10 +75,10 @@ jobs:
           df -h .
           df -i .
           du -sh .git
-          required_bytes=$((8 * 1024 * 1024 * 1024))
+          required_bytes=$((10 * 1024 * 1024 * 1024))
           available_bytes="$(df -B1 --output=avail . | tail -n 1)"
           if [ "${available_bytes}" -lt "${required_bytes}" ]; then
-            echo "::error::Dependencies and builds need ${required_bytes} free bytes after checkout; only ${available_bytes} remain."
+            echo "::error::Dependencies and builds need ${required_bytes} free bytes; only ${available_bytes} remain."
             exit 1
           fi
       - name: Use Node.js
@@ -183,10 +162,48 @@ jobs:
     name: OpenAI MCP Apps CI
     runs-on: ubuntu-latest
     steps:
-      - *reserve_repository_disk
       - name: Checkout
         uses: actions/checkout@v6
-      - *verify_repository_disk
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.github/
+            /ai/
+            /app/
+            !/app/public/*
+            /app/public/favicon/
+            /backend/
+            /deploy/
+            /docs/deploy/
+            /docs/security/
+            /docs/concept/runtime-workflows/
+            /contracts/drafts/
+            /contracts/openai/
+            /contracts/published/
+            /contracts/oauth/
+            /LICENSES/
+            /scripts/
+            /curricula/**/*.json
+            /curricula/**/*.json.snapshot
+            !/curricula/**/quality/**
+      - *verify_sparse_checkout_disk
+      # The revision reader also rejects symlinks in non-JSON runtime paths.
+      # Sparse checkout has already omitted those paths, but the index retains them.
+      - name: Reject symlinks omitted from the curriculum revision checkout
+        run: |
+          python3 - <<'PYCODE'
+          import subprocess
+
+          index = subprocess.check_output(["git", "ls-files", "--stage", "-z", "--", "curricula"])
+          for entry in index.split(b"\0"):
+              if not entry:
+                  continue
+              metadata, path = entry.split(b"\t", 1)
+              if metadata.startswith(b"120000 ") and b"quality" not in path.split(b"/")[1:-1]:
+                  raise SystemExit(f"Symlink is forbidden in curriculum runtime inputs: {path!r}")
+          PYCODE
       - name: Use Node.js
         uses: actions/setup-node@v6
         with:
@@ -302,10 +319,17 @@ jobs:
     name: OpenAI MCP V1 public edge CI
     runs-on: ubuntu-latest
     steps:
-      - *reserve_repository_disk
       - name: Checkout
         uses: actions/checkout@v6
-      - *verify_repository_disk
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /.github/
+            /deploy/
+            /scripts/
+      - *verify_sparse_checkout_disk
       - name: Validate public edge script
         run: |
           bash -n scripts/verify_openai_v1_public_edge.sh
@@ -322,10 +346,59 @@ jobs:
       run:
         working-directory: app
     steps:
-      - *reserve_repository_disk
+      # Full checkouts include the immutable curriculum QA archives. Keep all
+      # repository inputs; remove only unused SDKs from this disposable runner.
+      - &reserve_repository_disk
+        name: Reserve disk space for the complete repository
+        working-directory: ${{ runner.temp }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "${RUNNER_ENVIRONMENT:-}" = github-hosted
+          test "${RUNNER_OS:-}" = Linux
+          df -h "${GITHUB_WORKSPACE}"
+          df -i "${GITHUB_WORKSPACE}"
+          # Keep Python, Java/JDK and Node caches plus system build tools.
+          sudo rm -rf -- \
+            /usr/local/lib/android /usr/share/dotnet /opt/ghc /usr/local/.ghcup \
+            /usr/share/swift /usr/local/julia* /usr/share/miniconda \
+            /opt/az /opt/microsoft/powershell /usr/local/share/powershell \
+            /usr/local/share/boost /usr/local/share/vcpkg \
+            /home/linuxbrew "${HOME}/.rustup" "${HOME}/.cargo"
+          if [ -d /opt/hostedtoolcache ]; then
+            sudo find /opt/hostedtoolcache -mindepth 1 -maxdepth 1 \
+              ! -name Python ! -name 'Java*' ! -iname 'node*' -exec rm -rf -- {} +
+          fi
+          if ! sudo docker image prune --all --force; then
+            echo "::warning::Docker image cleanup unavailable; the disk budget is still required."
+          fi
+          sudo apt-get clean
+          df -h "${GITHUB_WORKSPACE}"
+          df -i "${GITHUB_WORKSPACE}"
+          # 43 GiB worktree + 15 GiB shallow Git reserve + 8 GiB dependencies/builds.
+          required_bytes=$((66 * 1024 * 1024 * 1024))
+          available_bytes="$(df -B1 --output=avail "${GITHUB_WORKSPACE}" | tail -n 1)"
+          if [ "${available_bytes}" -lt "${required_bytes}" ]; then
+            echo "::error::Full checkout needs ${required_bytes} free bytes; only ${available_bytes} are available after cleanup."
+            exit 1
+          fi
       - name: Checkout
         uses: actions/checkout@v6
-      - *verify_repository_disk
+      - &verify_repository_disk
+        name: Verify disk reserve after the complete checkout
+        working-directory: ${{ github.workspace }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          df -h .
+          df -i .
+          du -sh .git
+          required_bytes=$((8 * 1024 * 1024 * 1024))
+          available_bytes="$(df -B1 --output=avail . | tail -n 1)"
+          if [ "${available_bytes}" -lt "${required_bytes}" ]; then
+            echo "::error::Dependencies and builds need ${required_bytes} free bytes after checkout; only ${available_bytes} remain."
+            exit 1
+          fi
       - &use_application_node
         name: Use Node.js
         uses: actions/setup-node@v6
@@ -377,10 +450,18 @@ jobs:
       run:
         working-directory: backend
     steps:
-      - *reserve_repository_disk
       - name: Checkout
         uses: actions/checkout@v6
-      - *verify_repository_disk
+        with:
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /*
+            !/*/
+            /ai/claude/
+            /backend/
+            /content/
+            /scripts/
+      - *verify_sparse_checkout_disk
       - &use_backend_java
         name: Use Java
         uses: actions/setup-java@v5
@@ -1002,8 +1083,19 @@ jobs:
       - name: Validate Bavaria Gymnasium Legacy References
         run: cd .. && python scripts/validate_bavaria_gymnasium_legacy_refs.py
 
-  backend-ci:
+  backend-assessment-specialized:
     if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
+    uses: ./.github/workflows/assessment-completion.yml
+    with:
+      specialized_only: true
+
+  backend-ci:
+    name: ${{ matrix.partition == 'remainder' && 'backend-ci' || 'Backend assessment tests' }}
+    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
+    strategy:
+      fail-fast: false
+      matrix:
+        partition: [remainder, assessment]
     runs-on: ubuntu-latest
     env:
       ORG_GRADLE_PROJECT_backendExcludePublishedCatalog: 'true'
@@ -1015,34 +1107,16 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v6
       - *verify_repository_disk
-      - name: Use Java
-        uses: actions/setup-java@v5
-        with:
-          distribution: corretto
-          java-version-file: .java-version
-          cache: gradle
-      - name: Use Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version-file: .nvmrc
-      - name: Use production Corretto build
-        run: |
-          set -euo pipefail
-          corretto_version="$(tr -d '[:space:]' < ../.corretto-version)"
-          install_dir="${RUNNER_TEMP}/amazon-corretto-${corretto_version}"
-          archive="${RUNNER_TEMP}/amazon-corretto-${corretto_version}-linux-x64.tar.gz"
-          curl -fsSL "https://corretto.aws/downloads/resources/${corretto_version}/amazon-corretto-${corretto_version}-linux-x64.tar.gz" -o "${archive}"
-          mkdir -p "${install_dir}"
-          tar -xzf "${archive}" --strip-components=1 -C "${install_dir}"
-          echo "JAVA_HOME=${install_dir}" >> "${GITHUB_ENV}"
-          echo "${install_dir}/bin" >> "${GITHUB_PATH}"
-          "${install_dir}/bin/java" -version
-      - name: Ensure Gradle wrapper is executable
-        run: chmod +x ./gradlew
+      - *use_backend_java
+      - *use_backend_node
+      - *use_production_corretto
+      - *ensure_gradle_wrapper
       - name: Verify OpenAI V1 release or draft snapshot
+        if: matrix.partition == 'remainder'
         working-directory: .
         run: node scripts/openai_plugin_release.mjs verify
       - name: Bind learner journeys to the exact submission ZIP before the backend suite
+        if: matrix.partition == 'remainder'
         working-directory: .
         run: |
           package_dir="${RUNNER_TEMP}/openai-learner-journeys"
@@ -1052,30 +1126,49 @@ jobs:
           node scripts/openai_dialog_eval.mjs check --zip "${archives[0]}"
           echo "SKILLPILOT_OPENAI_TEST_ZIP=${archives[0]}" >> "${GITHUB_ENV}"
       - name: Test backend CI failure prioritization
+        if: matrix.partition == 'remainder'
         run: python3 -B ../scripts/test_run_backend_ci.py
       - name: Restore previous backend failure selectors
+        if: matrix.partition == 'remainder'
         id: backend-failures-cache
         uses: actions/cache/restore@v4
         continue-on-error: true
         with:
           path: ${{ runner.temp }}/skillpilot-backend-ci/failed-test-selectors.json
-          key: backend-failures-v3-${{ runner.os }}-${{ github.ref }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: backend-failures-v4-${{ runner.os }}-${{ github.ref }}-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: |
-            backend-failures-v3-${{ runner.os }}-${{ github.ref }}-
-      # The complete backend suite. Three test JVMs share the four-core hosted runner.
+            backend-failures-v4-${{ runner.os }}-${{ github.ref }}-
+      # Complementary selectors on the original complete CI checkout and runtime resources.
       - name: Run backend tests
+        if: matrix.partition == 'remainder'
         id: backend-tests
         env:
           BACKEND_FAILURE_MANIFEST: ${{ runner.temp }}/skillpilot-backend-ci/failed-test-selectors.json
-        run: python3 -B ../scripts/run_backend_ci.py --forks 3 --manifest "${BACKEND_FAILURE_MANIFEST}"
+        run: python3 -B ../scripts/run_backend_ci.py --forks 3 --manifest "${BACKEND_FAILURE_MANIFEST}" --partition remainder
+      - name: Run backend assessment tests
+        if: matrix.partition == 'assessment'
+        run: ./gradlew test --rerun --console=plain -PbackendTestForks=3 -PbackendTestPartition=assessment
+      - name: Verify backend test partition
+        run: python3 -B ../scripts/verify_backend_test_partition.py ${{ matrix.partition }} build/test-results/test
+      - name: Retain backend assessment test evidence
+        if: ${{ always() && !cancelled() && matrix.partition == 'assessment' }}
+        uses: actions/upload-artifact@v6
+        with:
+          name: assessment-completion-ordinary-${{ github.sha }}-${{ github.run_id }}
+          path: |
+            backend/build/test-results/test/TEST-*.xml
+            backend/build/reports/tests/test/
+          if-no-files-found: error
+          retention-days: 30
       - name: Save current backend failure selectors
-        if: ${{ always() && !cancelled() && (steps.backend-tests.outcome == 'success' || steps.backend-tests.outcome == 'failure') }}
+        if: ${{ always() && !cancelled() && matrix.partition == 'remainder' && (steps.backend-tests.outcome == 'success' || steps.backend-tests.outcome == 'failure') }}
         uses: actions/cache/save@v4
         continue-on-error: true
         with:
           path: ${{ runner.temp }}/skillpilot-backend-ci/failed-test-selectors.json
-          key: backend-failures-v3-${{ runner.os }}-${{ github.ref }}-${{ github.run_id }}-${{ github.run_attempt }}
+          key: backend-failures-v4-${{ runner.os }}-${{ github.ref }}-${{ github.run_id }}-${{ github.run_attempt }}
       - name: Verify Claude direct-install beta publication
+        if: matrix.partition == 'remainder'
         working-directory: .
         run: |
           node scripts/claude_direct_install_beta_release.mjs verify

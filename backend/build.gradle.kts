@@ -79,6 +79,31 @@ tasks.test {
     if (providers.gradleProperty("backendExcludePublishedCatalog").orNull == "true") {
         filter.excludeTestsMatching("com.skillpilot.backend.goalfeedback.GoalFeedbackPublishedCatalogTest")
     }
+    // A complete CI run uses an include/exclude partition of this same Test task.
+    // Local and deliberately independent check invocations leave it unfiltered.
+    providers.gradleProperty("backendTestPartition").orNull?.let { partition ->
+        val lanes = when (partition) {
+            "assessment" -> setOf("assessment")
+            "specialized" -> setOf("specialized")
+            "remainder", "assessment-standalone" -> setOf("assessment", "specialized")
+            else -> error("Unknown backend test partition: $partition")
+        }
+        val selection = layout.projectDirectory.file("backend-assessment-tests.tsv")
+        inputs.file(selection).withPropertyName("backendAssessmentTestSelection")
+            .withPathSensitivity(PathSensitivity.RELATIVE)
+        inputs.property("backendTestPartition", partition)
+        val selectors = providers.fileContents(selection).asText.get().lineSequence()
+            .filter { it.isNotBlank() }
+            .map { it.split('\t', limit = 3) }
+            .filter { it[0] in lanes }
+            .map { it[2] }
+            .toList()
+        require(selectors.isNotEmpty()) { "Empty backend test partition: $partition" }
+        selectors.forEach { selector ->
+            if (partition == "remainder") filter.excludeTestsMatching(selector)
+            else filter.includeTestsMatching(selector)
+        }
+    }
     // Cached failure selectors may outlive JUnit discovery after a source edit.
     // Only the advisory preflight tolerates no matches; the full check stays strict.
     if (providers.gradleProperty("backendFailurePriorityPreflight").orNull == "true") {
