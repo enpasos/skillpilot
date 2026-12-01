@@ -30,6 +30,11 @@ from pathlib import Path
 from typing import Any, Callable, Iterable, Mapping, Sequence
 
 try:
+    from legacy_composition_view import catalog_learning_unit_goal_ids, catalog_learning_unit_refusal
+except ModuleNotFoundError:  # imported as scripts.curriculum_learning_units from the repository root
+    from scripts.legacy_composition_view import catalog_learning_unit_goal_ids, catalog_learning_unit_refusal
+
+try:
     from . import curriculum_package_learning_unit_contracts as contracts
 except ImportError:  # Direct CLI execution from scripts/.
     import curriculum_package_learning_unit_contracts as contracts
@@ -307,8 +312,18 @@ def is_learning_unit(unit: Any) -> bool:
     return isinstance(unit, dict) and unit.get("kind") == LEARNING_UNIT_KIND
 
 
+def refuse_catalog_learning_units(landscape: Mapping[str, Any], context: str) -> None:
+    """Raise ``LearningUnitError`` for the first goal that declares ``learningUnit`` on its cluster
+    (``legacy_composition_view.catalog_learning_unit_refusal``)."""
+    message = catalog_learning_unit_refusal(landscape)
+    if message is not None:
+        raise LearningUnitError(f"{context}: {message}")
+
+
 def has_learning_unit_content(landscape: Mapping[str, Any]) -> bool:
     if "learningUnitCoverage" in landscape:
+        return True
+    if catalog_learning_unit_goal_ids(landscape):
         return True
     if any(is_learning_unit(unit) for unit in landscape.get("programUnits") or []):
         return True
@@ -320,8 +335,10 @@ def project_out_learning_units(landscape: Mapping[str, Any]) -> dict[str, Any]:
 
     Coverage reviews leave with their units; goal objects are never touched. A
     list that becomes empty only because of the projection is removed, so the
-    result equals the landscape as authored before its first learning unit.
+    result equals the landscape as authored before its first learning unit. A unit
+    declared on a catalog cluster lies on a goal object and fails closed.
     """
+    refuse_catalog_learning_units(landscape, "learning-unit layer projection")
     result = copy.deepcopy(dict(landscape))
     result.pop("learningUnitCoverage", None)
     units = result.get("programUnits")

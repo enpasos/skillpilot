@@ -774,6 +774,43 @@
           ],
           "description": "Optional explicit node kind."
         },
+        "learningUnit": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "promise",
+            "promiseEn",
+            "revision"
+          ],
+          "description": "Clusters of a course landscape only (Product Owner, 1 December 2026): the cluster is a learning unit, and its goal ID is the unit's only ID for focus and card scope. Everything else is read from the catalog: the label is the cluster's title and titleEn, the parent is the nearest enclosing cluster with learningUnit, the order is the place among the declared siblings in contains order, the own goals are the atomic goals under the cluster and under no deeper declared cluster (in contains order), and the opening is the one own orientation goal as first child. Rules: a declared cluster stands in at most one contains; inside a unit its parent is declared; every path from a declared cluster to a goal reaches the same owning unit. Replaces the learning-unit entries of programUnits/goalPlacements, which stay readable only for the pairs the unit validator lists. Not carried by any curriculum-package contract yet.",
+          "properties": {
+            "promise": {
+              "type": "string",
+              "minLength": 1,
+              "description": "Learning promise in the authoring locale: what learners can do independently afterwards and why it matters."
+            },
+            "promiseEn": {
+              "type": "string",
+              "minLength": 1,
+              "description": "English learning promise."
+            },
+            "revision": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-[0-9]{2}-[0-9]{2}-v[1-9][0-9]*$",
+              "description": "Dated revision of the unit definition (YYYY-MM-DD-vN)."
+            },
+            "after": {
+              "type": "array",
+              "minItems": 1,
+              "uniqueItems": true,
+              "items": {
+                "type": "string",
+                "minLength": 1
+              },
+              "description": "Goal IDs of sibling unit clusters (the same nearest declared parent, or both at the top) that this unit comes after. Order only (B9): no prerequisite, access lock, frontier or mastery change. Absent declares no order; a present empty list is refused. The unit validator checks E3 and E4."
+            }
+          }
+        },
         "experimentData": {
           "$ref": "#/$defs/experimentData",
           "description": "Optional structured experiment description."

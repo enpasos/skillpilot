@@ -22,7 +22,10 @@
  *
  * Units declared on structure nodes of a view (composition view 1.4) reach this validator unchanged, through
  * one projection into the same course model (`viewUnitsAsCourse`, lib/viewLearningUnits.ts); for them R4
- * counts the view's targets (`atomicGoalIds`).
+ * counts the view's targets (`atomicGoalIds`). Units declared on the catalog clusters of a course landscape
+ * (`learningUnit` on a cluster, 1 December 2026) reach it the same way (`catalogUnitsAsCourse`, their rules
+ * as `LU-CATALOG`). The old form (`programUnits`/`goalPlacements`) is refused (`LU-LEGACY`) except for the
+ * landscape/unit pairs of `LEGACY_LEARNING_UNIT_DECLARATIONS`.
  *
  * This module validates static contracts only. It reads no learner state and
  * derives no recognition: R2 (reviewed coverage) is reported as evidence
@@ -30,11 +33,13 @@
  */
 import { createHash } from 'node:crypto'
 import { deriveBoardOrder, type BoardOrderEdge, type BoardOrderNode } from '../../src/utils/boardOrder'
+import { courseModelOf } from '../../src/utils/catalogLearningUnits'
 import { checkSiblingOrderDeclarations } from '../../src/utils/learningUnitHierarchy'
 
 export interface UnitGraphGoal {
   id: string
   title?: string
+  titleEn?: string
   description?: string
   contains?: string[]
   requires?: string[]
@@ -48,6 +53,8 @@ export interface UnitGraphGoal {
     scoring?: unknown
   } | null
   extendedData?: Record<string, unknown> | null
+  /** A learning unit declared on this cluster (`catalogLearningUnits.ts`). */
+  learningUnit?: unknown
 }
 export interface UnitGraphProgramUnit { id?: unknown; kind?: unknown; parentUnitId?: unknown; [field: string]: unknown }
 export interface UnitGraphGoalPlacement { goalId?: unknown; unitId?: unknown; relation?: unknown; context?: unknown }
@@ -90,6 +97,7 @@ export type UnitFindingCode =
   | 'LU-UNIT' | 'LU-UNIT-ID' | 'LU-PLACEMENT' | 'LU-REF' | 'LU-ATOMIC' | 'LU-KIND' | 'LU-GRAPH'
   | 'LU-CHILD' | 'LU-HIERARCHY' | 'LU-EMPTY-SCOPE' | 'LU-ORDER' | 'LU-E2' | 'LU-E3'
   | 'LU-R1' | 'LU-R1-OFFERED' | 'LU-R2-EVIDENCE' | 'LU-R3' | 'LU-R4-MULTIPLE' | 'LU-R4-UNOWNED'
+  | 'LU-CATALOG' | 'LU-LEGACY'
 export interface UnitFinding {
   code: UnitFindingCode
   landscapeId: string
@@ -346,20 +354,75 @@ export interface DerivedLearningUnits {
 }
 
 /**
+ * The landscape/unit pairs that may still declare a learning unit in the old form (`programUnits` entry of
+ * kind `learningUnit` with `own` placements in `goalPlacements`). Product Owner decision of 1 December 2026,
+ * docs/dev/course-units-on-clusters-concept-2026-12-01.md: a course unit is declared on its catalog cluster;
+ * the old form stays readable only for the Linear Algebra course until its conversion (step S2), for the
+ * three Gymnasium catalog units until they move into the Hessian views (step S3), and for the existing test
+ * fixtures. Every other old-form declaration is refused (`LU-LEGACY`).
+ */
+export const LEGACY_LEARNING_UNIT_DECLARATIONS: ReadonlyArray<{ landscapeId: string; unitIds: readonly string[]; until: string }> = [
+  // The Linear Algebra course (MIT 18.06 aligned), until S2.
+  { landscapeId: '3bdc6a37-9468-50ab-aee4-0a6180db477b', until: 'S2', unitIds: ['course', 'u0', 'part-1', 'u1', 'u2', 'u3',
+    'u4', 'u5', 'u6', 'u6b', 'part-2', 'u7', 'u8', 'u9', 'u10', 'part-3', 'u11', 'u12', 'u13', 'u14', 'u15'] },
+  // The three Gymnasium catalog units, until S3.
+  { landscapeId: '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', until: 'S3', unitIds: ['math-natural-numbers', 'math-dot-product-projection'] },
+  { landscapeId: '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a', until: 'S3', unitIds: ['physics-constant-acceleration'] },
+  // Test fixtures: the shared validator cases (contracts/curriculum-package/v1.2/fixtures/learning-units/cases.json),
+  // the synthetic landscapes of testLearningUnitContracts.ts and the two backend course fixtures, each unit by name.
+  { landscapeId: 'L', until: 'fixture', unitIds: ['Unit_A', 'a', 'b', 'c', 'dup', 'k', 'k1', 'k2', 'k3', 'km', 'mid',
+    'no-promise', 'p', 'top', 'u', 'u1', 'u2', 'u3', 'undated', 'ux', 'v', 'w', 'waiver', 'x', 'y'] },
+  { landscapeId: 'L2', until: 'fixture', unitIds: ['v'] },
+  { landscapeId: '01be24fc-71de-4a7d-b184-b3ed25dcb0c1', until: 'fixture', unitIds: ['parent', 'child'] },
+  { landscapeId: 'e72074bb-cec2-5ed8-9db9-db676079d797', until: 'fixture', unitIds: ['refresher', 'part', 'child-a', 'child-b'] },
+]
+const legacyDeclarationAllowed = (landscapeId: string, unitId: string): boolean => LEGACY_LEARNING_UNIT_DECLARATIONS
+  .some(entry => entry.landscapeId === landscapeId && entry.unitIds.includes(unitId))
+
+/**
  * Reads the learning units from the placement layer and reports every
  * declaration that is not a well-formed part of the contract. The format is
  * closed: a field the contract does not define is a finding, so access rules
- * or waiver lists cannot ride along.
+ * or waiver lists cannot ride along. Units declared on catalog clusters join
+ * the placement layer through `catalogUnitsAsCourse`, with the findings of
+ * their declaration rules (`LU-CATALOG`).
  */
-export function deriveLearningUnits(landscapes: UnitGraphLandscape[]): DerivedLearningUnits {
+export interface DeriveOptions {
+  /**
+   * The landscapes are course models projected from the units of composition views (`viewUnitsAsCourse`), never raw
+   * catalogs: the old-form list does not apply to them. A flag of the caller, not a field of the data.
+   */
+  viewProjection?: boolean
+}
+
+export function deriveLearningUnits(landscapes: UnitGraphLandscape[], options: DeriveOptions = {}): DerivedLearningUnits {
   const catalogs: LearningUnitCatalog[] = [], findings: UnitFinding[] = [], invalidUnits = new Set<string>()
   for (const landscape of landscapes) {
     const { landscapeId } = landscape
-    const programUnits = landscape.programUnits ?? [], placements = landscape.goalPlacements ?? []
     const report = (code: UnitFindingCode, message: string, at: { unitId?: string; goalId?: string } = {}) => {
       if (at.unitId) invalidUnits.add(unitKey(landscapeId, at.unitId))
       findings.push({ code, landscapeId, ...at, message })
     }
+    // One course model with the Cockpit and the backend: units on clusters replace the old learning-unit layer.
+    const model = courseModelOf(landscape)
+    for (const finding of model.catalogUnits?.findings ?? []) {
+      report('LU-CATALOG', `Catalog rule ${finding.rule}: ${finding.message}`,
+        { ...(finding.unitId ? { unitId: finding.unitId } : {}), ...(finding.goalId ? { goalId: finding.goalId } : {}) })
+    }
+    if (model.mixedForms) {
+      report('LU-CATALOG', `Landscape ${landscapeId} declares learning units on its clusters and also carries learning units or own `
+        + 'placements in programUnits/goalPlacements; it declares them in one form')
+    }
+    if (!options.viewProjection) {
+      for (const unit of (landscape.programUnits ?? []).filter(unit => unit.kind === LEARNING_UNIT_KIND)) {
+        const id = typeof unit.id === 'string' ? unit.id : ''
+        if (legacyDeclarationAllowed(landscapeId, id)) continue
+        report('LU-LEGACY', `Learning unit ${id} is declared in programUnits/goalPlacements; a course unit is declared on its `
+          + 'catalog cluster (learningUnit), and the old form is kept only for the pairs of LEGACY_LEARNING_UNIT_DECLARATIONS', { unitId: id })
+      }
+    }
+    const programUnits = model.programUnits as UnitGraphProgramUnit[]
+    const placements = model.goalPlacements as UnitGraphGoalPlacement[]
     const kindOf = new Map<string, unknown>(), units = new Map<string, LearningUnit>()
     for (const unit of programUnits) {
       const id = typeof unit.id === 'string' ? unit.id : ''
@@ -700,7 +763,7 @@ function coveredGoalKeys(graph: UnitGraph, assessmentKey: string): { keys: strin
   return { keys, problems }
 }
 
-export interface UnitValidationOptions {
+export interface UnitValidationOptions extends DeriveOptions {
   /** Repository-relative existence check for review records; omit to skip it. */
   reviewRecordExists?: (path: string) => boolean
   /**
@@ -713,7 +776,7 @@ export interface UnitValidationOptions {
 export function validateLearningUnits(
   landscapes: UnitGraphLandscape[], graph: UnitGraph, options: UnitValidationOptions = {},
 ): UnitValidationResult {
-  const derived = deriveLearningUnits(landscapes)
+  const derived = deriveLearningUnits(landscapes, { viewProjection: options.viewProjection })
   const { catalogs } = derived, findings = [...derived.findings]
   const fail: Fail = (entry, finding) => {
     entry.valid = false

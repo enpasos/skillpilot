@@ -1,4 +1,5 @@
-"""Recognize source composition declarations that published package profiles cannot transport."""
+"""Recognize source declarations that published package profiles cannot transport: composition views of
+formats 1.3 and 1.4, and learning units declared on catalog clusters."""
 from collections.abc import Mapping
 
 
@@ -40,3 +41,24 @@ def unsupported_view_format(view):
 
 def has_extension_declarations(view):
     return unsupported_view_format(view) is not None
+
+
+def catalog_learning_unit_goal_ids(landscape):
+    """Goals that declare a learning unit on their cluster (``learningUnit``, Product Owner, 1 December 2026;
+    docs/dev/course-units-on-clusters-concept-2026-12-01.md). No curriculum package format carries the field
+    yet, so every package path refuses it by name, with its goal and landscape."""
+    if not isinstance(landscape, Mapping):
+        return []
+    goals = landscape.get("goals")
+    return [str(goal.get("id")) for goal in goals if isinstance(goal, Mapping) and goal.get("learningUnit") is not None] \
+        if isinstance(goals, list) else []
+
+
+def catalog_learning_unit_refusal(landscape):
+    """The refusal message for the first goal that declares ``learningUnit``, or None."""
+    goal_ids = catalog_learning_unit_goal_ids(landscape)
+    if not goal_ids:
+        return None
+    return (f"goal {goal_ids[0]} of landscape {landscape.get('landscapeId')} declares learningUnit on its cluster; "
+            "this curriculum package format cannot carry a unit declared on a catalog cluster. "
+            "The lossless package successor must carry it first.")

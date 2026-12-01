@@ -16,6 +16,8 @@ import { getOutsideConnections } from '../src/components/learningUnitMap/outside
 import { defaultMapScopePath } from '../src/components/learningUnitMap/mapEntryPath'
 import { getLearningScopeRelations } from '../src/components/learningUnitMap/scopeRelations'
 import { deriveBoardOrder } from '../src/utils/boardOrder'
+import { withCatalogLearningUnits } from '../src/utils/catalogLearningUnits'
+import { convertCourseUnitsToClusters } from './lib/courseUnitsOnClusters'
 
 // Small hand-made learner trees: every cluster is a tree node, every leaf an atomic goal.
 const subjectA = 'subject-a'
@@ -580,6 +582,68 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
     assert.equal(actions.get(home)?.title, 'Practice the full deck', `${deckGoal.title} offers its full deck on its unit board`)
     assert.equal(fixture.entries[home].kind, 'unit')
   }
+}
+
+// Learning units declared on catalog clusters (Product Owner, 1 December 2026): the old and the new form of the
+// same course draw the same boards. A unit's key names its cluster in the new form; the rest is equal, and a unit
+// of the new form carries its cluster's title. Checked on the nested backend fixture and on all 21 boards of the
+// shipped Linear Algebra course, written on its clusters in memory.
+{
+  type RawGoal = { id: string; title: string; type?: string; tags?: string[]; contains?: string[]; requires?: string[]
+    nodeKind?: UiGoal['nodeKind']; semanticKind?: string; extendedData?: Record<string, unknown>; learningUnit?: unknown }
+  const mapOf = (source: { landscapeId: string; goals: RawGoal[] }) => {
+    const { goals: rawGoals, ...meta } = withCatalogLearningUnits(source)
+    const goals = rawGoals.map(raw => ({ ...goal(raw.id, raw.contains ?? [], raw.requires ?? [], source.landscapeId), title: raw.title,
+      tags: raw.tags ?? [], type: (raw.type ?? ((raw.contains ?? []).length ? 'cluster' : 'atomic')) as UiGoal['type'],
+      nodeKind: raw.nodeKind ?? 'tutor', semanticKind: raw.semanticKind as UiGoal['semanticKind'], extendedData: raw.extendedData }))
+    const course = tree(goals, goals.filter(item => item.tags.includes('root')).map(item => item.id))
+    const landscapeSources = [{ goals, meta: meta as never }]
+    assert(learnerUnitMapSubjectIds(landscapeSources).includes(source.landscapeId), 'the course gets the map in either form')
+    const preview = deriveLearnerUnitMapPreview({ ...course, landscapeSources, language: 'en' })
+    return buildLearnerUnitMapProjection({ ...course, units: preview.units, after: preview.after, memberUnits: preview.memberUnits })
+  }
+  const sameBoards = (label: string, oldSource: { landscapeId: string; goals: RawGoal[] }) => {
+    const { converted, clusterOf } = convertCourseUnitsToClusters(oldSource)
+    const before = JSON.stringify(oldSource)
+    const oldMap = mapOf(oldSource), newMap = mapOf(converted)
+    assert.equal(JSON.stringify(oldSource), before, `${label}: the conversion changes nothing in place`)
+    const keyOf = (unitId: string) => `learning-unit:${oldSource.landscapeId}:${unitId}`
+    // The entry of each unit gets one neutral name, the cluster's, in both maps.
+    const renames = (fixture: LearnerUnitMapFixture, unitIdOf: (oldUnitId: string) => string) => [...clusterOf].map(([unitId, clusterId]) => {
+      const entry = fixture.unitEntryIds[keyOf(unitIdOf(unitId))]
+      assert(entry, `${label}: unit ${unitId} has its board`)
+      return [entry, `board:${clusterId}`, fixture.entries[entry].title] as const
+    }).sort((left, right) => right[0].length - left[0].length)
+    const normalized = (fixture: LearnerUnitMapFixture, unitIdOf: (oldUnitId: string) => string) => {
+      const table = renames(fixture, unitIdOf)
+      const rename = (value: string) => table.reduce((text, [entry, name]) =>
+        text.replace(new RegExp(`${entry.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')}(?![A-Za-z0-9_-])`, 'gu'), name), value)
+      const walk = (value: unknown): unknown => typeof value === 'string' ? rename(value)
+        : Array.isArray(value) ? value.map(walk)
+          : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value)
+            .filter(([, entry]) => typeof entry !== 'function').map(([key, entry]) => [rename(key), walk(entry)])) : value
+      const { unitEntryIds: _keys, ...rest } = fixture
+      void _keys
+      const result = walk(rest) as { entries: Record<string, { kind?: string; title?: string }> }
+      for (const entry of Object.values(result.entries)) if (entry.kind === 'unit') delete entry.title
+      return { result, titles: new Map(table.map(([, name, title]) => [name, title])) }
+    }
+    const left = normalized(oldMap, unitId => unitId), right = normalized(newMap, unitId => clusterOf.get(unitId)!)
+    assert.deepEqual(right.result, left.result, `${label}: the same boards, openings, orders, arrows and paths in both forms`)
+    assert.deepEqual(oldMap.findings, [])
+    for (const [unitId, clusterId] of clusterOf) {
+      const cluster = oldSource.goals.find(item => item.id === clusterId) as RawGoal & { titleEn?: string }
+      assert.equal(right.titles.get(`board:${clusterId}`), cluster.titleEn ?? cluster.title,
+        `${label}/${unitId}: a unit of the new form is named by its cluster (an English map)`)
+    }
+  }
+  sameBoards('the nested fixture', JSON.parse(readFileSync(new URL('../../backend/src/test/resources/nested-unit-course/json/course.en.json',
+    import.meta.url), 'utf8')))
+  const newForm = JSON.parse(readFileSync(new URL('../../backend/src/test/resources/nested-unit-course-clusters/json/course.en.json',
+    import.meta.url), 'utf8'))
+  assert.deepEqual(Object.keys(mapOf(newForm).unitEntryIds).length, 4, 'the new-form fixture draws its four units')
+  sameBoards('the Linear Algebra course', JSON.parse(readFileSync(new URL(
+    '../../curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json', import.meta.url), 'utf8')))
 }
 
 // Nested declared units (issue #234): a unit naming a parentUnitId is drawn inside its parent,

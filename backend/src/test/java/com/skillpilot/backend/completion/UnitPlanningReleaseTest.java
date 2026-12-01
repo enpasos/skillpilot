@@ -1,6 +1,7 @@
 package com.skillpilot.backend.completion;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.skillpilot.backend.landscape.CatalogLearningUnit;
 import com.skillpilot.backend.landscape.LearningGoal;
 import com.skillpilot.backend.landscape.SkillLandscape;
 import java.nio.file.Path;
@@ -36,6 +37,28 @@ class UnitPlanningReleaseTest {
         assertThat(release.hasReviewedOwnership(landscape, contract, rule)).isFalse();
         coverage.setRubricRevision(reviewedRubric);
         coverage.setGoalIds(List.of());
+        assertThat(release.hasReviewedOwnership(landscape, contract, rule)).isFalse();
+    }
+
+    /**
+     * A planning release binds a unit of the old form; for a unit declared on its catalog cluster (1 December 2026)
+     * reviewed coverage and planning releases are not regulated yet, so the release grants nothing.
+     */
+    @Test void aUnitDeclaredOnItsCatalogClusterHasNoPlanningReleaseYet() throws Exception {
+        var mapper = new ObjectMapper();
+        var curricula = Path.of("../curricula");
+        var materials = com.skillpilot.backend.service.UnitLearningMaterialService.fromRepository(curricula, mapper);
+        var contract = materials.assessmentBindingForReference("composition:de-he-gym-sekii-physics-gk:structure:physics-e1-motion")
+                .orElseThrow().contract();
+        var rule = contract.planningCredits().getFirst();
+        var release = rule.release();
+        var landscape = mapper.readValue(curricula.resolve("DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json").toFile(), SkillLandscape.class);
+        assertThat(release.hasReviewedOwnership(landscape, contract, rule)).isTrue();
+        var cluster = new LearningGoal();
+        cluster.setId(release.ownerUnitId());
+        cluster.setType("cluster");
+        cluster.setLearningUnit(new CatalogLearningUnit("Ich kann es.", "I can do it.", release.ownerRevision(), null));
+        landscape.getGoals().add(cluster);
         assertThat(release.hasReviewedOwnership(landscape, contract, rule)).isFalse();
     }
 

@@ -2396,7 +2396,7 @@ public class LearnerService {
         if (response.progress().dueCards() == 0 && request.practiceScopeId() != null
                 && Boolean.TRUE.equals(learner.getAutoPilot()) && learner.getActiveGoalId() == null) {
             var projection = getGoalProjection(learner.getSelectedCurriculum(), learner.getPersonalCurriculum());
-            if (projection.declaredUnits().units().stream().anyMatch(unit -> unit.scopeId().equals(request.practiceScopeId()))) {
+            if (projection.declaredUnits().scope(request.practiceScopeId()) != null) {
                 getLearnerState(skillpilotId);
             }
         }
@@ -2933,7 +2933,7 @@ public class LearnerService {
         // A completion route that owns navigation still wins over guided card work.
         if (!completionRouteOwnsNavigation(learner)) {
             CardContext context = resolveCardContext(learner, projection, language);
-            if (context != null && practiceScopeId.equals(context.section().scopeId())) {
+            if (context != null && Objects.equals(context.section().scopeId(), currentScopeId(practiceScopeId, projection))) {
                 List<SrsCard> cards = context.cardsByDeckGoal().get(goalId);
                 if (cards != null && !cards.isEmpty()) {
                     // One mastery and credit read serves the orientation gate and the release rule.
@@ -3176,8 +3176,12 @@ public class LearnerService {
         String offerKey = null;
         if (practiceGoalId != null || (proposal && checkGoalId != null)) {
             LearnerGoalCompletion boundary = latest.get();
+            // The offer key keeps the card scope a unit had before 1 December 2026, so an offer the learner declined
+            // just before the change of the scope ID stays declined at the same goal boundary.
+            var declaredUnit = box.context().section().declaration();
             offerKey = SrsCardStepFacts.offerKey(boundary == null ? null
-                    : boundary.getId() + "@" + boundary.getOccurredAt().toEpochMilli(), scopeId, practiceGoalId);
+                    : boundary.getId() + "@" + boundary.getOccurredAt().toEpochMilli(),
+                    declaredUnit == null ? scopeId : declaredUnit.legacyScopeId(), practiceGoalId);
         }
         return new SrsCardStepFacts(scopeId, List.copyOf(deckGoalIds), dueCards, boxCards, proposal,
                 practiceGoalId, checkGoalId, Boolean.TRUE.equals(learner.getAutoPilot()), offerKey);
@@ -3223,7 +3227,7 @@ public class LearnerService {
         UnitCardBox box = unitCardBox(learner, projection, language, mastery, unitEntryPlanningCredits(learner, projection));
         String deckGoalId = box == null ? null : unitCheckDeckGoalId(box, verifiedRecallNow());
         if (deckGoalId == null) throw unitCheckUnavailable();
-        if (expectedScopeId != null && !expectedScopeId.equals(box.context().section().scopeId())) {
+        if (expectedScopeId != null && !Objects.equals(box.context().section().scopeId(), currentScopeId(expectedScopeId, projection))) {
             throw new ResponseStatusException(org.springframework.http.HttpStatus.CONFLICT,
                     "The published unit card check is no longer the check of the current card context.");
         }
@@ -3233,6 +3237,16 @@ public class LearnerService {
                 box.context().cardsByDeckGoal().get(deckGoalId), true, release, box.states().get(deckGoalId));
         return new UnitCheckStart(deckGoalId, box.context().section().scopeId(), buildVerifiedRecallPromptResponse(
                 skillpilotId, language, context, DEFAULT_VERIFIED_RECALL_BATCH_SIZE, true));
+    }
+
+    /**
+     * The card scope a stored or published scope ID names today: a unit's computed card scope (old form, or the frozen
+     * table of {@link StoredUnitIds}) reads as the unit's cluster; any other ID, a view node included, stays as it is.
+     */
+    private static String currentScopeId(String scopeId, GoalProjection projection) {
+        if (scopeId == null) return null;
+        var unit = projection.declaredUnits().scope(scopeId);
+        return unit != null ? unit.scopeId() : StoredUnitIds.translate(scopeId);
     }
 
     private ResponseStatusException unitCheckUnavailable() {
@@ -3272,8 +3286,9 @@ public class LearnerService {
                     "composition:" + viewId + ":structure:" + practiceScopeId, projection), projection, language);
             if (section != null) sections.add(section);
         }
-        projection.declaredUnits().units().stream().filter(unit -> practiceScopeId.equals(unit.scopeId()))
-                .map(unit -> ProjectedUnit.declared(unit, language)).forEach(sections::add);
+        // An issued check can carry the unit's computed card scope (27 November to 1 December 2026); it reads as its cluster.
+        var declaredUnit = projection.declaredUnits().scope(practiceScopeId);
+        if (declaredUnit != null) sections.add(ProjectedUnit.declared(declaredUnit, language));
         for (var section : sections) {
             List<SrsCard> unit = unitCards(projection, section, language, decks).get(deckGoalId);
             if (unit != null && !unit.isEmpty() && !scopes.contains(unit)) scopes.add(unit);
@@ -6385,6 +6400,43 @@ public class LearnerService {
         return projectedFocusIds;
     }
 
+    /**
+     * Plan roots as they are written since 1 December 2026: a root that names a declared course unit by a computed
+     * ID (the frozen table of {@link StoredUnitIds}, or a unit of the old form) or by another cluster of its goals
+     * becomes the unit's focus, its catalog cluster. Without a readable learner projection only the table applies;
+     * the plan's own reading then decides as before.
+     */
+    @Transactional(readOnly = true)
+    public List<LearnerLearningPlanApi.Block> withCurrentUnitFoci(String skillpilotId,
+            List<LearnerLearningPlanApi.Block> blocks) {
+        if (blocks == null || blocks.isEmpty()) return blocks;
+        return LearnerLearningPlanService.withUnitFoci(blocks, unitFocusOf(getLearner(skillpilotId)));
+    }
+
+    /**
+     * How a stored or requested unit ID is written since 1 December 2026: as the focus of the declared unit it names
+     * (its cluster), else through the frozen table of {@link StoredUnitIds}. Without a readable learner projection
+     * only the table applies.
+     */
+    private java.util.function.UnaryOperator<String> unitFocusOf(Learner learner) {
+        java.util.function.UnaryOperator<String> table = id -> id == null ? null : StoredUnitIds.translate(id);
+        try {
+            if (learner == null || !hasCompletedPersonalCurriculum(learner)) return table;
+            GoalProjection projection = getGoalProjection(learner.getSelectedCurriculum(), learner.getPersonalCurriculum());
+            if (projection.declaredUnits().units().isEmpty()) return table;
+            return id -> {
+                if (id == null) return null;
+                var unit = projection.declaredUnits().focus(id);
+                return unit == null ? StoredUnitIds.translate(id) : unit.focusId();
+            };
+        } catch (ResponseStatusException unreadable) {
+            if (unreadable.getStatusCode().is5xxServerError()) throw unreadable;
+            return table;
+        } catch (IllegalStateException | IllegalArgumentException unreadable) {
+            return table;
+        }
+    }
+
     private String declaredFocusId(String id, GoalProjection projection) {
         var unit = projection.declaredUnits().focus(id);
         return unit == null ? id : unit.focusId();
@@ -9134,7 +9186,7 @@ public class LearnerService {
     private void parkUnitEntry(Learner learner, String targetGoalId, String openingGoalId) {
         try {
             learner.setPendingUnitEntry(objectMapper.writeValueAsString(new PendingUnitEntry(targetGoalId,
-                    openingGoalId, completionScopeDigest(learner), Set.copyOf(getStoredPlannedGoals(learner.getSkillpilotId())),
+                    openingGoalId, completionScopeDigest(learner), translatedUnitIds(getStoredPlannedGoals(learner.getSkillpilotId())),
                     learner.getCompletionWorkflow())));
         } catch (Exception invalid) { throw new IllegalStateException("Cannot preserve unit entry navigation", invalid); }
     }
@@ -9143,10 +9195,15 @@ public class LearnerService {
         if (learner.getPendingUnitEntry() == null) return null;
         try {
             PendingUnitEntry pending = objectMapper.readValue(learner.getPendingUnitEntry(), PendingUnitEntry.class);
+            // A parked entry can name a unit focus by its computed ID (27 November to 1 December 2026).
             return Objects.equals(pending.curriculumDigest(), completionScopeDigest(learner))
-                    && Objects.equals(pending.focusIds(), Set.copyOf(getStoredPlannedGoals(learner.getSkillpilotId())))
+                    && Objects.equals(translatedUnitIds(pending.focusIds()), translatedUnitIds(getStoredPlannedGoals(learner.getSkillpilotId())))
                     && Objects.equals(pending.completionWorkflow(), learner.getCompletionWorkflow()) ? pending : null;
         } catch (Exception invalid) { return null; }
+    }
+
+    private static Set<String> translatedUnitIds(Collection<String> ids) {
+        return ids == null ? null : ids.stream().map(StoredUnitIds::translate).collect(Collectors.toSet());
     }
 
     /** A confirmed opening resumes only the exact validated choice the learner already made. */
@@ -12182,6 +12239,10 @@ public class LearnerService {
         if (replaceActiveGoal) {
             learner.setPendingUnitEntry(null);
             if (normalizedFocusGoalIds != null) {
+                // A stored plan section can name a unit by its computed ID (before 1 December 2026); the focus
+                // written from it is the unit's cluster.
+                var focusOf = unitFocusOf(learner);
+                normalizedFocusGoalIds = normalizedFocusGoalIds.stream().map(focusOf).distinct().toList();
                 List<PlannedGoal> currentFocus = plannedGoalRepository
                         .findByLearner_SkillpilotId(skillpilotId);
                 boolean focusAlreadySelected = currentFocus.stream().map(PlannedGoal::getGoalId).collect(Collectors.toSet())
@@ -15362,11 +15423,15 @@ public class LearnerService {
         List<String> planned = hasCompletedPersonalCurriculum(learner)
                 ? getPlannedGoals(skillpilotId)
                 : getStoredPlannedGoals(skillpilotId);
+        // A backup names a unit by its cluster only, also where a stored focus or plan section still holds a computed ID.
+        var focusOf = unitFocusOf(learner);
         return buildSignedLearnerExport(
                 learner,
                 mastery,
-                planned,
-                exportPersonalLearningPlans(skillpilotId));
+                planned.stream().map(focusOf).distinct().toList(),
+                exportPersonalLearningPlans(skillpilotId).stream().map(plan -> new LearnerLearningPlanApi.PortablePlan(
+                        plan.landscapeId(), plan.planLabel(), LearnerLearningPlanService.withUnitFoci(plan.blocks(), focusOf)))
+                        .toList());
     }
 
     @Transactional(readOnly = true)
@@ -15725,16 +15790,18 @@ public class LearnerService {
             // it is reported as unexpected and not as an outdated reference.
             LearnerLearningPlan plan;
             RestoredPlanReading reading = null;
+            // A backup from before 1 December 2026 can name a unit section by its computed ID; it is written as its cluster.
+            List<LearnerLearningPlanApi.Block> blocks = withCurrentUnitFoci(learner.getSkillpilotId(), portable.blocks());
             try {
-                reading = readRestoredLearningPlan(learner, landscapeId, portable.blocks());
+                reading = readRestoredLearningPlan(learner, landscapeId, blocks);
                 plan = restoredCurrentLearningPlan(learner, landscapeId, planLabel, reading);
             } catch (ResponseStatusException exception) {
                 if (!exception.getStatusCode().is4xxClientError()) throw exception;
                 plan = restoredOutdatedLearningPlan(
-                        learner, landscapeId, planLabel, portable.blocks(), exception, reading != null);
+                        learner, landscapeId, planLabel, blocks, exception, reading != null);
             } catch (IllegalStateException | IllegalArgumentException exception) {
                 plan = restoredOutdatedLearningPlan(
-                        learner, landscapeId, planLabel, portable.blocks(), exception, true);
+                        learner, landscapeId, planLabel, blocks, exception, true);
             }
             restored.add(plan);
         }
@@ -15894,9 +15961,11 @@ public class LearnerService {
         if (importedPlannedGoalIds != null) {
             List<PlannedGoal> existingGoals =
                     plannedGoalRepository.findByLearner_SkillpilotId(learner.getSkillpilotId());
+            // A backup from before 1 December 2026 can name a unit focus by its computed ID; only cluster IDs are written.
             Set<String> importedGoalIds = importedPlannedGoalIds.stream()
                     .filter(Objects::nonNull)
                     .filter(goalId -> !goalId.isBlank())
+                    .map(StoredUnitIds::translate)
                     .collect(Collectors.toCollection(LinkedHashSet::new));
             Set<String> existingGoalIds = existingGoals.stream()
                     .map(PlannedGoal::getGoalId)

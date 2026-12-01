@@ -1624,9 +1624,12 @@ public class LearnerLearningPlanService {
             throw conflict("Learning plan revision conflict");
         }
 
-        List<LearnerLearningPlanApi.Block> existingBlocks = existing
+        // A stored or requested section can still name a unit by a computed ID of the frozen table; only cluster
+        // IDs are written (1 December 2026).
+        List<LearnerLearningPlanApi.Block> existingBlocks = withUnitFoci(existing
                 .map(this::readStoredBlocks)
-                .orElseGet(List::of);
+                .orElseGet(List::of), StoredUnitIds::translate);
+        requestedBlocks = withUnitFoci(requestedBlocks, StoredUnitIds::translate);
         if (requestedBlocks != null && requestedBlocks.stream().filter(Objects::nonNull).anyMatch(block -> block.unitAssignment() != null)) {
             var options = learners.getUnitAssignmentOptions(skillpilotId, landscapeId);
             Set<LearnerLearningPlanApi.UnitAssignment> selected = new HashSet<>();
@@ -2625,6 +2628,30 @@ public class LearnerLearningPlanService {
             throw conflict("The plan contains no currently open atomic goals");
         }
         return List.copyOf(normalized);
+    }
+
+    /**
+     * The blocks with every section or milestone root replaced by {@code focusOf}: a saved or restored plan names a
+     * declared course unit by its cluster only (1 December 2026, {@link StoredUnitIds}). Reading a stored plan needs
+     * no translation: its foci resolve through the same table. A block of a unit assignment keeps its binding.
+     */
+    static List<LearnerLearningPlanApi.Block> withUnitFoci(List<LearnerLearningPlanApi.Block> blocks,
+            java.util.function.UnaryOperator<String> focusOf) {
+        if (blocks == null) return null;
+        List<LearnerLearningPlanApi.Block> result = new ArrayList<>(blocks.size());
+        for (LearnerLearningPlanApi.Block block : blocks) {
+            if (block == null || block.unitAssignment() != null) {
+                result.add(block);
+                continue;
+            }
+            String goalId = block.goalId() == null ? null : focusOf.apply(block.goalId());
+            List<String> goalIds = block.goalIds() == null ? null
+                    : block.goalIds().stream().map(root -> root == null ? null : focusOf.apply(root)).toList();
+            result.add(Objects.equals(goalId, block.goalId()) && Objects.equals(goalIds, block.goalIds()) ? block
+                    : new LearnerLearningPlanApi.Block(block.id(), block.kind(), goalId, block.title(), block.startDate(),
+                            block.endDate(), block.date(), block.atomicGoalIds(), goalIds, block.active(), block.unitAssignment()));
+        }
+        return result;
     }
 
     private static List<String> normalizeGoalRoots(List<String> rawRoots, int submittedRoots) {

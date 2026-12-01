@@ -15,6 +15,7 @@ import {
   type GoalBookUnitChaptersModel,
 } from './goalBookModel'
 import { parseGoalBookRuntimeModel } from '../src/utils/goalBookRuntime'
+import { convertCourseUnitsToClusters } from './lib/courseUnitsOnClusters'
 
 const REPOSITORY_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const COURSE_PATH = 'curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json'
@@ -472,8 +473,8 @@ const testShippedCourse = async (): Promise<void> => {
   const landscape = JSON.parse(await readFile(resolve(REPOSITORY_ROOT, COURSE_PATH), 'utf8'))
   assert.equal(landscape.locale, 'de-DE', 'the course is German-first')
   const { qa, assetDigests } = await reviewCandidateCourseQa(landscape, 'curricula/US/MIT_OCW/18.06-aligned')
-  const build = (language?: 'en') => buildGoalBookUnitChaptersModel({
-    landscape,
+  const build = (language?: 'en', source: unknown = landscape) => buildGoalBookUnitChaptersModel({
+    landscape: source,
     goalVisualizationQa: { records: qa.records.map((record) => ({ ...(record as object), landscapeId: landscape.landscapeId })) },
     goalVisualizationAssetDigests: assetDigests,
     evidenceReviewSources: [],
@@ -492,6 +493,28 @@ const testShippedCourse = async (): Promise<void> => {
   })
   const model = build()
   assert.equal(model.book.locale, 'de-DE', 'without a language the book takes the locale of the course')
+  // The course written on its clusters (1 December 2026) gives the same book in both editions: the same chapters
+  // with their parents, order, promises, openings and practice material, and the same pages in the same chapters.
+  // Only a chapter's ID (the cluster) and its label (the cluster's title) change.
+  const { converted, clusterOf } = convertCourseUnitsToClusters(landscape)
+  for (const language of [undefined, 'en'] as const) {
+    const [left, right] = [language ? build('en') : model, build(language, converted)]
+    const chapterOf = new Map([...clusterOf].map(([unitId, clusterId]) => [`unit:${unitId}`, `unit:${clusterId}`]))
+    const leftChapter = (id: string | null) => id === null ? null : chapterOf.get(id) ?? id
+    const shape = (book: GoalBookUnitChaptersModel, chapter: (id: string | null) => string | null) => ({
+      chapters: book.chapters.map((entry) => [chapter(entry.chapterId), chapter(entry.parentChapterId), entry.order, entry.treeOrder,
+        entry.goalIds, entry.pageNumbers, entry.introduction.promise, entry.introduction.opening?.goalId ?? null,
+        entry.introduction.practiceMaterial.map(({ url, title }) => [url, title])]),
+      pages: book.pages.map((page) => [page.pageNumber, page.goalId, page.chapterIds.map(chapter)]),
+      excluded: book.excludedTargetGoals,
+    })
+    assert.deepEqual(shape(right, (id) => id), shape(left, leftChapter), `the ${language ?? 'de'} edition is the same book in both forms`)
+    for (const chapter of right.chapters) {
+      const cluster = (landscape.goals as Array<{ id: string; title: string; titleEn?: string }>)
+        .find((goal) => `unit:${goal.id}` === chapter.chapterId)!
+      assert.equal(chapter.label, language ? cluster.titleEn ?? cluster.title : cluster.title, 'a chapter is named by its cluster')
+    }
+  }
   parseAndValidateGoalBookUnitChaptersModel(JSON.stringify(model))
   assert.equal(parseGoalBookRuntimeModel(JSON.parse(JSON.stringify(model))).pages.length, model.pages.length,
     'the browser reader accepts the course model')

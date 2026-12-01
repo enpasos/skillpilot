@@ -1,4 +1,4 @@
-import { assertSupportedCompositionViewFormat } from '../src/utils/legacyCurriculumFormats'
+import { assertNoCatalogLearningUnits, assertSupportedCompositionViewFormat } from '../src/utils/legacyCurriculumFormats'
 import { execFileSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import {
@@ -3273,6 +3273,10 @@ const reconstructFromRdf = async (options: CliOptions) => {
     }
     if (file.path.startsWith(`${archiveRoot}/data/views/`) && file.path.endsWith('.view.json')) {
       assertSupportedCompositionViewFormat(JSON.parse(content.toString('utf8')), file.path)
+    }
+    // No subject ZIP format carries a unit declared on a catalog cluster (1 December 2026).
+    if (file.path.startsWith(`${archiveRoot}/data/canonical/`) && file.path.endsWith('.landscape.json')) {
+      assertNoCatalogLearningUnits(JSON.parse(content.toString('utf8')), file.path)
     }
     writeFileSync(target, content)
   })

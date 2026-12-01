@@ -1,4 +1,4 @@
-import { assertSupportedCompositionViewFormat } from '../src/utils/legacyCurriculumFormats'
+import { assertNoCatalogLearningUnits, assertSupportedCompositionViewFormat } from '../src/utils/legacyCurriculumFormats'
 import { createHash } from 'node:crypto'
 import { addCompletionRdfAssertions } from './fwuOwlCompletionSemantics'
 import { addLearningUnitRdfAssertions, learningUnitIri } from './fwuOwlLearningUnitSemantics'
@@ -1217,6 +1217,9 @@ export const compileFwuOwlSemantics = (options: {
       ?? fail(`No FWU-OWL RDF segment routing for normalization role ${artifact.normalizationRole}.`)
     if (artifact.normalizationRole === 'composition-view') {
       assertSupportedCompositionViewFormat(artifact.document, artifact.logicalId)
+    }
+    if (artifact.normalizationRole === 'canonical-landscape') {
+      assertNoCatalogLearningUnits(artifact.document, artifact.logicalId)
     }
     const normalized = registry.normalizeAndCover(
       artifact.normalizationRole,

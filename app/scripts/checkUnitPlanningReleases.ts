@@ -144,6 +144,10 @@ export function validatePlanningRelease(unit: MaterialUnit, credit: Credit, evid
   const fingerprint = planningReleaseFingerprint(unit, credit)
   assert.equal(release.fingerprint, fingerprint, 'Planning release bytes differ')
   assert.equal(evidence.approved[fingerprint], release.review.sha256, 'No reviewed decision for these exact release bytes')
+  // Planning releases bind a unit of the old form (the three Gymnasium units). For a unit declared on its catalog
+  // cluster they are not regulated yet (concept of 1 December 2026, section 3) and are refused.
+  assert(!landscape.goals.some(goal => goal.id === release.ownerUnitId && goal.learningUnit !== undefined && goal.learningUnit !== null),
+    'Planning releases of a unit declared on its catalog cluster are not regulated yet')
   const owners = landscape.programUnits?.filter(row => row.id === release.ownerUnitId && row.kind === 'learningUnit')
   assert(owners?.length === 1 && owners[0].revision === release.ownerRevision, 'Wrong owning unit edition')
   const map = new Map(landscape.goals.map(goal => [goal.id, goal]))
