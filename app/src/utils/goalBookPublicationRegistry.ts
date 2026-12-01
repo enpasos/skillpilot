@@ -12,7 +12,8 @@ export interface GoalBookPublicationDefinition {
   language: GoalBookLanguage
   /**
    * An unlisted edition is built, gated and reachable at its own address, but no tab and no language
-   * lookup offers it: the German edition of the linear algebra course until the course's locale is German.
+   * lookup offers it (the German edition of the linear algebra course was unlisted until its locale became
+   * German on 1 December 2026).
    */
   listed?: false
   /** The book's own tab label and subtitle; without them the subject's Gymnasium wording applies. */
@@ -86,14 +87,13 @@ export const GOAL_BOOK_PUBLICATION_REGISTRY = Object.freeze([
     configPath: 'scripts/config/goal-books/us-linear-algebra-mit-1806-aligned.json',
     language: 'en',
   }),
-  // The German edition: German text where a unit is converted, English until then (unlisted until then).
+  // The German edition, the edition of the course's own locale (de-DE): it reads the main fields.
   Object.freeze({
     ...LINEAR_ALGEBRA_COURSE,
     bookId: 'us-linear-algebra-mit-1806-aligned-de',
     artifactStem: 'us-linear-algebra-mit-1806-aligned-de',
     configPath: 'scripts/config/goal-books/us-linear-algebra-mit-1806-aligned-de.json',
     language: 'de',
-    listed: false,
   }),
 ]) satisfies readonly GoalBookPublicationDefinition[]
 

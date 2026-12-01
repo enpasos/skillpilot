@@ -25,6 +25,7 @@ import {
   goalBookEditionForLanguage,
   goalBookLanguageOfLocale,
   goalBookRoute,
+  type GoalBookPublicationDefinition,
 } from './goalBookPublicationRegistry'
 
 const assert = {
@@ -446,26 +447,32 @@ assert.equal(selectGoalBookPublication(publicationIndex,
 assert.equal(goalBookRoute('us-linear-algebra-mit-1806-aligned-de'), '/lernzielbuch?book=us-linear-algebra-mit-1806-aligned-de')
 assert.deepEqual(['de-DE', 'en-US', 'EN_us', 'de', 'fr-FR', 'enigma', 'english', ''].map(goalBookLanguageOfLocale),
   ['de', 'en', 'en', 'de', null, null, null, null], 'only the primary subtag de or en names a book language')
-// Until the course's locale is German the German edition is unlisted: both interface languages open the English book.
+// Both editions are listed since the course's locale is German (package G): the tab of the course opens the edition
+// of the DE/EN switch, and a book in one language opens in every interface language.
 for (const language of ['de', 'en'] as const) {
-  assert.equal(goalBookDefinitionForLanguage(LINEAR_ALGEBRA_LANDSCAPE_ID, language)?.bookId, 'us-linear-algebra-mit-1806-aligned')
+  const edition = language === 'de' ? 'us-linear-algebra-mit-1806-aligned-de' : 'us-linear-algebra-mit-1806-aligned'
+  assert.equal(goalBookDefinitionForLanguage(LINEAR_ALGEBRA_LANDSCAPE_ID, language)?.bookId, edition)
   assert.equal(goalBookDefinitionForLanguage('68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', language)?.bookId, 'de-gym-mathematik-bundesweit',
     'a book in one language opens in every interface language')
   assert.deepEqual(goalBookCourseTabs(language).map(({ course, edition }) => [course.bookId, edition.bookId]), [
     ['de-gym-mathematik-bundesweit', 'de-gym-mathematik-bundesweit'], ['de-gym-physik-bundesweit', 'de-gym-physik-bundesweit'],
     ['de-gym-chemie-bundesweit', 'de-gym-chemie-bundesweit'], ['de-gym-biologie-bundesweit', 'de-gym-biologie-bundesweit'],
     ['de-gym-wirtschaftswissenschaften-bundesweit', 'de-gym-wirtschaftswissenschaften-bundesweit'],
-    ['us-linear-algebra-mit-1806-aligned', 'us-linear-algebra-mit-1806-aligned'],
-  ], 'one tab per course; an unlisted edition gets no tab')
+    ['us-linear-algebra-mit-1806-aligned', edition],
+  ], 'one tab per course, named by its first edition')
 }
-// Listed (package G), the tab of the course opens the edition of the DE/EN switch.
-const listedRegistry = GOAL_BOOK_PUBLICATION_REGISTRY.map((definition) => ({ ...definition, listed: undefined }))
-assert.equal(goalBookEditionForLanguage(listedRegistry, LINEAR_ALGEBRA_LANDSCAPE_ID, 'de')?.bookId, 'us-linear-algebra-mit-1806-aligned-de')
-assert.equal(goalBookEditionForLanguage(listedRegistry, LINEAR_ALGEBRA_LANDSCAPE_ID, 'en')?.bookId, 'us-linear-algebra-mit-1806-aligned')
-assert.deepEqual(goalBookCourseTabs('de', listedRegistry).slice(-1).map(({ course, edition }) => [course.bookId, edition.bookId]),
-  [['us-linear-algebra-mit-1806-aligned', 'us-linear-algebra-mit-1806-aligned-de']], 'still one tab for the course')
-assert.equal(goalBookCourseTabs('en', listedRegistry).length, 6)
-assert.equal(goalBookEditionForLanguage(listedRegistry, 'unknown-landscape', 'de'), undefined)
+const registry: readonly GoalBookPublicationDefinition[] = GOAL_BOOK_PUBLICATION_REGISTRY
+assert.equal(registry.every((definition) => definition.listed !== false), true, 'every registered edition is listed')
+// An unlisted edition gets no tab and no language lookup: both interface languages then open the listed one.
+const unlistedRegistry: GoalBookPublicationDefinition[] = registry.map((definition) => (
+  definition.bookId === 'us-linear-algebra-mit-1806-aligned-de' ? { ...definition, listed: false as const } : definition))
+for (const language of ['de', 'en'] as const) {
+  assert.equal(goalBookEditionForLanguage(unlistedRegistry, LINEAR_ALGEBRA_LANDSCAPE_ID, language)?.bookId, 'us-linear-algebra-mit-1806-aligned')
+  assert.deepEqual(goalBookCourseTabs(language, unlistedRegistry).slice(-1).map(({ course, edition }) => [course.bookId, edition.bookId]),
+    [['us-linear-algebra-mit-1806-aligned', 'us-linear-algebra-mit-1806-aligned']], 'an unlisted edition gets no tab')
+}
+assert.equal(goalBookCourseTabs('en').length, 6)
+assert.equal(goalBookEditionForLanguage(registry, 'unknown-landscape', 'de'), undefined)
 const publication = selectGoalBookPublication(publicationIndex, '')
 assertGoalBookPublicationBinding(publication, model)
 assert.equal(publication.pdfUrl, '/lernzielbuch/de-gym-mathematik-bundesweit.pdf')
