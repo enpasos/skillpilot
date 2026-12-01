@@ -73,6 +73,47 @@ class OpenAiDeCoachContextProjectorTest {
     }
 
     @Test
+    void theCoachGetsTheAuthoredGoalTextAndLinksOfTheSessionLanguage() {
+        OpenAiDeCoachContextProjector projector = new OpenAiDeCoachContextProjector(
+                new CoachStateProjection("https://skillpilot.test"),
+                "https://skillpilot.test",
+                SERVER_BUILD);
+        GoalSourceLink image = new GoalSourceLink(
+                "goal-visualization", "Visualisierung: Energie",
+                "/assets/goal-visualizations/physik/goal-with-image/goal-with-image.jpg", "image", "SkillPilot",
+                List.of(), null, "de", null, "goal-with-image", "primary", "Skizze zur Energieerhaltung.",
+                "approved", "Visualization: energy", null, "Sketch of energy conservation.",
+                "/assets/goal-visualizations/physik/goal-with-image/goal-with-image.en.jpg", "approved");
+        UnifiedLearnerStateResponse state = goalVisualizationState("atomic", image);
+        FrontierGoal bilingual = state.activeGoal().withEnglishText(
+                "Conserve energy", "The learner can explain energy conservation.");
+        state = new UnifiedLearnerStateResponse(state.skillpilotId(), state.curriculum(), List.of(bilingual),
+                state.goals(), state.nextAllowedActions(), state.activeFilters(), state.copySources(),
+                state.learningState(), bilingual,
+                new StateMachineInfo("TEACHING", "teachActiveGoal", List.of(), List.of(), bilingual));
+
+        OpenAiDeCoachContext english = projector.project(state, PersonalizationPlan.complete(List.of()), true, "en-US");
+        assertThat(english.activeGoal().title()).isEqualTo("Conserve energy");
+        assertThat(english.activeGoal().description()).isEqualTo("The learner can explain energy conservation.");
+        assertThat(english.goalVisualization().title()).isEqualTo("Conserve energy");
+        assertThat(english.goalVisualization().altText()).isEqualTo("Sketch of energy conservation.");
+        assertThat(english.goalVisualization().imageUrl()).contains("goal-with-image.en.jpg");
+        assertThat(english.resources()).singleElement()
+                .satisfies(resource -> assertThat(resource.title()).isEqualTo("Visualization: energy"));
+
+        OpenAiDeCoachContext german = projector.project(state, PersonalizationPlan.complete(List.of()), true, "de");
+        assertThat(german.activeGoal().title()).isEqualTo("Energie erhalten");
+        assertThat(german.activeGoal().description()).isEqualTo("Die lernende Person kann Energieerhaltung erklären.");
+        assertThat(german.goalVisualization().altText()).isEqualTo("Skizze zur Energieerhaltung.");
+        assertThat(german.goalVisualization().imageUrl()).doesNotContain(".en.jpg");
+
+        // Without English text an English session reads the main field.
+        OpenAiDeCoachContext fallback = projector.project(
+                goalVisualizationState("atomic", image), PersonalizationPlan.complete(List.of()), true, "en-US");
+        assertThat(fallback.activeGoal().title()).isEqualTo("Energie erhalten");
+    }
+
+    @Test
     void changesTheVisualizationCacheKeyWithTheDeployedServerBuild() {
         GoalSourceLink image = new GoalSourceLink(
                 "goal-visualization",

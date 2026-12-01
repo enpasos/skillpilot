@@ -14,6 +14,7 @@ import com.skillpilot.backend.api.MasteryUpdateResponse;
 import com.skillpilot.backend.api.PersonalizationPlan;
 import com.skillpilot.backend.api.PersonalizationRequest;
 import com.skillpilot.backend.api.ScopeRequest;
+import com.skillpilot.backend.api.SessionLanguage;
 import com.skillpilot.backend.api.UnifiedLearnerStateResponse;
 import com.skillpilot.backend.api.UpdateCurriculumRequest;
 import com.skillpilot.backend.api.VerifiedRecallAnswerRequest;
@@ -115,12 +116,33 @@ public class CoachToolFacade {
             double maxPoints,
             double passingPoints,
             List<ExamScoringStep> steps) {
+
+        /** The rubric with each step text in the session language ({@link SessionLanguage}). */
+        public ExamScoring inLanguage(String language) {
+            return new ExamScoring(maxPoints, passingPoints, steps == null ? null
+                    : steps.stream().map(step -> step == null ? null : step.inLanguage(language)).toList());
+        }
     }
 
+    /**
+     * One rubric step. {@code description} is the main field the material revision binds;
+     * {@code descriptionEn} is its optional authored English text, which a lane hands out only
+     * through {@link #inLanguage(String)} and never serializes by itself.
+     */
     public record ExamScoringStep(
             String id,
             double points,
-            String description) {
+            String description,
+            @com.fasterxml.jackson.annotation.JsonIgnore String descriptionEn) {
+
+        public ExamScoringStep(String id, double points, String description) {
+            this(id, points, description, null);
+        }
+
+        /** The step as the coach reads it: only the text of the session language, as {@code description}. */
+        public ExamScoringStep inLanguage(String language) {
+            return new ExamScoringStep(id, points, SessionLanguage.authoredText(language, description, descriptionEn));
+        }
     }
 
     private final LearnerService learnerService;
@@ -1100,7 +1122,8 @@ public class CoachToolFacade {
         List<ExamScoringStep> steps = scoring.getSteps() == null
                 ? List.of()
                 : scoring.getSteps().stream()
-                        .map(step -> new ExamScoringStep(step.getId(), step.getPoints(), step.getDescription()))
+                        .map(step -> new ExamScoringStep(step.getId(), step.getPoints(), step.getDescription(),
+                                step.descriptionEn()))
                         .toList();
         return new ExamScoring(scoring.getMaxPoints(), scoring.getPassingPoints(), steps);
     }

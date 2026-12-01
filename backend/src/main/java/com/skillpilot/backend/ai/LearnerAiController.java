@@ -638,20 +638,7 @@ public class LearnerAiController {
         if (link == null) {
             return null;
         }
-        return new GoalSourceLink(
-                link.type(),
-                link.title(),
-                rewriteResourceLinkUrl(link.url(), assetBase),
-                link.resourceType(),
-                link.provider(),
-                link.sections(),
-                link.description(),
-                link.lang(),
-                link.license(),
-                link.skillpilotId(),
-                link.role(),
-                link.altText(),
-                link.reviewStatus());
+        return link.withUrl(rewriteResourceLinkUrl(link.url(), assetBase));
     }
 
     private boolean isGoalVisualizationImage(GoalSourceLink link) {

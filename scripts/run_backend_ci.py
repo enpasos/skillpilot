@@ -172,13 +172,18 @@ def gradle_options(forks):
     return [f"-PbackendTestForks={forks}"] if forks != 1 else []
 
 
-def complete_command(forks):
-    return ["./gradlew", "check", *gradle_options(forks)]
+def complete_command(forks, partition=None):
+    command = ["./gradlew", "check", *gradle_options(forks)]
+    if partition:
+        command.append(f"-PbackendTestPartition={partition}")
+    return command
 
 
-def priority_command(selectors, forks):
+def priority_command(selectors, forks, partition=None):
     command = ["./gradlew", "test", "--fail-fast", "-PbackendFailurePriorityPreflight=true",
                *gradle_options(forks)]
+    if partition:
+        command.append(f"-PbackendTestPartition={partition}")
     for name in selectors:
         command.extend(["--tests", name])
     return command
@@ -191,7 +196,7 @@ def compile_backend(backend, run=None):
     return execute(["./gradlew", "testClasses"], cwd=backend, shell=False, check=False).returncode
 
 
-def run_backend_ci(backend, manifest, reports=None, run=None, forks=1):
+def run_backend_ci(backend, manifest, reports=None, run=None, forks=1, partition=None):
     reports = reports or test_reports_directory(backend)
     execute = run or subprocess.run
     cached = read_failed_selectors(manifest)
@@ -206,7 +211,7 @@ def run_backend_ci(backend, manifest, reports=None, run=None, forks=1):
             shutil.rmtree(reports)
         if previous:
             print(f"Running {len(previous)} previously failing backend test selectors first.", flush=True)
-            command = priority_command(previous, forks)
+            command = priority_command(previous, forks, partition)
             priority_attempted = True
             result = execute(command, cwd=backend, shell=False, check=False)
             if result.returncode != 0:
@@ -217,8 +222,11 @@ def run_backend_ci(backend, manifest, reports=None, run=None, forks=1):
             persist_advisory_selectors(manifest, [])
             if reports.exists():
                 shutil.rmtree(reports)
-        print("Running the complete backend check without test filters.", flush=True)
-        return execute(complete_command(forks), cwd=backend, shell=False, check=False).returncode
+        if partition:
+            print(f"Running the authoritative backend {partition} partition.", flush=True)
+        else:
+            print("Running the complete backend check without test filters.", flush=True)
+        return execute(complete_command(forks, partition), cwd=backend, shell=False, check=False).returncode
     finally:
         try:
             current, valid_reports = current_junit_failures(reports)
@@ -240,13 +248,16 @@ def main():
     parser.add_argument("--manifest", type=Path)
     parser.add_argument("--forks", type=int, choices=range(1, MAX_FORKS + 1), default=1, metavar="1-8")
     parser.add_argument("--compile-only", action="store_true")
+    parser.add_argument("--partition", choices=["remainder"])
     args = parser.parse_args()
     if args.compile_only == (args.manifest is not None):
         parser.error("pass either --manifest for a test run or --compile-only")
+    if args.compile_only and args.partition:
+        parser.error("--partition requires --manifest")
     try:
         if args.compile_only:
             return compile_backend(args.backend_dir.resolve())
-        return run_backend_ci(args.backend_dir.resolve(), args.manifest.resolve(), forks=args.forks)
+        return run_backend_ci(args.backend_dir.resolve(), args.manifest.resolve(), forks=args.forks, partition=args.partition)
     except OSError as error:
         print(f"Backend CI runner failed: {error}", flush=True)
         return 1

@@ -121,6 +121,8 @@ export interface ExamData {
       id: string
       points: number
       description: string
+      /** Optional authored English text of the step; the coach of an English session reads it. */
+      descriptionEn?: string
     }>
   }
 }
@@ -139,6 +141,16 @@ export interface ResourceLink {
   role?: string
   altText?: string
   reviewStatus?: string
+  /** Optional authored English title; replaces `title` in English (like `titleEn` of a goal). */
+  titleEn?: string
+  /** Optional authored English description. */
+  descriptionEn?: string
+  /** Optional authored English alternative text of an image. */
+  altTextEn?: string
+  /** Images only: the English edition of the file. */
+  urlEn?: string
+  /** Images only: the English file's own review status; without a curated one the main file is shown. */
+  reviewStatusEn?: string
 }
 
 export interface ExperimentData {
@@ -212,6 +224,11 @@ export interface SkillLandscape {
   goalPlacements?: GoalPlacement[]
   /** `complete` asserts that every atomic goal has exactly one owning learning unit; absent means partial. */
   learningUnitCoverage?: 'partial' | 'complete'
+  /**
+   * `gate`: the two-language check (`check:two-languages`) blocks this landscape when the formulas
+   * of an element authored in both languages differ. Absent: the check reports only.
+   */
+  bilingualCheck?: 'gate'
   competencyCatalog?: CompetencyCatalogEntry[]
   /** Authoritative metadata emitted only by the learner-scoped runtime API. */
   personalCurriculumProjection?: {
