@@ -834,11 +834,17 @@ try {
     // only after that navigation, otherwise the pending row focus steals it.
     await waitForTreeReveal(h.page, 'math-upper')
     const waiver = h.page.locator('[data-goal-id="math-upper"]').getByTestId('completion-tree-waiver')
+    // The click left the pointer where the reveal button was; after the tree opens it can rest on another row
+    // and open that row's hover tooltip too (seen in CI). Keep the pointer off the page content.
+    await h.page.mouse.move(0, 0)
     await h.page.keyboard.press('Tab')
     assert.equal(await waiver.evaluate(element => element === document.activeElement), true,
       'keyboard navigation enters the waiver icon after revealing its goal row')
-    const tooltip = h.page.getByRole('tooltip')
+    // The focused waiver names its own tooltip; take exactly that one.
+    await h.page.waitForFunction(element => Boolean(element?.getAttribute('aria-describedby')), await waiver.elementHandle())
+    const tooltip = h.page.locator(`[id="${await waiver.getAttribute('aria-describedby')}"]`)
     await tooltip.waitFor({ state: 'visible' })
+    assert.equal(await tooltip.getAttribute('role'), 'tooltip', 'the waiver describes itself by its tooltip')
     assert.equal(await tooltip.evaluate((element) => element.scrollHeight > element.clientHeight), true,
       'long valid assessment titles exercise an overflowing tooltip in a short viewport')
     await tooltip.getByText('Fachlich angerechnet', { exact: true }).click()
