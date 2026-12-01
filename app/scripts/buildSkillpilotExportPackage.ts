@@ -15,6 +15,7 @@ import {
 import { basename, dirname, extname, isAbsolute, join, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { crc32 } from 'node:zlib'
+import { getReviewedGoalVisualizationEditionSha256 } from '../../scripts/reviewed_goal_visualization_edition.mjs'
 import { parseSubjectExportVisualizationMetadata } from './subjectExportVisualizationMetadata'
 import { parseSubjectExportSourceReferences } from './subjectExportSourceReferences'
 import {
@@ -1550,9 +1551,10 @@ export const selectGoalVisualizationAssets = (
   canonicalData: Record<string, JsonValue>,
   subjectSlug: string,
   errors: string[],
+  sourceRoot = repoRoot,
 ) => {
   const goals = Array.isArray(canonicalData.goals) ? canonicalData.goals : []
-  const publicAssetRoot = resolveRepoPath('app/public/assets/goal-visualizations')
+  const publicAssetRoot = resolve(sourceRoot, 'app/public/assets/goal-visualizations')
   const seenPackagePaths = new Set<string>()
   const assets: GoalVisualizationAsset[] = []
 
@@ -1589,8 +1591,8 @@ export const selectGoalVisualizationAssets = (
         return
       }
 
-      const packagePath = publicUrl.startsWith('/') ? publicUrl.slice(1) : ''
-      const pathSegments = packagePath.split('/')
+      const sourcePath = publicUrl.startsWith('/') ? publicUrl.slice(1) : ''
+      const pathSegments = sourcePath.split('/')
       const pathIsSafe = publicUrl.startsWith('/')
         && !publicUrl.startsWith('//')
         && !publicUrl.includes('\\')
@@ -1604,26 +1606,29 @@ export const selectGoalVisualizationAssets = (
         return
       }
 
-      const extension = extname(packagePath).toLowerCase()
+      const extension = extname(sourcePath).toLowerCase()
       if (extension !== '.jpg' && extension !== '.jpeg' && extension !== '.png') {
         errors.push(`${context}: only .jpg, .jpeg and .png assets are supported.`)
         return
       }
-      const expectedPackagePath = legacySubjectExportGoalVisualizationPath(subjectSlug, goalId, extension)
-      if (packagePath !== expectedPackagePath) {
-        errors.push(`${context}: url must be /${expectedPackagePath}.`)
+      const legacyPath = legacySubjectExportGoalVisualizationPath(subjectSlug, goalId, extension)
+      const isLegacySource = sourcePath === legacyPath && basename(sourcePath) === `${goalId}${extension}`
+      const editionSha256 = isLegacySource ? undefined
+        : getReviewedGoalVisualizationEditionSha256(sourceRoot, subjectSlug, goalId, publicUrl)
+      if (!isLegacySource && !editionSha256) {
+        errors.push(`${context}: expected /${legacyPath} or a reviewed image edition for this goal.`)
         return
       }
-      if (basename(packagePath) !== `${goalId}${extension}`) {
-        errors.push(`${context}: image filename must be ${goalId}${extension}.`)
-        return
-      }
+
+      // Both a dated source and a .jpeg alias keep the stable filename of the package.
+      const packagedExtension = extension === '.jpeg' ? '.jpg' : extension
+      const packagePath = subjectExportGoalVisualizationPath(subjectSlug, goalId, packagedExtension)
       if (seenPackagePaths.has(packagePath)) {
         errors.push(`${context}: duplicate active asset path ${packagePath}.`)
         return
       }
 
-      const absoluteAssetPath = resolve(repoRoot, 'app/public', packagePath)
+      const absoluteAssetPath = resolve(sourceRoot, 'app/public', sourcePath)
       const relativeToAssetRoot = relative(publicAssetRoot, absoluteAssetPath)
       if (relativeToAssetRoot.startsWith('..') || isAbsolute(relativeToAssetRoot)) {
         errors.push(`${context}: url resolves outside app/public/assets/goal-visualizations.`)
@@ -1635,6 +1640,10 @@ export const selectGoalVisualizationAssets = (
       }
 
       const inspected = inspectFile(absoluteAssetPath)
+      if (editionSha256 && inspected.sha256 !== editionSha256) {
+        errors.push(`${context}: ${publicUrl} does not match the reviewed edition SHA-256.`)
+        return
+      }
       const mediaType = goalVisualizationMediaType(extension, inspected.head)
       if (!mediaType) {
         errors.push(`${context}: file signature does not match ${extension}.`)
@@ -1642,9 +1651,6 @@ export const selectGoalVisualizationAssets = (
       }
 
       seenPackagePaths.add(packagePath)
-      // .jpeg and .jpg have identical media semantics. Keep the existing
-      // package .jpg path contract and transport the original bytes unchanged.
-      const packagedExtension = extension === '.jpeg' ? '.jpg' : extension
       assets.push({
         sourcePublicUrl: publicUrl,
         sourcePath: absoluteAssetPath,
@@ -1652,8 +1658,8 @@ export const selectGoalVisualizationAssets = (
         record: {
           goalId,
           order,
-          packagePath: subjectExportGoalVisualizationPath(subjectSlug, goalId, packagedExtension),
-          publicUrl: `/${subjectExportGoalVisualizationPath(subjectSlug, goalId, packagedExtension)}`,
+          packagePath,
+          publicUrl: `/${packagePath}`,
           mediaType,
           bytes: inspected.bytes,
           sha256: inspected.sha256,
