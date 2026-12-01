@@ -311,8 +311,8 @@ try {
     [id.foundation, id.application, id.memory].sort(), 'the unit holds the goals of the removed cluster')
   assert.equal(await page.locator(`.lum-node[data-entry-id="${id.application}"]`).getAttribute('data-active-goal'), 'true',
     'the active learning goal stays marked in the unit map')
-  assert.equal(await page.locator(`.lum-node[data-entry-id="${id.foundation}"] .lum-node-state`).getAttribute('class'),
-    'lum-node-icon lum-node-state is-explicit', 'goal progress stays visible in the unit map')
+  assert.equal(await page.locator(`.lum-node[data-entry-id="${id.foundation}"] .goal-mark`).getAttribute('data-mark-state'),
+    'own', 'goal progress stays visible in the unit map')
   assert.equal(await page.locator('.lum-node-open').count(), 0, 'leaf goals never get a scope arrow')
 
   stage = 'connections to other units on two rails, a jump there and back'
@@ -391,7 +391,7 @@ try {
   assert.equal(await page.locator(`[data-entry-id="${section.analysis}"]`).count(), 0)
   // An ordinary goal: the target mark says the kind, the meta line names only the source section.
   assert.equal(await page.locator(`[data-entry-id="${id.other}"] .lum-node-meta`).innerText(), 'Änderungsraten')
-  assert.equal(await page.locator(`[data-entry-id="${id.other}"] .lum-node-state .lucide-target`).count(), 1)
+  assert.equal(await page.locator(`[data-entry-id="${id.other}"] .goal-mark .lucide-target`).count(), 1)
   const vectorUnit = page.locator(`.lum-node[data-entry-id="${section.vectors}"]`)
   assert.equal(await vectorUnit.locator('.lum-node-meta').innerText(), 'Einheit · 1/3 mit Nachweis')
   assert.equal(await vectorUnit.locator('.lum-node-progress').getAttribute('aria-label'),
@@ -454,7 +454,7 @@ try {
   await node(page, id.memory).click()
   await mapSelection(page, id.memory)
   // An open deck shows the card stack, named with kind and state, and keeps its word in the meta line.
-  const deckMark = page.locator(`.lum-node[data-entry-id="${id.memory}"] .lum-node-state`)
+  const deckMark = page.locator(`.lum-node[data-entry-id="${id.memory}"] .goal-mark`)
   assert.equal(await deckMark.locator('.lucide-gallery-vertical-end').count(), 1)
   assert.equal(await deckMark.getAttribute('aria-label'), 'Lernkarten, noch offen')
   assert.match(await page.locator(`.lum-node[data-entry-id="${id.memory}"] .lum-node-meta`).innerText(), /^Lernkarten/u)

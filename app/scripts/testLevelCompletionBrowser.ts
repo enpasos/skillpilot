@@ -618,7 +618,10 @@ try {
     assert.ok(Math.abs((await implicit.boundingBox())!.width / totalWidth - 1 / 3) < 0.03)
     assert.equal(await explicit.evaluate(element => getComputedStyle(element).backgroundColor), explicitColor)
     assert.equal(await implicit.evaluate(element => getComputedStyle(element).backgroundColor), implicitColor)
-    assert.equal(await tree.locator('[data-goal-id="math-upper"] svg.lucide-check').count(), 1)
+    // The mastered goal is also the active goal: the active badge wins, the name and the evidence hook keep the result.
+    const upperMark = tree.locator('[data-goal-id="math-upper"]').getByTestId('completion-tree-direct-evidence')
+    assert.equal(await upperMark.getAttribute('aria-label'), 'Fachziel, aktiv, direkt nachgewiesen')
+    assert.equal(await upperMark.locator('svg.lucide-send').count(), 1)
 
     h.update({ ...completed, learnerRevision: 201, masteredTargetCount: 2, waivedTargetCount: 1,
       waivedTargetGoalIds: ['math-lower'], planningCreditGoalIds: ['math-lower'], waiverDetails: completed.waiverDetails!.filter(detail => detail.goalId === 'math-lower') })
@@ -680,7 +683,7 @@ try {
     await progress.waitFor({ state: 'visible' })
     assert.match(await progress.getAttribute('aria-label') ?? '', /2 direkt nachgewiesen/u)
     assert.match(await progress.getAttribute('aria-label') ?? '', /1 fachlich angerechnet/u)
-    assert.equal(await tree.locator('[data-goal-id="math-upper"] svg.lucide-check').count(), 1,
+    assert.equal(await tree.locator('[data-goal-id="math-upper"]').getByTestId('completion-tree-direct-evidence').count(), 1,
       'recovering authoritative state retains the actually achieved goal')
     assert.equal(await tree.locator('[data-goal-id="math-exam"] svg.lucide-check').count(), 1,
       'recovering authoritative state retains the original passed assessment')
@@ -711,7 +714,10 @@ try {
     assert.equal(await row.getByTestId('completion-tree-direct-evidence').count(), 0, 'credit does not confer individual mastery')
     assert.equal(await waiver.getByTestId('completion-tree-credited-evidence').count(), 1, 'the planning credit retains its explanation')
     assert.equal(await h.page.locator('[data-goal-id="math-exam"] svg.lucide-check').count(), 1, 'only the actually mastered exam has a check')
-    assert.equal(await waiver.getAttribute('aria-label'), 'Fachziel, fachlich angerechnet')
+    // The credited goal is also the active goal: the active badge wins and the name carries both.
+    assert.equal(await waiver.getAttribute('aria-label'), 'Fachziel, aktiv, fachlich angerechnet')
+    assert.equal(await waiver.locator('[data-mark-state="active"] svg.lucide-target').count(), 1,
+      'the badge sits on the goal glyph, which no state replaces')
     assert.equal(await row.locator('details, summary').count(), 0, 'the tree keeps a compact row without an inline explanation block')
     assert.doesNotMatch(await row.innerText(), /Für diesen Abschnitt nicht mehr erforderlich|separate Vorbereitung/u)
     const screenshotDir = fileURLToPath(new URL('../../tmp/level-completion-browser/', import.meta.url))
@@ -1039,7 +1045,7 @@ try {
     await card.getByRole('button', { name: 'Im Lernzielbaum anzeigen: Ableitungen für Wachstumsmodelle deuten', exact: true }).click()
     await waitForTreeReveal(h.page, 'math-upper')
     const row = h.page.locator('[data-goal-id="math-upper"]')
-    await row.locator('svg.lucide-send').waitFor()
+    await row.locator('[data-mark-state="active"] svg.lucide-send').waitFor()
     assert.equal(await row.locator('svg.lucide-minus, svg.lucide-check, svg.lucide-shield-check').count(), 0,
       'a planning exemption leaves the individual goal open')
     const clusterProgress = h.page.locator('[data-goal-id="math-root"]').getByTestId('completion-tree-progress')

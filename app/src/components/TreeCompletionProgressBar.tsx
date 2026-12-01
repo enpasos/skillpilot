@@ -49,9 +49,10 @@ export function TreeCompletionProgressBar({ progress, title, language, sectionTi
       {scope && <p className="mt-2"><InlineMathText text={scopeLabel} /></p>}
     </>}
   >
-    <span aria-hidden="true" className="flex h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700">
-      <span data-testid="completion-tree-progress-explicit" className="h-full shrink-0 bg-emerald-500" style={{ width: `${explicitRatio * 100}%` }} />
-      <span data-testid="completion-tree-progress-implicit" className="h-full shrink-0 bg-neutral-500 dark:bg-neutral-400" style={{ width: `${implicitRatio * 100}%` }} />
+    {/* The goal-mark tones (index.css): one green for own evidence, gray for credit. */}
+    <span aria-hidden="true" className="flex h-1.5 w-full overflow-hidden rounded-full" style={{ background: 'var(--mark-track)' }}>
+      <span data-testid="completion-tree-progress-explicit" className="h-full shrink-0" style={{ width: `${explicitRatio * 100}%`, background: 'var(--mark-own)' }} />
+      <span data-testid="completion-tree-progress-implicit" className="h-full shrink-0" style={{ width: `${implicitRatio * 100}%`, background: 'var(--mark-credited)' }} />
     </span>
   </TreeStatusTooltip>
 }

@@ -9,6 +9,7 @@ import { requiresCompletionExitConfirmation, type LevelCompletion } from '../src
 import { TreeCompletionProgressBar } from '../src/components/TreeCompletionProgressBar'
 import type { TreeCompletionProgress } from '../src/utils/treeCompletionProgress'
 import { CompletionWaiverIcon } from '../src/components/CompletionWaiverIcon'
+import { resolveMarkState } from '../src/components/goalKindMarks'
 import { MapNode } from '../src/components/learningUnitMap/MapNode'
 import type { LearningEntryProgress, LearningMapEntry } from '../src/components/learningUnitMap/types'
 import { CompetenceTree } from '../src/components/CompetenceTree'
@@ -283,21 +284,32 @@ assert.match(directRow, /aria-description="Direkt nachgewiesen"/u)
 const creditedRow = renderMapRow({ total: 1, explicit: 0, implicit: 1 })
 assert.match(creditedRow, /learning-map-credited-evidence/u)
 assert.match(creditedRow, /aria-description="Fachlich angerechnet"/u)
-for (const row of [directRow, creditedRow]) {
-  assert.match(row, /class="lucide lucide-check"/u)
-  assert.match(row, /stroke-width="3"/u)
-}
+// The glyph keeps the kind and the state is a corner badge: a filled disc for own evidence, an open ring with the
+// same check for credit. The credited name is the same on every surface.
+assert.match(directRow, /data-mark-state="own"[^]*class="lucide lucide-target"[^]*r="7.4" fill="currentColor"[^]*class="lucide lucide-check"/u)
+assert.match(creditedRow, /data-mark-state="credited"[^]*class="lucide lucide-target"[^]*r="6.6" fill="none"[^]*class="lucide lucide-check"/u)
+assert.match(creditedRow, /role="img" aria-label="Fachziel, fachlich angerechnet"/u)
 const openRow = renderMapRow({ total: 1, explicit: 0, implicit: 0 })
 assert.match(openRow, /aria-description="Noch offen"/u)
 assert.match(openRow, /lucide-target/u)
+assert.doesNotMatch(openRow, /lucide-check|lucide-send|data-mark-pie/u, 'an open goal has no badge')
+assert.doesNotMatch(openRow, /#ef4444|red-/u, 'open is the quiet ink, never red')
 assert.doesNotMatch(openRow, /learning-map-(?:credited-evidence|direct-evidence|not-required)/u)
 const activeRow = renderMapRow({ total: 1, explicit: 0, implicit: 0 }, 0, true)
 assert.match(activeRow, /aria-description="Aktives Lernziel"/u)
-assert.match(activeRow, /lucide-send/u)
-const clusterRow = renderMapRow({ total: 17, explicit: 4, implicit: 2, sectionTitle: 'E.1' }, 17)
+assert.match(activeRow, /lucide-target[^]*lucide-send/u, 'the active badge never replaces the glyph')
+// The active badge wins over evidence; the name carries both.
+const activeDone = renderMapRow({ total: 1, explicit: 1, implicit: 0 }, 0, true)
+assert.match(activeDone, /data-mark-state="active"[^]*aria-label="Fachziel, aktiv, direkt nachgewiesen"[^]*lucide-send/u)
+assert.match(activeDone, /learning-map-direct-evidence/u, 'the evidence hook follows the result, not the badge')
+const clusterRow = renderMapRow({ total: 17, explicit: 4, implicit: 2, sectionTitle: 'E.1' }, 17, false, { ...learningEntry, kind: 'unit' })
 assert.match(clusterRow, /6\/17 mit Nachweis/u)
 assert.match(clusterRow, /aria-description="4 direkt nachgewiesen, 2 fachlich angerechnet, 11 offen\. Geltungsbereich: E\.1"/u)
 assert.doesNotMatch(clusterRow, /learning-map-(?:credited|direct)-evidence/u, 'a cluster reports descendant results without assigning itself proof')
+assert.match(clusterRow, /data-mark-badge="pie"[^>]*role="img" aria-label="Lerneinheit, 6 von 17 mit Nachweis: 4 direkt nachgewiesen, 2 fachlich angerechnet, 11 offen"[^]*lucide-layers/u,
+  'a unit shows its share with a pie badge')
+const completeUnit = renderMapRow({ total: 6, explicit: 4, implicit: 2 }, 6, false, { ...learningEntry, kind: 'unit' })
+assert.match(completeUnit, /aria-label="Lerneinheit, abgeschlossen: teils fachlich angerechnet"/u)
 // The mark of an open box shows what is to be done there and names kind and state; the meta line drops only "Fachziel".
 const kindMarks = [['goal', 'target', 'Fachziel'], ['motivation', 'signpost', 'Einstieg'], ['assessment', 'clipboard-list', 'Prüfung'],
   ['memory', 'gallery-vertical-end', 'Lernkarten']] as const
@@ -308,11 +320,12 @@ for (const [kind, icon, label] of kindMarks) {
   assert.match(open, new RegExp(`role="img" aria-label="${label}, noch offen"`, 'u'))
   const meta = /class="lum-node-meta"[^>]*>([^<]*)</u.exec(open)?.[1]
   assert.equal(meta, kind === 'goal' ? '' : label, `the meta line of a ${kind} box`)
-  assert.match(renderMapRow({ total: 1, explicit: 0, implicit: 0 }, 0, true, entry), new RegExp(`aria-label="${label}, aktiv"[^]*lucide-send`, 'u'))
-  assert.match(renderMapRow({ total: 1, explicit: 1, implicit: 0 }, 0, false, entry), new RegExp(`aria-label="${label}, direkt nachgewiesen"[^]*lucide-check`, 'u'))
+  assert.match(renderMapRow({ total: 1, explicit: 0, implicit: 0 }, 0, true, entry), new RegExp(`aria-label="${label}, aktiv"[^]*lucide-${icon}[^]*lucide-send`, 'u'))
+  assert.match(renderMapRow({ total: 1, explicit: 1, implicit: 0 }, 0, false, entry), new RegExp(`aria-label="${label}, direkt nachgewiesen"[^]*lucide-${icon}[^]*lucide-check`, 'u'))
 }
 for (const reason of ['assessment', 'no_remaining_demand', 'preparation_waived'] as const) {
-  const html = renderToStaticMarkup(<CompletionWaiverIcon waiver={{ reason, sectionTitle: { de: 'Physik' }, assessments: [] }} language="de" />)
+  const html = renderToStaticMarkup(<CompletionWaiverIcon waiver={{ reason, sectionTitle: { de: 'Physik' }, assessments: [] }} language="de"
+    mark={resolveMarkState({ kind: 'goal', language: 'de', evidence: { explicit: false, credited: true } })} />)
   assert.ok(!html.includes('lucide-shield-check'))
   assert.equal(html.includes('lucide-check'), reason === 'assessment')
   if (reason !== 'assessment') assert.equal(html, '', 'Planning exemptions do not render a status icon')
@@ -330,8 +343,8 @@ try {
     rootGoals={[atom]} allGoals={new Map([[atom.id, atom]])} getMastery={() => 0.9}
     plannedGoals={new Set()} onTogglePlan={() => undefined} onSelect={() => undefined} selectedId="" audience="learner"
   /></LanguageProvider>)
-  assert.match(passingAtom, /class="mr-1 text-emerald-[^"]*"[^>]*><svg[^>]*data-testid="completion-tree-direct-evidence"/u,
-    'The learner sees a green check from the actual passing threshold onwards')
+  assert.match(passingAtom, /data-testid="completion-tree-direct-evidence"[^>]*data-mark-state="own"[^>]*aria-label="Fachziel, direkt nachgewiesen"[^>]*color:var\(--mark-own/u,
+    'The learner sees the green check badge from the actual passing threshold onwards')
   const trainerTree = renderToStaticMarkup(<LanguageProvider><CompetenceTree
     rootGoals={[cluster]} allGoals={new Map([[cluster.id, cluster], [atom.id, atom]])}
     getMastery={() => 0.5} plannedGoals={new Set()} onTogglePlan={() => undefined}
@@ -341,6 +354,22 @@ try {
   assert.match(trainerTree, /width:50%/u, 'Trainer averages retain fractional progress')
   assert.doesNotMatch(trainerTree, /completion-tree-progress|completion-tree-waiver/u,
     'Learner completion overlays must never reinterpret trainer averages')
+  assert.doesNotMatch(trainerTree, /data-mark-pie|aria-label="Bereich,/u, 'a trainer section keeps its averaged bar without a learner mark')
+  // A learner's section carries the unit glyph with its state; the focus shows on the rows, never as a red mark.
+  const learnerTree = renderToStaticMarkup(<LanguageProvider><CompetenceTree
+    rootGoals={[cluster]} allGoals={new Map([[cluster.id, cluster], [atom.id, atom]])}
+    getMastery={() => 0} plannedGoals={new Set(['cluster'])} onTogglePlan={() => undefined}
+    onSelect={() => undefined} selectedId="" audience="learner"
+  /></LanguageProvider>)
+  assert.match(learnerTree, /role="img" aria-label="Bereich, noch offen"[^]*class="lucide lucide-layers"/u)
+  assert.equal(learnerTree.match(/tree-row-in-focus/gu)?.length, 2, 'the focused section and its goal show the focus line')
+  assert.doesNotMatch(learnerTree, /text-red-|#ef4444/u, 'the focus is never red')
+  const passedSection = renderToStaticMarkup(<LanguageProvider><CompetenceTree
+    rootGoals={[cluster]} allGoals={new Map([[cluster.id, cluster], [atom.id, atom]])}
+    getMastery={() => 1} plannedGoals={new Set()} onTogglePlan={() => undefined}
+    onSelect={() => undefined} selectedId="" audience="learner"
+  /></LanguageProvider>)
+  assert.match(passedSection, /aria-label="Bereich, abgeschlossen: alle Ziele direkt nachgewiesen"/u)
   // The tree shows the same open marks; an opening is recognized by its semantic kind alone.
   const kindGoals = { goal: {}, motivation: { semanticKind: 'orientation' }, assessment: { nodeKind: 'exam' }, memory: { nodeKind: 'memory' } } as const
   for (const [kind, icon, label] of kindMarks) {
@@ -348,7 +377,7 @@ try {
     const row = renderToStaticMarkup(<LanguageProvider><CompetenceTree rootGoals={[leaf]} allGoals={new Map([[leaf.id, leaf]])}
       getMastery={() => 0} plannedGoals={new Set()} onTogglePlan={() => undefined} onSelect={() => undefined} selectedId="" audience="learner"
     /></LanguageProvider>)
-    assert.match(row, new RegExp(`class="lucide lucide-${icon}"[^>]*role="img" aria-label="${label}, noch offen"`, 'u'), `the tree's open ${kind} mark`)
+    assert.match(row, new RegExp(`role="img" aria-label="${label}, noch offen"[^]*class="lucide lucide-${icon}"`, 'u'), `the tree's open ${kind} mark`)
   }
 } finally {
   if (savedStorage) Object.defineProperty(globalThis, 'localStorage', savedStorage)
