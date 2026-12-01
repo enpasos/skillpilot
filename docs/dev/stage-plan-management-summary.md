@@ -45,7 +45,7 @@ Die unabhängige Prüfung des hessischen Physikpiloten (Codex, 30. November 2026
 
 **Nachweise.** Gebaut von Codex, je Bild eine eigene und eine unabhängige Zweitsicht (`physik-batch-103.md`, zwei Einzelbelege mit aktuellen und früheren Hashes). Lokal grün: `test:physics-goal-book-inputs` (W1 zielweise), die Physik-Bildprüfungen (Rollout-Status und -Abdeckung, QA-Parität, Freigabeabdeckung, Deploy-Test), die Pfeilprüfung, `validate:graph` und `validate_schemas.py`.
 
-**Integration offen.** [PR #295](https://github.com/enpasos/skillpilot/pull/295).
+**Zurückgenommen.** [PR #295](https://github.com/enpasos/skillpilot/pull/295) kam am 1. Dezember 2026 auf `main` und senkte die Physik von M7 auf M6: Die neuen Bilder und Alternativtexte änderten bei allen 21 Zielen den Fingerabdruck, an den ihre positiven Verständnisbelege gebunden sind (CQR-303: 99 von 497 Zielen nicht mehr vollständig, 24 blockierende Belege). Der vollständige Export-Gate auf `main` fand das. [PR #299](https://github.com/enpasos/skillpilot/pull/299) nimmt die Änderung vollständig zurück. Die Bilder kommen als eigenes Paket wieder, zusammen mit neuen Belegen für die 21 Ziele, und ein Paket, das Ziele ändert, prüft künftig vor dem PR `quality:curriculum-status:check`.
 
 ## 1. Dezember 2026, 05:42 MEZ – Einheiten in Sichten: Kompositionssicht 1.4
 
