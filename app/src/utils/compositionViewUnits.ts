@@ -53,6 +53,10 @@ export interface ProjectedViewUnit {
   ownGoalIds: string[]
   openingGoalId?: string
   childUnitIds: string[]
+  /** The structure nodes above the unit, outermost first, an extension written as `<node>#<extension>`. */
+  ancestry: string[]
+  /** The unit's own extension, where the node itself is elective. */
+  extensionId?: string
 }
 
 export interface ViewUnitProjection {
@@ -67,6 +71,8 @@ export interface ViewUnitProjection {
   structureNodeIds: string[]
   /** Projected goal ids of the undeclared structure nodes inside a declared unit: they only group. */
   groupingGoalIds: string[]
+  /** The structure nodes above every atomic target, outermost first (node ids). */
+  targetNodeIds: Record<string, string[]>
   findings: ViewUnitFinding[]
 }
 
@@ -120,15 +126,29 @@ export function projectViewLearningUnits<G extends TreeGoal>(tree: ViewUnitTree<
     findings.push({ rule, viewId, ...at, message })
   const inView = (goal: G) => !tree.viewId || viewIdOf(goal) === tree.viewId
   const onPath = new Set<string>()
+  // The structure nodes of the view above the goal being visited, an elective one as `<node>#<extension>`.
+  const path: string[] = []
+  const targetNodeIds: Record<string, string[]> = {}
+  const pathEntry = (goal: G) => {
+    const extension = goal.extendedData?.compositionExtensionId
+    return typeof extension === 'string' ? `${nodeIdOf(goal)}#${extension}` : nodeIdOf(goal)
+  }
 
   const visit = (id: string, unit: ProjectedViewUnit | undefined, treeParent: string | undefined) => {
     const goal = goals.get(id)
     if (!goal || onPath.has(id)) return
     const children = childrenOf(id).filter(child => goals.has(child))
     onPath.add(id)
-    try { visitGoal(id, goal, children, unit, treeParent) } finally { onPath.delete(id) }
+    const structure = isViewStructureGoal(goal) && inView(goal)
+    try {
+      visitGoal(id, goal, children, unit, treeParent, () => { if (structure) path.push(pathEntry(goal)) })
+    } finally {
+      onPath.delete(id)
+      if (structure && path.at(-1) === pathEntry(goal)) path.pop()
+    }
   }
-  const visitGoal = (id: string, goal: G, children: readonly string[], unit: ProjectedViewUnit | undefined, treeParent: string | undefined) => {
+  const visitGoal = (id: string, goal: G, children: readonly string[], unit: ProjectedViewUnit | undefined, treeParent: string | undefined,
+    enter: () => void) => {
     if (isViewStructureGoal(goal) && inView(goal)) {
       viewId ||= viewIdOf(goal)
       landscapeId ||= goal.landscapeId ?? ''
@@ -143,7 +163,8 @@ export function projectViewLearningUnits<G extends TreeGoal>(tree: ViewUnitTree<
         const labelEn = goal.extendedData?.compositionLabelEn
         const declared: ProjectedViewUnit = { id: nodeId, goalId: id, viewId: viewIdOf(goal), landscapeId: goal.landscapeId ?? '',
           label: goal.title, ...(text(labelEn) ? { labelEn } : {}), declaration,
-          ...(unit ? { parentUnitId: unit.id } : {}), order: 0, after: [], ownGoalIds: [], childUnitIds: [] }
+          ...(unit ? { parentUnitId: unit.id } : {}), order: 0, after: [], ownGoalIds: [], childUnitIds: [], ancestry: [...path],
+          ...(typeof goal.extendedData?.compositionExtensionId === 'string' ? { extensionId: goal.extendedData.compositionExtensionId } : {}) }
         const problems = [
           ...(SLUG.test(nodeId) ? [] : ['its id is not a lowercase slug']),
           ...(text(labelEn) ? [] : ['labelEn is missing']),
@@ -160,6 +181,7 @@ export function projectViewLearningUnits<G extends TreeGoal>(tree: ViewUnitTree<
         treeParentOf.set(nodeId, treeParent)
         unitByGoal.set(id, declared)
         units.push(declared)
+        enter()
         for (const child of children) visit(child, declared, id)
         // Rule 2: at most one own orientation goal, as the first child as authored (a preparation or a group before
         // it, which the projected tree may not show, breaks the rule), and one once the unit has another own goal.
@@ -177,10 +199,12 @@ export function projectViewLearningUnits<G extends TreeGoal>(tree: ViewUnitTree<
       }
     }
     if (children.length > 0 && !(goal.type === 'atomic')) {
+      enter()
       for (const child of children) visit(child, unit, isViewStructureGoal(goal) ? id : treeParent)
       return
     }
     if (isViewStructureGoal(goal) || !isTarget(goal)) return
+    targetNodeIds[id] ??= path.map(entry => entry.split('#')[0])
     if (!unit) {
       outside.push(id)
       return
@@ -228,7 +252,7 @@ export function projectViewLearningUnits<G extends TreeGoal>(tree: ViewUnitTree<
   }
   for (const unit of units) unit.ownGoalIds.sort()
   return { viewId, landscapeId, ...(coverage ? { coverage } : {}), units, goalIdsOutsideUnits: [...new Set(outside)].sort(),
-    structureNodeIds, groupingGoalIds: grouping, findings }
+    structureNodeIds, groupingGoalIds: grouping, targetNodeIds, findings }
 }
 
 /** The members of a view family: the views of one subject and Land, compared by rule 4. */
@@ -245,6 +269,20 @@ export interface ViewUnitFamilyMember {
 const comparable = (unit: ProjectedViewUnit) => JSON.stringify({ label: unit.label, labelEn: unit.labelEn ?? null,
   declaration: unit.declaration, parentUnitId: unit.parentUnitId ?? null, openingGoalId: unit.openingGoalId ?? null,
   after: [...unit.after].sort() })
+
+/** The targets of a unit's total scope: its own goals and those of its descendant units. */
+const subtreeTargets = (projection: ViewUnitProjection, unitId: string): Set<string> => {
+  const byId = new Map(projection.units.map(unit => [unit.id, unit]))
+  const result = new Set<string>()
+  const visit = (id: string) => {
+    const unit = byId.get(id)
+    if (!unit) return
+    unit.ownGoalIds.forEach(goalId => result.add(goalId))
+    unit.childUnitIds.forEach(visit)
+  }
+  visit(unitId)
+  return result
+}
 
 /** The owner of every target of a view: its unit, or null for a target outside every declared node. */
 const ownersOf = (projection: ViewUnitProjection) => new Map<string, string | null>([
@@ -301,14 +339,34 @@ export function compareViewUnitFamily(members: readonly ViewUnitFamilyMember[]):
         if (Math.sign(unit.order - sibling.order) !== Math.sign(x.order - y.order)) findings.push({ rule: 'family', viewId: b.viewId,
           unitId: id, message: `Units ${id} and ${otherId} stand in a different order in ${pair}` })
       }
-      // The owner of every shared target agrees, an owner outside every unit included.
+      // Two views merged for one learner place a shared unit alike: the same structure nodes above it, the same
+      // extensions on them, and its own extension equal, or elective in one view and regular in the other with
+      // nothing in the elective placement that the regular one lacks (else that content would enter the base).
+      if (merged) for (const [id, unit] of unitsA) {
+        const other = unitsB.get(id)
+        if (!other) continue
+        if (unit.ancestry.join('/') !== other.ancestry.join('/')) findings.push({ rule: 'family', viewId: b.viewId, unitId: id,
+          message: `Unit ${id} lies under ${unit.ancestry.join(' / ') || 'the root'} in ${a.viewId} and under `
+            + `${other.ancestry.join(' / ') || 'the root'} in ${b.viewId}, which are merged for one learner` })
+        if (unit.extensionId && other.extensionId && unit.extensionId !== other.extensionId) findings.push({ rule: 'family',
+          viewId: b.viewId, unitId: id, message: `Unit ${id} is extension ${unit.extensionId} in ${a.viewId} and ${other.extensionId} in ${b.viewId}` })
+        if (!unit.extensionId === !other.extensionId) continue
+        const [elective, regular] = unit.extensionId ? [pa, pb] : [pb, pa]
+        const extra = [...subtreeTargets(elective, id)].filter(goalId => !subtreeTargets(regular, id).has(goalId))
+        if (extra.length) findings.push({ rule: 'family', viewId: b.viewId, unitId: id,
+          message: `Unit ${id} is elective in ${elective.viewId} and regular in ${regular.viewId}, but its elective placement `
+            + `also holds ${extra.join(', ')}, which the merged base would then take in` })
+      }
+      // The owner of every shared target agrees, an owner outside every unit included. Only a view that is not merged
+      // may leave a node undeclared (a stand-in): a goal it holds under that very node may belong to its unit elsewhere.
       const ownerA = ownersOf(pa), ownerB = ownersOf(pb)
       for (const [goalId, owner] of ownerB) {
         if (!ownerA.has(goalId)) continue
         const other = ownerA.get(goalId)!
         if (other === owner) continue
-        const undeclaredThere = (unit: string | null, units: Map<string, ProjectedViewUnit>) => unit !== null && !units.has(unit)
-        const standIn = !merged && ((other === null && undeclaredThere(owner, unitsA)) || (owner === null && undeclaredThere(other, unitsB)))
+        const standInFor = (unit: string | null, units: Map<string, ProjectedViewUnit>, projection: ViewUnitProjection) =>
+          unit !== null && !units.has(unit) && (projection.targetNodeIds[goalId] ?? []).includes(unit)
+        const standIn = !merged && ((other === null && standInFor(owner, unitsA, pa)) || (owner === null && standInFor(other, unitsB, pb)))
         if (standIn) continue
         findings.push({ rule: 'family', viewId: b.viewId, ...(owner ? { unitId: owner } : {}), goalId,
           message: `Goal ${goalId} belongs to ${other === null ? 'no unit' : `unit ${other}`} in ${a.viewId} and to `
@@ -329,7 +387,8 @@ export function mergeViewUnitProjections(projections: readonly ViewUnitProjectio
   for (const projection of projections) for (const unit of projection.units) {
     const known = byId.get(unit.id)
     if (!known) {
-      const copy = { ...unit, ownGoalIds: [...unit.ownGoalIds], childUnitIds: [...unit.childUnitIds], after: [...unit.after] }
+      const copy = { ...unit, ownGoalIds: [...unit.ownGoalIds], childUnitIds: [...unit.childUnitIds], after: [...unit.after],
+        ancestry: [...unit.ancestry] }
       byId.set(unit.id, copy)
       units.push(copy)
       continue
@@ -353,6 +412,7 @@ export function mergeViewUnitProjections(projections: readonly ViewUnitProjectio
     goalIdsOutsideUnits: [...new Set(projections.flatMap(projection => projection.goalIdsOutsideUnits))].filter(id => !owned.has(id)).sort(),
     structureNodeIds: [...new Set(projections.flatMap(projection => projection.structureNodeIds))],
     groupingGoalIds: [...new Set(projections.flatMap(projection => projection.groupingGoalIds))],
+    targetNodeIds: Object.assign({}, ...projections.map(projection => projection.targetNodeIds)) as Record<string, string[]>,
     findings: projections.flatMap(projection => projection.findings),
   }
 }

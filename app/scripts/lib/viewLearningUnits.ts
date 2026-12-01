@@ -101,7 +101,8 @@ export function checkViewLearningUnits(views: readonly SourceView[], canonicalBy
     for (const { key, value } of EXTENSION_SELECTIONS) {
       const projection = projectSourceViewUnits(canonical, selectCompositionViewExtensions(view, value), isOrientation)
       perSelection.set(key, projection)
-      const signature = JSON.stringify(viewUnitsAsCourse(projection))
+      // Equal units over an equal scope: a choice that changes the view's targets is validated on its own (R4).
+      const signature = JSON.stringify([viewUnitsAsCourse(projection), projection.goalIdsOutsideUnits])
       const known = distinct.get(signature)
       if (known) known.selections.push(key)
       else distinct.set(signature, { selections: [key], projection })
@@ -121,7 +122,8 @@ export function checkViewLearningUnits(views: readonly SourceView[], canonicalBy
       const pa = bySelection.get(a)?.get(key), pb = bySelection.get(b)?.get(key)
       if (!pa || !pb) continue
       const projection = mergeViewUnitProjections([pa, pb])
-      const signature = JSON.stringify(viewUnitsAsCourse(projection))
+      // Equal units over an equal scope: a choice that changes the view's targets is validated on its own (R4).
+      const signature = JSON.stringify([viewUnitsAsCourse(projection), projection.goalIdsOutsideUnits])
       const known = distinct.get(signature)
       if (known) known.selections.push(key)
       else distinct.set(signature, { selections: [key], projection: { ...projection, findings: [] } })

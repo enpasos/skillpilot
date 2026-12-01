@@ -1287,8 +1287,10 @@ through one projection into the course model per view, merged pair of course
 profiles and stored extension choice (`validate:learning-units`, R4 counts the
 view's targets), the learner map, goal tree and `report:board-order` (declared
 boards draw the Hasse diagram of `boardOrder.ts` and leave the report), the
-backend's view loading and profile merge (a declared unit stays one unit with its
-id; regular wins over an extension in the other profile), and its unit access
+backend's view loading (rules 1 to 4; rule 2 with the catalog's orientation goals)
+and profile merge (a declared unit stays one unit with its id; regular wins over
+an extension in the other profile only when the elective placement adds
+nothing, else the family is refused), and its unit access
 through `DeclaredCourseUnits` (focus = the section's focus ID, scope = the node
 ID; the opening is the authored first child and wins over a material's).
 **Refusals (Product Owner decision 2 of 30 November 2026):** the package builder

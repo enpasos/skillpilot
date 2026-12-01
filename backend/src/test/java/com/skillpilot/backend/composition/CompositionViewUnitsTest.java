@@ -10,6 +10,7 @@ import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.function.Consumer;
 import org.junit.jupiter.api.Test;
 
@@ -209,8 +210,10 @@ class CompositionViewUnitsTest {
             if (elective) node.put("extension", Map.of("id", "einheit", "groupId", "g", "previouslyRegular", true));
             return node;
         };
+        var regular = section.apply("a", false);
+        regular.put("children", List.of(Map.of("kind", "goalEntry", "goalId", "a"), Map.of("kind", "goalEntry", "goalId", "b")));
         var merged = CourseProfileCompositionViewMerger.mergeExtensionViews(
-                List.of(List.of(section.apply("a", true)), List.of(section.apply("b", false))), null);
+                List.of(List.of(section.apply("a", true)), List.of(regular)), null);
         assertThat(merged).hasSize(1);
         assertThat(merged.getFirst().get("id")).isEqualTo("einheit");
         assertThat(merged.getFirst()).doesNotContainKey("extension");
@@ -245,6 +248,125 @@ class CompositionViewUnitsTest {
         workshop.put("learningUnit", node(twice, "bewegung").get("learningUnit"));
         workshop.put("id", "kraft");
         assertThatThrownBy(() -> CompositionViewUnits.validateSource(twice, "twice")).hasMessageContaining("declared more than once");
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void anExtensionWrapperAroundADeclaredUnitIsRefusedForEveryStoredChoice(@org.junit.jupiter.api.io.TempDir Path directory) throws Exception {
+        var gk = read("units-gk.view.json");
+        var fach = node(gk, "fach");
+        var mechanik = node(gk, "mechanik");
+        // The review's case: the Grundkurs extension moves from Kraft to a wrapper around Mechanik.
+        node(gk, "kraft").remove("extension");
+        var wrapper = new LinkedHashMap<String, Object>(Map.of("kind", "structure", "id", "mechanik-wahl", "label", "Mechanik (Wahl)",
+                "labelEn", "Mechanics (elective)", "extension", Map.of("id", "mechanik-wahl", "groupId", "wahlthemen", "previouslyRegular", true),
+                "children", new ArrayList<>(List.of(mechanik))));
+        children(fach).set(children(fach).indexOf(mechanik), wrapper);
+        var lk = read("units-lk.view.json");
+        assertThatThrownBy(() -> CompositionViewUnits.validateFamily(List.of(gk, lk), "wrapper")).hasMessageContaining("lies under");
+        // The backend refuses the family when it loads the views, so no stored choice reaches a merged tree with two Mechanik.
+        Path views = java.nio.file.Files.createDirectories(directory.resolve("DE/Gymnasium/composition-views/einheitenfach"));
+        JSON.writeValue(views.resolve("units-gk.view.json").toFile(), gk);
+        JSON.writeValue(views.resolve("units-lk.view.json").toFile(), lk);
+        var properties = new com.skillpilot.backend.landscape.LandscapeProperties();
+        properties.setDirectory(directory.toString());
+        String landscape = (String) gk.get("landscapeId");
+        for (Object choice : java.util.Arrays.asList(null, List.of(), "maximum")) {
+            var service = new com.skillpilot.backend.service.CompositionViewService(properties, JSON);
+            assertThatThrownBy(() -> service.selectExtensionsForLearnerScope(service.findLearnerScopeView(landscape,
+                    Map.of("schoolForm", "Gymnasium", "stage", "SekII", "courseProfile", "GK+LK")), choice))
+                    .as("choice %s", choice).hasMessageContaining("lies under");
+        }
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void anElectivePlacementWithMoreThanTheRegularOneIsRefused() throws Exception {
+        var gk = read("units-gk.view.json");
+        var werkstatt = node(gk, "werkstatt");
+        children(node(gk, "kraft")).addAll(children(werkstatt));
+        children(node(gk, "fach")).remove(werkstatt);
+        var lk = read("units-lk.view.json");
+        assertThatThrownBy(() -> CompositionViewUnits.validateFamily(List.of(gk, lk), "elective")).hasMessageContaining("merged base");
+        // The merge itself refuses it as well, instead of letting the Grundkurs-only goal enter the base.
+        assertThatThrownBy(() -> CourseProfileCompositionViewMerger.mergeExtensionViews(
+                List.of((List<Map<String, Object>>) gk.get("rootNodes"), (List<Map<String, Object>>) lk.get("rootNodes")), null))
+                .hasMessageContaining("lacks");
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void ruleTwoHoldsAtLoadWhereTheOrientationGoalsAreKnown(@org.junit.jupiter.api.io.TempDir Path directory) throws Exception {
+        Map<String, String> goals = (Map<String, String>) expected().get("goals");
+        java.util.function.Predicate<String> orientation = Set.of(goals.get("O1"), goals.get("O2"), goals.get("O3"))::contains;
+        CompositionViewUnits.validateSource(read("units-gk.view.json"), "fixture", null, orientation);
+        var preparationFirst = read("units-gk.view.json");
+        var bewegung = children(node(preparationFirst, "bewegung"));
+        var preparation = bewegung.stream().filter(child -> "prerequisiteOnly".equals(child.get("projectionRole"))).findFirst().orElseThrow();
+        bewegung.remove(preparation);
+        bewegung.addFirst(preparation);
+        assertThatThrownBy(() -> CompositionViewUnits.validateSource(preparationFirst, "preparation first", null, orientation))
+                .hasMessageContaining("(opening)");
+        var noOpening = read("units-gk.view.json");
+        children(node(noOpening, "kraft")).removeFirst();
+        assertThatThrownBy(() -> CompositionViewUnits.validateSource(noOpening, "no opening", null, orientation))
+                .hasMessageContaining("no opening");
+        // A service that knows the orientation goals refuses such a view when it loads it.
+        Path views = java.nio.file.Files.createDirectories(directory.resolve("DE/Gymnasium/composition-views/einheitenfach"));
+        JSON.writeValue(views.resolve("units-gk.view.json").toFile(), preparationFirst);
+        java.nio.file.Files.copy(FIXTURE.resolve("units-lk.view.json"), views.resolve("units-lk.view.json"));
+        var properties = new com.skillpilot.backend.landscape.LandscapeProperties();
+        properties.setDirectory(directory.toString());
+        var service = new com.skillpilot.backend.service.CompositionViewService(properties, JSON, null,
+                () -> Set.of(goals.get("O1"), goals.get("O2"), goals.get("O3")));
+        assertThatThrownBy(() -> service.findLearnerScopeView((String) preparationFirst.get("landscapeId"),
+                Map.of("schoolForm", "Gymnasium", "stage", "SekII", "courseProfile", "GK"))).hasMessageContaining("(opening)");
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void aNestedPreparationOwnsNothingAsInTypeScript() throws Exception {
+        Map<String, String> goals = (Map<String, String>) expected().get("goals");
+        // Kraft and Bewegung reach an atom through two target subtrees; a nearer prerequisite-only subtree makes it a preparation.
+        Map<String, List<String>> contains = Map.of("cluster-x", List.of(goals.get("G3"), "cluster-y"), "cluster-y", List.of("atom-q"),
+                "cluster-z", List.of("cluster-y"));
+        var view = read("units-gk.view.json");
+        children(node(view, "kraft")).add(new LinkedHashMap<>(Map.of("kind", "canonicalSubtree", "goalId", "cluster-x")));
+        children(node(view, "bewegung")).add(new LinkedHashMap<>(Map.of("kind", "canonicalSubtree", "goalId", "cluster-z")));
+        children(node(view, "werkstatt")).add(new LinkedHashMap<>(Map.of("kind", "canonicalSubtree", "goalId", "cluster-y",
+                "projectionRole", "prerequisiteOnly")));
+        CompositionViewUnits.validateSource(view, "nested preparation", contains);
+        assertThat(CompositionViewUnits.ownership(view, contains, new ArrayList<>())).doesNotContainKey("atom-q");
+        // Without the nearer preparation the atom is a target of both units: one place fails.
+        children(node(view, "werkstatt")).removeLast();
+        assertThatThrownBy(() -> CompositionViewUnits.validateSource(view, "two places", contains)).hasMessageContaining("(one place)");
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void aStandInExcusesOnlyTheGoalsUnderItsOwnNode() throws Exception {
+        Map<String, String> goals = (Map<String, String>) expected().get("goals");
+        java.util.function.Function<Boolean, Map<String, Object>> otherDuration = moveG0 -> {
+            try {
+                var view = read("units-lk.view.json");
+                ((Map<String, Object>) view.get("scope")).put("durationModel", "G8");
+                view.put(CompositionViewUnits.COVERAGE, "partial");
+                for (String id : List.of("mechanik", "bewegung", "kraft")) node(view, id).remove("learningUnit");
+                if (moveG0) {
+                    var g0 = children(node(view, "mechanik")).stream().filter(child -> goals.get("G0").equals(child.get("goalId")))
+                            .findFirst().orElseThrow();
+                    children(node(view, "mechanik")).remove(g0);
+                    children(node(view, "fach")).add(new LinkedHashMap<>(Map.of("kind", "structure", "id", "anhang", "label", "Anhang",
+                            "children", new ArrayList<>(List.of(g0)))));
+                }
+                return view;
+            } catch (Exception e) {
+                throw new IllegalStateException(e);
+            }
+        };
+        CompositionViewUnits.validateFamily(List.of(read("units-gk.view.json"), otherDuration.apply(false)), "stand-in");
+        assertThatThrownBy(() -> CompositionViewUnits.validateFamily(List.of(read("units-gk.view.json"), otherDuration.apply(true)), "absent"))
+                .hasMessageContaining("and to no unit");
     }
 
     private static void assertRefused(Consumer<Map<String, Object>> mutate, String message) throws Exception {

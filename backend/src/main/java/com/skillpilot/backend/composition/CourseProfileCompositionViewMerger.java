@@ -137,7 +137,35 @@ public final class CourseProfileCompositionViewMerger {
         Set<String> regularWins = new HashSet<>(regular.keySet());
         regularWins.retainAll(extensions.keySet());
         if (regularWins.isEmpty()) return sourceRoots;
+        // Regular wins only where the elective placement adds nothing: its content would otherwise enter the merged base.
+        for (String id : regularWins) {
+            Set<String> elective = new HashSet<>(), regularGoals = new HashSet<>();
+            sourceRoots.forEach(roots -> collectUnitGoals(roots, id, elective, regularGoals));
+            elective.removeAll(regularGoals);
+            if (!elective.isEmpty()) {
+                throw new IllegalStateException("Declared learning unit " + id + " is elective in one profile with goals the regular"
+                        + " placement lacks: " + elective);
+            }
+        }
         return sourceRoots.stream().map(roots -> withoutExtension(roots, regularWins)).toList();
+    }
+
+    private static void collectUnitGoals(List<Map<String, Object>> nodes, String id, Set<String> elective, Set<String> regular) {
+        for (var node : nodes) {
+            if (!"structure".equals(node.get("kind"))) continue;
+            if (declaresUnit(node) && id.equals(text(node.get("id")))) {
+                collectGoals(nodeMaps(node.get("children")), node.containsKey("extension") ? elective : regular);
+            } else {
+                collectUnitGoals(nodeMaps(node.get("children")), id, elective, regular);
+            }
+        }
+    }
+
+    private static void collectGoals(List<Map<String, Object>> nodes, Set<String> goals) {
+        for (var node : nodes) {
+            if ("structure".equals(node.get("kind"))) collectGoals(nodeMaps(node.get("children")), goals);
+            else if (node.get("goalId") instanceof String goal && !"prerequisiteOnly".equals(node.get("projectionRole"))) goals.add(goal);
+        }
     }
 
     private static List<Map<String, Object>> withoutExtension(List<Map<String, Object>> nodes, Set<String> ids) {

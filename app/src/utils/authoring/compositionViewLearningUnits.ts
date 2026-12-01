@@ -39,7 +39,9 @@ export function readViewLearningUnit(node: unknown): ViewLearningUnitDeclaration
  */
 export function readViewLearningUnitMetadata(view: CompositionView, node: CompositionViewNode): Record<string, unknown> {
   const coverage = view.learningUnitCoverage
-  const statement = coverage === 'partial' || coverage === 'complete' ? { compositionLearningUnitCoverage: coverage } : {}
+  const extension = view.viewFormatVersion === VIEW_UNITS_FORMAT_VERSION && isRecord(node.extension) && typeof node.extension.id === 'string'
+    ? { compositionExtensionId: node.extension.id } : {}
+  const statement = { ...(coverage === 'partial' || coverage === 'complete' ? { compositionLearningUnitCoverage: coverage } : {}), ...extension }
   const declaration = readViewLearningUnit(node)
   if (!declaration) return statement
   const first = Array.isArray(node.children) ? node.children[0] : undefined

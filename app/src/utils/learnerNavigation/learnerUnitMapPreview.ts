@@ -372,22 +372,14 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
     const ordered = [...calendar.values()].sort((left, right) => left.position - right.position)
     for (let index = 1; index < ordered.length; index++) after.push({ unit: ordered[index].key, after: ordered[index - 1].key })
   }
-  // Declared units take their order from the projection alone (`after`, the parent's childOrder projected onto
-  // the declared siblings); without a childOrder, independent siblings stay unordered.
-  for (const [id, unit] of viewUnits) {
-    if (!units.has(id)) continue
-    const goal = goalIndexAll.get(id)!
-    for (const previous of unit.after) {
-      const before = `${goal.landscapeId}:${viewId(goal)}:${previous}`
-      if ([...units.values()].some(identity => identity.key === before)) after.push({ unit: units.get(id)!.key, after: before })
-    }
-  }
   for (const { parent, sections } of siblingSections) {
     const parentGoal = goalIndexAll.get(parent)!
-    const unboundSections = sections.filter(id => units.has(id) && !viewUnits.has(id) && !planBoundViewIds.has(viewId(goalIndexAll.get(id)!)))
+    const unboundSections = sections.filter(id => units.has(id) && !planBoundViewIds.has(viewId(goalIndexAll.get(id)!)))
     // A source declaration is the complete partial planning order for this
     // parent. Missing pairs impose no order; actual requires remain visible
     // through the independent map projection. Bound plans always take priority.
+    // Its explicit pairs hold between declared units and stand-ins alike; among declared
+    // siblings they equal the projection's `after` (the same childOrder, projected).
     if (!planBoundViewIds.has(viewId(parentGoal)) && parentGoal.extendedData?.compositionChildOrder !== undefined) {
       const children = unboundSections.map(id => goalIndexAll.get(id)!)
       for (const { source, target } of compositionSiblingOrder(parentGoal, children)) {
@@ -396,8 +388,10 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
       }
       continue
     }
+    // Without a childOrder only neighbouring stand-ins keep the legacy display chain; a declared unit gains no order from it.
     for (let index = 1; index < unboundSections.length; index++) {
       const previous = unboundSections[index - 1], current = unboundSections[index]
+      if (viewUnits.has(previous) || viewUnits.has(current)) continue
       const left = hesseCompatibility.get(previous), right = hesseCompatibility.get(current)
       if (left && right && left.calendar === right.calendar) continue
       const before = units.get(previous)!.key, unit = units.get(current)!.key

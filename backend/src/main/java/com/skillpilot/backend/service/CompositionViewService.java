@@ -62,6 +62,8 @@ public class CompositionViewService {
     private final ObjectMapper objectMapper;
     private final PackageCompositionViewState packageState;
     private final Supplier<Map<String, List<String>>> canonicalGraphSupplier;
+    /** The orientation goals of the catalog, for rule 2 of view-declared units at load; null where unknown. */
+    private final Supplier<Set<String>> orientationGoalSupplier;
     private volatile RepositoryViewIndex repositoryViewIndex;
     private volatile StagePlanRuntimeIndex stagePlanRuntimeIndex;
     private final Object mergedViewCacheLock = new Object();
@@ -77,10 +79,19 @@ public class CompositionViewService {
             LandscapeProperties properties,
             ObjectMapper objectMapper,
             Supplier<Map<String, List<String>>> canonicalGraphSupplier) {
+        this(properties, objectMapper, canonicalGraphSupplier, null);
+    }
+
+    public CompositionViewService(
+            LandscapeProperties properties,
+            ObjectMapper objectMapper,
+            Supplier<Map<String, List<String>>> canonicalGraphSupplier,
+            Supplier<Set<String>> orientationGoalSupplier) {
         this.properties = Objects.requireNonNull(properties, "properties");
         this.objectMapper = Objects.requireNonNull(objectMapper, "objectMapper");
         this.packageState = null;
         this.canonicalGraphSupplier = canonicalGraphSupplier;
+        this.orientationGoalSupplier = orientationGoalSupplier;
     }
 
     public CompositionViewService(PackageCompositionViewState packageState) {
@@ -88,6 +99,7 @@ public class CompositionViewService {
         this.objectMapper = null;
         this.packageState = Objects.requireNonNull(packageState, "packageState");
         this.canonicalGraphSupplier = null;
+        this.orientationGoalSupplier = null;
     }
 
     public record CompositionStructureResolution(
@@ -908,11 +920,18 @@ public class CompositionViewService {
             }
             validateProjectionRoles(view.get("rootNodes"), path, "rootNodes", extensionFormat);
             CompositionViewExtensions.sourceGroups(view);
-            CompositionViewUnits.validateSource(view, path.toString(), unitContainsGraph(view));
+            CompositionViewUnits.validateSource(view, path.toString(), unitContainsGraph(view), unitOrientation(view));
             return stagePlanRuntimeIndex().instrument(path, view);
         } catch (IOException e) {
             throw new IllegalStateException("Failed to parse composition view " + path, e);
         }
+    }
+
+    /** The orientation goals for rule 2 of a 1.4 view at load, where the service knows them. */
+    private java.util.function.Predicate<String> unitOrientation(Map<String, Object> view) {
+        if (orientationGoalSupplier == null || !CompositionViewUnits.isUnitsFormat(view)) return null;
+        Set<String> orientation = orientationGoalSupplier.get();
+        return orientation == null ? null : orientation::contains;
     }
 
     /** The canonical contains graph for the unit checks of a 1.4 view, where the service has one. */

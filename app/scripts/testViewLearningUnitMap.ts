@@ -121,6 +121,18 @@ for (const landscapeId of [subject.landscapeId, PHYSICS]) {
     'independent declared siblings gain no order')
 }
 
+// An explicit childOrder pair between a declared unit and a stand-in (Werkstatt after Mechanik) stays on the map.
+const standIn = read(`${FIXTURE}/units-gk.view.json`)
+const fach = standIn.rootNodes[0] as Record<string, unknown>
+fach.childOrder = { after: [{ unit: 'werkstatt', after: 'mechanik' }] }
+;(fach.children as Record<string, unknown>[])[1].children = [{ kind: 'goalEntry', goalId: G.W }, { kind: 'goalEntry', goalId: G.P }]
+{
+  const { fixture } = map({ ...standIn, landscapeId: PHYSICS }, 'de', { ...subject, landscapeId: PHYSICS })
+  assert.deepEqual(getLearningScopeRelations(fixture, fixture.rootId).filter(relation => relation.unitOrder === 'declared')
+    .map(relation => `${relation.source} -> ${relation.target}`),
+  ['composition:units-gk:structure:mechanik -> composition:units-gk:structure:werkstatt'], 'the declared pair to the stand-in is drawn')
+}
+
 // English labels come from labelEn.
 const english = map(read(`${FIXTURE}/units-lk.view.json`), 'en').fixture
 assert.equal(english.entries[focusId('units-lk', 'bewegung')].title, 'Motion')

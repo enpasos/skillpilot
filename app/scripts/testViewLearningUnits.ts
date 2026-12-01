@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url'
 import Ajv2020 from 'ajv/dist/2020.js'
 import type { SkillLandscape } from '../src/landscapeTypes'
 import { selectCompositionViewExtensions, viewUnitPreparationPlacements, type ExtensionSelection } from '../src/utils/authoring/compositionViewLearningUnits'
-import { mergeViewUnitProjections, viewUnitsAsCourse, type ViewUnitProjection } from '../src/utils/compositionViewUnits'
+import { compareViewUnitFamily, mergeViewUnitProjections, viewUnitsAsCourse, type ViewUnitProjection } from '../src/utils/compositionViewUnits'
 import { UnitGraph, validateLearningUnits } from './lib/learningUnitContracts'
 import { checkViewLearningUnits, projectSourceViewUnits } from './lib/viewLearningUnits'
 import { collectViewLearningUnitFindings } from './lib/viewLearningUnitRules'
@@ -117,13 +117,13 @@ try {
       mechanik.children = mechanik.children!.map(child => child === kraft
         ? { kind: 'structure', id: 'zwischen', label: 'Zwischen', labelEn: 'Between', children: [kraft] } : child)
       mechanik.childOrder = { after: [{ unit: 'zwischen', after: 'bewegung' }] }
-    }, ['CPV-013 units-gk', 'CPV-017 units-lk', 'CPV-017 units-lk']],
+    }, ['CPV-013 units-gk', 'CPV-017 units-lk', 'CPV-017 units-lk', 'CPV-017 units-lk']],
     ['rule 1: topmost declared nodes that are no siblings', ({ gk }) => {
       const mechanik = node(gk, 'mechanik'), fach = node(gk, 'fach'), kraft = node(gk, 'kraft')
       mechanik.children = mechanik.children!.filter(child => child !== kraft)
       delete mechanik.childOrder
       fach.children!.push({ kind: 'structure', id: 'anhang', label: 'Anhang', labelEn: 'Appendix', children: [kraft] })
-    }, ['CPV-013 units-gk', 'CPV-017 units-lk']],
+    }, ['CPV-013 units-gk', 'CPV-017 units-lk', 'CPV-017 units-lk']],
     ['rule 2: an opening that is not the first child', ({ gk }) => {
       const bewegung = node(gk, 'bewegung')
       bewegung.children = [...bewegung.children!.slice(1, 2), bewegung.children![0], ...bewegung.children!.slice(2)]
@@ -161,7 +161,7 @@ try {
       for (const view of [gk, lk]) node(view, 'kraft').children = [{ kind: 'structure', id: 'kraft-inhalt', label: 'Inhalt', labelEn: 'Content',
         learningUnit: { promise: 'p', promiseEn: 'p', revision: '2026-12-01-v1' }, children: node(view, 'kraft').children! }]
       delete node(lk, 'kraft').learningUnit
-    }, ['CPV-013 units-lk', 'CPV-017 units-lk', 'CPV-017 units-lk']],
+    }, ['CPV-013 units-lk', 'CPV-017 units-lk', 'CPV-017 units-lk', 'CPV-017 units-lk']],
     ['rule 4: a shared target owned by a unit in one view and outside every unit in the other', ({ gk }) => {
       const mechanik = node(gk, 'mechanik')
       const g0 = mechanik.children!.find(child => child.goalId === G.G0)!
@@ -179,6 +179,25 @@ try {
         for (const id of ['mechanik', 'bewegung', 'kraft']) delete node(view, id).learningUnit
       }
     }, [...Array(12).fill('CPV-016 units-gk'), ...Array(13).fill('CPV-016 units-lk')]],
+    ['rule 4: an elective placement that holds more than the regular one (it would enter the merged base)', ({ gk }) => {
+      const werkstatt = node(gk, 'werkstatt')
+      node(gk, 'kraft').children!.push(...werkstatt.children!)
+      node(gk, 'fach').children = node(gk, 'fach').children!.filter(child => child !== werkstatt)
+    }, ['CPV-017 units-lk']],
+    ['rule 4: a stand-in that is not where the goal lies (another duration model)', ({ lk }) => {
+      lk.scope = { ...(lk.scope as Record<string, string>), durationModel: 'G8' }
+      lk.learningUnitCoverage = 'partial'
+      for (const id of ['mechanik', 'bewegung', 'kraft']) delete node(lk, id).learningUnit
+      const mechanik = node(lk, 'mechanik')
+      const g0 = mechanik.children!.find(child => child.goalId === G.G0)!
+      mechanik.children = mechanik.children!.filter(child => child !== g0)
+      node(lk, 'fach').children!.push({ kind: 'structure', id: 'anhang', label: 'Anhang', labelEn: 'Appendix', children: [g0] })
+    }, ['CPV-017 units-lk']],
+    ['rule 4: a stand-in where the goal lies (another duration model leaves the units undeclared)', ({ lk }) => {
+      lk.scope = { ...(lk.scope as Record<string, string>), durationModel: 'G8' }
+      lk.learningUnitCoverage = 'partial'
+      for (const id of ['mechanik', 'bewegung', 'kraft']) delete node(lk, id).learningUnit
+    }, []],
     ['rule 4: one format per family', ({ lk }) => {
       lk.viewFormatVersion = '1.2'
       lk.$schema = 'https://skillpilot.com/schemas/composition-view/v1.2/composition-view.schema.json'
@@ -209,6 +228,25 @@ try {
   assert.deepEqual(unitCodes(mutated(({ gk }) => {
     node(gk, 'mechanik').childOrder = { after: [{ unit: 'bewegung', after: 'kraft' }] }
   }).slice(0, 1)), ['LU-E2 mechanik', 'LU-E3 kraft', 'LU-ORDER bewegung'], 'An authored order against the tree order')
+  // An extension on a wrapper around a declared unit in one of two merged views: the unit would stand under two parents
+  // in the merged tree. The family rule refuses it on the authored views, whichever choice a learner stores.
+  const wrapped = mutated(({ gk }) => {
+    // The review's case: the Grundkurs extension moves from Kraft to a wrapper around Mechanik.
+    delete node(gk, 'kraft').extension
+    const fach = node(gk, 'fach'), mechanik = node(gk, 'mechanik')
+    fach.children = fach.children!.map(child => child === mechanik ? { kind: 'structure', id: 'mechanik-wahl', label: 'Mechanik (Wahl)',
+      labelEn: 'Mechanics (elective)', extension: { id: 'mechanik-wahl', groupId: 'wahlthemen', previouslyRegular: true }, children: [mechanik] } : child)
+  })
+  const wrappedCheck = checkViewLearningUnits(wrapped, canonical, graph)
+  assert(wrappedCheck.viewFindings.some(finding => finding.rule === 'family' && /lies under/.test(finding.message)),
+    'the authored views are refused for every stored choice')
+  // Per choice: with the wrapper kept (absent, maximum) the two placements differ; at basis Grundkurs has no Mechanik at all.
+  for (const [key, value, differs] of [['absent', undefined, true], ['basis', [], false], ['maximum', 'maximum', true]] as const) {
+    const members = wrapped.map(view => ({ viewId: String(view.viewId), landscapeId: String(view.landscapeId), viewFormatVersion: '1.4',
+      profileMergeKey: 'pair', projection: projectSourceViewUnits(subject, selectCompositionViewExtensions(view, value as ExtensionSelection)) }))
+    assert.equal(compareViewUnitFamily(members).some(finding => /lies under/.test(finding.message)), differs, `wrapper under ${key}`)
+  }
+
   // A complete statement without declarations reaches R4: every target of the view is unowned.
   const undeclared = mutated(({ gk, lk }) => {
     for (const view of [gk, lk]) {
@@ -217,8 +255,11 @@ try {
     }
   })
   const undeclaredCheck = checkViewLearningUnits(undeclared, canonical, graph)
-  assert.equal(undeclaredCheck.unitFindings.filter(finding => finding.code === 'LU-R4-UNOWNED'
-    && finding.configuration === 'units-gk:absent+basis+maximum').length, 12, 'R4 reports each of the 12 targets of the Grundkurs view')
+  // R4 runs per stored choice on that choice's targets: 12 with Kraft (absent, maximum), 9 without it (basis).
+  const unownedIn = (configuration: string) => undeclaredCheck.unitFindings.filter(finding => finding.code === 'LU-R4-UNOWNED'
+    && finding.configuration === configuration).length
+  assert.equal(unownedIn('units-gk:absent+maximum'), 12, 'R4 reports each of the 12 targets of the Grundkurs view with Kraft')
+  assert.equal(unownedIn('units-gk:basis'), 9, 'R4 reports each of the 9 targets of the Grundkurs base')
   // A declared root keeps its declaration and focus ID, also when its label is the canonical root's title.
   const rooted = structuredClone(subject)
   rooted.goals.push({ id: 'b2f0c0de-0000-5000-8000-00000000f0c4', type: 'cluster', title: 'Einheitenfach', description: 'Wurzel',
