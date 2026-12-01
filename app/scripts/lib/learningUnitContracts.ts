@@ -20,6 +20,10 @@
  * the closing rule together are acyclic (rule E2, `LU-E2`; the rule itself is
  * `boardOrder.ts`).
  *
+ * Units declared on structure nodes of a view (composition view 1.4) reach this validator unchanged, through
+ * one projection into the same course model (`viewUnitsAsCourse`, lib/viewLearningUnits.ts); for them R4
+ * counts the view's targets (`atomicGoalIds`).
+ *
  * This module validates static contracts only. It reads no learner state and
  * derives no recognition: R2 (reviewed coverage) is reported as evidence
  * status, and R5 (versioned binding) belongs to the runtime.
@@ -699,6 +703,11 @@ function coveredGoalKeys(graph: UnitGraph, assessmentKey: string): { keys: strin
 export interface UnitValidationOptions {
   /** Repository-relative existence check for review records; omit to skip it. */
   reviewRecordExists?: (path: string) => boolean
+  /**
+   * The atomic goals R4 counts for a landscape, by landscape ID. A view with declared units counts
+   * the view's targets, not the catalog's atoms; a landscape without an entry counts its catalog.
+   */
+  atomicGoalIds?: ReadonlyMap<string, Iterable<string>>
 }
 
 export function validateLearningUnits(
@@ -809,7 +818,9 @@ export function validateLearningUnits(
 
   // R4, second half: a landscape declared complete leaves no atomic goal without an owner.
   const ledgers: LandscapeLedger[] = catalogs.map((catalog) => {
-    const atomic = graph.atomicKeys(catalog.landscapeId)
+    const counted = options.atomicGoalIds?.get(catalog.landscapeId)
+    const atomic = counted === undefined ? graph.atomicKeys(catalog.landscapeId)
+      : sorted([...counted].map((goalId) => `${catalog.landscapeId}:${goalId}`)).filter((key) => graph.has(key) && graph.isAtomic(key))
     const unowned = emptyKindCount()
     for (const key of atomic) {
       if (owners.has(key)) continue

@@ -150,6 +150,16 @@ try {
   assert(!existsSync(resolve(blockedBatch.root, STAGE_PLAN_INDEX_PATH)), 'An invalid view destination must prevent writing the index.')
   assert.equal(readFileSync(resolve(blockedBatch.root, secondOutput), 'utf8'), protectedBytes)
   negatives++
+  // A destination that declares learning units (view format 1.4) is refused the same way.
+  const unitView = { ...JSON.parse(blockedResult.artifacts.get(secondOutput)!),
+    $schema: 'https://skillpilot.com/schemas/composition-view/v1.4/composition-view.schema.json', viewFormatVersion: '1.4',
+    electionGroups: [], learningUnitCoverage: 'partial' }
+  blockedBatch.write(secondOutput, unitView)
+  const protectedUnitBytes = readFileSync(resolve(blockedBatch.root, secondOutput), 'utf8')
+  assert.throws(() => applyStagePlanMaterialization(blockedBatch.root, blockedResult, 'write'), /composition view format 1\.4 is unsupported/)
+  assert(!existsSync(resolve(blockedBatch.root, firstOutput)), 'A 1.4 destination must prevent writing the first output.')
+  assert.equal(readFileSync(resolve(blockedBatch.root, secondOutput), 'utf8'), protectedUnitBytes)
+  negatives++
 
   const legacyPath = `${COMPOSITION_VIEW_DIRECTORY}/physik/unowned-national.view.json`
   value.write(legacyPath, { unowned: 'retained bytes' })

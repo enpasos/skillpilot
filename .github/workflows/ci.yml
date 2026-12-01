@@ -14,8 +14,10 @@ permissions:
   contents: read
 
 concurrency:
-  group: CI-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  # A newer commit of the same pull request or of main cancels the older run, so main keeps one
+  # full report, for its newest commit. Scheduled and manual runs keep a group of their own.
+  group: CI-${{ github.event_name }}-${{ (github.event_name == 'pull_request' || github.event_name == 'push') && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || github.event_name == 'push' }}
 
 jobs:
   route:

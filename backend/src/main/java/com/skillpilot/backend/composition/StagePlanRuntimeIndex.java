@@ -101,10 +101,10 @@ public final class StagePlanRuntimeIndex {
             require("https://skillpilot.com/schemas/curriculum-package/v1.3/composition-view.schema.json".equals(authority.get("$schema"))
                     && "1.1".equals(authority.get("viewFormatVersion")) && id.equals(authority.get("viewId"))
                     && Objects.equals(entry.get("landscapeId"), authority.get("landscapeId")), "view source is not its declared v1.3 authority");
+            // The pinned source and the generated artifact face the same field check, whatever their header says.
+            require(!carriesElectionOrUnitFields(authority), "composition view 1.3 or 1.4 fields cannot supply a stage-plan source");
             Map<String, Object> artifact = pin(object(entry.get("artifact")));
-            require(!CompositionViewExtensions.supports(artifact) && !CompositionViewExtensions.SCHEMA.equals(artifact.get("$schema"))
-                    && !artifact.containsKey("electionGroups")
-                    && !artifact.containsKey(CompositionViewExtensions.HISTORICAL_ASSESSMENT_PLACEMENTS), "composition view 1.3 cannot supply a stage-plan artifact");
+            require(!carriesElectionOrUnitFields(artifact), "composition view 1.3 or 1.4 cannot supply a stage-plan artifact");
             require(id.equals(artifact.get("viewId")) && Objects.equals(entry.get("scope"), artifact.get("scope"))
                     && Objects.equals(entry.get("landscapeId"), artifact.get("landscapeId")), "indexed view envelope differs from artifact " + id);
             String artifactPath = string(object(entry.get("artifact")).get("path"));
@@ -385,4 +385,19 @@ public final class StagePlanRuntimeIndex {
     }
     private static String string(Object value) { require(value instanceof String && !((String) value).isBlank(), "expected nonempty string"); return (String) value; }
     private static void require(boolean valid, String message) { if (!valid) throw new IllegalStateException("Stage-plan runtime index: " + message); }
+    /** Election declarations (1.3) and learning units declared on view nodes (1.4), by header or by any field. */
+    static boolean carriesElectionOrUnitFields(Map<String, Object> view) {
+        return CompositionViewExtensions.supports(view) || CompositionViewExtensions.isExtensionSchema(view.get("$schema"))
+                || view.containsKey("electionGroups") || view.containsKey(CompositionViewExtensions.HISTORICAL_ASSESSMENT_PLACEMENTS)
+                || carriesExtension(view.get("rootNodes")) || CompositionViewUnits.carriesUnitFields(view);
+    }
+
+    private static boolean carriesExtension(Object nodes) {
+        if (!(nodes instanceof List<?> list)) return false;
+        for (Object raw : list) {
+            if (raw instanceof Map<?, ?> node && (node.containsKey("extension") || carriesExtension(node.get("children")))) return true;
+        }
+        return false;
+    }
+
 }

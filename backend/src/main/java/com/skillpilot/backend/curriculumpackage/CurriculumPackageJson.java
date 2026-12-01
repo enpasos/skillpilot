@@ -32,11 +32,12 @@ final class CurriculumPackageJson {
         return mapper;
     }
 
+    /** Package profiles transport neither election declarations (1.3) nor learning units declared in views (1.4). */
     static void requirePackageViewFormat(Object version, Object schema, boolean hasExtensionFields) {
-        if (com.skillpilot.backend.composition.CompositionViewExtensions.VERSION.equals(version)
-                || com.skillpilot.backend.composition.CompositionViewExtensions.SCHEMA.equals(schema)
+        if (com.skillpilot.backend.composition.CompositionViewExtensions.schemaFor(version) != null
+                || com.skillpilot.backend.composition.CompositionViewExtensions.isExtensionSchema(schema)
                 || hasExtensionFields) {
-            throw new CurriculumPackageException("The package profile does not support composition view extensions");
+            throw new CurriculumPackageException("The package profile does not support composition view extensions or declared learning units");
         }
     }
 

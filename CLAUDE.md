@@ -75,7 +75,8 @@ the pilot disabled the stored lists apply.
 **E.1 cut (23 and 24 November 2026).** E.1 has four child structures in
 learning order; only "Freier Fall schwerer Kugeln" is a declared unit with its
 own opening. Since 30 November 2026 such units are declared in the Hessian
-view, not in the canonical catalog (contract not built yet). Reference frames
+view, not in the canonical catalog (composition view 1.4; no Hessian view
+declares one yet). Reference frames
 and the velocity vector of the throw belong to E.3, road traffic follows
 friction in E.2. Voluntary E.1 exams are the
 horizontal-throw exam and the own task with two free-fall series; the
@@ -254,7 +255,7 @@ One backend source each (`ExamAttemptGuidance`,
 is declared in the Hessian view on a `structure` node, not in the shared
 canonical catalog. This amends the 14 November sentence that subject units
 hold in every Land; the accepted E.1 and E.2 cuts already have this shape,
-and the declaration contract follows in its own package. Old package formats
+and composition view 1.4 carries the declaration (below). Old package formats
 refuse views with units or extensions for now (the transport question of
 E1b); a lossless successor comes when a package consumer needs it. After the
 pilot Physics E.1 to E.3 the Qualifikationsphase of both subjects comes next
@@ -289,6 +290,16 @@ exam context has one `task`). The package builder refuses English link and
 rubric fields until the lossless package successor carries them. A landscape
 with `bilingualCheck: "gate"` must pass `npm run check:two-languages`; all
 others are reported. See the decision at the top of `AGENTS.md`.
+
+**Learning units in views, composition view 1.4 (30 November 2026).** A view
+declares a unit on a `structure` node with `learningUnit: {promise, promiseEn,
+revision}` and states `learningUnitCoverage` at its root; everything else is
+read from the view. The unit validator, `validate:composition-views` (rules
+connected, opening, one place, family), the learner map, tree and board-order
+report and the backend (view loading, profile merge, `DeclaredCourseUnits`)
+read it; packages, the stage-plan tool and the view editor refuse it (decision
+2). No Hessian view declares units yet. See `AGENTS.md` §2.4 and
+`contracts/composition-view/v1.4/README.md`.
 
 **Section selection of a plan (26 November 2026, issue #216).** A learning
 plan belongs to one subject. The complete selection of a section is the

@@ -79,7 +79,7 @@ SHA256_PATTERN = re.compile(r"^[a-f0-9]{64}$")
 PINNED_HELPER_SHA256 = {
     "app/scripts/buildPackageConsumerFrontend.ts": "376b6f26df3a502c7b702f8a30761123e9a911862fb49f08cf89109c9e3f630c",
     "app/vite.config.ts": "6f3a605c586ce7f79c3e6625ec7de89f1e7f63db4608b58b2cc69717daefe99a",
-    "app/src/utils/legacyCurriculumFormats.ts": "9a6126e5344fb48b410df965a1bd49c2914a5edde88211cfbb96f03a93c1539e",
+    "app/src/utils/legacyCurriculumFormats.ts": "f8fcb8fff28d56353664ceafcdd27b4b91858bbd24d0b494573500a1f4aabc30",
     "app/scripts/lib/unitLearningMaterialCatalog.ts": "1dac36c1d006e2864db45873460a8f1a8fb44879c6a5eee1eda8cea80556791a",
     "backend/src/main/resources/action-regression-openapi.yaml": "17f9f7283c13148d3d19fa7c041e56c67938cc3b4ffe3b621a0918d43d805f87",
     "backend/src/main/resources/action-regression-report.html": "a8531a620b3d923cfdc3b9f8839d99d9b60edf01795c33fd84b2572c06ae59fe",

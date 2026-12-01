@@ -11,6 +11,7 @@ import {
   type CompositionView,
   type CompositionViewNode,
 } from './authoring/compositionViewAuthoring'
+import { readViewLearningUnitMetadata } from './authoring/compositionViewLearningUnits'
 import { CANONICAL_GYMNASIUM_ROOT_ID } from './curriculumDisplay'
 import { normalizeDurationModel } from './durationModel'
 import { splitFilterIds } from './goalFilters'
@@ -472,6 +473,8 @@ const createSyntheticStructureGoal = ({
     ...(node.childOrder !== undefined ? { compositionChildOrder: readCompositionChildOrder(
       node.childOrder, node.children.filter(child => child.kind === 'structure').map(child => child.id),
     ), compositionChildOrderChildIds: node.children.filter(child => child.kind === 'structure').map(child => child.id) } : {}),
+    // A learning unit declared on the node (view format 1.4); compositionViewUnits reads it.
+    ...readViewLearningUnitMetadata(view, node),
     // Runtime metadata is resolved from the raw-pinned v1.3 index by the same
     // composition endpoint, including native GK/LK merges. It is not inferred
     // from a label, canonical phase or the position of a support reference.
@@ -735,7 +738,9 @@ const applyAnchoredProjection = ({
   anchorGoal.contains = finalAnchorChildIds
   anchorGoal.compositionSubtrees = compositionSubtrees(nodes)
   if (anchorStructure && supportsCompositionLearningPlacements(view.viewFormatVersion)) {
-    anchorGoal.extendedData = { ...anchorGoal.extendedData, compositionViewFormatVersion: view.viewFormatVersion }
+    anchorGoal.extendedData = { ...anchorGoal.extendedData, compositionViewFormatVersion: view.viewFormatVersion,
+      // A root structure that the anchor stands for keeps its node id for the readers of declared units (view format 1.4).
+      ...(view.viewFormatVersion === '1.4' ? { compositionViewId: view.viewId, compositionAnchorNodeId: anchorStructure.id } : {}) }
   }
   if (anchorStructure?.childOrder !== undefined) {
     const childIds = anchorStructure.children.filter(child => child.kind === 'structure').map(child => child.id)
@@ -1023,9 +1028,11 @@ export const applyCompositionViewProjection = (
       return { ...projected, compositionPreparationPlacements: placements }
     }
 
+    // A declared root (view format 1.4) keeps its node and focus id: it is never unwrapped into the canonical root.
+    const declaredRoot = view.rootNodes.length === 1 && view.rootNodes[0]?.kind === 'structure' && 'learningUnit' in view.rootNodes[0]
     if (authoredRootGoal) {
       const rootProjectionNodes = view.rootNodes.length === 1
-        && view.rootNodes[0]?.kind === 'structure'
+        && view.rootNodes[0]?.kind === 'structure' && !declaredRoot
         && normalizeComparableToken(view.rootNodes[0].label) === normalizeComparableToken(authoredRootGoal.title)
         ? view.rootNodes[0].children
         : view.rootNodes
@@ -1051,7 +1058,7 @@ export const applyCompositionViewProjection = (
 
     const stageAnchorGoal = strippedGoals.find((goal) => isStageAnchorGoal(goal, view.scope.stage))
 
-    if (stageAnchorGoal && view.rootNodes.length === 1 && view.rootNodes[0]?.kind === 'structure') {
+    if (stageAnchorGoal && view.rootNodes.length === 1 && view.rootNodes[0]?.kind === 'structure' && !declaredRoot) {
       const rootStructure = view.rootNodes[0]
       const anchoredStageEntry = applyAnchoredProjection({
         entry,

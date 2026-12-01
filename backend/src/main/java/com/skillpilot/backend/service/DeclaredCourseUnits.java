@@ -1,10 +1,12 @@
 package com.skillpilot.backend.service;
 
+import com.skillpilot.backend.composition.CompositionViewUnits;
 import com.skillpilot.backend.landscape.LearningGoal;
 import com.skillpilot.backend.landscape.ProgramUnit;
 import com.skillpilot.backend.landscape.SkillLandscape;
 import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.Collection;
 import java.util.Collections;
 import java.util.HashMap;
 import java.util.HashSet;
@@ -35,6 +37,18 @@ record DeclaredCourseUnits(List<Unit> units, Map<String, Unit> byFocus, Map<Stri
 
     static DeclaredCourseUnits build(List<SkillLandscape> courses, Map<String, LearningGoal> visible,
             Set<String> targets, Predicate<String> hasViews, Function<String, Set<String>> projectedAtoms) {
+        return build(courses, visible, targets, hasViews, projectedAtoms, List.of());
+    }
+
+    /**
+     * The declared units of the learner's runtime: the units of a course's own placement layer, and the
+     * units declared on structure nodes of the learner's filtered views (composition view 1.4). A view
+     * unit's focus is its section's focus ID and its scope is its node ID, so a stored focus, plan section
+     * or card state keeps its meaning.
+     */
+    static DeclaredCourseUnits build(List<SkillLandscape> courses, Map<String, LearningGoal> visible,
+            Set<String> targets, Predicate<String> hasViews, Function<String, Set<String>> projectedAtoms,
+            Collection<Map<String, Object>> views) {
         var units = new LinkedHashMap<String, Unit>();
         var focuses = new LinkedHashMap<String, Unit>();
         var paths = new LinkedHashMap<String, List<Unit>>();
@@ -46,7 +60,14 @@ record DeclaredCourseUnits(List<Unit> units, Map<String, Unit> byFocus, Map<Stri
                                 .filter(Objects::nonNull).anyMatch(ProgramUnit::isLearningUnit)
                         && !hasViews.test(course.getLandscapeId()))
                 .toList();
-        if (eligible.isEmpty()) return EMPTY;
+        for (Map<String, Object> view : views == null ? List.<Map<String, Object>>of() : views) {
+            addViewUnits(view, visible, targets, projectedAtoms, units, focuses, paths, rejectedOpenings);
+        }
+        if (eligible.isEmpty()) {
+            return units.isEmpty() && rejectedOpenings.isEmpty() ? EMPTY
+                    : new DeclaredCourseUnits(List.copyOf(units.values()), Map.copyOf(focuses), Map.copyOf(paths),
+                            Set.copyOf(rejectedOpenings));
+        }
         var landscapesByGoal = new HashMap<String, String>();
         var sharedIds = new HashSet<String>();
         for (SkillLandscape course : courses) {
@@ -143,6 +164,70 @@ record DeclaredCourseUnits(List<Unit> units, Map<String, Unit> byFocus, Map<Stri
         return units.isEmpty() && rejectedOpenings.isEmpty() ? EMPTY
                 : new DeclaredCourseUnits(List.copyOf(units.values()), Map.copyOf(focuses), Map.copyOf(paths),
                         Set.copyOf(rejectedOpenings));
+    }
+
+    /**
+     * The units declared on the structure nodes of one learner view. A unit holds the atomic targets of the
+     * goal entries under it (its own goals and its preparation places, a goal in its first place) and those
+     * of its child units. Its opening is its first child when that is its one own orientation goal; any other
+     * own orientation goal opens nothing.
+     */
+    private static void addViewUnits(Map<String, Object> view, Map<String, LearningGoal> visible, Set<String> targets,
+            Function<String, Set<String>> projectedAtoms, Map<String, Unit> units, Map<String, Unit> focuses,
+            Map<String, List<Unit>> paths, Set<String> rejectedOpenings) {
+        List<CompositionViewUnits.Unit> declared = CompositionViewUnits.units(view);
+        if (declared.isEmpty() || !(view.get("landscapeId") instanceof String landscape)) return;
+        var placed = new HashSet<String>();
+        var direct = new LinkedHashMap<String, Set<String>>();
+        var ownAtoms = new LinkedHashMap<String, Set<String>>();
+        for (var unit : declared) {
+            var own = new LinkedHashSet<String>();
+            for (String reference : unit.targetGoalIds()) {
+                for (String atom : projectedAtoms.apply(reference)) if (placed.add(atom)) own.add(atom);
+            }
+            var atoms = new LinkedHashSet<>(own);
+            for (String preparation : unit.preparationGoalIds()) {
+                if (targets.contains(preparation) && LearnerService.isAtomicGoal(visible.get(preparation)) && placed.add(preparation)) {
+                    atoms.add(preparation);
+                }
+            }
+            ownAtoms.put(unit.nodeId(), own);
+            direct.put(unit.nodeId(), atoms);
+        }
+        // Total scope: a parent holds its children's atoms; parents precede their children in tree order.
+        var total = new LinkedHashMap<String, Set<String>>();
+        for (var unit : declared) total.put(unit.nodeId(), new LinkedHashSet<>(direct.get(unit.nodeId())));
+        for (var unit : declared.reversed()) {
+            if (unit.parentNodeId() != null && total.containsKey(unit.parentNodeId())) {
+                total.get(unit.parentNodeId()).addAll(total.get(unit.nodeId()));
+            }
+        }
+        var byNode = new LinkedHashMap<String, Unit>();
+        for (var unit : declared) {
+            Set<String> atoms = total.get(unit.nodeId());
+            String focusId = unit.focusId();
+            if (atoms.isEmpty() || focuses.containsKey(focusId)) continue;
+            List<String> orientations = ownAtoms.get(unit.nodeId()).stream()
+                    .filter(goal -> LearnerService.isOrientationGoal(visible.get(goal))).toList();
+            String opening = orientations.size() == 1 && orientations.getFirst().equals(unit.firstChildGoalId())
+                    ? orientations.getFirst() : null;
+            if (opening == null) rejectedOpenings.addAll(orientations);
+            Unit projected = new Unit(landscape, focusId, unit.nodeId(), unit.label(), unit.labelEn(),
+                    Collections.unmodifiableSet(new LinkedHashSet<>(atoms)), opening);
+            units.put(focusId, projected);
+            focuses.put(focusId, projected);
+            byNode.put(unit.nodeId(), projected);
+        }
+        var parentOf = new HashMap<String, String>();
+        declared.forEach(unit -> { if (unit.parentNodeId() != null) parentOf.put(unit.nodeId(), unit.parentNodeId()); });
+        for (var unit : declared) {
+            var path = new ArrayList<Unit>();
+            for (String node = unit.nodeId(); node != null && byNode.containsKey(node); node = parentOf.get(node)) {
+                path.add(byNode.get(node));
+            }
+            if (path.isEmpty()) continue;
+            for (String atom : direct.get(unit.nodeId())) paths.putIfAbsent(atom, List.copyOf(path));
+        }
     }
 
     private static List<String> ancestors(String id, Map<String, ProgramUnit> declarations) {

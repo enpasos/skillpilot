@@ -16,7 +16,7 @@ from jsonschema import Draft202012Validator
 import compile_curriculum_release_model as compiler
 import validate_curriculum_release_model as independent
 import curriculum_package_v13_contracts as v13
-from legacy_composition_view import EXTENSION_VIEW_SCHEMA
+from legacy_composition_view import EXTENSION_VIEW_SCHEMA, UNITS_VIEW_SCHEMA
 import reconstruct_json_curriculum_package_from_fwu_owl as reverse
 import generate_curriculum_package_v13_contracts as generator
 import validate_full_standalone_curriculum_package as offline
@@ -141,8 +141,24 @@ class CompositionViewPackageBoundary(unittest.TestCase):
             with self.subTest(value=value):
                 self.assert_extension_view_rejected(value)
 
-    def assert_extension_view_rejected(self, value):
-        reason = "composition view format 1.3 is unsupported"
+    def test_view_unit_examples_and_markers_are_rejected_by_all_published_json_profiles(self):
+        fixtures = ROOT / "contracts/composition-view/v1.4/examples/units"
+        for name in ("units-gk.view.json", "units-lk.view.json"):
+            with self.subTest(view=name):
+                view = json.loads((fixtures / name).read_text())
+                self.assertEqual(view["$schema"], UNITS_VIEW_SCHEMA)
+                self.assert_extension_view_rejected(view, "1.4")
+        source = {**copy.deepcopy(self.old), "$schema": SCHEMA["$id"], "viewFormatVersion": "1.0"}
+        nested = copy.deepcopy(source)
+        nested["rootNodes"][0]["children"][0]["learningUnit"] = {}
+        for value in (
+                {**source, "viewFormatVersion": "1.4"}, {**source, "$schema": UNITS_VIEW_SCHEMA},
+                {**source, "learningUnitCoverage": "partial"}, nested):
+            with self.subTest(value=value):
+                self.assert_extension_view_rejected(value, "1.4")
+
+    def assert_extension_view_rejected(self, value, view_format="1.3"):
+        reason = f"composition view format {view_format} is unsupported"
         self.assert_rejected(value, reason)
         with self.assertRaisesRegex(compiler.CompilationError, reason):
             compiler.compile_composition_view(value, "de", "test-view", allow_partial_order=True)
@@ -165,6 +181,17 @@ class CompositionViewPackageBoundary(unittest.TestCase):
             store = SimpleNamespace(objects=lambda node, property_iri: triples.get((node, property_iri), []))
             with self.subTest(predicate=predicate), self.assertRaisesRegex(
                     reverse.ReverseCompilerError, "composition view format 1.3 is unsupported"):
+                reverse.assert_legacy_rdf_composition_view(store, root)
+        for subject, predicate, value in (
+                (root, "compositionViewFormatVersion", "1.4"), (root, "compositionViewSchema", UNITS_VIEW_SCHEMA),
+                (root, "compositionViewLearningUnitCoverage", "complete"), (root, "learningUnitCoverage", "partial"),
+                (child, "compositionNodeLearningUnitJson", "{}"), (child, "learningUnit", "{}")):
+            triples = {(root, reverse.SP + "compositionViewFormatVersion"): [reverse.Term("literal", "1.0")],
+                       (root, reverse.SP + "hasCompositionChild"): [reverse.Term("iri", child)],
+                       (subject, reverse.SP + predicate): [reverse.Term("literal", value)]}
+            store = SimpleNamespace(objects=lambda node, property_iri: triples.get((node, property_iri), []))
+            with self.subTest(predicate=predicate), self.assertRaisesRegex(
+                    reverse.ReverseCompilerError, "composition view format 1.4 is unsupported"):
                 reverse.assert_legacy_rdf_composition_view(store, root)
 
     def test_common_v13_transports_empty_and_partial_order_without_downgrade(self):
