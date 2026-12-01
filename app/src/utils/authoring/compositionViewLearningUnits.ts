@@ -50,7 +50,23 @@ export function readViewLearningUnitMetadata(view: CompositionView, node: Compos
     ...(typeof node.labelEn === 'string' ? { compositionLabelEn: node.labelEn } : {}),
     ...statement,
     compositionFirstChild: authoredChild(first),
+    compositionPreparationGoalIds: unitPreparations(node),
   }
+}
+
+/** The preparation places of a declared node: prerequisite-only goal entries with acquisitionPlacement under it and under no deeper declared node. */
+function unitPreparations(node: CompositionViewNode): string[] {
+  const goals: string[] = []
+  const visit = (children: unknown) => {
+    for (const child of Array.isArray(children) ? children : []) {
+      if (!isRecord(child)) continue
+      if (child.kind === 'structure') { if (!('learningUnit' in child)) visit(child.children) }
+      else if (child.kind === 'goalEntry' && child.projectionRole === 'prerequisiteOnly' && child.acquisitionPlacement === true
+        && typeof child.goalId === 'string') goals.push(child.goalId)
+    }
+  }
+  visit(node.children)
+  return goals
 }
 
 /** The authored identity of a node: its kind, and for a goal reference its goal and projection role. */

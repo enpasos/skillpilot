@@ -687,9 +687,9 @@ public class CompositionViewService {
     public CompositionViewExtensions.Selection selectExtensionsForLearnerScope(
             Map<String, Object> view, Object selection) {
         var result = selectExtensions(view, selection);
-        // The units a learner receives are those of the tree actually built for the stored choice.
+        // The units a learner receives are those of the tree actually built for the stored choice, with one opening each.
         CompositionViewUnits.validateSource(result.view(), "learner view " + view.get("viewId") + " with choice " + selection,
-                unitContainsGraph(result.view()));
+                unitContainsGraph(result.view()), unitOrientation(result.view()));
         return result;
     }
 
@@ -921,6 +921,14 @@ public class CompositionViewService {
             validateProjectionRoles(view.get("rootNodes"), path, "rootNodes", extensionFormat);
             CompositionViewExtensions.sourceGroups(view);
             CompositionViewUnits.validateSource(view, path.toString(), unitContainsGraph(view), unitOrientation(view));
+            if (CompositionViewUnits.isUnitsFormat(view)) {
+                // Each stored choice builds its own tree: a removed preparation override can expose a second opening.
+                for (Object choice : java.util.Arrays.asList(null, List.of(), "maximum")) {
+                    CompositionViewUnits.validateSource(CompositionViewExtensions.select(view, choice).view(),
+                            path + " with the choice " + (choice == null ? "absent" : choice instanceof List<?> ? "[]" : choice),
+                            unitContainsGraph(view), unitOrientation(view));
+                }
+            }
             return stagePlanRuntimeIndex().instrument(path, view);
         } catch (IOException e) {
             throw new IllegalStateException("Failed to parse composition view " + path, e);
@@ -1172,7 +1180,8 @@ public class CompositionViewService {
             if (migrations.getFirst() != null) merged.put(migrationField, migrations.getFirst());
             CompositionViewExtensions.groups(merged);
         }
-        CompositionViewUnits.validateSource(merged, "merged view " + merged.get("viewId"), unitContainsGraph(merged));
+        CompositionViewUnits.validateSource(merged, "merged view " + merged.get("viewId"), unitContainsGraph(merged),
+                unitOrientation(merged));
         return Collections.unmodifiableMap(merged);
     }
 

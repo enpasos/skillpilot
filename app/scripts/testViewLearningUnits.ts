@@ -98,9 +98,16 @@ assert.deepEqual([lkLedger.completeness, lkLedger.atomicGoals, lkLedger.ownedGoa
 const directory = mkdtempSync(join(tmpdir(), 'view-units-'))
 const canonicalPath = join(directory, 'subject.json')
 writeFileSync(canonicalPath, JSON.stringify(subject))
-const viewRuleCodes = (sources: View[]) => collectViewLearningUnitFindings({
-  views: sources.map(view => ({ path: `${view.viewId}.view.json`, view })), canonicalPath: () => canonicalPath,
+const viewRuleCodes = (sources: View[], path = canonicalPath) => collectViewLearningUnitFindings({
+  views: sources.map(view => ({ path: `${view.viewId}.view.json`, view })), canonicalPath: () => path,
 }).map(finding => `${finding.code} ${finding.viewId}`).sort()
+/** The subject with extra goals, written beside the fixture's copy for the view rules. */
+const subjectWith = (name: string, goals: Array<Record<string, unknown>>) => {
+  const extended = { ...structuredClone(subject), goals: [...structuredClone(subject.goals), ...goals] } as SkillLandscape
+  const path = join(directory, `${name}.json`)
+  writeFileSync(path, JSON.stringify(extended))
+  return { subject: extended, path }
+}
 const unitCodes = (sources: View[]) => [...new Set(checkViewLearningUnits(sources, canonical, graph).unitFindings
   .map(finding => `${finding.code} ${finding.unitId ?? '-'}`))].sort()
 try {
@@ -228,6 +235,56 @@ try {
   assert.deepEqual(unitCodes(mutated(({ gk }) => {
     node(gk, 'mechanik').childOrder = { after: [{ unit: 'bewegung', after: 'kraft' }] }
   }).slice(0, 1)), ['LU-E2 mechanik', 'LU-E3 kraft', 'LU-ORDER bewegung'], 'An authored order against the tree order')
+  // A stored choice that removes a preparation override must not expose a second opening (the base here).
+  const orientationX = { id: 'b2f0c0de-0000-5000-8000-0000000000a1', type: 'atomic', title: 'Zweiter Einstieg', description: 'Zweiter Einstieg',
+    weight: 1, contains: [], requires: [], semanticKind: 'orientation' }
+  const clusterX = { id: 'b2f0c0de-0000-5000-8000-0000000000a2', type: 'cluster', title: 'Gruppe X', description: 'Gruppe X',
+    weight: 1, contains: [orientationX.id], requires: [] }
+  const choiceSubject = subjectWith('choice', [orientationX, clusterX])
+  const overridden = mutated(({ gk }) => {
+    node(gk, 'bewegung').children!.push({ kind: 'canonicalSubtree', goalId: clusterX.id })
+    node(gk, 'fach').children!.push({ kind: 'structure', id: 'zusatz', label: 'Zusatz', labelEn: 'Addition',
+      extension: { id: 'zusatz', groupId: 'wahlthemen', previouslyRegular: true },
+      children: [{ kind: 'goalEntry', goalId: orientationX.id, projectionRole: 'prerequisiteOnly' }] })
+  })
+  assert.deepEqual(viewRuleCodes(overridden, choiceSubject.path), ['CPV-014 units-gk'], 'the base exposes a second opening in Bewegung')
+  const choiceCheck = checkViewLearningUnits(overridden, new Map([[subject.landscapeId, choiceSubject.subject]]),
+    new UnitGraph([choiceSubject.subject as never]))
+  assert.deepEqual([...new Set(choiceCheck.viewFindings.filter(finding => finding.rule === 'opening').map(finding => finding.message.split(': ')[0]))],
+    ['units-gk:basis'], 'only the configuration of the base breaks rule 2')
+
+  // The subset rule compares atoms: Leistungskurs Kraft holds G3 through a canonical subtree, which equals the Grundkurs goal entry.
+  const clusterK = { id: 'b2f0c0de-0000-5000-8000-0000000000b1', type: 'cluster', title: 'Kraftgruppe', description: 'Kraftgruppe',
+    weight: 1, contains: [G.G3], requires: [] }
+  const clusterSubject = subjectWith('cluster', [clusterK])
+  const viaSubtree = (extra: (gk: View) => void) => mutated(({ gk, lk }) => {
+    const kraft = node(lk, 'kraft')
+    kraft.children = kraft.children!.map(child => child.goalId === G.G3 ? { kind: 'canonicalSubtree', goalId: clusterK.id } : child)
+    extra(gk)
+  })
+  assert.deepEqual(viewRuleCodes(viaSubtree(() => undefined), clusterSubject.path), [], 'equal atoms, different references')
+  // A preparation placed only in the elective Grundkurs Kraft would enter the merged base: refused.
+  assert.deepEqual(viewRuleCodes(viaSubtree(gk => node(gk, 'kraft').children!.push({ kind: 'goalEntry', goalId: G.P,
+    projectionRole: 'prerequisiteOnly', acquisitionPlacement: true })), clusterSubject.path), ['CPV-017 units-lk'])
+
+  // An undeclared root that the canonical root stands for keeps its node id: different root ids of two merged views
+  // are refused, and a G8 view whose root is the undeclared node Mechanik is a valid stand-in.
+  const rootGoal = { id: 'b2f0c0de-0000-5000-8000-0000000000c1', type: 'cluster', title: 'Einheitenfach', description: 'Wurzel',
+    weight: 1, contains: subject.goals.map(goal => goal.id), requires: [], tags: ['root'] }
+  const rootSubject = subjectWith('root', [rootGoal])
+  const twoRoots = mutated(({ gk, lk }) => { node(gk, 'fach').id = 'fach-gk'; node(lk, 'fach').id = 'fach-lk' })
+  const rootMessages = collectViewLearningUnitFindings({ views: twoRoots.map(view => ({ path: `${view.viewId}.view.json`, view })),
+    canonicalPath: () => rootSubject.path }).map(finding => `${finding.code} ${finding.message}`)
+  assert.deepEqual(rootMessages, ['mechanik', 'bewegung', 'kraft'].map(unit => `CPV-017 Unit ${unit} lies under fach-gk${unit === 'mechanik' ? '' : ' / mechanik'} `
+    + `in units-gk and under fach-lk${unit === 'mechanik' ? '' : ' / mechanik'} in units-lk, which are merged for one learner`), 'two merged views under different roots')
+  const g8 = mutated(({ lk }) => {
+    const mechanik = node(lk, 'mechanik')
+    for (const id of ['mechanik', 'bewegung', 'kraft']) delete node(lk, id).learningUnit
+    Object.assign(lk, { viewId: 'units-lk-g8', learningUnitCoverage: 'partial', rootNodes: [{ ...mechanik, label: 'Einheitenfach' }],
+      scope: { ...(lk.scope as Record<string, string>), durationModel: 'G8' } })
+  })
+  assert.deepEqual(viewRuleCodes(g8, rootSubject.path), [], 'a G8 root stand-in')
+
   // An extension on a wrapper around a declared unit in one of two merged views: the unit would stand under two parents
   // in the merged tree. The family rule refuses it on the authored views, whichever choice a learner stores.
   const wrapped = mutated(({ gk }) => {

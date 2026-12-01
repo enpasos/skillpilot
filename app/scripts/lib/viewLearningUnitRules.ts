@@ -9,7 +9,7 @@
 import { readFileSync } from 'node:fs'
 import type { SkillLandscape } from '../../src/landscapeTypes'
 import { isOrientationGoal } from '../../src/goalTypes'
-import { VIEW_UNITS_FORMAT_VERSION, selectCompositionViewExtensions, viewDeclaresLearningUnits } from '../../src/utils/authoring/compositionViewLearningUnits'
+import { EXTENSION_SELECTIONS, VIEW_UNITS_FORMAT_VERSION, selectCompositionViewExtensions, viewDeclaresLearningUnits } from '../../src/utils/authoring/compositionViewLearningUnits'
 import { VIEW_UNIT_RULE_CODES, compareViewUnitFamily, type ViewUnitFamilyMember } from '../../src/utils/compositionViewUnits'
 import { projectSourceViewUnits } from './viewLearningUnits'
 
@@ -69,12 +69,22 @@ export function collectViewLearningUnitFindings(input: ViewLearningUnitRuleInput
       const kind = goal && 'id' in goal && goal.id ? input.semanticKind?.(landscapeId, goal.id) : undefined
       return kind !== undefined ? kind === 'orientation' : isOrientationGoal(goal)
     }
-    // Rules 1 to 3 on the whole authored view: every extension included.
+    // Rules 1 to 3 on the whole authored view (every extension included) and on the view each stored choice
+    // leaves (absent, [], "maximum"): removing an extension can remove a preparation override and so expose a
+    // second orientation goal or a second place.
     const projection = projectSourceViewUnits(canonical.get(landscapeId)!, selectCompositionViewExtensions(view, 'maximum'), isOrientation)
     member.projection = projection
-    for (const finding of projection.findings) {
-      findings.push({ code: VIEW_UNIT_RULE_CODES[finding.rule], severity: 'error', viewId: member.viewId, viewPath: path, landscapeId,
-        ...(finding.goalId ? { goalId: finding.goalId } : {}), message: finding.message })
+    const seen = new Set<string>()
+    for (const { key, value } of EXTENSION_SELECTIONS) {
+      const selected = key === 'maximum' ? projection
+        : projectSourceViewUnits(canonical.get(landscapeId)!, selectCompositionViewExtensions(view, value), isOrientation)
+      for (const finding of selected.findings) {
+        const signature = `${finding.rule}\u0000${finding.message}`
+        if (seen.has(signature)) continue
+        seen.add(signature)
+        findings.push({ code: VIEW_UNIT_RULE_CODES[finding.rule], severity: 'error', viewId: member.viewId, viewPath: path, landscapeId,
+          ...(finding.goalId ? { goalId: finding.goalId } : {}), message: key === 'maximum' ? finding.message : `With the choice ${key}: ${finding.message}` })
+      }
     }
   }
   for (const finding of compareViewUnitFamily(members)) {

@@ -57,6 +57,8 @@ export interface ProjectedViewUnit {
   ancestry: string[]
   /** The unit's own extension, where the node itself is elective. */
   extensionId?: string
+  /** Its preparation places (prerequisite-only acquisition places under it and under no deeper declared node). */
+  preparationGoalIds: string[]
 }
 
 export interface ViewUnitProjection {
@@ -106,7 +108,9 @@ export function viewLearningUnitOf(goal: TreeGoal | undefined): ViewLearningUnit
   return declaration && typeof declaration === 'object' ? declaration as ViewLearningUnitDeclaration : undefined
 }
 
-const nodeIdOf = (goal: TreeGoal) => String(goal.extendedData?.compositionNodeId ?? '')
+const nodeIdOf = (goal: TreeGoal) => String(goal.extendedData?.compositionNodeId ?? goal.extendedData?.compositionAnchorNodeId ?? '')
+/** A canonical goal that stands for the view's unwrapped root structure (view format 1.4): an undeclared node of the view. */
+const isAnchorGoal = (goal: TreeGoal) => typeof goal.extendedData?.compositionAnchorNodeId === 'string'
 const viewIdOf = (goal: TreeGoal) => String(goal.extendedData?.compositionViewId ?? '')
 
 /** Declared units of one projected view tree, with the findings of rules 1 to 3 and of the coverage statement. */
@@ -139,7 +143,7 @@ export function projectViewLearningUnits<G extends TreeGoal>(tree: ViewUnitTree<
     if (!goal || onPath.has(id)) return
     const children = childrenOf(id).filter(child => goals.has(child))
     onPath.add(id)
-    const structure = isViewStructureGoal(goal) && inView(goal)
+    const structure = (isViewStructureGoal(goal) || isAnchorGoal(goal)) && inView(goal)
     try {
       visitGoal(id, goal, children, unit, treeParent, () => { if (structure) path.push(pathEntry(goal)) })
     } finally {
@@ -164,7 +168,9 @@ export function projectViewLearningUnits<G extends TreeGoal>(tree: ViewUnitTree<
         const declared: ProjectedViewUnit = { id: nodeId, goalId: id, viewId: viewIdOf(goal), landscapeId: goal.landscapeId ?? '',
           label: goal.title, ...(text(labelEn) ? { labelEn } : {}), declaration,
           ...(unit ? { parentUnitId: unit.id } : {}), order: 0, after: [], ownGoalIds: [], childUnitIds: [], ancestry: [...path],
-          ...(typeof goal.extendedData?.compositionExtensionId === 'string' ? { extensionId: goal.extendedData.compositionExtensionId } : {}) }
+          ...(typeof goal.extendedData?.compositionExtensionId === 'string' ? { extensionId: goal.extendedData.compositionExtensionId } : {}),
+          preparationGoalIds: Array.isArray(goal.extendedData?.compositionPreparationGoalIds)
+            ? (goal.extendedData.compositionPreparationGoalIds as string[]).slice().sort() : [] }
         const problems = [
           ...(SLUG.test(nodeId) ? [] : ['its id is not a lowercase slug']),
           ...(text(labelEn) ? [] : ['labelEn is missing']),
@@ -198,9 +204,14 @@ export function projectViewLearningUnits<G extends TreeGoal>(tree: ViewUnitTree<
         return
       }
     }
+    if (isAnchorGoal(goal) && inView(goal) && !structureNodeIds.includes(nodeIdOf(goal))) {
+      structureNodeIds.push(nodeIdOf(goal))
+      viewId ||= viewIdOf(goal)
+      landscapeId ||= goal.landscapeId ?? ''
+    }
     if (children.length > 0 && !(goal.type === 'atomic')) {
       enter()
-      for (const child of children) visit(child, unit, isViewStructureGoal(goal) ? id : treeParent)
+      for (const child of children) visit(child, unit, isViewStructureGoal(goal) || (isAnchorGoal(goal) && inView(goal)) ? id : treeParent)
       return
     }
     if (isViewStructureGoal(goal) || !isTarget(goal)) return
@@ -278,6 +289,7 @@ const subtreeTargets = (projection: ViewUnitProjection, unitId: string): Set<str
     const unit = byId.get(id)
     if (!unit) return
     unit.ownGoalIds.forEach(goalId => result.add(goalId))
+    unit.preparationGoalIds.forEach(goalId => result.add(goalId))
     unit.childUnitIds.forEach(visit)
   }
   visit(unitId)
@@ -388,12 +400,13 @@ export function mergeViewUnitProjections(projections: readonly ViewUnitProjectio
     const known = byId.get(unit.id)
     if (!known) {
       const copy = { ...unit, ownGoalIds: [...unit.ownGoalIds], childUnitIds: [...unit.childUnitIds], after: [...unit.after],
-        ancestry: [...unit.ancestry] }
+        ancestry: [...unit.ancestry], preparationGoalIds: [...unit.preparationGoalIds] }
       byId.set(unit.id, copy)
       units.push(copy)
       continue
     }
     known.ownGoalIds = [...new Set([...known.ownGoalIds, ...unit.ownGoalIds])].sort()
+    known.preparationGoalIds = [...new Set([...known.preparationGoalIds, ...unit.preparationGoalIds])].sort()
     known.childUnitIds = [...new Set([...known.childUnitIds, ...unit.childUnitIds])]
     known.after = [...new Set([...known.after, ...unit.after])]
   }

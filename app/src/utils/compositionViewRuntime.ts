@@ -738,7 +738,9 @@ const applyAnchoredProjection = ({
   anchorGoal.contains = finalAnchorChildIds
   anchorGoal.compositionSubtrees = compositionSubtrees(nodes)
   if (anchorStructure && supportsCompositionLearningPlacements(view.viewFormatVersion)) {
-    anchorGoal.extendedData = { ...anchorGoal.extendedData, compositionViewFormatVersion: view.viewFormatVersion }
+    anchorGoal.extendedData = { ...anchorGoal.extendedData, compositionViewFormatVersion: view.viewFormatVersion,
+      // A root structure that the anchor stands for keeps its node id for the readers of declared units (view format 1.4).
+      ...(view.viewFormatVersion === '1.4' ? { compositionViewId: view.viewId, compositionAnchorNodeId: anchorStructure.id } : {}) }
   }
   if (anchorStructure?.childOrder !== undefined) {
     const childIds = anchorStructure.children.filter(child => child.kind === 'structure').map(child => child.id)

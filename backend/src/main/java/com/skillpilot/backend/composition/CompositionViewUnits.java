@@ -435,7 +435,8 @@ public final class CompositionViewUnits {
         Map<String, Target> ownerB = ownership(b, contains, new ArrayList<>());
         // Two views merged for one learner place a shared unit alike: the same structure nodes above it, the same
         // extensions on them, and its own extension equal, or elective in one view and regular in the other with
-        // nothing in the elective placement that the regular one lacks (else that content would enter the base).
+        // nothing in the elective placement that the regular one lacks, a preparation included (else that content
+        // would enter the base). Atoms are compared, not references: a canonical subtree equals its atomic targets.
         if (merged) {
             for (Unit unit : unitsA.values()) {
                 Unit other = unitsB.get(unit.nodeId());
@@ -446,8 +447,8 @@ public final class CompositionViewUnits {
                         "unit " + unit.nodeId() + " is two different extensions (family)");
                 if ((unit.extensionId() == null) == (other.extensionId() == null)) continue;
                 boolean electiveInA = unit.extensionId() != null;
-                Set<String> elective = subtreeAtoms(electiveInA ? unitsA : unitsB, electiveInA ? ownerA : ownerB, unit.nodeId());
-                Set<String> regular = subtreeAtoms(electiveInA ? unitsB : unitsA, electiveInA ? ownerB : ownerA, unit.nodeId());
+                Set<String> elective = subtreeScope(electiveInA ? unitsA : unitsB, electiveInA ? ownerA : ownerB, unit.nodeId());
+                Set<String> regular = subtreeScope(electiveInA ? unitsB : unitsA, electiveInA ? ownerB : ownerA, unit.nodeId());
                 elective.removeAll(regular);
                 require(elective.isEmpty(), pair, "unit " + unit.nodeId() + " is elective in one view and regular in the other, but its"
                         + " elective placement also holds " + elective + ", which the merged base would take in (family)");
@@ -467,19 +468,31 @@ public final class CompositionViewUnits {
         }
     }
 
-    /** The atomic targets of a unit's total scope: owned by the unit or one of its descendant units. */
-    private static Set<String> subtreeAtoms(Map<String, Unit> units, Map<String, Target> owners, String unitId) {
+    /**
+     * The goals a unit's placement brings into a tree: the atomic targets owned by the unit or one of its descendant
+     * units (canonical subtrees expanded through the contains graph where given) and their preparations. The profile
+     * merge compares an elective placement with the regular one by this scope, as the family rule does.
+     */
+    public static Set<String> unitScope(List<Map<String, Object>> rootNodes, String unitId, Map<String, List<String>> contains) {
+        Map<String, Object> view = Map.of("viewFormatVersion", VERSION, "rootNodes", rootNodes);
+        return subtreeScope(byNode(units(view)), ownership(view, contains, new ArrayList<>()), unitId);
+    }
+
+    /** The scope of a unit in one view: see {@link #unitScope}. */
+    private static Set<String> subtreeScope(Map<String, Unit> units, Map<String, Target> owners, String unitId) {
         Set<String> scope = new HashSet<>();
+        Set<String> goals = new LinkedHashSet<>();
         List<String> pending = new ArrayList<>(List.of(unitId));
         while (!pending.isEmpty()) {
             String current = pending.removeLast();
             if (!scope.add(current)) continue;
             Unit unit = units.get(current);
-            if (unit != null) pending.addAll(unit.childUnitIds());
+            if (unit == null) continue;
+            pending.addAll(unit.childUnitIds());
+            goals.addAll(unit.preparationGoalIds());
         }
-        Set<String> atoms = new LinkedHashSet<>();
-        owners.forEach((goal, target) -> { if (scope.contains(target.owner())) atoms.add(goal); });
-        return atoms;
+        owners.forEach((goal, target) -> { if (scope.contains(target.owner())) goals.add(goal); });
+        return goals;
     }
 
     private static List<Object> comparable(Unit unit) {

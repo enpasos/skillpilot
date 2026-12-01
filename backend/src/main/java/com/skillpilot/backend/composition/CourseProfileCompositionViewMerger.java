@@ -72,7 +72,7 @@ public final class CourseProfileCompositionViewMerger {
             Map<String, List<String>> canonicalChildren) {
         // A declared learning unit (view format 1.4) is one unit with one id in the merged tree. Where one profile
         // makes it an extension and the other a regular part, it is regular: no stored choice can remove it.
-        sourceRoots = unifyDeclaredUnits(sourceRoots);
+        sourceRoots = unifyDeclaredUnits(sourceRoots, canonicalChildren);
         // A legacy profile can still use the same structural ID for a regular
         // placement. Keep that occurrence distinct from a selectable block.
         Set<String> regularIds = new HashSet<>();
@@ -111,7 +111,8 @@ public final class CourseProfileCompositionViewMerger {
         return "structure".equals(node.get("kind")) && node.containsKey(CompositionViewUnits.DECLARATION);
     }
 
-    private static List<List<Map<String, Object>>> unifyDeclaredUnits(List<List<Map<String, Object>>> sourceRoots) {
+    private static List<List<Map<String, Object>>> unifyDeclaredUnits(List<List<Map<String, Object>>> sourceRoots,
+            Map<String, List<String>> canonicalChildren) {
         Map<String, Set<Object>> extensions = new HashMap<>();
         Map<String, Integer> regular = new HashMap<>();
         List<List<Map<String, Object>>> pending = new ArrayList<>(sourceRoots);
@@ -137,10 +138,15 @@ public final class CourseProfileCompositionViewMerger {
         Set<String> regularWins = new HashSet<>(regular.keySet());
         regularWins.retainAll(extensions.keySet());
         if (regularWins.isEmpty()) return sourceRoots;
-        // Regular wins only where the elective placement adds nothing: its content would otherwise enter the merged base.
+        // Regular wins only where the elective placement adds nothing, a preparation included: its content would
+        // otherwise enter the merged base. The placements are compared by their atoms, as the family rule does.
         for (String id : regularWins) {
             Set<String> elective = new HashSet<>(), regularGoals = new HashSet<>();
-            sourceRoots.forEach(roots -> collectUnitGoals(roots, id, elective, regularGoals));
+            for (var roots : sourceRoots) {
+                Boolean electiveHere = electivePlacement(roots, id);
+                if (electiveHere == null) continue;
+                (electiveHere ? elective : regularGoals).addAll(CompositionViewUnits.unitScope(roots, id, canonicalChildren));
+            }
             elective.removeAll(regularGoals);
             if (!elective.isEmpty()) {
                 throw new IllegalStateException("Declared learning unit " + id + " is elective in one profile with goals the regular"
@@ -150,22 +156,15 @@ public final class CourseProfileCompositionViewMerger {
         return sourceRoots.stream().map(roots -> withoutExtension(roots, regularWins)).toList();
     }
 
-    private static void collectUnitGoals(List<Map<String, Object>> nodes, String id, Set<String> elective, Set<String> regular) {
+    /** Whether one profile declares the unit as an extension, as a regular part, or not at all ({@code null}). */
+    private static Boolean electivePlacement(List<Map<String, Object>> nodes, String id) {
         for (var node : nodes) {
             if (!"structure".equals(node.get("kind"))) continue;
-            if (declaresUnit(node) && id.equals(text(node.get("id")))) {
-                collectGoals(nodeMaps(node.get("children")), node.containsKey("extension") ? elective : regular);
-            } else {
-                collectUnitGoals(nodeMaps(node.get("children")), id, elective, regular);
-            }
+            if (declaresUnit(node) && id.equals(text(node.get("id")))) return node.containsKey("extension");
+            Boolean nested = electivePlacement(nodeMaps(node.get("children")), id);
+            if (nested != null) return nested;
         }
-    }
-
-    private static void collectGoals(List<Map<String, Object>> nodes, Set<String> goals) {
-        for (var node : nodes) {
-            if ("structure".equals(node.get("kind"))) collectGoals(nodeMaps(node.get("children")), goals);
-            else if (node.get("goalId") instanceof String goal && !"prerequisiteOnly".equals(node.get("projectionRole"))) goals.add(goal);
-        }
+        return null;
     }
 
     private static List<Map<String, Object>> withoutExtension(List<Map<String, Object>> nodes, Set<String> ids) {
