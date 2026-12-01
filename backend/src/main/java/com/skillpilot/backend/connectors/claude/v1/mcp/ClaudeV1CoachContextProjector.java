@@ -289,6 +289,11 @@ public class ClaudeV1CoachContextProjector {
         return CoachUnitProjection.projectCardStep(facts, stateVersion);
     }
 
+    /** The unit and card projection shared with the ChatGPT lane, including the start of its card check. */
+    CoachUnitProjection unitProjection() {
+        return unitProjection;
+    }
+
     /**
      * Projects the authoritative backend text, learning capabilities and explicitly assigned unit results.
      *

@@ -234,7 +234,15 @@ final class OpenAiDialogReplayReviewFixtures {
 
         void configureMemory() {
             String learner = OpenAiDialogReplayFixture.LEARNER_ID;
-            when(fixture.coachTools.startMemoryPractice(eq(learner), eq("de"), any())).thenAnswer(invocation -> practice());
+            when(fixture.coachTools.startMemoryPractice(eq(learner), eq("de"), any())).thenAnswer(invocation -> {
+                // Like the service both lanes share (issue #230): unit practice only in the current card context.
+                com.skillpilot.backend.api.MemoryPracticeStartRequest request = invocation.getArgument(2);
+                if (request.practiceScopeId() != null && !request.practiceScopeId().equals(cardStep().practiceScopeId())) {
+                    throw new org.springframework.web.server.ResponseStatusException(
+                            org.springframework.http.HttpStatus.CONFLICT, "No flashcard practice is offered for this unit.");
+                }
+                return practice();
+            });
             when(fixture.coachTools.reviewMemoryPracticeCard(eq(learner), eq("de"), any())).thenAnswer(invocation -> {
                 MemoryPracticeReviewRequest request = invocation.getArgument(2);
                 if (!MEMORY_ID.equals(request.goalId()) || cards.stream().noneMatch(card -> card.cardId().equals(request.cardId()))) {
@@ -247,7 +255,7 @@ final class OpenAiDialogReplayReviewFixtures {
                 return practice();
             });
             when(fixture.coachTools.getCardStepFacts(learner, "de")).thenAnswer(invocation -> cardStep());
-            when(fixture.coachTools.startVerifiedRecallUnitCheck(learner, "de"))
+            when(fixture.coachTools.startVerifiedRecallUnitCheck(eq(learner), eq("de"), any()))
                     .thenAnswer(invocation -> new UnitCheckStart(MEMORY_ID, UNIT_SCOPE, recallPrompt(learner)));
             when(fixture.coachTools.getVerifiedRecallAnswersBatch(eq(learner), eq("de"), any(), eq(UNIT_SCOPE))).thenAnswer(invocation -> {
                 VerifiedRecallBatchAnswerRequest request = invocation.getArgument(2);

@@ -1607,14 +1607,10 @@ public final class OpenAiDeV1McpContractAdapter {
                             "Flashcard learning is available only for the confirmed active memory goal."),
                     metadata);
         }
-        if (practiceScopeId != null) {
-            requireUnitCardNavigation(rawState);
-            var facts = unitProjection.cardStepFacts(skillpilotId, communicationLanguage(metadata));
-            if (!practiceScopeId.equals(facts.practiceScopeId()) || !goalId.equals(facts.practiceGoalId())) {
-                throw new ResponseStatusException(HttpStatus.CONFLICT,
-                        "Flashcard practice is not offered for this deck and unit in the current card step.");
-            }
-        }
+        // Unit practice starts in the service the Claude lane shares (issue #230): it accepts every deck of the
+        // current card context that a unit activity or the card step publishes and refuses it while an exam,
+        // a deck goal or a completion route owns navigation.
+        if (practiceScopeId != null) requireUnitCardNavigation(rawState);
         MemoryPracticeResponse response = coachTools.startMemoryPractice(
                 skillpilotId,
                 communicationLanguage(metadata),
@@ -2800,19 +2796,9 @@ public final class OpenAiDeV1McpContractAdapter {
                     ? metadata.verifiedRecallBatchSize() : 10;
             response = coachTools.startVerifiedRecallBatch(skillpilotId, language, activeGoal.id(), batchSize);
         } else {
-            requireUnitCardNavigation(state);
-            var facts = unitProjection.cardStepFacts(skillpilotId, language);
-            if (facts.practiceScopeId() == null || facts.checkGoalId() == null
-                    || (practiceScopeId != null && !practiceScopeId.equals(facts.practiceScopeId()))) {
-                throw new ResponseStatusException(HttpStatus.CONFLICT,
-                        "Verified Recall requires an active memory goal or the current published unit check.");
-            }
-            UnitCheckStart unit = coachTools.startVerifiedRecallUnitCheck(skillpilotId, language);
-            if (unit == null || !facts.practiceScopeId().equals(unit.practiceScopeId())
-                    || !facts.checkGoalId().equals(unit.goalId()) || unit.prompt() == null
-                    || !unit.goalId().equals(unit.prompt().goalId())) {
-                throw new ResponseStatusException(HttpStatus.CONFLICT, "The current unit check has changed.");
-            }
+            // The start shared with the Claude lane (issue #230): the service refuses the check while an exam,
+            // a deck goal or a completion route owns navigation and starts only the published unit's check.
+            UnitCheckStart unit = unitProjection.startUnitCheck(skillpilotId, language, practiceScopeId);
             response = unit.prompt();
             practiceScopeId = unit.practiceScopeId();
         }
@@ -3246,14 +3232,11 @@ public final class OpenAiDeV1McpContractAdapter {
                     state.levelCompletion(), CompletionRouteChoices.OPENAI.page(state.levelCompletion(), completionLanguage(metadata), pageNumber));
         }
         var facts = route ? null : unitProjection.cardStepFacts(skillpilotId, language);
+        // The shared projection binds the check to its unit and revision in every lane (issue #230).
         Map<String, Object> cards = CoachUnitProjection.projectCardStep(facts, version);
         Set<String> tools = new LinkedHashSet<>(context.nextAllowedTools());
         if (cards.containsKey("practiceAction")) tools.add(START_MEMORY_PRACTICE);
-        if (cards.containsKey("checkAction")) {
-            cards.put("checkAction", Map.of("tool", START_RECALL, "arguments",
-                    Map.of("practiceScopeId", facts.practiceScopeId(), EXPECTED_STATE_VERSION, version)));
-            tools.add(START_RECALL);
-        }
+        if (cards.containsKey("checkAction")) tools.add(START_RECALL);
         return context.withUnits(focused ? null : detail, focused ? detail : null, cards, List.copyOf(tools));
     }
 
