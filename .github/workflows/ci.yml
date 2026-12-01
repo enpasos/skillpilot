@@ -2,53 +2,31 @@ name: CI
 
 on:
   workflow_dispatch:
-
+  schedule:
+    - cron: '11 2 * * *'
   push:
-    branches: [ main ]
-    paths:
-      - '**'
-      - '!README.md'
-      - '!AGENTS.md'
-      - '!docs/**'
-      - 'docs/qa-ci/status/**'
-      - 'docs/dev/assessment-gated-completion-implementation-plan.md'
-      - 'docs/concept/skill-graph/examples/**'
-      - 'docs/legal/ai-transparency-inventory.json'
-      - '!sandbox/**'
-      - '!tmp/**'
+    branches: [main]
   pull_request:
-    branches: [ main ]
-    # A draft receives the quick tier only. Marking it ready starts the complete
-    # check for that head, so a mergeable pull request always carries one.
-    types: [ opened, synchronize, reopened, ready_for_review ]
-    paths:
-      - '**'
-      - '!README.md'
-      - '!AGENTS.md'
-      - '!docs/**'
-      - 'docs/qa-ci/status/**'
-      - 'docs/dev/assessment-gated-completion-implementation-plan.md'
-      - 'docs/concept/skill-graph/examples/**'
-      - 'docs/legal/ai-transparency-inventory.json'
-      - '!sandbox/**'
-      - '!tmp/**'
+    branches: [main]
+    types: [opened, synchronize, reopened, ready_for_review, edited]
 
 permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
-  cancel-in-progress: true
+  group: CI-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-# Two tiers (see docs/qa-ci/ci.md):
-# - Quick tier, on every run including draft pull requests: the four small
-#   contract jobs plus early repeats of lint, type-check, graph and schema
-#   validation and a backend compile. It never replaces a complete check.
-# - Complete check, on pushes to main, manual runs and pull requests that are
-#   not drafts: every other job. These jobs carry the same `if` condition and
-#   run in parallel; together they contain every check.
 jobs:
+  route:
+    uses: ./.github/workflows/ci-route.yml
+
+  focus:
+    uses: ./.github/workflows/ci-focus.yml
+
   action-regression-ci:
+    needs: route
+    if: ${{ needs.route.outputs.quick == 'true' || contains(fromJSON(needs.route.outputs.extras), 'action-regression-ci') }}
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -159,6 +137,8 @@ jobs:
           node --test scripts/verify_gemini_skill_download.test.mjs
 
   openai-mcp-app-ci:
+    needs: route
+    if: ${{ needs.route.outputs.quick == 'true' || contains(fromJSON(needs.route.outputs.extras), 'openai-mcp-app-ci') }}
     name: OpenAI MCP Apps CI
     runs-on: ubuntu-latest
     steps:
@@ -261,6 +241,8 @@ jobs:
           retention-days: 14
 
   claude-connector-v1-ci:
+    needs: route
+    continue-on-error: ${{ github.event_name == 'pull_request' && vars.HESSEN_FOCUS_CI_ENABLED != 'true' && needs.route.outputs.quick != 'true' }}
     name: Claude Connector V1 CI
     runs-on: ubuntu-latest
     steps:
@@ -316,6 +298,8 @@ jobs:
           node scripts/check_claude_connector_v1_release.mjs
 
   openai-v1-public-edge-ci:
+    needs: route
+    if: ${{ needs.route.outputs.quick == 'true' || contains(fromJSON(needs.route.outputs.extras), 'openai-v1-public-edge-ci') }}
     name: OpenAI MCP V1 public edge CI
     runs-on: ubuntu-latest
     steps:
@@ -338,6 +322,8 @@ jobs:
         run: ./scripts/verify_openai_v1_mtls_edge.sh --static
 
   quick-checks:
+    needs: route
+    if: ${{ needs.route.outputs.quick == 'true' || contains(fromJSON(needs.route.outputs.extras), 'quick-checks') }}
     name: Quick checks
     runs-on: ubuntu-24.04
     env: &semantic_route_policy_environment
@@ -444,6 +430,8 @@ jobs:
         run: cd .. && python scripts/validate_schemas.py
 
   backend-quick-checks:
+    needs: route
+    if: ${{ needs.route.outputs.quick == 'true' || contains(fromJSON(needs.route.outputs.extras), 'backend-quick-checks') }}
     name: Backend quick checks
     runs-on: ubuntu-latest
     defaults:
@@ -497,8 +485,9 @@ jobs:
         run: python3 -B ../scripts/run_backend_ci.py --compile-only
 
   goal-book-publication:
+    needs: route
+    if: ${{ needs.route.outputs.complete == 'true' || contains(fromJSON(needs.route.outputs.extras), 'goal-book-publication') }}
     name: Learning-goal book build
-    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
     runs-on: ubuntu-24.04
     defaults:
       run:
@@ -550,9 +539,9 @@ jobs:
           retention-days: 3
 
   frontend-ci:
+    needs: [route, goal-book-publication]
+    if: ${{ needs.route.outputs.complete == 'true' || contains(fromJSON(needs.route.outputs.extras), 'frontend-ci') }}
     name: Application frontend CI
-    needs: goal-book-publication
-    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
     runs-on: ubuntu-24.04
     defaults:
       run:
@@ -701,9 +690,9 @@ jobs:
             npm run demo -- verify-recording --scenario scenarios/example.yaml
 
   goal-book-contracts:
+    needs: [route, goal-book-publication]
+    if: ${{ needs.route.outputs.complete == 'true' || contains(fromJSON(needs.route.outputs.extras), 'goal-book-contracts') }}
     name: Learning-goal book contracts
-    needs: goal-book-publication
-    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
     runs-on: ubuntu-24.04
     defaults:
       run:
@@ -736,8 +725,9 @@ jobs:
         run: npm run test:goal-book-pipeline
 
   graph-validation:
+    needs: route
+    if: ${{ needs.route.outputs.complete == 'true' || contains(fromJSON(needs.route.outputs.extras), 'graph-validation') }}
     name: Curriculum CI
-    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
     runs-on: ubuntu-24.04
     env: *semantic_route_policy_environment
     defaults:
@@ -871,8 +861,9 @@ jobs:
           test -z "$(git ls-files --others --exclude-standard -- ../docs/qa-ci/status)"
 
   curriculum-assessment-proofs:
+    needs: route
+    if: ${{ needs.route.outputs.complete == 'true' || contains(fromJSON(needs.route.outputs.extras), 'curriculum-assessment-proofs') }}
     name: Skill-graph and assessment proofs
-    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
     runs-on: ubuntu-24.04
     env: *semantic_route_policy_environment
     defaults:
@@ -939,9 +930,9 @@ jobs:
         run: npm run test:learner-facing-composition-labels
 
   curriculum-integrated-build:
+    needs: [route, goal-book-publication]
+    if: ${{ needs.route.outputs.complete == 'true' || contains(fromJSON(needs.route.outputs.extras), 'curriculum-integrated-build') }}
     name: Curriculum integrated build
-    needs: goal-book-publication
-    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
     runs-on: ubuntu-24.04
     defaults:
       run:
@@ -987,8 +978,9 @@ jobs:
         run: npm run check:goal-source-rationales:build-artifact
 
   curriculum-package-contracts:
+    needs: route
+    if: ${{ needs.route.outputs.complete == 'true' || contains(fromJSON(needs.route.outputs.extras), 'curriculum-package-contracts') }}
     name: Curriculum package contracts
-    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
     runs-on: ubuntu-24.04
     defaults:
       run:
@@ -1092,14 +1084,16 @@ jobs:
         run: cd .. && python scripts/validate_bavaria_gymnasium_legacy_refs.py
 
   backend-assessment-specialized:
-    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
+    needs: route
+    if: ${{ needs.route.outputs.complete == 'true' || contains(fromJSON(needs.route.outputs.extras), 'backend-and-postgres') || contains(fromJSON(needs.route.outputs.extras), 'backend-ci') }}
     uses: ./.github/workflows/assessment-completion.yml
     with:
       specialized_only: true
 
   backend-ci:
+    needs: route
+    if: ${{ needs.route.outputs.complete == 'true' || contains(fromJSON(needs.route.outputs.extras), 'backend-ci') }}
     name: ${{ matrix.partition == 'remainder' && 'backend-ci' || 'Backend assessment tests' }}
-    if: ${{ github.event_name != 'pull_request' || !github.event.pull_request.draft }}
     strategy:
       fail-fast: false
       matrix:
@@ -1181,3 +1175,138 @@ jobs:
         run: |
           node scripts/claude_direct_install_beta_release.mjs verify
           node scripts/claude_direct_install_beta_release.mjs verify --publication-root backend/build/resources/main/claude-plugin-publication
+
+  assessment-authoring:
+    needs: route
+    if: ${{ github.event_name == 'push' || github.event_name == 'schedule' || needs.route.outputs.all_extras == 'true' || contains(fromJSON(needs.route.outputs.extras), 'authoring-and-ui') }}
+    uses: ./.github/workflows/assessment-completion.yml
+    with:
+      authoring_only: true
+
+  suite-canonical-chemistry-evidence-watch:
+    if: ${{ github.event_name == 'push' || github.event_name == 'schedule' }}
+    uses: ./.github/workflows/canonical_chemistry_evidence_watch.yml
+
+  suite-canonical-physics-evidence-watch:
+    if: ${{ github.event_name == 'push' || github.event_name == 'schedule' }}
+    uses: ./.github/workflows/canonical_physics_evidence_watch.yml
+
+  suite-claude-marketplace:
+    if: ${{ github.event_name == 'push' || github.event_name == 'schedule' }}
+    uses: ./.github/workflows/claude-marketplace.yml
+
+  suite-claude-support-synthetic:
+    if: ${{ github.event_name == 'push' || github.event_name == 'schedule' }}
+    uses: ./.github/workflows/claude-support-synthetic.yml
+
+  suite-docs-checks:
+    if: ${{ github.event_name == 'push' || github.event_name == 'schedule' }}
+    uses: ./.github/workflows/docs_checks.yml
+
+  suite-gemini-integration:
+    if: ${{ github.event_name == 'push' || github.event_name == 'schedule' }}
+    uses: ./.github/workflows/gemini-integration.yml
+
+  suite-gemini-poc:
+    if: ${{ github.event_name == 'push' || github.event_name == 'schedule' }}
+    uses: ./.github/workflows/gemini-poc.yml
+
+  suite-oauth-client-authentication:
+    if: ${{ github.event_name == 'push' || github.event_name == 'schedule' }}
+    uses: ./.github/workflows/oauth-client-authentication.yml
+
+  suite-owl-ci:
+    needs: route
+    if: ${{ github.event_name == 'push' || github.event_name == 'schedule' || needs.route.outputs.all_extras == 'true' || contains(fromJSON(needs.route.outputs.extras), 'package-ci') || contains(fromJSON(needs.route.outputs.extras), 'fwu-owl-ci') || contains(fromJSON(needs.route.outputs.extras), 'subject-export-release-gate') }}
+    uses: ./.github/workflows/owl-ci.yml
+    with:
+      extras: ${{ github.event_name == 'pull_request' && needs.route.outputs.extras || '["*"]' }}
+
+  focus-report:
+    name: Focus duration and results
+    needs: [focus, claude-connector-v1-ci]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    permissions:
+      actions: read
+    steps:
+      - name: Summarize actual focus jobs for this attempt
+        env:
+          GH_TOKEN: ${{ github.token }}
+          MODE: ${{ github.event_name == 'pull_request' && vars.HESSEN_FOCUS_CI_ENABLED != 'true' && 'shadow' || 'active' }}
+        run: |
+          if ! gh api --paginate --slurp "repos/$GITHUB_REPOSITORY/actions/runs/$GITHUB_RUN_ID/attempts/$GITHUB_RUN_ATTEMPT/jobs?per_page=100" > "$RUNNER_TEMP/ci-job-times.json"; then
+            echo "Focus ($MODE) · timing unavailable for this attempt." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          python3 - <<'PYTIME'
+          import json, os
+          from datetime import datetime
+          from pathlib import Path
+
+          job_pages = json.loads((Path(os.environ['RUNNER_TEMP']) / 'ci-job-times.json').read_text())
+          jobs = [job for page in job_pages for job in page['jobs']
+                  if 'Focus · ' in job['name'] or job['name'] == 'Claude Connector V1 CI']
+          def timestamp(job, field):
+              return datetime.fromisoformat(job[field].replace('Z', '+00:00'))
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
+              print(f"## Focus ({os.environ['MODE']})", file=out)
+              print("| Job | Result | Seconds |\n|---|---|---:|", file=out)
+              for job in jobs:
+                  duration = int((timestamp(job, 'completed_at') - timestamp(job, 'started_at')).total_seconds()) if job['completed_at'] else '—'
+                  failed = any(step['conclusion'] == 'failure' for step in job.get('steps', []))
+                  print(f"| {job['name']} | {'failure' if failed else job['conclusion']} | {duration} |", file=out)
+              if len(jobs) == 6 and all(job['started_at'] and job['completed_at'] for job in jobs):
+                  elapsed = max(timestamp(job, 'completed_at') for job in jobs) - min(timestamp(job, 'started_at') for job in jobs)
+                  print(f"\nFirst focus job start to last finish: **{int(elapsed.total_seconds())} seconds** (target < 900).", file=out)
+              else:
+                  print("\nThe full set of timestamps is unavailable for this attempt.", file=out)
+          PYTIME
+
+  full-report:
+    name: Full main report
+    needs:
+      - route
+      - focus
+      - action-regression-ci
+      - openai-mcp-app-ci
+      - claude-connector-v1-ci
+      - openai-v1-public-edge-ci
+      - quick-checks
+      - backend-quick-checks
+      - goal-book-publication
+      - frontend-ci
+      - goal-book-contracts
+      - graph-validation
+      - curriculum-assessment-proofs
+      - curriculum-integrated-build
+      - curriculum-package-contracts
+      - backend-assessment-specialized
+      - backend-ci
+      - assessment-authoring
+      - suite-canonical-chemistry-evidence-watch
+      - suite-canonical-physics-evidence-watch
+      - suite-claude-marketplace
+      - suite-claude-support-synthetic
+      - suite-docs-checks
+      - suite-gemini-integration
+      - suite-gemini-poc
+      - suite-oauth-client-authentication
+      - suite-owl-ci
+    if: ${{ always() && (github.event_name == 'push' || github.event_name == 'schedule') }}
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Report every suite and surface missing or failed checks
+        env:
+          RESULTS: ${{ toJSON(needs) }}
+        shell: python
+        run: |
+          import json, os
+          results = json.loads(os.environ['RESULTS'])
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as out:
+              print(f"## Full main CI · `{os.environ['GITHUB_SHA']}`", file=out)
+              print("| Job | Result |\n|---|---|", file=out)
+              for name, job in sorted(results.items()):
+                  print(f"| {name} | {job['result']} |", file=out)
+          if any(job['result'] != 'success' for job in results.values()):
+              raise SystemExit("Full main CI contains a failed, cancelled or skipped suite.")

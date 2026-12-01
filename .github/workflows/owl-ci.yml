@@ -1,6 +1,12 @@
 name: Optional Package CI
 
 on:
+  workflow_call:
+    inputs:
+      extras:
+        description: Selected optional package checks on an active pull request.
+        type: string
+        default: '["*"]'
   workflow_dispatch:
     inputs:
       audit_source_links:
@@ -13,18 +19,17 @@ on:
         required: false
         default: false
         type: boolean
-  schedule:
-    - cron: '17 3 * * 1'
 
 permissions:
   contents: read
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.ref }}
+  group: owl-ci-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: true
 
 jobs:
   package-ci:
+    if: ${{ github.event_name != 'pull_request' || contains(fromJSON(inputs.extras), '*') || contains(fromJSON(inputs.extras), 'package-ci') }}
     name: Full standalone JSON package CI
     runs-on: ubuntu-24.04
     env:
@@ -97,6 +102,7 @@ jobs:
             tmp/curriculum-release-model/package-consumer-smoke/evidence-bundle/
 
   fwu-owl-ci:
+    if: ${{ github.event_name != 'pull_request' || contains(fromJSON(inputs.extras), '*') || contains(fromJSON(inputs.extras), 'fwu-owl-ci') }}
     name: FWU-OWL and roundtrip CI
     runs-on: ubuntu-latest
     env:
@@ -193,6 +199,7 @@ jobs:
             tmp/roundtrip/mem-fwu/skillpilot-de-gymnasium-mathematik-v0.1.0/slim/semantic-reconstructed/semantic-reconstruction-report.md
 
   subject-export-release-gate:
+    if: ${{ github.event_name != 'pull_request' || contains(fromJSON(inputs.extras), '*') || contains(fromJSON(inputs.extras), 'subject-export-release-gate') }}
     name: Full subject export release gate
     runs-on: ubuntu-latest
     defaults:

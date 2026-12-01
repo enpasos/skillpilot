@@ -3,6 +3,10 @@ name: Assessment completion
 on:
   workflow_call:
     inputs:
+      authoring_only:
+        description: Run the authoring and UI checks inside the full or path-selected CI report.
+        type: boolean
+        default: false
       specialized_only:
         description: Run just the PostgreSQL and backend browser tests for complete CI.
         type: boolean
@@ -14,23 +18,7 @@ on:
         type: boolean
         default: false
   pull_request:
-    paths:
-      - 'backend/**'
-      - 'app/**'
-      - 'curricula/**'
-      - 'contracts/assessment-completion/**'
-      - 'contracts/curriculum-package/**'
-      - 'scripts/*curriculum_package*'
-      - 'scripts/*completion*'
-      - 'docs/dev/assessment-gated-completion-implementation-plan.md'
-      - '.github/workflows/assessment-completion.yml'
-      - '.github/actions/postgres-service/**'
-      - '.github/actions/ubuntu-apt/**'
-      - '.java-version'
-      - '.corretto-version'
-      - '.nvmrc'
-  push:
-    branches: [main]
+    types: [opened, synchronize, reopened, edited]
     paths:
       - 'backend/**'
       - 'app/**'
@@ -51,12 +39,12 @@ permissions:
   contents: read
 
 concurrency:
-  group: assessment-completion-${{ inputs.specialized_only && 'specialized' || 'standalone' }}-${{ github.event_name }}-${{ github.ref }}
+  group: assessment-completion-${{ inputs.specialized_only && 'specialized' || inputs.authoring_only && 'authoring' || 'standalone' }}-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
   cancel-in-progress: true
 
 jobs:
   authoring-and-ui:
-    if: ${{ !inputs.specialized_only }}
+    if: ${{ inputs.authoring_only || (!inputs.specialized_only && (github.base_ref != 'main' || vars.HESSEN_FOCUS_CI_ENABLED != 'true')) }}
     name: Completion profiles, shared fixtures and Cockpit
     runs-on: ubuntu-24.04
     timeout-minutes: 20
@@ -126,8 +114,9 @@ jobs:
     # On complete main CI this lane is called by ci.yml in the same run.
     # Draft, non-main PR, and explicit standalone runs retain all assessment tests.
     if: >-
-      ${{ inputs.specialized_only || github.event_name == 'workflow_dispatch' ||
-          (github.event_name == 'pull_request' && (github.base_ref != 'main' || github.event.pull_request.draft)) }}
+      ${{ inputs.specialized_only || (!inputs.authoring_only && (github.event_name == 'workflow_dispatch' ||
+          (github.event_name == 'pull_request' && (github.base_ref != 'main' ||
+          (github.event.pull_request.draft && vars.HESSEN_FOCUS_CI_ENABLED != 'true'))))) }}
     name: Completion core, HTTP browser, sessions and PostgreSQL snapshots
     runs-on: ubuntu-24.04
     timeout-minutes: 40
@@ -234,7 +223,7 @@ jobs:
 
   benchmark:
     name: Optional completion performance measurements
-    if: ${{ !inputs.specialized_only && github.event_name == 'workflow_dispatch' && inputs.benchmark }}
+    if: ${{ !inputs.specialized_only && !inputs.authoring_only && github.event_name == 'workflow_dispatch' && inputs.benchmark }}
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

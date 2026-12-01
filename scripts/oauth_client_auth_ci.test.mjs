@@ -53,9 +53,13 @@ const requiredProviderSuites = [
 ]
 
 test('OAuth security is repeatable without production credentials or paid host calls', () => {
-  for (const trigger of ['workflow_dispatch:', 'schedule:', 'pull_request:', 'push:']) {
+  for (const trigger of ['workflow_dispatch:', 'pull_request:', 'workflow_call:']) {
     assert.ok(workflow.includes(trigger), `Missing trigger ${trigger}`)
   }
+  const ci = readFileSync(new URL('../.github/workflows/ci.yml', import.meta.url), 'utf8')
+  const call = ci.match(/^  suite-oauth-client-authentication:\n((?: {4}[^\n]*\n)+)/mu)?.[1]
+  assert.ok(call?.includes('uses: ./.github/workflows/oauth-client-authentication.yml'))
+  assert.ok(call.includes("github.event_name == 'push' || github.event_name == 'schedule'"))
   assert.match(workflow, /contents: read/u)
   assert.doesNotMatch(workflow, /pull_request_target|continue-on-error|secrets\.|OPENAI_API_KEY|OPENAI_EVAL_API_KEY/u)
   assert.match(workflow, /node --test scripts\/oauth_client_auth_ci\.test\.mjs/u)
@@ -65,32 +69,11 @@ test('OAuth security is repeatable without production credentials or paid host c
     'Scheduled local CI must not demand unperformed real-host acceptance or deploy a profile')
 })
 
-test('OAuth concurrency separates trigger events while superseding older runs for the same event and ref', () => {
+test('OAuth checks supersede an older PR head and keep a separate result for every full main run', () => {
   const concurrency = workflow.match(/^concurrency:\n((?: {2}[^\n]*\n)+)/mu)?.[1]
-  assert.ok(concurrency, 'Missing workflow concurrency policy')
+  assert.ok(concurrency, 'Missing OAuth workflow concurrency policy')
   assert.match(concurrency, /^ {2}cancel-in-progress: true$/mu)
-  const group = concurrency.match(/^ {2}group: (.+)$/mu)?.[1]
-  assert.ok(group, 'Missing workflow concurrency group')
-  const groupFor = (eventName, ref, sha) => {
-    const context = { event_name: eventName, ref, sha }
-    const resolved = group.replace(/\$\{\{\s*github\.(\w+)\s*\}\}/gu, (_, key) => {
-      assert.ok(Object.hasOwn(context, key), `Unsupported concurrency context github.${key}`)
-      return context[key]
-    })
-    assert.doesNotMatch(resolved, /\$\{\{/u, 'Unsupported concurrency expression')
-    return resolved
-  }
-  const ref = 'refs/heads/main'
-  const sha = 'a'.repeat(40)
-  const events = ['push', 'schedule', 'workflow_dispatch', 'pull_request']
-  assert.equal(new Set(events.map(event => groupFor(event, ref, sha))).size, events.length,
-    'Different trigger events must not cancel each other on the same ref and revision')
-  for (const event of events) {
-    assert.equal(groupFor(event, ref, sha), groupFor(event, ref, 'b'.repeat(40)),
-      'A newer revision must supersede older runs for the same event and ref')
-    assert.notEqual(groupFor(event, ref, sha), groupFor(event, 'refs/heads/other', sha),
-      'Runs for different refs must remain independent')
-  }
+  assert.ok(concurrency.includes("group: oauth-client-authentication-${{ github.event_name }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}"))
 })
 
 test('Claude revocation checkout contains its safety dependencies without curriculum assets', () => {
@@ -173,7 +156,7 @@ test('OAuth security covers both providers and requires the real PostgreSQL lane
   assert.match(workflow, /Require executed provider-security evidence without skipped tests\n        if: always\(\)/u)
   assert.equal(workflow.match(/if-no-files-found: error/gu)?.length, 2)
   assert.equal(workflow.match(/< \.corretto-version/gu)?.length, 2)
-  assert.equal(workflow.match(/- '\.corretto-version'/gu)?.length, 2)
+  assert.match(workflow, /^ {6}- '\.corretto-version'$/mu)
   for (const suite of requiredProviderSuites) {
     assert.ok(providerGuard?.includes(`'${suite}'`), `Missing mandatory provider evidence ${suite}`)
     assert.ok(existsSync(new URL(`../backend/src/test/java/${suite.replaceAll('.', '/')}.java`, import.meta.url)),
@@ -191,7 +174,7 @@ test('OAuth provider security installs Chromium and requires the live consent br
   const execution = job.slice(invocation, job.indexOf('      - name: Require executed provider-security evidence'))
   assert.match(execution, /\.\/gradlew test --rerun --console=plain/u)
   assert.match(execution, /--tests 'com\.skillpilot\.backend\.openai\.de\.oauth\.\*Test'/u)
-  assert.equal(workflow.match(/'scripts\/openai_portal_consent_browser\.mjs'/gu)?.length, 2)
+  assert.match(workflow, /^ {6}- 'scripts\/openai_portal_consent_browser\.mjs'$/mu)
 })
 
 function runReportGuard(guard, xmlBySuite) {

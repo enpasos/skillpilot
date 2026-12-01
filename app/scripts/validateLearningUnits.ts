@@ -6,7 +6,7 @@
  * unchanged validator runs per view, per merged pair of course profiles and per
  * stored extension choice, R4 counting the view's targets (lib/viewLearningUnits.ts).
  *
- *   tsx scripts/validateLearningUnits.ts
+ *   tsx scripts/validateLearningUnits.ts [--root <landscape-id> ...]
  *   tsx scripts/validateLearningUnits.ts --offered tmp/learning-units/offered-membership.json
  *   tsx scripts/validateLearningUnits.ts --views <directory of *.view.json>
  *
@@ -42,14 +42,19 @@ function viewFiles(directory: string): string[] {
   }).sort()
 }
 
-interface Options { canonical: string; offered?: string; views: string }
+interface Options { canonical: string; offered?: string; views: string; roots: Set<string> }
 function parseArgs(args: string[]): Options {
-  const options: Options = { canonical: 'curricula/DE/Gymnasium/canonical', views: 'curricula/DE/Gymnasium/composition-views' }
+  const options: Options = {
+    canonical: 'curricula/DE/Gymnasium/canonical', views: 'curricula/DE/Gymnasium/composition-views', roots: new Set(),
+  }
   for (let index = 0; index < args.length; index++) {
     const flag = args[index], value = args[index + 1]
-    if (!['--canonical', '--offered', '--views'].includes(flag)) throw new Error(`Unknown argument: ${flag}`)
+    if (!['--canonical', '--offered', '--views', '--root'].includes(flag)) throw new Error(`Unknown argument: ${flag}`)
     if (!value || value.startsWith('--')) throw new Error(`${flag} requires a value`)
-    options[flag.slice(2) as keyof Options] = value
+    if (flag === '--root') options.roots.add(value)
+    else if (flag === '--canonical') options.canonical = value
+    else if (flag === '--views') options.views = value
+    else options.offered = value
     index++
   }
   return options
@@ -76,7 +81,7 @@ async function offeredClasses(path: string): Promise<OfferedMembershipClass[]> {
 
 async function main(): Promise<number> {
   let landscapes: UnitGraphLandscape[], graph: UnitGraph, offered: OfferedMembershipClass[] | undefined
-  let views: Record<string, unknown>[]
+  let views: Record<string, unknown>[], allLandscapes: UnitGraphLandscape[]
   try {
     const options = parseArgs(process.argv.slice(2))
     views = viewFiles(resolve(root, options.views)).map((path) => JSON.parse(readFileSync(path, 'utf8')) as Record<string, unknown>)
@@ -85,7 +90,18 @@ async function main(): Promise<number> {
       .filter((value): value is UnitGraphLandscape => typeof value.landscapeId === 'string' && Array.isArray(value.goals))
     if (landscapes.length === 0) throw new Error(`No canonical landscape under ${options.canonical}`)
     graph = new UnitGraph(landscapes)
+    allLandscapes = landscapes
     if (options.offered) offered = await offeredClasses(options.offered)
+    if (options.roots.size) {
+      // Retain every catalog in the reference graph; restrict only the units being evaluated.
+      landscapes = landscapes.filter(landscape => options.roots.has(landscape.landscapeId))
+      for (const id of options.roots) {
+        if (!landscapes.some(landscape => landscape.landscapeId === id)) throw new Error(`Unknown root landscape: ${id}`)
+      }
+      offered = offered?.filter(membership => options.roots.has(membership.landscapeId))
+      // The views of the evaluated roots only; their canonical references still resolve in every catalog.
+      views = views.filter((view) => options.roots.has(String(view.landscapeId)))
+    }
   } catch (error) {
     console.error(`invalid-input: ${error instanceof Error ? error.message : String(error)}`)
     return 2
@@ -95,7 +111,7 @@ async function main(): Promise<number> {
     reviewRecordExists: (path) => existsSync(resolve(root, path)),
   })
   const findings: UnitFinding[] = [...result.findings, ...(offered ? validateOfferedScopes(result.catalogs, graph, offered) : [])]
-  const canonicalByLandscape = new Map(landscapes.map((landscape) => [landscape.landscapeId, landscape as unknown as SkillLandscape]))
+  const canonicalByLandscape = new Map(allLandscapes.map((landscape) => [landscape.landscapeId, landscape as unknown as SkillLandscape]))
   const viewCheck = checkViewLearningUnits(views, canonicalByLandscape, graph)
   for (const ledger of result.ledgers) {
     const open = ledger.unownedGoals

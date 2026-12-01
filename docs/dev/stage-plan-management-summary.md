@@ -37,6 +37,21 @@ Der Product Owner hat am 30. November 2026 entschieden, dass Einheiten zum hessi
 
 **Integration offen.** [PR #292](https://github.com/enpasos/skillpilot/pull/292).
 
+## 1. Dezember 2026, 05:29 MEZ – Kürzere CI, Schritt 2: die Fokusstufe im Schattenbetrieb
+
+Der Product Owner hat die zweistufige CI am 30. November 2026 begrüßt und die offenen Punkte freigegeben. Schritt 1 (#284) entfernte doppelte Backend-Läufe und verkleinerte Checkouts. Dieser Schritt baut die beiden Stufen, schaltet sie aber noch nicht scharf.
+
+**Was gebaut ist.**
+- **Fokusstufe** (`ci-focus.yml`): Mathematik und Physik in allen hessischen Sichten, der Kurs Lineare Algebra und deren Lernweg in Backend, Cockpit, Lernkarte, Lernzielbuch und Claude-Anbindung, bei jedem PR. Ziel: unter 15 Minuten.
+- **Pfadwahl** (`ci-route.yml`, `scripts/ci_route.py`): Ein anderes Land, Fach, ein weiterer Anbieter oder ein Paketvertrag bringt die zugehörigen Jobs in den PR; nicht eindeutig zuordenbare Änderungen lösen den Vollweg aus.
+- **Vollbericht auf `main`:** nach jedem Push und täglich um 02:11 UTC, mit den Spezialworkflows als aufgerufene Teile.
+
+**Schattenbetrieb.** Solange die Repository-Variable `HESSEN_FOCUS_CI_ENABLED` nicht `true` ist, laufen bei PRs dieselben Checks wie bisher, die Fokusstufe läuft nur daneben und misst. Erst der Product Owner setzt die Variable, nach Sichtung der Einzelliste (437 Schritte aus zehn Workflows, je Schritt der neue Platz). Danach blockieren 278 Schritte einen PR nur noch, wenn er ihre Pfade ändert; Fehler außerhalb des Fokus zeigt sonst der Vollbericht nach dem Merge oder der nächste Nachtlauf.
+
+**Nachweise.** Gebaut von Codex (Commit `e8bac8a3a2`, unverändert übernommen). Lokal bestehen `test_ci_route.py` (6 Tests) und die Workflow-Tests `ci_tiers`, `plugin_ci_workflows` und `oauth_client_auth_ci` (29 von 29); alle 16 Workflows sind gültiges YAML. Die Laufzeit der Fokusstufe auf GitHub misst erst der Schattenlauf.
+
+**Integration offen.** [PR #290](https://github.com/enpasos/skillpilot/pull/290).
+
 ## 1. Dezember 2026, 05:26 MEZ – Ein Kurs in zwei Sprachen, Paket D: das Lernzielbuch der Linearen Algebra in zwei Ausgaben
 
 Der Product Owner will die Lineare Algebra als einen Kurs in zwei Sprachen, wie die Gymnasialfächer, mit einem deutschen Lernzielbuch (30. November 2026). Dieses Paket gibt dem Buch zwei Ausgaben; der deutsche Text selbst folgt in einem eigenen Paket.

@@ -193,7 +193,10 @@ test('Claude checkout retains release verification inputs without unrelated curr
     'node --test scripts/check_claude_connector_v1_release.test.mjs',
     'node scripts/check_claude_connector_v1_release.mjs',
   ]) assert.ok(job.includes(command), `Missing Claude gate: ${command}`)
-  assert.doesNotMatch(job, /continue-on-error/u)
+  // The new shadow run on previously excluded paths is advisory until activation.
+  const advisory = "    continue-on-error: ${{ github.event_name == 'pull_request' && vars.HESSEN_FOCUS_CI_ENABLED != 'true' && needs.route.outputs.quick != 'true' }}"
+  assert.ok(job.includes(advisory))
+  assert.doesNotMatch(job.replace(advisory, ''), /continue-on-error/u)
 })
 
 test('CI retains reproducible non-secret submission worksheets and ZIP after validation and audit', () => {
