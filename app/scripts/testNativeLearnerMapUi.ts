@@ -8,6 +8,7 @@ import tailwindcss from '@tailwindcss/vite'
 import { chromium, type BrowserContext, type Page } from 'playwright'
 import { createServer } from 'vite'
 import { CURRENT_TERMS_VERSION } from '../src/utils/legalTermsVersion'
+import { assertFocusFloors, assertFocusRegions, readFocusLook } from './focusRegionLook'
 import { nativeMapDeck, nativeMapIds as id, nativeMapLandscapes, nativeMapProfile, nativeMapSections as section,
   nativeMapView } from './fixtures/nativeLearningMapData'
 
@@ -335,6 +336,17 @@ try {
   await scope(page, section.vectors)
   await mapSelection(page, id.application)
   await needsRail.waitFor()
+  // The focus region by intensity alone (Product Owner, 1 December 2026, variant C): the focus is the section
+  // "Vektoren", so its goals are strong boxes; the needed goal of another unit on the rail is pale and regular.
+  const boxTitle = '.lum-node-copy > strong'
+  const railTitle = '.lum-rail-copy > strong'
+  const outsideRail = await readFocusLook(laterGoal, railTitle)
+  assertFocusRegions(await readFocusLook(page.locator(`.lum-node[data-entry-id="${id.application}"]`), boxTitle), outsideRail,
+    'the selected box and a rail entry')
+  assertFocusRegions(await readFocusLook(page.locator(`.lum-node[data-entry-id="${id.foundation}"]`), boxTitle), outsideRail,
+    'a resting box with evidence and a rail entry')
+  assert.deepEqual(await page.locator(`.lum-node[data-entry-id="${id.foundation}"] .goal-mark`).evaluate(mark => getComputedStyle(mark).color),
+    'rgb(5, 150, 105)', 'inside, the mark keeps its state colour')
   assert.deepEqual(h.writes, [], 'a jump along a connection only selects; it starts and writes nothing')
   await page.screenshot({ path: join(artifacts, '02-native-map-connections.png') })
   await node(page, id.foundation).focus()
@@ -416,8 +428,33 @@ try {
   const highlightedOrder = await declaredOrder.evaluate(path => ({
     color: getComputedStyle(path).stroke, width: getComputedStyle(path).strokeWidth,
   }))
+  // On the stage board the goals of other units lie outside the focus. The unit "Vektorrechnung" stands in for the
+  // section "Vektoren", which neither tree nor map shows: it is the focus root on both (the tree's sky dot).
+  const otherBox = page.locator(`.lum-node[data-entry-id="${id.other}"]`)
+  assert.equal(await page.locator(`.lum-node[data-entry-id="${section.vectors}"]`).getAttribute('data-focus-region'), 'inside')
+  assert.equal(await sidebar.locator(`[data-goal-id="${section.vectors}"]`).getAttribute('data-focus-region'), 'inside',
+    'tree and map agree on the region')
+  assert.equal(await sidebar.locator(`[data-goal-id="${section.mathStage}"]`).getAttribute('data-focus-region'), null,
+    'the stage that contains the focus looks as without a focus')
+  const otherLook = await readFocusLook(otherBox, '.lum-node-copy > strong')
+  assert.equal(otherLook.region, 'outside')
+  assertFocusFloors(otherLook, 'a box outside the focus')
+  assert.equal(otherLook.weight, 400)
+  assert.equal(await otherBox.evaluate(box => getComputedStyle(box).borderLeftColor), await otherBox.evaluate(box => getComputedStyle(box).borderTopColor),
+    'outside the focus a box has a neutral edge, no kind colour')
+  await otherBox.hover()
+  assertFocusFloors(await readFocusLook(otherBox, '.lum-node-copy > strong'), 'a hovered box outside the focus')
   await node(page, id.physicsGoal).click()
   await mapSelection(page, id.physicsGoal)
+  // The goal card shows the same region: the same pale mark and one line of text.
+  const cardFocus = main.getByTestId('learner-current-goal').getByTestId('goal-card-focus-region')
+  await cardFocus.filter({ hasText: 'Außerhalb des Lernfokus' }).waitFor({ state: 'attached' })
+  assert.equal(await cardFocus.getAttribute('data-focus-region'), 'outside')
+  assert.equal(await main.getByTestId('learner-current-goal').locator('.goal-mark[data-mark-region="outside"] g[data-mark-glyph="dim"]').count(), 1,
+    'the goal card has the same pale mark as the tree and the map')
+  // The selection's spotlight stays a transient fade of whole boxes, apart from the lasting region.
+  assert.equal(await otherBox.evaluate(box => [box.classList.contains('is-muted'), getComputedStyle(box).opacity, box.getAttribute('data-focus-region')].join()),
+    'true,0.23,outside', 'the spotlight fades a whole box and leaves its region as it is')
   const unrelatedOrder = await declaredOrder.evaluate(path => ({
     color: getComputedStyle(path).stroke, width: getComputedStyle(path).strokeWidth,
     opacity: getComputedStyle(path).opacity, dashed: getComputedStyle(path).strokeDasharray,
@@ -537,9 +574,25 @@ try {
     await node(m.page, id.foundation).click()
     await mapSelection(m.page, id.foundation)
     assert.equal(await mapDialog(m.page).isVisible(), true, 'a tap chooses a goal without closing the map')
+    // The map's search shows the focus region like the boxes: a goal of the focus strong, one outside it pale.
+    const search = m.page.getByRole('textbox', { name: 'In dieser Ebene suchen' })
+    await search.fill('Vektoren dar')
+    const insideResult = m.page.locator('.lum-search-results > button', { hasText: 'Vektoren darstellen' })
+    await insideResult.waitFor()
+    const insideLook = await readFocusLook(insideResult, '.lum-search-title')
+    await search.fill('')
+    await m.page.getByRole('button', { name: 'Eine Ebene auftauchen', exact: true }).click()
+    await scope(m.page, section.stageUnit)
+    await search.fill('Änderungsraten')
+    const outsideResult = m.page.locator('.lum-search-results > button', { hasText: 'Änderungsraten deuten' })
+    await outsideResult.waitFor()
+    assertFocusRegions(insideLook, await readFocusLook(outsideResult, '.lum-search-title'), `the map search at ${width}px`)
+    await search.fill('')
     await closeMap(m.page)
     await selectedTitle(m.page, 'Vektoren darstellen')
     await focusedTestId(m.page, 'learner-current-goal')
+    assert.equal(await m.page.getByTestId('learner-current-goal').getByTestId('goal-card-focus-region').innerText(), 'Im Lernfokus: Vektoren',
+      'the goal card names the learning focus')
     const opener = m.page.getByRole('button', { name: 'Lernzielmenü öffnen', exact: true })
     await opener.focus()
     await m.page.keyboard.press('Enter')
