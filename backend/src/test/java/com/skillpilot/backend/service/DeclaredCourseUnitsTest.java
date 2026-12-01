@@ -11,6 +11,7 @@ import com.skillpilot.backend.landscape.LandscapeService;
 import com.skillpilot.backend.landscape.LearningGoal;
 import com.skillpilot.backend.landscape.SkillLandscape;
 import java.io.IOException;
+import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.LinkedHashSet;
 import java.util.List;
@@ -32,6 +33,11 @@ public class DeclaredCourseUnitsTest {
 
     @TempDir Path directory;
 
+    /**
+     * A unit's focus is its catalog cluster, so the Cockpit tree, the coach and the stored focus name the
+     * same goal. A unit without a cluster keeps its computed ID, and a focus stored under that ID still
+     * selects the unit once a catalog cluster names it.
+     */
     @Test
     void aSavedUnitReferenceSurvivesReloadWithANewGoalAndMatchingCluster() throws Exception {
         ObjectNode authored = loadFixture();
@@ -40,8 +46,10 @@ public class DeclaredCourseUnitsTest {
         var child = before.path(CHILD_GOAL).getFirst();
         var parent = before.path(CHILD_GOAL).getLast();
         assertThat(before.focus(PARENT_ALIAS)).isEqualTo(parent);
-        assertThat(parent.focusId()).isNotEqualTo(PARENT_ALIAS);
+        assertThat(parent.focusId()).isEqualTo(PARENT_ALIAS);
+        assertThat(before.focus(computedFocusId("parent"))).isEqualTo(parent);
         assertThat(before.focus(CHILD_ALIAS)).isNull();
+        assertThat(child.focusId()).isEqualTo(computedFocusId("child"));
 
         addChildCluster(authored, ADDED_GOAL);
         authored.withArray("goals").addObject().put("id", ADDED_GOAL).put("type", "atomic").put("title", "Added goal");
@@ -52,7 +60,7 @@ public class DeclaredCourseUnitsTest {
         var after = build(landscapes.getById(COURSE));
         var reloadedChild = after.focus(child.focusId());
         assertThat(reloadedChild).isNotNull();
-        assertThat(reloadedChild.focusId()).isEqualTo(child.focusId());
+        assertThat(reloadedChild.focusId()).isEqualTo(CHILD_ALIAS);
         assertThat(reloadedChild.scopeId()).isEqualTo(child.scopeId());
         assertThat(reloadedChild.atoms()).containsExactlyInAnyOrder(CHILD_OPENING, CHILD_GOAL, ADDED_GOAL);
         assertThat(after.focus(CHILD_ALIAS)).isEqualTo(reloadedChild);
@@ -113,20 +121,40 @@ public class DeclaredCourseUnitsTest {
         assertThat(part.openingId()).isEqualTo(partOpening);
         assertThat(units.path(childAGoal).getFirst().openingId()).isEqualTo(childAOpening);
         assertThat(units.focus("5db289b1-b17f-5720-b7a6-b41760901c7f")).isEqualTo(part);
+        assertThat(part.focusId()).isEqualTo("5db289b1-b17f-5720-b7a6-b41760901c7f");
         assertThat(units.focus("a30fb7fe-39e7-5ff6-9968-7bde001d46ac")).isEqualTo(units.path(childAGoal).getFirst());
+        assertThat(units.path(childAGoal).getFirst().focusId()).isEqualTo("a30fb7fe-39e7-5ff6-9968-7bde001d46ac");
         assertThat(units.units().stream().filter(unit -> unit.atoms().stream().map(units::path)
                 .anyMatch(path -> unit.equals(path.getLast()))))
                 .extracting(DeclaredCourseUnits.Unit::label).containsExactly("Refresher", "Part");
         assertThat(units.rejectedOpenings()).isEmpty();
     }
 
-    /** The prior catalog gave Child an exact canonical cluster alias. */
-    public static String childFocusFromPriorCatalog(Path directory) throws IOException {
-        ObjectMapper mapper = new SkillpilotApplication().objectMapper();
-        ObjectNode landscape = loadFixture(mapper);
-        addChildCluster(landscape);
-        SkillLandscape prior = stage(landscape, directory, mapper).getById(COURSE);
-        return build(prior).focus(CHILD_ALIAS).focusId();
+    /**
+     * Every unit of the linear algebra course is the catalog cluster the Cockpit tree shows, so a focus on a
+     * unit stays marked in the tree (production fault of 1 December 2026).
+     */
+    @Test
+    void everyUnitOfTheLinearAlgebraCourseIsItsCatalogCluster() {
+        Path catalog = Path.of("..", "curricula", "US", "MIT_OCW", "18.06-aligned", "json");
+        if (!Files.isDirectory(catalog)) catalog = Path.of("curricula", "US", "MIT_OCW", "18.06-aligned", "json");
+        var properties = new LandscapeProperties();
+        properties.setDirectory(catalog.toString());
+        SkillLandscape course = new LandscapeService(properties, mapper).getById("3bdc6a37-9468-50ab-aee4-0a6180db477b");
+        Map<String, LearningGoal> goals = course.getGoals().stream()
+                .collect(Collectors.toMap(LearningGoal::getId, Function.identity()));
+        var units = build(course);
+        assertThat(units.units()).hasSize(21).allSatisfy(unit -> {
+            assertThat(goals.get(unit.focusId())).isNotNull();
+            assertThat(LearnerService.isAtomicGoal(goals.get(unit.focusId()))).isFalse();
+            assertThat(atoms(unit.focusId(), goals)).isEqualTo(unit.atoms());
+            assertThat(units.focus(unit.focusId())).isEqualTo(unit);
+        });
+    }
+
+    /** The computed ID under which a focus on a declared unit was stored from 27 November to 1 December 2026. */
+    public static String computedFocusId(String unitId) {
+        return DeclaredCourseUnits.computedFocusId(COURSE, unitId);
     }
 
     private static void addChildCluster(ObjectNode landscape, String... newAtoms) {

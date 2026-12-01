@@ -28,12 +28,13 @@ const arrowEvidencePath = `${record}/integration/directed-quantity-arrows.actual
 const applicabilityReviewPath = `${record}/integration/applicability-review.actual.json`
 const landscapeId = '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a'
 
+// eslint-disable-next-line @typescript-eslint/no-explicit-any -- untyped catalog and evidence JSON, as in the other apply scripts
 type Json = Record<string, any>
 const readText = (path: string) => readFileSync(resolve(root, path), 'utf8')
 const readJson = (path: string) => JSON.parse(readText(path))
-const evidenceRows = new Map<string, Map<string, Record<string, any>>>()
+const evidenceRows = new Map<string, Map<string, Json>>()
 const evidenceRow = (path: string, id: string) => {
-  if (!evidenceRows.has(path)) evidenceRows.set(path, new Map(readJson(path).rows.map((row: Record<string, any>) => [row.goalId, row])))
+  if (!evidenceRows.has(path)) evidenceRows.set(path, new Map(readJson(path).rows.map((row: Json) => [row.goalId, row])))
   return evidenceRows.get(path)!.get(id)
 }
 const serialize = (value: unknown) => JSON.stringify(value, null, 2) + '\n'
