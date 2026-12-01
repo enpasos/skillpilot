@@ -5,8 +5,11 @@ Scope: the mandatory E phase of Physics in the eight Hessian views that hold it 
 `de-he-gym-sekii-physics-{gk,lk}`): 13 units, 46 understanding goals. Base commit `4a10b10cbe` (`origin/main` of 30 November 2026). The content was
 written in five slices on separate branches, A1 E.1 (`feat/hessen-physik-p1-a1`, `b44aa8bc56`), A2 E.2 forces (`feat/hessen-physik-p1-a2`, `c0b132e6fb`), A3 E.2 conservation (`feat/hessen-physik-p1-a3`, `062367ca96`), A4 E.3 with the quality cards and this file (`feat/hessen-physik-p1-a4`, `8985bd42df`) and A6 with N8 and N13 (`feat/hessen-physik-p1-a6`, `ad38ec78a1`). They are merged unchanged on `feat/hessen-physik-p1` from `origin/main` `d82831cf7b`; the slices wrote disjoint files, so the union has no duplicates and no conflicting versions. Revision 2 of the same day answers the independent review (below).
 
-**Nothing here is integrated.** No byte of an existing goal, task, view, deck or ledger changed: every opening, task and
-card is a candidate, written to the two lane A folders only (`curricula/DE/Gymnasium/assessments/physik/he-e1-e3-units-20261201-v1/`
+**Integration (slice A5, 1 December 2026).** The eleven openings and the nine cards are integrated into the catalog, the eight
+Hessian views and the E-phase deck; thirteen closing tasks are declared and enter with their release. See the integration
+checklist below for what is done and what waits.
+The paragraph that follows describes lane A: no byte of an existing goal, task, view, deck or ledger changed there: every opening, task and
+card was a candidate, written to the two lane A folders only (`curricula/DE/Gymnasium/assessments/physik/he-e1-e3-units-20261201-v1/`
 and this folder). The task sources parse with `readLearningUnitAssessmentSource`; every new text writes its formulas in TeX
 (`formula_findings` returns nothing); every new task has a pass mark of at most 85 percent in whole points and protects
 each covered goal by its weight, $\text{points}(g) > \text{max} - \text{pass}$; every task, solution and card was read against
@@ -108,88 +111,115 @@ Items 21 to 27 (integration) are folded into the checklist below.
 
 ## Integration checklist (slice A5)
 
-The integration step ticks every line before a catalog or view change is committed; the items 21 to 27 of revision 1
-are folded in. Nothing on this list is done in lane A.
+Integrated on branch `feat/hessen-physik-p1-integration` on 1 December 2026 (brief `tmp/he-niveau/brief-a5-integration.md`).
+`[x]` done, `[~]` done in part with the reason, `[ ]` not done with the reason. The catalog step is
+`app/scripts/applyLearningUnitAssessments.mjs` (closing tasks, from their sources) and
+`app/scripts/applyHessePhysicsUnitIntegration.ts` (openings, ledger, arrow usage, APV-201 rows); the views come from
+`scripts/generate_hessen_physics_stage_views.py`. Integration evidence: `integration/` (arrow usage rows, applicability
+review, material registry successor) and `trials/a5-rescoring.md`.
 
 **Order of E.2 and its closing tasks**
 
-- [ ] Each child of E.2 opens with its opening and ends with its closing tasks: U5 N4; U6 N5; U7 N6; U8 `6ba20688` with
-  `d513289a`, then N7 (N8 only inside the extension of `4a2bf015`); U9 N9, the K3 edition directly after `2d3f849e`, N10;
-  U10 N11, N12, N14 (Leistungskurs views only; N13 only inside the extension of `d30fd37b`). Openings come from the member
-  lists of `scripts/generate_hessen_physics_stage_views.py` (`HESSEN_E1_CHILD_UNITS`, `HESSEN_E2_CHILD_UNITS`, the E.2
-  node for `4efac441`, a new placement for `1e587f49` in E.3), never by hand.
-- [ ] The integrating tasks `68061652`, `be6d4895`, `22561c66` and `72649cf5` stand after the children they integrate;
-  they count for no coverage. Today they stand before (three steps of the closing rule without an arrow, four implied
-  arrows): fix the order, then run `npm --prefix app run report:board-order` and check that every opening is read as an
-  opening, not as a closing goal (today the E.1 opening `a4d4efe1` is read as one).
-- [ ] The authored order satisfies E3 for the actual demand of the new tasks: N7 needs `6ba20688` in U8; N16 needs
-  `b77a7e93`, a preparation in the Hessian views that must be placed before U11; N13 needs `68c90ba6` of U11, so an
-  extension holding N13 stands after it.
-- [ ] The units are declared in the eight Hessian views, not in the catalog: composition view 1.4 (on `main` since
-  30 November 2026) puts `learningUnit: {promise, promiseEn, revision}` on the structure nodes of E.1 to E.3 and
-  `learningUnitCoverage` at the root (`contracts/composition-view/v1.4/README.md`); the promises come from the
-  introduction records, and `validate:composition-views` checks the rules connected, opening, one place and family.
-- [ ] Part A `ee7d5f3d` moves in the views to the end of U2, beside part D, after `8aff7aac` and `f6b1d812` (U1 card);
-  its bytes do not change.
+- [x] Each child of E.2 opens with its opening and ends with its closing tasks: U5 N4; U6 N5; U7 N6; U8 `6ba20688`, `d513289a`,
+  N7, N8 (N8 regular, nothing is voluntary); U9 the K3 edition directly after `2d3f849e`, N9 after `6affc2ea`, N10 last;
+  U10 N12 after `2eecd0e2`, N11 after `1232febe`, N14 in the Leistungskurs views. E.2 opens with `4efac441`, E.3 with
+  `1e587f49` (N15 after the circular motion, N16 last). From the member lists of the generator, which places a closing task
+  when it is in the catalog and released (`placed_unit_goals`). The applier holds the thirteen tasks back until their release:
+  in the catalog as `needs_review` they failed CQR-203 (an active terminal task without released coverage), which took
+  Physics to M3, and offered in the views they failed the GoalCard check of `test:physics-assessment-projection`. The
+  openings are placed now.
+- [~] N13 is not placed: it requires `68c90ba6` of E.3, and its goal `d30fd37b` must stay in E.2 because `72649cf5` and
+  `be6d4895` require it; placing N13 would pull the reference frames into E.2 against the E.1 cut. Declared as a unit
+  (1.4), the momentum child would then fail R1 for `d30fd37b` (no own task reaches it), and E.2 would fail R3 for
+  `be6d4895` (its coverage names a cluster); both stay where they are until the declaration.
+- [x] The integrating tasks `68061652`, `22561c66`, `72649cf5`, `be6d4895` stand after the children; once the K3 edition is
+  released, the released K3 `e0085acf` stays a target (the W1 index binds the target sets of the ten Hessian views) and
+  moves there too, counting for no coverage; until then it closes the derivation in U9 as before. `report:board-order`: no new cycle, backward arrow or E3 finding against `origin/main`.
+- [x] Authored order: N7 after `6ba20688` in U8; `b77a7e93` is a preparation in U8, before U11 (N16); N13 see above.
+- [ ] Units declared in the views (composition view 1.4): not done. Rule 4 (family) refuses every Grundkurs/Leistungskurs pair,
+  because the stage wrappers `physics-sekii-gk` and `physics-sekii-lk` differ by the profile token (the backend merger folds
+  them, the validator in `app/src/utils/compositionViewUnits.ts` and `CompositionViewUnits.java` compares raw ids, and
+  `testViewLearningUnits.ts` asserts that refusal), and it refuses the owner of `6ba20688` and `d513289a`, which the Sek I
+  excerpts place in Jahrgangsstufe 8 while every other view has them in U8. The generator can declare the thirteen units
+  from the material promises once one of these is decided (amend rule 4, rename the wrappers, a stand-in node in the Sek I
+  excerpts). Until then the thirteen units have their openings by the material binding, as E.1 and the free fall had.
+- [x] Part A `ee7d5f3d` stands at the end of U2 beside part D; its bytes are unchanged. Open point: its only `requires` is
+  `971beafa`, and the guided order of the free-fall material ends with part D, so in U2 part A is offered as soon as U1 is
+  done, before `8aff7aac` and `f6b1d812`, which it also asks for. Adding it to that guided order changes a material the
+  planning release of `e4b38061` binds, so it needs a new release review; a `requires` edge needs the cross-Land check.
 
 **Hessian applicability and the applier's default**
 
-- [ ] `app/scripts/applyLearningUnitAssessments.mjs` sets `applicability.jurisdiction` to the union of the required
-  goals' Länder (`applicabilityFromRequires: true`): N1 to N16 and the K3 edition would become applicable in all 16
-  Länder (N13 in 15) although they are placed in Hesse only. Declare them `DE-HE` like parts A to D, by a declaration
-  field the applier honours, and add a reviewed row per task to `docs/qa-ci/applicability-accepted-warnings.json`;
-  without it `CQR-501` drops Physics from M7 to M4.
-- [ ] The eleven openings keep `DE-HE` with `applicabilityMappingInheritance: boundary`, as in the candidates.
-- [ ] Practice cluster: A1 proposes the E.1 cluster `65ddd780`, A2 to A6 the cluster „Übungen E-Phase“ `424b07df`;
-  decide one rule and the unit that owns each task.
+- [x] The thirteen closing tasks are `DE-HE` by the declaration `applicability` of the applier (an explicit override); their
+  APV-201 rows are written by `applyHessePhysicsUnitIntegration.ts` when they enter the catalog (verified in the simulation).
+- [x] The eleven openings keep `DE-HE` with `applicabilityMappingInheritance: boundary`, with an APV-201 row each.
+- [x] Practice cluster: E.1 tasks in `65ddd780`, E.2 and E.3 tasks in `424b07df`; the unit is the place in the views.
 
 **Source roles**
 
-- [ ] Regular Hessian targets only where a row carries them. Preparations: `8aff7aac`, `f6b1d812` (of `09029573`),
-  `c1c71daa` (`prerequisiteOnly` with `acquisitionPlacement: true` in U9). Carried by a related row: `d9a6ea85`,
-  `0fee53f2`. SkillPilot's own and extension candidates: `4a2bf015` (N8), `d30fd37b` (N13), with the tasks `7c0b94b9`,
-  `72649cf5`, `be6d4895` that require them in the base. Open: `5fd45dbc` (only E.4), the four goals of U10 without a
-  reviewed row (`53afbda1`, `e790de73`, `1232febe`, `f524f05c`). The openings are SkillPilot's own orientation.
-- [ ] Nothing is marked or placed as voluntary; the extension candidates wait for the personalization.
+- [ ] Preparations and source roles: not changed. Turning `8aff7aac`, `f6b1d812` or `c1c71daa` from a target into a
+  preparation changes the target set of a view the W1 index binds; this belongs to the source-tracing conversion of Hesse.
+- [x] Nothing is marked or placed as voluntary; the extension candidacy of `4a2bf015` and `d30fd37b` stays on the cards.
 
 **Old result bindings**
 
-- [ ] Parts A to D, `e4b38061`'s planning release and the frozen V9 goals keep every byte; the E.1 assessment contract
-  (`materials/physics/he-e1-motion-practice.json`), `contentGoalIds`, the part and planning-release fingerprints and
-  `curricula/unit-learning-materials.json` are checked with `check:learning-unit-assessments`,
-  `test:learning-unit-contracts` and `checkHesseE1Preview.mjs`.
-- [ ] `e0085acf` stays released with its results; the K3 edition has its own id, so no K3 result counts for it, and
-  `e0085acf` counts for no coverage once the edition closes `2d3f849e`. The edition needs its own release (the K3 release
-  scope said "not a closing check for a child unit").
-- [ ] No task of revision 1 was released; revision 2 replaces it before any result exists.
-- [ ] New tasks and openings in E.1 change the counted E.1 positions of the section selections (20 in the Sek II view,
-  19 cross-stage in `CLAUDE.md` and `AGENTS.md`); replay stored E.1 and E.2 plans (`LearnerPlanningScopeServiceTest`,
-  the plan replay test) and update the numbers with the Product Owner's knowledge.
+- [x] Parts A to D, the planning release of `e4b38061`, the frozen V9 goals and `he-e1-motion-practice.json` keep every byte;
+  `check:learning-unit-assessments`, `test:learning-unit-contracts` and `testHessePhysicsGuidedEntryMaterials.ts` pass.
+  The registry `curricula/unit-learning-materials.json` gains eleven materials; `integration/material-registry-successor.actual.json`
+  continues the two sealed bindings of its bytes (append only).
+- [x] `e0085acf` stays released with its results; the K3 edition `367dd1be` has its own id and its own release.
+- [x] No task of revision 1 or 2 is released or in the catalog; the applier declares them with `reviewStatus: needs_review`.
+- [~] N1, N2 and N3 are not placed: the E.1 section assessment policy (`he-e1-motion-practice.json`, PO decisions of 20 and
+  21 November 2026) allows exactly the parts A to D and two other tasks in an E.1 section, and its validator refuses any
+  further assessment there. The decision is open: a new E.1 contract revision with N1 to N3 as parts, or a section rule for
+  closing tasks of the E.1 children. The three E.1 openings are placed; the counted E.1 positions of the section selections
+  change with them (see the backend tests).
 
 **The full chat path**
 
-- [ ] One walkthrough per unit, E.1 to E.3, in coach chat without a Cockpit visit: the opening; learning with the home
-  investigations the closing tasks no longer credit (U1 a filmed walk, U2 a slow-motion drop, U4 a ball rolled off a
-  table, U10 a collision of two toy cars; supplied data where the learner cannot measure); the cards released only after
-  their goals; each closing task handed in whole and graded by the backend (exam flow of 29 November 2026); local
-  connector run, then the run through Claude's web interface (`automated-coach-web-ui-e2e`).
+- [ ] Walkthrough in coach chat: not run. The closing tasks are not released, so the backend offers none of them for grading;
+  the local connector run and the run through Claude's web interface follow the release.
 
 **Pins, ledgers and the rest of section 6 of the brief**
 
-- [ ] The W1 successor chain before any catalog or view change; the semantic-kind ledger (eleven orientation goals,
-  seventeen tasks with the K3 edition), `EXPECTED_COUNTS`, `testPhysicsAssessmentProjection.ts`, the terminal-task list,
-  `canonicalGoalCount`, the arrow receipts in `scripts/config/physics-arrow-current-receipts.json`, the generator `--check`
-  runs, `validate:composition-views`, the decks (94 cards pinned in `testHessePhysicsFlashcardActions.ts`, 103 after the
-  nine new cards, with card reviews), the backend classes, `scripts/check_exam_pass_marks.py --base`,
-  `scripts/check_course_formulas.py`, `quality:curriculum-status:check` and the curriculum job of `run_ci.sh`.
-- [ ] Marking: whether N7, N9, N11 and N14 take the common marking rules of revision 2 (needs a rescoring of their
-  samples); two markers on the revision-2 samples and two coverage reviewers on the changed tasks before release.
-- [ ] Images: the eleven opening images from `feat/hessen-physik-p1-zielbilder` with the alternative texts of these
-  candidates; the 20 existing goal images that the review asks to replace (`existing-images/bericht.md`) come from Codex.
-- [ ] Smaller items: the label of U8 still names the incline; the E.1 assessment contract names six views, its material
-  eight; a second introduction for the four Leistungskurs views of U10 is possible; the U8 opening drops its traffic
-  sentence if `4a2bf015` moves; `AGENTS.md` §2.4 and `CLAUDE.md` say that only "Freier Fall schwerer Kugeln" has its own
-  opening; the management summary gets its entry at integration.
+- [x] Pins: the W1 index is read goal by goal (decision 5 of 30 November 2026), so only present-state literals change:
+  `EXPECTED_COUNTS` (888 now, 901 with the release), the task places and counts in `testPhysicsAssessmentProjection.ts`
+  (they follow the release), the generator test, the deck
+  test (103 cards), `canonicalGoalCount` and the other Layer-A counts of the transparency inventory.
+- [x] Semantic-kind ledger: eleven orientation decisions now, thirteen practice-assessment decisions with the release; current
+  fingerprints; arrow usage rows (`integration/directed-quantity-arrows.actual.json`; N7 and N16 will require arrows, and the
+  arrow consumer receipt takes them in when they enter).
+- [x] Backend: the new openings come before their goals in guided entry (direct entry into a child opens its own
+  orientation, decision of 22 November 2026). The test cases that assumed the E.1 parent opening alone now confirm the
+  opening of the goal's own child (U1 for the diagram goal and the outstanding prerequisites, U3 for the model goal); the
+  direct canonical curriculum without a Hessian view reads the openings of E.2 and E.3 as unit markers, not as subject
+  introductions, as it did for E.1; a section selection of E.1 counts three positions more (23 in Sek II, 22 cross-stage);
+  the case about the experimental steps of U2 starts after part A (see above). The three new E.1 child materials name the
+  E-phase deck like the E.1 material, so their goals keep the deck route in coach chat. One runtime fix: strict individual
+  practice took any unit opening on its frontier as the goal's own entry, so after parts C and D the practice of
+  `e4b38061` started at the U1 opening and its choice failed with a conflict; now only an opening whose unit holds the goal
+  starts its entry, and the opening of a prerequisite's unit is reached through that prerequisite
+  (`LearnerService.addIndividualPractice`).
+- [x] Decks: nine cards in both language files (94 to 103), goal and card reviews in `canonical-physics-full`, runtime copies.
+- [x] Marking: N7, N9, N11 and N14 carry the common marking rules; their samples are rescored in `trials/a5-rescoring.md`.
+- [x] Images: the eleven opening images of `16b2796caa` with their QA records, and the revision-2 alternative texts.
+- [x] Smaller items: the label of U8 names the balance of forces instead of the incline; `AGENTS.md` and `CLAUDE.md` name the
+  openings. The management summary entry is the coordinator's.
+
+## Release step (open)
+
+The thirteen closing tasks are declared in the applier with `reviewStatus: needs_review` and held out of the catalog and the
+views. After the two
+markers on the revision-2 and A5 samples and the two coverage reviewers per closing task: set
+`viewUnitAssessments.reviewStatus` to `released` in `app/scripts/applyLearningUnitAssessments.mjs`; run (from `app/`) the
+applier with `--write`, `npx tsx scripts/applyHessePhysicsUnitIntegration.ts --write`, the generator
+`scripts/generate_hessen_physics_stage_views.py --write` and `--write --duration-views` (this places the tasks), `python3 -B scripts/write_hessen_physics_reference_place_successor.py` from the repository root (the new view bytes and
+added goals),
+`npx tsx scripts/writeHessePhysicsArrowReceipts.ts`; set the released terminal count in
+`app/scripts/testPhysicsGoalBookInputs.ts` from 111 to 124 (CQR-203) and `EXPECTED_COUNTS` to 267 and 901; update
+`canonicalGoalCount` (6724) in `docs/legal/ai-transparency-inventory.json`; regenerate `quality:memory-card-review:report:all` and
+`quality:curriculum-status`. A local simulation of the released state passed `test:physics-assessment-projection`, the
+generator tests, the deck and card checks and kept Physics at M7.
 
 ## File index
 
@@ -333,3 +363,16 @@ Paths relative to `curricula/DE/Gymnasium/`; the slice is the file name's prefix
 | `quality/learning-units/physics-he-e1-e3-units-20261201-v1/trials/r2-n8-answers.md` | revision 2 | sample answers of revision 2 |
 | `quality/learning-units/physics-he-e1-e3-units-20261201-v1/trials/r2-n8-author-scores.json` | revision 2 | sealed author scores of revision 2 |
 | `quality/learning-units/physics-he-e1-e3-units-20261201-v1/trials/r2-rescoring.md` | revision 2 | rescoring of the disputed sample answers, old and new scores |
+| `quality/learning-units/physics-he-e1-e3-units-20261201-v1/integration/applicability-review.actual.json` | A5 | APV-201 review of the eleven openings and thirteen closing tasks (Hesse only) |
+| `quality/learning-units/physics-he-e1-e3-units-20261201-v1/integration/arrow-consumers.successor.actual.json` | A5 | current arrow consumer receipt (A2, W1 and N7, N16) |
+| `quality/learning-units/physics-he-e1-e3-units-20261201-v1/integration/directed-quantity-arrows.actual.json` | A5 | arrow usage rows of the new goals and the changed clusters |
+| `quality/learning-units/physics-he-e1-e3-units-20261201-v1/integration/k4-current-offer.successor.actual.json` | A5 | current K4 offer receipt |
+| `quality/learning-units/physics-he-e1-e3-units-20261201-v1/integration/material-registry-successor.actual.json` | A5 | successor of the material registry (eleven materials appended) |
+| `quality/learning-units/physics-he-e1-e3-units-20261201-v1/integration/reference-place-successor.actual.json` | A5 | successor of the V1 reference places: added unit goals, four moved references, current view bytes |
+| `quality/learning-units/physics-he-e1-e3-units-20261201-v1/trials/a5-n11-answers.md` | A5 | N11-07r, the borderline sample with its working |
+| `quality/learning-units/physics-he-e1-e3-units-20261201-v1/trials/a5-n9-answers.md` | A5 | N9-06r, the borderline sample with its working |
+| `quality/learning-units/physics-he-e1-e3-units-20261201-v1/trials/a5-n7-author-scores.json` | A5 | sealed author scores under the common marking rules |
+| `quality/learning-units/physics-he-e1-e3-units-20261201-v1/trials/a5-n9-author-scores.json` | A5 | sealed author scores under the common marking rules |
+| `quality/learning-units/physics-he-e1-e3-units-20261201-v1/trials/a5-n11-author-scores.json` | A5 | sealed author scores under the common marking rules |
+| `quality/learning-units/physics-he-e1-e3-units-20261201-v1/trials/a5-n14-author-scores.json` | A5 | sealed author scores under the common marking rules |
+| `quality/learning-units/physics-he-e1-e3-units-20261201-v1/trials/a5-rescoring.md` | A5 | rescoring of N7, N9, N11 and N14, old and new scores |
