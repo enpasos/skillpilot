@@ -3,9 +3,18 @@ import { mkdir, mkdtemp, readFile, readdir, rm, symlink, writeFile } from 'node:
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
-import { GOAL_BOOK_PUBLICATION_REGISTRY } from '../src/utils/goalBookPublicationRegistry'
+import { GOAL_BOOK_PUBLICATION_REGISTRY, type GoalBookPublicationDefinition } from '../src/utils/goalBookPublicationRegistry'
 import { parseVerifiedGoalBookRuntimeModel } from '../src/utils/goalBookRuntime'
-import { buildGoalBookPublications, goalBookBuildArtifactNames, verifyGoalBookPrintFonts } from './buildGoalBookPublications'
+import {
+  buildGoalBookPublications,
+  carryForwardReleasedGoalBookPdf,
+  goalBookBuildArtifactNames,
+  goalBookPdfWithoutGenerationTime,
+  verifyGoalBookPrintFonts,
+} from './buildGoalBookPublications'
+import { writeGoalBookRenderManifest } from './goalBookRenderer'
+import { writeGoalBookUnitPdf } from './goalBookUnitRenderer'
+import { UNIT_FIXTURE_FIGURE, UNIT_FIXTURE_FIGURE_URL, unitChaptersFixtureModel } from './testGoalBookUnitChaptersModel'
 import { loadGoalBookBuildInputs, loadGoalBookUnitChaptersBuildInputs } from './goalBookModel'
 import { loadVerifiedPrerequisiteReductionContext } from './prerequisiteReductionProof'
 import {
@@ -56,11 +65,14 @@ try {
   }), /font preflight failed.*fc-match unavailable.*fontconfig/u)
 
   assert.deepEqual(GOAL_BOOK_PUBLICATION_REGISTRY.map(({ subject }) => subject), [
-    'mathematics', 'physics', 'chemistry', 'biology', 'economics', 'mathematics',
+    'mathematics', 'physics', 'chemistry', 'biology', 'economics', 'mathematics', 'mathematics',
   ])
   assert.deepEqual(GOAL_BOOK_PUBLICATION_REGISTRY.map(({ edition }) => edition), [
-    ...Array(5).fill('curricular-atomic-v1'), 'unit-chapters-v1',
-  ], 'the five Gymnasium books keep their edition; the linear algebra course is the first unit-chapters book')
+    ...Array(5).fill('curricular-atomic-v1'), 'unit-chapters-v1', 'unit-chapters-v1',
+  ], 'the five Gymnasium books keep their edition; the linear algebra course is the first unit-chapters book, in two editions')
+  assert.deepEqual(GOAL_BOOK_PUBLICATION_REGISTRY.map(({ language }) => language), ['de', 'de', 'de', 'de', 'de', 'en', 'de'])
+  assert.deepEqual(GOAL_BOOK_PUBLICATION_REGISTRY.filter((definition: GoalBookPublicationDefinition) => definition.listed === false).map(({ bookId }) => bookId),
+    ['us-linear-algebra-mit-1806-aligned-de'], 'the German course edition is built and gated, but no tab offers it before the locale flips')
   const names = GOAL_BOOK_PUBLICATION_REGISTRY.flatMap(goalBookBuildArtifactNames)
   assert.equal(names.length, GOAL_BOOK_PUBLICATION_REGISTRY.length * 4,
     'every registered book has model, original sources, PDF and render manifest')
@@ -117,6 +129,25 @@ try {
   const courseRuntime = await parseVerifiedGoalBookRuntimeModel(new TextEncoder().encode(JSON.stringify(courseBook)).buffer,
     hashGoalBookBuildBytes(new TextEncoder().encode(JSON.stringify(courseBook))))
   assert.equal(courseRuntime.pages.length, courseBook.pages.length, 'the browser reads the course book')
+  assert.ok(courseBook.pages.every(({ linkedMaterial }) => linkedMaterial.every(({ lang }) => lang === undefined)),
+    'the English edition marks no lecture as foreign')
+  // The German edition: the same course in the main fields, English text until a unit is converted.
+  const germanCourseBook = (await loadGoalBookUnitChaptersBuildInputs(fileURLToPath(new URL(
+    './config/goal-books/us-linear-algebra-mit-1806-aligned-de.json', import.meta.url,
+  )), undefined, prerequisiteReductionContext)).model
+  assert.equal(germanCourseBook.book.id, 'us-linear-algebra-mit-1806-aligned-de')
+  assert.equal(germanCourseBook.book.locale, 'de-DE')
+  assert.equal(germanCourseBook.book.title, 'Lineare Algebra · angelehnt an MIT 18.06 (MIT OpenCourseWare)')
+  assert.equal(germanCourseBook.book.linkedMaterialNotice, 'Die verlinkten Vorlesungen von Prof. Gilbert Strang und das Übungsmaterial stammen von MIT OpenCourseWare (CC BY-NC-SA 4.0), sind englischsprachig, gehören nicht zu diesem Buch und behalten ihre eigenen Bedingungen. SkillPilot steht in keiner Verbindung zum MIT und wird vom MIT nicht empfohlen.',
+    'the German cover carries the approved notice of the concept, naming the lecturer')
+  assert.equal(courseBook.book.linkedMaterialNotice, undefined, 'the English book keeps its derived notice')
+  assert.deepEqual(germanCourseBook.pages.map(({ goalId, goalFingerprint }) => [goalId, goalFingerprint]),
+    courseBook.pages.map(({ goalId, goalFingerprint }) => [goalId, goalFingerprint]),
+    'both editions print the same goals in the same order, bound to the same goal fingerprints')
+  assert.deepEqual(germanCourseBook.chapters.map(({ chapterId }) => chapterId), courseBook.chapters.map(({ chapterId }) => chapterId))
+  assert.ok(germanCourseBook.pages.some(({ linkedMaterial }) => linkedMaterial.length > 0)
+    && germanCourseBook.pages.every(({ linkedMaterial }) => linkedMaterial.every(({ lang }) => lang === 'en')),
+  'the German edition marks the MIT lectures as English')
 
   const economicsConfigPath = fileURLToPath(new URL(
     './config/goal-books/de-gym-economics-current-canonical.json',
@@ -155,6 +186,41 @@ try {
     if (visualization) assert.equal(visualization.approvedForPublication, false,
       'machine Economics image review must retain the separate human publication gate')
   }
+
+  // A rebuild keeps the released bytes of an unchanged book: two renders differ only in their dates.
+  assert.equal(goalBookPdfWithoutGenerationTime(Buffer.from("/CreationDate (D:20261130223922+01'00')\n%M source-sha256=" + 'ab'.repeat(32), 'latin1'))
+    .toString('latin1'), "/CreationDate (D:00000000000000+00'00')\n%M source-sha256=" + '0'.repeat(64))
+  const fixtureModel = unitChaptersFixtureModel()
+  const fixtureModelBytes = `${JSON.stringify(fixtureModel, null, 2)}\n`
+  const renderFixture = async (directory: string, modelBytes = fixtureModelBytes) => {
+    await mkdir(directory)
+    const paths = { modelPath: join(directory, 'model.json'), originalSourcesPath: join(directory, 'sources.json'),
+      pdfPath: join(directory, 'book.pdf'), renderManifestPath: join(directory, 'book.pdf.render-manifest.json') }
+    await writeFile(paths.modelPath, modelBytes)
+    await writeFile(paths.originalSourcesPath, '{}\n')
+    await writeGoalBookRenderManifest(await writeGoalBookUnitPdf(fixtureModel, paths.pdfPath, {
+      feedbackBaseUrl: 'https://skillpilot.com/lernziel-feedback',
+      visualizations: new Map([[UNIT_FIXTURE_FIGURE_URL, { publicPath: UNIT_FIXTURE_FIGURE_URL, contentType: 'image/svg+xml' as const,
+        body: Buffer.from(UNIT_FIXTURE_FIGURE), sha256: hashGoalBookBuildBytes(UNIT_FIXTURE_FIGURE) }]]),
+    }), paths.renderManifestPath)
+    return paths
+  }
+  const released = await renderFixture(join(temporaryRoot, 'released'))
+  const releasedPdfSha256 = await hashGoalBookBuildFile(released.pdfPath)
+  await new Promise((done) => setTimeout(done, 1_100))
+  const rebuilt = await renderFixture(join(temporaryRoot, 'rebuilt'))
+  assert.notEqual(await hashGoalBookBuildFile(rebuilt.pdfPath), releasedPdfSha256, 'a fresh render carries a new generation time')
+  assert.equal(await carryForwardReleasedGoalBookPdf(released, rebuilt), true)
+  assert.equal(await hashGoalBookBuildFile(rebuilt.pdfPath), releasedPdfSha256, 'the rebuilt book keeps the SHA-256 of its released PDF')
+  assert.equal(await hashGoalBookBuildFile(rebuilt.renderManifestPath), await hashGoalBookBuildFile(released.renderManifestPath))
+  const changed = await renderFixture(join(temporaryRoot, 'changed'), fixtureModelBytes.replace('"review"', '"review" '))
+  assert.equal(await carryForwardReleasedGoalBookPdf(released, changed), false, 'a changed model is rendered anew')
+  const tampered = await readFile(released.pdfPath)
+  tampered[Math.floor(tampered.length / 2)] ^= 1
+  await writeFile(released.pdfPath, tampered)
+  assert.equal(await carryForwardReleasedGoalBookPdf(released, await renderFixture(join(temporaryRoot, 'after-tamper'))), false,
+    'a released PDF that differs beyond its dates is not carried forward')
+  assert.equal(await carryForwardReleasedGoalBookPdf({ ...released, pdfPath: join(temporaryRoot, 'missing.pdf') }, rebuilt), false)
 
   const cached = join(temporaryRoot, 'cached')
   await mkdir(cached)
@@ -221,7 +287,7 @@ try {
   await assert.rejects(buildGoalBookPublications({ outputDirectory: concurrentOutput }), /Another goal-book build holds/u)
   assert.ok((await readdir(temporaryRoot)).includes('.concurrent.build-lock'), 'a competing build never removes the original lock')
 
-  console.log('Goal-book publication build tests passed (reviewed font families/faces, registry, hashes, missing/tampered artifacts, cache receipts, rollback, unrelated-file protection and locks)')
+  console.log('Goal-book publication build tests passed (reviewed font families/faces, registry, hashes, carried-forward released PDFs, missing/tampered artifacts, cache receipts, rollback, unrelated-file protection and locks)')
 } finally {
   await rm(temporaryRoot, { recursive: true, force: true })
 }

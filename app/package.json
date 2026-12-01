@@ -113,6 +113,8 @@
     "test:transitive-minimality": "tsx --test scripts/testApplicabilityInputSnapshot.ts && tsx scripts/testTransitiveMinimality.ts && tsx --test scripts/testTransitiveMinimalityCli.ts && tsx scripts/testPrerequisiteReductionProof.ts && tsx scripts/testLearningUnitLayerProjection.ts && tsx --test scripts/testCurrentCurriculumCatalog.ts scripts/testCurriculumGraphIntegrity.ts scripts/testOptionalHistoricalReviewContext.ts",
     "validate:learning-units": "tsx scripts/validateLearningUnits.ts",
     "test:course-formula-rendering": "tsx src/utils/mathSegments.test.ts && tsx scripts/testCourseFormulaRendering.ts",
+    "test:two-languages": "tsx scripts/testTwoLanguageCheck.ts && tsx src/utils/resourceLinkLanguage.test.ts && tsx scripts/testGoalBookImageEditions.ts",
+    "check:two-languages": "tsx scripts/checkTwoLanguages.ts --details",
     "check:learning-unit-assessments": "node --import tsx scripts/applyLearningUnitAssessments.mjs && tsx scripts/checkUnitPlanningReleases.ts",
     "validate:learning-units:offered": "tsx scripts/reportMathPhysicsNativeInventory.ts --output tmp/learning-units/offered-membership.json && tsx scripts/testMathPhysicsNativeInventory.ts --inventory tmp/learning-units/offered-membership.json && tsx scripts/validateLearningUnits.ts --offered tmp/learning-units/offered-membership.json",
     "test:board-order": "tsx src/utils/boardOrder.test.ts",

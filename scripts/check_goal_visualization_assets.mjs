@@ -94,6 +94,70 @@ function realPathIsWithinRoot(rootPath, targetPath) {
   return realTarget === realRoot || realTarget.startsWith(`${realRoot}${path.sep}`)
 }
 
+/**
+ * The English edition of a goal image (`urlEn`): its own review status, a path beside the main
+ * file and the same copies with equal bytes as the main file. Readers show it only with that
+ * status; its approval is bound to its own bytes, never to the main file's.
+ */
+function checkEnglishEdition(link, prefix, owner, sourceRoot, sourceLabel, mainAssetRelativePath, expectedFileName) {
+  if (link.urlEn === undefined && link.reviewStatusEn === undefined) return
+  if (typeof link.urlEn !== 'string' || !link.urlEn.startsWith('/assets/goal-visualizations/')) {
+    fail(`${prefix}: urlEn must start with /assets/goal-visualizations/.`)
+    return
+  }
+  if (typeof link.reviewStatusEn !== 'string' || link.reviewStatusEn.trim() === '') {
+    fail(`${prefix}: an English image (urlEn) needs its own reviewStatusEn.`)
+  }
+  if (link.urlEn === link.url) fail(`${prefix}: urlEn must name a file of its own, not the main url.`)
+  const extension = path.extname(link.urlEn).toLowerCase()
+  if (!allowedExtensions.has(extension)) fail(`${prefix}: unsupported English image extension ${extension}.`)
+  const assetRelativePath = link.urlEn.replace('/assets/goal-visualizations/', '')
+  if (assetRelativePath.split('/').some((segment) => segment === '' || segment === '.' || segment === '..' || segment.includes('\\'))) {
+    fail(`${prefix}: urlEn has an invalid path segment.`)
+    return
+  }
+  if (expectedFileName) {
+    const englishFileName = expectedFileName.replace(/(\.[a-z]+)$/u, '.en$1')
+    if (path.posix.dirname(assetRelativePath) !== path.posix.dirname(mainAssetRelativePath)
+      || path.posix.basename(assetRelativePath) !== englishFileName.replace(/\.[a-z]+$/u, extension)) {
+      fail(`${prefix}: urlEn must be ${path.posix.dirname(mainAssetRelativePath)}/${link.skillpilotId}.en<extension>.`)
+      return
+    }
+  }
+  const previousOwner = assetOwners.get(assetRelativePath)
+  if (previousOwner && previousOwner !== owner) {
+    fail(`${prefix}: asset ${assetRelativePath} is already owned by ${previousOwner}.`)
+  } else {
+    assetOwners.set(assetRelativePath, owner)
+  }
+  expectedAssetRelativePaths.add(assetRelativePath)
+  const assetCopies = []
+  const sourcePath = resolveWithinRoot(sourceRoot, assetRelativePath)
+  if (!sourcePath || !fs.existsSync(sourcePath)) {
+    fail(`${prefix}: missing English ${sourceLabel} asset ${assetRelativePath}.`)
+  } else if (!realPathIsWithinRoot(sourceRoot, sourcePath)) {
+    fail(`${prefix}: English ${sourceLabel} asset escapes its root through a symlink.`)
+  } else {
+    assetCopies.push(sourcePath)
+    if (extension === '.svg' && !safeStandaloneSvg(sourcePath)) {
+      fail(`${prefix}: SVG must be standalone and contain no active or external content.`)
+    }
+  }
+  for (const runtimeRoot of runtimeRoots) {
+    const runtimePath = resolveWithinRoot(path.join(repoRoot, runtimeRoot), assetRelativePath)
+    if (!runtimePath || !fs.existsSync(runtimePath)) {
+      fail(`${prefix}: missing English runtime asset ${runtimeRoot}/${assetRelativePath}.`)
+    } else if (!realPathIsWithinRoot(path.join(repoRoot, runtimeRoot), runtimePath)) {
+      fail(`${prefix}: English runtime asset escapes ${runtimeRoot} through a symlink.`)
+    } else {
+      assetCopies.push(runtimePath)
+    }
+  }
+  if (assetCopies.length === runtimeRoots.length + 1 && new Set(assetCopies.map(sha256)).size !== 1) {
+    fail(`${prefix}: ${sourceLabel}/public/backend asset hashes differ for ${assetRelativePath}.`)
+  }
+}
+
 const failures = []
 let checkedLinks = 0
 let checkedLandscapes = 0
@@ -238,6 +302,8 @@ for (const landscapePath of landscapePaths) {
           fail(`${prefix}: canonical/public/backend asset hashes differ for ${assetRelativePath}.`)
         }
       }
+      checkEnglishEdition(link, prefix, prefix, path.join(repoRoot, canonicalRoot), 'canonical',
+        assetRelativePath, expectedFileName)
     }
   }
 }
@@ -316,6 +382,7 @@ for (const courseAssetRoot of courseVisualizationDirectories) {
         if (assetCopies.length === runtimeRoots.length + 1 && new Set(assetCopies.map(sha256)).size !== 1) {
           fail(`${prefix}: course/public/backend asset hashes differ for ${assetRelativePath}.`)
         }
+        checkEnglishEdition(link, prefix, owner, courseAssetRoot, 'course', assetRelativePath, null)
       }
     }
   }

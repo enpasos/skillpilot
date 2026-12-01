@@ -1,5 +1,5 @@
 import { execFile } from 'node:child_process'
-import { copyFile, mkdir, mkdtemp, realpath, rm, rmdir, writeFile } from 'node:fs/promises'
+import { copyFile, mkdir, mkdtemp, readFile, realpath, rm, rmdir, writeFile } from 'node:fs/promises'
 import { basename, dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 import { promisify } from 'node:util'
@@ -14,6 +14,7 @@ import { MAX_GOAL_BOOK_ORIGINAL_SOURCES_BYTES, parseGoalBookOriginalSources } fr
 import {
   goalBookPublicationPaths,
   parseGoalBookPublicationIndex,
+  type GoalBookPublicationPaths,
   verifyGoalBookSourceAtlasInputs,
   verifyPublishedGoalBook,
   type GoalBookPublicationIndex,
@@ -35,6 +36,7 @@ import {
 } from './prerequisiteReductionProof'
 import { serializeGoalBookOriginalSources } from './goalBookOriginalSources'
 import { goalBookChromiumExecutablePath, writeGoalBookRenderManifest } from './goalBookRenderer'
+import { stableGoalBookJson } from './goalBookModel'
 import {
   GOAL_BOOK_BUILD_CACHE_FILE,
   goalBookBuildCacheMatches,
@@ -58,6 +60,52 @@ export type GoalBookPublicationsBuildOptions = {
   force?: boolean
   outputDirectory?: string
   chromiumExecutablePath?: string
+}
+
+/**
+ * A rendered PDF without the time it was made: the dates Chromium writes and the outline marker's
+ * digest of the dated bytes become zeros of the same length. Everything else stays byte for byte.
+ */
+export const goalBookPdfWithoutGenerationTime = (pdf: Uint8Array): Buffer => Buffer.from(Buffer.from(pdf).toString('latin1')
+  .replace(/(\/(?:CreationDate|ModDate) ?\(D:)([^)]*)\)/gu, (_match, head: string, date: string) => `${head}${date.replace(/[0-9]/gu, '0')})`)
+  .replace(/( source-sha256=)[0-9a-f]{64}/gu, `$1${'0'.repeat(64)}`), 'latin1')
+
+const withoutArtifactDigest = (manifestBytes: string): string => {
+  const { artifactSha256: _artifactSha256, ...rest } = JSON.parse(manifestBytes) as Record<string, unknown>
+  void _artifactSha256
+  return stableGoalBookJson(rest)
+}
+
+/**
+ * Carries a released book's PDF and render manifest forward when a fresh render of the same model and
+ * original sources differs from them only in its generation time, so a rebuild keeps the bytes of an
+ * unchanged book. The publication gate then verifies the carried artifacts like any other.
+ */
+export const carryForwardReleasedGoalBookPdf = async (
+  released: Pick<GoalBookPublicationPaths, 'modelPath' | 'originalSourcesPath' | 'pdfPath' | 'renderManifestPath'>,
+  staged: Pick<GoalBookPublicationPaths, 'modelPath' | 'originalSourcesPath' | 'pdfPath' | 'renderManifestPath'>,
+): Promise<boolean> => {
+  let releasedFiles: Buffer[]
+  try {
+    releasedFiles = await Promise.all([released.modelPath, released.originalSourcesPath, released.pdfPath,
+      released.renderManifestPath].map((path) => readFile(path)))
+  } catch {
+    return false
+  }
+  const [releasedModel, releasedSources, releasedPdf, releasedManifest] = releasedFiles
+  const [stagedModel, stagedSources, stagedPdf, stagedManifest] = await Promise.all([staged.modelPath,
+    staged.originalSourcesPath, staged.pdfPath, staged.renderManifestPath].map((path) => readFile(path)))
+  try {
+    if (!releasedModel.equals(stagedModel) || !releasedSources.equals(stagedSources)
+      || !goalBookPdfWithoutGenerationTime(releasedPdf).equals(goalBookPdfWithoutGenerationTime(stagedPdf))
+      || withoutArtifactDigest(releasedManifest.toString('utf8')) !== withoutArtifactDigest(stagedManifest.toString('utf8'))
+      || JSON.parse(releasedManifest.toString('utf8')).artifactSha256 !== hashGoalBookBuildBytes(releasedPdf)) return false
+  } catch {
+    return false
+  }
+  await writeFile(staged.pdfPath, releasedPdf)
+  await writeFile(staged.renderManifestPath, releasedManifest)
+  return true
 }
 
 export const goalBookBuildArtifactNames = (definition: GoalBookPublicationDefinition): string[] => [
@@ -298,6 +346,10 @@ export const buildGoalBookPublications = async (options: GoalBookPublicationsBui
           chromiumExecutablePath: executablePath,
         })
         await writeGoalBookRenderManifest(manifest, paths.renderManifestPath)
+        // An unchanged book keeps its released bytes: only the generation time would differ.
+        if (await carryForwardReleasedGoalBookPdf(goalBookPublicationPaths(definition, outputDirectory), paths)) {
+          console.log(`Goal-book PDF carried forward with its released bytes: ${definition.bookId}`)
+        }
         rendered += 1
       }
       const outputs: Record<string, string> = {}

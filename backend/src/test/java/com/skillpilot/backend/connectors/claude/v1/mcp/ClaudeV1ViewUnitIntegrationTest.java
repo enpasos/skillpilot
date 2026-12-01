@@ -120,8 +120,9 @@ class ClaudeV1ViewUnitIntegrationTest {
         createLearner(autoPilot, maximum ? "maximum" : List.of());
         newChat();
         // The topmost declared unit is the learner's focus; its child units are offered, the extension only when chosen.
+        // The session is English, so the options carry the authored English titles (session language, #286).
         assertThat(titles(read(ClaudeV1Contract.TOOL_GET_NAVIGATION_OPTIONS, Map.of()).path("navigationOptions")))
-                .containsExactlyElementsOf(maximum ? List.of("Einheitenfach", "Bewegung", "Kraft") : List.of("Einheitenfach", "Bewegung"));
+                .containsExactlyElementsOf(maximum ? List.of("Unit subject", "Motion", "Force") : List.of("Unit subject", "Motion"));
         assertThat(focusIds()).isSubsetOf(focusOf("mechanik"));
 
         // The unit's own opening comes first; the descent into a child unit starts at that child's opening.
@@ -155,7 +156,7 @@ class ClaudeV1ViewUnitIntegrationTest {
         openPractice(boundary, CARD_MOTION);
 
         // Entering the child unit directly: its node is the practice scope of the same card.
-        focus("Bewegung");
+        focus("Motion");
         assertThat(focusIds()).containsExactly(focusOf("bewegung"));
         JsonNode child = context();
         assertBox(child, 1, 1);
@@ -167,7 +168,7 @@ class ClaudeV1ViewUnitIntegrationTest {
             JsonNode beforeForce = context();
             if (!activeId(beforeForce).equals(G.get("G2"))) beforeForce = activatePublished(beforeForce, G.get("G2"));
             complete(beforeForce);
-            focus("Kraft");
+            focus("Force");
             JsonNode force = context();
             if (!done.contains("O3")) {
                 assertThat(frontierIds(force)).doesNotContain(G.get("G3"));

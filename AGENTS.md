@@ -235,6 +235,35 @@ carry the same rules: Claude 1.1.16 and ChatGPT 1.2.2, both published on
 29 November 2026 on the Product Owner's explicit instruction (§0.1). The ChatGPT
 review case N3 checks a partial submission. The Gemini lane is unchanged.
 
+## Product decision of 30 November 2026: the coach gets the authored text of the session language
+
+In every subject the coach gets the authored text of the session language
+where one exists, instead of translating. An English session reads `titleEn`,
+`descriptionEn`, `taskContentEn`, `solutionContentEn`, the rubric step's
+`descriptionEn`, the English link fields and a view structure's `labelEn`,
+each falling back to the main field; a German session reads the main field.
+One rule, `SessionLanguage` in `com.skillpilot.backend.api`, applied by
+`CoachStateProjection.project(state, language)` for the Claude and ChatGPT
+lanes (Gemini keeps its own projection); Claude's exam context carries one
+`task` instead of `taskDe`/`taskEn`, both lanes hand out solution and rubric in
+the session language, and a Verified Recall batch reads the deck of the session
+language from start to grading (an omitted `language` argument follows the
+session). New optional fields: a rubric step's `descriptionEn`, a link's
+`titleEn`, `descriptionEn`, `altTextEn` and, for an image, `urlEn` with its own
+`reviewStatusEn` (`LandscapeService.localize`, the coach and the goal-book
+builder swap them like goal texts). An English image file never inherits the
+main file's approval: the coach and the Cockpit show it only with its own
+curated `reviewStatusEn`, the goal book only through its own QA record (goal,
+`language: "en"`, URL and asset digest), the asset check binds its copies, and
+otherwise the approved main image stays. Old package formats refuse what they
+cannot carry (Product Owner, 30 November 2026): the curriculum package builder
+refuses a landscape whose links or rubric steps carry these English fields,
+naming field, goal and landscape; the lossless package successor, due before
+Mathematics gets units, must carry them. A landscape's `bilingualCheck:
+"gate"` makes `npm run check:two-languages` (formulas of both languages, unit
+labels and promises, link texts, deck pairs) block that landscape; every other
+landscape is reported only.
+
 ## Strategy (Product Owner, 27 November 2026)
 
 Stated by the Product Owner on **27 November 2026**, about 08:15 to 08:20 CET,

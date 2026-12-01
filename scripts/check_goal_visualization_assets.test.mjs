@@ -85,3 +85,32 @@ test('a course link without alt text, with a foreign skillpilotId or a missing a
   assert.match(result.output, /skillpilotId must equal/)
   assert.match(result.output, /missing course asset/)
 })
+
+test('an English image edition with its own review status and identical copies passes', () => {
+  const result = check(fixture({
+    goals: [{ id: 'g1', resourceLinks: [link('g1', '/assets/goal-visualizations/course/a.png',
+      { urlEn: '/assets/goal-visualizations/course/a.en.png', reviewStatusEn: 'pilot', altTextEn: 'An English description.' })] }],
+    courseFiles: { 'course/a.png': 'png bytes', 'course/a.en.png': 'english png bytes' },
+  }))
+  assert.equal(result.status, 0, result.output)
+})
+
+test('an English image edition without its own status, with a stray copy or as the main file fails', () => {
+  const result = check(fixture({
+    goals: [
+      { id: 'g1', resourceLinks: [link('g1', '/assets/goal-visualizations/course/a.png',
+        { urlEn: '/assets/goal-visualizations/course/a.en.png' })] },
+      { id: 'g2', resourceLinks: [link('g2', '/assets/goal-visualizations/course/b.png',
+        { urlEn: '/assets/goal-visualizations/course/b.en.png', reviewStatusEn: 'pilot' })] },
+      { id: 'g3', resourceLinks: [link('g3', '/assets/goal-visualizations/course/c.png',
+        { urlEn: '/assets/goal-visualizations/course/c.png', reviewStatusEn: 'pilot' })] },
+    ],
+    courseFiles: { 'course/a.png': 'a', 'course/a.en.png': 'a en', 'course/b.png': 'b', 'course/b.en.png': 'b en',
+      'course/c.png': 'c' },
+    runtimeOverrides: { 'course/b.en.png': 'other english bytes' },
+  }))
+  assert.equal(result.status, 1)
+  assert.match(result.output, /needs its own reviewStatusEn/)
+  assert.match(result.output, /asset hashes differ for course\/b\.en\.png/)
+  assert.match(result.output, /urlEn must name a file of its own/)
+})

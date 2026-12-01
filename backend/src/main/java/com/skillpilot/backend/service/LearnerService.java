@@ -2912,8 +2912,8 @@ public class LearnerService {
             String practiceScopeId, String language, Learner learner) {
         if (practiceScopeId == null) {
             VerifiedRecallContext full = resolveVerifiedRecallContext(skillpilotId, goalId, language, learner);
-            return new MemoryPracticeContext(full.goal(), full.goal().getTitle(), full.cards(), full.release(),
-                    full.states());
+            return new MemoryPracticeContext(full.goal(), coachGoalTitle(full.goal(), language), full.cards(),
+                    full.release(), full.states());
         }
         if (goalId == null || !hasCompletedPersonalCurriculum(learner)) {
             throw new ResponseStatusException(org.springframework.http.HttpStatus.CONFLICT,
@@ -3459,7 +3459,7 @@ public class LearnerService {
                             : verifiedRecallWaitingInstruction(language, status, context.unitScope()),
                     skillpilotId,
                     context.goal().getId(),
-                    context.goal().getTitle(),
+                    coachGoalTitle(context.goal(), language),
                     context.cards().size(),
                     status.verifiedCards(),
                     status.pendingCards(),
@@ -3485,7 +3485,7 @@ public class LearnerService {
                         : verifiedRecallPromptInstruction(language),
                 skillpilotId,
                 context.goal().getId(),
-                context.goal().getTitle(),
+                coachGoalTitle(context.goal(), language),
                 context.cards().size(),
                 status.verifiedCards(),
                 status.pendingCards(),
@@ -8949,8 +8949,7 @@ public class LearnerService {
     private record ProjectedUnit(String landscapeId, String viewId, String focusId, String scopeId, String openingId,
             String title, DeclaredCourseUnits.Unit declaration) {
         private static ProjectedUnit declared(DeclaredCourseUnits.Unit unit, String language) {
-            String title = "en".equals(language) && org.springframework.util.StringUtils.hasText(unit.labelEn())
-                    ? unit.labelEn() : unit.label();
+            String title = com.skillpilot.backend.api.SessionLanguage.authoredText(language, unit.label(), unit.labelEn());
             return new ProjectedUnit(unit.landscapeId(), null, unit.focusId(), unit.scopeId(), unit.openingId(), title, unit);
         }
     }
@@ -10089,15 +10088,16 @@ public class LearnerService {
         // A unit declared on the node is named by its declaration, in the learner's language.
         var declared = projection.declaredUnits().focus(section.syntheticGoalId());
         if (declared != null) return ProjectedUnit.declared(declared, language).title();
-        if ("en".equals(language) && goal != null && org.springframework.util.StringUtils.hasText(goal.getTitleEn())) {
-            return goal.getTitleEn();
+        if (com.skillpilot.backend.api.SessionLanguage.english(language)) {
+            if (goal != null && org.springframework.util.StringUtils.hasText(goal.getTitleEn())) return goal.getTitleEn();
+            if (org.springframework.util.StringUtils.hasText(section.label())
+                    && org.springframework.util.StringUtils.hasText(section.labelEn())) return section.labelEn();
         }
         return org.springframework.util.StringUtils.hasText(section.label()) ? section.label() : null;
     }
 
     private String coachGoalTitle(LearningGoal goal, String language) {
-        return "en".equals(language) && org.springframework.util.StringUtils.hasText(goal.getTitleEn())
-                ? goal.getTitleEn() : goal.getTitle();
+        return com.skillpilot.backend.api.SessionLanguage.authoredText(language, goal.getTitle(), goal.getTitleEn());
     }
 
     /** One unit-practice activity per deck goal with cards in the box of the learner's card context. */
@@ -12447,7 +12447,8 @@ public class LearnerService {
 
     private FrontierGoal toDeclaredUnitFrontierGoal(DeclaredCourseUnits.Unit unit, String reason) {
         return new FrontierGoal(unit.focusId(), unit.label(), "", "cluster", "tutor", reason,
-                List.of("synthetic:program-unit"), List.of(), null, null, null, null);
+                List.of("synthetic:program-unit"), List.of(), null, null, null, null)
+                .withEnglishText(unit.labelEn(), null);
     }
 
     private FrontierGoal toCompositionStructureFrontierGoal(String goalId, String reason, GoalProjection projection) {
@@ -12460,6 +12461,9 @@ public class LearnerService {
         String description = resolution == null || resolution.referencedGoalIds().isEmpty()
                 ? ""
                 : "Geplanter Lernbereich aus der Curriculum-Ansicht.";
+        String titleEn = resolution == null || resolution.label() == null || resolution.label().isBlank()
+                ? "Planned learning area"
+                : resolution.labelEn();
         return new FrontierGoal(
                 goalId,
                 title,
@@ -12472,7 +12476,8 @@ public class LearnerService {
                 null,
                 null,
                 null,
-                null);
+                null)
+                .withEnglishText(titleEn, description.isEmpty() ? null : "Planned learning area from the curriculum view.");
     }
 
     private FrontierGoal toFrontierGoal(LearningGoal goal, String reason, com.skillpilot.backend.landscape.ExamData examData) {
@@ -12504,7 +12509,8 @@ public class LearnerService {
                 provenance.sourceLicense(),
                 provenance.sourceLicenseUrl(),
                 examData,
-                isExamGoal(goal) && isExamDataReadyForHardCheck(goal.getExamData()));
+                isExamGoal(goal) && isExamDataReadyForHardCheck(goal.getExamData()))
+                .withEnglishText(goal.getTitleEn(), goal.getDescriptionEn());
     }
 
     private record ProvenanceInfo(String sourceRef, String sourceLicense, String sourceLicenseUrl) {
@@ -12593,7 +12599,12 @@ public class LearnerService {
                 trimToNull(readString(rawLink.get("skillpilotId"))),
                 trimToNull(readString(rawLink.get("role"))),
                 trimToNull(readString(rawLink.get("altText"))),
-                trimToNull(readString(rawLink.get("reviewStatus"))));
+                trimToNull(readString(rawLink.get("reviewStatus"))),
+                trimToNull(readString(rawLink.get("titleEn"))),
+                trimToNull(readString(rawLink.get("descriptionEn"))),
+                trimToNull(readString(rawLink.get("altTextEn"))),
+                trimToNull(readString(rawLink.get("urlEn"))),
+                trimToNull(readString(rawLink.get("reviewStatusEn"))));
     }
 
     private String extractLicenseFromTags(List<String> tags) {

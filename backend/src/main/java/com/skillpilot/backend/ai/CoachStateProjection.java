@@ -5,6 +5,7 @@ import com.skillpilot.backend.api.FrontierGoal;
 import com.skillpilot.backend.api.GoalSourceLink;
 import com.skillpilot.backend.api.LearnerGoals;
 import com.skillpilot.backend.api.MasteryUpdateResponse;
+import com.skillpilot.backend.api.SessionLanguage;
 import com.skillpilot.backend.api.StateMachineInfo;
 import com.skillpilot.backend.api.UnifiedLearnerStateResponse;
 import com.skillpilot.backend.landscape.ExamData;
@@ -25,6 +26,10 @@ import org.springframework.stereotype.Component;
  * exam payload after it passes the release/readiness checks. Provider adapters
  * may compact or render the projected state further, but must not bypass this
  * safety boundary.
+ *
+ * <p>Given the session language, the projection also gives the coach the authored text of that
+ * language ({@link SessionLanguage}): goal titles and descriptions, link texts and the task of the
+ * active exam. Without a language it keeps the main fields and both task languages.</p>
  */
 @Component
 public final class CoachStateProjection {
@@ -39,24 +44,29 @@ public final class CoachStateProjection {
     }
 
     public UnifiedLearnerStateResponse project(UnifiedLearnerStateResponse state) {
+        return project(state, null);
+    }
+
+    /** The projection in the session language ({@code de} or {@code en}); see the class comment. */
+    public UnifiedLearnerStateResponse project(UnifiedLearnerStateResponse state, String language) {
         if (state == null) {
             return null;
         }
         StateMachineInfo stateMachine = state.stateMachine();
-        FrontierGoal activeGoal = prepareActiveGoal(state.activeGoal());
+        FrontierGoal activeGoal = prepareActiveGoal(state.activeGoal(), language);
         List<FrontierGoal> frontier = prepareSelectableGoals(filterFrontier(
-                rewriteGoals(state.frontier()),
+                rewriteGoals(state.frontier(), language),
                 stateMachine));
-        LearnerGoals goals = rewriteLearnerGoals(state.goals());
+        LearnerGoals goals = rewriteLearnerGoals(state.goals(), language);
         FrontierGoal stateMachineActiveGoal = stateMachine == null
                 ? null
-                : prepareActiveGoal(stateMachine.activeGoal());
+                : prepareActiveGoal(stateMachine.activeGoal(), language);
         StateMachineInfo preparedStateMachine = stateMachine == null
                 ? null
                 : new StateMachineInfo(
                         stateMachine.state(),
                         stateMachine.requiredAction(),
-                        prepareSelectableGoals(rewriteGoals(stateMachine.goalOptions())),
+                        prepareSelectableGoals(rewriteGoals(stateMachine.goalOptions(), language)),
                         stateMachine.curriculumOptions(),
                         stateMachineActiveGoal,
                         stateMachine.modeOptions());
@@ -76,6 +86,10 @@ public final class CoachStateProjection {
     }
 
     public MasteryUpdateResponse project(MasteryUpdateResponse update) {
+        return project(update, null);
+    }
+
+    public MasteryUpdateResponse project(MasteryUpdateResponse update, String language) {
         if (update == null) {
             return null;
         }
@@ -90,7 +104,7 @@ public final class CoachStateProjection {
                 update.learningState(),
                 update.activeGoal(),
                 update.stateMachine(),
-                update.levelCompletion()));
+                update.levelCompletion()), language);
         return new MasteryUpdateResponse(
                 update.saved(),
                 update.savedGoalId(),
@@ -105,7 +119,47 @@ public final class CoachStateProjection {
     }
 
     public List<FrontierGoal> projectNavigationGoals(List<FrontierGoal> goals) {
-        return prepareSelectableGoals(rewriteGoals(goals));
+        return projectNavigationGoals(goals, null);
+    }
+
+    public List<FrontierGoal> projectNavigationGoals(List<FrontierGoal> goals, String language) {
+        return prepareSelectableGoals(rewriteGoals(goals, language));
+    }
+
+    /**
+     * The goal with its title, description and link texts in the session language. A German
+     * session, and a call without a language, keep the main fields.
+     */
+    public static FrontierGoal inLanguage(FrontierGoal goal, String language) {
+        if (goal == null || !SessionLanguage.english(language)) {
+            return goal;
+        }
+        List<GoalSourceLink> links = goal.resourceLinks() == null ? null : goal.resourceLinks().stream()
+                .map(link -> link == null ? null : link.inLanguage(language)).toList();
+        return new FrontierGoal(
+                goal.id(),
+                SessionLanguage.authoredText(language, goal.title(), goal.titleEn()),
+                SessionLanguage.authoredText(language, goal.description(), goal.descriptionEn()),
+                goal.type(),
+                goal.nodeKind(),
+                goal.semanticKind(),
+                goal.reason(),
+                goal.tags(),
+                links,
+                goal.sourceRef(),
+                goal.sourceLicense(),
+                goal.sourceLicenseUrl(),
+                goal.examData(),
+                goal.examReadyForSelection(),
+                goal.selectionGoalIds(),
+                goal.studyGuidance(),
+                goal.titleEn(),
+                goal.descriptionEn());
+    }
+
+    /** The goal title in the session language, for texts that name a goal outside the projection. */
+    public static String title(FrontierGoal goal, String language) {
+        return goal == null ? null : SessionLanguage.authoredText(language, goal.title(), goal.titleEn());
     }
 
     public boolean isExamReadyForHardCheck(FrontierGoal goal) {
@@ -121,13 +175,13 @@ public final class CoachStateProjection {
         return normalizeMathDelimitersForChat(rewriteAssetLinks(content));
     }
 
-    private FrontierGoal prepareActiveGoal(FrontierGoal goal) {
-        FrontierGoal rewritten = rewriteGoal(goal);
+    private FrontierGoal prepareActiveGoal(FrontierGoal goal, String language) {
+        FrontierGoal rewritten = rewriteGoal(goal, language);
         if (rewritten == null || rewritten.examData() == null) {
             return rewritten;
         }
         if (isExamDataReadyForHardCheck(rewritten.examData())) {
-            return withExamData(rewritten, taskOnlyExamData(rewritten.examData()));
+            return withExamData(rewritten, taskOnlyExamData(rewritten.examData(), language));
         }
         return withExamData(rewritten, null);
     }
@@ -149,13 +203,24 @@ public final class CoachStateProjection {
                 examData,
                 goal.examReadyForSelection(),
                 goal.selectionGoalIds(),
-                goal.studyGuidance());
+                goal.studyGuidance(),
+                goal.titleEn(),
+                goal.descriptionEn());
     }
 
-    private ExamData taskOnlyExamData(ExamData exam) {
+    /**
+     * The released task with its maximum score. With a session language only the task of that
+     * language is published, as {@code taskContent}; without one both authored languages stay.
+     */
+    private ExamData taskOnlyExamData(ExamData exam, String language) {
         ExamData projected = new ExamData();
-        projected.setTaskContent(exam.getTaskContent());
-        projected.setTaskContentEn(exam.getTaskContentEn());
+        if (language == null) {
+            projected.setTaskContent(exam.getTaskContent());
+            projected.setTaskContentEn(exam.getTaskContentEn());
+        } else {
+            projected.setTaskContent(SessionLanguage.authoredText(
+                    language, exam.getTaskContent(), exam.getTaskContentEn()));
+        }
         if (exam.getScoring() != null && exam.getScoring().getMaxPoints() > 0) {
             TaskOnlyScoring scoring = new TaskOnlyScoring();
             scoring.setMaxPoints(exam.getScoring().getMaxPoints());
@@ -164,12 +229,12 @@ public final class CoachStateProjection {
         return projected;
     }
 
-    private LearnerGoals rewriteLearnerGoals(LearnerGoals goals) {
+    private LearnerGoals rewriteLearnerGoals(LearnerGoals goals, String language) {
         if (goals == null) {
             return null;
         }
         return new LearnerGoals(
-                stripExamData(rewriteGoals(goals.planned())),
+                stripExamData(rewriteGoals(goals.planned(), language)),
                 goals.mastered_count(),
                 goals.total_count(),
                 goals.personalized(),
@@ -177,11 +242,11 @@ public final class CoachStateProjection {
                 goals.scope_completed());
     }
 
-    private List<FrontierGoal> rewriteGoals(List<FrontierGoal> goals) {
+    private List<FrontierGoal> rewriteGoals(List<FrontierGoal> goals, String language) {
         if (goals == null || goals.isEmpty()) {
             return goals;
         }
-        return goals.stream().map(this::rewriteGoal).toList();
+        return goals.stream().map(goal -> rewriteGoal(goal, language)).toList();
     }
 
     private List<FrontierGoal> stripExamData(List<FrontierGoal> goals) {
@@ -234,7 +299,9 @@ public final class CoachStateProjection {
                 null,
                 goal.examReadyForSelection(),
                 goal.selectionGoalIds(),
-                goal.studyGuidance());
+                goal.studyGuidance(),
+                goal.titleEn(),
+                goal.descriptionEn());
     }
 
     private List<FrontierGoal> filterFrontier(List<FrontierGoal> frontier, StateMachineInfo stateMachine) {
@@ -248,10 +315,11 @@ public final class CoachStateProjection {
         return atomic.isEmpty() ? frontier : atomic;
     }
 
-    private FrontierGoal rewriteGoal(FrontierGoal goal) {
-        if (goal == null) {
+    private FrontierGoal rewriteGoal(FrontierGoal source, String language) {
+        if (source == null) {
             return null;
         }
+        FrontierGoal goal = inLanguage(source, language);
         List<GoalSourceLink> resourceLinks = rewriteResourceLinks(goal.resourceLinks());
         ExamData rewrittenExam = null;
         if (goal.examData() != null) {
@@ -288,7 +356,9 @@ public final class CoachStateProjection {
                 rewrittenExam,
                 goal.examReadyForSelection(),
                 goal.selectionGoalIds(),
-                goal.studyGuidance());
+                goal.studyGuidance(),
+                goal.titleEn(),
+                goal.descriptionEn());
     }
 
     private List<GoalSourceLink> rewriteResourceLinks(List<GoalSourceLink> links) {
@@ -304,20 +374,7 @@ public final class CoachStateProjection {
         if (link == null) {
             return null;
         }
-        return new GoalSourceLink(
-                link.type(),
-                link.title(),
-                rewriteResourceLinkUrl(link.url()),
-                link.resourceType(),
-                link.provider(),
-                link.sections(),
-                link.description(),
-                link.lang(),
-                link.license(),
-                link.skillpilotId(),
-                link.role(),
-                link.altText(),
-                link.reviewStatus());
+        return link.withUrl(rewriteResourceLinkUrl(link.url()));
     }
 
     private boolean isGoalVisualizationImage(GoalSourceLink link) {

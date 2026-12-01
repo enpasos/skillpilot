@@ -279,6 +279,18 @@ literals (semantic-kind ledger and `EXPECTED_COUNTS`, atomicity and atlas
 expectations where they apply) and rebuilds the K4 receipt by its function.
 See the decisions of 30 November at the top of `AGENTS.md`.
 
+**Authored text of the session language (Product Owner, 30 November 2026).**
+In every subject the coach gets the authored text of the session language
+where one exists: an English session reads the `*En` fields of goals, exams,
+rubric steps (`descriptionEn`), view structures (`labelEn`) and links
+(`titleEn`, `descriptionEn`, `altTextEn`; `urlEn` for an image only with its
+own `reviewStatusEn`), else the main field; a German session the main field
+(`SessionLanguage`, `CoachStateProjection.project(state, language)`; Claude's
+exam context has one `task`). The package builder refuses English link and
+rubric fields until the lossless package successor carries them. A landscape
+with `bilingualCheck: "gate"` must pass `npm run check:two-languages`; all
+others are reported. See the decision at the top of `AGENTS.md`.
+
 **Learning units in views, composition view 1.4 (30 November 2026).** A view
 declares a unit on a `structure` node with `learningUnit: {promise, promiseEn,
 revision}` and states `learningUnitCoverage` at its root; everything else is

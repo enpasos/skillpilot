@@ -200,6 +200,47 @@ def build_runtime_scope_contract(
     return scope_dimensions, offered_scopes
 
 
+# The English editions of link texts, of an image file and of a rubric step text
+# (landscape runtime schema, 30 November 2026). The compiled-landscape contracts of
+# packages 1.0 to 1.3 close their link and rubric-step definitions without them, so
+# they cannot carry them; the lossless package successor must (AGENTS.md).
+UNTRANSPORTABLE_LINK_LANGUAGE_FIELDS = ("titleEn", "descriptionEn", "altTextEn", "urlEn", "reviewStatusEn")
+UNTRANSPORTABLE_STEP_LANGUAGE_FIELDS = ("descriptionEn",)
+
+
+def refuse_untransportable_language_fields(landscape: Mapping[str, Any], source: str) -> None:
+    """Refuse, before any projection, a landscape whose English link or rubric fields
+    this package format would have to drop or fail on deep in schema validation."""
+    landscape_id = landscape.get("landscapeId")
+    for goal in landscape.get("goals") or []:
+        if not isinstance(goal, Mapping):
+            continue
+        goal_id = goal.get("id")
+        for index, link in enumerate(goal.get("resourceLinks") or []):
+            if not isinstance(link, Mapping):
+                continue
+            for field in UNTRANSPORTABLE_LINK_LANGUAGE_FIELDS:
+                if field in link:
+                    raise CompilationError(
+                        f"Landscape {landscape_id} ({source}): goal {goal_id} resource link {index} carries "
+                        f"{field}; this curriculum package format cannot carry the English fields of links "
+                        "or rubric steps. The lossless package successor must carry them first."
+                    )
+        exam = goal.get("examData")
+        steps = exam.get("scoring", {}).get("steps") if isinstance(exam, Mapping) and isinstance(
+            exam.get("scoring"), Mapping) else None
+        for step in steps or []:
+            if not isinstance(step, Mapping):
+                continue
+            for field in UNTRANSPORTABLE_STEP_LANGUAGE_FIELDS:
+                if field in step:
+                    raise CompilationError(
+                        f"Landscape {landscape_id} ({source}): goal {goal_id} rubric step {step.get('id')} "
+                        f"carries {field}; this curriculum package format cannot carry the English fields of "
+                        "links or rubric steps. The lossless package successor must carry them first."
+                    )
+
+
 def validate_json_scalars(value: Any, source: str) -> None:
     if isinstance(value, float) and not math.isfinite(value):
         raise CompilationError(f"Non-finite number in {source}")
@@ -2980,6 +3021,7 @@ def compile_model(profile_path: Path, output_root: Path) -> dict[str, Any]:
     source_landscape = load_json(source_landscape_path)
     if not isinstance(source_landscape, dict):
         raise CompilationError("Canonical landscape must be an object")
+    refuse_untransportable_language_fields(source_landscape, profile["canonicalLandscape"]["sourcePath"])
     if source_landscape.get("landscapeId") != profile["canonicalLandscape"]["landscapeId"]:
         raise CompilationError("Canonical landscape identity does not match build profile")
     if source_landscape.get("subject") != package["subject"]:
