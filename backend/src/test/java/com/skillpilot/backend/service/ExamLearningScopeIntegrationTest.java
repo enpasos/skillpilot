@@ -48,6 +48,17 @@ class ExamLearningScopeIntegrationTest {
     private static final String ROOT = "bf980fff-b62b-4ea4-a20d-31681a7ad785";
     private static final String UNIT_INTRO = "a4d4efe1-7d30-526b-ac9c-806113da4363";
     private static final String CHILD_INTRO = "b4e95dce-8537-5e38-8aa6-0d9cfaa2b19e";
+    // Since the pilot integration of 1 Dec 2026 (#305) every E.1 child, E.2, its children and E.3 open
+    // with an opening of their own; the exam scope reaches the E.1 children, the E.2 child "several
+    // forces" (road traffic) and E.3.
+    private static final String UNIFORM_MOTION_INTRO = "d848a3f7-b4a8-51f4-8488-709ed645a82e";
+    private static final String AIR_AND_VACUUM_INTRO = "a8ed16f6-c907-590d-8dc4-0ee08c7b949d";
+    private static final String TWO_MOTIONS_INTRO = "2f16e818-e631-54a8-8da4-c63aa7507550";
+    private static final String E2_INTRO = "4efac441-84c2-5f00-8662-b60e187782c1";
+    private static final String SEVERAL_FORCES_INTRO = "1e8447ae-a678-5333-8a3f-461111bd2dba";
+    private static final String E3_INTRO = "1e587f49-93ac-5142-8f4b-fedb0ad3b255";
+    private static final List<String> RECEIVED_INTRODUCTIONS = List.of(UNIT_INTRO, CHILD_INTRO,
+            UNIFORM_MOTION_INTRO, AIR_AND_VACUUM_INTRO, TWO_MOTIONS_INTRO, E2_INTRO, SEVERAL_FORCES_INTRO, E3_INTRO);
     private static final String DIAGRAMS = "ce431132-dfc4-42c2-aff6-bd72035190f8";
     private static final String UNIFORM = "971beafa-6ba5-4c82-ac8b-7ebf66eec3dd";
     private static final String ACCELERATION = "e4b38061-1f28-43ad-8371-a3e7c0e81856";
@@ -127,7 +138,8 @@ class ExamLearningScopeIntegrationTest {
         assertThat(activated.activeGoalId()).isEqualTo(UNIT_INTRO);
         assertThat(storedMastery()).isEmpty();
         assertThat(storedFocus()).containsExactlyInAnyOrderElementsOf(EXAM_ROOTS);
-        assertThat(learners.getFrontier(id())).containsExactly(UNIT_INTRO);
+        // The exam scope also reaches a goal of E.2 and one of E.3, whose units open with their own openings.
+        assertThat(learners.getFrontier(id())).containsExactly(UNIT_INTRO, E2_INTRO, E3_INTRO);
         assertThat(physicsStatus().learningScope().goalIds()).containsExactlyInAnyOrderElementsOf(EXAM_ROOTS);
         assertThat(physicsStatus().learningScope().targetGoalCount()).isEqualTo(12);
         assertThat(physicsStatus().periodGauge().target()).isZero();
@@ -135,10 +147,20 @@ class ExamLearningScopeIntegrationTest {
         assertThat(received.status()).isEqualTo(CoachToolFacade.MasteryStatus.UPDATED);
         assertThat(storedMastery()).containsExactlyEntriesOf(Map.of(UNIT_INTRO, 1.0));
         assertThat(storedFocus()).containsExactlyInAnyOrderElementsOf(EXAM_ROOTS);
+        // Guided descent: the parent's opening, then the opening of the diagram goal's own child (#305).
+        assertThat(learners.getCoachLearnerState(id()).activeGoal().id()).isEqualTo(UNIFORM_MOTION_INTRO);
+        assertThat(learners.getFrontier(id())).doesNotContain(DIAGRAMS);
+        var child = coachTools.setMastery(id(), new MasteryUpdateRequest(
+                Map.of(UNIFORM_MOTION_INTRO, 1.0), UNIFORM_MOTION_INTRO));
+        assertThat(child.status()).isEqualTo(CoachToolFacade.MasteryStatus.UPDATED);
+        assertThat(storedMastery()).containsExactlyInAnyOrderEntriesOf(Map.of(UNIT_INTRO, 1.0, UNIFORM_MOTION_INTRO, 1.0));
         var coach = learners.getCoachLearnerState(id());
         assertThat(coach.activeGoal().id()).isEqualTo(DIAGRAMS);
-        assertThat(coach.frontier()).extracting(FrontierGoal::id).containsExactlyInAnyOrder(DIAGRAMS, CHILD_INTRO);
-        assertThat(learners.getFrontier(id())).containsExactlyInAnyOrder(DIAGRAMS, CHILD_INTRO);
+        // Beside the diagram goal, the other units of the scope offer their own openings (#305).
+        assertThat(coach.frontier()).extracting(FrontierGoal::id).containsExactlyInAnyOrder(DIAGRAMS, CHILD_INTRO,
+                AIR_AND_VACUUM_INTRO, TWO_MOTIONS_INTRO, E2_INTRO, E3_INTRO);
+        assertThat(learners.getFrontier(id())).containsExactlyInAnyOrder(DIAGRAMS, CHILD_INTRO,
+                AIR_AND_VACUUM_INTRO, TWO_MOTIONS_INTRO, E2_INTRO, E3_INTRO);
         assertThat(coach.goals().planned()).extracting(FrontierGoal::id)
                 .containsExactlyInAnyOrderElementsOf(EXAM_ROOTS);
         assertThat(coach.goals().scope().total_atomic()).isEqualTo(12);
@@ -149,11 +171,12 @@ class ExamLearningScopeIntegrationTest {
         assertThat(status.learningScope().progressText()).doesNotContain("Offene Voraussetzungen");
         assertThat(status.periodGauge().target()).isZero();
         assertThat(status.balanceGauge()).isNull();
-        assertThat(storedMastery()).containsExactlyEntriesOf(Map.of(UNIT_INTRO, 1.0));
+        assertThat(storedMastery()).containsExactlyInAnyOrderEntriesOf(Map.of(UNIT_INTRO, 1.0, UNIFORM_MOTION_INTRO, 1.0));
 
         var next = coachTools.setMastery(id(), new MasteryUpdateRequest(Map.of(DIAGRAMS, 1.0), DIAGRAMS));
         assertThat(next.status()).isEqualTo(CoachToolFacade.MasteryStatus.UPDATED);
-        assertThat(storedMastery()).containsExactlyInAnyOrderEntriesOf(Map.of(UNIT_INTRO, 1.0, DIAGRAMS, 1.0));
+        assertThat(storedMastery()).containsExactlyInAnyOrderEntriesOf(
+                Map.of(UNIT_INTRO, 1.0, UNIFORM_MOTION_INTRO, 1.0, DIAGRAMS, 1.0));
         assertThat(storedFocus()).containsExactlyInAnyOrderElementsOf(EXAM_ROOTS);
         assertThat(learners.getCoachLearnerState(id()).frontier()).extracting(FrontierGoal::id)
                 .contains(UNIFORM).doesNotContain(ACCELERATION);
@@ -236,7 +259,7 @@ class ExamLearningScopeIntegrationTest {
                 .containsExactlyInAnyOrderElementsOf(targets);
         assertThat(resumed.state().goals().scope().total_atomic()).isEqualTo(12);
         assertThat(resumed.state().goals().scope_completed()).isFalse();
-        assertThat(resumed.state().frontier()).extracting(FrontierGoal::id).containsExactly(UNIT_INTRO);
+        assertThat(resumed.state().frontier()).extracting(FrontierGoal::id).containsExactly(UNIT_INTRO, E2_INTRO, E3_INTRO);
         assertThat(physicsStatus().periodGauge().target()).isZero();
         assertThat(physicsStatus().balanceGauge()).isNull();
         entityManager.flush();
@@ -256,10 +279,14 @@ class ExamLearningScopeIntegrationTest {
         assertThat(activated.activeGoalId()).isEqualTo(UNIT_INTRO);
         assertThat(storedMastery()).isEmpty();
         var received = learners.setMastery(id(), new MasteryUpdateRequest(Map.of(UNIT_INTRO, 1.0), UNIT_INTRO));
-        assertThat(received.activeGoal()).isNull();
+        // Guided descent continues with the opening of the diagram goal's own child (#305); no goal of the
+        // scope starts, because its outside prerequisites stay open.
+        assertThat(received.activeGoal().id()).isEqualTo(UNIFORM_MOTION_INTRO);
         assertThat(storedMastery()).containsExactlyEntriesOf(Map.of(UNIT_INTRO, 1.0));
         assertThat(storedFocus()).containsExactlyInAnyOrderElementsOf(EXAM_ROOTS);
-        assertThat(received.frontier()).extracting(FrontierGoal::id).containsExactly(CHILD_INTRO);
+        // Only the openings of the scope's units, no goal of the scope (#305).
+        assertThat(received.frontier()).extracting(FrontierGoal::id).containsExactly(UNIFORM_MOTION_INTRO, CHILD_INTRO,
+                AIR_AND_VACUUM_INTRO, TWO_MOTIONS_INTRO, E2_INTRO, E3_INTRO);
         assertThat(physicsStatus().learningScope().goalIds()).containsExactlyInAnyOrderElementsOf(EXAM_ROOTS);
         assertThat(physicsStatus().learningScope().achievedGoalCount()).isZero();
     }
@@ -328,7 +355,10 @@ class ExamLearningScopeIntegrationTest {
         assertThat(storedMastery()).isEmpty();
 
         var received = learners.setMastery(id(), new MasteryUpdateRequest(Map.of(UNIT_INTRO, 1.0), UNIT_INTRO));
-        assertThat(received.activeGoal().id()).isEqualTo(DIAGRAMS);
+        // Guided descent: the parent's opening, then the opening of the diagram goal's own child (#305).
+        assertThat(received.activeGoal().id()).isEqualTo(UNIFORM_MOTION_INTRO);
+        var child = learners.setMastery(id(), new MasteryUpdateRequest(Map.of(UNIFORM_MOTION_INTRO, 1.0), UNIFORM_MOTION_INTRO));
+        assertThat(child.activeGoal().id()).isEqualTo(DIAGRAMS);
         assertThat(physicsStatus().periodGauge().completed()).isZero();
         assertThat(physicsStatus().learningScope().targetGoalCount()).isEqualTo(12);
         assertThat(physicsStatus().learningScope().achievedGoalCount()).isZero();
@@ -339,7 +369,7 @@ class ExamLearningScopeIntegrationTest {
         assertThat(physicsStatus().periodGauge().completed()).isEqualTo(2);
         assertThat(storedFocus()).containsExactlyInAnyOrderElementsOf(EXAM_ROOTS);
         assertThat(storedMastery()).containsExactlyInAnyOrderEntriesOf(
-                Map.of(UNIT_INTRO, 1.0, DIAGRAMS, 1.0, UNIFORM, 1.0));
+                Map.of(UNIT_INTRO, 1.0, UNIFORM_MOTION_INTRO, 1.0, DIAGRAMS, 1.0, UNIFORM, 1.0));
     }
 
     @Test
@@ -362,8 +392,11 @@ class ExamLearningScopeIntegrationTest {
         assertThat(storedFocus()).containsExactly(DIAGRAMS);
         assertThat(physicsStatus().learningScope().goalIds()).containsExactly(DIAGRAMS);
         var received = learners.setMastery(id(), new MasteryUpdateRequest(Map.of(UNIT_INTRO, 1.0), UNIT_INTRO));
-        assertThat(received.activeGoal().id()).isEqualTo(DIAGRAMS);
-        assertThat(storedMastery()).containsExactlyEntriesOf(Map.of(UNIT_INTRO, 1.0));
+        // Guided descent: the parent's opening, then the opening of the diagram goal's own child (#305).
+        assertThat(received.activeGoal().id()).isEqualTo(UNIFORM_MOTION_INTRO);
+        var child = learners.setMastery(id(), new MasteryUpdateRequest(Map.of(UNIFORM_MOTION_INTRO, 1.0), UNIFORM_MOTION_INTRO));
+        assertThat(child.activeGoal().id()).isEqualTo(DIAGRAMS);
+        assertThat(storedMastery()).containsExactlyInAnyOrderEntriesOf(Map.of(UNIT_INTRO, 1.0, UNIFORM_MOTION_INTRO, 1.0));
         assertThat(physicsStatus().learningScope().sourceBlockId()).isEqualTo("first");
     }
 
@@ -377,8 +410,11 @@ class ExamLearningScopeIntegrationTest {
         assertThat(storedFocus()).containsExactlyInAnyOrderElementsOf(EXAM_ROOTS);
         assertThat(storedMastery()).isEmpty();
         var received = learners.setMastery(id(), new MasteryUpdateRequest(Map.of(UNIT_INTRO, 1.0), UNIT_INTRO));
-        assertThat(received.activeGoal().id()).isEqualTo(DIAGRAMS);
-        assertThat(storedMastery()).containsExactlyEntriesOf(Map.of(UNIT_INTRO, 1.0));
+        // Guided descent: the parent's opening, then the opening of the diagram goal's own child (#305).
+        assertThat(received.activeGoal().id()).isEqualTo(UNIFORM_MOTION_INTRO);
+        var child = learners.setMastery(id(), new MasteryUpdateRequest(Map.of(UNIFORM_MOTION_INTRO, 1.0), UNIFORM_MOTION_INTRO));
+        assertThat(child.activeGoal().id()).isEqualTo(DIAGRAMS);
+        assertThat(storedMastery()).containsExactlyInAnyOrderEntriesOf(Map.of(UNIT_INTRO, 1.0, UNIFORM_MOTION_INTRO, 1.0));
         assertThat(physicsStatus().learningScope().goalIds()).containsExactlyInAnyOrderElementsOf(EXAM_ROOTS);
     }
 
@@ -563,10 +599,10 @@ class ExamLearningScopeIntegrationTest {
         ReflectionTestUtils.setField(plans, "clock", clock);
         ReflectionTestUtils.setField(learners, "learningPlanClock", clock);
     }
-    /** These continuation tests start after the learner explicitly received both unit openings. */
+    /** These continuation tests start after the learner explicitly received the openings of the units. */
     private void recordReceivedUnitIntroductions() {
-        masteryRepository.saveAllAndFlush(List.of(new Mastery(learner, UNIT_INTRO, 1.0),
-                new Mastery(learner, CHILD_INTRO, 1.0)));
+        masteryRepository.saveAllAndFlush(RECEIVED_INTRODUCTIONS.stream()
+                .map(opening -> new Mastery(learner, opening, 1.0)).toList());
     }
 
     private void preparePriorKnowledgeAndReceivedUnitIntroductions(List<String> targets) {
