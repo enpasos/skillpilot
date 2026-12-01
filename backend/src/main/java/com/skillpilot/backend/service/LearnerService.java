@@ -1349,7 +1349,8 @@ public class LearnerService {
         if (practiceGoals.isEmpty()) return;
         // These facts are stable for this read. Each candidate still gets its own exact prospective focus.
         var frontierFacts = SingletonSupplier.of(() -> richFrontierFacts(learner, projection));
-        Set<String> unitOpeningIds = guidedUnitOrientationScopes(projection).keySet();
+        Map<String, Set<String>> unitOpeningScopes = guidedUnitOrientationScopes(projection);
+        Set<String> unitOpeningIds = unitOpeningScopes.keySet();
         for (String id : practiceGoals) {
             if (!compiled.targetGoalIds().contains(id) || evaluation.masteredGoalIds().contains(id)) continue;
             Map<String, Integer> distance = new LinkedHashMap<>();
@@ -1384,8 +1385,12 @@ public class LearnerService {
             var frontier = filterAtomicFrontier(getRichFrontier(learner, projection, frontierFacts.get(),
                     false, focus, false, followedScope));
             String start = frontier.stream().map(FrontierGoal::id).filter(id::equals).findFirst().orElse(null);
+            // A strict focus also holds the prerequisites. The opening of a prerequisite's own unit is
+            // reached through that prerequisite below, which parks behind it; only an opening whose unit
+            // holds the goal itself starts the goal's own entry.
             if (start == null) start = frontier.stream().filter(goal -> unitOpeningIds.contains(goal.id()))
-                    .map(FrontierGoal::id).findFirst().orElse(null);
+                    .map(FrontierGoal::id).filter(opening -> !strict || unitOpeningScopes.get(opening).contains(id))
+                    .findFirst().orElse(null);
             if (start == null && strict) {
                 start = frontier.stream().map(FrontierGoal::id).filter(prerequisites::contains)
                         .filter(goal -> !isExamGoal(graph.get(goal)))

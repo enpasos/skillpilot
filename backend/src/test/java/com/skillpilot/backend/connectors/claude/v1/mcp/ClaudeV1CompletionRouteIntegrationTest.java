@@ -76,8 +76,10 @@ class ClaudeV1CompletionRouteIntegrationTest {
     // The openings of E.2 and of its child "several forces", where road traffic stands since the E.2 cut.
     private static final List<String> TRAFFIC_UNIT_OPENINGS = List.of(
             "4efac441-84c2-5f00-8662-b60e187782c1", "1e8447ae-a678-5333-8a3f-461111bd2dba");
+    private static final String UNIFORM_MOTION_OPENING = "d848a3f7-b4a8-51f4-8488-709ed645a82e";
     private static final java.util.Set<String> CHILD_OPENINGS = java.util.Set.of(FALL_OPENING,
-            "d848a3f7-b4a8-51f4-8488-709ed645a82e", "a8ed16f6-c907-590d-8dc4-0ee08c7b949d", "2f16e818-e631-54a8-8da4-c63aa7507550");
+            UNIFORM_MOTION_OPENING, "a8ed16f6-c907-590d-8dc4-0ee08c7b949d", "2f16e818-e631-54a8-8da4-c63aa7507550");
+    private static final String PART_A = "ee7d5f3d-858f-59d6-89b0-e5a7f437f458";
     private static final String ROOT = "a0e13c56-c25f-4742-9272-3a1a603ee52e";
     private static final String MATH = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
     private static final String PREPARATION = "3016ec37-1c2e-47db-83f5-e767923bc97e";
@@ -480,6 +482,9 @@ class ClaudeV1CompletionRouteIntegrationTest {
         prior.removeAll(steps);
         prior.remove(FALL_OPENING);
         prior.add(MOTION_OPENING);
+        // Since the pilot integration of 1 Dec 2026 part A stands in this child beside part D. It is no
+        // step of the guided order, so this case about the experimental steps starts after part A.
+        prior.add(PART_A);
         masteryRepository.saveAllAndFlush(prior.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
         assertThat(learners.getFrontier(learnerId)).contains(FALL_OPENING).doesNotContainAnyElementsOf(steps);
         masteryRepository.saveAndFlush(new Mastery(learner, FALL_OPENING, 1.0));
@@ -1202,10 +1207,14 @@ class ClaudeV1CompletionRouteIntegrationTest {
             var preparationFocus = new java.util.ArrayList<>(expected);
             preparationFocus.add(acceleration);
             String closest = "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2";
+            // Since the pilot integration of 1 Dec 2026 the uniform-motion child opens with its own opening,
+            // which the guided entry offers before that child's goals among the prerequisites.
             assertThat(learners.getUncompactedRichFrontierForFocus(learnerId, preparationFocus))
                     .extracting(com.skillpilot.backend.api.FrontierGoal::id).containsExactlyInAnyOrder(closest,
-                            "65365dce-f33f-49d8-9516-42f75883aa86");
+                            "65365dce-f33f-49d8-9516-42f75883aa86", UNIFORM_MOTION_OPENING);
+            // The opening of a prerequisite's child (here uniform motion) is no start of the goal's own entry.
             assertThat(action.practice().startGoalId()).as("Shortest eligible prerequisite path (3 instead of 5)").isEqualTo(closest);
+            assertThat(action.practice().orientationGoalId()).isNull();
             assertThatThrownBy(() -> learners.setActiveGoal(learnerId, acceleration))
                     .isInstanceOf(org.springframework.web.server.ResponseStatusException.class);
         } else assertThat(action.practice().startGoalId()).isEqualTo(acceleration);

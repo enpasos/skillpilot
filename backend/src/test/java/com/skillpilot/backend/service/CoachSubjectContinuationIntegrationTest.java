@@ -81,6 +81,7 @@ class CoachSubjectContinuationIntegrationTest {
     static final String MOTION_OPENING = "a4d4efe1-7d30-526b-ac9c-806113da4363";
     static final String FALL_OPENING = "b4e95dce-8537-5e38-8aa6-0d9cfaa2b19e";
     static final String DIAGRAMS = "ae67bcf1-f3ee-50d6-9a12-25a159dff659";
+    static final String UNIFORM_MOTION_OPENING = "d848a3f7-b4a8-51f4-8488-709ed645a82e";
     @Autowired LearnerService learners;
     @Autowired LearnerLearningPlanService plans;
     @Autowired LearnerRepository repository;
@@ -207,9 +208,13 @@ class CoachSubjectContinuationIntegrationTest {
         assertThat(storedMastery(unit.learner())).isEqualTo(before);
         assertThat(json.<JsonNode>valueToTree(passes.findForGoals(unit.learner(), unit.parts()))).isEqualTo(receipts);
         completeOpening(session, MOTION_OPENING);
+        // Since the pilot integration of 1 Dec 2026 the diagram goal's learning place, the uniform-motion
+        // child, opens with its own opening before the goal.
+        assertParkedUnitTarget(unit.learner(), UNIFORM_MOTION_OPENING, DIAGRAMS);
+        completeOpening(session, UNIFORM_MOTION_OPENING);
         assertThat(repository.findById(unit.learner()).orElseThrow().getActiveGoalId()).isEqualTo(DIAGRAMS);
         assertThat(repository.findById(unit.learner()).orElseThrow().getPendingUnitEntry()).isNull();
-        assertOnlyOpeningsAdded(unit.learner(), before, Set.of(MOTION_OPENING));
+        assertOnlyOpeningsAdded(unit.learner(), before, Set.of(MOTION_OPENING, UNIFORM_MOTION_OPENING));
         assertThat(json.<JsonNode>valueToTree(passes.findForGoals(unit.learner(), unit.parts()))).isEqualTo(receipts);
     }
 
