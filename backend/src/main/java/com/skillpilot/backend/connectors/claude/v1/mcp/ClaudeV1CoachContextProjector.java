@@ -509,7 +509,9 @@ public class ClaudeV1CoachContextProjector {
                     + "never limit learning within the Personal Curriculum. For an explicit learning request, "
                     + "use published resumeAvailable or canContinue capabilities even if a plan is missing or "
                     + "outdated; the backend selects an eligible personal target. Any plan correction can be "
-                    + "handled separately by the teacher. Do not send the learner through plan configuration.";
+                    + "handled separately by the teacher. Do not send the learner through plan configuration, and do "
+                    + "not raise, draft or set up a learning plan yourself. Only if the learner asks where a plan is "
+                    + "set up, name skillpilot.com under ‘Kurse planen’ (‘Plan courses’), never the Cockpit.";
         };
         return Map.of("state", state, "instruction", instruction);
     }

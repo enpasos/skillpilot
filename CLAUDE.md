@@ -325,6 +325,17 @@ read it; packages, the stage-plan tool and the view editor refuse it (decision
 2). No Hessian view declares units yet. See `AGENTS.md` §2.4 and
 `contracts/composition-view/v1.4/README.md`.
 
+**Course units on their catalog cluster (Product Owner, 1 December 2026).**
+A course unit is declared on its catalog cluster by a `learningUnit` object
+(`promise`, `promiseEn`, `revision`, optional `after` with sibling goal IDs),
+as composition view 1.4 does on a structure node; the cluster ID is its only
+ID (focus and card scope) and its name is the cluster title with the number.
+Computed IDs stored from 27 November to 1 December 2026 are translated by a
+frozen table without expiry. `programUnits`/`goalPlacements` stay readable
+only for the three Gymnasium catalog units until they move into the Hessian
+views. Steps S1 to S3 in
+`docs/dev/course-units-on-clusters-concept-2026-12-01.md`; see `AGENTS.md`.
+
 **Section selection of a plan (26 November 2026, issue #216).** A learning
 plan belongs to one subject. The complete selection of a section is the
 subject's own goals under it; a goal of another subject that has its learning

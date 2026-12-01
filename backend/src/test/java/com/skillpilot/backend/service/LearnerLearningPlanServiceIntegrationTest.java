@@ -437,7 +437,7 @@ class LearnerLearningPlanServiceIntegrationTest {
                 .thenReturn(List.of(frontier("atom-a")));
         var status = service.getTodayStatus(LEARNER_ID, null);
         assertThat(status.subjects()).isEmpty();
-        assertThat(status.statusText()).isEqualTo("Kein Lernplan eingerichtet.");
+        assertThat(status.statusText()).isEqualTo("Kein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.");
         assertThat(status.noticeText()).isEqualTo(status.statusText());
         assertThat(status.evaluable()).isFalse();
         assertThat(status.resumeAvailable()).isTrue();
