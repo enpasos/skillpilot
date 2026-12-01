@@ -11616,8 +11616,9 @@ public class LearnerService {
             }
             candidateIds.addAll(projection.presentationRootGoalIds());
         }
-        // Declared focus IDs live outside the canonical graph. Start their
-        // ancestor search at the owned atoms, whether or not an alias exists.
+        // A declared unit's focus is its catalog cluster where one exists, and a
+        // computed ID outside the canonical graph otherwise. Start the ancestor
+        // search at the owned atoms in both cases.
         List<String> canonicalAnchors = new ArrayList<>();
         for (String focusId : currentFocusIds) {
             var unit = projection.declaredUnits().focus(focusId);

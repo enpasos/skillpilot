@@ -136,25 +136,37 @@ record DeclaredCourseUnits(List<Unit> units, Map<String, Unit> byFocus, Map<Stri
                 Unit unit = new Unit(landscape, focusId, scopeId, declaration.getLabel(), declaration.getLabelEn(),
                         Collections.unmodifiableSet(new LinkedHashSet<>(atoms)),
                         openings.size() == 1 ? openings.getFirst() : null);
-                units.put(focusId, unit);
-                focuses.put(focusId, unit);
                 byLocalId.put(id, unit);
             });
 
-            // Several catalog aliases can identify the same unit. A catalog
-            // cluster with equal membership in multiple units identifies none.
-            var unitByAtoms = new HashMap<Set<String>, Unit>();
+            // A unit has one identity: the catalog cluster with exactly its atoms, so the Cockpit tree,
+            // the coach and the stored focus name the same goal. The first such cluster in catalog order
+            // is the unit's focus; further ones still select it. A catalog cluster with equal membership
+            // in multiple units identifies none, and a unit without a cluster keeps its computed ID.
+            var unitByAtoms = new HashMap<Set<String>, String>();
             var ambiguousScopes = new HashSet<Set<String>>();
-            for (Unit unit : byLocalId.values()) {
-                if (unitByAtoms.putIfAbsent(unit.atoms(), unit) != null) ambiguousScopes.add(unit.atoms());
-            }
+            byLocalId.forEach((id, unit) -> {
+                if (unitByAtoms.putIfAbsent(unit.atoms(), id) != null) ambiguousScopes.add(unit.atoms());
+            });
             ambiguousScopes.forEach(unitByAtoms::remove);
+            var aliasesByUnit = new LinkedHashMap<String, List<String>>();
             for (String goalId : courseIds) {
                 LearningGoal candidate = visible.get(goalId);
-                if (candidate == null || LearnerService.isAtomicGoal(candidate)) continue;
-                Unit alias = unitByAtoms.get(projectedAtoms.apply(goalId));
-                if (alias != null) focuses.putIfAbsent(goalId, alias);
+                if (candidate == null || LearnerService.isAtomicGoal(candidate) || focuses.containsKey(goalId)) continue;
+                String unit = unitByAtoms.get(projectedAtoms.apply(goalId));
+                if (unit != null) aliasesByUnit.computeIfAbsent(unit, ignored -> new ArrayList<>()).add(goalId);
             }
+            byLocalId.replaceAll((id, computed) -> {
+                List<String> aliases = aliasesByUnit.getOrDefault(id, List.of());
+                Unit unit = aliases.isEmpty() ? computed : new Unit(landscape, aliases.getFirst(), computed.scopeId(),
+                        computed.label(), computed.labelEn(), computed.atoms(), computed.openingId());
+                units.put(unit.focusId(), unit);
+                focuses.put(unit.focusId(), unit);
+                aliases.forEach(alias -> focuses.putIfAbsent(alias, unit));
+                // A focus stored under the computed ID (27 November to 1 December 2026) still selects the unit.
+                focuses.putIfAbsent(computed.focusId(), unit);
+                return unit;
+            });
             atomPaths.forEach((goal, ids) -> {
                 if (ids.stream().allMatch(byLocalId::containsKey)) {
                     paths.put(goal, ids.stream().map(byLocalId::get).toList());
@@ -240,6 +252,10 @@ record DeclaredCourseUnits(List<Unit> units, Map<String, Unit> byFocus, Map<Stri
             id = unit.getParentUnitId();
         }
         return result;
+    }
+
+    static String computedFocusId(String landscape, String unit) {
+        return stableId("focus", landscape, unit);
     }
 
     private static String stableId(String kind, String landscape, String unit) {
