@@ -309,10 +309,16 @@ decision of that day below.
    else.
 4. **A university course of worldwide relevance, early and done properly.**
    MIT 18.06 Linear Algebra is set up completely anew with the unit approach,
-   in English first. Its first unit, complete, is the first piece for the
-   trial with learners, before the Hessian upper stage, because students are
-   adults everywhere and the course carries no legacy: it is also the proving
-   ground for the lean way of working and the quality card. MIT
+   written in English first. Since 1 December 2026 it is one course in two
+   languages, carried the Gymnasium way (Product Owner, 30 November 2026):
+   German first in the main fields (`locale: de-DE`, catalog
+   `US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json`, decks in `vocabularySource`),
+   English in the `*En` fields and the `vocabularySourceEn` decks, one
+   landscape id, the same goal and card ids and shared mastery; the catalog
+   declares `bilingualCheck: "gate"`. Its first unit, complete, is the first
+   piece for the trial with learners, before the Hessian upper stage, because
+   students are adults everywhere and the course carries no legacy: it is also
+   the proving ground for the lean way of working and the quality card. MIT
    OpenCourseWare is published under CC BY-NC-SA 4.0: its material is linked,
    never copied; goals, tasks and cards are SkillPilot's own wording under
    its own licence; the course is "aligned with" 18.06 and claims no
@@ -320,7 +326,8 @@ decision of that day below.
    is the sole SkillPilot entry for 18.06. It replaces the former 18.06
    landscape in MIT OCW Foundations and its chapter decks.
    **Course plan (Product Owner, 28 November 2026).** The course is titled
-   "Linear Algebra · aligned with MIT 18.06 (MIT OpenCourseWare)".
+   "Lineare Algebra · angelehnt an MIT 18.06 (MIT OpenCourseWare)", in
+   English "Linear Algebra · aligned with MIT 18.06 (MIT OpenCourseWare)".
    18.06 Spring 2010 has 34 numbered lectures plus 24b; the four reviews (13,
    24b, 32, 34) get no unit of their own, and the four 2010 sessions without
    video stay out of scope. Units: U0 refresher (own), U1–U5 (Lectures 1–8,
@@ -333,9 +340,9 @@ decision of that day below.
    test: Part I = U1–U6b, Part II = U7–U10, Part III = U11–U14 and the Fourier
    unit; the final exam and Lecture 34 are practice material at the course
    root. Since 30 November 2026 the course is a learning unit (`course`) that
-   contains U0 and the three parts and owns its opening "Start Linear
-   Algebra", so the coach starts the course with one opening; the parts are
-   nested units (Part I U1–U6b, Part II U7–U10, Part III U11–U15), the former
+   contains U0 and the three parts and owns its opening "Einstieg in die
+   Lineare Algebra" ("Start Linear Algebra"), so the coach starts the course
+   with one opening; the parts are nested units (Part I U1–U6b, Part II U7–U10, Part III U11–U15), the former
    review units being the parts themselves: each part owns its opening with
    the plan of the part and, at its end, its review (three to five integrating
    goals of its own, the part exam, the review lecture as material). Sibling
@@ -3230,8 +3237,11 @@ Rules:
   later edition. In this edition only, a goal or assessment page continues onto
   as many A4 pages as its text needs, the image row on its first page only and
   the title repeated as a running header ("continued"). The Gymnasium books keep
-  one page per goal. Linear Algebra (`us-linear-algebra-mit-1806-aligned`) is
-  the first, registered in review mode; its lecture passages print with their
+  one page per goal. Linear Algebra is the first, registered in review mode in
+  two listed editions since 1 December 2026, the German
+  `us-linear-algebra-mit-1806-aligned-de` (the course's own locale) and the
+  English `us-linear-algebra-mit-1806-aligned`; the course tab opens the
+  edition of the interface language. Its lecture passages print with their
   provider and licence and a derived notice that they are not part of the book.
   A chapter introduction also lists the sectioned practice links of its unit's
   structure node, never a solution link: for the course its final review
