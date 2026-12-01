@@ -121,6 +121,80 @@ goals that introduce a new kind of arrow and the 88 existing images the image
 QA lists as open, and A4, the Mathematics ladder. Record:
 `curricula/DE/Gymnasium/quality/learning-units/physics-directed-quantity-arrows-20261126-v1/`.
 
+## Product decisions of 30 November 2026: units of the Hessian course, order of work, goal-scoped W1 receipts
+
+The Product Owner gave a blanket approval for all open points on
+**30 November 2026**, about 22:45 CET ("Du hast die Pauschalfreigabe für alle
+offenen Punkte .... bitte umsetzen!!!"). It covers the five decisions below,
+proposed by the agents with the measurement of the Hessian gap that day.
+
+- **Hessian focus plan.** Mathematics and Physics in Hesse are brought to the
+  level of the linear algebra course in every respect. Measured on
+  30 November: the course has 21 declared units that own all 189 of its
+  atoms, 21 openings and 36 closing tasks inside its units; the Hessian views
+  show no declared unit in Mathematics and one in Physics ("Freier Fall
+  schwerer Kugeln", 4 of 745 atoms), no unit opening in Mathematics and two
+  bound openings in Physics (E.1 and the free fall), and a task inside a
+  topic section in no Mathematics view and in 1 to 15 sections of a Physics
+  view.
+
+1. **Units belong to the Hessian course; goals stay shared.** This amends the
+   sentence of 14 November that subject units live in the canonical landscape
+   and hold in every Land (§2.4, unit structure): a unit is declared in the
+   Hessian view, on a `structure` node, not in the shared canonical catalog.
+   The accepted E.1 and E.2 cuts already have this shape. The declaration
+   contract follows in its own package; until it exists units are declared
+   only in the placement layer of a landscape, as before. (Built as
+   composition view 1.4, §2.4; no Hessian view declares a unit with it yet.)
+2. **Old package formats refuse views with units or extensions for now.**
+   This settles the open transport question of E1b by the visible refusal
+   (the legacy subject ZIP, the standalone package and FWU-OWL already reject
+   1.3 extension declarations at their boundaries); a lossless successor of
+   the package format is built when a package consumer needs it.
+3. **Order after the pilot (Physics E.1 to E.3):** the Qualifikationsphase of
+   both subjects next (Q1 to Q3, then Q4), the lower stage last.
+4. **G8 gets no unit work of its own;** its views take what shared nodes give.
+5. **The W1 receipts are read goal by goal,** like registry V9 (§2.2). The
+   four W1 receipts of the planar vector ladder (catalog and semantic ledger,
+   atlas, `CQR-104`, applicability) and their technical successor bound whole
+   files and one hash over many rows, so every change of a Physics or
+   Mathematics goal, a view or a bound platform file broke
+   `app/scripts/testPhysicsGoalBookInputs.ts`. A frozen index
+   (`curricula/DE/Gymnasium/quality/learning-units/w1-goal-scoped-reading-20261130-v1/`,
+   derived by `app/scripts/deriveW1GoalIndex.ts` at commit `6b09e53522` and
+   checked there against the receipts' aggregate hashes) holds a digest per
+   Physics and Mathematics goal row, per semantic-kind decision, per scored
+   Physics payload and per chained preparation pin. A goal with its digest
+   keeps the receipt statements (an unchanged goal also keeps its normalized
+   digest), a changed goal has left the proof, and new goals and tasks are
+   unbound. A witness edge (`requires`, `contains`) of a retained claim is
+   checked on the live graph; a missing one takes that claim out of the proof
+   by name. The target and support sets of the 72 frozen views are compared
+   on the goals of the index: placing a new goal anywhere is unbound, but
+   placing an already indexed goal in another frozen view, or removing one,
+   still changes a checked set. A changed scored Physics payload needs an
+   entry in `scripts/config/w1-scored-payload-successors.json` naming a JSON
+   successor record with that task's previous and current payload digest.
+   The receipts stay verified byte for byte, no live input file is hashed,
+   the 51 `CQR-104` metrics are still compared with current values, the
+   accepted-warnings registry keeps its prefix and its three W1 row digests
+   without a total, and the replay of the sealed applicability verifier has
+   ended. The two sealed verifiers of the force tasks
+   (`physics-e2-forces-20261126-w1`: `assessments/v5/verify-current.mts`,
+   `routes/applicability/check-current.kb5-kg4.mts`) stay unchanged and bound
+   but are no longer run, because they bind 877 ledger rows and 90 views;
+   the test checks the same statements for the two tasks itself (offers in
+   the sealed source views, compiled jurisdictions, exact warning, registry
+   row, countermodels, released payload) and keeps their present-state rules
+   without totals (every semantic-kind fingerprint current, no unaccepted
+   Physics warning). A package that adds a Physics goal therefore updates in
+   this test only present-state literals: the semantic-kind ledger with its
+   counts and `EXPECTED_COUNTS`; the atomicity records, the atlas target and
+   navigation expectations and the counts 496 and 111 where the goal enters
+   them; outside it, the K4 receipt is rebuilt by its function
+   (`scripts/physics_arrow_applicability_review.ts`). The index is immutable
+   evidence.
+
 ## Product decisions of 29 November 2026: exams as a written test and the conversation language
 
 **An exam runs like a written test.** The Product Owner took the shortcut to
@@ -264,7 +338,8 @@ quality checks still use old yardsticks and are to improve clearly;
 Mathematics and Physics first, working together, Hesse first.
 
 - **Focus.** The focus is Mathematics and Physics for Hesse, lower and upper
-  stage (G9 with the upper stage as the default; G8 was left open). Every
+  stage (G9 with the upper stage as the default; G8 was left open, and on
+  30 November 2026 it got no unit work of its own). Every
   guarantee, review and trial is given for the focus first. Everything else
   (19 subjects, 15 Länder) is kept and stays visible but gets no new work.
   Chemistry and Biology are next and follow quickly, so every method built
@@ -449,7 +524,9 @@ planning of the Personal Curriculum ("Wahlblöcke oder Aspekte").
   declarations of the eight Hessian Physics views with their official
   witness and the E.1 migration above, together with the decision on the
   package transport (a lossless successor of the package format, estimated
-  at 2½ to 3½ days, or a visible refusal of views with extensions). Before
+  at 2½ to 3½ days, or a visible refusal of views with extensions; decided on
+  30 November 2026: the refusal for now, the successor when a package
+  consumer needs it). Before
   a real view declares extensions it also needs learner-filtered views for
   the Cockpit tree and map with the extensions marked, a rule for a deck
   goal whose counted set is empty (today it stays a target that can never
@@ -1341,7 +1418,14 @@ means that assessed work on another goal gives a
 documented credit for this one. On 23 November 2026 the Product Owner removed
 the minus sign. An atom with no individual evidence or reviewed credit keeps
 its open or active mark, including when the current assignment can finish
-without it. Tree, map, counts and accessible labels report this consistently.
+without it. Since 30 November 2026 (Product Owner, on Fable's proposal) the
+open mark shows what is to be done there: `Signpost` for an opening,
+`ClipboardList` for an assessment, `GalleryVerticalEnd` for a deck, `Target`
+for a subject goal, `Layers3` for units and sections; the check and the active
+mark are unchanged, and every mark has an accessible name of kind and state
+(`app/src/components/goalKindMarks.ts`). The meta line names "Einstieg",
+"Prüfung" and "Lernkarten"; "Fachziel" and "Motivation" are gone. An opening is
+recognized by `semanticKind: "orientation"` first. Tree, map, counts and accessible labels report this consistently.
 Goal and unit tiles offer ordinary navigation without practice buttons.
 Show a certified section's completion separately from how many individual
 goals have their own evidence. Display choices never write mastery.
@@ -1378,7 +1462,10 @@ Hessian section E.1 into four child structures in learning order:
 "Gleichförmige Bewegung", "Freier Fall schwerer Kugeln", "Kugel und Feder,
 Luft und Vakuum" and "Zwei Bewegungen zugleich". Only "Freier Fall schwerer
 Kugeln" is a declared unit with its own opening. The other three are view
-structures until they have opening goals and coverage reviews. Reference
+structures until they have opening goals and coverage reviews. Since the
+decision of 30 November 2026 such units are declared in the Hessian view, not
+in the canonical catalog; composition view 1.4 carries that declaration, and
+no Hessian view uses it yet. Reference
 frames and the velocity vector of the horizontal throw belong to E.3. Road
 traffic follows friction in E.2 and has no canonical friction prerequisite,
 because Bavaria assesses it kinematically in Jahrgangsstufe 10. The cut split
@@ -2089,7 +2176,10 @@ curricular-level terminology. Personalization Levels 1–4, QA maturity and goal
   unit. The children of a unit are its direct sub-units and its own goals;
   there are no uniform levels. Subject units live in the canonical landscape
   and hold in every Land; stages, school years and phases are plan units of a
-  Land across the selected subjects, in a fixed order. Between two units that
+  Land across the selected subjects, in a fixed order. (Amended on
+  30 November 2026: a unit belongs to the course of a Land and is declared in
+  its view, while goals stay shared; not built yet, see the decisions of
+  30 November at the top.) Between two units that
   are children of the same unit the relation is `after` (the intended order:
   the other unit is completed before this one begins); between atomic goals
   it is `requires`, which is a special `after` that additionally states the

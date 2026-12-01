@@ -389,7 +389,9 @@ try {
   assert.deepEqual((await page.locator('.lum-node[data-entry-id]').evaluateAll(nodes => nodes.map(n => n.getAttribute('data-entry-id')))).sort(),
     [section.vectors, id.other, id.physicsGoal].sort(), 'Sekundarstufe II holds the declared ordering position of the single Mathematics goal')
   assert.equal(await page.locator(`[data-entry-id="${section.analysis}"]`).count(), 0)
-  assert.equal(await page.locator(`[data-entry-id="${id.other}"] .lum-node-meta`).innerText(), 'Fachziel · Änderungsraten')
+  // An ordinary goal: the target mark says the kind, the meta line names only the source section.
+  assert.equal(await page.locator(`[data-entry-id="${id.other}"] .lum-node-meta`).innerText(), 'Änderungsraten')
+  assert.equal(await page.locator(`[data-entry-id="${id.other}"] .lum-node-state .lucide-target`).count(), 1)
   const vectorUnit = page.locator(`.lum-node[data-entry-id="${section.vectors}"]`)
   assert.equal(await vectorUnit.locator('.lum-node-meta').innerText(), 'Einheit · 1/3 mit Nachweis')
   assert.equal(await vectorUnit.locator('.lum-node-progress').getAttribute('aria-label'),
@@ -451,6 +453,11 @@ try {
   await scope(page, section.vectors)
   await node(page, id.memory).click()
   await mapSelection(page, id.memory)
+  // An open deck shows the card stack, named with kind and state, and keeps its word in the meta line.
+  const deckMark = page.locator(`.lum-node[data-entry-id="${id.memory}"] .lum-node-state`)
+  assert.equal(await deckMark.locator('.lucide-gallery-vertical-end').count(), 1)
+  assert.equal(await deckMark.getAttribute('aria-label'), 'Lernkarten, noch offen')
+  assert.match(await page.locator(`.lum-node[data-entry-id="${id.memory}"] .lum-node-meta`).innerText(), /^Lernkarten/u)
   await closeMap(page)
   await selectedTitle(page, 'Vektoren erinnern')
   await page.getByRole('button', { name: /^Karteikarten lernen/u }).click()
