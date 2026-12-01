@@ -1,0 +1,315 @@
+{
+  "schemaVersion": 1,
+  "authoringContract": "positive-understanding-evidence-candidates-v1",
+  "reviewId": "physics-he-sekii-p3-image-evidence-20261201-b01-v1-6d699ebd824ac246",
+  "reviewedAt": "2026-12-01T07:20:04Z",
+  "reviewer": "OpenAI Codex /root/dround_b_fresh",
+  "goals": [
+    {
+      "goalId": "c6355a22-24cf-5d8b-88af-ea11711460fb",
+      "reason": "Der Kraftpfeil von 0,20 N sitzt bei Strom nach rechts am Leiter und zeigt wie im Alttext nach oben. Der 30°-Fall mit Umkehr und Parallelgrenzfall verlangt eigene Anwendung von Richtung und Sinusfaktor, die Messreihe mit Offset eine unabhängige B-Bestimmung aus der Steigung.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "procedure",
+        "expectations": [
+          {
+            "id": "force-is-transverse-and-angle-dependent",
+            "essentialUnderstandingDe": "Die Kraft auf das Leiterstück ist die makroskopische Wirkung magnetischer Kräfte auf bewegte Ladungsträger. Ihr Betrag ist B I ℓ sin(α), und ihre Richtung steht senkrecht zu Strom- und Feldrichtung; bei paralleler Anordnung verschwindet sie.",
+            "essentialUnderstandingEn": "The force on the conductor segment is the macroscopic effect of magnetic forces on moving charge carriers. Its magnitude is B I ℓ sin(α), and its direction is perpendicular to current and field; it vanishes in the parallel arrangement.",
+            "observablePerformanceDe": "Die lernende Person erklärt für eine neue Orientierung den Winkelbezug, sagt Null- oder Maximalfall voraus und konstruiert die Kraftrichtung für eine festgelegte Stromkonvention.",
+            "observablePerformanceEn": "For a fresh orientation, the learner explains the angle convention, predicts a zero or maximum case, and constructs the force direction for a specified current convention."
+          },
+          {
+            "id": "calculation-retains-vector-meaning",
+            "essentialUnderstandingDe": "Die skalare Betragsformel ersetzt nicht die Richtungsinformation; Strom- oder Feldumkehr ändert das Vorzeichen der vektoriellen Kraft, während eine gleichzeitige Umkehr beider Größen die Richtung erhält.",
+            "essentialUnderstandingEn": "The scalar magnitude formula does not replace directional information; reversing current or field reverses the vector force, while reversing both preserves its direction.",
+            "observablePerformanceDe": "Die lernende Person berechnet F mit wirksamer Leiterlänge, Winkel und Einheit, kennzeichnet separat die Richtung und prüft Grenzfälle sowie die Wirkung einzelner und doppelter Umkehr.",
+            "observablePerformanceEn": "The learner calculates F with effective conductor length, angle, and unit, identifies direction separately, and checks limiting cases and the effects of single and double reversal."
+          },
+          {
+            "id": "force-measurement-determines-field",
+            "essentialUnderstandingDe": "Bei α = 90° kann eine kontrollierte Kraftmessung B = F/(Iℓ) operational bestimmen, sofern der betrachtete Leiterabschnitt im hinreichend homogenen Feld liegt und störende Kräfte berücksichtigt sind.",
+            "essentialUnderstandingEn": "At α = 90°, a controlled force measurement can operationally determine B = F/(Iℓ), provided the considered conductor segment lies in a sufficiently uniform field and disturbing forces are accounted for.",
+            "observablePerformanceDe": "Aus frischen Messdaten bestimmt die lernende Person B, dokumentiert Einheiten und Messgeometrie, vergleicht Wiederholungen und begrenzt die Aussage bei erkennbarem Offset oder inhomogenem Feld.",
+            "observablePerformanceEn": "From fresh measurement data, the learner determines B, documents units and measurement geometry, compares repeats, and limits the claim when an offset or field nonuniformity is apparent."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "force-is-transverse-and-angle-dependent",
+            "calculation-retains-vector-meaning",
+            "force-measurement-determines-field"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "relative-angle",
+            "textDe": "Parallele, schräge und senkrechte Orientierung von Strom und Feld",
+            "textEn": "Parallel, oblique, and perpendicular orientations of current and field"
+          },
+          {
+            "id": "vector-reversal",
+            "textDe": "Umkehr von Strom, Feld oder beiden Größen",
+            "textEn": "Reversal of current, field, or both quantities"
+          },
+          {
+            "id": "measurement-quality",
+            "textDe": "Ideale Daten, konstanter Kraftoffset oder erkennbares Randfeld",
+            "textEn": "Ideal data, constant force offset, or detectable fringe field"
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "oblique-conductor-force",
+            "taskDemandDe": "Ein gerades Leiterstück liegt unter 30° zur Feldrichtung. Bestimme Betrag und Richtung der Kraft, erkläre den Grenzfall α = 0° und sage die Änderung nach Stromumkehr voraus.",
+            "taskDemandEn": "A straight conductor segment lies at 30° to the field direction. Determine the force magnitude and direction, explain the limiting case α = 0°, and predict the change after current reversal.",
+            "expectedPerformanceDe": "Die lernende Person verwendet sin(30°), gibt Newton an, konstruiert die senkrechte Kraftrichtung und erklärt den Nullfall sowie die Richtungsumkehr ohne eine Änderung des Betrags bei sonst gleichen Größen.",
+            "expectedPerformanceEn": "The learner uses sin(30°), reports newtons, constructs the perpendicular force direction, and explains the zero case and directional reversal without changing the magnitude when other quantities remain fixed.",
+            "understandingFocusDe": "Der Fall prüft Winkel, Betrag, Richtung und Grenzfall als zusammenhängendes Kraftmodell.",
+            "understandingFocusEn": "The case tests angle, magnitude, direction, and limiting case as one coherent force model."
+          },
+          {
+            "id": "field-from-force-series",
+            "taskDemandDe": "Für α = 90° sind Kraftwerte bei drei Stromstärken und bekannter Leiterlänge gegeben; eine Messreihe enthält einen kleinen Nullpunkt-Offset. Bestimme B aus der Steigung und beurteile eine Einzelwertbestimmung ohne Offsetkorrektur.",
+            "taskDemandEn": "For α = 90°, force values at three currents and a known conductor length are supplied; the series contains a small zero offset. Determine B from the slope and judge a single-value estimate without offset correction.",
+            "expectedPerformanceDe": "Die lernende Person nutzt die lineare F-I-Beziehung, bestimmt B aus Steigung geteilt durch ℓ, führt Einheiten und Offset getrennt und begrenzt die Genauigkeit der Einzelwertmethode.",
+            "expectedPerformanceEn": "The learner uses the linear F-I relationship, determines B from slope divided by ℓ, keeps units and offset separate, and limits the accuracy of the single-value method.",
+            "understandingFocusDe": "Der Transfer macht die Feldbestimmung zu einer begründeten Messauswertung statt zu bloßer Umstellung.",
+            "understandingFocusEn": "The transfer makes field determination a reasoned measurement analysis rather than mere rearrangement."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "8c9394cb-f54a-508d-9750-4c49e31b3fa9",
+      "reason": "Beide Ladungen tragen entgegengesetzte senkrechte Kraftpfeile bei identischem Geschwindigkeitspfeil; die Beträge und Skalen stimmen mit dem Alttext. Für andere Eingangsdaten sind Betrag, Bahnkrümmung und Richtung zu prüfen; der parallele Eintritt sowie die Feldumkehr verlangen eigene begründete Grenzfall- und Richtungsvorhersagen.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "procedure",
+        "expectations": [
+          {
+            "id": "magnitude-and-angle-meaning",
+            "essentialUnderstandingDe": "Der Betrag F_L = |q|vB sin(α) hängt nur von der zur Feldrichtung senkrechten Geschwindigkeitskomponente ab: Bei paralleler Bewegung verschwindet die magnetische Kraft, bei senkrechter Bewegung ist sie für gegebene q, v und B maximal.",
+            "essentialUnderstandingEn": "The magnitude F_L = |q|vB sin(α) depends only on the component of velocity perpendicular to the field: for parallel motion the magnetic force vanishes, while for perpendicular motion it is maximal for given q, v, and B.",
+            "observablePerformanceDe": "Die lernende Person bestimmt in einem neuen Geometriefall den relevanten Winkel, berechnet den Kraftbetrag mit Einheit und prüft das Ergebnis an den Grenzfällen α = 0° und α = 90°, statt den Sinusfaktor automatisch gleich eins zu setzen.",
+            "observablePerformanceEn": "In a new geometric case, the learner identifies the relevant angle, calculates the force magnitude with units, and checks it against the limits α = 0° and α = 90° instead of automatically setting the sine factor to one."
+          },
+          {
+            "id": "vector-direction-and-charge-sign",
+            "essentialUnderstandingDe": "Für eine positive Ladung zeigt die Lorentzkraft in Richtung von v × B; bei negativer Ladung ist die Richtung umgekehrt. Sie steht stets senkrecht auf der momentanen Geschwindigkeit und auf dem wirksamen Feldanteil.",
+            "essentialUnderstandingEn": "For a positive charge, the Lorentz force points in the direction of v × B; for a negative charge the direction is reversed. It is always perpendicular to the instantaneous velocity and the effective field component.",
+            "observablePerformanceDe": "Die lernende Person legt ein Koordinatensystem fest, konstruiert v × B für eine positive Probeladung, kehrt bei negativem q die Richtung um und weist eine angebotene Richtung zurück, die nicht senkrecht zu v und B ist.",
+            "observablePerformanceEn": "The learner defines a coordinate system, constructs v × B for a positive test charge, reverses the direction for negative q, and rejects a proposed direction that is not perpendicular to v and B."
+          },
+          {
+            "id": "trajectory-limiting-cases",
+            "essentialUnderstandingDe": "Unter Vernachlässigung anderer Kräfte bleibt eine parallel in ein homogenes Magnetfeld eintretende Ladung wegen F_L = 0 geradlinig; bei senkrechtem Eintritt wirkt die Lorentzkraft als Zentripetalkraft und erzeugt eine Kreisbahn, ohne den Geschwindigkeitsbetrag zu ändern.",
+            "essentialUnderstandingEn": "Neglecting other forces, a charge entering a uniform magnetic field parallel to the field remains on a straight path because F_L = 0; for perpendicular entry the Lorentz force acts as the centripetal force and produces a circular path without changing the speed magnitude.",
+            "observablePerformanceDe": "Die lernende Person leitet für neue parallele und senkrechte Eintrittsfälle die geradlinige beziehungsweise kreisförmige Bahn aus Kraftbetrag und -richtung her, nennt die Voraussetzung eines homogenen Feldes ohne weitere Kräfte und prüft die Krümmungsrichtung bei umgekehrtem Feld oder Ladungsvorzeichen.",
+            "observablePerformanceEn": "For new parallel and perpendicular entry cases, the learner derives the straight or circular path from force magnitude and direction, states the assumption of a uniform field with no other forces, and checks curvature direction when field or charge sign is reversed."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "magnitude-and-angle-meaning",
+            "vector-direction-and-charge-sign",
+            "trajectory-limiting-cases"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "velocity-field-angle",
+            "textDe": "Parallele oder senkrechte Eintrittsrichtung für die Bahn; zusätzliche schräge Geometrien nur zur Prüfung von Kraftbetrag und -richtung",
+            "textEn": "Parallel or perpendicular entry for trajectory reasoning; additional oblique geometries only for checking force magnitude and direction"
+          },
+          {
+            "id": "charge-sign",
+            "textDe": "Positive oder negative frei bewegte Ladung",
+            "textEn": "Positive or negative freely moving charge"
+          },
+          {
+            "id": "reversed-vector",
+            "textDe": "Umgekehrte Feldrichtung oder umgekehrte Anfangsgeschwindigkeit",
+            "textEn": "Reversed field direction or reversed initial velocity"
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "opposite-charge-deflection",
+            "taskDemandDe": "Eine positive und eine negative Ladung treten mit gleicher, senkrecht zu einem homogenen Magnetfeld gerichteter Geschwindigkeit ein; andere Kräfte werden vernachlässigt. Betrag, Richtung und Bahnkrümmung sind für beide vorherzusagen und zu prüfen.",
+            "taskDemandEn": "A positive and a negative charge enter a uniform magnetic field with the same velocity perpendicular to the field; other forces are neglected. Magnitude, direction, and trajectory curvature must be predicted and checked for both.",
+            "expectedPerformanceDe": "Die lernende Person erhält gleiche Kraftbeträge bei gleichem |q|, konstruiert für die positive Ladung v × B, kehrt die Richtung für die negative um und zeichnet entgegengesetzt gekrümmte Kreisbahnen bei gleichbleibendem Geschwindigkeitsbetrag; die Kreisfolgerung bindet sie ausdrücklich an die ausgeschlossenen weiteren Kräfte.",
+            "expectedPerformanceEn": "The learner obtains equal force magnitudes for equal |q|, constructs v × B for the positive charge, reverses the direction for the negative charge, and draws oppositely curved circular paths with constant speed magnitude, explicitly tying the circular-path conclusion to the exclusion of other forces.",
+            "understandingFocusDe": "Der Ladungsvorzeichenvergleich verhindert, dass die Richtung mechanisch aus einer Handhaltung ohne Vektorbezug übernommen wird.",
+            "understandingFocusEn": "The charge-sign comparison prevents direction from being copied mechanically from a hand rule without vector reasoning."
+          },
+          {
+            "id": "parallel-perpendicular-boundary-transfer",
+            "taskDemandDe": "Dieselbe positive Ladung tritt einmal parallel und einmal senkrecht mit gleichem Geschwindigkeitsbetrag in dasselbe homogene Magnetfeld ein; weitere Kräfte werden vernachlässigt. Kraft und Bahn sind zunächst vorherzusagen, dann wird die Feldrichtung umgekehrt.",
+            "taskDemandEn": "The same positive charge enters the same uniform magnetic field once parallel and once perpendicular with the same speed; other forces are neglected. Force and trajectory must first be predicted, after which the field direction is reversed.",
+            "expectedPerformanceDe": "Die lernende Person erhält im parallelen Fall F_L = 0 und eine geradlinige Bahn, im senkrechten Fall den maximalen Kraftbetrag und eine Kreisbahn; nach Feldumkehr bleibt der parallele Fall unverändert, während sich der Umlaufsinn des senkrechten Falls umkehrt.",
+            "expectedPerformanceEn": "The learner obtains F_L = 0 and a straight path for parallel entry, and maximum force magnitude and a circular path for perpendicular entry; after field reversal the parallel case is unchanged while the sense of rotation in the perpendicular case reverses.",
+            "understandingFocusDe": "Der Grenzfallvergleich diagnostiziert sowohl das automatische Setzen von sin(α) = 1 als auch eine Bahnbehauptung ohne Prüfung der Kraft und ihrer Modellbedingungen.",
+            "understandingFocusEn": "Comparing the limiting cases diagnoses both automatic use of sin(α) = 1 and a trajectory claim made without checking the force and its modeling assumptions."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "05af2893-0201-4d7f-985b-272d7b88e26e",
+      "reason": "Die Wagenpfeile weisen von beiden Seiten zur Ruhelage und folgen der angegebenen 2-N-Skala. Aus einem anderen Wertepaarensatz ist F(x) selbst zu zeichnen; der vertikale Aufbau verlangt den Bezug auf das verschobene Gleichgewicht und den Vergleich mit einer kubischen Rückstellung.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "concept",
+        "expectations": [
+          {
+            "id": "lineare-rueckstellung",
+            "essentialUnderstandingDe": "Bei Auslenkung x von der Gleichgewichtslage bedeutet F=-Dx eine zur Auslenkung proportionale, entgegengesetzte resultierende Rückstellkraft; D>0 hat die Einheit N/m.",
+            "essentialUnderstandingEn": "For displacement x from equilibrium, F=-Dx means a resultant restoring force proportional and opposite to displacement; D>0 has units N/m.",
+            "observablePerformanceDe": "Deutet Vorzeichen und Steigung einer Kraft-Auslenkungs-Darstellung und sagt die Kraftrichtung für positive, negative und verschwindende Auslenkung voraus.",
+            "observablePerformanceEn": "Interprets the sign and slope of a force-displacement representation and predicts force direction for positive, negative, and zero displacement."
+          },
+          {
+            "id": "harmonische-idealisierung",
+            "essentialUnderstandingDe": "Lineare Rückstellung ermöglicht die harmonische Bewegung eines Systems mit konstanter Masse unter vernachlässigbarer Dämpfung und ohne zusätzlichen Antrieb; das Hooke-Modell besitzt einen Gültigkeitsbereich.",
+            "essentialUnderstandingEn": "Linear restoration permits harmonic motion for constant mass with negligible damping and no additional drive; the Hooke model has a validity range.",
+            "observablePerformanceDe": "Begründet aus der Form der Rückstellkraft, in welchem Bereich die harmonische Idealisierung passt, und unterscheidet Federdehnung von Auslenkung um ein verschobenes Gleichgewicht.",
+            "observablePerformanceEn": "Uses the restoring-force form to justify the range of harmonic idealization and distinguishes spring extension from displacement about a shifted equilibrium."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "lineare-rueckstellung",
+            "harmonische-idealisierung"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "nullpunkt-modellbereich",
+            "textDe": "Horizontale Feder gegenüber vertikaler Feder mit verschobener Gleichgewichtslage; linearer Teilbereich gegenüber zusätzlichem nichtlinearem Kraftanteil.",
+            "textEn": "Horizontal spring versus vertical spring with shifted equilibrium; linear range versus an added nonlinear force term."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "horizontale-feder",
+            "taskDemandDe": "Für ein reibungsfrei idealisiertes horizontales Feder-Masse-System gelten die Modellwerte x=(-2;0;3) cm und F=(0,4;0;-0,6) N. Beschreibe den Zusammenhang, zeichne F(x) im gegebenen linearen Bereich und erkläre, warum er harmonische Schwingungen ermöglicht. Keine Periodenformel herleiten.",
+            "taskDemandEn": "For an idealized frictionless horizontal spring-mass system, model values are x=(-2;0;3) cm and F=(0.4;0;-0.6) N. Describe the relationship, graph F(x) in the given linear range, and explain why it permits harmonic oscillations. Do not derive a period formula.",
+            "expectedPerformanceDe": "Bestimmt D=20 N/m und die negative Geradensteigung -20 N/m. Bei x<0 zeigt F nach rechts, bei x>0 nach links; bei x=0 ist F=0, nicht zwingend v=0. Begründet F proportional -x und damit harmonische Rückstellung unter den Idealisierungen; die wenigen Modellpunkte rechtfertigen keine reale Federlinearität für beliebig große Dehnung.",
+            "expectedPerformanceEn": "Determines D=20 N/m and the negative line slope -20 N/m. At x<0 F points right, at x>0 left; at x=0 F=0, not necessarily v=0. Explains F proportional to -x and thus harmonic restoration under the idealizations; a few model points do not establish real spring linearity at arbitrarily large extension.",
+            "understandingFocusDe": "Vorzeichen, Gleichgewicht und linearer Modellbereich tragen die harmonische Deutung.",
+            "understandingFocusEn": "Sign, equilibrium, and the linear model range support the harmonic interpretation."
+          },
+          {
+            "id": "vertikales-gleichgewicht",
+            "taskDemandDe": "Eine vertikale Feder besitzt D=50 N/m und wird durch die Gewichtskraft 1,0 N statisch gedehnt. Definiere danach x als zusätzliche Auslenkung nach unten vom Gleichgewicht. Erkläre die resultierende Kraft bei x=+1 cm und -1 cm. Vergleiche schließlich mit einem gegebenen alternativen Rückstellmodell F=-50x-1000x³ in SI, ohne eine Bewegungsgleichung lösen zu müssen.",
+            "taskDemandEn": "A vertical spring has D=50 N/m and is statically extended by a weight of 1.0 N. Then define x as additional downward displacement from equilibrium. Explain the resultant force at x=+1 cm and -1 cm. Finally compare with the supplied alternative restoring model F=-50x-1000x³ in SI without solving an equation of motion.",
+            "expectedPerformanceDe": "Erhält statische Dehnung 0,02 m; Gewicht und statischer Federanteil heben sich am Gleichgewicht auf, daher Fres=-50x und bei ±1 cm Kräfte ∓0,5 N. Beim Zusatzterm ist F/x=-50-1000x² nicht konstant: nicht exakt harmonisch für endliche Auslenkung, bei kleinem x näherungsweise linear. Verwechselt nicht die gesamte Federdehnung 0,02 m+x mit x.",
+            "expectedPerformanceEn": "Obtains static extension 0.02 m; weight and the static spring contribution cancel at equilibrium, so Fres=-50x and forces at ±1 cm are ∓0.5 N. With the added term, F/x=-50-1000x² is not constant: not exactly harmonic at finite displacement, approximately linear for small x. Does not confuse total spring extension 0.02 m+x with x.",
+            "understandingFocusDe": "Verschobenes Gleichgewicht ändert den Bezugspunkt; Nichtlinearität begrenzt die harmonische Idealisierung.",
+            "understandingFocusEn": "Shifted equilibrium changes the reference point; nonlinearity limits harmonic idealization."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "3b866aea-3e4d-5f23-91de-759148382710",
+      "reason": "Am Proton stehen v tangential und F radial mit getrennten Skalen; Radius und Periode des Alttexts stimmen mit den angegebenen Größen überein. Für Elektron und Proton sind die Formeln herzuleiten und Umlaufsinne zu konstruieren, für das Ion bei doppeltem v und nahe c sind die unterschiedlichen Abhängigkeiten und Modellgrenzen zu begründen.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "proof",
+        "expectations": [
+          {
+            "id": "lorentz-force-supplies-centripetal-force",
+            "essentialUnderstandingDe": "Für v senkrecht zu B ist die Lorentzkraft stets senkrecht zur Geschwindigkeit und liefert im homogenen Feld die Zentripetalkraft; sie verrichtet keine Arbeit, sodass Geschwindigkeitsbetrag und kinetische Energie konstant bleiben.",
+            "essentialUnderstandingEn": "For v perpendicular to B, the Lorentz force is always perpendicular to velocity and supplies the centripetal force in a uniform field; it does no work, so speed and kinetic energy remain constant.",
+            "observablePerformanceDe": "Die lernende Person benennt die Voraussetzungen, setzt |q|vB = mv²/r an und erklärt zugleich, warum die resultierende Kreisbewegung keine magnetische Beschleunigung des Geschwindigkeitsbetrags bedeutet.",
+            "observablePerformanceEn": "The learner states the assumptions, sets |q|vB = mv²/r, and explains why the resulting circular motion does not mean magnetic acceleration of the speed magnitude."
+          },
+          {
+            "id": "radius-and-period-follow-different-scalings",
+            "essentialUnderstandingDe": "Im nichtrelativistischen Modell gilt r = mv/(|q|B), während T = 2πm/(|q|B) unabhängig vom Geschwindigkeitsbetrag ist. Beide Aussagen folgen aus derselben Kraftbilanz, tragen aber unterschiedliche Abhängigkeiten.",
+            "essentialUnderstandingEn": "In the nonrelativistic model, r = mv/(|q|B), whereas T = 2πm/(|q|B) is independent of speed magnitude. Both statements follow from the same force balance but have different dependencies.",
+            "observablePerformanceDe": "Die lernende Person leitet beide Beziehungen kohärent her, prüft Einheiten und sagt für Änderungen von m, |q|, v und B getrennt voraus, welche Größe sich wie verändert.",
+            "observablePerformanceEn": "The learner coherently derives both relations, checks units, and separately predicts how changes in m, |q|, v, and B affect each quantity."
+          },
+          {
+            "id": "charge-sign-and-model-regime-bound-result",
+            "essentialUnderstandingDe": "Das Ladungsvorzeichen bestimmt den Umlaufsinn, nicht die Beträge von r und T; schräger Eintritt, Feldinhomogenität oder relativistische Geschwindigkeiten liegen außerhalb des gebundenen einfachen Kreisbahnmodells.",
+            "essentialUnderstandingEn": "Charge sign determines the sense of rotation, not the magnitudes of r and T; oblique entry, field nonuniformity, or relativistic speeds fall outside the bound simple circular-orbit model.",
+            "observablePerformanceDe": "In einem frischen Fall konstruiert die lernende Person den Umlaufsinn, prüft alle Modellannahmen und lehnt eine quantitative Kreisbahnformel ab oder begrenzt sie, wenn eine Voraussetzung verletzt ist.",
+            "observablePerformanceEn": "In a fresh case, the learner constructs the sense of rotation, checks all model assumptions, and rejects or limits the quantitative circular-orbit formula when an assumption is violated."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "lorentz-force-supplies-centripetal-force",
+            "radius-and-period-follow-different-scalings",
+            "charge-sign-and-model-regime-bound-result"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "particle-species",
+            "textDe": "Elektron, Proton oder Ion mit unterschiedlichem m/|q|",
+            "textEn": "Electron, proton, or ion with different m/|q|"
+          },
+          {
+            "id": "field-and-entry",
+            "textDe": "Feldstärke, Feldumkehr und senkrechter gegenüber ausdrücklich schrägem Eintritt",
+            "textEn": "Field strength, field reversal, and perpendicular versus explicitly oblique entry"
+          },
+          {
+            "id": "model-regime",
+            "textDe": "Nichtrelativistische homogene Idealisierung oder ein benannter Grenzfall",
+            "textEn": "Nonrelativistic homogeneous idealization or a named boundary case"
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "electron-proton-orbit-comparison",
+            "taskDemandDe": "Elektron und Proton treten mit gleichem Geschwindigkeitsbetrag senkrecht in dasselbe homogene Feld ein. Leite r und T her, vergleiche ihre Beträge und konstruiere die Umlaufsinne.",
+            "taskDemandEn": "An electron and a proton enter the same uniform field perpendicularly with equal speed magnitude. Derive r and T, compare their magnitudes, and construct their senses of rotation.",
+            "expectedPerformanceDe": "Die lernende Person verwendet |q| für die Beträge, erkennt die Massenskalierung von Radius und Periodendauer, zeichnet entgegengesetzte Umlaufsinne und erklärt die konstante kinetische Energie.",
+            "expectedPerformanceEn": "The learner uses |q| for magnitudes, recognizes the mass scaling of radius and period, draws opposite senses of rotation, and explains the constant kinetic energy.",
+            "understandingFocusDe": "Der Fall prüft Herleitung, Skalierung und die getrennte Rolle des Ladungsvorzeichens.",
+            "understandingFocusEn": "The case tests derivation, scaling, and the separate role of charge sign."
+          },
+          {
+            "id": "changed-speed-model-audit",
+            "taskDemandDe": "Ein Ion wird zunächst mit v und dann mit 2v senkrecht in dasselbe Feld geschickt; eine dritte Angabe nennt eine Geschwindigkeit nahe der Lichtgeschwindigkeit. Prognostiziere r und T für die ersten beiden Fälle und beurteile die Übertragung auf den dritten.",
+            "taskDemandEn": "An ion is sent perpendicularly into the same field first at v and then at 2v; a third case states a speed near that of light. Predict r and T for the first two and judge transfer to the third.",
+            "expectedPerformanceDe": "Die lernende Person verdoppelt r, lässt T im nichtrelativistischen Modell unverändert und weist für den dritten Fall die nichtrelativistische Massen- und Dynamikannahme als unzureichend aus.",
+            "expectedPerformanceEn": "The learner doubles r, leaves T unchanged in the nonrelativistic model, and identifies the nonrelativistic mass and dynamics assumptions as inadequate for the third case.",
+            "understandingFocusDe": "Der Transfer deckt eine oberflächliche Gleichskalierung von Radius und Umlaufzeit auf und verlangt eine Modellgrenze.",
+            "understandingFocusEn": "The transfer reveals shallow identical scaling of radius and period and requires a model limit."
+          }
+        ]
+      }
+    }
+  ]
+}
