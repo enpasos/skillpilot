@@ -1,4 +1,4 @@
-import { assertSupportedCompositionViewFormat } from '../src/utils/legacyCurriculumFormats'
+import { assertNoCatalogLearningUnits, assertSupportedCompositionViewFormat } from '../src/utils/legacyCurriculumFormats'
 import { execFileSync, spawnSync } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
@@ -648,6 +648,8 @@ const parseChecksumFile = (content: string) => {
 
 const parseGoals = (canonicalData: JsonValue): GoalRecord[] => {
   const data = jsonObject(canonicalData, 'canonical landscape')
+  // No subject ZIP format carries a unit declared on a catalog cluster (1 December 2026).
+  assertNoCatalogLearningUnits(data, 'canonical landscape')
   const goals = data.goals
   if (!Array.isArray(goals)) {
     throw new Error('Canonical landscape does not contain a goals array.')
