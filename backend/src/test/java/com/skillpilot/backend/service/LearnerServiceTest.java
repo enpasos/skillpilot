@@ -3718,11 +3718,12 @@ public class LearnerServiceTest {
         assertThat(learner.getActiveGoalId()).isEqualTo(active);
         assertThat(learnerService.getMastery(learnerId)).isEqualTo(mastery);
         assertThat(learnerService.getClientState(learnerId, deck).srsState()).hasSize(7);
-        // An active exam of the cross-topic section lies outside this unit.
+        // An active exam (of the cross-topic section) owns the learner's work: no unit practice starts
+        // while an exam is active (Product Owner, 1 December 2026, issue #230).
         learner.setActiveGoalId("5773ccbe-cd20-5ba0-99a5-7ccd5f42be51");
         learnerRepository.saveAndFlush(learner);
         assertThatThrownBy(() -> learnerService.startMemoryPractice(learnerId, "de", start))
-                .isInstanceOf(ResponseStatusException.class).hasMessageContaining("No flashcard practice");
+                .isInstanceOf(ResponseStatusException.class).hasMessageContaining("exam or a deck goal is active");
         // A stored active goal that has left the learner's scope (the mixed E.1 exam, retired on
         // 25 Nov 2026) does not block the practice of the focused unit.
         learner.setActiveGoalId("a9562b05-c54d-5635-9244-3f7dd24a8642");
@@ -3887,7 +3888,7 @@ public class LearnerServiceTest {
         // The deck goal is not active: its own check is refused, the unit check is not.
         assertThatThrownBy(() -> learnerService.startVerifiedRecallBatch(learnerId, "de", PHYSICS_E_PHASE_DECK_ID))
                 .isInstanceOf(ResponseStatusException.class).hasMessageContaining("active learner-facing");
-        var start = learnerService.startVerifiedRecallUnitCheck(learnerId, "de");
+        var start = learnerService.startVerifiedRecallUnitCheck(learnerId, "de", PHYSICS_E1_MOTION_UNIT);
         assertThat(start.goalId()).isEqualTo(PHYSICS_E_PHASE_DECK_ID);
         assertThat(start.practiceScopeId()).isEqualTo(PHYSICS_E1_MOTION_UNIT);
         var unitBatch = start.prompt();
@@ -3979,7 +3980,7 @@ public class LearnerServiceTest {
         }, Instant.parse("2026-11-01T10:00:00Z"));
         Map<String, Double> masteryBefore = storedMastery();
 
-        var start = learnerService.startVerifiedRecallUnitCheck(learnerId, "de");
+        var start = learnerService.startVerifiedRecallUnitCheck(learnerId, "de", PHYSICS_E1_MOTION_UNIT);
         List<String> unitIds = start.prompt().cards().stream().map(VerifiedRecallPromptCard::cardId).toList();
         assertThat(unitIds).containsExactlyElementsOf(boxIds);
         var graded = learnerService.recordVerifiedRecallResultsBatch(learnerId, "de", new VerifiedRecallBatchResultRequest(
@@ -4013,7 +4014,7 @@ public class LearnerServiceTest {
         // The unit orientation is not confirmed yet: no guided card work and no unit check.
         assertThat(learnerService.getCardStepFacts(learnerId, "de"))
                 .isEqualTo(com.skillpilot.backend.service.srs.SrsCardStepFacts.none());
-        assertThatThrownBy(() -> learnerService.startVerifiedRecallUnitCheck(learnerId, "de"))
+        assertThatThrownBy(() -> learnerService.startVerifiedRecallUnitCheck(learnerId, "de", null))
                 .isInstanceOf(ResponseStatusException.class).hasMessageContaining("No unit card check");
         // Opened, but no understanding goal of a unit card is passed: nothing is released.
         masteryRepository.deleteAll(masteryRepository.findByLearner_SkillpilotId(learnerId));
@@ -4022,9 +4023,59 @@ public class LearnerServiceTest {
         assertThat(facts.boxCards()).isZero();
         assertThat(facts.checkGoalId()).isNull();
         assertThat(facts.offerKey()).isNull();
-        assertThatThrownBy(() -> learnerService.startVerifiedRecallUnitCheck(learnerId, "de"))
+        assertThatThrownBy(() -> learnerService.startVerifiedRecallUnitCheck(learnerId, "de", null))
                 .isInstanceOf(ResponseStatusException.class).hasMessageContaining("No unit card check");
         assertThat(learnerCardStateRepository.findAll()).isEmpty();
+    }
+
+    /** Released E.1 exam of the Hessian view: the own task with two free-fall series. */
+    private static final String PHYSICS_E1_FREE_FALL_EXAM_ID = "f41e4e30-794e-5ce4-ba5e-cc72712cd691";
+
+    /**
+     * Product Owner, 1 December 2026 (issue #230): no unit card practice and no unit card check starts
+     * while an exam or a deck goal is active, and a check starts only for the published unit. A batch
+     * issued before keeps its unit: its answers and results are still accepted.
+     */
+    @Test
+    void noUnitCardWorkStartsWhileAnExamOrADeckGoalIsActiveAndAnIssuedCheckKeepsItsUnit() {
+        activeOrdinaryGoalInEOne();
+        var unitPractice = new MemoryPracticeStartRequest(PHYSICS_E_PHASE_DECK_ID, PHYSICS_E1_MOTION_UNIT);
+        assertThat(learnerService.startMemoryPractice(learnerId, "de", unitPractice).cards()).isNotEmpty();
+        assertThatThrownBy(() -> learnerService.startVerifiedRecallUnitCheck(learnerId, "de", "physics-e4"))
+                .isInstanceOf(ResponseStatusException.class).hasMessageContaining("no longer the check");
+        var issued = learnerService.startVerifiedRecallUnitCheck(learnerId, "de", PHYSICS_E1_MOTION_UNIT);
+        assertThat(issued.practiceScopeId()).isEqualTo(PHYSICS_E1_MOTION_UNIT);
+        var batch = issued.prompt();
+        List<String> cardIds = batch.cards().stream().map(VerifiedRecallPromptCard::cardId).toList();
+        assertThat(cardIds).isNotEmpty();
+
+        for (String owner : List.of(PHYSICS_E_PHASE_DECK_ID, PHYSICS_E1_FREE_FALL_EXAM_ID)) {
+            Learner learner = learnerRepository.findById(learnerId).orElseThrow();
+            learner.setActiveGoalId(owner);
+            learnerRepository.saveAndFlush(learner);
+            long revision = learner.getCoachStateRevision();
+            assertThat(learnerService.getCardStepFacts(learnerId, "de"))
+                    .isEqualTo(com.skillpilot.backend.service.srs.SrsCardStepFacts.none());
+            for (String scope : java.util.Arrays.asList(PHYSICS_E1_MOTION_UNIT, null)) {
+                assertThatThrownBy(() -> learnerService.startVerifiedRecallUnitCheck(learnerId, "de", scope))
+                        .as("%s active", owner).isInstanceOf(ResponseStatusException.class)
+                        .hasMessageContaining("exam or a deck goal is active");
+            }
+            assertThatThrownBy(() -> learnerService.startMemoryPractice(learnerId, "de", unitPractice))
+                    .as("%s active", owner).isInstanceOf(ResponseStatusException.class)
+                    .hasMessageContaining("exam or a deck goal is active");
+            assertThat(learnerRepository.findById(learnerId).orElseThrow().getCoachStateRevision()).isEqualTo(revision);
+        }
+        // During the exam (the last owner above) the batch issued before is answered and graded within its unit.
+        var answers = learnerService.getVerifiedRecallAnswersBatch(learnerId, "de", new VerifiedRecallBatchAnswerRequest(
+                PHYSICS_E_PHASE_DECK_ID, batch.configuredBatchSize(), cardIds, batch.issuedAt()), PHYSICS_E1_MOTION_UNIT);
+        assertThat(answers.cards()).extracting(card -> card.cardId()).containsExactlyElementsOf(cardIds);
+        var graded = learnerService.recordVerifiedRecallResultsBatch(learnerId, "de", new VerifiedRecallBatchResultRequest(
+                PHYSICS_E_PHASE_DECK_ID, batch.configuredBatchSize(), cardIds, batch.issuedAt(),
+                cardIds.stream().map(id -> new VerifiedRecallBatchCardResult(id, true)).toList()), PHYSICS_E1_MOTION_UNIT);
+        assertThat(graded.savedResults()).extracting(saved -> saved.cardId()).containsExactlyElementsOf(cardIds);
+        assertThat(learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId())
+                .isEqualTo(PHYSICS_E1_FREE_FALL_EXAM_ID);
     }
 
     @Test

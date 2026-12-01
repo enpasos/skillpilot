@@ -227,7 +227,8 @@ public class ClaudeV1McpContractAdapter {
                     ARG_GOAL_ID,
                     ARG_EVALUATION_CAPABILITY, ARG_EARNED_POINTS, ARG_EXPECTED_STATE_VERSION,
                     ARG_CLIENT_REQUEST_ID, ARG_LANGUAGE)),
-            Map.entry(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL, Set.of(ARG_LANGUAGE)),
+            Map.entry(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL, Set.of(
+                    ARG_PRACTICE_SCOPE_ID, ARG_EXPECTED_STATE_VERSION, ARG_LANGUAGE)),
             Map.entry(ClaudeV1Contract.TOOL_GET_VERIFIED_RECALL_ANSWERS,
                     Set.of(ARG_BATCH_CAPABILITY, ARG_LANGUAGE)),
             Map.entry(ClaudeV1Contract.TOOL_RECORD_VERIFIED_RECALL_RESULTS, Set.of(
@@ -674,7 +675,10 @@ public class ClaudeV1McpContractAdapter {
                 reveal, answer or rate these cards and must never call the review tool. Reviewing a
                 card changes only its repetition schedule; it never changes mastery or the active goal.
 
-                Verified recall: call start_skillpilot_verified_recall, present every card to the
+                Verified recall: call start_skillpilot_verified_recall, for the active memory goal
+                without practiceScopeId or expectedStateVersion and for the unit card check with the
+                arguments of the newest cardStep.checkAction copied unchanged. No unit card check or unit
+                flashcard practice starts while an exam or a deck goal is active. Present every card to the
                 learner, and wait until every learner answer is present in the current conversation,
                 including any spoken or written responses. Only then call
                 get_skillpilot_verified_recall_answers and grade card by card. Never reveal an expected
@@ -981,11 +985,17 @@ public class ClaudeV1McpContractAdapter {
         tools.add(tool(
                 ClaudeV1Contract.TOOL_START_VERIFIED_RECALL,
                 "Start Verified Recall",
-                "Starts a verified recall batch for the learner's active memory goal. The server chooses the goal "
-                        + "and the complete batch size. Without an active memory goal it starts the unit card check "
-                        + "published as cardStep.checkAction; the server then also chooses the unit and its cards. "
-                        + "Returns the prompt cards and a batchCapability. Reads only.",
-                objectSchema(List.of(), Map.of(ARG_LANGUAGE, languageSchema())),
+                "Starts a verified recall batch for the learner's active memory goal; send no practiceScopeId or "
+                        + "expectedStateVersion for it. The server chooses the goal and the complete batch size. "
+                        + "For the unit card check published as cardStep.checkAction, copy its practiceScopeId and "
+                        + "expectedStateVersion unchanged; the server then chooses the deck goal and the cards of that "
+                        + "unit. A changed learner state or another unit is refused, and no unit card check starts "
+                        + "while an exam or a deck goal is active. Returns the prompt cards and a batchCapability. "
+                        + "Reads only.",
+                objectSchema(List.of(), Map.of(
+                        ARG_PRACTICE_SCOPE_ID, identifierSchema(),
+                        ARG_EXPECTED_STATE_VERSION, stateVersionSchema(),
+                        ARG_LANGUAGE, languageSchema())),
                 true,
                 this::startVerifiedRecall));
 
@@ -1439,7 +1449,11 @@ public class ClaudeV1McpContractAdapter {
                     ClaudeV1ErrorCode.CAPABILITY_MISMATCH,
                     ClaudeV1Contract.TOOL_SET_MASTERY.equals(toolName)
                             ? "Reload the active exam task and get its evaluation again before grading and saving."
-                            : "The supplied capability is missing, expired or does not belong to this context.");
+                            : ClaudeV1Contract.TOOL_GET_VERIFIED_RECALL_ANSWERS.equals(toolName)
+                                    || ClaudeV1Contract.TOOL_RECORD_VERIFIED_RECALL_RESULTS.equals(toolName)
+                                    ? "This recall batch ended with a change of the learner state. Reload the "
+                                            + "context and continue from it."
+                                    : "The supplied capability is missing, expired or does not belong to this context.");
         } catch (ClaudeV1LearningSessionException e) {
             ClaudeV1ErrorCode code = e.reason() == ClaudeV1LearningSessionException.Reason.EXPIRED
                     ? ClaudeV1ErrorCode.SESSION_EXPIRED
@@ -1677,43 +1691,57 @@ public class ClaudeV1McpContractAdapter {
 
     private Map<String, Object> startVerifiedRecall(String connectionId, Map<String, Object> arguments) {
         language(arguments);
+        // Issue #230: the published unit check names its unit and revision. Transition: for one release an
+        // empty call still starts the unit check that the current state publishes.
+        String practiceScopeId = arguments.containsKey(ARG_PRACTICE_SCOPE_ID)
+                ? requiredIdentifier(arguments, ARG_PRACTICE_SCOPE_ID) : null;
+        Long expectedStateVersion = arguments.containsKey(ARG_EXPECTED_STATE_VERSION)
+                ? requiredStateVersion(arguments) : null;
+        if ((practiceScopeId == null) != (expectedStateVersion == null)) {
+            throw new ToolInputException("Copy practiceScopeId and expectedStateVersion together from "
+                    + "cardStep.checkAction, or send neither for the active memory goal.");
+        }
         return sessionCoordinator.read(connectionId, ctx -> {
+            if (expectedStateVersion != null) requireCurrentStateVersion(expectedStateVersion, ctx.stateVersion());
             // A recall batch reads the deck of the session language from its start to its grading,
             // so prompts, answers and results always belong to one deck edition.
             String language = ctx.communicationLocale();
-            UnifiedLearnerStateResponse state = coachToolFacade.getLearnerState(ctx.skillpilotId());
-            FrontierGoal active = state == null ? null : state.activeGoal();
-            if (!isMemoryGoal(active)) {
-                // Issue #85: outside an active memory goal the server starts the unit check of the
-                // learner's current card context; it chooses the deck goal, the unit and the batch.
-                return startUnitCheck(connectionId, ctx.skillpilotId(), ctx.stateVersion(), language);
+            if (practiceScopeId == null) {
+                UnifiedLearnerStateResponse state = coachToolFacade.getLearnerState(ctx.skillpilotId());
+                FrontierGoal active = state == null ? null : state.activeGoal();
+                if (isMemoryGoal(active)) {
+                    // The server picks both the goal and the complete batch size; neither is taken from
+                    // the model. This is the facade variant without a caller-chosen batch size.
+                    VerifiedRecallPromptResponse prompt =
+                            coachToolFacade.startVerifiedRecallBatch(ctx.skillpilotId(), language, active.id());
+                    return projectRecallPrompt(
+                            connectionId,
+                            ctx.skillpilotId(),
+                            active.id(),
+                            ctx.stateVersion(),
+                            language,
+                            prompt);
+                }
             }
-            // The server picks both the goal and the complete batch size; neither is taken from
-            // the model. This is the facade variant without a caller-chosen batch size.
-            VerifiedRecallPromptResponse prompt =
-                    coachToolFacade.startVerifiedRecallBatch(ctx.skillpilotId(), language, active.id());
-            return projectRecallPrompt(
-                    connectionId,
-                    ctx.skillpilotId(),
-                    active.id(),
-                    ctx.stateVersion(),
-                    language,
-                    prompt);
+            // Issue #85: outside an active memory goal the server starts the unit check of the learner's
+            // current card context; it chooses the deck goal and the batch.
+            // TODO(#230): remove the empty unit-check call (practiceScopeId == null here) only after a Claude
+            // plugin release whose references/verified-recall.md tells the coach to copy cardStep.checkAction's
+            // arguments; the published skill still says to supply no goal, subset, count or order.
+            return startUnitCheck(connectionId, ctx.skillpilotId(), ctx.stateVersion(), language, practiceScopeId);
         }).value();
     }
 
     private Map<String, Object> startUnitCheck(String connectionId, String skillpilotId, long stateVersion,
-            String language) {
+            String language, String practiceScopeId) {
         com.skillpilot.backend.service.srs.UnitCheckStart unit;
         try {
-            unit = coachToolFacade.startVerifiedRecallUnitCheck(skillpilotId, language);
+            unit = contextProjector.unitProjection().startUnitCheck(skillpilotId, language, practiceScopeId);
         } catch (ResponseStatusException e) {
             if (e.getStatusCode().value() != 409) throw e;
-            unit = null;
-        }
-        if (unit == null || unit.prompt() == null) {
-            throw new ToolConflictException(
-                    "Verified Recall requires an active memory goal or a unit card check published by cardStep.");
+            throw new ToolConflictException("No unit card check is published for this call: it needs the "
+                    + "unchanged arguments of the current cardStep.checkAction, and none starts while an exam "
+                    + "or a deck goal is active. Reload the context.");
         }
         return projectRecallPrompt(connectionId, skillpilotId, unit.goalId(), stateVersion, language,
                 unit.prompt(), unit.practiceScopeId());

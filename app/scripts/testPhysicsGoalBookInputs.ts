@@ -658,6 +658,8 @@ const HESSE_E1_ASSESSMENT_IDS = new Set([
   'c933b7d2-edcb-5747-9378-9762659f260a',
   'f13ca187-b680-5f47-b4ad-76bd474bd8a2',
 ])
+// The pilot integration of 1 Dec 2026 adds eleven unit openings; the thirteen closing tasks of the Hessian units
+// E.2 and E.3 enter with their release (then practiceAssessment 267, total 901). The curricular atoms are unchanged.
 const EXPECTED_COUNTS: SemanticKindLedger['counts'] = {
   curricularAtomic: 497,
   curricularArea: 112,
@@ -665,8 +667,8 @@ const EXPECTED_COUNTS: SemanticKindLedger['counts'] = {
   programStructure: 1,
   memory: 5,
   runtimeSupport: 4,
-  orientation: 4,
-  total: 877,
+  orientation: 15,
+  total: 888,
 }
 // One reviewed measurement-rate atom is preparation only in the atlas's
 // current source views. It remains an ordinary curricular goal in the ledger.
@@ -2077,6 +2079,16 @@ type StageScoringSuccessor = {
   reviewAuthority: string; humanApproval: boolean
   newOfficialWholeGoalCredit: boolean; cutAndPlacementsUnchanged: boolean; planningCreditGranted: boolean; learnerResultTransfer: boolean; r2?: EvidenceFile
 }
+const materialRegistrySuccessor = readJson<{ before: EvidenceFile; after: EvidenceFile
+  allowedDelta: { path: string; operation: string; appended: string[] }; unchangedReviewedPlanningReleases: Record<string, string> }>(
+  'curricula/DE/Gymnasium/quality/learning-units/physics-he-e1-e3-units-20261201-v1/integration/material-registry-successor.actual.json')
+{
+  const registry = readJson<{ materials: string[]; reviewedPlanningReleases: Record<string, string> }>(materialRegistrySuccessor.after.path)
+  const { appended } = materialRegistrySuccessor.allowedDelta
+  assert.deepEqual([materialRegistrySuccessor.allowedDelta.path, materialRegistrySuccessor.allowedDelta.operation], ['/materials', 'append'])
+  assert.deepEqual(registry.materials.slice(registry.materials.length - appended.length), appended)
+  assert.deepEqual(registry.reviewedPlanningReleases, materialRegistrySuccessor.unchangedReviewedPlanningReleases)
+}
 const stageScoringHashes: Record<string, string> = {
   'a8dc0290-9f80-5763-8943-e16b8d2aa860': 'a868da38f0d2515b0d7f50139889e09785f67c02f63e5dccba0992a0130ff2b4',
 }
@@ -2169,9 +2181,15 @@ for (const row of currentStageOffers.assessments) {
     assert.deepEqual(context.sourceDocuments, successor.sourceDocuments)
   }
   for (const ref of [successor.predecessorOffer, successor.predecessorPreparation, successor.previousGoal, successor.currentGoal,
-    successor.accepted, successor.materialRegistry, ...successor.sourceDocuments, ...successor.reviews.flatMap(r => [r.receipt, r.response])]) {
+    successor.accepted, ...successor.sourceDocuments, ...successor.reviews.flatMap(r => [r.receipt, r.response])]) {
     assert.equal(createHash('sha256').update(readFileSync(resolve(repoRoot, ref.path))).digest('hex'), ref.sha256)
   }
+  // The offer bound the shared material registry before the pilot integration of 1 Dec 2026 appended the eleven
+  // introduction records of the new unit openings. Its successor record continues that state exactly: the bound
+  // bytes are its predecessor, the current bytes its successor, and only materials were appended.
+  assert.deepEqual(materialRegistrySuccessor.before, successor.materialRegistry)
+  assert.equal(createHash('sha256').update(readFileSync(resolve(repoRoot, materialRegistrySuccessor.after.path))).digest('hex'),
+    materialRegistrySuccessor.after.sha256)
   // The offer bound the Hessian parent material in its state before the mixed E.1 exam was retired.
   // The retirement record continues that state: the current bytes differ only by the removed
   // closing-exam binding, and the planning parts, credit and fingerprint named below are unchanged.
@@ -2402,7 +2420,8 @@ for (const change of mixedRetirement.semanticKinds.changes) assert.equal(change.
 // The retired goal itself is history and keeps its recorded fingerprint.
 assert.equal(fingerprintSemanticKindSourceGoal(retiredMixedExam),
   mixedRetirement.semanticKinds.changes.find(change => change.goalId === retiredMixedExamId)!.currentSourceFingerprint)
-assert.equal(sha256(readFileSync(resolve(repoRoot, dprimePlanning.registry.path), 'utf8')), dprimePlanning.registry.sha256)
+// The bound registry is the predecessor of the pilot integration's registry successor (append only, checked above).
+assert.deepEqual(dprimePlanning.registry, materialRegistrySuccessor.before)
 const expectedMaterial = readJson<{ unit: { sectionAssessmentPolicy: { voluntaryAssessmentGoalIds: string[] } } }>(materialBefore)
 const voluntary = expectedMaterial.unit.sectionAssessmentPolicy.voluntaryAssessmentGoalIds
 assert.deepEqual(voluntary, [historicalThrowExamId, 'f41e4e30-794e-5ce4-ba5e-cc72712cd691'])
@@ -5491,12 +5510,14 @@ assert.equal(w1ReceiptResult.negativeControls, 10)
     { ...decisionByGoalId.get(taskTemplateId)!, goalId: newTaskId, sourceFingerprint: fingerprint(newTaskId) },
   ]
   const physicsRows = assertW1VectorPayload(w1VectorCatalog.physics, w1GoalIndex.physics, physicsGoals)
-  assert.deepEqual(physicsRows.unbound, [newGoalId, newTaskId], 'the new goal and task are unbound')
-  assert.deepEqual(physicsRows.left, [...w1PhysicsRows.left, parentId].filter((id, index, all) => all.indexOf(id) === index),
+  // Goals added after the freeze (the openings of the Hessian pilot, 1 Dec 2026) are unbound already.
+  assert.deepEqual(physicsRows.unbound, [...w1PhysicsRows.unbound, newGoalId, newTaskId], 'the new goal and task are unbound')
+  // Compared as sets: the parent may already have left the proof (the root, since the pilot's openings, 1 Dec 2026).
+  assert.deepEqual([...physicsRows.left].sort(), [...new Set([...w1PhysicsRows.left, parentId])].sort(),
     'only the parent that gained them leaves the proof')
   const ledgerRows = assertW1VectorPayload(w1VectorCatalog.semanticLedger, w1GoalIndex.semanticLedger,
     decisions as unknown as Array<Record<string, unknown>>)
-  assert.deepEqual(ledgerRows.unbound, [newGoalId, newTaskId])
+  assert.deepEqual(ledgerRows.unbound, [...w1LedgerRows.unbound, newGoalId, newTaskId])
   assert.equal(assertW1ScoredPayloads(repoRoot, w1GoalIndex.scoredPhysicsPayloads, physicsGoals, w1ScoredSuccessors).unbound,
     w1ScoredPayloads.unbound + 1, 'the new task is unbound')
   assert.deepEqual(checkW1ForceTasks(physicsRows.kept, decisions, physicsById), w1ForceTasksKept)

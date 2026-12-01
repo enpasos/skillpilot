@@ -1349,7 +1349,8 @@ public class LearnerService {
         if (practiceGoals.isEmpty()) return;
         // These facts are stable for this read. Each candidate still gets its own exact prospective focus.
         var frontierFacts = SingletonSupplier.of(() -> richFrontierFacts(learner, projection));
-        Set<String> unitOpeningIds = guidedUnitOrientationScopes(projection).keySet();
+        Map<String, Set<String>> unitOpeningScopes = guidedUnitOrientationScopes(projection);
+        Set<String> unitOpeningIds = unitOpeningScopes.keySet();
         for (String id : practiceGoals) {
             if (!compiled.targetGoalIds().contains(id) || evaluation.masteredGoalIds().contains(id)) continue;
             Map<String, Integer> distance = new LinkedHashMap<>();
@@ -1384,8 +1385,12 @@ public class LearnerService {
             var frontier = filterAtomicFrontier(getRichFrontier(learner, projection, frontierFacts.get(),
                     false, focus, false, followedScope));
             String start = frontier.stream().map(FrontierGoal::id).filter(id::equals).findFirst().orElse(null);
+            // A strict focus also holds the prerequisites. The opening of a prerequisite's own unit is
+            // reached through that prerequisite below, which parks behind it; only an opening whose unit
+            // holds the goal itself starts the goal's own entry.
             if (start == null) start = frontier.stream().filter(goal -> unitOpeningIds.contains(goal.id()))
-                    .map(FrontierGoal::id).findFirst().orElse(null);
+                    .map(FrontierGoal::id).filter(opening -> !strict || unitOpeningScopes.get(opening).contains(id))
+                    .findFirst().orElse(null);
             if (start == null && strict) {
                 start = frontier.stream().map(FrontierGoal::id).filter(prerequisites::contains)
                         .filter(goal -> !isExamGoal(graph.get(goal)))
@@ -2305,6 +2310,11 @@ public class LearnerService {
             MemoryPracticeStartRequest request) {
         Learner learner = learnerRepository.findBySkillpilotIdForUpdate(skillpilotId)
                 .orElseThrow(() -> new ResponseStatusException(NOT_FOUND, "Learner not found"));
+        if (request != null && request.practiceScopeId() != null && activeGoalOwnsCardWork(learner)) {
+            // Product Owner, 1 December 2026 (issue #230): no new unit practice while an exam or a deck goal is active.
+            throw new ResponseStatusException(org.springframework.http.HttpStatus.CONFLICT,
+                    "No unit flashcard practice starts while an exam or a deck goal is active.");
+        }
         MemoryPracticeContext context = resolveMemoryPracticeContext(
                 skillpilotId,
                 request != null ? request.goalId() : null,
@@ -3138,9 +3148,7 @@ public class LearnerService {
         Learner learner = getLearner(skillpilotId);
         if (!hasCompletedPersonalCurriculum(learner)) return SrsCardStepFacts.none();
         GoalProjection projection = getGoalProjection(learner.getSelectedCurriculum(), learner.getPersonalCurriculum());
-        String activeId = resolveGoalIdInVisibleGoals(learner.getActiveGoalId(), projection.visibleGoals(), false);
-        LearningGoal active = activeId == null ? null : projection.visibleGoals().get(activeId);
-        if (active != null && (isSrsGoal(active) || isExamGoal(active))) return SrsCardStepFacts.none();
+        if (activeGoalOwnsCardWork(learner, projection)) return SrsCardStepFacts.none();
         Map<String, Double> mastery = ordinaryGoalMastery(learner);
         Set<String> credits = unitEntryPlanningCredits(learner, projection);
         Supplier<LearnerGoalCompletion> latest = SingletonSupplier.of(() -> latestGoalCompletion(learner));
@@ -3176,22 +3184,49 @@ public class LearnerService {
     }
 
     /**
+     * While an exam or a deck goal is the active goal, that goal's workflow owns card work: the card
+     * step is empty and no unit card check or unit practice starts (issue #85; Product Owner,
+     * 1 December 2026, issue #230). Batches issued before keep their unit for answers and results.
+     */
+    private boolean activeGoalOwnsCardWork(Learner learner) {
+        return hasCompletedPersonalCurriculum(learner) && activeGoalOwnsCardWork(learner,
+                getGoalProjection(learner.getSelectedCurriculum(), learner.getPersonalCurriculum()));
+    }
+
+    private boolean activeGoalOwnsCardWork(Learner learner, GoalProjection projection) {
+        String activeId = resolveGoalIdInVisibleGoals(learner.getActiveGoalId(), projection.visibleGoals(), false);
+        LearningGoal active = activeId == null ? null : projection.visibleGoals().get(activeId);
+        return active != null && (isSrsGoal(active) || isExamGoal(active));
+    }
+
+    /**
      * Starts the unit check of the learner's current card context (issue #85):
      * one server-sized batch of the context unit's released, not yet passed
      * cards of one deck goal that were not tested today, without the deck goal
      * being the active goal. The orientation and completion-route gates of
-     * guided card work apply. The returned scope binds the batch to its unit.
+     * guided card work apply, and no check starts while an exam or a deck goal
+     * is active. With {@code expectedScopeId} (the unit of the published
+     * check, issue #230) only the check of that unit starts. The returned
+     * scope binds the batch to its unit.
      */
     @Transactional
-    public UnitCheckStart startVerifiedRecallUnitCheck(String skillpilotId, String language) {
+    public UnitCheckStart startVerifiedRecallUnitCheck(String skillpilotId, String language, String expectedScopeId) {
         Learner learner = learnerRepository.findBySkillpilotIdForUpdate(skillpilotId)
                 .orElseThrow(() -> new ResponseStatusException(NOT_FOUND, "Learner not found"));
         if (!hasCompletedPersonalCurriculum(learner)) throw unitCheckUnavailable();
         GoalProjection projection = getGoalProjection(learner.getSelectedCurriculum(), learner.getPersonalCurriculum());
+        if (activeGoalOwnsCardWork(learner, projection)) {
+            throw new ResponseStatusException(org.springframework.http.HttpStatus.CONFLICT,
+                    "No unit card check starts while an exam or a deck goal is active.");
+        }
         Map<String, Double> mastery = ordinaryGoalMastery(learner);
         UnitCardBox box = unitCardBox(learner, projection, language, mastery, unitEntryPlanningCredits(learner, projection));
         String deckGoalId = box == null ? null : unitCheckDeckGoalId(box, verifiedRecallNow());
         if (deckGoalId == null) throw unitCheckUnavailable();
+        if (expectedScopeId != null && !expectedScopeId.equals(box.context().section().scopeId())) {
+            throw new ResponseStatusException(org.springframework.http.HttpStatus.CONFLICT,
+                    "The published unit card check is no longer the check of the current card context.");
+        }
         LearningGoal goal = projection.visibleGoals().get(deckGoalId);
         SrsCardRelease release = deckCardRelease(projection, goal, box.release());
         VerifiedRecallContext context = new VerifiedRecallContext(goal, requireDeckGoalCards(goal, language, release),

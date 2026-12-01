@@ -78,17 +78,23 @@ E.1 awaits pedagogical acceptance.
 **21 November 2026.** With the pilot enabled, new and existing atomic plans
 apply the section's assessment policy to goals included by a section selection.
 Since the E.1 cut the older GK example contributes 20 E.1 positions in the
-Sek II view (19 in the cross-stage view), or one more when the voluntary
+Sek II view (19 in the cross-stage view), and since the openings of the E.1
+children (1 December 2026) 23 (22), or one more when the voluntary
 horizontal-throw exam was also selected explicitly. This holds even if older
 overlapping blocks stored the exam only once. Use the backend's effective
 plan. Stored selections, receipts and individual mastery are preserved. With
 the pilot disabled the stored lists apply.
 
 **E.1 cut (23 and 24 November 2026).** E.1 has four child structures in
-learning order; only "Freier Fall schwerer Kugeln" is a declared unit with its
-own opening. Since 30 November 2026 such units are declared in the Hessian
-view, not in the canonical catalog (composition view 1.4; no Hessian view
-declares one yet). Reference frames
+learning order; only "Freier Fall schwerer Kugeln" is a declared unit of the
+catalog. Since the pilot integration of 1 December 2026 E.1, its four children,
+E.2, its six children and E.3 each have their own opening, bound by a learning
+material; thirteen closing tasks of E.2 and E.3 are declared and enter the
+catalog and their units only when released after review (N1 to N3 of the E.1
+children wait for the E.1 section assessment policy). Since 30 November
+2026 such units are declared in the Hessian view, not in the canonical catalog
+(composition view 1.4; no Hessian view declares one yet, its rule 4 refuses the
+Hessian GK/LK pairs and the Sek I placement of the E.2 force goal). Reference frames
 and the velocity vector of the throw belong to E.3, road traffic follows
 friction in E.2. Voluntary E.1 exams are the
 horizontal-throw exam and the own task with two free-fall series; the

@@ -330,6 +330,11 @@ class ClaudeV1McpContractTest {
                 (Map<String, Object>) schemaOf(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL).get("properties");
         assertFalse(properties.containsKey("goalId"), "The server chooses the recall goal");
         assertFalse(properties.containsKey("batchSize"), "The server chooses the complete batch size");
+        // Issue #230: the unit card check copies its published unit and revision; both stay optional
+        // for the active memory goal and, for one release, for the empty call of a published check.
+        assertEquals(
+                Set.of("learningSessionId", "practiceScopeId", "expectedStateVersion", "language"),
+                properties.keySet());
         assertEquals(
                 List.of("learningSessionId"),
                 requiredOf(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL));
@@ -473,7 +478,7 @@ class ClaudeV1McpContractTest {
                 Map.entry(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, Set.of("goalId", "clientRequestId")),
                 Map.entry(ClaudeV1Contract.TOOL_SET_MASTERY,
                         Set.of("goalId", "evaluationCapability", "clientRequestId")),
-                Map.entry(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL, Set.of()),
+                Map.entry(ClaudeV1Contract.TOOL_START_VERIFIED_RECALL, Set.of("practiceScopeId")),
                 Map.entry(ClaudeV1Contract.TOOL_GET_VERIFIED_RECALL_ANSWERS, Set.of("batchCapability")),
                 Map.entry(ClaudeV1Contract.TOOL_RECORD_VERIFIED_RECALL_RESULTS,
                         Set.of("gradingCapability", "results[].cardId", "clientRequestId")),

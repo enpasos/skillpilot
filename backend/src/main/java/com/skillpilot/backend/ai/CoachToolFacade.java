@@ -722,12 +722,17 @@ public class CoachToolFacade {
         return learnerService.getCardStepFacts(skillpilotId, language);
     }
 
-    /** Starts the unit check of the learner's current card context without an active deck goal (issue #85). */
+    /**
+     * Starts the unit check of the learner's current card context without an active deck goal (issue #85);
+     * a non-null {@code practiceScopeId} starts only the check of that published unit (issue #230).
+     * Coach lanes call it through {@link CoachUnitProjection#startUnitCheck}.
+     */
     public com.skillpilot.backend.service.srs.UnitCheckStart startVerifiedRecallUnitCheck(
             String skillpilotId,
-            String language) {
+            String language,
+            String practiceScopeId) {
         learnerService.assertActiveLearnerRouteAccess(skillpilotId);
-        return learnerService.startVerifiedRecallUnitCheck(skillpilotId, language);
+        return learnerService.startVerifiedRecallUnitCheck(skillpilotId, language, practiceScopeId);
     }
 
     public VerifiedRecallBatchAnswerResponse getVerifiedRecallAnswersBatch(

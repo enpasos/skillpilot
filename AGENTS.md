@@ -1525,7 +1525,8 @@ by its applicable assessment policy. This applies when reading an existing
 plan as well as creating a new one. An old E.1 section selection that captured
 the voluntary horizontal-throw exam contributes 20 positions instead of 21
 in the Sek II GK example since the E.1 cut described below (19 instead of 20
-in the cross-stage view). An explicit selection of that exam still counts, including
+in the cross-stage view), and 23 instead of 24 (22 instead of 23) since the
+three new openings of the E.1 children of 1 December 2026. An explicit selection of that exam still counts, including
 in older plans that stored it only once across overlapping blocks. Stored
 selections, assessment receipts and individual mastery are preserved. With
 the pilot disabled, plans use their stored goal lists. A plan that still
@@ -1536,11 +1537,20 @@ the E.1 cut below.
 Hessian section E.1 into four child structures in learning order:
 "Gleichförmige Bewegung", "Freier Fall schwerer Kugeln", "Kugel und Feder,
 Luft und Vakuum" and "Zwei Bewegungen zugleich". Only "Freier Fall schwerer
-Kugeln" is a declared unit with its own opening. The other three are view
-structures until they have opening goals and coverage reviews. Since the
-decision of 30 November 2026 such units are declared in the Hessian view, not
-in the canonical catalog; composition view 1.4 carries that declaration, and
-no Hessian view uses it yet. Reference
+Kugeln" is a declared unit of the catalog. Since the integration of the pilot
+E.1 to E.3 (1 December 2026, record
+`curricula/DE/Gymnasium/quality/learning-units/physics-he-e1-e3-units-20261201-v1/`)
+every child of E.1, E.2, its six children and E.3 has its own opening, bound
+like the free fall by a learning material of `curricula/unit-learning-materials.json`
+(eleven new openings, thirteen with E.1 and the free fall). Thirteen closing
+tasks of E.2 and E.3 are declared in `app/scripts/applyLearningUnitAssessments.mjs`
+and enter the catalog and their units only when released after review. N1 to N3
+of the E.1 children wait for the E.1 section assessment policy. Since the decision of 30 November 2026
+such units are declared in the Hessian view, not in the canonical catalog;
+composition view 1.4 carries that declaration, and no Hessian view uses it
+yet: its rule 4 refuses the Hessian Grundkurs and Leistungskurs pairs, whose
+stage wrappers differ by the profile token, and the force goal of the fourth
+E.2 child, which the Sek I excerpts place in Jahrgangsstufe 8. Reference
 frames and the velocity vector of the horizontal throw belong to E.3. Road
 traffic follows friction in E.2 and has no canonical friction prerequisite,
 because Bavaria assesses it kinematically in Jahrgangsstufe 10. The cut split
@@ -1548,7 +1558,10 @@ four atomic goals out of existing ones: the t-v diagram with displacement as
 area, the time-position and time-velocity laws, the fall of light and heavy
 bodies, and the velocity vector of the throw.
 
-Parts A–D remain the four required parts of the E.1 assignment. The voluntary
+Parts A–D remain the four required parts of the E.1 assignment. Since the
+pilot integration of 1 December 2026 part A stands at the end of "Freier Fall
+schwerer Kugeln" beside part D, because it also asks for reading limits and
+deviations of that child; its bytes and its requires are unchanged. The voluntary
 additions are the horizontal-throw exam and the own task with two free-fall
 series. The horizontal-throw exam is offered in a revised edition since
 24 November 2026: its task 6 and grading now evidence the model-limits goal.
@@ -3020,40 +3033,53 @@ Interpretation:
   snapshot names the cards that are not released in `lockedCardIds`, and the
   Cockpit sync ignores practice entries for locked cards without stored state.
   The Cockpit never decides release on its own.
-* Coach card step (Claude lane). Every full coach context carries a
-  server-owned `cardStep` block: `dueCards` and `boxCards` of the card
-  context, `proposeCheck`, an `offerKey`, the published `practiceAction`
-  (`start_skillpilot_memory_practice` with `goalId`, `practiceScopeId` and
-  `expectedStateVersion`), the `checkAction` (`start_skillpilot_verified_recall`
-  without arguments) and one imperative instruction. The server chooses the
-  instruction: with Autopilot on the coach opens the due cards before the next
-  goal; with Autopilot off the cards are the first option and the learner
-  chooses. The step is offered at most once per `offerKey`, which changes with
-  the next completed goal. It is empty while a deck goal or an exam is the
-  active goal, and it yields to status-only questions, pauses, explicit subject
-  or goal requests, feedback still owed and a completion route that owns
-  navigation. Without an active goal and without a single explicit unit focus,
-  the unit of the last completed goal is the card context. The block contains
-  counts and identifiers only, never card text.
-* Unit card check. Without an active memory goal,
-  `start_skillpilot_verified_recall` starts the check that
-  `cardStep.checkAction` publishes. The server chooses the deck goal, the unit
-  and the batch; the batch and grading capabilities carry the unit, so the
-  answer and result calls need no new arguments and an issued batch survives a
-  change of context. Results are written per card. The deck goal's mastery
-  stays derived and no other goal's mastery is written. The learner's active
-  goal does not change, and the result returns to it. The coach proposes the
-  check only when `proposeCheck` is true (every released, not yet verified
-  card of the context has at least two successful practice reviews); the
-  learner's explicit request is not blocked by that rule. With an active deck
-  goal, Verified Recall covers all released, not yet verified cards of the
-  deck.
+* Coach card step (Claude and ChatGPT lanes, one shared projection). Every
+  full coach context carries a server-owned `cardStep` block: `dueCards` and
+  `boxCards` of the card context, `proposeCheck`, an `offerKey`, the published
+  `practiceAction` (`start_skillpilot_memory_practice` with `goalId`,
+  `practiceScopeId` and `expectedStateVersion`), the `checkAction`
+  (`start_skillpilot_verified_recall` with `practiceScopeId` and
+  `expectedStateVersion` since 1 December 2026, issue #230) and one imperative
+  instruction. The server chooses the instruction: with Autopilot on the coach
+  opens the due cards before the next goal; with Autopilot off the cards are
+  the first option and the learner chooses. The step is offered at most once
+  per `offerKey`, which changes with the next completed goal. It is empty
+  while a deck goal or an exam is the active goal, and it yields to
+  status-only questions, pauses, explicit subject or goal requests, feedback
+  still owed and a completion route that owns navigation. Without an active
+  goal and without a single explicit unit focus, the unit of the last
+  completed goal is the card context. The block contains counts and
+  identifiers only, never card text.
+* Unit card check. `start_skillpilot_verified_recall` with the arguments of
+  `cardStep.checkAction` starts the check of exactly that unit at that
+  revision, in both lanes through one shared start
+  (`CoachUnitProjection.startUnitCheck`); another unit is `CONFLICT`. A
+  changed revision is `STALE_STATE` in Claude and a state-version conflict
+  with one reload in ChatGPT. An empty call still starts the check published
+  at the current revision: in Claude for one release, until a plugin release
+  tells the coach to copy the arguments; in ChatGPT without any revision check
+  (unchanged, open for package P5). Product Owner, 1 December 2026: no unit
+  card check and no unit flashcard practice starts while an exam or a deck
+  goal is the active goal (the service refuses both with `CONFLICT`); an empty
+  call with an active deck goal checks that deck as before. The server chooses
+  the deck goal and the batch; the batch and grading capabilities carry the
+  unit, so the answer and result calls need no new arguments, and the service
+  still answers and grades an issued batch within its unit after a change of
+  context, an exam included. Each lane binds a batch to the revision it was
+  issued at, so after any state change the coach reloads. Results are written
+  per card. The deck goal's mastery stays derived and no other goal's mastery
+  is written. The learner's active goal does not change, and the result
+  returns to it. The coach proposes the check only when `proposeCheck` is true
+  (every released, not yet verified card of the context has at least two
+  successful practice reviews); the learner's explicit request is not blocked
+  by that rule. With an active deck goal, Verified Recall covers all released,
+  not yet verified cards of the deck.
 * Verified Recall status `waiting` also means that every released card of the
   scope is verified while other cards are still locked or outside the unit.
   The Claude, Gemini and OpenAI texts distinguish this from the same-day block
   (`nextEligibleAt` set), never promise a continuation tomorrow in that case
   and never report the deck goal as completed. The card step block exists in
-  the Claude lane only; the other lanes share the release, removal and wording
+  the Claude and ChatGPT lanes; Gemini shares the release, removal and wording
   rules.
 * The OpenAI V1 coach offers normal due-card practice through the dedicated
   `start_skillpilot_memory_practice` MCP Apps UI resource. The model-visible

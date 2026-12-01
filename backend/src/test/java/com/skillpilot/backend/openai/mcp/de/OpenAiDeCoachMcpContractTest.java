@@ -2407,10 +2407,16 @@ class OpenAiDeCoachMcpContractTest {
                 .thenReturn(new MemoryPracticeResponse("complete", "Complete", deck, "Lernkarten · Vektoren",
                         new MemoryPracticeProgress(2, 0, 2), List.of()));
 
+        // The service shared with the Claude lane decides the unit (issue #230); another unit is its conflict.
+        when(coachTools.startMemoryPractice(LEARNER_ID, "de", new MemoryPracticeStartRequest(deck, "foreign-unit")))
+                .thenThrow(new ResponseStatusException(HttpStatus.CONFLICT, "No flashcard practice is offered for this unit."));
         var wrongUnit = call(OpenAiDeV1McpContractAdapter.START_MEMORY_PRACTICE,
                 Map.of("goalId", deck, "practiceScopeId", "foreign-unit", "expectedStateVersion", 0L));
         assertThat(wrongUnit.isError()).isTrue();
-        verify(coachTools, never()).startMemoryPractice(any(), any(), any());
+        var staleUnit = call(OpenAiDeV1McpContractAdapter.START_MEMORY_PRACTICE,
+                Map.of("goalId", deck, "practiceScopeId", unit, "expectedStateVersion", 1L));
+        assertThat(staleUnit.isError()).isTrue();
+        verify(coachTools, never()).startMemoryPractice(LEARNER_ID, "de", new MemoryPracticeStartRequest(deck, unit));
 
         var start = call(OpenAiDeV1McpContractAdapter.START_MEMORY_PRACTICE,
                 Map.of("goalId", deck, "practiceScopeId", unit, "expectedStateVersion", 0L));
@@ -2453,7 +2459,7 @@ class OpenAiDeCoachMcpContractTest {
         when(coachTools.getLearnerState(LEARNER_ID)).thenReturn(state);
         when(coachTools.getCardStepFacts(LEARNER_ID, "de")).thenReturn(
                 new SrsCardStepFacts(unit, List.of(deck), 0, 1, false, null, deck, false, null));
-        when(coachTools.startVerifiedRecallUnitCheck(LEARNER_ID, "de"))
+        when(coachTools.startVerifiedRecallUnitCheck(LEARNER_ID, "de", unit))
                 .thenReturn(new UnitCheckStart(deck, "different-unit", prompt), new UnitCheckStart(deck, unit, prompt));
         when(coachTools.getVerifiedRecallAnswersBatch(eq(LEARNER_ID), eq("de"), any(), eq(unit)))
                 .thenReturn(new VerifiedRecallBatchAnswerResponse("Grade", deck,
@@ -2474,7 +2480,8 @@ class OpenAiDeCoachMcpContractTest {
         var stale = call(OpenAiDeV1McpContractAdapter.START_RECALL,
                 Map.of("practiceScopeId", unit, "expectedStateVersion", 1L));
         assertThat(stale.isError()).isTrue();
-        verify(coachTools, never()).startVerifiedRecallUnitCheck(any(), any());
+        verify(coachTools, never()).startVerifiedRecallUnitCheck(any(), any(), any());
+        // A start that issues another unit than the published one is refused by the shared start.
         assertThat(call(OpenAiDeV1McpContractAdapter.START_RECALL, action).isError()).isTrue();
         var start = call(OpenAiDeV1McpContractAdapter.START_RECALL, action);
         assertThat(start.isError()).isFalse();
@@ -2514,10 +2521,57 @@ class OpenAiDeCoachMcpContractTest {
     @Test
     void requestingUnitCheckWhileMemoryGoalIsActiveDoesNotStartDeckRecall() {
         when(coachTools.getLearnerState(LEARNER_ID)).thenReturn(memoryState("memory-public-id"));
+        // The shared start asks the service, which starts no unit check while a deck goal is active (issue #230).
+        when(coachTools.startVerifiedRecallUnitCheck(LEARNER_ID, "de", "different-unit")).thenThrow(
+                new ResponseStatusException(HttpStatus.CONFLICT, "No unit card check starts while an exam or a deck goal is active."));
         var result = call(OpenAiDeV1McpContractAdapter.START_RECALL,
                 Map.of("practiceScopeId", "different-unit", "expectedStateVersion", 0L));
         assertThat(result.isError()).isTrue();
-        verify(coachTools, never()).startVerifiedRecallUnitCheck(any(), any());
+        verify(coachTools).startVerifiedRecallUnitCheck(LEARNER_ID, "de", "different-unit");
+        verify(coachTools, never()).startVerifiedRecallBatch(any(), any(), any(), any(Integer.class));
+    }
+
+    /**
+     * Issue #230, reverse gap: a published unit-practice activity names any deck of the card context, also a
+     * second deck or one without a due card; the start no longer demands the card step's first due deck.
+     */
+    @Test
+    void aPublishedUnitPracticeActivityForASecondDeckStarts() {
+        String firstDeck = "memory-public-id";
+        String secondDeck = "second-memory-public-id";
+        String unit = "unit-vectors";
+        when(coachTools.getLearnerState(LEARNER_ID)).thenReturn(visualizationState());
+        when(coachTools.getCardStepFacts(LEARNER_ID, "de")).thenReturn(
+                new SrsCardStepFacts(unit, List.of(firstDeck, secondDeck), 1, 3, false, firstDeck, firstDeck, false, "offer"));
+        when(coachTools.startMemoryPractice(LEARNER_ID, "de", new MemoryPracticeStartRequest(secondDeck, unit)))
+                .thenReturn(new MemoryPracticeResponse("complete", "Complete", secondDeck, "Lernkarten · Vektoren",
+                        new MemoryPracticeProgress(2, 0, 2), List.of()));
+
+        var start = call(OpenAiDeV1McpContractAdapter.START_MEMORY_PRACTICE,
+                Map.of("goalId", secondDeck, "practiceScopeId", unit, "expectedStateVersion", 0L));
+
+        assertThat(start.isError()).as("%s", start.content()).isFalse();
+        assertThat(memoryPracticeComponent(start)).containsEntry("practiceScopeId", unit).containsEntry("goalId", secondDeck);
+        verify(coachTools).startMemoryPractice(LEARNER_ID, "de", new MemoryPracticeStartRequest(secondDeck, unit));
+    }
+
+    /** No unit practice and no unit check start while an exam is active (Product Owner, 1 December 2026). */
+    @Test
+    void noUnitCardWorkStartsWhileAnExamIsActive() {
+        String deck = "memory-public-id";
+        String unit = "unit-vectors";
+        when(coachTools.getLearnerState(LEARNER_ID)).thenReturn(releasedExamState());
+        when(coachTools.startVerifiedRecallUnitCheck(LEARNER_ID, "de", unit)).thenThrow(
+                new ResponseStatusException(HttpStatus.CONFLICT, "No unit card check starts while an exam or a deck goal is active."));
+
+        var check = call(OpenAiDeV1McpContractAdapter.START_RECALL,
+                Map.of("practiceScopeId", unit, "expectedStateVersion", 0L));
+        var practice = call(OpenAiDeV1McpContractAdapter.START_MEMORY_PRACTICE,
+                Map.of("goalId", deck, "practiceScopeId", unit, "expectedStateVersion", 0L));
+
+        assertThat(check.isError()).isTrue();
+        assertThat(practice.isError()).isTrue();
+        verify(coachTools, never()).startMemoryPractice(any(), any(), any());
         verify(coachTools, never()).startVerifiedRecallBatch(any(), any(), any(), any(Integer.class));
     }
 

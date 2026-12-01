@@ -283,6 +283,11 @@ public class ClaudeV1CoachContextProjector {
         return CoachUnitProjection.projectCardStep(facts, stateVersion);
     }
 
+    /** The unit and card projection shared with the ChatGPT lane, including the start of its card check. */
+    CoachUnitProjection unitProjection() {
+        return unitProjection;
+    }
+
     /**
      * The offer of a fresh context at the state that a write tool has already read under the learner
      * lock: what {@code frontier} would publish now (issue #230). It reads no further coach state.
