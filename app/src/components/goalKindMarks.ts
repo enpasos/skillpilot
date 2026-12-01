@@ -31,7 +31,7 @@ export const markGlyphFor = (kind: MarkKind): LucideIcon => kindGlyphs[kind]
 
 /** What the mark says. `partial` and `complete` belong to units and sections, which have no result of their own. */
 export type MarkState = 'open' | 'active' | 'own' | 'credited' | 'partial' | 'complete' | 'context'
-/** The colour of the glyph. Never red: red is reserved for errors. */
+/** The colour of the glyph. Never red: only successes are stored, so no state could be red. */
 export type MarkTone = 'open' | 'active' | 'own' | 'credited' | 'dim'
 /** The corner badge: its shape carries the state also without colour. */
 export type MarkBadge = 'none' | 'plane' | 'disc' | 'ring' | 'pie'

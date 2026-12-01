@@ -53,7 +53,7 @@ const groupRows: Row[] = [
     expect: { state: 'complete', tone: 'credited', badge: 'ring' }, label: 'abgeschlossen: teils fachlich angerechnet' },
 ]
 
-// Red stays reserved for errors: no tone is red, in light or dark (hue near 0° with real saturation).
+// No mark is ever red: no tone is red, in light or dark (hue near 0° with real saturation).
 const isRed = (hex: string) => {
   const [r, g, b] = [1, 3, 5].map(index => parseInt(hex.slice(index, index + 2), 16) / 255)
   const max = Math.max(r, g, b), min = Math.min(r, g, b)

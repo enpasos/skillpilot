@@ -81,8 +81,12 @@ decisions:
 
 In addition:
 
-- **No red for anything not yet done.** Red stays reserved for errors (and
-  for a backward dependency on the map).
+- **No mark is ever red.** Only successes are stored, so a goal or unit has no
+  state that red could show. Red appears only apart from the marks: failure
+  messages (loading, saving), irreversible deletion, the "Noch nicht gewusst"
+  answer in card practice, a large lag on the plan dial, and the dotted arrow
+  of a backward dependency (Rückgriff) on the map, which marks the course's
+  order.
 - **One green**: `#059669` light, `#34d399` dark, also for the progress bars.
 - **Light colours have at least 3:1 on white.**
 - **The learning map's board follows the dark mode**; before, it stayed white.

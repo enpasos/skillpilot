@@ -429,8 +429,8 @@ evidence-backed indirect credit gray with an open ring and the same check;
 active wins over evidence and the name carries both. Units and sections show
 a pie of own and credited shares, a disc or ring when complete; the goal card
 counts the same way. A goal without evidence keeps the open or active mark,
-including when the current assignment can finish without it. No red for
-anything not done; the focus shows on the tree row, never on the mark; the
+including when the current assignment can finish without it. No mark is
+ever red (only successes are stored); the focus shows on the tree row, never on the mark; the
 map board follows dark mode; the meta line names "Einstieg", "Prüfung" and
 "Lernkarten" and no longer "Fachziel". Show section
 certification separately from individual goal progress. Experimental content

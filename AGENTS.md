@@ -1497,8 +1497,9 @@ or, as soon as one goal is credited, the ring when all have evidence; the
 goal card counts a unit the same way. On 23 November 2026 the Product Owner
 removed the minus sign. An atom with no individual evidence or reviewed credit
 keeps its open or active mark, including when the current assignment can
-finish without it. Nothing not yet done is red (red stays reserved for
-errors), light colours have at least 3:1 on white, and "not yet reachable" is
+finish without it. No mark is ever red (only successes are stored, so a goal
+or unit has no state that red could show; red appears only apart from the
+marks, see `docs/concept/skill-graph/goal-marks.md`), light colours have at least 3:1 on white, and "not yet reachable" is
 not shown, never as a lock. The learning focus shows on the tree row (the sky
 dot and a line at its left), never on the mark; outside the focus an open mark
 and its title are softened, still at least 3:1. Every mark has an accessible

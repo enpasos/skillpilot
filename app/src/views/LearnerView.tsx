@@ -3786,7 +3786,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
                 aria-label={learnerViewCopy.closeGoalMenuLabel}
                 title={learnerViewCopy.closeGoalMenuLabel}
                 onClick={() => setIsSidebarOpen(false)}
-                className="ml-1 inline-flex min-h-11 min-w-11 items-center justify-center text-text-secondary hover:text-red-400"
+                className="ml-1 inline-flex min-h-11 min-w-11 items-center justify-center text-text-secondary hover:text-sky-400"
               >
                 <X size={20} aria-hidden="true" />
               </button>
