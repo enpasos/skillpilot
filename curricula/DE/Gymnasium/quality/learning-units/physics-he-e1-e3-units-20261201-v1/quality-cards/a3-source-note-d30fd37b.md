@@ -38,3 +38,17 @@ In Hesse `d30fd37b` is SkillPilot's own goal: it has no Hessian row, and no offi
 - Its card is written (`candidates/a3-card-d30fd37b.json`); it moves with the goal if the goal becomes an extension, and its release follows the goal like every card.
 - The U10 opening (`0df4a2dd`) does not name it, so nothing in the opening changes when it moves.
 - `72649cf5` and `be6d4895` are tasks in the Hessian views that require `d30fd37b`. If the goal leaves the base, both need the rule for base tasks that require extension content which the probe of 27 November asked for, as `7c0b94b9` does for `4a2bf015` (A2 source note).
+
+## Review of 1 December 2026
+
+The independent review checked the local Hessian PDF (SHA-256
+`46f3e728b5d9fc6b5901f191247951a4a9d9c3df641afa60ca8b17a2e049813f`): the collision rows of E.2 (p. 30) name the
+one-dimensional elastic collision with a partner at rest, not the centre-of-mass frame, and the frames of reference of
+E.3 (p. 31) do not carry it either. It confirms the proposed decision. **Land attribution: SkillPilot's own goal, not a
+regular target in any Hessian view; candidate for an elective extension of U10.** Both coverage reviewers confirm that
+N13 closes the goal in its present scope (`coverage/a6-n13.md`); they ask to secure the change of reference frame, so N13
+now requires `68c90ba6` (Bezugssysteme und Geschwindigkeitsüberlagerung) besides `d30fd37b`, checked transitively minimal.
+Because `68c90ba6` lies in E.3, an extension holding N13 stands after U11's frame goal, unless a subject review gives
+`d30fd37b` the edge itself. The card now names the straight, central elastic collision in question and answer
+(`candidates/a3-card-d30fd37b.json`, revision 2). The task header and the declaration (`candidates/a6-tasks.json`, field
+`landAttribution`) name the attribution.

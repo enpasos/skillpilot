@@ -2,6 +2,14 @@
 
 Child structure `physics-e2-force-and-counterforce` of E.2 in the eight Hessian views `de-he-gym-physics-{gk,lk}{,-g8,-g9}` and `de-he-gym-sekii-physics-{gk,lk}` (files `curricula/DE/Gymnasium/composition-views/physik/de-he-{gk,lk}{,-g8,-g9}.view.json`, `de-he-sekii-{gk,lk}.view.json`). Lane A record on the base commit `4a10b10cbe` (`origin/main` of 30 November 2026) with the four slice branches A1 `feat/hessen-physik-p1-a1` (`b44aa8bc56`), A2 `feat/hessen-physik-p1-a2` (`c0b132e6fb`), A3 `feat/hessen-physik-p1-a3` (`062367ca96`) and A4 `feat/hessen-physik-p1-a4`. Nothing is integrated: every opening, task and card below is a candidate in `../candidates/` and `curricula/DE/Gymnasium/assessments/physik/he-e1-e3-units-20261201-v1/`, and slice A5 merges the four branches.
 
+**Revision 2, 1 December 2026, after the independent review.** The five slices A1, A2, A3, A4 and A6 are merged on `feat/hessen-physik-p1` from `origin/main` `c9f0ce3f02`. This section supersedes the rows below where they differ; the details are in `../coverage/r2-review-rework.md` and `../trials/r2-rescoring.md`.
+
+**N6, revision 2.** Part 1 asks for the third law in words and as an equation with its indices ($F_{\mathrm A \to \mathrm B} = -F_{\mathrm B \to \mathrm A}$ or the arrow equation); the statement carries four BE, so both readings give at most 16 without `ad984bb6`. Part 2 no longer asks for the velocities after the push, which tested no goal. Finding: the signed application of the second law (`5f289cdc`) and the balance on a line (`6ba20688`) are not secured for `ad984bb6`; the minus sign stands only for the opposite direction.
+
+**Opening.** The image of `e831c4f3` shows the child standing with bent knees on the wheeled board; the scene and the alternative text now say so.
+
+**Land attribution.** `ad984bb6` and `a0aaedcb` are Hessian targets; the opening `e831c4f3` is SkillPilot's own orientation, Hesse only.
+
 | Question | State on 1 December 2026 |
 |---|---|
 | What is the source? | KCGO 2024 E.2, p. 30 (Kerncurriculum gymnasiale Oberstufe Physik, Hessen 2024, `curricula/DE/Gymnasium/input/HE/upper-secondary/kernkurriculum_gymnasiale_oberstufe-physik.pdf` (SHA-256 `46f3e728b5d9fc6b5901f191247951a4a9d9c3df641afa60ca8b17a2e049813f`); rows as mapped in `curricula/DE/Gymnasium/mapping/DE-HE/upper-secondary/hessen_physics_upper_secondary_source_extraction_to_canonical_physics.review.json` (SHA-256 `b3235257903cb6a0d2228ae13e41d5bfe29054f4413329ea883bdcfa8e142417`)): `ad984bb6`: „die drei Newton’schen Axiome“ and „Wechselwirkungsprinzip (Abgrenzung gegen Kräftegleichgewicht)“ (partial); `a0aaedcb`: the interaction row (partial). Both have a row; no source decision is open. |

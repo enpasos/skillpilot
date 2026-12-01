@@ -34,3 +34,13 @@ In Hesse `4a2bf015` is SkillPilot's own goal: it has no Hessian row, and no offi
 - No new task of A1 to A4 requires `4a2bf015`. N7 does not.
 - The U8 opening candidate (`1e8447ae`) names braking distances and safe distances in its last promise sentence and last topic while the goal stays in U8; both go when it moves to an extension (noted in `candidates/a2-openings.json`).
 - `7c0b94b9` is a task in the Hessian views that requires `4a2bf015`. If the goal leaves the base, that task needs the rule for base tasks that require extension content which the probe of 27 November asked for.
+
+## Review of 1 December 2026
+
+The independent review checked the local Hessian PDF (SHA-256
+`46f3e728b5d9fc6b5901f191247951a4a9d9c3df641afa60ca8b17a2e049813f`): p. 29 refers to road traffic in general, p. 30
+binds E.1 to E.3, and neither carries a Hessian requirement on safety distances. It confirms the proposed decision.
+**Land attribution: SkillPilot's own goal, not a regular target in any Hessian view; candidate for an elective
+extension of U8.** Both coverage reviewers confirm that N8 closes the goal in its present scope (A6, `coverage/a6-n8.md`;
+revision 2 adds the common marking rules). N8 stays a candidate that waits for the source decision; the task header and
+the declaration (`candidates/a6-tasks.json`, field `landAttribution`) name the attribution.
