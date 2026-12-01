@@ -3,7 +3,7 @@ import { Circle, CircleDot, Square, SquareX } from 'lucide-react'
 import { useTranslation } from '../hooks/useTranslation'
 import { useLanguage } from '../contexts/LanguageContext'
 import { learnerGoalPresentationKind, type UiGoal } from '../goalTypes'
-import { resolveMarkState } from './goalKindMarks'
+import { focusRegionLabel, resolveMarkState, type FocusRegion } from './goalKindMarks'
 import { GoalMark } from './GoalMark'
 import { buildSortedChildrenMap } from '../utils/learnerNavigation/treeSiblingOrder'
 import type { LearningMapFixture } from './learningUnitMap/types'
@@ -23,6 +23,7 @@ import {
   buildRenderedScopeDescendantCountMap,
   buildRenderedScopeMarkerGoalIds,
 } from '../utils/plannedScope'
+import { buildFocusRegions, focusRegionOf, type FocusRegionMap } from '../utils/focusRegion'
 import {
   buildVisibleChildrenMap,
   getAudienceGoalTitle,
@@ -137,6 +138,8 @@ interface TreeNodeProps {
   completionWaivers?: ReadonlyMap<string, CompletionTreeWaiver>
   /** Rows that are learning units on the learner map; other grouping rows are named as sections. */
   unitIds?: ReadonlySet<string>
+  /** The learner's focus region of every row; the trainer's tree derives the region of its selection per row. */
+  focusRegions?: FocusRegionMap
 }
 
 const formatFilterLabel = (filterId: string | undefined, language: LabelLanguage) => {
@@ -187,6 +190,7 @@ const TreeNode: React.FC<TreeNodeProps> = ({
   useRawGoalTitles = false,
   completionWaivers,
   unitIds,
+  focusRegions,
 }) => {
   const t = useTranslation()
   const { language } = useLanguage()
@@ -253,21 +257,23 @@ const TreeNode: React.FC<TreeNodeProps> = ({
   // Propagate: exact planned nodes start a subtree; hidden canonical scope roots
   // still mark their visible descendants through plannedScopeGoalIds.
   const selfInSubtree = isInPlannedSubtree || isPlanned || isInPlannedScope
-  // The learning focus shows on its rows, a line at their left; the marks keep their own colours.
-  const isInLearnerFocus = audience === 'learner' && hasActivePlan && selfInSubtree
 
   // Active Plan Strategy:
   const plannedCount = aggregatedPlannedGoals?.get(goal.id) ?? plannedScopeDescendantCounts.get(goal.id) ?? 0
   const hasPlannedGoalInRenderedSubtree = plannedCount > 0
-  const isDimmed = hasActivePlan && !selfInSubtree && !hasPlannedGoalInRenderedSubtree
+  // The focus region by intensity alone (goal-marks.md, section 5): inside a strong title, outside a pale glyph and a
+  // regular gray title; a row above the focus, and every row without a focus, looks as without a focus.
+  const focusRegion: FocusRegion | undefined = focusRegions ? focusRegionOf(focusRegions, goal.id)
+    : !hasActivePlan ? undefined : selfInSubtree ? 'inside' : hasPlannedGoalInRenderedSubtree ? undefined : 'outside'
+  const focusDescription = audience === 'learner' && focusRegion ? focusRegionLabel(focusRegion, localizedLanguage) : undefined
   // One mark per row, as on the map: the glyph says the kind, colour and corner badge the state.
   const mark = hasChildren
     ? completionProgress && resolveMarkState({ kind: unitIds?.has(goal.id) ? 'unit' : 'cluster', language: localizedLanguage,
       counts: { total: completionProgress.totalCount, explicit: completionProgress.explicitCount, implicit: completionProgress.implicitCount,
-        explicitRatio: completionProgress.explicitRatio, implicitRatio: completionProgress.implicitRatio }, dimmed: isDimmed })
+        explicitRatio: completionProgress.explicitRatio, implicitRatio: completionProgress.implicitRatio }, focus: focusRegion })
     : resolveMarkState({ kind: learnerGoalPresentationKind(goal), language: localizedLanguage,
       evidence: { explicit: directEvidence, credited: completionWaiver?.reason === 'assessment' },
-      active: activeGoalId === goal.id, dimmed: isDimmed })
+      active: activeGoalId === goal.id, focus: focusRegion })
 
   const showDescendantPlanMarker =
     !aggregatedPlannedGoals && !isPlanned && plannedScopeMarkerGoalIds.has(goal.id)
@@ -323,9 +329,10 @@ const TreeNode: React.FC<TreeNodeProps> = ({
     <div className="">
       <div
         data-goal-id={goal.id}
+        data-focus-region={focusRegion}
         tabIndex={-1}
         className={`flex items-center gap-2 py-1.5 px-2 rounded-md cursor-pointer transition-colors border border-transparent ${isSelected ? 'bg-sky-100 dark:bg-sky-900/40 border-sky-300 dark:border-sky-500/50' : 'hover:bg-slate-200 dark:hover:bg-slate-800/50'
-          }${isInLearnerFocus ? ' tree-row-in-focus' : ''}`}
+          }`}
         style={{ paddingLeft: `${depth * 16 + 8}px` }}
         onClick={() => {
           if (isPresentationOnly) {
@@ -370,23 +377,26 @@ const TreeNode: React.FC<TreeNodeProps> = ({
 
         {mark && (completionWaiver?.reason === 'assessment' ? (
           <span className="mr-1 flex shrink-0">
-            <CompletionWaiverIcon waiver={completionWaiver} language={localizedLanguage} mark={mark} />
+            <CompletionWaiverIcon waiver={completionWaiver} language={localizedLanguage} mark={mark} description={focusDescription} />
           </span>
         ) : (
-          <GoalMark mark={mark} className="mr-1" testId={directEvidence ? 'completion-tree-direct-evidence' : undefined} />
+          <GoalMark mark={mark} className="mr-1" testId={directEvidence ? 'completion-tree-direct-evidence' : undefined}
+            description={focusDescription} />
         ))}
 
         <div className="min-w-0 flex-1">
           <InlineMathText
             text={displayTitle}
             title={plainMathText(displayTitle)}
-            className={`block text-sm truncate transition-colors ${isDimmed
-              ? 'mark-dim-text' // Dimmed (Outside Scope), at least 3:1
-              : isPlanned
-                ? 'text-slate-900 dark:text-slate-100 font-medium' // Planned (Focus)
-                : mastered
-                  ? 'text-slate-500 dark:text-slate-400' // Mastered (Normal Scope)
-                  : 'text-slate-700 dark:text-slate-200' // Open (Normal Scope)
+            className={`block text-sm truncate transition-colors ${focusRegion === 'outside'
+              ? 'focus-title-outside' // Outside the focus: regular and gray, at least 4.5:1
+              : focusRegion === 'inside'
+                ? 'focus-title-inside' // Inside the focus: strong, also for a goal with evidence
+                : isPlanned
+                  ? 'text-slate-900 dark:text-slate-100 font-medium' // Planned (Focus)
+                  : mastered
+                    ? 'text-slate-500 dark:text-slate-400' // Mastered (Normal Scope)
+                    : 'text-slate-700 dark:text-slate-200' // Open (Normal Scope)
             }`}
           />
           {audience === 'learner' && parentGoal?.childNavigationSources?.get(goal.id)?.map(source =>
@@ -519,6 +529,7 @@ const TreeNode: React.FC<TreeNodeProps> = ({
                 frontierIds={frontierIds}
                 completionWaivers={completionWaivers}
                 parentGoalId={goal.id}
+                focusRegions={focusRegions}
                 audience={audience}
                 useRawGoalTitles={useRawGoalTitles}
                 unitIds={unitIds}
@@ -567,6 +578,8 @@ interface CompetenceTreeProps {
   completionWaivers?: ReadonlyMap<string, CompletionTreeWaiver>
   /** The learner's completion counts when the host already computed them over the same goals and children. */
   completionProgressOverride?: Map<string, TreeCompletionProgress>
+  /** The learner's focus region when the host already computed it over the same goals and children. */
+  focusRegionsOverride?: FocusRegionMap
 }
 
 export const CompetenceTree: React.FC<CompetenceTreeProps> = ({
@@ -583,6 +596,7 @@ export const CompetenceTree: React.FC<CompetenceTreeProps> = ({
   plannedScopeGoalIds: plannedScopeGoalIdsOverride,
   useRawGoalTitles = false,
   completionProgressOverride,
+  focusRegionsOverride,
   ...props
 }) => {
   // We don't strictly filter root goals by activeFilter, because root goals usually represent 'Structure' (e.g. 'Fächer')
@@ -633,6 +647,12 @@ export const CompetenceTree: React.FC<CompetenceTreeProps> = ({
     ),
     [props.allGoals, props.plannedGoals, plannedScopeGoalIds, sortedChildrenByParent],
   )
+  // A learner's focus region, with the rows that stand in for a focus the view does not show (the sky dot).
+  const focusRegions = React.useMemo(
+    () => audience !== 'learner' ? undefined : focusRegionsOverride
+      ?? buildFocusRegions(visibleRoots.map(goal => goal.id), sortedChildrenByParent, plannedScopeGoalIds, plannedScopeMarkerGoalIds),
+    [audience, focusRegionsOverride, visibleRoots, sortedChildrenByParent, plannedScopeGoalIds, plannedScopeMarkerGoalIds],
+  )
 
   return (
     <div className="flex flex-col gap-1 overflow-y-auto max-h-full pr-2">
@@ -658,6 +678,7 @@ export const CompetenceTree: React.FC<CompetenceTreeProps> = ({
           audience={audience}
           useRawGoalTitles={useRawGoalTitles}
           unitIds={unitIds}
+          focusRegions={focusRegions}
           {...props}
         />
       ))}

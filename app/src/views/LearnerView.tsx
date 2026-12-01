@@ -106,7 +106,8 @@ import {
   shouldAutoRevealActiveGoal,
 } from '../utils/learnerGoalSelection'
 import { getNextSingleLearnerFocus } from '../utils/learnerFocus'
-import { buildCanonicalFocusScope } from '../utils/plannedScope'
+import { buildCanonicalFocusScope, buildRenderedScopeMarkerGoalIds } from '../utils/plannedScope'
+import { buildFocusRegions, focusRegionOf, type FocusRegionMap } from '../utils/focusRegion'
 import { buildLearnerNavigationProjection, normalizeLearnerVisibleChildrenMap } from '../utils/learnerTreeProjection'
 import {
   deliverCoachChatStart,
@@ -167,6 +168,8 @@ export interface LearnerGoalNavigationMapProps {
   visibleChildrenByParent: ReadonlyMap<string, readonly string[]>
   selectedGoalId: string
   activeGoalId: string | null
+  /** The learner's focus region over the tree's goals (goal-marks.md, section 5); the map shows it the same way. */
+  focusRegions?: FocusRegionMap
   getMastery: (goalId: string) => number
   completionWaivers: ReadonlyMap<string, CompletionTreeWaiver>
   /** Existing required parts of the current section, used only to frame a readable assessment camera. */
@@ -1304,6 +1307,17 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
 
     return buildCanonicalFocusScope(plannedGoals, goalIndexAll, canonicalGoalSources)
   }, [goalIndexAll, plannedGoals, canonicalGoalSources])
+
+  // One focus region for the tree, the map and the goal card, over the goals and children the tree shows; the rows
+  // that stand in for a focus the view does not show (the tree's sky dot) count as its root (display only).
+  const focusRegions = useMemo<FocusRegionMap>(() => plannedScopeGoalIds.size === 0 ? new Map() : buildFocusRegions(
+    visibleRootGoals.map((goal) => goal.id), learnerVisibleChildrenByParent, plannedScopeGoalIds,
+    buildRenderedScopeMarkerGoalIds(navigationGoals, learnerVisibleChildrenByParent, plannedScopeGoalIds, plannedGoals),
+  ), [visibleRootGoals, learnerVisibleChildrenByParent, navigationGoals, plannedScopeGoalIds, plannedGoals])
+  const focusTitle = useMemo(() => {
+    const focusGoal = Array.from(plannedGoals).map((goalId) => navigationGoals.get(goalId) ?? goalIndexAll.get(goalId)).find(Boolean)
+    return focusGoal?.title
+  }, [plannedGoals, navigationGoals, goalIndexAll])
 
   useEffect(() => {
     const represented = targetByAlias.get(currentRouteGoalId)
@@ -3835,6 +3849,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
               frontierIds={frontierIds}
               completionWaivers={completionTreeWaivers}
               completionProgressOverride={completionProgressByGoalId}
+              focusRegionsOverride={focusRegions}
               audience="learner"
               visibleChildrenByParentOverride={learnerVisibleChildrenByParent}
               unitFixture={unitFixture}
@@ -4205,6 +4220,12 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
                       showLearnerTools={true}
                       hideTechnicalStructureUi
                       isPlanned={plannedGoals.has(currentGoal.id)}
+                      focusRegion={(() => {
+                        const goalId = targetByAlias.get(currentGoal.id) ?? currentGoal.id
+                        return focusRegions.has(goalId) ? focusRegionOf(focusRegions, goalId)
+                          : plannedScopeGoalIds.size === 0 ? undefined : plannedScopeGoalIds.has(goalId) ? 'inside' : 'outside'
+                      })()}
+                      focusTitle={focusTitle}
                       isActive={effectiveActiveGoalId === currentGoal.id}
                       onSetActive={async goalId => {
                         if (goalExercise && currentGoalHasOpenIntroduction && goalId === currentGoal.id
@@ -4520,6 +4541,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
             visibleChildrenByParent: learnerVisibleChildrenByParent,
             selectedGoalId: navigationSelectedId,
             activeGoalId: effectiveActiveGoalId ?? null,
+            focusRegions,
             getMastery: getEffectiveMastery,
             completionWaivers: completionTreeWaivers,
             assessmentContext: levelCompletion?.calculationStatus === 'valid' && levelCompletion.unitAssessment ? {

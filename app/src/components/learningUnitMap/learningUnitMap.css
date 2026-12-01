@@ -81,6 +81,7 @@
 .lum-search-results > button { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: start; gap: 3px 8px; width: 100%; text-align: left; padding: 9px 10px; border: 0; border-radius: 2px; background: var(--lum-surface); color: var(--lum-ink); font-size: 12px; }
 .lum-search-results > button > .goal-mark { grid-row: span 2; margin-top: 1px; }
 .lum-search-results > button:hover, .lum-search-results > button:focus-visible { background: var(--lum-hover); }
+.lum-search-results > button > .lum-search-title { min-width: 0; }
 .lum-search-results > button > .lum-search-kind { font-size: 10px; color: var(--lum-faint); }
 .lum-search-results p, .lum-search-results > small { display: block; margin: 8px 10px; font-size: 11px; color: var(--lum-faint); }
 .lum-workspace { flex: 1; min-height: 0; display: flex; }
@@ -98,6 +99,13 @@
 .lum-node.is-focused { border-color: var(--lum-node-focus); box-shadow: 0 0 0 1px var(--lum-node-focus); background: var(--lum-node-focus-bg); }
 .lum-node.is-related { border-color: var(--lum-node-related); }
 .lum-node.is-muted { opacity: .23; }
+/* The selection's spotlight above is a transient fade of whole boxes. The learning focus region is lasting and
+   shows by intensity alone (goal-marks.md, section 5): inside a strong title, outside a regular gray title, a pale
+   glyph (GoalMark) and a neutral edge in place of the kind's colour; the badge keeps its state colour. */
+.lum-node[data-focus-region="inside"] .lum-node-copy > strong, .lum-rail-entry[data-focus-region="inside"] .lum-rail-copy > strong,
+.lum-search-results > button[data-focus-region="inside"] > .lum-search-title { color: var(--focus-ink-inside, #0f172a); font-weight: 600; }
+.lum-node[data-focus-region="outside"] .lum-node-copy > strong, .lum-rail-entry[data-focus-region="outside"] .lum-rail-copy > strong,
+.lum-search-results > button[data-focus-region="outside"] > .lum-search-title { color: var(--focus-ink-outside, #5a697f); font-weight: 400; }
 /* The bar under a unit counts like its mark: green own evidence, gray credit (the --mark-* tones). */
 .lum-node-progress { position: absolute; bottom: 0; left: 0; right: 0; height: 3px; display: flex; overflow: hidden; border-radius: 0 0 4px 4px; background: var(--mark-track, #e8edf2); }
 .lum-node-progress > .is-explicit { background: var(--mark-own, #059669); }
@@ -114,6 +122,7 @@
 .lum-node--motivation, .lum-node[data-unit-entry] { border-left-color: #bd9c62; }
 .lum-node--assessment { border-left-color: #9285b6; }
 .lum-node--memory { border-left-color: #77a79a; }
+.lum-node[data-focus-region="outside"]:not(.is-focused):not(.is-related):not(:hover) { border-left-color: var(--lum-node-line); }
 /* Unit map: preparation goals and the order legend. */
 .lum-node-tag { position: absolute; top: -8px; right: 8px; padding: 0 5px; border: 1px solid var(--lum-tag-line); border-radius: 3px; background: var(--lum-tag-bg); color: var(--lum-tag-ink); font-size: 9px; line-height: 14px; white-space: nowrap; }
 .lum-location-bar--toolbar { flex-wrap: wrap; }
@@ -132,7 +141,6 @@
 .lum-rail li > ul { padding-left: 14px; }
 .lum-rail-entry, .lum-rail-group { display: flex; align-items: flex-start; gap: 7px; width: 100%; padding: 5px 4px; border: 0; border-radius: 4px; background: none; text-align: left; }
 button.lum-rail-entry:hover, .lum-rail-group:hover { background: var(--lum-hover); }
-.lum-rail-entry.is-off-map { color: var(--lum-faint); }
 .lum-rail-group { align-items: center; font-size: 11px; color: var(--lum-heading); }
 .lum-rail-group > svg { flex-shrink: 0; }
 .lum-rail-group[aria-expanded="true"] > svg { transform: rotate(90deg); }

@@ -36,16 +36,32 @@ export type MarkTone = 'open' | 'active' | 'own' | 'credited' | 'dim'
 /** The corner badge: its shape carries the state also without colour. */
 export type MarkBadge = 'none' | 'plane' | 'disc' | 'ring' | 'pie'
 
-/** Light colours (at least 3:1 on white) and dark colours of the tones; `app/src/index.css` holds the same tokens. */
+/**
+ * Light colours (at least 3:1 on white) and dark colours of the tones; `app/src/index.css` holds the same tokens.
+ * `dim` is the one pale neutral of every glyph outside the learning focus and of a context mark: at least 3:1 on every
+ * surface of the tree, the map, the rails and the search, hovered and selected rows included.
+ */
 export const markToneColors: Record<MarkTone, { token: string; light: string; dark: string }> = {
   open: { token: '--mark-open', light: '#475569', dark: '#cbd5e1' },
   active: { token: '--mark-active', light: '#b45309', dark: '#fbbf24' },
   own: { token: '--mark-own', light: '#059669', dark: '#34d399' },
   credited: { token: '--mark-credited', light: '#525252', dark: '#a3a3a3' },
-  dim: { token: '--mark-dim', light: '#7c899b', dark: '#7f8ba0' },
+  dim: { token: '--mark-dim', light: '#76869c', dark: '#718197' },
 }
 /** A tone as a CSS colour; the light value is the fallback where the tokens are not loaded (prototypes). */
 export const markToneColor = (tone: MarkTone) => `var(${markToneColors[tone].token}, ${markToneColors[tone].light})`
+
+/**
+ * The learning focus region of an entry (goal-marks.md, section 5), shown by intensity alone and on every surface
+ * alike: outside the focus the glyph takes the pale `dim` tone and the title is regular and gray, inside the title is
+ * strong. Absent while no focus is set and on an entry that contains the focus; such an entry looks as without a focus.
+ */
+export type FocusRegion = 'inside' | 'outside'
+
+/** The text of the focus region, for an entry's accessible description and the goal card's line. */
+export const focusRegionLabel = (region: FocusRegion, language: 'de' | 'en') => region === 'inside'
+  ? language === 'en' ? 'In the learning focus' : 'Im Lernfokus'
+  : language === 'en' ? 'Outside the learning focus' : 'Außerhalb des Lernfokus'
 
 export interface MarkCounts {
   total: number
@@ -65,8 +81,8 @@ export interface MarkInput {
   counts?: MarkCounts
   /** The learner's active goal. Its badge wins over evidence; the name carries both. */
   active?: boolean
-  /** Outside the learning focus: only an open mark is softened, a state keeps its colour. */
-  dimmed?: boolean
+  /** The learning focus region: outside, the glyph of every state takes the pale tone and the badge keeps its colour. */
+  focus?: FocusRegion
   /** Replaces the kind's name, for a goal whose kind the surface does not know. */
   kindLabel?: string
 }
@@ -74,8 +90,13 @@ export interface MarkInput {
 export interface ResolvedMark {
   kind: MarkKind
   state: MarkState
+  /** The state's colour: the badge's always, and the glyph's unless the entry lies outside the focus. */
   tone: MarkTone
+  /** The glyph's colour: the state's tone, or `dim` outside the learning focus. */
+  glyphTone: MarkTone
   badge: MarkBadge
+  /** The learning focus region the mark was resolved for. */
+  region?: FocusRegion
   /** Drawn shares of the pie badge, own and credited, clockwise from the top. */
   pie?: { own: number; credited: number }
   /** The atomic goal's evidence, independent of the active badge (test hooks and tooltips follow it). */
@@ -106,10 +127,15 @@ const pieShares = ({ total, explicit, implicit, explicitRatio, implicitRatio }: 
 }
 
 /** Kind and state of one goal mark. Display only: it reads results and never writes one. */
-export function resolveMarkState({ kind, language, evidence, counts, active, dimmed, kindLabel }: MarkInput): ResolvedMark {
+export function resolveMarkState(input: MarkInput): ResolvedMark {
+  const mark = resolveState(input)
+  // The region changes intensity only: the glyph of every state goes pale outside, the badge keeps its state colour.
+  return { ...mark, glyphTone: input.focus === 'outside' ? 'dim' : mark.tone, ...(input.focus && { region: input.focus }) }
+}
+
+function resolveState({ kind, language, evidence, counts, active, kindLabel }: MarkInput): Omit<ResolvedMark, 'glyphTone' | 'region'> {
   const words = stateWords[language]
   const name = kindLabel ?? getKindLabels(language)[kind]
-  const soften = (tone: MarkTone): MarkTone => dimmed && tone === 'open' ? 'dim' : tone
   if (counts) {
     const total = Math.max(0, counts.total)
     const explicit = Math.min(total, Math.max(0, counts.explicit))
@@ -122,9 +148,9 @@ export function resolveMarkState({ kind, language, evidence, counts, active, dim
         : { kind, state: 'complete', tone: 'credited', badge: 'ring', label: language === 'en'
           ? `${name}, complete: partly credited through assessment` : `${name}, abgeschlossen: teils fachlich angerechnet` }
     }
-    if (withEvidence === 0) return { kind, state: 'open', tone: soften('open'), badge: 'none', label: `${name}, ${words.open}` }
+    if (withEvidence === 0) return { kind, state: 'open', tone: 'open', badge: 'none', label: `${name}, ${words.open}` }
     const open = total - withEvidence
-    return { kind, state: 'partial', tone: soften('open'), badge: 'pie', pie: pieShares({ ...counts, total, explicit, implicit }),
+    return { kind, state: 'partial', tone: 'open', badge: 'pie', pie: pieShares({ ...counts, total, explicit, implicit }),
       label: language === 'en'
         ? `${name}, ${withEvidence} of ${total} with evidence: ${explicit} ${words.explicit}, ${implicit} ${words.implicit}, ${open} open`
         : `${name}, ${withEvidence} von ${total} mit Nachweis: ${explicit} ${words.explicit}, ${implicit} ${words.implicit}, ${open} offen` }
@@ -136,5 +162,5 @@ export function resolveMarkState({ kind, language, evidence, counts, active, dim
     label: [name, words.active, proofWords].filter(Boolean).join(', ') }
   if (proof === 'direct') return { kind, state: 'own', tone: 'own', badge: 'disc', evidence: proof, label: `${name}, ${words.explicit}` }
   if (proof === 'credited') return { kind, state: 'credited', tone: 'credited', badge: 'ring', evidence: proof, label: `${name}, ${words.implicit}` }
-  return { kind, state: 'open', tone: soften('open'), badge: 'none', label: `${name}, ${words.open}` }
+  return { kind, state: 'open', tone: 'open', badge: 'none', label: `${name}, ${words.open}` }
 }

@@ -1,10 +1,10 @@
 import React from 'react'
-import { Check, FileSearch, Send, Target, X } from 'lucide-react'
+import { Check, Circle, CircleDot, FileSearch, Send, Target, X } from 'lucide-react'
 import { learnerGoalPresentationKind, type UiGoal as Goal } from '../goalTypes'
 
 import { CompletionWaiverIcon } from './CompletionWaiverIcon'
 import { GoalMark } from './GoalMark'
-import { resolveMarkState } from './goalKindMarks'
+import { focusRegionLabel, resolveMarkState, type FocusRegion } from './goalKindMarks'
 import type { CompletionTreeWaiver } from '../utils/levelCompletionApi'
 import type { TreeCompletionProgress } from '../utils/treeCompletionProgress'
 import { MasteryBar } from './MasteryBar'
@@ -42,8 +42,15 @@ interface GoalCardProps {
   hideTitleWhenPrimaryVisualizationVisible?: boolean
   readOnly?: boolean
   showDetails?: boolean
-  /** Kept for callers; the learning focus shows in the tree, never on the mark. */
+  /** Kept for callers; the learning focus shows as the region below. */
   isPlanned?: boolean
+  /**
+   * The goal's learning focus region (goal-marks.md, section 5): the mark's glyph is pale outside, and one line names
+   * the region. Absent without a focus and for a section that contains the focus.
+   */
+  focusRegion?: FocusRegion
+  /** The title of the learning focus, named on the line inside the region. */
+  focusTitle?: string
   isActive?: boolean
   activeFilter?: string
 
@@ -471,6 +478,8 @@ export const GoalCard: React.FC<GoalCardProps> = ({
   readOnly = false,
   showDetails = false,
   isActive = false,
+  focusRegion,
+  focusTitle,
   activeFilter,
 
   onSetActive,
@@ -619,10 +628,10 @@ export const GoalCard: React.FC<GoalCardProps> = ({
   const unitCounts = unitProgress?.progress
   const mark = isAtomic
     ? resolveMarkState({ kind: learnerGoalPresentationKind(goal), language: localizedLanguage,
-      evidence: { explicit: mastered, credited }, active: isActive })
+      evidence: { explicit: mastered, credited }, active: isActive, focus: focusRegion })
     : unitProgress && unitCounts && resolveMarkState({ kind: unitProgress.kind, language: localizedLanguage,
       counts: { total: unitCounts.totalCount, explicit: unitCounts.explicitCount, implicit: unitCounts.implicitCount,
-        explicitRatio: unitCounts.explicitRatio, implicitRatio: unitCounts.implicitRatio } })
+        explicitRatio: unitCounts.explicitRatio, implicitRatio: unitCounts.implicitRatio }, focus: focusRegion })
 
   return (
     <div className="bg-sidebar-bg border border-border-color rounded-3xl p-5 shadow-none dark:shadow-card-2xl transition-colors relative group">
@@ -631,6 +640,14 @@ export const GoalCard: React.FC<GoalCardProps> = ({
           <h2 className={shouldShowVisibleTitle ? 'text-2xl font-semibold text-text-primary leading-tight' : 'sr-only'}>
             <InlineMathText text={displayTitle} />
           </h2>
+          {isLearnerAudience && focusRegion && <p data-testid="goal-card-focus-region" data-focus-region={focusRegion}
+            className={`mt-1 flex items-center gap-1.5 text-sm ${focusRegion === 'inside' ? 'text-slate-700 dark:text-slate-200' : 'focus-ink-outside'}`}>
+            {focusRegion === 'inside'
+              ? <CircleDot size={14} aria-hidden="true" className="shrink-0 text-sky-600 dark:text-sky-400" />
+              : <Circle size={14} aria-hidden="true" className="shrink-0" />}
+            <span className="min-w-0">{focusRegionLabel(focusRegion, localizedLanguage)}
+              {focusRegion === 'inside' && focusTitle && <>: <InlineMathText text={focusTitle} /></>}</span>
+          </p>}
           {!isLearnerAudience && isProjectedStructureNode && !hideTechnicalStructureUi && (
             <div className="mt-2 flex flex-wrap gap-2">
               <span className="inline-flex items-center rounded-full border border-slate-300 dark:border-slate-600 px-2 py-0.5 text-[11px] font-medium uppercase tracking-wide text-slate-600 dark:text-slate-300">
