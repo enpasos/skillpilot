@@ -200,9 +200,10 @@ public class ClaudeV1McpContractAdapter {
     static final String PLAN_SUBJECT_CHOICE_INSTRUCTION =
             "Use the returned context as the authoritative canonical backend state; do not reload it. "
                     + "Confirm the requested subject change briefly. The learner chooses the next goal: present "
-                    + "the returned frontier entries of that subject, the first one being the plan's next goal, "
-                    + "and wait for the learner's choice; then call set_skillpilot_active_goal with exactly the "
-                    + "chosen id; a plain request to start chooses the first entry. Do not mark a parked goal "
+                    + "the returned frontier entries of that subject, after the plan's next goal (planProposal) "
+                    + "when it is listed, and wait for the learner's choice; then call set_skillpilot_active_goal "
+                    + "with exactly the chosen id; a plain request to start the subject chooses its first entry. "
+                    + "Do not mark a parked goal "
                     + "as mastered or expose identifiers, state revisions or plan mechanics.";
     private static final Map<String, Set<String>> ALLOWED_ARGUMENTS = Map.ofEntries(
             Map.entry(ClaudeV1Contract.TOOL_GET_COACH_CONTEXT, Set.of(ARG_LANGUAGE, ARG_COMPLETION_CHOICE_PAGE)),
@@ -356,8 +357,8 @@ public class ClaudeV1McpContractAdapter {
                 The newest frontier lists exactly the goals the learner may start; select one only with
                 set_skillpilot_active_goal and only an id listed there. With guidance.state=chooseGoal the
                 learner chooses: on a learning request present the frontier entries, the plan's next goal
-                first, and wait for the choice. A plain request to continue, such as "weiter", chooses the
-                plan's next goal: call resume_skillpilot_learning_plan, which starts it.
+                (planProposal) first, and wait for the choice. A plain request to continue, such as "weiter",
+                chooses the plan's next goal: call resume_skillpilot_learning_plan, which starts it.
                 With guidance.state=resume the plan's next goal starts by resume unless the learner
                 explicitly names another goal listed in frontier.
                 Answer a status-only question or respect a pause without starting a goal or exercise.
@@ -366,7 +367,10 @@ public class ClaudeV1McpContractAdapter {
                 for a normal learning start, if no activeGoal is returned and
                 learningPlanToday.resumeAvailable is true and guidance permits resuming, immediately call
                 resume_skillpilot_learning_plan with the current stateVersion and a fresh UUID before
-                any learner-facing response. Automatic continuation from a successor context is permitted
+                any learner-facing response. Only guidance.state=resume permits this: with
+                guidance.state=chooseGoal a learning start never resumes, even though resumeAvailable is
+                true; it presents the frontier choices and waits, and only a plain request to continue
+                resumes. Automatic continuation from a successor context is permitted
                 only when guidance.state=resume, except after an ordinary or exam mastery write: first
                 give the result and wait for an explicit request to continue. With guidance.state=complete,
                 blocked or unavailable,
@@ -422,7 +426,7 @@ public class ClaudeV1McpContractAdapter {
                 This explicit switch may park an unfinished active goal without marking
                 it complete. It either starts the next prerequisite-safe unmastered target in that subject or,
                 when the learner chooses, returns that subject's choices in frontier without an active goal;
-                then present them, the first one being the plan's next goal, and wait for the choice.
+                then present them, after the plan's next goal when it is listed, and wait for the choice.
                 Do not ask for a plan, landscape, focus or goal identifier, and never put one
                 into this tool call. Never invent or alter the published subject argument.
                 The plan status does not decide whether a subject can be continued. A published

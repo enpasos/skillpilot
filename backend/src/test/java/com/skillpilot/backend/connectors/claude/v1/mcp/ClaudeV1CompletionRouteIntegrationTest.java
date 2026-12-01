@@ -1617,8 +1617,11 @@ class ClaudeV1CompletionRouteIntegrationTest {
                 var choices = map(result, "context");
                 assertThat(choices.get("activeGoal")).isNull();
                 assertThat(learners.getLearner(learnerId).getActiveGoalId()).isNull();
-                assertThat(((List<?>) choices.get("frontier")).stream()
-                        .map(choice -> String.valueOf(((Map<?, ?>) choice).get("id"))).toList())
+                // The plan's next goal (planProposal) may lead; the named subject's goals follow, its plan's first.
+                assertThat(((List<?>) choices.get("frontier")).stream().map(choice -> (Map<?, ?>) choice)
+                        .filter(choice -> !Boolean.TRUE.equals(choice.get("planProposal"))
+                                || mathGoal.id().equals(choice.get("id")))
+                        .map(choice -> String.valueOf(choice.get("id"))).toList())
                         .startsWith(mathGoal.id());
                 result = successful(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL,
                         writeArgs("chosen-math", version(), Map.of("goalId", mathGoal.id())));
@@ -2316,19 +2319,26 @@ class ClaudeV1CompletionRouteIntegrationTest {
                 .findFirst().orElseThrow();
         assertThat(mathEntry.get("evaluable")).isEqualTo(true);
         if (!autoPilot) {
-            // Without AutoPilot the learner already sees the goals of Physics, the subject of the stored
-            // focus, to choose from: Physics is current and needs no switch, "continue" still leads to
-            // the exam (Product Owner, 1 December 2026, issue #230).
+            // Without AutoPilot the learner chooses (Product Owner, 1 December 2026, issue #230). The
+            // plan's next goal leads the choices: the exam goal when it can start, which "continue" also
+            // starts, so the exam keeps its precedence (26 November 2026). The goals of Physics, the
+            // subject of the stored focus, follow; Physics is current and needs no switch.
             assertThat(physicsEntry.get("current")).isEqualTo(true);
-            List<String> choices = ((List<?>) context().get("frontier")).stream()
-                    .map(choice -> String.valueOf(((Map<?, ?>) choice).get("id"))).toList();
-            assertThat(choices).isNotEmpty().startsWith(physicsOpen.getFirst());
+            List<?> entries = (List<?>) context().get("frontier");
+            List<String> choices = entries.stream().map(choice -> String.valueOf(((Map<?, ?>) choice).get("id"))).toList();
+            if (examCanStart) {
+                assertThat(choices.getFirst()).isEqualTo(mathGoal);
+                assertThat(((Map<?, ?>) entries.getFirst()).get("planProposal")).isEqualTo(true);
+            }
+            // The Physics path, which starts with a Mathematics foundation the running exam admits, is offered.
+            assertThat(choices).contains(physicsOpen.getFirst());
             if (action.equals("resume")) {
                 successful(ClaudeV1Contract.TOOL_RESUME_LEARNING_PLAN, writeArgs("resume-exam", version(), Map.of()));
-                assertThat(learners.getLearner(learnerId).getActiveGoalId()).as("continue leads to the exam").isEqualTo(mathGoal);
+                assertThat(learners.getLearner(learnerId).getActiveGoalId()).as("continue leads to the exam")
+                        .isEqualTo(mathGoal).isEqualTo(choices.getFirst());
             } else {
                 successful(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL,
-                        writeArgs("chosen-physics", version(), Map.of("goalId", choices.getFirst())));
+                        writeArgs("chosen-physics", version(), Map.of("goalId", physicsOpen.getFirst())));
                 assertThat(learners.getLearner(learnerId).getActiveGoalId()).isEqualTo(physicsOpen.getFirst());
             }
             return;
@@ -3129,7 +3139,8 @@ class ClaudeV1CompletionRouteIntegrationTest {
             assertThat(paused.canContinue()).isFalse();
             assertThat(paused.continueReason()).isEqualTo("learning-plan-following-disabled");
 
-            learners.setPreferences(learnerId, null, false, true, null, true);
+            // The automatic continuation starts a goal only with AutoPilot on (Product Owner, 1 December 2026).
+            learners.setPreferences(learnerId, null, true, true, null, true);
             var view = learningPlans.getPlan(learnerId, physics, today);
             assertThat(view.stale()).isFalse();
             assertThat(view.nextEligibleGoal()).isEqualTo(new LearnerLearningPlanApi.NextEligibleGoal(moved));

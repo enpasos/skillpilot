@@ -430,6 +430,7 @@ class ClaudeV1LearningPlanContractTest {
         assertThat(contractAdapter.serverInstructions().replaceAll("\\s+", " ")).contains(
                 "With guidance.state=chooseGoal the learner chooses",
                 "chooses the plan's next goal: call resume_skillpilot_learning_plan, which starts it",
+                "with guidance.state=chooseGoal a learning start never resumes, even though resumeAvailable is true",
                 "unless the learner explicitly names another goal listed in frontier");
     }
 

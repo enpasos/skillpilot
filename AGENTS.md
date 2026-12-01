@@ -31,7 +31,8 @@ learning steps the backend had not offered).
   the coach state the write has already read under the learner lock. A goal
   that is not offered is refused with a conflict before anything is written;
   a unit opening the backend would start in place of the requested goal is a
-  conflict, not a substitute. One full coach state per selection. The domain
+  conflict, not a substitute. One full coach state per ordinary frontier
+  selection (a plan choice runs through the plan transition). The domain
   write `LearnerService.setActiveGoal` keeps its rules for every other caller
   and returns the goal it activated. Transitions the backend starts itself
   (AutoPilot, plan handoff, plan resume and subject switch, completion routes,
@@ -41,11 +42,13 @@ learning steps the backend had not offered).
   them) is a focus choice, like a declared unit.
 - **With a followed plan and AutoPilot off the learner chooses in chat** on
   every path: the context lists the backend's plan choices with the plan's next
-  goal first; a plain "weiter" chooses the plan's next goal, which resume
-  starts; a named subject becomes the focus and leaves the goal open; after a
-  passed goal nothing starts by itself. The handoff after a passed goal runs only with
-  AutoPilot on, in every lane and in the Cockpit. Exam scopes and unit
-  assignments keep their own continuation.
+  goal first (what an explicit continuation starts across all plans, so an
+  exam keeps its precedence); a plain "weiter" chooses it, and resume starts
+  exactly that goal; a named subject becomes the focus and leaves the goal
+  open; after a passed goal nothing starts by itself. The handoff after a
+  passed goal and the automatic reconciliation the Cockpit calls start a goal
+  only with AutoPilot on, in every lane and in the Cockpit. Exam scopes and
+  unit assignments keep their own continuation.
 - **With AutoPilot on and a plan** an explicitly requested other reachable goal
   stays selectable: plans prioritize work and never limit learning. The offer
   keeps the reachable frontier; the guidance tells the coach to start the

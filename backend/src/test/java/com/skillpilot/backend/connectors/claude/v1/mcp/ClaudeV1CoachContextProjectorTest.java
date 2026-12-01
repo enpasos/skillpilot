@@ -519,27 +519,28 @@ class ClaudeV1CoachContextProjectorTest {
         when(facade.getPersonalizationPlan("learner")).thenReturn(PersonalizationPlan.complete(List.of()));
         when(facade.getLearningPlanTodayStatus("learner", "de")).thenReturn(dailyStatus(true, true, 2, 0, 0));
         when(facade.getManualCoachPlanGoals("learner", "de")).thenReturn(java.util.Optional.of(List.of(
-                new com.skillpilot.backend.service.LearnerLearningPlanService.CoachPlanGoal("plan-next", "Nächstes Planziel", "Physik"),
+                new com.skillpilot.backend.service.LearnerLearningPlanService.CoachPlanGoal("plan-next", "Nächstes Planziel", "Physik", true),
                 new com.skillpilot.backend.service.LearnerLearningPlanService.CoachPlanGoal("other", "Anderes Ziel", "Mathematik"))));
 
         Map<String, Object> context = projector.projectContext("learner", 12, "de");
 
-        assertEquals(List.of(Map.of("id", "plan-next", "title", "Nächstes Planziel", "subject", "Physik"),
+        assertEquals(List.of(Map.of("id", "plan-next", "title", "Nächstes Planziel", "subject", "Physik", "planProposal", true),
                 Map.of("id", "other", "title", "Anderes Ziel", "subject", "Mathematik")), context.get("frontier"));
         Map<String, Object> daily = (Map<String, Object>) context.get("learningPlanToday");
         assertEquals(true, daily.get("resumeAvailable"));
         assertEquals("chooseGoal", ((Map<String, Object>) daily.get("guidance")).get("state"));
         assertTrue(((Map<String, Object>) daily.get("guidance")).get("instruction").toString()
-                .contains("A plain request to continue, such as 'weiter', chooses the plan's next goal"));
+                .contains("Only a plain request to continue, such as 'weiter', chooses the plan's next goal"));
         assertEquals(Map.of("state", "learningPlan", "requiredAction", "chooseGoal"), context.get("stateMachine"));
         assertFalse(context.toString().contains("generic-frontier-goal"));
 
+        // Without a plan choice the ordinary frontier stays the offer.
         when(facade.getManualCoachPlanGoals("learner", "de")).thenReturn(java.util.Optional.of(List.of()));
         Map<String, Object> empty = projector.projectContext("learner", 12, "de");
-        assertEquals(List.of(), empty.get("frontier"));
+        assertEquals(List.of("generic-frontier-goal"), ((List<?>) empty.get("frontier")).stream()
+                .map(goal -> ((Map<?, ?>) goal).get("id")).toList());
         Map<String, Object> emptyDaily = (Map<String, Object>) empty.get("learningPlanToday");
-        assertEquals(true, emptyDaily.get("resumeAvailable"));
-        assertEquals("chooseGoal", ((Map<String, Object>) emptyDaily.get("guidance")).get("state"));
+        assertEquals("resume", ((Map<String, Object>) emptyDaily.get("guidance")).get("state"));
 
         // AutoPilot on (no manual choices): the plan's proposal starts by resume, and the reachable
         // frontier stays selectable when the learner names another goal.

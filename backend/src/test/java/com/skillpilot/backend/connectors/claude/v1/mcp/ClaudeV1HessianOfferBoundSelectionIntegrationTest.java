@@ -274,17 +274,47 @@ class ClaudeV1HessianOfferBoundSelectionIntegrationTest {
         assertThat(subjectChoices.path("activeGoal").isObject()).isFalse();
         assertThat(activeGoalId()).isNull();
         JsonNode afterSwitch = context();
-        assertThat(frontierIds(afterSwitch)).isNotEmpty().isEqualTo(frontierIds(subjectChoices));
+        List<String> afterIds = frontierIds(afterSwitch);
+        assertThat(afterIds).isNotEmpty().isEqualTo(frontierIds(subjectChoices));
+        // Two subjects: the Physics plan's next goal leads as the plan proposal, the named subject's goals follow.
+        JsonNode proposal = afterSwitch.path("frontier").path(0);
+        assertThat(proposal.path("planProposal").asBoolean()).isTrue();
+        assertThat(proposal.path("subject").asText()).isNotEqualTo(otherSubject);
         assertThat(StreamSupport.stream(afterSwitch.path("frontier").spliterator(), false)
+                .filter(choice -> !choice.path("planProposal").asBoolean())
                 .map(choice -> choice.path("subject").asText()).distinct().toList()).containsExactly(otherSubject);
+        // "weiter" starts exactly the first choice shown, the plan's next goal.
+        JsonNode weiter = json(published.callAndRollBack(ClaudeV1Contract.TOOL_RESUME_LEARNING_PLAN,
+                Map.of("expectedStateVersion", version())));
+        assertThat(weiter.path("context").path("activeGoal").path("id").asText()).isEqualTo(afterIds.getFirst());
         // The chosen subject is current: a second switch to it would change nothing and is not offered.
         assertThat(StreamSupport.stream(afterSwitch.path("learningPlanToday").path("subjects").spliterator(), false)
                 .filter(subject -> otherSubject.equals(subject.path("subject").asText()))
                 .map(subject -> subject.path("canContinue").asBoolean()).toList()).containsExactly(false);
         published.assertEveryPublishedActionIsAccepted(afterSwitch, null);
-        String mathChoice = frontierIds(afterSwitch).getFirst();
+        String mathChoice = afterIds.get(1);
         successful(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, writeArgs(Map.of("goalId", mathChoice)));
         assertThat(activeGoalId()).isEqualTo(mathChoice);
+    }
+
+    /** A plan choice behind an unfinished opening: the published id is the opening, and choosing it starts it. */
+    @Test
+    void aPlanChoiceBehindAnUnfinishedOpeningPublishesAndStartsTheOpening() throws Exception {
+        planLearner(false, false);
+        newSession();
+        JsonNode entry = context();
+        assertThat(entry.path("learningPlanToday").path("guidance").path("state").asText()).isEqualTo("chooseGoal");
+        JsonNode first = entry.path("frontier").path(0);
+        assertThat(first.path("id").asText()).isEqualTo(MOTION_OPENING);
+        assertThat(first.path("planProposal").asBoolean()).isTrue();
+        published.assertEveryPublishedActionIsAccepted(entry, null);
+        successful(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, writeArgs(Map.of("goalId", MOTION_OPENING)));
+        Learner learner = learnerRepository.findById(learnerId).orElseThrow();
+        assertThat(learner.getActiveGoalId()).isEqualTo(MOTION_OPENING);
+        if (learner.getPendingUnitEntry() != null) {
+            assertThat(mapper.readTree(learner.getPendingUnitEntry()).path("openingGoalId").asText()).isEqualTo(MOTION_OPENING);
+        }
+        assertThat(learners.getMastery(learnerId)).doesNotContainKey(MOTION_OPENING);
     }
 
     /** Finding 5, AutoPilot on: the backend chooses, and another reachable goal stays selectable on request. */
@@ -313,6 +343,10 @@ class ClaudeV1HessianOfferBoundSelectionIntegrationTest {
     }
 
     private void planLearner(boolean autoPilot) throws Exception {
+        planLearner(autoPilot, true);
+    }
+
+    private void planLearner(boolean autoPilot, boolean openingsDone) throws Exception {
         createLearner();
         String section = configurePhysicsUnit("G9", "SekII", "GK", "DE-HE", "physics-e1-motion", "GK");
         Learner learner = learnerRepository.findById(learnerId).orElseThrow();
@@ -326,7 +360,8 @@ class ClaudeV1HessianOfferBoundSelectionIntegrationTest {
         var prior = new HashSet<String>();
         for (String goal : selected) prior.addAll(graph.transitivePrerequisites(goal));
         prior.removeAll(selected);
-        prior.addAll(List.of(MOTION_OPENING, FALL_OPENING));
+        if (openingsDone) prior.addAll(List.of(MOTION_OPENING, FALL_OPENING));
+        else prior.removeAll(List.of(MOTION_OPENING, FALL_OPENING));
         Learner masteredBy = learnerRepository.findById(learnerId).orElseThrow();
         masteryRepository.saveAllAndFlush(prior.stream().map(id -> new Mastery(masteredBy, id, 1.0)).toList());
         learningPlans.upsert(learnerId, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Abschnitt", List.of(

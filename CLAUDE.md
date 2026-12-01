@@ -24,8 +24,9 @@ offer function (`ai/CoachGoalOffer`) publishes the Claude `frontier` and checks
 learner lock; anything else is a conflict before a write. Material-bound units
 (Hessian E.1 and its child) are focus choices. With a followed plan and
 AutoPilot off the learner chooses in chat on every path (plan's next goal
-first; plain "weiter" chooses it; a named subject leaves the goal open; no
-handoff after a passed goal, also in the Cockpit). With AutoPilot on, another
+first, as resume starts it; plain "weiter" chooses it; a named subject leaves
+the goal open; no handoff after a passed goal and no automatic reconciliation
+start, also in the Cockpit). With AutoPilot on, another
 reachable goal stays selectable on request. Claude first; ChatGPT follows,
 Gemini unchanged. See the decision near the top of `AGENTS.md`.
 

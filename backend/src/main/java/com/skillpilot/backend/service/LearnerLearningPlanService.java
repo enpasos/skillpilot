@@ -1270,7 +1270,15 @@ public class LearnerLearningPlanService {
         return reconcileInternal(skillpilotId, request, true);
     }
 
-    public record CoachPlanGoal(String goalId, String title, String subject) { }
+    /**
+     * One choice of the learner. {@code planProposal} marks the plan's next goal: what an explicit
+     * continuation ("weiter") starts at this state. It is listed first (issue #230).
+     */
+    public record CoachPlanGoal(String goalId, String title, String subject, boolean planProposal) {
+        public CoachPlanGoal(String goalId, String title, String subject) {
+            this(goalId, title, subject, false);
+        }
+    }
 
     /** Read the ordinary choices without changing focus, plan or learner progress. */
     @Transactional(readOnly = true)
@@ -1278,18 +1286,30 @@ public class LearnerLearningPlanService {
         return manualCoachCandidates(skillpilotId, null).map(candidates -> candidates.stream()
                 .map(candidate -> new CoachPlanGoal(candidate.goal().atomicGoalId(),
                         localizedGoalTitle(landscapeService.getGoalDefinition(candidate.goal().atomicGoalId()), locale),
-                        localizedSubjectLabel(candidate.landscapeId(), locale).orElse(null)))
+                        localizedSubjectLabel(candidate.landscapeId(), locale).orElse(null), candidate.planProposal()))
                 .filter(goal -> goal.title() != null && goal.subject() != null)
                 .distinct().toList());
     }
 
-    /** Select one previously offered target through the same plan transition as Resume. */
+    /**
+     * Select one previously offered target through the same plan transition as Resume. The plan's
+     * next goal starts exactly as an explicit continuation starts it, so choosing it and "weiter"
+     * agree (issue #230).
+     */
     @Transactional
     public UnifiedLearnerStateResponse selectManualCoachPlanGoal(String skillpilotId, String goalId) {
         learners.acquireLearningPlanMutationLock(skillpilotId);
         ManualCoachCandidate candidate = manualCoachCandidates(skillpilotId, null).orElse(List.of()).stream()
                 .filter(choice -> choice.goal().atomicGoalId().equals(goalId)).findFirst()
                 .orElseThrow(() -> conflict("Choose a goal from the current learning-plan options"));
+        if (candidate.planProposal()) {
+            var resumed = reconcileInternal(skillpilotId, new LearnerLearningPlanApi.ReconcileRequest(null), true);
+            if (!resumed.changed() || resumed.state() == null || resumed.state().activeGoal() == null
+                    || !goalId.equals(resumed.state().activeGoal().id())) {
+                throw conflict("The chosen learning-plan goal did not change the learner state");
+            }
+            return resumed.state();
+        }
         var selected = candidate.goal();
         var result = learners.applyLearningPlanTransition(skillpilotId, false, true,
                 selected.focusGoalId(), selected.requestedGoalId(), true, "LEARNING_PLAN_GOAL_SELECTED");
@@ -1351,11 +1371,18 @@ public class LearnerLearningPlanService {
         if (hasExamScope(skillpilotId, bindingPlans, asOf) || unitBindsChoices) return Optional.empty();
 
         Map<String, ManualCoachCandidate> candidates = new LinkedHashMap<>();
-        // The schedule's current first recommendation still leads the display. Eligible
+        // The plan's next goal leads: what an explicit continuation starts across all plans, so that
+        // "weiter" starts exactly the first choice shown and an exam keeps its precedence (issue #230).
+        if (namedLandscape == null) {
+            explicitContinuationPick(skillpilotId, currentPlans, asOf, mastery, fulfillment)
+                    .ifPresent(pick -> candidates.put(pick.goal().atomicGoalId(),
+                            new ManualCoachCandidate(pick.landscapeId(), pick.goal(), true)));
+        }
+        // The schedule's current first recommendation in the subject follows. Eligible
         // alternatives use the same personal subject frontier as ordinary plan fallback.
         var relevantPlans = bindingPlans.stream().filter(plan -> subjects.contains(plan.getLandscapeId())).toList();
         firstCandidateAcrossPlans(skillpilotId, relevantPlans, asOf, mastery, false, true, true, fulfillment)
-                .ifPresent(candidate -> candidates.put(candidate.dueGoal().atomicGoalId(),
+                .ifPresent(candidate -> candidates.putIfAbsent(candidate.dueGoal().atomicGoalId(),
                         new ManualCoachCandidate(candidate.plan().getLandscapeId(), candidate.dueGoal())));
         for (String subject : subjects) {
             for (DueGoal goal : personalCurriculumGoalsForPlanContinuation(skillpilotId, subject, currentPlans, fulfillment)) {
@@ -1365,7 +1392,38 @@ public class LearnerLearningPlanService {
         return Optional.of(List.copyOf(candidates.values()));
     }
 
-    private record ManualCoachCandidate(String landscapeId, DueGoal goal) { }
+    private record ManualCoachCandidate(String landscapeId, DueGoal goal, boolean planProposal) {
+        ManualCoachCandidate(String landscapeId, DueGoal goal) {
+            this(landscapeId, goal, false);
+        }
+    }
+
+    /** The goal an explicit continuation starts: a plan candidate, else a personal-curriculum goal. */
+    private record ContinuationPick(String landscapeId, DueGoal goal, PlanGoalCandidate candidate) { }
+
+    /**
+     * What an explicit continuation ("weiter") starts at this state, without starting it. The same
+     * function chooses in {@link #resumeExplicitly} and leads the learner's choices (issue #230).
+     */
+    private Optional<ContinuationPick> explicitContinuationPick(String skillpilotId,
+            List<LearnerLearningPlan> currentPlans, LocalDate asOf, Map<String, Double> mastery,
+            PlanFulfillment fulfillment) {
+        Optional<PlanGoalCandidate> selected = firstCandidateAcrossPlans(
+                skillpilotId, currentPlans, asOf, mastery, false, true, true, fulfillment);
+        if (selected.isPresent()) {
+            return Optional.of(new ContinuationPick(selected.get().plan().getLandscapeId(),
+                    selected.get().dueGoal(), selected.get()));
+        }
+        if (fulfillment.hasAvailableUnitAssignment() || hasExamScope(skillpilotId, currentPlans, asOf)) {
+            return Optional.empty();
+        }
+        for (String landscapeId : learners.getPersonalCurriculumSubjectIds(skillpilotId)) {
+            Optional<DueGoal> goal = firstPersonalCurriculumGoalForPlanContinuation(
+                    skillpilotId, landscapeId, currentPlans, fulfillment);
+            if (goal.isPresent()) return Optional.of(new ContinuationPick(landscapeId, goal.get(), null));
+        }
+        return Optional.empty();
+    }
 
     /** Subject-name resolution has already been authorized by the coach facade. */
     @Transactional
@@ -1422,20 +1480,22 @@ public class LearnerLearningPlanService {
         List<LearnerLearningPlan> currentPlans = plans
                 .findByLearner_SkillpilotIdOrderByLandscapeIdAsc(skillpilotId);
         PlanFulfillment fulfillment = planFulfillment(skillpilotId, currentPlans, mastery);
-        Optional<PlanGoalCandidate> selected = firstCandidateAcrossPlans(
-                skillpilotId, currentPlans, asOf, mastery, false, allowExtra, true, fulfillment);
-        boolean parkedCompletedPointer = previousActiveGoalId != null && !previousActiveGoalId.isBlank();
-        if (selected.isEmpty() && allowExtra && !fulfillment.hasAvailableUnitAssignment()
-                && !hasExamScope(skillpilotId, currentPlans, asOf)) {
-            for (String landscapeId : learners.getPersonalCurriculumSubjectIds(skillpilotId)) {
-                Optional<DueGoal> goal = firstPersonalCurriculumGoalForPlanContinuation(
-                        skillpilotId, landscapeId, currentPlans, fulfillment);
-                if (goal.isPresent()) {
-                    return applyPersonalCurriculumContinuation(skillpilotId, landscapeId, goal.get(),
-                            "LEARNING_PLAN_RECONCILED");
-                }
+        Optional<PlanGoalCandidate> selected;
+        if (allowExtra) {
+            Optional<ContinuationPick> pick = explicitContinuationPick(skillpilotId, currentPlans, asOf, mastery, fulfillment);
+            if (pick.isPresent() && pick.get().candidate() == null) {
+                return applyPersonalCurriculumContinuation(skillpilotId, pick.get().landscapeId(), pick.get().goal(),
+                        "LEARNING_PLAN_RECONCILED");
             }
+            selected = pick.map(ContinuationPick::candidate);
+        } else if (!Boolean.TRUE.equals(learner.getAutoPilot())) {
+            // With AutoPilot off the learner chooses: the automatic reconciliation (the Cockpit's) starts
+            // no goal, it only parks a completed pointer (Product Owner, 1 December 2026, issue #230).
+            selected = Optional.empty();
+        } else {
+            selected = firstCandidateAcrossPlans(skillpilotId, currentPlans, asOf, mastery, false, false, true, fulfillment);
         }
+        boolean parkedCompletedPointer = previousActiveGoalId != null && !previousActiveGoalId.isBlank();
         if (selected.isEmpty()) {
             if (allowExtra) {
                 for (LearnerLearningPlan plan : currentPlans) {

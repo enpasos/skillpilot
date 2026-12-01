@@ -1519,6 +1519,46 @@ public class LearnerServiceTest {
         assertThat(learnerService.getMastery(learnerId)).isEqualTo(masteryBefore);
     }
 
+    /**
+     * The automatic reconciliation (the Cockpit calls it whenever plans are followed and no goal is
+     * active) starts the plan's next goal only with AutoPilot on; with it off the learner chooses
+     * (Product Owner, 1 December 2026, issue #230). An explicit continuation still starts it.
+     */
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void automaticReconciliationStartsAPlanGoalOnlyWithAutopilot(boolean autoPilot) {
+        prepareRepresentationLearningPlan();
+        LocalDate today = learnerLearningPlanService.getTodayStatus(learnerId, "de").asOf();
+        replaceRepresentationLearningPlanSchedule(today, today,
+                List.of(CANONICAL_CHOOSE_REPRESENTATION_ID, CANONICAL_CREATE_REPRESENTATION_ID));
+        learnerService.setPreferences(learnerId, "SEQUENTIAL", autoPilot, null, null, true);
+        long revisionBefore = learnerRepository.findById(learnerId).orElseThrow().getCoachStateRevision();
+        var focusBefore = learnerService.getPlannedGoals(learnerId);
+
+        var reconciled = learnerLearningPlanService.reconcile(learnerId, new LearnerLearningPlanApi.ReconcileRequest(today));
+
+        if (autoPilot) {
+            assertThat(reconciled.changed()).isTrue();
+            assertThat(learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId())
+                    .isEqualTo(CANONICAL_CHOOSE_REPRESENTATION_ID);
+            return;
+        }
+        assertThat(reconciled.changed()).isFalse();
+        assertThat(reconciled.activeGoalId()).isNull();
+        var learner = learnerRepository.findById(learnerId).orElseThrow();
+        assertThat(learner.getActiveGoalId()).isNull();
+        assertThat(learner.getCoachStateRevision()).isEqualTo(revisionBefore);
+        assertThat(learnerService.getPlannedGoals(learnerId)).isEqualTo(focusBefore);
+        // The plan's next goal is the first choice, and an explicit continuation starts exactly it.
+        assertThat(learnerLearningPlanService.getManualCoachPlanGoals(learnerId, "de")).hasValueSatisfying(choices ->
+                assertThat(choices.getFirst()).satisfies(first -> {
+                    assertThat(first.goalId()).isEqualTo(CANONICAL_CHOOSE_REPRESENTATION_ID);
+                    assertThat(first.planProposal()).isTrue();
+                }));
+        var resumed = learnerLearningPlanService.resumeExplicitly(learnerId, new LearnerLearningPlanApi.ReconcileRequest(today));
+        assertThat(resumed.state().activeGoal().id()).isEqualTo(CANONICAL_CHOOSE_REPRESENTATION_ID);
+    }
+
     @Test
     void explicitFurtherLearningStartsFuturePlanAndKeepsPrerequisitesAndScopeIntact() {
         prepareRepresentationLearningPlan();

@@ -16,9 +16,9 @@ import java.util.function.Supplier;
  *
  * <ul>
  *   <li>{@link Route#NONE}: a completion route owns navigation; it publishes its own choices.</li>
- *   <li>{@link Route#PLAN}: the learner follows plans with AutoPilot off and no goal is in progress.
- *       The learner chooses among the backend's plan choices, the plan's next goal first (Product
- *       Owner, 1 December 2026); a selection runs through the plan transition.</li>
+ *   <li>{@link Route#PLAN}: the learner follows plans with AutoPilot off, no goal is in progress and
+ *       the backend has plan choices. The learner chooses among them, the plan's next goal first
+ *       (Product Owner, 1 December 2026); a selection runs through the plan transition.</li>
  *   <li>{@link Route#FRONTIER}: otherwise the atomic goals of the coach state's frontier, without
  *       the active goal. Plans prioritize work and never limit learning, so the frontier stays
  *       selectable while plans are followed. A mastery result that already carries an active
@@ -51,10 +51,10 @@ public record CoachGoalOffer(Route route, List<FrontierGoal> frontierGoals, List
         if (completionRoute || projectedState == null) return new CoachGoalOffer(Route.NONE, List.of(), List.of());
         if (activeGoal == null && manualPlanChoices != null) {
             Optional<List<CoachPlanGoal>> choices = manualPlanChoices.get();
-            if (choices != null && choices.isPresent()) {
-                return new CoachGoalOffer(Route.PLAN, List.of(), choices.get().stream()
-                        .filter(Objects::nonNull).filter(choice -> choice.goalId() != null).toList());
-            }
+            List<CoachPlanGoal> offered = choices == null ? List.of() : choices.orElse(List.of()).stream()
+                    .filter(Objects::nonNull).filter(choice -> choice.goalId() != null).toList();
+            // Without a plan choice the ordinary frontier stays the offer.
+            if (!offered.isEmpty()) return new CoachGoalOffer(Route.PLAN, List.of(), offered);
         }
         List<FrontierGoal> frontier = projectedState.frontier();
         if (frontier == null || suppressCompetingFrontier && activeGoal != null) {

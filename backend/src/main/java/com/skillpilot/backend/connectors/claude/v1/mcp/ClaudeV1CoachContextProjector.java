@@ -308,6 +308,7 @@ public class ClaudeV1CoachContextProjector {
         formatted.put("id", choice.goalId());
         formatted.put("title", choice.title());
         if (choice.subject() != null) formatted.put("subject", safeSubjectLabel(choice.subject()));
+        if (choice.planProposal()) formatted.put("planProposal", true);
         return formatted;
     }
 
@@ -319,9 +320,9 @@ public class ClaudeV1CoachContextProjector {
     private Map<String, Object> withLearnerPlanChoice(Map<String, Object> dailyPlan, CoachGoalOffer offer) {
         if (!Boolean.TRUE.equals(dailyPlan.get("followLearningPlans"))) return dailyPlan;
         Map<String, Object> projected = new LinkedHashMap<>(dailyPlan);
-        // When every choice belongs to one subject, the learner is already in that subject: it is
-        // current, and a switch to it would change nothing.
-        List<String> choiceSubjects = offer.planChoices().stream()
+        // When every choice besides the plan's next goal belongs to one subject, the learner is already
+        // in that subject: it is current, and a switch to it would change nothing.
+        List<String> choiceSubjects = offer.planChoices().stream().filter(choice -> !choice.planProposal())
                 .map(choice -> safeSubjectLabel(choice.subject())).distinct().toList();
         if (choiceSubjects.size() == 1 && choiceSubjects.getFirst() != null
                 && dailyPlan.get("subjects") instanceof List<?> subjects) {
@@ -466,10 +467,11 @@ public class ClaudeV1CoachContextProjector {
                     + "its exact published subject with canContinue=true instead of a preliminary generic resume. "
                     + "For a status-only question or pause, output 'text' verbatim without starting a goal.";
             case "chooseGoal" -> "The learner chooses the next goal. On a normal learning start or a request to "
-                    + "learn, present the frontier entries, the plan's next goal first, and wait for the learner's "
-                    + "choice; then call set_skillpilot_active_goal with exactly the chosen id. A plain request to "
-                    + "continue, such as 'weiter', chooses the plan's next goal: call resume_skillpilot_learning_plan "
-                    + "when resumeAvailable=true, without asking again. A clear subject request takes priority: "
+                    + "learn, do not resume: present the frontier entries, the plan's next goal (planProposal) first, "
+                    + "and wait for the learner's choice; then call set_skillpilot_active_goal with exactly the chosen "
+                    + "id. Only a plain request to continue, such as 'weiter', chooses the plan's next goal without a "
+                    + "list: with resumeAvailable=true call resume_skillpilot_learning_plan, which starts it. A clear "
+                    + "subject request takes priority: "
                     + "use its exact published subject with canContinue=true; it may return that subject's choices "
                     + "without an active goal. For a status-only question or pause, output 'text' verbatim without "
                     + "starting a goal.";
