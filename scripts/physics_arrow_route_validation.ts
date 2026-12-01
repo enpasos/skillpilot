@@ -27,10 +27,16 @@ export const w1ArrowConsumerIds = [
   '77b44d13-4368-5950-a943-decb377c7302',
   'd513289a-80a3-5e48-95d3-5791736cddba',
 ]
+/** The Hessian pilot E.1 to E.3 (1 Dec 2026) adds two closing tasks that draw force and velocity arrows:
+ * N7 (friction, through 5fd45dbc) and N16 (reference frames, requiring b77a7e93 directly). */
+export const heP1ArrowConsumerIds = [
+  '90c1eaca-f54d-5d18-8639-d7c6a0d0abf6',
+  'ff194dd3-4c7d-509f-89ff-279aaa34957f',
+]
 const arrowLedgerPath = 'curricula/DE/Gymnasium/quality/release-model/physik.semantic-kinds.json'
 const arrowDigest = (value: Buffer | string) => createHash('sha256').update(value).digest('hex')
 
-/** The reviewed W1 cut extends the immutable A2 cohort by exactly B/G/KB/KG. */
+/** The reviewed W1 cut extends the immutable A2 cohort by exactly B/G/KB/KG, the Hessian pilot by N7 and N16. */
 export function buildPhysicsArrowConsumerSuccessor(root: string, catalog: any[], ledger: any) {
   assert.equal(ledger.sourceLandscapePath, 'curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json')
   assert.equal(ledger.sourceLandscapeId, '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a')
@@ -45,19 +51,32 @@ export function buildPhysicsArrowConsumerSuccessor(root: string, catalog: any[],
     .filter((decision: any) => decision.directedQuantityArrows?.usage === 'required')
     .map((decision: any) => decision.goalId)
     .filter((id: string) => ![arrowId, k4Id].includes(id))
-  const expectedIds = [...priorIds, ...w1ArrowConsumerIds].sort()
+  // The pilot's closing tasks enter the catalog with their release; each present one is a reviewed consumer.
+  const catalogIds = new Set(catalog.flatMap(document => document.goals.map((goal: any) => goal.id)))
+  const heP1Present = heP1ArrowConsumerIds.filter(id => catalogIds.has(id))
+  const expectedIds = [...priorIds, ...w1ArrowConsumerIds, ...heP1Present].sort()
   assert.equal(new Set(currentIds).size, currentIds.length, 'Duplicate reviewed arrow consumer')
-  assert.deepEqual([...currentIds].sort(), expectedIds, 'Current arrow consumer set differs from reviewed A2 plus W1 cut')
-  assert.deepEqual(currentIds.filter(id => !w1ArrowConsumerIds.includes(id)), priorIds,
+  assert.deepEqual([...currentIds].sort(), expectedIds, 'Current arrow consumer set differs from reviewed A2 plus W1 cut and Hessian pilot')
+  assert.deepEqual(currentIds.filter(id => !w1ArrowConsumerIds.includes(id) && !heP1ArrowConsumerIds.includes(id)), priorIds,
     'Historical A2 consumer identities or order changed')
   const goals = new Map<string, any>(catalog.flatMap(document => document.goals.map((goal: any) => [goal.id, goal] as const)))
+  const binding = (goalId: string) => {
+    const goal = goals.get(goalId)
+    assert(goal && goal.type !== 'cluster', `Missing reviewed arrow consumer ${goalId}`)
+    const nativeSourceFingerprint = fingerprintSemanticKindSourceGoal(goal)
+    assert.equal(ledger.decisions.find((decision: any) => decision.goalId === goalId).sourceFingerprint,
+      nativeSourceFingerprint, `Current arrow consumer source fingerprint differs: ${goalId}`)
+    return {goalId, canonicalGoalJsonStringifySha256: arrowDigest(JSON.stringify(goal)), nativeSourceFingerprint}
+  }
   return {
     schemaVersion: 1,
-    contract: 'physics-arrow-exact-a2-plus-w1-consumer-successor-v1',
+    contract: 'physics-arrow-exact-a2-plus-w1-plus-he-p1-consumer-successor-v1',
     predecessor: {path: predecessorPath, sha256: arrowDigest(predecessorBytes)},
     predecessorConsumerGoalIds: priorIds,
     addedGoalIds: w1ArrowConsumerIds,
+    heP1AddedGoalIds: heP1Present,
     consumerGoalIds: currentIds,
+    heP1AddedGoalBindings: heP1Present.map(binding),
     addedGoalBindings: w1ArrowConsumerIds.map(goalId => {
       const goal = goals.get(goalId)
       assert(goal && goal.type !== 'cluster', `Missing reviewed W1 arrow consumer ${goalId}`)
