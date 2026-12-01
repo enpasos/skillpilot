@@ -15,8 +15,8 @@ export const learnerPlanStatus = (
   evaluable: true,
   statusText: landscapeIds.length
     ? landscapeIds.map((id) => `${id.includes('phys') ? 'Physik' : 'Mathematik'}: Tagesziel 0 von 2 · im Plan`).join('\n')
-    : 'Kein Lernplan eingerichtet.',
-  noticeText: landscapeIds.length ? null : 'Kein Lernplan eingerichtet.',
+    : 'Kein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.',
+  noticeText: landscapeIds.length ? null : 'Kein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.',
   activeGoal: null,
   followLearningPlans: true,
   resumeAvailable: true,
