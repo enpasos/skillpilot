@@ -45,6 +45,7 @@ import {
   DEFAULT_GOAL_BOOK_ID,
   GOAL_BOOK_PUBLICATION_REGISTRY,
   goalBookDefinitionById,
+  goalBookLanguageOfLocale,
   goalBookModelUrl,
   goalBookPdfUrl,
   goalBookReferenceEdition,
@@ -402,6 +403,10 @@ export const verifyPublishedGoalBookModel = (
   }
   if (publishedModel.book.edition !== definition.edition) {
     fail('BookModel edition differs from the closed publication registry')
+  }
+  // One course in two languages: each edition's text is in the language its registry entry names.
+  if (goalBookLanguageOfLocale(publishedModel.book.locale) !== definition.language) {
+    fail('BookModel language differs from the closed publication registry')
   }
   assertNoLearnerDataKeys(publishedModel)
   assertCanonicalRelationUrls(publishedModel)

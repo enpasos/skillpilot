@@ -1,4 +1,5 @@
 export type GoalBookSubject = 'mathematics' | 'physics' | 'chemistry' | 'biology' | 'economics'
+export type GoalBookLanguage = 'de' | 'en'
 
 export interface GoalBookPublicationDefinition {
   bookId: string
@@ -7,10 +8,30 @@ export interface GoalBookPublicationDefinition {
   subject: GoalBookSubject
   artifactStem: string
   configPath: string
+  /** The language of the book's text; its model's locale names the same language (publication gate). */
+  language: GoalBookLanguage
+  /**
+   * An unlisted edition is built, gated and reachable at its own address, but no tab and no language
+   * lookup offers it: the German edition of the linear algebra course until the course's locale is German.
+   */
+  listed?: false
   /** The book's own tab label and subtitle; without them the subject's Gymnasium wording applies. */
   label?: { de: string; en: string }
   subtitle?: { de: string; en: string }
 }
+
+/** One course in two languages: both editions share landscape, edition, tab label and subtitle. */
+const LINEAR_ALGEBRA_COURSE = {
+  landscapeId: '3bdc6a37-9468-50ab-aee4-0a6180db477b',
+  edition: 'unit-chapters-v1',
+  subject: 'mathematics',
+  label: Object.freeze({ de: 'Lineare Algebra (Uni)', en: 'Linear Algebra (university)' }),
+  // Aligned with the MIT course, never affiliated with or endorsed by MIT.
+  subtitle: Object.freeze({
+    de: 'Universitätskurs · angelehnt an MIT 18.06 (MIT OpenCourseWare), ohne Verbindung zum MIT',
+    en: 'University course · aligned with MIT 18.06 (MIT OpenCourseWare), not affiliated with MIT',
+  }),
+} as const
 
 export const GOAL_BOOK_PUBLICATION_REGISTRY = Object.freeze([
   Object.freeze({
@@ -20,6 +41,7 @@ export const GOAL_BOOK_PUBLICATION_REGISTRY = Object.freeze([
     subject: 'mathematics',
     artifactStem: 'de-gym-mathematik-bundesweit',
     configPath: 'scripts/config/goal-books/de-gym-math-national-atlas.json',
+    language: 'de',
   }),
   Object.freeze({
     bookId: 'de-gym-physik-bundesweit',
@@ -28,6 +50,7 @@ export const GOAL_BOOK_PUBLICATION_REGISTRY = Object.freeze([
     subject: 'physics',
     artifactStem: 'de-gym-physik-bundesweit',
     configPath: 'scripts/config/goal-books/de-gym-physics-national-atlas.json',
+    language: 'de',
   }),
   Object.freeze({
     bookId: 'de-gym-chemie-bundesweit',
@@ -36,6 +59,7 @@ export const GOAL_BOOK_PUBLICATION_REGISTRY = Object.freeze([
     subject: 'chemistry',
     artifactStem: 'de-gym-chemie-bundesweit',
     configPath: 'scripts/config/goal-books/de-gym-chemistry-national-atlas.json',
+    language: 'de',
   }),
   Object.freeze({
     bookId: 'de-gym-biologie-bundesweit',
@@ -44,6 +68,7 @@ export const GOAL_BOOK_PUBLICATION_REGISTRY = Object.freeze([
     subject: 'biology',
     artifactStem: 'de-gym-biologie-bundesweit',
     configPath: 'scripts/config/goal-books/de-gym-biology-national-atlas.json',
+    language: 'de',
   }),
   Object.freeze({
     bookId: 'de-gym-wirtschaftswissenschaften-bundesweit',
@@ -52,20 +77,23 @@ export const GOAL_BOOK_PUBLICATION_REGISTRY = Object.freeze([
     subject: 'economics',
     artifactStem: 'de-gym-wirtschaftswissenschaften-bundesweit',
     configPath: 'scripts/config/goal-books/de-gym-economics-current-canonical.json',
+    language: 'de',
   }),
   Object.freeze({
+    ...LINEAR_ALGEBRA_COURSE,
     bookId: 'us-linear-algebra-mit-1806-aligned',
-    landscapeId: '3bdc6a37-9468-50ab-aee4-0a6180db477b',
-    edition: 'unit-chapters-v1',
-    subject: 'mathematics',
     artifactStem: 'us-linear-algebra-mit-1806-aligned',
     configPath: 'scripts/config/goal-books/us-linear-algebra-mit-1806-aligned.json',
-    label: { de: 'Lineare Algebra (Uni)', en: 'Linear Algebra (university)' },
-    // Aligned with the MIT course, never affiliated with or endorsed by MIT.
-    subtitle: {
-      de: 'Universitätskurs · ausgerichtet an MIT 18.06 (MIT OpenCourseWare), ohne Verbindung zum MIT',
-      en: 'University course · aligned with MIT 18.06 (MIT OpenCourseWare), not affiliated with MIT',
-    },
+    language: 'en',
+  }),
+  // The German edition: German text where a unit is converted, English until then (unlisted until then).
+  Object.freeze({
+    ...LINEAR_ALGEBRA_COURSE,
+    bookId: 'us-linear-algebra-mit-1806-aligned-de',
+    artifactStem: 'us-linear-algebra-mit-1806-aligned-de',
+    configPath: 'scripts/config/goal-books/us-linear-algebra-mit-1806-aligned-de.json',
+    language: 'de',
+    listed: false,
   }),
 ]) satisfies readonly GoalBookPublicationDefinition[]
 
@@ -80,11 +108,56 @@ export const goalBookDefinitionById = (
   GOAL_BOOK_PUBLICATION_REGISTRY.find((definition) => definition.bookId === bookId)
 )
 
+/** The first registered edition of a landscape (its `?landscape=` address and its goal links). */
 export const goalBookDefinitionByLandscapeId = (
   landscapeId: string,
 ): GoalBookPublicationDefinition | undefined => (
   GOAL_BOOK_PUBLICATION_REGISTRY.find((definition) => definition.landscapeId === landscapeId)
 )
+
+/**
+ * The language of a locale such as de-DE or en-US by its primary subtag; null for any other language
+ * (fr-FR) and for a string that is no locale (enigma).
+ */
+export const goalBookLanguageOfLocale = (locale: string): GoalBookLanguage | null => {
+  const primary = /^([a-z]{2,3})(?:[-_][a-z0-9]{1,8})*$/iu.exec(locale.trim())?.[1].toLowerCase()
+  return primary === 'de' || primary === 'en' ? primary : null
+}
+
+/**
+ * The edition of a course for an interface language: its listed edition in that language, otherwise
+ * its first listed edition. An unlisted edition is reachable only by its own address.
+ */
+export const goalBookEditionForLanguage = (
+  registry: readonly GoalBookPublicationDefinition[],
+  landscapeId: string,
+  language: GoalBookLanguage,
+): GoalBookPublicationDefinition | undefined => {
+  const listed = registry.filter((definition) => definition.landscapeId === landscapeId && definition.listed !== false)
+  return listed.find((definition) => definition.language === language) ?? listed[0]
+}
+
+export const goalBookDefinitionForLanguage = (
+  landscapeId: string,
+  language: GoalBookLanguage,
+): GoalBookPublicationDefinition | undefined => (
+  goalBookEditionForLanguage(GOAL_BOOK_PUBLICATION_REGISTRY, landscapeId, language)
+)
+
+/**
+ * One tab per course with a listed edition, in registry order: `course` is its first listed edition
+ * (a stable name for the tab) and `edition` the one the tab opens for the interface language.
+ */
+export const goalBookCourseTabs = (
+  language: GoalBookLanguage,
+  registry: readonly GoalBookPublicationDefinition[] = GOAL_BOOK_PUBLICATION_REGISTRY,
+): Array<{ course: GoalBookPublicationDefinition; edition: GoalBookPublicationDefinition }> => {
+  const landscapeIds = [...new Set(registry.filter(({ listed }) => listed !== false).map(({ landscapeId }) => landscapeId))]
+  return landscapeIds.map((landscapeId) => ({
+    course: registry.find((definition) => definition.landscapeId === landscapeId && definition.listed !== false)!,
+    edition: goalBookEditionForLanguage(registry, landscapeId, language)!,
+  }))
+}
 
 export const goalBookModelUrl = (definition: GoalBookPublicationDefinition): string => (
   `/lernzielbuch/${definition.artifactStem}.book-model.json`

@@ -3,7 +3,8 @@
 // understanding goal and released assessment starts on a new A4 page and continues onto as many
 // pages as its text needs, the image row on its first page only and the title repeated as a
 // running header. Descriptions and tasks go through the Cockpit's Markdown and KaTeX pipeline.
-// The view-based editions keep goalBookRenderer.ts unchanged: one goal per page.
+// The view-based editions keep goalBookRenderer.ts unchanged: one goal per page. The fixed words
+// follow the book's locale (German or English edition of one course).
 import { execFile } from 'node:child_process'
 import { createHash } from 'node:crypto'
 import { mkdtemp, mkdir, readFile, rename, rm, writeFile } from 'node:fs/promises'
@@ -55,6 +56,193 @@ const MAX_PHYSICAL_PAGES = 999
 const VIRTUAL_ORIGIN = 'https://goal-book.skillpilot.invalid'
 const VISUALIZATION_PREFIX = '/assets/goal-visualizations/'
 const OWN_LICENCE = 'CC BY 4.0'
+
+type UnitNotice = { provider: string; license: string }
+
+/** The fixed words of a unit-chapters book in its language; the English words are the edition's original. */
+type GoalBookUnitCopy = {
+  pagePrefix: string
+  none: string
+  chapterPath: string
+  page: string
+  continued: string
+  unitKind: string
+  assessmentKind: string
+  unitKicker: string
+  chapterKicker: string
+  chapterFooter: (count: number) => string
+  contents: string
+  practice: (topLevel: boolean) => string
+  inThisChapter: string
+  missingFigure: string
+  assessment: string
+  points: (value: number) => string
+  passMark: (passing: number, max: number) => string
+  task: string
+  coveredGoals: string
+  lecturePassages: string
+  /** The language of linked material in parentheses, where it is not the book's language. */
+  materialLanguage: (language: string) => string
+  assessmentId: string
+  goalId: string
+  goalFingerprint: string
+  bookDigest: string
+  feedback: string
+  aboutAssessment: string
+  description: string
+  directPrerequisites: string
+  requiredBy: string
+  externalPrerequisites: string
+  externalDependants: string
+  learningGoalBook: string
+  coverView: string
+  coverCounts: (goals: number, assessments: number) => string
+  chapters: (count: number) => string
+  licence: string
+  licenceText: string
+  credit: string
+  figures: string
+  figuresText: string
+  linkedMaterial: string
+  notice: (notices: readonly UnitNotice[], materialLanguage: string | null) => string
+  openData: string
+  openDataText: string
+  openContents: string
+  frontMatter: (page: number, total: number) => string
+  tocGoals: (count: number) => string
+  contentsContinued: string
+  contentsIntroduction: string
+  backToCover: string
+}
+
+const providersOf = (notices: readonly UnitNotice[], or: string) => [...new Set(notices.map(({ provider }) => provider))].join(` ${or} `)
+const sourcesOf = (notices: readonly UnitNotice[]) => notices.map(({ provider, license }) => `${provider} (${license})`).join(', ')
+
+const UNIT_COPY: Record<'de' | 'en', GoalBookUnitCopy> = {
+  en: {
+    pagePrefix: 'p.\u00a0',
+    none: 'None',
+    chapterPath: 'Chapter path',
+    page: 'Page',
+    continued: 'continued',
+    unitKind: 'unit',
+    assessmentKind: 'assessment',
+    unitKicker: 'Unit',
+    chapterKicker: 'Chapter',
+    chapterFooter: (count) => `Chapter introduction · ${count} ${count === 1 ? 'goal or assessment' : 'goals and assessments'}`,
+    contents: 'Contents',
+    practice: (topLevel) => (topLevel ? 'Final review' : 'Review and practice'),
+    inThisChapter: 'In this chapter',
+    missingFigure: 'No visualization is available for this learning goal.',
+    assessment: 'Assessment',
+    points: (value) => `${value} points`,
+    passMark: (passing, max) => `Pass mark: ${passing} of ${max} points`,
+    task: 'Task',
+    coveredGoals: 'Learning goals this assessment covers',
+    lecturePassages: 'Linked lecture passages',
+    materialLanguage: (language) => ({ de: 'German', en: 'English' }[language] ?? language),
+    assessmentId: 'Assessment ID',
+    goalId: 'Learning-goal ID',
+    goalFingerprint: 'Goal fingerprint',
+    bookDigest: 'Book digest',
+    feedback: 'Feedback on this learning goal',
+    aboutAssessment: 'About this assessment',
+    description: 'Learning-goal description',
+    directPrerequisites: 'Direct prerequisites',
+    requiredBy: 'Directly required by',
+    externalPrerequisites: 'Prerequisites outside this book',
+    externalDependants: 'Direct dependants outside this book',
+    learningGoalBook: 'Learning-goal book',
+    coverView: "Chapters from the course's learning units",
+    coverCounts: (goals, assessments) => `${goals} learning goals, ${assessments} assessments`,
+    chapters: (count) => `${count} chapters`,
+    licence: 'Licence',
+    licenceText: `Open educational resource under ${OWN_LICENCE} (creativecommons.org/licenses/by/4.0): use, share and adapt, also commercially, with credit and a note of changes. This covers SkillPilot's own content.`,
+    credit: 'Credit',
+    figures: 'Figures',
+    figuresText: `The figures are SkillPilot's own, drawn in code or generated with AI and curated by SkillPilot; ${OWN_LICENCE} applies to them as well.`,
+    linkedMaterial: 'Linked material',
+    notice: (notices, materialLanguage) => `Lecture passages and review material link to ${sourcesOf(notices)}.${materialLanguage ? ` The linked material is in ${materialLanguage}.` : ''} The linked material is not part of this book and not covered by its licence; it keeps its own terms. SkillPilot is not affiliated with or endorsed by ${providersOf(notices, 'or')}.`,
+    openData: 'Open data',
+    openDataText: 'The course data is available in editable form as JSON: github.com/enpasos/skillpilot',
+    openContents: 'Open contents',
+    frontMatter: (page, total) => `Front matter ${page} of ${total}`,
+    tocGoals: (count) => `${count} ${count === 1 ? 'goal' : 'goals and assessments'}`,
+    contentsContinued: 'Contents – continued',
+    contentsIntroduction: 'Each chapter is a learning unit of the course and opens with its introduction. Its goals follow their prerequisites; a long goal continues on the next page.',
+    backToCover: 'Back to cover',
+  },
+  de: {
+    pagePrefix: 'S.\u00a0',
+    none: 'Keine',
+    chapterPath: 'Kapitelpfad',
+    page: 'Seite',
+    continued: 'Fortsetzung',
+    unitKind: 'Lerneinheit',
+    assessmentKind: 'Prüfung',
+    unitKicker: 'Lerneinheit',
+    chapterKicker: 'Kapitel',
+    chapterFooter: (count) => `Einführung ins Kapitel · ${count} ${count === 1 ? 'Lernziel oder Prüfung' : 'Lernziele und Prüfungen'}`,
+    contents: 'Gliederung',
+    practice: (topLevel) => (topLevel ? 'Schlussrückblick' : 'Wiederholung und Übung'),
+    inThisChapter: 'In diesem Kapitel',
+    missingFigure: 'Für dieses Lernziel liegt keine Visualisierung vor.',
+    assessment: 'Prüfung',
+    points: (value) => `${value.toLocaleString('de-DE')} Punkte`,
+    passMark: (passing, max) => `Bestanden ab ${passing.toLocaleString('de-DE')} von ${max.toLocaleString('de-DE')} Punkten`,
+    task: 'Aufgabe',
+    coveredGoals: 'Geprüfte Lernziele',
+    lecturePassages: 'Vorlesungsabschnitte',
+    materialLanguage: (language) => ({ de: 'deutsch', en: 'englisch' }[language] ?? language),
+    assessmentId: 'Prüfungs-ID',
+    goalId: 'Lernziel-ID',
+    goalFingerprint: 'Ziel-Fingerprint',
+    bookDigest: 'Buch-Digest',
+    feedback: 'Feedback zu diesem Lernziel',
+    aboutAssessment: 'Zur Prüfung',
+    description: 'Lernzielbeschreibung',
+    directPrerequisites: 'Direkte Voraussetzungen',
+    requiredBy: 'Wird direkt vorausgesetzt von',
+    externalPrerequisites: 'Voraussetzungen außerhalb dieses Buchs',
+    externalDependants: 'Direkt aufbauende Ziele außerhalb dieses Buchs',
+    learningGoalBook: 'Lernzielbuch',
+    coverView: 'Kapitel aus den Lerneinheiten des Kurses',
+    coverCounts: (goals, assessments) => `${goals} ${goals === 1 ? 'Lernziel' : 'Lernziele'}, ${assessments} ${assessments === 1 ? 'Prüfung' : 'Prüfungen'}`,
+    chapters: (count) => `${count} Kapitel`,
+    licence: 'Lizenz',
+    // The approved wording of the German edition (concept of 30 November 2026), with the licence address.
+    licenceText: `Freies Bildungsmaterial unter ${OWN_LICENCE}; das gilt für die eigenen Inhalte von SkillPilot. Lizenztext: creativecommons.org/licenses/by/4.0`,
+    credit: 'Quellenangabe',
+    figures: 'Abbildungen',
+    figuresText: `Die Abbildungen stammen von SkillPilot: im Code gezeichnet oder mit KI erzeugt und von SkillPilot kuratiert; auch für sie gilt ${OWN_LICENCE}.`,
+    linkedMaterial: 'Verlinktes Material',
+    notice: (notices, materialLanguage) => `Die verlinkten Vorlesungsabschnitte und das Übungsmaterial stammen von ${sourcesOf(notices)}${materialLanguage ? `, sind ${materialLanguage}sprachig` : ''}, gehören nicht zu diesem Buch und behalten ihre eigenen Bedingungen. SkillPilot steht in keiner Verbindung zu ${providersOf(notices, 'oder')} und wird von ${providersOf(notices, 'oder')} nicht empfohlen.`,
+    openData: 'Offene Daten',
+    openDataText: 'Die Kursdaten liegen bearbeitbar als JSON vor: github.com/enpasos/skillpilot',
+    openContents: 'Zur Gliederung',
+    frontMatter: (page, total) => `Vorspann ${page} von ${total}`,
+    tocGoals: (count) => `${count} ${count === 1 ? 'Lernziel oder Prüfung' : 'Lernziele und Prüfungen'}`,
+    contentsContinued: 'Gliederung – Fortsetzung',
+    contentsIntroduction: 'Jedes Kapitel ist eine Lerneinheit des Kurses und beginnt mit ihrer Einführung. Seine Lernziele folgen ihren Voraussetzungen; ein langes Lernziel läuft auf der nächsten Seite weiter.',
+    backToCover: 'Zum Titel',
+  },
+}
+
+/** Fixed words as element text: markup characters escaped, apostrophes kept as typed. */
+const words = (value: string) => value.replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+
+/** The words of a book in the language of its locale (de or en). */
+export const goalBookUnitCopy = (locale: string): GoalBookUnitCopy => {
+  const language = locale.trim().toLowerCase().split(/[-_]/u)[0]
+  if (language !== 'de' && language !== 'en') throw new Error(`Unsupported goal-book locale ${locale}; the unit renderer supports de and en`)
+  return UNIT_COPY[language]
+}
+
+/** The one language every printed link of a group shares where it is not the book's, else null. */
+const foreignMaterialLanguage = (materials: ReadonlyArray<{ lang?: string }>): string | null => {
+  const languages = new Set(materials.map(({ lang }) => lang ?? ''))
+  return materials.length > 0 && languages.size === 1 && !languages.has('') ? [...languages][0] : null
+}
 
 export type GoalBookUnitVisualizationContentType = 'image/png' | 'image/jpeg' | 'image/svg+xml'
 
@@ -233,11 +421,6 @@ export const goalBookUnitThirdPartyNotices = (model: GoalBookUnitChaptersModel):
     || left.license.localeCompare(right.license, 'en'))
 }
 
-const noticeText = (notices: readonly GoalBookUnitThirdPartyNotice[]) => {
-  const parts = notices.map(({ provider, license }) => `${provider} (${license})`)
-  const providers = [...new Set(notices.map(({ provider }) => provider))]
-  return `Lecture passages and review material link to ${parts.join(', ')}. The linked material is not part of this book and not covered by its licence; it keeps its own terms. SkillPilot is not affiliated with or endorsed by ${providers.join(' or ')}.`
-}
 
 // --- HTML -------------------------------------------------------------------------------------
 
@@ -246,7 +429,7 @@ export const goalBookUnitFrontMatterPageCount = (model: Pick<GoalBookUnitChapter
 )
 
 const PAGE_SLOT = '000'
-const pageSlot = (anchor: string, prefix = '') => (
+const pageSlot = (anchor: string, prefix: string) => (
   `<span class="page-slot" data-page-of="${escapeHtml(anchor)}" data-prefix="${escapeHtml(prefix)}">${escapeHtml(prefix)}${PAGE_SLOT}</span>`
 )
 
@@ -301,14 +484,14 @@ const UNIT_STYLES = `
     .front-matter-page .cover-facts { gap: 2.2mm; }
 `
 
-const referenceItems = (references: readonly GoalBookReference[]) => references.map((reference) => (
-  `<li><a href="#${escapeHtml(reference.anchor!)}"><span>${renderMathText(reference.title, `reference ${reference.goalId}`)}</span><code>${escapeHtml(reference.goalId)}</code><span class="reference-page">${pageSlot(reference.anchor!, 'p. ')}</span></a></li>`
+const referenceItems = (references: readonly GoalBookReference[], c: GoalBookUnitCopy) => references.map((reference) => (
+  `<li><a href="#${escapeHtml(reference.anchor!)}"><span>${renderMathText(reference.title, `reference ${reference.goalId}`)}</span><code>${escapeHtml(reference.goalId)}</code><span class="reference-page">${pageSlot(reference.anchor!, c.pagePrefix)}</span></a></li>`
 )).join('')
 
-const referenceSection = (heading: string, references: readonly GoalBookReference[], none: string) => `
+const referenceSection = (heading: string, references: readonly GoalBookReference[], c: GoalBookUnitCopy) => `
   <section class="split-children"><p class="unit-heading keep-with-next">${escapeHtml(heading)}</p>${references.length
-    ? `<ul class="reference-list">${referenceItems(references)}</ul>`
-    : `<p class="empty-reference-list">${escapeHtml(none)}</p>`}</section>`
+    ? `<ul class="reference-list">${referenceItems(references, c)}</ul>`
+    : `<p class="empty-reference-list">${words(c.none)}</p>`}</section>`
 
 const externalSection = (heading: string, references: readonly GoalBookExternalReference[]) => (references.length === 0 ? '' : `
   <section class="external-references split-children"><p class="unit-heading keep-with-next">${escapeHtml(heading)}</p><ul>${references.map((reference) => (
@@ -317,8 +500,16 @@ const externalSection = (heading: string, references: readonly GoalBookExternalR
       : `<span>${renderMathText(reference.title, `external ${reference.goalId}`)}</span> <code>${escapeHtml(reference.goalId)}</code>`}</li>`
   )).join('')}</ul></section>`)
 
-/** Linked material as printed: title, sections (time range or problems), provider, licence and URL. */
-const materialSection = (heading: string, materials: GoalBookUnitChaptersPage['linkedMaterial']) => (materials.length ? `
+/**
+ * Linked material as printed: title, sections (time range or problems), provider, licence and URL; the
+ * heading names the language of material that is not in the book's language.
+ */
+const materialSection = (heading: string, materials: GoalBookUnitChaptersPage['linkedMaterial'], c: GoalBookUnitCopy) => {
+  const language = foreignMaterialLanguage(materials)
+  return materialList(language ? `${heading} (${c.materialLanguage(language)})` : heading, materials)
+}
+
+const materialList = (heading: string, materials: GoalBookUnitChaptersPage['linkedMaterial']) => (materials.length ? `
     <section class="split-children"><p class="unit-heading keep-with-next">${escapeHtml(heading)}</p><ul class="passages">${materials.map((material) => (
       `<li><a href="${escapeHtml(material.url)}">${escapeHtml(material.title)}</a> <span class="passage-meta">· ${escapeHtml(material.sections.join(', '))} · ${escapeHtml(material.provider)} · ${escapeHtml(material.license)}</span><span class="passage-url">${escapeHtml(material.url)}</span></li>`
     )).join('')}</ul></section>` : '')
@@ -327,22 +518,23 @@ const markdownBlocks = (text: string, label: string, className = '') => (
   `<div class="md split-children${className ? ` ${className}` : ''}">${renderGoalBookMarkdown(text, label)}</div>`
 )
 
-const breadcrumbs = (labels: readonly string[], chapterIds: readonly string[]) => (
-  `<nav class="breadcrumbs" aria-label="Chapter path"><ol>${labels.map((label, index) => (
+const breadcrumbs = (labels: readonly string[], chapterIds: readonly string[], c: GoalBookUnitCopy) => (
+  `<nav class="breadcrumbs" aria-label="${escapeHtml(c.chapterPath)}"><ol>${labels.map((label, index) => (
     `<li><a href="#${escapeHtml(chapterAnchor(chapterIds[index]))}">${renderMathText(label, `breadcrumb ${chapterIds[index]}`)}</a></li>`
   )).join('')}</ol></nav>`
 )
 
-const sheetFooter = (left: string, middle: string, right: string) => `<template class="sheet-footer"><footer class="goal-footer">
-  <span>Page ${`<span class="page-slot" data-sheet-page>${PAGE_SLOT}</span>`}</span><span>${middle}</span><span>${left}</span>${right}</footer></template>`
+const sheetFooter = (left: string, middle: string, right: string, c: GoalBookUnitCopy) => `<template class="sheet-footer"><footer class="goal-footer">
+  <span>${words(c.page)} ${`<span class="page-slot" data-sheet-page>${PAGE_SLOT}</span>`}</span><span>${middle}</span><span>${left}</span>${right}</footer></template>`
 
-const runningHeader = (titleHtml: string) => `<template class="running-header"><p class="sheet-running"><strong>${titleHtml}</strong><span>continued · <span data-sheet-position>00 / 00</span></span></p></template>`
+const runningHeader = (titleHtml: string, c: GoalBookUnitCopy) => `<template class="running-header"><p class="sheet-running"><strong>${titleHtml}</strong><span>${words(c.continued)} · <span data-sheet-position>00 / 00</span></span></p></template>`
 
 const renderChapterFlow = (
   model: GoalBookUnitChaptersModel,
   chapter: GoalBookUnitChaptersChapter,
   chapterById: ReadonlyMap<string, GoalBookUnitChaptersChapter>,
   pageById: ReadonlyMap<string, GoalBookUnitChaptersPage>,
+  c: GoalBookUnitCopy,
 ) => {
   const anchor = chapterAnchor(chapter.chapterId)
   const parents: GoalBookUnitChaptersChapter[] = []
@@ -352,23 +544,23 @@ const renderChapterFlow = (
   const titleHtml = renderMathText(chapter.label, `chapter ${chapter.chapterId} label`)
   const children = [
     ...model.chapters.filter(({ parentChapterId }) => parentChapterId === chapter.chapterId)
-      .map((child) => ({ treeOrder: child.treeOrder, html: `<li><a href="#${escapeHtml(chapterAnchor(child.chapterId))}">${renderMathText(child.label, `chapter ${child.chapterId}`)} <span class="kind">· unit</span></a><span>${pageSlot(chapterAnchor(child.chapterId), 'p. ')}</span></li>` })),
+      .map((child) => ({ treeOrder: child.treeOrder, html: `<li><a href="#${escapeHtml(chapterAnchor(child.chapterId))}">${renderMathText(child.label, `chapter ${child.chapterId}`)} <span class="kind">· ${words(c.unitKind)}</span></a><span>${pageSlot(chapterAnchor(child.chapterId), c.pagePrefix)}</span></li>` })),
     ...chapter.goalIds.map((goalId) => pageById.get(goalId)!).filter((page) => page.chapterIds.at(-1) === chapter.chapterId)
-      .map((page) => ({ treeOrder: page.treeOrder, html: `<li><a href="#${escapeHtml(page.anchor)}">${renderMathText(page.title, `goal ${page.goalId}`)}${page.assessment ? ' <span class="kind">· assessment</span>' : ''}</a><span>${pageSlot(page.anchor, 'p. ')}</span></li>` })),
+      .map((page) => ({ treeOrder: page.treeOrder, html: `<li><a href="#${escapeHtml(page.anchor)}">${renderMathText(page.title, `goal ${page.goalId}`)}${page.assessment ? ` <span class="kind">· ${words(c.assessmentKind)}</span>` : ''}</a><span>${pageSlot(page.anchor, c.pagePrefix)}</span></li>` })),
   ].sort((left, right) => left.treeOrder - right.treeOrder).map(({ html }) => html)
   const opening = chapter.introduction.opening
   return `<section class="flow" data-flow="chapter" data-id="${escapeHtml(chapter.chapterId)}" data-anchor="${escapeHtml(anchor)}">
-  <template class="first-header">${parents.length ? breadcrumbs(parents.map(({ label }) => label), parents.map(({ chapterId }) => chapterId)) : ''}
-    <p class="chapter-kicker">${parents.length ? 'Unit' : 'Chapter'}</p>
+  <template class="first-header">${parents.length ? breadcrumbs(parents.map(({ label }) => label), parents.map(({ chapterId }) => chapterId), c) : ''}
+    <p class="chapter-kicker">${words(parents.length ? c.unitKicker : c.chapterKicker)}</p>
     <h2 class="chapter-title" id="${escapeHtml(anchor)}-title" aria-label="${escapeHtml(goalBookPlainText(chapter.label))}"><a class="goal-self-link" href="#${escapeHtml(anchor)}">${titleHtml}</a></h2></template>
-  ${runningHeader(titleHtml)}
-  ${sheetFooter('', `Chapter introduction · ${chapter.goalIds.length} ${chapter.goalIds.length === 1 ? 'goal or assessment' : 'goals and assessments'}`, '<a href="#contents">Contents</a>')}
+  ${runningHeader(titleHtml, c)}
+  ${sheetFooter('', words(c.chapterFooter(chapter.goalIds.length)), `<a href="#contents">${words(c.contents)}</a>`, c)}
   <div class="flow-blocks">
     ${markdownBlocks(chapter.introduction.promise, `chapter ${chapter.chapterId} promise`, 'chapter-promise')}
     ${opening ? `<p class="unit-heading keep-with-next">${renderMathText(opening.title, `opening ${opening.goalId}`)}</p>
     ${markdownBlocks(opening.description, `opening ${opening.goalId}`)}` : ''}
-    ${materialSection(parents.length ? 'Review and practice' : 'Final review', chapter.introduction.practiceMaterial)}
-    ${children.length ? `<p class="unit-heading keep-with-next">In this chapter</p>
+    ${materialSection(c.practice(parents.length === 0), chapter.introduction.practiceMaterial, c)}
+    ${children.length ? `<p class="unit-heading keep-with-next">${words(c.inThisChapter)}</p>
     <ul class="chapter-contents">${children.join('')}</ul>` : ''}
   </div>
 </section>`
@@ -378,6 +570,7 @@ const renderGoalFlow = (
   model: GoalBookUnitChaptersModel,
   page: GoalBookUnitChaptersPage,
   options: GoalBookUnitRenderOptions,
+  c: GoalBookUnitCopy,
 ) => {
   const titleHtml = renderMathText(page.title, `goal ${page.goalId} title`)
   const visualization = page.visualization
@@ -388,40 +581,42 @@ const renderGoalFlow = (
       return `<figure class="unit-figure"><img src="${escapeHtml(asset.publicPath)}" alt="${escapeHtml(visualization.altText ?? visualization.title)}"></figure>`
     })()
     : page.semanticKind === 'curricularAtomic'
-      ? '<p class="unit-missing-figure">No visualization is available for this learning goal.</p>'
+      ? `<p class="unit-missing-figure">${words(c.missingFigure)}</p>`
       : ''
   const assessment = page.assessment
   const assessmentBlocks = assessment ? `
-    <p class="unit-heading keep-with-next">Assessment</p>
-    <p class="assessment-facts"><span>${assessment.maxPoints} points</span><span>Pass mark: ${assessment.passingPoints} of ${assessment.maxPoints} points</span></p>
-    <p class="unit-heading keep-with-next">Task</p>
+    <p class="unit-heading keep-with-next">${words(c.assessment)}</p>
+    <p class="assessment-facts"><span>${words(c.points(assessment.maxPoints))}</span><span>${words(c.passMark(assessment.passingPoints, assessment.maxPoints))}</span></p>
+    <p class="unit-heading keep-with-next">${words(c.task)}</p>
     ${markdownBlocks(assessment.task, `assessment ${page.goalId} task`)}
-    <section class="covered-goals split-children"><p class="unit-heading keep-with-next">Learning goals this assessment covers</p><ul class="reference-list">${referenceItems(assessment.coveredGoals)}</ul></section>` : ''
-  const passages = materialSection('Linked lecture passages', page.linkedMaterial)
+    <section class="covered-goals split-children"><p class="unit-heading keep-with-next">${words(c.coveredGoals)}</p><ul class="reference-list">${referenceItems(assessment.coveredGoals, c)}</ul></section>` : ''
+  const passages = materialSection(c.lecturePassages, page.linkedMaterial, c)
   return `<section class="flow" data-flow="goal" data-id="${escapeHtml(page.goalId)}" data-anchor="${escapeHtml(page.anchor)}">
-  <template class="first-header">${breadcrumbs(page.breadcrumbs, page.chapterIds)}
+  <template class="first-header">${breadcrumbs(page.breadcrumbs, page.chapterIds, c)}
     <h2 class="goal-title" id="${escapeHtml(page.anchor)}-title" aria-label="${escapeHtml(goalBookPlainText(page.title))}"><a class="goal-self-link" href="#${escapeHtml(page.anchor)}">${titleHtml}</a></h2>
-    <p class="goal-id"><span>${page.assessment ? 'Assessment ID' : 'Learning-goal ID'}</span> <code>${escapeHtml(page.goalId)}</code></p></template>
-  ${runningHeader(titleHtml)}
-  ${sheetFooter(`Goal fingerprint <code>${escapeHtml(page.goalFingerprint)}</code>`, `Book digest <code>${escapeHtml(model.digest)}</code>`,
-    `<a href="${escapeHtml(feedbackUrl(options.feedbackBaseUrl, model, page))}">Feedback on this learning goal</a>`)}
+    <p class="goal-id"><span>${words(page.assessment ? c.assessmentId : c.goalId)}</span> <code>${escapeHtml(page.goalId)}</code></p></template>
+  ${runningHeader(titleHtml, c)}
+  ${sheetFooter(`${words(c.goalFingerprint)} <code>${escapeHtml(page.goalFingerprint)}</code>`, `${words(c.bookDigest)} <code>${escapeHtml(model.digest)}</code>`,
+    `<a href="${escapeHtml(feedbackUrl(options.feedbackBaseUrl, model, page))}">${words(c.feedback)}</a>`, c)}
   <div class="flow-blocks">
     ${figure}
-    <p class="unit-heading keep-with-next">${page.assessment ? 'About this assessment' : 'Learning-goal description'}</p>
+    <p class="unit-heading keep-with-next">${words(page.assessment ? c.aboutAssessment : c.description)}</p>
     ${markdownBlocks(page.description, `goal ${page.goalId} description`)}
     ${assessmentBlocks}
     ${passages}
     <div class="relations split-children">
-      ${referenceSection('Direct prerequisites', page.requires, 'None')}
-      ${referenceSection('Directly required by', page.reverseRequires, 'None')}
-      ${externalSection('Prerequisites outside this book', page.externalPrerequisites)}
-      ${externalSection('Direct dependants outside this book', page.externalReverseRequires)}
+      ${referenceSection(c.directPrerequisites, page.requires, c)}
+      ${referenceSection(c.requiredBy, page.reverseRequires, c)}
+      ${externalSection(c.externalPrerequisites, page.externalPrerequisites)}
+      ${externalSection(c.externalDependants, page.externalReverseRequires)}
     </div>
   </div>
 </section>`
 }
 
-const renderFrontMatter = (model: GoalBookUnitChaptersModel, notices: readonly GoalBookUnitThirdPartyNotice[]) => {
+const renderFrontMatter = (model: GoalBookUnitChaptersModel, notices: readonly GoalBookUnitThirdPartyNotice[], c: GoalBookUnitCopy) => {
+  const materialLanguage = foreignMaterialLanguage([...model.pages.flatMap(({ linkedMaterial }) => linkedMaterial),
+    ...model.chapters.flatMap(({ introduction }) => introduction.practiceMaterial)])
   const frontMatterPageCount = goalBookUnitFrontMatterPageCount(model)
   const depthOf = (chapter: GoalBookUnitChaptersChapter) => {
     let depth = 0
@@ -431,20 +626,21 @@ const renderFrontMatter = (model: GoalBookUnitChaptersModel, notices: readonly G
   const bookAddress = `${model.book.atlasBaseUrl ?? 'https://skillpilot.com/lernzielbuch'}?book=${model.book.id}`.replace(/^https:\/\//u, '')
   const cover = `<section class="front-matter-page cover-page" id="book-cover" data-front-matter-page="1" aria-labelledby="book-title">
     <div class="cover-rule" aria-hidden="true"></div>
-    <p class="cover-kicker">Learning-goal book</p>
+    <p class="cover-kicker">${words(c.learningGoalBook)}</p>
     <h1 id="book-title">${escapeHtml(model.book.title)}</h1>
-    <p class="cover-view">Chapters from the course's learning units</p>
+    <p class="cover-view">${words(c.coverView)}</p>
     <dl class="cover-facts">
-      <div><dt>${model.pages.filter(({ assessment }) => !assessment).length} learning goals, ${model.pages.filter(({ assessment }) => assessment).length} assessments</dt><dd>${model.chapters.length} chapters</dd></div>
+      <div><dt>${words(c.coverCounts(model.pages.filter(({ assessment }) => !assessment).length, model.pages.filter(({ assessment }) => assessment).length))}</dt><dd>${words(c.chapters(model.chapters.length))}</dd></div>
       <div><dt>${escapeHtml(model.book.edition)}</dt><dd><code>${escapeHtml(model.digest)}</code></dd></div>
-      <div class="cover-license"><dt>Licence</dt><dd>Open educational resource under ${OWN_LICENCE} (creativecommons.org/licenses/by/4.0): use, share and adapt, also commercially, with credit and a note of changes. This covers SkillPilot's own content.</dd></div>
-      <div class="cover-license"><dt>Credit</dt><dd>${escapeHtml(`SkillPilot — ${model.book.title}, ${model.book.edition}, ${bookAddress}, ${OWN_LICENCE}`)}</dd></div>
-      <div class="cover-license"><dt>Figures</dt><dd>The figures are SkillPilot's own, drawn in code or generated with AI and curated by SkillPilot; ${OWN_LICENCE} applies to them as well.</dd></div>
-      ${notices.length ? `<div class="cover-license"><dt>Linked material</dt><dd>${escapeHtml(noticeText(notices))}</dd></div>` : ''}
-      <div class="cover-license"><dt>Open data</dt><dd>The course data is available in editable form as JSON: github.com/enpasos/skillpilot</dd></div>
+      <div class="cover-license"><dt>${words(c.licence)}</dt><dd>${words(c.licenceText)}</dd></div>
+      <div class="cover-license"><dt>${words(c.credit)}</dt><dd>${escapeHtml(`SkillPilot — ${model.book.title}, ${model.book.edition}, ${bookAddress}, ${OWN_LICENCE}`)}</dd></div>
+      <div class="cover-license"><dt>${words(c.figures)}</dt><dd>${words(c.figuresText)}</dd></div>
+      ${notices.length ? `<div class="cover-license"><dt>${words(c.linkedMaterial)}</dt><dd>${words(model.book.linkedMaterialNotice
+        ?? c.notice(notices, materialLanguage ? c.materialLanguage(materialLanguage) : null))}</dd></div>` : ''}
+      <div class="cover-license"><dt>${words(c.openData)}</dt><dd>${words(c.openDataText)}</dd></div>
     </dl>
-    <a class="cover-contents-link" href="#contents">Open contents</a>
-    <footer class="front-matter-footer"><span>Front matter 1 of ${frontMatterPageCount}</span></footer>
+    <a class="cover-contents-link" href="#contents">${words(c.openContents)}</a>
+    <footer class="front-matter-footer"><span>${words(c.frontMatter(1, frontMatterPageCount))}</span></footer>
   </section>`
   const contents = Array.from({ length: frontMatterPageCount - GOAL_BOOK_COVER_PAGE_COUNT }, (_, index) => {
     const physicalPage = GOAL_BOOK_COVER_PAGE_COUNT + index + 1
@@ -455,14 +651,14 @@ const renderFrontMatter = (model: GoalBookUnitChaptersModel, notices: readonly G
         const anchor = chapterAnchor(chapter.chapterId)
         return `<div class="toc-entry" style="--toc-depth:${Math.min(depth, 8)}">
           <h${Math.min(6, depth + 2)} class="toc-entry-heading" aria-label="${escapeHtml(goalBookPlainText(chapter.label))}"><a href="#${escapeHtml(anchor)}"><span class="toc-entry-label">${renderMathText(chapter.label, `contents ${chapter.chapterId}`)}</span></a></h${Math.min(6, depth + 2)}>
-          <span class="toc-entry-meta"><span>${chapter.goalIds.length} ${chapter.goalIds.length === 1 ? 'goal' : 'goals and assessments'}</span><span>${pageSlot(anchor, 'p. ')}</span></span>
+          <span class="toc-entry-meta"><span>${words(c.tocGoals(chapter.goalIds.length))}</span><span>${pageSlot(anchor, c.pagePrefix)}</span></span>
         </div>`
       }).join('\n')
     return `<section class="front-matter-page contents-page" id="${escapeHtml(titleId)}" data-front-matter-page="${physicalPage}" aria-labelledby="${escapeHtml(titleId)}-title">
-      <header class="contents-header"><p class="contents-title" id="${escapeHtml(titleId)}-title">${index === 0 ? 'Contents' : 'Contents – continued'}</p>
-      ${index === 0 ? '<p>Each chapter is a learning unit of the course and opens with its introduction. Its goals follow their prerequisites; a long goal continues on the next page.</p>' : ''}</header>
-      <nav class="toc-tree" aria-label="Contents">${entries}</nav>
-      <footer class="front-matter-footer"><a href="#book-cover">Back to cover</a><span>Front matter ${physicalPage} of ${frontMatterPageCount}</span></footer>
+      <header class="contents-header"><p class="contents-title" id="${escapeHtml(titleId)}-title">${words(index === 0 ? c.contents : c.contentsContinued)}</p>
+      ${index === 0 ? `<p>${words(c.contentsIntroduction)}</p>` : ''}</header>
+      <nav class="toc-tree" aria-label="${escapeHtml(c.contents)}">${entries}</nav>
+      <footer class="front-matter-footer"><a href="#book-cover">${words(c.backToCover)}</a><span>${words(c.frontMatter(physicalPage, frontMatterPageCount))}</span></footer>
     </section>`
   }).join('\n')
   return `${cover}\n${contents}`
@@ -478,13 +674,14 @@ export const assertGoalBookUnitRenderable = (model: GoalBookUnitChaptersModel) =
 /** The book as one HTML flow per chapter introduction and per page; paginateGoalBookUnitSheets lays them out. */
 export const renderGoalBookUnitHtml = (model: GoalBookUnitChaptersModel, options: GoalBookUnitRenderOptions): string => {
   assertGoalBookUnitRenderable(model)
+  const c = goalBookUnitCopy(model.book.locale)
   const notices = goalBookUnitThirdPartyNotices(model)
   const chapterById = new Map(model.chapters.map((chapter) => [chapter.chapterId, chapter]))
   const pageById = new Map(model.pages.map((page) => [page.goalId, page]))
   // Chapters and pages in reading order: a chapter's introduction comes before its first page.
   const items = [
-    ...model.chapters.map((chapter) => ({ treeOrder: chapter.treeOrder, html: () => renderChapterFlow(model, chapter, chapterById, pageById) })),
-    ...model.pages.map((page) => ({ treeOrder: page.treeOrder, html: () => renderGoalFlow(model, page, options) })),
+    ...model.chapters.map((chapter) => ({ treeOrder: chapter.treeOrder, html: () => renderChapterFlow(model, chapter, chapterById, pageById, c) })),
+    ...model.pages.map((page) => ({ treeOrder: page.treeOrder, html: () => renderGoalFlow(model, page, options, c) })),
   ].sort((left, right) => left.treeOrder - right.treeOrder)
   return `<!doctype html>
 <html lang="${escapeHtml(model.book.locale)}">
@@ -498,7 +695,7 @@ export const renderGoalBookUnitHtml = (model: GoalBookUnitChaptersModel, options
   <style>${katexStyles()}</style>
 </head>
 <body>
-${renderFrontMatter(model, notices)}
+${renderFrontMatter(model, notices, c)}
 ${items.map(({ html }) => html()).join('\n')}
 </body>
 </html>`

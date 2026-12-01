@@ -96,6 +96,7 @@ const unitModelRaw = `${JSON.stringify(unitModel, null, 2)}\n`
 const unitDefinition = {
   bookId: unitModel.book.id, landscapeId: unitModel.book.landscapeId, edition: 'unit-chapters-v1',
   subject: 'mathematics' as const, artifactStem: unitModel.book.id, configPath: 'scripts/config/goal-books/fixture-course.json',
+  language: 'en' as const,
 }
 const unitPublication = {
   bookId: unitModel.book.id, landscapeId: unitModel.book.landscapeId, edition: unitModel.book.edition,
@@ -106,6 +107,8 @@ const unitPublication = {
 assert.equal(verifyPublishedGoalBookModel(unitModelRaw, unitDefinition, unitPublication, unitModel).digest, unitModel.digest)
 assert.throws(() => verifyPublishedGoalBookModel(unitModelRaw, { ...unitDefinition, edition: 'curricular-atomic-v1' },
   unitPublication, unitModel), /edition differs from the closed publication registry/u)
+assert.throws(() => verifyPublishedGoalBookModel(unitModelRaw, { ...unitDefinition, language: 'de' },
+  unitPublication, unitModel), /language differs from the closed publication registry/u, 'an English model cannot publish as a German edition')
 assert.throws(() => verifyPublishedGoalBookModel(unitModelRaw, unitDefinition, { ...unitPublication, pageCount: 4 }, unitModel),
   /incompatible with the browser runtime/u)
 assert.throws(() => verifyPublishedGoalBookModel(unitModelRaw.trimEnd(), unitDefinition, unitPublication, unitModel),
@@ -154,6 +157,14 @@ assert.ok(courseBook, 'the real publication contains the linear algebra course b
 assert.equal(courseBook.model.book.edition, 'unit-chapters-v1')
 assert.ok(courseBook.index.books.some(({ bookId }) => bookId === 'us-linear-algebra-mit-1806-aligned'),
   'the publication index lists the course book, wherever the registry places it')
+// One course in two languages: the German edition passes the same gate, page for page with the English one.
+const germanCourseBook = verifiedBooks.find(({ model }) => model.book.id === 'us-linear-algebra-mit-1806-aligned-de')
+assert.ok(germanCourseBook, 'the real publication contains the German edition of the course book')
+assert.equal(germanCourseBook.model.book.locale, 'de-DE')
+assert.equal(germanCourseBook.model.book.landscapeId, courseBook.model.book.landscapeId)
+assert.deepEqual(germanCourseBook.model.pages.map(({ goalId, goalFingerprint }) => [goalId, goalFingerprint]),
+  courseBook.model.pages.map(({ goalId, goalFingerprint }) => [goalId, goalFingerprint]),
+  'both editions print the same goals in the same order, each bound to the same goal fingerprint')
 await verifyUnitManifestBinding()
 const verified = verifiedBooks.find(({ model }) => model.book.id === 'de-gym-mathematik-bundesweit')
 assert.ok(verified, 'the real publication contains the registered mathematics atlas')
@@ -184,8 +195,8 @@ const registryFixture = {
 }
 assert.equal(
   parseGoalBookPublicationIndex(JSON.stringify(registryFixture)).books.length,
-  6,
-  'the closed registry accepts all six registered books',
+  7,
+  'the closed registry accepts all seven registered books',
 )
 const nationwideJurisdictions = [
   'DE-BB', 'DE-BE', 'DE-BW', 'DE-BY', 'DE-HB', 'DE-HE', 'DE-HH', 'DE-MV',

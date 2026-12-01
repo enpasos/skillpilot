@@ -54,8 +54,10 @@ import {
   resolveGoalBookPersonalizationScope,
 } from '../utils/goalBookPersonalizedProjection'
 import {
+  goalBookCourseTabs,
   goalBookDefinitionById,
   goalBookDefinitionByLandscapeId,
+  goalBookLanguageOfLocale,
   goalBookRoute,
   type GoalBookSubject,
 } from '../utils/goalBookPublicationRegistry'
@@ -156,9 +158,11 @@ const copy = {
     passMark: (pass: number, max: number) => `Bestanden ab ${pass.toLocaleString('de-DE')} von ${max.toLocaleString('de-DE')} Punkten`,
     task: 'Aufgabe',
     coveredGoals: 'Geprüfte Lernziele',
-    linkedPassages: 'Verlinkte Vorlesungsabschnitte',
+    linkedPassages: 'Vorlesungsabschnitte',
     finalReview: 'Schlussrückblick',
     reviewAndPractice: 'Wiederholung und Übung',
+    pageShort: 'S.',
+    materialLanguage: (language: string) => ({ de: 'deutsch', en: 'englisch' } as Record<string, string>)[language] ?? language,
   },
   en: {
     back: 'Back to home',
@@ -257,6 +261,8 @@ const copy = {
     linkedPassages: 'Linked lecture passages',
     finalReview: 'Final review',
     reviewAndPractice: 'Review and practice',
+    pageShort: 'p.',
+    materialLanguage: (language: string) => ({ de: 'German', en: 'English' } as Record<string, string>)[language] ?? language,
   },
 } as const
 
@@ -436,7 +442,7 @@ const RelationList: React.FC<{
               >
                 <InlineMathText className="block font-medium text-sky-800 dark:text-sky-200" text={relation.title} />
                 <span className="mt-1 block break-all font-mono text-[11px] text-text-secondary">
-                  {relation.goalId} · S. {relation.pageNumber}
+                  {relation.goalId} · {c.pageShort} {relation.pageNumber}
                 </span>
               </a>
             </li>
@@ -485,6 +491,22 @@ const RelationList: React.FC<{
   )
 }
 
+/**
+ * A heading of linked material names the material's language where it is not the interface language
+ * (material without its own language is in the book's language).
+ */
+const materialHeading = (
+  heading: string,
+  materials: ReadonlyArray<{ lang?: string }>,
+  bookLocale: string,
+  language: 'de' | 'en',
+  c: typeof copy.de | typeof copy.en,
+): string => {
+  const languages = new Set(materials.map(({ lang }) => lang ?? goalBookLanguageOfLocale(bookLocale) ?? language))
+  const [only] = languages
+  return languages.size === 1 && only !== language ? `${heading} (${c.materialLanguage(only)})` : heading
+}
+
 const contentLanguageNotice = (locale: string, language: 'de' | 'en', c: typeof copy.de | typeof copy.en): string | null => {
   const content = locale.toLowerCase().split(/[-_]/u)[0]
   if (content === language) return null
@@ -493,8 +515,10 @@ const contentLanguageNotice = (locale: string, language: 'de' | 'en', c: typeof 
 
 const ChapterIntroduction: React.FC<{
   chapter: NonNullable<GoalBookRuntimeModel['chapters'][number]>
+  bookLocale: string
+  language: 'de' | 'en'
   c: typeof copy.de | typeof copy.en
-}> = ({ chapter, c }) => {
+}> = ({ chapter, bookLocale, language, c }) => {
   const introduction = chapter.introduction
   if (!introduction) return null
   return (
@@ -510,7 +534,8 @@ const ChapterIntroduction: React.FC<{
       )}
       {introduction.practiceMaterial.length > 0 && (
         <section data-testid="goal-book-chapter-practice" className="mt-5">
-          <h3 className="text-lg font-semibold text-text-primary">{chapter.parentChapterId === null ? c.finalReview : c.reviewAndPractice}</h3>
+          <h3 className="text-lg font-semibold text-text-primary">{materialHeading(chapter.parentChapterId === null ? c.finalReview : c.reviewAndPractice,
+            introduction.practiceMaterial, bookLocale, language, c)}</h3>
           <ul className="mt-2 space-y-2 text-sm text-text-primary">
             {introduction.practiceMaterial.map((material) => (
               <li key={`${material.url}|${material.sections.join(',')}`}>
@@ -636,7 +661,7 @@ const GoalPage: React.FC<{
               <li key={goal.goalId}>
                 <a href={`#${goal.anchor}`} onClick={onInternalNavigate} className="block rounded-lg border border-sky-200/80 bg-white/70 px-3 py-2 text-sm hover:border-sky-400 dark:border-sky-900 dark:bg-slate-900/50">
                   <InlineMathText className="block font-medium text-sky-800 dark:text-sky-200" text={goal.title} />
-                  <span className="mt-1 block font-mono text-[11px] text-text-secondary">{goal.goalId} · S. {goal.pageNumber}</span>
+                  <span className="mt-1 block font-mono text-[11px] text-text-secondary">{goal.goalId} · {c.pageShort} {goal.pageNumber}</span>
                 </a>
               </li>
             ))}
@@ -646,7 +671,7 @@ const GoalPage: React.FC<{
 
       {page.linkedMaterial && page.linkedMaterial.length > 0 && (
         <section data-testid="goal-book-linked-material" className="mt-6">
-          <h3 className="text-lg font-semibold text-text-primary">{c.linkedPassages}</h3>
+          <h3 className="text-lg font-semibold text-text-primary">{materialHeading(c.linkedPassages, page.linkedMaterial, model.book.locale, language, c)}</h3>
           <ul className="mt-2 space-y-2 text-sm text-text-primary">
             {page.linkedMaterial.map((material) => (
               <li key={`${material.url}|${material.sections.join(',')}`}>
@@ -1103,6 +1128,8 @@ export const GoalBookView: React.FC<GoalBookViewProps> = ({ suppliedChapterProje
   const selectedPageOutsideCurrentSelection = Boolean(linkedPage && !linkedPageInFilter)
 
   const languageCode = language === 'en' ? 'en' : 'de'
+  const publishedBookIds = new Set(publicationIndex?.books.map(({ bookId }) => bookId) ?? [])
+  const courseTabs = goalBookCourseTabs(languageCode).filter(({ edition }) => publishedBookIds.has(edition.bookId))
   const activeViewLabel = useMemo(() => {
     const displayedScope = activeProjection?.source === 'supplied' && activeProjection.scope
       ? activeProjection.scope
@@ -1184,14 +1211,15 @@ export const GoalBookView: React.FC<GoalBookViewProps> = ({ suppliedChapterProje
               <BookOpen size={18} aria-hidden="true" />
               {c.eyebrow}
             </p>
-            {publicationIndex && publicationIndex.books.length > 1 && (
+            {publicationIndex && courseTabs.length > 1 && (
               <nav aria-label={c.books} className="mt-4 flex w-fit flex-wrap gap-1 rounded-xl border border-border-color bg-white/80 p-1 dark:bg-slate-900/70">
-                {publicationIndex.books.map((book) => {
-                  const active = publication?.bookId === book.bookId
-                  const route = goalBookRoute(book.bookId)
+                {courseTabs.map(({ course, edition }) => {
+                  // One tab per course: it opens the edition of the interface language.
+                  const active = publication?.landscapeId === course.landscapeId
+                  const route = goalBookRoute(edition.bookId)
                   return (
                     <Link
-                      key={book.bookId}
+                      key={course.bookId}
                       to={route}
                       onClick={(event) => {
                         if (
@@ -1205,10 +1233,10 @@ export const GoalBookView: React.FC<GoalBookViewProps> = ({ suppliedChapterProje
                         resetForRouteSearch(new URL(route, window.location.href).search)
                       }}
                       aria-current={active ? 'page' : undefined}
-                      data-testid={`goal-book-select-${book.bookId}`}
+                      data-testid={`goal-book-select-${course.bookId}`}
                       className={`inline-flex min-h-11 items-center rounded-lg px-4 py-2 text-sm font-semibold transition focus:outline-none focus:ring-2 focus:ring-sky-500 ${active ? 'bg-sky-700 text-white' : 'text-text-primary hover:bg-slate-100 dark:hover:bg-slate-800'}`}
                     >
-                      {subjectLabel(book.bookId, c, language === 'en' ? 'en' : 'de')}
+                      {subjectLabel(course.bookId, c, language === 'en' ? 'en' : 'de')}
                     </Link>
                   )
                 })}
@@ -1439,7 +1467,7 @@ export const GoalBookView: React.FC<GoalBookViewProps> = ({ suppliedChapterProje
 
               <div ref={detailRef} className="min-w-0 scroll-mt-28">
                 {selectedChapterIntroduction && (
-                  <ChapterIntroduction chapter={selectedChapterIntroduction} c={c} />
+                  <ChapterIntroduction chapter={selectedChapterIntroduction} bookLocale={model.book.locale} language={language === 'en' ? 'en' : 'de'} c={c} />
                 )}
                 {selectedPage && (
                   <GoalPage
