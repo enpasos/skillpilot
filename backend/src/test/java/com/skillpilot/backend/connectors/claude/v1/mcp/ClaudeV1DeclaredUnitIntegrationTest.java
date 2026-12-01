@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.skillpilot.backend.api.FrontierGoal;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1Contract;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1TestProperties;
 import com.skillpilot.backend.connectors.claude.v1.session.ClaudeV1LearningSessionService;
@@ -19,15 +20,14 @@ import com.skillpilot.backend.repository.LearnerRepository;
 import com.skillpilot.backend.repository.PlannedGoalRepository;
 import io.modelcontextprotocol.common.McpTransportContext;
 import io.modelcontextprotocol.spec.McpSchema;
-import java.nio.file.Path;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.stream.StreamSupport;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.Test;
-import org.junit.jupiter.api.io.TempDir;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -52,6 +52,7 @@ class ClaudeV1DeclaredUnitIntegrationTest {
     private static final String CHILD_OPENING = "516d638b-d7b3-4706-8b5f-71001a304ba2";
     private static final String PARENT_GOAL = "cba16908-0500-4f69-a312-08d28cb4d668";
     private static final String CHILD_GOAL = "105efecc-09f5-419f-a6d3-b5f493c1921e";
+    private static final String PARENT_ALIAS = "339413f5-bab8-45ff-9d7a-a0f139f2ce53";
     private static final String EXCLUDED_GOAL = "6a174926-12b1-4a7a-a7ca-080d0d9a08ac";
     private static final String DECK = "31293e99-4b97-442b-be38-b3642725b754";
     private static final String PARENT_CARD = "ab280be7-a544-4d66-8a9b-cfa68071b922";
@@ -211,9 +212,31 @@ class ClaudeV1DeclaredUnitIntegrationTest {
         openPractice(boundary, PARENT_CARD);
     }
 
+    /**
+     * A unit's focus is its catalog cluster: the Cockpit tree shows the cluster the learner chose as the
+     * focus, and a focus stored under the unit's computed ID before 1 December 2026 becomes that cluster.
+     */
     @Test
-    void aPersistedFocusFromThePriorCatalogStillOpensTheChild(@TempDir Path priorCatalog) throws Exception {
-        String storedFocus = DeclaredCourseUnitsTest.childFocusFromPriorCatalog(priorCatalog);
+    void theFocusOnAUnitIsTheCatalogClusterTheTreeShows() throws Exception {
+        createLearner(false);
+        learnerService.setPlannedGoals(learnerId, Set.of(PARENT_ALIAS));
+        assertThat(plannedGoals.findByLearner_SkillpilotId(learnerId)).extracting(PlannedGoal::getGoalId)
+                .containsExactly(PARENT_ALIAS);
+        assertThat(learnerService.getLearnerState(learnerId).goals().planned())
+                .extracting(FrontierGoal::id).containsExactly(PARENT_ALIAS);
+
+        Learner learner = learners.findById(learnerId).orElseThrow();
+        plannedGoals.deleteAll(plannedGoals.findByLearner_SkillpilotId(learnerId));
+        plannedGoals.saveAndFlush(new PlannedGoal(learner, DeclaredCourseUnitsTest.computedFocusId("parent")));
+        assertThat(learnerService.getLearnerState(learnerId).goals().planned())
+                .extracting(FrontierGoal::id).containsExactly(PARENT_ALIAS);
+        assertThat(plannedGoals.findByLearner_SkillpilotId(learnerId)).extracting(PlannedGoal::getGoalId)
+                .containsExactly(PARENT_ALIAS);
+    }
+
+    @Test
+    void aFocusStoredUnderTheComputedIdOfAUnitWithoutClusterStillOpensTheChild() throws Exception {
+        String storedFocus = DeclaredCourseUnitsTest.computedFocusId("child");
         createLearner(false);
         Learner learner = learners.findById(learnerId).orElseThrow();
         plannedGoals.saveAndFlush(new PlannedGoal(learner, storedFocus));

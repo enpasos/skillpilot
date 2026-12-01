@@ -32,6 +32,11 @@ public class DeclaredCourseUnitsTest {
 
     @TempDir Path directory;
 
+    /**
+     * A unit's focus is its catalog cluster, so the Cockpit tree, the coach and the stored focus name the
+     * same goal. A unit without a cluster keeps its computed ID, and a focus stored under that ID still
+     * selects the unit once a catalog cluster names it.
+     */
     @Test
     void aSavedUnitReferenceSurvivesReloadWithANewGoalAndMatchingCluster() throws Exception {
         ObjectNode authored = loadFixture();
@@ -40,8 +45,10 @@ public class DeclaredCourseUnitsTest {
         var child = before.path(CHILD_GOAL).getFirst();
         var parent = before.path(CHILD_GOAL).getLast();
         assertThat(before.focus(PARENT_ALIAS)).isEqualTo(parent);
-        assertThat(parent.focusId()).isNotEqualTo(PARENT_ALIAS);
+        assertThat(parent.focusId()).isEqualTo(PARENT_ALIAS);
+        assertThat(before.focus(computedFocusId("parent"))).isEqualTo(parent);
         assertThat(before.focus(CHILD_ALIAS)).isNull();
+        assertThat(child.focusId()).isEqualTo(computedFocusId("child"));
 
         addChildCluster(authored, ADDED_GOAL);
         authored.withArray("goals").addObject().put("id", ADDED_GOAL).put("type", "atomic").put("title", "Added goal");
@@ -52,7 +59,7 @@ public class DeclaredCourseUnitsTest {
         var after = build(landscapes.getById(COURSE));
         var reloadedChild = after.focus(child.focusId());
         assertThat(reloadedChild).isNotNull();
-        assertThat(reloadedChild.focusId()).isEqualTo(child.focusId());
+        assertThat(reloadedChild.focusId()).isEqualTo(CHILD_ALIAS);
         assertThat(reloadedChild.scopeId()).isEqualTo(child.scopeId());
         assertThat(reloadedChild.atoms()).containsExactlyInAnyOrder(CHILD_OPENING, CHILD_GOAL, ADDED_GOAL);
         assertThat(after.focus(CHILD_ALIAS)).isEqualTo(reloadedChild);
@@ -120,13 +127,9 @@ public class DeclaredCourseUnitsTest {
         assertThat(units.rejectedOpenings()).isEmpty();
     }
 
-    /** The prior catalog gave Child an exact canonical cluster alias. */
-    public static String childFocusFromPriorCatalog(Path directory) throws IOException {
-        ObjectMapper mapper = new SkillpilotApplication().objectMapper();
-        ObjectNode landscape = loadFixture(mapper);
-        addChildCluster(landscape);
-        SkillLandscape prior = stage(landscape, directory, mapper).getById(COURSE);
-        return build(prior).focus(CHILD_ALIAS).focusId();
+    /** The computed ID under which a focus on a declared unit was stored from 27 November to 1 December 2026. */
+    public static String computedFocusId(String unitId) {
+        return DeclaredCourseUnits.computedFocusId(COURSE, unitId);
     }
 
     private static void addChildCluster(ObjectNode landscape, String... newAtoms) {
