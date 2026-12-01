@@ -1,6 +1,7 @@
 package com.skillpilot.backend.service;
 
 import com.skillpilot.backend.composition.CompositionViewUnits;
+import com.skillpilot.backend.landscape.GoalPlacement;
 import com.skillpilot.backend.landscape.LearningGoal;
 import com.skillpilot.backend.landscape.ProgramUnit;
 import com.skillpilot.backend.landscape.SkillLandscape;
@@ -20,15 +21,21 @@ import java.util.UUID;
 import java.util.function.Function;
 import java.util.function.Predicate;
 
-record DeclaredCourseUnits(List<Unit> units, Map<String, Unit> byFocus, Map<String, List<Unit>> byAtom,
-        Set<String> rejectedOpenings) {
-    static final DeclaredCourseUnits EMPTY = new DeclaredCourseUnits(List.of(), Map.of(), Map.of(), Set.of());
+record DeclaredCourseUnits(List<Unit> units, Map<String, Unit> byFocus, Map<String, Unit> byScope,
+        Map<String, List<Unit>> byAtom, Set<String> rejectedOpenings) {
+    static final DeclaredCourseUnits EMPTY = new DeclaredCourseUnits(List.of(), Map.of(), Map.of(), Map.of(), Set.of());
 
     record Unit(String landscapeId, String focusId, String scopeId, String label, String labelEn,
             Set<String> atoms, String openingId) {}
 
+    /** The unit a stored or requested focus names; a computed ID of the frozen table reads as its cluster. */
     Unit focus(String id) {
-        return id == null ? null : byFocus.get(id);
+        return id == null ? null : byFocus.get(StoredUnitIds.translate(id));
+    }
+
+    /** The unit a card scope names (an issued card check, a published card step); computed IDs translate. */
+    Unit scope(String id) {
+        return id == null ? null : byScope.get(StoredUnitIds.translate(id));
     }
 
     List<Unit> path(String atomId) {
@@ -41,33 +48,34 @@ record DeclaredCourseUnits(List<Unit> units, Map<String, Unit> byFocus, Map<Stri
     }
 
     /**
-     * The declared units of the learner's runtime: the units of a course's own placement layer, and the
-     * units declared on structure nodes of the learner's filtered views (composition view 1.4). A view
+     * The declared units of the learner's runtime: the units of a course, declared on its catalog clusters
+     * ({@code learningUnit}, 1 December 2026) or in its old placement layer ({@code programUnits} and
+     * {@code goalPlacements}, kept for the Linear Algebra course until its conversion and for test fixtures), and
+     * the units declared on structure nodes of the learner's filtered views (composition view 1.4). A view
      * unit's focus is its section's focus ID and its scope is its node ID, so a stored focus, plan section
-     * or card state keeps its meaning.
+     * or card state keeps its meaning. A course unit with a catalog cluster has the cluster's ID as its only
+     * ID, for focus and card scope; a unit of the old form without a cluster keeps its computed IDs.
      */
     static DeclaredCourseUnits build(List<SkillLandscape> courses, Map<String, LearningGoal> visible,
             Set<String> targets, Predicate<String> hasViews, Function<String, Set<String>> projectedAtoms,
             Collection<Map<String, Object>> views) {
         var units = new LinkedHashMap<String, Unit>();
         var focuses = new LinkedHashMap<String, Unit>();
+        var scopes = new LinkedHashMap<String, Unit>();
         var paths = new LinkedHashMap<String, List<Unit>>();
         var rejectedOpenings = new HashSet<String>();
         List<SkillLandscape> eligible = courses.stream()
-                .filter(course -> course.getLandscapeId() != null
-                        && course.getGoals() != null && course.getGoalPlacements() != null
-                        && course.getProgramUnits() != null && course.getProgramUnits().stream()
-                                .filter(Objects::nonNull).anyMatch(ProgramUnit::isLearningUnit)
+                .filter(course -> course.getLandscapeId() != null && course.getGoals() != null
+                        && (CatalogLearningUnits.declares(course) || (course.getGoalPlacements() != null
+                                && course.getProgramUnits() != null && course.getProgramUnits().stream()
+                                        .filter(Objects::nonNull).anyMatch(ProgramUnit::isLearningUnit)))
                         && !hasViews.test(course.getLandscapeId()))
                 .toList();
         for (Map<String, Object> view : views == null ? List.<Map<String, Object>>of() : views) {
             addViewUnits(view, visible, targets, projectedAtoms, units, focuses, paths, rejectedOpenings);
         }
-        if (eligible.isEmpty()) {
-            return units.isEmpty() && rejectedOpenings.isEmpty() ? EMPTY
-                    : new DeclaredCourseUnits(List.copyOf(units.values()), Map.copyOf(focuses), Map.copyOf(paths),
-                            Set.copyOf(rejectedOpenings));
-        }
+        units.values().forEach(unit -> scopes.putIfAbsent(unit.scopeId(), unit));
+        if (eligible.isEmpty()) return result(units, focuses, scopes, paths, rejectedOpenings);
         var landscapesByGoal = new HashMap<String, String>();
         var sharedIds = new HashSet<String>();
         for (SkillLandscape course : courses) {
@@ -80,8 +88,18 @@ record DeclaredCourseUnits(List<Unit> units, Map<String, Unit> byFocus, Map<Stri
         }
         for (SkillLandscape course : eligible) {
             String landscape = course.getLandscapeId();
+            // A course declares its units on its catalog clusters or, until its conversion, in the old form; a
+            // course with both is read in the new form only (the unit validator refuses it).
+            boolean catalogForm = CatalogLearningUnits.declares(course);
+            CatalogLearningUnits.Projection catalog = catalogForm ? CatalogLearningUnits.project(course) : null;
+            List<ProgramUnit> programUnits = catalogForm ? catalog.programUnits() : course.getProgramUnits();
+            List<GoalPlacement> goalPlacements = catalogForm ? catalog.placements() : course.getGoalPlacements();
+            Map<String, String> catalogOpenings = new HashMap<>();
+            if (catalogForm) catalog.units().forEach(unit -> {
+                if (unit.openingGoalId() != null) catalogOpenings.put(unit.id(), unit.openingGoalId());
+            });
             var declarations = new LinkedHashMap<String, ProgramUnit>();
-            for (ProgramUnit unit : course.getProgramUnits()) {
+            for (ProgramUnit unit : programUnits) {
                 if (unit == null || unit.getId() == null || declarations.putIfAbsent(unit.getId(), unit) != null) {
                     declarations.clear();
                     break;
@@ -96,7 +114,7 @@ record DeclaredCourseUnits(List<Unit> units, Map<String, Unit> byFocus, Map<Stri
             }
             var owners = new LinkedHashMap<String, String>();
             var ambiguousOwners = new HashSet<String>();
-            for (var placement : course.getGoalPlacements()) {
+            for (var placement : goalPlacements) {
                 if (placement == null || placement.getUnitId() == null
                         || (placement.getContext() != null && !placement.getContext().isEmpty())) continue;
                 String goal = placement.getGoalId();
@@ -127,22 +145,37 @@ record DeclaredCourseUnits(List<Unit> units, Map<String, Unit> byFocus, Map<Stri
             declarations.forEach((id, declaration) -> {
                 Set<String> atoms = unitAtoms.get(id);
                 if (atoms == null) return;
-                String scopeId = stableId("scope", landscape, id);
-                String focusId = stableId("focus", landscape, id);
-                if (visible.containsKey(focusId) || focuses.containsKey(focusId)) return;
+                // The new form's unit is its cluster; the old form's unit gets computed IDs, replaced below by its cluster.
+                String scopeId = catalogForm ? id : stableId("scope", landscape, id);
+                String focusId = catalogForm ? id : stableId("focus", landscape, id);
+                if ((!catalogForm && visible.containsKey(focusId)) || focuses.containsKey(focusId)) return;
                 List<String> openings = atoms.stream().filter(goal -> id.equals(owners.get(goal)))
                         .filter(goal -> LearnerService.isOrientationGoal(visible.get(goal))).toList();
-                if (openings.size() > 1) rejectedOpenings.addAll(openings);
+                // A cluster's opening is its first child (view format 1.4); any other own orientation goal opens nothing.
+                String opening = openings.size() == 1 && (!catalogForm || openings.getFirst().equals(catalogOpenings.get(id)))
+                        ? openings.getFirst() : null;
+                if (opening == null) rejectedOpenings.addAll(openings);
                 Unit unit = new Unit(landscape, focusId, scopeId, declaration.getLabel(), declaration.getLabelEn(),
-                        Collections.unmodifiableSet(new LinkedHashSet<>(atoms)),
-                        openings.size() == 1 ? openings.getFirst() : null);
+                        Collections.unmodifiableSet(new LinkedHashSet<>(atoms)), opening);
                 byLocalId.put(id, unit);
             });
+            if (catalogForm) {
+                byLocalId.values().forEach(unit -> {
+                    units.put(unit.focusId(), unit);
+                    focuses.put(unit.focusId(), unit);
+                    scopes.putIfAbsent(unit.scopeId(), unit);
+                });
+                atomPaths.forEach((goal, ids) -> {
+                    if (ids.stream().allMatch(byLocalId::containsKey)) paths.put(goal, ids.stream().map(byLocalId::get).toList());
+                });
+                continue;
+            }
 
-            // A unit has one identity: the catalog cluster with exactly its atoms, so the Cockpit tree,
-            // the coach and the stored focus name the same goal. The first such cluster in catalog order
-            // is the unit's focus; further ones still select it. A catalog cluster with equal membership
-            // in multiple units identifies none, and a unit without a cluster keeps its computed ID.
+            // A unit of the old form has one identity too: the catalog cluster with exactly its atoms, so the
+            // Cockpit tree, the coach, the stored focus and the card scope name the same goal. The first such
+            // cluster in catalog order is the unit's focus and card scope; further ones still select it. A catalog
+            // cluster with equal membership in multiple units identifies none, and a unit without a cluster keeps
+            // its computed IDs.
             var unitByAtoms = new HashMap<Set<String>, String>();
             var ambiguousScopes = new HashSet<Set<String>>();
             byLocalId.forEach((id, unit) -> {
@@ -158,13 +191,16 @@ record DeclaredCourseUnits(List<Unit> units, Map<String, Unit> byFocus, Map<Stri
             }
             byLocalId.replaceAll((id, computed) -> {
                 List<String> aliases = aliasesByUnit.getOrDefault(id, List.of());
-                Unit unit = aliases.isEmpty() ? computed : new Unit(landscape, aliases.getFirst(), computed.scopeId(),
+                Unit unit = aliases.isEmpty() ? computed : new Unit(landscape, aliases.getFirst(), aliases.getFirst(),
                         computed.label(), computed.labelEn(), computed.atoms(), computed.openingId());
                 units.put(unit.focusId(), unit);
                 focuses.put(unit.focusId(), unit);
+                scopes.putIfAbsent(unit.scopeId(), unit);
                 aliases.forEach(alias -> focuses.putIfAbsent(alias, unit));
-                // A focus stored under the computed ID (27 November to 1 December 2026) still selects the unit.
+                // A focus or card scope stored under a computed ID (27 November to 1 December 2026) still selects the
+                // unit; for the Linear Algebra course the frozen table (StoredUnitIds) translates it as well.
                 focuses.putIfAbsent(computed.focusId(), unit);
+                scopes.putIfAbsent(computed.scopeId(), unit);
                 return unit;
             });
             atomPaths.forEach((goal, ids) -> {
@@ -173,9 +209,14 @@ record DeclaredCourseUnits(List<Unit> units, Map<String, Unit> byFocus, Map<Stri
                 }
             });
         }
+        return result(units, focuses, scopes, paths, rejectedOpenings);
+    }
+
+    private static DeclaredCourseUnits result(Map<String, Unit> units, Map<String, Unit> focuses, Map<String, Unit> scopes,
+            Map<String, List<Unit>> paths, Set<String> rejectedOpenings) {
         return units.isEmpty() && rejectedOpenings.isEmpty() ? EMPTY
-                : new DeclaredCourseUnits(List.copyOf(units.values()), Map.copyOf(focuses), Map.copyOf(paths),
-                        Set.copyOf(rejectedOpenings));
+                : new DeclaredCourseUnits(List.copyOf(units.values()), Map.copyOf(focuses), Map.copyOf(scopes),
+                        Map.copyOf(paths), Set.copyOf(rejectedOpenings));
     }
 
     /**
@@ -254,8 +295,14 @@ record DeclaredCourseUnits(List<Unit> units, Map<String, Unit> byFocus, Map<Stri
         return result;
     }
 
+    /** The focus ID the backend computed for a unit of the old form from 27 November to 1 December 2026. */
     static String computedFocusId(String landscape, String unit) {
         return stableId("focus", landscape, unit);
+    }
+
+    /** The card-scope ID the backend computed for a unit of the old form from 27 November to 1 December 2026. */
+    static String computedScopeId(String landscape, String unit) {
+        return stableId("scope", landscape, unit);
     }
 
     private static String stableId(String kind, String landscape, String unit) {

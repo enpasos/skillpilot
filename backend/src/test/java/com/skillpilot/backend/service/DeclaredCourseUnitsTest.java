@@ -29,6 +29,9 @@ public class DeclaredCourseUnitsTest {
     private static final String CHILD_GOAL = "105efecc-09f5-419f-a6d3-b5f493c1921e";
     private static final String CHILD_ALIAS = "f6816392-245d-425e-9db2-a8566378488a";
     private static final String ADDED_GOAL = "d8500e89-b8c0-41cb-9b16-d9f1f0def602";
+    private static final String NESTED = "e72074bb-cec2-5ed8-9db9-db676079d797";
+    private static final String LINEAR_ALGEBRA = "3bdc6a37-9468-50ab-aee4-0a6180db477b";
+    private static final String LINEAR_ALGEBRA_FILE = "US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json";
     private final ObjectMapper mapper = new SkillpilotApplication().objectMapper();
 
     @TempDir Path directory;
@@ -61,7 +64,10 @@ public class DeclaredCourseUnitsTest {
         var reloadedChild = after.focus(child.focusId());
         assertThat(reloadedChild).isNotNull();
         assertThat(reloadedChild.focusId()).isEqualTo(CHILD_ALIAS);
-        assertThat(reloadedChild.scopeId()).isEqualTo(child.scopeId());
+        // One identity (1 December 2026): a unit with its cluster has the cluster's ID as its card scope too,
+        // and a card scope stored under the computed ID still selects the unit.
+        assertThat(reloadedChild.scopeId()).isEqualTo(CHILD_ALIAS);
+        assertThat(after.scope(child.scopeId())).isEqualTo(reloadedChild);
         assertThat(reloadedChild.atoms()).containsExactlyInAnyOrder(CHILD_OPENING, CHILD_GOAL, ADDED_GOAL);
         assertThat(after.focus(CHILD_ALIAS)).isEqualTo(reloadedChild);
         assertThat(after.focus(PARENT_ALIAS).focusId()).isEqualTo(parent.focusId());
@@ -149,12 +155,169 @@ public class DeclaredCourseUnitsTest {
             assertThat(LearnerService.isAtomicGoal(goals.get(unit.focusId()))).isFalse();
             assertThat(atoms(unit.focusId(), goals)).isEqualTo(unit.atoms());
             assertThat(units.focus(unit.focusId())).isEqualTo(unit);
+            // One identity for focus and card scope (1 December 2026).
+            assertThat(unit.scopeId()).isEqualTo(unit.focusId());
+            assertThat(units.scope(unit.scopeId())).isEqualTo(unit);
         });
+    }
+
+    /**
+     * The frozen table (1 December 2026) holds the computed focus and card-scope IDs of the 21 units, 42 rows, each
+     * computed as the backend computed it and naming the unit's cluster; a stored computed ID selects the unit.
+     */
+    @Test
+    void theFrozenTableTranslatesEveryComputedIdOfTheLinearAlgebraCourse() throws Exception {
+        SkillLandscape course = linearAlgebra(linearAlgebraDirectory());
+        var units = build(course);
+        JsonNode table;
+        try (var stream = StoredUnitIds.class.getResourceAsStream(StoredUnitIds.RESOURCE)) {
+            table = mapper.readTree(stream);
+        }
+        assertThat(table.path("landscapeId").asText()).isEqualTo(LINEAR_ALGEBRA);
+        assertThat(table.path("rows")).hasSize(42);
+        assertThat(StoredUnitIds.table()).hasSize(42);
+        var unitIds = course.getProgramUnits().stream().map(unit -> unit.getId()).toList();
+        assertThat(unitIds).hasSize(21);
+        for (JsonNode row : table.path("rows")) {
+            String unitId = row.path("unitId").asText(), kind = row.path("kind").asText();
+            String computed = row.path("computedId").asText(), cluster = row.path("clusterId").asText();
+            assertThat(unitIds).contains(unitId);
+            assertThat(computed).isEqualTo("focus".equals(kind) ? DeclaredCourseUnits.computedFocusId(LINEAR_ALGEBRA, unitId)
+                    : DeclaredCourseUnits.computedScopeId(LINEAR_ALGEBRA, unitId));
+            var unit = units.focus(cluster);
+            assertThat(unit).as(unitId).isNotNull();
+            assertThat(unit.focusId()).isEqualTo(cluster);
+            assertThat(StoredUnitIds.translate(computed)).isEqualTo(cluster);
+            assertThat("focus".equals(kind) ? units.focus(computed) : units.scope(computed)).isEqualTo(unit);
+        }
+        assertThat(StoredUnitIds.translate("an-unknown-id")).isEqualTo("an-unknown-id");
+        assertThat(StoredUnitIds.translate(null)).isNull();
+    }
+
+    /**
+     * The Linear Algebra course written on its clusters (in memory; the course itself is converted in step S2) resolves
+     * to the same units with the same cluster IDs, and a stored computed focus or card scope still selects its unit
+     * through the frozen table alone.
+     */
+    @Test
+    void theLinearAlgebraCourseOnItsClustersResolvesTheSameUnits() throws Exception {
+        Path source = linearAlgebraDirectory();
+        var before = build(linearAlgebra(source));
+        ObjectNode authored = (ObjectNode) mapper.readTree(source.resolve(LINEAR_ALGEBRA_FILE).toFile());
+        JsonNode table;
+        try (var stream = StoredUnitIds.class.getResourceAsStream(StoredUnitIds.RESOURCE)) {
+            table = mapper.readTree(stream);
+        }
+        Map<String, String> clusterOf = new java.util.HashMap<>();
+        table.path("rows").forEach(row -> clusterOf.put(row.path("unitId").asText(), row.path("clusterId").asText()));
+        for (JsonNode unit : authored.withArray("programUnits")) {
+            ObjectNode declaration = objectById(authored, "goals", clusterOf.get(unit.path("id").asText())).putObject("learningUnit")
+                    .put("promise", unit.path("promise").asText()).put("promiseEn", unit.path("promiseEn").asText())
+                    .put("revision", unit.path("revision").asText());
+            if (unit.has("after")) unit.path("after").forEach(id -> declaration.withArray("after").add(clusterOf.get(id.asText())));
+        }
+        authored.remove("programUnits");
+        authored.remove("goalPlacements");
+        mapper.writeValue(directory.resolve(LINEAR_ALGEBRA_FILE).toFile(), authored);
+        var properties = new LandscapeProperties();
+        properties.setDirectory(directory.toString());
+        SkillLandscape converted = new LandscapeService(properties, mapper).getById(LINEAR_ALGEBRA);
+        assertThat(converted.getProgramUnits()).isNull();
+        var after = build(converted);
+        assertThat(after.units()).hasSize(21);
+        assertThat(after.units()).extracting(DeclaredCourseUnits.Unit::focusId)
+                .containsExactlyInAnyOrderElementsOf(before.units().stream().map(DeclaredCourseUnits.Unit::focusId).toList());
+        for (var unit : after.units()) {
+            var old = before.focus(unit.focusId());
+            assertThat(unit.scopeId()).isEqualTo(unit.focusId());
+            assertThat(unit.atoms()).isEqualTo(old.atoms());
+            assertThat(unit.openingId()).isEqualTo(old.openingId());
+            assertThat(unit.label()).isEqualTo(objectById(authored, "goals", unit.focusId()).path("title").asText());
+        }
+        for (var atom : before.byAtom().keySet()) {
+            assertThat(after.path(atom)).extracting(DeclaredCourseUnits.Unit::focusId)
+                    .containsExactlyElementsOf(before.path(atom).stream().map(DeclaredCourseUnits.Unit::focusId).toList());
+        }
+        for (var entry : StoredUnitIds.table().entrySet()) {
+            assertThat(after.focus(entry.getKey())).isEqualTo(after.focus(entry.getValue()));
+            assertThat(after.scope(entry.getKey())).isEqualTo(after.focus(entry.getValue()));
+        }
+        assertThat(after.rejectedOpenings()).isEmpty();
+    }
+
+    /**
+     * A course declared on its clusters: the nested fixture in the new form gives the units of its old form, each with
+     * its cluster's ID as focus and card scope, its opening, its parent and its title.
+     */
+    @Test
+    void aCourseDeclaredOnItsClustersResolvesLikeItsOldForm() throws Exception {
+        var old = build(stageResource("/nested-unit-course/json/course.en.json").getById(NESTED));
+        var units = build(stageResource("/nested-unit-course-clusters/json/course.en.json").getById(NESTED));
+        assertThat(units.units()).extracting(DeclaredCourseUnits.Unit::label)
+                .containsExactly("Refresher", "Part", "Child A", "Child B");
+        assertThat(units.units()).allSatisfy(unit -> {
+            assertThat(unit.scopeId()).isEqualTo(unit.focusId());
+            var before = old.focus(unit.focusId());
+            assertThat(before).as(unit.label()).isNotNull();
+            assertThat(unit.atoms()).isEqualTo(before.atoms());
+            assertThat(unit.openingId()).isEqualTo(before.openingId());
+            assertThat(units.scope(unit.focusId())).isEqualTo(unit);
+        });
+        String childAGoal = "62ccf89f-9d92-5c3d-82fe-b01c2de878d0";
+        assertThat(units.path(childAGoal)).extracting(DeclaredCourseUnits.Unit::focusId)
+                .containsExactly("a30fb7fe-39e7-5ff6-9968-7bde001d46ac", "5db289b1-b17f-5720-b7a6-b41760901c7f");
+        assertThat(units.rejectedOpenings()).isEmpty();
+    }
+
+    /** The runtime stays safe on data the unit validator refuses: no unit on a cluster with two parents, no owner twice. */
+    @Test
+    void refusedClusterDeclarationsDeclareNoUnitAndNoOwnerTwice() throws Exception {
+        ObjectNode authored;
+        try (var stream = DeclaredCourseUnitsTest.class.getResourceAsStream("/nested-unit-course-clusters/json/course.en.json")) {
+            authored = (ObjectNode) mapper.readTree(stream);
+        }
+        String childA = "a30fb7fe-39e7-5ff6-9968-7bde001d46ac", childB = "b133058e-c593-53cf-8197-cd1bfc39724b";
+        String childBGoal = "259c61a5-3854-5f5e-99e0-14c1a9c3ed89", childBOpening = "02208b54-22f7-5ad3-850c-55b4f23b52f4";
+        // Child A also stands in the root's contains: two parents, so it is no unit.
+        objectById(authored, "goals", "5c05f9e3-b6ce-5779-8537-e48aa3d937ef").withArray("contains").add(childA);
+        // Child B's goal also stands in Child A, which is no unit now and belongs to the part: the part and Child B own it.
+        objectById(authored, "goals", childA).withArray("contains").add(childBGoal);
+        // Child B's opening is not its first child any more.
+        var contains = objectById(authored, "goals", childB).withArray("contains");
+        contains.removeAll();
+        contains.add(childBGoal).add(childBOpening);
+        var units = build(stage(authored).getById(NESTED));
+        assertThat(units.focus(childA)).isNull();
+        assertThat(units.path(childBGoal)).isEmpty();
+        assertThat(units.focus(childB).openingId()).isNull();
+        assertThat(units.rejectedOpenings()).contains(childBOpening);
     }
 
     /** The computed ID under which a focus on a declared unit was stored from 27 November to 1 December 2026. */
     public static String computedFocusId(String unitId) {
         return DeclaredCourseUnits.computedFocusId(COURSE, unitId);
+    }
+
+    /** The computed card scope of a declared unit, issued with card checks from 27 November to 1 December 2026. */
+    public static String computedScopeId(String unitId) {
+        return DeclaredCourseUnits.computedScopeId(COURSE, unitId);
+    }
+
+    private static Path linearAlgebraDirectory() {
+        Path catalog = Path.of("..", "curricula", "US", "MIT_OCW", "18.06-aligned", "json");
+        return Files.isDirectory(catalog) ? catalog : Path.of("curricula", "US", "MIT_OCW", "18.06-aligned", "json");
+    }
+
+    private SkillLandscape linearAlgebra(Path directory) {
+        var properties = new LandscapeProperties();
+        properties.setDirectory(directory.toString());
+        return new LandscapeService(properties, mapper).getById(LINEAR_ALGEBRA);
+    }
+
+    private LandscapeService stageResource(String resource) throws IOException {
+        try (var stream = DeclaredCourseUnitsTest.class.getResourceAsStream(resource)) {
+            return stage((ObjectNode) mapper.readTree(stream));
+        }
     }
 
     private static void addChildCluster(ObjectNode landscape, String... newAtoms) {

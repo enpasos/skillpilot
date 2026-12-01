@@ -10,16 +10,22 @@ import com.skillpilot.backend.connectors.claude.v1.ClaudeV1Contract;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1TestProperties;
 import com.skillpilot.backend.connectors.claude.v1.session.ClaudeV1LearningSessionService;
 import com.skillpilot.backend.connectors.claude.v1.web.ClaudeV1CoachStartRequest;
+import com.skillpilot.backend.api.LearnerDataDTO;
+import com.skillpilot.backend.api.LearnerLearningPlanApi;
+import com.skillpilot.backend.api.SignedLearnerDataDTO;
 import com.skillpilot.backend.domain.Learner;
+import com.skillpilot.backend.domain.LearnerLearningPlan;
 import com.skillpilot.backend.domain.PlannedGoal;
 import com.skillpilot.backend.landscape.GoalPlacement;
 import com.skillpilot.backend.landscape.LearningGoal;
 import com.skillpilot.backend.service.DeclaredCourseUnitsTest;
 import com.skillpilot.backend.service.LearnerService;
+import com.skillpilot.backend.repository.LearnerLearningPlanRepository;
 import com.skillpilot.backend.repository.LearnerRepository;
 import com.skillpilot.backend.repository.PlannedGoalRepository;
 import io.modelcontextprotocol.common.McpTransportContext;
 import io.modelcontextprotocol.spec.McpSchema;
+import java.time.LocalDate;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -36,6 +42,7 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.util.ReflectionTestUtils;
 
 @SpringBootTest(properties = {
         "skillpilot.landscapes.directory=src/test/resources/declared-unit-course",
@@ -63,6 +70,7 @@ class ClaudeV1DeclaredUnitIntegrationTest {
     @Autowired ClaudeV1LearningSessionService sessions;
     @Autowired LearnerRepository learners;
     @Autowired PlannedGoalRepository plannedGoals;
+    @Autowired LearnerLearningPlanRepository learningPlans;
     @Autowired LearnerService learnerService;
     @Autowired ObjectMapper mapper;
     private String learnerId;
@@ -247,6 +255,70 @@ class ClaudeV1DeclaredUnitIntegrationTest {
 
         newChat();
         assertThat(frontierIds(context())).contains(CHILD_OPENING).doesNotContain(PARENT_OPENING);
+    }
+
+    /**
+     * One identity (1 December 2026): the card scope of a unit with its cluster is the cluster, and a batch issued
+     * before with the computed card scope is still answered and submitted.
+     */
+    @Test
+    void aCardCheckIssuedWithTheComputedScopeIsStillSubmitted() throws Exception {
+        String computedScope = DeclaredCourseUnitsTest.computedScopeId("parent");
+        createLearner(false);
+        newChat();
+        focus("Parent unit");
+        complete(activatePublished(context(), PARENT_OPENING));
+        complete(activatePublished(context(), PARENT_GOAL));
+        JsonNode boundary = context();
+        assertThat(practiceScope(boundary)).isEqualTo(PARENT_ALIAS);
+        markKnown(boundary, openPractice(boundary, PARENT_CARD));
+        JsonNode check = context();
+        assertBox(check, 0, 1);
+        JsonNode action = check.path("cardStep").path("checkAction");
+        assertThat(action.path("arguments").path("practiceScopeId").asText()).isEqualTo(PARENT_ALIAS);
+
+        JsonNode batch = read(action.path("tool").asText(), arguments(action.path("arguments")));
+        var claim = capabilities.verifyRecallBatchCapability(batch.path("batchCapability").asText(), session, null, version(check));
+        assertThat(claim.practiceScopeId()).as("a new check binds the cluster").isEqualTo(PARENT_ALIAS);
+
+        String issuedBefore = capabilities.mintRecallBatchCapability(session, claim.goalId(), claim.cardIds(),
+                claim.configuredBatchSize(), claim.stateVersion(), claim.issuedAt(), computedScope);
+        JsonNode answers = read(ClaudeV1Contract.TOOL_GET_VERIFIED_RECALL_ANSWERS, Map.of("batchCapability", issuedBefore));
+        write(ClaudeV1Contract.TOOL_RECORD_VERIFIED_RECALL_RESULTS, check, Map.of(
+                "gradingCapability", answers.path("gradingCapability").asText(),
+                "results", List.of(Map.of("cardId", PARENT_CARD, "passed", true))));
+        assertBox(context(), 0, 0);
+    }
+
+    /**
+     * A backup from before 1 December 2026 names the parent unit by its computed focus, in its focus and in the
+     * section of a plan block. It restores, both resolve to the unit, and only the cluster ID is written.
+     */
+    @Test
+    void aBackupWithAComputedUnitFocusRestoresAndResolves() throws Exception {
+        String computedFocus = DeclaredCourseUnitsTest.computedFocusId("parent");
+        createLearner(false);
+        Learner source = learners.findById(learnerId).orElseThrow();
+        var block = new LearnerLearningPlanApi.Block("parent-unit", "learning", computedFocus, "Parent unit",
+                LocalDate.parse("2026-12-07"), LocalDate.parse("2026-12-18"), null,
+                List.of(PARENT_OPENING, PARENT_GOAL), List.of(computedFocus));
+        var data = new LearnerDataDTO(source, Map.of(), List.of(computedFocus), Set.of(),
+                List.of(new LearnerLearningPlanApi.PortablePlan(COURSE, "Plan from before", List.of(block))));
+        String signature = ReflectionTestUtils.invokeMethod(learnerService, "calculateSignature", data);
+        createLearner(false);
+
+        learnerService.importLearner(learnerId, new SignedLearnerDataDTO(data, signature));
+
+        assertThat(plannedGoals.findByLearner_SkillpilotId(learnerId)).extracting(PlannedGoal::getGoalId)
+                .containsExactly(PARENT_ALIAS);
+        assertThat(learnerService.getLearnerState(learnerId).goals().planned())
+                .extracting(FrontierGoal::id).containsExactly(PARENT_ALIAS);
+        assertThat(learningPlans.findByLearner_SkillpilotIdOrderByLandscapeIdAsc(learnerId)).singleElement().satisfies(plan -> {
+            assertThat(plan.getCurriculumId()).isNotEqualTo(LearnerLearningPlan.RESTORED_OUTDATED_CURRICULUM_ID);
+            assertThat(plan.getBlocksJson()).contains(PARENT_ALIAS).doesNotContain(computedFocus);
+        });
+        assertThat(learnerService.resolveLearningPlanGoalIds(learnerId, COURSE, List.of(computedFocus)))
+                .as("a stored section under the computed ID still resolves").contains(PARENT_GOAL);
     }
 
     private void createLearner(boolean autoPilot) throws Exception {

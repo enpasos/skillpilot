@@ -5,6 +5,7 @@ import com.skillpilot.backend.api.FrontierGoal;
 import com.skillpilot.backend.api.LevelCompletionResponse;
 import com.skillpilot.backend.completion.CompletionRouteChoices;
 import com.skillpilot.backend.landscape.LandscapeSummary;
+import com.skillpilot.backend.service.StoredUnitIds;
 import com.skillpilot.backend.service.srs.SrsCardStepFacts;
 import com.skillpilot.backend.service.srs.UnitCheckStart;
 import java.util.LinkedHashMap;
@@ -137,7 +138,8 @@ public final class CoachUnitProjection {
         UnitCheckStart unit = coachToolFacade.startVerifiedRecallUnitCheck(skillpilotId, language, practiceScopeId);
         if (unit == null || unit.goalId() == null || unit.practiceScopeId() == null || unit.prompt() == null
                 || !unit.goalId().equals(unit.prompt().goalId())
-                || (practiceScopeId != null && !practiceScopeId.equals(unit.practiceScopeId()))) {
+                // A check published before 1 December 2026 names its unit by the computed card scope (frozen table).
+                || (practiceScopeId != null && !StoredUnitIds.translate(practiceScopeId).equals(unit.practiceScopeId()))) {
             throw new ResponseStatusException(HttpStatus.CONFLICT, "The published unit card check has changed.");
         }
         return unit;
