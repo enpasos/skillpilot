@@ -26,7 +26,8 @@ async function checkHessianViews(subject: string, atlas: string, scratch: string
   let pages = 0
   for (const view of views) {
     // Use the published subject's inputs and one real Hessian view in the single-view book builder.
-    const { compositionViewManifestPath: _manifest, ...singleView } = config
+    // The single-view builder takes one view path instead of the subject's view manifest.
+    const singleView = Object.fromEntries(Object.entries(config).filter(([key]) => key !== 'compositionViewManifestPath'))
     const configPath = join(scratch, `${subject}-${view}`)
     await writeFile(configPath, JSON.stringify({ ...singleView, compositionViewPath: `${viewDirectory}/${view}` }))
     const { model } = await loadGoalBookBuildInputs(configPath, root, proof)
