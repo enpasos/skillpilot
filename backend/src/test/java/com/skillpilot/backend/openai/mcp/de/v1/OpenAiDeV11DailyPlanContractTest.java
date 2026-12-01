@@ -215,7 +215,7 @@ class OpenAiDeV11DailyPlanContractTest {
         assertThat(projection.path("subjects")).isEmpty();
         assertThat(projection.path("resumeAvailable").asBoolean()).isTrue();
         assertThat(projection.path("guidance").path("state").asText()).isEqualTo("unavailable");
-        assertThat(projection.path("text").asText()).isEqualTo("Kein Lernplan eingerichtet.");
+        assertThat(projection.path("text").asText()).isEqualTo("Kein Lernplan eingerichtet. Einen Lernplan richtest du auf skillpilot.com unter „Kurse planen“ ein.");
         assertThat(context.path("nextAllowedTools").toString())
                 .contains(OpenAiDeV1McpContractAdapter.RESUME_LEARNING_PLAN);
         verify(coachTools, never()).resumeLearningPlan(any(), any());
