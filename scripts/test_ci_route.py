@@ -1,0 +1,87 @@
+"""Regression cases for CI scope and the merge read by the classifier."""
+
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+import ci_route
+
+SCRIPT = Path(ci_route.__file__)
+VIEWS = "curricula/DE/Gymnasium/composition-views/"
+
+
+class RoutingTests(unittest.TestCase):
+    def test_hessian_subjects_and_linear_algebra(self):
+        for subject in ("physik", "mathematik"):
+            for profile in ("gk", "lk", "gk-g8", "gk-g9", "lk-g8", "lk-g9", "seki-g8", "seki-g9", "sekii-gk", "sekii-lk"):
+                with self.subTest(subject=subject, profile=profile):
+                    self.assertEqual(ci_route.select([f"{VIEWS}{subject}/de-he-{profile}.view.json"]), {"legacy-ci"})
+        self.assertEqual(ci_route.select(["curricula/US/MIT_OCW/18.06-aligned/json/course.json"]), {"legacy-ci"})
+
+    def test_focus_platform_changes_keep_provider_changes_additive(self):
+        for path in ci_route.FOCUS_PLATFORM:
+            self.assertEqual(ci_route.select([path]), {"legacy-ci"})
+            self.assertIn("openai-mcp-app-ci", ci_route.select([path, "ai/openai app/package.json"]))
+
+    def test_outside_changes_add_their_own_jobs(self):
+        for path, required in [
+            (VIEWS + "physik/de-sh-gk.view.json", "graph-validation"),
+            (VIEWS + "biologie/de-he-gk.view.json", "curriculum-assessment-proofs"),
+            ("ai/openai app/package.json", "openai-mcp-app-ci"),
+            ("backend/src/main/java/GeminiProvider.java", "backend-ci"),
+            ("app/src/packageConsumer/model.ts", "package-ci"),
+            ("contracts/goal-book/v1/schema.json", "goal-book-contracts"),
+            ("contracts/curriculum-package/owl/shape.ttl", "fwu-owl-ci"),
+            (".github/workflows/ci.yml", "subject-export-release-gate"),
+        ]:
+            with self.subTest(path=path):
+                self.assertIn(required, ci_route.select([path, VIEWS + "mathematik/de-he-gk.view.json"]))
+
+    def test_all_consumers_include_publication(self):
+        for path in ["app/src/example.ts", "contracts/goal-book/v2/schema.json", VIEWS + "physik/de-bw-lk.view.json"]:
+            self.assertIn("goal-book-publication", ci_route.select([path]))
+
+    def test_original_shadow_filters_and_unknowns(self):
+        for path in ["README.md", "AGENTS.md", "docs/dev/proposal.md", "tmp/example", "sandbox/demo"]:
+            self.assertNotIn("legacy-ci", ci_route.select([path]))
+        for path in ["docs/qa-ci/status/active.json", "docs/concept/skill-graph/examples/test", "docs/legal/ai-transparency-inventory.json"]:
+            self.assertIn("legacy-ci", ci_route.select([path]))
+        self.assertEqual(ci_route.select([]), ci_route.ALL | {"legacy-ci", "*"})
+        self.assertEqual(ci_route.select(["strange/new.input"]), ci_route.ALL | {"legacy-ci"})
+
+    def test_actual_tested_merge_checks_both_sides_of_rename(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            def git(*args):
+                return subprocess.check_output(["git", "-C", directory, *args], stderr=subprocess.DEVNULL, text=True).strip()
+
+            def classify(*revs):
+                return set(json.loads(subprocess.check_output([sys.executable, SCRIPT, *revs], cwd=root, stderr=subprocess.DEVNULL)))
+
+            git("init", "-b", "main")
+            git("config", "user.name", "CI fixture")
+            git("config", "user.email", "ci@example.invalid")
+            a = VIEWS + "physik/de-sh-gk.view.json"
+            b = VIEWS + "physik/de-he-gk.view.json"
+            (root / a).parent.mkdir(parents=True)
+            (root / a).write_text("{}\n")
+            git("add", ".")
+            git("commit", "-m", "base")
+            base = git("rev-parse", "HEAD")
+            git("switch", "-c", "topic")
+            git("mv", a, b)
+            git("commit", "-m", "rename")
+            head = git("rev-parse", "HEAD")
+            git("switch", "main")
+            git("merge", "--no-ff", "topic", "-m", "integration")
+            merge = git("rev-parse", "HEAD")
+            self.assertEqual(classify(base, head, merge), ci_route.select([a, b]))
+            for args in [(head, base, merge), (base, head, head), ("invalid", head, merge)]:
+                self.assertEqual(classify(*args), ci_route.ALL | {"legacy-ci", "*"})
+
+
+if __name__ == "__main__":
+    unittest.main()

@@ -1,0 +1,73 @@
+name: Select pull request checks
+
+on:
+  workflow_call:
+    outputs:
+      extras:
+        description: Additional job IDs for active PRs.
+        value: ${{ jobs.route.outputs.extras }}
+      all_extras:
+        description: Run all path-triggered additions when classification failed.
+        value: ${{ jobs.route.outputs.all_extras }}
+      quick:
+        description: Run the legacy quick tier.
+        value: ${{ jobs.route.outputs.quick }}
+      complete:
+        description: Run the legacy complete tier.
+        value: ${{ jobs.route.outputs.complete }}
+
+permissions:
+  contents: read
+
+jobs:
+  route:
+    runs-on: ubuntu-24.04
+    outputs:
+      quick: ${{ steps.policy.outputs.quick }}
+      complete: ${{ steps.policy.outputs.complete }}
+      all_extras: ${{ steps.policy.outputs.all_extras }}
+      extras: ${{ steps.policy.outputs.extras }}
+    steps:
+      - name: Checkout the tested merge and both parents
+        if: github.event_name == 'pull_request'
+        id: checkout
+        continue-on-error: true
+        uses: actions/checkout@v6
+        with:
+          fetch-depth: 2
+          sparse-checkout-cone-mode: false
+          sparse-checkout: /scripts/ci_route.py
+      - name: Select affected jobs, falling back to the full run
+        if: github.event_name == 'pull_request' && steps.checkout.outcome == 'success'
+        id: paths
+        env:
+          BASE: ${{ github.event.pull_request.base.sha }}
+          HEAD: ${{ github.event.pull_request.head.sha }}
+        run: |
+          if ! jobs=$(python3 scripts/ci_route.py "$BASE" "$HEAD" "$GITHUB_SHA" | jq -ce 'select(type == "array" and all(.[]; type == "string"))'); then
+            echo "::warning::Could not establish affected paths. Running all supplemental checks."
+            jobs='["*"]'
+          fi
+          echo "extras=$jobs" >> "$GITHUB_OUTPUT"
+      - name: Apply the repository activation and preserve the draft policy in shadow mode
+        id: policy
+        shell: python
+        env:
+          EVENT: ${{ github.event_name }}
+          ACTIVE: ${{ vars.HESSEN_FOCUS_CI_ENABLED == 'true' }}
+          DRAFT: ${{ github.event.pull_request.draft || false }}
+          JOBS: ${{ steps.paths.outputs.extras || '["*"]' }}
+        run: |
+          import json, os
+
+          jobs = json.loads(os.environ['JOBS'])
+          pr = os.environ['EVENT'] == 'pull_request'
+          active = pr and os.environ['ACTIVE'] == 'true'
+          fallback = active and '*' in jobs
+          quick = not pr or fallback or (not active and ('*' in jobs or 'legacy-ci' in jobs))
+          complete = not pr or fallback or (quick and os.environ['DRAFT'] != 'true')
+          with open(os.environ['GITHUB_OUTPUT'], 'a') as output:
+              print('quick=' + str(quick).lower(), file=output)
+              print('complete=' + str(complete).lower(), file=output)
+              print('all_extras=' + str(fallback).lower(), file=output)
+              print('extras=' + json.dumps(jobs if active else [], separators=(',', ':')), file=output)
