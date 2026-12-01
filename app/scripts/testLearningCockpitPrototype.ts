@@ -112,7 +112,10 @@ try {
   assert.equal(await page.getByTestId('cockpit-active-panel').isVisible(), false)
   assert.equal(await page.getByTestId('cockpit-period-gauge').isVisible(), false)
   assert.equal(await map.locator(`[data-entry-id="${ordinaryId}"] .lucide-send`).count(), 1)
-  assert.equal(await map.locator(`[data-entry-id="${assessmentId}"] .lucide-target`).count(), 1)
+  // An open assessment shows the task sheet, named with kind and state.
+  assert.equal(await map.locator(`[data-entry-id="${assessmentId}"] .lucide-clipboard-list`).count(), 1)
+  assert.equal(await map.locator(`[data-entry-id="${assessmentId}"]`).getByRole('img', { name: 'Prüfung, noch offen', exact: true }).count(), 1)
+  assert.equal(await map.locator(`[data-entry-id="${assessmentId}"] .lucide-target`).count(), 0)
   await map.locator(`[data-entry-id="${assessmentId}"] .lum-node-main`).click()
   await frames(page)
   const selected = map.locator(`[data-entry-id="${assessmentId}"] .lum-node-main`)

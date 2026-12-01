@@ -711,7 +711,7 @@ try {
     assert.equal(await row.getByTestId('completion-tree-direct-evidence').count(), 0, 'credit does not confer individual mastery')
     assert.equal(await waiver.getByTestId('completion-tree-credited-evidence').count(), 1, 'the planning credit retains its explanation')
     assert.equal(await h.page.locator('[data-goal-id="math-exam"] svg.lucide-check').count(), 1, 'only the actually mastered exam has a check')
-    assert.equal(await waiver.getAttribute('aria-label'), 'Fachlich angerechnet')
+    assert.equal(await waiver.getAttribute('aria-label'), 'Fachziel, fachlich angerechnet')
     assert.equal(await row.locator('details, summary').count(), 0, 'the tree keeps a compact row without an inline explanation block')
     assert.doesNotMatch(await row.innerText(), /Für diesen Abschnitt nicht mehr erforderlich|separate Vorbereitung/u)
     const screenshotDir = fileURLToPath(new URL('../../tmp/level-completion-browser/', import.meta.url))

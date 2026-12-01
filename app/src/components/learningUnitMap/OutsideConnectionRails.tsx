@@ -1,10 +1,10 @@
 import { useState, type CSSProperties } from 'react'
-import { Check, ChevronRight, Send, Target } from 'lucide-react'
+import { Check, ChevronRight, Send } from 'lucide-react'
 import { useStore } from '@xyflow/react'
 import type { LearningEntryProgress } from './types'
 import { bundleOutsideConnections, type OutsideConnection, type OutsideConnections } from './outsideConnections'
 import { NODE_HEIGHT } from './layoutLearningScope'
-import { plainMapTitle } from './presentation'
+import { getKindLabels, openMarkIcon, plainMapTitle, statusMarkLabel } from './presentation'
 import { MathText } from '../MathText'
 
 type Side = 'needs' | 'neededBy'
@@ -42,14 +42,15 @@ function Rail({ side, connections, style, language, ...props }: Omit<RailProps, 
   const place = (connection: Pick<OutsideConnection, 'onMap' | 'unitPath'>) => !connection.onMap
     ? label('Nicht auf dieser Karte', 'Not on this map') : connection.unitPath.join(' › ') || label('Übersicht', 'Overview')
   const entry = (connection: OutsideConnection, showPlace: boolean) => {
-    // The same marks as on the boxes: green own evidence, gray indirect credit, open otherwise.
+    // The same marks as on the boxes: green own evidence, gray indirect credit, active, otherwise what is to be done there.
     const progress = props.learnerProgress?.[connection.goalId]
     const state = progress?.explicit ? 'is-explicit' : progress?.implicit ? 'is-implicit'
       : props.activeGoalId === connection.goalId ? 'is-active' : progress ? 'is-open' : 'is-context'
-    const Icon = state === 'is-explicit' || state === 'is-implicit' ? Check : state === 'is-active' ? Send : Target
-    const stateLabel = { 'is-explicit': label('Direkt nachgewiesen', 'Directly demonstrated'),
-      'is-implicit': progress?.waiverLabel ?? label('Fachlich angerechnet', 'Credited through assessment'),
-      'is-active': label('Aktives Lernziel', 'Active learning goal'), 'is-open': label('Noch offen', 'Still open'), 'is-context': '' }[state]
+    const Icon = state === 'is-explicit' || state === 'is-implicit' ? Check : state === 'is-active' ? Send : openMarkIcon(connection.kind)
+    const kindLabel = connection.kind ? getKindLabels(language)[connection.kind] : ''
+    const markState = ({ 'is-explicit': 'explicit', 'is-implicit': 'implicit', 'is-active': 'active', 'is-open': 'open', 'is-context': undefined } as const)[state]
+    const stateLabel = markState ? statusMarkLabel(kindLabel || label('Lernziel', 'Learning goal'), markState, language,
+      markState === 'implicit' ? progress?.waiverLabel : undefined) : kindLabel
     const backward = label('Rückgriff: Dieses Ziel kommt aus einer Einheit, die nach der Einheit des brauchenden Ziels kommt.',
       'Backward dependency: this goal comes from a unit that comes after the unit of the goal that needs it.')
     const content = <>
