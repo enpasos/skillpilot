@@ -640,8 +640,12 @@ try {
       await dialog.getByRole('button', { name: 'Eine Ebene auftauchen', exact: true }).click()
       await checkTabReturn(page, dialog, `composition:${dataView.viewId}:structure:physics-e-phase`)
       await dialog.locator(`[data-entry-id="${dataTopic}"] .lum-node-open`).press('Enter')
-      await dialog.locator(`.lum-canvas[data-scope-id="${dataTopic}"][aria-busy="false"]`).waitFor()
+      const topicBoard = dialog.locator(`.lum-canvas[data-scope-id="${dataTopic}"][aria-busy="false"]`)
+      await topicBoard.waitFor()
       releaseDeck()
+      // The released deck adds its node and lays the E.1 board out anew. Its nodes appear before its camera
+      // is placed, and the map ignores a zoom-in pressed in between, so zoom only once the deck sits on the ready board.
+      await topicBoard.locator(`[data-entry-id="${memoryId}"]`).waitFor()
       const nestedScope = `composition:${dataView.viewId}:structure:physics-e1-accelerated-and-free-fall`
       const title = 'Freier Fall schwerer Kugeln'
       await centerGoal(dialog, title)
