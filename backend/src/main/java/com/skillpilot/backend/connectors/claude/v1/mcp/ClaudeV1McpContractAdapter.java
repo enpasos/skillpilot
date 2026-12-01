@@ -197,6 +197,13 @@ public class ClaudeV1McpContractAdapter {
                     + "any learner-facing response. Then confirm the requested subject change briefly and "
                     + "continue immediately with the returned active goal. Do not ask for another confirmation, "
                     + "mark the parked goal as mastered or expose identifiers, state revisions or plan mechanics.";
+    static final String PLAN_SUBJECT_CHOICE_INSTRUCTION =
+            "Use the returned context as the authoritative canonical backend state; do not reload it. "
+                    + "Confirm the requested subject change briefly. The learner chooses the next goal: present "
+                    + "the returned frontier entries of that subject, the first one being the plan's next goal, "
+                    + "and wait for the learner's choice; then call set_skillpilot_active_goal with exactly the "
+                    + "chosen id; a plain request to start chooses the first entry. Do not mark a parked goal "
+                    + "as mastered or expose identifiers, state revisions or plan mechanics.";
     private static final Map<String, Set<String>> ALLOWED_ARGUMENTS = Map.ofEntries(
             Map.entry(ClaudeV1Contract.TOOL_GET_COACH_CONTEXT, Set.of(ARG_LANGUAGE, ARG_COMPLETION_CHOICE_PAGE)),
             Map.entry(ClaudeV1Contract.TOOL_RESUME_LEARNING_PLAN, Set.of(
@@ -346,6 +353,13 @@ public class ClaudeV1McpContractAdapter {
                 For explicit continuation, the backend prioritizes due prerequisite-safe plan goals,
                 then other reachable plan goals including future dates, then eligible personal targets
                 beyond the plan. A missing or outdated plan must not block published learning capabilities.
+                The newest frontier lists exactly the goals the learner may start; select one only with
+                set_skillpilot_active_goal and only an id listed there. With guidance.state=chooseGoal the
+                learner chooses: on a learning request present the frontier entries, the plan's next goal
+                first, and wait for the choice. A plain request to continue, such as "weiter", chooses the
+                plan's next goal: call resume_skillpilot_learning_plan, which starts it.
+                With guidance.state=resume the plan's next goal starts by resume unless the learner
+                explicitly names another goal listed in frontier.
                 Answer a status-only question or respect a pause without starting a goal or exercise.
                 A clear explicit subject request takes priority over generic resume: select its
                 published subject directly, without first activating another subject. Otherwise,
@@ -400,13 +414,16 @@ public class ClaudeV1McpContractAdapter {
                 learningPlanToday.subjects list, copy that entry's localized subject value exactly
                 and, if canContinue=true and current=false, call
                 switch_skillpilot_learning_plan_subject with the current stateVersion and a
-                fresh UUID. If current=true, continue that active goal without a switch write.
+                fresh UUID. If current=true, stay in that subject without a switch write: continue its
+                active goal or offer its frontier choices.
                 Understand an unambiguous everyday subject request such as “Mathe” or “maths” as the
                 corresponding published Mathematics subject; only the tool argument must use the exact
                 published label. If the request fits more than one subject, ask one short clarification.
                 This explicit switch may park an unfinished active goal without marking
-                it complete; the backend alone selects the next prerequisite-safe unmastered target in that
-                subject. Do not ask for a plan, landscape, focus or goal identifier, and never put one
+                it complete. It either starts the next prerequisite-safe unmastered target in that subject or,
+                when the learner chooses, returns that subject's choices in frontier without an active goal;
+                then present them, the first one being the plan's next goal, and wait for the choice.
+                Do not ask for a plan, landscape, focus or goal identifier, and never put one
                 into this tool call. Never invent or alter the published subject argument.
                 The plan status does not decide whether a subject can be continued. A published
                 canContinue=true permits explicitly requested extra learning even when the period
@@ -415,7 +432,8 @@ public class ClaudeV1McpContractAdapter {
                 subject, explain briefly and offer only entries with canContinue=true. After a conflict,
                 refresh once and apply these same rules. Continue from the full context
                 returned by a successful subject switch, perform any goalVisualization render it
-                requires, and only then confirm the switch and continue without another confirmation.
+                requires, and only then confirm the switch and continue with its active goal, or with
+                the learner's choice among its frontier entries, without another confirmation.
 
                 Use the newest unitIntroduction.state to guide the opening. When the confirmed active goal
                 is the unit's orientationGoalId, introduce the unit by name, use its illustrated scene,
@@ -759,7 +777,8 @@ public class ClaudeV1McpContractAdapter {
                 ClaudeV1Contract.TOOL_RESUME_LEARNING_PLAN,
                 "Resume SkillPilot Learning Plan",
                 "Selects the authoritative next prerequisite-safe unmastered target across all current subjects when no "
-                        + "learning goal is active. The server chooses the date, plan, subject and goal. "
+                        + "learning goal is active. The server chooses the date, plan, subject and goal; when the learner "
+                        + "chooses (guidance.state=chooseGoal), a plain request to continue chooses this plan's next goal. "
                         + "Use with resumeAvailable=true; automatic continuation requires guidance.state=resume. "
                         + "For complete, blocked or unavailable, require an explicit learner request to continue "
                         + "learning, catch up or learn a subject. A specific subject "
@@ -1941,12 +1960,17 @@ public class ClaudeV1McpContractAdapter {
                 arguments,
                 ctx -> {
                     if (completionEnabled) requireRegularNavigation(coachToolFacade.getLearnerState(ctx.skillpilotId()));
+                    // With AutoPilot off the named subject becomes the learning focus and the learner chooses
+                    // its goal (Product Owner, 1 December 2026); an exam or unit assignment that binds the
+                    // subject keeps its own continuation.
+                    boolean learnerChooses = coachToolFacade.usesManualPlanSelection(ctx.skillpilotId());
                     final LearnerLearningPlanApi.TransitionResponse transition;
                     try {
-                        transition = coachToolFacade.switchLearningPlanSubject(
-                                ctx.skillpilotId(),
-                                ctx.communicationLocale(),
-                                subject);
+                        transition = learnerChooses
+                                ? coachToolFacade.switchLearningPlanSubject(
+                                        ctx.skillpilotId(), ctx.communicationLocale(), subject, true)
+                                : coachToolFacade.switchLearningPlanSubject(
+                                        ctx.skillpilotId(), ctx.communicationLocale(), subject);
                     } catch (ResponseStatusException exception) {
                         if (exception.getStatusCode().value() == 400) {
                             throw new ToolInputException(
@@ -1960,6 +1984,22 @@ public class ClaudeV1McpContractAdapter {
                         throw exception;
                     }
 
+                    if (learnerChooses && transition != null && transition.changed() && transition.state() != null
+                            && transition.activeGoalId() == null && activeGoal(transition.state()) == null) {
+                        long successorStateVersion = ctx.currentStateVersion();
+                        Map<String, Object> context = contextProjector.projectContext(
+                                ctx.skillpilotId(), successorStateVersion, ctx.communicationLocale());
+                        if (!Objects.equals(context.get("stateVersion"), successorStateVersion)
+                                || context.get("activeGoal") != null
+                                || !(context.get("frontier") instanceof List<?> choices) || choices.isEmpty()) {
+                            throw new ToolConflictException(
+                                    "The requested subject cannot be switched right now. Reload the SkillPilot context.");
+                        }
+                        Map<String, Object> response = successResponse(successorStateVersion);
+                        response.put("context", context);
+                        response.put("presentationInstruction", PLAN_SUBJECT_CHOICE_INSTRUCTION);
+                        return response;
+                    }
                     FrontierGoal switchedGoal = transition == null || transition.state() == null
                             ? null
                             : activeGoal(transition.state());
@@ -2086,8 +2126,10 @@ public class ClaudeV1McpContractAdapter {
 
                     String activatedGoalId;
                     try {
-                        activatedGoalId = coachToolFacade.activateOfferedGoal(
-                                ctx.skillpilotId(), new ActiveGoalRequest(goalId, redirect), currentState);
+                        activatedGoalId = offer.learnerChoosesFromPlan()
+                                ? activeGoalId(coachToolFacade.selectManualCoachPlanGoal(ctx.skillpilotId(), goalId))
+                                : coachToolFacade.activateOfferedGoal(
+                                        ctx.skillpilotId(), new ActiveGoalRequest(goalId, redirect), currentState);
                     } catch (ResponseStatusException e) {
                         if (e.getStatusCode().value() == 400) {
                             throw new ToolInputException(
@@ -2822,6 +2864,11 @@ public class ClaudeV1McpContractAdapter {
                     "The flashcard is not currently available for review. Reload the current practice state.");
         }
         return error;
+    }
+
+    private String activeGoalId(UnifiedLearnerStateResponse state) {
+        FrontierGoal goal = activeGoal(state);
+        return goal == null ? null : goal.id();
     }
 
     private FrontierGoal activeGoal(UnifiedLearnerStateResponse state) {

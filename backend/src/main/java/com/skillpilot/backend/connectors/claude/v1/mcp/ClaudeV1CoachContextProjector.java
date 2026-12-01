@@ -173,11 +173,12 @@ public class ClaudeV1CoachContextProjector {
             dailyPlan.put("guidance", Map.of("state", "unavailable", "instruction",
                     "The selected completion route owns navigation. Use only levelCompletion choices; do not resume the regular plan."));
         }
+        // Issue #230: one offer decides what the coach may start, here and in set_skillpilot_active_goal.
+        CoachGoalOffer offer = goalOffer(skillpilotId, projectedState, activeGoal, completionRoute,
+                suppressCompetingFrontier, language);
+        if (offer.learnerChoosesFromPlan()) dailyPlan = withLearnerPlanChoice(dailyPlan, offer);
         context.put("learningPlanToday", dailyPlan);
         boolean guidedPlan = Boolean.TRUE.equals(dailyPlan.get("followLearningPlans"));
-        // Issue #230: one offer decides what the coach may start, here and in set_skillpilot_active_goal.
-        CoachGoalOffer offer = CoachGoalOffer.of(projectedState, activeGoal, completionRoute, guidedPlan,
-                suppressCompetingFrontier);
         context.put("curriculum", projectCurriculum(projectedState.curriculum()));
         List<Map<String, Object>> learningContext = projectLearningContext(
                 coachToolFacade.getPersonalizationPlan(skillpilotId), language);
@@ -197,8 +198,9 @@ public class ClaudeV1CoachContextProjector {
         }
 
         // Generic focus/frontier choices are not today's assignment. In plan mode the
-        // backend's daily guidance is the next action; explicit navigation still has
-        // its dedicated tool, but finishing today must not look like a new goal picker.
+        // backend's daily guidance is the next action. The frontier stays published so that
+        // a goal the learner explicitly names can be selected (issue #230), but finishing
+        // today must not look like a new goal picker.
         if (guidedPlan && activeGoal == null) {
             Map<?, ?> guidance = (Map<?, ?>) dailyPlan.get("guidance");
             context.put("stateMachine", Map.of(
@@ -215,7 +217,8 @@ public class ClaudeV1CoachContextProjector {
                 && stateMachine.requiredAction() != null
                 && List.of("getFrontier", "setActiveGoal", "setScope").contains(stateMachine.requiredAction());
         if (focusedUnitOnly || (activeGoal != null && "atomic".equals(activeGoal.type()))) {
-            Set<String> publishedFrontierIds = Set.copyOf(offer.goalIds());
+            Set<String> publishedFrontierIds = offer.route() == CoachGoalOffer.Route.FRONTIER
+                    ? Set.copyOf(offer.goalIds()) : Set.of();
             Map<String, Object> activeContext = unitProjection.projectActiveGoalContext(skillpilotId, stateVersion, language,
                     projectedState.curriculum(), activeGoal, publishedFrontierIds,
                     !completionRoute && (!guidedPlan || activeGoal != null), guidedPlan, activeGoal != null && !isOrientationGoal(activeGoal)
@@ -261,7 +264,9 @@ public class ClaudeV1CoachContextProjector {
             }
         }
 
-        context.put("frontier", offer.frontierGoals().stream().map(this::formatGoal).toList());
+        context.put("frontier", offer.route() == CoachGoalOffer.Route.PLAN
+                ? offer.planChoices().stream().map(this::formatPlanChoice).toList()
+                : offer.frontierGoals().stream().map(this::formatGoal).toList());
 
         LearnerGoals goals = projectedState.goals();
         if (goals != null) {
@@ -284,12 +289,57 @@ public class ClaudeV1CoachContextProjector {
      */
     CoachGoalOffer goalOffer(String skillpilotId, UnifiedLearnerStateResponse rawState, String language) {
         UnifiedLearnerStateResponse projectedState = coachStateProjection.project(rawState, language);
-        if (projectedState == null) return CoachGoalOffer.of(null, null, true, false, false);
+        if (projectedState == null) return CoachGoalOffer.of(null, null, true, false, null);
         boolean completionRoute = CompletionRouteChoices.active(projectedState.levelCompletion());
         FrontierGoal activeGoal = completionRoute && !CompletionRouteChoices.CLAUDE.supported()
                 ? null : projectedState.activeGoal();
-        return CoachGoalOffer.of(projectedState, activeGoal, completionRoute,
-                !completionRoute && coachToolFacade.followsLearningPlans(skillpilotId), false);
+        return goalOffer(skillpilotId, projectedState, activeGoal, completionRoute, false, language);
+    }
+
+    private CoachGoalOffer goalOffer(String skillpilotId, UnifiedLearnerStateResponse projectedState,
+            FrontierGoal activeGoal, boolean completionRoute, boolean suppressCompetingFrontier, String language) {
+        return CoachGoalOffer.of(projectedState, activeGoal, completionRoute, suppressCompetingFrontier,
+                () -> coachToolFacade.getManualCoachPlanGoals(skillpilotId, language));
+    }
+
+    /** A plan choice names the goal and its subject; the order is the backend's, the plan's next goal first. */
+    private Map<String, Object> formatPlanChoice(com.skillpilot.backend.service.LearnerLearningPlanService.CoachPlanGoal choice) {
+        Map<String, Object> formatted = new LinkedHashMap<>();
+        formatted.put("id", choice.goalId());
+        formatted.put("title", choice.title());
+        if (choice.subject() != null) formatted.put("subject", safeSubjectLabel(choice.subject()));
+        return formatted;
+    }
+
+    /**
+     * With AutoPilot off the learner chooses while following plans (Product Owner, 1 December 2026):
+     * the frontier lists the plan choices, and a plain request to continue chooses the plan's next goal,
+     * which resume starts. Nothing starts without the learner's choice.
+     */
+    private Map<String, Object> withLearnerPlanChoice(Map<String, Object> dailyPlan, CoachGoalOffer offer) {
+        if (!Boolean.TRUE.equals(dailyPlan.get("followLearningPlans"))) return dailyPlan;
+        Map<String, Object> projected = new LinkedHashMap<>(dailyPlan);
+        // When every choice belongs to one subject, the learner is already in that subject: it is
+        // current, and a switch to it would change nothing.
+        List<String> choiceSubjects = offer.planChoices().stream()
+                .map(choice -> safeSubjectLabel(choice.subject())).distinct().toList();
+        if (choiceSubjects.size() == 1 && choiceSubjects.getFirst() != null
+                && dailyPlan.get("subjects") instanceof List<?> subjects) {
+            projected.put("subjects", subjects.stream().map(entry -> {
+                if (!(entry instanceof Map<?, ?> subject) || !choiceSubjects.getFirst().equals(subject.get("subject"))) {
+                    return entry;
+                }
+                Map<Object, Object> current = new LinkedHashMap<>(subject);
+                current.put("current", true);
+                current.put("canContinue", false);
+                return Map.copyOf(current);
+            }).toList());
+        }
+        Object guidance = dailyPlan.get("guidance");
+        if (guidance instanceof Map<?, ?> current && "resume".equals(current.get("state"))) {
+            projected.put("guidance", dailyPlanGuidance("chooseGoal"));
+        }
+        return Map.copyOf(projected);
     }
 
     /**
@@ -411,9 +461,18 @@ public class ClaudeV1CoachContextProjector {
                     + "request without new sufficient evidence needs no new exercise or write. If an answer "
                     + "also proves completion, save positive mastery first and then honor the pause.";
             case "resume" -> "For a normal learning start, resume the backend-selected due goal without asking "
-                    + "for confirmation. A clear subject request takes priority: use its exact published subject "
-                    + "with canContinue=true instead of a preliminary generic resume. For a status-only question "
-                    + "or pause, output 'text' verbatim without starting a goal.";
+                    + "for confirmation, unless the learner explicitly names another goal listed in frontier: then "
+                    + "select that goal with set_skillpilot_active_goal. A clear subject request takes priority: use "
+                    + "its exact published subject with canContinue=true instead of a preliminary generic resume. "
+                    + "For a status-only question or pause, output 'text' verbatim without starting a goal.";
+            case "chooseGoal" -> "The learner chooses the next goal. On a normal learning start or a request to "
+                    + "learn, present the frontier entries, the plan's next goal first, and wait for the learner's "
+                    + "choice; then call set_skillpilot_active_goal with exactly the chosen id. A plain request to "
+                    + "continue, such as 'weiter', chooses the plan's next goal: call resume_skillpilot_learning_plan "
+                    + "when resumeAvailable=true, without asking again. A clear subject request takes priority: "
+                    + "use its exact published subject with canContinue=true; it may return that subject's choices "
+                    + "without an active goal. For a status-only question or pause, output 'text' verbatim without "
+                    + "starting a goal.";
             case "complete" -> "Acknowledge only reached period targets named in the backend text. "
                     + "When reporting plan status, output 'text' verbatim and add no numbers, totals "
                     + "or overall judgement of your own; it already states any remaining backlog and whether the "
@@ -423,12 +482,14 @@ public class ClaudeV1CoachContextProjector {
                     + "resumeAvailable or canContinue capability without another confirmation. A fulfilled period "
                     + "target never revokes that capability. Learning plans prioritize work and never limit "
                     + "learning within the Personal Curriculum. Do not automatically resume, select future goals, "
-                    + "widen focus or redirect to the Web app. Remaining backlog is not required today; neither "
-                    + "the entire plan nor all backlog is necessarily finished.";
+                    + "widen focus or redirect to the Web app. Do not present frontier as a new assignment; a goal "
+                    + "the learner explicitly names from frontier may be selected. Remaining backlog is not required "
+                    + "today; neither the entire plan nor all backlog is necessarily finished.";
             case "blocked" -> "Do not claim the period is complete or automatically resume extra work. "
                     + "When reporting plan status, output 'text' verbatim and add no numbers of your own. "
                     + "An explicit learning request may still use published resumeAvailable or canContinue "
-                    + "capabilities for eligible personal targets; the plan prioritizes work and never limits learning. "
+                    + "capabilities for eligible personal targets, or a goal the learner names from frontier; the plan "
+                    + "prioritizes work and never limits learning. "
                     + "If no learning capability is available, explain the current prerequisite obstacle briefly. "
                     + "Any plan correction belongs to the teacher; do not make the learner repair it in the Web app.";
             case "paused" -> "Automatic plan guidance is off. Do not automatically resume a plan. "

@@ -10503,8 +10503,11 @@ public class LearnerService {
         boolean followingLearningPlans = effectivePlanFollowing(learner);
         List<LearnerLearningPlan> followedLearningPlans = currentFollowedLearningPlans(learner);
         boolean hasFollowedLearningPlans = !followedLearningPlans.isEmpty();
+        // The handoff after a passed goal starts the plan's next goal only with AutoPilot on; with it off
+        // the learner chooses, in every lane and in the Cockpit (Product Owner, 1 December 2026, #230).
         if (allowSideEffects
                 && hasFollowedLearningPlans
+                && Boolean.TRUE.equals(learner.getAutoPilot())
                 && sequentialAutopilotAnchorGoalId != null
                 && !sequentialAutopilotAnchorGoalId.isBlank()) {
             maybeAutoHandoffToLearningPlan(

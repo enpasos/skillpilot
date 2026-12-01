@@ -113,6 +113,30 @@ class ExamLearningScopeIntegrationTest {
         learners.setPlannedGoals(id(), Set.copyOf(MOTION_TOPICS));
     }
 
+    /** The handoff after a passed goal runs only with AutoPilot on (Product Owner, 1 December 2026, #230). */
+    private void enableAutoPilot() {
+        Learner current = learnerRepository.findById(id()).orElseThrow();
+        current.setAutoPilot(true);
+        learner = learnerRepository.saveAndFlush(current);
+    }
+
+    /** With AutoPilot off nothing starts after a passed goal, also under an exam scope; the learner chooses. */
+    @Test
+    void withAutopilotOffNoGoalStartsAfterAPassedGoalUnderAnExamScope() {
+        List<String> targets = selected(EXAM_ROOTS);
+        preparePriorKnowledgeAndReceivedUnitIntroductions(targets);
+        var prep = new LearnerLearningPlanApi.Block("prep", "learning", null, "Vorbereitung",
+                TODAY, TODAY, null, List.of(DIAGRAMS, UNIFORM), List.of(DIAGRAMS, UNIFORM), true);
+        activate(List.of(inactiveGeneralCourse(), prep, exam("exam", TODAY.plusDays(5), EXAM_ROOTS)));
+        var next = learners.setMastery(id(), new MasteryUpdateRequest(Map.of(DIAGRAMS, 1.0), DIAGRAMS));
+        assertThat(next.activeGoal()).isNull();
+        assertThat(learnerRepository.findById(id()).orElseThrow().getActiveGoalId()).isNull();
+        assertThat(storedFocus()).containsExactlyInAnyOrderElementsOf(targets);
+        // The exam keeps its own continuation: a request to continue starts the exam's next goal.
+        assertThat(plans.resumeExplicitly(id(), new LearnerLearningPlanApi.ReconcileRequest(TODAY)).activeGoalId())
+                .isEqualTo(UNIFORM);
+    }
+
     @AfterEach
     void restoreClocks() {
         ReflectionTestUtils.setField(plans, "clock", oldPlanClock);
@@ -301,6 +325,7 @@ class ExamLearningScopeIntegrationTest {
 
     @Test
     void automaticHandoffKeepsCompleteMultiRootExamFocusAndStopsAtTheDatedQuota() {
+        enableAutoPilot();
         List<String> targets = selected(EXAM_ROOTS);
         preparePriorKnowledgeAndReceivedUnitIntroductions(targets);
         var prep = new LearnerLearningPlanApi.Block("prep", "learning", null, "Vorbereitung",
@@ -317,6 +342,7 @@ class ExamLearningScopeIntegrationTest {
 
     @Test
     void datedPreparationReceivesItsOpeningWithoutCountingItOrLosingTheSelectedTargets() {
+        enableAutoPilot();
         var prep = new LearnerLearningPlanApi.Block("prep", "learning", null, "Datierte Vorbereitung",
                 TODAY, TODAY, null, List.of(DIAGRAMS, UNIFORM), List.of(DIAGRAMS, UNIFORM), true);
         var activated = activate(List.of(inactiveGeneralCourse(), prep,
@@ -429,6 +455,7 @@ class ExamLearningScopeIntegrationTest {
 
     @Test
     void weeklyAutomaticHandoffAfterTheFirstExamDateKeepsItsCompleteBoundScope() {
+        enableAutoPilot();
         List<String> first = List.of(DIAGRAMS, UNIFORM);
         List<String> scheduled = List.of(DIAGRAMS, UNIFORM, ACCELERATION);
         preparePriorKnowledgeAndReceivedUnitIntroductions(scheduled);

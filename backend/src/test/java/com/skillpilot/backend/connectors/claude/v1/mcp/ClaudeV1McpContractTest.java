@@ -713,7 +713,8 @@ class ClaudeV1McpContractTest {
         assertTrue(normalizedInstructions.contains(
                 "Answer a status-only question or respect a pause without starting a goal or exercise"));
         assertTrue(normalizedInstructions.contains(
-                "If current=true, continue that active goal without a switch write"));
+                "If current=true, stay in that subject without a switch write: continue its active goal or "
+                        + "offer its frontier choices"));
         assertTrue(normalizedInstructions.contains(
                 "only the tool argument must use the exact published label"));
         assertTrue(normalizedInstructions.contains(

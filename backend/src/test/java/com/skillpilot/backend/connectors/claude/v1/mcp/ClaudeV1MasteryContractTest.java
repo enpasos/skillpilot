@@ -682,6 +682,8 @@ class ClaudeV1MasteryContractTest {
         verify(coachToolFacade).showGoalVisualizationsInChat(learnerId);
         // Issue #85: the card step is one more read-only read of the context.
         verify(coachToolFacade).getCardStepFacts(learnerId, "de");
+        // Issue #230: without an active goal the offer reads the plan choices (read-only).
+        if (active == null) verify(coachToolFacade).getManualCoachPlanGoals(learnerId, "de");
         if (active != null && "orientation".equals(active.semanticKind())) {
             verify(coachToolFacade).getOrientationOutlook(learnerId, "de");
         }

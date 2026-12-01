@@ -18,6 +18,17 @@ visits. Autopilot determines only who chooses the next frontier goal. With it
 off the learner chooses in chat. With it on the backend chooses and the coach
 continues in chat. See the opening product decision in `AGENTS.md`.
 
+**The coach starts only what was offered (1 December 2026, issue #230).** One
+offer function (`ai/CoachGoalOffer`) publishes the Claude `frontier` and checks
+`set_skillpilot_active_goal` on the state the write already holds under the
+learner lock; anything else is a conflict before a write. Material-bound units
+(Hessian E.1 and its child) are focus choices. With a followed plan and
+AutoPilot off the learner chooses in chat on every path (plan's next goal
+first; plain "weiter" chooses it; a named subject leaves the goal open; no
+handoff after a passed goal, also in the Cockpit). With AutoPilot on, another
+reachable goal stays selectable on request. Claude first; ChatGPT follows,
+Gemini unchanged. See the decision near the top of `AGENTS.md`.
+
 **Card memorization (23 November 2026, issue #85).** Cards are not graph
 goals. A card enters the learner's box only when its understanding goals
 (card field `originGoalIds`) in the Personal Curriculum are passed or credited,

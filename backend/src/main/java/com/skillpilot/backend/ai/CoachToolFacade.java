@@ -295,13 +295,6 @@ public class CoachToolFacade {
         return requireLearningPlanService().getManualCoachPlanGoals(skillpilotId, locale);
     }
 
-    /** Whether the learner follows learning plans; read under the caller's learner lock. */
-    public boolean followsLearningPlans(String skillpilotId) {
-        learnerService.assertActiveLearnerRouteAccess(skillpilotId);
-        return com.skillpilot.backend.completion.CompletionNavigationPolicy.followsPlans(
-                learnerService.getLearner(skillpilotId));
-    }
-
     public boolean usesManualPlanSelection(String skillpilotId) {
         learnerService.assertActiveLearnerRouteAccess(skillpilotId);
         var learner = learnerService.getLearner(skillpilotId);

@@ -127,8 +127,7 @@ class ClaudeV1OfferBoundSelectionIntegrationTest {
         learnerService.setPreferences(learnerId, null, autoPilot, null, null, true);
         JsonNode plan = context();
         assertThat(plan.path("learningPlanToday").path("followLearningPlans").asBoolean()).isTrue();
-        // Until the learner chooses with a plan, plan mode offers no goal selection in chat.
-        assertThat(frontierIds(plan)).isEmpty();
+        assertThat(frontierIds(plan)).as("a followed plan never hides every choice").isNotEmpty();
         assertOfferAndWriteAgree(plan);
     }
 

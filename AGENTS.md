@@ -19,6 +19,42 @@ complete the assignment and, if desired, start eligible voluntary study.
 A required Cockpit handoff is a product gap even if it occurs only once.
 See the [learning workflow](docs/concept/runtime-workflows/learning-workflow.md#sec-learning-workflow).
 
+## Product decision of 1 December 2026: the coach starts only what was offered, and the learner chooses
+
+On **1 December 2026** the Product Owner decided issue
+[#230](https://github.com/enpasos/skillpilot/issues/230) (the coach could start
+learning steps the backend had not offered).
+
+- **Offer and write agree.** One provider-neutral function
+  (`ai/CoachGoalOffer`) decides which goals a coach may start: it publishes the
+  `frontier` of the Claude context and checks `set_skillpilot_active_goal` on
+  the coach state the write has already read under the learner lock. A goal
+  that is not offered is refused with a conflict before anything is written;
+  a unit opening the backend would start in place of the requested goal is a
+  conflict, not a substitute. One full coach state per selection. The domain
+  write `LearnerService.setActiveGoal` keeps its rules for every other caller
+  and returns the goal it activated. Transitions the backend starts itself
+  (AutoPilot, plan handoff, plan resume and subject switch, completion routes,
+  the return to a parked goal) keep their paths.
+- **Direct entry into a child unit is offered.** A unit whose opening is bound
+  by learning material (Hessian E.1 and its child unit, until the view declares
+  them) is a focus choice, like a declared unit.
+- **With a followed plan and AutoPilot off the learner chooses in chat** on
+  every path: the context lists the backend's plan choices with the plan's next
+  goal first; a plain "weiter" chooses the plan's next goal, which resume
+  starts; a named subject becomes the focus and leaves the goal open; after a
+  passed goal nothing starts by itself. The handoff after a passed goal runs only with
+  AutoPilot on, in every lane and in the Cockpit. Exam scopes and unit
+  assignments keep their own continuation.
+- **With AutoPilot on and a plan** an explicitly requested other reachable goal
+  stays selectable: plans prioritize work and never limit learning. The offer
+  keeps the reachable frontier; the guidance tells the coach to start the
+  plan's proposal unless the learner names another goal.
+
+Built for Claude. The ChatGPT lane follows in its own package (P5); Gemini is
+unchanged (strategy of 27 November 2026). The card step (no unit card practice
+or unit check while an exam or deck goal is active) is a separate package.
+
 ## Product decision on card memorization with learning units
 
 On **23 November 2026**, the Product Owner decided how memory cards work

@@ -157,6 +157,36 @@ class ClaudeV1HessianOfferBoundSelectionIntegrationTest {
         assertThat(learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(FALL_OPENING);
     }
 
+    /** Issue #216: a Mathematics opening under a Physics section is bound by the Mathematics exam. */
+    @Test
+    void aGoalBoundByAnotherSubjectsExamIsNotOfferedAndIsRefused() throws Exception {
+        String physicsOpening = "5c44b9ba-9b05-4774-95d5-073230d3fc4f";
+        String mathOpening = "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2";
+        String mathGoal = "2850e8f6-2330-50d3-a577-d519540d9924";
+        createLearner();
+        String section = configurePhysicsUnit(null, "SekII", "LK", "DE-SL", "physics-sl-unit-e", "LK");
+        Learner learner = learnerRepository.findById(learnerId).orElseThrow();
+        learner.setAutoPilot(true);
+        learnerRepository.saveAndFlush(learner);
+        LocalDate today = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        LocalDate monday = today.with(DayOfWeek.MONDAY);
+        var selected = learners.resolveLearningPlanGoalIds(learnerId, PHYSICS, List.of(section));
+        learningPlans.upsert(learnerId, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Einführungsphase", List.of(
+                new LearnerLearningPlanApi.Block("section", "learning", section, "Einführungsphase", monday,
+                        monday.plusDays(6), null, selected, List.of(section), true))), today);
+        learningPlans.upsert(learnerId, MATH, new LearnerLearningPlanApi.UpsertRequest(0L, "Mathematik mit Klausur", List.of(
+                new LearnerLearningPlanApi.Block("topic", "learning", mathGoal, "Mathematik", monday, monday.plusDays(4),
+                        null, List.of(mathGoal), List.of(mathGoal), true),
+                new LearnerLearningPlanApi.Block("exam", "milestone", null, "Klausur",
+                        null, null, monday.plusDays(10), null, List.of(mathGoal), true))), today);
+        followPlans();
+        newSession();
+        JsonNode context = context();
+        assertThat(frontierIds(context)).contains(physicsOpening).doesNotContain(mathOpening);
+        assertRefused(mathOpening);
+        published.assertEveryPublishedActionIsAccepted(context, navigation());
+    }
+
     /** A completion route owns navigation: no goal selection, its own choices are accepted. */
     @Test
     void aSelectionWhileACompletionRouteOwnsNavigationIsRefused() throws Exception {
@@ -185,6 +215,132 @@ class ClaudeV1HessianOfferBoundSelectionIntegrationTest {
         assertThat(frontierIds(context)).isEmpty();
         assertRefused(preparation);
         published.assertEveryPublishedActionIsAccepted(context, null);
+    }
+
+    /** Finding 5, AutoPilot off: the learner chooses on every path (Product Owner, 1 December 2026). */
+    @Test
+    void withAPlanAndAutopilotOffTheLearnerChoosesOnEveryPath() throws Exception {
+        planLearner(false);
+        newSession();
+        JsonNode entry = context();
+        JsonNode plan = entry.path("learningPlanToday");
+        assertThat(plan.path("guidance").path("state").asText()).isEqualTo("chooseGoal");
+        assertThat(plan.path("resumeAvailable").asBoolean()).isTrue();
+        List<String> choices = frontierIds(entry);
+        List<String> backendChoices = learningPlans.getManualCoachPlanGoals(learnerId, "de").orElseThrow().stream()
+                .map(LearnerLearningPlanService.CoachPlanGoal::goalId).toList();
+        assertThat(choices).hasSizeGreaterThan(1).isEqualTo(backendChoices);
+        // The plan's next goal is shown first: it is what a plain request to continue starts.
+        JsonNode wouldResume = json(published.callAndRollBack(ClaudeV1Contract.TOOL_RESUME_LEARNING_PLAN,
+                Map.of("expectedStateVersion", version())));
+        assertThat(wouldResume.path("context").path("activeGoal").path("id").asText()).isEqualTo(choices.getFirst());
+        published.assertEveryPublishedActionIsAccepted(entry, null);
+        for (String goal : List.of(RETIRED_EXAM, UNKNOWN, PHYSICS)) assertRefused(goal);
+
+        // The context: the learner picks the second choice.
+        String picked = choices.get(1);
+        successful(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, writeArgs(Map.of("goalId", picked)));
+        assertThat(activeGoalId()).isEqualTo(picked);
+
+        // After a passed goal nothing starts by itself; the choices are offered again.
+        if (ordinaryGoal(picked)) {
+            Map<String, Object> mastery = successful(ClaudeV1Contract.TOOL_SET_MASTERY, writeArgs(Map.of("goalId", picked)));
+            assertThat(activeGoalId()).isNull();
+            JsonNode successor = mapper.valueToTree(mastery.get("context"));
+            assertThat(successor.path("activeGoal").isObject()).isFalse();
+            assertThat(frontierIds(successor)).isNotEmpty().doesNotContain(picked);
+        } else {
+            Learner learner = learnerRepository.findById(learnerId).orElseThrow();
+            learner.setActiveGoalId(null);
+            learnerRepository.saveAndFlush(learner);
+        }
+
+        // "weiter": resume starts the plan's next goal.
+        JsonNode next = context();
+        assertThat(next.path("learningPlanToday").path("resumeAvailable").asBoolean()).isTrue();
+        Map<String, Object> resumed = successful(ClaudeV1Contract.TOOL_RESUME_LEARNING_PLAN, writeArgs(Map.of()));
+        String resumedGoal = mapper.valueToTree(resumed.get("context")).path("activeGoal").path("id").asText();
+        assertThat(resumedGoal).isNotBlank().isEqualTo(activeGoalId()).isNotEqualTo(picked);
+
+        // A named subject becomes the focus and leaves the goal open.
+        JsonNode beforeSwitch = context();
+        String otherSubject = StreamSupport.stream(beforeSwitch.path("learningPlanToday").path("subjects").spliterator(), false)
+                .filter(subject -> subject.path("canContinue").asBoolean() && !subject.path("current").asBoolean())
+                .map(subject -> subject.path("subject").asText()).findFirst().orElseThrow();
+        Map<String, Object> switched = successful(ClaudeV1Contract.TOOL_SWITCH_LEARNING_PLAN_SUBJECT,
+                writeArgs(Map.of("subject", otherSubject)));
+        assertThat(switched.get("presentationInstruction")).isEqualTo(ClaudeV1McpContractAdapter.PLAN_SUBJECT_CHOICE_INSTRUCTION);
+        JsonNode subjectChoices = mapper.valueToTree(switched.get("context"));
+        assertThat(subjectChoices.path("activeGoal").isObject()).isFalse();
+        assertThat(activeGoalId()).isNull();
+        JsonNode afterSwitch = context();
+        assertThat(frontierIds(afterSwitch)).isNotEmpty().isEqualTo(frontierIds(subjectChoices));
+        assertThat(StreamSupport.stream(afterSwitch.path("frontier").spliterator(), false)
+                .map(choice -> choice.path("subject").asText()).distinct().toList()).containsExactly(otherSubject);
+        // The chosen subject is current: a second switch to it would change nothing and is not offered.
+        assertThat(StreamSupport.stream(afterSwitch.path("learningPlanToday").path("subjects").spliterator(), false)
+                .filter(subject -> otherSubject.equals(subject.path("subject").asText()))
+                .map(subject -> subject.path("canContinue").asBoolean()).toList()).containsExactly(false);
+        published.assertEveryPublishedActionIsAccepted(afterSwitch, null);
+        String mathChoice = frontierIds(afterSwitch).getFirst();
+        successful(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, writeArgs(Map.of("goalId", mathChoice)));
+        assertThat(activeGoalId()).isEqualTo(mathChoice);
+    }
+
+    /** Finding 5, AutoPilot on: the backend chooses, and another reachable goal stays selectable on request. */
+    @Test
+    void withAPlanAndAutopilotOnTheBackendChoosesAndAnotherReachableGoalStaysSelectable() throws Exception {
+        planLearner(true);
+        newSession();
+        JsonNode entry = context();
+        assertThat(entry.path("learningPlanToday").path("guidance").path("state").asText()).isEqualTo("resume");
+        assertThat(frontierIds(entry)).isNotEmpty();
+        published.assertEveryPublishedActionIsAccepted(entry, null);
+
+        Map<String, Object> resumed = successful(ClaudeV1Contract.TOOL_RESUME_LEARNING_PLAN, writeArgs(Map.of()));
+        String chosen = mapper.valueToTree(resumed.get("context")).path("activeGoal").path("id").asText();
+        assertThat(chosen).isNotBlank().isEqualTo(activeGoalId());
+        if (ordinaryGoal(chosen)) {
+            successful(ClaudeV1Contract.TOOL_SET_MASTERY, writeArgs(Map.of("goalId", chosen)));
+            assertThat(activeGoalId()).as("the handoff after a passed goal runs with AutoPilot on")
+                    .isNotNull().isNotEqualTo(chosen);
+        }
+    }
+
+    private boolean ordinaryGoal(String goalId) {
+        var definition = landscapeDefinitions.getGoalDefinition(goalId);
+        return definition != null && definition.getExamData() == null && !"memory".equals(definition.getNodeKind());
+    }
+
+    private void planLearner(boolean autoPilot) throws Exception {
+        createLearner();
+        String section = configurePhysicsUnit("G9", "SekII", "GK", "DE-HE", "physics-e1-motion", "GK");
+        Learner learner = learnerRepository.findById(learnerId).orElseThrow();
+        learner.setAutoPilot(autoPilot);
+        learnerRepository.saveAndFlush(learner);
+        LocalDate today = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        LocalDate monday = today.with(DayOfWeek.MONDAY);
+        var selected = learners.resolveLearningPlanGoalIds(learnerId, PHYSICS, List.of(section));
+        var graph = new CompletionProfileCompiler().normalizePrerequisites(
+                learners.getLearningPlanCompletionContext(learnerId).canonicalGoals());
+        var prior = new HashSet<String>();
+        for (String goal : selected) prior.addAll(graph.transitivePrerequisites(goal));
+        prior.removeAll(selected);
+        prior.addAll(List.of(MOTION_OPENING, FALL_OPENING));
+        Learner masteredBy = learnerRepository.findById(learnerId).orElseThrow();
+        masteryRepository.saveAllAndFlush(prior.stream().map(id -> new Mastery(masteredBy, id, 1.0)).toList());
+        learningPlans.upsert(learnerId, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Abschnitt", List.of(
+                new LearnerLearningPlanApi.Block("section", "learning", section, "Abschnitt", monday,
+                        monday.plusDays(6), null, selected, List.of(section), true))), today);
+        followPlans();
+    }
+
+    private void followPlans() {
+        transactions.executeWithoutResult(status -> {
+            Learner following = learnerRepository.findById(learnerId).orElseThrow();
+            following.setFollowLearningPlans(true);
+            learnerRepository.saveAndFlush(following);
+        });
     }
 
     /** Refused before anything is written: revision, active goal, focus and parked entry stay. */

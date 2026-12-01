@@ -1611,6 +1611,19 @@ class ClaudeV1CompletionRouteIntegrationTest {
                     ? successful(ClaudeV1Contract.TOOL_RESUME_LEARNING_PLAN, writeArgs("resume-future-plan", prior, Map.of()))
                     : successful(ClaudeV1Contract.TOOL_SWITCH_LEARNING_PLAN_SUBJECT,
                             writeArgs("explicit-math", prior, Map.of("subject", math.get("subject"))));
+            if (!useGenericResume) {
+                // AutoPilot is off: the named subject becomes the focus and the learner chooses its goal,
+                // the plan's next goal first (Product Owner, 1 December 2026, issue #230).
+                var choices = map(result, "context");
+                assertThat(choices.get("activeGoal")).isNull();
+                assertThat(learners.getLearner(learnerId).getActiveGoalId()).isNull();
+                assertThat(((List<?>) choices.get("frontier")).stream()
+                        .map(choice -> String.valueOf(((Map<?, ?>) choice).get("id"))).toList())
+                        .startsWith(mathGoal.id());
+                result = successful(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL,
+                        writeArgs("chosen-math", version(), Map.of("goalId", mathGoal.id())));
+                result.put("context", context());
+            }
             assertThat(map(map(result, "context"), "activeGoal")).containsEntry("id", mathGoal.id());
             assertThat(learners.getLearner(learnerId).getActiveGoalId()).isEqualTo(mathGoal.id());
             assertThat(examPasses.findForGoals(learnerId, parts)).hasSize("completed".equals(assignmentState) ? 4 : 0);
@@ -2150,14 +2163,19 @@ class ClaudeV1CompletionRouteIntegrationTest {
                 .containsEntry("evaluable", false);
         var subject = ((List<?>) status.get("subjects")).stream().map(Map.class::cast)
                 .filter(entry -> entry.get("subject").toString().startsWith("Physik")).findFirst().orElseThrow();
-        assertThat(subject.get("canContinue")).isEqualTo(true);
+        // AutoPilot is off: the learner already sees the goals of Physics to choose from, so Physics is
+        // current and needs no switch (Product Owner, 1 December 2026, issue #230).
+        assertThat(subject.get("current")).isEqualTo(true);
+        assertThat(subject.get("canContinue")).isEqualTo(false);
         assertThat(subject.get("evaluable")).isEqualTo(false);
+        List<?> choices = (List<?>) context().get("frontier");
+        assertThat(choices).isNotEmpty();
 
-        // The explicit continuation of the coach picks a goal of the Personal Curriculum.
+        // The explicit continuation of the coach starts the first choice, a goal of the Personal Curriculum.
         var resumed = successful(ClaudeV1Contract.TOOL_RESUME_LEARNING_PLAN,
                 writeArgs("resume-" + cause, version(), Map.of()));
         String active = learners.getLearner(learnerId).getActiveGoalId();
-        assertThat(active).isNotNull();
+        assertThat(active).isNotNull().isEqualTo(((Map<?, ?>) choices.getFirst()).get("id"));
         assertThat(map(map(resumed, "context"), "activeGoal")).containsEntry("id", active);
         assertThat(learners.getPlanningScope(learnerId, physics).scopeAtomicGoalIds()).contains(active);
         assertThat(learningPlans.getPlan(learnerId, physics, today).stale()).isTrue();
@@ -2232,11 +2250,23 @@ class ClaudeV1CompletionRouteIntegrationTest {
         assertThat(mathEntry.get("evaluable")).isEqualTo(true);
         assertThat(physicsEntry.get("evaluable")).isEqualTo(false);
         // The learner may name Physics with and without AutoPilot (Product Owner, 26 November
-        // 2026), and the published switch starts a goal there.
-        assertThat(physicsEntry.get("canContinue")).isEqualTo(true);
-        successful(ClaudeV1Contract.TOOL_SWITCH_LEARNING_PLAN_SUBJECT,
-                writeArgs("explicit-physics", version(), Map.of("subject", physicsEntry.get("subject"))));
-        assertThat(learners.getLearner(learnerId).getActiveGoalId()).isEqualTo(physicsOpen.getFirst());
+        // 2026). With AutoPilot the published switch starts a goal there.
+        if (autoPilot) {
+            assertThat(physicsEntry.get("canContinue")).isEqualTo(true);
+            successful(ClaudeV1Contract.TOOL_SWITCH_LEARNING_PLAN_SUBJECT,
+                    writeArgs("explicit-physics", version(), Map.of("subject", physicsEntry.get("subject"))));
+            assertThat(learners.getLearner(learnerId).getActiveGoalId()).isEqualTo(physicsOpen.getFirst());
+            return;
+        }
+        // Without AutoPilot the learner already sees the goals of Physics to choose from, so Physics is
+        // current, and the chosen goal starts (Product Owner, 1 December 2026, issue #230).
+        assertThat(physicsEntry.get("current")).isEqualTo(true);
+        List<String> choices = ((List<?>) context().get("frontier")).stream()
+                .map(choice -> String.valueOf(((Map<?, ?>) choice).get("id"))).toList();
+        assertThat(choices).isNotEmpty().isSubsetOf(physicsOpen);
+        successful(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL,
+                writeArgs("chosen-physics", version(), Map.of("goalId", choices.getFirst())));
+        assertThat(learners.getLearner(learnerId).getActiveGoalId()).isEqualTo(choices.getFirst());
     }
 
     // Product Owner, 26 November 2026: during an exam that can be evaluated, a subject the learner
@@ -2285,6 +2315,24 @@ class ClaudeV1CompletionRouteIntegrationTest {
         var physicsEntry = subjects.stream().filter(entry -> entry.get("subject").toString().startsWith("Physik"))
                 .findFirst().orElseThrow();
         assertThat(mathEntry.get("evaluable")).isEqualTo(true);
+        if (!autoPilot) {
+            // Without AutoPilot the learner already sees the goals of Physics, the subject of the stored
+            // focus, to choose from: Physics is current and needs no switch, "continue" still leads to
+            // the exam (Product Owner, 1 December 2026, issue #230).
+            assertThat(physicsEntry.get("current")).isEqualTo(true);
+            List<String> choices = ((List<?>) context().get("frontier")).stream()
+                    .map(choice -> String.valueOf(((Map<?, ?>) choice).get("id"))).toList();
+            assertThat(choices).isNotEmpty().startsWith(physicsOpen.getFirst());
+            if (action.equals("resume")) {
+                successful(ClaudeV1Contract.TOOL_RESUME_LEARNING_PLAN, writeArgs("resume-exam", version(), Map.of()));
+                assertThat(learners.getLearner(learnerId).getActiveGoalId()).as("continue leads to the exam").isEqualTo(mathGoal);
+            } else {
+                successful(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL,
+                        writeArgs("chosen-physics", version(), Map.of("goalId", choices.getFirst())));
+                assertThat(learners.getLearner(learnerId).getActiveGoalId()).isEqualTo(physicsOpen.getFirst());
+            }
+            return;
+        }
         assertThat(physicsEntry.get("canContinue")).as("the named subject is published").isEqualTo(true);
         if (action.equals("resume")) {
             successful(ClaudeV1Contract.TOOL_RESUME_LEARNING_PLAN, writeArgs("resume-exam", version(), Map.of()));
@@ -2551,7 +2599,8 @@ class ClaudeV1CompletionRouteIntegrationTest {
             if (openings.equals("parentPassed")) passed.add(MOTION_OPENING);
             if (openings.equals("childPassed")) passed.add(FALL_OPENING);
             masteryRepository.saveAllAndFlush(passed.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
-            learners.setPreferences(learnerId, null, false, true, null, true);
+            // The handoff after a passed goal runs only with AutoPilot on (Product Owner, 1 December 2026).
+            learners.setPreferences(learnerId, null, true, true, null, true);
             learners.setPlannedGoals(learnerId, java.util.Set.of(magnet));
             learners.setActiveGoal(learnerId, anchor);
             var originalFocus = focus.findByLearner_SkillpilotId(learnerId).stream().map(PlannedGoal::getGoalId).toList();
@@ -3177,7 +3226,8 @@ class ClaudeV1CompletionRouteIntegrationTest {
             finished.addAll(current);
             finished.removeAll(List.of(open, moved));
             masteryRepository.saveAllAndFlush(finished.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
-            learners.setPreferences(learnerId, null, false, true, null, true);
+            // The handoff after a passed goal runs only with AutoPilot on (Product Owner, 1 December 2026).
+            learners.setPreferences(learnerId, null, true, true, null, true);
 
             var first = learningPlans.reconcile(learnerId, new LearnerLearningPlanApi.ReconcileRequest(today));
             assertThat(first.activeGoalId()).isEqualTo(open);
@@ -3223,7 +3273,8 @@ class ClaudeV1CompletionRouteIntegrationTest {
             finished.removeAll(List.of(fallLog, diagram, MOTION_OPENING));
             finished.add(FALL_OPENING);
             masteryRepository.saveAllAndFlush(finished.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
-            learners.setPreferences(learnerId, null, false, true, null, true);
+            // The handoff after a passed goal runs only with AutoPilot on (Product Owner, 1 December 2026).
+            learners.setPreferences(learnerId, null, true, true, null, true);
             learners.setPlannedGoals(learnerId, java.util.Set.of(child));
             learners.setActiveGoal(learnerId, fallLog);
             // The selection sees the goal directly, the stored focus asks for the parent opening.

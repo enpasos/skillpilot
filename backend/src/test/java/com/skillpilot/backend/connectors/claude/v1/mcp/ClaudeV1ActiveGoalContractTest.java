@@ -145,6 +145,34 @@ class ClaudeV1ActiveGoalContractTest {
         verify(coachToolFacade, times(1)).getLearnerState(learnerId);
     }
 
+    /** With a plan and AutoPilot off the plan choices are the offer; a choice starts through the plan transition. */
+    @Test
+    void aPlanChoiceStartsThroughThePlanTransitionAndAnythingElseIsRefused() throws Exception {
+        stubCanonicalActiveGoal(null);
+        String choice = "plan-choice";
+        when(coachToolFacade.getManualCoachPlanGoals(eq(learnerId), any())).thenReturn(java.util.Optional.of(List.of(
+                new com.skillpilot.backend.service.LearnerLearningPlanService.CoachPlanGoal(choice, "Plan goal", "Physik"))));
+        when(coachToolFacade.selectManualCoachPlanGoal(learnerId, choice)).thenAnswer(invocation -> {
+            Learner learner = learnerRepository.findById(learnerId).orElseThrow();
+            learner.setCoachStateRevision(learner.getCoachStateRevision() + 1);
+            learnerRepository.save(learner);
+            return learnerState(choice);
+        });
+
+        McpSchema.CallToolResult frontierGoal = callActiveGoal(NEXT_GOAL_ID, false, UUID.randomUUID().toString());
+        assertThat(frontierGoal.isError()).isTrue();
+        assertThat(payload(frontierGoal)).containsEntry("errorCode", "CONFLICT");
+        assertThat(currentStateVersion()).isEqualTo(INITIAL_STATE_VERSION);
+
+        McpSchema.CallToolResult chosen = callActiveGoal(choice, false, UUID.randomUUID().toString());
+        assertThat(chosen.isError()).isFalse();
+        assertThat(payload(chosen)).containsEntry("activatedGoalId", choice).containsEntry("redirectApplied", false);
+        assertThat(currentStateVersion()).isEqualTo(INITIAL_STATE_VERSION + 1);
+        verify(coachToolFacade, times(1)).selectManualCoachPlanGoal(learnerId, choice);
+        verify(coachToolFacade, never()).setActiveGoal(eq(learnerId), any(ActiveGoalRequest.class));
+        verify(coachToolFacade, never()).activateOfferedGoal(eq(learnerId), any(ActiveGoalRequest.class), any());
+    }
+
     @Test
     void explicitRedirectReportsTheActivatedAndDisplacedGoalsTruthfully() throws Exception {
         stubCanonicalActiveGoal(CURRENT_GOAL_ID);
