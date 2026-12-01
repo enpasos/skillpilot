@@ -21,6 +21,22 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 1. Dezember 2026, 05:42 MEZ – Einheiten in Sichten: Kompositionssicht 1.4
+
+Der Product Owner hat am 30. November 2026 entschieden, dass Einheiten zum hessischen Kurs gehören und die Ziele gemeinsam bleiben (Entscheidung 1 in #285). Dieses Paket baut den Vertrag dafür: Eine Sicht erklärt eine Einheit auf einem `structure`-Knoten mit `learningUnit {promise, promiseEn, revision}`, die Wurzel nennt `learningUnitCoverage`. Alles andere wird aus der Sicht gelesen, nichts doppelt gespeichert. Noch erklärt keine hessische Sicht eine Einheit; das folgt mit den 13 Einheiten des Physikpiloten E.1 bis E.3.
+
+**Was gebaut ist.**
+- **Eine Projektion für alle Leser:** `compositionViewUnits.ts` macht aus einer Sicht das Kursmodell, wie der Kurs Lineare Algebra es aus `programUnits` liest; der unveränderte Einheitenvalidator (E1 bis E4, R1, R3, R4, `LU-E2`) prüft es je Sicht, je zusammengeführtem GK/LK-Paar und je gespeicherter Erweiterungswahl.
+- **Vier Regeln** in `validate:composition-views` und beim Laden im Backend (CPV-012 bis CPV-017): zusammenhängend, ein Einstieg als erstes Kind, ein Platz je Ziel, eine Familie je Fach und Land.
+- **Lernkarte, Baum und Reihenfolgebericht** lesen die erklärten Einheiten; das Backend (`DeclaredCourseUnits`) liest die Sicht als zweite Quelle, der Coach bekommt den erklärten Einstieg.
+- **Ablehnungen nach Entscheidung 2:** Pakete, das DPK, FWU-OWL (beide Rückleser), das Stufenplanwerkzeug und der Sichteneditor lehnen Format 1.4 sichtbar ab.
+
+**Verhaltensänderungen.** GK- und LK-Sichten, deren Einheiten sich widersprechen, werden beim Zusammenführen abgelehnt statt still verdoppelt. Die Einstiegsprüfung des Backends läuft im Repository-Modus; der Paketmodus lehnt 1.4 ohnehin ab.
+
+**Nachweise.** Gebaut von Opus. Codex hat dreimal unabhängig geprüft: erst „überarbeiten“, dann zweimal „mit Änderungen übernehmen“; alle Befunde sind geschlossen bis auf einen Randfall, der nur in künstlichen Beispielen auftritt: Vorbereitungen, die nur in einer Erweiterung liegen, beim Zusammenführen von GK und LK in dieser Erweiterung halten ([Issue #288](https://github.com/enpasos/skillpilot/issues/288)). Alle 380 bisherigen Karten und Bäume sind bytegleich, die 387 Sichten des Katalogs haben 0 Fehler.
+
+**Integration offen.** [PR #292](https://github.com/enpasos/skillpilot/pull/292).
+
 ## 30. November 2026, 23:53 MEZ – Hessen auf das Niveau des Kurses: Entscheidungen und zielweise gelesene W1-Belege
 
 Der Product Owner will Hessen Mathematik und Physik „in jeder Hinsicht“ auf das Niveau des Kurses Lineare Algebra bringen und hat am 30. November 2026 um etwa 22:45 MEZ alle offenen Punkte freigegeben. Fable 5.2 hat die Lücke gemessen: Der Kurs hat 21 erklärte Einheiten, die alle 189 Ziele besitzen; Hessen hat drei kanonische Einheiten mit 13 Zielen, die Karte zeigt davon eine; gebraucht werden etwa 260 Einheiten mit etwa 250 Einstiegen.
