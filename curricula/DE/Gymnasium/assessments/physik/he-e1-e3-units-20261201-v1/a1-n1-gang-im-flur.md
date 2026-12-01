@@ -1,12 +1,16 @@
 # Prüfungsaufgabe: Lenas Gang im Flur
 
 Closing task N1 of the Hessian E.1 child structure "Gleichförmige Bewegung" (`physics-e1-uniform-motion`), drafted
-by builder slice A1 on 30 November 2026 as a candidate; not released, not reviewed. It covers by weight
-`ce431132-dfc4-42c2-aff6-bd72035190f8` (Bewegungen messen und im t-s-Diagramm darstellen, 6 BE),
-`971beafa-6ba5-4c82-ac8b-7ebf66eec3dd` (Gleichförmige Bewegung und Geschwindigkeit, 5 BE) and
-`bf8517a9-142b-5789-826a-767f3b277998` (Durchschnitts- und Momentangeschwindigkeit unterscheiden, 9 BE). It
-requires `bf8517a9`, whose prerequisite closure holds the other two goals. Pass mark 17 of 20 (85 %). The record
-is under `curricula/DE/Gymnasium/quality/learning-units/physics-he-e1-e3-units-20261201-v1/`.
+by builder slice A1 on 30 November 2026 and revised on 1 December 2026 after the independent review (revision 2); a
+candidate, not released. It covers by weight `ce431132-dfc4-42c2-aff6-bd72035190f8` (Bewegungen messen und im
+t-s-Diagramm darstellen, 6 BE), `971beafa-6ba5-4c82-ac8b-7ebf66eec3dd` (Gleichförmige Bewegung und Geschwindigkeit,
+5 BE) and `bf8517a9-142b-5789-826a-767f3b277998` (Durchschnitts- und Momentangeschwindigkeit unterscheiden, 9 BE).
+The claim for `ce431132` is narrowed to the representation and evaluation of a supplied position-time record with its
+resolution; the own recording of a motion is a home investigation of the learning phase and is not credited here, so
+the task offers no own-recording route any more. It requires `bf8517a9`, whose prerequisite closure holds the other two
+goals. Pass mark 17 of 20 (85 %). Revision 2 adds the common marking rules on visible working, cross references and
+follow-on errors. The record is under
+`curricula/DE/Gymnasium/quality/learning-units/physics-he-e1-e3-units-20261201-v1/`.
 
 ## n1-gang-im-flur
 
@@ -40,14 +44,12 @@ Zusätzlich wurde zwischen Bild 150 und Bild 180 jedes dritte Bild abgelesen:
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
 | Ablesung in cm | 50 | 51 | 52 | 55 | 60 | 65 | 72 | 79 | 88 | 99 | 110 |
 
-Eigene Aufnahme: In den Teilen 1 und 2 darfst du statt Lenas Aufnahme eine eigene auswerten. Lege dazu ein Maßband in einem freien Flur aus, stelle ein Handy fest neben die Strecke und lass dich filmen oder filme eine andere Person: etwa eine Sekunde stehen, losgehen, zügig geradeaus gehen, anhalten, kurz stehen und langsam ein Stück zurückgehen. Lies in jedem 15. Bild die Lage eines Punktes am Gürtel ab und notiere die Bildrate deines Handys. Die Teile 3 bis 7 beziehen sich immer auf Lenas Aufnahme.
-
 Hilfsmittel: Taschenrechner, Lineal, Millimeterpapier oder ein digitales Zeichenwerkzeug. Im Chat genügt für ein Diagramm ein Foto deiner Zeichnung oder eine Beschreibung mit Achsen, Einheiten, Skala und Punkten. Gib Ergebnisse mit Einheit an und begründe in ein bis zwei Sätzen, die sich auf die Messwerte oder das Diagramm beziehen.
 
 Ab 17 von 20 BE ist die Prüfung bestanden.
 
 1. Lege eine Messwerttabelle mit den Spalten Zeit in s und Ort in cm an. Setze $t = 0$ beim ersten abgelesenen Bild und zeige an einem Bild, wie du die Zeit aus der Bildnummer berechnest. Lege fest, wo der Ort null liegt und welche Richtung positiv ist. Gib an, wie genau Ort und Zeit in deiner Tabelle bekannt sind, und begründe beides mit der Art der Messung. (3 BE)
-2. Zeichne das $t$-$s$-Diagramm mit allen Punkten deiner Tabelle. Lies daraus ab, in welchen Zeitabschnitten Lena steht, in welchen sie sich in positive und in welchen in negative Richtung bewegt und wo sie schneller oder langsamer wird. Lenas Punkt steht bei $t = 0$, $t = 0{,}5\,\mathrm s$ und $t = 1{,}0\,\mathrm s$ über $50\,\mathrm{cm}$, $51\,\mathrm{cm}$ und $50\,\mathrm{cm}$. Entscheide mit der Ablesegenauigkeit, ob sich Lena in dieser Zeit bewegt; prüfe bei einer eigenen Aufnahme ebenso eine deiner Ruhephasen. (3 BE)
+2. Zeichne das $t$-$s$-Diagramm mit allen Punkten deiner Tabelle. Lies daraus ab, in welchen Zeitabschnitten Lena steht, in welchen sie sich in positive und in welchen in negative Richtung bewegt und wo sie schneller oder langsamer wird. Lenas Punkt steht bei $t = 0$, $t = 0{,}5\,\mathrm s$ und $t = 1{,}0\,\mathrm s$ über $50\,\mathrm{cm}$, $51\,\mathrm{cm}$ und $50\,\mathrm{cm}$. Entscheide mit der Ablesegenauigkeit, ob sich Lena in dieser Zeit bewegt. (3 BE)
 3. Zeige an den Messwerten, dass Lena von $t = 2{,}0\,\mathrm s$ bis $t = 4{,}0\,\mathrm s$ und von $t = 6{,}5\,\mathrm s$ bis $t = 8{,}0\,\mathrm s$ gleichförmig geht, und berücksichtige dabei die Ablesegenauigkeit. Gib an, wie die Geschwindigkeit einer gleichförmigen Bewegung definiert ist und was ihr Vorzeichen bedeutet. Bestimme für beide Abschnitte die Geschwindigkeit und ihren Betrag. (3 BE)
 4. Tom geht zur selben Zeit in einem parallelen Flur, sein Maßband ist genauso ausgerichtet. Bei $t = 2{,}0\,\mathrm s$ steht sein Punkt über $200\,\mathrm{cm}$, bei $t = 3{,}0\,\mathrm s$ über $320\,\mathrm{cm}$ und bei $t = 4{,}0\,\mathrm s$ über $440\,\mathrm{cm}$. Lena sagt: „Tom war in dieser Zeit schneller als ich, denn im $t$-$s$-Diagramm liegt seine Gerade über meiner.“ Beurteile Lenas Aussage. (2 BE)
 5. Bestimme Lenas Durchschnittsgeschwindigkeit in den Zeitintervallen von $1{,}0\,\mathrm s$ bis $2{,}0\,\mathrm s$, von $0$ bis $8{,}0\,\mathrm s$ und von $4{,}0\,\mathrm s$ bis $7{,}0\,\mathrm s$. Gib für jedes Intervall an, welcher Strecke im $t$-$s$-Diagramm der Wert als Steigung entspricht. Erkläre, wie die Durchschnittsgeschwindigkeit im letzten Intervall null sein kann, obwohl Lena in dieser Zeit gegangen ist. (3 BE)
@@ -78,11 +80,17 @@ Die zusätzlichen Ablesungen gehören zu $t = 1{,}0\,\mathrm s$, $1{,}1\,\mathrm
 
 ### Bewertung
 
-Jede Zeile des Rasters vergibt ihre BE einzeln: (a), (b) und (c) zählen je 1 BE, und eine BE gibt es nur, wenn alle in ihrer Teilleistung genannten Bestandteile vorliegen. Eine Leistung zählt dort, wo sie in der Bearbeitung sichtbar ist, auch unter einem anderen Teil; dieselbe Leistung wird nicht zweimal gewertet. Ein Rechen- oder Abschreibfehler kostet nur die BE der Teilleistung, in der er entsteht; wer mit dem falschen Wert folgerichtig weiterarbeitet, verliert dafür keine weitere BE.
+Jede Zeile des Rasters vergibt ihre BE einzeln: (a), (b) und (c) zählen je 1 BE, und eine BE gibt es nur, wenn alle in ihrer Teilleistung genannten Bestandteile vorliegen.
+
+**Sichtbarer Rechenweg.** Ein Wert, der berechnet werden muss, zählt nur, wenn nachvollziehbar ist, wie er entsteht. Das ist der Fall, wenn die verwendete Beziehung mit eingesetzten Werten oder ein Zwischenschritt dasteht, oder wenn der Wert in einem einzigen Rechenschritt aus Werten folgt, die in der Aufgabe oder vorher in der Bearbeitung stehen, und eindeutig ist, aus welchen (etwa die Beschleunigung aus der Resultierenden und der Masse desselben Abschnitts). Ein Ergebnis, das mehrere Rechenschritte braucht oder aus verschiedenen Werten gebildet sein kann, braucht den Ansatz; ohne ihn erhält es die BE nicht, auch wenn es stimmt. Werte aus der Aufgabe und Werte, die die lernende Person vorher sichtbar bestimmt hat, dürfen ohne Wiederholung weiterverwendet werden. Hat die Bearbeitung die Beziehung für eine Art von Wert schon sichtbar aufgestellt oder an einem Beispiel vorgerechnet, zählen weitere Werte derselben Art ohne erneuten Ansatz. Eine Prüfung oder ein Nachweis mit Zahlen braucht die einzelnen Beiträge; das bloße Hinschreiben des erwarteten Ergebnisses ist keine Prüfung.
+
+**Begründungen und Querverweise.** Verlangt ein Kriterium eine Begründung oder einen Bezug, etwa auf die Messgenauigkeit, muss er bei der Frage des Kriteriums stehen oder an einer anderen Stelle, die erkennbar dieselbe Frage beantwortet. Ein ausdrücklicher Verweis wie „wie in Teil 2 gezeigt“ zählt, wenn die Stelle, auf die er verweist, das Verlangte für genau diese Frage enthält. Eine Aussage, die an anderer Stelle eine andere Frage beantwortet, ersetzt die fehlende Begründung nicht. Arbeit, die nur behauptet und nicht gezeigt wird, etwa „Tabelle vollständig“ oder „wie in der Lösung“, zählt nicht. Ein Diagramm zählt als beigefügtes Foto oder als Beschreibung mit Achsen, Einheiten, Skala und Punkten. Derselbe Nachweis zählt in einem Kriterium nur einmal.
+
+**Folgefehler.** Ein Rechen-, Ablese- oder Abschreibfehler kostet nur die BE des Kriteriums, in dem er entsteht. Folgefehler kosten keine weiteren Punkte: Wer mit dem falschen Wert folgerichtig und mit richtigem Vorgehen weiterarbeitet, erhält die folgenden BE. Ein fachlicher Fehler, etwa ein falsches Gesetz oder ein falscher Begriff, ist kein Rechenfehler; die Kriterien, die gerade dieses Gesetz oder diesen Begriff verlangen, erhalten keine BE.
 
 Keine BE kosten: eigene Worte statt der Fachwörter, wenn klar ist, was gemeint ist; Werte in $\mathrm{m/s}$ statt $\mathrm{cm/s}$ oder umgekehrt; sinnvoll gerundete Werte; eine Tangentensteigung zwischen $0{,}50\,\mathrm{m/s}$ und $0{,}70\,\mathrm{m/s}$; ein Diagramm als Foto oder als Beschreibung mit Achsen, Einheiten, Skala und Punkten; ein anderer Zeitnullpunkt oder eine andere positive Richtung, wenn die Bearbeitung durchgehend dazu passt.
 
-Bei einer eigenen Aufnahme werden die Teile 1 und 2 mit denselben Teilleistungen an den eigenen Daten bewertet: Zeiten aus Bildnummern und eigener Bildrate, eigene Ablesegenauigkeit, eigene Ruhephasen und Richtungen. Fehlt in der eigenen Aufnahme eine Ruhephase oder der Rückweg, ist die betreffende Teilleistung in Teil 2 nicht erbracht.
+Für diese Aufgabe gilt außerdem: In der Zeitspalte der Tabelle genügt der gleichbleibende Schritt, etwa „0; 0,5; …; 8,0“, wenn alle Orte einzeln dastehen. Ein Urteil über Ruhe oder Gleichförmigkeit braucht den Bezug auf die Ablesegenauigkeit bei genau dieser Frage.
 
 | Schritt | BE | Kriterium |
 | --- | ---: | --- |
