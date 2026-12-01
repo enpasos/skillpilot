@@ -1,5 +1,6 @@
 package com.skillpilot.backend.connectors.claude.v1.mcp;
 
+import com.skillpilot.backend.ai.CoachGoalOffer;
 import com.skillpilot.backend.ai.ExamAttemptGuidance;
 import com.skillpilot.backend.completion.CompletionRouteChoices;
 import com.skillpilot.backend.ai.CoachStateProjection;
@@ -28,7 +29,6 @@ import java.util.List;
 import java.util.Map;
 import java.util.Objects;
 import java.util.Set;
-import java.util.stream.Collectors;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Component;
@@ -175,6 +175,9 @@ public class ClaudeV1CoachContextProjector {
         }
         context.put("learningPlanToday", dailyPlan);
         boolean guidedPlan = Boolean.TRUE.equals(dailyPlan.get("followLearningPlans"));
+        // Issue #230: one offer decides what the coach may start, here and in set_skillpilot_active_goal.
+        CoachGoalOffer offer = CoachGoalOffer.of(projectedState, activeGoal, completionRoute, guidedPlan,
+                suppressCompetingFrontier);
         context.put("curriculum", projectCurriculum(projectedState.curriculum()));
         List<Map<String, Object>> learningContext = projectLearningContext(
                 coachToolFacade.getPersonalizationPlan(skillpilotId), language);
@@ -212,12 +215,7 @@ public class ClaudeV1CoachContextProjector {
                 && stateMachine.requiredAction() != null
                 && List.of("getFrontier", "setActiveGoal", "setScope").contains(stateMachine.requiredAction());
         if (focusedUnitOnly || (activeGoal != null && "atomic".equals(activeGoal.type()))) {
-            Set<String> publishedFrontierIds = projectedState.frontier() == null || guidedPlan || completionRoute
-                    || suppressCompetingFrontier ? Set.of()
-                    : projectedState.frontier().stream().filter(Objects::nonNull)
-                            .filter(goal -> "atomic".equals(goal.type()))
-                            .filter(goal -> activeGoal == null || !Objects.equals(goal.id(), activeGoal.id()))
-                            .map(FrontierGoal::id).collect(Collectors.toUnmodifiableSet());
+            Set<String> publishedFrontierIds = Set.copyOf(offer.goalIds());
             Map<String, Object> activeContext = unitProjection.projectActiveGoalContext(skillpilotId, stateVersion, language,
                     projectedState.curriculum(), activeGoal, publishedFrontierIds,
                     !completionRoute && (!guidedPlan || activeGoal != null), guidedPlan, activeGoal != null && !isOrientationGoal(activeGoal)
@@ -263,16 +261,7 @@ public class ClaudeV1CoachContextProjector {
             }
         }
 
-        List<FrontierGoal> frontier = projectedState.frontier();
-        String activeGoalId = activeGoal == null ? null : activeGoal.id();
-        context.put("frontier", frontier == null || guidedPlan || completionRoute
-                || (suppressCompetingFrontier && activeGoalId != null)
-                ? List.of()
-                : frontier.stream()
-                        .filter(Objects::nonNull)
-                        .filter(goal -> !Objects.equals(activeGoalId, goal.id()))
-                        .map(this::formatGoal)
-                        .toList());
+        context.put("frontier", offer.frontierGoals().stream().map(this::formatGoal).toList());
 
         LearnerGoals goals = projectedState.goals();
         if (goals != null) {
@@ -287,6 +276,20 @@ public class ClaudeV1CoachContextProjector {
 
     Map<String, Object> projectCardStep(SrsCardStepFacts facts, long stateVersion) {
         return CoachUnitProjection.projectCardStep(facts, stateVersion);
+    }
+
+    /**
+     * The offer of a fresh context at the state that a write tool has already read under the learner
+     * lock: what {@code frontier} would publish now (issue #230). It reads no further coach state.
+     */
+    CoachGoalOffer goalOffer(String skillpilotId, UnifiedLearnerStateResponse rawState, String language) {
+        UnifiedLearnerStateResponse projectedState = coachStateProjection.project(rawState, language);
+        if (projectedState == null) return CoachGoalOffer.of(null, null, true, false, false);
+        boolean completionRoute = CompletionRouteChoices.active(projectedState.levelCompletion());
+        FrontierGoal activeGoal = completionRoute && !CompletionRouteChoices.CLAUDE.supported()
+                ? null : projectedState.activeGoal();
+        return CoachGoalOffer.of(projectedState, activeGoal, completionRoute,
+                !completionRoute && coachToolFacade.followsLearningPlans(skillpilotId), false);
     }
 
     /**

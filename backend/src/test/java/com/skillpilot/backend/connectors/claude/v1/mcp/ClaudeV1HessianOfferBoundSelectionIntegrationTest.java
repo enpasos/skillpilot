@@ -80,13 +80,38 @@ class ClaudeV1HessianOfferBoundSelectionIntegrationTest {
     @Autowired TransactionTemplate transactions;
     private String learnerId;
     private String session;
+    private ClaudeV1PublishedActions published;
 
     @AfterEach void clearAuthentication() { SecurityContextHolder.clearContext(); }
 
-    /** Finding 2: the child unit is a focus choice, and choosing it starts the child's own opening. */
+    /** Finding 1: E.1 focused, both openings done, no plans. The write accepts exactly the offer. */
+    @Test
+    void hessianE1StartsExactlyWhatItOffers() throws Exception {
+        createLearner();
+        String section = configurePhysicsUnit("G9", "SekII", "GK", "DE-HE", "physics-e1-motion", null);
+        learners.setPreferences(learnerId, null, false, false);
+        Learner learner = learnerRepository.findById(learnerId).orElseThrow();
+        masteryRepository.saveAllAndFlush(List.of(new Mastery(learner, MOTION_OPENING, 1.0), new Mastery(learner, FALL_OPENING, 1.0)));
+        newSession();
+        JsonNode entry = context();
+        List<String> offered = frontierIds(entry);
+        assertThat(offered).isNotEmpty().doesNotContain(MEASUREMENT_ERRORS);
+        published.assertEveryPublishedActionIsAccepted(entry, navigation());
+
+        Set<String> candidates = new LinkedHashSet<>(learners.getUncompactedRichFrontier(learnerId).stream()
+                .filter(goal -> "atomic".equals(goal.type())).map(FrontierGoal::id).toList());
+        candidates.addAll(learners.resolveLearningPlanGoalIds(learnerId, PHYSICS, List.of(section)));
+        // A cluster, a passed opening, a retired exam and an id outside the Personal Curriculum.
+        candidates.addAll(List.of(MEASUREMENT_ERRORS, PHYSICS, MOTION_OPENING, RETIRED_EXAM, UNKNOWN));
+        candidates.removeAll(offered);
+        assertThat(candidates).contains(MEASUREMENT_ERRORS);
+        for (String goal : candidates) assertRefused(goal);
+    }
+
+    /** Finding 2: the child unit is a focus choice; under the parent its opening is not offered and is refused. */
     @ParameterizedTest
     @CsvSource({"G8,GK", "G8,LK", "G9,GK", "G9,LK"})
-    void theChildUnitIsAFocusChoiceAndItsOpeningStartsThere(String duration, String course) throws Exception {
+    void theChildUnitIsAFocusChoiceAndItsOpeningStartsOnlyThere(String duration, String course) throws Exception {
         createLearner();
         String parent = configurePhysicsUnit(duration, "SekII", course, "DE-HE", "physics-e1-motion", null);
         String child = parent.replace(":structure:physics-e1-motion", ":structure:physics-e1-accelerated-and-free-fall");
@@ -97,6 +122,8 @@ class ClaudeV1HessianOfferBoundSelectionIntegrationTest {
         JsonNode navigation = navigation();
         assertThat(StreamSupport.stream(navigation.spliterator(), false)
                 .map(option -> ids(option.path("goalIds"))).toList()).contains(List.of(child));
+        published.assertEveryPublishedActionIsAccepted(entry, navigation);
+        assertRefused(FALL_OPENING);
         assertThat(learners.getPlannedGoals(learnerId)).containsExactly(parent);
 
         successful(ClaudeV1Contract.TOOL_SET_FOCUS, writeArgs(Map.of("goalIds", List.of(child))));
@@ -106,6 +133,74 @@ class ClaudeV1HessianOfferBoundSelectionIntegrationTest {
         assertThat(learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(FALL_OPENING);
         assertThat(learners.getPlannedGoals(learnerId)).containsExactly(child);
         assertThat(learners.getMastery(learnerId)).doesNotContainKey(MOTION_OPENING);
+    }
+
+    /** Finding 3: a stored, hidden Physics opening is not offered while only Mathematics is focused. */
+    @Test
+    void aStoredHiddenOpeningOfAnotherSubjectIsRefused() throws Exception {
+        createLearner();
+        configurePhysicsUnit("G9", "SekII", "GK", "DE-HE", "physics-e1-motion", "GK");
+        learners.setPreferences(learnerId, null, false, false);
+        FrontierGoal mathFocus = learners.getScopeNavigationOptions(learnerId).stream()
+                .filter(option -> String.valueOf(option.title()).contains("Mathemati")).findFirst().orElseThrow();
+        learners.setPlannedGoals(learnerId, Set.copyOf(mathFocus.selectionGoalIds()));
+        Learner learner = learnerRepository.findById(learnerId).orElseThrow();
+        learner.setActiveGoalId(FALL_OPENING);
+        learner.setLearningState(LearningState.TEACHING);
+        learnerRepository.saveAndFlush(learner);
+        newSession();
+        JsonNode shown = context();
+        assertThat(shown.path("activeGoal").isObject()).isFalse();
+        assertThat(frontierIds(shown)).doesNotContain(FALL_OPENING);
+        assertRefused(FALL_OPENING);
+        assertThat(learners.getPlannedGoals(learnerId)).containsExactlyInAnyOrderElementsOf(mathFocus.selectionGoalIds());
+        assertThat(learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(FALL_OPENING);
+    }
+
+    /** A completion route owns navigation: no goal selection, its own choices are accepted. */
+    @Test
+    void aSelectionWhileACompletionRouteOwnsNavigationIsRefused() throws Exception {
+        String preparation = "3016ec37-1c2e-47db-83f5-e767923bc97e";
+        Learner learner = new Learner();
+        learnerId = "hessian-offer-route-" + UUID.randomUUID();
+        learner.setSkillpilotId(learnerId);
+        learner.setSelectedCurriculum(ROOT);
+        learner.setStrictMode(true);
+        learner.setAutoPilot(false);
+        learner.setPersonalCurriculum(mapper.writeValueAsString(Map.of(
+                ROOT, Map.of("selected", true, "filterId", "DE-HE", "stage", "CrossStage", "durationModel", "G9"),
+                MATH, Map.of("selected", true, "filterId", "GK+LK"),
+                "__skillpilot_stage_scope_sek1__", Map.of("selected", true),
+                "__skillpilot_stage_scope_sek2__", Map.of("selected", true),
+                "__skillpilotPersonalizationFlow", Map.of("rootLandscapeId", ROOT,
+                        "completedOptionIds", List.of(), "migrationCompleted", true))));
+        learner = learnerRepository.saveAndFlush(learner);
+        learners.setPlannedGoals(learnerId, Set.of(preparation));
+        learners.chooseLevelCompletion(learnerId, new LevelCompletionActionRequest(
+                "selectProfile", "automatic:personal-curriculum", null, null,
+                learnerRepository.findById(learnerId).orElseThrow().getCoachStateRevision()));
+        newSession();
+        JsonNode context = context();
+        assertThat(context.path("levelCompletion").isObject()).isTrue();
+        assertThat(frontierIds(context)).isEmpty();
+        assertRefused(preparation);
+        published.assertEveryPublishedActionIsAccepted(context, null);
+    }
+
+    /** Refused before anything is written: revision, active goal, focus and parked entry stay. */
+    private void assertRefused(String goalId) throws Exception {
+        Learner before = learnerRepository.findById(learnerId).orElseThrow();
+        List<String> focus = learners.getPlannedGoals(learnerId);
+        // redirect=true passes the check for a visible active goal, so the refusal is the offer's.
+        Map<String, Object> arguments = new LinkedHashMap<>(Map.of("goalId", goalId, "redirect", true));
+        McpSchema.CallToolResult result = call(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, writeArgs(arguments));
+        assertThat(result.isError()).as("%s must be refused, got %s", goalId, result.content()).isTrue();
+        assertThat(json(result).path("errorCode").asText()).as("refusal of %s", goalId).isEqualTo("CONFLICT");
+        Learner after = learnerRepository.findById(learnerId).orElseThrow();
+        assertThat(after.getCoachStateRevision()).isEqualTo(before.getCoachStateRevision());
+        assertThat(after.getActiveGoalId()).isEqualTo(before.getActiveGoalId());
+        assertThat(after.getPendingUnitEntry()).isEqualTo(before.getPendingUnitEntry());
+        assertThat(learners.getPlannedGoals(learnerId)).isEqualTo(focus);
     }
 
     private void createLearner() throws Exception {
@@ -155,6 +250,7 @@ class ClaudeV1HessianOfferBoundSelectionIntegrationTest {
         SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(session, "unused", List.of(
                 new SimpleGrantedAuthority("SCOPE_" + ClaudeV1Contract.SCOPE_READ),
                 new SimpleGrantedAuthority("SCOPE_" + ClaudeV1Contract.SCOPE_WRITE))));
+        published = new ClaudeV1PublishedActions(mapper, transactions, this::call);
         JsonNode pending = context().path("completionContract").path("receiptCapability");
         if (pending.isTextual()) {
             successful(ClaudeV1CompletionContractRegistry.TOOL_CONFIRM, Map.of("receiptCapability", pending.asText()));

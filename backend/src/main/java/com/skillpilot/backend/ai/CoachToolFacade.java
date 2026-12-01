@@ -295,6 +295,13 @@ public class CoachToolFacade {
         return requireLearningPlanService().getManualCoachPlanGoals(skillpilotId, locale);
     }
 
+    /** Whether the learner follows learning plans; read under the caller's learner lock. */
+    public boolean followsLearningPlans(String skillpilotId) {
+        learnerService.assertActiveLearnerRouteAccess(skillpilotId);
+        return com.skillpilot.backend.completion.CompletionNavigationPolicy.followsPlans(
+                learnerService.getLearner(skillpilotId));
+    }
+
     public boolean usesManualPlanSelection(String skillpilotId) {
         learnerService.assertActiveLearnerRouteAccess(skillpilotId);
         var learner = learnerService.getLearner(skillpilotId);
@@ -581,8 +588,27 @@ public class CoachToolFacade {
     public UnifiedLearnerStateResponse setActiveGoal(String skillpilotId, ActiveGoalRequest request) {
         learnerService.assertWritableLearningSession(skillpilotId);
         requireOrdinaryNavigation(skillpilotId);
-        UnifiedLearnerStateResponse state = learnerService.getCoachLearnerState(skillpilotId);
-        String requiredAction = state.stateMachine() != null ? state.stateMachine().requiredAction() : null;
+        requireActiveGoalSelection(learnerService.getCoachLearnerState(skillpilotId), request);
+        learnerService.setActiveGoal(skillpilotId, request.goalId());
+        return learnerService.getCoachLearnerState(skillpilotId);
+    }
+
+    /**
+     * Activates a goal that the adapter has already checked against its offer, on the coach state
+     * the adapter read under the learner lock (issue #230). Neither reads that state again nor
+     * computes a successor state: it returns the goal that is active afterwards, which differs from
+     * the requested goal when the backend started a unit opening in its place.
+     */
+    public String activateOfferedGoal(String skillpilotId, ActiveGoalRequest request,
+            UnifiedLearnerStateResponse lockedState) {
+        learnerService.assertWritableLearningSession(skillpilotId);
+        requireOrdinaryNavigation(skillpilotId);
+        requireActiveGoalSelection(lockedState, request);
+        return learnerService.activateGoal(skillpilotId, request.goalId());
+    }
+
+    private void requireActiveGoalSelection(UnifiedLearnerStateResponse state, ActiveGoalRequest request) {
+        String requiredAction = state != null && state.stateMachine() != null ? state.stateMachine().requiredAction() : null;
         boolean redirect = Boolean.TRUE.equals(request.redirect());
         FrontierGoal currentActiveGoal = activeGoal(state);
         boolean confirmsCurrentActiveGoal = currentActiveGoal != null
@@ -601,8 +627,6 @@ public class CoachToolFacade {
                         "Required action is " + requiredAction + ". Follow stateMachine.requiredAction.");
             }
         }
-        learnerService.setActiveGoal(skillpilotId, request.goalId());
-        return learnerService.getCoachLearnerState(skillpilotId);
     }
 
     public MasteryResult setMastery(String skillpilotId, MasteryUpdateRequest request) {

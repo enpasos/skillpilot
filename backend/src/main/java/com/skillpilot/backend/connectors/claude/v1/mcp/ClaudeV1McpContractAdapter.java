@@ -4,6 +4,7 @@ import com.skillpilot.backend.completion.CompletionRouteChoices;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.skillpilot.backend.ai.CoachGoalOffer;
 import com.skillpilot.backend.ai.CoachToolFacade;
 import com.skillpilot.backend.ai.ConversationLanguageGuidance;
 import com.skillpilot.backend.ai.ExamAttemptGuidance;
@@ -2072,10 +2073,21 @@ public class ClaudeV1McpContractAdapter {
                                         + "explicitly asks to leave it, then retry with redirect enabled.");
                     }
 
-                    UnifiedLearnerStateResponse updatedState;
+                    // Issue #230: only a goal that a fresh context at this state offers starts, checked on the
+                    // state read above under the learner lock and before anything is written. The same
+                    // function publishes the context's frontier.
+                    CoachGoalOffer offer = contextProjector.goalOffer(
+                            ctx.skillpilotId(), currentState, ctx.communicationLocale());
+                    if (!offer.offers(goalId)) {
+                        throw new ToolConflictException(
+                                "The requested learning goal is not offered in the current state. Reload the "
+                                        + "SkillPilot context and choose one of its published goals.");
+                    }
+
+                    String activatedGoalId;
                     try {
-                        updatedState = coachToolFacade.setActiveGoal(
-                                ctx.skillpilotId(), new ActiveGoalRequest(goalId, redirect));
+                        activatedGoalId = coachToolFacade.activateOfferedGoal(
+                                ctx.skillpilotId(), new ActiveGoalRequest(goalId, redirect), currentState);
                     } catch (ResponseStatusException e) {
                         if (e.getStatusCode().value() == 400) {
                             throw new ToolInputException(
@@ -2089,15 +2101,17 @@ public class ClaudeV1McpContractAdapter {
                         throw e;
                     }
 
-                    FrontierGoal activatedGoal = updatedState == null ? null : updatedState.activeGoal();
-                    if (activatedGoal == null || !goalId.equals(activatedGoal.id())) {
-                        throw new IllegalStateException(
-                                "The canonical active-goal operation returned an inconsistent result.");
+                    // The backend may start a unit opening in place of the requested goal. That is not the
+                    // offered step: the transaction rolls back and the coach reloads the offer.
+                    if (!goalId.equals(activatedGoalId)) {
+                        throw new ToolConflictException(
+                                "The requested learning goal cannot be started directly in the current state. "
+                                        + "Reload the SkillPilot context and follow its current action.");
                     }
 
                     boolean redirectApplied = displacedGoalId != null;
                     Map<String, Object> activation = new LinkedHashMap<>();
-                    activation.put("activatedGoalId", activatedGoal.id());
+                    activation.put("activatedGoalId", activatedGoalId);
                     activation.put("redirectApplied", redirectApplied);
                     if (redirectApplied) {
                         activation.put("displacedGoalId", displacedGoalId);

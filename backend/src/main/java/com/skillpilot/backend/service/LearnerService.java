@@ -11931,6 +11931,16 @@ public class LearnerService {
 
     @Transactional
     public void setActiveGoal(String skillpilotId, String goalId) {
+        activateGoal(skillpilotId, goalId);
+    }
+
+    /**
+     * The domain write of {@link #setActiveGoal}, returning the goal that is active afterwards: the
+     * requested goal, or the unit opening that guided entry starts in its place. A caller that must
+     * start exactly the offered goal compares the two (issue #230).
+     */
+    @Transactional
+    public String activateGoal(String skillpilotId, String goalId) {
         Learner learner = learnerRepository.findBySkillpilotIdForUpdate(skillpilotId)
                 .orElseThrow(() -> new ResponseStatusException(NOT_FOUND, "Learner not found"));
         assertWritableLearningSession(learner);
@@ -12056,13 +12066,14 @@ public class LearnerService {
         String currentActiveGoalId = learner.getActiveGoalId();
         if (currentActiveGoalId != null && !currentActiveGoalId.isBlank() && currentActiveGoalId.equals(effectiveGoalId)
                 && !unitFocusChanged && Objects.equals(previousPendingEntry, learner.getPendingUnitEntry())) {
-            return;
+            return effectiveGoalId;
         }
 
         learner.setActiveGoalId(effectiveGoalId);
         learner.setLearningState(LearningState.TEACHING);
         advanceCoachStateRevision(learner);
         eventPublisher.publishEvent(new LearnerStateChangedEvent(this, skillpilotId, "ACTIVE_GOAL_UPDATE"));
+        return effectiveGoalId;
     }
 
     /**
