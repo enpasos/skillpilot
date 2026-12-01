@@ -1425,7 +1425,11 @@ public class ClaudeV1McpContractAdapter {
                     ClaudeV1ErrorCode.CAPABILITY_MISMATCH,
                     ClaudeV1Contract.TOOL_SET_MASTERY.equals(toolName)
                             ? "Reload the active exam task and get its evaluation again before grading and saving."
-                            : "The supplied capability is missing, expired or does not belong to this context.");
+                            : ClaudeV1Contract.TOOL_GET_VERIFIED_RECALL_ANSWERS.equals(toolName)
+                                    || ClaudeV1Contract.TOOL_RECORD_VERIFIED_RECALL_RESULTS.equals(toolName)
+                                    ? "This recall batch ended with a change of the learner state. Reload the "
+                                            + "context and continue from it."
+                                    : "The supplied capability is missing, expired or does not belong to this context.");
         } catch (ClaudeV1LearningSessionException e) {
             ClaudeV1ErrorCode code = e.reason() == ClaudeV1LearningSessionException.Reason.EXPIRED
                     ? ClaudeV1ErrorCode.SESSION_EXPIRED
@@ -1697,6 +1701,9 @@ public class ClaudeV1McpContractAdapter {
             }
             // Issue #85: outside an active memory goal the server starts the unit check of the learner's
             // current card context; it chooses the deck goal and the batch.
+            // TODO(#230): remove the empty unit-check call (practiceScopeId == null here) only after a Claude
+            // plugin release whose references/verified-recall.md tells the coach to copy cardStep.checkAction's
+            // arguments; the published skill still says to supply no goal, subset, count or order.
             return startUnitCheck(connectionId, ctx.skillpilotId(), ctx.stateVersion(), language, practiceScopeId);
         }).value();
     }

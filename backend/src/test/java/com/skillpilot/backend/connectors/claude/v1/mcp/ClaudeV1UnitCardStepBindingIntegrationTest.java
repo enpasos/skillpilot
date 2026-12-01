@@ -160,12 +160,12 @@ class ClaudeV1UnitCardStepBindingIntegrationTest {
     }
 
     /**
-     * A batch issued before the exam keeps its unit: the service still answers and grades it. Through MCP
-     * every recall batch stays bound to the revision it was issued at, so the exam's activation ends it
-     * there and the coach reloads.
+     * A batch issued before the exam: through MCP it ends with the exam's activation, because every
+     * recall batch is bound to the revision it was issued at, and the error tells the coach to reload.
+     * The service still answers and grades it within its unit.
      */
     @Test
-    void aBatchIssuedBeforeTheExamKeepsItsUnit() throws Exception {
+    void throughMcpTheExamEndsAnIssuedBatchWhileTheServiceStillAcceptsItWithinItsUnit() throws Exception {
         startPartBoundary();
         JsonNode offer = context();
         Map<String, Object> check = checkArguments(offer);
@@ -176,8 +176,11 @@ class ClaudeV1UnitCardStepBindingIntegrationTest {
         assertThat(claim.practiceScopeId()).isEqualTo(scope);
 
         activatePublished(offer, EXAM);
-        assertThat(errorCode(call(ClaudeV1Contract.TOOL_GET_VERIFIED_RECALL_ANSWERS,
-                Map.of("batchCapability", batch.path("batchCapability").asText())))).isEqualTo("CAPABILITY_MISMATCH");
+        McpSchema.CallToolResult ended = call(ClaudeV1Contract.TOOL_GET_VERIFIED_RECALL_ANSWERS,
+                Map.of("batchCapability", batch.path("batchCapability").asText()));
+        assertThat(errorCode(ended)).isEqualTo("CAPABILITY_MISMATCH");
+        assertThat(json(ended).path("message").asText())
+                .contains("ended with a change of the learner state", "Reload the context and continue from it");
 
         Instant issuedAt = claim.issuedAt();
         var answers = learnerService.getVerifiedRecallAnswersBatch(learnerId, "en", new VerifiedRecallBatchAnswerRequest(

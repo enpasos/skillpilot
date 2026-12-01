@@ -3000,25 +3000,28 @@ Interpretation:
   identifiers only, never card text.
 * Unit card check. `start_skillpilot_verified_recall` with the arguments of
   `cardStep.checkAction` starts the check of exactly that unit at that
-  revision: a changed revision is `STALE_STATE`, another unit `CONFLICT`. Both
-  lanes start it through one shared start
-  (`CoachUnitProjection.startUnitCheck`); in Claude an empty call still starts
-  the check published at the current revision for one release. Product Owner,
-  1 December 2026: no unit card check and no unit flashcard practice starts
-  while an exam or a deck goal is the active goal (the service refuses both
-  with `CONFLICT`); an empty call with an active deck goal checks that deck as
-  before. The server chooses the deck goal and the batch; the batch and
-  grading capabilities carry the unit, so the answer and result calls need no
-  new arguments, and the service still answers and grades an issued batch
-  within its unit after a change of context, an exam included. Each lane binds
-  a batch to the revision it was issued at, so after any state change the
-  coach reloads. Results are written per card. The deck goal's mastery stays
-  derived and no other goal's mastery is written. The learner's active goal
-  does not change, and the result returns to it. The coach proposes the check
-  only when `proposeCheck` is true (every released, not yet verified card of
-  the context has at least two successful practice reviews); the learner's
-  explicit request is not blocked by that rule. With an active deck goal,
-  Verified Recall covers all released, not yet verified cards of the deck.
+  revision, in both lanes through one shared start
+  (`CoachUnitProjection.startUnitCheck`); another unit is `CONFLICT`. A
+  changed revision is `STALE_STATE` in Claude and a state-version conflict
+  with one reload in ChatGPT. An empty call still starts the check published
+  at the current revision: in Claude for one release, until a plugin release
+  tells the coach to copy the arguments; in ChatGPT without any revision check
+  (unchanged, open for package P5). Product Owner, 1 December 2026: no unit
+  card check and no unit flashcard practice starts while an exam or a deck
+  goal is the active goal (the service refuses both with `CONFLICT`); an empty
+  call with an active deck goal checks that deck as before. The server chooses
+  the deck goal and the batch; the batch and grading capabilities carry the
+  unit, so the answer and result calls need no new arguments, and the service
+  still answers and grades an issued batch within its unit after a change of
+  context, an exam included. Each lane binds a batch to the revision it was
+  issued at, so after any state change the coach reloads. Results are written
+  per card. The deck goal's mastery stays derived and no other goal's mastery
+  is written. The learner's active goal does not change, and the result
+  returns to it. The coach proposes the check only when `proposeCheck` is true
+  (every released, not yet verified card of the context has at least two
+  successful practice reviews); the learner's explicit request is not blocked
+  by that rule. With an active deck goal, Verified Recall covers all released,
+  not yet verified cards of the deck.
 * Verified Recall status `waiting` also means that every released card of the
   scope is verified while other cards are still locked or outside the unit.
   The Claude, Gemini and OpenAI texts distinguish this from the same-day block

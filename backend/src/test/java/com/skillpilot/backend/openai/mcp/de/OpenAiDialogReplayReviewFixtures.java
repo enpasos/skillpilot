@@ -237,7 +237,9 @@ final class OpenAiDialogReplayReviewFixtures {
             when(fixture.coachTools.startMemoryPractice(eq(learner), eq("de"), any())).thenAnswer(invocation -> {
                 // Like the service both lanes share (issue #230): unit practice only in the current card context.
                 com.skillpilot.backend.api.MemoryPracticeStartRequest request = invocation.getArgument(2);
-                if (request.practiceScopeId() != null && !request.practiceScopeId().equals(cardStep().practiceScopeId())) {
+                SrsCardStepFacts step = cardStep();
+                if (request.practiceScopeId() != null && (!request.practiceScopeId().equals(step.practiceScopeId())
+                        || !step.deckGoalIds().contains(request.goalId()))) {
                     throw new org.springframework.web.server.ResponseStatusException(
                             org.springframework.http.HttpStatus.CONFLICT, "No flashcard practice is offered for this unit.");
                 }
