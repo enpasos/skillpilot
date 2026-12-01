@@ -557,7 +557,8 @@ class AssessmentCompletionIntegrationTest {
         String id = learner.getSkillpilotId();
         learningPlans.upsert(id, MATH, new LearnerLearningPlanApi.UpsertRequest(0L, "Mathematik", List.of(block)), monday);
         masteryRepository.saveAndFlush(new Mastery(learner, EXAM, 1.0));
-        learners.setPreferences(id, null, false, false, null, true,
+        // The handoff after a passed goal runs only with AutoPilot on (Product Owner, 1 December 2026).
+        learners.setPreferences(id, null, true, false, null, true,
                 com.skillpilot.backend.service.learningplan.PeriodBasis.WEEK, individualEvidence);
         learners.setPlannedGoals(id, Set.of(countingPrinciple));
         learners.setActiveGoal(id, countingPrinciple);

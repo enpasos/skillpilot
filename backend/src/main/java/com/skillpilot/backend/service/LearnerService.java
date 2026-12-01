@@ -10421,6 +10421,20 @@ public class LearnerService {
             FrontierGoal option = focusNavigationGoal(unit.focusId(), projection, "Module");
             if (option != null) options.putIfAbsent(option.id(), option);
         }
+        // A unit whose opening is bound by learning material (Hessian E.1 and its child unit, until the
+        // view declares them) is a focus choice as well: direct entry into a child unit starts at the
+        // child's own opening (22 November 2026), and a coach starts only what was offered (issue #230).
+        // A declared unit is listed above and is skipped here by projectedOpenings.
+        Map<String, Set<String>> guidedOpenings = guidedUnitOrientationScopes(projection);
+        List<String> targetOrder = List.copyOf(projection.targetGoalIds());
+        projectedOpenings(projection).stream()
+                .filter(unit -> unit.declaration() == null && guidedOpenings.containsKey(unit.openingId()))
+                .filter(unit -> !currentFocusIds.contains(unit.focusId()))
+                .sorted(Comparator.comparingInt(unit -> targetOrder.indexOf(unit.openingId())))
+                .forEach(unit -> {
+                    FrontierGoal option = focusNavigationGoal(unit.focusId(), projection, "Module");
+                    if (option != null) options.putIfAbsent(option.id(), option);
+                });
 
         Set<String> currentTargetAtoms = projectedAtomicTargetIds(
                 currentFocusIds,
@@ -10524,8 +10538,11 @@ public class LearnerService {
         boolean followingLearningPlans = effectivePlanFollowing(learner);
         List<LearnerLearningPlan> followedLearningPlans = currentFollowedLearningPlans(learner);
         boolean hasFollowedLearningPlans = !followedLearningPlans.isEmpty();
+        // The handoff after a passed goal starts the plan's next goal only with AutoPilot on; with it off
+        // the learner chooses, in every lane and in the Cockpit (Product Owner, 1 December 2026, #230).
         if (allowSideEffects
                 && hasFollowedLearningPlans
+                && Boolean.TRUE.equals(learner.getAutoPilot())
                 && sequentialAutopilotAnchorGoalId != null
                 && !sequentialAutopilotAnchorGoalId.isBlank()) {
             maybeAutoHandoffToLearningPlan(
@@ -11953,6 +11970,16 @@ public class LearnerService {
 
     @Transactional
     public void setActiveGoal(String skillpilotId, String goalId) {
+        activateGoal(skillpilotId, goalId);
+    }
+
+    /**
+     * The domain write of {@link #setActiveGoal}, returning the goal that is active afterwards: the
+     * requested goal, or the unit opening that guided entry starts in its place. A caller that must
+     * start exactly the offered goal compares the two (issue #230).
+     */
+    @Transactional
+    public String activateGoal(String skillpilotId, String goalId) {
         Learner learner = learnerRepository.findBySkillpilotIdForUpdate(skillpilotId)
                 .orElseThrow(() -> new ResponseStatusException(NOT_FOUND, "Learner not found"));
         assertWritableLearningSession(learner);
@@ -12078,13 +12105,14 @@ public class LearnerService {
         String currentActiveGoalId = learner.getActiveGoalId();
         if (currentActiveGoalId != null && !currentActiveGoalId.isBlank() && currentActiveGoalId.equals(effectiveGoalId)
                 && !unitFocusChanged && Objects.equals(previousPendingEntry, learner.getPendingUnitEntry())) {
-            return;
+            return effectiveGoalId;
         }
 
         learner.setActiveGoalId(effectiveGoalId);
         learner.setLearningState(LearningState.TEACHING);
         advanceCoachStateRevision(learner);
         eventPublisher.publishEvent(new LearnerStateChangedEvent(this, skillpilotId, "ACTIVE_GOAL_UPDATE"));
+        return effectiveGoalId;
     }
 
     /**
