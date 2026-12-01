@@ -365,6 +365,17 @@ courseInput.config = { ...courseInput.config, bookId: COURSE_BOOK_ID, title: cou
 const courseModel = buildGoalBookUnitChaptersModel(courseInput)
 const courseFixture = `${JSON.stringify(courseModel, null, 2)}\n`
 const courseFixtureSha256 = `sha256:${createHash('sha256').update(courseFixture).digest('hex')}`
+// The German edition of the course (unlisted until the course's locale flips): German words, English MIT lectures.
+const GERMAN_COURSE_BOOK_ID = 'us-linear-algebra-mit-1806-aligned-de'
+const germanCourseInput = structuredClone(courseInput)
+for (const goal of (germanCourseInput.landscape as { goals: Array<{ resourceLinks?: Array<Record<string, unknown>> }> }).goals) {
+  for (const link of goal.resourceLinks ?? []) if (link.provider === 'MIT OpenCourseWare') link.lang = 'en'
+}
+germanCourseInput.config = { ...germanCourseInput.config, bookId: GERMAN_COURSE_BOOK_ID,
+  title: 'Lineare Algebra · angelehnt an MIT 18.06 (MIT OpenCourseWare)', language: 'de' }
+const germanCourseModel = buildGoalBookUnitChaptersModel(germanCourseInput)
+const germanCourseFixture = `${JSON.stringify(germanCourseModel, null, 2)}\n`
+const germanCourseFixtureSha256 = `sha256:${createHash('sha256').update(germanCourseFixture).digest('hex')}`
 
 const index = JSON.parse(singleBookIndexFixture) as {
   schemaVersion: 1
@@ -418,6 +429,17 @@ index.books.push({
   model: { url: `/lernzielbuch/${COURSE_BOOK_ID}.book-model.json`, sha256: courseFixtureSha256, modelDigest: courseModel.digest },
   pdf: { url: `/lernzielbuch/${COURSE_BOOK_ID}.pdf`, sha256: `sha256:${'e'.repeat(64)}`,
     renderManifestUrl: `/lernzielbuch/${COURSE_BOOK_ID}.pdf.render-manifest.json`,
+    renderManifestSha256: `sha256:${'f'.repeat(64)}` },
+})
+index.books.push({
+  bookId: GERMAN_COURSE_BOOK_ID,
+  title: germanCourseModel.book.title,
+  locale: 'de-DE',
+  publicationMode: 'review',
+  pageCount: germanCourseModel.pages.length,
+  model: { url: `/lernzielbuch/${GERMAN_COURSE_BOOK_ID}.book-model.json`, sha256: germanCourseFixtureSha256, modelDigest: germanCourseModel.digest },
+  pdf: { url: `/lernzielbuch/${GERMAN_COURSE_BOOK_ID}.pdf`, sha256: `sha256:${'e'.repeat(64)}`,
+    renderManifestUrl: `/lernzielbuch/${GERMAN_COURSE_BOOK_ID}.pdf.render-manifest.json`,
     renderManifestSha256: `sha256:${'f'.repeat(64)}` },
 })
 const indexFixture = JSON.stringify(index)
@@ -587,6 +609,9 @@ try {
   }
   await page.route(`**/lernzielbuch/${COURSE_BOOK_ID}.book-model.json`, async (route) => {
     await route.fulfill({ status: 200, contentType: 'application/json', body: courseFixture })
+  })
+  await page.route(`**/lernzielbuch/${GERMAN_COURSE_BOOK_ID}.book-model.json`, async (route) => {
+    await route.fulfill({ status: 200, contentType: 'application/json', body: germanCourseFixture })
   })
   await page.route(`**/lernzielbuch/${COURSE_BOOK_ID}.original-sources.json`, async (route) => {
     await route.fulfill({ status: 200, contentType: 'application/json', body: JSON.stringify({
@@ -1356,7 +1381,11 @@ try {
   await page.goto(`${fixtureUrl}?book=${COURSE_BOOK_ID}`)
   await page.getByRole('heading', { name: courseModel.book.title }).waitFor()
   await page.getByTestId(`goal-book-select-${COURSE_BOOK_ID}`).getByText('Lineare Algebra (Uni)', { exact: true }).waitFor()
-  await page.getByText('Universitätskurs · ausgerichtet an MIT 18.06 (MIT OpenCourseWare), ohne Verbindung zum MIT', { exact: true }).waitFor()
+  await page.getByText('Universitätskurs · angelehnt an MIT 18.06 (MIT OpenCourseWare), ohne Verbindung zum MIT', { exact: true }).waitFor()
+  // One tab per course; until the course's locale flips it opens the English edition in both interface languages.
+  assert(await page.getByTestId(`goal-book-select-${GERMAN_COURSE_BOOK_ID}`).count() === 0, 'the unlisted German edition gets no tab')
+  assert(await page.getByTestId(`goal-book-select-${COURSE_BOOK_ID}`).getAttribute('href') === `/lernzielbuch?book=${COURSE_BOOK_ID}`,
+    'the course tab opens the listed English edition')
   assert((await page.getByTestId('goal-book-content-language').innerText()) === 'Die Buchinhalte liegen auf Englisch vor.',
     'a German page names the English book content')
   const coursePage = page.getByTestId('goal-book-page')
@@ -1364,6 +1393,7 @@ try {
   assert(await coursePage.getByTestId('goal-book-description').locator('.katex-display').count() === 1,
     'a displayed formula of a course goal is rendered by KaTeX')
   await coursePage.getByTestId('goal-book-linked-material').getByText('Lecture 1 · lecture page').waitFor()
+  await coursePage.getByTestId('goal-book-linked-material').getByRole('heading', { name: 'Vorlesungsabschnitte (englisch)', exact: true }).waitFor()
   assert((await page.getByTestId('goal-book-license-linked-material').innerText()).includes('MIT OpenCourseWare (CC BY-NC-SA 4.0)'),
     'the licence notice names the linked material and its own licence')
   assert(await page.locator('nav[aria-label="Kapitel"] .katex').count() > 0, 'a TeX chapter label is typeset in the tree')
@@ -1381,6 +1411,7 @@ try {
   await page.goto(`${fixtureUrl}?book=${COURSE_BOOK_ID}#goal-task`)
   const assessment = page.getByTestId('goal-book-assessment')
   await assessment.getByText('Bestanden ab 5 von 6 Punkten').waitFor()
+  await assessment.getByText('a-1 · S. 1', { exact: true }).waitFor()
   await assessment.getByTestId('goal-book-task').getByText('Solve the unit task.').waitFor()
   assert(!(await page.content()).includes(COURSE_SOLUTION), 'no solution reaches the web view')
   // A goal link scrolls to its goal, past the course introduction shown above it.
@@ -1401,6 +1432,25 @@ try {
   await page.getByRole('button', { name: 'EN', exact: true }).click()
   await page.getByTestId(`goal-book-select-${COURSE_BOOK_ID}`).getByText('Linear Algebra (university)', { exact: true }).waitFor()
   assert(await page.getByTestId('goal-book-content-language').count() === 0, 'an English page needs no content-language notice')
+  await page.evaluate(() => { window.location.hash = '#goal-task' })
+  await page.getByTestId('goal-book-assessment').getByText('a-1 · p. 1', { exact: true }).waitFor()
+  const englishPrerequisites = page.getByTestId('goal-book-page').locator('section')
+    .filter({ has: page.getByRole('heading', { name: 'Direct prerequisites', exact: true }) })
+  await englishPrerequisites.getByText('a-2 · p. 2', { exact: true }).waitFor()
+  assert(!(await englishPrerequisites.innerText()).includes('S. '), 'an English relation link prints p., not S.')
+  await page.getByRole('button', { name: 'DE', exact: true }).click()
+
+  // The German edition at its own address: the course tab stays active, the MIT lectures are marked as English.
+  await page.goto(`${fixtureUrl}?book=${GERMAN_COURSE_BOOK_ID}`)
+  await page.getByRole('heading', { name: germanCourseModel.book.title }).waitFor()
+  assert(await page.getByTestId(`goal-book-select-${COURSE_BOOK_ID}`).getAttribute('aria-current') === 'page',
+    'the course tab is active on its German edition')
+  assert(await page.getByTestId('goal-book-content-language').count() === 0, 'a German edition needs no notice in a German page')
+  await page.getByTestId('goal-book-page').getByTestId('goal-book-linked-material')
+    .getByRole('heading', { name: 'Vorlesungsabschnitte (englisch)', exact: true }).waitFor()
+  await page.getByRole('button', { name: 'EN', exact: true }).click()
+  await page.getByTestId('goal-book-page').getByTestId('goal-book-linked-material')
+    .getByRole('heading', { name: 'Linked lecture passages', exact: true }).waitFor()
   await page.getByRole('button', { name: 'DE', exact: true }).click()
 
   assert(browserErrors.length === 0, `browser errors: ${browserErrors.join('\n')}`)

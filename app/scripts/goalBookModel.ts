@@ -35,7 +35,7 @@ import {
 } from '../src/utils/goalBookChapterProjection'
 import { aiApprovalStatus } from '../src/utils/goalVisualizationQaStatus'
 import { resourceLinkInLanguage } from '../src/utils/resourceLinkLanguage'
-import { goalBookReferenceEdition } from '../src/utils/goalBookPublicationRegistry'
+import { goalBookLanguageOfLocale, goalBookReferenceEdition, type GoalBookLanguage } from '../src/utils/goalBookPublicationRegistry'
 import {
   goalBookLinkMarksSolution,
   goalBookNormalizedLinkUrl,
@@ -1054,8 +1054,9 @@ const parseEvidenceReviewSources = (
         ?? fail(`${label} references unclassified goal ${goalId}.`)
 
       const resourceDigests: Record<string, string> = {}
-      const qaRecord = qaRecordsByGoalId.get(goalId)
-      if (qaRecord) resourceDigests[qaRecord.imageUrl] = qaRecord.assetSha256
+      for (const qaRecord of [qaRecordsByGoalId.get(goalId), qaRecordsByGoalId.get(goalVisualizationQaKey(goalId, 'en'))]) {
+        if (qaRecord) resourceDigests[qaRecord.imageUrl] = qaRecord.assetSha256
+      }
       const semanticErrors = validateGoalBookEvidenceReviewRecordSemantics(
         record,
         goal as unknown as LearningGoal,
@@ -2977,6 +2978,8 @@ export const writeGoalBookModel = async (
 
 export const GOAL_BOOK_UNIT_CHAPTERS_MODEL_SCHEMA_VERSION = '1.2.0' as const
 export const GOAL_BOOK_UNIT_CHAPTERS_EDITION = 'unit-chapters-v1' as const
+/** The locale of a book whose language differs from its landscape's locale. */
+const GOAL_BOOK_LANGUAGE_LOCALES: Record<GoalBookLanguage, string> = { de: 'de-DE', en: 'en-US' }
 export const GOAL_BOOK_INLINE_SEMANTIC_KIND_SOURCE = 'inline-goal-semantic-kind-v1' as const
 export const GOAL_BOOK_LEDGER_SEMANTIC_KIND_SOURCE = 'semantic-kind-ledger-v1' as const
 const GOAL_BOOK_UNIT_CHAPTERS_MODEL_SCHEMA_PATH = resolve(
@@ -2995,6 +2998,8 @@ export interface GoalBookLinkedMaterial {
   provider: string
   license: string
   sections: string[]
+  /** The language of the material, only where it differs from the book's (the MIT lectures in the German edition). */
+  lang?: string
 }
 
 /** The printable part of an assessment: never its solution or its scoring steps. */
@@ -3048,6 +3053,8 @@ export interface GoalBookUnitChaptersModel {
     oneGoalPerPage: true
     /** A goal text too long for one A4 page continues on the next page (this edition only). */
     goalTextContinuation: true
+    /** The book's own notice on its linked material, printed verbatim on the cover (see the config). */
+    linkedMaterialNotice?: string
   }
   source: {
     landscapePath: string
@@ -3082,6 +3089,18 @@ export interface GoalBookUnitChaptersConfigFile {
   edition: typeof GOAL_BOOK_UNIT_CHAPTERS_EDITION
   bookId: string
   title: string
+  /**
+   * The language of the book (default: the language of the landscape's locale). The main fields carry
+   * the authoring language; an English book reads the `*En` fields and falls back to the main field
+   * while a text exists only there, a German book reads the main fields.
+   */
+  language?: GoalBookLanguage
+  /**
+   * The book's own notice on its linked material in the book's language, printed verbatim on the cover
+   * in place of the derived one, so that it can name the lecturer the link data does not carry. It
+   * names every provider and licence of the printed links as "provider (licence)".
+   */
+  linkedMaterialNotice?: string
   landscapePath: string
   /** Without a ledger every goal must carry its own semanticKind. */
   semanticKindLedgerPath?: string
@@ -3117,13 +3136,53 @@ const inlineSemanticKinds = (rawLandscape: unknown): Map<string, string> => {
   return result
 }
 
+/** A text in the book's language: English reads the non-blank `*En` field, otherwise the main field. */
+const goalBookText = (record: Record<string, unknown>, key: string, language: GoalBookLanguage): unknown => {
+  const english = record[`${key}En`]
+  return language === 'en' && typeof english === 'string' && english.trim() ? english : record[key]
+}
+
+/**
+ * The link texts a book prints in its language; an English book reads each one's `*En` field. The
+ * English image file (`urlEn`) is chosen by `primaryVisualization` through its own QA record only.
+ */
+const GOAL_BOOK_LINK_TEXT_FIELDS = ['title', 'description', 'altText'] as const
+
+/**
+ * A goal with its printed texts in the book's language: title, description, an assessment's task and
+ * the title, description and alternative text of each link (also where only the English field exists).
+ * Structure, requirements, the image file and the goal fingerprint stay with the authored goal.
+ */
+export const goalBookGoalInLanguage = (goal: CanonicalAuthoringGoal, language: GoalBookLanguage): CanonicalAuthoringGoal => {
+  if (language !== 'en') return goal
+  const record = goal as Record<string, unknown>
+  const examData = record.examData && typeof record.examData === 'object' && !Array.isArray(record.examData)
+    ? record.examData as Record<string, unknown> : null
+  const links = Array.isArray(goal.resourceLinks) ? goal.resourceLinks as unknown[] : null
+  return {
+    ...goal,
+    title: goalBookText(record, 'title', language) as string,
+    description: goalBookText(record, 'description', language) as string | undefined,
+    ...(examData ? { examData: { ...examData, taskContent: goalBookText(examData, 'taskContent', language) } } : {}),
+    ...(links ? { resourceLinks: links.map((link) => {
+      if (!link || typeof link !== 'object' || Array.isArray(link)) return link
+      const linkRecord = link as Record<string, unknown>
+      return { ...linkRecord, ...Object.fromEntries(GOAL_BOOK_LINK_TEXT_FIELDS.flatMap((key) => {
+        const text = goalBookText(linkRecord, key, language)
+        return text === undefined ? [] : [[key, text]]
+      })) }
+    }) } : {}),
+  }
+}
+
 /**
  * The printed links of a goal: its lecture passages (concept webpages) or, for a structure node,
  * its review material (practice webpages), each naming sections. A link to a URL the course
  * designates as a solution is never printed, nor review material that marks itself as solutions.
+ * A link in another language than the book's keeps that language.
  */
 const linkedMaterial = (goal: CanonicalAuthoringGoal, kind: 'lecture' | 'practice', solutionUrls: ReadonlySet<string>,
-  language: 'de' | 'en'): GoalBookLinkedMaterial[] => {
+  language: GoalBookLanguage): GoalBookLinkedMaterial[] => {
   const links = Array.isArray(goal.resourceLinks) ? goal.resourceLinks : []
   return links
     .map((link, index) => resourceLinkInLanguage(asRecord(link, `goal ${goal.id} resourceLinks[${index}]`), language))
@@ -3134,14 +3193,31 @@ const linkedMaterial = (goal: CanonicalAuthoringGoal, kind: 'lecture' | 'practic
     .map((link) => {
       const url = nonEmptyString(link.url, `goal ${goal.id} linked material URL`)
       if (!/^https:\/\/[^\s]+$/u.test(url)) fail(`goal ${goal.id} links material outside HTTPS: ${url}.`)
+      const materialLanguage = typeof link.lang === 'string' ? link.lang.trim().toLowerCase().split(/[-_]/u)[0] : ''
       return {
         title: nonEmptyString(link.title, `goal ${goal.id} linked material title`),
         url,
         provider: nonEmptyString(link.provider, `goal ${goal.id} linked material provider`),
         license: nonEmptyString(link.license, `goal ${goal.id} linked material licence`),
         sections: uniqueStringArray(link.sections, `goal ${goal.id} linked material sections`),
+        ...(materialLanguage && materialLanguage !== language ? { lang: materialLanguage } : {}),
       }
     })
+}
+
+/** A book's own notice on linked material must name every provider and licence its printed links carry. */
+const goalBookLinkedMaterialNoticeProblems = (model: {
+  book: { linkedMaterialNotice?: string }
+  pages: ReadonlyArray<{ linkedMaterial: readonly GoalBookLinkedMaterial[] }>
+  chapters: ReadonlyArray<{ introduction: { practiceMaterial: readonly GoalBookLinkedMaterial[] } }>
+}): string[] => {
+  const notice = model.book.linkedMaterialNotice
+  if (notice === undefined) return []
+  const sources = new Set([...model.pages.flatMap(({ linkedMaterial: materials }) => materials),
+    ...model.chapters.flatMap(({ introduction }) => introduction.practiceMaterial)]
+    .map(({ provider, license }) => `${provider} (${license})`))
+  if (sources.size === 0) return ['names linked material, but the book prints none']
+  return [...sources].filter((source) => !notice.includes(source)).map((source) => `does not name ${source}`)
 }
 
 /** Points of an assessment: positive and finite; fractional points are valid. */
@@ -3217,7 +3293,13 @@ export const buildGoalBookUnitChaptersModel = ({
 
   const { landscape, primaryGoalIds, externalLandscapeIdByGoalId, sourceBindings: externalLandscapeBindings }
     = resolveExternalLandscapes(rawLandscape, externalLandscapeSources, [])
-  const locale = nonEmptyString((landscape as Record<string, unknown>).locale, 'landscape.locale')
+  const landscapeLocale = nonEmptyString((landscape as Record<string, unknown>).locale, 'landscape.locale')
+  // One course in two languages: the book's language picks its texts; its locale names that language.
+  const landscapeLanguage = goalBookLanguageOfLocale(landscapeLocale)
+    ?? fail(`landscape.locale ${landscapeLocale} is neither German nor English.`)
+  const language: GoalBookLanguage = config.language ?? landscapeLanguage
+  if (language !== 'de' && language !== 'en') fail('config.language must be de or en.')
+  const locale = landscapeLanguage === language ? landscapeLocale : GOAL_BOOK_LANGUAGE_LOCALES[language]
   const landscapeId = nonEmptyString(landscape.landscapeId, 'landscape.landscapeId')
   const semanticKindByGoalId = semanticKindLedgerPath
     ? parseSemanticKindLedger(rawSemanticKindLedger, rawLandscape, landscapeId, landscapePath,
@@ -3225,6 +3307,10 @@ export const buildGoalBookUnitChaptersModel = ({
     : inlineSemanticKinds(rawLandscape)
   const graph = buildCanonicalGraphIndex(landscape)
   const primaryGoals = landscape.goals.filter(({ id }) => primaryGoalIds.has(id))
+  // The printed texts in the book's language; structure and fingerprints read the authored goals.
+  const textGoals = landscape.goals.map((goal) => goalBookGoalInLanguage(goal, language))
+  const textGoalById = new Map(textGoals.map((goal) => [goal.id, goal]))
+  const textOf = (goalId: string) => textGoalById.get(goalId) ?? fail(`cannot resolve goal ${goalId}.`)
   const semanticKindOf = (goalId: string) => semanticKindByGoalId.get(goalId)
     ?? fail(`goal ${goalId} has no authoritative semanticKind.`)
   // Only released assessments appear; a draft stays out until it is released.
@@ -3236,20 +3322,22 @@ export const buildGoalBookUnitChaptersModel = ({
       && (UNIT_CHAPTERS_PAGE_KINDS as readonly string[]).includes(semanticKindOf(goal.id))
       && !unreleasedAssessmentIds.has(goal.id))
     .map(({ id }) => id))
-  // Links the course designates as solutions; no printed link may lead there.
-  const solutionUrls = new Set(primaryGoals.flatMap((goal) => (Array.isArray(goal.resourceLinks) ? goal.resourceLinks : [])
+  // Links the course designates as solutions, in either language; no printed link may lead there.
+  const solutionUrls = new Set([...primaryGoals, ...primaryGoals.map(({ id }) => textOf(id))]
+    .flatMap((goal) => (Array.isArray(goal.resourceLinks) ? goal.resourceLinks : [])
     .flatMap((link) => {
       const record = link && typeof link === 'object' ? link as Record<string, unknown> : {}
       return record.type === 'solution' && typeof record.url === 'string' ? [goalBookNormalizedLinkUrl(record.url)] : []
     })))
   const landscapeRecord = landscape as Record<string, unknown>
+  const landscapeTitle = nonEmptyString(goalBookText(landscapeRecord, 'title', language), 'landscape.title')
   const projectionResult = compileGoalBookUnitChapterProjection({
     landscapeId,
-    title: nonEmptyString(landscape.title, 'landscape.title'),
-    language: bookLanguage(locale),
+    title: landscapeTitle,
+    language,
     goals: primaryGoals.map((goal) => ({
       id: goal.id,
-      title: goal.title,
+      title: textOf(goal.id).title,
       type: resolveCanonicalNodeType(goal),
       requires: goal.requires.map(normalizeGoalRef),
       semanticKind: semanticKindOf(goal.id),
@@ -3310,14 +3398,15 @@ export const buildGoalBookUnitChaptersModel = ({
             if (coveredPage === undefined || coveredPage >= index + 1) {
               fail(`assessment ${goalId} covers ${coveredId}, which has no earlier page.`)
             }
-            return resolvedInternalReference(coveredId, graph.goalById, pageNumberById)
+            return resolvedInternalReference(coveredId, textGoalById, pageNumberById)
           })
           .sort((left, right) => left.pageNumber! - right.pageNumber!),
         maxPoints,
         passingPoints,
-        task: nonEmptyString(examData.taskContent, `assessment ${goalId} taskContent`),
+        task: nonEmptyString(goalBookText(examData, 'taskContent', language), `assessment ${goalId} taskContent`),
       }
     }
+    const text = textOf(goalId)
     const pageWithoutFingerprints = {
       pageNumber: index + 1,
       navigationOrder: placement.navigationOrder,
@@ -3325,27 +3414,27 @@ export const buildGoalBookUnitChaptersModel = ({
       goalId,
       ...(shortKey ? { shortKey } : {}),
       anchor: goalAnchor(goalId),
-      title: nonEmptyString(goal.title, `goal ${goalId} title`),
-      description: nonEmptyString(goal.description, `goal ${goalId} description`),
+      title: nonEmptyString(text.title, `goal ${goalId} title`),
+      description: nonEmptyString(text.description, `goal ${goalId} description`),
       semanticKind,
       breadcrumbs: [...placement.breadcrumbs],
       chapterIds: [...placement.chapterIds],
       requires: prerequisiteIds.filter((id) => pageNumberById.has(id)).sort(compareByPage)
-        .map((id) => resolvedInternalReference(id, graph.goalById, pageNumberById)),
+        .map((id) => resolvedInternalReference(id, textGoalById, pageNumberById)),
       reverseRequires: [...internalDependentsById.get(goalId) ?? []].sort(compareByPage)
-        .map((id) => resolvedInternalReference(id, graph.goalById, pageNumberById)),
+        .map((id) => resolvedInternalReference(id, textGoalById, pageNumberById)),
       // A draft assessment is not in the book yet: no title, no link.
       externalPrerequisites: prerequisiteIds.filter((id) => !pageNumberById.has(id) && !unreleasedAssessmentIds.has(id)).map((id) => {
         const referenceLandscapeId = externalLandscapeIdByGoalId.get(id)
-        return resolvedExternalReference(id, graph.goalById, referenceLandscapeId,
+        return resolvedExternalReference(id, textGoalById, referenceLandscapeId,
           goalUrl(referenceLandscapeId ?? landscapeId, id), mode)
       }),
       externalReverseRequires: [...allDependentsById.get(goalId) ?? []]
         .filter((id) => !pageNumberById.has(id) && !unreleasedAssessmentIds.has(id)).sort(compareStrings)
-        .map((id) => resolvedExternalReference(id, graph.goalById, undefined, goalUrl(landscapeId, id), mode)),
-      linkedMaterial: linkedMaterial(goal, 'lecture', solutionUrls, bookLanguage(locale)),
+        .map((id) => resolvedExternalReference(id, textGoalById, undefined, goalUrl(landscapeId, id), mode)),
+      linkedMaterial: linkedMaterial(text, 'lecture', solutionUrls, language),
       assessment,
-      visualization: primaryVisualization(goal, goalVisualizationQaRecords, mode, bookLanguage(locale)),
+      visualization: primaryVisualization(goal, goalVisualizationQaRecords, mode, language),
       evidenceReview: evidenceReviews.summaryByGoalId.get(goalId) ?? null,
     }
     const pageWithGoalFingerprint = {
@@ -3382,7 +3471,7 @@ export const buildGoalBookUnitChaptersModel = ({
     const chapterPages = pages.filter((page) => page.chapterIds.includes(chapter.chapterId))
     const structureNode = structureNodeOf(chapter.unitId)
     const openingId = chapter.introduction.openingGoalId
-    const opening = openingId ? graph.goalById.get(openingId) ?? fail(`cannot resolve opening ${openingId}.`) : null
+    const opening = openingId ? textGoalById.get(openingId) ?? fail(`cannot resolve opening ${openingId}.`) : null
     return {
       chapterId: chapter.chapterId,
       unitId: chapter.unitId,
@@ -3397,7 +3486,7 @@ export const buildGoalBookUnitChaptersModel = ({
           title: nonEmptyString(opening.title, `opening ${opening.id} title`),
           description: nonEmptyString(opening.description, `opening ${opening.id} description`),
         } : null,
-        practiceMaterial: structureNode ? linkedMaterial(structureNode, 'practice', solutionUrls, bookLanguage(locale)) : [],
+        practiceMaterial: structureNode ? linkedMaterial(textOf(structureNode.id), 'practice', solutionUrls, language) : [],
       },
       goalIds: chapterPages.map(({ goalId }) => goalId),
       pageNumbers: chapterPages.map(({ pageNumber }) => pageNumber),
@@ -3412,7 +3501,7 @@ export const buildGoalBookUnitChaptersModel = ({
     .filter(({ id }) => !pageNumberById.has(id))
     .map((goal) => ({
       goalId: goal.id,
-      title: nonEmptyString(goal.title, `goal ${goal.id} title`),
+      title: nonEmptyString(textOf(goal.id).title, `goal ${goal.id} title`),
       semanticKind: semanticKindOf(goal.id),
       reason: introducingGoalIds.has(goal.id) ? 'chapter-introduction' as const
         : semanticKindOf(goal.id) === 'practiceAssessment' ? 'unreleased-assessment' as const : 'not-in-edition' as const,
@@ -3431,7 +3520,11 @@ export const buildGoalBookUnitChaptersModel = ({
     atlasBaseUrl: normalizedAtlasBaseUrl ?? null,
     oneGoalPerPage: true as const,
     goalTextContinuation: true as const,
+    ...(config.linkedMaterialNotice === undefined
+      ? {} : { linkedMaterialNotice: nonEmptyString(config.linkedMaterialNotice, 'config.linkedMaterialNotice') }),
   }
+  const noticeProblems = goalBookLinkedMaterialNoticeProblems({ book, pages, chapters })
+  if (noticeProblems.length) fail(`config.linkedMaterialNotice ${noticeProblems.join('; ')}.`)
   const unitProjectionTitle = projection.title
   const modelWithoutDigest = {
     schemaVersion: GOAL_BOOK_UNIT_CHAPTERS_MODEL_SCHEMA_VERSION,
@@ -3460,7 +3553,7 @@ export const buildGoalBookUnitChaptersModel = ({
           book, chapters, pages, navigation: { unitProjectionSource: { title: unitProjectionTitle } },
         })),
       },
-      goalGraph: buildNavigationGoalGraph(landscape, primaryGoalIds, semanticKindByGoalId),
+      goalGraph: buildNavigationGoalGraph({ ...landscape, title: landscapeTitle, goals: textGoals }, primaryGoalIds, semanticKindByGoalId),
     },
     chapters,
     pages,
@@ -3592,6 +3685,8 @@ export const parseAndValidateGoalBookUnitChaptersModel = (raw: unknown): GoalBoo
   }))
   const textLinkProblems = goalBookPrintedLinkProblems(model)
   if (textLinkProblems.length) fail(`printed texts link outside the book's material: ${textLinkProblems.join(' | ')}.`)
+  const noticeProblems = goalBookLinkedMaterialNoticeProblems(model)
+  if (noticeProblems.length) fail(`book.linkedMaterialNotice ${noticeProblems.join('; ')}.`)
   const evidenceSourcePaths = model.source.evidenceReviewSources.map(({ path }) => path)
   if (new Set(evidenceSourcePaths).size !== evidenceSourcePaths.length) {
     fail('source.evidenceReviewSources contains duplicate paths.')
@@ -3621,11 +3716,18 @@ const parseGoalBookUnitChaptersConfig = (value: unknown): GoalBookUnitChaptersCo
   }
   const semanticKindLedgerPath = optionalString(record.semanticKindLedgerPath)
   const normalizedAtlasBaseUrl = atlasBaseUrl(record.atlasBaseUrl, 'config.atlasBaseUrl')
+  if (record.language !== undefined && record.language !== 'de' && record.language !== 'en') {
+    fail('config.language must be de or en.')
+  }
   return {
     schemaVersion: GOAL_BOOK_CONFIG_SCHEMA_VERSION,
     edition: GOAL_BOOK_UNIT_CHAPTERS_EDITION,
     bookId: nonEmptyString(record.bookId, 'config.bookId'),
     title: nonEmptyString(record.title, 'config.title'),
+    ...(record.language === undefined ? {} : { language: record.language as GoalBookLanguage }),
+    ...(record.linkedMaterialNotice === undefined ? {} : {
+      linkedMaterialNotice: nonEmptyString(record.linkedMaterialNotice, 'config.linkedMaterialNotice'),
+    }),
     landscapePath: nonEmptyString(record.landscapePath, 'config.landscapePath'),
     ...(semanticKindLedgerPath ? { semanticKindLedgerPath } : {}),
     goalVisualizationQaPath: nonEmptyString(record.goalVisualizationQaPath, 'config.goalVisualizationQaPath'),

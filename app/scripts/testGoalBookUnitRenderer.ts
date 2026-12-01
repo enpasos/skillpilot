@@ -13,7 +13,8 @@ import {
   writeGoalBookUnitPdf,
   type GoalBookUnitRenderOptions,
 } from './goalBookUnitRenderer'
-import { UNIT_FIXTURE_FIGURE, UNIT_FIXTURE_FIGURE_URL, unitChaptersFixtureModel } from './testGoalBookUnitChaptersModel'
+import { buildGoalBookUnitChaptersModel } from './goalBookModel'
+import { UNIT_FIXTURE_FIGURE, UNIT_FIXTURE_FIGURE_URL, unitChaptersFixtureInput, unitChaptersFixtureModel } from './testGoalBookUnitChaptersModel'
 
 const sha256 = (value: string | Buffer) => `sha256:${createHash('sha256').update(value).digest('hex')}`
 const SOLUTION = 'The secret solution: x = 7.'
@@ -91,6 +92,48 @@ assert.deepEqual(goalBookUnitThirdPartyNotices(model), [{ provider: 'MIT OpenCou
   'the notice counts every printed link: the passage, the final review and the link in a goal text')
 assert.match(html, /Lecture passages and review material link to MIT OpenCourseWare \(CC BY-NC-SA 4\.0\)\. The linked material is not part of this book and not covered by its licence; it keeps its own terms\. SkillPilot is not affiliated with or endorsed by MIT OpenCourseWare\./u)
 assert.match(html, /<img src="\/assets\/goal-visualizations\/fixture-course\/a-1\.svg" alt="A line\.">/u)
+
+// The German edition: the same book with German words; the MIT links say that they are English.
+const germanInput = unitChaptersFixtureInput()
+for (const goal of (germanInput.landscape as { goals: Array<{ resourceLinks?: Array<Record<string, unknown>> }> }).goals) {
+  for (const link of goal.resourceLinks ?? []) if (link.provider === 'MIT OpenCourseWare') link.lang = 'en'
+}
+;(germanInput.landscape as { goals: Array<Record<string, unknown>> }).goals.forEach((goal) => {
+  if (goal.id === 'task') Object.assign((goal.examData as { scoring: Record<string, unknown> }).scoring, { maxPoints: 6, passingPoints: 4.5 })
+})
+const germanModel = buildGoalBookUnitChaptersModel({ ...germanInput,
+  config: { ...germanInput.config, bookId: 'fixture-course-book-de', title: 'Fixture-Kursbuch', language: 'de' } })
+const germanHtml = renderGoalBookUnitHtml(germanModel, options)
+assert.match(germanHtml, /<html lang="de-DE">/u)
+for (const words of ['<p class="cover-kicker">Lernzielbuch</p>', 'Kapitel aus den Lerneinheiten des Kurses', '<dt>3 Lernziele, 2 Prüfungen</dt><dd>2 Kapitel</dd>',
+  '<dt>Lizenz</dt><dd>Freies Bildungsmaterial unter CC BY 4.0', '<dt>Quellenangabe</dt>', '<dt>Abbildungen</dt>', '<dt>Offene Daten</dt>',
+  'Vorspann 1 von 2', '>Zur Gliederung</a>', '>Zum Titel</a>', 'Gliederung</p>', 'Lernzielbeschreibung', 'Direkte Voraussetzungen',
+  'Wird direkt vorausgesetzt von', 'Feedback zu diesem Lernziel', 'Zur Prüfung', 'Geprüfte Lernziele', '>Aufgabe</p>', 'In diesem Kapitel',
+  '<span>Lernziel-ID</span>', '<span>Prüfungs-ID</span>', 'Ziel-Fingerprint <code>', 'Buch-Digest <code>', 'Fortsetzung · ', '>Seite <span',
+  'aria-label="Kapitelpfad"', '<span class="kind">· Lerneinheit</span>', '<span class="kind">· Prüfung</span>', 'S.\u00a0000',
+  'skillpilot.com/lernzielbuch?book=fixture-course-book-de']) {
+  assert.ok(germanHtml.includes(words), `the German edition prints ${words}`)
+}
+assert.match(germanHtml, /<p class="assessment-facts"><span>6 Punkte<\/span><span>Bestanden ab 4,5 von 6 Punkten<\/span><\/p>/u,
+  'German points with a decimal comma')
+assert.match(germanHtml, /Vorlesungsabschnitte \(englisch\)<\/p><ul class="passages"><li><a href="https:\/\/ocw\.mit\.edu\/lecture-1\/">Lecture 1 · lecture page<\/a>/u,
+  'a lecture keeps its MIT title under a heading that names its language')
+assert.match(germanHtml, /Schlussrückblick \(englisch\)<\/p>/u)
+assert.match(germanHtml, /Die verlinkten Vorlesungsabschnitte und das Übungsmaterial stammen von MIT OpenCourseWare \(CC BY-NC-SA 4\.0\), sind englischsprachig, gehören nicht zu diesem Buch und behalten ihre eigenen Bedingungen\. SkillPilot steht in keiner Verbindung zu MIT OpenCourseWare und wird von MIT OpenCourseWare nicht empfohlen\./u)
+assert.equal(/Learning-goal|Direct prerequisites|Directly required|Pass mark|Linked lecture|Front matter|Back to cover|Open contents|Book digest|Goal fingerprint|continued ·|>Page |Licence|Chapter introduction/u.test(germanHtml),
+  false, 'no fixed English word remains in the German edition')
+assert.equal(/\(englisch\)|englischsprachig|\(English\)|is in English/u.test(html), false, 'the English edition names no language for its English material')
+
+// The approved cover of the German course edition: the book's own notice names the lecturer, printed verbatim.
+const APPROVED_NOTICE = 'Die verlinkten Vorlesungen von Prof. Gilbert Strang und das Übungsmaterial stammen von MIT OpenCourseWare (CC BY-NC-SA 4.0), sind englischsprachig, gehören nicht zu diesem Buch und behalten ihre eigenen Bedingungen. SkillPilot steht in keiner Verbindung zum MIT und wird vom MIT nicht empfohlen.'
+const noticedHtml = renderGoalBookUnitHtml(buildGoalBookUnitChaptersModel({ ...germanInput, config: { ...germanInput.config,
+  bookId: 'fixture-course-book-de', title: 'Fixture-Kursbuch', language: 'de', linkedMaterialNotice: APPROVED_NOTICE } }), options)
+assert.ok(noticedHtml.includes(`<dt>Verlinktes Material</dt><dd>${APPROVED_NOTICE}</dd>`), 'the cover prints the approved notice verbatim')
+assert.ok(noticedHtml.includes('<dt>Lizenz</dt><dd>Freies Bildungsmaterial unter CC BY 4.0; das gilt für die eigenen Inhalte von SkillPilot.'),
+  'the licence sentence of the approved cover')
+assert.throws(() => buildGoalBookUnitChaptersModel({ ...germanInput, config: { ...germanInput.config, language: 'de',
+  linkedMaterialNotice: 'Die verlinkten Vorlesungen stammen vom MIT.' } }), /linkedMaterialNotice does not name MIT OpenCourseWare \(CC BY-NC-SA 4\.0\)/u,
+'a book\'s own notice must name every provider and licence of its printed links')
 assert.throws(() => renderGoalBookUnitHtml(model, { ...options, visualizations: new Map() }), /Figure of a-1 is not loaded/u)
 assert.throws(() => renderGoalBookUnitHtml(unitChaptersFixtureModel((landscape) => {
   landscape.goals.find(({ id }) => id === 'a-1')!.description = 'Unknown $\\farc{1}{2}$ command.'
@@ -109,6 +152,26 @@ try {
   writeFileSync(figurePath, UNIT_FIXTURE_FIGURE.replace('black', 'red'))
   await assert.rejects(loadGoalBookUnitVisualizations(model, qa, root), /differs from the model's/u)
   await assert.rejects(loadGoalBookUnitVisualizations(model, { records: [] }, root), /No QA record names the file/u)
+
+  // Two editions, two figures: each edition loads the file of the URL it selects.
+  writeFileSync(figurePath, UNIT_FIXTURE_FIGURE)
+  const englishFigure = UNIT_FIXTURE_FIGURE.replace('black', 'navy')
+  const englishUrl = UNIT_FIXTURE_FIGURE_URL.replace('.svg', '.en.svg')
+  writeFileSync(join(root, `curricula/fixture/static${englishUrl}`), englishFigure)
+  const twoFigureInput = unitChaptersFixtureInput()
+  Object.assign(((twoFigureInput.landscape as { goals: Array<Record<string, unknown>> }).goals.find(({ id }) => id === 'a-1')!
+    .resourceLinks as Array<Record<string, unknown>>).find(({ type }) => type === 'goal-visualization')!, { urlEn: englishUrl })
+  const ledger = twoFigureInput.goalVisualizationQa as { records: Array<Record<string, unknown>> }
+  ledger.records.push({ ...ledger.records[0], language: 'en', imageUrl: englishUrl, publicAssetPath: `curricula/fixture/static${englishUrl}`, assetSha256: sha256(englishFigure) })
+  twoFigureInput.goalVisualizationAssetDigests = { ...twoFigureInput.goalVisualizationAssetDigests, [englishUrl]: sha256(englishFigure) }
+  const englishEdition = buildGoalBookUnitChaptersModel({ ...twoFigureInput, config: { ...twoFigureInput.config, language: 'en' } })
+  const germanEdition = buildGoalBookUnitChaptersModel({ ...twoFigureInput, config: { ...twoFigureInput.config, bookId: 'fixture-de', language: 'de' } })
+  const englishFigures = await loadGoalBookUnitVisualizations(englishEdition, ledger, root)
+  const germanFigures = await loadGoalBookUnitVisualizations(germanEdition, ledger, root)
+  assert.deepEqual([...englishFigures.keys(), ...germanFigures.keys()], [englishUrl, UNIT_FIXTURE_FIGURE_URL])
+  assert.equal(englishFigures.get(englishUrl)?.body.toString('utf8'), englishFigure)
+  assert.match(renderGoalBookUnitHtml(englishEdition, { ...options, visualizations: englishFigures }), new RegExp(`<img src="${englishUrl.replaceAll('.', '\\.')}"`, 'u'))
+  assert.match(renderGoalBookUnitHtml(germanEdition, { ...options, visualizations: germanFigures }), /<img src="\/assets\/goal-visualizations\/fixture-course\/a-1\.svg"/u)
 } finally {
   rmSync(root, { recursive: true, force: true })
 }
@@ -151,4 +214,4 @@ const runChromiumSmoke = async (required: boolean) => {
 if (process.argv.includes('--chromium') || process.argv.includes('--chromium-if-installed')) {
   await runChromiumSmoke(process.argv.includes('--chromium'))
 }
-console.log('Goal-book unit renderer tests passed (plain outline text, Markdown and TeX, chapter introductions with their final review, assessment block without solution, lecture passages and notice, bound inert figures).')
+console.log('Goal-book unit renderer tests passed (plain outline text, Markdown and TeX, chapter introductions with their final review, assessment block without solution, lecture passages and notice, bound inert figures, the German words of a German edition).')
