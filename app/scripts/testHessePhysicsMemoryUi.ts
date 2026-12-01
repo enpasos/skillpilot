@@ -97,10 +97,25 @@ function monitorBoard(dialog: Locator) {
   }, LEARNER_UI_REFRESH_EVENT)
 }
 
+/**
+ * Two map controls move the camera in later animation frames that they request during the action:
+ * "Diese Ebene einpassen" calls fitView, which @xyflow/react 12 applies in the next frame when the nodes are
+ * unchanged, and centering a search result runs two frames after the selection. Frames run their callbacks in
+ * order, so after two more frames the camera has arrived and a later zoom or camera reading cannot be overtaken.
+ */
+async function cameraSettled(page: Page) {
+  await page.evaluate(() => new Promise<void>(resolve => requestAnimationFrame(() => requestAnimationFrame(() => resolve()))))
+}
+
+async function fitLevel(dialog: Locator) {
+  await dialog.getByRole('button', { name: 'Diese Ebene einpassen', exact: true }).click()
+  await cameraSettled(dialog.page())
+}
+
 async function checkTabReturn(page: Page, dialog: Locator, phaseScope: string) {
   const board = dialog.locator(`.lum-canvas[data-scope-id="${phaseScope}"][aria-busy="false"]`)
   await board.waitFor()
-  await dialog.getByRole('button', { name: 'Diese Ebene einpassen', exact: true }).click()
+  await fitLevel(dialog)
   await dialog.getByRole('button', { name: 'Karte verkleinern', exact: true }).click()
   const arrowSelector = '.react-flow__edge:has(path.react-flow__edge-path)'
   const arrows = board.locator(arrowSelector)
@@ -187,7 +202,7 @@ async function centerGoal(dialog: Locator, title: string) {
   const search = dialog.getByRole('textbox', { name: 'In dieser Ebene suchen' })
   if (await search.count() === 0) {
     // Small overview/child boards intentionally omit search; use their visible fit control.
-    await dialog.getByRole('button', { name: 'Diese Ebene einpassen', exact: true }).click()
+    await fitLevel(dialog)
     await dialog.locator('.lum-node-main').filter({ hasText: title }).first().waitFor()
     return
   }
@@ -195,6 +210,7 @@ async function centerGoal(dialog: Locator, title: string) {
   await search.fill(title)
   await dialog.getByRole('option').first().waitFor()
   await search.press('Enter')
+  await cameraSettled(dialog.page())
 }
 
 async function checkProjectionGraph(page: Page, dialog: Locator, releaseDeck: () => void, updateProgress: () => void,
@@ -252,7 +268,7 @@ async function checkProjectionGraph(page: Page, dialog: Locator, releaseDeck: ()
     assert.equal(await camera(), chosenCamera, 'reopening the previously closed map preserves the learner camera rather than reframing its selected assessment')
   }
   const count = graph.locator('[data-entry-kind="assessment"]')
-  await dialog.getByRole('button', { name: 'Diese Ebene einpassen', exact: true }).click()
+  await fitLevel(dialog)
   await page.waitForFunction(() => document.querySelectorAll('.lum-flow [data-entry-kind="assessment"]').length === 6)
   assert.equal(await count.count(), 6)
   assert(await count.evaluateAll(nodes => nodes.every(node => getComputedStyle(node).opacity === '1')),
@@ -307,7 +323,7 @@ async function checkNestedProjectionGraph(page: Page, dialog: Locator, releaseDe
       assessments: [requiredAssessmentIds[1], horizontalThrowAdditionalAssessmentId] },
   ]
   await parent.waitFor()
-  await dialog.getByRole('button', { name: 'Diese Ebene einpassen', exact: true }).click()
+  await fitLevel(dialog)
   await page.waitForFunction(() => document.querySelectorAll('.lum-flow [data-entry-kind="unit"]').length === 4)
   assert.deepEqual((await parent.locator('[data-entry-kind="unit"]').evaluateAll(nodes =>
     nodes.map(node => node.getAttribute('data-entry-id')))).sort(),
@@ -341,7 +357,7 @@ async function checkNestedProjectionGraph(page: Page, dialog: Locator, releaseDe
     await unit.getByRole('button', { name: `In ${child.title} hineinzoomen`, exact: true }).press('Enter')
     const board = dialog.locator(`.lum-canvas[data-scope-id="${scopeId}"][aria-busy="false"]`)
     await board.waitFor()
-    await dialog.getByRole('button', { name: 'Diese Ebene einpassen', exact: true }).click()
+    await fitLevel(dialog)
     await page.waitForFunction(count => document.querySelectorAll('.lum-flow [data-entry-kind="assessment"]').length === count,
       child.assessments.length)
     const leaves = board.locator('[data-entry-kind="assessment"]')
