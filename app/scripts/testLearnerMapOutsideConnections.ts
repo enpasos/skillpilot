@@ -5,6 +5,7 @@ import type { LearningMapFixture } from '../src/components/learningUnitMap/types
 import { bundleOutsideConnections, getOutsideConnections, outsideConnectionIndex } from '../src/components/learningUnitMap/outsideConnections'
 import { buildLearnerUnitMapProjection, filterLearnerUnitMapToSubjects, type LearnerMapUnitIdentity,
   type LearnerUnitMapProjectionInput } from '../src/utils/learnerNavigation/learnerUnitMapProjection'
+import { withCatalogLearningUnits } from '../src/utils/catalogLearningUnits'
 import { deriveLearnerUnitMapPreview } from '../src/utils/learnerNavigation/learnerUnitMapPreview'
 import { buildDirectChildrenMap } from '../src/utils/treeProjectionRuntime'
 
@@ -105,7 +106,8 @@ const brief = (fixture: LearningMapFixture, id: string) => {
 {
   const source = JSON.parse(readFileSync(new URL(
     '../../curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json', import.meta.url), 'utf8'))
-  const { goals: rawGoals, ...meta } = source
+  // Since step S2 (1 December 2026) the course declares its units on its clusters; the map reads them through the course model.
+  const { goals: rawGoals, ...meta } = withCatalogLearningUnits(source)
   const goals = (rawGoals as { id: string; title: string; type: string; tags?: string[]; contains?: string[]; requires?: string[] }[])
     .map(raw => ({ ...goal(raw.id, raw.contains ?? [], raw.requires ?? [], meta.landscapeId, raw.title), tags: raw.tags ?? [],
       type: raw.type as UiGoal['type'] }))

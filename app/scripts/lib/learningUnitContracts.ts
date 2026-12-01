@@ -357,14 +357,11 @@ export interface DerivedLearningUnits {
  * The landscape/unit pairs that may still declare a learning unit in the old form (`programUnits` entry of
  * kind `learningUnit` with `own` placements in `goalPlacements`). Product Owner decision of 1 December 2026,
  * docs/dev/course-units-on-clusters-concept-2026-12-01.md: a course unit is declared on its catalog cluster;
- * the old form stays readable only for the Linear Algebra course until its conversion (step S2), for the
- * three Gymnasium catalog units until they move into the Hessian views (step S3), and for the existing test
- * fixtures. Every other old-form declaration is refused (`LU-LEGACY`).
+ * the Linear Algebra course was converted in step S2, and the old form stays readable only for the three
+ * Gymnasium catalog units until they move into the Hessian views (step S3) and for the existing test fixtures.
+ * Every other old-form declaration is refused (`LU-LEGACY`).
  */
 export const LEGACY_LEARNING_UNIT_DECLARATIONS: ReadonlyArray<{ landscapeId: string; unitIds: readonly string[]; until: string }> = [
-  // The Linear Algebra course (MIT 18.06 aligned), until S2.
-  { landscapeId: '3bdc6a37-9468-50ab-aee4-0a6180db477b', until: 'S2', unitIds: ['course', 'u0', 'part-1', 'u1', 'u2', 'u3',
-    'u4', 'u5', 'u6', 'u6b', 'part-2', 'u7', 'u8', 'u9', 'u10', 'part-3', 'u11', 'u12', 'u13', 'u14', 'u15'] },
   // The three Gymnasium catalog units, until S3.
   { landscapeId: '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', until: 'S3', unitIds: ['math-natural-numbers', 'math-dot-product-projection'] },
   { landscapeId: '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a', until: 'S3', unitIds: ['physics-constant-acceleration'] },

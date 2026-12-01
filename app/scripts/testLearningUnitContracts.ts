@@ -254,9 +254,16 @@ for (const fixture of fixtures.cases) {
     { start: ['first'] }, ['start']), [['LU-E2', 'u', /cycle start -> first -> start: start before first \(the opening comes first\), first before start \(start requires first\)/u]])
   expectOrder('two openings give no opening rule', boardFindings([orderUnit('u')], { u: ['start', 'second'] }, { start: ['second'] }, ['start', 'second']), [])
   // The shipped linear algebra course declares its order on every level and is valid with it;
-  // validate:learning-units reads the Gymnasium catalog, so this gate holds the course.
+  // validate:learning-units reads the Gymnasium catalog, so this gate holds the course. Since step S2 (1 December
+  // 2026) the course declares its units on its clusters; they are read through the one course model.
   const course = json('curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json') as UnitGraphLandscape
-  const courseOrder = (course.programUnits ?? []).flatMap((unit) => ((unit.after ?? []) as string[]).map((previous) => `${previous}<${String(unit.id)}`))
+  assert.equal(course.programUnits, undefined, 'the course has no programUnits since step S2')
+  assert.equal(course.goalPlacements, undefined, 'the course has no goalPlacements since step S2')
+  const courseModel = courseModelOf(course)
+  assert.equal(courseModel.mixedForms, false)
+  const coursePrograms = courseModel.programUnits as UnitGraphLandscape['programUnits'] & object
+  const coursePlacements = courseModel.goalPlacements as UnitGraphLandscape['goalPlacements'] & object
+  const courseOrder = coursePrograms.flatMap((unit) => ((unit.after ?? []) as string[]).map((previous) => `${previous}<${String(unit.id)}`))
   assert.equal(courseOrder.length, 16, `the course declares 16 order steps: ${courseOrder.join(' ')}`)
   const courseGraph = new UnitGraph([course])
   assert.deepEqual(lines(validateLearningUnits([course], courseGraph).findings), [], 'the shipped course is valid with its declared order')
@@ -264,9 +271,9 @@ for (const fixture of fixtures.cases) {
   // the transitive closure of `requires` already lies in the order generated from the direct `requires`.
   {
     const key = (goalId: string) => `${course.landscapeId}:${goalId}`
-    const courseUnits = (course.programUnits ?? []).map((unit) => ({ id: String(unit.id), parent: unit.parentUnitId as string | undefined,
+    const courseUnits = coursePrograms.map((unit) => ({ id: String(unit.id), parent: unit.parentUnitId as string | undefined,
       after: (unit.after ?? []) as string[] }))
-    const ownOf = (unitId: string) => (course.goalPlacements ?? []).filter((placement) => placement.unitId === unitId).map((placement) => String(placement.goalId))
+    const ownOf = (unitId: string) => coursePlacements.filter((placement) => placement.unitId === unitId).map((placement) => String(placement.goalId))
     const childrenOf = (unitId: string) => courseUnits.filter((unit) => unit.parent === unitId)
     const scopeOf = (unitId: string): string[] => [...ownOf(unitId), ...childrenOf(unitId).flatMap((child) => scopeOf(child.id))]
     let pairs = 0, modelled = 0, implied = 0
@@ -390,9 +397,8 @@ for (const fixture of fixtures.cases) {
     programUnits: [{ ...oldForm('L').programUnits![0], id: 'unlisted' }], goalPlacements: [{ goalId: 'oa', unitId: 'unlisted', relation: 'own' },
       { goalId: 'qa', unitId: 'unlisted', relation: 'own' }] }]), [['LU-LEGACY', 'unlisted', /declared in programUnits/u]])
   assert.deepEqual(LEGACY_LEARNING_UNIT_DECLARATIONS.filter((entry) => entry.until !== 'fixture').map((entry) =>
-    [entry.landscapeId, entry.unitIds.length]), [['3bdc6a37-9468-50ab-aee4-0a6180db477b', 21],
-    ['68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', 2], ['7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a', 1]],
-  'the old form is kept for the Linear Algebra course and the three Gymnasium units only')
+    [entry.landscapeId, entry.unitIds.length]), [['68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', 2], ['7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a', 1]],
+  'the old form is kept for the three Gymnasium units only; the Linear Algebra course is converted (step S2)')
 
   // The same course in both forms gives the same units: the nested backend fixture and the shipped Linear Algebra course.
   const toCatalogForm = (landscape: UnitGraphLandscape) => {
@@ -434,13 +440,17 @@ for (const fixture of fixtures.cases) {
   assert.deepEqual(nested.converted.goals.map((goal) => (goal as Goal).learningUnit ?? null),
     nestedNew.goals.map((goal) => (goal as Goal).learningUnit ?? null), 'the new-form fixture is the nested fixture with its units on their clusters')
   sameUnits('the nested fixture', nestedOld, nestedNew, nested.clusterOf, nested.units, nested.own)
+  // The Linear Algebra course declares its 21 units on its clusters since step S2; the golden comparison of its boards
+  // and goal-book editions before and after the conversion is testLinearAlgebraUnitsOnClusters.ts.
   const linearAlgebra = json('curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json') as UnitGraphLandscape
-  const converted = toCatalogForm(linearAlgebra)
-  assert.equal(converted.clusterOf.size, 21, 'every unit of the Linear Algebra course has its cluster')
-  sameUnits('the Linear Algebra course', linearAlgebra, converted.converted, converted.clusterOf, converted.units, converted.own)
-  expectCatalog('the Linear Algebra course in the new form', catalogFindings([converted.converted]), [])
+  const linearAlgebraUnits = projectCatalogLearningUnits(linearAlgebra)
+  assert.deepEqual(linearAlgebraUnits.findings, [])
+  assert.equal(linearAlgebraUnits.units.length, 21, 'every unit of the Linear Algebra course is declared on its cluster')
+  assert.deepEqual(linearAlgebraUnits.goalIdsOutsideUnits, [], 'every atomic goal of the course lies in a unit')
+  expectCatalog('the Linear Algebra course in the new form', catalogFindings([linearAlgebra]), [])
   // No package format carries the declaration yet: FWU-OWL and the other package paths refuse it by name.
-  assert.doesNotThrow(() => assertNoCatalogLearningUnits(linearAlgebra, 'course.json'))
+  assert.doesNotThrow(() => assertNoCatalogLearningUnits(nestedOld, 'course.json'))
+  assert.throws(() => assertNoCatalogLearningUnits(linearAlgebra, 'course.json'), UnsupportedCatalogLearningUnitError)
   assert.throws(() => assertNoCatalogLearningUnits(course(), 'course.json'), (error: unknown) => error instanceof UnsupportedCatalogLearningUnitError
     && /^course\.json: goal a of landscape C declares learningUnit on its cluster; /u.test(error.message))
 }
