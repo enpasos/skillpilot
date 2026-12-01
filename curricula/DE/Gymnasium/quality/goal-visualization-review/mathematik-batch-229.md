@@ -1,0 +1,14 @@
+# Hessen · Mathematik · Bildprüfung 229
+
+8 hessische Ziele aus der Arbeitsliste mathematik-seki, Charge 1. Die fachliche Zweitsicht behält 4 Bilder bei und nimmt 4 neu gezeichnete Fassungen nach Gegenprüfung an. Befunde, Alttexte und gebundene Bildhashes stehen im [Einzelnachweis](p3-hessen-mathematik-seki-01-20261201.json).
+
+| Ziel-ID | Titel | Entscheidung | Bildbefund |
+| --- | --- | --- | --- |
+| `191c67db-44a8-4f63-994a-d85e8e301194` | Rechenvorteile mit Kommutativ- und Assoziativgesetz nutzen | `accepted_pilot_after_regeneration` | Vertauschen von 4 und 7 gefolgt von neuer Klammerung der vier positiven Summanden. (13+7)+(4+6)=20+10=30. Die Farbkarten lassen jede Zahl durch die zwei Schritte verfolgen. |
+| `54148506-c23f-41b8-959b-068dd194cf15` | Einfache multiplikative Gleichungen unter Bereichsbedingungen lösen | `accepted_pilot_after_regeneration` | Faktor, Dividend und Divisor kommen in drei getrennten Gleichungen vor. Die Proben 3·4=12, 20:5=4 und 30:5=6 gehen auf. Der Fall eines unbekannten Divisors ist ausdrücklich auf x≠0 beschränkt. |
+| `5d1decb2-b01b-5c85-88fc-9fc255ff9776` | Klammerterme und Rechenreihenfolge sicher auswerten | `accepted_pilot` | Klammer, Produkt und Differenz ergeben nacheinander 7, 14 und 9. Die Hervorhebung der jeweils ausgeführten Operation stimmt mit dem Ausgangsterm überein. |
+| `ca8b2e67-7d14-5baf-8404-26820fe3d548` | Brüche und Dezimalbrüche ineinander umwandeln | `accepted_pilot_after_regeneration` | Das zwei mal zwei große Flächenmodell hat genau drei gefärbte Felder. 3/4=0,75 ist endlich. 1/3=0,333… zeigt die periodische Darstellung; 0,33 wird als gerundet ausgewiesen. |
+| `71d43fcc-d787-4874-ae4a-2336364e9c0a` | Grundaufgaben der Prozentrechnung lösen | `accepted_pilot` | Alle drei Umstellungen der Grundgleichung sind korrekt: 20 % von 80 € ergeben 16 €, 15 € entsprechen bei 25 % einem Grundwert von 60 €, 18 € von 60 € sind 30 %. |
+| `b819973b-4cad-48a4-9f7e-f74b5e75ea6c` | Datenverteilungen mithilfe von Kenngrößen und Boxplots vergleichen und deuten | `accepted_pilot` | Beide Boxplots benutzen dieselbe Skala. Für A beträgt der Quartilsabstand 13−7=6, für B ist er 17−6=11. Der Median von B liegt bei 11 und damit über dem Median 10 von A. |
+| `34200b88-c616-58f6-aa03-efb9fd766f88` | Mittelsenkrechten konstruieren und begründen | `accepted_pilot` | Die gleichen Teilstrecken AM und MB und der rechte Winkel kennzeichnen die Mittelsenkrechte. Der eingezeichnete Punkt P auf ihr hat gleich lange Verbindungen zu A und B. |
+| `57fbbf31-9b8c-5408-9af5-fbc73acd12bb` | Volumeneinheiten deuten und umrechnen | `accepted_pilot_after_regeneration` | An den drei Würfelrichtungen lassen sich je zehn Abschnitte zählen. Die separat gezeichnete 10×10-Schicht entspricht 100 dm³, zehn Schichten 1000 dm³=1000 l. Der Zusatz 2500 cm³=2,5 l passt zum Umrechnungsfaktor. |

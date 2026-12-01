@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-11-28T00:50:04.318Z
+Generated: 2026-12-01T06:23:24.475Z
 
 Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 
@@ -24,14 +24,14 @@ Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 | Dokumentierte Coverage | 100.0% |
 | Coverage-Gate | bestanden |
 | Release-approved Visualisierungen | 0 |
-| Review-Ledger-Dateien | 267 |
+| Review-Ledger-Dateien | 268 |
 | Offene Provider-Deferred-Ziele | 0 |
 | Offene Quality-Deferred-Ziele | 0 |
 | Offene Provider-Quota-Ziele | 0 |
 | Provider-Quota-blockierte Ledger | 2 |
 | Regulaere unvisualisierte Ziele ohne Deferred-Status | 0 |
-| Verlinkt ohne akzeptierende Ledger-Entscheidung oder aktuelle AI-QA | 0 |
-| Verlinkt mit aktueller hashgebundener AI-QA, ohne akzeptierende Ledger-Entscheidung | 70 |
+| Verlinkt ohne akzeptierende Ledger-Entscheidung oder aktuelle AI-QA | 70 |
+| Verlinkt mit aktueller hashgebundener AI-QA, ohne akzeptierende Ledger-Entscheidung | 0 |
 | Akzeptierende Review-Entscheidung ohne Link | 0 |
 
 ## Linked Review Status
@@ -55,14 +55,14 @@ Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 | `accepted_current_text_retained` | 2 |
 | `accepted_documented_repo_native_fallback` | 7 |
 | `accepted_existing_asset` | 11 |
-| `accepted_pilot` | 606 |
+| `accepted_pilot` | 610 |
 | `accepted_pilot_after_exact_png_review` | 2 |
 | `accepted_pilot_after_fresh_ai_review` | 96 |
 | `accepted_pilot_after_fresh_ai_review_correction` | 1 |
 | `accepted_pilot_after_original_resolution_ai_review` | 53 |
 | `accepted_pilot_after_provider_retry` | 2 |
 | `accepted_pilot_after_reference_guided_regeneration` | 1 |
-| `accepted_pilot_after_regeneration` | 174 |
+| `accepted_pilot_after_regeneration` | 178 |
 | `accepted_pilot_after_resume` | 5 |
 | `accepted_pilot_after_second_attempt` | 13 |
 | `accepted_pilot_after_second_regeneration` | 15 |
@@ -171,44 +171,44 @@ Weitere 27 Eintraege stehen in der JSON-Begleitdatei.
 
 ### Current Exact-Byte AI QA Without Accepted Ledger Review
 
-| Goal ID | Title | Latest ledger decision | Current QA asset SHA-256 |
-| --- | --- | --- | --- |
-| `6c26a00a-ad1e-59cc-93e2-a38e1683665c` | Achsenschnittpunkte und Vorzeichen quadratischer Funktionen aus Graphen deuten | - | `sha256:8697ead37c9f52e0dbf5474a6a2f964fb249118e0f52b3d29134dbf660d57a23` |
-| `74dc4b0d-a167-564c-bdc1-5cf510aee280` | Algebraische Terme ausmultiplizieren | `deferred_provider_limitation` | `sha256:a03a52c3259669e99836770640c2e19ad1e77a7b15a119f5a167ba10c5c539fd` |
-| `96c55cb6-d2c7-5145-8567-b5f570f55a8a` | Algebraische Terme faktorisieren | `deferred_provider_limitation` | `sha256:ad705c2b94b1e59d06d82d6834e4fcef28fb58bcd0750afb75c4a1109e2f920b` |
-| `e2bf726a-126c-5c66-9fbb-6e04c129bb0f` | Äquivalenz durch Begründung oder Gegenbeispiel prüfen | `deferred_provider_limitation` | `sha256:8a49fe5712e844c33ec5f3fdb15cf426c43be60d7008b725650f97d748dba8b5` |
-| `630bb145-9a3f-5c88-ab5a-fb69a9bb76e4` | Arithmetische Reihen untersuchen | - | `sha256:ac96aff6ac27effb52d076b2dcf27897fff22f2390ea6e9bf569640f189c1223` |
-| `308f19e2-e202-5300-a2fa-1eaa717f4e73` | Asymptotisches Verhalten exponentieller Funktionen deuten | `deferred_provider_limitation` | `sha256:3f4b1c6120b0ab626c5b4f8e384fc8518cef7e29dd02a13c5560fcd141d4f9df` |
-| `21676dae-8619-59d1-89e3-a35bb2297e2c` | Aus dem Funktionsgraphen einen Stammfunktionsgraphen skizzieren | - | `sha256:c0a71332b8ed8877f8e87ae7898007aeb29e4436680bf804b2e17692051d773a` |
-| `85eda551-cfc1-52c6-a252-4c7394c1f7e6` | Aus einem Stammfunktionsgraphen den Funktionsgraphen skizzieren | - | `sha256:3e76f9f36d4f0b9e9187ee2f85e08c0e45b9300bd143ff2c29568d5c1dd1aedb` |
-| `4ae9e316-509f-517d-bd94-a165817af24f` | Begrenzte Wachstums- und Zerfallsprozesse aus Daten modellieren | `deferred_provider_limitation` | `sha256:21963bd9c0e8c10e257db5b84786a64cd97c5c781f81bf54beb63f0be0b57eff` |
-| `e495fa38-b198-5280-a405-9e41cafd6d17` | Bernoulli-Experimente und -Ketten identifizieren und parametrisieren | `deferred_provider_limitation` | `sha256:165fb00a213aa4f21401a2e4a121c1121cce7dc27ed28ab047c932520e01152b` |
-| `aa00edfa-cf8d-500e-994f-7e33a5ebd045` | Binomialwahrscheinlichkeiten bestimmen und deuten | `deferred_provider_limitation` | `sha256:58cd2f73b87e66856188dc09c03562dbd8cb6186174e3745014e6162f6dfb837` |
-| `b7cc2fc4-c695-5a97-93b0-3a619c632ca8` | Das empirische Gesetz der großen Zahlen erläutern | `deferred_provider_limitation` | `sha256:6ab1febb836104ecfeec6ffb0e3201705028b613687dec5d0f6a80758e230c41` |
-| `6a3502ee-b616-5db7-88fc-8951f33c9f63` | Den Kehrsatz des Pythagoras beweisen | - | `sha256:dd76447150b51af15d97264ef9eccd3d656ac51d2a380582a80028de145450c6` |
-| `487ec508-f421-5a5a-a84c-98f88a8fb3e5` | Den Satz des Pythagoras geometrisch beweisen | - | `sha256:bd98f29244650f931965ec217ab32ec0dae003ecb26c2b7f1a0b83b6495190fa` |
-| `9b6f4d7d-a804-5666-b7ea-85bb3c73da4a` | Die Formel für Binomialwahrscheinlichkeiten an einem Beispiel begründen | `deferred_provider_limitation` | `sha256:cfc3330cbdeee3ec592a19662174cb7f4f80af70cb3c857c185baf2a5015ada0` |
-| `f257b71b-0250-5b4b-86bb-f317f79c355a` | Die Schwerpunktformel eines Dreiecks mit Ortsvektoren herleiten (LK) | - | `sha256:3bfabb593d9656f186c1338dfdd285eb738b20bf52581bb20251f444d5b411f6` |
-| `a7778885-17aa-5eeb-a6a7-fbf4c8d55a16` | Die Verteilungsfunktion der Normalverteilung als Integralfunktion deuten (LK) | `deferred_provider_limitation` | `sha256:0aab1d68fb4f8e45fa13525b19a836fb00a2efa921822f397ac7f32c7144ef94` |
-| `a8fdbaeb-7c0a-58ff-aab5-2fb871ae2fb0` | Die Zahlbereichserweiterung zu komplexen Zahlen mathematisch begründen (LK) | `deferred_provider_limitation` | `sha256:ac42af07cb94d6131e20ee4d3de6a7011661b4a19f21c536615692372486f70b` |
-| `55d0474b-b82c-59b6-a62a-b6a0a34d9c4b` | Diskrete und stetige Zufallsgrößen unterscheiden (LK) | `deferred_provider_limitation` | `sha256:e4aa9210b0831521cbc1388ec9bf48e9fd4fee4658e3c6bde4e980e9e1491102` |
-| `3017e774-8d9f-5129-828f-7684db5afc1e` | Dreiecke aus Kongruenzangaben konstruieren | `deferred_provider_limitation` | `sha256:90cc10eb382f715b7cfc217685d2ee8c86eef357d7d651b7d71ef31877799a71` |
-| `570d5931-f126-5bb4-8b7f-db236d6b727f` | Eine Kreistangente im Berührpunkt konstruieren | `deferred_provider_limitation` | `sha256:48971c7fddbb8ab7fdf890a2a65f0063ad7ea617df5341823ae5c23f84031778` |
-| `976def9e-c81c-5875-9d87-a1024318ce48` | Eine Raumgerade an einem Punkt spiegeln (LK) | - | `sha256:fdc3c40b33180d1e6ea07a76380bfa855b08282e7e0ddf921e8701c18e100c63` |
-| `ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c` | Empirische und theoretische Wahrscheinlichkeit unterscheiden | `deferred_provider_limitation` | `sha256:4fbd8328581da6ab5f79903b9d874bcf0c5d2f765c4582897e222c4b4240332e` |
-| `a1c79897-6ded-57f8-bee1-2d365a5083c9` | Extremwert, Wertemenge und Monotonie quadratischer Funktionen aus dem Graphen bestimmen | - | `sha256:8697ead37c9f52e0dbf5474a6a2f964fb249118e0f52b3d29134dbf660d57a23` |
-| `53d52b0c-1fd7-4a36-bc14-ba41e7dc6d5d` | Fixgeraden affiner Abbildungen untersuchen (LK, A1) | - | `sha256:cf5253f1819d27b671c6d780fc3e22b46ff24b127508603bb069771aa890863c` |
-| `1a63bf83-1dd5-4eb2-bd8e-f9cfa02f4c42` | Fixpunktmengen affiner Abbildungen bestimmen (LK, A1) | - | `sha256:e8432615942c82fd684f6e33994eeaa20e7e278d40a8483c4e41cd4979cae88e` |
-| `2f073195-52ef-5219-926c-f3f58ebdc556` | Flächeninhalte von Kreisen und Kreisausschnitten bestimmen | - | `sha256:75f10fcf70cc0e3b7c2c34a1cabd50eab3d6f10657256e207210b948c53968f5` |
-| `5518ceb3-f668-5b52-a9b1-57653b16ca98` | Funktions- und Ableitungsgraphen in Beziehung setzen | - | `sha256:e88426d1ac5bba09ec3ac51fb87380342fb29577f2da3f9b3d03e14871390fc2` |
-| `74b5a01b-c086-51d0-bc66-046029c92ef7` | Geometrische Reihen untersuchen | - | `sha256:e8f80fe97fd829028eab68f82452aaf0cf98497b9baf11af8acd9310a14c96b9` |
-| `bc6e4c14-d4f7-537e-8e83-9b5c0086e807` | Graphen einfacher Hyperbeln mit Asymptoten zeichnen | `deferred_provider_limitation` | `sha256:0a92fbd2f1b3327e58d1e6dd05a6dbac7d426ba4e4cd4dc3e0a3d545ffe5d1d7` |
-
-Weitere 40 Eintraege stehen in der JSON-Begleitdatei.
+Keine Eintraege.
 
 ### Linked Without Accepted Ledger Review or Current AI QA
 
-Keine Eintraege.
+| Goal ID | Title | Link status | Latest ledger decision |
+| --- | --- | --- | --- |
+| `6c26a00a-ad1e-59cc-93e2-a38e1683665c` | Achsenschnittpunkte und Vorzeichen quadratischer Funktionen aus Graphen deuten | `pilot` | - |
+| `74dc4b0d-a167-564c-bdc1-5cf510aee280` | Algebraische Terme ausmultiplizieren | `pilot` | `deferred_provider_limitation` |
+| `96c55cb6-d2c7-5145-8567-b5f570f55a8a` | Algebraische Terme faktorisieren | `pilot` | `deferred_provider_limitation` |
+| `e2bf726a-126c-5c66-9fbb-6e04c129bb0f` | Äquivalenz durch Begründung oder Gegenbeispiel prüfen | `pilot` | `deferred_provider_limitation` |
+| `630bb145-9a3f-5c88-ab5a-fb69a9bb76e4` | Arithmetische Reihen untersuchen | `pilot` | - |
+| `308f19e2-e202-5300-a2fa-1eaa717f4e73` | Asymptotisches Verhalten exponentieller Funktionen deuten | `pilot` | `deferred_provider_limitation` |
+| `21676dae-8619-59d1-89e3-a35bb2297e2c` | Aus dem Funktionsgraphen einen Stammfunktionsgraphen skizzieren | `pilot` | - |
+| `85eda551-cfc1-52c6-a252-4c7394c1f7e6` | Aus einem Stammfunktionsgraphen den Funktionsgraphen skizzieren | `pilot` | - |
+| `4ae9e316-509f-517d-bd94-a165817af24f` | Begrenzte Wachstums- und Zerfallsprozesse aus Daten modellieren | `pilot` | `deferred_provider_limitation` |
+| `e495fa38-b198-5280-a405-9e41cafd6d17` | Bernoulli-Experimente und -Ketten identifizieren und parametrisieren | `pilot` | `deferred_provider_limitation` |
+| `aa00edfa-cf8d-500e-994f-7e33a5ebd045` | Binomialwahrscheinlichkeiten bestimmen und deuten | `pilot` | `deferred_provider_limitation` |
+| `b7cc2fc4-c695-5a97-93b0-3a619c632ca8` | Das empirische Gesetz der großen Zahlen erläutern | `pilot` | `deferred_provider_limitation` |
+| `6a3502ee-b616-5db7-88fc-8951f33c9f63` | Den Kehrsatz des Pythagoras beweisen | `pilot` | - |
+| `487ec508-f421-5a5a-a84c-98f88a8fb3e5` | Den Satz des Pythagoras geometrisch beweisen | `pilot` | - |
+| `9b6f4d7d-a804-5666-b7ea-85bb3c73da4a` | Die Formel für Binomialwahrscheinlichkeiten an einem Beispiel begründen | `pilot` | `deferred_provider_limitation` |
+| `f257b71b-0250-5b4b-86bb-f317f79c355a` | Die Schwerpunktformel eines Dreiecks mit Ortsvektoren herleiten (LK) | `pilot` | - |
+| `a7778885-17aa-5eeb-a6a7-fbf4c8d55a16` | Die Verteilungsfunktion der Normalverteilung als Integralfunktion deuten (LK) | `pilot` | `deferred_provider_limitation` |
+| `a8fdbaeb-7c0a-58ff-aab5-2fb871ae2fb0` | Die Zahlbereichserweiterung zu komplexen Zahlen mathematisch begründen (LK) | `pilot` | `deferred_provider_limitation` |
+| `55d0474b-b82c-59b6-a62a-b6a0a34d9c4b` | Diskrete und stetige Zufallsgrößen unterscheiden (LK) | `pilot` | `deferred_provider_limitation` |
+| `3017e774-8d9f-5129-828f-7684db5afc1e` | Dreiecke aus Kongruenzangaben konstruieren | `pilot` | `deferred_provider_limitation` |
+| `570d5931-f126-5bb4-8b7f-db236d6b727f` | Eine Kreistangente im Berührpunkt konstruieren | `pilot` | `deferred_provider_limitation` |
+| `976def9e-c81c-5875-9d87-a1024318ce48` | Eine Raumgerade an einem Punkt spiegeln (LK) | `pilot` | - |
+| `ce2eb0a8-8f4e-5a94-b81d-8d7502dccf9c` | Empirische und theoretische Wahrscheinlichkeit unterscheiden | `pilot` | `deferred_provider_limitation` |
+| `a1c79897-6ded-57f8-bee1-2d365a5083c9` | Extremwert, Wertemenge und Monotonie quadratischer Funktionen aus dem Graphen bestimmen | `pilot` | - |
+| `53d52b0c-1fd7-4a36-bc14-ba41e7dc6d5d` | Fixgeraden affiner Abbildungen untersuchen (LK, A1) | `pilot` | - |
+| `1a63bf83-1dd5-4eb2-bd8e-f9cfa02f4c42` | Fixpunktmengen affiner Abbildungen bestimmen (LK, A1) | `pilot` | - |
+| `2f073195-52ef-5219-926c-f3f58ebdc556` | Flächeninhalte von Kreisen und Kreisausschnitten bestimmen | `pilot` | - |
+| `5518ceb3-f668-5b52-a9b1-57653b16ca98` | Funktions- und Ableitungsgraphen in Beziehung setzen | `pilot` | - |
+| `74b5a01b-c086-51d0-bc66-046029c92ef7` | Geometrische Reihen untersuchen | `pilot` | - |
+| `bc6e4c14-d4f7-537e-8e83-9b5c0086e807` | Graphen einfacher Hyperbeln mit Asymptoten zeichnen | `pilot` | `deferred_provider_limitation` |
+
+Weitere 40 Eintraege stehen in der JSON-Begleitdatei.
 
 ### Accepted Review Without Link
 
