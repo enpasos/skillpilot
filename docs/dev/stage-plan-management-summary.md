@@ -21,6 +21,20 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 1. Dezember 2026, 05:26 MEZ – Ein Kurs in zwei Sprachen, Paket D: das Lernzielbuch der Linearen Algebra in zwei Ausgaben
+
+Der Product Owner will die Lineare Algebra als einen Kurs in zwei Sprachen, wie die Gymnasialfächer, mit einem deutschen Lernzielbuch (30. November 2026). Dieses Paket gibt dem Buch zwei Ausgaben; der deutsche Text selbst folgt in einem eigenen Paket.
+
+**Was gebaut ist.**
+- **Sprache der Ausgabe:** Eine Unit-Chapters-Konfiguration nennt ihre Sprache (`language`). Die englische Ausgabe liest die `*En`-Felder, die deutsche die Hauptfelder; beide drucken dieselben Ziele in derselben Reihenfolge, gebunden an denselben Ziel-Fingerprint.
+- **Die deutsche Ausgabe** (`us-linear-algebra-mit-1806-aligned-de`, „Lineare Algebra · angelehnt an MIT 18.06 (MIT OpenCourseWare)“) wird gebaut und geprüft, ist aber nicht gelistet, bis der Kurs auf Deutsch umgestellt ist. Das Titelblatt druckt den freigegebenen Hinweis, der Prof. Gilbert Strang und die Lizenz CC BY-NC-SA 4.0 der verlinkten MIT-Vorlesungen nennt; diese tragen ihre Sprache (`lang`).
+- **Bilder:** Das Buch folgt der Regel aus #286: Die englische Datei eines Bildes hat einen eigenen QS-Eintrag (`language: "en"`) und wird nur über ihn gedruckt, öffentlich nur, wenn er freigegeben ist; sonst bleibt das Hauptbild.
+- **Unveränderte Bücher behalten ihre Bytes:** Unterscheidet sich ein neues PDF nur im Erzeugungszeitpunkt, übernimmt der Build die veröffentlichten Bytes.
+
+**Nachweise.** Gebaut von Opus. Eine unabhängige Codex-Prüfung urteilte „mit Änderungen übernehmen“; alle sechs Befunde sind umgesetzt. In der Prüfung blieben das englische Buchmodell und die fünf Gymnasialbücher bytegleich. Beim Zusammenführen mit #286 entfiel der eigene QS-Schlüssel je Bild-URL zugunsten der gemergten Regel je Sprache; danach bestehen lokal die Typprüfung und die Modell-, Renderer-, Laufzeit- und Oberflächentests des Buchs, den vollständigen Buchbau prüft die CI.
+
+**Integration offen.** [PR #289](https://github.com/enpasos/skillpilot/pull/289).
+
 ## 1. Dezember 2026, 00:16 MEZ – Kurs Lineare Algebra: Teil I nach der deutschen Prüfung im Englischen berichtigt
 
 Die unabhängige Prüfung des deutschen Teils I (Codex, 30. November 2026) fand inhaltliche Fehler, die in beiden Sprachen standen. Damit beide Sprachen dasselbe sagen, berichtigt dieses Paket das englische Original; die deutsche Fassung übernimmt den berichtigten Text später in ihre `*En`-Felder.
