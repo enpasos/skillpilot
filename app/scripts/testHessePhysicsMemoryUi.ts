@@ -315,9 +315,10 @@ async function checkNestedProjectionGraph(page: Page, dialog: Locator, releaseDe
   const parent = dialog.locator(`.lum-canvas[data-scope-id="${parentScope}"][aria-busy="false"]`)
   const camera = () => dialog.locator('.react-flow__viewport').evaluate(element => (element as HTMLElement).style.transform)
   const children = [
-    { id: 'physics-e1-uniform-motion', title: 'Gleichförmige Bewegung', assessments: [requiredAssessmentIds[0]] },
+    // Since the pilot integration (1 Dec 2026) part A stands beside part D at the end of U2, so U1 has no task of its own.
+    { id: 'physics-e1-uniform-motion', title: 'Gleichförmige Bewegung', assessments: [] as string[] },
     { id: 'physics-e1-accelerated-and-free-fall', title: 'Freier Fall schwerer Kugeln',
-      assessments: [requiredAssessmentIds[3], 'f41e4e30-794e-5ce4-ba5e-cc72712cd691'] },
+      assessments: [requiredAssessmentIds[3], requiredAssessmentIds[0], 'f41e4e30-794e-5ce4-ba5e-cc72712cd691'] },
     { id: 'physics-e1-air-and-vacuum', title: 'Kugel und Feder, Luft und Vakuum', assessments: [requiredAssessmentIds[2]] },
     { id: 'physics-e1-two-motions', title: 'Zwei Bewegungen zugleich',
       assessments: [requiredAssessmentIds[1], horizontalThrowAdditionalAssessmentId] },
@@ -365,6 +366,7 @@ async function checkNestedProjectionGraph(page: Page, dialog: Locator, releaseDe
     assert.deepEqual(ids.sort(), [...child.assessments].sort(), `${child.id}: exact declared assessment membership`)
     observed.push(...ids)
     await board.locator(`[data-entry-id="${memoryId}"]`).waitFor()
+    if (child.assessments.length === 0) continue
     const selectedAssessment = child.assessments.at(-1)!
     await centerGoal(dialog, canonical.goals.find(goal => goal.id === selectedAssessment)!.title)
     await board.locator(`[data-entry-id="${selectedAssessment}"] .lum-node-main`).press('Enter')
