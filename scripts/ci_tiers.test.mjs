@@ -125,6 +125,17 @@ test('the complete check keeps complementary backend partitions and the speciali
   assert.deepEqual(specialized.with, { specialized_only: true })
 })
 
+test('a newer commit of a pull request or of main cancels the older run; scheduled and manual runs stay', () => {
+  // Product Owner, 1 December 2026: main keeps one full report, for its newest commit.
+  const { group, 'cancel-in-progress': cancel } = workflow.concurrency
+  for (const event of ['pull_request', 'push']) {
+    assert.ok(group.includes(`github.event_name == '${event}'`), `${event} runs share the group of their ref`)
+    assert.ok(cancel.includes(`github.event_name == '${event}'`), `${event} runs cancel their older run`)
+  }
+  assert.match(group, /github\.ref \|\| github\.run_id/u)
+  assert.doesNotMatch(cancel, /schedule|workflow_dispatch/u)
+})
+
 test('assessment-only events retain the standalone lane and all main trigger paths are covered', () => {
   const assessment = loadYaml(read('.github/workflows/assessment-completion.yml'))
   assert.ok(assessment.on.pull_request.paths.includes('docs/dev/assessment-gated-completion-implementation-plan.md'))
