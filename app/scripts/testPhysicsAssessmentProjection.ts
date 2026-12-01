@@ -47,6 +47,15 @@ const hesseStageViewIds = new Set(['de-he-gym-physics-gk', 'de-he-gym-physics-lk
   'de-he-gym-sekii-physics-gk', 'de-he-gym-sekii-physics-lk',
   'de-he-gym-physics-gk-g8', 'de-he-gym-physics-lk-g8',
   'de-he-gym-physics-gk-g9', 'de-he-gym-physics-lk-g9'])
+// Closing tasks of the Hessian units E.2 and E.3 (pilot integration of 1 December 2026): Hesse only, placed
+// in their units by the Hessian generator once released and offered in no other Land.
+const hesseUnitClosingTasks = new Set([
+  '13fffbeb-529c-5dd9-8c35-e6b777469f86', 'bec98215-8718-5065-8abb-6401926e143a', 'cc941074-42f5-5c0a-8416-adc2ea6ad5c8',
+  '90c1eaca-f54d-5d18-8639-d7c6a0d0abf6', 'e4a5a5a3-d97a-5dc6-8386-80fa8f3d5ba3', '9ec0f399-1b95-5b4f-8bbe-81b33a3c1b05',
+  '367dd1be-5f2d-5d95-878c-7e0c8da57da3', '5aec5059-3d82-581b-82fe-e27ef10c5e9a', '212ef2a4-33ab-5572-8ddd-15a864ff957d',
+  '206ef70e-1e96-5320-8340-bebcd5f59bbf', '82b6a779-8126-5090-8ca2-ec1efebe09f9', '3bd5cf5e-bf2d-5229-8e48-34dbf843449a',
+  'ff194dd3-4c7d-509f-89ff-279aaa34957f',
+])
 const hesseE1Assessments = new Map([
   ['ee7d5f3d-858f-59d6-89b0-e5a7f437f458', { maxPoints: 17, passingPoints: 14 }],
   ['39f52dcb-ff1d-5cad-9ccb-30da803cfa85', { maxPoints: 18, passingPoints: 15 }],
@@ -318,17 +327,29 @@ for (const [id, spec] of hesseChildAssessments) {
     assert.equal(child.coverageReviews?.find(row => row.assessmentGoalId === id)?.reference, currentPlanningReviewPath)
   }
 }
-// The four E.1 child units of the cut accepted on 23 Nov 2026, each with its closing checks.
+// The four E.1 child units of the cut accepted on 23 Nov 2026, each with its closing checks; since the pilot
+// integration of 1 Dec 2026 part A closes child unit 2, and E.2, its six children and E.3 hold their own closing
+// tasks (the Leistungskurs task N14 is checked by the generator test). The released K3 counts for no coverage.
 const hesseIntroductoryAssessmentPlaces = {
   'physics-e1-motion': [],
-  'physics-e1-uniform-motion': ['ee7d5f3d-858f-59d6-89b0-e5a7f437f458'],
-  'physics-e1-accelerated-and-free-fall': ['f41e4e30-794e-5ce4-ba5e-cc72712cd691'],
+  'physics-e1-uniform-motion': [],
+  'physics-e1-accelerated-and-free-fall': ['ee7d5f3d-858f-59d6-89b0-e5a7f437f458', 'f41e4e30-794e-5ce4-ba5e-cc72712cd691'],
   'physics-e1-air-and-vacuum': ['c933b7d2-edcb-5747-9378-9762659f260a'],
   'physics-e1-two-motions': ['39f52dcb-ff1d-5cad-9ccb-30da803cfa85', 'bcc56921-7107-5f5f-b721-3d5e0d7e1cd9'],
   'physics-e2-newton-and-conservation': [
     '22561c66-3957-5d55-b07a-25de1f359930', '72649cf5-893c-5f03-88bd-a2497171d434', 'be6d4895-65ab-545b-8df9-84e5a308a5e3',
   ],
-  'he-physics-topic-287739a3-6143-55d0-abe7-1a08889e9b49': ['8320bb17-e6ab-50ea-a965-aa331bfd33e1'],
+  'physics-e2-inertia': ['13fffbeb-529c-5dd9-8c35-e6b777469f86'],
+  'physics-e2-force-mass-acceleration': ['bec98215-8718-5065-8abb-6401926e143a'],
+  'physics-e2-force-and-counterforce': ['cc941074-42f5-5c0a-8416-adc2ea6ad5c8'],
+  'physics-e2-several-forces': ['90c1eaca-f54d-5d18-8639-d7c6a0d0abf6', 'e4a5a5a3-d97a-5dc6-8386-80fa8f3d5ba3'],
+  'physics-e2-energy': [
+    '367dd1be-5f2d-5d95-878c-7e0c8da57da3', '9ec0f399-1b95-5b4f-8bbe-81b33a3c1b05', '5aec5059-3d82-581b-82fe-e27ef10c5e9a',
+  ] as string[],
+  'physics-e2-momentum': ['206ef70e-1e96-5320-8340-bebcd5f59bbf', '212ef2a4-33ab-5572-8ddd-15a864ff957d'],
+  'he-physics-topic-287739a3-6143-55d0-abe7-1a08889e9b49': [
+    '3bd5cf5e-bf2d-5229-8e48-34dbf843449a', '8320bb17-e6ab-50ea-a965-aa331bfd33e1', 'ff194dd3-4c7d-509f-89ff-279aaa34957f',
+  ],
   'he-physics-topic-04d1d2df-a94b-5db4-8d07-cbb512c2e0b9': [
     'dd99528a-bae5-5b78-89e6-c6092c927f8d', '3791c574-2194-52fa-846b-ee1d4e2c5877',
   ],
@@ -346,6 +367,17 @@ const hesseIntroductoryAssessmentPlaces = {
     '879491c0-7153-570b-91f4-c61d9fe8a143', '7c0b94b9-2af7-59d4-bfae-278a3418f6a8',
   ],
 }
+// A closing task of a Hessian unit is offered once released; until the K3 edition is released, the released
+// K3 closes the derivation in the energy child, afterwards it stands in E.2 and counts for no coverage.
+const releasedHesseUnitTasks = [...hesseUnitClosingTasks]
+  .filter(id => canonicalLandscape.goals.find(goal => goal.id === id)?.examData?.reviewStatus === 'released')
+assert([0, hesseUnitClosingTasks.size].includes(releasedHesseUnitTasks.length), 'the Hessian closing tasks are released together')
+for (const [unitId, taskIds] of Object.entries(hesseIntroductoryAssessmentPlaces) as [string, string[]][]) {
+  ;(hesseIntroductoryAssessmentPlaces as Record<string, string[]>)[unitId] =
+    taskIds.filter(id => !hesseUnitClosingTasks.has(id) || releasedHesseUnitTasks.includes(id))
+}
+;(hesseIntroductoryAssessmentPlaces as Record<string, string[]>)[releasedHesseUnitTasks.length
+  ? 'physics-e2-newton-and-conservation' : 'physics-e2-energy'].push('e0085acf-af64-5c73-8abf-85a5bbfbdaa6')
 const newHesseDurationViewIds = new Set([
   'de-he-gym-physics-gk-g8', 'de-he-gym-physics-lk-g8',
   'de-he-gym-physics-gk-g9', 'de-he-gym-physics-lk-g9',
@@ -742,7 +774,8 @@ for (const filename of readdirSync(viewDirectory).filter((name) => name.endsWith
         && (goal.id !== derivationTaskId || offersDerivation)
         && (goal.id !== protocolOffer.assessmentGoalId || offersIndividualProtocol)
         && !(admitsHesseE1Assessments && hesseChildVariantByHistorical.has(goal.id))
-        && (admitsHesseE1Assessments || !hesseChildAssessments.has(goal.id)))
+        && (admitsHesseE1Assessments || !hesseChildAssessments.has(goal.id))
+        && (!hesseUnitClosingTasks.has(goal.id) || (admitsHesseE1Assessments && releasedHesseUnitTasks.includes(goal.id))))
     assert(expectedTasks.length > 0, `${view.viewId}: ${sourceRoot.title} has no applicable source tasks`)
 
     for (const source of expectedTasks) {
@@ -805,8 +838,11 @@ assert.equal(retiredMixedMotionDurationPairs, 2)
 const retiredMixedMotionOriginalPairs = precedingMixedMotionOffers.size - retiredMixedMotionDurationPairs
 assert.equal(retiredMixedMotionOriginalPairs, 30)
 assert.equal(derivationTargetViews, 14, 'Eight Hessian, four Saarland and two Saxon LK views offer the derivation and K3.')
-assertCount('practiceTaskPairs', 4278 - retiredOriginalPairs - retiredMixedMotionOriginalPairs + 10,
-  320 - retiredHesseDurationPairs - retiredMixedMotionDurationPairs + 4,
+// The closing tasks of the Hessian units E.2 and E.3 (1 Dec 2026): twelve in each Grundkurs and thirteen in each
+// Leistungskurs view (N14), so 50 in the four original and 50 in the four duration views.
+const hesseUnitClosingTaskPairs = releasedHesseUnitTasks.length ? 2 * 12 + 2 * 13 : 0
+assertCount('practiceTaskPairs', 4278 - retiredOriginalPairs - retiredMixedMotionOriginalPairs + 10 + hesseUnitClosingTaskPairs,
+  320 - retiredHesseDurationPairs - retiredMixedMotionDurationPairs + 4 + hesseUnitClosingTaskPairs,
   'Expose every current canonical collection obligation, including the new individual and nested assessments.')
 assertCount('abiturTaskPairs', 480, 32, 'Every applicable view must expose both Abitur sample exams and all eight proposals.')
 assertCount('preservedSekITaskPairs', 30, 0, 'Preserve the source-backed Sek-I task placements, including six SL/SN astronomy placements.')

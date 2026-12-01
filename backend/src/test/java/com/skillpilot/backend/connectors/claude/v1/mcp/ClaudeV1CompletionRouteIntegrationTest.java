@@ -72,6 +72,12 @@ class ClaudeV1CompletionRouteIntegrationTest {
     private static final String PROFILE = "automatic:personal-curriculum";
     private static final String MOTION_OPENING = "a4d4efe1-7d30-526b-ac9c-806113da4363";
     private static final String FALL_OPENING = "b4e95dce-8537-5e38-8aa6-0d9cfaa2b19e";
+    // Since the pilot integration of 1 December 2026 every E.1 child opens with its own opening.
+    // The openings of E.2 and of its child "several forces", where road traffic stands since the E.2 cut.
+    private static final List<String> TRAFFIC_UNIT_OPENINGS = List.of(
+            "4efac441-84c2-5f00-8662-b60e187782c1", "1e8447ae-a678-5333-8a3f-461111bd2dba");
+    private static final java.util.Set<String> CHILD_OPENINGS = java.util.Set.of(FALL_OPENING,
+            "d848a3f7-b4a8-51f4-8488-709ed645a82e", "a8ed16f6-c907-590d-8dc4-0ee08c7b949d", "2f16e818-e631-54a8-8da4-c63aa7507550");
     private static final String ROOT = "a0e13c56-c25f-4742-9272-3a1a603ee52e";
     private static final String MATH = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
     private static final String PREPARATION = "3016ec37-1c2e-47db-83f5-e767923bc97e";
@@ -324,7 +330,8 @@ class ClaudeV1CompletionRouteIntegrationTest {
         List<String> sections = mapper.convertValue(path.path("sections"), new TypeReference<>() {});
         assertThat(sections).containsSubsequence("E.1 Bewegungen und ihre Beschreibung", "Einführungsphase: Mechanik",
                 "Sekundarstufe II (GK)", "Physik");
-        assertThat(detail.path("unitIntroduction").path("question").asText()).contains("Ein Ball rollt vom Tisch");
+        // Since the pilot integration of 1 Dec 2026 the throw's own child unit introduces it, with the exercise of E.1.
+        assertThat(detail.path("unitIntroduction").path("question").asText()).contains("Der Ball verlässt die Tischkante");
         assertThat(detail.path("practiceExercise").path("prompt").asText()).isNotBlank();
         // FF->LAWS edge (23 Nov 2026): the motion laws now reach the throw through the free-fall goal only.
         assertThat(detail.path("prerequisites")).hasSize(1);
@@ -1493,8 +1500,9 @@ class ClaudeV1CompletionRouteIntegrationTest {
         assertThat(masteryRepository.findByLearner_SkillpilotId(learnerId)).extracting(Mastery::getGoalKey)
                 .containsExactlyInAnyOrderElementsOf(parts);
         successful(ClaudeV1Contract.TOOL_SET_MASTERY, writeArgs("individual-parent-opening", version(), Map.of("goalId", MOTION_OPENING)));
-        if (FALL_OPENING.equals(learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId())) {
-            successful(ClaudeV1Contract.TOOL_SET_MASTERY, writeArgs("individual-child-opening", version(), Map.of("goalId", FALL_OPENING)));
+        String childOpening = learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId();
+        if (CHILD_OPENINGS.contains(childOpening)) {
+            successful(ClaudeV1Contract.TOOL_SET_MASTERY, writeArgs("individual-child-opening", version(), Map.of("goalId", childOpening)));
         }
         String continuedGoal = learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId();
         if (strict) assertThat(continuedGoal).isIn(outstanding);
@@ -1622,8 +1630,9 @@ class ClaudeV1CompletionRouteIntegrationTest {
     // E.1 cut (23 Nov 2026): reference frames and road traffic left the section, the t-v diagram, the
     // motion laws and the light/heavy fall comparison joined it, so each plan gains one position.
     @ParameterizedTest
-    @CsvSource({"G8,SekII,GK,20", "G9,SekII,GK,20", "G8,CrossStage,GK,19", "G9,CrossStage,GK,19",
-            "G8,SekII,LK,20", "G9,SekII,LK,20", "G8,CrossStage,LK,19", "G9,CrossStage,LK,19"})
+    // Since the pilot integration of 1 Dec 2026 the three new openings of the E.1 children add three positions.
+    @CsvSource({"G8,SekII,GK,23", "G9,SekII,GK,23", "G8,CrossStage,GK,22", "G9,CrossStage,GK,22",
+            "G8,SekII,LK,23", "G9,SekII,LK,23", "G8,CrossStage,LK,22", "G9,CrossStage,LK,22"})
     void supplementaryAssessmentRequiresExplicitSelectionInAnIndividualPlan(String duration, String stage, String course, int expected) throws Exception {
         String section = selectHessianMotionUnit(duration, stage, course);
         String physics = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
@@ -2685,8 +2694,8 @@ class ClaudeV1CompletionRouteIntegrationTest {
             var learner = learnerRepository.findById(learnerId).orElseThrow();
             var finished = new CompletionProfileCompiler().normalizePrerequisites(
                     learners.getLearningPlanCompletionContext(learnerId).canonicalGoals()).transitivePrerequisites(moved);
-            masteryRepository.saveAllAndFlush(finished.stream().filter(id -> !id.equals(moved))
-                    .map(id -> new Mastery(learner, id, 1.0)).toList());
+            masteryRepository.saveAllAndFlush(java.util.stream.Stream.concat(finished.stream().filter(id -> !id.equals(moved)),
+                    TRAFFIC_UNIT_OPENINGS.stream()).map(id -> new Mastery(learner, id, 1.0)).toList());
             java.util.function.Supplier<List<String>> storedFocus = () ->
                     focus.findByLearner_SkillpilotId(learnerId).stream().map(PlannedGoal::getGoalId).toList();
             assertThat(storedFocus.get()).containsExactly(section);
@@ -3063,6 +3072,7 @@ class ClaudeV1CompletionRouteIntegrationTest {
             var finished = new java.util.LinkedHashSet<String>(new CompletionProfileCompiler()
                     .normalizePrerequisites(model.canonicalGoals()).transitivePrerequisites(moved));
             finished.addAll(current);
+            finished.addAll(TRAFFIC_UNIT_OPENINGS);
             finished.remove(moved);
             masteryRepository.saveAllAndFlush(finished.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
             // The former section no longer offers the goal. The subject offers other work, and
@@ -3175,6 +3185,7 @@ class ClaudeV1CompletionRouteIntegrationTest {
             var finished = new java.util.LinkedHashSet<String>(prerequisites.transitivePrerequisites(moved));
             finished.addAll(prerequisites.transitivePrerequisites(open));
             finished.addAll(current);
+            finished.addAll(TRAFFIC_UNIT_OPENINGS);
             finished.removeAll(List.of(open, moved));
             masteryRepository.saveAllAndFlush(finished.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
             learners.setPreferences(learnerId, null, false, true, null, true);

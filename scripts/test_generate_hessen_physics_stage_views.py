@@ -41,19 +41,27 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
                      for name in generator.FILES}
 
     def test_energy_derivation_and_ordinary_assessment_in_all_eight_ephase_views(self):
+        # Since the pilot integration of 1 December 2026 the K3 edition closes the derivation in its child
+        # unit; the released K3 stays a target of the views and stands in E.2 after the children.
         derivation = "2d3f849e-20b1-5b3e-90d0-63d98c6b2b1b"
-        task = "e0085acf-af64-5c73-8abf-85a5bbfbdaa6"
+        edition = generator.HESSEN_ENERGY_DERIVATION_EDITION
+        # The edition stands in the energy child once released; until then the released K3 is the task there.
+        task = edition if edition in generator.placed_unit_goals() else generator.HESSEN_ENERGY_DERIVATION_ASSESSMENT
+        released = generator.HESSEN_ENERGY_DERIVATION_ASSESSMENT
         outputs = {name: generator.generate_complete(view)[0] for name, view in self.views.items()}
         outputs.update({path.name: view for path, view, _ in generator.duration_outputs()})
         admitted = []
         for name, view in outputs.items():
             roles = generator.role_atoms(view)
             if view["scope"]["stage"] == "SekI":
-                self.assertFalse({derivation, task} & (roles["target"] | roles["prerequisiteOnly"]))
+                self.assertFalse({derivation, task, released} & (roles["target"] | roles["prerequisiteOnly"]))
                 continue
             admitted.append(name)
             energy = find(view, "physics-e2-energy")
             self.assertTrue({derivation, task} <= generator.role_atoms({"rootNodes": [energy]})["target"])
+            if task == edition:
+                self.assertNotIn(released, generator.role_atoms({"rootNodes": [energy]})["target"])
+                self.assertIn(released, [node.get("goalId") for node in find(view, generator.E2_TOPIC)["children"]])
             self.assertEqual(generator.GOALS[task]["requires"], [derivation])
             self.assertEqual(generator.GOALS[task]["examData"]["coveredGoalIds"], [derivation])
             self.assertNotIn("learningUnit", energy)
@@ -148,8 +156,12 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
     def test_e2_groups_its_content_into_six_child_structures_in_learning_order(self):
         # Cut accepted by the Product Owner on 24 Nov 2026: three axioms, one interplay of
         # forces, two conservation laws. Gravitation is E.5 content.
+        # Once the K3 edition is released (1 December 2026 integration) the released K3 counts for no
+        # coverage and stands with the exams.
         exams = {"68061652-d617-5e51-8d2a-1c686c3c49df", "22561c66-3957-5d55-b07a-25de1f359930",
                  "72649cf5-893c-5f03-88bd-a2497171d434", "be6d4895-65ab-545b-8df9-84e5a308a5e3"}
+        if generator.HESSEN_ENERGY_DERIVATION_EDITION in generator.placed_unit_goals():
+            exams.add(generator.HESSEN_ENERGY_DERIVATION_ASSESSMENT)
         outputs = {name: generator.generate_complete(view)[0] for name, view in self.views.items()}
         outputs.update({path.name: view for path, view, _ in generator.duration_outputs()
                         if view["scope"]["stage"] != "SekI"})
@@ -165,24 +177,32 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
                     unit = find(view, unit_id)
                     self.assertEqual((unit["label"], unit["labelEn"]), (label, label_en))
                     own = [node["goalId"] for node in unit["children"] if node.get("projectionRole") != "prerequisiteOnly"]
-                    expected = [member for member in members if member in targets]
+                    moved_k3 = (generator.HESSEN_ENERGY_DERIVATION_ASSESSMENT
+                                if generator.HESSEN_ENERGY_DERIVATION_EDITION in generator.placed_unit_goals() else None)
+                    expected = [member for member in members if member in targets and member != moved_k3]
                     if unit_id == "physics-e2-several-forces":
-                        expected.extend(["6ba20688-8cbf-5db1-bda8-346893798d2f",
-                                         "d513289a-80a3-5e48-95d3-5791736cddba"])
+                        # The W1 force goal and its task stand before their consumer, the friction task N7.
+                        friction = "90c1eaca-f54d-5d18-8639-d7c6a0d0abf6"
+                        at = expected.index(friction) if friction in expected else len(expected)
+                        expected[at:at] = ["6ba20688-8cbf-5db1-bda8-346893798d2f",
+                                           "d513289a-80a3-5e48-95d3-5791736cddba"]
                     self.assertEqual(own, expected)
                     self.assertTrue(all(node["kind"] != "structure" for node in unit["children"]))
                     placed.update(own)
                 # Everything else at E.2 level is one of its four exams, after the child structures,
                 # or the explicit support reference of a goal that is no target of this view.
                 direct = [node for node in e2["children"] if node["kind"] != "structure"]
-                self.assertEqual({node["goalId"] for node in direct if node.get("projectionRole") != "prerequisiteOnly"}, exams)
+                self.assertEqual(direct[0]["goalId"], generator.HESSEN_E2_OPENING)
+                own = {generator.HESSEN_E2_OPENING}
+                self.assertEqual({node["goalId"] for node in direct if node.get("projectionRole") != "prerequisiteOnly"},
+                                 exams | own)
                 support = [node["goalId"] for node in direct if node.get("projectionRole") == "prerequisiteOnly"]
                 self.assertEqual(len(support), len(set(support)))
                 self.assertFalse(set(support) & targets)
                 self.assertEqual([node["goalId"] for node in e2["children"][-len(exams):]],
                                  [node["goalId"] for node in direct if node["goalId"] in exams])
                 e2_atoms = generator.role_atoms({"rootNodes": [e2]})["target"]
-                self.assertEqual(e2_atoms, placed | exams)
+                self.assertEqual(e2_atoms, placed | exams | own)
                 e5_atoms = generator.role_atoms({"rootNodes": [find(view, generator.E5_TOPIC)]})["target"]
                 for identifier in generator.E2_TO_E5:
                     self.assertNotIn(identifier, e2_atoms)

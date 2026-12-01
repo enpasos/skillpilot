@@ -1749,10 +1749,10 @@ class CompositionViewServiceTest {
         // E.1 cut (23 Nov 2026): E.1 groups its targets in four child units, each with its closing
         // checks. No historical or unactivated multiphase task is offered in E.1;
         // reference frames and the velocity-vector goal remain in E.3.
+        // Since the pilot integration of 1 Dec 2026 part A closes child unit 2 beside part D.
         Map<String, List<String>> ePhaseAssessmentPlacements = new java.util.LinkedHashMap<>(Map.of(
-                "physics-e1-uniform-motion", List.of(
-                        "ee7d5f3d-858f-59d6-89b0-e5a7f437f458"), // A: wagon
                 "physics-e1-accelerated-and-free-fall", List.of(
+                        "ee7d5f3d-858f-59d6-89b0-e5a7f437f458", // A: wagon
                         "f41e4e30-794e-5ce4-ba5e-cc72712cd691"), // voluntary: two free-fall series
                 "physics-e1-air-and-vacuum", List.of(
                         "c933b7d2-edcb-5747-9378-9762659f260a"), // C: vertical throw
