@@ -39,7 +39,7 @@ export type MarkBadge = 'none' | 'plane' | 'disc' | 'ring' | 'pie'
 /** Light colours (at least 3:1 on white) and dark colours of the tones; `app/src/index.css` holds the same tokens. */
 export const markToneColors: Record<MarkTone, { token: string; light: string; dark: string }> = {
   open: { token: '--mark-open', light: '#475569', dark: '#cbd5e1' },
-  active: { token: '--mark-active', light: '#d97706', dark: '#fbbf24' },
+  active: { token: '--mark-active', light: '#b45309', dark: '#fbbf24' },
   own: { token: '--mark-own', light: '#059669', dark: '#34d399' },
   credited: { token: '--mark-credited', light: '#525252', dark: '#a3a3a3' },
   dim: { token: '--mark-dim', light: '#7c899b', dark: '#7f8ba0' },

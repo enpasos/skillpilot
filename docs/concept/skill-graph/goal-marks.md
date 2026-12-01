@@ -38,7 +38,7 @@ but in gray in the tree.
 | State | Glyph colour, light / dark | Badge | Accessible name |
 |---|---|---|---|
 | open | ink `#475569` / `#cbd5e1` | none | "Prüfung, noch offen" |
-| active | amber `#d97706` / `#fbbf24` | filled paper plane (`Send`) | "Prüfung, aktiv" |
+| active | amber `#b45309` / `#fbbf24` | filled paper plane (`Send`) | "Prüfung, aktiv" |
 | own evidence | green `#059669` / `#34d399` | filled disc with a check | "Fachziel, direkt nachgewiesen" |
 | credited | gray `#525252` / `#a3a3a3` | open ring with the same check | "Fachziel, fachlich angerechnet" |
 | unit or section, partly done | ink | pie: green own share, gray credited share | "Lerneinheit, 6 von 11 mit Nachweis: 5 direkt nachgewiesen, 1 fachlich angerechnet, 5 offen" |
