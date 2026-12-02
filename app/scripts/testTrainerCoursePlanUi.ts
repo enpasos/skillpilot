@@ -618,7 +618,7 @@ const verifyExamPreparationUi = async (browser: Browser, baseUrl: string, {
       await confirmation.waitFor()
       assert(activationBodies.length === 0, 'an exam-only preview never publishes automatically')
       await confirmation.getByRole('button', { name: 'Planung jetzt übernehmen', exact: true }).click()
-      await sharedPlanning.getByText('1 Fachpläne sind gemeinsam wirksam. Ein zulässiges Lernziel ist ausgewählt.', { exact: true }).waitFor()
+      await sharedPlanning.getByText('1 Fachplan ist wirksam. Ein zulässiges Lernziel ist ausgewählt.', { exact: true }).waitFor()
       assert(activationBodies.length === 1, 'the selected exam scope activates exactly once after confirmation')
       assertJsonEqual(activationBodies[0]!.plans[0]!.blocks, [savedExam],
         'activation transfers the selected topics and tasks without manufacturing a preparation section')
@@ -665,7 +665,7 @@ const verifyExamPreparationUi = async (browser: Browser, baseUrl: string, {
     }
     await preview.waitFor({ state: 'detached' })
     if (!includeAdditional) await page.getByTestId('course-plan-save-status')
-      .getByText(/Für den Schüler anschließend „Änderungen übernehmen“ oder „Für Schüler aktivieren“ bestätigen/u).waitFor()
+      .getByText(/Für den Schüler gilt er erst nach „Änderungen übernehmen“ oder „Für Schüler aktivieren“/u).waitFor()
     const preparedPlan = await readPlan()
     assertJsonEqual(preparedPlan.planningBaseline, initialPlan.planningBaseline,
       'adding preparation preserves the established planning capture and its open-goal population')
@@ -695,7 +695,7 @@ const verifyExamPreparationUi = async (browser: Browser, baseUrl: string, {
       await confirmation.waitFor()
       assert(activationBodies.length === 0, 'the activation preview does not publish the learner plan')
       await confirmation.getByRole('button', { name: 'Planung jetzt übernehmen', exact: true }).click()
-      await sharedPlanning.getByText('1 Fachpläne sind gemeinsam wirksam. Aktuell ist kein startbares Planziel verfügbar.', { exact: true }).waitFor()
+      await sharedPlanning.getByText('1 Fachplan ist wirksam. Aktuell ist kein startbares Planziel verfügbar.', { exact: true }).waitFor()
       assert(activationBodies.length === 1, 'explicit confirmation activates the selected-only preparation exactly once')
       const learnerBlocks = activationBodies[0]!.plans[0]!.blocks
       const activeLearning = learnerBlocks.flatMap((block) => block.kind === 'learning' && block.active !== false ? [block] : [])
@@ -905,16 +905,20 @@ try {
     'reading and preparing a curriculum goal do not write the local plan')
   await selectionPanel.getByText('Lernziele auswählen', { exact: true }).click()
   const form = page.getByRole('heading', { name: 'Neuen Planabschnitt anlegen', exact: true }).locator('..').locator('..')
-  const goalSelect = form.getByRole('combobox', { name: 'Lernziel oder Cluster' })
-  assert(await goalSelect.inputValue() === clusterGoalId, 'the picker prepares the existing section form with the exact authorized cluster')
-  const goalOptionValues = await goalSelect.locator('option').evaluateAll((options) => (
-    options.map((option) => (option as HTMLOptionElement).value)
-  ))
-  assert(
-    goalOptionValues.includes(clusterGoalId),
-    `the projected cluster is offered for planning; got ${JSON.stringify(goalOptionValues)}`,
-  )
-  await goalSelect.selectOption(clusterGoalId)
+  const learningTopic = form.getByTestId('course-plan-learning-topic')
+  assert((await learningTopic.getByRole('listitem').allTextContents()).join('|') === 'Mechanik',
+    'the picker prepares the existing section form with the exact authorized cluster')
+  assert(await form.getByRole('combobox').count() === 1,
+    'the section form offers the topic through the curriculum tree, not through a list of every goal')
+  await learningTopic.getByRole('button', { name: 'Thema ändern', exact: true }).click()
+  const learningTopicTree = form.getByTestId('course-plan-topic-picker')
+  assert(await learningTopicTree.locator(`[data-topic-goal-id="${clusterGoalId}"]`).count() === 1
+    && await learningTopicTree.getByRole('checkbox', { name: 'Mechanik auswählen', exact: true }).isChecked(),
+    'the projected cluster is offered for planning and shown as the selected topic')
+  assert(await learningTopicTree.getByTestId('course-plan-task-coverage').count() === 0
+    && await learningTopicTree.getByRole('heading', { name: 'Passende Aufgaben', exact: true }).count() === 0,
+    'a learning section chooses topics without the exam task comparison')
+  await learningTopic.getByRole('button', { name: 'Themenauswahl schließen', exact: true }).click()
   assert(
     await page.getByTestId('course-plan-save-status').getByText('Nicht gespeicherte Änderungen', { exact: true }).count() === 1,
     'editing a block draft exposes an explicit unsaved status',
@@ -991,7 +995,7 @@ try {
   )
   const editForm = editFormHeading.locator('..').locator('..')
   assert(
-    await editForm.getByRole('combobox', { name: 'Lernziel oder Cluster' }).inputValue() === clusterGoalId,
+    (await editForm.getByTestId('course-plan-learning-topic').getByRole('listitem').allTextContents()).join('|') === 'Mechanik',
     'the visible edit form is prefilled with the existing curriculum target',
   )
   assert(await editForm.getByLabel('Von', { exact: true }).inputValue() === today, 'the edit form keeps the existing start date')
@@ -1333,6 +1337,8 @@ try {
   const learnerPlanWrites: unknown[] = []
   const learnerPlanPreviewBodies: unknown[] = []
   const unexpectedLearnerWrites: string[] = []
+  const learnerPlanRemovals: Array<{ landscapeId: string | null; expectedRevision: string | null }> = []
+  let serverPlanRemoved = false
   const existingLearnerPlanRevision = 7
   const learnerPlanDetail = ({
     revision,
@@ -1377,6 +1383,7 @@ try {
       && request.method() !== 'GET'
       && !(request.method() === 'POST' && pathname.endsWith('/learning-plans/preview'))
       && !(request.method() === 'PUT' && pathname.endsWith('/learning-plans/by-landscape'))
+      && !(request.method() === 'DELETE' && pathname.endsWith('/learning-plans/by-landscape'))
     ) unexpectedLearnerWrites.push(`${request.method()} ${pathname}`)
     if (pathname === '/api/ui/curriculum-catalog') {
       await route.fulfill({ status: 404, body: '' })
@@ -1456,7 +1463,7 @@ try {
           asOf: personalizedToday,
           followLearningPlans: true,
           status: learnerPlanStatus(personalizedToday, [landscapeId]),
-          plans: [currentServerPlan ?? learnerPlanDetail({
+          plans: serverPlanRemoved ? [] : [currentServerPlan ?? learnerPlanDetail({
             revision: existingLearnerPlanRevision,
             planLabel: 'Bestehender Fachplan',
             blocks: [],
@@ -1495,8 +1502,21 @@ try {
       pathname === `/api/ui/learners/${studentId}/learning-plans/by-landscape`
       && url.searchParams.get('landscapeId') === landscapeId
     ) {
+      if (request.method() === 'DELETE') {
+        learnerPlanRemovals.push({
+          landscapeId: url.searchParams.get('landscapeId'),
+          expectedRevision: url.searchParams.get('expectedRevision'),
+        })
+        serverPlanRemoved = true
+        await route.fulfill({ status: 204, body: '' })
+        return
+      }
       if (request.method() === 'GET') {
         assert(url.searchParams.get('asOf') === personalizedToday, 'publication reads the current learner plan revision with an explicit date')
+        if (serverPlanRemoved) {
+          await route.fulfill({ status: 404, body: '' })
+          return
+        }
         await route.fulfill({
           status: 200,
           contentType: 'application/json',
@@ -1558,7 +1578,7 @@ try {
   assert(
     await earlyPublishButton.getAttribute('aria-describedby') === 'course-plan-publish-disabled-reason'
       && (await earlyPublishDisabledReason.textContent())?.trim()
-        === 'Der Plan muss vollständig berechenbar sein, bevor er bereitgestellt werden kann.',
+        === 'Der Plan muss vollständig auswertbar sein, bevor er bereitgestellt werden kann.',
     'the disabled publication action explains the missing calculation basis',
   )
   assert(
@@ -1572,10 +1592,13 @@ try {
     .getByRole('heading', { name: 'Neuen Planabschnitt anlegen', exact: true })
     .locator('..')
     .locator('..')
-  const preBaselineGoalValues = await preBaselineForm
-    .getByRole('combobox', { name: 'Lernziel oder Cluster' })
-    .locator('option')
-    .evaluateAll((options) => options.map((option) => (option as HTMLOptionElement).value))
+  const preBaselineTree = preBaselineForm.getByTestId('course-plan-topic-picker')
+  await preBaselineTree.waitFor()
+  const offeredTopicIds = (tree: typeof preBaselineTree) => tree.locator('[data-topic-goal-id]')
+    .evaluateAll((nodes) => nodes.map((node) => node.getAttribute('data-topic-goal-id') ?? ''))
+  // The search shows every level, so the offered topics do not depend on which branches are open.
+  await preBaselineTree.getByRole('searchbox', { name: 'Themen durchsuchen', exact: true }).fill('e')
+  const preBaselineGoalValues = await offeredTopicIds(preBaselineTree)
   assert(
     preBaselineGoalValues.includes(sekTwoScopeGoalId),
     'Sek II is selectable from the full Level-2 personalization despite the Sek-I route',
@@ -1583,10 +1606,9 @@ try {
   assert(preBaselineGoalValues.includes(sekOneScopeGoalId), 'the existing synthetic Sek-I target remains selectable')
   assert(!preBaselineGoalValues.includes(roleFilteredClusterGoalId), 'an empty profile branch is not a planning target')
   assert(!preBaselineGoalValues.includes(prerequisiteOnlyGoalId), 'prerequisite-only atoms stay outside the plan picker')
-  await preBaselineForm.getByRole('searchbox', { name: 'Lernziel oder Cluster' }).fill('Sekun')
+  await preBaselineTree.getByRole('searchbox', { name: 'Themen durchsuchen', exact: true }).fill('Sekun')
   assert(
-    await preBaselineForm.getByRole('combobox', { name: 'Lernziel oder Cluster' })
-      .locator(`option[value="${sekTwoScopeGoalId}"]`).count() === 1,
+    await preBaselineTree.locator(`[data-topic-goal-id="${sekTwoScopeGoalId}"]`).getByRole('checkbox').first().isEnabled(),
     'searching Sekun still offers Sek II when a nested cluster has no targets in this profile',
   )
   await preBaselineForm.getByRole('button', { name: 'Abbrechen', exact: true }).click()
@@ -1611,14 +1633,14 @@ try {
     .getByRole('heading', { name: 'Neuen Planabschnitt anlegen', exact: true })
     .locator('..')
     .locator('..')
-  const sekTwoGoalSelect = sekTwoForm.getByRole('combobox', { name: 'Lernziel oder Cluster' })
-  const sekTwoOption = sekTwoGoalSelect.locator(`option[value="${sekTwoScopeGoalId}"]`)
-  assert(await sekTwoOption.count() === 1, 'Sek II remains selectable after the authoritative baseline is loaded')
+  const sekTwoTopicCheckbox = sekTwoForm.getByTestId('course-plan-topic-picker')
+    .locator(`[data-topic-goal-id="${sekTwoScopeGoalId}"]`).getByRole('checkbox').first()
+  assert(await sekTwoTopicCheckbox.isEnabled(), 'Sek II remains selectable after the authoritative baseline is loaded')
+  await sekTwoTopicCheckbox.check()
   assert(
-    (await sekTwoOption.textContent())?.includes('4 von 4 Zielen bei Planerstellung offen') === true,
+    (await sekTwoForm.getByTestId('course-plan-learning-topic').textContent())?.includes('4 von 4 Zielen bei Planerstellung offen') === true,
     'the synthetic Sek-II option retains the cross-phase Q4 target from the authoritative baseline',
   )
-  await sekTwoGoalSelect.selectOption(sekTwoScopeGoalId)
   await sekTwoForm.getByLabel('Von', { exact: true }).fill(addDays(personalizedBlockEnd, 1))
   await sekTwoForm.getByLabel('Bis einschließlich', { exact: true }).fill(addDays(personalizedBlockEnd, 5))
   await sekTwoForm.getByRole('button', { name: 'Abschnitt speichern', exact: true }).click()
@@ -1717,7 +1739,7 @@ try {
     'the confirmation names the exact learner-plan revision that will be replaced',
   )
   assert(
-    await publicationConfirmation.getByText(/57 kanonische Atomziele werden geprüft/u).count() === 1,
+    await publicationConfirmation.getByText(/57 Lernziele werden geprüft/u).count() === 1,
     'the confirmation limits publication to the immutable open-goal planning baseline',
   )
   assert(learnerPlanWrites.length === 0, 'opening the confirmation performs no write')
@@ -1811,12 +1833,12 @@ try {
       })
       throw error
     })
-  assert(await sharedPlanning.getByText('Prüfung nötig', { exact: true }).count() === 0,
+  assert(await sharedPlanning.getByText('Unvollständig', { exact: true }).count() === 0,
     'an unrelated retired baseline atom does not demand reactivation of a current subject plan')
   await personalizedPage.getByRole('button', { name: 'Lernfortschritt', exact: true }).click()
   await personalizedPage.getByTestId('course-plan-learner-progress')
     .getByText('206 von 263 Lernzielen abgeschlossen', { exact: true }).waitFor()
-  assert(await personalizedPage.getByText('Planlage nicht berechenbar', { exact: true }).count() === 0,
+  assert(await personalizedPage.getByText('Plan kann nicht ausgewertet werden', { exact: true }).count() === 0,
     'historical atoms outside the current plan do not invalidate its calculation')
   const readPersonalizedPlan = () => personalizedPage.evaluate((coursePlanId) => {
     const store = JSON.parse(localStorage.getItem('skillpilot_teacher_course_plans_v1')!) as {
@@ -1833,10 +1855,10 @@ try {
   await sekTwoBlock.getByRole('button', { name: 'Bearbeiten', exact: true }).click()
   const reopenedForm = personalizedPage.getByRole('heading', { name: 'Planabschnitt bearbeiten', exact: true })
     .locator('..').locator('..')
-  const reopenedSelect = reopenedForm.getByRole('combobox', { name: 'Lernziel oder Cluster' })
-  assert(await reopenedSelect.inputValue() === sekTwoScopeGoalId,
+  const reopenedTopic = reopenedForm.getByTestId('course-plan-learning-topic')
+  assert((await reopenedTopic.getByRole('listitem').allTextContents()).join('|') === 'Sekundarstufe II (GK + LK)',
     'editing preserves the existing synthetic Sek-II cluster reference')
-  assert((await reopenedSelect.locator('option:checked').textContent())?.includes('4 von 4 Zielen bei Planerstellung offen'),
+  assert((await reopenedTopic.textContent())?.includes('4 von 4 Zielen bei Planerstellung offen'),
     'the selected cluster remains visibly plannable after the curriculum update')
   await reopenedForm.getByRole('button', { name: 'Abschnitt speichern', exact: true }).click()
   await reopenedForm.waitFor({ state: 'detached' })
@@ -1860,6 +1882,97 @@ try {
   assert(savedExam.goalIds?.every((id) => !id.startsWith('composition:') && id !== prerequisiteOnlyGoalId),
     'synthetic program containers become canonical roots and prerequisite-only goals stay excluded')
   assert(learnerPlanWrites.length === 1, 'saving exam topics locally does not publish a learner plan')
+
+  // A device without a draft shows the plan the learner already has, and changing the plan starts
+  // from that plan instead of from an empty one beside it.
+  const forgetDeviceDraft = async () => {
+    await personalizedPage.getByTestId('trainer-goals-tab').click()
+    await personalizedPage.getByTestId('trainer-course-plan-view').waitFor({ state: 'detached' })
+    await personalizedPage.evaluate((coursePlanId) => {
+      const key = 'skillpilot_teacher_course_plans_v1'
+      const store = JSON.parse(localStorage.getItem(key)!) as { plansByClassId: Record<string, unknown> }
+      delete store.plansByClassId[coursePlanId]
+      localStorage.setItem(key, JSON.stringify(store))
+    }, personalizedCoursePlanId)
+    await personalizedPage.getByTestId('trainer-plan-tab').click()
+  }
+  const deviceDraft = () => personalizedPage.evaluate((coursePlanId) => {
+    const store = JSON.parse(localStorage.getItem('skillpilot_teacher_course_plans_v1')!) as {
+      plansByClassId: Record<string, TeacherCoursePlan | undefined>
+    }
+    return store.plansByClassId[coursePlanId] ?? null
+  }, personalizedCoursePlanId)
+  const storedLearnerPlan = currentServerPlan as { planLabel: string; blocks: Array<{ id: string }> } | null
+  assert(storedLearnerPlan && storedLearnerPlan.blocks.length === 2, 'the learner has the plan published above')
+  await forgetDeviceDraft()
+  const storedPlanCard = personalizedPage.getByTestId('course-plan-stored-plan')
+  await storedPlanCard.waitFor()
+  assert(await personalizedPage.getByTestId('course-plan-empty-state').count() === 0,
+    'a learner who has a plan is not offered a first plan section')
+  assertJsonEqual(
+    await storedPlanCard.getByTestId('course-plan-stored-block').locator('p.font-semibold').allTextContents(),
+    ['Sek I', 'Sekundarstufe II (GK + LK)'],
+    'the stored sections are shown in their order',
+  )
+  assert(await deviceDraft() === null, 'showing the learner plan writes no draft')
+  await personalizedPage.getByRole('button', { name: 'Abschnitt hinzufügen', exact: true }).click()
+  const addToStoredForm = personalizedPage.getByRole('heading', { name: 'Neuen Planabschnitt anlegen', exact: true })
+    .locator('..').locator('..')
+  await addToStoredForm.waitFor()
+  const takenOverDraft = await deviceDraft()
+  assertJsonEqual(takenOverDraft?.blocks.map(({ id }) => id), storedLearnerPlan.blocks.map(({ id }) => id),
+    'a new section is added to the plan the learner has')
+  assert(takenOverDraft?.schoolYearLabel === storedLearnerPlan.planLabel, 'the plan keeps its name')
+  await addToStoredForm.getByRole('button', { name: 'Abbrechen', exact: true }).click()
+  await sharedPlanning.getByRole('button', { name: 'Fachplan bearbeiten: Mathematik', exact: true })
+    .getByText('Aktiv für den Schüler', { exact: true }).waitFor()
+  assert(await personalizedPage.getByTestId('course-plan-block').count() === 2,
+    'the taken-over plan is the plan being edited')
+
+  await forgetDeviceDraft()
+  await storedPlanCard.getByRole('button', { name: 'Diesen Plan bearbeiten', exact: true }).click()
+  await personalizedPage.getByTestId('course-plan-block').first().waitFor()
+  assertJsonEqual((await deviceDraft())?.blocks, takenOverDraft?.blocks, 'the explicit action takes the same plan over')
+  await sharedPlanning.getByRole('button', { name: 'Fachplan bearbeiten: Mathematik', exact: true })
+    .getByText('Aktiv für den Schüler', { exact: true }).waitFor()
+  assert(await sharedPlanning.getByText(/noch nicht übernommen|Nicht mehr aktuell/u).count() === 0,
+    'an unchanged taken-over plan is the plan that is active for the learner')
+  assert(learnerPlanWrites.length === 1, 'taking the learner plan over as a draft writes nothing for the learner')
+
+  // The reported case: the teacher takes every section out of the draft. That changes nothing for
+  // the learner, so the plan the learner still has is shown again, and one confirmed step removes it.
+  const draftBlocks = personalizedPage.getByTestId('course-plan-block')
+  for (let remaining = await draftBlocks.count(); remaining > 0; remaining -= 1) {
+    await draftBlocks.first().getByRole('button', { name: 'Entfernen', exact: true }).click()
+    await draftBlocks.first().getByRole('button', { name: 'Wirklich entfernen', exact: true }).click()
+    await personalizedPage.waitForFunction(
+      (expected) => document.querySelectorAll('[data-testid="course-plan-block"]').length === expected,
+      remaining - 1,
+    )
+  }
+  await storedPlanCard.waitFor()
+  assert((await deviceDraft())?.blocks.length === 0, 'the draft of this device holds no section any more')
+  assert(learnerPlanRemovals.length === 0, 'taking the sections out of the draft removes nothing for the learner')
+  await sharedPlanning.getByRole('button', { name: 'Fachplan bearbeiten: Mathematik', exact: true })
+    .getByText('Aktiv für den Schüler', { exact: true }).waitFor()
+  const removeFromLearner = storedPlanCard.getByRole('button', { name: 'Beim Schüler entfernen', exact: true })
+  await removeFromLearner.click()
+  const removalQuestion = personalizedPage.getByTestId('course-plan-stored-plan-remove')
+  await removalQuestion.getByText('Plan beim Schüler entfernen?', { exact: true }).waitFor()
+  await removalQuestion.getByRole('button', { name: 'Abbrechen', exact: true }).click()
+  await removalQuestion.waitFor({ state: 'detached' })
+  assert(learnerPlanRemovals.length === 0, 'the question alone removes nothing')
+  await removeFromLearner.click()
+  await removalQuestion.getByRole('button', { name: 'Ja, Plan entfernen', exact: true }).click()
+  await storedPlanCard.waitFor({ state: 'detached' })
+  assertJsonEqual(learnerPlanRemovals, [{
+    landscapeId,
+    expectedRevision: String((currentServerPlan as { revision: number } | null)?.revision),
+  }], 'the plan of this subject is removed for the learner at the revision that was shown')
+  await personalizedPage.getByTestId('course-plan-empty-state').waitFor()
+  await sharedPlanning.getByRole('button', { name: 'Fachplan bearbeiten: Mathematik', exact: true })
+    .getByText('Noch kein Plan', { exact: true }).waitFor()
+  assert(learnerPlanWrites.length === 1, 'removing the plan sends no other plan to the learner')
   assert(
     personalizedBrowserErrors.length === 0,
     `focus-independent course-plan browser errors:\n${personalizedBrowserErrors.join('\n')}`,

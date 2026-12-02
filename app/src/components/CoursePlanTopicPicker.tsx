@@ -20,6 +20,8 @@ export interface CoursePlanTopicPickerProps {
   onChange: (goalIds: string[]) => void
   language: 'de' | 'en'
   disabled?: boolean
+  /** A learning section plans topics; only an exam compares them with assessment packages. */
+  variant?: 'exam' | 'learning'
 }
 
 function TopicCheckbox({ checked, mixed, disabled, label, onChange }: {
@@ -38,7 +40,9 @@ function TopicCheckbox({ checked, mixed, disabled, label, onChange }: {
 
 export function CoursePlanTopicPicker({
   goals, referenceGoals, visibleChildrenByParent, selectedGoalIds, onChange, language, disabled = false,
+  variant = 'exam',
 }: CoursePlanTopicPickerProps) {
+  const forExam = variant === 'exam'
   const prefix = useId()
   const de = language === 'de'
   const [query, setQuery] = useState('')
@@ -61,9 +65,21 @@ export function CoursePlanTopicPicker({
   const availableTasks = [...new Map([...tasks, ...coverage.taskGoalIds.flatMap((id) => goals.get(id) ?? [])]
     .map((goal) => [goal.id, goal])).values()]
   const selectedRoots = [...new Set(selectedGoalIds)]
-  const changeSelection = (id: string, selected: boolean) => onChange(setCoursePlanTopicSelected(
-    selectedGoalIds, id, selected, goals, visibleChildrenByParent,
-  ))
+  const changeSelection = (id: string, selected: boolean) => {
+    const roots = setCoursePlanTopicSelected(selectedGoalIds, id, selected, goals, visibleChildrenByParent)
+    if (!forExam && selected) {
+      // A learning section whose whole content is the ticked topic names that topic itself, also
+      // where it is a section of the course structure: the plan then reads as the teacher chose it.
+      const ticked = nodeResolutions.get(id)
+      const chosen = new Set(resolveCoursePlanTopicSelection(roots, goals, visibleChildrenByParent).atomicGoalIds)
+      if (ticked && ticked.invalidGoalIds.length === 0 && ticked.atomicGoalIds.length === chosen.size
+        && ticked.atomicGoalIds.every((atom) => chosen.has(atom))) {
+        onChange([id])
+        return
+      }
+    }
+    onChange(roots)
+  }
 
   function renderNode(node: CoursePlanTopicTreeNode, depth = 0): ReactNode {
     const goal = goals.get(node.goalId)
@@ -76,7 +92,7 @@ export function CoursePlanTopicPicker({
     const open = searching || (expanded.get(goal.id) ?? depth === 0)
     const pathOnly = !node.selectable
     const unavailable = atoms.length === 0 || Boolean(nodeResolution?.invalidGoalIds.length)
-    return <li key={goal.id}>
+    return <li key={goal.id} data-topic-goal-id={goal.id}>
       <div className={`flex min-h-11 items-center gap-1 rounded-lg pr-2 transition-colors ${checked
         ? 'bg-sky-50 text-slate-900 dark:bg-sky-950/40 dark:text-slate-100'
         : 'text-slate-700 hover:bg-slate-50 dark:text-slate-200 dark:hover:bg-slate-800/50'}`}
@@ -137,7 +153,7 @@ export function CoursePlanTopicPicker({
           <strong className="text-3xl font-semibold tabular-nums text-sky-700 dark:text-sky-300">{coverage.topicGoalIds.length}</strong>
           {de ? (coverage.topicGoalIds.length === 1 ? 'Lernthema' : 'Lernthemen') : (coverage.topicGoalIds.length === 1 ? 'learning topic' : 'learning topics')}
         </p>
-        {coverage.taskGoalIds.length > 0 && <p className="mb-3 text-sm text-sky-800 dark:text-sky-300">{coverage.taskGoalIds.length} {de ? 'Aufgabenpakete ausgewählt' : 'selected assessment packages'}</p>}
+        {forExam && coverage.taskGoalIds.length > 0 && <p className="mb-3 text-sm text-sky-800 dark:text-sky-300">{coverage.taskGoalIds.length} {de ? 'Aufgabenpakete ausgewählt' : 'selected assessment packages'}</p>}
         {selectedRoots.length > 0 ? <ul className="max-h-72 space-y-2 overflow-y-auto">{selectedRoots.map((id) => {
           const invalid = invalidIds.has(id)
           const title = goals.get(id)?.title ?? id
@@ -156,7 +172,7 @@ export function CoursePlanTopicPicker({
         </details>}
       </section>
 
-      <section className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900" aria-labelledby={`${prefix}-tasks`}>
+      {forExam && <section className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900" aria-labelledby={`${prefix}-tasks`}>
         <h3 id={`${prefix}-tasks`} className="flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100"><FileText size={18} className="text-sky-600 dark:text-sky-400" aria-hidden="true" />{de ? 'Passende Aufgaben' : 'Matching tasks'}</h3>
         {availableTasks.length > 0 ? <details className="mt-3 text-sm" open={coverage.taskGoalIds.length > 0}>
           <summary className="cursor-pointer font-medium text-sky-800 dark:text-sky-300">{availableTasks.length} {de ? (availableTasks.length === 1 ? 'Aufgabe ansehen' : 'Aufgaben ansehen') : (availableTasks.length === 1 ? 'task available' : 'tasks available')}</summary>
@@ -165,9 +181,9 @@ export function CoursePlanTopicPicker({
           ? 'Für diese Auswahl sind keine passenden Aufgaben hinterlegt.'
           : 'No matching tasks are available for this selection.'}</p>}
         <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">{de ? 'Wähle die Aufgabenpakete aus, mit denen du dich vorbereiten möchtest. Weitere Pakete findest du im Themenbaum.' : 'Select the assessment packages for your preparation. Find additional packages in the topic tree.'}</p>
-      </section>
+      </section>}
 
-      <section data-testid="course-plan-task-coverage" className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
+      {forExam && <section data-testid="course-plan-task-coverage" className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
         <h3 className="font-semibold text-slate-900 dark:text-slate-100">{de ? 'Aufgabenabdeckung' : 'Assessment coverage'}</h3>
         {coverage.taskGoalIds.length === 0 ? <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{de ? 'Wähle ein Aufgabenpaket aus, um seine Themenzuordnung zu vergleichen.' : 'Select an assessment package to compare its topic coverage.'}</p> : <>
           <p className="mt-2 text-sm text-slate-700 dark:text-slate-200">{coverage.topicGoalIds.length - coverage.uncoveredGoalIds.length} / {coverage.topicGoalIds.length} {de ? 'ausgewählte Lernthemen zugeordnet' : 'selected topics mapped'}</p>
@@ -179,7 +195,7 @@ export function CoursePlanTopicPicker({
           ].map(({ ids, label }) => <details key={label} className="mt-3 text-sm" open={ids.length > 0}><summary className={ids.length ? 'cursor-pointer font-medium text-amber-800 dark:text-amber-300' : 'cursor-pointer text-slate-500 dark:text-slate-400'}>{ids.length} {label}</summary>{ids.length > 0 && <ul className="mt-2 max-h-48 list-disc space-y-1 overflow-y-auto pl-5 text-slate-600 dark:text-slate-300">{ids.map((id) => <li key={id}><InlineMathText text={goals.get(id)?.title ?? id} /></li>)}</ul>}</details>)}
           <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">{de ? 'Gemäß der hinterlegten Themenzuordnung. Notwendige Grundlagen werden bei der Vorbereitung getrennt ausgewiesen.' : 'Based on the authored topic mapping. Required foundations are listed separately in preparation.'}</p>
         </>}
-      </section>
+      </section>}
     </aside>
   </div>
 }

@@ -6437,6 +6437,59 @@ public class LearnerService {
         }
     }
 
+    /**
+     * Plan roots as they read today (2 December 2026). A section root names its view by ID. When the views of a
+     * subject get new IDs, as the Hessian Physics views did when they were split by duration model on
+     * 17 November 2026, a stored section belongs to a view the learner no longer has. The plan then could not be
+     * evaluated although its section still exists. Such a root reads as the section with the same node ID in the
+     * learner's current view of the plan's subject, provided exactly one current view of that subject holds it.
+     * Every other root stays as it is, and the ordinary checks of the plan apply to the result. Nothing is
+     * written here; the next save of the plan writes the current IDs.
+     */
+    @Transactional(readOnly = true)
+    public List<LearnerLearningPlanApi.Block> withCurrentSectionFoci(Learner learner, String landscapeId,
+            List<LearnerLearningPlanApi.Block> blocks) {
+        if (blocks == null || blocks.isEmpty() || learner == null || landscapeId == null
+                || compositionViewService == null) {
+            return blocks;
+        }
+        boolean namesSection = blocks.stream().filter(Objects::nonNull).anyMatch(block ->
+                isCompositionStructureGoalId(block.goalId())
+                        || (block.goalIds() != null && block.goalIds().stream().anyMatch(this::isCompositionStructureGoalId)));
+        String curriculumId = learner.getSelectedCurriculum();
+        if (!namesSection || curriculumId == null || curriculumId.isBlank()) return blocks;
+        GoalProjection projection;
+        try {
+            projection = getGoalProjection(curriculumId, learner.getPersonalCurriculum());
+        } catch (ResponseStatusException unreadable) {
+            if (unreadable.getStatusCode().is5xxServerError()) throw unreadable;
+            return blocks;
+        } catch (IllegalStateException | IllegalArgumentException unreadable) {
+            return blocks;
+        }
+        Map<String, String> current = new HashMap<>();
+        return LearnerLearningPlanService.withUnitFoci(blocks, id -> current.computeIfAbsent(id,
+                stored -> currentSectionFocusId(stored, landscapeId.trim(), projection)));
+    }
+
+    private String currentSectionFocusId(String storedId, String landscapeId, GoalProjection projection) {
+        String storedViewId = compositionViewService.structureReferenceViewId(storedId);
+        if (storedViewId == null || projection.compositionViewIds().contains(storedViewId)) return storedId;
+        Map<String, Object> storedView = compositionViewService.findViewById(storedViewId);
+        if (storedView != null && !landscapeId.equals(storedView.get("landscapeId"))) return storedId;
+        String currentId = null;
+        for (String viewId : projection.compositionViewIds()) {
+            Map<String, Object> view = projection.learnerViews().get(viewId);
+            if (view == null) view = compositionViewService.findViewById(viewId);
+            if (view == null || !landscapeId.equals(view.get("landscapeId"))) continue;
+            String candidate = compositionViewService.structureReferenceInView(storedId, viewId, projection.learnerViews());
+            if (candidate == null) continue;
+            if (currentId != null) return storedId;
+            currentId = candidate;
+        }
+        return currentId == null ? storedId : currentId;
+    }
+
     private String declaredFocusId(String id, GoalProjection projection) {
         var unit = projection.declaredUnits().focus(id);
         return unit == null ? id : unit.focusId();

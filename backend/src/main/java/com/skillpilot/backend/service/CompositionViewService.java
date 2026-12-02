@@ -153,6 +153,28 @@ public class CompositionViewService {
                 asString(node.get("labelEn")));
     }
 
+    /** The view a section reference names, or null when the ID is no section reference. */
+    public String structureReferenceViewId(String syntheticGoalId) {
+        CompositionStructureReference reference = parseStructureReference(syntheticGoalId);
+        return reference == null ? null : reference.viewId();
+    }
+
+    /**
+     * The same section in another view: the reference to the structure with this reference's node ID in
+     * {@code viewId}. Null when the ID is no section reference or that view holds no such structure.
+     */
+    public String structureReferenceInView(String syntheticGoalId, String viewId,
+            Map<String, Map<String, Object>> learnerViews) {
+        CompositionStructureReference reference = parseStructureReference(syntheticGoalId);
+        if (reference == null || !StringUtils.hasText(viewId)) {
+            return null;
+        }
+        String candidate = COMPOSITION_SYNTHETIC_PREFIX + viewId.trim() + COMPOSITION_STRUCTURE_SEPARATOR
+                + reference.nodeId();
+        return resolveStructureReference(candidate, learnerViews == null ? Map.of() : learnerViews) == null
+                ? null : candidate;
+    }
+
     public List<CompositionStructureResolution> findRootScopeOptions(String viewId) {
         return findRootScopeOptions(viewId, Map.of());
     }

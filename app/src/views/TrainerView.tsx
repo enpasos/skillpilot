@@ -580,6 +580,7 @@ export const TrainerView: React.FC<TrainerViewProps> = ({
   const activeClassIsExistingLearner = isExistingLearnerClassSession(activeClass)
   const {
     landscapeEntries: activeExistingLearnerRootLandscapes,
+    loadingLandscapes: loadingActiveExistingLearnerRootLandscapes,
   } = useLandscapes(
     activeClassIsExistingLearner ? activeClass.rootLandscapeId : undefined,
     language,
@@ -844,8 +845,14 @@ export const TrainerView: React.FC<TrainerViewProps> = ({
     && compositionResolution?.key === trainerCompositionRequest.key
     ? compositionResolution
     : null
-  const isTrainerCompositionPending = !!trainerCompositionRequest
-    && (!currentCompositionResolution || currentCompositionResolution.status === 'loading')
+  // Until the learner's curriculum has arrived, the scope of an existing-learner class cannot be
+  // decided and no composition request exists yet. Showing the plan editor in that gap would mount
+  // it without goals and replace it a moment later, discarding a form the teacher has just opened.
+  const isExistingLearnerCurriculumPending = activeClassIsExistingLearner
+    && loadingActiveExistingLearnerRootLandscapes
+    && !activeClassSourceLandscapeEntry
+  const isTrainerCompositionPending = isExistingLearnerCurriculumPending || (!!trainerCompositionRequest
+    && (!currentCompositionResolution || currentCompositionResolution.status === 'loading'))
   const isTrainerCompositionUnavailable = !!trainerCompositionRequest
     && !!currentCompositionResolution
     && (currentCompositionResolution.status === 'no-match' || currentCompositionResolution.status === 'error')
