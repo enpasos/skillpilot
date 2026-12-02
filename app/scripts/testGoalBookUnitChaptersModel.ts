@@ -15,7 +15,7 @@ import {
   type GoalBookUnitChaptersModel,
 } from './goalBookModel'
 import { parseGoalBookRuntimeModel } from '../src/utils/goalBookRuntime'
-import { convertCourseUnitsToClusters } from './lib/courseUnitsOnClusters'
+import { courseModelOf } from '../src/utils/catalogLearningUnits'
 
 const REPOSITORY_ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const COURSE_PATH = 'curricula/US/MIT_OCW/18.06-aligned/json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json'
@@ -493,26 +493,17 @@ const testShippedCourse = async (): Promise<void> => {
   })
   const model = build()
   assert.equal(model.book.locale, 'de-DE', 'without a language the book takes the locale of the course')
-  // The course written on its clusters (1 December 2026) gives the same book in both editions: the same chapters
-  // with their parents, order, promises, openings and practice material, and the same pages in the same chapters.
-  // Only a chapter's ID (the cluster) and its label (the cluster's title) change.
-  const { converted, clusterOf } = convertCourseUnitsToClusters(landscape)
-  for (const language of [undefined, 'en'] as const) {
-    const [left, right] = [language ? build('en') : model, build(language, converted)]
-    const chapterOf = new Map([...clusterOf].map(([unitId, clusterId]) => [`unit:${unitId}`, `unit:${clusterId}`]))
-    const leftChapter = (id: string | null) => id === null ? null : chapterOf.get(id) ?? id
-    const shape = (book: GoalBookUnitChaptersModel, chapter: (id: string | null) => string | null) => ({
-      chapters: book.chapters.map((entry) => [chapter(entry.chapterId), chapter(entry.parentChapterId), entry.order, entry.treeOrder,
-        entry.goalIds, entry.pageNumbers, entry.introduction.promise, entry.introduction.opening?.goalId ?? null,
-        entry.introduction.practiceMaterial.map(({ url, title }) => [url, title])]),
-      pages: book.pages.map((page) => [page.pageNumber, page.goalId, page.chapterIds.map(chapter)]),
-      excluded: book.excludedTargetGoals,
-    })
-    assert.deepEqual(shape(right, (id) => id), shape(left, leftChapter), `the ${language ?? 'de'} edition is the same book in both forms`)
-    for (const chapter of right.chapters) {
-      const cluster = (landscape.goals as Array<{ id: string; title: string; titleEn?: string }>)
+  // Since step S2 (1 December 2026) the course declares its units on its clusters: a chapter's ID is its cluster and its
+  // label the cluster's title with its number, in both editions. testLinearAlgebraUnitsOnClusters.ts compares both
+  // editions with the snapshot of the old form.
+  assert.equal(landscape.programUnits, undefined, 'the course has no programUnits since step S2')
+  for (const book of [model, build('en')]) {
+    for (const chapter of book.chapters) {
+      const cluster = (landscape.goals as Array<{ id: string; title: string; titleEn?: string; learningUnit?: unknown }>)
         .find((goal) => `unit:${goal.id}` === chapter.chapterId)!
-      assert.equal(chapter.label, language ? cluster.titleEn ?? cluster.title : cluster.title, 'a chapter is named by its cluster')
+      assert(cluster?.learningUnit, `${chapter.chapterId} is a unit declared on its cluster`)
+      assert.equal(chapter.unitId, cluster.id)
+      assert.equal(chapter.label, book === model ? cluster.title : cluster.titleEn ?? cluster.title, 'a chapter is named by its cluster')
     }
   }
   parseAndValidateGoalBookUnitChaptersModel(JSON.stringify(model))
@@ -527,7 +518,7 @@ const testShippedCourse = async (): Promise<void> => {
     atomsOf('practiceAssessment') - released)
   assert.equal(model.excludedTargetGoals.filter(({ reason }) => reason === 'chapter-introduction').length, atomsOf('orientation'))
   assert.equal(model.excludedTargetGoals.filter(({ reason }) => reason === 'not-in-edition').length, atomsOf('memory'))
-  const units = (landscape.programUnits as Array<{ id: string; kind: string; parentUnitId?: string }>)
+  const units = (courseModelOf(landscape).programUnits as Array<{ id: string; kind: string; parentUnitId?: string }>)
     .filter(({ kind }) => kind === 'learningUnit')
   assert.equal(model.chapters.length, units.length, 'every unit of the course is a chapter')
   assert.deepEqual(model.chapters.filter(({ parentChapterId }) => parentChapterId === null).map(({ unitId }) => unitId),
@@ -542,7 +533,8 @@ const testShippedCourse = async (): Promise<void> => {
   assert.deepEqual(englishModel.chapters.find(({ parentChapterId }) => parentChapterId === null)?.introduction.practiceMaterial
     .map(({ title }) => title), ['MIT 18.06 Lecture 34 · Final course review', 'MIT 18.06 Final exam · Problems 1 to 9'],
   'the English course chapter shows the final review in English')
-  assert.deepEqual([model, englishModel].map(({ chapters }) => chapters.find(({ unitId }) => unitId === 'course')?.label),
+  const courseCluster = (landscape.goals as Array<{ id: string; tags?: string[] }>).find(({ tags }) => tags?.includes('root'))!.id
+  assert.deepEqual([model, englishModel].map(({ chapters }) => chapters.find(({ unitId }) => unitId === courseCluster)?.label),
     ['Lineare Algebra', 'Linear Algebra'], 'each edition names the course in its own language')
   assert.equal(JSON.stringify(model).includes('final_answers'), false, 'the final exam solutions stay online')
   assert.ok(model.pages.some(({ visualization }) => visualization?.url.endsWith('.svg')), 'the course links SVG figures')

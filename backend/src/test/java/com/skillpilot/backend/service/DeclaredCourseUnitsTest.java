@@ -178,10 +178,9 @@ public class DeclaredCourseUnitsTest {
         assertThat(table.path("landscapeId").asText()).isEqualTo(LINEAR_ALGEBRA);
         assertThat(table.path("rows")).hasSize(42);
         assertThat(StoredUnitIds.table()).hasSize(42);
-        var unitIds = course.getProgramUnits().stream().map(unit -> unit.getId()).toList();
-        assertThat(unitIds).hasSize(21);
-        // The expected cluster of each unit comes from the catalog alone: the one cluster whose atoms are the unit's.
-        Map<String, String> clusterOf = clustersByEqualAtoms(course);
+        // The expected cluster of each unit comes from the catalog alone, not from the table: the cluster with the unit's
+        // short key ("linear-algebra-u1"; the course is the root), three of them written out here.
+        Map<String, String> clusterOf = clustersByShortKey(course);
         assertThat(clusterOf).hasSize(21).containsEntry("u1", "7306eed2-7efa-5f27-a91f-af2443aa26ca")
                 .containsEntry("u2", "d0e61447-a6e7-5baa-b0a4-9265bbaee0e1")
                 .containsEntry("course", "a8a56fa9-3f55-57fc-ab16-963750ebce0e");
@@ -190,7 +189,7 @@ public class DeclaredCourseUnitsTest {
             String unitId = row.path("unitId").asText(), kind = row.path("kind").asText();
             String computed = row.path("computedId").asText(), cluster = row.path("clusterId").asText();
             rowsByUnit.computeIfAbsent(unitId, ignored -> new java.util.ArrayList<>()).add(kind);
-            assertThat(unitIds).contains(unitId);
+            assertThat(clusterOf).containsKey(unitId);
             assertThat(computed).isEqualTo("focus".equals(kind) ? DeclaredCourseUnits.computedFocusId(LINEAR_ALGEBRA, unitId)
                     : DeclaredCourseUnits.computedScopeId(LINEAR_ALGEBRA, unitId));
             assertThat(cluster).as("%s %s", unitId, kind).isEqualTo(clusterOf.get(unitId));
@@ -209,79 +208,57 @@ public class DeclaredCourseUnitsTest {
         assertThat(StoredUnitIds.translate(null)).isNull();
     }
 
-    /** Each unit of the old form and the one cluster of the catalog whose atoms are the unit's total scope. */
-    private static Map<String, String> clustersByEqualAtoms(SkillLandscape course) {
-        Map<String, LearningGoal> goals = course.getGoals().stream()
-                .collect(Collectors.toMap(LearningGoal::getId, Function.identity()));
-        var own = new java.util.HashMap<String, Set<String>>();
-        course.getGoalPlacements().stream().filter(placement -> placement.isOwnership())
-                .forEach(placement -> own.computeIfAbsent(placement.getUnitId(), ignored -> new LinkedHashSet<>()).add(placement.getGoalId()));
+    /** Each unit of the course by its name of before step S2 and the cluster it is declared on, by the cluster's short key. */
+    private static Map<String, String> clustersByShortKey(SkillLandscape course) {
         var result = new java.util.LinkedHashMap<String, String>();
-        for (var unit : course.getProgramUnits()) {
-            Set<String> scope = scope(unit.getId(), course, own);
-            List<String> matches = goals.values().stream().filter(goal -> !LearnerService.isAtomicGoal(goal))
-                    .filter(goal -> atoms(goal.getId(), goals).equals(scope)).map(LearningGoal::getId).toList();
-            assertThat(matches).as(unit.getId()).hasSize(1);
-            result.put(unit.getId(), matches.getFirst());
+        for (LearningGoal goal : course.getGoals()) {
+            if (goal.getLearningUnit() == null) continue;
+            String name = "linear-algebra-root".equals(goal.getShortKey()) ? "course"
+                    : goal.getShortKey().replaceFirst("^linear-algebra-", "");
+            result.put(name, goal.getId());
         }
-        return result;
-    }
-
-    private static Set<String> scope(String unitId, SkillLandscape course, Map<String, Set<String>> own) {
-        var result = new LinkedHashSet<>(own.getOrDefault(unitId, Set.of()));
-        course.getProgramUnits().stream().filter(unit -> unitId.equals(unit.getParentUnitId()))
-                .forEach(child -> result.addAll(scope(child.getId(), course, own)));
         return result;
     }
 
     /**
-     * The Linear Algebra course written on its clusters (in memory; the course itself is converted in step S2) resolves
-     * to the same units with the same cluster IDs, and a stored computed focus or card scope still selects its unit
-     * through the frozen table alone.
+     * The Linear Algebra course declares its units on its clusters since step S2 (1 December 2026): its 21 units have
+     * their clusters as focus and card scope, the clusters' atoms, titles and first children as openings, and a stored
+     * computed focus or card scope selects its unit through the frozen table alone.
      */
     @Test
-    void theLinearAlgebraCourseOnItsClustersResolvesTheSameUnits() throws Exception {
-        Path source = linearAlgebraDirectory();
-        var before = build(linearAlgebra(source));
-        ObjectNode authored = (ObjectNode) mapper.readTree(source.resolve(LINEAR_ALGEBRA_FILE).toFile());
-        // The clusters come from the catalog's atom sets, not from the table, so a swapped row would show below.
-        Map<String, String> clusterOf = clustersByEqualAtoms(linearAlgebra(source));
-        for (JsonNode unit : authored.withArray("programUnits")) {
-            ObjectNode declaration = objectById(authored, "goals", clusterOf.get(unit.path("id").asText())).putObject("learningUnit")
-                    .put("promise", unit.path("promise").asText()).put("promiseEn", unit.path("promiseEn").asText())
-                    .put("revision", unit.path("revision").asText());
-            if (unit.has("after")) unit.path("after").forEach(id -> declaration.withArray("after").add(clusterOf.get(id.asText())));
-        }
-        authored.remove("programUnits");
-        authored.remove("goalPlacements");
-        mapper.writeValue(directory.resolve(LINEAR_ALGEBRA_FILE).toFile(), authored);
-        var properties = new LandscapeProperties();
-        properties.setDirectory(directory.toString());
-        SkillLandscape converted = new LandscapeService(properties, mapper).getById(LINEAR_ALGEBRA);
-        assertThat(converted.getProgramUnits()).isNull();
-        var after = build(converted);
-        assertThat(after.units()).hasSize(21);
-        assertThat(after.units()).extracting(DeclaredCourseUnits.Unit::focusId)
-                .containsExactlyInAnyOrderElementsOf(before.units().stream().map(DeclaredCourseUnits.Unit::focusId).toList());
-        for (var unit : after.units()) {
-            var old = before.focus(unit.focusId());
+    void theLinearAlgebraCourseOnItsClustersResolvesItsUnits() throws Exception {
+        SkillLandscape course = linearAlgebra(linearAlgebraDirectory());
+        assertThat(course.getProgramUnits()).isNull();
+        assertThat(course.getGoalPlacements()).isNull();
+        Map<String, LearningGoal> goals = course.getGoals().stream()
+                .collect(Collectors.toMap(LearningGoal::getId, Function.identity()));
+        var units = build(course);
+        assertThat(units.units()).hasSize(21);
+        assertThat(units.rejectedOpenings()).isEmpty();
+        for (var entry : clustersByShortKey(course).entrySet()) {
+            var unit = units.focus(entry.getValue());
+            LearningGoal cluster = goals.get(entry.getValue());
+            assertThat(unit).as(entry.getKey()).isNotNull();
             assertThat(unit.scopeId()).isEqualTo(unit.focusId());
-            assertThat(unit.atoms()).isEqualTo(old.atoms());
-            assertThat(unit.openingId()).isEqualTo(old.openingId());
-            assertThat(unit.label()).isEqualTo(objectById(authored, "goals", unit.focusId()).path("title").asText());
-        }
-        for (var atom : before.byAtom().keySet()) {
-            assertThat(after.path(atom)).extracting(DeclaredCourseUnits.Unit::focusId)
-                    .containsExactlyElementsOf(before.path(atom).stream().map(DeclaredCourseUnits.Unit::focusId).toList());
-        }
-        for (var entry : clusterOf.entrySet()) {
+            assertThat(unit.atoms()).isEqualTo(atoms(cluster.getId(), goals));
+            assertThat(unit.label()).isEqualTo(cluster.getTitle());
+            assertThat(unit.labelEn()).isEqualTo(cluster.getTitleEn());
+            assertThat(unit.openingId()).as(entry.getKey()).isEqualTo(cluster.getContains().getFirst());
+            assertThat(LearnerService.isOrientationGoal(goals.get(unit.openingId()))).isTrue();
             // Without the old form only the table leads a stored computed ID to its unit, and to the right one.
-            var unit = after.focus(entry.getValue());
-            assertThat(after.focus(DeclaredCourseUnits.computedFocusId(LINEAR_ALGEBRA, entry.getKey()))).as(entry.getKey()).isEqualTo(unit);
-            assertThat(after.scope(DeclaredCourseUnits.computedScopeId(LINEAR_ALGEBRA, entry.getKey()))).as(entry.getKey()).isEqualTo(unit);
+            assertThat(units.focus(DeclaredCourseUnits.computedFocusId(LINEAR_ALGEBRA, entry.getKey()))).as(entry.getKey()).isEqualTo(unit);
+            assertThat(units.scope(DeclaredCourseUnits.computedScopeId(LINEAR_ALGEBRA, entry.getKey()))).as(entry.getKey()).isEqualTo(unit);
             assertThat(unit.legacyScopeId()).isEqualTo(DeclaredCourseUnits.computedScopeId(LINEAR_ALGEBRA, entry.getKey()));
         }
-        assertThat(after.rejectedOpenings()).isEmpty();
+        assertThat(units.focus(clustersByShortKey(course).get("u15")).label()).endsWith("und die schnelle Fourier-Transformation");
+        assertThat(units.focus(clustersByShortKey(course).get("u15")).labelEn()).endsWith("and the fast Fourier transform");
+        // Every atom lies in its innermost unit first, up to the course.
+        for (String atom : atoms(clustersByShortKey(course).get("course"), goals)) {
+            var path = units.path(atom);
+            assertThat(path).as(atom).isNotEmpty();
+            assertThat(path.getLast().focusId()).isEqualTo(clustersByShortKey(course).get("course"));
+            assertThat(goals.get(path.getFirst().focusId()).getContains()).as(atom).contains(atom);
+        }
     }
 
     /**
