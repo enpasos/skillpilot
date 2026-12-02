@@ -9,6 +9,7 @@ import static org.mockito.Mockito.inOrder;
 import static org.mockito.Mockito.mock;
 import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
+import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.delete;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.put;
@@ -64,6 +65,34 @@ class LearnerLearningPlanControllerHttpTest {
                         new LearnerLearningPlanController(learningPlans, learners, lifecycle))
                 .setMessageConverters(new MappingJackson2HttpMessageConverter(objectMapper))
                 .build();
+    }
+
+    @Test
+    void removingASubjectPlanIsAWriteOfTheLearningSessionAndAnswersWithoutContent() throws Exception {
+        doAnswer(invocation -> {
+            ((Runnable) invocation.getArgument(1)).run();
+            return null;
+        }).when(lifecycle).withActivity(eq(LEARNER_ID), any(Runnable.class));
+
+        mockMvc.perform(delete("/api/ui/learners/{id}/learning-plans/by-landscape", LEARNER_ID)
+                        .queryParam("landscapeId", LANDSCAPE_ID)
+                        .queryParam("expectedRevision", "8"))
+                .andExpect(status().isNoContent())
+                .andExpect(header().string(HttpHeaders.CACHE_CONTROL, "no-store"));
+
+        InOrder ordered = inOrder(learners, learningPlans);
+        ordered.verify(learners).assertWritableLearningSession(LEARNER_ID);
+        ordered.verify(learningPlans).removePlan(LEARNER_ID, LANDSCAPE_ID, 8L);
+        ordered.verifyNoMoreInteractions();
+    }
+
+    @Test
+    void removingASubjectPlanWithoutTheRevisionSeenIsRefusedBeforeAnyService() throws Exception {
+        mockMvc.perform(delete("/api/ui/learners/{id}/learning-plans/by-landscape", LEARNER_ID)
+                        .queryParam("landscapeId", LANDSCAPE_ID))
+                .andExpect(status().isBadRequest());
+
+        verifyNoInteractions(learningPlans, learners, lifecycle);
     }
 
     @Test

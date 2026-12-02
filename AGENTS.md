@@ -1701,6 +1701,60 @@ applies today, without that entry; before, such a backup could not be
 restored. Still outdated: a plan whose section no longer resolves in the
 learner's views, and a plan of which nothing is left.
 
+**A stored section of a former view, 2 December 2026.** A plan block names a
+section by the ID of its view (`composition:<viewId>:structure:<nodeId>`). A
+view that gets a new ID therefore made every plan naming one of its sections
+outdated although the section still exists: the Hessian Physics views were
+split by duration model on 17 November 2026 (pull request #160), and a Physics
+plan stored before that day, which named the upper-stage section of the view
+without a duration model, stopped resolving. The backend now reads such a reference as the
+section with the same node ID in the learner's current view of the plan's
+subject (`LearnerService.withCurrentSectionFoci`, called where stored blocks
+are read and where a request arrives, next to the translation of unit IDs).
+It applies only when the named view is none of the learner's views, belongs to
+the plan's subject, and exactly one current view of that subject holds a
+structure with that node ID. Nothing is written when a plan is read; the next
+save stores the current ID. A node ID that no current view holds stays as it
+is and the plan outdated. Consequence for view work: a view may get a new ID
+without a migration of stored plans as long as its node IDs stay; renaming a
+node that plans can name still needs one. The plan then also counts as a
+current stored plan again, so a shared activation must include it.
+
+The Cockpit side of the same report: on a device without a draft the shared
+activation sends a stored plan back unchanged, also an outdated one. When the
+server refuses that batch (a definite 4xx, not a timeout or server fault), the
+Cockpit tries the planning once without the outdated stored plans, which may
+stay out of a batch, and names the subject that stays unchanged; it remembers
+the refusal for that stored revision. Before, the refusal was shown as "the
+state could not be checked" and blocked every subject. The plan editor shows
+the plan stored for the learner where the device holds no draft sections, and
+changing it starts from that plan (`teacherCoursePlanFromStoredLearnerPlan`):
+the draft's planning basis is today's scope with the goals the stored plan
+holds counted as open, so an unchanged takeover compares as the active plan.
+Where its sections hold other goals today (the curriculum grew since the plan
+was applied) the comparison reports `projected-goals-changed`, and the panel
+says in words that applying brings the learner's plan to that state. A stored
+plan with a unit assignment, or with a topic the current curriculum does not
+hold, is shown but not taken over.
+
+**Removing a subject plan, 2 December 2026.** The Product Owner had removed
+the sections of two plans in the editor and the plans stayed with the learner.
+Until then a stored subject plan could only be replaced: an activation refuses
+a plan without blocks, so a draft whose sections were all removed changed
+nothing for the learner, and the stored plan was sent back unchanged with
+every later activation. `DELETE
+/api/ui/learners/{id}/learning-plans/by-landscape?landscapeId=…&expectedRevision=…`
+(`LearnerLearningPlanService.removePlan`) removes the plan of one subject and
+nothing else: the other plans, the focus, the goal in progress, plan-guided
+learning and every learning result stay as they are. The revision must be the
+one the caller saw (409 otherwise) and a subject without a plan answers 404.
+A plan that no longer fits the curriculum can be removed. A plan that holds a
+unit assignment is refused (409), because the assignment is the learner's own
+choice; this rule is the implementing agent's and awaits the Product Owner. In
+the plan editor the plan the learner has is shown whenever the draft of the
+device holds no section, also after the last section was removed, and "Beim
+Schüler entfernen" removes it after one confirmation.
+
 **Section selection of a subject plan, 26 November 2026 (issue #216).** A
 learning plan belongs to one subject. A section of that subject's view can
 hold the learning place of a goal of another subject: a Mathematics

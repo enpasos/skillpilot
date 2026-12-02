@@ -21,8 +21,8 @@ import java.util.function.Supplier;
  *       (Product Owner, 1 December 2026); a selection runs through the plan transition.</li>
  *   <li>{@link Route#FRONTIER}: otherwise the atomic goals of the coach state's frontier, without
  *       the active goal. Plans prioritize work and never limit learning, so the frontier stays
- *       selectable while plans are followed. A mastery result that already carries an active
- *       successor offers no competing goal.</li>
+ *       selectable while plans are followed. A coach may hide competing goals when presenting
+ *       mastery feedback; that does not change which goals are eligible.</li>
  * </ul>
  *
  * <p>Provider-neutral: adapters format the choices; transitions the backend starts itself
@@ -41,12 +41,10 @@ public record CoachGoalOffer(Route route, List<FrontierGoal> frontierGoals, List
      * @param projectedState the coach state after {@link CoachStateProjection#project}
      * @param activeGoal the active goal the coach is shown (null when hidden)
      * @param completionRoute whether a completion route owns navigation
-     * @param suppressCompetingFrontier whether the state is a mastery result whose active successor
-     *        must not compete with other goals
      * @param manualPlanChoices the backend's plan choices; consulted only without an active goal
      */
     public static CoachGoalOffer of(UnifiedLearnerStateResponse projectedState, FrontierGoal activeGoal,
-            boolean completionRoute, boolean suppressCompetingFrontier,
+            boolean completionRoute,
             Supplier<Optional<List<CoachPlanGoal>>> manualPlanChoices) {
         if (completionRoute || projectedState == null) return new CoachGoalOffer(Route.NONE, List.of(), List.of());
         if (activeGoal == null && manualPlanChoices != null) {
@@ -57,7 +55,7 @@ public record CoachGoalOffer(Route route, List<FrontierGoal> frontierGoals, List
             if (!offered.isEmpty()) return new CoachGoalOffer(Route.PLAN, List.of(), offered);
         }
         List<FrontierGoal> frontier = projectedState.frontier();
-        if (frontier == null || suppressCompetingFrontier && activeGoal != null) {
+        if (frontier == null) {
             return new CoachGoalOffer(Route.FRONTIER, List.of(), List.of());
         }
         String activeGoalId = activeGoal == null ? null : activeGoal.id();

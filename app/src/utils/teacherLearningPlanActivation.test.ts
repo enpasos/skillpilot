@@ -8,10 +8,13 @@ import { convertLearningGoal } from '../goalTypes'
 import { getTeacherCoursePlanStorageId } from './teacherCoursePlanContext'
 import {
   compareTeacherLearningPlanDraft,
+  isOutdatedStoredPlanReplay,
   learnerPlanCopyMatchesServer,
   loadTeacherLearningPlanActivation,
   loadTeacherLearningPlanActivationSubject,
+  storedPlanReplayKey,
   teacherLearningPlanActivationRequest,
+  teacherLearningPlanSubjectBlocksActivation,
   teacherLearningPlanSubjectsBlocked,
   teacherLearningPlanDraftsMatch,
   type TeacherLearningPlanActivationSubject,
@@ -163,6 +166,23 @@ assert.equal(teacherLearningPlanSubjectsBlocked([{ ...activationSubject, status:
 assert.equal(teacherLearningPlanSubjectsBlocked([{ ...activationSubject, copy: null }]), true,
   'a missing replayable copy for a stored subject cannot disappear from the batch silently')
 
+// An outdated stored plan may stay out of a batch (the server lets it), so it never holds the other
+// subjects back; a plan the server counts as current must not be hidden.
+const outdatedServerPlan = { ...serverPlan, stale: true }
+const outdatedReplay: TeacherLearningPlanActivationSubject = {
+  ...activationSubject, serverPlan: outdatedServerPlan, status: 'review-required', issue: 'server-plan-stale',
+}
+assert.equal(isOutdatedStoredPlanReplay(outdatedReplay), true)
+assert.equal(isOutdatedStoredPlanReplay(activationSubject), false, 'a current stored plan is no outdated replay')
+assert.equal(isOutdatedStoredPlanReplay({ ...outdatedReplay, activationSource: 'local' }), false,
+  'a draft of this device is the teacher\'s own plan, not a replay')
+assert.equal(teacherLearningPlanSubjectBlocksActivation({ ...outdatedReplay, copy: null, activationSource: null }), false,
+  'an outdated stored plan that cannot be sent back does not block the other subjects')
+assert.equal(teacherLearningPlanSubjectBlocksActivation({ ...activationSubject, copy: null, activationSource: null }), true)
+assert.notEqual(storedPlanReplayKey(outdatedReplay),
+  storedPlanReplayKey({ ...outdatedReplay, serverPlan: { ...outdatedServerPlan, revision: outdatedServerPlan.revision + 1 } }),
+  'a refusal is remembered for one stored revision only')
+
 const initiallyEmptySubject: TeacherLearningPlanActivationSubject = {
   ...activationSubject,
   storageId: 'initially-empty-subject',
@@ -182,6 +202,12 @@ assert.ok(newlyPreparedPlan)
 assert.equal(saveTeacherCoursePlan(newlyPreparedPlan, storage).ok, true)
 assert.equal(teacherLearningPlanDraftsMatch([initiallyEmptySubject], storage), false,
   'a newly prepared previously empty subject invalidates the whole preview and activation snapshot')
+const outdatedWithoutDraft: TeacherLearningPlanActivationSubject = {
+  ...initiallyEmptySubject, storageId: 'outdated-without-draft', serverPlan: outdatedServerPlan,
+  status: 'review-required', issue: 'server-plan-stale',
+}
+assert.equal(teacherLearningPlanDraftsMatch([outdatedWithoutDraft], storage), true,
+  'a subject that stays out of the batch with an outdated stored plan does not invalidate the snapshot')
 
 const titlelessBlocks = localCopy.blocks.map((block) => {
   assert.equal(block.kind, 'learning')
@@ -391,6 +417,21 @@ const pausedServerOnlySubject = await loadTeacherLearningPlanActivationSubject({
   serverAvailable: true, storage: { getItem: () => null },
 })
 assert.equal(pausedServerOnlySubject.status, 'cockpit-only', 'an intentionally paused subject remains replayable')
+const outdatedUnreplayableSubject = await loadTeacherLearningPlanActivationSubject({
+  classSession: {
+    id: 'server-only-outdated', name: 'Physik', landscapeId: serverPlan.landscapeId,
+    activeFilter: 'all', students: [],
+  },
+  landscapeId: serverPlan.landscapeId, label: 'Physik', landscapeEntries: [],
+  runtimeCatalogState: { mode: 'repository' },
+  serverPlan: { ...serverPlan, stale: true, blocks: serverPlan.blocks.map((block) => (
+    block.kind === 'learning' ? { ...block, atomicGoalIds: [] } : block)) },
+  serverAvailable: true, storage: { getItem: () => null },
+})
+assert.deepEqual([outdatedUnreplayableSubject.status, outdatedUnreplayableSubject.issue, outdatedUnreplayableSubject.copy],
+  ['review-required', 'server-plan-stale', null],
+  'an outdated stored plan without a replayable copy asks for a new plan instead of reporting a failed check')
+assert.equal(teacherLearningPlanSubjectsBlocked([outdatedUnreplayableSubject]), false)
 assert.equal(pausedServerOnlySubject.copy?.atomicGoalCount, 0)
 assert.deepEqual(pausedServerOnlySubject.copy?.blocks, multiRootPausedCopy.blocks)
 assert.deepEqual(teacherLearningPlanActivationRequest('2026-09-04', [pausedServerOnlySubject]).plans[0]?.blocks,

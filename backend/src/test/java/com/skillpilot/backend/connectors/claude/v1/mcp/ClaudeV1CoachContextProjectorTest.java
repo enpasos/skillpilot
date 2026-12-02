@@ -88,9 +88,9 @@ class ClaudeV1CoachContextProjectorTest {
         assertFalse(cardOption.containsKey("cockpitUrl"));
 
         FrontierGoal successor = goal("next", List.of());
-        when(facade.getActiveGoalContext("learner", "next", 11, "de", Set.of(), true))
+        when(facade.getActiveGoalContext("learner", "next", 11, "de", Set.of("other"), true))
                 .thenReturn(new ActiveGoalContext("next", "E", List.of(path), List.of(), null, List.of()));
-        var update = new MasteryUpdateResponse(true, "active", 1.0, List.of(active, successor),
+        var update = new MasteryUpdateResponse(true, "active", 1.0, List.of(successor, goal("other", List.of())),
                 List.of(), "TEACHING", successor, null, null);
         var nextContext = projector.projectMasteryContext("learner", 11, "de", null, update);
         assertEquals("next", ((Map<?, ?>) nextContext.get("activeGoalContext")).get("goalId"));
@@ -809,6 +809,42 @@ class ClaudeV1CoachContextProjectorTest {
         assertFalse(visibleProjection.contains("internal-path-id"));
         assertFalse(visibleProjection.contains("internal-goal-id"));
         assertFalse(visibleProjection.contains("internal-transition-goal"));
+    }
+
+    @Test
+    void afterTheLastPrerequisiteAnOrdinaryExamStaysStartableInChatBesideTheAutomaticSuccessor() {
+        var facade = mock(CoachToolFacade.class);
+        var projector = new ClaudeV1CoachContextProjector(new CoachStateProjection("https://skillpilot.com"), facade);
+        var successor = goal("elimination", List.of());
+        var exam = new FrontierGoal("pictures", "Die beiden Bilder und die Matrixform", "", "atomic", "exam",
+                "assessment", "Prerequisites met", List.of(), List.of(), null, null, null, null, true);
+        var exams = List.of(
+                new LevelCompletionResponse.Assessment(exam.id(), Map.of("de", exam.title()), false, true, null),
+                new LevelCompletionResponse.Assessment("later-exam", Map.of("de", "Zweite Prüfung"), false, true, null));
+        var overview = new LevelCompletionResponse("valid", null, "automatic:personal-curriculum", null, null,
+                12, Map.of(), false, 0, 0, 0, 0, 0, 0, List.of(), List.of(),
+                List.of(new LevelCompletionResponse.ProfileOption("unit", Map.of("de", "Lineare Gleichungssysteme"),
+                        3, 2, exams)), null, false, null, List.of());
+        var state = withCompletion(state(successor, List.of(successor, exam), "teachActiveGoal"), overview);
+        var update = new MasteryUpdateResponse(true, "matrix-vector", 1.0, state.frontier(),
+                state.nextAllowedActions(), state.learningState(), successor, state.stateMachine(), state.goals(), overview);
+        when(facade.getLearnerState("learner")).thenReturn(state);
+        when(facade.getActiveGoalContext("learner", successor.id(), 12, "de", Set.of(exam.id()), true))
+                .thenReturn(new ActiveGoalContext(successor.id(), null, List.of(), List.of(), null,
+                        List.of(new ActiveGoalContext.Activity(exam.id(), exam.title(), "assessment", "U1", "frontier", null))));
+
+        var feedback = projector.projectMasteryContext("learner", 12, "de", state.curriculum(), update);
+        assertEquals(List.of(), feedback.get("frontier"));
+        assertFalse(feedback.containsKey("assessmentShortcuts"));
+        var startExam = Map.of("tool", "set_skillpilot_active_goal", "arguments", Map.of(
+                "goalId", exam.id(), "expectedStateVersion", 12L, "redirect", true));
+        assertEquals(startExam, firstUnitActivity(feedback).get("action"));
+
+        var selection = projector.projectContext("learner", 12, "de");
+        assertEquals(startExam, firstUnitActivity(selection).get("action"));
+        assertTrue(projector.goalOffer("learner", state, "de").offers(exam.id()));
+        var recovery = (com.skillpilot.backend.ai.AssessmentShortcutDiscovery) selection.get("assessmentShortcuts");
+        assertEquals(List.of("Zweite Prüfung"), recovery.options().stream().map(option -> option.assessmentTitle()).toList());
     }
 
     @Test
