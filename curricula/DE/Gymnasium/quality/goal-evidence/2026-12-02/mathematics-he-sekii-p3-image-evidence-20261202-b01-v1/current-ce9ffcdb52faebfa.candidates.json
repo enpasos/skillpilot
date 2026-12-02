@@ -1,0 +1,129 @@
+{
+  "schemaVersion": 1,
+  "authoringContract": "positive-understanding-evidence-candidates-v1",
+  "reviewId": "mathematics-he-sekii-p3-image-evidence-20261202-b01-v1-ce9ffcdb52faebfa",
+  "reviewedAt": "2026-12-01T07:27:14Z",
+  "reviewer": "OpenAI Codex /root/dround_b_fresh",
+  "goals": [
+    {
+      "goalId": "1511b39a-4094-5450-a755-4a3ad3339733",
+      "reason": "Die Tafel optimiert für 20 m Zaun eine Fläche von 50 m². Bei 30 m sind die Nebenbedingung, die Ableitung und die Randflächen für den geänderten zulässigen Bereich selbst zu prüfen. Beim Gewinnmodell fällt der stationäre Punkt außerhalb der Kapazität. Das Randmaximum ist auch für ganzzahlige Produktion zu begründen.",
+      "dissent": [
+        "Es werden nur einfache Modelle mit expliziten Annahmen verwendet. Ein stationärer Punkt außerhalb des zulässigen Bereichs ist keine zulässige Lösung; reale Gültigkeit außerhalb der Aufgabenannahmen wird nicht behauptet."
+      ],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "modeling",
+        "expectations": [
+          {
+            "id": "objective-and-domain",
+            "essentialUnderstandingDe": "Ein Extremwertproblem benötigt eine zu optimierende Größe, die Nebenbedingungen und einen sachlich zulässigen Variablenbereich.",
+            "essentialUnderstandingEn": "An optimization problem requires an objective quantity, constraints and a contextually admissible variable range.",
+            "observablePerformanceDe": "Übersetzt die gegebenen Bedingungen in eine passende Zielfunktion mit Domain oder erläutert die Bedeutung eines vorgegebenen Modells.",
+            "observablePerformanceEn": "Translates the given conditions into a suitable objective function and domain or explains the meaning of a supplied model."
+          },
+          {
+            "id": "derivative-and-global-check",
+            "essentialUnderstandingDe": "Eine Nullstelle der Ableitung ist nur ein innerer Kandidat; Randwerte und Zulässigkeit entscheiden mit über das gesuchte Optimum.",
+            "essentialUnderstandingEn": "A zero of the derivative is only an interior candidate; endpoint values and admissibility also determine the required optimum.",
+            "observablePerformanceDe": "Untersucht die relevanten Kandidaten mithilfe der Ableitung, begründet das Optimum auf dem zulässigen Bereich und interpretiert die Entscheidung mit passenden Einheiten.",
+            "observablePerformanceEn": "Investigates relevant candidates using the derivative, justifies the optimum on the admissible domain and interprets the decision using appropriate units."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "objective-and-domain",
+            "derivative-and-global-check"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "interior-to-boundary",
+            "textDe": "Ein inneres Flächenmaximum aus einer geometrischen Nebenbedingung gegen ein Randmaximum bei vorgegebener Produktionsgrenze variieren.",
+            "textEn": "Vary an interior area maximum derived from a geometric constraint against a boundary maximum under a stated production limit."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "wall-enclosure",
+            "taskDemandDe": "Ein rechteckiges Gehege liegt an einer geraden Wand, die keinen Zaun benötigt. Für die zwei gleich langen Tiefenseiten und die gegenüberliegende Breite stehen zusammen 30 m Zaun bereit. Bestimme mit der Ableitung die größtmögliche Fläche und die Seitenlängen.",
+            "taskDemandEn": "A rectangular enclosure lies along a straight wall requiring no fence. A total of 30 m of fence is available for the two equal depth sides and the opposite width. Use the derivative to determine the greatest possible area and side lengths.",
+            "expectedPerformanceDe": "Setzt für Tiefe a und Breite b die Bedingung 2a+b=30, also A(a)=a(30-2a), 0<a<15. Aus A′=30-4a folgt a=7,5 m,b=15 m,A=112,5 m². Begründet das Maximum durch +→- der Ableitung oder die nach unten geöffnete Parabel; die degenerierten Randflächen sind 0.",
+            "expectedPerformanceEn": "For depth a and width b, sets 2a+b=30, hence A(a)=a(30-2a), 0<a<15. From A′=30-4a obtains a=7.5 m,b=15 m,A=112.5 m². Justifies the maximum by the derivative changing +→- or the downward-opening parabola; degenerate endpoint areas are zero.",
+            "understandingFocusDe": "Geometrische Bedingung, zulässige Maße und Ableitungsergebnis konsistent verknüpfen.",
+            "understandingFocusEn": "Connect the geometric constraint, admissible dimensions and derivative result consistently."
+          },
+          {
+            "id": "capacity-limited-profit",
+            "taskDemandDe": "Ein vereinfachtes Gewinnmodell lautet G(q)=-q²+20q-64 in Gewinneinheiten; q bezeichnet produzierte Einheiten und ist auf 0≤q≤8 beschränkt. Bestimme das Gewinnmaximum mit der Ableitung und erläutere auch die Entscheidung, wenn nur ganze q erlaubt sind.",
+            "taskDemandEn": "A simplified profit model is G(q)=-q²+20q-64 in profit units; q denotes units produced and is restricted to 0≤q≤8. Use the derivative to determine maximum profit and also explain the decision when only integer q is permitted.",
+            "expectedPerformanceDe": "Ermittelt G′=20-2q. Der stationäre Kandidat q=10 liegt außerhalb; auf [0,8] ist G′ positiv. Das Maximum liegt deshalb bei q=8 mit G=32, gegenüber G(0)=-64. Dieselbe zulässige Randmenge q=8 maximiert auch für ganze q=0,…,8; eine Kapazität von 10 wird nicht erfunden.",
+            "expectedPerformanceEn": "Finds G′=20-2q. The stationary candidate q=10 is outside the domain; G′ is positive on [0,8]. The maximum is therefore at q=8 with G=32, compared with G(0)=-64. The same admissible boundary quantity q=8 also maximizes over integers q=0,…,8; capacity 10 is not invented.",
+            "understandingFocusDe": "Ein Randoptimum als sachlich richtige Lösung statt eines unzulässigen stationären Punkts begründen.",
+            "understandingFocusEn": "Justify a boundary optimum as the contextually correct solution rather than an inadmissible stationary point."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "1eb7b2ce-f9b1-52dc-aa66-5543c946454b",
+      "reason": "Die drei Nullstellen und die beiden Extrempunkte der Kubik sind getrennt markiert. Bei der verschobenen Parabel muss das eigene Grafikfenster beide Nullstellen zeigen und der Tiefpunkt mit Nachbarwerten bestätigt werden. Beim Bruchterm ist trotz scheinbar durchgehender Geraden die ausgeschlossene Stelle anhand des Originalterms zu belegen.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "procedure",
+        "expectations": [
+          {
+            "id": "tool-backed-analysis",
+            "essentialUnderstandingDe": "Ein digitales Funktionsbild und numerische Befehle liefern ausdrucks-, definitionsbereichs- und fensterabhängige Informationen. Numerische Null- und Extremstellen benötigen eine nachvollziehbare Prüfung am gegebenen Funktionsterm oder lokalen Verlauf.",
+            "essentialUnderstandingEn": "Digital function plots and numerical commands provide information depending on expression, domain and window. Numerical roots and extrema require a transparent check against the given expression or local behavior.",
+            "observablePerformanceDe": "Die lernende Person erzeugt selbst einen geeigneten Graphen, bestimmt Null- und Extremstellen numerisch, dokumentiert Einstellungen und überprüft die Deutung auch bei einem eingeschränkten Definitionsbereich.",
+            "observablePerformanceEn": "The learner independently creates a suitable graph, determines roots and extrema numerically, documents settings and checks the interpretation even with a restricted domain."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "tool-backed-analysis"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "domain-and-output",
+            "textDe": "Von einer überall definierten Parabel zu einem rationalen Term mit hebbarer Definitionslücke und ohne Extremstelle wechseln.",
+            "textEn": "Switch from an everywhere-defined parabola to a rational expression with a removable domain gap and no extremum."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "parabola-tool",
+            "taskDemandDe": "Erzeuge mit einem digitalen Mathematikwerkzeug den Graphen f(x)=(x−2)²−1, bestimme Nullstellen und Tiefpunkt numerisch und dokumentiere Fenster und Ausgaben. Prüfe die Ergebnisse durch Einsetzen und Werte beiderseits des Tiefpunkts.",
+            "taskDemandEn": "Use a digital mathematics tool to plot f(x)=(x−2)²−1, determine its roots and minimum numerically, and document the window and outputs. Check the results by substitution and values on both sides of the minimum.",
+            "expectedPerformanceDe": "Die dokumentierte Analyse enthält Nullstellen 1 und 3 und den Tiefpunkt (2,−1). f(1)=f(3)=0, während etwa f(1,5)=f(2,5)=−0,75 größer als f(2) ist. Das gewählte Fenster zeigt beide Nullstellen und den Tiefpunkt; Ausgaben werden als Funktionsmerkmale interpretiert.",
+            "expectedPerformanceEn": "The documented analysis gives roots 1 and 3 and minimum (2,−1). f(1)=f(3)=0, while for example f(1.5)=f(2.5)=−0.75 exceeds f(2). The selected window shows both roots and the minimum; outputs are interpreted as function features.",
+            "understandingFocusDe": "Selbstständiger Werkzeugeinsatz mit unabhängiger Ergebnisprüfung.",
+            "understandingFocusEn": "Independent tool use with independent checking of the results."
+          },
+          {
+            "id": "domain-gap-tool",
+            "taskDemandDe": "Untersuche digital h(x)=(x²−1)/(x−1) auf ihrem Definitionsbereich. Bestimme Nullstellen und untersuche Extremstellen. Erkläre, wie eine graphisch kaum sichtbare Stelle bei x=1 in der Dokumentation behandelt werden muss.",
+            "taskDemandEn": "Digitally examine h(x)=(x²−1)/(x−1) on its domain. Determine roots and examine extrema. Explain how a point at x=1 that may be hard to see in the plot must be handled in the documentation.",
+            "expectedPerformanceDe": "Für x≠1 ist h(x)=x+1. Es gibt die Nullstelle x=−1, keine Extremstelle und die ausgeschlossene Stelle (1,2). Die lernende Person dokumentiert den Originalterm und x≠1 und prüft die steigenden Nachbarwerte. Eine durchgehende Bildschirmgerade erweitert den Definitionsbereich nicht.",
+            "expectedPerformanceEn": "For x≠1, h(x)=x+1. There is a root at x=−1, no extremum and an excluded point (1,2). The learner documents the original expression and x≠1 and checks the increasing neighboring values. A continuous-looking screen line does not extend the domain.",
+            "understandingFocusDe": "Kritische Prüfung digitaler Darstellung bei einer strukturell veränderten Funktion.",
+            "understandingFocusEn": "Critical checking of a digital representation for a structurally changed function."
+          }
+        ]
+      }
+    }
+  ]
+}

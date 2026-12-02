@@ -1,0 +1,446 @@
+{
+  "schemaVersion": 1,
+  "authoringContract": "positive-understanding-evidence-candidates-v1",
+  "reviewId": "mathematics-he-sekii-p3-image-evidence-20261202-b01-after328-combined-v1-9bc5bc068ab8ceae",
+  "reviewedAt": "2026-12-01T07:27:41Z",
+  "reviewer": "OpenAI Codex /root/dround_b_fresh",
+  "goals": [
+    {
+      "goalId": "adcac2a7-e763-5442-abf2-866532fedcda",
+      "reason": "Die drei gleich skalierten Diagramme zu Startwert 20 unterscheiden konstante Differenz, quadratischen Zuwachs und konstanten Faktor. Bei der Halbierungsreihe sind die Modellwahl und die Grenze der zeitlichen Prognose zu begründen. Im Flächenfall führen zweite Differenzen und die geometrische Zusammensetzung unabhängig zum quadratischen Term.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "modeling",
+        "expectations": [
+          {
+            "id": "distinguish-change-patterns",
+            "essentialUnderstandingDe": "Bei gleichen Eingabeschritten zeigen lineare Modelle konstante erste Differenzen, exponentielle Modelle konstante Faktoren und quadratische Modelle konstante zweite Differenzen.",
+            "essentialUnderstandingEn": "For equal input steps, linear models have constant first differences, exponential models constant factors, and quadratic models constant second differences.",
+            "observablePerformanceDe": "Die lernende Person berechnet und vergleicht für neue Daten passende Differenzen und Quotienten, beschreibt den typischen Verlauf der drei Modellarten und achtet auf die Schrittweite.",
+            "observablePerformanceEn": "For new data, the learner computes and compares relevant differences and ratios, describes the characteristic behaviour of the three model classes, and accounts for step size."
+          },
+          {
+            "id": "contextual-model-choice",
+            "essentialUnderstandingDe": "Die Modellwahl muss zum beobachteten Änderungsmuster und zu einem plausiblen Sachmechanismus passen; eine Form außerhalb des betrachteten Bereichs ist keine unbedingte Vorhersage.",
+            "essentialUnderstandingEn": "Model choice must match the observed change pattern and a plausible contextual mechanism; behaviour beyond the observed range is not an unconditional prediction.",
+            "observablePerformanceDe": "Die lernende Person wählt eines der drei Modelle, begründet seine Passung mit Daten und Kontext und nennt eine sachliche Grenze dieser Wahl.",
+            "observablePerformanceEn": "The learner chooses one of the three models, justifies the fit using data and context, and states a contextual limit of the choice."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "distinguish-change-patterns",
+            "contextual-model-choice"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "change-structure",
+            "textDe": "konstanter Zerfallsfaktor gegenüber konstanten zweiten Differenzen",
+            "textEn": "constant decay factor versus constant second differences"
+          },
+          {
+            "id": "context",
+            "textDe": "Bestandsabnahme gegenüber Fläche einer wachsenden Figur",
+            "textEn": "decreasing inventory versus area of a growing figure"
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "halving-inventory",
+            "taskDemandDe": "Ein idealisierter Bestand beträgt an vier aufeinanderfolgenden Tagen 80, 40, 20 und 10 Einheiten. Vergleiche lineares, quadratisches und exponentielles Modell und wähle für diesen Zeitraum begründet eines aus.",
+            "taskDemandEn": "An idealized quantity is 80, 40, 20, and 10 units on four consecutive days. Compare linear, quadratic, and exponential models and justify one choice for this interval.",
+            "expectedPerformanceDe": "Die Differenzen −40,−20,−10 sind nicht konstant; die Faktoren sind jeweils 1/2, also passt ein exponentielles Zerfallsmodell. Unbegrenzte Halbierung ist ohne weitere Sachannahme keine sichere Langzeitprognose.",
+            "expectedPerformanceEn": "Differences −40,−20,−10 are not constant; each factor is 1/2, so an exponential decay model fits. Continued halving indefinitely is not a secure long-term prediction without a further contextual assumption.",
+            "understandingFocusDe": "Multiplikatives statt additives Muster in einem Zerfallskontext.",
+            "understandingFocusEn": "Multiplicative rather than additive pattern in a decay context."
+          },
+          {
+            "id": "growing-square-area",
+            "taskDemandDe": "Eine Figur besteht aus einem Quadrat mit Seitenlänge t+1 cm und einer festen Zusatzfläche von 2 cm². Für t=0,1,2,3 entstehen 3,6,11,18 cm². Vergleiche die drei Modellarten und begründe die passende Wahl.",
+            "taskDemandEn": "A figure consists of a square with side t+1 cm and a fixed extra area of 2 cm². For t=0,1,2,3 its areas are 3,6,11,18 cm². Compare the three model classes and justify the choice.",
+            "expectedPerformanceDe": "Die ersten Differenzen 3,5,7 steigen jeweils um 2, während die Quotienten wechseln; A(t)=(t+1)²+2 ist quadratisch. Die Seitenlänge und feste Zusatzfläche erklären die Wahl für t≥0.",
+            "expectedPerformanceEn": "First differences 3,5,7 increase by 2, while ratios vary; A(t)=(t+1)²+2 is quadratic. The side length and fixed extra area explain the choice for t≥0.",
+            "understandingFocusDe": "Transfer auf Flächenwachstum mit konstanten zweiten Differenzen.",
+            "understandingFocusEn": "Transfer to area growth with constant second differences."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "09f47964-2cd0-410e-93ee-9632b582fc91",
+      "reason": "Tabelle, Term 2x und vier Graphpunkte stellen eine Zuordnung dar. Zu 2x+1 auf [0,2] müssen Stichproben und das ganze Geradenstück unterschieden werden. Bei 3−x lässt sich der fehlerhafte Eintrag bei x=2 nur durch Abgleich mit Term und Graph korrigieren.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "representation",
+        "expectations": [
+          {
+            "id": "unique-mapping",
+            "essentialUnderstandingDe": "Eine reellwertige Funktion ordnet jedem zugelassenen Eingabewert genau einen Ausgabewert zu; Term, Wertetabelle und Graph beschreiben dieselbe Zuordnung auf ihrem Definitionsbereich.",
+            "essentialUnderstandingEn": "A real-valued function assigns exactly one output to each permitted input; expression, table, and graph describe the same mapping on its domain.",
+            "observablePerformanceDe": "Die lernende Person erklärt die Eindeutigkeit der Zuordnung, erstellt zu einer gegebenen Funktionsvorschrift passende Tabellenwerte und Graphpunkte und verknüpft diese mit denselben Eingabewerten.",
+            "observablePerformanceEn": "The learner explains uniqueness of the assignment, creates matching table values and graph points from a given function rule, and connects these to the same inputs."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "unique-mapping"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "unique-mapping-variation",
+            "textDe": "Zwei verschiedene vorgegebene Funktionsterme auf beschränkten Definitionsbereichen; einmal Darstellungen erzeugen, einmal einen Widerspruch zwischen Darstellungen finden.",
+            "textEn": "Two different given function rules on restricted domains; first create representations, then find an inconsistency between representations."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "given-rule-to-corresponding-forms",
+            "taskDemandDe": "Für die gegebene Funktion f(x)=2x+1 auf [0,2]: erstelle eine Wertetabelle für x=0,1,2 und die zugehörigen Graphpunkte. Erkläre, weshalb jedem zulässigen x genau ein f(x) zugeordnet ist und die Tabelle nicht den ganzen Definitionsbereich enthält.",
+            "taskDemandEn": "For the given function f(x)=2x+1 on [0,2], make a value table for x=0,1,2 and the corresponding graph points. Explain why every permitted x has exactly one f(x) and why the table does not list the entire domain.",
+            "expectedPerformanceDe": "Die Werte sind 1,3,5 und die Punkte (0,1),(1,3),(2,5). Der Graph ist das Geradenstück y=2x+1 für alle 0≤x≤2; die drei Tabellenzeilen sind nur Beispiele daraus. Die Vorschrift liefert zu jedem x im Intervall genau einen Wert.",
+            "expectedPerformanceEn": "Values are 1,3,5 and points (0,1),(1,3),(2,5). The graph is the line segment y=2x+1 for all 0≤x≤2; the three table rows are only samples. The rule assigns exactly one value to every x in the interval.",
+            "understandingFocusDe": "Eindeutige Zuordnung und die gleiche Funktion in Term, Stichprobentabelle und Graph.",
+            "understandingFocusEn": "Unique assignment and the same function in expression, sampled table and graph."
+          },
+          {
+            "id": "given-rule-detect-mismatch",
+            "taskDemandDe": "Die gegebene Funktion g(x)=3−x gilt auf [0,3]. Ein Graph ist das Geradenstück von (0,3) bis (3,0), die Tabelle nennt für x=0,1,2,3 die Werte 3,2,2,0. Prüfe Term, Graph und Tabelle auf Übereinstimmung und korrigiere genau den falschen Eintrag.",
+            "taskDemandEn": "The given function g(x)=3−x is defined on [0,3]. A graph is the line segment from (0,3) to (3,0), and a table lists values 3,2,2,0 for x=0,1,2,3. Check expression, graph and table for agreement and correct the one wrong entry.",
+            "expectedPerformanceDe": "Bei x=2 liefert der Term g(2)=1 und der Graph den Punkt (2,1), nicht den Tabellenwert 2. Korrekt ist die Wertfolge 3,2,1,0; für jeden Eingabewert im Definitionsbereich bleibt die Zuordnung eindeutig.",
+            "expectedPerformanceEn": "At x=2 the rule gives g(2)=1 and the graph contains (2,1), not the tabulated value 2. The correct sequence is 3,2,1,0; each input in the domain still has a unique output.",
+            "understandingFocusDe": "Transfer durch Prüfung der Übereinstimmung statt Herleitung eines angeblich eindeutigen Terms aus endlich vielen Tabellenwerten.",
+            "understandingFocusEn": "Transfer by checking consistency rather than supposedly deriving a unique rule from finitely many table values."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "c65ecabf-d00b-4e2d-99ae-b64692325ffb",
+      "reason": "Die Maschine ersetzt x durch 4 und ordnet 11 zu. Beim neuen linearen Term sind negative und positive Eingabe samt Ausgabe anzugeben. Der Vergleich von −x² mit (−x)² verlangt die richtige Reihenfolge von Vorzeichen und Potenz sowie die Erklärung, warum zwei Eingaben denselben Wert ergeben können.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "procedure",
+        "expectations": [
+          {
+            "id": "evaluate-expression",
+            "essentialUnderstandingDe": "Der konkrete Eingabewert ersetzt jedes Vorkommen von x; Klammern, Potenzen und Vorzeichen gehören zum gegebenen Funktionsterm.",
+            "essentialUnderstandingEn": "The concrete input replaces every occurrence of x; brackets, powers and signs belong to the given function expression.",
+            "observablePerformanceDe": "Die lernende Person setzt gegebene zulässige Eingaben selbstständig ein und berechnet die Werte unter Beachtung der Termstruktur.",
+            "observablePerformanceEn": "The learner independently substitutes supplied admissible inputs and calculates values respecting the structure of the expression."
+          },
+          {
+            "id": "input-output-meaning",
+            "essentialUnderstandingDe": "f(a)=b ordnet der Eingabe a die Ausgabe b zu; unterschiedliche Eingaben können denselben Ausgabewert besitzen.",
+            "essentialUnderstandingEn": "f(a)=b assigns output b to input a; different inputs may have the same output.",
+            "observablePerformanceDe": "Die lernende Person deutet ihre berechneten Werte als zugehörige Eingabe-Ausgabe-Paare und unterscheidet dabei Eingabewert, Funktionsname und Ergebnis.",
+            "observablePerformanceEn": "The learner interprets calculated values as corresponding input-output pairs, distinguishing input, function name and result."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "evaluate-expression",
+            "input-output-meaning"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "expression-structure",
+            "textDe": "Von einem linearen Term zu Potenzen wechseln und ein Minuszeichen außerhalb gegenüber innerhalb der Potenz unterscheiden.",
+            "textEn": "Change from a linear expression to powers and distinguish a minus sign outside versus inside the power."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "linear-evaluation",
+            "taskDemandDe": "Gegeben ist f(x)=3x−2. Berechne ohne Musterlösung f(−1) und f(4) und erkläre jeweils, welche Eingabe zu welcher Ausgabe gehört.",
+            "taskDemandEn": "Given f(x)=3x−2, calculate f(−1) and f(4) without a worked solution and explain which input corresponds to which output.",
+            "expectedPerformanceDe": "f(−1)=3·(−1)−2=−5 und f(4)=10. −1 bzw. 4 sind die Eingaben, −5 bzw. 10 die vom Term zugeordneten Ausgaben.",
+            "expectedPerformanceEn": "f(−1)=3·(−1)−2=−5 and f(4)=10. The inputs are −1 and 4, and the outputs assigned by the expression are −5 and 10.",
+            "understandingFocusDe": "Korrekte Auswertung und Bedeutung der Schreibweise werden an denselben Werten verbunden.",
+            "understandingFocusEn": "Correct evaluation and the meaning of notation are connected through the same values."
+          },
+          {
+            "id": "minus-and-power",
+            "taskDemandDe": "Eine neue Aufgabe gibt p(x)=−x² und q(x)=(−x)² vor. Berechne p(−2), q(−2) und q(2). Deute die drei Zuordnungen und erläutere den für die unterschiedlichen Ergebnisse entscheidenden Unterschied im Term.",
+            "taskDemandEn": "A fresh task gives p(x)=−x² and q(x)=(−x)². Calculate p(−2), q(−2) and q(2). Interpret the three assignments and explain the difference in the expressions that determines the differing results.",
+            "expectedPerformanceDe": "p(−2)=−(−2)²=−4, q(−2)=(−(−2))²=4 und q(2)=(−2)²=4. Bei p wird das Quadrat negiert, bei q wird der gesamte geklammerte Wert quadriert. q ordnet hier zwei verschiedenen Eingaben denselben Wert 4 zu; eine inverse Funktion muss nicht bestimmt werden.",
+            "expectedPerformanceEn": "p(−2)=−(−2)²=−4, q(−2)=(−(−2))²=4 and q(2)=(−2)²=4. In p the square is negated, whereas q squares the entire bracketed value. Here q assigns the same value 4 to two different inputs; finding an inverse function is not required.",
+            "understandingFocusDe": "Die veränderte Termstruktur verlangt eine neue Auswertung; das Ergebnis bleibt als Ausgabe der konkreten Eingabe verständlich.",
+            "understandingFocusEn": "The altered expression structure requires fresh evaluation while retaining the result's meaning as output for the concrete input."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "a8c42ee9-2898-4247-819f-c235032ac78a",
+      "reason": "Die Pfeile führen bei der Geraden vom Argument zur Höhe und bei der Parabel von der Höhe zu zwei Argumenten. Beide Leserichtungen müssen am neuen Linienzug ausgeführt werden. Im zweiten Graphen sind unter abweichender Achsenskalierung ein ganzes Intervall samt isoliertem Punkt und eine Höhe ohne Urbild zu bestimmen.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "representation",
+        "expectations": [
+          {
+            "id": "read-forward",
+            "essentialUnderstandingDe": "Ein Punkt (x,y) auf einem Funktionsgraphen bedeutet y=f(x); die Achsenbeschriftung und Skalierung bestimmen seine Koordinaten.",
+            "essentialUnderstandingEn": "A point (x,y) on a function graph means y=f(x); axis labels and scales determine its coordinates.",
+            "observablePerformanceDe": "Die lernende Person liest selbstständig zum gegebenen zulässigen x die Graphenhöhe ab und nennt das zugehörige Eingabe-Ausgabe-Paar unter Beachtung der Skalierung.",
+            "observablePerformanceEn": "The learner independently reads the graph height for a given admissible x and states the corresponding input-output pair, taking the scale into account."
+          },
+          {
+            "id": "read-reverse",
+            "essentialUnderstandingDe": "Alle Schnittpunkte der Höhe y mit dem Funktionsgraphen liefern die zugehörigen x-Werte; je nach Graph sind es keine, einer, mehrere oder die Werte eines ganzen konstanten Abschnitts.",
+            "essentialUnderstandingEn": "All intersections of the level y with the function graph give the corresponding x-values; depending on the graph there may be none, one, several or all values of a constant segment.",
+            "observablePerformanceDe": "Die lernende Person liest zu einer vorgegebenen Höhe alle zugehörigen x-Werte vollständig ab und unterscheidet einzelne Werte, Intervalle und eine leere Ergebnismenge.",
+            "observablePerformanceEn": "The learner completely reads all x-values corresponding to a specified height and distinguishes individual values, intervals and an empty result set."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "read-forward",
+            "read-reverse"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "preimage-structure",
+            "textDe": "Vom Graphen ohne konstanten Abschnitt zu einem Graphen mit Plateau und anderer Achsenskalierung wechseln.",
+            "textEn": "Change from a graph without a constant segment to one with a plateau and a different axis scale."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "broken-line-reading",
+            "taskDemandDe": "Gegeben ist nur ein vollständig gezeichneter Funktionsgraph, der geradlinig die Punkte (−2|1), (0|3) und (3|0) verbindet; beide Achsen sind beschriftet. Lies f(1) und alle x-Werte mit f(x)=2 ab und erkläre die beiden Leserichtungen.",
+            "taskDemandEn": "Only a complete plotted function graph is supplied, joining (−2,1), (0,3) and (3,0) by straight segments, with both axes labelled. Read f(1) and every x with f(x)=2 and explain both reading directions.",
+            "expectedPerformanceDe": "f(1)=2; die Höhe 2 wird bei x=−1 und x=1 erreicht. Die Erklärung verfolgt einmal die senkrechte Linie x=1 und einmal die waagerechte Linie y=2.",
+            "expectedPerformanceEn": "f(1)=2; height 2 is attained at x=−1 and x=1. The explanation follows the vertical line x=1 in one direction and horizontal line y=2 in the other.",
+            "understandingFocusDe": "Die Koordinatenbeziehung wird in beiden Richtungen unmittelbar am Graphen gelesen.",
+            "understandingFocusEn": "The coordinate relationship is read directly from the graph in both directions."
+          },
+          {
+            "id": "plateau-reading",
+            "taskDemandDe": "Ein neuer vollständiger Graph verbindet (−2|2), (0|2), (2|−2), (4|2) geradlinig. Eine Rastereinheit entspricht auf der x-Achse 1 und auf der y-Achse 2. Lies f(3), alle x mit f(x)=2 und alle x mit f(x)=−3 ab.",
+            "taskDemandEn": "A fresh complete graph joins (−2,2), (0,2), (2,−2), (4,2) by straight segments. One grid unit represents 1 on the x-axis and 2 on the y-axis. Read f(3), every x with f(x)=2 and every x with f(x)=−3.",
+            "expectedPerformanceDe": "f(3)=0. Zur Höhe 2 gehören alle x aus [−2,0] sowie x=4; zur Höhe −3 gehört kein x. Die lernende Person berücksichtigt die verschiedenen Skalierungen und liest den ganzen konstanten Abschnitt.",
+            "expectedPerformanceEn": "f(3)=0. Height 2 corresponds to every x in [−2,0] and also x=4; height −3 has no corresponding x. The learner accounts for the different scales and reads the entire constant segment.",
+            "understandingFocusDe": "Die umgekehrte Leserichtung liefert jetzt ein Intervall und einen isolierten Wert statt nur einzelner Schnittstellen.",
+            "understandingFocusEn": "Reverse reading now produces an interval and an isolated value rather than only isolated intersections."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "623cd47f-6f9e-58a7-911c-69e4a8609a27",
+      "reason": "An der Tafel wird unter anderem aus 5x² der Summand 10x. Im ersten Fall sind geänderte Koeffizienten, Vorzeichen und die Ableitung der Konstante einzeln zu behandeln. Im zweiten muss das Produkt erst in ein äquivalentes Polynom überführt und dessen Ableitung begründet werden.",
+      "dissent": [
+        "Die zweite Schreibweise enthält ein Produkt, lässt sich aber elementar zu einem Polynom zusammenfassen. Eine zusätzliche Produktregelpflicht wird nicht eingeführt."
+      ],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "procedure",
+        "expectations": [
+          {
+            "id": "polynomial-rules",
+            "essentialUnderstandingDe": "Ein Polynom ist eine Summe konstanter Vielfacher nichtnegativer ganzzahliger Potenzen; Konstanten haben Ableitung null.",
+            "essentialUnderstandingEn": "A polynomial is a sum of constant multiples of nonnegative integer powers; constants have derivative zero.",
+            "observablePerformanceDe": "Wendet Potenz-, Faktor- und Summenregel auf die passende Polynomstruktur an und unterscheidet konstante von variablen Termen.",
+            "observablePerformanceEn": "Applies the power, constant multiple and sum rules to the appropriate polynomial structure and distinguishes constant from variable terms."
+          },
+          {
+            "id": "equivalent-simplification",
+            "essentialUnderstandingDe": "Äquivalente Polynomdarstellungen beschreiben dieselbe Funktion und führen nach korrekter Vereinfachung zur selben Ableitung.",
+            "essentialUnderstandingEn": "Equivalent polynomial forms describe the same function and yield the same derivative after correct simplification.",
+            "observablePerformanceDe": "Vereinfacht Ausgangs- oder Ableitungsterme gültig und stellt die Regelanwendung so dar, dass Koeffizienten und Exponenten nachvollziehbar bleiben.",
+            "observablePerformanceEn": "Validly simplifies original or derivative expressions and presents rule applications so coefficients and exponents remain traceable."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "polynomial-rules",
+            "equivalent-simplification"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "polynomial-form",
+            "textDe": "Eine ausgeschriebene Summe höheren Grades gegen ein zunächst geklammertes Polynom mit zusammenfassbaren Termen variieren.",
+            "textEn": "Vary an expanded higher-degree sum against an initially factored polynomial with terms that can be collected."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "expanded-polynomial",
+            "taskDemandDe": "Leite f(x)=3x⁴-2x²+5x-7 ab und vereinfache. Erläutere die Wirkung der Regeln auf die vier Summanden.",
+            "taskDemandEn": "Differentiate f(x)=3x⁴-2x²+5x-7 and simplify. Explain how the rules act on the four terms.",
+            "expectedPerformanceDe": "Erhält f′(x)=12x³-4x+5. Ordnet 3·4x³, -2·2x, 5 und 0 den Summanden zu; die Konstante -7 trägt null bei.",
+            "expectedPerformanceEn": "Obtains f′(x)=12x³-4x+5. Assigns 3·4x³, -2·2x, 5 and 0 to the respective terms; the constant -7 contributes zero.",
+            "understandingFocusDe": "Regelgerechte Ableitung mit sichtbar erhaltenen Vorzeichen und Faktoren.",
+            "understandingFocusEn": "Rule-based differentiation with signs and factors visibly preserved."
+          },
+          {
+            "id": "rearranged-polynomial",
+            "taskDemandDe": "Leite g(x)=(x-2)(x+1)+x² mithilfe der Potenz-, Faktor- und Summenregel ab; bereite die Polynomdarstellung dafür geeignet auf.",
+            "taskDemandEn": "Differentiate g(x)=(x-2)(x+1)+x² using the power, constant multiple and sum rules; first put the polynomial into a suitable form.",
+            "expectedPerformanceDe": "Formt gültig zu x²-x-2+x²=2x²-x-2 um und erhält g′(x)=4x-1. Erläutert, warum die Umformung dieselbe Funktion erhält und die Konstante in der Ableitung wegfällt.",
+            "expectedPerformanceEn": "Validly rewrites it as x²-x-2+x²=2x²-x-2 and obtains g′(x)=4x-1. Explains why the rearrangement preserves the function and why the constant disappears in the derivative.",
+            "understandingFocusDe": "Den Zugang über eine äquivalente Polynomstruktur selbstständig wählen.",
+            "understandingFocusEn": "Independently choose an approach through an equivalent polynomial structure."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "8e1b0d9c-fa32-5ccd-9c11-77e788ae0941",
+      "reason": "Beim Scheitel im Ursprung verschwinden b und c direkt. Der neue Scheitel bei (1|−2) führt zu gekoppelten Gleichungen und verlangt eine Prüfung auf Minimum. Für die kubische Funktion müssen vier unabhängige Punkt- und Steigungsbedingungen übersetzt, gelöst und am Term geprüft werden.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "modeling",
+        "expectations": [
+          {
+            "id": "properties-to-linear-system",
+            "essentialUnderstandingDe": "Punkt- und Steigungsangaben werden bei einem passenden Polynomansatz zu linearen Gleichungen für seine Koeffizienten; genügend voneinander unabhängige Bedingungen legen den Term fest.",
+            "essentialUnderstandingEn": "Point and slope information becomes linear equations for the coefficients of a suitable polynomial ansatz; enough independent conditions determine the expression.",
+            "observablePerformanceDe": "Die lernende Person wählt für neue Graph-Eigenschaften einen passenden Grad, formuliert jede Angabe als Wert- oder Ableitungsgleichung und stellt ein vollständiges lineares Gleichungssystem auf.",
+            "observablePerformanceEn": "For new graph properties, the learner chooses an appropriate degree, expresses each datum as a value or derivative equation, and sets up a complete linear system."
+          },
+          {
+            "id": "solve-and-verify-model",
+            "essentialUnderstandingDe": "Die Lösung des linearen Systems liefert den Funktionsterm nur, wenn alle ursprünglichen Eigenschaften nach Einsetzen erfüllt sind und der angesetzte Grad zum Sachfall passt.",
+            "essentialUnderstandingEn": "The linear system's solution yields the function expression only if substitution satisfies every original property and the assumed degree fits the situation.",
+            "observablePerformanceDe": "Die lernende Person löst das System, setzt die Koeffizienten in den Polynomterm ein und prüft alle gegebenen Punkte und Steigungen am fertigen Term.",
+            "observablePerformanceEn": "The learner solves the system, substitutes the coefficients into the polynomial, and checks all supplied points and slopes in the completed expression."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "properties-to-linear-system",
+            "solve-and-verify-model"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "polynomial-degree",
+            "textDe": "quadratischer gegenüber kubischem Ansatz",
+            "textEn": "quadratic versus cubic ansatz"
+          },
+          {
+            "id": "constraint-mix",
+            "textDe": "Scheitel- und Punktangaben gegenüber drei Punkten und einer Tangentensteigung",
+            "textEn": "vertex and point data versus three points and one tangent slope"
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "quadratic-from-vertex-and-point",
+            "taskDemandDe": "Rekonstruiere f(x)=ax²+bx+c aus einem Graphen mit Scheitel S(1,−2) und Punkt P(0,1). Stelle das lineare System auf, löse es und prüfe alle Angaben.",
+            "taskDemandEn": "Reconstruct f(x)=ax²+bx+c from a graph with vertex S(1,−2) and point P(0,1). Set up and solve the linear system, then check all information.",
+            "expectedPerformanceDe": "f(0)=1, f(1)=−2 und f′(1)=0 ergeben c=1, a+b=−3 und 2a+b=0; damit f(x)=3x²−6x+1. f(1)=−2, f′(1)=0 und a>0 bestätigen den Scheitel als Minimum.",
+            "expectedPerformanceEn": "f(0)=1, f(1)=−2, and f′(1)=0 give c=1, a+b=−3, and 2a+b=0; hence f(x)=3x²−6x+1. f(1)=−2, f′(1)=0, and a>0 confirm the vertex as a minimum.",
+            "understandingFocusDe": "Koeffizientenbedingungen aus Scheitel und Punkt mit Rückprüfung.",
+            "understandingFocusEn": "Coefficient conditions from vertex and point with verification."
+          },
+          {
+            "id": "cubic-from-points-and-slope",
+            "taskDemandDe": "Ein kubischer Graph geht durch (−1,4), (0,2), (1,0) und hat bei x=0 Steigung 1. Rekonstruiere f(x)=ax³+bx²+cx+d per linearem System und prüfe die vier Bedingungen.",
+            "taskDemandEn": "A cubic graph passes through (−1,4), (0,2), (1,0) and has slope 1 at x=0. Reconstruct f(x)=ax³+bx²+cx+d by a linear system and check the four conditions.",
+            "expectedPerformanceDe": "f(0)=2 und f′(0)=1 geben d=2,c=1; f(1)=0 und f(−1)=4 liefern a+b=−3 und −a+b=3. Somit a=−3,b=0 und f(x)=−3x³+x+2 erfüllt alle vier Angaben.",
+            "expectedPerformanceEn": "f(0)=2 and f′(0)=1 give d=2,c=1; f(1)=0 and f(−1)=4 give a+b=−3 and −a+b=3. Thus a=−3,b=0 and f(x)=−3x³+x+2 satisfies all four data.",
+            "understandingFocusDe": "Transfer auf höheren Grad und Steigungsinformation statt eines weiteren Punktes.",
+            "understandingFocusEn": "Transfer to higher degree and slope information alongside point data."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "89ca5089-7122-5a82-b21f-17d0bd46a3bd",
+      "reason": "Die drei Tablets zeigen, dass der Faktor vor x² die Breite bei festem Scheitel verändert. Die Fälle verlangen zwei andere Variationen im eigenen dokumentierten Werkzeugfenster. Bei (x−h)² wandert der Scheitel bei gleicher Form, bei mx+1 wird der feste Punkt über die geänderten Steigungen und Vergleichswerte nachgewiesen.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "representation",
+        "expectations": [
+          {
+            "id": "controlled-digital-variation",
+            "essentialUnderstandingDe": "Eine Parameteränderung verändert eine mathematische Eigenschaft des Graphen; nachvollziehbare Beobachtungen benötigen dokumentierte Parameterwerte und eine kontrollierte Darstellung.",
+            "essentialUnderstandingEn": "Changing a parameter changes a mathematical graph property; reproducible observations require documented parameter values and a controlled display.",
+            "observablePerformanceDe": "Die lernende Person erzeugt Graphen selbst, verändert einen Parameter interaktiv und dokumentiert mit Werten oder markierten Punkten, was sich verändert und was erhalten bleibt.",
+            "observablePerformanceEn": "The learner independently creates graphs, varies a parameter interactively and documents with values or marked points what changes and what remains invariant."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "controlled-digital-variation"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "family-and-invariant",
+            "textDe": "Von der Lage eines Parabelscheitels zu Steigung und gemeinsamem Punkt einer Geradenschar wechseln.",
+            "textEn": "Switch from the position of a parabola vertex to slope and a common point in a family of lines."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "moving-vertex",
+            "taskDemandDe": "Erzeuge digital f_h(x)=(x−h)² mit einem Schieberegler h. Untersuche h=−2,0,2 bei gleichem Fenster und dokumentiere die Scheitelpunkte sowie eine unveränderte Eigenschaft.",
+            "taskDemandEn": "Digitally create f_h(x)=(x−h)² with a slider h. Examine h=−2,0,2 using the same window and document the vertices and one invariant property.",
+            "expectedPerformanceDe": "Die Scheitel liegen bei (−2,0),(0,0),(2,0); sie verschieben sich horizontal. Öffnung und Form bleiben erhalten, beispielsweise beträgt der Funktionswert jeweils 1 eine Einheit rechts vom Scheitel. Dokumentierte Parameterwerte und Punktmarkierungen machen die Beobachtung nachvollziehbar.",
+            "expectedPerformanceEn": "The vertices are (−2,0),(0,0),(2,0); they move horizontally. Opening direction and shape remain unchanged; for example, the value is always 1 one unit to the right of the vertex. Recorded parameter values and point markings make the observation reproducible.",
+            "understandingFocusDe": "Gezielte Parameterbedienung und belegte Beobachtung statt bloßer Graphenansicht.",
+            "understandingFocusEn": "Purposeful parameter manipulation and evidenced observation rather than merely viewing graphs."
+          },
+          {
+            "id": "rotating-line",
+            "taskDemandDe": "Erzeuge in einem neuen digitalen Dokument g_m(x)=mx+1 und ändere m interaktiv zwischen −2,0,2. Dokumentiere den gemeinsamen Punkt und die unterschiedlichen Verläufe anhand geeigneter abgelesener Punkte.",
+            "taskDemandEn": "In a new digital document create g_m(x)=mx+1 and vary m interactively among −2,0,2. Document the common point and differing behavior using suitable points read from the graph.",
+            "expectedPerformanceDe": "Alle Geraden gehen durch (0,1). Bei x=1 erhält man −1,1,3; die Verläufe sind fallend, waagerecht und steigend. Die lernende Person dokumentiert die m-Werte und vergleicht bei gleichen Achsen, sodass die Steigungsänderung und der feste Achsenabschnitt sichtbar werden.",
+            "expectedPerformanceEn": "All lines pass through (0,1). At x=1 their values are −1,1,3; they decrease, are horizontal and increase respectively. The learner records m and compares with common axes, making the changing slope and fixed intercept visible.",
+            "understandingFocusDe": "Transfer des dokumentierten Parametervergleichs auf eine andere Funktionsfamilie und ein anderes Invariantenmerkmal.",
+            "understandingFocusEn": "Transfer of documented parameter comparison to a different function family and invariant."
+          }
+        ]
+      }
+    }
+  ]
+}

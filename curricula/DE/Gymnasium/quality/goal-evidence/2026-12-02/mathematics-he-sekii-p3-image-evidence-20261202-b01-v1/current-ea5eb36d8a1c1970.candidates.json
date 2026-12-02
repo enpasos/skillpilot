@@ -1,0 +1,192 @@
+{
+  "schemaVersion": 1,
+  "authoringContract": "positive-understanding-evidence-candidates-v1",
+  "reviewId": "mathematics-he-sekii-p3-image-evidence-20261202-b01-v1-ea5eb36d8a1c1970",
+  "reviewedAt": "2026-12-01T07:26:51Z",
+  "reviewer": "OpenAI Codex /root/dround_b_fresh",
+  "goals": [
+    {
+      "goalId": "630bb145-9a3f-5c88-ab5a-fb69a9bb76e4",
+      "reason": "Die beiden Zahlenzeilen trennen Glieder und Partialsummen, die Paarung ergibt 24. Für die fallende Folge ist Sₙ=n(8−n) selbst zu bilden und S₈=0 zu deuten. Im Parameterfall sind S₄ und die Richtung der Divergenz jeweils aus dem führenden quadratischen oder linearen Term zu begründen.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "concept",
+        "expectations": [
+          {
+            "id": "partial-sums",
+            "essentialUnderstandingDe": "Bei einer arithmetischen Folge mit erstem Glied a und Differenz d ist Sₙ=n(2a+(n−1)d)/2 die Summe der ersten n Glieder, nicht das n-te Glied.",
+            "essentialUnderstandingEn": "For an arithmetic sequence with first term a and difference d, Sₙ=n(2a+(n−1)d)/2 is the sum of its first n terms, not its nth term.",
+            "observablePerformanceDe": "Die lernende Person setzt Indexierung, erstes Glied und Differenz in Beziehung, bestimmt konkrete und allgemeine Partialsummen und prüft einen Wert durch direktes Summieren.",
+            "observablePerformanceEn": "The learner relates indexing, first term and difference, determines concrete and general partial sums and checks a value by direct summation."
+          },
+          {
+            "id": "limiting-behavior",
+            "essentialUnderstandingDe": "Die Summenformel ergibt Sₙ=(d/2)n²+(a−d/2)n. Für d≠0 bestimmt der quadratische Term das Grenzverhalten; für d=0 entscheidet a über das lineare Wachstum. Nur a=d=0 liefert einen endlichen Grenzwert.",
+            "essentialUnderstandingEn": "The summation formula gives Sₙ=(d/2)n²+(a−d/2)n. For d≠0 the quadratic term determines limiting behavior; for d=0, a determines linear growth. Only a=d=0 gives a finite limit.",
+            "observablePerformanceDe": "Die lernende Person begründet mit der Summenformel das Grenzverhalten und unterscheidet endliche kompensierte Partialsummen von Konvergenz der ganzen Partialsummenfolge.",
+            "observablePerformanceEn": "The learner uses the summation formula to justify limiting behavior and distinguishes finite cancelling partial sums from convergence of the whole partial-sum sequence."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "partial-sums",
+            "limiting-behavior"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "concrete-to-parameters",
+            "textDe": "Von einer konkret fallenden Folge mit sich aufhebender endlicher Partialsumme zu einer parametrischen Familie einschließlich konstanter und identisch verschwindender Folgen wechseln.",
+            "textEn": "Switch from a concrete decreasing sequence with a cancelling finite partial sum to a parameter family including constant and identically zero sequences."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "finite-cancellation",
+            "taskDemandDe": "Die arithmetische Folge lautet aₙ=9−2n für n≥1. Bestimme S₃, S₈ und eine Formel für Sₙ. Begründe damit das Grenzverhalten und erläutere, was S₈=0 aussagt.",
+            "taskDemandEn": "The arithmetic sequence is aₙ=9−2n for n≥1. Find S₃, S₈ and a formula for Sₙ. Use it to justify limiting behavior and explain what S₈=0 says.",
+            "expectedPerformanceDe": "a₁=7 und d=−2 liefern Sₙ=n(14−2(n−1))/2=n(8−n). S₃=15 stimmt mit 7+5+3 überein; S₈=0 bedeutet die Aufhebung der ersten acht Glieder. Wegen des führenden Terms −n² geht Sₙ gegen −∞; die einzelne Nullsumme bedeutet keine Konvergenz.",
+            "expectedPerformanceEn": "a₁=7 and d=−2 give Sₙ=n(14−2(n−1))/2=n(8−n). S₃=15 agrees with 7+5+3; S₈=0 means cancellation of the first eight terms. Because the leading term is −n², Sₙ tends to −∞; one zero partial sum does not imply convergence.",
+            "understandingFocusDe": "Endliche Summenauswertung und globale Aussage über die Partialsummenfolge unterscheiden.",
+            "understandingFocusEn": "Distinguishing finite sum evaluation from the global statement about the partial-sum sequence."
+          },
+          {
+            "id": "parameter-boundaries",
+            "taskDemandDe": "Eine arithmetische Folge hat erstes Glied a und Differenz d, beide reell. Nutze Sₙ=n(2a+(n−1)d)/2, bestimme S₄ und begründe, für welche Parameter die Partialsummen gegen +∞ oder −∞ gehen oder einen endlichen Grenzwert haben. Behandle d=0 ausdrücklich.",
+            "taskDemandEn": "An arithmetic sequence has real first term a and difference d. Use Sₙ=n(2a+(n−1)d)/2, find S₄ and justify for which parameters its partial sums tend to +∞ or −∞ or have a finite limit. Address d=0 explicitly.",
+            "expectedPerformanceDe": "S₄=4a+6d stimmt mit a+(a+d)+(a+2d)+(a+3d) überein. Für d>0 geht Sₙ wegen (d/2)n² gegen +∞, für d<0 gegen −∞. Bei d=0 gilt Sₙ=na: a>0 ergibt +∞, a<0 ergibt −∞, a=0 ergibt konstant 0. Genau a=d=0 liefert einen endlichen Grenzwert.",
+            "expectedPerformanceEn": "S₄=4a+6d agrees with a+(a+d)+(a+2d)+(a+3d). For d>0, the term (d/2)n² makes Sₙ tend to +∞, and for d<0 to −∞. At d=0, Sₙ=na: a>0 gives +∞, a<0 gives −∞ and a=0 gives constant 0. Exactly a=d=0 yields a finite limit.",
+            "understandingFocusDe": "Struktureller Transfer beim Wegfall des quadratischen Terms und im Nullfall.",
+            "understandingFocusEn": "Structural transfer when the quadratic term disappears and in the zero case."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "0404f20e-34cc-5c9b-ae6a-62cc9cf02bae",
+      "reason": "Der markierte Punkt (1|2) auf der Geraden gibt die Tangentensteigung bei (1|1) auf der Parabel an. Bei x²+3 und x²−4 muss die konstante Differenz über die Ableitungen erklärt werden. Für die Nullfunktion ist zwischen einem waagrechten Graphen bei 5 und einer Geraden der Steigung 1 zu entscheiden.",
+      "dissent": [
+        "Nur einfache vorgegebene Beispiele werden auf die Definitionsbeziehung geprüft. Das Profil verlangt keine systematische Integration, Flächenberechnung oder vollständige Stammfunktionenfamilie."
+      ],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "concept",
+        "expectations": [
+          {
+            "id": "antiderivative-relation",
+            "essentialUnderstandingDe": "F ist eine Stammfunktion von f auf einem Intervall, wenn F dort differenzierbar ist und F′(x)=f(x) gilt; F und f müssen nicht dieselben Funktionswerte haben.",
+            "essentialUnderstandingEn": "F is an antiderivative of f on an interval if F is differentiable there and F′(x)=f(x); F and f need not have the same function values.",
+            "observablePerformanceDe": "Prüft einfache vorgegebene Funktionsterme durch Ableiten und formuliert die Beziehung in der richtigen Richtung.",
+            "observablePerformanceEn": "Checks simple supplied expressions by differentiation and states the relationship in the correct direction."
+          },
+          {
+            "id": "constant-height-freedom",
+            "essentialUnderstandingDe": "Additive Konstanten verändern die Ableitung nicht; deshalb kann dieselbe Funktion mehrere verschieden hoch liegende Stammfunktionen besitzen.",
+            "essentialUnderstandingEn": "Additive constants do not change the derivative, so one function can have multiple antiderivatives at different vertical positions.",
+            "observablePerformanceDe": "Erläutert an einfachen Beispielen, warum gleiche Ableitungen trotz verschiedener Funktionswerte möglich sind.",
+            "observablePerformanceEn": "Explains through simple examples why identical derivatives are possible despite different function values."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "antiderivative-relation",
+            "constant-height-freedom"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "given-function",
+            "textDe": "Eine nicht konstante Ausgangsfunktion gegen die Nullfunktion variieren und dabei Funktionshöhe von Ableitung trennen.",
+            "textEn": "Vary a nonconstant original function against the zero function while separating function height from derivative."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "two-antiderivatives",
+            "taskDemandDe": "Für f(x)=2x auf R werden F(x)=x²+3 und H(x)=x²-4 vorgeschlagen. Prüfe beide als Stammfunktionen und erkläre, warum ihre unterschiedlichen Werte kein Widerspruch sind.",
+            "taskDemandEn": "For f(x)=2x on R, F(x)=x²+3 and H(x)=x²-4 are proposed. Check both as antiderivatives and explain why their different values are not a contradiction.",
+            "expectedPerformanceDe": "Zeigt F′=H′=2x=f und nennt beide Stammfunktionen. Erklärt, dass die Differenz 7 konstant ist und beim Ableiten verschwindet; verlangt wird F′=f, nicht F=f.",
+            "expectedPerformanceEn": "Shows F′=H′=2x=f and identifies both as antiderivatives. Explains that the difference 7 is constant and disappears under differentiation; the requirement is F′=f, not F=f.",
+            "understandingFocusDe": "Die Definitionsbeziehung und ihre fehlende Eindeutigkeit an einer einfachen Funktion erläutern.",
+            "understandingFocusEn": "Explain the defining relationship and its nonuniqueness for a simple function."
+          },
+          {
+            "id": "zero-function",
+            "taskDemandDe": "Für f(x)=0 auf dem offenen Intervall (-2,2) stehen F(x)=5 und G(x)=x zur Auswahl. Entscheide anhand der Stammfunktionsdefinition und erläutere die Graphbedeutung.",
+            "taskDemandEn": "For f(x)=0 on the open interval (-2,2), the candidates are F(x)=5 and G(x)=x. Decide using the definition of an antiderivative and explain the graphical meaning.",
+            "expectedPerformanceDe": "Erklärt: F′=0, also ist F eine Stammfunktion, obwohl F den Wert 5 hat. G′=1≠0, also passt G nicht. Der waagrechte Graph von F hat an jeder Stelle Steigung null; auch jede andere konstante Höhe würde passen.",
+            "expectedPerformanceEn": "Explains that F′=0, so F is an antiderivative although its value is 5. G′=1≠0, so G does not fit. F's horizontal graph has zero slope at every input; any other constant height would also fit.",
+            "understandingFocusDe": "Funktionswert null von Ableitung null unterscheiden.",
+            "understandingFocusEn": "Distinguish a zero function value from a zero derivative."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "df5eeadd-414e-50ae-84ec-7e5dbf7449d6",
+      "reason": "Die drei Gerätebilder stellen numerische Anzeigen exakten Rechnungen für Parabeln und eine Trapezfläche gegenüber. Bei der neuen Parabel sind beide Nullstellen und der Tiefpunkt mit quadratischer Ergänzung zu prüfen und die Suchgrenzen offenzulegen. Beim Kosinusintegral müssen die digitale Eingabe im Bogenmaß und die Genauigkeit am exakten Wert 1 kontrolliert werden.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "procedure",
+        "expectations": [
+          {
+            "id": "numerical-analytic-comparison",
+            "essentialUnderstandingDe": "Numerische Werkzeugergebnisse sind unter Suchbereich, Rundung und Genauigkeit zu deuten. Ein analytischer Vergleich kann denselben mathematischen Gegenstand unabhängig bestimmen und so die Ausgabe begründet prüfen.",
+            "essentialUnderstandingEn": "Numerical tool results must be interpreted in terms of search range, rounding and accuracy. An analytical comparison can independently determine the same mathematical object and thus justify checking the output.",
+            "observablePerformanceDe": "Die lernende Person bestimmt geeignete Nullstellen, Extremstellen oder Integrale digital, legt Einstellungen offen und vergleicht die numerischen Werte mit einer tragfähigen analytischen Rechnung.",
+            "observablePerformanceEn": "The learner digitally determines suitable roots, extrema or integrals, makes settings explicit and compares numerical values with a valid analytical calculation."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "numerical-analytic-comparison"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "numerical-object",
+            "textDe": "Von Null- und Extremstellen einer Funktion zu einem bestimmten Integral mit bekannter Stammfunktion wechseln.",
+            "textEn": "Switch from roots and an extremum to a definite integral with a known antiderivative."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "quadratic-comparison",
+            "taskDemandDe": "Bestimme digital Nullstellen und Tiefpunkt von f(x)=x²−3x+1. Vergleiche mit quadratischer Ergänzung und dokumentiere, ob der gewählte Suchbereich beide Nullstellen erfasst.",
+            "taskDemandEn": "Digitally determine the roots and minimum of f(x)=x²−3x+1. Compare with completing the square and document whether the search range covers both roots.",
+            "expectedPerformanceDe": "f=(x−1,5)²−1,25 liefert den Tiefpunkt (1,5;−1,25) und x=(3±√5)/2≈0,381966 und 2,618034. Die digitalen Werte stimmen bis zur gewählten Rundung überein. Ein Suchintervall [0,1] erfasst nur die kleinere Nullstelle; ein geeigneter größerer Bereich umfasst beide.",
+            "expectedPerformanceEn": "f=(x−1.5)²−1.25 gives minimum (1.5,−1.25) and x=(3±√5)/2≈0.381966 and 2.618034. Digital values agree to the selected rounding. A search interval [0,1] covers only the smaller root; a suitable larger range includes both.",
+            "understandingFocusDe": "Suchbereich und analytische Kontrolle numerischer Stellen.",
+            "understandingFocusEn": "Search range and analytical checking of numerical points."
+          },
+          {
+            "id": "integral-comparison",
+            "taskDemandDe": "Berechne digital ∫₀^(π/2) cos x dx im Bogenmaß und vergleiche die Ausgabe mit einer analytischen Rechnung. Dokumentiere Grenzen, Winkeleinheit und Genauigkeit; erläutere, warum eine Dezimalausgabe den exakten Wert nicht verändert.",
+            "taskDemandEn": "Digitally compute ∫₀^(π/2) cos x dx in radians and compare the output with an analytical calculation. Document limits, angular unit and accuracy; explain why a decimal output does not change the exact value.",
+            "expectedPerformanceDe": "Mit der Stammfunktion sin x ergibt sich sin(π/2)−sin0=1. Die numerische Integration muss im Rahmen der eingestellten Genauigkeit dazu passen; die kleine Abweichung etwa einer Ausgabe nahe 1 ist ein numerischer Effekt, kein anderer Integralwert. Grenzen und Bogenmaß sind Teil der überprüften Eingabe.",
+            "expectedPerformanceEn": "Using antiderivative sin x gives sin(π/2)−sin0=1. Numerical integration must agree within the set accuracy; a small deviation in an output near 1 is a numerical effect, not a different integral value. Limits and radians are part of the checked input.",
+            "understandingFocusDe": "Transfer derselben Prüfkompetenz auf numerische Integration statt Nullstellensuche.",
+            "understandingFocusEn": "Transfer of the same checking competence to numerical integration rather than root finding."
+          }
+        ]
+      }
+    }
+  ]
+}

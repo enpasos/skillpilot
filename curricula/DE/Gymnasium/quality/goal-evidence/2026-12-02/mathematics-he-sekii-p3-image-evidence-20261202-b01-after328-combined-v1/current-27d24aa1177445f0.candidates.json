@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "authoringContract": "positive-understanding-evidence-candidates-v1",
+  "reviewId": "mathematics-he-sekii-p3-image-evidence-20261202-b01-after328-combined-v1-27d24aa1177445f0",
+  "reviewedAt": "2026-12-01T07:29:50Z",
+  "reviewer": "OpenAI Codex /root/dround_b_fresh",
+  "goals": [
+    {
+      "goalId": "864f9a45-badf-5a31-88d3-da4525808c2d",
+      "reason": "Die beiden Tafeln kontrollieren je eine Polynomableitung durch Ausmultiplizieren. Bei den neuen Polynomen müssen beide Produktsummanden und der innere Faktor 3 hergeleitet werden. Für die Exponentialbeispiele ist ein zentraler Differenzenquotient auszuwerten und dessen Aussage auf zwei lokale Näherungswerte zu begrenzen.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "procedure",
+        "expectations": [
+          {
+            "id": "independent-rule-verification",
+            "essentialUnderstandingDe": "Die Produktregel enthält zwei Summanden, die Kettenregel die äußere Ableitung an der inneren Funktion mal innere Ableitung. Ein unabhängiger Rechenweg überprüft ein Beispiel; numerisch-grafische Übereinstimmung ist kein allgemeiner Beweis.",
+            "essentialUnderstandingEn": "The product rule contains two summands; the chain rule uses the outer derivative evaluated at the inner function, multiplied by the inner derivative. An independent calculation checks an example; numerical or graphical agreement is not a general proof.",
+            "observablePerformanceDe": "Die lernende Person überprüft an selbst bearbeiteten Beispielen Produkt- und Kettenregel durch einen geeigneten zweiten Weg, etwa Ausmultiplizieren vor dem Ableiten, erklärt beide Regelstrukturen und benennt die begrenzte Aussagekraft einer numerisch-grafischen Kontrolle.",
+            "observablePerformanceEn": "The learner checks the product and chain rules on independently worked examples using a suitable second route, such as expanding before differentiating, explains both rule structures and states the limited force of a numerical or graphical check."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "independent-rule-verification"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "independent-rule-verification-variation",
+            "textDe": "Von einer exakten algebraischen Kontrolle zu einer begrenzten numerischen Kontrolle wechseln.",
+            "textEn": "Move from exact algebraic verification to a numerical check with limited inferential force."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "polynomial-two-paths",
+            "taskDemandDe": "Überprüfe die Ableitung von f(x)=(x²+1)(x−2) mit Produktregel und einem unabhängigen Rechenweg. Überprüfe außerdem g(x)=(3x−2)² mit Kettenregel und Ausmultiplizieren. Erkläre die Regelstrukturen.",
+            "taskDemandEn": "Check the derivative of f(x)=(x²+1)(x−2) using the product rule and an independent calculation. Also check g(x)=(3x−2)² using the chain rule and expansion. Explain the rule structures.",
+            "expectedPerformanceDe": "Produktregel: 2x(x−2)+(x²+1)=3x²−4x+1. Ausmultiplizieren liefert f=x³−2x²+x−2 und dieselbe Ableitung. Kettenregel: 2(3x−2)·3=18x−12. Aus g=9x²−12x+4 folgt ebenfalls 18x−12. Zwei Produktsummanden und innerer Faktor 3 werden erklärt.",
+            "expectedPerformanceEn": "Product rule: 2x(x−2)+(x²+1)=3x²−4x+1. Expansion gives f=x³−2x²+x−2 and the same derivative. Chain rule: 2(3x−2)·3=18x−12. Expanding g=9x²−12x+4 also yields 18x−12. The two product terms and inner factor 3 are explained.",
+            "understandingFocusDe": "Gleichheit zweier selbst hergeleiteter Ableitungswege zeigen.",
+            "understandingFocusEn": "Establish agreement between two independently derived differentiation routes."
+          },
+          {
+            "id": "exponential-local-check",
+            "taskDemandDe": "Bestimme für h(x)=(x+1)e^x und j(x)=e^(2x+1) jeweils die Ableitung bei x=0. Kontrolliere diese Werte mit dem zentralen Differenzenquotienten [F(ε)−F(−ε)]/(2ε) für ε=0,001. Erläutere die Aussagekraft der Kontrolle.",
+            "taskDemandEn": "For h(x)=(x+1)e^x and j(x)=e^(2x+1), find the derivative at x=0. Check each value using the central difference quotient [F(ε)−F(−ε)]/(2ε) with ε=0.001. Explain the strength of this check.",
+            "expectedPerformanceDe": "Die Regeln ergeben h′(0)=2 und j′(0)=2e≈5,436563657. Die Differenzenquotienten sind ungefähr 2,000000667 und 5,436567281. Die Abweichungen sind mit einer Näherung vereinbar. Die Kontrolle stützt die zwei lokalen Ergebnisse; sie beweist weder die Regeln allgemein noch die Gleichheit der Funktionen für alle x.",
+            "expectedPerformanceEn": "The rules give h′(0)=2 and j′(0)=2e≈5.436563657. The difference quotients are approximately 2.000000667 and 5.436567281. Their differences are consistent with approximation. The check supports these two local results; it proves neither the rules generally nor equality of functions for every x.",
+            "understandingFocusDe": "Numerische Plausibilität von exakter Beispielgleichheit und allgemeinem Beweis unterscheiden.",
+            "understandingFocusEn": "Distinguish numerical plausibility from exact equality in an example and from a general proof."
+          }
+        ]
+      }
+    }
+  ]
+}

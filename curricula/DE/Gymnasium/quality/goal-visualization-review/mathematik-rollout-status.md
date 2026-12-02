@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-11-28T00:50:04.318Z
+Generated: 2026-12-02T18:02:06.454Z
 
 Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 
@@ -24,24 +24,24 @@ Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 | Dokumentierte Coverage | 100.0% |
 | Coverage-Gate | bestanden |
 | Release-approved Visualisierungen | 0 |
-| Review-Ledger-Dateien | 267 |
+| Review-Ledger-Dateien | 268 |
 | Offene Provider-Deferred-Ziele | 0 |
 | Offene Quality-Deferred-Ziele | 0 |
 | Offene Provider-Quota-Ziele | 0 |
 | Provider-Quota-blockierte Ledger | 2 |
 | Regulaere unvisualisierte Ziele ohne Deferred-Status | 0 |
 | Verlinkt ohne akzeptierende Ledger-Entscheidung oder aktuelle AI-QA | 0 |
-| Verlinkt mit aktueller hashgebundener AI-QA, ohne akzeptierende Ledger-Entscheidung | 70 |
+| Verlinkt mit aktueller hashgebundener AI-QA, ohne akzeptierende Ledger-Entscheidung | 68 |
 | Akzeptierende Review-Entscheidung ohne Link | 0 |
 
 ## Linked Review Status
 
 | Status | Count |
 | --- | --- |
-| `accepted` | 7 |
+| `accepted` | 6 |
 | `ai-reviewed` | 10 |
 | `approved` | 13 |
-| `pilot` | 781 |
+| `pilot` | 782 |
 
 ## Ledger Decisions
 
@@ -55,14 +55,14 @@ Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 | `accepted_current_text_retained` | 2 |
 | `accepted_documented_repo_native_fallback` | 7 |
 | `accepted_existing_asset` | 11 |
-| `accepted_pilot` | 606 |
+| `accepted_pilot` | 627 |
 | `accepted_pilot_after_exact_png_review` | 2 |
 | `accepted_pilot_after_fresh_ai_review` | 96 |
 | `accepted_pilot_after_fresh_ai_review_correction` | 1 |
 | `accepted_pilot_after_original_resolution_ai_review` | 53 |
 | `accepted_pilot_after_provider_retry` | 2 |
 | `accepted_pilot_after_reference_guided_regeneration` | 1 |
-| `accepted_pilot_after_regeneration` | 174 |
+| `accepted_pilot_after_regeneration` | 183 |
 | `accepted_pilot_after_resume` | 5 |
 | `accepted_pilot_after_second_attempt` | 13 |
 | `accepted_pilot_after_second_regeneration` | 15 |
@@ -103,8 +103,8 @@ Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 
 | Metric | Value |
 | --- | --- |
-| Latest ledger | `curricula/DE/Gymnasium/quality/goal-visualization-review/mathematik-zzzzz-ln-existing-keep-20260927-v1.md` |
-| Latest ledger status | - |
+| Latest ledger | `curricula/DE/Gymnasium/quality/goal-visualization-review/mathematik-p3-hessen-mathematik-sekii-wiederaufnahme-01-20261202.md` |
+| Latest ledger status | `accepted_ai_pilot` |
 | Configured resume file | - |
 | Configured prompt append dir | `tmp/goal-visualization-prompt-appends/mathematik-final-gap-2026-07-17` |
 
@@ -177,7 +177,6 @@ Weitere 27 Eintraege stehen in der JSON-Begleitdatei.
 | `74dc4b0d-a167-564c-bdc1-5cf510aee280` | Algebraische Terme ausmultiplizieren | `deferred_provider_limitation` | `sha256:a03a52c3259669e99836770640c2e19ad1e77a7b15a119f5a167ba10c5c539fd` |
 | `96c55cb6-d2c7-5145-8567-b5f570f55a8a` | Algebraische Terme faktorisieren | `deferred_provider_limitation` | `sha256:ad705c2b94b1e59d06d82d6834e4fcef28fb58bcd0750afb75c4a1109e2f920b` |
 | `e2bf726a-126c-5c66-9fbb-6e04c129bb0f` | Äquivalenz durch Begründung oder Gegenbeispiel prüfen | `deferred_provider_limitation` | `sha256:8a49fe5712e844c33ec5f3fdb15cf426c43be60d7008b725650f97d748dba8b5` |
-| `630bb145-9a3f-5c88-ab5a-fb69a9bb76e4` | Arithmetische Reihen untersuchen | - | `sha256:ac96aff6ac27effb52d076b2dcf27897fff22f2390ea6e9bf569640f189c1223` |
 | `308f19e2-e202-5300-a2fa-1eaa717f4e73` | Asymptotisches Verhalten exponentieller Funktionen deuten | `deferred_provider_limitation` | `sha256:3f4b1c6120b0ab626c5b4f8e384fc8518cef7e29dd02a13c5560fcd141d4f9df` |
 | `21676dae-8619-59d1-89e3-a35bb2297e2c` | Aus dem Funktionsgraphen einen Stammfunktionsgraphen skizzieren | - | `sha256:c0a71332b8ed8877f8e87ae7898007aeb29e4436680bf804b2e17692051d773a` |
 | `85eda551-cfc1-52c6-a252-4c7394c1f7e6` | Aus einem Stammfunktionsgraphen den Funktionsgraphen skizzieren | - | `sha256:3e76f9f36d4f0b9e9187ee2f85e08c0e45b9300bd143ff2c29568d5c1dd1aedb` |
@@ -201,10 +200,11 @@ Weitere 27 Eintraege stehen in der JSON-Begleitdatei.
 | `1a63bf83-1dd5-4eb2-bd8e-f9cfa02f4c42` | Fixpunktmengen affiner Abbildungen bestimmen (LK, A1) | - | `sha256:e8432615942c82fd684f6e33994eeaa20e7e278d40a8483c4e41cd4979cae88e` |
 | `2f073195-52ef-5219-926c-f3f58ebdc556` | Flächeninhalte von Kreisen und Kreisausschnitten bestimmen | - | `sha256:75f10fcf70cc0e3b7c2c34a1cabd50eab3d6f10657256e207210b948c53968f5` |
 | `5518ceb3-f668-5b52-a9b1-57653b16ca98` | Funktions- und Ableitungsgraphen in Beziehung setzen | - | `sha256:e88426d1ac5bba09ec3ac51fb87380342fb29577f2da3f9b3d03e14871390fc2` |
-| `74b5a01b-c086-51d0-bc66-046029c92ef7` | Geometrische Reihen untersuchen | - | `sha256:e8f80fe97fd829028eab68f82452aaf0cf98497b9baf11af8acd9310a14c96b9` |
 | `bc6e4c14-d4f7-537e-8e83-9b5c0086e807` | Graphen einfacher Hyperbeln mit Asymptoten zeichnen | `deferred_provider_limitation` | `sha256:0a92fbd2f1b3327e58d1e6dd05a6dbac7d426ba4e4cd4dc3e0a3d545ffe5d1d7` |
+| `ad26e4d9-b025-57ec-8f25-df4a2415cc62` | Größen mit geeigneten Messmitteln erfassen | `deferred_provider_limitation` | `sha256:110889b4aa70f56e8cc5803ca3cf482bb5400f2a48ea90d4abdf98dcc73f82c1` |
+| `04fe49bf-8c3e-5986-ae83-3c69c0c3e4c8` | Grundlegende Eigenschaften der natürlichen Logarithmusfunktion erläutern (LK) | `deferred_provider_limitation` | `sha256:afef00903c8d8c8d60da5d9e1191b428ff421499e59159cd7d85401626e08056` |
 
-Weitere 40 Eintraege stehen in der JSON-Begleitdatei.
+Weitere 38 Eintraege stehen in der JSON-Begleitdatei.
 
 ### Linked Without Accepted Ledger Review or Current AI QA
 

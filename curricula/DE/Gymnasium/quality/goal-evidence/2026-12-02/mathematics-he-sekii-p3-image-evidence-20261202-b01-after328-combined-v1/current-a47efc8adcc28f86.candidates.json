@@ -1,0 +1,91 @@
+{
+  "schemaVersion": 1,
+  "authoringContract": "positive-understanding-evidence-candidates-v1",
+  "reviewId": "mathematics-he-sekii-p3-image-evidence-20261202-b01-after328-combined-v1-a47efc8adcc28f86",
+  "reviewedAt": "2026-12-01T07:29:23Z",
+  "reviewer": "OpenAI Codex /root/dround_b_fresh",
+  "goals": [
+    {
+      "goalId": "eda3a298-4965-525e-878d-f05b9e2d4503",
+      "reason": "Bild und Alttext nennen die beiden Nullstellen von 2 sin x+1 ausdrücklich. Der Vergleichsfall verlangt zusätzlich ihre Herleitung aus sin x=−½ und das Ausschließen von Nullstellen der höher verschobenen Kurve. Bei Phasenverschiebung und gespiegeltem Kosinus sind alle Extrem- bzw. Wendepunkte einschließlich der jeweils zulässigen Randpunkte neu zu bestimmen.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "procedure",
+        "expectations": [
+          {
+            "id": "characteristic-points-from-transformation",
+            "essentialUnderstandingDe": "Bekannte charakteristische Phasen der Sinus- und Kosinusgrundfunktion werden durch horizontale Skalierung und Verschiebung auf x-Werte übertragen; a und d bestimmen zugehörige y-Werte und Orientierung.",
+            "essentialUnderstandingEn": "Known characteristic phases of the base sine and cosine functions are mapped to x-values by horizontal scaling and shifting; a and d determine the corresponding y-values and orientation.",
+            "observablePerformanceDe": "Die lernende Person bestimmt in einem neuen endlichen Intervall charakteristische Punkte, erklärt die Transformation und prüft sie durch Einsetzen, ohne Ableitungen zu verwenden.",
+            "observablePerformanceEn": "In a fresh finite interval, the learner determines characteristic points, explains the transformation, and checks them by substitution without using derivatives."
+          },
+          {
+            "id": "symmetry-periodicity-and-limits",
+            "essentialUnderstandingDe": "Symmetrie und Periodizität setzen gefundene Punkte fort; eine Vertikalverschiebung verändert jedoch die Nullstellengleichung und kann Zahl oder Existenz von Nullstellen ändern. Endpunkte des geforderten Intervalls müssen separat geprüft werden.",
+            "essentialUnderstandingEn": "Symmetry and periodicity extend known points; however, a vertical shift changes the zero equation and can alter the number or existence of zeros. Endpoints of the requested interval must be checked separately.",
+            "observablePerformanceDe": "Die lernende Person erzeugt weitere Punkte über Symmetrie oder Periodenverschiebung und entscheidet anhand des Wertebereichs, ob Nullstellen möglich sind.",
+            "observablePerformanceEn": "The learner generates further points by symmetry or period shifts and uses the range to decide whether zeros are possible."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "characteristic-points-from-transformation",
+            "symmetry-periodicity-and-limits"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 3,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "base-function",
+            "textDe": "Sinus oder Kosinus",
+            "textEn": "sine or cosine"
+          },
+          {
+            "id": "transformation",
+            "textDe": "horizontale Skalierung, Phasen- oder Vertikalverschiebung",
+            "textEn": "horizontal scaling, phase shift, or vertical shift"
+          },
+          {
+            "id": "point-type",
+            "textDe": "Nullstelle, Extrempunkt oder Wendepunkt in einem endlichen Intervall",
+            "textEn": "zero, extremum, or inflection point in a finite interval"
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "shifted-sine-base",
+            "taskDemandDe": "Bestimme für f(x)=2sin(x−π/2)+1 im Intervall 0 ≤ x ≤ 2π ohne Differenzialrechnung alle Extrem- und Wendepunkte. Begründe aus Grundphasen, Symmetrie und Verschiebung.",
+            "taskDemandEn": "For f(x)=2sin(x−π/2)+1 on 0 ≤ x ≤ 2π, determine all extrema and inflection points without calculus. Justify using base phases, symmetry, and shifts.",
+            "expectedPerformanceDe": "Die lernende Person verschiebt die Sinusphasen um π/2, erhält Maximum (π|3), Minimum (0|−1) beziehungsweise am periodischen Rand (2π|−1) und Wendepunkte (π/2|1), (3π/2|1), wobei Randdoppelungen erklärt werden.",
+            "expectedPerformanceEn": "The learner shifts sine phases by π/2, obtains maximum (π,3), minimum (0,−1) and the periodic endpoint (2π,−1), and inflection points (π/2,1) and (3π/2,1), explaining endpoint duplication.",
+            "understandingFocusDe": "Direkter Nachweis der Punktübertragung und Intervallkontrolle ohne Ableitung.",
+            "understandingFocusEn": "Direct evidence of point transformation and interval checking without differentiation."
+          },
+          {
+            "id": "cosine-period-transfer",
+            "taskDemandDe": "Für g(x)=−3cos(2x)+1 bestimme im Intervall 0 ≤ x < 2π alle Extrempunkte und leite weitere aus Periodizität und Symmetrie her. Prüfe charakteristische Werte durch Einsetzen.",
+            "taskDemandEn": "For g(x)=−3cos(2x)+1 on 0 ≤ x < 2π, determine all extrema and derive further ones from periodicity and symmetry. Check characteristic values by substitution.",
+            "expectedPerformanceDe": "Die lernende Person erkennt Periode π, Minima bei x=0 und π mit y=−2 sowie Maxima bei x=π/2 und 3π/2 mit y=4; das offene rechte Ende verhindert Doppelzählung bei 2π.",
+            "expectedPerformanceEn": "The learner recognizes period π, minima at x=0 and π with y=−2, and maxima at x=π/2 and 3π/2 with y=4; the open right endpoint prevents duplication at 2π.",
+            "understandingFocusDe": "Erster unabhängiger Transfer zu Kosinus, negativer Amplitude und verkürzter Periode.",
+            "understandingFocusEn": "First independent transfer to cosine, negative amplitude, and a shortened period."
+          },
+          {
+            "id": "zero-existence-transfer",
+            "taskDemandDe": "Vergleiche h(x)=2sin x+1 und k(x)=2sin x+3 hinsichtlich ihrer Nullstellen, ohne zu differenzieren. Bestimme für h die Nullstellen in 0 ≤ x < 2π und begründe für k die Existenzentscheidung über den Wertebereich.",
+            "taskDemandEn": "Compare h(x)=2sin x+1 and k(x)=2sin x+3 with respect to zeros, without differentiating. Determine the zeros of h on 0 ≤ x < 2π and justify the existence decision for k from its range.",
+            "expectedPerformanceDe": "Für h löst die lernende Person sin x=−1/2 und erhält 7π/6 sowie 11π/6; k hat Wertebereich [1,5] und daher keine Nullstelle.",
+            "expectedPerformanceEn": "For h the learner solves sin x=−1/2 and obtains 7π/6 and 11π/6; k has range [1,5] and therefore no zero.",
+            "understandingFocusDe": "Zweiter unabhängiger Transfer zur Geltungsgrenze bloßer Musterverschiebung bei Nullstellen.",
+            "understandingFocusEn": "Second independent transfer to the limit of merely shifting memorized zero patterns."
+          }
+        ]
+      }
+    }
+  ]
+}
