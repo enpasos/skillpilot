@@ -386,7 +386,11 @@ a newly selected goal, and a block with other sections, must satisfy the
 ordinary rule that the goal lies under its section. An ordinary goal in progress
 that a regrouping moves out of the focused section stays in progress for
 teaching and completion; the chosen focus (Cockpit, storage, backup) is
-unchanged. Pass marks must be achievable for a learner who has understood
+unchanged. Since 2 December 2026 a stored section of a view the learner no
+longer has reads as the section with the same node ID in the learner's one
+current view of the plan's subject (`LearnerService.withCurrentSectionFoci`;
+nothing is written on read): a view may get a new ID without a plan migration
+as long as its node IDs stay. See `AGENTS.md` §2.4. Pass marks must be achievable for a learner who has understood
 everything and makes occasional small formal errors: a new or revised graded
 assessment has a pass mark of at most 85 percent of its points
 (`scripts/check_exam_pass_marks.py`), and indispensable performances are

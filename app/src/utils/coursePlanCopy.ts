@@ -36,6 +36,9 @@ export interface CoursePlanCopy {
   milestonePlanningHint: string
   goalLabel: string
   goalPlaceholder: string
+  chooseTopic: string
+  changeTopic: string
+  closeTopicSelection: string
   customTitleLabel: string
   customTitlePlaceholder: string
   startDateLabel: string
@@ -55,6 +58,17 @@ export interface CoursePlanCopy {
   planChangedDuringSave: string
   retryPlanningScope: string
   learningGoalCount: (count: number) => string
+  openLearningGoalCount: (open: number, total: number) => string
+  storedPlanLoading: string
+  storedPlanTitle: string
+  storedPlanBody: string
+  storedPlanOutdated: string
+  storedPlanReadOnly: string
+  storedPlanEdit: string
+  storedPlanHasUnitAssignment: string
+  storedPlanNewPlanHint: string
+  storedPlanImportFailed: string
+  storedPlanLoadFailed: string
   duplicatedGoalCount: (count: number) => string
   timelineTitle: string
   timelineHint: string
@@ -118,7 +132,7 @@ const de: CoursePlanCopy = {
   emptyTitle: 'Dein erster Planabschnitt',
   emptyBody: 'Beginne mit einem überschaubaren Abschnitt. Weitere Lernphasen, Puffer und Termine kannst du danach ergänzen.',
   emptySteps: [
-    'Lernziel oder Cluster auswählen und Von-bis-Zeitraum festlegen',
+    'Thema im Curriculum auswählen und Von-bis-Zeitraum festlegen',
     'Abschnitt speichern; weitere Themen, Puffer oder Termine ergänzen',
     'Plan prüfen; bei verknüpften Schülern die gemeinsame Vorschau öffnen',
   ],
@@ -128,8 +142,8 @@ const de: CoursePlanCopy = {
   revisionLabel: (revision) => `Entwurf · Revision ${revision}`,
   undoLastChange: 'Letzte Planänderung rückgängig machen',
   undoUnavailable: 'Noch keine Planänderung zum Rückgängigmachen',
-  savedLocally: 'Lokal gespeichert',
-  applyChangesHint: 'Für den Schüler anschließend „Änderungen übernehmen“ oder „Für Schüler aktivieren“ bestätigen.',
+  savedLocally: 'Entwurf auf diesem Gerät gespeichert',
+  applyChangesHint: 'Für den Schüler gilt er erst nach „Änderungen übernehmen“ oder „Für Schüler aktivieren“.',
   milestoneScopeWithoutSchedule: 'Klausurstoff ausgewählt · Zeitplanung offen',
   unsavedLocally: 'Nicht gespeicherte Änderungen',
   saveFailed: 'Der Kursplan konnte in diesem Browser nicht gespeichert werden.',
@@ -140,8 +154,11 @@ const de: CoursePlanCopy = {
   kindBuffer: 'Puffer',
   kindMilestone: 'Termin / Meilenstein',
   milestonePlanningHint: 'Die ausgewählten Themen legen den Lernumfang für diesen Termin fest. Für Tages- oder Wochenziele plane die Vorbereitung als eigenen Lernabschnitt.',
-  goalLabel: 'Lernziel oder Cluster',
-  goalPlaceholder: 'Bitte auswählen …',
+  goalLabel: 'Thema',
+  goalPlaceholder: 'Noch kein Thema ausgewählt',
+  chooseTopic: 'Thema auswählen',
+  changeTopic: 'Thema ändern',
+  closeTopicSelection: 'Themenauswahl schließen',
   customTitleLabel: 'Bezeichnung',
   customTitlePlaceholder: 'z. B. Klausurvorbereitung oder Reserve',
   startDateLabel: 'Von',
@@ -153,14 +170,25 @@ const de: CoursePlanCopy = {
   remove: 'Entfernen',
   removeConfirm: 'Wirklich entfernen',
   invalidDateRange: 'Das Enddatum darf nicht vor dem Startdatum liegen.',
-  missingGoal: 'Bitte wähle ein Lernziel oder einen Cluster.',
+  missingGoal: 'Bitte wähle ein Thema aus.',
   missingTitle: 'Bitte gib eine verständliche Bezeichnung ein.',
-  noPlannableGoals: 'Dieser Eintrag enthält keine planbaren atomaren Lernziele.',
-  planningScopeOnSave: 'Offene atomare Ziele werden aus dem vollständigen personalisierten Fachumfang ermittelt …',
-  planningScopeLoadError: 'Die offenen atomaren Lernziele konnten nicht sicher ermittelt werden. Der Abschnitt wurde nicht gespeichert.',
+  noPlannableGoals: 'Diese Auswahl enthält keine offenen Lernziele.',
+  planningScopeOnSave: 'Offene Lernziele werden ermittelt …',
+  planningScopeLoadError: 'Die offenen Lernziele konnten nicht ermittelt werden. Der Abschnitt wurde nicht gespeichert.',
   planChangedDuringSave: 'Der Plan wurde während des Ladens geändert. Bitte speichere den Abschnitt erneut.',
   retryPlanningScope: 'Erneut laden',
   learningGoalCount: (count) => `${count} Lernziel${count === 1 ? '' : 'e'}`,
+  openLearningGoalCount: (open, total) => `${open} von ${total} Zielen bei Planerstellung offen`,
+  storedPlanLoading: 'Plan des Schülers wird geladen …',
+  storedPlanTitle: 'Aktueller Plan des Schülers',
+  storedPlanBody: 'Dieser Plan gilt beim Schüler. Zum Ändern wird er als Entwurf auf dieses Gerät geholt; für den Schüler ändert sich erst etwas, wenn du die Änderungen übernimmst.',
+  storedPlanOutdated: 'Dieser Plan ist beim Schüler gespeichert, passt aber nicht mehr zum aktuellen Curriculum.',
+  storedPlanReadOnly: 'Dieser Plan gilt beim Schüler.',
+  storedPlanEdit: 'Diesen Plan bearbeiten',
+  storedPlanHasUnitAssignment: 'Der Plan enthält eine Lerneinheit mit Prüfungsteilen und kann hier nicht bearbeitet werden. Ein neuer Plan, den du hier anlegst und übernimmst, ersetzt ihn.',
+  storedPlanNewPlanHint: 'Mindestens ein Abschnitt nennt ein Thema, das es im aktuellen Curriculum nicht mehr gibt. Lege den Plan mit „Abschnitt hinzufügen“ neu an; er ersetzt diesen Plan, sobald du ihn übernimmst.',
+  storedPlanImportFailed: 'Der Plan des Schülers konnte nicht zum Bearbeiten geholt werden. Bitte versuche es erneut.',
+  storedPlanLoadFailed: 'Ob der Schüler in diesem Fach schon einen Plan hat, konnte nicht geprüft werden.',
   duplicatedGoalCount: (count) => `${count} Lernziel${count === 1 ? '' : 'e'} bereits in einem früheren Abschnitt eingeplant`,
   timelineTitle: 'Textueller Kursplan',
   timelineHint: 'Chronologisch sortiert. Ein Lernziel zählt beim ersten eingeplanten Auftreten zum Soll.',
@@ -177,10 +205,10 @@ const de: CoursePlanCopy = {
   expectedValue: (expected, total) => `${expected} von ${total} fällig`,
   goalsDetails: 'Enthaltene Lernziele',
   planStatusUnavailable: 'Noch nicht bewertbar',
-  calculationUnavailableTitle: 'Planlage nicht berechenbar',
-  calculationUnavailableBody: 'Mindestens ein geplanter Lernzielbezug ist im aktuellen Kursumfang nicht mehr verfügbar. Bitte bearbeite oder entferne den betroffenen Abschnitt; SkillPilot setzt dafür keine Nullwerte ein.',
-  notCalculable: 'Nicht berechenbar',
-  blockNotCalculable: 'Dieser Abschnitt kann mit dem aktuellen Lernzielumfang nicht berechnet werden.',
+  calculationUnavailableTitle: 'Plan kann nicht ausgewertet werden',
+  calculationUnavailableBody: 'Mindestens ein Abschnitt nennt ein Thema, das es im aktuellen Curriculum des Kurses nicht mehr gibt. Bearbeite oder entferne den betroffenen Abschnitt.',
+  notCalculable: 'Nicht auswertbar',
+  blockNotCalculable: 'Dieser Abschnitt kann mit dem aktuellen Curriculum nicht ausgewertet werden.',
   planningBasis: 'Planungsgrundlage',
   planningBasisHint: 'Die Vorschau verteilt Lernziele gleichmäßig auf Werktage (Mo–Fr). Ferien, Feiertage, Ausfälle und echte Unterrichtsstunden sind in diesem Pilot noch nicht eingerechnet.',
   studentPrivacyHint: 'Keine Rangliste und kein Export der lernstandsbezogenen Planungsgrundlage. Eigene Freitexte können personenbezogene Angaben enthalten.',
@@ -196,15 +224,15 @@ const de: CoursePlanCopy = {
   publishReplaceBody: (revision) => `Im Cockpit besteht bereits ein Fachplan (Revision ${revision}). Beim Bestätigen wird er durch eine neue Revision ersetzt.`,
   publishConfirmNew: 'Unabhängige Kopie bereitstellen',
   publishConfirmReplace: 'Fachplan ersetzen',
-  publishUnavailable: 'Der Plan kann nicht sicher bereitgestellt werden, weil er keine vollständig auflösbaren kanonischen atomaren Lernziele enthält.',
+  publishUnavailable: 'Der Plan kann nicht bereitgestellt werden, weil ein Abschnitt keine Lernziele des aktuellen Curriculums enthält.',
   publishDisabledUnsaved: 'Speichere oder verwirf zuerst die noch offenen Änderungen.',
-  publishDisabledNotCalculable: 'Der Plan muss vollständig berechenbar sein, bevor er bereitgestellt werden kann.',
-  publishDisabledNoLearningGoals: 'Wähle Klausurstoff oder ergänze einen berechenbaren Lernabschnitt mit atomaren Lernzielen.',
-  publishNoOpenGoals: 'Der Plan enthält für dieses Fach keine noch offenen atomaren Lernziele, die im Cockpit bereitgestellt werden könnten.',
+  publishDisabledNotCalculable: 'Der Plan muss vollständig auswertbar sein, bevor er bereitgestellt werden kann.',
+  publishDisabledNoLearningGoals: 'Wähle Klausurstoff oder ergänze einen Lernabschnitt mit offenen Lernzielen.',
+  publishNoOpenGoals: 'Der Plan enthält für dieses Fach keine offenen Lernziele mehr.',
   publishConflict: 'Der Fachplan im Cockpit wurde inzwischen geändert. Nichts wurde überschrieben. Bitte prüfe den aktuellen Stand erneut.',
   publishFailed: 'Der Plan konnte nicht im Cockpit bereitgestellt werden.',
   publishSuccess: (revision) => `Als unabhängige Kopie im Cockpit bereitgestellt · Revision ${revision}`,
-  publishGoalCount: (count) => `${count} kanonische${count === 1 ? 's' : ''} Atomziel${count === 1 ? '' : 'e'} ${count === 1 ? 'wird' : 'werden'} geprüft. Gespeichert werden daraus nur aktuell offene sowie bereits in diesem persönlichen Fachplan erfasste Ziele.`,
+  publishGoalCount: (count) => `${count} Lernziel${count === 1 ? '' : 'e'} ${count === 1 ? 'wird' : 'werden'} geprüft. Gespeichert werden daraus nur aktuell offene sowie bereits in diesem persönlichen Fachplan erfasste Ziele.`,
   importNotIncluded: 'Ein Import folgt nach dem sicheren Server- und Berechtigungskonzept.',
 }
 
@@ -224,7 +252,7 @@ const en: CoursePlanCopy = {
   emptyTitle: 'Your first plan section',
   emptyBody: 'Start with one manageable section. Add learning phases, buffers, and milestones afterwards.',
   emptySteps: [
-    'Choose a goal or cluster and set its date range',
+    'Choose a topic in the curriculum and set its date range',
     'Save the section; add topics, buffer time or milestones',
     'Review the plan; open the joint preview for linked learners',
   ],
@@ -234,8 +262,8 @@ const en: CoursePlanCopy = {
   revisionLabel: (revision) => `Draft · revision ${revision}`,
   undoLastChange: 'Undo the last plan change',
   undoUnavailable: 'No plan change to undo yet',
-  savedLocally: 'Saved locally',
-  applyChangesHint: 'Then confirm “Apply changes” or “Activate for learner” to apply the plan in the cockpit.',
+  savedLocally: 'Draft saved on this device',
+  applyChangesHint: 'It applies to the learner only after “Apply changes” or “Activate for learner”.',
   milestoneScopeWithoutSchedule: 'Exam topics selected · schedule pending',
   unsavedLocally: 'Unsaved changes',
   saveFailed: 'The course plan could not be saved in this browser.',
@@ -246,8 +274,11 @@ const en: CoursePlanCopy = {
   kindBuffer: 'Buffer',
   kindMilestone: 'Milestone / deadline',
   milestonePlanningHint: 'The selected topics define the learning scope for this date. Schedule preparation as a separate learning section to set daily or weekly targets.',
-  goalLabel: 'Learning goal or cluster',
-  goalPlaceholder: 'Please choose …',
+  goalLabel: 'Topic',
+  goalPlaceholder: 'No topic selected yet',
+  chooseTopic: 'Select topic',
+  changeTopic: 'Change topic',
+  closeTopicSelection: 'Close topic selection',
   customTitleLabel: 'Label',
   customTitlePlaceholder: 'e.g. Exam preparation or reserve',
   startDateLabel: 'From',
@@ -259,14 +290,25 @@ const en: CoursePlanCopy = {
   remove: 'Remove',
   removeConfirm: 'Really remove',
   invalidDateRange: 'The end date cannot be before the start date.',
-  missingGoal: 'Please choose a learning goal or cluster.',
+  missingGoal: 'Please select a topic.',
   missingTitle: 'Please enter a clear label.',
-  noPlannableGoals: 'This entry contains no plannable atomic learning goals.',
-  planningScopeOnSave: 'Open atomic goals are being determined from the complete personalized subject scope …',
-  planningScopeLoadError: 'The open atomic learning goals could not be determined safely. The section was not saved.',
+  noPlannableGoals: 'This selection contains no open learning goals.',
+  planningScopeOnSave: 'Determining the open learning goals …',
+  planningScopeLoadError: 'The open learning goals could not be determined. The section was not saved.',
   planChangedDuringSave: 'The plan changed while the goals were loading. Please save the section again.',
   retryPlanningScope: 'Try again',
   learningGoalCount: (count) => `${count} learning goal${count === 1 ? '' : 's'}`,
+  openLearningGoalCount: (open, total) => `${open} of ${total} goals open when the plan was created`,
+  storedPlanLoading: 'Loading the learner’s plan …',
+  storedPlanTitle: 'The learner’s current plan',
+  storedPlanBody: 'This plan applies to the learner. To change it, it is fetched to this device as a draft; nothing changes for the learner until you apply the changes.',
+  storedPlanOutdated: 'This plan is stored for the learner but no longer fits the current curriculum.',
+  storedPlanReadOnly: 'This plan applies to the learner.',
+  storedPlanEdit: 'Edit this plan',
+  storedPlanHasUnitAssignment: 'The plan contains a learning unit with exam parts and cannot be edited here. A new plan that you set up and apply here replaces it.',
+  storedPlanNewPlanHint: 'At least one section names a topic the current curriculum no longer holds. Set the plan up anew with “Add section”; it replaces this plan once you apply it.',
+  storedPlanImportFailed: 'The learner’s plan could not be fetched for editing. Try again.',
+  storedPlanLoadFailed: 'It could not be checked whether the learner already has a plan in this subject.',
   duplicatedGoalCount: (count) => `${count} goal${count === 1 ? '' : 's'} already scheduled in an earlier section`,
   timelineTitle: 'Text course plan',
   timelineHint: 'Sorted chronologically. A goal counts toward the target when it first appears in the plan.',
@@ -283,10 +325,10 @@ const en: CoursePlanCopy = {
   expectedValue: (expected, total) => `${expected} of ${total} due`,
   goalsDetails: 'Included learning goals',
   planStatusUnavailable: 'Not assessable yet',
-  calculationUnavailableTitle: 'Plan status cannot be calculated',
-  calculationUnavailableBody: 'At least one scheduled learning-goal reference is no longer available in the current course scope. Edit or remove the affected block; SkillPilot will not substitute zero values.',
-  notCalculable: 'Cannot be calculated',
-  blockNotCalculable: 'This block cannot be calculated with the current learning-goal scope.',
+  calculationUnavailableTitle: 'The plan cannot be evaluated',
+  calculationUnavailableBody: 'At least one section names a topic the course’s current curriculum no longer holds. Edit or remove the affected section.',
+  notCalculable: 'Cannot be evaluated',
+  blockNotCalculable: 'This section cannot be evaluated with the current curriculum.',
   planningBasis: 'Planning basis',
   planningBasisHint: 'This preview spreads goals evenly across weekdays (Mon–Fri). Holidays, cancellations, and actual lesson periods are not included in this pilot yet.',
   studentPrivacyHint: 'No ranking and no export of the learner-derived planning basis. Your free text may contain personal data.',
@@ -302,15 +344,15 @@ const en: CoursePlanCopy = {
   publishReplaceBody: (revision) => `A subject plan already exists in the cockpit (revision ${revision}). Confirming replaces it with a new revision.`,
   publishConfirmNew: 'Make independent copy available',
   publishConfirmReplace: 'Replace subject plan',
-  publishUnavailable: 'The plan cannot be made available safely because it contains no fully resolvable canonical atomic learning goals.',
+  publishUnavailable: 'The plan cannot be made available because a section contains no learning goals of the current curriculum.',
   publishDisabledUnsaved: 'Save or discard the pending changes first.',
-  publishDisabledNotCalculable: 'The plan must be fully calculable before it can be made available.',
-  publishDisabledNoLearningGoals: 'Select exam topics or add a calculable learning section with atomic learning goals.',
-  publishNoOpenGoals: 'The plan contains no remaining open atomic goals for this subject that could be made available in the cockpit.',
+  publishDisabledNotCalculable: 'The plan must be fully evaluable before it can be made available.',
+  publishDisabledNoLearningGoals: 'Select exam topics or add a learning section with open learning goals.',
+  publishNoOpenGoals: 'The plan contains no remaining open learning goals for this subject.',
   publishConflict: 'The cockpit subject plan has changed in the meantime. Nothing was overwritten. Please check the current version again.',
   publishFailed: 'The plan could not be made available in the cockpit.',
   publishSuccess: (revision) => `Independent copy made available in the cockpit · revision ${revision}`,
-  publishGoalCount: (count) => `${count} canonical atomic goal${count === 1 ? '' : 's'} will be checked. Only goals that are currently open or already captured in this personal subject plan will be stored.`,
+  publishGoalCount: (count) => `${count} learning goal${count === 1 ? '' : 's'} will be checked. Only goals that are currently open or already captured in this personal subject plan will be stored.`,
   importNotIncluded: 'Import follows after the secure server and authorization design.',
 }
 

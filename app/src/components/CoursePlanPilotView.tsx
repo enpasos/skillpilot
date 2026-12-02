@@ -19,6 +19,7 @@ import type {
   MilestoneCoursePlanBlock,
 } from '../coursePlanTypes'
 import type { ToastKind } from '../hooks/useToast'
+import type { LearnerLearningPlanBlock, LearnerLearningPlanDetail } from '../learnerLearningPlanTypes'
 import {
   addCoursePlanDays,
   compareCoursePlanDates,
@@ -45,6 +46,10 @@ import {
   saveLearnerLearningPlan,
 } from '../utils/learnerLearningPlanApi'
 import { fetchLearnerPlanningScope } from '../utils/learnerPlanningScope'
+import {
+  storedLearnerPlanImportObstacle,
+  teacherCoursePlanFromStoredLearnerPlan,
+} from '../utils/teacherCoursePlanImport'
 import {
   berlinDateKey,
   millisecondsUntilNextBerlinDateBoundary,
@@ -98,6 +103,15 @@ interface PlanPublicationConfirmation {
   existingPlan: boolean
   copy: LearnerLearningPlanCopy
 }
+
+/** The plan stored for the learner, read only while this device holds no draft sections. */
+type StoredPlanState =
+  | { status: 'idle' | 'loading' | 'none' | 'error' }
+  | { status: 'found'; plan: LearnerLearningPlanDetail }
+
+const storedBlockSortDate = (block: LearnerLearningPlanBlock) => (
+  block.kind === 'milestone' ? block.date : block.startDate
+)
 
 const randomId = (prefix: string) => {
   const suffix = globalThis.crypto?.randomUUID?.()
@@ -202,7 +216,10 @@ export const CoursePlanPilotView = ({
   const [formError, setFormError] = useState('')
   const [pendingDeleteId, setPendingDeleteId] = useState<string | null>(null)
   const [pendingDraftAction, setPendingDraftAction] = useState<(() => void) | null>(null)
-  const [goalSearch, setGoalSearch] = useState('')
+  const [storedPlan, setStoredPlan] = useState<StoredPlanState>({ status: 'idle' })
+  const [storedPlanRetry, setStoredPlanRetry] = useState(0)
+  const [importingStoredPlan, setImportingStoredPlan] = useState(false)
+  const storedPlanImportRef = useRef<AbortController | null>(null)
   const [baselineLoadState, setBaselineLoadState] = useState<'idle' | 'loading' | 'error'>('idle')
   const [baselineRetry, setBaselineRetry] = useState(0)
   const [savingBlock, setSavingBlock] = useState(false)
@@ -374,16 +391,18 @@ export const CoursePlanPilotView = ({
     ? new Set(evaluation.assignments.flatMap((assignment) => assignment.atomicGoalIds))
     : null, [evaluation])
 
-  const goalOptions = useMemo(() => {
-    const normalizedSearch = goalSearch.trim().toLocaleLowerCase(language === 'de' ? 'de-DE' : 'en-GB')
-    return plannableGoalOptions
-      .filter(({ goal }) => {
-        if (!normalizedSearch || goal.id === draft.goalId) return true
-        return `${goal.title} ${goal.phase} ${goal.area}`.toLocaleLowerCase(
-          language === 'de' ? 'de-DE' : 'en-GB',
-        ).includes(normalizedSearch)
-      })
-  }, [draft.goalId, goalSearch, language, plannableGoalOptions])
+  // A learning section names one topic (goalId) or several (goalIds); the tree shows either.
+  const learningTopicIds = useMemo(() => (
+    draft.goalIds.length > 0 ? draft.goalIds : draft.goalId ? [draft.goalId] : []
+  ), [draft.goalId, draft.goalIds])
+  const learningTopicGoalCount = useMemo(() => {
+    const atomicGoalIds = resolveCoursePlanTopicSelection(learningTopicIds, topicGoals, topicChildren).atomicGoalIds
+    if (!landscapeBaseline) return { open: atomicGoalIds.length, total: atomicGoalIds.length }
+    const scope = new Set(landscapeBaseline.scopeAtomicGoalIds)
+    const open = new Set(landscapeBaseline.openAtomicGoalIds)
+    const inScope = atomicGoalIds.filter((goalId) => scope.has(goalId))
+    return { open: inScope.filter((goalId) => open.has(goalId)).length, total: inScope.length }
+  }, [landscapeBaseline, learningTopicIds, topicChildren, topicGoals])
 
   const persist = (nextPlan: TeacherCoursePlan | null) => {
     if (!nextPlan) {
@@ -467,7 +486,45 @@ export const CoursePlanPilotView = ({
     }
   }, [asOf, baselineRetry, landscapeId, learnerId, needsLearnerBaseline, onLocalPlanChange, plan])
 
+  const hasDraftSections = (plan?.blocks.length ?? 0) > 0
+  useEffect(() => {
+    // The draft of this device is the plan being edited. Without one, the plan the learner already
+    // has is what the teacher expects to see here.
+    if (!canPublishToLearner || hasDraftSections) {
+      setStoredPlan({ status: 'idle' })
+      return
+    }
+    const controller = new AbortController()
+    setStoredPlan({ status: 'loading' })
+    void getLearnerLearningPlan(
+      normalizedPublicationLearnerId,
+      normalizedPublicationLandscapeId,
+      asOf,
+      { signal: controller.signal },
+    ).then((stored) => {
+      if (controller.signal.aborted) return
+      setStoredPlan(stored.blocks.length > 0 ? { status: 'found', plan: stored } : { status: 'none' })
+    }).catch((error) => {
+      if (controller.signal.aborted) return
+      if (error instanceof LearnerLearningPlanApiError && error.status === 404) {
+        setStoredPlan({ status: 'none' })
+        return
+      }
+      console.warn('Could not read the plan stored for the learner', error)
+      setStoredPlan({ status: 'error' })
+    })
+    return () => controller.abort()
+  }, [
+    asOf,
+    canPublishToLearner,
+    hasDraftSections,
+    normalizedPublicationLandscapeId,
+    normalizedPublicationLearnerId,
+    storedPlanRetry,
+  ])
+
   useEffect(() => () => {
+    storedPlanImportRef.current?.abort()
     preparationRequestRef.current?.abort()
     saveBlockRequestRef.current.token += 1
     saveBlockRequestRef.current.controller?.abort()
@@ -707,6 +764,53 @@ export const CoursePlanPilotView = ({
     }
   }
 
+  const storedPlanObstacle = storedPlan.status === 'found'
+    ? storedLearnerPlanImportObstacle(storedPlan.plan, goals)
+    : null
+  const storedPlanEditable = storedPlan.status === 'found' && storedPlanObstacle === null
+
+  /** Takes the plan stored for the learner over as the draft of this device, then runs `then`. */
+  const editStoredPlan = async (then?: () => void) => {
+    if (
+      storedPlan.status !== 'found'
+      || !storedPlanEditable
+      || !learnerId
+      || !landscapeId
+      || storedPlanImportRef.current !== null
+    ) return
+    const controller = new AbortController()
+    storedPlanImportRef.current = controller
+    setImportingStoredPlan(true)
+    try {
+      const currentScope = await fetchLearnerPlanningScope({ learnerId, landscapeId, signal: controller.signal })
+      if (controller.signal.aborted) return
+      const imported = teacherCoursePlanFromStoredLearnerPlan({
+        classId,
+        storedPlan: storedPlan.plan,
+        currentScope,
+        goals,
+        changedOn: asOf,
+        recordedAt: new Date().toISOString(),
+      })
+      if (!imported) {
+        onNotify?.('error', copy.storedPlanImportFailed)
+        return
+      }
+      if (!persist(imported)) return
+      setPlanLabelDraft(imported.schoolYearLabel ?? '')
+      then?.()
+    } catch (error) {
+      if (controller.signal.aborted) return
+      console.warn('Could not take over the plan stored for the learner', error)
+      onNotify?.('error', copy.storedPlanImportFailed)
+    } finally {
+      if (storedPlanImportRef.current === controller) {
+        storedPlanImportRef.current = null
+        setImportingStoredPlan(false)
+      }
+    }
+  }
+
   const savePlanLabel = () => {
     if (!plan || planLabelDraft.trim() === (plan.schoolYearLabel ?? '')) return
     revise(plan.blocks, planLabelDraft.trim())
@@ -728,12 +832,16 @@ export const CoursePlanPilotView = ({
     setDraftBaseline(serializeDraft(initialDraft))
     setEditingBlockId(null)
     setFormError('')
-    setGoalSearch('')
     setPendingDeleteId(null)
     setShowBlockForm(true)
-    setShowTopicPicker(kind === 'milestone')
+    setShowTopicPicker(kind === 'milestone' || (kind === 'learning' && !goalId))
   })
-  const openNewBlock = () => prepareNewBlock()
+  // A new section is added to the plan the learner already has, not to an empty plan beside it.
+  const startNewBlock = (goalId = '', kind: CoursePlanBlockKind = 'learning') => {
+    if (storedPlanEditable && !hasDraftSections) void editStoredPlan(() => prepareNewBlock(goalId, kind))
+    else prepareNewBlock(goalId, kind)
+  }
+  const openNewBlock = () => startNewBlock()
 
   const openEditBlock = (block: TeacherCoursePlanBlock) => guardDraftReplacement(() => {
     changeSection('plan')
@@ -761,7 +869,6 @@ export const CoursePlanPilotView = ({
     setDraftBaseline(serializeDraft(nextDraft))
     setEditingBlockId(block.id)
     setFormError('')
-    setGoalSearch('')
     setPendingDeleteId(null)
     setShowBlockForm(true)
     setShowTopicPicker(false)
@@ -780,6 +887,7 @@ export const CoursePlanPilotView = ({
     if (draft.kind === 'learning') {
       if (!draft.goalId && draft.goalIds.length === 0) {
         setFormError(copy.missingGoal)
+        setShowTopicPicker(true)
         return
       }
       const resolution = resolveCoursePlanTopicSelection(draft.goalIds.length ? draft.goalIds : [draft.goalId], goals, visibleChildrenByParent)
@@ -905,8 +1013,7 @@ export const CoursePlanPilotView = ({
       setDraftBaseline(null)
       setEditingBlockId(null)
       setFormError('')
-      setGoalSearch('')
-    }
+      }
   }
 
   const openPreparation = (milestone: MilestoneCoursePlanBlock) => guardDraftReplacement(() => {
@@ -1083,7 +1190,7 @@ export const CoursePlanPilotView = ({
                       title: kind === 'buffer' && !current.title ? copy.kindBuffer : current.title,
                       endDate: kind === 'milestone' ? current.startDate : current.endDate,
                     }))
-                    setShowTopicPicker(kind === 'milestone')
+                    setShowTopicPicker(kind !== 'buffer')
                     setFormError('')
                   }}
                   className="mt-2 min-h-11 w-full rounded-lg border border-border-color bg-chat-bg px-3 py-2 text-text-primary outline-none focus:border-sky-500"
@@ -1095,49 +1202,33 @@ export const CoursePlanPilotView = ({
               </label>
 
               {draft.kind === 'learning' ? (
-                <div>
-                  <label className="block">
-                    <span className="text-sm font-medium text-text-primary">
-                      {copy.goalLabel}
-                    </span>
-                    <input
-                      type="search"
-                      value={goalSearch}
-                      onChange={(event) => setGoalSearch(event.target.value)}
-                      placeholder={language === 'de' ? 'Liste filtern …' : 'Filter list …'}
-                      className="mt-2 min-h-11 w-full rounded-lg border border-border-color bg-chat-bg px-3 py-2 text-text-primary outline-none focus:border-sky-500"
-                    />
-                  </label>
-                  <label className="mt-2 block">
-                    <span className="sr-only">{copy.goalLabel}</span>
-                    <select
-                      value={draft.goalId}
-                      onChange={(event) => {
-                        setDraft((current) => ({ ...current, goalId: event.target.value, goalIds: [] }))
-                        setFormError('')
-                      }}
-                      className="min-h-11 w-full rounded-lg border border-border-color bg-chat-bg px-3 py-2 text-text-primary outline-none focus:border-sky-500"
-                    >
-                      <option value="">{copy.goalPlaceholder}</option>
-                      {goalOptions.map(({ goal, count, totalCount }) => (
-                        <option
-                          key={goal.id}
-                          value={goal.id}
-                          disabled={draft.kind === 'learning' && Boolean(landscapeBaseline) && count === 0 && goal.id !== draft.goalId}
-                        >
-                          {goal.phase !== 'GLOBAL' ? `${goal.phase} · ` : ''}{goal.title} · {
-                            requiresLearnerBaseline && !landscapeBaseline
-                              ? copy.planningScopeOnSave
-                              : landscapeBaseline
-                                ? language === 'de'
-                                  ? `${count} von ${totalCount} Zielen bei Planerstellung offen`
-                                  : `${count} of ${totalCount} goals open when the plan was created`
-                              : copy.learningGoalCount(count)
-                          }
-                        </option>
-                      ))}
-                    </select>
-                  </label>
+                <div className="rounded-xl border border-sky-200 bg-sky-50/60 p-4 dark:border-sky-900/60 dark:bg-sky-950/20" data-testid="course-plan-learning-topic">
+                  <p className="text-sm font-semibold text-text-primary">{copy.goalLabel}</p>
+                  {learningTopicIds.length > 0 ? (
+                    <>
+                      <ul className="mt-1 max-h-32 space-y-1 overflow-y-auto text-sm text-text-primary">
+                        {learningTopicIds.map((id) => <li key={id}>{goals.get(id)?.title ?? id}</li>)}
+                      </ul>
+                      <p className="mt-1 text-sm text-text-secondary">
+                        {landscapeBaseline
+                          ? copy.openLearningGoalCount(learningTopicGoalCount.open, learningTopicGoalCount.total)
+                          : copy.learningGoalCount(learningTopicGoalCount.total)}
+                      </p>
+                    </>
+                  ) : (
+                    <p className="mt-1 text-sm text-text-secondary">{copy.goalPlaceholder}</p>
+                  )}
+                  <button
+                    type="button"
+                    aria-expanded={showTopicPicker}
+                    aria-controls="course-plan-topic-picker"
+                    onClick={() => setShowTopicPicker((current) => !current)}
+                    className="mt-3 min-h-11 rounded-lg border border-sky-300 bg-sidebar-bg px-3 py-2 text-sm font-semibold text-sky-700 hover:bg-sky-50 dark:text-sky-300 dark:hover:bg-sky-950/30"
+                  >
+                    {showTopicPicker
+                      ? copy.closeTopicSelection
+                      : learningTopicIds.length > 0 ? copy.changeTopic : copy.chooseTopic}
+                  </button>
                 </div>
               ) : draft.kind === 'milestone' ? (
                 <div className="rounded-xl border border-sky-200 bg-sky-50/60 p-4 dark:border-sky-900/60 dark:bg-sky-950/20">
@@ -1226,7 +1317,6 @@ export const CoursePlanPilotView = ({
               )}
             </div>
 
-            {draft.kind === 'learning' && draft.goalIds.length > 0 && <div className="mt-4 rounded-xl border border-sky-200 p-3 text-sm text-text-primary"><p>{language === 'de' ? 'Dieser Lernabschnitt enthält mehrere Themen:' : 'This section includes multiple topics:'}</p><ul className="mt-2 max-h-48 list-disc overflow-y-auto pl-5">{draft.goalIds.map((id) => <li key={id}>{goals.get(id)?.title ?? id}</li>)}</ul><button type="button" className="mt-2 min-h-11 text-sky-700 dark:text-sky-300" onClick={() => setShowTopicPicker((current) => !current)}>{language === 'de' ? 'Themenauswahl bearbeiten' : 'Edit topic selection'}</button></div>}
             <label className="mt-4 flex min-h-11 cursor-pointer items-center gap-2 text-sm text-text-primary"><input type="checkbox" checked={draft.active} onChange={(event) => setDraft((current) => ({ ...current, active: event.target.checked }))} className="h-4 w-4 accent-sky-600" />{language === 'de' ? 'Abschnitt aktiv' : 'Section active'}</label>
             {(draft.kind === 'milestone' || draft.kind === 'learning') && showTopicPicker && (
               <div id="course-plan-topic-picker" className="mt-5">
@@ -1234,11 +1324,15 @@ export const CoursePlanPilotView = ({
                   goals={topicGoals}
                   referenceGoals={referenceGoals}
                   visibleChildrenByParent={topicChildren}
-                  selectedGoalIds={draft.goalIds}
+                  selectedGoalIds={draft.kind === 'learning' ? learningTopicIds : draft.goalIds}
                   onChange={(goalIds) => {
-                    setDraft((current) => ({ ...current, goalIds, ...(current.kind === 'learning' ? { goalId: goalIds[0] ?? '' } : {}) }))
+                    // One topic stays the section's single goal; several become its list.
+                    setDraft((current) => current.kind === 'learning'
+                      ? { ...current, goalId: goalIds[0] ?? '', goalIds: goalIds.length > 1 ? goalIds : [] }
+                      : { ...current, goalIds })
                     setFormError('')
                   }}
+                  variant={draft.kind === 'learning' ? 'learning' : 'exam'}
                   language={language}
                   disabled={savingBlock}
                 />
@@ -1412,7 +1506,6 @@ export const CoursePlanPilotView = ({
           ))}
         </nav>
         <div id="course-plan-section-plan" hidden={section !== 'plan'} className="space-y-4">
-        <CoursePlanLearningBook options={plannableGoalOptions} goals={goals} plannedGoalIds={plannedGoalIds} language={language} onPrepareGoal={prepareNewBlock} />
         {hasPlanBlocks && <CoursePlanTimeline blocks={plan.blocks} goals={goals} language={language} onEditBlock={openEditBlock} />}
         {evaluation?.quality.issues.some((issue) => issue.code === 'CP-GOAL-PREREQUISITE-SCHEDULE') && (
           <p role="alert" className="rounded-lg border border-amber-300 p-3 text-sm text-amber-900 dark:text-amber-100">{language === 'de'
@@ -1450,17 +1543,75 @@ export const CoursePlanPilotView = ({
           <div className="flex flex-wrap items-center justify-between gap-3">
             <div><h2 className="text-lg font-semibold text-text-primary">{language === 'de' ? 'Planabschnitte' : 'Plan sections'}</h2><p className="mt-1 text-sm text-text-secondary">{language === 'de' ? 'Was soll bis wann gelernt werden?' : 'What should be learned by when?'}</p></div>
             <div className="flex flex-wrap gap-2">
-              <button type="button" onClick={() => prepareNewBlock('', 'milestone')} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-sky-300 bg-sidebar-bg px-4 py-2 text-sm font-semibold text-sky-700 hover:bg-sky-50 dark:text-sky-300 dark:hover:bg-sky-950/30"><CalendarDays size={18} aria-hidden="true" />{language === 'de' ? 'Klausur planen' : 'Plan an exam'}</button>
-              <button type="button" onClick={openNewBlock} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-sky-300 bg-sidebar-bg px-4 py-2 text-sm font-semibold text-sky-700 hover:bg-sky-50 dark:text-sky-300 dark:hover:bg-sky-950/30"><Plus size={18} />{copy.addBlock}</button>
+              <button type="button" disabled={importingStoredPlan} onClick={() => startNewBlock('', 'milestone')} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-sky-300 bg-sidebar-bg px-4 py-2 text-sm font-semibold text-sky-700 hover:bg-sky-50 disabled:opacity-50 dark:text-sky-300 dark:hover:bg-sky-950/30"><CalendarDays size={18} aria-hidden="true" />{language === 'de' ? 'Klausur planen' : 'Plan an exam'}</button>
+              <button type="button" disabled={importingStoredPlan} onClick={openNewBlock} className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-sky-300 bg-sidebar-bg px-4 py-2 text-sm font-semibold text-sky-700 hover:bg-sky-50 disabled:opacity-50 dark:text-sky-300 dark:hover:bg-sky-950/30"><Plus size={18} />{copy.addBlock}</button>
             </div>
           </div>
           {editingBlockId === null && blockForm}
-          {!hasPlanBlocks ? (
+          {!hasPlanBlocks && storedPlan.status === 'loading' ? (
+            <p className="rounded-2xl border border-border-color bg-sidebar-bg p-6 text-sm text-text-secondary" role="status">{copy.storedPlanLoading}</p>
+          ) : !hasPlanBlocks && storedPlan.status === 'found' ? (
+            <section className="rounded-2xl border border-border-color bg-sidebar-bg p-5" aria-labelledby="course-plan-stored-plan-title" data-testid="course-plan-stored-plan">
+              <div className="flex flex-wrap items-start justify-between gap-3">
+                <div className="min-w-0 flex-1 basis-64">
+                  <h3 id="course-plan-stored-plan-title" className="text-lg font-semibold text-text-primary">{copy.storedPlanTitle}</h3>
+                  <p className="mt-1 text-sm leading-6 text-text-secondary">
+                    {storedPlan.plan.stale ? copy.storedPlanOutdated : storedPlanEditable ? copy.storedPlanBody : copy.storedPlanReadOnly}
+                  </p>
+                </div>
+                {storedPlanEditable && (
+                  <button
+                    type="button"
+                    onClick={() => void editStoredPlan()}
+                    disabled={importingStoredPlan}
+                    className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-500 disabled:cursor-wait disabled:opacity-60"
+                  >
+                    <Pencil size={16} aria-hidden="true" />
+                    {copy.storedPlanEdit}
+                  </button>
+                )}
+              </div>
+              <ul className="mt-4 space-y-2">
+                {[...storedPlan.plan.blocks]
+                  .sort((left, right) => storedBlockSortDate(left).localeCompare(storedBlockSortDate(right)) || left.id.localeCompare(right.id))
+                  .map((block) => {
+                    const topicId = block.kind === 'buffer' ? '' : block.goalId ?? block.goalIds?.[0] ?? ''
+                    const title = block.title || goals.get(topicId)?.title || topicId
+                    return (
+                      <li key={block.id} className={`rounded-xl border border-border-color p-3 ${block.active === false ? 'bg-slate-100/60 dark:bg-slate-900/50' : 'bg-chat-bg'}`} data-testid="course-plan-stored-block">
+                        <p className="text-xs font-medium text-text-secondary">
+                          {block.kind === 'learning' ? copy.kindLearning : block.kind === 'buffer' ? copy.kindBuffer : copy.kindMilestone}
+                          {' · '}
+                          {block.kind === 'milestone'
+                            ? formatDate(block.date, language)
+                            : `${formatDate(block.startDate, language)} – ${formatDate(block.endDate, language)}`}
+                          {block.active === false ? ` · ${language === 'de' ? 'inaktiv' : 'inactive'}` : ''}
+                        </p>
+                        <p className="mt-1 break-words font-semibold text-text-primary">{title}</p>
+                        {block.kind === 'learning' && <p className="mt-1 text-sm text-text-secondary">{copy.learningGoalCount(block.atomicGoalIds?.length ?? 0)}</p>}
+                      </li>
+                    )
+                  })}
+              </ul>
+              {!storedPlanEditable && (
+                <p className="mt-4 flex items-start gap-2 text-sm leading-6 text-text-primary">
+                  <AlertTriangle className="mt-0.5 shrink-0 text-amber-600" size={17} aria-hidden="true" />
+                  {storedPlanObstacle === 'unit-assignment' ? copy.storedPlanHasUnitAssignment : copy.storedPlanNewPlanHint}
+                </p>
+              )}
+            </section>
+          ) : !hasPlanBlocks ? (
 
           <section className="rounded-2xl border-2 border-dashed border-border-color bg-sidebar-bg p-6 sm:p-10" data-testid="course-plan-empty-state">
             <div className="mx-auto max-w-3xl text-center">
               <CalendarDays className="mx-auto text-sky-500" size={38} aria-hidden="true" />
               <h2 className="mt-4 text-2xl font-semibold text-text-primary">{copy.emptyTitle}</h2>
+              {storedPlan.status === 'error' && (
+                <p className="mx-auto mt-3 max-w-2xl rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-950 dark:border-amber-900/70 dark:bg-amber-950/30 dark:text-amber-100" role="alert">
+                  {copy.storedPlanLoadFailed}{' '}
+                  <button type="button" className="font-semibold underline" onClick={() => setStoredPlanRetry((current) => current + 1)}>{copy.retryPlanningScope}</button>
+                </p>
+              )}
               <p className="mx-auto mt-2 max-w-2xl text-sm leading-6 text-text-secondary">{copy.emptyBody}</p>
               <ol className="mt-7 grid gap-3 text-left md:grid-cols-3">
                 {copy.emptySteps.map((step, index) => (
@@ -1529,6 +1680,7 @@ export const CoursePlanPilotView = ({
               })}
             </section>
           )}
+          <CoursePlanLearningBook options={plannableGoalOptions} goals={goals} plannedGoalIds={plannedGoalIds} language={language} onPrepareGoal={startNewBlock} />
           <details className="rounded-xl border border-border-color bg-sidebar-bg"><summary className="min-h-11 cursor-pointer px-4 py-3 text-sm font-medium text-text-secondary">{language === 'de' ? 'Planname & Details' : 'Plan name & details'}</summary>
         <section className="rounded-2xl border border-border-color bg-sidebar-bg p-5">
           <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">

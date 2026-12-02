@@ -102,6 +102,7 @@ try {
   const previewBodies: unknown[] = []
   let followLearningPlans = true
   let failNextPreview = false
+  let refusePreviewWithPhysics = false
   let pendingPreview: Promise<void> | null = null
   let pendingActivation: Promise<void> | null = null
   let failNextActivation = false
@@ -156,6 +157,14 @@ try {
         await route.fulfill({ status: 503, body: 'preview unavailable' })
         return
       }
+      if (refusePreviewWithPhysics && body.plans.some(({ landscapeId }) => landscapeId === physicsLandscapeId)) {
+        await route.fulfill({
+          status: 400,
+          contentType: 'application/json',
+          body: JSON.stringify({ message: 'Learning-plan block focus is not a subject-local ancestor of its atomic goals' }),
+        })
+        return
+      }
       const days = Array.from({ length: 7 }, (_, index) => {
         const date = new Date(`${body.asOf}T00:00:00Z`)
         date.setUTCDate(date.getUTCDate() + index)
@@ -183,7 +192,9 @@ try {
       request.method() === 'POST'
       && url.pathname === `/api/ui/learners/${learnerId}/learning-plans/activate`
     ) {
-      activationBodies.push(request.postDataJSON())
+      const activationRequest = request.postDataJSON() as { plans: Array<{ landscapeId: string }> }
+      activationBodies.push(activationRequest)
+      const requestedLandscapeIds = new Set(activationRequest.plans.map(({ landscapeId }) => landscapeId))
       if (pendingActivation) await pendingActivation
       if (failNextActivationWithScheduleConflict) {
         failNextActivationWithScheduleConflict = false
@@ -213,8 +224,8 @@ try {
         revision: 1,
         active: false,
       })
-      serverPlans.set(mathLandscapeId, mathPlan)
-      serverPlans.set(physicsLandscapeId, physicsPlan)
+      const savedPlans = [mathPlan, physicsPlan].filter(({ landscapeId }) => requestedLandscapeIds.has(landscapeId))
+      savedPlans.forEach((plan) => serverPlans.set(plan.landscapeId, plan))
       followLearningPlans = true
       const activeGoalId = returnIncoherentActivation
         ? 'goal-not-contained-in-selected-plan'
@@ -226,7 +237,7 @@ try {
         body: JSON.stringify({
           asOf: berlinDateKey(),
           followLearningPlans: true,
-          plans: [mathPlan, physicsPlan],
+          plans: savedPlans,
           selectedPlanId: mathPlan.planId,
           selectedLandscapeId: mathLandscapeId,
           focusGoalId: mathGoalId,
@@ -261,6 +272,24 @@ try {
     await page.getByText('Bereit zur Aktivierung', { exact: true }).count() === 1,
     'the unpublished Physics copy is clearly shown as ready',
   )
+
+  // The same section holds other learning goals today than the plan stored for the learner
+  // (the curriculum grew since it was applied): the panel says what applying will do.
+  const unchangedMathPlan = serverPlans.get(mathLandscapeId)!
+  serverPlans.set(mathLandscapeId, {
+    ...unchangedMathPlan,
+    blocks: unchangedMathPlan.blocks.map((block) => ({
+      ...block,
+      atomicGoalIds: [...block.atomicGoalIds, 'trainer-activation-former-math-goal'],
+    })),
+  })
+  await page.getByRole('button', { name: 'Erneut prüfen', exact: true }).click()
+  await subjectOverview.getByText('Nicht mehr aktuell – neu übernehmen', { exact: true }).waitFor()
+  await page.getByText(/^Mathematik: Der Entwurf umfasst heute andere Lernziele als der Plan des Schülers\./u).waitFor()
+  assert(await page.getByRole('alert').count() === 0, 'changed learning goals under an unchanged section are no failed check')
+  serverPlans.set(mathLandscapeId, unchangedMathPlan)
+  await page.getByRole('button', { name: 'Erneut prüfen', exact: true }).click()
+  await subjectOverview.getByText('Aktiv für den Schüler', { exact: true }).waitFor()
 
   const activateButton = page.getByRole('button', {
     name: /^(Für Schüler aktivieren|Änderungen übernehmen)$/u,
@@ -349,15 +378,13 @@ try {
   )
 
   await page.getByRole('button', { name: 'Lokalen Physikplan löschen', exact: true }).click()
-  await page.getByText('Aktiv · kein lokaler Entwurf', { exact: true }).waitFor()
+  await subjectOverview.getByText('Aktiv für den Schüler', { exact: true }).first().waitFor()
   assert(
-    await subjectOverview.getByText('Aktiv für den Schüler', { exact: true }).count() === 1,
-    'the remaining local Mathematics plan stays current',
+    await subjectOverview.getByText('Aktiv für den Schüler', { exact: true }).count() === 2,
+    'a plan that is active for the learner reads the same whether or not this device holds a draft of it',
   )
-  assert(
-    await page.getByText('Aktiv · kein lokaler Entwurf', { exact: true }).count() === 1,
-    'a valid server-only Physics plan remains visible in the shared package',
-  )
+  assert(await page.getByText(/kein lokaler Entwurf/u).count() === 0,
+    'the subject status does not report where a draft is stored')
 
   followLearningPlans = false
   await page.getByRole('button', { name: 'Erneut prüfen', exact: true }).click()
@@ -366,9 +393,11 @@ try {
     'stored copies are not falsely called active when the backend following mode is off')
   failNextPreview = true
   await activateButton.click()
-  await page.getByRole('alert').filter({ hasText: 'Der Cockpit-Stand konnte nicht zuverlässig geprüft werden.' }).first().waitFor()
+  await page.getByRole('alert').filter({ hasText: 'Die Planung konnte gerade nicht geprüft werden.' }).waitFor()
+  assert(await page.getByRole('alert').count() === 1, 'a failed check is reported once')
   assert(activationBodies.length === 1, 'a failed preview cannot send an activation')
   assert(await confirmation.count() === 0, 'a failed preview cannot show a confirmation')
+  assert(await activateButton.isEnabled(), 'a check that could not run can be tried again right away')
   await page.getByRole('button', { name: 'Erneut prüfen', exact: true }).click()
   await subjectOverview.getByText('Bereit zur Aktivierung', { exact: true }).first().waitFor()
 
@@ -435,6 +464,32 @@ try {
     await page.getByRole('button', { name: /^(Für Schüler aktivieren|Änderungen übernehmen)$/u, exact: true }).isEnabled(),
     'a replayable stale server-only plan stays visible and is included for atomic server revalidation',
   )
+
+  // The server refuses a batch that sends the outdated Physics plan back unchanged. Nobody edited
+  // that plan here, so the planning goes on without it instead of ending in a failed check.
+  refusePreviewWithPhysics = true
+  const previewsBeforeRefusal = previewBodies.length
+  await activateButton.click()
+  await confirmation.waitFor()
+  const landscapeIdsOf = (body: unknown) => (body as { plans: Array<{ landscapeId: string }> }).plans.map(({ landscapeId }) => landscapeId)
+  assert(
+    JSON.stringify(previewBodies.slice(previewsBeforeRefusal).map(landscapeIdsOf))
+      === JSON.stringify([[mathLandscapeId, physicsLandscapeId], [mathLandscapeId]]),
+    `the refused batch is tried once more without the outdated stored plan; got ${JSON.stringify(previewBodies.slice(previewsBeforeRefusal).map(landscapeIdsOf))}`,
+  )
+  await page.getByText(/^Physik: Der gespeicherte Plan passt nicht mehr zum aktuellen Curriculum/u).waitFor()
+  assert(await page.getByRole('alert').count() === 0, 'an outdated stored plan that stays out is no failed check')
+  assert(activationBodies.every((body) => landscapeIdsOf(body).length === 2),
+    'trying the planning without the outdated plan writes nothing')
+  await confirmation.getByRole('button', { name: 'Abbrechen', exact: true }).click()
+  await activateButton.click()
+  await confirmation.waitFor()
+  assert(
+    JSON.stringify(previewBodies.slice(previewsBeforeRefusal + 2).map(landscapeIdsOf)) === JSON.stringify([[mathLandscapeId]]),
+    'the refusal of one stored revision is remembered and not provoked again',
+  )
+  await confirmation.getByRole('button', { name: 'Abbrechen', exact: true }).click()
+  refusePreviewWithPhysics = false
 
   returnIncoherentActivation = true
   await page.getByRole('button', {
