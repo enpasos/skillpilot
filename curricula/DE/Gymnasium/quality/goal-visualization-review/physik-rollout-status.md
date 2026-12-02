@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-12-02T08:59:58.523Z
+Generated: 2026-12-02T13:46:41.849Z
 
 Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 
@@ -24,21 +24,21 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 | Dokumentierte Coverage | 100.0% |
 | Coverage-Gate | bestanden |
 | Release-approved Visualisierungen | 0 |
-| Review-Ledger-Dateien | 107 |
+| Review-Ledger-Dateien | 108 |
 | Offene Provider-Deferred-Ziele | 0 |
 | Offene Quality-Deferred-Ziele | 0 |
 | Offene Provider-Quota-Ziele | 0 |
 | Provider-Quota-blockierte Ledger | 1 |
 | Regulaere unvisualisierte Ziele ohne Deferred-Status | 0 |
-| Verlinkt ohne akzeptierende Review-Entscheidung | 69 |
+| Verlinkt ohne akzeptierende Review-Entscheidung | 53 |
 | Akzeptierende Review-Entscheidung ohne Link | 0 |
 
 ## Linked Review Status
 
 | Status | Count |
 | --- | --- |
-| `accepted` | 94 |
-| `pilot` | 403 |
+| `accepted` | 92 |
+| `pilot` | 405 |
 
 ## Ledger Decisions
 
@@ -52,7 +52,7 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 | `accepted_existing_asset_as_cluster_overview` | 8 |
 | `accepted_existing_asset_metadata_rebound` | 15 |
 | `accepted_existing_asset_unchanged_goal` | 2 |
-| `accepted_pilot` | 292 |
+| `accepted_pilot` | 309 |
 | `accepted_pilot_after_fifth_regeneration` | 1 |
 | `accepted_pilot_after_fresh_ai_review` | 281 |
 | `accepted_pilot_after_fresh_ai_review_correction` | 134 |
@@ -61,7 +61,7 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 | `accepted_pilot_after_provider_limitation_revisit` | 3 |
 | `accepted_pilot_after_provider_quota_retry` | 6 |
 | `accepted_pilot_after_provider_retry` | 3 |
-| `accepted_pilot_after_regeneration` | 163 |
+| `accepted_pilot_after_regeneration` | 177 |
 | `accepted_pilot_after_regeneration_and_owner_review` | 3 |
 | `accepted_pilot_after_second_regeneration` | 24 |
 | `accepted_pilot_after_third_regeneration` | 3 |
@@ -78,7 +78,7 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 
 | Metric | Value |
 | --- | --- |
-| Latest ledger | `curricula/DE/Gymnasium/quality/goal-visualization-review/physik-p3-hessen-physik-sekii-wiederaufnahme-01-20261201.md` |
+| Latest ledger | `curricula/DE/Gymnasium/quality/goal-visualization-review/physik-p3-hessen-physik-sekii-wiederaufnahme-04-20261202.md` |
 | Latest ledger status | `accepted_ai_pilot` |
 | Configured resume file | - |
 | Configured prompt append dir | `tmp/goal-visualization-prompt-appends/physik-batch-073-regeneration-2` |
@@ -144,17 +144,13 @@ Keine Eintraege.
 | `5cf160e5-e0c2-5552-b2cf-0f04871c5e7e` | Astronomische Einheit und ihre beobachtungsbasierte Bestimmung erklären | `pilot` | `deferred_provider_limitation` |
 | `af5dfdbc-5fd6-5c3e-a81b-093cb7c14b93` | Aufbau des Sonnensystems beschreiben | `pilot` | - |
 | `861ba00a-e89c-5b3d-8c76-8ff0bcb0f1cd` | Biologische Wirkungen ionisierender Strahlung einordnen | `pilot` | `deferred_provider_limitation` |
-| `1b7e800a-1c0d-5faa-886b-7ef2f3b8348c` | Chirp-Masse aus der Frequenzentwicklung eines Gravitationswellensignals erschließen | `pilot` | `deferred_provider_limitation` |
 | `68034218-8f3e-5f7f-ae4e-ed057dd4e44e` | Die Funktion eines thermischen Kernreaktors erklären | `accepted` | - |
 | `a7255b83-336c-4d42-ba5c-bc2f6248ea36` | Differentialgleichung des elektromagnetischen Schwingkreises mit Ansatz lösen | `pilot` | `deferred_provider_limitation` |
-| `d05a146f-7fcd-56ae-b9b9-b54203328579` | Diskrete Energien im unendlichen Potenzialtopf berechnen | `pilot` | - |
 | `9f265f49-1342-5ba7-9c5d-54e97fdb2f19` | Dotierung mit einem einfachen Ladungsträgermodell erklären | `accepted` | - |
 | `b4772b06-b10c-52dd-841b-a96ffb7c7e28` | Dunkle Energie qualitativ einordnen | `pilot` | - |
-| `c53b3f0c-b4fe-5509-8803-a36c2883e5d6` | Dunkle Materie aus Galaxienrotationskurven erschließen | `pilot` | `deferred_provider_limitation` |
 | `3d466956-04fb-58d7-9008-ad8090f8706d` | Dunkle Materie qualitativ einordnen | `pilot` | - |
 | `dc55adac-91a5-5cc3-ab47-be008480616f` | Durchlass- und Sperrverhalten einer Diode an einer Kennlinie erklären | `accepted` | - |
 | `bf8517a9-142b-5789-826a-767f3b277998` | Durchschnitts- und Momentangeschwindigkeit unterscheiden | `pilot` | `deferred_provider_limitation` |
-| `2014791b-af68-58d0-838b-fc9701202096` | Dynamische Gesamtmasse aus optischen Zweikörperbahndaten erschließen | `pilot` | `deferred_provider_limitation` |
 | `c2af45aa-e3fc-5119-9159-c5a260b4135a` | Eine bistabile Transistor-Flipflop-Schaltung deuten | `accepted` | - |
 | `677a192d-8bbe-57fc-bb7a-1c1ed5fba32b` | Einen angeleiteten Versuch zur mittleren Beschleunigung planen und auswerten | `accepted` | - |
 | `922f32ba-f214-5a82-be5c-1111aca51d4a` | Einen Audio-Licht-Übertragungsversuch funktional umsetzen | `accepted` | - |
@@ -162,14 +158,18 @@ Keine Eintraege.
 | `f505f039-3f07-5afe-88b8-f02532e9c2f0` | Einen Modellversuch zu optischem Multiplexing entwickeln | `accepted` | - |
 | `e19fccd7-6a35-5c9e-86e1-dcca76481e9c` | Elektrische Dipolfelder mit dem EKG verknüpfen | `pilot` | `deferred_provider_limitation` |
 | `6e79ef4a-2666-5f7a-885c-b175954506f8` | Entropie E05: Einheiten und Bedeutung von S | `pilot` | `deferred_provider_limitation` |
-| `09995ab9-86aa-5b02-8a58-62b16a37831d` | Entstehung von Gravitationswellen mit begrenzter Analogie erklären | `pilot` | `deferred_provider_limitation` |
 | `49bb609a-bfb7-5391-9120-f5fc737efb9a` | Exoplanetenkandidaten mit der Transitmethode erklären | `pilot` | `deferred_provider_limitation` |
 | `6dca3b0a-c872-543b-808f-97e855f5fafd` | Exoplanetenkandidaten mit Stern-Radialbewegungen erklären | `pilot` | `deferred_provider_limitation` |
 | `e0004439-ed34-5caf-858a-6107918224eb` | Fallhöhe und Fallzeit in einem Messprotokoll festhalten | `pilot` | - |
 | `2d3f849e-20b1-5b3e-90d0-63d98c6b2b1b` | Formel der kinetischen Energie aus der Beschleunigungsarbeit herleiten | `pilot` | - |
-| `f9c025ce-4327-5de7-8288-a3358e14a576` | Fraunhoferlinien in Sternspektren deuten | `pilot` | `deferred_provider_limitation` |
+| `f06c581a-7157-584e-a692-99bcd613cff9` | Frequenzspektren von Tönen und Klängen analysieren | `pilot` | `deferred_provider_limitation` |
+| `b1ad9493-acca-5366-9ecd-4b7bf7edaf4a` | Geiger-Müller-Zählrohr funktional erklären | `pilot` | `deferred_provider_limitation` |
+| `d61ea362-f6c3-5eab-ac30-2d0e265ac0f6` | Geschwindigkeitspfeile aus einer Video-Bildfolge bestimmen und vergleichen | `accepted` | - |
+| `37013646-f13a-5faf-954c-940f2fd7502f` | Gezeiten qualitativ erklären | `pilot` | - |
+| `db0394ca-297c-5892-b414-525ec186f928` | Größe und Alter des Universums qualitativ einordnen | `pilot` | - |
+| `16b94a12-ecc5-5b5c-85b6-87b4290bebf8` | Halbwertszeit radioaktiver Stoffe deuten | `pilot` | `deferred_provider_limitation` |
 
-Weitere 39 Eintraege stehen in der JSON-Begleitdatei.
+Weitere 23 Eintraege stehen in der JSON-Begleitdatei.
 
 ### Accepted Review Without Link
 
