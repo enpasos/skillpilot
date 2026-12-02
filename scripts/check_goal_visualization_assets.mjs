@@ -3,7 +3,7 @@ import path from 'node:path'
 import crypto from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { normalizeGoalVisualizationSubject } from './goal_visualization_scope.mjs'
-import { getReviewedGoalVisualizationEditionSha256 } from './reviewed_goal_visualization_edition.mjs'
+import { getReviewedGoalVisualizationEditionSha256, isDatedGoalVisualizationUrl } from './reviewed_goal_visualization_edition.mjs'
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url))
 // The test points the check at a small fixture repository; CI and run_ci.sh use the real one.
@@ -160,24 +160,74 @@ function checkEnglishEdition(link, prefix, owner, sourceRoot, sourceLabel, mainA
   }
 }
 
+// A retired dated edition no longer appears in current QA. Only an exact,
+// archived positive review of that former primary may establish its historical
+// identity; current approval continues to come exclusively from the active QA.
+function retiredDatedEditionWitness(entry, subject, goalId) {
+  const reviewRoot = path.join(repoRoot, 'curricula/DE/Gymnasium/quality/goal-visualization-review')
+  if (typeof entry.reviewEvidencePath !== 'string'
+    || !entry.reviewEvidencePath.startsWith('curricula/DE/Gymnasium/quality/goal-visualization-review/')
+    || !/^[a-zA-Z0-9_./-]+\.json$/u.test(entry.reviewEvidencePath)
+    || entry.reviewEvidencePath.split('/').some(segment => segment === '.' || segment === '..' || segment === '')
+    || !/^sha256:[0-9a-f]{64}$/u.test(entry.reviewEvidenceSha256 ?? '')) return false
+  const filename = path.resolve(repoRoot, entry.reviewEvidencePath)
+  if (!fs.existsSync(filename) || !realPathIsWithinRoot(repoRoot, filename) || !realPathIsWithinRoot(reviewRoot, filename)
+    || !fs.statSync(filename).isFile() || `sha256:${sha256(filename)}` !== entry.reviewEvidenceSha256) return false
+  let review
+  try { review = JSON.parse(fs.readFileSync(filename, 'utf8')) }
+  catch (error) { if (error instanceof SyntaxError) return false; throw error }
+  if (review?.schemaVersion !== 1 || !Array.isArray(review.rows)) return false
+  const rows = review.rows.filter(row => row?.goalId === goalId)
+  if (rows.length !== 1) return false
+  const [row] = rows
+  // This witness format is the existing reviewed edition batch (e.g. Newton I),
+  // not a free-form justification in the historical manifest.
+  return row.newCanonical === `${canonicalRoot}/${entry.path}`
+    && row.newPublic === `app/public/assets/goal-visualizations/${entry.path}`
+    && row.newSha256 === `sha256:${entry.sha256}`
+    && row.reviewAgainstCurrentWording?.decision === 'keep'
+}
+
 const failures = []
 let checkedLinks = 0
 let checkedLandscapes = 0
 const expectedAssetRelativePaths = new Set()
 const assetOwners = new Map()
 const historicalAssets = new Map()
+const retiredDatedSuccessors = new Map()
+const gymnasiumPrimaryAssets = new Map()
 
 if (historicalAssetManifest.schemaVersion !== 1 || !Array.isArray(historicalAssetManifest.assets)) {
   fail('Historical visualization asset manifest has an unsupported format.')
 } else {
   for (const entry of historicalAssetManifest.assets) {
     const relativePath = entry?.path
-    if (typeof relativePath !== 'string'
-      || !/^([a-z0-9-]+)\/([0-9a-f-]{36})\/\2(?:-[a-z0-9]+)*\.(png|jpe?g|webp|svg)$/u.test(relativePath)
+    const legacy = typeof relativePath === 'string'
+      && /^([a-z0-9-]+)\/([0-9a-f-]{36})\/\2(?:-[a-z0-9]+)*\.(png|jpe?g|webp|svg)$/u.test(relativePath)
+    const [subject, goalId] = typeof relativePath === 'string' ? relativePath.split('/') : []
+    const dated = typeof relativePath === 'string'
+      && isDatedGoalVisualizationUrl(subject, goalId, `/assets/goal-visualizations/${relativePath}`)
+    if ((!legacy && !dated)
       || !/^[0-9a-f]{64}$/u.test(entry?.sha256 ?? '')
       || historicalAssets.has(relativePath)) {
       fail(`Invalid or duplicate historical visualization asset: ${String(relativePath)}.`)
       continue
+    }
+    if (dated) {
+      if (!retiredDatedEditionWitness(entry, subject, goalId)) {
+        fail(`${relativePath}: retired dated PNG lacks an exact archived positive review.`)
+        continue
+      }
+      const successor = entry.supersededBy
+      const sameGoal = typeof successor === 'string' && successor !== relativePath
+        && path.posix.dirname(successor) === `${subject}/${goalId}`
+        && (isDatedGoalVisualizationUrl(subject, goalId, `/assets/goal-visualizations/${successor}`)
+          || [...allowedExtensions].some(extension => path.posix.basename(successor) === `${goalId}${extension}`))
+      if (!sameGoal) {
+        fail(`${relativePath}: retired dated PNG successor must belong to the same goal.`)
+        continue
+      }
+      retiredDatedSuccessors.set(relativePath, { successor, subject, goalId })
     }
     historicalAssets.set(relativePath, entry.sha256)
   }
@@ -262,6 +312,7 @@ for (const landscapePath of landscapePaths) {
         assetOwners.set(assetRelativePath, prefix)
       }
       expectedAssetRelativePaths.add(assetRelativePath)
+      gymnasiumPrimaryAssets.set(assetRelativePath, { subject: landscapeSubject, goalId: goal.id })
 
       const canonicalPath = resolveWithinRoot(path.join(repoRoot, canonicalRoot), assetRelativePath)
       if (!canonicalPath) {
@@ -400,6 +451,28 @@ for (const courseAssetRoot of courseVisualizationDirectories) {
 // Exact, hash-bound exceptions retain old published or review-bound URLs after
 // a primary replacement or assessment-material relocation. They are not evidence
 // for current image QA. The active primary is checked independently above.
+for (const [relativePath, { successor, subject, goalId }] of retiredDatedSuccessors) {
+  // A later retirement must not rewrite the former edition's original review
+  // or successor pointer. Walk only fully witnessed dated entries until the
+  // same goal's primary is reached; never accept a cycle or a dangling link.
+  const visited = new Set([relativePath])
+  let next = successor
+  while (true) {
+    if (visited.has(next)) {
+      fail(`${relativePath}: retired dated PNG successor chain has a cycle.`)
+      break
+    }
+    visited.add(next)
+    const primary = gymnasiumPrimaryAssets.get(next)
+    if (primary?.subject === subject && primary?.goalId === goalId) break
+    const retired = retiredDatedSuccessors.get(next)
+    if (retired?.subject !== subject || retired?.goalId !== goalId) {
+      fail(`${relativePath}: retired dated PNG successor chain does not reach the current primary of its goal.`)
+      break
+    }
+    next = retired.successor
+  }
+}
 for (const [relativePath, expectedHash] of historicalAssets) {
   if (expectedAssetRelativePaths.has(relativePath)) {
     fail(`${relativePath}: historical asset is still a current primary link.`)
