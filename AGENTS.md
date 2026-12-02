@@ -1748,10 +1748,10 @@ every later activation. `DELETE
 nothing else: the other plans, the focus, the goal in progress, plan-guided
 learning and every learning result stay as they are. The revision must be the
 one the caller saw (409 otherwise) and a subject without a plan answers 404.
-A plan that no longer fits the curriculum can be removed. A plan that holds a
-unit assignment is refused (409), because the assignment is the learner's own
-choice; this rule is the implementing agent's and awaits the Product Owner. In
-the plan editor the plan the learner has is shown whenever the draft of the
+Removing always works (Product Owner, 2 December 2026): a plan that no longer
+fits the curriculum is removed like any other, and a unit assignment the plan
+holds goes with it, while passed parts stay as learning results; the editor
+names the assignment in its confirmation. In the plan editor the plan the learner has is shown whenever the draft of the
 device holds no section, also after the last section was removed, and "Beim
 Schüler entfernen" removes it after one confirmation.
 

@@ -833,8 +833,6 @@ export const CoursePlanPilotView = ({
         // Already gone: the result the teacher asked for.
         setStoredPlan({ status: 'none' })
         onLocalPlanChange?.()
-      } else if (status === 409 && /unit assignment/iu.test(error instanceof Error ? error.message : '')) {
-        onNotify?.('error', copy.storedPlanRemoveRefused)
       } else if (status === 409) {
         onNotify?.('error', copy.storedPlanRemoveConflict)
         setStoredPlanRetry((current) => current + 1)
@@ -1608,7 +1606,7 @@ export const CoursePlanPilotView = ({
                       {copy.storedPlanEdit}
                     </button>
                   )}
-                  {storedPlanObstacle !== 'unit-assignment' && storedPlanRemoval === 'idle' && (
+                  {storedPlanRemoval === 'idle' && (
                     <button
                       type="button"
                       onClick={() => setStoredPlanRemoval('confirm')}
@@ -1624,7 +1622,10 @@ export const CoursePlanPilotView = ({
               {storedPlanRemoval !== 'idle' && (
                 <div className="mt-4 rounded-xl border border-red-300 bg-red-50 p-4 dark:border-red-900/70 dark:bg-red-950/30" role="alertdialog" aria-labelledby="course-plan-stored-plan-remove-title" aria-describedby="course-plan-stored-plan-remove-body" data-testid="course-plan-stored-plan-remove">
                   <h4 id="course-plan-stored-plan-remove-title" className="font-semibold text-red-950 dark:text-red-100">{copy.storedPlanRemoveQuestion}</h4>
-                  <p id="course-plan-stored-plan-remove-body" className="mt-1 text-sm leading-6 text-red-950 dark:text-red-100">{copy.storedPlanRemoveBody}</p>
+                  <p id="course-plan-stored-plan-remove-body" className="mt-1 text-sm leading-6 text-red-950 dark:text-red-100">
+                    {copy.storedPlanRemoveBody}
+                    {storedPlan.plan.blocks.some((block) => block.kind === 'learning' && block.unitAssignment) ? ` ${copy.storedPlanRemoveUnitAssignment}` : ''}
+                  </p>
                   <div className="mt-3 flex flex-wrap gap-2">
                     <button
                       type="button"
