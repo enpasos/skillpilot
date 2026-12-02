@@ -362,8 +362,32 @@ try {
     onSelect={() => undefined} selectedId="" audience="learner"
   /></LanguageProvider>)
   assert.match(learnerTree, /role="img" aria-label="Bereich, noch offen"[^]*class="lucide lucide-layers"/u)
-  assert.equal(learnerTree.match(/tree-row-in-focus/gu)?.length, 2, 'the focused section and its goal show the focus line')
+  // The focus region by intensity alone (Product Owner, 1 December 2026, variant C): no sky line at the rows.
+  assert.doesNotMatch(learnerTree, /tree-row-in-focus/u, 'the sky row line is gone')
+  assert.equal(learnerTree.match(/data-focus-region="inside"/gu)?.length, 2, 'the focused section and its goal lie inside the focus')
+  assert.equal(learnerTree.match(/focus-title-inside/gu)?.length, 2, 'inside the focus the titles are strong')
   assert.doesNotMatch(learnerTree, /text-red-|#ef4444/u, 'the focus is never red')
+  // Inside strong, outside pale glyph and regular gray title; a row above the focus looks as without a focus.
+  const other: UiGoal = { ...atom, id: 'other', title: 'Anderes Lernziel' }
+  const stage: UiGoal = { ...atom, id: 'stage', title: 'Stufe', contains: ['cluster', 'other'], type: 'cluster' }
+  const regionTree = renderToStaticMarkup(<LanguageProvider><CompetenceTree
+    rootGoals={[stage]} allGoals={new Map([stage, cluster, atom, other].map(goal => [goal.id, goal]))}
+    getMastery={id => id === 'atom' || id === 'other' ? 1 : 0} plannedGoals={new Set(['cluster'])} onTogglePlan={() => undefined}
+    onSelect={() => undefined} selectedId="" audience="learner" structureMode="content"
+  /></LanguageProvider>)
+  const row = (id: string) => new RegExp(`<div data-goal-id="${id}"(?: data-focus-region="(\\w+)")?[^]*?(?=<div data-goal-id=|$)`, 'u').exec(regionTree)
+  assert.equal(row('stage')?.[1], undefined, 'the stage above the focus has no region')
+  assert.doesNotMatch(row('stage')![0].split('<div data-goal-id="cluster"')[0], /focus-title-|data-mark-region|aria-description/u)
+  assert.equal(row('cluster')?.[1], 'inside')
+  assert.equal(row('atom')?.[1], 'inside')
+  assert.match(row('atom')![0], /data-mark-state="own"[^>]*data-mark-region="inside"[^>]*aria-description="Im Lernfokus"/u)
+  assert.match(row('atom')![0], /focus-title-inside/u, 'a passed goal inside the focus keeps a strong title, no gray')
+  assert.doesNotMatch(row('atom')![0], /text-slate-500/u)
+  assert.equal(row('other')?.[1], 'outside')
+  assert.match(row('other')![0], /data-mark-state="own"[^>]*data-mark-region="outside"[^>]*aria-description="Außerhalb des Lernfokus"[^>]*color:var\(--mark-own/u,
+    'outside, the badge keeps its state colour and the region is described')
+  assert.match(row('other')![0], /data-mark-glyph="dim" style="color:var\(--mark-dim, #76869c\)"/u, 'outside, the glyph is pale')
+  assert.match(row('other')![0], /focus-title-outside/u)
   const passedSection = renderToStaticMarkup(<LanguageProvider><CompetenceTree
     rootGoals={[cluster]} allGoals={new Map([[cluster.id, cluster], [atom.id, atom]])}
     getMastery={() => 1} plannedGoals={new Set()} onTogglePlan={() => undefined}

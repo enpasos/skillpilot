@@ -1,5 +1,5 @@
 import type { LearningEntryProgress, LearningMapEntry, MapEntryKind } from './types'
-import { getKindLabels, resolveMarkState, type ResolvedMark } from '../goalKindMarks'
+import { getKindLabels, resolveMarkState, type FocusRegion, type ResolvedMark } from '../goalKindMarks'
 
 export { getKindLabels, kindLabels } from '../goalKindMarks'
 
@@ -14,12 +14,13 @@ export const getEntryKindLabel = (entry: Pick<LearningMapEntry, 'kind' | 'unitTy
 
 /**
  * The mark of a map entry from the learner's progress: a box, a rail entry or a search result. A unit or section
- * counts its goals; a goal has its own result. Without progress the entry is context only.
+ * counts its goals; a goal has its own result. Without progress the entry is context only. Outside the learning
+ * focus the glyph is pale, as in the tree.
  */
 export function entryMark(kind: MapEntryKind | undefined, language: 'de' | 'en', progress: LearningEntryProgress | undefined,
-  { aggregate = false, active = false }: { aggregate?: boolean; active?: boolean } = {}): ResolvedMark {
+  { aggregate = false, active = false, focus }: { aggregate?: boolean; active?: boolean; focus?: FocusRegion } = {}): ResolvedMark {
   return resolveMarkState({
-    kind: kind ?? 'goal', language, active,
+    kind: kind ?? 'goal', language, active, focus,
     // A goal the map does not show has no kind there; it is named as a learning goal.
     kindLabel: kind ? undefined : language === 'en' ? 'Learning goal' : 'Lernziel',
     counts: aggregate ? progress : undefined,

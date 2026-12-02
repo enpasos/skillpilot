@@ -6,6 +6,7 @@ import { chromium, type Browser, type Page } from 'playwright'
 import type { LevelCompletion } from '../src/utils/levelCompletionApi'
 import { CURRENT_TERMS_VERSION } from '../src/utils/legalTermsVersion'
 import { startViteTestServer } from './viteTestServer'
+import { assertFocusFloors, assertFocusRegions, readFocusLook } from './focusRegionLook'
 
 const learner = 'fixture-learner-a'
 const rootId = 'a0e13c56-c25f-4742-9272-3a1a603ee52e'
@@ -720,6 +721,20 @@ try {
       'the badge sits on the goal glyph, which no state replaces')
     assert.equal(await row.locator('details, summary').count(), 0, 'the tree keeps a compact row without an inline explanation block')
     assert.doesNotMatch(await row.innerText(), /Für diesen Abschnitt nicht mehr erforderlich|separate Vorbereitung/u)
+    // The focus region by intensity alone (Product Owner, 1 December 2026, variant C): the focused goal is strong,
+    // the passed exam outside has a pale glyph and a regular gray title but keeps its green badge; no sky row line.
+    const treeTitle = ':scope > .min-w-0 > :first-child'
+    const examRow = h.page.locator('#learner-goal-sidebar [data-goal-id="math-exam"]')
+    const [insideLook, outsideLook] = await Promise.all([readFocusLook(row, treeTitle), readFocusLook(examRow, treeTitle)])
+    assertFocusRegions(insideLook, outsideLook, `${mobile ? 'mobile' : 'desktop'} tree`)
+    assert.deepEqual(outsideLook.badge.map(Math.round), [5, 150, 105], 'outside the focus the badge keeps its state colour')
+    assert.equal(await h.page.locator('.tree-row-in-focus').count(), 0, 'the sky row line is gone')
+    assert.equal(await h.page.locator('#learner-goal-sidebar [data-goal-id="math-root"]').getAttribute('data-focus-region'), null,
+      'the section above the focus looks as without a focus')
+    if (!mobile) {
+      await examRow.hover()
+      assertFocusFloors(await readFocusLook(examRow, treeTitle), 'a hovered row outside the focus')
+    }
     const screenshotDir = fileURLToPath(new URL('../../tmp/level-completion-browser/', import.meta.url))
     await mkdir(screenshotDir, { recursive: true })
     await h.page.locator('#learner-goal-sidebar').screenshot({ path: `${screenshotDir}${mobile ? 'mobile' : 'desktop'}-tree-compact.png` })

@@ -1539,9 +1539,24 @@ keeps its open or active mark, including when the current assignment can
 finish without it. No mark is ever red (only successes are stored, so a goal
 or unit has no state that red could show; red appears only apart from the
 marks, see `docs/concept/skill-graph/goal-marks.md`), light colours have at least 3:1 on white, and "not yet reachable" is
-not shown, never as a lock. The learning focus shows on the tree row (the sky
-dot and a line at its left), never on the mark; outside the focus an open mark
-and its title are softened, still at least 3:1. Every mark has an accessible
+not shown, never as a lock. **Product Owner, 1 December 2026: the focus region
+by intensity (variant C).** The learning focus region (everything under the
+chosen goal, unit or section) is shown by intensity alone, never by another
+hue, uniformly in the tree, on the map's boxes, rails and search results and
+on the goal card: outside, the glyph of every state is a pale neutral
+(`--mark-dim`, `#76869c` light, `#718197` dark, at least 3:1) while the badge
+keeps its shape and full state colour, and the title is regular gray
+(`--focus-ink-outside`, `#5a697f` / `#91a0b5`, at least 4.5:1); inside, the
+title is strong (`#0f172a` / `#f1f5f9`, weight 600), also for a passed goal.
+Without a focus, and on an entry that contains the focus, everything stays as
+without a focus. The sky line at the rows is gone; the sky dot stays at the
+focus root and in the tree header. The goal card adds one line, "Im Lernfokus:
+<Titel des Fokus>" or "Außerhalb des Lernfokus"; the map draws a box outside
+with a neutral edge, and its selection spotlight stays a separate transient
+fade. One region, computed in `LearnerView.tsx` over the tree's goals
+(`app/src/utils/focusRegion.ts`), serves all surfaces; every goal entry
+carries it in its accessible description, and the floors hold on hovered and
+selected rows. Every mark has an accessible
 name of kind and state ("Prüfung, noch offen", "Lerneinheit, 6 von 11 mit
 Nachweis: …"). The learning map's board follows the dark mode. The meta line
 names "Einstieg", "Prüfung" and "Lernkarten"; "Fachziel" and "Motivation" are

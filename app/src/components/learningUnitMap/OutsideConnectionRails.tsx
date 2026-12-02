@@ -6,6 +6,7 @@ import { bundleOutsideConnections, type OutsideConnection, type OutsideConnectio
 import { NODE_HEIGHT } from './layoutLearningScope'
 import { entryMark, plainMapTitle } from './presentation'
 import { GoalMark } from '../GoalMark'
+import { focusRegionLabel, type FocusRegion } from '../goalKindMarks'
 import { MathText } from '../MathText'
 
 type Side = 'needs' | 'neededBy'
@@ -15,6 +16,8 @@ type RailProps = {
   anchor: { x: number; y: number } | null
   learnerProgress?: Record<string, LearningEntryProgress>
   activeGoalId?: string | null
+  /** The learning focus region of a goal, also of one the map does not show. */
+  getFocusRegion?: (goalId: string) => FocusRegion | undefined
   language: 'de' | 'en'
   onJump: (goalId: string) => void
 }
@@ -45,11 +48,13 @@ function Rail({ side, connections, style, language, ...props }: Omit<RailProps, 
   const entry = (connection: OutsideConnection, showPlace: boolean) => {
     // The same mark as on the boxes and in the tree, at the rails' smaller size.
     const progress = props.learnerProgress?.[connection.goalId]
-    const mark = entryMark(connection.kind, language, progress, { active: props.activeGoalId === connection.goalId })
+    const focus = props.getFocusRegion?.(connection.goalId)
+    const mark = entryMark(connection.kind, language, progress, { active: props.activeGoalId === connection.goalId, focus })
+    const description = focus && focusRegionLabel(focus, language)
     const backward = label('Rückgriff: Dieses Ziel kommt aus einer Einheit, die nach der Einheit des brauchenden Ziels kommt.',
       'Backward dependency: this goal comes from a unit that comes after the unit of the goal that needs it.')
     const content = <>
-      <GoalMark mark={mark} size={14} className="lum-rail-state"
+      <GoalMark mark={mark} size={14} className="lum-rail-state" description={connection.onMap ? undefined : description}
         title={mark.evidence === 'credited' && progress?.waiverLabel ? `${mark.label}. ${progress.waiverLabel}` : undefined} />
       <span className="lum-rail-copy"><strong><MathText text={connection.title} /></strong>
         {(showPlace || connection.backward) && <small>{showPlace && <span><MathText text={place(connection)} /></span>}
@@ -58,8 +63,9 @@ function Rail({ side, connections, style, language, ...props }: Omit<RailProps, 
     </>
     const title = `${plainMapTitle(connection.title)} · ${plainMapTitle(place(connection))}`
     return connection.onMap
-      ? <button type="button" className="lum-rail-entry" data-goal-id={connection.goalId} title={title} onClick={() => props.onJump(connection.goalId)}>{content}</button>
-      : <div className="lum-rail-entry is-off-map" data-goal-id={connection.goalId} title={title}>{content}</div>
+      ? <button type="button" className="lum-rail-entry" data-goal-id={connection.goalId} data-focus-region={focus} title={title}
+        aria-description={description} onClick={() => props.onJump(connection.goalId)}>{content}</button>
+      : <div className="lum-rail-entry is-off-map" data-goal-id={connection.goalId} data-focus-region={focus} title={title}>{content}</div>
   }
   return <section className={`lum-rail lum-rail--${side}`} data-testid={`learning-map-rail-${side}`} aria-label={heading} style={style}>
     <h2>{heading}</h2>

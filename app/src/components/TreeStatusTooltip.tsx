@@ -2,8 +2,10 @@ import React, { useEffect, useId, useRef, useState, type ReactNode } from 'react
 import { createPortal } from 'react-dom'
 
 /** Shared compact tree status trigger: hover, focus and tap, without selecting the goal. */
-export function TreeStatusTooltip({ label, testId, triggerClassName, children, content }: {
+export function TreeStatusTooltip({ label, description, testId, triggerClassName, children, content }: {
   label: string
+  /** The trigger's accessible description while the tooltip is closed. */
+  description?: string
   testId: string
   triggerClassName: string
   children: ReactNode
@@ -85,6 +87,7 @@ export function TreeStatusTooltip({ label, testId, triggerClassName, children, c
       type="button"
       data-testid={testId}
       aria-label={label}
+      aria-description={description}
       aria-describedby={isOpen ? id : undefined}
       className={triggerClassName}
       onPointerEnter={(event) => { if (event.pointerType === 'mouse') open() }}

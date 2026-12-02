@@ -53,23 +53,27 @@ function Badge({ mark }: { mark: ResolvedMark }) {
 
 /**
  * The one learner-facing mark of a goal, unit or section: the glyph says the kind, colour and the corner badge say
- * the state (docs/concept/skill-graph/goal-marks.md). `decorative` hides it from assistive technology where a
- * labelled control around it already names it.
+ * the state (docs/concept/skill-graph/goal-marks.md). The badge draws in the state's tone, the glyph in its own
+ * tone, which is the pale neutral outside the learning focus. `decorative` hides it from assistive technology where
+ * a labelled control around it already names it; `description` (the focus region) becomes its accessible description.
  */
-export function GoalMark({ mark, size = 16, className, testId, decorative = false, title }: {
+export function GoalMark({ mark, size = 16, className, testId, decorative = false, title, description }: {
   mark: ResolvedMark
   size?: number
   className?: string
   testId?: string
   decorative?: boolean
   title?: string
+  description?: string
 }): React.ReactElement {
   const maskId = `goal-mark-${useId().replace(/[^\w-]/g, '')}`
   const masked = mark.badge !== 'none'
+  const ownTitle = decorative ? undefined : [mark.label, description].filter(Boolean).join('. ')
   return <span className={['goal-mark', className].filter(Boolean).join(' ')} data-testid={testId}
-    data-mark-kind={mark.kind} data-mark-state={mark.state} data-mark-badge={mark.badge}
+    data-mark-kind={mark.kind} data-mark-state={mark.state} data-mark-badge={mark.badge} data-mark-region={mark.region}
     role={decorative ? undefined : 'img'} aria-label={decorative ? undefined : mark.label}
-    aria-hidden={decorative || undefined} title={title ?? (decorative ? undefined : mark.label)}
+    aria-description={decorative ? undefined : description}
+    aria-hidden={decorative || undefined} title={title ?? ownTitle}
     style={{ display: 'inline-block', position: 'relative', flex: 'none', width: size, height: size, lineHeight: 0,
       verticalAlign: 'middle', color: markToneColor(mark.tone) }}>
     <svg viewBox={`0 0 ${BOX} ${BOX}`} width={size * BOX / GLYPH} height={size * BOX / GLYPH} aria-hidden="true" focusable="false"
@@ -83,7 +87,8 @@ export function GoalMark({ mark, size = 16, className, testId, decorative = fals
             : <circle cx={CENTER} cy={CENTER} r={CUT_RADIUS} fill="#000" />}
         </mask>
       </defs>}
-      <g mask={masked ? `url(#${maskId})` : undefined}>
+      <g mask={masked ? `url(#${maskId})` : undefined} data-mark-glyph={mark.glyphTone}
+        style={mark.glyphTone === mark.tone ? undefined : { color: markToneColor(mark.glyphTone) }}>
         {React.createElement(markGlyphFor(mark.kind), { x: 0, y: 0, size: GLYPH, strokeWidth: 2, 'aria-hidden': true })}
       </g>
       <Badge mark={mark} />
