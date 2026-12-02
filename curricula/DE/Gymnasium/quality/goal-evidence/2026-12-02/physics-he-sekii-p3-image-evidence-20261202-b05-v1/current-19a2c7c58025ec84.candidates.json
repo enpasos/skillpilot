@@ -1,0 +1,140 @@
+{
+  "schemaVersion": 1,
+  "authoringContract": "positive-understanding-evidence-candidates-v1",
+  "reviewId": "physics-he-sekii-p3-image-evidence-20261202-b05-v1-19a2c7c58025ec84",
+  "reviewedAt": "2026-12-01T07:20:43Z",
+  "reviewer": "Codex /root/dround_a_fresh",
+  "goals": [
+    {
+      "goalId": "761a0879-fc15-5d0c-a2b7-2b439efecd5b",
+      "reason": "Die Euler-Tabelle berechnet Ort und Geschwindigkeit konsistent aus den Werten der Vorzeile. Die zugängliche Beschreibung übernimmt diese Indizierung. Tabellenkonstruktion, Fehlerdiagnose und der Transfer auf einen Fall mit Grenzgeschwindigkeit benötigen eine eigene Modellfunktion und Kontrolle des Zeitrasters.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "modeling",
+        "expectations": [
+          {
+            "id": "force-to-discrete-update",
+            "essentialUnderstandingDe": "Eine Simulation übersetzt ein begründetes Kraftmodell über Differenzenquotienten in konsistent indizierte Aktualisierungen. Beim expliziten Euler-Verfahren werden Ort und Geschwindigkeit aus den Werten am Anfang desselben Zeitschritts berechnet; die Reibungskraft wirkt der Geschwindigkeit entgegen.",
+            "essentialUnderstandingEn": "A simulation translates a justified force model into consistently indexed updates using difference quotients. Explicit Euler updates position and velocity from the values at the start of the same time step; drag opposes velocity.",
+            "observablePerformanceDe": "Formuliert Kraft, Beschleunigung und Tabellenformeln mit Einheiten und Anfangswerten; erzeugt mehrere selbst berechnete Zeilen und erklärt ihre physikalische Bedeutung.",
+            "observablePerformanceEn": "Defines force, acceleration and spreadsheet formulas with units and initial values; produces several independently calculated rows and explains their physical meaning."
+          },
+          {
+            "id": "time-step-and-model-check",
+            "essentialUnderstandingDe": "Die Zeitschrittweite gehört zur numerischen Näherung, nicht zur Naturbewegung. Ein zu großer Schritt kann unphysikalische Vorzeichenwechsel erzeugen; Grenzfälle und Schrittverfeinerung prüfen das Rechenergebnis.",
+            "essentialUnderstandingEn": "Time-step size belongs to the numerical approximation, not to the physical motion. An oversized step can create unphysical sign reversals; limiting behaviour and step refinement check the result.",
+            "observablePerformanceDe": "Unterscheidet Modellkraft und Rechenfehler, vergleicht Schrittweiten und prüft eine veränderte Simulation gegen das erwartete Kräftegleichgewicht.",
+            "observablePerformanceEn": "Distinguishes model forces from numerical error, compares step sizes and checks a changed simulation against the expected force balance."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "force-to-discrete-update",
+            "time-step-and-model-check"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "drag-only-versus-driven",
+            "textDe": "Von reinem Abbremsen zu Fallbewegung mit Gewichtskraft und linearer Reibung wechseln.",
+            "textEn": "Change from drag-only braking to falling under gravity and linear drag."
+          },
+          {
+            "id": "step-size",
+            "textDe": "Bei unverändertem Kraftmodell die Zeitschrittweite ändern und physikalische Grenzfälle prüfen.",
+            "textEn": "Change time-step size without changing the force model and test physical limits."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "construct-braking-spreadsheet",
+            "taskDemandDe": "Ohne Buchtabelle: Ein Körper mit m=1 kg bewegt sich bei x₀=0 mit v₀=4 m/s; horizontal wirkt nur F=−kv mit k=0,5 kg/s. Leite explizite Euler-Tabellenformeln für x, v und a her und berechne zwei Schritte mit Δt=0,5 s. Prüfe anschließend einen ersten Schritt mit Δt=3 s: Welche Auffälligkeit entsteht und wie würdest du sie untersuchen?",
+            "taskDemandEn": "Without the book table, a body of mass 1 kg starts at x₀=0 with v₀=4 m/s; its only horizontal force is F=−kv, with k=0.5 kg/s. Derive explicit Euler spreadsheet formulas for x, v and a and compute two steps with Δt=0.5 s. Then check a first step with Δt=3 s: what anomaly appears and how would you investigate it?",
+            "expectedPerformanceDe": "Verwendet aᵢ=−0,5vᵢ, vᵢ₊₁=vᵢ+aᵢΔt und xᵢ₊₁=xᵢ+vᵢΔt. Erhält (x₁,v₁)=(2 m,3 m/s) und (x₂,v₂)=(3,5 m,2,25 m/s). Der große Schritt liefert v₁=−2 m/s: Reibung allein kehrt die reale Bewegung hier nicht um. Verkleinert Δt und vergleicht dieselben Endzeiten, statt das Vorzeichen als neue physikalische Kraft zu deuten.",
+            "expectedPerformanceEn": "Uses aᵢ=−0.5vᵢ, vᵢ₊₁=vᵢ+aᵢΔt and xᵢ₊₁=xᵢ+vᵢΔt. Obtains (x₁,v₁)=(2 m,3 m/s) and (x₂,v₂)=(3.5 m,2.25 m/s). The oversized step gives v₁=−2 m/s: drag alone does not reverse the actual motion here. Reduces Δt and compares equal end times rather than interpreting the sign as a new physical force.",
+            "understandingFocusDe": "Eigenständige Diskretisierung mit kontrollierter Zeitindizierung und Fehlerdiagnose.",
+            "understandingFocusEn": "Independent discretisation with controlled time indexing and numerical error diagnosis."
+          },
+          {
+            "id": "fall-with-terminal-speed",
+            "taskDemandDe": "Übertrage die selbst entworfene Tabelle auf einen Fall aus Ruhe mit positiver Richtung nach unten, m=2 kg, g=10 m/s² und F_Reib=−kv, k=2 kg/s. Begründe die neue Beschleunigungsformel, simuliere drei Schritte mit Δt=0,5 s und prüfe die Langzeitvorhersage durch Kräftevergleich. Vergleiche bei t=1 s mit einem einzigen Schritt Δt=1 s.",
+            "taskDemandEn": "Adapt your own spreadsheet to a fall from rest, positive downwards, with m=2 kg, g=10 m/s² and drag F=−kv, k=2 kg/s. Justify the new acceleration formula, simulate three steps with Δt=0.5 s and check the long-time prediction by balancing forces. At t=1 s compare with one step of Δt=1 s.",
+            "expectedPerformanceDe": "Erhält aᵢ=10−vᵢ in SI-Einheiten und v=5;7,5;8,75 m/s nach den drei Schritten. Begründet den Grenzwert mg/k=10 m/s durch a→0, nicht durch verschwindende Gewichtskraft. Ein großer Schritt ergibt bereits bei 1 s 10 m/s statt 7,5 m/s; die unterschiedliche Annäherung zeigt die Schrittweitenabhängigkeit. Rechnet und interpretiert selbst, keine analytische Differentialgleichungslösung erforderlich.",
+            "expectedPerformanceEn": "Obtains aᵢ=10−vᵢ in SI units and speeds 5, 7.5 and 8.75 m/s after the three steps. Justifies the limit mg/k=10 m/s through a→0, not disappearance of gravity. One large step already gives 10 m/s at 1 s instead of 7.5 m/s; the different approach demonstrates time-step dependence. Independent calculation and interpretation are required, not an analytic differential-equation solution.",
+            "understandingFocusDe": "Transfer auf veränderte Kräfte bei gleichbleibender numerischer Methode und physikalischer Kontrolle.",
+            "understandingFocusEn": "Transfer to different forces using the same numerical method and physical checks."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "eb0ffdea-c12d-56df-b7e8-c0297d2f8aff",
+      "reason": "Der Kraftpfeil an der 2-kg-Kugel passt zur 10-N-Referenz und zur getrennten Feldstärke in N/kg. Eigenständig bleiben das Übertragen auf neue Massen und die Begründung, warum bei größerer Höhe der Mittelpunktabstand in das allgemeine Gesetz eingeht.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "procedure",
+        "expectations": [
+          {
+            "id": "field-force",
+            "essentialUnderstandingDe": "Außerhalb einer kugelsymmetrischen Masse gilt F=GMm/r² und g=F/m=GM/r²; Gewichtskraft mg hängt von Ort und Probemasse ab.",
+            "essentialUnderstandingEn": "Outside a spherically symmetric mass, F=GMm/r² and g=F/m=GM/r²; weight mg depends on position and test mass.",
+            "observablePerformanceDe": "Die lernende Person leitet F=mg aus dem Gravitationsgesetz her, benennt r als Mittelpunktabstand und bestimmt Kräfte mit Einheiten und Richtung.",
+            "observablePerformanceEn": "The learner derives F=mg from the gravitational law, identifies r as centre-to-centre distance and determines forces with units and direction."
+          },
+          {
+            "id": "changed-position",
+            "essentialUnderstandingDe": "Eine veränderte Höhe verändert die Feldstärke, nicht die Masse des betrachteten Körpers.",
+            "essentialUnderstandingEn": "A change in altitude changes field strength, not the mass of the object.",
+            "observablePerformanceDe": "Die lernende Person übersetzt Höhe in Mittelpunktabstand und begründet eine Kraftänderung anhand der inversen quadratischen Abhängigkeit.",
+            "observablePerformanceEn": "The learner converts altitude into centre-to-centre distance and justifies a force change using the inverse-square relationship."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "field-force",
+            "changed-position"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "given-quantity",
+            "textDe": "Wechsel von gegebener lokaler Feldstärke zu einer Höhenänderung über einer kugelförmigen Welt.",
+            "textEn": "Change from a supplied local field strength to an altitude change above a spherical world."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "local-field",
+            "taskDemandDe": "Auf einem gedachten kugelförmigen Planeten beträgt g am Messort 6 N/kg. Erläutere aus dem Gravitationsgesetz die Kraft auf eine Masse von 3 kg und auf eine zweite von 6 kg.",
+            "taskDemandEn": "At a measurement location on an idealized spherical planet, g is 6 N/kg. Use the gravitational law to explain the force on a 3 kg mass and on a second 6 kg mass.",
+            "expectedPerformanceDe": "Aus GMm/r²=m(GM/r²)=mg folgen 18 N und 36 N zum Planetenmittelpunkt; g ist an demselben Ort gleich und hat die Einheit N/kg.",
+            "expectedPerformanceEn": "GMm/r²=m(GM/r²)=mg gives 18 N and 36 N towards the planet centre; g is the same at that location and has units N/kg.",
+            "understandingFocusDe": "Zusammenhang von Gravitationsgesetz, Feldstärke und Gewichtskraft, nicht nur Einsetzen.",
+            "understandingFocusEn": "Relationship between the gravitational law, field strength and weight, not substitution alone."
+          },
+          {
+            "id": "altitude-radius",
+            "taskDemandDe": "Ein Körper mit 4 kg erfährt an der Oberfläche eines Planeten mit Radius R und g=8 N/kg Gravitation. Vergleiche den Fall mit einer Höhe R über der Oberfläche; vernachlässige Rotation.",
+            "taskDemandEn": "A 4 kg object experiences gravity at the surface of a planet of radius R with g=8 N/kg. Compare this with an altitude R above the surface; neglect rotation.",
+            "expectedPerformanceDe": "Die Abstände sind R und 2R, daher g oben 2 N/kg und F 8 N statt 32 N. Die Masse bleibt 4 kg. Die Höhe allein ist kein zulässiges r.",
+            "expectedPerformanceEn": "The distances are R and 2R, so g at altitude is 2 N/kg and F is 8 N instead of 32 N. Mass remains 4 kg. Altitude alone is not a valid r.",
+            "understandingFocusDe": "Mittelpunktabstand und Feldänderung als physikalische Grenze einer mechanischen Formelverwendung.",
+            "understandingFocusEn": "Centre-to-centre distance and field change as the physical limit of mechanical formula use."
+          }
+        ]
+      }
+    }
+  ]
+}

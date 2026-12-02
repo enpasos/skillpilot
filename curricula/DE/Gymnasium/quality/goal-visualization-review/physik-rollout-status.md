@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-12-02T16:41:30.846Z
+Generated: 2026-12-02T17:32:03.501Z
 
 Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 
@@ -24,21 +24,21 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 | Dokumentierte Coverage | 100.0% |
 | Coverage-Gate | bestanden |
 | Release-approved Visualisierungen | 0 |
-| Review-Ledger-Dateien | 112 |
+| Review-Ledger-Dateien | 114 |
 | Offene Provider-Deferred-Ziele | 0 |
 | Offene Quality-Deferred-Ziele | 0 |
 | Offene Provider-Quota-Ziele | 0 |
 | Provider-Quota-blockierte Ledger | 1 |
 | Regulaere unvisualisierte Ziele ohne Deferred-Status | 0 |
-| Verlinkt ohne akzeptierende Review-Entscheidung | 33 |
+| Verlinkt ohne akzeptierende Review-Entscheidung | 31 |
 | Akzeptierende Review-Entscheidung ohne Link | 0 |
 
 ## Linked Review Status
 
 | Status | Count |
 | --- | --- |
-| `accepted` | 91 |
-| `pilot` | 406 |
+| `accepted` | 90 |
+| `pilot` | 407 |
 
 ## Ledger Decisions
 
@@ -52,7 +52,7 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 | `accepted_existing_asset_as_cluster_overview` | 8 |
 | `accepted_existing_asset_metadata_rebound` | 15 |
 | `accepted_existing_asset_unchanged_goal` | 2 |
-| `accepted_pilot` | 385 |
+| `accepted_pilot` | 417 |
 | `accepted_pilot_after_fifth_regeneration` | 1 |
 | `accepted_pilot_after_fresh_ai_review` | 281 |
 | `accepted_pilot_after_fresh_ai_review_correction` | 134 |
@@ -61,7 +61,7 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 | `accepted_pilot_after_provider_limitation_revisit` | 3 |
 | `accepted_pilot_after_provider_quota_retry` | 6 |
 | `accepted_pilot_after_provider_retry` | 3 |
-| `accepted_pilot_after_regeneration` | 226 |
+| `accepted_pilot_after_regeneration` | 258 |
 | `accepted_pilot_after_regeneration_and_owner_review` | 3 |
 | `accepted_pilot_after_second_regeneration` | 24 |
 | `accepted_pilot_after_third_regeneration` | 3 |
@@ -78,7 +78,7 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 
 | Metric | Value |
 | --- | --- |
-| Latest ledger | `curricula/DE/Gymnasium/quality/goal-visualization-review/physik-p3-hessen-physik-sekii-wiederaufnahme-04-after326-20261202.md` |
+| Latest ledger | `curricula/DE/Gymnasium/quality/goal-visualization-review/physik-p3-hessen-physik-sekii-wiederaufnahme-05-after327-20261202.md` |
 | Latest ledger status | `accepted_ai_pilot` |
 | Configured resume file | - |
 | Configured prompt append dir | `tmp/goal-visualization-prompt-appends/physik-batch-073-regeneration-2` |
@@ -149,7 +149,6 @@ Keine Eintraege.
 | `922f32ba-f214-5a82-be5c-1111aca51d4a` | Einen Audio-Licht-Übertragungsversuch funktional umsetzen | `accepted` | - |
 | `f505f039-3f07-5afe-88b8-f02532e9c2f0` | Einen Modellversuch zu optischem Multiplexing entwickeln | `accepted` | - |
 | `e19fccd7-6a35-5c9e-86e1-dcca76481e9c` | Elektrische Dipolfelder mit dem EKG verknüpfen | `pilot` | `deferred_provider_limitation` |
-| `6e79ef4a-2666-5f7a-885c-b175954506f8` | Entropie E05: Einheiten und Bedeutung von S | `pilot` | `deferred_provider_limitation` |
 | `49bb609a-bfb7-5391-9120-f5fc737efb9a` | Exoplanetenkandidaten mit der Transitmethode erklären | `pilot` | `deferred_provider_limitation` |
 | `6dca3b0a-c872-543b-808f-97e855f5fafd` | Exoplanetenkandidaten mit Stern-Radialbewegungen erklären | `pilot` | `deferred_provider_limitation` |
 | `e0004439-ed34-5caf-858a-6107918224eb` | Fallhöhe und Fallzeit in einem Messprotokoll festhalten | `pilot` | - |
@@ -159,7 +158,6 @@ Keine Eintraege.
 | `16b94a12-ecc5-5b5c-85b6-87b4290bebf8` | Halbwertszeit radioaktiver Stoffe deuten | `pilot` | `deferred_provider_limitation` |
 | `25d91cc0-d84c-5522-86b5-fdff73264f08` | Ionisierende Strahlung mit geeigneten Detektoren nachweisen | `pilot` | `deferred_provider_limitation` |
 | `13b338eb-f761-5817-9058-11043b9cb253` | Messwertänderungen pro Zeitintervall bestimmen | `accepted` | - |
-| `c2c3cdc5-3e87-47c4-89fd-4eb2c5c2f2ea` | Mittleres Beschleunigungsmoment bestimmen | `pilot` | - |
 | `f74c691b-0b76-54e0-8fd6-a22211994e0a` | Nuklidschreibweise deuten und Isotope unterscheiden | `pilot` | `deferred_provider_limitation` |
 | `71b51afd-c71b-506f-8128-d6de36b509d1` | Optische Risiken und Lasersicherheit beurteilen | `pilot` | `deferred_provider_limitation` |
 | `b77a7e93-22f9-5722-a4cc-f18a149ab030` | Pfeile für gerichtete Größen lesen und zeichnen | `pilot` | - |
@@ -168,8 +166,10 @@ Keine Eintraege.
 | `8fbae050-c5c9-52b6-9983-2c366e9c8ade` | Saltatorische Signalleitung aus aktiver Regeneration und Membraneigenschaften erklären | `pilot` | `deferred_provider_limitation` |
 | `0dd1e39c-8557-5a4e-b467-caae964fff67` | Solarmodule in Schaltungen experimentell untersuchen | `pilot` | `deferred_provider_limitation` |
 | `69280706-5af6-5788-85b7-93287c2ffe74` | Stern-Endstadien aus Anfangsmasse und Massenverlust prognostizieren | `accepted` | - |
+| `77ab31a9-8961-511c-8637-06e98023d869` | Transistorschaltung selbst aufbauen und untersuchen | `accepted` | - |
+| `d8b2b349-b83a-5225-a180-1afe205750cd` | Transistorstromverstärkung selbst experimentell untersuchen | `accepted` | - |
 
-Weitere 3 Eintraege stehen in der JSON-Begleitdatei.
+Weitere 1 Eintraege stehen in der JSON-Begleitdatei.
 
 ### Accepted Review Without Link
 
