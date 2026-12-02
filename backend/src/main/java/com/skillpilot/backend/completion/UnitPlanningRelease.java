@@ -38,6 +38,10 @@ public record UnitPlanningRelease(int schemaVersion, String revision, String own
             UnitAssessmentContract.PlanningCredit rule) {
         if (blank(ownerUnitId) || blank(ownerRevision) || review == null || blank(review.path())
                 || landscape == null || landscape.getProgramUnits() == null || landscape.getGoalPlacements() == null) return false;
+        // A planning release binds a unit of the old form (the three Gymnasium units). For a unit declared on its
+        // catalog cluster (1 December 2026) reviewed coverage and planning releases are not regulated yet.
+        if (landscape.getGoals() != null && landscape.getGoals().stream()
+                .anyMatch(goal -> goal != null && ownerUnitId.equals(goal.getId()) && goal.getLearningUnit() != null)) return false;
         var owners = landscape.getProgramUnits().stream().filter(unit -> ownerUnitId.equals(unit.getId())).toList();
         if (owners.size() != 1) return false;
         ProgramUnit unit = owners.getFirst();

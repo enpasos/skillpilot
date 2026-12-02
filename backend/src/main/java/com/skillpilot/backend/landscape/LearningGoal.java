@@ -290,4 +290,15 @@ public class LearningGoal {
     public void setExamData(ExamData examData) {
         this.examData = examData;
     }
+
+    /** A cluster of a course landscape that is a learning unit (1 December 2026); null on every other goal. */
+    private CatalogLearningUnit learningUnit;
+
+    public CatalogLearningUnit getLearningUnit() {
+        return learningUnit;
+    }
+
+    public void setLearningUnit(CatalogLearningUnit learningUnit) {
+        this.learningUnit = learningUnit;
+    }
 }

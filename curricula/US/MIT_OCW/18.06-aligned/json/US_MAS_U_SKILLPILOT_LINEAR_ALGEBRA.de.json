@@ -12,1233 +12,6 @@
   "schoolType": "U",
   "learningUnitCoverage": "complete",
   "bilingualCheck": "gate",
-  "programUnits": [
-    {
-      "id": "course",
-      "kind": "learningUnit",
-      "label": "Lineare Algebra",
-      "labelEn": "Linear Algebra",
-      "promise": "Lineare Algebra lernen, von Vektoren und linearen Gleichungssystemen bis zu Eigenwerten, der Singulärwertzerlegung und der schnellen Fourier-Transformation: eine kurze Auffrischung und drei Teile, angelehnt an MIT 18.06, von denen jeder mit seiner Prüfung abschließt.",
-      "promiseEn": "Learn linear algebra from vectors and linear systems to eigenvalues, the singular value decomposition and the fast Fourier transform: a short refresher and three parts aligned with MIT 18.06, each part closed by its exam.",
-      "revision": "2026-11-30-v1",
-      "order": 0
-    },
-    {
-      "id": "u0",
-      "kind": "learningUnit",
-      "label": "Auffrischung: Rechnen mit Vektoren",
-      "labelEn": "Vector arithmetic refresher",
-      "promise": "Komponenten von Vektoren lesen und schreiben, einen Verschiebungsvektor berechnen und Linearkombinationen und Skalarprodukte verwenden.",
-      "promiseEn": "Read and write vector components, compute a displacement, and use linear combinations and dot products.",
-      "revision": "2026-11-27-v2",
-      "parentUnitId": "course",
-      "order": 1
-    },
-    {
-      "id": "part-1",
-      "kind": "learningUnit",
-      "label": "Teil I · Lineare Gleichungssysteme: von der Elimination zu den vier fundamentalen Unterräumen",
-      "labelEn": "Part I · Linear systems, from elimination to the four subspaces",
-      "promise": "Lineare Gleichungssysteme durch Elimination lösen, Matrizen multiplizieren, invertieren und als $A = LU$ und $PA = LU$ zerlegen, mit dem Rang die allgemeine Lösung von $A\\mathbf{x} = \\mathbf{b}$ angeben, Basen und Dimensionen der vier Unterräume bestimmen und diese Fertigkeiten über die Einheiten des Teils hinweg verbinden.",
-      "promiseEn": "Solve linear systems by elimination, multiply, invert and factor matrices as $A = LU$ and $PA = LU$, write the complete solution of $A\\mathbf{x} = \\mathbf{b}$ with the rank, find bases and dimensions of the four subspaces, and combine these skills across the units of the part.",
-      "revision": "2026-11-30-v1",
-      "parentUnitId": "course",
-      "order": 2,
-      "after": [
-        "u0"
-      ]
-    },
-    {
-      "id": "u1",
-      "kind": "learningUnit",
-      "label": "Lineare Gleichungssysteme: Geometrie und Elimination",
-      "labelEn": "Linear systems by geometry and elimination",
-      "promise": "Ein Gleichungssystem als Schnitt und als Linearkombination der Spalten lesen, durch Elimination lösen und seine reellen Lösungen klassifizieren.",
-      "promiseEn": "Read a system as an intersection and as a column combination, solve by elimination, and classify the real solutions.",
-      "revision": "2026-11-30-v1",
-      "parentUnitId": "part-1",
-      "order": 3
-    },
-    {
-      "id": "u2",
-      "kind": "learningUnit",
-      "label": "Matrizenmultiplikation und inverse Matrizen",
-      "labelEn": "Matrix multiplication and inverses",
-      "promise": "Matrizen auf vier Arten und blockweise multiplizieren, die Rechengesetze der Multiplikation anwenden, entscheiden, wann eine quadratische Matrix eine Inverse hat, und sie berechnen.",
-      "promiseEn": "Multiply matrices in four ways and by blocks, use the laws of multiplication, and decide when a square matrix has an inverse and compute it.",
-      "revision": "2026-11-30-v1",
-      "parentUnitId": "part-1",
-      "order": 4,
-      "after": [
-        "u1"
-      ]
-    },
-    {
-      "id": "u3",
-      "kind": "learningUnit",
-      "label": "Zerlegung, Permutationen und Transponierte",
-      "labelEn": "Factorization, permutations and transposes",
-      "promise": "Die Elimination als $A = LU$ und $PA = LU$ schreiben, ihren Aufwand abschätzen und mit Permutationen, Transponierten und symmetrischen Matrizen arbeiten.",
-      "promiseEn": "Write elimination as $A = LU$ and $PA = LU$, estimate its cost, and use permutations, transposes and symmetric matrices.",
-      "revision": "2026-11-30-v1",
-      "parentUnitId": "part-1",
-      "order": 5,
-      "after": [
-        "u2"
-      ]
-    },
-    {
-      "id": "u4",
-      "kind": "learningUnit",
-      "label": "Vektorräume, Spaltenraum und Nullraum",
-      "labelEn": "Vector spaces, column space and nullspace",
-      "promise": "Nichtleere Mengen von Vektoren auf die beiden Bedingungen für einen Unterraum prüfen, den Spaltenraum und den Nullraum einer Matrix bestimmen und mit dem Spaltenraum entscheiden, für welche rechten Seiten $A\\mathbf{x} = \\mathbf{b}$ lösbar ist.",
-      "promiseEn": "Test nonempty sets of vectors for the two requirements of a subspace, build the column space and the nullspace of a matrix, and decide with the column space for which right-hand sides $A\\mathbf{x} = \\mathbf{b}$ is solvable.",
-      "revision": "2026-11-30-v1",
-      "parentUnitId": "part-1",
-      "order": 6,
-      "after": [
-        "u3"
-      ]
-    },
-    {
-      "id": "u5",
-      "kind": "learningUnit",
-      "label": "Lösen von $A\\mathbf{x} = \\mathbf{0}$ und $A\\mathbf{x} = \\mathbf{b}$",
-      "labelEn": "Solving $A\\mathbf{x} = \\mathbf{0}$ and $A\\mathbf{x} = \\mathbf{b}$",
-      "promise": "Pivots, Rang und Basislösungen bestimmen, eine Matrix auf $R$ bringen, die allgemeine Lösung von $A\\mathbf{x} = \\mathbf{b}$ angeben und am Rang ablesen, wie viele Lösungen es gibt.",
-      "promiseEn": "Find pivots, rank and special solutions, reduce a matrix to $R$, write the complete solution of $A\\mathbf{x} = \\mathbf{b}$, and tell from the rank how many solutions there are.",
-      "revision": "2026-11-30-v1",
-      "parentUnitId": "part-1",
-      "order": 7,
-      "after": [
-        "u4"
-      ]
-    },
-    {
-      "id": "u6",
-      "kind": "learningUnit",
-      "label": "Lineare Unabhängigkeit, Basis, Dimension und die vier Unterräume",
-      "labelEn": "Independence, basis, dimension and the four subspaces",
-      "promise": "Entscheiden, ob Vektoren linear unabhängig sind und eine Basis bilden, die Dimension eines Raums bestimmen und Basen und Dimensionen der vier fundamentalen Unterräume einer Matrix finden.",
-      "promiseEn": "Decide whether vectors are independent and form a basis, find the dimension of a space, and find bases and dimensions for the four fundamental subspaces of a matrix.",
-      "revision": "2026-11-30-v1",
-      "parentUnitId": "part-1",
-      "order": 8,
-      "after": [
-        "u5"
-      ]
-    },
-    {
-      "id": "u6b",
-      "kind": "learningUnit",
-      "label": "Räume von Matrizen, Rang eins, Graphen und Netzwerke",
-      "labelEn": "Matrix spaces, rank one, graphs and networks",
-      "promise": "Basen und Dimensionen von Räumen von Matrizen bestimmen, Unterräume schneiden und addieren, Matrizen vom Rang eins als Spalte mal Zeile schreiben und die vier Unterräume der Inzidenzmatrix eines Graphen lesen.",
-      "promiseEn": "Find bases and dimensions of spaces of matrices, intersect and add subspaces, write matrices of rank one as a column times a row, and read the four subspaces of the incidence matrix of a graph.",
-      "revision": "2026-11-30-v1",
-      "parentUnitId": "part-1",
-      "order": 9,
-      "after": [
-        "u6"
-      ]
-    },
-    {
-      "id": "part-2",
-      "kind": "learningUnit",
-      "label": "Teil II · Orthogonalität, Determinanten und Eigenwerte einer Matrix",
-      "labelEn": "Part II · Orthogonality, determinants and the eigenvalues of a matrix",
-      "promise": "Du projizierst auf Unterräume, passt Daten nach der Methode der kleinsten Quadrate an und gewinnst $A = QR$ mit dem Gram-Schmidt-Verfahren. Du berechnest Determinanten und nutzt sie für Inversen und Volumina. Du diagonalisierst eine Matrix, um ihre Potenzen zu bestimmen, und verbindest diese Verfahren über die Einheiten dieses Teils hinweg.",
-      "promiseEn": "Project onto subspaces and fit data by least squares, build $A = QR$ by Gram–Schmidt, compute determinants and use them for inverses and volumes, diagonalize a matrix for its powers, and combine these skills across the units of the part.",
-      "revision": "2026-11-30-v1",
-      "parentUnitId": "course",
-      "order": 10,
-      "after": [
-        "part-1"
-      ]
-    },
-    {
-      "id": "u7",
-      "kind": "learningUnit",
-      "label": "Orthogonalität und Projektionen",
-      "labelEn": "Orthogonality and projections",
-      "promise": "Vektoren und Unterräume auf Orthogonalität prüfen, orthogonale Komplemente bestimmen, über die Invertierbarkeit von $A^{\\mathrm T}A$ entscheiden und mit Normalgleichungen und Projektionsmatrix auf Geraden und Spaltenräume projizieren.",
-      "promiseEn": "Test whether vectors and subspaces are orthogonal, find orthogonal complements, decide when $A^{\\mathrm T}A$ is invertible, and project a vector onto a line or a column space with the normal equations and the projection matrix.",
-      "revision": "2026-11-30-v1",
-      "parentUnitId": "part-2",
-      "order": 11
-    },
-    {
-      "id": "u8",
-      "kind": "learningUnit",
-      "label": "Kleinste Quadrate, orthogonale Matrizen und Gram-Schmidt-Verfahren",
-      "labelEn": "Least squares, orthogonal matrices and Gram–Schmidt",
-      "promise": "Kleinste-Quadrate-Lösungen und Ausgleichsgeraden bestimmen, orthonormale Spalten und orthogonale Matrizen nutzen und mit dem Gram-Schmidt-Verfahren $A = QR$ aufstellen.",
-      "promiseEn": "Find least squares solutions and fit straight lines to data, use orthonormal columns and orthogonal matrices, and build $A = QR$ by the Gram–Schmidt process.",
-      "revision": "2026-11-30-v1",
-      "parentUnitId": "part-2",
-      "order": 12,
-      "after": [
-        "u7"
-      ]
-    },
-    {
-      "id": "u9",
-      "kind": "learningUnit",
-      "label": "Determinanten",
-      "labelEn": "Determinants",
-      "promise": "Determinanten aus ihren Eigenschaften, durch Elimination, mit der Leibniz-Formel und durch Entwicklung nach Kofaktoren berechnen und für $A^{-1}$, die cramersche Regel sowie für Flächeninhalte und Volumina nutzen.",
-      "promiseEn": "Compute determinants from their properties, by elimination, by the big formula and by cofactors, and use them for $A^{-1}$, Cramer's rule, areas and volumes.",
-      "revision": "2026-11-30-v1",
-      "parentUnitId": "part-2",
-      "order": 13,
-      "after": [
-        "u8"
-      ]
-    },
-    {
-      "id": "u10",
-      "kind": "learningUnit",
-      "label": "Eigenwerte und Diagonalisierung",
-      "labelEn": "Eigenvalues and diagonalization",
-      "promise": "Eigenwerte und Eigenvektoren bestimmen, sie mit Spur und Determinante prüfen, eine Matrix als $A = S\\Lambda S^{-1}$ diagonalisieren und damit Matrixpotenzen und Lösungen von Differenzengleichungen berechnen.",
-      "promiseEn": "Find eigenvalues and eigenvectors, check them with the trace and the determinant, diagonalize a matrix as $A = S\\Lambda S^{-1}$, and use it for powers and difference equations.",
-      "revision": "2026-11-30-v1",
-      "parentUnitId": "part-2",
-      "order": 14,
-      "after": [
-        "u9"
-      ]
-    },
-    {
-      "id": "part-3",
-      "kind": "learningUnit",
-      "label": "Teil III · Anwendungen von Eigenwerten, Singulärwertzerlegung und Basiswechsel",
-      "labelEn": "Part III · Eigenvalues at work, the SVD and changes of basis",
-      "promise": "Du löst $d\\mathbf{u}/dt = A\\mathbf{u}$ mit Eigenwerten und bestimmst die stationären Zustände von Markov-Matrizen. Du zerlegst symmetrische Matrizen, prüfst positive Definitheit und bestimmst jordansche Normalformen und Singulärwertzerlegungen. Du stellst lineare Abbildungen in gewählten Basen dar, entwickelst Vektoren und Funktionen in der Fourier-Basis und nutzt dabei die FFT. Du verbindest diese Verfahren über die Einheiten dieses Teils hinweg.",
-      "promiseEn": "Solve $d\\mathbf{u}/dt = A\\mathbf{u}$ and find the steady states of Markov matrices with eigenvalues, factor symmetric matrices and test positive definiteness, find the Jordan form and the singular value decomposition, describe linear transformations in chosen bases, expand vectors and functions in the Fourier basis with the FFT, and combine these skills across the units of the part.",
-      "revision": "2026-11-30-v2",
-      "parentUnitId": "course",
-      "order": 15,
-      "after": [
-        "part-2"
-      ]
-    },
-    {
-      "id": "u11",
-      "kind": "learningUnit",
-      "label": "Differentialgleichungen und Markov-Matrizen",
-      "labelEn": "Differential equations and Markov matrices",
-      "promise": "$d\\mathbf{u}/dt = A\\mathbf{u}$ mithilfe von Eigenwerten und Eigenvektoren und mit $e^{At}$ lösen, das Langzeitverhalten bestimmen, Gleichungen zweiter Ordnung in Systeme überführen und die stationäre Verteilung einer Markov-Matrix bestimmen.",
-      "promiseEn": "Solve $d\\mathbf{u}/dt = A\\mathbf{u}$ with eigenvalues and eigenvectors and with $e^{At}$, tell its long run, turn second-order equations into systems, and find the steady state of a Markov matrix.",
-      "revision": "2026-11-30-v1",
-      "parentUnitId": "part-3",
-      "order": 16
-    },
-    {
-      "id": "u12",
-      "kind": "learningUnit",
-      "label": "Symmetrische und positiv definite Matrizen",
-      "labelEn": "Symmetric and positive definite matrices",
-      "promise": "Die reellen Eigenwerte und orthogonalen Eigenvektoren symmetrischer Matrizen nutzen, diese Matrizen als $A = Q\\Lambda Q^{\\mathrm T}$ darstellen, positive Definitheit prüfen und die Ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$ bestimmen.",
-      "promiseEn": "Use the real eigenvalues and perpendicular eigenvectors of symmetric matrices, factor them as $A = Q\\Lambda Q^{\\mathrm T}$, test positive definiteness, and read the ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$.",
-      "revision": "2026-11-30-v1",
-      "parentUnitId": "part-3",
-      "order": 17,
-      "after": [
-        "u11"
-      ]
-    },
-    {
-      "id": "u13",
-      "kind": "learningUnit",
-      "label": "Ähnliche Matrizen, jordansche Normalform und Singulärwertzerlegung",
-      "labelEn": "Similar matrices, the Jordan form and the SVD",
-      "promise": "Entscheiden, ob zwei Matrizen ähnlich sind, die jordansche Normalform einer kleinen Matrix bestimmen und jede Matrix als $A = U\\Sigma V^{\\mathrm T}$ mit ihren Singulärwerten und Orthonormalbasen ihrer vier Unterräume zerlegen.",
-      "promiseEn": "Decide whether two matrices are similar, find the Jordan form of a small matrix, and factor every matrix as $A = U\\Sigma V^{\\mathrm T}$ with its singular values and orthonormal bases of its four subspaces.",
-      "revision": "2026-11-30-v1",
-      "parentUnitId": "part-3",
-      "order": 18,
-      "after": [
-        "u12"
-      ]
-    },
-    {
-      "id": "u14",
-      "kind": "learningUnit",
-      "label": "Lineare Abbildungen, Basiswechsel, Kompression und Pseudoinverse",
-      "labelEn": "Linear transformations, change of basis, compression and the pseudoinverse",
-      "promise": "Entscheiden, ob eine Abbildung linear ist, ihre Matrix in gewählten Basen und nach einem Basiswechsel bestimmen, ein Signal in einer besser geeigneten Basis komprimieren und Links-, Rechts- und Pseudoinversen von Matrizen bestimmen.",
-      "promiseEn": "Decide whether a transformation is linear, find its matrix in chosen bases and in a new basis, compress a signal in a better basis, and invert matrices with left, right and pseudoinverses.",
-      "revision": "2026-11-30-v1",
-      "parentUnitId": "part-3",
-      "order": 19,
-      "after": [
-        "u13"
-      ]
-    },
-    {
-      "id": "u15",
-      "kind": "learningUnit",
-      "label": "Komplexe Vektoren und Matrizen, Fourier-Reihen und die schnelle Fourier-Transformation",
-      "labelEn": "Complex vectors and matrices, Fourier series and the FFT",
-      "promise": "Mit komplexen Zahlen rechnen, Längen und Skalarprodukte komplexer Vektoren bestimmen, zeigen, dass hermitesche Matrizen reelle Eigenwerte und zu verschiedenen Eigenwerten orthogonale Eigenvektoren haben, eine Funktion durch Projektionen in ihre Fourier-Reihe entwickeln und mithilfe der schnellen Fourier-Transformation schnell mit der Fourier-Matrix multiplizieren.",
-      "promiseEn": "Compute with complex numbers, measure complex vectors, show that Hermitian matrices have real eigenvalues and orthogonal eigenvectors for different eigenvalues, expand a function in its Fourier series by projections, and multiply by the Fourier matrix fast with the FFT.",
-      "revision": "2026-11-30-v2",
-      "parentUnitId": "part-3",
-      "order": 20,
-      "after": [
-        "u14"
-      ]
-    }
-  ],
-  "goalPlacements": [
-    {
-      "goalId": "836fcf37-e661-5eeb-926c-b53ae0227ef4",
-      "unitId": "course",
-      "relation": "own"
-    },
-    {
-      "goalId": "af04325b-61dd-5b5a-a156-27483f60ec4d",
-      "unitId": "u0",
-      "relation": "own"
-    },
-    {
-      "goalId": "b8e742fe-ead8-519e-aa79-847b9fae6c71",
-      "unitId": "u0",
-      "relation": "own"
-    },
-    {
-      "goalId": "9e3c9b4b-15fc-5f23-a093-99740da70dc2",
-      "unitId": "u0",
-      "relation": "own"
-    },
-    {
-      "goalId": "a6c64e79-c903-5d32-ba9e-64d68bcfbbcf",
-      "unitId": "u0",
-      "relation": "own"
-    },
-    {
-      "goalId": "1cec0d1b-48a9-5b39-ad06-698217acab51",
-      "unitId": "u0",
-      "relation": "own"
-    },
-    {
-      "goalId": "4062b43d-e81f-570b-bb2d-cc4268237d25",
-      "unitId": "u0",
-      "relation": "own"
-    },
-    {
-      "goalId": "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd",
-      "unitId": "part-1",
-      "relation": "own"
-    },
-    {
-      "goalId": "9ea5af52-4c5f-5e56-a3d9-63dc1d01ca4d",
-      "unitId": "u1",
-      "relation": "own"
-    },
-    {
-      "goalId": "52d2d088-ed2e-5908-9864-e257918a6c49",
-      "unitId": "u1",
-      "relation": "own"
-    },
-    {
-      "goalId": "8ad8f803-29f0-5f85-a0c0-6edcfa9d9ba3",
-      "unitId": "u1",
-      "relation": "own"
-    },
-    {
-      "goalId": "8c747481-401b-5a5d-aaf7-735e7749a2ec",
-      "unitId": "u1",
-      "relation": "own"
-    },
-    {
-      "goalId": "63f47380-7d68-5310-b020-5a8a8f708d13",
-      "unitId": "u1",
-      "relation": "own"
-    },
-    {
-      "goalId": "de79c37e-0a8c-5035-9c66-6e8a74de795c",
-      "unitId": "u1",
-      "relation": "own"
-    },
-    {
-      "goalId": "66baaa16-632c-5e19-8132-e56b5fa087bc",
-      "unitId": "u1",
-      "relation": "own"
-    },
-    {
-      "goalId": "f6667c63-035d-559c-a1d4-d9232a79e8bd",
-      "unitId": "u1",
-      "relation": "own"
-    },
-    {
-      "goalId": "73fa3e31-7e9d-54a0-988e-dd2500e31546",
-      "unitId": "u1",
-      "relation": "own"
-    },
-    {
-      "goalId": "7fdb7995-b18f-5e6f-9bc2-b20a63181b24",
-      "unitId": "u1",
-      "relation": "own"
-    },
-    {
-      "goalId": "630c42c7-64d5-56eb-9f17-3071cc31cdb9",
-      "unitId": "u1",
-      "relation": "own"
-    },
-    {
-      "goalId": "8fed966a-c47e-544b-8d79-30cad5b12114",
-      "unitId": "u2",
-      "relation": "own"
-    },
-    {
-      "goalId": "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
-      "unitId": "u2",
-      "relation": "own"
-    },
-    {
-      "goalId": "ca5fadbe-bc02-5b8f-93f6-260d282567d6",
-      "unitId": "u2",
-      "relation": "own"
-    },
-    {
-      "goalId": "1e5dd502-17e1-515f-b70a-635c2bbe0f1c",
-      "unitId": "u2",
-      "relation": "own"
-    },
-    {
-      "goalId": "2110ccc4-c980-5557-8ed4-ae8c058f107d",
-      "unitId": "u2",
-      "relation": "own"
-    },
-    {
-      "goalId": "d78472df-ce6a-5946-a9e8-b03ab6f81082",
-      "unitId": "u2",
-      "relation": "own"
-    },
-    {
-      "goalId": "abab02f7-cb47-594a-b28c-ba6186ffbd77",
-      "unitId": "u2",
-      "relation": "own"
-    },
-    {
-      "goalId": "ea1467ac-faf5-5f0e-aaa2-cebefc12c2da",
-      "unitId": "u2",
-      "relation": "own"
-    },
-    {
-      "goalId": "e01d5eea-acd6-578e-b5ff-e801554e125e",
-      "unitId": "u2",
-      "relation": "own"
-    },
-    {
-      "goalId": "ce545069-d669-5883-b64e-020eda904328",
-      "unitId": "u2",
-      "relation": "own"
-    },
-    {
-      "goalId": "6a22806c-baa3-59ac-ad55-229aedc63a4f",
-      "unitId": "u2",
-      "relation": "own"
-    },
-    {
-      "goalId": "efb8c527-a19d-524a-ade5-13ace4319378",
-      "unitId": "u3",
-      "relation": "own"
-    },
-    {
-      "goalId": "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
-      "unitId": "u3",
-      "relation": "own"
-    },
-    {
-      "goalId": "57b00a02-4d1c-5e73-85de-e8ad8a277a84",
-      "unitId": "u3",
-      "relation": "own"
-    },
-    {
-      "goalId": "825f9aad-bc7d-5ebc-a1e2-18dfb2f52089",
-      "unitId": "u3",
-      "relation": "own"
-    },
-    {
-      "goalId": "d9919c53-38d2-5113-82ae-51f599c240d7",
-      "unitId": "u3",
-      "relation": "own"
-    },
-    {
-      "goalId": "1f688a50-a204-52e7-97df-f402b10830e5",
-      "unitId": "u3",
-      "relation": "own"
-    },
-    {
-      "goalId": "8d30c055-e9cc-5242-bf1c-163a5c334e95",
-      "unitId": "u3",
-      "relation": "own"
-    },
-    {
-      "goalId": "eeefb5a0-a3c1-5b74-b040-be4a591c2a99",
-      "unitId": "u3",
-      "relation": "own"
-    },
-    {
-      "goalId": "e239cd87-daf7-5096-bddd-a97544f91fb7",
-      "unitId": "u3",
-      "relation": "own"
-    },
-    {
-      "goalId": "4107ebd2-cf67-527a-87e0-4cb58e816f2a",
-      "unitId": "u3",
-      "relation": "own"
-    },
-    {
-      "goalId": "fe8293ee-9cc5-59d9-af13-26694e631bc8",
-      "unitId": "u3",
-      "relation": "own"
-    },
-    {
-      "goalId": "40f87766-79ee-5bb8-b7b7-d6a5011ea205",
-      "unitId": "u3",
-      "relation": "own"
-    },
-    {
-      "goalId": "3bfdb1c4-957c-542d-a820-f1ccc21f7e67",
-      "unitId": "u4",
-      "relation": "own"
-    },
-    {
-      "goalId": "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
-      "unitId": "u4",
-      "relation": "own"
-    },
-    {
-      "goalId": "5ea8daa5-6479-510d-9c4d-ba48d7635f63",
-      "unitId": "u4",
-      "relation": "own"
-    },
-    {
-      "goalId": "cc4d650f-120b-5e3e-836b-614bf900407a",
-      "unitId": "u4",
-      "relation": "own"
-    },
-    {
-      "goalId": "4e5fa1fa-32ce-5e6d-bbb2-ba53260bb2e2",
-      "unitId": "u4",
-      "relation": "own"
-    },
-    {
-      "goalId": "34155562-0cfc-54e7-b6e4-29b65670497e",
-      "unitId": "u4",
-      "relation": "own"
-    },
-    {
-      "goalId": "84936089-32ee-57eb-ab81-5ddb611ea118",
-      "unitId": "u4",
-      "relation": "own"
-    },
-    {
-      "goalId": "53dae120-324b-59bb-a09b-1f4c3a89fa8e",
-      "unitId": "u4",
-      "relation": "own"
-    },
-    {
-      "goalId": "2a4b09b6-81a9-5554-9792-8f1c8b63d986",
-      "unitId": "u4",
-      "relation": "own"
-    },
-    {
-      "goalId": "833569c5-f126-5f5f-8eca-585be267d1ae",
-      "unitId": "u5",
-      "relation": "own"
-    },
-    {
-      "goalId": "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
-      "unitId": "u5",
-      "relation": "own"
-    },
-    {
-      "goalId": "6cd0f3be-960f-57c8-9385-676b2cae65e9",
-      "unitId": "u5",
-      "relation": "own"
-    },
-    {
-      "goalId": "4e361263-14a5-5100-a819-7607d88a0f1f",
-      "unitId": "u5",
-      "relation": "own"
-    },
-    {
-      "goalId": "0340b3b5-2b1c-5663-86b5-0ae8033eb626",
-      "unitId": "u5",
-      "relation": "own"
-    },
-    {
-      "goalId": "51a51fa2-ecfb-52d2-8e70-32b1fcd9d3ad",
-      "unitId": "u5",
-      "relation": "own"
-    },
-    {
-      "goalId": "3c87ee24-13b8-5a13-993c-99547cc72df8",
-      "unitId": "u5",
-      "relation": "own"
-    },
-    {
-      "goalId": "5667e9bb-18d3-5cb6-9c98-ae57d63ff072",
-      "unitId": "u5",
-      "relation": "own"
-    },
-    {
-      "goalId": "196b0e11-b14d-5576-8efd-97a9ea2411cd",
-      "unitId": "u5",
-      "relation": "own"
-    },
-    {
-      "goalId": "76625d5c-8bae-55cd-b983-743a4f79ef70",
-      "unitId": "u6",
-      "relation": "own"
-    },
-    {
-      "goalId": "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
-      "unitId": "u6",
-      "relation": "own"
-    },
-    {
-      "goalId": "d0f11a75-a3a3-59e8-96ee-25af8818b5a2",
-      "unitId": "u6",
-      "relation": "own"
-    },
-    {
-      "goalId": "5f240566-e802-56df-8a49-cb317cf5b360",
-      "unitId": "u6",
-      "relation": "own"
-    },
-    {
-      "goalId": "69f6c0a5-d2e5-5be5-81ba-f621c47ad040",
-      "unitId": "u6",
-      "relation": "own"
-    },
-    {
-      "goalId": "4913d74a-0d6a-585d-9cfa-156828bd6d0c",
-      "unitId": "u6",
-      "relation": "own"
-    },
-    {
-      "goalId": "eea0eb22-f4bf-5795-becc-3bc6f0a08609",
-      "unitId": "u6",
-      "relation": "own"
-    },
-    {
-      "goalId": "9b60e5d2-d49f-5eaf-81e3-9753b05683f3",
-      "unitId": "u6",
-      "relation": "own"
-    },
-    {
-      "goalId": "8ceef420-8235-525a-9f7c-35ed503b83af",
-      "unitId": "u6",
-      "relation": "own"
-    },
-    {
-      "goalId": "3bd226ed-e0cb-5eb2-876d-c81f2fc46459",
-      "unitId": "u6",
-      "relation": "own"
-    },
-    {
-      "goalId": "ec7fa52b-ea83-5d14-a19b-002887c2d941",
-      "unitId": "u6",
-      "relation": "own"
-    },
-    {
-      "goalId": "3667f9bd-9c24-5db1-9cba-ac13a957bf07",
-      "unitId": "u6",
-      "relation": "own"
-    },
-    {
-      "goalId": "8cd5ba3b-876f-5699-b899-08ebe05468c7",
-      "unitId": "u6b",
-      "relation": "own"
-    },
-    {
-      "goalId": "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
-      "unitId": "u6b",
-      "relation": "own"
-    },
-    {
-      "goalId": "8e60e66d-c9a9-58bd-8e2f-59c75f97cd7c",
-      "unitId": "u6b",
-      "relation": "own"
-    },
-    {
-      "goalId": "42c9307e-3f57-5a10-adb2-056a04d1263d",
-      "unitId": "u6b",
-      "relation": "own"
-    },
-    {
-      "goalId": "4980bdc0-004f-595e-bfec-fd8cc9d04514",
-      "unitId": "u6b",
-      "relation": "own"
-    },
-    {
-      "goalId": "872326b4-4e60-59d5-be6e-7e46dd40c95c",
-      "unitId": "u6b",
-      "relation": "own"
-    },
-    {
-      "goalId": "079e5e62-0525-5a8c-96cb-4c7de9dd08d1",
-      "unitId": "u6b",
-      "relation": "own"
-    },
-    {
-      "goalId": "2ad2e1f8-6779-502d-b6d5-1b7a1e23b93a",
-      "unitId": "u6b",
-      "relation": "own"
-    },
-    {
-      "goalId": "6421bfae-7ab0-5c12-850c-3b45afef9ae2",
-      "unitId": "u6b",
-      "relation": "own"
-    },
-    {
-      "goalId": "8a287839-8c48-5e9c-b536-b4970be02b62",
-      "unitId": "u6b",
-      "relation": "own"
-    },
-    {
-      "goalId": "68515080-0b1c-5a80-9da0-45254a211c8c",
-      "unitId": "part-1",
-      "relation": "own"
-    },
-    {
-      "goalId": "0203cfa6-afc4-5a18-9ca3-362f85c727c1",
-      "unitId": "part-1",
-      "relation": "own"
-    },
-    {
-      "goalId": "dac07628-86fb-5280-8764-a414cc136b59",
-      "unitId": "part-1",
-      "relation": "own"
-    },
-    {
-      "goalId": "49e5c7c3-a2ba-5e7e-ae76-281ec6289c96",
-      "unitId": "part-1",
-      "relation": "own"
-    },
-    {
-      "goalId": "5e762d18-6464-5a7b-8343-f9920622deee",
-      "unitId": "part-1",
-      "relation": "own"
-    },
-    {
-      "goalId": "aafe5810-dc5f-502d-8532-bf36bca29308",
-      "unitId": "part-2",
-      "relation": "own"
-    },
-    {
-      "goalId": "240cfa3d-3900-587c-8069-50ce649f0332",
-      "unitId": "u7",
-      "relation": "own"
-    },
-    {
-      "goalId": "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
-      "unitId": "u7",
-      "relation": "own"
-    },
-    {
-      "goalId": "f1f9d76b-e2fd-52de-9013-2febc372092f",
-      "unitId": "u7",
-      "relation": "own"
-    },
-    {
-      "goalId": "78cd130e-e9fe-5f15-81f9-1291833533fe",
-      "unitId": "u7",
-      "relation": "own"
-    },
-    {
-      "goalId": "bd1ef377-6c4c-5364-afff-c2c8abc1821b",
-      "unitId": "u7",
-      "relation": "own"
-    },
-    {
-      "goalId": "00a19968-f0d5-5e88-9aa1-3593075692ac",
-      "unitId": "u7",
-      "relation": "own"
-    },
-    {
-      "goalId": "f650ceda-a170-571f-9c78-655ab9821d96",
-      "unitId": "u7",
-      "relation": "own"
-    },
-    {
-      "goalId": "9fe43b35-ead9-56c0-b51f-a49955ab9074",
-      "unitId": "u7",
-      "relation": "own"
-    },
-    {
-      "goalId": "96f30cd1-5100-538d-8afb-34ce59bd8221",
-      "unitId": "u7",
-      "relation": "own"
-    },
-    {
-      "goalId": "b2a01485-3059-54eb-aace-5e07ee228706",
-      "unitId": "u7",
-      "relation": "own"
-    },
-    {
-      "goalId": "43b12b49-e80c-5a2c-882f-1286eb030f36",
-      "unitId": "u7",
-      "relation": "own"
-    },
-    {
-      "goalId": "7386c2fa-1430-5f11-acf1-bcdf8f334f97",
-      "unitId": "u7",
-      "relation": "own"
-    },
-    {
-      "goalId": "f5a0b6dd-4f8b-58c4-809d-372ac0566c92",
-      "unitId": "u8",
-      "relation": "own"
-    },
-    {
-      "goalId": "228639dc-0c39-5266-a6ea-7ac250441d83",
-      "unitId": "u8",
-      "relation": "own"
-    },
-    {
-      "goalId": "d02a25f0-ee57-5556-b8f5-815566cbaa6a",
-      "unitId": "u8",
-      "relation": "own"
-    },
-    {
-      "goalId": "e4dd5d90-4f3a-5aac-aa93-63c78a5c4312",
-      "unitId": "u8",
-      "relation": "own"
-    },
-    {
-      "goalId": "d7420c0d-a0b1-547f-aadb-55047cc51350",
-      "unitId": "u8",
-      "relation": "own"
-    },
-    {
-      "goalId": "00c5180c-f41a-5a3e-84fa-65035cc042df",
-      "unitId": "u8",
-      "relation": "own"
-    },
-    {
-      "goalId": "7c59107d-6dfb-596a-9d7c-9532891b36ed",
-      "unitId": "u8",
-      "relation": "own"
-    },
-    {
-      "goalId": "0bee031b-e738-544c-ba16-bd72092058cb",
-      "unitId": "u8",
-      "relation": "own"
-    },
-    {
-      "goalId": "526ab6b8-71d3-51f2-b09e-f6d4fd8d57cb",
-      "unitId": "u8",
-      "relation": "own"
-    },
-    {
-      "goalId": "cc6d81c1-b8d2-511c-8de0-27173501d28f",
-      "unitId": "u8",
-      "relation": "own"
-    },
-    {
-      "goalId": "3b6d84ac-dbfe-5717-a87a-43c196c91789",
-      "unitId": "u9",
-      "relation": "own"
-    },
-    {
-      "goalId": "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
-      "unitId": "u9",
-      "relation": "own"
-    },
-    {
-      "goalId": "7ace2a94-4e1c-5263-bd4e-0fac768a3b93",
-      "unitId": "u9",
-      "relation": "own"
-    },
-    {
-      "goalId": "1a7cb3ab-cee9-5b26-badd-019d7c5b4e85",
-      "unitId": "u9",
-      "relation": "own"
-    },
-    {
-      "goalId": "07bc2b79-f3d8-53ed-b931-e4dda6b2ab34",
-      "unitId": "u9",
-      "relation": "own"
-    },
-    {
-      "goalId": "dbad4786-edc2-5056-a590-97dda2f80606",
-      "unitId": "u9",
-      "relation": "own"
-    },
-    {
-      "goalId": "549c406b-7dfc-547f-b9d7-1aaae650706c",
-      "unitId": "u9",
-      "relation": "own"
-    },
-    {
-      "goalId": "7436cd38-d45c-556a-a5f2-232db16f5dc4",
-      "unitId": "u9",
-      "relation": "own"
-    },
-    {
-      "goalId": "1e83de1e-9574-5e17-8e49-45a9adb7225a",
-      "unitId": "u9",
-      "relation": "own"
-    },
-    {
-      "goalId": "5d38f55f-0b65-5ad1-bc28-dc6579e957f4",
-      "unitId": "u9",
-      "relation": "own"
-    },
-    {
-      "goalId": "5f7d61d8-ac7b-520a-a505-5c808d979e4a",
-      "unitId": "u9",
-      "relation": "own"
-    },
-    {
-      "goalId": "3866d206-17ee-5788-a7a5-f45ab8e304d3",
-      "unitId": "u9",
-      "relation": "own"
-    },
-    {
-      "goalId": "16ac579a-187f-55f4-8d09-eedb0202071b",
-      "unitId": "u10",
-      "relation": "own"
-    },
-    {
-      "goalId": "30cb20ef-76da-5c34-a777-fe936c986660",
-      "unitId": "u10",
-      "relation": "own"
-    },
-    {
-      "goalId": "cfbf5cb9-dcc4-54cd-8c31-07d07ffd7c47",
-      "unitId": "u10",
-      "relation": "own"
-    },
-    {
-      "goalId": "28654f60-be3f-51e6-aeec-0d35aa63bb07",
-      "unitId": "u10",
-      "relation": "own"
-    },
-    {
-      "goalId": "c2fc0019-59a7-5882-872b-7ecb5c5ee124",
-      "unitId": "u10",
-      "relation": "own"
-    },
-    {
-      "goalId": "db28d589-7310-5f4a-8e7e-4c0c5d7e8bbc",
-      "unitId": "u10",
-      "relation": "own"
-    },
-    {
-      "goalId": "c5edbcd4-7568-569a-9981-682d356c0f13",
-      "unitId": "u10",
-      "relation": "own"
-    },
-    {
-      "goalId": "c2835cd9-1fa9-572f-b063-16375517c62b",
-      "unitId": "u10",
-      "relation": "own"
-    },
-    {
-      "goalId": "c4be0896-3ff0-5d8e-b851-c8146ff8435c",
-      "unitId": "u10",
-      "relation": "own"
-    },
-    {
-      "goalId": "9810f6c6-0741-5fbe-bcc3-d1a6a65dfda8",
-      "unitId": "u10",
-      "relation": "own"
-    },
-    {
-      "goalId": "e4864811-df32-5cfd-ae45-ce4290669668",
-      "unitId": "u10",
-      "relation": "own"
-    },
-    {
-      "goalId": "dc55633a-5072-5bd5-9984-92e5af51e151",
-      "unitId": "u10",
-      "relation": "own"
-    },
-    {
-      "goalId": "8a01847e-f45a-511a-941d-0f4b0845a062",
-      "unitId": "part-2",
-      "relation": "own"
-    },
-    {
-      "goalId": "b0ec5a72-7a25-5d9f-892f-57c9499ec60a",
-      "unitId": "part-2",
-      "relation": "own"
-    },
-    {
-      "goalId": "04845c0d-90f1-5270-bc21-0f587ff2a5e8",
-      "unitId": "part-2",
-      "relation": "own"
-    },
-    {
-      "goalId": "e9674962-7676-5ad5-8b8e-cb2d3d6e3515",
-      "unitId": "part-2",
-      "relation": "own"
-    },
-    {
-      "goalId": "c3df8826-ed1e-536f-8acb-f8ec6edba79b",
-      "unitId": "part-2",
-      "relation": "own"
-    },
-    {
-      "goalId": "40278126-380a-503d-b33d-69461ef8415b",
-      "unitId": "part-3",
-      "relation": "own"
-    },
-    {
-      "goalId": "7a332ed0-d3dd-5ae7-85be-fb5ec682ebb4",
-      "unitId": "u11",
-      "relation": "own"
-    },
-    {
-      "goalId": "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
-      "unitId": "u11",
-      "relation": "own"
-    },
-    {
-      "goalId": "c8f5b75c-f131-59d1-9ab7-19293ceb0310",
-      "unitId": "u11",
-      "relation": "own"
-    },
-    {
-      "goalId": "4e903d7a-e396-59e6-9de0-4f45f1349fdd",
-      "unitId": "u11",
-      "relation": "own"
-    },
-    {
-      "goalId": "350ff224-daf5-5e61-89ca-733917cf3659",
-      "unitId": "u11",
-      "relation": "own"
-    },
-    {
-      "goalId": "570b3dce-c660-5ec6-8304-1440db235f70",
-      "unitId": "u11",
-      "relation": "own"
-    },
-    {
-      "goalId": "f9aa65c8-7221-53d4-b9be-56419fe71eb1",
-      "unitId": "u11",
-      "relation": "own"
-    },
-    {
-      "goalId": "896288ff-75d7-56f3-a0a6-274308d202e8",
-      "unitId": "u11",
-      "relation": "own"
-    },
-    {
-      "goalId": "aeb49944-3b5a-558a-a916-d506c21328b3",
-      "unitId": "u11",
-      "relation": "own"
-    },
-    {
-      "goalId": "5077499c-17df-5205-b359-5e1e6a134ad0",
-      "unitId": "u11",
-      "relation": "own"
-    },
-    {
-      "goalId": "5c70281e-849f-5de3-8fc0-40d147dfd401",
-      "unitId": "u12",
-      "relation": "own"
-    },
-    {
-      "goalId": "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
-      "unitId": "u12",
-      "relation": "own"
-    },
-    {
-      "goalId": "68878913-a88e-5ff2-84ff-290d47629067",
-      "unitId": "u12",
-      "relation": "own"
-    },
-    {
-      "goalId": "4603a52f-da4a-5b04-8282-0131cc1ee23c",
-      "unitId": "u12",
-      "relation": "own"
-    },
-    {
-      "goalId": "567c2eec-eb0e-5824-ac06-7fe3a681994f",
-      "unitId": "u12",
-      "relation": "own"
-    },
-    {
-      "goalId": "3a806116-f7ac-5dee-943b-7588ba9d3b59",
-      "unitId": "u12",
-      "relation": "own"
-    },
-    {
-      "goalId": "1d5f1c02-2307-5230-b051-66083360d465",
-      "unitId": "u12",
-      "relation": "own"
-    },
-    {
-      "goalId": "7b43e078-6683-5ea0-aed2-a3f33716de5a",
-      "unitId": "u12",
-      "relation": "own"
-    },
-    {
-      "goalId": "77427ccb-fa2f-552d-901e-15dca1d52b75",
-      "unitId": "u12",
-      "relation": "own"
-    },
-    {
-      "goalId": "c0396e43-fc98-54fa-9cae-db710d1923c2",
-      "unitId": "u13",
-      "relation": "own"
-    },
-    {
-      "goalId": "f68f1b8d-60e7-555a-bb34-580c7b49fd15",
-      "unitId": "u13",
-      "relation": "own"
-    },
-    {
-      "goalId": "9e355811-8844-5b31-a4a7-f79d88dadf5b",
-      "unitId": "u13",
-      "relation": "own"
-    },
-    {
-      "goalId": "dc750adf-de41-529b-8eb0-cd96d85253dc",
-      "unitId": "u13",
-      "relation": "own"
-    },
-    {
-      "goalId": "099771da-10b1-57e1-9948-019c9341be2f",
-      "unitId": "u13",
-      "relation": "own"
-    },
-    {
-      "goalId": "25e08572-e74b-5d14-8ee4-4cc42cef1547",
-      "unitId": "u13",
-      "relation": "own"
-    },
-    {
-      "goalId": "273e31a9-c8e3-529c-b9c7-52e720e8de22",
-      "unitId": "u13",
-      "relation": "own"
-    },
-    {
-      "goalId": "639d7398-0e7c-525d-97da-e382fa58b3be",
-      "unitId": "u13",
-      "relation": "own"
-    },
-    {
-      "goalId": "a820156e-ce66-5bcd-bca7-90f93e55809d",
-      "unitId": "u14",
-      "relation": "own"
-    },
-    {
-      "goalId": "9d5cda6e-e53f-59ae-887e-256de2f51f11",
-      "unitId": "u14",
-      "relation": "own"
-    },
-    {
-      "goalId": "c867d5d7-2d00-5a4d-88b7-eea861922b90",
-      "unitId": "u14",
-      "relation": "own"
-    },
-    {
-      "goalId": "ba4e43fb-ca69-545c-b20d-5821e155e99c",
-      "unitId": "u14",
-      "relation": "own"
-    },
-    {
-      "goalId": "db914576-de93-5738-8ed8-6667026976fe",
-      "unitId": "u14",
-      "relation": "own"
-    },
-    {
-      "goalId": "4ed1678a-bca3-59e1-931a-6d1588057100",
-      "unitId": "u14",
-      "relation": "own"
-    },
-    {
-      "goalId": "dc67c3b4-cfb4-5534-b813-88d34efac40e",
-      "unitId": "u14",
-      "relation": "own"
-    },
-    {
-      "goalId": "d564d0c9-d7d2-5b40-b48d-30d7abe252e1",
-      "unitId": "u15",
-      "relation": "own"
-    },
-    {
-      "goalId": "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1",
-      "unitId": "u15",
-      "relation": "own"
-    },
-    {
-      "goalId": "382c60b6-1f7e-51ce-b7d8-b999fd4288c2",
-      "unitId": "u15",
-      "relation": "own"
-    },
-    {
-      "goalId": "e67f23d0-1071-54cc-a792-6183efdd54db",
-      "unitId": "u15",
-      "relation": "own"
-    },
-    {
-      "goalId": "4162f580-d1b3-5818-9123-099029c9750e",
-      "unitId": "u15",
-      "relation": "own"
-    },
-    {
-      "goalId": "ac1720f0-c992-592b-83d2-79caf49217d8",
-      "unitId": "u15",
-      "relation": "own"
-    },
-    {
-      "goalId": "20884d6a-05a0-536f-9ed2-dd489c04d09b",
-      "unitId": "u15",
-      "relation": "own"
-    },
-    {
-      "goalId": "0d691091-ec60-5c82-9bab-c3906732c3cd",
-      "unitId": "u15",
-      "relation": "own"
-    },
-    {
-      "goalId": "bbf2c263-b70b-5be2-8cf5-c1f0d3657512",
-      "unitId": "u15",
-      "relation": "own"
-    },
-    {
-      "goalId": "d2985512-5931-5a9b-a456-06c60181f95e",
-      "unitId": "u15",
-      "relation": "own"
-    },
-    {
-      "goalId": "70d01dae-c0de-55d5-bd77-c2a2d77120ca",
-      "unitId": "part-3",
-      "relation": "own"
-    },
-    {
-      "goalId": "d2e4d5bd-9885-594f-9668-14a93ce7a592",
-      "unitId": "part-3",
-      "relation": "own"
-    },
-    {
-      "goalId": "ae0c2615-ca17-54bd-911f-55202d1046d8",
-      "unitId": "part-3",
-      "relation": "own"
-    },
-    {
-      "goalId": "ed84a79b-571a-50e2-980d-76dde86df192",
-      "unitId": "part-3",
-      "relation": "own"
-    },
-    {
-      "goalId": "ceabf136-8405-54d0-86e6-3e44b5e995fb",
-      "unitId": "part-3",
-      "relation": "own"
-    }
-  ],
   "goals": [
     {
       "id": "a8a56fa9-3f55-57fc-ab16-963750ebce0e",
@@ -1254,6 +27,11 @@
       "tags": [
         "root"
       ],
+      "learningUnit": {
+        "promise": "Lineare Algebra lernen, von Vektoren und linearen Gleichungssystemen bis zu Eigenwerten, der Singulärwertzerlegung und der schnellen Fourier-Transformation: eine kurze Auffrischung und drei Teile, angelehnt an MIT 18.06, von denen jeder mit seiner Prüfung abschließt.",
+        "promiseEn": "Learn linear algebra from vectors and linear systems to eigenvalues, the singular value decomposition and the fast Fourier transform: a short refresher and three parts aligned with MIT 18.06, each part closed by its exam.",
+        "revision": "2026-11-30-v1"
+      },
       "contains": [
         "836fcf37-e661-5eeb-926c-b53ae0227ef4",
         "0910a75b-c873-5463-9b31-4c2a291b3dba",
@@ -1379,6 +157,11 @@
       "semanticKind": "programStructure",
       "weight": 1,
       "tags": [],
+      "learningUnit": {
+        "promise": "Komponenten von Vektoren lesen und schreiben, einen Verschiebungsvektor berechnen und Linearkombinationen und Skalarprodukte verwenden.",
+        "promiseEn": "Read and write vector components, compute a displacement, and use linear combinations and dot products.",
+        "revision": "2026-11-27-v2"
+      },
       "contains": [
         "af04325b-61dd-5b5a-a156-27483f60ec4d",
         "b8e742fe-ead8-519e-aa79-847b9fae6c71",
@@ -1824,6 +607,14 @@
       "semanticKind": "programStructure",
       "weight": 1,
       "tags": [],
+      "learningUnit": {
+        "promise": "Lineare Gleichungssysteme durch Elimination lösen, Matrizen multiplizieren, invertieren und als $A = LU$ und $PA = LU$ zerlegen, mit dem Rang die allgemeine Lösung von $A\\mathbf{x} = \\mathbf{b}$ angeben, Basen und Dimensionen der vier Unterräume bestimmen und diese Fertigkeiten über die Einheiten des Teils hinweg verbinden.",
+        "promiseEn": "Solve linear systems by elimination, multiply, invert and factor matrices as $A = LU$ and $PA = LU$, write the complete solution of $A\\mathbf{x} = \\mathbf{b}$ with the rank, find bases and dimensions of the four subspaces, and combine these skills across the units of the part.",
+        "revision": "2026-11-30-v1",
+        "after": [
+          "0910a75b-c873-5463-9b31-4c2a291b3dba"
+        ]
+      },
       "contains": [
         "d2cb1af4-0945-5ff1-a568-7b58aa23e9bd",
         "7306eed2-7efa-5f27-a91f-af2443aa26ca",
@@ -1919,6 +710,11 @@
       "semanticKind": "programStructure",
       "weight": 1,
       "tags": [],
+      "learningUnit": {
+        "promise": "Ein Gleichungssystem als Schnitt und als Linearkombination der Spalten lesen, durch Elimination lösen und seine reellen Lösungen klassifizieren.",
+        "promiseEn": "Read a system as an intersection and as a column combination, solve by elimination, and classify the real solutions.",
+        "revision": "2026-11-30-v1"
+      },
       "contains": [
         "9ea5af52-4c5f-5e56-a3d9-63dc1d01ca4d",
         "52d2d088-ed2e-5908-9864-e257918a6c49",
@@ -3026,6 +1822,14 @@
       "semanticKind": "programStructure",
       "weight": 1,
       "tags": [],
+      "learningUnit": {
+        "promise": "Matrizen auf vier Arten und blockweise multiplizieren, die Rechengesetze der Multiplikation anwenden, entscheiden, wann eine quadratische Matrix eine Inverse hat, und sie berechnen.",
+        "promiseEn": "Multiply matrices in four ways and by blocks, use the laws of multiplication, and decide when a square matrix has an inverse and compute it.",
+        "revision": "2026-11-30-v1",
+        "after": [
+          "7306eed2-7efa-5f27-a91f-af2443aa26ca"
+        ]
+      },
       "contains": [
         "8fed966a-c47e-544b-8d79-30cad5b12114",
         "ce200b4c-a5b2-5f46-a0fb-fea12cd4f131",
@@ -4048,6 +2852,14 @@
       "semanticKind": "programStructure",
       "weight": 1,
       "tags": [],
+      "learningUnit": {
+        "promise": "Die Elimination als $A = LU$ und $PA = LU$ schreiben, ihren Aufwand abschätzen und mit Permutationen, Transponierten und symmetrischen Matrizen arbeiten.",
+        "promiseEn": "Write elimination as $A = LU$ and $PA = LU$, estimate its cost, and use permutations, transposes and symmetric matrices.",
+        "revision": "2026-11-30-v1",
+        "after": [
+          "d0e61447-a6e7-5baa-b0a4-9265bbaee0e1"
+        ]
+      },
       "contains": [
         "efb8c527-a19d-524a-ade5-13ace4319378",
         "03fb084e-c18a-5e0d-8de7-8f05f5bdedfd",
@@ -5272,6 +4084,14 @@
       "semanticKind": "programStructure",
       "weight": 1,
       "tags": [],
+      "learningUnit": {
+        "promise": "Nichtleere Mengen von Vektoren auf die beiden Bedingungen für einen Unterraum prüfen, den Spaltenraum und den Nullraum einer Matrix bestimmen und mit dem Spaltenraum entscheiden, für welche rechten Seiten $A\\mathbf{x} = \\mathbf{b}$ lösbar ist.",
+        "promiseEn": "Test nonempty sets of vectors for the two requirements of a subspace, build the column space and the nullspace of a matrix, and decide with the column space for which right-hand sides $A\\mathbf{x} = \\mathbf{b}$ is solvable.",
+        "revision": "2026-11-30-v1",
+        "after": [
+          "684be705-e7a9-58bb-9922-03def1d1e305"
+        ]
+      },
       "contains": [
         "3bfdb1c4-957c-542d-a820-f1ccc21f7e67",
         "f3abbc29-3de1-530a-be7a-1c32c3c41c5d",
@@ -6169,6 +4989,14 @@
       "semanticKind": "programStructure",
       "weight": 1,
       "tags": [],
+      "learningUnit": {
+        "promise": "Pivots, Rang und Basislösungen bestimmen, eine Matrix auf $R$ bringen, die allgemeine Lösung von $A\\mathbf{x} = \\mathbf{b}$ angeben und am Rang ablesen, wie viele Lösungen es gibt.",
+        "promiseEn": "Find pivots, rank and special solutions, reduce a matrix to $R$, write the complete solution of $A\\mathbf{x} = \\mathbf{b}$, and tell from the rank how many solutions there are.",
+        "revision": "2026-11-30-v1",
+        "after": [
+          "93c6400b-bb83-5885-b7cb-648f5ca0e365"
+        ]
+      },
       "contains": [
         "833569c5-f126-5f5f-8eca-585be267d1ae",
         "a3faa9ea-7ee2-59cb-9071-8ce11758795a",
@@ -7128,6 +5956,14 @@
       "semanticKind": "programStructure",
       "weight": 1,
       "tags": [],
+      "learningUnit": {
+        "promise": "Entscheiden, ob Vektoren linear unabhängig sind und eine Basis bilden, die Dimension eines Raums bestimmen und Basen und Dimensionen der vier fundamentalen Unterräume einer Matrix finden.",
+        "promiseEn": "Decide whether vectors are independent and form a basis, find the dimension of a space, and find bases and dimensions for the four fundamental subspaces of a matrix.",
+        "revision": "2026-11-30-v1",
+        "after": [
+          "c4de9da1-bca0-535c-b913-8aa95bbe4f3c"
+        ]
+      },
       "contains": [
         "76625d5c-8bae-55cd-b983-743a4f79ef70",
         "0d15a74e-b8ec-5613-8f6d-371e9ef7229a",
@@ -8512,6 +7348,14 @@
       "semanticKind": "programStructure",
       "weight": 1,
       "tags": [],
+      "learningUnit": {
+        "promise": "Basen und Dimensionen von Räumen von Matrizen bestimmen, Unterräume schneiden und addieren, Matrizen vom Rang eins als Spalte mal Zeile schreiben und die vier Unterräume der Inzidenzmatrix eines Graphen lesen.",
+        "promiseEn": "Find bases and dimensions of spaces of matrices, intersect and add subspaces, write matrices of rank one as a column times a row, and read the four subspaces of the incidence matrix of a graph.",
+        "revision": "2026-11-30-v1",
+        "after": [
+          "e96ffbb9-7d54-5276-b036-addc69c6d974"
+        ]
+      },
       "contains": [
         "8cd5ba3b-876f-5699-b899-08ebe05468c7",
         "cec1a2a8-326a-542f-b2a4-ca2f89ba1cc4",
@@ -10039,6 +8883,14 @@
       "semanticKind": "programStructure",
       "weight": 1,
       "tags": [],
+      "learningUnit": {
+        "promise": "Du projizierst auf Unterräume, passt Daten nach der Methode der kleinsten Quadrate an und gewinnst $A = QR$ mit dem Gram-Schmidt-Verfahren. Du berechnest Determinanten und nutzt sie für Inversen und Volumina. Du diagonalisierst eine Matrix, um ihre Potenzen zu bestimmen, und verbindest diese Verfahren über die Einheiten dieses Teils hinweg.",
+        "promiseEn": "Project onto subspaces and fit data by least squares, build $A = QR$ by Gram–Schmidt, compute determinants and use them for inverses and volumes, diagonalize a matrix for its powers, and combine these skills across the units of the part.",
+        "revision": "2026-11-30-v1",
+        "after": [
+          "93009908-73e0-50ad-823b-4ba5ed0d465c"
+        ]
+      },
       "contains": [
         "aafe5810-dc5f-502d-8532-bf36bca29308",
         "073299b6-59a3-596e-83b0-338a771d4480",
@@ -10131,6 +8983,11 @@
       "semanticKind": "programStructure",
       "weight": 1,
       "tags": [],
+      "learningUnit": {
+        "promise": "Vektoren und Unterräume auf Orthogonalität prüfen, orthogonale Komplemente bestimmen, über die Invertierbarkeit von $A^{\\mathrm T}A$ entscheiden und mit Normalgleichungen und Projektionsmatrix auf Geraden und Spaltenräume projizieren.",
+        "promiseEn": "Test whether vectors and subspaces are orthogonal, find orthogonal complements, decide when $A^{\\mathrm T}A$ is invertible, and project a vector onto a line or a column space with the normal equations and the projection matrix.",
+        "revision": "2026-11-30-v1"
+      },
       "contains": [
         "240cfa3d-3900-587c-8069-50ce649f0332",
         "8414a743-eefe-5e8e-bec3-87cf1d3837a9",
@@ -11286,6 +10143,14 @@
       "semanticKind": "programStructure",
       "weight": 1,
       "tags": [],
+      "learningUnit": {
+        "promise": "Kleinste-Quadrate-Lösungen und Ausgleichsgeraden bestimmen, orthonormale Spalten und orthogonale Matrizen nutzen und mit dem Gram-Schmidt-Verfahren $A = QR$ aufstellen.",
+        "promiseEn": "Find least squares solutions and fit straight lines to data, use orthonormal columns and orthogonal matrices, and build $A = QR$ by the Gram–Schmidt process.",
+        "revision": "2026-11-30-v1",
+        "after": [
+          "073299b6-59a3-596e-83b0-338a771d4480"
+        ]
+      },
       "contains": [
         "f5a0b6dd-4f8b-58c4-809d-372ac0566c92",
         "228639dc-0c39-5266-a6ea-7ac250441d83",
@@ -12481,6 +11346,14 @@
       "semanticKind": "programStructure",
       "weight": 1,
       "tags": [],
+      "learningUnit": {
+        "promise": "Determinanten aus ihren Eigenschaften, durch Elimination, mit der Leibniz-Formel und durch Entwicklung nach Kofaktoren berechnen und für $A^{-1}$, die cramersche Regel sowie für Flächeninhalte und Volumina nutzen.",
+        "promiseEn": "Compute determinants from their properties, by elimination, by the big formula and by cofactors, and use them for $A^{-1}$, Cramer's rule, areas and volumes.",
+        "revision": "2026-11-30-v1",
+        "after": [
+          "454f042d-d860-5ce6-bce2-c7883585301e"
+        ]
+      },
       "contains": [
         "3b6d84ac-dbfe-5717-a87a-43c196c91789",
         "e4f0e97e-8167-5dc2-8d9f-8a1fb47e8084",
@@ -13879,6 +12752,14 @@
       "semanticKind": "programStructure",
       "weight": 1,
       "tags": [],
+      "learningUnit": {
+        "promise": "Eigenwerte und Eigenvektoren bestimmen, sie mit Spur und Determinante prüfen, eine Matrix als $A = S\\Lambda S^{-1}$ diagonalisieren und damit Matrixpotenzen und Lösungen von Differenzengleichungen berechnen.",
+        "promiseEn": "Find eigenvalues and eigenvectors, check them with the trace and the determinant, diagonalize a matrix as $A = S\\Lambda S^{-1}$, and use it for powers and difference equations.",
+        "revision": "2026-11-30-v1",
+        "after": [
+          "d59125b9-4788-55fd-9835-8b60fa0c25e4"
+        ]
+      },
       "contains": [
         "16ac579a-187f-55f4-8d09-eedb0202071b",
         "30cb20ef-76da-5c34-a777-fe936c986660",
@@ -15744,6 +14625,14 @@
       "semanticKind": "programStructure",
       "weight": 1,
       "tags": [],
+      "learningUnit": {
+        "promise": "Du löst $d\\mathbf{u}/dt = A\\mathbf{u}$ mit Eigenwerten und bestimmst die stationären Zustände von Markov-Matrizen. Du zerlegst symmetrische Matrizen, prüfst positive Definitheit und bestimmst jordansche Normalformen und Singulärwertzerlegungen. Du stellst lineare Abbildungen in gewählten Basen dar, entwickelst Vektoren und Funktionen in der Fourier-Basis und nutzt dabei die FFT. Du verbindest diese Verfahren über die Einheiten dieses Teils hinweg.",
+        "promiseEn": "Solve $d\\mathbf{u}/dt = A\\mathbf{u}$ and find the steady states of Markov matrices with eigenvalues, factor symmetric matrices and test positive definiteness, find the Jordan form and the singular value decomposition, describe linear transformations in chosen bases, expand vectors and functions in the Fourier basis with the FFT, and combine these skills across the units of the part.",
+        "revision": "2026-11-30-v2",
+        "after": [
+          "d2bba998-03f4-50f0-a566-f72539b4453d"
+        ]
+      },
       "contains": [
         "40278126-380a-503d-b33d-69461ef8415b",
         "59134b59-0941-5d10-b1be-d343c6ba8b77",
@@ -15837,6 +14726,11 @@
       "semanticKind": "programStructure",
       "weight": 1,
       "tags": [],
+      "learningUnit": {
+        "promise": "$d\\mathbf{u}/dt = A\\mathbf{u}$ mithilfe von Eigenwerten und Eigenvektoren und mit $e^{At}$ lösen, das Langzeitverhalten bestimmen, Gleichungen zweiter Ordnung in Systeme überführen und die stationäre Verteilung einer Markov-Matrix bestimmen.",
+        "promiseEn": "Solve $d\\mathbf{u}/dt = A\\mathbf{u}$ with eigenvalues and eigenvectors and with $e^{At}$, tell its long run, turn second-order equations into systems, and find the steady state of a Markov matrix.",
+        "revision": "2026-11-30-v1"
+      },
       "contains": [
         "7a332ed0-d3dd-5ae7-85be-fb5ec682ebb4",
         "afffbbf4-e144-5585-a4d7-1ad9d4d094be",
@@ -17081,6 +15975,14 @@
       "semanticKind": "programStructure",
       "weight": 1,
       "tags": [],
+      "learningUnit": {
+        "promise": "Die reellen Eigenwerte und orthogonalen Eigenvektoren symmetrischer Matrizen nutzen, diese Matrizen als $A = Q\\Lambda Q^{\\mathrm T}$ darstellen, positive Definitheit prüfen und die Ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$ bestimmen.",
+        "promiseEn": "Use the real eigenvalues and perpendicular eigenvectors of symmetric matrices, factor them as $A = Q\\Lambda Q^{\\mathrm T}$, test positive definiteness, and read the ellipse $\\mathbf{x}^{\\mathrm T}A\\mathbf{x} = 1$.",
+        "revision": "2026-11-30-v1",
+        "after": [
+          "59134b59-0941-5d10-b1be-d343c6ba8b77"
+        ]
+      },
       "contains": [
         "5c70281e-849f-5de3-8fc0-40d147dfd401",
         "afbf9b2c-c56e-5af4-aaef-b10a43e6e4d9",
@@ -18273,6 +17175,14 @@
       "semanticKind": "programStructure",
       "weight": 1,
       "tags": [],
+      "learningUnit": {
+        "promise": "Entscheiden, ob zwei Matrizen ähnlich sind, die jordansche Normalform einer kleinen Matrix bestimmen und jede Matrix als $A = U\\Sigma V^{\\mathrm T}$ mit ihren Singulärwerten und Orthonormalbasen ihrer vier Unterräume zerlegen.",
+        "promiseEn": "Decide whether two matrices are similar, find the Jordan form of a small matrix, and factor every matrix as $A = U\\Sigma V^{\\mathrm T}$ with its singular values and orthonormal bases of its four subspaces.",
+        "revision": "2026-11-30-v1",
+        "after": [
+          "b2960393-9679-56e7-8803-3d3056010a51"
+        ]
+      },
       "contains": [
         "c0396e43-fc98-54fa-9cae-db710d1923c2",
         "f68f1b8d-60e7-555a-bb34-580c7b49fd15",
@@ -19292,6 +18202,14 @@
       "semanticKind": "programStructure",
       "weight": 1,
       "tags": [],
+      "learningUnit": {
+        "promise": "Entscheiden, ob eine Abbildung linear ist, ihre Matrix in gewählten Basen und nach einem Basiswechsel bestimmen, ein Signal in einer besser geeigneten Basis komprimieren und Links-, Rechts- und Pseudoinversen von Matrizen bestimmen.",
+        "promiseEn": "Decide whether a transformation is linear, find its matrix in chosen bases and in a new basis, compress a signal in a better basis, and invert matrices with left, right and pseudoinverses.",
+        "revision": "2026-11-30-v1",
+        "after": [
+          "37a275b6-7e31-5396-9e53-fe45ab88edc7"
+        ]
+      },
       "contains": [
         "a820156e-ce66-5bcd-bca7-90f93e55809d",
         "9d5cda6e-e53f-59ae-887e-256de2f51f11",
@@ -20520,14 +19438,22 @@
       "id": "864ba1c6-4412-5295-a85c-6e57f4e05006",
       "dimensionTags": { "phase": "Module" },
       "shortKey": "linear-algebra-u15",
-      "title": "U15 · Komplexe Vektoren und Matrizen, Fourier-Reihen und die FFT",
-      "titleEn": "U15 · Complex vectors and matrices, Fourier series and the FFT",
+      "title": "U15 · Komplexe Vektoren und Matrizen, Fourier-Reihen und die schnelle Fourier-Transformation",
+      "titleEn": "U15 · Complex vectors and matrices, Fourier series and the fast Fourier transform",
       "description": "Mit komplexen Zahlen rechnen, Längen und Skalarprodukte komplexer Vektoren bestimmen und unitäre Matrizen verwenden. Zeigen, dass hermitesche Matrizen reelle Eigenwerte und zu verschiedenen Eigenwerten orthogonale Eigenvektoren haben. Eine Funktion durch Projektionen in ihre Fourier-Reihe entwickeln, die Fourier-Matrix und ihre Inverse aufstellen und die Multiplikation mit der Fourier-Matrix durch die schnelle Fourier-Transformation beschleunigen.",
       "descriptionEn": "Compute with complex numbers, find lengths and inner products of complex vectors with unitary matrices, show that Hermitian matrices have real eigenvalues and orthogonal eigenvectors for different eigenvalues, expand a function in its Fourier series by projections, build the Fourier matrix with its inverse, and multiply by it fast with the fast Fourier transform.",
       "type": "cluster",
       "semanticKind": "programStructure",
       "weight": 1,
       "tags": [],
+      "learningUnit": {
+        "promise": "Mit komplexen Zahlen rechnen, Längen und Skalarprodukte komplexer Vektoren bestimmen, zeigen, dass hermitesche Matrizen reelle Eigenwerte und zu verschiedenen Eigenwerten orthogonale Eigenvektoren haben, eine Funktion durch Projektionen in ihre Fourier-Reihe entwickeln und mithilfe der schnellen Fourier-Transformation schnell mit der Fourier-Matrix multiplizieren.",
+        "promiseEn": "Compute with complex numbers, measure complex vectors, show that Hermitian matrices have real eigenvalues and orthogonal eigenvectors for different eigenvalues, expand a function in its Fourier series by projections, and multiply by the Fourier matrix fast with the FFT.",
+        "revision": "2026-11-30-v2",
+        "after": [
+          "e55e49e3-f9de-5fe1-8461-81012eaeb083"
+        ]
+      },
       "contains": [
         "d564d0c9-d7d2-5b40-b48d-30d7abe252e1",
         "136d1ba1-e1d8-5b49-bfd5-e7fc9dcd90f1",

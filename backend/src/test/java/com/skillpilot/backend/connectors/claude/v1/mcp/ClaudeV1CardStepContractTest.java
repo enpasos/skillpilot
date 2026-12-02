@@ -244,6 +244,27 @@ class ClaudeV1CardStepContractTest {
         verify(coachToolFacade, never()).setActiveGoal(any(), any());
     }
 
+    /**
+     * A batch issued before 1 December 2026 names its unit by the computed card scope of the frozen table; its answers
+     * are read under that scope, and the grading capability minted now carries the unit's cluster.
+     */
+    @Test
+    void anAnsweredBatchUnderAComputedCardScopeGetsAGradingCapabilityForTheCluster() throws Exception {
+        String computedScope = "f30aa6d3-7665-3b2e-bb2e-492fffaf7246"; // U1 of the Linear Algebra course
+        String cluster = "7306eed2-7efa-5f27-a91f-af2443aa26ca";
+        String batch = capabilityService.mintRecallBatchCapability(
+                connectionId, DECK, CARDS, CARDS.size(), STATE_VERSION, issuedAt, computedScope);
+        when(coachToolFacade.getVerifiedRecallAnswersBatch(eq(learnerId), eq("de"),
+                any(VerifiedRecallBatchAnswerRequest.class), eq(computedScope)))
+                .thenReturn(new VerifiedRecallBatchAnswerResponse("untrusted", DECK, List.of(
+                        new VerifiedRecallBatchAnswerCard("card-1", "Q1", "A1", null),
+                        new VerifiedRecallBatchAnswerCard("card-2", "Q2", "A2", null))));
+        Map<String, Object> answers = payload(call(ClaudeV1Contract.TOOL_GET_VERIFIED_RECALL_ANSWERS,
+                Map.of("batchCapability", batch, "language", "de")));
+        assertThat(capabilityService.verifyRecallGradingCapability((String) answers.get("gradingCapability"),
+                connectionId, DECK, STATE_VERSION).practiceScopeId()).isEqualTo(cluster);
+    }
+
     /** Issue #230: the published check is bound to its revision and unit; a changed state starts no other check. */
     @Test
     void aBoundUnitCheckRefusesAStaleRevisionAnIncompleteCopyAndAnotherUnit() throws Exception {

@@ -1,9 +1,12 @@
 import React from 'react'
-import { Check, FileSearch, Send, Target, X } from 'lucide-react'
-import type { UiGoal as Goal } from '../goalTypes'
+import { Check, Circle, CircleDot, FileSearch, Send, Target, X } from 'lucide-react'
+import { learnerGoalPresentationKind, type UiGoal as Goal } from '../goalTypes'
 
 import { CompletionWaiverIcon } from './CompletionWaiverIcon'
+import { GoalMark } from './GoalMark'
+import { focusRegionLabel, resolveMarkState, type FocusRegion } from './goalKindMarks'
 import type { CompletionTreeWaiver } from '../utils/levelCompletionApi'
+import type { TreeCompletionProgress } from '../utils/treeCompletionProgress'
 import { MasteryBar } from './MasteryBar'
 import { isCompleteMastery, isMastered } from '../goalUiUtils'
 import { InlineMathText } from './InlineMathText'
@@ -27,6 +30,11 @@ interface GoalCardProps {
   goal: Goal
   masteryValue: number
   completionWaiver?: CompletionTreeWaiver
+  /**
+   * A learner's unit or section: its goals counted as in the tree and on the map, own evidence and credit.
+   * Without it a unit keeps the averaged mastery bar (trainer views).
+   */
+  unitProgress?: { kind: 'unit' | 'cluster'; progress: TreeCompletionProgress }
   onMasteryChange?: (id: string, value: number) => void
   showLearnerTools: boolean
   useRawGoalTitles?: boolean
@@ -34,7 +42,15 @@ interface GoalCardProps {
   hideTitleWhenPrimaryVisualizationVisible?: boolean
   readOnly?: boolean
   showDetails?: boolean
+  /** Kept for callers; the learning focus shows as the region below. */
   isPlanned?: boolean
+  /**
+   * The goal's learning focus region (goal-marks.md, section 5): the mark's glyph is pale outside, and one line names
+   * the region. Absent without a focus and for a section that contains the focus.
+   */
+  focusRegion?: FocusRegion
+  /** The title of the learning focus, named on the line inside the region. */
+  focusTitle?: string
   isActive?: boolean
   activeFilter?: string
 
@@ -453,6 +469,7 @@ export const GoalCard: React.FC<GoalCardProps> = ({
   goal,
   masteryValue,
   completionWaiver,
+  unitProgress,
   onMasteryChange,
   showLearnerTools,
   useRawGoalTitles = false,
@@ -460,8 +477,9 @@ export const GoalCard: React.FC<GoalCardProps> = ({
   hideTitleWhenPrimaryVisualizationVisible = false,
   readOnly = false,
   showDetails = false,
-  isPlanned = false,
   isActive = false,
+  focusRegion,
+  focusTitle,
   activeFilter,
 
   onSetActive,
@@ -493,7 +511,6 @@ export const GoalCard: React.FC<GoalCardProps> = ({
     : goal.tags?.some(tag => ['orientation', 'motivation'].includes(tag.trim().toLowerCase())) === true
   const mastered = isMastered(masteryValue)
   const complete = isAtomic ? mastered : isCompleteMastery(masteryValue)
-  const hasProgress = !isAtomic && masteryValue > 0
   const canSetActive = Boolean(!readOnly && onSetActive && isAtomic && !mastered && (isFrontier || isActive))
   const activeActionLabel = isActive
     ? copy.activeActionReveal
@@ -606,23 +623,15 @@ export const GoalCard: React.FC<GoalCardProps> = ({
       })
   }, [goal, isSourceRationaleLoading, packageSourceEvidenceRequest, runtimeCatalogState.mode, sourceRationale])
 
-  // Determine Status Icon
-  let StatusIcon = Target
-  let iconColor = "text-slate-400 dark:text-slate-500"
-  let strokeWidth = 2
-
-  if (mastered) {
-    StatusIcon = Check
-    iconColor = complete ? "text-emerald-500" : "text-amber-500"
-    strokeWidth = 3
-  } else if (isActive) {
-    StatusIcon = Send
-    iconColor = "text-amber-500"
-  } else if (isPlanned) {
-    iconColor = "text-amber-400"
-  } else if (hasProgress) {
-    iconColor = "text-amber-500"
-  }
+  // The same mark as in the tree and on the map: the glyph says the kind, colour and corner badge the state.
+  const credited = isAtomic && !mastered && completionWaiver?.reason === 'assessment'
+  const unitCounts = unitProgress?.progress
+  const mark = isAtomic
+    ? resolveMarkState({ kind: learnerGoalPresentationKind(goal), language: localizedLanguage,
+      evidence: { explicit: mastered, credited }, active: isActive, focus: focusRegion })
+    : unitProgress && unitCounts && resolveMarkState({ kind: unitProgress.kind, language: localizedLanguage,
+      counts: { total: unitCounts.totalCount, explicit: unitCounts.explicitCount, implicit: unitCounts.implicitCount,
+        explicitRatio: unitCounts.explicitRatio, implicitRatio: unitCounts.implicitRatio }, focus: focusRegion })
 
   return (
     <div className="bg-sidebar-bg border border-border-color rounded-3xl p-5 shadow-none dark:shadow-card-2xl transition-colors relative group">
@@ -658,29 +667,33 @@ export const GoalCard: React.FC<GoalCardProps> = ({
               <FileSearch size={18} strokeWidth={2} />
             </button>
           )}
-          {isAtomic && !mastered && completionWaiver?.reason === 'assessment' && <CompletionWaiverIcon
-            waiver={completionWaiver} language={localizedLanguage} surface="goal-card" />}
-          {isAtomic && (
-            canSetActive ? (
-              <button
-                type="button"
-                onClick={() => (isActive ? onRevealActive?.() : onSetActive?.(goal.id))}
-                className={`shrink-0 transition-colors cursor-pointer ${isActive ? 'text-amber-500 hover:text-amber-400' : 'text-slate-400 hover:text-amber-500 dark:text-slate-500 dark:hover:text-amber-400'}`}
-                title={activeActionLabel}
-                aria-label={activeActionLabel}
-              >
-                {isActive ? <Send size={28} strokeWidth={2} /> : <Target size={28} strokeWidth={2} />}
-              </button>
-            ) : (mastered || completionWaiver?.reason !== 'assessment') && (
-              <div className={`shrink-0 ${iconColor}`} role={mastered ? 'img' : undefined}
-                data-testid={mastered ? 'completion-goal-card-direct-evidence' : undefined}
-                aria-label={mastered ? (localizedLanguage === 'en' ? 'Directly demonstrated' : 'Direkt nachgewiesen') : undefined}>
-                <StatusIcon size={28} strokeWidth={strokeWidth} />
-              </div>
-            )
-          )}
+          {mark && (credited && completionWaiver ? (
+            <CompletionWaiverIcon waiver={completionWaiver} language={localizedLanguage} surface="goal-card" mark={mark} size={28} />
+          ) : canSetActive ? (
+            <button
+              type="button"
+              onClick={() => (isActive ? onRevealActive?.() : onSetActive?.(goal.id))}
+              className="shrink-0 cursor-pointer rounded-full p-0.5 transition-colors hover:bg-slate-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 dark:hover:bg-slate-800"
+              title={`${activeActionLabel} · ${mark.label}`}
+              aria-label={activeActionLabel}
+              aria-description={mark.label}
+            >
+              <GoalMark mark={mark} size={28} decorative />
+            </button>
+          ) : (
+            <GoalMark mark={mark} size={28} testId={isAtomic && mastered ? 'completion-goal-card-direct-evidence' : undefined} />
+          ))}
         </div>
       </div>
+      {/* The learning focus region, below the title row so that it has the card's whole width. */}
+      {isLearnerAudience && focusRegion && <p data-testid="goal-card-focus-region" data-focus-region={focusRegion}
+        className={`-mt-1 mb-2 flex items-start gap-1.5 text-sm ${focusRegion === 'inside' ? 'text-slate-700 dark:text-slate-200' : 'focus-ink-outside'}`}>
+        {focusRegion === 'inside'
+          ? <CircleDot size={14} aria-hidden="true" className="mt-[3px] shrink-0 text-sky-600 dark:text-sky-400" />
+          : <Circle size={14} aria-hidden="true" className="mt-[3px] shrink-0" />}
+        <span className="min-w-0">{focusRegionLabel(focusRegion, localizedLanguage)}
+          {focusRegion === 'inside' && focusTitle && <>: <InlineMathText text={focusTitle} /></>}</span>
+      </p>}
 
       {!isLearnerAudience && isProjectedStructureNode && !hideTechnicalStructureUi && (
         <div className="mb-4 rounded-2xl border border-slate-200 bg-slate-50/80 p-4 text-sm text-text-secondary dark:border-slate-700 dark:bg-slate-800/40">
@@ -1018,7 +1031,28 @@ export const GoalCard: React.FC<GoalCardProps> = ({
             </div>
           )}
 
-          {!isAtomic && (
+          {!isAtomic && unitCounts && (() => {
+            // A unit has no result of its own: its goals with evidence, own and credited, as in the tree and on the map.
+            const withEvidence = unitCounts.explicitCount + unitCounts.implicitCount
+            const summary = localizedLanguage === 'en'
+              ? `${withEvidence} of ${unitCounts.totalCount} with evidence`
+              : `${withEvidence} von ${unitCounts.totalCount} mit Nachweis`
+            return <div data-testid="goal-card-unit-progress">
+              <div className="flex items-center justify-between text-xs text-text-secondary">
+                <span className="font-medium">{copy.progressInSectionLabel}</span>
+                <span className="tabular-nums">{summary}</span>
+              </div>
+              <div className="mt-2 flex h-2 w-full overflow-hidden rounded-full" style={{ background: 'var(--mark-track)' }}
+                role="img" aria-label={mark?.label ?? summary}>
+                <span data-testid="goal-card-unit-progress-explicit" className="h-full shrink-0"
+                  style={{ width: `${unitCounts.explicitRatio * 100}%`, background: 'var(--mark-own)' }} />
+                <span data-testid="goal-card-unit-progress-implicit" className="h-full shrink-0"
+                  style={{ width: `${unitCounts.implicitRatio * 100}%`, background: 'var(--mark-credited)' }} />
+              </div>
+            </div>
+          })()}
+
+          {!isAtomic && !unitCounts && (
             <div className="flex items-center justify-between text-xs text-text-secondary">
               <span className="font-medium">
                 {isProjectedStructureNode
@@ -1033,7 +1067,7 @@ export const GoalCard: React.FC<GoalCardProps> = ({
             </div>
           )}
 
-          {!isAtomic && <MasteryBar value={masteryValue} />}
+          {!isAtomic && !unitCounts && <MasteryBar value={masteryValue} />}
 
           {!readOnly && onMasteryChange && isOrientationGoal && (
             complete ? (

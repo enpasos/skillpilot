@@ -245,6 +245,10 @@ try {
       .locator('[data-goal-id="math-root"]')
     assert.equal(await mathRow.getByRole('img', { name: 'Aktueller Lernfokus' }).count(), 1,
       'the visible subject heading represents the existing hidden subject focus')
+    // The row that stands in for the hidden focus is the root of the focus region: strong, without a sky line.
+    assert.equal(await mathRow.getAttribute('data-focus-region'), 'inside')
+    assert.equal(await mathRow.locator(':scope > .min-w-0 > :first-child').evaluate(title => getComputedStyle(title).fontWeight), '600')
+    assert.equal(await h.page.locator('.tree-row-in-focus').count(), 0)
     await h.page.getByTitle('Gehe zum markierten Scope', { exact: true }).click()
     await h.page.locator('#learner-goal-sidebar').getByText(mathTitle, { exact: true }).waitFor()
     assert.deepEqual(h.unexpected, [], 'collapsing a subject wrapper must not rewrite the saved focus')

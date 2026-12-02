@@ -1,24 +1,29 @@
 import React from 'react'
-import { Check } from 'lucide-react'
 import { completionLabel, type CompletionTreeWaiver } from '../utils/levelCompletionApi'
+import type { ResolvedMark } from './goalKindMarks'
+import { GoalMark } from './GoalMark'
 import { InlineMathText } from './InlineMathText'
 import { TreeStatusTooltip } from './TreeStatusTooltip'
 
-/** An assessment credit explains the gray check without changing individual mastery. */
-export function CompletionWaiverIcon({ waiver, language, surface = 'tree', markLabel }: {
+/** An assessment credit explains its mark (the open ring with the check) without changing individual mastery. */
+export function CompletionWaiverIcon({ waiver, language, surface = 'tree', mark, size = 16, description }: {
   waiver: CompletionTreeWaiver
   language: 'de' | 'en'
   surface?: 'tree' | 'goal-card'
-  /** The accessible name of the mark where it also names the goal's kind ("Prüfung, fachlich angerechnet"). */
-  markLabel?: string
+  /** The goal's mark; its name ("Prüfung, fachlich angerechnet") is the trigger's accessible name. */
+  mark: ResolvedMark
+  size?: number
+  /** The trigger's accessible description: the learning focus region of the row. */
+  description?: string
 }): React.ReactElement | null {
   if (waiver.reason !== 'assessment') return null
   const en = language === 'en'
   const label = en ? 'Credited through assessment' : 'Fachlich angerechnet'
   return <TreeStatusTooltip
-    label={markLabel ?? label}
+    label={mark.label}
+    description={description}
     testId={`completion-${surface}-waiver`}
-    triggerClassName={`relative flex h-4 w-4 shrink-0 items-center justify-center rounded-sm text-neutral-600 dark:text-neutral-400 before:absolute before:-inset-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2`}
+    triggerClassName="relative flex shrink-0 items-center justify-center rounded-sm before:absolute before:-inset-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-sky-500 focus-visible:ring-offset-2"
     content={<>
         <p className="font-semibold">{label}</p>
         <p className="mt-2">{language === 'en' ? 'Section: ' : 'Lernabschnitt: '}
@@ -38,6 +43,6 @@ export function CompletionWaiverIcon({ waiver, language, surface = 'tree', markL
           : 'Bestandene Prüfungen belegen dieses Ziel für deinen Lernplan. Du kannst es auch einzeln bearbeiten.'}</p>
     </>}
   >
-    <Check data-testid={`completion-${surface}-credited-evidence`} size={16} strokeWidth={3} aria-hidden="true" />
+    <GoalMark mark={mark} size={size} decorative testId={`completion-${surface}-credited-evidence`} />
   </TreeStatusTooltip>
 }

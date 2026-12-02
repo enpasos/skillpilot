@@ -180,11 +180,17 @@ const assertSeparateArrows = (layout: LearningScopeLayout, label: string) => {
   const visit = (id: string) => { if (visibleGoalIds.has(id)) return; visibleGoalIds.add(id); (visibleChildrenByParent.get(id) ?? []).forEach(visit) }
   rootGoals.forEach(goal => visit(goal.id))
   const tree = { rootGoals, goalIndexAll, canonicalGoalIndexAll: goalIndexAll, visibleGoalIds, visibleChildrenByParent }
-  const preview = deriveLearnerUnitMapPreview({ ...tree, landscapeSources: [{ goals, meta }], language: 'en' })
+  // Since step S2 (1 December 2026) the course declares its units on its clusters; the loader reads them into its model.
+  const model = prepared[0].meta
+  assert.equal(meta.programUnits, undefined, 'the course has no programUnits since step S2')
+  const preview = deriveLearnerUnitMapPreview({ ...tree, landscapeSources: [{ goals, meta: model }], language: 'en' })
   const course = buildLearnerUnitMapProjection({ ...tree, units: preview.units, after: preview.after, memberUnits: preview.memberUnits })
-  const units = meta.programUnits as { id: string; parentUnitId?: string; order?: number; after?: string[] }[]
-  const boardOf = (unit: string) => course.unitEntryIds[`learning-unit:${meta.landscapeId}:${unit}`]
-  const ownOf = (unit: string) => (meta.goalPlacements as { goalId: string; unitId: string }[]).filter(placement => placement.unitId === unit).map(placement => placement.goalId)
+  const units = model.programUnits as { id: string; parentUnitId?: string; order?: number; after?: string[] }[]
+  // A unit is named below by its cluster's short key ('part-2', 'u9').
+  const clusterOf = (name: string) => (rawGoals as { id: string; shortKey?: string }[])
+    .find(goal => goal.shortKey === `linear-algebra-${name}`)?.id ?? name
+  const boardOf = (unit: string) => course.unitEntryIds[`learning-unit:${meta.landscapeId}:${clusterOf(unit)}`]
+  const ownOf = (unit: string) => (model.goalPlacements ?? []).filter(placement => placement.unitId === unit).map(placement => placement.goalId)
   const scopeOf = (unit: string): string[] => [...ownOf(unit), ...units.filter(child => child.parentUnitId === unit).flatMap(child => scopeOf(child.id))]
   const pair = (edge: { source: string; target: string }) => `${edge.source} -> ${edge.target}`
   const singles: number[] = []

@@ -394,6 +394,78 @@ class ClaudeV1LearningPlanContractTest {
                 .switchLearningPlanSubject(learnerId, "de", "Physik");
     }
 
+    /** Product Owner, 1 December 2026: with AutoPilot off a plain "weiter" chooses the plan's next goal. */
+    @Test
+    @SuppressWarnings("unchecked")
+    void withAutopilotOffAPlainContinueStartsThePlansNextGoalThroughThePlanContinuation() throws Exception {
+        when(coachToolFacade.getManualCoachPlanGoals(learnerId, "de")).thenReturn(java.util.Optional.of(List.of(
+                new com.skillpilot.backend.service.LearnerLearningPlanService.CoachPlanGoal("plan-next", "Nächstes Planziel", "Physik"),
+                new com.skillpilot.backend.service.LearnerLearningPlanService.CoachPlanGoal("other", "Anderes Ziel", "Mathematik"))));
+        when(coachToolFacade.resumeLearningPlan(learnerId, "de")).thenAnswer(invocation -> {
+            FrontierGoal selected = goal("plan-next");
+            activeGoal.set(selected);
+            Learner learner = learnerRepository.findById(learnerId).orElseThrow();
+            learner.setCoachStateRevision(learner.getCoachStateRevision() + 1);
+            learnerRepository.save(learner);
+            return new LearnerLearningPlanApi.TransitionResponse(UUID.randomUUID(), 7L, "private-physics-landscape",
+                    "private-focus", "plan-next", true, learnerState(selected));
+        });
+        McpSchema.CallToolResult before = call(ClaudeV1Contract.TOOL_GET_COACH_CONTEXT,
+                Map.of("learningSessionId", connectionId, "language", "de"));
+        Map<String, Object> plan = (Map<String, Object>) payload(before).get("learningPlanToday");
+        assertThat((Map<String, Object>) plan.get("guidance")).containsEntry("state", "chooseGoal");
+        assertThat((List<Map<String, Object>>) payload(before).get("frontier")).extracting(choice -> choice.get("id"))
+                .containsExactly("plan-next", "other");
+
+        McpSchema.CallToolResult result = call(ClaudeV1Contract.TOOL_RESUME_LEARNING_PLAN,
+                resumeArguments(UUID.randomUUID().toString()));
+
+        assertThat(result.isError()).isFalse();
+        Map<String, Object> context = (Map<String, Object>) payload(result).get("context");
+        assertThat((Map<String, Object>) context.get("activeGoal")).containsEntry("id", "plan-next");
+        assertThat(currentStateVersion()).isEqualTo(21L);
+        verify(coachToolFacade, times(1)).resumeLearningPlan(learnerId, "de");
+        verify(coachToolFacade, never()).selectManualCoachPlanGoal(org.mockito.ArgumentMatchers.eq(learnerId),
+                org.mockito.ArgumentMatchers.any());
+        assertThat(contractAdapter.serverInstructions().replaceAll("\\s+", " ")).contains(
+                "With guidance.state=chooseGoal the learner chooses",
+                "chooses the plan's next goal: call resume_skillpilot_learning_plan, which starts it",
+                "with guidance.state=chooseGoal a learning start never resumes, even though resumeAvailable is true",
+                "unless the learner explicitly names another goal listed in frontier");
+    }
+
+    /** Product Owner, 1 December 2026: with AutoPilot off a named subject becomes the focus and its goal stays open. */
+    @Test
+    @SuppressWarnings("unchecked")
+    void withAutopilotOffANamedSubjectLeavesTheGoalOpenAndOffersItsChoices() throws Exception {
+        activeGoal.set(goal("unfinished-math-goal"));
+        when(coachToolFacade.usesManualPlanSelection(learnerId)).thenReturn(true);
+        when(coachToolFacade.switchLearningPlanSubject(learnerId, "de", "Physik", true)).thenAnswer(invocation -> {
+            activeGoal.set(null);
+            Learner learner = learnerRepository.findById(learnerId).orElseThrow();
+            learner.setCoachStateRevision(learner.getCoachStateRevision() + 1);
+            learnerRepository.save(learner);
+            return new LearnerLearningPlanApi.TransitionResponse(null, null, "private-physics-landscape",
+                    null, null, true, learnerState(null));
+        });
+        when(coachToolFacade.getManualCoachPlanGoals(learnerId, "de")).thenReturn(java.util.Optional.of(List.of(
+                new com.skillpilot.backend.service.LearnerLearningPlanService.CoachPlanGoal("physics-next", "Physikziel", "Physik"))));
+
+        McpSchema.CallToolResult result = call(ClaudeV1Contract.TOOL_SWITCH_LEARNING_PLAN_SUBJECT,
+                switchArguments("Physik", UUID.randomUUID().toString()));
+
+        assertThat(result.isError()).isFalse();
+        Map<String, Object> response = payload(result);
+        assertThat(response).containsEntry("presentationInstruction",
+                ClaudeV1McpContractAdapter.PLAN_SUBJECT_CHOICE_INSTRUCTION);
+        Map<String, Object> context = (Map<String, Object>) response.get("context");
+        assertThat(context.get("activeGoal")).isNull();
+        assertThat((List<Map<String, Object>>) context.get("frontier")).extracting(choice -> choice.get("id"))
+                .containsExactly("physics-next");
+        assertThat(currentStateVersion()).isEqualTo(21L);
+        verify(coachToolFacade, never()).switchLearningPlanSubject(learnerId, "de", "Physik");
+    }
+
     @Test
     void subjectSwitchFailsClosedWithoutLeakingInternalPlanIdentifiers() throws Exception {
         activeGoal.set(goal("unfinished-math-goal"));

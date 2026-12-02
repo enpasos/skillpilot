@@ -11,6 +11,7 @@ import { learnerUnitMapSubjectIds, MATHEMATICS_LANDSCAPE_ID, PHYSICS_LANDSCAPE_I
   UNIT_MAP_PREVIEW_SUBJECT_IDS } from '../../utils/learnerNavigation/learnerUnitMapPreview'
 import { useLearnerUnitFixture } from '../../utils/learnerNavigation/useLearnerUnitFixture'
 import type { LearningEntryProgress } from './types'
+import { buildFocusRegions, focusRegionOf } from '../../utils/focusRegion'
 import { buildUnitAssessmentActions, buildUnitFlashcardActions, cardDeckIdsByScope, findUnitMaterialScopes, mapDeckGoalIds,
   placeUnitLearningResources, unitResourcePlacements, unitStudyScopeGoalId } from './unitLearningMaterialActions'
 
@@ -136,6 +137,16 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
     }
     return result
   }, [progressFixture, goalIndexAll, getMastery, completionWaivers, props.language])
+  // The tree's focus region, carried onto the map's own hierarchy: everything below an entry inside is inside, an
+  // entry above one is drawn as without a focus. A goal the map does not show keeps its region from the tree.
+  const treeRegions = props.focusRegions
+  const getFocusRegion = useMemo(() => {
+    if (!treeRegions?.size) return undefined
+    const seeds = new Set([...treeRegions].flatMap(([id, region]) => region === 'inside' ? [id] : []))
+    const children = new Map(Object.values(fixture.entries).map(entry => [entry.id, entry.children ?? []]))
+    const regions = buildFocusRegions([fixture.rootId], children, seeds)
+    return (id: string) => focusRegionOf(regions.has(id) ? regions : treeRegions, id)
+  }, [fixture, treeRegions])
   const command = useMemo(() => ({ entryId: props.selectedGoalId,
     // This is the global reveal sequence, independent of ordinary selection.
     nonce: props.revealRequest?.nonce ?? 0,
@@ -173,6 +184,7 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
     data-selected-goal-id={props.selectedGoalId} data-map-active={props.active}>
     <LearningUnitMap fixture={fixture} embedded active={props.active} headingMode="context"
       rootLabel={english ? 'My learning goals' : 'Meine Lernziele'} language={props.language} learnerProgress={progress} activeGoalId={props.activeGoalId}
+      getFocusRegion={getFocusRegion}
       command={command} assessmentContext={props.assessmentContext}
       toolbar={toolbar} locationBarContainer={props.locationBarContainer}
       getGoalAction={getGoalAction} materialScopes={materialScopes}

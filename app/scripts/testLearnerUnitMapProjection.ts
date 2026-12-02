@@ -16,6 +16,8 @@ import { getOutsideConnections } from '../src/components/learningUnitMap/outside
 import { defaultMapScopePath } from '../src/components/learningUnitMap/mapEntryPath'
 import { getLearningScopeRelations } from '../src/components/learningUnitMap/scopeRelations'
 import { deriveBoardOrder } from '../src/utils/boardOrder'
+import { withCatalogLearningUnits } from '../src/utils/catalogLearningUnits'
+import { convertCourseUnitsToClusters } from './lib/courseUnitsOnClusters'
 
 // Small hand-made learner trees: every cluster is a tree node, every leaf an atomic goal.
 const subjectA = 'subject-a'
@@ -405,7 +407,10 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
 {
   const courseDirectory = new URL('../../curricula/US/MIT_OCW/18.06-aligned/json/', import.meta.url)
   const source = JSON.parse(readFileSync(new URL('US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.de.json', courseDirectory), 'utf8'))
-  const { goals: rawGoals, ...meta } = source
+  // Since step S2 (1 December 2026) the course declares its units on its clusters; the map reads them through the one
+  // course model, each unit under its cluster ID. Below a unit is named by its cluster's short key ('u1', 'part-1').
+  assert.equal(source.programUnits, undefined, 'the course has no programUnits since step S2')
+  const { goals: rawGoals, ...meta } = withCatalogLearningUnits(source)
   type RawGoal = { id: string; title: string; type: string; tags?: string[]; contains?: string[]; requires?: string[]
     nodeKind?: UiGoal['nodeKind']; semanticKind?: string; extendedData?: Record<string, unknown> }
   const goals = (rawGoals as RawGoal[])
@@ -419,7 +424,12 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
   const fixture = buildLearnerUnitMapProjection({ ...course, units: preview.units, after: preview.after, memberUnits: preview.memberUnits })
   type CourseUnit = { id: string; labelEn: string; order?: number; parentUnitId?: string; after?: string[] }
   const programUnits = meta.programUnits as CourseUnit[]
-  const boardOf = (id: string) => fixture.unitEntryIds[`learning-unit:${meta.landscapeId}:${id}`]
+  const clusterByName = new Map((rawGoals as (RawGoal & { shortKey?: string; learningUnit?: unknown })[]).filter(item => item.learningUnit)
+    .map(item => [item.shortKey === 'linear-algebra-root' ? 'course' : String(item.shortKey).replace('linear-algebra-', ''), item.id]))
+  assert.equal(clusterByName.size, 21)
+  const unitIdOf = (name: string) => clusterByName.get(name) ?? name
+  const nameOf = (clusterId: string) => [...clusterByName].find(([, id]) => id === clusterId)?.[0] ?? clusterId
+  const boardOf = (id: string) => fixture.unitEntryIds[`learning-unit:${meta.landscapeId}:${unitIdOf(id)}`]
   const byOrder = (units: CourseUnit[]) => [...units].sort((left, right) => (left.order ?? 0) - (right.order ?? 0))
   assert.deepEqual(children(fixture, fixture.rootId)!.map(id => [fixture.entries[id].kind, fixture.entries[id].title]),
     byOrder(programUnits.filter(unit => !unit.parentUnitId)).map(unit => ['unit', unit.labelEn]),
@@ -448,7 +458,7 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
   // Since 30 November 2026 the three parts are units that contain their units, and the whole course is
   // one unit that contains U0 and the three parts and starts at its own opening.
   const ownedBy = (unitId: string) => new Set((meta.goalPlacements as { goalId: string; unitId: string }[])
-    .filter(placement => placement.unitId === unitId).map(placement => placement.goalId))
+    .filter(placement => placement.unitId === unitIdOf(unitId)).map(placement => placement.goalId))
   assert.deepEqual(children(fixture, fixture.rootId), [boardOf('course')], 'one top-level board: the course')
   const courseOpening = fixture.unitOpeningIds?.[boardOf('course')]
   assert(courseOpening && ownedBy('course').has(courseOpening), 'the course has its own opening')
@@ -486,7 +496,7 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
   assert.deepEqual(unitArrows(fixture.rootId), [], 'the root draws no unit arrow')
   const boards = ['course', 'part-1', 'part-2', 'part-3'] as const
   for (const parent of boards) {
-    const declared = programUnits.filter(unit => unit.parentUnitId === parent)
+    const declared = programUnits.filter(unit => unit.parentUnitId === unitIdOf(parent))
       .flatMap(unit => (unit.after ?? []).map(previous => `${boardOf(previous)} -> ${boardOf(unit.id)}`)).sort()
     assert.deepEqual(unitArrows(boardOf(parent)), declared, `${parent}: the unit arrows are the declared order`)
     for (const relation of fixture.scopeRelations?.[boardOf(parent)] ?? []) {
@@ -507,7 +517,7 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
   // from the map.
   const pair = (edge: { source: string; target: string }) => `${edge.source} -> ${edge.target}`
   const scopeOf = (unitId: string): string[] => [...ownedBy(unitId),
-    ...programUnits.filter(unit => unit.parentUnitId === unitId).flatMap(unit => scopeOf(unit.id))]
+    ...programUnits.filter(unit => unit.parentUnitId === unitIdOf(unitId)).flatMap(unit => scopeOf(unit.id))]
   const drawnBy = (unitId: string) => getLearningScopeRelations(fixture, boardOf(unitId))
   for (const unit of programUnits) {
     const childUnits = programUnits.filter(child => child.parentUnitId === unit.id)
@@ -549,7 +559,7 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
   // a goal of that unit, by the closing rule alone otherwise. The Product Owner's case is "Measure areas and volumes" in
   // Part II, which needs goals of U8 and U9 and none of U10: it hangs on U10, and one arrow leaves U9 "Determinants".
   const arrowInto = (parent: string, shortKey: string) => drawnBy(parent).filter(relation => relation.target === keyGoal(shortKey))
-    .map(relation => `${Object.entries(fixture.unitEntryIds).find(([, id]) => id === relation.source)![0].split(':').at(-1)} ${relation.unitOrder}`)
+    .map(relation => `${nameOf(Object.entries(fixture.unitEntryIds).find(([, id]) => id === relation.source)![0].split(':').at(-1)!)} ${relation.unitOrder}`)
   assert.deepEqual([['part-1', 'rebuild-matrix'], ['part-1', 'invertible-factor'], ['part-1', 'true-false'], ['part-2', 'projection-eigenvalues'],
     ['part-2', 'determinant-recursion'], ['part-2', 'gram-schmidt-volume'], ['part-3', 'eigenvalues-singular-values'], ['part-3', 'long-run'],
     ['part-3', 'simplest-bases']].map(([parent, key]) => arrowInto(parent, `linear-algebra-${parent}-${key}`).join()),
@@ -580,6 +590,67 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
     assert.equal(actions.get(home)?.title, 'Practice the full deck', `${deckGoal.title} offers its full deck on its unit board`)
     assert.equal(fixture.entries[home].kind, 'unit')
   }
+}
+
+// Learning units declared on catalog clusters (Product Owner, 1 December 2026): the old and the new form of the
+// same course draw the same boards. A unit's key names its cluster in the new form; the rest is equal, and a unit
+// of the new form carries its cluster's title. Checked on the nested backend fixture.
+{
+  type RawGoal = { id: string; title: string; type?: string; tags?: string[]; contains?: string[]; requires?: string[]
+    nodeKind?: UiGoal['nodeKind']; semanticKind?: string; extendedData?: Record<string, unknown>; learningUnit?: unknown }
+  const mapOf = (source: { landscapeId: string; goals: RawGoal[] }) => {
+    const { goals: rawGoals, ...meta } = withCatalogLearningUnits(source)
+    const goals = rawGoals.map(raw => ({ ...goal(raw.id, raw.contains ?? [], raw.requires ?? [], source.landscapeId), title: raw.title,
+      tags: raw.tags ?? [], type: (raw.type ?? ((raw.contains ?? []).length ? 'cluster' : 'atomic')) as UiGoal['type'],
+      nodeKind: raw.nodeKind ?? 'tutor', semanticKind: raw.semanticKind as UiGoal['semanticKind'], extendedData: raw.extendedData }))
+    const course = tree(goals, goals.filter(item => item.tags.includes('root')).map(item => item.id))
+    const landscapeSources = [{ goals, meta: meta as never }]
+    assert(learnerUnitMapSubjectIds(landscapeSources).includes(source.landscapeId), 'the course gets the map in either form')
+    const preview = deriveLearnerUnitMapPreview({ ...course, landscapeSources, language: 'en' })
+    return buildLearnerUnitMapProjection({ ...course, units: preview.units, after: preview.after, memberUnits: preview.memberUnits })
+  }
+  const sameBoards = (label: string, oldSource: { landscapeId: string; goals: RawGoal[] }) => {
+    const { converted, clusterOf } = convertCourseUnitsToClusters(oldSource)
+    const before = JSON.stringify(oldSource)
+    const oldMap = mapOf(oldSource), newMap = mapOf(converted)
+    assert.equal(JSON.stringify(oldSource), before, `${label}: the conversion changes nothing in place`)
+    const keyOf = (unitId: string) => `learning-unit:${oldSource.landscapeId}:${unitId}`
+    // The entry of each unit gets one neutral name, the cluster's, in both maps.
+    const renames = (fixture: LearnerUnitMapFixture, unitIdOf: (oldUnitId: string) => string) => [...clusterOf].map(([unitId, clusterId]) => {
+      const entry = fixture.unitEntryIds[keyOf(unitIdOf(unitId))]
+      assert(entry, `${label}: unit ${unitId} has its board`)
+      return [entry, `board:${clusterId}`, fixture.entries[entry].title] as const
+    }).sort((left, right) => right[0].length - left[0].length)
+    const normalized = (fixture: LearnerUnitMapFixture, unitIdOf: (oldUnitId: string) => string) => {
+      const table = renames(fixture, unitIdOf)
+      const rename = (value: string) => table.reduce((text, [entry, name]) =>
+        text.replace(new RegExp(`${entry.replace(/[.*+?^${}()|[\]\\]/gu, '\\$&')}(?![A-Za-z0-9_-])`, 'gu'), name), value)
+      const walk = (value: unknown): unknown => typeof value === 'string' ? rename(value)
+        : Array.isArray(value) ? value.map(walk)
+          : value && typeof value === 'object' ? Object.fromEntries(Object.entries(value)
+            .filter(([, entry]) => typeof entry !== 'function').map(([key, entry]) => [rename(key), walk(entry)])) : value
+      const { unitEntryIds: _keys, ...rest } = fixture
+      void _keys
+      const result = walk(rest) as { entries: Record<string, { kind?: string; title?: string }> }
+      for (const entry of Object.values(result.entries)) if (entry.kind === 'unit') delete entry.title
+      return { result, titles: new Map(table.map(([, name, title]) => [name, title])) }
+    }
+    const left = normalized(oldMap, unitId => unitId), right = normalized(newMap, unitId => clusterOf.get(unitId)!)
+    assert.deepEqual(right.result, left.result, `${label}: the same boards, openings, orders, arrows and paths in both forms`)
+    assert.deepEqual(oldMap.findings, [])
+    for (const [unitId, clusterId] of clusterOf) {
+      const cluster = oldSource.goals.find(item => item.id === clusterId) as RawGoal & { titleEn?: string }
+      assert.equal(right.titles.get(`board:${clusterId}`), cluster.titleEn ?? cluster.title,
+        `${label}/${unitId}: a unit of the new form is named by its cluster (an English map)`)
+    }
+  }
+  sameBoards('the nested fixture', JSON.parse(readFileSync(new URL('../../backend/src/test/resources/nested-unit-course/json/course.en.json',
+    import.meta.url), 'utf8')))
+  const newForm = JSON.parse(readFileSync(new URL('../../backend/src/test/resources/nested-unit-course-clusters/json/course.en.json',
+    import.meta.url), 'utf8'))
+  assert.deepEqual(Object.keys(mapOf(newForm).unitEntryIds).length, 4, 'the new-form fixture draws its four units')
+  // The Linear Algebra course is converted since step S2; testLinearAlgebraUnitsOnClusters.ts compares its boards with
+  // the snapshot taken from its old form.
 }
 
 // Nested declared units (issue #234): a unit naming a parentUnitId is drawn inside its parent,

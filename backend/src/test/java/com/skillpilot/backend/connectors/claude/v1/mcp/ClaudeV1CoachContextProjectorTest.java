@@ -149,8 +149,12 @@ class ClaudeV1CoachContextProjectorTest {
         assertFalse(unsupported.containsKey("action"));
     }
 
+    /**
+     * Plans prioritize work and never limit learning (issue #230, 1 December 2026): while a plan is
+     * followed the reachable frontier stays selectable on explicit request, next to the unit actions.
+     */
     @Test
-    void followingPlanKeepsExplicitUnitActionsWithAnActiveGoalAndNoExtraFrontier() {
+    void followingPlanKeepsExplicitUnitActionsAndTheReachableFrontierSelectable() {
         CoachToolFacade facade = mock(CoachToolFacade.class);
         ClaudeV1CoachContextProjector projector = new ClaudeV1CoachContextProjector(
                 new CoachStateProjection("https://skillpilot.com"), facade);
@@ -165,12 +169,13 @@ class ClaudeV1CoachContextProjectorTest {
         var flashcards = new ActiveGoalContext.Activity("cards", "Lernkarten E-Phase", "memory", "E.1", "unitPractice", "physics-e1-motion");
         var exam = new ActiveGoalContext.Activity("unit-exam", "Bewegungsanalyse und freier Fall", "assessment", "E.1", "cockpit", null);
         var unrelatedCockpitLink = new ActiveGoalContext.Activity("other", "Andere Prüfung", "assessment", "E.1", "cockpit", null);
-        when(facade.getActiveGoalContext("learner", "active", 10, "de", Set.of(), true)).thenReturn(
+        when(facade.getActiveGoalContext("learner", "active", 10, "de", Set.of("unrelated-frontier"), true)).thenReturn(
                 new ActiveGoalContext("active", "E", List.of(), List.of(), null, List.of(flashcards, exam, unrelatedCockpitLink)));
 
         var activeContext = CompletionCallContext.with(ClaudeV1CompletionProjectionTest.supported(),
                 () -> projector.projectContext("learner", 10, "de"));
-        assertEquals(List.of(), activeContext.get("frontier"));
+        assertEquals(List.of("unrelated-frontier"), ((List<?>) activeContext.get("frontier")).stream()
+                .map(goal -> ((Map<?, ?>) goal).get("id")).toList());
         var unitContext = (Map<?, ?>) activeContext.get("activeGoalContext");
         List<?> activities = (List<?>) unitContext.get("activities");
         assertEquals(List.of("unitPractice", "directAssessment"), activities.stream()
@@ -178,7 +183,8 @@ class ClaudeV1CoachContextProjectorTest {
 
         var finishedContext = CompletionCallContext.with(ClaudeV1CompletionProjectionTest.supported(),
                 () -> projector.projectContext("learner", 11, "de"));
-        assertEquals(List.of(), finishedContext.get("frontier"));
+        assertEquals(List.of("unrelated-frontier"), ((List<?>) finishedContext.get("frontier")).stream()
+                .map(goal -> ((Map<?, ?>) goal).get("id")).toList());
         assertFalse(finishedContext.containsKey("activeGoalContext"));
         assertFalse(finishedContext.containsKey("focusedUnitContext"));
     }
@@ -471,7 +477,7 @@ class ClaudeV1CoachContextProjectorTest {
 
     @Test
     @SuppressWarnings("unchecked")
-    void finishedDailyPlanEndsTheAssignmentInsteadOfOfferingFutureFrontierGoals() {
+    void finishedDailyPlanEndsTheAssignmentAndKeepsFutureGoalsOnlyForAnExplicitRequest() {
         CoachStateProjection stateProjection = mock(CoachStateProjection.class);
         CoachToolFacade facade = mock(CoachToolFacade.class);
         ClaudeV1CoachContextProjector projector = new ClaudeV1CoachContextProjector(stateProjection, facade);
@@ -483,14 +489,70 @@ class ClaudeV1CoachContextProjectorTest {
 
         Map<String, Object> context = projector.projectContext("learner", 15, "de");
 
-        assertEquals(List.of(), context.get("frontier"));
+        // The finished period is no new assignment; a goal the learner explicitly names stays
+        // selectable because plans never limit learning (issue #230, 1 December 2026).
+        assertEquals(List.of("tomorrows-goal"), ((List<?>) context.get("frontier")).stream()
+                .map(goal -> ((Map<?, ?>) goal).get("id")).toList());
         assertEquals(Map.of("state", "learningPlan", "requiredAction", "complete"), context.get("stateMachine"));
         Map<String, Object> daily = (Map<String, Object>) context.get("learningPlanToday");
         Map<String, Object> guidance = (Map<String, Object>) daily.get("guidance");
         assertEquals("complete", guidance.get("state"));
         assertTrue(guidance.get("instruction").toString()
                 .contains("Acknowledge only reached period targets named in the backend text"));
-        assertFalse(context.toString().contains("tomorrows-goal"));
+        assertTrue(guidance.get("instruction").toString()
+                .contains("Do not present frontier as a new assignment"));
+    }
+
+    /**
+     * Product Owner, 1 December 2026 (issue #230): with a followed plan and AutoPilot off the learner
+     * chooses. The backend's plan choices are the frontier, the plan's next goal first; nothing starts by
+     * itself, and a plain request to continue chooses the plan's next goal through resume.
+     */
+    @Test
+    @SuppressWarnings("unchecked")
+    void withAutopilotOffThePlanChoicesAreTheFrontierAndTheLearnerChooses() {
+        CoachToolFacade facade = mock(CoachToolFacade.class);
+        ClaudeV1CoachContextProjector projector = new ClaudeV1CoachContextProjector(
+                new CoachStateProjection("https://skillpilot.com"), facade);
+        when(facade.getLearnerState("learner")).thenReturn(
+                state(null, List.of(goal("generic-frontier-goal", List.of())), "setActiveGoal"));
+        when(facade.getPersonalizationPlan("learner")).thenReturn(PersonalizationPlan.complete(List.of()));
+        when(facade.getLearningPlanTodayStatus("learner", "de")).thenReturn(dailyStatus(true, true, 2, 0, 0));
+        when(facade.getManualCoachPlanGoals("learner", "de")).thenReturn(java.util.Optional.of(List.of(
+                new com.skillpilot.backend.service.LearnerLearningPlanService.CoachPlanGoal("plan-next", "Nächstes Planziel", "Physik", true),
+                new com.skillpilot.backend.service.LearnerLearningPlanService.CoachPlanGoal("other", "Anderes Ziel", "Mathematik"))));
+
+        Map<String, Object> context = projector.projectContext("learner", 12, "de");
+
+        assertEquals(List.of(Map.of("id", "plan-next", "title", "Nächstes Planziel", "subject", "Physik", "planProposal", true),
+                Map.of("id", "other", "title", "Anderes Ziel", "subject", "Mathematik")), context.get("frontier"));
+        Map<String, Object> daily = (Map<String, Object>) context.get("learningPlanToday");
+        assertEquals(true, daily.get("resumeAvailable"));
+        assertEquals("chooseGoal", ((Map<String, Object>) daily.get("guidance")).get("state"));
+        assertTrue(((Map<String, Object>) daily.get("guidance")).get("instruction").toString()
+                .contains("Only a plain request to continue, such as 'weiter', chooses the plan's next goal"));
+        assertEquals(Map.of("state", "learningPlan", "requiredAction", "chooseGoal"), context.get("stateMachine"));
+        assertFalse(context.toString().contains("generic-frontier-goal"));
+
+        // Without a plan choice the ordinary frontier stays the offer.
+        when(facade.getManualCoachPlanGoals("learner", "de")).thenReturn(java.util.Optional.of(List.of()));
+        Map<String, Object> empty = projector.projectContext("learner", 12, "de");
+        assertEquals(List.of("generic-frontier-goal"), ((List<?>) empty.get("frontier")).stream()
+                .map(goal -> ((Map<?, ?>) goal).get("id")).toList());
+        Map<String, Object> emptyDaily = (Map<String, Object>) empty.get("learningPlanToday");
+        assertEquals("resume", ((Map<String, Object>) emptyDaily.get("guidance")).get("state"));
+
+        // AutoPilot on (no manual choices): the plan's proposal starts by resume, and the reachable
+        // frontier stays selectable when the learner names another goal.
+        when(facade.getManualCoachPlanGoals("learner", "de")).thenReturn(java.util.Optional.empty());
+        Map<String, Object> autopilot = projector.projectContext("learner", 12, "de");
+        assertEquals(List.of("generic-frontier-goal"), ((List<?>) autopilot.get("frontier")).stream()
+                .map(goal -> ((Map<?, ?>) goal).get("id")).toList());
+        Map<String, Object> autopilotGuidance = (Map<String, Object>) ((Map<String, Object>) autopilot
+                .get("learningPlanToday")).get("guidance");
+        assertEquals("resume", autopilotGuidance.get("state"));
+        assertTrue(autopilotGuidance.get("instruction").toString()
+                .contains("unless the learner explicitly names another goal listed in frontier"));
     }
 
     @Test

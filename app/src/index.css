@@ -248,6 +248,55 @@ html.light {
   --input-bg: #40414f;
 }
 
+/*
+ * Goal marks (docs/concept/skill-graph/goal-marks.md, GoalMark.tsx): the glyph says the kind, these tones and a
+ * corner badge say the state. One green; no mark is ever red (only successes are stored). Light values have at least
+ * 3:1 on white. goalKindMarks.ts names the same values as fallbacks for pages without this sheet.
+ * The learning focus region shows by intensity alone (Product Owner, 1 December 2026, variant C): outside, every glyph
+ * takes --mark-dim (at least 3:1) and a title --focus-ink-outside at regular weight (at least 4.5:1), on hovered and
+ * selected rows too; inside, a title takes --focus-ink-inside at weight 600; badges keep their state colour.
+ */
+:root {
+  --mark-open: #475569;
+  --mark-active: #b45309;
+  --mark-own: #059669;
+  --mark-credited: #525252;
+  --mark-dim: #76869c;
+  --mark-on: #ffffff;
+  --mark-track: #e8edf2;
+  --mark-ring: #64748b;
+  --focus-ink-inside: #0f172a;
+  --focus-ink-outside: #5a697f;
+}
+
+.dark {
+  --mark-open: #cbd5e1;
+  --mark-active: #fbbf24;
+  --mark-own: #34d399;
+  --mark-credited: #a3a3a3;
+  --mark-dim: #718197;
+  --mark-on: #111827;
+  --mark-track: #2d3340;
+  --mark-ring: #94a3b8;
+  --focus-ink-inside: #f1f5f9;
+  --focus-ink-outside: #91a0b5;
+}
+
+/* The learning focus region on a title: strong inside, regular and gray outside; no line, no other hue. */
+.focus-title-inside {
+  color: var(--focus-ink-inside);
+  font-weight: 600;
+}
+
+.focus-title-outside {
+  color: var(--focus-ink-outside);
+  font-weight: 400;
+}
+
+.focus-ink-outside {
+  color: var(--focus-ink-outside);
+}
+
 @layer base {
   * {
     font-family: inherit;

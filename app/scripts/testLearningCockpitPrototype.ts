@@ -111,7 +111,9 @@ try {
   assert.equal(await map.locator('.react-flow__minimap').count(), 0, 'A small desktop diagram does not need a minimap')
   assert.equal(await page.getByTestId('cockpit-active-panel').isVisible(), false)
   assert.equal(await page.getByTestId('cockpit-period-gauge').isVisible(), false)
-  assert.equal(await map.locator(`[data-entry-id="${ordinaryId}"] .lucide-send`).count(), 1)
+  // The active badge sits on the goal's own glyph, which it never replaces.
+  assert.equal(await map.locator(`[data-entry-id="${ordinaryId}"] .goal-mark[data-mark-state="active"] .lucide-send`).count(), 1)
+  assert.equal(await map.locator(`[data-entry-id="${ordinaryId}"] .goal-mark .lucide-target`).count(), 1)
   // An open assessment shows the task sheet, named with kind and state.
   assert.equal(await map.locator(`[data-entry-id="${assessmentId}"] .lucide-clipboard-list`).count(), 1)
   assert.equal(await map.locator(`[data-entry-id="${assessmentId}"]`).getByRole('img', { name: 'Prüfung, noch offen', exact: true }).count(), 1)
@@ -182,7 +184,9 @@ try {
   await show(page, 'map')
   await settled(page, data.unitId)
   await map.locator(`[data-entry-id="${ordinaryId}"]`).getByRole('img', { name: 'Noch offen' }).waitFor()
-  assert.equal(await map.locator(`[data-entry-id="${assessmentId}"] .lucide-check`).count(), 1)
+  assert.equal(await map.locator(`[data-entry-id="${assessmentId}"] .goal-mark[data-mark-state="own"] .lucide-check`).count(), 1)
+  assert.equal(await map.locator(`[data-entry-id="${assessmentId}"] .goal-mark .lucide-clipboard-list`).count(), 1,
+    'a passed assessment keeps its task sheet')
   assert.equal(await map.locator('[data-active-goal="true"]').count(), 0)
   await page.getByRole('button', { name: 'Eine Ebene auftauchen', exact: true }).click()
   await settled(page, data.rootId)

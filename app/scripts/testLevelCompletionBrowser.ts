@@ -6,6 +6,7 @@ import { chromium, type Browser, type Page } from 'playwright'
 import type { LevelCompletion } from '../src/utils/levelCompletionApi'
 import { CURRENT_TERMS_VERSION } from '../src/utils/legalTermsVersion'
 import { startViteTestServer } from './viteTestServer'
+import { assertFocusFloors, assertFocusRegions, readFocusLook } from './focusRegionLook'
 
 const learner = 'fixture-learner-a'
 const rootId = 'a0e13c56-c25f-4742-9272-3a1a603ee52e'
@@ -618,7 +619,10 @@ try {
     assert.ok(Math.abs((await implicit.boundingBox())!.width / totalWidth - 1 / 3) < 0.03)
     assert.equal(await explicit.evaluate(element => getComputedStyle(element).backgroundColor), explicitColor)
     assert.equal(await implicit.evaluate(element => getComputedStyle(element).backgroundColor), implicitColor)
-    assert.equal(await tree.locator('[data-goal-id="math-upper"] svg.lucide-check').count(), 1)
+    // The mastered goal is also the active goal: the active badge wins, the name and the evidence hook keep the result.
+    const upperMark = tree.locator('[data-goal-id="math-upper"]').getByTestId('completion-tree-direct-evidence')
+    assert.equal(await upperMark.getAttribute('aria-label'), 'Fachziel, aktiv, direkt nachgewiesen')
+    assert.equal(await upperMark.locator('svg.lucide-send').count(), 1)
 
     h.update({ ...completed, learnerRevision: 201, masteredTargetCount: 2, waivedTargetCount: 1,
       waivedTargetGoalIds: ['math-lower'], planningCreditGoalIds: ['math-lower'], waiverDetails: completed.waiverDetails!.filter(detail => detail.goalId === 'math-lower') })
@@ -680,7 +684,7 @@ try {
     await progress.waitFor({ state: 'visible' })
     assert.match(await progress.getAttribute('aria-label') ?? '', /2 direkt nachgewiesen/u)
     assert.match(await progress.getAttribute('aria-label') ?? '', /1 fachlich angerechnet/u)
-    assert.equal(await tree.locator('[data-goal-id="math-upper"] svg.lucide-check').count(), 1,
+    assert.equal(await tree.locator('[data-goal-id="math-upper"]').getByTestId('completion-tree-direct-evidence').count(), 1,
       'recovering authoritative state retains the actually achieved goal')
     assert.equal(await tree.locator('[data-goal-id="math-exam"] svg.lucide-check').count(), 1,
       'recovering authoritative state retains the original passed assessment')
@@ -711,9 +715,26 @@ try {
     assert.equal(await row.getByTestId('completion-tree-direct-evidence').count(), 0, 'credit does not confer individual mastery')
     assert.equal(await waiver.getByTestId('completion-tree-credited-evidence').count(), 1, 'the planning credit retains its explanation')
     assert.equal(await h.page.locator('[data-goal-id="math-exam"] svg.lucide-check').count(), 1, 'only the actually mastered exam has a check')
-    assert.equal(await waiver.getAttribute('aria-label'), 'Fachziel, fachlich angerechnet')
+    // The credited goal is also the active goal: the active badge wins and the name carries both.
+    assert.equal(await waiver.getAttribute('aria-label'), 'Fachziel, aktiv, fachlich angerechnet')
+    assert.equal(await waiver.locator('[data-mark-state="active"] svg.lucide-target').count(), 1,
+      'the badge sits on the goal glyph, which no state replaces')
     assert.equal(await row.locator('details, summary').count(), 0, 'the tree keeps a compact row without an inline explanation block')
     assert.doesNotMatch(await row.innerText(), /Für diesen Abschnitt nicht mehr erforderlich|separate Vorbereitung/u)
+    // The focus region by intensity alone (Product Owner, 1 December 2026, variant C): the focused goal is strong,
+    // the passed exam outside has a pale glyph and a regular gray title but keeps its green badge; no sky row line.
+    const treeTitle = ':scope > .min-w-0 > :first-child'
+    const examRow = h.page.locator('#learner-goal-sidebar [data-goal-id="math-exam"]')
+    const [insideLook, outsideLook] = await Promise.all([readFocusLook(row, treeTitle), readFocusLook(examRow, treeTitle)])
+    assertFocusRegions(insideLook, outsideLook, `${mobile ? 'mobile' : 'desktop'} tree`)
+    assert.deepEqual(outsideLook.badge.map(Math.round), [5, 150, 105], 'outside the focus the badge keeps its state colour')
+    assert.equal(await h.page.locator('.tree-row-in-focus').count(), 0, 'the sky row line is gone')
+    assert.equal(await h.page.locator('#learner-goal-sidebar [data-goal-id="math-root"]').getAttribute('data-focus-region'), null,
+      'the section above the focus looks as without a focus')
+    if (!mobile) {
+      await examRow.hover()
+      assertFocusFloors(await readFocusLook(examRow, treeTitle), 'a hovered row outside the focus')
+    }
     const screenshotDir = fileURLToPath(new URL('../../tmp/level-completion-browser/', import.meta.url))
     await mkdir(screenshotDir, { recursive: true })
     await h.page.locator('#learner-goal-sidebar').screenshot({ path: `${screenshotDir}${mobile ? 'mobile' : 'desktop'}-tree-compact.png` })
@@ -828,11 +849,17 @@ try {
     // only after that navigation, otherwise the pending row focus steals it.
     await waitForTreeReveal(h.page, 'math-upper')
     const waiver = h.page.locator('[data-goal-id="math-upper"]').getByTestId('completion-tree-waiver')
+    // The click left the pointer where the reveal button was; after the tree opens it can rest on another row
+    // and open that row's hover tooltip too (seen in CI). Keep the pointer off the page content.
+    await h.page.mouse.move(0, 0)
     await h.page.keyboard.press('Tab')
     assert.equal(await waiver.evaluate(element => element === document.activeElement), true,
       'keyboard navigation enters the waiver icon after revealing its goal row')
-    const tooltip = h.page.getByRole('tooltip')
+    // The focused waiver names its own tooltip; take exactly that one.
+    await h.page.waitForFunction(element => Boolean(element?.getAttribute('aria-describedby')), await waiver.elementHandle())
+    const tooltip = h.page.locator(`[id="${await waiver.getAttribute('aria-describedby')}"]`)
     await tooltip.waitFor({ state: 'visible' })
+    assert.equal(await tooltip.getAttribute('role'), 'tooltip', 'the waiver describes itself by its tooltip')
     assert.equal(await tooltip.evaluate((element) => element.scrollHeight > element.clientHeight), true,
       'long valid assessment titles exercise an overflowing tooltip in a short viewport')
     await tooltip.getByText('Fachlich angerechnet', { exact: true }).click()
@@ -1039,7 +1066,7 @@ try {
     await card.getByRole('button', { name: 'Im Lernzielbaum anzeigen: Ableitungen für Wachstumsmodelle deuten', exact: true }).click()
     await waitForTreeReveal(h.page, 'math-upper')
     const row = h.page.locator('[data-goal-id="math-upper"]')
-    await row.locator('svg.lucide-send').waitFor()
+    await row.locator('[data-mark-state="active"] svg.lucide-send').waitFor()
     assert.equal(await row.locator('svg.lucide-minus, svg.lucide-check, svg.lucide-shield-check').count(), 0,
       'a planning exemption leaves the individual goal open')
     const clusterProgress = h.page.locator('[data-goal-id="math-root"]').getByTestId('completion-tree-progress')

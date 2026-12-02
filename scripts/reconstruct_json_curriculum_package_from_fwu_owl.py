@@ -1964,6 +1964,17 @@ def reconstruct(package: FwuPackage, temporary: Path) -> Reconstruction:
     documents = populate_generated_fields(
         package, registry, artifacts, normalized, paths, definition_profile
     )
+    # No package format carries a unit declared on a catalog cluster yet (1 December 2026). This stdlib-only
+    # compiler keeps its own copy of the recognizer of scripts/legacy_composition_view.py.
+    for artifact in artifacts:
+        if artifact.role != "canonical-landscape":
+            continue
+        landscape = documents[artifact.key]
+        for goal in landscape.get("goals") or []:
+            if isinstance(goal, dict) and goal.get("learningUnit") is not None:
+                fail(f"reconstructed landscape {artifact.logical_id}: goal {goal.get('id')} of landscape "
+                     f"{landscape.get('landscapeId')} declares learningUnit on its cluster; this curriculum package "
+                     "format cannot carry a unit declared on a catalog cluster")
     return Reconstruction(
         package,
         registry,

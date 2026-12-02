@@ -16,6 +16,8 @@ public class ClaudeV1LearningSessionRepository {
 
     private static final String COLUMNS =
             "token_hash, learner_id, started_at, expires_at, communication_locale, state_version, completion_contract";
+    /** A new session has rendered no goal image yet, so the insert leaves this column NULL. */
+    private static final String SELECT_COLUMNS = COLUMNS + ", last_rendered_goal_id";
 
     private final JdbcOperations jdbc;
 
@@ -36,7 +38,7 @@ public class ClaudeV1LearningSessionRepository {
 
     public Optional<ClaudeV1LearningSession> findByTokenHashForUpdate(String tokenHash) {
         return jdbc.query(
-                        "SELECT " + COLUMNS
+                        "SELECT " + SELECT_COLUMNS
                                 + " FROM claude_v1_learning_session WHERE token_hash = ? FOR UPDATE",
                         this::map,
                         tokenHash)
@@ -46,7 +48,7 @@ public class ClaudeV1LearningSessionRepository {
 
     public Optional<ClaudeV1LearningSession> findByTokenHash(String tokenHash) {
         return jdbc.query(
-                        "SELECT " + COLUMNS
+                        "SELECT " + SELECT_COLUMNS
                                 + " FROM claude_v1_learning_session WHERE token_hash = ?",
                         this::map,
                         tokenHash)
@@ -76,6 +78,15 @@ public class ClaudeV1LearningSessionRepository {
                 stamp, tokenHash);
     }
 
+    /**
+     * Records the goal whose approved image this session rendered last. The caller holds the session
+     * lock; this is presentation metadata and changes no learner result or revision.
+     */
+    public void updateLastRenderedGoalId(String tokenHash, String goalId) {
+        jdbc.update("UPDATE claude_v1_learning_session SET last_rendered_goal_id = ? WHERE token_hash = ?",
+                goalId, tokenHash);
+    }
+
     public int deleteExpired(Instant now) {
         return jdbc.update(
                 "DELETE FROM claude_v1_learning_session WHERE expires_at <= ?",
@@ -89,6 +100,7 @@ public class ClaudeV1LearningSessionRepository {
                 rs.getObject("started_at", java.time.OffsetDateTime.class).toInstant(),
                 rs.getObject("expires_at", java.time.OffsetDateTime.class).toInstant(),
                 rs.getString("communication_locale"),
-                rs.getLong("state_version"), rs.getString("completion_contract"));
+                rs.getLong("state_version"), rs.getString("completion_contract"),
+                rs.getString("last_rendered_goal_id"));
     }
 }

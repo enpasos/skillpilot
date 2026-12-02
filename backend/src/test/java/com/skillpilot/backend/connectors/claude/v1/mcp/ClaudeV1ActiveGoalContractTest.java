@@ -110,7 +110,7 @@ class ClaudeV1ActiveGoalContractTest {
                 .containsEntry("errorCode", "CONFLICT")
                 .hasEntrySatisfying("message", message -> assertThat(message.toString()).contains("already active"));
         assertThat(currentStateVersion()).isEqualTo(INITIAL_STATE_VERSION);
-        verify(coachToolFacade, never()).setActiveGoal(eq(learnerId), any(ActiveGoalRequest.class));
+        verifyNoActivation();
     }
 
     @Test
@@ -126,7 +126,51 @@ class ClaudeV1ActiveGoalContractTest {
                         "message",
                         message -> assertThat(message.toString()).contains("explicitly asks", "redirect enabled"));
         assertThat(currentStateVersion()).isEqualTo(INITIAL_STATE_VERSION);
+        verifyNoActivation();
+    }
+
+    /** Issue #230: a goal the current state does not offer is refused before anything is written. */
+    @Test
+    void aGoalThatIsNotOfferedIsRefusedBeforeAnyWrite() throws Exception {
+        stubCanonicalActiveGoal(null);
+
+        McpSchema.CallToolResult result = callActiveGoal("goal-not-offered", false, UUID.randomUUID().toString());
+
+        assertThat(result.isError()).isTrue();
+        assertThat(payload(result))
+                .containsEntry("errorCode", "CONFLICT")
+                .hasEntrySatisfying("message", message -> assertThat(message.toString()).contains("not offered"));
+        assertThat(currentStateVersion()).isEqualTo(INITIAL_STATE_VERSION);
+        verifyNoActivation();
+        verify(coachToolFacade, times(1)).getLearnerState(learnerId);
+    }
+
+    /** With a plan and AutoPilot off the plan choices are the offer; a choice starts through the plan transition. */
+    @Test
+    void aPlanChoiceStartsThroughThePlanTransitionAndAnythingElseIsRefused() throws Exception {
+        stubCanonicalActiveGoal(null);
+        String choice = "plan-choice";
+        when(coachToolFacade.getManualCoachPlanGoals(eq(learnerId), any())).thenReturn(java.util.Optional.of(List.of(
+                new com.skillpilot.backend.service.LearnerLearningPlanService.CoachPlanGoal(choice, "Plan goal", "Physik"))));
+        when(coachToolFacade.selectManualCoachPlanGoal(learnerId, choice)).thenAnswer(invocation -> {
+            Learner learner = learnerRepository.findById(learnerId).orElseThrow();
+            learner.setCoachStateRevision(learner.getCoachStateRevision() + 1);
+            learnerRepository.save(learner);
+            return learnerState(choice);
+        });
+
+        McpSchema.CallToolResult frontierGoal = callActiveGoal(NEXT_GOAL_ID, false, UUID.randomUUID().toString());
+        assertThat(frontierGoal.isError()).isTrue();
+        assertThat(payload(frontierGoal)).containsEntry("errorCode", "CONFLICT");
+        assertThat(currentStateVersion()).isEqualTo(INITIAL_STATE_VERSION);
+
+        McpSchema.CallToolResult chosen = callActiveGoal(choice, false, UUID.randomUUID().toString());
+        assertThat(chosen.isError()).isFalse();
+        assertThat(payload(chosen)).containsEntry("activatedGoalId", choice).containsEntry("redirectApplied", false);
+        assertThat(currentStateVersion()).isEqualTo(INITIAL_STATE_VERSION + 1);
+        verify(coachToolFacade, times(1)).selectManualCoachPlanGoal(learnerId, choice);
         verify(coachToolFacade, never()).setActiveGoal(eq(learnerId), any(ActiveGoalRequest.class));
+        verify(coachToolFacade, never()).activateOfferedGoal(eq(learnerId), any(ActiveGoalRequest.class), any());
     }
 
     @Test
@@ -158,9 +202,9 @@ class ClaudeV1ActiveGoalContractTest {
                                         "goalVisualization",
                                         "before any learner-facing response"));
         assertThat(currentStateVersion()).isEqualTo(11L);
-        verify(coachToolFacade).setActiveGoal(
-                learnerId,
-                new ActiveGoalRequest(NEXT_GOAL_ID, true));
+        verify(coachToolFacade).activateOfferedGoal(
+                eq(learnerId), eq(new ActiveGoalRequest(NEXT_GOAL_ID, true)), any(UnifiedLearnerStateResponse.class));
+        verify(coachToolFacade, never()).setActiveGoal(eq(learnerId), any(ActiveGoalRequest.class));
     }
 
     @Test
@@ -174,9 +218,9 @@ class ClaudeV1ActiveGoalContractTest {
                 .containsEntry("activatedGoalId", NEXT_GOAL_ID)
                 .containsEntry("redirectApplied", false)
                 .doesNotContainKey("displacedGoalId");
-        verify(coachToolFacade).setActiveGoal(
-                learnerId,
-                new ActiveGoalRequest(NEXT_GOAL_ID, false));
+        verify(coachToolFacade).activateOfferedGoal(
+                eq(learnerId), eq(new ActiveGoalRequest(NEXT_GOAL_ID, false)), any(UnifiedLearnerStateResponse.class));
+        verify(coachToolFacade, never()).setActiveGoal(eq(learnerId), any(ActiveGoalRequest.class));
     }
 
     @Test
@@ -191,10 +235,11 @@ class ClaudeV1ActiveGoalContractTest {
         assertThat(replay.isError()).isFalse();
         assertThat(payload(replay)).isEqualTo(payload(first));
         assertThat(currentStateVersion()).isEqualTo(11L);
+        // One full coach state per selection (issue #230): the adapter's own read under the lock.
         verify(coachToolFacade, times(1)).getLearnerState(learnerId);
-        verify(coachToolFacade, times(1)).setActiveGoal(
-                learnerId,
-                new ActiveGoalRequest(NEXT_GOAL_ID, true));
+        verify(coachToolFacade, times(1)).activateOfferedGoal(
+                eq(learnerId), eq(new ActiveGoalRequest(NEXT_GOAL_ID, true)), any(UnifiedLearnerStateResponse.class));
+        verify(coachToolFacade, never()).setActiveGoal(eq(learnerId), any(ActiveGoalRequest.class));
     }
 
     @Test
@@ -241,44 +286,53 @@ class ClaudeV1ActiveGoalContractTest {
         assertThat(currentStateVersion()).isEqualTo(INITIAL_STATE_VERSION);
     }
 
+    /** Side finding of issue #230: a unit opening started in place of the requested goal is a conflict. */
     @Test
-    void inconsistentCanonicalSuccessIsRejectedAndItsRevisionIsRolledBack() throws Exception {
+    void aSubstitutedActivationIsAConflictAndItsRevisionIsRolledBack() throws Exception {
         when(coachToolFacade.getLearnerState(learnerId)).thenReturn(learnerState(null));
-        when(coachToolFacade.setActiveGoal(eq(learnerId), any(ActiveGoalRequest.class)))
+        when(coachToolFacade.activateOfferedGoal(eq(learnerId), any(ActiveGoalRequest.class), any()))
                 .thenAnswer(invocation -> {
                     Learner learner = learnerRepository.findById(learnerId).orElseThrow();
                     learner.setCoachStateRevision(learner.getCoachStateRevision() + 1);
                     learnerRepository.save(learner);
-                    return learnerState(CURRENT_GOAL_ID);
+                    return CURRENT_GOAL_ID;
                 });
 
         McpSchema.CallToolResult result = callActiveGoal(NEXT_GOAL_ID, false, UUID.randomUUID().toString());
 
         assertThat(result.isError()).isTrue();
         assertThat(payload(result))
-                .containsEntry("errorCode", "INTERNAL_ERROR")
-                .containsEntry("message", "The operation could not be completed.");
+                .containsEntry("errorCode", "CONFLICT")
+                .hasEntrySatisfying("message", message -> assertThat(message.toString())
+                        .contains("cannot be started directly"));
         assertThat(currentStateVersion()).isEqualTo(INITIAL_STATE_VERSION);
+        verify(coachToolFacade, never()).setActiveGoal(eq(learnerId), any(ActiveGoalRequest.class));
     }
 
     private void stubCanonicalActiveGoal(String initialGoalId) {
         AtomicReference<String> activeGoalId = new AtomicReference<>(initialGoalId);
         when(coachToolFacade.getLearnerState(learnerId))
                 .thenAnswer(invocation -> learnerState(activeGoalId.get()));
-        when(coachToolFacade.setActiveGoal(eq(learnerId), any(ActiveGoalRequest.class)))
+        when(coachToolFacade.activateOfferedGoal(eq(learnerId), any(ActiveGoalRequest.class), any()))
                 .thenAnswer(invocation -> {
                     ActiveGoalRequest request = invocation.getArgument(1);
                     Learner learner = learnerRepository.findById(learnerId).orElseThrow();
                     learner.setCoachStateRevision(learner.getCoachStateRevision() + 1);
                     learnerRepository.save(learner);
                     activeGoalId.set(request.goalId());
-                    return learnerState(request.goalId());
+                    return request.goalId();
                 });
+    }
+
+    private void verifyNoActivation() {
+        verify(coachToolFacade, never()).setActiveGoal(eq(learnerId), any(ActiveGoalRequest.class));
+        verify(coachToolFacade, never()).activateOfferedGoal(eq(learnerId), any(ActiveGoalRequest.class), any());
+        verify(coachToolFacade, never()).selectManualCoachPlanGoal(eq(learnerId), any());
     }
 
     private void stubCanonicalFailure(HttpStatus status, String reason) {
         when(coachToolFacade.getLearnerState(learnerId)).thenReturn(learnerState(null));
-        when(coachToolFacade.setActiveGoal(eq(learnerId), any(ActiveGoalRequest.class)))
+        when(coachToolFacade.activateOfferedGoal(eq(learnerId), any(ActiveGoalRequest.class), any()))
                 .thenThrow(new ResponseStatusException(status, reason));
     }
 
@@ -288,7 +342,8 @@ class ClaudeV1ActiveGoalContractTest {
         return new UnifiedLearnerStateResponse(
                 null,
                 null,
-                activeGoal == null ? List.of(goal(NEXT_GOAL_ID)) : List.of(activeGoal),
+                // The redirect target stays on the published frontier while another goal is active.
+                activeGoal == null ? List.of(goal(NEXT_GOAL_ID)) : List.of(activeGoal, goal(NEXT_GOAL_ID)),
                 null,
                 List.of(requiredAction),
                 List.of(),

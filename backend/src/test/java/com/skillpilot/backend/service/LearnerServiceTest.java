@@ -1272,14 +1272,19 @@ public class LearnerServiceTest {
                                 .isEqualTo(org.springframework.http.HttpStatus.BAD_REQUEST));
     }
 
-    @Test
-    void followedPlanStartsExplicitlyThenHandsOffAfterCompletionEvenWithAutopilotDisabled() {
+    /**
+     * The handoff after a passed goal starts the plan's next goal only with AutoPilot on; with it off
+     * the learner chooses (Product Owner, 1 December 2026, issue #230).
+     */
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void followedPlanStartsExplicitlyThenHandsOffAfterCompletionOnlyWithAutopilot(boolean autoPilot) {
         prepareRepresentationLearningPlan();
         replaceRepresentationLearningPlanSchedule(
                 LocalDate.parse("2026-09-02"),
                 LocalDate.parse("2026-09-02"),
                 List.of(CANONICAL_CHOOSE_REPRESENTATION_ID, CANONICAL_CREATE_REPRESENTATION_ID));
-        learnerService.setPreferences(learnerId, "SEQUENTIAL", false, null, null, true);
+        learnerService.setPreferences(learnerId, "SEQUENTIAL", autoPilot, null, null, true);
 
         var beforeExplicitStart = learnerService.getLearnerState(learnerId);
         assertThat(beforeExplicitStart.activeGoal()).isNull();
@@ -1292,11 +1297,20 @@ public class LearnerServiceTest {
                         Map.of(CANONICAL_CHOOSE_REPRESENTATION_ID, 1.0),
                         CANONICAL_CHOOSE_REPRESENTATION_ID));
 
-        assertThat(completion.activeGoal()).isNotNull();
-        assertThat(completion.activeGoal().id())
-                .isEqualTo(CANONICAL_CREATE_REPRESENTATION_ID);
-        assertThat(learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId())
-                .isEqualTo(CANONICAL_CREATE_REPRESENTATION_ID);
+        if (autoPilot) {
+            assertThat(completion.activeGoal()).isNotNull();
+            assertThat(completion.activeGoal().id())
+                    .isEqualTo(CANONICAL_CREATE_REPRESENTATION_ID);
+            assertThat(learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId())
+                    .isEqualTo(CANONICAL_CREATE_REPRESENTATION_ID);
+        } else {
+            assertThat(completion.activeGoal()).isNull();
+            assertThat(learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId()).isNull();
+            // The plan's next goal stays the learner's choice.
+            assertThat(learnerLearningPlanService.getManualCoachPlanGoals(learnerId, "de")).hasValueSatisfying(choices ->
+                    assertThat(choices).extracting(LearnerLearningPlanService.CoachPlanGoal::goalId)
+                            .startsWith(CANONICAL_CREATE_REPRESENTATION_ID));
+        }
         assertThat(plannedGoalRepository.findByLearner_SkillpilotId(learnerId))
                 .extracting(PlannedGoal::getGoalId)
                 .containsExactly(CANONICAL_REPRESENTATION_CLUSTER_ID);
@@ -1349,7 +1363,8 @@ public class LearnerServiceTest {
         Learner learner = learnerRepository.findById(learnerId).orElseThrow();
         learner.setLearningPlanPeriodBasis(PeriodBasis.valueOf(basisName));
         learnerRepository.saveAndFlush(learner);
-        learnerService.setPreferences(learnerId, "SEQUENTIAL", false, null, null, true);
+        // The handoff after a passed goal runs only with AutoPilot on (1 December 2026).
+        learnerService.setPreferences(learnerId, "SEQUENTIAL", true, null, null, true);
         // The learner explicitly starts a permissible goal before its scheduled day.
         learnerService.setActiveGoal(learnerId, CANONICAL_CHOOSE_REPRESENTATION_ID);
 
@@ -1502,6 +1517,46 @@ public class LearnerServiceTest {
         assertThat(after.getBlocksJson()).isEqualTo(blocksBefore);
         assertThat(after.getRevision()).isEqualTo(planRevisionBefore);
         assertThat(learnerService.getMastery(learnerId)).isEqualTo(masteryBefore);
+    }
+
+    /**
+     * The automatic reconciliation (the Cockpit calls it whenever plans are followed and no goal is
+     * active) starts the plan's next goal only with AutoPilot on; with it off the learner chooses
+     * (Product Owner, 1 December 2026, issue #230). An explicit continuation still starts it.
+     */
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void automaticReconciliationStartsAPlanGoalOnlyWithAutopilot(boolean autoPilot) {
+        prepareRepresentationLearningPlan();
+        LocalDate today = learnerLearningPlanService.getTodayStatus(learnerId, "de").asOf();
+        replaceRepresentationLearningPlanSchedule(today, today,
+                List.of(CANONICAL_CHOOSE_REPRESENTATION_ID, CANONICAL_CREATE_REPRESENTATION_ID));
+        learnerService.setPreferences(learnerId, "SEQUENTIAL", autoPilot, null, null, true);
+        long revisionBefore = learnerRepository.findById(learnerId).orElseThrow().getCoachStateRevision();
+        var focusBefore = learnerService.getPlannedGoals(learnerId);
+
+        var reconciled = learnerLearningPlanService.reconcile(learnerId, new LearnerLearningPlanApi.ReconcileRequest(today));
+
+        if (autoPilot) {
+            assertThat(reconciled.changed()).isTrue();
+            assertThat(learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId())
+                    .isEqualTo(CANONICAL_CHOOSE_REPRESENTATION_ID);
+            return;
+        }
+        assertThat(reconciled.changed()).isFalse();
+        assertThat(reconciled.activeGoalId()).isNull();
+        var learner = learnerRepository.findById(learnerId).orElseThrow();
+        assertThat(learner.getActiveGoalId()).isNull();
+        assertThat(learner.getCoachStateRevision()).isEqualTo(revisionBefore);
+        assertThat(learnerService.getPlannedGoals(learnerId)).isEqualTo(focusBefore);
+        // The plan's next goal is the first choice, and an explicit continuation starts exactly it.
+        assertThat(learnerLearningPlanService.getManualCoachPlanGoals(learnerId, "de")).hasValueSatisfying(choices ->
+                assertThat(choices.getFirst()).satisfies(first -> {
+                    assertThat(first.goalId()).isEqualTo(CANONICAL_CHOOSE_REPRESENTATION_ID);
+                    assertThat(first.planProposal()).isTrue();
+                }));
+        var resumed = learnerLearningPlanService.resumeExplicitly(learnerId, new LearnerLearningPlanApi.ReconcileRequest(today));
+        assertThat(resumed.state().activeGoal().id()).isEqualTo(CANONICAL_CHOOSE_REPRESENTATION_ID);
     }
 
     @Test
@@ -1709,7 +1764,8 @@ public class LearnerServiceTest {
                                 null,
                                 List.of(CANONICAL_PHYSICS_ORIENTATION_ID)))),
                 planDate);
-        learnerService.setPreferences(learnerId, "SEQUENTIAL", false, null, null, true);
+        // The handoff after a passed goal runs only with AutoPilot on (Product Owner, 1 December 2026).
+        learnerService.setPreferences(learnerId, "SEQUENTIAL", true, null, null, true);
         learnerService.setActiveGoal(learnerId, CANONICAL_CHOOSE_REPRESENTATION_ID);
 
         var completion = learnerService.setMastery(
@@ -1801,7 +1857,8 @@ public class LearnerServiceTest {
         Instant capturedAt = plan.getCapturedAt();
         assertThat(learnerLearningPlanService.getPlan(
                 learnerId, CANONICAL_MATH_LANDSCAPE_ID, LocalDate.parse("2026-09-02")).stale()).isFalse();
-        learnerService.setPreferences(learnerId, "SEQUENTIAL", false, null, null, true);
+        // The handoff after a passed goal runs only with AutoPilot on (Product Owner, 1 December 2026).
+        learnerService.setPreferences(learnerId, "SEQUENTIAL", true, null, null, true);
         learnerService.setActiveGoal(learnerId, CANONICAL_CHOOSE_REPRESENTATION_ID);
 
         var completion = learnerService.setMastery(learnerId, new MasteryUpdateRequest(
@@ -1973,7 +2030,8 @@ public class LearnerServiceTest {
         try {
             LocalDate day = LocalDate.parse("2026-09-02");
             storeTwoDueRepresentationGoals(day, moved, false);
-            learnerService.setPreferences(learnerId, "SEQUENTIAL", false, null, null, true);
+            // The handoff after a passed goal runs only with AutoPilot on (Product Owner, 1 December 2026).
+            learnerService.setPreferences(learnerId, "SEQUENTIAL", true, null, null, true);
             learnerService.setPlannedGoals(learnerId, Set.of(CANONICAL_CHOOSE_REPRESENTATION_ID));
             learnerService.setActiveGoal(learnerId, CANONICAL_CHOOSE_REPRESENTATION_ID);
 
@@ -4585,6 +4643,8 @@ public class LearnerServiceTest {
     @Test
     void verifiedRecallCompletionHandsOffToTheNextGoalInTheSameValidPlanWithOneRevision() {
         prepareMemoryThenRepresentationLearningPlan();
+        // The handoff after a passed goal runs only with AutoPilot on (Product Owner, 1 December 2026).
+        learnerService.setPreferences(learnerId, "SEQUENTIAL", true, null, null, true);
 
         var prompt = learnerService.startVerifiedRecallBatch(
                 learnerId,
@@ -4624,6 +4684,8 @@ public class LearnerServiceTest {
     @Test
     void legacyVerifiedRecallCompletionAlsoHandsOffWithOneRevision() {
         prepareMemoryThenRepresentationLearningPlan();
+        // The handoff after a passed goal runs only with AutoPilot on (Product Owner, 1 December 2026).
+        learnerService.setPreferences(learnerId, "SEQUENTIAL", true, null, null, true);
 
         var prompt = learnerService.startVerifiedRecall(
                 learnerId,

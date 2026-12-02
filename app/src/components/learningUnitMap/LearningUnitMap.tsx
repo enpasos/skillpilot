@@ -7,7 +7,9 @@ import { Background, BackgroundVariant, MarkerType, MiniMap, ReactFlow, ReactFlo
 import '@xyflow/react/dist/style.css'
 import type { LearningEntryProgress, LearningMapCommand, LearningMapFixture } from './types'
 import { MapNode, type LearningFlowNode, type LearningMapGoalAction } from './MapNode'
-import { getEntryKindLabel, plainMapTitle } from './presentation'
+import { entryMark, getEntryKindLabel, plainMapTitle } from './presentation'
+import { GoalMark } from '../GoalMark'
+import { focusRegionLabel, type FocusRegion } from '../goalKindMarks'
 import { MathText } from '../MathText'
 import { useMapNavigation } from './useMapNavigation'
 import { layoutLearningScope, NODE_HEIGHT, NODE_WIDTH, restartLearningScopeLayoutWorker, type LearningScopeLayout } from './layoutLearningScope'
@@ -33,6 +35,8 @@ type MapProps = {
   rootLabel?: string
   learnerProgress?: Record<string, LearningEntryProgress>
   activeGoalId?: string | null
+  /** The learner's focus region of an entry (goal-marks.md, section 5); absent, the map shows no region. */
+  getFocusRegion?: (entryId: string) => FocusRegion | undefined
   initialScopeId?: string
   command?: LearningMapCommand | null
   /** Camera context only; it never adds nodes, changes results or renders assessment content. */
@@ -78,7 +82,7 @@ function useNarrowScreen() {
 
 function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = false,
   active = true, headingMode = 'standard', rootLabel,
-  learnerProgress, activeGoalId, initialScopeId, command, assessmentContext, onEntrySelect,
+  learnerProgress, activeGoalId, getFocusRegion, initialScopeId, command, assessmentContext, onEntrySelect,
   onSelectionChange, materialScopes, getGoalAction, onReturnToTree, onEscape, language = 'de',
   toolbar, locationBarContainer }: MapProps) {
   const label = (de: string, en: string) => language === 'en' ? en : de
@@ -358,12 +362,13 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
       ...nodeDimensions, measured: nodeDimensions, draggable: false, selectable: false,
       data: { entry, childCount: entry.children?.length ?? 0,
         ports: activeLayout.ports[id], active: selectedId === id,
-        progress: learnerProgress?.[id], activeLearningGoal: activeGoalId === id, unitEntry: id === scope.orientationGoalId, language,
+        progress: learnerProgress?.[id], activeLearningGoal: activeGoalId === id, focusRegion: getFocusRegion?.(id),
+        unitEntry: id === scope.orientationGoalId, language,
         related: selectedId !== id && related.has(id), muted: !!selectedId && !related.has(id) && !goalAction && !assessmentPeer,
         goalAction,
         onSelect: select, onOpen: open } }
   }) : [], [activeLayout, fixture, nav.scopeId, scope.orientationGoalId, visibleIds, selectedId, inspected, related, select, open,
-    learnerProgress, activeGoalId, language, getGoalAction])
+    learnerProgress, activeGoalId, getFocusRegion, language, getGoalAction])
 
   const edges = useMemo<Edge[]>(() => activeLayout?.edges.map(edge => {
     const highlighted = edge.source === selectedId || edge.target === selectedId
@@ -379,7 +384,9 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
     const declared = relation?.unitOrder === 'declared' || lifted || closing
     const guided = relation?.kind === 'unitEntry' || relation?.kind === 'guidedStudy'
     const recommended = relation?.kind === 'studyRecommendation'
-    const color = backward ? highlighted ? '#b42318' : '#d4553a' : highlighted ? '#2870b0' : declared ? '#6f8193' : '#9aa4ae'
+    // Board tokens (learningUnitMap.css), so that the lines follow the dark mode.
+    const color = backward ? highlighted ? 'var(--lum-edge-backward-highlight)' : 'var(--lum-edge-backward)'
+      : highlighted ? 'var(--lum-edge-highlight)' : declared ? 'var(--lum-edge-declared)' : 'var(--lum-edge)'
     const summary = relation?.kind === 'summary' && !declared && !backward
     const sourceTitle = fixture.entries[relationSource].title
     const targetTitle = fixture.entries[relationTarget].title
@@ -481,8 +488,17 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
           onKeyDown={event => { if (event.key === 'Enter' && matches[0]) { event.preventDefault(); selectSearchResult(matches[0]) } }} />
         {query && <button type="button" aria-label={label('Suche leeren', 'Clear search')} onClick={() => { setQuery(''); searchInput.current?.focus() }}><X size={13} /></button>}
         {searchOpen && <div className="lum-search-results" role="listbox" aria-label={label('Suchtreffer', 'Search results')}>
-          {matches.slice(0, 8).map(id => <button key={id} type="button" role="option" aria-selected={selectedId === id}
-            onClick={() => selectSearchResult(id)}><MathText text={getGoalAction?.(nav.scopeId, id)?.title ?? fixture.entries[id].title} /><span className="lum-search-kind">{getEntryKindLabel(fixture.entries[id], language)}</span></button>)}
+          {matches.slice(0, 8).map(id => {
+            // The same mark as on the box; its state and focus region are the option's description.
+            const focus = getFocusRegion?.(id)
+            const mark = entryMark(fixture.entries[id].kind, language, learnerProgress?.[id],
+              { aggregate: (fixture.entries[id].children?.length ?? 0) > 0, active: activeGoalId === id, focus })
+            return <button key={id} type="button" role="option" aria-selected={selectedId === id} data-focus-region={focus}
+              aria-description={[mark.label, focus && focusRegionLabel(focus, language)].filter(Boolean).join('. ')}
+              onClick={() => selectSearchResult(id)}><GoalMark mark={mark} size={14} decorative />
+              <span className="lum-search-title"><MathText text={getGoalAction?.(nav.scopeId, id)?.title ?? fixture.entries[id].title} /></span>
+              <span className="lum-search-kind">{getEntryKindLabel(fixture.entries[id], language)}</span></button>
+          })}
           {!matches.length && <p>{label('Keine Treffer in dieser Ebene.', 'No matches in this level.')}</p>}
           {matches.length > 8 && <small>{matches.length} {label('Treffer · Suche eingrenzen', 'matches · narrow your search')}</small>}
         </div>}
@@ -540,10 +556,10 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
             onNodeDoubleClick={(_event, node) => open(node.id)}
             onPaneClick={() => { setSelection(null); setSearchOpen(false) }}
             proOptions={{ hideAttribution: true }} preventScrolling>
-            <Background variant={BackgroundVariant.Dots} gap={24} size={0.65} color="#e3e6e9" />
+            <Background variant={BackgroundVariant.Dots} gap={24} size={0.65} color="var(--lum-dots)" />
           </ReactFlow>
           {outside && railAnchor && <OutsideConnectionRails key={selectedId} connections={outside} anchor={narrowScreen ? null : railAnchor}
-            learnerProgress={learnerProgress} activeGoalId={activeGoalId} language={language} onJump={jumpTo} />}
+            learnerProgress={learnerProgress} activeGoalId={activeGoalId} getFocusRegion={getFocusRegion} language={language} onJump={jumpTo} />}
         </div>
         {layoutError && <div className="lum-layout-error" role="alert" data-testid="learner-map-layout-error"><p>{layoutError}</p>
           <button type="button" onClick={() => { restartLearningScopeLayoutWorker(); setLayoutError(null); setLayoutAttempt(value => value + 1) }}>{label('Erneut versuchen', 'Try again')}</button>
@@ -576,8 +592,8 @@ function MapScene({ fixture, examples, exampleId, onExampleChange, embedded = fa
               'Arrows lead from preparation to application. Dashed arrows summarize individual requirements and provide context between sections.')}>{direction === 'RIGHT' ? '→' : '↓'} {label('Vorbereitung zur Anwendung', 'Preparation to application')}<span> · {label('Doppelklick hinein · Shift + Doppelklick heraus', 'Double-click in · Shift + double-click out')}</span></span>
           </div>
           {showMinimap && <MiniMap pannable zoomable style={{ width: narrowScreen ? 100 : 144, height: narrowScreen ? 44 : 56 }}
-            nodeColor="#d5e1ec" nodeStrokeColor="#9db2c4" nodeBorderRadius={2}
-            maskColor="rgba(245,247,249,0.75)" ariaLabel={label('Übersichtskarte', 'Overview map')} />}
+            nodeColor="var(--lum-minimap-node)" nodeStrokeColor="var(--lum-minimap-stroke)" nodeBorderRadius={2}
+            maskColor="var(--lum-minimap-mask)" ariaLabel={label('Übersichtskarte', 'Overview map')} />}
         </div>
       </section>
     </div>

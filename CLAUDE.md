@@ -18,6 +18,18 @@ visits. Autopilot determines only who chooses the next frontier goal. With it
 off the learner chooses in chat. With it on the backend chooses and the coach
 continues in chat. See the opening product decision in `AGENTS.md`.
 
+**The coach starts only what was offered (1 December 2026, issue #230).** One
+offer function (`ai/CoachGoalOffer`) publishes the Claude `frontier` and checks
+`set_skillpilot_active_goal` on the state the write already holds under the
+learner lock; anything else is a conflict before a write. Material-bound units
+(Hessian E.1 and its child) are focus choices. With a followed plan and
+AutoPilot off the learner chooses in chat on every path (plan's next goal
+first, as resume starts it; plain "weiter" chooses it; a named subject leaves
+the goal open; no handoff after a passed goal and no automatic reconciliation
+start, also in the Cockpit). With AutoPilot on, another
+reachable goal stays selectable on request. Claude first; ChatGPT follows,
+Gemini unchanged. See the decision near the top of `AGENTS.md`.
+
 **Card memorization (23 November 2026, issue #85).** Cards are not graph
 goals. A card enters the learner's box only when its understanding goals
 (card field `originGoalIds`) in the Personal Curriculum are passed or credited,
@@ -418,14 +430,26 @@ last unit, every arrow on its own route, and the goal book's pages follow it
 (`GBU-011`); for the Gymnasium the rule is a report only
 (`npm --prefix app run report:board-order`). The learner tree places visible prerequisites and authored unit steps before their successors, including within nested units. Independent siblings retain a stable order.
 
-Across subjects and pilot settings, green checks identify the learner's own
-successful goal evidence. The same checks in gray identify evidence-backed
-indirect credit. A goal without evidence keeps the open or active mark,
-including when the current assignment can finish without it. Since 30 November
-2026 the open mark shows what is to be done: a signpost for an opening, a task
-sheet for an assessment, a card stack for a deck, the target for a subject
-goal (map, rails and tree; the meta line names "Einstieg", "Prüfung" and
-"Lernkarten" and no longer "Fachziel"). Show section
+Goal marks (Product Owner, 1 December 2026; `docs/concept/skill-graph/goal-marks.md`):
+one component `GoalMark` with two channels in tree, map, rails, search,
+goal card and header. The glyph always says the kind (target subject goal,
+signpost opening, task sheet assessment, card stack deck, `Layers3` for every
+unit and section) and no state replaces it. Colour and a badge at the lower
+right say the state: open ink without badge, active amber with a paper plane,
+the learner's own successful evidence green with a filled disc and check,
+evidence-backed indirect credit gray with an open ring and the same check;
+active wins over evidence and the name carries both. Units and sections show
+a pie of own and credited shares, a disc or ring when complete; the goal card
+counts the same way. A goal without evidence keeps the open or active mark,
+including when the current assignment can finish without it. No mark is
+ever red (only successes are stored). Product Owner, 1 December 2026: the
+focus region by intensity (variant C): outside the learning focus every glyph
+is pale (`#76869c` / dark `#718197`) with its badge in full state colour and
+a regular gray title, inside the title is strong (600), the same on tree,
+map boxes, rails, search and goal card ("Im Lernfokus: …" / "Außerhalb des
+Lernfokus"); no sky line at the rows; one region from `focusRegion.ts`; the
+map board follows dark mode; the meta line names "Einstieg", "Prüfung" and
+"Lernkarten" and no longer "Fachziel". Show section
 certification separately from individual goal progress. Experimental content
 is regular learning. Offer a feasible investigation at home or suitable data
 the learner can investigate in chat, and attribute only their own performance.

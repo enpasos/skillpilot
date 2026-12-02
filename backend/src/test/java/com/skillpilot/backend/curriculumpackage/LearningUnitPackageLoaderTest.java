@@ -229,6 +229,23 @@ class LearningUnitPackageLoaderTest {
                 .hasMessageContaining("exact runtime 1.2");
     }
 
+    /**
+     * A unit declared on a catalog cluster (1 December 2026) has no lossless package transport yet: the loader refuses
+     * the field by name, with its goal and landscape, instead of dropping it.
+     */
+    @Test void rejectsAUnitDeclaredOnACatalogCluster() throws Exception {
+        Fixture fixture = fixture(false);
+        ObjectNode landscape = fixture.read(LANDSCAPE);
+        // The loader refuses the field on any goal, before any reading of the unit.
+        JsonNode cluster = landscape.withArray("goals").get(0);
+        ((ObjectNode) cluster).putObject("learningUnit").put("promise", "Ich kann es.").put("promiseEn", "I can do it.")
+                .put("revision", "2026-12-01-v1");
+        fixture.write(LANDSCAPE, landscape);
+        assertThatThrownBy(() -> fixture.loader().load()).isInstanceOf(CurriculumPackageException.class)
+                .hasMessageContaining("Goal " + cluster.path("id").asText() + " of landscape " + landscape.path("landscapeId").asText()
+                        + " declares learningUnit on its cluster");
+    }
+
     @Test void runtime10PackageCannotCarryReviewRecords() throws Exception {
         Fixture fixture = fixture(true);
         ObjectNode catalog = fixture.read(CATALOG);

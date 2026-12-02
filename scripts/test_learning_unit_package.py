@@ -445,5 +445,56 @@ class CatalogAndProvisioningTest(unittest.TestCase):
         self.assertEqual(contracts.CATALOG_SCHEMA_ID, trusted.trusted_schema_metadata["runtimeCatalogSchema"][0])
 
 
+class CatalogLearningUnitRefusalTest(unittest.TestCase):
+    """Product Owner decision of 1 December 2026: a course unit is declared on its catalog cluster
+    (``learningUnit`` on a goal). No package format carries the field yet, so every package path refuses it by
+    name, with its goal and landscape (docs/dev/course-units-on-clusters-concept-2026-12-01.md, section 5)."""
+
+    @staticmethod
+    def declared() -> dict[str, Any]:
+        landscape = unit_landscape()
+        landscape["goals"].insert(0, {"id": "cluster", "type": "cluster", "title": "Unit", "contains": ["A", "Q"],
+                                      "learningUnit": {"promise": "Ich kann es.", "promiseEn": "I can do it.",
+                                                       "revision": "2026-12-01-v1"}})
+        return landscape
+
+    def test_the_recognizer_names_goal_and_landscape(self) -> None:
+        import legacy_composition_view as legacy
+        self.assertIsNone(legacy.catalog_learning_unit_refusal(unit_landscape()))
+        self.assertEqual(["cluster"], legacy.catalog_learning_unit_goal_ids(self.declared()))
+        self.assertRegex(legacy.catalog_learning_unit_refusal(self.declared()),
+                         r"^goal cluster of landscape L declares learningUnit on its cluster; ")
+
+    def test_the_release_model_compiler_refuses_it_before_any_projection(self) -> None:
+        import compile_curriculum_release_model as compiler
+        compiler.refuse_catalog_learning_units(unit_landscape(), "test.json")
+        with self.assertRaisesRegex(compiler.CompilationError,
+                                    r"Landscape L \(test\.json\): goal cluster of landscape L declares learningUnit"):
+            compiler.refuse_catalog_learning_units(self.declared(), "test.json")
+
+    def test_the_layer_projection_fails_closed(self) -> None:
+        self.assertTrue(lu.has_learning_unit_content(self.declared()))
+        with self.assertRaisesRegex(lu.LearningUnitError, r"goal cluster of landscape L declares learningUnit"):
+            lu.project_out_learning_units(self.declared())
+
+    def test_the_closed_v12_landscape_contract_refuses_it_too(self) -> None:
+        schema = json.loads((V1_2 / "compiled-landscape.schema.json").read_bytes())
+        goal = {"$schema": schema["$schema"], "$defs": schema["$defs"], "$ref": "#/$defs/goal"}
+        accepted = {"id": "c", "title": "Unit", "description": "Unit", "weight": 1, "tags": [], "contains": ["a"],
+                    "requires": [], "dimensionTags": {"framework": "f", "demandLevel": "AB1", "processCompetencies": [],
+                                                      "guidingIdeas": [], "phase": "GLOBAL"},
+                    "type": "cluster", "semanticKind": "curricularArea"}
+        validator = Draft202012Validator(goal, format_checker=FormatChecker())
+        self.assertEqual([], [error.message for error in validator.iter_errors(accepted)])
+        refused = {**accepted, "learningUnit": {"promise": "p", "promiseEn": "p", "revision": "2026-12-01-v1"}}
+        self.assertTrue(list(validator.iter_errors(refused)))
+
+    def test_no_packaged_catalog_declares_it(self) -> None:
+        import legacy_composition_view as legacy
+        for path in sorted((REPO / "curricula/DE/Gymnasium/canonical").glob("*.json")):
+            with self.subTest(path=path.name):
+                self.assertEqual([], legacy.catalog_learning_unit_goal_ids(json.loads(path.read_bytes())))
+
+
 if __name__ == "__main__":
     unittest.main()

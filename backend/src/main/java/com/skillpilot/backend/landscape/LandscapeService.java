@@ -366,6 +366,8 @@ public class LandscapeService {
                 gc.setType(g.getType());
                 gc.setNodeKind(g.getNodeKind());
                 gc.setExamData(localizeExamData(g.getExamData(), lang));
+                // A unit declared on its cluster belongs to the unit layer, like programUnits and goalPlacements.
+                gc.setLearningUnit(g.getLearningUnit());
 
                 // Localize Goal Title/Desc
                 gc.setTitle(english && StringUtils.hasText(g.getTitleEn()) ? g.getTitleEn() : g.getTitle());

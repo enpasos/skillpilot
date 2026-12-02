@@ -38,6 +38,19 @@ class ClaudeV1LearningSessionRepositoryJdbcTest {
     }
 
     @Test
+    void recordsTheLastRenderedGoalAsSessionMetadataOnly() {
+        JdbcOperations jdbc = mock(JdbcOperations.class);
+        ClaudeV1LearningSessionRepository repository = new ClaudeV1LearningSessionRepository(jdbc);
+
+        repository.updateLastRenderedGoalId("token-hash", "goal-id");
+
+        verify(jdbc).update(
+                "UPDATE claude_v1_learning_session SET last_rendered_goal_id = ? WHERE token_hash = ?",
+                "goal-id",
+                "token-hash");
+    }
+
+    @Test
     void bindsCleanupInstantAsJdbcTimestamp() {
         JdbcOperations jdbc = mock(JdbcOperations.class);
         ClaudeV1LearningSessionRepository repository = new ClaudeV1LearningSessionRepository(jdbc);

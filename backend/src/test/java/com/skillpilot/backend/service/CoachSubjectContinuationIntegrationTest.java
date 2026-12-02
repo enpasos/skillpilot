@@ -120,6 +120,10 @@ class CoachSubjectContinuationIntegrationTest {
             chooseFocusedOpenAiGoal(session, activeContext, "Physik");
             activeContext = context(session);
         }
+        if (manualClaude(session)) {
+            chooseFocusedClaudeGoal(session, activeContext, "Physik");
+            activeContext = context(session);
+        }
         String active = repository.findById(id).orElseThrow().getActiveGoalId();
         String activeIdKey = provider == Provider.OPENAI ? "goalId" : "id";
         assertThat(activeContext.path("activeGoal").path(activeIdKey).asText()).isEqualTo(active);
@@ -141,6 +145,7 @@ class CoachSubjectContinuationIntegrationTest {
         if (autoPilot) assertThat(before.path("learningPlanToday").path("resumeAvailable").asBoolean()).isTrue();
         JsonNode switched = successful(session, "switch_skillpilot_learning_plan_subject", Map.of("subject", "Mathematik"), true);
         if (manualOpenAi(session)) chooseFocusedOpenAiGoal(session, switched.path("context"), "Mathematik");
+        if (manualClaude(session)) chooseFocusedClaudeGoal(session, switched.path("context"), "Mathematik");
         String active = repository.findById(id).orElseThrow().getActiveGoalId();
         assertThat(learners.getPlanningScope(id, MATH).scopeAtomicGoalIds()).contains(active);
         if (provider == Provider.OPENAI) {
@@ -241,7 +246,14 @@ class CoachSubjectContinuationIntegrationTest {
         JsonNode before = context(session);
         JsonNode today = before.path("learningPlanToday");
         assertThat(today.path("subjects").findValuesAsText("subject")).containsExactly("Physik");
-        assertThat(today.path("subjects").get(0).path("canContinue").asBoolean()).isTrue();
+        if (manualClaude(session)) {
+            // Claude with AutoPilot off already offers the goals of Physics to choose from, so Physics is
+            // current and needs no switch (Product Owner, 1 December 2026, issue #230).
+            assertThat(today.path("subjects").get(0).path("current").asBoolean()).isTrue();
+            assertThat(before.path("frontier").findValuesAsText("subject")).isNotEmpty().allMatch("Physik"::equals);
+        } else {
+            assertThat(today.path("subjects").get(0).path("canContinue").asBoolean()).isTrue();
+        }
         if (!manualOpenAi(session)) assertThat(today.path("resumeAvailable").asBoolean()).isTrue();
         Set<String> confirmedOpenings = Set.of();
         if (strictIndividual) {
@@ -279,6 +291,22 @@ class CoachSubjectContinuationIntegrationTest {
     private boolean manualOpenAi(Session session) {
         return session.provider() == Provider.OPENAI
                 && !Boolean.TRUE.equals(learners.getLearner(session.learner()).getAutoPilot());
+    }
+
+    private boolean manualClaude(Session session) {
+        return session.provider() == Provider.CLAUDE
+                && !Boolean.TRUE.equals(learners.getLearner(session.learner()).getAutoPilot());
+    }
+
+    /** Claude with AutoPilot off: a named subject leaves the goal open and offers its choices (1 December 2026). */
+    private void chooseFocusedClaudeGoal(Session session, JsonNode switched, String subject) throws Exception {
+        assertThat(switched.path("activeGoal").isObject()).isFalse();
+        assertThat(repository.findById(session.learner()).orElseThrow().getActiveGoalId()).isNull();
+        assertThat(switched.path("frontier").findValuesAsText("subject")).isNotEmpty().allMatch(subject::equals);
+        String goalId = switched.path("frontier").path(0).path("id").asText();
+        successful(session, "set_skillpilot_active_goal",
+                Map.of("goalId", goalId, "expectedStateVersion", switched.path("stateVersion").asLong()), true);
+        assertThat(repository.findById(session.learner()).orElseThrow().getActiveGoalId()).isEqualTo(goalId);
     }
 
     private void chooseFocusedOpenAiGoal(Session session, JsonNode switched, String subject) throws Exception {

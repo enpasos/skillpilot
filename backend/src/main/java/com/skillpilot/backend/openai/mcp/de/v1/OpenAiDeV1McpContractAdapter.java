@@ -42,6 +42,7 @@ import com.skillpilot.backend.openai.mcp.de.OpenAiDeLearningPlanToday;
 import com.skillpilot.backend.openai.mcp.de.OpenAiDeCoachContextProjector;
 import com.skillpilot.backend.openai.mcp.de.OpenAiDeCoachIdentityResolver;
 import com.skillpilot.backend.openai.mcp.de.OpenAiDeMcpTelemetry;
+import com.skillpilot.backend.service.StoredUnitIds;
 import com.skillpilot.backend.service.OpenAiDeLearningSessionRequiredException;
 import com.skillpilot.backend.service.LearnerLearningPlanService.CoachPlanGoal;
 import com.skillpilot.backend.service.srs.UnitCheckStart;
@@ -1692,7 +1693,8 @@ public final class OpenAiDeV1McpContractAdapter {
         if (!arguments.containsKey(PRACTICE_SCOPE_ID)) return null;
         String scope = requiredString(arguments, PRACTICE_SCOPE_ID);
         if (scope.length() > 256) throw new IllegalArgumentException("Invalid practiceScopeId.");
-        return scope;
+        // An action published before 1 December 2026 names its unit by the computed card scope; read it as the cluster.
+        return StoredUnitIds.translate(scope);
     }
 
     private void requireUnitCardNavigation(UnifiedLearnerStateResponse state) {
@@ -2044,7 +2046,8 @@ public final class OpenAiDeV1McpContractAdapter {
                     && context.cardStep().get("checkAction") instanceof Map<?, ?> action
                     && START_RECALL.equals(action.get("tool"))
                     && action.get("arguments") instanceof Map<?, ?> arguments
-                    && practiceScopeId.equals(arguments.get(PRACTICE_SCOPE_ID));
+                    // A batch issued before 1 December 2026 names its unit by the computed card scope.
+                    && StoredUnitIds.translate(practiceScopeId).equals(arguments.get(PRACTICE_SCOPE_ID));
             if (moreInUnit) {
                 return new RecallContinuation(
                         "returnToUnitContext",
@@ -2889,7 +2892,8 @@ public final class OpenAiDeV1McpContractAdapter {
                         payload.cardIds(),
                         payload.stateVersion(),
                         Instant.ofEpochMilli(payload.issuedAtEpochMilli()),
-                        payload.practiceScopeId()));
+                        // A batch issued before 1 December 2026 names its unit by the computed card scope.
+                        StoredUnitIds.translate(payload.practiceScopeId())));
         return successResult(
                 localized(metadata,
                         "Alle Sollantworten des vollständigen Batches sind geladen. Vergleiche nun die Antworten "

@@ -722,6 +722,7 @@ public final class JsonCurriculumPackageLoader {
             byte[] bytes = readArtifactBytes(installedPackage, file, verifiedPaths);
             JsonNode document = parseJson(bytes, "landscape " + id);
             requireExactText(document, "landscapeId", id, "landscape " + id);
+            refuseCatalogLearningUnits(document, id);
             String defaultOfferingId = optionalText(entry, "defaultOfferingId");
             CurriculumRuntimeSnapshot.Artifact artifact = artifact(installedPackage, file);
             CurriculumRuntimeSnapshot.LandscapeDescriptor descriptor =
@@ -742,6 +743,21 @@ public final class JsonCurriculumPackageLoader {
             CurriculumRuntimeSnapshot.putUnique(result, id, descriptor, "landscapeId inside package");
         }
         return result;
+    }
+
+    /**
+     * A unit declared on a catalog cluster ({@code learningUnit} on a goal, Product Owner, 1 December 2026) has no
+     * lossless package transport yet. The loader refuses the field by name, with its goal and landscape, as the
+     * package builders do, instead of dropping it.
+     */
+    static void refuseCatalogLearningUnits(JsonNode landscape, String landscapeId) {
+        for (JsonNode goal : landscape.path("goals")) {
+            if (goal.has("learningUnit") && !goal.get("learningUnit").isNull()) {
+                throw failure("Goal " + goal.path("id").asText() + " of landscape " + landscapeId
+                        + " declares learningUnit on its cluster; no curriculum package format carries a unit declared"
+                        + " on a catalog cluster yet");
+            }
+        }
     }
 
     private List<String> readRootLandscapeIds(

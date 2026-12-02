@@ -35,7 +35,7 @@ import curriculum_package_completion_contracts as completion_contracts
 import curriculum_learning_units as learning_units
 import curriculum_package_learning_unit_contracts as learning_unit_contracts
 import curriculum_package_v13_contracts as v13_contracts
-from legacy_composition_view import has_extension_declarations, unsupported_view_format
+from legacy_composition_view import catalog_learning_unit_refusal, has_extension_declarations, unsupported_view_format
 from curriculum_assessment_materials import validate_static_assessment_svg
 from prerequisite_reduction_semantic_kind import (
     PrerequisiteReductionBindingError,
@@ -3506,6 +3506,8 @@ def build_expected_model(context: TrustedContext, release_root: Path) -> dict[st
     source_path = resolve_repo_path(profile["canonicalLandscape"]["sourcePath"])
     source_landscape = load_json(source_path)
     require(isinstance(source_landscape, dict), "Canonical landscape must be an object")
+    refusal = catalog_learning_unit_refusal(source_landscape)
+    require(refusal is None, f"Canonical landscape {profile['canonicalLandscape']['sourcePath']}: {refusal}")
     require(
         source_landscape.get("landscapeId")
         == profile["canonicalLandscape"]["landscapeId"],
