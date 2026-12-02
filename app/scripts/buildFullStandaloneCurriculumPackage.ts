@@ -135,6 +135,10 @@ type ClassDecision = {
 
 type AssetDecision = {
   resourceId: string
+  ownerGoalId?: string
+  provider?: string
+  provenanceSource?: string
+  programDrawingEvidence?: { outputSha256?: string; reproduction?: string }
   artifactPath: string
   mediaType: string
   bytes: number
@@ -150,6 +154,8 @@ type AssetDecision = {
 }
 
 type RedistributionReview = {
+  $schema?: string
+  schemaVersion?: number
   packageId: string
   contentDigest: string
   sourceReleaseModel: {
@@ -303,9 +309,9 @@ export const fullStandaloneTrustedSchemaCount = (profileId: string): number => {
 const DEFAULT_DEFINITION_PROFILE_PATH = 'contracts/curriculum-package/v1/profiles/canonical-definition-record-v1.profile.json'
 const DEFAULT_SOURCE_VERIFICATION_REVIEW_PATH = 'curricula/DE/Gymnasium/quality/source-verification/de-gymnasium-mathematik-v1.review.json'
 const DEFAULT_SOURCE_VERIFICATION_REPORT_PATH = 'docs/qa-ci/status/source-verification-de-gymnasium-mathematik-v1.md'
-const V13_VECTOR_REVIEW_PATH = 'curricula/DE/Gymnasium/quality/package-redistribution/de-gymnasium-mathematik-v1.3-planare-vektoren-20261128.review.json'
-const V13_SOURCE_VERIFICATION_REVIEW_PATH = 'curricula/DE/Gymnasium/quality/source-verification/de-gymnasium-mathematik-v1.3-candidate.review.json'
-const V13_SOURCE_VERIFICATION_REPORT_PATH = 'docs/qa-ci/status/source-verification-de-gymnasium-mathematik-v1.3-candidate.md'
+const V13_CURRENT_REVIEW_PATH = 'curricula/DE/Gymnasium/quality/package-redistribution/de-gymnasium-mathematik-v1.3-he-p3-20261202.review.json'
+const V13_SOURCE_VERIFICATION_REVIEW_PATH = 'curricula/DE/Gymnasium/quality/source-verification/de-gymnasium-mathematik-v1.3-candidate-20261202.review.json'
+const V13_SOURCE_VERIFICATION_REPORT_PATH = 'docs/qa-ci/status/source-verification-de-gymnasium-mathematik-v1.3-candidate-20261202.md'
 const RELEASE_MODEL_VALIDATOR_PATH = 'scripts/validate_curriculum_release_model.py'
 const STRUCTURED_ASSESSMENT_SOURCES = [
   'data/assessment-sources/stage-plan-direct-evidence-20261115-v7/reviewed-assessments.json',
@@ -1012,10 +1018,14 @@ const attachManifestFile = (
   }
 }
 
-const manifestAssetDecision = (decision: AssetDecision, resource: JsonObject, materialProfile: boolean): AssetDecision => {
+const manifestAssetDecision = (decision: AssetDecision, resource: JsonObject, materialProfile: boolean, reviewVersion?: number): AssetDecision => {
   if (decision.provenanceClass === 'skillpilot-authored-program-drawing') {
+    const verifiedRenderer = reviewVersion === 2 && decision.provenanceSource === 'hash-bound-renderer-manifest'
+      && decision.ownerGoalId === resource.ownerGoalId && decision.provider === resource.provider
+      && resource.runtimeRequired === true && decision.programDrawingEvidence?.reproduction === 'byte-identical'
+      && decision.programDrawingEvidence.outputSha256 === decision.assetSha256
     if (!materialProfile || resource.resourceKind !== 'goal-visualization' || resource.delivery !== 'embedded'
-      || resource.provider !== 'Codex · maßstäbliche Vektorzeichnung mit Python/Pillow'
+      || (!verifiedRenderer && resource.provider !== 'Codex · maßstäbliche Vektorzeichnung mit Python/Pillow')
       || resource.mediaType !== 'image/png' || decision.decisionStatus !== 'pending-human-review'
       || decision.redistributionStatus !== 'review-required' || decision.licenseExpression !== null) {
       fail(`Program drawing is outside the verified 1.3 provenance lane: ${decision.resourceId}`)
@@ -1222,8 +1232,17 @@ export const createFullStandalonePackagePlan = (
 
   const archiveRoot = options.archiveRoot ?? defaultArchiveRoot(packageVersion)
   assertArchiveRoot(archiveRoot)
-  const reviewRepositoryPath = options.redistributionReviewPath ?? (materialProfile ? V13_VECTOR_REVIEW_PATH : DEFAULT_REVIEW_PATH)
+  const reviewRepositoryPath = options.redistributionReviewPath ?? (materialProfile ? V13_CURRENT_REVIEW_PATH : DEFAULT_REVIEW_PATH)
   const reviewPath = resolveRepositoryFile(repositoryRoot, reviewRepositoryPath, 'redistribution review')
+  const review = readJson<RedistributionReview>(reviewPath, 'redistribution review')
+  let reviewSchema = 'package-redistribution-review.schema.json'
+  if (materialProfile) {
+    if (review.schemaVersion === 2) reviewSchema = 'package-redistribution-review-v2.schema.json'
+    else if (review.schemaVersion !== undefined) fail('Unknown redistribution review schema version.')
+    if (review.$schema !== `https://skillpilot.com/schemas/curriculum-package/v1.3/${reviewSchema}`) {
+      fail('Redistribution review schema identity and version disagree.')
+    }
+  }
   const sourceVerificationReviewRepositoryPath = options.sourceVerificationReviewPath
     ?? (materialProfile ? V13_SOURCE_VERIFICATION_REVIEW_PATH : DEFAULT_SOURCE_VERIFICATION_REVIEW_PATH)
   const sourceVerificationReportRepositoryPath = options.sourceVerificationReportPath
@@ -1248,7 +1267,7 @@ export const createFullStandalonePackagePlan = (
         '--ledger', reviewPath,
         ...(completionProfile ? ['--completion-candidate'] : []),
         ...(materialProfile ? ['--runtime-v13-candidate'] : learningUnitProfile ? ['--learning-unit-candidate'] : []),
-        '--schema', resolve(repositoryRoot, `contracts/curriculum-package/${extensionDirectory}/package-redistribution-review.schema.json`),
+        '--schema', resolve(repositoryRoot, `contracts/curriculum-package/${extensionDirectory}/${reviewSchema}`),
       ],
       'redistribution review checker',
     )
@@ -1272,7 +1291,6 @@ export const createFullStandalonePackagePlan = (
       'independent release-model semantic preflight',
     )
   }
-  const review = readJson<RedistributionReview>(reviewPath, 'redistribution review')
   const profileIntegrity = fileIntegrity(profilePath)
   if (
     review.packageId !== packageId
@@ -1442,7 +1460,7 @@ export const createFullStandalonePackagePlan = (
     attachManifestFile(
       entry,
       role,
-      manifestAssetDecision(decision, resource, materialProfile),
+      manifestAssetDecision(decision, resource, materialProfile, review.schemaVersion),
       { kind: 'binary-resource', resourceId },
       undefined,
       booleanValue(resource.runtimeRequired, `resource ${resourceId} runtimeRequired`),
