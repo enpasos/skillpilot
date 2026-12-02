@@ -6948,7 +6948,8 @@ def run_adversarial_self_tests(
             incomplete_catalog, model["runtimeCatalog"], "adversarial runtime catalog"
         ),
     )
-    expected_case_count = 52
+    # Includes the two filename and trusted same-format binary swap controls.
+    expected_case_count = 54
     if model.get("prerequisiteReductionProof") is not None:
         # Exercise the actual artifact comparison against the independently
         # reconstructed model, then restore the exact validated output bytes.
