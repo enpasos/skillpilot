@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-12-02T08:59:58.523Z
+Generated: 2026-12-02T12:47:50.974Z
 
 Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 
@@ -24,21 +24,21 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 | Dokumentierte Coverage | 100.0% |
 | Coverage-Gate | bestanden |
 | Release-approved Visualisierungen | 0 |
-| Review-Ledger-Dateien | 107 |
+| Review-Ledger-Dateien | 108 |
 | Offene Provider-Deferred-Ziele | 0 |
 | Offene Quality-Deferred-Ziele | 0 |
 | Offene Provider-Quota-Ziele | 0 |
 | Provider-Quota-blockierte Ledger | 1 |
 | Regulaere unvisualisierte Ziele ohne Deferred-Status | 0 |
-| Verlinkt ohne akzeptierende Review-Entscheidung | 69 |
+| Verlinkt ohne akzeptierende Review-Entscheidung | 66 |
 | Akzeptierende Review-Entscheidung ohne Link | 0 |
 
 ## Linked Review Status
 
 | Status | Count |
 | --- | --- |
-| `accepted` | 94 |
-| `pilot` | 403 |
+| `accepted` | 93 |
+| `pilot` | 404 |
 
 ## Ledger Decisions
 
@@ -52,7 +52,7 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 | `accepted_existing_asset_as_cluster_overview` | 8 |
 | `accepted_existing_asset_metadata_rebound` | 15 |
 | `accepted_existing_asset_unchanged_goal` | 2 |
-| `accepted_pilot` | 292 |
+| `accepted_pilot` | 307 |
 | `accepted_pilot_after_fifth_regeneration` | 1 |
 | `accepted_pilot_after_fresh_ai_review` | 281 |
 | `accepted_pilot_after_fresh_ai_review_correction` | 134 |
@@ -61,7 +61,7 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 | `accepted_pilot_after_provider_limitation_revisit` | 3 |
 | `accepted_pilot_after_provider_quota_retry` | 6 |
 | `accepted_pilot_after_provider_retry` | 3 |
-| `accepted_pilot_after_regeneration` | 163 |
+| `accepted_pilot_after_regeneration` | 180 |
 | `accepted_pilot_after_regeneration_and_owner_review` | 3 |
 | `accepted_pilot_after_second_regeneration` | 24 |
 | `accepted_pilot_after_third_regeneration` | 3 |
@@ -78,7 +78,7 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 
 | Metric | Value |
 | --- | --- |
-| Latest ledger | `curricula/DE/Gymnasium/quality/goal-visualization-review/physik-p3-hessen-physik-sekii-wiederaufnahme-01-20261201.md` |
+| Latest ledger | `curricula/DE/Gymnasium/quality/goal-visualization-review/physik-p3-hessen-physik-sekii-wiederaufnahme-02-20261201.md` |
 | Latest ledger status | `accepted_ai_pilot` |
 | Configured resume file | - |
 | Configured prompt append dir | `tmp/goal-visualization-prompt-appends/physik-batch-073-regeneration-2` |
@@ -146,7 +146,6 @@ Keine Eintraege.
 | `861ba00a-e89c-5b3d-8c76-8ff0bcb0f1cd` | Biologische Wirkungen ionisierender Strahlung einordnen | `pilot` | `deferred_provider_limitation` |
 | `1b7e800a-1c0d-5faa-886b-7ef2f3b8348c` | Chirp-Masse aus der Frequenzentwicklung eines Gravitationswellensignals erschließen | `pilot` | `deferred_provider_limitation` |
 | `68034218-8f3e-5f7f-ae4e-ed057dd4e44e` | Die Funktion eines thermischen Kernreaktors erklären | `accepted` | - |
-| `a7255b83-336c-4d42-ba5c-bc2f6248ea36` | Differentialgleichung des elektromagnetischen Schwingkreises mit Ansatz lösen | `pilot` | `deferred_provider_limitation` |
 | `d05a146f-7fcd-56ae-b9b9-b54203328579` | Diskrete Energien im unendlichen Potenzialtopf berechnen | `pilot` | - |
 | `9f265f49-1342-5ba7-9c5d-54e97fdb2f19` | Dotierung mit einem einfachen Ladungsträgermodell erklären | `accepted` | - |
 | `b4772b06-b10c-52dd-841b-a96ffb7c7e28` | Dunkle Energie qualitativ einordnen | `pilot` | - |
@@ -168,8 +167,9 @@ Keine Eintraege.
 | `e0004439-ed34-5caf-858a-6107918224eb` | Fallhöhe und Fallzeit in einem Messprotokoll festhalten | `pilot` | - |
 | `2d3f849e-20b1-5b3e-90d0-63d98c6b2b1b` | Formel der kinetischen Energie aus der Beschleunigungsarbeit herleiten | `pilot` | - |
 | `f9c025ce-4327-5de7-8288-a3358e14a576` | Fraunhoferlinien in Sternspektren deuten | `pilot` | `deferred_provider_limitation` |
+| `f06c581a-7157-584e-a692-99bcd613cff9` | Frequenzspektren von Tönen und Klängen analysieren | `pilot` | `deferred_provider_limitation` |
 
-Weitere 39 Eintraege stehen in der JSON-Begleitdatei.
+Weitere 36 Eintraege stehen in der JSON-Begleitdatei.
 
 ### Accepted Review Without Link
 
