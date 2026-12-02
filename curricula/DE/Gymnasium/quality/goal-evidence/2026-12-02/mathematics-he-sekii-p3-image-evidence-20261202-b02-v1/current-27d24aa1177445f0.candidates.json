@@ -1,0 +1,127 @@
+{
+  "schemaVersion": 1,
+  "authoringContract": "positive-understanding-evidence-candidates-v1",
+  "reviewId": "mathematics-he-sekii-p3-image-evidence-20261202-b02-v1-27d24aa1177445f0",
+  "reviewedAt": "2026-12-01T07:29:50Z",
+  "reviewer": "OpenAI Codex /root/dround_b_fresh",
+  "goals": [
+    {
+      "goalId": "90662398-a0fd-45bf-9ce9-2abbc20428ed",
+      "reason": "Von 0 bis 3 hat das Dreieck unter 2x die Fläche 9, entsprechend F(3)−F(0). Beim neuen Integranden 3−t muss der schmale Streifen zum Flächenquotienten und zum Vorzeichenwechsel nach x=3 führen. Bei der quartischen Familie sind beide lokalen Ableitungswerte zu deuten und das Herausfallen von C über die Differenz der Stammfunktionswerte zu erklären.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "concept",
+        "expectations": [
+          {
+            "id": "geometric-inverse-relation",
+            "essentialUnderstandingDe": "Für stetiges f ist die Änderung der orientierten Fläche über einem schmalen Intervall ungefähr f(x)·h; daher hat A(x)=∫ₐˣ f(t)dt die Ableitung f. Für jede Stammfunktion F gilt F′=f und F″=f′, sofern die weitere Ableitung existiert; eine additive Konstante verändert diese Beziehungen nicht.",
+            "essentialUnderstandingEn": "For continuous f, the change in signed area over a narrow interval is approximately f(x)·h; hence A(x)=∫ₐˣ f(t)dt has derivative f. Every antiderivative F satisfies F′=f and F″=f′ where the further derivative exists; an additive constant does not change these relationships.",
+            "observablePerformanceDe": "Die lernende Person begründet den Zusammenhang am schmalen Flächenstreifen und verbindet Höhe von f, Steigung von F sowie Änderung dieser Steigung durch f′ an einem frischen Beispiel.",
+            "observablePerformanceEn": "The learner justifies the relationship using a narrow area strip and connects the height of f, slope of F and change of that slope through f′ in a fresh example."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "geometric-inverse-relation"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "forward-and-backward",
+            "textDe": "Von einem Integranden mit Flächendeutung zu einer vorgegebenen Stammfunktionsfamilie mit lokaler Steigungsdeutung wechseln.",
+            "textEn": "Switch from an integrand interpreted through area to a supplied antiderivative family interpreted through local slopes."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "linear-strip",
+            "taskDemandDe": "Betrachte f(t)=3−t auf [0,4] und A(x)=∫₀ˣ f(t)dt. Begründe geometrisch die Beziehung A′=f und beschreibe mit f und f′, wie sich der Verlauf von A bis über x=3 hinaus ändert.",
+            "taskDemandEn": "Consider f(t)=3−t on [0,4] and A(x)=∫₀ˣ f(t)dt. Justify A′=f geometrically and use f and f′ to describe how A changes through and beyond x=3.",
+            "expectedPerformanceDe": "Ein schmaler orientierter Streifen der Breite h hat näherungsweise Inhalt (3−x)h; der Flächenquotient nähert sich 3−x. A steigt bis x=3 mit abnehmender Steigung, hat dort eine waagerechte Tangente und fällt danach. f′=−1 beschreibt die fortlaufend abnehmende A-Steigung; A=3x−x²/2 ist eine passende Kontrolle.",
+            "expectedPerformanceEn": "A narrow signed strip of width h has approximate area (3−x)h; the area quotient approaches 3−x. A increases to x=3 with decreasing slope, has a horizontal tangent there and decreases afterward. f′=−1 describes the continuously decreasing slope of A; A=3x−x²/2 provides a suitable check.",
+            "understandingFocusDe": "Geometrische Begründung des Ableitens von Flächen und die dreistufige Beziehung A,f,f′.",
+            "understandingFocusEn": "Geometric justification of differentiating area and the three-level relationship A,f,f′."
+          },
+          {
+            "id": "primitive-family",
+            "taskDemandDe": "Gegeben ist die Familie F_C(x)=x⁴−2x²+C. Bestimme f=F_C′ und f′ und deute ihre Werte bei x=1/2 als lokale Aussagen über F_C. Erkläre mit einer Flächenfunktion, warum die freie Konstante dabei keine Rolle spielt.",
+            "taskDemandEn": "Given F_C(x)=x⁴−2x²+C, find f=F_C′ and f′ and interpret their values at x=1/2 as local statements about F_C. Use an area function to explain why the free constant is irrelevant to these statements.",
+            "expectedPerformanceDe": "f=4x³−4x und f′=12x²−4; bei 1/2 sind f=−3/2 und f′=−1. F_C fällt dort, und seine Steigung nimmt lokal weiter ab. A(x)=F_C(x)−F_C(a) entspricht der orientierten Fläche ab a; C fällt heraus. Der schmale Flächenzuwachs von A hat Quotient nahe f(x), unabhängig von C.",
+            "expectedPerformanceEn": "f=4x³−4x and f′=12x²−4; at 1/2 these are −3/2 and −1. F_C decreases there and its slope is locally decreasing further. A(x)=F_C(x)−F_C(a) represents signed area starting at a; C cancels. The narrow area increment of A has quotient near f(x), independently of C.",
+            "understandingFocusDe": "Rückwärtiger Transfer von einer Stammfunktion zur Integrandenhöhe und deren Veränderung.",
+            "understandingFocusEn": "Backward transfer from an antiderivative to integrand height and its change."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "5042fd2b-bab2-50be-8144-c9ccf5618615",
+      "reason": "Das Bild ordnet den Vorzeichenwechsel der Geraden dem Maximum der Integralfunktion zu. Beim Polygonzug verlangt der zusätzliche linke Ast eine eigene orientierte Fläche und eine Begründung der geänderten Steigung. In der umgekehrten Aufgabe ist aus vier Tangentensteigungen der lineare Integrand zu rekonstruieren und seine Nullstelle von beiden Nullstellen der Integralfunktion abzugrenzen.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "representation",
+        "expectations": [
+          {
+            "id": "graph-from-integrand",
+            "essentialUnderstandingDe": "Vorzeichen und Veränderung der Integrandenhöhe bestimmen Steigung und Steigungsänderung der Integralfunktion; orientierte Flächen bestimmen ihre Wertunterschiede und die feste Untergrenze ihren Nullwert.",
+            "essentialUnderstandingEn": "The sign and change of integrand height determine the slope and change of slope of the integral function; signed areas determine differences in its values and the fixed lower limit determines its zero value.",
+            "observablePerformanceDe": "Die lernende Person erschließt aus einem neuen Integrandengraphen einen konsistenten Verlauf der Integralfunktion mit begründeten Steigungen, Extremstellen und Flächenwerten.",
+            "observablePerformanceEn": "The learner infers a consistent integral-function graph from a new integrand graph, justifying slopes, extrema and area values."
+          },
+          {
+            "id": "integrand-from-slopes",
+            "essentialUnderstandingDe": "Beim Rückschluss liefern Tangentensteigungen der Integralfunktion die Integrandenwerte. Nullstellen der Integralfunktion sind dabei eine andere Information als waagerechte Tangenten.",
+            "essentialUnderstandingEn": "In the reverse direction, tangent slopes of the integral function give integrand values. Zeros of the integral function provide different information from horizontal tangents.",
+            "observablePerformanceDe": "Die lernende Person rekonstruiert aus ablesbaren Tangentensteigungen und deren Verlauf den Integrandengraphen und begründet die Zuordnung beider Darstellungen.",
+            "observablePerformanceEn": "The learner reconstructs an integrand graph from readable tangent slopes and their behavior and justifies the correspondence between the representations."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "graph-from-integrand",
+            "integrand-from-slopes"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "reverse-direction",
+            "textDe": "Die gegebene Darstellung wechselt vom Integranden zur Integralfunktion; die Richtung des Rückschlusses kehrt sich um.",
+            "textEn": "The supplied representation changes from the integrand to the integral function, reversing the direction of inference."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "polygon-to-area-graph",
+            "taskDemandDe": "Der Graph f ist der Polygonzug durch (−2,0),(0,2),(2,0),(4,−2). Skizziere A(x)=∫₀ˣ f(t)dt. Nutze orientierte Dreiecksflächen und begründe Wachstum, Steigungsänderung sowie den Extrempunkt.",
+            "taskDemandEn": "The graph of f is the polygonal line through (−2,0),(0,2),(2,0),(4,−2). Sketch A(x)=∫₀ˣ f(t)dt. Use signed triangular areas and justify growth, changes of slope and the extremum.",
+            "expectedPerformanceDe": "A(−2)=−2, A(0)=0, A(2)=2, A(4)=0. A steigt bis 2, zunächst mit zunehmender Steigung bis 0 und dann mit abnehmender Steigung; bei 2 liegt ein Maximum mit waagerechter Tangente. Danach fällt A mit weiter abnehmender Steigung. Jeder Teil wird aus f und den Flächen begründet.",
+            "expectedPerformanceEn": "A(−2)=−2, A(0)=0, A(2)=2 and A(4)=0. A increases to 2, first with increasing slope until 0 and then with decreasing slope; at 2 it has a maximum with a horizontal tangent. Afterward A decreases with its slope continuing to decrease. Each part is justified from f and the areas.",
+            "understandingFocusDe": "Integrandenhöhe, Krümmungsverhalten und Flächenwerte zu einem konsistenten Graphen verbinden.",
+            "understandingFocusEn": "Connecting integrand height, curvature behavior and area values in a consistent graph."
+          },
+          {
+            "id": "tangent-data-to-integrand",
+            "taskDemandDe": "Eine Integralfunktion ab 0 ist graphisch als nach oben geöffnete Parabel mit A(0)=0, Scheitel (1,−1) und A(2)=0 gegeben. An x=0,1,2,3 sind die Tangentensteigungen −2,0,2,4 markiert; sie ändern sich dazwischen linear. Erschließe den Integrandengraphen und erläutere seine Nullstelle.",
+            "taskDemandEn": "An integral function starting at 0 is shown as an upward-opening parabola with A(0)=0, vertex (1,−1) and A(2)=0. At x=0,1,2,3 the marked tangent slopes are −2,0,2,4, changing linearly between them. Infer the integrand graph and explain its zero.",
+            "expectedPerformanceDe": "Der Integrand ist die Gerade durch (0,−2),(1,0),(2,2),(3,4), also f(x)=2x−2. Seine Nullstelle x=1 gehört zur waagerechten Tangente am Scheitel von A, nicht zu A(0)=A(2)=0. Das negative und positive Flächendreieck zwischen 0 und 2 heben sich auf und erklären A(2)=0.",
+            "expectedPerformanceEn": "The integrand is the line through (0,−2),(1,0),(2,2),(3,4), hence f(x)=2x−2. Its zero x=1 corresponds to the horizontal tangent at the vertex of A, not to A(0)=A(2)=0. The negative and positive triangular areas between 0 and 2 cancel, explaining A(2)=0.",
+            "understandingFocusDe": "Eigenständiger Rückschluss aus Tangenten statt Kopieren der Flächenfunktion.",
+            "understandingFocusEn": "Independent inference from tangents rather than copying the area-function graph."
+          }
+        ]
+      }
+    }
+  ]
+}

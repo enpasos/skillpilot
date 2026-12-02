@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-12-02T18:02:06.454Z
+Generated: 2026-12-02T18:29:18.369Z
 
 Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 
@@ -24,14 +24,14 @@ Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 | Dokumentierte Coverage | 100.0% |
 | Coverage-Gate | bestanden |
 | Release-approved Visualisierungen | 0 |
-| Review-Ledger-Dateien | 268 |
+| Review-Ledger-Dateien | 269 |
 | Offene Provider-Deferred-Ziele | 0 |
 | Offene Quality-Deferred-Ziele | 0 |
 | Offene Provider-Quota-Ziele | 0 |
 | Provider-Quota-blockierte Ledger | 2 |
 | Regulaere unvisualisierte Ziele ohne Deferred-Status | 0 |
 | Verlinkt ohne akzeptierende Ledger-Entscheidung oder aktuelle AI-QA | 0 |
-| Verlinkt mit aktueller hashgebundener AI-QA, ohne akzeptierende Ledger-Entscheidung | 68 |
+| Verlinkt mit aktueller hashgebundener AI-QA, ohne akzeptierende Ledger-Entscheidung | 66 |
 | Akzeptierende Review-Entscheidung ohne Link | 0 |
 
 ## Linked Review Status
@@ -55,14 +55,14 @@ Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 | `accepted_current_text_retained` | 2 |
 | `accepted_documented_repo_native_fallback` | 7 |
 | `accepted_existing_asset` | 11 |
-| `accepted_pilot` | 627 |
+| `accepted_pilot` | 648 |
 | `accepted_pilot_after_exact_png_review` | 2 |
 | `accepted_pilot_after_fresh_ai_review` | 96 |
 | `accepted_pilot_after_fresh_ai_review_correction` | 1 |
 | `accepted_pilot_after_original_resolution_ai_review` | 53 |
 | `accepted_pilot_after_provider_retry` | 2 |
 | `accepted_pilot_after_reference_guided_regeneration` | 1 |
-| `accepted_pilot_after_regeneration` | 183 |
+| `accepted_pilot_after_regeneration` | 192 |
 | `accepted_pilot_after_resume` | 5 |
 | `accepted_pilot_after_second_attempt` | 13 |
 | `accepted_pilot_after_second_regeneration` | 15 |
@@ -103,7 +103,7 @@ Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 
 | Metric | Value |
 | --- | --- |
-| Latest ledger | `curricula/DE/Gymnasium/quality/goal-visualization-review/mathematik-p3-hessen-mathematik-sekii-wiederaufnahme-01-20261202.md` |
+| Latest ledger | `curricula/DE/Gymnasium/quality/goal-visualization-review/mathematik-p3-hessen-mathematik-sekii-wiederaufnahme-02-20261202.md` |
 | Latest ledger status | `accepted_ai_pilot` |
 | Configured resume file | - |
 | Configured prompt append dir | `tmp/goal-visualization-prompt-appends/mathematik-final-gap-2026-07-17` |
@@ -180,10 +180,8 @@ Weitere 27 Eintraege stehen in der JSON-Begleitdatei.
 | `308f19e2-e202-5300-a2fa-1eaa717f4e73` | Asymptotisches Verhalten exponentieller Funktionen deuten | `deferred_provider_limitation` | `sha256:3f4b1c6120b0ab626c5b4f8e384fc8518cef7e29dd02a13c5560fcd141d4f9df` |
 | `21676dae-8619-59d1-89e3-a35bb2297e2c` | Aus dem Funktionsgraphen einen Stammfunktionsgraphen skizzieren | - | `sha256:c0a71332b8ed8877f8e87ae7898007aeb29e4436680bf804b2e17692051d773a` |
 | `85eda551-cfc1-52c6-a252-4c7394c1f7e6` | Aus einem Stammfunktionsgraphen den Funktionsgraphen skizzieren | - | `sha256:3e76f9f36d4f0b9e9187ee2f85e08c0e45b9300bd143ff2c29568d5c1dd1aedb` |
-| `4ae9e316-509f-517d-bd94-a165817af24f` | Begrenzte Wachstums- und Zerfallsprozesse aus Daten modellieren | `deferred_provider_limitation` | `sha256:21963bd9c0e8c10e257db5b84786a64cd97c5c781f81bf54beb63f0be0b57eff` |
 | `e495fa38-b198-5280-a405-9e41cafd6d17` | Bernoulli-Experimente und -Ketten identifizieren und parametrisieren | `deferred_provider_limitation` | `sha256:165fb00a213aa4f21401a2e4a121c1121cce7dc27ed28ab047c932520e01152b` |
 | `aa00edfa-cf8d-500e-994f-7e33a5ebd045` | Binomialwahrscheinlichkeiten bestimmen und deuten | `deferred_provider_limitation` | `sha256:58cd2f73b87e66856188dc09c03562dbd8cb6186174e3745014e6162f6dfb837` |
-| `b7cc2fc4-c695-5a97-93b0-3a619c632ca8` | Das empirische Gesetz der großen Zahlen erläutern | `deferred_provider_limitation` | `sha256:6ab1febb836104ecfeec6ffb0e3201705028b613687dec5d0f6a80758e230c41` |
 | `6a3502ee-b616-5db7-88fc-8951f33c9f63` | Den Kehrsatz des Pythagoras beweisen | - | `sha256:dd76447150b51af15d97264ef9eccd3d656ac51d2a380582a80028de145450c6` |
 | `487ec508-f421-5a5a-a84c-98f88a8fb3e5` | Den Satz des Pythagoras geometrisch beweisen | - | `sha256:bd98f29244650f931965ec217ab32ec0dae003ecb26c2b7f1a0b83b6495190fa` |
 | `9b6f4d7d-a804-5666-b7ea-85bb3c73da4a` | Die Formel für Binomialwahrscheinlichkeiten an einem Beispiel begründen | `deferred_provider_limitation` | `sha256:cfc3330cbdeee3ec592a19662174cb7f4f80af70cb3c857c185baf2a5015ada0` |
@@ -203,8 +201,10 @@ Weitere 27 Eintraege stehen in der JSON-Begleitdatei.
 | `bc6e4c14-d4f7-537e-8e83-9b5c0086e807` | Graphen einfacher Hyperbeln mit Asymptoten zeichnen | `deferred_provider_limitation` | `sha256:0a92fbd2f1b3327e58d1e6dd05a6dbac7d426ba4e4cd4dc3e0a3d545ffe5d1d7` |
 | `ad26e4d9-b025-57ec-8f25-df4a2415cc62` | Größen mit geeigneten Messmitteln erfassen | `deferred_provider_limitation` | `sha256:110889b4aa70f56e8cc5803ca3cf482bb5400f2a48ea90d4abdf98dcc73f82c1` |
 | `04fe49bf-8c3e-5986-ae83-3c69c0c3e4c8` | Grundlegende Eigenschaften der natürlichen Logarithmusfunktion erläutern (LK) | `deferred_provider_limitation` | `sha256:afef00903c8d8c8d60da5d9e1191b428ff421499e59159cd7d85401626e08056` |
+| `8823e26e-694c-581b-9adf-4db7db6f43c9` | Häufigkeiten bestimmen und Wahrscheinlichkeiten schätzen | `deferred_provider_limitation` | `sha256:1d1942cdde3d42dd8086ad98ded83431986b4f6e27487e9f88c450a3d0cfc8a7` |
+| `ae5010cc-ea8d-5b14-aa4a-b0f2b5846a75` | Kettenregel beim Ableiten anwenden (LK) | `deferred_provider_limitation` | `sha256:6c71876d3782952b2e7293092a44f10d536b341f14c46a1b9108079ea8526f8f` |
 
-Weitere 38 Eintraege stehen in der JSON-Begleitdatei.
+Weitere 36 Eintraege stehen in der JSON-Begleitdatei.
 
 ### Linked Without Accepted Ledger Review or Current AI QA
 

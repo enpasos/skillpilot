@@ -164,8 +164,10 @@ class AssessmentMaterialsV13(unittest.TestCase):
 
         def check(current_manifest, current_record, current_resource, current_decision):
             collector = DiagnosticCollector()
+            # Keep the genuine historical v1.3 review envelope; this focused
+            # projection intentionally tests only the one selected material row.
             documents = PackageDocuments(values={REDISTRIBUTION_REVIEW_PATH: {
-                "contentDigest": ledger["contentDigest"], "assetDecisions": [current_decision]}})
+                **ledger, "assetDecisions": [current_decision]}})
             validate_deterministic_render_provenance(SimpleNamespace(manifest=current_manifest), documents,
                 {binding["resourceId"]: current_record}, {binding["resourceId"]: current_resource},
                 SimpleNamespace(resource_id="other-authorized-render"), collector)

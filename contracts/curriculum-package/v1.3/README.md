@@ -244,3 +244,16 @@ preparation must retain and resolve actual placement/source findings before
 reviewed activation; a clean fixture is no substitute. Production loading and
 raw-digest binding of the selected index, including the Java GK/LK merge path,
 remain explicit integration work before real activation.
+
+## Redistribution evidence, 2 December 2026
+
+Version 2 of the redistribution review accepts an original drawing with a
+verified renderer manifest. The record identifies the program, its inputs, the
+reproduction command and the output by path and digest. A byte-identical replay
+establishes how the image was made. A human must still decide whether the asset
+can be redistributed.
+
+A v2 review declares its schema URI and the integer `schemaVersion` 2. Readers
+select the document schema from these two fields. Earlier reviews use their
+original schema URI and omit `schemaVersion`. Both formats belong to runtime
+1.3. [Redistribution review v2](package-redistribution-review-v2.schema.json)

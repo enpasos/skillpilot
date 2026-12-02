@@ -19,6 +19,11 @@ UNITS = BASE.parent / "v1.2"
 OUTPUT = BASE.parent / "v1.3"
 PUBLICATION_PROFILE_ID = source_verification.V13_CANDIDATE.profile_id
 PUBLICATION_PROFILE = ROOT / source_verification.V13_CANDIDATE.profile_path
+PUBLICATION_PROFILE_PREDECESSOR = ROOT / source_verification.V13_CANDIDATE_PREDECESSOR.profile_path
+PUBLICATION_SUCCESSOR_EVIDENCE = (
+    ROOT / "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-02/"
+    "math-publication-evidence-candidate-20261202-v1/human-approval-lapsed.actual.json"
+)
 PUBLICATION_COUNT_EVIDENCE = (
     ROOT / "curricula/DE/Gymnasium/quality/learning-units/math-planar-vector-ladder-20261128-v1"
     / "round-0336/package-publication-quality-counts.actual.json"
@@ -202,7 +207,7 @@ def material_bindings(source: dict, value: dict) -> list[dict]:
     return result
 
 
-def publication_evidence_profile() -> dict:
+def publication_evidence_predecessor_profile() -> dict:
     evidence = load(PUBLICATION_COUNT_EVIDENCE)
     historical = evidence["historicalProfile"]
     previous = BASE / "profiles/de-gymnasium-mathematik-publication-evidence-v1.profile.json"
@@ -214,13 +219,65 @@ def publication_evidence_profile() -> dict:
         raise ValueError("Publication count evidence does not bind the historical projection profile")
 
     profile = json.loads(source)
-    profile["profileId"] = PUBLICATION_PROFILE_ID
+    profile["profileId"] = source_verification.V13_CANDIDATE_PREDECESSOR.profile_id
     profile["version"] = "1.3.0"
     counts = profile["expectedCounts"]["quality"]
     for name, change in evidence["changedQualityCounts"].items():
         if counts.get(name) != change["before"]:
             raise ValueError(f"Publication count predecessor changed for {name}")
         counts[name] = change["after"]
+    return profile
+
+
+def publication_evidence_profile() -> dict:
+    evidence = load(PUBLICATION_SUCCESSOR_EVIDENCE)
+    predecessor = PUBLICATION_PROFILE_PREDECESSOR.read_bytes()
+    assert predecessor == raw(publication_evidence_predecessor_profile())
+    profile = json.loads(predecessor)
+    assert evidence["predecessorProfile"] == {
+        "path": PUBLICATION_PROFILE_PREDECESSOR.relative_to(ROOT).as_posix(),
+        "profileId": profile["profileId"], "version": profile["version"],
+        "sha256": hashlib.sha256(predecessor).hexdigest(),
+    }
+    approvals = evidence["humanApprovalLapsed"]
+    assert len(approvals) == len({row["goalId"] for row in approvals}) == 4
+    qa_path = ROOT / "curricula/DE/Gymnasium/quality/goal-visualization-qa/mathematik.qa.json"
+    catalog_path = ROOT / "curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json"
+    qa = {row["goalId"]: row for row in load(qa_path)["records"] if not row.get("language")}
+    goals = {row["id"]: row for row in load(catalog_path)["goals"]}
+    history = {row["path"]: row for row in load(ROOT / "scripts/config/historical-goal-visualization-assets.json")["assets"]}
+    for row in approvals:
+        goal = goals[row["goalId"]]
+        current = qa[row["goalId"]]
+        assert goal["title"] == row["title"]
+        assert row["historicalHumanReviewer"] and row["historicalHumanReviewedAt"]
+        assert current["humanApproved"] == row["currentHumanApproved"] == "no"
+        assert not current["humanReviewer"] and current["humanReviewedAt"] is None
+        assert current["imageUrl"] == row["newImageUrl"]
+        assert current["assetSha256"] == current["aiApprovedAssetSha256"] == "sha256:" + row["newImageSha256"]
+        old = row["oldImageUrl"].removeprefix("/assets/goal-visualizations/")
+        new = row["newImageUrl"].removeprefix("/assets/goal-visualizations/")
+        assert old != new and row["oldImageSha256"] != row["newImageSha256"]
+        assert history[old]["sha256"] == row["oldImageSha256"] and history[old]["supersededBy"] == new
+        for path, digest in ((old, row["oldImageSha256"]), (new, row["newImageSha256"])):
+            for mirror in ("app/public/assets/goal-visualizations/", "curricula/DE/Gymnasium/visualizations/"):
+                assert hashlib.sha256((ROOT / (mirror + path)).read_bytes()).hexdigest() == digest
+    counts = profile["expectedCounts"]["quality"]
+    changes = evidence["changedQualityCounts"]
+    assert changes == {
+        "humanApprovedVisualizations": {"before": counts["humanApprovedVisualizations"], "after": counts["humanApprovedVisualizations"] - len(approvals)},
+        "openVisualizations": {"before": counts["openVisualizations"], "after": counts["openVisualizations"] + len(approvals)},
+    }
+    assert counts["publishedQualityDecisions"] == evidence["qualityDecisionCountUnchanged"]
+    for name, change in changes.items():
+        counts[name] = change["after"]
+    profile["profileId"] = PUBLICATION_PROFILE_ID
+    profile["version"] = evidence["successorProfile"]["version"]
+    assert evidence["successorProfile"] == {
+        "path": PUBLICATION_PROFILE.relative_to(ROOT).as_posix(),
+        "profileId": profile["profileId"], "version": "1.3.1",
+        "sha256": hashlib.sha256(raw(profile)).hexdigest(),
+    }
     return profile
 
 
@@ -253,6 +310,39 @@ def build_profile() -> dict:
         "externalRuntimeDependencies": 0,
     }
     return value
+
+
+def renderer_review_schema(previous: dict) -> dict:
+    """Version the redistribution document independently of the 1.3 runtime."""
+    schema = copy.deepcopy(previous)
+    schema["$id"] = previous["$id"].replace(".schema.json", "-v2.schema.json")
+    schema["title"] = "SkillPilot curriculum package redistribution review v2"
+    schema["properties"]["$schema"] = {"const": schema["$id"]}
+    schema["properties"]["schemaVersion"] = {"type": "integer", "const": 2}
+    schema["required"].append("schemaVersion")
+
+    decision = copy.deepcopy(schema["$defs"]["programDrawingDecision"])
+    fields = decision["allOf"][1]["properties"]
+    fields["provider"] = {"$ref": "#/$defs/nonBlankText"}
+    fields["provenanceSource"] = {"const": "hash-bound-renderer-manifest"}
+    fields["legacyLicenseNote"] = {"enum": ["AI-generated, SkillPilot-curated", "CC-BY-4.0"]}
+    evidence = {
+        "manifestPath": {"$ref": "#/$defs/repositoryPath"},
+        "manifestSha256": {"$ref": "#/$defs/sha256Digest"},
+        "programPath": {"$ref": "#/$defs/repositoryPath"},
+        "programSha256": {"$ref": "#/$defs/sha256Digest"},
+        "command": {"type": "array", "minItems": 1, "items": {"$ref": "#/$defs/nonBlankText"}},
+        "outputPath": {"$ref": "#/$defs/repositoryPath"},
+        "outputSha256": {"$ref": "#/$defs/sha256Digest"},
+        "reproduction": {"const": "byte-identical"},
+    }
+    fields["programDrawingEvidence"] = {
+        "type": "object", "additionalProperties": False,
+        "required": list(evidence), "properties": evidence,
+    }
+    schema["$defs"]["rendererManifestDecision"] = decision
+    schema["$defs"]["assetDecision"]["oneOf"].append({"$ref": "#/$defs/rendererManifestDecision"})
+    return schema
 
 
 def generated() -> dict[Path, bytes]:
@@ -345,10 +435,13 @@ def generated() -> dict[Path, bytes]:
     result = {OUTPUT / name: raw(value) for name, value in schemas.items()}
     result[OUTPUT / "profiles" / f"{contracts.PROFILE_ID}.profile.json"] = raw(profile)
     result[OUTPUT / "profiles" / f"{contracts.BUILD_PROFILE_ID}.profile.json"] = raw(build_profile())
+    result[PUBLICATION_PROFILE_PREDECESSOR] = raw(publication_evidence_predecessor_profile())
     result[PUBLICATION_PROFILE] = raw(publication_evidence_profile())
+    result[source_verification.V13_CANDIDATE_PREDECESSOR.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_PREDECESSOR))
     result[source_verification.V13_CANDIDATE.schema_path] = raw(source_verification.candidate_schema())
     result[OUTPUT / "profiles" / contracts.FIELD_REGISTRY_NAME] = raw(field_registry())
     result[OUTPUT / "package-redistribution-review.schema.json"] = raw(review)
+    result[OUTPUT / "package-redistribution-review-v2.schema.json"] = raw(renderer_review_schema(review))
     return result
 
 

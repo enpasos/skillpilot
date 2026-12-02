@@ -39,6 +39,14 @@ DEFAULT_LEDGER = (
 DEFAULT_RELEASE_ROOT = REPO_ROOT / "tmp/curriculum-release-model/mathematik-a"
 V13_VECTOR_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-planare-vektoren-20261128.review.json")
 V13_PREVIOUS_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-partial-order-20261116.review.json")
+V13_ACTIVE_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-he-p3-20261202.review.json")
+V13_SCHEMA = CONTRACT_ROOT.parent / "v1.3/package-redistribution-review.schema.json"
+V13_SCHEMA_V2 = CONTRACT_ROOT.parent / "v1.3/package-redistribution-review-v2.schema.json"
+V13_SCHEMA_ID = "https://skillpilot.com/schemas/curriculum-package/v1.3/package-redistribution-review.schema.json"
+V13_SCHEMA_ID_V2 = "https://skillpilot.com/schemas/curriculum-package/v1.3/package-redistribution-review-v2.schema.json"
+REVIEW_SCHEMA_VERSION = 1
+GENERAL_DRAWING_PROVENANCE_SOURCE = "hash-bound-renderer-manifest"
+
 
 SCHEMA_ID = (
     "https://skillpilot.com/schemas/curriculum-package/v1/"
@@ -431,6 +439,74 @@ def verify_asset_source(source_path: str, expected_bytes: int, expected_sha256: 
         )
 
 
+def visualization_version(owner_goal_id: str, artifact_path: str) -> str | None:
+    """Accept exactly one safe version token, never another goal's basename."""
+    filename = artifact_path.rsplit("/", 1)[-1]
+    match = re.fullmatch(
+        re.escape(owner_goal_id) + r"(?:\.([a-z0-9-]+))?\.(?:png|jpe?g)",
+        filename,
+    )
+    if match is None:
+        raise ReviewError(f"Goal visualization filename does not match owner {owner_goal_id!r}")
+    return match.group(1)
+
+
+def reject_registered_renderer_downgrade(resources: list[dict[str, Any]]) -> None:
+    """Old format may still read its historical unversioned images, never a
+    currently registered renderer's exact versioned artifact as generic AI."""
+    candidates = {
+        (item["ownerGoalId"], item["artifactPath"])
+        for item in resources
+        if isinstance(item.get("ownerGoalId"), str)
+        and isinstance(item.get("artifactPath"), str)
+        and item.get("resourceKind") != "assessment-material"
+        and visualization_version(item["ownerGoalId"], item["artifactPath"]) is not None
+    }
+    if not candidates:
+        # In a genuine old checkout, do not import the new module or touch any
+        # new manifest, source or image files at all.
+        return
+    import curriculum_image_renderer_provenance as renderer
+    for manifest_path, manifest_sha in renderer.TRUSTED_MANIFESTS.items():
+        manifest = json.loads(renderer.trusted_file(REPO_ROOT, manifest_path, manifest_sha))
+        registered = {(row["ownerGoalId"], row["artifactPath"]) for row in manifest["records"]}
+        overlap = candidates & registered
+        if overlap:
+            raise ReviewError(f"Registered versioned renderer provenance requires review schema v2: {sorted(overlap)!r}")
+
+
+def versioned_visualization_prompt(
+    owner_goal_id: str, artifact_path: str, public_url: str,
+    source_path: str, byte_count: int, asset_sha256: str,
+) -> str | None:
+    """Resolve the exact dated source, not a provider-matching fallback prompt."""
+    version = visualization_version(owner_goal_id, artifact_path)
+    if version is None:
+        return None
+    filename = artifact_path.rsplit("/", 1)[-1]
+    expected_artifact = f"assets/goal-visualizations/mathematik/{owner_goal_id}/{filename}"
+    if (artifact_path != expected_artifact or public_url != f"/{artifact_path}"
+            or source_path != f"app/public/{artifact_path}"):
+        raise ReviewError(f"Versioned goal visualization source/URL/owner mismatch: {artifact_path!r}")
+    source_dir = f"curricula/DE/Gymnasium/visualizations/mathematik/{owner_goal_id}"
+    # Bind both real copies to the compiled resource/build-input hash. A prompt
+    # with the right provider but a different goal, asset URL or version is not
+    # evidence for these bytes.
+    verify_asset_source(source_path, byte_count, asset_sha256)
+    verify_asset_source(f"{source_dir}/{filename}", byte_count, asset_sha256)
+    prompt_relative = f"{source_dir}/{owner_goal_id}.{version}.prompt.md"
+    prompt_text = repo_file(prompt_relative).read_text(encoding="utf-8")
+    for label, expected in (
+        ("SkillPilot-ID", owner_goal_id),
+        ("Quellbild", filename),
+        ("Public Asset", public_url),
+    ):
+        values = re.findall(rf"^- {re.escape(label)}: `([^`\n]+)`$", prompt_text, re.MULTILINE)
+        if values != [expected]:
+            raise ReviewError(f"Versioned prompt {label} differs for {artifact_path!r}")
+    return prompt_relative
+
+
 def user_import_prompt_evidence(
     provider: str, owner_goal_id: str, source_path: str,
     byte_count: int, asset_sha256: str,
@@ -725,6 +801,13 @@ def load_source_model(release_root: Path) -> SourceModel:
         and item.get("resourceType") == "image"
     ]
     drawings = pillow.drawing_rows(REPO_ROOT, replay=True) if material_candidate else {}
+    renderer_records = {}
+    renderer = None
+    if REVIEW_SCHEMA_VERSION == 2:
+        import curriculum_image_renderer_provenance as renderer
+        renderer_records = renderer.load_records(REPO_ROOT)
+    elif material_candidate:
+        reject_registered_renderer_downgrade(embedded)
     declaration_digest = ""
     if material_candidate:
         # The 28 unchanged task stimuli keep their actual historical declaration.
@@ -797,9 +880,6 @@ def load_source_model(release_root: Path) -> SourceModel:
             raise ReviewError(f"Program drawing is not an embedded curricular visualization: {resource_id}")
         if (drawing is not None) != (material_candidate and provider == pillow.PROVIDER):
             raise ReviewError(f"Program drawing provider/owner mismatch: {resource_id}")
-        ai_assisted_native = False if is_material or drawing else validate_image_license_input(
-            provider, legacy_license_note, resource_id)
-
         build_item = build_by_id[resource_id]
         expected_build = {
             "artifactPath": artifact_path,
@@ -822,10 +902,17 @@ def load_source_model(release_root: Path) -> SourceModel:
             asset_bases.append(assessment_material_base(item, material_declaration, material_goals, declaration_digest))
             continue
 
-        import_evidence = user_import_prompt_evidence(
+        versioned_prompt = versioned_visualization_prompt(
+            owner_goal_id, artifact_path, item.get("publicUrl"), source_path,
+            byte_count, asset_sha256,
+        )
+        # Historical explicit overrides and user-import receipts remain exactly
+        # as reviewed for the unversioned images. A new version can never fall
+        # back to an older prompt merely because its resource ID is unchanged.
+        import_evidence = None if versioned_prompt else user_import_prompt_evidence(
             provider, owner_goal_id, source_path, byte_count, asset_sha256
         )
-        prompt_relative = (
+        prompt_relative = versioned_prompt or (
             import_evidence["promptPath"] if import_evidence
             else ACTIVE_PROMPT_OVERRIDES.get(
                 resource_id,
@@ -837,7 +924,7 @@ def load_source_model(release_root: Path) -> SourceModel:
         prompt_text = prompt_path.read_text(encoding="utf-8")
         provider_match = PROMPT_PROVIDER_RE.search(prompt_text)
         prompt_sha256 = sha256_file(prompt_path)
-        legacy_binding = LEGACY_PROMPT_PROVIDER_BINDINGS.get(resource_id)
+        legacy_binding = None if versioned_prompt else LEGACY_PROMPT_PROVIDER_BINDINGS.get(resource_id)
         if legacy_binding is not None and legacy_binding != (provider, prompt_sha256):
             raise ReviewError(
                 f"Historical prompt/provider binding differs for resource {resource_id!r}"
@@ -847,15 +934,47 @@ def load_source_model(release_root: Path) -> SourceModel:
                 raise ReviewError(
                     f"Prompt provider metadata differs for resource {resource_id!r}"
                 )
-        if resource_id in REVIEW_ONLY_PROMPT_PROVIDER_EVIDENCE and (
+        if not versioned_prompt and resource_id in REVIEW_ONLY_PROMPT_PROVIDER_EVIDENCE and (
             sha256_file(repo_file(REVIEW_ONLY_PROVIDER_NOTE))
             != REVIEW_ONLY_PROVIDER_NOTE_SHA256
         ):
             raise ReviewError(
                 f"Historical provider review differs for resource {resource_id!r}"
             )
+        general = renderer.match_record(
+            renderer_records, owner_goal_id=owner_goal_id, resource_id=resource_id,
+            provider=provider, artifact_path=artifact_path, asset_sha256=asset_sha256,
+            asset_bytes=byte_count, prompt_path=prompt_relative,
+            prompt_sha256=prompt_sha256,
+        ) if renderer is not None else None
+        if owner_goal_id in renderer_records and general is None:
+            raise ReviewError(f"Renderer provenance record does not bind the current resource {resource_id!r}")
+        if general is not None and drawing is not None:
+            raise ReviewError(f"General and historical renderer evidence overlap: {resource_id!r}")
+        own_program = general is not None and general["techniqueKind"] == "own-program"
+        composite = general is not None and general["techniqueKind"] == "imagegen-composite"
+        if general is not None and not (own_program or composite):
+            raise ReviewError(f"Unsupported verified renderer origin: {resource_id!r}")
+        if own_program:
+            # Do not admit a provider name on its own. A replay-verified exact
+            # manifest record is the only additional own-rendering origin.
+            if legacy_license_note not in ({LEGACY_IMAGE_LICENSE_NOTE, CONTENT_LICENSE_ID}):
+                raise ReviewError(f"Unexpected project content licence on bound drawing: {resource_id!r}")
+            ai_assisted_native = False
+        elif composite:
+            ai_assisted_native = validate_image_license_input(
+                general["originProvider"], legacy_license_note, resource_id)
+            if ai_assisted_native:
+                raise ReviewError(f"Composite primary origin is not a generated raster: {resource_id!r}")
+        else:
+            ai_assisted_native = False if drawing else validate_image_license_input(
+                provider, legacy_license_note, resource_id)
         deterministic_evidence: dict[str, Any] | None = None
-        if drawing:
+        if own_program:
+            user_provided = False
+            provenance_class = pillow.PROVENANCE_CLASS
+            provenance_source = GENERAL_DRAWING_PROVENANCE_SOURCE
+        elif drawing:
             if (media_type != "image/png" or legacy_license_note != CONTENT_LICENSE_ID
                     or resource_id != f"goal-resource:{owner_goal_id}:0"
                     or provider != drawing["provider"] or source_path != "app/public/" + artifact_path
@@ -921,6 +1040,8 @@ def load_source_model(release_root: Path) -> SourceModel:
         }
         if drawing:
             base["programDrawingEvidence"] = pillow.drawing_evidence(drawing)
+        elif own_program:
+            base["programDrawingEvidence"] = renderer.drawing_evidence(general)
         if deterministic_evidence is not None:
             base["deterministicRenderEvidence"] = deterministic_evidence
         if import_evidence is not None:
@@ -1169,6 +1290,8 @@ def build_review(source: SourceModel, previous: Any | None = None) -> dict[str, 
         "assetSetSha256": source.asset_set_sha256,
         "assetDecisions": asset_decisions,
     }
+    if REVIEW_SCHEMA_VERSION == 2:
+        review["schemaVersion"] = 2
     review["summary"] = derive_summary(review, source.external_resource_count)
     return review
 
@@ -1338,6 +1461,8 @@ def validate_review(
         "packageId": source.package_id,
         "contentDigest": source.content_digest,
     }
+    if REVIEW_SCHEMA_VERSION == 2:
+        expected_identity["schemaVersion"] = 2
     for field, expected in expected_identity.items():
         if review.get(field) != expected:
             diagnostics.append(
@@ -1732,10 +1857,75 @@ def run_user_import_prompt_self_test() -> None:
     print("User-import prompt self-test passed: active binding with historical prompt preserved, legacy path unchanged, 15 rejected missing/drift/mismatch cases.")
 
 
+def run_versioned_prompt_self_test() -> None:
+    from unittest.mock import patch
+
+    owner = "fc047e6e-5d6d-460f-99fc-ade3a23b9a8e"
+    other = "9e54f14a-b23c-49ef-9de0-9fd30eb3492d"
+    version = "he-p3-20261201"
+    filename = f"{owner}.{version}.png"
+    artifact = f"assets/goal-visualizations/mathematik/{owner}/{filename}"
+    public_url = f"/{artifact}"
+    source = f"app/public/{artifact}"
+    directory = f"curricula/DE/Gymnasium/visualizations/mathematik/{owner}"
+    relative_prompt = f"{directory}/{owner}.{version}.prompt.md"
+    image = b"exact versioned image"
+    prompt = (f"- SkillPilot-ID: `{owner}`\n- Quellbild: `{filename}`\n"
+              f"- Public Asset: `{public_url}`\n- Provider: Same provider\n")
+    with tempfile.TemporaryDirectory() as temp:
+        root = Path(temp)
+        with patch(__name__ + ".REPO_ROOT", root):
+            for path, data in (
+                (source, image),
+                (f"{directory}/{filename}", image),
+                (relative_prompt, prompt.encode()),
+                (f"{directory}/prompt.de.md", b"historical image prompt"),
+            ):
+                target = root / path
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_bytes(data)
+            args = (owner, artifact, public_url, source, len(image), sha256_bytes(image))
+            if versioned_visualization_prompt(*args) != relative_prompt:
+                raise ReviewError("Self-test did not select the exact versioned prompt")
+            if visualization_version(owner, f"assets/{owner}.jpg") is not None:
+                raise ReviewError("Self-test reclassified an unversioned image")
+
+            def rejected(label: str, arguments: tuple = args) -> None:
+                try:
+                    versioned_visualization_prompt(*arguments)
+                except ReviewError:
+                    return
+                raise ReviewError(f"Self-test accepted invalid versioned prompt: {label}")
+
+            for name in (f"{other}.{version}.png", f"{owner}.UPPER.png",
+                         f"{owner}.bad_token.png", f"{owner}.one.two.png", f"{owner}..png"):
+                rejected(name, (owner, artifact.replace(filename, name), *args[2:]))
+            rejected("wrong public URL", (owner, artifact, "/assets/wrong.png", *args[3:]))
+            rejected("wrong source path", (*args[:3], "app/public/assets/other.png", *args[4:]))
+            for wrong in (
+                prompt.replace(owner, other),
+                prompt.replace(filename, f"{owner}.png"),
+                prompt.replace(version, "other-version"),
+                prompt + f"- SkillPilot-ID: `{other}`\n",
+            ):
+                (root / relative_prompt).write_text(wrong, encoding="utf-8")
+                rejected("prompt names another goal/file/version")
+            (root / relative_prompt).unlink()
+            rejected("no fallback to existing unversioned prompt")
+            (root / relative_prompt).write_text(prompt, encoding="utf-8")
+            for path in (source, f"{directory}/{filename}"):
+                (root / path).write_bytes(b"x" * len(image))
+                rejected("same-size swapped bytes")
+                (root / path).write_bytes(image)
+    print("Versioned visualization prompt self-test passed: exact owner, version, source URL,"
+          " canonical/public bytes, prompt metadata, no legacy fallback.")
+
+
 def run_self_test(
     review: dict[str, Any], source: SourceModel, schema: dict[str, Any]
 ) -> None:
     run_user_import_prompt_self_test()
+    run_versioned_prompt_self_test()
     baseline = validate_review(review, source, schema)
     if baseline:
         raise ReviewError(
@@ -2016,6 +2206,27 @@ def run_self_test(
             {"promptSha256": f"sha256:{'0' * 64}"}
         ),
     )
+    # Cross-version path swaps must remain rejected independently of a provider
+    # or even a matching/replaced prompt digest. Historical candidates may have
+    # no versioned resources; their original self-tests continue unchanged.
+    versioned_indexes = [
+        index for index, item in enumerate(review["assetDecisions"])
+        if item.get("promptPath", "").endswith(".prompt.md")
+        and re.search(r"\.[a-z0-9-]+\.(?:png|jpe?g)$", item["artifactPath"])
+    ]
+    if versioned_indexes:
+        vi = versioned_indexes[0]
+        ui = next(index for index, item in enumerate(review["assetDecisions"])
+                  if item.get("promptPath", "").endswith("/prompt.de.md"))
+        versioned = review["assetDecisions"][vi]
+        unversioned = review["assetDecisions"][ui]
+        case("unversioned-prompt-on-versioned-image", "ASSET_DEFINITION_DRIFT",
+             lambda value: value["assetDecisions"][vi].update(
+                 promptPath=versioned["promptPath"].rsplit("/", 1)[0] + "/prompt.de.md",
+                 promptSha256=unversioned["promptSha256"]))
+        case("versioned-prompt-on-unversioned-image", "ASSET_DEFINITION_DRIFT",
+             lambda value: value["assetDecisions"][ui].update(
+                 promptPath=versioned["promptPath"], promptSha256=versioned["promptSha256"]))
     user_index = next(
         index
         for index, item in enumerate(review["assetDecisions"])
@@ -2164,7 +2375,9 @@ def run_self_test(
         case("vector-source-directory-inherits-content-label", "PATH_CLASSIFICATION_OVERRIDE_DRIFT",
              lambda value: value["pathClassificationOverrides"][-1].update({
                  "pathPrefix": "data/assessment-sources/plane-vector-ladder-20261128-typesetting-v1/"}))
-        drawing_indexes = [i for i, row in enumerate(review["assetDecisions"]) if row["provenanceClass"] == pillow.PROVENANCE_CLASS]
+        drawing_indexes = [i for i, row in enumerate(review["assetDecisions"])
+                           if row["provenanceClass"] == pillow.PROVENANCE_CLASS
+                           and row["provenanceSource"] == pillow.SOURCE]
         if len(drawing_indexes) != 4:
             raise ReviewError("The four program drawings require four distinct bound PNG decisions")
         drawing_index = drawing_indexes[0]
@@ -2172,6 +2385,56 @@ def run_self_test(
              lambda value: value["assetDecisions"][drawing_index].update({"assetSha256": "sha256:" + "0" * 64}))
         case("program-drawing-different-renderer-output", "ASSET_PROVENANCE_DRIFT",
              lambda value: value["assetDecisions"][drawing_index]["programDrawingEvidence"].update({"rendererOutput": "other.png"}))
+        if REVIEW_SCHEMA_VERSION == 2:
+            general_indexes = [i for i, row in enumerate(review["assetDecisions"])
+                               if row["provenanceSource"] == GENERAL_DRAWING_PROVENANCE_SOURCE]
+            if not general_indexes:
+                raise ReviewError("V2 self-test has no hash-bound general drawing")
+            gi = general_indexes[0]
+            registered_row = review["assetDecisions"][gi]
+            registered_resource = {"ownerGoalId": registered_row["ownerGoalId"],
+                                   "artifactPath": registered_row["artifactPath"]}
+            try:
+                reject_registered_renderer_downgrade([registered_resource])
+            except ReviewError as error:
+                if "requires review schema v2" not in str(error):
+                    raise
+            else:
+                raise ReviewError("Self-test accepted registered current renderer in review format v1")
+            historical_resource = {**registered_resource, "artifactPath":
+                registered_resource["artifactPath"].rsplit("/", 1)[0] + "/"
+                + registered_resource["ownerGoalId"] + ".png"}
+            reject_registered_renderer_downgrade([historical_resource])
+            for index in general_indexes:
+                row = fresh_review["assetDecisions"][index]
+                if ({key: row[key] for key in DECISION_FIELDS} != pending_decision()
+                        or row["provenanceClass"] != pillow.PROVENANCE_CLASS
+                        or row.get("userProvided") is not False):
+                    raise ReviewError("General renderer provenance inferred rights or an unrelated origin")
+            for key, wrong in (
+                ("manifestPath", "wrong.json"), ("manifestSha256", "sha256:" + "0" * 64),
+                ("programPath", "wrong.py"), ("programSha256", "sha256:" + "0" * 64),
+                ("command", ["python3", "wrong.py"]), ("outputPath", "wrong.png"),
+                ("outputSha256", "sha256:" + "0" * 64), ("reproduction", "pixel-identical"),
+            ):
+                case(f"general-drawing-{key}-swap", "ASSET_PROVENANCE_DRIFT",
+                     lambda value, k=key, v=wrong: value["assetDecisions"][gi]["programDrawingEvidence"].update({k: v}))
+            case("general-drawing-manifest-evidence-removed", "ASSET_PROVENANCE_DRIFT",
+                 lambda value: value["assetDecisions"][gi].pop("programDrawingEvidence"))
+            case("general-drawing-automatic-rights", "ASSET_AUTOMATIC_ALLOWED_FORBIDDEN",
+                 lambda value: value["assetDecisions"][gi].update(automatic_apache_decision(source.root_license)))
+            case("general-drawing-origin-swapped", "ASSET_PROVENANCE_DRIFT",
+                 lambda value: value["assetDecisions"][gi].update(provenanceSource=pillow.SOURCE))
+            # Real old schema/ledger and current schema reject the other format.
+            old_schema = read_json(V13_SCHEMA)
+            old_review = read_json(V13_VECTOR_LEDGER)
+            if schema_diagnostics(old_review, old_schema):
+                raise ReviewError("Historical v1.3 review no longer validates under its immutable schema")
+            if not schema_diagnostics(old_review, schema) or not schema_diagnostics(review, old_schema):
+                raise ReviewError("Schema versions are not mutually exclusive")
+            case("v2-schema-version-removed", "SCHEMA", lambda value: value.pop("schemaVersion"))
+            case("v2-schema-id-swapped", "SCHEMA", lambda value: value.update({"$schema": V13_SCHEMA_ID}))
+            case("v2-schema-version-swapped", "SCHEMA", lambda value: value.update(schemaVersion=1))
         material_indexes = [i for i, value in enumerate(review["assetDecisions"])
                             if value["provenanceClass"] == ASSESSMENT_MATERIAL_PROVENANCE_CLASS]
         declaration = read_json(repo_file(ASSESSMENT_MATERIAL_PROFILE_PATH))
@@ -2311,7 +2574,7 @@ def main() -> int:
         "--ledger", type=Path, default=None, help="Review ledger path (completion candidates use a separate default)"
     )
     parser.add_argument(
-        "--schema", type=Path, default=DEFAULT_SCHEMA, help="Trusted review schema"
+        "--schema", type=Path, default=None, help="Trusted review schema (version must match the record)"
     )
     parser.add_argument("--completion-candidate", action="store_true", help="bind the reviewed completion-capable runtime profile; no publication approval")
     parser.add_argument("--learning-unit-candidate", action="store_true",
@@ -2328,11 +2591,13 @@ def main() -> int:
                        if args.completion_candidate
                        else DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-learning-units-v1.review.json")
                        if args.learning_unit_candidate
-                       else V13_VECTOR_LEDGER
+                       else V13_ACTIVE_LEDGER
                        if args.runtime_v13_candidate else DEFAULT_LEDGER)
+    if args.ledger.resolve() == V13_ACTIVE_LEDGER.resolve() and not args.runtime_v13_candidate:
+        parser.error("The active runtime 1.3 review requires its exact candidate profile")
     historical_v13_ledger = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3.review.json")
     if args.generate and args.ledger.resolve() in {historical_v13_ledger.resolve(),
-            V13_PREVIOUS_LEDGER.resolve()}:
+            V13_PREVIOUS_LEDGER.resolve(), V13_VECTOR_LEDGER.resolve()}:
         parser.error("The historical runtime 1.3 ledger is retained by sealed evidence; generate a separate candidate with explicit --ledger")
     if args.runtime_v13_candidate:
         if args.ledger.resolve() in {
@@ -2341,29 +2606,53 @@ def main() -> int:
                 DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-completion-v1.review.json").resolve()}:
             parser.error("Runtime 1.3 must preserve all earlier review ledgers")
         select_runtime_v13_candidate()
-        if args.schema == DEFAULT_SCHEMA:
-            args.schema = CONTRACT_ROOT.parent / "v1.3/package-redistribution-review.schema.json"
+        # A producer writes v2; a reader selects strictly by the record's identity.
     if args.learning_unit_candidate:
         if args.ledger.resolve() == DEFAULT_LEDGER.resolve():
             parser.error("Learning-unit candidates must use a separate ledger; the existing V1 review is preserved")
         select_learning_unit_candidate()
-        if args.schema == DEFAULT_SCHEMA:
-            args.schema = CONTRACT_ROOT.parent / "v1.2/package-redistribution-review.schema.json"
     if args.completion_candidate:
         if args.ledger.resolve() == DEFAULT_LEDGER.resolve():
             parser.error("Completion candidates must use a separate ledger; the existing V1 review is preserved")
         select_completion_candidate()
-        if args.schema == DEFAULT_SCHEMA:
-            args.schema = CONTRACT_ROOT.parent / "v1.1/package-redistribution-review.schema.json"
 
     try:
-        schema = require_object(read_json(args.schema), "redistribution review schema")
+        global SCHEMA_ID, REVIEW_SCHEMA_VERSION
+        supplied_review = (require_object(read_json(args.ledger), "redistribution review ledger")
+                           if args.ledger.exists() or not args.generate else None)
+        trusted_schema = DEFAULT_SCHEMA
+        if args.runtime_v13_candidate:
+            if args.generate:
+                REVIEW_SCHEMA_VERSION = 2
+                SCHEMA_ID = V13_SCHEMA_ID_V2
+                if supplied_review is not None and (
+                        supplied_review.get("$schema") != SCHEMA_ID
+                        or type(supplied_review.get("schemaVersion")) is not int
+                        or supplied_review["schemaVersion"] != 2):
+                    raise ReviewError("Refusing to replace a historical or mismatched-schema review")
+            elif (supplied_review.get("$schema") == V13_SCHEMA_ID_V2
+                    and type(supplied_review.get("schemaVersion")) is int
+                    and supplied_review["schemaVersion"] == 2):
+                REVIEW_SCHEMA_VERSION = 2
+                SCHEMA_ID = V13_SCHEMA_ID_V2
+            elif supplied_review.get("$schema") != V13_SCHEMA_ID or "schemaVersion" in supplied_review:
+                raise ReviewError("Unknown or mismatched redistribution schema identity")
+            trusted_schema = V13_SCHEMA_V2 if REVIEW_SCHEMA_VERSION == 2 else V13_SCHEMA
+        elif args.learning_unit_candidate:
+            trusted_schema = CONTRACT_ROOT.parent / "v1.2/package-redistribution-review.schema.json"
+        elif args.completion_candidate:
+            trusted_schema = CONTRACT_ROOT.parent / "v1.1/package-redistribution-review.schema.json"
+        schema = require_object(read_json(trusted_schema), "trusted redistribution review schema")
+        if schema.get("$id") != SCHEMA_ID:
+            raise ReviewError("Trusted schema identity does not match selected review format")
+        if args.schema is not None and require_object(read_json(args.schema), "explicit redistribution review schema") != schema:
+            raise ReviewError("Explicit schema differs from the trusted schema selected by the record")
         Draft202012Validator.check_schema(schema)
         source = load_source_model(args.release_root)
         if args.generate:
-            previous = read_json(args.ledger) if args.ledger.exists() else None
+            previous = supplied_review
             if previous is None and args.runtime_v13_candidate:
-                previous = read_json(V13_PREVIOUS_LEDGER)
+                previous = read_json(V13_VECTOR_LEDGER)
             review = build_review(source, previous)
             diagnostics = validate_review(review, source, schema)
             if diagnostics:
@@ -2375,7 +2664,7 @@ def main() -> int:
             print_summary(review)
             return 0
 
-        review = require_object(read_json(args.ledger), "redistribution review ledger")
+        review = supplied_review
         if args.self_test:
             run_self_test(review, source, schema)
             return 0

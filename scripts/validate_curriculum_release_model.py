@@ -1422,6 +1422,14 @@ def relocate_path(value: str, source_prefix: str, target_prefix: str) -> str:
     return target_prefix.rstrip("/") + "/" + suffix
 
 
+def goal_visualization_filename_matches_owner(filename: str, goal_id: str) -> bool:
+    """Independently enforce the exact owner and optional single safe revision token."""
+    pieces = filename.split(".")
+    if len(pieces) not in (2, 3) or pieces[0] != goal_id or pieces[-1] not in ("jpg", "jpeg", "png"):
+        return False
+    return len(pieces) == 2 or re.fullmatch("[a-z0-9-]+", pieces[1]) is not None
+
+
 def image_media_type(path: Path) -> str:
     try:
         with path.open("rb") as handle:
@@ -3925,8 +3933,8 @@ def build_expected_model(context: TrustedContext, release_root: Path) -> dict[st
                 )
                 filename = artifact_path.rsplit("/", 1)[-1]
                 require(
-                    filename in {f"{goal['id']}.jpg", f"{goal['id']}.jpeg", f"{goal['id']}.png"},
-                    f"Visualization filename does not equal its owner goal ID: {url}",
+                    goal_visualization_filename_matches_owner(filename, goal["id"]),
+                    f"Visualization filename does not match its owner goal ID and optional revision token: {url}",
                 )
                 source_image_path = safe_join(public_root, artifact_path)
                 require(source_image_path.is_file(), f"Missing image payload: {source_image_path}")
@@ -5526,6 +5534,43 @@ def validate_semantic_content_integrity(
     )
 
 
+def check_distinct_binary_payload_swap(
+    context: TrustedContext,
+    model: Mapping[str, Any],
+    documents_by_path: Mapping[str, Any],
+) -> None:
+    # Rebind a real binary record to another real same-format payload, and
+    # recompute its record/content digests. The independently reconstructed
+    # source resource identity must still refuse the swapped bytes and size.
+    binary_records = [row for row in model["contentIndex"]["binaryResources"]
+                      if row["canonicalReference"].startswith("/assets/goal-visualizations/")]
+    by_preference = sorted(binary_records, key=lambda row: row["canonicalReference"].rsplit("/", 1)[-1].count(".") < 2)
+    swap_pair = next(
+        ((first, second) for first in by_preference for second in binary_records
+         if first["resourceId"] != second["resourceId"]
+         and first["mediaType"] == second["mediaType"]
+         and first["sha256"] != second["sha256"]),
+        None,
+    )
+    if swap_pair is None:
+        raise ValidationError("Need two distinct same-format real binary resources for the swap control")
+    target, replacement = swap_pair
+    swapped = copy.deepcopy(model["contentIndex"])
+    victim = next(row for row in swapped["binaryResources"] if row["resourceId"] == target["resourceId"])
+    victim["bytes"] = replacement["bytes"]
+    victim["sha256"] = replacement["sha256"]
+    victim["recordSha256"] = binary_record_digest(victim, context.normalization)
+    swapped["contentDigest"] = semantic_content_digest(swapped, context.normalization)
+    try:
+        validate_semantic_content_integrity(swapped, context, model, documents_by_path)
+    except ValidationError as error:
+        require(str(error) == f"Binary semantic record does not match resource {target['resourceId']}",
+                f"Binary swap control rejected for the wrong reason: {error}")
+    else:
+        raise ValidationError("Independently validated content accepted a same-format swapped image")
+
+
+
 def validate_publication_evidence_integrity(
     context: TrustedContext,
     model: Mapping[str, Any],
@@ -6044,6 +6089,20 @@ def run_adversarial_self_tests(
     documents_by_path: Mapping[str, Any],
 ) -> list[str]:
     passed: list[str] = []
+
+    owner = "346efb31-c400-5bd3-a698-dd9a7e1bc3f7"
+    other = "adcac2a7-e763-5442-abf2-866532fedcda"
+    accepted = [f"{owner}.{ext}" for ext in ("jpg", "jpeg", "png")]
+    accepted += [f"{owner}.he-p3-20261201.png", f"{owner}.v2.jpeg", f"{owner}.revision-3.jpg"]
+    rejected = [f"{other}.png", f"{other}.he-p3-20261201.png", f"{owner}evil.png",
+                f"{owner}..png", f"{owner}.v.2.png", f"{owner}.V2.png",
+                f"{owner}.rev_2.png", f"{owner}.../v2.png", f"{owner}.v2.svg",
+                f"{owner}.v2.png\n"]
+    require(all(goal_visualization_filename_matches_owner(name, owner) for name in accepted),
+            "Owner-bound versioned visualization filename positive control failed")
+    require(not any(goal_visualization_filename_matches_owner(name, owner) for name in rejected),
+            "Owner-bound versioned visualization filename negative control failed")
+    passed.append("owner-bound-visualization-revision-filenames")
 
     numeric_vectors = {
         -0.0: "0",
@@ -6678,6 +6737,9 @@ def run_adversarial_self_tests(
         ),
     )
 
+    check_distinct_binary_payload_swap(context, model, documents_by_path)
+    passed.append("owner-bound-visualization-same-format-payload-swap")
+
     missing_definition = copy.deepcopy(model["closure"])
     missing_definition["definitions"].pop()
     expect_rejection(
@@ -6886,7 +6948,8 @@ def run_adversarial_self_tests(
             incomplete_catalog, model["runtimeCatalog"], "adversarial runtime catalog"
         ),
     )
-    expected_case_count = 52
+    # Includes the two filename and trusted same-format binary swap controls.
+    expected_case_count = 54
     if model.get("prerequisiteReductionProof") is not None:
         # Exercise the actual artifact comparison against the independently
         # reconstructed model, then restore the exact validated output bytes.

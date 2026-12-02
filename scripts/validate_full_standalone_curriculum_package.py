@@ -26,7 +26,7 @@ from collections import Counter, defaultdict, deque
 from dataclasses import dataclass, field
 from decimal import Decimal
 from itertools import islice
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from typing import Any, Iterable, Mapping, Sequence
 
 sys.dont_write_bytecode = True
@@ -36,6 +36,7 @@ from referencing import Registry, Resource  # noqa: E402
 from referencing.exceptions import NoSuchResource  # noqa: E402
 
 import curriculum_package_pillow_provenance as pillow
+import curriculum_image_renderer_provenance as renderers
 import validate_curriculum_package_contracts as package_contracts  # noqa: E402
 import validate_curriculum_runtime_catalog_contract as runtime_catalog_contracts  # noqa: E402
 import validate_curriculum_schema_catalog_contract as schema_catalog_contracts  # noqa: E402
@@ -1993,6 +1994,106 @@ def semantic_binding_records(manifest: Mapping[str, Any], kind: str) -> list[dic
     ] if isinstance(files, list) else []
 
 
+def renderer_review_document_version(review: Mapping[str, Any]) -> int:
+    directory = "https://skillpilot.com/schemas/curriculum-package/v1.3/"
+    if review.get("$schema") == directory + "package-redistribution-review.schema.json" and "schemaVersion" not in review:
+        return 1
+    if (review.get("$schema") == directory + "package-redistribution-review-v2.schema.json"
+            and type(review.get("schemaVersion")) is int and review["schemaVersion"] == 2):
+        return 2
+    raise ValidationFailure("Redistribution review schema identity and version disagree")
+
+
+def prompt_matches_visualization_version(resource: Mapping[str, Any], prompt: str, import_prompt: str | None = None) -> bool:
+    owner = resource.get("ownerGoalId", "")
+    parts = resource.get("artifactPath", "").split("/")
+    if (len(parts) != 5 or parts[:2] != ["assets", "goal-visualizations"] or parts[-2] != owner
+            or not re.fullmatch("[a-z0-9-]+", parts[2])):
+        return False
+    match = re.fullmatch(rf"{re.escape(owner)}(?:\.([a-z0-9-]+))?\.(?:png|jpe?g)", parts[-1])
+    if not match:
+        return False
+    if match[1]:
+        stem = parts[-1].rsplit(".", 1)[0]
+        return prompt == f"curricula/DE/Gymnasium/visualizations/{parts[2]}/{owner}/{stem}.prompt.md"
+    # Older, individually reviewed prompts and import receipts predate versioned images.
+    expected_directory = f"curricula/DE/Gymnasium/visualizations/{parts[2]}/{owner}"
+    return (prompt.rpartition("/")[0] == expected_directory or prompt == import_prompt) and (
+        re.fullmatch(r"[a-f0-9-]{36}\.[a-z0-9-]+\.prompt\.md", prompt.rsplit("/", 1)[-1]) is None
+    )
+
+
+# The 15 Astra-imported resources share a historical prompt document. The
+# original v1.3 ledger, unchanged in the two later V1 candidates, pins all of
+# their exact resource, prompt, receipt, original bytes and pending rights.
+# An archive cannot authorize itself to point outside its goal directory.
+HISTORICAL_IMPORT_LEDGER = (
+    "curricula/DE/Gymnasium/quality/package-redistribution/"
+    "de-gymnasium-mathematik-v1.3.review.json"
+)
+HISTORICAL_IMPORT_LEDGER_SHA256 = "sha256:0e10da2b7fb1fabaa0bdf5bae398a1c40030ce72eb09ebc4f21ebf7ed5397d14"
+
+
+def historical_import_decisions() -> dict[str, dict]:
+    raw = renderers.trusted_file(REPO_ROOT, HISTORICAL_IMPORT_LEDGER, HISTORICAL_IMPORT_LEDGER_SHA256)
+    review = parse_json_bytes(raw, HISTORICAL_IMPORT_LEDGER)
+    decisions = [item for item in review["assetDecisions"] if "userProvidedImportEvidence" in item]
+    indexed = {item["resourceId"]: item for item in decisions}
+    if len(decisions) != 15 or len(indexed) != len(decisions):
+        raise ValueError("Historical import authority has an unexpected resource set")
+    return indexed
+
+
+def bind_visualization_resource(resource_id: str, resource: Mapping[str, Any],
+                                record: Mapping[str, Any], decision: Mapping[str, Any]) -> None:
+    if (resource.get("resourceId") != resource_id or decision.get("resourceId") != resource_id
+            or resource.get("ownerGoalId") != decision.get("ownerGoalId")
+            or resource.get("provider") != decision.get("provider")
+            or resource.get("license") != decision.get("legacyLicenseNote")
+            or resource.get("artifactPath") != record.get("path")
+            or decision.get("artifactPath") != record.get("path")
+            or resource.get("publicUrl") != "/" + record["path"]
+            or resource.get("mediaType") != record.get("mediaType")
+            or resource.get("bytes") != record.get("bytes")
+            or resource.get("sha256") != record.get("sha256")
+            or resource.get("delivery") != "embedded"
+            or resource.get("runtimeRequired") is not True
+            or resource.get("resourceKind") != "goal-visualization"):
+        raise ValueError("Visualization resource, owner, licence or archive binding differs")
+
+
+def validate_historical_import(decision: Mapping[str, Any], expected: Mapping[str, Any]) -> str:
+    if decision != expected:
+        raise ValueError("Historical imported image/receipt or pending rights differ")
+    evidence = expected["userProvidedImportEvidence"]
+    renderers.trusted_file(REPO_ROOT, expected["promptPath"], expected["promptSha256"])
+    renderers.trusted_file(REPO_ROOT, evidence["receiptPath"], evidence["receiptSha256"])
+    renderers.trusted_file(REPO_ROOT, evidence["sourcePath"], evidence["sourceSha256"], expected["bytes"])
+    return expected["promptPath"]
+
+
+def validate_versioned_visualization(resource: Mapping[str, Any], record: Mapping[str, Any],
+                                     decision: Mapping[str, Any]) -> None:
+    prompt_path = decision["promptPath"]
+    raw = renderers.trusted_file(REPO_ROOT, prompt_path, decision["promptSha256"])
+    text = raw.decode("utf-8")
+    filename = record["path"].rsplit("/", 1)[-1]
+    archive = prompt_path.rpartition("/")[0] + "/" + filename
+    digest = "sha256:" + record["sha256"]
+    # Check actual reviewed source bytes independently of the release compiler.
+    renderers.trusted_file(REPO_ROOT, "app/public/" + record["path"], digest, record["bytes"])
+    renderers.trusted_file(REPO_ROOT, archive, digest, record["bytes"])
+    for label, expected in (
+        ("SkillPilot-ID", resource["ownerGoalId"]),
+        ("Quellbild", filename),
+        ("Public Asset", resource["publicUrl"]),
+        ("Provider", resource["provider"]),
+    ):
+        pattern = rf"^- {re.escape(label)}: (.+)$" if label == "Provider" else rf"^- {re.escape(label)}: `([^`\n]+)`$"
+        if re.findall(pattern, text, re.MULTILINE) != [expected]:
+            raise ValueError(f"Versioned visualization prompt {label} differs")
+
+
 def validate_deterministic_render_provenance(
     snapshot: ArchiveSnapshot,
     documents: PackageDocuments,
@@ -2086,6 +2187,28 @@ def validate_deterministic_render_provenance(
         )
 
     program_candidate = manifest.get("runtimeContractVersion") == "1.3" and manifest.get("releaseProfile") == "full-standalone-v1.3"
+    version = None
+    renderer_records = {}
+    historical_imports = {}
+    if program_candidate:
+        try:
+            version = renderer_review_document_version(review)
+            schema_name = "package-redistribution-review-v2.schema.json" if version == 2 else "package-redistribution-review.schema.json"
+            schema = json.loads((DEFAULT_CONTRACT_DIR.parent / "v1.3" / schema_name).read_bytes())
+            error = next(Draft202012Validator(schema, format_checker=FormatChecker()).iter_errors(review), None)
+            if error is not None:
+                raise ValidationFailure(f"Redistribution review violates {schema_name} at {error.json_path}")
+            has_versioned_images = any(
+                item.get("resourceKind") == "goal-visualization" and item.get("artifactPath", "").rsplit("/", 1)[-1].count(".") == 2
+                for item in embedded_resources.values()
+            )
+            if version == 2 or has_versioned_images:
+                renderer_records = renderers.load_records(REPO_ROOT)
+            if any("userProvidedImportEvidence" in item for item in decisions):
+                historical_imports = historical_import_decisions()
+        except (ValidationFailure, OSError, ValueError) as error:
+            collector.add("assetBytes", "REDISTRIBUTION_REVIEW_SCHEMA", f"/{REDISTRIBUTION_REVIEW_PATH}", str(error))
+            return
     drawings = pillow.drawing_rows(REPO_ROOT) if program_candidate else {}
     drawing_resources = {f"goal-resource:{goal_id}:0": row for goal_id, row in drawings.items()}
     for resource_id, record in manifest_binary.items():
@@ -2107,6 +2230,57 @@ def validate_deterministic_render_provenance(
         actual_decision_binding = {
             key: decision.get(key) for key in expected_decision_binding
         }
+        if program_candidate and resource.get("resourceKind") == "goal-visualization":
+            prompt = decision.get("promptPath", "")
+            import_prompt = None
+            try:
+                if "userProvidedImportEvidence" in decision:
+                    bind_visualization_resource(resource_id, resource, record, decision)
+                    expected_import = historical_imports.get(resource_id)
+                    if expected_import is None:
+                        raise ValueError("Unknown historical shared prompt import")
+                    import_prompt = validate_historical_import(decision, expected_import)
+                if not prompt_matches_visualization_version(resource, prompt, import_prompt):
+                    collector.add("assetBytes", "VISUALIZATION_PROMPT_VERSION_MISMATCH", decision_location,
+                                  "The prompt path must identify the same owner and image revision.")
+                elif resource["artifactPath"].rsplit("/", 1)[-1].count(".") == 2:
+                    bind_visualization_resource(resource_id, resource, record, decision)
+                    validate_versioned_visualization(resource, record, decision)
+            except (KeyError, TypeError, ValueError, OSError) as error:
+                collector.add("assetBytes", "VISUALIZATION_PROMPT_HASH_MISMATCH", decision_location, str(error))
+        registered = renderer_records.get(resource.get("ownerGoalId"))
+        matched_artifact = registered is not None and record_path == registered["artifactPath"]
+        if matched_artifact or decision.get("provenanceSource") == "hash-bound-renderer-manifest":
+            try:
+                if version != 2:
+                    raise ValueError("This renderer-bound image requires a version 2 redistribution review")
+                row = renderers.match_record(
+                    renderer_records, owner_goal_id=resource["ownerGoalId"], resource_id=resource_id,
+                    provider=resource["provider"], artifact_path=record_path, asset_sha256=record["sha256"],
+                    asset_bytes=record["bytes"], prompt_path=decision["promptPath"], prompt_sha256=decision["promptSha256"],
+                )
+                bind_visualization_resource(resource_id, resource, record, decision)
+                if (not row or decision["ownerGoalId"] != row["ownerGoalId"]
+                        or decision["legacyLicenseNote"] != row["declaredLicense"]
+                        or decision["decisionStatus"] != "pending-human-review"
+                        or decision["redistributionStatus"] != "review-required"
+                        or decision["licenseExpression"] is not None or decision.get("userProvided") is not False):
+                    raise ValueError("Renderer licence, owner or pending rights differ")
+                if row["techniqueKind"] == "own-program":
+                    if (decision["provenanceClass"] != pillow.PROVENANCE_CLASS
+                            or decision["provenanceSource"] != "hash-bound-renderer-manifest"
+                            or decision.get("programDrawingEvidence") != renderers.drawing_evidence(row)):
+                        raise ValueError("Renderer proof differs")
+                    actual_decision_binding["provenanceClass"] = "skillpilot-authored"
+                elif (row["techniqueKind"] != "imagegen-composite"
+                      or row["originProvider"] != renderers.ORIGIN_IMAGEGEN
+                      or row["rawOrigin"]["provider"] != renderers.ORIGIN_IMAGEGEN
+                      or decision["provenanceClass"] != "ai-generated-curated"
+                      or decision["provenanceSource"] != "provider-pipeline-claim"
+                      or "programDrawingEvidence" in decision):
+                    raise ValueError("Composite raw origin or composition provenance differs")
+            except (KeyError, TypeError, ValueError) as error:
+                collector.add("assetBytes", "RENDERER_MANIFEST_BINDING_MISMATCH", decision_location, str(error))
         if decision.get("provenanceClass") == "skillpilot-authored-assessment-material":
             # The unchanged manifest has the general own-content class. Only a
             # fully bound 1.3 task stimulus may project the more precise ledger
@@ -2136,8 +2310,9 @@ def validate_deterministic_render_provenance(
             if material_bound:
                 actual_decision_binding["provenanceClass"] = "skillpilot-authored"
         drawing = drawing_resources.get(resource_id) or drawings.get(resource.get("ownerGoalId"))
-        if (drawing or decision.get("provenanceClass") == pillow.PROVENANCE_CLASS
-                or resource.get("provider") == pillow.PROVIDER or "programDrawingEvidence" in decision):
+        if (drawing or resource.get("provider") == pillow.PROVIDER or (
+                decision.get("provenanceSource") != "hash-bound-renderer-manifest"
+                and (decision.get("provenanceClass") == pillow.PROVENANCE_CLASS or "programDrawingEvidence" in decision))):
             if (drawing and resource.get("resourceKind") == "goal-visualization"
                     and resource.get("delivery") == "embedded" and resource.get("runtimeRequired") is True
                     and resource.get("provider") == decision.get("provider") == drawing["provider"]
@@ -4066,10 +4241,153 @@ def load_self_test_cases(path: Path) -> list[dict[str, Any]]:
     return cases
 
 
-def run_self_test(trusted: TrustedContext, fixture_path: Path, verbose: bool) -> dict[str, Any]:
+def renderer_provenance_self_test() -> int:
+    """Focused actual-source fixtures; no complete archive or package build."""
+    from types import SimpleNamespace
+
+    authority = SimpleNamespace(resource_id="unrelated-render-authority")
+    legacy = parse_json_bytes(
+        renderers.trusted_file(REPO_ROOT, HISTORICAL_IMPORT_LEDGER, HISTORICAL_IMPORT_LEDGER_SHA256),
+        HISTORICAL_IMPORT_LEDGER,
+    )
+    registered = renderers.load_records(REPO_ROOT)
+    manifest = {"runtimeContractVersion": "1.3", "releaseProfile": "full-standalone-v1.3",
+                "contentDigest": legacy["contentDigest"]}
+
+    def projection(decision: dict) -> tuple[dict, dict, dict]:
+        own = decision["provenanceClass"] == pillow.PROVENANCE_CLASS
+        path = decision["artifactPath"]
+        record = {"path": path, "bytes": decision["bytes"], "mediaType": decision["mediaType"],
+                  "sha256": decision["assetSha256"].removeprefix("sha256:"),
+                  "provenanceClass": "skillpilot-authored" if own else decision["provenanceClass"],
+                  "redistributionStatus": decision["redistributionStatus"], "licenseExpression": decision["licenseExpression"]}
+        resource = {"resourceId": decision["resourceId"], "ownerGoalId": decision["ownerGoalId"],
+                    "artifactPath": path, "publicUrl": "/" + path, "mediaType": record["mediaType"],
+                    "bytes": record["bytes"], "sha256": record["sha256"], "provider": decision["provider"],
+                    "license": decision["legacyLicenseNote"], "resourceKind": "goal-visualization",
+                    "delivery": "embedded", "runtimeRequired": True}
+        return copy.deepcopy(decision), record, resource
+
+    def codes(rows: list[tuple[dict, dict, dict]], version: int) -> set[str]:
+        review = {**legacy, "assetDecisions": [row[0] for row in rows]}
+        if version == 2:
+            review["$schema"] = review["$schema"].replace(".schema.json", "-v2.schema.json")
+            review["schemaVersion"] = 2
+        collector = DiagnosticCollector()
+        validate_deterministic_render_provenance(
+            SimpleNamespace(manifest=manifest),
+            PackageDocuments(values={REDISTRIBUTION_REVIEW_PATH: review}),
+            {d["resourceId"]: r for d, r, _ in rows},
+            {d["resourceId"]: r for d, _, r in rows},
+            authority, collector,
+        )
+        return collector.codes_by_gate["assetBytes"]
+
+    imports = [projection(item) for item in historical_import_decisions().values()]
+    catalog_path = REPO_ROOT / "curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json"
+    catalog = parse_json_bytes(catalog_path.read_bytes(), "current mathematics catalog")
+    versioned = []
+    for goal in catalog["goals"]:
+        goal_id = goal["id"]
+        for index, link in enumerate(goal.get("resourceLinks", [])):
+            artifact = link.get("url", "").removeprefix("/")
+            name = PurePosixPath(artifact).name
+            if link.get("type") != "goal-visualization" or not re.fullmatch(
+                    rf"{re.escape(goal_id)}\.[a-z0-9-]+\.(?:png|jpe?g)", name):
+                continue
+            source = (REPO_ROOT / "app/public" / artifact).read_bytes()
+            prompt = f"curricula/DE/Gymnasium/visualizations/mathematik/{goal_id}/{PurePosixPath(name).stem}.prompt.md"
+            raw = (REPO_ROOT / prompt).read_bytes()
+            row = registered.get(goal_id)
+            own = row is not None and row["artifactPath"] == artifact and row["techniqueKind"] == "own-program"
+            decision = {
+                "resourceId": f"goal-resource:{goal_id}:{index}", "ownerGoalId": goal_id,
+                "artifactPath": artifact, "mediaType": "image/png" if name.endswith(".png") else "image/jpeg",
+                "bytes": len(source), "assetSha256": renderers.sha256(source), "provider": link["provider"],
+                "legacyLicenseNote": link["license"], "promptPath": prompt, "promptSha256": renderers.sha256(raw),
+                "provenanceClass": pillow.PROVENANCE_CLASS if own else "ai-generated-curated",
+                "provenanceSource": "hash-bound-renderer-manifest" if own else "provider-pipeline-claim",
+                "userProvided": False, "provenanceFingerprint": "sha256:" + "0" * 64,
+                "decisionStatus": "pending-human-review", "redistributionStatus": "review-required",
+                "licenseExpression": None, "reviewer": None, "reviewedAt": None, "reviewEvidence": [],
+            }
+            if own:
+                decision["programDrawingEvidence"] = renderers.drawing_evidence(row)
+            versioned.append(projection(decision))
+
+    if not versioned or not imports or codes(imports, 1) or codes(versioned + imports, 2):
+        raise ValidationFailure("Actual versioned image and historic import projections must validate")
+    count = 2
+    imported = imports[0]
+    ordinary = next(row for row in versioned if row[0]["ownerGoalId"] not in registered)
+    own = next(row for row in versioned if "programDrawingEvidence" in row[0])
+    composite = next(row for row in versioned if registered.get(row[0]["ownerGoalId"], {}).get("techniqueKind") == "imagegen-composite")
+
+    def negative(row: tuple[dict, dict, dict], code: str, mutate: Any, version: int = 2) -> None:
+        nonlocal count
+        decision, record, resource = copy.deepcopy(row)
+        mutate(decision, record, resource)
+        actual = codes([(decision, record, resource)], version)
+        if code not in actual:
+            raise ValidationFailure(f"Focused renderer negative case lacks {code}: {sorted(actual)}")
+        count += 1
+
+    negative(imported, "VISUALIZATION_PROMPT_HASH_MISMATCH",
+             lambda d, r, s: d["userProvidedImportEvidence"].update(promptNumber=d["userProvidedImportEvidence"]["promptNumber"] + 1), 1)
+    negative(imported, "VISUALIZATION_PROMPT_VERSION_MISMATCH",
+             lambda d, r, s: d.pop("userProvidedImportEvidence"), 1)
+    negative(ordinary, "VISUALIZATION_PROMPT_HASH_MISMATCH",
+             lambda d, r, s: d.update(promptSha256="sha256:" + "0" * 64))
+    negative(ordinary, "VISUALIZATION_PROMPT_VERSION_MISMATCH",
+             lambda d, r, s: d.update(promptPath=d["promptPath"].rpartition("/")[0] + "/prompt.de.md"))
+    negative(ordinary, "VISUALIZATION_PROMPT_HASH_MISMATCH", lambda d, r, s: d.update(provider="Other provider"))
+    negative(own, "RENDERER_MANIFEST_BINDING_MISMATCH",
+             lambda d, r, s: (d.update(legacyLicenseNote="CC-BY-4.0" if d["legacyLicenseNote"] != "CC-BY-4.0" else "AI-generated, SkillPilot-curated"),
+                              s.update(license=d["legacyLicenseNote"])))
+    negative(own, "RENDERER_MANIFEST_BINDING_MISMATCH",
+             lambda d, r, s: (d.pop("programDrawingEvidence"), d.update(provenanceClass="ai-generated-curated", provenanceSource="provider-pipeline-claim"),
+                              r.update(provenanceClass="ai-generated-curated")), 1)
+    negative(composite, "RENDERER_MANIFEST_BINDING_MISMATCH",
+             lambda d, r, s: (d.update(provider="Other provider"), s.update(provider="Other provider")))
+    negative(composite, "RENDERER_MANIFEST_BINDING_MISMATCH",
+             lambda d, r, s: (d.update(legacyLicenseNote="AI-generated, SkillPilot-curated" if d["legacyLicenseNote"] == "CC-BY-4.0" else "CC-BY-4.0"),
+                              s.update(license=d["legacyLicenseNote"])))
+    return count
+
+
+def run_self_test(trusted: TrustedContext, fixture_path: Path, verbose: bool, *, renderer_v13: bool = False) -> dict[str, Any]:
     cases = load_self_test_cases(fixture_path)
     passed = 0
     failures: list[str] = []
+    prefix = "https://skillpilot.com/schemas/curriculum-package/v1.3/package-redistribution-review"
+    old_review = {"$schema": prefix + ".schema.json"}
+    new_review = {"$schema": prefix + "-v2.schema.json", "schemaVersion": 2}
+    for wrong_pair in ({**old_review, "schemaVersion": 2}, {"$schema": new_review["$schema"]}):
+        try:
+            renderer_review_document_version(wrong_pair)
+        except ValidationFailure:
+            passed += 1
+        else:
+            failures.append("Cross-version redistribution review accepted")
+
+    owner = "01217f4a-5221-5df9-b379-7b241fccf809"
+    directory = f"assets/goal-visualizations/mathematik/{owner}/"
+    prompts = f"curricula/DE/Gymnasium/visualizations/mathematik/{owner}/"
+    for stem, prompt, expected in (
+        (owner, "prompt.de.md", True), (owner + ".r2", owner + ".r2.prompt.md", True),
+        (owner, owner + ".r2.prompt.md", False), (owner + ".r2", "prompt.de.md", False),
+        (owner + ".r2", owner + ".r3.prompt.md", False),
+    ):
+        resource = {"ownerGoalId": owner, "artifactPath": directory + stem + ".png"}
+        if prompt_matches_visualization_version(resource, prompts + prompt) != expected:
+            failures.append(f"Unexpected visualization prompt binding for {stem} and {prompt}")
+        else:
+            passed += 1
+    if renderer_v13:
+        try:
+            passed += renderer_provenance_self_test()
+        except (ValidationFailure, OSError, ValueError) as error:
+            failures.append(f"Actual renderer/import projection self-test: {error}")
     with tempfile.TemporaryDirectory(prefix="full-standalone-validator-self-test.") as temporary:
         root = Path(temporary)
         for case in cases:
@@ -5109,7 +5427,8 @@ def main(argv: Sequence[str] | None = None) -> int:
         trusted = load_trusted_context(args.contracts_dir)
         if args.self_test:
             baseline = load_trusted_context(contract_selection.base_directory(args.contracts_dir)) if contract_selection.extended_directory(args.contracts_dir) else trusted
-            report = run_self_test(baseline, args.fixtures.resolve(), args.verbose)
+            report = run_self_test(baseline, args.fixtures.resolve(), args.verbose,
+                                   renderer_v13=trusted.profile.get("profileId") == "full-standalone-v1.3")
             exit_code = 0 if report["status"] == "passed" else 1
         else:
             report = validate_package(args.zip, trusted)

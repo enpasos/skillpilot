@@ -41,20 +41,22 @@ REPO_ROOT = Path(__file__).resolve().parents[1]
 CONTRACT_ROOT = REPO_ROOT / "contracts/curriculum-package"
 SCHEMA_NAME = "source-verification-review.schema.json"
 V13_FLAG = "--publication-candidate-v13"
+V13_PREDECESSOR_FLAG = "--publication-candidate-v13-predecessor"
 
 
 @dataclass(frozen=True)
 class VerificationBinding:
     contract_directory: str
     suffix: str
+    schema_name: str = SCHEMA_NAME
 
     @property
     def schema_path(self) -> Path:
-        return CONTRACT_ROOT / self.contract_directory / SCHEMA_NAME
+        return CONTRACT_ROOT / self.contract_directory / self.schema_name
 
     @property
     def schema_id(self) -> str:
-        return f"https://skillpilot.com/schemas/curriculum-package/{self.contract_directory}/{SCHEMA_NAME}"
+        return f"https://skillpilot.com/schemas/curriculum-package/{self.contract_directory}/{self.schema_name}"
 
     @property
     def profile_id(self) -> str:
@@ -78,7 +80,8 @@ class VerificationBinding:
 
 
 PUBLISHED = VerificationBinding("v1", "v1")
-V13_CANDIDATE = VerificationBinding("v1.3", "v1.3-candidate")
+V13_CANDIDATE_PREDECESSOR = VerificationBinding("v1.3", "v1.3-candidate")
+V13_CANDIDATE = VerificationBinding("v1.3", "v1.3-candidate-20261202", "source-verification-review-20261202.schema.json")
 PACKAGE_ID = "org.skillpilot.curriculum.de.gymnasium.mathematik"
 SOURCE_GOAL_IDENTITY = "mappingCollectionId+sourceGoalId"
 PASSAGE_CARRIER_FIELDS = ("text", "rawText", "extractedText", "title")
@@ -403,15 +406,15 @@ def passage_carrier_projection(passage: dict[str, Any], label: str) -> dict[str,
     return projection
 
 
-def candidate_schema() -> dict[str, Any]:
+def candidate_schema(binding: VerificationBinding = V13_CANDIDATE) -> dict[str, Any]:
     schema = read_json(PUBLISHED.schema_path)
-    schema["$id"] = V13_CANDIDATE.schema_id
+    schema["$id"] = binding.schema_id
     properties = schema["properties"]
-    properties["$schema"]["const"] = V13_CANDIDATE.schema_id
-    properties["reviewId"]["const"] = V13_CANDIDATE.review_id
+    properties["$schema"]["const"] = binding.schema_id
+    properties["reviewId"]["const"] = binding.review_id
     scope = properties["scope"]["properties"]
-    scope["publicationEvidenceProfileId"]["const"] = V13_CANDIDATE.profile_id
-    scope["publicationEvidenceProfilePath"]["const"] = V13_CANDIDATE.profile_path
+    scope["publicationEvidenceProfileId"]["const"] = binding.profile_id
+    scope["publicationEvidenceProfilePath"]["const"] = binding.profile_path
     return schema
 
 
@@ -1185,7 +1188,7 @@ def render_report(
     summary = review["summary"]
     scope = review["scope"]
     status = "Menschliche Reviews offen" if summary["humanReviewRequired"] else "Vollständig geprüft"
-    candidate_flag = f" {V13_FLAG}" if binding == V13_CANDIDATE else ""
+    candidate_flag = f" {V13_FLAG}" if binding in (V13_CANDIDATE, V13_CANDIDATE_PREDECESSOR) else ""
     lines = [
         "# Source-Verification Mathematik-Pilot",
         "",
@@ -1550,7 +1553,9 @@ def parse_args() -> argparse.Namespace:
     mode.add_argument("--update", action="store_true", help="regenerate evidence, ledger, report")
     mode.add_argument("--check", action="store_true", help="verify committed evidence and outputs")
     mode.add_argument("--self-test", action="store_true", help="run fail-closed mutation tests")
-    parser.add_argument(V13_FLAG, action="store_true", help="select the unpublished 1.3 publication profile")
+    candidate = parser.add_mutually_exclusive_group()
+    candidate.add_argument(V13_FLAG, action="store_true", help="select the current dated unpublished 1.3 publication profile")
+    candidate.add_argument(V13_PREDECESSOR_FLAG, action="store_true", help="verify the historical unpublished 1.3 candidate without replacing it")
     parser.add_argument(
         "--replay-pdf-evidence",
         action="store_true",
@@ -1582,7 +1587,10 @@ def main() -> int:
             "--allow-missing-source-pdfs is forbidden with --update and "
             "--replay-pdf-evidence; both require the real PDFs"
         )
-    binding = V13_CANDIDATE if args.publication_candidate_v13 else PUBLISHED
+    binding = (V13_CANDIDATE if args.publication_candidate_v13 else
+               V13_CANDIDATE_PREDECESSOR if args.publication_candidate_v13_predecessor else PUBLISHED)
+    if binding == V13_CANDIDATE_PREDECESSOR and args.update:
+        raise VerificationError("The predecessor publication source-verification candidate is immutable")
     ledger_relative = binding.ledger_path if args.ledger is None else args.ledger
     report_relative = binding.report_path if args.report is None else args.report
     ledger_path = output_path(ledger_relative)
@@ -1604,14 +1612,21 @@ def main() -> int:
         version = pdftotext_version()
         predecessor = None
         if binding == V13_CANDIDATE and existing is None:
-            predecessor = require_object(read_json(repo_file(PUBLISHED.ledger_path)), "published source verification ledger")
-            diagnostics = schema_diagnostics(predecessor) + validate_unique_ledger_keys(predecessor)
+            predecessor = require_object(read_json(repo_file(V13_CANDIDATE_PREDECESSOR.ledger_path)), "previous 1.3 source verification ledger")
+            diagnostics = schema_diagnostics(predecessor, V13_CANDIDATE_PREDECESSOR) + validate_unique_ledger_keys(predecessor)
             if diagnostics:
                 raise VerificationError("Published predecessor is invalid:\n" + "\n".join(diagnostics))
             version = predecessor["extractorEvidence"]["recordedVersion"]
+        # The dated 1.3 successor changes only the publication profile binding.
+        # Reuse the already recorded PDF projections, re-hash all actual source
+        # files (missing PDFs forbidden in update mode), and recompute the
+        # entire source association ledger. The comparison below refuses any
+        # substantive change. No new extraction version or human claim.
+        if binding == V13_CANDIDATE and existing is not None:
+            version = existing["extractorEvidence"]["recordedVersion"]
         review, context = build_review(
             existing=existing if predecessor is None else predecessor,
-            extract_projections=True,
+            extract_projections=binding != V13_CANDIDATE,
             recorded_version=version,
             binding=binding,
         )
@@ -1633,7 +1648,7 @@ def main() -> int:
                 },
             }
             if inherited != predecessor:
-                raise VerificationError("Candidate source evidence differs from its published predecessor")
+                raise VerificationError("Dated candidate source evidence differs from its immutable predecessor")
         report = render_report(review, context, binding)
         atomic_write(
             ledger_path,
