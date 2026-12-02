@@ -2584,6 +2584,8 @@ def main() -> int:
     args = parser.parse_args()
     if sum((args.completion_candidate, args.learning_unit_candidate, args.runtime_v13_candidate)) > 1:
         parser.error("Runtime candidates require one exact profile")
+    if args.generate and args.runtime_v13_candidate and args.ledger is None:
+        parser.error("The historical runtime 1.3 ledger is retained; generate a separate candidate with explicit --ledger")
     if args.ledger is None:
         args.ledger = (DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-completion-v1.review.json")
                        if args.completion_candidate
