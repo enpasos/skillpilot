@@ -2436,7 +2436,8 @@ curricular-level terminology. Personalization Levels 1–4, QA maturity and goal
   closing goals on the last unit (Part I draws 13 arrows: six declared steps,
   U6b to the three integrating goals, these to the part exam, the opening to
   U1; in Part II "Measure areas and volumes" hangs on U10 and one arrow leaves
-  U9 "Determinants"), the opening's arrows on a board with child units only,
+  U9 "Determinants"), the opening's arrows on every board (since 2 December 2026 also on a board
+  without child units, to the goals nothing else precedes),
   and no arrow by rule to a deck. The units an integrating goal draws on are
   on the rails of the selected goal. Gymnasium boards keep their arrows. An arrow that is alone on a side of a box leaves and enters
   at the middle of that side. Every arrow has its own two ports and its own
