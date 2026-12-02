@@ -1450,6 +1450,36 @@ def relocate_path(value: str, source_prefix: str, target_prefix: str) -> str:
     return target_prefix.rstrip("/") + "/" + suffix
 
 
+def goal_visualization_filename_matches_owner(filename: str, goal_id: str) -> bool:
+    """An immutable image revision may add one safe token to its owner filename."""
+    return re.fullmatch(rf"{re.escape(goal_id)}(?:\.[a-z0-9-]+)?\.(?:jpg|jpeg|png)", filename) is not None
+
+
+def run_goal_visualization_filename_probe() -> None:
+    owner = "346efb31-c400-5bd3-a698-dd9a7e1bc3f7"
+    other = "adcac2a7-e763-5442-abf2-866532fedcda"
+    accepted = [f"{owner}.{ext}" for ext in ("jpg", "jpeg", "png")]
+    accepted += [f"{owner}.he-p3-20261201.png", f"{owner}.v2.jpeg", f"{owner}.revision-3.jpg"]
+    rejected = [f"{other}.png", f"{other}.he-p3-20261201.png", f"{owner}evil.png",
+                f"{owner}..png", f"{owner}.v.2.png", f"{owner}.V2.png",
+                f"{owner}.rev_2.png", f"{owner}.../v2.png", f"{owner}.v2.svg",
+                f"{owner}.v2.png\n"]
+    if not all(goal_visualization_filename_matches_owner(x, owner) for x in accepted):
+        raise CompilationError("Owner-bound versioned visualization filename positive control failed")
+    if any(goal_visualization_filename_matches_owner(x, owner) for x in rejected):
+        raise CompilationError("Owner-bound versioned visualization filename negative control failed")
+    # The filename rule never replaces the real media inspection.
+    with tempfile.TemporaryDirectory() as directory:
+        new = Path(directory) / f"{owner}.he-p3-20261201.png"
+        new.write_bytes(b"not PNG")
+        try:
+            media_type_for_image(new)
+        except CompilationError:
+            pass
+        else:
+            raise CompilationError("Invalid versioned image media payload accepted")
+
+
 def media_type_for_image(path: Path) -> str:
     suffix = path.suffix.lower()
     try:
@@ -3407,7 +3437,7 @@ def compile_model(profile_path: Path, output_root: Path) -> dict[str, Any]:
                     raise CompilationError(f"Invalid embedded resource URL on goal {goal['id']}")
                 artifact_path = url[1:]
                 filename = artifact_path.rsplit("/", 1)[-1]
-                if filename not in {f"{goal['id']}.jpg", f"{goal['id']}.jpeg", f"{goal['id']}.png"}:
+                if not goal_visualization_filename_matches_owner(filename, goal["id"]):
                     raise CompilationError(
                         f"Goal visualization filename does not match owner {goal['id']}"
                     )
@@ -4383,6 +4413,7 @@ def parse_args(argv: Sequence[str]) -> argparse.Namespace:
 def main(argv: Sequence[str] | None = None) -> int:
     args = parse_args(sys.argv[1:] if argv is None else argv)
     if args.self_test_dependency_emission:
+        run_goal_visualization_filename_probe()
         sys.stdout.buffer.write(pretty_json_bytes(run_dependency_emission_probe()))
         return 0
     assert isinstance(args.output, str)
