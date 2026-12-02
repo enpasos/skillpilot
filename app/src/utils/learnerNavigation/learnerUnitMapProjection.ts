@@ -736,8 +736,8 @@ export function buildLearnerUnitMapProjection(input: LearnerUnitMapProjectionInp
   // diagram of the order that the declared `after`, the lifted demand, the opening rule and the closing
   // rule generate. An arrow that follows from a longer path is dropped. Order between a child unit and an
   // own goal is drawn like the declared order, also where only the closing rule puts the goal behind the
-  // unit. The opening leads to the nodes nothing else precedes, on a board with child units only. A deck
-  // has no place in the order yet: no rule draws an arrow to it. Demand against the declared order keeps
+  // unit. On every board the opening leads to the nodes nothing else precedes (Product Owner, 2 December
+  // 2026: the opening always marks the start). A deck has no place in the order yet: no rule draws an arrow to it. Demand against the declared order keeps
   // its backward mark. A board with a cycle has no such order and keeps every arrow.
   const boardOrderKeys = new Set(memberUnits.filter(unit => unit.boardOrder).map(unit => unit.key))
   for (const [key, boardId] of unitEntryIdByKey) {
@@ -763,7 +763,7 @@ export function buildLearnerUnitMapProjection(input: LearnerUnitMapProjectionInp
       const byRule = edge.kinds.length === 1 ? edge.kinds[0] : undefined
       if (entries[edge.target].kind === 'memory') continue
       if (byRule === 'closing') drawn.push({ source: edge.source, target: edge.target, kind: 'summary', provenance: [], unitOrder: 'closing' })
-      else if (byRule === 'opening' && board.orientationGoalId === opening) drawn.push({ source: edge.source, target: edge.target, kind: 'unitEntry', provenance: [] })
+      else if (byRule === 'opening') drawn.push({ source: edge.source, target: edge.target, kind: 'unitEntry', provenance: [] })
     }
     if (drawn.length) scopeRelations[boardId] = drawn
     else delete scopeRelations[boardId]

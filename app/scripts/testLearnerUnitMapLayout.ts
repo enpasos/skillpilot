@@ -165,8 +165,8 @@ const assertSeparateArrows = (layout: LearningScopeLayout, label: string) => {
 
 // The shipped linear algebra course, all 21 boards in both directions: the laid-out arrows are, by their two ends,
 // exactly the modelled order of the board (the Hasse diagram of `deriveBoardOrder`, derived here from the course data;
-// without the opening's arrows on a board without child units and without an arrow that a rule alone would draw to a
-// deck), every arrow is drawn on its own, and an arrow that is alone on its side sits at the middle. With the closing
+// the opening's arrows on every board, without an arrow that a rule alone would draw to a deck), every arrow is drawn
+// on its own, and an arrow that is alone on its side sits at the middle. With the closing
 // rule every child unit of a board except the last has exactly one outgoing arrow, to the next unit.
 {
   const directory = new URL('../../curricula/US/MIT_OCW/18.06-aligned/json/', import.meta.url)
@@ -205,8 +205,7 @@ const assertSeparateArrows = (layout: LearningScopeLayout, label: string) => {
       requiresOf: id => goalIndexAll.get(id)!.requires, openingId: openings[0] })
     assert.deepEqual(order.cycles, [], `${unit.id}: the board order has no cycle`)
     const byRuleAlone = (edge: { kinds: string[] }) => edge.kinds.length === 1 && edge.kinds[0] !== 'after' && edge.kinds[0] !== 'demand'
-    const modelled = order.hasse.filter(edge => !byRuleAlone(edge)
-      || (childUnits.length > 0 && goalIndexAll.get(edge.target)?.nodeKind !== 'memory')).map(pair).sort()
+    const modelled = order.hasse.filter(edge => !byRuleAlone(edge) || goalIndexAll.get(edge.target)?.nodeKind !== 'memory').map(pair).sort()
     assert.deepEqual(getLearningScopeRelations(course, boardOf(unit.id)).map(pair).sort(), modelled, `${unit.id}: the drawn relations are the modelled order`)
     arrows += modelled.length
     const chain = [...childUnits].sort((left, right) => (left.order ?? 0) - (right.order ?? 0)).map(child => boardOf(child.id))
@@ -220,7 +219,8 @@ const assertSeparateArrows = (layout: LearningScopeLayout, label: string) => {
       if (childUnits.length) singles.push(single)
     }
   }
-  assert.equal(arrows, 178, 'the 21 boards of the course draw 178 arrows')
+  // 178 arrows until 1 December 2026; since 2 December the opening's arrows on the 17 boards without child units add 27.
+  assert.equal(arrows, 205, 'the 21 boards of the course draw 205 arrows')
   assert.deepEqual(singles, [8, 8, 20, 20, 14, 14, 16, 16], 'sides with a single arrow on the course board and the three part boards')
   // The Product Owner's case on the board of Part II: one arrow leaves "Determinants", to the next unit. The goal
   // "Measure areas and volumes", which needs goals of U8 and U9 only, hangs on the last unit U10 as a closing goal.
