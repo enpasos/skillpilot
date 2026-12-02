@@ -1706,8 +1706,8 @@ section by the ID of its view (`composition:<viewId>:structure:<nodeId>`). A
 view that gets a new ID therefore made every plan naming one of its sections
 outdated although the section still exists: the Hessian Physics views were
 split by duration model on 17 November 2026 (pull request #160), and a Physics
-plan of September 2026 that named "Oberstufe Physik" of the view without a
-duration model stopped resolving. The backend now reads such a reference as the
+plan stored before that day, which named the upper-stage section of the view
+without a duration model, stopped resolving. The backend now reads such a reference as the
 section with the same node ID in the learner's current view of the plan's
 subject (`LearnerService.withCurrentSectionFoci`, called where stored blocks
 are read and where a request arrives, next to the translation of unit IDs).
