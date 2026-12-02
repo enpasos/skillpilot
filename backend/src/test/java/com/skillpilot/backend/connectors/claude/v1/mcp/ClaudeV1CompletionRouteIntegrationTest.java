@@ -2028,13 +2028,60 @@ class ClaudeV1CompletionRouteIntegrationTest {
         }
     }
 
+    // Since 2 December 2026 a stored section of a view the learner no longer has reads as the section
+    // with the same node ID in the learner's one current view of the subject (pull request #330). A
+    // change of course therefore keeps a plan readable whose section both courses hold, and no reader
+    // breaks; nothing is written on read.
+    @ParameterizedTest
+    @ValueSource(booleans = {true, false})
+    void aChangeOfCourseReadsTheStoredSectionInTheNewCourseView(boolean followingPlans) throws Exception {
+        String section = selectHessianMotionUnit("G9", "SekII", "GK");
+        String physics = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
+        var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
+        var monday = today.with(java.time.DayOfWeek.MONDAY);
+        var required = learners.resolveLearningPlanGoalIds(learnerId, physics, List.of(section));
+        var learning = new LearnerLearningPlanApi.Block("section", "learning", section, "E.1", monday, monday,
+                null, required, List.of(section), true);
+        var examDay = new LearnerLearningPlanApi.Block("exam", "milestone", null, "Klausur",
+                null, null, monday.plusDays(10), null, List.of(section), true);
+        assertThat(learningPlans.upsert(learnerId, physics,
+                new LearnerLearningPlanApi.UpsertRequest(0L, "E.1 mit Klausur", List.of(learning, examDay)), today)
+                .stale()).isFalse();
+
+        // The sections of the Leistungskurs view have other IDs than those of the Grundkurs view.
+        String advanced = configureHessianMotionUnit("G9", "SekII", "LK");
+        assertThat(advanced).isNotEqualTo(section);
+        if (followingPlans) {
+            transactions.executeWithoutResult(status -> {
+                var following = learnerRepository.findById(learnerId).orElseThrow();
+                following.setFollowLearningPlans(true);
+                learnerRepository.saveAndFlush(following);
+            });
+        }
+
+        var plan = learningPlans.getPlan(learnerId, physics, today);
+        assertThat(plan.stale()).isFalse();
+        assertThat(plan.blocks()).extracting(LearnerLearningPlanApi.Block::goalId).contains(advanced)
+                .doesNotContain(section);
+        assertThat(learningPlans.getPlans(learnerId, today).plans()).singleElement()
+                .satisfies(summary -> assertThat(summary.stale()).isFalse());
+        assertThat(storedPlans.findByLearner_SkillpilotIdAndLandscapeId(learnerId, physics).orElseThrow()
+                .getBlocksJson()).contains(section).doesNotContain(advanced);
+        assertThatCode(() -> learningPlans.getTodayStatus(learnerId, "de")).doesNotThrowAnyException();
+        assertThatCode(() -> learningPlans.getCoachTodayStatus(learnerId, "de")).doesNotThrowAnyException();
+        assertThatCode(() -> learners.getLearnerState(learnerId)).doesNotThrowAnyException();
+        assertThat(map(context(), "learningPlanToday")).containsEntry("followLearningPlans", followingPlans);
+        assertThat(learners.getLearnerState(learnerId).frontier()).isNotEmpty();
+    }
+
     // Readers of stored plans treat a plan whose exam topic no longer resolves as outdated: they
     // catch the client error of the goal resolution. Before, that caught error had already marked
     // their transaction for rollback, so the plan list of the Cockpit, the plan status, plan
-    // continuation and the coach context all ended in a server error. A learner reaches this state
-    // by changing the course of the subject, without any backup.
+    // continuation and the coach context all ended in a server error. Until 2 December 2026 a
+    // learner reached this state by changing the course of the subject; since then that change
+    // keeps the section (above), and a section no current view holds still reaches it.
     @ParameterizedTest
-    @CsvSource({"courseChanged,true", "courseChanged,false", "topicUnknown,true", "topicUnknown,false"})
+    @CsvSource({"topicUnknown,true", "topicUnknown,false"})
     void storedPlanWhoseExamTopicNoLongerResolvesIsOutdatedAndBreaksNoReader(
             String cause, boolean followingPlans) throws Exception {
         String section = selectHessianMotionUnit("G9", "SekII", "GK");
@@ -2051,16 +2098,12 @@ class ClaudeV1CompletionRouteIntegrationTest {
         assertThat(saved.stale()).isFalse();
         assertThat(saved.nextMilestone().goalIds()).containsExactly(section);
 
-        if (cause.equals("courseChanged")) {
-            // The sections of the Leistungskurs view have other ids than those of the Grundkurs view.
-            assertThat(configureHessianMotionUnit("G9", "SekII", "LK")).isNotEqualTo(section);
-        } else {
-            String unknown = UUID.randomUUID().toString();
-            var record = storedPlans.findByLearner_SkillpilotIdAndLandscapeId(learnerId, physics).orElseThrow();
-            record.setBlocksJson(mapper.writeValueAsString(List.of(learning, new LearnerLearningPlanApi.Block(
-                    "exam", "milestone", null, "Klausur", null, null, monday.plusDays(10), null, List.of(unknown), true))));
-            storedPlans.saveAndFlush(record);
-        }
+        assertThat(cause).isEqualTo("topicUnknown");
+        String unknown = UUID.randomUUID().toString();
+        var record = storedPlans.findByLearner_SkillpilotIdAndLandscapeId(learnerId, physics).orElseThrow();
+        record.setBlocksJson(mapper.writeValueAsString(List.of(learning, new LearnerLearningPlanApi.Block(
+                "exam", "milestone", null, "Klausur", null, null, monday.plusDays(10), null, List.of(unknown), true))));
+        storedPlans.saveAndFlush(record);
         if (followingPlans) {
             transactions.executeWithoutResult(status -> {
                 var following = learnerRepository.findById(learnerId).orElseThrow();
@@ -2093,7 +2136,7 @@ class ClaudeV1CompletionRouteIntegrationTest {
     // never limit learning within the Personal Curriculum. The plan status keeps reporting the
     // plan as outdated, and an exam day that can be evaluated binds learning to its topics as before.
     @ParameterizedTest
-    @ValueSource(strings = {"courseChanged", "topicUnknown", "storedAsOutdated", "learningGoalUnknown",
+    @ValueSource(strings = {"topicUnknown", "storedAsOutdated", "learningGoalUnknown",
             "onlyPausedLearning", "pausedWithUnknownGoalAndNoExamDay"})
     void planWithAnExamDayThatCannotBeEvaluatedLeavesOrdinaryLearningOpen(String cause) throws Exception {
         String section = selectHessianMotionUnit("G9", "SekII", "GK");
@@ -2126,11 +2169,6 @@ class ClaudeV1CompletionRouteIntegrationTest {
 
         var record = storedPlans.findByLearner_SkillpilotIdAndLandscapeId(learnerId, physics).orElseThrow();
         switch (cause) {
-            case "courseChanged" -> {
-                // The sections of the Leistungskurs view have other ids than those of the Grundkurs view.
-                assertThat(configureHessianMotionUnit("G9", "SekII", "LK")).isNotEqualTo(section);
-                followPlans.run();
-            }
             case "topicUnknown" -> {
                 record.setBlocksJson(mapper.writeValueAsString(List.of(learning, new LearnerLearningPlanApi.Block(
                         "exam", "milestone", null, "Klausur", null, null, monday.plusDays(10), null,
