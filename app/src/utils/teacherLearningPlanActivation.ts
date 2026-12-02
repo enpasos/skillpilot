@@ -118,9 +118,30 @@ export const teacherLearningPlanActivationRequest = (
   })),
 })
 
+/**
+ * A subject that cannot join the batch although the batch needs it: a draft with sections that is not
+ * complete yet, or a stored plan the server still counts as current (a batch must not hide such a plan).
+ * A stored plan the server reports as outdated may stay out of the batch and never blocks the others.
+ */
+export const teacherLearningPlanSubjectBlocksActivation = (subject: TeacherLearningPlanActivationSubject) => (
+  !subject.copy && (
+    Boolean(subject.localPlan?.blocks.length)
+    || (subject.serverPlan !== null && !subject.serverPlan.stale)
+  )
+)
+
 export const teacherLearningPlanSubjectsBlocked = (subjects: readonly TeacherLearningPlanActivationSubject[]) => (
-  subjects.some((subject) => subject.status === 'unavailable'
-    || ((Boolean(subject.serverPlan) || Boolean(subject.localPlan?.blocks.length)) && !subject.copy))
+  subjects.some((subject) => subject.status === 'unavailable' || teacherLearningPlanSubjectBlocksActivation(subject))
+)
+
+/** An outdated stored plan that this device has no draft for and that is sent back unchanged. */
+export const isOutdatedStoredPlanReplay = (subject: TeacherLearningPlanActivationSubject) => (
+  subject.activationSource === 'server' && subject.copy !== null && subject.serverPlan?.stale === true
+)
+
+/** Identifies one stored revision, so a rejected replay is tried again once the stored plan changes. */
+export const storedPlanReplayKey = (subject: TeacherLearningPlanActivationSubject) => (
+  `${subject.landscapeId}\u0000${subject.serverPlan?.planId ?? ''}\u0000${subject.serverPlan?.revision ?? 0}`
 )
 
 export const teacherLearningPlanDraftsMatch = (
@@ -131,7 +152,7 @@ export const teacherLearningPlanDraftsMatch = (
     const current = loadTeacherCoursePlan(subject.storageId, storage)
     if (current.quality.status !== 'complete') return false
     if (subject.activationSource === 'server') return !current.plan?.blocks.length
-    if (subject.activationSource === null && !subject.copy && !subject.serverPlan) {
+    if (subject.activationSource === null && !subject.copy && !subject.localPlan?.blocks.length) {
       return !current.plan?.blocks.length
     }
     return subject.activationSource === 'local' && Boolean(current.plan)
@@ -589,15 +610,17 @@ export const loadTeacherLearningPlanActivationSubject = async ({
       serverPlan,
       expectedRevision: serverPlan?.revision ?? 0,
       activationSource: serverCopy ? 'server' : null,
+      // An outdated stored plan needs a new plan whether or not it can be sent back; only a plan the
+      // server counts as current must be replayable.
       status: !serverPlan
         ? 'draft'
-        : !serverCopy
-          ? 'unavailable'
-          : serverPlan.stale
-            ? 'review-required'
+        : serverPlan.stale
+          ? 'review-required'
+          : !serverCopy
+            ? 'unavailable'
             : 'cockpit-only',
-      issue: serverPlan && !serverCopy ? 'server-plan-not-replayable'
-        : serverPlan?.stale ? 'server-plan-stale' : null,
+      issue: serverPlan?.stale ? 'server-plan-stale'
+        : serverPlan && !serverCopy ? 'server-plan-not-replayable' : null,
     }
   }
 

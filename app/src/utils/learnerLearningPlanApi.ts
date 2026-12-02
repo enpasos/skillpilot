@@ -747,6 +747,24 @@ export const getLearnerLearningPlan = async (
   return parseLearnerLearningPlanDetail(await readJsonResponse(response))
 }
 
+/**
+ * Removes the plan stored for one subject. The server changes nothing else: other plans, focus,
+ * the goal in progress and learning results stay. `expectedRevision` is the revision the caller saw.
+ */
+export const removeLearnerLearningPlan = async (
+  skillpilotId: string,
+  landscapeId: string,
+  expectedRevision: number,
+  options: LearnerLearningPlanRequestOptions = {},
+): Promise<void> => {
+  if (!Number.isSafeInteger(expectedRevision) || expectedRevision < 0) throw new Error('Invalid expectedRevision')
+  const response = await (options.fetchImpl ?? fetch)(
+    `${buildLearnerLearningPlanEndpoint(skillpilotId, landscapeId, options.apiBase)}&expectedRevision=${expectedRevision}`,
+    { method: 'DELETE', credentials: 'include', signal: options.signal },
+  )
+  if (!response.ok) throw learningPlanApiError((await response.text()).trim(), response.status)
+}
+
 export const saveLearnerLearningPlan = async (
   skillpilotId: string,
   landscapeId: string,
