@@ -170,3 +170,143 @@ test('a dated Gymnasium image fails if its scope, path, or QA binding is invalid
     assert.match(result.output, /image filename must be .* or a QA-bound dated PNG edition/)
   }
 })
+
+const retiredRelativePath = datedUrl.slice('/assets/goal-visualizations/'.length)
+const successorUrl = datedUrl.replace('20261201', '20261202')
+const successorRelativePath = successorUrl.slice('/assets/goal-visualizations/'.length)
+const archivedReviewPath = 'curricula/DE/Gymnasium/quality/goal-visualization-review/fixture-archive.json'
+
+function retiredDatedFixture({ entryOverrides = {}, witnessOverrides = {}, runtimeBytes = datedBytes,
+  omitEntry = false, omitWitness = false } = {}) {
+  const root = datedFixture({ url: successorUrl })
+  const write = (relativePath, content) => {
+    const file = path.join(root, relativePath)
+    fs.mkdirSync(path.dirname(file), { recursive: true })
+    fs.writeFileSync(file, content)
+  }
+  const canonical = 'curricula/DE/Gymnasium/visualizations/' + retiredRelativePath
+  const publicPath = 'app/public/assets/goal-visualizations/' + retiredRelativePath
+  const review = JSON.stringify({
+    schemaVersion: 1,
+    rows: [{
+      goalId: datedGoalId, newCanonical: canonical, newPublic: publicPath,
+      newSha256: datedHash, reviewAgainstCurrentWording: { decision: 'keep' }, ...witnessOverrides,
+    }],
+  })
+  if (!omitWitness) write(archivedReviewPath, review)
+  const assets = omitEntry ? [] : [{
+    path: retiredRelativePath, sha256: datedHash.slice('sha256:'.length),
+    supersededBy: successorRelativePath, reviewEvidencePath: archivedReviewPath,
+    reviewEvidenceSha256: `sha256:${createHash('sha256').update(review).digest('hex')}`,
+    ...entryOverrides,
+  }]
+  write('scripts/config/historical-goal-visualization-assets.json', JSON.stringify({ schemaVersion: 1, assets }))
+  write(canonical, datedBytes)
+  for (const runtimeRoot of runtimeRoots) write(`${runtimeRoot}/${retiredRelativePath}`, runtimeBytes)
+  return root
+}
+
+test('retired dated PNG stays only with the archived exact positive review and same-goal active successor', () => {
+  const result = check(retiredDatedFixture())
+  assert.equal(result.status, 0, result.output)
+})
+
+test('retired dated PNG rejects absent, wrong-goal, wrong-path, wrong-hash or rejected archive witnesses', () => {
+  for (const changes of [
+    { omitWitness: true },
+    { witnessOverrides: { goalId: '10000000-0000-0000-0000-000000000000' } },
+    { witnessOverrides: { newCanonical: 'curricula/DE/Gymnasium/visualizations/' + successorRelativePath } },
+    { witnessOverrides: { newPublic: 'app/public/assets/goal-visualizations/' + successorRelativePath } },
+    { witnessOverrides: { newSha256: `sha256:${'0'.repeat(64)}` } },
+    { witnessOverrides: { reviewAgainstCurrentWording: { decision: 'reject' } } },
+    { entryOverrides: { reviewEvidenceSha256: `sha256:${'0'.repeat(64)}` } },
+    { entryOverrides: { sha256: '0'.repeat(64) } },
+  ]) {
+    const result = check(retiredDatedFixture(changes))
+    assert.equal(result.status, 1, result.output)
+    assert.match(result.output, /lacks an exact archived positive review/)
+  }
+})
+
+test('retired dated PNG rejects a successor of another goal or an unlinked same-goal successor', () => {
+  const mismatch = check(retiredDatedFixture({ entryOverrides: {
+    supersededBy: successorRelativePath.replaceAll(datedGoalId, '10000000-0000-0000-0000-000000000000'),
+  } }))
+  assert.equal(mismatch.status, 1, mismatch.output)
+  assert.match(mismatch.output, /successor must belong to the same goal/)
+  const unlinked = check(retiredDatedFixture({ entryOverrides: {
+    supersededBy: successorRelativePath.replace('20261202', '20261203'),
+  } }))
+  assert.equal(unlinked.status, 1, unlinked.output)
+  assert.match(unlinked.output, /successor chain does not reach the current primary of its goal/)
+})
+
+test('retired dated PNG still demands all three historical copies match the witnessed digest', () => {
+  const result = check(retiredDatedFixture({ runtimeBytes: 'tampered runtime bytes' }))
+  assert.equal(result.status, 1, result.output)
+  assert.match(result.output, /pinned historical asset hash changed/)
+})
+
+test('an unbound retired dated PNG remains an orphan in all three copies', () => {
+  const result = check(retiredDatedFixture({ omitEntry: true }))
+  assert.equal(result.status, 1, result.output)
+  assert.equal((result.output.match(/orphan image/g) ?? []).length, 3, result.output)
+})
+
+function chainedRetiredDatedFixture({ cycle = false, missing = false, foreign = false } = {}) {
+  const root = retiredDatedFixture()
+  const actualUrl = successorUrl.replace('20261202', '20261203')
+  const actualPath = actualUrl.slice('/assets/goal-visualizations/'.length)
+  const canonicalRoot = 'curricula/DE/Gymnasium/visualizations/'
+  const publicRoot = 'app/public/assets/goal-visualizations/'
+  const file = (relative) => path.join(root, relative)
+  const read = (relative) => JSON.parse(fs.readFileSync(file(relative), 'utf8'))
+  const write = (relative, object) => fs.writeFileSync(file(relative), JSON.stringify(object))
+  const catPath = 'curricula/DE/Gymnasium/canonical/PHYSIK.json'
+  const cat = read(catPath)
+  cat.goals[0].resourceLinks[0].url = actualUrl
+  write(catPath, cat)
+  const qaPath = 'curricula/DE/Gymnasium/quality/goal-visualization-qa/physik.qa.json'
+  const qa = read(qaPath)
+  qa.records[0].imageUrl = actualUrl
+  write(qaPath, qa)
+  for (const prefix of [canonicalRoot, ...runtimeRoots.map(root => root + '/')]) {
+    fs.copyFileSync(file(prefix + successorRelativePath), file(prefix + actualPath))
+  }
+  const archive2Path = archivedReviewPath.replace('archive.json', 'archive-2.json')
+  const witness2 = {
+    schemaVersion: 1, rows: [{
+      goalId: foreign ? '10000000-0000-0000-0000-000000000000' : datedGoalId,
+      newCanonical: canonicalRoot + successorRelativePath, newPublic: publicRoot + successorRelativePath,
+      newSha256: datedHash, reviewAgainstCurrentWording: { decision: 'keep' },
+    }],
+  }
+  write(archive2Path, witness2)
+  const manifestPath = 'scripts/config/historical-goal-visualization-assets.json'
+  const manifest = read(manifestPath)
+  manifest.assets.push({
+    path: successorRelativePath, sha256: datedHash.slice('sha256:'.length),
+    supersededBy: cycle ? retiredRelativePath : missing ? actualPath.replace('20261203', '20261204') : actualPath,
+    reviewEvidencePath: archive2Path,
+    reviewEvidenceSha256: `sha256:${createHash('sha256').update(fs.readFileSync(file(archive2Path))).digest('hex')}`,
+  })
+  write(manifestPath, manifest)
+  return root
+}
+
+test('a second retirement preserves the first archive and follows a fully witnessed same-goal chain', () => {
+  const result = check(chainedRetiredDatedFixture())
+  assert.equal(result.status, 0, result.output)
+})
+
+test('retired dated successor chains reject cycles, missing links, and a foreign-goal intermediate witness', () => {
+  for (const [options, message] of [
+    [{ cycle: true }, /successor chain has a cycle/],
+    [{ missing: true }, /successor chain does not reach the current primary/],
+    [{ foreign: true }, /lacks an exact archived positive review/],
+  ]) {
+    const result = check(chainedRetiredDatedFixture(options))
+    assert.equal(result.status, 1, result.output)
+    assert.match(result.output, message)
+  }
+})

@@ -1,14 +1,19 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
-// The caller must compare this ledger digest with the bytes it actually reads.
-export function getReviewedGoalVisualizationEditionSha256(repoRoot, subject, goalId, publicUrl) {
+// Shared path grammar for a reviewed active or retired dated edition.
+export function isDatedGoalVisualizationUrl(subject, goalId, publicUrl) {
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(subject)
-    || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/u.test(goalId)) return undefined
+    || !/^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/u.test(goalId)) return false
 
   const prefix = `/assets/goal-visualizations/${subject}/${goalId}/${goalId}.`
-  if (!publicUrl.startsWith(prefix)
-    || !/^[a-z0-9]+(?:-[a-z0-9]+)*-[0-9]{8}\.png$/u.test(publicUrl.slice(prefix.length))) return undefined
+  return typeof publicUrl === 'string' && publicUrl.startsWith(prefix)
+    && /^[a-z0-9]+(?:-[a-z0-9]+)*-[0-9]{8}\.png$/u.test(publicUrl.slice(prefix.length))
+}
+
+// The caller must compare this ledger digest with the bytes it actually reads.
+export function getReviewedGoalVisualizationEditionSha256(repoRoot, subject, goalId, publicUrl) {
+  if (!isDatedGoalVisualizationUrl(subject, goalId, publicUrl)) return undefined
 
   const ledgerPath = resolve(repoRoot, 'curricula/DE/Gymnasium/quality/goal-visualization-qa', `${subject}.qa.json`)
   let ledger
