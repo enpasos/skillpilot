@@ -1630,6 +1630,8 @@ public class LearnerLearningPlanService {
                 .map(this::readStoredBlocks)
                 .orElseGet(List::of), StoredUnitIds::translate);
         requestedBlocks = withUnitFoci(requestedBlocks, StoredUnitIds::translate);
+        // A Cockpit can send back a section as an older reading of the plan named it.
+        requestedBlocks = withCurrentSectionFoci(learner, landscapeId, requestedBlocks);
         if (requestedBlocks != null && requestedBlocks.stream().filter(Objects::nonNull).anyMatch(block -> block.unitAssignment() != null)) {
             var options = learners.getUnitAssignmentOptions(skillpilotId, landscapeId);
             Set<LearnerLearningPlanApi.UnitAssignment> selected = new HashSet<>();
@@ -3066,15 +3068,31 @@ public class LearnerLearningPlanService {
         return effectivePlanBlocks(learners, plan.getLearner(), plan.getLandscapeId(), readStoredBlocks(plan));
     }
 
+    /**
+     * The stored blocks as they read today: a section of a view the learner no longer has reads as the same
+     * section of the current view of the subject ({@link LearnerService#withCurrentSectionFoci}). The stored
+     * document itself stays as it was captured.
+     */
     private List<LearnerLearningPlanApi.Block> readStoredBlocks(LearnerLearningPlan plan) {
+        List<LearnerLearningPlanApi.Block> stored;
         try {
             List<LearnerLearningPlanApi.Block> blocks = objectMapper.readValue(
                     plan.getBlocksJson(),
                     BLOCK_LIST_TYPE);
-            return blocks == null ? List.of() : List.copyOf(blocks);
+            if (blocks == null) return List.of();
+            stored = List.copyOf(blocks);
         } catch (JsonProcessingException | NullPointerException exception) {
             throw conflict("Stored learning-plan blocks are invalid");
         }
+        return List.copyOf(withCurrentSectionFoci(plan.getLearner(), plan.getLandscapeId(), stored));
+    }
+
+    private List<LearnerLearningPlanApi.Block> withCurrentSectionFoci(Learner learner, String landscapeId,
+            List<LearnerLearningPlanApi.Block> blocks) {
+        if (blocks == null) return null;
+        List<LearnerLearningPlanApi.Block> current = learners.withCurrentSectionFoci(learner, landscapeId, blocks);
+        // The translation never adds or drops a block.
+        return current == null || current.size() != blocks.size() ? blocks : current;
     }
 
     static List<LearnerLearningPlanApi.Block> effectivePlanBlocks(LearnerService learners, Learner learner,
