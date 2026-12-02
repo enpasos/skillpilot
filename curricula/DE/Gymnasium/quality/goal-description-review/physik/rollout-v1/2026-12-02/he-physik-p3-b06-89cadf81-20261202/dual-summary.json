@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:c0745e978a98d7f58899f2f9af87f6261d1329c0b224359e74c79c3e1b157b7c",
+  "reviewInputFingerprint": "sha256:cf57f297f90e88c94ddff20ea96c523e536f2329500d5c37dbea3cd84971ae9f",
+  "goalCount": 1,
+  "rounds": {
+    "first": {
+      "campaignId": "he-physik-p3-b06-89cadf81-20261202-a",
+      "roundId": "he-physik-p3-b06-89cadf81-20261202-first-pass-a",
+      "independenceGroupId": "he-physik-p3-b06-89cadf81-20261202-independent-a",
+      "runIds": [
+        "he-physik-p3-b06-89cadf81-20261202-first-pass-a.joint-binding-confirmation-run"
+      ],
+      "providers": [
+        "OpenAI"
+      ],
+      "modelIdentities": [
+        "OpenAI::GPT-6.2 (inherited parent model; exact variant not exposed to reviewer)::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "he-physik-p3-b06-89cadf81-20261202-b",
+      "roundId": "he-physik-p3-b06-89cadf81-20261202-first-pass-b",
+      "independenceGroupId": "he-physik-p3-b06-89cadf81-20261202-independent-b",
+      "runIds": [
+        "he-physik-p3-b06-89cadf81-20261202-first-pass-b.joint-exact-confirmation"
+      ],
+      "providers": [
+        "OpenAI"
+      ],
+      "modelIdentities": [
+        "OpenAI::gpt-6.2-astra::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [
+      "OpenAI"
+    ],
+    "sharedModelIdentities": [],
+    "distinctProviderOrModel": true,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 1,
+    "unavailable": 0,
+    "requiresSynthesis": 1
+  },
+  "goals": [
+    {
+      "goalId": "89cadf81-143b-5f6b-82bd-29ba20d92a1b",
+      "firstRecordId": "he-physik-p3-b06-89cadf81-20261202-first-pass-a.joint-binding-confirmation-run.89cadf81-143b-5f6b-82bd-29ba20d92a1b",
+      "secondRecordId": "he-physik-p3-b06-89cadf81-20261202-first-pass-b.joint-exact-confirmation.89cadf81-143b-5f6b-82bd-29ba20d92a1b",
+      "firstRunId": "he-physik-p3-b06-89cadf81-20261202-first-pass-a.joint-binding-confirmation-run",
+      "secondRunId": "he-physik-p3-b06-89cadf81-20261202-first-pass-b.joint-exact-confirmation",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}
