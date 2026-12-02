@@ -128,13 +128,16 @@ public class ClaudeV1McpContractAdapter {
             "Reload coach context now. If the newest result contains goalVisualization, follow "
                     + "that result's presentationInstruction before any learner-facing response.";
     static final String MASTERY_CONTINUATION_INSTRUCTION =
-            "Use the returned context as the authoritative canonical backend state; do not reload it. "
+            "Use the returned context as the authoritative canonical backend state for feedback; do not reload it just to confirm the saved result. "
                     + "This successful write confirms that the previous goal is saved as mastered. Now respond "
                     + "naturally: give concise evidence-based feedback for an ordinary goal, or a full "
                     + "criterion-by-criterion evaluation for an exam, including the earned score and a "
                     + "discussion of the released sample solution. State that in your assessment the previous "
-                    + "goal is mastered and saved. If the returned context has a next goal, offer to move to "
-                    + "the backend-selected next topic; if it has another next action, offer that step. Ask one "
+                    + "goal is mastered and saved. If the learner asked for a particular next goal or exam, including "
+                    + "in the turn that supplied the evidence, check the full choices with get_skillpilot_coach_context. "
+                    + "The frontier in this feedback can be empty because it omits competing goals. Handle the "
+                    + "named request before offering the automatic successor. Otherwise, if the returned context has "
+                    + "a next goal, offer to move to the backend-selected next topic; if it has another next action, offer that step. Ask one "
                     + "question: is moving on okay, or would the learner like to stay for questions? Wait for "
                     + "the answer. If no next action exists, offer a fitting close. Do not introduce or teach "
                     + "the next goal and do not render its image "
@@ -147,7 +150,7 @@ public class ClaudeV1McpContractAdapter {
                     + "Do not display feedback field names, completion markers, state revisions or other "
                     + "technical metadata.";
     static final String VERIFIED_RECALL_MASTERY_CONTINUATION_INSTRUCTION =
-            "Use the returned context as the authoritative canonical backend state; do not reload it. "
+            "Use the returned context as the authoritative canonical backend state for feedback; do not reload it just to confirm the saved result. "
                     + "If that context contains goalVisualization, follow its presentationInstruction before "
                     + "presenting the next learning content. The learner already received feedback and agreed "
                     + "to close the previous recall batch before this write. Give one concise, natural response "
@@ -465,7 +468,7 @@ public class ClaudeV1McpContractAdapter {
                 When it supplies evidenceCriteria, use them to discuss what the learner actually measured
                 or demonstrated. Ask for their observations and reasoning. Apply the ordinary mastery
                 standard to the learner's independent work on the active goal.
-                When the learner chooses flashcards or an assessment, use the published activity action from
+                When the learner chooses flashcards or an assessment outside the regular frontier, use the published activity action from
                 activeGoalContext or focusedUnitContext, copying action.arguments and supplying the usual session
                 and fresh write request ID where required. For a cockpit-only activity, offer its cockpit link.
                 An assessment activity's sectionTitle describes its own placement. A linked phase assessment
@@ -645,7 +648,8 @@ public class ClaudeV1McpContractAdapter {
                 with a fresh UUID clientRequestId. On STALE_STATE, reload context and retry with the
                 new version; never guess a version. After a successful focus or active-goal write,
                 follow its instruction and reload context before continuing to coach. A successful
-                mastery write already returns its full successor context; use it without another read.
+                mastery write returns its successor context for feedback. On a request for a different
+                named goal or exam, read the full choices with get_skillpilot_coach_context.
 
                 Goal images: status-only questions, pauses and feedback about a completed task or
                 goal permit no render. Resolve a requested subject before rendering the old goal.
@@ -697,6 +701,12 @@ public class ClaudeV1McpContractAdapter {
                 batch also completes the memory goal, the same feedback question and answer close
                 both together; do not request a second confirmation or save memory mastery separately.
 
+                For a named exam in ordinary learning, check fresh coach context. If it is already active,
+                use its released task. If it is offered in frontier, it can be selected in this chat
+                regardless of shortcut support: use set_skillpilot_active_goal with its published id and
+                redirect=true if another goal is active. A request to start is consent; answer a question
+                only about readiness without starting. Use completion choices for an explicit shortcut
+                or an assessment available only through that route.
                 Exams: present the whole task faithfully, translated into the conversation language
                 when it is written in another one, without hints, solutions or partial answers, and
                 state at most the maximum score. {{EXAM_ATTEMPT}}
@@ -733,8 +743,8 @@ public class ClaudeV1McpContractAdapter {
                 voluntary learning remains possible through current published choices.
                 In ordinary learning, a published direct-assessment
                 choice starts its current section and assessment together; no preliminary section
-                selection is needed. When the learner asks for a shortcut, an exam or to show existing
-                knowledge, offer the fitting published assessment by its exact title. Until the learner
+                selection is needed. When the learner asks for a shortcut or to show existing knowledge,
+                offer the fitting published assessment by its exact title. Until the learner
                 explicitly chooses it, do not start, teach, render or disclose that assessment's task.
                 Do not repeatedly interrupt ordinary learning with these optional offers.
                 While that route owns navigation, do not resume a

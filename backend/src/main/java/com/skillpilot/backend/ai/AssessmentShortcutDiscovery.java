@@ -6,6 +6,7 @@ import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /** Read-only recovery for obsolete Claude sessions; other providers have no shortcut integration yet. */
 public record AssessmentShortcutDiscovery(String notice, List<Option> options, String instruction) {
@@ -15,6 +16,11 @@ public record AssessmentShortcutDiscovery(String notice, List<Option> options, S
 
     public static AssessmentShortcutDiscovery project(LevelCompletionResponse completion,
             String publicBaseUrl, String language) {
+        return project(completion, publicBaseUrl, language, Set.of());
+    }
+
+    public static AssessmentShortcutDiscovery project(LevelCompletionResponse completion,
+            String publicBaseUrl, String language, Set<String> ordinaryGoalIds) {
         if (completion == null || completion.directAssessmentRunning() || completion.profileOptions() == null) return null;
         boolean automaticOverview = completion.profileId() != null && completion.profileId().startsWith("automatic:")
                 && completion.navigationIntent() == null;
@@ -32,7 +38,7 @@ public record AssessmentShortcutDiscovery(String notice, List<Option> options, S
                 String title = label(assessment.title(), language);
                 String section = label(profile.title(), language);
                 if (title.isBlank() || section.isBlank() || assessment.goalId() == null
-                        || assessment.goalId().isBlank()) continue;
+                        || assessment.goalId().isBlank() || ordinaryGoalIds.contains(assessment.goalId())) continue;
                 String path = URLEncoder.encode(assessment.goalId(), StandardCharsets.UTF_8).replace("+", "%20");
                 options.add(new Option(title, section, base + "/learner/" + path + "?completionShortcuts=1"));
                 if (options.size() == MAX_OPTIONS) break;

@@ -1,5 +1,6 @@
 package com.skillpilot.backend.connectors.claude.v1.mcp;
 
+import com.skillpilot.backend.ai.AssessmentShortcutDiscovery;
 import com.skillpilot.backend.ai.CoachGoalOffer;
 import com.skillpilot.backend.ai.ExamAttemptGuidance;
 import com.skillpilot.backend.completion.CompletionRouteChoices;
@@ -24,6 +25,7 @@ import com.skillpilot.backend.landscape.LandscapeSummary;
 import com.skillpilot.backend.service.srs.SrsCardStepFacts;
 import java.net.URLEncoder;
 import java.nio.charset.StandardCharsets;
+import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -140,7 +142,7 @@ public class ClaudeV1CoachContextProjector {
             long stateVersion,
             String language,
             UnifiedLearnerStateResponse projectedState,
-            boolean suppressCompetingFrontier, int choicePage) {
+            boolean masteryFeedback, int choicePage) {
         Map<String, Object> context = new LinkedHashMap<>();
         LevelCompletionResponse completion = projectedState.levelCompletion();
         boolean completionRoute = CompletionRouteChoices.active(completion);
@@ -150,10 +152,14 @@ public class ClaudeV1CoachContextProjector {
         context.put("language", language);
         var page = CompletionRouteChoices.CLAUDE.page(completion, language, choicePage);
         if (completion != null) context.put("levelCompletion", CompletionRouteChoices.CLAUDE.project(completion, language, page));
-        if (!completionRoute && !CompletionRouteChoices.CLAUDE.supported()) {
-            var discovery = com.skillpilot.backend.ai.AssessmentShortcutDiscovery.project(completion, publicBaseUrl, language);
+        // The same ordinary choices authorize selection, even when feedback hides competing goals.
+        CoachGoalOffer offer = goalOffer(skillpilotId, projectedState, activeGoal, completionRoute, language);
+        if (!masteryFeedback && !completionRoute && !CompletionRouteChoices.CLAUDE.supported()) {
+            var ordinaryGoals = new HashSet<>(offer.goalIds());
+            if (activeGoal != null) ordinaryGoals.add(activeGoal.id());
+            var discovery = AssessmentShortcutDiscovery.project(completion, publicBaseUrl, language, ordinaryGoals);
             if (discovery != null) {
-                context.put("assessmentShortcuts", new com.skillpilot.backend.ai.AssessmentShortcutDiscovery(
+                context.put("assessmentShortcuts", new AssessmentShortcutDiscovery(
                         "en".equals(language)
                                 ? "Ordinary learning can continue in this chat. To use an assessment shortcut, open the chosen assessment in the Cockpit and start a fresh supported Claude session."
                                 : "Normales Lernen ist in diesem Chat weiterhin möglich. Für eine Prüfungsabkürzung öffne die gewünschte Prüfung im Cockpit und starte eine neue unterstützte Claude-Sitzung.",
@@ -173,9 +179,6 @@ public class ClaudeV1CoachContextProjector {
             dailyPlan.put("guidance", Map.of("state", "unavailable", "instruction",
                     "The selected completion route owns navigation. Use only levelCompletion choices; do not resume the regular plan."));
         }
-        // Issue #230: one offer decides what the coach may start, here and in set_skillpilot_active_goal.
-        CoachGoalOffer offer = goalOffer(skillpilotId, projectedState, activeGoal, completionRoute,
-                suppressCompetingFrontier, language);
         if (offer.learnerChoosesFromPlan()) dailyPlan = withLearnerPlanChoice(dailyPlan, offer);
         context.put("learningPlanToday", dailyPlan);
         boolean guidedPlan = Boolean.TRUE.equals(dailyPlan.get("followLearningPlans"));
@@ -217,10 +220,10 @@ public class ClaudeV1CoachContextProjector {
                 && stateMachine.requiredAction() != null
                 && List.of("getFrontier", "setActiveGoal", "setScope").contains(stateMachine.requiredAction());
         if (focusedUnitOnly || (activeGoal != null && "atomic".equals(activeGoal.type()))) {
-            Set<String> publishedFrontierIds = offer.route() == CoachGoalOffer.Route.FRONTIER
+            Set<String> eligibleFrontierIds = offer.route() == CoachGoalOffer.Route.FRONTIER
                     ? Set.copyOf(offer.goalIds()) : Set.of();
             Map<String, Object> activeContext = unitProjection.projectActiveGoalContext(skillpilotId, stateVersion, language,
-                    projectedState.curriculum(), activeGoal, publishedFrontierIds,
+                    projectedState.curriculum(), activeGoal, eligibleFrontierIds,
                     !completionRoute && (!guidedPlan || activeGoal != null), guidedPlan, activeGoal != null && !isOrientationGoal(activeGoal)
                             && !ClaudeV1McpContractAdapter.isMemoryGoal(activeGoal), completion, page);
             if (activeContext != null) context.put(focusedUnitOnly ? "focusedUnitContext" : "activeGoalContext", activeContext);
@@ -264,9 +267,13 @@ public class ClaudeV1CoachContextProjector {
             }
         }
 
-        context.put("frontier", offer.route() == CoachGoalOffer.Route.PLAN
-                ? offer.planChoices().stream().map(this::formatPlanChoice).toList()
-                : offer.frontierGoals().stream().map(this::formatGoal).toList());
+        if (masteryFeedback && activeGoal != null) {
+            context.put("frontier", List.of());
+        } else {
+            context.put("frontier", offer.route() == CoachGoalOffer.Route.PLAN
+                    ? offer.planChoices().stream().map(this::formatPlanChoice).toList()
+                    : offer.frontierGoals().stream().map(this::formatGoal).toList());
+        }
 
         LearnerGoals goals = projectedState.goals();
         if (goals != null) {
@@ -294,16 +301,16 @@ public class ClaudeV1CoachContextProjector {
      */
     CoachGoalOffer goalOffer(String skillpilotId, UnifiedLearnerStateResponse rawState, String language) {
         UnifiedLearnerStateResponse projectedState = coachStateProjection.project(rawState, language);
-        if (projectedState == null) return CoachGoalOffer.of(null, null, true, false, null);
+        if (projectedState == null) return CoachGoalOffer.of(null, null, true, null);
         boolean completionRoute = CompletionRouteChoices.active(projectedState.levelCompletion());
         FrontierGoal activeGoal = completionRoute && !CompletionRouteChoices.CLAUDE.supported()
                 ? null : projectedState.activeGoal();
-        return goalOffer(skillpilotId, projectedState, activeGoal, completionRoute, false, language);
+        return goalOffer(skillpilotId, projectedState, activeGoal, completionRoute, language);
     }
 
     private CoachGoalOffer goalOffer(String skillpilotId, UnifiedLearnerStateResponse projectedState,
-            FrontierGoal activeGoal, boolean completionRoute, boolean suppressCompetingFrontier, String language) {
-        return CoachGoalOffer.of(projectedState, activeGoal, completionRoute, suppressCompetingFrontier,
+            FrontierGoal activeGoal, boolean completionRoute, String language) {
+        return CoachGoalOffer.of(projectedState, activeGoal, completionRoute,
                 () -> coachToolFacade.getManualCoachPlanGoals(skillpilotId, language));
     }
 
