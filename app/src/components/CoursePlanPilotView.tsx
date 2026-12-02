@@ -43,6 +43,7 @@ import {
 import {
   getLearnerLearningPlan,
   LearnerLearningPlanApiError,
+  removeLearnerLearningPlan,
   saveLearnerLearningPlan,
 } from '../utils/learnerLearningPlanApi'
 import { fetchLearnerPlanningScope } from '../utils/learnerPlanningScope'
@@ -219,6 +220,7 @@ export const CoursePlanPilotView = ({
   const [storedPlan, setStoredPlan] = useState<StoredPlanState>({ status: 'idle' })
   const [storedPlanRetry, setStoredPlanRetry] = useState(0)
   const [importingStoredPlan, setImportingStoredPlan] = useState(false)
+  const [storedPlanRemoval, setStoredPlanRemoval] = useState<'idle' | 'confirm' | 'running'>('idle')
   const storedPlanImportRef = useRef<AbortController | null>(null)
   const [baselineLoadState, setBaselineLoadState] = useState<'idle' | 'loading' | 'error'>('idle')
   const [baselineRetry, setBaselineRetry] = useState(0)
@@ -496,6 +498,7 @@ export const CoursePlanPilotView = ({
     }
     const controller = new AbortController()
     setStoredPlan({ status: 'loading' })
+    setStoredPlanRemoval('idle')
     void getLearnerLearningPlan(
       normalizedPublicationLearnerId,
       normalizedPublicationLandscapeId,
@@ -808,6 +811,40 @@ export const CoursePlanPilotView = ({
         storedPlanImportRef.current = null
         setImportingStoredPlan(false)
       }
+    }
+  }
+
+  /**
+   * Removes the plan the learner has in this subject. Taking the sections out of the draft of this
+   * device changes nothing for the learner as long as the draft is not applied, and an empty draft
+   * cannot be applied; so the plan the learner has is removed by this one confirmed step.
+   */
+  const removeStoredPlan = async () => {
+    if (storedPlan.status !== 'found' || !learnerId || !landscapeId || storedPlanRemoval === 'running') return
+    setStoredPlanRemoval('running')
+    try {
+      await removeLearnerLearningPlan(learnerId, landscapeId, storedPlan.plan.revision)
+      setStoredPlan({ status: 'none' })
+      onNotify?.('success', copy.storedPlanRemoved)
+      onLocalPlanChange?.()
+    } catch (error) {
+      const status = error instanceof LearnerLearningPlanApiError ? error.status : 0
+      if (status === 404) {
+        // Already gone: the result the teacher asked for.
+        setStoredPlan({ status: 'none' })
+        onLocalPlanChange?.()
+      } else if (status === 409 && /unit assignment/iu.test(error instanceof Error ? error.message : '')) {
+        onNotify?.('error', copy.storedPlanRemoveRefused)
+      } else if (status === 409) {
+        onNotify?.('error', copy.storedPlanRemoveConflict)
+        setStoredPlanRetry((current) => current + 1)
+        onLocalPlanChange?.()
+      } else {
+        console.warn('Could not remove the plan stored for the learner', error)
+        onNotify?.('error', copy.storedPlanRemoveFailed)
+      }
+    } finally {
+      setStoredPlanRemoval('idle')
     }
   }
 
@@ -1559,18 +1596,56 @@ export const CoursePlanPilotView = ({
                     {storedPlan.plan.stale ? copy.storedPlanOutdated : storedPlanEditable ? copy.storedPlanBody : copy.storedPlanReadOnly}
                   </p>
                 </div>
-                {storedPlanEditable && (
-                  <button
-                    type="button"
-                    onClick={() => void editStoredPlan()}
-                    disabled={importingStoredPlan}
-                    className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-500 disabled:cursor-wait disabled:opacity-60"
-                  >
-                    <Pencil size={16} aria-hidden="true" />
-                    {copy.storedPlanEdit}
-                  </button>
-                )}
+                <div className="flex flex-wrap gap-2">
+                  {storedPlanEditable && (
+                    <button
+                      type="button"
+                      onClick={() => void editStoredPlan()}
+                      disabled={importingStoredPlan || storedPlanRemoval === 'running'}
+                      className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-sky-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-sky-500 disabled:cursor-wait disabled:opacity-60"
+                    >
+                      <Pencil size={16} aria-hidden="true" />
+                      {copy.storedPlanEdit}
+                    </button>
+                  )}
+                  {storedPlanObstacle !== 'unit-assignment' && storedPlanRemoval === 'idle' && (
+                    <button
+                      type="button"
+                      onClick={() => setStoredPlanRemoval('confirm')}
+                      disabled={importingStoredPlan}
+                      className="inline-flex min-h-11 items-center gap-2 rounded-lg border border-border-color bg-chat-bg px-4 py-2.5 text-sm font-semibold text-text-primary hover:bg-sidebar-bg disabled:opacity-60"
+                    >
+                      <Trash2 size={16} aria-hidden="true" />
+                      {copy.storedPlanRemove}
+                    </button>
+                  )}
+                </div>
               </div>
+              {storedPlanRemoval !== 'idle' && (
+                <div className="mt-4 rounded-xl border border-red-300 bg-red-50 p-4 dark:border-red-900/70 dark:bg-red-950/30" role="alertdialog" aria-labelledby="course-plan-stored-plan-remove-title" aria-describedby="course-plan-stored-plan-remove-body" data-testid="course-plan-stored-plan-remove">
+                  <h4 id="course-plan-stored-plan-remove-title" className="font-semibold text-red-950 dark:text-red-100">{copy.storedPlanRemoveQuestion}</h4>
+                  <p id="course-plan-stored-plan-remove-body" className="mt-1 text-sm leading-6 text-red-950 dark:text-red-100">{copy.storedPlanRemoveBody}</p>
+                  <div className="mt-3 flex flex-wrap gap-2">
+                    <button
+                      type="button"
+                      onClick={() => void removeStoredPlan()}
+                      disabled={storedPlanRemoval === 'running'}
+                      className="inline-flex min-h-11 items-center gap-2 rounded-lg bg-red-700 px-4 py-2 text-sm font-semibold text-white hover:bg-red-600 disabled:cursor-wait disabled:opacity-60"
+                    >
+                      <Trash2 size={16} aria-hidden="true" />
+                      {copy.storedPlanRemoveConfirm}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setStoredPlanRemoval('idle')}
+                      disabled={storedPlanRemoval === 'running'}
+                      className="inline-flex min-h-11 items-center rounded-lg border border-border-color bg-chat-bg px-4 py-2 text-sm font-semibold text-text-primary hover:bg-sidebar-bg disabled:opacity-60"
+                    >
+                      {copy.cancel}
+                    </button>
+                  </div>
+                </div>
+              )}
               <ul className="mt-4 space-y-2">
                 {[...storedPlan.plan.blocks]
                   .sort((left, right) => storedBlockSortDate(left).localeCompare(storedBlockSortDate(right)) || left.id.localeCompare(right.id))

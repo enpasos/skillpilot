@@ -13,6 +13,7 @@ import org.springframework.http.CacheControl;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
@@ -117,6 +118,21 @@ public class LearnerLearningPlanController {
         return ResponseEntity.ok()
                 .cacheControl(CacheControl.noStore())
                 .body(detail);
+    }
+
+    /** Removes the plan of one subject; other plans, focus, active goal and learning results are untouched. */
+    @DeleteMapping("/by-landscape")
+    public ResponseEntity<Void> deletePlan(
+            @PathVariable String skillpilotId,
+            @RequestParam String landscapeId,
+            @RequestParam Long expectedRevision,
+            HttpServletResponse response) {
+        noStore(response);
+        lifecycle.withActivity(skillpilotId, () -> {
+            learners.assertWritableLearningSession(skillpilotId);
+            learningPlans.removePlan(skillpilotId, landscapeId, expectedRevision);
+        });
+        return ResponseEntity.noContent().cacheControl(CacheControl.noStore()).build();
     }
 
     @PutMapping(value = "/{planId}/unit-assignment-activity", consumes = MediaType.APPLICATION_JSON_VALUE)

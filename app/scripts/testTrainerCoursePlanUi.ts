@@ -1337,6 +1337,8 @@ try {
   const learnerPlanWrites: unknown[] = []
   const learnerPlanPreviewBodies: unknown[] = []
   const unexpectedLearnerWrites: string[] = []
+  const learnerPlanRemovals: Array<{ landscapeId: string | null; expectedRevision: string | null }> = []
+  let serverPlanRemoved = false
   const existingLearnerPlanRevision = 7
   const learnerPlanDetail = ({
     revision,
@@ -1381,6 +1383,7 @@ try {
       && request.method() !== 'GET'
       && !(request.method() === 'POST' && pathname.endsWith('/learning-plans/preview'))
       && !(request.method() === 'PUT' && pathname.endsWith('/learning-plans/by-landscape'))
+      && !(request.method() === 'DELETE' && pathname.endsWith('/learning-plans/by-landscape'))
     ) unexpectedLearnerWrites.push(`${request.method()} ${pathname}`)
     if (pathname === '/api/ui/curriculum-catalog') {
       await route.fulfill({ status: 404, body: '' })
@@ -1460,7 +1463,7 @@ try {
           asOf: personalizedToday,
           followLearningPlans: true,
           status: learnerPlanStatus(personalizedToday, [landscapeId]),
-          plans: [currentServerPlan ?? learnerPlanDetail({
+          plans: serverPlanRemoved ? [] : [currentServerPlan ?? learnerPlanDetail({
             revision: existingLearnerPlanRevision,
             planLabel: 'Bestehender Fachplan',
             blocks: [],
@@ -1499,8 +1502,21 @@ try {
       pathname === `/api/ui/learners/${studentId}/learning-plans/by-landscape`
       && url.searchParams.get('landscapeId') === landscapeId
     ) {
+      if (request.method() === 'DELETE') {
+        learnerPlanRemovals.push({
+          landscapeId: url.searchParams.get('landscapeId'),
+          expectedRevision: url.searchParams.get('expectedRevision'),
+        })
+        serverPlanRemoved = true
+        await route.fulfill({ status: 204, body: '' })
+        return
+      }
       if (request.method() === 'GET') {
         assert(url.searchParams.get('asOf') === personalizedToday, 'publication reads the current learner plan revision with an explicit date')
+        if (serverPlanRemoved) {
+          await route.fulfill({ status: 404, body: '' })
+          return
+        }
         await route.fulfill({
           status: 200,
           contentType: 'application/json',
@@ -1922,6 +1938,41 @@ try {
   assert(await sharedPlanning.getByText(/noch nicht übernommen|Nicht mehr aktuell/u).count() === 0,
     'an unchanged taken-over plan is the plan that is active for the learner')
   assert(learnerPlanWrites.length === 1, 'taking the learner plan over as a draft writes nothing for the learner')
+
+  // The reported case: the teacher takes every section out of the draft. That changes nothing for
+  // the learner, so the plan the learner still has is shown again, and one confirmed step removes it.
+  const draftBlocks = personalizedPage.getByTestId('course-plan-block')
+  for (let remaining = await draftBlocks.count(); remaining > 0; remaining -= 1) {
+    await draftBlocks.first().getByRole('button', { name: 'Entfernen', exact: true }).click()
+    await draftBlocks.first().getByRole('button', { name: 'Wirklich entfernen', exact: true }).click()
+    await personalizedPage.waitForFunction(
+      (expected) => document.querySelectorAll('[data-testid="course-plan-block"]').length === expected,
+      remaining - 1,
+    )
+  }
+  await storedPlanCard.waitFor()
+  assert((await deviceDraft())?.blocks.length === 0, 'the draft of this device holds no section any more')
+  assert(learnerPlanRemovals.length === 0, 'taking the sections out of the draft removes nothing for the learner')
+  await sharedPlanning.getByRole('button', { name: 'Fachplan bearbeiten: Mathematik', exact: true })
+    .getByText('Aktiv für den Schüler', { exact: true }).waitFor()
+  const removeFromLearner = storedPlanCard.getByRole('button', { name: 'Beim Schüler entfernen', exact: true })
+  await removeFromLearner.click()
+  const removalQuestion = personalizedPage.getByTestId('course-plan-stored-plan-remove')
+  await removalQuestion.getByText('Plan beim Schüler entfernen?', { exact: true }).waitFor()
+  await removalQuestion.getByRole('button', { name: 'Abbrechen', exact: true }).click()
+  await removalQuestion.waitFor({ state: 'detached' })
+  assert(learnerPlanRemovals.length === 0, 'the question alone removes nothing')
+  await removeFromLearner.click()
+  await removalQuestion.getByRole('button', { name: 'Ja, Plan entfernen', exact: true }).click()
+  await storedPlanCard.waitFor({ state: 'detached' })
+  assertJsonEqual(learnerPlanRemovals, [{
+    landscapeId,
+    expectedRevision: String((currentServerPlan as { revision: number } | null)?.revision),
+  }], 'the plan of this subject is removed for the learner at the revision that was shown')
+  await personalizedPage.getByTestId('course-plan-empty-state').waitFor()
+  await sharedPlanning.getByRole('button', { name: 'Fachplan bearbeiten: Mathematik', exact: true })
+    .getByText('Noch kein Plan', { exact: true }).waitFor()
+  assert(learnerPlanWrites.length === 1, 'removing the plan sends no other plan to the learner')
   assert(
     personalizedBrowserErrors.length === 0,
     `focus-independent course-plan browser errors:\n${personalizedBrowserErrors.join('\n')}`,

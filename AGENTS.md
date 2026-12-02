@@ -1737,6 +1737,24 @@ says in words that applying brings the learner's plan to that state. A stored
 plan with a unit assignment, or with a topic the current curriculum does not
 hold, is shown but not taken over.
 
+**Removing a subject plan, 2 December 2026.** The Product Owner had removed
+the sections of two plans in the editor and the plans stayed with the learner.
+Until then a stored subject plan could only be replaced: an activation refuses
+a plan without blocks, so a draft whose sections were all removed changed
+nothing for the learner, and the stored plan was sent back unchanged with
+every later activation. `DELETE
+/api/ui/learners/{id}/learning-plans/by-landscape?landscapeId=…&expectedRevision=…`
+(`LearnerLearningPlanService.removePlan`) removes the plan of one subject and
+nothing else: the other plans, the focus, the goal in progress, plan-guided
+learning and every learning result stay as they are. The revision must be the
+one the caller saw (409 otherwise) and a subject without a plan answers 404.
+A plan that no longer fits the curriculum can be removed. A plan that holds a
+unit assignment is refused (409), because the assignment is the learner's own
+choice; this rule is the implementing agent's and awaits the Product Owner. In
+the plan editor the plan the learner has is shown whenever the draft of the
+device holds no section, also after the last section was removed, and "Beim
+Schüler entfernen" removes it after one confirmation.
+
 **Section selection of a subject plan, 26 November 2026 (issue #216).** A
 learning plan belongs to one subject. A section of that subject's view can
 hold the learning place of a goal of another subject: a Mathematics

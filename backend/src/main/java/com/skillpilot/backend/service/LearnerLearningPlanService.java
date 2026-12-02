@@ -963,6 +963,48 @@ public class LearnerLearningPlanService {
         return detail(evaluation.summary(), evaluation.blocks());
     }
 
+    /**
+     * Removes the plan stored for one subject, and nothing else (2 December 2026): the other plans, the focus,
+     * the goal in progress, plan-guided learning and every learning result stay as they are. Before, a subject
+     * plan could only be replaced by another plan, so a plan a trainer had removed in the editor stayed with
+     * the learner. A plan that holds a unit assignment is not removed here: the assignment is the learner's
+     * own choice and would be lost with the plan. The stored blocks are read as they were written, so a plan
+     * that no longer fits the curriculum can be removed as well.
+     */
+    @Transactional
+    public void removePlan(String skillpilotId, String landscapeId, Long requestedRevision) {
+        String normalizedLandscapeId = requireText(landscapeId, "landscapeId", 255);
+        long expectedRevision = requireExpectedRevision(requestedRevision);
+
+        learners.acquireLearningPlanMutationLock(skillpilotId);
+        learners.getLearner(skillpilotId);
+        LearnerLearningPlan stored = plans.findForUpdate(skillpilotId, normalizedLandscapeId)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Learning plan not found"));
+        if (stored.getRevision() != expectedRevision) {
+            throw conflict("Learning plan revision conflict");
+        }
+        if (holdsUnitAssignment(stored)) {
+            throw conflict("A learning plan with a unit assignment cannot be removed");
+        }
+        plans.delete(stored);
+        plans.flush();
+        eventPublisher.publishEvent(new LearnerStateChangedEvent(
+                this,
+                skillpilotId,
+                "LEARNING_PLAN_REMOVED"));
+    }
+
+    /** Read from the stored document alone; a document that cannot be read holds no assignment to protect. */
+    private boolean holdsUnitAssignment(LearnerLearningPlan plan) {
+        try {
+            List<LearnerLearningPlanApi.Block> blocks = objectMapper.readValue(plan.getBlocksJson(), BLOCK_LIST_TYPE);
+            return blocks != null && blocks.stream()
+                    .anyMatch(block -> block != null && block.unitAssignment() != null);
+        } catch (JsonProcessingException | IllegalArgumentException exception) {
+            return false;
+        }
+    }
+
     /** Drafts use the live calculation with today's known mastery, never predicted completions. */
     @Transactional
     public LearnerLearningPlanApi.PreviewResponse previewPlans(

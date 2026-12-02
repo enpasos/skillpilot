@@ -19,6 +19,7 @@ import {
   parsePreviewLearnerLearningPlansResponse,
   previewLearnerLearningPlans,
   reconcileLearnerLearningPlans,
+  removeLearnerLearningPlan,
   saveLearnerLearningPlan,
   setUnitAssignmentActivity,
   switchLearnerLearningPlan,
@@ -721,5 +722,32 @@ assert.deepEqual(await previewLearnerLearningPlans('learner-42', previewRequest,
   }) as typeof fetch,
 }), previewResponse)
 assert.equal(previewRequestCount, 1, 'preview never invokes activation or other writes')
+
+// Removing the plan of one subject: one DELETE that names the subject and the revision that was seen.
+let removalRequestCount = 0
+await removeLearnerLearningPlan('learner-42', 'math/sek-ii', 8, {
+  apiBase: '',
+  fetchImpl: (async (url, init) => {
+    removalRequestCount += 1
+    assert.equal(url, '/api/ui/learners/learner-42/learning-plans/by-landscape?landscapeId=math%2Fsek-ii&expectedRevision=8')
+    assert.equal(init?.method, 'DELETE')
+    assert.equal(init?.credentials, 'include')
+    assert.equal(init?.body, undefined)
+    return new Response(null, { status: 204 })
+  }) as typeof fetch,
+})
+assert.equal(removalRequestCount, 1)
+await assert.rejects(
+  removeLearnerLearningPlan('learner-42', 'math/sek-ii', 8, {
+    fetchImpl: async () => new Response('Learning plan revision conflict', { status: 409 }),
+  }),
+  (error: unknown) => error instanceof LearnerLearningPlanApiError && error.status === 409,
+)
+await assert.rejects(
+  removeLearnerLearningPlan('learner-42', 'math/sek-ii', -1, {
+    fetchImpl: async () => { throw new Error('a request without a valid revision is never sent') },
+  }),
+  /Invalid expectedRevision/u,
+)
 
 console.log('Learner learning-plan API tests passed')
