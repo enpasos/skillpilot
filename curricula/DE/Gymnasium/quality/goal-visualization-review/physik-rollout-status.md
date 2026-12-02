@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-12-01T13:47:59.132Z
+Generated: 2026-12-02T03:32:54.056Z
 
 Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 
@@ -24,13 +24,13 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 | Dokumentierte Coverage | 100.0% |
 | Coverage-Gate | bestanden |
 | Release-approved Visualisierungen | 0 |
-| Review-Ledger-Dateien | 106 |
+| Review-Ledger-Dateien | 107 |
 | Offene Provider-Deferred-Ziele | 0 |
 | Offene Quality-Deferred-Ziele | 0 |
 | Offene Provider-Quota-Ziele | 0 |
 | Provider-Quota-blockierte Ledger | 1 |
 | Regulaere unvisualisierte Ziele ohne Deferred-Status | 0 |
-| Verlinkt ohne akzeptierende Review-Entscheidung | 74 |
+| Verlinkt ohne akzeptierende Review-Entscheidung | 69 |
 | Akzeptierende Review-Entscheidung ohne Link | 0 |
 
 ## Linked Review Status
@@ -52,7 +52,7 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 | `accepted_existing_asset_as_cluster_overview` | 8 |
 | `accepted_existing_asset_metadata_rebound` | 15 |
 | `accepted_existing_asset_unchanged_goal` | 2 |
-| `accepted_pilot` | 288 |
+| `accepted_pilot` | 292 |
 | `accepted_pilot_after_fifth_regeneration` | 1 |
 | `accepted_pilot_after_fresh_ai_review` | 281 |
 | `accepted_pilot_after_fresh_ai_review_correction` | 134 |
@@ -61,7 +61,7 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 | `accepted_pilot_after_provider_limitation_revisit` | 3 |
 | `accepted_pilot_after_provider_quota_retry` | 6 |
 | `accepted_pilot_after_provider_retry` | 3 |
-| `accepted_pilot_after_regeneration` | 137 |
+| `accepted_pilot_after_regeneration` | 163 |
 | `accepted_pilot_after_regeneration_and_owner_review` | 3 |
 | `accepted_pilot_after_second_regeneration` | 24 |
 | `accepted_pilot_after_third_regeneration` | 3 |
@@ -78,7 +78,7 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 
 | Metric | Value |
 | --- | --- |
-| Latest ledger | `curricula/DE/Gymnasium/quality/goal-visualization-review/physik-newton-i-traegheitsprinzip-20261201-v1.md` |
+| Latest ledger | `curricula/DE/Gymnasium/quality/goal-visualization-review/physik-p3-hessen-physik-sekii-wiederaufnahme-01-20261201.md` |
 | Latest ledger status | `accepted_ai_pilot` |
 | Configured resume file | - |
 | Configured prompt append dir | `tmp/goal-visualization-prompt-appends/physik-batch-073-regeneration-2` |
@@ -163,13 +163,13 @@ Keine Eintraege.
 | `e19fccd7-6a35-5c9e-86e1-dcca76481e9c` | Elektrische Dipolfelder mit dem EKG verknüpfen | `pilot` | `deferred_provider_limitation` |
 | `6e79ef4a-2666-5f7a-885c-b175954506f8` | Entropie E05: Einheiten und Bedeutung von S | `pilot` | `deferred_provider_limitation` |
 | `09995ab9-86aa-5b02-8a58-62b16a37831d` | Entstehung von Gravitationswellen mit begrenzter Analogie erklären | `pilot` | `deferred_provider_limitation` |
-| `bf559969-a05c-58b5-82c5-3d719d96555d` | Erzeugung und Ausbreitung harmonischer mechanischer Wellen erklären | `pilot` | `deferred_provider_limitation` |
 | `49bb609a-bfb7-5391-9120-f5fc737efb9a` | Exoplanetenkandidaten mit der Transitmethode erklären | `pilot` | `deferred_provider_limitation` |
 | `6dca3b0a-c872-543b-808f-97e855f5fafd` | Exoplanetenkandidaten mit Stern-Radialbewegungen erklären | `pilot` | `deferred_provider_limitation` |
 | `e0004439-ed34-5caf-858a-6107918224eb` | Fallhöhe und Fallzeit in einem Messprotokoll festhalten | `pilot` | - |
 | `2d3f849e-20b1-5b3e-90d0-63d98c6b2b1b` | Formel der kinetischen Energie aus der Beschleunigungsarbeit herleiten | `pilot` | - |
+| `f9c025ce-4327-5de7-8288-a3358e14a576` | Fraunhoferlinien in Sternspektren deuten | `pilot` | `deferred_provider_limitation` |
 
-Weitere 44 Eintraege stehen in der JSON-Begleitdatei.
+Weitere 39 Eintraege stehen in der JSON-Begleitdatei.
 
 ### Accepted Review Without Link
 

@@ -1,0 +1,369 @@
+{
+  "schemaVersion": 1,
+  "authoringContract": "positive-understanding-evidence-candidates-v1",
+  "reviewId": "physics-he-sekii-p3-image-evidence-20261201-b01-v1-5a5c62b17c55244a",
+  "reviewedAt": "2026-12-01T07:19:14Z",
+  "reviewer": "OpenAI Codex /root/dround_b_fresh",
+  "goals": [
+    {
+      "goalId": "8da5c981-8216-5fcd-a393-19f392ae2006",
+      "reason": "Die gleich langen, an den Ladungen angesetzten Kraftpfeile und das im Alttext nach rechts gerichtete Quellenfeld unterscheiden Anziehung und Feldrichtung der positiven Quelle. Vorzeichenwechsel und Abstandsverdopplung verlangen eine neue Kraftvorhersage; zwei verschiedene Probeladungen eine unabhängige Prüfung von E aus den Kraftdaten.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "procedure",
+        "expectations": [
+          {
+            "id": "apply-coulomb-law-as-vector-relation",
+            "essentialUnderstandingDe": "Für ruhende Punktladungen in einem festgelegten homogenen isotropen Medium ist der elektrostatische Kraftbetrag F=k·|q₁q₂|/r². Der zum Medium passende vorgegebene Koeffizient k bleibt beim Vergleich gleich; der Vakuumwert wird nicht auf ein anderes Medium übertragen. Die Kraft liegt auf der Verbindungslinie; gleiche Vorzeichen führen zu Abstoßung, ungleiche zu Anziehung. Die Punktladungsnäherung ist zu begrenzen.",
+            "essentialUnderstandingEn": "For stationary point charges in a specified homogeneous isotropic medium, the electrostatic force magnitude is F=k·|q₁q₂|/r². The supplied coefficient k appropriate to the medium stays fixed in a comparison; a vacuum value is not transferred to another medium. The force lies along the joining line; like signs repel and unlike signs attract. The point-charge approximation must be bounded.",
+            "observablePerformanceDe": "Die lernende Person wählt Abstand, SI-Einheiten und Ladungsvorzeichen, bestimmt Kraftbetrag und Vektorrichtung, prüft das Wechselwirkungspaar und kontrolliert die 1/r²-Skalierung.",
+            "observablePerformanceEn": "The learner selects separation, SI units, and charge signs, determines force magnitude and vector direction, checks the interaction pair, and verifies inverse-square scaling."
+          },
+          {
+            "id": "connect-force-and-field-strength",
+            "essentialUnderstandingDe": "Das elektrische Feld ist eine Eigenschaft der Quellenanordnung; eine ideale positive Probeladung erfährt F = q_test E. Daher folgt E = F/q_test, während Richtung und Wert des Quellenfelds nicht von der gewählten hinreichend kleinen Probeladung abhängen.",
+            "essentialUnderstandingEn": "The electric field is a property of the source configuration; an ideal positive test charge experiences F = q_test E. Thus E = F/q_test, while the direction and value of the source field do not depend on the sufficiently small test charge chosen.",
+            "observablePerformanceDe": "Die lernende Person leitet aus einer Coulombkraft die Feldstärke mit Einheit N/C ab, sagt die Kraft auf eine andere positive oder negative Probeladung voraus und erklärt die Probeladungsunabhängigkeit des Feldes.",
+            "observablePerformanceEn": "The learner derives field strength from a Coulomb force in N/C, predicts the force on a different positive or negative test charge, and explains the test-charge independence of the field."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "apply-coulomb-law-as-vector-relation",
+            "connect-force-and-field-strength"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "charge-signs",
+            "textDe": "Gleiche oder ungleiche Ladungsvorzeichen",
+            "textEn": "Like or unlike charge signs"
+          },
+          {
+            "id": "distance-change",
+            "textDe": "Geänderter Abstand mit zu prüfender 1/r²-Skalierung",
+            "textEn": "Changed separation with inverse-square scaling to be tested"
+          },
+          {
+            "id": "test-charge",
+            "textDe": "Positive, negative oder betragsmäßig veränderte Probeladung",
+            "textEn": "Positive, negative, or magnitude-changed test charge"
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "two-charge-force-change",
+            "taskDemandDe": "Für ruhende Ladungen unter denselben ausdrücklich festgelegten elektrostatischen Mediumsbedingungen mit passend gegebenem k: Zwei Punktladungen mit gegebenen Vorzeichen und Abstand werden zunächst berechnet; danach wird ein Vorzeichen umgekehrt und der Abstand verdoppelt. Sage Richtung und Faktoränderung vor der Rechnung voraus und bestimme anschließend beide Kraftvektoren.",
+            "taskDemandEn": "For stationary charges under the same explicitly specified electrostatic medium conditions, with an appropriate supplied k: Two point charges with given signs and separation are first calculated; then one sign is reversed and the separation is doubled. Predict direction and scale factor before calculating and then determine both force vectors.",
+            "expectedPerformanceDe": "Die lernende Person nutzt Beträge und Vorzeichen getrennt, zeichnet entgegengesetzte Wechselwirkungskräfte entlang der Verbindungslinie, erwartet den Faktor 1/4 beim doppelten Abstand und prüft Einheit sowie Plausibilität.",
+            "expectedPerformanceEn": "The learner handles magnitudes and signs separately, draws opposite interaction forces along the joining line, expects a factor of 1/4 at twice the separation, and checks units and plausibility.",
+            "understandingFocusDe": "Der Fall prüft das Coulomb-Gesetz als physikalische Vektorbeziehung statt als Einsetzschema.",
+            "understandingFocusEn": "The case assesses Coulomb’s law as a physical vector relation rather than a substitution recipe."
+          },
+          {
+            "id": "field-from-two-test-charges",
+            "taskDemandDe": "Für ruhende Ladungen unter denselben ausdrücklich festgelegten elektrostatischen Mediumsbedingungen mit passend gegebenem k: Am selben Ort werden nacheinander zwei hinreichend kleine Probeladungen unterschiedlichen Betrags und Vorzeichens eingesetzt; ihre Kräfte sind angegeben. Bestimme E aus beiden Messungen, erkläre die Richtungen und entscheide, ob die Daten zu demselben Quellenfeld passen.",
+            "taskDemandEn": "For stationary charges under the same explicitly specified electrostatic medium conditions, with an appropriate supplied k: At the same location, two sufficiently small test charges of different magnitude and sign are used in succession; their forces are supplied. Determine E from both measurements, explain the directions, and decide whether the data fit the same source field.",
+            "expectedPerformanceDe": "Die lernende Person teilt vektoriell beziehungsweise vorzeichenrichtig durch q_test, erhält dieselbe Feldstärke, erklärt die Richtungsumkehr der Kraft bei negativer Ladung und trennt Feldquelle von Probeladung.",
+            "expectedPerformanceEn": "The learner divides vectorially or with correct signs by q_test, obtains the same field strength, explains reversal of force for a negative charge, and distinguishes the field source from the test charge.",
+            "understandingFocusDe": "Der unabhängige Transfer macht E = F/q und Probeladungsunabhängigkeit direkt beobachtbar.",
+            "understandingFocusEn": "The independent transfer makes E = F/q and test-charge independence directly observable."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "0b4f2020-8486-5372-9cb9-6e59f698ac2d",
+      "reason": "Schalterbild und Alttext beziehen ±5 mA auf denselben 5-V-Kreis mit 1 kΩ und 1 mF. Bei umgekehrter Polung und getrennten Änderungen von R und C sind Vorzeichen, Anfangsbetrag und Zeitmaß aus Potenzialdifferenz und Ladungstransport neu zu begründen.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "modeling",
+        "expectations": [
+          {
+            "id": "independent-review-a-understanding",
+            "essentialUnderstandingDe": "Die Stromstärke beschreibt den Ladungstransport pro Zeit durch einen festgelegten Leiterquerschnitt. Im RC-Kreis bestimmen Bezugssinn und Ladezustand die Stromrichtung, der Widerstand bei gegebener Anfangsspannung den Anfangsstrom und die Zeitkonstante τ = RC den Maßstab des exponentiellen Lade- oder Entladeverlaufs.",
+            "essentialUnderstandingEn": "Current describes charge transfer per unit time through a specified conductor cross-section. In an RC circuit, the reference direction and state of charge determine the current direction, resistance determines the initial current for a given initial voltage, and the time constant τ = RC sets the scale of the exponential charging or discharging process.",
+            "observablePerformanceDe": "Die lernende Person kann für einen vorgegebenen RC-Kreis einen Bezugssinn festlegen, Stromrichtung und qualitative Verläufe von Strom und Kondensatorspannung beim Laden sowie Entladen vorhersagen und mit I = ΔQ/Δt sowie der Einheit und Bedeutung von RC begründen, wie getrennte Änderungen von R und C Anfangsstrom und Zeitverlauf beeinflussen.",
+            "observablePerformanceEn": "For a given RC circuit, the learner can define a reference direction, predict the current direction and qualitative current and capacitor-voltage curves during charging and discharging, and use I = ΔQ/Δt together with the unit and meaning of RC to justify how separate changes in R and C affect the initial current and time course."
+          },
+          {
+            "id": "independent-review-b-understanding",
+            "essentialUnderstandingDe": "Die lernende Person versteht Stromstärke als Ladungstransport pro Zeit, die Stromrichtung aus der jeweiligen Potenzialdifferenz und den abklingenden Strom beim Laden und Entladen; sie versteht, dass der Widerstand bei gleicher Anfangsspannung den Anfangsstrom und das Produkt RC die charakteristische Zeit bestimmt.",
+            "essentialUnderstandingEn": "The learner understands current as charge transfer per unit time, the current direction from the relevant potential difference, and the decaying current during charging and discharging; they understand that resistance sets the initial current for the same initial voltage and that the product RC sets the characteristic time.",
+            "observablePerformanceDe": "An einem vorgegebenen RC-Kreis kennzeichnet die lernende Person selbstständig die konventionelle Stromrichtung für Lade- und Entladevorgang, skizziert und erläutert den qualitativen Stromverlauf und begründet die Auswirkungen von Änderungen an R oder C auf Anfangsstrom und Zeitmaßstab.",
+            "observablePerformanceEn": "For a given RC circuit, the learner independently marks the conventional current direction for charging and discharging, sketches and explains the qualitative current curve, and justifies the effects of changes in R or C on the initial current and time scale."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "independent-review-a-understanding",
+            "independent-review-b-understanding"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "changed-physical-condition",
+            "textDe": "Mindestens eine relevante Größe, Geometrie, Rand- oder Anfangsbedingung wird gegenüber dem Ausgangsfall verändert.",
+            "textEn": "At least one relevant quantity, geometry, boundary condition, or initial condition is changed from the original case."
+          },
+          {
+            "id": "changed-evidence-representation",
+            "textDe": "Die fachliche Information liegt in einer anderen geeigneten Darstellung vor, etwa als Diagramm, Datensatz, Skizze, Formel, Simulation oder belegte Quelle.",
+            "textEn": "The scientific information is supplied in another suitable representation, such as a diagram, data set, sketch, formula, simulation, or evidenced source."
+          },
+          {
+            "id": "model-validity-boundary",
+            "textDe": "Ein Fall erfüllt die idealisierenden Annahmen, der andere enthält eine benannte Nichtidealität oder Informationsgrenze.",
+            "textEn": "One case satisfies the idealizing assumptions, while the other contains a stated non-ideality or information limit."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "fresh-independent-case-a",
+            "taskDemandDe": "Bei einer unabhängig vorgelegten Schaltung mit umgekehrter Polung oder geändertem Widerstand beziehungsweise geänderter Kapazität kann die lernende Person die neuen Richtungen und Kurven vorhersagen, sie mit dem Ausgangsfall vergleichen und scheinbar widersprüchliche Änderungen von Anfangsstrom und Ladezeit erklären.",
+            "taskDemandEn": "For an independently presented circuit with reversed polarity or a changed resistance or capacitance, the learner can predict the new directions and curves, compare them with the original case, and explain apparently conflicting changes in initial current and charging time.",
+            "expectedPerformanceDe": "Die lernende Person kann für einen vorgegebenen RC-Kreis einen Bezugssinn festlegen, Stromrichtung und qualitative Verläufe von Strom und Kondensatorspannung beim Laden sowie Entladen vorhersagen und mit I = ΔQ/Δt sowie der Einheit und Bedeutung von RC begründen, wie getrennte Änderungen von R und C Anfangsstrom und Zeitverlauf beeinflussen.",
+            "expectedPerformanceEn": "For a given RC circuit, the learner can define a reference direction, predict the current direction and qualitative current and capacitor-voltage curves during charging and discharging, and use I = ΔQ/Δt together with the unit and meaning of RC to justify how separate changes in R and C affect the initial current and time course.",
+            "understandingFocusDe": "Die Stromstärke beschreibt den Ladungstransport pro Zeit durch einen festgelegten Leiterquerschnitt. Im RC-Kreis bestimmen Bezugssinn und Ladezustand die Stromrichtung, der Widerstand bei gegebener Anfangsspannung den Anfangsstrom und die Zeitkonstante τ = RC den Maßstab des exponentiellen Lade- oder Entladeverlaufs.",
+            "understandingFocusEn": "Current describes charge transfer per unit time through a specified conductor cross-section. In an RC circuit, the reference direction and state of charge determine the current direction, resistance determines the initial current for a given initial voltage, and the time constant τ = RC sets the scale of the exponential charging or discharging process."
+          },
+          {
+            "id": "fresh-independent-case-b",
+            "taskDemandDe": "Bei einem frisch vorgelegten RC-Kreis mit umgekehrter Anfangspolarität und veränderten Werten von R oder C sagt die lernende Person Stromrichtung, relativen Anfangsstrom und Lade- oder Entladedauer voraus und begründet alle drei Vorhersagen mit Ladungstransport und RC-Zeitmaßstab.",
+            "taskDemandEn": "For a newly presented RC circuit with reversed initial polarity and changed R or C, the learner predicts the current direction, relative initial current, and charging or discharging duration and justifies all three predictions using charge transfer and the RC time scale.",
+            "expectedPerformanceDe": "An einem vorgegebenen RC-Kreis kennzeichnet die lernende Person selbstständig die konventionelle Stromrichtung für Lade- und Entladevorgang, skizziert und erläutert den qualitativen Stromverlauf und begründet die Auswirkungen von Änderungen an R oder C auf Anfangsstrom und Zeitmaßstab.",
+            "expectedPerformanceEn": "For a given RC circuit, the learner independently marks the conventional current direction for charging and discharging, sketches and explains the qualitative current curve, and justifies the effects of changes in R or C on the initial current and time scale.",
+            "understandingFocusDe": "Die lernende Person versteht Stromstärke als Ladungstransport pro Zeit, die Stromrichtung aus der jeweiligen Potenzialdifferenz und den abklingenden Strom beim Laden und Entladen; sie versteht, dass der Widerstand bei gleicher Anfangsspannung den Anfangsstrom und das Produkt RC die charakteristische Zeit bestimmt.",
+            "understandingFocusEn": "The learner understands current as charge transfer per unit time, the current direction from the relevant potential difference, and the decaying current during charging and discharging; they understand that resistance sets the initial current for the same initial voltage and that the product RC sets the characteristic time."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "d02438ba-0cc9-5993-831e-5e44d35e32c4",
+      "reason": "Bild und Alttext verorten μ und B am Drehpunkt, mit getrennten Skalen und 60° Zwischenwinkel. Für 30° und 90° sind Betrag, Drehsinn und Translationskraft selbst zu beurteilen; die Störung der Parallel- und Antiparallellage verlangt eine eigene Stabilitäts- und Dämpfungsbegründung.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "procedure",
+        "expectations": [
+          {
+            "id": "dipole-torque",
+            "essentialUnderstandingDe": "Für einen magnetischen Dipol im homogenen Feld gilt τ = μ × B und |τ| = μB sin α; μ zeigt beim Stabmagneten von Süd nach Nord.",
+            "essentialUnderstandingEn": "For a magnetic dipole in a uniform field, τ = μ × B and |τ| = μB sin α; for a bar magnet, μ points from south to north.",
+            "observablePerformanceDe": "Die Person identifiziert den Winkel zwischen μ und B, berechnet Drehmomentbeträge mit Einheiten und gibt den Drehsinn an.",
+            "observablePerformanceEn": "The learner identifies the angle between μ and B, calculates torque magnitudes with units, and states rotational sense."
+          },
+          {
+            "id": "alignment-stability",
+            "essentialUnderstandingDe": "Parallel- und Antiparallellage haben beide Drehmoment null, aber unterschiedliche Stabilität; ein ruhiges Einschwingen in Feldrichtung setzt Energieabgabe voraus.",
+            "essentialUnderstandingEn": "Parallel and antiparallel orientations both have zero torque but different stability; settling at rest along the field requires energy dissipation.",
+            "observablePerformanceDe": "Die Person begründet die Rückstell- oder wegdrehende Wirkung einer kleinen Störung und unterscheidet Drehwirkung von einer Translationskraft im homogenen Feld.",
+            "observablePerformanceEn": "The learner explains restoring or destabilizing action after a small disturbance and distinguishes torque from translational force in a uniform field."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "dipole-torque",
+            "alignment-stability"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "angle-and-sense",
+            "textDe": "Dipolwinkel einschließlich der beiden Nullmomentlagen verändern.",
+            "textEn": "Vary dipole angle, including both zero-torque orientations."
+          },
+          {
+            "id": "damping",
+            "textDe": "Dämpfungsfreies Schwingen mit gedämpftem Einschwingen vergleichen.",
+            "textEn": "Compare undamped oscillation with damped settling."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "dipole-at-angle",
+            "taskDemandDe": "Ein idealer Dipol besitzt μ = 0,12 A m² und liegt in einem homogenen Feld B = 0,050 T unter 30° zur Feldrichtung. Bestimme Drehmomentbetrag und Drehsinn und vergleiche mit 90°. Erkläre, ob das homogene Feld eine resultierende Translationskraft liefert.",
+            "taskDemandEn": "An ideal dipole has μ = 0.12 A m² and lies at 30° to a uniform field B = 0.050 T. Determine torque magnitude and rotational sense and compare with 90°. Explain whether the uniform field produces net translational force.",
+            "expectedPerformanceDe": "Die Person erhält 0,0030 N m und bei 90° 0,0060 N m; der Drehsinn verkleinert zunächst den Winkel zu B. Für den idealen Dipol im homogenen Feld ist die resultierende Translationskraft null, obwohl ein Drehmoment wirkt.",
+            "expectedPerformanceEn": "The learner obtains 0.0030 N m and 0.0060 N m at 90°; torque initially reduces the angle to B. Net translational force on the ideal dipole in a uniform field is zero even though torque acts.",
+            "understandingFocusDe": "Kräftepaar und Winkel bestimmen die Drehwirkung, nicht einen Zug entlang des Feldes.",
+            "understandingFocusEn": "A force couple and orientation determine torque, not a pull along the field."
+          },
+          {
+            "id": "zero-torque-two-alignments",
+            "taskDemandDe": "Zwei sonst gleiche Magnetnadeln stehen zunächst genau parallel beziehungsweise antiparallel zu einem homogenen Feld. Jede erhält eine kleine Winkelstörung. Begründe ihre unterschiedliche Reaktion und den Einfluss schwacher Dämpfung.",
+            "taskDemandEn": "Two otherwise identical magnetic needles initially point exactly parallel and antiparallel to a uniform field. Each receives a small angular disturbance. Explain their different responses and the effect of weak damping.",
+            "expectedPerformanceDe": "Die Person erkennt beide Anfangsmomente als null. Die parallele Lage wirkt rückstellend, die antiparallele wegtreibend. Ohne Dämpfung muss die Nadel nicht zur Ruhe kommen; mit Dämpfung kann sie sich in der stabilen parallelen Lage einpendeln.",
+            "expectedPerformanceEn": "The learner identifies both initial torques as zero. The parallel position is restoring and the antiparallel one destabilizing. Without damping the needle need not come to rest; with damping it can settle in the stable parallel orientation.",
+            "understandingFocusDe": "Nullmoment allein unterscheidet stabile und instabile Orientierung nicht.",
+            "understandingFocusEn": "Zero torque alone does not distinguish stable from unstable orientation."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "ac4ba260-6086-5fcc-bea2-c06f1425a1cc",
+      "reason": "Polzeichen der Platten und hervorgehobene Spule zeigen zum Viertel- und Halbperiodenzeitpunkt die im Alttext bezeichneten Zustände. Ein Start mit maximalem Strom und neue L-, C- oder Energiewerte erfordern eigene Vorhersagen zu Phase, Zeitskala und Amplitude sowie zur Wirkung von Verlusten.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "modeling",
+        "expectations": [
+          {
+            "id": "independent-review-a-understanding",
+            "essentialUnderstandingDe": "Im idealen LC-Schwingkreis tauschen das elektrische Feld des Kondensators und das magnetische Feld der Spule periodisch Energie aus. Ladung beziehungsweise Kondensatorspannung und Stromstärke sind phasenverschoben; Periodendauer, Frequenz und die jeweiligen Amplituden beschreiben denselben zeitlichen Vorgang, während reale Verluste das Idealmodell begrenzen.",
+            "essentialUnderstandingEn": "In an ideal LC circuit, the capacitor's electric field and the inductor's magnetic field exchange energy periodically. Charge or capacitor voltage and current are phase shifted; period, frequency, and the respective amplitudes describe the same time-dependent process, while real losses limit the ideal model.",
+            "observablePerformanceDe": "Die lernende Person ordnet in einem LC-Schaltbild Kondensator und Spule ihren Feldenergien zu, konstruiert oder deutet zueinander passende Zeitdiagramme von Ladung, Stromstärke und Energie, bestimmt Periodendauer und Frequenz aus der Darstellung und erklärt Energieerhaltung und Phasenlage qualitativ.",
+            "observablePerformanceEn": "In an LC circuit diagram, the learner associates the capacitor and inductor with their field energies, constructs or interprets mutually consistent time graphs of charge, current, and energy, determines period and frequency from the representation, and qualitatively explains energy conservation and phase relation."
+          },
+          {
+            "id": "independent-review-b-understanding",
+            "essentialUnderstandingDe": "Im idealisierten LC-Schwingkreis wechseln sich Ladung beziehungsweise Spannung am Kondensator und Strom in der Spule periodisch ab. Dabei wird Energie zwischen elektrischem Feld des Kondensators und magnetischem Feld der Spule umgewandelt; im verlustfreien Modell bleibt die Gesamtenergie erhalten, während Periodendauer, Frequenz und Amplituden den Verlauf kennzeichnen.",
+            "essentialUnderstandingEn": "In an idealized LC circuit, capacitor charge or voltage and inductor current vary periodically. Energy is exchanged between the capacitor's electric field and the inductor's magnetic field; in the lossless model total energy is conserved, while period, frequency, and amplitudes characterize the evolution.",
+            "observablePerformanceDe": "Die lernende Person ordnet für einen vorgegebenen LC-Kreis qualitative Zeitdiagramme von Ladung, Strom und den beiden Energieformen einander zu, kennzeichnet Periodendauer, Frequenz und Amplituden und erklärt an markanten Zeitpunkten Richtung und Ursache der Energieumwandlung.",
+            "observablePerformanceEn": "For a given LC circuit, the learner coordinates qualitative time graphs of charge, current, and the two energy forms, identifies period, frequency, and amplitudes, and explains the direction and cause of energy conversion at characteristic times."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "independent-review-a-understanding",
+            "independent-review-b-understanding"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "changed-physical-condition",
+            "textDe": "Mindestens eine relevante Größe, Geometrie, Rand- oder Anfangsbedingung wird gegenüber dem Ausgangsfall verändert.",
+            "textEn": "At least one relevant quantity, geometry, boundary condition, or initial condition is changed from the original case."
+          },
+          {
+            "id": "changed-evidence-representation",
+            "textDe": "Die fachliche Information liegt in einer anderen geeigneten Darstellung vor, etwa als Diagramm, Datensatz, Skizze, Formel, Simulation oder belegte Quelle.",
+            "textEn": "The scientific information is supplied in another suitable representation, such as a diagram, data set, sketch, formula, simulation, or evidenced source."
+          },
+          {
+            "id": "model-validity-boundary",
+            "textDe": "Ein Fall erfüllt die idealisierenden Annahmen, der andere enthält eine benannte Nichtidealität oder Informationsgrenze.",
+            "textEn": "One case satisfies the idealizing assumptions, while the other contains a stated non-ideality or information limit."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "fresh-independent-case-a",
+            "taskDemandDe": "Beginnt ein neuer idealisierter Fall statt mit geladenem Kondensator mit maximalem Spulenstrom oder mit veränderten Bauteilwerten, sagt die lernende Person die verschobene Abfolge der Energieformen sowie die qualitative Änderung der Schwingungszeitskala voraus und kennzeichnet bei Dämpfung die Modellgrenze.",
+            "taskDemandEn": "If a new idealized case starts with maximum inductor current rather than a charged capacitor, or uses changed component values, the learner predicts the shifted sequence of energy forms and the qualitative change in oscillation time scale and identifies damping as a model limitation.",
+            "expectedPerformanceDe": "Die lernende Person ordnet in einem LC-Schaltbild Kondensator und Spule ihren Feldenergien zu, konstruiert oder deutet zueinander passende Zeitdiagramme von Ladung, Stromstärke und Energie, bestimmt Periodendauer und Frequenz aus der Darstellung und erklärt Energieerhaltung und Phasenlage qualitativ.",
+            "expectedPerformanceEn": "In an LC circuit diagram, the learner associates the capacitor and inductor with their field energies, constructs or interprets mutually consistent time graphs of charge, current, and energy, determines period and frequency from the representation, and qualitatively explains energy conservation and phase relation.",
+            "understandingFocusDe": "Im idealen LC-Schwingkreis tauschen das elektrische Feld des Kondensators und das magnetische Feld der Spule periodisch Energie aus. Ladung beziehungsweise Kondensatorspannung und Stromstärke sind phasenverschoben; Periodendauer, Frequenz und die jeweiligen Amplituden beschreiben denselben zeitlichen Vorgang, während reale Verluste das Idealmodell begrenzen.",
+            "understandingFocusEn": "In an ideal LC circuit, the capacitor's electric field and the inductor's magnetic field exchange energy periodically. Charge or capacitor voltage and current are phase shifted; period, frequency, and the respective amplitudes describe the same time-dependent process, while real losses limit the ideal model."
+          },
+          {
+            "id": "fresh-independent-case-b",
+            "taskDemandDe": "Für einen neuen LC-Kreis mit veränderter Induktivität, Kapazität oder Anfangsenergie sagt die lernende Person qualitativ voraus, wie sich Zeitskala, Amplituden und Energieaustausch ändern, und kennzeichnet bei ergänzten Verlusten ausdrücklich die Grenze des idealen Erhaltungsmodells.",
+            "taskDemandEn": "For a new LC circuit with changed inductance, capacitance, or initial energy, the learner qualitatively predicts changes in time scale, amplitudes, and energy exchange and, if losses are introduced, explicitly identifies the limit of the ideal conservation model.",
+            "expectedPerformanceDe": "Die lernende Person ordnet für einen vorgegebenen LC-Kreis qualitative Zeitdiagramme von Ladung, Strom und den beiden Energieformen einander zu, kennzeichnet Periodendauer, Frequenz und Amplituden und erklärt an markanten Zeitpunkten Richtung und Ursache der Energieumwandlung.",
+            "expectedPerformanceEn": "For a given LC circuit, the learner coordinates qualitative time graphs of charge, current, and the two energy forms, identifies period, frequency, and amplitudes, and explains the direction and cause of energy conversion at characteristic times.",
+            "understandingFocusDe": "Im idealisierten LC-Schwingkreis wechseln sich Ladung beziehungsweise Spannung am Kondensator und Strom in der Spule periodisch ab. Dabei wird Energie zwischen elektrischem Feld des Kondensators und magnetischem Feld der Spule umgewandelt; im verlustfreien Modell bleibt die Gesamtenergie erhalten, während Periodendauer, Frequenz und Amplituden den Verlauf kennzeichnen.",
+            "understandingFocusEn": "In an idealized LC circuit, capacitor charge or voltage and inductor current vary periodically. Energy is exchanged between the capacitor's electric field and the inductor's magnetic field; in the lossless model total energy is conserved, while period, frequency, and amplitudes characterize the evolution."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "2622bef1-bdbc-504e-b468-b600b2ca3ed8",
+      "reason": "Die Kreise um die positive Quelle zeigen wie im Alttext 12, 6 und 3 V, bei A und B also 6 V Differenz. Beide Fälle verlangen das selbstständige Konstruieren neuer Äquipotentiallinien und die Unterscheidung zwischen gemeinsamer Nullpunktverschiebung und geänderter Feldgeometrie.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "representation",
+        "expectations": [
+          {
+            "id": "independent-review-a-understanding",
+            "essentialUnderstandingDe": "Das elektrische Potenzial ist eine skalare, vom gewählten Nullpunkt abhängige Größe; physikalisch messbare Spannungen sind Potenzialdifferenzen und bleiben bei einer gemeinsamen Verschiebung des Nullpunkts unverändert. Äquipotentiallinien verbinden gleiche Potenziale, stehen lokal senkrecht zu elektrischen Feldlinien und ihre räumliche Dichte bildet den Betrag des Potenzialgefälles ab.",
+            "essentialUnderstandingEn": "Electric potential is a scalar quantity that depends on the chosen zero; physically measurable voltages are potential differences and remain unchanged when the zero is shifted uniformly. Equipotential lines connect equal potentials, are locally perpendicular to electric field lines, and their spatial density represents the magnitude of the potential gradient.",
+            "observablePerformanceDe": "Die lernende Person bestimmt in einem vorgegebenen Feld Potenziale relativ zu einem benannten Nullpunkt, berechnet Spannungen mit korrektem Vorzeichen und Einheit, konstruiert passende Äquipotentiallinien und nutzt deren Verlauf und Abstand, um Feldrichtung und Änderungen der Feldstärke zu begründen.",
+            "observablePerformanceEn": "In a given field, the learner determines potentials relative to a stated zero, calculates voltages with the correct sign and unit, constructs suitable equipotential lines, and uses their course and spacing to justify field direction and changes in field strength."
+          },
+          {
+            "id": "independent-review-b-understanding",
+            "essentialUnderstandingDe": "Das elektrische Potenzial ist eine skalare, nur relativ zu einem festgelegten Nullpunkt bestimmte Größe; eine Spannung ist die Differenz zweier Potenziale. Äquipotentiallinien verbinden Punkte gleichen Potenzials und koordinieren die räumliche Potenzialdarstellung mit dem elektrischen Feld.",
+            "essentialUnderstandingEn": "Electric potential is a scalar quantity defined only relative to a specified zero, and a voltage is the difference between two potentials. Equipotential lines connect points of equal potential and coordinate the spatial potential representation with the electric field.",
+            "observablePerformanceDe": "Die lernende Person bestimmt in einem vorgegebenen Feld Potenziale und Potenzialdifferenzen mit konsistenter Vorzeichenkonvention, konstruiert passende Äquipotentiallinien und erklärt anhand der Darstellung, in welcher Richtung und wie stark sich das Potenzial räumlich ändert.",
+            "observablePerformanceEn": "In a given field, the learner determines potentials and potential differences using a consistent sign convention, constructs suitable equipotential lines, and uses the representation to explain the direction and magnitude of spatial potential change."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "independent-review-a-understanding",
+            "independent-review-b-understanding"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "changed-physical-condition",
+            "textDe": "Mindestens eine relevante Größe, Geometrie, Rand- oder Anfangsbedingung wird gegenüber dem Ausgangsfall verändert.",
+            "textEn": "At least one relevant quantity, geometry, boundary condition, or initial condition is changed from the original case."
+          },
+          {
+            "id": "changed-evidence-representation",
+            "textDe": "Die fachliche Information liegt in einer anderen geeigneten Darstellung vor, etwa als Diagramm, Datensatz, Skizze, Formel, Simulation oder belegte Quelle.",
+            "textEn": "The scientific information is supplied in another suitable representation, such as a diagram, data set, sketch, formula, simulation, or evidenced source."
+          },
+          {
+            "id": "model-validity-boundary",
+            "textDe": "Ein Fall erfüllt die idealisierenden Annahmen, der andere enthält eine benannte Nichtidealität oder Informationsgrenze.",
+            "textEn": "One case satisfies the idealizing assumptions, while the other contains a stated non-ideality or information limit."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "fresh-independent-case-a",
+            "taskDemandDe": "In einem neuen Feld mit anderer Geometrie oder einem verschobenen Potenzialnullpunkt konstruiert und deutet die lernende Person die Äquipotentialdarstellung erneut und erklärt, welche Punktpotenziale sich ändern und warum Spannungen sowie das dargestellte Feld gleich bleiben oder sich geometriebedingt ändern.",
+            "taskDemandEn": "In a new field with a different geometry or a shifted zero of potential, the learner reconstructs and interprets the equipotential representation and explains which point potentials change and why voltages and the represented field remain the same or change because of the geometry.",
+            "expectedPerformanceDe": "Die lernende Person bestimmt in einem vorgegebenen Feld Potenziale relativ zu einem benannten Nullpunkt, berechnet Spannungen mit korrektem Vorzeichen und Einheit, konstruiert passende Äquipotentiallinien und nutzt deren Verlauf und Abstand, um Feldrichtung und Änderungen der Feldstärke zu begründen.",
+            "expectedPerformanceEn": "In a given field, the learner determines potentials relative to a stated zero, calculates voltages with the correct sign and unit, constructs suitable equipotential lines, and uses their course and spacing to justify field direction and changes in field strength.",
+            "understandingFocusDe": "Das elektrische Potenzial ist eine skalare, vom gewählten Nullpunkt abhängige Größe; physikalisch messbare Spannungen sind Potenzialdifferenzen und bleiben bei einer gemeinsamen Verschiebung des Nullpunkts unverändert. Äquipotentiallinien verbinden gleiche Potenziale, stehen lokal senkrecht zu elektrischen Feldlinien und ihre räumliche Dichte bildet den Betrag des Potenzialgefälles ab.",
+            "understandingFocusEn": "Electric potential is a scalar quantity that depends on the chosen zero; physically measurable voltages are potential differences and remain unchanged when the zero is shifted uniformly. Equipotential lines connect equal potentials, are locally perpendicular to electric field lines, and their spatial density represents the magnitude of the potential gradient."
+          },
+          {
+            "id": "fresh-independent-case-b",
+            "taskDemandDe": "Für eine neue Ladungs- oder Elektrodenanordnung beziehungsweise einen verschobenen Potenzialnullpunkt konstruiert die lernende Person die Potenzialdarstellung neu und begründet, welche absoluten Potenzialwerte sich ändern und warum die messbaren Spannungen unverändert bleiben oder sich aufgrund der Geometrie ändern.",
+            "taskDemandEn": "For a new charge or electrode arrangement, or for a shifted zero of potential, the learner reconstructs the potential representation and explains which absolute potential values change and why measurable voltages either remain unchanged or change because of the geometry.",
+            "expectedPerformanceDe": "Die lernende Person bestimmt in einem vorgegebenen Feld Potenziale und Potenzialdifferenzen mit konsistenter Vorzeichenkonvention, konstruiert passende Äquipotentiallinien und erklärt anhand der Darstellung, in welcher Richtung und wie stark sich das Potenzial räumlich ändert.",
+            "expectedPerformanceEn": "In a given field, the learner determines potentials and potential differences using a consistent sign convention, constructs suitable equipotential lines, and uses the representation to explain the direction and magnitude of spatial potential change.",
+            "understandingFocusDe": "Das elektrische Potenzial ist eine skalare, nur relativ zu einem festgelegten Nullpunkt bestimmte Größe; eine Spannung ist die Differenz zweier Potenziale. Äquipotentiallinien verbinden Punkte gleichen Potenzials und koordinieren die räumliche Potenzialdarstellung mit dem elektrischen Feld.",
+            "understandingFocusEn": "Electric potential is a scalar quantity defined only relative to a specified zero, and a voltage is the difference between two potentials. Equipotential lines connect points of equal potential and coordinate the spatial potential representation with the electric field."
+          }
+        ]
+      }
+    }
+  ]
+}
