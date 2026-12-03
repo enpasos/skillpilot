@@ -366,8 +366,7 @@ try {
     }
 
     if (expected.width === 1024) {
-      await page.getByRole('button', { name: 'Champion-Registrierung / Verwaltung', exact: true }).click()
-      assert(await page.getByRole('button', { name: 'Mit GitHub verbinden', exact: true }).isVisible(), 'optional Champion registration retains its existing GitHub connection')
+      assert(await page.getByRole('button', { name: 'Mit GitHub verbinden', exact: true }).isVisible(), 'the Champion roles keep their GitHub connection, visible without opening anything')
       await page.getByRole('button', { name: 'EN', exact: true }).click()
       await page.getByRole('heading', { name: 'Improve curricula together', exact: true }).waitFor()
       assert(await feedback.getByText('Public goal feedback does not require a GitHub account or Champion registration.', { exact: true }).count() === 1, 'English copy preserves the public-feedback boundary')
@@ -390,4 +389,5 @@ try {
 }
 
 await import('./testCurriculumChampionTrialUi')
-console.log('curricula quality layout and champion trial UI tests passed')
+await import('./testChampionRoleManagementUi')
+console.log('curricula quality layout, champion trial and champion role management UI tests passed')

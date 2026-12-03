@@ -152,6 +152,40 @@ class MitOcwFrontierWalkthroughTest {
      * Since 30 November 2026 the linear algebra course is a learning unit of its own: the start offers
      * exactly its opening, and after it the openings of U0 and of the three parts.
      */
+    /**
+     * The learning start presets automated QA. Of the university offers only this course reaches
+     * it, by its unit gates; the others are experimental (Product Owner, 3 December 2026).
+     */
+    @Test
+    void linearAlgebraIsMachineCheckedAndTheOtherUniversityOffersAreExperimental() {
+        GitHubStatsService github = mock(GitHubStatsService.class);
+        when(github.getStats(any())).thenReturn(new GitHubStatsService.GitHubStats(0, 0));
+        CurriculaService curricula = new CurriculaService(
+                landscapeService,
+                masteryRepository,
+                learnerRepository,
+                mock(com.skillpilot.backend.repository.CurriculumChampionRepository.class),
+                github,
+                learnerService,
+                mock(CompositionViewService.class),
+                objectMapper,
+                new RepositoryCurriculumQualitySnapshotProvider(objectMapper));
+
+        var statusById = curricula.getSnapshot().curricula().stream()
+                .filter(curriculum -> curriculum.qualityStatus() != null)
+                .collect(Collectors.toMap(curriculum -> curriculum.curriculumId(), curriculum -> curriculum.qualityStatus()));
+
+        assertThat(landscapeService.getById(LINEAR_ALGEBRA_CURRICULUM_ID).getLearningUnitCoverage()).isEqualTo("complete");
+        assertThat(statusById).containsEntry(LINEAR_ALGEBRA_CURRICULUM_ID, "machine_qa");
+        assertThat(statusById).containsEntry(MIT_OCW_FOUNDATIONS_CURRICULUM_ID, "experimental");
+        // Every university offer but the course: the degree programmes carry no machine QA either.
+        assertThat(landscapeService.getBaseCurricula(false).stream()
+                .filter(summary -> summary.getTitle().startsWith("Bachelor ") || summary.getTitle().startsWith("Master "))
+                .map(LandscapeSummary::getCurriculumId))
+                .isNotEmpty()
+                .allSatisfy(id -> assertThat(statusById).containsEntry(id, "experimental"));
+    }
+
     @Test
     void linearAlgebraStartsAtTheCourseOpeningAndThenOffersTheOpeningsOfItsParts() {
         learner.setSelectedCurriculum(LINEAR_ALGEBRA_CURRICULUM_ID);

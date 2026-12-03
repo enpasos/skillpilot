@@ -1,6 +1,7 @@
 import { isUnitMaterialSource } from '../unitLearningMaterial'
 import type { StagePlan, StagePlanStructureBinding, StagePlanUnit } from '../stagePlan'
 import type { UiGoal } from '../../goalTypes'
+import type { MapPracticeMaterial } from '../../components/learningUnitMap/types'
 import type { GoalPlacement, ProgramUnit } from '../../landscapeTypes'
 import { isCompositionStructureNode } from '../treeProjectionRuntime'
 import { declaresEveryAtomInOneLearningUnit, deriveLearningUnitHierarchy } from '../learningUnitHierarchy'
@@ -157,8 +158,11 @@ function completeViewUnitLandscapeIds(goalIndexAll?: ReadonlyMap<string, UiGoal>
     }
   }
   if (!views.size) return ids
+  const placedBelow = new Set([...goalIndexAll.values()].flatMap(goal => goal.contains ?? []))
   for (const [view, landscapeId] of views) {
-    const roots = [...goalIndexAll.values()].filter(goal => goal.landscapeId === landscapeId && goal.tags?.includes('root')).map(goal => goal.id)
+    // The roots of the tree: the root goals and every other goal the view places at its top level.
+    const roots = [...goalIndexAll.values()].filter(goal => goal.landscapeId === landscapeId && (goal.tags?.includes('root')
+      || (!placedBelow.has(goal.id) && viewId(goal) === view))).map(goal => goal.id)
     const projection = projectViewLearningUnits({ goals: goalIndexAll, roots, viewId: view, isOrientation: isOrientationGoal,
       childrenOf: id => (goalIndexAll.get(id)?.contains ?? []).filter(child => goalIndexAll.has(child)),
       isTarget: goal => !goal.preparationSource && !goal.personalCurriculumProjection?.presentationOnly })
@@ -203,6 +207,8 @@ export interface LearnerUnitMapPreviewInput {
   language?: 'de' | 'en'
   /** Bound views use only indexed plan structures as units; unbound views retain their compatibility sections. */
   stagePlanContext?: LearnerStagePlanMapContext
+  /** The learning materials that bind a section (default: those of the build). */
+  materials?: readonly MapPracticeMaterial[]
 }
 
 export interface LearnerUnitMapPreview {
@@ -251,10 +257,12 @@ export function resolveLearnerStagePlanContext(goals: ReadonlyMap<string, UiGoal
 }
 
 /**
- * Units of the preview, top down (concept §10.1): the sections of the learner's
- * Land views stand in for plan units. Step 1 makes the outermost sections below
- * a subject root units; each further step adds the sections directly inside.
- * Subject roots and canonical clusters are never units here.
+ * Units of the map, top down (concept §10.1). Since 3 December 2026 every section of a view that holds a
+ * regular target is a learning unit, in every subject and view format: it keeps its focus ID, carries no
+ * stand-in mark, starts at its own opening (if it has one) and its board draws the order of `boardOrder.ts`.
+ * A selected stage plan, the provisional stage table and the Hesse compatibility records keep their shared
+ * identities. Step 1 makes the outermost sections below a subject root units; each further step adds the
+ * sections directly inside. Subject roots and canonical clusters are never units here.
  */
 export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, requestedStep?: number): LearnerUnitMapPreview {
   const { rootGoals, goalIndexAll, visibleGoalIds, visibleChildrenByParent, landscapeSources = [], language = 'de' } = input
@@ -276,12 +284,12 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
   const sectionSubjects = new Set(UNIT_MAP_PREVIEW_SUBJECT_IDS)
   const courses = declaredUnitCourseIds(landscapeSources, goalIndexAll)
   const subjects = new Set([...UNIT_MAP_PREVIEW_SUBJECT_IDS, ...courses])
-  // Learning units declared on view nodes (view format 1.4), read through the one projection of the unit
-  // validator. They are units in any subject; the sections around them keep their present role.
-  const { units: viewUnits, grouping: viewGrouping } = declaredViewUnitsOf(input)
+  // The learning units of the view sections, read through the one projection of the unit validator. They are
+  // units in any subject; a declared one (view format 1.4) also keeps its key against the shared identities.
+  const materials = input.materials ?? UNIT_MAP_LEARNING_MATERIALS
+  const viewUnits = viewUnitsOf(input, materials)
+  const declaredViewUnit = (id: string) => viewUnits.get(id)?.declaration ? viewUnits.get(id) : undefined
   const isSection = (goal: UiGoal | undefined): goal is UiGoal => !!goal && isCompositionStructureNode(goal)
-    // An undeclared node inside a declared unit only groups: its goals stand on the unit's board.
-    && !viewGrouping.has(goal.id)
     // A single-stage projection may expose its actual stage as a root. Its
     // explicit identity still belongs to the shared stage calendar; a subject
     // root or an unknown structure never gains a unit from its title or tag.
@@ -320,30 +328,50 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
   const hesseCompatibility = deriveReviewedHesseCompatibilityIdentities(goalIndexAll, visibleGoalIds, language)
   for (const [id] of hesseCompatibility) if (planBoundViewIds.has(viewId(goalIndexAll.get(id)!))) hesseCompatibility.delete(id)
 
-  for (const id of viewUnits.keys()) if (!declaredUnits.has(id)) hesseCompatibility.delete(id)
+  for (const id of viewUnits.keys()) if (declaredViewUnit(id) && !declaredUnits.has(id)) hesseCompatibility.delete(id)
   const keyOf = (goal: UiGoal) => {
     const declared = declaredUnits.get(goal.id)
     if (declared && stagePlanContext) return `plan:${stagePlanContext.plan.planId}:${declared.id}`
-    if (viewUnits.has(goal.id)) return `${goal.landscapeId}:${viewId(goal)}:${viewNodeId(goal)}`
+    if (declaredViewUnit(goal.id)) return `${goal.landscapeId}:${viewId(goal)}:${viewNodeId(goal)}`
     const compatibility = hesseCompatibility.get(goal.id)
     if (compatibility) return compatibility.key
     const nodeId = viewNodeId(goal)!
-    return stageByViewNodeId.get(nodeId)?.key ?? `${goal.landscapeId}:${viewId(goal)}:${nodeId}`
+    const stage = sectionSubjects.has(goal.landscapeId ?? '') && !planBoundViewIds.has(viewId(goal)) ? stageByViewNodeId.get(nodeId) : undefined
+    return stage?.key ?? `${goal.landscapeId}:${viewId(goal)}:${nodeId}`
   }
+  // Identities in this precedence: a selected plan's unit, a declared view unit, the provisional stage table, the
+  // Hesse compatibility records, then the section's own unit. A section without any regular target is no unit
+  // by the rule and keeps the stand-in mark. A section that a learning material binds keeps the material's board
+  // (its opening and guided study order, unchanged).
   const units = new Map<string, LearnerMapUnitIdentity>()
+  const sectionUnits = new Map<string, ProjectedViewUnit>()
   for (const [id, depth] of depthOf) {
     if (depth > step) continue
     const goal = goalIndexAll.get(id)!
     const declared = declaredUnits.get(id)
-    const viewUnit = declared ? undefined : viewUnits.get(id)
-    const stage = planBoundViewIds.has(viewId(goal)) || viewUnit ? undefined : stageByViewNodeId.get(viewNodeId(goal)!)
+    const declaredView = declared ? undefined : declaredViewUnit(id)
+    // The stage table joins the two preview subjects only.
+    const stage = planBoundViewIds.has(viewId(goal)) || declaredView || !sectionSubjects.has(goal.landscapeId ?? '') ? undefined
+      : stageByViewNodeId.get(viewNodeId(goal)!)
+    const material = materials.some(item => isUnitMaterialSource(item, goal))
+    const viewUnit = declared || stage || (!declaredView && hesseCompatibility.has(id)) || (!declaredView && material) ? undefined : viewUnits.get(id)
+    if (viewUnit) sectionUnits.set(id, viewUnit)
     units.set(id, declared ? { key: keyOf(goal), label: language === 'en' ? declared.labelEn ?? declared.label : declared.label }
       : viewUnit ? { key: keyOf(goal), ...(language === 'en' && viewUnit.labelEn ? { label: viewUnit.labelEn } : {}), boardOrder: true,
         ...(viewUnit.openingGoalId !== undefined ? { openingGoalId: viewUnit.openingGoalId } : {}),
-        ...(viewUnit.childUnitIds.length ? { childUnitKeys: viewUnit.childUnitIds.map(child => `${goal.landscapeId}:${viewId(goal)}:${child}`) } : {}) }
+        ...(viewUnit.declaration ? {} : { presentsSingleGoalDirectly: true as const }) }
       : stage ? { key: stage.key, label: stage.label[language] }
-        : hesseCompatibility.has(id) ? { key: keyOf(goal), label: hesseCompatibility.get(id)!.label } : { key: keyOf(goal),
-          ...(UNIT_MAP_LEARNING_MATERIALS.some(material => isUnitMaterialSource(material, goal)) ? {} : { presentationGroup: true }) })
+        : hesseCompatibility.has(id) ? { key: keyOf(goal), label: hesseCompatibility.get(id)!.label }
+          : { key: keyOf(goal), ...(material ? {} : { presentationGroup: true }) })
+  }
+  // A section unit names its child units by the keys they have in this map.
+  const goalIdOfUnit = new Map([...viewUnits.values()].map(unit => [`${unit.viewId}\u0000${unit.id}`, unit.goalId]))
+  for (const [id, viewUnit] of sectionUnits) {
+    const childUnitKeys = viewUnit.childUnitIds.flatMap(child => {
+      const identity = units.get(goalIdOfUnit.get(`${viewUnit.viewId}\u0000${child}`) ?? '')
+      return identity ? [identity.key] : []
+    })
+    if (childUnitKeys.length) units.set(id, { ...units.get(id)!, childUnitKeys })
   }
   const keys = new Set([...units.values()].map(identity => identity.key))
   const after: LearnerMapUnitOrder[] = []
@@ -388,14 +416,17 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
       }
       continue
     }
-    // Without a childOrder only neighbouring stand-ins keep the legacy display chain; a declared unit gains no order from it.
+    // Without a childOrder neighbouring sections keep the legacy display chain where their parent's board draws no
+    // modelled order (the subject root, a shared stage or calendar identity, a board with a cycle); a declared unit
+    // gains no order from it.
+    const board = units.get(parent)?.boardOrder ? units.get(parent)!.key : undefined
     for (let index = 1; index < unboundSections.length; index++) {
       const previous = unboundSections[index - 1], current = unboundSections[index]
-      if (viewUnits.has(previous) || viewUnits.has(current)) continue
+      if (declaredViewUnit(previous) || declaredViewUnit(current)) continue
       const left = hesseCompatibility.get(previous), right = hesseCompatibility.get(current)
       if (left && right && left.calendar === right.calendar) continue
       const before = units.get(previous)!.key, unit = units.get(current)!.key
-      if (unit !== before) after.push({ unit, after: before })
+      if (unit !== before) after.push({ unit, after: before, ...(board !== undefined ? { legacyOn: board } : {}) })
     }
   }
 
@@ -436,25 +467,27 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
 }
 
 /**
- * The learning units declared on the view nodes of the learner's tree (view format 1.4), by the goal ID of
- * their node, from the projection the unit validator reads. A preparation placed in the tree is no target.
+ * The learning units of the view sections in the learner's tree (every section with a regular target), by the
+ * goal ID of their node, from the projection the unit validator reads. A preparation placed in the tree is no
+ * target; a learning material binds the opening of its section.
  */
-function declaredViewUnitsOf(input: Pick<LearnerUnitMapPreviewInput, 'goalIndexAll' | 'visibleGoalIds' | 'visibleChildrenByParent' | 'rootGoals'>,
-): { units: Map<string, ProjectedViewUnit>; grouping: Set<string> } {
+function viewUnitsOf(input: Pick<LearnerUnitMapPreviewInput, 'goalIndexAll' | 'visibleGoalIds' | 'visibleChildrenByParent' | 'rootGoals'>,
+  materials: readonly MapPracticeMaterial[]): Map<string, ProjectedViewUnit> {
   const units = new Map<string, ProjectedViewUnit>()
-  const grouping = new Set<string>()
   const viewIds = new Set<string>()
-  for (const goal of input.goalIndexAll.values()) if (viewLearningUnitOf(goal) && input.visibleGoalIds.has(goal.id)) viewIds.add(viewId(goal))
-  if (!viewIds.size) return { units, grouping }
+  for (const goal of input.goalIndexAll.values()) {
+    if (isCompositionStructureNode(goal) && viewId(goal) && input.visibleGoalIds.has(goal.id)) viewIds.add(viewId(goal))
+  }
+  if (!viewIds.size) return units
   const childrenOf = (id: string) => (input.visibleChildrenByParent.get(id) ?? []).filter(child => input.visibleGoalIds.has(child))
   for (const view of [...viewIds].sort()) {
     const projection = projectViewLearningUnits({ goals: input.goalIndexAll, childrenOf, roots: input.rootGoals.map(goal => goal.id),
       isOrientation: isOrientationGoal, viewId: view,
-      isTarget: goal => !goal.preparationSource && !goal.personalCurriculumProjection?.presentationOnly })
+      isTarget: goal => !goal.preparationSource && !goal.personalCurriculumProjection?.presentationOnly,
+      materialOpening: goal => materials.find(material => isUnitMaterialSource(material, goal))?.unit.orientationGoalId })
     for (const unit of projection.units) units.set(unit.goalId, unit)
-    for (const id of projection.groupingGoalIds) grouping.add(id)
   }
-  return { units, grouping }
+  return units
 }
 
 export type LearnerUnitMapViewInput = LearnerUnitMapPreviewInput & {

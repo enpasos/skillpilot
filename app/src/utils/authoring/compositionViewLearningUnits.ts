@@ -1,9 +1,11 @@
 // SPDX-License-Identifier: Apache-2.0
 /**
- * Source side of learning units declared on structure nodes of a view (composition view 1.4).
- * A structure node becomes a unit through one object, `learningUnit: { promise, promiseEn, revision }`;
- * the view root states `learningUnitCoverage`. Everything else (label, parent unit, sibling order,
- * own goals, opening) is read from the view, see `compositionViewUnits.ts`.
+ * Source side of learning units in views. Since 3 December 2026 every structure node that holds a
+ * regular target is a learning unit, in every view format; in format 1.4 a node may carry one object,
+ * `learningUnit: { promise, promiseEn, revision }`, which only adds authored facts, and the view root
+ * may state `learningUnitCoverage`, which readers check against the derived value. Everything else
+ * (label, parent unit, sibling order, own goals, opening) is read from the view, see
+ * `compositionViewUnits.ts`.
  */
 import { projectCompositionChildOrder, readCompositionChildOrder, type CompositionView, type CompositionViewNode } from './compositionViewAuthoring'
 
@@ -30,37 +32,37 @@ export function readViewLearningUnit(node: unknown): ViewLearningUnitDeclaration
   return { promise: String(promise ?? ''), promiseEn: String(promiseEn ?? ''), revision: String(revision ?? '') }
 }
 
-/** Metadata a projected structure goal carries for the readers of declared units. */
 /**
- * Metadata a projected structure goal carries for the readers of declared units: the view's coverage
- * statement on every structure node of a view that states it, and on a declared node its declaration,
- * its English label and its authored first child (the opening is the first child as authored, which a
- * projected tree may not show when it is a preparation).
+ * Metadata a projected structure goal carries for the readers of its unit: the view's coverage
+ * statement on every structure node of a view that states it; on every section its English label,
+ * its authored first child (the opening is the first child as authored, which a projected tree may
+ * not show when it is a preparation) and its preparation places where it has any; on a node with a
+ * `learningUnit` object its declaration.
  */
 export function readViewLearningUnitMetadata(view: CompositionView, node: CompositionViewNode): Record<string, unknown> {
   const coverage = view.learningUnitCoverage
   const extension = view.viewFormatVersion === VIEW_UNITS_FORMAT_VERSION && isRecord(node.extension) && typeof node.extension.id === 'string'
     ? { compositionExtensionId: node.extension.id } : {}
   const statement = { ...(coverage === 'partial' || coverage === 'complete' ? { compositionLearningUnitCoverage: coverage } : {}), ...extension }
-  const declaration = readViewLearningUnit(node)
-  if (!declaration) return statement
   const first = Array.isArray(node.children) ? node.children[0] : undefined
+  const preparations = unitPreparations(node)
+  const declaration = readViewLearningUnit(node)
   return {
-    compositionLearningUnit: declaration,
+    ...(declaration ? { compositionLearningUnit: declaration } : {}),
     ...(typeof node.labelEn === 'string' ? { compositionLabelEn: node.labelEn } : {}),
     ...statement,
     compositionFirstChild: authoredChild(first),
-    compositionPreparationGoalIds: unitPreparations(node),
+    ...(declaration || preparations.length ? { compositionPreparationGoalIds: preparations } : {}),
   }
 }
 
-/** The preparation places of a declared node: prerequisite-only goal entries with acquisitionPlacement under it and under no deeper declared node. */
+/** The preparation places of a section: prerequisite-only goal entries with acquisitionPlacement under it and under no deeper section. */
 function unitPreparations(node: CompositionViewNode): string[] {
   const goals: string[] = []
   const visit = (children: unknown) => {
     for (const child of Array.isArray(children) ? children : []) {
       if (!isRecord(child)) continue
-      if (child.kind === 'structure') { if (!('learningUnit' in child)) visit(child.children) }
+      if (child.kind === 'structure') continue
       else if (child.kind === 'goalEntry' && child.projectionRole === 'prerequisiteOnly' && child.acquisitionPlacement === true
         && typeof child.goalId === 'string') goals.push(child.goalId)
     }
@@ -136,10 +138,9 @@ export function selectCompositionViewExtensions<V extends Record<string, unknown
 }
 
 /**
- * The preparation places of each declared node: prerequisite-only goal entries with
- * `acquisitionPlacement` under the node and under no deeper declared node. Such a goal stands on the
- * unit's board and counts there for cards and focus once the prerequisite closure takes it in; it is
- * no own goal of the unit.
+ * The preparation places of each section: prerequisite-only goal entries with `acquisitionPlacement`
+ * under the node and under no deeper section. Such a goal stands on the unit's board and counts there
+ * for cards and focus once the prerequisite closure takes it in; it is no own goal of the unit.
  */
 export function viewUnitPreparationPlacements(view: unknown): Map<string, string[]> {
   const placements = new Map<string, string[]>()
@@ -147,9 +148,9 @@ export function viewUnitPreparationPlacements(view: unknown): Map<string, string
     for (const node of Array.isArray(nodes) ? nodes : []) {
       if (!isRecord(node)) continue
       if (node.kind === 'structure') {
-        const declared = 'learningUnit' in node && typeof node.id === 'string' ? node.id : undefined
-        if (declared) placements.set(declared, placements.get(declared) ?? [])
-        visit(node.children, declared ?? unit)
+        const section = typeof node.id === 'string' ? node.id : undefined
+        if (section) placements.set(section, placements.get(section) ?? [])
+        visit(node.children, section ?? unit)
       } else if (unit && node.kind === 'goalEntry' && node.projectionRole === 'prerequisiteOnly'
         && node.acquisitionPlacement === true && typeof node.goalId === 'string') {
         placements.set(unit, [...placements.get(unit) ?? [], node.goalId])

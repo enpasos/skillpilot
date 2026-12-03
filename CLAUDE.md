@@ -42,6 +42,16 @@ learning sections. Removed: "Vorbereitung vervollständigen" with its preview,
 the "Aufgabenabdeckung" comparison and the exam wording; do not rebuild them.
 See the decision at the top of `AGENTS.md` and §10.2.
 
+**Quality status outside the maturity ladder (Product Owner, 3 December
+2026).** A curriculum the ladder M0–M7 does not cover is experimental, except
+a course built with units that states `learningUnitCoverage: "complete"`: its
+unit gates make it machine-checked (today Linear Algebra, the only university
+offer the preset of the learning start shows). Compatibility and legacy views
+get no judgement, and nothing does while no status can be read. Champion roles
+are shown and ended one at a time on the curricula page, a new role can take
+the learning record of an own role, and refusals carry a code of
+`ChampionRoleApi`. See `AGENTS.md` §7.5.
+
 **Card memorization (23 November 2026, issue #85).** Cards are not graph
 goals. A card enters the learner's box only when its understanding goals
 (card field `originGoalIds`) in the Personal Curriculum are passed or credited,
@@ -336,6 +346,29 @@ report and the backend (view loading, profile merge, `DeclaredCourseUnits`)
 read it; packages, the stage-plan tool and the view editor refuse it (decision
 2). No Hessian view declares units yet. See `AGENTS.md` §2.4 and
 `contracts/composition-view/v1.4/README.md`.
+
+**Every section of a view is a learning unit (Product Owner, 3 December
+2026).** Three phases: the structure first and fast for all subjects and
+Länder, then the worst blunders, then the level of the linear algebra course.
+In a view of any format every `structure` node with a regular target below it
+is a unit, without any view entry; no file under `curricula/` changes. A
+`learningUnit` object only adds promise and revision; coverage is derived and
+a stated value checked; the opening is the own orientation goal as first child
+or the one a learning material binds, and a unit without one is valid. Only a
+target under two units is an error (level 1); board order, a unit without a
+task or above 8 goals, a task outside every unit with goals, family
+differences and merged views that disagree are level 2, and no opening,
+`LU-R1`, no English label, no promise and `LU-R3` level 3, never a refusal.
+`validate:learning-units` writes them to the git-ignored
+`tmp/learning-unit-findings/findings.json` with a table per subject; the map
+and tree draw each section's board by `boardOrder.ts` (a cycle keeps the old
+order) without the construction-site note; the backend reads the same rule
+and a section's focus ID is unchanged. Old package formats will export a view
+without units (decided, not built); goal book, packages, stage-plan
+materializer and view editor are unchanged. The image line ended with
+Mathematics batch M04. Removable, not removed: `PROVISIONAL_STAGE_PLAN_UNITS`,
+the Hesse compatibility records, the refusal of a viewed course. See the
+decision at the top of `AGENTS.md` and §2.4.
 
 **Course units on their catalog cluster (Product Owner, 1 December 2026).**
 A course unit is declared on its catalog cluster by a `learningUnit` object

@@ -1,8 +1,10 @@
 // SPDX-License-Identifier: Apache-2.0
 /**
  * Report, not a gate: the order of a board (Graph Definition §11.5, rule E2) applied to the learner
- * map of the Gymnasium views of Mathematics and Physics. The maps of the Gymnasium keep their present
- * arrows; this report says what the rule would change on each board and where a board breaks it:
+ * map of the Gymnasium views of Mathematics and Physics. The boards that do not draw the rule yet (a
+ * stage, a Hessian calendar identity, a section a learning material binds, a board with a cycle) keep
+ * their present arrows; this report says what the rule would change on each of them and where a board
+ * breaks it:
  *
  *   implied   drawn arrows that follow from a longer path of the board order (the rule would drop them)
  *   closing   steps of the closing rule that have no arrow today: a closing goal (an own goal of the board
@@ -13,8 +15,9 @@
  *
  * Usage: npm --prefix app run report:board-order -- [--views=<file prefix>] [--detail]
  * The prefix selects view files by name (default `de-he-`, the Hessian views; `--views=` reads all).
- * Boards of learning units declared on view nodes (view format 1.4) draw the rule already and are gated by
- * `validate:learning-units` (LU-E2); they leave the report and are only counted.
+ * Boards that draw the rule already (since 3 December 2026 every section of a view that holds a target, and
+ * every unit declared on a view node) are measured by `validate:learning-units` (LU-E2, a level 2 finding);
+ * they leave the report and are only counted.
  */
 import { readFileSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
@@ -126,7 +129,7 @@ for (const [subject, canonicalPath] of Object.entries(subjects)) {
     }
     total.views++
     console.log(`${subject}/${file}: boards ${view.boards} (with units ${view.boardsWithUnits}, declaring an order ${view.boardsDeclaringOrder}`
-      + `${view.declaredBoards ? `; ${view.declaredBoards} declared, gated` : ''}), `
+      + `${view.declaredBoards ? `; ${view.declaredBoards} drawing the rule` : ''}), `
       + `arrows drawn ${view.drawn}, modelled ${view.modelled}, implied ${view.implied}, closing steps without an arrow ${view.added}, boards with a cycle ${view.cycleBoards}, `
       + `backward ${view.backward}, uncovered demand (E3) ${view.uncovered}, redundant order (E4) ${view.redundant}`)
   }
@@ -135,7 +138,7 @@ for (const [subject, canonicalPath] of Object.entries(subjects)) {
 console.log()
 for (const [subject, total] of Object.entries(totals)) {
   console.log(`${subject}: ${total.views} views, ${total.boards} boards (${total.boardsWithUnits} with units, ${total.boardsDeclaringOrder} declaring an order`
-    + `${total.declaredBoards ? `; ${total.declaredBoards} boards of declared units, gated` : ''}); `
+    + `${total.declaredBoards ? `; ${total.declaredBoards} boards drawing the rule` : ''}); `
     + `${total.drawn} arrows drawn, ${total.implied} implied, ${total.added} steps of the closing rule without an arrow, ${total.boardsChanged} boards would change; `
     + `${total.cycleBoards} board(s) with a cycle, ${total.backward} backward arrow(s), ${total.uncovered} uncovered demand(s) (E3), ${total.redundant} redundant order step(s) (E4)`)
 }
@@ -143,4 +146,4 @@ for (const [group, lines] of [...distinct].sort(([left], [right]) => left < righ
   console.log(`\n${group}: ${lines.size} distinct, ${[...lines.values()].reduce((sum, count) => sum + count, 0)} occurrences`)
   if (detail) for (const [line, count] of [...lines].sort(([left], [right]) => left < right ? -1 : 1)) console.log(`  ${count}x ${line}`)
 }
-console.log('\nReport only: no arrow of a Gymnasium map changes, and no finding fails a check.')
+console.log('\nReport only: the boards listed keep their arrows, and no finding fails a check.')

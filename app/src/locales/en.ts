@@ -374,40 +374,6 @@ export const en = {
                 }
             ]
         },
-        registration: {
-            title: "Champion Registration & Management",
-            description: "Choose a curriculum to register as a champion, or manage your existing championships.",
-            curriculumLabel: "Curriculum",
-            skillpilotLabel: "SkillPilot ID",
-            skillpilotPlaceholder: "Your SkillPilot ID",
-            githubLabel: "GitHub ID",
-            githubPlaceholder: "Your GitHub Handle",
-            publicNote: "GitHub ID is required and publicly visible. SkillPilot ID will be masked.",
-            scopeLabel: "Scope / Subject",
-            entireCurriculum: "Entire Curriculum",
-            connectPrompt: "To register as a champion, you need a GitHub ID and a SkillPilot ID.",
-            createGithub: "No GitHub account? Create one here.",
-            noSkillpilotId: "No SkillPilot ID? Create one on the Start Page.",
-            generateId: "Generate ID",
-            generated: "ID generated",
-            toggleShow: "Champion Registration / Management",
-            toggleHide: "Hide Section",
-            submit: "Register",
-            submitting: "Registering...",
-            success: "Thanks for championing this curriculum!",
-            validation: {
-                skillpilotChecking: "Checking SkillPilot ID...",
-                skillpilotValid: "SkillPilot ID verified.",
-                githubValid: "GitHub ID verified."
-            },
-            errors: {
-                required: "Please fill in all fields.",
-                failed: "Registration failed.",
-                invalidGithub: "Invalid GitHub ID.",
-                unknownSkillpilot: "SkillPilot ID not found.",
-                validationRequired: "Please validate SkillPilot and GitHub IDs before registering."
-            }
-        },
         directory: {
             title: "Curriculum Directory",
             description: "Browse the available curricula and their progress snapshots.",

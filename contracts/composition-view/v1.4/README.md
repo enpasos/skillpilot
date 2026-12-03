@@ -10,6 +10,12 @@ Format 1.4 is [format 1.3](../v1.3/README.md) plus two fields. A structure node 
 
 `learningUnitCoverage` (`"partial"` or `"complete"`) is a required root field. `electionGroups` stays required and may be empty. Either new field in a lower format is refused. The units belong to the view's course; the goals stay shared in the canonical catalog. [Schema](composition-view.schema.json)
 
+## Note of 3 December 2026: every section is a unit
+
+Since the Product Owner's decision of 3 December 2026, every `structure` node that holds a regular target below it is a learning unit, in every view format (1.0 to 1.4) and without any field. Its id, label, parent (the nearest section above), order and own goals are read as the table below reads them for a declared node, with "declared" read as "section". A `learningUnit` object only adds authored facts (promise, revision). `learningUnitCoverage` is derived: a stated value is checked, a missing one is computed. The opening is the unit's own orientation goal as first child, or the one a learning material binds; a unit without an opening is valid.
+
+Rule 3 (one place) stays an error. Rule 1 (connected) holds by construction, since a section above a unit has the unit's targets below it. Rules 2 and 4 are no longer load errors of a view: a missing opening is a level 3 finding, a family that places a shared goal or section differently and merged views that disagree are level 2 findings. `validate:composition-views` and `validate:learning-units` report them as levels and write them to `tmp/learning-unit-findings/findings.json`; see `AGENTS.md`, the decision of 3 December 2026. The rest of this README describes format 1.4 as built on 30 November 2026; the schema is unchanged.
+
 ## What is read from the view
 
 Nothing is stored twice. The rest of the unit is read from the view, as the Linear Algebra course reads it from `programUnits`:
@@ -41,7 +47,7 @@ Units are read after the learner's extension choice. An extension may be a unit,
 | Reader | Format 1.4 |
 |---|---|
 | Unit validator, `validate:composition-views` | Accept, with the rules above. |
-| Cockpit projection, learner map, goal tree, `report:board-order` | Accept. A declared node keeps its map entry, loses the stand-in mark, gets its opening and draws the order of its board (`app/src/utils/boardOrder.ts`). Undeclared sections stay stand-ins. Declared boards leave the board-order report. |
+| Cockpit projection, learner map, goal tree, `report:board-order` | Accept. A declared node keeps its map entry, loses the stand-in mark, gets its opening and draws the order of its board (`app/src/utils/boardOrder.ts`). Declared boards leave the board-order report. Since 3 December 2026 every section with a target does the same; a board whose order has a cycle keeps its earlier order. |
 | Backend views and profile merge | Accept. Loading checks rules 1, 3 and 4, and rule 2 under every stored choice where the catalog's orientation goals are known (the repository backend), with the roles of goal entries and canonical subtrees as in the TypeScript projection. The merge keeps a declared unit once, with its id; where one profile makes it an extension and the other a regular part, it is regular. Every merged or selected view is checked again. |
 | Backend unit access | Accept. Openings, the card step, the focus through the guided descent and the coach's unit introduction read the learner's filtered view through the same path as course units (`DeclaredCourseUnits`); a learning material of the same node cannot name another opening. |
 | Goal book | Refuses a partial view as before (`GBU-001`). |

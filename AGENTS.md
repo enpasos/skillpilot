@@ -19,6 +19,86 @@ complete the assignment and, if desired, start eligible voluntary study.
 A required Cockpit handoff is a product gap even if it occurs only once.
 See the [learning workflow](docs/concept/runtime-workflows/learning-workflow.md#sec-learning-workflow).
 
+## Product decision of 3 December 2026: every section of a view is a learning unit
+
+On **3 December 2026** the Product Owner ordered the conversion to learning
+units in three phases: first the structure, fast, for all subjects and all
+Länder; then the worst blunders; then the level of the linear algebra course.
+Opening, English label, closing tasks and equality inside a Land family are
+measured levels from now on, no longer conditions for being a unit. Phase 1 is
+built:
+
+- **The rule.** In a composition view of any format, every `structure` node
+  that holds a regular target below it is a learning unit of the view's
+  course. Its id, label, parent (the nearest section above), sibling order and
+  own goals (the targets under it and under no deeper section) are read from
+  the view. Sections become units without any view entry, and no file under
+  `curricula/` changes. A `learningUnit` object (composition view 1.4) stays
+  valid and only adds authored facts (promise, revision).
+  `learningUnitCoverage` is derived: a stated value is checked, a missing one
+  is computed. A catalog cluster inside a section stays a grouping inside that
+  unit.
+- **Opening.** A unit's opening is its own orientation goal when that goal is
+  its first child, or the one a learning material binds
+  (`curricula/unit-learning-materials.json`, the pilot E.1 to E.3). A unit
+  without an opening is a valid unit; nothing waits for an opening that does
+  not exist.
+- **Levels.** Level 1 (structure) is a hard error: a target under two units of
+  one view. Level 2 (the worst blunders, phase 2): the board order cannot be
+  built (`LU-E2`, E3, E4), a unit without a task, a unit above 8 goals, a task
+  outside every unit with goals, a Land family that places a shared goal or
+  section differently, merged views that disagree. Level 3 (the course level,
+  phase 3): no opening, `LU-R1`, no English label, no promise, `LU-R3`. No
+  reader refuses a view for a level 2 or 3 finding.
+- **Readers.** `validate:composition-views` and `validate:learning-units` stay
+  hard for level 1 and, unchanged, for the linear algebra course. For views,
+  `validate:learning-units` writes every level 2 and 3 finding to
+  `tmp/learning-unit-findings/findings.json` (git-ignored and not committed,
+  about 36 MB; no freshness gate) and prints a summary table per subject. The
+  learner map and goal tree show every section with a target as a unit: its
+  board draws the order of `app/src/utils/boardOrder.ts`; a board whose order
+  has a cycle keeps its earlier order, and so do the boards a learning
+  material or a stage identity binds. An undeclared section that would
+  merely wrap one atomic goal stays a unit in the model, but the map and tree
+  present that goal directly, as the rule of 21 November 2026 asks. The map's
+  construction-site note is gone. The backend reads the
+  same rule; a section's focus ID stays `composition:<view>:structure:<node>`,
+  so no stored focus, plan section, card state or unit assignment changes its
+  ID.
+- **Packages.** Old package formats will export a view without its units
+  instead of refusing it (decided, not built; it amends decision 2 of
+  30 November 2026 once built). Until then the goal book, the packages, the
+  stage-plan materializer and the view editor are unchanged.
+- **Images.** The goal-image line ended with Mathematics batch M04.
+
+**Measured on 3 December 2026.** On the 289 views of Mathematics, Physics,
+Chemistry, Biology and Economics the projection reproduces the probe of that
+day: 14,120 sections with a goal below them (probe 14,172), 11,323 owning goals
+(11,351), no target under two units, 2,580 units above 8 goals (2,594). The
+differences come from the Cockpit's applicability filter (jurisdiction and
+course duration), which the probe did not apply, and from goals at the top
+level of a view, which lie outside every section. Over all 387 Gymnasium
+views: 17,643 units, 11,871 owning goals, 430 with an opening, 2,871 above 8
+goals, no level 1 finding, 85,988 level 2 and 135,494 level 3 findings. If
+every catalog cluster inside a section were its own unit, 602 of the 2,871
+oversized units would fall to 8 goals or fewer and 2,269 would remain; the
+clusters stay groupings in this package. The Cockpit projection is unchanged
+for every goal except that 18,775 section goals carry three more metadata
+fields (English label, first child, preparations). In the learner map,
+Mathematics keeps its 7,158 unit boards, 6,878 of which now draw their
+modelled order (6,902 were stand-ins before), and Physics its 3,122 (2,889);
+2,516 and 1,863 single-goal sections are still presented by their goal. 972
+of 29,763 sibling lists of the Mathematics tree and 148 of 13,069 in Physics
+change their order.
+
+**Removable after this package, not removed** (the Product Owner sees the list
+before anything is deleted): `PROVISIONAL_STAGE_PLAN_UNITS` and the Hesse
+compatibility records in
+`app/src/utils/learnerNavigation/learnerUnitMapPreview.ts`, the refusal of a
+course that comes through a view in `app/src/utils/learningUnitHierarchy.ts`,
+and the backend code that checked rules 2 and 4 as load errors (a view is no
+longer refused for them).
+
 ## Product decision of 3 December 2026: the learning focus replaces exam preparation
 
 On **3 December 2026** the Product Owner replaced the "preparation for an
@@ -1521,6 +1601,36 @@ declares units yet; before Mathematics declares units (P5) a lossless package
 transport is due, because the required curriculum job compiles every Mathematics
 view through package profile 1.3. The material-binding unit source stays until
 the Hessian Physics files move to 1.4 (B5).
+
+**Every section is a learning unit (Product Owner, 3 December 2026; see the
+decision at the top).** In a view of any format, every `structure` node with
+a regular target below it is a unit; the paragraph above holds for it with
+"declared node" read as "section", and a `learningUnit` object only adds the
+promise and revision. Own goals are the targets under the section and under
+no deeper section; a target at the top level of a view lies outside every
+unit, and a catalog cluster inside a section stays a grouping. Coverage is
+derived and a stated value is checked. The opening is the first child when it
+is the unit's own orientation goal, or the one a learning material binds; a
+unit without an opening is valid. Only a target under two units is an error
+(level 1); the board order, a unit without a task or above 8 goals, a task
+outside every unit with goals, family differences and merged views that
+disagree are level 2 findings; no opening, `LU-R1`, no English label, no
+promise and `LU-R3` are level 3. Family findings compare only facts both
+views carry, and only a Grundkurs and a Leistungskurs view of one Land and
+duration are merged (a stored GK+LK view is no merge partner). The projection
+is `projectViewLearningUnits` (`app/src/utils/compositionViewUnits.ts`); the
+scripts read it through `app/scripts/lib/viewLearningUnits.ts`, and
+`app/scripts/lib/viewUnitFindingsReport.ts` writes the report
+`tmp/learning-unit-findings/findings.json` (schema version 1: `subjects`,
+`views`, `oversizedUnits`, `configurations`, `findings` with the columns
+`level`, `rule`, `unitId`, `goalId`, `code`, `merged`). In the learner map the
+identity of a board is chosen in this order: a plan-bound unit, a declared
+view unit, the stage table (Mathematics and Physics), the Hessian calendar
+records, a section a learning material binds (its board as before), then
+every other section with a target (its board draws `boardOrder.ts`, or keeps
+the tree's order on a cycle). The shared fixture is
+`contracts/composition-view/v1.4/examples/units` (a view in format 1.2
+without any declaration, a unit without opening, a board with a cycle).
 
 **Guided unit entry, Product Owner decision of 22 November 2026.** Each
 pedagogical unit with assessments of its own has one atomic orientation goal.
@@ -3535,6 +3645,37 @@ only under the rules version the generator writes
 (`RepositoryCurriculumQualitySnapshotProvider.CURRENT_RULES_VERSION`, bound to
 the checked-in status file by a test): raise both together, otherwise every M7
 subject loses its public quality status.
+
+**Curricula outside the maturity ladder (Product Owner decision, 3 December
+2026).** The ladder M0–M7 covers the canonical Gymnasium subjects. A
+curriculum it does not cover is experimental. The exception is a course built
+with units whose landscape states `learningUnitCoverage: "complete"`: that
+statement puts it under the unit gates of CI, so it is machine-checked, and a
+Champion's progress in it is a running human trial as it is from M5 (a
+confirmed completion needs recorded findings, which such a course does not have
+yet). Today that is the Linear Algebra course; his words: of the university
+offers only Linear Algebra is good so far, and the preset must offer only it
+there. Compatibility and legacy views get no judgement, and no curriculum does
+while no quality status can be read at all (`CurriculaService.qualityStatus`,
+`heldByUnitGates`). This amends the sentences above: a curriculum without a
+status is now the rare case, and the category rule for it stays as the
+fallback. The preset of the learning start is unchanged, so "Sprachen &
+Weiterbildung" offers its experimental curricula one step lower and says so.
+
+**Champion roles are managed one at a time (3 December 2026).** The curricula
+page shows the roles of the signed-in GitHub account in one section ("Meine
+Champion-Rollen", `ChampionRoleManager`): each role with its scope, progress
+and trial, ended on its own (`POST /api/ui/curricula/champions/{id}/end`), and
+a role whose curriculum or scope no longer exists marked outdated. A new role
+is taken on in three steps (curriculum, scope, learning record); the learning
+record is the SkillPilot ID of the device, of an own role (`learnerFromRoleId`,
+resolved by the server, so the ID is never sent back to the browser) or
+another one. Every refusal carries a code of `ChampionRoleApi`, because error
+bodies have no message text in production. Ended roles stay as records: the
+public directory lists an ended role only for a confirmed trial, taking a role
+up again with the same learning record continues it, and with another one a
+new role begins. A role is only ever registered for the signed-in account;
+the route that took the account from the request body is removed.
 
 ---
 

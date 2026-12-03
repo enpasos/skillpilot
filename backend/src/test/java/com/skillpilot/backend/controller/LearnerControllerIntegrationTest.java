@@ -849,7 +849,7 @@ public class LearnerControllerIntegrationTest {
     }
 
     @Test
-    void deregisterChampionsEndsAllTopicRolesAndRetainsTheirRecords() {
+    void endingOneTopicRoleLeavesTheOtherRolesOfTheCurriculumActive() {
         CurriculumChampion first = new CurriculumChampion();
         first.setCurriculumId(HESSEN_GYMNASIUM_UPPER_ROOT_ID);
         first.setTopicId(CANONICAL_MATH_ROOT_ID);
@@ -870,17 +870,15 @@ public class LearnerControllerIntegrationTest {
 
         curriculumChampionRepository.saveAll(List.of(first, second, third));
 
-        curriculaService.deregisterChampions("enpasos", List.of(HESSEN_GYMNASIUM_UPPER_ROOT_ID));
+        curriculaService.endChampionRole("enpasos", first.getId());
 
-        assertThat(curriculumChampionRepository.findByGithubId("enpasos"))
-                .hasSize(2)
-                .allSatisfy(champion -> {
-                    assertThat(champion.getAssignmentEndedAt()).isNotNull();
-                    assertThat(champion.getTrialPausedAt()).isNotNull();
-                })
-                .extracting(CurriculumChampion::getTopicId)
-                .containsExactlyInAnyOrder(CANONICAL_MATH_ROOT_ID, CANONICAL_PHYSICS_ROOT_ID);
-        assertThat(curriculaService.getChampionsByGithubId("enpasos")).isEmpty();
+        CurriculumChampion ended = curriculumChampionRepository.findById(first.getId()).orElseThrow();
+        assertThat(ended.getAssignmentEndedAt()).isNotNull();
+        assertThat(ended.getTrialPausedAt()).isNotNull();
+        assertThat(curriculumChampionRepository.findByGithubId("enpasos")).hasSize(2);
+        assertThat(curriculaService.getChampionsByGithubId("enpasos"))
+                .extracting(profile -> profile.topicId())
+                .containsExactly(CANONICAL_PHYSICS_ROOT_ID);
         assertThat(curriculumChampionRepository.findByGithubId("other-user"))
                 .allSatisfy(champion -> {
                     assertThat(champion.getAssignmentEndedAt()).isNull();

@@ -18,9 +18,11 @@ interface Props {
   language: 'de' | 'en'
   onChanged: () => void | Promise<void>
   onAuthenticationRequired?: () => void | Promise<void>
+  /** Inside a role card the controls need no frame of their own. */
+  embedded?: boolean
 }
 
-export function CurriculumChampionTrialControls({ championId, trial, language, onChanged, onAuthenticationRequired }: Props) {
+export function CurriculumChampionTrialControls({ championId, trial, language, onChanged, onAuthenticationRequired, embedded = false }: Props) {
   const inFlight = useRef(false)
   const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
@@ -66,8 +68,10 @@ export function CurriculumChampionTrialControls({ championId, trial, language, o
   }
   const buttonClass = 'rounded-lg border border-border-color px-3 py-2 text-sm font-medium text-text-primary disabled:opacity-50 disabled:cursor-not-allowed'
   return (
-    <section aria-label={en ? 'Your curriculum trial' : 'Deine Curriculum-Erprobung'} className="rounded-xl border border-border-color bg-white/60 p-4 dark:bg-slate-900/40">
-      <h3 className="font-semibold text-text-primary">{trial.scopeLabel}</h3>
+    <section aria-label={en ? 'Your curriculum trial' : 'Deine Curriculum-Erprobung'} className={embedded ? '' : 'rounded-xl border border-border-color bg-white/60 p-4 dark:bg-slate-900/40'}>
+      {embedded
+        ? <h4 className="text-sm font-semibold text-text-primary">{en ? 'Trial' : 'Erprobung'}: {trial.scopeLabel}</h4>
+        : <h3 className="font-semibold text-text-primary">{trial.scopeLabel}</h3>}
       <p className="mt-1 text-sm text-text-primary">{states[trial.state]}{trial.scopeCoverage === 'partial' ? (en ? ' · limited scope' : ' · begrenzter Umfang') : ''}</p>
       <p className="mt-2 text-sm text-text-secondary">
         {en ? 'Content-bound practice evidence' : 'Inhaltsgebundene Praxisnachweise'}: {trial.practicedGoals} / {trial.requiredGoals}
@@ -76,8 +80,8 @@ export function CurriculumChampionTrialControls({ championId, trial, language, o
         ? 'These are the current evidence records for confirming completion of the trial. Existing learning progress is displayed separately.'
         : 'Dies sind die aktuellen Nachweise für den bestätigten Erprobungsabschluss. Dein vorhandener Lernfortschritt wird separat angezeigt.'}</p>
       {trial.state === 'not_started' && <p className="mt-2 text-sm text-text-secondary">{en
-        ? 'Starting confirms that you will test this scope in practice. Your current curriculum selection defines the scope; at least M5 is required.'
-        : 'Mit dem Beginn bestätigst du die praktische Erprobung dieses Umfangs. Deine aktuelle Curriculum-Auswahl legt den Umfang fest; mindestens M5 ist erforderlich.'}</p>}
+        ? 'Starting confirms that you will test this scope in practice. Your current curriculum selection defines the scope; the curriculum must have reached automated QA (M5, or a course built with units).'
+        : 'Mit dem Beginn bestätigst du die praktische Erprobung dieses Umfangs. Deine aktuelle Curriculum-Auswahl legt den Umfang fest; das Curriculum muss den Stand „Maschinelle QS“ erreicht haben (M5 oder ein Kurs mit Lerneinheiten).'}</p>}
       {trial.state === 'stale' && <p className="mt-2 text-sm text-text-secondary">{en
         ? 'The curriculum or its findings have changed. Current evidence and a new final confirmation are required; unchanged stations retain their evidence.'
         : 'Inhalte oder Befunde haben sich geändert. Aktuelle Nachweise und eine erneute Abschlussbestätigung sind nötig; Nachweise unveränderter Stationen bleiben erhalten.'}</p>}

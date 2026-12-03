@@ -285,17 +285,8 @@ try {
   await fillsWindow(page, 'desktop')
   await page.screenshot({ path: join(artifacts, '02-native-map-full-window.png') })
   assert.equal(await page.getByTestId('native-cockpit-map').getAttribute('data-map-view'), 'units')
-  // The construction-site note is a badge behind the dialog title; its detail is the tooltip, not a row of its own.
-  const notice = mapDialog(page).locator('.learner-learning-map-header [role="note"][data-testid="learner-map-construction-notice"]')
-  assert.equal(await notice.isVisible(), true)
-  assert.ok((await notice.innerText()).startsWith('noch Baustelle'), `visible construction-site badge: ${await notice.innerText()}`)
-  const noticeDetail = await notice.getAttribute('title') ?? ''
-  assert.ok(noticeDetail.includes('Einheiten und Lernziele statt der Gliederung') && noticeDetail.includes('Abschnitte des Lehrplans')
-    && noticeDetail.includes('Mathematik und Physik am Gymnasium')
-    && noticeDetail.includes('ein Kurs, in dem jedes Lernziel zu einer Einheit gehört, zeigt seine eigenen Einheiten')
-    && noticeDetail.includes('anderen Fächer findest du im Lernzielbaum'),
-  `construction-site detail: ${noticeDetail}`)
-  assert.equal(await page.locator('.lum-app [data-testid="learner-map-construction-notice"]').count(), 0, 'the map itself spends no row on the note')
+  // Every section of a view is a learning unit (3 December 2026): the map carries no construction-site note any more.
+  assert.equal(await page.getByTestId('learner-map-construction-notice').count(), 0, 'the map shows no construction-site note')
   const subjectFilter = page.getByTestId('learner-map-subject-filter')
   assert.deepEqual(await subjectFilter.getByRole('button').evaluateAll(buttons => buttons.map(button => [button.textContent, button.getAttribute('aria-pressed')])),
     [['Mathematik', 'true'], ['Physik', 'true']], 'the subject filter offers exactly the subjects present')
@@ -563,7 +554,6 @@ try {
     await m.page.keyboard.press('Enter')
     await mapDialog(m.page).waitFor()
     await scope(m.page, section.vectors)
-    await m.page.getByTestId('learner-map-construction-notice').waitFor()
     await fillsWindow(m.page, `${width}px`)
     await m.page.getByRole('button', { name: 'Diese Ebene einpassen', exact: true }).click()
     await node(m.page, id.foundation).focus()
