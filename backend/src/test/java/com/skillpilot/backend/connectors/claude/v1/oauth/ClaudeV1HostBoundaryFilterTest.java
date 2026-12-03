@@ -56,7 +56,7 @@ class ClaudeV1HostBoundaryFilterTest {
 
             @Override
             public String getServerName() {
-                return "mcp-claude-v1.skillpilot.com";
+                return "mcp-claude.skillpilot.com";
             }
 
             @Override

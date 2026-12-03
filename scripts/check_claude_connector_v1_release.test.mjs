@@ -16,7 +16,6 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   calculateCandidateContractSha256,
-  permanentEdgeTemplateErrors,
   validateClaudeDistributionClaimSafety,
   validateMcpAppCarousel,
   validateClaudeReleaseState,
@@ -49,7 +48,7 @@ test("retired Claude learner-binding and standalone-start surfaces stay absent",
   );
 
   const vhost = readFileSync(
-    resolve(repositoryRoot, "deploy/nginx/skillpilot-claude-connector-v1.conf"),
+    resolve(repositoryRoot, "deploy/nginx/skillpilot-claude-endpoint.conf"),
     "utf8",
   );
   assert.doesNotMatch(vhost, /location\s+(?:=|\^~)\s+\/connect\/?\s*\{/u);
@@ -507,45 +506,6 @@ test("lifecycle rejects a widened or missing Claude-v1-only unfreeze", () => {
   result = validateClaudeReleaseState(widened);
   assert.ok(result.errors.some((message) => message.includes("Claude-v1-only")));
 
-});
-
-test("the nginx templates of the permanent endpoint differ from the served ones by the host only", () => {
-  const servedHost = "mcp-claude-v1.skillpilot.com";
-  const permanentHost = "mcp-claude.skillpilot.com";
-  const pairs = [
-    ["deploy/nginx/skillpilot-claude-acme.conf", "deploy/nginx/skillpilot-claude-endpoint-acme.conf"],
-    ["deploy/nginx/skillpilot-claude-connector-v1.conf", "deploy/nginx/skillpilot-claude-endpoint.conf"],
-    ["deploy/nginx/skillpilot-claude-connector-v1-contained.conf",
-      "deploy/nginx/skillpilot-claude-endpoint-contained.conf"],
-  ].map(([served, permanent]) => ({
-    served,
-    permanent,
-    servedText: readFileSync(resolve(repositoryRoot, served), "utf8"),
-    permanentText: readFileSync(resolve(repositoryRoot, permanent), "utf8"),
-  }));
-  assert.deepEqual(permanentEdgeTemplateErrors({ servedHost, permanentHost, pairs }), []);
-  for (const { permanentText } of pairs) {
-    assert.ok(permanentText.includes(`server_name ${permanentHost};`));
-    assert.ok(!permanentText.includes(servedHost));
-  }
-
-  const widened = structuredClone(pairs);
-  widened[1].permanentText = widened[1].permanentText.replace(
-    "location / {\n        return 404;", "location / {\n        return 200;");
-  assert.notEqual(widened[1].permanentText, pairs[1].permanentText);
-  assert.deepEqual(permanentEdgeTemplateErrors({ servedHost, permanentHost, pairs: widened }), [
-    "deploy/nginx/skillpilot-claude-endpoint.conf must be deploy/nginx/skillpilot-claude-connector-v1.conf "
-      + "with the host mcp-claude.skillpilot.com and no other difference.",
-  ]);
-
-  const mixedHosts = structuredClone(pairs);
-  mixedHosts[1].permanentText = mixedHosts[1].permanentText.replace(
-    `proxy_set_header Host ${permanentHost};`, `proxy_set_header Host ${servedHost};`);
-  assert.equal(permanentEdgeTemplateErrors({ servedHost, permanentHost, pairs: mixedHosts }).length, 1);
-
-  // After the cutover the served host is the permanent one and nothing is compared.
-  assert.deepEqual(permanentEdgeTemplateErrors({
-    servedHost: permanentHost, permanentHost, pairs: widened }), []);
 });
 
 test("lifecycle keeps Claude on one endpoint and submits only the permanent one", () => {

@@ -172,7 +172,7 @@ test('Claude checkout retains release verification inputs without unrelated curr
     'scripts/claude_direct_install_beta_release.test.mjs',
     'scripts/check_claude_plugin_v1_release.mjs',
     'scripts/check_claude_connector_v1_release.mjs',
-    'deploy/nginx/skillpilot-claude-connector-v1.conf',
+    'deploy/nginx/skillpilot-claude-endpoint.conf',
     'docs/deploy/claude-connector-v1-user-guide.md',
     'scripts/generate_claude_plugin_publication.mjs',
     'scripts/deploy.sh',

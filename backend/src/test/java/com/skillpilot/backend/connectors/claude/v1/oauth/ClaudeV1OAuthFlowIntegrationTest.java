@@ -115,6 +115,20 @@ class ClaudeV1OAuthFlowIntegrationTest {
         assertThrows(BadOpaqueTokenException.class, () -> introspector.introspect("unknown"));
     }
 
+    /**
+     * The cutover to the permanent endpoint keeps no connection: an access token stored with the
+     * earlier host's MCP URL as its audience counts nowhere any more (AGENTS.md section 0.1,
+     * decision of 3 December 2026).
+     */
+    @Test
+    void aTokenIssuedForTheEarlierEndpointIsRejected() {
+        String earlier = issueToken(
+                appSubject,
+                Set.of(ClaudeV1Contract.SCOPE_READ),
+                "https://mcp-claude-v1.skillpilot.com/mcp");
+        assertThrows(BadOpaqueTokenException.class, () -> introspector.introspect(earlier));
+    }
+
     @Test
     void revokingAppTokenNeverRevokesOrExtendsLearningSession() {
         ClaudeV1TestFixtures.BoundLearner learner =

@@ -112,13 +112,13 @@ class ClaudeV1RuntimeValidationTest {
     @Test
     void publicIdentifiersMustBeHttpsAndMutuallyConsistent() {
         ClaudeV1Properties httpOrigin = validEnabledProperties();
-        httpOrigin.setPublicBaseUrl("http://mcp-claude-v1.skillpilot.com");
+        httpOrigin.setPublicBaseUrl("http://mcp-claude.skillpilot.com");
         assertFalse(ClaudeV1RuntimeValidation.inspect(httpOrigin, environmentWithBeta(false)).valid());
 
         // The resource identifier is compared verbatim against the token audience, so a mismatch
         // between origin and MCP URL must not start.
         ClaudeV1Properties mismatchedResource = validEnabledProperties();
-        mismatchedResource.setPublicMcpUrl("https://mcp-claude-v1.skillpilot.com/mcp/v1");
+        mismatchedResource.setPublicMcpUrl("https://mcp-claude.skillpilot.com/mcp/v1");
         var mismatch = ClaudeV1RuntimeValidation.inspect(mismatchedResource, environmentWithBeta(false));
         assertFalse(mismatch.valid());
         assertTrue(hasViolationContaining(mismatch, "publicMcpUrl"));

@@ -180,7 +180,7 @@ class CombinedProviderOAuthIsolationIntegrationTest {
     private HttpRequest.Builder request(String path) {
         var request = HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + path)).timeout(Duration.ofSeconds(15));
         if (path.startsWith(ClaudeV1Contract.INTERNAL_BASE_PATH)) {
-            request.header("X-Forwarded-Host", "mcp-claude-v1.skillpilot.com").header("X-Forwarded-Proto", "https");
+            request.header("X-Forwarded-Host", "mcp-claude.skillpilot.com").header("X-Forwarded-Proto", "https");
         }
         return request;
     }

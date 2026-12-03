@@ -42,7 +42,7 @@ test("synthetic strictly verifies recorded and generated publications during rol
       assert.equal(result.candidate.sha256, fixture.plugin.sha256);
       assert.ok(fixture.requested.some(({ url }) => url.endsWith(fixture.plugin.downloadUrl)));
       for (const { url } of fixture.requested) {
-        assert.ok(["https://skillpilot.com", "https://mcp-claude-v1.skillpilot.com"].includes(new URL(url).origin));
+        assert.ok(["https://skillpilot.com", "https://mcp-claude.skillpilot.com"].includes(new URL(url).origin));
       }
       assert.ok(fixture.requested.every(({ method }) => method === "GET"));
     });
@@ -236,7 +236,7 @@ test("synthetic requires the exact MCP challenge without extra parameters", asyn
             status: 401,
             headers: {
               "www-authenticate":
-                'Bearer realm="unexpected", resource_metadata="https://mcp-claude-v1.skillpilot.com/.well-known/oauth-protected-resource/mcp"',
+                'Bearer realm="unexpected", resource_metadata="https://mcp-claude.skillpilot.com/.well-known/oauth-protected-resource/mcp"',
             },
           }),
         },
@@ -310,7 +310,7 @@ test("synthetic requires the deployed bilingual Claude privacy notice", async ()
     verifyClaudeSupportSynthetic({
       fetchImpl: fixtureFetch({
         overrides: {
-          "https://mcp-claude-v1.skillpilot.com/privacy": htmlResponse(),
+          "https://mcp-claude.skillpilot.com/privacy": htmlResponse(),
         },
       }),
       verifyPublication: async () => candidate,
@@ -448,7 +448,7 @@ function fixtureFetch({ requested = [], overrides = {} } = {}) {
       case "/legal":
         return htmlResponse();
       case "/privacy":
-        return url.origin === "https://mcp-claude-v1.skillpilot.com"
+        return url.origin === "https://mcp-claude.skillpilot.com"
           ? connectorPrivacyHtmlResponse()
           : htmlResponse();
       case "/actuator/health/readiness":
@@ -462,7 +462,7 @@ function fixtureFetch({ requested = [], overrides = {} } = {}) {
           status: 401,
           headers: {
             "www-authenticate":
-              'Bearer resource_metadata="https://mcp-claude-v1.skillpilot.com/.well-known/oauth-protected-resource/mcp"',
+              'Bearer resource_metadata="https://mcp-claude.skillpilot.com/.well-known/oauth-protected-resource/mcp"',
           },
         });
       default:
@@ -512,8 +512,8 @@ function actuatorResponse(body) {
 function validProtectedResourceMetadata() {
   return {
     bearer_methods_supported: ["header"],
-    authorization_servers: ["https://mcp-claude-v1.skillpilot.com"],
-    resource: "https://mcp-claude-v1.skillpilot.com/mcp",
+    authorization_servers: ["https://mcp-claude.skillpilot.com"],
+    resource: "https://mcp-claude.skillpilot.com/mcp",
     scopes_supported: ["skillpilot.read", "skillpilot.write"],
     resource_documentation:
       "https://enpasos.github.io/skillpilot/deploy/claude-connector-v1-user-guide/",
@@ -522,11 +522,11 @@ function validProtectedResourceMetadata() {
 
 function validAuthorizationMetadata() {
   return {
-    issuer: "https://mcp-claude-v1.skillpilot.com",
+    issuer: "https://mcp-claude.skillpilot.com",
     authorization_endpoint:
-      "https://mcp-claude-v1.skillpilot.com/oauth2/authorize",
-    token_endpoint: "https://mcp-claude-v1.skillpilot.com/oauth2/token",
-    revocation_endpoint: "https://mcp-claude-v1.skillpilot.com/oauth2/revoke",
+      "https://mcp-claude.skillpilot.com/oauth2/authorize",
+    token_endpoint: "https://mcp-claude.skillpilot.com/oauth2/token",
+    revocation_endpoint: "https://mcp-claude.skillpilot.com/oauth2/revoke",
     scopes_supported: ["skillpilot.read", "skillpilot.write", "offline_access"],
     response_types_supported: ["code"],
     grant_types_supported: ["authorization_code", "refresh_token"],

@@ -188,29 +188,29 @@ esac
         self.assertFalse(any(c.startswith("post-git:") for c in commands))
 
     def test_an_incoming_state_whose_claude_host_is_not_served_leaves_the_checkout_untouched(self) -> None:
-        # The cutover to the permanent endpoint arrives as a new state. The
+        # A change of the endpoint arrives as a new state. The
         # running backend reads the curriculum from the checkout, so the refusal
         # has to come before the stash and the pull.
-        permanent = "https://mcp-claude.skillpilot.com"
-        self.incoming_state_names(permanent)
+        later = "https://mcp-claude-later.example"
+        self.incoming_state_names(later)
         result, commands = self.run_entrypoint("", mode="changed")
         self.assertEqual(result.returncode, 1, result.stderr)
-        self.assertIn(f"Abbruch: {permanent} antwortet nicht", result.stderr)
+        self.assertIn(f"Abbruch: {later} antwortet nicht", result.stderr)
         self.assertIn("Der Checkout wurde nicht aktualisiert", result.stderr)
-        self.assertEqual([c for c in commands if c.startswith("curl:")], [f"curl:{permanent}/"])
+        self.assertEqual([c for c in commands if c.startswith("curl:")], [f"curl:{later}/"])
         self.assertIn("fetch", commands)
         self.assertNotIn("stash", commands)
         self.assertNotIn("pull", commands)
         self.assertFalse(any(c.startswith("post-git:") for c in commands))
 
     def test_an_incoming_state_whose_claude_host_is_served_is_pulled_and_checked_again(self) -> None:
-        permanent = "https://mcp-claude.skillpilot.com"
-        self.incoming_state_names(permanent)
-        result, commands = self.run_entrypoint("", mode="changed", served=(permanent,))
+        later = "https://mcp-claude-later.example"
+        self.incoming_state_names(later)
+        result, commands = self.run_entrypoint("", mode="changed", served=(later,))
         self.assertEqual(result.returncode, 73, result.stderr)
         self.assertEqual(
-            [c for c in commands if c.startswith("curl:")], [f"curl:{permanent}/"] * 2)
-        self.assertLess(commands.index(f"curl:{permanent}/"), commands.index("pull"))
+            [c for c in commands if c.startswith("curl:")], [f"curl:{later}/"] * 2)
+        self.assertLess(commands.index(f"curl:{later}/"), commands.index("pull"))
         self.assertIn("post-git:scripts/check_openai_plugin_versioning.mjs", commands)
 
     def test_an_incoming_state_that_cannot_be_read_is_decided_after_the_update(self) -> None:
@@ -231,7 +231,7 @@ esac
         self.assertFalse(any(c.startswith(("curl:", "post-git:")) for c in commands))
 
     def test_the_explicit_skip_asks_nothing_and_says_so(self) -> None:
-        self.incoming_state_names("https://mcp-claude.skillpilot.com")
+        self.incoming_state_names("https://mcp-claude-later.example")
         result, commands = self.run_entrypoint(
             "", mode="changed", served=(), skip_claude_endpoint_check=True)
         self.assertEqual(result.returncode, 73, result.stderr)

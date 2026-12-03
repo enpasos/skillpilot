@@ -10,7 +10,7 @@ import { generateClaudePluginPublication } from "./generate_claude_plugin_public
 
 const scriptPath = fileURLToPath(import.meta.url);
 const mainOrigin = "https://skillpilot.com";
-const connectorOrigin = "https://mcp-claude-v1.skillpilot.com";
+const connectorOrigin = "https://mcp-claude.skillpilot.com";
 const protectedResourceUrl =
   `${connectorOrigin}/.well-known/oauth-protected-resource/mcp`;
 const authorizationServerUrl =
