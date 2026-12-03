@@ -6,41 +6,52 @@
  * the summary table. Level 1 findings are errors of the validator; levels 2 (blunders) and 3 (course
  * level) are measured here and refuse nothing.
  *
- * Shape (`schemaVersion` 1):
+ * Shape (`schemaVersion` 2, since the rule of 3 December 2026 that a task belongs to the unit of what it examines;
+ * the units are counted on the learner's tree after that rule, see `src/utils/taskUnitPlacement.ts`):
  *
  * - `subjects[]`: one row per subject (the folder of the view under the views root): `views`, `units`,
- *   `unitsOwningGoals` (own ordinary goals), `unitsWithOpening`, `unitsWithoutEnglishLabel`,
- *   `unitsAboveEight`, `targetsInUnits`, `targetsOutsideUnits`, `findings` (`level1`, `level2`, `level3`,
- *   `byRule` as `"L<level> <rule>"` → count) and `clusterWhatIf` (oversized units that would fall to at most
- *   eight own ordinary goals if every catalog cluster inside a section were its own unit, and those that
- *   would remain above). Counts are taken on each view under its whole authored content (choice
- *   `"maximum"`); rule 4 findings across a family count for the subject of their view.
+ *   `unitsOwningGoals` (own ordinary goals), `unitsOwningGoalsWithTask` (of those, the units with a task in their
+ *   total scope), `unitsWithOpening`, `unitsWithoutEnglishLabel`, `unitsAboveEight`, `targetsInUnits`,
+ *   `targetsOutsideUnits`, `tasks` (the rule's decisions: `total`, `stays` in a section with an understanding goal,
+ *   `closesUnitAbove`, `moves`, `staysNoExaminedGoal`, `staysNoCommonUnit`; and `staysExaminingNothing`, the tasks of
+ *   `stays` that examine no ordinary goal, a count and no finding), `removedSections` (sections the moves
+ *   left without goals, which the Cockpit does not show), `findings` (`level1`, `level2`, `level3`, `byRule` as `"L<level> <rule>"` → count) and
+ *   `clusterWhatIf` (oversized units that would fall to at most eight own ordinary goals if every catalog cluster
+ *   inside a section were its own unit, and those that would remain above). Counts are taken on each view under its
+ *   whole authored content (choice `"maximum"`); rule 4 findings across a family count for the subject of their view.
  * - `views[]`: one row per view with the same counts and `viewFormatVersion`, `jurisdiction`.
  * - `oversizedUnits[]`: each unit above eight own ordinary goals: `ownOrdinaryGoals`, `ownGoalsInClusters`
  *   (inside a catalog cluster of a `canonicalSubtree` entry), `directClusters` and `nestedClusters` (the
  *   clusters it shows), `largestPieceIfClustersWereUnits`.
  * - `configurations[]`: each validated configuration (a view or merged pair of course profiles under the
- *   stored extension choices it stands for) with its unit count and level counts.
+ *   stored extension choices it stands for) with its unit count, level counts, the rule's task counts and its
+ *   removed sections.
  * - `findings`: every finding of levels 1 to 3, grouped by configuration label (a rule 4 finding across a
  *   family under `family:<viewId>`), each a row in the order of `findingColumns`:
  *   `[level, rule, unitId | null, goalId | null, code | null, merged]` (`code`: the unit validator's code, for
  *   example `LU-R1`, `LU-E2`; `merged`: a disagreement of a merged pair of course profiles).
  */
 import type { ViewUnitProjection } from '../../src/utils/compositionViewUnits'
+import { countTaskUnitPlacement, countTasksExaminingNothing, type TaskUnitRule } from '../../src/utils/taskUnitPlacement'
 import type { UnitGraph } from './learningUnitContracts'
 import { UNIT_SIZE, type ViewUnitCheck, type ViewUnitReportFinding } from './viewLearningUnits'
 
 export const VIEW_UNIT_FINDINGS_REPORT_PATH = 'tmp/learning-unit-findings/findings.json'
 
+type TaskCounts = Record<TaskUnitRule | 'total' | 'staysExaminingNothing', number>
+
 interface Counts {
   views: number
   units: number
   unitsOwningGoals: number
+  unitsOwningGoalsWithTask: number
   unitsWithOpening: number
   unitsWithoutEnglishLabel: number
   unitsAboveEight: number
   targetsInUnits: number
   targetsOutsideUnits: number
+  tasks: TaskCounts
+  removedSections: number
   findings: { level1: number; level2: number; level3: number; byRule: Record<string, number> }
 }
 
@@ -56,22 +67,29 @@ export interface OversizedUnit {
 }
 
 export interface ViewUnitFindingsReport {
-  schemaVersion: 1
+  schemaVersion: 2
   generatedBy: string
   rule: string
   levels: Record<'1' | '2' | '3', string>
   subjects: Array<Counts & { subject: string; clusterWhatIf: { oversizedUnits: number; fallToEightOrLess: number; remainAboveEight: number } }>
   views: Array<Counts & { subject: string; viewId: string; landscapeId: string; jurisdiction?: string; viewFormatVersion: string }>
   oversizedUnits: OversizedUnit[]
-  configurations: Array<{ label: string; viewIds: string[]; selections: string[]; units: number; level1: number; level2: number; level3: number }>
+  configurations: Array<{ label: string; viewIds: string[]; selections: string[]; units: number; level1: number; level2: number; level3: number
+    tasks: TaskCounts; removedSections: string[] }>
   findingColumns: ['level', 'rule', 'unitId', 'goalId', 'code', 'merged']
   findings: Record<string, Array<[number, string, string | null, string | null, string | null, boolean]>>
 }
 
 export interface ReportedView { viewId: string; subject: string; landscapeId: string; jurisdiction?: string; viewFormatVersion?: string }
 
-const emptyCounts = (): Counts => ({ views: 0, units: 0, unitsOwningGoals: 0, unitsWithOpening: 0, unitsWithoutEnglishLabel: 0,
-  unitsAboveEight: 0, targetsInUnits: 0, targetsOutsideUnits: 0, findings: { level1: 0, level2: 0, level3: 0, byRule: {} } })
+const taskCounts = (projection?: ViewUnitProjection): TaskCounts => {
+  const counts = countTaskUnitPlacement(projection?.taskPlacement)
+  return { total: Object.values(counts).reduce((sum, count) => sum + count, 0), ...counts,
+    staysExaminingNothing: countTasksExaminingNothing(projection?.taskPlacement) }
+}
+const emptyCounts = (): Counts => ({ views: 0, units: 0, unitsOwningGoals: 0, unitsOwningGoalsWithTask: 0, unitsWithOpening: 0,
+  unitsWithoutEnglishLabel: 0, unitsAboveEight: 0, targetsInUnits: 0, targetsOutsideUnits: 0, tasks: taskCounts(), removedSections: 0,
+  findings: { level1: 0, level2: 0, level3: 0, byRule: {} } })
 
 function addFinding(counts: Counts, finding: ViewUnitReportFinding) {
   counts.findings[`level${finding.level}` as 'level1' | 'level2' | 'level3']++
@@ -118,7 +136,8 @@ export function buildViewUnitFindingsReport(check: ViewUnitCheck, views: readonl
     const findings = byConfiguration.get(configuration.label) ?? []
     configurationRows.push({ label: configuration.label, viewIds: configuration.viewIds, selections: configuration.selections,
       units: configuration.projection.units.length, level1: findings.filter(f => f.level === 1).length,
-      level2: findings.filter(f => f.level === 2).length, level3: findings.filter(f => f.level === 3).length })
+      level2: findings.filter(f => f.level === 2).length, level3: findings.filter(f => f.level === 3).length,
+      tasks: taskCounts(configuration.projection), removedSections: [...configuration.projection.taskPlacement?.removedUnitIds ?? []] })
     // The counts of a view are taken on its whole authored content (the configuration that holds "maximum").
     if (configuration.viewIds.length !== 1 || !configuration.selections.includes('maximum')) continue
     const viewId = configuration.viewIds[0]
@@ -132,9 +151,19 @@ export function buildViewUnitFindingsReport(check: ViewUnitCheck, views: readonl
     const counts = emptyCounts()
     counts.views = 1
     counts.units = projection.units.length
+    counts.tasks = taskCounts(projection)
+    counts.removedSections = projection.taskPlacement?.removedUnitIds.length ?? 0
+    const byId = new Map(projection.units.map(unit => [unit.id, unit]))
+    const holdsTask = (unitId: string, seen = new Set<string>()): boolean => {
+      const unit = byId.get(unitId)
+      if (!unit || seen.has(unitId)) return false
+      seen.add(unitId)
+      return unit.ownGoalIds.some(goalId => kind(goalId) === 'assessment') || unit.childUnitIds.some(child => holdsTask(child, seen))
+    }
     for (const unit of projection.units) {
       const ordinary = unit.ownGoalIds.filter(goalId => kind(goalId) === 'ordinary')
       if (ordinary.length) counts.unitsOwningGoals++
+      if (ordinary.length && holdsTask(unit.id)) counts.unitsOwningGoalsWithTask++
       if (unit.openingGoalId) counts.unitsWithOpening++
       if (!unit.labelEn) counts.unitsWithoutEnglishLabel++
       counts.targetsInUnits += unit.ownGoalIds.length
@@ -154,19 +183,22 @@ export function buildViewUnitFindingsReport(check: ViewUnitCheck, views: readonl
     viewRows.push({ subject, viewId, landscapeId: view?.landscapeId ?? projection.landscapeId,
       ...(view?.jurisdiction ? { jurisdiction: view.jurisdiction } : {}), viewFormatVersion: view?.viewFormatVersion ?? '1.0', ...counts })
     const row = subjectRow(subject)
-    for (const key of ['views', 'units', 'unitsOwningGoals', 'unitsWithOpening', 'unitsWithoutEnglishLabel', 'unitsAboveEight',
-      'targetsInUnits', 'targetsOutsideUnits'] as const) row[key] += counts[key]
+    for (const key of ['views', 'units', 'unitsOwningGoals', 'unitsOwningGoalsWithTask', 'unitsWithOpening', 'unitsWithoutEnglishLabel',
+      'unitsAboveEight', 'targetsInUnits', 'targetsOutsideUnits', 'removedSections'] as const) row[key] += counts[key]
+    for (const key of Object.keys(counts.tasks) as Array<keyof TaskCounts>) row.tasks[key] += counts.tasks[key]
     for (const finding of findings) addFinding(row, finding)
   }
   // Rule 4 across a family has no configuration: it counts for the subject of its view.
   for (const finding of byConfiguration.get('') ?? []) addFinding(subjectRow(subjectOf(finding.viewId)), finding)
   return {
-    schemaVersion: 1,
+    schemaVersion: 2,
     generatedBy: 'app/scripts/validateLearningUnits.ts',
-    rule: 'Every structure node of a composition view that holds a regular target below it is a learning unit (3 December 2026).',
+    rule: 'Every structure node of a composition view that holds a regular target below it is a learning unit, and a task belongs to '
+      + 'the unit of what it examines (both 3 December 2026); units are counted on the learner\'s tree after the second rule.',
     levels: {
       1: 'structure: a target under two units, a malformed declaration or coverage statement (an error)',
-      2: 'blunders: board order cannot be built, unit without task, unit above eight goals, task outside every unit with goals, rule 4 across a family, merged views that disagree',
+      2: 'blunders: board order cannot be built, unit without task, unit above eight goals, task that stays without an examined goal '
+        + 'or common section or lies outside every unit, rule 4 across a family, merged views that disagree',
       3: 'course level: no opening, LU-R1, LU-R3, no English label, no promise',
     },
     subjects: [...subjects.values()].sort((left, right) => left.subject.localeCompare(right.subject)),
@@ -187,12 +219,14 @@ export function buildViewUnitFindingsReport(check: ViewUnitCheck, views: readonl
 
 /** The summary table: one line per subject and the total. */
 export function formatViewUnitFindingsSummary(report: ViewUnitFindingsReport): string {
-  const header = ['subject', 'views', 'units', 'owning', 'opening', 'noLabelEn', '>8', 'L1', 'L2', 'L3', '>8 by clusters: fall/remain']
-  const rows = report.subjects.map(row => [row.subject, row.views, row.units, row.unitsOwningGoals, row.unitsWithOpening,
-    row.unitsWithoutEnglishLabel, row.unitsAboveEight, row.findings.level1, row.findings.level2, row.findings.level3,
+  const header = ['subject', 'views', 'units', 'owning', 'withTask', 'opening', 'noLabelEn', '>8', 'L1', 'L2', 'L3', 'tasks', 'stay', 'stayNone',
+    'close', 'move', 'stray', 'removed', '>8 by clusters: fall/remain']
+  const rows = report.subjects.map(row => [row.subject, row.views, row.units, row.unitsOwningGoals, row.unitsOwningGoalsWithTask, row.unitsWithOpening,
+    row.unitsWithoutEnglishLabel, row.unitsAboveEight, row.findings.level1, row.findings.level2, row.findings.level3, row.tasks.total, row.tasks.stays,
+    row.tasks.staysExaminingNothing, row.tasks.closesUnitAbove, row.tasks.moves, row.tasks.staysNoExaminedGoal + row.tasks.staysNoCommonUnit, row.removedSections,
     `${row.clusterWhatIf.fallToEightOrLess}/${row.clusterWhatIf.remainAboveEight}`].map(String))
   const total = (index: number) => String(report.subjects.reduce((sum, row) => sum + Number(rows[report.subjects.indexOf(row)][index]), 0))
-  if (rows.length > 1) rows.push(['all', ...[1, 2, 3, 4, 5, 6, 7, 8, 9].map(total),
+  if (rows.length > 1) rows.push(['all', ...Array.from({ length: header.length - 2 }, (_, index) => total(index + 1)),
     `${report.subjects.reduce((sum, row) => sum + row.clusterWhatIf.fallToEightOrLess, 0)}/${report.subjects.reduce((sum, row) => sum + row.clusterWhatIf.remainAboveEight, 0)}`])
   const widths = header.map((title, index) => Math.max(title.length, ...rows.map(row => row[index].length)))
   const line = (cells: string[]) => cells.map((cell, index) => index === 0 ? cell.padEnd(widths[index]) : cell.padStart(widths[index])).join('  ')

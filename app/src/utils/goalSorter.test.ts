@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import type { UiGoal } from '../goalTypes'
+import { MOVED_TASK_RANK, type UiGoal } from '../goalTypes'
 import { sortGoalsTopologically } from './goalSorter'
 import type { LearningMapFixture, MapPracticeMaterial } from '../components/learningUnitMap/types'
 import { getLearningScopeRelations } from '../components/learningUnitMap/scopeRelations'
@@ -34,6 +34,29 @@ assert.deepEqual(order([
   goal('why', 'Warum Physik?'),
   goal('pinned', 'Zuletzt im Alphabet', { tags: ['order:1'] }),
 ]), ['pinned', 'why', 'tutorial', 'cards', 'exercise'])
+
+// A task moved into a unit by the rule "a task belongs to the unit of what it examines" comes after every other child,
+// before any other order key, the moved tasks in their marked order (the learner's tree before the rule); a sibling
+// that requires a moved task still comes after it. The mark is runtime-only (a symbol key).
+assert.deepEqual(order([
+  goal('moved-second', 'A zweite verschobene Aufgabe', { nodeKind: 'exam', [MOVED_TASK_RANK]: 1 }),
+  goal('moved-first', 'B erste verschobene Aufgabe', { nodeKind: 'exam', extendedData: { treeOrder: 0 }, [MOVED_TASK_RANK]: 0 }),
+  goal('cards', 'Begriffe', { nodeKind: 'memory' }),
+  goal('own-task', 'Eigene Aufgabe', { nodeKind: 'exam' }),
+  goal('tutorial', 'Zusammenhang'),
+  goal('pinned', 'Zuletzt im Alphabet', { extendedData: { treeOrder: 5 } }),
+  goal('after-moved', 'Folgt einer verschobenen Aufgabe', { requires: ['moved-first'] }),
+]), ['pinned', 'tutorial', 'cards', 'own-task', 'moved-first', 'after-moved', 'moved-second'])
+// Review answer 7 (R10): an authored or stored field never gives a goal the place of a moved task. Before the rework
+// the mark was the extendedData key `movedTaskOrder`, and this goal came last (['y', 'x']).
+assert.deepEqual(order([
+  goal('x', 'A erstes Ziel', { extendedData: { movedTaskOrder: 0 } }),
+  goal('y', 'B zweites Ziel'),
+]), ['x', 'y'], 'an authored extendedData.movedTaskOrder gets no priority')
+assert.equal(JSON.parse(JSON.stringify(goal('m', 'M', { [MOVED_TASK_RANK]: 0 })))[String(MOVED_TASK_RANK)], undefined,
+  'the mark does not survive serialization')
+assert.equal(structuredClone(goal('m', 'M', { [MOVED_TASK_RANK]: 0 }))[MOVED_TASK_RANK], undefined, 'nor a structured clone')
+assert.equal({ ...goal('m', 'M', { [MOVED_TASK_RANK]: 0 }) }[MOVED_TASK_RANK], 0, 'a spread copy of the runtime goal keeps it')
 
 // The authored course of any unit orders the visible steps even when a
 // manually positioned assessment, an alphabetical tie or a filtered step intervenes.

@@ -19,6 +19,7 @@ import { buildLearnerUnitMapProjection, filterLearnerUnitMapToSubjects, type Lea
 import { buildLearnerNavigationProjection, normalizeLearnerProjectedEntries } from '../src/utils/learnerTreeProjection'
 import { buildDirectChildrenMap } from '../src/utils/treeProjectionRuntime'
 import { buildSortedChildrenMap } from '../src/utils/learnerNavigation/treeSiblingOrder'
+import { applyTaskUnitPlacement } from '../src/utils/taskUnitPlacement'
 import type { UiGoal } from '../src/goalTypes'
 import { UnitGraph } from './lib/learningUnitContracts'
 import { checkViewLearningUnits } from './lib/viewLearningUnits'
@@ -41,7 +42,9 @@ const selectionValue: Record<string, ExtensionSelection> = { absent: undefined, 
 function map(view: Record<string, unknown>, language: 'de' | 'en' = 'de', source: SkillLandscape = subject) {
   const canonical: LandscapeEntry[] = prepareLandscapeEntries([structuredClone(source)])
   const canonicalGoalIndexAll = new Map(canonical.flatMap(entry => entry.goals).map(goal => [goal.id, goal]))
-  const projected = normalizeLearnerProjectedEntries(applyCompositionViewProjection(canonical, view))
+  // The Cockpit's learner tree: after the rule that a task belongs to the unit of what it examines (3 December 2026).
+  const projected = applyTaskUnitPlacement(normalizeLearnerProjectedEntries(applyCompositionViewProjection(canonical, view)),
+    { canonicalGoals: canonical.flatMap(entry => entry.goals) })
   const goals = new Map(projected.flatMap(entry => entry.goals).map(goal => [goal.id, goal]))
   const { childrenByParent: visibleChildrenByParent, navigationGoals: goalIndexAll } = buildLearnerNavigationProjection(goals, buildDirectChildrenMap(goals))
   const rootGoals = [...goalIndexAll.values()].filter(goal => goal.tags?.includes('root'))
