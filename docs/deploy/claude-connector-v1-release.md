@@ -15,13 +15,16 @@ vhost or deny include as a side effect.
 
 The Product Owner unfroze the pre-submission Claude v1 candidate on
 23 August 2026 so it could be rebuilt around first-party 24-hour learner
-sessions. Claude v2 remains unallocated. Since 28 November 2026 the candidate
+sessions. Since 28 November 2026 the candidate
 is the commit production runs at submission, as
 `https://skillpilot.com/version.json` names it; there is no frozen copy and no
 submission freeze. `ai/claude/connector-v1/release/contract-baseline.json` is a
-historical record of 28 September 2026 and is not refreshed. From submission
-on, v1 takes only backward-compatible changes, checked by the normal CI; a
-breaking change gets a new major line with its own endpoint.
+historical record of 28 September 2026 and is not refreshed. Since
+3 December 2026 Claude has one endpoint, `https://mcp-claude.skillpilot.com/mcp`:
+no second endpoint is created, and the connector moves there in one cutover
+before the submission. Until then this runbook names the host production
+serves. The server keeps every tool a published skill names; an incompatible
+change gets a replacement tool beside the old one.
 
 ## 1. Repository preflight
 
@@ -405,6 +408,7 @@ Authoritative plugin references:
 - [Discover and install plugins](https://code.claude.com/docs/en/discover-plugins)
 
 Compatible Skill-only improvements increment the plugin SemVer independently.
-A breaking MCP, OAuth, identity or state contract still requires a separately
-reviewed connector major and endpoint; a plugin major must not disguise such a
-server-side breaking change.
+Claude has one endpoint (Product Owner, 3 December 2026): an incompatible
+change to the MCP contract gets a replacement tool beside the old one, and a
+change of OAuth, identity or resource is a one-time cutover with a new
+connection. A plugin major must not disguise such a server-side change.

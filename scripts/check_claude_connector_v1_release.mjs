@@ -26,6 +26,10 @@ const pluginEvidencePath =
 const sharedEvidencePrefix = "plugin:";
 const expectedCandidateSource = "https://skillpilot.com/version.json";
 const expectedEndpoint = "https://mcp-claude-v1.skillpilot.com/mcp";
+// Claude has one endpoint (Product Owner, 3 December 2026). Until the one-time
+// cutover production serves expectedEndpoint; the listing is submitted only
+// with this one.
+const expectedPermanentEndpoint = "https://mcp-claude.skillpilot.com/mcp";
 const expectedBaseUrl = "https://mcp-claude-v1.skillpilot.com";
 const expectedDocumentationUrl =
   "https://enpasos.github.io/skillpilot/deploy/claude-connector-v1-user-guide/";
@@ -577,9 +581,30 @@ export function validateClaudeReleaseState({
     lifecycle?.directoryIdentity?.permanentSlugCandidate === listing?.listing?.slug,
     "Lifecycle slug candidate must match the listing.",
   );
+  const servedEndpoint = listing?.connector?.serverUrl;
+  const endpointPolicy = lifecycle?.endpointPolicy;
   check(
-    lifecycle?.majorLines?.[0]?.endpoint === expectedEndpoint,
-    "Lifecycle major-v1 endpoint must match the public connector.",
+    lifecycle?.majorLines?.[0]?.endpoint === servedEndpoint,
+    "Lifecycle endpoint must match the public connector of the listing.",
+  );
+  check(
+    endpointPolicy?.decidedAt === "2026-12-03"
+      && endpointPolicy?.decidedBy === "product-owner"
+      && endpointPolicy?.permanentEndpoint === expectedPermanentEndpoint
+      && nonBlankWithin(endpointPolicy?.rule, 1_000),
+    "Lifecycle must record the 2026-12-03 Product Owner decision that Claude has one endpoint.",
+  );
+  check(
+    Array.isArray(lifecycle?.majorLines) && lifecycle.majorLines.length === 1,
+    "Claude has one endpoint: the lifecycle must not name a second one.",
+  );
+  check(
+    (endpointPolicy?.cutoverState === "pending"
+      && servedEndpoint === endpointPolicy?.servedBeforeCutover
+      && servedEndpoint !== endpointPolicy?.permanentEndpoint)
+      || (endpointPolicy?.cutoverState === "done"
+        && servedEndpoint === endpointPolicy?.permanentEndpoint),
+    "The cutover state must say which endpoint the listing names: the earlier host while pending, the permanent endpoint when done.",
   );
   check(
     lifecycle?.productOwnerUnfreeze?.approvedAt === "2026-08-23"
@@ -617,10 +642,6 @@ export function validateClaudeReleaseState({
     "Lifecycle major-v1 status is invalid.",
   );
   check(
-    lifecycle?.majorLines?.[1]?.status === "unallocated",
-    "The future v2 line must remain unallocated.",
-  );
-  check(
     lifecycle?.externalStateEvidence
       && ["submissionEvidenceId", "publicationEvidenceId"].every(
         (field) => lifecycle.externalStateEvidence[field] === null
@@ -652,6 +673,10 @@ export function validateClaudeReleaseState({
     check(gates?.submissionReady === true, `${state} requires submissionReady=true.`);
     check(requiredPending.length === 0, `${state} requires every required gate to pass.`);
     check(lifecycle?.directoryIdentity?.slugApproved === true, `${state} requires slugApproved=true.`);
+    check(
+      endpointPolicy?.cutoverState === "done",
+      `${state} requires the connector on its permanent endpoint (cutoverState=done).`,
+    );
   }
 
   if (["SUBMITTED", "PUBLISHED"].includes(state)) {

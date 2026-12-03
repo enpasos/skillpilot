@@ -160,26 +160,33 @@ supplied to Claude, the plugin, the connector or the reviewer.
 
 ## Later updates and major changes
 
-Anthropic treats a remote MCP server as a live API: tool changes are picked up
-on the next connection and do not currently require a new directory submission.
-The permanent slug is independent of that tool surface.
+Anthropic treats a remote MCP server as a live API: tool changes go live with
+the deployment and do not require a new directory submission; the tool names
+shown on the listing are changed by a listing edit. There is no staging and no
+documented procedure for a major version. The permanent slug is independent of
+that tool surface.
 
-Before submission, Claude v1 remains a mutable candidate within the Product
-Owner's recorded Claude-only unfreeze, and Claude major line 2 remains
-unallocated. There is no submission freeze (Product Owner, 28 November 2026).
-From submission on, SkillPilot applies this stricter compatibility policy,
+Claude has one endpoint (Product Owner, 3 December 2026):
+`https://mcp-claude.skillpilot.com/mcp`. The connector moves there in one
+cutover before the submission; until then production serves
+`mcp-claude-v1.skillpilot.com`. No second endpoint and no listing per version
+is created. Before submission the candidate remains mutable within the
+Product Owner's recorded Claude-only unfreeze, and there is no submission
+freeze (Product Owner, 28 November 2026). This compatibility policy holds,
 checked by the normal CI:
 
-- compatible fixes stay on `mcp-claude-v1.skillpilot.com`;
-- a breaking protocol, identity, OAuth or state-semantics change is developed
-  and accepted on a separate versioned endpoint such as
-  `mcp-claude-v2.skillpilot.com`;
-- v1 remains available during an explicit migration window;
+- the server keeps every tool a published skill names for as long as that
+  plugin version names the endpoint the server serves;
+- an incompatible change gets a replacement tool under a new name beside the
+  old one, deployed before the plugin version that uses it;
+- a tool leaves the catalogue only with a recorded Product Owner decision that
+  ends the plugin versions naming it;
+- a change of OAuth issuer, resource or identity is a one-time cutover with a
+  new connection;
 - listing text and privacy statements are updated through the Directory
   dashboard whenever the offered behavior changes.
 
-This policy preserves an upgrade path without promising that Anthropic defines
-or enforces MCP SemVer.
+This policy does not promise that Anthropic defines or enforces MCP SemVer.
 
 ## Authoritative external references
 
