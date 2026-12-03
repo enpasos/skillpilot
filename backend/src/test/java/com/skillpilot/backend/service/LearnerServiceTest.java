@@ -2868,7 +2868,8 @@ public class LearnerServiceTest {
 
         learnerService.setPlannedGoals(learnerId, Set.of(COMPOSITION_J8_SCOPE_ID));
         learner = learnerRepository.findById(learnerId).orElseThrow();
-        learner.setActiveGoalId(J8_EXAM_TASK_3_ID);
+        // Task 2 stays in Year 8; task 3 examines a Year 7 goal and belongs to Year 7 since 3 December 2026.
+        learner.setActiveGoalId(J8_EXAM_TASK_2_ID);
         learner.setLearningState(LearningState.TEACHING);
         learner.setAutoPilot(true);
         learnerRepository.saveAndFlush(learner);
@@ -2883,7 +2884,7 @@ public class LearnerServiceTest {
                 .containsExactly(COMPOSITION_J7_SCOPE_ID);
         assertThat(mutation.state().activeGoal()).isNotNull();
         assertThat(mutation.state().activeGoal().id())
-                .isNotEqualTo(J8_EXAM_TASK_3_ID)
+                .isNotEqualTo(J8_EXAM_TASK_2_ID)
                 .isIn(j7FrontierIds);
         assertThat(mutation.state().learningState()).isEqualTo("TEACHING");
         assertThat(learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId())
@@ -2898,7 +2899,8 @@ public class LearnerServiceTest {
         Learner learner = learnerRepository.findById(learnerId).orElseThrow();
         learner.setLearningStrategy("SEQUENTIAL");
         learner.setAutoPilot(false);
-        learner.setActiveGoalId(J8_EXAM_TASK_3_ID);
+        // Task 2 stays in Year 8; task 3 examines a Year 7 goal and belongs to Year 7 since 3 December 2026.
+        learner.setActiveGoalId(J8_EXAM_TASK_2_ID);
         learner.setLearningState(LearningState.TEACHING);
         learnerRepository.saveAndFlush(learner);
 
@@ -3369,8 +3371,14 @@ public class LearnerServiceTest {
         assertThat(excludedAuthoredAtoms).containsExactlyInAnyOrderElementsOf(supportOnlyAssessments);
         authoredJ8Atoms.removeAll(supportOnlyAssessments);
         // The reviewed Hessen year has 67 authored atoms; these five support
-        // assessments are outside L, leaving 62 actual focus targets.
-        assertThat(currentAtoms).containsExactlyInAnyOrderElementsOf(authoredJ8Atoms).hasSize(62);
+        // assessments are outside L, leaving 62 authored focus targets. Since 3 December 2026 a
+        // task belongs to the unit of what it examines: tasks 3 and 6 of the Year 8 part test
+        // examine Year 7 goals and leave, a Year 9 task on quadratic equations examines a Year 8
+        // goal and joins, leaving 61.
+        Set<String> placedJ8Atoms = new LinkedHashSet<>(authoredJ8Atoms);
+        placedJ8Atoms.removeAll(Set.of(J8_EXAM_TASK_3_ID, "fbf10244-9e55-597a-98d4-006d972a5c41"));
+        placedJ8Atoms.add("6224d04c-bc07-4b60-b4c2-a1c7223adc9f");
+        assertThat(currentAtoms).containsExactlyInAnyOrderElementsOf(placedJ8Atoms).hasSize(61);
         Set<String> precedingAtoms = currentAtoms;
         for (FrontierGoal option : state.stateMachine().goalOptions()) {
             Set<String> optionAtoms = assertMathFocusAtomicTargets(learner, option.selectionGoalIds());
@@ -5683,18 +5691,20 @@ public class LearnerServiceTest {
     private Set<String> assertMathFocusAtomicTargets(Learner learner, List<String> focusIds) {
         Map<String, LearningGoal> canonicalGoals = landscapeService.getById(CANONICAL_MATH_LANDSCAPE_ID)
                 .getGoals().stream().collect(java.util.stream.Collectors.toMap(LearningGoal::getId, goal -> goal));
+        Object projection = ReflectionTestUtils.invokeMethod(
+                learnerService, "getGoalProjection", learner.getSelectedCurriculum(), learner.getPersonalCurriculum());
+        // A section holds what the learner's tree places under it, the tasks in the unit of what they examine.
+        Map<String, Map<String, Object>> learnerViews = ReflectionTestUtils.invokeMethod(projection, "learnerViews");
         Set<String> expected = new LinkedHashSet<>();
         for (String focusId : focusIds) {
             if (focusId.startsWith("composition:")) {
-                compositionViewService.resolveStructureReference(focusId).referencedGoalIds()
+                compositionViewService.resolveStructureReference(focusId, learnerViews).referencedGoalIds()
                         .forEach(id -> collectAtomicGoalIds(id, canonicalGoals, expected));
             } else {
                 collectAtomicGoalIds(focusId, canonicalGoals, expected);
             }
         }
         expected.retainAll(personalLearningScope(learner).learningAtomicGoalIds());
-        Object projection = ReflectionTestUtils.invokeMethod(
-                learnerService, "getGoalProjection", learner.getSelectedCurriculum(), learner.getPersonalCurriculum());
         Set<String> actual = ReflectionTestUtils.invokeMethod(
                 learnerService, "projectedAtomicTargetIds", focusIds, projection);
         assertThat(actual).containsExactlyInAnyOrderElementsOf(expected);
