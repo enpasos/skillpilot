@@ -20,7 +20,10 @@ import java.util.regex.Pattern;
  * projected onto them, the targets under it and under no deeper section are its own goals, and its first child is the
  * candidate opening (an opening when that child is an orientation goal). A {@code learningUnit} object (format 1.4)
  * only adds authored facts, promise and revision, and marks the unit as declared; {@code learningUnitCoverage} is
- * derived, a stated value is checked.
+ * derived, a stated value is checked. The single root structure of a view is such a unit too, found from the structure
+ * itself and named by its node id (focus {@code composition:<view>:structure:<node>}), while the Cockpit, which unwraps
+ * that root onto the canonical root or a stage goal, focuses the anchor goal: a known difference since 3 December 2026,
+ * harmless as long as no runtime path reads an undeclared root unit and no view declares its root.
  *
  * <p>Loading refuses a view only for level 1: a broken format or declaration, rule 1 (connected), and rule 3 (one
  * place: a target under two units of one view). Rule 2 (opening) and rule 4 (Land family) are measured: they are
