@@ -66,9 +66,11 @@ const goals: UiGoal[] = mode === 'math-assessments' ? [
 ] : [
   ...(mode === 'mixed' ? [root('math-root', MATHEMATICS_LANDSCAPE_ID, 'Mathematik', ['numbers']),
     goal('numbers', MATHEMATICS_LANDSCAPE_ID, [], { title: 'Zahlen darstellen' })] : []),
-  root('chemistry-root', chemistry, 'Chemie', ['composition:fx-chem:structure:c-seki']),
+  // A goal outside every section: the view's unit coverage is partial, so Chemistry gets no map.
+  root('chemistry-root', chemistry, 'Chemie', ['composition:fx-chem:structure:c-seki', 'ions']),
   section('fx-chem', 'c-seki', chemistry, 'Sekundarstufe I', ['atoms']),
   goal('atoms', chemistry, [], { title: 'Atome beschreiben' }),
+  goal('ions', chemistry, [], { title: 'Ionen benennen' }),
 ]
 const goalIndexAll = new Map(goals.map(item => [item.id, item]))
 const visibleChildrenByParent = new Map(goals.map(item => [item.id, item.contains]))

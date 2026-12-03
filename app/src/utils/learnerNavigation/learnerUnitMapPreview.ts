@@ -7,7 +7,7 @@ import { isCompositionStructureNode } from '../treeProjectionRuntime'
 import { declaresEveryAtomInOneLearningUnit, deriveLearningUnitHierarchy } from '../learningUnitHierarchy'
 import { compositionSiblingOrder } from '../unitStudyOrder'
 import { isOrientationGoal } from '../../goalTypes'
-import { projectViewLearningUnits, viewLearningUnitOf, type ProjectedViewUnit } from '../compositionViewUnits'
+import { projectViewLearningUnits, type ProjectedViewUnit } from '../compositionViewUnits'
 import { learnerMapProjectionSignature } from './learnerMapProjection'
 import { buildLearnerUnitMapProjection, type LearnerMapMemberUnit, type LearnerMapUnitIdentity,
   type LearnerMapUnitOrder, type LearnerUnitMapFixture } from './learnerUnitMapProjection'
@@ -130,13 +130,12 @@ export interface LearnerUnitMapLandscapeSource {
 }
 
 /**
- * Landscapes the map covers: the preview subjects, and every course whose own data
- * declares a learning unit for each atomic goal (`learningUnitCoverage: 'complete'`).
- * The statement alone is not trusted: where the source carries its goals, each atomic
- * goal must have exactly one owning learning unit. A partial unit layer does not
- * qualify, because its remaining goals would have no unit. A course whose tree comes
- * through a composition view does not qualify yet: a view can place a goal outside the
- * unit that owns it.
+ * Landscapes the map covers: the preview subjects (Mathematics and Physics, also where their coverage is partial),
+ * every course whose own data declares a learning unit for each atomic goal (`learningUnitCoverage: 'complete'`),
+ * and every landscape with a view whose derived unit coverage is complete. The statement alone is not trusted:
+ * where the source carries its goals, each atomic goal must have exactly one owning learning unit. A partial unit
+ * layer does not qualify, because its remaining goals would have no unit. A course whose catalog units come
+ * through a composition view does not qualify yet: a view can place a goal outside the unit that owns it.
  */
 export function learnerUnitMapSubjectIds(landscapeSources: readonly LearnerUnitMapLandscapeSource[] = [],
   goalIndexAll?: ReadonlyMap<string, UiGoal>): string[] {
@@ -145,28 +144,31 @@ export function learnerUnitMapSubjectIds(landscapeSources: readonly LearnerUnitM
 }
 
 /**
- * Landscapes whose view declares learning units on its nodes (view format 1.4) and states complete
- * coverage. The statement is checked: no atomic target of the view lies outside its declared nodes.
+ * Landscapes with a view whose learning units cover the learner's delivered targets (Product Owner, 3 December 2026):
+ * every section that holds a regular target is a unit, so coverage is a derived fact. A view qualifies exactly like a
+ * course that states complete coverage when every delivered target has exactly one owning unit and none lies outside
+ * every unit, whatever the view states; a stated "complete" that does not hold is a level 1 finding and qualifies
+ * nothing. No subject list is extended: the test is the property.
  */
 function completeViewUnitLandscapeIds(goalIndexAll?: ReadonlyMap<string, UiGoal>): Set<string> {
   const ids = new Set<string>()
   if (!goalIndexAll) return ids
   const views = new Map<string, string>()
   for (const goal of goalIndexAll.values()) {
-    if (viewLearningUnitOf(goal) && goal.extendedData?.compositionLearningUnitCoverage === 'complete' && goal.landscapeId) {
-      views.set(viewId(goal), goal.landscapeId)
-    }
+    const marksSection = isCompositionStructureNode(goal) || typeof goal.extendedData?.compositionAnchorNodeId === 'string'
+    if (marksSection && viewId(goal) && goal.landscapeId) views.set(viewId(goal), goal.landscapeId)
   }
   if (!views.size) return ids
   const placedBelow = new Set([...goalIndexAll.values()].flatMap(goal => goal.contains ?? []))
   for (const [view, landscapeId] of views) {
+    if (ids.has(landscapeId)) continue
     // The roots of the tree: the root goals and every other goal the view places at its top level.
     const roots = [...goalIndexAll.values()].filter(goal => goal.landscapeId === landscapeId && (goal.tags?.includes('root')
       || (!placedBelow.has(goal.id) && viewId(goal) === view))).map(goal => goal.id)
     const projection = projectViewLearningUnits({ goals: goalIndexAll, roots, viewId: view, isOrientation: isOrientationGoal,
       childrenOf: id => (goalIndexAll.get(id)?.contains ?? []).filter(child => goalIndexAll.has(child)),
       isTarget: goal => !goal.preparationSource && !goal.personalCurriculumProjection?.presentationOnly })
-    if (projection.units.length && !projection.findings.some(finding => finding.rule === 'coverage')) ids.add(landscapeId)
+    if (projection.units.length && projection.coverage === 'complete' && !projection.findings.some(finding => finding.level === 1)) ids.add(landscapeId)
   }
   return ids
 }

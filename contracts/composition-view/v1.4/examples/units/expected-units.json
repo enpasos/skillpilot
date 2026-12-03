@@ -1,5 +1,5 @@
 {
-  "description": "Expected learning units of the artificial view family, by the rule of 3 December 2026: in a composition view of any format every structure node that holds a regular target below it is a learning unit of the view's course. Listed per view, merged pair of course profiles and stored extension choice. Selections: \"absent\" = no extensionSelection field, \"basis\" = [], \"maximum\" = \"maximum\"; a view of format 1.2 has no extensions, so its three choices are equal. Units are listed in tree order (pre-order), parents before their children. id is the node id; the unit's focus id stays composition:<viewId>:structure:<id>. labelEn is null where the node has none. declared says whether the node carries a learningUnit object, which only adds authored facts (promise, revision). parentUnitId is the nearest section above; order is the place among the sibling units in tree order; after is the parent's childOrder projected onto them. openingGoalId is the unit's own orientation goal when it is its first child (null: a unit without opening, which is a valid unit). ownGoalIds are the targets under the node and under no deeper section; preparationGoalIds are the prerequisite-only acquisition places under the node and under no deeper section (they count for cards and focus, no own goals). statedCoverage is the view's learningUnitCoverage as authored (null: absent); learningUnitCoverage is the derived value (complete when every target lies in a unit). boardOrder is \"built\" when the board's order (boardOrder.ts: declared after, demand lifted from requires, opening first, closing goals after every child unit) is acyclic and \"cycle\" when it cannot be built; then the map keeps today's arrows. boardEdges are the arrows the learner map draws on the unit's board, written down by hand, without an arrow that only a rule draws to a deck; \"unit:<id>\" names a child unit, other entries are keys of \"goals\". findings are the level 2 (blunders) and level 3 (course level) findings of the TypeScript validator per configuration (rules: boardOrder, noTask, aboveEightGoals, taskOutsideUnits, opening, R1, R3, noEnglishLabel, noPromise); level 1 (a target under two units) is an error and absent here. familyFindings are the rule 4 findings across each family (landscape and jurisdiction). The backend asserts the units; the findings are the validators' report and need not be asserted by the backend. Since the review of 3 December 2026 three cases more: the single root structure that the runtime unwraps onto the canonical root (subject-root.json) is a unit like every section, through the goal the runtime marks for it; focusGoalId names that goal where the focus differs from composition:<viewId>:structure:<id>, and its opening follows the same rule as every section (an authored preparation or section before the orientation goal means no opening). A case with its own catalog names it in subject (default subject.json). The case swap-gk+swap-lk merges two views that place two sections the other way round: every merged unit keeps the parent of the first view that carries it (a forest by construction), and each unit whose parent differs is a level 2 family finding with merged: true. Its own familyFindings are rule 4 across its two views alone; the top-level familyFindings belong to the views gk, lk and sek1.",
+  "description": "Expected learning units of the artificial view family, by the rule of 3 December 2026: in a composition view of any format every structure node that holds a regular target below it is a learning unit of the view's course. Listed per view, merged pair of course profiles and stored extension choice. Selections: \"absent\" = no extensionSelection field, \"basis\" = [], \"maximum\" = \"maximum\"; a view of format 1.2 has no extensions, so its three choices are equal. Units are listed in tree order (pre-order), parents before their children. id is the node id; the unit's focus id stays composition:<viewId>:structure:<id>. labelEn is null where the node has none. declared says whether the node carries a learningUnit object, which only adds authored facts (promise, revision). parentUnitId is the nearest section above; order is the place among the sibling units in tree order; after is the parent's childOrder projected onto them. openingGoalId is the unit's own orientation goal when it is its first child (null: a unit without opening, which is a valid unit). ownGoalIds are the targets under the node and under no deeper section; preparationGoalIds are the prerequisite-only acquisition places under the node and under no deeper section (they count for cards and focus, no own goals). statedCoverage is the view's learningUnitCoverage as authored (null: absent); learningUnitCoverage is the derived value (complete when every target lies in a unit). boardOrder is \"built\" when the board's order (boardOrder.ts: declared after, demand lifted from requires, opening first, closing goals after every child unit) is acyclic and \"cycle\" when it cannot be built; then the map keeps today's arrows. boardEdges are the arrows the learner map draws on the unit's board, written down by hand, without an arrow that only a rule draws to a deck; \"unit:<id>\" names a child unit, other entries are keys of \"goals\". findings are the level 2 (blunders) and level 3 (course level) findings of the TypeScript validator per configuration (rules: boardOrder, noTask, aboveEightGoals, taskOutsideUnits, opening, R1, R3, noEnglishLabel, noPromise); level 1 (a target under two units) is an error and absent here. familyFindings are the rule 4 findings across each family (landscape and jurisdiction). The backend asserts the units; the findings are the validators' report and need not be asserted by the backend. Since the review of 3 December 2026 three cases more: the single root structure that the runtime unwraps onto the canonical root (subject-root.json) is a unit like every section, through the goal the runtime marks for it; focusGoalId names that goal where the focus differs from composition:<viewId>:structure:<id>, and its opening follows the same rule as every section (an authored preparation or section before the orientation goal means no opening). A case with its own catalog names it in subject (default subject.json). The case swap-gk+swap-lk merges two views that place two sections the other way round: every merged unit keeps the parent of the first view that carries it (a forest by construction), and each unit whose parent differs is a level 2 family finding with merged: true. A merged pair merges in the backend's order, whatever the order of views: the Leistungskurs first, then by view id (CompositionViewService.matchCourseProfileScope, CourseProfileCompositionViewMerger); the swap case lists its views in that order, so a reader that merges in list order gets the same tree, and its id keeps the names of the files. The merged swap pair is ganzes > b > a, the Leistungskurs tree. Its own familyFindings are rule 4 across its two views alone; the top-level familyFindings belong to the views gk, lk and sek1.",
   "subject": "subject.json",
   "goals": {
     "O1": "c082072b-eff9-555b-8e82-f8ae49b64669",
@@ -1086,8 +1086,8 @@
     {
       "id": "swap-gk+swap-lk:absent+basis+maximum",
       "views": [
-        "units-swap-gk.view.json",
-        "units-swap-lk.view.json"
+        "units-swap-lk.view.json",
+        "units-swap-gk.view.json"
       ],
       "selections": [
         "absent",
@@ -1112,37 +1112,37 @@
           "boardEdges": []
         },
         {
-          "id": "a",
-          "label": "Abschnitt A",
-          "labelEn": "Section A",
+          "id": "b",
+          "label": "Abschnitt B",
+          "labelEn": "Section B",
           "declared": false,
           "parentUnitId": "ganzes",
           "order": 0,
           "after": [],
           "openingGoalId": null,
           "ownGoalIds": [
-            "53f7bc6b-e72e-50dd-8a7d-b71d41914b9d"
+            "b5ece0a4-403d-51b7-bcc3-40d5cde767b4"
           ],
           "preparationGoalIds": [],
           "boardOrder": "built",
           "boardEdges": [
             [
-              "P",
-              "unit:b"
+              "unit:a",
+              "G1"
             ]
           ]
         },
         {
-          "id": "b",
-          "label": "Abschnitt B",
-          "labelEn": "Section B",
+          "id": "a",
+          "label": "Abschnitt A",
+          "labelEn": "Section A",
           "declared": false,
-          "parentUnitId": "a",
+          "parentUnitId": "b",
           "order": 0,
           "after": [],
           "openingGoalId": null,
           "ownGoalIds": [
-            "b5ece0a4-403d-51b7-bcc3-40d5cde767b4"
+            "53f7bc6b-e72e-50dd-8a7d-b71d41914b9d"
           ],
           "preparationGoalIds": [],
           "boardOrder": "built",

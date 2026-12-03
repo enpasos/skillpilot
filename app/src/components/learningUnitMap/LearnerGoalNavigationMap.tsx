@@ -28,8 +28,8 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
   const english = props.language === 'en'
   const baseFixture = useLearnerUnitFixture(props)
   const [hiddenSubjects, setHiddenSubjects] = useState<readonly string[]>([])
-  // The map covers Mathematics, Physics and courses that declare all their learning units;
-  // subjects are filters, not nodes.
+  // The map covers Mathematics, Physics, courses that declare all their learning units and subjects whose view places
+  // every delivered goal in exactly one unit (derived coverage complete); subjects are filters, not nodes.
   // Route selection can recreate the goal index; the covered subjects are kept as a key so
   // that an unchanged answer keeps the subject list, and with it the fixture object.
   const coveredKey = useMemo(() => learnerUnitMapSubjectIds(props.canonicalGoalSources, goalIndexAll).sort().join('\u0000'),
@@ -162,8 +162,8 @@ export default function LearnerGoalNavigationMap(props: LearnerGoalNavigationMap
     <p>{!UNIT_MAP_PREVIEW_SUBJECT_IDS.length
       ? english ? 'The learning map is not available in this edition. Your subjects are in the goal tree.'
         : 'Die Lernkarte ist in dieser Ausgabe nicht verfügbar. Deine Fächer findest du im Lernzielbaum.'
-      : english ? 'For now, the learning map is available only for Mathematics and Physics at the Gymnasium and for courses in which every learning goal belongs to a unit. Your other subjects are in the goal tree.'
-        : 'Die Lernkarte gibt es vorerst nur für Mathematik und Physik am Gymnasium und für Kurse, in denen jedes Lernziel zu einer Einheit gehört. Deine anderen Fächer findest du im Lernzielbaum.'}</p>
+      : english ? 'For now, the learning map is available only for Mathematics and Physics at the Gymnasium and for subjects and courses in which every learning goal belongs to a unit. Your other subjects are in the goal tree.'
+        : 'Die Lernkarte gibt es vorerst nur für Mathematik und Physik am Gymnasium und für Fächer und Kurse, in denen jedes Lernziel zu einer Einheit gehört. Deine anderen Fächer findest du im Lernzielbaum.'}</p>
     <button type="button" onClick={props.onReturnToTree}>{english ? 'Return to tree' : 'Zum Baum wechseln'}</button>
   </div>
 

@@ -13,7 +13,7 @@ import type { SkillLandscape } from '../src/landscapeTypes'
 import { selectCompositionViewExtensions, viewUnitPreparationPlacements, type ExtensionSelection } from '../src/utils/authoring/compositionViewLearningUnits'
 import { compareViewUnitFamily, mergeViewUnitProjections, viewUnitsAsCourse, type ViewUnitProjection } from '../src/utils/compositionViewUnits'
 import { UnitGraph, validateLearningUnits } from './lib/learningUnitContracts'
-import { checkViewLearningUnits, projectSourceViewUnits } from './lib/viewLearningUnits'
+import { checkViewLearningUnits, inProfileMergeOrder, projectSourceViewUnits } from './lib/viewLearningUnits'
 import { collectViewLearningUnitFindings } from './lib/viewLearningUnitRules'
 import { buildViewUnitFindingsReport } from './lib/viewUnitFindingsReport'
 
@@ -76,7 +76,8 @@ const subjectOf = (fixture: { subject?: string }) => fixture.subject ? read(`${V
 const project = (view: View, selection: string, source = subject) => projectSourceViewUnits(source, selectCompositionViewExtensions(view, selectionValue[selection]))
 for (const fixture of expected.cases) {
   for (const selection of fixture.selections) {
-    const sources = fixture.views.map(file => read(`${VIEW_UNITS_FIXTURE}/${file}`) as View)
+    // A merged pair merges as the backend merges it: the Leistungskurs first.
+    const sources = inProfileMergeOrder(fixture.views.map(file => read(`${VIEW_UNITS_FIXTURE}/${file}`) as View))
     const projections = sources.map(view => project(view, selection, subjectOf(fixture)))
     const projection: ViewUnitProjection = projections.length === 1 ? projections[0] : mergeViewUnitProjections(projections)
     const label = `${fixture.id} (${selection})`
@@ -138,10 +139,19 @@ for (const fixture of expected.cases.filter(item => item.subject || item.familyF
   assert.deepEqual(own.report.filter(finding => finding.level === 1), [], `${fixture.id}: no level 1 finding`)
 }
 // The merged pair names the unit and both of its parents; the comparison of the two single views reports the same difference.
+// The pair merges as the backend merges it, the Leistungskurs first, whatever the order the views come in: the merged
+// units keep the Leistungskurs parents (ganzes > b > a).
+for (const names of [['units-swap-gk', 'units-swap-lk'], ['units-swap-lk', 'units-swap-gk']]) {
+  const pair = checkViewLearningUnits(names.map(name => read(`${VIEW_UNITS_FIXTURE}/${name}.view.json`) as View), canonical, graph)
+  assert.deepEqual(pair.report.filter(finding => finding.rule === 'family' && finding.configuration).map(finding => finding.message).sort(), [
+    'Unit a has the parent b in units-swap-lk and the parent ganzes in units-swap-gk, which are merged for one learner; the merged units keep the parent b',
+    'Unit b has the parent ganzes in units-swap-lk and the parent a in units-swap-gk, which are merged for one learner; the merged units keep the parent ganzes'],
+  `the merged pair in the order ${names.join(', ')}`)
+  const merged = pair.configurations.find(configuration => configuration.viewIds.length === 2)!.projection
+  assert.deepEqual(merged.units.map(unit => `${unit.parentUnitId ?? '-'} > ${unit.id}`), ['- > ganzes', 'ganzes > b', 'b > a'],
+    `the merged tree in the order ${names.join(', ')}`)
+}
 const swap = checkViewLearningUnits(['units-swap-gk', 'units-swap-lk'].map(name => read(`${VIEW_UNITS_FIXTURE}/${name}.view.json`) as View), canonical, graph)
-assert.deepEqual(swap.report.filter(finding => finding.rule === 'family' && finding.configuration).map(finding => finding.message).sort(), [
-  'Unit a has the parent ganzes in units-swap-gk and the parent b in units-swap-lk, which are merged for one learner; the merged units keep the parent ganzes',
-  'Unit b has the parent a in units-swap-gk and the parent ganzes in units-swap-lk, which are merged for one learner; the merged units keep the parent a'])
 assert.deepEqual(swap.report.filter(finding => finding.rule === 'family' && !finding.configuration && finding.merged).map(finding => finding.message).sort(), [
   'Unit a lies under ganzes in units-swap-gk and under ganzes / b in units-swap-lk, which are merged for one learner',
   'Unit b lies under ganzes / a in units-swap-gk and under ganzes in units-swap-lk, which are merged for one learner'])

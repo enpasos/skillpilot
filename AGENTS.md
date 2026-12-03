@@ -35,16 +35,23 @@ built:
   the view. Sections become units without any view entry, and no file under
   `curricula/` changes. A `learningUnit` object (composition view 1.4) stays
   valid and only adds authored facts (promise, revision).
-  `learningUnitCoverage` is derived: a stated value is checked, a missing one
-  is computed. A catalog cluster inside a section stays a grouping inside that
-  unit.
+  `learningUnitCoverage` is computed for a view below format 1.4, which does
+  not state it. In format 1.4 the published schema still requires the field:
+  a stated `complete` stays a checked assurance, and a stated `partial` may
+  come from the earlier model and stays as stated even when the derived
+  coverage is complete. A catalog cluster inside a section stays a grouping
+  inside that unit.
 - **Opening.** A unit's opening is its own orientation goal when that goal is
   its first child, or the one a learning material binds
   (`curricula/unit-learning-materials.json`, the pilot E.1 to E.3). A unit
   without an opening is a valid unit; nothing waits for an opening that does
   not exist.
-- **Levels.** Level 1 (structure) is a hard error: a target under two units of
-  one view. Level 2 (the worst blunders, phase 2): the board order cannot be
+- **Levels.** Among the unit findings only level 1 (structure) is an error: a
+  target under two units of one view. Besides the unit findings, an invalid
+  `learningUnit` declaration and a wrong or missing coverage statement of a
+  1.4 view fail as the unchanged schema and checks require, and the Linear
+  Algebra course keeps all its rules hard. Level 2 (the worst blunders, phase
+  2): the board order cannot be
   built (`LU-E2`, E3, E4), a unit without a task, a unit above 8 goals, a task
   outside every unit with goals, a Land family that places a shared goal or
   section differently, merged views that disagree. Level 3 (the course level,
@@ -52,16 +59,23 @@ built:
   reader refuses a view for a level 2 or 3 finding.
 - **Readers.** `validate:composition-views` and `validate:learning-units` stay
   hard for level 1 and, unchanged, for the linear algebra course. For views,
-  `validate:learning-units` writes every level 2 and 3 finding to
+  only `validate:learning-units` writes every level 2 and 3 finding to
   `tmp/learning-unit-findings/findings.json` (git-ignored and not committed,
-  about 36 MB; no freshness gate) and prints a summary table per subject. The
+  about 36 MB; no freshness gate) and prints a summary table per subject;
+  `validate:composition-views` counts and prints them. The
   learner map and goal tree show every section with a target as a unit: its
   board draws the order of `app/src/utils/boardOrder.ts`; a board whose order
-  has a cycle keeps its earlier order, and so do the boards a learning
-  material or a stage identity binds. An undeclared section that would
-  merely wrap one atomic goal stays a unit in the model, but the map and tree
-  present that goal directly, as the rule of 21 November 2026 asks. The map's
-  construction-site note is gone. The backend reads the
+  has a cycle keeps its earlier order, and so do the boards a learning plan, a
+  learning material or a stage identity binds. An undeclared section that
+  would merely wrap one atomic goal stays a unit in the model, but the map and
+  tree present that goal directly, as the rule of 21 November 2026 asks. A
+  view whose derived coverage is complete qualifies for the map like a course
+  that states complete coverage; Mathematics and Physics keep the map in
+  every view. A view of another subject that leaves a target outside every
+  section is not offered in the map and leaves no trace there: the subject
+  stays in the goal tree, and a learner with no subject left in the map sees
+  the note that leads to the tree. The map's construction-site note is gone.
+  The backend reads the
   same rule; a section's focus ID stays `composition:<view>:structure:<node>`,
   so no stored focus, plan section, card state or unit assignment changes its
   ID.
@@ -78,18 +92,24 @@ day: 14,120 sections with a goal below them (probe 14,172), 11,323 owning goals
 differences come from the Cockpit's applicability filter (jurisdiction and
 course duration), which the probe did not apply, and from goals at the top
 level of a view, which lie outside every section. Over all 387 Gymnasium
-views: 17,643 units, 11,871 owning goals, 430 with an opening, 2,871 above 8
-goals, no level 1 finding, 85,988 level 2 and 135,494 level 3 findings. If
+views: 17,645 units, 11,871 owning goals, 430 with an opening, 2,871 above 8
+goals, no level 1 finding, 85,988 level 2 and 135,498 level 3 findings (the
+two Hessian Mathematics Sek II views count the root the runtime unwraps onto
+their stage goal as a unit). If
 every catalog cluster inside a section were its own unit, 602 of the 2,871
 oversized units would fall to 8 goals or fewer and 2,269 would remain; the
 clusters stay groupings in this package. The Cockpit projection is unchanged
-for every goal except that 18,775 section goals carry three more metadata
-fields (English label, first child, preparations). In the learner map,
+for every goal except that 18,951 goals carry added metadata fields: 18,775
+section goals their English label, first child and preparations, and the 176
+roots the runtime unwraps onto a canonical goal the same fields with their
+view and node ID. In the learner map,
 Mathematics keeps its 7,158 unit boards, 6,878 of which now draw their
 modelled order (6,902 were stand-ins before), and Physics its 3,122 (2,889);
 2,516 and 1,863 single-goal sections are still presented by their goal. 972
 of 29,763 sibling lists of the Mathematics tree and 148 of 13,069 in Physics
-change their order.
+change their order. Of the 197 views of the other subjects, 173 qualify for
+the map by their derived coverage; 18 Chemistry views and 3 Economics views
+leave targets outside every section, and the 3 overview views hold no unit.
 
 **Removable after this package, not removed** (the Product Owner sees the list
 before anything is deleted): `PROVISIONAL_STAGE_PLAN_UNITS` and the Hesse
@@ -1609,10 +1629,16 @@ a regular target below it is a unit; the paragraph above holds for it with
 promise and revision. Own goals are the targets under the section and under
 no deeper section; a target at the top level of a view lies outside every
 unit, and a catalog cluster inside a section stays a grouping. Coverage is
-derived and a stated value is checked. The opening is the first child when it
+computed for a view below format 1.4; a 1.4 view still states it as the
+published schema requires, a stated `complete` stays a checked assurance and
+a stated `partial` from the earlier model stays as stated. The opening is the
+first child when it
 is the unit's own orientation goal, or the one a learning material binds; a
-unit without an opening is valid. Only a target under two units is an error
-(level 1); the board order, a unit without a task or above 8 goals, a task
+unit without an opening is valid. Among the unit findings only a target under
+two units is an error (level 1); an invalid `learningUnit` declaration and a
+wrong or missing coverage statement of a 1.4 view fail as the unchanged
+schema and checks require, and the Linear Algebra course keeps all its rules
+hard. The board order, a unit without a task or above 8 goals, a task
 outside every unit with goals, family differences and merged views that
 disagree are level 2 findings; no opening, `LU-R1`, no English label, no
 promise and `LU-R3` are level 3. Family findings compare only facts both
@@ -1623,14 +1649,22 @@ scripts read it through `app/scripts/lib/viewLearningUnits.ts`, and
 `app/scripts/lib/viewUnitFindingsReport.ts` writes the report
 `tmp/learning-unit-findings/findings.json` (schema version 1: `subjects`,
 `views`, `oversizedUnits`, `configurations`, `findings` with the columns
-`level`, `rule`, `unitId`, `goalId`, `code`, `merged`). In the learner map the
+`level`, `rule`, `unitId`, `goalId`, `code`, `merged`); only
+`validate:learning-units` writes it, and `validate:composition-views` counts
+and prints the findings. In the learner map the
 identity of a board is chosen in this order: a plan-bound unit, a declared
 view unit, the stage table (Mathematics and Physics), the Hessian calendar
 records, a section a learning material binds (its board as before), then
 every other section with a target (its board draws `boardOrder.ts`, or keeps
-the tree's order on a cycle). The shared fixture is
+the tree's order on a cycle); an undeclared section around a single atomic
+goal is presented by that goal. A view whose derived coverage is complete
+qualifies for the map like a course that states it
+(`completeViewUnitLandscapeIds` in `learnerUnitMapPreview.ts`); Mathematics
+and Physics keep the map in every view. The shared fixture is
 `contracts/composition-view/v1.4/examples/units` (a view in format 1.2
-without any declaration, a unit without opening, a board with a cycle).
+without any declaration, a unit without opening, a board with a cycle, a root
+the runtime unwraps onto a canonical goal, two merged views whose units swap
+their parents).
 
 **Guided unit entry, Product Owner decision of 22 November 2026.** Each
 pedagogical unit with assessments of its own has one atomic orientation goal.
@@ -2590,7 +2624,9 @@ curricular-level terminology. Personalization Levels 1–4, QA maturity and goal
   declares; its view sections never join the stages of the Gymnasium. The
   backend passes the coverage statement on with the unit layer of the
   delivered landscape. A course whose tree comes through a composition view
-  does not qualify yet. Since 30 November 2026 the map draws nested declared
+  does not qualify yet. Since 3 December 2026 a view whose derived unit
+  coverage is complete qualifies in the same way (decision at the top).
+  Since 30 November 2026 the map draws nested declared
   units (issue #234): a unit that names a `parentUnitId` lies inside its
   parent at any depth; sibling units take their declared `order` (without it
   the present tree order) in the map's children, the laid-out board and the

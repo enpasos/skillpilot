@@ -15,10 +15,13 @@ import type { SkillLandscape } from '../src/landscapeTypes'
 import { selectCompositionViewExtensions, type ExtensionSelection } from '../src/utils/authoring/compositionViewLearningUnits'
 import { applyCompositionViewProjection } from '../src/utils/compositionViewRuntime'
 import { deriveLearnerUnitMapPreview, learnerUnitMapSubjectIds } from '../src/utils/learnerNavigation/learnerUnitMapPreview'
-import { buildLearnerUnitMapProjection, type LearnerUnitMapFixture } from '../src/utils/learnerNavigation/learnerUnitMapProjection'
+import { buildLearnerUnitMapProjection, filterLearnerUnitMapToSubjects, type LearnerUnitMapFixture } from '../src/utils/learnerNavigation/learnerUnitMapProjection'
 import { buildLearnerNavigationProjection, normalizeLearnerProjectedEntries } from '../src/utils/learnerTreeProjection'
 import { buildDirectChildrenMap } from '../src/utils/treeProjectionRuntime'
 import { buildSortedChildrenMap } from '../src/utils/learnerNavigation/treeSiblingOrder'
+import type { UiGoal } from '../src/goalTypes'
+import { UnitGraph } from './lib/learningUnitContracts'
+import { checkViewLearningUnits } from './lib/viewLearningUnits'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const FIXTURE = 'contracts/composition-view/v1.4/examples/units'
@@ -178,13 +181,14 @@ fach.childOrder = { after: [{ unit: 'werkstatt', after: 'mechanik' }] }
 const english = map(read(`${FIXTURE}/units-lk.view.json`), 'en').fixture
 assert.equal(english.entries[focusId('units-lk', 'bewegung')].title, 'Motion')
 
-// The map covers a subject whose view states complete coverage (checked), not one with a partial view.
+// M1: coverage is a derived fact. The map covers a subject whose view places every delivered target in exactly one unit,
+// whatever the view states: the Leistungskurs states it, the Grundkurs states "partial" from the earlier model.
 const covered = (file: string) => {
   const { goalIndexAll } = map(read(`${FIXTURE}/${file}`))
   return learnerUnitMapSubjectIds([], goalIndexAll).includes(subject.landscapeId)
 }
 assert.equal(covered('units-lk.view.json'), true)
-assert.equal(covered('units-gk.view.json'), false)
+assert.equal(covered('units-gk.view.json'), true, 'a derived complete coverage qualifies although the view states partial')
 // Every section is a unit: the Grundkurs view's complete statement holds; one with a target outside every section does not.
 const trueStatement = { ...read(`${FIXTURE}/units-gk.view.json`), learningUnitCoverage: 'complete' }
 assert.equal(learnerUnitMapSubjectIds([], map(trueStatement).goalIndexAll).includes(subject.landscapeId), true,
@@ -195,8 +199,60 @@ falseStatement.rootNodes[0].children = falseStatement.rootNodes[0].children.filt
 falseStatement.rootNodes.push(...werkstatt.children)
 assert.equal(learnerUnitMapSubjectIds([], map(falseStatement).goalIndexAll).includes(subject.landscapeId), false,
   'A complete statement with a target outside every section is not trusted')
-// A view of format 1.2 declares nothing and states nothing: the map list of subjects is unchanged by this rule.
-assert.equal(covered('units-sek1.view.json'), false)
+// A view of format 1.2 declares nothing and states nothing: its derived coverage is complete, so the subject qualifies
+// like a course that states it; with a target outside every section it does not, and the learner keeps the tree only.
+assert.equal(covered('units-sek1.view.json'), true, 'M1: a format 1.2 view with complete derived coverage qualifies for the map')
+{
+  const partial = read(`${FIXTURE}/units-sek1.view.json`)
+  partial.rootNodes.push({ kind: 'goalEntry', goalId: G.W })
+  assert.equal(learnerUnitMapSubjectIds([], map(partial).goalIndexAll).includes(subject.landscapeId), false,
+    'M1: a view with a target outside every section does not qualify')
+}
+
+// M2: an authored order against the actual demand between two children (Rechnen after Messen, while a goal of Messen needs
+// one of Rechnen) is a cycle of the board for the unit validator (LU-E2) and for the map: the board keeps the tree's order.
+{
+  const contradicted = read(`${FIXTURE}/units-sek1.view.json`)
+  contradicted.rootNodes[0].childOrder = { after: [{ unit: 'rechnen', after: 'messen' }] }
+  const validator = checkViewLearningUnits([contradicted], new Map([[subject.landscapeId, subject]]), new UnitGraph([subject as never]))
+  assert.deepEqual(validator.unitFindings.filter(finding => finding.code === 'LU-E2' || finding.code === 'LU-E3').map(finding => `${finding.code} ${finding.unitId}`).sort(),
+    ['LU-E2 sek1', 'LU-E3 messen'])
+  const { fixture } = map(contradicted)
+  assert.equal(fixture.entries[focusId('units-sek1', 'sek1')].boardOrder, undefined, 'M2: the map agrees with the validator: the board has a cycle')
+}
+
+// M3 and M4, the review's synthetic trees: sections of a fixture view under a Physics root, no catalog behind them.
+{
+  const MATHEMATICS = '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced'
+  const atom = (id: string, contains: string[] = [], landscapeId = PHYSICS, requires: string[] = []) => ({ id, title: id, description: id,
+    phase: 'GLOBAL', themenfeld: '', area: '', level: 0, core: true, weight: 1, tags: [] as string[], leitideen: [], kompetenzen: [], sourceRef: '',
+    requires, contains, examples: [], effectiveRequires: requires, inheritedRequires: [], type: contains.length ? 'cluster' : 'atomic',
+    nodeKind: 'tutor', landscapeId }) as unknown as UiGoal
+  const section = (id: string, children: string[]) => ({ ...atom(id, children), tags: ['synthetic:program-unit'],
+    extendedData: { syntheticStructureKind: 'compositionView', compositionViewId: 'fixture', compositionNodeId: id } }) as UiGoal
+  const project = (items: UiGoal[]) => {
+    const goals = new Map(items.map(item => [item.id, item]))
+    const visibleChildrenByParent = new Map(items.map(item => [item.id, [...item.contains]]))
+    const input = { rootGoals: [items[0]], goalIndexAll: goals, canonicalGoalIndexAll: goals, visibleChildrenByParent,
+      visibleGoalIds: new Set(goals.keys()), language: 'de' as const }
+    const preview = deriveLearnerUnitMapPreview(input)
+    const fixture = buildLearnerUnitMapProjection({ ...input, units: preview.units, after: preview.after, memberUnits: preview.memberUnits })
+    return { fixture, tree: buildSortedChildrenMap(visibleChildrenByParent, goals, 'learner', fixture, []) }
+  }
+  // M4: three independent sections keep their authored order Zulu, Alpha, Gamma in the tree; the board draws no arrow between them.
+  const independents = project([atom('Root', ['E']), section('E', ['Zulu', 'Alpha', 'Gamma']), section('Zulu', ['Zulu Goal']),
+    section('Alpha', ['a', 'b']), section('Gamma', ['c', 'd']), ...['Zulu Goal', 'a', 'b', 'c', 'd'].map(id => atom(id))])
+  assert.deepEqual(independents.tree.get('E'), ['Zulu', 'Alpha', 'Gamma'], 'M4: independent siblings keep the authored order')
+  assert.deepEqual(independents.fixture.scopeRelations?.E ?? [], [], 'M4: no arrow between independent siblings')
+  // M3: after another subject is filtered out, an undeclared section left with one goal shows that goal directly.
+  const filtered = project([atom('Root', ['E', 'Prep']), section('E', ['one']), atom('one', [], PHYSICS, ['other']),
+    { ...atom('Prep', ['other']), personalCurriculumProjection: { revision: 'atomic-prerequisite-learning-v1', role: 'structure', presentationOnly: true } } as UiGoal,
+    atom('other', [], MATHEMATICS)])
+  assert.deepEqual(filtered.fixture.entries.E?.children, ['one', 'other'])
+  const physicsOnly = filterLearnerUnitMapToSubjects(filtered.fixture, new Set([PHYSICS]))
+  assert.deepEqual([physicsOnly.entries[physicsOnly.rootId].children, physicsOnly.entries.E, physicsOnly.entryPaths?.E],
+    [['one'], undefined, [physicsOnly.rootId, 'one']], 'M3: no box around the single goal left by the subject filter')
+}
 
 // Under the Physics landscape ID the root node sek1 of the format 1.2 view joins the provisional stage Sekundarstufe I,
 // which takes precedence over the section's own unit (the stage table is removable after this package).
