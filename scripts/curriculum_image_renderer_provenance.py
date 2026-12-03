@@ -31,7 +31,10 @@ TRUSTED_MANIFESTS = {
 }
 TRUSTED_MANIFESTS_BY_SUBJECT = {
     "mathematik": TRUSTED_MANIFESTS,
-    "physik": {PHYSICS_MANIFEST_PATH: PHYSICS_MANIFEST_SHA256},
+    "physik": {
+        "curricula/DE/Gymnasium/quality/goal-visualization-review/physics-p3-20261202-renderer-v1/retained-phase2-20261203.manifest.json": "sha256:0a673d8a6f875076c30723b93b67562722c47dd16bf7790b6a94bd826f2532da",
+        "curricula/DE/Gymnasium/quality/goal-visualization-review/physics-phase2-20261203-renderer-v1/manifest.json": "sha256:2ca9a153e050dcf7c128852827009be370316ba3e1fb3c8458a2c1970136ad87",
+    },
 }
 ORIGIN_IMAGEGEN = "OpenAI/ChatGPT-Codex imagegen (model/version not exposed)"
 

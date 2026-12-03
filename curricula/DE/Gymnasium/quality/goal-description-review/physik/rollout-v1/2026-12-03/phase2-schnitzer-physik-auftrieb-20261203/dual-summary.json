@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:7d115d357d5f01a1f886c92b2f08fe6aff1fad8652e6d99f9995ba6a04c9c749",
+  "reviewInputFingerprint": "sha256:c5d31a16cbb4944de13acd4dc455110fb5accc51c54f4bcb1ad483aff38e00eb",
+  "goalCount": 1,
+  "rounds": {
+    "first": {
+      "campaignId": "phase2-schnitzer-physik-auftrieb-20261203-a",
+      "roundId": "phase2-schnitzer-physik-auftrieb-20261203-first-pass-a",
+      "independenceGroupId": "phase2-schnitzer-physik-auftrieb-20261203-independent-a",
+      "runIds": [
+        "phase2-schnitzer-physik-auftrieb-20261203-first-pass-a-codex-durchsicht"
+      ],
+      "providers": [
+        "OpenAI"
+      ],
+      "modelIdentities": [
+        "OpenAI::GPT-6::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "phase2-schnitzer-physik-auftrieb-20261203-b",
+      "roundId": "phase2-schnitzer-physik-auftrieb-20261203-first-pass-b",
+      "independenceGroupId": "phase2-schnitzer-physik-auftrieb-20261203-independent-b",
+      "runIds": [
+        "phase2-schnitzer-physik-auftrieb-20261203-first-pass-b-codex-durchsicht"
+      ],
+      "providers": [
+        "OpenAI"
+      ],
+      "modelIdentities": [
+        "OpenAI::OpenAI Codex (GPT-6)::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [
+      "OpenAI"
+    ],
+    "sharedModelIdentities": [],
+    "distinctProviderOrModel": true,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 1,
+    "unavailable": 0,
+    "requiresSynthesis": 1
+  },
+  "goals": [
+    {
+      "goalId": "e11b2ee9-e528-4857-9ecd-59bd460fba81",
+      "firstRecordId": "phase2-schnitzer-physik-auftrieb-20261203-first-pass-a-codex-durchsicht.e11b2ee9-e528-4857-9ecd-59bd460fba81",
+      "secondRecordId": "phase2-schnitzer-physik-auftrieb-20261203-first-pass-b-codex-durchsicht.e11b2ee9-e528-4857-9ecd-59bd460fba81",
+      "firstRunId": "phase2-schnitzer-physik-auftrieb-20261203-first-pass-a-codex-durchsicht",
+      "secondRunId": "phase2-schnitzer-physik-auftrieb-20261203-first-pass-b-codex-durchsicht",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}
