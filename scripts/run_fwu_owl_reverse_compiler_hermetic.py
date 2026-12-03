@@ -1491,6 +1491,51 @@ def runtime_closure_manifest(
     }
 
 
+def runtime_closure_difference(evidence_root: Path, limit: int = 12) -> str:
+    """Say how the runtime closures of run-a and run-b differ, for the failure message only.
+
+    Both manifests are already written when the comparison fails. The text names the files that only one run
+    opened and the files whose bytes differ, so a failing job explains itself without its evidence directory.
+    """
+    manifests: list[dict[str, Any]] = []
+    for run_id in ("run-a", "run-b"):
+        try:
+            manifests.append(
+                json.loads(
+                    (evidence_root / run_id / "runtime-closure-manifest.json").read_text(
+                        encoding="utf-8"
+                    )
+                )
+            )
+        except (OSError, ValueError) as error:
+            return f" (the manifest of {run_id} cannot be read for a comparison: {error})"
+    first, second = (
+        {record["path"]: record["sha256"] for record in manifest.get("files", [])}
+        for manifest in manifests
+    )
+    parts: list[str] = []
+    for label, paths in (
+        ("only run-a opened", sorted(set(first) - set(second))),
+        ("only run-b opened", sorted(set(second) - set(first))),
+        (
+            "different bytes",
+            sorted(path for path in set(first) & set(second) if first[path] != second[path]),
+        ),
+    ):
+        if paths:
+            more = f" and {len(paths) - limit} more" if len(paths) > limit else ""
+            parts.append(f"{label} ({len(paths)}): {', '.join(paths[:limit])}{more}")
+    fields = sorted(
+        key
+        for key in set(manifests[0]) | set(manifests[1])
+        if key != "files" and manifests[0].get(key) != manifests[1].get(key)
+    )
+    if fields:
+        parts.append(f"different manifest fields: {', '.join(fields)}")
+    summary = "; ".join(parts) or "the manifests differ only in their encoding"
+    return f" ({len(first)} files in run-a, {len(second)} in run-b; {summary})"
+
+
 def tool_binding(pinned: PinnedFile) -> dict[str, Any]:
     return {
         "path": str(pinned.path),
@@ -2632,6 +2677,7 @@ def execute(
         ):
             raise InvalidInput(
                 "isolated Python runtime closures are not byte-identical"
+                + runtime_closure_difference(args.evidence_dir)
             )
         evidence_a["fullValidatorLog"] = validate_reconstructed_package(
             run_id="run-a",
