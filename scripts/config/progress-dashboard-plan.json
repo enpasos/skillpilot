@@ -1,0 +1,603 @@
+{
+  "description": "Order and scope of the work shown by scripts/progress_dashboard.py, in the three phases of 3 December 2026: conversion to units, the worst blunders, the level of the linear algebra course. A task is a subject with one or more scopes (Land/stage, `views/all`, `catalog/...`) and the kinds of work counted there; a scope may use `*` for all Länder and `except` leaves scopes out; `split` cuts a task into the half-years or school years of its view. The order of phases and tasks is the order in which open work is expected to be done. A phase starts when the one before is finished, unless it `overlaps` it. A phase marked `atOnce` ends with one package for all views: it has no pace and nothing queues behind it. A phase marked `ownPace` gets a pace only from what moved after the phases before it were finished; earlier movement in its kinds of work was a side effect of other work. `unitRule.marker` names the file whose presence in a commit shows that the rule \"every section of a view with a regular target is a learning unit\" is in the code; without it only sections declared in their view count as units.",
+  "historyStart": "2026-11-27",
+  "subjects": {
+    "mathematik": {
+      "catalog": "MATHEMATIK",
+      "views": "mathematik",
+      "ledger": "mathematik",
+      "mapping": [
+        "math"
+      ],
+      "partsOf": [
+        "DE-HE"
+      ]
+    },
+    "physik": {
+      "catalog": "PHYSIK",
+      "views": "physik",
+      "ledger": "physik",
+      "mapping": [
+        "physi"
+      ],
+      "partsOf": [
+        "DE-HE"
+      ]
+    },
+    "chemie": {
+      "catalog": "CHEMIE",
+      "views": "chemie",
+      "ledger": "chemie",
+      "mapping": [
+        "chem"
+      ]
+    },
+    "biologie": {
+      "catalog": "BIOLOGIE",
+      "views": "biologie",
+      "ledger": "biologie",
+      "mapping": [
+        "bio"
+      ]
+    },
+    "wirtschaft": {
+      "catalog": "WIRTSCHAFT",
+      "views": "wirtschaft",
+      "ledger": "wirtschaftswissenschaften",
+      "mapping": [
+        "wirtschaft",
+        "econom",
+        "wwg",
+        "business"
+      ]
+    }
+  },
+  "goalKinds": [
+    "images",
+    "cards",
+    "formulas",
+    "passmarks"
+  ],
+  "kinds": {
+    "views": {
+      "label": "Ansichten umgestellt",
+      "unit": "Ansichten",
+      "help": "Ansichten, in denen jeder Abschnitt mit Zielen als Lerneinheit gilt und kein Ziel zwei Plätze hat"
+    },
+    "sections": {
+      "label": "Abschnitte als Einheiten",
+      "unit": "Einheiten",
+      "help": "Abschnitte mit mindestens einem regulären Ziel darunter, die als Lerneinheit gelten: per Regel, sobald sie auf main liegt, vorher nur mit Eintrag in der Ansicht"
+    },
+    "placed": {
+      "label": "Aufgaben in einer Einheit mit Zielen",
+      "unit": "Aufgaben",
+      "help": "Aufgaben, unter deren Abschnitt Verständnisziele liegen; die übrigen stehen in reinen Aufgabenabschnitten"
+    },
+    "tasked": {
+      "label": "Einheiten mit eigener Aufgabe",
+      "unit": "Einheiten",
+      "help": "Einheiten mit eigenen Verständniszielen, in denen mindestens eine Aufgabe liegt"
+    },
+    "sized": {
+      "label": "Einheiten mit höchstens 8 Zielen",
+      "unit": "Einheiten",
+      "help": "Einheiten mit eigenen Verständniszielen, die höchstens 8 davon haben, wie im Kurs Lineare Algebra"
+    },
+    "ordered": {
+      "label": "Reihenfolge der Einheiten ohne Kreis",
+      "unit": "Abschnitte",
+      "help": "Abschnitte mit mehreren Einheiten, deren Voraussetzungen und festgelegte Schritte sich nicht im Kreis drehen"
+    },
+    "family": {
+      "label": "Im Land einheitlich einsortiert",
+      "unit": "Ziele",
+      "help": "Ziele und Aufgaben, die in allen Ansichten des Landes im selben Abschnitt liegen"
+    },
+    "openings": {
+      "label": "Einheiten mit Einstieg",
+      "unit": "Einstiege",
+      "help": "Einheiten mit eigenen Verständniszielen, die einen eigenen Einstieg haben"
+    },
+    "closing": {
+      "label": "Ziele mit Abschlussaufgabe",
+      "unit": "Ziele",
+      "help": "Verständnisziele, die eine Aufgabe in ihrer eigenen Einheit oder der Einheit darüber prüft"
+    },
+    "labels": {
+      "label": "Englische Bezeichnung",
+      "unit": "Einheiten",
+      "help": "Einheiten mit englischer Bezeichnung"
+    },
+    "promises": {
+      "label": "Versprechen der Einheit",
+      "unit": "Einheiten",
+      "help": "Einheiten, die sagen, was man an ihrem Ende kann"
+    },
+    "sources": {
+      "label": "Amtlicher Beleg",
+      "unit": "Ziele",
+      "help": "Ziele, die eine Quellenentscheidung des Landes namentlich nennt"
+    },
+    "images": {
+      "label": "Bilder geprüft",
+      "unit": "Bilder",
+      "help": "Bild mit unabhängiger Zweitprüfung, in Physik auch mit entschiedener Pfeilprüfung"
+    },
+    "cards": {
+      "label": "Ziele mit Lernkarte",
+      "unit": "Ziele",
+      "help": "Verständnisziele mit mindestens einer Lernkarte"
+    },
+    "formulas": {
+      "label": "Formeln in TeX",
+      "unit": "Texte",
+      "help": "Texte, die Formeln noch als Klartext schreiben; Ausgangswert ist der höchste gemessene Stand"
+    },
+    "passmarks": {
+      "label": "Bestehensgrenzen",
+      "unit": "Aufgaben",
+      "help": "Aufgaben mit einer Bestehensgrenze über 85 Prozent; Ausgangswert ist der höchste gemessene Stand"
+    }
+  },
+  "phases": [
+    {
+      "id": "p1",
+      "label": "Phase 1 · Umstellung auf Einheiten",
+      "atOnce": true,
+      "note": "Jeder Abschnitt einer Ansicht, unter dem ein reguläres Ziel liegt, gilt als Lerneinheit. Das wird mit einem Paket für alle Ansichten zugleich wirksam und zählt, sobald es auf main liegt. Deshalb hat diese Phase kein Tempo, und die Termine danach rechnen ab heute.",
+      "tasks": [
+        {
+          "id": "p1-ph",
+          "label": "Physik",
+          "subject": "physik",
+          "scopes": [
+            "views/all"
+          ],
+          "kinds": [
+            "views",
+            "sections"
+          ]
+        },
+        {
+          "id": "p1-ma",
+          "label": "Mathematik",
+          "subject": "mathematik",
+          "scopes": [
+            "views/all"
+          ],
+          "kinds": [
+            "views",
+            "sections"
+          ]
+        },
+        {
+          "id": "p1-ch",
+          "label": "Chemie",
+          "subject": "chemie",
+          "scopes": [
+            "views/all"
+          ],
+          "kinds": [
+            "views",
+            "sections"
+          ]
+        },
+        {
+          "id": "p1-bi",
+          "label": "Biologie",
+          "subject": "biologie",
+          "scopes": [
+            "views/all"
+          ],
+          "kinds": [
+            "views",
+            "sections"
+          ]
+        },
+        {
+          "id": "p1-wi",
+          "label": "Wirtschaftswissenschaften",
+          "subject": "wirtschaft",
+          "scopes": [
+            "views/all"
+          ],
+          "kinds": [
+            "views",
+            "sections"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p2",
+      "label": "Phase 2 · Die gröbsten Schnitzer",
+      "ownPace": true,
+      "note": "Gezählt wird, was sich an den Dateien messen lässt. Inhaltliche Fehler kommen dazu, sobald ihre Liste im Repository liegt.",
+      "tasks": [
+        {
+          "id": "p2-he-ph-2",
+          "label": "Hessen · Physik, Oberstufe",
+          "subject": "physik",
+          "scopes": [
+            "DE-HE/SekII"
+          ],
+          "kinds": [
+            "placed",
+            "tasked",
+            "sized",
+            "ordered",
+            "family"
+          ]
+        },
+        {
+          "id": "p2-he-ma-2",
+          "label": "Hessen · Mathematik, Oberstufe",
+          "subject": "mathematik",
+          "scopes": [
+            "DE-HE/SekII"
+          ],
+          "kinds": [
+            "placed",
+            "tasked",
+            "sized",
+            "ordered",
+            "family"
+          ]
+        },
+        {
+          "id": "p2-he-ph-1",
+          "label": "Hessen · Physik, Sekundarstufe I (G9)",
+          "subject": "physik",
+          "scopes": [
+            "DE-HE/SekI"
+          ],
+          "kinds": [
+            "placed",
+            "tasked",
+            "sized",
+            "ordered",
+            "family"
+          ]
+        },
+        {
+          "id": "p2-he-ma-1",
+          "label": "Hessen · Mathematik, Sekundarstufe I (G9)",
+          "subject": "mathematik",
+          "scopes": [
+            "DE-HE/SekI"
+          ],
+          "kinds": [
+            "placed",
+            "tasked",
+            "sized",
+            "ordered",
+            "family"
+          ]
+        },
+        {
+          "id": "p2-la-ph",
+          "label": "Andere Länder · Physik",
+          "subject": "physik",
+          "scopes": [
+            "DE*/all"
+          ],
+          "kinds": [
+            "placed",
+            "tasked",
+            "sized",
+            "ordered",
+            "family"
+          ],
+          "except": [
+            "DE-HE/all"
+          ]
+        },
+        {
+          "id": "p2-la-ma",
+          "label": "Andere Länder · Mathematik",
+          "subject": "mathematik",
+          "scopes": [
+            "DE*/all"
+          ],
+          "kinds": [
+            "placed",
+            "tasked",
+            "sized",
+            "ordered",
+            "family"
+          ],
+          "except": [
+            "DE-HE/all"
+          ]
+        },
+        {
+          "id": "p2-ch",
+          "label": "Chemie",
+          "subject": "chemie",
+          "scopes": [
+            "DE*/all"
+          ],
+          "kinds": [
+            "placed",
+            "tasked",
+            "sized",
+            "ordered",
+            "family"
+          ]
+        },
+        {
+          "id": "p2-bi",
+          "label": "Biologie",
+          "subject": "biologie",
+          "scopes": [
+            "DE*/all"
+          ],
+          "kinds": [
+            "placed",
+            "tasked",
+            "sized",
+            "ordered",
+            "family"
+          ]
+        },
+        {
+          "id": "p2-wi",
+          "label": "Wirtschaftswissenschaften",
+          "subject": "wirtschaft",
+          "scopes": [
+            "DE*/all"
+          ],
+          "kinds": [
+            "placed",
+            "tasked",
+            "sized",
+            "ordered",
+            "family"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p3",
+      "label": "Phase 3 · Niveau des Kurses Lineare Algebra",
+      "note": "Texte, Bilder und Karten teilen sich alle Länder. Je Land kommen Einstiege, Abschlussaufgaben, Bezeichnungen und Belege dazu.",
+      "tasks": [
+        {
+          "id": "p3-he-ph-2",
+          "label": "Hessen · Physik, Oberstufe",
+          "subject": "physik",
+          "scopes": [
+            "DE-HE/SekII"
+          ],
+          "kinds": [
+            "openings",
+            "closing",
+            "labels",
+            "promises",
+            "sources",
+            "images",
+            "cards",
+            "formulas",
+            "passmarks"
+          ],
+          "split": true
+        },
+        {
+          "id": "p3-he-ma-2",
+          "label": "Hessen · Mathematik, Oberstufe",
+          "subject": "mathematik",
+          "scopes": [
+            "DE-HE/SekII"
+          ],
+          "kinds": [
+            "openings",
+            "closing",
+            "labels",
+            "promises",
+            "sources",
+            "images",
+            "cards",
+            "formulas",
+            "passmarks"
+          ],
+          "split": true
+        },
+        {
+          "id": "p3-he-ph-1",
+          "label": "Hessen · Physik, Sekundarstufe I (G9)",
+          "subject": "physik",
+          "scopes": [
+            "DE-HE/SekI"
+          ],
+          "kinds": [
+            "openings",
+            "closing",
+            "labels",
+            "promises",
+            "sources",
+            "images",
+            "cards",
+            "formulas",
+            "passmarks"
+          ],
+          "split": true
+        },
+        {
+          "id": "p3-he-ma-1",
+          "label": "Hessen · Mathematik, Sekundarstufe I (G9)",
+          "subject": "mathematik",
+          "scopes": [
+            "DE-HE/SekI"
+          ],
+          "kinds": [
+            "openings",
+            "closing",
+            "labels",
+            "promises",
+            "sources",
+            "images",
+            "cards",
+            "formulas",
+            "passmarks"
+          ],
+          "split": true
+        },
+        {
+          "id": "p3-la-ph",
+          "label": "Andere Länder · Physik",
+          "subject": "physik",
+          "scopes": [
+            "DE*/all"
+          ],
+          "kinds": [
+            "openings",
+            "closing",
+            "labels",
+            "promises",
+            "sources"
+          ],
+          "except": [
+            "DE-HE/all"
+          ]
+        },
+        {
+          "id": "p3-la-ma",
+          "label": "Andere Länder · Mathematik",
+          "subject": "mathematik",
+          "scopes": [
+            "DE*/all"
+          ],
+          "kinds": [
+            "openings",
+            "closing",
+            "labels",
+            "promises",
+            "sources"
+          ],
+          "except": [
+            "DE-HE/all"
+          ]
+        },
+        {
+          "id": "p3-ca-ph",
+          "label": "Physik, Ziele außerhalb Hessens",
+          "subject": "physik",
+          "scopes": [
+            "catalog/beyond-hesse"
+          ],
+          "kinds": [
+            "images",
+            "cards",
+            "formulas",
+            "passmarks"
+          ]
+        },
+        {
+          "id": "p3-ca-ma",
+          "label": "Mathematik, Ziele außerhalb Hessens",
+          "subject": "mathematik",
+          "scopes": [
+            "catalog/beyond-hesse"
+          ],
+          "kinds": [
+            "images",
+            "cards",
+            "formulas",
+            "passmarks"
+          ]
+        },
+        {
+          "id": "p3-ch-u",
+          "label": "Chemie, Einheiten",
+          "subject": "chemie",
+          "scopes": [
+            "DE*/all"
+          ],
+          "kinds": [
+            "openings",
+            "closing",
+            "labels",
+            "promises",
+            "sources"
+          ]
+        },
+        {
+          "id": "p3-ch-g",
+          "label": "Chemie, Ziele",
+          "subject": "chemie",
+          "scopes": [
+            "catalog/all"
+          ],
+          "kinds": [
+            "images",
+            "cards",
+            "formulas",
+            "passmarks"
+          ]
+        },
+        {
+          "id": "p3-bi-u",
+          "label": "Biologie, Einheiten",
+          "subject": "biologie",
+          "scopes": [
+            "DE*/all"
+          ],
+          "kinds": [
+            "openings",
+            "closing",
+            "labels",
+            "promises",
+            "sources"
+          ]
+        },
+        {
+          "id": "p3-bi-g",
+          "label": "Biologie, Ziele",
+          "subject": "biologie",
+          "scopes": [
+            "catalog/all"
+          ],
+          "kinds": [
+            "images",
+            "cards",
+            "formulas",
+            "passmarks"
+          ]
+        },
+        {
+          "id": "p3-wi-u",
+          "label": "Wirtschaftswissenschaften, Einheiten",
+          "subject": "wirtschaft",
+          "scopes": [
+            "DE*/all"
+          ],
+          "kinds": [
+            "openings",
+            "closing",
+            "labels",
+            "promises",
+            "sources"
+          ]
+        },
+        {
+          "id": "p3-wi-g",
+          "label": "Wirtschaftswissenschaften, Ziele",
+          "subject": "wirtschaft",
+          "scopes": [
+            "catalog/all"
+          ],
+          "kinds": [
+            "images",
+            "cards",
+            "formulas",
+            "passmarks"
+          ]
+        }
+      ]
+    }
+  ],
+  "unitRule": {
+    "marker": "app/scripts/lib/viewUnitFindingsReport.ts"
+  }
+}

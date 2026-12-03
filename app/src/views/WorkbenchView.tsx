@@ -1,6 +1,6 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
-import { ArrowRight, Blocks, BookOpenCheck, BookOpenText, FileDown, Gauge, Home, Image as ImageIcon, Layers3, ListChecks, Network, Split, Wrench } from 'lucide-react'
+import { ArrowRight, Blocks, BookOpenCheck, BookOpenText, FileDown, Gauge, Home, Image as ImageIcon, Layers3, ListChecks, Network, Split, TrendingUp, Wrench } from 'lucide-react'
 import { LanguageToggle } from '../components/LanguageToggle'
 import { PublicPageHeader } from '../components/PublicPageHeader'
 import { useLanguage } from '../contexts/LanguageContext'
@@ -13,6 +13,8 @@ interface WorkbenchTool {
   scope: string
   group: 'authoring' | 'review' | 'maintenance'
   download?: boolean
+  /** A page the local dev server serves itself, outside the routes of the application. */
+  serverPage?: boolean
   icon: React.ComponentType<{ size?: number; className?: string }>
 }
 
@@ -127,6 +129,15 @@ const WORKBENCH_TOOL_DEFINITIONS: Record<'de' | 'en', WorkbenchTool[]> = {
       icon: Gauge,
     },
     {
+      title: 'Fortschritts-Dashboard',
+      path: '/__progress-dashboard/',
+      description: 'Zeigt die Aufgaben auf dem Weg zur neuen Form in drei Phasen, hakt sie nach gemessenem Fortschritt ab und schätzt die Termine aus dem gemessenen Tempo.',
+      scope: 'Stände von main seit dem 27. November: Ansichten, Kataloge, Kartendecks, Bildprüfungen und Quellenzuordnungen',
+      group: 'maintenance',
+      serverPage: true,
+      icon: TrendingUp,
+    },
+    {
       title: 'Curriculum Mapping Workbench',
       path: '/curriculum-mapping-workbench',
       description: 'Zeigt Source-Snapshot und SkillPilot-Tree nebeneinander und macht Mapping-Belege bidirektional anklickbar.',
@@ -198,6 +209,15 @@ const WORKBENCH_TOOL_DEFINITIONS: Record<'de' | 'en', WorkbenchTool[]> = {
       icon: Gauge,
     },
     {
+      title: 'Progress Dashboard',
+      path: '/__progress-dashboard/',
+      description: 'Shows the tasks on the way to the new form in three phases, ticks them off from measured progress and estimates their end from the measured pace.',
+      scope: 'commits of main since 27 November: views, catalogs, card decks, image reviews, and source mappings',
+      group: 'maintenance',
+      serverPage: true,
+      icon: TrendingUp,
+    },
+    {
       title: 'Curriculum Mapping Workbench',
       path: '/curriculum-mapping-workbench',
       description: 'Shows source snapshot and SkillPilot tree side by side with bidirectional evidence navigation.',
@@ -211,7 +231,8 @@ const WORKBENCH_TOOL_DEFINITIONS: Record<'de' | 'en', WorkbenchTool[]> = {
 export const WorkbenchView: React.FC = () => {
   const { language } = useLanguage()
   const copy = WORKBENCH_COPY[language]
-  const tools = WORKBENCH_TOOL_DEFINITIONS[language]
+  // A page of the dev server exists only in the locally started application.
+  const tools = WORKBENCH_TOOL_DEFINITIONS[language].filter((tool) => !tool.serverPage || import.meta.env.DEV)
   const authoringTools = tools.filter((tool) => tool.group === 'authoring')
   const reviewTools = tools.filter((tool) => tool.group === 'review')
   const maintenanceTools = tools.filter((tool) => tool.group === 'maintenance')
@@ -254,6 +275,13 @@ export const WorkbenchView: React.FC = () => {
     if (tool.download) {
       return (
         <a key={tool.path} href={tool.path} download className={className}>
+          {content}
+        </a>
+      )
+    }
+    if (tool.serverPage) {
+      return (
+        <a key={tool.path} href={tool.path} className={className}>
           {content}
         </a>
       )
