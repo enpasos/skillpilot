@@ -15,7 +15,16 @@ export type Leitidee = 'L1' | 'L2' | 'L3' | 'L4' | 'L5'
 
 export interface NavigationSource { id: string; title: string; kind: 'canonicalSubtree' }
 
+/**
+ * The place of a task that the rule "a task belongs to the unit of what it examines" moved into a unit, among the tasks
+ * moved into that unit (`utils/taskUnitPlacement.ts`). Runtime-only data: a symbol key, which no authored, stored or
+ * serialized goal can carry (JSON and `structuredClone` drop it; object spread keeps it).
+ */
+export const MOVED_TASK_RANK: unique symbol = Symbol('movedTaskRank')
+
 export interface UiGoal {
+  /** Set only by the task placement on the learner's tree: see `MOVED_TASK_RANK`. */
+  [MOVED_TASK_RANK]?: number
   /** Explicit canonicalSubtree references in this composition placement. */
   compositionSubtrees?: { id: string; title: string }[]
   /** Sources of a child placed directly here by the learner navigation projection. */

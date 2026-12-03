@@ -1,4 +1,4 @@
-import { learnerGoalPresentationKind, type UiGoal } from '../goalTypes'
+import { learnerGoalPresentationKind, MOVED_TASK_RANK, type UiGoal } from '../goalTypes'
 import { reachesSibling, unitStudyRelations, type SiblingRelation, type UnitStudyOrder } from './unitStudyOrder'
 
 export interface GoalSortOptions extends UnitStudyOrder {
@@ -20,14 +20,13 @@ type SoftMatrix = Map<string, Map<string, number>>
 
 /**
  * The mark of a task that the rule "a task belongs to the unit of what it examines" moved into a unit
- * (`app/src/utils/taskUnitPlacement.ts`): its place among the tasks moved into that unit, in their authored order. Such
- * a task comes after every other child of the unit, before any other order key; only a prerequisite among the
- * siblings still comes first.
+ * (`app/src/utils/taskUnitPlacement.ts`): its place among the tasks moved into that unit, in the order of the learner's
+ * tree before the rule. Such a task comes after every other child of the unit, before any other order key; only a
+ * sibling that requires it still comes after it, so an entry that requires a moved task follows that task. The mark is
+ * runtime-only (`MOVED_TASK_RANK`, a symbol key): an authored or stored field never gives a goal this place.
  */
-export const MOVED_TASK_ORDER_KEY = 'movedTaskOrder'
-
 const getMovedTaskOrder = (goal: UiGoal): number | undefined => {
-  const value = (goal.extendedData as Record<string, unknown> | undefined)?.[MOVED_TASK_ORDER_KEY]
+  const value = goal[MOVED_TASK_RANK]
   return typeof value === 'number' && Number.isFinite(value) ? value : undefined
 }
 

@@ -197,6 +197,11 @@ type LearningMapReturnTarget = 'opener' | 'tree' | 'none'
 export interface LearnerViewProps {
   rootGoals: UiGoal[]
   goalIndexAll: Map<string, UiGoal>
+  /**
+   * The goal the Cockpit shows for an id: a section the task placement leaves without a goal is not shown and reads
+   * as the nearest shown section above (undefined: none). Default: every id as it is.
+   */
+  shownGoalIdOf?: (id: string) => string | undefined
   canonicalGoalSources?: readonly { goals: readonly UiGoal[] }[]
   getMastery: (goalId: string) => number
   currentGoal: UiGoal | null
@@ -445,6 +450,7 @@ const personalCurriculumConfigsEqual = (
 export const LearnerView: React.FC<LearnerViewProps> = ({
   rootGoals,
   goalIndexAll,
+  shownGoalIdOf,
   canonicalGoalSources,
   getMastery,
   currentGoal,
@@ -1297,24 +1303,33 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
     else if (decision === 'settled' && !intent.routeSettled) saveUnitStudyIntent({ ...intent, routeSettled: true })
   }, [skillpilotId, rootLandscapeId, landscapeId, currentRouteGoalId, learnerStateLoadStatus, isPersonalConfigHydrating, learnerTreeScopeKey])
 
+  // The stored focus as the Cockpit shows it: a focus on a section it does not show reads as the nearest shown section
+  // above (display only; the stored focus is written only by the learner's own choice).
+  const shownPlannedGoals = useMemo(() => shownGoalIdOf
+    ? new Set(Array.from(plannedGoals).flatMap((goalId) => {
+      const shown = shownGoalIdOf(goalId)
+      return shown === undefined ? [] : [shown]
+    }))
+    : plannedGoals, [plannedGoals, shownGoalIdOf])
+
   const plannedScopeGoalIds = useMemo(() => {
-    if (plannedGoals.size === 0) {
+    if (shownPlannedGoals.size === 0) {
       return new Set<string>()
     }
 
-    return buildCanonicalFocusScope(plannedGoals, goalIndexAll, canonicalGoalSources)
-  }, [goalIndexAll, plannedGoals, canonicalGoalSources])
+    return buildCanonicalFocusScope(shownPlannedGoals, goalIndexAll, canonicalGoalSources)
+  }, [goalIndexAll, shownPlannedGoals, canonicalGoalSources])
 
   // One focus region for the tree, the map and the goal card, over the goals and children the tree shows; the rows
   // that stand in for a focus the view does not show (the tree's sky dot) count as its root (display only).
   const focusRegions = useMemo<FocusRegionMap>(() => plannedScopeGoalIds.size === 0 ? new Map() : buildFocusRegions(
     visibleRootGoals.map((goal) => goal.id), learnerVisibleChildrenByParent, plannedScopeGoalIds,
-    buildRenderedScopeMarkerGoalIds(navigationGoals, learnerVisibleChildrenByParent, plannedScopeGoalIds, plannedGoals),
-  ), [visibleRootGoals, learnerVisibleChildrenByParent, navigationGoals, plannedScopeGoalIds, plannedGoals])
+    buildRenderedScopeMarkerGoalIds(navigationGoals, learnerVisibleChildrenByParent, plannedScopeGoalIds, shownPlannedGoals),
+  ), [visibleRootGoals, learnerVisibleChildrenByParent, navigationGoals, plannedScopeGoalIds, shownPlannedGoals])
   const focusTitle = useMemo(() => {
-    const focusGoal = Array.from(plannedGoals).map((goalId) => navigationGoals.get(goalId) ?? goalIndexAll.get(goalId)).find(Boolean)
+    const focusGoal = Array.from(shownPlannedGoals).map((goalId) => navigationGoals.get(goalId) ?? goalIndexAll.get(goalId)).find(Boolean)
     return focusGoal?.title
-  }, [plannedGoals, navigationGoals, goalIndexAll])
+  }, [shownPlannedGoals, navigationGoals, goalIndexAll])
 
   useEffect(() => {
     const represented = targetByAlias.get(currentRouteGoalId)
@@ -1513,15 +1528,15 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
 
   // Reveal Scope (Planned Goals) Logic
   const revealScope = useCallback(() => {
-    if (effectiveLearnerParentMap.size === 0 || plannedGoals.size === 0) return
+    if (effectiveLearnerParentMap.size === 0 || shownPlannedGoals.size === 0) return
     // Prefer a visible representative of the scope. Canonical planned roots can
     // be hidden by composition views while their descendants are still visible.
     const targetId =
       effectiveActiveGoalId && plannedScopeGoalIds.has(effectiveActiveGoalId) && visibleGoals.has(effectiveActiveGoalId)
         ? effectiveActiveGoalId
-        : Array.from(plannedGoals).find((goalId) => visibleGoals.has(goalId))
+        : Array.from(shownPlannedGoals).find((goalId) => visibleGoals.has(goalId))
           ?? Array.from(plannedScopeGoalIds).find((goalId) => visibleGoals.has(goalId))
-          ?? Array.from(plannedGoals)[0]
+          ?? Array.from(shownPlannedGoals)[0]
     if (!targetId) return
     requestNavigationReveal(targetId)
     setExpandedGoalIds(buildCollapsedFocusPath(targetId))
@@ -1533,7 +1548,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
     currentRouteGoalId,
     effectiveActiveGoalId,
     effectiveLearnerParentMap,
-    plannedGoals,
+    shownPlannedGoals,
     plannedScopeGoalIds,
     requestNavigationReveal,
     visibleGoals,
@@ -3829,7 +3844,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
               rootGoals={visibleRootGoals}
               allGoals={navigationGoals}
               getMastery={getEffectiveMastery}
-              plannedGoals={plannedGoals}
+              plannedGoals={shownPlannedGoals}
               plannedScopeGoalIds={plannedScopeGoalIds}
               onTogglePlan={togglePlan}
               onSelect={onSelectGoal}
@@ -4216,7 +4231,7 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
                       }
                       showLearnerTools={true}
                       hideTechnicalStructureUi
-                      isPlanned={plannedGoals.has(currentGoal.id)}
+                      isPlanned={shownPlannedGoals.has(currentGoal.id)}
                       focusRegion={(() => {
                         const goalId = targetByAlias.get(currentGoal.id) ?? currentGoal.id
                         return focusRegions.has(goalId) ? focusRegionOf(focusRegions, goalId)

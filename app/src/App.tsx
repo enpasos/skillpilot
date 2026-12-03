@@ -897,6 +897,7 @@ const App: React.FC = () => {
             <LearnerView
               rootGoals={core.breadcrumbRootGoals}
               goalIndexAll={core.goalIndexAll}
+              shownGoalIdOf={core.shownGoalIdOf}
               canonicalGoalSources={core.prerequisiteGoalSources}
               getMastery={core.getMasteryValue}
               currentGoal={core.currentGoal}

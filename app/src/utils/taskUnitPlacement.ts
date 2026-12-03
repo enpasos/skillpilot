@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: Apache-2.0
 /**
  * A task belongs to the unit of what it examines (rule of 3 December 2026, decided by Claude under the Product
- * Owner's blanket approval). Terms: an understanding goal is an atomic goal of kind `ordinary` or `orientation`, a
+ * Owner's blanket approval, reworked after its independent review the same day). Terms: an understanding goal is an atomic goal of kind `ordinary` or `orientation`, a
  * task one of kind `assessment` (`atomicGoalKind`, the kinds of `UnitGraph.kind` and of the backend's completion
  * profile). What a task examines are the understanding goals among the atomic goals it requires directly (its own
  * requires and those of its catalog ancestors, a required cluster with the atomic goals below it) that are regular
@@ -10,26 +10,33 @@
  *   1. A task whose section holds an understanding goal (its own or below it) stays where the view puts it.
  *   2. Otherwise its unit is the lowest section that holds every goal it examines. If that unit lies above the task's
  *      own section, the task stays and closes that unit in its labelled group; otherwise it moves to the end of that
- *      unit, after the unit's goals and child units, several moved tasks in their authored order (ties by title).
- *      A unit whose cut a learning material binds (the reviewed Hessian E.1 to E.3 units of
- *      `curricula/unit-learning-materials.json`) takes no moved task: rule 2 passes over it to the section above
- *      (decided by builder A, so that the reviewed cut and the E.1 pilot stay as they are).
+ *      unit, after the unit's goals and child units. Several moved tasks keep the order in which the learner's tree
+ *      lists them before the rule (depth first in document order, inside one catalog subtree the order of
+ *      `contains`; `ViewUnitProjection.targetOrder`), never a title order. A unit that takes no moved task is passed
+ *      over to the section above: a declared unit (a section with a `learningUnit` object, view format 1.4), whose
+ *      cut and opening gate are reviewed, and a unit whose cut a learning material binds (the reviewed Hessian E.1 to
+ *      E.3 units of `curricula/unit-learning-materials.json`). A course unit declared on its catalog cluster and a
+ *      `programUnits` unit are no section of a view and keep their catalog members, so no task moves into them.
  *   3. A task that examines no understanding goal of the learner's tree stays (a level 2 finding as before). So does
- *      a task whose examined goals lie under no common section (decided by builder A: the smallest reading of rule 2).
- *   4. A section that holds no goal any more is not part of the learner's tree.
+ *      a task whose examined goals lie under no common section.
+ *   4. A section that the moves leave without a goal is not shown: a display rule of the Cockpit
+ *      (`placeTasksInLearnerTree`). The backend keeps it as a section of the learner's tree without a goal of its
+ *      own. A focus on such a section reads as the nearest shown section above (`shownSectionAbove`).
  *
  * The rule is applied to the tree the learner gets (after the merge of course profiles, the extension choice and
  * every existing projection step) and changes only the parent of moved tasks, their order in the target unit and
- * the removed empty sections: never `requires`, mastery, ids or the authored view. Its readers: the Cockpit's
- * learner projection (tree, map and focus picker share it, `useAppCore`), `projectSourceViewUnits` and the merged
- * course profiles of the unit validator. Goal books, exports, packages, `validate:composition-views` and every other
- * gate keep reading the authored view. The shared fixture is `contracts/composition-view/v1.4/examples/task-units`.
+ * the sections the Cockpit does not show: never `requires`, mastery, ids, stored focus or plans, or the authored
+ * view. The place of a moved task among the moved tasks is runtime-only data (`MOVED_TASK_RANK`, a symbol key no
+ * authored or serialized goal can carry). Its readers: the Cockpit's learner projection (tree, map and focus picker
+ * share it, `useAppCore`), `projectSourceViewUnits` and the merged course profiles of the unit validator. Goal
+ * books, exports, packages, the trainer, `validate:composition-views` and every other gate keep reading the
+ * authored view. The shared fixture is `contracts/composition-view/v1.4/examples/task-units`.
  */
 import type { UiGoal } from '../goalTypes'
-import { isOrientationGoal } from '../goalTypes'
+import { isOrientationGoal, MOVED_TASK_RANK } from '../goalTypes'
 import type { MapPracticeMaterial } from '../components/learningUnitMap/types'
 import { isViewStructureGoal, projectViewLearningUnits, type ProjectedViewUnit, type ViewUnitProjection } from './compositionViewUnits'
-import { MOVED_TASK_ORDER_KEY } from './goalSorter'
+import { projectCompositionChildOrder } from './authoring/compositionViewAuthoring'
 import { isUnitMaterialSource, UNIT_MAP_LEARNING_MATERIALS } from './unitLearningMaterial'
 
 export type AtomicGoalKind = 'assessment' | 'memory' | 'orientation' | 'ordinary'
@@ -71,13 +78,13 @@ export interface TaskUnitPlace {
   examinedGoalIds: string[]
 }
 
-/** The rule's decisions for one view's units. */
+/** The rule's decisions for one view's units. ID-indexed results are maps: a section may be named `constructor`. */
 export interface TaskUnitPlacement {
-  /** Every task of the units and outside them, in authored order. */
-  tasks: Record<string, TaskUnitPlace>
-  /** Per unit the tasks that move into it, in authored order (ties by title). */
-  movedInto: Record<string, string[]>
-  /** Units (node ids) left without any goal, in tree order: no part of the learner's tree. */
+  /** Every task of the units and outside them, in the order of the learner's tree before the rule. */
+  tasks: Map<string, TaskUnitPlace>
+  /** Per unit the tasks that move into it, in the order of the learner's tree before the rule. */
+  movedInto: Map<string, string[]>
+  /** Units (node ids) left without any goal, in tree order: the Cockpit does not show them. */
   removedUnitIds: string[]
 }
 
@@ -86,9 +93,6 @@ export interface TaskUnitGraph {
   kindOf: (goalId: string) => AtomicGoalKind
   /** The atomic goals a goal requires directly: its own and its catalog ancestors' requires, a cluster with its atoms. */
   requiredAtomsOf: (goalId: string) => readonly string[]
-  /** The authored place of a goal (pre-order position in the tree); absent: ordered by title, then id. */
-  positionOf?: (goalId: string) => number | undefined
-  titleOf?: (goalId: string) => string
   /** A task the rule leaves where it is because the tree places it in more than one section (a level 1 finding). */
   placedMoreThanOnce?: (goalId: string) => boolean
   /** A unit whose cut a learning material binds: it takes no moved task, and rule 2 passes over it. */
@@ -101,13 +105,19 @@ export function materialBindsUnit(materials: readonly MapPracticeMaterial[], lan
   return materials.some(material => isUnitMaterialSource(material, section))
 }
 
-type PlacementUnit = Pick<ProjectedViewUnit, 'id' | 'parentUnitId' | 'ownGoalIds' | 'childUnitIds' | 'preparationGoalIds'>
+type PlacementUnit = Pick<ProjectedViewUnit, 'id' | 'parentUnitId' | 'ownGoalIds' | 'childUnitIds' | 'preparationGoalIds' | 'declaration'>
 
-/** The rule on one view's units (in tree order, parents before their children). Pure: reads, never changes the units. */
-export function decideTaskUnitPlacement(projection: { units: readonly PlacementUnit[]; goalIdsOutsideUnits: readonly string[] },
-  graph: TaskUnitGraph): TaskUnitPlacement {
+/**
+ * The rule on one view's units (in tree order, parents before their children). Pure: reads, never changes the units.
+ * Several tasks keep the order of `targetOrder` (the learner's tree before the rule); a task it does not list comes
+ * last, by id.
+ */
+export function decideTaskUnitPlacement(projection: { units: readonly PlacementUnit[]; goalIdsOutsideUnits: readonly string[];
+  targetOrder?: readonly string[] }, graph: TaskUnitGraph): TaskUnitPlacement {
   const units = projection.units
   const byId = new Map(units.map(unit => [unit.id, unit]))
+  // A declared unit and a unit a learning material binds take no moved task: their cut and opening gate are reviewed.
+  const takesNoMovedTask = (unitId: string) => !!byId.get(unitId)?.declaration || !!graph.boundUnit?.(unitId)
   // A reader never trusts that a merged structure is a tree: each chain visits a unit once.
   const chainOf = (unitId: string) => {
     const chain: string[] = []
@@ -135,18 +145,16 @@ export function decideTaskUnitPlacement(projection: { units: readonly PlacementU
   for (const goalId of projection.goalIdsOutsideUnits) {
     if (!candidates.has(goalId) && graph.kindOf(goalId) === 'assessment') candidates.set(goalId, null)
   }
-  const title = (goalId: string) => graph.titleOf?.(goalId) ?? ''
-  const authoredOrder = (left: string, right: string) => {
-    const a = graph.positionOf?.(left) ?? Number.MAX_SAFE_INTEGER, b = graph.positionOf?.(right) ?? Number.MAX_SAFE_INTEGER
-    return a - b || title(left).localeCompare(title(right), 'de-DE') || (left < right ? -1 : left > right ? 1 : 0)
-  }
-  const tasks: Record<string, TaskUnitPlace> = {}
-  const movedInto: Record<string, string[]> = {}
-  for (const taskId of [...candidates.keys()].sort(authoredOrder)) {
+  const rank = new Map((projection.targetOrder ?? []).map((goalId, index) => [goalId, index] as const))
+  const at = (goalId: string) => rank.get(goalId) ?? Number.MAX_SAFE_INTEGER
+  const treeOrder = (left: string, right: string) => at(left) - at(right) || (left < right ? -1 : left > right ? 1 : 0)
+  const tasks = new Map<string, TaskUnitPlace>()
+  const movedInto = new Map<string, string[]>()
+  for (const taskId of [...candidates.keys()].sort(treeOrder)) {
     const sectionId = candidates.get(taskId)!
     const examinedGoalIds = [...new Set(graph.requiredAtomsOf(taskId))]
       .filter(goalId => goalId !== taskId && owners.has(goalId) && understands(graph.kindOf(goalId))).sort()
-    const place = (rule: TaskUnitRule, unitId: string | null) => { tasks[taskId] = { rule, sectionId, unitId, examinedGoalIds } }
+    const place = (rule: TaskUnitRule, unitId: string | null) => { tasks.set(taskId, { rule, sectionId, unitId, examinedGoalIds }) }
     if ((sectionId !== null && holdsUnderstanding.has(sectionId)) || (owners.get(taskId)?.length ?? 0) > 1 || graph.placedMoreThanOnce?.(taskId)) {
       place('stays', sectionId)
       continue
@@ -156,19 +164,19 @@ export function decideTaskUnitPlacement(projection: { units: readonly PlacementU
       continue
     }
     const chains = examinedGoalIds.map(goalId => chainOf(owners.get(goalId)![0]))
-    const unitId = chains[0].find(candidate => !graph.boundUnit?.(candidate) && chains.every(chain => chain.includes(candidate)))
+    const unitId = chains[0].find(candidate => !takesNoMovedTask(candidate) && chains.every(chain => chain.includes(candidate)))
     if (unitId === undefined) place('staysNoCommonUnit', null)
     else if (sectionId !== null && chainOf(sectionId).includes(unitId)) place('closesUnitAbove', unitId)
     else {
       place('moves', unitId)
-      movedInto[unitId] = [...movedInto[unitId] ?? [], taskId]
+      movedInto.set(unitId, [...movedInto.get(unitId) ?? [], taskId])
     }
   }
-  // Rule 4: a unit whose total scope holds no goal after the moves is no part of the learner's tree.
-  const movedOut = new Set(Object.values(movedInto).flat())
+  // Rule 4: a unit whose total scope holds no goal after the moves is not shown.
+  const movedOut = new Set([...movedInto.values()].flat())
   const kept = new Set<string>()
   for (const unit of [...units].reverse()) {
-    const own = unit.ownGoalIds.filter(goalId => !movedOut.has(goalId)).length + (movedInto[unit.id]?.length ?? 0)
+    const own = unit.ownGoalIds.filter(goalId => !movedOut.has(goalId)).length + (movedInto.get(unit.id)?.length ?? 0)
     if (own > 0 || unit.childUnitIds.some(child => kept.has(child))) kept.add(unit.id)
   }
   return { tasks, movedInto, removedUnitIds: units.filter(unit => !kept.has(unit.id)).map(unit => unit.id) }
@@ -177,14 +185,19 @@ export function decideTaskUnitPlacement(projection: { units: readonly PlacementU
 /** The counts of the rule's decisions, one per rule. */
 export function countTaskUnitPlacement(placement: TaskUnitPlacement | undefined): Record<TaskUnitRule, number> {
   const counts = Object.fromEntries(TASK_UNIT_RULES.map(rule => [rule, 0])) as Record<TaskUnitRule, number>
-  for (const place of Object.values(placement?.tasks ?? {})) counts[place.rule]++
+  for (const place of placement?.tasks.values() ?? []) counts[place.rule]++
   return counts
+}
+
+/** The tasks that stay in their section (rule 1) although they examine no understanding goal (a count of the report). */
+export function countTasksExaminingNothing(placement: TaskUnitPlacement | undefined): number {
+  return [...placement?.tasks.values() ?? []].filter(place => place.rule === 'stays' && place.examinedGoalIds.length === 0).length
 }
 
 /** Each unit's closing tasks: the tasks of a labelled group below it that close it (rule 2), so they are no stray tasks. */
 function withClosingTasks(units: ProjectedViewUnit[], placement: TaskUnitPlacement): ProjectedViewUnit[] {
   const closing = new Map<string, string[]>()
-  for (const [taskId, place] of Object.entries(placement.tasks)) {
+  for (const [taskId, place] of placement.tasks) {
     if (place.rule === 'closesUnitAbove' && place.unitId) closing.set(place.unitId, [...closing.get(place.unitId) ?? [], taskId])
   }
   return units.map(unit => closing.has(unit.id) ? { ...unit, closingTaskIds: closing.get(unit.id)!.slice().sort() } : unit)
@@ -203,12 +216,17 @@ export function annotateTaskUnitPlacement(projection: ViewUnitProjection, placem
 export function placeTasksInViewUnits(projection: ViewUnitProjection, graph: TaskUnitGraph): ViewUnitProjection {
   const placement = decideTaskUnitPlacement(projection, graph)
   const removed = new Set(placement.removedUnitIds)
-  const movedOut = new Set(Object.values(placement.movedInto).flat())
-  const units = projection.units.filter(unit => !removed.has(unit.id)).map(unit => ({
+  const movedOut = new Set([...placement.movedInto.values()].flat())
+  // A sibling order A -> B survives when the section X between them (A -> X -> B) is not shown any more: the order is
+  // projected onto the remaining siblings, as `compositionSiblingOrder` does for a single view.
+  const remaining = projection.units.filter(unit => !removed.has(unit.id))
+  const order = projectCompositionChildOrder({ after: projection.units.flatMap(unit => unit.after.map(after => ({ unit: unit.id, after }))) },
+    remaining.map(unit => unit.id)).after
+  const units = remaining.map(unit => ({
     ...unit,
-    ownGoalIds: [...unit.ownGoalIds.filter(goalId => !movedOut.has(goalId)), ...placement.movedInto[unit.id] ?? []].sort(),
+    ownGoalIds: [...unit.ownGoalIds.filter(goalId => !movedOut.has(goalId)), ...placement.movedInto.get(unit.id) ?? []].sort(),
     childUnitIds: unit.childUnitIds.filter(child => !removed.has(child)),
-    after: unit.after.filter(previous => !removed.has(previous)),
+    after: order.filter(pair => pair.unit === unit.id).map(pair => pair.after),
   }))
   // Places among the siblings close up where a sibling left.
   const siblings = new Map<string | undefined, ProjectedViewUnit[]>()
@@ -216,7 +234,7 @@ export function placeTasksInViewUnits(projection: ViewUnitProjection, graph: Tas
   for (const group of siblings.values()) [...group].sort((left, right) => left.order - right.order).forEach((unit, index) => { unit.order = index })
   const byId = new Map(units.map(unit => [unit.id, unit]))
   const targetNodeIds = { ...projection.targetNodeIds }, targetClusterIds = { ...projection.targetClusterIds }
-  for (const [unitId, taskIds] of Object.entries(placement.movedInto)) {
+  for (const [unitId, taskIds] of placement.movedInto) {
     const unit = byId.get(unitId)
     if (!unit) continue
     for (const taskId of taskIds) {
@@ -225,7 +243,10 @@ export function placeTasksInViewUnits(projection: ViewUnitProjection, graph: Tas
     }
   }
   const outside = projection.goalIdsOutsideUnits.filter(goalId => !movedOut.has(goalId))
-  return annotateTaskUnitPlacement({ ...projection, coverage: outside.length ? 'partial' : 'complete', units, goalIdsOutsideUnits: outside,
+  // The order before the rule does not describe the placed units: the result carries none.
+  const rest = { ...projection }
+  delete rest.targetOrder
+  return annotateTaskUnitPlacement({ ...rest, coverage: outside.length ? 'partial' : 'complete', units, goalIdsOutsideUnits: outside,
     structureNodeIds: projection.structureNodeIds.filter(nodeId => !removed.has(nodeId)), targetNodeIds, targetClusterIds }, placement)
 }
 
@@ -233,14 +254,25 @@ export function placeTasksInViewUnits(projection: ViewUnitProjection, graph: Tas
 export function catalogRequiredAtoms(goals: Iterable<Pick<UiGoal, 'id' | 'contains' | 'requires' | 'effectiveRequires'>>): (goalId: string) => string[] {
   const byId = new Map([...goals].map(goal => [goal.id, goal]))
   const resolve = (ref: string) => byId.has(ref) ? ref : ref.includes(':') && byId.has(ref.split(':')[1]) ? ref.split(':')[1] : undefined
+  // The atoms below a goal: one walk per goal that visits each goal once, even on a cycle of `contains`; only a
+  // completed walk is kept, so a cycle never leaves a partial result behind (A = [B, G], B = [A] gives G for both).
+  const childrenOf = (goalId: string) => (byId.get(goalId)?.contains ?? []).map(resolve).filter((child): child is string => child !== undefined)
   const atomsMemo = new Map<string, string[]>()
-  const atoms = (goalId: string, trail: ReadonlySet<string> = new Set()): string[] => {
+  const atoms = (goalId: string): string[] => {
     const known = atomsMemo.get(goalId)
     if (known) return known
-    const goal = byId.get(goalId)
-    if (!goal || trail.has(goalId)) return []
-    const children = (goal.contains ?? []).map(resolve).filter((child): child is string => child !== undefined)
-    const result = children.length === 0 ? [goalId] : [...new Set(children.flatMap(child => atoms(child, new Set([...trail, goalId]))))]
+    if (!byId.has(goalId)) return []
+    const found = new Set<string>(), seen = new Set<string>(), pending = [goalId]
+    while (pending.length) {
+      const id = pending.pop()!
+      if (seen.has(id)) continue
+      seen.add(id)
+      const completed = id === goalId ? undefined : atomsMemo.get(id)
+      if (completed) completed.forEach(atom => found.add(atom))
+      else if (childrenOf(id).length === 0) found.add(id)
+      else pending.push(...childrenOf(id))
+    }
+    const result = [...found]
     atomsMemo.set(goalId, result)
     return result
   }
@@ -273,10 +305,18 @@ export interface TaskUnitTreeOptions {
   materials?: readonly MapPracticeMaterial[]
 }
 
+/** The rule's decisions on one view of the learner's tree, with the sections the Cockpit does not show. */
+export interface PlacedView extends TaskUnitPlacement {
+  /** The section goals the Cockpit does not show (left without a goal), in the order they left. */
+  removedSectionGoalIds: string[]
+  /** Per section goal that is not shown, the nearest shown section goal above it; null: none (the subject's default focus). */
+  shownSectionAbove: Map<string, string | null>
+}
+
 export interface PlacedLearnerTree<T> {
   entries: T[]
-  /** Per view the rule's decisions (`removedUnitIds`: the units left without goals) and the section goals that left the tree. */
-  placements: Record<string, TaskUnitPlacement & { removedSectionGoalIds: string[] }>
+  /** Per view (by view id) the rule's decisions and the sections the Cockpit does not show. */
+  placements: Map<string, PlacedView>
 }
 
 const viewIdOf = (goal: UiGoal) => typeof goal.extendedData?.compositionViewId === 'string' ? goal.extendedData.compositionViewId : ''
@@ -285,16 +325,44 @@ const marksSection = (goal: UiGoal) => isSectionGoal(goal) || typeof goal.extend
 const numeric = (value: unknown) => typeof value === 'number' && Number.isFinite(value) ? value : undefined
 
 /**
+ * Every placement of a goal below the roots: its parent and the section above it. Each pair of a goal and the section
+ * it is reached under is visited once, so a subtree shared by several parents is walked once per section, not once per
+ * path, and a cycle of `contains` ends.
+ */
+export function treePlacements(roots: readonly string[], childrenOf: (id: string) => readonly string[],
+  sectionOf: (id: string) => string | undefined): Map<string, Array<{ parent: string; section: string | undefined }>> {
+  const parents = new Map<string, Array<{ parent: string; section: string | undefined }>>()
+  const visited = new Set<string>()
+  const pending: Array<[string, string | undefined]> = roots.map(root => [root, undefined] as [string, string | undefined]).reverse()
+  while (pending.length) {
+    const [id, section] = pending.pop()!
+    const key = `${id}\u0000${section ?? ''}`
+    if (visited.has(key)) continue
+    visited.add(key)
+    const own = sectionOf(id) ?? section
+    const children = childrenOf(id)
+    for (const child of children) {
+      const placements = parents.get(child) ?? []
+      if (!placements.some(place => place.parent === id && place.section === own)) parents.set(child, [...placements, { parent: id, section: own }])
+    }
+    for (const child of [...children].reverse()) pending.push([child, own])
+  }
+  return parents
+}
+
+/**
  * The rule on a projected learner tree (entries after `normalizeLearnerProjectedEntries` and, in the Cockpit, the
  * Personal Curriculum projection): per view, a moved task leaves its parents and becomes the last child of its unit's
- * section goal (with a tree order after its siblings where they all carry one), and a section or catalog cluster that the moves leave empty
- * leaves the tree (an emptied section goal also leaves the goal list). Returns new entries; the input is unchanged.
+ * section goal (marked with its place among the moved tasks, `MOVED_TASK_RANK`), and a section or catalog cluster
+ * that the moves leave empty is not shown (an emptied section goal also leaves the goal list; display rule 4).
+ * Returns new entries; the input is unchanged.
  */
 export function placeTasksInLearnerTree<T extends { goals: UiGoal[] }>(entries: readonly T[], options: TaskUnitTreeOptions = {}): PlacedLearnerTree<T> {
   const goalById = new Map(entries.flatMap(entry => entry.goals).map(goal => [goal.id, goal]))
   const views = new Map<string, string>()
   for (const goal of goalById.values()) if (marksSection(goal) && viewIdOf(goal) && goal.landscapeId) views.set(viewIdOf(goal), goal.landscapeId)
-  if (!views.size) return { entries: [...entries], placements: {} }
+  const placements: PlacedLearnerTree<T>['placements'] = new Map()
+  if (!views.size) return { entries: [...entries], placements }
   // A presentation folder (the Personal Curriculum's unplaced foundations) holds no target of the view.
   const childrenOf = (id: string) => (goalById.get(id)?.contains ?? [])
     .filter(child => goalById.has(child) && !goalById.get(child)!.personalCurriculumProjection?.presentationOnly)
@@ -319,31 +387,18 @@ export function placeTasksInLearnerTree<T extends { goals: UiGoal[] }>(entries: 
     return clone
   }
   const dropped = new Set<string>()
-  const placements: PlacedLearnerTree<T>['placements'] = {}
   for (const [viewId, landscapeId] of [...views].sort(([left], [right]) => left < right ? -1 : left > right ? 1 : 0)) {
     const roots = [...goalById.values()].filter(goal => goal.landscapeId === landscapeId && !goal.personalCurriculumProjection?.presentationOnly
       && ((goal.tags ?? []).includes('root') || (!placedBelow.has(goal.id) && viewIdOf(goal) === viewId))).map(goal => goal.id)
-    // The authored tree: each goal's place in pre-order, every placement of a child (its parent and the section above).
-    const position = new Map<string, number>()
-    const parents = new Map<string, Array<{ parent: string; section: string | undefined }>>()
-    const onPath = new Set<string>()
-    const walk = (id: string, section: string | undefined) => {
-      if (onPath.has(id)) return
-      if (!position.has(id)) position.set(id, position.size)
-      onPath.add(id)
+    // Every placement of a child in the tree before the rule: its parent and the section above it.
+    const parents = treePlacements(roots, childrenOf, id => {
       const goal = goalById.get(id)!
-      const own = marksSection(goal) && viewIdOf(goal) === viewId ? id : section
-      for (const child of childrenOf(id)) {
-        parents.set(child, [...parents.get(child) ?? [], { parent: id, section: own }])
-        walk(child, own)
-      }
-      onPath.delete(id)
-    }
-    roots.forEach(root => walk(root, undefined))
+      return marksSection(goal) && viewIdOf(goal) === viewId ? id : undefined
+    })
     const projection = projectViewLearningUnits({ goals: goalById, childrenOf, roots, isOrientation, viewId, isTarget })
     const sectionGoal = new Map(projection.units.map(unit => [unit.id, unit.goalId]))
     const placement = decideTaskUnitPlacement(projection, {
-      kindOf, requiredAtomsOf, positionOf: goalId => position.get(goalId), titleOf: goalId => goalById.get(goalId)?.title ?? '',
+      kindOf, requiredAtomsOf,
       placedMoreThanOnce: goalId => new Set((parents.get(goalId) ?? []).map(place => place.section)).size > 1,
       boundUnit: unitId => {
         const section = goalById.get(sectionGoal.get(unitId) ?? '')
@@ -360,25 +415,28 @@ export function placeTasksInLearnerTree<T extends { goals: UiGoal[] }>(entries: 
         if (before > 0 && goal.contains.length === 0) emptied.push(parent)
       }
     }
-    for (const [unitId, taskIds] of Object.entries(placement.movedInto)) {
+    for (const [unitId, taskIds] of placement.movedInto) {
       const targetId = sectionGoal.get(unitId)
       if (!targetId) continue
       for (const taskId of taskIds) detach(taskId)
       const target = edit(targetId)
-      // A moved task comes after the unit's goals and child units, in the authored order of the moved tasks: last in the
+      // A moved task comes after the unit's goals and child units, in the order of the moved tasks: last in the
       // section's list, and marked with its place among the moved tasks, which the tree's sorter shows after every other
-      // child of the unit (`MOVED_TASK_ORDER_KEY`). The tree order of its authored place does not hold in the unit.
+      // child of the unit; only a sibling that requires it still comes after it (`MOVED_TASK_RANK`). The tree order of
+      // its authored place does not hold in the unit.
       let next = Math.max(-1, ...target.contains.filter(id => !taskIds.includes(id))
         .map((id, index) => numeric(goalById.get(id)?.extendedData?.treeOrder) ?? index)) + 1
-      taskIds.forEach((taskId, movedOrder) => {
+      taskIds.forEach((taskId, movedRank) => {
         if (!target.contains.includes(taskId)) target.contains.push(taskId)
         const task = edit(taskId)
         const extendedData = { ...task.extendedData }
         delete extendedData.treeOrder
-        task.extendedData = { ...extendedData, compositionSourceOrder: next++, [MOVED_TASK_ORDER_KEY]: movedOrder }
+        task.extendedData = { ...extendedData, compositionSourceOrder: next++ }
+        task[MOVED_TASK_RANK] = movedRank
       })
     }
-    // Rule 4: a section or catalog cluster that the moves leave empty leaves the tree; a section goal also leaves the list.
+    // Rule 4, a display rule: a section or catalog cluster that the moves leave empty is not shown; a section goal also
+    // leaves the goal list.
     const removedSectionGoalIds: string[] = []
     while (emptied.length) {
       const id = emptied.shift()!
@@ -387,9 +445,21 @@ export function placeTasksInLearnerTree<T extends { goals: UiGoal[] }>(entries: 
       if (marksSection(goalById.get(id)!)) removedSectionGoalIds.push(id)
       detach(id)
     }
-    // The units the moves leave without goals (a section that keeps a leaf that is no target of the view stays in the tree,
-    // but is no unit any more) and the section goals that left the tree.
-    placements[viewId] = { ...placement, removedSectionGoalIds }
+    // A focus on a section that is not shown reads as the nearest shown section above it (its first placement).
+    const shownSectionAbove = new Map<string, string | null>()
+    for (const removedId of removedSectionGoalIds) {
+      let above: string | null = null
+      const seen = new Set<string>()
+      for (let current = parents.get(removedId)?.[0]?.parent; current !== undefined && !seen.has(current); current = parents.get(current)?.[0]?.parent) {
+        seen.add(current)
+        if (!dropped.has(current) && marksSection(goalById.get(current)!)) {
+          above = current
+          break
+        }
+      }
+      shownSectionAbove.set(removedId, above)
+    }
+    placements.set(viewId, { ...placement, removedSectionGoalIds, shownSectionAbove })
   }
   if (!clones.size && !dropped.size) return { entries: [...entries], placements }
   // Only a section goal leaves the goal list; an emptied catalog cluster stays addressable but is placed nowhere.
@@ -403,4 +473,9 @@ export function placeTasksInLearnerTree<T extends { goals: UiGoal[] }>(entries: 
 /** The learner's tree after the rule (see `placeTasksInLearnerTree`). */
 export function applyTaskUnitPlacement<T extends { goals: UiGoal[] }>(entries: readonly T[], options: TaskUnitTreeOptions = {}): T[] {
   return placeTasksInLearnerTree(entries, options).entries
+}
+
+/** Per section goal the Cockpit does not show, the nearest shown section goal above it (null: none), over every view. */
+export function shownSectionsAbove(placed: Pick<PlacedLearnerTree<unknown>, 'placements'>): Map<string, string | null> {
+  return new Map([...placed.placements.values()].flatMap(view => [...view.shownSectionAbove]))
 }

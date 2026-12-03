@@ -13,8 +13,9 @@
  *   `unitsOwningGoals` (own ordinary goals), `unitsOwningGoalsWithTask` (of those, the units with a task in their
  *   total scope), `unitsWithOpening`, `unitsWithoutEnglishLabel`, `unitsAboveEight`, `targetsInUnits`,
  *   `targetsOutsideUnits`, `tasks` (the rule's decisions: `total`, `stays` in a section with an understanding goal,
- *   `closesUnitAbove`, `moves`, `staysNoExaminedGoal`, `staysNoCommonUnit`), `removedSections` (sections the moves
- *   left without goals), `findings` (`level1`, `level2`, `level3`, `byRule` as `"L<level> <rule>"` → count) and
+ *   `closesUnitAbove`, `moves`, `staysNoExaminedGoal`, `staysNoCommonUnit`; and `staysExaminingNothing`, the tasks of
+ *   `stays` that examine no understanding goal, a count and no finding), `removedSections` (sections the moves
+ *   left without goals, which the Cockpit does not show), `findings` (`level1`, `level2`, `level3`, `byRule` as `"L<level> <rule>"` → count) and
  *   `clusterWhatIf` (oversized units that would fall to at most eight own ordinary goals if every catalog cluster
  *   inside a section were its own unit, and those that would remain above). Counts are taken on each view under its
  *   whole authored content (choice `"maximum"`); rule 4 findings across a family count for the subject of their view.
@@ -31,13 +32,13 @@
  *   example `LU-R1`, `LU-E2`; `merged`: a disagreement of a merged pair of course profiles).
  */
 import type { ViewUnitProjection } from '../../src/utils/compositionViewUnits'
-import { countTaskUnitPlacement, type TaskUnitRule } from '../../src/utils/taskUnitPlacement'
+import { countTaskUnitPlacement, countTasksExaminingNothing, type TaskUnitRule } from '../../src/utils/taskUnitPlacement'
 import type { UnitGraph } from './learningUnitContracts'
 import { UNIT_SIZE, type ViewUnitCheck, type ViewUnitReportFinding } from './viewLearningUnits'
 
 export const VIEW_UNIT_FINDINGS_REPORT_PATH = 'tmp/learning-unit-findings/findings.json'
 
-type TaskCounts = Record<TaskUnitRule | 'total', number>
+type TaskCounts = Record<TaskUnitRule | 'total' | 'staysExaminingNothing', number>
 
 interface Counts {
   views: number
@@ -83,7 +84,8 @@ export interface ReportedView { viewId: string; subject: string; landscapeId: st
 
 const taskCounts = (projection?: ViewUnitProjection): TaskCounts => {
   const counts = countTaskUnitPlacement(projection?.taskPlacement)
-  return { total: Object.values(counts).reduce((sum, count) => sum + count, 0), ...counts }
+  return { total: Object.values(counts).reduce((sum, count) => sum + count, 0), ...counts,
+    staysExaminingNothing: countTasksExaminingNothing(projection?.taskPlacement) }
 }
 const emptyCounts = (): Counts => ({ views: 0, units: 0, unitsOwningGoals: 0, unitsOwningGoalsWithTask: 0, unitsWithOpening: 0,
   unitsWithoutEnglishLabel: 0, unitsAboveEight: 0, targetsInUnits: 0, targetsOutsideUnits: 0, tasks: taskCounts(), removedSections: 0,
@@ -217,11 +219,11 @@ export function buildViewUnitFindingsReport(check: ViewUnitCheck, views: readonl
 
 /** The summary table: one line per subject and the total. */
 export function formatViewUnitFindingsSummary(report: ViewUnitFindingsReport): string {
-  const header = ['subject', 'views', 'units', 'owning', 'withTask', 'opening', 'noLabelEn', '>8', 'L1', 'L2', 'L3', 'tasks', 'stay', 'close', 'move',
-    'stray', 'removed', '>8 by clusters: fall/remain']
+  const header = ['subject', 'views', 'units', 'owning', 'withTask', 'opening', 'noLabelEn', '>8', 'L1', 'L2', 'L3', 'tasks', 'stay', 'stayNone',
+    'close', 'move', 'stray', 'removed', '>8 by clusters: fall/remain']
   const rows = report.subjects.map(row => [row.subject, row.views, row.units, row.unitsOwningGoals, row.unitsOwningGoalsWithTask, row.unitsWithOpening,
     row.unitsWithoutEnglishLabel, row.unitsAboveEight, row.findings.level1, row.findings.level2, row.findings.level3, row.tasks.total, row.tasks.stays,
-    row.tasks.closesUnitAbove, row.tasks.moves, row.tasks.staysNoExaminedGoal + row.tasks.staysNoCommonUnit, row.removedSections,
+    row.tasks.staysExaminingNothing, row.tasks.closesUnitAbove, row.tasks.moves, row.tasks.staysNoExaminedGoal + row.tasks.staysNoCommonUnit, row.removedSections,
     `${row.clusterWhatIf.fallToEightOrLess}/${row.clusterWhatIf.remainAboveEight}`].map(String))
   const total = (index: number) => String(report.subjects.reduce((sum, row) => sum + Number(rows[report.subjects.indexOf(row)][index]), 0))
   if (rows.length > 1) rows.push(['all', ...Array.from({ length: header.length - 2 }, (_, index) => total(index + 1)),
