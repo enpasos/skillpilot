@@ -192,6 +192,44 @@ move (5,947), because a regular target wins over a preparation, and 74
 gone. The findings report has schema version 2 with these counts per view and
 subject.
 
+**All Gymnasium subjects belong to phase 1; a subject without a view takes
+its catalog clusters as units (Product Owner, 3 December 2026; the rule for a
+subject without a view decided by Claude under his blanket approval and
+reported to him).** Phase 1 covers all 20 subjects of the Gymnasium. In 593 of
+the 960 combinations of subject, Land and stage (lower, upper, both) no view
+exists, and the backend delivers the subject's catalog: `findLearnerScopeView`
+finds none, and `LearnerService` adds every goal of the catalog that passes
+the subject's course filter and the Land's coverage. There the catalog is the
+structure. (1) Every catalog cluster with a regular target below it is a
+unit: its goal ID is the unit's ID and focus ID, `title` and `titleEn` are
+its labels, the nearest cluster above is its parent, the atomic goals
+directly under it are its own goals, its own orientation goal as first child
+is its opening, and its board follows `boardOrder.ts` (ties and a cycle keep
+the catalog order). (2) A goal or cluster the catalog places several times
+keeps one place: the lowest where one of its places lies below another,
+otherwise the first in catalog order (depth first from the subject's root in
+`contains` order). (3) The task rule applies unchanged, the clusters being
+its sections. (4) The findings have the levels of a view; nothing is
+refused. A cluster left without a goal stays in the learner's tree, and the
+Cockpit does not show it. No file under `curricula/` changes, and no ID,
+`requires` or mastery result. In the app `app/src/utils/catalogUnitsByRule.ts`
+marks the clusters as sections by rule (view ID `catalog-units:<landscapeId>`,
+`compositionAnchorNodeId`), so the one projection of
+`compositionViewUnits.ts`, the task rule, the goal tree, the learner map and
+the focus picker read them. `useAppCore` admits such a subject after the view
+lookup answered 204; while it loads and after a lookup error the subject stays
+omitted. The trainer, goal books, exports, packages and
+`validate:composition-views` read what they read before; no tree of a view
+and nothing of the linear algebra course changes. Measured on the 20
+catalogs (`validate:learning-units`, configuration `catalog:<subject>`): 930
+units, 726 owning ordinary goals, 250 of them with a task, 134 above eight;
+of 1,059 tasks 32 stay, 222 close the unit above, 784 move and 21 stay without
+an examined goal; 287 second places (185 lowest, 102 first). Mathematics,
+Physics and Chemistry have a view in every combination and reach this
+delivery only for a learner without a stage. The backend half (focus, guided
+entry, cards, chat navigation, plans) follows against the same fixture,
+`contracts/composition-view/v1.4/examples/catalog-units`.
+
 ## Product decision of 3 December 2026: three more subjects, and progress with an ETA is measured
 
 On **3 December 2026** the Product Owner decided two things on the way to the
@@ -1865,6 +1903,34 @@ and Physics keep the map in every view. The shared fixture is
 without any declaration, a unit without opening, a board with a cycle, a root
 the runtime unwraps onto a canonical goal, two merged views whose units swap
 their parents).
+
+**Catalog clusters as units of a subject without a view (3 December 2026,
+see the decision at the top).** Where the view lookup finds no view for a
+Gymnasium subject (`catalogUnitsApply`: framework `canonical-gymnasium-*`,
+not the overview, no unit declared in the catalog), the Cockpit's learner
+projection applies `applyCatalogUnitsByRule` after the phase filter and
+before the Personal Curriculum, so that the lowest place wins before the
+Personal Curriculum keeps the first of several places; then the task rule
+runs. Each cluster of the one-place tree carries `compositionViewId`
+`catalog-units:<landscapeId>`, `compositionAnchorNodeId` (its own goal ID) and
+`compositionLabelEn` (its `titleEn`), the mark the runtime already sets on a
+canonical goal that stands for an unwrapped root; `isCatalogUnitByRule` reads
+it in the learner map (`learnerUnitMapPreview.ts`) and in the tree's sibling
+order (`treeSiblingOrder.ts`, catalog order for ties). A cluster that rule 2
+leaves without children, or that arrives without one, is placed nowhere and
+stays addressable, as an emptied cluster of the task rule does. The map
+qualifies such a subject through `completeViewUnitLandscapeIds`; no subject
+list grows. `validate:learning-units` reads each subject catalog as
+delivered without a view (`projectCatalogUnitsWithoutView`, the whole
+catalog as the superset of the backend's filters) and the findings report
+has schema version 3: `catalogs` holds per subject the counts of a view row,
+`reachesFallback`, `scopes` (combinations of Land and stage with and without a
+view, matched as `findLearnerScopeView` matches), `secondPlaces` and
+`emptiedClusters`; the configurations `catalog:<subject>` appear in
+`configurations` and `findings`, never in the view rows. In the Physics
+catalog without a view the map does not show the programme unit
+`physics-constant-acceleration`, whose goals lie under two clusters (one map
+finding, reached only without a stage).
 
 **Guided unit entry, Product Owner decision of 22 November 2026.** Each
 pedagogical unit with assessments of its own has one atomic orientation goal.

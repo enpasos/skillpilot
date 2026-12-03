@@ -432,6 +432,26 @@ authored view, and the Cockpit does not know a learner's extension choice yet
 `contracts/composition-view/v1.4/examples/task-units`; the findings report has
 schema version 2. See the decision at the top of `AGENTS.md`.
 
+**All Gymnasium subjects belong to phase 1 (Product Owner, 3 December 2026);
+a subject without a view takes its catalog clusters as units (decided by
+Claude under his blanket approval and reported to him).** Where no view
+exists for a learner's subject, Land and stage (593 of 960 combinations), the
+backend delivers the catalog, and the catalog is the structure: every cluster
+with a regular target below it is a unit (ID and focus ID its goal ID,
+`title`/`titleEn`, parent the nearest cluster, own goals the atoms directly
+under it, opening its own orientation goal as first child); a goal or
+cluster placed several times keeps the lowest place, else the first in
+catalog order; the task rule applies with the clusters as sections; findings
+are levels, nothing is refused; a cluster without a goal is not shown in the
+Cockpit. `app/src/utils/catalogUnitsByRule.ts` marks the clusters (view ID
+`catalog-units:<landscapeId>`), `useAppCore` admits the subject after the view
+lookup's 204, and tree, map and focus picker share the units; views, the
+linear algebra course, trainer, goal books, exports, packages and
+`validate:composition-views` are unchanged. `validate:learning-units` adds a
+configuration `catalog:<subject>` per subject; the findings report has schema
+version 3 (`catalogs`). Fixture: `contracts/composition-view/v1.4/examples/catalog-units`.
+The backend half follows. See the decision at the top of `AGENTS.md`.
+
 **Course units on their catalog cluster (Product Owner, 1 December 2026).**
 A course unit is declared on its catalog cluster by a `learningUnit` object
 (`promise`, `promiseEn`, `revision`, optional `after` with sibling goal IDs),
