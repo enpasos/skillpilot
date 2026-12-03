@@ -64,6 +64,9 @@ COURSE = "curricula/US/MIT_OCW/18.06-aligned/"
 ASSETS = "/assets/goal-visualizations/"
 MATERIALS = "curricula/unit-learning-materials.json"
 UNIT_SIZE = 8  # understanding goals of one unit, as in the linear algebra course
+LANDS = tuple("DE-" + code for code in "BW BY BE BB HB HH HE MV NI NW RP SL SN ST SH TH".split())
+STAGES = ("SekI", "SekII", "CrossStage")  # the stage of a learner's scope; a view must name exactly this one
+RULES = ("unitRule", "taskRule", "catalogRule")  # each names the file whose presence shows the rule is in the code
 MINIMUM_ITEMS, MINIMUM_DAYS = 10, 2  # less progress than this is a side effect of other work, not a pace
 DAY = 86400
 
@@ -324,17 +327,18 @@ def approved_images(files, objects, path):
     return images
 
 
-def measure_subject(config, files, objects, marker=None, task_marker=None):
+def measure_subject(config, files, objects, marker=None, task_marker=None, catalog_marker=None):
     """Count one Gymnasium subject in all its Länder; the result depends only on the files it is given."""
     live = marker in files  # the commit carries the rule that every section with a target is a unit
     tasks_follow = task_marker in files  # ... and the rule that a task belongs to the unit of what it examines
+    clusters_are_units = catalog_marker in files  # ... and the rule for a subject a learner gets without a view
     catalog = GYMNASIUM + f"canonical/DE_DEU_S_GYM_CANONICAL_{config['catalog']}.de.json"
     if catalog not in files:
         return {}
     document = objects.json(files[catalog])
     goals = {goal["id"]: goal for goal in document["goals"]}
     atoms = {goal_id for goal_id, goal in goals.items() if not goal.get("contains")}
-    images = approved_images(files, objects, GYMNASIUM + f"quality/goal-visualization-qa/{config['ledger']}.qa.json")
+    images = approved_images(files, objects, GYMNASIUM + f"quality/goal-visualization-qa/{config.get('ledger')}.qa.json")
     carded = set()
     for goal in goals.values():
         source = (goal.get("extendedData") or {}).get("vocabularySource")
@@ -357,8 +361,9 @@ def measure_subject(config, files, objects, marker=None, task_marker=None):
     bound = bound_units(files, objects) if tasks_follow else {}
     places = defaultdict(lambda: defaultdict(set))  # Land -> target -> the sections that own it in the Land's views
     hessian, converted, as_units = set(), [0, 0], [0, 0]
+    offered = defaultdict(list)  # (stage, Land or None for all Länder) -> whether each view offered there is converted
     for path, blob in sorted(files.items()):
-        if path.startswith(GYMNASIUM + f"composition-views/{config['views']}/") and path.endswith(".view.json"):
+        if path.startswith(GYMNASIUM + f"composition-views/{config.get('views')}/") and path.endswith(".view.json"):
             view = objects.json(blob)
             scope, sections = view.get("scope") or {}, sections_of(view, goals)
             if tasks_follow:
@@ -373,6 +378,7 @@ def measure_subject(config, files, objects, marker=None, task_marker=None):
             one_place = sum(len(s.own) for s in sections) == len(set().union(*(s.own for s in sections)))
             done = units[0] if one_place else 0
             converted = [converted[0] + (0 < units[1] == done), converted[1] + (units[1] > 0)]
+            offered[scope.get("stage"), scope.get("jurisdiction")].append(0 < units[1] == done)
             as_units = [as_units[0] + done, as_units[1] + units[1]]
             if land == "DE-HE":
                 hessian |= set().union(*(section.own for section in sections))
@@ -418,6 +424,15 @@ def measure_subject(config, files, objects, marker=None, task_marker=None):
             result[f"{land}/{stage}/rest"] = {**rest, "label": "Kurs als Ganzes"}
     result["catalog/all"] = goal_counts(atoms)
     result["views/all"] = {"views": converted, "sections": as_units}
+    # A learner's scope is a Land and a stage. The backend gives it the view of exactly that stage, of the Land or of
+    # all Länder; where there is none, the learner gets the catalog of the subject, whose clusters are units by a rule
+    # of its own. Course profile and duration model are left out here, so a scope counts once a view of it exists.
+    with_units = 0
+    for land in LANDS:
+        for stage in STAGES:
+            views_there = offered[stage, land] + offered[stage, None]
+            with_units += all(views_there) if views_there else clusters_are_units
+    result["lands/all"] = {"scopes": [with_units, len(LANDS) * len(STAGES)]}
     if hessian:
         result["catalog/beyond-hesse"] = goal_counts(atoms - hessian)
     return result
@@ -535,23 +550,23 @@ def inputs(config, files, markers=()):
     if config is None:
         return {path: blob for path, blob in files.items() if path.startswith(COURSE)}
     starts = (GYMNASIUM + f"canonical/DE_DEU_S_GYM_CANONICAL_{config['catalog']}.de.json",
-              GYMNASIUM + f"composition-views/{config['views']}/", GYMNASIUM + "memory-decks/",
-              GYMNASIUM + f"quality/goal-visualization-qa/{config['ledger']}.qa.json", GYMNASIUM + "materials/",
+              GYMNASIUM + f"composition-views/{config.get('views')}/", GYMNASIUM + "memory-decks/",
+              GYMNASIUM + f"quality/goal-visualization-qa/{config.get('ledger')}.qa.json", GYMNASIUM + "materials/",
               MATERIALS)
     return {path: blob for path, blob in files.items() if path.startswith(starts) or path in markers
-            or path.startswith(GYMNASIUM + "mapping/") and any(word in path for word in config["mapping"])}
+            or path.startswith(GYMNASIUM + "mapping/") and any(word in path for word in config.get("mapping", []))}
 
 
 def measure(commit, plan, objects, cache, rules):
-    marker, task_marker = ((plan.get(rule) or {}).get("marker") for rule in ("unitRule", "taskRule"))
-    markers = tuple(filter(None, (marker, task_marker)))
+    marker, task_marker, catalog_marker = ((plan.get(rule) or {}).get("marker") for rule in RULES)
+    markers = tuple(filter(None, (marker, task_marker, catalog_marker)))
     files = tree(commit, markers)
     counts, live = {}, set()
     for subject, config in [*plan["subjects"].items(), ("course", None)]:
         chosen = inputs(config, files, markers)
         key = hashlib.sha256(json.dumps([rules, config, sorted(chosen.items())]).encode()).hexdigest()
         if key not in cache:
-            cache[key] = (measure_subject(config, chosen, objects, marker, task_marker) if config
+            cache[key] = (measure_subject(config, chosen, objects, marker, task_marker, catalog_marker) if config
                           else measure_course(chosen, objects))
             live |= set(chosen.values()) - {files.get(name) for name in markers}
         counts[subject] = cache[key]
@@ -571,7 +586,7 @@ def history(plan, head, log=print):
     # Counts of older rules or of other subjects must not mix with the present ones.
     code = b"".join((ROOT / "scripts" / name).read_bytes() for name in (
         "progress_dashboard.py", "check_course_formulas.py", "check_exam_pass_marks.py"))
-    counted = [plan["subjects"], *(plan.get(name) for name in ("unitRule", "taskRule", "findings"))]
+    counted = [plan["subjects"], *(plan.get(name) for name in (*RULES, "findings"))]
     rules = hashlib.sha256(code + json.dumps(counted, sort_keys=True).encode()).hexdigest()
     saved = json.loads(store.read_text()) if store.exists() else {}
     if saved.get("rules") != rules:

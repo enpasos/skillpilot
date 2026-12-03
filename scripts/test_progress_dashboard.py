@@ -150,6 +150,39 @@ class Counting(unittest.TestCase):
         again = dashboard.measure_subject(config, store.files, store, "rule.md")
         self.assertEqual(again["views/all"], {"views": [1, 2], "sections": [3, 7]})  # a target with two places converts nothing
 
+    def test_a_land_and_stage_has_units_through_its_view_or_through_the_catalog_rule(self):
+        store, goals = Files(), catalog(g1="goal")
+        store.add(dashboard.GYMNASIUM + "canonical/DE_DEU_S_GYM_CANONICAL_X.de.json", {"landscapeId": "x", "goals": list(goals.values())})
+        views = dashboard.GYMNASIUM + "composition-views/x/"
+        root = structure("root", structure("a", *entries("g1")))
+        store.add(views + "by.view.json", {"scope": {"jurisdiction": "DE-BY", "stage": "SekII"}, "rootNodes": [root]})
+        store.add(views + "de.view.json", {"scope": {"stage": "SekI"}, "rootNodes": [root]})  # for all Länder
+        config, total = {"catalog": "X", "views": "x"}, 16 * 3
+
+        def scopes():
+            return dashboard.measure_subject(config, store.files, store, "units.md", "tasks.md", "catalog.md")["lands/all"]["scopes"]
+
+        self.assertEqual(scopes(), [0, total])  # no rule yet
+        store.add("units.md", None)
+        self.assertEqual(scopes(), [17, total])  # the upper stage in Bavaria and the lower stage in all 16 Länder
+        store.documents[views + "by.view.json"] = {"scope": {"jurisdiction": "DE-BY", "stage": "SekII"}, "rootNodes": [
+            structure("root", structure("a", *entries("g1")), structure("twice", *entries("g1")))]}
+        self.assertEqual(scopes(), [16, total])  # a target with two places converts nothing
+        store.add("catalog.md", None)
+        self.assertEqual(scopes(), [47, total])  # the rule covers every scope without a view, and only those
+
+    def test_a_subject_without_any_view_waits_for_the_catalog_rule(self):
+        store, goals = Files(), catalog(g1="goal")
+        store.add(dashboard.GYMNASIUM + "canonical/DE_DEU_S_GYM_CANONICAL_X.de.json", {"landscapeId": "x", "goals": list(goals.values())})
+        store.add("units.md", None)
+        before = dashboard.measure_subject({"catalog": "X"}, store.files, store, "units.md", None, "catalog.md")
+        self.assertEqual(before["views/all"], {"views": [0, 0], "sections": [0, 0]})
+        self.assertEqual(before["lands/all"], {"scopes": [0, 48]})
+        self.assertEqual(dashboard.inputs({"catalog": "X"}, store.files, ("units.md",)), store.files)
+        store.add("catalog.md", None)
+        after = dashboard.measure_subject({"catalog": "X"}, store.files, store, "units.md", None, "catalog.md")
+        self.assertEqual(after["lands/all"], {"scopes": [48, 48]})
+
     def test_the_g8_arrangement_is_no_difference_inside_the_land(self):
         store, goals = Files(), catalog(g1="goal", g2="goal")
         store.add(dashboard.GYMNASIUM + "canonical/DE_DEU_S_GYM_CANONICAL_X.de.json", {"landscapeId": "x", "goals": list(goals.values())})
@@ -349,6 +382,11 @@ class Plan(unittest.TestCase):
             self.assertIn(task["subject"], plan["subjects"])
             self.assertLessEqual(set(task["kinds"]), set(plan["kinds"]))
         self.assertTrue(plan["findings"]["register"].startswith(dashboard.GYMNASIUM))
+        first = [task["subject"] for task in plan["phases"][0]["tasks"]]
+        self.assertEqual(sorted(first), sorted(plan["subjects"]))  # phase 1 holds every Gymnasium subject, each once
+        self.assertEqual(len(first), 20)
+        for rule in dashboard.RULES:
+            self.assertTrue(plan[rule]["marker"])
         page = dashboard.PAGE.read_text(encoding="utf-8")
         self.assertIn("/*DATA*/null", page)
         self.assertIn("fetch('data.json'", page)  # relative: the application serves the page below its own address
