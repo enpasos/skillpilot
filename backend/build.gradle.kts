@@ -75,6 +75,10 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+    // The catalog-backed exam tests must run again when an authored task changes.
+    val canonicalExamCatalogs = fileTree("../curricula/DE/Gymnasium/canonical") { include("*.json") }
+    inputs.files(canonicalExamCatalogs).withPropertyName("canonicalExamCatalogs")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
     // In CI this class runs in the job that restores the verified goal books.
     if (providers.gradleProperty("backendExcludePublishedCatalog").orNull == "true") {
         filter.excludeTestsMatching("com.skillpilot.backend.goalfeedback.GoalFeedbackPublishedCatalogTest")
@@ -176,6 +180,15 @@ tasks.test {
             "The independently prepared contract for the current OpenAI candidate must be checked in"
         }
     }
+    // Invalidate the delivery test for edits to a referenced asset, including its removal.
+    val examAssetLink = Regex("""!\[[^\]\r\n]*]\((?:/assets|/ai-assets)/([^\r\n)]+)\)""")
+    inputs.files(providers.provider {
+        canonicalExamCatalogs.files.flatMap { catalog ->
+            examAssetLink.findAll(catalog.readText()).map { match ->
+                file("../app/public/assets/" + match.groupValues[1].substringBefore('?').substringBefore('#'))
+            }.toList()
+        }.distinct()
+    }).withPropertyName("canonicalExamAssetFiles").withPathSensitivity(PathSensitivity.RELATIVE)
     // ProjectionRoleLearnerServiceTest loads the current public physics route.
     // Curriculum-only changes must invalidate the cached test result too.
     inputs.file(layout.projectDirectory.file(
