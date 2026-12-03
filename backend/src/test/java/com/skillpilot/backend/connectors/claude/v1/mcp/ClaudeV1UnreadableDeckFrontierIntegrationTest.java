@@ -67,7 +67,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
         ClaudeV1TestProperties.BETA_DISABLED
 })
 @ActiveProfiles("test")
-class ClaudeV1UnavailableCompletionFrontierIntegrationTest {
+class ClaudeV1UnreadableDeckFrontierIntegrationTest {
     private static final String ROOT = "a0e13c56-c25f-4742-9272-3a1a603ee52e";
     private static final String CHEMISTRY = "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0";
     private static final String MATHEMATICS = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
@@ -179,7 +179,7 @@ class ClaudeV1UnavailableCompletionFrontierIntegrationTest {
         assertThat(frontierIds(unavailable)).hasSizeLessThanOrEqualTo(20);
         JsonNode valid = validContext();
         assertSameLearningOffer(unavailable, valid);
-        System.out.println("UnavailableCompletionFrontier: " + scope + " native " + nativeFrontier.size() + ", coach "
+        System.out.println("UnreadableDeckFrontier: " + scope + " native " + nativeFrontier.size() + ", coach "
                 + frontierIds(unavailable).size());
     }
 
