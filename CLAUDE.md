@@ -235,7 +235,9 @@ stage in which a learner gets units. A view serves a learner only when it
 names exactly the learner's stage; ten subjects have no view at all and seven
 more lack one in single stages, and there a learner gets the catalog, whose
 clusters are units by the rule below (the dashboard counts such a combination
-from the commit that carries it). Answer questions about the
+from the commit that carries both halves of the rule, app and backend, and
+only where the subject is offered: 528 of 960 combinations; the 432 others
+are counted apart as not applicable). Answer questions about the
 remaining effort with its measured pace. See the decision at the top of
 `AGENTS.md`.
 
@@ -455,7 +457,12 @@ there is declared or bound by a material); findings are levels, nothing is
 refused; a cluster without a goal is not shown in the Cockpit, and a focus on
 it displays the nearest shown cluster above. `app/src/utils/catalogUnitsByRule.ts` marks the clusters (view ID
 `catalog-units:<landscapeId>`), `useAppCore` admits the subject after the view
-lookup's 204, and tree, map and focus picker share the units; the legacy
+lookup's 204 and only when the learner selected it (a subject that only
+supplies prerequisites gets no units; they wait in the preparation branch),
+and tree, map and focus picker share the units (a focus on such a unit reads
+the children the tree shows); the preparation folder gives no unit, and an
+atomic goal that no root of its catalog reaches has none (a level 2 finding
+`CU-NO-ROOT`; seven retired goals today); the legacy
 phase filter keeps every placement of such a catalog (it hid 44 goals the
 backend delivers); views, the
 linear algebra course, trainer, goal books, exports, packages and

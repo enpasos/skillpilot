@@ -235,8 +235,18 @@ marks the clusters as sections by rule (view ID `catalog-units:<landscapeId>`,
 `compositionAnchorNodeId`), so the one projection of
 `compositionViewUnits.ts`, the task rule, the goal tree, the learner map and
 the focus picker read them. `useAppCore` admits such a subject after the view
-lookup answered 204; while it loads and after a lookup error the subject stays
-omitted. The Cockpit's legacy phase filter keeps every placement of such a
+lookup answered 204, and only a subject the learner selected (the curriculum
+itself or a subject the Personal Curriculum marks `selected`, the backend's
+view candidate rule); while it loads and after a lookup error the subject stays
+omitted. A subject that only supplies prerequisites of a selected one gets no
+units: its prerequisites wait in the preparation branch as before (review of
+3 December 2026: Bavarian Physics, lower stage, had shown 36 Mathematics
+units). The Personal Curriculum's preparation folder gives no unit; an atomic
+goal that no root of its catalog reaches has none (seven retired goals over
+the 20 catalogs: Chemie 1, Mathematik 5, Physik 1), and
+`validate:learning-units` reports each as a level 2 finding `noCatalogRoot`
+(`CU-NO-ROOT`). In the Cockpit a stored focus on such a unit marks what the
+learner's tree shows below it, so a task the task rule moved away leaves it. The Cockpit's legacy phase filter keeps every placement of such a
 catalog, as it keeps a reviewed view placement: before, it hid 44 goals and
 4 clusters (Mathematik, Wirtschaftswissenschaften, Chemie) that the backend
 delivers. The trainer, goal books, exports, packages and
@@ -285,8 +295,13 @@ new form (the level of the linear algebra course).
   Deutsch, Geschichte, Informatik, Latein, Politik und Wirtschaft,
   Wirtschaftswissenschaften). There a learner gets the catalog of the subject,
   whose clusters are units by the rule of the decision above; the dashboard
-  counts such a combination from the commit that carries the rule
-  (`catalogRule.marker` of the plan). Phases 2 and 3
+  counts such a combination from the commit that carries both halves of the
+  rule (`catalogRule.marker` of the plan and the backend's
+  `CatalogUnitsByRule.java`). It counts only the combinations that hold the
+  subject (a view is offered there, or a current atom of the catalog names the
+  Land): 528 of 960; the 432 others, a subject not offered in a Land (Chinese
+  in Baden-Württemberg, for example), are not applicable and are counted
+  apart. Phases 2 and 3
   keep their order.
 - **A local dashboard instead of estimates in days.** It shows the tasks, ticks
   them off and estimates their end from progress per time.
@@ -1955,8 +1970,9 @@ their parents).
 
 **Catalog clusters as units of a subject without a view (3 December 2026,
 see the decision at the top).** Where the view lookup finds no view for a
-Gymnasium subject (`catalogUnitsApply`: framework `canonical-gymnasium-*`,
-not the overview, no unit declared in the catalog), the Cockpit's learner
+Gymnasium subject the learner selected (`catalogUnitsApply`: framework
+`canonical-gymnasium-*`, not the overview, no unit declared in the catalog;
+`selectCatalogUnitLandscapeIds` with the selected subjects), the Cockpit's learner
 projection applies `placeCatalogUnitsByRule` after the phase filter, which
 keeps every placement of such a catalog (`normalizeLearnerProjectedEntries`
 with the catalog landscapes, as `projectCatalogUnitsWithoutView` reads it
@@ -1966,8 +1982,12 @@ runs. Each cluster of the one-place tree carries `compositionViewId`
 `catalog-units:<landscapeId>`, `compositionAnchorNodeId` (its own goal ID) and
 `compositionLabelEn` (its `titleEn`), the mark the runtime already sets on a
 canonical goal that stands for an unwrapped root; `isCatalogUnitByRule` reads
-it in the learner map (`learnerUnitMapPreview.ts`) and in the tree's sibling
-order (`treeSiblingOrder.ts`, catalog order for ties). A cluster that rule 2
+it in the learner map (`learnerUnitMapPreview.ts`), in the tree's sibling
+order (`treeSiblingOrder.ts`, catalog order for ties) and in the focus scope
+(`buildCanonicalFocusScope`: a focus on such a unit reads the children the
+learner's tree shows, not the canonical ones). `placeLearnerTreeUnits` runs
+the tail of the learner's tree. `projectViewLearningUnits` never follows a
+presentation folder (`personalCurriculumProjection.presentationOnly`). A cluster that rule 2
 leaves without children, or that arrives without one, is not shown in the
 Cockpit and stays addressable, like a cluster the task rule leaves without a
 goal; `shownCatalogClustersAbove` joins both to the nearest shown cluster
