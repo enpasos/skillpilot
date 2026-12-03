@@ -820,6 +820,7 @@ class ClaudeV1CompletionRouteIntegrationTest {
         assertThat(initial.parts()).noneMatch(UnitAssessmentResponse.Part::passed);
         assertThat(initial.individuallyOpenGoalIds()).hasSize(E1_CONTENT_GOALS);
         assertThat(initial.passed()).isFalse();
+        assertUnitRouteAddsNoOwnDemandOfThePersonalScope(section, initial.individuallyOpenGoalIds());
         var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
         var monday = today.with(java.time.temporal.TemporalAdjusters.previousOrSame(java.time.DayOfWeek.MONDAY));
         String physics = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
@@ -892,6 +893,34 @@ class ClaudeV1CompletionRouteIntegrationTest {
         assertThat(afterPlan.nextEligibleGoal()).isNotNull();
         assertThat(learningPlans.getTodayStatus(learnerId, "de").subjects().getFirst().periodGauge().completed())
                 .as("Four proven assessments and the single reviewed BES planning credit").isEqualTo(5);
+    }
+
+    /**
+     * Product Owner, 3 December 2026: the rule for the parts A to D is untouched. In the personal scope the E.1 goals with
+     * demand of their own are the two exercises the learning material marks {@code requiredForRegularLearning} (as before
+     * the rule); every other E.1 content goal is covered by an assessment, so the rule adds no E.1 obligation there. The
+     * selected unit assessment route keeps only its parts and required unit entries as obligations and adds none of these
+     * goals, so four matching passes still complete the assignment. This guard passes before and after the rule.
+     */
+    private void assertUnitRouteAddsNoOwnDemandOfThePersonalScope(String section, java.util.Collection<String> unitGoals) {
+        Object service = org.springframework.test.util.AopTestUtils.getUltimateTargetObject(learners);
+        Learner stored = learnerRepository.findById(learnerId).orElseThrow();
+        Object projection = org.springframework.test.util.ReflectionTestUtils.invokeMethod(service, "getGoalProjection",
+                stored.getSelectedCurriculum(), stored.getPersonalCurriculum());
+        Map<String, com.skillpilot.backend.landscape.LearningGoal> graph = org.springframework.test.util.ReflectionTestUtils
+                .invokeMethod(service, "completionGraph", stored, projection);
+        com.skillpilot.backend.completion.CompiledCompletionProfile personal = org.springframework.test.util.ReflectionTestUtils
+                .invokeMethod(service, "compileCompletionScope", stored, PROFILE, projection, graph);
+        com.skillpilot.backend.completion.CompiledCompletionProfile route = org.springframework.test.util.ReflectionTestUtils
+                .invokeMethod(service, "compileCompletionScope", stored, "automatic:" + section, projection, graph);
+        var ownDemand = new java.util.TreeSet<>(unitGoals);
+        ownDemand.retainAll(personal.protectedGoalIds());
+        assertThat(ownDemand).as("E.1 goals with demand of their own in the personal scope").hasSize(2);
+        assertThat(route.protectedGoalIds()).as("obligations of the unit assessment route").doesNotContainAnyElementsOf(ownDemand)
+                .allSatisfy(id -> assertThat(CompletionProfileCompiler.isAssessment(graph.get(id))
+                        || Boolean.TRUE.equals(graph.get(id).getExtendedData() == null ? null
+                                : graph.get(id).getExtendedData().get("skillpilotRequiredUnitEntry")))
+                        .as("%s is a part or a unit entry", id).isTrue());
     }
 
     @ParameterizedTest
