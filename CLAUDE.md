@@ -216,7 +216,9 @@ Chemistry, Biology and Economics. Instead of estimates in days he reads the
 local dashboard `python3 scripts/progress_dashboard.py`
 (`http://127.0.0.1:8770`): tasks, progress and ETA measured on the commits of
 `main`, nothing entered by hand; the plan is
-`scripts/config/progress-dashboard-plan.json`. Answer questions about the
+`scripts/config/progress-dashboard-plan.json`, in three phases (conversion to
+units for all subjects and Länder, the worst blunders, the level of the linear
+algebra course). Answer questions about the
 remaining effort with its measured pace. See the decision at the top of
 `AGENTS.md`.
 

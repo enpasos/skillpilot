@@ -10,11 +10,18 @@ decks, image ledgers and source mappings. The same counts run over the past comm
 the first start. Order and scope of the work are in scripts/config/progress-dashboard-plan.json; half-years and
 school years come from the views.
 
+The plan has the three phases of 3 December 2026. Phase 1: every section of a view that holds a regular target is
+a learning unit, by rule from the commit that carries the rule (the plan names the file that shows it). Phase 2
+counts the worst blunders of those units, phase 3 what separates them from the linear algebra course.
+
 The pace of a kind of work is its progress since the start of the history, in the Gymnasium and in the linear
 algebra course, divided by the days on which it progressed ("early"), or by all days since its first progress,
 pauses included ("late"). An ETA is the open work in the order of the plan divided by that pace, as a range from
 early to late. Kinds run side by side, phases one after the other unless the plan lets them overlap. A kind
-without measured progress has no pace and no ETA; the page says so.
+without measured progress has no pace and no ETA; the page says so. A phase marked `atOnce` ends with one
+package for all views; it has no pace and the phases after it are forecast from today. A phase marked `ownPace`
+counts only what moved after the phases before it were finished: earlier movement in its kinds of work was a side
+effect of other work and says nothing about its pace.
 
 Only the standard library is needed. The page listens on 127.0.0.1 and sends nothing anywhere; an anonymous
 `git fetch` of the public main is its only network access (`--no-fetch` turns it off).
@@ -23,10 +30,10 @@ Only the standard library is needed. The page listens on 127.0.0.1 and sends not
 import argparse
 from collections import defaultdict
 from datetime import datetime
+from fnmatch import fnmatchcase
 import hashlib
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 import json
-import math
 import os
 from pathlib import Path
 import subprocess
@@ -82,14 +89,15 @@ class Objects:
         self.process.wait()
 
 
-def tree(commit):
-    """Return the JSON files the dashboard reads, as path -> blob ID."""
+def tree(commit, marker=None):
+    """Return the JSON files the dashboard reads, as path -> blob ID; the marker of the unit rule when it is there."""
     listing = git("ls-tree", "-r", "-z", commit, "--", *(GYMNASIUM + name for name in (
-        "canonical/", "composition-views/", "memory-decks/", "mapping/", "quality/goal-visualization-qa/")), COURSE)
+        "canonical/", "composition-views/", "memory-decks/", "mapping/", "quality/goal-visualization-qa/")), COURSE,
+        *filter(None, [marker]))
     files = {}
     for entry in filter(None, listing.decode().split("\0")):
         meta, path = entry.split("\t", 1)
-        if path.endswith(".json") and "/history/" not in path:
+        if path == marker or path.endswith(".json") and "/history/" not in path:
             files[path] = meta.split()[2]
     return files
 
@@ -120,7 +128,9 @@ def atoms_below(goal_id, goals, seen=None):
 class Section:
     def __init__(self, node, parent):
         self.id, self.label = node["id"], node.get("label") or node["id"]
-        self.declared = bool(node.get("learningUnit"))
+        unit = node.get("learningUnit") or {}
+        self.declared, self.promise, self.english = bool(unit), bool(unit.get("promise")), bool(node.get("labelEn"))
+        self.after = [(pair.get("unit"), pair.get("after")) for pair in (node.get("childOrder") or {}).get("after") or []]
         self.parent, self.children, self.own = parent, [], set()
 
     def tree(self):
@@ -156,46 +166,69 @@ def sections_of(view, goals):
     return sections
 
 
-def unit_counter(sections, goals):
-    """Return a function that counts the units inside some sections, at the level of the linear algebra course.
+def has_cycle(after):
+    """Tell whether "comes after" between the units of one board runs in a circle."""
+    state = {}
 
-    A section with at most UNIT_SIZE goals below it is one unit. A larger one is a unit that contains its
-    sections; goals of its own beyond UNIT_SIZE are cut into further units. An authored cut counts as it is.
+    def visit(unit):
+        state[unit] = "open"
+        for before in after.get(unit, ()):
+            if state.get(before) == "open" or before not in state and visit(before):
+                return True
+        state[unit] = "done"
+        return False
+
+    return any(unit not in state and visit(unit) for unit in list(after))
+
+
+def unit_counter(sections, goals, live):
+    """Return a function that counts the units inside some sections.
+
+    A section with a regular target below it is a unit: by rule from the commit that carries the rule (`live`),
+    before that only where the view declares it. The other counts are the worst blunders of those units (phase 2)
+    and what separates them from the linear algebra course (phase 3).
     """
-    content = {id(s): {g for g in s.own if kind_of(goals[g]) == "goal"} for s in sections}
-    opened = {id(s): any(kind_of(goals[g]) == "opening" for g in s.own) for s in sections}
-    below, authored, planned, closed = {}, {}, {}, {}
-    for section in reversed(sections):  # children come after their parent
-        key, own = id(section), content[id(section)]
-        below[key] = len(own) + sum(below[id(c)] for c in section.children)
-        authored[key] = any(c.declared or opened[id(c)] or authored[id(c)] for c in section.children)
-        near = own.union(*(content[id(c)] for c in section.children))
-        closed[key] = set()
+    own = {id(s): defaultdict(set) for s in sections}
+    for section in sections:
         for goal_id in section.own:
-            if kind_of(goals[goal_id]) == "task":
-                exam = goals[goal_id].get("examData") or {}
-                closed[key] |= near & set(exam.get("coveredGoalIds") or goals[goal_id].get("requires") or [])
-        if not below[key]:
-            planned[key] = 0  # exercise sections end when their tasks lie in the units
-        elif below[key] <= UNIT_SIZE and not authored[key] and not section.declared:
-            planned[key] = 1
-        else:
-            planned[key] = 1 + (math.ceil(len(own) / UNIT_SIZE) if len(own) > UNIT_SIZE else 0)
-            room = 0  # neighbouring small sections share a unit as long as they fit
-            for child in section.children:
-                alone = child.declared or opened[id(child)] or planned[id(child)] != 1
-                if not alone and below[id(child)] <= room:
-                    room -= below[id(child)]
-                else:
-                    planned[key] += planned[id(child)]
-                    room = 0 if alone else UNIT_SIZE - below[id(child)]
+            own[id(section)][kind_of(goals[goal_id])].add(goal_id)
+    below, content, closed, ordered = {}, {}, {}, {}
+    for section in reversed(sections):  # children come after their parent
+        key = id(section)
+        below[key] = section.own.union(*(below[id(c)] for c in section.children))
+        content[key] = own[key]["goal"].union(*(content[id(c)] for c in section.children))
+        near = own[key]["goal"].union(*(own[id(c)]["goal"] for c in section.children))
+        closed[key] = set()
+        for task in own[key]["task"]:
+            exam = goals[task].get("examData") or {}
+            closed[key] |= near & set(exam.get("coveredGoalIds") or goals[task].get("requires") or [])
+        units = [child for child in section.children if below[id(child)]]
+        if len(units) > 1:  # a board: its units need an order that no requirement and no authored step contradicts
+            home = {goal_id: child.id for child in units for goal_id in below[id(child)]}
+            after = defaultdict(set)
+            for goal_id, unit in home.items():
+                after[unit] |= {home[r] for r in goals[goal_id].get("requires") or [] if home.get(r, unit) != unit}
+            for unit, before in section.after:
+                after[unit].add(before)
+            ordered[key] = not has_cycle(after)
 
     def count(chosen):
         inside = [section for top in chosen for section in top.tree()]
-        total, openings = sum(planned[id(top)] for top in chosen), sum(opened[id(s)] for s in inside)
-        return {"units": [sum(s.declared for s in inside), total], "openings": [openings, max(total, openings)],
+        units = [s for s in inside if below[id(s)]]
+        leaves = [s for s in units if own[id(s)]["goal"]]
+        tasks = [s for s in inside for _ in own[id(s)]["task"]]  # the section of every task
+        opened = [s for s in units if own[id(s)]["opening"]]
+        boards = [ordered[id(s)] for s in inside if id(s) in ordered]
+        return {"sections": [sum(live or s.declared for s in units), len(units)],
+                "tasked": [sum(bool(own[id(s)]["task"]) for s in leaves), len(leaves)],
+                "sized": [sum(len(own[id(s)]["goal"]) <= UNIT_SIZE for s in leaves), len(leaves)],
+                "placed": [sum(bool(content[id(s)]) for s in tasks), len(tasks)],
+                "ordered": [sum(boards), len(boards)],
+                "openings": [len(opened), len({id(s) for s in [*leaves, *opened]})],
                 "closing": [len(set().union(*(closed[id(s)] for s in inside))),
-                            len(set().union(*(content[id(s)] for s in inside)))]}
+                            len(set().union(*(own[id(s)]["goal"] for s in inside)))],
+                "labels": [sum(s.english for s in units), len(units)],
+                "promises": [sum(s.promise for s in units), len(units)]}
 
     return count
 
@@ -223,8 +256,9 @@ def approved_images(files, objects, path):
     return images
 
 
-def measure_subject(config, files, objects):
+def measure_subject(config, files, objects, marker=None):
     """Count one Gymnasium subject in all its Länder; the result depends only on the files it is given."""
+    live = marker in files  # the commit carries the rule that every section with a target is a unit
     catalog = GYMNASIUM + f"canonical/DE_DEU_S_GYM_CANONICAL_{config['catalog']}.de.json"
     if catalog not in files:
         return {}
@@ -250,6 +284,28 @@ def measure_subject(config, files, objects):
                     for goal_id in decision.get("canonicalGoalIds") or []:
                         sourced[path.split("/")[4]].update(atoms_below(goal_id, goals))
 
+    views = defaultdict(lambda: defaultdict(list))
+    places = defaultdict(lambda: defaultdict(set))  # Land -> target -> the sections that own it in the Land's views
+    hessian, converted, as_units = set(), [0, 0], [0, 0]
+    for path, blob in sorted(files.items()):
+        if path.startswith(GYMNASIUM + f"composition-views/{config['views']}/") and path.endswith(".view.json"):
+            view = objects.json(blob)
+            scope, sections = view.get("scope") or {}, sections_of(view, goals)
+            land = scope.get("jurisdiction") or "DE"
+            for section in sections:
+                for goal_id in section.own:
+                    places[land][goal_id].add(section.id)
+            # Phase 1 counts every view: a view is converted when its sections are units and no target has two places.
+            units = unit_counter(sections, goals, live)([s for s in sections if s.parent is None])["sections"]
+            one_place = sum(len(s.own) for s in sections) == len(set().union(*(s.own for s in sections)))
+            done = units[0] if one_place else 0
+            converted = [converted[0] + (0 < units[1] == done), converted[1] + (units[1] > 0)]
+            as_units = [as_units[0] + done, as_units[1] + units[1]]
+            if land == "DE-HE":
+                hessian |= set().union(*(section.own for section in sections))
+            if scope.get("durationModel") != "G8":  # G8 gets no unit work of its own (30 November 2026)
+                views[land][scope.get("stage") or "CrossStage"].append(sections)
+
     def goal_counts(chosen, land=None):
         content = {g for g in chosen if kind_of(goals[g]) == "goal"}
         shown = {g for g in chosen if g in images and kind_of(goals[g]) in ("goal", "opening")}
@@ -257,19 +313,10 @@ def measure_subject(config, files, objects):
                   "formulas": [-sum(plain[g] for g in chosen), 0], "passmarks": [-len(strict & set(chosen)), 0]}
         if land in sourced:
             counts["sources"] = [len(content & sourced[land]), len(content)]
+        if land:  # one place in all views of the Land, for everything a learner works on
+            placed = [g for g in chosen if kind_of(goals[g]) != "deck"]
+            counts["family"] = [sum(len(places[land][g]) == 1 for g in placed), len(placed)]
         return counts
-
-    views = defaultdict(lambda: defaultdict(list))
-    hessian = set()
-    for path, blob in sorted(files.items()):
-        if path.startswith(GYMNASIUM + f"composition-views/{config['views']}/") and path.endswith(".view.json"):
-            view = objects.json(blob)
-            scope, sections = view.get("scope") or {}, sections_of(view, goals)
-            land = scope.get("jurisdiction") or "DE"
-            if land == "DE-HE":
-                hessian |= set().union(*(section.own for section in sections))
-            if scope.get("durationModel") != "G8":  # G8 gets no unit work of its own (30 November 2026)
-                views[land][scope.get("stage") or "CrossStage"].append(sections)
 
     result = {}
     for land, stages in views.items():
@@ -282,7 +329,7 @@ def measure_subject(config, files, objects):
             mine = set().union(*own) - (upper if stage == "SekI" else set())
             upper = mine if stage == "SekII" else upper
             sections = entries[max(range(len(entries)), key=lambda index: len(own[index]))]
-            units = unit_counter(sections, goals)
+            units = unit_counter(sections, goals, live)
             whole = {**units([s for s in sections if s.parent is None]), **goal_counts(mine, land)}
             result[f"{land}/{stage}"] = whole
             if stage == "all" or len(chosen_stages) == 1:
@@ -296,8 +343,8 @@ def measure_subject(config, files, objects):
                 for kind, pair in counts.items():
                     rest[kind] = [rest[kind][0] - pair[0], rest[kind][1] - pair[1]]
             result[f"{land}/{stage}/rest"] = {**rest, "label": "Kurs als Ganzes"}
-    result["catalog/all"] = {**goal_counts(atoms), "oldunits": [
-        -sum(unit.get("kind") == "learningUnit" for unit in document.get("programUnits") or []), 0]}
+    result["catalog/all"] = goal_counts(atoms)
+    result["views/all"] = {"views": converted, "sections": as_units}
     if hessian:
         result["catalog/beyond-hesse"] = goal_counts(atoms - hessian)
     return result
@@ -312,37 +359,38 @@ def measure_course(files, objects):
     goals = {goal["id"]: goal for goal in document["goals"]}
     atoms = {goal_id for goal_id, goal in goals.items() if not goal.get("contains")}
     content = {g for g in atoms if kind_of(goals[g]) == "goal"}
-    units = sum(1 for goal in goals.values() if goal.get("learningUnit")) or len(document.get("programUnits") or [])
     covered = set().union(*((goals[g].get("examData") or {}).get("coveredGoalIds") or [] for g in atoms))
     carded = {origin for deck, blob in files.items() if deck.startswith(COURSE + "json/") and "deck" in deck
               for card in objects.json(blob).get("cards", []) for origin in card.get("originGoalIds") or []}
     openings = sum(kind_of(goals[g]) == "opening" for g in atoms)
     return {"course/all": {
-        "units": [units, units], "openings": [openings, openings], "closing": [len(content & covered), len(content)],
+        "openings": [openings, openings], "closing": [len(content & covered), len(content)],
         "cards": [len(content & carded), len(content)],
         "formulas": [-sum(1 for goal in goals.values() for _, text in texts(goal) if formula_findings(text)), 0]}}
 
 
-def inputs(config, files):
+def inputs(config, files, marker=None):
     """Return the files one subject reads, so that an unchanged subject is never counted twice."""
     if config is None:
         return {path: blob for path, blob in files.items() if path.startswith(COURSE)}
     starts = (GYMNASIUM + f"canonical/DE_DEU_S_GYM_CANONICAL_{config['catalog']}.de.json",
               GYMNASIUM + f"composition-views/{config['views']}/", GYMNASIUM + "memory-decks/",
               GYMNASIUM + f"quality/goal-visualization-qa/{config['ledger']}.qa.json")
-    return {path: blob for path, blob in files.items() if path.startswith(starts)
+    return {path: blob for path, blob in files.items() if path.startswith(starts) or path == marker
             or path.startswith(GYMNASIUM + "mapping/") and any(word in path for word in config["mapping"])}
 
 
 def measure(commit, plan, objects, cache, rules):
-    files = tree(commit)
+    marker = (plan.get("unitRule") or {}).get("marker")
+    files = tree(commit, marker)
     counts, live = {}, set()
     for subject, config in [*plan["subjects"].items(), ("course", None)]:
-        chosen = inputs(config, files)
+        chosen = inputs(config, files, marker)
         key = hashlib.sha256(json.dumps([rules, config, sorted(chosen.items())]).encode()).hexdigest()
         if key not in cache:
-            cache[key] = measure_subject(config, chosen, objects) if config else measure_course(chosen, objects)
-            live |= set(chosen.values())
+            cache[key] = (measure_subject(config, chosen, objects, marker) if config
+                          else measure_course(chosen, objects))
+            live |= set(chosen.values()) - {files.get(marker)}
         counts[subject] = cache[key]
     if live:
         objects.keep_only(live)
@@ -356,7 +404,7 @@ def history(plan, head, log=print):
     # Counts of older rules or of other subjects must not mix with the present ones.
     code = b"".join((ROOT / "scripts" / name).read_bytes() for name in (
         "progress_dashboard.py", "check_course_formulas.py", "check_exam_pass_marks.py"))
-    rules = hashlib.sha256(code + json.dumps(plan["subjects"], sort_keys=True).encode()).hexdigest()
+    rules = hashlib.sha256(code + json.dumps([plan["subjects"], plan.get("unitRule")], sort_keys=True).encode()).hexdigest()
     saved = json.loads(store.read_text()) if store.exists() else {}
     if saved.get("rules") != rules:
         saved = {"rules": rules, "cache": {}, "commits": {}}
@@ -425,37 +473,57 @@ def pace(columns, now):
 
 
 def expand(log, plan):
-    """Turn a task marked `split` into one task per half-year or school year of its view."""
+    """Resolve scope patterns and turn a task marked `split` into one task per half-year or school year."""
     phases = []
     for phase in plan["phases"]:
         tasks = []
         for task in phase["tasks"]:
-            start = task["scopes"][0] + "/"
-            parts = {scope: counts["label"] for scope, counts in log[-1]["counts"].get(task["subject"], {}).items()
+            known = log[-1]["counts"].get(task["subject"], {})
+            scopes = [scope for pattern in task["scopes"] for scope in ([pattern] if "*" not in pattern else sorted(
+                name for name in known if fnmatchcase(name, pattern) and name.count("/") == pattern.count("/")))
+                if scope not in task.get("except", [])]
+            start = (scopes or task["scopes"])[0] + "/"
+            parts = {scope: counts["label"] for scope, counts in known.items()
                      if task.get("split") and scope.startswith(start)}
             tasks += [{**task, "id": f"{task['id']}-{scope[len(start):]}", "label": f"{task['label']} · {label}",
-                       "scopes": [scope]} for scope, label in parts.items()] or [task]
+                       "scopes": [scope]} for scope, label in parts.items()] or [{**task, "scopes": scopes}]
         phases.append({**phase, "tasks": tasks})
     return phases
 
 
+def began(log, earlier):
+    """Return since when the work of the earlier phases is done; None while some of it is open."""
+    rows = [(task["subject"], scope, kind) for phase in earlier for task in phase["tasks"]
+            for scope in task["scopes"] for kind in task["kinds"]]
+
+    def done(entry):
+        pairs = [((entry["counts"].get(subject) or {}).get(scope) or {}).get(kind) for subject, scope, kind in rows]
+        return all(pair[0] >= pair[1] for pair in pairs if pair)
+
+    since = None
+    for entry in reversed(log):
+        if not done(entry):
+            break
+        since = entry["time"]
+    return since
+
+
 def paces(log, plan, phases, now):
-    """Measure the pace of every kind; a phase with a pace of its own waits for its own first progress."""
+    """Measure the pace of every kind of work; a phase with a pace of its own counts only what moved after it began."""
     def placed(chosen, kind):
         return sorted({(task["subject"], scope) for phase in chosen for task in phase["tasks"]
                        for scope in task["scopes"] if kind in task["kinds"]})
 
-    common, own = {}, defaultdict(dict)
+    common, own = {}, {}
     for kind in plan["kinds"]:
         scopes = ([(subject, "catalog/all") for subject in plan["subjects"]] if kind in plan["goalKinds"]
                   else placed([phase for phase in phases if not phase.get("ownPace")], kind))
         common[kind] = pace([series(log, *scope, kind) for scope in [*scopes, ("course", "course/all")]], now)
-        for phase in phases:
-            if phase.get("ownPace"):
-                own[phase["id"]][kind] = pace([series(log, *scope, kind) for scope in placed([phase], kind)], now)
-    for rates in own.values():
-        if not rates["units"]:  # without a first unit, progress there is a side effect of shared goals
-            rates.update(dict.fromkeys(rates))
+    for index, phase in enumerate(phases):
+        if phase.get("ownPace"):  # what moved before the phase began was a side effect of other work
+            since = began(log, phases[:index])
+            own[phase["id"]] = {kind: since and pace([[point for point in series(log, *scope, kind) if point[0] >= since]
+                                                      for scope in placed([phase], kind)], now) for kind in plan["kinds"]}
     return common, own
 
 
@@ -503,15 +571,16 @@ def forecast(log, plan, now):
                           "unknown": [row["kind"] for row in waiting if "days" not in row],
                           "days": latest(row.get("days") for row in waiting)})
         for item in [*tasks, *(row for task in tasks for row in task["rows"])]:
+            item["atOnce"] = bool(phase.get("atOnce"))
             if item.get("days") and start:
                 item["eta"] = {name: now + (start[name] + item["days"][name]) * DAY for name in start}
         days, finished = latest(task["days"] for task in tasks), all(task["finished"] for task in tasks)
         result.append({"id": phase["id"], "label": phase["label"], "note": phase.get("note", ""), "tasks": tasks,
                        "finished": finished, "share": sum(task["share"] for task in tasks) / len(tasks),
                        "days": days, "eta": latest(task.get("eta") for task in tasks), "waits": start is None,
-                       "ownPace": bool(phase.get("ownPace")),
+                       "atOnce": bool(phase.get("atOnce")), "ownPace": bool(phase.get("ownPace")),
                        "unknown": sorted({kind for task in tasks for kind in task["unknown"]})})
-        if not finished:
+        if not finished and not phase.get("atOnce"):  # one package ends an `atOnce` phase; nothing queues behind it
             known = days and start and wave_end
             wave_end = {name: max(wave_end[name], start[name] + days[name]) for name in days} if known else None
     return result, common

@@ -34,9 +34,13 @@ new form (the level of the linear algebra course).
   `http://127.0.0.1:8770`. Every number is counted in the files of a commit of
   `main`, also for the past commits; nothing is entered or ticked by hand.
   Order and scope of the work are in
-  `scripts/config/progress-dashboard-plan.json`. A kind of work without
-  measured progress has no ETA, and the other Länder get theirs from the first
-  Land. Human acceptance is not counted. The dashboard is a report: it blocks
+  `scripts/config/progress-dashboard-plan.json`, in the three phases he set
+  the same day: the conversion to units for all subjects and Länder, the worst
+  blunders, the level of the linear algebra course. Phase 1 ends with one
+  package for all views and has no pace. Phase 2 gets its pace only from what
+  moves after phase 1 is finished, because earlier movement in its counts was a
+  side effect of other work. A kind of work without measured progress has no
+  ETA. Human acceptance is not counted. The dashboard is a report: it blocks
   nothing and proves no quality level.
 
 ## Product decision of 3 December 2026: the learning focus replaces exam preparation

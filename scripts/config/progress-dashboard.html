@@ -88,7 +88,7 @@ svg text { fill: var(--ink-2); font: 11px system-ui, "Segoe UI", sans-serif; }
       <div id="phases"></div>
     </section>
     <section>
-      <h2>Verlauf in Hessen</h2>
+      <h2>Verlauf über alle Fächer und Länder</h2>
       <div class="charts" id="charts"></div>
     </section>
     <section>
@@ -117,6 +117,7 @@ const date = seconds => new Date(seconds * 1000)
 
 function etaText(item) {
   if (item.finished || item.open === 0) return 'erledigt'
+  if (item.atOnce) return 'mit einem Paket'
   if (item.eta) {
     const [early, late] = [date(item.eta.early), date(item.eta.late)]
     const first = early.getFullYear() === late.getFullYear() ? day : dayYear
@@ -142,14 +143,14 @@ function stepsTable(task) {
 
 function tiles() {
   const rows = data.phases.flatMap(phase => phase.tasks.flatMap(task => task.rows))
-  const started = data.phases.filter(phase => phase.id.startsWith('he-'))
+  const started = data.phases
   const week = Object.keys(data.kinds).map(kind => [kind, started.flatMap(p => p.tasks).flatMap(t => t.rows).filter(r => r.kind === kind).reduce((sum, r) => sum + r.week, 0)])
     .filter(([, value]) => value > 0).sort((a, b) => b[1] - a[1]).slice(0, 3)
   $('tiles').innerHTML = started.map(phase => `<div class="card tile"><p class="muted small">${escape(phase.label)}</p>
     <p class="figure num">${etaText(phase)}</p>${meter(phase.share)}<p class="small muted" style="margin-top:8px">${percent(phase.share)} erledigt${without(phase) ? `, Termin ${escape(without(phase))}` : ''}</p></div>`).join('') +
     `<div class="card tile"><p class="muted small">Abgehakte Arbeitsschritte</p><p class="figure num">${number(rows.filter(r => r.open === 0).length)} von ${number(rows.length)}</p>
     <p class="small muted">über alle Fächer und Länder</p></div>
-    <div class="card tile"><p class="muted small">In Hessen in den letzten 7 Tagen</p>${week.map(([kind, value]) => `<p><strong class="num">+${number(value)}</strong> ${escape(data.kinds[kind].label)}</p>`).join('') || '<p>kein Fortschritt</p>'}</div>`
+    <div class="card tile"><p class="muted small">In den letzten 7 Tagen</p>${week.map(([kind, value]) => `<p><strong class="num">+${number(value)}</strong> ${escape(data.kinds[kind].label)}</p>`).join('') || '<p>kein Fortschritt</p>'}</div>`
 }
 
 function phases() {
@@ -157,7 +158,7 @@ function phases() {
   const first = !document.querySelector('details')
   $('phases').innerHTML = data.phases.map((phase, index) => `<details class="card phase" data-id="${phase.id}" ${open.has(phase.id) || first && index === 0 ? 'open' : ''}>
     <summary>${head(phase).replace(`<span>${escape(phase.label)}</span>`, `<h3>${escape(phase.label)}</h3>`)}</summary>
-    ${phase.note || phase.ownPace && !phase.days || without(phase) ? `<p class="note small muted">${escape(phase.note)} ${phase.ownPace && !phase.days ? 'Einen Termin gibt es, sobald das erste Land gemessen ist, weil die Arbeit dort anders ist als in Hessen.' : ''}${without(phase) ? ` * ${escape(without(phase))}.` : ''}</p>` : ''}
+    ${phase.note || phase.ownPace && !phase.days || without(phase) ? `<p class="note small muted">${escape(phase.note)} ${phase.ownPace && !phase.days ? 'Ein Tempo gibt es, sobald die Phase davor erledigt ist und hier gearbeitet wird. Was sich bisher bewegt hat, war Nebenwirkung anderer Arbeit.' : ''}${without(phase) ? ` * ${escape(without(phase))}.` : ''}</p>` : ''}
     ${phase.tasks.map(task => `<details class="task" data-id="${task.id}" ${open.has(task.id) ? 'open' : ''}><summary>${head(task)}</summary><div class="steps">${stepsTable(task)}</div></details>`).join('')}</details>`).join('')
 }
 
@@ -170,7 +171,7 @@ function paces() {
 }
 
 function charts() {
-  const rows = data.phases.filter(phase => phase.id.startsWith('he-')).flatMap(phase => phase.tasks).flatMap(task => task.rows)
+  const rows = data.phases.flatMap(phase => phase.tasks).flatMap(task => task.rows)
   const from = data.historyStart, to = data.generated
   $('charts').innerHTML = Object.keys(data.kinds).map(kind => {
     const mine = rows.filter(row => row.kind === kind)
