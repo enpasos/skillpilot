@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "authoringContract": "positive-understanding-evidence-candidates-v1",
+  "reviewId": "phase2-schnitzer-mathematik-20261203-v1-7b0c2820defff397",
+  "reviewedAt": "2026-12-03T15:02:32.237032+00:00",
+  "reviewer": "Codex / unabhängige Zweitsicht",
+  "goals": [
+    {
+      "goalId": "911f3200-1dbc-59a6-90df-c883c77de39c",
+      "reason": "Das Echobeispiel addiert Energiebeiträge 80, 40, 20, … µJ. Die Beschichtung verlangt neue Größen, Faktor 0,6, drei Summanden und eine Grenzdicke. Beim Ball muss der erste Weg einfach und die weiteren Höhen doppelt gezählt werden. Diese Zuordnung steht im Bild nicht vorweg.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "modeling",
+        "expectations": [
+          {
+            "id": "model-and-total",
+            "essentialUnderstandingDe": "Eine geometrische Reihe beschreibt gleichartig gewichtete Beiträge mit konstantem Quotienten. Der Kontext legt den ersten Beitrag, den Quotienten und gegebenenfalls gesonderte Anfangs- oder Doppelbeiträge fest; bei nicht verschwindendem ersten Beitrag benötigt ein endlicher Grenzwert |q|<1.",
+            "essentialUnderstandingEn": "A geometric series models consistently weighted contributions with a constant ratio. The context determines the first contribution, ratio and any separate initial or doubled contributions; for a nonzero first term, a finite limit requires |q|<1.",
+            "observablePerformanceDe": "Die lernende Person leitet die Beiträge aus dem Kontext her, wertet eine passende endliche oder unendliche Summe aus und interpretiert Ergebnis und Modellannahmen mit der zutreffenden Einheit.",
+            "observablePerformanceEn": "The learner derives the terms from the context, evaluates a suitable finite or infinite sum and interprets the result and model assumptions with the correct unit."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "model-and-total"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "contribution-structure",
+            "textDe": "Einfache Schichtbeiträge werden durch einmaligen Anfangsweg und doppelt durchlaufene Sprunghöhen ersetzt.",
+            "textEn": "Simple layer contributions are replaced by a one-off initial distance and bounce heights traversed twice."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "layer-thickness",
+            "taskDemandDe": "Eine Beschichtung ist zunächst 12 µm dick; jede weitere Schicht ist 60 % so dick wie die vorherige. Modelliere die Gesamtdicke nach drei Schichten und bei idealisiert unbegrenzt vielen Schichten. Erkläre die Bedeutung des Grenzwerts.",
+            "taskDemandEn": "A coating initially has thickness 12 µm; each subsequent layer is 60% as thick as the previous one. Model total thickness after three layers and after ideally infinitely many layers. Explain the limit.",
+            "expectedPerformanceDe": "Die Beiträge sind 12·0,6^k µm ab k=0. Drei Schichten ergeben 12+7,2+4,32=23,52 µm; die Grenzdicke ist 12/(1−0,6)=30 µm. Jede endliche Anzahl bleibt darunter. Der konstante relative Dickenfaktor ist die Modellannahme.",
+            "expectedPerformanceEn": "The terms are 12·0.6^k µm starting at k=0. Three layers give 12+7.2+4.32=23.52 µm; the limiting thickness is 12/(1−0.6)=30 µm. Every finite number remains below this limit. The constant relative thickness factor is the model assumption.",
+            "understandingFocusDe": "Beitragsfolge, Einheit und endlicher gegenüber idealisiert unendlichem Gesamtwert.",
+            "understandingFocusEn": "Term sequence, unit and finite versus ideally infinite total."
+          },
+          {
+            "id": "bouncing-distance",
+            "taskDemandDe": "Ein Ball fällt aus 3 m Höhe und erreicht nach jedem Aufprall die Hälfte seiner vorigen Fallhöhe. Stelle den idealisierten gesamten zurückgelegten Weg bis zum Stillstand als Reihe dar und bestimme ihn. Begründe, warum die Höhen nicht einfach einmal summiert werden.",
+            "taskDemandEn": "A ball falls from 3 m and after each impact reaches half its preceding fall height. Express its idealized total distance until rest as a series and evaluate it. Explain why the heights are not simply summed once.",
+            "expectedPerformanceDe": "Der Anfangsfall zählt einmal, jede anschließende Höhe aufwärts und abwärts: 3+2·(1,5+0,75+…)=3+2·1,5/(1−0,5)=9 m. Die Reihe modelliert Weg, nicht Höhe über dem Boden. Reale Kontakt- und Verformungseffekte sind in diesem konstanten Quotientenmodell idealisiert.",
+            "expectedPerformanceEn": "The initial fall counts once and each subsequent height twice, upward and downward: 3+2·(1.5+0.75+…)=3+2·1.5/(1−0.5)=9 m. The series models distance, not height above the ground. Real contact and deformation effects are idealized by the constant-ratio model.",
+            "understandingFocusDe": "Transfer der Summenstruktur auf einen Kontext mit unterschiedlichen Beitragsgewichten.",
+            "understandingFocusEn": "Transfer of the sum structure to a context with differently weighted contributions."
+          }
+        ]
+      }
+    }
+  ]
+}

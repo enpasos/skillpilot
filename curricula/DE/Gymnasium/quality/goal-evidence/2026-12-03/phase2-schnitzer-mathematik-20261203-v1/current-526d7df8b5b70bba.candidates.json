@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "authoringContract": "positive-understanding-evidence-candidates-v1",
+  "reviewId": "phase2-schnitzer-mathematik-20261203-v1-526d7df8b5b70bba",
+  "reviewedAt": "2026-12-03T14:52:03Z",
+  "reviewer": "Codex · unabhängige fachliche Zweitsicht Phase 2 Mathematik (p1_gates)",
+  "goals": [
+    {
+      "goalId": "5dbf149c-d335-552c-a918-768a12e09201",
+      "reason": "Der Grafik ist kein Flächenanteil zu entnehmen. Die Körpergrößen müssen standardisiert, die Intervallwahrscheinlichkeit bestimmt und als modellierter Anteil interpretiert werden. Für die Sensorwerte sind eine andere Randwahrscheinlichkeit und der Abgleich mit den beobachteten Daten erforderlich.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "modeling",
+        "expectations": [
+          {
+            "id": "normal-fit-and-parameters",
+            "essentialUnderstandingDe": "Ein Normalmodell ist für annähernd symmetrische, unimodale Messdaten plausibel, wenn erhebliche Schiefe, Abschneidung oder Ausreißerhäufung nicht dagegen sprechen; µ beschreibt Lage und σ die typische Streuung in der Messeinheit.",
+            "essentialUnderstandingEn": "A normal model is plausible for approximately symmetric, unimodal measurement data when substantial skew, truncation, or clustered outliers do not contradict it; µ describes location and σ typical spread in the measurement unit.",
+            "observablePerformanceDe": "Die lernende Person beurteilt anhand einer neuen Messdatenverteilung begründet, ob ein Normalmodell passt, ordnet Mittelwert und Standardabweichung mit Einheit zu und benennt eine konkrete Grenze der Modellierung.",
+            "observablePerformanceEn": "Using a fresh measurement distribution, the learner justifies whether a normal model fits, assigns mean and standard deviation with units, and identifies a concrete modelling limitation."
+          },
+          {
+            "id": "range-probability-and-meaning",
+            "essentialUnderstandingDe": "Wahrscheinlichkeiten für Wertebereiche sind Flächen unter der normierten Dichte; die Grenzen werden mit z=(x−µ)/σ standardisiert. Zentrale Intervalle und Randbereiche haben unterschiedliche Flächen, und eine Modellwahrscheinlichkeit ist keine Garantie für beobachtete Häufigkeiten.",
+            "essentialUnderstandingEn": "Probabilities for ranges are areas under the normalized density; bounds are standardized with z=(x−µ)/σ. Central intervals and tails have different areas, and a model probability is not a guarantee about observed frequencies.",
+            "observablePerformanceDe": "Die lernende Person bestimmt für vorgegebene µ und σ eine Intervall- oder Randwahrscheinlichkeit, markiert den passenden Dichtebereich und interpretiert die Aussage für die ursprüngliche Messgröße unter der Modellannahme.",
+            "observablePerformanceEn": "Given µ and σ, the learner determines an interval or tail probability, marks the corresponding density region, and interprets it for the measured quantity under the modelling assumption."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "normal-fit-and-parameters",
+            "range-probability-and-meaning"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "central-to-two-tails",
+            "textDe": "Vom zentralen Bereich µ±σ einer annähernd symmetrischen Größenverteilung zu beiden Außenbereichen jenseits µ±2σ wechseln.",
+            "textEn": "Change from the central µ±σ interval of an approximately symmetric size distribution to both tails beyond µ±2σ."
+          },
+          {
+            "id": "fit-diagnostic",
+            "textDe": "Ein plausibel unimodales Histogramm mit einer Messreihe vergleichen, deren beobachtete Randhäufigkeit vom Normalmodell deutlich abweicht.",
+            "textEn": "Compare a plausibly unimodal histogram with measurements whose observed tail frequency markedly differs from the normal model."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "height-central-range",
+            "taskDemandDe": "Eine größere Körpergrößen-Messreihe ist annähernd symmetrisch und unimodal; geschätzt sind µ=170 cm und σ=6 cm. Beurteile den Modellansatz und bestimme unter einem Normalmodell P(164 cm≤X≤176 cm). Deute die Zahl für die gemessene Gruppe.",
+            "taskDemandEn": "A substantial set of height measurements is approximately symmetric and unimodal; estimated values are µ=170 cm and σ=6 cm. Assess the model and find P(164 cm≤X≤176 cm) under a normal model. Interpret the number for the measured group.",
+            "expectedPerformanceDe": "Die Form der Daten macht das Modell plausibel, beweist es aber nicht. Die Grenzen sind µ−σ und µ+σ, also z=−1 und z=1; die Modellfläche dazwischen beträgt etwa 0,683. Gemeint ist ein modellierter Anteil von ungefähr 68,3 % innerhalb 164–176 cm, nicht exakt dieser Anteil jeder Stichprobe.",
+            "expectedPerformanceEn": "The data shape makes the model plausible but does not prove it. The bounds are µ−σ and µ+σ, so z=−1 and z=1; the model area between them is about 0.683. This means a modelled share of about 68.3% between 164 and 176 cm, not exactly that share in every sample.",
+            "understandingFocusDe": "Lage, Streuung, zentraler Flächenanteil und begrenzte Modellinterpretation bleiben verbunden.",
+            "understandingFocusEn": "Location, spread, central area, and limited model interpretation remain connected."
+          },
+          {
+            "id": "sensor-error-tail-check",
+            "taskDemandDe": "Für 1000 Sensorabweichungen in Einheiten ist µ≈0, σ≈2 geschätzt; 120 Messungen liegen außerhalb [−4,4]. Ein Bericht schlägt N(0,2²) vor. Berechne die vom Modell vorhergesagte Wahrscheinlichkeit P(|X|>4), vergleiche sie mit den Daten und beurteile die Angemessenheit.",
+            "taskDemandEn": "For 1,000 sensor errors in measurement units, estimated µ≈0 and σ≈2; 120 readings lie outside [−4,4]. A report proposes N(0,2²). Compute the model-predicted P(|X|>4), compare it with the data, and assess the model's suitability.",
+            "expectedPerformanceDe": "Die Grenzen ±4 entsprechen ±2σ; das Normalmodell sagt P(|X|>4)≈0,0455 beziehungsweise rund 46 von 1000 voraus. Beobachtet wurden 120/1000=0,12. Die deutlich häufigeren Randwerte sprechen gegen dieses Normalmodell für die Randwahrscheinlichkeit; die Rechnung ist eine Modellvorhersage, keine Beschreibung der beobachteten 12 %.",
+            "expectedPerformanceEn": "The ±4 bounds are ±2σ; the normal model predicts P(|X|>4)≈0.0455, or about 46 of 1,000. Observed frequency is 120/1,000=0.12. The markedly heavier tails argue against this normal model for tail probabilities; the calculation is a model prediction, not a description of the observed 12%.",
+            "understandingFocusDe": "Der Transfer verlangt beidseitigen Randbereich und datenbasierte Modellkritik statt unkritischer Glockenkurven-Annahme.",
+            "understandingFocusEn": "Transfer requires a two-sided tail and data-based model criticism rather than uncritical acceptance of a bell curve."
+          }
+        ]
+      }
+    }
+  ]
+}

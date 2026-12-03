@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "authoringContract": "positive-understanding-evidence-candidates-v1",
+  "reviewId": "phase2-schnitzer-mathematik-20261203-v1-642712410fefe9a8",
+  "reviewedAt": "2026-12-03T15:02:32.216528+00:00",
+  "reviewer": "Codex / unabhängige Zweitsicht",
+  "goals": [
+    {
+      "goalId": "9db266a2-1889-5792-82b0-a7463f0832f1",
+      "reason": "Das Bild setzt a>0, 2ˣ und k=+0,3 korrekt. Der neue Alttext beschreibt genau diese beiden Umformungen. Beim Kapitalfaktor 1,08 muss der Unterschied von diskretem Zuwachs und ln(1,08) selbst erklärt werden. Beim Zerfall ist ein negatives k auf die Minute umzuwandeln und die prozentuale Abnahme zu ermitteln.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "procedure",
+        "expectations": [
+          {
+            "id": "equivalent-bases",
+            "essentialUnderstandingDe": "Für b>0 gilt b^t=e^((ln b)t); umgekehrt ist e^(kt)=(e^k)^t. Vorfaktoren bleiben bei der Basisumformung erhalten.",
+            "essentialUnderstandingEn": "For b>0, b^t=e^((ln b)t); conversely, e^(kt)=(e^k)^t. Prefactors remain unchanged when changing the base.",
+            "observablePerformanceDe": "Formt in beide Richtungen äquivalent um und überprüft die Gleichheit an geeigneten Werten.",
+            "observablePerformanceEn": "Converts equivalently in both directions and checks equality at suitable values."
+          },
+          {
+            "id": "factor-versus-parameter",
+            "essentialUnderstandingDe": "Faktor b und kontinuierlicher Parameter k=ln b sind verschieden und auf dieselbe Zeiteinheit bezogen; b=1 entspricht k=0.",
+            "essentialUnderstandingEn": "Factor b and continuous parameter k=ln b differ and refer to the same time unit; b=1 corresponds to k=0.",
+            "observablePerformanceDe": "Deutet Wachstum oder Zerfall aus beiden Schreibweisen und passt den Parameter bei einem Einheitenwechsel korrekt an.",
+            "observablePerformanceEn": "Interprets growth or decay from both notations and adjusts the parameter correctly when changing units."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "equivalent-bases",
+            "factor-versus-parameter"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "growth-factor-to-rate-and-decay-rate-to-factor",
+            "textDe": "Einen Wachstumsfaktor in die e-Schreibweise und einen negativen Parameter in einen Zerfallsfaktor mit anderer Zeiteinheit umformen.",
+            "textEn": "Convert a growth factor to base-e notation and a negative parameter to a decay factor with a different time unit."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "growth-base-conversion",
+            "taskDemandDe": "Forme F(t)=7·1,08^t mit t in Jahren in die e-Schreibweise um. Deute den neuen Parameter und prüfe die Umformung bei t=1. Ist k=0,08 exakt richtig?",
+            "taskDemandEn": "Convert F(t)=7·1.08^t, with t in years, to base-e notation. Interpret the new parameter and check the conversion at t=1. Is k=0.08 exactly correct?",
+            "expectedPerformanceDe": "F(t)=7e^((ln 1,08)t), k=ln 1,08≈0,076961 pro Jahr. Bei t=1 liefern beide Schreibweisen 7,56. Der Faktor 1,08 bedeutet 8 Prozent jährlichen Zuwachs; der kontinuierliche Parameter ist nicht exakt 0,08. k=0 würde dem Faktor 1 entsprechen.",
+            "expectedPerformanceEn": "F(t)=7e^((ln 1.08)t), k=ln 1.08≈0.076961 per year. At t=1 both notations give 7.56. Factor 1.08 means 8 percent annual growth; the continuous parameter is not exactly 0.08. k=0 would correspond to factor 1.",
+            "understandingFocusDe": "Äquivalente Terme bilden, ohne Prozentzuwachs und Logarithmusparameter gleichzusetzen.",
+            "understandingFocusEn": "Form equivalent expressions without equating percentage increase and logarithmic parameter."
+          },
+          {
+            "id": "decay-base-and-time-unit",
+            "taskDemandDe": "Gegeben ist G(t)=12e^(−0,3t), t in Stunden. Gib die Darstellung 12·b^t an und bestimme den Faktor pro Minute bei Verwendung von u Minuten. Deute den prozentualen Rückgang nach einer Stunde.",
+            "taskDemandEn": "Given G(t)=12e^(−0.3t), with t in hours, write it as 12·b^t and determine the per-minute factor when using u minutes. Interpret the percentage decrease after one hour.",
+            "expectedPerformanceDe": "b=e^(−0,3)≈0,740818; der Rückgang beträgt etwa 25,918 Prozent, nicht 30. Mit t=u/60 gilt G=12e^(−0,005u)=12·(e^(−0,005))^u, Minutenfaktor etwa 0,995012. Die Kontrolle (e^(−0,005))^60=e^(−0,3) verknüpft beide Zeitskalen.",
+            "expectedPerformanceEn": "b=e^(−0.3)≈0.740818; the decrease is about 25.918 percent, not 30. With t=u/60, G=12e^(−0.005u)=12·(e^(−0.005))^u, giving a per-minute factor about 0.995012. The check (e^(−0.005))^60=e^(−0.3) connects both time scales.",
+            "understandingFocusDe": "Inverse Basisumformung mit korrekter Zeitskala und endlicher Prozentänderung verbinden.",
+            "understandingFocusEn": "Connect inverse base conversion with correct time scale and finite percentage change."
+          }
+        ]
+      }
+    }
+  ]
+}
