@@ -37,9 +37,12 @@ export interface LearnerLearningPlanRequestOptions {
 
 export const LEARNING_PLAN_PREREQUISITE_SCHEDULE_CONFLICT =
   'LEARNING_PLAN_PREREQUISITE_SCHEDULE_CONFLICT' as const
+/** The plan holds nothing to work on: no open goal, no unit assignment, no learning focus. */
+export const LEARNING_PLAN_NO_OPEN_GOALS = 'LEARNING_PLAN_NO_OPEN_GOALS' as const
 
 export type LearnerLearningPlanApiErrorCode =
   | typeof LEARNING_PLAN_PREREQUISITE_SCHEDULE_CONFLICT
+  | typeof LEARNING_PLAN_NO_OPEN_GOALS
 
 export class LearnerLearningPlanApiError extends Error {
   readonly status: number
@@ -649,7 +652,7 @@ const parseWhitelistedErrorCode = (body: string): LearnerLearningPlanApiErrorCod
     const value = JSON.parse(body) as unknown
     if (typeof value !== 'object' || value === null || Array.isArray(value)) return null
     const errorCode = (value as Record<string, unknown>).errorCode
-    return errorCode === LEARNING_PLAN_PREREQUISITE_SCHEDULE_CONFLICT
+    return errorCode === LEARNING_PLAN_PREREQUISITE_SCHEDULE_CONFLICT || errorCode === LEARNING_PLAN_NO_OPEN_GOALS
       ? errorCode
       : null
   } catch {

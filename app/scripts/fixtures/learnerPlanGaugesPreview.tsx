@@ -87,13 +87,13 @@ const EXAM_GOALS = [
 const examScope: Sample = {
   ...unscheduled,
   periodText: 'Zeitplanung offen',
-  planStatusText: 'Klausurvorbereitung: 2 von 12 Lernzielen',
-  balanceDialText: 'Klausurvorbereitung: 2 von 12 Lernzielen',
+  planStatusText: 'Lernfokus: 2 von 12 Lernzielen',
+  balanceDialText: 'Lernfokus: 2 von 12 Lernzielen',
   learningScope: {
     kind: 'exam', sourceBlockId: 'kinematics-exam', title: 'Klausur Kinematik',
     goalIds: EXAM_GOALS.map((_, i) => `kinematics-${i}`),
     achievedGoalCount: 2, targetGoalCount: 12, needlePosition: 2 / 12,
-    schedulingState: 'unscheduled', progressText: 'Klausurvorbereitung: 2 von 12 Lernzielen',
+    schedulingState: 'unscheduled', progressText: 'Lernfokus: 2 von 12 Lernzielen',
   },
 }
 
@@ -180,8 +180,8 @@ const EXAMPLES: Example[] = [
     week: { math: unscheduled, physics: unscheduled },
   },
   {
-    key: 'exam-scope', label: 'Klausurstoff · Zeitplanung offen',
-    note: 'Der ausgewählte Klausurstoff ist lernbar. Sein Fortschritt zählt genau die gewählten Ziele; ohne Vorbereitungszeitraum entsteht kein Wochenpensum und kein Rückstand.',
+    key: 'exam-scope', label: 'Lernfokus · Zeitplanung offen',
+    note: 'Der Lernfokus ist lernbar. Sein Fortschritt zählt genau die gewählten Ziele; ohne Lernabschnitt entsteht kein Wochenpensum und kein Rückstand.',
     day: { math: unscheduled, physics: examScope },
     week: { math: unscheduled, physics: examScope },
   },
@@ -246,9 +246,9 @@ const mockPlansFor = (language: PreviewLanguage, empty: boolean): LearnerLearnin
 const englishSample = (basis: 'DAY' | 'WEEK', value: Sample): Sample => {
   if (!value.periodGauge) return value
   if (value.learningScope) return {
-    ...value, periodText: 'Schedule not set', planStatusText: 'Exam preparation: 2 of 12 learning goals',
-    balanceDialText: 'Exam preparation: 2 of 12 learning goals',
-    learningScope: { ...value.learningScope, title: 'Kinematics exam', progressText: 'Exam preparation: 2 of 12 learning goals' },
+    ...value, periodText: 'Schedule not set', planStatusText: 'Learning focus: 2 of 12 learning goals',
+    balanceDialText: 'Learning focus: 2 of 12 learning goals',
+    learningScope: { ...value.learningScope, title: 'Kinematics exam', progressText: 'Learning focus: 2 of 12 learning goals' },
   }
   if (value.statusDirection === null) return {
     ...value, periodText: 'No learning goals scheduled', planStatusText: 'No learning goals scheduled',

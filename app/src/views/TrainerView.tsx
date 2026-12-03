@@ -2056,7 +2056,6 @@ export const TrainerView: React.FC<TrainerViewProps> = ({
             classId={activeCoursePlanStorageId}
             classLabel={activeClass.name}
             goals={coursePlanGoalIndex}
-            prerequisiteGoals={coursePlanReferenceGoals}
             referenceGoals={coursePlanReferenceGoals}
             visibleChildrenByParent={coursePlanChildrenByParent}
             learnerId={activeCoursePlanLearnerId || undefined}

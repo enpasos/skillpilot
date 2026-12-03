@@ -8,7 +8,7 @@
 
 **Sprache / Language:** **Deutsch (DE)** · [English (EN)](frontier-goal-selection-strategies-autopilot.md) | **PDF:** [Deutsches PDF](skillpilot-didactics-and-planning.de.pdf) · [English PDF](skillpilot-didactics-and-planning.en.pdf)
 
-**Kompendium:** [§1 Feynman](feynman-rules.de.md) · **§2 Autopilot** · [§3 Lerngeschwindigkeit](learning-velocity.de.md) · [§4 Lernplanstatus](unified-learning-plan-status.md) · [§5 Lernzielbuch-Planung](../skill-graph/teacher-goal-book-time-planning.md) · [§6 Klausurvorbereitung](../runtime-workflows/exam-preparation-planning.md) · [§7 Update-Kontinuität](../runtime-workflows/course-plan-update-continuity.md) · [§8 Lehrkraftansicht](../runtime-workflows/existing-learner-teacher-view.de.md)
+**Kompendium:** [§1 Feynman](feynman-rules.de.md) · **§2 Autopilot** · [§3 Lerngeschwindigkeit](learning-velocity.de.md) · [§4 Lernplanstatus](unified-learning-plan-status.md) · [§5 Lernzielbuch-Planung](../skill-graph/teacher-goal-book-time-planning.md) · [§6 Lernfokus](../runtime-workflows/exam-preparation-planning.md) · [§7 Update-Kontinuität](../runtime-workflows/course-plan-update-continuity.md) · [§8 Lehrkraftansicht](../runtime-workflows/existing-learner-teacher-view.de.md)
 
 ---
 <a id="sec-frontier-autopilot"></a>

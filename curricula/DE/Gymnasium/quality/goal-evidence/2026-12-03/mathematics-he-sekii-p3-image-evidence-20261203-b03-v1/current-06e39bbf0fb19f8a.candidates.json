@@ -1,0 +1,123 @@
+{
+  "schemaVersion": 1,
+  "authoringContract": "positive-understanding-evidence-candidates-v1",
+  "reviewId": "mathematics-he-sekii-p3-image-evidence-20261203-b03-v1-06e39bbf0fb19f8a",
+  "reviewedAt": "2026-12-01T07:27:25Z",
+  "reviewer": "Codex /root/dround_a_fresh",
+  "goals": [
+    {
+      "goalId": "1462c189-8679-5f32-bf58-6e81e99e4635",
+      "reason": "Urnenbild, günstige Paare und Teilbaum stimmen für zwei rote Kugeln überein. Aus der neuen Zusammensetzung sind die drei Farbpfade und die ungeordnete Auswahl selbst zu berechnen. Bei gleichzeitiger Losziehung muss außerdem der Vergleich mit dem Gegenereignis eigenständig begründet werden.",
+      "dissent": [
+        "Bildbefund nach Originalauflösungsprüfung: Die Urne zeigt 5 rote und 4 blaue Kugeln (=9); Text, N=8 und Rechnung setzen 5 rote und 3 blaue voraus. Zusätzlich bezeichnet die mittlere Tabellenzeile (ein roter Treffer) ihren Wert offenbar als P(0)=15/28 statt P(X=1)=15/28. Konkrete Zeichnungs-/Beschriftungskorrektur vor V-Finalisierung erforderlich."
+      ],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "modeling",
+        "expectations": [
+          {
+            "id": "hypergeometric-sampling",
+            "essentialUnderstandingDe": "Bei einer zufälligen Auswahl ohne Zurücklegen aus N unterscheidbaren Objekten sind gleich große Teilmengen gleich wahrscheinlich. Die günstigen Auswahlen mit k Treffern kombinieren k aus M Treffern und n−k aus N−M Nichttreffern.",
+            "essentialUnderstandingEn": "For random sampling without replacement from N distinct objects, subsets of equal size are equally likely. Favorable samples with k successes combine k of M successes and n−k of N−M non-successes.",
+            "observablePerformanceDe": "Die lernende Person begründet das Laplace-Modell auf den Auswahlen, zählt günstige und mögliche Fälle mit passenden Bedingungen und prüft das Ergebnis durch einen zweiten einfachen Zugang oder ein Gegenereignis.",
+            "observablePerformanceEn": "The learner justifies the Laplace model over samples, counts favorable and possible cases with appropriate conditions, and checks the result through a second simple approach or a complement."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "hypergeometric-sampling"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "exact-count-versus-complement",
+            "textDe": "Ändere das Ereignis von genau k Treffern zu mindestens einem Treffer; verwende weiter eine gleichwahrscheinliche Auswahl ohne Zurücklegen.",
+            "textEn": "Change the event from exactly k successes to at least one success while retaining equally likely sampling without replacement."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "two-reds-in-three",
+            "taskDemandDe": "Eine gut gemischte Urne enthält 4 rote und 6 blaue unterscheidbare Kugeln. Drei werden ohne Zurücklegen gezogen. Bestimme P(genau zwei rote), begründe das Modell und kontrolliere über die drei möglichen Farbreihenfolgen.",
+            "taskDemandEn": "A well-mixed urn contains 4 red and 6 blue distinguishable balls. Three are drawn without replacement. Find P(exactly two red), justify the model, and check using the three possible color orders.",
+            "expectedPerformanceDe": "Es gibt C(10,3)=120 gleichwahrscheinliche Auswahlen und C(4,2)C(6,1)=36 günstige, also 3/10. Jede der Folgen RRB,RBR,BRR hat Wahrscheinlichkeit (4·3·6)/(10·9·8)=1/10; ihre Summe bestätigt 3/10. Die Ziehungen sind nicht unabhängig.",
+            "expectedPerformanceEn": "There are C(10,3)=120 equally likely samples and C(4,2)C(6,1)=36 favorable ones, giving 3/10. Each of RRB,RBR,BRR has probability (4·3·6)/(10·9·8)=1/10; their sum confirms 3/10. Draws are not independent.",
+            "understandingFocusDe": "Gleichwahrscheinlichkeit gilt für konkrete Auswahlen, nicht pauschal für jede Trefferzahl.",
+            "understandingFocusEn": "Equal probability applies to specific samples, not automatically to every success count."
+          },
+          {
+            "id": "at-least-one-marked",
+            "taskDemandDe": "Unter 8 gleich aussehenden Losen sind 3 Gewinnlose. Zwei Lose werden gleichzeitig zufällig gewählt. Berechne P(mindestens ein Gewinnlos) und überprüfe durch getrenntes Zählen von einem und zwei Gewinnlosen.",
+            "taskDemandEn": "Among 8 visually identical tickets, 3 win a prize. Two tickets are randomly selected together. Calculate P(at least one winning ticket) and check by separately counting one and two winning tickets.",
+            "expectedPerformanceDe": "Gegenereignis: C(5,2)/C(8,2)=10/28 ohne Gewinn, daher 18/28=9/14. Direkt: [C(3,1)C(5,1)+C(3,2)]/28=(15+3)/28. Gleichzeitige Auswahl verhindert nicht das Modell ohne Zurücklegen.",
+            "expectedPerformanceEn": "Complement: C(5,2)/C(8,2)=10/28 with no win, hence 18/28=9/14. Directly: [C(3,1)C(5,1)+C(3,2)]/28=(15+3)/28. Simultaneous selection still uses sampling without replacement.",
+            "understandingFocusDe": "Ein zusammengesetztes Ereignis wird über disjunkte Trefferzahlen oder sein Gegenereignis erfasst.",
+            "understandingFocusEn": "A composite event is represented through disjoint success counts or its complement."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "bd63c0fc-50ef-55aa-ae6c-25cf73d02636",
+      "reason": "Die zweite Urnenfüllung und die beiden Produkte stimmen mit und ohne Zurücklegen. In den Aufgaben sind Abweichungen für zwei neue Stichprobenanteile gegen eine feste Toleranz zu prüfen, einschließlich des deutlich anderen Ereignisses ohne rote Kugel.",
+      "dissent": [
+        "Bildbefund: Starturnen zeigen 5 rote und 4 blaue Kugeln (=9), beschriftet ist N=8; zudem zeigen Handpfeile beim Fall ohne Zurücklegen in die Urne und beim Zurücklegen aus ihr heraus. Konkrete Mengendarstellung/Handlungsrichtung vor V-Finalisierung gegenprüfen."
+      ],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "modeling",
+        "expectations": [
+          {
+            "id": "sampling-fraction-and-error",
+            "essentialUnderstandingDe": "Ohne Zurücklegen ändern Entnahmen die bedingten Anteile. Mit Zurücklegen bleiben sie konstant. Bei kleinem Stichprobenanteil können sich die Modelle annähern; die Güte ist am interessierenden Ereignis und einer angemessenen Fehlertoleranz zu beurteilen.",
+            "essentialUnderstandingEn": "Without replacement, removals change conditional proportions. With replacement, they remain constant. A small sampling fraction can make the models close; quality must be judged for the event of interest and a suitable error tolerance.",
+            "observablePerformanceDe": "Die lernende Person berechnet dieselbe Ereigniswahrscheinlichkeit in beiden Modellen, quantifiziert den Unterschied und erklärt ihn durch die veränderte Zusammensetzung statt nur durch eine große Gesamtzahl.",
+            "observablePerformanceEn": "The learner computes the same event probability in both models, quantifies the difference, and explains it through changing composition rather than merely a large population size."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "sampling-fraction-and-error"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "small-versus-large-fraction",
+            "textDe": "Halte den anfänglichen Trefferanteil 0,4 konstant, ändere aber das Verhältnis Stichprobe/Grundgesamtheit sowie das betrachtete Ereignis.",
+            "textEn": "Keep the initial success proportion at 0.4 while changing the sample-to-population ratio and the event of interest."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "large-population-pair",
+            "taskDemandDe": "Aus 1000 Kugeln, davon 400 rot, werden zwei gezogen. Vergleiche P(zweimal rot) ohne und mit Zurücklegen. Ist die Näherung bei einer erlaubten absoluten Abweichung von 0,001 ausreichend?",
+            "taskDemandEn": "Draw two balls from 1000, of which 400 are red. Compare P(two red) without and with replacement. Is the approximation adequate for an allowed absolute error of 0.001?",
+            "expectedPerformanceDe": "Ohne: (400/1000)(399/999)≈0,15975976; mit: 0,4²=0,16. Differenz ≈0,00024024<0,001. Eine Entnahme verändert den Rotanteil nur wenig; für dieses Ereignis und diese Toleranz ist die Näherung ausreichend.",
+            "expectedPerformanceEn": "Without: (400/1000)(399/999)≈0.15975976; with: 0.4²=0.16. Difference ≈0.00024024<0.001. One removal barely changes the red proportion; the approximation is adequate for this event and tolerance.",
+            "understandingFocusDe": "Die Aussage 'gute Näherung' erhält einen konkreten Fehlermaßstab.",
+            "understandingFocusEn": "The claim 'good approximation' is given a concrete error criterion."
+          },
+          {
+            "id": "half-population-sample",
+            "taskDemandDe": "Nun gibt es nur 10 Kugeln, davon 4 rot; 5 werden gezogen. Vergleiche P(keine rote) ohne und mit Zurücklegen. Beurteile dieselbe Fehlertoleranz und erkläre den Unterschied zum ersten Fall.",
+            "taskDemandEn": "Now there are only 10 balls, including 4 red; draw 5. Compare P(no red) without and with replacement. Evaluate the same error tolerance and explain the difference from the first case.",
+            "expectedPerformanceDe": "Ohne: C(6,5)/C(10,5)=6/252=1/42≈0,02380952. Mit: 0,6⁵=0,07776. Differenz ≈0,05395048>0,001; die Näherung ist ungeeignet. Ohne Zurücklegen nimmt bei jeder blauen Kugel der verbleibende Blauanteil spürbar ab; die Hälfte der Urne wird entnommen.",
+            "expectedPerformanceEn": "Without: C(6,5)/C(10,5)=6/252=1/42≈0.02380952. With: 0.6⁵=0.07776. Difference ≈0.05395048>0.001; the approximation is unsuitable. Each blue removal significantly reduces the remaining blue proportion; half the urn is sampled.",
+            "understandingFocusDe": "Gleicher Anfangsanteil bedeutet nicht gleiche Abhängigkeit oder gleiche Näherungsgüte.",
+            "understandingFocusEn": "The same initial proportion does not imply the same dependence or approximation quality."
+          }
+        ]
+      }
+    }
+  ]
+}

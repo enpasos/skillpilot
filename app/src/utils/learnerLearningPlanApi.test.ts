@@ -342,7 +342,7 @@ const examLearningScope = {
   kind: 'exam', sourceBlockId: 'exam', title: 'Klausur Kinematik',
   goalIds: ['vertical-throw', 'horizontal-throw', 'selected-task'],
   achievedGoalCount: 1, targetGoalCount: 3, needlePosition: 1 / 3,
-  schedulingState: 'unscheduled', progressText: 'Klausurvorbereitung: 1 von 3 Lernzielen',
+  schedulingState: 'unscheduled', progressText: 'Lernfokus: 1 von 3 Lernzielen',
 }
 assert.deepEqual(parseSubjectUpdate({
   ...emptySchedule, periodText: 'Zeitplanung offen', learningScope: examLearningScope,
@@ -665,6 +665,29 @@ await assert.rejects(
     && error.status === 400
     && error.errorCode === 'LEARNING_PLAN_PREREQUISITE_SCHEDULE_CONFLICT'
     && !error.message.includes('PREREQUISITE_SCHEDULE_CONFLICT'),
+)
+
+// A plan with nothing to work on is refused with a code: error bodies carry no message text.
+await assert.rejects(
+  () => previewLearnerLearningPlans('learner-42', activationRequest, {
+    fetchImpl: async () => new Response(JSON.stringify({ errorCode: 'LEARNING_PLAN_NO_OPEN_GOALS' }), {
+      status: 409,
+      headers: { 'Content-Type': 'application/json' },
+    }),
+  }),
+  (error: unknown) => error instanceof LearnerLearningPlanApiError
+    && error.status === 409
+    && error.errorCode === 'LEARNING_PLAN_NO_OPEN_GOALS',
+)
+// An unknown code is no reason the interface may name.
+await assert.rejects(
+  () => previewLearnerLearningPlans('learner-42', activationRequest, {
+    fetchImpl: async () => new Response(JSON.stringify({ errorCode: 'SOMETHING_ELSE' }), {
+      status: 409,
+      headers: { 'Content-Type': 'application/json' },
+    }),
+  }),
+  (error: unknown) => error instanceof LearnerLearningPlanApiError && error.errorCode === null,
 )
 
 const withinOneSecond = (actual: number, expected: number) => {

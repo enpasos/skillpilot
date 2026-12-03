@@ -1,0 +1,10 @@
+def hats():
+ k='a8d4eb81';f=Fig('„Für alle“ mit einem Gegenbeispiel prüfen')
+ f.panel(55,145,793,567,WHITE);f.panel(879,145,666,567,SKY)
+ f.art(k,71,164,757,471)
+ f.txt(453,676,'P(x): „x trägt einen Hut.“',40,INK,True,True)
+ f.txt(1212,241,'Nicht alle tragen',49,INK,True,True);f.txt(1212,299,'einen Hut.',49,INK,True,True)
+ f.txt(1212,397,'¬(∀x P(x))  ⇔  ∃x ¬P(x)',48,GREEN,True,True,width=593)
+ f.txt(1212,516,'Mindestens eine Person',44,INK,True,True);f.txt(1212,575,'trägt keinen Hut.',44,INK,True,True)
+ f.footer('Die Person in der Mitte ist das Gegenbeispiel zur Aussage „Alle tragen einen Hut“.',38)
+ finish(k,f,'Mithilfe einer Gruppe mit zwei Kopfbedeckungen und einer Person ohne Hut sollen die zwei gleichwertigen Lesarten der verneinten Allaussage gegenübergestellt werden.','Drei Jugendliche stehen nebeneinander. Links und rechts tragen sie Hüte, in der Mitte ist eine Person ohne Hut. Dadurch sind „Nicht alle tragen einen Hut“ und „Mindestens eine Person trägt keinen Hut“ in dieser Gruppe beide wahr.','Das Gegenbeispiel ist ein einzelner Träger von ¬P. Für die abgegrenzte Gruppe gilt ¬∀x P(x) genau dann, wenn ∃x ¬P(x).','Originalillustration des Bildproviders; die Negationszeichen und die Geltungsbereiche der Quantoren werden als eindeutiges Satzbild darübergesetzt.','Zwei Kopfbedeckungen und die freie Kopfmitte sind sofort zu unterscheiden. Die Aussage und der Symbolsatz haben getrennte Zeilen.')

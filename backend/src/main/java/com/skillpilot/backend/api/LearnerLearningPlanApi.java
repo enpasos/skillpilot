@@ -13,6 +13,8 @@ public final class LearnerLearningPlanApi {
 
     public static final String PREREQUISITE_SCHEDULE_CONFLICT_ERROR_CODE =
             "LEARNING_PLAN_PREREQUISITE_SCHEDULE_CONFLICT";
+    /** The plan holds nothing to work on: no open goal, no unit assignment, no learning focus. */
+    public static final String NO_OPEN_GOALS_ERROR_CODE = "LEARNING_PLAN_NO_OPEN_GOALS";
 
     private LearnerLearningPlanApi() {
     }

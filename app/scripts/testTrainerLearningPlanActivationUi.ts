@@ -103,6 +103,7 @@ try {
   let followLearningPlans = true
   let failNextPreview = false
   let refusePreviewWithPhysics = false
+  let refuseNextPreviewWithoutOpenGoals = false
   let pendingPreview: Promise<void> | null = null
   let pendingActivation: Promise<void> | null = null
   let failNextActivation = false
@@ -155,6 +156,16 @@ try {
       if (failNextPreview) {
         failNextPreview = false
         await route.fulfill({ status: 503, body: 'preview unavailable' })
+        return
+      }
+      if (refuseNextPreviewWithoutOpenGoals) {
+        refuseNextPreviewWithoutOpenGoals = false
+        // The server names this refusal by code; its error bodies carry no message text.
+        await route.fulfill({
+          status: 409,
+          contentType: 'application/json',
+          body: JSON.stringify({ errorCode: 'LEARNING_PLAN_NO_OPEN_GOALS' }),
+        })
         return
       }
       if (refusePreviewWithPhysics && body.plans.some(({ landscapeId }) => landscapeId === physicsLandscapeId)) {
@@ -490,6 +501,14 @@ try {
   )
   await confirmation.getByRole('button', { name: 'Abbrechen', exact: true }).click()
   refusePreviewWithPhysics = false
+
+  // A plan with nothing left to work on is named as such, with what the trainer can do about it.
+  refuseNextPreviewWithoutOpenGoals = true
+  const activationsBeforeNoOpenGoals = activationBodies.length
+  await activateButton.click()
+  await page.getByRole('alert').filter({ hasText: 'Wähle andere Lernziele oder setze einen Lernfokus.' }).waitFor()
+  assert(await confirmation.count() === 0 && activationBodies.length === activationsBeforeNoOpenGoals,
+    'a plan without open goals opens no confirmation and writes nothing')
 
   returnIncoherentActivation = true
   await page.getByRole('button', {

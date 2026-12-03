@@ -14,7 +14,7 @@ cohesive bilingual reference volume (Web Markdown + LuaLaTeX PDF):
 3. `03-learning-velocity.{de,en}.md` — Learning Velocity (`docs/concept/didactic/learning-velocity.{md,de.md}`)
 4. `04-unified-learning-plan-status.{de,en}.md` — Unified Backend-Driven Learning-Plan Status (`docs/concept/didactic/unified-learning-plan-status.{md,en.md}`)
 5. `05-teacher-goal-book-planning.{de,en}.md` — Learning-Goal Book and Local Time Planning for Teachers (`docs/concept/skill-graph/teacher-goal-book-time-planning.{md,en.md}`)
-6. `06-exam-preparation-planning.{de,en}.md` — Exam Material, Task Coverage, and Preparation (`docs/concept/runtime-workflows/exam-preparation-planning.{md,en.md}`)
+6. `06-exam-preparation-planning.{de,en}.md` — Learning Focus: Freely Chosen Learning Goals (`docs/concept/runtime-workflows/exam-preparation-planning.{md,en.md}`)
 7. `07-course-plan-update-continuity.{de,en}.md` — Reliable Course Plans Across Curriculum Updates (`docs/concept/runtime-workflows/course-plan-update-continuity.{md,en.md}`)
 8. `08-existing-learner-teacher-view.{de,en}.md` — Existing-Learner Teacher View by SkillPilot ID (`docs/concept/runtime-workflows/existing-learner-teacher-view.{md,de.md}`)
 

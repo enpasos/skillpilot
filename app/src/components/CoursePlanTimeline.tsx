@@ -6,12 +6,12 @@ const copy = {
   de: {
     title: 'Zeitplanung', hint: 'Abschnitt anklicken, um ihn zu bearbeiten. Die Achse zeigt Kalendertage; auf kleinen Bildschirmen seitlich scrollen.',
     empty: 'Noch keine Abschnitte geplant.', unavailable: 'Zeitplanung derzeit nicht darstellbar.',
-    edit: 'Bearbeiten', learning: 'Lernabschnitt', buffer: 'Puffer', milestone: 'Meilenstein',
+    edit: 'Bearbeiten', learning: 'Lernabschnitt', buffer: 'Puffer', focus: 'Lernfokus', date: 'Termin',
   },
   en: {
     title: 'Timeline', hint: 'Select a section to edit it. The axis shows calendar days; scroll sideways on smaller screens.',
     empty: 'No sections planned yet.', unavailable: 'The timeline is currently unavailable.',
-    edit: 'Edit', learning: 'Learning section', buffer: 'Buffer', milestone: 'Milestone',
+    edit: 'Edit', learning: 'Learning section', buffer: 'Buffer', focus: 'Learning focus', date: 'Date',
   },
 } as const
 
@@ -66,16 +66,19 @@ export const CoursePlanTimeline = ({ blocks, goals, language, onEditBlock }: {
             ))}
           </div>
           {entries.map(({ block, start, end }) => {
+            // A date that names learning goals is a learning focus.
+            const kind = block.kind !== 'milestone' ? c[block.kind]
+              : (block.goalIds ?? (block.goalId ? [block.goalId] : [])).length > 0 ? c.focus : c.date
             const title = block.title?.trim()
               || (block.kind === 'learning' ? goals.get(block.goalId)?.title?.trim() : '')
-              || c[block.kind]
+              || kind
             const range = start!.epochDay === end!.epochDay
               ? date(start!.epochDay) : `${date(start!.epochDay)} – ${date(end!.epochDay)}`
             return (
               <div key={block.id} className="space-y-1">
                 <p className="break-words text-sm text-text-primary">
                   <span className="font-medium">{title}</span>
-                  <span className="text-xs text-text-secondary"> · {c[block.kind]} · {range}{block.active === false ? language === 'de' ? ' · Inaktiv' : ' · Inactive' : ''}</span>
+                  <span className="text-xs text-text-secondary"> · {kind} · {range}{block.active === false ? language === 'de' ? ' · Inaktiv' : ' · Inactive' : ''}</span>
                 </p>
                 <button type="button" data-testid="course-plan-timeline-block"
                   data-start={start!.value} data-end={end!.value}
