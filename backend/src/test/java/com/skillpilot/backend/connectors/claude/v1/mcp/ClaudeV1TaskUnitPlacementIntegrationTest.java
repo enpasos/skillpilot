@@ -50,14 +50,13 @@ import org.springframework.test.util.ReflectionTestUtils;
 
 /**
  * The rule of 3 December 2026 (a task belongs to the unit of what it examines) in coach chat on the real catalog. A
- * learner focused on a unit (through the published navigation options where they reach it, else as the Cockpit's focus
- * picker sets it) learns its goals and then the tasks the rule moved into it, which the coach's progress of the unit
- * counts, with AutoPilot off and on: a Hessian Physics Q2 topic, a Berlin Mathematics Sek II unit, a merged Grundkurs and
- * Leistungskurs learner (Hessian Mathematics) and a Hessian Economics learner. The complete selection of the unit in a new
- * learning plan includes the moved tasks. Nothing stored breaks: a plan captured before the rule keeps its goals and can
- * be edited, a stored focus on a section the rule emptied reads as the nearest section above that still holds a goal
- * (nothing is written), a moved task in progress stays active, and the sections of the Hessian E.1 to E.3 cut select what
- * they selected before.
+ * learner who focuses a unit in chat through the published navigation options learns its goals and then the tasks the
+ * rule moved into it, which the coach's progress of the unit counts, with AutoPilot off and on: a Hessian Physics Q2
+ * topic, a Berlin Mathematics Sek II unit, a merged Grundkurs and Leistungskurs learner (Hessian Mathematics) and a
+ * Hessian Economics learner. The complete selection of the unit in a new learning plan includes the moved tasks. Nothing
+ * stored breaks: a plan captured before the rule keeps its goals and can be edited, a stored focus on a section the rule
+ * emptied reads as the nearest section above that still holds a goal (nothing is written), a moved task in progress stays
+ * active, and the sections of the Hessian E.1 to E.3 cut select what they selected before.
  */
 @SpringBootTest(properties = {
         "spring.datasource.url=jdbc:h2:mem:task-unit-placement;DB_CLOSE_DELAY=-1;NON_KEYWORDS=VALUE;LOCK_TIMEOUT=30000",
@@ -168,15 +167,11 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
         credit(selection);
         newChat();
 
-        // Review finding 15 (decision R7): the walk does not hide a missing chat step. The published navigation options
-        // offer broader foci, declared and material-bound units and the root options only, so none of the four units is
-        // reached in chat: the known runtime finding "child sections in chat navigation", fixed after this package.
-        // The walk asserts exactly that and then sets the focus as the Cockpit's focus picker does; once chat navigation
-        // reaches the unit this assertion fails and the walk must descend in chat instead.
+        // Review finding 15 (decision R7) and its fix: the published navigation options offer the child units of the
+        // focus, so the coach reaches each of the four units in chat through set_skillpilot_focus alone, with no focus
+        // written as the Cockpit's focus picker writes it.
         boolean navigated = descend(chain(result.view(), walk.node()));
-        assertThat(navigated).as("chat navigation reaches %s (known runtime finding: child sections in chat navigation)",
-                walk.node()).isFalse();
-        learnerService.setPlannedGoals(learnerId, Set.of(focus));
+        assertThat(navigated).as("chat navigation reaches %s", walk.node()).isTrue();
         assertThat(focusIds()).containsExactly(focus);
         // The coach's progress of the focused unit counts the tasks that moved into it.
         int withRule = context().path("progress").path("totalGoals").asInt();

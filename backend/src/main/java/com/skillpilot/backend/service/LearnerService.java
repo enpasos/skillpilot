@@ -10617,7 +10617,51 @@ public class LearnerService {
             }
             options.putIfAbsent(rootOption.id(), rootOption);
         }
+        // The child units come last, so every option above keeps its place.
+        Map<String, Double> effectiveMastery = computeEffectiveMastery(projection.visibleGoals(), mastery);
+        Set<String> visited = new HashSet<>(currentFocusIds);
+        for (String focusId : currentFocusIds) {
+            addChildFocusOptions(focusId, projectedAtomicTargetIds(List.of(focusId), projection), projection,
+                    effectiveMastery, visited, options);
+        }
         return new ArrayList<>(options.values());
+    }
+
+    /**
+     * The direct child units of a focus in the learner's tree (3 December 2026), in the tree's order: for a section its
+     * child sections and the catalog groups placed in it, for a subject's root the top level of its view. A child is
+     * offered when it holds a regular target the learner has not passed, by the test of the broader options (no
+     * completion calculation is read). A child with exactly the targets of its parent only wraps them and stands for its
+     * own children. A section without a target, an atomic goal and anything below a catalog group are never offered.
+     */
+    private void addChildFocusOptions(String parentId, Set<String> parentAtoms, GoalProjection projection,
+            Map<String, Double> effectiveMastery, Set<String> visited, Map<String, FrontierGoal> options) {
+        if (parentAtoms.isEmpty() || !projection.compositionViewApplied() || compositionViewService == null) return;
+        List<String> children = new ArrayList<>();
+        if (isCompositionStructureGoalId(parentId)) {
+            compositionViewService.findChildScopeOptions(parentId, projection.learnerViews())
+                    .forEach(child -> children.add(child.syntheticGoalId()));
+        } else if (projection.presentationRootGoalIds().contains(parentId)) {
+            String landscapeId = landscapeService.getLandscapeIdForGoal(parentId);
+            for (String viewId : projection.compositionViewIds()) {
+                Map<String, Object> view = projection.learnerViews().containsKey(viewId)
+                        ? projection.learnerViews().get(viewId) : compositionViewService.findViewById(viewId);
+                if (view == null || !Objects.equals(landscapeId, readString(view.get("landscapeId")))) continue;
+                projectedRootOptions(viewId, projection).forEach(root -> children.add(root.syntheticGoalId()));
+            }
+        }
+        for (String rawChildId : children) {
+            String childId = isCompositionStructureGoalId(rawChildId) ? rawChildId
+                    : resolveGoalIdInVisibleGoals(rawChildId, projection.visibleGoals(), true);
+            if (childId == null || isAtomicGoal(projection.visibleGoals().get(childId)) || !visited.add(childId)) continue;
+            Set<String> atoms = projectedAtomicTargetIds(List.of(childId), projection);
+            if (atoms.equals(parentAtoms)) {
+                addChildFocusOptions(childId, atoms, projection, effectiveMastery, visited, options);
+            } else if (atoms.stream().anyMatch(id -> effectiveMastery.getOrDefault(id, 0.0) < PLANNING_SCOPE_MASTERY_THRESHOLD)) {
+                FrontierGoal option = focusNavigationGoal(childId, projection, "Module");
+                if (option != null) options.putIfAbsent(option.id(), option);
+            }
+        }
     }
 
     private UnifiedLearnerStateResponse getLearnerState(

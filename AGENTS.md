@@ -1696,6 +1696,28 @@ Interpretation rules:
   and persists the published option only after learner acceptance. With
   multiple focus roots, widening replaces only the covered branch and the
   option's complete ordered `goalIds` payload retains every independent root
+- **Chat navigation reaches child units (3 December 2026, decided by Claude
+  under the Product Owner's blanket approval and reported to him).** Besides
+  broader foci, declared units, units a learning material binds and the
+  roots, `LearnerService.getScopeNavigationOptions` (every coach lane) also
+  publishes the direct child units of each effective focus in the learner's
+  tree, after all of those and each option once: for a section its child
+  sections and the catalog groups placed in it, resolved like the root options
+  (`CompositionViewService.findChildScopeOptions`), for a subject's root the
+  top level of its view. A child is offered while it holds a regular target
+  the learner has not passed, by the test of the broader options (effective
+  mastery of the learner's own results; no completion calculation is read, so
+  an unknown or stale one never empties the list). A section without a target,
+  one the task placement emptied included, is never offered, nor an atomic
+  goal or anything below a catalog group. One level per step, in the
+  document order of the learner's tree; a child with exactly the targets of
+  its parent only wraps them and stands for its own children. The option shape
+  and kind (`Module`) are unchanged, `set_skillpilot_focus` accepts a child
+  through its unchanged check of a freshly published option, and entering a
+  child follows the unchanged rules (its own opening, guided work after
+  confirmed orientation or planning credit). The Cockpit does not read this
+  list (its widening offer is `stateMachine.goalOptions`); the legacy
+  visible-session channel shows the children as further scope choices.
 - `requires` alone never writes prerequisite mastery. Under the 4 November
   2026 correction, independent application in valid local assessment contracts
   derives globally effective mastery of ordinary prerequisites. Required-work

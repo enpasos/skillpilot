@@ -913,7 +913,9 @@ class OpenAiDeCoachEndToEndIntegrationTest {
                 .isEqualTo("COMPLETE");
 
         // The current authored root also contains acquisition units for required
-        // preparation. The identical target set must not be offered as a new focus.
+        // preparation. The identical target set (the view's outer root) must not be
+        // offered as a new focus; since 3 December 2026 the child units of the
+        // focus are, each with fewer targets than the root (checked below for sek2-lk).
         HttpResponse<String> scopeNavigation = callTool(
                 accessToken,
                 10,
@@ -927,7 +929,9 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         assertThat(scopeNavigationContext.path("options").valueStream()
                         .map(this::optionGoalIds)
                         .toList())
-                .isEmpty();
+                .containsExactly(
+                        List.of("composition:de-he-gym-sekii-math-lk:structure:sek1"),
+                        List.of(HESSEN_SEKII_MATH_LK_SCOPE_ID));
         assertThat(persistedScopeGoalIds()).containsExactly(CANONICAL_MATHEMATICS_ROOT_FOCUS_ID);
         Learner scopeLearner = learnerRepository.findById(PERMANENT_SKILLPILOT_ID).orElseThrow();
         Object projection = ReflectionTestUtils.invokeMethod(learnerService, "getGoalProjection",
