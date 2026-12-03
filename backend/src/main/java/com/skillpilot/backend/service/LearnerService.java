@@ -3020,7 +3020,7 @@ public class LearnerService {
         List<ProjectedUnit> path;
         if (activeId == null) {
             path = focus == null ? List.of() : List.of(focus);
-        } else if (!projection.declaredUnits().path(activeId).isEmpty()) {
+        } else if (!projection.declaredUnits().path(activeId).isEmpty() && !viewFocusHoldsOverCatalog(focus, activeId, projection)) {
             path = projection.declaredUnits().path(activeId).stream().map(unit -> ProjectedUnit.declared(unit, language)).toList();
             if (focus != null && path.stream().anyMatch(unit -> unit.focusId().equals(focus.focusId()))) path = List.of(focus);
         } else {
@@ -3041,6 +3041,19 @@ public class LearnerService {
             if (!cards.isEmpty()) return new CardContext(section, cards);
         }
         return null;
+    }
+
+    /**
+     * Whether the learner's explicit focus is a section of a view that holds the active goal while the goal's declared
+     * path is that of a catalog delivered without a view: the explicit focus decides the card context before the
+     * implicit catalog path, as it did before catalogs had units (review of package C, 3 December 2026).
+     */
+    private boolean viewFocusHoldsOverCatalog(ProjectedUnit focus, String activeId, GoalProjection projection) {
+        if (focus == null || focus.declaration() != null || focus.viewId() == null || compositionViewService == null) return false;
+        var declaredPath = projection.declaredUnits().path(activeId);
+        if (declaredPath.isEmpty() || !projection.catalogUnitLandscapeIds().contains(declaredPath.getFirst().landscapeId())) return false;
+        return projectedFocusPaths(focus.viewId(), activeId, projection).stream().flatMap(List::stream)
+                .anyMatch(section -> section.viewId().equals(focus.viewId()) && section.nodeId().equals(focus.scopeId()));
     }
 
     private ProjectedUnit projectedCardUnit(String focusId, GoalProjection projection, String language) {

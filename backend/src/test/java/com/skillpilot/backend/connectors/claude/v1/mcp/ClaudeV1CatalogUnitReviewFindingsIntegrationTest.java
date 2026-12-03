@@ -303,6 +303,38 @@ class ClaudeV1CatalogUnitReviewFindingsIntegrationTest {
         assertThat(read.blocks().getFirst().atomicGoalIds()).containsExactlyInAnyOrderElementsOf(captured);
     }
 
+    /**
+     * F5: Bavaria, upper stage, Physics LK with its view plus Chemistry without a course. The explicit focus is a section of
+     * the Physics view that holds the active Chemistry goal; it decides the card context before the Chemistry catalog
+     * unit, so a due Chemistry card of another unit gives no card step (as on bef9aaeebe).
+     */
+    @Test
+    void f5AnExplicitViewFocusHoldingTheActiveGoalDecidesTheCardContext() throws Exception {
+        Map<String, Map<String, Object>> subjects = new LinkedHashMap<>();
+        subjects.put(PHYSICS, new LinkedHashMap<>(Map.of("selected", true, "filterId", "LK")));
+        subjects.put(CHEMISTRY, new LinkedHashMap<>(Map.of("selected", true)));
+        createLearner(null, "DE-BY", "SekII", null, subjects);
+        Object projection = projection();
+        Set<String> views = invoke(projection, "compositionViewIds");
+        Set<String> catalogs = invoke(projection, "catalogUnitLandscapeIds");
+        assertThat(views).contains("de-by-gym-sekii-physics-lk");
+        assertThat(catalogs).containsExactly(CHEMISTRY);
+        learnerService.setPlannedGoals(learnerId, Set.of(PHYSICS_LK_SECTION));
+        Learner learner = learners.findById(learnerId).orElseThrow();
+        masteries.saveAndFlush(new Mastery(learner, CHEMISTRY_CARD_ORIGIN, 1.0));
+        learner = learners.findById(learnerId).orElseThrow();
+        learner.setActiveGoalId(CHEMISTRY_IN_PHYSICS);
+        learner.setLearningState(com.skillpilot.backend.domain.LearningState.TEACHING);
+        learners.saveAndFlush(learner);
+        newChat();
+        JsonNode context = context();
+        System.out.println("F5: active '" + activeId(context) + "', focus " + focusIds() + ", card step " + context.path("cardStep"));
+        assertThat(activeId(context)).isEqualTo(CHEMISTRY_IN_PHYSICS);
+        assertThat(context.path("cardStep").has("practiceAction")).as("card step %s", context.path("cardStep")).isFalse();
+        assertThat(context.path("cardStep").has("checkAction")).isFalse();
+        assertThat(context.path("cardStep").path("dueCards").asInt()).isZero();
+    }
+
     /** A coach read still shows the task in progress; a Cockpit read leaves the active goal and the revision unchanged. */
     private void assertInProgressSurvivesReads(String task, String storedFocus) throws Exception {
         long revision = revision();
