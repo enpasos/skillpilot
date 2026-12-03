@@ -89,10 +89,139 @@ public final class CourseProfileCompositionViewMerger {
             return renamedIds.computeIfAbsent(Map.entry(extension, id), ignored -> nextPlacementId(id, reservedIds));
         })).toList();
         if (canonicalChildren == null) {
-            return freezeExtensionPlacements(mergeSiblings(
-                    sourceRoots.stream().flatMap(List::stream).toList(), new MergeState(true)));
+            return freezeExtensionPlacements(singleParents(mergeSiblings(
+                    sourceRoots.stream().flatMap(List::stream).toList(), new MergeState(true)), sourceRoots, true));
         }
         return mergeViews(sourceRoots, canonicalChildren, false, true);
+    }
+
+    /**
+     * {@link #merge(List)} over the root lists of the merged views in their merge order, with one parent per section
+     * ({@link #singleParents}).
+     */
+    public static List<Map<String, Object>> mergeSources(List<List<Map<String, Object>>> sourceRoots) {
+        MergeState state = new MergeState();
+        List<Map<String, Object>> merged = singleParents(
+                mergeSiblings(sourceRoots.stream().flatMap(List::stream).toList(), state), sourceRoots, false);
+        return freeze(withoutRedundantReferences(merged, state.discardedLeaves));
+    }
+
+    /** One regular placement of a section in a merged tree: its index path, its node and its parent section. */
+    private record Placement(List<Integer> path, Map<String, Object> node, String parentId) {
+    }
+
+    /**
+     * One parent per section in a merged tree (3 December 2026). Where the views place a regular section under
+     * different parents, it keeps the parent of the first view that carries it (the merge order), and its other
+     * placement merges into it; the merged sections form a forest by construction. The load measures such a section
+     * as a finding (family, merged). Elective placements stay as they were (each may be dropped on its own), and a
+     * section placed inside itself is left to the duplicate-ID guard. Without a section placed twice the tree is
+     * returned unchanged.
+     */
+    private static List<Map<String, Object>> singleParents(List<Map<String, Object>> merged,
+            List<List<Map<String, Object>>> sourceRoots, boolean preserveOccurrences) {
+        Map<String, String> firstParent = new HashMap<>();
+        for (List<Map<String, Object>> roots : sourceRoots) recordParents(roots, "", firstParent);
+        List<Map<String, Object>> current = merged;
+        // Every round removes one placement of a section, so the walk ends; the bound guards it anyway.
+        for (int round = 0, limit = countStructures(merged) + 1; round < limit; round++) {
+            Map<String, List<Placement>> placements = new LinkedHashMap<>();
+            collectPlacements(current, new ArrayList<>(), "", false, placements);
+            List<Placement> twice = placements.values().stream().filter(found -> found.size() > 1).findFirst().orElse(null);
+            if (twice == null) return current;
+            String id = text(twice.getFirst().node().get("id"));
+            for (Placement left : twice) {
+                for (Placement right : twice) {
+                    if (left != right && right.path().size() > left.path().size()
+                            && right.path().subList(0, left.path().size()).equals(left.path())) {
+                        return current;
+                    }
+                }
+            }
+            Placement kept = keptPlacement(twice, firstParent.get(parentKey(id)));
+            Placement other = twice.stream().filter(placement -> placement != kept).findFirst().orElseThrow();
+            List<Map<String, Object>> detached = withoutPath(current, other.path());
+            Map<String, List<Placement>> remaining = new LinkedHashMap<>();
+            collectPlacements(detached, new ArrayList<>(), "", false, remaining);
+            Placement target = keptPlacement(remaining.get(id), firstParent.get(parentKey(id)));
+            MergeState join = new MergeState(preserveOccurrences);
+            Map<String, Object> joined = mergeGroup(List.of(target.node(), other.node()), join);
+            List<Map<String, Object>> replaced = withNode(detached, target.path(), joined);
+            current = join.discardedLeaves.isEmpty() ? replaced : withoutRedundantReferences(replaced, join.discardedLeaves);
+        }
+        return current;
+    }
+
+    private static Placement keptPlacement(List<Placement> placements, String firstParent) {
+        return placements.stream().filter(placement -> parentKey(placement.parentId()).equals(firstParent)).findFirst()
+                .orElse(placements.getFirst());
+    }
+
+    /** A section id without its course-profile tokens, so that the GK, LK and merged spelling of one section agree. */
+    static String parentKey(String id) {
+        return id == null || id.isEmpty() ? "" : ID_PROFILE_TOKEN.matcher(id).replaceAll("$1").replaceAll("([-_.:])\\1+", "$1")
+                .toLowerCase(Locale.ROOT);
+    }
+
+    private static void recordParents(List<Map<String, Object>> nodes, String parent, Map<String, String> firstParent) {
+        for (Map<String, Object> node : nodes) {
+            if (!"structure".equals(node.get("kind"))) continue;
+            String id = parentKey(text(node.get("id")));
+            firstParent.putIfAbsent(id, parent);
+            recordParents(nodeMaps(node.get("children")), id, firstParent);
+        }
+    }
+
+    private static void collectPlacements(List<Map<String, Object>> nodes, List<Integer> path, String parent, boolean elective,
+            Map<String, List<Placement>> placements) {
+        for (int index = 0; index < nodes.size(); index++) {
+            Map<String, Object> node = nodes.get(index);
+            if (!"structure".equals(node.get("kind"))) continue;
+            boolean electiveHere = elective || node.containsKey("extension");
+            path.add(index);
+            String id = text(node.get("id"));
+            if (!electiveHere) placements.computeIfAbsent(id, ignored -> new ArrayList<>()).add(new Placement(List.copyOf(path), node, parent));
+            collectPlacements(nodeMaps(node.get("children")), path, id, electiveHere, placements);
+            path.removeLast();
+        }
+    }
+
+    private static int countStructures(List<Map<String, Object>> nodes) {
+        int count = 0;
+        for (Map<String, Object> node : nodes) {
+            if ("structure".equals(node.get("kind"))) count += 1 + countStructures(nodeMaps(node.get("children")));
+        }
+        return count;
+    }
+
+    private static List<Map<String, Object>> withoutPath(List<Map<String, Object>> nodes, List<Integer> path) {
+        List<Map<String, Object>> result = new ArrayList<>(nodes);
+        if (path.size() == 1) {
+            result.remove((int) path.getFirst());
+            return result;
+        }
+        Map<String, Object> copy = new LinkedHashMap<>(nodes.get(path.getFirst()));
+        List<Map<String, Object>> children = withoutPath(nodeMaps(copy.get("children")), path.subList(1, path.size()));
+        // A section that held only the moved placement goes with it, as a section emptied of redundant references does.
+        if (children.isEmpty()) {
+            result.remove((int) path.getFirst());
+            return result;
+        }
+        copy.put("children", List.copyOf(children));
+        result.set(path.getFirst(), copy);
+        return result;
+    }
+
+    private static List<Map<String, Object>> withNode(List<Map<String, Object>> nodes, List<Integer> path, Map<String, Object> node) {
+        List<Map<String, Object>> result = new ArrayList<>(nodes);
+        if (path.size() == 1) {
+            result.set(path.getFirst(), node);
+            return result;
+        }
+        Map<String, Object> copy = new LinkedHashMap<>(nodes.get(path.getFirst()));
+        copy.put("children", List.copyOf(withNode(nodeMaps(copy.get("children")), path.subList(1, path.size()), node)));
+        result.set(path.getFirst(), copy);
+        return result;
     }
 
     private static List<Map<String, Object>> freezeExtensionPlacements(List<Map<String, Object>> roots) {
@@ -106,6 +235,12 @@ public final class CourseProfileCompositionViewMerger {
             return id;
         }));
     }
+
+    /**
+     * The texts and authored facts of a declared learning unit in which merged profiles may differ (a level 2 family
+     * finding since 3 December 2026): the first profile in the merge order that states one keeps it.
+     */
+    private static final List<String> UNIT_FACTS = List.of("labelEn", CompositionViewUnits.DECLARATION);
 
     private static boolean declaresUnit(Map<String, Object> node) {
         return "structure".equals(node.get("kind")) && node.containsKey(CompositionViewUnits.DECLARATION);
@@ -244,8 +379,8 @@ public final class CourseProfileCompositionViewMerger {
             expectedTargets.addAll(graph.targets(source));
         }
         MergeState state = new MergeState(preserveOccurrences);
-        List<Map<String, Object>> merged = mergeSiblings(
-                sourceRoots.stream().flatMap(List::stream).toList(), state);
+        List<Map<String, Object>> merged = singleParents(mergeSiblings(
+                sourceRoots.stream().flatMap(List::stream).toList(), state), sourceRoots, preserveOccurrences);
         if (!preserveOccurrences) {
             // A support reference has no placement authority. When its actual
             // target is encountered later, keep that authored target's position.
@@ -751,10 +886,22 @@ public final class CourseProfileCompositionViewMerger {
     private static void mergeStructureMetadata(
             Map<String, Object> merged,
             List<Map<String, Object>> sources) {
-        Map<String, Object> expected = structureMetadata(sources.getFirst());
+        // A declared learning unit (view format 1.4) whose profiles differ in its label, English label or declaration
+        // (promise, promiseEn, revision), or which only one profile declares, keeps the values of the first profile in
+        // the merge order that states them (3 December 2026): the load measures the difference as a level 2 finding
+        // (family, merged). Its other metadata (an extension included) still has to agree.
+        boolean unit = sources.stream().anyMatch(CourseProfileCompositionViewMerger::declaresUnit);
+        Map<String, Object> expected = structureMetadata(sources.getFirst(), unit);
         for (Map<String, Object> source : sources) {
-            if (!structureMetadata(source).equals(expected)) {
+            if (!structureMetadata(source, unit).equals(expected)) {
                 throw conflict(sources.getFirst());
+            }
+        }
+        if (unit) {
+            for (String key : UNIT_FACTS) {
+                if (merged.containsKey(key)) continue;
+                sources.stream().filter(source -> source.containsKey(key)).findFirst()
+                        .ifPresent(source -> merged.put(key, source.get(key)));
             }
         }
 
@@ -777,7 +924,7 @@ public final class CourseProfileCompositionViewMerger {
                 merged.put("label", combinedLabel(labels.getFirst()));
             } else if (allProfileEquivalentIds(ids) && allChildrenContentEquivalent(sources)) {
                 merged.put("label", combinedDivergentLabel(labels));
-            } else {
+            } else if (!unit) {
                 throw conflict(sources.getFirst());
             }
         }
@@ -864,6 +1011,11 @@ public final class CourseProfileCompositionViewMerger {
     }
 
     private static Map<String, Object> structureMetadata(Map<String, Object> node) {
+        return structureMetadata(node, false);
+    }
+
+    /** The metadata that must agree verbatim; for a declared learning unit without the texts and facts in {@link #UNIT_FACTS}. */
+    private static Map<String, Object> structureMetadata(Map<String, Object> node, boolean unit) {
         Map<String, Object> metadata = new LinkedHashMap<>(node);
         metadata.remove("children");
         metadata.remove("id");
@@ -871,12 +1023,17 @@ public final class CourseProfileCompositionViewMerger {
         // The explicit partial order is validated and merged by child identity,
         // separately from metadata that must agree verbatim across profiles.
         metadata.remove("childOrder");
+        if (unit) UNIT_FACTS.forEach(metadata::remove);
         return metadata;
     }
 
     private static void mergeChildOrders(Map<String, Object> merged,
             List<Map<String, Object>> sources, Map<String, String> aliases) {
         if (sources.stream().noneMatch(source -> source.containsKey("childOrder"))) return;
+        // The order of declared learning units is an authored fact of a profile (3 December 2026): where the profiles
+        // order them differently, the order of the first profile in the merge order applies, and a later profile adds
+        // only the pairs that agree with it. The load measures the difference as a level 2 finding (family, merged).
+        boolean units = nodeMaps(merged.get("children")).stream().anyMatch(CourseProfileCompositionViewMerger::declaresUnit);
         Map<String, Set<String>> combined = new LinkedHashMap<>();
         aliases.values().forEach(id -> combined.putIfAbsent(id, new LinkedHashSet<>()));
         for (Map<String, Object> source : sources) {
@@ -887,7 +1044,11 @@ public final class CourseProfileCompositionViewMerger {
             if (!source.containsKey("childOrder")) {
                 // Zero or one structural child has no implicit adjacency. A
                 // larger legacy source cannot silently lose its ordering.
-                if (children.size() > 1) throw new IllegalStateException("Conflicting explicit and implicit composition childOrder");
+                if (children.size() > 1) {
+                    if (!units) throw new IllegalStateException("Conflicting explicit and implicit composition childOrder");
+                    // Among declared units the first profile's sibling order applies; a later one yields to its pairs.
+                    if (source == sources.getFirst()) return;
+                }
                 continue;
             }
             Map<String, Set<String>> order = readChildOrder(source.get("childOrder"), children);
@@ -896,6 +1057,8 @@ public final class CourseProfileCompositionViewMerger {
                 if (unit == null || before == null || unit.equals(before)) {
                     throw new IllegalStateException("Invalid merged composition childOrder endpoint");
                 }
+                // Among declared units a pair that would close a cycle with the earlier profiles' order is dropped.
+                if (units && orderAncestors(combined, before).contains(unit)) continue;
                 combined.get(unit).add(before);
             }
         }
@@ -1150,6 +1313,17 @@ public final class CourseProfileCompositionViewMerger {
                 "Conflicting node metadata while merging composition views: " + nodeSignature(node));
     }
 
+    /** Two regular sections with one exact ID, one declared as a learning unit and the other not. */
+    private static boolean declaredInOneProfile(Map<String, Object> first, Map<String, Object> candidate) {
+        if (!"structure".equals(first.get("kind")) || !"structure".equals(candidate.get("kind"))
+                || first.containsKey("extension") || candidate.containsKey("extension")
+                || declaresUnit(first) == declaresUnit(candidate)) {
+            return false;
+        }
+        String id = text(first.get("id"));
+        return !id.isBlank() && id.equals(text(candidate.get("id")));
+    }
+
     private static String groupingKey(Map<String, Object> node) {
         if (!"structure".equals(text(node.get("kind")))) {
             return leafIdentity(node);
@@ -1256,7 +1430,8 @@ public final class CourseProfileCompositionViewMerger {
 
         private boolean accepts(Map<String, Object> candidate) {
             if (!key.equals(groupingKey(candidate))) {
-                return false;
+                // A section that only one profile declares as a learning unit is still one section (3 December 2026).
+                return declaredInOneProfile(nodes.getFirst(), candidate);
             }
             Map<String, Object> first = nodes.getFirst();
             if (!"structure".equals(text(first.get("kind")))

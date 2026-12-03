@@ -722,9 +722,9 @@ public class CompositionViewService {
     public CompositionViewExtensions.Selection selectExtensionsForLearnerScope(
             Map<String, Object> view, Object selection) {
         var result = selectExtensions(view, selection);
-        // The units a learner receives are those of the tree actually built for the stored choice, with one opening each.
-        CompositionViewUnits.validateSource(result.view(), "learner view " + view.get("viewId") + " with choice " + selection,
-                unitContainsGraph(result.view()), unitOrientation(result.view()));
+        // The units a learner receives are those of the tree actually built for the stored choice.
+        CompositionViewUnits.validateTree(result.view(), "learner view " + view.get("viewId") + " with choice " + selection,
+                unitContainsGraph(result.view()));
         return result;
     }
 
@@ -837,7 +837,17 @@ public class CompositionViewService {
 
     private record RepositoryViewIndex(
             Map<String, List<Map<String, Object>>> byLandscapeId,
-            Map<String, Map<String, Object>> byViewId) {
+            Map<String, Map<String, Object>> byViewId,
+            Map<String, List<CompositionViewUnits.Finding>> unitFindings) {
+    }
+
+    /**
+     * The measured findings of the learning-unit rules (3 December 2026) for the repository's authored views, by view
+     * ID and, for rule 4, by subject and Land: rule 2 (opening), rule 4 (family) and a target both under a unit and
+     * outside every unit. They never refuse a view; loading logs their count once per view. Empty for a package.
+     */
+    public Map<String, List<CompositionViewUnits.Finding>> unitFindings() {
+        return packageState == null ? repositoryViewIndex().unitFindings() : Map.of();
     }
 
     /**
@@ -886,15 +896,19 @@ public class CompositionViewService {
     private RepositoryViewIndex loadRepositoryViewIndex() {
         Path baseDir = Path.of(properties.getDirectory()).resolve(COMPOSITION_VIEW_ROOT);
         if (!Files.isDirectory(baseDir)) {
-            return new RepositoryViewIndex(Map.of(), Map.of());
+            return new RepositoryViewIndex(Map.of(), Map.of(), Map.of());
         }
 
+        Map<String, List<CompositionViewUnits.Finding>> unitFindings = new LinkedHashMap<>();
+        // The canonical graph and the orientation goals are read once for the whole load.
+        Map<String, List<String>> contains = canonicalGraphSupplier == null ? null : canonicalGraphSupplier.get();
+        java.util.function.Predicate<String> orientation = orientationGoals();
         try (Stream<Path> stream = Files.walk(baseDir)) {
             List<Map<String, Object>> views = stream
                     .filter(Files::isRegularFile)
                     .filter(path -> path.getFileName().toString().endsWith(".view.json"))
                     .sorted()
-                    .map(this::readViewFile)
+                    .map(path -> readViewFile(path, contains, orientation, unitFindings))
                     .filter(Objects::nonNull)
                     .map(CompositionViewService::deepFreezeMap)
                     .toList();
@@ -918,8 +932,39 @@ public class CompositionViewService {
                 Map<String, List<Map<String, Object>>> family = new LinkedHashMap<>();
                 landscapeViews.forEach(view -> family.computeIfAbsent(
                         normalizeValue(asString(asMap(view.get("scope")).get("jurisdiction"))), ignored -> new ArrayList<>()).add(view));
-                family.forEach((jurisdiction, members) -> CompositionViewUnits.validateFamily(members, landscapeId + " / " + jurisdiction,
-                        members.stream().anyMatch(CompositionViewUnits::isUnitsFormat) ? unitContainsGraph(members.getFirst()) : null));
+                // Measured since 3 December 2026: a disagreement is a finding, not a refusal.
+                family.forEach((jurisdiction, members) -> {
+                    String familyId = landscapeId + " / " + jurisdiction;
+                    var findings = CompositionViewUnits.validateFamily(members, familyId,
+                            members.stream().anyMatch(CompositionViewUnits::isUnitsFormat) ? contains : null);
+                    if (!findings.isEmpty()) {
+                        unitFindings.put(familyId, List.copyOf(findings));
+                        LOG.info("Composition view family {}: {} learning-unit findings (family)", familyId, findings.size());
+                    }
+                });
+                // The Grundkurs and Leistungskurs of one scope merge for a learner who takes both: a unit placed under
+                // different parents is a finding (family, merged); the merged tree keeps the first view's parent.
+                Map<String, List<Map<String, Object>>> mergedProfiles = new LinkedHashMap<>();
+                landscapeViews.forEach(view -> {
+                    Map<String, Object> scope = new java.util.TreeMap<>(asMap(view.get("scope")));
+                    Object course = scope.remove("courseProfile");
+                    if ("GK".equals(course) || "LK".equals(course)) {
+                        mergedProfiles.computeIfAbsent(scope.toString(), ignored -> new ArrayList<>()).add(view);
+                    }
+                });
+                mergedProfiles.forEach((scope, members) -> {
+                    if (members.size() < 2) return;
+                    // The merge order of a combined request: the Leistungskurs first (see matchCourseProfileScope).
+                    List<Map<String, Object>> ordered = members.stream().sorted(Comparator
+                            .<Map<String, Object>>comparingInt(view -> "LK".equals(asMap(view.get("scope")).get("courseProfile")) ? 0 : 1)
+                            .thenComparing(view -> asString(view.get("viewId")))).toList();
+                    String mergedId = landscapeId + " / merged " + ordered.stream().map(view -> asString(view.get("viewId"))).toList();
+                    var findings = CompositionViewUnits.validateMergedParents(ordered, mergedId);
+                    if (!findings.isEmpty()) {
+                        unitFindings.put(mergedId, List.copyOf(findings));
+                        LOG.info("Composition views {}: {} learning-unit findings (family, merged)", mergedId, findings.size());
+                    }
+                });
                 Map<String, List<Map<String, Object>>> byJurisdiction = new LinkedHashMap<>();
                 landscapeViews.stream().filter(CompositionViewExtensions::supports).forEach(view -> {
                     String jurisdiction = normalizeValue(asString(asMap(view.get("scope")).get("jurisdiction")));
@@ -938,13 +983,15 @@ public class CompositionViewService {
             });
             return new RepositoryViewIndex(
                     Collections.unmodifiableMap(byLandscapeId),
-                    Collections.unmodifiableMap(new LinkedHashMap<>(mutableByViewId)));
+                    Collections.unmodifiableMap(new LinkedHashMap<>(mutableByViewId)),
+                    Collections.unmodifiableMap(unitFindings));
         } catch (IOException e) {
             throw new IllegalStateException("Failed to load composition views from " + baseDir, e);
         }
     }
 
-    private Map<String, Object> readViewFile(Path path) {
+    private Map<String, Object> readViewFile(Path path, Map<String, List<String>> contains,
+            java.util.function.Predicate<String> orientation, Map<String, List<CompositionViewUnits.Finding>> unitFindings) {
         try {
             Map<String, Object> view = objectMapper.readValue(path.toFile(), MAP_TYPE);
             boolean extensionFormat = CompositionViewExtensions.supports(view);
@@ -955,14 +1002,22 @@ public class CompositionViewService {
             }
             validateProjectionRoles(view.get("rootNodes"), path, "rootNodes", extensionFormat);
             CompositionViewExtensions.sourceGroups(view);
-            CompositionViewUnits.validateSource(view, path.toString(), unitContainsGraph(view), unitOrientation(view));
+            // Every section with a target below is a unit (3 December 2026): level 1 refuses the view, the rest is measured.
+            var findings = new LinkedHashSet<>(CompositionViewUnits.validateSource(view, path.toString(), contains, orientation));
             if (CompositionViewUnits.isUnitsFormat(view)) {
-                // Each stored choice builds its own tree: a removed preparation override can expose a second opening.
+                // Each stored choice builds its own tree: a removed preparation override can expose a second place or opening.
                 for (Object choice : java.util.Arrays.asList(null, List.of(), "maximum")) {
-                    CompositionViewUnits.validateSource(CompositionViewExtensions.select(view, choice).view(),
+                    findings.addAll(CompositionViewUnits.validateSource(CompositionViewExtensions.select(view, choice).view(),
                             path + " with the choice " + (choice == null ? "absent" : choice instanceof List<?> ? "[]" : choice),
-                            unitContainsGraph(view), unitOrientation(view));
+                            contains, orientation));
                 }
+            }
+            if (!findings.isEmpty()) {
+                String viewId = asString(view.get("viewId"));
+                unitFindings.put(viewId, List.copyOf(findings));
+                Map<String, Long> byRule = new java.util.TreeMap<>(findings.stream().collect(java.util.stream.Collectors.groupingBy(
+                        CompositionViewUnits.Finding::rule, java.util.stream.Collectors.counting())));
+                LOG.info("Composition view {}: {} learning-unit findings {}", viewId, findings.size(), byRule);
             }
             return stagePlanRuntimeIndex().instrument(path, view);
         } catch (IOException e) {
@@ -970,9 +1025,9 @@ public class CompositionViewService {
         }
     }
 
-    /** The orientation goals for rule 2 of a 1.4 view at load, where the service knows them. */
-    private java.util.function.Predicate<String> unitOrientation(Map<String, Object> view) {
-        if (orientationGoalSupplier == null || !CompositionViewUnits.isUnitsFormat(view)) return null;
+    /** The orientation goals for rule 2 at load, where the service knows them. */
+    private java.util.function.Predicate<String> orientationGoals() {
+        if (orientationGoalSupplier == null) return null;
         Set<String> orientation = orientationGoalSupplier.get();
         return orientation == null ? null : orientation::contains;
     }
@@ -1202,8 +1257,11 @@ public class CompositionViewService {
         merged.put("rootNodes", mergedRootNodes);
         merged.put("mergedFromViewIds", sourceViewIds);
         if (views.stream().allMatch(CompositionViewUnits::isUnitsFormat)) {
-            merged.put(CompositionViewUnits.COVERAGE,
-                    views.stream().allMatch(CompositionViewUnits::statesCompleteCoverage) ? "complete" : "partial");
+            // A stated coverage carries over; where a source states none, the merged tree's coverage is derived.
+            boolean stated = views.stream().allMatch(view -> view.get(CompositionViewUnits.COVERAGE) != null);
+            boolean partial = views.stream().anyMatch(view -> "partial".equals(view.get(CompositionViewUnits.COVERAGE)));
+            merged.put(CompositionViewUnits.COVERAGE, partial ? "partial"
+                    : stated ? "complete" : CompositionViewUnits.derivedCoverage(merged, unitContainsGraph(merged)));
         }
         if (hasExtensions) {
             merged.put("electionGroups", electionGroups);
@@ -1215,8 +1273,7 @@ public class CompositionViewService {
             if (migrations.getFirst() != null) merged.put(migrationField, migrations.getFirst());
             CompositionViewExtensions.groups(merged);
         }
-        CompositionViewUnits.validateSource(merged, "merged view " + merged.get("viewId"), unitContainsGraph(merged),
-                unitOrientation(merged));
+        CompositionViewUnits.validateTree(merged, "merged view " + merged.get("viewId"), unitContainsGraph(merged));
         return Collections.unmodifiableMap(merged);
     }
 
@@ -1265,7 +1322,7 @@ public class CompositionViewService {
                 merged = CourseProfileCompositionViewMerger.mergeExtensionViews(sourceRoots, mergedViewGraph);
             } else {
                 merged = canonicalGraphSupplier == null
-                        ? CourseProfileCompositionViewMerger.merge(sourceRoots.stream().flatMap(List::stream).toList())
+                        ? CourseProfileCompositionViewMerger.mergeSources(sourceRoots)
                         : CourseProfileCompositionViewMerger.mergeViews(sourceRoots, mergedViewGraph);
             }
             // Also freeze arbitrary nested authored metadata, not only children.

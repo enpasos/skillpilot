@@ -13582,7 +13582,9 @@ public class LearnerService {
         DeclaredCourseUnits declared = DeclaredCourseUnits.build(runtimeLandscapes, projection.visibleGoals(),
                 projection.targetGoalIds(), id -> compositionViewService != null
                         && (compositionViewService.isAuthoritativeForLandscape(id) || compositionViewService.hasRepositoryViews(id)),
-                id -> projectedAtomicTargetIds(List.of(id), projection), projection.learnerViews().values());
+                id -> projectedAtomicTargetIds(List.of(id), projection), projection.learnerViews().values(),
+                unitLearningMaterialService == null ? null : (landscape, view, node) -> unitLearningMaterialService
+                        .find(landscape, view, node).map(UnitLearningMaterialService.Material::orientationGoalId).orElse(null));
         if (declared == DeclaredCourseUnits.EMPTY) return projection;
         return new GoalProjection(projection.visibleGoals(), projection.targetGoalIds(), projection.prerequisiteOnlyGoalIds(),
                 projection.structuralGoals(), projection.compositionViewIds(), projection.presentationRootGoalIds(),
