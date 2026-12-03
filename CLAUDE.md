@@ -220,6 +220,19 @@ Mathematics and Physics style, see `AGENTS.md`). Automated scenario tests of plu
 models, nightly and at low cost, are decided and not built. See the strategy
 at the top of `AGENTS.md`.
 
+**Progress and further subjects (Product Owner, 3 December 2026).** After
+Mathematics and Physics (Hesse, then all Länder with the canonical form) follow
+Chemistry, Biology and Economics. Instead of estimates in days he reads the
+local dashboard `python3 scripts/progress_dashboard.py`
+(`http://127.0.0.1:8770`; in the locally started application the Workbench
+lists it, served by the dev server at `/__progress-dashboard/`): tasks, progress and ETA measured on the commits of
+`main`, nothing entered by hand; the plan is
+`scripts/config/progress-dashboard-plan.json`, in three phases (conversion to
+units for all subjects and Länder, the worst blunders, the level of the linear
+algebra course). Answer questions about the
+remaining effort with its measured pace. See the decision at the top of
+`AGENTS.md`.
+
 **Focus and less complexity (Product Owner, 27 November 2026).** The focus
 is Mathematics and Physics for Hesse, lower and upper stage; Chemistry and
 Biology follow quickly to the same level, so every method must be repeatable
@@ -347,6 +360,44 @@ read it; packages, the stage-plan tool and the view editor refuse it (decision
 2). No Hessian view declares units yet. See `AGENTS.md` §2.4 and
 `contracts/composition-view/v1.4/README.md`.
 
+**Every section of a view is a learning unit (Product Owner, 3 December
+2026).** Three phases: the structure first and fast for all subjects and
+Länder, then the worst blunders, then the level of the linear algebra course.
+In a view of any format every `structure` node with a regular target below it
+is a unit, without any view entry; no file under `curricula/` changes. A
+`learningUnit` object only adds promise and revision; coverage is computed for
+a view below format 1.4, while a 1.4 view still states it as the published
+schema requires (a stated `complete` stays a checked assurance, a stated
+`partial` from the earlier model stays as stated); the opening is the own
+orientation goal as first child or the one a learning material binds, and a
+unit without one is valid. Among the unit findings only a target under two
+units is an error (level 1); an invalid `learningUnit` declaration and a wrong
+or missing coverage statement of a 1.4 view fail as the unchanged schema and
+checks require, and the Linear Algebra course keeps all its rules hard. Board
+order, a unit without a
+task or above 8 goals, a task outside every unit with goals, family
+differences and merged views that disagree are level 2 (a Grundkurs and a
+Leistungskurs view merge with the Leistungskurs first, as in the backend, and
+a section under two parents keeps the first one; a difference that breaks a
+structure, format or extension rule still refuses the merged view, also when
+it is reported as level 2), and no opening,
+`LU-R1`, no English label, no promise and `LU-R3` level 3, never a refusal.
+Only `validate:learning-units` writes them to the git-ignored
+`tmp/learning-unit-findings/findings.json` with a table per subject;
+`validate:composition-views` counts and prints them. The map and tree draw
+each section's board by `boardOrder.ts` (a cycle keeps the old order) without
+the construction-site note; boards bound to a learning plan, the stage table
+or a learning material keep theirs, and a single atomic goal of an undeclared
+section is shown directly (details in `AGENTS.md`). A view whose derived
+coverage is complete qualifies for the map like a course that states it;
+Mathematics and Physics keep what they have. The backend reads the same rule
+and a section's focus ID is unchanged. Old package formats will export a view
+without units (decided, not built); goal book, packages, stage-plan
+materializer and view editor are unchanged. The image line ended with
+Mathematics batch M04. Removable, not removed: `PROVISIONAL_STAGE_PLAN_UNITS`,
+the Hesse compatibility records, the refusal of a viewed course. See the
+decision at the top of `AGENTS.md` and §2.4.
+
 **Course units on their catalog cluster (Product Owner, 1 December 2026).**
 A course unit is declared on its catalog cluster by a `learningUnit` object
 (`promise`, `promiseEn`, `revision`, optional `after` with sibling goal IDs),
@@ -436,7 +487,9 @@ Gymnasium and, since 27 November 2026, every course that states complete unit
 coverage (`learningUnitCoverage: "complete"`) and whose delivered atomic goals
 each have exactly one owning learning unit, first Linear Algebra; no list of
 subjects is extended for a new course. A course under a composition view does
-not qualify yet. Since 30 November 2026 the map draws nested declared units
+not qualify yet. Since 3 December 2026 a view whose derived unit coverage is
+complete qualifies in the same way. Since 30 November 2026 the map draws
+nested declared units
 (`parentUnitId`; sibling `order` holds in the map, its layout and the tree; a
 parent starts at its own opening, then its child units, then its other goals);
 the Cockpit recognizes a deck by the backend's rule everywhere, offers a course
@@ -564,6 +617,7 @@ npm --prefix app run validate:composition-views
 npm --prefix app run check:transitive-minimality
 npm --prefix app run validate:learning-units            # learning units in the canonical landscapes (R1, R3, R4, E2)
 npm --prefix app run report:board-order                 # board order rule on the Gymnasium maps (report, no gate)
+python3 scripts/progress_dashboard.py                   # local dashboard: tasks, measured progress, ETA (port 8770)
 npm --prefix app run check:learning-unit-assessments    # unit assessments in the catalog equal their source files
 npm --prefix app run check:memory-deck-origins          # card `originGoalIds` equal the kept card-review records
 npm --prefix app run quality:memory-card-review:check:all   # card reviews, incl. the deck field against the ledgers

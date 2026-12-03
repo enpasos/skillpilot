@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-12-03T03:38:06.232Z
+Generated: 2026-12-03T07:41:05.572Z
 
 Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 
@@ -24,7 +24,7 @@ Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 | Dokumentierte Coverage | 100.0% |
 | Coverage-Gate | bestanden |
 | Release-approved Visualisierungen | 0 |
-| Review-Ledger-Dateien | 270 |
+| Review-Ledger-Dateien | 271 |
 | Offene Provider-Deferred-Ziele | 0 |
 | Offene Quality-Deferred-Ziele | 0 |
 | Offene Provider-Quota-Ziele | 0 |
@@ -55,14 +55,14 @@ Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 | `accepted_current_text_retained` | 2 |
 | `accepted_documented_repo_native_fallback` | 7 |
 | `accepted_existing_asset` | 11 |
-| `accepted_pilot` | 674 |
+| `accepted_pilot` | 687 |
 | `accepted_pilot_after_exact_png_review` | 2 |
 | `accepted_pilot_after_fresh_ai_review` | 96 |
 | `accepted_pilot_after_fresh_ai_review_correction` | 1 |
 | `accepted_pilot_after_original_resolution_ai_review` | 53 |
 | `accepted_pilot_after_provider_retry` | 2 |
 | `accepted_pilot_after_reference_guided_regeneration` | 1 |
-| `accepted_pilot_after_regeneration` | 195 |
+| `accepted_pilot_after_regeneration` | 199 |
 | `accepted_pilot_after_resume` | 5 |
 | `accepted_pilot_after_second_attempt` | 13 |
 | `accepted_pilot_after_second_regeneration` | 15 |
@@ -103,7 +103,7 @@ Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 
 | Metric | Value |
 | --- | --- |
-| Latest ledger | `curricula/DE/Gymnasium/quality/goal-visualization-review/mathematik-p3-hessen-mathematik-sekii-wiederaufnahme-03-20261202.md` |
+| Latest ledger | `curricula/DE/Gymnasium/quality/goal-visualization-review/mathematik-p3-hessen-mathematik-sekii-wiederaufnahme-04-20261203.md` |
 | Latest ledger status | `accepted_ai_pilot` |
 | Configured resume file | - |
 | Configured prompt append dir | `tmp/goal-visualization-prompt-appends/mathematik-final-gap-2026-07-17` |

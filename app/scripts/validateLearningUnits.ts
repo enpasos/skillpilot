@@ -2,24 +2,34 @@
 /**
  * Fail-closed check of the learning units authored in the canonical landscapes
  * (rules R1, R3, R4 and structure; see lib/learningUnitContracts.ts) and of the
- * units declared on structure nodes of the views (composition view 1.4): the
- * unchanged validator runs per view, per merged pair of course profiles and per
- * stored extension choice, R4 counting the view's targets (lib/viewLearningUnits.ts).
+ * units of the views: since 3 December 2026 every section of a view that holds a
+ * regular target is a learning unit, in every view format. The unchanged validator
+ * runs per view, per merged pair of course profiles and per stored extension choice,
+ * R4 counting the view's targets (lib/viewLearningUnits.ts).
+ *
+ * For views only level 1 (a target under two units, a malformed declaration) fails;
+ * levels 2 and 3 are measured and written to tmp/learning-unit-findings/findings.json
+ * (git-ignored, see lib/viewUnitFindingsReport.ts for its shape) with a summary table.
  *
  *   tsx scripts/validateLearningUnits.ts [--root <landscape-id> ...]
  *   tsx scripts/validateLearningUnits.ts --offered tmp/learning-units/offered-membership.json
  *   tsx scripts/validateLearningUnits.ts --views <directory of *.view.json>
+ *   tsx scripts/validateLearningUnits.ts --report <path of the findings report>
  *
  * Exit code 0: valid, 1: rule findings, 2: unreadable or malformed input.
  */
-import { existsSync, readFileSync, readdirSync } from 'node:fs'
-import { dirname, resolve } from 'node:path'
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { dirname, relative, resolve, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import {
   UnitGraph, validateLearningUnits, validateOfferedScopes,
   type OfferedMembershipClass, type UnitFinding, type UnitGraphLandscape,
 } from './lib/learningUnitContracts'
+import { readUnitMapMaterials } from './lib/unitLearningMaterialCatalog'
 import { checkViewLearningUnits } from './lib/viewLearningUnits'
+import {
+  VIEW_UNIT_FINDINGS_REPORT_PATH, buildViewUnitFindingsReport, formatViewUnitFindingsSummary, type ReportedView,
+} from './lib/viewUnitFindingsReport'
 import type { SkillLandscape } from '../src/landscapeTypes'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
@@ -42,18 +52,20 @@ function viewFiles(directory: string): string[] {
   }).sort()
 }
 
-interface Options { canonical: string; offered?: string; views: string; roots: Set<string> }
+interface Options { canonical: string; offered?: string; views: string; roots: Set<string>; report: string }
 function parseArgs(args: string[]): Options {
   const options: Options = {
     canonical: 'curricula/DE/Gymnasium/canonical', views: 'curricula/DE/Gymnasium/composition-views', roots: new Set(),
+    report: VIEW_UNIT_FINDINGS_REPORT_PATH,
   }
   for (let index = 0; index < args.length; index++) {
     const flag = args[index], value = args[index + 1]
-    if (!['--canonical', '--offered', '--views', '--root'].includes(flag)) throw new Error(`Unknown argument: ${flag}`)
+    if (!['--canonical', '--offered', '--views', '--root', '--report'].includes(flag)) throw new Error(`Unknown argument: ${flag}`)
     if (!value || value.startsWith('--')) throw new Error(`${flag} requires a value`)
     if (flag === '--root') options.roots.add(value)
     else if (flag === '--canonical') options.canonical = value
     else if (flag === '--views') options.views = value
+    else if (flag === '--report') options.report = value
     else options.offered = value
     index++
   }
@@ -81,10 +93,18 @@ async function offeredClasses(path: string): Promise<OfferedMembershipClass[]> {
 
 async function main(): Promise<number> {
   let landscapes: UnitGraphLandscape[], graph: UnitGraph, offered: OfferedMembershipClass[] | undefined
-  let views: Record<string, unknown>[], allLandscapes: UnitGraphLandscape[]
+  let views: Record<string, unknown>[], allLandscapes: UnitGraphLandscape[], options: Options
+  const subjectByView = new Map<Record<string, unknown>, string>()
   try {
-    const options = parseArgs(process.argv.slice(2))
-    views = viewFiles(resolve(root, options.views)).map((path) => JSON.parse(readFileSync(path, 'utf8')) as Record<string, unknown>)
+    options = parseArgs(process.argv.slice(2))
+    const viewRoot = resolve(root, options.views)
+    views = viewFiles(viewRoot).map((path) => {
+      const view = JSON.parse(readFileSync(path, 'utf8')) as Record<string, unknown>
+      // The subject of a view is its folder under the views root.
+      const folder = relative(viewRoot, path).split(sep)
+      subjectByView.set(view, folder.length > 1 ? folder[0] : String(view.landscapeId))
+      return view
+    })
     landscapes = canonicalFiles(resolve(root, options.canonical))
       .map((path) => JSON.parse(readFileSync(path, 'utf8')) as Partial<UnitGraphLandscape>)
       .filter((value): value is UnitGraphLandscape => typeof value.landscapeId === 'string' && Array.isArray(value.goals))
@@ -112,7 +132,8 @@ async function main(): Promise<number> {
   })
   const findings: UnitFinding[] = [...result.findings, ...(offered ? validateOfferedScopes(result.catalogs, graph, offered) : [])]
   const canonicalByLandscape = new Map(allLandscapes.map((landscape) => [landscape.landscapeId, landscape as unknown as SkillLandscape]))
-  const viewCheck = checkViewLearningUnits(views, canonicalByLandscape, graph)
+  const materials = existsSync(resolve(root, 'curricula/unit-learning-materials.json')) ? readUnitMapMaterials(resolve(root, 'curricula')) : []
+  const viewCheck = checkViewLearningUnits(views, canonicalByLandscape, graph, undefined, { materials })
   for (const ledger of result.ledgers) {
     const open = ledger.unownedGoals
     console.log(`${ledger.landscapeId} (${ledger.completeness}): ${ledger.ownedGoals}/${ledger.atomicGoals} atomic goals owned;`
@@ -125,23 +146,31 @@ async function main(): Promise<number> {
           : `missing for ${unit.goalsWithoutReviewedCoverage.length} goal(s)`}`)
     }
   }
-  for (const configuration of viewCheck.configurations) {
-    const units = viewCheck.results.get(configuration.label)?.units ?? []
-    console.log(`view ${configuration.label} (${configuration.projection.coverage ?? 'partial'}): ${units.length} unit(s), `
-      + `${units.filter((unit) => unit.structurallyValid).length} valid, ${configuration.projection.goalIdsOutsideUnits.length} target(s) outside units`)
-  }
   for (const finding of findings) {
     console.error(`${finding.code} ${finding.landscapeId}${finding.unitId ? `/${finding.unitId}` : ''}: ${finding.message}`)
   }
-  for (const finding of viewCheck.viewFindings) {
-    console.error(`view rule ${finding.rule} ${finding.viewId}${finding.unitId ? `/${finding.unitId}` : ''}: ${finding.message}`)
+  // Views: level 1 is an error; levels 2 and 3 go to the report.
+  const viewErrors = viewCheck.report.filter((finding) => finding.level === 1)
+  for (const finding of viewErrors) {
+    console.error(`${finding.code ?? finding.rule} view ${finding.configuration ?? finding.viewId}${finding.unitId ? `/${finding.unitId}` : ''}: ${finding.message}`)
   }
-  for (const finding of viewCheck.unitFindings) {
-    console.error(`${finding.code} view ${finding.configuration}${finding.unitId ? `/${finding.unitId}` : ''}: ${finding.message}`)
+  const reported: ReportedView[] = views.map((view) => {
+    const scope = view.scope && typeof view.scope === 'object' ? view.scope as Record<string, string> : {}
+    return { viewId: String(view.viewId), subject: subjectByView.get(view) ?? String(view.landscapeId), landscapeId: String(view.landscapeId),
+      ...(scope.jurisdiction ? { jurisdiction: scope.jurisdiction } : {}),
+      ...(typeof view.viewFormatVersion === 'string' ? { viewFormatVersion: view.viewFormatVersion } : {}) }
+  })
+  if (viewCheck.configurations.length) {
+    const report = buildViewUnitFindingsReport(viewCheck, reported, graph)
+    const reportPath = resolve(root, options.report)
+    mkdirSync(dirname(reportPath), { recursive: true })
+    writeFileSync(reportPath, `${JSON.stringify(report)}\n`)
+    console.log(formatViewUnitFindingsSummary(report))
+    console.log(`View unit findings (levels 1 to 3) written to ${relative(root, reportPath)}`)
   }
-  const total = findings.length + viewCheck.viewFindings.length + viewCheck.unitFindings.length
+  const total = findings.length + viewErrors.length
   const offeredNote = offered ? `, ${offered.length} offered membership classes checked` : ''
-  const viewNote = `, ${viewCheck.configurations.length} view configuration(s) with declared units`
+  const viewNote = `, ${viewCheck.configurations.length} view configuration(s), ${viewErrors.length} level 1 view finding(s)`
   console.log(`Learning-unit validation ${total ? 'FAILED' : 'passed'}: ${landscapes.length} landscape(s), ${result.units.length} unit(s), ${total} finding(s)${offeredNote}${viewNote}`)
   return total ? 1 : 0
 }

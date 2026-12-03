@@ -35,6 +35,8 @@ jobs:
         uses: actions/checkout@v6
         with:
           sparse-checkout-cone-mode: false
+          # The one backend file is the Claude connector's address, which
+          # scripts/deploy.sh reads and scripts/test_deploy_no_changes.py checks.
           sparse-checkout: |
             /*
             !/*/
@@ -46,6 +48,7 @@ jobs:
             /tools/demo-video/
             /app/package.json
             /app/package-lock.json
+            /backend/src/main/java/com/skillpilot/backend/connectors/claude/v1/ClaudeV1Contract.java
       - &verify_sparse_checkout_disk
         name: Verify disk reserve after sparse checkout
         working-directory: ${{ github.workspace }}

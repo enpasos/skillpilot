@@ -268,3 +268,15 @@ the two composed illustrations retain their generated raster origin as well as
 the verified composition. Human approval of visualizations remains 113 of 811,
 with 698 open, so the existing publication evidence candidate and source
 verification profile do not change. Publication remains blocked.
+
+## Redistribution successor for Mathematics upper-secondary batch 04, 3 December 2026
+
+The four replacement illustrations bring the embedded total to
+1,592,057,716 bytes (568 JPEG,
+282 PNG and 18 SVG).
+Three illustrations have a verified drawing program. The fourth retains its
+generated raster source and the program that composes the final image. All
+four outputs reproduce byte for byte. The batch 04 review preserves the
+pending redistribution decisions and the previous batch's review. Existing
+human visualization approvals cover 113 of 811 goals, with 698 open.
+Publication remains blocked.

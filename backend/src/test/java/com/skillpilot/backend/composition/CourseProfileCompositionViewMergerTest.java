@@ -169,18 +169,129 @@ class CourseProfileCompositionViewMergerTest {
     }
 
     @Test
-    void duplicateStructureIdentityUnderDistinctParentsFailsClosedWithoutMergingByTitle() {
+    @SuppressWarnings("unchecked")
+    void oneStructureIdentityUnderDistinctParentsKeepsTheParentOfTheFirstViewWithoutMergingByTitle() {
+        // Since 3 December 2026 a section under different parents is no refused merge: it keeps the parent of the first
+        // view (one parent per section, a forest), and a parent that held only it goes with it.
         var left = orderedStructure("preserved-18", List.of(orderedStructure("shared-topic",
                 List.of(Map.of("kind", "goalEntry", "goalId", "gk-target")), List.of())), List.of());
         var right = orderedStructure("preserved-21", List.of(orderedStructure("shared-topic",
                 List.of(Map.of("kind", "goalEntry", "goalId", "lk-target")), List.of())), List.of());
-        assertThatThrownBy(() -> CourseProfileCompositionViewMerger.mergeViews(List.of(List.of(left), List.of(right)),
+        var merged = CourseProfileCompositionViewMerger.mergeViews(List.of(List.of(left), List.of(right)),
+                Map.of("gk-target", List.of(), "lk-target", List.of()));
+        assertThat(merged).extracting(node -> node.get("id")).containsExactly("preserved-18");
+        var topic = ((List<Map<String, Object>>) merged.getFirst().get("children")).getFirst();
+        assertThat(topic.get("id")).isEqualTo("shared-topic");
+        assertThat((List<Map<String, Object>>) topic.get("children")).extracting(child -> child.get("goalId"))
+                .containsExactly("gk-target", "lk-target");
+        var reversed = CourseProfileCompositionViewMerger.mergeViews(List.of(List.of(right), List.of(left)),
+                Map.of("gk-target", List.of(), "lk-target", List.of()));
+        assertThat(reversed).extracting(node -> node.get("id")).containsExactly("preserved-21");
+        // A section placed inside itself still fails closed.
+        var nested = orderedStructure("shared-topic", List.of(Map.of("kind", "goalEntry", "goalId", "lk-target"),
+                orderedStructure("shared-topic", List.of(Map.of("kind", "goalEntry", "goalId", "gk-target")), List.of())), List.of());
+        assertThatThrownBy(() -> CourseProfileCompositionViewMerger.mergeViews(List.of(List.of(nested)),
                 Map.of("gk-target", List.of(), "lk-target", List.of())))
                 .isInstanceOf(IllegalStateException.class).hasMessageContaining("Duplicate global composition structure ID");
         var differentIdentity = orderedStructure("preserved-21", List.of(orderedStructure("other-topic",
                 List.of(Map.of("kind", "goalEntry", "goalId", "lk-target")), List.of())), List.of());
         assertThat(CourseProfileCompositionViewMerger.mergeViews(List.of(List.of(left), List.of(differentIdentity)),
                 Map.of("gk-target", List.of(), "lk-target", List.of()))).hasSize(2);
+    }
+
+    private static Map<String, Object> declared(String id, Map<String, Object> changes, List<Map<String, Object>> children) {
+        Map<String, Object> node = new LinkedHashMap<>(Map.of("kind", "structure", "id", id, "label", "Einheit " + id,
+                "labelEn", "Unit " + id, "learningUnit", Map.of("promise", "p", "promiseEn", "p", "revision", "2026-12-01-v1"),
+                "children", children));
+        changes.forEach((key, value) -> { if (value == null) node.remove(key); else node.put(key, value); });
+        return node;
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void aDeclaredUnitKeepsTheTextsAndOrderOfTheFirstProfileWhileOtherConflictsStillFailClosed() {
+        List<Map<String, Object>> goal = List.of(Map.of("kind", "goalEntry", "goalId", "g"));
+        // Since 3 December 2026: label, labelEn and the declaration (promise, promiseEn, revision) of the first profile,
+        // the title also where an undeclared section would combine the titles (profile tokens, or divergent titles on an
+        // ID with a profile token).
+        Map<String, Object> second = Map.of("label", "Anders", "labelEn", "Other",
+                "learningUnit", Map.of("promise", "q", "promiseEn", "q", "revision", "2026-12-02-v2"));
+        for (boolean reversed : List.of(false, true)) {
+            var first = declared("u", reversed ? second : Map.of(), goal);
+            var later = declared("u", reversed ? Map.of() : second, goal);
+            var merged = CourseProfileCompositionViewMerger.mergeSources(List.of(List.of(first), List.of(later)));
+            assertThat(merged).singleElement().satisfies(node -> {
+                for (String key : List.of("label", "labelEn", "learningUnit")) assertThat(node.get(key)).isEqualTo(first.get(key));
+            });
+        }
+        for (var titles : List.of(List.of("u", "Mechanik LK", "Mechanik GK", "Mechanik GK + LK"),
+                List.of("u-lk", "Zweites", "Erstes", "GK + LK: Erstes / Zweites"))) {
+            var mergedUnit = CourseProfileCompositionViewMerger.mergeSources(List.of(
+                    List.of(declared(titles.get(0), Map.of("label", titles.get(1)), goal)),
+                    List.of(declared(titles.get(0), Map.of("label", titles.get(2)), goal))));
+            assertThat(mergedUnit.getFirst().get("label")).isEqualTo(titles.get(1));
+            Map<String, Object> lk = Map.of("kind", "structure", "id", titles.get(0), "label", titles.get(1), "children", goal);
+            Map<String, Object> gk = Map.of("kind", "structure", "id", titles.get(0), "label", titles.get(2), "children", goal);
+            assertThat(CourseProfileCompositionViewMerger.mergeSources(List.of(List.of(lk), List.of(gk))).getFirst().get("label"))
+                    .isEqualTo(titles.get(3));
+        }
+        // A declaration that only one profile states is kept, with its English label, whichever profile is merged first.
+        var undeclared = declared("u", new java.util.HashMap<>(java.util.Collections.singletonMap("learningUnit", null)), goal);
+        undeclared.remove("labelEn");
+        for (var order : List.of(List.of(undeclared, declared("u", Map.of(), goal)), List.of(declared("u", Map.of(), goal), undeclared))) {
+            var merged = CourseProfileCompositionViewMerger.mergeSources(List.of(List.of(order.get(0)), List.of(order.get(1))));
+            assertThat(merged).singleElement().satisfies(node -> {
+                assertThat(node.get("learningUnit")).isEqualTo(Map.of("promise", "p", "promiseEn", "p", "revision", "2026-12-01-v1"));
+                assertThat(node.get("labelEn")).isEqualTo("Unit u");
+            });
+        }
+        // Two declared sibling units ordered against each other: the later pair yields to the first profile's order.
+        List<Map<String, Object>> units = List.of(declared("a", Map.of(), List.of(Map.of("kind", "goalEntry", "goalId", "a-goal"))),
+                declared("b", Map.of(), List.of(Map.of("kind", "goalEntry", "goalId", "b-goal"))));
+        var forward = orderedStructure("topics", units, List.of(orderPair("b", "a")));
+        var backward = orderedStructure("topics", units, List.of(orderPair("a", "b")));
+        assertThat(CourseProfileCompositionViewMerger.mergeSources(List.of(List.of(forward), List.of(backward))).getFirst().get("childOrder"))
+                .isEqualTo(Map.of("after", List.of(orderPair("b", "a"))));
+        assertThat(CourseProfileCompositionViewMerger.mergeSources(List.of(List.of(backward), List.of(forward))).getFirst().get("childOrder"))
+                .isEqualTo(Map.of("after", List.of(orderPair("a", "b"))));
+        // Every other order conflict fails closed as before: an implicit sibling order beside an explicit one (also among
+        // declared units), a pair with an undeclared section at one end, and undeclared sections beside a declared third.
+        var implicit = new LinkedHashMap<>(forward);
+        implicit.remove("childOrder");
+        for (var pair : List.of(List.of(forward, implicit), List.of(implicit, backward))) {
+            assertThatThrownBy(() -> CourseProfileCompositionViewMerger.mergeSources(List.of(List.of(pair.get(0)), List.of(pair.get(1)))))
+                    .hasMessageContaining("Conflicting explicit and implicit composition childOrder");
+        }
+        Map<String, Object> plainSection = Map.of("kind", "structure", "id", "x", "label", "x",
+                "children", List.of(Map.of("kind", "goalEntry", "goalId", "x-goal")));
+        List<Map<String, Object>> mixed = List.of(units.getFirst(), plainSection);
+        assertThatThrownBy(() -> CourseProfileCompositionViewMerger.mergeSources(List.of(
+                List.of(orderedStructure("topics", mixed, List.of(orderPair("x", "a")))),
+                List.of(orderedStructure("topics", mixed, List.of(orderPair("a", "x")))))))
+                .hasMessageContaining("Conflicting cyclic composition childOrder");
+        List<Map<String, Object>> withThird = new ArrayList<>(orderChildren().subList(0, 2));
+        withThird.add(declared("z", Map.of(), List.of(Map.of("kind", "goalEntry", "goalId", "z-goal"))));
+        assertThatThrownBy(() -> CourseProfileCompositionViewMerger.mergeSources(List.of(
+                List.of(orderedStructure("topics", withThird, List.of(orderPair("b", "a")))),
+                List.of(orderedStructure("topics", withThird, List.of(orderPair("a", "b")))))))
+                .hasMessageContaining("Conflicting cyclic composition childOrder");
+        // Still fail closed: other metadata of a declared unit, two different extensions of it, and every conflict of an
+        // undeclared section (the family rule compares declared units only), its English label and cyclic order included.
+        assertThatThrownBy(() -> CourseProfileCompositionViewMerger.mergeSources(List.of(
+                List.of(declared("u", Map.of(), goal)), List.of(declared("u", Map.of("canonicalSourceGoalId", "x"), goal)))))
+                .hasMessageContaining("Conflicting node metadata while merging composition views: structure:u");
+        assertThatThrownBy(() -> CourseProfileCompositionViewMerger.mergeExtensionViews(List.of(
+                List.of(declared("u", Map.of("extension", Map.of("id", "e1", "groupId", "g")), goal)),
+                List.of(declared("u", Map.of("extension", Map.of("id", "e2", "groupId", "g")), goal))), null))
+                .hasMessageContaining("Conflicting extensions of declared learning unit u");
+        Map<String, Object> plain = Map.of("kind", "structure", "id", "s", "label", "S", "labelEn", "S", "children", goal);
+        Map<String, Object> plainOther = Map.of("kind", "structure", "id", "s", "label", "S", "labelEn", "Other", "children", goal);
+        assertThatThrownBy(() -> CourseProfileCompositionViewMerger.mergeSources(List.of(List.of(plain), List.of(plainOther))))
+                .hasMessageContaining("Conflicting node metadata while merging composition views: structure:s");
+        assertThatThrownBy(() -> CourseProfileCompositionViewMerger.mergeSources(List.of(
+                List.of(orderedStructure("topics", orderChildren(), List.of(orderPair("b", "a")))),
+                List.of(orderedStructure("topics", orderChildren(), List.of(orderPair("a", "b")))))))
+                .hasMessageContaining("Conflicting cyclic composition childOrder");
     }
 
     private static final Map<String, List<String>> ROLE_GRAPH = Map.of(

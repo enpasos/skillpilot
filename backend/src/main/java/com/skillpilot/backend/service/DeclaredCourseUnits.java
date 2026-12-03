@@ -63,6 +63,23 @@ record DeclaredCourseUnits(List<Unit> units, Map<String, Unit> byFocus, Map<Stri
     static DeclaredCourseUnits build(List<SkillLandscape> courses, Map<String, LearningGoal> visible,
             Set<String> targets, Predicate<String> hasViews, Function<String, Set<String>> projectedAtoms,
             Collection<Map<String, Object>> views) {
+        return build(courses, visible, targets, hasViews, projectedAtoms, views, null);
+    }
+
+    /** The orientation goal a learning material binds to a view section, or null ({@code curricula/unit-learning-materials.json}). */
+    @FunctionalInterface
+    interface MaterialOpenings {
+        String opening(String landscapeId, String viewId, String nodeId);
+    }
+
+    /**
+     * As above; a unit declared on a view node without its own opening as first child opens through the orientation
+     * goal a learning material binds to its section, when that goal is one of its own atomic orientation goals
+     * (3 December 2026). A unit without either opening is a valid unit: nothing waits for an opening.
+     */
+    static DeclaredCourseUnits build(List<SkillLandscape> courses, Map<String, LearningGoal> visible,
+            Set<String> targets, Predicate<String> hasViews, Function<String, Set<String>> projectedAtoms,
+            Collection<Map<String, Object>> views, MaterialOpenings materialOpenings) {
         var units = new LinkedHashMap<String, Unit>();
         var focuses = new LinkedHashMap<String, Unit>();
         var scopes = new LinkedHashMap<String, Unit>();
@@ -76,7 +93,7 @@ record DeclaredCourseUnits(List<Unit> units, Map<String, Unit> byFocus, Map<Stri
                         && !hasViews.test(course.getLandscapeId()))
                 .toList();
         for (Map<String, Object> view : views == null ? List.<Map<String, Object>>of() : views) {
-            addViewUnits(view, visible, targets, projectedAtoms, units, focuses, paths, rejectedOpenings);
+            addViewUnits(view, visible, targets, projectedAtoms, units, focuses, paths, rejectedOpenings, materialOpenings);
         }
         units.values().forEach(unit -> scopes.putIfAbsent(unit.scopeId(), unit));
         if (eligible.isEmpty()) return result(units, focuses, scopes, paths, rejectedOpenings);
@@ -227,13 +244,15 @@ record DeclaredCourseUnits(List<Unit> units, Map<String, Unit> byFocus, Map<Stri
     /**
      * The units declared on the structure nodes of one learner view. A unit holds the atomic targets of the
      * goal entries under it (its own goals and its preparation places, a goal in its first place) and those
-     * of its child units. Its opening is its first child when that is its one own orientation goal; any other
-     * own orientation goal opens nothing.
+     * of its child units. Its opening is its first child when that is its one own orientation goal, else the own
+     * orientation goal a learning material binds to its section; any other own orientation goal opens nothing.
+     * Only declared nodes are read here (since 3 December 2026 every section is a unit of the view's course; an
+     * undeclared section reaches the learner through the section path, unchanged).
      */
     private static void addViewUnits(Map<String, Object> view, Map<String, LearningGoal> visible, Set<String> targets,
             Function<String, Set<String>> projectedAtoms, Map<String, Unit> units, Map<String, Unit> focuses,
-            Map<String, List<Unit>> paths, Set<String> rejectedOpenings) {
-        List<CompositionViewUnits.Unit> declared = CompositionViewUnits.units(view);
+            Map<String, List<Unit>> paths, Set<String> rejectedOpenings, MaterialOpenings materialOpenings) {
+        List<CompositionViewUnits.Unit> declared = CompositionViewUnits.declaredUnits(view);
         if (declared.isEmpty() || !(view.get("landscapeId") instanceof String landscape)) return;
         var placed = new HashSet<String>();
         var direct = new LinkedHashMap<String, Set<String>>();
@@ -269,7 +288,8 @@ record DeclaredCourseUnits(List<Unit> units, Map<String, Unit> byFocus, Map<Stri
                     .filter(goal -> LearnerService.isOrientationGoal(visible.get(goal))).toList();
             String opening = orientations.size() == 1 && orientations.getFirst().equals(unit.firstChildGoalId())
                     ? orientations.getFirst() : null;
-            if (opening == null) rejectedOpenings.addAll(orientations);
+            if (opening == null) opening = materialOpening(view, landscape, unit.nodeId(), ownAtoms.get(unit.nodeId()), visible, materialOpenings);
+            for (String orientation : orientations) if (!orientation.equals(opening)) rejectedOpenings.add(orientation);
             Unit projected = new Unit(landscape, focusId, unit.nodeId(), unit.label(), unit.labelEn(),
                     Collections.unmodifiableSet(new LinkedHashSet<>(atoms)), opening, unit.nodeId());
             units.put(focusId, projected);
@@ -280,12 +300,22 @@ record DeclaredCourseUnits(List<Unit> units, Map<String, Unit> byFocus, Map<Stri
         declared.forEach(unit -> { if (unit.parentNodeId() != null) parentOf.put(unit.nodeId(), unit.parentNodeId()); });
         for (var unit : declared) {
             var path = new ArrayList<Unit>();
-            for (String node = unit.nodeId(); node != null && byNode.containsKey(node); node = parentOf.get(node)) {
+            var seen = new HashSet<String>();
+            // The walk up stops at a section it has already seen, so a cyclic parent map cannot loop.
+            for (String node = unit.nodeId(); node != null && byNode.containsKey(node) && seen.add(node); node = parentOf.get(node)) {
                 path.add(byNode.get(node));
             }
             if (path.isEmpty()) continue;
             for (String atom : direct.get(unit.nodeId())) paths.putIfAbsent(atom, List.copyOf(path));
         }
+    }
+
+    /** The own atomic orientation goal a learning material binds to the section (a merged view binds it in all its sources). */
+    private static String materialOpening(Map<String, Object> view, String landscape, String nodeId, Set<String> own,
+            Map<String, LearningGoal> visible, MaterialOpenings materialOpenings) {
+        if (materialOpenings == null || !(view.get("viewId") instanceof String viewId)) return null;
+        String bound = materialOpenings.opening(landscape, viewId, nodeId);
+        return bound != null && own.contains(bound) && LearnerService.isOrientationGoal(visible.get(bound)) ? bound : null;
     }
 
     private static List<String> ancestors(String id, Map<String, ProgramUnit> declarations) {

@@ -18,7 +18,7 @@ import { UnitAssessmentEntry } from '../components/UnitAssessmentEntry'
 import { LearnerUnitAssignment } from '../components/LearnerUnitAssignment'
 import { StoredUnitAssignments } from '../components/StoredUnitAssignments'
 import { LearnerPlanManagement } from '../components/LearnerPlanManagement'
-import { Settings, Database, Menu, X, Send, MoveRight, BookOpen, ClipboardCheck, PanelLeftClose, PanelLeftOpen, Map as MapIcon, Construction, CircleDot } from 'lucide-react'
+import { Settings, Database, Menu, X, Send, MoveRight, BookOpen, ClipboardCheck, PanelLeftClose, PanelLeftOpen, Map as MapIcon, CircleDot } from 'lucide-react'
 import { GoalMark } from '../components/GoalMark'
 import { resolveMarkState } from '../components/goalKindMarks'
 import { buildTreeCompletionProgressMap } from '../utils/treeCompletionProgress'
@@ -630,9 +630,6 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
     [currentGoal, levelCompletion],
   )
   const localizedLanguage = language === 'en' ? 'en' : 'de'
-  const learningMapConstructionDetail = localizedLanguage === 'en'
-    ? 'This view is still being built. It shows units and learning goals instead of the outline. In Mathematics and Physics at the Gymnasium the sections of the curriculum count as units for now; a course in which every learning goal belongs to a unit shows its own units. Your other subjects are in the goal tree.'
-    : 'Diese Ansicht ist im Aufbau. Sie zeigt Einheiten und Lernziele statt der Gliederung. In Mathematik und Physik am Gymnasium gelten vorerst die Abschnitte des Lehrplans als Einheiten; ein Kurs, in dem jedes Lernziel zu einer Einheit gehört, zeigt seine eigenen Einheiten. Deine anderen Fächer findest du im Lernzielbaum.'
   const localizedLearningPlans = scopedLearningPlans?.status.language === localizedLanguage
     ? scopedLearningPlans
     : null
@@ -4484,17 +4481,6 @@ export const LearnerView: React.FC<LearnerViewProps> = ({
               <MapIcon size={18} aria-hidden="true" />
               {localizedLanguage === 'en' ? 'Learning map' : 'Lernkarte'}
             </h2>
-            {/* The detail stays available as tooltip and to assistive technology; it no longer costs a row. */}
-            <span
-              role="note"
-              data-testid="learner-map-construction-notice"
-              className="learner-learning-map-construction"
-              title={learningMapConstructionDetail}
-            >
-              <Construction size={14} aria-hidden="true" />
-              {localizedLanguage === 'en' ? 'still under construction' : 'noch Baustelle'}
-              <span className="sr-only">: {learningMapConstructionDetail}</span>
-            </span>
           </div>
           {/* The map renders its path row here: title, path and controls share one row. */}
           <div ref={setLearningMapBarSlot} className="learner-learning-map-bar" data-testid="learner-learning-map-bar" />

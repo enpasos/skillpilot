@@ -48,11 +48,13 @@ class SpaControllerTest {
     }
 
     @Test
-    void learningMapVideoLinksForwardToSpaIndex() throws Exception {
-        for (String path : new String[] {"/learning-map", "/learning-map/de", "/learning-map/en", "/learning-map/en/"}) {
-            mockMvc.perform(get(path))
-                    .andExpect(status().isOk())
-                    .andExpect(forwardedUrl("/index.html"));
+    void publicFilmLinksForwardToSpaIndex() throws Exception {
+        for (String film : new String[] {"/learning-map", "/coaching", "/presentation"}) {
+            for (String language : new String[] {"", "/de", "/en", "/en/"}) {
+                mockMvc.perform(get(film + language))
+                        .andExpect(status().isOk())
+                        .andExpect(forwardedUrl("/index.html"));
+            }
         }
     }
 

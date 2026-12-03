@@ -738,9 +738,14 @@ const applyAnchoredProjection = ({
   anchorGoal.contains = finalAnchorChildIds
   anchorGoal.compositionSubtrees = compositionSubtrees(nodes)
   if (anchorStructure && supportsCompositionLearningPlacements(view.viewFormatVersion)) {
-    anchorGoal.extendedData = { ...anchorGoal.extendedData, compositionViewFormatVersion: view.viewFormatVersion,
-      // A root structure that the anchor stands for keeps its node id for the readers of declared units (view format 1.4).
-      ...(view.viewFormatVersion === '1.4' ? { compositionViewId: view.viewId, compositionAnchorNodeId: anchorStructure.id } : {}) }
+    anchorGoal.extendedData = { ...anchorGoal.extendedData, compositionViewFormatVersion: view.viewFormatVersion }
+  }
+  if (anchorStructure) {
+    // The runtime states here, where it unwraps the single root structure, which goal stands for it: in every view
+    // format the anchor keeps the node's id and carries its authored facts as a section goal does (English label,
+    // authored first child, preparation places), so that the readers of the node's unit need not guess it.
+    anchorGoal.extendedData = { ...anchorGoal.extendedData, compositionViewId: view.viewId, compositionAnchorNodeId: anchorStructure.id,
+      ...readViewLearningUnitMetadata(view, anchorStructure) }
   }
   if (anchorStructure?.childOrder !== undefined) {
     const childIds = anchorStructure.children.filter(child => child.kind === 'structure').map(child => child.id)

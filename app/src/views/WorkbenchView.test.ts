@@ -57,4 +57,19 @@ ensure(
   'the scoped start-page decision must not silently expand into a sitemap change',
 )
 
+// The progress dashboard is a page of the local dev server: the Workbench links to it in both languages as a
+// plain link, and the dev server answers for the page and for its data.
+const workbenchSource = readFileSync(new URL('./WorkbenchView.tsx', import.meta.url), 'utf8')
+const devServerSource = readFileSync(new URL('../../vite.config.ts', import.meta.url), 'utf8')
+ensure(
+  (workbenchSource.match(/path: '\/__progress-dashboard\/',[^}]*serverPage: true/gu) ?? []).length === 2,
+  'the Workbench must list the progress dashboard in German and English as a page of the dev server',
+)
+for (const address of ['/__progress-dashboard/data.json', '/__progress-dashboard/']) {
+  ensure(
+    devServerSource.includes(`requestUrl.pathname === '${address}'`),
+    `the dev server must answer ${address}`,
+  )
+}
+
 console.log('Public and Workbench learning-goal book links passed')

@@ -285,17 +285,8 @@ try {
   await fillsWindow(page, 'desktop')
   await page.screenshot({ path: join(artifacts, '02-native-map-full-window.png') })
   assert.equal(await page.getByTestId('native-cockpit-map').getAttribute('data-map-view'), 'units')
-  // The construction-site note is a badge behind the dialog title; its detail is the tooltip, not a row of its own.
-  const notice = mapDialog(page).locator('.learner-learning-map-header [role="note"][data-testid="learner-map-construction-notice"]')
-  assert.equal(await notice.isVisible(), true)
-  assert.ok((await notice.innerText()).startsWith('noch Baustelle'), `visible construction-site badge: ${await notice.innerText()}`)
-  const noticeDetail = await notice.getAttribute('title') ?? ''
-  assert.ok(noticeDetail.includes('Einheiten und Lernziele statt der Gliederung') && noticeDetail.includes('Abschnitte des Lehrplans')
-    && noticeDetail.includes('Mathematik und Physik am Gymnasium')
-    && noticeDetail.includes('ein Kurs, in dem jedes Lernziel zu einer Einheit gehört, zeigt seine eigenen Einheiten')
-    && noticeDetail.includes('anderen Fächer findest du im Lernzielbaum'),
-  `construction-site detail: ${noticeDetail}`)
-  assert.equal(await page.locator('.lum-app [data-testid="learner-map-construction-notice"]').count(), 0, 'the map itself spends no row on the note')
+  // Every section of a view is a learning unit (3 December 2026): the map carries no construction-site note any more.
+  assert.equal(await page.getByTestId('learner-map-construction-notice').count(), 0, 'the map shows no construction-site note')
   const subjectFilter = page.getByTestId('learner-map-subject-filter')
   assert.deepEqual(await subjectFilter.getByRole('button').evaluateAll(buttons => buttons.map(button => [button.textContent, button.getAttribute('aria-pressed')])),
     [['Mathematik', 'true'], ['Physik', 'true']], 'the subject filter offers exactly the subjects present')
@@ -563,7 +554,6 @@ try {
     await m.page.keyboard.press('Enter')
     await mapDialog(m.page).waitFor()
     await scope(m.page, section.vectors)
-    await m.page.getByTestId('learner-map-construction-notice').waitFor()
     await fillsWindow(m.page, `${width}px`)
     await m.page.getByRole('button', { name: 'Diese Ebene einpassen', exact: true }).click()
     await node(m.page, id.foundation).focus()
@@ -764,13 +754,13 @@ try {
   assert.equal(await formulaNode.getAttribute('title'), 'Parabel y = x^2 zeichnen')
   assert.ok((await formulaNode.getAttribute('aria-label'))?.startsWith('Parabel y = x^2 zeichnen, '), 'the accessible name reads the title without delimiters')
 
-  stage = 'a tree without Mathematics and Physics gets a notice instead of a map'
+  stage = 'a tree without Mathematics and Physics whose view leaves a goal outside every unit gets a notice instead of a map'
   await unitPage.goto(`${origin}/scripts/fixtures/learnerUnitMapUi.html?mode=other`)
   const unavailable = unitPage.getByTestId('learner-map-subjects-unavailable')
   await unavailable.waitFor()
   const unavailableText = await unavailable.innerText()
   assert.ok(unavailableText.includes('vorerst nur für Mathematik und Physik am Gymnasium')
-    && unavailableText.includes('für Kurse, in denen jedes Lernziel zu einer Einheit gehört'), unavailableText)
+    && unavailableText.includes('für Fächer und Kurse, in denen jedes Lernziel zu einer Einheit gehört'), unavailableText)
   assert.equal(await unitPage.locator('.lum-app').count(), 0)
   await unavailable.getByRole('button', { name: 'Zum Baum wechseln', exact: true }).click()
   await unitPage.getByTestId('unit-map-returned').filter({ hasText: 'returned' }).waitFor()
