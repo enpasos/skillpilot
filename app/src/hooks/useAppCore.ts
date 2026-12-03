@@ -14,17 +14,15 @@ import { goalMatchesFilter, isWildcardFilter, splitFilterIds } from '../utils/go
 import { applyGoalPlacementProjection } from '../utils/goalPlacementProjection'
 import { getDisplayFiltersForLandscapeSelection } from '../utils/landscapeFilterOptions'
 import { normalizeTrainerLandscapeId } from '../utils/trainerLandscapeContext'
-import { normalizeLearnerProjectedEntries } from '../utils/learnerTreeProjection'
-import { placeTasksInLearnerTree, shownSectionsAbove } from '../utils/taskUnitPlacement'
-import { placeCatalogUnitsByRule, selectCatalogUnitLandscapeIds, shownCatalogClustersAbove } from '../utils/catalogUnitsByRule'
+import { placeLearnerTreeUnits, selectCatalogUnitLandscapeIds } from '../utils/catalogUnitsByRule'
 import { CANONICAL_GYMNASIUM_ROOT_ID, isRepositoryGymnasiumFramework } from '../utils/curriculumDisplay'
 import { getGoalNavigationSearch, getStoredLandscapeIdForRole, normalizeLearnerLandscapeId } from '../utils/learnerProfile'
 import {
   applyMatchedCompositionRouteGoalProjection,
   applyCompositionViewProjection,
-  applyPersonalCurriculumProjection,
   deriveRuntimeGoalPlacementFilters,
   deriveRuntimeCompositionScope,
+  isPersonalCurriculumSubjectSelected,
   selectCompositionManagedLandscapeIds,
   shouldApplyLearnerPlacementFallback,
 } from '../utils/compositionViewRuntime'
@@ -690,10 +688,13 @@ export function useAppCore({
     const rawEntriesWithMatchedCompositionView = graphSourceLandscapeEntries.filter((entry) =>
       !!effectiveMatchedCompositionViewsByLandscapeId[entry.meta.landscapeId],
     )
-    // A Gymnasium subject without a view for the learner's scope: the backend delivers its catalog, whose clusters are its
-    // units by rule. Its entry joins the learner's tree as delivered (no placement heuristics).
+    // A Gymnasium subject the learner selected without a view for the learner's scope: the backend delivers its catalog,
+    // whose clusters are its units by rule. Its entry joins the learner's tree as delivered (no placement heuristics). A
+    // subject that only supplies prerequisites stays omitted: its delivered targets join the foundations below.
     const catalogUnitLandscapeIds = role === 'learner'
-      ? selectCatalogUnitLandscapeIds(graphSourceLandscapeEntries, noViewLandscapeIds, effectiveMatchedCompositionViewsByLandscapeId)
+      ? selectCatalogUnitLandscapeIds(graphSourceLandscapeEntries, noViewLandscapeIds, effectiveMatchedCompositionViewsByLandscapeId,
+        graphSourceLandscapeEntries.map((entry) => entry.meta.landscapeId).filter((landscapeId) =>
+          isPersonalCurriculumSubjectSelected(learnerPersonalCurriculum, landscapeId, selectedLandscapeId)))
       : []
     const rawEntriesWithoutView = graphSourceLandscapeEntries.filter((entry) =>
       catalogUnitLandscapeIds.includes(entry.meta.landscapeId),
@@ -758,14 +759,12 @@ export function useAppCore({
     // shared by the goal tree, the learner map and the focus picker. The trainer above keeps the authored view. A
     // section or catalog cluster the rules leave without a goal is not shown; a focus or route on it reads as the
     // nearest shown section above.
-    const catalogUnits = placeCatalogUnitsByRule(normalizeLearnerProjectedEntries(routeProjectedEntries,
-      (entry) => catalogUnitLandscapeIds.includes(entry.meta.landscapeId)), { landscapeIds: catalogUnitLandscapeIds })
-    const placed = placeTasksInLearnerTree(applyPersonalCurriculumProjection(
-      catalogUnits.entries,
-      graphSourceLandscapeEntries,
+    const placed = placeLearnerTreeUnits(routeProjectedEntries, {
+      catalogUnitLandscapeIds,
+      learnerSourceEntries: graphSourceLandscapeEntries,
       language,
-    ), { canonicalGoals: graphSourceLandscapeEntries.flatMap((entry) => entry.goals) })
-    return { entries: placed.entries, shownSectionAbove: shownCatalogClustersAbove(catalogUnits.catalogs, shownSectionsAbove(placed)) }
+    })
+    return { entries: placed.entries, shownSectionAbove: placed.shownSectionAbove }
   }, [
     activeFilter,
     effectiveMatchedCompositionViewsByLandscapeId,
@@ -776,6 +775,7 @@ export function useAppCore({
     language,
     role,
     runtimeCatalogState,
+    selectedLandscapeId,
     stableCompositionRequests,
   ])
   const projectedLandscapeEntries = learnerTree.entries

@@ -36,9 +36,13 @@
  */
 import type { UiGoal } from '../goalTypes'
 import { isOrientationGoal } from '../goalTypes'
+import type { LandscapeEntry } from '../hooks/useLandscapes'
 import { declaresCatalogLearningUnits } from './catalogLearningUnits'
+import { applyPersonalCurriculumProjection } from './compositionViewRuntime'
 import { projectViewLearningUnits, type ViewUnitProjection } from './compositionViewUnits'
 import { CANONICAL_GYMNASIUM_ROOT_ID, isRepositoryGymnasiumFramework } from './curriculumDisplay'
+import { normalizeLearnerProjectedEntries } from './learnerTreeProjection'
+import { placeTasksInLearnerTree, shownSectionsAbove } from './taskUnitPlacement'
 
 /** The view ID of the units by rule of one catalog: `catalog-units:<landscapeId>`. */
 export const CATALOG_UNITS_VIEW_PREFIX = 'catalog-units:'
@@ -287,13 +291,47 @@ export function projectCatalogUnits(goals: ReadonlyMap<string, UiGoal>, landscap
 }
 
 /**
- * The landscapes the Cockpit gives the learner without a view, the input of the rule: the view lookup answered "no
- * view" (HTTP 204) for them, no view matched, and the rule applies (a Gymnasium subject without units of its own).
- * While the lookup loads or after it failed none qualifies: such a landscape stays omitted (fail-closed).
+ * The landscapes the Cockpit gives the learner without a view, the input of the rule: the learner selected the subject
+ * (`selectedSubjectIds`: the curriculum itself or a subject the Personal Curriculum marks `selected`, as the backend reads
+ * a view candidate), the view lookup answered "no view" (HTTP 204) for it, no view matched, and the rule applies (a
+ * Gymnasium subject without units of its own). A subject that only supplies prerequisites of a selected one gets no
+ * units: the backend brings in those prerequisites alone, and the Personal Curriculum projection shows them among the
+ * foundations it cannot place. While the lookup loads or after it failed none qualifies: such a landscape stays omitted
+ * (fail-closed).
  */
 export function selectCatalogUnitLandscapeIds(entries: readonly { meta: CatalogMeta }[], noViewLandscapeIds: Iterable<string>,
-  matchedViewsByLandscapeId: Readonly<Record<string, unknown>>): string[] {
+  matchedViewsByLandscapeId: Readonly<Record<string, unknown>>, selectedSubjectIds: Iterable<string>): string[] {
   const noView = new Set(noViewLandscapeIds)
+  const selected = new Set(selectedSubjectIds)
   return entries.map(entry => entry.meta).filter(meta => typeof meta.landscapeId === 'string' && noView.has(meta.landscapeId)
-    && !matchedViewsByLandscapeId[meta.landscapeId] && catalogUnitsApply(meta)).map(meta => meta.landscapeId as string)
+    && selected.has(meta.landscapeId) && !matchedViewsByLandscapeId[meta.landscapeId] && catalogUnitsApply(meta))
+    .map(meta => meta.landscapeId as string)
+}
+
+/** The learner's tree after the last steps of the Cockpit (`placeLearnerTreeUnits`). */
+export interface LearnerTreeUnits<T> {
+  entries: T[]
+  /** Per section or cluster the Cockpit does not show, the nearest shown one above (null: none). */
+  shownSectionAbove: Map<string, string | null>
+  /** What rules 1 and 2 did with each catalog delivered without a view. */
+  catalogs: Map<string, CatalogUnitsResult>
+}
+
+/**
+ * The last steps of the learner's tree in the Cockpit (`useAppCore`), after the views and the route: each catalog
+ * delivered without a view keeps one place for every goal and cluster and takes its clusters as units (rules 1 and 2;
+ * legacy phase hints never prune it, the Cockpit reads the tree the backend reads), the Personal Curriculum projection
+ * places the backend's targets (what it cannot place goes to its presentation folder of foundations), and a task belongs
+ * to the unit of what it examines (rule 3). One function, so that the goal tree, the learner map, the focus picker and
+ * the checks read the same tree.
+ */
+export function placeLearnerTreeUnits(entries: LandscapeEntry[], options: { catalogUnitLandscapeIds: readonly string[]
+  learnerSourceEntries: LandscapeEntry[]; language: string }): LearnerTreeUnits<LandscapeEntry> {
+  const { catalogUnitLandscapeIds, learnerSourceEntries, language } = options
+  const catalogUnits = placeCatalogUnitsByRule(normalizeLearnerProjectedEntries(entries,
+    entry => catalogUnitLandscapeIds.includes(entry.meta.landscapeId)), { landscapeIds: catalogUnitLandscapeIds })
+  const placed = placeTasksInLearnerTree(applyPersonalCurriculumProjection(catalogUnits.entries, learnerSourceEntries, language),
+    { canonicalGoals: learnerSourceEntries.flatMap(entry => entry.goals) })
+  return { entries: placed.entries, catalogs: catalogUnits.catalogs,
+    shownSectionAbove: shownCatalogClustersAbove(catalogUnits.catalogs, shownSectionsAbove(placed)) }
 }
