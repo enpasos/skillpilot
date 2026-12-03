@@ -132,6 +132,10 @@ for (const [id, kind] of expectedKinds) {
   }
 }
 const heGkFiles = new Set(['de-he-sekii-gk.view.json', 'de-he-gk.view.json', 'de-he-gk-g8.view.json', 'de-he-gk-g9.view.json'])
+// H1 (2026-12-03, point 6): only the inverse-function task is now
+// also a regular Hessian LK offer, because Q2.1 explicitly covers it.
+const heLkFiles = new Set(['de-he-sekii-lk.view.json', 'de-he-lk.view.json', 'de-he-lk-g8.view.json', 'de-he-lk-g9.view.json'])
+const inverseTask = '1429363f-628f-4f42-80e5-8a9a935147cc'
 const ancestorClosure = (start: string) => {
   const visited = new Set<string>()
   const visit = (id: string) => {
@@ -229,13 +233,19 @@ const viewDir = 'curricula/DE/Gymnasium/composition-views/mathematik'
 const memory = readFileSync(resolve(repoRoot, 'curricula/DE/Gymnasium/quality/memory-card-review/canonical-math-full.review.jsonl'), 'utf8')
   .trim().split('\n').map((line) => JSON.parse(line) as { goalId: string, status: string, memoryGoalIds?: string[] })
 let checkedHe = 0
+let checkedHeLk = 0
 let checkedOther = 0
 for (const name of readdirSync(resolve(repoRoot, viewDir)).filter((name) => name.endsWith('.view.json'))) {
   const view = normalizeCompositionView(readJson(`${viewDir}/${name}`))
   const { targetGoalIds, prerequisiteOnlyGoalIds } = collectCompositionProjectionRoleGoalIds(view.rootNodes, goalById)
   if (!heGkFiles.has(name)) {
-    for (const id of tasks) assert(!targetGoalIds.has(id), `${name}: HE-only assessment leaked into another existing view`)
-    checkedOther += 1
+    const inverseOffered = heLkFiles.has(name)
+    for (const id of tasks) {
+      assert.equal(targetGoalIds.has(id), inverseOffered && id === inverseTask,
+        `${name}: unexpected assessment offer for ${id}`)
+    }
+    if (inverseOffered) checkedHeLk += 1
+    else checkedOther += 1
     continue
   }
   checkedHe += 1
@@ -290,4 +300,6 @@ for (const name of readdirSync(resolve(repoRoot, viewDir)).filter((name) => name
   }
 }
 assert.equal(checkedHe, 4)
-console.log(`HE Q2.1 regression passed: ${checkedHe} GK views, 10 shared goals, 3 local assessments; ${checkedOther} other views exclude the new HE assessments; native requires-derived/child-union applicability, current caches, memory visibility and removed prerequisite coupling checked.`)
+assert.equal(checkedHeLk, 4)
+assert.equal(checkedOther, 92)
+console.log(`HE Q2.1 regression passed: ${checkedHe} GK views, 10 shared goals, 3 local assessments; ${checkedHeLk} LK views offer the inverse-function task only; ${checkedOther} other views exclude the HE assessments; native requires-derived/child-union applicability, current caches, memory visibility and removed prerequisite coupling checked.`)
