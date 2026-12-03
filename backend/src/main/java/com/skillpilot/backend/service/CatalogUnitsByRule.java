@@ -163,6 +163,84 @@ final class CatalogUnitsByRule {
     }
 
     /**
+     * The learner's catalog trees after rules 2 and 3 (the views by rule as the task rule placed them), as the focus,
+     * plan and offer readers of the runtime need them: the one parent of every node, the nodes below every cluster, and
+     * the subject of each tree. A catalog's {@code contains} can place a goal or cluster more than once; these trees
+     * place it once, so the containment of a cluster is read here, not in {@code contains}, wherever the learner gets
+     * the catalog (review of package C, 3 December 2026).
+     */
+    record Trees(Map<String, String> parents, Map<String, List<String>> children, Map<String, String> landscapes) {
+        static final Trees EMPTY = new Trees(Map.of(), Map.of(), Map.of());
+
+        /** The trees of these views by rule, each walked once from its root nodes; a node is read in its first place. */
+        static Trees of(java.util.Collection<Map<String, Object>> views) {
+            if (views == null || views.isEmpty()) return EMPTY;
+            var parents = new HashMap<String, String>();
+            var children = new HashMap<String, List<String>>();
+            var landscapes = new HashMap<String, String>();
+            for (Map<String, Object> view : views) {
+                if (!(view.get("landscapeId") instanceof String landscape)) continue;
+                index(view.get("rootNodes"), null, landscape, parents, children, landscapes);
+            }
+            return children.isEmpty() ? EMPTY : new Trees(Map.copyOf(parents), Map.copyOf(children), Map.copyOf(landscapes));
+        }
+
+        @SuppressWarnings("unchecked")
+        private static void index(Object nodes, String parent, String landscape, Map<String, String> parents,
+                Map<String, List<String>> children, Map<String, String> landscapes) {
+            if (!(nodes instanceof List<?> list)) return;
+            var below = parent == null ? null : new ArrayList<String>();
+            for (Object raw : list) {
+                if (!(raw instanceof Map<?, ?> node)) continue;
+                Object id = "structure".equals(node.get("kind")) ? node.get("id") : node.get("goalId");
+                if (!(id instanceof String nodeId) || landscapes.putIfAbsent(nodeId, landscape) != null) continue;
+                if (parent != null) {
+                    parents.put(nodeId, parent);
+                    below.add(nodeId);
+                }
+                if ("structure".equals(node.get("kind"))) {
+                    children.put(nodeId, List.of());
+                    index(((Map<String, Object>) node).get("children"), nodeId, landscape, parents, children, landscapes);
+                }
+            }
+            if (parent != null) children.put(parent, List.copyOf(below));
+        }
+
+        boolean isEmpty() {
+            return children.isEmpty();
+        }
+
+        /** Whether the ID is a cluster of one of the learner's catalog trees. */
+        boolean cluster(String id) {
+            return id != null && children.containsKey(id);
+        }
+
+        /** The subject of the tree that holds the node, or null. */
+        String landscape(String id) {
+            return id == null ? null : landscapes.get(id);
+        }
+
+        /** The clusters above the node in the learner's tree, the nearest first. */
+        List<String> ancestors(String id) {
+            var result = new ArrayList<String>();
+            var seen = new HashSet<String>();
+            for (String at = id == null ? null : parents.get(id); at != null && seen.add(at); at = parents.get(at)) result.add(at);
+            return result;
+        }
+
+        /** The nodes below a cluster in the learner's tree. */
+        Set<String> descendants(String id) {
+            var result = new LinkedHashSet<String>();
+            var pending = new ArrayList<>(children.getOrDefault(id, List.of()));
+            while (!pending.isEmpty()) {
+                String next = pending.removeLast();
+                if (result.add(next)) pending.addAll(children.getOrDefault(next, List.of()));
+            }
+            return result;
+        }
+    }
+
+    /**
      * Rules 1 and 2 on the learner's delivered goals of one catalog: {@code delivered} holds the goals the learner gets
      * (other goals and their places are not part of the tree), {@code isTarget} names the regular targets among them.
      * The roots are the delivered goals tagged {@code root}; a node's children are its delivered {@code contains}.
