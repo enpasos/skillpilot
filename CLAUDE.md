@@ -464,9 +464,13 @@ configuration `catalog:<subject>` per subject; the findings report has schema
 version 3 (`catalogs`, `staysExaminingNothing`). The backend half is built:
 `CatalogUnitsByRule` writes the catalog as a view by rule that
 `DeclaredCourseUnits` and `TaskUnitPlacement` read (focus, navigation, plans,
-card scope, coach), and app and backend count the same in every subject (934
-units, of 1,059 tasks 32 stay, 197 close the unit above, 802 move, 28 examine
-nothing). Fixture: `contracts/composition-view/v1.4/examples/catalog-units`,
+card scope, coach; a cluster's containment is read in that tree, so a cluster
+left without a goal selects nothing new, is never offered and a stored focus
+on it reads as the nearest shown cluster above; the opening is the unit's own
+first-child orientation goal), and app and backend count the same in every
+subject (934 units, of 1,059 tasks 32 stay, 197 close the unit above, 802
+move, 28 examine nothing). Fixture:
+`contracts/composition-view/v1.4/examples/catalog-units`,
 asserted by both. See the decision at the top of `AGENTS.md`.
 
 **Course units on their catalog cluster (Product Owner, 1 December 2026).**
