@@ -158,8 +158,12 @@ final class CatalogUnitsByRule {
         return result;
     }
 
-    /** One catalog under rules 1 and 2: the view by rule, the one-place tree and the units the section rule reads. */
-    record Catalog(String landscapeId, Map<String, Object> view, OnePlace tree, List<CompositionViewUnits.Unit> units) {
+    /** One catalog under rules 1 and 2: the view by rule and the one-place tree. */
+    record Catalog(String landscapeId, Map<String, Object> view, OnePlace tree) {
+        /** The units the section rule reads in this view before the task rule; the runtime reads the placed view once. */
+        List<CompositionViewUnits.Unit> units() {
+            return CompositionViewUnits.units(view);
+        }
     }
 
     /**
@@ -274,7 +278,7 @@ final class CatalogUnitsByRule {
         view.put("viewId", viewId);
         view.put("landscapeId", landscape.getLandscapeId());
         view.put("rootNodes", rootNodes);
-        return new Catalog(landscape.getLandscapeId(), view, tree, CompositionViewUnits.units(view));
+        return new Catalog(landscape.getLandscapeId(), view, tree);
     }
 
     /** A node of the view by rule: a goal with delivered children or a cluster is a structure, any other goal an entry. */

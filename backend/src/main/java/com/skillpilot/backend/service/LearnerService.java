@@ -10211,9 +10211,16 @@ public class LearnerService {
         }
 
         Set<String> focus = new LinkedHashSet<>(resolveRuntimeProjectedFocusIds(learner, projection));
-        List<List<CompositionViewService.CompositionStructureResolution>> paths = compositionViewService == null
+        List<List<CompositionViewService.CompositionStructureResolution>> paths = new ArrayList<>(compositionViewService == null
                 ? List.of()
-                : projection.compositionViewIds().stream().flatMap(viewId -> projectedFocusPaths(viewId, activeId, projection).stream()).toList();
+                : projection.compositionViewIds().stream().flatMap(viewId -> projectedFocusPaths(viewId, activeId, projection).stream()).toList());
+        // A goal of a catalog delivered without a view: its path of catalog units, read as the sections of that catalog's
+        // view by rule (review of package C, 3 December 2026).
+        List<DeclaredCourseUnits.Unit> catalogPath = projection.declaredUnits().path(activeId);
+        if (!catalogPath.isEmpty() && projection.catalogUnitLandscapeIds().contains(catalogPath.getFirst().landscapeId())) {
+            paths.add(catalogPath.stream().map(unit -> new CompositionViewService.CompositionStructureResolution(unit.focusId(),
+                    CatalogUnitsByRule.viewId(unit.landscapeId()), unit.scopeId(), unit.label(), List.of(), unit.labelEn())).toList());
+        }
         return buildCoachUnitContext(learner, goal, phase, projection, focus, paths,
                 publishedFrontierIds, includeActivities, landscapeService.getLandscapeIdForGoal(activeId), language);
     }
@@ -13749,13 +13756,17 @@ public class LearnerService {
         taskPlacements.putAll(placeTasks(catalogTrees, projection.structuralGoals(), projection.visibleGoals(), placedCatalogTrees));
         // A foundation restored by prerequisite closure belongs to its unit and releases its cards there.
         // Units of a course's own placement layer, and units declared on the nodes of the learner's filtered views (1.4).
+        // An atomic entry of a catalog view by rule is an atom of its unit when it is a regular target and no preparation,
+        // as projectedAtomicTargetIds reads it, without a scan of the target set per atom.
+        Set<String> regularTargets = projection.regularTargetGoalIds();
         DeclaredCourseUnits declared = DeclaredCourseUnits.build(runtimeLandscapes, projection.visibleGoals(),
                 projection.targetGoalIds(), id -> compositionViewService != null
                         && (compositionViewService.isAuthoritativeForLandscape(id) || compositionViewService.hasRepositoryViews(id)),
                 id -> projectedAtomicTargetIds(List.of(id), projection), projection.learnerViews().values(),
                 unitLearningMaterialService == null ? null : (landscape, view, node) -> unitLearningMaterialService
                         .find(landscape, view, node).map(UnitLearningMaterialService.Material::orientationGoalId).orElse(null),
-                List.copyOf(placedCatalogTrees.values()));
+                List.copyOf(placedCatalogTrees.values()),
+                id -> regularTargets.contains(id) && !projection.prerequisiteOnlyGoalIds().contains(id));
         if (declared == DeclaredCourseUnits.EMPTY && taskPlacements.size() == projection.taskPlacements().size()
                 && placedCatalogTrees.isEmpty()) return projection;
         return new GoalProjection(projection.visibleGoals(), projection.targetGoalIds(), projection.prerequisiteOnlyGoalIds(),
@@ -13951,7 +13962,16 @@ public class LearnerService {
         }
         boolean authoritativeCurriculum = compositionViewService.isAuthoritativeForLandscape(curriculumId);
         if ((config == null || config.isEmpty()) && !authoritativeCurriculum) {
-            return identityGoalProjection(allGoals, structuralGoals);
+            GoalProjection identity = identityGoalProjection(allGoals, structuralGoals);
+            // A Gymnasium subject chosen directly with Land and stage unset has no view either (the Cockpit's lookup
+            // answers 204): its catalog clusters are its units, as for a subject of the overview (review of package C).
+            boolean catalogUnits = closure.stream().anyMatch(landscape -> landscape != null
+                    && curriculumId.equals(landscape.getLandscapeId()) && CatalogUnitsByRule.applies(landscape));
+            return !catalogUnits ? identity : new GoalProjection(identity.visibleGoals(), identity.targetGoalIds(),
+                    identity.prerequisiteOnlyGoalIds(), identity.structuralGoals(), identity.compositionViewIds(),
+                    identity.presentationRootGoalIds(), identity.compositionViewApplied(), identity.learningScope(),
+                    identity.canonicalPrerequisiteGoals(), DeclaredCourseUnits.EMPTY, Map.of(), Set.of(), Set.of(), null,
+                    Map.of(), Map.of(), Set.of(curriculumId), CatalogUnitsByRule.Trees.EMPTY);
         }
         Map<String, Map<String, Object>> effectiveConfig =
                 config == null ? Collections.emptyMap() : config;

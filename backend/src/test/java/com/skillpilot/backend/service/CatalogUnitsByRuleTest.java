@@ -157,8 +157,10 @@ class CatalogUnitsByRuleTest {
             assertThat(read.legacyScopeId()).isEqualTo(id);
             assertThat(read.label()).isEqualTo(unit.get("label"));
             assertThat(read.labelEn()).isEqualTo(unit.get("labelEn"));
-            // A unit by rule opens through nothing of its own; the ordinary orientation rule offers its first goal.
-            assertThat(read.openingId()).isNull();
+            // A unit by rule opens through its own orientation goal as first child, as the app reads it (review of
+            // package C, 3 December 2026); a unit without one is valid.
+            assertThat(read.openingId()).as("opening of %s", unit.get("id"))
+                    .isEqualTo(unit.get("opening") == null ? null : goals.get((String) unit.get("opening")));
             assertThat(read.atoms()).extracting(keyOf::get).containsExactlyInAnyOrderElementsOf(totals.get((String) unit.get("id")));
             for (String own : (List<String>) unit.get("ownGoals")) {
                 List<String> chain = new ArrayList<>();
@@ -401,6 +403,39 @@ class CatalogUnitsByRuleTest {
             else pending.addAll(goal.getContains().reversed());
         }
         return result;
+    }
+
+    /**
+     * Review of package C (3 December 2026), point P1: the runtime reads the atoms of a catalog's units by direct
+     * membership of their atomic entries and no longer resolves each entry through the learner's projection
+     * ({@code LearnerService.projectedAtomicTargetIds}, two scans of the regular targets per call). Mathematics, the
+     * largest catalog, with every goal delivered and a target; the projection function counts its calls.
+     */
+    @Test
+    void theUnitsOfACatalogReadTheirAtomicEntriesWithoutTheProjection() throws Exception {
+        SkillLandscape mathematics = json.readValue(
+                Path.of("../curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json").toFile(), SkillLandscape.class);
+        Map<String, LearningGoal> delivered = delivered(mathematics);
+        var catalog = CatalogUnitsByRule.project(mathematics, delivered, id -> true);
+        var placement = TaskUnitPlacement.apply(catalog.view(), TaskUnitPlacement.Catalog.of(delivered), delivered::containsKey, null);
+        var calls = new java.util.concurrent.atomic.AtomicInteger();
+        java.util.function.Function<String, Set<String>> projected = id -> {
+            calls.incrementAndGet();
+            return LearnerService.isAtomicGoal(delivered.get(id)) ? Set.of(id) : Set.of();
+        };
+        var declared = DeclaredCourseUnits.build(List.of(), delivered, delivered.keySet(), id -> true, projected, List.of(), null,
+                List.of(placement.view()));
+        List<String> entries = CompositionViewUnits.units(placement.view()).stream().flatMap(unit -> unit.targetGoalIds().stream()).toList();
+        long atomic = entries.stream().filter(id -> LearnerService.isAtomicGoal(delivered.get(id))).count();
+        System.out.println("CatalogUnitsByRule P1: Mathematics " + declared.units().size() + " units, " + entries.size()
+                + " target entries (" + atomic + " atomic): projection calls before = " + entries.size() + " (" + 2 * entries.size()
+                + " scans of the regular targets), after = " + calls.get());
+        assertThat(declared.units()).isNotEmpty();
+        assertThat(calls.get()).as("projection calls").isEqualTo(entries.size() - (int) atomic);
+        // Every atomic entry is still an atom of its unit.
+        Set<String> atoms = new LinkedHashSet<>();
+        declared.units().forEach(unit -> atoms.addAll(unit.atoms()));
+        assertThat(atoms).containsAll(entries.stream().filter(id -> LearnerService.isAtomicGoal(delivered.get(id))).toList());
     }
 
     private Map<String, Object> expected() throws Exception {

@@ -335,6 +335,64 @@ class ClaudeV1CatalogUnitReviewFindingsIntegrationTest {
         assertThat(context.path("cardStep").path("dueCards").asInt()).isZero();
     }
 
+    /** P2: English in Hesse, upper stage: the coach names the catalog path of the active goal, here the subject root. */
+    @Test
+    void p2TheCoachNamesTheCatalogPathOfTheActiveGoal() throws Exception {
+        createLearner(ENGLISH, "DE-HE", "SekII", null, Map.of());
+        newChat();
+        JsonNode context = activate(context(), ENGLISH_OPENING);
+        JsonNode paths = context.path("activeGoalContext").path("unitPaths");
+        System.out.println("P2: activeGoalContext " + context.path("activeGoalContext"));
+        assertThat(paths.isArray() && !paths.isEmpty()).as("unitPaths of %s", context.path("activeGoalContext")).isTrue();
+        Map<String, LearningGoal> visible = invoke(projection(), "visibleGoals");
+        assertThat(paths.get(0).toString()).contains(visible.get(ENGLISH_ROOT).getTitle());
+    }
+
+    /**
+     * P3: Physics in Hesse, upper stage, no course. The unit's own first-child orientation goal is its opening, as in the
+     * app, and guided entry starts there although a learning material binds that goal in another view.
+     */
+    @Test
+    void p3ACatalogUnitOpensThroughItsFirstChildOrientationGoal() throws Exception {
+        createLearner(PHYSICS, "DE-HE", "SekII", null, Map.of());
+        Object declared = invoke(projection(), "declaredUnits");
+        Object unit = ReflectionTestUtils.invokeMethod(declared, "focus", PHYSICS_CURVE_UNIT);
+        assertThat(unit).isNotNull();
+        Set<String> atoms = invoke(unit, "atoms");
+        String opening = invoke(unit, "openingId");
+        System.out.println("P3: unit " + PHYSICS_CURVE_UNIT + " atoms " + atoms + ", opening " + opening);
+        assertThat(opening).isEqualTo(PHYSICS_CURVE_OPENING);
+        credit(atoms);
+        learnerService.setPlannedGoals(learnerId, Set.of(PHYSICS_CURVE_UNIT));
+        newChat();
+        List<String> frontier = frontierIds(context());
+        System.out.println("P3: frontier " + frontier);
+        assertThat(frontier.stream().filter(atoms::contains).toList()).containsExactly(PHYSICS_CURVE_OPENING);
+    }
+
+    /** P4: English chosen directly with Land and stage unset: the subject's catalog clusters are its units. */
+    @Test
+    void p4ASubjectChosenDirectlyWithoutLandAndStageTakesItsCatalogUnits() throws Exception {
+        learnerId = "catalog-review-" + UUID.randomUUID();
+        Learner learner = new Learner();
+        learner.setSkillpilotId(learnerId);
+        learner.setSelectedCurriculum(ENGLISH);
+        learner.setAutoPilot(false);
+        learner.setStrictMode(true);
+        learner.setLearningStrategy("SEQUENTIAL");
+        learners.saveAndFlush(learner);
+        Object projection = projection();
+        Set<String> catalogs = invoke(projection, "catalogUnitLandscapeIds");
+        Set<String> views = invoke(projection, "compositionViewIds");
+        Object declared = invoke(projection, "declaredUnits");
+        Object root = ReflectionTestUtils.invokeMethod(declared, "focus", ENGLISH_ROOT);
+        Map<String, LearningGoal> visible = invoke(projection, "visibleGoals");
+        System.out.println("P4: views " + views + ", catalogs " + catalogs + ", root unit " + (root != null) + ", visible "
+                + visible.size() + ", frontier " + learnerService.getLearnerState(learnerId).frontier().size());
+        assertThat(catalogs).containsExactly(ENGLISH);
+        assertThat(root).isNotNull();
+    }
+
     /** A coach read still shows the task in progress; a Cockpit read leaves the active goal and the revision unchanged. */
     private void assertInProgressSurvivesReads(String task, String storedFocus) throws Exception {
         long revision = revision();
