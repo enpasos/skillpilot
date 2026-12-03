@@ -24,6 +24,8 @@ const subjectMaturities = [
   ['Wirtschaftswissenschaften', 'M7'],
 ] as const
 
+const systemFormula = String.raw`A\mathbf{x} = \mathbf{b}`
+
 const curriculaPayload = {
   defaultCurriculumId: CANONICAL_GYMNASIUM_ROOT_ID,
   lastUpdatedAt: '2026-08-15T00:00:00Z',
@@ -31,6 +33,7 @@ const curriculaPayload = {
     curriculumId: CANONICAL_GYMNASIUM_ROOT_ID,
     title: 'Gymnasium (DE)',
     description: 'Gemeinsamer Einstiegspunkt für das Gymnasium in Deutschland.',
+    descriptionEn: 'Overview for secondary school.',
     country: 'DE',
     region: 'DE',
     subject: '',
@@ -62,6 +65,12 @@ const curriculaPayload = {
       issuesCount: 90123,
       pullRequestsCount: 80456,
     }],
+  }, {
+    curriculumId: 'fixture-linear-algebra', title: 'Lineare Algebra', titleEn: 'Linear Algebra',
+    description: `Du löst Systeme $${systemFormula}$. Du stellst Gleichungssysteme als Matrix dar und deutest ihre Lösungsmenge geometrisch. Danach untersuchst du den Spaltenraum und den Nullraum, wählst eine Basis und bestimmst die Dimension. Zum Schluss prüfst du die Zerlegung $A = LU$ anhand von Beispielen. Es folgen Aufgaben zu Eigenwerten.`,
+    descriptionEn: `You solve systems $${systemFormula}$. You write a system of equations as a matrix and interpret the geometry of its solutions. You then explore the column space and the null space, choose a basis and determine the dimension. Finally, you check the factorization $A = LU$ against worked examples. Exercises on eigenvalues follow.`,
+    totalAtomicGoals: 189, totalMastered: 0,
+    champions: [{ id: 'algebra-champion', curriculumId: 'fixture-linear-algebra', githubId: 'algebra', masteredCount: 0, totalTopicGoals: 1 }],
   }],
 }
 
@@ -80,6 +89,41 @@ const configurePage = async (page: Page, theme = 'light', language = 'de') => {
   await page.route('**/api/ui/curricula/champions/me', (route) => route.fulfill({ status: 401, json: {} }))
   await page.route('**/api/ui/curricula/*/topics', (route) => route.fulfill({ json: [] }))
   await page.route('**/api/ui/curricula', (route) => route.fulfill({ json: curriculaPayload }))
+}
+
+const checkCourseDescriptions = async (page: Page, language: 'de' | 'en') => {
+  const [start, end, more, less] = language === 'de'
+    ? ['Du löst Systeme', 'Es folgen Aufgaben zu Eigenwerten.', 'Mehr anzeigen', 'Weniger anzeigen']
+    : ['You solve systems', 'Exercises on eigenvalues follow.', 'Show more', 'Show less']
+  const overview = curriculaPayload.curricula[0]
+  const descriptions = page.getByTestId('curriculum-description')
+  const brief = page.getByTestId('curriculum-quality-overview-card').getByTestId('curriculum-description')
+  assert(await brief.innerText() === (language === 'de' ? overview.description : overview.descriptionEn) && await brief.getByRole('button').count() === 0,
+    `the short ${language} course description is complete without a toggle`)
+
+  const description = descriptions.filter({ hasText: start })
+  const expand = description.getByRole('button', { name: more, exact: true })
+  const collapse = description.getByRole('button', { name: less, exact: true })
+  assert(await expand.getAttribute('aria-expanded') === 'false' && !(await description.innerText()).includes(end),
+    `the long ${language} description starts with a preview omitting its last sentence`)
+  const formula = description.locator('.katex').filter({ has: page.locator('annotation', { hasText: systemFormula }) })
+  assert(await formula.locator('.katex-html').isVisible(), `the ${language} preview renders the inline equation`)
+  const boldVariables = await formula.locator('mi[mathvariant="bold"]').allTextContents()
+  assert(boldVariables.join(',') === 'x,b', `the ${language} equation renders x and b as bold vectors`)
+  assert(!(await description.innerText()).includes('$'), `the ${language} preview does not leak math delimiters`)
+  const preview = await description.boundingBox()
+  await expand.click()
+  assert(await collapse.getAttribute('aria-expanded') === 'true', `the long ${language} description expands`)
+  assert((await description.innerText()).includes(end), `the last ${language} sentence is available in full`)
+  const factorization = description.locator('.katex').filter({ has: page.locator('annotation', { hasText: 'A = LU' }) })
+  assert(await factorization.locator('.katex-html').isVisible(), `the full ${language} description typesets the later factorization`)
+  const full = await description.boundingBox()
+  assert(preview && full && full.height > preview.height, `expanding the ${language} description reveals more lines`)
+  assert(await page.evaluate(() => document.documentElement.scrollWidth === document.documentElement.clientWidth),
+    `the expanded ${language} course description fits the mobile viewport`)
+  await collapse.click()
+  assert(await expand.getAttribute('aria-expanded') === 'false' && !(await description.innerText()).includes(end),
+    `collapsing the ${language} course description restores the short preview`)
 }
 
 const loadFailureCases: { name: string; respond: (route: Route) => Promise<void> }[] = [
@@ -366,6 +410,8 @@ try {
       )
     }
 
+    if (expected.width === 320 && expected.theme === 'light') await checkCourseDescriptions(page, 'de')
+
     if (expected.width === 1024) {
       assert(await page.getByRole('button', { name: 'Mit GitHub verbinden', exact: true }).isVisible(), 'the Champion roles keep their GitHub connection, visible without opening anything')
       await page.getByRole('button', { name: 'EN', exact: true }).click()
@@ -378,6 +424,8 @@ try {
       assert(await feedback.getByRole('link', { name: 'Mathematics: Open learning goals', exact: true }).getAttribute('href') === goalBookRoute('de-gym-mathematik-bundesweit'), 'English feedback uses the same actual mathematics book')
       assert(await feedback.getByRole('link', { name: 'Economics: Open learning goals', exact: true }).getAttribute('href') === goalBookRoute('de-gym-wirtschaftswissenschaften-bundesweit'), 'English feedback opens the registered Economics book')
       assert(await feedback.getByRole('link', { name: 'Linear Algebra: Open learning goals', exact: true }).getAttribute('href') === goalBookRoute('us-linear-algebra-mit-1806-aligned'), 'English feedback opens the English edition of Linear Algebra')
+      await page.setViewportSize({ width: 320, height: 900 })
+      await checkCourseDescriptions(page, 'en')
     }
 
     await page.close()
