@@ -211,7 +211,9 @@ class Plan(unittest.TestCase):
         for task in tasks:
             self.assertIn(task["subject"], plan["subjects"])
             self.assertLessEqual(set(task["kinds"]), set(plan["kinds"]))
-        self.assertIn("/*DATA*/null", dashboard.PAGE.read_text(encoding="utf-8"))
+        page = dashboard.PAGE.read_text(encoding="utf-8")
+        self.assertIn("/*DATA*/null", page)
+        self.assertIn("fetch('data.json'", page)  # relative: the application serves the page below its own address
 
 
 if __name__ == "__main__":

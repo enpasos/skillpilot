@@ -4,6 +4,10 @@
 
     python3 scripts/progress_dashboard.py            # measure main and serve http://127.0.0.1:8770
     python3 scripts/progress_dashboard.py --once     # write tmp/progress-dashboard/index.html and stop
+    python3 scripts/progress_dashboard.py --json     # measure once and print the data
+
+The locally started application lists the dashboard in its Workbench (`/workbench`): its dev server
+(`npm --prefix app run dev`) serves the page at `/__progress-dashboard/` and measures with `--json`.
 
 Nothing is ticked by hand. Every number is counted in the files of a commit of main: views, catalogs, card
 decks, image ledgers and source mappings. The same counts run over the past commits, so the pace is known from
@@ -639,7 +643,7 @@ def serve(arguments):
 
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
-            if self.path == "/data.json":
+            if self.path == "/data.json":  # the page asks for it relative to its own address
                 body, kind = json.dumps({"data": state["data"], "error": state["error"]}), "application/json"
             elif self.path == "/":
                 body, kind = page(state["data"]), "text/html; charset=utf-8"
@@ -666,18 +670,23 @@ def serve(arguments):
 def main():
     parser = argparse.ArgumentParser(description="Local progress dashboard with a measured ETA.")
     parser.add_argument("--once", action="store_true", help="write the page to tmp/progress-dashboard and stop")
+    parser.add_argument("--json", action="store_true", help="measure once and print what the page reads as JSON")
     parser.add_argument("--no-fetch", action="store_true", help="use the main that is already here")
     parser.add_argument("--port", type=int, default=8770)
     parser.add_argument("--minutes", type=float, default=5, help="time between two measurements")
     parser.add_argument("--remote", default=REMOTE, help="where main is fetched from")
     arguments = parser.parse_args()
-    if not arguments.once:
+    if not (arguments.once or arguments.json):
         return serve(arguments)
+    answer, sys.stdout = sys.stdout, sys.stderr  # progress messages must not mix with the data
     fetched = None if arguments.no_fetch else fetch(arguments.remote)
     ensure_reference()
     data = report(json.loads(PLAN.read_text(encoding="utf-8")), fetched)
+    if arguments.json:
+        json.dump({"data": data, "error": None}, answer, ensure_ascii=False)
+        return
     (OUTPUT / "index.html").write_text(page(data), encoding="utf-8")
-    print(f"Written: {OUTPUT / 'index.html'}")
+    print(f"Written: {OUTPUT / 'index.html'}", file=answer)
 
 
 if __name__ == "__main__":

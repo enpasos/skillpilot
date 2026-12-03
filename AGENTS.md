@@ -31,7 +31,9 @@ new form (the level of the linear algebra course).
 - **A local dashboard instead of estimates in days.** It shows the tasks, ticks
   them off and estimates their end from progress per time.
   `python3 scripts/progress_dashboard.py` serves it at
-  `http://127.0.0.1:8770`. Every number is counted in the files of a commit of
+  `http://127.0.0.1:8770`, and the locally started application lists it in its
+  Workbench (`/workbench`): the dev server serves the same page at
+  `/__progress-dashboard/` and starts the measurement itself. Every number is counted in the files of a commit of
   `main`, also for the past commits; nothing is entered or ticked by hand.
   Order and scope of the work are in
   `scripts/config/progress-dashboard-plan.json`, in the three phases he set

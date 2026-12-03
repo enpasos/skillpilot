@@ -214,7 +214,8 @@ at the top of `AGENTS.md`.
 Mathematics and Physics (Hesse, then all Länder with the canonical form) follow
 Chemistry, Biology and Economics. Instead of estimates in days he reads the
 local dashboard `python3 scripts/progress_dashboard.py`
-(`http://127.0.0.1:8770`): tasks, progress and ETA measured on the commits of
+(`http://127.0.0.1:8770`; in the locally started application the Workbench
+lists it, served by the dev server at `/__progress-dashboard/`): tasks, progress and ETA measured on the commits of
 `main`, nothing entered by hand; the plan is
 `scripts/config/progress-dashboard-plan.json`, in three phases (conversion to
 units for all subjects and Länder, the worst blunders, the level of the linear
