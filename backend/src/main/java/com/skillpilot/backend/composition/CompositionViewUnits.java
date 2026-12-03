@@ -92,7 +92,7 @@ public final class CompositionViewUnits {
      */
     public static List<Unit> units(Map<String, Object> view) {
         if (view == null) return List.of();
-        return collectUnits(view, CompositionViewUnits::holdsTarget);
+        return collectUnits(view, CompositionViewUnits::holdsTarget, false);
     }
 
     /**
@@ -103,7 +103,7 @@ public final class CompositionViewUnits {
      */
     public static List<Unit> declaredUnits(Map<String, Object> view) {
         if (!isUnitsFormat(view)) return List.of();
-        return collectUnits(view, node -> node.containsKey(DECLARATION));
+        return collectUnits(view, node -> node.containsKey(DECLARATION), true);
     }
 
     /** Whether a structure node holds a regular target (a goal reference without {@code prerequisiteOnly}) below it. */
@@ -120,12 +120,18 @@ public final class CompositionViewUnits {
         return false;
     }
 
-    private static List<Unit> collectUnits(Map<String, Object> view, Predicate<Map<String, Object>> isUnit) {
+    /**
+     * The units of a view by {@code isUnit}. With {@code passUp} the goals of a section that is no unit belong to the
+     * nearest unit above it (the runtime's declared units: an undeclared section reaches it through that unit); without
+     * it they belong to none (the section rule: a section without a target holds only preparation places, and those
+     * stay outside every unit, as in the TypeScript projection).
+     */
+    private static List<Unit> collectUnits(Map<String, Object> view, Predicate<Map<String, Object>> isUnit, boolean passUp) {
         String viewId = String.valueOf(view.get("viewId"));
         List<Builder> builders = new ArrayList<>();
         Map<String, List<Builder>> siblingsByParent = new LinkedHashMap<>();
         Map<String, Map<String, Object>> structures = new HashMap<>();
-        collect(nodes(view.get("rootNodes")), null, null, viewId, builders, siblingsByParent, structures, new ArrayList<>(), isUnit);
+        collect(nodes(view.get("rootNodes")), null, null, viewId, builders, siblingsByParent, structures, new ArrayList<>(), isUnit, passUp);
         for (var entry : siblingsByParent.entrySet()) {
             Map<String, Object> parent = structures.get(entry.getKey());
             if (parent == null || !(parent.get("childOrder") instanceof Map<?, ?> order)) continue;
@@ -183,7 +189,7 @@ public final class CompositionViewUnits {
 
     private static void collect(List<Map<String, Object>> nodes, Builder unit, String treeParentId, String viewId,
             List<Builder> builders, Map<String, List<Builder>> siblingsByParent, Map<String, Map<String, Object>> structures,
-            List<String> path, Predicate<Map<String, Object>> isUnit) {
+            List<String> path, Predicate<Map<String, Object>> isUnit, boolean passUp) {
         for (Map<String, Object> node : nodes) {
             String kind = String.valueOf(node.get("kind"));
             if ("structure".equals(kind)) {
@@ -195,10 +201,12 @@ public final class CompositionViewUnits {
                     if (unit != null) unit.children.add(declared.nodeId);
                     siblingsByParent.computeIfAbsent(treeParentId == null ? "" : treeParentId, ignored -> new ArrayList<>()).add(declared);
                     path.add(pathEntry(node));
-                    collect(nodes(node.get("children")), declared, id, viewId, builders, siblingsByParent, structures, path, isUnit);
+                    collect(nodes(node.get("children")), declared, id, viewId, builders, siblingsByParent, structures, path, isUnit, passUp);
                 } else {
                     path.add(pathEntry(node));
-                    collect(nodes(node.get("children")), unit, id, viewId, builders, siblingsByParent, structures, path, isUnit);
+                    // Under the section rule no unit lies below a section without a target (holdsTarget is recursive).
+                    collect(nodes(node.get("children")), passUp ? unit : null, id, viewId, builders, siblingsByParent, structures, path,
+                            isUnit, passUp);
                 }
                 path.removeLast();
             } else if (unit != null && node.get("goalId") instanceof String goal

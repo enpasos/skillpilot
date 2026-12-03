@@ -31,15 +31,17 @@ class DeclaredViewUnitsTest {
     @Test
     @SuppressWarnings("unchecked")
     void viewUnitsFollowTheSharedFixtureForEachViewAndStoredChoice() throws Exception {
-        SkillLandscape subject = json.readValue(FIXTURE.resolve("subject.json").toFile(), SkillLandscape.class);
-        Map<String, LearningGoal> visible = subject.getGoals().stream()
-                .collect(Collectors.toMap(LearningGoal::getId, goal -> goal, (left, right) -> left, LinkedHashMap::new));
         Map<String, Object> expected = json.readValue(FIXTURE.resolve("expected-units.json").toFile(), new TypeReference<>() {});
         String preparation = ((Map<String, String>) expected.get("goals")).get("P");
         int checked = 0;
         for (Map<String, Object> fixture : (List<Map<String, Object>>) expected.get("cases")) {
             List<String> files = (List<String>) fixture.get("views");
             if (files.size() != 1) continue;
+            // A case with its own catalog names it (3 December 2026: the unwrapped roots).
+            SkillLandscape subject = json.readValue(FIXTURE.resolve((String) fixture.getOrDefault("subject", expected.get("subject"))).toFile(),
+                    SkillLandscape.class);
+            Map<String, LearningGoal> visible = subject.getGoals().stream()
+                    .collect(Collectors.toMap(LearningGoal::getId, goal -> goal, (left, right) -> left, LinkedHashMap::new));
             for (String key : (List<String>) fixture.get("selections")) {
                 Object choice = "absent".equals(key) ? null : "basis".equals(key) ? List.of() : "maximum";
                 Map<String, Object> source = json.readValue(FIXTURE.resolve(files.getFirst()).toFile(), new TypeReference<>() {});
@@ -94,7 +96,7 @@ class DeclaredViewUnitsTest {
                 checked++;
             }
         }
-        assertThat(checked).isEqualTo(9);
+        assertThat(checked).isEqualTo(15);
     }
 
     @Test

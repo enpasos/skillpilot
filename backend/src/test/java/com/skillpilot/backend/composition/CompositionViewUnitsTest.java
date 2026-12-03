@@ -42,10 +42,15 @@ class CompositionViewUnitsTest {
     }
 
     /** The orientation goals of the fixture's subject. */
-    @SuppressWarnings("unchecked")
     static Set<String> orientationGoals() throws Exception {
+        return orientationGoals("subject.json");
+    }
+
+    /** The orientation goals of one catalog of the fixture (a case names its own in {@code subject}). */
+    @SuppressWarnings("unchecked")
+    static Set<String> orientationGoals(String subject) throws Exception {
         Set<String> result = new java.util.HashSet<>();
-        for (Map<String, Object> goal : (List<Map<String, Object>>) read("subject.json").get("goals")) {
+        for (Map<String, Object> goal : (List<Map<String, Object>>) read(subject).get("goals")) {
             if ("orientation".equals(goal.get("semanticKind"))) result.add((String) goal.get("id"));
         }
         return result;
@@ -54,11 +59,11 @@ class CompositionViewUnitsTest {
     @Test
     @SuppressWarnings("unchecked")
     void eachViewAndStoredChoiceReadsTheUnitsOfTheSharedFixture() throws Exception {
-        Set<String> orientation = orientationGoals();
         int checked = 0;
         for (Map<String, Object> fixture : (List<Map<String, Object>>) expected().get("cases")) {
             List<String> files = (List<String>) fixture.get("views");
             if (files.size() != 1) continue;
+            Set<String> orientation = orientationGoals((String) fixture.getOrDefault("subject", expected().get("subject")));
             for (String key : (List<String>) fixture.get("selections")) {
                 Map<String, Object> view = CompositionViewExtensions.select(read(files.getFirst()), selection(key)).view();
                 var units = CompositionViewUnits.units(view);
@@ -80,9 +85,54 @@ class CompositionViewUnitsTest {
                 checked++;
             }
         }
-        assertThat(checked).isEqualTo(9);
+        // Three single views of the first family, the Sek I view, and the two unwrapped roots (3 December 2026).
+        assertThat(checked).isEqualTo(15);
         assertThat(CompositionViewUnits.validateFamily(List.of(read("units-gk.view.json"), read("units-lk.view.json")), "fixture"))
                 .isEqualTo(expected().get("familyFindings"));
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void theSwappedPairMergesWithTheParentsOfItsFirstViewAndReportsEachSwappedUnit(@org.junit.jupiter.api.io.TempDir Path directory)
+            throws Exception {
+        Map<String, Object> fixture = ((List<Map<String, Object>>) expected().get("cases")).stream()
+                .filter(item -> "swap-gk+swap-lk:absent+basis+maximum".equals(item.get("id"))).findFirst().orElseThrow();
+        List<String> files = (List<String>) fixture.get("views");
+        Set<String> orientation = orientationGoals((String) fixture.getOrDefault("subject", expected().get("subject")));
+        List<Map<String, Object>> sources = new ArrayList<>();
+        for (String file : files) sources.add(read(file));
+        // The fixture's merge order is the order of its views: every merged unit keeps the parent of the first view.
+        for (String key : (List<String>) fixture.get("selections")) {
+            List<List<Map<String, Object>>> roots = sources.stream().map(source -> (List<Map<String, Object>>)
+                    CompositionViewExtensions.select(source, selection(key)).view().get("rootNodes")).toList();
+            Map<String, Object> merged = Map.of("viewId", "merged:" + String.join("+", files), "rootNodes",
+                    CourseProfileCompositionViewMerger.mergeSources(roots));
+            assertUnits(at(fixture, key), merged, CompositionViewUnits.units(merged), (List<Map<String, Object>>) fixture.get("units"), orientation);
+            assertThat(CompositionViewUnits.derivedCoverage(merged, null)).as(at(fixture, key)).isEqualTo(fixture.get("learningUnitCoverage"));
+        }
+        // Each swapped unit is a level 2 finding of the family, merged. (The validators also report the two single
+        // views' disagreement; the backend's rule 4 for single views compares the declared units of a 1.4 family only.)
+        List<Map<String, Object>> family = (List<Map<String, Object>>) fixture.get("familyFindings");
+        assertThat(CompositionViewUnits.validateMergedParents(sources, "swap")).allMatch(finding -> finding.level() == 2
+                        && CompositionViewUnits.RULE_FAMILY.equals(finding.rule()))
+                .extracting(CompositionViewUnits.Finding::unit).containsExactlyInAnyOrderElementsOf(family.stream()
+                        .filter(finding -> Boolean.TRUE.equals(finding.get("merged"))).map(finding -> (String) finding.get("unitId")).toList());
+        // A learner's combined request merges the Leistungskurs first (CompositionViewService.matchCourseProfileScope,
+        // unchanged): the served tree keeps the Leistungskurs parents, the mirror image, and the load reports the same
+        // two units. Both views load and the merged view is served, not refused.
+        Path views = java.nio.file.Files.createDirectories(directory.resolve("DE/Gymnasium/composition-views/einheitenfach"));
+        for (String file : files) java.nio.file.Files.copy(FIXTURE.resolve(file), views.resolve(file));
+        var properties = new com.skillpilot.backend.landscape.LandscapeProperties();
+        properties.setDirectory(directory.toString());
+        var service = new com.skillpilot.backend.service.CompositionViewService(properties, JSON);
+        var served = service.findLearnerScopeView((String) sources.getFirst().get("landscapeId"),
+                Map.of("schoolForm", "Gymnasium", "jurisdiction", "DE-HB", "stage", "SekII", "courseProfile", "GK+LK"));
+        assertThat(served.get("viewId")).isEqualTo("merged:units-swap-lk+units-swap-gk");
+        assertThat(CompositionViewUnits.units(served)).extracting(CompositionViewUnits.Unit::nodeId).containsExactly("ganzes", "b", "a");
+        assertThat(CompositionViewUnits.units(served)).extracting(CompositionViewUnits.Unit::parentNodeId).containsExactly(null, "ganzes", "b");
+        assertThat(service.unitFindings().values()).flatMap(list -> list)
+                .filteredOn(finding -> finding.location().contains("merged"))
+                .extracting(CompositionViewUnits.Finding::unit).containsExactlyInAnyOrder("a", "b");
     }
 
     @SuppressWarnings("unchecked")
@@ -106,6 +156,8 @@ class CompositionViewUnitsTest {
             assertThat(unit.targetGoalIds()).as(here).containsExactlyInAnyOrderElementsOf((List<String>) want.get("ownGoalIds"));
             assertThat(unit.childUnitIds()).as(here).containsExactlyElementsOf(expectedUnits.stream()
                     .filter(child -> unit.nodeId().equals(child.get("parentUnitId"))).map(child -> (String) child.get("id")).toList());
+            // The backend's focus of every unit, the unwrapped root included, stays the structure reference; the
+            // fixture's focusGoalId is the goal the Cockpit's runtime presents the unwrapped root under.
             assertThat(unit.focusId()).isEqualTo("composition:" + view.get("viewId") + ":structure:" + unit.nodeId());
         }
     }
