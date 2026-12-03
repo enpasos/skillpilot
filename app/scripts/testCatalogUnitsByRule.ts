@@ -30,6 +30,7 @@ import { buildLearnerUnitMapProjection } from '../src/utils/learnerNavigation/le
 import { buildSortedChildrenMap } from '../src/utils/learnerNavigation/treeSiblingOrder'
 import { buildLearnerNavigationProjection, normalizeLearnerProjectedEntries } from '../src/utils/learnerTreeProjection'
 import { countTasksExaminingNothing, countTaskUnitPlacement, materialBindsUnit, placeTasksInLearnerTree, shownSectionsAbove } from '../src/utils/taskUnitPlacement'
+import { buildCanonicalFocusScope, buildGoalContainsClosure } from '../src/utils/plannedScope'
 import { buildDirectChildrenMap } from '../src/utils/treeProjectionRuntime'
 import { UnitGraph } from './lib/learningUnitContracts'
 import { checkViewLearningUnits, projectCatalogUnitsWithoutView, projectSourceViewUnits, repositoryUnitMaterials } from './lib/viewLearningUnits'
@@ -370,8 +371,8 @@ const f4a = { preparation: 0, mathematicsInPreparation: 0 }
 // matches; Physics goals of that view require Mathematics goals, so the backend delivers those Mathematics atoms with
 // their catalog ancestors as prerequisites only (`LearnerService.isCompositionViewCandidate`: no candidate). The Cockpit
 // asks for a Mathematics view as well and gets 204; before the correction it made 36 Mathematics units of the clusters
-// that came with the prerequisites. Now Mathematics stays out as on bef9aaeebe, and its targets join the Personal
-// Curriculum's foundations. The delivery is modelled from the repository: the atoms of the learner's Physics tree, closed
+// that came with the prerequisites. Now Mathematics stays out as on bef9aaeebe: its prerequisites wait in the Physics
+// view's own section "Notwendige Grundlagen". The delivery is modelled from the repository: the atoms of the learner's Physics tree, closed
 // over their atomic requires in every catalog, each with its catalog ancestors.
 {
   const canonicalDir = resolve(root, 'curricula/DE/Gymnasium/canonical')
@@ -484,7 +485,35 @@ const f4a = { preparation: 0, mathematicsInPreparation: 0 }
   f4a.mathematicsInPreparation = preparation.contains.filter(id => owner.get(id)?.landscapeId === mathematics.landscapeId).length
 }
 
+// 8. A focus on a catalog unit reads the children the learner's tree shows (review finding F6 of 3 December 2026).
+// Englisch, delivered without a view: the task rule moves the task "Deepfakes" (2518d804) from "Übungen Q3" (acaefe7d) to
+// "Q3", whose goals it examines; one task stays in "Übungen Q3". A stored focus on "Übungen Q3" marked "Deepfakes" as
+// inside it, because the canonical children overwrote the projected ones (`buildCanonicalFocusScope`). The whole catalog
+// is read, the superset of what the backend delivers for Hessen, Sek II.
+const f6 = { focusScope: 0 }
+{
+  const english = (read('curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_ENGLISCH.de.json') as SkillLandscape)
+  const sources = prepareLandscapeEntries([structuredClone(english)])
+  const tree = placeLearnerTreeUnits(sources, { catalogUnitLandscapeIds: [english.landscapeId], learnerSourceEntries: sources, language: 'de' })
+  const presented = new Map(tree.entries.flatMap(entry => entry.goals).map(goal => [goal.id, goal]))
+  const focus = 'acaefe7d-8deb-5528-9cf5-4285e1c0cbc2', deepfakes = '2518d804-c766-5c71-abe1-586eaaae756f'
+  assert(isCatalogUnitByRule(presented.get(focus)), 'F6: "Übungen Q3" is a catalog unit')
+  assert(english.goals.find(goal => goal.id === focus)?.contains?.includes(deepfakes), 'F6: the catalog keeps "Deepfakes" in "Übungen Q3"')
+  const deepfakesParents = [...presented.values()].filter(goal => goal.contains.includes(deepfakes))
+  assert.deepEqual(deepfakesParents.map(goal => goal.title), ['Q3'], 'F6: the tree shows "Deepfakes" in "Q3"')
+  const staying = presented.get(focus)!.contains
+  assert.equal(staying.length, 1, 'F6: one task stays in "Übungen Q3"')
+  const scope = buildCanonicalFocusScope([focus], presented, sources)
+  assert(!scope.has(deepfakes), 'F6: the focus on "Übungen Q3" does not mark the moved "Deepfakes" as inside it')
+  assert(scope.has(staying[0]), 'F6: the task that stays is inside the focus')
+  assert.deepEqual([...scope].sort(), [...buildGoalContainsClosure([focus], presented)].sort(), 'F6: the projected children decide')
+  // The focus on "Q3" now holds "Deepfakes".
+  const q3 = deepfakesParents[0].id
+  assert(buildCanonicalFocusScope([q3], presented, sources).has(deepfakes), 'F6: the focus on "Q3" holds the moved "Deepfakes"')
+  f6.focusScope = scope.size
+}
+
 console.log('catalog units by rule: fixture (rules 1 to 4, tree, sorted tree, map, validator, report, R8, R10, R13), view case, real catalogs ok'
   + ` (R5: ${reworkCounts.unitsWithMovedTasks} units take several moved tasks, ${reworkCounts.titleOrderDiffers} of them not in title order;`
   + ` R13: ${reworkCounts.notShown} clusters not shown, each read as a shown cluster above; F4a: Bavarian Physics Sek I keeps`
-  + ` Mathematics out, ${f4a.mathematicsInPreparation} of ${f4a.preparation} foundations are Mathematics prerequisites)`)
+  + ` Mathematics out, ${f4a.mathematicsInPreparation} of ${f4a.preparation} foundations are Mathematics prerequisites; F6: the focus on "Übungen Q3" holds ${f6.focusScope} goals without the moved "Deepfakes")`)
