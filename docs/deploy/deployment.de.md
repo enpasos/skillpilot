@@ -171,6 +171,12 @@ if [ "${SKILLPILOT_SKIP_GIT_UPDATE:-0}" = "1" ]; then
 else
   deployment_engine_commit_before_pull="$(git rev-parse HEAD)"
 
+  echo "Lese den neuen Stand, ohne den Checkout zu aendern..."
+  git fetch
+  # The host the new state names for the Claude connector must answer with a
+  # certificate of its own. A state whose host nginx does not serve is refused
+  # here: the checkout stays as it is, because the running backend reads it.
+
   echo "Stash local changes..."
   git stash
 
@@ -203,6 +209,10 @@ else
     esac
   done
 fi
+
+echo "Pruefe, ob nginx den Claude-Endpunkt bedient..."
+# The same question for the checked-out state, before any build step. It
+# decides when the Git update was skipped or the new state could not be read.
 
 echo "Pruefe konsistente OpenAI-Plugin-V1-Versionierung..."
 node scripts/check_openai_plugin_versioning.mjs
@@ -458,6 +468,17 @@ separate Betriebsentscheidungen.
     `./deploy_skillpilot.sh --coach-variant visible-session`
   - Der `openai-mcp`-Build nutzt dieselbe V1-App für jede vom Backend unterstützte
     Kommunikationssprache.
+- Das Backend beantwortet den Claude-Connector nur unter dem Host, den sein Build nennt. Die
+  Engine holt deshalb den neuen Stand, fragt den Host an, den dieser Stand nennt, und fährt nur
+  fort, wenn er mit einem eigenen Zertifikat antwortet (`CHECK claude_endpoint_at_edge`); jeder
+  HTTP-Status genügt. Ein Stand, dessen Host Nginx noch nicht bedient, wird vor dem Git-Update
+  abgelehnt: Der Checkout, den das laufende Backend liest, bleibt unverändert, und die
+  Umschaltung auf den dauerhaften Claude-Endpunkt kann nicht live gehen, bevor ihr Host
+  eingerichtet ist
+  ([Runbook, Abschnitt 11](claude-connector-v1-release.de.md#11-umschaltung-auf-den-dauerhaften-endpunkt)).
+  `SKILLPILOT_DEPLOY_SKIP_CLAUDE_ENDPOINT_CHECK=1` überspringt die Prüfung; die Option existiert
+  für einen Server, auf dem der Connector absichtlich abgeschaltet ist, und der
+  Produktionseinstiegspunkt setzt sie niemals.
 - Die kanonischen öffentlichen OpenAI-V1-Werte sind sichere, versionierte
   Anwendungsstandards:
   - MCP-Endpunkt: `https://mcp-openai.skillpilot.com/mcp`

@@ -1140,6 +1140,48 @@ function verifyDocumentationAndEdge(repositoryRoot, check) {
     "Claude vhost must not proxy the retired learner-binding surface.",
   );
   check(!tls.includes("mcp-coach-v1"), "Claude vhost must not alias the OpenAI origin.");
+  for (const error of permanentEdgeTemplateErrors({
+    servedHost: new URL(expectedEndpoint).host,
+    permanentHost: new URL(expectedPermanentEndpoint).host,
+    pairs: permanentEdgeTemplates.map(({ served, permanent }) => ({
+      served,
+      permanent,
+      servedText: readText(repositoryRoot, served),
+      permanentText: readText(repositoryRoot, permanent),
+    })),
+  })) {
+    check(false, error);
+  }
+}
+
+// The cutover changes the host name and nothing else: each nginx template of
+// the permanent endpoint is the served one with the other name, so the edge
+// that was checked is the edge that goes live.
+const permanentEdgeTemplates = [
+  {
+    served: "deploy/nginx/skillpilot-claude-acme.conf",
+    permanent: "deploy/nginx/skillpilot-claude-endpoint-acme.conf",
+  },
+  {
+    served: "deploy/nginx/skillpilot-claude-connector-v1.conf",
+    permanent: "deploy/nginx/skillpilot-claude-endpoint.conf",
+  },
+  {
+    served: "deploy/nginx/skillpilot-claude-connector-v1-contained.conf",
+    permanent: "deploy/nginx/skillpilot-claude-endpoint-contained.conf",
+  },
+];
+
+export function permanentEdgeTemplateErrors({ servedHost, permanentHost, pairs }) {
+  if (servedHost === permanentHost) {
+    return [];
+  }
+  return pairs
+    .filter(({ servedText, permanentText }) =>
+      !servedText.includes(servedHost)
+        || servedText.replaceAll(servedHost, permanentHost) !== permanentText)
+    .map(({ served, permanent }) =>
+      `${permanent} must be ${served} with the host ${permanentHost} and no other difference.`);
 }
 
 // The baseline of 28 September 2026 is a historical record, not a freeze: the

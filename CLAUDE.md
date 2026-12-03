@@ -742,7 +742,11 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
 - **Claude has one endpoint (3 December 2026)**:
   `https://mcp-claude.skillpilot.com/mcp`, reached by one cutover before the
   submission; until then production serves `mcp-claude-v1.skillpilot.com`. No
-  second endpoint and no listing per version. The server keeps every tool a
+  second endpoint and no listing per version. The cutover is the deployment
+  of the state whose backend names the permanent host, so merging that state
+  is the Product Owner's decision; a deployment refuses, before its Git
+  update, a state whose Claude host nginx does not serve
+  (`CHECK claude_endpoint_at_edge`). The server keeps every tool a
   published skill names while that plugin names the served endpoint
   (`ClaudeV1McpContractTest`); a replacement gets a new name beside the old
   tool. A rule that must hold at once belongs in a backend check or a tool

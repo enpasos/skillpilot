@@ -405,3 +405,103 @@ Claude hat einen Endpunkt (Product Owner, 3. Dezember 2026): Eine inkompatible �
 MCP-Vertrag bekommt ein Ersatz-Tool neben dem alten, und eine Änderung an OAuth, Identität oder
 Resource ist ein einmaliger Wechsel mit neuer Verbindung. Ein Plugin-Major darf eine solche
 serverseitige Änderung niemals kaschieren.
+
+## 11. Umschaltung auf den dauerhaften Endpunkt
+
+Claude hat einen Endpunkt, `https://mcp-claude.skillpilot.com/mcp` (Product Owner,
+3. Dezember 2026). Die Produktion bedient `mcp-claude-v1.skillpilot.com` bis zu einer
+einmaligen Umschaltung vor der Einreichung. Jeder Schritt auf dem Server braucht die Anweisung
+des Product Owners.
+
+Das Backend beantwortet die Routen des Connectors nur unter dem Host, den sein Build nennt; eine
+Anfrage unter jedem anderen Host erhält `404`. Daraus folgt dreierlei:
+
+- Der dauerhafte Host kann jederzeit in Nginx eingerichtet werden. Bis das Backend ihn nennt,
+  antwortet jede seiner Routen mit `404`.
+- Die Umschaltung ist das Deployment des Stands, der den dauerhaften Host nennt. Ab dessen
+  Neustart antwortet jede Route des früheren Hosts mit `404`.
+- Zu keinem Zeitpunkt arbeiten beide Hosts. Issuer, Resource und die Audience eines
+  Access-Tokens sind der eine Host, den das Backend nennt.
+
+### 11.1 Vorbereitung
+
+Sie ändert für Lernende nichts und kann Tage vor der Umschaltung erfolgen.
+
+Der DNS-Eintrag von `mcp-claude.skillpilot.com` zeigt seit dem 3. Dezember 2026 auf den Server.
+Die Quelldateien im Repository sind die bedienten Vorlagen mit dem anderen Hostnamen und ohne
+weiteren Unterschied; der Connector-Checker vergleicht sie.
+
+- `deploy/nginx/skillpilot-claude-endpoint-acme.conf`
+- `deploy/nginx/skillpilot-claude-endpoint.conf`
+- `deploy/nginx/skillpilot-claude-endpoint-contained.conf` (reiner Deny-Ersatz für
+  Sicherheitsvorfälle; niemals gemeinsam mit dem aktiven TLS-vHost laden)
+
+Ein Deployment bringt die Vorlagen in den Checkout auf dem Server. Aktualisieren Sie den Checkout
+vorher nicht von Hand, um sie zu erhalten, denn das laufende Backend liest ihn. Holen Sie
+stattdessen den Stand und schreiben Sie jede Datei einzeln heraus:
+
+```bash
+git fetch origin main
+git show origin/main:deploy/nginx/skillpilot-claude-endpoint-acme.conf \
+  | sudo tee /etc/nginx/skillpilot-claude-endpoint-acme.conf >/dev/null
+```
+
+Installieren Sie das HTTP-Bootstrap wie in Abschnitt 3, validieren Sie es und laden Sie Nginx neu:
+
+```bash
+sudo nginx -t
+sudo systemctl reload nginx
+curl -sS -o /dev/null -w '%{http_code}\n' \
+  http://mcp-claude.skillpilot.com/
+```
+
+Erwarteter Root-Statuscode: `404`. Stellen Sie das eigene Zertifikat des Hosts aus:
+
+```bash
+sudo certbot certonly \
+  --nginx \
+  --preferred-challenges http \
+  --key-type ecdsa \
+  --cert-name mcp-claude.skillpilot.com \
+  -d mcp-claude.skillpilot.com
+```
+
+Prüfen Sie es wie in Abschnitt 3. Installieren Sie danach
+`deploy/nginx/skillpilot-claude-endpoint.conf` byte-identisch neben dem vHost des früheren Hosts,
+binden Sie die Datei einmalig ein, validieren Sie und laden Sie Nginx neu wie in Abschnitt 4.
+Prüfen Sie beide Hosts:
+
+```bash
+curl -sS -o /dev/null -w '%{http_code}\n' \
+  https://mcp-claude.skillpilot.com/privacy
+curl -sS -o /dev/null -w '%{http_code}\n' \
+  https://mcp-claude-v1.skillpilot.com/privacy
+```
+
+Erwartet vor der Umschaltung: `404` für den dauerhaften Host, mit gültigem Zertifikat, und `200`
+für den früheren Host.
+
+### 11.2 Umschaltung
+
+Der Stand, der den dauerhaften Host nennt, ist eine eigene Änderung an diesem Repository:
+Backend, Plugin, Listing und Checker nennen den Host gemeinsam.
+
+1. Ein Deployment lehnt einen Stand ab, dessen Claude-Host Nginx nicht mit einem eigenen
+   Zertifikat bedient (`CHECK claude_endpoint_at_edge`). Es tut dies, bevor es den Checkout
+   aktualisiert: Das laufende Backend bleibt unberührt, und der Umschaltstand kann nicht live
+   gehen, bevor die Vorbereitung erfolgt ist.
+   `SKILLPILOT_DEPLOY_SKIP_CLAUDE_ENDPOINT_CHECK=1` überspringt die Prüfung; die Option existiert
+   für einen Server, auf dem der Connector absichtlich abgeschaltet ist.
+2. Informieren Sie die Lernenden der Beta vorab: Nach der Umschaltung installieren sie das
+   Plugin, das den dauerhaften Endpunkt nennt, und verbinden sich einmal neu. Der Lernfortschritt
+   bleibt, weil er zur SkillPilot-ID gehört und nicht zur Verbindung.
+3. Deployen Sie im freigegebenen Fenster. Führen Sie nach der Readiness die Prüfungen aus
+   Abschnitt 5 gegen den dauerhaften Host aus und bestätigen Sie, dass `/mcp`, beide
+   Metadaten-Dokumente und `/privacy` des früheren Hosts mit `404` antworten.
+4. Veröffentlichen Sie das Plugin, das den dauerhaften Endpunkt nennt (Abschnitt 10).
+5. Entfernen Sie den früheren Host, sobald die Prüfungen bestanden sind und kein Rollback mehr
+   gewünscht ist: seine beiden Nginx-Includes, danach sein Zertifikat und seinen DNS-Eintrag.
+
+Ein Rollback nach der Umschaltung ist das Deployment eines Stands, der wieder den früheren Host
+nennt. Die Verbindungen, die am dauerhaften Host entstanden sind, arbeiten damit nicht mehr, und
+Lernende verbinden sich erneut am früheren Host.

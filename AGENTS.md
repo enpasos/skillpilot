@@ -1140,6 +1140,23 @@ was submitted, deployed or published.
   Owner's instruction. Until then production serves the earlier host. The
   internal routes `/internal/connectors/claude/v1/` keep their name: the
   number names the adapter, no public version.
+- How the cutover works (prepared on 3 December 2026): the backend answers
+  the connector only under the host its build names and every other host gets
+  404 (`ClaudeV1HostBoundaryFilter`); an access token counts only with that
+  host's MCP URL as its audience; and Claude serves the embedded views from a
+  host it derives from the MCP URL (`MCP_APP_UI_DOMAIN`, held to the endpoint
+  by `ClaudeV1RuntimeValidationTest`). The permanent host can therefore stand
+  in nginx beforehand, where it answers 404, and the cutover is the deployment
+  of the state whose backend names it. No nginx step belongs to that
+  deployment and both hosts never work at once. `scripts/deploy.sh` refuses a
+  state whose Claude host nginx does not serve with a certificate of its own
+  (`CHECK claude_endpoint_at_edge`), and it does so before the Git update,
+  because the running backend reads the checkout. The nginx templates of the
+  permanent host (`deploy/nginx/skillpilot-claude-endpoint*.conf`) are the
+  served ones with the other host name; the connector checker compares them.
+  Merging the state that names the permanent host into `main` is the cutover,
+  because the next deployment carries it out: only the Product Owner decides
+  it. Steps: section 11 of `docs/deploy/claude-connector-v1-release.md`.
 - The plugin follows with a version-neutral identity (`skillpilot-coach`,
   "SkillPilot Coach") in that package: the Product Owner had tied its name to
   this question, and at Anthropic the repository and folder of a submitted
