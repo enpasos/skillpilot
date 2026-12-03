@@ -65,7 +65,7 @@ try {
     return route.fulfill({ json: champion })
   })
   await page.goto(fixtureUrl)
-  const ownerArea = page.getByRole('region', { name: 'Deine menschliche QS', exact: true })
+  const ownerArea = page.getByRole('region', { name: 'Meine Champion-Rollen', exact: true })
   const controls = page.getByRole('region', { name: 'Deine Curriculum-Erprobung', exact: true })
   const subjectRow = page.getByTestId('curriculum-quality-row').filter({ hasText: 'Physik' })
   await ownerArea.getByRole('button', { name: 'Mit GitHub verbinden', exact: true }).waitFor()
@@ -140,7 +140,7 @@ try {
   await page.evaluate(() => localStorage.setItem('skillpilot_lang', 'en'))
   await page.setViewportSize({ width: 375, height: 812 })
   await page.reload()
-  const englishOwnerArea = page.getByRole('region', { name: 'Your human QA', exact: true })
+  const englishOwnerArea = page.getByRole('region', { name: 'My Champion roles', exact: true })
   await englishOwnerArea.getByRole('alert').waitFor()
   assert.equal(await englishOwnerArea.getByRole('button', { name: 'Connect with GitHub', exact: true }).count(), 0,
     'server failures must not silently look like signed-out state')

@@ -374,40 +374,6 @@ export const de = {
                 }
             ]
         },
-        registration: {
-            title: "Champion-Registrierung & Verwaltung",
-            description: "Wähle ein Curriculum, um dich als Champion anzumelden, oder verwalte deine bestehenden Champion-Rollen.",
-            curriculumLabel: "Curriculum",
-            skillpilotLabel: "SkillPilot-ID",
-            skillpilotPlaceholder: "Deine SkillPilot-ID",
-            githubLabel: "GitHub-ID",
-            githubPlaceholder: "Dein GitHub-Handle",
-            publicNote: "GitHub-ID ist erforderlich und öffentlich sichtbar. SkillPilot-ID wird maskiert angezeigt.",
-            scopeLabel: "Bereich / Thema",
-            entireCurriculum: "Gesamtes Curriculum",
-            connectPrompt: "Um dich als Champion zu registrieren, benötigst du eine GitHub-ID und eine SkillPilot-ID.",
-            createGithub: "Noch kein GitHub-Konto? Hier erstellen.",
-            noSkillpilotId: "Keine SkillPilot-ID? Erstelle eine auf der Startseite.",
-            generateId: "ID Generieren",
-            generated: "ID generiert",
-            toggleShow: "Champion-Registrierung / Verwaltung",
-            toggleHide: "Bereich ausblenden",
-            submit: "Registrieren",
-            submitting: "Registriere...",
-            success: "Danke für dein Engagement als Champion!",
-            validation: {
-                skillpilotChecking: "SkillPilot-ID wird geprüft...",
-                skillpilotValid: "SkillPilot-ID bestätigt.",
-                githubValid: "GitHub-ID bestätigt."
-            },
-            errors: {
-                required: "Bitte alle Felder ausfüllen.",
-                failed: "Registrierung fehlgeschlagen.",
-                invalidGithub: "Ungültige GitHub-ID.",
-                unknownSkillpilot: "SkillPilot-ID nicht gefunden.",
-                validationRequired: "Bitte SkillPilot- und GitHub-ID vor der Registrierung prüfen."
-            }
-        },
         directory: {
             title: "Curriculum-Verzeichnis",
             description: "Alle Curricula mit aktuellen Fortschritts-Snapshots.",

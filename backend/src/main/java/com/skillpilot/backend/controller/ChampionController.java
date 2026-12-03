@@ -2,13 +2,19 @@ package com.skillpilot.backend.controller;
 
 import com.skillpilot.backend.api.ChampionRegistrationRequest;
 import com.skillpilot.backend.api.ChampionRegistrationResponse;
+import com.skillpilot.backend.api.ChampionRoleApi;
 import com.skillpilot.backend.api.CurriculumChampionProfile;
+import com.skillpilot.backend.service.ChampionRoleRefusal;
 import com.skillpilot.backend.service.CurriculaService;
 import java.util.List;
+import org.springframework.http.CacheControl;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.oauth2.core.user.OAuth2User;
+import org.springframework.web.bind.annotation.ExceptionHandler;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
@@ -42,38 +48,44 @@ public class ChampionController {
         if (principal == null) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Not authenticated");
         }
-        String githubId = principal.getAttribute("login"); // Get trusted ID from OAuth
-
-        // Override the githubId in request with the authenticated one
-        ChampionRegistrationRequest secureRequest = new ChampionRegistrationRequest(
+        // The role always belongs to the signed-in account; an account named in the body is ignored.
+        String githubId = principal.getAttribute("login");
+        return curriculaService.registerChampion(new ChampionRegistrationRequest(
                 request.curriculumId(),
                 request.skillpilotId(),
                 githubId,
-                request.topicId());
+                request.topicId(),
+                request.learnerFromRoleId()));
+    }
 
-        return curriculaService.registerChampion(secureRequest);
+    /** Ends one role of the signed-in account. Its other roles stay as they are. */
+    @PostMapping("/{championId}/end")
+    public ResponseEntity<Void> end(
+            @AuthenticationPrincipal OAuth2User principal,
+            @PathVariable String championId) {
+        if (principal == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Not authenticated");
+        }
+        curriculaService.endChampionRole(principal.getAttribute("login"), championId);
+        return ResponseEntity.noContent().build();
+    }
+
+    /** Error bodies carry no message text in production; the role management reads this code. */
+    @ExceptionHandler(ChampionRoleRefusal.class)
+    public ResponseEntity<ChampionRoleApi.ErrorResponse> refused(ChampionRoleRefusal refusal) {
+        return ResponseEntity.status(refusal.getStatusCode())
+                .cacheControl(CacheControl.noStore())
+                .body(new ChampionRoleApi.ErrorResponse(refusal.errorCode()));
     }
 
     @PostMapping("/{championId}/trial")
     public CurriculumChampionProfile trial(
             @AuthenticationPrincipal OAuth2User principal,
-            @org.springframework.web.bind.annotation.PathVariable String championId,
+            @PathVariable String championId,
             @RequestBody com.skillpilot.backend.api.ChampionTrialRequest request) {
         if (principal == null) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Not authenticated");
         }
         return curriculaService.updateChampionTrial(principal.getAttribute("login"), championId, request);
-    }
-
-    @PostMapping("/deregister")
-    public void deregister(
-            @AuthenticationPrincipal OAuth2User principal,
-            @RequestBody List<String> curriculumIds) {
-
-        if (principal == null) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Not authenticated");
-        }
-        String githubId = principal.getAttribute("login");
-        curriculaService.deregisterChampions(githubId, curriculumIds);
     }
 }

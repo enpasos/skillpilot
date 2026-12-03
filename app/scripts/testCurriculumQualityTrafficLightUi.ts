@@ -71,8 +71,8 @@ try {
       ? 'QS-Status derzeit nicht verfügbar. Alle Curricula dieser Kategorie werden angezeigt.'
       : 'QA status is currently unavailable. All curricula in this category are shown.'
     const noMatchesText = language === 'de'
-      ? 'Keine Curricula mit mindestens diesem QS-Status in dieser Kategorie.'
-      : 'No curricula with at least this QA status in this category.'
+      ? 'Keine Curricula mit mindestens diesem QS-Status in dieser Kategorie. Ein niedrigerer Status oder „Alle“ zeigt weitere.'
+      : 'No curricula with at least this QA status in this category. A lower status or “All” shows more.'
     const options = () => dropdown.locator('select option').evaluateAll((nodes) => (
       nodes.map((node) => (node as HTMLOptionElement).value).filter(Boolean).sort()
     ))
@@ -127,6 +127,46 @@ try {
     assert.equal(await dropdown.getByText(unavailableText, { exact: true }).count(), 0, 'valid evidence with no match is not an outage')
     assert.equal(await humanButton.isEnabled(), true, 'a zero-match filter leaves the valid status filters available')
     assert.deepEqual(errors, [], `${language} outage and recovery cause no uncaught browser errors`)
+    await page.close()
+  }
+
+  // The preset of the learning start in each category (Product Owner, 3 December 2026): of the
+  // university offers only the machine-checked course is offered; the experimental ones follow
+  // a lower step, and a category without any machine-checked curriculum says how to see more.
+  {
+    const page = await browser.newPage({ viewport: { width: 1000, height: 900 } })
+    await page.addInitScript(() => {
+      localStorage.setItem('skillpilot_lang', 'de'); localStorage.setItem('skillpilot_theme', 'light')
+    })
+    await page.goto(`${server.baseUrl}/scripts/fixtures/curriculumQualityTrafficLightUi.html`)
+    const fixture = page.getByTestId('quality-preset-fixture')
+    const options = () => fixture.locator('select option').evaluateAll((nodes) => (
+      nodes.map((node) => (node as HTMLOptionElement).value).filter(Boolean).sort()
+    ))
+    const pressed = (name: string) => fixture.getByRole('button', { name, exact: true }).getAttribute('aria-pressed')
+    const noMatches = fixture.getByRole('status').filter({
+      hasText: 'Keine Curricula mit mindestens diesem QS-Status in dieser Kategorie. Ein niedrigerer Status oder „Alle“ zeigt weitere.',
+    })
+    await fixture.getByRole('button', { name: 'Maschinelle QS', exact: true }).waitFor()
+    assert.equal(await pressed('Maschinelle QS'), 'true', 'the learning start presets automated QA')
+    assert.deepEqual(await options(), ['preset-school'])
+
+    await fixture.getByRole('button', { name: 'Universität & Hochschule', exact: true }).click()
+    assert.equal(await pressed('Maschinelle QS'), 'true', 'the preset holds in the university category')
+    assert.deepEqual(await options(), ['preset-course'], 'only the machine-checked course is offered at first')
+    assert.equal(await fixture.getByTestId('quality-preset-selection').textContent(), '',
+      'the one course left by the filter is offered, not chosen for the learner')
+    assert.equal(await noMatches.count(), 0)
+    await fixture.getByRole('button', { name: 'Experimentell', exact: true }).click()
+    assert.deepEqual(await options(), ['preset-bachelor', 'preset-course', 'preset-old-courses'],
+      'the experimental university offers follow one step lower')
+    await fixture.getByRole('button', { name: 'Maschinelle QS', exact: true }).click()
+
+    await fixture.getByRole('button', { name: 'Sprachen & Weiterbildung', exact: true }).click()
+    await noMatches.waitFor()
+    assert.deepEqual(await options(), [], 'an experimental language is not offered under the preset')
+    await fixture.getByRole('button', { name: 'Experimentell', exact: true }).click()
+    assert.deepEqual(await options(), ['preset-language'])
     await page.close()
   }
 
