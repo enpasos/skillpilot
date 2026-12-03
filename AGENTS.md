@@ -1673,15 +1673,21 @@ duration are merged (a stored GK+LK view is no merge partner), the
 Leistungskurs first as the backend does
 (`CompositionViewService.matchCourseProfileScope`): a section the two views
 place under different parents keeps the parent of the Leistungskurs, and the
-difference is a level 2 family finding. In the backend a merged pair is
-served with the first profile's value exactly where the family check reports
-the difference (title, English label and `learningUnit` texts of a declared
-unit, the order of two declared sibling units, the parent of a section); a
-conflict it does not report still refuses the merged view as before the
-package (an order conflict that involves an undeclared section, an implicit
-sibling order beside an explicit one, other metadata or extensions of a
-declared unit, different node kinds, mixed view formats). One view that uses
-a structure node ID twice is a load error. The backend counts a section as a
+difference is a level 2 family finding. In the backend the family check
+reports the differences between the profiles of a merged pair. On merging,
+the service takes the first profile's value for the unit facts where that is
+defined (title, English label and `learningUnit` texts of a declared unit,
+the order of two declared sibling units ordered against each other, the
+parent of a section). Where a difference breaks a structure, format or
+extension rule the service refuses the merged view as before the package (an
+order conflict that involves an undeclared section, an implicit sibling
+order beside an explicit one, other metadata or different extensions of a
+declared unit, an elective placement with goals the regular one lacks,
+different node kinds, mixed view formats). The family check may report such a
+difference as level 2 too, so a finding alone is no clearance to merge; the
+refusal keeps goals of an elective block from entering the base unasked. One
+view that uses a structure node ID twice is a load error. The backend counts
+a section as a
 unit without checking the applicability of its goals against the view's
 course profile and Land (18,976 units in the 387 views, the Cockpit
 projection 17,645); only measurement reads that count, because guided entry,

@@ -378,8 +378,9 @@ order, a unit without a
 task or above 8 goals, a task outside every unit with goals, family
 differences and merged views that disagree are level 2 (a Grundkurs and a
 Leistungskurs view merge with the Leistungskurs first, as in the backend, and
-a section under two parents keeps the first one; a conflict the family
-check does not report still refuses the merged view as before), and no opening,
+a section under two parents keeps the first one; a difference that breaks a
+structure, format or extension rule still refuses the merged view, also when
+it is reported as level 2), and no opening,
 `LU-R1`, no English label, no promise and `LU-R3` level 3, never a refusal.
 Only `validate:learning-units` writes them to the git-ignored
 `tmp/learning-unit-findings/findings.json` with a table per subject;
