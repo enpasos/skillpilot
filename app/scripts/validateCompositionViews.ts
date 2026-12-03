@@ -998,8 +998,16 @@ const viewUnitFindings = collectViewLearningUnitFindings({
   semanticKind: (landscapeId, goalId) => semanticKindsByLandscapeId.get(landscapeId)?.get(goalId),
   materials: readUnitMapMaterials(resolve(repoRoot, 'curricula')),
 })
-viewUnitFindings.filter((finding) => finding.level === 1).forEach(({ level: _level, rule: _rule, unitId: _unitId, ...finding }) =>
-  findings.push({ ...finding, severity: 'error' }))
+viewUnitFindings.filter((finding) => finding.level === 1).forEach((finding) =>
+  findings.push({
+    code: finding.code,
+    severity: 'error',
+    message: finding.message,
+    viewId: finding.viewId,
+    viewPath: finding.viewPath,
+    landscapeId: finding.landscapeId,
+    ...('goalId' in finding ? { goalId: finding.goalId } : {}),
+  }))
 console.log(`Learning units of the views, measured findings (levels 2 and 3, not errors): ${summarizeViewLearningUnitFindings(viewUnitFindings)}`)
 
 const canonicalMathViews = normalizedViews.filter((view) => view.landscapeId === CANONICAL_DE_MATH_ID)
