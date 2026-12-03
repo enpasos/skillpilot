@@ -1,0 +1,615 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Local progress dashboard: what is done, what is open, and when it ends at the measured pace.
+
+    python3 scripts/progress_dashboard.py            # measure main and serve http://127.0.0.1:8770
+    python3 scripts/progress_dashboard.py --once     # write tmp/progress-dashboard/index.html and stop
+
+Nothing is ticked by hand. Every number is counted in the files of a commit of main: views, catalogs, card
+decks, image ledgers and source mappings. The same counts run over the past commits, so the pace is known from
+the first start. Order and scope of the work are in scripts/config/progress-dashboard-plan.json; half-years and
+school years come from the views.
+
+The pace of a kind of work is its progress since the start of the history, in the Gymnasium and in the linear
+algebra course, divided by the days on which it progressed ("early"), or by all days since its first progress,
+pauses included ("late"). An ETA is the open work in the order of the plan divided by that pace, as a range from
+early to late. Kinds run side by side, phases one after the other unless the plan lets them overlap. A kind
+without measured progress has no pace and no ETA; the page says so.
+
+Only the standard library is needed. The page listens on 127.0.0.1 and sends nothing anywhere; an anonymous
+`git fetch` of the public main is its only network access (`--no-fetch` turns it off).
+"""
+
+import argparse
+from collections import defaultdict
+from datetime import datetime
+import hashlib
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import json
+import math
+import os
+from pathlib import Path
+import subprocess
+import sys
+import threading
+import time
+from zoneinfo import ZoneInfo
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "scripts"))
+from check_course_formulas import formula_findings, texts  # noqa: E402
+from check_exam_pass_marks import above_achievable_pass_mark  # noqa: E402
+
+PLAN = ROOT / "scripts/config/progress-dashboard-plan.json"
+PAGE = ROOT / "scripts/config/progress-dashboard.html"
+OUTPUT = ROOT / "tmp/progress-dashboard"
+REF = "refs/skillpilot-dashboard/main"
+REMOTE = "https://github.com/enpasos/skillpilot.git"
+BERLIN = ZoneInfo("Europe/Berlin")
+GYMNASIUM = "curricula/DE/Gymnasium/"
+COURSE = "curricula/US/MIT_OCW/18.06-aligned/"
+UNIT_SIZE = 8  # understanding goals of one unit, as in the linear algebra course
+MINIMUM_ITEMS, MINIMUM_DAYS = 10, 2  # less progress than this is a side effect of other work, not a pace
+DAY = 86400
+
+
+def git(*arguments):
+    return subprocess.run(["git", "-C", str(ROOT), *arguments], check=True, capture_output=True).stdout
+
+
+class Objects:
+    """Read many files through one `git cat-file --batch`; parsed files are kept by their blob ID."""
+
+    def __init__(self):
+        self.process = subprocess.Popen(["git", "-C", str(ROOT), "cat-file", "--batch"],
+                                        stdin=subprocess.PIPE, stdout=subprocess.PIPE)
+        self.parsed = {}
+
+    def json(self, blob):
+        if blob not in self.parsed:
+            self.process.stdin.write(blob.encode() + b"\n")
+            self.process.stdin.flush()
+            size = int(self.process.stdout.readline().split()[2])
+            self.parsed[blob] = json.loads(self.process.stdout.read(size))
+            self.process.stdout.read(1)
+        return self.parsed[blob]
+
+    def keep_only(self, live):
+        self.parsed = {blob: data for blob, data in self.parsed.items() if blob in live}
+
+    def close(self):
+        self.process.stdin.close()
+        self.process.wait()
+
+
+def tree(commit):
+    """Return the JSON files the dashboard reads, as path -> blob ID."""
+    listing = git("ls-tree", "-r", "-z", commit, "--", *(GYMNASIUM + name for name in (
+        "canonical/", "composition-views/", "memory-decks/", "mapping/", "quality/goal-visualization-qa/")), COURSE)
+    files = {}
+    for entry in filter(None, listing.decode().split("\0")):
+        meta, path = entry.split("\t", 1)
+        if path.endswith(".json") and "/history/" not in path:
+            files[path] = meta.split()[2]
+    return files
+
+
+# Counting: each kind of work is a pair [done, total]. Work that is only known as "still open" is [-open, 0];
+# its total is the largest open number of the history, see `with_baselines`.
+
+def kind_of(goal):
+    if goal.get("examData") or goal.get("nodeKind") == "exam" or goal.get("semanticKind") == "practiceAssessment":
+        return "task"
+    if goal.get("nodeKind") == "memory" or goal.get("semanticKind") == "memory":
+        return "deck"
+    return "opening" if goal.get("semanticKind") == "orientation" else "goal"
+
+
+def atoms_below(goal_id, goals, seen=None):
+    seen = set() if seen is None else seen
+    if goal_id not in goals or goal_id in seen:
+        return
+    seen.add(goal_id)
+    children = goals[goal_id].get("contains") or []
+    if not children:
+        yield goal_id
+    for child in children:
+        yield from atoms_below(child, goals, seen)
+
+
+class Section:
+    def __init__(self, node, parent):
+        self.id, self.label = node["id"], node.get("label") or node["id"]
+        self.declared = bool(node.get("learningUnit"))
+        self.parent, self.children, self.own = parent, [], set()
+
+    def tree(self):
+        return [self, *(section for child in self.children for section in child.tree())]
+
+    def below(self):
+        return set().union(*(section.own for section in self.tree()))
+
+
+def sections_of(view, goals):
+    """Place every regular target of a view in its innermost section, as a learner of its course sees it."""
+    profile = (view.get("scope") or {}).get("courseProfile")
+    other = {"GK", "LK"} - {profile} if profile in ("GK", "LK") else None
+    sections = []
+
+    def offered(goal_id):
+        tags = set(goals[goal_id].get("tags") or [])
+        return not (other and other <= tags and profile not in tags)
+
+    def visit(nodes, section, role):
+        for node in nodes:
+            here, mine = section, node.get("projectionRole") or role
+            if node.get("kind") == "structure":
+                here = Section(node, section)
+                sections.append(here)
+                if section:
+                    section.children.append(here)
+            elif mine != "prerequisiteOnly" and section:
+                section.own.update(filter(offered, atoms_below(node.get("goalId"), goals)))
+            visit(node.get("children") or [], here, mine)
+
+    visit(view.get("rootNodes") or [], None, "target")
+    return sections
+
+
+def unit_counter(sections, goals):
+    """Return a function that counts the units inside some sections, at the level of the linear algebra course.
+
+    A section with at most UNIT_SIZE goals below it is one unit. A larger one is a unit that contains its
+    sections; goals of its own beyond UNIT_SIZE are cut into further units. An authored cut counts as it is.
+    """
+    content = {id(s): {g for g in s.own if kind_of(goals[g]) == "goal"} for s in sections}
+    opened = {id(s): any(kind_of(goals[g]) == "opening" for g in s.own) for s in sections}
+    below, authored, planned, closed = {}, {}, {}, {}
+    for section in reversed(sections):  # children come after their parent
+        key, own = id(section), content[id(section)]
+        below[key] = len(own) + sum(below[id(c)] for c in section.children)
+        authored[key] = any(c.declared or opened[id(c)] or authored[id(c)] for c in section.children)
+        near = own.union(*(content[id(c)] for c in section.children))
+        closed[key] = set()
+        for goal_id in section.own:
+            if kind_of(goals[goal_id]) == "task":
+                exam = goals[goal_id].get("examData") or {}
+                closed[key] |= near & set(exam.get("coveredGoalIds") or goals[goal_id].get("requires") or [])
+        if not below[key]:
+            planned[key] = 0  # exercise sections end when their tasks lie in the units
+        elif below[key] <= UNIT_SIZE and not authored[key] and not section.declared:
+            planned[key] = 1
+        else:
+            planned[key] = 1 + (math.ceil(len(own) / UNIT_SIZE) if len(own) > UNIT_SIZE else 0)
+            room = 0  # neighbouring small sections share a unit as long as they fit
+            for child in section.children:
+                alone = child.declared or opened[id(child)] or planned[id(child)] != 1
+                if not alone and below[id(child)] <= room:
+                    room -= below[id(child)]
+                else:
+                    planned[key] += planned[id(child)]
+                    room = 0 if alone else UNIT_SIZE - below[id(child)]
+
+    def count(chosen):
+        inside = [section for top in chosen for section in top.tree()]
+        total, openings = sum(planned[id(top)] for top in chosen), sum(opened[id(s)] for s in inside)
+        return {"units": [sum(s.declared for s in inside), total], "openings": [openings, max(total, openings)],
+                "closing": [len(set().union(*(closed[id(s)] for s in inside))),
+                            len(set().union(*(content[id(s)] for s in inside)))]}
+
+    return count
+
+
+def parts_of(sections, goals):
+    """Return the half-years or school years: the sections below the last one that still holds nearly everything."""
+    sizes = {id(s): sum(kind_of(goals[g]) == "goal" for g in s.below()) for s in sections}
+    level = [section for section in sections if section.parent is None and sizes[id(section)]]
+    while level:
+        largest = max(level, key=lambda section: sizes[id(section)])
+        children = [child for child in largest.children if sizes[id(child)]]
+        if not children or sizes[id(largest)] < 0.8 * sum(sizes[id(section)] for section in level):
+            break
+        level = children
+    return level
+
+
+def approved_images(files, objects, path):
+    """Return goal -> whether its image has the second review and, in Physics, a decided arrow review."""
+    images = {}
+    for record in objects.json(files[path])["records"] if path in files else []:
+        if not record.get("language") and record.get("visualizationState") == "available":
+            arrows = (record.get("directedQuantityArrowReview") or {}).get("status")
+            images[record["goalId"]] = record.get("contentApprovedChatGpt") == "yes" and arrows != "undecided"
+    return images
+
+
+def measure_subject(config, files, objects):
+    """Count one Gymnasium subject in all its Länder; the result depends only on the files it is given."""
+    catalog = GYMNASIUM + f"canonical/DE_DEU_S_GYM_CANONICAL_{config['catalog']}.de.json"
+    if catalog not in files:
+        return {}
+    document = objects.json(files[catalog])
+    goals = {goal["id"]: goal for goal in document["goals"]}
+    atoms = {goal_id for goal_id, goal in goals.items() if not goal.get("contains")}
+    images = approved_images(files, objects, GYMNASIUM + f"quality/goal-visualization-qa/{config['ledger']}.qa.json")
+    carded = set()
+    for goal in goals.values():
+        source = (goal.get("extendedData") or {}).get("vocabularySource")
+        deck = GYMNASIUM + "memory-decks/" + source.rsplit("/", 1)[-1] if isinstance(source, str) else None
+        for card in objects.json(files[deck]).get("cards", []) if deck in files else []:
+            carded.update(card.get("originGoalIds") or [])
+    plain = {g: sum(1 for _, text in texts(goals[g]) if formula_findings(text)) for g in atoms}
+    strict = {g for g in atoms if (goals[g].get("examData") or {}).get("scoring")
+              and above_achievable_pass_mark(goals[g]["examData"])}
+    sourced = defaultdict(set)
+    for path, blob in files.items():
+        if path.startswith(GYMNASIUM + "mapping/") and path.endswith(".review.json"):
+            review = objects.json(blob)
+            if isinstance(review, dict) and review.get("targetLandscapeId") == document.get("landscapeId"):
+                for decision in review.get("decisions") or []:
+                    for goal_id in decision.get("canonicalGoalIds") or []:
+                        sourced[path.split("/")[4]].update(atoms_below(goal_id, goals))
+
+    def goal_counts(chosen, land=None):
+        content = {g for g in chosen if kind_of(goals[g]) == "goal"}
+        shown = {g for g in chosen if g in images and kind_of(goals[g]) in ("goal", "opening")}
+        counts = {"cards": [len(content & carded), len(content)], "images": [sum(images[g] for g in shown), len(shown)],
+                  "formulas": [-sum(plain[g] for g in chosen), 0], "passmarks": [-len(strict & set(chosen)), 0]}
+        if land in sourced:
+            counts["sources"] = [len(content & sourced[land]), len(content)]
+        return counts
+
+    views = defaultdict(lambda: defaultdict(list))
+    hessian = set()
+    for path, blob in sorted(files.items()):
+        if path.startswith(GYMNASIUM + f"composition-views/{config['views']}/") and path.endswith(".view.json"):
+            view = objects.json(blob)
+            scope, sections = view.get("scope") or {}, sections_of(view, goals)
+            land = scope.get("jurisdiction") or "DE"
+            if land == "DE-HE":
+                hessian |= set().union(*(section.own for section in sections))
+            if scope.get("durationModel") != "G8":  # G8 gets no unit work of its own (30 November 2026)
+                views[land][scope.get("stage") or "CrossStage"].append(sections)
+
+    result = {}
+    for land, stages in views.items():
+        chosen_stages = {"all": stages["CrossStage"] or stages["SekII"] or stages["SekI"]}
+        if land in config.get("partsOf", []) and stages["SekII"] and stages["SekI"]:
+            chosen_stages = {"SekII": stages["SekII"], "SekI": stages["SekI"], **chosen_stages}
+        upper = set()
+        for stage, entries in chosen_stages.items():
+            own = [set().union(*(section.own for section in sections)) for sections in entries]
+            mine = set().union(*own) - (upper if stage == "SekI" else set())
+            upper = mine if stage == "SekII" else upper
+            sections = entries[max(range(len(entries)), key=lambda index: len(own[index]))]
+            units = unit_counter(sections, goals)
+            whole = {**units([s for s in sections if s.parent is None]), **goal_counts(mine, land)}
+            result[f"{land}/{stage}"] = whole
+            if stage == "all" or len(chosen_stages) == 1:
+                continue
+            rest = {kind: list(pair) for kind, pair in whole.items()}
+            for part in parts_of(sections, goals):
+                inside = mine & set().union(*(s.below() for entry in entries for s in entry if s.id == part.id))
+                mine = mine - inside
+                counts = {**units([part]), **goal_counts(inside, land)}
+                result[f"{land}/{stage}/{part.id}"] = {**counts, "label": part.label}
+                for kind, pair in counts.items():
+                    rest[kind] = [rest[kind][0] - pair[0], rest[kind][1] - pair[1]]
+            result[f"{land}/{stage}/rest"] = {**rest, "label": "Kurs als Ganzes"}
+    result["catalog/all"] = {**goal_counts(atoms), "oldunits": [
+        -sum(unit.get("kind") == "learningUnit" for unit in document.get("programUnits") or []), 0]}
+    if hessian:
+        result["catalog/beyond-hesse"] = goal_counts(atoms - hessian)
+    return result
+
+
+def measure_course(files, objects):
+    """Count the linear algebra course: the only finished course in the new form, and so part of the pace."""
+    path = next((p for p in files if p.startswith(COURSE + "json/US_MAS_U_SKILLPILOT_LINEAR_ALGEBRA.")), None)
+    if path is None:
+        return {}
+    document = objects.json(files[path])
+    goals = {goal["id"]: goal for goal in document["goals"]}
+    atoms = {goal_id for goal_id, goal in goals.items() if not goal.get("contains")}
+    content = {g for g in atoms if kind_of(goals[g]) == "goal"}
+    units = sum(1 for goal in goals.values() if goal.get("learningUnit")) or len(document.get("programUnits") or [])
+    covered = set().union(*((goals[g].get("examData") or {}).get("coveredGoalIds") or [] for g in atoms))
+    carded = {origin for deck, blob in files.items() if deck.startswith(COURSE + "json/") and "deck" in deck
+              for card in objects.json(blob).get("cards", []) for origin in card.get("originGoalIds") or []}
+    openings = sum(kind_of(goals[g]) == "opening" for g in atoms)
+    return {"course/all": {
+        "units": [units, units], "openings": [openings, openings], "closing": [len(content & covered), len(content)],
+        "cards": [len(content & carded), len(content)],
+        "formulas": [-sum(1 for goal in goals.values() for _, text in texts(goal) if formula_findings(text)), 0]}}
+
+
+def inputs(config, files):
+    """Return the files one subject reads, so that an unchanged subject is never counted twice."""
+    if config is None:
+        return {path: blob for path, blob in files.items() if path.startswith(COURSE)}
+    starts = (GYMNASIUM + f"canonical/DE_DEU_S_GYM_CANONICAL_{config['catalog']}.de.json",
+              GYMNASIUM + f"composition-views/{config['views']}/", GYMNASIUM + "memory-decks/",
+              GYMNASIUM + f"quality/goal-visualization-qa/{config['ledger']}.qa.json")
+    return {path: blob for path, blob in files.items() if path.startswith(starts)
+            or path.startswith(GYMNASIUM + "mapping/") and any(word in path for word in config["mapping"])}
+
+
+def measure(commit, plan, objects, cache, rules):
+    files = tree(commit)
+    counts, live = {}, set()
+    for subject, config in [*plan["subjects"].items(), ("course", None)]:
+        chosen = inputs(config, files)
+        key = hashlib.sha256(json.dumps([rules, config, sorted(chosen.items())]).encode()).hexdigest()
+        if key not in cache:
+            cache[key] = measure_subject(config, chosen, objects) if config else measure_course(chosen, objects)
+            live |= set(chosen.values())
+        counts[subject] = cache[key]
+    if live:
+        objects.keep_only(live)
+    return counts
+
+
+def history(plan, head, log=print):
+    """Count every merge of main since the plan's start; only new commits and changed subjects cost time."""
+    OUTPUT.mkdir(parents=True, exist_ok=True)
+    store = OUTPUT / "measurements.json"
+    # Counts of older rules or of other subjects must not mix with the present ones.
+    code = b"".join((ROOT / "scripts" / name).read_bytes() for name in (
+        "progress_dashboard.py", "check_course_formulas.py", "check_exam_pass_marks.py"))
+    rules = hashlib.sha256(code + json.dumps(plan["subjects"], sort_keys=True).encode()).hexdigest()
+    saved = json.loads(store.read_text()) if store.exists() else {}
+    if saved.get("rules") != rules:
+        saved = {"rules": rules, "cache": {}, "commits": {}}
+    lines = git("log", "--first-parent", "--format=%H %ct %s", f"--since={plan['historyStart']}T00:00:00+01:00", head)
+    commits = [line.split(" ", 2) for line in lines.decode().splitlines()][::-1]
+    missing = [sha for sha, _, _ in commits if sha not in saved["commits"]]
+    if missing:
+        objects = Objects()
+        try:
+            for index, sha in enumerate(missing, 1):
+                saved["commits"][sha] = measure(sha, plan, objects, saved["cache"], rules)
+                if index % 20 == 0 or index == len(missing):
+                    log(f"measured {index} of {len(missing)} commits")
+        finally:
+            objects.close()
+        temporary = store.with_suffix(".part")
+        temporary.write_text(json.dumps(saved, separators=(",", ":")))
+        temporary.replace(store)
+    return [{"sha": sha, "time": int(stamp), "title": title, "counts": saved["commits"][sha]}
+            for sha, stamp, title in commits]
+
+
+# Pace and ETA
+
+def with_baselines(points):
+    """Turn "still open" counts into done and total: the total is the largest number that was ever open."""
+    most = max((-done for _, done, total in points if total == 0), default=0)
+    return [(when, done + most, most) if total == 0 and done <= 0 and most else (when, done, total)
+            for when, done, total in points]
+
+
+def series(log, subject, scope, kind):
+    points = []
+    for entry in log:
+        pair = ((entry["counts"].get(subject) or {}).get(scope) or {}).get(kind)
+        if pair:
+            points.append((entry["time"], pair[0], pair[1]))
+    return with_baselines(points)
+
+
+def done_at(points, when):
+    value = points[0][1] if points else 0
+    for stamp, done, _ in points:
+        if stamp > when:
+            break
+        value = done
+    return value
+
+
+def pace(columns, now):
+    """Return the items per day of one kind of work, on its working days and with its pauses."""
+    days = defaultdict(int)
+    for points in columns:
+        for before, after in zip(points, points[1:]):
+            days[datetime.fromtimestamp(after[0], BERLIN).date()] += after[1] - before[1]
+    working = {day: items for day, items in days.items() if items > 0}
+    items = sum(working.values())
+    if items < MINIMUM_ITEMS or len(working) < MINIMUM_DAYS:
+        return None
+    today = datetime.fromtimestamp(now, BERLIN)
+    passed = max((today.hour * 60 + today.minute) / 1440, 0.25)
+    worked = sum(passed if day == today.date() else 1 for day in working)
+    since = (today.date() - min(working)).days + passed
+    return {"early": items / worked, "late": items / max(since, worked), "items": items, "days": round(worked, 1),
+            "first": min(working).isoformat(), "last": max(working).isoformat()}
+
+
+def expand(log, plan):
+    """Turn a task marked `split` into one task per half-year or school year of its view."""
+    phases = []
+    for phase in plan["phases"]:
+        tasks = []
+        for task in phase["tasks"]:
+            start = task["scopes"][0] + "/"
+            parts = {scope: counts["label"] for scope, counts in log[-1]["counts"].get(task["subject"], {}).items()
+                     if task.get("split") and scope.startswith(start)}
+            tasks += [{**task, "id": f"{task['id']}-{scope[len(start):]}", "label": f"{task['label']} · {label}",
+                       "scopes": [scope]} for scope, label in parts.items()] or [task]
+        phases.append({**phase, "tasks": tasks})
+    return phases
+
+
+def paces(log, plan, phases, now):
+    """Measure the pace of every kind; a phase with a pace of its own waits for its own first progress."""
+    def placed(chosen, kind):
+        return sorted({(task["subject"], scope) for phase in chosen for task in phase["tasks"]
+                       for scope in task["scopes"] if kind in task["kinds"]})
+
+    common, own = {}, defaultdict(dict)
+    for kind in plan["kinds"]:
+        scopes = ([(subject, "catalog/all") for subject in plan["subjects"]] if kind in plan["goalKinds"]
+                  else placed([phase for phase in phases if not phase.get("ownPace")], kind))
+        common[kind] = pace([series(log, *scope, kind) for scope in [*scopes, ("course", "course/all")]], now)
+        for phase in phases:
+            if phase.get("ownPace"):
+                own[phase["id"]][kind] = pace([series(log, *scope, kind) for scope in placed([phase], kind)], now)
+    for rates in own.values():
+        if not rates["units"]:  # without a first unit, progress there is a side effect of shared goals
+            rates.update(dict.fromkeys(rates))
+    return common, own
+
+
+def latest(ranges):
+    ranges = [item for item in ranges if item]
+    return {name: max(item[name] for item in ranges) for name in ("early", "late")} if ranges else None
+
+
+def steps(points):
+    """Keep only the steps of a curve and its ends."""
+    return [p for i, p in enumerate(points) if i in (0, len(points) - 1) or p[1] != points[i - 1][1]]
+
+
+def forecast(log, plan, now):
+    """Put the open work of every kind in the order of the plan and let each kind run at its own pace."""
+    phases = expand(log, plan)
+    common, own = paces(log, plan, phases, now)
+    # `start` is when a wave of overlapping phases begins, in days from now; None when nobody can know it yet.
+    start = wave_end = {"early": 0.0, "late": 0.0}
+    queue, result = None, []
+    for phase in phases:
+        if queue is None or not phase.get("overlaps"):
+            start = wave_end
+            queue = defaultdict(lambda: {"early": 0.0, "late": 0.0})
+        rates = own.get(phase["id"], common)
+        tasks = []
+        for task in phase["tasks"]:
+            rows = []
+            for kind in task["kinds"]:
+                columns = [c for c in (series(log, task["subject"], scope, kind) for scope in task["scopes"]) if c]
+                done, total = sum(c[-1][1] for c in columns), sum(c[-1][2] for c in columns)
+                if total <= 0:
+                    continue
+                row = {"kind": kind, "done": done, "total": total, "open": total - done,
+                       "week": done - sum(done_at(c, now - 7 * DAY) for c in columns),
+                       "points": steps([[e["time"], sum(done_at(c, e["time"]) for c in columns)] for e in log])}
+                if row["open"] > 0 and rates[kind]:
+                    for name in queue[kind]:
+                        queue[kind][name] += row["open"] / rates[kind][name]
+                    row["days"] = dict(queue[kind])
+                rows.append(row)
+            waiting = [row for row in rows if row["open"] > 0]
+            tasks.append({"id": task["id"], "label": task["label"], "rows": rows, "finished": not waiting,
+                          "share": sum(r["done"] / r["total"] for r in rows) / len(rows) if rows else 1,
+                          "unknown": [row["kind"] for row in waiting if "days" not in row],
+                          "days": latest(row.get("days") for row in waiting)})
+        for item in [*tasks, *(row for task in tasks for row in task["rows"])]:
+            if item.get("days") and start:
+                item["eta"] = {name: now + (start[name] + item["days"][name]) * DAY for name in start}
+        days, finished = latest(task["days"] for task in tasks), all(task["finished"] for task in tasks)
+        result.append({"id": phase["id"], "label": phase["label"], "note": phase.get("note", ""), "tasks": tasks,
+                       "finished": finished, "share": sum(task["share"] for task in tasks) / len(tasks),
+                       "days": days, "eta": latest(task.get("eta") for task in tasks), "waits": start is None,
+                       "ownPace": bool(phase.get("ownPace")),
+                       "unknown": sorted({kind for task in tasks for kind in task["unknown"]})})
+        if not finished:
+            known = days and start and wave_end
+            wave_end = {name: max(wave_end[name], start[name] + days[name]) for name in days} if known else None
+    return result, common
+
+
+def report(plan, fetched, now=None):
+    log = history(plan, REF, log=lambda text: print(text, flush=True))
+    if not log:
+        raise SystemExit(f"No commit of main since {plan['historyStart']}; is the history complete?")
+    now = now or time.time()
+    phases, rates = forecast(log, plan, now)
+    return {"generated": now, "fetched": fetched, "commit": {k: log[-1][k] for k in ("sha", "time", "title")},
+            "commits": len(log), "historyStart": log[0]["time"], "kinds": plan["kinds"], "rates": rates, "phases": phases}
+
+
+# Delivery
+
+def fetch(remote):
+    """Fetch main into a reference of its own; the branches of the checkout stay untouched."""
+    try:
+        subprocess.run(["git", "-C", str(ROOT), "-c", "credential.helper=", "fetch", "--quiet", "--no-tags", remote,
+                        f"+refs/heads/main:{REF}"], check=True, capture_output=True, timeout=300,
+                       env={**os.environ, "GIT_TERMINAL_PROMPT": "0"})
+        return time.time()
+    except (subprocess.SubprocessError, OSError) as error:
+        print(f"main could not be fetched, the last known state is shown: {error}", flush=True)
+        return None
+
+
+def ensure_reference():
+    """Start from the checkout's own origin/main when main was never fetched for the dashboard."""
+    known = subprocess.run(["git", "-C", str(ROOT), "rev-parse", "--verify", "--quiet", REF], capture_output=True)
+    if known.returncode:
+        git("update-ref", REF, git("rev-parse", "origin/main").decode().strip())
+
+
+def page(data):
+    return PAGE.read_text(encoding="utf-8").replace(
+        "/*DATA*/null", json.dumps(data, ensure_ascii=False).replace("</", "<\\/"))
+
+
+def serve(arguments):
+    state = {"data": None, "error": None}
+
+    def refresh():
+        fetched = None
+        while True:
+            fetched = (None if arguments.no_fetch else fetch(arguments.remote)) or fetched
+            try:
+                ensure_reference()
+                state["data"], state["error"] = report(json.loads(PLAN.read_text(encoding="utf-8")), fetched), None
+            except (Exception, SystemExit) as error:  # the page keeps its last state and says why it is old
+                state["error"] = f"{type(error).__name__}: {error}"
+                print(state["error"], flush=True)
+            time.sleep(arguments.minutes * 60)
+
+    class Handler(BaseHTTPRequestHandler):
+        def do_GET(self):
+            if self.path == "/data.json":
+                body, kind = json.dumps({"data": state["data"], "error": state["error"]}), "application/json"
+            elif self.path == "/":
+                body, kind = page(state["data"]), "text/html; charset=utf-8"
+            else:
+                return self.send_error(404)
+            self.send_response(200)
+            self.send_header("Content-Type", kind)
+            self.send_header("Cache-Control", "no-store")
+            self.end_headers()
+            self.wfile.write(body.encode())
+
+        def log_message(self, *_):
+            pass
+
+    server = ThreadingHTTPServer(("127.0.0.1", arguments.port), Handler)
+    threading.Thread(target=refresh, daemon=True).start()
+    print(f"Progress dashboard: http://127.0.0.1:{arguments.port} (stop with Ctrl+C)", flush=True)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        pass
+
+
+def main():
+    parser = argparse.ArgumentParser(description="Local progress dashboard with a measured ETA.")
+    parser.add_argument("--once", action="store_true", help="write the page to tmp/progress-dashboard and stop")
+    parser.add_argument("--no-fetch", action="store_true", help="use the main that is already here")
+    parser.add_argument("--port", type=int, default=8770)
+    parser.add_argument("--minutes", type=float, default=5, help="time between two measurements")
+    parser.add_argument("--remote", default=REMOTE, help="where main is fetched from")
+    arguments = parser.parse_args()
+    if not arguments.once:
+        return serve(arguments)
+    fetched = None if arguments.no_fetch else fetch(arguments.remote)
+    ensure_reference()
+    data = report(json.loads(PLAN.read_text(encoding="utf-8")), fetched)
+    (OUTPUT / "index.html").write_text(page(data), encoding="utf-8")
+    print(f"Written: {OUTPUT / 'index.html'}")
+
+
+if __name__ == "__main__":
+    main()

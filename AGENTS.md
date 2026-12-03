@@ -19,6 +19,26 @@ complete the assignment and, if desired, start eligible voluntary study.
 A required Cockpit handoff is a product gap even if it occurs only once.
 See the [learning workflow](docs/concept/runtime-workflows/learning-workflow.md#sec-learning-workflow).
 
+## Product decision of 3 December 2026: three more subjects, and progress with an ETA is measured
+
+On **3 December 2026** the Product Owner decided two things on the way to the
+new form (the level of the linear algebra course).
+
+- **Subjects.** After Mathematics and Physics, in Hesse and then in all Länder
+  with the canonical form, **Chemistry, Biology and Economics**
+  (Wirtschaftswissenschaften) follow. Economics is new against the strategy of
+  27 November, which kept it without new work; the order of the strategy stays.
+- **A local dashboard instead of estimates in days.** It shows the tasks, ticks
+  them off and estimates their end from progress per time.
+  `python3 scripts/progress_dashboard.py` serves it at
+  `http://127.0.0.1:8770`. Every number is counted in the files of a commit of
+  `main`, also for the past commits; nothing is entered or ticked by hand.
+  Order and scope of the work are in
+  `scripts/config/progress-dashboard-plan.json`. A kind of work without
+  measured progress has no ETA, and the other Länder get theirs from the first
+  Land. Human acceptance is not counted. The dashboard is a report: it blocks
+  nothing and proves no quality level.
+
 ## Product decision of 3 December 2026: the learning focus replaces exam preparation
 
 On **3 December 2026** the Product Owner replaced the "preparation for an

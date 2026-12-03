@@ -1,0 +1,798 @@
+{
+  "description": "Order and scope of the work shown by scripts/progress_dashboard.py. A task is a subject with one or more scopes (Land/stage) and the kinds of work counted there; `split` cuts it into the half-years or school years of its view. The order of phases and tasks is the order in which open work is expected to be done. A phase starts when the one before is finished, unless it `overlaps` it. `ownPace` waits for measured progress inside the phase, because the work differs from what was measured before.",
+  "historyStart": "2026-11-27",
+  "subjects": {
+    "mathematik": {
+      "catalog": "MATHEMATIK",
+      "views": "mathematik",
+      "ledger": "mathematik",
+      "mapping": [
+        "math"
+      ],
+      "partsOf": [
+        "DE-HE"
+      ]
+    },
+    "physik": {
+      "catalog": "PHYSIK",
+      "views": "physik",
+      "ledger": "physik",
+      "mapping": [
+        "physi"
+      ],
+      "partsOf": [
+        "DE-HE"
+      ]
+    },
+    "chemie": {
+      "catalog": "CHEMIE",
+      "views": "chemie",
+      "ledger": "chemie",
+      "mapping": [
+        "chem"
+      ]
+    },
+    "biologie": {
+      "catalog": "BIOLOGIE",
+      "views": "biologie",
+      "ledger": "biologie",
+      "mapping": [
+        "bio"
+      ]
+    },
+    "wirtschaft": {
+      "catalog": "WIRTSCHAFT",
+      "views": "wirtschaft",
+      "ledger": "wirtschaftswissenschaften",
+      "mapping": [
+        "wirtschaft",
+        "econom",
+        "wwg",
+        "business"
+      ]
+    }
+  },
+  "goalKinds": [
+    "images",
+    "cards",
+    "formulas",
+    "passmarks"
+  ],
+  "kinds": {
+    "images": {
+      "label": "Bilder geprüft",
+      "unit": "Bilder",
+      "help": "Bild mit unabhängiger Zweitprüfung, in Physik auch mit entschiedener Pfeilprüfung"
+    },
+    "units": {
+      "label": "Einheiten erklärt",
+      "unit": "Einheiten",
+      "help": "Abschnitte der Ansicht, die als Lerneinheit erklärt sind. Geplant: jeder Abschnitt mit Zielen; hat er mehr als 8, zusätzlich eine Untereinheit je 8 Ziele"
+    },
+    "openings": {
+      "label": "Einstiege",
+      "unit": "Einstiege",
+      "help": "Einheiten mit eigenem Einstieg"
+    },
+    "closing": {
+      "label": "Ziele mit Abschlussaufgabe",
+      "unit": "Ziele",
+      "help": "Verständnisziele, die eine Aufgabe in ihrer eigenen Einheit oder der Einheit darüber prüft"
+    },
+    "cards": {
+      "label": "Ziele mit Lernkarte",
+      "unit": "Ziele",
+      "help": "Verständnisziele mit mindestens einer Lernkarte"
+    },
+    "formulas": {
+      "label": "Formeln in TeX",
+      "unit": "Texte",
+      "help": "Texte, die Formeln noch als Klartext schreiben; Ausgangswert ist der höchste gemessene Stand"
+    },
+    "passmarks": {
+      "label": "Bestehensgrenzen",
+      "unit": "Aufgaben",
+      "help": "Aufgaben mit einer Bestehensgrenze über 85 Prozent; Ausgangswert ist der höchste gemessene Stand"
+    },
+    "sources": {
+      "label": "Amtlicher Beleg",
+      "unit": "Ziele",
+      "help": "Ziele, die eine Quellenentscheidung des Landes namentlich nennt"
+    },
+    "oldunits": {
+      "label": "Alte Einheiten umgezogen",
+      "unit": "Einheiten",
+      "help": "Einheiten im gemeinsamen Katalog, die in die Landesansichten umziehen"
+    }
+  },
+  "phases": [
+    {
+      "id": "he-upper",
+      "label": "Hessen, Oberstufe",
+      "tasks": [
+        {
+          "id": "he-ph-2",
+          "label": "Physik",
+          "subject": "physik",
+          "scopes": [
+            "DE-HE/SekII"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources",
+            "images",
+            "cards",
+            "formulas",
+            "passmarks"
+          ],
+          "split": true
+        },
+        {
+          "id": "he-ma-2",
+          "label": "Mathematik",
+          "subject": "mathematik",
+          "scopes": [
+            "DE-HE/SekII"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources",
+            "images",
+            "cards",
+            "formulas",
+            "passmarks"
+          ],
+          "split": true
+        }
+      ]
+    },
+    {
+      "id": "he-lower",
+      "label": "Hessen, Sekundarstufe I (G9)",
+      "tasks": [
+        {
+          "id": "he-ph-1",
+          "label": "Physik",
+          "subject": "physik",
+          "scopes": [
+            "DE-HE/SekI"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources",
+            "images",
+            "cards",
+            "formulas",
+            "passmarks"
+          ],
+          "split": true
+        },
+        {
+          "id": "he-ma-1",
+          "label": "Mathematik",
+          "subject": "mathematik",
+          "scopes": [
+            "DE-HE/SekI"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources",
+            "images",
+            "cards",
+            "formulas",
+            "passmarks"
+          ],
+          "split": true
+        }
+      ],
+      "overlaps": true
+    },
+    {
+      "id": "laender",
+      "label": "Alle anderen Länder",
+      "note": "Texte, Bilder und Karten sind mit Hessen geteilt. Je Land kommen Einheiten, Reihenfolge und Belege dazu.",
+      "tasks": [
+        {
+          "id": "bw-ma",
+          "label": "Baden-Württemberg · Mathematik",
+          "subject": "mathematik",
+          "scopes": [
+            "DE-BW/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources"
+          ]
+        },
+        {
+          "id": "bw-ph",
+          "label": "Baden-Württemberg · Physik",
+          "subject": "physik",
+          "scopes": [
+            "DE-BW/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources"
+          ]
+        },
+        {
+          "id": "by-ma",
+          "label": "Bayern · Mathematik",
+          "subject": "mathematik",
+          "scopes": [
+            "DE-BY/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources"
+          ]
+        },
+        {
+          "id": "by-ph",
+          "label": "Bayern · Physik",
+          "subject": "physik",
+          "scopes": [
+            "DE-BY/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources"
+          ]
+        },
+        {
+          "id": "be-ma",
+          "label": "Berlin · Mathematik",
+          "subject": "mathematik",
+          "scopes": [
+            "DE-BE/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources"
+          ]
+        },
+        {
+          "id": "be-ph",
+          "label": "Berlin · Physik",
+          "subject": "physik",
+          "scopes": [
+            "DE-BE/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources"
+          ]
+        },
+        {
+          "id": "bb-ma",
+          "label": "Brandenburg · Mathematik",
+          "subject": "mathematik",
+          "scopes": [
+            "DE-BB/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources"
+          ]
+        },
+        {
+          "id": "bb-ph",
+          "label": "Brandenburg · Physik",
+          "subject": "physik",
+          "scopes": [
+            "DE-BB/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources"
+          ]
+        },
+        {
+          "id": "hb-ma",
+          "label": "Bremen · Mathematik",
+          "subject": "mathematik",
+          "scopes": [
+            "DE-HB/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources"
+          ]
+        },
+        {
+          "id": "hb-ph",
+          "label": "Bremen · Physik",
+          "subject": "physik",
+          "scopes": [
+            "DE-HB/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources"
+          ]
+        },
+        {
+          "id": "hh-ma",
+          "label": "Hamburg · Mathematik",
+          "subject": "mathematik",
+          "scopes": [
+            "DE-HH/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources"
+          ]
+        },
+        {
+          "id": "hh-ph",
+          "label": "Hamburg · Physik",
+          "subject": "physik",
+          "scopes": [
+            "DE-HH/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources"
+          ]
+        },
+        {
+          "id": "mv-ma",
+          "label": "Mecklenburg-Vorpommern · Mathematik",
+          "subject": "mathematik",
+          "scopes": [
+            "DE-MV/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources"
+          ]
+        },
+        {
+          "id": "mv-ph",
+          "label": "Mecklenburg-Vorpommern · Physik",
+          "subject": "physik",
+          "scopes": [
+            "DE-MV/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources"
+          ]
+        },
+        {
+          "id": "ni-ma",
+          "label": "Niedersachsen · Mathematik",
+          "subject": "mathematik",
+          "scopes": [
+            "DE-NI/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources"
+          ]
+        },
+        {
+          "id": "ni-ph",
+          "label": "Niedersachsen · Physik",
+          "subject": "physik",
+          "scopes": [
+            "DE-NI/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources"
+          ]
+        },
+        {
+          "id": "nw-ma",
+          "label": "Nordrhein-Westfalen · Mathematik",
+          "subject": "mathematik",
+          "scopes": [
+            "DE-NW/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources"
+          ]
+        },
+        {
+          "id": "nw-ph",
+          "label": "Nordrhein-Westfalen · Physik",
+          "subject": "physik",
+          "scopes": [
+            "DE-NW/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources"
+          ]
+        },
+        {
+          "id": "rp-ma",
+          "label": "Rheinland-Pfalz · Mathematik",
+          "subject": "mathematik",
+          "scopes": [
+            "DE-RP/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources"
+          ]
+        },
+        {
+          "id": "rp-ph",
+          "label": "Rheinland-Pfalz · Physik",
+          "subject": "physik",
+          "scopes": [
+            "DE-RP/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources"
+          ]
+        },
+        {
+          "id": "sl-ma",
+          "label": "Saarland · Mathematik",
+          "subject": "mathematik",
+          "scopes": [
+            "DE-SL/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources"
+          ]
+        },
+        {
+          "id": "sl-ph",
+          "label": "Saarland · Physik",
+          "subject": "physik",
+          "scopes": [
+            "DE-SL/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources"
+          ]
+        },
+        {
+          "id": "sn-ma",
+          "label": "Sachsen · Mathematik",
+          "subject": "mathematik",
+          "scopes": [
+            "DE-SN/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources"
+          ]
+        },
+        {
+          "id": "sn-ph",
+          "label": "Sachsen · Physik",
+          "subject": "physik",
+          "scopes": [
+            "DE-SN/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources"
+          ]
+        },
+        {
+          "id": "st-ma",
+          "label": "Sachsen-Anhalt · Mathematik",
+          "subject": "mathematik",
+          "scopes": [
+            "DE-ST/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources"
+          ]
+        },
+        {
+          "id": "st-ph",
+          "label": "Sachsen-Anhalt · Physik",
+          "subject": "physik",
+          "scopes": [
+            "DE-ST/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources"
+          ]
+        },
+        {
+          "id": "sh-ma",
+          "label": "Schleswig-Holstein · Mathematik",
+          "subject": "mathematik",
+          "scopes": [
+            "DE-SH/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources"
+          ]
+        },
+        {
+          "id": "sh-ph",
+          "label": "Schleswig-Holstein · Physik",
+          "subject": "physik",
+          "scopes": [
+            "DE-SH/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources"
+          ]
+        },
+        {
+          "id": "th-ma",
+          "label": "Thüringen · Mathematik",
+          "subject": "mathematik",
+          "scopes": [
+            "DE-TH/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources"
+          ]
+        },
+        {
+          "id": "th-ph",
+          "label": "Thüringen · Physik",
+          "subject": "physik",
+          "scopes": [
+            "DE-TH/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing",
+            "sources"
+          ]
+        }
+      ],
+      "ownPace": true
+    },
+    {
+      "id": "canonical",
+      "label": "Kanonische Form",
+      "note": "Gemeinsamer Katalog und nationale Ansichten: Ziele, die Hessen nicht hat, und die alten Einheiten des Katalogs.",
+      "tasks": [
+        {
+          "id": "ca-ma",
+          "label": "Mathematik",
+          "subject": "mathematik",
+          "scopes": [
+            "catalog/beyond-hesse"
+          ],
+          "kinds": [
+            "images",
+            "cards",
+            "formulas",
+            "passmarks"
+          ]
+        },
+        {
+          "id": "ca-ph",
+          "label": "Physik",
+          "subject": "physik",
+          "scopes": [
+            "catalog/beyond-hesse"
+          ],
+          "kinds": [
+            "images",
+            "cards",
+            "formulas",
+            "passmarks"
+          ]
+        },
+        {
+          "id": "ca-ma-old",
+          "label": "Mathematik, alte Katalogeinheiten",
+          "subject": "mathematik",
+          "scopes": [
+            "catalog/all"
+          ],
+          "kinds": [
+            "oldunits"
+          ]
+        },
+        {
+          "id": "ca-ph-old",
+          "label": "Physik, alte Katalogeinheiten",
+          "subject": "physik",
+          "scopes": [
+            "catalog/all"
+          ],
+          "kinds": [
+            "oldunits"
+          ]
+        },
+        {
+          "id": "ca-ma-de",
+          "label": "Mathematik, nationale Ansicht",
+          "subject": "mathematik",
+          "scopes": [
+            "DE/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing"
+          ]
+        },
+        {
+          "id": "ca-ph-de",
+          "label": "Physik, nationale Ansicht",
+          "subject": "physik",
+          "scopes": [
+            "DE/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "more",
+      "label": "Chemie, Biologie, Wirtschaftswissenschaften",
+      "note": "Gezählt am Katalog und an der nationalen Ansicht. Die Länder kommen dazu, wenn ihre Reihenfolge feststeht.",
+      "tasks": [
+        {
+          "id": "ch-g",
+          "label": "Chemie, Ziele",
+          "subject": "chemie",
+          "scopes": [
+            "catalog/all"
+          ],
+          "kinds": [
+            "images",
+            "cards",
+            "formulas",
+            "passmarks"
+          ]
+        },
+        {
+          "id": "bi-g",
+          "label": "Biologie, Ziele",
+          "subject": "biologie",
+          "scopes": [
+            "catalog/all"
+          ],
+          "kinds": [
+            "images",
+            "cards",
+            "formulas",
+            "passmarks"
+          ]
+        },
+        {
+          "id": "wi-g",
+          "label": "Wirtschaftswissenschaften, Ziele",
+          "subject": "wirtschaft",
+          "scopes": [
+            "catalog/all"
+          ],
+          "kinds": [
+            "images",
+            "cards",
+            "formulas",
+            "passmarks"
+          ]
+        },
+        {
+          "id": "ch-u",
+          "label": "Chemie, nationale Einheiten",
+          "subject": "chemie",
+          "scopes": [
+            "DE/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing"
+          ]
+        },
+        {
+          "id": "bi-u",
+          "label": "Biologie, nationale Einheiten",
+          "subject": "biologie",
+          "scopes": [
+            "DE/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing"
+          ]
+        },
+        {
+          "id": "wi-u",
+          "label": "Wirtschaftswissenschaften, nationale Einheiten",
+          "subject": "wirtschaft",
+          "scopes": [
+            "DE/all"
+          ],
+          "kinds": [
+            "units",
+            "openings",
+            "closing"
+          ]
+        }
+      ]
+    }
+  ]
+}
