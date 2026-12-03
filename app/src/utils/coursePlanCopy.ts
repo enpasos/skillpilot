@@ -72,10 +72,10 @@ export interface CoursePlanCopy {
   storedPlanRemove: string
   storedPlanRemoveQuestion: string
   storedPlanRemoveBody: string
+  storedPlanRemoveUnitAssignment: string
   storedPlanRemoveConfirm: string
   storedPlanRemoved: string
   storedPlanRemoveConflict: string
-  storedPlanRemoveRefused: string
   storedPlanRemoveFailed: string
   duplicatedGoalCount: (count: number) => string
   timelineTitle: string
@@ -193,17 +193,17 @@ const de: CoursePlanCopy = {
   storedPlanOutdated: 'Dieser Plan ist beim Schüler gespeichert, passt aber nicht mehr zum aktuellen Curriculum.',
   storedPlanReadOnly: 'Dieser Plan gilt beim Schüler.',
   storedPlanEdit: 'Diesen Plan bearbeiten',
-  storedPlanHasUnitAssignment: 'Der Plan enthält eine Lerneinheit mit Prüfungsteilen und kann hier weder bearbeitet noch entfernt werden. Ein neuer Plan, den du hier anlegst und übernimmst, ersetzt ihn.',
+  storedPlanHasUnitAssignment: 'Der Plan enthält eine Lerneinheit mit Prüfungsteilen und kann hier nicht bearbeitet werden. Ein neuer Plan, den du hier anlegst und übernimmst, ersetzt ihn.',
   storedPlanNewPlanHint: 'Mindestens ein Abschnitt nennt ein Thema, das es im aktuellen Curriculum nicht mehr gibt. Lege den Plan mit „Abschnitt hinzufügen“ neu an; er ersetzt diesen Plan, sobald du ihn übernimmst. Oder entferne den Plan beim Schüler.',
   storedPlanImportFailed: 'Der Plan des Schülers konnte nicht zum Bearbeiten geholt werden. Bitte versuche es erneut.',
   storedPlanLoadFailed: 'Ob der Schüler in diesem Fach schon einen Plan hat, konnte nicht geprüft werden.',
   storedPlanRemove: 'Beim Schüler entfernen',
   storedPlanRemoveQuestion: 'Plan beim Schüler entfernen?',
   storedPlanRemoveBody: 'Der Plan dieses Fachs wird beim Schüler gelöscht. Lernergebnisse und die Pläne anderer Fächer bleiben unverändert. Das lässt sich nicht rückgängig machen.',
+  storedPlanRemoveUnitAssignment: 'Die Lerneinheit mit Prüfungsteilen in diesem Plan wird mit entfernt; bestandene Prüfungsteile bleiben als Lernergebnisse erhalten.',
   storedPlanRemoveConfirm: 'Ja, Plan entfernen',
   storedPlanRemoved: 'Der Plan wurde beim Schüler entfernt.',
   storedPlanRemoveConflict: 'Der Plan des Schülers wurde inzwischen geändert und deshalb nicht entfernt. Er wurde neu geladen.',
-  storedPlanRemoveRefused: 'Der Plan enthält eine Lerneinheit mit Prüfungsteilen und wurde deshalb nicht entfernt.',
   storedPlanRemoveFailed: 'Der Plan konnte nicht entfernt werden. Es wurde nichts geändert. Bitte versuche es erneut.',
   duplicatedGoalCount: (count) => `${count} Lernziel${count === 1 ? '' : 'e'} bereits in einem früheren Abschnitt eingeplant`,
   timelineTitle: 'Textueller Kursplan',
@@ -321,17 +321,17 @@ const en: CoursePlanCopy = {
   storedPlanOutdated: 'This plan is stored for the learner but no longer fits the current curriculum.',
   storedPlanReadOnly: 'This plan applies to the learner.',
   storedPlanEdit: 'Edit this plan',
-  storedPlanHasUnitAssignment: 'The plan contains a learning unit with exam parts and can be neither edited nor removed here. A new plan that you set up and apply here replaces it.',
+  storedPlanHasUnitAssignment: 'The plan contains a learning unit with exam parts and cannot be edited here. A new plan that you set up and apply here replaces it.',
   storedPlanNewPlanHint: 'At least one section names a topic the current curriculum no longer holds. Set the plan up anew with “Add section”; it replaces this plan once you apply it. Or remove the plan from the learner.',
   storedPlanImportFailed: 'The learner’s plan could not be fetched for editing. Try again.',
   storedPlanLoadFailed: 'It could not be checked whether the learner already has a plan in this subject.',
   storedPlanRemove: 'Remove from the learner',
   storedPlanRemoveQuestion: 'Remove the plan from the learner?',
   storedPlanRemoveBody: 'The plan of this subject is deleted for the learner. Learning results and the plans of other subjects stay unchanged. This cannot be undone.',
+  storedPlanRemoveUnitAssignment: 'The learning unit with exam parts in this plan is removed with it; passed exam parts stay as learning results.',
   storedPlanRemoveConfirm: 'Yes, remove the plan',
   storedPlanRemoved: 'The plan was removed from the learner.',
   storedPlanRemoveConflict: 'The learner’s plan was changed in the meantime and therefore not removed. It was loaded again.',
-  storedPlanRemoveRefused: 'The plan contains a learning unit with exam parts and was therefore not removed.',
   storedPlanRemoveFailed: 'The plan could not be removed. Nothing was changed. Try again.',
   duplicatedGoalCount: (count) => `${count} goal${count === 1 ? '' : 's'} already scheduled in an earlier section`,
   timelineTitle: 'Text course plan',

@@ -131,21 +131,23 @@ class LearningPlanRemovalIntegrationTest {
     }
 
     @Test
-    void aPlanWithAUnitAssignmentIsNotRemoved() throws Exception {
+    void aPlanWithAUnitAssignmentIsRemovedLikeAnyOther() throws Exception {
         String id = learner();
         LocalDate day = LocalDate.now(BERLIN);
         plans.upsert(id, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Physik", physicsBlocks(day)), day);
         LearnerLearningPlan stored = stored(id, PHYSICS);
-        // The assignment is the learner's own choice; it is written into the stored document here.
+        // Removing always works: the assignment goes with the plan, learning results stay.
+        Map<String, Double> mastery = learners.getMastery(id);
         stored.setBlocksJson(stored.getBlocksJson().replaceFirst("\\{",
                 "{\"unitAssignment\":{\"sectionGoalId\":\"section\",\"revision\":\"1\",\"fingerprint\":\"f\"},"));
         planRepository.saveAndFlush(stored);
 
-        assertThatThrownBy(() -> plans.removePlan(id, PHYSICS, stored.getRevision()))
-                .isInstanceOfSatisfying(ResponseStatusException.class,
-                        exception -> assertThat(exception.getStatusCode()).isEqualTo(HttpStatus.CONFLICT));
+        assertThat(stored(id, PHYSICS).getBlocksJson()).contains("unitAssignment");
 
-        assertThat(planRepository.findByLearner_SkillpilotIdAndLandscapeId(id, PHYSICS)).isPresent();
+        plans.removePlan(id, PHYSICS, stored.getRevision());
+
+        assertThat(planRepository.findByLearner_SkillpilotIdAndLandscapeId(id, PHYSICS)).isEmpty();
+        assertThat(learners.getMastery(id)).isEqualTo(mastery);
     }
 
     @Test
