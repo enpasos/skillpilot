@@ -1,0 +1,299 @@
+// SPDX-License-Identifier: Apache-2.0
+// Units of a Gymnasium subject delivered without a view: its catalog clusters (rule of 3 December 2026,
+// app/src/utils/catalogUnitsByRule.ts). Asserts the shared fixture (contracts/composition-view/v1.4/examples/catalog-units,
+// expected-catalog-units.json, which the backend asserts too) on the rule's pure functions, on the learner's tree, sorted
+// tree and map as the Cockpit builds them, and on the unit validator and its report; that a subject with a view keeps
+// its view and that the rule's input and every stored field stay as they are; and the real catalogs: every Gymnasium
+// subject gets one place per goal and complete units, Englisch and Chinesisch in numbers, the linear algebra course and
+// the overview never.
+import assert from 'node:assert/strict'
+import { readFileSync, readdirSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { prepareLandscapeEntries } from '../src/hooks/useLandscapes'
+import type { SkillLandscape } from '../src/landscapeTypes'
+import { MOVED_TASK_RANK, type UiGoal } from '../src/goalTypes'
+import {
+  applyCatalogUnitsByRule, catalogOnePlace, catalogUnitsApply, catalogUnitsViewId, isCatalogUnitByRule, placeCatalogUnitsByRule,
+  projectCatalogUnits, selectCatalogUnitLandscapeIds,
+} from '../src/utils/catalogUnitsByRule'
+import { applyCompositionViewProjection } from '../src/utils/compositionViewRuntime'
+import { deriveLearnerUnitMapPreview, learnerUnitMapSubjectIds } from '../src/utils/learnerNavigation/learnerUnitMapPreview'
+import { buildLearnerUnitMapProjection } from '../src/utils/learnerNavigation/learnerUnitMapProjection'
+import { buildSortedChildrenMap } from '../src/utils/learnerNavigation/treeSiblingOrder'
+import { buildLearnerNavigationProjection, normalizeLearnerProjectedEntries } from '../src/utils/learnerTreeProjection'
+import { countTaskUnitPlacement, placeTasksInLearnerTree } from '../src/utils/taskUnitPlacement'
+import { buildDirectChildrenMap } from '../src/utils/treeProjectionRuntime'
+import { UnitGraph } from './lib/learningUnitContracts'
+import { checkViewLearningUnits, projectCatalogUnitsWithoutView, projectSourceViewUnits } from './lib/viewLearningUnits'
+import { buildViewUnitFindingsReport, catalogScopes, formatCatalogUnitsSummary } from './lib/viewUnitFindingsReport'
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
+const FIXTURE = 'contracts/composition-view/v1.4/examples/catalog-units'
+const read = (path: string) => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
+type ExpectedUnit = { id: string; parentUnitId: string | null; children?: string[]; ownGoals: string[]; opening: string | null
+  label?: string; labelEn?: string | null }
+type ExpectedTask = { rule: string; section: string | null; unit: string | null; examines: string[] }
+type ExpectedCase = {
+  id: string; scope: Record<string, string>; view: string | null; ruleApplies: boolean; units: ExpectedUnit[]
+  secondPlaces?: Array<{ goal: string; kept: string; dropped: string[]; by: string; cluster: boolean }>
+  emptiedClusters?: string[]; emptiedSections?: string[]; notShownInCockpit?: string[]; tasks?: Record<string, ExpectedTask>
+  counts?: Record<string, number>; rootChildren?: string[]; findings?: Array<{ level: number; rule: string; unitId: string | null; goalId?: string }>
+}
+const expected = read(`${FIXTURE}/expected-catalog-units.json`) as { subject: string; goals: Record<string, string>; cases: ExpectedCase[] }
+const subject = read(`${FIXTURE}/${expected.subject}`) as SkillLandscape
+const G = expected.goals
+const keyOf = new Map(Object.entries(G).map(([key, id]) => [id, key]))
+const keys = (ids: Iterable<string>) => [...ids].map(id => keyOf.get(id) ?? id)
+const noView = expected.cases.find(item => item.ruleApplies)!
+const withView = expected.cases.find(item => !item.ruleApplies)!
+const viewId = catalogUnitsViewId(subject.landscapeId)
+const graph = new UnitGraph([subject as never])
+const sortedObject = <T>(value: Record<string, T>) => Object.fromEntries(Object.entries(value).sort(([left], [right]) => left < right ? -1 : 1))
+
+/** A goal without its place in the tree (`contains`, and `extendedData` with its marks). */
+const withoutPlace = (goal: UiGoal): Partial<UiGoal> => {
+  const copy: Partial<UiGoal> = { ...goal }
+  delete copy.contains
+  delete copy.extendedData
+  delete copy[MOVED_TASK_RANK]
+  return copy
+}
+
+/** The learner's tree of a subject delivered without a view, as the Cockpit builds it (`useAppCore`), with its map. */
+function learnerTree(landscape: SkillLandscape = subject) {
+  const canonical = prepareLandscapeEntries([structuredClone(landscape)])
+  const normalized = normalizeLearnerProjectedEntries(canonical)
+  const before = structuredClone(normalized)
+  const ids = selectCatalogUnitLandscapeIds(canonical, [landscape.landscapeId], {})
+  assert.deepEqual(ids, [landscape.landscapeId], `${landscape.title}: delivered without a view, the rule applies`)
+  const ruled = placeCatalogUnitsByRule(normalized, { landscapeIds: ids })
+  assert.deepEqual(normalized, before, `${landscape.title}: the rule never changes its input`)
+  const placed = placeTasksInLearnerTree(ruled.entries, { canonicalGoals: canonical.flatMap(entry => entry.goals), materials: [] })
+  const goals = new Map(placed.entries.flatMap(entry => entry.goals).map(goal => [goal.id, goal]))
+  const { childrenByParent, navigationGoals } = buildLearnerNavigationProjection(goals, buildDirectChildrenMap(goals))
+  const rootGoals = [...navigationGoals.values()].filter(goal => goal.tags?.includes('root'))
+  const visibleGoalIds = new Set<string>()
+  const visit = (id: string) => {
+    if (visibleGoalIds.has(id)) return
+    visibleGoalIds.add(id)
+    for (const child of childrenByParent.get(id) ?? []) visit(child)
+  }
+  rootGoals.forEach(goal => visit(goal.id))
+  const input = { rootGoals, goalIndexAll: navigationGoals, visibleGoalIds, visibleChildrenByParent: childrenByParent, language: 'de' as const,
+    canonicalGoalIndexAll: new Map(canonical.flatMap(entry => entry.goals).map(goal => [goal.id, goal])), materials: [] }
+  const preview = deriveLearnerUnitMapPreview({ ...input, landscapeSources: canonical })
+  const map = buildLearnerUnitMapProjection({ ...input, units: preview.units, after: preview.after, memberUnits: preview.memberUnits })
+  const shown = buildSortedChildrenMap(new Map([...childrenByParent].map(([id, children]) => [id, [...children]])), navigationGoals, 'learner',
+    map, [])
+  return { canonical, normalized, ruled, placed, goals, navigationGoals, shown, map, preview, visibleGoalIds }
+}
+
+// 1. Rule 2 alone, on the delivered catalog: the second places and the clusters they leave without children.
+{
+  const goals = new Map(subject.goals.map(goal => [goal.id, goal]))
+  const tree = catalogOnePlace([G.R], id => goals.get(id)?.contains ?? [], id => goals.get(id)?.type === 'cluster')
+  assert.deepEqual(tree.secondPlaces.map(place => ({ goal: keyOf.get(place.goalId), kept: keyOf.get(place.keptParentId),
+    dropped: keys(place.droppedParentIds), by: place.by, cluster: place.cluster })), noView.secondPlaces, 'rule 2: second places')
+  assert.deepEqual(keys(tree.emptiedClusterIds), noView.emptiedClusters, 'rule 2: clusters left without children')
+  assert.equal(tree.order[0], G.R, 'catalog order starts at the root')
+  assert.equal(new Set(tree.order).size, subject.goals.length, 'every goal and cluster has a place in catalog order')
+}
+
+// 2. The learner's tree of the case without a view, as the Cockpit builds it.
+{
+  const { canonical, ruled, placed, goals, shown, map, preview, visibleGoalIds } = learnerTree()
+  const rule = ruled.catalogs.get(subject.landscapeId)!
+  assert.equal(rule.viewId, viewId)
+  const name = (id: string) => goals.get(id)?.type === 'cluster' && !isCatalogUnitByRule(goals.get(id))
+    ? `cluster:${keyOf.get(id)}` : isCatalogUnitByRule(goals.get(id)) && noView.units.some(unit => G[unit.id] === id) ? `unit:${keyOf.get(id)}`
+      : keyOf.get(id) ?? id
+  // Rule 1: the marks. Every cluster of the one-place tree is a section of the units by rule, with its English title.
+  for (const goal of subject.goals.filter(item => item.type === 'cluster')) {
+    const marked = ruled.entries[0].goals.find(item => item.id === goal.id)!
+    const emptied = noView.emptiedClusters!.includes(keyOf.get(goal.id)!)
+    assert.equal(isCatalogUnitByRule(marked), !emptied, `${goal.title}: marked as a section unless rule 2 left it without children`)
+    if (emptied) continue
+    assert.deepEqual([marked.extendedData?.compositionViewId, marked.extendedData?.compositionAnchorNodeId, marked.extendedData?.compositionLabelEn],
+      [viewId, goal.id, (goal as { titleEn?: string }).titleEn], `${goal.title}: mark, node ID and English label`)
+  }
+  // Rule 3: the task rule's decisions, its counts and the sections it leaves without a goal.
+  const placement = placed.placements.get(viewId)!
+  assert(placement, 'the task rule reads the clusters as sections')
+  assert.deepEqual(sortedObject(Object.fromEntries([...placement.tasks].map(([taskId, place]) => [keyOf.get(taskId) ?? taskId,
+    { rule: place.rule, section: keyOf.get(place.sectionId ?? '') ?? null, unit: keyOf.get(place.unitId ?? '') ?? null,
+      examines: keys(place.examinedGoalIds).sort() }]))), sortedObject(noView.tasks!), 'rule 3: the decisions')
+  assert.deepEqual(countTaskUnitPlacement(placement), noView.counts, 'rule 3: counts')
+  assert.deepEqual(keys(placement.removedSectionGoalIds).sort(), noView.emptiedSections, 'rule 3: sections left without a goal')
+  // The units, read by the one projection of the views, in tree order.
+  const projection = projectCatalogUnits(goals, subject.landscapeId)
+  assert.deepEqual(projection.units.map(unit => ({ id: keyOf.get(unit.id), parentUnitId: keyOf.get(unit.parentUnitId ?? '') ?? null,
+    ownGoals: keys(unit.ownGoalIds).sort(), opening: keyOf.get(unit.openingGoalId ?? '') ?? null, label: unit.label, labelEn: unit.labelEn ?? null })),
+  noView.units.map(unit => ({ id: unit.id, parentUnitId: unit.parentUnitId, ownGoals: unit.ownGoals, opening: unit.opening, label: unit.label,
+    labelEn: unit.labelEn })), 'units after the three rules')
+  for (const unit of projection.units) assert.equal(unit.goalId, unit.id, `${unit.label}: the unit's ID is the cluster's goal ID`)
+  assert.deepEqual(projection.goalIdsOutsideUnits, [], 'coverage is complete by construction')
+  assert.equal(projection.coverage, 'complete')
+  assert.deepEqual(projection.findings.filter(finding => finding.level === 1), [], 'no level 1 finding')
+  // The Cockpit shows each unit's children without the clusters that hold no goal (a display rule of the Cockpit).
+  const hidden = new Set(noView.notShownInCockpit!.map(key => `cluster:${key}`))
+  for (const unit of noView.units) {
+    assert.deepEqual(goals.get(G[unit.id])!.contains.map(name), unit.children!.filter(child => !hidden.has(child)), `${unit.id}: children in tree order`)
+  }
+  const top = [...goals.values()].filter(goal => goal.tags?.includes('root')).map(goal => goal.id)
+  assert.deepEqual(top.map(name), noView.rootChildren, 'top level')
+  for (const key of noView.notShownInCockpit!) {
+    assert(goals.has(G[key]), `${key}: stays addressable`)
+    assert(!visibleGoalIds.has(G[key]), `${key}: not shown`)
+  }
+  // Every goal stays in the goal list with its ID, requires and fields; only places and the marks change.
+  const canonicalGoals = new Map(canonical.flatMap(entry => entry.goals).map(goal => [goal.id, goal]))
+  assert.deepEqual([...goals.keys()].sort(), [...canonicalGoals.keys()].sort(), 'no goal leaves the goal list')
+  const moved = new Set([...placement.movedInto.values()].flat())
+  for (const [id, goal] of goals) {
+    const before = canonicalGoals.get(id)!
+    assert.deepEqual(withoutPlace(goal), withoutPlace(before), `fields of ${name(id)}`)
+    if (!moved.has(id) && !rule.sectionIds.includes(id)) assert.deepEqual(goal.extendedData, before.extendedData, `extendedData of ${name(id)}`)
+  }
+  // The sorted tree: each board in the order of boardOrder.ts, ties in catalog order. The own goals of T1 and T4 that no
+  // child unit needs close the board after the child unit (K1, KD); S2's cycle between T3 and T4 keeps the catalog order.
+  const sortedOrder: Record<string, string[]> = {}
+  for (const unit of noView.units) {
+    const list = (shown.get(G[unit.id]) ?? []).map(name)
+    assert.deepEqual([...list].sort(), unit.children!.filter(child => !hidden.has(child)).sort(), `${unit.id}: the sorted tree shows the children`)
+    if (unit.opening) assert.equal(list[0], unit.opening, `${unit.id}: the opening comes first`)
+    const movedHere = unit.children!.filter(child => noView.tasks![child]?.rule === 'moves')
+    assert.deepEqual(list.slice(list.length - movedHere.length), movedHere, `${unit.id}: moved tasks come last`)
+    sortedOrder[unit.id] = list
+  }
+  assert.deepEqual(sortedOrder, Object.fromEntries(noView.units.map(unit => [unit.id, unit.id === 'T1' ? ['O1', 'unit:K1', 'G11', 'TU1']
+    : unit.id === 'T4' ? ['O4', 'unit:KD', 'G41', 'G42', 'T4A'] : unit.children!.filter(child => !hidden.has(child))])), 'the sorted tree')
+  // The learner map: the subject qualifies by its derived complete coverage; each unit is a board with the tree's children.
+  assert(learnerUnitMapSubjectIds(canonical, goals).includes(subject.landscapeId), 'the subject qualifies for the learner map')
+  assert.deepEqual(map.findings, [], 'map findings')
+  assert.deepEqual([...preview.units.keys()].map(id => keyOf.get(id)).sort(), noView.units.map(unit => unit.id).sort(), 'map units')
+  for (const unit of noView.units) {
+    const identity = preview.units.get(G[unit.id])!
+    assert.equal(identity.key, `${subject.landscapeId}:${viewId}:${G[unit.id]}`, `${unit.id}: map key`)
+    assert.equal(identity.openingGoalId, unit.opening ? G[unit.opening] : undefined, `${unit.id}: map opening`)
+    assert.deepEqual((map.entries[G[unit.id]]?.children ?? []).map(name).sort(), unit.children!.filter(child => !hidden.has(child)).sort(),
+      `${unit.id}: map board equals the tree`)
+  }
+  // Idempotent: the rule on its own result changes nothing.
+  assert.deepEqual(applyCatalogUnitsByRule(ruled.entries), ruled.entries, 'idempotent')
+}
+
+// 3. The validator and its report: the configuration catalog:<subject>, its findings, counts and the rule's numbers.
+{
+  const check = checkViewLearningUnits([], new Map([[subject.landscapeId, subject]]), graph, undefined,
+    { catalogs: [{ subject: 'fixture', landscape: subject }] })
+  assert.deepEqual(check.configurations.map(item => [item.label, item.viewIds, item.selections]), [['catalog:fixture', [viewId], ['catalog']]])
+  const findings = check.report.filter(finding => finding.configuration === 'catalog:fixture').map(finding => ({ level: finding.level,
+    rule: finding.rule, unitId: keyOf.get(finding.unitId ?? '') ?? null, ...(finding.goalId ? { goalId: keyOf.get(finding.goalId) } : {}) }))
+  const order = (items: readonly object[]) => items.map(item => JSON.stringify(item)).sort()
+  assert.deepEqual(order(findings), order(noView.findings!), 'the findings of levels 1 to 3')
+  const projected = projectCatalogUnitsWithoutView(subject, { graph })!
+  assert.deepEqual(check.configurations[0].projection, projected.learner, 'the validator reads the Cockpit\'s projection')
+  const view = read(`${FIXTURE}/${withView.view}`) as Record<string, unknown>
+  const scopes = catalogScopes(subject.landscapeId, [view])
+  assert.deepEqual(scopes, { total: 48, withView: 1, withoutView: 47 }, 'one combination of Land and stage has a view')
+  const report = buildViewUnitFindingsReport(check, [], graph, new Map([[subject.landscapeId, scopes]]))
+  assert.equal(report.schemaVersion, 3)
+  assert.deepEqual(report.views, [], 'a catalog is no view row')
+  const [row] = report.catalogs
+  assert.deepEqual([row.subject, row.configuration, row.reachesFallback, row.units, row.unitsOwningGoals, row.unitsAboveEight, row.unitsWithOpening,
+    row.targetsOutsideUnits, row.removedSections, row.secondPlaces, row.emptiedClusters, row.findings.level1, row.findings.level2],
+  ['fixture', 'catalog:fixture', true, 11, 7, 1, 5, 0, 1, { lowest: 2, first: 2, clusters: 1 }, 1, 0, 4])
+  assert.deepEqual(report.findings['catalog:fixture'].length, noView.findings!.length)
+  assert.match(formatCatalogUnitsSummary(report), /^subject \(no view\)/u)
+}
+
+// 4. A subject with a view keeps its view: the rule does not apply, the view's sections are the units, no goal is marked.
+{
+  const view = read(`${FIXTURE}/${withView.view}`) as Record<string, unknown> & { viewId: string; landscapeId: string }
+  assert.deepEqual(view.scope, withView.scope)
+  const canonical = prepareLandscapeEntries([structuredClone(subject)])
+  assert.deepEqual(selectCatalogUnitLandscapeIds(canonical, [subject.landscapeId], { [subject.landscapeId]: view }), [], 'a matched view wins')
+  assert.deepEqual(selectCatalogUnitLandscapeIds(canonical, [], {}), [], 'loading or a failed lookup: no fallback')
+  const viewed = normalizeLearnerProjectedEntries(applyCompositionViewProjection(canonical, view))
+  assert.deepEqual(applyCatalogUnitsByRule(viewed, { landscapeIds: [] }), viewed, 'the tree of a view is unchanged')
+  assert(!viewed.flatMap(entry => entry.goals).some(isCatalogUnitByRule), 'no goal of a view carries the mark')
+  const units = projectSourceViewUnits(subject, view)
+  assert.deepEqual(units.units.map(unit => ({ id: unit.id, parentUnitId: unit.parentUnitId ?? null, ownGoals: keys(unit.ownGoalIds).sort(),
+    opening: keyOf.get(unit.openingGoalId ?? '') ?? null })), withView.units, 'the view\'s units')
+}
+
+// 5. Where the rule never applies: the overview, a course with units of its own, a landscape outside the Gymnasium.
+{
+  const canonicalDir = resolve(root, 'curricula/DE/Gymnasium/canonical')
+  const files = readdirSync(canonicalDir).filter(file => file.endsWith('.json') && !/_deck/u.test(file)).sort()
+  const catalogs = files.map(file => JSON.parse(readFileSync(resolve(canonicalDir, file), 'utf8')) as SkillLandscape)
+  assert.deepEqual(catalogs.filter(catalog => catalogUnitsApply(catalog)).length, 20, 'the 20 Gymnasium subjects')
+  assert(!catalogUnitsApply(catalogs.find(catalog => catalog.frameworkId === 'canonical-gymnasium-overview')), 'the overview')
+  const linearAlgebra = readdirSync(resolve(root, 'curricula')).flatMap(dir => {
+    try {
+      return readdirSync(resolve(root, 'curricula', dir), { recursive: true }).map(String)
+        .filter(file => /linear[-_]?algebra/iu.test(file) && file.endsWith('.json') && !/_deck/iu.test(file)).map(file => resolve(root, 'curricula', dir, file))
+    } catch { return [] }
+  }).map(path => JSON.parse(readFileSync(path, 'utf8')) as SkillLandscape).filter(landscape => Array.isArray(landscape.goals) && landscape.landscapeId)
+  assert(linearAlgebra.length > 0, 'the linear algebra course is in the repository')
+  for (const course of linearAlgebra) {
+    assert(!catalogUnitsApply(course), `${course.title}: the rule never applies to a course with units of its own`)
+    const entries = prepareLandscapeEntries([structuredClone(course)])
+    assert.deepEqual(applyCatalogUnitsByRule(entries), entries, `${course.title}: unchanged`)
+  }
+
+  // 6. Every Gymnasium subject: one place for every goal and cluster, complete units, no level 1 finding.
+  for (const catalog of catalogs.filter(item => catalogUnitsApply(item))) {
+    const { goals, ruled, placed } = learnerTree(catalog)
+    const rule = ruled.catalogs.get(catalog.landscapeId)!
+    const projection = projectCatalogUnits(goals, catalog.landscapeId)
+    const parents = new Map<string, string[]>()
+    const seen = new Set<string>()
+    const walk = (id: string) => {
+      if (seen.has(id)) return
+      seen.add(id)
+      for (const child of goals.get(id)?.contains ?? []) {
+        parents.set(child, [...parents.get(child) ?? [], id])
+        walk(child)
+      }
+    }
+    rule.rootIds.forEach(walk)
+    assert.deepEqual([...parents].filter(([, places]) => places.length > 1), [], `${catalog.title}: one place for every goal and cluster`)
+    assert(projection.units.length > 0 && projection.coverage === 'complete', `${catalog.title}: complete units`)
+    assert.deepEqual(projection.goalIdsOutsideUnits, [], `${catalog.title}: no target outside the units`)
+    assert.deepEqual(projection.findings.filter(finding => finding.level === 1).map(finding => finding.message), [], `${catalog.title}: no level 1 finding`)
+    assert(placed.placements.has(rule.viewId) || !placed.placements.size, `${catalog.title}: the task rule reads the clusters`)
+  }
+  const byTitle = (name: string) => catalogs.find(catalog => (catalog as { subject?: string }).subject === name)!
+  {
+    // Englisch: five topics of the E-Phase and two of each Q phase are units; the exercise tasks move into the topic of
+    // what they examine, four of five exercise clusters are left without a goal; the Abitur tasks close the subject.
+    const { goals, placed, ruled } = learnerTree(byTitle('Englisch'))
+    const rule = ruled.catalogs.get(byTitle('Englisch').landscapeId)!
+    const projection = projectCatalogUnits(goals, byTitle('Englisch').landscapeId)
+    const placement = placed.placements.get(rule.viewId)!
+    assert.deepEqual([projection.units.length, projection.units.filter(unit => unit.ownGoalIds.length).length], [22, 22], 'Englisch: units')
+    assert.deepEqual(countTaskUnitPlacement(placement), { stays: 0, closesUnitAbove: 7, moves: 7, staysNoExaminedGoal: 0, staysNoCommonUnit: 0 },
+      'Englisch: tasks')
+    assert.equal(placement.removedSectionGoalIds.filter(id => goals.get(id)?.title.startsWith('Übungen')).length, 4, 'Englisch: exercise clusters left empty')
+    assert.deepEqual([rule.secondPlaces.length, rule.emptiedClusterIds.length], [0, 0], 'Englisch: no second place')
+  }
+  {
+    // Chinesisch: its orientation goal lies under the subject and under the E-Phase, its ten exercise goals under a phase
+    // and under that phase's "Übungen" cluster: each keeps the lowest place.
+    const chinese = byTitle('Chinesisch')
+    const { goals, ruled } = learnerTree(chinese)
+    const rule = ruled.catalogs.get(chinese.landscapeId)!
+    const placeOf = (id: string) => [...goals.values()].filter(goal => goal.contains.includes(id)).map(goal => goal.title)
+    const why = chinese.goals.find(goal => goal.title.startsWith('Warum Chinesisch'))!
+    assert.deepEqual(placeOf(why.id), ['E-Phase Chinesisch'], 'Chinesisch: the orientation goal opens the E-Phase')
+    assert.deepEqual([rule.secondPlaces.length, rule.secondPlaces.filter(place => place.by === 'lowest').length, rule.emptiedClusterIds.length],
+      [11, 11, 0], 'Chinesisch: eleven second places, the lowest wins each')
+    for (const place of rule.secondPlaces.filter(item => item.goalId !== why.id)) {
+      assert.deepEqual(placeOf(place.goalId).map(title => title.startsWith('Übungen')), [true], `Chinesisch: ${place.goalId} stays in its exercises`)
+    }
+  }
+}
+
+console.log('catalog units by rule: fixture (rules 1 to 4, tree, sorted tree, map, validator, report), view case, real catalogs ok')

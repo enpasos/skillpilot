@@ -4,6 +4,7 @@ import type { UiGoal } from '../../goalTypes'
 import type { MapPracticeMaterial } from '../../components/learningUnitMap/types'
 import type { GoalPlacement, ProgramUnit } from '../../landscapeTypes'
 import { isCompositionStructureNode } from '../treeProjectionRuntime'
+import { isCatalogUnitByRule } from '../catalogUnitsByRule'
 import { declaresEveryAtomInOneLearningUnit, deriveLearningUnitHierarchy } from '../learningUnitHierarchy'
 import { compositionSiblingOrder } from '../unitStudyOrder'
 import { isOrientationGoal } from '../../goalTypes'
@@ -222,7 +223,11 @@ export interface LearnerUnitMapPreview {
   memberUnits: LearnerMapMemberUnit[]
 }
 
-const viewNodeId = (goal: UiGoal) => typeof goal.extendedData?.compositionNodeId === 'string' ? goal.extendedData.compositionNodeId : undefined
+// A catalog cluster that is a unit by rule (a subject delivered without a view) is its own node: its goal ID.
+const viewNodeId = (goal: UiGoal) => typeof goal.extendedData?.compositionNodeId === 'string' ? goal.extendedData.compositionNodeId
+  : isCatalogUnitByRule(goal) ? goal.extendedData!.compositionAnchorNodeId as string : undefined
+/** A section of the learner's tree: a structure node of a view, or a catalog cluster that is a unit by rule. */
+const isViewSection = (goal: UiGoal) => isCompositionStructureNode(goal) || isCatalogUnitByRule(goal)
 const viewId = (goal: UiGoal) => typeof goal.extendedData?.compositionViewId === 'string' ? goal.extendedData.compositionViewId : ''
 const metadataSignature = (value: unknown): string => JSON.stringify(value, (_key, entry: unknown) =>
   entry && typeof entry === 'object' && !Array.isArray(entry)
@@ -291,7 +296,7 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
   const materials = input.materials ?? UNIT_MAP_LEARNING_MATERIALS
   const viewUnits = viewUnitsOf(input, materials)
   const declaredViewUnit = (id: string) => viewUnits.get(id)?.declaration ? viewUnits.get(id) : undefined
-  const isSection = (goal: UiGoal | undefined): goal is UiGoal => !!goal && isCompositionStructureNode(goal)
+  const isSection = (goal: UiGoal | undefined): goal is UiGoal => !!goal && isViewSection(goal)
     // A single-stage projection may expose its actual stage as a root. Its
     // explicit identity still belongs to the shared stage calendar; a subject
     // root or an unknown structure never gains a unit from its title or tag.
@@ -478,7 +483,7 @@ function viewUnitsOf(input: Pick<LearnerUnitMapPreviewInput, 'goalIndexAll' | 'v
   const units = new Map<string, ProjectedViewUnit>()
   const viewIds = new Set<string>()
   for (const goal of input.goalIndexAll.values()) {
-    if (isCompositionStructureNode(goal) && viewId(goal) && input.visibleGoalIds.has(goal.id)) viewIds.add(viewId(goal))
+    if (isViewSection(goal) && viewId(goal) && input.visibleGoalIds.has(goal.id)) viewIds.add(viewId(goal))
   }
   if (!viewIds.size) return units
   const childrenOf = (id: string) => (input.visibleChildrenByParent.get(id) ?? []).filter(child => input.visibleGoalIds.has(child))

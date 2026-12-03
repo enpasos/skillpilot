@@ -16,6 +16,7 @@ import { getDisplayFiltersForLandscapeSelection } from '../utils/landscapeFilter
 import { normalizeTrainerLandscapeId } from '../utils/trainerLandscapeContext'
 import { normalizeLearnerProjectedEntries } from '../utils/learnerTreeProjection'
 import { placeTasksInLearnerTree, shownSectionsAbove } from '../utils/taskUnitPlacement'
+import { applyCatalogUnitsByRule, selectCatalogUnitLandscapeIds } from '../utils/catalogUnitsByRule'
 import { CANONICAL_GYMNASIUM_ROOT_ID, isRepositoryGymnasiumFramework } from '../utils/curriculumDisplay'
 import { getGoalNavigationSearch, getStoredLandscapeIdForRole, normalizeLearnerLandscapeId } from '../utils/learnerProfile'
 import {
@@ -337,6 +338,9 @@ export function useAppCore({
   const [loadingMatchedCompositionViews, setLoadingMatchedCompositionViews] = React.useState(false)
   const [compositionViewError, setCompositionViewError] = React.useState<Error | null>(null)
   const [matchedCompositionRequestKey, setMatchedCompositionRequestKey] = React.useState('')
+  // The landscapes whose view lookup answered "no view" (HTTP 204): a Gymnasium subject among them is delivered as its
+  // catalog, whose clusters are its units (rule of 3 December 2026, catalogUnitsByRule.ts).
+  const [noViewLandscapeIds, setNoViewLandscapeIds] = React.useState<string[]>([])
 
   const [learnerGraphRefreshToken, setLearnerGraphRefreshToken] = React.useState(0)
   const runtimeCatalogReady = runtimeCatalogState.mode === 'package' || runtimeCatalogState.mode === 'repository'
@@ -595,6 +599,7 @@ export function useAppCore({
       setMatchedCompositionViewsByLandscapeId((current) =>
         Object.keys(current).length === 0 ? current : {},
       )
+      setNoViewLandscapeIds((current) => current.length === 0 ? current : [])
       setLoadingMatchedCompositionViews(false)
       setCompositionViewError(null)
       setMatchedCompositionRequestKey(compositionRequestKey)
@@ -603,6 +608,7 @@ export function useAppCore({
 
     const controller = new AbortController()
     const signal = controller.signal
+    const noView: string[] = []
     setLoadingMatchedCompositionViews(true)
     setCompositionViewError(null)
     void Promise.all(
@@ -635,6 +641,7 @@ export function useAppCore({
 
         const res = await fetch(url, { signal })
         if (res.status === 204) {
+          noView.push(landscapeId)
           return null
         }
         if (!res.ok) {
@@ -652,6 +659,7 @@ export function useAppCore({
           next[entry[0]] = entry[1]
         })
         setMatchedCompositionViewsByLandscapeId(next)
+        setNoViewLandscapeIds(noView.sort())
         setLoadingMatchedCompositionViews(false)
         setCompositionViewError(null)
         setMatchedCompositionRequestKey(compositionRequestKey)
@@ -660,6 +668,7 @@ export function useAppCore({
         if (signal.aborted) return
         console.warn('[useAppCore] Failed to load matching composition views', error)
         setMatchedCompositionViewsByLandscapeId({})
+        setNoViewLandscapeIds([])
         setLoadingMatchedCompositionViews(false)
         setCompositionViewError(error instanceof Error ? error : new Error('Failed to load composition view'))
         setMatchedCompositionRequestKey(compositionRequestKey)
@@ -681,12 +690,21 @@ export function useAppCore({
     const rawEntriesWithMatchedCompositionView = graphSourceLandscapeEntries.filter((entry) =>
       !!effectiveMatchedCompositionViewsByLandscapeId[entry.meta.landscapeId],
     )
+    // A Gymnasium subject without a view for the learner's scope: the backend delivers its catalog, whose clusters are its
+    // units by rule. Its entry joins the learner's tree as delivered (no placement heuristics).
+    const catalogUnitLandscapeIds = role === 'learner'
+      ? selectCatalogUnitLandscapeIds(graphSourceLandscapeEntries, noViewLandscapeIds, effectiveMatchedCompositionViewsByLandscapeId)
+      : []
+    const rawEntriesWithoutView = graphSourceLandscapeEntries.filter((entry) =>
+      catalogUnitLandscapeIds.includes(entry.meta.landscapeId),
+    )
     const entriesNeedingPlacementProjection = graphSourceLandscapeEntries.filter((entry) => {
       const landscapeId = entry.meta.landscapeId
       // A learner scope managed by composition views is authoritative. While
       // loading, after a 204 "no match", and after a lookup error, omit the
       // broad canonical landscape instead of falling back to placement/title
-      // heuristics.
+      // heuristics (a Gymnasium subject after a 204 joins below as its catalog
+      // units by rule).
       return shouldApplyLearnerPlacementFallback(
         landscapeId,
         compositionManagedLandscapeIds,
@@ -716,6 +734,10 @@ export function useAppCore({
       projectedByLandscapeId.set(entry.meta.landscapeId, entry)
     })
 
+    rawEntriesWithoutView.forEach((entry) => {
+      projectedByLandscapeId.set(entry.meta.landscapeId, entry)
+    })
+
     const orderedProjectedEntries = graphSourceLandscapeEntries
       .map((entry) => projectedByLandscapeId.get(entry.meta.landscapeId))
       .filter((entry): entry is (typeof graphSourceLandscapeEntries)[number] => !!entry)
@@ -729,11 +751,13 @@ export function useAppCore({
     }
 
     const routeProjectedEntries = applyMatchedCompositionRouteGoalProjection(compositionProjectedEntries, goalId)
+    // A subject delivered without a view: one place for every goal and cluster, its clusters marked as sections (rules
+    // 1 and 2 of 3 December 2026), before the Personal Curriculum keeps the first of several places.
     // A task belongs to the unit of what it examines (rule of 3 December 2026): the last step of the learner's tree,
     // shared by the goal tree, the learner map and the focus picker. The trainer above keeps the authored view. A
     // section the moves leave without a goal is not shown; a focus or route on it reads as the nearest shown section above.
     const placed = placeTasksInLearnerTree(applyPersonalCurriculumProjection(
-      normalizeLearnerProjectedEntries(routeProjectedEntries),
+      applyCatalogUnitsByRule(normalizeLearnerProjectedEntries(routeProjectedEntries), { landscapeIds: catalogUnitLandscapeIds }),
       graphSourceLandscapeEntries,
       language,
     ), { canonicalGoals: graphSourceLandscapeEntries.flatMap((entry) => entry.goals) })
@@ -741,6 +765,7 @@ export function useAppCore({
   }, [
     activeFilter,
     effectiveMatchedCompositionViewsByLandscapeId,
+    noViewLandscapeIds,
     graphSourceLandscapeEntries,
     goalId,
     learnerPersonalCurriculum,
