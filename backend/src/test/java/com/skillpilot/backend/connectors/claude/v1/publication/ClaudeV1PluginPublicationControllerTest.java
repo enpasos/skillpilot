@@ -25,9 +25,9 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 
 class ClaudeV1PluginPublicationControllerTest {
 
-    private static final String PLUGIN_ID = "skillpilot-coach-v1";
+    private static final String PLUGIN_ID = "skillpilot-coach";
     private static final String VERSION = "1.1.1";
-    private static final String FILENAME = "skillpilot-coach-v1-1.1.1.plugin";
+    private static final String FILENAME = "skillpilot-coach-1.1.1.plugin";
     private static final byte[] PLUGIN_BYTES = "deterministic-plugin-fixture\n"
             .getBytes(StandardCharsets.UTF_8);
 
@@ -148,6 +148,19 @@ class ClaudeV1PluginPublicationControllerTest {
                 .andExpect(status().isServiceUnavailable());
     }
 
+    /** The plugin's earlier name is history: an index that names it is never served. */
+    @Test
+    void failsClosedForTheEarlierPluginName() throws Exception {
+        Fixture fixture = fixture();
+        Files.writeString(
+                fixture.indexPath(),
+                fixture.indexJson().replace(PLUGIN_ID, "skillpilot-coach-v1"),
+                StandardCharsets.UTF_8);
+
+        fixture.mockMvc().perform(get(ClaudeV1PluginPublicationController.PUBLIC_BASE_PATH + "/index.json"))
+                .andExpect(status().isServiceUnavailable());
+    }
+
     private Fixture fixture() throws IOException {
         String digest = sha256(PLUGIN_BYTES);
         String downloadUrl = ClaudeV1PluginPublicationController.PUBLIC_BASE_PATH
@@ -177,7 +190,7 @@ class ClaudeV1PluginPublicationControllerTest {
                       "sha256": "%s",
                       "downloadUrl": "%s",
                       "sourceUrl": "https://github.com/enpasos/skillpilot",
-                      "privacyUrl": "https://mcp-claude-v1.skillpilot.com/privacy",
+                      "privacyUrl": "https://mcp-claude.skillpilot.com/privacy",
                       "termsUrl": "https://skillpilot.com/legal",
                       "supportEmail": "support@skillpilot.com",
                       "requirements": {

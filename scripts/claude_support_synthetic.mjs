@@ -3,6 +3,7 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  publishedClaudePluginIds,
   verifyPublicClaudeDirectInstallBetaPublication,
   verifyPublicClaudeHistoricalBuildPublication,
 } from "./claude_direct_install_beta_release.mjs";
@@ -186,7 +187,7 @@ async function verifySupportedPluginPublication(options) {
     // advances. Its immutable local dossier and retained bytes are the authority.
   }
   try {
-    return await verifyPublicClaudeHistoricalBuildPublication({ ...options, version: "1.1.15" });
+    return await verifyPublicClaudeHistoricalBuildPublication({ ...options, version: "1.1.16" });
   } catch {
     // Backend builds publish the current candidate without rewriting that history.
     // Reproduce its exact index and archive locally; remote metadata is never authority.
@@ -333,7 +334,8 @@ function normalizeApprovedUrl(input) {
       url.pathname === "/privacy" ||
       url.pathname === "/actuator/health/readiness" ||
       url.pathname === "/api/public/claude/plugins/index.json" ||
-      url.pathname.startsWith("/api/public/claude/plugins/skillpilot-coach-v1/"));
+      publishedClaudePluginIds.some((pluginId) =>
+        url.pathname.startsWith(`/api/public/claude/plugins/${pluginId}/`)));
   const approvedConnectorPath =
     url.origin === connectorOrigin &&
     [

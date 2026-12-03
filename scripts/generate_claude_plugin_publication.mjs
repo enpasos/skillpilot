@@ -37,9 +37,14 @@ export function generateClaudePluginPublication({
 
   const source = resolve(root, sourcePublicationPath);
   if (existsSync(resolve(source, "index.json"))) {
-    // Retain the checked-in release history, verifying it against its own dossier when historical.
+    // Verify the checked-in release history against its own dossier when historical, and
+    // retain the versions published under the current plugin name. Versions published under
+    // the earlier name stay in the repository only: they name the endpoint served before the
+    // cutover, the backend serves none of them, and no rule of the server refers to them.
     verifyClaudeDirectInstallBetaPublication({ repositoryRoot: root, buildPackage });
-    copyImmutableHistory(resolve(source, lane.plugin.id), resolve(output, lane.plugin.id));
+    if (existsSync(resolve(source, lane.plugin.id))) {
+      copyImmutableHistory(resolve(source, lane.plugin.id), resolve(output, lane.plugin.id));
+    }
   }
   const result = prepareClaudeDirectInstallBetaPublication({
     repositoryRoot: root, publicationRoot: output, preparedAt, buildPackage,

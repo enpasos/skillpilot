@@ -52,7 +52,8 @@ public final class ClaudeV1PluginPublicationController {
             .immutable();
     private static final int MAXIMUM_INDEX_BYTES = 1024 * 1024;
     private static final int MAXIMUM_PLUGIN_BYTES = 50 * 1024 * 1024;
-    private static final String EXPECTED_PLUGIN_ID = "skillpilot-coach-v1";
+    /** The published name since 1.2.0; the earlier name skillpilot-coach-v1 is never served. */
+    private static final String EXPECTED_PLUGIN_ID = "skillpilot-coach";
     private static final String EXPECTED_STATUS = "beta";
     private static final String EXPECTED_PLAN = "claude-pro";
     private static final String EXPECTED_INSTALL_SURFACE = "claude-web";

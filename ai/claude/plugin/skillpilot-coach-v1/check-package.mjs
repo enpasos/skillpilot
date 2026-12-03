@@ -4,7 +4,7 @@ import { fileURLToPath } from "node:url";
 import { validateClaudeCoachInstructions } from "./check-instructions.mjs";
 
 const packageRoot = dirname(fileURLToPath(import.meta.url));
-const expectedEndpoint = "https://mcp-claude-v1.skillpilot.com/mcp";
+const expectedEndpoint = "https://mcp-claude.skillpilot.com/mcp";
 const expectedTools = [
   "get_skillpilot_coach_context",
   "render_skillpilot_goal_visualization",
@@ -109,9 +109,9 @@ export const publicationFiles = [
   ".mcp.json",
   "README.md",
   "SETUP.md",
-  "skills/skillpilot-coach-v1/SKILL.md",
-  "skills/skillpilot-coach-v1/references/task-closure.md",
-  "skills/skillpilot-coach-v1/references/verified-recall.md",
+  "skills/skillpilot-coach/SKILL.md",
+  "skills/skillpilot-coach/references/task-closure.md",
+  "skills/skillpilot-coach/references/verified-recall.md",
 ];
 
 export function validateClaudePluginPackage(root = packageRoot) {
@@ -144,9 +144,9 @@ export function validateClaudePluginPackage(root = packageRoot) {
   }
 
   if (manifest) {
-    check(manifest.name === "skillpilot-coach-v1", "Unexpected plugin name.");
+    check(manifest.name === "skillpilot-coach", "Unexpected plugin name.");
     check(/^\d+\.\d+\.\d+$/u.test(manifest.version ?? ""), "Plugin version must be SemVer.");
-    check(manifest.version === "1.1.16", "Claude replacement candidate must be version 1.1.16.");
+    check(manifest.version === "1.2.0", "Claude replacement candidate must be version 1.2.0.");
     check(nonBlank(manifest.description), "Plugin description is required.");
     check(manifest.author?.name === "enpasos GmbH", "Unexpected plugin author.");
     check(manifest.homepage === "https://skillpilot.com", "Unexpected plugin homepage.");
@@ -167,9 +167,9 @@ export function validateClaudePluginPackage(root = packageRoot) {
     check(server && Object.keys(server).sort().join(",") === "type,url", "Remote MCP declaration must contain only type and url.");
   }
 
-  const skillText = text.get("skills/skillpilot-coach-v1/SKILL.md");
-  const taskClosureText = text.get("skills/skillpilot-coach-v1/references/task-closure.md");
-  const verifiedRecallText = text.get("skills/skillpilot-coach-v1/references/verified-recall.md");
+  const skillText = text.get("skills/skillpilot-coach/SKILL.md");
+  const taskClosureText = text.get("skills/skillpilot-coach/references/task-closure.md");
+  const verifiedRecallText = text.get("skills/skillpilot-coach/references/verified-recall.md");
   const readmeText = text.get("README.md");
   const setupText = text.get("SETUP.md");
   const normalizedSkillText = skillText.replace(/\s+/gu, " ");
@@ -178,7 +178,7 @@ export function validateClaudePluginPackage(root = packageRoot) {
   const frontmatter = parseFrontmatter(skillText);
   check(frontmatter !== null, "SKILL.md must start with YAML frontmatter.");
   if (frontmatter) {
-    check(frontmatter.name === "skillpilot-coach-v1", "Unexpected skill name.");
+    check(frontmatter.name === "skillpilot-coach", "Unexpected skill name.");
     check(nonBlank(frontmatter.description), "Skill description is required.");
     check(frontmatter.description.length <= 1024, "Skill description must not exceed 1024 characters.");
     check(/Use this skill whenever/u.test(frontmatter.description), "Skill description must state its trigger conditions.");
@@ -252,17 +252,17 @@ export function validateClaudePluginPackage(root = packageRoot) {
   check(
     normalizedSetupText.includes("Earlier packages were observed in paid Claude Web chat and, after account-level direct installation on Claude Pro, in the native Claude app on Android")
       && normalizedSetupText.includes("Those observations are historical evidence only")
-      && normalizedSetupText.includes("exact-candidate Web acceptance for 1.1.16 is still pending")
+      && normalizedSetupText.includes("exact-candidate Web acceptance for 1.2.0 is still pending")
       && normalizedSetupText.includes("no earlier package is a supported fallback")
       && normalizedSetupText.includes("Fresh public-listing installation is verified after publication and does not form a circular pre-submission gate"),
-    "SETUP.md must distinguish historical observations from pending 1.1.16 exact-candidate acceptance.",
+    "SETUP.md must distinguish historical observations from pending 1.2.0 exact-candidate acceptance.",
   );
   check(
-    normalizedSetupText.includes("The v1 publication scope is limited to eligible paid Claude Chat on the Web.")
+    normalizedSetupText.includes("The publication scope is limited to eligible paid Claude Chat on the Web.")
       && normalizedSetupText.includes("Claude Pro Android chat after account-level installation is deferred")
       && normalizedSetupText.includes("Claude Pro Android chat remains the goal but is deferred: it is not claimed for the first submission")
       && normalizedSetupText.includes("does not claim Claude Desktop Chat or Cowork support"),
-    "SETUP.md must keep the v1 publication scope limited to eligible paid Claude Web chat and keep Claude Pro Android chat deferred.",
+    "SETUP.md must keep the publication scope limited to eligible paid Claude Web chat and keep Claude Pro Android chat deferred.",
   );
   check(
     normalizedSetupText.includes("The plugin is not available on Claude Free")
@@ -285,15 +285,15 @@ export function validateClaudePluginPackage(root = packageRoot) {
   );
   check(
     normalizedReadmeText.includes("Its product scope is limited to eligible paid Claude Chat on the Web.")
-      && normalizedReadmeText.includes("Version 1.1.16 is the sole current replacement candidate")
+      && normalizedReadmeText.includes("Version 1.2.0 is the sole current replacement candidate")
       && normalizedReadmeText.includes("Local preparation does not establish deployment, Marketplace publication or real-client acceptance")
-      && normalizedReadmeText.includes("The published 1.1.15 Marketplace package and website download remain immutable")
+      && normalizedReadmeText.includes("The published 1.1.16 Marketplace package and website download remain immutable")
       && normalizedReadmeText.includes("This is an intentional input-contract contraction, not backward compatibility")
       && normalizedReadmeText.includes("older packages are not a fallback for testing this candidate")
       && normalizedReadmeText.includes("Claude Pro Android chat remains the goal but is deferred: it is not claimed for the first submission")
-      && normalizedReadmeText.includes("Those observations are history and do not transfer to the 1.1.16 candidate")
-      && normalizedReadmeText.includes("Exact-candidate direct-install and public-listing installation in paid Claude Web chat remain pending until they are verified for 1.1.16")
-      && normalizedReadmeText.includes("Version 1.1.16 keeps the chat plan-first with a compact plan status formulated by the backend")
+      && normalizedReadmeText.includes("Those observations are history and do not transfer to the 1.2.0 candidate")
+      && normalizedReadmeText.includes("Exact-candidate direct-install and public-listing installation in paid Claude Web chat remain pending until they are verified for 1.2.0")
+      && normalizedReadmeText.includes("Version 1.2.0 keeps the chat plan-first with a compact plan status formulated by the backend")
       && normalizedReadmeText.includes("go through Anthropic's developer portal at <https://claude.ai/directory/manage>, where any paid Claude plan can submit; nothing has been submitted")
       && normalizedReadmeText.includes("Public-listing reach remains a publication verification, not a circular pre-submission requirement")
       && normalizedReadmeText.includes("The permanent SkillPilot ID remains inside SkillPilot")

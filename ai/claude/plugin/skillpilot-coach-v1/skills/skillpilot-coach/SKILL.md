@@ -1,5 +1,5 @@
 ---
-name: skillpilot-coach-v1
+name: skillpilot-coach
 description: Use this skill whenever a learner starts, continues or asks about SkillPilot learning, progress or assessment. Personal Curriculum setup stays on skillpilot.com.
 ---
 
