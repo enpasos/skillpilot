@@ -142,7 +142,7 @@ function stepsTable(task) {
   if (!task.rows.length) return '<p class="small muted">Hier gibt es noch nichts zu zählen.</p>'
   return `<table><thead><tr><th>Arbeitsschritt</th><th></th><th class="r">Stand</th><th class="r">letzte 7 Tage</th><th class="r">Termin</th></tr></thead><tbody>${task.rows.map(row => `
     <tr title="${escape(data.kinds[row.kind].help)}"><td><span class="named">${check(row.open === 0)}${escape(data.kinds[row.kind].label)}</span></td><td>${meter(row.done / row.total)}</td>
-    <td class="r num">${number(row.done)} von ${number(row.total)}</td><td class="r num">${row.week > 0 ? '+' : ''}${row.week ? number(row.week) : '–'}</td><td class="r num">${etaText(row)}</td></tr>`).join('')}</tbody></table>`
+    <td class="r num">${number(row.done)} von ${number(row.total)}${row.notApplicable ? ` <span class="muted small">(${number(row.notApplicable)} nicht zutreffend)</span>` : ''}</td><td class="r num">${row.week > 0 ? '+' : ''}${row.week ? number(row.week) : '–'}</td><td class="r num">${etaText(row)}</td></tr>`).join('')}</tbody></table>`
 }
 
 function tiles() {
