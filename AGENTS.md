@@ -164,7 +164,11 @@ nearest section above that still holds a goal of the learner's tree, and as the
 subject's default focus when there is none; the stored focus row is never
 rewritten and is exported as stored. A plan captured before the rule keeps its
 goals (the rule for goals a regrouping moved, decisions of 24 and 25
-November), and a moved task in progress stays active. In the app the rule
+November): for a plan the complete selection of a section the rule emptied is
+empty, also when the section keeps a preparation, so a block that names it
+keeps exactly the tasks it captured there and takes no new goal. A moved task
+in progress stays active: its attempt reads as bound to the unit the task
+moved into, and no read writes. In the app the rule
 (`app/src/utils/taskUnitPlacement.ts`) runs after the Grundkurs and
 Leistungskurs merge, the extension choice and every projection step on the
 Cockpit's learner projection in `useAppCore`, which the goal tree, the learner
