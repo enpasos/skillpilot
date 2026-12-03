@@ -318,11 +318,16 @@ class AutomaticCompletionFrontierTest {
         verify(masteryRepository, never()).save(any());
     }
 
-    @Test void unavailableAutomaticInputsDoNotInventRequiredWorkOrBlockRawAvailability() {
+    @Test void unavailableAutomaticInputsInventNoImplicitCompletionAndNeverEmptyTheFrontier() {
         ReflectionTestUtils.setField(completion.catalog(), "available", false);
-        assertThat(service.getFrontier(LEARNER)).isEmpty();
-        assertThat(service.getRichFrontier(LEARNER)).isEmpty();
-        assertThat(service.getUncompactedRichFrontier(LEARNER)).isNotEmpty();
+        // 3 December 2026: an unavailable calculation knows no implicit completion, so the
+        // orientation is not waived and opens the curriculum first, as in the raw availability;
+        // the frontier is never empty.
+        assertThat(service.getFrontier(LEARNER)).containsExactly("O");
+        assertThat(ids(service.getRichFrontier(LEARNER))).containsExactly("O");
+        assertThat(ids(service.getUncompactedRichFrontier(LEARNER))).containsExactly("O");
+        assertThat(service.getCoachLearnerState(LEARNER).levelCompletion().calculationStatus())
+                .isEqualTo("unavailable");
         verify(masteryRepository, never()).save(any());
     }
 

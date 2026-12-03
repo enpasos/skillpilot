@@ -8456,14 +8456,22 @@ public class LearnerService {
 
     /**
      * Work demand belongs to the complete Personal Curriculum, not the current focus.
-     * A null result means unavailable automatic inputs; it is never an empty demand claim.
      * This uses the caller's mastery read and never enters completionSnapshot/frontier again.
+     *
+     * <p>The frontier is an ordinary projection, so it reads card results as every ordinary projection
+     * does: a deck that cannot be read leaves its goal at its stored result instead of failing the
+     * whole demand. Where every deck is readable this is the strict input of the completion statement;
+     * where one is not, the statement stays unavailable while the frontier keeps the demand of all other
+     * results. Any other failure knows no implicit completion: the result is empty, so ordinary learning
+     * proceeds on the learner's explicit results alone. The frontier is never emptied by it (Product
+     * Owner, 23 and 26 November 2026: every learning step in chat; an unevaluable calculation blocks no
+     * ordinary learning).</p>
      */
     private Set<String> automaticFrontierWaivers(Learner learner, GoalProjection projection,
             Map<String, Double> existingMastery) {
         if (completionApplicationService == null || !completionApplicationService.catalog().automatic()
                 || !completionApplicationService.catalog().enabled()) return Set.of();
-        if (!completionApplicationService.catalog().available()) return null;
+        if (!completionApplicationService.catalog().available()) return Set.of();
         if (projection.targetGoalIds().isEmpty()) return Set.of();
         try {
             Map<String, LearningGoal> graph = completionGraph(learner, projection);
@@ -8473,15 +8481,15 @@ public class LearnerService {
             compiled.contextGoalIds().forEach(id -> contextGoals.put(id, graph.get(id)));
             Map<String, Double> mastery = new LinkedHashMap<>(applyCanonicalMasteryProjection(
                     contextGoals, existingMastery, resolveProjectionStateFilterId(learner)));
-            resolveSrsMasterySnapshot(learner.getSkillpilotId(), List.copyOf(contextGoals.values()), projection)
-                    .forEach((id, mastered) -> mastery.put(id, mastered ? 1.0 : 0.0));
+            resolveSrsGoalSnapshots(learner.getSkillpilotId(), List.copyOf(contextGoals.values()), false, null, projection)
+                    .forEach((id, snapshot) -> mastery.put(id, snapshot.mastered() ? 1.0 : 0.0));
             return withUnitPlanningCredits(completionApplicationService.evaluate(compiled, mastery),
                     compiled, learner, projection, graph).waivedGoalIds();
         } catch (RuntimeException unavailable) {
-            // The context projection publishes the error. Do not recommend work from an
-            // invented fallback outcome; explicit raw availability remains separate.
+            // The context projection publishes the error. Nothing is inferred from a fallback
+            // outcome: no goal counts as implicitly completed, only explicit results do.
             completionApplicationService.recordStatus("unavailable");
-            return null;
+            return Set.of();
         }
     }
 
@@ -8533,7 +8541,6 @@ public class LearnerService {
         Map<String, Double> masteryMap = getMastery(skillpilotId);
         Map<String, Double> effectiveMastery = computeEffectiveMastery(allGoals, masteryMap);
         Set<String> waived = automaticFrontierWaivers(learner, projection, masteryMap);
-        if (waived == null) return List.of();
         Set<String> completedWork = completedFrontierWork(allGoals, effectiveMastery, waived);
 
         List<String> projectedFocusIds = resolveRuntimeProjectedFocusIds(
@@ -8712,9 +8719,7 @@ public class LearnerService {
 
         Map<String, Double> masteryMap = facts.mastery();
         Map<String, Double> effectiveMastery = facts.effectiveMastery();
-        Set<String> automaticWaivers = facts.automaticWaivers();
-        if (requiredRecommendations && automaticWaivers == null) return List.of();
-        Set<String> waived = automaticWaivers == null ? Set.of() : automaticWaivers;
+        Set<String> waived = facts.automaticWaivers();
         Set<String> completedWork = requiredRecommendations
                 ? completedFrontierWork(allFilteredGoals, effectiveMastery, waived) : Set.of();
 

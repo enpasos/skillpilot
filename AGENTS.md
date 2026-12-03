@@ -3174,6 +3174,15 @@ Agents that recommend tasks should:
 The frontier is backend-owned (§12.1). The Cockpit and the coach adapters
 consume the backend result instead of recomputing it.
 
+An unavailable completion calculation never empties or blocks the frontier
+(3 December 2026, after the phase 2 runtime review; it follows the decisions
+of 23 and 26 November above). The frontier reads card results like every
+ordinary projection: a deck the runtime cannot read leaves only its own goal
+at its stored result, so implicit completion is derived from all other
+results exactly as for a valid calculation. Any other failure counts no goal
+as implicitly completed. `levelCompletion` still reports the calculation as
+unavailable and claims nothing.
+
 ---
 
 ## 6. Mapping curricula into the graph (example: Hessian KC)
