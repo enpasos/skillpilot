@@ -18,6 +18,7 @@ import java.security.MessageDigest;
 import java.time.LocalDate;
 import java.time.ZoneId;
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.Collection;
 import java.util.HashSet;
 import java.util.HexFormat;
@@ -53,6 +54,11 @@ import org.springframework.web.server.ResponseStatusException;
  * <p>It runs only when {@code SKILLPILOT_CATALOG_EQUALITY_OUT} names a label: the dumps go to
  * {@code backend/build/catalog-equality/<label>/}. It uses only what main 01e2a8b3d2 has, so the same file runs on the
  * base commit ({@code ...=before}) and on the branch ({@code ...=after}).
+ *
+ * <p>Step 2 (the task rule on the catalog, 3 December 2026): each shape also records the task placements of the
+ * learner's trees, where the build has them (absent on main). {@code SKILLPILOT_CATALOG_EQUALITY_AUTHORED=true} measures
+ * the authored trees through package A's test-only flag, so two runs of one build differ by the task rule only;
+ * {@code SKILLPILOT_CATALOG_EQUALITY_CLASS} ({@code catalog} or {@code view}, default both) records one class of shapes.
  */
 @SpringBootTest(properties = {
         "spring.datasource.url=jdbc:h2:mem:catalog-units-equality;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;NON_KEYWORDS=VALUE;LOCK_TIMEOUT=30000",
@@ -100,6 +106,11 @@ class CatalogUnitsEqualityHarnessTest {
         }
         assertThat(subjects).hasSize(20);
         long started = System.nanoTime();
+        if (Boolean.parseBoolean(System.getenv("SKILLPILOT_CATALOG_EQUALITY_AUTHORED"))) {
+            Object target = org.springframework.test.util.AopTestUtils.getUltimateTargetObject(learners);
+            ReflectionTestUtils.setField(target, "authoredTreesForTests", true);
+        }
+        String shapeClass = System.getenv().getOrDefault("SKILLPILOT_CATALOG_EQUALITY_CLASS", ".*");
         String only = System.getenv().getOrDefault("SKILLPILOT_CATALOG_EQUALITY_ONLY", ".*");
         Map<String, Object> coverage = new TreeMap<>();
         for (Subject subject : subjects) {
@@ -111,6 +122,10 @@ class CatalogUnitsEqualityHarnessTest {
                     Map<String, Object> scope = new LinkedHashMap<>(Map.of("jurisdiction", land, "stage", stage));
                     String probe = learner(scope, subject.landscapeId());
                     List<String> views = sorted(invoke(projection(probe), "compositionViewIds"));
+                    if (!(views.isEmpty() ? "catalog" : "view").matches(shapeClass)) {
+                        coverage.put(key, Map.of("views", views, "recorded", false));
+                        continue;
+                    }
                     if (!views.isEmpty() && viewSamples >= VIEW_SAMPLE_PER_SUBJECT) {
                         coverage.put(key, Map.of("views", views, "recorded", false));
                         continue;
@@ -137,6 +152,9 @@ class CatalogUnitsEqualityHarnessTest {
         List<String> clusters = subject.clusters().stream().filter(visible::containsKey).toList();
         part(dump, shapeDigests, "scope", () -> scope(projection));
         part(dump, shapeDigests, "declaredUnits", () -> declaredUnits(projection));
+        if (Arrays.stream(projection.getClass().getDeclaredMethods()).anyMatch(method -> "taskPlacements".equals(method.getName()))) {
+            part(dump, shapeDigests, "taskPlacements", () -> taskPlacements(projection));
+        }
         part(dump, shapeDigests, "frontier", () -> frontier(learners.getUncompactedRichFrontier(learnerId)));
         part(dump, shapeDigests, "richFrontier", () -> frontier(learners.getRichFrontier(learnerId)));
         part(dump, shapeDigests, "navigation", () -> frontier(learners.getScopeNavigationOptions(learnerId)));
@@ -284,6 +302,19 @@ class CatalogUnitsEqualityHarnessTest {
         declared.byAtom().forEach((atom, path) -> paths.put(atom, path.stream().map(DeclaredCourseUnits.Unit::focusId).toList()));
         result.put("paths", paths);
         result.put("rejectedOpenings", sorted(declared.rejectedOpenings()));
+        return result;
+    }
+
+    /** The task placement of each learner tree by view ID: every task with section, outcome and unit, and the emptied sections. */
+    private Map<String, Object> taskPlacements(Object projection) {
+        Map<String, Object> placements = invoke(projection, "taskPlacements");
+        Map<String, Object> result = new TreeMap<>();
+        placements.forEach((viewId, placement) -> {
+            Map<String, Object> entry = new TreeMap<>();
+            entry.put("placements", json.convertValue(ReflectionTestUtils.invokeMethod(placement, "placements"), Object.class));
+            entry.put("emptiedSections", new TreeMap<>((Map<String, ?>) ReflectionTestUtils.invokeMethod(placement, "emptiedSections")));
+            result.put(viewId, entry);
+        });
         return result;
     }
 

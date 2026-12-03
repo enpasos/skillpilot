@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.skillpilot.backend.composition.CompositionViewUnits;
+import com.skillpilot.backend.composition.TaskUnitPlacement;
 import com.skillpilot.backend.landscape.LandscapeProperties;
 import com.skillpilot.backend.landscape.LearningGoal;
 import com.skillpilot.backend.landscape.SkillLandscape;
@@ -22,15 +23,20 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.io.TempDir;
 
 /**
- * Rules 1 and 2 for a Gymnasium subject delivered without a view (3 December 2026), asserted on the shared fixture
- * {@code contracts/composition-view/v1.4/examples/catalog-units}: the units with ID, labels, parent, opening, children
- * and own goals, the second places ("lowest", "first"), the cluster rule 2 empties, the runtime's unit access by
- * cluster ID, and the view case, where a view matches and nothing changes.
+ * Rules 1 to 3 for a Gymnasium subject delivered without a view (3 December 2026), asserted on the shared fixture
+ * {@code contracts/composition-view/v1.4/examples/catalog-units} (copied byte-identically from the app builder's commit
+ * 952e32e2f4): the units with ID, labels, parent, opening, children and own goals, the second places ("lowest",
+ * "first"), the cluster rule 2 empties, the task rule of package A with the clusters as sections (every task with its
+ * rule, section, unit and examined goals, the counts, the cluster the moved tasks empty and the nearest cluster above it
+ * that holds a goal), the opening findings of rule 4, the runtime's unit access by cluster ID, and the view case, where a
+ * view matches and nothing changes.
  *
- * <p>Step 1 has no task rule (rule 3, package A). Its expectations are read from the expected file and differ only where
- * the file names a task the task rule moves: such a task stays in its section here (the exercises cluster UEB is a unit
- * with both its tasks, and its target units T1 and S2 lack them). The tasks, their counts, the sections the moved
- * tasks empty, the Cockpit's hidden sections and the validator's findings wait for step 2.
+ * <p>The task rule runs on the view by rule exactly as {@code LearnerService.placeTasks} runs it on every learner tree
+ * ({@link TaskUnitPlacement#apply}, no cluster bound by a learning material). Not asserted, with the reason: the Cockpit's
+ * display keys {@code notShownInCockpit} and {@code shownSectionAbove} for a cluster rule 2 empties (the backend keeps
+ * every cluster, decision R1; it is asserted to stay a structure without a goal), and the findings of rule 4 that only
+ * the TypeScript validator measures (noTask, aboveEightGoals, taskOutsideUnits, boardOrder, R1, noEnglishLabel,
+ * noPromise, R3); the backend measures the opening findings and refuses nothing.
  */
 class CatalogUnitsByRuleTest {
     private static final Path FIXTURE = Path.of("../contracts/composition-view/v1.4/examples/catalog-units");
@@ -38,7 +44,7 @@ class CatalogUnitsByRuleTest {
 
     @Test
     @SuppressWarnings("unchecked")
-    void theFixtureWithoutAViewFollowsRulesOneAndTwo() throws Exception {
+    void theFixtureWithoutAViewFollowsRulesOneToThree() throws Exception {
         Map<String, Object> expected = expected();
         Map<String, String> goals = (Map<String, String>) expected.get("goals");
         Map<String, String> keyOf = goals.entrySet().stream().collect(Collectors.toMap(Map.Entry::getValue, Map.Entry::getKey));
@@ -63,15 +69,51 @@ class CatalogUnitsByRuleTest {
         assertThat(places).isEqualTo(noView.get("secondPlaces"));
         assertThat(catalog.tree().emptiedClusterIds()).extracting(keyOf::get).isEqualTo(noView.get("emptiedClusters"));
 
-        // Rule 1: the units of step 1, read from the expected file with the moved tasks left in their section.
-        List<Map<String, Object>> want = stepOneUnits(noView);
-        Map<String, Map<String, Object>> nodes = structures(catalog.view());
+        // Rule 3: the task rule on the view by rule, the clusters being its sections.
+        var placement = TaskUnitPlacement.apply(catalog.view(), TaskUnitPlacement.Catalog.of(delivered), delivered::containsKey, null);
+        Map<String, Object> tasks = new LinkedHashMap<>();
+        Map<String, Integer> counts = new LinkedHashMap<>();
+        for (String rule : List.of("stays", "closesUnitAbove", "moves", "staysNoExaminedGoal", "staysNoCommonUnit")) counts.put(rule, 0);
+        for (var task : placement.placements()) {
+            String rule = switch (task.outcome()) {
+                case PLACED -> "stays";
+                case CLOSES_UNIT_ABOVE -> "closesUnitAbove";
+                case MOVES -> "moves";
+                case STAYS_NO_EXAMINED_GOAL -> "staysNoExaminedGoal";
+                case STAYS_NO_COMMON_UNIT -> "staysNoCommonUnit";
+            };
+            Map<String, Object> entry = new LinkedHashMap<>();
+            entry.put("rule", rule);
+            entry.put("section", keyOf.get(task.section()));
+            // A task that stays belongs to the unit of its section; the placement names a unit only where the rule chose one.
+            entry.put("unit", keyOf.get(task.outcome() == TaskUnitPlacement.Outcome.PLACED ? task.section() : task.unit()));
+            entry.put("examines", examines(task.taskId(), delivered).stream().map(keyOf::get).sorted().toList());
+            tasks.put(keyOf.get(task.taskId()), entry);
+            counts.merge(rule, 1, Integer::sum);
+        }
+        assertThat(tasks).isEqualTo(noView.get("tasks"));
+        assertThat(counts).isEqualTo(noView.get("counts"));
+        // The cluster the moved tasks leave without a goal, and the nearest cluster above that holds one: where a stored
+        // focus on it reads for the frontier and the coach (LearnerService.emptiedSectionReading).
+        Map<String, String> shownAbove = (Map<String, String>) noView.get("shownSectionAbove");
+        assertThat(placement.emptiedSections().keySet()).extracting(keyOf::get).isEqualTo(noView.get("emptiedSections"));
+        placement.emptiedSections().forEach((section, above) -> assertThat(keyOf.get(above)).as(keyOf.get(section))
+                .isEqualTo(shownAbove.get(keyOf.get(section))));
+        // An attempt on a moved task reads as bound to the unit it moved into, from its section, not from a section above both.
+        assertThat(placement.unitMovedOutOf(goals.get("TU1"), goals.get("UEB"))).isEqualTo(goals.get("T1"));
+        assertThat(placement.unitMovedOutOf(goals.get("TU2"), goals.get("UEB"))).isEqualTo(goals.get("S2"));
+        assertThat(placement.unitMovedOutOf(goals.get("TU2"), goals.get("R"))).isNull();
+
+        // Rule 1 on the learner's tree after rules 2 and 3: the expected units in tree order, with their children.
+        List<Map<String, Object>> want = (List<Map<String, Object>>) noView.get("units");
+        List<CompositionViewUnits.Unit> placedUnits = CompositionViewUnits.units(placement.view());
+        Map<String, Map<String, Object>> nodes = structures(placement.view());
         List<Map<String, Object>> got = new ArrayList<>();
-        for (CompositionViewUnits.Unit unit : catalog.units()) {
+        for (CompositionViewUnits.Unit unit : placedUnits) {
             Map<String, Object> entry = new LinkedHashMap<>();
             entry.put("id", keyOf.get(unit.nodeId()));
             entry.put("parentUnitId", unit.parentNodeId() == null ? null : keyOf.get(unit.parentNodeId()));
-            entry.put("children", children(nodes.get(unit.nodeId()), catalog.units(), keyOf));
+            entry.put("children", children(nodes.get(unit.nodeId()), placedUnits, keyOf));
             entry.put("ownGoals", unit.targetGoalIds().stream().map(keyOf::get).sorted().toList());
             entry.put("opening", keyOf.get(unit.openingGoalId(id -> LearnerService.isOrientationGoal(delivered.get(id)))));
             entry.put("label", unit.label());
@@ -79,16 +121,29 @@ class CatalogUnitsByRuleTest {
             got.add(entry);
         }
         assertThat(got).isEqualTo(want);
-        assertThat(catalog.units().stream().filter(unit -> unit.parentNodeId() == null).map(unit -> "unit:" + keyOf.get(unit.nodeId())).toList())
+        assertThat(placedUnits.stream().filter(unit -> unit.parentNodeId() == null).map(unit -> "unit:" + keyOf.get(unit.nodeId())).toList())
                 .isEqualTo(noView.get("rootChildren"));
-        // The emptied cluster stays in the tree, as a structure without children: no unit, still addressable.
-        assertThat(nodes).containsKey(goals.get("LEER"));
-        assertThat((List<?>) nodes.get(goals.get("LEER")).get("children")).isEmpty();
+        // Nothing is removed (decision R1): the clusters the Cockpit does not show stay in the tree without a goal.
+        for (String hidden : (List<String>) noView.get("notShownInCockpit")) {
+            assertThat(nodes).as(hidden).containsKey(goals.get(hidden));
+            assertThat(CompositionViewUnits.holdsTarget(nodes.get(goals.get(hidden)))).as(hidden).isFalse();
+        }
+
+        // Rule 4: the backend's measured findings of the learner's tree are the opening findings of the validator; nothing
+        // is refused (validateSource throws for a level 1 finding).
+        Map<String, List<String>> contains = new LinkedHashMap<>();
+        delivered.forEach((id, goal) -> { if (goal.getContains() != null && !goal.getContains().isEmpty()) contains.put(id, goal.getContains()); });
+        var findings = CompositionViewUnits.validateSource(placement.view(), "catalog:fixfach", contains,
+                id -> LearnerService.isOrientationGoal(delivered.get(id)));
+        assertThat(findings).allSatisfy(finding -> assertThat(finding.rule()).isEqualTo(CompositionViewUnits.RULE_OPENING));
+        assertThat(findings.stream().map(finding -> keyOf.get(finding.unit())).toList()).containsExactlyInAnyOrderElementsOf(
+                ((List<Map<String, Object>>) noView.get("findings")).stream().filter(finding -> "opening".equals(finding.get("rule")))
+                        .map(finding -> (String) finding.get("unitId")).toList());
 
         // The runtime reads the same units by cluster ID: focus and card scope, the total atoms, and the path of each atom.
         Set<String> targets = delivered.keySet();
         var declared = DeclaredCourseUnits.build(List.of(), delivered, targets, id -> true,
-                id -> LearnerService.isAtomicGoal(delivered.get(id)) ? Set.of(id) : Set.of(), List.of(), null, List.of(catalog.view()));
+                id -> LearnerService.isAtomicGoal(delivered.get(id)) ? Set.of(id) : Set.of(), List.of(), null, List.of(placement.view()));
         assertThat(declared.units()).extracting(unit -> keyOf.get(unit.focusId()))
                 .containsExactlyElementsOf(want.stream().map(unit -> (String) unit.get("id")).toList());
         Map<String, Set<String>> totals = totals(want);
@@ -111,11 +166,14 @@ class CatalogUnitsByRuleTest {
                 assertThat(declared.path(goals.get(own))).extracting(path -> keyOf.get(path.focusId())).as(own).containsExactlyElementsOf(chain);
             }
         }
-        assertThat(declared.focus(goals.get("LEER"))).as("the emptied cluster is no unit").isNull();
+        for (String hidden : (List<String>) noView.get("notShownInCockpit")) {
+            assertThat(declared.focus(goals.get(hidden))).as("%s is no unit", hidden).isNull();
+        }
         assertThat(declared.rejectedOpenings()).isEmpty();
-        System.out.println("CatalogUnitsByRule fixture: " + catalog.units().size() + " units, second places "
+        System.out.println("CatalogUnitsByRule fixture: " + placedUnits.size() + " units, second places "
                 + catalog.tree().secondPlaces().stream().collect(Collectors.groupingBy(CatalogUnitsByRule.SecondPlace::by, Collectors.counting()))
-                + ", emptied " + catalog.tree().emptiedClusterIds().size());
+                + ", emptied " + catalog.tree().emptiedClusterIds().size() + ", tasks " + counts
+                + ", emptied by the task rule " + placement.emptiedSections().size());
     }
 
     @Test
@@ -187,12 +245,16 @@ class CatalogUnitsByRuleTest {
     }
 
     /**
-     * The rule on every catalog of the Gymnasium with all its goals delivered (the largest tree a scope can get; a
-     * learner's scope gets a filtered part of it): the overview takes no rule, every other subject does; every atomic
-     * goal of the tree lies under exactly one unit. Prints the counts for the report.
+     * Rules 1 to 3 on every catalog of the Gymnasium with all its goals delivered (the largest tree a scope can get; a
+     * learner's scope gets a filtered part of it): the overview takes no rule, every other subject does; after the task
+     * rule every atomic goal of the tree still lies under exactly one unit. Prints the counts per subject for the report,
+     * by the definitions of the app's catalog table: owning = units with an own ordinary goal, task = of those the ones
+     * that hold a task (own or in a unit below), above8 = with more than eight own ordinary goals, opening = whose one own
+     * orientation goal is their first child; the tasks by the rule's outcome; hidden = clusters the task rule leaves without a goal; emptied = clusters
+     * rule 2 leaves without children; lowest/first = second places.
      */
     @Test
-    void everyGymnasiumCatalogTakesTheRuleWithOnePlacePerGoal() throws Exception {
+    void everyGymnasiumCatalogTakesTheRulesWithOnePlacePerGoal() throws Exception {
         List<Path> files;
         try (var list = Files.list(Path.of("../curricula/DE/Gymnasium/canonical"))) {
             files = list.filter(path -> path.toString().endsWith(".json")).sorted().toList();
@@ -208,77 +270,49 @@ class CatalogUnitsByRuleTest {
             subjects++;
             Map<String, LearningGoal> delivered = delivered(landscape);
             var catalog = CatalogUnitsByRule.project(landscape, delivered, id -> true);
+            var placement = TaskUnitPlacement.apply(catalog.view(), TaskUnitPlacement.Catalog.of(delivered), delivered::containsKey, null);
+            List<CompositionViewUnits.Unit> units = CompositionViewUnits.units(placement.view());
             Map<String, Long> owners = new LinkedHashMap<>();
-            catalog.units().forEach(unit -> unit.targetGoalIds().forEach(goal -> owners.merge(goal, 1L, Long::sum)));
+            units.forEach(unit -> unit.targetGoalIds().forEach(goal -> owners.merge(goal, 1L, Long::sum)));
             assertThat(owners.values()).as(file.getFileName() + ": one unit per goal").allMatch(count -> count == 1);
             Set<String> placedAtoms = new LinkedHashSet<>();
             for (String id : catalog.tree().order()) if (LearnerService.isAtomicGoal(delivered.get(id))) placedAtoms.add(id);
             assertThat(owners.keySet()).as(file.getFileName() + ": every atomic goal of the tree lies under a unit")
                     .containsExactlyInAnyOrderElementsOf(placedAtoms);
             Map<String, Long> counts = new LinkedHashMap<>();
-            counts.put("units", (long) catalog.units().size());
-            counts.put("owning", catalog.units().stream().filter(unit -> unit.targetGoalIds().stream()
-                    .anyMatch(goal -> !LearnerService.isOrientationGoal(delivered.get(goal)))).count());
-            counts.put("opening", catalog.units().stream()
-                    .filter(unit -> unit.openingGoalId(id -> LearnerService.isOrientationGoal(delivered.get(id))) != null).count());
+            java.util.function.BiFunction<CompositionViewUnits.Unit, TaskUnitPlacement.Kind, Long> own = (unit, kind) ->
+                    unit.targetGoalIds().stream().filter(goal -> TaskUnitPlacement.kind(delivered.get(goal)) == kind).count();
+            Set<String> holdsTask = new LinkedHashSet<>();
+            for (var unit : units.reversed()) {
+                if (own.apply(unit, TaskUnitPlacement.Kind.ASSESSMENT) > 0 || unit.childUnitIds().stream().anyMatch(holdsTask::contains)) {
+                    holdsTask.add(unit.nodeId());
+                }
+            }
+            counts.put("units", (long) units.size());
+            counts.put("owning", units.stream().filter(unit -> own.apply(unit, TaskUnitPlacement.Kind.ORDINARY) > 0).count());
+            counts.put("task", units.stream().filter(unit -> own.apply(unit, TaskUnitPlacement.Kind.ORDINARY) > 0
+                    && holdsTask.contains(unit.nodeId())).count());
+            counts.put("above8", units.stream().filter(unit -> own.apply(unit, TaskUnitPlacement.Kind.ORDINARY) > 8).count());
+            counts.put("opening", units.stream().filter(unit -> own.apply(unit, TaskUnitPlacement.Kind.ORIENTATION) == 1
+                    && unit.openingGoalId(id -> LearnerService.isOrientationGoal(delivered.get(id))) != null).count());
+            counts.put("tasks", (long) placement.placements().size());
+            for (var outcome : TaskUnitPlacement.Outcome.values()) {
+                counts.put(outcome.name(), (long) placement.counts().getOrDefault(outcome, 0));
+            }
+            counts.put("hidden", (long) placement.emptiedSections().size());
+            counts.put("emptied", (long) catalog.tree().emptiedClusterIds().size());
             counts.put("lowest", catalog.tree().secondPlaces().stream().filter(place -> "lowest".equals(place.by())).count());
             counts.put("first", catalog.tree().secondPlaces().stream().filter(place -> "first".equals(place.by())).count());
             counts.put("clusterPlaces", catalog.tree().secondPlaces().stream().filter(CatalogUnitsByRule.SecondPlace::cluster).count());
-            counts.put("emptied", (long) catalog.tree().emptiedClusterIds().size());
             counts.forEach((key, value) -> totals.merge(key, value, Long::sum));
             System.out.println("CatalogUnitsByRule catalog: " + file.getFileName() + " " + counts);
+            placement.emptiedSections().forEach((section, above) -> System.out.println("CatalogUnitsByRule hidden: "
+                    + file.getFileName() + " " + section + " '" + delivered.get(section).getTitle() + "' reads as " + above + " '"
+                    + (above == null ? null : delivered.get(above).getTitle()) + "', moved out: " + placement.moves().stream()
+                    .filter(move -> section.equals(move.section())).map(move -> move.taskId() + " -> " + move.unit()).toList()));
         }
         assertThat(subjects).isEqualTo(20);
         System.out.println("CatalogUnitsByRule catalogs: " + subjects + " subjects " + totals);
-    }
-
-    /** The expected units of step 1: a task that the task rule moves stays in the section it is listed in. */
-    @SuppressWarnings("unchecked")
-    private static List<Map<String, Object>> stepOneUnits(Map<String, Object> noView) {
-        List<Map<String, Object>> units = new ArrayList<>();
-        for (Map<String, Object> unit : (List<Map<String, Object>>) noView.get("units")) units.add(new LinkedHashMap<>(unit));
-        Map<String, List<String>> movedOut = new LinkedHashMap<>();
-        Map<String, String> movedTo = new LinkedHashMap<>();
-        for (Map.Entry<String, Map<String, Object>> task : ((Map<String, Map<String, Object>>) noView.get("tasks")).entrySet()) {
-            if (!"moves".equals(task.getValue().get("rule"))) continue;
-            movedOut.computeIfAbsent((String) task.getValue().get("section"), ignored -> new ArrayList<>()).add(task.getKey());
-            movedTo.put(task.getKey(), (String) task.getValue().get("unit"));
-        }
-        assertThat(movedOut).as("step 1 differs from the expected file only by the tasks the task rule moves").containsOnlyKeys("UEB");
-        for (Map<String, Object> unit : units) {
-            List<String> own = new ArrayList<>((List<String>) unit.get("ownGoals"));
-            List<String> children = new ArrayList<>((List<String>) unit.get("children"));
-            own.removeIf(goal -> unit.get("id").equals(movedTo.get(goal)));
-            children.removeIf(goal -> unit.get("id").equals(movedTo.get(goal)));
-            children.replaceAll(child -> movedOut.containsKey(child.replace("cluster:", "")) ? "unit:" + child.replace("cluster:", "") : child);
-            unit.put("ownGoals", own);
-            unit.put("children", children);
-        }
-        // The section the moved tasks empty in step 2 is a unit in step 1, holding them, right before the next sibling.
-        for (Map.Entry<String, List<String>> section : movedOut.entrySet()) {
-            Map<String, Object> parent = units.stream().filter(unit -> ((List<String>) unit.get("children"))
-                    .contains("unit:" + section.getKey())).findFirst().orElseThrow();
-            List<String> siblings = (List<String>) parent.get("children");
-            String next = siblings.subList(siblings.indexOf("unit:" + section.getKey()) + 1, siblings.size()).stream()
-                    .filter(child -> child.startsWith("unit:")).findFirst().map(child -> child.substring(5)).orElse(null);
-            Map<String, Object> entry = new LinkedHashMap<>();
-            entry.put("id", section.getKey());
-            entry.put("parentUnitId", parent.get("id"));
-            entry.put("children", section.getValue().stream().sorted().toList());
-            entry.put("ownGoals", section.getValue().stream().sorted().toList());
-            entry.put("opening", null);
-            entry.put("label", "Übungen");
-            entry.put("labelEn", "Exercises");
-            int at = next == null ? units.size() : units.indexOf(byId(units, next));
-            units.add(at, entry);
-        }
-        List<Map<String, Object>> result = new ArrayList<>();
-        for (Map<String, Object> unit : units) {
-            Map<String, Object> entry = new LinkedHashMap<>();
-            for (String field : List.of("id", "parentUnitId", "children", "ownGoals", "opening", "label", "labelEn")) entry.put(field, unit.get(field));
-            result.add(entry);
-        }
-        return result;
     }
 
     @SuppressWarnings("unchecked")
@@ -323,6 +357,51 @@ class CatalogUnitsByRuleTest {
 
     private static Map<String, Object> byId(List<Map<String, Object>> units, String id) {
         return id == null ? null : units.stream().filter(unit -> id.equals(unit.get("id"))).findFirst().orElse(null);
+    }
+
+    /**
+     * What a task examines, computed here from the catalog independently of the placement (which does not expose it):
+     * the understanding goals (ordinary or orientation) among its direct atomic prerequisites, its own and inherited
+     * requires with clusters expanded to their atoms, that the learner's tree holds.
+     */
+    private static Set<String> examines(String task, Map<String, LearningGoal> goals) {
+        Map<String, List<String>> parents = new LinkedHashMap<>();
+        goals.values().forEach(goal -> {
+            if (goal.getContains() != null) goal.getContains().forEach(child -> parents.computeIfAbsent(child, ignored -> new ArrayList<>()).add(goal.getId()));
+        });
+        Set<String> sources = new LinkedHashSet<>();
+        List<String> pending = new ArrayList<>(List.of(task));
+        while (!pending.isEmpty()) {
+            String next = pending.removeFirst();
+            if (sources.add(next)) pending.addAll(parents.getOrDefault(next, List.of()));
+        }
+        Set<String> result = new TreeSet<>();
+        for (String source : sources) {
+            LearningGoal goal = goals.get(source);
+            if (goal == null || goal.getRequires() == null) continue;
+            for (String required : goal.getRequires()) {
+                for (String atom : atoms(required, goals)) {
+                    if (!goals.containsKey(atom)) continue;
+                    var kind = TaskUnitPlacement.kind(goals.get(atom));
+                    if (kind == TaskUnitPlacement.Kind.ORDINARY || kind == TaskUnitPlacement.Kind.ORIENTATION) result.add(atom);
+                }
+            }
+        }
+        return result;
+    }
+
+    private static List<String> atoms(String id, Map<String, LearningGoal> goals) {
+        List<String> result = new ArrayList<>();
+        Set<String> seen = new LinkedHashSet<>();
+        List<String> pending = new ArrayList<>(List.of(id));
+        while (!pending.isEmpty()) {
+            String current = pending.removeLast();
+            if (!seen.add(current)) continue;
+            LearningGoal goal = goals.get(current);
+            if (goal == null || goal.getContains() == null || goal.getContains().isEmpty()) result.add(current);
+            else pending.addAll(goal.getContains().reversed());
+        }
+        return result;
     }
 
     private Map<String, Object> expected() throws Exception {
