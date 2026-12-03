@@ -201,6 +201,21 @@ new form (the level of the linear algebra course).
   with the canonical form, **Chemistry, Biology and Economics**
   (Wirtschaftswissenschaften) follow. Economics is new against the strategy of
   27 November, which kept it without new work; the order of the strategy stays.
+- **Phase 1 for every subject of the Gymnasium (the same day, about 17:10
+  CET).** Phase 1, the conversion to units, covers all 20 subjects of the
+  Gymnasium catalog, not only these five. The dashboard lists every subject in
+  phase 1 and counts, per subject, the combinations of Land and stage (lower
+  stage, upper stage, both) in which a learner gets learning units. A view
+  serves a learner only when it names exactly the learner's stage, for the
+  Land or for all Länder. Measured that day: 367 of 960 combinations have a
+  view. Ten subjects have none at all (Chinesisch, Englisch, Französisch,
+  Griechisch, Italienisch, Musik, Polnisch, Russisch, Spanisch, Tschechisch),
+  and seven more lack one in single stages, mostly the upper stage (Biologie,
+  Deutsch, Geschichte, Informatik, Latein, Politik und Wirtschaft,
+  Wirtschaftswissenschaften). There a learner gets the catalog of the subject
+  without units; the dashboard counts such a combination from the commit that
+  carries the rule for it (`catalogRule.marker` of the plan). Phases 2 and 3
+  keep their order.
 - **A local dashboard instead of estimates in days.** It shows the tasks, ticks
   them off and estimates their end from progress per time.
   `python3 scripts/progress_dashboard.py` serves it at

@@ -229,7 +229,12 @@ lists it, served by the dev server at `/__progress-dashboard/`): tasks, progress
 `main`, nothing entered by hand; the plan is
 `scripts/config/progress-dashboard-plan.json`, in three phases (conversion to
 units for all subjects and Länder, the worst blunders, the level of the linear
-algebra course). Answer questions about the
+algebra course). Phase 1 covers all 20 subjects of the Gymnasium catalog
+(the same day): per subject the dashboard counts the combinations of Land and
+stage in which a learner gets units. A view serves a learner only when it
+names exactly the learner's stage; ten subjects have no view at all and seven
+more lack one in single stages, and there a learner gets the catalog without
+units until the rule for it is on `main`. Answer questions about the
 remaining effort with its measured pace. See the decision at the top of
 `AGENTS.md`.
 
