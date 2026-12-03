@@ -121,41 +121,76 @@ longer refused for them).
 
 **A task belongs to the unit of what it examines (3 December 2026, phase 2,
 decided by Claude under the Product Owner's blanket approval and reported to
-him).** An understanding goal is an atomic goal of kind ordinary or
-orientation, a task one of kind assessment. A task examines the understanding
-goals among the atomic goals it requires directly (its own and its catalog
-ancestors' requires, a required cluster with its atoms) that are regular
-targets of a unit in the learner's tree; preparations, memory goals and other
-tasks do not count. A task whose section holds an understanding goal (its own
-or below it) stays. Otherwise its unit is the lowest section that holds every
-goal it examines: if that unit lies above the task's section, the task stays
-in its labelled group and closes that unit ("Abiturprüfung", "Themenübergreifende
-Prüfungen"); otherwise it moves to the end of that unit, after the unit's goals
-and child units, several moved tasks in their authored order (ties by title),
-which the Cockpit's sorter keeps (`MOVED_TASK_ORDER_KEY` in
-`app/src/utils/goalSorter.ts`). A unit that a learning material binds (the reviewed Hessian E.1 to E.3 units
-of `curricula/unit-learning-materials.json`) takes no moved task, and the rule
-passes over it to the section above, so no E.1 task moves and the own task
-with two free-fall series stays in "Themenübergreifende Prüfungen", closing
-the Einführungsphase. A task that
+him; reworked the same day after the independent review).** An understanding
+goal is an atomic goal of kind ordinary or orientation, a task one of kind
+assessment. A task examines the understanding goals among the atomic goals it
+requires directly (its own and its catalog ancestors' requires, a required
+cluster with its atoms) that are regular targets of a unit in the learner's
+tree; preparations, memory goals and other tasks do not count. In a merged
+Grundkurs and Leistungskurs pair a goal that is a regular target in one
+profile is regular, as the backend's merger decides. A task whose section
+holds an understanding goal (its own or below it) stays. Otherwise its unit is
+the lowest section that holds every goal it examines: if that unit lies above
+the task's section, the task stays in its labelled group and closes that unit
+("Abiturprüfung", "Themenübergreifende Prüfungen"); otherwise it moves to the
+end of that unit, after the unit's goals and child units. Several tasks moved
+into one unit keep the order in which the learner's tree listed them before
+the rule (depth first in document order, inside a catalog subtree the order of
+`contains`), with no tie-break by title. A declared unit (a section with a
+`learningUnit` declaration) and a unit that a learning material binds (the
+reviewed Hessian E.1 to E.3 units of `curricula/unit-learning-materials.json`)
+take no moved task, because their cut and opening gate are reviewed and a
+moved task would fall under the gate; the rule passes over them to the next
+common section above. A course unit declared on its catalog cluster and a
+`programUnits` unit are no view sections, so no task moves into them either.
+So no E.1 task moves and the own task with two free-fall series stays in
+"Themenübergreifende Prüfungen", closing the Einführungsphase. A task that
 examines nothing, or whose goals lie under no common section, stays and stays
-a level 2 `taskOutsideUnits` finding; a section that holds no goal any more
-leaves the learner's tree. The rule runs on the learner's tree after the
-Grundkurs and Leistungskurs merge, the extension choice and every projection
-step (`app/src/utils/taskUnitPlacement.ts`: the Cockpit's learner projection
-in `useAppCore`, which the goal tree, the learner map and the focus picker
-share, `projectSourceViewUnits` and the merged pairs of the unit validator)
-and changes only the parent of moved tasks, their order in the unit and the
-removed sections: never `requires`, mastery, an ID or a file under
-`curricula/`. The trainer, the goal books, exports, packages and
-`validate:composition-views` read the authored view as before. Shared fixture:
+a level 2 `taskOutsideUnits` finding. The rule changes only the parent of
+moved tasks and their order in the unit: never `requires`, mastery, an ID, a
+section or a file under `curricula/`. The backend removes no section: a
+section the rule leaves without a goal stays a section of the learner's tree
+with no goal of its own, like the sections without targets it had before.
+That such a section is not shown is a display rule of the Cockpit: its goal
+tree, learner map and focus picker leave it out, and a focus or plan block on
+it is shown on the nearest shown section above, while what the Cockpit writes
+keeps the stored IDs. In the backend the rule (`TaskUnitPlacement`) runs in
+`LearnerService.getGoalProjection` without a switch (the production switch
+`skillpilot.learning-units.task-placement-enabled` is removed; tests and the
+equality harness that need the authored baseline set a package-private flag).
+No stored data is reinterpreted except one reading: a stored focus on a section
+the rule emptied is read, for the frontier and the coach context only, as the
+nearest section above that still holds a goal of the learner's tree, and as the
+subject's default focus when there is none; the stored focus row is never
+rewritten and is exported as stored. A plan captured before the rule keeps its
+goals (the rule for goals a regrouping moved, decisions of 24 and 25
+November), and a moved task in progress stays active. In the app the rule
+(`app/src/utils/taskUnitPlacement.ts`) runs after the Grundkurs and
+Leistungskurs merge, the extension choice and every projection step on the
+Cockpit's learner projection in `useAppCore`, which the goal tree, the learner
+map and the focus picker share, on `projectSourceViewUnits` (with the
+repository's learning-material bindings by default) and on the merged pairs of
+the unit validator. The place of a moved task is runtime-only data
+(`MOVED_TASK_RANK` in `app/src/goalTypes.ts`, a symbol that JSON and authored
+`extendedData` cannot carry); the Cockpit's sorter keeps it, and an entry that
+requires a moved task still comes after it. The trainer, the goal books,
+exports, packages and `validate:composition-views` read the authored view as
+before. Known and not changed: the trainer's whole-section selection reads the
+authored view, and the Cockpit does not know a learner's extension choice (the
+catalog check refuses every real view with extensions until the Cockpit reads
+learner-filtered views). Shared fixture:
 `contracts/composition-view/v1.4/examples/task-units`. On the 289 views of
 Mathematics, Physics, Chemistry, Biology and Economics 23,406 tasks: 5,846
-stay, 2,483 close the unit above, 13,000 move, 2,077 stay without an examined
-goal or common section; 1,293 sections leave; units owning goals with a task
-rise from 964 to 5,296 of 11,323. Over all 387 views `taskOutsideUnits` falls
-from 17,725 to 2,087 and `noTask` from 12,630 to 7,678; the findings report has
-schema version 2 with these counts per view and subject.
+stay (215 of them in a unit with goals, examining nothing), 2,483 close the
+unit above, 13,000 move, 2,077 stay without an examined goal or common
+section; 1,293 sections are not shown; units owning goals with a task rise
+from 964 to 5,296 of 11,323. Over all 387 views `taskOutsideUnits` falls from
+17,725 to 2,087 and `noTask` from 12,630 to 7,678. The rework changed no
+single view; in the 116 merged Grundkurs and Leistungskurs pairs 50 more tasks
+move (5,947), because a regular target wins over a preparation, and 74
+`LU-ORDER` findings that a removed sibling's dropped `after` had caused are
+gone. The findings report has schema version 2 with these counts per view and
+subject.
 
 ## Product decision of 3 December 2026: three more subjects, and progress with an ETA is measured
 
@@ -1810,7 +1845,9 @@ scripts read it through `app/scripts/lib/viewLearningUnits.ts`, and
 `app/scripts/lib/viewUnitFindingsReport.ts` writes the report
 `tmp/learning-unit-findings/findings.json` (schema version 2 since the rule
 that a task belongs to the unit of what it examines, with the task counts per
-rule and the removed sections: `subjects`,
+rule, the tasks that stay in a unit with goals but examine nothing
+(`staysExaminingNothing`, no finding kind) and the sections the Cockpit does
+not show (`removedSections`): `subjects`,
 `views`, `oversizedUnits`, `configurations`, `findings` with the columns
 `level`, `rule`, `unitId`, `goalId`, `code`, `merged`); only
 `validate:learning-units` writes it, and `validate:composition-views` counts
