@@ -70,6 +70,8 @@ export interface ProjectedViewUnit {
   after: string[]
   ownGoalIds: string[]
   openingGoalId?: string
+  /** Its own orientation goals, where it has any: the opening, or the several that leave it without one. */
+  orientationGoalIds?: string[]
   childUnitIds: string[]
   /** The structure nodes above the unit, outermost first, an extension written as `<node>#<extension>`. */
   ancestry: string[]
@@ -270,6 +272,7 @@ export function projectViewLearningUnits<G extends TreeGoal>(tree: ViewUnitTree<
     const authored = goal.extendedData?.compositionFirstChild as AuthoredChild | null | undefined
     const candidate = authored === undefined ? childrenOf(unit.goalId).find(child => goals.has(child)) : openingCandidate(authored)
     const material = tree.materialOpening?.(goal)
+    if (openings.length) unit.orientationGoalIds = openings
     if (openings.length === 1 && candidate === openings[0]) unit.openingGoalId = openings[0]
     else if (material !== undefined && unit.ownGoalIds.includes(material)) unit.openingGoalId = material
     else if (openings.length > 1) {
@@ -462,6 +465,7 @@ export function mergeViewUnitProjections(projections: readonly ViewUnitProjectio
     const known = byId.get(unit.id)
     if (!known) {
       const copy = { ...unit, ownGoalIds: [...unit.ownGoalIds], childUnitIds: [], after: [...unit.after],
+        ...(unit.orientationGoalIds ? { orientationGoalIds: [...unit.orientationGoalIds] } : {}),
         ancestry: [...unit.ancestry], preparationGoalIds: [...unit.preparationGoalIds] }
       byId.set(unit.id, copy)
       firstViewOf.set(unit.id, projection.viewId)
@@ -475,6 +479,11 @@ export function mergeViewUnitProjections(projections: readonly ViewUnitProjectio
           + `${projection.viewId}, which are merged for one learner; the merged units keep ${parent(known.parentUnitId)}` })
     }
     known.ownGoalIds = [...new Set([...known.ownGoalIds, ...unit.ownGoalIds])].sort()
+    // The merged unit holds the own orientation goals of both views: two different ones leave it without an opening,
+    // whichever view merges first.
+    const orientations = [...new Set([...known.orientationGoalIds ?? [], ...unit.orientationGoalIds ?? []])].sort()
+    if (orientations.length) known.orientationGoalIds = orientations
+    if (orientations.length > 1) delete known.openingGoalId
     known.preparationGoalIds = [...new Set([...known.preparationGoalIds, ...unit.preparationGoalIds])].sort()
     known.after = [...new Set([...known.after, ...unit.after])]
   }

@@ -45,6 +45,18 @@ const MERGED_PROFILES = new Set(['GK', 'LK'])
 const scopeOf = (view: SourceView): Record<string, string> =>
   view.scope && typeof view.scope === 'object' ? view.scope as Record<string, string> : {}
 
+/**
+ * The order in which a GK and an LK view merge, as the backend merges them for a learner who takes both: the
+ * Leistungskurs first, then by view ID. The backend ranks the matching views of a combined course-profile request by
+ * `CompositionViewService.matchCourseProfileScope` (LK 0, GK 1, then the view ID) and merges them in that order through
+ * `CourseProfileCompositionViewMerger`, where a section placed under two parents keeps the parent of the first view.
+ */
+export function inProfileMergeOrder<T extends SourceView>(views: readonly T[]): T[] {
+  const rank = (view: T) => scopeOf(view).courseProfile === 'LK' ? 0 : 1
+  const id = (view: T) => String(view.viewId ?? '')
+  return [...views].sort((a, b) => rank(a) - rank(b) || (id(a) < id(b) ? -1 : id(a) > id(b) ? 1 : 0))
+}
+
 /** The units of one source view as the Cockpit projects it, after the given extension choice. */
 export function projectSourceViewUnits(canonical: SkillLandscape, view: SourceView,
   options: SourceViewProjectionOptions | ((goal: UiGoal) => boolean) = {}): ViewUnitProjection {
@@ -256,7 +268,8 @@ export function checkViewLearningUnits(views: readonly SourceView[], canonicalBy
       validate(`${String(view.viewId)}:${selections.join('+')}`, [String(view.viewId)], selections, projection, projection.findings)
     }
   }
-  // Each merged pair of course profiles (equal scope but the profile), per choice.
+  // Each merged pair of course profiles (equal scope but the profile), per choice. The pair keeps its label in the order
+  // of the views; it merges in the backend's order (`inProfileMergeOrder`).
   for (let left = 0; left < projected.length; left++) for (let right = left + 1; right < projected.length; right++) {
     const a = projected[left], b = projected[right]
     const ma = familyMembers.find(member => member.viewId === String(a.viewId))!, mb = familyMembers.find(member => member.viewId === String(b.viewId))!
@@ -264,7 +277,8 @@ export function checkViewLearningUnits(views: readonly SourceView[], canonicalBy
       || ma.courseProfile === mb.courseProfile) continue
     const distinct = new Map<string, { selections: string[]; projection: ViewUnitProjection }>()
     for (const { key } of EXTENSION_SELECTIONS) {
-      const pa = bySelection.get(a)?.get(key), pb = bySelection.get(b)?.get(key)
+      const [first, second] = inProfileMergeOrder([a, b])
+      const pa = bySelection.get(first)?.get(key), pb = bySelection.get(second)?.get(key)
       if (!pa || !pb) continue
       const projection = mergeViewUnitProjections([pa, pb])
       const signature = signatureOf(projection)
