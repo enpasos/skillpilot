@@ -5630,10 +5630,11 @@ public class LearnerService {
             GoalProjection projection) {
         List<String> focusTargetIds = resolveProjectedFocusTargetIds(goalId, projection);
         // A section of this subject that the task placement left without a goal (decision R1 of 3 December 2026) stays a
-        // section whose complete selection is empty; a plan block keeps what it captured there as a regrouping's goal.
-        if (focusTargetIds.isEmpty() && emptiedBy(goalId, projection) instanceof TaskUnitPlacement.Result placement
-                && requestedLandscapeId.equals(placement.view().get("landscapeId"))) return Set.of();
-        if (focusTargetIds.isEmpty()) throw invalidLearningPlanFocus(blockId);
+        // section whose complete selection is empty, also when it keeps a preparation; a plan block keeps what it
+        // captured there as a regrouping's goal.
+        boolean emptiedSection = emptiedBy(goalId, projection) instanceof TaskUnitPlacement.Result placement
+                && requestedLandscapeId.equals(placement.view().get("landscapeId"));
+        if (focusTargetIds.isEmpty() && !emptiedSection) throw invalidLearningPlanFocus(blockId);
         // A section of this subject's own view can hold the learning place of a goal of another
         // subject, for example a Mathematics preparation in a Physics section. That goal belongs
         // to the plan of its own subject, so the selection of this plan leaves it out. A focus
@@ -5650,6 +5651,7 @@ public class LearnerService {
             }
             focusedAtomicIds.add(targetGoalId);
         }
+        if (focusedAtomicIds.isEmpty() && emptiedSection) return Set.of();
         if (focusedAtomicIds.isEmpty()) throw invalidLearningPlanFocus(blockId);
         return Set.copyOf(focusedAtomicIds);
     }

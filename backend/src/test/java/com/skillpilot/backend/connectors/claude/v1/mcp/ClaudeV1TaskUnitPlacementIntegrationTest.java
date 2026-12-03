@@ -341,19 +341,30 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
         assertThat(focusIds()).containsExactly(section(EMPTIED_Q2));
     }
 
+    static Stream<Arguments> emptiedBlocks() {
+        return Stream.of(
+                Arguments.of("GK", HE_PHYSICS_VIEW, EMPTIED_Q2, 1),
+                // "Weitere Übungen und Anwendungen" (Q1, Leistungskurs): its 27 tasks move into the Q1 topics; the
+                // section keeps the preparation b954088f, which is no goal of its own.
+                Arguments.of("LK", "de-he-gym-sekii-physics-lk", "physics-he-practice-physics-q1", 27));
+    }
+
     /**
      * Finding 2 (decision R1): a plan block that names an emptied section keeps its captured task through the existing
      * rule for goals a regrouping moved, alike in the plan's detail, in the check the continuation and the handoff read
-     * on the stored blocks, and after a backup restore.
+     * on the stored blocks, and after a backup restore. Also for an emptied section that keeps a preparation.
      */
-    @Test
-    void reviewFinding2_aPlanBlockOnAnEmptiedSectionKeepsItsCapturedTaskInDetailContinuationAndRestore() throws Exception {
-        createLearner(PHYSICS, "DE-HE", "SekII", "GK", false);
-        String emptied = section(EMPTIED_Q2);
-        String waves = section(WAVES);
+    @ParameterizedTest(name = "{1} {2}")
+    @MethodSource("emptiedBlocks")
+    void reviewFinding2_aPlanBlockOnAnEmptiedSectionKeepsItsCapturedTaskInDetailContinuationAndRestore(
+            String course, String view, String node, int tasks) throws Exception {
+        createLearner(PHYSICS, "DE-HE", "SekII", course, false);
+        String emptied = section(view, node);
+        String waves = section(view, WAVES);
         rule(false);
         List<String> capturedEmptied = select(emptied);
-        assertThat(capturedEmptied).containsExactly(EMPTIED_Q2_TASK);
+        assertThat(capturedEmptied).hasSize(tasks);
+        if (tasks == 1) assertThat(capturedEmptied).containsExactly(EMPTIED_Q2_TASK);
         LocalDate today = LocalDate.now(ZoneId.of("Europe/Berlin"));
         LocalDate monday = today.with(DayOfWeek.MONDAY);
         var captured = learningPlans.upsert(learnerId, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Q2", List.of(
@@ -375,6 +386,7 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
         assertThat(atomic(restored)).isEqualTo(atomic(captured));
         assertThat(planRepository.findByLearner_SkillpilotIdOrderByLandscapeIdAsc(learnerId)).singleElement()
                 .satisfies(plan -> assertThat(plan.getCurriculumId()).isEqualTo(ROOT));
+        assertThat(select(emptied)).as("a new complete selection of the emptied section").isEmpty();
     }
 
     /**
@@ -454,7 +466,11 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
     }
 
     private static String section(String node) {
-        return "composition:" + HE_PHYSICS_VIEW + ":structure:" + node;
+        return section(HE_PHYSICS_VIEW, node);
+    }
+
+    private static String section(String view, String node) {
+        return "composition:" + view + ":structure:" + node;
     }
 
     private List<String> select(String focus) {
