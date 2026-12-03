@@ -152,6 +152,7 @@ class Counting(unittest.TestCase):
 
     def test_a_land_and_stage_has_units_through_its_view_or_through_the_catalog_rule(self):
         store, goals = Files(), catalog(g1="goal")
+        goals["g1"]["applicability"] = {"jurisdiction": list(dashboard.LANDS)}
         store.add(dashboard.GYMNASIUM + "canonical/DE_DEU_S_GYM_CANONICAL_X.de.json", {"landscapeId": "x", "goals": list(goals.values())})
         views = dashboard.GYMNASIUM + "composition-views/x/"
         root = structure("root", structure("a", *entries("g1")))
@@ -169,19 +170,48 @@ class Counting(unittest.TestCase):
             structure("root", structure("a", *entries("g1")), structure("twice", *entries("g1")))]}
         self.assertEqual(scopes(), [16, total])  # a target with two places converts nothing
         store.add("catalog.md", None)
-        self.assertEqual(scopes(), [47, total])  # the rule covers every scope without a view, and only those
+        self.assertEqual(scopes(), [16, total])  # the Cockpit's half of the catalog rule alone counts nothing
+        store.add(dashboard.CATALOG_RULE_BACKEND, None)
+        self.assertEqual(scopes(), [47, total])  # with the backend's half it covers every scope without a view, and only those
 
     def test_a_subject_without_any_view_waits_for_the_catalog_rule(self):
         store, goals = Files(), catalog(g1="goal")
+        goals["g1"]["applicability"] = {"jurisdiction": list(dashboard.LANDS)}
         store.add(dashboard.GYMNASIUM + "canonical/DE_DEU_S_GYM_CANONICAL_X.de.json", {"landscapeId": "x", "goals": list(goals.values())})
         store.add("units.md", None)
         before = dashboard.measure_subject({"catalog": "X"}, store.files, store, "units.md", None, "catalog.md")
         self.assertEqual(before["views/all"], {"views": [0, 0], "sections": [0, 0]})
-        self.assertEqual(before["lands/all"], {"scopes": [0, 48]})
+        self.assertEqual(before["lands/all"], {"scopes": [0, 48], "notApplicable": 0})
         self.assertEqual(dashboard.inputs({"catalog": "X"}, store.files, ("units.md",)), store.files)
         store.add("catalog.md", None)
         after = dashboard.measure_subject({"catalog": "X"}, store.files, store, "units.md", None, "catalog.md")
-        self.assertEqual(after["lands/all"], {"scopes": [48, 48]})
+        self.assertEqual(after["lands/all"], {"scopes": [0, 48], "notApplicable": 0})  # the backend's half is missing
+        store.add(dashboard.CATALOG_RULE_BACKEND, None)
+        after = dashboard.measure_subject({"catalog": "X"}, store.files, store, "units.md", None, "catalog.md")
+        self.assertEqual(after["lands/all"], {"scopes": [48, 48], "notApplicable": 0})
+
+    def test_a_land_and_stage_without_the_subject_is_not_applicable(self):
+        # The atoms name their Länder; a Land that none names and that has no view does not hold the subject (Chinese in
+        # Baden-Württemberg); a retired atom names no Land. Each named Land holds all three stages.
+        store, goals = Files(), catalog(g1="goal", g2="goal", old="goal")
+        goals["g1"]["applicability"] = {"jurisdiction": ["DE-BE", "DE-HE"]}
+        goals["g2"]["applicability"] = {"jurisdiction": "DE-HE"}
+        goals["old"]["applicability"] = {"jurisdiction": ["DE-BW"]}
+        goals["old"]["extendedData"] = {"applicabilityProjection": "excluded"}
+        store.add(dashboard.GYMNASIUM + "canonical/DE_DEU_S_GYM_CANONICAL_X.de.json", {"landscapeId": "x", "goals": list(goals.values())})
+        views = dashboard.GYMNASIUM + "composition-views/x/"
+        store.add(views + "by.view.json", {"scope": {"jurisdiction": "DE-BY", "stage": "SekII"},
+                                           "rootNodes": [structure("root", structure("a", *entries("g1")))]})
+        store.add("units.md", None)
+
+        def lands():
+            return dashboard.measure_subject({"catalog": "X", "views": "x"}, store.files, store, "units.md", None, "catalog.md")["lands/all"]
+
+        self.assertEqual(lands(), {"scopes": [1, 7], "notApplicable": 41})  # Berlin and Hesse in three stages, the view in Bavaria
+        store.add("catalog.md", None)
+        store.add(dashboard.CATALOG_RULE_BACKEND, None)
+        self.assertEqual(lands(), {"scopes": [7, 7], "notApplicable": 41})
+
 
     def test_the_g8_arrangement_is_no_difference_inside_the_land(self):
         store, goals = Files(), catalog(g1="goal", g2="goal")
