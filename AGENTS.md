@@ -3400,6 +3400,19 @@ Agents that recommend tasks should:
 The frontier is backend-owned (§12.1). The Cockpit and the coach adapters
 consume the backend result instead of recomputing it.
 
+A deck the runtime cannot resolve counts as not passed in the frontier's
+demand (3 December 2026, after the phase 2 runtime review). Such a deck (no
+deck reference, or one the deck resolver refuses or cannot find) is a property
+of the catalog, the same for every learner, and a deck goal is passed only with
+current Verified Recall evidence, which cannot exist for it. Whatever its
+stored result says, the goal stays an open obligation: its preparation stays
+demanded, and a stored pass completes no focus and offers no wider one. The
+goal itself is not offered while its deck cannot be read. Otherwise unknown
+stays unknown: an unavailable catalog, a failed card-state query, an unreadable
+stored card state, an empty deck or any other failure of the demand leaves the
+required frontier empty, as since 31 October 2026. The completion statement
+reads strictly, so `levelCompletion` reports such a curriculum as unavailable.
+
 ---
 
 ## 6. Mapping curricula into the graph (example: Hessian KC)

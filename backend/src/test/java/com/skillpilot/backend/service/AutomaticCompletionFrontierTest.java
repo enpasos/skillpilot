@@ -33,6 +33,7 @@ import com.skillpilot.backend.repository.LearnerClientStateRepository;
 import com.skillpilot.backend.repository.LearnerRepository;
 import com.skillpilot.backend.repository.MasteryRepository;
 import com.skillpilot.backend.repository.PlannedGoalRepository;
+import com.skillpilot.backend.service.srs.SrsCardStateStore;
 import java.util.ArrayList;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -57,6 +58,7 @@ class AutomaticCompletionFrontierTest {
     private MasteryRepository masteryRepository;
     private CompletionApplicationService completion;
     private CompletionCanonicalGraphResolver resolver;
+    private DeckResourceService decks;
 
     @BeforeEach void setUp() {
         // Q -> C -> B -> A. Z and O have no consumers; neither is a final exam.
@@ -109,7 +111,7 @@ class AutomaticCompletionFrontierTest {
         when(planned.findByLearner_SkillpilotId(LEARNER)).thenAnswer(call -> focus.stream()
                 .map(id -> new PlannedGoal(learner, id)).toList());
         service = new LearnerService(learners, mock(LearnerClientStateRepository.class), masteryRepository, planned,
-                landscapes, mock(GoalMappingService.class), mock(DeckResourceService.class),
+                landscapes, mock(GoalMappingService.class), decks = mock(DeckResourceService.class),
                 new ObjectMapper(), mock(ApplicationEventPublisher.class));
         completion = new CompletionApplicationService(
                 new CompletionProfileCatalog(Map.of(), Map.of(), "frontier-generation", true));
@@ -324,6 +326,86 @@ class AutomaticCompletionFrontierTest {
         assertThat(service.getRichFrontier(LEARNER)).isEmpty();
         assertThat(service.getUncompactedRichFrontier(LEARNER)).isNotEmpty();
         verify(masteryRepository, never()).save(any());
+    }
+
+    /**
+     * A deck the runtime cannot resolve (3 December 2026): the deck goal D is not passed in the frontier's
+     * demand, whatever its stored result says, so its preparation P stays demanded. On b823b2fbec the strict
+     * card input made the whole demand unknown (empty frontier); with the tolerant read of 7e09666d0a the stale
+     * stored pass waived P.
+     */
+    @Test void staleStoredPassOfAnUnresolvableDeckKeepsItsPreparationDemanded() {
+        addUnresolvableDeckWithPreparation();
+        mastery.put("D", 1.0);
+        assertThat(service.getFrontier(LEARNER)).contains("A", "P").doesNotContain("D", "Z", "O");
+        assertThat(ids(service.getRichFrontier(LEARNER))).contains("A", "P").doesNotContain("D", "Z", "O");
+        verify(decks, org.mockito.Mockito.atLeastOnce()).resolveDeckResource(org.mockito.ArgumentMatchers.eq("D"), anyString());
+        verify(masteryRepository, never()).save(any());
+    }
+
+    /** The goal of an unresolvable deck is no work on offer: it cannot be practised or checked. */
+    @Test void unresolvableDeckGoalIsNotOfferedOnceItsPreparationIsPassed() {
+        addUnresolvableDeckWithPreparation();
+        mastery.put("P", 1.0);
+        assertThat(service.getFrontier(LEARNER)).contains("A").doesNotContain("D", "P");
+        assertThat(ids(service.getRichFrontier(LEARNER))).contains("A").doesNotContain("D", "P");
+        assertThat(ids(service.getUncompactedRichFrontier(LEARNER))).doesNotContain("D");
+    }
+
+    @Test void staleStoredPassOfAnUnresolvableDeckCompletesNoFocusAndOffersNoWidening() {
+        addUnresolvableDeckWithPreparation();
+        mastery.put("P", 1.0);
+        mastery.put("D", 1.0);
+        focus.clear();
+        focus.add("D");
+        var state = service.getCoachLearnerState(LEARNER);
+        assertThat(state.goals().scope_completed()).isFalse();
+        assertThat(state.stateMachine().requiredAction()).isNotEqualTo("setScope");
+        assertThat(ids(state.stateMachine().goalOptions())).doesNotContain("ROOT", "MIDDLE");
+        assertThat(focus).containsExactly("D");
+        verify(masteryRepository, never()).save(any());
+    }
+
+    @Test void failedCardStateQueryKeepsTheRequiredFrontierUnknown() {
+        addUnresolvableDeckWithPreparation();
+        SrsCardStateStore cards = mock(SrsCardStateStore.class);
+        when(cards.summaries(anyString(), any())).thenThrow(new IllegalStateException("synthetic card-state outage"));
+        ReflectionTestUtils.setField(service, "cardStateStore", cards);
+        assertThat(service.getFrontier(LEARNER)).isEmpty();
+        assertThat(service.getRichFrontier(LEARNER)).isEmpty();
+        assertThat(service.getUncompactedRichFrontier(LEARNER)).isNotEmpty();
+        verify(masteryRepository, never()).save(any());
+    }
+
+    @Test void catalogOutageWithAutoPilotActivatesNothingOnACockpitRead() {
+        learner.setAutoPilot(true);
+        ReflectionTestUtils.setField(completion.catalog(), "available", false);
+        long revision = learner.getCoachStateRevision();
+        var state = service.getLearnerState(LEARNER);
+        assertThat(learner.getActiveGoalId()).isNull();
+        assertThat(state.frontier()).isEmpty();
+        assertThat(learner.getLearningState()).isEqualTo(LearningState.FRONTIER);
+        assertThat(learner.getCoachStateRevision()).isEqualTo(revision);
+        verify(masteryRepository, never()).save(any());
+        // Control: with the calculation available the same read lets AutoPilot choose.
+        ReflectionTestUtils.setField(completion.catalog(), "available", true);
+        service.getLearnerState(LEARNER);
+        assertThat(learner.getActiveGoalId()).isEqualTo("A");
+    }
+
+    private void addUnresolvableDeckWithPreparation() {
+        graph.put("P", atomic("P"));
+        LearningGoal deck = atomic("D", "P");
+        // Shaped like the catalog's deck goals: node kind memory, memorization tag and a deck reference.
+        deck.setNodeKind("memory");
+        deck.setTags(List.of("memorization"));
+        deck.setExtendedData(new LinkedHashMap<>(Map.of("vocabularySource",
+                "curricula/DE/Gymnasium/memory-decks/unresolvable_fixture_deck.json")));
+        graph.put("D", deck);
+        List<String> children = new ArrayList<>(graph.get("ROOT").getContains());
+        children.addAll(List.of("P", "D"));
+        graph.get("ROOT").setContains(children);
+        landscape.setGoals(List.copyOf(graph.values()));
     }
 
     private static LearningGoal atomic(String id, String... requires) {

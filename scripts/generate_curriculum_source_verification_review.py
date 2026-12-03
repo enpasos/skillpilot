@@ -42,6 +42,7 @@ CONTRACT_ROOT = REPO_ROOT / "contracts/curriculum-package"
 SCHEMA_NAME = "source-verification-review.schema.json"
 V13_FLAG = "--publication-candidate-v13"
 V13_PREDECESSOR_FLAG = "--publication-candidate-v13-predecessor"
+V13_20261202_FLAG = "--publication-candidate-v13-20261202"
 
 
 @dataclass(frozen=True)
@@ -81,7 +82,8 @@ class VerificationBinding:
 
 PUBLISHED = VerificationBinding("v1", "v1")
 V13_CANDIDATE_PREDECESSOR = VerificationBinding("v1.3", "v1.3-candidate")
-V13_CANDIDATE = VerificationBinding("v1.3", "v1.3-candidate-20261202", "source-verification-review-20261202.schema.json")
+V13_CANDIDATE_20261202 = VerificationBinding("v1.3", "v1.3-candidate-20261202", "source-verification-review-20261202.schema.json")
+V13_CANDIDATE = VerificationBinding("v1.3", "v1.3-candidate-20261203", "source-verification-review-20261203.schema.json")
 PACKAGE_ID = "org.skillpilot.curriculum.de.gymnasium.mathematik"
 SOURCE_GOAL_IDENTITY = "mappingCollectionId+sourceGoalId"
 PASSAGE_CARRIER_FIELDS = ("text", "rawText", "extractedText", "title")
@@ -1188,7 +1190,7 @@ def render_report(
     summary = review["summary"]
     scope = review["scope"]
     status = "Menschliche Reviews offen" if summary["humanReviewRequired"] else "Vollständig geprüft"
-    candidate_flag = f" {V13_FLAG}" if binding in (V13_CANDIDATE, V13_CANDIDATE_PREDECESSOR) else ""
+    candidate_flag = f" {V13_FLAG}" if binding in (V13_CANDIDATE, V13_CANDIDATE_PREDECESSOR, V13_CANDIDATE_20261202) else ""
     lines = [
         "# Source-Verification Mathematik-Pilot",
         "",
@@ -1556,6 +1558,7 @@ def parse_args() -> argparse.Namespace:
     candidate = parser.add_mutually_exclusive_group()
     candidate.add_argument(V13_FLAG, action="store_true", help="select the current dated unpublished 1.3 publication profile")
     candidate.add_argument(V13_PREDECESSOR_FLAG, action="store_true", help="verify the historical unpublished 1.3 candidate without replacing it")
+    candidate.add_argument(V13_20261202_FLAG, action="store_true", help="verify the immutable 2 December 1.3 candidate")
     parser.add_argument(
         "--replay-pdf-evidence",
         action="store_true",
@@ -1588,8 +1591,9 @@ def main() -> int:
             "--replay-pdf-evidence; both require the real PDFs"
         )
     binding = (V13_CANDIDATE if args.publication_candidate_v13 else
+               V13_CANDIDATE_20261202 if args.publication_candidate_v13_20261202 else
                V13_CANDIDATE_PREDECESSOR if args.publication_candidate_v13_predecessor else PUBLISHED)
-    if binding == V13_CANDIDATE_PREDECESSOR and args.update:
+    if binding in (V13_CANDIDATE_PREDECESSOR, V13_CANDIDATE_20261202) and args.update:
         raise VerificationError("The predecessor publication source-verification candidate is immutable")
     ledger_relative = binding.ledger_path if args.ledger is None else args.ledger
     report_relative = binding.report_path if args.report is None else args.report
@@ -1612,8 +1616,8 @@ def main() -> int:
         version = pdftotext_version()
         predecessor = None
         if binding == V13_CANDIDATE and existing is None:
-            predecessor = require_object(read_json(repo_file(V13_CANDIDATE_PREDECESSOR.ledger_path)), "previous 1.3 source verification ledger")
-            diagnostics = schema_diagnostics(predecessor, V13_CANDIDATE_PREDECESSOR) + validate_unique_ledger_keys(predecessor)
+            predecessor = require_object(read_json(repo_file(V13_CANDIDATE_20261202.ledger_path)), "previous 1.3 source verification ledger")
+            diagnostics = schema_diagnostics(predecessor, V13_CANDIDATE_20261202) + validate_unique_ledger_keys(predecessor)
             if diagnostics:
                 raise VerificationError("Published predecessor is invalid:\n" + "\n".join(diagnostics))
             version = predecessor["extractorEvidence"]["recordedVersion"]

@@ -1871,6 +1871,20 @@ public class LearnerService {
         return false;
     }
 
+    /**
+     * A deck goal whose deck the runtime cannot resolve: a property of the catalog, the same for every
+     * learner. A resolution that fails proves no readable deck either, so it answers {@code true}.
+     */
+    private boolean hasUnresolvableDeck(LearningGoal goal) {
+        if (!isSrsGoal(goal)) return false;
+        String source = getVocabularySource(goal);
+        try {
+            return source == null || deckResourceService.resolveDeckResource(goal.getId(), source) == null;
+        } catch (RuntimeException unknown) {
+            return true;
+        }
+    }
+
     private String getVocabularySource(LearningGoal goal) {
         return getVocabularySource(goal, null);
     }
@@ -1977,6 +1991,19 @@ public class LearnerService {
     private Map<String, SrsGoalSnapshot> resolveSrsGoalSnapshots(
             String skillpilotId, Collection<LearningGoal> goals, boolean strict, Supplier<SrsCardRelease> release,
             GoalProjection projection) {
+        return resolveSrsGoalSnapshots(skillpilotId, goals, strict, release, projection, false);
+    }
+
+    /**
+     * As above; with {@code unresolvableDeckNotPassed} a deck goal whose deck the runtime cannot resolve
+     * (no deck reference, or {@link DeckResourceService#resolveDeckResource} finds none) is not passed,
+     * whatever its stored result says. That is a property of the catalog, the same for every learner, and
+     * no current Verified Recall evidence can exist for such a deck. Every other failure keeps the mode's
+     * behaviour: strict throws, tolerant omits the goal.
+     */
+    private Map<String, SrsGoalSnapshot> resolveSrsGoalSnapshots(
+            String skillpilotId, Collection<LearningGoal> goals, boolean strict, Supplier<SrsCardRelease> release,
+            GoalProjection projection, boolean unresolvableDeckNotPassed) {
         Map<String, LearningGoal> srsGoals = new LinkedHashMap<>();
         if (goals != null) for (LearningGoal goal : goals) {
             if (!isSrsGoal(goal)) continue;
@@ -2002,8 +2029,13 @@ public class LearnerService {
         for (LearningGoal goal : srsGoals.values()) {
             try {
                 String source = getVocabularySource(goal);
-                if (source == null || source.isBlank()) throw new SrsStateUnavailableException("Memorization deck reference is missing");
-                Resource resource = deckResourceService.resolveDeckResource(goal.getId(), source);
+                boolean noReference = source == null || source.isBlank();
+                Resource resource = noReference ? null : deckResourceService.resolveDeckResource(goal.getId(), source);
+                if (resource == null && unresolvableDeckNotPassed) {
+                    result.put(goal.getId(), new SrsGoalSnapshot(false, false));
+                    continue;
+                }
+                if (noReference) throw new SrsStateUnavailableException("Memorization deck reference is missing");
                 if (resource == null) throw new SrsStateUnavailableException("Required memorization deck is unavailable");
                 List<SrsCard> required = filterSrsCards(goal, deckCatalog.deck(resource, decks), true);
                 if (required.isEmpty()) throw new SrsStateUnavailableException("Required memorization deck is empty for this goal");
@@ -8582,6 +8614,14 @@ public class LearnerService {
      * Work demand belongs to the complete Personal Curriculum, not the current focus.
      * A null result means unavailable automatic inputs; it is never an empty demand claim.
      * This uses the caller's mastery read and never enters completionSnapshot/frontier again.
+     *
+     * <p>Card results enter strictly, with one exception: a deck goal whose deck the runtime cannot
+     * resolve counts as not passed, whatever its stored result says (3 December 2026). Its deck is a
+     * property of the catalog, the same for every learner, and a deck goal is passed only with current
+     * Verified Recall evidence, which cannot exist for such a deck. The goal stays an open obligation
+     * and keeps its preparation demanded. Every other failure (catalog, card-state query, unreadable
+     * stored state, empty deck, any other input) stays unknown. The completion statement
+     * ({@code completionSnapshot}) reads strictly without this exception and stays unavailable.</p>
      */
     private Set<String> automaticFrontierWaivers(Learner learner, GoalProjection projection,
             Map<String, Double> existingMastery) {
@@ -8597,8 +8637,8 @@ public class LearnerService {
             compiled.contextGoalIds().forEach(id -> contextGoals.put(id, graph.get(id)));
             Map<String, Double> mastery = new LinkedHashMap<>(applyCanonicalMasteryProjection(
                     contextGoals, existingMastery, resolveProjectionStateFilterId(learner)));
-            resolveSrsMasterySnapshot(learner.getSkillpilotId(), List.copyOf(contextGoals.values()), projection)
-                    .forEach((id, mastered) -> mastery.put(id, mastered ? 1.0 : 0.0));
+            resolveSrsGoalSnapshots(learner.getSkillpilotId(), List.copyOf(contextGoals.values()), true, null,
+                    projection, true).forEach((id, snapshot) -> mastery.put(id, snapshot.mastered() ? 1.0 : 0.0));
             return withUnitPlanningCredits(completionApplicationService.evaluate(compiled, mastery),
                     compiled, learner, projection, graph).waivedGoalIds();
         } catch (RuntimeException unavailable) {
@@ -10970,9 +11010,12 @@ public class LearnerService {
         if (!scope.isEmpty() && goalProjection != null) {
             scope.stream().filter(goalProjection.extensionPreparations()::contains).forEach(focusTargetAtoms::add);
         }
+        // A stored pass of a deck the runtime cannot resolve completes no focus (see automaticFrontierWaivers).
+        Map<String, LearningGoal> focusGoals = allGoals;
         boolean scopeCompleted = ordinaryWaivers != null && !focusTargetAtoms.isEmpty()
                 && focusTargetAtoms.stream().allMatch(id -> ordinaryWaivers.contains(id)
-                    || mastery.getOrDefault(id, 0.0) >= PLANNING_SCOPE_MASTERY_THRESHOLD);
+                    || mastery.getOrDefault(id, 0.0) >= PLANNING_SCOPE_MASTERY_THRESHOLD
+                        && !hasUnresolvableDeck(focusGoals.get(id)));
 
         List<String> nextAllowedActions = new ArrayList<>();
         if (curriculumId == null) {
