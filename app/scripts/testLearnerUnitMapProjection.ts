@@ -59,10 +59,13 @@ const tree = (goals: UiGoal[], rootIds: string[]) => {
     goal('foreign-extra', [], [], chemistryId)], ['overview'])
   const before = JSON.stringify([...input.goalIndexAll])
   const preview = deriveLearnerUnitMapPreview(input)
-  assert.equal(preview.maxStep, 1, 'A transparent overview must not conceal the existing subject unit.')
+  // Since 3 December 2026 every view section that holds a regular target is a unit, in every subject: the root
+  // section of the Physics view (it holds the membrane model) and the Chemistry section are units, the stage below.
+  assert.equal(preview.maxStep, 2, 'A transparent overview must not conceal the existing subject unit.')
   assert(preview.units.has(section.id))
-  assert(!preview.units.has('physics-root'), 'A synthetic subject root under an overview never becomes an additional unit.')
-  assert(!preview.units.has(foreignSection.id), 'Traversing the overview does not invent units for another subject.')
+  assert.equal(preview.units.get('physics-root')?.boardOrder, true, 'The root section of the view is a unit by the rule.')
+  assert.equal(preview.units.get(foreignSection.id)?.boardOrder, true, 'A section of another subject is a unit by the rule, without a stage identity.')
+  assert.equal(preview.units.get(section.id)?.key, 'sek2', 'The stage identity of a preview subject takes precedence.')
   const fixture = buildLearnerUnitMapProjection({ ...input, units: preview.units, after: preview.after })
   for (const id of preparationIds) assert(fixture.entryPaths![id].includes(fixture.unitEntryIds.sek2))
   assert.equal(Object.keys(fixture.entries).filter(id => preparationIds.includes(id)).length, 7)
@@ -390,7 +393,9 @@ assert.deepEqual(memberMap.findings.map(finding => finding.kind), ['memberUnitSp
     ...['c-start', 'c-a', 'c-b', 'c-task'].map(id => goal(id, [], [], courseId))], ['overview'])
   assert(!learnerUnitMapSubjectIds([{ meta }], viewed.goalIndexAll).includes(courseId), 'a course under a composition view is not covered yet')
   const viewedPreview = deriveLearnerUnitMapPreview({ ...viewed, landscapeSources: [{ meta }] })
-  assert.deepEqual([...viewedPreview.units.keys()], ['math-stage'], 'only the Mathematics section is a stage unit')
+  // Its section is a unit by the rule of 3 December 2026, under its own key: only the Mathematics section is a stage unit.
+  assert.deepEqual([...viewedPreview.units].map(([id, identity]) => [id, identity.key]),
+    [['math-stage', 'sek1'], ['course-stage', `${courseId}:view-${courseId}:sek1`]], 'only the Mathematics section is a stage unit')
   assert.deepEqual(viewedPreview.memberUnits, [])
   const fixture = buildLearnerUnitMapProjection({ ...course, units: preview.units, after: preview.after, memberUnits: preview.memberUnits })
   assert.deepEqual(fixture.subjectIds, [courseId])

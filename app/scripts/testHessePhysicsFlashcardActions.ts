@@ -96,7 +96,8 @@ const input = (views: CompositionView[]) => {
     canonicalGoalIndexAll: new Map(canonical.flatMap(landscape => landscape.goals).map(goal => [goal.id, goal])) }
 }
 const physicsFixture = (value: ReturnType<typeof input>) => {
-  const preview = deriveLearnerUnitMapPreview({ ...value, landscapeSources: canonical })
+  // The build's materials bind the E phase sections: their boards keep the material's guided study order.
+  const preview = deriveLearnerUnitMapPreview({ ...value, landscapeSources: canonical, materials })
   return filterLearnerUnitMapToSubjects(buildLearnerUnitMapProjection({ ...value,
     units: preview.units, after: preview.after, memberUnits: preview.memberUnits }), new Set([physics]))
 }

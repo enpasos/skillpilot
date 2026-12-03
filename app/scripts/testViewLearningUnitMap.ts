@@ -1,7 +1,9 @@
 // SPDX-License-Identifier: Apache-2.0
-// The learner map and goal tree read learning units declared on view nodes (composition view 1.4) through the projection
-// of the unit validator: each declared node keeps its map entry (its focus ID), loses the stand-in mark, starts at its
-// own opening and draws exactly the Hasse diagram of its board, as a course unit does. Asserts the shared fixture.
+// The learner map and goal tree read the learning units of view sections (rule of 3 December 2026: every section that
+// holds a regular target is a unit, in every view format) through the projection of the unit validator: each section
+// keeps its map entry (its focus ID), carries no stand-in mark, starts at its own opening where it has one and draws
+// exactly the Hasse diagram of its board, as a course unit does; a board whose order has a cycle keeps the tree's order.
+// Asserts the shared fixture.
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -24,8 +26,8 @@ const subject = read(`${FIXTURE}/subject.json`) as SkillLandscape
 const expected = read(`${FIXTURE}/expected-units.json`) as {
   goals: Record<string, string>
   cases: Array<{ id: string; views: string[]; selections: string[]
-    units: Array<{ id: string; label: string; labelEn: string; parentUnitId: string | null; order: number; after: string[]
-      openingGoalId: string; ownGoalIds: string[]; boardEdges: string[][] }> }>
+    units: Array<{ id: string; label: string; labelEn: string | null; parentUnitId: string | null; order: number; after: string[]
+      openingGoalId: string | null; ownGoalIds: string[]; boardOrder: 'built' | 'cycle'; boardEdges: string[][] }> }>
 }
 const G = expected.goals
 const PHYSICS = '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a'
@@ -55,18 +57,20 @@ function map(view: Record<string, unknown>, language: 'de' | 'en' = 'de', source
 const focusId = (viewId: string, nodeId: string) => `composition:${viewId}:structure:${nodeId}`
 const units = (fixture: LearnerUnitMapFixture) => Object.values(fixture.entries).filter(entry => entry.kind === 'unit')
 
-/** The arrows the map draws on a board, named by the fixture's keys ("unit:<id>" or a goal key). */
-function boardEdges(fixture: LearnerUnitMapFixture, boardId: string, viewId: string): string[] {
+/** The arrows the map draws on a board, named by the fixture's keys ("unit:<id>" or a goal key); an arrow against the
+ * order (backward) only on request. */
+function boardEdges(fixture: LearnerUnitMapFixture, boardId: string, viewId: string, withBackward = false): string[] {
   const name = (id: string) => id.startsWith(`composition:${viewId}:structure:`) ? `unit:${id.slice(`composition:${viewId}:structure:`.length)}`
     : Object.entries(G).find(([, goalId]) => goalId === id)?.[0] ?? id
-  return getLearningScopeRelations(fixture, boardId).filter(relation => !relation.backward)
+  return getLearningScopeRelations(fixture, boardId).filter(relation => withBackward || !relation.backward)
     .map(relation => `${name(relation.source)} -> ${name(relation.target)}`).sort()
 }
 
-let boards = 0
-// The fixture's own subject, and the same subject under the Physics landscape ID, where undeclared sections stand in for units.
+let boards = 0, cycleBoards = 0
+// The fixture's own subject, and the same subject under the Physics landscape ID (a preview subject with shared stage
+// identities: the root node sek1 of the format 1.2 view would join the stage Sekundarstufe I there, see below).
 for (const landscapeId of [subject.landscapeId, PHYSICS])
-for (const fixtureCase of expected.cases.filter(item => item.views.length === 1)) {
+for (const fixtureCase of expected.cases.filter(item => item.views.length === 1 && !(landscapeId === PHYSICS && item.id.startsWith('sek1')))) {
   for (const selection of fixtureCase.selections) {
     const authored = read(`${FIXTURE}/${fixtureCase.views[0]}`) as Record<string, unknown> & { viewId: string }
     const source = { ...authored, landscapeId }
@@ -75,33 +79,41 @@ for (const fixtureCase of expected.cases.filter(item => item.views.length === 1)
     const tree = buildSortedChildrenMap(new Map([...visibleChildrenByParent].map(([id, children]) => [id, [...children]])), goalIndexAll, 'learner', fixture)
     const label = `${fixtureCase.id} (${selection}, ${landscapeId === PHYSICS ? 'Physics ID' : 'own ID'})`
     assert.deepEqual(fixture.findings, [], `${label}: map findings`)
-    // Exactly the declared nodes are units; the grouping node and the undeclared section of this subject only group.
+    // Exactly the sections that hold a regular target are units, declared or not.
     assert.deepEqual(units(fixture).map(entry => entry.id).sort(),
-      fixtureCase.units.map(unit => focusId(source.viewId, unit.id)).sort(), `${label}: the map's units are the declared nodes`)
+      fixtureCase.units.map(unit => focusId(source.viewId, unit.id)).sort(), `${label}: the map's units are the sections`)
     for (const unit of fixtureCase.units) {
       const id = focusId(source.viewId, unit.id)
       const entry = fixture.entries[id]
+      const built = unit.boardOrder === 'built'
+      const opening = unit.openingGoalId ?? undefined
       assert.equal(entry.presentationGroup, undefined, `${label}/${unit.id}: no stand-in mark`)
       assert.equal(entry.title, unit.label)
-      assert.equal(entry.orientationGoalId, unit.openingGoalId, `${label}/${unit.id}: its own opening`)
-      assert.equal(fixture.unitOpeningIds?.[id], unit.openingGoalId)
-      assert.equal(entry.boardOrder, true, `${label}/${unit.id}: the board draws its modelled order`)
+      // A unit without opening is a valid unit; a board with a cycle keeps the tree's order but its opening still leads the entry.
+      assert.equal(entry.orientationGoalId, built ? opening : undefined, `${label}/${unit.id}: its own opening`)
+      assert.equal(fixture.unitOpeningIds?.[id], opening)
+      assert.equal(entry.boardOrder, built ? true : undefined, `${label}/${unit.id}: the board draws its modelled order`)
       const parent = fixture.entryPaths![id].at(-2)
       assert.equal(parent, unit.parentUnitId ? focusId(source.viewId, unit.parentUnitId) : fixture.rootId, `${label}/${unit.id}: parent unit`)
       // The board: the opening, the child units in their order, then the unit's other own goals (here no preparation is placed).
       const childUnits = fixtureCase.units.filter(child => child.parentUnitId === unit.id).sort((left, right) => left.order - right.order)
       const children = entry.children!
-      assert.equal(children[0], unit.openingGoalId, `${label}/${unit.id}: the board starts at its opening`)
-      assert.deepEqual(children.slice(1, 1 + childUnits.length), childUnits.map(child => focusId(source.viewId, child.id)))
+      if (built) {
+        const lead = opening !== undefined ? [opening] : []
+        assert.deepEqual(children.slice(0, lead.length + childUnits.length), [...lead, ...childUnits.map(child => focusId(source.viewId, child.id))],
+          `${label}/${unit.id}: the board starts at its opening, then its child units`)
+      }
       assert.deepEqual(children.filter(child => fixture.entries[child].kind !== 'unit').sort(), unit.ownGoalIds,
         `${label}/${unit.id}: the board's goals are the unit's own goals`)
-      // Exactly the arrows of the board's Hasse diagram, as written down by hand in the fixture (not derived from the map).
-      assert.deepEqual(boardEdges(fixture, id, source.viewId), [...unit.boardEdges].map(([from, to]) => `${from} -> ${to}`).sort(),
+      // Exactly the arrows of the board's Hasse diagram, as written down by hand in the fixture (not derived from the map);
+      // on a board with a cycle every arrow of today's map, the one against the tree order included.
+      assert.deepEqual(boardEdges(fixture, id, source.viewId, !built), [...unit.boardEdges].map(([from, to]) => `${from} -> ${to}`).sort(),
         `${label}/${unit.id}: the board draws exactly its Hasse diagram`)
-      boards++
-      // The goal tree follows the board: the opening first, a declared child unit after the units it comes after.
+      if (built) boards++
+      else cycleBoards++
+      // The goal tree follows the board: the opening first, a child unit after the units it comes after.
       const sorted = tree.get(id) ?? []
-      assert.equal(sorted[0], unit.openingGoalId, `${label}/${unit.id}: the tree starts at the opening`)
+      if (built && opening !== undefined) assert.equal(sorted[0], opening, `${label}/${unit.id}: the tree starts at the opening`)
       for (const child of childUnits) for (const before of child.after) {
         assert(sorted.indexOf(focusId(source.viewId, before)) < sorted.indexOf(focusId(source.viewId, child.id)),
           `${label}/${child.id}: the tree puts ${before} before it`)
@@ -121,16 +133,17 @@ for (const landscapeId of [subject.landscapeId, PHYSICS]) {
     'independent declared siblings gain no order')
 }
 
-// An explicit childOrder pair between a declared unit and a stand-in (Werkstatt after Mechanik) stays on the map.
+// An explicit childOrder pair between a declared unit and an undeclared section unit (Werkstatt after Mechanik) is drawn
+// on the board of their parent, the root section Fach.
 const standIn = read(`${FIXTURE}/units-gk.view.json`)
 const fach = standIn.rootNodes[0] as Record<string, unknown>
 fach.childOrder = { after: [{ unit: 'werkstatt', after: 'mechanik' }] }
 ;(fach.children as Record<string, unknown>[])[1].children = [{ kind: 'goalEntry', goalId: G.W }, { kind: 'goalEntry', goalId: G.P }]
 {
   const { fixture } = map({ ...standIn, landscapeId: PHYSICS }, 'de', { ...subject, landscapeId: PHYSICS })
-  assert.deepEqual(getLearningScopeRelations(fixture, fixture.rootId).filter(relation => relation.unitOrder === 'declared')
+  assert.deepEqual(getLearningScopeRelations(fixture, focusId('units-gk', 'fach')).filter(relation => relation.unitOrder === 'declared')
     .map(relation => `${relation.source} -> ${relation.target}`),
-  ['composition:units-gk:structure:mechanik -> composition:units-gk:structure:werkstatt'], 'the declared pair to the stand-in is drawn')
+  ['composition:units-gk:structure:mechanik -> composition:units-gk:structure:werkstatt'], 'the declared pair to the undeclared unit is drawn')
 }
 
 // English labels come from labelEn.
@@ -144,9 +157,30 @@ const covered = (file: string) => {
 }
 assert.equal(covered('units-lk.view.json'), true)
 assert.equal(covered('units-gk.view.json'), false)
-const falseStatement = { ...read(`${FIXTURE}/units-gk.view.json`), learningUnitCoverage: 'complete' }
+// Every section is a unit: the Grundkurs view's complete statement holds; one with a target outside every section does not.
+const trueStatement = { ...read(`${FIXTURE}/units-gk.view.json`), learningUnitCoverage: 'complete' }
+assert.equal(learnerUnitMapSubjectIds([], map(trueStatement).goalIndexAll).includes(subject.landscapeId), true,
+  'A complete statement over sections that are all units holds')
+const falseStatement = structuredClone(trueStatement)
+const werkstatt = falseStatement.rootNodes[0].children.find((child: { id?: string }) => child.id === 'werkstatt')
+falseStatement.rootNodes[0].children = falseStatement.rootNodes[0].children.filter((child: unknown) => child !== werkstatt)
+falseStatement.rootNodes.push(...werkstatt.children)
 assert.equal(learnerUnitMapSubjectIds([], map(falseStatement).goalIndexAll).includes(subject.landscapeId), false,
-  'A complete statement with a target outside the units is not trusted')
+  'A complete statement with a target outside every section is not trusted')
+// A view of format 1.2 declares nothing and states nothing: the map list of subjects is unchanged by this rule.
+assert.equal(covered('units-sek1.view.json'), false)
 
-console.log(`View learning units in the map passed: ${boards} declared boards draw their opening, order and Hasse diagram; `
-  + 'the tree follows; English labels; the coverage statement is checked.')
+// Under the Physics landscape ID the root node sek1 of the format 1.2 view joins the provisional stage Sekundarstufe I,
+// which takes precedence over the section's own unit (the stage table is removable after this package).
+{
+  const sek1 = read(`${FIXTURE}/units-sek1.view.json`)
+  const { fixture } = map({ ...sek1, landscapeId: PHYSICS }, 'de', { ...subject, landscapeId: PHYSICS })
+  const stage = fixture.entries[fixture.unitEntryIds.sek1]
+  assert.equal(stage.title, 'Sekundarstufe I')
+  assert.equal(stage.boardOrder, undefined, 'a stage identity keeps the tree order')
+  assert.deepEqual(stage.children!.filter(child => fixture.entries[child].kind === 'unit').sort(),
+    [focusId('units-sek1', 'messen'), focusId('units-sek1', 'rechnen')], 'its sections are units on the stage board')
+}
+
+console.log(`View learning units in the map passed: ${boards} boards draw their opening, order and Hasse diagram, `
+  + `${cycleBoards} boards with a cycle keep the tree's order; the tree follows; English labels; the coverage statement is checked.`)

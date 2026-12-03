@@ -10,13 +10,15 @@ import type { LearningMapEntry, LearningMapFixture, LearningMapRelation, Learnin
 export interface LearnerMapUnitIdentity {
   key: string
   label?: string
+  /** A tree node shown as a unit that is no learning unit (a section without any regular target). */
   presentationGroup?: true
-  /** A learning unit declared on the tree node (view format 1.4): its board starts at this own opening. */
+  /** A learning unit of a view section (every section with a regular target, 3 December 2026): its board
+   * starts at this own opening. */
   openingGoalId?: string
-  /** A declared unit's board draws exactly its modelled order (Graph Definition §11.5, `deriveBoardOrder`),
-   * as the board of a course unit does. */
+  /** A section unit's board draws exactly its modelled order (Graph Definition §11.5, `deriveBoardOrder`),
+   * as the board of a course unit does; where that order has a cycle the board keeps the tree's order. */
   boardOrder?: true
-  /** The keys of its declared child units in their order, when it has any. */
+  /** The keys of its child units in their order, when it has any. */
   childUnitKeys?: readonly string[]
 }
 
@@ -24,6 +26,9 @@ export interface LearnerMapUnitIdentity {
 export interface LearnerMapUnitOrder {
   unit: string
   after: string
+  /** A pair of the display chain between neighbouring sections without a `childOrder`: it applies only where
+   * the board of this unit key (their parent) draws no modelled order, because it has none or it has a cycle. */
+  legacyOn?: string
 }
 
 /** A unit declared by its own goals (a learning unit of contract 1.2), not by a tree node. */
@@ -99,10 +104,31 @@ const UNIT_ID_PREFIX = '__unit__:'
  * §3.4): units and atomic goals remain, and each unit contains exactly its
  * children. Arrows connect only the children of one unit. Nothing is stored;
  * bad declarations become findings, never exceptions.
+ *
+ * A section unit whose board order has a cycle (`deriveBoardOrder`, LU-E2) keeps the tree's order: its board
+ * is built again as a plain unit with the display chain of its child sections, and only its opening is kept
+ * for the guided entry.
  */
 export function buildLearnerUnitMapProjection(input: LearnerUnitMapProjectionInput): LearnerUnitMapFixture {
+  const first = projectLearnerUnitMap(input)
+  if (!first.cycleBoardIds.size) return first.fixture
+  const units = new Map([...input.units].map(([id, identity]) => [id, first.cycleBoardIds.has(id)
+    ? { key: identity.key, ...(identity.label !== undefined ? { label: identity.label } : {}) } : identity]))
+  const { fixture } = projectLearnerUnitMap({ ...input, units })
+  for (const id of first.cycleBoardIds) {
+    const opening = input.units.get(id)?.openingGoalId
+    if (opening !== undefined && fixture.entries[id]?.children?.includes(opening)) (fixture.unitOpeningIds ??= {})[id] = opening
+  }
+  return fixture
+}
+
+function projectLearnerUnitMap(input: LearnerUnitMapProjectionInput): { fixture: LearnerUnitMapFixture; cycleBoardIds: Set<string> } {
   const { rootGoals, goalIndexAll, canonicalGoalIndexAll = goalIndexAll, visibleGoalIds, visibleChildrenByParent,
-    useRawGoalTitles = true, units, after = [], memberUnits = [] } = input
+    useRawGoalTitles = true, units, memberUnits = [] } = input
+  // The display chain of a board that draws its modelled order does not apply.
+  const boardOrderKeys = new Set([...units.values()].filter(identity => identity.boardOrder).map(identity => identity.key))
+  const after = (input.after ?? []).filter(order => order.legacyOn === undefined || !boardOrderKeys.has(order.legacyOn))
+  const cycleBoardIds = new Set<string>()
   const rootId = learnerMapRootId(goalIndexAll)
   const findings: LearnerUnitMapFinding[] = []
   const reported = new Set<string>()
@@ -402,8 +428,8 @@ export function buildLearnerUnitMapProjection(input: LearnerUnitMapProjectionInp
     if (opening !== undefined) board.orientationGoalId = opening
   }
 
-  // Units declared on view nodes (view format 1.4) keep their tree entry and get the course's board rule:
-  // their own opening first, then their declared child units in their order, then their other goals.
+  // The units of view sections (every section with a regular target) keep their tree entry and get the course's
+  // board rule: their own opening first, then their child units in their order, then their other goals.
   const declaredTreeUnitIds = new Set<string>()
   for (const [nodeId, identity] of units) {
     if (!identity.boardOrder && identity.openingGoalId === undefined) continue
@@ -739,9 +765,9 @@ export function buildLearnerUnitMapProjection(input: LearnerUnitMapProjectionInp
   // unit. On every board the opening leads to the nodes nothing else precedes (Product Owner, 2 December
   // 2026: the opening always marks the start). A deck has no place in the order yet: no rule draws an arrow to it. Demand against the declared order keeps
   // its backward mark. A board with a cycle has no such order and keeps every arrow.
-  const boardOrderKeys = new Set(memberUnits.filter(unit => unit.boardOrder).map(unit => unit.key))
+  const memberBoardOrderKeys = new Set(memberUnits.filter(unit => unit.boardOrder).map(unit => unit.key))
   for (const [key, boardId] of unitEntryIdByKey) {
-    if (!(boardOrderKeys.has(key) && memberUnitEntryIds.has(boardId)) && !declaredTreeUnitIds.has(boardId)) continue
+    if (!(memberBoardOrderKeys.has(key) && memberUnitEntryIds.has(boardId)) && !declaredTreeUnitIds.has(boardId)) continue
     const board = entries[boardId]
     const relations = scopeRelations[boardId] ?? []
     const forward = relations.filter(relation => !relation.backward)
@@ -753,7 +779,10 @@ export function buildLearnerUnitMapProjection(input: LearnerUnitMapProjectionInp
       demand: forward.filter(relation => relation.unitOrder !== 'declared' || relation.provenance.length > 0),
       ...(opening !== undefined ? { openingId: opening } : {}),
     })
-    if (order.cycles.length) continue
+    if (order.cycles.length) {
+      if (declaredTreeUnitIds.has(boardId)) cycleBoardIds.add(boardId)
+      continue
+    }
     const modelled = new Set(order.hasse.map(edge => `${edge.source}\u0000${edge.target}`))
     const drawn = relations.filter(relation => relation.backward || modelled.has(`${relation.source}\u0000${relation.target}`))
       .map((relation): LearningMapRelation => !relation.backward && !relation.unitOrder && isUnit(relation.source) !== isUnit(relation.target)
@@ -777,9 +806,9 @@ export function buildLearnerUnitMapProjection(input: LearnerUnitMapProjectionInp
   // A course whose top level is one declared unit opens on that unit's board instead of a single box.
   const top = entries[rootId].children ?? []
   const startScopeId = top.length === 1 && memberUnitEntryIds.has(top[0]) && entries[top[0]].children?.length ? top[0] : undefined
-  return promoteSingleGoalGroups({ rootId, title: 'Meine Lernziele', entries, entryPaths, scopeRelations, scopeContext, contextGoalTitles,
-    getRequirementContext: resolver.getRequirementContext, findings, subjectIds,
-    unitEntryIds: Object.fromEntries(unitEntryIdByKey), unitOpeningIds, ...(startScopeId !== undefined ? { startScopeId } : {}) })
+  return { cycleBoardIds, fixture: promoteSingleGoalGroups({ rootId, title: 'Meine Lernziele', entries, entryPaths, scopeRelations, scopeContext,
+    contextGoalTitles, getRequirementContext: resolver.getRequirementContext, findings, subjectIds,
+    unitEntryIds: Object.fromEntries(unitEntryIdByKey), unitOpeningIds, ...(startScopeId !== undefined ? { startScopeId } : {}) }) }
 }
 
 /**
