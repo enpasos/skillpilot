@@ -9,6 +9,7 @@ import com.skillpilot.backend.connectors.claude.v1.ClaudeV1TestProperties;
 import com.skillpilot.backend.connectors.claude.v1.session.ClaudeV1SessionTokenCodec;
 import io.modelcontextprotocol.server.McpStatelessServerFeatures;
 import io.modelcontextprotocol.spec.McpSchema;
+import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
@@ -17,10 +18,17 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.TreeSet;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.util.stream.Collectors;
+import java.util.zip.ZipEntry;
+import java.util.zip.ZipInputStream;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.core.io.Resource;
+import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 
@@ -92,6 +100,60 @@ class ClaudeV1McpContractTest {
         assertTrue(published.contains(ClaudeV1Contract.TOOL_REVIEW_MEMORY_PRACTICE_CARD));
         assertTrue(published.contains(ClaudeV1Contract.TOOL_RESUME_LEARNING_PLAN));
         assertTrue(published.contains(ClaudeV1Contract.TOOL_SWITCH_LEARNING_PLAN_SUBJECT));
+    }
+
+    private static final Pattern SKILL_TOOL_NAME =
+            Pattern.compile("\\b[a-z]+(?:_[a-z]+)*_skillpilot_[a-z]+(?:_[a-z]+)*\\b");
+
+    /**
+     * Claude has one endpoint (Product Owner, 3 December 2026; AGENTS.md section 0.1). An installed
+     * plugin gets its next version only after Anthropic's check, while a deployment changes this
+     * server for every learner at once. The server therefore keeps every tool that a published
+     * skill names, for as long as that plugin version names the endpoint this server serves. To
+     * replace a tool, add the new one under a new name beside it; a tool leaves the catalogue only
+     * with a recorded Product Owner decision that ends the plugin versions naming it.
+     */
+    @Test
+    void keepsEveryToolThatAPublishedSkillOfThisEndpointNames() throws Exception {
+        Set<String> published = contractAdapter.toolSpecifications().stream()
+                .map(specification -> specification.tool().name())
+                .collect(Collectors.toSet());
+        Resource[] archives = new PathMatchingResourcePatternResolver()
+                .getResources("classpath*:claude-plugin-publication/**/*.plugin");
+        String endpoint = "\"" + properties.getPublicMcpUrl() + "\"";
+        int pluginsOfThisEndpoint = 0;
+        for (Resource archive : archives) {
+            String connectorDeclaration = "";
+            StringBuilder skillText = new StringBuilder();
+            try (InputStream bytes = archive.getInputStream();
+                    ZipInputStream zip = new ZipInputStream(bytes)) {
+                for (ZipEntry entry = zip.getNextEntry(); entry != null; entry = zip.getNextEntry()) {
+                    if (entry.getName().equals(".mcp.json")) {
+                        connectorDeclaration = new String(zip.readAllBytes(), StandardCharsets.UTF_8);
+                    } else if (entry.getName().startsWith("skills/") && entry.getName().endsWith(".md")) {
+                        skillText.append(new String(zip.readAllBytes(), StandardCharsets.UTF_8)).append('\n');
+                    }
+                }
+            }
+            if (!connectorDeclaration.contains(endpoint)) {
+                continue;
+            }
+            pluginsOfThisEndpoint++;
+            Set<String> missing = new TreeSet<>();
+            Matcher named = SKILL_TOOL_NAME.matcher(skillText);
+            while (named.find()) {
+                if (!published.contains(named.group())) {
+                    missing.add(named.group());
+                }
+            }
+            assertTrue(missing.isEmpty(), "The published plugin " + archive.getFilename()
+                    + " names tools this server no longer publishes: " + missing
+                    + ". Claude has one endpoint, so an installed skill must keep working after a"
+                    + " deployment: keep the tool and add its replacement under a new name"
+                    + " (AGENTS.md section 0.1, decision of 3 December 2026).");
+        }
+        assertTrue(pluginsOfThisEndpoint > 0, "No published plugin names " + properties.getPublicMcpUrl()
+                + ": the current plugin must declare the endpoint this server serves.");
     }
 
     @Test

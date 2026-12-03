@@ -42,6 +42,10 @@ The following decisions are part of this concept:
   the directory connector. It remains disabled.
 - Claude gets its own permanent MCP origin:
   `https://mcp-claude-v1.skillpilot.com/mcp`.
+- Since 3 December 2026 that origin is `https://mcp-claude.skillpilot.com/mcp`,
+  Claude's one endpoint: no second endpoint is created, and the connector moves
+  there in one cutover before the submission. Until then this concept names the
+  host production serves. See the decision in `AGENTS.md` §0.1.
 - Claude v1 is a provider-scoped package in the **existing deployable, existing
   JVM, existing systemd unit and existing database**. A second JVM is not an
   option.
@@ -843,7 +847,9 @@ plugin scope.
 
 The plugin has independent SemVer for compatible instruction changes; it
 cannot conceal a breaking remote-connector contract, which after final
-submission requires a new Product Owner decision.
+submission requires a new Product Owner decision. Since 3 December 2026 such a
+change is made on the one endpoint with a replacement tool beside the old one,
+never on a second endpoint.
 
 ---
 

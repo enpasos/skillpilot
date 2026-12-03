@@ -125,6 +125,6 @@ mobile-plugin support.
 
 The plugin and connector have separate publication lifecycles. Compatible
 plugin improvements increment the plugin SemVer; the Directory slug
-`skillpilot` stays version-neutral. A future breaking connector contract would
-require a separate product decision and major line. Claude v2 is currently
-unallocated.
+`skillpilot` stays version-neutral. SkillPilot offers one connector for
+Claude. Improvements of the service reach this connector directly; there is no
+separate connector per version.

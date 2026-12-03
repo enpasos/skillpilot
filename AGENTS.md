@@ -1073,7 +1073,8 @@ Bremsmuster"). Nothing was submitted.
   check.
 - No submission freeze: from submission on the connector v1 line takes only
   backward-compatible changes, checked by the normal CI; a breaking change gets
-  a new major line with its own endpoint.
+  a new major line with its own endpoint. (The second endpoint was dropped on
+  3 December 2026, see below.)
 - Six server checks shared by both dossiers (hosted tool contract, coach web
   test, negative and replay cases with log redaction, 24-hour session, OAuth
   separation, permanent-ID nondisclosure) are recorded once, in the plugin
@@ -1088,6 +1089,63 @@ Bremsmuster"). Nothing was submitted.
   `SETUP.md` still describe Android use; the next plugin version corrects them.
 - Both checkers run in the Claude job of CI. The plugin dossier has 14 required
   gates, the connector dossier 17; `automated-coach-web-ui-e2e` passes in both.
+
+On **3 December 2026** the Product Owner decided that **Claude has one
+endpoint**, and that it is `https://mcp-claude.skillpilot.com/mcp`. Nothing
+was submitted, deployed or published.
+
+- No second endpoint and no listing per version is created. This replaces the
+  major-line model (a breaking change on `mcp-claude-v2.skillpilot.com`) and
+  the last clause of the 28 November sentence above. Anthropic's rules as read
+  that day leave no other way: tool changes go live with the deployment
+  without resubmission, there is no staging ("you test in production"), the
+  slug is permanent, and neither a procedure for a major version nor a change
+  of a listing's server address is documented. Production already works this
+  way: the installed plugin stayed at 1.1.16 from 29 November while the
+  coach's rules changed on the server on 1 and 2 December.
+- The neutral host replaces `mcp-claude-v1.skillpilot.com` in one cutover
+  before the submission: MCP URL, OAuth issuer and resource, metadata and
+  privacy address move together. The working assumption is one cut as decided
+  for the OpenAI lane on 19 October 2026 (the earlier host answers 404,
+  learners install the new plugin and connect again, learning progress
+  stays); the cutover package settles it. Its DNS entry has existed since
+  3 December 2026. Certificate, nginx host, backend address and a plugin that
+  names the new address are that package, and production needs the Product
+  Owner's instruction. Until then production serves the earlier host. The
+  internal routes `/internal/connectors/claude/v1/` keep their name: the
+  number names the adapter, no public version.
+- The plugin follows with a version-neutral identity (`skillpilot-coach`,
+  "SkillPilot Coach") in that package: the Product Owner had tied its name to
+  this question, and at Anthropic the repository and folder of a submitted
+  plugin cannot be changed. The connector keeps the name "SkillPilot" and the
+  slug `skillpilot`.
+- Compatibility replaces the second endpoint. A deployment changes the server
+  for every learner at once, while an installed plugin receives its next
+  version only after Anthropic's check. The server therefore keeps every tool
+  a published skill names for as long as that plugin version names the
+  endpoint the server serves (`ClaudeV1McpContractTest`, over the plugin
+  archives the backend ships). A replacement gets a new name beside the old
+  tool; a tool leaves the catalogue only with a recorded Product Owner
+  decision that ends the plugin versions naming it. A change of OAuth issuer,
+  resource or identity is a one-time cutover with a new connection.
+- What takes effect when: backend checks and tool results with the
+  deployment; tool descriptions and server instructions when Claude connects
+  anew, bounded by the 24-hour learning session; the skill only with a
+  checked plugin version. A rule that must hold at once belongs in a backend
+  check or a tool result. Server instructions are no reliable carrier: on
+  3 December 2026 a Claude Code session received about 4,100 of their 31,600
+  characters, and Anthropic's documentation does not say what claude.ai
+  passes on.
+- Open, and the Product Owner's decision: `scripts/deploy.sh` builds in the
+  checkout the running server reads. A deployment that changes a runtime
+  curriculum file leaves learners without a next goal until the restart
+  (25 to 35 minutes on 12 November 2026; two of the four complete coach web
+  runs of 27 and 28 November met it). With a public listing every learner and
+  Anthropic's reviewers meet it. Recommended before the public start: build
+  outside the live checkout, or let the server read a pinned copy.
+- `ai/claude/connector-v1/release/lifecycle.json` (`endpointPolicy`) and the
+  connector checker hold the decision: one endpoint, and no state from
+  `READY_FOR_SUBMISSION` on before the cutover is done.
 
 On **24 September 2026**, the Product Owner explicitly authorized trying the
 documented ChatGPT archive upload and adapting the server to native desktop
