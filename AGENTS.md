@@ -200,9 +200,12 @@ from 964 to 5,296 of 11,323. Over all 387 views `taskOutsideUnits` falls from
 single view; in the 116 merged Grundkurs and Leistungskurs pairs 50 more tasks
 move (5,947), because a regular target wins over a preparation, and 74
 `LU-ORDER` findings that a removed sibling's dropped `after` had caused are
-gone. The findings report has these counts per view and subject (schema
-version 3, which also holds the subjects without a view, see the next
-paragraph).
+gone. These numbers were measured before the orientation correction; with it
+324 task places in the 289 views no longer move (12,676) and stay without an
+examined goal, 1,227 sections are not shown, and `taskOutsideUnits` over all
+387 views is 2,411. The findings report has these counts per view and
+subject (schema version 3, which also holds the subjects without a view, see
+the next paragraph).
 
 **All Gymnasium subjects belong to phase 1; a subject without a view takes
 its catalog clusters as units (Product Owner, 3 December 2026; the rule for a
@@ -233,19 +236,32 @@ marks the clusters as sections by rule (view ID `catalog-units:<landscapeId>`,
 `compositionViewUnits.ts`, the task rule, the goal tree, the learner map and
 the focus picker read them. `useAppCore` admits such a subject after the view
 lookup answered 204; while it loads and after a lookup error the subject stays
-omitted. The trainer, goal books, exports, packages and
+omitted. The Cockpit's legacy phase filter keeps every placement of such a
+catalog, as it keeps a reviewed view placement: before, it hid 44 goals and
+4 clusters (Mathematik, Wirtschaftswissenschaften, Chemie) that the backend
+delivers. The trainer, goal books, exports, packages and
 `validate:composition-views` read what they read before; no tree of a view
-and nothing of the linear algebra course changes. Measured on the 20
-catalogs (`validate:learning-units`, configuration `catalog:<subject>`): 930
-units, 726 owning ordinary goals, 250 of them with a task, 134 above eight;
-of 1,059 tasks 32 stay, 222 close the unit above, 784 move and 21 stay without
-an examined goal, and none stays in a unit while examining nothing; 287 second
-places (185 lowest, 102 first). The rework of the task rule changed none of
-these numbers. Mathematics,
+and nothing of the linear algebra course changes. The backend half is built
+on the same rule: where the fallback delivers the catalog (no matching view,
+`CompositionViewService.noMatchingView`, not package-managed),
+`CatalogUnitsByRule` writes the one-place tree as a view by rule
+`catalog-units:<landscapeId>`, `DeclaredCourseUnits` reads its sections as
+units for focus, navigation options, plan selection, card scope and the
+coach's unit path, and `TaskUnitPlacement` places its tasks; a unit by rule
+has no runtime opening of its own (guided entry comes from the ordinary
+orientation rule), and a stored focus on a cluster the task rule empties
+reads as it does in a view.
+Measured on the 20 whole catalogs (`validate:learning-units`, configuration
+`catalog:<subject>`, and `CatalogUnitsByRuleTest`, equal in every subject):
+934 units, 730 owning ordinary goals, 252 of them with a task, 134 above
+eight; of 1,059 tasks 32 stay, 197 close the unit above, 802 move and 28 stay
+without an examined goal (27 of them the Mathematics Abitur proposal tasks
+that name only the subject's opening), and none stays in a unit while
+examining nothing; 75 sections and 22 clusters are not shown; 291 second
+places (185 lowest, 106 first). Mathematics,
 Physics and Chemistry have a view in every combination and reach this
-delivery only for a learner without a stage. The backend half (focus, guided
-entry, cards, chat navigation, plans) follows against the same fixture,
-`contracts/composition-view/v1.4/examples/catalog-units`.
+delivery only for a learner without a stage. App and backend assert one
+fixture, `contracts/composition-view/v1.4/examples/catalog-units`.
 
 ## Product decision of 3 December 2026: three more subjects, and progress with an ETA is measured
 
@@ -267,9 +283,10 @@ new form (the level of the linear algebra course).
   Griechisch, Italienisch, Musik, Polnisch, Russisch, Spanisch, Tschechisch),
   and seven more lack one in single stages, mostly the upper stage (Biologie,
   Deutsch, Geschichte, Informatik, Latein, Politik und Wirtschaft,
-  Wirtschaftswissenschaften). There a learner gets the catalog of the subject
-  without units; the dashboard counts such a combination from the commit that
-  carries the rule for it (`catalogRule.marker` of the plan). Phases 2 and 3
+  Wirtschaftswissenschaften). There a learner gets the catalog of the subject,
+  whose clusters are units by the rule of the decision above; the dashboard
+  counts such a combination from the commit that carries the rule
+  (`catalogRule.marker` of the plan). Phases 2 and 3
   keep their order.
 - **A local dashboard instead of estimates in days.** It shows the tasks, ticks
   them off and estimates their end from progress per time.
@@ -1940,8 +1957,10 @@ their parents).
 see the decision at the top).** Where the view lookup finds no view for a
 Gymnasium subject (`catalogUnitsApply`: framework `canonical-gymnasium-*`,
 not the overview, no unit declared in the catalog), the Cockpit's learner
-projection applies `placeCatalogUnitsByRule` after the phase filter and
-before the Personal Curriculum, so that the lowest place wins before the
+projection applies `placeCatalogUnitsByRule` after the phase filter, which
+keeps every placement of such a catalog (`normalizeLearnerProjectedEntries`
+with the catalog landscapes, as `projectCatalogUnitsWithoutView` reads it
+too), and before the Personal Curriculum, so that the lowest place wins before the
 Personal Curriculum keeps the first of several places; then the task rule
 runs. Each cluster of the one-place tree carries `compositionViewId`
 `catalog-units:<landscapeId>`, `compositionAnchorNodeId` (its own goal ID) and

@@ -233,8 +233,9 @@ algebra course). Phase 1 covers all 20 subjects of the Gymnasium catalog
 (the same day): per subject the dashboard counts the combinations of Land and
 stage in which a learner gets units. A view serves a learner only when it
 names exactly the learner's stage; ten subjects have no view at all and seven
-more lack one in single stages, and there a learner gets the catalog without
-units until the rule for it is on `main`. Answer questions about the
+more lack one in single stages, and there a learner gets the catalog, whose
+clusters are units by the rule below (the dashboard counts such a combination
+from the commit that carries it). Answer questions about the
 remaining effort with its measured pace. See the decision at the top of
 `AGENTS.md`.
 
@@ -454,12 +455,19 @@ there is declared or bound by a material); findings are levels, nothing is
 refused; a cluster without a goal is not shown in the Cockpit, and a focus on
 it displays the nearest shown cluster above. `app/src/utils/catalogUnitsByRule.ts` marks the clusters (view ID
 `catalog-units:<landscapeId>`), `useAppCore` admits the subject after the view
-lookup's 204, and tree, map and focus picker share the units; views, the
+lookup's 204, and tree, map and focus picker share the units; the legacy
+phase filter keeps every placement of such a catalog (it hid 44 goals the
+backend delivers); views, the
 linear algebra course, trainer, goal books, exports, packages and
 `validate:composition-views` are unchanged. `validate:learning-units` adds a
 configuration `catalog:<subject>` per subject; the findings report has schema
-version 3 (`catalogs`, `staysExaminingNothing`). Fixture: `contracts/composition-view/v1.4/examples/catalog-units`.
-The backend half follows. See the decision at the top of `AGENTS.md`.
+version 3 (`catalogs`, `staysExaminingNothing`). The backend half is built:
+`CatalogUnitsByRule` writes the catalog as a view by rule that
+`DeclaredCourseUnits` and `TaskUnitPlacement` read (focus, navigation, plans,
+card scope, coach), and app and backend count the same in every subject (934
+units, of 1,059 tasks 32 stay, 197 close the unit above, 802 move, 28 examine
+nothing). Fixture: `contracts/composition-view/v1.4/examples/catalog-units`,
+asserted by both. See the decision at the top of `AGENTS.md`.
 
 **Course units on their catalog cluster (Product Owner, 1 December 2026).**
 A course unit is declared on its catalog cluster by a `learningUnit` object
