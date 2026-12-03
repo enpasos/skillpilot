@@ -3,7 +3,7 @@ import type { LearningMapFixture, MapPracticeMaterial, UnitStudyRecommendation }
 import { sortGoalsTopologically } from '../goalSorter'
 import { isUnitMaterialSource, UNIT_MAP_LEARNING_MATERIALS } from '../unitLearningMaterial'
 import { compositionSiblingOrder, projectedOrientationGoalId, projectedSiblingOrder, projectUnitStudyRecommendations } from '../unitStudyOrder'
-import type { TreeAudience } from '../treeProjectionRuntime'
+import { isCompositionStructureNode, type TreeAudience } from '../treeProjectionRuntime'
 
 export function buildSortedChildrenMap(
   visibleChildrenByParent: Map<string, string[]>,
@@ -36,11 +36,11 @@ export function buildSortedChildrenMap(
       .filter((goal): goal is UiGoal => !!goal)
     const parent = audience === 'learner' ? allGoals.get(parentId) : undefined
     const material = materialByScope.get(parentId)
-    // A board that draws its modelled order shows no display chain: independent siblings keep their authored order, and
-    // only a visible prerequisite or an authored unit step moves a sibling before its successor.
+    // A board that draws its modelled order shows no display chain between its sections: independent sections keep
+    // their authored order, and only a visible prerequisite or an authored unit step moves one before its successor.
     const drawsBoardOrder = !!parent && !!unitFixture?.entries[parentId]?.boardOrder
     const sorted = sortGoalsTopologically(goals, {
-      ...(drawsBoardOrder ? { authoredOrder: childIds } : {}),
+      ...(drawsBoardOrder ? { authoredOrder: goals.filter(isCompositionStructureNode).map(goal => goal.id) } : {}),
       allGoalsById: allGoals,
       orientationGoalId: material?.unit.orientationGoalId
         ?? (parent && unitFixture ? projectedOrientationGoalId(unitFixture, parentId, childIds) : undefined),
