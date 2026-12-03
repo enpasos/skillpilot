@@ -20,10 +20,12 @@ OUTPUT = BASE.parent / "v1.3"
 PUBLICATION_PROFILE_ID = source_verification.V13_CANDIDATE.profile_id
 PUBLICATION_PROFILE = ROOT / source_verification.V13_CANDIDATE.profile_path
 PUBLICATION_PROFILE_PREDECESSOR = ROOT / source_verification.V13_CANDIDATE_PREDECESSOR.profile_path
-PUBLICATION_SUCCESSOR_EVIDENCE = (
+PUBLICATION_PROFILE_20261202 = ROOT / source_verification.V13_CANDIDATE_20261202.profile_path
+PUBLICATION_20261202_EVIDENCE = (
     ROOT / "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-02/"
     "math-publication-evidence-candidate-20261202-v1/human-approval-lapsed.actual.json"
 )
+PUBLICATION_SUCCESSOR_EVIDENCE = ROOT / "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-03/math-publication-evidence-candidate-20261203-v1/human-approval-lapsed.actual.json"
 PUBLICATION_COUNT_EVIDENCE = (
     ROOT / "curricula/DE/Gymnasium/quality/learning-units/math-planar-vector-ladder-20261128-v1"
     / "round-0336/package-publication-quality-counts.actual.json"
@@ -229,18 +231,20 @@ def publication_evidence_predecessor_profile() -> dict:
     return profile
 
 
-def publication_evidence_profile() -> dict:
-    evidence = load(PUBLICATION_SUCCESSOR_EVIDENCE)
-    predecessor = PUBLICATION_PROFILE_PREDECESSOR.read_bytes()
-    assert predecessor == raw(publication_evidence_predecessor_profile())
+def lapse_publication_profile(predecessor_path: Path, predecessor_profile: dict, evidence_path: Path,
+                              successor_path: Path, successor_id: str, successor_version: str,
+                              approval_count: int) -> dict:
+    evidence = load(evidence_path)
+    predecessor = predecessor_path.read_bytes()
+    assert predecessor == raw(predecessor_profile)
     profile = json.loads(predecessor)
     assert evidence["predecessorProfile"] == {
-        "path": PUBLICATION_PROFILE_PREDECESSOR.relative_to(ROOT).as_posix(),
+        "path": predecessor_path.relative_to(ROOT).as_posix(),
         "profileId": profile["profileId"], "version": profile["version"],
         "sha256": hashlib.sha256(predecessor).hexdigest(),
     }
     approvals = evidence["humanApprovalLapsed"]
-    assert len(approvals) == len({row["goalId"] for row in approvals}) == 4
+    assert len(approvals) == len({row["goalId"] for row in approvals}) == approval_count
     qa_path = ROOT / "curricula/DE/Gymnasium/quality/goal-visualization-qa/mathematik.qa.json"
     catalog_path = ROOT / "curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json"
     qa = {row["goalId"]: row for row in load(qa_path)["records"] if not row.get("language")}
@@ -271,14 +275,31 @@ def publication_evidence_profile() -> dict:
     assert counts["publishedQualityDecisions"] == evidence["qualityDecisionCountUnchanged"]
     for name, change in changes.items():
         counts[name] = change["after"]
-    profile["profileId"] = PUBLICATION_PROFILE_ID
+    profile["profileId"] = successor_id
     profile["version"] = evidence["successorProfile"]["version"]
     assert evidence["successorProfile"] == {
-        "path": PUBLICATION_PROFILE.relative_to(ROOT).as_posix(),
-        "profileId": profile["profileId"], "version": "1.3.1",
+        "path": successor_path.relative_to(ROOT).as_posix(),
+        "profileId": profile["profileId"], "version": successor_version,
         "sha256": hashlib.sha256(raw(profile)).hexdigest(),
     }
     return profile
+
+
+
+def publication_evidence_20261202_profile() -> dict:
+    return lapse_publication_profile(
+        PUBLICATION_PROFILE_PREDECESSOR, publication_evidence_predecessor_profile(),
+        PUBLICATION_20261202_EVIDENCE, PUBLICATION_PROFILE_20261202,
+        source_verification.V13_CANDIDATE_20261202.profile_id, "1.3.1", 4,
+    )
+
+
+def publication_evidence_profile() -> dict:
+    return lapse_publication_profile(
+        PUBLICATION_PROFILE_20261202, publication_evidence_20261202_profile(),
+        PUBLICATION_SUCCESSOR_EVIDENCE, PUBLICATION_PROFILE,
+        PUBLICATION_PROFILE_ID, "1.3.2", 3,
+    )
 
 
 def build_profile() -> dict:
@@ -436,8 +457,10 @@ def generated() -> dict[Path, bytes]:
     result[OUTPUT / "profiles" / f"{contracts.PROFILE_ID}.profile.json"] = raw(profile)
     result[OUTPUT / "profiles" / f"{contracts.BUILD_PROFILE_ID}.profile.json"] = raw(build_profile())
     result[PUBLICATION_PROFILE_PREDECESSOR] = raw(publication_evidence_predecessor_profile())
+    result[PUBLICATION_PROFILE_20261202] = raw(publication_evidence_20261202_profile())
     result[PUBLICATION_PROFILE] = raw(publication_evidence_profile())
     result[source_verification.V13_CANDIDATE_PREDECESSOR.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_PREDECESSOR))
+    result[source_verification.V13_CANDIDATE_20261202.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261202))
     result[source_verification.V13_CANDIDATE.schema_path] = raw(source_verification.candidate_schema())
     result[OUTPUT / "profiles" / contracts.FIELD_REGISTRY_NAME] = raw(field_registry())
     result[OUTPUT / "package-redistribution-review.schema.json"] = raw(review)
