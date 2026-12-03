@@ -14,7 +14,11 @@ import java.util.Set;
 import java.util.function.Consumer;
 import org.junit.jupiter.api.Test;
 
-/** Learning units declared on view nodes (composition view 1.4): the source reading and the load checks, on the shared fixture. */
+/**
+ * Learning units of composition views: since 3 December 2026 every section with a regular target below it is a unit, in
+ * every format, and a declaration (1.4) only adds authored facts. The source reading, the load checks (level 1 refuses,
+ * rules 2 and 4 are findings) and the family rule, on the shared fixture.
+ */
 class CompositionViewUnitsTest {
     static final Path FIXTURE = Path.of("../contracts/composition-view/v1.4/examples/units");
     private static final ObjectMapper JSON = new ObjectMapper();
@@ -37,9 +41,20 @@ class CompositionViewUnitsTest {
         };
     }
 
+    /** The orientation goals of the fixture's subject. */
+    @SuppressWarnings("unchecked")
+    static Set<String> orientationGoals() throws Exception {
+        Set<String> result = new java.util.HashSet<>();
+        for (Map<String, Object> goal : (List<Map<String, Object>>) read("subject.json").get("goals")) {
+            if ("orientation".equals(goal.get("semanticKind"))) result.add((String) goal.get("id"));
+        }
+        return result;
+    }
+
     @Test
     @SuppressWarnings("unchecked")
     void eachViewAndStoredChoiceReadsTheUnitsOfTheSharedFixture() throws Exception {
+        Set<String> orientation = orientationGoals();
         int checked = 0;
         for (Map<String, Object> fixture : (List<Map<String, Object>>) expected().get("cases")) {
             List<String> files = (List<String>) fixture.get("views");
@@ -48,28 +63,51 @@ class CompositionViewUnitsTest {
                 Map<String, Object> view = CompositionViewExtensions.select(read(files.getFirst()), selection(key)).view();
                 var units = CompositionViewUnits.units(view);
                 List<Map<String, Object>> expectedUnits = (List<Map<String, Object>>) fixture.get("units");
-                assertThat(units).extracting(CompositionViewUnits.Unit::nodeId)
-                        .containsExactlyElementsOf(expectedUnits.stream().map(unit -> (String) unit.get("id")).toList());
-                for (int index = 0; index < units.size(); index++) {
-                    var unit = units.get(index);
-                    var want = expectedUnits.get(index);
-                    String at = fixture.get("id") + " " + key + " " + unit.nodeId();
-                    assertThat(unit.label()).as(at).isEqualTo(want.get("label"));
-                    assertThat(unit.labelEn()).as(at).isEqualTo(want.get("labelEn"));
-                    assertThat(unit.parentNodeId()).as(at).isEqualTo(want.get("parentUnitId"));
-                    assertThat(unit.after()).as(at).containsExactlyInAnyOrderElementsOf((List<String>) want.get("after"));
-                    assertThat(unit.firstChildGoalId()).as(at).isEqualTo(want.get("openingGoalId"));
-                    assertThat(unit.preparationGoalIds()).as(at).containsExactlyInAnyOrderElementsOf((List<String>) want.get("preparationGoalIds"));
-                    // The fixture's subject is atomic throughout: the named targets are the own goals.
-                    assertThat(unit.targetGoalIds()).as(at).containsExactlyInAnyOrderElementsOf((List<String>) want.get("ownGoalIds"));
-                    assertThat(unit.focusId()).isEqualTo("composition:" + view.get("viewId") + ":structure:" + unit.nodeId());
-                }
-                CompositionViewUnits.validateSource(view, at(fixture, key));
+                assertUnits(fixture.get("id") + " " + key, view, units, expectedUnits, orientation);
+                assertThat(view.get(CompositionViewUnits.COVERAGE)).as(at(fixture, key)).isEqualTo(fixture.get("statedCoverage"));
+                assertThat(CompositionViewUnits.derivedCoverage(view, null)).as(at(fixture, key)).isEqualTo(fixture.get("learningUnitCoverage"));
+                // Rule 2 is measured: the backend's opening findings are the validators' opening findings.
+                var findings = CompositionViewUnits.validateSource(view, at(fixture, key), null, orientation::contains);
+                assertThat(findings).as(at(fixture, key)).allMatch(finding -> finding.level() == 3
+                        && CompositionViewUnits.RULE_OPENING.equals(finding.rule()));
+                assertThat(findings).extracting(CompositionViewUnits.Finding::unit).as(at(fixture, key)).containsExactlyInAnyOrderElementsOf(
+                        ((List<Map<String, Object>>) fixture.get("findings")).stream().filter(finding -> "opening".equals(finding.get("rule")))
+                                .map(finding -> (String) finding.get("unitId")).toList());
+                // The runtime keeps reading the declared nodes only, each one also a unit of the rule.
+                assertThat(CompositionViewUnits.declaredUnits(view)).extracting(CompositionViewUnits.Unit::nodeId)
+                        .containsExactlyElementsOf(expectedUnits.stream().filter(unit -> Boolean.TRUE.equals(unit.get("declared")))
+                                .map(unit -> (String) unit.get("id")).toList());
                 checked++;
             }
         }
-        assertThat(checked).isEqualTo(6);
-        CompositionViewUnits.validateFamily(List.of(read("units-gk.view.json"), read("units-lk.view.json")), "fixture");
+        assertThat(checked).isEqualTo(9);
+        assertThat(CompositionViewUnits.validateFamily(List.of(read("units-gk.view.json"), read("units-lk.view.json")), "fixture"))
+                .isEqualTo(expected().get("familyFindings"));
+    }
+
+    @SuppressWarnings("unchecked")
+    static void assertUnits(String at, Map<String, Object> view, List<CompositionViewUnits.Unit> units,
+            List<Map<String, Object>> expectedUnits, Set<String> orientation) {
+        assertThat(units).as(at).extracting(CompositionViewUnits.Unit::nodeId)
+                .containsExactlyElementsOf(expectedUnits.stream().map(unit -> (String) unit.get("id")).toList());
+        for (int index = 0; index < units.size(); index++) {
+            var unit = units.get(index);
+            var want = expectedUnits.get(index);
+            String here = at + " " + unit.nodeId();
+            assertThat(unit.label()).as(here).isEqualTo(want.get("label"));
+            assertThat(unit.labelEn()).as(here).isEqualTo(want.get("labelEn"));
+            assertThat(unit.declared()).as(here).isEqualTo(want.get("declared"));
+            assertThat(unit.parentNodeId()).as(here).isEqualTo(want.get("parentUnitId"));
+            assertThat(unit.order()).as(here).isEqualTo(want.get("order"));
+            assertThat(unit.after()).as(here).containsExactlyInAnyOrderElementsOf((List<String>) want.get("after"));
+            assertThat(unit.openingGoalId(orientation::contains)).as(here).isEqualTo(want.get("openingGoalId"));
+            assertThat(unit.preparationGoalIds()).as(here).containsExactlyInAnyOrderElementsOf((List<String>) want.get("preparationGoalIds"));
+            // The fixture's subject is atomic throughout: the named targets are the own goals.
+            assertThat(unit.targetGoalIds()).as(here).containsExactlyInAnyOrderElementsOf((List<String>) want.get("ownGoalIds"));
+            assertThat(unit.childUnitIds()).as(here).containsExactlyElementsOf(expectedUnits.stream()
+                    .filter(child -> unit.nodeId().equals(child.get("parentUnitId"))).map(child -> (String) child.get("id")).toList());
+            assertThat(unit.focusId()).isEqualTo("composition:" + view.get("viewId") + ":structure:" + unit.nodeId());
+        }
     }
 
     private static String at(Map<String, Object> fixture, String key) {
@@ -98,8 +136,16 @@ class CompositionViewUnitsTest {
         assertRefused(view -> ((Map<String, Object>) node(view, "mechanik").get("learningUnit")).put("openingGoalId", "x"),
                 "exactly promise, promiseEn and revision");
         assertRefused(view -> ((Map<String, Object>) node(view, "mechanik").get("learningUnit")).put("revision", "v1"), "YYYY-MM-DD-vN");
-        assertRefused(view -> view.remove(CompositionViewUnits.COVERAGE), "\"partial\" or \"complete\"");
-        assertRefused(view -> view.put(CompositionViewUnits.COVERAGE, "complete"), "complete coverage");
+        assertRefused(view -> view.put(CompositionViewUnits.COVERAGE, "some"), "\"partial\" or \"complete\"");
+        // The coverage is derived: a missing statement is computed, a stated "complete" is checked against it.
+        var unstated = read("units-gk.view.json");
+        unstated.remove(CompositionViewUnits.COVERAGE);
+        assertThat(CompositionViewUnits.validateSource(unstated, "unstated")).isEmpty();
+        assertThat(CompositionViewUnits.derivedCoverage(unstated, null)).isEqualTo("complete");
+        assertRefused(view -> {
+            view.put(CompositionViewUnits.COVERAGE, "complete");
+            ((List<Map<String, Object>>) view.get("rootNodes")).add(new LinkedHashMap<>(Map.of("kind", "goalEntry", "goalId", "x-outside")));
+        }, "complete coverage");
         // Rule 1: a declared node under an undeclared node of its unit, and topmost declared nodes that are no siblings.
         assertRefused(view -> {
             var mechanik = node(view, "mechanik");
@@ -116,14 +162,27 @@ class CompositionViewUnitsTest {
             children(node(view, "fach")).add(new LinkedHashMap<>(Map.of("kind", "structure", "id", "anhang", "label", "Anhang",
                     "children", new ArrayList<>(List.of(kraft)))));
         }, "topmost declared nodes are siblings");
-        // Rule 3: a goal named as a target under two declared nodes.
+        // Rule 3: a goal named as a target under two units, here an undeclared section and a declared node.
         assertRefused(view -> children(node(view, "kraft")).add(new LinkedHashMap<>(Map.of("kind", "goalEntry",
                 "goalId", children(node(view, "bewegung-groessen")).getFirst().get("goalId")))), "(one place)");
+        // A lower format refuses it as well: every section is a unit.
+        var sek1 = read("units-sek1.view.json");
+        children(node(sek1, "rechnen")).add(new LinkedHashMap<>(Map.of("kind", "goalEntry", "goalId",
+                children(node(sek1, "messen")).getFirst().get("goalId"))));
+        assertThatThrownBy(() -> CompositionViewUnits.validateSource(sek1, "1.2")).hasMessageContaining("(one place)");
+        // A target under a unit and outside every unit is measured, not refused (level 2).
+        var outside = read("units-sek1.view.json");
+        ((List<Map<String, Object>>) outside.get("rootNodes")).add(new LinkedHashMap<>(Map.of("kind", "goalEntry", "goalId",
+                children(node(outside, "messen")).getFirst().get("goalId"))));
+        assertThat(CompositionViewUnits.validateSource(outside, "outside")).singleElement()
+                .satisfies(finding -> assertThat(finding.level()).isEqualTo(2))
+                .satisfies(finding -> assertThat(finding.rule()).isEqualTo(CompositionViewUnits.RULE_ONE_PLACE));
+        assertThat(CompositionViewUnits.derivedCoverage(outside, null)).isEqualTo("complete");
     }
 
     @Test
     @SuppressWarnings("unchecked")
-    void theFamilyAgreesOnSharedNodesAndCarriesOneFormat() throws Exception {
+    void theFamilyMeasuresDisagreementOnSharedNodesAndFormats() throws Exception {
         assertFamilyRefused(lk -> node(lk, "bewegung").put("label", "Bewegungen"), "differs");
         assertFamilyRefused(lk -> {
             var g0 = children(node(lk, "mechanik")).stream().filter(child -> "goalEntry".equals(child.get("kind"))).toList().get(1);
@@ -157,7 +216,7 @@ class CompositionViewUnitsTest {
         var other = read("units-lk.view.json");
         ((Map<String, Object>) other.get("scope")).put("durationModel", "G8");
         for (String id : List.of("mechanik", "bewegung", "kraft")) node(other, id).remove("learningUnit");
-        CompositionViewUnits.validateFamily(List.of(gk, other), "not merged");
+        assertThat(CompositionViewUnits.validateFamily(List.of(gk, other), "not merged")).isEmpty();
     }
 
     @Test
@@ -178,26 +237,25 @@ class CompositionViewUnitsTest {
                 .filter(item -> "gk+lk:absent+basis+maximum".equals(item.get("id"))).findFirst().orElseThrow();
         for (String key : List.of("absent", "basis", "maximum")) {
             var view = service.selectExtensionsForLearnerScope(merged, selection(key)).view();
-            var units = CompositionViewUnits.units(view);
-            List<Map<String, Object>> want = (List<Map<String, Object>>) mergedCase.get("units");
-            assertThat(units).as(key).extracting(CompositionViewUnits.Unit::nodeId)
-                    .containsExactlyElementsOf(want.stream().map(unit -> (String) unit.get("id")).toList());
-            for (int index = 0; index < units.size(); index++) {
-                assertThat(units.get(index).targetGoalIds()).as(key + " " + units.get(index).nodeId())
-                        .containsExactlyInAnyOrderElementsOf((List<String>) want.get(index).get("ownGoalIds"));
-                assertThat(units.get(index).after()).as(key).containsExactlyInAnyOrderElementsOf((List<String>) want.get(index).get("after"));
-                assertThat(units.get(index).firstChildGoalId()).as(key).isEqualTo(want.get(index).get("openingGoalId"));
-            }
+            assertUnits("merged " + key, view, CompositionViewUnits.units(view), (List<Map<String, Object>>) mergedCase.get("units"),
+                    orientationGoals());
+            assertThat(CompositionViewUnits.derivedCoverage(view, null)).isEqualTo(mergedCase.get("learningUnitCoverage"));
             assertThat(String.valueOf(view)).doesNotContain(":placement-");
         }
 
-        // A family whose views disagree on a shared unit does not load.
+        assertThat(service.unitFindings()).isEmpty();
+
+        // A family whose views disagree on a shared unit loads (3 December 2026): the disagreement is a finding of rule 4.
         var lk = read("units-lk.view.json");
         node(lk, "bewegung").put("labelEn", "Movement");
         JSON.writeValue(views.resolve("units-lk.view.json").toFile(), lk);
-        var broken = new com.skillpilot.backend.service.CompositionViewService(properties, JSON);
-        assertThatThrownBy(() -> broken.findLearnerScopeView(landscape, Map.of("schoolForm", "Gymnasium", "stage", "SekII", "courseProfile", "GK")))
-                .hasMessageContaining("(family)");
+        var measured = new com.skillpilot.backend.service.CompositionViewService(properties, JSON);
+        assertThat(measured.findLearnerScopeView(landscape, Map.of("schoolForm", "Gymnasium", "stage", "SekII", "courseProfile", "GK")))
+                .isNotNull();
+        assertThat(measured.unitFindings().values()).flatMap(list -> list).singleElement().satisfies(finding -> {
+            assertThat(finding.rule()).isEqualTo(CompositionViewUnits.RULE_FAMILY);
+            assertThat(finding.detail()).contains("unit bewegung differs");
+        });
     }
 
     @Test
@@ -228,18 +286,19 @@ class CompositionViewUnitsTest {
         // A canonicalSubtree that names the atomic orientation goal is the opening candidate, as in TypeScript.
         var subtree = read("units-gk.view.json");
         children(node(subtree, "bewegung")).set(0, new LinkedHashMap<>(Map.of("kind", "canonicalSubtree", "goalId", goals.get("O2"))));
-        assertThat(CompositionViewUnits.units(subtree).get(1).firstChildGoalId()).isEqualTo(goals.get("O2"));
+        assertThat(unit(subtree, "bewegung").firstChildGoalId()).isEqualTo(goals.get("O2"));
         // A preparation before the opening leaves no candidate.
         var preparationFirst = read("units-gk.view.json");
         var bewegung = children(node(preparationFirst, "bewegung"));
         var preparation = bewegung.stream().filter(child -> "prerequisiteOnly".equals(child.get("projectionRole"))).findFirst().orElseThrow();
         bewegung.remove(preparation);
         bewegung.addFirst(preparation);
-        assertThat(CompositionViewUnits.units(preparationFirst).get(1).firstChildGoalId()).isNull();
+        assertThat(unit(preparationFirst, "bewegung").firstChildGoalId()).isNull();
         // A canonical subtree in Kraft whose atoms include G1 of Bewegung: the expanded ownership finds the second place.
         var hidden = read("units-gk.view.json");
         children(node(hidden, "kraft")).add(new LinkedHashMap<>(Map.of("kind", "canonicalSubtree", "goalId", "cluster-x")));
         Map<String, List<String>> contains = Map.of("cluster-x", List.of(goals.get("G1"), goals.get("G3")));
+        // (G1 lies in the undeclared section Größen der Bewegung, itself a unit.)
         CompositionViewUnits.validateSource(hidden, "named only");
         assertThatThrownBy(() -> CompositionViewUnits.validateSource(hidden, "expanded", contains)).hasMessageContaining("(one place)");
         // A node declared twice.
@@ -252,7 +311,149 @@ class CompositionViewUnitsTest {
 
     @Test
     @SuppressWarnings("unchecked")
-    void anExtensionWrapperAroundADeclaredUnitIsRefusedForEveryStoredChoice(@org.junit.jupiter.api.io.TempDir Path directory) throws Exception {
+    void aGoalAnElectiveExtensionSharesIsNoSecondPlace() throws Exception {
+        // Composition view 1.3: the shared goal lies in the base section core and in the extension section-A.
+        Map<String, Object> neutral = JSON.readValue(Path.of("../contracts/composition-view/v1.3/examples/extensions/neutral.view.json")
+                .toFile(), new com.fasterxml.jackson.core.type.TypeReference<>() {});
+        assertThat(CompositionViewUnits.validateSource(neutral, "1.3 example")).isEmpty();
+        List<String> duplicates = new ArrayList<>();
+        CompositionViewUnits.sectionOwnership(neutral, null, duplicates);
+        assertThat(duplicates).isEmpty();
+        // Without the extension marker the two sections hold it twice: one place fails.
+        ((List<Map<String, Object>>) neutral.get("electionGroups")).clear();
+        node(neutral, "section-A").remove("extension");
+        assertThatThrownBy(() -> CompositionViewUnits.validateSource(neutral, "no extension")).hasMessageContaining("(one place)");
+    }
+
+    @Test
+    void aMergedViewDerivesItsCoverageWhereASourceStatesNone(@org.junit.jupiter.api.io.TempDir Path directory) throws Exception {
+        Path views = java.nio.file.Files.createDirectories(directory.resolve("DE/Gymnasium/composition-views/einheitenfach"));
+        for (String file : List.of("units-gk.view.json", "units-lk.view.json")) {
+            var view = read(file);
+            view.remove(CompositionViewUnits.COVERAGE);
+            JSON.writeValue(views.resolve(file).toFile(), view);
+        }
+        var properties = new com.skillpilot.backend.landscape.LandscapeProperties();
+        properties.setDirectory(directory.toString());
+        var service = new com.skillpilot.backend.service.CompositionViewService(properties, JSON);
+        var merged = service.findLearnerScopeView((String) read("units-gk.view.json").get("landscapeId"),
+                Map.of("schoolForm", "Gymnasium", "stage", "SekII", "courseProfile", "GK+LK"));
+        assertThat(merged.get(CompositionViewUnits.COVERAGE)).isEqualTo(CompositionViewUnits.derivedCoverage(merged, null))
+                .isEqualTo("complete");
+    }
+
+    /** A 1.2 view of the review's crossed case: {@code whole > outer(goal) > inner(goal)}. */
+    private static Map<String, Object> crossedView(String viewId, String profile, String outer, String inner) {
+        Map<String, String> goals = Map.of("a", "53f7bc6b-e72e-50dd-8a7d-b71d41914b9d", "b", "b5ece0a4-403d-51b7-bcc3-40d5cde767b4");
+        Map<String, Object> innerNode = Map.of("kind", "structure", "id", inner, "label", inner,
+                "children", List.of(Map.of("kind", "goalEntry", "goalId", goals.get(inner))));
+        Map<String, Object> outerNode = Map.of("kind", "structure", "id", outer, "label", outer,
+                "children", List.of(Map.of("kind", "goalEntry", "goalId", goals.get(outer)), innerNode));
+        Map<String, Object> view = new LinkedHashMap<>();
+        view.put("$schema", "https://skillpilot.com/schemas/composition-view/v1.2/composition-view.schema.json");
+        view.put("viewFormatVersion", "1.2");
+        view.put("viewId", viewId);
+        view.put("landscapeId", "2d02f197-c55d-5e1c-8dd3-f0b471d5883c");
+        view.put("language", "de");
+        view.put("title", "Kreuzprobe");
+        view.put("scope", Map.of("schoolForm", "Gymnasium", "stage", "SekII", "courseProfile", profile));
+        view.put("rootNodes", List.of(Map.of("kind", "structure", "id", "whole", "label", "whole", "children", List.of(outerNode))));
+        return view;
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void crossedSectionsOfTwoCourseProfilesKeepTheParentOfTheFirstViewAndAreAFinding(
+            @org.junit.jupiter.api.io.TempDir Path directory) throws Exception {
+        // The review's case (3 December 2026): the Grundkurs places b under a, the Leistungskurs a under b.
+        var gk = crossedView("probe-gk", "GK", "a", "b");
+        var lk = crossedView("probe-lk", "LK", "b", "a");
+        Path views = java.nio.file.Files.createDirectories(directory.resolve("DE/Gymnasium/composition-views/kreuzprobe"));
+        JSON.writeValue(views.resolve("probe-gk.view.json").toFile(), gk);
+        JSON.writeValue(views.resolve("probe-lk.view.json").toFile(), lk);
+        var properties = new com.skillpilot.backend.landscape.LandscapeProperties();
+        properties.setDirectory(directory.toString());
+        var service = new com.skillpilot.backend.service.CompositionViewService(properties, JSON);
+        String landscape = (String) gk.get("landscapeId");
+        // No load error and no refused view: both profiles and their merge are served.
+        assertThat(service.findLearnerScopeView(landscape, Map.of("schoolForm", "Gymnasium", "stage", "SekII", "courseProfile", "GK")))
+                .isNotNull();
+        var merged = service.findLearnerScopeView(landscape,
+                Map.of("schoolForm", "Gymnasium", "stage", "SekII", "courseProfile", "GK+LK"));
+        // One parent per unit, that of the first view in the merge order (the Leistungskurs): whole > b > a, a forest.
+        var units = CompositionViewUnits.units(merged);
+        assertThat(units).extracting(CompositionViewUnits.Unit::nodeId).containsExactly("whole", "b", "a");
+        assertThat(units).extracting(CompositionViewUnits.Unit::parentNodeId).containsExactly(null, "whole", "b");
+        assertThat(unit(merged, "b").targetGoalIds()).containsExactly("b5ece0a4-403d-51b7-bcc3-40d5cde767b4");
+        assertThat(unit(merged, "a").targetGoalIds()).containsExactly("53f7bc6b-e72e-50dd-8a7d-b71d41914b9d");
+        for (Object choice : java.util.Arrays.asList(null, List.of(), "maximum")) {
+            assertThat(CompositionViewUnits.units(service.selectExtensionsForLearnerScope(merged, choice).view()))
+                    .as("choice %s", choice).extracting(CompositionViewUnits.Unit::parentNodeId).containsExactly(null, "whole", "b");
+        }
+        // Each unit whose parent differs is a level 2 finding (family, merged), measured at load.
+        assertThat(service.unitFindings().values()).flatMap(list -> list)
+                .filteredOn(finding -> finding.location().contains("merged"))
+                .allSatisfy(finding -> {
+                    assertThat(finding.level()).isEqualTo(2);
+                    assertThat(finding.rule()).isEqualTo(CompositionViewUnits.RULE_FAMILY);
+                    assertThat(finding.detail()).contains("(merged: the parent of the first view applies)");
+                })
+                .extracting(CompositionViewUnits.Finding::unit).containsExactlyInAnyOrder("a", "b");
+        // The merge order decides: with the Grundkurs first its parents apply.
+        var gkFirst = CourseProfileCompositionViewMerger.mergeSources(List.of(
+                (List<Map<String, Object>>) gk.get("rootNodes"), (List<Map<String, Object>>) lk.get("rootNodes")));
+        assertThat(CompositionViewUnits.units(Map.of("viewId", "gk-first", "rootNodes", gkFirst)))
+                .extracting(CompositionViewUnits.Unit::parentNodeId).containsExactly(null, "whole", "a");
+        assertThat(CompositionViewUnits.validateMergedParents(List.of(gk, lk), "gk first"))
+                .extracting(CompositionViewUnits.Finding::detail)
+                .containsExactlyInAnyOrder("unit a lies under whole in probe-gk and under b in probe-lk (merged: the parent of the first view applies)",
+                        "unit b lies under a in probe-gk and under whole in probe-lk (merged: the parent of the first view applies)");
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void theRootStructureIsAUnitOfItsOwnAndItsOpeningIsItsFirstAuthoredChild() throws Exception {
+        // Coordinator decision of 3 December 2026: the single root structure is a unit when it holds a regular target,
+        // found from the structure itself; its opening follows the rule of every unit.
+        Set<String> orientation = orientationGoals();
+        var sample = read("units-sek1.view.json");
+        // The goals of the review's reproduction: the sample's first child (an orientation goal) and the first goal of its
+        // second child.
+        var sampleRoot = ((List<Map<String, Object>>) sample.get("rootNodes")).getFirst();
+        String opening = (String) children(sampleRoot).getFirst().get("goalId");
+        String other = (String) children(children(sampleRoot).get(1)).getFirst().get("goalId");
+        assertThat(orientation).contains(opening).doesNotContain(other);
+        Map<String, Object> preparation = new LinkedHashMap<>(Map.of("kind", "goalEntry", "goalId", other,
+                "projectionRole", "prerequisiteOnly", "acquisitionPlacement", true));
+        Map<String, Object> target = Map.of("kind", "goalEntry", "goalId", opening);
+        java.util.function.Function<List<Map<String, Object>>, Map<String, Object>> rooted = children -> Map.of(
+                "viewFormatVersion", "1.2", "viewId", "root-probe",
+                "rootNodes", List.of(Map.of("kind", "structure", "id", "r", "label", "root", "children", children)));
+        // Root [orientation goal]: one unit, opened by it.
+        var plain = CompositionViewUnits.units(rooted.apply(List.of(target)));
+        assertThat(plain).extracting(CompositionViewUnits.Unit::nodeId).containsExactly("r");
+        assertThat(plain.getFirst().openingGoalId(orientation::contains)).isEqualTo(opening);
+        // Root [section holding only a preparation, orientation goal]: exactly one unit, the root, owning the goal; the
+        // preparation section is no unit, and the root's first authored child is that section, not a goal.
+        var withSection = rooted.apply(List.of(
+                Map.of("kind", "structure", "id", "empty", "label", "empty", "children", List.of(preparation)), target));
+        var sectionFirst = CompositionViewUnits.units(withSection);
+        assertThat(sectionFirst).extracting(CompositionViewUnits.Unit::nodeId).containsExactly("r");
+        assertThat(sectionFirst.getFirst().targetGoalIds()).containsExactly(opening);
+        assertThat(sectionFirst.getFirst().firstChildGoalId()).isNull();
+        var owners = new java.util.HashMap<String, String>();
+        CompositionViewUnits.sectionOwnership(withSection, null, new ArrayList<>()).forEach((goal, owner) -> owners.put(goal, owner.owner()));
+        assertThat(owners).containsEntry(opening, "r");
+        // Root [preparation entry, orientation goal]: a unit without an opening (a level 3 finding where orientation is known).
+        var preparationFirst = CompositionViewUnits.units(rooted.apply(List.of(preparation, target)));
+        assertThat(preparationFirst).extracting(CompositionViewUnits.Unit::nodeId).containsExactly("r");
+        assertThat(preparationFirst.getFirst().openingGoalId(orientation::contains)).isNull();
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void anExtensionWrapperAroundADeclaredUnitIsMeasuredAtLoadAndRefusedInTheMergedTree(@org.junit.jupiter.api.io.TempDir Path directory)
+            throws Exception {
         var gk = read("units-gk.view.json");
         var fach = node(gk, "fach");
         var mechanik = node(gk, "mechanik");
@@ -263,8 +464,10 @@ class CompositionViewUnitsTest {
                 "children", new ArrayList<>(List.of(mechanik))));
         children(fach).set(children(fach).indexOf(mechanik), wrapper);
         var lk = read("units-lk.view.json");
-        assertThatThrownBy(() -> CompositionViewUnits.validateFamily(List.of(gk, lk), "wrapper")).hasMessageContaining("lies under");
-        // The backend refuses the family when it loads the views, so no stored choice reaches a merged tree with two Mechanik.
+        assertThat(CompositionViewUnits.validateFamily(List.of(gk, lk), "wrapper"))
+                .anySatisfy(finding -> assertThat(finding.detail()).contains("lies under"));
+        // The views load since 3 December 2026 and rule 4 is a finding; the merge itself still refuses a tree with two
+        // Mechanik (one structure ID twice) for every stored choice, so no learner receives one.
         Path views = java.nio.file.Files.createDirectories(directory.resolve("DE/Gymnasium/composition-views/einheitenfach"));
         JSON.writeValue(views.resolve("units-gk.view.json").toFile(), gk);
         JSON.writeValue(views.resolve("units-lk.view.json").toFile(), lk);
@@ -273,9 +476,13 @@ class CompositionViewUnitsTest {
         String landscape = (String) gk.get("landscapeId");
         for (Object choice : java.util.Arrays.asList(null, List.of(), "maximum")) {
             var service = new com.skillpilot.backend.service.CompositionViewService(properties, JSON);
+            assertThat(service.findLearnerScopeView(landscape, Map.of("schoolForm", "Gymnasium", "stage", "SekII", "courseProfile", "GK")))
+                    .isNotNull();
+            assertThat(service.unitFindings().values()).flatMap(list -> list)
+                    .anySatisfy(finding -> assertThat(finding.detail()).contains("lies under"));
             assertThatThrownBy(() -> service.selectExtensionsForLearnerScope(service.findLearnerScopeView(landscape,
                     Map.of("schoolForm", "Gymnasium", "stage", "SekII", "courseProfile", "GK+LK")), choice))
-                    .as("choice %s", choice).hasMessageContaining("lies under");
+                    .as("choice %s", choice).hasMessageContaining("Duplicate global composition structure ID after merge: mechanik");
         }
     }
 
@@ -287,7 +494,8 @@ class CompositionViewUnitsTest {
         children(node(gk, "kraft")).addAll(children(werkstatt));
         children(node(gk, "fach")).remove(werkstatt);
         var lk = read("units-lk.view.json");
-        assertThatThrownBy(() -> CompositionViewUnits.validateFamily(List.of(gk, lk), "elective")).hasMessageContaining("merged base");
+        assertThat(CompositionViewUnits.validateFamily(List.of(gk, lk), "elective"))
+                .anySatisfy(finding -> assertThat(finding.detail()).contains("merged base"));
         // The merge itself refuses it as well, instead of letting the Grundkurs-only goal enter the base.
         assertThatThrownBy(() -> CourseProfileCompositionViewMerger.mergeExtensionViews(
                 List.of((List<Map<String, Object>>) gk.get("rootNodes"), (List<Map<String, Object>>) lk.get("rootNodes")), null))
@@ -296,22 +504,29 @@ class CompositionViewUnitsTest {
 
     @Test
     @SuppressWarnings("unchecked")
-    void ruleTwoHoldsAtLoadWhereTheOrientationGoalsAreKnown(@org.junit.jupiter.api.io.TempDir Path directory) throws Exception {
+    void ruleTwoIsMeasuredAtLoadWhereTheOrientationGoalsAreKnown(@org.junit.jupiter.api.io.TempDir Path directory) throws Exception {
         Map<String, String> goals = (Map<String, String>) expected().get("goals");
         java.util.function.Predicate<String> orientation = Set.of(goals.get("O1"), goals.get("O2"), goals.get("O3"))::contains;
-        CompositionViewUnits.validateSource(read("units-gk.view.json"), "fixture", null, orientation);
+        assertThat(CompositionViewUnits.validateSource(read("units-gk.view.json"), "fixture", null, orientation))
+                .extracting(CompositionViewUnits.Finding::unit).containsExactlyInAnyOrder("bewegung-groessen", "werkstatt");
         var preparationFirst = read("units-gk.view.json");
         var bewegung = children(node(preparationFirst, "bewegung"));
         var preparation = bewegung.stream().filter(child -> "prerequisiteOnly".equals(child.get("projectionRole"))).findFirst().orElseThrow();
         bewegung.remove(preparation);
         bewegung.addFirst(preparation);
-        assertThatThrownBy(() -> CompositionViewUnits.validateSource(preparationFirst, "preparation first", null, orientation))
-                .hasMessageContaining("(opening)");
+        assertThat(CompositionViewUnits.validateSource(preparationFirst, "preparation first", null, orientation))
+                .anySatisfy(finding -> {
+                    assertThat(finding.unit()).isEqualTo("bewegung");
+                    assertThat(finding.detail()).contains("is not its authored first child");
+                });
         var noOpening = read("units-gk.view.json");
         children(node(noOpening, "kraft")).removeFirst();
-        assertThatThrownBy(() -> CompositionViewUnits.validateSource(noOpening, "no opening", null, orientation))
-                .hasMessageContaining("no opening");
-        // A service that knows the orientation goals refuses such a view when it loads it.
+        assertThat(CompositionViewUnits.validateSource(noOpening, "no opening", null, orientation))
+                .anySatisfy(finding -> {
+                    assertThat(finding.unit()).isEqualTo("kraft");
+                    assertThat(finding.detail()).contains("no opening");
+                });
+        // A service that knows the orientation goals loads such a view and keeps the finding for the report.
         Path views = java.nio.file.Files.createDirectories(directory.resolve("DE/Gymnasium/composition-views/einheitenfach"));
         JSON.writeValue(views.resolve("units-gk.view.json").toFile(), preparationFirst);
         java.nio.file.Files.copy(FIXTURE.resolve("units-lk.view.json"), views.resolve("units-lk.view.json"));
@@ -319,8 +534,12 @@ class CompositionViewUnitsTest {
         properties.setDirectory(directory.toString());
         var service = new com.skillpilot.backend.service.CompositionViewService(properties, JSON, null,
                 () -> Set.of(goals.get("O1"), goals.get("O2"), goals.get("O3")));
-        assertThatThrownBy(() -> service.findLearnerScopeView((String) preparationFirst.get("landscapeId"),
-                Map.of("schoolForm", "Gymnasium", "stage", "SekII", "courseProfile", "GK"))).hasMessageContaining("(opening)");
+        assertThat(service.findLearnerScopeView((String) preparationFirst.get("landscapeId"),
+                Map.of("schoolForm", "Gymnasium", "stage", "SekII", "courseProfile", "GK"))).isNotNull();
+        assertThat(service.unitFindings().get("units-gk")).anySatisfy(finding -> {
+            assertThat(finding.rule()).isEqualTo(CompositionViewUnits.RULE_OPENING);
+            assertThat(finding.unit()).isEqualTo("bewegung");
+        });
     }
 
     @Test
@@ -364,14 +583,14 @@ class CompositionViewUnitsTest {
                 throw new IllegalStateException(e);
             }
         };
-        CompositionViewUnits.validateFamily(List.of(read("units-gk.view.json"), otherDuration.apply(false)), "stand-in");
-        assertThatThrownBy(() -> CompositionViewUnits.validateFamily(List.of(read("units-gk.view.json"), otherDuration.apply(true)), "absent"))
-                .hasMessageContaining("and to no unit");
+        assertThat(CompositionViewUnits.validateFamily(List.of(read("units-gk.view.json"), otherDuration.apply(false)), "stand-in")).isEmpty();
+        assertThat(CompositionViewUnits.validateFamily(List.of(read("units-gk.view.json"), otherDuration.apply(true)), "absent"))
+                .anySatisfy(finding -> assertThat(finding.detail()).contains("and to no unit"));
     }
 
     @Test
     @SuppressWarnings("unchecked")
-    void aStoredChoiceThatExposesASecondOpeningIsRefusedAtLoad(@org.junit.jupiter.api.io.TempDir Path directory) throws Exception {
+    void aStoredChoiceThatExposesASecondOpeningIsMeasuredAtLoad(@org.junit.jupiter.api.io.TempDir Path directory) throws Exception {
         Map<String, String> goals = (Map<String, String>) expected().get("goals");
         // Bewegung reaches a second orientation goal X through a subtree; only the elective Zusatz keeps X a preparation.
         var gk = read("units-gk.view.json");
@@ -381,23 +600,25 @@ class CompositionViewUnitsTest {
                 "children", new ArrayList<>(List.of(Map.of("kind", "goalEntry", "goalId", "orientation-x", "projectionRole", "prerequisiteOnly"))))));
         Map<String, List<String>> contains = Map.of("cluster-x", List.of("orientation-x"));
         Set<String> orientationGoals = Set.of(goals.get("O1"), goals.get("O2"), goals.get("O3"), "orientation-x");
-        CompositionViewUnits.validateSource(gk, "authored", contains, orientationGoals::contains);
+        java.util.function.Predicate<List<CompositionViewUnits.Finding>> second = findings -> findings.stream()
+                .anyMatch(finding -> "bewegung".equals(finding.unit()) && finding.detail().contains("2 own orientation goals"));
+        assertThat(second.test(CompositionViewUnits.validateSource(gk, "authored", contains, orientationGoals::contains))).isFalse();
         for (Object choice : java.util.Arrays.asList(null, "maximum")) {
-            CompositionViewUnits.validateSource(CompositionViewExtensions.select(gk, choice).view(), "choice " + choice, contains,
-                    orientationGoals::contains);
+            assertThat(second.test(CompositionViewUnits.validateSource(CompositionViewExtensions.select(gk, choice).view(), "choice " + choice,
+                    contains, orientationGoals::contains))).isFalse();
         }
-        assertThatThrownBy(() -> CompositionViewUnits.validateSource(CompositionViewExtensions.select(gk, List.of()).view(), "basis",
-                contains, orientationGoals::contains)).hasMessageContaining("2 own orientation goals");
-        // The backend refuses the view when it loads it, before any learner stores that choice.
+        assertThat(second.test(CompositionViewUnits.validateSource(CompositionViewExtensions.select(gk, List.of()).view(), "basis",
+                contains, orientationGoals::contains))).isTrue();
+        // The backend loads the view and keeps the finding of the stored choice that exposes the second opening.
         Path views = java.nio.file.Files.createDirectories(directory.resolve("DE/Gymnasium/composition-views/einheitenfach"));
         JSON.writeValue(views.resolve("units-gk.view.json").toFile(), gk);
         java.nio.file.Files.copy(FIXTURE.resolve("units-lk.view.json"), views.resolve("units-lk.view.json"));
         var properties = new com.skillpilot.backend.landscape.LandscapeProperties();
         properties.setDirectory(directory.toString());
         var service = new com.skillpilot.backend.service.CompositionViewService(properties, JSON, () -> contains, () -> orientationGoals);
-        assertThatThrownBy(() -> service.findLearnerScopeView((String) gk.get("landscapeId"),
-                Map.of("schoolForm", "Gymnasium", "stage", "SekII", "courseProfile", "LK")))
-                .hasMessageContaining("with the choice []").hasMessageContaining("(opening)");
+        assertThat(service.findLearnerScopeView((String) gk.get("landscapeId"),
+                Map.of("schoolForm", "Gymnasium", "stage", "SekII", "courseProfile", "LK"))).isNotNull();
+        assertThat(second.test(service.unitFindings().get("units-gk"))).isTrue();
     }
 
     @Test
@@ -421,7 +642,7 @@ class CompositionViewUnitsTest {
         };
         var gk = read("units-gk.view.json");
         var lk = lkViaSubtree.get();
-        CompositionViewUnits.validateFamily(List.of(gk, lk), "subtree", contains);
+        assertThat(CompositionViewUnits.validateFamily(List.of(gk, lk), "subtree", contains)).isEmpty();
         var merged = CourseProfileCompositionViewMerger.mergeExtensionViews(
                 List.of((List<Map<String, Object>>) gk.get("rootNodes"), (List<Map<String, Object>>) lk.get("rootNodes")), contains);
         Map<String, Object> mergedView = Map.of("viewFormatVersion", CompositionViewUnits.VERSION, "rootNodes", merged);
@@ -430,8 +651,8 @@ class CompositionViewUnitsTest {
         var withPreparation = read("units-gk.view.json");
         children(node(withPreparation, "kraft")).add(new LinkedHashMap<>(Map.of("kind", "goalEntry", "goalId", goals.get("P"),
                 "projectionRole", "prerequisiteOnly", "acquisitionPlacement", true)));
-        assertThatThrownBy(() -> CompositionViewUnits.validateFamily(List.of(withPreparation, lkViaSubtree.get()), "preparation", contains))
-                .hasMessageContaining("merged base");
+        assertThat(CompositionViewUnits.validateFamily(List.of(withPreparation, lkViaSubtree.get()), "preparation", contains))
+                .anySatisfy(finding -> assertThat(finding.detail()).contains("merged base"));
         assertThatThrownBy(() -> CourseProfileCompositionViewMerger.mergeExtensionViews(List.of(
                 (List<Map<String, Object>>) withPreparation.get("rootNodes"), (List<Map<String, Object>>) lkViaSubtree.get().get("rootNodes")),
                 contains)).hasMessageContaining("lacks");
@@ -445,7 +666,8 @@ class CompositionViewUnitsTest {
         var lk = read("units-lk.view.json");
         node(gk, "fach").put("id", "fach-gk");
         node(lk, "fach").put("id", "fach-lk");
-        assertThatThrownBy(() -> CompositionViewUnits.validateFamily(List.of(gk, lk), "roots")).hasMessageContaining("lies under");
+        assertThat(CompositionViewUnits.validateFamily(List.of(gk, lk), "roots"))
+                .anySatisfy(finding -> assertThat(finding.detail()).contains("lies under"));
         // A G8 view whose root is the undeclared node Mechanik, under the canonical root's title, stands in for the unit.
         var g8 = read("units-lk.view.json");
         g8.put("viewId", "units-lk-g8");
@@ -455,7 +677,7 @@ class CompositionViewUnitsTest {
         var mechanik = new LinkedHashMap<>(node(g8, "mechanik"));
         mechanik.put("label", "Einheitenfach");
         g8.put("rootNodes", new ArrayList<>(List.of(mechanik)));
-        CompositionViewUnits.validateFamily(List.of(read("units-gk.view.json"), g8), "G8 root");
+        assertThat(CompositionViewUnits.validateFamily(List.of(read("units-gk.view.json"), g8), "G8 root")).isEmpty();
     }
 
     private static void assertRefused(Consumer<Map<String, Object>> mutate, String message) throws Exception {
@@ -464,11 +686,20 @@ class CompositionViewUnitsTest {
         assertThatThrownBy(() -> CompositionViewUnits.validateSource(view, "mutated")).hasMessageContaining(message);
     }
 
+    /** Rule 4 is measured: the family yields a level 2 finding with the message, and nothing is refused. */
     private static void assertFamilyRefused(Consumer<Map<String, Object>> mutate, String message) throws Exception {
         var gk = read("units-gk.view.json");
         var lk = read("units-lk.view.json");
         mutate.accept(lk);
-        assertThatThrownBy(() -> CompositionViewUnits.validateFamily(List.of(gk, lk), "family")).hasMessageContaining(message);
+        assertThat(CompositionViewUnits.validateFamily(List.of(gk, lk), "family")).anySatisfy(finding -> {
+            assertThat(finding.level()).isEqualTo(2);
+            assertThat(finding.rule()).isEqualTo(CompositionViewUnits.RULE_FAMILY);
+            assertThat(finding.detail()).contains(message);
+        });
+    }
+
+    private static CompositionViewUnits.Unit unit(Map<String, Object> view, String id) {
+        return CompositionViewUnits.units(view).stream().filter(unit -> id.equals(unit.nodeId())).findFirst().orElseThrow();
     }
 
     @SuppressWarnings("unchecked")

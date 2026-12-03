@@ -169,12 +169,28 @@ class CourseProfileCompositionViewMergerTest {
     }
 
     @Test
-    void duplicateStructureIdentityUnderDistinctParentsFailsClosedWithoutMergingByTitle() {
+    @SuppressWarnings("unchecked")
+    void oneStructureIdentityUnderDistinctParentsKeepsTheParentOfTheFirstViewWithoutMergingByTitle() {
+        // Since 3 December 2026 a section under different parents is no refused merge: it keeps the parent of the first
+        // view (one parent per section, a forest), and a parent that held only it goes with it.
         var left = orderedStructure("preserved-18", List.of(orderedStructure("shared-topic",
                 List.of(Map.of("kind", "goalEntry", "goalId", "gk-target")), List.of())), List.of());
         var right = orderedStructure("preserved-21", List.of(orderedStructure("shared-topic",
                 List.of(Map.of("kind", "goalEntry", "goalId", "lk-target")), List.of())), List.of());
-        assertThatThrownBy(() -> CourseProfileCompositionViewMerger.mergeViews(List.of(List.of(left), List.of(right)),
+        var merged = CourseProfileCompositionViewMerger.mergeViews(List.of(List.of(left), List.of(right)),
+                Map.of("gk-target", List.of(), "lk-target", List.of()));
+        assertThat(merged).extracting(node -> node.get("id")).containsExactly("preserved-18");
+        var topic = ((List<Map<String, Object>>) merged.getFirst().get("children")).getFirst();
+        assertThat(topic.get("id")).isEqualTo("shared-topic");
+        assertThat((List<Map<String, Object>>) topic.get("children")).extracting(child -> child.get("goalId"))
+                .containsExactly("gk-target", "lk-target");
+        var reversed = CourseProfileCompositionViewMerger.mergeViews(List.of(List.of(right), List.of(left)),
+                Map.of("gk-target", List.of(), "lk-target", List.of()));
+        assertThat(reversed).extracting(node -> node.get("id")).containsExactly("preserved-21");
+        // A section placed inside itself still fails closed.
+        var nested = orderedStructure("shared-topic", List.of(Map.of("kind", "goalEntry", "goalId", "lk-target"),
+                orderedStructure("shared-topic", List.of(Map.of("kind", "goalEntry", "goalId", "gk-target")), List.of())), List.of());
+        assertThatThrownBy(() -> CourseProfileCompositionViewMerger.mergeViews(List.of(List.of(nested)),
                 Map.of("gk-target", List.of(), "lk-target", List.of())))
                 .isInstanceOf(IllegalStateException.class).hasMessageContaining("Duplicate global composition structure ID");
         var differentIdentity = orderedStructure("preserved-21", List.of(orderedStructure("other-topic",
