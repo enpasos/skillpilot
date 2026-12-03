@@ -74,6 +74,38 @@ class Counting(unittest.TestCase):
         roots["childOrder"] = {"after": [{"unit": "d", "after": "c"}]}  # the authored step contradicts the requirement
         self.assertEqual(count(goals, roots)[0]["ordered"], [0, 1])
 
+    def test_a_task_belongs_to_the_unit_of_what_it_examines(self):
+        goals = catalog(g1="goal", g2="goal", g3="goal", inside=[], one=[], two=[], both=[], none=[], cluster=[])
+        goals["topic"] = {"id": "topic", "contains": ["g2"], "requires": []}
+        for task, required in {"inside": ["g1"], "one": ["g1"], "two": ["g2"], "both": ["g1", "g2"], "cluster": ["topic"],
+                               "none": ["elsewhere"]}.items():
+            goals[task]["requires"] = required
+        roots = structure("root", structure("part", structure("a", *entries("g1", "inside")), structure("b", *entries("g2")),
+                                            structure("exercises", *entries("one", "two", "both", "none", "cluster"))),
+                          structure("other", *entries("g3")))
+        before, _ = count(goals, roots)
+        self.assertEqual((before["placed"], before["tasked"]), ([1, 6], [1, 3]))
+        sections = dashboard.sections_of({"rootNodes": [roots]}, goals)
+        dashboard.place_tasks(sections, goals)
+        own = {section.id: section.own for section in sections}
+        self.assertEqual(own["a"], {"g1", "inside", "one"})  # `one` examines only `a`
+        self.assertEqual(own["b"], {"g2", "two", "cluster"})  # a required cluster counts with the goals below it
+        self.assertEqual(own["exercises"], {"both", "none"})  # `both` closes `part` above it, `none` examines nothing here
+        after = dashboard.unit_counter(sections, goals, True)([s for s in sections if s.parent is None])
+        self.assertEqual((after["placed"], after["tasked"]), ([5, 6], [2, 3]))
+
+    def test_the_task_rule_counts_only_from_the_commit_that_carries_it(self):
+        store, goals = Files(), catalog(g1="goal", t1=[])
+        goals["t1"]["requires"] = ["g1"]
+        store.add(dashboard.GYMNASIUM + "canonical/DE_DEU_S_GYM_CANONICAL_X.de.json", {"landscapeId": "x", "goals": list(goals.values())})
+        store.add(dashboard.GYMNASIUM + "composition-views/x/one.view.json", {
+            "scope": {"jurisdiction": "DE-BY", "stage": "SekII"},
+            "rootNodes": [structure("root", structure("a", *entries("g1")), structure("exercises", *entries("t1")))]})
+        config = {"catalog": "X", "views": "x", "ledger": "x", "mapping": []}
+        self.assertEqual(dashboard.measure_subject(config, store.files, store, "rule.md", "tasks.ts")["DE-BY/all"]["placed"], [0, 1])
+        store.add("tasks.ts", None)
+        self.assertEqual(dashboard.measure_subject(config, store.files, store, "rule.md", "tasks.ts")["DE-BY/all"]["placed"], [1, 1])
+
     def test_openings_labels_and_promises_are_counted_per_unit(self):
         goals = catalog(o1="opening", g1="goal", g2="goal")
         counts, _ = count(goals, structure("root", structure("a", *entries("o1", "g1"), labelEn="A", learningUnit={"promise": "p"}),
@@ -100,6 +132,17 @@ class Counting(unittest.TestCase):
             structure("twice", *entries("g1")))
         again = dashboard.measure_subject(config, store.files, store, "rule.md")
         self.assertEqual(again["views/all"], {"views": [1, 2], "sections": [3, 7]})  # a target with two places converts nothing
+
+    def test_the_g8_arrangement_is_no_difference_inside_the_land(self):
+        store, goals = Files(), catalog(g1="goal", g2="goal")
+        store.add(dashboard.GYMNASIUM + "canonical/DE_DEU_S_GYM_CANONICAL_X.de.json", {"landscapeId": "x", "goals": list(goals.values())})
+        for name, second, model in (("nine", "year7", "G9"), ("eight", "year6", "G8")):
+            store.add(dashboard.GYMNASIUM + f"composition-views/x/{name}.view.json", {
+                "scope": {"jurisdiction": "DE-HE", "stage": "SekI", "durationModel": model},
+                "rootNodes": [structure("root", structure("a", *entries("g1")), structure(second, *entries("g2")))]})
+        config = {"catalog": "X", "views": "x", "ledger": "x", "mapping": []}
+        counts = dashboard.measure_subject(config, store.files, store, "rule.md")
+        self.assertEqual(counts["DE-HE/all"]["family"], [2, 2])  # G8 teaches g2 a year earlier; that is its design
 
     def test_a_closing_task_counts_only_inside_its_unit_or_the_one_above(self):
         goals = catalog(g1="goal", g2="goal", g3="goal", near=["g1"], above=["g2"], far=["g3"])

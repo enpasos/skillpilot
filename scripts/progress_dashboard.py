@@ -93,15 +93,15 @@ class Objects:
         self.process.wait()
 
 
-def tree(commit, marker=None):
-    """Return the JSON files the dashboard reads, as path -> blob ID; the marker of the unit rule when it is there."""
+def tree(commit, markers=()):
+    """Return the JSON files the dashboard reads, as path -> blob ID; the marker of each rule that is there."""
     listing = git("ls-tree", "-r", "-z", commit, "--", *(GYMNASIUM + name for name in (
         "canonical/", "composition-views/", "memory-decks/", "mapping/", "quality/goal-visualization-qa/")), COURSE,
-        *filter(None, [marker]))
+        *markers)
     files = {}
     for entry in filter(None, listing.decode().split("\0")):
         meta, path = entry.split("\t", 1)
-        if path == marker or path.endswith(".json") and "/history/" not in path:
+        if path in markers or path.endswith(".json") and "/history/" not in path:
             files[path] = meta.split()[2]
     return files
 
@@ -136,6 +136,7 @@ class Section:
         self.declared, self.promise, self.english = bool(unit), bool(unit.get("promise")), bool(node.get("labelEn"))
         self.after = [(pair.get("unit"), pair.get("after")) for pair in (node.get("childOrder") or {}).get("after") or []]
         self.parent, self.children, self.own = parent, [], set()
+        self.closes = set()  # tasks of a task group that close a unit above it (see `place_tasks`)
 
     def tree(self):
         return [self, *(section for child in self.children for section in child.tree())]
@@ -168,6 +169,40 @@ def sections_of(view, goals):
 
     visit(view.get("rootNodes") or [], None, "target")
     return sections
+
+
+def place_tasks(sections, goals):
+    """Apply the rule of phase 2: a task belongs to the unit of what it examines.
+
+    A task in a section without understanding goals examines the understanding goals it requires directly. It moves to
+    the lowest section that holds all of them. Where that section lies above its own, it stays: its section is the
+    task group of that unit ("Abiturprüfung"). A task that examines no goal of the view stays as well.
+    """
+    home = {g: s for s in sections for g in s.own if kind_of(goals[g]) in ("goal", "opening")}
+    content = {}
+    for section in reversed(sections):  # children come after their parent
+        content[id(section)] = any(g in home for g in section.own) or any(content[id(c)] for c in section.children)
+
+    def chain(section):
+        while section:
+            yield section
+            section = section.parent
+
+    for section in sections:
+        if content[id(section)]:
+            continue
+        above = list(chain(section))
+        for task in sorted(g for g in section.own if kind_of(goals[g]) == "task"):
+            examined = {atom for required in goals[task].get("requires") or [] for atom in atoms_below(required, goals)}
+            chains = [list(chain(home[g])) for g in sorted(examined & home.keys())]
+            unit = next((s for s in chains[0] if all(any(s is o for o in c) for c in chains)), None) if chains else None
+            if unit is None:
+                continue
+            if any(unit is s for s in above):
+                section.closes.add(task)
+            else:
+                section.own.discard(task)
+                unit.own.add(task)
 
 
 def has_cycle(after):
@@ -220,13 +255,13 @@ def unit_counter(sections, goals, live):
         inside = [section for top in chosen for section in top.tree()]
         units = [s for s in inside if below[id(s)]]
         leaves = [s for s in units if own[id(s)]["goal"]]
-        tasks = [s for s in inside for _ in own[id(s)]["task"]]  # the section of every task
+        tasks = [(s, task) for s in inside for task in own[id(s)]["task"]]  # every task with its section
         opened = [s for s in units if own[id(s)]["opening"]]
         boards = [ordered[id(s)] for s in inside if id(s) in ordered]
         return {"sections": [sum(live or s.declared for s in units), len(units)],
                 "tasked": [sum(bool(own[id(s)]["task"]) for s in leaves), len(leaves)],
                 "sized": [sum(len(own[id(s)]["goal"]) <= UNIT_SIZE for s in leaves), len(leaves)],
-                "placed": [sum(bool(content[id(s)]) for s in tasks), len(tasks)],
+                "placed": [sum(bool(content[id(s)]) or task in s.closes for s, task in tasks), len(tasks)],
                 "ordered": [sum(boards), len(boards)],
                 "openings": [len(opened), len({id(s) for s in [*leaves, *opened]})],
                 "closing": [len(set().union(*(closed[id(s)] for s in inside))),
@@ -260,9 +295,10 @@ def approved_images(files, objects, path):
     return images
 
 
-def measure_subject(config, files, objects, marker=None):
+def measure_subject(config, files, objects, marker=None, task_marker=None):
     """Count one Gymnasium subject in all its Länder; the result depends only on the files it is given."""
     live = marker in files  # the commit carries the rule that every section with a target is a unit
+    tasks_follow = task_marker in files  # ... and the rule that a task belongs to the unit of what it examines
     catalog = GYMNASIUM + f"canonical/DE_DEU_S_GYM_CANONICAL_{config['catalog']}.de.json"
     if catalog not in files:
         return {}
@@ -295,10 +331,13 @@ def measure_subject(config, files, objects, marker=None):
         if path.startswith(GYMNASIUM + f"composition-views/{config['views']}/") and path.endswith(".view.json"):
             view = objects.json(blob)
             scope, sections = view.get("scope") or {}, sections_of(view, goals)
+            if tasks_follow:
+                place_tasks(sections, goals)
             land = scope.get("jurisdiction") or "DE"
-            for section in sections:
-                for goal_id in section.own:
-                    places[land][goal_id].add(section.id)
+            if scope.get("durationModel") != "G8":  # G8 places the same goals in other school years by design
+                for section in sections:
+                    for goal_id in section.own:
+                        places[land][goal_id].add(section.id)
             # Phase 1 counts every view: a view is converted when its sections are units and no target has two places.
             units = unit_counter(sections, goals, live)([s for s in sections if s.parent is None])["sections"]
             one_place = sum(len(s.own) for s in sections) == len(set().union(*(s.own for s in sections)))
@@ -373,28 +412,29 @@ def measure_course(files, objects):
         "formulas": [-sum(1 for goal in goals.values() for _, text in texts(goal) if formula_findings(text)), 0]}}
 
 
-def inputs(config, files, marker=None):
+def inputs(config, files, markers=()):
     """Return the files one subject reads, so that an unchanged subject is never counted twice."""
     if config is None:
         return {path: blob for path, blob in files.items() if path.startswith(COURSE)}
     starts = (GYMNASIUM + f"canonical/DE_DEU_S_GYM_CANONICAL_{config['catalog']}.de.json",
               GYMNASIUM + f"composition-views/{config['views']}/", GYMNASIUM + "memory-decks/",
               GYMNASIUM + f"quality/goal-visualization-qa/{config['ledger']}.qa.json")
-    return {path: blob for path, blob in files.items() if path.startswith(starts) or path == marker
+    return {path: blob for path, blob in files.items() if path.startswith(starts) or path in markers
             or path.startswith(GYMNASIUM + "mapping/") and any(word in path for word in config["mapping"])}
 
 
 def measure(commit, plan, objects, cache, rules):
-    marker = (plan.get("unitRule") or {}).get("marker")
-    files = tree(commit, marker)
+    marker, task_marker = ((plan.get(rule) or {}).get("marker") for rule in ("unitRule", "taskRule"))
+    markers = tuple(filter(None, (marker, task_marker)))
+    files = tree(commit, markers)
     counts, live = {}, set()
     for subject, config in [*plan["subjects"].items(), ("course", None)]:
-        chosen = inputs(config, files, marker)
+        chosen = inputs(config, files, markers)
         key = hashlib.sha256(json.dumps([rules, config, sorted(chosen.items())]).encode()).hexdigest()
         if key not in cache:
-            cache[key] = (measure_subject(config, chosen, objects, marker) if config
+            cache[key] = (measure_subject(config, chosen, objects, marker, task_marker) if config
                           else measure_course(chosen, objects))
-            live |= set(chosen.values()) - {files.get(marker)}
+            live |= set(chosen.values()) - {files.get(name) for name in markers}
         counts[subject] = cache[key]
     if live:
         objects.keep_only(live)
@@ -408,7 +448,7 @@ def history(plan, head, log=print):
     # Counts of older rules or of other subjects must not mix with the present ones.
     code = b"".join((ROOT / "scripts" / name).read_bytes() for name in (
         "progress_dashboard.py", "check_course_formulas.py", "check_exam_pass_marks.py"))
-    rules = hashlib.sha256(code + json.dumps([plan["subjects"], plan.get("unitRule")], sort_keys=True).encode()).hexdigest()
+    rules = hashlib.sha256(code + json.dumps([plan["subjects"], plan.get("unitRule"), plan.get("taskRule")], sort_keys=True).encode()).hexdigest()
     saved = json.loads(store.read_text()) if store.exists() else {}
     if saved.get("rules") != rules:
         saved = {"rules": rules, "cache": {}, "commits": {}}
