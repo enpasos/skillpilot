@@ -253,14 +253,23 @@ delivers. The trainer, goal books, exports, packages and
 `validate:composition-views` read what they read before; no tree of a view
 and nothing of the linear algebra course changes. The backend half is built
 on the same rule: where the fallback delivers the catalog (no matching view,
-`CompositionViewService.noMatchingView`, not package-managed),
-`CatalogUnitsByRule` writes the one-place tree as a view by rule
-`catalog-units:<landscapeId>`, `DeclaredCourseUnits` reads its sections as
-units for focus, navigation options, plan selection, card scope and the
-coach's unit path, and `TaskUnitPlacement` places its tasks; a unit by rule
-has no runtime opening of its own (guided entry comes from the ordinary
-orientation rule), and a stored focus on a cluster the task rule empties
-reads as it does in a view.
+`CompositionViewService.noMatchingView`, not package-managed, and a subject
+chosen directly with Land and stage unset), `CatalogUnitsByRule` writes the
+one-place tree as a view by rule `catalog-units:<landscapeId>`,
+`DeclaredCourseUnits` reads its sections as units for focus, navigation
+options, plan selection, card scope and the coach's unit path, and
+`TaskUnitPlacement` places its tasks; a unit by rule opens through its own
+orientation goal as first child, as in the app, so guided entry starts there.
+The focus, plan-selection, offer and in-progress readers read a cluster's
+containment in that tree, not in `contains` (review of package C, the same
+day): a cluster that rule 2 or the task rule leaves without a goal selects
+no current goal, is never offered and is refused as a new focus, a plan keeps
+what it captured on it, and a stored focus on it reads as the nearest shown
+cluster above, as an emptied section of a view does; a stored Abitur offer
+whose cluster the task rule emptied still authorizes its assessment in
+progress, a task whose place in the stored focus rule 2 dropped stays in
+progress, and an explicit focus on a section of a view that holds the active
+goal decides the card context before a catalog path.
 Measured on the 20 whole catalogs (`validate:learning-units`, configuration
 `catalog:<subject>`, and `CatalogUnitsByRuleTest`, equal in every subject):
 934 units, 730 owning ordinary goals, 252 of them with a task, 134 above
