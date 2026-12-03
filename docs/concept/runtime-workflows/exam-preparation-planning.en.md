@@ -1,4 +1,4 @@
-# Exam Material, Task Coverage, and Preparation
+# Learning Focus: Freely Chosen Learning Goals
 
 > Generated artifact. Do not edit manually.
 >
@@ -8,54 +8,54 @@
 
 **Language / Sprache:** **English (EN)** · [Deutsch (DE)](exam-preparation-planning.md) | **PDF:** [English PDF](../didactic/skillpilot-didactics-and-planning.en.pdf) · [Deutsches PDF](../didactic/skillpilot-didactics-and-planning.de.pdf)
 
-**Compendium:** [§1 Feynman](../didactic/feynman-rules.md) · [§2 Autopilot](../didactic/frontier-goal-selection-strategies-autopilot.md) · [§3 Velocity](../didactic/learning-velocity.md) · [§4 Plan Status](../didactic/unified-learning-plan-status.en.md) · [§5 Goal-Book Planning](../skill-graph/teacher-goal-book-time-planning.en.md) · **§6 Exam Prep** · [§7 Update Continuity](course-plan-update-continuity.en.md) · [§8 Teacher View](existing-learner-teacher-view.md)
+**Compendium:** [§1 Feynman](../didactic/feynman-rules.md) · [§2 Autopilot](../didactic/frontier-goal-selection-strategies-autopilot.md) · [§3 Velocity](../didactic/learning-velocity.md) · [§4 Plan Status](../didactic/unified-learning-plan-status.en.md) · [§5 Goal-Book Planning](../skill-graph/teacher-goal-book-time-planning.en.md) · **§6 Learning Focus** · [§7 Update Continuity](course-plan-update-continuity.en.md) · [§8 Teacher View](existing-learner-teacher-view.md)
 
 ---
 <a id="sec-exam-preparation-planning"></a>
-## 6. Exam Material, Task Coverage, and Preparation
+## 6. Learning Focus: Freely Chosen Learning Goals
 
-Course planning links an exam milestone to explicitly selected topics and task packages (without priority weights). The milestone defines the exam date and chosen learning scope; only dated learning sections create weekly quotas and schedule balances. Entry path: **Course Planning → Open Course → Planning**.
+A **learning focus** is a freely chosen set of learning goals of one subject that a learner concentrates on for a while, for example the goals agreed with the learner before a written exam. The goals need not be connected and may come from any topics. A learning focus is a plan on its own: it needs no learning section beside it. It has a date it is meant for; daily and weekly targets arise only from dated learning sections. Entry path: **Course Planning → Open Course → Planning → Set a learning focus**.
 
-<a id="sec-exam-three-statements"></a>
-### 6.1. Three distinct statements
+Since 3 December 2026 the learning focus replaces the earlier exam preparation (Product Owner decision). The comparison of exam material and task coverage is gone, and so is the preview "Complete Preparation" with the learning section it created. What the learner works on is now stated by the selection itself.
+
+<a id="sec-learning-focus-selection"></a>
+### 6.1. Selection and matching tasks
 
 | Area | Meaning |
 | --- | --- |
-| **Exam material** | Explicitly selected topics and their visible `contains` subtrees. |
-| **Task coverage** | Explicit `examData.coveredGoalIds` of the selected exam task packages. |
-| **Preparation** | Still-open learning goals and required foundations to be worked through before the exam date. |
+| **Learning goals** | Individually ticked learning goals from any topics. Ticking a topic selects all visible learning goals of its `contains` subtree. |
+| **Matching tasks** | Tasks whose explicitly assigned learning goals (`examData.coveredGoalIds`) all lie in the selection. A ticked task is part of the learning focus. |
+| **Date** | The day the learning focus is meant for. It creates no quota and does not end the learning focus. |
 
-The coverage view surfaces both directions: selected topics lacking an assigned task and extra topics required by chosen tasks. Available task packages count only once selected; assessment goals are counted separately from topic goals, and canonical goals are deduplicated.
+Learning goals and tasks are counted separately, and each canonical goal at most once. A task counts only once it is ticked. A `requires` edge does not make a learning goal part of the selection. When `coveredGoalIds` references a canonical cluster that the course view expands into visible goals, the reference summarizes only those visible goals; hidden goals do not enter the course this way.
 
-A `requires` edge establishes preparation demand rather than tested performance, and metadata mappings are presented as *recorded topic mappings* rather than fresh quality certifications. Unavailable tasks are flagged rather than scheduled; when `coveredGoalIds` references a canonical cluster expanded into visible goals by the course view, it summarizes only those already visible goals without pulling hidden goals into the course.
+Under the proposal of 19 November, whether completing a task contributes to a qualifying unit judgement depends on the subject-reviewed unit and assessment revision. A `coveredGoalIds` entry alone cannot establish that judgement.
 
-Selecting a task package specifies content for preparation. Under the proposal of 19 November, whether completing a task contributes to a qualifying unit judgement depends on the subject-reviewed unit and assessment revision. A `coveredGoalIds` entry alone cannot establish that judgement.
+For kinematics under **Physics → Phase E → Exercises**, two tasks can be selected (*Vertical Throw: Signs, Apex, and Return* and *Horizontal Launch: Two Motions, One Shared Time*), each with six sub-tasks (36 credit points) and full DE/EN solutions and rubrics covering equations of motion, diagrams, and vector-free reasoning (without claiming hands-on lab skill).
 
-For kinematics under **Physics → Phase E → Exercises**, two selectable task packages (*Vertical Throw: Signs, Apex, and Return* and *Horizontal Launch: Two Motions, One Shared Time*) each provide six sub-tasks (36 credit points) with full DE/EN solutions and rubrics covering equations of motion, diagrams, and vector-free reasoning (without claiming hands-on lab skill).
+<a id="sec-learning-focus-own-plan"></a>
+### 6.2. A learning focus is a plan on its own
 
-<a id="sec-exam-complete-prep"></a>
-### 6.2. Completing preparation
+A subject plan holds when it contains something to work on: open learning goals of a learning section, a unit assignment, or an active learning focus. A plan that consists of a learning focus only is therefore checked and applied like any other. The explicit list of learning goals counts; the backend checks it against the learner's Personal Curriculum when the plan is saved. A date without learning goals is no plan.
 
-On a saved active exam milestone, **Complete Preparation** opens a read-only preview (using the stored learner planning baseline, or treating all required goals as open when no learner state is linked). It distinguishes already mastered, scheduled-in-time, and still-unscheduled goals alongside extra foundations and open mappings across a window ending before the exam date with at least one weekday.
+When such a plan is applied for a subject, it replaces the previous plan of that subject together with its learning sections. A learning section that should remain beside the learning focus belongs in the same plan.
 
-By default only the explicit exam selection is scheduled; extra task topics and prerequisite foundations are opt-in toggles. Out-of-course prerequisites are listed separately and never silently added to course targets, while the backend frontier continues enforcing prerequisites during learning.
+Without a learning section, planning shows **Learning focus set · no daily or weekly target**. The backend status reports the progress in the learning focus ("Learning focus: 2 of 6") alongside **Scheduling pending**.
 
-**Adopt Preparation** creates an active multi-root canonical learning section without mutating exam material or duplicating goals already scheduled on time. Pulling goals forward from later sections lists every affected section and requires explicit confirmation (emptied sections remain preserved as inactive). The immutable learner planning baseline is preserved; failures keep the preview open with a clear error, and Cockpit handoff remains an explicit confirmation step.
-
-<a id="sec-exam-active-inactive"></a>
+<a id="sec-learning-focus-active-inactive"></a>
 ### 6.3. Active and inactive sections
 
-Every learning section, buffer, and milestone can be toggled active or inactive individually (omitted `active` defaults to active for existing records). Inactive items remain visible, editable, and reactivatable, but are excluded prior to goal expansion and deduplication: they generate neither due targets nor backlog, protect no buffer days, and never act as the next deadline.
+Every learning section, buffer, learning focus, and date can be toggled active or inactive individually (omitted `active` defaults to active for existing records). Inactive items remain visible, editable, and reactivatable, but are excluded prior to goal expansion and deduplication: they generate neither due targets nor backlog, protect no buffer days, never act as the next date, and bind no learning goals as a learning focus.
 
-Deactivating mutates neither stored mastery nor personal course targets nor a manually active goal; reactivating retains dates and evaluates against current mastery. A wholly inactive schedule may also be explicitly handed off to the Cockpit to pause a previously active plan cleanly.
+Deactivating mutates neither stored mastery nor personal course targets nor a manually active goal; reactivating retains dates and evaluates against current mastery. A plan whose learning sections and learning foci are all inactive is the explicit pause of that plan: it may be handed off to the Cockpit to pause a previously active plan cleanly.
 
-<a id="sec-exam-focus-and-launch"></a>
-### 6.4. Progress, exam focus, and coach launch
+<a id="sec-learning-focus-scope-and-launch"></a>
+### 6.4. Progress, focus, and coach launch
 
-Exam material and dated scheduling remain distinct sets: an active exam's scope contains the exact visible atomic goals of its selected topics and task packages (retaining already mastered goals in the denominator; task coverage and prerequisites do not expand it). When dated preparation is still unset, the shared backend status reports exam progress alongside **Schedule open**, and the Cockpit renders overall exam progress and its expandable goal list without inventing weekly quotas or balance dials (whereas a zero-quota week inside an active dated schedule keeps its balance gauge).
+Learning focus and dated scheduling remain distinct sets: the scope of an active learning focus contains the exact visible atomic goals of its selected learning goals, topics, and tasks (retaining already mastered goals in the denominator; prerequisites do not expand it). The Cockpit renders overall progress and the expandable goal list without inventing weekly quotas or balance dials (whereas a zero-quota week inside an active dated schedule keeps its balance gauge).
 
-One shared backend resolver determines scope across Cockpit, plan start, and coach (picking the earliest active exam date, breaking ties stably by section ID, and never merging separate exams). Activating or starting the exam plan sets the full atomic exam scope as focus while `activeGoal` marks only the current step within it. Only a plan that can be evaluated today defines an exam scope. When the plan is outdated or the topic of its exam day no longer resolves, ordinary learning in the subject stays open, also while the learner follows plans; the plan status keeps reporting the plan as not evaluable.
+One shared backend resolver determines the scope across Cockpit, plan start, and coach. With several active learning foci, a start picks the earliest upcoming date, breaking ties stably by section ID; the sets of separate learning foci are never merged. A started learning focus stays in force after its date until it is paused or removed, or until another one is started explicitly. Activating the plan sets the full atomic scope of the learning focus as focus, while `activeGoal` marks only the current step within it. Only a plan that can be evaluated today defines a scope. When the plan is outdated or a learning goal of its learning focus no longer resolves, ordinary learning in the subject stays open, also while the learner follows plans; the plan status keeps reporting the plan as not evaluable.
 
-In standard (*optimistic*) mode, effective prerequisites apply within the exam focus (starting kinematics at *"Investigate motion using diagrams"*), without marking external foundations mastered or adding them to focus; only explicit strict mode blocks on open external prerequisites. Without active exam material, voluntary study across the Personal Curriculum remains unrestricted.
+In standard (*optimistic*) mode, effective prerequisites apply within the learning focus (starting kinematics at *"Investigate motion using diagrams"*), without marking external foundations mastered or adding them to the focus; only explicit strict mode blocks on open external prerequisites. Without an active learning focus, free study across the Personal Curriculum remains unrestricted.
 
 **Start Learning** jumps from the Cockpit straight to provider selection and explicit new-session launch after re-verifying the stored SkillPilot ID and curriculum server-side. This workflow writes no mastery records and infers no competence from topic metadata.

@@ -8,7 +8,7 @@
 
 **Sprache / Language:** **Deutsch (DE)** · [English (EN)](existing-learner-teacher-view.md) | **PDF:** [Deutsches PDF](../didactic/skillpilot-didactics-and-planning.de.pdf) · [English PDF](../didactic/skillpilot-didactics-and-planning.en.pdf)
 
-**Kompendium:** [§1 Feynman](../didactic/feynman-rules.de.md) · [§2 Autopilot](../didactic/frontier-goal-selection-strategies-autopilot.de.md) · [§3 Lerngeschwindigkeit](../didactic/learning-velocity.de.md) · [§4 Lernplanstatus](../didactic/unified-learning-plan-status.md) · [§5 Lernzielbuch-Planung](../skill-graph/teacher-goal-book-time-planning.md) · [§6 Klausurvorbereitung](exam-preparation-planning.md) · [§7 Update-Kontinuität](course-plan-update-continuity.md) · **§8 Lehrkraftansicht**
+**Kompendium:** [§1 Feynman](../didactic/feynman-rules.de.md) · [§2 Autopilot](../didactic/frontier-goal-selection-strategies-autopilot.de.md) · [§3 Lerngeschwindigkeit](../didactic/learning-velocity.de.md) · [§4 Lernplanstatus](../didactic/unified-learning-plan-status.md) · [§5 Lernzielbuch-Planung](../skill-graph/teacher-goal-book-time-planning.md) · [§6 Lernfokus](exam-preparation-planning.md) · [§7 Update-Kontinuität](course-plan-update-continuity.md) · **§8 Lehrkraftansicht**
 
 ---
 <a id="sec-existing-learner-teacher-view"></a>

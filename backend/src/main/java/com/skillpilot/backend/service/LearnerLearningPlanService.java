@@ -2217,8 +2217,9 @@ public class LearnerLearningPlanService {
         // This names the existence of a real dated schedule, not full coverage of E.
         boolean scheduled = !atomicIds(blocks).isEmpty();
         boolean english = locale != null && locale.startsWith("en");
+        // The scope kind "exam" is the learning focus: a freely chosen set of goals (3 December 2026).
         String label = "exam".equals(scope.kind())
-                ? (english ? "Exam preparation" : "Klausurvorbereitung")
+                ? (english ? "Learning focus" : "Lernfokus")
                 : (english ? "Learning plan" : "Lernplan");
         String progress = label + ": " + achieved + (english ? " of " : " von ") + scope.goalIds().size();
         return new LearnerPlanTodayStatus.LearningScope(scope.kind(), scope.sourceBlockId(),
@@ -2651,13 +2652,26 @@ public class LearnerLearningPlanService {
                     block.goalIds(),
                     block.active()));
         }
-        boolean allLearningInactive = indexed.stream().anyMatch(entry -> "learning".equals(entry.block().kind()))
-                && indexed.stream().noneMatch(entry -> "learning".equals(entry.block().kind()) && entry.block().isActive());
-        if (requireOpenGoal && seenAtoms.isEmpty() && !allLearningInactive
+        // A plan holds something to work on: open goals of a learning section, a unit assignment, or a
+        // learning focus, which is a plan on its own (Product Owner, 3 December 2026). A plan whose sections
+        // and foci are all inactive is the deliberate pause of a plan.
+        boolean hasActiveFocus = normalized.stream().anyMatch(block -> block.isActive() && isLearningFocus(block));
+        boolean paused = normalized.stream().anyMatch(block -> "learning".equals(block.kind()) || isLearningFocus(block))
+                && normalized.stream().noneMatch(block -> block.isActive()
+                        && ("learning".equals(block.kind()) || isLearningFocus(block)));
+        if (requireOpenGoal && seenAtoms.isEmpty() && !hasActiveFocus && !paused
                 && normalized.stream().noneMatch(block -> block.unitAssignment() != null)) {
-            throw conflict("The plan contains no currently open atomic goals");
+            throw new LearningPlanNoOpenGoalsException();
         }
         return List.copyOf(normalized);
+    }
+
+    /**
+     * A learning focus: a date that names goals. The explicit list counts, which a save checks against the
+     * learner's curriculum; the single label of an old date names no goals.
+     */
+    private static boolean isLearningFocus(LearnerLearningPlanApi.Block block) {
+        return "milestone".equals(block.kind()) && block.goalIds() != null && !block.goalIds().isEmpty();
     }
 
     /**

@@ -8,7 +8,7 @@
 
 **Sprache / Language:** **Deutsch (DE)** · [English (EN)](teacher-goal-book-time-planning.en.md) | **PDF:** [Deutsches PDF](../didactic/skillpilot-didactics-and-planning.de.pdf) · [English PDF](../didactic/skillpilot-didactics-and-planning.en.pdf)
 
-**Kompendium:** [§1 Feynman](../didactic/feynman-rules.de.md) · [§2 Autopilot](../didactic/frontier-goal-selection-strategies-autopilot.de.md) · [§3 Lerngeschwindigkeit](../didactic/learning-velocity.de.md) · [§4 Lernplanstatus](../didactic/unified-learning-plan-status.md) · **§5 Lernzielbuch-Planung** · [§6 Klausurvorbereitung](../runtime-workflows/exam-preparation-planning.md) · [§7 Update-Kontinuität](../runtime-workflows/course-plan-update-continuity.md) · [§8 Lehrkraftansicht](../runtime-workflows/existing-learner-teacher-view.de.md)
+**Kompendium:** [§1 Feynman](../didactic/feynman-rules.de.md) · [§2 Autopilot](../didactic/frontier-goal-selection-strategies-autopilot.de.md) · [§3 Lerngeschwindigkeit](../didactic/learning-velocity.de.md) · [§4 Lernplanstatus](../didactic/unified-learning-plan-status.md) · **§5 Lernzielbuch-Planung** · [§6 Lernfokus](../runtime-workflows/exam-preparation-planning.md) · [§7 Update-Kontinuität](../runtime-workflows/course-plan-update-continuity.md) · [§8 Lehrkraftansicht](../runtime-workflows/existing-learner-teacher-view.de.md)
 
 ---
 <a id="sec-teacher-goal-book-planning"></a>
@@ -22,7 +22,7 @@
 
 Die Lehrkraft kann aus dem für ihren Kurs geltenden Lernzielbuch eine überschaubare Unterrichtseinheit planen: passende Ziele verstehen und auswählen, zeitlich einordnen und anschließend erkennen, welche Ziele noch ungeplant sind und welche Voraussetzungen außerhalb oder zeitlich nach der Einheit liegen.
 
-Die erste Ausbaustufe verbindet die vorhandene Kursplanung mit dem Lernzielbuch, ohne ein zweites Planmodell oder eine zentrale Klassenverwaltung einzuführen. Bestehende Planabschnitte, lokale Revisionen, Datumsprüfungen und die ausdrückliche Übernahme in persönliche Lernpläne werden wiederverwendet. Die anschließende Klausurvorbereitung ([6](../runtime-workflows/exam-preparation-planning.md#sec-exam-preparation-planning)) ergänzt Klausurstoff- und Aufgabenabdeckung, eine Vorschau zur Vorbereitungsvervollständigung und einzeln deaktivierbare Planabschnitte.
+Die erste Ausbaustufe verbindet die vorhandene Kursplanung mit dem Lernzielbuch, ohne ein zweites Planmodell oder eine zentrale Klassenverwaltung einzuführen. Bestehende Planabschnitte, lokale Revisionen, Datumsprüfungen und die ausdrückliche Übernahme in persönliche Lernpläne werden wiederverwendet. Der Lernfokus ([6](../runtime-workflows/exam-preparation-planning.md#sec-exam-preparation-planning)) ergänzt eine frei gewählte Menge von Lernzielen als Plan für sich und einzeln deaktivierbare Planabschnitte.
 
 Ein lokaler Lernabschnitt ordnet Unterrichtstermine und ausgewählte Ziel-IDs. Sein Titel kann beispielsweise „Kinematik“ lauten. Ob eine Person das Lernversprechen einer bestimmten Einheitenfassung nachgewiesen hat, ist eine andere Auskunft. Ein späterer Einheitenauftrag müsste diesen Anspruch bei der Planerstellung ausdrücklich benennen.
 

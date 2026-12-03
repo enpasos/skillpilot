@@ -8,7 +8,7 @@
 
 **Language / Sprache:** **English (EN)** · [Deutsch (DE)](feynman-rules.de.md) | **PDF:** [English PDF](skillpilot-didactics-and-planning.en.pdf) · [Deutsches PDF](skillpilot-didactics-and-planning.de.pdf)
 
-**Compendium:** **§1 Feynman** · [§2 Autopilot](frontier-goal-selection-strategies-autopilot.md) · [§3 Velocity](learning-velocity.md) · [§4 Plan Status](unified-learning-plan-status.en.md) · [§5 Goal-Book Planning](../skill-graph/teacher-goal-book-time-planning.en.md) · [§6 Exam Prep](../runtime-workflows/exam-preparation-planning.en.md) · [§7 Update Continuity](../runtime-workflows/course-plan-update-continuity.en.md) · [§8 Teacher View](../runtime-workflows/existing-learner-teacher-view.md)
+**Compendium:** **§1 Feynman** · [§2 Autopilot](frontier-goal-selection-strategies-autopilot.md) · [§3 Velocity](learning-velocity.md) · [§4 Plan Status](unified-learning-plan-status.en.md) · [§5 Goal-Book Planning](../skill-graph/teacher-goal-book-time-planning.en.md) · [§6 Learning Focus](../runtime-workflows/exam-preparation-planning.en.md) · [§7 Update Continuity](../runtime-workflows/course-plan-update-continuity.en.md) · [§8 Teacher View](../runtime-workflows/existing-learner-teacher-view.md)
 
 ---
 <a id="sec-feynman"></a>

@@ -8,7 +8,7 @@
 
 **Language / Sprache:** **English (EN)** · [Deutsch (DE)](teacher-goal-book-time-planning.md) | **PDF:** [English PDF](../didactic/skillpilot-didactics-and-planning.en.pdf) · [Deutsches PDF](../didactic/skillpilot-didactics-and-planning.de.pdf)
 
-**Compendium:** [§1 Feynman](../didactic/feynman-rules.md) · [§2 Autopilot](../didactic/frontier-goal-selection-strategies-autopilot.md) · [§3 Velocity](../didactic/learning-velocity.md) · [§4 Plan Status](../didactic/unified-learning-plan-status.en.md) · **§5 Goal-Book Planning** · [§6 Exam Prep](../runtime-workflows/exam-preparation-planning.en.md) · [§7 Update Continuity](../runtime-workflows/course-plan-update-continuity.en.md) · [§8 Teacher View](../runtime-workflows/existing-learner-teacher-view.md)
+**Compendium:** [§1 Feynman](../didactic/feynman-rules.md) · [§2 Autopilot](../didactic/frontier-goal-selection-strategies-autopilot.md) · [§3 Velocity](../didactic/learning-velocity.md) · [§4 Plan Status](../didactic/unified-learning-plan-status.en.md) · **§5 Goal-Book Planning** · [§6 Learning Focus](../runtime-workflows/exam-preparation-planning.en.md) · [§7 Update Continuity](../runtime-workflows/course-plan-update-continuity.en.md) · [§8 Teacher View](../runtime-workflows/existing-learner-teacher-view.md)
 
 ---
 <a id="sec-teacher-goal-book-planning"></a>
@@ -22,7 +22,7 @@
 
 Teachers can plan a manageable instructional unit directly from the learning-goal book governing their course: inspect and pick suitable goals, assign dates, and immediately see which goals remain unscheduled and which prerequisites lie outside or chronologically after the unit.
 
-Stage 1 connects existing course planning with the learning-goal book without introducing a second schedule model or centralized class storage. Existing plan sections, local revisions, date checks, and explicit handoff into learner-owned schedules are reused. Subsequent exam-preparation support ([6](../runtime-workflows/exam-preparation-planning.en.md#sec-exam-preparation-planning)) adds exam-material vs. task-coverage comparison, a preparation-completion preview, and individually toggleable plan sections.
+Stage 1 connects existing course planning with the learning-goal book without introducing a second schedule model or centralized class storage. Existing plan sections, local revisions, date checks, and explicit handoff into learner-owned schedules are reused. The learning focus ([6](../runtime-workflows/exam-preparation-planning.en.md#sec-exam-preparation-planning)) adds a freely chosen set of learning goals as a plan on its own, and individually toggleable plan sections.
 
 A local learning section schedules teaching dates and selected goal IDs. Its title might be “Kinematics”. Whether a learner has demonstrated the promise of a particular unit revision is a separate claim. Any future unit assignment would have to identify that claim explicitly when the plan is created.
 

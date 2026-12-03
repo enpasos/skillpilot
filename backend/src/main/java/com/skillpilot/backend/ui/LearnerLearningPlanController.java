@@ -2,6 +2,7 @@ package com.skillpilot.backend.ui;
 
 import com.skillpilot.backend.api.LearnerLearningPlanApi;
 import com.skillpilot.backend.api.LearnerPlanTodayStatus;
+import com.skillpilot.backend.service.LearningPlanNoOpenGoalsException;
 import com.skillpilot.backend.service.LearningPlanPrerequisiteScheduleConflictException;
 import com.skillpilot.backend.service.LearnerLearningPlanService;
 import com.skillpilot.backend.service.LearnerLifecycleService;
@@ -11,6 +12,7 @@ import java.time.LocalDate;
 import java.util.UUID;
 import org.springframework.http.CacheControl;
 import org.springframework.http.HttpHeaders;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -50,6 +52,14 @@ public class LearnerLearningPlanController {
                 .cacheControl(CacheControl.noStore())
                 .body(new LearnerLearningPlanApi.ErrorResponse(
                         LearnerLearningPlanApi.PREREQUISITE_SCHEDULE_CONFLICT_ERROR_CODE));
+    }
+
+    /** The reason reaches the planning interface as a code; error bodies carry no message text. */
+    @ExceptionHandler(LearningPlanNoOpenGoalsException.class)
+    public ResponseEntity<LearnerLearningPlanApi.ErrorResponse> handleNoOpenGoals() {
+        return ResponseEntity.status(HttpStatus.CONFLICT)
+                .cacheControl(CacheControl.noStore())
+                .body(new LearnerLearningPlanApi.ErrorResponse(LearnerLearningPlanApi.NO_OPEN_GOALS_ERROR_CODE));
     }
 
     @GetMapping

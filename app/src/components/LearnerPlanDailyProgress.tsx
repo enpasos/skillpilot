@@ -103,7 +103,7 @@ export const LearnerPlanDailyProgress = ({ subject, language, periodBasis, showG
     : (isGerman ? 'Heute' : 'Today')
   const scope = subject.learningScope
   const balanceTitle = scope?.kind === 'exam'
-    ? (isGerman ? 'Klausur' : 'Exam')
+    ? (isGerman ? 'Lernfokus' : 'Learning focus')
     : scope ? (isGerman ? 'Lernplan' : 'Learning plan') : (isGerman ? 'GESAMT' : 'OVERALL')
   const unavailable = isGerman ? 'Nicht auswertbar' : 'Unavailable'
   const counts = scope ?? subject
@@ -155,7 +155,7 @@ export const LearnerPlanDailyProgress = ({ subject, language, periodBasis, showG
     </div>
   ) : null
 
-  // An exam selection remains a learning scope even before dates are planned.
+  // A learning focus is a learning scope of its own, with or without dated sections.
   // Its progress dial is distinct from a schedule balance: no invented backlog.
   if (subject.evaluable && scope?.schedulingState === 'unscheduled' && showGauges) {
     return <div className="learner-plan-progress" data-testid="learner-plan-scope-without-schedule">

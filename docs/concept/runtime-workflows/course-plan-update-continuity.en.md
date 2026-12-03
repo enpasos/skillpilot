@@ -8,7 +8,7 @@
 
 **Language / Sprache:** **English (EN)** · [Deutsch (DE)](course-plan-update-continuity.md) | **PDF:** [English PDF](../didactic/skillpilot-didactics-and-planning.en.pdf) · [Deutsches PDF](../didactic/skillpilot-didactics-and-planning.de.pdf)
 
-**Compendium:** [§1 Feynman](../didactic/feynman-rules.md) · [§2 Autopilot](../didactic/frontier-goal-selection-strategies-autopilot.md) · [§3 Velocity](../didactic/learning-velocity.md) · [§4 Plan Status](../didactic/unified-learning-plan-status.en.md) · [§5 Goal-Book Planning](../skill-graph/teacher-goal-book-time-planning.en.md) · [§6 Exam Prep](exam-preparation-planning.en.md) · **§7 Update Continuity** · [§8 Teacher View](existing-learner-teacher-view.md)
+**Compendium:** [§1 Feynman](../didactic/feynman-rules.md) · [§2 Autopilot](../didactic/frontier-goal-selection-strategies-autopilot.md) · [§3 Velocity](../didactic/learning-velocity.md) · [§4 Plan Status](../didactic/unified-learning-plan-status.en.md) · [§5 Goal-Book Planning](../skill-graph/teacher-goal-book-time-planning.en.md) · [§6 Learning Focus](exam-preparation-planning.en.md) · **§7 Update Continuity** · [§8 Teacher View](existing-learner-teacher-view.md)
 
 ---
 <a id="sec-course-plan-update-continuity"></a>

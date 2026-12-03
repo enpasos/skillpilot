@@ -10,7 +10,7 @@ import { renderToStaticMarkup } from 'react-dom/server'
 import { startViteTestServer } from './viteTestServer'
 import { CURRENT_TERMS_VERSION } from '../src/utils/legalTermsVersion'
 import { CoursePlanLearningBook } from '../src/components/CoursePlanLearningBook'
-import { TEACHER_COURSE_PLAN_MAX_REVISION_HISTORY, type TeacherCoursePlan } from '../src/coursePlanTypes'
+import type { TeacherCoursePlan } from '../src/coursePlanTypes'
 import type { ActivateLearnerLearningPlansRequest } from '../src/learnerLearningPlanTypes'
 import type { ClassSession } from '../src/trainerTypes'
 import { convertLearningGoal } from '../src/goalTypes'
@@ -19,7 +19,7 @@ import {
   getTeacherCoursePlanStorageId,
   teacherCoursePlanStoragePrefixForClass,
 } from '../src/utils/teacherCoursePlanContext'
-import { createTeacherCoursePlan, reviseTeacherCoursePlan } from '../src/utils/localTeacherCoursePlan'
+import { createTeacherCoursePlan } from '../src/utils/localTeacherCoursePlan'
 
 function assert(condition: unknown, message: string): asserts condition {
   if (!condition) throw new Error(message)
@@ -371,10 +371,14 @@ const installApi = async (
   })
 }
 
-/** A separate plan keeps preparation mutations independent of the legacy flows. */
-const verifyExamPreparationUi = async (browser: Browser, baseUrl: string, {
-  includeAdditional = true, exhaustHistory = false, milestoneOnly = false,
-}: { includeAdditional?: boolean; exhaustHistory?: boolean; milestoneOnly?: boolean } = {}) => {
+/**
+ * The learning focus: a freely chosen set of learning goals the learner concentrates on. A focus is a plan
+ * on its own (`withSection: false`, the case of a trainer who agreed six goals with a learner); beside a
+ * paused general section it stays the only thing that guides the learner.
+ */
+const verifyLearningFocusUi = async (browser: Browser, baseUrl: string, {
+  linkedLearner = false, withSection = true,
+}: { linkedLearner?: boolean; withSection?: boolean } = {}) => {
   const assessmentId = 'trainer-course-plan-assessment'
   const foundationId = 'trainer-course-plan-foundation'
   const uncoveredId = 'trainer-course-plan-uncovered'
@@ -382,19 +386,21 @@ const verifyExamPreparationUi = async (browser: Browser, baseUrl: string, {
   const foundationTitle = 'Einheiten sicher umrechnen'
   const uncoveredTitle = 'Messunsicherheit beschreiben'
   const broadTitle = 'Allgemeiner Physikplan'
-  const examTitle = 'Klausur Mechanik'
+  // A focus without a name of its own is called "Lernfokus".
+  const focusTitle = withSection ? 'Vor der Klausur Mechanik' : 'Lernfokus'
+  const focusChip = 'Lernfokus gesetzt · kein Tages- oder Wochenziel'
   const today = localDateString()
   const deadline = addDays(today, 20)
-  const preparationSession: ClassSession = includeAdditional
-    ? { ...normalClassSession, students: [] }
-    : {
+  const focusSession: ClassSession = linkedLearner
+    ? {
         ...normalClassSession,
         rootLandscapeId: landscapeId,
         personalConfig: { [landscapeId]: { selected: true, filterId: 'LK' } },
         students: [{ id: studentId, name: 'Alex', accessMode: 'learner-id' }],
         source: 'existing-learner',
       }
-  const preparationPlanId = getTeacherCoursePlanStorageId(preparationSession)
+    : { ...normalClassSession, students: [] }
+  const focusPlanId = getTeacherCoursePlanStorageId(focusSession)
   const fixtureLandscape = {
     ...landscape,
     goals: [
@@ -421,39 +427,29 @@ const verifyExamPreparationUi = async (browser: Browser, baseUrl: string, {
       },
     ],
   }
-  const createdPlan = createTeacherCoursePlan({
-    classId: preparationPlanId,
+  const initialPlan = createTeacherCoursePlan({
+    classId: focusPlanId,
     createdOn: today,
     recordedAt: fixtureTime.toISOString(),
   })
-  assert(createdPlan, 'the preparation fixture starts with a valid plan')
-  let initialPlan = createdPlan
-  initialPlan.blocks = milestoneOnly ? [] : [{
+  assert(initialPlan, 'the learning-focus fixture starts with a valid plan')
+  initialPlan.blocks = withSection ? [{
     id: 'general-learning', kind: 'learning', goalId: rootGoalId, title: broadTitle,
     startDate: today, endDate: addDays(today, 13),
-  }]
+  }] : []
   const scopeIds = [firstGoalId, secondGoalId, foundationId, uncoveredId, assessmentId]
-  if (!includeAdditional) initialPlan.planningBaseline = {
+  if (linkedLearner) initialPlan.planningBaseline = {
     source: 'learner-planning-landscape-v1',
     curriculumId: landscapeId, landscapeId,
     scopeAtomicGoalIds: scopeIds, openAtomicGoalIds: scopeIds,
     totalAtomicGoalCount: scopeIds.length, masteredAtomicGoalCount: 0,
     capturedAt: fixtureTime.toISOString(),
   }
-  if (exhaustHistory) {
-    for (let index = 0; index < TEACHER_COURSE_PLAN_MAX_REVISION_HISTORY - 2; index += 1) {
-      const revision = reviseTeacherCoursePlan(initialPlan, {
-        changedOn: today, recordedAt: fixtureTime.toISOString(),
-      })
-      assert(revision, 'the storage-limit fixture starts from valid revisions')
-      initialPlan = revision
-    }
-  }
   const context = await browser.newContext({ locale: 'de-DE', timezoneId: 'Europe/Berlin' })
   try {
     await context.addInitScript((seed) => {
-      if (sessionStorage.getItem('skillpilot_preparation_ui_seeded')) return
-      sessionStorage.setItem('skillpilot_preparation_ui_seeded', '1')
+      if (sessionStorage.getItem('skillpilot_learning_focus_ui_seeded')) return
+      sessionStorage.setItem('skillpilot_learning_focus_ui_seeded', '1')
       localStorage.setItem('skillpilot_lang', 'de')
       localStorage.setItem('skillpilot_terms_accepted_version', seed.termsVersion)
       localStorage.setItem('skillpilot_role', 'trainer')
@@ -466,7 +462,7 @@ const verifyExamPreparationUi = async (browser: Browser, baseUrl: string, {
       }))
     }, {
       termsVersion: CURRENT_TERMS_VERSION,
-      session: preparationSession,
+      session: focusSession,
       plan: initialPlan,
     })
     const page = await context.newPage()
@@ -474,9 +470,10 @@ const verifyExamPreparationUi = async (browser: Browser, baseUrl: string, {
     const errors: string[] = []
     page.on('pageerror', (error) => errors.push(error.message))
     await installApi(page, [], { blocked: false, releases: [] }, fixtureLandscape)
+    const previewBodies: ActivateLearnerLearningPlansRequest[] = []
     const activationBodies: ActivateLearnerLearningPlansRequest[] = []
     let activeServerPlan: Record<string, unknown> | null = null
-    if (!includeAdditional) await page.route(`**/api/ui/learners/${studentId}**`, async (route) => {
+    if (linkedLearner) await page.route(`**/api/ui/learners/${studentId}**`, async (route) => {
       const request = route.request()
       const pathname = new URL(request.url()).pathname
       const json = async (body: unknown) => route.fulfill({
@@ -485,11 +482,10 @@ const verifyExamPreparationUi = async (browser: Browser, baseUrl: string, {
       })
       if (request.method() === 'GET' && pathname === `/api/ui/learners/${studentId}`) {
         await json({ skillpilotId: studentId, selectedCurriculum: landscapeId,
-          personalCurriculum: JSON.stringify(preparationSession.personalConfig) })
+          personalCurriculum: JSON.stringify(focusSession.personalConfig) })
       } else if (request.method() === 'GET' && pathname.endsWith('/planning-scope')) {
-        // A real planning-scope read always has a new timestamp. Replacing the
-        // plan's immutable capture would reject the revision instead of saving
-        // its preparation section.
+        // A real planning-scope read always has a new timestamp. It must not replace the
+        // capture the plan was made with.
         await json({ ...initialPlan.planningBaseline,
           capturedAt: new Date(fixtureTime.getTime() + 60_000).toISOString() })
       } else if (request.method() === 'GET' && pathname.endsWith('/learning-plans')) {
@@ -501,6 +497,7 @@ const verifyExamPreparationUi = async (browser: Browser, baseUrl: string, {
         else await route.fulfill({ status: 404, body: '' })
       } else if (request.method() === 'POST' && pathname.endsWith('/learning-plans/preview')) {
         const body = request.postDataJSON() as ActivateLearnerLearningPlansRequest
+        previewBodies.push(body)
         await json({ asOf: body.asOf,
           days: Array.from({ length: 7 }, (_, index) => {
             const date = addDays(body.asOf, index)
@@ -510,27 +507,25 @@ const verifyExamPreparationUi = async (browser: Browser, baseUrl: string, {
         const body = request.postDataJSON() as ActivateLearnerLearningPlansRequest
         activationBodies.push(body)
         assert(body.plans.length === 1 && body.plans[0]?.expectedRevision === 0,
-          'the selected-only plan activates the exact fresh learner-plan revision')
+          'the focus activates the exact fresh learner-plan revision')
         const plan = body.plans[0]!
         activeServerPlan = {
           planId: landscapeId, revision: 1, landscapeId, planLabel: plan.planLabel, stale: false,
           period: { startDate: today, endDate: deadline }, currentBlock: null, nextMilestone: null,
           buffer: { totalWorkdays: 0, remainingWorkdays: 0 }, nextEligibleGoal: null,
           continueReason: 'no-open-due-frontier-goal', canContinue: false, blocks: plan.blocks,
-          ...(milestoneOnly ? { learningScope: {
+          learningScope: {
             kind: 'exam', sourceBlockId: plan.blocks.find((block) => block.kind === 'milestone')!.id,
-            title: examTitle, goalIds: [firstGoalId, uncoveredId, assessmentId],
+            title: focusTitle, goalIds: [firstGoalId, uncoveredId, assessmentId],
             achievedGoalCount: 0, targetGoalCount: 3, needlePosition: 0,
-            schedulingState: 'unscheduled', progressText: 'Klausurvorbereitung: 0 von 3 Lernzielen',
-          } } : {}),
+            schedulingState: 'unscheduled', progressText: 'Lernfokus: 0 von 3 Lernzielen',
+          },
         }
         await json({ asOf: body.asOf, followLearningPlans: true, plans: [activeServerPlan],
-          selectedPlanId: milestoneOnly ? landscapeId : null,
-          selectedLandscapeId: milestoneOnly ? landscapeId : null,
-          focusGoalId: milestoneOnly ? firstGoalId : null,
-          activeGoalId: milestoneOnly ? firstGoalId : null, state: {} })
+          selectedPlanId: landscapeId, selectedLandscapeId: landscapeId,
+          focusGoalId: firstGoalId, activeGoalId: firstGoalId, state: {} })
       } else {
-        throw new Error(`Unexpected preparation request: ${request.method()} ${pathname}`)
+        throw new Error(`Unexpected learning-focus request: ${request.method()} ${pathname}`)
       }
     })
     const readPlan = () => page.evaluate((storageId) => {
@@ -538,10 +533,10 @@ const verifyExamPreparationUi = async (browser: Browser, baseUrl: string, {
         plansByClassId: Record<string, TeacherCoursePlan>
       }
       return store.plansByClassId[storageId]!
-    }, preparationPlanId)
+    }, focusPlanId)
     await page.goto(`${baseUrl}/scripts/fixtures/trainerCoursePlanUi.html`)
     await page.getByRole('heading', { name: 'Planung für Physik LK', exact: true }).waitFor()
-    if (!milestoneOnly) {
+    if (withSection) {
       const broadBlock = page.getByTestId('course-plan-block').filter({
         has: page.getByRole('heading', { name: broadTitle, exact: true }),
       })
@@ -564,148 +559,109 @@ const verifyExamPreparationUi = async (browser: Browser, baseUrl: string, {
         'the inactive section remains visible on the timeline')
     }
 
-    await page.getByRole('button', { name: 'Klausur planen', exact: true }).click()
+    assert(await page.getByRole('button', { name: 'Klausur planen', exact: true }).count() === 0,
+      'the exam entry is replaced by the learning focus')
+    await page.getByRole('button', { name: 'Lernfokus setzen', exact: true }).click()
     const form = page.getByRole('heading', { name: 'Neuen Planabschnitt anlegen', exact: true }).locator('..').locator('..')
+    const focusGoals = form.getByTestId('course-plan-focus-goals')
+    await focusGoals.getByText('Noch keine Lernziele ausgewählt. Ohne Auswahl ist dies ein reiner Termin.', { exact: true }).waitFor()
+    assert(await form.getByLabel('Termin', { exact: true }).inputValue() === addDays(today, 13),
+      'a new focus proposes the two weeks a new section proposes')
     const picker = form.getByTestId('course-plan-topic-picker')
+    await picker.getByRole('heading', { name: 'Lernziele auswählen', exact: true }).waitFor()
     await picker.getByRole('button', { name: 'Mechanik aufklappen', exact: true }).click()
+    // Goals of different sections: one of the cluster, one beside it, and a task.
     await picker.getByRole('checkbox', { name: 'Kräfte beschreiben auswählen', exact: true }).check()
     await picker.getByRole('checkbox', { name: `${uncoveredTitle} auswählen`, exact: true }).check()
     await picker.getByRole('checkbox', { name: `${assessmentTitle} auswählen`, exact: true }).check()
-    assert(await picker.getByRole('checkbox', { name: `${assessmentTitle} als Aufgabenpaket auswählen`, exact: true }).isChecked(),
-      'the assessment package has one consistent selection in the tree and task panel')
-    const coverage = picker.getByTestId('course-plan-task-coverage')
-    await coverage.getByRole('heading', { name: 'Aufgabenabdeckung', exact: true }).waitFor()
-    assert((await coverage.innerText()).includes(uncoveredTitle), 'coverage identifies selected material without a matching task')
-    assert((await coverage.innerText()).includes('Bewegungen auswerten'), 'coverage identifies extra material required by the selected task')
-    assert(!(await coverage.innerText()).includes(foundationTitle), 'task coverage does not pretend a transitive prerequisite is assessed')
-    await form.getByLabel(/^Bezeichnung/u).fill(examTitle)
-    await form.getByLabel('Fällig am', { exact: true }).fill(deadline)
-    const screenshots = process.env.SKILLPILOT_EXAM_PREPARATION_SCREENSHOTS
+    const matchingTasks = picker.getByTestId('course-plan-focus-tasks')
+    assert(await matchingTasks.getByRole('checkbox', { name: `${assessmentTitle} in den Lernfokus aufnehmen`, exact: true }).isChecked(),
+      'a task has one consistent selection in the tree and in the list of matching tasks')
+    assert(await picker.getByTestId('course-plan-task-coverage').count() === 0
+      && await picker.getByRole('heading', { name: 'Aufgabenabdeckung', exact: true }).count() === 0,
+      'the focus is the selection itself, without a comparison of selection and task coverage')
+    await focusGoals.getByText('2 Lernziele · 1 Aufgabe', { exact: true }).waitFor()
+    assert(!(await form.innerText()).includes('Klausur'), 'the focus form names no exam')
+    if (withSection) await form.getByLabel(/^Bezeichnung/u).fill(focusTitle)
+    await form.getByLabel('Termin', { exact: true }).fill(deadline)
+    const screenshots = process.env.SKILLPILOT_LEARNING_FOCUS_SCREENSHOTS
     if (screenshots) await mkdir(screenshots, { recursive: true })
     for (const width of [1280, 390]) {
       await page.setViewportSize({ width, height: 900 })
       assert(await picker.evaluate((element) => element.scrollWidth <= element.clientWidth),
-        `assessment coverage fits the ${width}px viewport`)
+        `the focus selection fits the ${width}px viewport`)
       if (screenshots) {
-        await coverage.scrollIntoViewIfNeeded()
-        await page.screenshot({ path: `${screenshots}/coverage-${width}.png`, fullPage: true })
+        await matchingTasks.scrollIntoViewIfNeeded()
+        await page.screenshot({ path: `${screenshots}/focus-selection-${width}.png`, fullPage: true })
       }
     }
+    await page.setViewportSize({ width: 1280, height: 720 })
     await form.getByRole('button', { name: 'Abschnitt speichern', exact: true }).click()
-    const examBlock = page.getByTestId('course-plan-block').filter({
-      has: page.getByRole('heading', { name: examTitle, exact: true }),
+    const focusBlock = page.getByTestId('course-plan-block').filter({
+      has: page.getByRole('heading', { name: focusTitle, exact: true }),
     })
-    const beforePreview = await readPlan()
-    const savedExam = beforePreview.blocks.find((block) => block.title === examTitle)
-    assert(savedExam?.kind === 'milestone' && savedExam.goalIds?.includes(assessmentId),
-      'the selected task is retained with the exam scope')
-    if (milestoneOnly) {
-      assert(beforePreview.blocks.length === 1 && beforePreview.blocks[0]?.kind === 'milestone',
-        'the exam-only regression has no dated or paused learning section')
-      const sharedPlanning = page.getByTestId('trainer-learning-plan-activation')
-      await sharedPlanning.getByText('Bereit zur Aktivierung', { exact: true }).waitFor()
-      await sharedPlanning.getByText('Klausurstoff ausgewählt · Zeitplanung offen', { exact: true }).waitFor()
-      await openPlanActions(page)
-      const publishSubject = page.getByRole('button', { name: 'Nur dieses Fach aktualisieren', exact: true })
-      assert(!(await publishSubject.isDisabled()), 'a selected exam scope also enables explicit subject publication')
-      await publishSubject.click()
-      const publication = page.getByTestId('course-plan-publication-confirmation')
-      await publication.getByText('Klausurstoff ausgewählt · Zeitplanung offen').waitFor()
-      assert(activationBodies.length === 0, 'opening subject publication does not activate exam topics')
-      await publication.getByRole('button', { name: 'Abbrechen', exact: true }).click()
-      await sharedPlanning.getByRole('button', { name: 'Für Schüler aktivieren', exact: true }).click()
-      const confirmation = page.getByTestId('trainer-learning-plan-activation-confirmation')
-      await confirmation.waitFor()
-      assert(activationBodies.length === 0, 'an exam-only preview never publishes automatically')
-      await confirmation.getByRole('button', { name: 'Planung jetzt übernehmen', exact: true }).click()
-      await sharedPlanning.getByText('1 Fachplan ist wirksam. Ein zulässiges Lernziel ist ausgewählt.', { exact: true }).waitFor()
-      assert(activationBodies.length === 1, 'the selected exam scope activates exactly once after confirmation')
-      assertJsonEqual(activationBodies[0]!.plans[0]!.blocks, [savedExam],
-        'activation transfers the selected topics and tasks without manufacturing a preparation section')
-      assertJsonEqual(await readPlan(), beforePreview, 'activation does not change the local exam-only plan')
-      await page.goto(`${baseUrl}/scripts/fixtures/trainerCoursePlanUi.html`)
-      await sharedPlanning.getByRole('button', { name: 'Aktiv für den Schüler', exact: true }).waitFor()
-      await sharedPlanning.getByText('Klausurstoff ausgewählt · Zeitplanung offen', { exact: true }).waitFor()
-      assert(activationBodies.length === 1, 'reading an active exam-only plan does not activate it again')
-      assert(errors.length === 0, `exam-only activation browser errors:\n${errors.join('\n')}`)
+    await focusBlock.waitFor()
+    const savedPlan = await readPlan()
+    const savedFocus = savedPlan.blocks.find((block) => block.kind === 'milestone')
+    assert(savedFocus?.kind === 'milestone' && savedFocus.title === focusTitle && savedFocus.date === deadline,
+      'the focus is saved with its name and date')
+    assertJsonEqual([...(savedFocus.goalIds ?? [])].sort(), [firstGoalId, uncoveredId, assessmentId].sort(),
+      'the focus holds exactly the selected learning goals and the selected task')
+    assert(savedPlan.blocks.length === (withSection ? 2 : 1), 'setting a focus adds no learning section')
+    const focusCard = await focusBlock.innerText()
+    assert(focusCard.includes('Lernfokus ·') && focusCard.includes('2 Lernziele · 1 Aufgabe'),
+      'the plan card names the learning focus and counts its goals and tasks')
+    const timelineText = await page.getByTestId('course-plan-timeline').innerText()
+    assert(timelineText.includes('· Lernfokus ·') && !timelineText.includes('Meilenstein'),
+      'the timeline names the learning focus')
+    assert(await focusBlock.getByRole('button', { name: 'Vorbereitung vervollständigen', exact: true }).count() === 0
+      && await page.getByTestId('course-plan-preparation-preview').count() === 0,
+      'a focus needs no completed preparation')
+    if (screenshots) await page.screenshot({ path: `${screenshots}/focus-plan-${withSection ? 'beside-section' : 'only'}.png`, fullPage: true })
+    if (!linkedLearner) {
+      assert(errors.length === 0, `learning-focus browser errors:\n${errors.join('\n')}`)
       return
     }
-    await examBlock.getByRole('button', { name: 'Vorbereitung vervollständigen', exact: true }).click()
-    const preview = page.getByTestId('course-plan-preparation-preview')
-    await preview.waitFor()
-    assertJsonEqual(await readPlan(), beforePreview, 'opening preparation is a read-only preview')
-    assert(await preview.getByLabel('Vorbereitung bis', { exact: true }).inputValue() === addDays(deadline, -1),
-      'the proposed preparation ends before the exam')
-    assert((await preview.innerText()).includes('Kräfte beschreiben'),
-      'an inactive general plan does not falsely cover the preparation')
-    assert((await preview.innerText()).includes(foundationTitle),
-      'preparation exposes additional foundations separately from task coverage')
-    const acknowledge = preview.getByRole('checkbox', { name: 'Zusätzliche Themen und Grundlagen übernehmen', exact: true })
-    const apply = preview.getByRole('button', { name: 'Vorbereitung übernehmen', exact: true })
-    assert(!(await acknowledge.isChecked()), 'additional topics and foundations are optional and initially unselected')
-    assert(!(await apply.isDisabled()), 'the selected preparation remains usable without accepting additional topics')
-    if (includeAdditional) await acknowledge.check()
-    for (const width of [1280, 390]) {
-      await page.setViewportSize({ width, height: 900 })
-      assert(await preview.evaluate((element) => element.scrollWidth <= element.clientWidth),
-        `preparation preview fits the ${width}px viewport`)
-      if (screenshots) {
-        await preview.scrollIntoViewIfNeeded()
-        await page.screenshot({ path: `${screenshots}/${includeAdditional ? 'preparation' : 'selected-only-preparation'}-${width}.png`, fullPage: true })
-      }
+
+    // The focus alone, or the focus beside a paused section, can be applied to the learner.
+    const sharedPlanning = page.getByTestId('trainer-learning-plan-activation')
+    await sharedPlanning.getByText('Bereit zur Aktivierung', { exact: true }).waitFor()
+    await sharedPlanning.getByText(focusChip, { exact: true }).waitFor()
+    await openPlanActions(page)
+    const publishSubject = page.getByRole('button', { name: 'Nur dieses Fach aktualisieren', exact: true })
+    assert(!(await publishSubject.isDisabled()), 'a focus also enables explicit subject publication')
+    await publishSubject.click()
+    const publication = page.getByTestId('course-plan-publication-confirmation')
+    await publication.getByText(focusChip).waitFor()
+    assert(activationBodies.length === 0, 'opening subject publication does not activate the focus')
+    await publication.getByRole('button', { name: 'Abbrechen', exact: true }).click()
+    await sharedPlanning.getByRole('button', { name: 'Für Schüler aktivieren', exact: true }).click()
+    const confirmation = page.getByTestId('trainer-learning-plan-activation-confirmation')
+    await confirmation.waitFor()
+    assert(previewBodies.length === 1, 'the plan is checked once before the confirmation')
+    assertJsonEqual(previewBodies[0]!.plans[0]!.blocks.find((block) => block.kind === 'milestone'), savedFocus,
+      'the check before the confirmation reads the focus as it was saved')
+    assert(activationBodies.length === 0, 'the check before the confirmation never applies the focus')
+    await confirmation.getByRole('button', { name: 'Planung jetzt übernehmen', exact: true }).click()
+    await sharedPlanning.getByText('1 Fachplan ist wirksam. Ein zulässiges Lernziel ist ausgewählt.', { exact: true }).waitFor()
+    assert(activationBodies.length === 1, 'the focus is applied exactly once after confirmation')
+    const learnerBlocks = activationBodies[0]!.plans[0]!.blocks
+    assertJsonEqual(learnerBlocks.find((block) => block.kind === 'milestone'), savedFocus,
+      'the learner gets exactly the selected goals and task')
+    if (withSection) {
+      assert(learnerBlocks.length === 2
+        && learnerBlocks.every((block) => block.kind !== 'learning' || block.active === false),
+        'the paused general section stays paused beside the focus and no section is manufactured')
+    } else {
+      assert(learnerBlocks.length === 1, 'a focus is a plan on its own, without any learning section')
     }
-    await apply.click()
-    if (exhaustHistory) {
-      await preview.getByRole('alert').filter({ hasText: 'Es wurde kein Lernabschnitt hinzugefügt.' }).waitFor()
-      assertJsonEqual(await readPlan(), beforePreview,
-        'a rejected preparation save keeps the stored plan and never pretends to add a learning section')
-      assert(activationBodies.length === 0, 'a failed local save does not activate a learner plan')
-      assert(errors.length === 0, `failed preparation save browser errors:\n${errors.join('\n')}`)
-      return
-    }
-    await preview.waitFor({ state: 'detached' })
-    if (!includeAdditional) await page.getByTestId('course-plan-save-status')
-      .getByText(/Für den Schüler gilt er erst nach „Änderungen übernehmen“ oder „Für Schüler aktivieren“/u).waitFor()
-    const preparedPlan = await readPlan()
-    assertJsonEqual(preparedPlan.planningBaseline, initialPlan.planningBaseline,
-      'adding preparation preserves the established planning capture and its open-goal population')
-    const preparation = preparedPlan.blocks.find((block) => block.title === `Vorbereitung: ${examTitle}`)
-    assert(preparation?.kind === 'learning' && preparation.active !== false,
-      'acceptance creates an active learning section')
-    assert(preparation.endDate === addDays(deadline, -1), 'the saved preparation ends before the exam')
-    assertJsonEqual([...(preparation.goalIds ?? [])].sort(),
-      (includeAdditional
-        ? [firstGoalId, secondGoalId, uncoveredId, foundationId, assessmentId]
-        : [firstGoalId, uncoveredId, assessmentId]).sort(),
-      'the saved preparation respects whether additional topics and foundations were explicitly selected')
-    assertJsonEqual(preparedPlan.blocks.find((block) => block.id === savedExam.id), savedExam,
-      'preparation does not widen or rewrite the explicit exam selection')
-    assert(preparedPlan.blocks.find((block) => block.id === 'general-learning')?.active === false,
-      'creating preparation does not reactivate the general plan')
+    assert(!JSON.stringify(activationBodies).includes('"mastery"'), 'applying a focus does not manufacture learner mastery')
+    assertJsonEqual(await readPlan(), savedPlan, 'applying the focus does not change the local plan')
     await page.goto(`${baseUrl}/scripts/fixtures/trainerCoursePlanUi.html`)
-    await page.getByRole('heading', { name: `Vorbereitung: ${examTitle}`, exact: true }).waitFor()
-    assertJsonEqual(await readPlan(), preparedPlan, 'the completed preparation survives reload without rewriting the plan')
-    if (!includeAdditional) {
-      const sharedPlanning = page.getByTestId('trainer-learning-plan-activation')
-      await sharedPlanning.getByText('Bereit zur Aktivierung', { exact: true }).waitFor()
-      const activate = sharedPlanning.getByRole('button', { name: 'Für Schüler aktivieren', exact: true })
-      assert(!(await activate.isDisabled()), 'the selected-only preparation enables activation for a linked learner')
-      await activate.click()
-      const confirmation = page.getByTestId('trainer-learning-plan-activation-confirmation')
-      await confirmation.waitFor()
-      assert(activationBodies.length === 0, 'the activation preview does not publish the learner plan')
-      await confirmation.getByRole('button', { name: 'Planung jetzt übernehmen', exact: true }).click()
-      await sharedPlanning.getByText('1 Fachplan ist wirksam. Aktuell ist kein startbares Planziel verfügbar.', { exact: true }).waitFor()
-      assert(activationBodies.length === 1, 'explicit confirmation activates the selected-only preparation exactly once')
-      const learnerBlocks = activationBodies[0]!.plans[0]!.blocks
-      const activeLearning = learnerBlocks.flatMap((block) => block.kind === 'learning' && block.active !== false ? [block] : [])
-      assert(activeLearning.length === 1, 'the paused general plan is not reactivated by shared activation')
-      assertJsonEqual([...(activeLearning[0]!.atomicGoalIds ?? [])].sort(),
-        [firstGoalId, uncoveredId, assessmentId].sort(),
-        'activation sends only selected topics and the selected task, without suggested topics or foundations')
-      assert(!JSON.stringify(activationBodies).includes('"mastery"'), 'activation does not manufacture learner mastery')
-    }
-    assert(errors.length === 0, `exam preparation browser errors:\n${errors.join('\n')}`)
+    await sharedPlanning.getByRole('button', { name: 'Aktiv für den Schüler', exact: true }).waitFor()
+    await sharedPlanning.getByText(focusChip, { exact: true }).waitFor()
+    assert(activationBodies.length === 1, 'reading an active focus does not apply it again')
+    assert(errors.length === 0, `learning-focus activation browser errors:\n${errors.join('\n')}`)
   } finally {
     await context.close()
   }
@@ -915,9 +871,9 @@ try {
   assert(await learningTopicTree.locator(`[data-topic-goal-id="${clusterGoalId}"]`).count() === 1
     && await learningTopicTree.getByRole('checkbox', { name: 'Mechanik auswählen', exact: true }).isChecked(),
     'the projected cluster is offered for planning and shown as the selected topic')
-  assert(await learningTopicTree.getByTestId('course-plan-task-coverage').count() === 0
+  assert(await learningTopicTree.getByTestId('course-plan-focus-tasks').count() === 0
     && await learningTopicTree.getByRole('heading', { name: 'Passende Aufgaben', exact: true }).count() === 0,
-    'a learning section chooses topics without the exam task comparison')
+    'a learning section chooses topics without the tasks a learning focus offers')
   await learningTopic.getByRole('button', { name: 'Themenauswahl schließen', exact: true }).click()
   assert(
     await page.getByTestId('course-plan-save-status').getByText('Nicht gespeicherte Änderungen', { exact: true }).count() === 1,
@@ -1022,12 +978,12 @@ try {
   await editForm.getByRole('button', { name: 'Abbrechen', exact: true }).click()
   await page.setViewportSize({ width: 1280, height: 720 })
 
-  await page.getByRole('button', { name: 'Klausur planen', exact: true }).click()
+  await page.getByRole('button', { name: 'Lernfokus setzen', exact: true }).click()
   const milestoneFormHeading = page.getByRole('heading', { name: 'Neuen Planabschnitt anlegen', exact: true })
   await milestoneFormHeading.waitFor()
   const milestoneForm = milestoneFormHeading.locator('..').locator('..')
   assert(await milestoneForm.getByRole('combobox').first().inputValue() === 'milestone',
-    'the exam entry opens a dated milestone directly')
+    'the focus entry opens the focus form directly')
   const topicPicker = milestoneForm.getByTestId('course-plan-topic-picker')
   await topicPicker.getByRole('checkbox', { name: 'Mechanik auswählen', exact: true }).check()
   await topicPicker.getByRole('button', { name: 'Mechanik aufklappen', exact: true }).click()
@@ -1042,16 +998,16 @@ try {
     'search does not clear a selected topic outside the visible results')
   await topicPicker.getByRole('searchbox', { name: 'Themen durchsuchen', exact: true }).fill('')
   await milestoneForm.getByLabel(/^Bezeichnung/u).fill('Mechanik-Aufgaben sicher bearbeiten')
-  await milestoneForm.getByLabel('Fällig am', { exact: true }).fill(addDays(today, 20))
-  const examScreenshotDir = process.env.SKILLPILOT_EXAM_PLAN_SCREENSHOTS
-  if (examScreenshotDir) await mkdir(examScreenshotDir, { recursive: true })
+  await milestoneForm.getByLabel('Termin', { exact: true }).fill(addDays(today, 20))
+  const focusScreenshotDir = process.env.SKILLPILOT_LEARNING_FOCUS_SCREENSHOTS
+  if (focusScreenshotDir) await mkdir(focusScreenshotDir, { recursive: true })
   for (const width of [1280, 390]) {
     await page.setViewportSize({ width, height: 900 })
     assert(await topicPicker.evaluate((element) => element.scrollWidth <= element.clientWidth),
       `topic picker fits the ${width}px viewport without horizontal overflow`)
-    if (examScreenshotDir) {
+    if (focusScreenshotDir) {
       await topicPicker.scrollIntoViewIfNeeded()
-      await page.screenshot({ path: `${examScreenshotDir}/topic-picker-${width}.png`, fullPage: true })
+      await page.screenshot({ path: `${focusScreenshotDir}/topic-picker-${width}.png`, fullPage: true })
     }
   }
   await page.setViewportSize({ width: 1280, height: 720 })
@@ -1062,13 +1018,13 @@ try {
   })
   await milestoneBlock.getByRole('button', { name: 'Bearbeiten', exact: true }).click()
   const savedMilestoneForm = page.getByRole('heading', { name: 'Planabschnitt bearbeiten', exact: true }).locator('..').locator('..')
-  await savedMilestoneForm.getByRole('button', { name: 'Klausurstoff auswählen', exact: true }).click()
+  await savedMilestoneForm.getByRole('button', { name: 'Lernziele auswählen', exact: true }).click()
   const savedPicker = savedMilestoneForm.getByTestId('course-plan-topic-picker')
   assert(await savedPicker.getByRole('button', { name: 'Kräfte beschreiben entfernen', exact: true }).count() === 1
     && await savedPicker.getByRole('button', { name: 'Bewegungen auswerten entfernen', exact: true }).count() === 1,
   'a saved milestone retains both selected topics')
-  assert(await savedMilestoneForm.getByLabel('Fällig am', { exact: true }).inputValue() === addDays(today, 20),
-    'the saved milestone retains its explicit due date')
+  assert(await savedMilestoneForm.getByLabel('Termin', { exact: true }).inputValue() === addDays(today, 20),
+    'the saved focus retains its explicit date')
   await savedMilestoneForm.getByRole('button', { name: 'Abbrechen', exact: true }).click()
 
   await page.getByRole('button', { name: 'Abschnitt hinzufügen', exact: true }).click()
@@ -1867,21 +1823,21 @@ try {
   assertJsonEqual(resavedPlan.blocks, historicalPlan.blocks, 'resaving keeps the existing clusters and dates')
   assertJsonEqual(resavedPlan.planningBaseline, historicalPlan.planningBaseline, 'resaving retains the historical planning capture')
   assert(learnerPlanWrites.length === 1, 'reading and locally resaving after an update never republishes the learner plan')
-  await personalizedPage.getByRole('button', { name: 'Klausur planen', exact: true }).click()
-  const projectedExamForm = personalizedPage.getByRole('heading', { name: 'Neuen Planabschnitt anlegen', exact: true })
+  await personalizedPage.getByRole('button', { name: 'Lernfokus setzen', exact: true }).click()
+  const projectedFocusForm = personalizedPage.getByRole('heading', { name: 'Neuen Planabschnitt anlegen', exact: true })
     .locator('..').locator('..')
-  const projectedPicker = projectedExamForm.getByTestId('course-plan-topic-picker')
+  const projectedPicker = projectedFocusForm.getByTestId('course-plan-topic-picker')
   await projectedPicker.getByRole('searchbox', { name: 'Themen durchsuchen', exact: true }).fill('Sekundarstufe II')
   await projectedPicker.getByRole('checkbox', { name: 'Sekundarstufe II (GK + LK) auswählen', exact: true }).check()
-  await projectedExamForm.getByLabel(/^Bezeichnung/u).fill('Klausur im ausgewählten Kurs')
-  await projectedExamForm.getByRole('button', { name: 'Abschnitt speichern', exact: true }).click()
-  await projectedExamForm.waitFor({ state: 'detached' })
-  const savedExam = (await readPersonalizedPlan()).blocks.find((block) => block.title === 'Klausur im ausgewählten Kurs')
-  assert(savedExam?.kind === 'milestone' && Boolean(savedExam.goalIds?.length),
-    'the personal curriculum exam stores selected topic roots')
-  assert(savedExam.goalIds?.every((id) => !id.startsWith('composition:') && id !== prerequisiteOnlyGoalId),
+  await projectedFocusForm.getByLabel(/^Bezeichnung/u).fill('Fokus im ausgewählten Kurs')
+  await projectedFocusForm.getByRole('button', { name: 'Abschnitt speichern', exact: true }).click()
+  await projectedFocusForm.waitFor({ state: 'detached' })
+  const projectedFocus = (await readPersonalizedPlan()).blocks.find((block) => block.title === 'Fokus im ausgewählten Kurs')
+  assert(projectedFocus?.kind === 'milestone' && Boolean(projectedFocus.goalIds?.length),
+    'the learning focus of a personal curriculum stores selected topic roots')
+  assert(projectedFocus.goalIds?.every((id) => !id.startsWith('composition:') && id !== prerequisiteOnlyGoalId),
     'synthetic program containers become canonical roots and prerequisite-only goals stay excluded')
-  assert(learnerPlanWrites.length === 1, 'saving exam topics locally does not publish a learner plan')
+  assert(learnerPlanWrites.length === 1, 'saving a learning focus locally does not publish a learner plan')
 
   // A device without a draft shows the plan the learner already has, and changing the plan starts
   // from that plan instead of from an empty one beside it.
@@ -1979,10 +1935,9 @@ try {
   )
   assertJsonEqual(unexpectedLearnerWrites, [], 'planning UI navigation never invokes unrelated learner writes')
   await personalizedContext.close()
-  await verifyExamPreparationUi(browser, server.baseUrl)
-  await verifyExamPreparationUi(browser, server.baseUrl, { includeAdditional: false })
-  await verifyExamPreparationUi(browser, server.baseUrl, { includeAdditional: false, exhaustHistory: true })
-  await verifyExamPreparationUi(browser, server.baseUrl, { includeAdditional: false, milestoneOnly: true })
+  await verifyLearningFocusUi(browser, server.baseUrl)
+  await verifyLearningFocusUi(browser, server.baseUrl, { linkedLearner: true })
+  await verifyLearningFocusUi(browser, server.baseUrl, { linkedLearner: true, withSection: false })
   console.log('Trainer course-plan UI regression test passed.')
 } finally {
   await browser?.close()
