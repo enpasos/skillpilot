@@ -123,10 +123,17 @@ longer refused for them).
 decided by Claude under the Product Owner's blanket approval and reported to
 him; reworked the same day after the independent review).** An understanding
 goal is an atomic goal of kind ordinary or orientation, a task one of kind
-assessment. A task examines the understanding goals among the atomic goals it
+assessment. A task examines the ordinary goals among the atomic goals it
 requires directly (its own and its catalog ancestors' requires, a required
 cluster with its atoms) that are regular targets of a unit in the learner's
-tree; preparations, memory goals and other tasks do not count. In a merged
+tree; orientation goals, preparations, memory goals and other tasks do not
+count. An orientation goal opens a unit and is confirmed, not assessed
+(correction of the same day): 27 Mathematics tasks, the Abitur proposal tasks
+A1 to D1, named only the subject's opening and would have moved to the end of
+the Einführungsphase (in Hamburg into Q1/Q2, in the two national course views
+into the analysis basics); they now examine nothing and stay in their Abitur
+section in all 24 views that hold them (Hesse, Berlin, Brandenburg, Hamburg
+and the national views). In a merged
 Grundkurs and Leistungskurs pair a goal that is a regular target in one
 profile is regular, as the backend's merger decides. A task whose section
 holds an understanding goal (its own or below it) stays. Otherwise its unit is

@@ -24,10 +24,13 @@ import java.util.function.Predicate;
  * <p>An <em>understanding goal</em> is an atomic target of kind ordinary or orientation, a <em>task</em> an atomic
  * target of kind assessment, by the shared completion type semantics ({@link CompletionProfileCompiler#isAssessment},
  * {@link CompletionProfileCompiler#isMemory}, {@link CompletionProfileCompiler#isOrientation}, in that order, as the
- * app's {@code UnitGraph.kind}). What a task <em>examines</em> are the understanding goals among its direct atomic
+ * app's {@code UnitGraph.kind}). What a task <em>examines</em> are the goals of kind ordinary among its direct atomic
  * prerequisites (its own and inherited {@code requires}, a required cluster expanded to its atoms, as
  * {@code CompletionProfileCompiler.PrerequisiteTopology#directPrerequisites} and {@code UnitGraph.directAtomicRequires}
- * read them) that are targets of a section of the tree. Preparations, memory decks and other tasks do not count. The
+ * read them) that are targets of a section of the tree. Orientation goals, preparations, memory decks and other tasks
+ * do not count: an orientation goal opens a unit and is confirmed, not assessed (correction of the same day; 27
+ * Mathematics tasks, the Abitur proposal tasks A1 to D1, named only the subject's opening and would have moved to the
+ * end of the Einführungsphase). The
  * rule reads the occurrences the learner's tree shows: the atoms under a goal entry of a cluster belong to the section
  * that holds the entry, and a goal an elective extension shares with another place is one occurrence.
  *
@@ -41,7 +44,7 @@ import java.util.function.Predicate;
  *       learning material binds or that a {@code learningUnit} declaration names takes no moved task: its cut and its
  *       opening gate are reviewed, so the rule passes over it to the next common section above (decisions of
  *       3 December 2026, the same in the app).</li>
- *   <li>A task that examines no understanding goal of the tree stays, and so does one whose examined goals share no
+ *   <li>A task that examines no ordinary goal of the tree stays, and so does one whose examined goals share no
  *       section that takes moved tasks.</li>
  *   <li>No section leaves the backend's tree (decision R1): a section the rule leaves without a goal stays a section
  *       without targets, like those the views already have, so every stored reference keeps resolving. That the Cockpit
@@ -72,7 +75,7 @@ public final class TaskUnitPlacement {
         CLOSES_UNIT_ABOVE,
         /** Rule 2: it moves to the end of the unit of what it examines. */
         MOVES,
-        /** Rule 3: it examines no understanding goal of the tree. */
+        /** Rule 3: it examines no ordinary goal of the tree. */
         STAYS_NO_EXAMINED_GOAL,
         /** The goals it examines share no section that takes moved tasks. */
         STAYS_NO_COMMON_UNIT
@@ -212,6 +215,11 @@ public final class TaskUnitPlacement {
         return kind == Kind.ORDINARY || kind == Kind.ORIENTATION;
     }
 
+    /** What a task examines: an ordinary goal. An orientation goal opens a unit and is confirmed, not assessed. */
+    private static boolean examinable(Kind kind) {
+        return kind == Kind.ORDINARY;
+    }
+
     /**
      * Applies the rule to one tree.
      *
@@ -247,7 +255,7 @@ public final class TaskUnitPlacement {
             List<List<String>> chains = new ArrayList<>();
             for (String required : catalog.directAtomicRequires(task)) {
                 String place = sectionOf.get(required);
-                if (place != null && understanding(catalog.kind(required))) chains.add(tree.chain(place));
+                if (place != null && examinable(catalog.kind(required))) chains.add(tree.chain(place));
             }
             if (chains.isEmpty()) {
                 placements.add(new Placement(task, section, Outcome.STAYS_NO_EXAMINED_GOAL, null));

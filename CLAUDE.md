@@ -406,10 +406,13 @@ decision at the top of `AGENTS.md` and §2.4.
 **A task belongs to the unit of what it examines (3 December 2026, decided by
 Claude under the Product Owner's blanket approval and reported to him;
 reworked the same day after the independent review).** A task examines the
-ordinary and orientation goals among its direct atomic requires that are
-regular targets of a unit in the learner's tree (preparations, memory goals
-and other tasks do not count; in a merged GK/LK pair a goal regular in one
-profile is regular). It stays when its section holds such a goal; otherwise
+ordinary goals among its direct atomic requires that are regular targets of a
+unit in the learner's tree (orientation goals, preparations, memory goals and
+other tasks do not count; in a merged GK/LK pair a goal regular in one profile
+is regular). An orientation goal opens a unit and is confirmed, not assessed:
+27 Mathematics tasks named only the subject's opening and would have moved to
+the end of the Einführungsphase (correction of the same day). It stays when
+its section holds an ordinary or orientation goal; otherwise
 its unit is the lowest section holding every examined goal: above the task's
 section the task stays and closes that unit ("Abiturprüfung"), otherwise it
 moves to the end of that unit, several moved tasks in the order the learner's
