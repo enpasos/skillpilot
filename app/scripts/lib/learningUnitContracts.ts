@@ -441,10 +441,15 @@ export function deriveLearningUnits(landscapes: UnitGraphLandscape[], options: D
         if (Array.isArray(declared) && declared.length > 0 && declared.every(hasText)) units.get(id)!.after = [...declared]
         else report('LU-ORDER', `Learning unit ${id}: after is a non-empty list of the IDs of sibling units`, { unitId: id })
       }
+      // A unit projected from a view is a section (3 December 2026): its id, English label, promise and revision
+      // are checked by the view rules, as an error where a learningUnit object declares them and as a measured
+      // level 3 finding where the section carries none.
       const problems = [
-        ...(slug.test(id) ? [] : ['id is not a lowercase slug']),
-        ...['label', 'labelEn', 'promise', 'promiseEn'].filter((field) => !hasText(unit[field])).map((field) => `${field} is missing`),
-        ...(typeof unit.revision === 'string' && revision.test(unit.revision) ? [] : ['revision is not YYYY-MM-DD-vN']),
+        ...(options.viewProjection ? [] : [
+          ...(slug.test(id) ? [] : ['id is not a lowercase slug']),
+          ...['label', 'labelEn', 'promise', 'promiseEn'].filter((field) => !hasText(unit[field])).map((field) => `${field} is missing`),
+          ...(typeof unit.revision === 'string' && revision.test(unit.revision) ? [] : ['revision is not YYYY-MM-DD-vN']),
+        ]),
         ...Object.keys(unit).filter((field) => !unitFields.has(field)).map((field) => `field ${field} is not part of the contract`),
       ]
       for (const problem of problems) report('LU-UNIT', `Learning unit ${id}: ${problem}`, { unitId: id })

@@ -20,7 +20,8 @@ import {
   collectCanonicalMathSek1AssessmentCollectionFindings,
 } from './lib/canonicalMathSek1ReviewedExamRoutes'
 import { validateCatalogCompositionViewExtensions } from './lib/catalogCompositionViewExtensions'
-import { collectViewLearningUnitFindings } from './lib/viewLearningUnitRules'
+import { collectViewLearningUnitFindings, summarizeViewLearningUnitFindings } from './lib/viewLearningUnitRules'
+import { readUnitMapMaterials } from './lib/unitLearningMaterialCatalog'
 
 interface CompositionViewValidationFinding extends CompositionViewFinding {
   viewId: string
@@ -986,14 +987,28 @@ for (const viewPath of compositionViewFiles) {
   }
 }
 
-// Learning units declared on structure nodes (view format 1.4): rules 1 to 4 and the coverage statement.
-collectViewLearningUnitFindings({
+// Learning units: every section of a view that holds a regular target is one (3 December 2026). Level 1
+// (a target under two units, a malformed declaration or coverage statement) is an error; levels 2 and 3
+// are measured and only counted here (the full report: validate:learning-units).
+const viewUnitFindings = collectViewLearningUnitFindings({
   views: compositionViewFiles.flatMap((viewPath) => {
     try { return [{ path: viewPath, view: JSON.parse(readFileSync(viewPath, 'utf8')) as Record<string, unknown> }] } catch { return [] }
   }),
   canonicalPath: (landscapeId) => canonicalByLandscapeId.get(landscapeId)?.path,
   semanticKind: (landscapeId, goalId) => semanticKindsByLandscapeId.get(landscapeId)?.get(goalId),
-}).forEach((finding) => findings.push(finding))
+  materials: readUnitMapMaterials(resolve(repoRoot, 'curricula')),
+})
+viewUnitFindings.filter((finding) => finding.level === 1).forEach((finding) =>
+  findings.push({
+    code: finding.code,
+    severity: 'error',
+    message: finding.message,
+    viewId: finding.viewId,
+    viewPath: finding.viewPath,
+    landscapeId: finding.landscapeId,
+    ...('goalId' in finding ? { goalId: finding.goalId } : {}),
+  }))
+console.log(`Learning units of the views, measured findings (levels 2 and 3, not errors): ${summarizeViewLearningUnitFindings(viewUnitFindings)}`)
 
 const canonicalMathViews = normalizedViews.filter((view) => view.landscapeId === CANONICAL_DE_MATH_ID)
 const canonicalMathViewsByScopeKey = new Map<string, typeof canonicalMathViews>()

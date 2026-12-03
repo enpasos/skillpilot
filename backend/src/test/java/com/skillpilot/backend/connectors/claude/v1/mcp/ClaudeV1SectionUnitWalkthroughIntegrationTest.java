@@ -1,0 +1,513 @@
+package com.skillpilot.backend.connectors.claude.v1.mcp;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.skillpilot.backend.connectors.claude.v1.ClaudeV1Contract;
+import com.skillpilot.backend.connectors.claude.v1.ClaudeV1TestProperties;
+import com.skillpilot.backend.connectors.claude.v1.session.ClaudeV1LearningSessionService;
+import com.skillpilot.backend.connectors.claude.v1.web.ClaudeV1CoachStartRequest;
+import com.skillpilot.backend.domain.Learner;
+import com.skillpilot.backend.domain.Mastery;
+import com.skillpilot.backend.domain.PlannedGoal;
+import com.skillpilot.backend.landscape.LearningGoal;
+import com.skillpilot.backend.repository.LearnerRepository;
+import com.skillpilot.backend.repository.MasteryRepository;
+import com.skillpilot.backend.repository.PlannedGoalRepository;
+import com.skillpilot.backend.service.LearnerService;
+import io.modelcontextprotocol.common.McpTransportContext;
+import io.modelcontextprotocol.spec.McpSchema;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
+import java.util.List;
+import java.util.Map;
+import java.util.Set;
+import java.util.UUID;
+import java.util.stream.Stream;
+import java.util.stream.StreamSupport;
+import org.junit.jupiter.api.AfterEach;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.Arguments;
+import org.junit.jupiter.params.provider.MethodSource;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.util.ReflectionTestUtils;
+
+/**
+ * Walkthroughs in coach chat on the real catalog for the rule of 3 December 2026 (every section of a view is a learning
+ * unit of the view's course), with AutoPilot off and on. A learner who has passed everything outside one section, except
+ * what builds on it, learns that section in chat only. Where the published navigation options lead to the section the
+ * coach focuses it with them; elsewhere the learner simply asks to continue. A section whose learning material binds an
+ * opening (a child of the Hessian Physics unit E.2) starts at that opening; a section without one (Mathematics Q1 in
+ * Berlin, the Bavarian Chemistry Sek I section, a Bavarian Physics section, a Bavarian cross-stage Mathematics section)
+ * offers its goals at once: nothing waits for an opening. A merged Grundkurs and Leistungskurs learner and a cross-stage
+ * learner are among them. The focus stays the section's own id, {@code composition:<view>:structure:<node>}.
+ */
+@SpringBootTest(properties = {
+        "spring.datasource.url=jdbc:h2:mem:section-unit-walkthrough;DB_CLOSE_DELAY=-1;NON_KEYWORDS=VALUE;LOCK_TIMEOUT=30000",
+        "spring.jpa.show-sql=false",
+        "logging.level.com.skillpilot.backend=WARN",
+        ClaudeV1TestProperties.ENABLED,
+        ClaudeV1TestProperties.SIGNING_SECRET,
+        ClaudeV1TestProperties.CAPABILITY_SECRET,
+        ClaudeV1TestProperties.BETA_DISABLED
+})
+@ActiveProfiles("test")
+class ClaudeV1SectionUnitWalkthroughIntegrationTest {
+    private static final String ROOT = "a0e13c56-c25f-4742-9272-3a1a603ee52e";
+    private static final String PHYSICS = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
+    private static final String MATHEMATICS = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
+    private static final String CHEMISTRY = "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0";
+    private static final Path VIEWS = Path.of("../curricula/DE/Gymnasium/composition-views");
+    private static final ObjectMapper JSON = new ObjectMapper();
+
+    /** One walkthrough: the learner's scope, the authored view that names the section, and the section's opening (null: none). */
+    record Walk(String name, String subject, String jurisdiction, String stage, String course, String viewFile, String node,
+            String opening) {
+        @Override
+        public String toString() {
+            return name;
+        }
+    }
+
+    static Stream<Arguments> walks() {
+        List<Walk> walks = List.of(
+                // A unit with an opening: the learning material of E.2 binds it; the Hessian view is cross-stage.
+                new Walk("Hessian Physics E.2 inertia", PHYSICS, "DE-HE", "CrossStage", "GK", "physik/de-he-gk.view.json",
+                        "physics-e2-inertia", "a470456b-a93c-5668-884b-3621b4bbbc43"),
+                // Units without an opening.
+                new Walk("Berlin Mathematics Q1", MATHEMATICS, "DE-BE", "SekII", "GK", "mathematik/de-be-sekii-gk.view.json",
+                        "math-layout-sekii-q1", null),
+                new Walk("Bavarian Chemistry Sek I", CHEMISTRY, "DE-BY", "SekI", null, "chemie/de-by-seki.view.json",
+                        "chemistry-seki", null),
+                new Walk("Bavarian Physics Ph8.2", PHYSICS, "DE-BY", "SekI", null, "physik/de-by-seki.view.json",
+                        "physics-by-ph8-2", null),
+                // A merged Grundkurs and Leistungskurs learner, in a unit with an opening.
+                new Walk("Hessian Physics GK+LK E.2 force", PHYSICS, "DE-HE", "CrossStage", "GK+LK", "physik/de-he-gk.view.json",
+                        "physics-e2-force-mass-acceleration", "7d956a48-cc3f-5edb-80ad-f717d4fdb961"),
+                // A cross-stage learner in a lower-stage section of a Bavarian view.
+                new Walk("Bavarian cross-stage Mathematics year 5", MATHEMATICS, "DE-BY", "CrossStage", "GK",
+                        "mathematik/de-by-gk.view.json",
+                        "gk-sek-i-j5-weitere-kompetenzen-seki-j5-subject-content-ca834a7d-5a66-4876-b24c-143b1464d937", null));
+        // An optional pattern narrows a local run to some walks; CI leaves it unset.
+        String only = System.getenv().getOrDefault("SKILLPILOT_SECTION_WALK_ONLY", ".*");
+        return walks.stream().filter(walk -> walk.name().matches(only))
+                .flatMap(walk -> Stream.of(Arguments.of(walk, false), Arguments.of(walk, true)));
+    }
+
+    @Autowired ClaudeV1McpContractAdapter adapter;
+    @Autowired ClaudeV1LearningSessionService sessions;
+    @Autowired LearnerRepository learners;
+    @Autowired MasteryRepository masteries;
+    @Autowired PlannedGoalRepository plannedGoals;
+    @Autowired LearnerService learnerService;
+    @Autowired com.skillpilot.backend.service.CompositionViewService compositionViews;
+    @Autowired ObjectMapper mapper;
+    private String learnerId;
+    private String session;
+
+    @AfterEach
+    void clearAuthentication() {
+        SecurityContextHolder.clearContext();
+    }
+
+    @ParameterizedTest(name = "{0}, AutoPilot {1}")
+    @MethodSource("walks")
+    void aSectionIsLearnedInChatWithItsOpeningOrWithoutOne(Walk walk, boolean autoPilot) throws Exception {
+        List<String> chain = chain(walk);
+        createLearner(walk, autoPilot);
+        Set<String> sectionGoals = sectionGoals(walk);
+        assertThat(sectionGoals).as("goals of %s", walk.node()).isNotEmpty();
+        // The goals of the section in the learner's resolved view; prior knowledge is everything else except what builds on them.
+        Set<String> placed = placedUnder(walk);
+        placed.removeIf(id -> !sectionGoals.contains(id));
+        assertThat(placed).as("goals placed under %s", walk.node()).isNotEmpty();
+        credit(walk.subject(), placed);
+        newChat();
+
+        // The coach enters the section through the published navigation options where they lead there; the options
+        // offer some levels only, so elsewhere the learner simply asks to continue: everything else is passed.
+        boolean focused = descend(chain);
+        if (walk.opening() != null) assertThat(focused).as("the unit with an opening is reached through navigation").isTrue();
+        if (focused) {
+            assertThat(focusIds()).as("stored focus").anySatisfy(id -> assertThat(id).endsWith(":structure:" + walk.node()));
+            assertThat(focusIds()).allSatisfy(id -> assertThat(id).startsWith("composition:"));
+        }
+
+        List<String> learned = new ArrayList<>();
+        JsonNode first = null;
+        for (int step = 0; step < 3; step++) {
+            JsonNode context = context();
+            if (first == null) first = context;
+            String active = activeId(context);
+            List<String> frontier = frontierIds(context);
+            if (active.isBlank() && frontier.isEmpty()) {
+                dump(walk, autoPilot, step, context);
+                diagnose(walk, autoPilot, placed);
+            }
+            assertThat(active.isBlank() && frontier.isEmpty()).as("step %d offers something to learn (context in build/section-walk)", step)
+                    .isFalse();
+            // With AutoPilot on the backend starts the successor of every passed goal; a new chat without an active
+            // goal follows stateMachine.requiredAction setActiveGoal like any other.
+            if (autoPilot && step > 0) assertThat(active).as("AutoPilot starts the next goal after step %d", step - 1).isNotBlank();
+            // A card deck is practised in its own card step, not passed here: the coach then starts the next goal on offer.
+            // The coach takes the goal AutoPilot started; otherwise the learner names one of the section's goals on offer.
+            List<String> learnable = learnable(context).stream().filter(placed::contains).toList();
+            String goal = !active.isBlank() && autoPilot ? active : placed.contains(active) ? active
+                    : learnable.isEmpty() ? null : learnable.getFirst();
+            if (goal == null) dump(walk, autoPilot, step, context);
+            assertThat(goal).as("step %d offers a goal of the section to learn in chat", step).isNotNull();
+            complete(activate(context, goal));
+            learned.add(goal);
+        }
+        // The section's goals come first; AutoPilot may continue with a goal that builds on the section.
+        assertThat(learned.getFirst()).as("first goal learned in %s", walk).isIn(placed);
+        assertThat(learned).as("learned in %s", walk).allSatisfy(goal -> assertThat(placed.contains(goal) || lastAfter.contains(goal)).isTrue());
+        if (!autoPilot) assertThat(learned).as("learned in %s", walk).allSatisfy(goal -> assertThat(placed).contains(goal));
+        System.out.println("SectionWalk: " + walk.name() + ", AutoPilot " + autoPilot + ": focused through navigation " + focused
+                + ", first context active '" + activeId(first) + "' frontier " + frontierIds(first).stream().filter(placed::contains).count()
+                + " of the section's " + placed.size() + " goals, learned " + learned);
+        JsonNode introduction = first.path("focusedUnitContext").path("unitIntroduction");
+        if (introduction.isMissingNode()) introduction = first.path("activeGoalContext").path("unitIntroduction");
+        if (walk.opening() != null) {
+            // The opening comes first; the coach introduces the unit with it.
+            // AutoPilot starts it; without AutoPilot it is the one goal offered, which the coach starts in chat.
+            assertThat(learned.getFirst()).isEqualTo(walk.opening());
+            if (autoPilot) assertThat(activeId(first)).isEqualTo(walk.opening());
+            else assertThat(frontierIds(first).stream().filter(placed::contains).toList()).containsExactly(walk.opening());
+            assertThat(introduction.path("orientationGoalId").asText()).isEqualTo(walk.opening());
+        } else {
+            // Nothing waits for an opening that does not exist: the first goal is one of the section's own goals,
+            // and no introduction names an orientation goal.
+            assertThat(introduction.path("orientationGoalId").asText("")).isEmpty();
+            assertThat(learned).doesNotHaveDuplicates();
+        }
+    }
+
+    /**
+     * The real catalog loads with the rule: every authored view (all subjects) loads, no view has a target under two
+     * units (level 1 would refuse it), and rules 2 and 4 are findings with counts. Prints the counts for the report.
+     */
+    @org.junit.jupiter.api.Test
+    void everyViewLoadsAndRulesTwoAndFourAreMeasured() throws Exception {
+        List<Path> files;
+        try (var walk = java.nio.file.Files.walk(VIEWS)) {
+            files = walk.filter(path -> path.toString().endsWith(".view.json")).sorted().toList();
+        }
+        Map<String, Integer> units = new java.util.TreeMap<>();
+        Map<String, Integer> declared = new java.util.TreeMap<>();
+        int fiveSubjects = 0;
+        for (Path file : files) {
+            Map<String, Object> authored = JSON.readValue(file.toFile(), new TypeReference<>() {});
+            String viewId = (String) authored.get("viewId");
+            Map<String, Object> loaded = compositionViews.findViewById(viewId);
+            assertThat(loaded).as("view %s loads", viewId).isNotNull();
+            String subject = VIEWS.relativize(file).getName(0).toString();
+            if (List.of("biologie", "chemie", "mathematik", "physik", "wirtschaft").contains(subject)) fiveSubjects++;
+            var viewUnits = com.skillpilot.backend.composition.CompositionViewUnits.units(loaded);
+            units.merge(subject, viewUnits.size(), Integer::sum);
+            declared.merge(subject, (int) viewUnits.stream().filter(com.skillpilot.backend.composition.CompositionViewUnits.Unit::declared).count(),
+                    Integer::sum);
+        }
+        assertThat(fiveSubjects).isEqualTo(289);
+        var findings = compositionViews.unitFindings();
+        Map<String, Long> byRule = new java.util.TreeMap<>(findings.values().stream().flatMap(List::stream)
+                .collect(java.util.stream.Collectors.groupingBy(finding -> finding.level() + " " + finding.rule(),
+                        java.util.stream.Collectors.counting())));
+        assertThat(byRule.keySet()).allSatisfy(rule -> assertThat(rule).isIn("3 opening", "2 onePlace", "2 family"));
+        System.out.println("SectionUnitsCatalog: " + files.size() + " views, units by subject " + units + ", declared " + declared
+                + ", findings by rule " + byRule + " in " + findings.size() + " views or families");
+        System.out.println("SectionUnitsCatalog opening findings by kind " + new java.util.TreeMap<>(findings.values().stream()
+                .flatMap(List::stream).filter(finding -> "opening".equals(finding.rule()))
+                .collect(java.util.stream.Collectors.groupingBy(finding -> finding.detail().replaceAll("[0-9a-f]{8}-[0-9a-f-]{27}", "<goal>")
+                        .replaceAll("\\b[0-9]+\\b", "<n>"), java.util.stream.Collectors.counting()))));
+        findings.forEach((view, list) -> list.stream().filter(finding -> !"opening".equals(finding.rule()))
+                .forEach(finding -> System.out.println("SectionUnitsCatalog finding: " + view + " " + finding)));
+    }
+
+    private void dump(Walk walk, boolean autoPilot, int step, JsonNode context) throws Exception {
+        Path directory = java.nio.file.Files.createDirectories(Path.of("build/section-walk"));
+        mapper.writerWithDefaultPrettyPrinter().writeValue(directory.resolve(walk.name().replaceAll("[^A-Za-z0-9]+", "-")
+                + "-" + autoPilot + "-" + step + ".json").toFile(), context);
+    }
+
+    /** The structure nodes from the view root down to the walk's section, from the authored view. */
+    @SuppressWarnings("unchecked")
+    private static List<String> chain(Walk walk) throws Exception {
+        Map<String, Object> view = JSON.readValue(VIEWS.resolve(walk.viewFile()).toFile(), new TypeReference<>() {});
+        List<String> path = new ArrayList<>();
+        if (!find((List<Map<String, Object>>) view.get("rootNodes"), walk.node(), path)) throw new AssertionError("no node " + walk.node());
+        return path;
+    }
+
+    @SuppressWarnings("unchecked")
+    private static boolean find(List<Map<String, Object>> nodes, String id, List<String> path) {
+        for (Map<String, Object> node : nodes == null ? List.<Map<String, Object>>of() : nodes) {
+            if (!"structure".equals(node.get("kind"))) continue;
+            path.add((String) node.get("id"));
+            if (id.equals(node.get("id")) || find((List<Map<String, Object>>) node.get("children"), id, path)) return true;
+            path.removeLast();
+        }
+        return false;
+    }
+
+    /**
+     * Follows the navigation options toward the deepest offered node of the chain until the section is the focus;
+     * false when no published option leads further.
+     */
+    private boolean descend(List<String> chain) throws Exception {
+        String target = chain.getLast();
+        for (int round = 0; round <= chain.size(); round++) {
+            if (focusIds().stream().anyMatch(id -> id.endsWith(":structure:" + target))) return true;
+            JsonNode navigation = read(ClaudeV1Contract.TOOL_GET_NAVIGATION_OPTIONS, Map.of());
+            JsonNode best = null;
+            int depth = -1;
+            for (JsonNode option : navigation.path("navigationOptions")) {
+                for (JsonNode goal : option.path("goalIds")) {
+                    for (int index = chain.size() - 1; index > depth; index--) {
+                        if (goal.asText().endsWith(":structure:" + chain.get(index))) {
+                            best = option;
+                            depth = index;
+                        }
+                    }
+                }
+            }
+            if (best == null) return false;
+            List<String> goalIds = StreamSupport.stream(best.path("goalIds").spliterator(), false).map(JsonNode::asText).toList();
+            write(ClaudeV1Contract.TOOL_SET_FOCUS, navigation, Map.of("goalIds", goalIds));
+        }
+        throw new AssertionError("The focus did not reach " + target + ": " + focusIds());
+    }
+
+    /** The atomic targets placed under the section in the authored view, canonical subtrees expanded. */
+    @SuppressWarnings("unchecked")
+    private Set<String> placedUnder(Walk walk) throws Exception {
+        Map<String, Object> view = JSON.readValue(VIEWS.resolve(walk.viewFile()).toFile(), new TypeReference<>() {});
+        Map<String, LearningGoal> goals = invoke(projection(), "structuralGoals");
+        List<Map<String, Object>> pending = new ArrayList<>((List<Map<String, Object>>) view.get("rootNodes"));
+        Map<String, Object> section = null;
+        while (!pending.isEmpty() && section == null) {
+            Map<String, Object> node = pending.removeLast();
+            if ("structure".equals(node.get("kind")) && walk.node().equals(node.get("id"))) section = node;
+            else if (node.get("children") instanceof List<?> children) pending.addAll((List<Map<String, Object>>) children);
+        }
+        Set<String> atoms = new LinkedHashSet<>();
+        List<Map<String, Object>> below = new ArrayList<>((List<Map<String, Object>>) section.get("children"));
+        while (!below.isEmpty()) {
+            Map<String, Object> node = below.removeLast();
+            if ("structure".equals(node.get("kind"))) {
+                below.addAll((List<Map<String, Object>>) node.get("children"));
+            } else if (node.get("goalId") instanceof String goal && !"prerequisiteOnly".equals(node.get("projectionRole"))) {
+                List<String> stack = new ArrayList<>(List.of(goal));
+                while (!stack.isEmpty()) {
+                    LearningGoal current = goals.get(stack.removeLast());
+                    if (current == null) continue;
+                    if (current.getContains() == null || current.getContains().isEmpty()) atoms.add(current.getId());
+                    else if ("canonicalSubtree".equals(node.get("kind"))) stack.addAll(current.getContains());
+                }
+            }
+        }
+        return atoms;
+    }
+
+    /** The complete selection of the section in the learner's resolved view (its focus id names that view). */
+    private Set<String> sectionGoals(Walk walk) {
+        Set<String> views = invoke(projection(), "compositionViewIds");
+        assertThat(views).as("resolved views").isNotEmpty();
+        for (String view : views) {
+            try {
+                List<String> goals = learnerService.resolveLearningPlanGoalIds(learnerId, walk.subject(),
+                        List.of("composition:" + view + ":structure:" + walk.node()));
+                if (!goals.isEmpty()) return new LinkedHashSet<>(goals);
+            } catch (org.springframework.web.server.ResponseStatusException refused) {
+                // Not a section of this view.
+            }
+        }
+        throw new AssertionError("no view of " + views + " holds " + walk.node());
+    }
+
+    /**
+     * Prior knowledge of a learner who arrives at the section in order: every atomic target outside the section is
+     * passed, except what builds on the section (directly or transitively, a requirement on a cluster counting for its
+     * atoms). Nothing that builds on the section is passed, so no indirect credit covers the section's goals.
+     */
+    private void credit(String subject, Set<String> section) {
+        Object projection = projection();
+        Map<String, LearningGoal> visible = invoke(projection, "visibleGoals");
+        Map<String, LearningGoal> structural = invoke(projection, "structuralGoals");
+        Set<String> targets = invoke(projection, "targetGoalIds");
+        Set<String> after = new java.util.HashSet<>(section);
+        boolean grown = true;
+        while (grown) {
+            grown = false;
+            for (LearningGoal goal : structural.values()) {
+                if (after.contains(goal.getId()) || goal.getRequires() == null) continue;
+                boolean buildsOn = goal.getRequires().stream().anyMatch(required -> atoms(required, structural).stream().anyMatch(after::contains)
+                        || after.contains(required));
+                if (buildsOn) grown |= after.add(goal.getId());
+            }
+        }
+        Learner learner = learners.findById(learnerId).orElseThrow();
+        List<Mastery> credited = new ArrayList<>();
+        for (LearningGoal goal : visible.values()) {
+            if ("cluster".equals(goal.getType()) || (goal.getContains() != null && !goal.getContains().isEmpty())) continue;
+            if (!after.contains(goal.getId())) credited.add(new Mastery(learner, goal.getId(), 1.0));
+        }
+        masteries.saveAllAndFlush(credited);
+        lastAfter = after;
+    }
+
+    private Set<String> lastAfter = Set.of();
+
+    /** Why the section's goals are not offered: their unpassed requirements, for the dump. */
+    private void diagnose(Walk walk, boolean autoPilot, Set<String> placed) throws Exception {
+        Object projection = projection();
+        Map<String, LearningGoal> visible = invoke(projection, "visibleGoals");
+        Map<String, LearningGoal> structural = invoke(projection, "structuralGoals");
+        Set<String> targets = invoke(projection, "targetGoalIds");
+        Set<String> passed = new java.util.HashSet<>();
+        masteries.findByLearner_SkillpilotId(learnerId).forEach(m -> { if (m.getValue() >= 1.0) passed.add(m.getGoalKey()); });
+        Map<String, Object> report = new LinkedHashMap<>();
+        for (String id : placed) {
+            LearningGoal goal = structural.get(id);
+            Map<String, Object> entry = new LinkedHashMap<>();
+            entry.put("title", goal == null ? null : goal.getTitle());
+            entry.put("visible", visible.containsKey(id));
+            entry.put("target", targets.contains(id));
+            entry.put("tags", goal == null ? null : goal.getTags());
+            List<Map<String, Object>> open = new ArrayList<>();
+            for (String required : goal == null || goal.getRequires() == null ? List.<String>of() : goal.getRequires()) {
+                for (String atom : atoms(required, structural)) {
+                    if (passed.contains(atom)) continue;
+                    LearningGoal r = structural.get(atom);
+                    open.add(new LinkedHashMap<>(Map.of("id", atom, "title", String.valueOf(r == null ? null : r.getTitle()),
+                            "visible", visible.containsKey(atom), "after", lastAfter.contains(atom), "section", placed.contains(atom),
+                            "tags", String.valueOf(r == null ? null : r.getTags()))));
+                }
+            }
+            entry.put("openRequirements", open);
+            report.put(id, entry);
+        }
+        Path directory = java.nio.file.Files.createDirectories(Path.of("build/section-walk"));
+        mapper.writerWithDefaultPrettyPrinter().writeValue(directory.resolve(walk.name().replaceAll("[^A-Za-z0-9]+", "-")
+                + "-" + autoPilot + "-diagnosis.json").toFile(), report);
+    }
+
+    private static Set<String> atoms(String id, Map<String, LearningGoal> goals) {
+        Set<String> result = new LinkedHashSet<>();
+        List<String> pending = new ArrayList<>(List.of(id));
+        Set<String> seen = new java.util.HashSet<>();
+        while (!pending.isEmpty()) {
+            String current = pending.removeLast();
+            if (!seen.add(current)) continue;
+            LearningGoal goal = goals.get(current);
+            if (goal == null || goal.getContains() == null || goal.getContains().isEmpty()) result.add(current);
+            else pending.addAll(goal.getContains());
+        }
+        return result;
+    }
+
+    private Object projection() {
+        Learner learner = learners.findById(learnerId).orElseThrow();
+        Object target = org.springframework.test.util.AopTestUtils.getUltimateTargetObject(learnerService);
+        return ReflectionTestUtils.invokeMethod(target, "getGoalProjection", learner.getSelectedCurriculum(), learner.getPersonalCurriculum());
+    }
+
+    @SuppressWarnings("unchecked")
+    private static <T> T invoke(Object target, String method) {
+        return (T) ReflectionTestUtils.invokeMethod(target, method);
+    }
+
+    private void createLearner(Walk walk, boolean autoPilot) throws Exception {
+        learnerId = "section-walk-" + UUID.randomUUID();
+        Learner learner = new Learner();
+        learner.setSkillpilotId(learnerId);
+        learner.setSelectedCurriculum(ROOT);
+        learner.setAutoPilot(autoPilot);
+        learner.setStrictMode(true);
+        learner.setLearningStrategy("SEQUENTIAL");
+        Map<String, Object> root = new LinkedHashMap<>(Map.of("selected", true, "filterId", walk.jurisdiction(), "stage", walk.stage()));
+        Map<String, Object> config = new LinkedHashMap<>();
+        config.put(ROOT, root);
+        if ("CrossStage".equals(walk.stage())) {
+            config.put("__skillpilot_stage_scope_sek1__", Map.of("selected", true));
+            config.put("__skillpilot_stage_scope_sek2__", Map.of("selected", true));
+        }
+        Map<String, Object> entry = new LinkedHashMap<>(Map.of("selected", true));
+        if (walk.course() != null) entry.put("filterId", walk.course());
+        config.put(walk.subject(), entry);
+        config.put("__skillpilotPersonalizationFlow", Map.of("rootLandscapeId", ROOT, "completedOptionIds", List.of(), "migrationCompleted", true));
+        learner.setPersonalCurriculum(mapper.writeValueAsString(config));
+        learners.saveAndFlush(learner);
+    }
+
+    private void newChat() throws Exception {
+        session = sessions.createFirstPartyLaunch(learnerId, new ClaudeV1CoachStartRequest("de", "web-start")).learningSessionId();
+        SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(session, "unused",
+                List.of(new SimpleGrantedAuthority("SCOPE_" + ClaudeV1Contract.SCOPE_READ),
+                        new SimpleGrantedAuthority("SCOPE_" + ClaudeV1Contract.SCOPE_WRITE))));
+        JsonNode pending = context().path("completionContract").path("receiptCapability");
+        if (pending.isTextual()) read(ClaudeV1CompletionContractRegistry.TOOL_CONFIRM, Map.of("receiptCapability", pending.asText()));
+    }
+
+    private List<String> focusIds() {
+        return plannedGoals.findByLearner_SkillpilotId(learnerId).stream().map(PlannedGoal::getGoalId).toList();
+    }
+
+    private JsonNode activate(JsonNode context, String goalId) throws Exception {
+        if (!goalId.equals(activeId(context))) {
+            assertThat(frontierIds(context)).contains(goalId);
+            write(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, context, Map.of("goalId", goalId));
+            context = context();
+        }
+        assertThat(activeId(context)).isEqualTo(goalId);
+        return context;
+    }
+
+    private void complete(JsonNode context) throws Exception {
+        write(ClaudeV1Contract.TOOL_SET_MASTERY, context, Map.of("goalId", activeId(context)));
+    }
+
+    private JsonNode context() throws Exception {
+        return read(ClaudeV1Contract.TOOL_GET_COACH_CONTEXT, Map.of());
+    }
+
+    private JsonNode write(String name, JsonNode context, Map<String, ?> extra) throws Exception {
+        Map<String, Object> args = new LinkedHashMap<>(extra);
+        args.put("expectedStateVersion", context.path("stateVersion").asLong(-1));
+        args.put("clientRequestId", UUID.randomUUID().toString());
+        return read(name, args);
+    }
+
+    private JsonNode read(String name, Map<String, ?> args) throws Exception {
+        Map<String, Object> request = new LinkedHashMap<>(args);
+        request.put("learningSessionId", session);
+        request.put("language", "de");
+        var tool = adapter.toolSpecifications().stream().filter(spec -> name.equals(spec.tool().name())).findFirst().orElseThrow();
+        var response = tool.callHandler().apply(McpTransportContext.EMPTY, new McpSchema.CallToolRequest(name, request));
+        assertThat(response.isError()).as("%s returned %s", name, response.content()).isFalse();
+        if (response.structuredContent() != null) return mapper.valueToTree(response.structuredContent());
+        return mapper.readTree(((McpSchema.TextContent) response.content().getFirst()).text());
+    }
+
+    private static String activeId(JsonNode context) {
+        return context.path("activeGoal").path("id").asText();
+    }
+
+    private static List<String> learnable(JsonNode context) {
+        return StreamSupport.stream(context.path("frontier").spliterator(), false)
+                .filter(entry -> !"memory".equals(entry.path("nodeKind").asText())).map(entry -> entry.path("id").asText()).toList();
+    }
+
+    private static List<String> frontierIds(JsonNode context) {
+        return StreamSupport.stream(context.path("frontier").spliterator(), false).map(entry -> entry.path("id").asText()).toList();
+    }
+}
