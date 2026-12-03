@@ -1,0 +1,200 @@
+{
+  "$schema": "https://skillpilot.com/schemas/composition-view/v1.3/composition-view.schema.json",
+  "viewFormatVersion": "1.3",
+  "viewId": "task-units-gk",
+  "landscapeId": "8f6bd44c-e5af-5186-91e0-3d53f47b63d5",
+  "language": "de",
+  "scope": {
+    "schoolForm": "Gymnasium",
+    "stage": "SekII",
+    "courseProfile": "GK"
+  },
+  "electionGroups": [
+    {
+      "id": "wahlthemen",
+      "label": "Wahlthemen",
+      "labelEn": "Elective topics",
+      "origin": "official",
+      "minSelections": 0,
+      "rule": {
+        "text": "Wahlthemen können nach Bedarf gewählt werden.",
+        "textEn": "Elective topics may be selected as needed.",
+        "edition": "Synthetic test edition 1",
+        "location": "Section 1"
+      }
+    }
+  ],
+  "rootNodes": [
+    {
+      "kind": "structure",
+      "id": "fach",
+      "label": "Aufgabenfach",
+      "labelEn": "Task subject",
+      "children": [
+        {
+          "kind": "structure",
+          "id": "stufe",
+          "label": "Stufe",
+          "labelEn": "Stage",
+          "children": [
+            {
+              "kind": "structure",
+              "id": "thema-a",
+              "label": "Thema A",
+              "labelEn": "Topic A",
+              "children": [
+                {
+                  "kind": "goalEntry",
+                  "goalId": "a3d4b0b4-55b5-5d0b-86c8-eb8de555f94f"
+                },
+                {
+                  "kind": "goalEntry",
+                  "goalId": "b805ad85-11f0-593c-af02-a18227ff458c"
+                },
+                {
+                  "kind": "goalEntry",
+                  "goalId": "6b37bc5b-b239-5afa-8923-ec13b55cf842"
+                },
+                {
+                  "kind": "goalEntry",
+                  "goalId": "31f32c8b-cb9f-5d18-ac0b-eb96ae213736"
+                },
+                {
+                  "kind": "goalEntry",
+                  "goalId": "bf2cd6ae-2488-5398-94b9-d5500535ff0e"
+                },
+                {
+                  "kind": "goalEntry",
+                  "goalId": "2e99a458-f89b-5f90-bcea-6936db03ffc0",
+                  "projectionRole": "prerequisiteOnly",
+                  "acquisitionPlacement": true
+                },
+                {
+                  "kind": "structure",
+                  "id": "uebungen-a",
+                  "label": "Übungen zu Thema A",
+                  "labelEn": "Exercises on topic A",
+                  "children": [
+                    {
+                      "kind": "goalEntry",
+                      "goalId": "27966943-c105-5cd5-ad7d-e9c642ccb8e4"
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "kind": "structure",
+              "id": "thema-b",
+              "label": "Thema B",
+              "labelEn": "Topic B",
+              "children": [
+                {
+                  "kind": "canonicalSubtree",
+                  "goalId": "fb67732c-9645-5b04-818f-736c7e26a755"
+                }
+              ]
+            },
+            {
+              "kind": "structure",
+              "id": "thema-c",
+              "label": "Thema C",
+              "labelEn": "Topic C",
+              "extension": {
+                "id": "thema-c",
+                "groupId": "wahlthemen",
+                "previouslyRegular": true
+              },
+              "children": [
+                {
+                  "kind": "goalEntry",
+                  "goalId": "8de3b7e7-ad2b-5072-b84f-066290ec4754"
+                }
+              ]
+            },
+            {
+              "kind": "structure",
+              "id": "uebungen",
+              "label": "Übungen",
+              "labelEn": "Exercises",
+              "children": [
+                {
+                  "kind": "goalEntry",
+                  "goalId": "8961f6d7-17aa-5252-b0c3-a23abe67fafd"
+                },
+                {
+                  "kind": "goalEntry",
+                  "goalId": "bec55bd0-f06f-58d9-9218-3d373a502d9e"
+                },
+                {
+                  "kind": "goalEntry",
+                  "goalId": "b52ae694-f3d8-5ca9-a404-921e37d23b86"
+                },
+                {
+                  "kind": "goalEntry",
+                  "goalId": "6ddac449-5236-52d0-a724-9f610b985a8e"
+                },
+                {
+                  "kind": "goalEntry",
+                  "goalId": "0b720343-24b7-5432-acd3-c989308d952e"
+                },
+                {
+                  "kind": "goalEntry",
+                  "goalId": "315d3cd4-fa71-517c-a1ab-4edee3f57102"
+                }
+              ]
+            },
+            {
+              "kind": "structure",
+              "id": "weitere-uebungen",
+              "label": "Weitere Übungen",
+              "labelEn": "Further exercises",
+              "children": [
+                {
+                  "kind": "goalEntry",
+                  "goalId": "d03b34ea-660b-5cad-8141-dfef0dea8a4f"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "kind": "structure",
+          "id": "uebungen-gesamt",
+          "label": "Übungen zur Stufe",
+          "labelEn": "Exercises on the stage",
+          "children": [
+            {
+              "kind": "goalEntry",
+              "goalId": "c86bc710-f1cb-547f-9ba4-87d6c5158c4f"
+            }
+          ]
+        },
+        {
+          "kind": "goalEntry",
+          "goalId": "d85efd50-e99e-5748-b15f-aea341ca8a5e"
+        }
+      ]
+    },
+    {
+      "kind": "structure",
+      "id": "anhang",
+      "label": "Anhang",
+      "labelEn": "Appendix",
+      "children": [
+        {
+          "kind": "goalEntry",
+          "goalId": "d263167c-df63-5462-98b7-ccfba81d93fd"
+        }
+      ]
+    },
+    {
+      "kind": "goalEntry",
+      "goalId": "235b7e62-8cb7-535e-987f-55c741b11d0d"
+    },
+    {
+      "kind": "goalEntry",
+      "goalId": "6682a065-2fda-55f4-b183-352bbcefeba9"
+    }
+  ]
+}
