@@ -1,5 +1,5 @@
 {
-  "description": "Order and scope of the work shown by scripts/progress_dashboard.py, in the three phases of 3 December 2026: conversion to units, the worst blunders, the level of the linear algebra course. A task is a subject with one or more scopes (Land/stage, `views/all`, `catalog/...`) and the kinds of work counted there; a scope may use `*` for all Länder and `except` leaves scopes out; `split` cuts a task into the half-years or school years of its view. The order of phases and tasks is the order in which open work is expected to be done. A phase starts when the one before is finished, unless it `overlaps` it. A phase marked `atOnce` ends with one package for all views: it has no pace and nothing queues behind it. A phase marked `ownPace` gets a pace only from what moved after the phases before it were finished; earlier movement in its kinds of work was a side effect of other work. `unitRule.marker` names the file whose presence in a commit shows that the rule \"every section of a view with a regular target is a learning unit\" is in the code; without it only sections declared in their view count as units.",
+  "description": "Order and scope of the work shown by scripts/progress_dashboard.py, in the three phases of 3 December 2026: conversion to units, the worst blunders, the level of the linear algebra course. A task is a subject with one or more scopes (Land/stage, `views/all`, `catalog/...`) and the kinds of work counted there; a scope may use `*` for all Länder and `except` leaves scopes out; `split` cuts a task into the half-years or school years of its view. The order of phases and tasks is the order in which open work is expected to be done. A phase starts when the one before is finished, unless it `overlaps` it. A phase marked `atOnce` ends with one package for all views: it has no pace and nothing queues behind it. A phase marked `ownPace` gets a pace only from what moved after the phases before it were finished; earlier movement in its kinds of work was a side effect of other work. `unitRule.marker` names the file whose presence in a commit shows that the rule \"every section of a view with a regular target is a learning unit\" is in the code; without it only sections declared in their view count as units. `taskRule.marker` does the same for the rule \"a task belongs to the unit of what it examines\". `catalogRule.marker` does the same for the rule \"where a learner gets a subject without a view, every catalog cluster with a regular target below it is a learning unit\"; the scope `lands/all` of a subject counts the combinations of Land and stage (lower stage, upper stage, both) in which a learner gets units, through a view of exactly that stage for the Land or for all Länder, or through that rule. A subject without `views` has no view at all. `findings.register` names the list of contents a review rejected (one line per image, goal text or application case, with the SHA-256 of the rejected content); the scope `findings/all` of a subject counts its goals from the commit that carries the list, and a goal is done once none of its rejected contents is active.",
   "historyStart": "2026-11-27",
   "subjects": {
     "mathematik": {
@@ -50,6 +50,56 @@
         "wwg",
         "business"
       ]
+    },
+    "deutsch": {
+      "catalog": "DEUTSCH",
+      "views": "deutsch"
+    },
+    "geschichte": {
+      "catalog": "GESCHICHTE",
+      "views": "geschichte"
+    },
+    "informatik": {
+      "catalog": "INFORMATIK",
+      "views": "informatik"
+    },
+    "latein": {
+      "catalog": "LATEIN",
+      "views": "latein"
+    },
+    "politik-und-wirtschaft": {
+      "catalog": "POLITIKWIRTSCHAFT",
+      "views": "politik-und-wirtschaft"
+    },
+    "englisch": {
+      "catalog": "ENGLISCH"
+    },
+    "franzoesisch": {
+      "catalog": "FRANZOESISCH"
+    },
+    "spanisch": {
+      "catalog": "SPANISCH"
+    },
+    "italienisch": {
+      "catalog": "ITALIENISCH"
+    },
+    "russisch": {
+      "catalog": "RUSSISCH"
+    },
+    "polnisch": {
+      "catalog": "POLNISCH"
+    },
+    "tschechisch": {
+      "catalog": "TSCHECHISCH"
+    },
+    "chinesisch": {
+      "catalog": "CHINESISCH"
+    },
+    "griechisch": {
+      "catalog": "GRIECHISCH"
+    },
+    "musik": {
+      "catalog": "MUSIK"
     }
   },
   "goalKinds": [
@@ -69,15 +119,25 @@
       "unit": "Einheiten",
       "help": "Abschnitte mit mindestens einem regulären Ziel darunter, die als Lerneinheit gelten: per Regel, sobald sie auf main liegt, vorher nur mit Eintrag in der Ansicht"
     },
+    "scopes": {
+      "label": "Länder und Stufen mit Lerneinheiten",
+      "unit": "Kombinationen",
+      "help": "Kombinationen aus Land und Stufe (Sekundarstufe I, Oberstufe, beide zusammen), in denen Lernende das Fach in Lerneinheiten bekommen: über eine Ansicht des Landes oder eine bundesweite Ansicht genau dieser Stufe, sonst über die Abschnitte des Katalogs, sobald die Regel dazu auf main liegt"
+    },
+    "corrected": {
+      "label": "Fachliche Fehler behoben",
+      "unit": "Ziele",
+      "help": "Ziele, an denen eine Prüfung einen fachlichen Fehler im Bild, im Zieltext oder in einem Anwendungsfall festgestellt hat (Liste vom 3. Dezember 2026). Ein Ziel zählt als behoben, sobald keiner der beanstandeten Inhalte mehr aktiv ist"
+    },
     "placed": {
       "label": "Aufgaben in einer Einheit mit Zielen",
       "unit": "Aufgaben",
-      "help": "Aufgaben, unter deren Abschnitt Verständnisziele liegen; die übrigen stehen in reinen Aufgabenabschnitten"
+      "help": "Aufgaben in der Einheit, deren Ziele sie prüfen: in einem Abschnitt mit Verständniszielen oder als Abschluss der Einheit darüber. Sobald die Regel dazu auf main liegt, zählt eine Aufgabe dort, wo die Regel sie hinlegt"
     },
     "tasked": {
       "label": "Einheiten mit eigener Aufgabe",
       "unit": "Einheiten",
-      "help": "Einheiten mit eigenen Verständniszielen, in denen mindestens eine Aufgabe liegt"
+      "help": "Einheiten mit eigenen Verständniszielen, in denen mindestens eine Aufgabe liegt; mit der Regel auch eine Aufgabe, die nur Ziele dieser Einheit prüft"
     },
     "sized": {
       "label": "Einheiten mit höchstens 8 Zielen",
@@ -145,18 +205,20 @@
       "id": "p1",
       "label": "Phase 1 · Umstellung auf Einheiten",
       "atOnce": true,
-      "note": "Jeder Abschnitt einer Ansicht, unter dem ein reguläres Ziel liegt, gilt als Lerneinheit. Das wird mit einem Paket für alle Ansichten zugleich wirksam und zählt, sobald es auf main liegt. Deshalb hat diese Phase kein Tempo, und die Termine danach rechnen ab heute.",
+      "note": "Jeder Abschnitt einer Ansicht, unter dem ein reguläres Ziel liegt, gilt als Lerneinheit. Das gilt seit dem 3. Dezember 2026 für alle Ansichten aller Fächer. Wo es für ein Land und eine Stufe keine Ansicht gibt, bekommen Lernende das Fach direkt aus dem Katalog: bei zehn Fächern überall, bei sieben weiteren in einzelnen Stufen. Dort werden die Abschnitte des Katalogs zu Lerneinheiten, sobald die Regel dazu auf main liegt.",
       "tasks": [
         {
           "id": "p1-ph",
           "label": "Physik",
           "subject": "physik",
           "scopes": [
-            "views/all"
+            "views/all",
+            "lands/all"
           ],
           "kinds": [
             "views",
-            "sections"
+            "sections",
+            "scopes"
           ]
         },
         {
@@ -164,11 +226,13 @@
           "label": "Mathematik",
           "subject": "mathematik",
           "scopes": [
-            "views/all"
+            "views/all",
+            "lands/all"
           ],
           "kinds": [
             "views",
-            "sections"
+            "sections",
+            "scopes"
           ]
         },
         {
@@ -176,11 +240,13 @@
           "label": "Chemie",
           "subject": "chemie",
           "scopes": [
-            "views/all"
+            "views/all",
+            "lands/all"
           ],
           "kinds": [
             "views",
-            "sections"
+            "sections",
+            "scopes"
           ]
         },
         {
@@ -188,11 +254,13 @@
           "label": "Biologie",
           "subject": "biologie",
           "scopes": [
-            "views/all"
+            "views/all",
+            "lands/all"
           ],
           "kinds": [
             "views",
-            "sections"
+            "sections",
+            "scopes"
           ]
         },
         {
@@ -200,11 +268,223 @@
           "label": "Wirtschaftswissenschaften",
           "subject": "wirtschaft",
           "scopes": [
-            "views/all"
+            "views/all",
+            "lands/all"
           ],
           "kinds": [
             "views",
-            "sections"
+            "sections",
+            "scopes"
+          ]
+        },
+        {
+          "id": "p1-de",
+          "label": "Deutsch",
+          "subject": "deutsch",
+          "scopes": [
+            "views/all",
+            "lands/all"
+          ],
+          "kinds": [
+            "views",
+            "sections",
+            "scopes"
+          ]
+        },
+        {
+          "id": "p1-ge",
+          "label": "Geschichte",
+          "subject": "geschichte",
+          "scopes": [
+            "views/all",
+            "lands/all"
+          ],
+          "kinds": [
+            "views",
+            "sections",
+            "scopes"
+          ]
+        },
+        {
+          "id": "p1-in",
+          "label": "Informatik",
+          "subject": "informatik",
+          "scopes": [
+            "views/all",
+            "lands/all"
+          ],
+          "kinds": [
+            "views",
+            "sections",
+            "scopes"
+          ]
+        },
+        {
+          "id": "p1-la",
+          "label": "Latein",
+          "subject": "latein",
+          "scopes": [
+            "views/all",
+            "lands/all"
+          ],
+          "kinds": [
+            "views",
+            "sections",
+            "scopes"
+          ]
+        },
+        {
+          "id": "p1-pw",
+          "label": "Politik und Wirtschaft",
+          "subject": "politik-und-wirtschaft",
+          "scopes": [
+            "views/all",
+            "lands/all"
+          ],
+          "kinds": [
+            "views",
+            "sections",
+            "scopes"
+          ]
+        },
+        {
+          "id": "p1-en",
+          "label": "Englisch",
+          "subject": "englisch",
+          "scopes": [
+            "views/all",
+            "lands/all"
+          ],
+          "kinds": [
+            "views",
+            "sections",
+            "scopes"
+          ]
+        },
+        {
+          "id": "p1-fr",
+          "label": "Französisch",
+          "subject": "franzoesisch",
+          "scopes": [
+            "views/all",
+            "lands/all"
+          ],
+          "kinds": [
+            "views",
+            "sections",
+            "scopes"
+          ]
+        },
+        {
+          "id": "p1-es",
+          "label": "Spanisch",
+          "subject": "spanisch",
+          "scopes": [
+            "views/all",
+            "lands/all"
+          ],
+          "kinds": [
+            "views",
+            "sections",
+            "scopes"
+          ]
+        },
+        {
+          "id": "p1-it",
+          "label": "Italienisch",
+          "subject": "italienisch",
+          "scopes": [
+            "views/all",
+            "lands/all"
+          ],
+          "kinds": [
+            "views",
+            "sections",
+            "scopes"
+          ]
+        },
+        {
+          "id": "p1-ru",
+          "label": "Russisch",
+          "subject": "russisch",
+          "scopes": [
+            "views/all",
+            "lands/all"
+          ],
+          "kinds": [
+            "views",
+            "sections",
+            "scopes"
+          ]
+        },
+        {
+          "id": "p1-pl",
+          "label": "Polnisch",
+          "subject": "polnisch",
+          "scopes": [
+            "views/all",
+            "lands/all"
+          ],
+          "kinds": [
+            "views",
+            "sections",
+            "scopes"
+          ]
+        },
+        {
+          "id": "p1-cs",
+          "label": "Tschechisch",
+          "subject": "tschechisch",
+          "scopes": [
+            "views/all",
+            "lands/all"
+          ],
+          "kinds": [
+            "views",
+            "sections",
+            "scopes"
+          ]
+        },
+        {
+          "id": "p1-zh",
+          "label": "Chinesisch",
+          "subject": "chinesisch",
+          "scopes": [
+            "views/all",
+            "lands/all"
+          ],
+          "kinds": [
+            "views",
+            "sections",
+            "scopes"
+          ]
+        },
+        {
+          "id": "p1-el",
+          "label": "Griechisch",
+          "subject": "griechisch",
+          "scopes": [
+            "views/all",
+            "lands/all"
+          ],
+          "kinds": [
+            "views",
+            "sections",
+            "scopes"
+          ]
+        },
+        {
+          "id": "p1-mu",
+          "label": "Musik",
+          "subject": "musik",
+          "scopes": [
+            "views/all",
+            "lands/all"
+          ],
+          "kinds": [
+            "views",
+            "sections",
+            "scopes"
           ]
         }
       ]
@@ -213,8 +493,30 @@
       "id": "p2",
       "label": "Phase 2 · Die gröbsten Schnitzer",
       "ownPace": true,
-      "note": "Gezählt wird, was sich an den Dateien messen lässt. Inhaltliche Fehler kommen dazu, sobald ihre Liste im Repository liegt.",
+      "note": "Gezählt wird, was sich an den Dateien messen lässt. Die fachlichen Fehler zählen ab dem Stand, der ihre Liste enthält.",
       "tasks": [
+        {
+          "id": "p2-fe-ph",
+          "label": "Physik · fachliche Fehler",
+          "subject": "physik",
+          "scopes": [
+            "findings/all"
+          ],
+          "kinds": [
+            "corrected"
+          ]
+        },
+        {
+          "id": "p2-fe-ma",
+          "label": "Mathematik · fachliche Fehler",
+          "subject": "mathematik",
+          "scopes": [
+            "findings/all"
+          ],
+          "kinds": [
+            "corrected"
+          ]
+        },
         {
           "id": "p2-he-ph-2",
           "label": "Hessen · Physik, Oberstufe",
@@ -599,5 +901,14 @@
   ],
   "unitRule": {
     "marker": "app/scripts/lib/viewUnitFindingsReport.ts"
+  },
+  "taskRule": {
+    "marker": "app/src/utils/taskUnitPlacement.ts"
+  },
+  "catalogRule": {
+    "marker": "app/src/utils/catalogUnitsByRule.ts"
+  },
+  "findings": {
+    "register": "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-03/phase-2-schnitzer.findings.jsonl"
   }
 }

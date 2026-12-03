@@ -13,9 +13,10 @@ import org.junit.jupiter.api.Test;
 
 /**
  * The pure rule of 3 December 2026 on small trees: the cases the shared fixture does not hold (inherited requires, a
- * canonical subtree split by a moving task, ties by title, the reviewed cut, the fallback of an emptied section,
- * membership in the learner's tree, an unchanged tree and idempotence). The fixture itself is asserted on the learner's
- * compiled tree by {@code TaskUnitPlacementFixtureTest}.
+ * canonical subtree split by a moving task, the order of moved tasks, the reviewed cut and declared units, the reading
+ * of an emptied section, membership in the learner's tree, an unchanged tree and idempotence), and the findings of the
+ * independent review of the same day. No section leaves the tree (decision R1). The fixture itself is asserted on the
+ * learner's compiled tree by {@code TaskUnitPlacementFixtureTest}.
  */
 class TaskUnitPlacementTest {
     private final Map<String, LearningGoal> goals = new LinkedHashMap<>();
@@ -84,12 +85,12 @@ class TaskUnitPlacementTest {
                 section("uebungen", entry("T")))));
         assertThat(result.placements()).containsExactly(new TaskUnitPlacement.Placement("T", "uebungen", Outcome.MOVES, "b"));
         assertThat(childIds(result.view(), "b")).containsExactly("B1", "B2", "T");
-        assertThat(result.removedSections()).containsExactly("uebungen");
+        assertThat(childIds(result.view(), "uebungen")).isEmpty();
         assertThat(result.emptiedSections()).containsExactly(Map.entry("uebungen", "stufe"));
     }
 
     @Test
-    void aCanonicalSubtreeKeepsItsStayingPartsInPlaceAndItsMovingTasksLeaveOrderedByTitle() {
+    void aCanonicalSubtreeKeepsItsStayingPartsInPlaceAndItsMovingTasksLeaveInTheOrderOfContains() {
         topics();
         goal("KX", "Übungen", null, List.of(), List.of("TZ", "TY", "TAB"));
         goal("TZ", "Zuletzt: A anwenden", "exam", List.of("A2"), List.of());
@@ -102,8 +103,8 @@ class TaskUnitPlacementTest {
         assertThat(result.moves()).extracting(TaskUnitPlacement.Placement::taskId).containsExactlyInAnyOrder("TZ", "TY");
         assertThat(result.placements()).filteredOn(placement -> placement.taskId().equals("TAB")).singleElement()
                 .extracting(TaskUnitPlacement.Placement::outcome).isEqualTo(Outcome.CLOSES_UNIT_ABOVE);
-        // Both leave one entry at one position: the title decides their order at the end of the unit.
-        assertThat(childIds(result.view(), "a")).containsExactly("OA", "A1", "A2", "TY", "TZ");
+        // Both leave one entry: the order of contains decides their order at the end of the unit (decision R5).
+        assertThat(childIds(result.view(), "a")).containsExactly("OA", "A1", "A2", "TZ", "TY");
         assertThat(children(result.view(), "a").subList(3, 5)).allSatisfy(node -> {
             assertThat(node.get("kind")).isEqualTo("canonicalSubtree");
             assertThat(node.get("projectionRole")).isEqualTo("target");
@@ -111,12 +112,11 @@ class TaskUnitPlacementTest {
         // The section keeps the part of the cluster that stays, as a canonical subtree in the cluster's place.
         assertThat(children(result.view(), "uebungen")).containsExactly(
                 Map.of("kind", "canonicalSubtree", "goalId", "TAB", "projectionRole", "target"));
-        assertThat(result.removedSections()).isEmpty();
         assertThat(result.emptiedSections()).isEmpty();
     }
 
     @Test
-    void movedTasksFollowTheOrderOfTheirSourceSectionsThenTheirPlaceThere() {
+    void movedTasksFollowTheOrderInWhichTheTreeListsThem() {
         topics();
         goal("T1", "Z zuerst", "exam", List.of("B2"), List.of());
         goal("T2", "A danach", "exam", List.of("B1"), List.of());
@@ -126,17 +126,18 @@ class TaskUnitPlacementTest {
                 section("uebungen", entry("T1"), entry("T2")),
                 section("mehr", entry("T3")))));
         assertThat(childIds(result.view(), "b")).containsExactly("B1", "B2", "T1", "T2", "T3");
-        assertThat(result.removedSections()).containsExactlyInAnyOrder("uebungen", "mehr");
+        assertThat(result.emptiedSections()).containsOnlyKeys("uebungen", "mehr");
     }
 
     @Test
-    void aUnitThatALearningMaterialBindsTakesNoMovedTaskAndTheRulePassesOverIt() {
+    void aUnitThatALearningMaterialBindsOrADeclarationNamesTakesNoMovedTaskAndTheRulePassesOverIt() {
         topics();
         goal("T1", "Aufgabe zu B von außen", "exam", List.of("B1"), List.of());
         goal("T2", "Aufgabe zu A", "exam", List.of("A1"), List.of());
         goal("T3", "Aufgabe zu B aus den Prüfungen", "exam", List.of("B2"), List.of());
         Map<String, Object> declared = Map.of("learningUnit", Map.of("promise", "A", "promiseEn", "A", "revision", 1));
-        // As in the Hessian introductory phase: "e1" and its child "fall" are bound by a learning material.
+        // As in the Hessian introductory phase: "e1" and its child "fall" are bound by a learning material; "e2" is
+        // declared a unit (decision R2: its cut and opening gate are reviewed as well).
         var view = view(
                 section("phase",
                         section("e1", section("fall", entry("B1"), entry("B2"))),
@@ -148,12 +149,11 @@ class TaskUnitPlacementTest {
         assertThat(result.placements()).containsExactly(
                 new TaskUnitPlacement.Placement("T3", "pruefungen", Outcome.CLOSES_UNIT_ABOVE, "phase"),
                 new TaskUnitPlacement.Placement("T1", "uebungen", Outcome.MOVES, "phase"),
-                new TaskUnitPlacement.Placement("T2", "uebungen", Outcome.MOVES, "e2"));
+                new TaskUnitPlacement.Placement("T2", "uebungen", Outcome.MOVES, "phase"));
         assertThat(childIds(result.view(), "fall")).containsExactly("B1", "B2");
-        assertThat(childIds(result.view(), "phase")).containsExactly("unit:e1", "unit:e2", "unit:pruefungen", "T1");
-        // A learningUnit declaration alone binds nothing.
-        assertThat(childIds(result.view(), "e2")).containsExactly("OA", "A1", "A2", "T2");
-        assertThat(result.removedSections()).containsExactly("uebungen");
+        assertThat(childIds(result.view(), "phase")).containsExactly("unit:e1", "unit:e2", "unit:pruefungen", "T1", "T2");
+        assertThat(childIds(result.view(), "e2")).containsExactly("OA", "A1", "A2");
+        assertThat(childIds(result.view(), "uebungen")).isEmpty();
     }
 
     @Test
@@ -180,7 +180,6 @@ class TaskUnitPlacementTest {
                 section("stufe",
                         section("b", entry("B1"), entry("B2")),
                         section("uebungen", preparation("A1"), entry("T"))))));
-        assertThat(result.removedSections()).isEmpty();
         assertThat(childIds(result.view(), "uebungen")).containsExactly("A1");
         assertThat(result.emptiedSections()).containsExactly(Map.entry("uebungen", "stufe"));
     }
@@ -202,7 +201,7 @@ class TaskUnitPlacementTest {
     }
 
     @Test
-    void aSectionLeftWithGoalsOutsideTheLearnersTreeIsRemovedAndOneThatNeverHeldAGoalStays() {
+    void aSectionLeftWithGoalsOutsideTheLearnersTreeStaysAndReadsAsEmptied() {
         topics();
         goal("T", "Aufgabe zu B", "exam", List.of("B1"), List.of());
         goal("F", "Gefilterte Aufgabe", "exam", List.of("B1"), List.of());
@@ -215,9 +214,8 @@ class TaskUnitPlacementTest {
         var result = TaskUnitPlacement.apply(view, TaskUnitPlacement.Catalog.of(goals), tree::contains, null);
         assertThat(result.moves()).extracting(TaskUnitPlacement.Placement::taskId).containsExactly("T");
         // "uebungen" keeps only a goal the learner's filter leaves out: it holds no goal of the tree any more.
-        assertThat(result.removedSections()).containsExactly("uebungen");
-        assertThat(childIds(result.view(), "uebungen")).isNull();
-        // "andere" held no goal of the tree before the rule: not the rule's to remove.
+        assertThat(childIds(result.view(), "uebungen")).containsExactly("F");
+        // "andere" held no goal of the tree before the rule: it was never emptied by the rule.
         assertThat(childIds(result.view(), "andere")).containsExactly("G");
         assertThat(result.emptiedSections()).containsExactly(Map.entry("uebungen", "stufe"));
     }
@@ -243,6 +241,102 @@ class TaskUnitPlacementTest {
         assertThat(again.changed()).isFalse();
         assertThat(again.view()).isSameAs(placed.view());
         assertThat(again.placements()).extracting(TaskUnitPlacement.Placement::outcome).containsOnly(Outcome.PLACED);
+    }
+
+    // Findings of the independent review of 3 December 2026, each first run against the commit under review (0992d97662).
+
+    /** Finding 5, first input (decision R4): the atoms under a goal entry of a cluster belong to the section of the entry. */
+    @Test
+    void reviewFinding5_theAtomsUnderAGoalEntryOfAClusterBelongToTheSectionThatHoldsTheEntry() {
+        goal("C", "Cluster", null, List.of(), List.of("G"));
+        goal("G", "G bestimmen", null, List.of(), List.of());
+        goal("T", "Aufgabe zu G", "exam", List.of("G"), List.of());
+        var result = apply(view(section("stufe", section("u", entry("C")), section("uebungen", entry("T")))));
+        assertThat(result.placements()).containsExactly(new TaskUnitPlacement.Placement("T", "uebungen", Outcome.MOVES, "u"));
+        assertThat(childIds(result.view(), "u")).containsExactly("C", "T");
+    }
+
+    /**
+     * Finding 5, second input (decision R4): a task that a selected elective extension shares with the basis is one
+     * occurrence of the learner's tree, not a task placed in two sections; it moves, and every reference to it leaves.
+     */
+    @Test
+    void reviewFinding5_aTaskThatASelectedExtensionSharesWithTheBasisCountsOnceAndMoves() {
+        topics();
+        goal("T", "Aufgabe zu B", "exam", List.of("B1"), List.of());
+        Map<String, Object> elective = Map.of("extension", Map.of("id", "vertiefung", "label", "Vertiefung"));
+        var result = apply(view(section("stufe",
+                section("b", entry("B1"), entry("B2")),
+                section("uebungen", entry("T")),
+                sectionWith("wahl", elective, entry("T")))));
+        assertThat(result.placements()).containsExactly(new TaskUnitPlacement.Placement("T", "uebungen", Outcome.MOVES, "b"));
+        assertThat(childIds(result.view(), "b")).containsExactly("B1", "B2", "T");
+        assertThat(childIds(result.view(), "uebungen")).isEmpty();
+        assertThat(childIds(result.view(), "wahl")).isEmpty();
+    }
+
+    /**
+     * Finding 8, second input, and decision R1: the backend removes no section. A top-level section the rule empties
+     * stays in the learner's tree without a goal; no section above it holds one.
+     */
+    @Test
+    void reviewFinding8_aTopLevelSectionThatTheRuleEmptiesStaysInTheTreeWithNoSectionAbove() {
+        topics();
+        goal("T", "Aufgabe zu B", "exam", List.of("B1"), List.of());
+        var result = apply(view(section("uebungen", entry("T")), section("b", entry("B1"), entry("B2"))));
+        assertThat(result.moves()).extracting(TaskUnitPlacement.Placement::unit).containsExactly("b");
+        assertThat(childIds(result.view(), "uebungen")).isEmpty();
+        assertThat(result.emptiedSections()).containsOnlyKeys("uebungen");
+        assertThat(result.emptiedSections().get("uebungen")).isNull();
+    }
+
+    /** Finding 11 (decision R5): several tasks moving into one unit keep the order in which the tree lists them. */
+    @Test
+    void reviewFinding11_movedTasksKeepTheDepthFirstOrderOfTheTreeAcrossNestedSections() {
+        topics();
+        goal("T1", "Zweite nach Titel", "exam", List.of("B1"), List.of());
+        goal("T2", "Erste nach Titel", "exam", List.of("B1"), List.of());
+        var result = apply(view(section("stufe",
+                section("b", entry("B1"), entry("B2")),
+                section("s", section("n", entry("T1")), entry("T2")))));
+        assertThat(childIds(result.view(), "b")).containsExactly("B1", "B2", "T1", "T2");
+    }
+
+    /** Finding 11 (decision R5): inside one canonical subtree the order of {@code contains} decides, no title. */
+    @Test
+    void reviewFinding11_tasksOfOneCanonicalSubtreeKeepTheOrderOfContains() {
+        topics();
+        goal("KX", "Übungen", null, List.of(), List.of("TZ", "TY"));
+        goal("TZ", "Zuletzt nach Titel", "exam", List.of("A2"), List.of());
+        goal("TY", "Anfangs nach Titel", "exam", List.of("A1"), List.of());
+        var result = apply(view(section("stufe",
+                section("a", entry("OA"), entry("A1"), entry("A2")),
+                section("uebungen", subtree("KX")))));
+        assertThat(childIds(result.view(), "a")).containsExactly("OA", "A1", "A2", "TZ", "TY");
+    }
+
+    /**
+     * Finding 6 (decisions R1 and R2): a unit declared on a section takes no moved task, so the atoms of its opening
+     * gate stay as authored, and no section the rule empties is removed, so no orientation goal becomes its first child.
+     */
+    @Test
+    void reviewFinding6_aDeclaredUnitKeepsItsAtomsAndItsOpeningIdentity() {
+        topics();
+        goal("T1", "Aufgabe zu A von außen", "exam", List.of("A1"), List.of());
+        goal("T2", "Aufgabe zu B aus der Einheit", "exam", List.of("B1"), List.of());
+        Map<String, Object> declared = Map.of("learningUnit", Map.of("promise", "A", "promiseEn", "A", "revision", "2026-12-03-v1"));
+        Map<String, Object> view = new LinkedHashMap<>(view(section("phase",
+                sectionWith("a", declared, section("aufgaben-a", entry("T2")), entry("OA"), entry("A1"), entry("A2")),
+                section("b", entry("B1"), entry("B2")),
+                section("uebungen", entry("T1")))));
+        view.put("viewFormatVersion", CompositionViewUnits.VERSION);
+        var result = apply(view);
+        assertThat(result.placements()).contains(
+                new TaskUnitPlacement.Placement("T1", "uebungen", Outcome.CLOSES_UNIT_ABOVE, "phase"));
+        var before = CompositionViewUnits.declaredUnits(view).getFirst();
+        var after = CompositionViewUnits.declaredUnits(result.view()).getFirst();
+        assertThat(after.targetGoalIds()).doesNotContain("T1");
+        assertThat(after.firstChildGoalId()).isEqualTo(before.firstChildGoalId()).isNull();
     }
 
     @SuppressWarnings("unchecked")

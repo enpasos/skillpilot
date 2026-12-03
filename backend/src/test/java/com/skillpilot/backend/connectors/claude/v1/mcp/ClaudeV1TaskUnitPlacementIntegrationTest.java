@@ -83,6 +83,11 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
     private static final String WAVES_TASK = "eecb0af8-a45a-51fc-8987-2acb6292ca7f";
     /** "Aufgaben zu Magnetfeldern und Induktion" under Q2: its one task moves into "Magnetisches Feld" (Q1), it is removed. */
     private static final String EMPTIED_Q2 = "physics-current-magnetic-fields-1969c687";
+    private static final String EMPTIED_Q2_TASK = "e0932fef-9e1c-5c95-b00c-7589e76d0e83";
+    /** Two task groups under Q1 that the rule empties: their tasks move into Q1 topics. */
+    private static final String EMPTIED_Q1_MAGNET = "physics-current-magnetic-fields-0bd4a459";
+    private static final String EMPTIED_Q1_MAGNET_TASK = "b4175564-4397-5c08-90ba-4f13231a75ec";
+    private static final String EMPTIED_Q1_PATH = "existing-assessment-path-549a427d-f10a-5537-990e-6fdd7466848b";
 
     /**
      * One walkthrough: the learner's scope and the unit (a section of the learner's tree) the rule moves tasks into.
@@ -120,6 +125,7 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
     @Autowired LearnerService learnerService;
     @Autowired LearnerLearningPlanService learningPlans;
     @Autowired ObjectMapper mapper;
+    @Autowired com.skillpilot.backend.repository.LearnerLearningPlanRepository planRepository;
     private String learnerId;
     private String session;
     private Map<String, LearningGoal> structural;
@@ -162,11 +168,15 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
         credit(selection);
         newChat();
 
-        // The coach focuses the unit through the published navigation options where they lead there; they offer broader
-        // foci, declared and material-bound units and the root options only, so elsewhere the learner's focus is set as
-        // the Cockpit's focus picker sets it.
+        // Review finding 15 (decision R7): the walk does not hide a missing chat step. The published navigation options
+        // offer broader foci, declared and material-bound units and the root options only, so none of the four units is
+        // reached in chat: the known runtime finding "child sections in chat navigation", fixed after this package.
+        // The walk asserts exactly that and then sets the focus as the Cockpit's focus picker does; once chat navigation
+        // reaches the unit this assertion fails and the walk must descend in chat instead.
         boolean navigated = descend(chain(result.view(), walk.node()));
-        if (!navigated) learnerService.setPlannedGoals(learnerId, Set.of(focus));
+        assertThat(navigated).as("chat navigation reaches %s (known runtime finding: child sections in chat navigation)",
+                walk.node()).isFalse();
+        learnerService.setPlannedGoals(learnerId, Set.of(focus));
         assertThat(focusIds()).containsExactly(focus);
         // The coach's progress of the focused unit counts the tasks that moved into it.
         int withRule = context().path("progress").path("totalGoals").asInt();
@@ -260,7 +270,7 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
     }
 
     @Test
-    void aStoredFocusOnAnEmptiedSectionReadsAsTheNearestSectionAboveThatHoldsAGoal() throws Exception {
+    void aStoredFocusOnAnEmptiedSectionReadsForTheFrontierAsTheNearestSectionAboveThatHoldsAGoal() throws Exception {
         // A learner focused on Q2 itself, for comparison; both have passed everything outside Q2 except what builds on it.
         createLearner(PHYSICS, "DE-HE", "SekII", "GK", false);
         Set<String> q2 = new LinkedHashSet<>(select(section("physics-q2")));
@@ -282,13 +292,8 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
         // Nothing is written: the stored focus stays the section's own id.
         assertThat(focusIds()).containsExactly(section(EMPTIED_Q2));
         assertThat(q2Learner).isNotEqualTo(learnerId);
-        // A plan block reads the same, also when stored with a view the learner no longer has (the cross-stage view).
-        Object target = AopTestUtils.getUltimateTargetObject(learnerService);
-        Object projection = projection();
-        for (String stored : List.of(section(EMPTIED_Q2), "composition:de-he-gym-physics-gk:structure:" + EMPTIED_Q2)) {
-            String read = ReflectionTestUtils.invokeMethod(target, "currentSectionFocusId", stored, PHYSICS, projection);
-            assertThat(read).as("plan block section %s", stored).isEqualTo(section("physics-q2"));
-        }
+        // A plan block naming the section is not reinterpreted (decision R1): it keeps its captured goals through the
+        // rule for goals a regrouping moved (reviewFinding2 below).
     }
 
     @Test
@@ -316,8 +321,156 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
         });
     }
 
+    // Findings of the independent review of 3 December 2026, each first run against the commit under review (0992d97662).
+
+    /** Finding 1 (decision R1): no read deletes or rewrites a stored focus on an emptied section; a backup holds it as stored. */
+    @Test
+    void reviewFinding1_aStoredFocusOnAnEmptiedSectionStaysStoredThroughACockpitReadAnExportAndAnImport() throws Exception {
+        createLearner(PHYSICS, "DE-HE", "SekII", "GK", false);
+        rule(false);
+        learnerService.setPlannedGoals(learnerId, Set.of(section(EMPTIED_Q2)));
+        learnerService.getLearnerState(learnerId);
+        rule(true);
+        long revision = learners.findById(learnerId).orElseThrow().getCoachStateRevision();
+        learnerService.getLearnerState(learnerId);
+        assertThat(focusIds()).containsExactly(section(EMPTIED_Q2));
+        assertThat(learners.findById(learnerId).orElseThrow().getCoachStateRevision()).isEqualTo(revision);
+        var backup = learnerService.exportLearner(learnerId);
+        assertThat(backup.data().plannedGoals()).containsExactly(section(EMPTIED_Q2));
+        learnerService.importLearner(learnerId, backup);
+        assertThat(focusIds()).containsExactly(section(EMPTIED_Q2));
+    }
+
+    static Stream<Arguments> emptiedBlocks() {
+        return Stream.of(
+                Arguments.of("GK", HE_PHYSICS_VIEW, EMPTIED_Q2, 1),
+                // "Weitere Übungen und Anwendungen" (Q1, Leistungskurs): its 27 tasks move into the Q1 topics; the
+                // section keeps the preparation b954088f, which is no goal of its own.
+                Arguments.of("LK", "de-he-gym-sekii-physics-lk", "physics-he-practice-physics-q1", 27));
+    }
+
+    /**
+     * Finding 2 (decision R1): a plan block that names an emptied section keeps its captured task through the existing
+     * rule for goals a regrouping moved, alike in the plan's detail, in the check the continuation and the handoff read
+     * on the stored blocks, and after a backup restore. Also for an emptied section that keeps a preparation.
+     */
+    @ParameterizedTest(name = "{1} {2}")
+    @MethodSource("emptiedBlocks")
+    void reviewFinding2_aPlanBlockOnAnEmptiedSectionKeepsItsCapturedTaskInDetailContinuationAndRestore(
+            String course, String view, String node, int tasks) throws Exception {
+        createLearner(PHYSICS, "DE-HE", "SekII", course, false);
+        String emptied = section(view, node);
+        String waves = section(view, WAVES);
+        rule(false);
+        List<String> capturedEmptied = select(emptied);
+        assertThat(capturedEmptied).hasSize(tasks);
+        if (tasks == 1) assertThat(capturedEmptied).containsExactly(EMPTIED_Q2_TASK);
+        LocalDate today = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        LocalDate monday = today.with(DayOfWeek.MONDAY);
+        var captured = learningPlans.upsert(learnerId, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Q2", List.of(
+                block("waves", waves, monday, select(waves)),
+                block("emptied", emptied, monday.plusWeeks(1), capturedEmptied))), today);
+
+        rule(true);
+        var read = learningPlans.getPlan(learnerId, PHYSICS, today);
+        assertThat(read.stale()).as("plan detail").isFalse();
+        assertThat(atomic(read)).isEqualTo(atomic(captured));
+        var stored = storedBlocks();
+        assertThat(stored.get(1).focusGoalIds()).containsExactly(emptied);
+        assertThat(learnerService.isLearningPlanCompatible(learnerId, ROOT, PHYSICS, stored))
+                .as("the stored blocks as continuation and handoff read them").isTrue();
+        var backup = learnerService.exportLearner(learnerId);
+        learnerService.importLearner(learnerId, backup);
+        var restored = learningPlans.getPlan(learnerId, PHYSICS, today);
+        assertThat(restored.stale()).as("restored plan").isFalse();
+        assertThat(atomic(restored)).isEqualTo(atomic(captured));
+        assertThat(planRepository.findByLearner_SkillpilotIdOrderByLandscapeIdAsc(learnerId)).singleElement()
+                .satisfies(plan -> assertThat(plan.getCurriculumId()).isEqualTo(ROOT));
+        assertThat(select(emptied)).as("a new complete selection of the emptied section").isEmpty();
+    }
+
+    /**
+     * Finding 7 (decision R1, AGENTS.md §10.2): a stored section is compared as stored. A label-only save keeps it, and a
+     * block that names another emptied section with the same goals is a new selection that cannot take them along.
+     */
+    @Test
+    void reviewFinding7_aBlockKeepsItsSectionOnALabelOnlySaveAndCannotHandItsCapturedTaskToAnotherSection() throws Exception {
+        createLearner(PHYSICS, "DE-HE", "SekII", "GK", false);
+        String first = section(EMPTIED_Q1_MAGNET);
+        String second = section(EMPTIED_Q1_PATH);
+        rule(false);
+        List<String> capturedFirst = select(first);
+        assertThat(capturedFirst).containsExactly(EMPTIED_Q1_MAGNET_TASK);
+        LocalDate today = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        LocalDate monday = today.with(DayOfWeek.MONDAY);
+        learningPlans.upsert(learnerId, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Q1", List.of(
+                block("magnet", first, monday, capturedFirst))), today);
+
+        rule(true);
+        var read = learningPlans.getPlan(learnerId, PHYSICS, today);
+        var relabelled = learningPlans.upsert(learnerId, PHYSICS,
+                new LearnerLearningPlanApi.UpsertRequest(read.revision(), "Q1 neu", read.blocks()), today);
+        assertThat(storedBlocks().getFirst().focusGoalIds()).containsExactly(first);
+        assertThat(atomic(relabelled).getFirst()).containsExactly(EMPTIED_Q1_MAGNET_TASK);
+        org.assertj.core.api.Assertions.assertThatThrownBy(() -> learningPlans.upsert(learnerId, PHYSICS,
+                new LearnerLearningPlanApi.UpsertRequest(relabelled.revision(), "Q1 neu", List.of(
+                        block("magnet", second, monday, capturedFirst))), today))
+                .isInstanceOf(org.springframework.web.server.ResponseStatusException.class);
+        assertThat(storedBlocks().getFirst().focusGoalIds()).containsExactly(first);
+    }
+
+    static Stream<Arguments> attempts() {
+        return Stream.of(Arguments.of(EMPTIED_Q2, EMPTIED_Q2_TASK), Arguments.of(EXERCISES_Q2, WAVES_TASK));
+    }
+
+    /**
+     * Finding 3 (decision R3): a direct assessment started under the automatic completion of a task group keeps its
+     * attempt when the rule empties the group or moves the task out of it, and the coach completes it.
+     */
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("attempts")
+    void reviewFinding3_anAssessmentInProgressKeepsItsAttemptWhenTheRuleMovesItsTask(String group, String task) throws Exception {
+        createLearner(PHYSICS, "DE-HE", "SekII", "GK", false);
+        Learner stored = learners.findById(learnerId).orElseThrow();
+        stored.setFollowLearningPlans(false);
+        stored.setUseAssessmentShortcuts(false);
+        learners.saveAndFlush(stored);
+        rule(false);
+        // As in the Cockpit: the learner focuses the section that holds the task and chooses its assessment there.
+        learnerService.setPlannedGoals(learnerId, Set.of(section(group)));
+        learnerService.getLearnerState(learnerId);
+        long version = learners.findById(learnerId).orElseThrow().getCoachStateRevision();
+        session = sessions.createFirstPartyLaunch(learnerId, new ClaudeV1CoachStartRequest("de", "web-start",
+                new com.skillpilot.backend.api.CompletionAssessmentStart("automatic:" + section(group), task, version)))
+                .learningSessionId();
+        authenticate();
+        JsonNode pending = context().path("completionContract").path("receiptCapability");
+        if (pending.isTextual()) read(ClaudeV1CompletionContractRegistry.TOOL_CONFIRM, Map.of("receiptCapability", pending.asText()));
+        assertThat(activeId(context())).isEqualTo(task);
+
+        rule(true);
+        learnerService.getLearnerState(learnerId);
+        assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).as("after a Cockpit read").isEqualTo(task);
+        JsonNode context = context();
+        assertThat(activeId(context)).isEqualTo(task);
+        complete(context);
+        assertThat(masteries.findByLearner_SkillpilotId(learnerId)).anySatisfy(mastery -> {
+            assertThat(mastery.getGoalKey()).isEqualTo(task);
+            assertThat(mastery.getValue()).isEqualTo(1.0);
+        });
+    }
+
+    private List<LearnerLearningPlanApi.Block> storedBlocks() throws Exception {
+        var plan = planRepository.findByLearner_SkillpilotIdAndLandscapeId(learnerId, PHYSICS).orElseThrow();
+        return List.of(mapper.readValue(plan.getBlocksJson(), LearnerLearningPlanApi.Block[].class));
+    }
+
     private static String section(String node) {
-        return "composition:" + HE_PHYSICS_VIEW + ":structure:" + node;
+        return section(HE_PHYSICS_VIEW, node);
+    }
+
+    private static String section(String view, String node) {
+        return "composition:" + view + ":structure:" + node;
     }
 
     private List<String> select(String focus) {
@@ -332,10 +485,14 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
         return plan.blocks().stream().map(block -> (Set<String>) new LinkedHashSet<>(block.atomicGoalIds())).toList();
     }
 
-    /** Switches the rule (default on) on the service behind its proxy; the projection cache lives per transaction only. */
+    /**
+     * Switches the rule on the service behind its proxy (the projection cache lives per transaction only) with the
+     * test-only flag for the authored trees. The findings first ran against the commit under review (0992d97662), whose
+     * production switch this helper then set.
+     */
     private void rule(boolean enabled) {
         Object target = AopTestUtils.getUltimateTargetObject(learnerService);
-        ReflectionTestUtils.setField(target, "taskUnitPlacementEnabled", enabled);
+        ReflectionTestUtils.setField(target, "authoredTreesForTests", !enabled);
     }
 
     /** Every atom the goal needs, transitively, through its own requires and those of its catalog ancestors. */
@@ -513,11 +670,15 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
 
     private void newChat() throws Exception {
         session = sessions.createFirstPartyLaunch(learnerId, new ClaudeV1CoachStartRequest("de", "web-start")).learningSessionId();
+        authenticate();
+        JsonNode pending = context().path("completionContract").path("receiptCapability");
+        if (pending.isTextual()) read(ClaudeV1CompletionContractRegistry.TOOL_CONFIRM, Map.of("receiptCapability", pending.asText()));
+    }
+
+    private void authenticate() {
         SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(session, "unused",
                 List.of(new SimpleGrantedAuthority("SCOPE_" + ClaudeV1Contract.SCOPE_READ),
                         new SimpleGrantedAuthority("SCOPE_" + ClaudeV1Contract.SCOPE_WRITE))));
-        JsonNode pending = context().path("completionContract").path("receiptCapability");
-        if (pending.isTextual()) read(ClaudeV1CompletionContractRegistry.TOOL_CONFIRM, Map.of("receiptCapability", pending.asText()));
     }
 
     private List<String> focusIds() {

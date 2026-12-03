@@ -15,7 +15,7 @@
  *   total scope), `unitsWithOpening`, `unitsWithoutEnglishLabel`, `unitsAboveEight`, `targetsInUnits`,
  *   `targetsOutsideUnits`, `tasks` (the rule's decisions: `total`, `stays` in a section with an understanding goal,
  *   `closesUnitAbove`, `moves`, `staysNoExaminedGoal`, `staysNoCommonUnit`; and `staysExaminingNothing`, the tasks of
- *   `stays` that examine no understanding goal, a count and no finding), `removedSections` (sections the moves
+ *   `stays` that examine no ordinary goal, a count and no finding), `removedSections` (sections the moves
  *   left without goals, which the Cockpit does not show), `findings` (`level1`, `level2`, `level3`, `byRule` as `"L<level> <rule>"` → count) and
  *   `clusterWhatIf` (oversized units that would fall to at most eight own ordinary goals if every catalog cluster
  *   inside a section were its own unit, and those that would remain above). Counts are taken on each view under its

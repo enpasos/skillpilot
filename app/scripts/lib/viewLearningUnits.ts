@@ -301,7 +301,7 @@ function unitShapeFindings(label: string, projection: ViewUnitProjection, graph:
       for (const goalId of unit.ownGoalIds.filter(goalId => kind(goalId) === 'assessment')) {
         const rule = placement.tasks.get(goalId)?.rule
         if (rule === 'staysNoExaminedGoal') findings.push(at('taskOutsideUnits', unit.id,
-          `Task ${goalId} lies in unit ${unit.id} and examines no understanding goal of the learner's tree`, goalId))
+          `Task ${goalId} lies in unit ${unit.id} and examines no ordinary goal of the learner's tree`, goalId))
         else if (rule === 'staysNoCommonUnit') findings.push(at('taskOutsideUnits', unit.id,
           `Task ${goalId} lies in unit ${unit.id} and examines goals under no common section`, goalId))
       }

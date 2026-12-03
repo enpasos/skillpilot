@@ -73,7 +73,8 @@ class ClaudeV1CompletionRouteIntegrationTest {
     private static final String MOTION_OPENING = "a4d4efe1-7d30-526b-ac9c-806113da4363";
     private static final String FALL_OPENING = "b4e95dce-8537-5e38-8aa6-0d9cfaa2b19e";
     // Since 3 December 2026 the task b4175564 belongs to the topic it examines, "Magnetisches Feld" in
-    // Q1; its task-only section "Aufgaben zu Magnetfeldern und Induktion" left the learner's tree.
+    // Q1; its task-only section "Aufgaben zu Magnetfeldern und Induktion" stays without a goal, so a new
+    // plan block can no longer select the task there.
     private static final String MAGNET_TOPIC = ":structure:he-physics-topic-13e882bd-2fc6-59c6-a2a8-32eb1fbf1751";
     // Since the pilot integration of 1 December 2026 every E.1 child opens with its own opening.
     // The openings of E.2 and of its child "several forces", where road traffic stands since the E.2 cut.
@@ -2735,7 +2736,7 @@ class ClaudeV1CompletionRouteIntegrationTest {
     void activationKeepsAGoalInProgressBehindItsOpeningWhenAnotherGoalIsDueEarlier(String openings) throws Exception {
         String motion = selectHessianMotionUnit("G9", "SekII", "GK");
         String child = motion.replace(":structure:physics-e1-motion", ":structure:physics-e1-accelerated-and-free-fall");
-        String magnet = motion.replace(":structure:physics-e1-motion", ":structure:physics-current-magnetic-fields-0bd4a459");
+        String magnet = motion.replace(":structure:physics-e1-motion", MAGNET_TOPIC);
         String physics = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
         String diagram = "1e459a1b-4159-5049-84eb-9928129c1610";
         String magnetGoal = "b4175564-4397-5c08-90ba-4f13231a75ec";

@@ -472,6 +472,41 @@ for (const [sectionId, phase] of [['he-physics-topic-9dd7c596-a751-523c-acba-916
   }
 }
 
+// 4b. Hessian Mathematics GK (de-he-gym-sekii-math-gk): an orientation goal is never examined (correction of 3 December
+// 2026). The thirteen Abitur proposal tasks A1 to D1 require only the subject's opening "Warum Mathematik?" (71cec9fb),
+// so they examine nothing and stay in "Prüfungsvorschläge" under "Abiturprüfung", which stays shown. Under the rule
+// before the correction they moved to the end of the Einführungsphase and both sections were left empty.
+{
+  const mathView = read('curricula/DE/Gymnasium/composition-views/mathematik/de-he-sekii-gk.view.json') as View
+  const math = landscapes.find(landscape => landscape.landscapeId === mathView.landscapeId)!
+  const proposals = (function find(nodes: unknown): Array<Record<string, unknown>> {
+    for (const node of Array.isArray(nodes) ? nodes as Array<Record<string, unknown>> : []) {
+      if (node.id === 'he-upper-5-abitur-tasks') return node.children as Array<Record<string, unknown>>
+      const found = find(node.children)
+      if (found.length) return found
+    }
+    return []
+  })(mathView.rootNodes).map(node => String(node.goalId))
+  assert.equal(proposals.length, 13, 'the view places thirteen Abitur proposal tasks')
+  const opening = '71cec9fb-3751-4d61-8b34-c5adbbf6e5f2'
+  const mathGoals = new Map(math.goals.map(goal => [goal.id, goal]))
+  for (const taskId of proposals) assert.deepEqual(mathGoals.get(taskId)!.requires, [opening], `${taskId}: requires only the opening`)
+  const mathPlacement = projectSourceViewUnitsBoth(math, mathView, { graph: catalog, materials }).learner.taskPlacement!
+  for (const taskId of proposals) {
+    assert.deepEqual(mathPlacement.tasks.get(taskId), { rule: 'staysNoExaminedGoal', sectionId: 'he-upper-5-abitur-tasks', unitId: null, examinedGoalIds: [] },
+      `${taskId}: an Abitur proposal task examines no orientation goal and stays`)
+  }
+  assert.deepEqual(mathPlacement.removedUnitIds.filter(id => id === 'abitur' || id === 'he-upper-5-abitur-tasks'), [], 'the Abitur sections are not emptied')
+  // The Cockpit's tree shows both sections, the proposals with their thirteen tasks.
+  const { placed, goals, shown } = learnerTree(mathView, math, materials)
+  const abiturSection = sectionGoalId(mathView.viewId, 'abitur'), proposalSection = sectionGoalId(mathView.viewId, 'he-upper-5-abitur-tasks')
+  assert(goals.has(abiturSection) && goals.has(proposalSection), 'the Cockpit shows "Abiturprüfung" and "Prüfungsvorschläge"')
+  assert((shown.get(abiturSection) ?? []).includes(proposalSection), '"Prüfungsvorschläge" stays under "Abiturprüfung"')
+  assert.deepEqual([...shown.get(proposalSection) ?? []].sort(), [...proposals].sort(), 'the proposals keep their thirteen tasks')
+  assert.deepEqual([...placed.placements.get(mathView.viewId)!.movedInto.values()].flat().filter(id => proposals.includes(id)), [],
+    'no Abitur proposal task moves in the Cockpit')
+}
+
 // 5. The projection applier equals the tree applier on the real views (Hessian Mathematics and Physics).
 const viewDir = (subjectFolder: string) => resolve(root, 'curricula/DE/Gymnasium/composition-views', subjectFolder)
 let views = 0

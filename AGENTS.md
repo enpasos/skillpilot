@@ -123,10 +123,17 @@ longer refused for them).
 decided by Claude under the Product Owner's blanket approval and reported to
 him; reworked the same day after the independent review).** An understanding
 goal is an atomic goal of kind ordinary or orientation, a task one of kind
-assessment. A task examines the understanding goals among the atomic goals it
+assessment. A task examines the ordinary goals among the atomic goals it
 requires directly (its own and its catalog ancestors' requires, a required
 cluster with its atoms) that are regular targets of a unit in the learner's
-tree; preparations, memory goals and other tasks do not count. In a merged
+tree; orientation goals, preparations, memory goals and other tasks do not
+count. An orientation goal opens a unit and is confirmed, not assessed
+(correction of the same day): 27 Mathematics tasks, the Abitur proposal tasks
+A1 to D1, named only the subject's opening and would have moved to the end of
+the Einführungsphase (in Hamburg into Q1/Q2, in the two national course views
+into the analysis basics); they now examine nothing and stay in their Abitur
+section in all 24 views that hold them (Hesse, Berlin, Brandenburg, Hamburg
+and the national views). In a merged
 Grundkurs and Leistungskurs pair a goal that is a regular target in one
 profile is regular, as the backend's merger decides. A task whose section
 holds an understanding goal (its own or below it) stays. Otherwise its unit is
@@ -164,7 +171,11 @@ nearest section above that still holds a goal of the learner's tree, and as the
 subject's default focus when there is none; the stored focus row is never
 rewritten and is exported as stored. A plan captured before the rule keeps its
 goals (the rule for goals a regrouping moved, decisions of 24 and 25
-November), and a moved task in progress stays active. In the app the rule
+November): for a plan the complete selection of a section the rule emptied is
+empty, also when the section keeps a preparation, so a block that names it
+keeps exactly the tasks it captured there and takes no new goal. A moved task
+in progress stays active: its attempt reads as bound to the unit the task
+moved into, and no read writes. In the app the rule
 (`app/src/utils/taskUnitPlacement.ts`) runs after the Grundkurs and
 Leistungskurs merge, the extension choice and every projection step on the
 Cockpit's learner projection in `useAppCore`, which the goal tree, the learner
@@ -245,6 +256,21 @@ new form (the level of the linear algebra course).
   with the canonical form, **Chemistry, Biology and Economics**
   (Wirtschaftswissenschaften) follow. Economics is new against the strategy of
   27 November, which kept it without new work; the order of the strategy stays.
+- **Phase 1 for every subject of the Gymnasium (the same day, about 17:10
+  CET).** Phase 1, the conversion to units, covers all 20 subjects of the
+  Gymnasium catalog, not only these five. The dashboard lists every subject in
+  phase 1 and counts, per subject, the combinations of Land and stage (lower
+  stage, upper stage, both) in which a learner gets learning units. A view
+  serves a learner only when it names exactly the learner's stage, for the
+  Land or for all Länder. Measured that day: 367 of 960 combinations have a
+  view. Ten subjects have none at all (Chinesisch, Englisch, Französisch,
+  Griechisch, Italienisch, Musik, Polnisch, Russisch, Spanisch, Tschechisch),
+  and seven more lack one in single stages, mostly the upper stage (Biologie,
+  Deutsch, Geschichte, Informatik, Latein, Politik und Wirtschaft,
+  Wirtschaftswissenschaften). There a learner gets the catalog of the subject
+  without units; the dashboard counts such a combination from the commit that
+  carries the rule for it (`catalogRule.marker` of the plan). Phases 2 and 3
+  keep their order.
 - **A local dashboard instead of estimates in days.** It shows the tasks, ticks
   them off and estimates their end from progress per time.
   `python3 scripts/progress_dashboard.py` serves it at

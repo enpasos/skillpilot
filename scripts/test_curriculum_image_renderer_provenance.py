@@ -25,6 +25,26 @@ def main() -> int:
     root = args.repository_root.resolve()
 
     math = renderer.load_records(root)
+    active = renderer.load_records(root, subject="physik")
+    assert set(math).isdisjoint(active)
+    historical = json.loads((root / renderer.PHYSICS_MANIFEST_PATH).read_bytes())["records"]
+    for previous in historical:
+        goal = previous["ownerGoalId"]
+        old_binding = {
+            "owner_goal_id": goal, "resource_id": previous["resourceId"],
+            "provider": previous["declaredProvider"], "artifact_path": previous["artifactPath"],
+            "asset_sha256": previous["output"]["sha256"], "asset_bytes": previous["output"]["bytes"],
+            "prompt_path": previous["prompt"]["path"], "prompt_sha256": previous["prompt"]["sha256"],
+        }
+        if goal == "455c65ca-814a-56ad-918a-013155883c52":
+            assert active[goal]["output"]["sha256"] != previous["output"]["sha256"]
+            require_rejection(lambda: renderer.match_record(active, **old_binding))
+        else:
+            assert renderer.match_record(active, **old_binding) == active[goal]
+
+    # Exercise every mutation below on the two original physical editions and their real files.
+    current_manifests = renderer.TRUSTED_MANIFESTS_BY_SUBJECT["physik"]
+    renderer.TRUSTED_MANIFESTS_BY_SUBJECT["physik"] = {renderer.PHYSICS_MANIFEST_PATH: renderer.PHYSICS_MANIFEST_SHA256}
     records = renderer.load_records(root, subject="physik")
     assert set(math).isdisjoint(records)
     source = root / renderer.PHYSICS_MANIFEST_PATH
@@ -118,7 +138,9 @@ def main() -> int:
         assert not (fixture / renderer.PHYSICS_MANIFEST_PATH).exists()
         assert renderer.load_records(fixture) == math
         require_rejection(lambda: renderer.replay_records(fixture, records))
-    print(f"Verified explicit Physics-only ({len(records)} records), default Math-only ({len(math)} records), and cross-subject replay rejection.")
+    renderer.TRUSTED_MANIFESTS_BY_SUBJECT["physik"] = current_manifests
+    assert renderer.load_records(root, subject="physik") == active
+    print(f"Verified explicit Physics-only ({len(active)} records), default Math-only ({len(math)} records), and cross-subject replay rejection.")
     return 0
 
 
