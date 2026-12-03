@@ -59,6 +59,28 @@ const RecoveryFixture = () => {
   </div>
 }
 
+// The learning start as a new learner meets it: the preset is automated QA and nothing is chosen.
+// One course is machine-checked; the other university offers and the language are experimental.
+const presetLandscapes: LandscapeSummary[] = [
+  { ...landscapes[4], curriculumId: 'preset-school', title: 'Gymnasium', subjectQuality: [{ qualityStatus: 'machine_qa' }] },
+  { ...landscapes[0], curriculumId: 'preset-other-school', title: 'Realschule' },
+  { ...landscapes[1], curriculumId: 'preset-course', type: 'U', schoolType: 'U', title: 'Lineare Algebra · angelehnt an MIT 18.06 (MIT OpenCourseWare)' },
+  { ...landscapes[0], curriculumId: 'preset-old-courses', type: 'U', schoolType: 'U', title: 'Grundlagen · angelehnt an MIT OpenCourseWare (USA, MA)' },
+  { ...landscapes[0], curriculumId: 'preset-bachelor', type: 'TUM', schoolType: '', title: 'Bachelor Mathematik (DE, BY, TUM)' },
+  { ...landscapes[0], curriculumId: 'preset-language', type: 'CEFR', schoolType: '', title: 'Englisch (CEFR A1-C2)' },
+]
+
+const PresetFixture = () => {
+  const [qualityFilter, setQualityFilter] = useState<CurriculumQualityFilter>('machine_qa')
+  const [currentCurriculumId, setCurrentCurriculumId] = useState('')
+  return <div data-testid="quality-preset-fixture">
+    <CurriculumDropdown currentLandscapeId={currentCurriculumId} landscapes={presetLandscapes}
+      onSelect={setCurrentCurriculumId} qualityFilter={qualityFilter}
+      onQualityFilterChange={setQualityFilter} showCompatibilityViews={false} showQualityFilter />
+    <output data-testid="quality-preset-selection">{currentCurriculumId}</output>
+  </div>
+}
+
 const Fixture = () => {
   const [currentCurriculumId, setCurrentCurriculumId] = useState('unknown')
   const [qualityFilter, setQualityFilter] = useState<CurriculumQualityFilter>('all')
@@ -78,6 +100,7 @@ const Fixture = () => {
       <output data-testid="single-curriculum-selection">{singleCurriculumId}</output>
     </div>
     <RecoveryFixture />
+    <PresetFixture />
     <div data-testid="quality-legend"><QualityLegend language={language} /></div>
     <div data-testid="quality-statuses">{curriculumQualityStatuses.map((status) =>
       <QualityStatusBadge key={status} status={status} language={language} />)}</div>

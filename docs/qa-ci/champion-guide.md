@@ -18,23 +18,23 @@
     Operational guide for **SkillPilot Curriculum Champions** taking ownership of a curriculum's practical viability and didactic quality (an unlimited number of Champions may share a curriculum across content, didactics, community, and tooling). Normative maturity and trial derivation rules live in [1](../concept/curriculum-quality-and-human-trial.en.md#sec-qa-quality-human-trial).
 
 <a id="sec-qa-champion-trial"></a>
-### 5.1. Responsibilities, Registration, and Practical Trial ("Your human QA")
+### 5.1. Responsibilities, Roles, and Practical Trial ("My Champion roles")
 
 **Champion responsibilities:** (1) make the curriculum practically effective in real teaching/learning settings, (2) step into the learner role and work through required learning and assessment stations, (3) drive improvements via GitHub issues and pull requests (`https://github.com/enpasos/skillpilot`), (4) recruit learners and teachers to benefit from it, and (5) engage institutional curriculum owners such as ministries or universities.
 
-- **Registration on the "Curricula" page:** Requires a **SkillPilot ID** (shown publicly only in masked form: first 5 characters + `...`) and **GitHub OAuth** ownership verification (GitHub ID shown publicly).
-- **"Your human QA" entry point:** Accessible anytime via **Connect with GitHub** (even when new registration is closed; expired logins require signing in again rather than re-registering, and load errors surface an explicit retry action rather than hiding controls).
-- **Start signal & scope binding:** Once core QA reaches **`M5`**, existing learning progress (>= 1 completed goal inside the active role's personal curriculum/topic scope) automatically counts as **Human QA in progress** regardless of registration date; with zero progress, **Begin trial** remains available. An explicit trial action binds that scope so later personal selection edits do not silently rewrite it; paused or ended roles never self-reactivate from existing progress.
+- **"My Champion roles" on the "Curricula" page:** Accessible anytime via **Connect with GitHub** (GitHub ID shown publicly; expired logins require signing in again, and load errors surface an explicit retry action rather than hiding controls). Each role has its own card with curriculum and scope, learning progress, QA status and its trial.
+- **Add a role:** Three visible steps: curriculum (a list with search; the preset is "QA status at least Automated QA", experimental curricula follow one step lower), scope (the entire curriculum or one topic; a scope the account already holds is disabled) and learning record. The learning record is the **SkillPilot ID** of this device, that of an own role (not typed again; the server takes it over) or another one; it is shown publicly only in masked form (first 5 characters + `...`). Before saving, one line names what is taken on. A refusal names its reason (for example: you already hold a role for this scope).
+- **Start signal & scope binding:** From **Automated QA** onward (core QA stage **`M5`**, or a course built with units, see [1.4](../concept/curriculum-quality-and-human-trial.en.md#sec-qa-human-trial-ui-acceptance)), existing learning progress (>= 1 completed goal inside the active role's personal curriculum/topic scope) automatically counts as **Human QA in progress** regardless of registration date; with zero progress, **Begin trial** remains available. An explicit trial action binds that scope so later personal selection edits do not silently rewrite it; paused or ended roles never self-reactivate from existing progress.
 - **Practical evidence vs. raw mastery:** Imported or manually raised mastery never qualifies for **Human-tested**; pre-existing completions count only when provenance and current content bindings match. **Human-tested** requires **one** Champion's complete practical evidence across the advertised scope, zero known unresolved blocking findings (including non-ledger defects known to the Champion), and explicit final confirmation (`M7` is neither a prerequisite for starting human trials nor proof that one occurred).
 
 <a id="sec-qa-champion-page"></a>
 ### 5.2. Resignation Flow and Structure of the "Curricula" Page
 
-**Stop Championship (resignation) process:** (1) click *Stop Championship*, (2) re-verify ownership via **GitHub OAuth**, (3) select one or more active Champion assignments, and (4) confirm deregistration — unfinished trials cease to be active while completed practical evidence and its history remain intact.
+**Ending a role:** Each role is ended on its own card (**End role**, then one confirmation in place that names the consequences); the other roles of the account stay. An ended role no longer appears in the public directory; unfinished trials cease to be active while completed practical evidence and its history remain intact and visible. A role whose curriculum or scope no longer exists is marked **Outdated** and offers only ending it. An ended role can be taken on again: the same learning record continues it, another one begins a new role.
 
 The **"Curricula" page** comprises four sections:
 
 1. **Visual introduction:** Four-panel *Nano Banana Pro* cartoon explaining the Curriculum Champion concept.
-2. **Registration action:** **"Connect with GitHub"** button initiating OAuth verification and role signup.
+2. **My Champion roles:** sign-in via **"Connect with GitHub"**, the account's roles with their trials, **Add a role** and **End role**.
 3. **Curriculum directory:** Full catalog of available curricula with total atomic goals, aggregated mastered achievements, QA milestone (`M0`–`M7`), and human-trial badge.
-4. **Champion leaderboard:** Per-curriculum roster displaying public GitHub ID, masked SkillPilot ID, and GitHub Issue / Pull Request contribution counts.
+4. **Champion leaderboard:** Per-curriculum roster of the active Champions (and of ended roles with a confirmed trial) displaying public GitHub ID, masked SkillPilot ID, and GitHub Issue / Pull Request contribution counts.

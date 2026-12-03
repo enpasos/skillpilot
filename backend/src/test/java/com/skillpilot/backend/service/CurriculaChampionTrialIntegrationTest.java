@@ -88,7 +88,7 @@ class CurriculaChampionTrialIntegrationTest {
         evidence(a); evidence(b);
         var finished = curricula.updateChampionTrial("test-owner", champion.getId(), new ChampionTrialRequest("complete", true));
         assertThat(finished.trial().state()).isEqualTo("completed");
-        curricula.deregisterChampions("test-owner", List.of("test-curriculum"));
+        curricula.endChampionRole("test-owner", champion.getId());
         entityManager.flush(); entityManager.clear();
         CurriculumChampion stored = champions.findById(champion.getId()).orElseThrow();
         assertThat(stored.getAssignmentEndedAt()).isNotNull();
@@ -211,6 +211,85 @@ class CurriculaChampionTrialIntegrationTest {
         assertThat(physicsQuality.qualityStatus()).isEqualTo("human_trial_in_progress");
         assertThat(physicsQuality.humanTrial().practicedGoals()).isZero();
         assertThat(publicView.humanTrialSubjectCount()).isEqualTo(1);
+    }
+
+    @Test
+    void aCourseTheLadderDoesNotCoverIsMachineCheckedByItsUnitGatesAndEveryOtherOneIsExperimental() {
+        learner.setSelectedCurriculum("course"); learners.saveAndFlush(learner);
+        champion.setCurriculumId("course"); champions.saveAndFlush(champion);
+        CurriculaService service = serviceOutsideTheLadder(Map.of("covered-elsewhere",
+                new CurriculumQualitySnapshotProvider.CurriculumQualityEntry(
+                        "covered-elsewhere", "Physik", "M7", 2, 2, 0, 0, 0, 0, true)));
+
+        assertThat(statusOf(service, "course")).isEqualTo("machine_qa");
+        assertThat(statusOf(service, "plain")).isEqualTo("experimental");
+        // Another look at curricula judged elsewhere is no curriculum to judge.
+        assertThat(statusOf(service, "compatibility-view")).isNull();
+        assertThat(statusOf(service, "legacy-view")).isNull();
+
+        // The champion's own progress in the course is the running human trial, as it is from M5.
+        when(learnerService.getMasteryProjectedToGoalIds(eq(learner.getSkillpilotId()), anySet()))
+                .thenReturn(Map.of("a", new MasteryEntryDTO(1, Instant.parse("2026-12-01T00:00:00Z"))));
+        var profile = service.getChampionsByGithubId("test-owner").getFirst();
+        assertThat(profile.trial().state()).isEqualTo("in_progress");
+        assertThat(statusOf(service, "course")).isEqualTo("human_trial_in_progress");
+        // No findings are recorded for such a course, so its trial can run but never be confirmed.
+        evidence(a); evidence(b);
+        assertThat(service.getChampionsByGithubId("test-owner").getFirst().trial().canComplete()).isFalse();
+        assertThatThrownBy(() -> service.updateChampionTrial("test-owner", champion.getId(),
+                new ChampionTrialRequest("complete", true)))
+                .isInstanceOfSatisfying(ResponseStatusException.class,
+                        error -> assertThat(error.getStatusCode().value()).isEqualTo(409));
+        service.updateChampionTrial("test-owner", champion.getId(), new ChampionTrialRequest("pause", null));
+        assertThat(statusOf(service, "course")).isEqualTo("machine_qa");
+    }
+
+    @Test
+    void withoutAnyQualityStatusNoCurriculumGetsAJudgement() {
+        CurriculaService service = serviceOutsideTheLadder(Map.of());
+
+        assertThat(statusOf(service, "course")).isNull();
+        assertThat(statusOf(service, "plain")).isNull();
+    }
+
+    /** Two curricula without an entry in the quality status: a course built with units and a plain one. */
+    private CurriculaService serviceOutsideTheLadder(
+            Map<String, CurriculumQualitySnapshotProvider.CurriculumQualityEntry> entries) {
+        SkillLandscape course = new SkillLandscape(); course.setLandscapeId("course");
+        course.setTitle("Course"); course.setSubject("Mathematics"); course.setGoals(List.of(a, b));
+        course.setLearningUnitCoverage("complete");
+        SkillLandscape plain = new SkillLandscape(); plain.setLandscapeId("plain");
+        plain.setTitle("Plain"); plain.setSubject("Informatik"); plain.setGoals(List.of(goal("c")));
+        LandscapeService landscapes = mock(LandscapeService.class);
+        when(landscapes.getById("course")).thenReturn(course);
+        when(landscapes.getById("plain")).thenReturn(plain);
+        when(landscapes.getGoalDefinition("a")).thenReturn(a);
+        when(landscapes.getGoalDefinition("b")).thenReturn(b);
+        when(landscapes.getBaseCurricula()).thenReturn(List.of(
+                new LandscapeSummary("course", "Course", "", "US", null, "U", "Mathematics", "de", List.of()),
+                new LandscapeSummary("plain", "Plain", "", "DE", null, "TUM", "Informatik", "de", List.of()),
+                new LandscapeSummary("compatibility-view", "View", "", "DE", null, "Gymnasium", "View", "de",
+                        List.of(), true, false),
+                new LandscapeSummary("legacy-view", "Legacy", "", "DE", null, "Gymnasium", "Legacy", "de",
+                        List.of(), false, true)));
+        when(learnerService.getFilteredAtomicGoalIds(eq("course"), anyString(), isNull(), eq(false)))
+                .thenReturn(Set.of("a", "b"));
+        CurriculumQualitySnapshotProvider qualityProvider = () ->
+                new CurriculumQualitySnapshotProvider.CurriculumQualitySnapshot(entries, Map.of());
+        GitHubStatsService github = mock(GitHubStatsService.class);
+        when(github.getStats(anyString())).thenReturn(new GitHubStatsService.GitHubStats(0, 0));
+        ObjectMapper mapper = new ObjectMapper().findAndRegisterModules();
+        CurriculaService service = new CurriculaService(landscapes, mastery, learners, champions, github,
+                learnerService, mock(CompositionViewService.class), mapper, qualityProvider);
+        ReflectionTestUtils.setField(service, "championTrialService",
+                new ChampionTrialService(completions, fingerprints, mapper));
+        return service;
+    }
+
+    private static String statusOf(CurriculaService service, String curriculumId) {
+        return service.getSnapshot().curricula().stream()
+                .filter(curriculum -> curriculumId.equals(curriculum.curriculumId()))
+                .findFirst().orElseThrow().qualityStatus();
     }
 
     private void evidence(LearningGoal goal) {

@@ -12,14 +12,11 @@ public interface CurriculumChampionRepository extends JpaRepository<CurriculumCh
 
     List<CurriculumChampion> findByCurriculumIdOrderByCreatedAtAsc(String curriculumId);
 
-    List<CurriculumChampion> findAllByCurriculumIdAndGithubId(String curriculumId, String githubId);
-
-    Optional<CurriculumChampion> findByCurriculumIdAndTopicIdAndGithubId(String curriculumId, String topicId,
+    /** Ended roles stay as records, so one account or learner can have several rows for one scope. */
+    List<CurriculumChampion> findAllByCurriculumIdAndTopicIdAndGithubId(String curriculumId, String topicId,
             String githubId);
 
-    Optional<CurriculumChampion> findByCurriculumIdAndSkillpilotId(String curriculumId, String skillpilotId);
-
-    Optional<CurriculumChampion> findByCurriculumIdAndTopicIdAndSkillpilotId(String curriculumId, String topicId,
+    List<CurriculumChampion> findAllByCurriculumIdAndTopicIdAndSkillpilotId(String curriculumId, String topicId,
             String skillpilotId);
 
     List<CurriculumChampion> findByGithubId(String githubId);

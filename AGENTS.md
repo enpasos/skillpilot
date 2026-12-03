@@ -3536,6 +3536,37 @@ only under the rules version the generator writes
 the checked-in status file by a test): raise both together, otherwise every M7
 subject loses its public quality status.
 
+**Curricula outside the maturity ladder (Product Owner decision, 3 December
+2026).** The ladder M0–M7 covers the canonical Gymnasium subjects. A
+curriculum it does not cover is experimental. The exception is a course built
+with units whose landscape states `learningUnitCoverage: "complete"`: that
+statement puts it under the unit gates of CI, so it is machine-checked, and a
+Champion's progress in it is a running human trial as it is from M5 (a
+confirmed completion needs recorded findings, which such a course does not have
+yet). Today that is the Linear Algebra course; his words: of the university
+offers only Linear Algebra is good so far, and the preset must offer only it
+there. Compatibility and legacy views get no judgement, and no curriculum does
+while no quality status can be read at all (`CurriculaService.qualityStatus`,
+`heldByUnitGates`). This amends the sentences above: a curriculum without a
+status is now the rare case, and the category rule for it stays as the
+fallback. The preset of the learning start is unchanged, so "Sprachen &
+Weiterbildung" offers its experimental curricula one step lower and says so.
+
+**Champion roles are managed one at a time (3 December 2026).** The curricula
+page shows the roles of the signed-in GitHub account in one section ("Meine
+Champion-Rollen", `ChampionRoleManager`): each role with its scope, progress
+and trial, ended on its own (`POST /api/ui/curricula/champions/{id}/end`), and
+a role whose curriculum or scope no longer exists marked outdated. A new role
+is taken on in three steps (curriculum, scope, learning record); the learning
+record is the SkillPilot ID of the device, of an own role (`learnerFromRoleId`,
+resolved by the server, so the ID is never sent back to the browser) or
+another one. Every refusal carries a code of `ChampionRoleApi`, because error
+bodies have no message text in production. Ended roles stay as records: the
+public directory lists an ended role only for a confirmed trial, taking a role
+up again with the same learning record continues it, and with another one a
+new role begins. A role is only ever registered for the signed-in account;
+the route that took the account from the request body is removed.
+
 ---
 
 ## 8. Ideas for future work (for agents and humans)
