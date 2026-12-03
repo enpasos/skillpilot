@@ -27,6 +27,7 @@ PHYSICS_MANIFEST_SHA256 = "sha256:831ab223898d271e4db6312445cff8a23fc0e1aef4a40d
 TRUSTED_MANIFESTS = {
     MANIFEST_PATH: MANIFEST_SHA256,
     "curricula/DE/Gymnasium/quality/goal-visualization-review/math-p3-20261202-renderer-b03-v1/manifest.json": "sha256:fb8c55d5c97b92afc4bdc844e56cb1fbb43d04f3871a3e85d49fcd6e461c1f2d",
+    "curricula/DE/Gymnasium/quality/goal-visualization-review/math-p3-20261203-renderer-b04-v1/manifest.json": "sha256:ba8a610f76cdcc4fd3bbd913ded98253e152144f133478fe3c56c15961ab1b3b",
 }
 TRUSTED_MANIFESTS_BY_SUBJECT = {
     "mathematik": TRUSTED_MANIFESTS,
