@@ -28,34 +28,38 @@
     "slugApproved": false,
     "rule": "The Directory slug is version-neutral and is never changed or treated as a protocol version."
   },
+  "endpointPolicy": {
+    "decidedAt": "2026-12-03",
+    "decidedBy": "product-owner",
+    "rule": "Claude has one endpoint. No second endpoint and no listing per version is created. An incompatible change is made on this endpoint with a replacement tool beside the old one; a change of OAuth issuer, resource or identity is a one-time cutover with a new connection.",
+    "permanentEndpoint": "https://mcp-claude.skillpilot.com/mcp",
+    "servedBeforeCutover": "https://mcp-claude-v1.skillpilot.com/mcp",
+    "cutoverState": "pending",
+    "cutoverRule": "The connector moves to the permanent endpoint once, before the submission. Until then production serves the earlier host; the listing is submitted only with the permanent endpoint."
+  },
   "majorLines": [
     {
       "major": 1,
       "endpoint": "https://mcp-claude-v1.skillpilot.com/mcp",
       "status": "pre_submission_candidate_rebuild",
-      "compatibilityPolicy": "The Product Owner may still change the pre-submission v1 candidate. From submission on, the v1 line takes only backward-compatible fixes and additions, checked by the normal CI; a breaking change gets a new major line with its own endpoint. There is no submission freeze (Product Owner, 28 November 2026)."
-    },
-    {
-      "major": 2,
-      "endpoint": "https://mcp-claude-v2.skillpilot.com/mcp",
-      "status": "unallocated",
-      "compatibilityPolicy": "This endpoint is created only by a future Product Owner decision for a breaking protocol, identity, OAuth or state-semantics change."
+      "compatibilityPolicy": "The Product Owner may still change the pre-submission candidate. The server keeps every tool that a published skill names for as long as that plugin version names the endpoint the server serves; the backend contract test holds this. There is no submission freeze (Product Owner, 28 November 2026) and no second endpoint (Product Owner, 3 December 2026). The number 1 names the internal adapter and no public version."
     }
   ],
   "breakingChangeProcessAppliesAfter": "submission",
   "breakingChangeProcess": [
-    "Open a new major-line design and threat review without changing v1.",
-    "Use a separate DNS name, OAuth audience, secrets, test fixtures and acceptance evidence.",
-    "Run real-Claude acceptance, including the coach test through Claude's web interface, for the new major.",
-    "Keep v1 available during an explicit migration window.",
-    "Update Directory metadata and privacy statements through the Anthropic dashboard when the offered behavior changes.",
-    "Retire v1 only after documented migration, rollback and Product Owner approval."
+    "Deploy the server first as a superset: add the replacement tool or the optional field beside what exists.",
+    "Publish the plugin version whose skill uses the replacement; Anthropic checks each version before installed copies receive it.",
+    "Keep every tool a published skill names. A tool leaves the catalogue only with a recorded Product Owner decision that ends the plugin versions naming it.",
+    "Change OAuth issuer, resource or identity only as a one-time cutover with a new connection, never through a second endpoint.",
+    "Update Directory metadata and privacy statements through the Anthropic dashboard when the offered behavior changes."
   ],
   "anthropicCurrentBehavior": {
-    "checkedAt": "2026-08-23",
+    "checkedAt": "2026-12-03",
     "source": "https://claude.com/docs/connectors/building/after-publishing",
-    "toolSurfaceUpdates": "Anthropic currently says remote MCP tool changes are deployed to the live server without resubmission and are picked up on the next connection.",
-    "semverDisclaimer": "Anthropic does not define a SemVer or major-upgrade protocol for remote MCP connectors.",
+    "toolSurfaceUpdates": "Anthropic says tool changes are deployed to the live server without resubmission; the tool names shown on the listing are changed by a listing edit that a reviewer approves. When Claude reads a changed tool list is not stated.",
+    "pluginUpdates": "The directory checks each new plugin version before installed copies receive it; by default a reviewer publishes each version, and the last published version is served until a newer one is published.",
+    "staging": "Anthropic states that there is no separate staging environment: a listed server is tested in production.",
+    "semverDisclaimer": "Anthropic defines neither a SemVer or major-upgrade procedure for remote MCP connectors nor a way to change the server address of a published listing.",
     "slugRule": "The Directory slug is permanent after publication."
   },
   "productOwnerContractChanges": [

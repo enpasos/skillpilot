@@ -132,6 +132,6 @@ nicht zugesagt.
 
 Plugin und Konnektor haben getrennte Veröffentlichungszyklen. Kompatible
 Plugin-Verbesserungen erhöhen die SemVer-Version des Plugins; der
-Directory-Slug `skillpilot` bleibt versionsneutral. Ein späterer echter Bruch
-des Konnektorvertrags würde nur nach eigener Produktentscheidung in einer neuen
-Hauptversion entwickelt. Claude v2 ist derzeit nicht vergeben.
+Directory-Slug `skillpilot` bleibt versionsneutral. SkillPilot bietet für
+Claude einen Konnektor an. Verbesserungen des Dienstes erreichen diesen
+Konnektor direkt; einen eigenen Konnektor je Version gibt es nicht.

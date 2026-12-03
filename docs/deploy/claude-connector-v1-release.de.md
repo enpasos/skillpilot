@@ -15,13 +15,15 @@ OpenAI-v1-vHost oder das Deny-Include.
 
 Der Product Owner hat am 23. August 2026 den noch nicht eingereichten Claude-v1-Kandidaten
 entsperrt, damit er rund um erstparteieigene 24-Stunden-Lernsitzungen neu aufgebaut
-werden konnte. Claude v2 bleibt unzugewiesen. Seit dem 28. November 2026 ist der Kandidat der
+werden konnte. Seit dem 28. November 2026 ist der Kandidat der
 Commit, den die Produktion bei der Einreichung ausführt, wie ihn
 `https://skillpilot.com/version.json` nennt; es gibt keine eingefrorene Kopie und keinen
 Einreichungsstopp. `ai/claude/connector-v1/release/contract-baseline.json` ist ein historischer
-Stand vom 28. September 2026 und wird nicht aktualisiert. Ab der Einreichung nimmt v1 nur
-rückwärtskompatible Änderungen auf, geprüft durch das normale CI; eine inkompatible Änderung
-bekommt eine neue Hauptlinie mit eigenem Endpunkt.
+Stand vom 28. September 2026 und wird nicht aktualisiert. Seit dem 3. Dezember 2026 hat Claude
+einen Endpunkt, `https://mcp-claude.skillpilot.com/mcp`: Ein zweiter Endpunkt entsteht nicht, und
+der Connector wechselt in einem einmaligen Schritt vor der Einreichung dorthin. Bis dahin nennt
+dieses Runbook den Host, den die Produktion bedient. Der Server behält jedes Tool, das ein
+veröffentlichtes Skill nennt; eine inkompatible Änderung bekommt ein Ersatz-Tool neben dem alten.
 
 ## 1. Repository-Preflight
 
@@ -399,6 +401,7 @@ Maßgebliche Plugin-Referenzen:
 - [Discover and install plugins](https://code.claude.com/docs/en/discover-plugins)
 
 Kompatible reine Skill-Verbesserungen erhöhen die Plugin-SemVer eigenständig.
-Eine brechende Änderung am MCP-, OAuth-, Identitäts- oder Zustandsvertrag erfordert weiterhin einen separat
-geprüften Connector-Major samt eigenem Endpunkt; ein Plugin-Major darf eine solche
-serverseitige brechende Änderung niemals kaschieren.
+Claude hat einen Endpunkt (Product Owner, 3. Dezember 2026): Eine inkompatible Änderung am
+MCP-Vertrag bekommt ein Ersatz-Tool neben dem alten, und eine Änderung an OAuth, Identität oder
+Resource ist ein einmaliger Wechsel mit neuer Verbindung. Ein Plugin-Major darf eine solche
+serverseitige Änderung niemals kaschieren.

@@ -506,10 +506,52 @@ test("lifecycle rejects a widened or missing Claude-v1-only unfreeze", () => {
   result = validateClaudeReleaseState(widened);
   assert.ok(result.errors.some((message) => message.includes("Claude-v1-only")));
 
-  const allocatedV2 = readyFixture();
-  allocatedV2.lifecycle.majorLines[1].status = "planned";
-  result = validateClaudeReleaseState(allocatedV2);
-  assert.ok(result.errors.some((message) => message.includes("future v2 line")));
+});
+
+test("lifecycle keeps Claude on one endpoint and submits only the permanent one", () => {
+  const current = {
+    listing: readJson("ai/claude/connector-v1/directory-listing.json"),
+    gates: readJson("ai/claude/connector-v1/release-gates.json"),
+    lifecycle: readJson("ai/claude/connector-v1/release/lifecycle.json"),
+    evidence: readJson("ai/claude/connector-v1/evidence/manifest.json"),
+    pluginEvidence: readJson("ai/claude/plugin/skillpilot-coach-v1/release/evidence-manifest.json"),
+  };
+  assert.deepEqual(validateClaudeReleaseState(current).errors, []);
+
+  const secondEndpoint = readyFixture();
+  secondEndpoint.lifecycle.majorLines.push({
+    major: 2,
+    endpoint: "https://mcp-claude-v2.skillpilot.com/mcp",
+    status: "unallocated",
+  });
+  let result = validateClaudeReleaseState(secondEndpoint);
+  assert.ok(result.errors.some((message) => message.includes("must not name a second one")));
+
+  const withoutDecision = readyFixture();
+  delete withoutDecision.lifecycle.endpointPolicy;
+  result = validateClaudeReleaseState(withoutDecision);
+  assert.ok(result.errors.some((message) => message.includes("Claude has one endpoint")));
+
+  const otherPermanentEndpoint = readyFixture();
+  otherPermanentEndpoint.lifecycle.endpointPolicy.permanentEndpoint =
+    "https://mcp-claude-v1.skillpilot.com/mcp";
+  result = validateClaudeReleaseState(otherPermanentEndpoint);
+  assert.ok(result.errors.some((message) => message.includes("2026-12-03 Product Owner decision")));
+
+  const submittedBeforeCutover = readyFixture();
+  const realLifecycle = readJson("ai/claude/connector-v1/release/lifecycle.json");
+  submittedBeforeCutover.lifecycle.endpointPolicy.cutoverState = "pending";
+  submittedBeforeCutover.lifecycle.majorLines[0].endpoint =
+    realLifecycle.endpointPolicy.servedBeforeCutover;
+  submittedBeforeCutover.listing.connector.serverUrl =
+    realLifecycle.endpointPolicy.servedBeforeCutover;
+  result = validateClaudeReleaseState(submittedBeforeCutover);
+  assert.ok(result.errors.some((message) => message.includes("permanent endpoint (cutoverState=done)")));
+
+  const stateContradictsListing = readyFixture();
+  stateContradictsListing.lifecycle.endpointPolicy.cutoverState = "pending";
+  result = validateClaudeReleaseState(stateContradictsListing);
+  assert.ok(result.errors.some((message) => message.includes("cutover state must say which endpoint")));
 });
 
 test("lifecycle defines the candidate as the running commit without a submission freeze", () => {
@@ -595,6 +637,10 @@ function readyFixture() {
   lifecycle.state = "READY_FOR_SUBMISSION";
   lifecycle.majorLines[0].status = "pre_submission_candidate_rebuild";
   lifecycle.directoryIdentity.slugApproved = true;
+  // A listing is submitted only after the one-time cutover to the permanent endpoint.
+  lifecycle.endpointPolicy.cutoverState = "done";
+  lifecycle.majorLines[0].endpoint = lifecycle.endpointPolicy.permanentEndpoint;
+  listing.connector.serverUrl = lifecycle.endpointPolicy.permanentEndpoint;
   gates.submissionReady = true;
 
   const approvedRecord = (id, gateId) => ({

@@ -739,6 +739,15 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   six server checks are recorded once in the plugin dossier (`plugin:`
   references). Android chat is deferred. Both checkers run in CI; see
   `AGENTS.md` §0.1.
+- **Claude has one endpoint (3 December 2026)**:
+  `https://mcp-claude.skillpilot.com/mcp`, reached by one cutover before the
+  submission; until then production serves `mcp-claude-v1.skillpilot.com`. No
+  second endpoint and no listing per version. The server keeps every tool a
+  published skill names while that plugin names the served endpoint
+  (`ClaudeV1McpContractTest`); a replacement gets a new name beside the old
+  tool. A rule that must hold at once belongs in a backend check or a tool
+  result, not in the skill or late in the server instructions. See
+  `AGENTS.md` §0.1.
 - **Licensing**: Apache-2.0 for software, CC-BY-4.0 for own curriculum content
   (see `LICENSING.md`); never relicense third-party material.
 
