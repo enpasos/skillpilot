@@ -93,7 +93,7 @@ class CompositionViewUnitsTest {
 
     @Test
     @SuppressWarnings("unchecked")
-    void theSwappedPairMergesWithTheParentsOfItsFirstViewAndReportsEachSwappedUnit(@org.junit.jupiter.api.io.TempDir Path directory)
+    void theSwappedPairIsServedInTheBackendsMergeOrderAsTheFixtureExpects(@org.junit.jupiter.api.io.TempDir Path directory)
             throws Exception {
         Map<String, Object> fixture = ((List<Map<String, Object>>) expected().get("cases")).stream()
                 .filter(item -> "swap-gk+swap-lk:absent+basis+maximum".equals(item.get("id"))).findFirst().orElseThrow();
@@ -101,25 +101,12 @@ class CompositionViewUnitsTest {
         Set<String> orientation = orientationGoals((String) fixture.getOrDefault("subject", expected().get("subject")));
         List<Map<String, Object>> sources = new ArrayList<>();
         for (String file : files) sources.add(read(file));
-        // The fixture's merge order is the order of its views: every merged unit keeps the parent of the first view.
-        for (String key : (List<String>) fixture.get("selections")) {
-            List<List<Map<String, Object>>> roots = sources.stream().map(source -> (List<Map<String, Object>>)
-                    CompositionViewExtensions.select(source, selection(key)).view().get("rootNodes")).toList();
-            Map<String, Object> merged = Map.of("viewId", "merged:" + String.join("+", files), "rootNodes",
-                    CourseProfileCompositionViewMerger.mergeSources(roots));
-            assertUnits(at(fixture, key), merged, CompositionViewUnits.units(merged), (List<Map<String, Object>>) fixture.get("units"), orientation);
-            assertThat(CompositionViewUnits.derivedCoverage(merged, null)).as(at(fixture, key)).isEqualTo(fixture.get("learningUnitCoverage"));
-        }
-        // Each swapped unit is a level 2 finding of the family, merged. (The validators also report the two single
-        // views' disagreement; the backend's rule 4 for single views compares the declared units of a 1.4 family only.)
-        List<Map<String, Object>> family = (List<Map<String, Object>>) fixture.get("familyFindings");
-        assertThat(CompositionViewUnits.validateMergedParents(sources, "swap")).allMatch(finding -> finding.level() == 2
-                        && CompositionViewUnits.RULE_FAMILY.equals(finding.rule()))
-                .extracting(CompositionViewUnits.Finding::unit).containsExactlyInAnyOrderElementsOf(family.stream()
-                        .filter(finding -> Boolean.TRUE.equals(finding.get("merged"))).map(finding -> (String) finding.get("unitId")).toList());
-        // A learner's combined request merges the Leistungskurs first (CompositionViewService.matchCourseProfileScope,
-        // unchanged): the served tree keeps the Leistungskurs parents, the mirror image, and the load reports the same
-        // two units. Both views load and the merged view is served, not refused.
+        // The fixture lists its views in the backend's merge order, the Leistungskurs first (builder A, 3 December 2026).
+        assertThat(sources).extracting(source -> ((Map<String, Object>) source.get("scope")).get("courseProfile"))
+                .containsExactly("LK", "GK");
+        // A learner's combined request, as the service serves it (CompositionViewService.matchCourseProfileScope ranks
+        // the Leistungskurs first): both views load, the merged view is served, and its units are the fixture's,
+        // ganzes > b > a, for every stored choice.
         Path views = java.nio.file.Files.createDirectories(directory.resolve("DE/Gymnasium/composition-views/einheitenfach"));
         for (String file : files) java.nio.file.Files.copy(FIXTURE.resolve(file), views.resolve(file));
         var properties = new com.skillpilot.backend.landscape.LandscapeProperties();
@@ -128,11 +115,30 @@ class CompositionViewUnitsTest {
         var served = service.findLearnerScopeView((String) sources.getFirst().get("landscapeId"),
                 Map.of("schoolForm", "Gymnasium", "jurisdiction", "DE-HB", "stage", "SekII", "courseProfile", "GK+LK"));
         assertThat(served.get("viewId")).isEqualTo("merged:units-swap-lk+units-swap-gk");
-        assertThat(CompositionViewUnits.units(served)).extracting(CompositionViewUnits.Unit::nodeId).containsExactly("ganzes", "b", "a");
-        assertThat(CompositionViewUnits.units(served)).extracting(CompositionViewUnits.Unit::parentNodeId).containsExactly(null, "ganzes", "b");
+        List<Map<String, Object>> expectedUnits = (List<Map<String, Object>>) fixture.get("units");
+        assertThat(expectedUnits).extracting(unit -> unit.get("id")).containsExactly("ganzes", "b", "a");
+        for (String key : (List<String>) fixture.get("selections")) {
+            var selected = service.selectExtensionsForLearnerScope(served, selection(key)).view();
+            assertUnits(at(fixture, key), selected, CompositionViewUnits.units(selected), expectedUnits, orientation);
+            assertThat(CompositionViewUnits.derivedCoverage(selected, null)).as(at(fixture, key)).isEqualTo(fixture.get("learningUnitCoverage"));
+            // A reader that merges in the fixture's list order builds the same tree.
+            List<List<Map<String, Object>>> roots = sources.stream().map(source -> (List<Map<String, Object>>)
+                    CompositionViewExtensions.select(source, selection(key)).view().get("rootNodes")).toList();
+            Map<String, Object> listOrder = Map.of("viewId", served.get("viewId"), "rootNodes", CourseProfileCompositionViewMerger.mergeSources(roots));
+            assertUnits(at(fixture, key) + " list order", listOrder, CompositionViewUnits.units(listOrder), expectedUnits, orientation);
+        }
+        // Each swapped unit is a level 2 finding of the family, merged, measured at load and by the merge-order check.
+        // (The validators also report the two single views' disagreement; the backend's rule 4 for single views compares
+        // the declared units of a 1.4 family only.)
+        List<String> mergedFindings = ((List<Map<String, Object>>) fixture.get("familyFindings")).stream()
+                .filter(finding -> Boolean.TRUE.equals(finding.get("merged"))).map(finding -> (String) finding.get("unitId")).toList();
+        assertThat(CompositionViewUnits.validateMergedParents(sources, "swap")).allMatch(finding -> finding.level() == 2
+                        && CompositionViewUnits.RULE_FAMILY.equals(finding.rule()))
+                .extracting(CompositionViewUnits.Finding::unit).containsExactlyInAnyOrderElementsOf(mergedFindings);
         assertThat(service.unitFindings().values()).flatMap(list -> list)
                 .filteredOn(finding -> finding.location().contains("merged"))
-                .extracting(CompositionViewUnits.Finding::unit).containsExactlyInAnyOrder("a", "b");
+                .allMatch(finding -> finding.level() == 2 && finding.detail().contains("(merged: the parent of the first view applies)"))
+                .extracting(CompositionViewUnits.Finding::unit).containsExactlyInAnyOrderElementsOf(mergedFindings);
     }
 
     @SuppressWarnings("unchecked")
