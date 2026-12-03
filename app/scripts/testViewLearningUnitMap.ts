@@ -26,7 +26,7 @@ const read = (path: string) => JSON.parse(readFileSync(resolve(root, path), 'utf
 const subject = read(`${FIXTURE}/subject.json`) as SkillLandscape
 const expected = read(`${FIXTURE}/expected-units.json`) as {
   goals: Record<string, string>
-  cases: Array<{ id: string; views: string[]; selections: string[]
+  cases: Array<{ id: string; subject?: string; views: string[]; selections: string[]
     units: Array<{ id: string; label: string; labelEn: string | null; declared: boolean; parentUnitId: string | null; order: number; after: string[]
       openingGoalId: string | null; ownGoalIds: string[]; boardOrder: 'built' | 'cycle'; boardEdges: string[][] }> }>
 }
@@ -79,7 +79,8 @@ let boards = 0, cycleBoards = 0, directGoals = 0
 // The fixture's own subject, and the same subject under the Physics landscape ID (a preview subject with shared stage
 // identities: the root node sek1 of the format 1.2 view would join the stage Sekundarstufe I there, see below).
 for (const landscapeId of [subject.landscapeId, PHYSICS])
-for (const fixtureCase of expected.cases.filter(item => item.views.length === 1 && !(landscapeId === PHYSICS && item.id.startsWith('sek1')))) {
+// A case with its own catalog (the unwrapped root) is a case of the unit projection, not of this subject's map.
+for (const fixtureCase of expected.cases.filter(item => item.views.length === 1 && !item.subject && !(landscapeId === PHYSICS && item.id.startsWith('sek1')))) {
   for (const selection of fixtureCase.selections) {
     const authored = read(`${FIXTURE}/${fixtureCase.views[0]}`) as Record<string, unknown> & { viewId: string }
     const source = { ...authored, landscapeId }

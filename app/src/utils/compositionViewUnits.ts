@@ -115,8 +115,6 @@ export interface ViewUnitTree<G extends TreeGoal = TreeGoal> {
   viewId?: string
   /** The view's own coverage statement; without it, the statement its structure goals carry. */
   coverage?: LearningUnitCoverageStatement
-  /** Goals that stand for an unwrapped root structure of the view, by goal id (a view of format 1.4 marks them itself). */
-  anchors?: ReadonlyMap<string, { nodeId: string; labelEn?: string }>
   /** The opening a learning material binds to a section (`curricula/unit-learning-materials.json`), where one does. */
   materialOpening?: (goal: G) => string | undefined
 }
@@ -136,7 +134,7 @@ export function viewLearningUnitOf(goal: TreeGoal | undefined): ViewLearningUnit
 }
 
 const nodeIdOf = (goal: TreeGoal) => String(goal.extendedData?.compositionNodeId ?? goal.extendedData?.compositionAnchorNodeId ?? '')
-/** A canonical goal that stands for the view's unwrapped root structure and says so itself (view format 1.4). */
+/** A canonical goal that stands for the view's unwrapped root structure: the runtime marks it where it unwraps the node. */
 const isMarkedAnchor = (goal: TreeGoal) => typeof goal.extendedData?.compositionAnchorNodeId === 'string'
 const viewIdOf = (goal: TreeGoal) => String(goal.extendedData?.compositionViewId ?? '')
 
@@ -156,15 +154,11 @@ export function projectViewLearningUnits<G extends TreeGoal>(tree: ViewUnitTree<
   const report = (rule: ViewUnitRule, message: string, at: { unitId?: string; goalId?: string } = {}) =>
     findings.push({ rule, level: VIEW_UNIT_RULE_LEVELS[rule], viewId, ...at, message })
   const inView = (goal: G) => !tree.viewId || viewIdOf(goal) === tree.viewId
-  /** The section a goal stands for: a structure goal of the view, or a goal that stands for its unwrapped root. */
+  /** The section a goal stands for: a structure goal of the view, or the goal the runtime marks for its unwrapped root. */
   const sectionOf = (goal: G): { nodeId: string; labelEn?: string } | undefined => {
-    if (isViewStructureGoal(goal) && inView(goal)) {
-      const labelEn = goal.extendedData?.compositionLabelEn
-      return { nodeId: nodeIdOf(goal), ...(text(labelEn) ? { labelEn } : {}) }
-    }
-    const anchor = tree.anchors?.get(goal.id)
-    if (anchor) return anchor
-    return isMarkedAnchor(goal) && inView(goal) ? { nodeId: nodeIdOf(goal) } : undefined
+    if (!(isViewStructureGoal(goal) || isMarkedAnchor(goal)) || !inView(goal)) return undefined
+    const labelEn = goal.extendedData?.compositionLabelEn
+    return { nodeId: nodeIdOf(goal), ...(text(labelEn) ? { labelEn } : {}) }
   }
   const onPath = new Set<string>()
   // The structure nodes of the view above the goal being visited, an elective one as `<node>#<extension>`.
@@ -260,10 +254,11 @@ export function projectViewLearningUnits<G extends TreeGoal>(tree: ViewUnitTree<
   for (const root of tree.roots) visit(root, undefined, undefined)
 
   // A section is a unit when it holds a target below it; sections without one leave no unit.
-  const unitById = new Map(units.map(unit => [unit.id, unit]))
-  const holds = (unit: ProjectedViewUnit): boolean => unit.ownGoalIds.length > 0
-    || unit.childUnitIds.some(child => holds(unitById.get(child)!))
-  const kept = new Set(units.filter(holds).map(unit => unit.id))
+  // Bottom-up over the list in tree order (a unit after its parent), so no walk can follow a cycle.
+  const kept = new Set<string>()
+  for (const unit of [...units].reverse()) {
+    if (unit.ownGoalIds.length > 0 || unit.childUnitIds.some(child => kept.has(child))) kept.add(unit.id)
+  }
   units = units.filter(unit => kept.has(unit.id))
   for (const unit of units) unit.childUnitIds = unit.childUnitIds.filter(child => kept.has(child))
 
@@ -349,14 +344,17 @@ const agrees = (unit: ProjectedViewUnit, other: ProjectedViewUnit) => {
 const subtreeTargets = (projection: ViewUnitProjection, unitId: string): Set<string> => {
   const byId = new Map(projection.units.map(unit => [unit.id, unit]))
   const result = new Set<string>()
-  const visit = (id: string) => {
-    const unit = byId.get(id)
-    if (!unit) return
+  // A reader never trusts that a structure is a tree: each unit is visited once.
+  const seen = new Set<string>()
+  const pending = [unitId]
+  while (pending.length) {
+    const unit = byId.get(pending.pop()!)
+    if (!unit || seen.has(unit.id)) continue
+    seen.add(unit.id)
     unit.ownGoalIds.forEach(goalId => result.add(goalId))
     unit.preparationGoalIds.forEach(goalId => result.add(goalId))
-    unit.childUnitIds.forEach(visit)
+    pending.push(...unit.childUnitIds)
   }
-  visit(unitId)
   return result
 }
 
@@ -450,43 +448,76 @@ export function compareViewUnitFamily(members: readonly ViewUnitFamilyMember[]):
 }
 
 /**
- * The units a learner of two merged course profiles sees, from the two views' units (rule 4 holds):
- * every unit of either view, its own goals the union of both.
+ * The units a learner of two merged course profiles sees, from the two views' units: every unit of either view,
+ * its own goals the union of both. Where rule 4 is broken the merged units stay a usable tree: each unit keeps the
+ * parent of the first view that carries it, and a unit whose parent differs is a level 2 `family` finding.
  */
 export function mergeViewUnitProjections(projections: readonly ViewUnitProjection[]): ViewUnitProjection {
+  const viewId = `merged:${projections.map(projection => projection.viewId).join('+')}`
   const byId = new Map<string, ProjectedViewUnit>()
+  const firstViewOf = new Map<string, string>()
   const units: ProjectedViewUnit[] = []
+  const familyFindings: ViewUnitFinding[] = []
   for (const projection of projections) for (const unit of projection.units) {
     const known = byId.get(unit.id)
     if (!known) {
-      const copy = { ...unit, ownGoalIds: [...unit.ownGoalIds], childUnitIds: [...unit.childUnitIds], after: [...unit.after],
+      const copy = { ...unit, ownGoalIds: [...unit.ownGoalIds], childUnitIds: [], after: [...unit.after],
         ancestry: [...unit.ancestry], preparationGoalIds: [...unit.preparationGoalIds] }
       byId.set(unit.id, copy)
+      firstViewOf.set(unit.id, projection.viewId)
       units.push(copy)
       continue
     }
+    if ((known.parentUnitId ?? null) !== (unit.parentUnitId ?? null)) {
+      const parent = (id: string | undefined) => id === undefined ? 'no parent unit' : `the parent ${id}`
+      familyFindings.push({ rule: 'family', level: 2, merged: true, viewId, unitId: unit.id,
+        message: `Unit ${unit.id} has ${parent(known.parentUnitId)} in ${firstViewOf.get(unit.id)} and ${parent(unit.parentUnitId)} in `
+          + `${projection.viewId}, which are merged for one learner; the merged units keep ${parent(known.parentUnitId)}` })
+    }
     known.ownGoalIds = [...new Set([...known.ownGoalIds, ...unit.ownGoalIds])].sort()
     known.preparationGoalIds = [...new Set([...known.preparationGoalIds, ...unit.preparationGoalIds])].sort()
-    known.childUnitIds = [...new Set([...known.childUnitIds, ...unit.childUnitIds])]
     known.after = [...new Set([...known.after, ...unit.after])]
   }
-  // Places among siblings follow the first view, then the units only the later views have.
+  // Every unit has exactly one parent: its parent in the first view that carries it. That parent is a unit of the same
+  // view, so the first view that carries the parent is that view or an earlier one, and within one view a parent lies
+  // one level higher. Along a chain of parents the pair (index of the first view, depth in it) therefore falls strictly:
+  // no chain returns to its start, and the merged units form a forest by construction. Children, places among the
+  // siblings, `after` and the ancestry are derived from that one parent, never united from both views.
   const siblings = new Map<string | undefined, ProjectedViewUnit[]>()
   for (const unit of units) siblings.set(unit.parentUnitId, [...siblings.get(unit.parentUnitId) ?? [], unit])
+  // Places among siblings follow the first view, then the units only the later views have.
   for (const group of siblings.values()) group.forEach((unit, index) => { unit.order = index })
-  // The list itself is in tree order (a unit before its children, siblings in their places), as for one view.
-  const inTreeOrder: ProjectedViewUnit[] = []
-  const visit = (parentUnitId: string | undefined) => {
-    for (const unit of siblings.get(parentUnitId) ?? []) { inTreeOrder.push(unit); visit(unit.id) }
+  for (const unit of units) {
+    unit.childUnitIds = (siblings.get(unit.id) ?? []).map(child => child.id)
+    const peers = new Set((siblings.get(unit.parentUnitId) ?? []).map(peer => peer.id))
+    unit.after = unit.after.filter(id => id !== unit.id && peers.has(id))
   }
-  visit(undefined)
-  for (const unit of units) if (!inTreeOrder.includes(unit)) inTreeOrder.push(unit)
+  // The list itself is in tree order (a unit before its children, siblings in their places), as for one view. The walk
+  // visits each unit once even if a parent chain were cyclic; a unit it cannot reach keeps its place at the end.
+  const inTreeOrder: ProjectedViewUnit[] = []
+  const placed = new Set<string>()
+  const pending = [...(siblings.get(undefined) ?? [])].reverse()
+  while (pending.length) {
+    const unit = pending.pop()!
+    if (placed.has(unit.id)) continue
+    placed.add(unit.id)
+    inTreeOrder.push(unit)
+    pending.push(...[...(siblings.get(unit.id) ?? [])].reverse())
+  }
+  for (const unit of units) if (!placed.has(unit.id)) inTreeOrder.push(unit)
+  // The ancestry continues the parent's merged ancestry with the structure nodes between parent and unit in the unit's view.
+  for (const unit of inTreeOrder) {
+    const parent = unit.parentUnitId === undefined ? undefined : byId.get(unit.parentUnitId)
+    if (!parent || !placed.has(parent.id)) continue
+    const at = unit.ancestry.findIndex(entry => entry.split('#')[0] === parent.id)
+    unit.ancestry = [...parent.ancestry, ...at >= 0 ? unit.ancestry.slice(at) : [parent.id]]
+  }
   units.splice(0, units.length, ...inTreeOrder)
   const owned = new Set(units.flatMap(unit => unit.ownGoalIds))
   const statements = projections.map(projection => projection.statedCoverage)
   const outside = [...new Set(projections.flatMap(projection => projection.goalIdsOutsideUnits))].filter(id => !owned.has(id)).sort()
   return {
-    viewId: `merged:${projections.map(projection => projection.viewId).join('+')}`,
+    viewId,
     landscapeId: projections[0]?.landscapeId ?? '',
     coverage: outside.length ? 'partial' : 'complete',
     ...(statements.every(statement => statement === 'complete') ? { statedCoverage: 'complete' as const }
@@ -497,7 +528,7 @@ export function mergeViewUnitProjections(projections: readonly ViewUnitProjectio
     groupingGoalIds: [...new Set(projections.flatMap(projection => projection.groupingGoalIds))],
     targetNodeIds: Object.assign({}, ...projections.map(projection => projection.targetNodeIds)) as Record<string, string[]>,
     targetClusterIds: Object.assign({}, ...projections.map(projection => projection.targetClusterIds)) as Record<string, string[]>,
-    findings: projections.flatMap(projection => projection.findings),
+    findings: [...projections.flatMap(projection => projection.findings), ...familyFindings],
   }
 }
 

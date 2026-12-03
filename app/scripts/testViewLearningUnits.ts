@@ -24,12 +24,12 @@ type View = Record<string, unknown> & { rootNodes: Node[]; viewId: string }
 type Node = Record<string, unknown> & { kind: string; id?: string; goalId?: string; children?: Node[] }
 
 const subject = read(`${VIEW_UNITS_FIXTURE}/subject.json`) as SkillLandscape
-type ExpectedFinding = { level: number; rule: string; unitId: string; goalId?: string }
+type ExpectedFinding = { level: number; rule: string; unitId: string; goalId?: string; merged?: true }
 const expected = read(`${VIEW_UNITS_FIXTURE}/expected-units.json`) as {
   goals: Record<string, string>
-  cases: Array<{ id: string; views: string[]; selections: string[]; statedCoverage: string | null; learningUnitCoverage: string
-    targetsOutsideUnits: string[]; findings: ExpectedFinding[]
-    units: Array<{ id: string; label: string; labelEn: string | null; declared: boolean; parentUnitId: string | null; order: number
+  cases: Array<{ id: string; subject?: string; views: string[]; selections: string[]; statedCoverage: string | null; learningUnitCoverage: string
+    targetsOutsideUnits: string[]; findings: ExpectedFinding[]; familyFindings?: ExpectedFinding[]
+    units: Array<{ id: string; focusGoalId?: string; label: string; labelEn: string | null; declared: boolean; parentUnitId: string | null; order: number
       after: string[]; openingGoalId: string | null; ownGoalIds: string[]; preparationGoalIds: string[]; boardOrder: string; boardEdges: string[][] }> }>
   familyFindings: ExpectedFinding[]
 }
@@ -51,6 +51,9 @@ for (const view of Object.values(views())) {
 const sek1 = read(`${VIEW_UNITS_FIXTURE}/units-sek1.view.json`) as View
 const schema12 = ajv.compile(read('contracts/composition-view/v1.2/composition-view.schema.json'))
 assert(schema12(sek1), `units-sek1: ${JSON.stringify(schema12.errors)}`)
+for (const name of ['units-root-preparation-first', 'units-root-section-first', 'units-swap-gk', 'units-swap-lk']) {
+  assert(schema12(read(`${VIEW_UNITS_FIXTURE}/${name}.view.json`)), `${name}: ${JSON.stringify(schema12.errors)}`)
+}
 const node = (view: View, id: string): Node => {
   const find = (nodes: Node[]): Node[] => nodes.flatMap(item => item.id === id ? [item] : find(item.children ?? []))
   return find(view.rootNodes)[0]
@@ -69,11 +72,12 @@ for (const [what, mutate] of schemaNegatives) {
 }
 
 // 2. The projection of each view, merged pair and stored choice equals the shared fixture.
-const project = (view: View, selection: string) => projectSourceViewUnits(subject, selectCompositionViewExtensions(view, selectionValue[selection]))
+const subjectOf = (fixture: { subject?: string }) => fixture.subject ? read(`${VIEW_UNITS_FIXTURE}/${fixture.subject}`) as SkillLandscape : subject
+const project = (view: View, selection: string, source = subject) => projectSourceViewUnits(source, selectCompositionViewExtensions(view, selectionValue[selection]))
 for (const fixture of expected.cases) {
   for (const selection of fixture.selections) {
     const sources = fixture.views.map(file => read(`${VIEW_UNITS_FIXTURE}/${file}`) as View)
-    const projections = sources.map(view => project(view, selection))
+    const projections = sources.map(view => project(view, selection, subjectOf(fixture)))
     const projection: ViewUnitProjection = projections.length === 1 ? projections[0] : mergeViewUnitProjections(projections)
     const label = `${fixture.id} (${selection})`
     assert.deepEqual(projections.flatMap(item => item.findings).filter(finding => finding.level === 1), [], `${label}: no level 1 view finding`)
@@ -91,6 +95,9 @@ for (const fixture of expected.cases) {
     })), fixture.units.map(unit => ({ id: unit.id, label: unit.label, labelEn: unit.labelEn, declared: unit.declared,
       parentUnitId: unit.parentUnitId, order: unit.order, after: unit.after, openingGoalId: unit.openingGoalId,
       ownGoalIds: unit.ownGoalIds, preparationGoalIds: unit.preparationGoalIds })), `${label}: units`)
+    // The focus of a unit is its structure goal; the goal the runtime marks for an unwrapped root stands for that root.
+    assert.deepEqual(projection.units.map(unit => unit.goalId), fixture.units.map((unit, index) => unit.focusGoalId
+      ?? (fixture.views.length === 1 ? `composition:${sources[0].viewId}:structure:${unit.id}` : projection.units[index]?.goalId)), `${label}: focus goals`)
   }
 }
 
@@ -106,7 +113,8 @@ const caseOf = (configuration: string) => {
   return expected.cases.find(fixture => fixture.id === `${id}:${fixture.selections.join('+')}`
     && selections.split('+').every(selection => fixture.selections.includes(selection)))!
 }
-const findingKey = (finding: { level: number; rule: string; unitId?: string; goalId?: string }) => JSON.stringify([finding.level, finding.rule, finding.unitId ?? null, finding.goalId ?? null])
+const findingKey = (finding: { level: number; rule: string; unitId?: string; goalId?: string; merged?: true }) =>
+  JSON.stringify([finding.level, finding.rule, finding.unitId ?? null, finding.goalId ?? null, finding.merged ?? false])
 for (const configuration of check.configurations) {
   const actual = check.report.filter(finding => finding.configuration === configuration.label).map(findingKey).sort()
   assert.deepEqual(actual, caseOf(configuration.label).findings.map(findingKey).sort(), `${configuration.label}: report findings`)
@@ -114,6 +122,29 @@ for (const configuration of check.configurations) {
 assert.deepEqual(check.report.filter(finding => !finding.configuration).map(findingKey).sort(), expected.familyFindings.map(findingKey).sort(),
   'rule 4 across the family')
 assert.deepEqual(check.report.filter(finding => finding.level === 1), [], 'no level 1 finding')
+// The cases with their own views and catalog: the unwrapped root (one unit through the goal the runtime marks, its opening by
+// the rule of every section) and two merged views that place two sections the other way round. The merged units stay a forest:
+// each unit keeps the parent of the first view, and a unit whose parent differs is a level 2 family finding (merged).
+for (const fixture of expected.cases.filter(item => item.subject || item.familyFindings)) {
+  const source = subjectOf(fixture)
+  const own = checkViewLearningUnits(fixture.views.map(file => read(`${VIEW_UNITS_FIXTURE}/${file}`) as View), new Map([[source.landscapeId, source]]),
+    new UnitGraph([source as never]))
+  const configuration = `${fixture.views.map(file => file.replace('.view.json', '')).join('+')}:${fixture.selections.join('+')}`
+  assert(own.configurations.some(item => item.label === configuration), `${fixture.id}: configuration ${configuration}`)
+  assert.deepEqual(own.report.filter(finding => finding.configuration === configuration).map(findingKey).sort(), fixture.findings.map(findingKey).sort(),
+    `${fixture.id}: report findings`)
+  assert.deepEqual(own.report.filter(finding => !finding.configuration).map(findingKey).sort(), (fixture.familyFindings ?? []).map(findingKey).sort(),
+    `${fixture.id}: rule 4 across its views`)
+  assert.deepEqual(own.report.filter(finding => finding.level === 1), [], `${fixture.id}: no level 1 finding`)
+}
+// The merged pair names the unit and both of its parents; the comparison of the two single views reports the same difference.
+const swap = checkViewLearningUnits(['units-swap-gk', 'units-swap-lk'].map(name => read(`${VIEW_UNITS_FIXTURE}/${name}.view.json`) as View), canonical, graph)
+assert.deepEqual(swap.report.filter(finding => finding.rule === 'family' && finding.configuration).map(finding => finding.message).sort(), [
+  'Unit a has the parent ganzes in units-swap-gk and the parent b in units-swap-lk, which are merged for one learner; the merged units keep the parent ganzes',
+  'Unit b has the parent a in units-swap-gk and the parent ganzes in units-swap-lk, which are merged for one learner; the merged units keep the parent a'])
+assert.deepEqual(swap.report.filter(finding => finding.rule === 'family' && !finding.configuration && finding.merged).map(finding => finding.message).sort(), [
+  'Unit a lies under ganzes in units-swap-gk and under ganzes / b in units-swap-lk, which are merged for one learner',
+  'Unit b lies under ganzes / a in units-swap-gk and under ganzes in units-swap-lk, which are merged for one learner'])
 // The report: per subject and view, the oversized units and the findings as rows.
 const report = buildViewUnitFindingsReport(check, [...Object.values(views()), sek1].map(view => ({ viewId: view.viewId, subject: 'fixture',
   landscapeId: String(view.landscapeId), viewFormatVersion: String(view.viewFormatVersion) })), graph)

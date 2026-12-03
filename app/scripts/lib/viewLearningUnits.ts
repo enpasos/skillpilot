@@ -29,7 +29,6 @@ import { isUnitMaterialSource } from '../../src/utils/unitLearningMaterial'
 import { validateLearningUnits, type UnitFinding, type UnitGraph, type UnitValidationResult } from './learningUnitContracts'
 
 type SourceView = Record<string, unknown> & { viewId?: unknown; landscapeId?: unknown; scope?: unknown; viewFormatVersion?: unknown }
-type SourceNode = Record<string, unknown> & { kind?: unknown; id?: unknown; goalId?: unknown; labelEn?: unknown; children?: unknown }
 
 /** Units above this many own ordinary goals are a level 2 finding (the size of a unit of the linear algebra course). */
 export const UNIT_SIZE = 8
@@ -45,8 +44,6 @@ export interface SourceViewProjectionOptions {
 const MERGED_PROFILES = new Set(['GK', 'LK'])
 const scopeOf = (view: SourceView): Record<string, string> =>
   view.scope && typeof view.scope === 'object' ? view.scope as Record<string, string> : {}
-const nodesOf = (value: unknown): SourceNode[] => Array.isArray(value) ? value.filter((node): node is SourceNode =>
-  !!node && typeof node === 'object' && !Array.isArray(node)) : []
 
 /** The units of one source view as the Cockpit projects it, after the given extension choice. */
 export function projectSourceViewUnits(canonical: SkillLandscape, view: SourceView,
@@ -61,22 +58,12 @@ export function projectSourceViewUnits(canonical: SkillLandscape, view: SourceVi
   const roots = [...goals.values()].filter(goal => goal.landscapeId === view.landscapeId && ((goal.tags ?? []).includes('root')
     || (!placedBelow.has(goal.id) && goal.extendedData?.compositionViewId === view.viewId))).map(goal => goal.id)
   const coverage = view.learningUnitCoverage === 'partial' || view.learningUnitCoverage === 'complete' ? view.learningUnitCoverage : undefined
-  // A single root structure may be unwrapped into the canonical root or a stage goal: that goal stands for the section.
-  const anchors = new Map<string, { nodeId: string; labelEn?: string }>()
-  const rootNodes = nodesOf(view.rootNodes)
-  const root = rootNodes.length === 1 && rootNodes[0].kind === 'structure' ? rootNodes[0] : undefined
-  if (root && !goals.has(`composition:${viewId}:structure:${String(root.id)}`)) {
-    const parents = new Map<string, string>()
-    for (const [parent, ids] of children) for (const id of ids) if (!parents.has(id)) parents.set(id, parent)
-    const firstSection = nodesOf(root.children).find(node => node.kind === 'structure')
-    const anchor = firstSection ? parents.get(`composition:${viewId}:structure:${String(firstSection.id)}`)
-      : roots.length === 1 ? roots[0] : undefined
-    if (anchor) anchors.set(anchor, { nodeId: String(root.id), ...(typeof root.labelEn === 'string' ? { labelEn: root.labelEn } : {}) })
-  }
+  // A single root structure that the runtime unwraps into the canonical root or a stage goal: the runtime marks that goal
+  // itself (`compositionAnchorNodeId` with the node's authored facts), and the projection reads the mark.
   const scope = scopeOf(view)
   const filters = [scope.courseProfile, scope.jurisdiction, scope.durationModel].filter((value): value is string => !!value)
   return projectViewLearningUnits({ goals, childrenOf: id => children.get(id) ?? [], roots, isOrientation, viewId,
-    ...(coverage ? { coverage } : {}), anchors, isTarget: goal => goalMatchesFilters(goal, filters),
+    ...(coverage ? { coverage } : {}), isTarget: goal => goalMatchesFilters(goal, filters),
     materialOpening: goal => materials.find(material => isUnitMaterialSource(material, goal))?.unit.orientationGoalId })
 }
 
@@ -138,14 +125,18 @@ function unitShapeFindings(label: string, projection: ViewUnitProjection, graph:
     return graph.has(key) ? graph.kind(key) : 'ordinary'
   }
   const byId = new Map(projection.units.map(unit => [unit.id, unit]))
-  const scope = new Map<string, string[]>()
+  // The goals of a unit's total scope, its own and those of the units below it. A reader never trusts that a merged
+  // or authored structure is a tree: the walk visits each unit once.
   const scopeOf = (id: string): string[] => {
-    const known = scope.get(id)
-    if (known) return known
-    const unit = byId.get(id)!
-    const value = [...unit.ownGoalIds, ...unit.childUnitIds.flatMap(scopeOf)]
-    scope.set(id, value)
-    return value
+    const goals: string[] = [], seen = new Set<string>(), pending = [id]
+    while (pending.length) {
+      const unit = byId.get(pending.pop()!)
+      if (!unit || seen.has(unit.id)) continue
+      seen.add(unit.id)
+      goals.push(...unit.ownGoalIds)
+      pending.push(...unit.childUnitIds)
+    }
+    return goals
   }
   const findings: ViewUnitReportFinding[] = []
   const at = (rule: ViewUnitReportRule, unitId: string | undefined, message: string, goalId?: string): ViewUnitReportFinding =>
@@ -223,7 +214,8 @@ export function checkViewLearningUnits(views: readonly SourceView[], canonicalBy
     for (const finding of ruleFindings) {
       viewFindings.push({ ...finding, message: `${label}: ${finding.message}` })
       report.push({ level: finding.level, rule: finding.rule, configuration: label, viewId: finding.viewId,
-        ...(finding.unitId ? { unitId: finding.unitId } : {}), ...(finding.goalId ? { goalId: finding.goalId } : {}), message: finding.message })
+        ...(finding.unitId ? { unitId: finding.unitId } : {}), ...(finding.goalId ? { goalId: finding.goalId } : {}),
+        ...(finding.merged ? { merged: true as const } : {}), message: finding.message })
     }
     const landscapeId = projection.landscapeId || String(views.find(view => String(view.viewId) === viewIds[0])?.landscapeId ?? '')
     const course = viewUnitsAsCourse({ ...projection, landscapeId })
@@ -277,12 +269,14 @@ export function checkViewLearningUnits(views: readonly SourceView[], canonicalBy
       const projection = mergeViewUnitProjections([pa, pb])
       const signature = signatureOf(projection)
       const known = distinct.get(signature)
+      // The single views' findings are reported with their own configurations; the merge keeps only its own.
       if (known) known.selections.push(key)
-      else distinct.set(signature, { selections: [key], projection: { ...projection, findings: [] } })
+      else distinct.set(signature, { selections: [key], projection: { ...projection,
+        findings: projection.findings.filter(finding => finding.viewId === projection.viewId) } })
     }
     for (const { selections, projection } of distinct.values()) {
       validate(`${String(a.viewId)}+${String(b.viewId)}:${selections.join('+')}`, [String(a.viewId), String(b.viewId)], selections, projection,
-        mergedUnitFindings(projection))
+        [...mergedUnitFindings(projection), ...projection.findings])
     }
   }
   return { configurations, viewFindings, unitFindings, results, report }
