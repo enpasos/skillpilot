@@ -1237,9 +1237,11 @@ was submitted, deployed or published.
   stays); the cutover package settles it. Its DNS entry has existed since
   3 December 2026. Certificate, nginx host, backend address and a plugin that
   names the new address are that package, and production needs the Product
-  Owner's instruction. Until then production serves the earlier host. The
-  internal routes `/internal/connectors/claude/v1/` keep their name: the
-  number names the adapter, no public version.
+  Owner's instruction. The repository names the permanent host since the
+  cutover state; production serves it from the first deployment of that state
+  on, and before that it served the earlier host. The internal routes
+  `/internal/connectors/claude/v1/` keep their name: the number names the
+  adapter, no public version.
 - How the cutover works (prepared on 3 December 2026): the backend answers
   the connector only under the host its build names and every other host gets
   404 (`ClaudeV1HostBoundaryFilter`); an access token counts only with that
@@ -1252,8 +1254,9 @@ was submitted, deployed or published.
   state whose Claude host nginx does not serve with a certificate of its own
   (`CHECK claude_endpoint_at_edge`), and it does so before the Git update,
   because the running backend reads the checkout. The nginx templates of the
-  permanent host (`deploy/nginx/skillpilot-claude-endpoint*.conf`) are the
-  served ones with the other host name; the connector checker compares them.
+  permanent host are `deploy/nginx/skillpilot-claude-endpoint*.conf`; those of
+  the earlier host left the repository with the cutover state, and its files
+  on the server stay until a rollback is no longer wanted.
   Merging the state that names the permanent host into `main` is the cutover,
   because the next deployment carries it out: only the Product Owner decides
   it. Steps: section 11 of `docs/deploy/claude-connector-v1-release.md`.
@@ -4532,7 +4535,7 @@ Provider-facing contracts must use derived temporary context instead:
   authenticated an OAuth connection subject and resolved it inside the backend.
   It is neither the active Claude lane nor a release path; leave the dormant
   code untouched unless its cleanup is explicitly decided.
-- Claude Connector v1 (`https://mcp-claude-v1.skillpilot.com/mcp`): connector
+- Claude Connector v1 (`https://mcp-claude.skillpilot.com/mcp`): connector
   OAuth, including optional `offline_access`, is transport-only. The shared
   first-party start creates a fresh opaque `spc_` learning session valid for
   exactly 24 hours only after the learner explicitly chooses Claude; every
@@ -4685,7 +4688,7 @@ Provider-facing contracts must use derived temporary context instead:
   authentication/context boundary. Do not expose the permanent SkillPilot ID just
   because an internal facade accepts it.
 - The SkillPilot Claude Connector v1 is a provider-isolated remote-MCP lane at
-  `https://mcp-claude-v1.skillpilot.com/mcp`. Its OAuth connection, including
+  `https://mcp-claude.skillpilot.com/mcp`. Its OAuth connection, including
   optional `offline_access`, is transport-only and never selects a learner:
   every tool requires the lane's own current `spc_` learning session as
   `learningSessionId`, and it never accepts or exposes an OpenAI

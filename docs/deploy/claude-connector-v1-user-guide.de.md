@@ -44,7 +44,7 @@ Das Connectors Directory bleibt ein eigener Eintrag nur für den Konnektor. Es
 ist keine Voraussetzung
 für die Plugin-Einreichung und enthält nicht den Coaching-Skill. Plugin und
 Directory-Eintrag dürfen gleichzeitig bestehen, wenn beide
-`https://mcp-claude-v1.skillpilot.com/mcp` verwenden; Claude zeigt für diesen
+`https://mcp-claude.skillpilot.com/mcp` verwenden; Claude zeigt für diesen
 gemeinsamen Server einen SkillPilot-Werkzeugsatz. Lege keinen zusätzlichen
 manuellen benutzerdefinierten Konnektor mit derselben URL an, wenn bereits eine
 der beiden Verbindungen besteht.
@@ -125,7 +125,7 @@ Erwachsene ab 18 Jahren. Eine native Nutzung des Plugins auf Mobilgeräten wird
 nicht zugesagt.
 
 - [SkillPilot](https://skillpilot.com)
-- [Datenschutzerklärung des Konnektors](https://mcp-claude-v1.skillpilot.com/privacy)
+- [Datenschutzerklärung des Konnektors](https://mcp-claude.skillpilot.com/privacy)
 - Hilfe: `support@skillpilot.com`
 
 ## Version

@@ -41,11 +41,11 @@ The following decisions are part of this concept:
 - The paused Claude beta in this repository is not the implementation base for
   the directory connector. It remains disabled.
 - Claude gets its own permanent MCP origin:
-  `https://mcp-claude-v1.skillpilot.com/mcp`.
-- Since 3 December 2026 that origin is `https://mcp-claude.skillpilot.com/mcp`,
-  Claude's one endpoint: no second endpoint is created, and the connector moves
-  there in one cutover before the submission. Until then this concept names the
-  host production serves. See the decision in `AGENTS.md` §0.1.
+  `https://mcp-claude.skillpilot.com/mcp`. It is Claude's one endpoint
+  (Product Owner, 3 December 2026): no second endpoint is created. The
+  connector was first served under `mcp-claude-v1.skillpilot.com` and moves in
+  one cutover before the submission; the earlier host is no alias. See the
+  decision in `AGENTS.md` §0.1.
 - Claude v1 is a provider-scoped package in the **existing deployable, existing
   JVM, existing systemd unit and existing database**. A second JVM is not an
   option.
@@ -324,7 +324,7 @@ Section 12.
 
 ```text
 ┌──────────────────────┐  ┌──────────────────────┐  ┌──────────────────────┐
-│ skillpilot.com       │  │ mcp-coach-v1        │  │ mcp-claude-v1       │
+│ skillpilot.com       │  │ mcp-coach-v1        │  │ mcp-claude          │
 │ SPA / existing APIs  │  │ .skillpilot.com     │  │ .skillpilot.com     │
 │ dormant beta stays   │  │ frozen OpenAI v1    │  │ Claude v1 public    │
 │ disabled             │  │ MCP / OAuth / UI    │  │ MCP / OAuth / bind  │
@@ -363,12 +363,12 @@ residual operational risks must pass Sections 3, 7 and 13.
 
 | Concern | URL |
 | --- | --- |
-| MCP endpoint | `https://mcp-claude-v1.skillpilot.com/mcp` |
-| Protected-resource metadata | `https://mcp-claude-v1.skillpilot.com/.well-known/oauth-protected-resource/mcp` |
-| OAuth issuer | `https://mcp-claude-v1.skillpilot.com` |
-| Authorization-server metadata | `https://mcp-claude-v1.skillpilot.com/.well-known/oauth-authorization-server` |
-| Authorization endpoint | `https://mcp-claude-v1.skillpilot.com/oauth2/authorize` |
-| Token endpoint | `https://mcp-claude-v1.skillpilot.com/oauth2/token` |
+| MCP endpoint | `https://mcp-claude.skillpilot.com/mcp` |
+| Protected-resource metadata | `https://mcp-claude.skillpilot.com/.well-known/oauth-protected-resource/mcp` |
+| OAuth issuer | `https://mcp-claude.skillpilot.com` |
+| Authorization-server metadata | `https://mcp-claude.skillpilot.com/.well-known/oauth-authorization-server` |
+| Authorization endpoint | `https://mcp-claude.skillpilot.com/oauth2/authorize` |
+| Token endpoint | `https://mcp-claude.skillpilot.com/oauth2/token` |
 | OAuth authorization | connector-owned learner-free authorization on the same origin |
 | Connector-specific privacy notice | connector-owned stable HTTPS URL on the same origin |
 
@@ -725,7 +725,7 @@ For CIMD:
 - An unauthenticated MCP request returns `401` with
   `WWW-Authenticate: Bearer resource_metadata="..."` and the required scopes.
 - Protected-resource metadata contains a `resource` value exactly equal to
-  `https://mcp-claude-v1.skillpilot.com/mcp`.
+  `https://mcp-claude.skillpilot.com/mcp`.
 - `authorization_servers` contains only the connector-owned issuer.
 - Every access token is bound to that exact resource, client and connection.
 - A Claude token is rejected by the OpenAI MCP endpoint, old Claude beta path,
@@ -994,7 +994,7 @@ The following decisions are already made by this revision:
 - the connector runs in the existing deployable and JVM; no additional process,
   port, datasource or systemd unit is created;
 - old beta stays dormant;
-- public MCP/issuer origin is `mcp-claude-v1.skillpilot.com`;
+- public MCP/issuer origin is `mcp-claude.skillpilot.com`;
 - Claude v1 exposes exactly fourteen tools and two content-addressed MCP Apps UI
   resources for the approved goal image and private normal flashcard practice;
 - normal flashcard reviews affect scheduling only and are never mastery;

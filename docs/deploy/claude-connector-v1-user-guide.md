@@ -42,7 +42,7 @@ backend-selected due goal there.
 The Connectors Directory remains a separate connector-only listing. It is not
 a prerequisite for plugin submission
 and does not add the coaching Skill. The plugin and Directory entry may coexist
-when both reference `https://mcp-claude-v1.skillpilot.com/mcp`; Claude exposes
+when both reference `https://mcp-claude.skillpilot.com/mcp`; Claude exposes
 one SkillPilot tool set for that shared server. Do not add a separate manual
 custom connector with the same URL when either route already supplies it.
 
@@ -118,7 +118,7 @@ integration is for adults aged 18 or older. It makes no claim of native
 mobile-plugin support.
 
 - [SkillPilot](https://skillpilot.com)
-- [Connector privacy policy](https://mcp-claude-v1.skillpilot.com/privacy)
+- [Connector privacy policy](https://mcp-claude.skillpilot.com/privacy)
 - Support: `support@skillpilot.com`
 
 ## Version

@@ -20,10 +20,11 @@ Commit, den die Produktion bei der Einreichung ausführt, wie ihn
 `https://skillpilot.com/version.json` nennt; es gibt keine eingefrorene Kopie und keinen
 Einreichungsstopp. `ai/claude/connector-v1/release/contract-baseline.json` ist ein historischer
 Stand vom 28. September 2026 und wird nicht aktualisiert. Seit dem 3. Dezember 2026 hat Claude
-einen Endpunkt, `https://mcp-claude.skillpilot.com/mcp`: Ein zweiter Endpunkt entsteht nicht, und
-der Connector wechselt in einem einmaligen Schritt vor der Einreichung dorthin. Bis dahin nennt
-dieses Runbook den Host, den die Produktion bedient. Der Server behält jedes Tool, das ein
-veröffentlichtes Skill nennt; eine inkompatible Änderung bekommt ein Ersatz-Tool neben dem alten.
+einen Endpunkt, `https://mcp-claude.skillpilot.com/mcp`: Ein zweiter Endpunkt entsteht nicht. Der
+Connector wurde zuerst unter `mcp-claude-v1.skillpilot.com` bedient und wechselt in einer
+einmaligen Umschaltung vor der Einreichung (Abschnitt 11); der frühere Host ist kein Alias. Der
+Server behält jedes Tool, das ein veröffentlichtes Skill nennt; eine inkompatible Änderung
+bekommt ein Ersatz-Tool neben dem alten.
 
 ## 1. Repository-Preflight
 
@@ -75,10 +76,10 @@ und löschen Sie bei einem regulären Rollback keine Provider-Tabellen.
 
 Die Quelldateien im Repository sind:
 
-- `deploy/nginx/skillpilot-claude-acme.conf`
-- `deploy/nginx/skillpilot-claude-connector-v1.conf`
-- `deploy/nginx/skillpilot-claude-connector-v1-contained.conf` (reiner Deny-Ersatz
-  für Sicherheitsvorfälle; niemals gemeinsam mit dem aktiven TLS-vHost laden)
+- `deploy/nginx/skillpilot-claude-endpoint-acme.conf`
+- `deploy/nginx/skillpilot-claude-endpoint.conf`
+- `deploy/nginx/skillpilot-claude-endpoint-contained.conf` (reiner Deny-Ersatz für
+  Sicherheitsvorfälle; niemals gemeinsam mit dem aktiven TLS-vHost laden)
 
 Installieren Sie jede Datei im Besitz von `root` unter `/etc/nginx/` und binden Sie sie exakt einmal
 aus dem `http`-Kontext von Nginx ein. Sichern Sie vor dem Bearbeiten der übergeordneten Include-Liste
@@ -90,7 +91,7 @@ Installieren Sie zunächst nur das HTTP-Bootstrap, validieren Sie es und laden S
 sudo nginx -t
 sudo systemctl reload nginx
 curl -sS -o /dev/null -w '%{http_code}\n' \
-  http://mcp-claude-v1.skillpilot.com/
+  http://mcp-claude.skillpilot.com/
 ```
 
 Erwarteter Root-Statuscode: `404`.
@@ -103,17 +104,17 @@ sudo certbot certonly \
   --nginx \
   --preferred-challenges http \
   --key-type ecdsa \
-  --cert-name mcp-claude-v1.skillpilot.com \
-  -d mcp-claude-v1.skillpilot.com
+  --cert-name mcp-claude.skillpilot.com \
+  -d mcp-claude.skillpilot.com
 ```
 
-Prüfen Sie, dass das Zertifikat exakt den SAN von Claude v1 enthält, der Schlüssel
+Prüfen Sie, dass das Zertifikat exakt diesen Host als SAN enthält, der Schlüssel
 dazu passt, die Erneuerungsdatei `authenticator = nginx` verwendet und ein Erneuerungs-Trockenlauf (`dry run`)
 erfolgreich ist. Eine manuelle DNS-Challenge ist nicht der reguläre Erneuerungspfad.
 
 ## 4. Aktivierung des TLS-vHosts
 
-Installieren Sie `deploy/nginx/skillpilot-claude-connector-v1.conf` byte-identisch,
+Installieren Sie `deploy/nginx/skillpilot-claude-endpoint.conf` byte-identisch,
 binden Sie die Datei einmalig ein und prüfen Sie, dass die beiden OpenAI-Nginx-Dateien weiterhin
 mit ihren Hashes vor der Änderung übereinstimmen. Anschließend:
 
@@ -215,7 +216,7 @@ Die Übung ist vor der Einreichung empfohlen und blockiert sie nicht (Gate `roll
 Product Owner, 28. November 2026). Üben Sie die folgende Reihenfolge:
 
 1. die Bytes des aktiven Claude-TLS-vHosts am selben Include-Pfad durch die
-   geprüfte reine Deny-Konfiguration `skillpilot-claude-connector-v1-contained.conf` ersetzen, Nginx
+   geprüfte reine Deny-Konfiguration `skillpilot-claude-endpoint-contained.conf` ersetzen, Nginx
    neu laden und deren charakteristischen Containment-Header samt HTTP `404` prüfen;
 2. `SKILLPILOT_CLAUDE_CONNECTOR_V1_ENABLED=false` setzen;
 3. den bestehenden SkillPilot-Dienst neu starten und auf Readiness warten;
@@ -357,7 +358,7 @@ Vor dem Einreichen des Plugins:
 8. prüfen, dass jede neue Lernsitzung weiterhin ausschließlich unter
    `https://skillpilot.com/` startet, während OAuth verbunden bleiben darf;
 9. prüfen, dass Plugin- und Directory-Installationen mit Verweis auf
-   `https://mcp-claude-v1.skillpilot.com/mcp` koexistieren können, während Claude für
+   `https://mcp-claude.skillpilot.com/mcp` koexistieren können, während Claude für
    den gemeinsamen Server genau einen SkillPilot-Toolsatz bereitstellt, und dass kein zusätzlicher manueller
    Custom Connector für dieselbe URL konfiguriert ist;
 10. den generierten Plugin-Quellstand im freigegebenen öffentlichen GitHub-Repository veröffentlichen und
@@ -409,32 +410,24 @@ serverseitige Änderung niemals kaschieren.
 ## 11. Umschaltung auf den dauerhaften Endpunkt
 
 Claude hat einen Endpunkt, `https://mcp-claude.skillpilot.com/mcp` (Product Owner,
-3. Dezember 2026). Die Produktion bedient `mcp-claude-v1.skillpilot.com` bis zu einer
-einmaligen Umschaltung vor der Einreichung. Jeder Schritt auf dem Server braucht die Anweisung
-des Product Owners.
+3. Dezember 2026). Vor der Umschaltung bediente die Produktion `mcp-claude-v1.skillpilot.com`.
+Die Umschaltung ist das erste Deployment eines Stands, dessen Backend den dauerhaften Host nennt,
+wie es dieser Stand tut. Jeder Schritt auf dem Server braucht die Anweisung des Product Owners.
 
 Das Backend beantwortet die Routen des Connectors nur unter dem Host, den sein Build nennt; eine
 Anfrage unter jedem anderen Host erhält `404`. Daraus folgt dreierlei:
 
-- Der dauerhafte Host kann jederzeit in Nginx eingerichtet werden. Bis das Backend ihn nennt,
+- Der dauerhafte Host wird vor der Umschaltung in Nginx eingerichtet. Bis das Backend ihn nennt,
   antwortet jede seiner Routen mit `404`.
-- Die Umschaltung ist das Deployment des Stands, der den dauerhaften Host nennt. Ab dessen
-  Neustart antwortet jede Route des früheren Hosts mit `404`.
+- Ab dem Neustart der Umschaltung antwortet jede Route des früheren Hosts mit `404`.
 - Zu keinem Zeitpunkt arbeiten beide Hosts. Issuer, Resource und die Audience eines
   Access-Tokens sind der eine Host, den das Backend nennt.
 
 ### 11.1 Vorbereitung
 
-Sie ändert für Lernende nichts und kann Tage vor der Umschaltung erfolgen.
-
-Der DNS-Eintrag von `mcp-claude.skillpilot.com` zeigt seit dem 3. Dezember 2026 auf den Server.
-Die Quelldateien im Repository sind die bedienten Vorlagen mit dem anderen Hostnamen und ohne
-weiteren Unterschied; der Connector-Checker vergleicht sie.
-
-- `deploy/nginx/skillpilot-claude-endpoint-acme.conf`
-- `deploy/nginx/skillpilot-claude-endpoint.conf`
-- `deploy/nginx/skillpilot-claude-endpoint-contained.conf` (reiner Deny-Ersatz für
-  Sicherheitsvorfälle; niemals gemeinsam mit dem aktiven TLS-vHost laden)
+Sie ändert für Lernende nichts und kann Tage vor der Umschaltung erfolgen. Führen Sie die
+Abschnitte 3 und 4 für den dauerhaften Host aus und lassen Sie die beiden Nginx-Includes des
+früheren Hosts, wie sie sind.
 
 Ein Deployment bringt die Vorlagen in den Checkout auf dem Server. Aktualisieren Sie den Checkout
 vorher nicht von Hand, um sie zu erhalten, denn das laufende Backend liest ihn. Holen Sie
@@ -446,30 +439,7 @@ git show origin/main:deploy/nginx/skillpilot-claude-endpoint-acme.conf \
   | sudo tee /etc/nginx/skillpilot-claude-endpoint-acme.conf >/dev/null
 ```
 
-Installieren Sie das HTTP-Bootstrap wie in Abschnitt 3, validieren Sie es und laden Sie Nginx neu:
-
-```bash
-sudo nginx -t
-sudo systemctl reload nginx
-curl -sS -o /dev/null -w '%{http_code}\n' \
-  http://mcp-claude.skillpilot.com/
-```
-
-Erwarteter Root-Statuscode: `404`. Stellen Sie das eigene Zertifikat des Hosts aus:
-
-```bash
-sudo certbot certonly \
-  --nginx \
-  --preferred-challenges http \
-  --key-type ecdsa \
-  --cert-name mcp-claude.skillpilot.com \
-  -d mcp-claude.skillpilot.com
-```
-
-Prüfen Sie es wie in Abschnitt 3. Installieren Sie danach
-`deploy/nginx/skillpilot-claude-endpoint.conf` byte-identisch neben dem vHost des früheren Hosts,
-binden Sie die Datei einmalig ein, validieren Sie und laden Sie Nginx neu wie in Abschnitt 4.
-Prüfen Sie beide Hosts:
+Prüfen Sie danach beide Hosts:
 
 ```bash
 curl -sS -o /dev/null -w '%{http_code}\n' \
@@ -483,12 +453,9 @@ für den früheren Host.
 
 ### 11.2 Umschaltung
 
-Der Stand, der den dauerhaften Host nennt, ist eine eigene Änderung an diesem Repository:
-Backend, Plugin, Listing und Checker nennen den Host gemeinsam.
-
 1. Ein Deployment lehnt einen Stand ab, dessen Claude-Host Nginx nicht mit einem eigenen
    Zertifikat bedient (`CHECK claude_endpoint_at_edge`). Es tut dies, bevor es den Checkout
-   aktualisiert: Das laufende Backend bleibt unberührt, und der Umschaltstand kann nicht live
+   aktualisiert: Das laufende Backend bleibt unberührt, und die Umschaltung kann nicht live
    gehen, bevor die Vorbereitung erfolgt ist.
    `SKILLPILOT_DEPLOY_SKIP_CLAUDE_ENDPOINT_CHECK=1` überspringt die Prüfung; die Option existiert
    für einen Server, auf dem der Connector absichtlich abgeschaltet ist.

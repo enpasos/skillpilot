@@ -265,7 +265,7 @@ Installationsbeispiel bewusst inaktiv, bis der freigegebene Commit vorliegt.
 Der vor der Veröffentlichung erstellte Plan autorisiert niemals ein `execute`. Ersetzen Sie während eines tatsächlichen
 Vorfalls die installierten aktiven Claude-v1-Vhost-Bytes unter demselben Include-Pfad
 durch die geprüfte, rein abweisende Datei
-[`skillpilot-claude-connector-v1-contained.conf`](https://github.com/enpasos/skillpilot/blob/main/deploy/nginx/skillpilot-claude-connector-v1-contained.conf),
+[`skillpilot-claude-endpoint-contained.conf`](https://github.com/enpasos/skillpilot/blob/main/deploy/nginx/skillpilot-claude-endpoint-contained.conf),
 setzen Sie das Claude-v1-Backend-Flag auf `false`, starten Sie den gemeinsamen Dienst neu bis zur
 Betriebsbereitschaft, validieren Sie Nginx und laden Sie Nginx neu. Die `root` gehörende Eindämmungsdatei muss den
 Modus `0644` besitzen; Quell- und installierter SHA-256 müssen übereinstimmen. Eine frische TLS-Anfrage an
@@ -275,16 +275,16 @@ Antwort beweist, dass eine neue Verbindung die geladene rein abweisende Konfigur
 und nicht lediglich über einen alten Proxy-Worker auf ein deaktiviertes Backend traf.
 
 ```bash
-sha256sum deploy/nginx/skillpilot-claude-connector-v1-contained.conf
+sha256sum deploy/nginx/skillpilot-claude-endpoint-contained.conf
 sudo install -o root -g root -m 0644 \
-  deploy/nginx/skillpilot-claude-connector-v1-contained.conf \
-  /etc/nginx/skillpilot-claude-connector-v1.conf
-sudo sha256sum /etc/nginx/skillpilot-claude-connector-v1.conf
+  deploy/nginx/skillpilot-claude-endpoint-contained.conf \
+  /etc/nginx/skillpilot-claude-endpoint.conf
+sudo sha256sum /etc/nginx/skillpilot-claude-endpoint.conf
 sudo nginx -t
 sudo systemctl reload nginx
 curl --silent --show-error --proto '=https' --max-time 10 --dump-header - \
   --output /dev/null \
-  https://mcp-claude-v1.skillpilot.com/mcp
+  https://mcp-claude.skillpilot.com/mcp
 ```
 
 Wiederholen Sie anschließend `plan` mit der Vorfallskennung `SPINC-...`. Erst danach darf der
@@ -313,7 +313,7 @@ sudo /usr/local/libexec/skillpilot/claude_v1_revoke execute \
 Die Platzhalter halten dieses Beispiel bewusst nicht direkt ausführbar. `execute`
 erfordert sämtliche Werte, den exakten Tool-Hash, das ausdrücklich auf `false` gesetzte Claude-v1-Flag,
 einen unverändert laufenden Dienst sowie exakt den `root` gehörenden, rein abweisenden Nginx-Vhost
-unter `/etc/nginx/skillpilot-claude-connector-v1.conf`. Die Proxy-Prüfung bindet
+unter `/etc/nginx/skillpilot-claude-endpoint.conf`. Die Proxy-Prüfung bindet
 den SHA-256 dieser Datei, verifiziert, dass die auf der Festplatte geladene Konfiguration keinen
 Claude-v1-Upstream enthält, und verlangt den charakteristischen Header samt `404` aus einer frischen,
 anmeldedatenfreien Loopback-TLS-Anfrage. Das Werkzeug sperrt die sechs beteiligten Tabellen, noch bevor

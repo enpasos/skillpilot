@@ -265,7 +265,7 @@ installation example inert until the approved commit exists.
 The prepublication plan never authorizes an `execute`. During an actual
 incident, replace the installed active Claude-v1 vhost bytes at the same include
 path with the reviewed deny-only
-[`skillpilot-claude-connector-v1-contained.conf`](https://github.com/enpasos/skillpilot/blob/main/deploy/nginx/skillpilot-claude-connector-v1-contained.conf),
+[`skillpilot-claude-endpoint-contained.conf`](https://github.com/enpasos/skillpilot/blob/main/deploy/nginx/skillpilot-claude-endpoint-contained.conf),
 set the Claude-v1 backend flag to `false`, restart the shared service to
 readiness, validate Nginx and reload it. The root-owned containment file must be
 mode `0644`; its source and installed SHA-256 must match. A fresh TLS request to
@@ -275,16 +275,16 @@ response proves that a new connection reached the loaded deny-only generation,
 not merely a disabled backend through an old proxy worker.
 
 ```bash
-sha256sum deploy/nginx/skillpilot-claude-connector-v1-contained.conf
+sha256sum deploy/nginx/skillpilot-claude-endpoint-contained.conf
 sudo install -o root -g root -m 0644 \
-  deploy/nginx/skillpilot-claude-connector-v1-contained.conf \
-  /etc/nginx/skillpilot-claude-connector-v1.conf
-sudo sha256sum /etc/nginx/skillpilot-claude-connector-v1.conf
+  deploy/nginx/skillpilot-claude-endpoint-contained.conf \
+  /etc/nginx/skillpilot-claude-endpoint.conf
+sudo sha256sum /etc/nginx/skillpilot-claude-endpoint.conf
 sudo nginx -t
 sudo systemctl reload nginx
 curl --silent --show-error --proto '=https' --max-time 10 --dump-header - \
   --output /dev/null \
-  https://mcp-claude-v1.skillpilot.com/mcp
+  https://mcp-claude.skillpilot.com/mcp
 ```
 
 Then repeat `plan` with the incident's `SPINC-...` identifier. Only then may the
@@ -313,7 +313,7 @@ sudo /usr/local/libexec/skillpilot/claude_v1_revoke execute \
 The placeholders deliberately make this example non-executable. `execute`
 requires all values, the exact tool hash, the Claude-v1 flag explicitly
 `false`, an unchanged running service and the exact root-owned deny-only Nginx
-vhost at `/etc/nginx/skillpilot-claude-connector-v1.conf`. The proxy check binds
+vhost at `/etc/nginx/skillpilot-claude-endpoint.conf`. The proxy check binds
 that file's SHA-256, verifies that the loaded on-disk configuration contains no
 Claude-v1 upstream, and requires the distinctive header plus `404` from a fresh
 credential-free loopback TLS request. It locks the six involved tables before

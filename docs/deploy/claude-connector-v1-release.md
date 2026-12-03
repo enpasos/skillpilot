@@ -21,10 +21,11 @@ is the commit production runs at submission, as
 submission freeze. `ai/claude/connector-v1/release/contract-baseline.json` is a
 historical record of 28 September 2026 and is not refreshed. Since
 3 December 2026 Claude has one endpoint, `https://mcp-claude.skillpilot.com/mcp`:
-no second endpoint is created, and the connector moves there in one cutover
-before the submission. Until then this runbook names the host production
-serves. The server keeps every tool a published skill names; an incompatible
-change gets a replacement tool beside the old one.
+no second endpoint is created. The connector was first served under
+`mcp-claude-v1.skillpilot.com` and moves in one cutover before the submission
+(section 11); the earlier host is no alias. The server keeps every tool a
+published skill names; an incompatible change gets a replacement tool beside
+the old one.
 
 ## 1. Repository preflight
 
@@ -76,10 +77,10 @@ migration and do not drop provider tables during ordinary rollback.
 
 The repository sources are:
 
-- `deploy/nginx/skillpilot-claude-acme.conf`
-- `deploy/nginx/skillpilot-claude-connector-v1.conf`
-- `deploy/nginx/skillpilot-claude-connector-v1-contained.conf` (deny-only
-  incident replacement; never load it together with the active TLS vhost)
+- `deploy/nginx/skillpilot-claude-endpoint-acme.conf`
+- `deploy/nginx/skillpilot-claude-endpoint.conf`
+- `deploy/nginx/skillpilot-claude-endpoint-contained.conf` (deny-only incident
+  replacement; never load it together with the active TLS vhost)
 
 Install each as a root-owned file in `/etc/nginx/` and include it exactly once
 from the nginx `http` context. Preserve byte-identical backups and hashes of the
@@ -91,7 +92,7 @@ First install only the HTTP bootstrap, validate and reload:
 sudo nginx -t
 sudo systemctl reload nginx
 curl -sS -o /dev/null -w '%{http_code}\n' \
-  http://mcp-claude-v1.skillpilot.com/
+  http://mcp-claude.skillpilot.com/
 ```
 
 Expected root status: `404`.
@@ -104,17 +105,17 @@ sudo certbot certonly \
   --nginx \
   --preferred-challenges http \
   --key-type ecdsa \
-  --cert-name mcp-claude-v1.skillpilot.com \
-  -d mcp-claude-v1.skillpilot.com
+  --cert-name mcp-claude.skillpilot.com \
+  -d mcp-claude.skillpilot.com
 ```
 
-Validate that the certificate contains exactly the Claude v1 SAN, the key
+Validate that the certificate contains exactly this host as SAN, the key
 matches, the renewal file uses `authenticator = nginx`, and a renewal dry run
 succeeds. A manual DNS challenge is not the normal renewal path.
 
 ## 4. TLS vhost activation
 
-Install `deploy/nginx/skillpilot-claude-connector-v1.conf` byte-identically,
+Install `deploy/nginx/skillpilot-claude-endpoint.conf` byte-identically,
 include it once, and verify that the two OpenAI nginx files still match
 their pre-change hashes. Then:
 
@@ -216,7 +217,7 @@ The drill is recommended before submission and blocks none (gate
 `rollback-drill`, Product Owner, 28 November 2026). Practise this order:
 
 1. replace the active Claude TLS vhost bytes at the same include path with the
-   reviewed deny-only `skillpilot-claude-connector-v1-contained.conf`, reload
+   reviewed deny-only `skillpilot-claude-endpoint-contained.conf`, reload
    nginx, and verify its distinctive containment header plus HTTP `404`;
 2. set `SKILLPILOT_CLAUDE_CONNECTOR_V1_ENABLED=false`;
 3. restart the existing SkillPilot service and wait for readiness;
@@ -363,7 +364,7 @@ Before submitting the plugin:
 8. verify that each new learner session still starts only at
    `https://skillpilot.com/`, while OAuth may remain connected;
 9. verify that plugin and Directory installations referencing
-   `https://mcp-claude-v1.skillpilot.com/mcp` may coexist while Claude exposes
+   `https://mcp-claude.skillpilot.com/mcp` may coexist while Claude exposes
    one SkillPilot tool set for the shared server, and that no additional manual
    custom connector is configured for that same URL;
 10. publish the generated plugin source in the approved public GitHub repository and
@@ -416,32 +417,26 @@ connection. A plugin major must not disguise such a server-side change.
 ## 11. Cutover to the permanent endpoint
 
 Claude has one endpoint, `https://mcp-claude.skillpilot.com/mcp` (Product
-Owner, 3 December 2026). Production serves `mcp-claude-v1.skillpilot.com`
-until one cutover before the submission. Every step on the server needs the
-Product Owner's instruction.
+Owner, 3 December 2026). Before the cutover production served
+`mcp-claude-v1.skillpilot.com`. The cutover is the first deployment of a state
+whose backend names the permanent host, as this state does. Every step on the
+server needs the Product Owner's instruction.
 
 The backend answers the connector's routes only under the host its build
 names; a request under any other host gets `404`. Three things follow:
 
-- The permanent host can be set up in nginx at any time. Until the backend
+- The permanent host is set up in nginx before the cutover. Until the backend
   names it, each of its routes answers `404`.
-- The cutover is the deployment of the state that names the permanent host.
-  From its restart on, each route of the earlier host answers `404`.
+- From the restart of the cutover on, each route of the earlier host answers
+  `404`.
 - At no time do both hosts work. Issuer, resource and the audience of an
   access token are the one host the backend names.
 
 ### 11.1 Preparation
 
 This changes nothing for learners and can be done days before the cutover.
-
-The DNS record of `mcp-claude.skillpilot.com` points to the server since
-3 December 2026. The repository sources are the served templates with the
-other host name and no other difference; the connector checker compares them.
-
-- `deploy/nginx/skillpilot-claude-endpoint-acme.conf`
-- `deploy/nginx/skillpilot-claude-endpoint.conf`
-- `deploy/nginx/skillpilot-claude-endpoint-contained.conf` (deny-only incident
-  replacement; never load it together with the active TLS vhost)
+Run sections 3 and 4 for the permanent host and leave the two nginx includes
+of the earlier host as they are.
 
 A deployment brings the templates into the checkout on the server. Before
 that, do not update the checkout by hand to get them, because the running
@@ -453,30 +448,7 @@ git show origin/main:deploy/nginx/skillpilot-claude-endpoint-acme.conf \
   | sudo tee /etc/nginx/skillpilot-claude-endpoint-acme.conf >/dev/null
 ```
 
-Install the HTTP bootstrap as in section 3, validate and reload:
-
-```bash
-sudo nginx -t
-sudo systemctl reload nginx
-curl -sS -o /dev/null -w '%{http_code}\n' \
-  http://mcp-claude.skillpilot.com/
-```
-
-Expected root status: `404`. Issue the host's own certificate:
-
-```bash
-sudo certbot certonly \
-  --nginx \
-  --preferred-challenges http \
-  --key-type ecdsa \
-  --cert-name mcp-claude.skillpilot.com \
-  -d mcp-claude.skillpilot.com
-```
-
-Validate it as in section 3. Then install
-`deploy/nginx/skillpilot-claude-endpoint.conf` byte-identically beside the
-vhost of the earlier host, include it once, validate and reload as in
-section 4. Check both hosts:
+Then check both hosts:
 
 ```bash
 curl -sS -o /dev/null -w '%{http_code}\n' \
@@ -490,13 +462,10 @@ certificate, and `200` for the earlier host.
 
 ### 11.2 Cutover
 
-The state that names the permanent host is a change of its own to this
-repository: backend, plugin, listing and checkers name the host together.
-
 1. A deployment refuses a state whose Claude host nginx does not serve with
    a certificate of its own (`CHECK claude_endpoint_at_edge`). It does so
    before it updates the checkout, so the running backend is not affected and
-   the cutover state cannot go live before the preparation is done.
+   the cutover cannot go live before the preparation is done.
    `SKILLPILOT_DEPLOY_SKIP_CLAUDE_ENDPOINT_CHECK=1` skips the check; it exists
    for a server on which the connector is switched off on purpose.
 2. Tell the learners of the beta beforehand: after the cutover they install

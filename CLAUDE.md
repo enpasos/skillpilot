@@ -580,7 +580,7 @@ Three layers, kept strictly separate:
 | `app/` | React + TypeScript + Vite frontend (Cockpit, Workbench, trainer views) plus ~all curriculum/QA/docs tooling as `tsx` scripts in `app/scripts/` (500+ files, wired up as ~270 npm scripts in `app/package.json`) |
 | `backend/` | Spring Boot 4.1 / Java 25 (Corretto, pinned via `.java-version`/`.corretto-version`), Gradle. Package `com.skillpilot.backend` (`openai/`, `claude/`, `connectors/{claude,gemini}/`, `oauth/`, `mcp/`, `service/`, `landscape/`, `composition/`, `completion/`, …). Serves the built frontend from `src/main/resources/static` |
 | `curricula/` | Layer-A data. `curriculum_manifest.json` lists roots. Canonical German Gymnasium subjects: `curricula/DE/Gymnasium/canonical/`; retained state sources: `curricula/DE/Gymnasium/input/<STATE>/`; QA ledgers: `curricula/DE/Gymnasium/quality/`; memory decks: `curricula/DE/Gymnasium/memory-decks/`; images: `curricula/DE/Gymnasium/visualizations/` |
-| `ai/claude/` | Claude connector v1 (`mcp-claude-v1.skillpilot.com`), MCP Apps resources, plugin, marketplace, MCP regression |
+| `ai/claude/` | Claude connector v1 (`mcp-claude.skillpilot.com`), MCP Apps resources, plugin, marketplace, MCP regression |
 | `ai/openai plugin/`, `ai/openai candidates/`, `ai/openai-marketplace/`, `ai/openai app/` | OpenAI lane: plugin sources (`skillpilot-coach-v1` and its permanent successor identity `skillpilot-coach`), local release candidates, Git-marketplace beta mirror, MCP Apps prototype |
 | `ai/gemini/` | Gemini lane: coach Skill, operator gateway, PoC (backend adapter `gemini-v1`) |
 | `ai/openai custom gpt/` | Isolated legacy Custom GPT channel (frozen historical baseline) |
@@ -780,17 +780,17 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   references). Android chat is deferred. Both checkers run in CI; see
   `AGENTS.md` §0.1.
 - **Claude has one endpoint (3 December 2026)**:
-  `https://mcp-claude.skillpilot.com/mcp`, reached by one cutover before the
-  submission; until then production serves `mcp-claude-v1.skillpilot.com`. No
-  second endpoint and no listing per version. The cutover is the deployment
-  of the state whose backend names the permanent host, so merging that state
-  is the Product Owner's decision; a deployment refuses, before its Git
-  update, a state whose Claude host nginx does not serve
-  (`CHECK claude_endpoint_at_edge`). The server keeps every tool a
-  published skill names while that plugin names the served endpoint
-  (`ClaudeV1McpContractTest`); a replacement gets a new name beside the old
-  tool. A rule that must hold at once belongs in a backend check or a tool
-  result, not in the skill or late in the server instructions. See
+  `https://mcp-claude.skillpilot.com/mcp`, which the repository names since
+  the cutover state; the earlier host `mcp-claude-v1.skillpilot.com` is no
+  alias and answers 404 from the first deployment of that state on. No
+  second endpoint and no listing per version. A deployment refuses, before
+  its Git update, a state whose Claude host nginx does not serve
+  (`CHECK claude_endpoint_at_edge`); a state that names another Claude host
+  is a cutover again and the Product Owner's decision. The server keeps
+  every tool a published skill names while that plugin names the served
+  endpoint (`ClaudeV1McpContractTest`); a replacement gets a new name beside
+  the old tool. A rule that must hold at once belongs in a backend check or a
+  tool result, not in the skill or late in the server instructions. See
   `AGENTS.md` §0.1.
 - **Licensing**: Apache-2.0 for software, CC-BY-4.0 for own curriculum content
   (see `LICENSING.md`); never relicense third-party material.
