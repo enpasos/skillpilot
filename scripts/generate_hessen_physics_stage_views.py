@@ -270,6 +270,61 @@ def structure(identifier, label, children):
     return {"kind": "structure", "id": identifier, "label": label, "children": children}
 
 
+# KCGO Physics 2024 (stand 01.08.2025), Q1.1 p. 32: both profiles
+# teach this goal. Q4.5's diode and doping pairs wait for exact source mappings
+# (CQR-003); their existing view roles and places remain unchanged.
+H1_CHARGE_PAIR = ("dc7dd287-6eac-574d-818d-65cfb23a2d94", "8939373f-a243-54e4-99c6-7a18f212edcf")
+H1_ELECTRIC_FIELD = "electrical-source-d7bc20e0-5ee9-593a-a7a9-d7cbb88392e6"
+
+
+def author_h1_target_roles(view):
+    """Promote the source-backed Q1.1 HE atom; preserve its task role."""
+    nodes = view["rootNodes"]
+    before = role_atoms(view)
+    if view["scope"]["stage"] != "SekII":
+        return
+    pairs = [(H1_CHARGE_PAIR, H1_ELECTRIC_FIELD)]
+    destinations = {node["id"]: node for node in walk(nodes) if node["kind"] == "structure"}
+
+    def remove_refs(children, identifier):
+        found = []
+        for node in children[:]:
+            if node.get("goalId") == identifier:
+                children.remove(node)
+                found.append(node)
+            elif node["kind"] == "structure":
+                found.extend(remove_refs(node["children"], identifier))
+        return found
+
+    for (goal, task), destination in pairs:
+        if task not in before["target"] or goal not in before["target"] | before["prerequisiteOnly"]:
+            raise ValueError(f"{view['viewId']}: missing reviewed H1 goal or task {goal}, {task}")
+        parent = destinations[destination]
+        goal_refs = remove_refs(nodes, goal)
+        task_refs = remove_refs(nodes, task)
+        if not goal_refs or len(task_refs) != 1:
+            raise ValueError(f"{view['viewId']}: unexpected H1 reference multiplicity {goal}, {task}")
+        parent["children"][0:0] = [
+            {"kind": "goalEntry", "goalId": goal, "projectionRole": "target"},
+            task_refs[0],
+        ]
+
+    def prune(children):
+        for node in children[:]:
+            if node["kind"] == "structure":
+                prune(node["children"])
+                if not node["children"] and node["id"] in (
+                        "physics-he-upper-additional-" + H1_CHARGE_PAIR[1],
+                        "physics-required-preparation-" + H1_ELECTRIC_FIELD):
+                    children.remove(node)
+        # Existing child orders are regenerated below after the source moves.
+    prune(nodes)
+    after = role_atoms(view)
+    promoted = {pair[0] for pair, _ in pairs}
+    if after["target"] != before["target"] | promoted or after["prerequisiteOnly"] != before["prerequisiteOnly"] - promoted:
+        raise ValueError(f"{view['viewId']}: H1 changes unexpected atomic roles")
+
+
 def generate(view):
     scope = view["scope"]
     if scope.get("jurisdiction") != "DE-HE" or scope.get("stage") not in ("CrossStage", "SekII"):
@@ -295,6 +350,7 @@ def generate(view):
         for identifier in (HESSEN_ENERGY_DERIVATION, HESSEN_ENERGY_DERIVATION_ASSESSMENT):
             if identifier not in role_atoms(result)["target"]:
                 e2["children"].append({"kind": "goalEntry", "goalId": identifier})
+    author_h1_target_roles(result)
     before = role_atoms(result)
     if motion is not None and set(HESSEN_E1_CHILD_ASSESSMENT_VARIANTS) & (before["target"] | before["prerequisiteOnly"]):
         raise ValueError(f"{view['viewId']}: a historical child assessment is still projected in Hessen E.1")
