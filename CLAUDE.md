@@ -352,17 +352,28 @@ read it; packages, the stage-plan tool and the view editor refuse it (decision
 Länder, then the worst blunders, then the level of the linear algebra course.
 In a view of any format every `structure` node with a regular target below it
 is a unit, without any view entry; no file under `curricula/` changes. A
-`learningUnit` object only adds promise and revision; coverage is derived and
-a stated value checked; the opening is the own orientation goal as first child
-or the one a learning material binds, and a unit without one is valid. Only a
-target under two units is an error (level 1); board order, a unit without a
+`learningUnit` object only adds promise and revision; coverage is computed for
+a view below format 1.4, while a 1.4 view still states it as the published
+schema requires (a stated `complete` stays a checked assurance, a stated
+`partial` from the earlier model stays as stated); the opening is the own
+orientation goal as first child or the one a learning material binds, and a
+unit without one is valid. Among the unit findings only a target under two
+units is an error (level 1); an invalid `learningUnit` declaration and a wrong
+or missing coverage statement of a 1.4 view fail as the unchanged schema and
+checks require, and the Linear Algebra course keeps all its rules hard. Board
+order, a unit without a
 task or above 8 goals, a task outside every unit with goals, family
 differences and merged views that disagree are level 2, and no opening,
 `LU-R1`, no English label, no promise and `LU-R3` level 3, never a refusal.
-`validate:learning-units` writes them to the git-ignored
-`tmp/learning-unit-findings/findings.json` with a table per subject; the map
-and tree draw each section's board by `boardOrder.ts` (a cycle keeps the old
-order) without the construction-site note; the backend reads the same rule
+Only `validate:learning-units` writes them to the git-ignored
+`tmp/learning-unit-findings/findings.json` with a table per subject;
+`validate:composition-views` counts and prints them. The map and tree draw
+each section's board by `boardOrder.ts` (a cycle keeps the old order) without
+the construction-site note; boards bound to a learning plan, the stage table
+or a learning material keep theirs, and a single atomic goal of an undeclared
+section is shown directly (details in `AGENTS.md`). A view whose derived
+coverage is complete qualifies for the map like a course that states it;
+Mathematics and Physics keep what they have. The backend reads the same rule
 and a section's focus ID is unchanged. Old package formats will export a view
 without units (decided, not built); goal book, packages, stage-plan
 materializer and view editor are unchanged. The image line ended with
@@ -459,7 +470,9 @@ Gymnasium and, since 27 November 2026, every course that states complete unit
 coverage (`learningUnitCoverage: "complete"`) and whose delivered atomic goals
 each have exactly one owning learning unit, first Linear Algebra; no list of
 subjects is extended for a new course. A course under a composition view does
-not qualify yet. Since 30 November 2026 the map draws nested declared units
+not qualify yet. Since 3 December 2026 a view whose derived unit coverage is
+complete qualifies in the same way. Since 30 November 2026 the map draws
+nested declared units
 (`parentUnitId`; sibling `order` holds in the map, its layout and the tree; a
 parent starts at its own opening, then its child units, then its other goals);
 the Cockpit recognizes a deck by the backend's rule everywhere, offers a course
