@@ -371,6 +371,59 @@ public class LearnerService {
         return graph;
     }
 
+    /**
+     * Regular goals that carry demand of their own in a scope with these targets: the extension preparations
+     * still required, the exercises a learning material marks {@code requiredForRegularLearning}, and (Product
+     * Owner, 3 December 2026) every regular target that no assessment and no card deck of the learner's
+     * Personal Curriculum covers. Each is cut to the targets of the scope being compiled.
+     */
+    private Set<String> requiredRegularGoals(Learner learner, GoalProjection projection,
+            Map<String, LearningGoal> graph, Set<String> targets) {
+        Set<String> required = requiredRegularGoals(projection, targets);
+        for (String id : uncoveredRegularTargets(learner, projection, graph)) {
+            if (targets.contains(id)) required.add(id);
+        }
+        return required;
+    }
+
+    /**
+     * A regular target is an atom the learner's views carry with the target role (for a catalog: a delivered
+     * goal), that is a seed of the learning basis, and no assessment, card deck or orientation goal. Without a
+     * learning basis the seeds are the targets minus the preparations. Coverage is computed against the whole
+     * Personal Curriculum ({@code automatic:personal-curriculum}), never against a single unit, so a goal that
+     * an assessment elsewhere covers never becomes an obligation of one unit. A scope whose coverage cannot be
+     * compiled cannot be completed either; its regular targets then count as uncovered, so no credit is invented.
+     */
+    private Set<String> uncoveredRegularTargets(Learner learner, GoalProjection projection,
+            Map<String, LearningGoal> graph) {
+        Set<String> seeds;
+        if (projection.learningScope() != null) {
+            seeds = projection.learningScope().seedAtomicGoalIds();
+        } else {
+            seeds = new LinkedHashSet<>(projection.targetGoalIds());
+            seeds.removeAll(projection.prerequisiteOnlyGoalIds());
+        }
+        Set<String> targets = automaticCompletionTargets(AUTOMATIC_COMPLETION_DEFAULT, projection);
+        Set<String> regular = new TreeSet<>();
+        for (String id : seeds) {
+            LearningGoal goal = graph.get(id);
+            if (goal != null && targets.contains(id) && !CompletionProfileCompiler.isAssessment(goal)
+                    && !CompletionProfileCompiler.isMemory(goal) && !CompletionProfileCompiler.isOrientation(goal)) {
+                regular.add(id);
+            }
+        }
+        if (regular.isEmpty()) return regular;
+        try {
+            regular.removeAll(completionApplicationService.automaticAssessmentCoverage(
+                    automaticCompletionDefinition(AUTOMATIC_COMPLETION_DEFAULT, projection),
+                    learner.getSelectedCurriculum() + ":" + completionScopeDigest(learner), graph, targets,
+                    projection.targetGoalIds(), voluntaryAssessments(AUTOMATIC_COMPLETION_DEFAULT, projection, graph, targets)));
+        } catch (IllegalArgumentException notCompilable) {
+            // The scope's own compilation fails on the same graph and reports it; nothing is waived meanwhile.
+        }
+        return regular;
+    }
+
     private Set<String> requiredRegularGoals(GoalProjection projection, Set<String> targets) {
         Set<String> required = new TreeSet<>(projection.extensionPreparations());
         required.retainAll(targets);
@@ -466,7 +519,7 @@ public class LearnerService {
         return completionApplicationService.compileAutomatic(definition,
                 learner.getSelectedCurriculum() + ":" + completionScopeDigest(learner), graph, targets,
                 projection.targetGoalIds(), voluntaryAssessments(id, projection, graph, targets),
-                unitAssessmentRoute ? Set.of() : requiredRegularGoals(projection, targets));
+                unitAssessmentRoute ? Set.of() : requiredRegularGoals(learner, projection, graph, targets));
     }
 
     /** An individual assessment offer is optional in a broader assignment and required when explicitly selected. */
@@ -694,10 +747,11 @@ public class LearnerService {
         GoalProjection projection = getGoalProjection(learner.getSelectedCurriculum(), learner.getPersonalCurriculum());
         if (catalog.automatic()) {
             if (!catalog.available()) throw new IllegalStateException("Plan completion graph is unavailable");
+            Map<String, LearningGoal> graph = completionGraph(learner, projection);
             return LearningPlanCompletionContext.automatic(
                     learner.getSelectedCurriculum() + ":" + completionScopeDigest(learner), catalog.generation(),
-                    completionGraph(learner, projection), projection.targetGoalIds(),
-                    requiredRegularGoals(projection, projection.targetGoalIds()));
+                    graph, projection.targetGoalIds(),
+                    requiredRegularGoals(learner, projection, graph, projection.targetGoalIds()));
         }
         if (catalog.profiles().isEmpty()) return null;
         // An unrelated curriculum must not require a prepared completion base.

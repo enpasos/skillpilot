@@ -168,6 +168,68 @@ class ProjectionRoleLearnerServiceTest {
         verify(plans, never()).save(any());
     }
 
+    /**
+     * Product Owner, 3 December 2026: a regular target that only an optional assessment requires (an individual
+     * assessment offer of the section's learning material) is covered by nothing and must be passed itself. With
+     * the same assessment required, the target is covered and has no obligation of its own.
+     */
+    @ParameterizedTest
+    @ValueSource(booleans = {false, true})
+    void aTargetCoveredOnlyByAnOptionalAssessmentMustBePassedItself(boolean optional) {
+        String viewId = "projection-role-test";
+        String nodeId = "section";
+        String section = "composition:" + viewId + ":structure:" + nodeId;
+        var ordinary = atomicGoal("ordinary", List.of());
+        var exam = atomicGoal("optional-exam", List.of(ordinary.getId()));
+        var examData = releasedExamData();
+        examData.setCoveredGoalIds(List.of(ordinary.getId()));
+        exam.setExamData(examData);
+        var later = atomicGoal("added-later", List.of());
+        var opening = atomicGoal("opening", List.of());
+        opening.setSemanticKind("orientation");
+        var atomIds = List.of(opening.getId(), ordinary.getId(), exam.getId(), later.getId());
+        var root = clusterGoal(ROOT_CLUSTER_ID, atomIds);
+        root.setTags(List.of("root"));
+        var definition = view(Map.of("kind", "structure", "id", nodeId, "label", "Section",
+                "children", atomIds.stream().map(this::goalEntry).toList()));
+        Fixture fixture = fixture(definition);
+        fixture.landscape().setGoals(List.of(root, opening, ordinary, exam, later));
+        fixture.landscape().setSubject("Sample subject");
+        when(fixture.landscapeService().getLandscapeIdForGoal(any())).thenReturn(LANDSCAPE_ID);
+        when(fixture.compositionViewService().findViewById(viewId)).thenReturn(definition);
+        when(fixture.compositionViewService().resolveStructureReference(section)).thenReturn(
+                new CompositionViewService.CompositionStructureResolution(section, viewId, nodeId, "Section", atomIds));
+        var materials = mock(UnitLearningMaterialService.class);
+        when(materials.orientationBindings(Set.of(viewId))).thenReturn(List.of(new UnitLearningMaterialService.OrientationBinding(
+                LANDSCAPE_ID, viewId, nodeId, opening.getId(), List.of())));
+        when(materials.hasIndividualOfferIn(any())).thenAnswer(call -> optional
+                && call.<java.util.Collection<String>>getArgument(0).contains(exam.getId()));
+        when(materials.find(LANDSCAPE_ID, viewId, nodeId)).thenReturn(Optional.of(
+                new UnitLearningMaterialService.Material(null, null, opening.getId(), Map.of(), Map.of(), null, null,
+                        List.of(), optional ? List.of(new UnitLearningMaterialService.IndividualAssessmentOffer(
+                                ordinary.getId(), exam.getId())) : List.of(), List.of())));
+        ReflectionTestUtils.setField(fixture.service(), "unitLearningMaterialService", materials);
+        ReflectionTestUtils.setField(fixture.service(), "completionApplicationService",
+                new CompletionApplicationService(new CompletionProfileCatalog(Map.of(), Map.of(), "test-catalog", true)));
+
+        Object projection = ReflectionTestUtils.invokeMethod(fixture.service(), "getGoalProjection", LANDSCAPE_ID,
+                PERSONAL_CURRICULUM);
+        Map<String, LearningGoal> graph = ReflectionTestUtils.invokeMethod(fixture.service(), "completionGraph",
+                fixture.learner(), projection);
+        com.skillpilot.backend.completion.CompiledCompletionProfile personal = ReflectionTestUtils.invokeMethod(
+                fixture.service(), "compileCompletionScope", fixture.learner(), "automatic:personal-curriculum", projection, graph);
+        Set<String> waived = ReflectionTestUtils.invokeMethod(fixture.service(), "automaticFrontierWaivers",
+                fixture.learner(), projection, Map.<String, Double>of());
+        assertThat(personal.protectedGoalIds()).contains(later.getId());
+        assertThat(waived).doesNotContain(ordinary.getId(), later.getId());
+        if (optional) {
+            assertThat(personal.protectedGoalIds()).contains(ordinary.getId()).doesNotContain(exam.getId());
+            assertThat(waived).contains(exam.getId());
+        } else {
+            assertThat(personal.protectedGoalIds()).contains(exam.getId()).doesNotContain(ordinary.getId());
+        }
+    }
+
     @Test
     void reusedTopologyKeepsActualFrontierMasteryFocusAndStrictChecksFresh() {
         Fixture fixture = fixture(view(goalEntry(TARGET_ID), goalEntry(PREREQUISITE_ID),

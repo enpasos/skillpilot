@@ -61,7 +61,8 @@ class AutomaticCompletionFrontierTest {
     private DeckResourceService decks;
 
     @BeforeEach void setUp() {
-        // Q -> C -> B -> A. Z and O have no consumers; neither is a final exam.
+        // Q -> C -> B -> A. Z and O have no consumers; neither is a final exam. Z is a regular target that no
+        // assessment covers, so it must be passed itself (Product Owner, 3 December 2026); O is an orientation.
         graph.put("A", atomic("A"));
         graph.put("B", atomic("B", "A"));
         graph.put("C", atomic("C", "B"));
@@ -173,9 +174,10 @@ class AutomaticCompletionFrontierTest {
         }
     }
 
+    /** Z has no consumer but is a regular target no assessment covers: it carries its own demand since 3 December 2026. */
     @Test void unusedGoalsAndOrientationDoNotBlockTheRequiredPreparation() {
-        assertThat(service.getFrontier(LEARNER)).contains("A").doesNotContain("Z", "O");
-        assertThat(ids(service.getRichFrontier(LEARNER))).contains("A").doesNotContain("Z", "O");
+        assertThat(service.getFrontier(LEARNER)).contains("A", "Z").doesNotContain("O");
+        assertThat(ids(service.getRichFrontier(LEARNER))).contains("A", "Z").doesNotContain("O");
         assertThat(ids(service.getUncompactedRichFrontier(LEARNER))).contains("A", "Z", "O");
         verify(masteryRepository, never()).save(any());
     }
@@ -207,8 +209,8 @@ class AutomaticCompletionFrontierTest {
     @Test void disablingDirectAssessmentOffersRetainsTransitiveRequiredPreparation() {
         learner.setUseAssessmentShortcuts(false);
         mastery.put("B", 1.0);
-        assertThat(service.getFrontier(LEARNER)).contains("A").doesNotContain("C", "O", "Z");
-        assertThat(ids(service.getRichFrontier(LEARNER))).contains("A").doesNotContain("C", "O", "Z");
+        assertThat(service.getFrontier(LEARNER)).contains("A", "Z").doesNotContain("C", "O");
+        assertThat(ids(service.getRichFrontier(LEARNER))).contains("A", "Z").doesNotContain("C", "O");
     }
 
     @Test void releasedExamWithoutPreparationRemainsNormallyAvailableWhenShortcutOffersAreOff() {
@@ -230,8 +232,10 @@ class AutomaticCompletionFrontierTest {
         task.setScoring(scoring);
         exam.setExamData(task);
 
-        assertThat(service.getFrontier(LEARNER)).contains("Q").doesNotContain("A", "B", "C");
-        assertThat(ids(service.getRichFrontier(LEARNER))).contains("Q").doesNotContain("A", "B", "C");
+        // Without its preparation Q covers nothing, so A, B and C are regular targets that must be passed
+        // themselves (Product Owner, 3 December 2026); A is available, B and C wait for their prerequisites.
+        assertThat(service.getFrontier(LEARNER)).contains("Q", "A").doesNotContain("B", "C");
+        assertThat(ids(service.getRichFrontier(LEARNER))).contains("Q", "A").doesNotContain("B", "C");
         service.setActiveGoal(LEARNER, "Q");
         assertThat(learner.getActiveGoalId()).isEqualTo("Q");
         assertThat(mastery).isEmpty();
@@ -256,27 +260,41 @@ class AutomaticCompletionFrontierTest {
 
     @Test void completedScopeDoesNotLeaveAnUnmasteredNavigationClusterAsRequiredWork() {
         mastery.put("Q", 1.0);
+        // The uncovered regular target Z is the only remaining atomic work (Product Owner, 3 December 2026).
+        assertThat(atomicIds(service.getRichFrontier(LEARNER))).containsExactly("Z");
+        mastery.put("Z", 1.0);
         assertThat(service.getFrontier(LEARNER)).isEmpty();
         assertThat(service.getRichFrontier(LEARNER)).isEmpty();
-        assertThat(ids(service.getUncompactedRichFrontier(LEARNER))).contains("A", "O", "Z");
-        assertThat(mastery).containsOnlyKeys("Q");
+        assertThat(ids(service.getUncompactedRichFrontier(LEARNER))).contains("A", "O");
+        assertThat(mastery).containsOnlyKeys("Q", "Z");
     }
 
-    @Test void curriculumWithoutAssessmentsIsImplicitlyCompleteButVoluntaryLearningRemainsAvailable() {
+    /**
+     * Product Owner, 3 December 2026: a curriculum without assessments and decks is no longer complete without
+     * learning. Every regular target must be passed itself; the orientation O stays outside the demand.
+     */
+    @Test void curriculumWithoutAssessmentsIsCompleteOnlyOnceEveryRegularTargetIsPassed() {
         graph.get("Q").setNodeKind(null);
-        assertThat(service.getFrontier(LEARNER)).isEmpty();
-        assertThat(service.getRichFrontier(LEARNER)).isEmpty();
+        assertThat(service.getFrontier(LEARNER)).contains("A", "Z").doesNotContain("B", "C", "Q", "O");
+        assertThat(ids(service.getRichFrontier(LEARNER))).contains("A", "Z").doesNotContain("B", "C", "Q", "O");
         var state = service.getCoachLearnerState(LEARNER);
-        assertThat(state.goals().scope_completed()).isTrue();
-        assertThat(state.goals().scope().mastered_atomic()).isZero();
+        assertThat(state.goals().scope_completed()).isFalse();
         assertThat(state.levelCompletion().requiredAssessmentCount()).isZero();
-        assertThat(state.levelCompletion().complete()).isTrue();
-        assertThat(state.stateMachine().goalOptions()).isEmpty();
-        assertThat(ids(service.getUncompactedRichFrontier(LEARNER))).contains("A", "O", "Z");
+        assertThat(state.levelCompletion().complete()).isFalse();
+        // Only the orientation is outside the demand; no regular target is waived.
+        assertThat(state.levelCompletion().waivedTargetGoalIds()).containsExactly("O");
         service.setActiveGoal(LEARNER, "A");
         assertThat(learner.getActiveGoalId()).isEqualTo("A");
         assertThat(mastery).isEmpty();
         verify(masteryRepository, never()).save(any());
+
+        List.of("A", "B", "C", "Q", "Z").forEach(id -> mastery.put(id, 1.0));
+        assertThat(service.getFrontier(LEARNER)).isEmpty();
+        state = service.getCoachLearnerState(LEARNER);
+        assertThat(state.goals().scope_completed()).isTrue();
+        assertThat(state.levelCompletion().complete()).isTrue();
+        assertThat(state.levelCompletion().requiredAssessmentCount()).isZero();
+        assertThat(ids(service.getUncompactedRichFrontier(LEARNER))).contains("O");
     }
 
     @Test void implicitFocusCompletionOffersTheNextScopeWithActualRemainingWork() {
@@ -289,9 +307,14 @@ class AutomaticCompletionFrontierTest {
         assertThat(state.goals().scope_completed()).isTrue();
         assertThat(state.goals().scope().mastered_atomic()).isZero();
         assertThat(state.stateMachine().requiredAction()).isEqualTo("setScope");
-        assertThat(ids(state.stateMachine().goalOptions())).contains("ROOT").doesNotContain("MIDDLE");
+        // MIDDLE holds the uncovered regular target Z, which is actual remaining work since 3 December 2026.
+        assertThat(ids(state.stateMachine().goalOptions())).contains("ROOT", "MIDDLE");
         assertThat(focus).containsExactly("A");
         assertThat(learner.getActiveGoalId()).isNull();
+        mastery.put("Z", 1.0);
+        state = service.getCoachLearnerState(LEARNER);
+        assertThat(state.stateMachine().requiredAction()).isEqualTo("setScope");
+        assertThat(ids(state.stateMachine().goalOptions())).contains("ROOT").doesNotContain("MIDDLE");
         verify(masteryRepository, never()).save(any());
     }
 
@@ -312,11 +335,13 @@ class AutomaticCompletionFrontierTest {
         focus.clear();
         focus.add("A");
         mastery.put("Q", 1.0);
+        // Z is a regular target no assessment covers: passed itself, the larger scopes hold no remaining work.
+        mastery.put("Z", 1.0);
         var state = service.getCoachLearnerState(LEARNER);
         assertThat(state.goals().scope_completed()).isTrue();
         assertThat(state.stateMachine().goalOptions()).isEmpty();
         assertThat(state.stateMachine().requiredAction()).isNotEqualTo("setScope");
-        assertThat(mastery).containsOnlyKeys("Q");
+        assertThat(mastery).containsOnlyKeys("Q", "Z");
         verify(masteryRepository, never()).save(any());
     }
 
@@ -337,8 +362,8 @@ class AutomaticCompletionFrontierTest {
     @Test void staleStoredPassOfAnUnresolvableDeckKeepsItsPreparationDemanded() {
         addUnresolvableDeckWithPreparation();
         mastery.put("D", 1.0);
-        assertThat(service.getFrontier(LEARNER)).contains("A", "P").doesNotContain("D", "Z", "O");
-        assertThat(ids(service.getRichFrontier(LEARNER))).contains("A", "P").doesNotContain("D", "Z", "O");
+        assertThat(service.getFrontier(LEARNER)).contains("A", "P", "Z").doesNotContain("D", "O");
+        assertThat(ids(service.getRichFrontier(LEARNER))).contains("A", "P", "Z").doesNotContain("D", "O");
         verify(decks, org.mockito.Mockito.atLeastOnce()).resolveDeckResource(org.mockito.ArgumentMatchers.eq("D"), anyString());
         verify(masteryRepository, never()).save(any());
     }
@@ -419,5 +444,9 @@ class AutomaticCompletionFrontierTest {
 
     private static List<String> ids(List<FrontierGoal> goals) {
         return goals.stream().map(FrontierGoal::id).toList();
+    }
+
+    private List<String> atomicIds(List<FrontierGoal> goals) {
+        return goals.stream().map(FrontierGoal::id).filter(id -> graph.get(id).getContains().isEmpty()).toList();
     }
 }

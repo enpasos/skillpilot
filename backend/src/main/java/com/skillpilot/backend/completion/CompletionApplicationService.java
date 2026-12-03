@@ -23,6 +23,10 @@ public class CompletionApplicationService {
     private final Map<String, Map<String, LearningGoal>> canonicalGraphs = new LinkedHashMap<>(4, .75f, true);
     // Automatic scopes use the same fixed budgets independently of the sealed historical warm set.
     private final Map<AutomaticCacheKey, CompiledCompletionProfile> automaticCache = new LinkedHashMap<>(16, .75f, true);
+    // The coverage of an automatic scope is static like its compiled graph and kept with the same budgets.
+    private static final String COVERAGE_SEMANTICS_VERSION = "assessment-and-deck-coverage-v1";
+    private final Map<AutomaticCacheKey, Set<String>> coverageCache = new LinkedHashMap<>(16, .75f, true);
+    private long coverageCachedNodes;
     private final Map<String, Map<String, LearningGoal>> automaticCanonicalGraphs = new LinkedHashMap<>(4, .75f, true);
     private static final int MAX_CACHED_CONTEXTS = 32;
     private static final long MAX_CACHED_EDGES = 500_000;
@@ -160,6 +164,54 @@ public class CompletionApplicationService {
         automaticCachedNodes += compiled.contextGoalIds().size();
         recordCacheSize();
         return compiled;
+    }
+
+    /**
+     * The goals that an assessment or a card deck of this automatic scope requires, directly or transitively
+     * (Product Owner, 3 December 2026): the prerequisite closure of the scope's assessment and deck
+     * obligations, after its optional assessments are removed. Coverage belongs to the scope, not to a learner:
+     * no result is read, so a passed assessment still credits what it requires. It is compiled once per scope
+     * identity and generation and cached beside the compiled scopes; a compiled scope with its required set
+     * cannot serve, because that set is derived from this coverage.
+     */
+    public synchronized Set<String> automaticAssessmentCoverage(CompletionProfileDefinition definition,
+            String canonicalGraphIdentity, Map<String, LearningGoal> canonicalGoals, Set<String> scopeTargetIds,
+            Set<String> level2TargetIds, Set<String> voluntaryAssessments) {
+        if (!catalog.available()) throw new IllegalStateException("Completion curriculum generation is unavailable");
+        if (canonicalGraphIdentity == null || canonicalGraphIdentity.isBlank()) {
+            throw new IllegalArgumentException("A pinned canonical graph identity is required");
+        }
+        if (definition == null || definition.id() == null || !definition.id().startsWith("automatic:")) {
+            throw new IllegalArgumentException("An automatic scope identity is required");
+        }
+        Set<String> targets = Set.copyOf(java.util.Objects.requireNonNull(scopeTargetIds));
+        if (level2TargetIds == null || !level2TargetIds.containsAll(targets)) throw new ScopeNotApplicableException();
+        AutomaticCacheKey key = new AutomaticCacheKey(definition, catalog.generation(), canonicalGraphIdentity,
+                COVERAGE_SEMANTICS_VERSION, targets, Set.copyOf(voluntaryAssessments), Set.of());
+        Set<String> covered = coverageCache.get(key);
+        if (covered != null) return covered;
+        CompiledCompletionProfile scope = telemetry.timeCompile(() -> compiler.compileAutomaticProfile(
+                definition, canonicalGoals, targets, level2TargetIds, catalog.generation(), voluntaryAssessments, Set.of()));
+        Set<String> reached = new java.util.HashSet<>();
+        ArrayDeque<String> pending = new ArrayDeque<>();
+        for (String id : scope.protectedGoalIds()) {
+            LearningGoal goal = canonicalGoals.get(id);
+            if (CompletionProfileCompiler.isAssessment(goal) || CompletionProfileCompiler.isMemory(goal)) {
+                pending.addAll(scope.directPrerequisites(id));
+            }
+        }
+        while (!pending.isEmpty()) {
+            String id = pending.removeFirst();
+            if (reached.add(id)) pending.addAll(scope.directPrerequisites(id));
+        }
+        covered = Set.copyOf(reached);
+        while (!coverageCache.isEmpty() && (coverageCache.size() >= maximumContexts
+                || coverageCachedNodes + covered.size() > maximumNodes)) {
+            coverageCachedNodes -= coverageCache.remove(coverageCache.keySet().iterator().next()).size();
+        }
+        coverageCache.put(key, covered);
+        coverageCachedNodes += covered.size();
+        return covered;
     }
 
     public synchronized CompiledCompletionProfile compile(String profileId, String canonicalGraphIdentity,
