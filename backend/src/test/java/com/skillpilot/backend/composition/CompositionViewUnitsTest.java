@@ -258,7 +258,7 @@ class CompositionViewUnitsTest {
             int b = mechanik.indexOf(bewegungNode), k = mechanik.indexOf(kraftNode);
             mechanik.set(b, kraftNode);
             mechanik.set(k, bewegungNode);
-        }, "order (family)");
+        }, "stand in a different order (family, merged: the merged tree keeps those of the view merged first)");
         assertFamilyRefused(lk -> {
             lk.put("viewFormatVersion", "1.2");
             lk.remove(CompositionViewUnits.COVERAGE);
@@ -460,6 +460,175 @@ class CompositionViewUnitsTest {
                 .extracting(CompositionViewUnits.Finding::detail)
                 .containsExactlyInAnyOrder("unit a lies under whole in probe-gk and under b in probe-lk (merged: the parent of the first view applies)",
                         "unit b lies under a in probe-gk and under whole in probe-lk (merged: the parent of the first view applies)");
+    }
+
+    private static final String PROBE_LANDSCAPE = "2d02f197-c55d-5e1c-8dd3-f0b471d5883c";
+    private static final String PROBE_A = "53f7bc6b-e72e-50dd-8a7d-b71d41914b9d", PROBE_B = "b5ece0a4-403d-51b7-bcc3-40d5cde767b4";
+
+    /** A probe view of the review's cases (3 December 2026), built here: format 1.2, or 1.4 when it declares a unit. */
+    private static Map<String, Object> probeView(String profile, boolean declared, Map<String, Object> root) {
+        Map<String, Object> view = new LinkedHashMap<>();
+        view.put("$schema", declared ? CompositionViewUnits.SCHEMA
+                : "https://skillpilot.com/schemas/composition-view/v1.2/composition-view.schema.json");
+        view.put("viewFormatVersion", declared ? CompositionViewUnits.VERSION : "1.2");
+        view.put("viewId", "probe-" + profile.toLowerCase(java.util.Locale.ROOT));
+        view.put("landscapeId", PROBE_LANDSCAPE);
+        view.put("language", "de");
+        view.put("title", "Probe");
+        view.put("scope", Map.of("schoolForm", "Gymnasium", "stage", "SekII", "courseProfile", profile));
+        if (declared) view.put("electionGroups", List.of());
+        view.put("rootNodes", List.of(root));
+        return view;
+    }
+
+    /** A section with the given children; with {@code declared} the review's declaration, then {@code changes} (null removes). */
+    @SafeVarargs
+    private static Map<String, Object> probeSection(String id, boolean declared, Map<String, Object> changes, Map<String, Object>... children) {
+        Map<String, Object> node = new LinkedHashMap<>(Map.of("kind", "structure", "id", id, "label", id, "children", List.of(children)));
+        if (declared) {
+            node.put("labelEn", "Same label");
+            node.put("learningUnit", Map.of("promise", "gleich", "promiseEn", "same", "revision", "2026-12-01-v1"));
+        }
+        changes.forEach((key, value) -> { if (value == null) node.remove(key); else node.put(key, value); });
+        return node;
+    }
+
+    private static Map<String, Object> probeGoal(String goalId) {
+        return Map.of("kind", "goalEntry", "goalId", goalId);
+    }
+
+    private static com.skillpilot.backend.service.CompositionViewService probeService(Path directory, Map<String, Object>... views)
+            throws Exception {
+        Path folder = java.nio.file.Files.createDirectories(directory.resolve("DE/Gymnasium/composition-views/witness"));
+        for (Map<String, Object> view : views) JSON.writeValue(folder.resolve(view.get("viewId") + ".view.json").toFile(), view);
+        var properties = new com.skillpilot.backend.landscape.LandscapeProperties();
+        properties.setDirectory(directory.toString());
+        return new com.skillpilot.backend.service.CompositionViewService(properties, JSON);
+    }
+
+    private static Map<String, String> probeScope(String profile) {
+        return Map.of("schoolForm", "Gymnasium", "stage", "SekII", "courseProfile", profile);
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void aStructureIdUsedTwiceInOneViewIsALoadError(@org.junit.jupiter.api.io.TempDir Path directory) throws Exception {
+        // The review's cases (3 December 2026): a section nested in itself, and one section ID at two places of one view.
+        // Level 1, like a target under two units: the single-view reader refuses the view, as the merger refuses a merged tree.
+        Map<String, Map<String, Object>> cases = new LinkedHashMap<>();
+        cases.put("a", probeSection("whole", false, Map.of(), probeSection("a", false, Map.of(), probeGoal(PROBE_A),
+                probeSection("a", false, Map.of(), probeGoal(PROBE_B)))));
+        cases.put("unit", probeSection("whole", false, Map.of(), probeSection("p", false, Map.of(), probeSection("unit", false, Map.of(),
+                probeGoal(PROBE_A))), probeSection("q", false, Map.of(), probeSection("unit", false, Map.of(), probeGoal(PROBE_B)))));
+        for (var entry : cases.entrySet()) {
+            var view = probeView("GK", false, entry.getValue());
+            assertThatThrownBy(() -> CompositionViewUnits.validateSource(view, "probe"))
+                    .hasMessageContaining("duplicate composition structure ID in one view: " + entry.getKey());
+            var service = probeService(directory.resolve(entry.getKey()), view);
+            assertThatThrownBy(() -> service.findLearnerScopeView(PROBE_LANDSCAPE, probeScope("GK")))
+                    .isInstanceOf(IllegalStateException.class)
+                    .hasMessageContaining("duplicate composition structure ID in one view: " + entry.getKey()
+                            + " (a section nested in itself or placed twice)")
+                    .hasMessageContaining("probe-gk.view.json");
+        }
+        // The same ID in two views is no repetition: each view loads, and their merge keeps one section.
+        var service = probeService(directory.resolve("two-views"), probeView("GK", false, probeSection("whole", false, Map.of(),
+                probeSection("a", false, Map.of(), probeGoal(PROBE_A)))), probeView("LK", false, probeSection("whole", false, Map.of(),
+                probeSection("a", false, Map.of(), probeGoal(PROBE_B)))));
+        assertThat(CompositionViewUnits.units(service.findLearnerScopeView(PROBE_LANDSCAPE, probeScope("GK+LK"))))
+                .extracting(CompositionViewUnits.Unit::nodeId).containsExactly("whole", "a");
+    }
+
+    @Test
+    void twoMergedProfilesThatStateADeclaredUnitDifferentlyLoadWithTheValuesOfTheFirst(@org.junit.jupiter.api.io.TempDir Path directory)
+            throws Exception {
+        // The review's cases (3 December 2026): the Leistungskurs states a text or fact of the shared unit differently. A
+        // level 2 difference leaves the merged view loadable; the profile merged first (the Leistungskurs) keeps its values.
+        Map<String, Map<String, Object>> differences = new LinkedHashMap<>();
+        differences.put("promiseEn", Map.of("learningUnit", Map.of("promise", "gleich", "promiseEn", "different", "revision", "2026-12-01-v1")));
+        differences.put("labelEn", Map.of("labelEn", "Different label"));
+        differences.put("label", Map.of("label", "Andere Einheit"));
+        differences.put("revision", Map.of("learningUnit", Map.of("promise", "anders", "promiseEn", "same", "revision", "2026-12-02-v2")));
+        for (var difference : differences.entrySet()) {
+            var gk = probeView("GK", true, probeSection("unit", true, Map.of(), probeGoal(PROBE_B), probeGoal(PROBE_A)));
+            var lk = probeView("LK", true, probeSection("unit", true, difference.getValue(), probeGoal(PROBE_B), probeGoal(PROBE_A)));
+            var service = probeService(directory.resolve(difference.getKey()), gk, lk);
+            var merged = service.findLearnerScopeView(PROBE_LANDSCAPE, probeScope("GK+LK"));
+            assertThat(merged.get("viewId")).isEqualTo("merged:probe-lk+probe-gk");
+            var expected = unit(lk, "unit");
+            for (Object choice : java.util.Arrays.asList(null, List.of(), "maximum")) {
+                var served = unit(service.selectExtensionsForLearnerScope(merged, choice).view(), "unit");
+                assertThat(List.of(served.label(), served.labelEn(), served.declaration())).as("%s, choice %s", difference.getKey(), choice)
+                        .isEqualTo(List.of(expected.label(), expected.labelEn(), expected.declaration()));
+                assertThat(served.targetGoalIds()).containsExactly(PROBE_B, PROBE_A);
+            }
+            // The difference stays visible as one level 2 finding (family, merged).
+            assertThat(service.unitFindings().values()).as(difference.getKey()).flatMap(list -> list).singleElement().satisfies(finding -> {
+                assertThat(finding.level()).isEqualTo(2);
+                assertThat(finding.rule()).isEqualTo(CompositionViewUnits.RULE_FAMILY);
+                assertThat(finding.unit()).isEqualTo("unit");
+                assertThat(finding.detail()).isEqualTo("unit unit differs in its declaration, labels, parent, opening or order"
+                        + " (family, merged: the merged tree keeps those of the view merged first)");
+            });
+        }
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void aUnitThatOnlyOneMergedProfileDeclaresIsDeclaredInTheMergedTree(@org.junit.jupiter.api.io.TempDir Path directory)
+            throws Exception {
+        for (String declaring : List.of("GK", "LK")) {
+            Map<String, Object> undeclared = new LinkedHashMap<>();
+            undeclared.put("labelEn", null);
+            undeclared.put("learningUnit", null);
+            var gk = probeView("GK", true, probeSection("unit", true, "GK".equals(declaring) ? Map.of() : undeclared, probeGoal(PROBE_A)));
+            var lk = probeView("LK", true, probeSection("unit", true, "LK".equals(declaring) ? Map.of() : undeclared, probeGoal(PROBE_A),
+                    probeGoal(PROBE_B)));
+            var service = probeService(directory.resolve(declaring), gk, lk);
+            var merged = service.findLearnerScopeView(PROBE_LANDSCAPE, probeScope("GK+LK"));
+            // One section, declared with the declaration of the view that states it, holding the targets of both.
+            assertThat((List<Map<String, Object>>) merged.get("rootNodes")).singleElement().satisfies(root -> {
+                assertThat(root.get("id")).isEqualTo("unit");
+                assertThat(root.get("learningUnit")).as(declaring)
+                        .isEqualTo(Map.of("promise", "gleich", "promiseEn", "same", "revision", "2026-12-01-v1"));
+                assertThat(root.get("labelEn")).isEqualTo("Same label");
+            });
+            assertThat(CompositionViewUnits.declaredUnits(merged)).extracting(CompositionViewUnits.Unit::nodeId).containsExactly("unit");
+            assertThat(unit(merged, "unit").targetGoalIds()).containsExactly(PROBE_A, PROBE_B);
+            // Both level 2 findings (family, merged): the declaration, and the shared goal that only one view gives a unit.
+            assertThat(service.unitFindings().values()).flatMap(list -> list).allSatisfy(finding -> assertThat(finding.level()).isEqualTo(2))
+                    .extracting(CompositionViewUnits.Finding::detail).containsExactlyInAnyOrder(
+                            "node unit is declared in one of two views merged for one learner (family, merged: the merged tree declares it)",
+                            "goal " + PROBE_A + " belongs to " + ("GK".equals(declaring) ? "unit unit and to no unit" : "no unit and to unit unit")
+                                    + " (family, merged)");
+        }
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void theOrderOfDeclaredUnitsInTwoMergedProfilesIsThatOfTheFirst(@org.junit.jupiter.api.io.TempDir Path directory) throws Exception {
+        // The Leistungskurs orders b after a, the Grundkurs a after b (or keeps its sibling order b, a without childOrder):
+        // the merged tree keeps the order of the Leistungskurs instead of refusing a cycle.
+        Map<String, Object> lkOrder = Map.of("childOrder", Map.of("after", List.of(Map.of("unit", "b", "after", "a"))));
+        Map<String, Map<String, Object>> gkOrders = new LinkedHashMap<>();
+        gkOrders.put("reversed", Map.of("childOrder", Map.of("after", List.of(Map.of("unit", "a", "after", "b")))));
+        gkOrders.put("implicit", Map.of());
+        for (var gkOrder : gkOrders.entrySet()) {
+            var a = probeSection("a", true, Map.of(), probeGoal(PROBE_A));
+            var b = probeSection("b", true, Map.of(), probeGoal(PROBE_B));
+            var gk = probeView("GK", true, probeSection("whole", false, gkOrder.getValue(),
+                    "implicit".equals(gkOrder.getKey()) ? b : a, "implicit".equals(gkOrder.getKey()) ? a : b));
+            var lk = probeView("LK", true, probeSection("whole", false, lkOrder, a, b));
+            var service = probeService(directory.resolve(gkOrder.getKey()), gk, lk);
+            var merged = service.findLearnerScopeView(PROBE_LANDSCAPE, probeScope("GK+LK"));
+            assertThat(node(merged, "whole").get("childOrder")).as(gkOrder.getKey()).isEqualTo(lkOrder.get("childOrder"));
+            assertThat(CompositionViewUnits.declaredUnits(merged)).extracting(CompositionViewUnits.Unit::nodeId).containsExactly("a", "b");
+            assertThat(unit(merged, "b").after()).containsExactly("a");
+            assertThat(service.unitFindings().values()).as(gkOrder.getKey()).flatMap(list -> list).isNotEmpty().allSatisfy(finding -> {
+                assertThat(finding.level()).isEqualTo(2);
+                assertThat(finding.detail()).contains("(family, merged: the merged tree keeps those of the view merged first)");
+            });
+        }
     }
 
     @Test

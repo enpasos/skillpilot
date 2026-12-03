@@ -199,6 +199,73 @@ class CourseProfileCompositionViewMergerTest {
                 Map.of("gk-target", List.of(), "lk-target", List.of()))).hasSize(2);
     }
 
+    private static Map<String, Object> declared(String id, Map<String, Object> changes, List<Map<String, Object>> children) {
+        Map<String, Object> node = new LinkedHashMap<>(Map.of("kind", "structure", "id", id, "label", "Einheit " + id,
+                "labelEn", "Unit " + id, "learningUnit", Map.of("promise", "p", "promiseEn", "p", "revision", "2026-12-01-v1"),
+                "children", children));
+        changes.forEach((key, value) -> { if (value == null) node.remove(key); else node.put(key, value); });
+        return node;
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void aDeclaredUnitKeepsTheTextsAndOrderOfTheFirstProfileWhileOtherConflictsStillFailClosed() {
+        List<Map<String, Object>> goal = List.of(Map.of("kind", "goalEntry", "goalId", "g"));
+        // Since 3 December 2026: label, labelEn and the declaration (promise, promiseEn, revision) of the first profile.
+        Map<String, Object> second = Map.of("label", "Anders", "labelEn", "Other",
+                "learningUnit", Map.of("promise", "q", "promiseEn", "q", "revision", "2026-12-02-v2"));
+        for (boolean reversed : List.of(false, true)) {
+            var first = declared("u", reversed ? second : Map.of(), goal);
+            var later = declared("u", reversed ? Map.of() : second, goal);
+            var merged = CourseProfileCompositionViewMerger.mergeSources(List.of(List.of(first), List.of(later)));
+            assertThat(merged).singleElement().satisfies(node -> {
+                for (String key : List.of("label", "labelEn", "learningUnit")) assertThat(node.get(key)).isEqualTo(first.get(key));
+            });
+        }
+        // A declaration that only one profile states is kept, with its English label, whichever profile is merged first.
+        var undeclared = declared("u", new java.util.HashMap<>(java.util.Collections.singletonMap("learningUnit", null)), goal);
+        undeclared.remove("labelEn");
+        for (var order : List.of(List.of(undeclared, declared("u", Map.of(), goal)), List.of(declared("u", Map.of(), goal), undeclared))) {
+            var merged = CourseProfileCompositionViewMerger.mergeSources(List.of(List.of(order.get(0)), List.of(order.get(1))));
+            assertThat(merged).singleElement().satisfies(node -> {
+                assertThat(node.get("learningUnit")).isEqualTo(Map.of("promise", "p", "promiseEn", "p", "revision", "2026-12-01-v1"));
+                assertThat(node.get("labelEn")).isEqualTo("Unit u");
+            });
+        }
+        // The order of declared sibling units: a cycle or a later implicit order yields to the first profile's order.
+        List<Map<String, Object>> units = List.of(declared("a", Map.of(), List.of(Map.of("kind", "goalEntry", "goalId", "a-goal"))),
+                declared("b", Map.of(), List.of(Map.of("kind", "goalEntry", "goalId", "b-goal"))));
+        var forward = orderedStructure("topics", units, List.of(orderPair("b", "a")));
+        var backward = orderedStructure("topics", units, List.of(orderPair("a", "b")));
+        var implicit = new LinkedHashMap<>(forward);
+        implicit.remove("childOrder");
+        assertThat(CourseProfileCompositionViewMerger.mergeSources(List.of(List.of(forward), List.of(backward))).getFirst().get("childOrder"))
+                .isEqualTo(Map.of("after", List.of(orderPair("b", "a"))));
+        assertThat(CourseProfileCompositionViewMerger.mergeSources(List.of(List.of(backward), List.of(forward))).getFirst().get("childOrder"))
+                .isEqualTo(Map.of("after", List.of(orderPair("a", "b"))));
+        assertThat(CourseProfileCompositionViewMerger.mergeSources(List.of(List.of(forward), List.of(implicit))).getFirst().get("childOrder"))
+                .isEqualTo(Map.of("after", List.of(orderPair("b", "a"))));
+        assertThat(CourseProfileCompositionViewMerger.mergeSources(List.of(List.of(implicit), List.of(backward))).getFirst())
+                .doesNotContainKey("childOrder");
+        // Still fail closed: other metadata of a declared unit, two different extensions of it, and every conflict of an
+        // undeclared section (the family rule compares declared units only), its English label and cyclic order included.
+        assertThatThrownBy(() -> CourseProfileCompositionViewMerger.mergeSources(List.of(
+                List.of(declared("u", Map.of(), goal)), List.of(declared("u", Map.of("canonicalSourceGoalId", "x"), goal)))))
+                .hasMessageContaining("Conflicting node metadata while merging composition views: structure:u");
+        assertThatThrownBy(() -> CourseProfileCompositionViewMerger.mergeExtensionViews(List.of(
+                List.of(declared("u", Map.of("extension", Map.of("id", "e1", "groupId", "g")), goal)),
+                List.of(declared("u", Map.of("extension", Map.of("id", "e2", "groupId", "g")), goal))), null))
+                .hasMessageContaining("Conflicting extensions of declared learning unit u");
+        Map<String, Object> plain = Map.of("kind", "structure", "id", "s", "label", "S", "labelEn", "S", "children", goal);
+        Map<String, Object> plainOther = Map.of("kind", "structure", "id", "s", "label", "S", "labelEn", "Other", "children", goal);
+        assertThatThrownBy(() -> CourseProfileCompositionViewMerger.mergeSources(List.of(List.of(plain), List.of(plainOther))))
+                .hasMessageContaining("Conflicting node metadata while merging composition views: structure:s");
+        assertThatThrownBy(() -> CourseProfileCompositionViewMerger.mergeSources(List.of(
+                List.of(orderedStructure("topics", orderChildren(), List.of(orderPair("b", "a")))),
+                List.of(orderedStructure("topics", orderChildren(), List.of(orderPair("a", "b")))))))
+                .hasMessageContaining("Conflicting cyclic composition childOrder");
+    }
+
     private static final Map<String, List<String>> ROLE_GRAPH = Map.of(
             "root", List.of("branch", "shared"),
             "branch", List.of("advanced", "support"),

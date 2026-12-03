@@ -236,6 +236,12 @@ public final class CourseProfileCompositionViewMerger {
         }));
     }
 
+    /**
+     * The texts and authored facts of a declared learning unit in which merged profiles may differ (a level 2 family
+     * finding since 3 December 2026): the first profile in the merge order that states one keeps it.
+     */
+    private static final List<String> UNIT_FACTS = List.of("labelEn", CompositionViewUnits.DECLARATION);
+
     private static boolean declaresUnit(Map<String, Object> node) {
         return "structure".equals(node.get("kind")) && node.containsKey(CompositionViewUnits.DECLARATION);
     }
@@ -880,10 +886,22 @@ public final class CourseProfileCompositionViewMerger {
     private static void mergeStructureMetadata(
             Map<String, Object> merged,
             List<Map<String, Object>> sources) {
-        Map<String, Object> expected = structureMetadata(sources.getFirst());
+        // A declared learning unit (view format 1.4) whose profiles differ in its label, English label or declaration
+        // (promise, promiseEn, revision), or which only one profile declares, keeps the values of the first profile in
+        // the merge order that states them (3 December 2026): the load measures the difference as a level 2 finding
+        // (family, merged). Its other metadata (an extension included) still has to agree.
+        boolean unit = sources.stream().anyMatch(CourseProfileCompositionViewMerger::declaresUnit);
+        Map<String, Object> expected = structureMetadata(sources.getFirst(), unit);
         for (Map<String, Object> source : sources) {
-            if (!structureMetadata(source).equals(expected)) {
+            if (!structureMetadata(source, unit).equals(expected)) {
                 throw conflict(sources.getFirst());
+            }
+        }
+        if (unit) {
+            for (String key : UNIT_FACTS) {
+                if (merged.containsKey(key)) continue;
+                sources.stream().filter(source -> source.containsKey(key)).findFirst()
+                        .ifPresent(source -> merged.put(key, source.get(key)));
             }
         }
 
@@ -906,7 +924,7 @@ public final class CourseProfileCompositionViewMerger {
                 merged.put("label", combinedLabel(labels.getFirst()));
             } else if (allProfileEquivalentIds(ids) && allChildrenContentEquivalent(sources)) {
                 merged.put("label", combinedDivergentLabel(labels));
-            } else {
+            } else if (!unit) {
                 throw conflict(sources.getFirst());
             }
         }
@@ -993,6 +1011,11 @@ public final class CourseProfileCompositionViewMerger {
     }
 
     private static Map<String, Object> structureMetadata(Map<String, Object> node) {
+        return structureMetadata(node, false);
+    }
+
+    /** The metadata that must agree verbatim; for a declared learning unit without the texts and facts in {@link #UNIT_FACTS}. */
+    private static Map<String, Object> structureMetadata(Map<String, Object> node, boolean unit) {
         Map<String, Object> metadata = new LinkedHashMap<>(node);
         metadata.remove("children");
         metadata.remove("id");
@@ -1000,12 +1023,17 @@ public final class CourseProfileCompositionViewMerger {
         // The explicit partial order is validated and merged by child identity,
         // separately from metadata that must agree verbatim across profiles.
         metadata.remove("childOrder");
+        if (unit) UNIT_FACTS.forEach(metadata::remove);
         return metadata;
     }
 
     private static void mergeChildOrders(Map<String, Object> merged,
             List<Map<String, Object>> sources, Map<String, String> aliases) {
         if (sources.stream().noneMatch(source -> source.containsKey("childOrder"))) return;
+        // The order of declared learning units is an authored fact of a profile (3 December 2026): where the profiles
+        // order them differently, the order of the first profile in the merge order applies, and a later profile adds
+        // only the pairs that agree with it. The load measures the difference as a level 2 finding (family, merged).
+        boolean units = nodeMaps(merged.get("children")).stream().anyMatch(CourseProfileCompositionViewMerger::declaresUnit);
         Map<String, Set<String>> combined = new LinkedHashMap<>();
         aliases.values().forEach(id -> combined.putIfAbsent(id, new LinkedHashSet<>()));
         for (Map<String, Object> source : sources) {
@@ -1016,7 +1044,11 @@ public final class CourseProfileCompositionViewMerger {
             if (!source.containsKey("childOrder")) {
                 // Zero or one structural child has no implicit adjacency. A
                 // larger legacy source cannot silently lose its ordering.
-                if (children.size() > 1) throw new IllegalStateException("Conflicting explicit and implicit composition childOrder");
+                if (children.size() > 1) {
+                    if (!units) throw new IllegalStateException("Conflicting explicit and implicit composition childOrder");
+                    // Among declared units the first profile's sibling order applies; a later one yields to its pairs.
+                    if (source == sources.getFirst()) return;
+                }
                 continue;
             }
             Map<String, Set<String>> order = readChildOrder(source.get("childOrder"), children);
@@ -1025,6 +1057,8 @@ public final class CourseProfileCompositionViewMerger {
                 if (unit == null || before == null || unit.equals(before)) {
                     throw new IllegalStateException("Invalid merged composition childOrder endpoint");
                 }
+                // Among declared units a pair that would close a cycle with the earlier profiles' order is dropped.
+                if (units && orderAncestors(combined, before).contains(unit)) continue;
                 combined.get(unit).add(before);
             }
         }
@@ -1279,6 +1313,17 @@ public final class CourseProfileCompositionViewMerger {
                 "Conflicting node metadata while merging composition views: " + nodeSignature(node));
     }
 
+    /** Two regular sections with one exact ID, one declared as a learning unit and the other not. */
+    private static boolean declaredInOneProfile(Map<String, Object> first, Map<String, Object> candidate) {
+        if (!"structure".equals(first.get("kind")) || !"structure".equals(candidate.get("kind"))
+                || first.containsKey("extension") || candidate.containsKey("extension")
+                || declaresUnit(first) == declaresUnit(candidate)) {
+            return false;
+        }
+        String id = text(first.get("id"));
+        return !id.isBlank() && id.equals(text(candidate.get("id")));
+    }
+
     private static String groupingKey(Map<String, Object> node) {
         if (!"structure".equals(text(node.get("kind")))) {
             return leafIdentity(node);
@@ -1385,7 +1430,8 @@ public final class CourseProfileCompositionViewMerger {
 
         private boolean accepts(Map<String, Object> candidate) {
             if (!key.equals(groupingKey(candidate))) {
-                return false;
+                // A section that only one profile declares as a learning unit is still one section (3 December 2026).
+                return declaredInOneProfile(nodes.getFirst(), candidate);
             }
             Map<String, Object> first = nodes.getFirst();
             if (!"structure".equals(text(first.get("kind")))
