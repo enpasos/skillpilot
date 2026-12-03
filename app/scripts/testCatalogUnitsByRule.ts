@@ -219,7 +219,7 @@ function learnerTree(landscape: SkillLandscape = subject) {
   const [row] = report.catalogs
   assert.deepEqual([row.subject, row.configuration, row.reachesFallback, row.units, row.unitsOwningGoals, row.unitsAboveEight, row.unitsWithOpening,
     row.targetsOutsideUnits, row.removedSections, row.secondPlaces, row.emptiedClusters, row.findings.level1, row.findings.level2],
-  ['fixture', 'catalog:fixture', true, 11, 7, 1, 5, 0, 1, { lowest: 2, first: 2, clusters: 1 }, 1, 0, 4])
+  ['fixture', 'catalog:fixture', true, 11, 7, 1, 5, 0, 1, { lowest: 2, first: 2, clusters: 1 }, 1, 0, 5])
   assert.deepEqual(report.findings['catalog:fixture'].length, noView.findings!.length)
   assert.match(formatCatalogUnitsSummary(report), /^subject \(no view\)/u)
 }

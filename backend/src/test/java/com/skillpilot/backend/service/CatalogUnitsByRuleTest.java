@@ -361,8 +361,8 @@ class CatalogUnitsByRuleTest {
 
     /**
      * What a task examines, computed here from the catalog independently of the placement (which does not expose it):
-     * the understanding goals (ordinary or orientation) among its direct atomic prerequisites, its own and inherited
-     * requires with clusters expanded to their atoms, that the learner's tree holds.
+     * the ordinary goals among its direct atomic prerequisites, its own and inherited requires with clusters expanded to
+     * their atoms, that the learner's tree holds (an orientation goal opens a unit and is confirmed, not examined).
      */
     private static Set<String> examines(String task, Map<String, LearningGoal> goals) {
         Map<String, List<String>> parents = new LinkedHashMap<>();
@@ -382,8 +382,7 @@ class CatalogUnitsByRuleTest {
             for (String required : goal.getRequires()) {
                 for (String atom : atoms(required, goals)) {
                     if (!goals.containsKey(atom)) continue;
-                    var kind = TaskUnitPlacement.kind(goals.get(atom));
-                    if (kind == TaskUnitPlacement.Kind.ORDINARY || kind == TaskUnitPlacement.Kind.ORIENTATION) result.add(atom);
+                    if (TaskUnitPlacement.kind(goals.get(atom)) == TaskUnitPlacement.Kind.ORDINARY) result.add(atom);
                 }
             }
         }
