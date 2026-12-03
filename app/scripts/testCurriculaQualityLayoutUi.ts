@@ -253,9 +253,10 @@ try {
       ['Chemie', 'de-gym-chemie-bundesweit'],
       ['Biologie', 'de-gym-biologie-bundesweit'],
       ['Wirtschaftswissenschaften', 'de-gym-wirtschaftswissenschaften-bundesweit'],
+      ['Lineare Algebra', 'us-linear-algebra-mit-1806-aligned-de'],
     ] as const
     const feedbackCards = feedback.getByTestId('curricula-feedback-subject')
-    assert(await feedbackCards.count() === 5, 'all five subjects have an explicit feedback entry')
+    assert(await feedbackCards.count() === subjects.length, 'each subject has one feedback entry')
     for (const [subject, bookId] of subjects) {
       const subjectCard = feedback.getByTestId('curricula-feedback-subject').filter({ has: page.getByRole('heading', { name: subject, exact: true }) })
       assert(goalBookDefinitionById(bookId), `${subject} has its book in the publication registry`)
@@ -276,7 +277,7 @@ try {
       }
     }))
     assert(feedbackGeometry.every(({ contained }) => contained),
-      `feedback headings and actions stay inside all five cards at ${expected.width}px`)
+      `feedback headings and actions stay inside their cards at ${expected.width}px`)
     const feedbackColumns = expected.width >= 1024 ? 3 : expected.width >= 640 ? 2 : 1
     assert(new Set(feedbackGeometry.map(({ left }) => left)).size === feedbackColumns,
       `feedback cards use ${feedbackColumns} readable columns at ${expected.width}px`)
@@ -376,6 +377,7 @@ try {
       assert(await card.getByText('Learning progress', { exact: true }).count() === 1, 'English learning progress remains visible')
       assert(await feedback.getByRole('link', { name: 'Mathematics: Open learning goals', exact: true }).getAttribute('href') === goalBookRoute('de-gym-mathematik-bundesweit'), 'English feedback uses the same actual mathematics book')
       assert(await feedback.getByRole('link', { name: 'Economics: Open learning goals', exact: true }).getAttribute('href') === goalBookRoute('de-gym-wirtschaftswissenschaften-bundesweit'), 'English feedback opens the registered Economics book')
+      assert(await feedback.getByRole('link', { name: 'Linear Algebra: Open learning goals', exact: true }).getAttribute('href') === goalBookRoute('us-linear-algebra-mit-1806-aligned'), 'English feedback opens the English edition of Linear Algebra')
     }
 
     await page.close()
