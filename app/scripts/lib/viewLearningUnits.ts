@@ -28,7 +28,7 @@ import type { MapPracticeMaterial } from '../../src/components/learningUnitMap/t
 import {
   EXTENSION_SELECTIONS, selectCompositionViewExtensions,
 } from '../../src/utils/authoring/compositionViewLearningUnits'
-import { placeCatalogUnitsByRule, projectCatalogUnits, type CatalogUnitsResult } from '../../src/utils/catalogUnitsByRule'
+import { catalogUnitsApply, placeCatalogUnitsByRule, projectCatalogUnits, type CatalogUnitsResult } from '../../src/utils/catalogUnitsByRule'
 import { applyCompositionViewProjection } from '../../src/utils/compositionViewRuntime'
 import {
   compareViewUnitFamily, mergeViewUnitProjections, projectViewLearningUnits, viewUnitsAsCourse,
@@ -189,7 +189,8 @@ export function projectCatalogUnitsWithoutView(canonical: SkillLandscape,
   const materials = options.materials ?? repositoryUnitMaterials()
   const prepared = prepareLandscapeEntries([structuredClone(canonical)])
   const canonicalGoals = prepared.flatMap(entry => entry.goals)
-  const { entries, catalogs } = placeCatalogUnitsByRule(normalizeLearnerProjectedEntries(prepared))
+  // As the Cockpit reads it: legacy phase hints never prune a catalog delivered without a view.
+  const { entries, catalogs } = placeCatalogUnitsByRule(normalizeLearnerProjectedEntries(prepared, entry => catalogUnitsApply(entry.meta)))
   const rule = catalogs.get(canonical.landscapeId)
   if (!rule) return undefined
   const project = (projected: typeof entries) =>

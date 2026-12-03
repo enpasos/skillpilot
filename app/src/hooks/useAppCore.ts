@@ -752,12 +752,14 @@ export function useAppCore({
 
     const routeProjectedEntries = applyMatchedCompositionRouteGoalProjection(compositionProjectedEntries, goalId)
     // A subject delivered without a view: one place for every goal and cluster, its clusters marked as sections (rules
-    // 1 and 2 of 3 December 2026), before the Personal Curriculum keeps the first of several places.
+    // 1 and 2 of 3 December 2026), before the Personal Curriculum keeps the first of several places. Legacy phase hints
+    // never prune such a catalog: the Cockpit reads the tree the backend reads.
     // A task belongs to the unit of what it examines (rule of 3 December 2026): the last step of the learner's tree,
     // shared by the goal tree, the learner map and the focus picker. The trainer above keeps the authored view. A
     // section or catalog cluster the rules leave without a goal is not shown; a focus or route on it reads as the
     // nearest shown section above.
-    const catalogUnits = placeCatalogUnitsByRule(normalizeLearnerProjectedEntries(routeProjectedEntries), { landscapeIds: catalogUnitLandscapeIds })
+    const catalogUnits = placeCatalogUnitsByRule(normalizeLearnerProjectedEntries(routeProjectedEntries,
+      (entry) => catalogUnitLandscapeIds.includes(entry.meta.landscapeId)), { landscapeIds: catalogUnitLandscapeIds })
     const placed = placeTasksInLearnerTree(applyPersonalCurriculumProjection(
       catalogUnits.entries,
       graphSourceLandscapeEntries,

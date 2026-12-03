@@ -64,9 +64,9 @@ const withoutPlace = (goal: UiGoal): Partial<UiGoal> => {
 /** The learner's tree of a subject delivered without a view, as the Cockpit builds it (`useAppCore`), with its map. */
 function learnerTree(landscape: SkillLandscape = subject) {
   const canonical = prepareLandscapeEntries([structuredClone(landscape)])
-  const normalized = normalizeLearnerProjectedEntries(canonical)
-  const before = structuredClone(normalized)
   const ids = selectCatalogUnitLandscapeIds(canonical, [landscape.landscapeId], {})
+  const normalized = normalizeLearnerProjectedEntries(canonical, entry => ids.includes(entry.meta.landscapeId))
+  const before = structuredClone(normalized)
   assert.deepEqual(ids, [landscape.landscapeId], `${landscape.title}: delivered without a view, the rule applies`)
   const ruled = placeCatalogUnitsByRule(normalized, { landscapeIds: ids })
   assert.deepEqual(normalized, before, `${landscape.title}: the rule never changes its input`)
@@ -265,7 +265,7 @@ const reworkCounts = { unitsWithMovedTasks: 0, titleOrderDiffers: 0, notShown: 0
   // decisions R2, R5, R10 and R13 of 3 December 2026 on the real catalogs.
   const materials = repositoryUnitMaterials()
   for (const catalog of catalogs.filter(item => catalogUnitsApply(item))) {
-    const { goals, ruled, placed, visibleGoalIds } = learnerTree(catalog)
+    const { goals, ruled, placed, visibleGoalIds, canonical } = learnerTree(catalog)
     const rule = ruled.catalogs.get(catalog.landscapeId)!
     const projection = projectCatalogUnits(goals, catalog.landscapeId)
     const parents = new Map<string, string[]>()
@@ -280,6 +280,19 @@ const reworkCounts = { unitsWithMovedTasks: 0, titleOrderDiffers: 0, notShown: 0
     }
     rule.rootIds.forEach(walk)
     assert.deepEqual([...parents].filter(([, places]) => places.length > 1), [], `${catalog.title}: one place for every goal and cluster`)
+    // No legacy phase hint prunes a catalog delivered without a view: the learner's tree reaches every atomic goal that the
+    // delivered catalog reaches from its root, as the backend's tree does (before the exemption the Cockpit hid 44 goals
+    // of Mathematik, Wirtschaft and Chemie).
+    const delivered = new Map(canonical.flatMap(entry => entry.goals).map(goal => [goal.id, goal]))
+    const reached = new Set<string>()
+    const reach = (id: string) => {
+      if (reached.has(id)) return
+      reached.add(id)
+      for (const child of delivered.get(id)?.contains ?? []) if (delivered.has(child)) reach(child)
+    }
+    rule.rootIds.forEach(reach)
+    assert.deepEqual([...reached].filter(id => !delivered.get(id)!.contains.length && !seen.has(id)), [],
+      `${catalog.title}: the phase filter hides no goal`)
     assert(projection.units.length > 0 && projection.coverage === 'complete', `${catalog.title}: complete units`)
     assert.deepEqual(projection.goalIdsOutsideUnits, [], `${catalog.title}: no target outside the units`)
     assert.deepEqual(projection.findings.filter(finding => finding.level === 1).map(finding => finding.message), [], `${catalog.title}: no level 1 finding`)
