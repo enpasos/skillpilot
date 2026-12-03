@@ -113,13 +113,18 @@ class TaskUnitPlacementCatalogTest {
             assertThat(tasks).filteredOn(placement -> placement.outcome() == TaskUnitPlacement.Outcome.CLOSES_UNIT_ABOVE)
                     .allSatisfy(placement -> assertThat(placement.unit()).isEqualTo(stage));
         });
-        // The learner's tree holds every moved task at the end of its unit and no emptied section.
+        // The learner's tree holds every moved task at the end of its unit, and every section it held before (decision
+        // R1): the four task groups the rule empties stay as sections without a task; what they keep is no target of
+        // the learner (preparations, as "Übungen Q1" keeps twelve).
         Map<String, Object> tree = result.view();
         Map<String, List<String>> children = childIds(tree);
         for (var move : result.moves()) {
             assertThat(children.get(move.unit())).as("children of %s", move.unit()).contains(move.taskId());
         }
-        assertThat(result.removedSections()).allSatisfy(section -> assertThat(children).doesNotContainKey(section));
+        assertThat(children.keySet()).containsExactlyInAnyOrderElementsOf(childIds(view).keySet());
+        Set<String> tasks = result.placements().stream().map(TaskUnitPlacement.Placement::taskId).collect(Collectors.toSet());
+        assertThat(result.emptiedSections()).hasSize(4)
+                .allSatisfy((section, above) -> assertThat(children.get(section)).as(section).doesNotContainAnyElementsOf(tasks));
     }
 
     /**
@@ -208,7 +213,7 @@ class TaskUnitPlacementCatalogTest {
                     totals.merge("trees", 1, Integer::sum);
                     if (!tree.get("before").equals(tree.get("after"))) totals.merge("changedTrees", 1, Integer::sum);
                     totals.merge("movedEntries", (Integer) tree.get("movedEntries"), Integer::sum);
-                    totals.merge("removedSections", (Integer) tree.get("removedSections"), Integer::sum);
+                    totals.merge("emptiedSections", (Integer) tree.get("emptiedSections"), Integer::sum);
                     totals.merge("splitEntries", (Integer) tree.get("splitEntries"), Integer::sum);
                     @SuppressWarnings("unchecked") List<String> differences = (List<String>) tree.get("otherDifferences");
                     totals.merge("otherDifferences", differences.size(), Integer::sum);
@@ -225,12 +230,12 @@ class TaskUnitPlacementCatalogTest {
     private Map<String, Object> measure(Map<String, Object> view, String course, String folder) throws Exception {
         Map<String, Object> result = new TreeMap<>();
         result.put("subject", folder);
-        ReflectionTestUtils.setField(learners, "taskUnitPlacementEnabled", false);
+        learners.authoredTreesForTests = true;
         Map<String, Map<String, Object>> treesBefore;
         try {
             treesBefore = learnerTrees(projection(scope(view), (String) view.get("landscapeId"), course));
         } finally {
-            ReflectionTestUtils.setField(learners, "taskUnitPlacementEnabled", true);
+            learners.authoredTreesForTests = false;
         }
         Object projection = projection(scope(view), (String) view.get("landscapeId"), course);
         Map<String, TaskUnitPlacement.Result> placements = invoke(projection, "taskPlacements");
@@ -258,7 +263,6 @@ class TaskUnitPlacementCatalogTest {
             entry.put("staysNoExaminedGoal", stays);
             entry.put("staysNoCommonUnit", noCommon);
             entry.put("placed", placed);
-            entry.put("removedSections", new ArrayList<>(placement.removedSections()));
             entry.put("emptiedSections", new TreeMap<>(placement.emptiedSections()));
             byView.put(viewId, entry);
         });
@@ -315,7 +319,8 @@ class TaskUnitPlacementCatalogTest {
             } else if (!entry.get("before").equals(entry.get("after"))) {
                 Map<String, List<String>> was = entries(before.get(id), catalog);
                 Map<String, List<String>> is = entries(after.get(id), catalog);
-                Set<String> removed = result == null ? Set.of() : result.removedSections();
+                // No section leaves the tree (decision R1).
+                Set<String> removed = Set.of();
                 Map<String, List<String>> movedInto = new LinkedHashMap<>();
                 for (var move : result == null ? List.<TaskUnitPlacement.Placement>of() : result.moves()) {
                     String source = move.section() == null ? "" : move.section();
@@ -361,7 +366,7 @@ class TaskUnitPlacementCatalogTest {
                 }
             }
             entry.put("movedEntries", movedEntries);
-            entry.put("removedSections", result == null ? 0 : result.removedSections().size());
+            entry.put("emptiedSections", result == null ? 0 : result.emptiedSections().size());
             entry.put("splitEntries", splitEntries);
             entry.put("otherDifferences", differences);
             trees.put(id, entry);

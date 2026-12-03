@@ -1,5 +1,5 @@
 {
- "description": "Expected learner trees of the artificial task family under the rule of 3 December 2026: a task belongs to the unit of what it examines. Terms: an understanding goal is an atomic goal of kind ordinary or orientation, a task one of kind assessment (the kinds of UnitGraph.kind, mirrored by atomicGoalKind in app/src/utils/taskUnitPlacement.ts). What a task examines are the understanding goals among the atomic goals it requires directly (the requires of the goal and of its catalog ancestors, a required cluster with the atomic goals below it) that are regular targets of a unit in the learner's tree; preparations (prerequisiteOnly), memory goals and other tasks do not count. The rule, applied to the tree the learner gets (after the merge of Grundkurs and Leistungskurs, the Leistungskurs first, and after the extension choice): stays = the task's own section holds an understanding goal (own or below it) and keeps it; otherwise its unit is the lowest section that holds every goal it examines: closesUnitAbove = that unit lies above the task's own section, the task stays in its labelled group and closes that unit; moves = otherwise the task becomes an own goal of that unit, after the unit's goals and child units, several moved tasks in their authored order (the order of their source sections in the view, then inside the section; ties by title); staysNoExaminedGoal = it examines no understanding goal of the learner's tree; staysNoCommonUnit = the goals it examines lie under no common section (two root sections), so it stays where it is (decided by builder A as the smallest reading of the rule; a level 2 finding as rule 3). A section that holds no goal any more is not part of the learner's tree (removedSections). Nothing else changes: requires, ids, mastery, the authored view. Per case: views (merged in the backend's order, the Leistungskurs first), selections (absent = no extensionSelection field, basis = [], maximum = \"maximum\"; thema-c is an extension with previouslyRegular true, so absent equals maximum). tasks: per task key its rule, section (its own section in the authored tree, null: under no section), unit (moves: the unit it moves into; closesUnitAbove: the unit it closes; stays: its section; staysNo*: null) and examines (keys, sorted). units: the units of the learner's tree after the rule, in tree order (pre-order), with parentUnitId, children (the section's children in the learner's tree in order: goal keys, a catalog cluster by its key, a child section as unit:<id>; P is a preparation without a placement in the learner's tree and absent) and ownGoals (the atomic targets under the section and under no deeper section, keys sorted). rootChildren are the top-level entries of the view in order. targetsOutsideUnits lists the targets under no section after the rule. counts count the tasks per rule. findings are the level 2 findings of kinds noTask and taskOutsideUnits of the TypeScript validator after the rule (taskOutsideUnits only for a task that stays without examined goal or without common unit, or lies outside every unit); goal keys, unitId null for a task outside every unit. All values name goals by the keys of goals. The family of task-units-gk and task-units-lk has no rule 4 finding: rule 4 compares the authored views, whose owners agree (the task TM moves into thema-a in the Grundkurs alone, but closes stufe in the Leistungskurs and in the merged tree, because the goal GL it also examines is a target of the Leistungskurs only).",
+ "description": "Expected learner trees of the artificial task family under the rule of 3 December 2026, as reworked after its independent review: a task belongs to the unit of what it examines. Terms: an understanding goal is an atomic goal of kind ordinary or orientation, a task one of kind assessment (the kinds of UnitGraph.kind, mirrored by atomicGoalKind in app/src/utils/taskUnitPlacement.ts). What a task examines are the understanding goals among the atomic goals it requires directly (the requires of the goal and of its catalog ancestors, a required cluster with the atomic goals below it) that are regular targets of a unit in the learner's tree (the atoms that a goalEntry or canonicalSubtree of a catalog cluster shows belong to the section that holds that entry); preparations (prerequisiteOnly), memory goals and other tasks do not count. The rule, applied to the tree the learner gets (after the merge of Grundkurs and Leistungskurs, the Leistungskurs first, where a regular target in one profile wins over a preparation in the other, and after the extension choice): stays = the task's own section holds an understanding goal (own or below it) and keeps it; otherwise its unit is the lowest section that holds every goal it examines, passing over every unit that takes no moved task (a declared unit, that is a section with a learningUnit object, and a unit a learning material binds): closesUnitAbove = that unit lies above the task's own section, the task stays in its labelled group and closes that unit; moves = otherwise the task becomes an own goal of that unit, after the unit's goals and child units, several moved tasks in the order in which the learner's tree lists them before the rule (depth first in document order, inside one catalog subtree the order of contains; no title tie-break); staysNoExaminedGoal = it examines no understanding goal of the learner's tree; staysNoCommonUnit = the goals it examines lie under no common section (two root sections), so it stays where it is (a level 2 finding as rule 3). removedSections are the sections the rule leaves without a goal: the Cockpit does not show them (a display rule), while the backend keeps them as sections of the learner's tree without a goal of their own (decision R1 of the rework). shownSectionAbove names for each of them the nearest section above that is shown (null: none); a focus on such a section reads as that section, in the Cockpit for display and in the backend for the frontier and the coach context, and without one as the subject's default focus. Nothing else changes: requires, ids, mastery, the authored view, stored focus and plans. Per case: views (merged in the backend's order, the Leistungskurs first), selections (absent = no extensionSelection field, basis = [], maximum = \"maximum\"; thema-c is an extension with previouslyRegular true, so absent equals maximum). tasks: per task key its rule, section (its own section in the authored tree, null: under no section), unit (moves: the unit it moves into; closesUnitAbove: the unit it closes; stays: its section; staysNo*: null) and examines (keys, sorted). units: the units of the learner's tree after the rule, in tree order (pre-order), with parentUnitId, children (the section's children in the Cockpit's tree in order: goal keys, a catalog cluster by its key, a child section as unit:<id>; P is a preparation without a placement in the learner's tree and absent) and ownGoals (the atomic targets under the section and under no deeper section, keys sorted). rootChildren are the top-level entries of the Cockpit's tree in order. targetsOutsideUnits lists the targets under no section after the rule. counts count the tasks per rule. findings are the level 2 findings of kinds noTask and taskOutsideUnits of the TypeScript validator after the rule (taskOutsideUnits only for a task that stays without examined goal or without common unit, or lies outside every unit); goal keys, unitId null for a task outside every unit. All values name goals by the keys of goals. The family of task-units-gk and task-units-lk has no rule 4 finding: rule 4 compares the authored views, whose owners agree (the task TM moves into thema-a in the Grundkurs alone, but closes stufe in the Leistungskurs and in the merged tree, because the goal GL it also examines is a target of the Leistungskurs only). The views task-units-cases and task-units-cluster-entry (format 1.4, scope DE-HE, a family of their own, no extension) hold four independent parts, each under its own top-level sections. In task-units-cases: dk-* a declared unit passed over (TD examines GD of the declared unit dk-einheit and moves into dk-thema above it), or-* the nested order S=[N[T1],T2] (TR1 in or-gruppe comes before TR2 in or-sammlung, although TR2 comes first by title and by the place of its own section), tl-* two top-level sections where the task's section empties and has no shown section above. In task-units-cluster-entry: a goalEntry of the catalog cluster KE whose atom GE1 the task TE examines (TE moves into ce-thema). Its case carries personalCurriculum \"viewClosure\": its learner's tree is the view under a Personal Curriculum whose targets are the view's atomic targets with the atoms of its target cluster entries (GE1, GE2, TE), as the backend's closure gives them and the Cockpit's Personal Curriculum projection restores them under the cluster; the static view, which the TypeScript validator reads, shows KE without its atoms (a known difference of the static readers), so that case has no validator findings (null).",
  "subject": "subject.json",
  "goals": {
   "OA": "a3d4b0b4-55b5-5d0b-86c8-eb8de555f94f",
@@ -25,7 +25,19 @@
   "TS": "c86bc710-f1cb-547f-9ba4-87d6c5158c4f",
   "TF": "d85efd50-e99e-5748-b15f-aea341ca8a5e",
   "TO": "235b7e62-8cb7-535e-987f-55c741b11d0d",
-  "TZ": "6682a065-2fda-55f4-b183-352bbcefeba9"
+  "TZ": "6682a065-2fda-55f4-b183-352bbcefeba9",
+  "OD": "9bfb94ff-6f01-58a0-aa20-88b37f30ac39",
+  "GD": "e5d15759-3f5b-5622-942d-a31ab26e5918",
+  "TD": "b5630fdd-7b4a-56dd-94a3-891be22d8f30",
+  "GR": "8348e70f-1143-53fc-8906-7dc845ac46a5",
+  "TR1": "618c13f1-2d41-596b-bc02-f84600e43b7d",
+  "TR2": "778350aa-c5fc-5324-9cd2-e9c34c4d57b4",
+  "GE1": "986e6169-74a3-5c6e-9906-28e970c26f80",
+  "GE2": "d1e97f7a-0117-5d80-80ae-4bf29e0f8b0e",
+  "KE": "30c96e90-9c2c-5fd9-960c-1a4c9296bce3",
+  "TE": "a58112b5-57b4-53f5-8f70-b82c830baa09",
+  "GT": "466f630b-78ad-5edd-9fdd-a2630e2508f1",
+  "TT": "fb6a6965-d601-5f1f-ae61-c6888f93a8ba"
  },
  "cases": [
   {
@@ -151,6 +163,10 @@
     "uebungen-gesamt",
     "weitere-uebungen"
    ],
+   "shownSectionAbove": {
+    "uebungen-gesamt": "fach",
+    "weitere-uebungen": "stufe"
+   },
    "rootChildren": [
     "unit:fach",
     "unit:anhang",
@@ -418,6 +434,10 @@
     "uebungen-gesamt",
     "weitere-uebungen"
    ],
+   "shownSectionAbove": {
+    "uebungen-gesamt": "fach",
+    "weitere-uebungen": "stufe"
+   },
    "rootChildren": [
     "unit:fach",
     "unit:anhang",
@@ -672,6 +692,10 @@
     "uebungen-gesamt",
     "weitere-uebungen"
    ],
+   "shownSectionAbove": {
+    "uebungen-gesamt": "fach",
+    "weitere-uebungen": "stufe"
+   },
    "rootChildren": [
     "unit:fach",
     "unit:anhang",
@@ -942,6 +966,10 @@
     "uebungen-gesamt",
     "weitere-uebungen"
    ],
+   "shownSectionAbove": {
+    "uebungen-gesamt": "fach",
+    "weitere-uebungen": "stufe"
+   },
    "rootChildren": [
     "unit:fach",
     "unit:anhang",
@@ -1199,6 +1227,10 @@
     "uebungen-gesamt",
     "weitere-uebungen"
    ],
+   "shownSectionAbove": {
+    "uebungen-gesamt": "fach",
+    "weitere-uebungen": "stufe"
+   },
    "rootChildren": [
     "unit:fach",
     "unit:anhang",
@@ -1470,6 +1502,10 @@
     "uebungen-gesamt",
     "weitere-uebungen"
    ],
+   "shownSectionAbove": {
+    "uebungen-gesamt": "fach",
+    "weitere-uebungen": "stufe"
+   },
    "rootChildren": [
     "unit:fach",
     "unit:anhang",
@@ -1601,6 +1637,205 @@
      "goalId": "TZ"
     }
    ]
+  },
+  {
+   "id": "cases:absent+basis+maximum",
+   "views": [
+    "task-units-cases.view.json"
+   ],
+   "selections": [
+    "absent",
+    "basis",
+    "maximum"
+   ],
+   "tasks": {
+    "TD": {
+     "rule": "moves",
+     "section": "dk-uebungen",
+     "unit": "dk-thema",
+     "examines": [
+      "GD"
+     ]
+    },
+    "TR1": {
+     "rule": "moves",
+     "section": "or-gruppe",
+     "unit": "or-thema",
+     "examines": [
+      "GR"
+     ]
+    },
+    "TR2": {
+     "rule": "moves",
+     "section": "or-sammlung",
+     "unit": "or-thema",
+     "examines": [
+      "GR"
+     ]
+    },
+    "TT": {
+     "rule": "moves",
+     "section": "tl-uebungen",
+     "unit": "tl-thema",
+     "examines": [
+      "GT"
+     ]
+    }
+   },
+   "removedSections": [
+    "dk-uebungen",
+    "or-gruppe",
+    "or-sammlung",
+    "tl-uebungen"
+   ],
+   "shownSectionAbove": {
+    "dk-uebungen": "dk-fach",
+    "or-gruppe": "or-fach",
+    "or-sammlung": "or-fach",
+    "tl-uebungen": null
+   },
+   "rootChildren": [
+    "unit:dk-fach",
+    "unit:or-fach",
+    "unit:tl-thema"
+   ],
+   "units": [
+    {
+     "id": "dk-fach",
+     "parentUnitId": null,
+     "children": [
+      "unit:dk-thema"
+     ],
+     "ownGoals": []
+    },
+    {
+     "id": "dk-thema",
+     "parentUnitId": "dk-fach",
+     "children": [
+      "unit:dk-einheit",
+      "TD"
+     ],
+     "ownGoals": [
+      "TD"
+     ]
+    },
+    {
+     "id": "dk-einheit",
+     "parentUnitId": "dk-thema",
+     "children": [
+      "OD",
+      "GD"
+     ],
+     "ownGoals": [
+      "GD",
+      "OD"
+     ]
+    },
+    {
+     "id": "or-fach",
+     "parentUnitId": null,
+     "children": [
+      "unit:or-thema"
+     ],
+     "ownGoals": []
+    },
+    {
+     "id": "or-thema",
+     "parentUnitId": "or-fach",
+     "children": [
+      "GR",
+      "TR1",
+      "TR2"
+     ],
+     "ownGoals": [
+      "GR",
+      "TR1",
+      "TR2"
+     ]
+    },
+    {
+     "id": "tl-thema",
+     "parentUnitId": null,
+     "children": [
+      "GT",
+      "TT"
+     ],
+     "ownGoals": [
+      "GT",
+      "TT"
+     ]
+    }
+   ],
+   "targetsOutsideUnits": [],
+   "counts": {
+    "stays": 0,
+    "closesUnitAbove": 0,
+    "moves": 4,
+    "staysNoExaminedGoal": 0,
+    "staysNoCommonUnit": 0
+   },
+   "findings": [
+    {
+     "level": 2,
+     "rule": "noTask",
+     "unitId": "dk-einheit"
+    }
+   ]
+  },
+  {
+   "id": "cluster-entry:absent+basis+maximum",
+   "views": [
+    "task-units-cluster-entry.view.json"
+   ],
+   "selections": [
+    "absent",
+    "basis",
+    "maximum"
+   ],
+   "personalCurriculum": "viewClosure",
+   "tasks": {
+    "TE": {
+     "rule": "moves",
+     "section": "ce-uebungen",
+     "unit": "ce-thema",
+     "examines": [
+      "GE1"
+     ]
+    }
+   },
+   "removedSections": [
+    "ce-uebungen"
+   ],
+   "shownSectionAbove": {
+    "ce-uebungen": null
+   },
+   "rootChildren": [
+    "unit:ce-thema"
+   ],
+   "units": [
+    {
+     "id": "ce-thema",
+     "parentUnitId": null,
+     "children": [
+      "KE",
+      "TE"
+     ],
+     "ownGoals": [
+      "GE1",
+      "GE2",
+      "TE"
+     ]
+    }
+   ],
+   "targetsOutsideUnits": [],
+   "counts": {
+    "stays": 0,
+    "closesUnitAbove": 0,
+    "moves": 1,
+    "staysNoExaminedGoal": 0,
+    "staysNoCommonUnit": 0
+   },
+   "findings": null
   }
  ],
  "familyFindings": []
