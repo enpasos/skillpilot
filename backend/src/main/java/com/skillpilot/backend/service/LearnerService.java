@@ -13640,13 +13640,30 @@ public class LearnerService {
                         && (compositionViewService.isAuthoritativeForLandscape(id) || compositionViewService.hasRepositoryViews(id)),
                 id -> projectedAtomicTargetIds(List.of(id), projection), projection.learnerViews().values(),
                 unitLearningMaterialService == null ? null : (landscape, view, node) -> unitLearningMaterialService
-                        .find(landscape, view, node).map(UnitLearningMaterialService.Material::orientationGoalId).orElse(null));
+                        .find(landscape, view, node).map(UnitLearningMaterialService.Material::orientationGoalId).orElse(null),
+                catalogUnitViews(runtimeLandscapes, projection));
         if (declared == DeclaredCourseUnits.EMPTY) return projection;
         return new GoalProjection(projection.visibleGoals(), projection.targetGoalIds(), projection.prerequisiteOnlyGoalIds(),
                 projection.structuralGoals(), projection.compositionViewIds(), projection.presentationRootGoalIds(),
                 projection.compositionViewApplied(), projection.learningScope(), projection.canonicalPrerequisiteGoals(),
                 declared, projection.learnerViews(), projection.extensionPreparations(), projection.explicitExtensionLandscapeIds(),
-                projection.extensionPreparationTopology(), projection.removedExtensionGoalIdsByLandscape(), projection.taskPlacements());
+                projection.extensionPreparationTopology(), projection.removedExtensionGoalIdsByLandscape(), projection.taskPlacements(),
+                projection.catalogUnitLandscapeIds());
+    }
+
+    /**
+     * The views by rule of the Gymnasium subjects the learner gets without a view (3 December 2026): rules 1 and 2 on
+     * the learner's delivered goals of each such catalog, its targets being the regular targets.
+     */
+    private List<Map<String, Object>> catalogUnitViews(List<SkillLandscape> runtimeLandscapes, GoalProjection projection) {
+        if (projection.catalogUnitLandscapeIds().isEmpty()) return List.of();
+        List<Map<String, Object>> views = new ArrayList<>();
+        for (SkillLandscape landscape : runtimeLandscapes) {
+            if (landscape == null || !projection.catalogUnitLandscapeIds().contains(landscape.getLandscapeId())) continue;
+            views.add(CatalogUnitsByRule.project(landscape, projection.visibleGoals(), id -> projection.targetGoalIds().contains(id)
+                    && !projection.prerequisiteOnlyGoalIds().contains(id)).view());
+        }
+        return views;
     }
 
     /** Select reviewed seeds first, then retain their full canonical atomic demand. */
@@ -13701,7 +13718,7 @@ public class LearnerService {
                 projection.compositionViewApplied(), learningScope, immutableGoalMap(canonical), DeclaredCourseUnits.EMPTY,
                 projection.learnerViews(), Set.copyOf(extensionPreparations), projection.explicitExtensionLandscapeIds(),
                 extensionPreparations.isEmpty() ? null : compilation.topology(), Map.copyOf(removedExtensionGoalIdsByLandscape),
-                projection.taskPlacements());
+                projection.taskPlacements(), projection.catalogUnitLandscapeIds());
     }
 
     /**
@@ -13832,6 +13849,7 @@ public class LearnerService {
         Map<String, Map<String, CompositionGoalReference>> deselectedExtensionReferences = new LinkedHashMap<>();
         Set<String> explicitExtensionLandscapeIds = new LinkedHashSet<>();
         LinkedHashSet<String> presentationRootGoalIds = new LinkedHashSet<>();
+        Set<String> catalogUnitLandscapeIds = new LinkedHashSet<>();
         boolean authoritativeCandidateSeen = authoritativeCurriculum;
         boolean defaultCurriculumViewRequested = authoritativeCurriculum && effectiveConfig.isEmpty();
         if (defaultCurriculumViewRequested) {
@@ -13861,17 +13879,14 @@ public class LearnerService {
             boolean authoritative = compositionViewService.isAuthoritativeForLandscape(landscapeId);
             authoritativeCandidateSeen |= authoritative;
             Map<String, String> requestedScope = deriveCompositionScope(landscapeId, effectiveConfig);
-            if (requestedScope.isEmpty()) {
+            // An empty scope finds no view either; the view lookup of the Cockpit answers 204 for both.
+            Map<String, Object> matchedView = requestedScope.isEmpty() ? null
+                    : compositionViewService.findLearnerScopeView(landscapeId, requestedScope);
+            if (CompositionViewService.noMatchingView(matchedView)) {
                 if (!authoritative) {
                     addFilteredLandscapeGoalIds(landscape, allGoals, fallbackGoalIds);
-                }
-                continue;
-            }
-            Map<String, Object> matchedView =
-                    compositionViewService.findLearnerScopeView(landscapeId, requestedScope);
-            if (matchedView == null || matchedView.isEmpty()) {
-                if (!authoritative) {
-                    addFilteredLandscapeGoalIds(landscape, allGoals, fallbackGoalIds);
+                    // A Gymnasium subject delivered without a view takes its catalog clusters as units (3 December 2026).
+                    if (CatalogUnitsByRule.applies(landscape)) catalogUnitLandscapeIds.add(landscapeId);
                 }
                 continue;
             }
@@ -14033,7 +14048,8 @@ public class LearnerService {
                 Collections.unmodifiableSet(compositionViewIds),
                 Collections.emptyList(),
                 true, null, Map.of(), DeclaredCourseUnits.EMPTY,
-                projectedViews, extensionPreparations, explicitLandscapeIds, null, removedOrigins, taskPlacements);
+                projectedViews, extensionPreparations, explicitLandscapeIds, null, removedOrigins, taskPlacements,
+                Set.copyOf(catalogUnitLandscapeIds));
         List<String> effectivePresentationRootGoalIds = orderVisibleFocusGoalIds(
                         presentationRootGoalIds,
                         provisionalProjection.visibleGoals()).stream()
@@ -14047,7 +14063,8 @@ public class LearnerService {
                 provisionalProjection.compositionViewIds(),
                 effectivePresentationRootGoalIds,
                 true, null, Map.of(), DeclaredCourseUnits.EMPTY,
-                projectedViews, extensionPreparations, explicitLandscapeIds, null, removedOrigins, taskPlacements);
+                projectedViews, extensionPreparations, explicitLandscapeIds, null, removedOrigins, taskPlacements,
+                Set.copyOf(catalogUnitLandscapeIds));
     }
 
     /**
@@ -14233,14 +14250,16 @@ public class LearnerService {
             CompletionProfileCompiler.PrerequisiteTopology extensionPreparationTopology,
             Map<String, Set<String>> removedExtensionGoalIdsByLandscape,
             /** What the task placement of 3 December 2026 did in each tree it placed, by view ID. */
-            Map<String, TaskUnitPlacement.Result> taskPlacements) {
+            Map<String, TaskUnitPlacement.Result> taskPlacements,
+            // The Gymnasium subjects delivered without a view, whose catalog clusters are units (CatalogUnitsByRule).
+            Set<String> catalogUnitLandscapeIds) {
         GoalProjection(Map<String, LearningGoal> visibleGoals, Set<String> targetGoalIds, Set<String> prerequisiteOnlyGoalIds,
                 Map<String, LearningGoal> structuralGoals, Set<String> compositionViewIds, List<String> presentationRootGoalIds,
                 boolean compositionViewApplied, PersonalCurriculumLearningScope learningScope,
                 Map<String, LearningGoal> canonicalPrerequisiteGoals) {
             this(visibleGoals, targetGoalIds, prerequisiteOnlyGoalIds, structuralGoals, compositionViewIds,
                     presentationRootGoalIds, compositionViewApplied, learningScope, canonicalPrerequisiteGoals,
-                    DeclaredCourseUnits.EMPTY, Map.of(), Set.of(), Set.of(), null, Map.of(), Map.of());
+                    DeclaredCourseUnits.EMPTY, Map.of(), Set.of(), Set.of(), null, Map.of(), Map.of(), Set.of());
         }
 
         private Set<String> regularTargetGoalIds() {
