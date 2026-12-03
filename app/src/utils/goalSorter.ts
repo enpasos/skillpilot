@@ -7,6 +7,8 @@ export interface GoalSortOptions extends UnitStudyOrder {
   minRelativeSupport?: number
   locale?: string
   siblingOrder?: readonly SiblingRelation[]
+  /** The authored order of the siblings: where nothing else orders two of them, they keep it (before soft support and title). */
+  authoredOrder?: readonly string[]
 }
 
 const DEFAULT_MIN_ABSOLUTE_SUPPORT = 2
@@ -311,9 +313,14 @@ export function sortGoalsTopologically(goals: UiGoal[], options: GoalSortOptions
     return 0
   }
 
+  const authoredRankById = new Map((options.authoredOrder ?? []).map((goalId, rank) => [goalId, rank] as const))
   const compareCandidates = (aId: string, bId: string) => {
     const configuredOrderDiff = compareConfiguredOrder(aId, bId)
     if (configuredOrderDiff !== 0) return configuredOrderDiff
+    if (authoredRankById.size) {
+      const authoredDiff = (authoredRankById.get(aId) ?? authoredRankById.size) - (authoredRankById.get(bId) ?? authoredRankById.size)
+      if (authoredDiff !== 0) return authoredDiff
+    }
 
     const scoreDiff = (scoreById.get(bId) ?? 0) - (scoreById.get(aId) ?? 0)
     if (scoreDiff !== 0) return scoreDiff

@@ -36,7 +36,11 @@ export function buildSortedChildrenMap(
       .filter((goal): goal is UiGoal => !!goal)
     const parent = audience === 'learner' ? allGoals.get(parentId) : undefined
     const material = materialByScope.get(parentId)
+    // A board that draws its modelled order shows no display chain: independent siblings keep their authored order, and
+    // only a visible prerequisite or an authored unit step moves a sibling before its successor.
+    const drawsBoardOrder = !!parent && !!unitFixture?.entries[parentId]?.boardOrder
     const sorted = sortGoalsTopologically(goals, {
+      ...(drawsBoardOrder ? { authoredOrder: childIds } : {}),
       allGoalsById: allGoals,
       orientationGoalId: material?.unit.orientationGoalId
         ?? (parent && unitFixture ? projectedOrientationGoalId(unitFixture, parentId, childIds) : undefined),

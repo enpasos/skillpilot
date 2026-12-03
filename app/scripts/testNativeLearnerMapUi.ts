@@ -754,13 +754,13 @@ try {
   assert.equal(await formulaNode.getAttribute('title'), 'Parabel y = x^2 zeichnen')
   assert.ok((await formulaNode.getAttribute('aria-label'))?.startsWith('Parabel y = x^2 zeichnen, '), 'the accessible name reads the title without delimiters')
 
-  stage = 'a tree without Mathematics and Physics gets a notice instead of a map'
+  stage = 'a tree without Mathematics and Physics whose view leaves a goal outside every unit gets a notice instead of a map'
   await unitPage.goto(`${origin}/scripts/fixtures/learnerUnitMapUi.html?mode=other`)
   const unavailable = unitPage.getByTestId('learner-map-subjects-unavailable')
   await unavailable.waitFor()
   const unavailableText = await unavailable.innerText()
   assert.ok(unavailableText.includes('vorerst nur für Mathematik und Physik am Gymnasium')
-    && unavailableText.includes('für Kurse, in denen jedes Lernziel zu einer Einheit gehört'), unavailableText)
+    && unavailableText.includes('für Fächer und Kurse, in denen jedes Lernziel zu einer Einheit gehört'), unavailableText)
   assert.equal(await unitPage.locator('.lum-app').count(), 0)
   await unavailable.getByRole('button', { name: 'Zum Baum wechseln', exact: true }).click()
   await unitPage.getByTestId('unit-map-returned').filter({ hasText: 'returned' }).waitFor()

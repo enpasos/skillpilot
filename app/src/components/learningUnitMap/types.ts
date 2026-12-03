@@ -91,6 +91,9 @@ export interface LearningMapEntry {
   eyebrow?: string
   /** A view-only group with no unit contract of its own. */
   presentationGroup?: true
+  /** Unit map only: an undeclared section unit that the map presents by its goal where it holds exactly one
+   * (Product Owner, 21 November 2026); the subject filter reads it again. */
+  presentsSingleGoalDirectly?: true
   /** Original containment groups, outermost first. A canonicalSubtree names provenance, independent of its member count. */
   sourceSections?: { id: string; title: string; kind?: 'canonicalSubtree' }[]
   /** Unit map only: landscape IDs of the subjects whose goals the entry is or contains. */

@@ -185,7 +185,6 @@ function projectLearnerUnitMap(input: LearnerUnitMapProjectionInput): { fixture:
   const unitEntryIdByKey = new Map<string, string>()
   const unitKeyByEntryId = new Map<string, string>()
   const memberUnitEntryIds = new Set<string>()
-  const singleGoalPresentedDirectly = new Set<string>()
   const treeParentOf = new Map<string, string | undefined>()
   const audienceTitle = (goal: UiGoal, treeParentId?: string) => useRawGoalTitles ? goal.title
     : getAudienceGoalTitle(goal, treeParentId ? goalIndexAll.get(treeParentId) : undefined)
@@ -198,8 +197,8 @@ function projectLearnerUnitMap(input: LearnerUnitMapProjectionInput): { fixture:
     entries[id] = { id, title: identity.label ?? audienceTitle(goal, treeParentId),
       sourceSections: nodes.length === 1 && treeParentId ? goalIndexAll.get(treeParentId)?.childNavigationSources?.get(nodeId) : undefined,
       presentationGroup: nodes.length === 1 ? identity.presentationGroup : undefined,
+      ...(nodes.length === 1 && identity.presentsSingleGoalDirectly ? { presentsSingleGoalDirectly: true as const } : {}),
       description: nodes.length === 1 ? goal.description : '', kind: 'unit', unitType: 'unit', children: [], requires: [], position: { x: 0, y: 0 } }
-    if (nodes.length === 1 && identity.presentsSingleGoalDirectly) singleGoalPresentedDirectly.add(id)
     childSet.set(id, new Set())
     unitEntryIdByKey.set(identity.key, id)
     unitKeyByEntryId.set(id, identity.key)
@@ -284,11 +283,16 @@ function projectLearnerUnitMap(input: LearnerUnitMapProjectionInput): { fixture:
   for (const root of visibleRoots) walk(root.id, rootId)
 
   // Units without any goal of this map are not shown.
+  const held = new Map<string, boolean>()
   const holdsGoal = (id: string): boolean => {
     const entry = entries[id]
     if (entry.kind !== 'unit') return true
+    // The entries form a tree by construction (a unit is never placed below itself); each is still visited once.
+    if (held.has(id)) return held.get(id)!
+    held.set(id, false)
     entry.children = entry.children!.filter(holdsGoal)
-    return entry.children.length > 0
+    held.set(id, entry.children.length > 0)
+    return held.get(id)!
   }
   entries[rootId].children = entries[rootId].children!.filter(holdsGoal)
   for (const [key, id] of [...unitEntryIdByKey]) {
@@ -352,7 +356,7 @@ function projectLearnerUnitMap(input: LearnerUnitMapProjectionInput): { fixture:
       const board = entries[parentId]
       board.orientationGoalId = firstChild
       board.presentationGroup = undefined
-      singleGoalPresentedDirectly.delete(parentId)
+      delete board.presentsSingleGoalDirectly
       if (unit.withAssessments) board.unitType = 'unitWithAssessments'
       unitEntryIdByKey.set(unit.key, parentId)
       continue
@@ -770,8 +774,8 @@ function projectLearnerUnitMap(input: LearnerUnitMapProjectionInput): { fixture:
   // rule generate. An arrow that follows from a longer path is dropped. Order between a child unit and an
   // own goal is drawn like the declared order, also where only the closing rule puts the goal behind the
   // unit. On every board the opening leads to the nodes nothing else precedes (Product Owner, 2 December
-  // 2026: the opening always marks the start). A deck has no place in the order yet: no rule draws an arrow to it. Demand against the declared order keeps
-  // its backward mark. A board with a cycle has no such order and keeps every arrow.
+  // 2026: the opening always marks the start). A deck has no place in the order yet: no rule draws an arrow to it. Demand
+  // against the declared order closes a cycle with it. A board with a cycle has no such order and keeps every arrow.
   const memberBoardOrderKeys = new Set(memberUnits.filter(unit => unit.boardOrder).map(unit => unit.key))
   for (const [key, boardId] of unitEntryIdByKey) {
     if (!(memberBoardOrderKeys.has(key) && memberUnitEntryIds.has(boardId)) && !declaredTreeUnitIds.has(boardId)) continue
@@ -780,10 +784,12 @@ function projectLearnerUnitMap(input: LearnerUnitMapProjectionInput): { fixture:
     const forward = relations.filter(relation => !relation.backward)
     const opening = unitOpeningIds[boardId]
     const isUnit = (id: string) => entries[id].kind === 'unit'
+    // Demand against the declared order is demand too: with the declared order it closes a cycle (LU-E2, as the unit
+    // validator finds it), and such a board keeps the tree's order instead of hiding the contradiction.
     const order = deriveBoardOrder({
       nodes: board.children!.map(id => ({ id, unit: isUnit(id) })),
       after: forward.filter(relation => relation.unitOrder === 'declared').map(relation => ({ unit: relation.target, after: relation.source })),
-      demand: forward.filter(relation => relation.unitOrder !== 'declared' || relation.provenance.length > 0),
+      demand: relations.filter(relation => relation.backward || relation.unitOrder !== 'declared' || relation.provenance.length > 0),
       ...(opening !== undefined ? { openingId: opening } : {}),
     })
     if (order.cycles.length) {
@@ -815,8 +821,7 @@ function projectLearnerUnitMap(input: LearnerUnitMapProjectionInput): { fixture:
   const startScopeId = top.length === 1 && memberUnitEntryIds.has(top[0]) && entries[top[0]].children?.length ? top[0] : undefined
   return { cycleBoardIds, fixture: promoteSingleGoalGroups({ rootId, title: 'Meine Lernziele', entries, entryPaths, scopeRelations, scopeContext,
     contextGoalTitles, getRequirementContext: resolver.getRequirementContext, findings, subjectIds,
-    unitEntryIds: Object.fromEntries(unitEntryIdByKey), unitOpeningIds, ...(startScopeId !== undefined ? { startScopeId } : {}) },
-  singleGoalPresentedDirectly) }
+    unitEntryIds: Object.fromEntries(unitEntryIdByKey), unitOpeningIds, ...(startScopeId !== undefined ? { startScopeId } : {}) }) }
 }
 
 /**
@@ -824,16 +829,21 @@ function projectLearnerUnitMap(input: LearnerUnitMapProjectionInput): { fixture:
  * after placing all owned goals and evaluating the declared sibling order:
  * the leaf takes the group's place in the same order, with the same evidence.
  * An undeclared section unit that would merely wrap one atomic goal is presented
- * the same way (`presentsSingleDirectly`): it stays a learning unit in the model,
- * and the learner sees the goal directly (Product Owner, 21 November 2026).
+ * the same way (its entry's `presentsSingleGoalDirectly`, which the subject filter
+ * reads again): it stays a learning unit in the model, and the learner sees the
+ * goal directly (Product Owner, 21 November 2026).
  * Stage-plan units and units with a curriculum, view declaration or material contract retain their board.
  */
-function promoteSingleGoalGroups(fixture: LearnerUnitMapFixture, presentsSingleDirectly: ReadonlySet<string> = new Set()): LearnerUnitMapFixture {
+function promoteSingleGoalGroups(fixture: LearnerUnitMapFixture): LearnerUnitMapFixture {
   const representative = new Map<string, string>()
+  const visited = new Set<string>()
   const visit = (id: string): string => {
     const entry = fixture.entries[id]
+    // The entries form a tree by construction; a reader still visits each entry once.
+    if (!entry || visited.has(id)) return id
+    visited.add(id)
     const children = entry.children?.map(visit)
-    if ((entry.presentationGroup || presentsSingleDirectly.has(id)) && children?.length === 1) {
+    if ((entry.presentationGroup || entry.presentsSingleGoalDirectly) && children?.length === 1) {
       const leaf = fixture.entries[children[0]]
       if (leaf.kind !== 'unit' && leaf.kind !== 'cluster') {
         representative.set(id, leaf.id)
@@ -892,9 +902,12 @@ function promoteSingleGoalGroups(fixture: LearnerUnitMapFixture, presentsSingleD
 export function filterLearnerUnitMapToSubjects(fixture: LearnerUnitMapFixture, subjects: ReadonlySet<string>): LearnerUnitMapFixture {
   const kept = new Set<string>()
   const removed = new Set<string>()
+  const visiting = new Set<string>()
   const keep = (id: string): boolean => {
     const entry = fixture.entries[id]
-    if (!entry) return false
+    // The entries form a tree by construction; a reader still visits each entry once.
+    if (!entry || visiting.has(id)) return kept.has(id)
+    visiting.add(id)
     const keepEntry = entry.children?.length
       ? entry.children.map(keep).some(Boolean) || id === fixture.rootId
       : id === fixture.rootId || (entry.subjects ?? []).some(subject => subjects.has(subject))
