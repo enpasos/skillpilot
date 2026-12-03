@@ -40,7 +40,8 @@
  *   the counts of a view row (`views` 0), `secondPlaces` (goals and clusters the catalog places more than once:
  *   `lowest` and `first` by the place they keep, `clusters` among them) and `emptiedClusters` (clusters the dropped
  *   places leave without children; like `removedSections` they stay in the learner's tree and the Cockpit does not
- *   show them). The whole catalog is read: the superset of the backend's course and Land filters.
+ *   show them). The whole catalog is read: the superset of the backend's course and Land filters. An atom that no root of
+ *   the catalog reaches has no unit and is a level 2 finding of its configuration (`noCatalogRoot`, code `CU-NO-ROOT`).
  */
 import type { ViewUnitProjection } from '../../src/utils/compositionViewUnits'
 import { KNOWN_JURISDICTIONS } from '../../src/utils/jurisdictionMetadata'

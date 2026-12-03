@@ -5,7 +5,9 @@
 // tree and map as the Cockpit builds them, and on the unit validator and its report; that a subject with a view keeps
 // its view and that the rule's input and every stored field stay as they are; and the real catalogs: every Gymnasium
 // subject gets one place per goal and complete units, Englisch and Chinesisch in numbers, the linear algebra course and
-// the overview never.
+// the overview never; and the review findings of 3 December 2026 on the real catalogs and views: no units for a subject
+// that only supplies prerequisites (F4a), a focus on a catalog unit follows the moved tasks (F6), a presentation folder
+// gives no unit and an atom no root reaches is a level 2 finding (F7).
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -33,7 +35,9 @@ import { countTasksExaminingNothing, countTaskUnitPlacement, materialBindsUnit, 
 import { buildCanonicalFocusScope, buildGoalContainsClosure } from '../src/utils/plannedScope'
 import { buildDirectChildrenMap } from '../src/utils/treeProjectionRuntime'
 import { UnitGraph } from './lib/learningUnitContracts'
-import { checkViewLearningUnits, projectCatalogUnitsWithoutView, projectSourceViewUnits, repositoryUnitMaterials } from './lib/viewLearningUnits'
+import {
+  catalogAtomsNoRootReaches, checkViewLearningUnits, projectCatalogUnitsWithoutView, projectSourceViewUnits, repositoryUnitMaterials,
+} from './lib/viewLearningUnits'
 import { buildViewUnitFindingsReport, catalogScopes, formatCatalogUnitsSummary } from './lib/viewUnitFindingsReport'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
@@ -513,7 +517,54 @@ const f6 = { focusScope: 0 }
   f6.focusScope = scope.size
 }
 
+// 9. A presentation folder gives no unit (review finding F7 of 3 December 2026). Chemie, Hessen, stage unset: the atom
+// "Grignard-Synthesen deuten" (8edee6b6) has no incoming `contains` edge, so no root of the catalog reaches it. Delivered
+// as a target of the Personal Curriculum, it waits in the projection's foundations "Notwendige Grundlagen" below the root.
+// The unit projection followed that presentation folder and gave it to the root unit Chemie, while the map shows it among
+// the foundations and the backend gives it no owner. Now a presentation folder gives no ownership: the atom has no unit,
+// the units equal those of the tree without the folder, and the validator names it (level 2, CU-NO-ROOT). The whole
+// catalog is read, the superset of what the backend delivers for Hessen.
+const f7 = { noRoot: [] as string[] }
+{
+  const chemistry = read('curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_CHEMIE.de.json') as SkillLandscape
+  const grignard = '8edee6b6-9ead-515e-93f5-feada64522b2'
+  assert.deepEqual(catalogAtomsNoRootReaches(chemistry), [grignard], 'F7: no root of Chemie reaches "Grignard-Synthesen deuten"')
+  const atoms = chemistry.goals.filter(goal => !goal.contains?.length).map(goal => goal.id)
+  const delivered = { ...structuredClone(chemistry), personalCurriculumProjection: { revision: 'atomic-prerequisite-learning-v1' as const,
+    rootLandscapeId: CANONICAL_GYMNASIUM_ROOT_ID, scopeRevision: 'review-f7', seedAtomicGoalIds: atoms, targetGoalIds: atoms, requiredByPaths: {} } }
+  const treeOf = (landscape: SkillLandscape) => {
+    const sources = prepareLandscapeEntries([structuredClone(landscape)])
+    const tree = placeLearnerTreeUnits(sources, { catalogUnitLandscapeIds: [chemistry.landscapeId], learnerSourceEntries: sources, language: 'de' })
+    return new Map(tree.entries.flatMap(entry => entry.goals).map(goal => [goal.id, goal]))
+  }
+  const presented = treeOf(delivered as SkillLandscape)
+  const parents = [...presented.values()].filter(goal => goal.contains.includes(grignard))
+  assert.deepEqual(parents.map(goal => [goal.title, goal.personalCurriculumProjection?.presentationOnly]), [['Notwendige Grundlagen', true]],
+    'F7: the tree shows "Grignard-Synthesen deuten" among the foundations')
+  const projection = projectCatalogUnits(presented, chemistry.landscapeId)
+  assert.deepEqual(projection.units.filter(unit => unit.ownGoalIds.includes(grignard)).map(unit => unit.label), [],
+    'F7: the presentation folder gives "Grignard-Synthesen deuten" no unit')
+  assert(!projection.goalIdsOutsideUnits.includes(grignard) && projection.coverage === 'complete', 'F7: the foundations leave the coverage complete')
+  assert.deepEqual(projection.units, projectCatalogUnits(treeOf(chemistry), chemistry.landscapeId).units,
+    'F7: the units equal those of the tree without the folder')
+  // The validator: one level 2 finding of its own code for the atom, in the configuration catalog:chemie.
+  const check = checkViewLearningUnits([], new Map([[chemistry.landscapeId, chemistry]]), new UnitGraph([chemistry as never]), undefined,
+    { catalogs: [{ subject: 'chemie', landscape: chemistry }] })
+  assert.deepEqual(check.report.filter(finding => finding.rule === 'noCatalogRoot')
+    .map(finding => [finding.level, finding.code, finding.configuration, finding.goalId]), [[2, 'CU-NO-ROOT', 'catalog:chemie', grignard]],
+  'F7: the validator names the atom no root reaches')
+  // Over the 20 catalogs.
+  const canonicalDir = resolve(root, 'curricula/DE/Gymnasium/canonical')
+  for (const file of readdirSync(canonicalDir).filter(name => name.endsWith('.json')).sort()) {
+    const catalog = JSON.parse(readFileSync(resolve(canonicalDir, file), 'utf8')) as SkillLandscape
+    if (!catalogUnitsApply(catalog)) continue
+    f7.noRoot.push(...catalogAtomsNoRootReaches(catalog).map(id => `${(catalog as { subject?: string }).subject ?? catalog.title} ${id}`))
+  }
+  assert(f7.noRoot.includes(`Chemie ${grignard}`), 'F7: counted over the catalogs')
+}
+
 console.log('catalog units by rule: fixture (rules 1 to 4, tree, sorted tree, map, validator, report, R8, R10, R13), view case, real catalogs ok'
   + ` (R5: ${reworkCounts.unitsWithMovedTasks} units take several moved tasks, ${reworkCounts.titleOrderDiffers} of them not in title order;`
   + ` R13: ${reworkCounts.notShown} clusters not shown, each read as a shown cluster above; F4a: Bavarian Physics Sek I keeps`
-  + ` Mathematics out, ${f4a.mathematicsInPreparation} of ${f4a.preparation} foundations are Mathematics prerequisites; F6: the focus on "Übungen Q3" holds ${f6.focusScope} goals without the moved "Deepfakes")`)
+  + ` Mathematics out, ${f4a.mathematicsInPreparation} of ${f4a.preparation} foundations are Mathematics prerequisites; F6: the focus on "Übungen Q3" holds ${f6.focusScope} goals without the moved "Deepfakes";`
+  + ` F7: ${f7.noRoot.length} atoms of the catalogs no root reaches: ${f7.noRoot.join(', ')})`)

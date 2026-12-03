@@ -18,6 +18,8 @@
  * Since the same day a Gymnasium subject delivered without a view has units too: its catalog clusters
  * (`src/utils/catalogUnitsByRule.ts`). Each subject catalog is one more configuration, `catalog:<subject>`, read
  * like a view: the whole catalog, one place for every goal and cluster, the clusters as sections, then the task rule.
+ * An atom that no root of the catalog reaches has no unit; each is a level 2 finding of its configuration
+ * (`noCatalogRoot`, code `CU-NO-ROOT`).
  */
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -205,6 +207,25 @@ export function projectCatalogUnitsWithoutView(canonical: SkillLandscape,
     findings: [...authored.findings.filter(finding => finding.level === 1), ...learner.findings.filter(finding => finding.level > 1)] }, placement) }
 }
 
+/**
+ * The atoms of a catalog that no root reaches through `contains` (review finding F7 of 3 December 2026). Delivered, such an
+ * atom has no unit: the Personal Curriculum projection shows it among its foundations, a presentation folder that gives no
+ * ownership, and the backend gives it no owner. The validator reports each as a level 2 finding (`noCatalogRoot`,
+ * `CU-NO-ROOT`).
+ */
+export function catalogAtomsNoRootReaches(landscape: SkillLandscape): string[] {
+  const byId = new Map(landscape.goals.map(goal => [goal.id, goal]))
+  const reached = new Set<string>()
+  const pending = landscape.goals.filter(goal => (goal.tags ?? []).includes('root')).map(goal => goal.id)
+  while (pending.length) {
+    const id = pending.pop()!
+    if (reached.has(id)) continue
+    reached.add(id)
+    pending.push(...(byId.get(id)?.contains ?? []))
+  }
+  return landscape.goals.filter(goal => !goal.contains?.length && goal.type !== 'cluster' && !reached.has(goal.id)).map(goal => goal.id)
+}
+
 /** The configuration of one subject delivered without a view. */
 export interface CatalogUnitConfiguration {
   label: string
@@ -223,7 +244,7 @@ export interface ViewUnitConfiguration {
 }
 
 export type ViewUnitReportRule = ViewUnitFinding['rule'] | 'boardOrder' | 'noTask' | 'aboveEightGoals' | 'taskOutsideUnits' | 'R1' | 'R3'
-  | 'unitValidator'
+  | 'unitValidator' | 'noCatalogRoot'
 
 /** One finding of the report, with its level. */
 export interface ViewUnitReportFinding {
@@ -457,6 +478,11 @@ export function checkViewLearningUnits(views: readonly SourceView[], canonicalBy
     const label = `catalog:${subject}`
     catalogs.push({ label, subject, landscapeId: landscape.landscapeId, viewId: projections.rule.viewId, rule: projections.rule })
     validate(label, [projections.rule.viewId], ['catalog'], projections.learner, projections.learner.findings)
+    // An atom no root of the catalog reaches has no unit (level 2): delivered, it waits among the foundations.
+    for (const goalId of catalogAtomsNoRootReaches(landscape)) {
+      report.push({ level: 2, rule: 'noCatalogRoot', code: 'CU-NO-ROOT', configuration: label, viewId: projections.rule.viewId, goalId,
+        message: `Goal ${goalId} lies under no cluster a root of the catalog reaches: delivered, it has no unit` })
+    }
   }
   return { configurations, viewFindings, unitFindings, results, report, catalogs }
 }
