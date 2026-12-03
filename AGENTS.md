@@ -58,8 +58,10 @@ built:
   learner map and goal tree show every section with a target as a unit: its
   board draws the order of `app/src/utils/boardOrder.ts`; a board whose order
   has a cycle keeps its earlier order, and so do the boards a learning
-  material or a stage identity binds. A section with one goal is a unit box
-  of its own. The map's construction-site note is gone. The backend reads the
+  material or a stage identity binds. An undeclared section that would
+  merely wrap one atomic goal stays a unit in the model, but the map and tree
+  present that goal directly, as the rule of 21 November 2026 asks. The map's
+  construction-site note is gone. The backend reads the
   same rule; a section's focus ID stays `composition:<view>:structure:<node>`,
   so no stored focus, plan section, card state or unit assignment changes its
   ID.
@@ -83,9 +85,11 @@ oversized units would fall to 8 goals or fewer and 2,269 would remain; the
 clusters stay groupings in this package. The Cockpit projection is unchanged
 for every goal except that 18,775 section goals carry three more metadata
 fields (English label, first child, preparations). In the learner map,
-Mathematics shows 9,674 unit boards (7,158 before, 6,902 of them stand-ins),
-Physics 4,985 (3,122 before, 2,985 stand-ins); 980 of 29,763 sibling lists of
-the Mathematics tree and 148 of 13,069 in Physics change their order.
+Mathematics keeps its 7,158 unit boards, 6,878 of which now draw their
+modelled order (6,902 were stand-ins before), and Physics its 3,122 (2,889);
+2,516 and 1,863 single-goal sections are still presented by their goal. 972
+of 29,763 sibling lists of the Mathematics tree and 148 of 13,069 in Physics
+change their order.
 
 **Removable after this package, not removed** (the Product Owner sees the list
 before anything is deleted): `PROVISIONAL_STAGE_PLAN_UNITS` and the Hesse

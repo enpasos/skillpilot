@@ -358,7 +358,8 @@ export function deriveLearnerUnitMapPreview(input: LearnerUnitMapPreviewInput, r
     if (viewUnit) sectionUnits.set(id, viewUnit)
     units.set(id, declared ? { key: keyOf(goal), label: language === 'en' ? declared.labelEn ?? declared.label : declared.label }
       : viewUnit ? { key: keyOf(goal), ...(language === 'en' && viewUnit.labelEn ? { label: viewUnit.labelEn } : {}), boardOrder: true,
-        ...(viewUnit.openingGoalId !== undefined ? { openingGoalId: viewUnit.openingGoalId } : {}) }
+        ...(viewUnit.openingGoalId !== undefined ? { openingGoalId: viewUnit.openingGoalId } : {}),
+        ...(viewUnit.declaration ? {} : { presentsSingleGoalDirectly: true as const }) }
       : stage ? { key: stage.key, label: stage.label[language] }
         : hesseCompatibility.has(id) ? { key: keyOf(goal), label: hesseCompatibility.get(id)!.label }
           : { key: keyOf(goal), ...(material ? {} : { presentationGroup: true }) })

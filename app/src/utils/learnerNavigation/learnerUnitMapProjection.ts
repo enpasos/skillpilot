@@ -18,6 +18,10 @@ export interface LearnerMapUnitIdentity {
   /** A section unit's board draws exactly its modelled order (Graph Definition §11.5, `deriveBoardOrder`),
    * as the board of a course unit does; where that order has a cycle the board keeps the tree's order. */
   boardOrder?: true
+  /** An undeclared section unit (no `learningUnit` object): in the map and tree it presents a single atomic
+   * goal it would merely wrap directly, like a presentation group (Product Owner, 21 November 2026). It stays
+   * a learning unit in the model. */
+  presentsSingleGoalDirectly?: true
   /** The keys of its child units in their order, when it has any. */
   childUnitKeys?: readonly string[]
 }
@@ -181,6 +185,7 @@ function projectLearnerUnitMap(input: LearnerUnitMapProjectionInput): { fixture:
   const unitEntryIdByKey = new Map<string, string>()
   const unitKeyByEntryId = new Map<string, string>()
   const memberUnitEntryIds = new Set<string>()
+  const singleGoalPresentedDirectly = new Set<string>()
   const treeParentOf = new Map<string, string | undefined>()
   const audienceTitle = (goal: UiGoal, treeParentId?: string) => useRawGoalTitles ? goal.title
     : getAudienceGoalTitle(goal, treeParentId ? goalIndexAll.get(treeParentId) : undefined)
@@ -194,6 +199,7 @@ function projectLearnerUnitMap(input: LearnerUnitMapProjectionInput): { fixture:
       sourceSections: nodes.length === 1 && treeParentId ? goalIndexAll.get(treeParentId)?.childNavigationSources?.get(nodeId) : undefined,
       presentationGroup: nodes.length === 1 ? identity.presentationGroup : undefined,
       description: nodes.length === 1 ? goal.description : '', kind: 'unit', unitType: 'unit', children: [], requires: [], position: { x: 0, y: 0 } }
+    if (nodes.length === 1 && identity.presentsSingleGoalDirectly) singleGoalPresentedDirectly.add(id)
     childSet.set(id, new Set())
     unitEntryIdByKey.set(identity.key, id)
     unitKeyByEntryId.set(id, identity.key)
@@ -346,6 +352,7 @@ function projectLearnerUnitMap(input: LearnerUnitMapProjectionInput): { fixture:
       const board = entries[parentId]
       board.orientationGoalId = firstChild
       board.presentationGroup = undefined
+      singleGoalPresentedDirectly.delete(parentId)
       if (unit.withAssessments) board.unitType = 'unitWithAssessments'
       unitEntryIdByKey.set(unit.key, parentId)
       continue
@@ -808,21 +815,25 @@ function projectLearnerUnitMap(input: LearnerUnitMapProjectionInput): { fixture:
   const startScopeId = top.length === 1 && memberUnitEntryIds.has(top[0]) && entries[top[0]].children?.length ? top[0] : undefined
   return { cycleBoardIds, fixture: promoteSingleGoalGroups({ rootId, title: 'Meine Lernziele', entries, entryPaths, scopeRelations, scopeContext,
     contextGoalTitles, getRequirementContext: resolver.getRequirementContext, findings, subjectIds,
-    unitEntryIds: Object.fromEntries(unitEntryIdByKey), unitOpeningIds, ...(startScopeId !== undefined ? { startScopeId } : {}) }) }
+    unitEntryIds: Object.fromEntries(unitEntryIdByKey), unitOpeningIds, ...(startScopeId !== undefined ? { startScopeId } : {}) },
+  singleGoalPresentedDirectly) }
 }
 
 /**
  * A presentation group may stand for its single actionable leaf. Perform this
  * after placing all owned goals and evaluating the declared sibling order:
  * the leaf takes the group's place in the same order, with the same evidence.
- * Stage-plan units and units with a curriculum or material contract retain their board.
+ * An undeclared section unit that would merely wrap one atomic goal is presented
+ * the same way (`presentsSingleDirectly`): it stays a learning unit in the model,
+ * and the learner sees the goal directly (Product Owner, 21 November 2026).
+ * Stage-plan units and units with a curriculum, view declaration or material contract retain their board.
  */
-function promoteSingleGoalGroups(fixture: LearnerUnitMapFixture): LearnerUnitMapFixture {
+function promoteSingleGoalGroups(fixture: LearnerUnitMapFixture, presentsSingleDirectly: ReadonlySet<string> = new Set()): LearnerUnitMapFixture {
   const representative = new Map<string, string>()
   const visit = (id: string): string => {
     const entry = fixture.entries[id]
     const children = entry.children?.map(visit)
-    if (entry.presentationGroup && children?.length === 1) {
+    if ((entry.presentationGroup || presentsSingleDirectly.has(id)) && children?.length === 1) {
       const leaf = fixture.entries[children[0]]
       if (leaf.kind !== 'unit' && leaf.kind !== 'cluster') {
         representative.set(id, leaf.id)
@@ -869,7 +880,8 @@ function promoteSingleGoalGroups(fixture: LearnerUnitMapFixture): LearnerUnitMap
     for (const [id, requirements] of Object.entries(board)) context[shown(id)] = requirements
   }
   return { ...fixture, entries, entryPaths, scopeRelations, scopeContext,
-    unitEntryIds: Object.fromEntries(Object.entries(fixture.unitEntryIds).filter(([, id]) => !representative.has(id))) }
+    unitEntryIds: Object.fromEntries(Object.entries(fixture.unitEntryIds).filter(([, id]) => !representative.has(id))),
+    ...(fixture.unitOpeningIds ? { unitOpeningIds: Object.fromEntries(Object.entries(fixture.unitOpeningIds).filter(([id]) => !representative.has(id))) } : {}) }
 }
 
 /**

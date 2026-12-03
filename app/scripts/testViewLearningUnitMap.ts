@@ -3,7 +3,8 @@
 // holds a regular target is a unit, in every view format) through the projection of the unit validator: each section
 // keeps its map entry (its focus ID), carries no stand-in mark, starts at its own opening where it has one and draws
 // exactly the Hasse diagram of its board, as a course unit does; a board whose order has a cycle keeps the tree's order.
-// Asserts the shared fixture.
+// An undeclared section that would merely wrap one atomic goal stays a unit in the model, but the map presents that goal
+// directly in its place (Product Owner, 21 November 2026), as before the rule. Asserts the shared fixture.
 import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -26,7 +27,7 @@ const subject = read(`${FIXTURE}/subject.json`) as SkillLandscape
 const expected = read(`${FIXTURE}/expected-units.json`) as {
   goals: Record<string, string>
   cases: Array<{ id: string; views: string[]; selections: string[]
-    units: Array<{ id: string; label: string; labelEn: string | null; parentUnitId: string | null; order: number; after: string[]
+    units: Array<{ id: string; label: string; labelEn: string | null; declared: boolean; parentUnitId: string | null; order: number; after: string[]
       openingGoalId: string | null; ownGoalIds: string[]; boardOrder: 'built' | 'cycle'; boardEdges: string[][] }> }>
 }
 const G = expected.goals
@@ -57,16 +58,24 @@ function map(view: Record<string, unknown>, language: 'de' | 'en' = 'de', source
 const focusId = (viewId: string, nodeId: string) => `composition:${viewId}:structure:${nodeId}`
 const units = (fixture: LearnerUnitMapFixture) => Object.values(fixture.entries).filter(entry => entry.kind === 'unit')
 
-/** The arrows the map draws on a board, named by the fixture's keys ("unit:<id>" or a goal key); an arrow against the
- * order (backward) only on request. */
-function boardEdges(fixture: LearnerUnitMapFixture, boardId: string, viewId: string, withBackward = false): string[] {
+/** The unit's single goal, where the map presents it directly instead of the unit: an undeclared section that has no
+ * child unit and owns exactly one atomic goal (the fixture places no preparation). */
+type ExpectedUnit = (typeof expected.cases)[number]['units'][number]
+const presentedGoal = (unit: ExpectedUnit, all: readonly ExpectedUnit[]) => !unit.declared && unit.ownGoalIds.length === 1
+  && !all.some(child => child.parentUnitId === unit.id) ? unit.ownGoalIds[0] : undefined
+
+/** The arrows the map draws on a board, named by the fixture's keys ("unit:<id>" or a goal key; a goal presented
+ * directly in place of its section by that section's key); an arrow against the order (backward) only on request. */
+function boardEdges(fixture: LearnerUnitMapFixture, boardId: string, viewId: string, withBackward = false,
+  sectionOfGoal: ReadonlyMap<string, string> = new Map()): string[] {
   const name = (id: string) => id.startsWith(`composition:${viewId}:structure:`) ? `unit:${id.slice(`composition:${viewId}:structure:`.length)}`
+    : sectionOfGoal.has(id) ? `unit:${sectionOfGoal.get(id)}`
     : Object.entries(G).find(([, goalId]) => goalId === id)?.[0] ?? id
   return getLearningScopeRelations(fixture, boardId).filter(relation => withBackward || !relation.backward)
     .map(relation => `${name(relation.source)} -> ${name(relation.target)}`).sort()
 }
 
-let boards = 0, cycleBoards = 0
+let boards = 0, cycleBoards = 0, directGoals = 0
 // The fixture's own subject, and the same subject under the Physics landscape ID (a preview subject with shared stage
 // identities: the root node sek1 of the format 1.2 view would join the stage Sekundarstufe I there, see below).
 for (const landscapeId of [subject.landscapeId, PHYSICS])
@@ -79,10 +88,28 @@ for (const fixtureCase of expected.cases.filter(item => item.views.length === 1 
     const tree = buildSortedChildrenMap(new Map([...visibleChildrenByParent].map(([id, children]) => [id, [...children]])), goalIndexAll, 'learner', fixture)
     const label = `${fixtureCase.id} (${selection}, ${landscapeId === PHYSICS ? 'Physics ID' : 'own ID'})`
     assert.deepEqual(fixture.findings, [], `${label}: map findings`)
-    // Exactly the sections that hold a regular target are units, declared or not.
+    // Exactly the sections that hold a regular target are units, declared or not; one that would merely wrap a single
+    // goal shows that goal in its place.
+    const direct = new Map(fixtureCase.units.flatMap(unit => {
+      const goalId = presentedGoal(unit, fixtureCase.units)
+      return goalId ? [[unit.id, goalId] as const] : []
+    }))
+    const sectionOfGoal = new Map([...direct].map(([unitId, goalId]) => [goalId, unitId]))
+    const shown = (unitId: string) => direct.get(unitId) ?? focusId(source.viewId, unitId)
     assert.deepEqual(units(fixture).map(entry => entry.id).sort(),
-      fixtureCase.units.map(unit => focusId(source.viewId, unit.id)).sort(), `${label}: the map's units are the sections`)
-    for (const unit of fixtureCase.units) {
+      fixtureCase.units.filter(unit => !direct.has(unit.id)).map(unit => focusId(source.viewId, unit.id)).sort(), `${label}: the map's units are the sections`)
+    for (const [unitId, goalId] of direct) {
+      const id = focusId(source.viewId, unitId)
+      const unit = fixtureCase.units.find(item => item.id === unitId)!
+      assert.equal(fixture.entries[id], undefined, `${label}/${unitId}: no box around its single goal`)
+      assert.equal(fixture.entries[goalId].sourceSections?.[0]?.id, id, `${label}/${unitId}: the goal names its section`)
+      assert.equal(fixture.entryPaths![id].at(-1), goalId, `${label}/${unitId}: the section's ID leads to its goal`)
+      assert.equal(fixture.entryPaths![goalId].at(-2), unit.parentUnitId ? focusId(source.viewId, unit.parentUnitId) : fixture.rootId,
+        `${label}/${unitId}: the goal stands on the board of the section's parent`)
+      assert.equal(fixture.unitOpeningIds?.[id], undefined, `${label}/${unitId}: no opening of a removed box`)
+      directGoals++
+    }
+    for (const unit of fixtureCase.units.filter(item => !direct.has(item.id))) {
       const id = focusId(source.viewId, unit.id)
       const entry = fixture.entries[id]
       const built = unit.boardOrder === 'built'
@@ -100,14 +127,14 @@ for (const fixtureCase of expected.cases.filter(item => item.views.length === 1 
       const children = entry.children!
       if (built) {
         const lead = opening !== undefined ? [opening] : []
-        assert.deepEqual(children.slice(0, lead.length + childUnits.length), [...lead, ...childUnits.map(child => focusId(source.viewId, child.id))],
+        assert.deepEqual(children.slice(0, lead.length + childUnits.length), [...lead, ...childUnits.map(child => shown(child.id))],
           `${label}/${unit.id}: the board starts at its opening, then its child units`)
       }
-      assert.deepEqual(children.filter(child => fixture.entries[child].kind !== 'unit').sort(), unit.ownGoalIds,
+      assert.deepEqual(children.filter(child => fixture.entries[child].kind !== 'unit' && !sectionOfGoal.has(child)).sort(), unit.ownGoalIds,
         `${label}/${unit.id}: the board's goals are the unit's own goals`)
       // Exactly the arrows of the board's Hasse diagram, as written down by hand in the fixture (not derived from the map);
       // on a board with a cycle every arrow of today's map, the one against the tree order included.
-      assert.deepEqual(boardEdges(fixture, id, source.viewId, !built), [...unit.boardEdges].map(([from, to]) => `${from} -> ${to}`).sort(),
+      assert.deepEqual(boardEdges(fixture, id, source.viewId, !built, sectionOfGoal), [...unit.boardEdges].map(([from, to]) => `${from} -> ${to}`).sort(),
         `${label}/${unit.id}: the board draws exactly its Hasse diagram`)
       if (built) boards++
       else cycleBoards++
@@ -179,8 +206,11 @@ assert.equal(covered('units-sek1.view.json'), false)
   assert.equal(stage.title, 'Sekundarstufe I')
   assert.equal(stage.boardOrder, undefined, 'a stage identity keeps the tree order')
   assert.deepEqual(stage.children!.filter(child => fixture.entries[child].kind === 'unit').sort(),
-    [focusId('units-sek1', 'messen'), focusId('units-sek1', 'rechnen')], 'its sections are units on the stage board')
+    [focusId('units-sek1', 'messen')], 'its sections are units on the stage board')
+  assert(stage.children!.includes(G.G2) && fixture.entries[G.G2].sourceSections?.[0]?.id === focusId('units-sek1', 'rechnen'),
+    'the undeclared section Rechnen with its single goal shows that goal on the stage board')
 }
 
 console.log(`View learning units in the map passed: ${boards} boards draw their opening, order and Hasse diagram, `
-  + `${cycleBoards} boards with a cycle keep the tree's order; the tree follows; English labels; the coverage statement is checked.`)
+  + `${cycleBoards} boards with a cycle keep the tree's order, ${directGoals} single goals of undeclared sections shown directly; `
+  + 'the tree follows; English labels; the coverage statement is checked.')

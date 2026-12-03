@@ -84,8 +84,9 @@ assert(!step2.after.some(order => order.unit === j5), 'the first section lies af
 assert.equal(deriveLearnerUnitMapPreview(input, 9).step, 2, 'a step beyond the deepest is clamped')
 assert.equal(deriveLearnerUnitMapPreview(input, 0).step, 1, 'a step below 1 is clamped')
 for (const preview of [step1, step2]) {
-  assert.deepEqual([...preview.units].filter(([id]) => input.goalIndexAll.get(id)?.landscapeId === chemistry).map(([, unit]) => unit.boardOrder),
-    [true], 'a section of another subject is a unit under its own key, never a stage')
+  assert.deepEqual([...preview.units].filter(([id]) => input.goalIndexAll.get(id)?.landscapeId === chemistry)
+    .map(([, unit]) => [unit.boardOrder, unit.presentsSingleGoalDirectly]), [[true, true]],
+  'a section of another subject is an undeclared unit under its own key, never a stage')
   assert(![...preview.units.keys()].some(id => input.rootGoals.some(root => root.id === id)), 'subject roots are never units')
   assert(![...preview.units.keys()].includes('m-q1-cluster'), 'canonical clusters placed by the view are never units in the preview')
 }
@@ -96,24 +97,25 @@ assert.equal(JSON.stringify([...input.goalIndexAll]), snapshot, 'the preview doe
 
 // The preview in the unit map: one stage node for both subjects, other subjects without units.
 const map1 = buildLearnerUnitMapProjection({ ...input, units: step1.units, after: step1.after, memberUnits: step1.memberUnits })
-assert.deepEqual(map1.entries[map1.rootId].children, ['__unit__:sek1', '__unit__:sek2', 'm-free', sectionId(chemistry, 'c-seki')],
-  'Mathematics and Physics share one node per stage; goals without a unit and the Chemistry unit stand beside them')
+assert.deepEqual(map1.entries[map1.rootId].children, ['__unit__:sek1', '__unit__:sek2', 'm-free', 'c1'],
+  'Mathematics and Physics share one node per stage; goals without a unit, and the single goal of the Chemistry section unit, stand beside them')
+assert.deepEqual(map1.entries.c1.sourceSections, [{ id: sectionId(chemistry, 'c-seki'), title: 'Sekundarstufe I' }],
+  'the undeclared Chemistry section that would merely wrap one goal presents it directly (21 November 2026)')
 assert.deepEqual(map1.entries['__unit__:sek1'].subjects, [math, physics])
 assert.equal(map1.scopeRelations?.[map1.rootId]?.find(relation => relation.source === '__unit__:sek1' && relation.target === '__unit__:sek2')?.unitOrder, 'declared')
 assert.deepEqual(map1.entries['__unit__:sek1'].children, ['__unit__:learning-unit:68a8ac50-f5f5-4e24-8aa9-5e408ca01ced:lu-five', 'm6a', 'pa1'],
   'a learning unit whose own goals share one preview unit is shown as a unit')
 const map2 = buildLearnerUnitMapProjection({ ...input, units: step2.units, after: step2.after, memberUnits: step2.memberUnits })
-// A section with one goal is a unit too (no stand-in that the map would replace by its goal).
-assert.deepEqual(map2.entries['__unit__:sek1'].children, [sectionId(math, 'm-j5'), sectionId(math, 'm-j6'), sectionId(physics, 'p-a')])
+assert.deepEqual(map2.entries['__unit__:sek1'].children, [sectionId(math, 'm-j5'), 'm6a', 'pa1'])
 assert.equal(map2.scopeRelations?.['__unit__:sek1']?.find(relation => relation.source === sectionId(math, 'm-j5')
-  && relation.target === sectionId(math, 'm-j6'))?.unitOrder, 'declared', 'a shared stage board keeps the display chain of its sections')
-assert.equal(map2.scopeRelations?.['__unit__:sek1']?.find(relation => relation.source === sectionId(math, 'm-j6')
-  && relation.target === sectionId(physics, 'p-a'))?.unitOrder, 'derived', 'cross-subject demand between sections is derived, not declared')
+  && relation.target === 'm6a')?.unitOrder, 'declared')
+assert.equal(map2.scopeRelations?.['__unit__:sek1']?.find(relation => relation.source === 'm6a'
+  && relation.target === 'pa1')?.unitOrder, 'derived', 'cross-subject demand between sections is derived, not declared')
 assert.equal(map2.scopeRelations?.[map2.rootId]?.find(relation => relation.source === '__unit__:sek2'
   && relation.target === '__unit__:sek1'), undefined)
 assert.deepEqual(map2.findings, [])
-assert.equal(map2.entries[sectionId(physics, 'p-a')].title, 'Bewegung')
-assert.deepEqual(map2.entryPaths?.pa1, [...map2.entryPaths![sectionId(physics, 'p-a')], 'pa1'])
+assert.deepEqual(map2.entries.pa1.sourceSections, [{ id: sectionId(physics, 'p-a'), title: 'Bewegung' }])
+assert.deepEqual(map2.entryPaths?.[sectionId(physics, 'p-a')], map2.entryPaths?.pa1)
 assert.equal(filterLearnerUnitMapToSubjects(map2, new Set([math])).entryPaths?.[sectionId(physics, 'p-a')], undefined)
 const previewOnly = filterLearnerUnitMapToSubjects(map2, new Set([math, physics]))
 assert.equal(previewOnly.entries.c1, undefined, 'the map shows Mathematics and Physics only')
@@ -141,16 +143,13 @@ for (const file of ['de-he-gk-g8', 'de-he-sekii-gk']) {
     ['b4175564-4397-5c08-90ba-4f13231a75ec', 'physics-current-magnetic-fields-0bd4a459', 'Aufgaben zu Magnetfeldern und Induktion', 'he-physics-topic-13e882bd-2fc6-59c6-a2a8-32eb1fbf1751'],
     ['e0932fef-9e1c-5c95-b00c-7589e76d0e83', 'physics-current-magnetic-fields-1969c687', 'Aufgaben zu Magnetfeldern und Induktion'],
   ]) {
-    // A section with one task is a unit of its own since 3 December 2026 (a level 2 finding: a task in a unit
-    // without ordinary goals); the declared order of the view now reaches that unit.
     assert.equal(map.entries[leaf].kind, 'assessment')
-    const section = sourceId(group)
-    assert.equal(map.entries[section].kind, 'unit')
-    assert.equal(map.entries[section].title, title)
-    assert.deepEqual(map.entries[section].children, [leaf])
-    assert.deepEqual(map.entryPaths?.[leaf], [...map.entryPaths![section], leaf])
-    const parent = map.entryPaths![section].at(-2)!
-    const incoming = (map.scopeRelations?.[parent] ?? []).filter(edge => edge.target === section && edge.unitOrder === 'declared')
+    assert.deepEqual(map.entries[leaf].sourceSections, [{ id: sourceId(group), title }])
+    assert.equal(map.entries[sourceId(group)], undefined)
+    assert.deepEqual(map.entryPaths?.[sourceId(group)], map.entryPaths?.[leaf])
+    const parent = map.entryPaths![leaf].at(-2)!
+    assert(map.entries[parent].children?.includes(leaf))
+    const incoming = (map.scopeRelations?.[parent] ?? []).filter(edge => edge.target === leaf && edge.unitOrder === 'declared')
     assert.deepEqual(incoming.map(edge => edge.source), preceding ? [sourceId(preceding)] : [],
       `${file}: each declared order remains and an unordered topic stays unordered`)
     if (preceding) assert(incoming[0].provenance.some(witness => witness.dependentGoalId === leaf))
@@ -178,7 +177,8 @@ for (const [land, mathView, physicsView] of [['BY', 'de-by-gk', 'de-by-gk'], ['H
 }
 
 console.log('Learner unit map preview passed: top-down steps, shared stage units, view order, learning units, '
-  + 'other subjects with their own section units, real BY and HE views without contradictory declarations.')
+  + 'other subjects with their own section units, single goals of undeclared sections shown directly, '
+  + 'real BY and HE views without contradictory declarations.')
 
 // Exact neutral structure IDs produced by CourseProfileCompositionViewMerger.java.
 const mergedIdViews = structuredClone(views)
@@ -188,7 +188,6 @@ const mergedInput = learnerTree(source, mergedIdViews)
 const mergedPreview = deriveLearnerUnitMapPreview(mergedInput, 1)
 assert.deepEqual([...mergedPreview.units.values()].map(unit => unit.key).sort(), [`${chemistry}:preview-${chemistry}:c-seki`, 'sek1', 'sek1', 'sek2', 'sek2'])
 const mergedMap = buildLearnerUnitMapProjection({ ...mergedInput, units: mergedPreview.units, after: mergedPreview.after })
-assert.deepEqual(mergedMap.entries[mergedMap.rootId].children!.filter(id => mergedMap.entries[id].kind === 'unit'),
-  ['__unit__:sek1', '__unit__:sek2', sectionId(chemistry, 'c-seki')], 'Native GK/LK merging still yields one shared upper stage.')
+assert.equal(mergedMap.entries[mergedMap.rootId].children!.filter(id => mergedMap.entries[id].kind === 'unit').length, 2, 'Native GK/LK merging still yields one shared upper stage.')
 assert.deepEqual([...source.flatMap(entry => entry.goals)].map(goal => [goal.id, goal.requires]),
   [...input.canonicalGoalIndexAll.values()].map(goal => [goal.id, goal.requires]), 'The neutral-stage fix changes no actual atomic requirement.')
