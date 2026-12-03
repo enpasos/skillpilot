@@ -124,6 +124,26 @@ class ClaudeV1CatalogUnitReviewFindingsIntegrationTest {
     }
 
     /**
+     * F1a: French in Hesse, upper stage, no course. The learner focused the Grundkurs Abitur offer and started its task
+     * "Médiation" in chat before the task rule emptied the offer's cluster. The stored explicit offer authorizes the
+     * active assessment; the emptied-cluster reading serves navigation, frontier and coach context only.
+     */
+    @Test
+    void f1aAStoredExplicitOfferKeepsTheAssessmentItAuthorized() throws Exception {
+        createLearner(FRENCH, "DE-HE", "SekII", null, Map.of());
+        rule(false);
+        learnerService.setPlannedGoals(learnerId, Set.of(FRENCH_GK_OFFER));
+        credit(Set.of(FRENCH_MEDIATION));
+        newChat();
+        JsonNode before = context();
+        System.out.println("F1a before the rule: active '" + activeId(before) + "', frontier " + frontierIds(before));
+        assertThat(activeId(activate(before, FRENCH_MEDIATION))).isEqualTo(FRENCH_MEDIATION);
+
+        rule(true);
+        assertInProgressSurvivesReads(FRENCH_MEDIATION, FRENCH_GK_OFFER);
+    }
+
+    /**
      * F1b: Economics in Brandenburg, upper stage, no course. The task was started in chat while its focus was the
      * exercise cluster that held it on main; rule 2 keeps the task's other place, so the stored focus no longer holds it.
      * The protection of a task in progress covers this regrouping as it covers a task the task rule moved.

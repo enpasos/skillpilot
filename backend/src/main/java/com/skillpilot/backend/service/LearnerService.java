@@ -6704,6 +6704,7 @@ public class LearnerService {
             String invalidationReason = resolveActiveGoalInvalidationReason(
                     learner,
                     projection,
+                    newProjectedFocusIds,
                     newProjectedFocusIds);
             if (invalidationReason != null) {
                 clearPersistedActiveGoal(learner, skillpilotId, invalidationReason);
@@ -8066,7 +8067,8 @@ public class LearnerService {
         String invalidationReason = resolveActiveGoalInvalidationReason(
                 learner,
                 projection,
-                projectedFocusIds);
+                projectedFocusIds,
+                assessmentFocusChoices(learner, projection, projectedFocusIds));
         if (invalidationReason != null) {
             learner.setActiveGoalId(null);
             learner.setLearningState(LearningState.FRONTIER);
@@ -8082,7 +8084,8 @@ public class LearnerService {
     private String resolveActiveGoalInvalidationReason(
             Learner learner,
             GoalProjection projection,
-            List<String> projectedFocusIds) {
+            List<String> projectedFocusIds,
+            List<String> assessmentFocusChoices) {
         if (learner == null || projection == null) {
             return null;
         }
@@ -8115,7 +8118,7 @@ public class LearnerService {
 
         GlobalAssessmentFocus globalAssessmentFocus = resolveGlobalAssessmentFocus(
                 projection.structuralGoals(),
-                projectedFocusIds == null ? Collections.emptyList() : projectedFocusIds);
+                assessmentFocusChoices == null ? Collections.emptyList() : assessmentFocusChoices);
         if (!preservesDirectAssessment(learner, projectedActiveGoalId) && isGlobalAssessmentGoalWithoutExplicitFocus(
                 projectedActiveGoalId,
                 globalAssessmentFocus)) {
@@ -10864,7 +10867,7 @@ public class LearnerService {
                 && !activeGoalId.equals(regroupedGoalInProgress(learner, goalProjection, plannedIds));
         GlobalAssessmentFocus globalAssessmentFocus = resolveGlobalAssessmentFocus(
                 structuralGoals,
-                plannedIds);
+                assessmentFocusChoices(learner, goalProjection, plannedIds));
         boolean activeGoalOutOfCompletionContext = completionOwnsNavigation && completion != null
                 && completion.compiled() != null && activeGoalId != null
                 && !completion.compiled().contextGoalIds().contains(activeGoalId)
@@ -12565,6 +12568,24 @@ public class LearnerService {
         return !globalAssessmentGoal
                 && isExamGoal(goal)
                 && (goal.getRequires() == null || goal.getRequires().isEmpty());
+    }
+
+    /**
+     * The focus whose explicit offer choice authorizes an assessment in progress: the focus as read, plus every stored
+     * focus that reads as a section above because the learner's tree left it without a goal (an Abitur offer whose tasks
+     * the task placement moved into their units). That reading serves navigation, frontier and coach context only; the
+     * stored offer stays the learner's explicit choice (review of package C, 3 December 2026).
+     */
+    private List<String> assessmentFocusChoices(Learner learner, GoalProjection projection, List<String> focusIds) {
+        // Only a catalog cluster is a stored focus of this kind: a section of a view is never an offer choice.
+        if (learner == null || projection == null || projection.catalogTrees().isEmpty()) return focusIds;
+        List<String> emptied = getStoredPlannedGoals(learner.getSkillpilotId()).stream()
+                .filter(id -> !isCompositionStructureGoalId(id))
+                .filter(id -> emptiedSectionReading(id, learner.getSelectedCurriculum(), projection) != null).toList();
+        if (emptied.isEmpty()) return focusIds;
+        List<String> choices = new ArrayList<>(focusIds == null ? List.of() : focusIds);
+        emptied.stream().filter(id -> !choices.contains(id)).forEach(choices::add);
+        return choices;
     }
 
     private boolean isGlobalAssessmentGoalWithoutExplicitFocus(
