@@ -16,7 +16,9 @@ school years come from the views.
 
 The plan has the three phases of 3 December 2026. Phase 1: every section of a view that holds a regular target is
 a learning unit, by rule from the commit that carries the rule (the plan names the file that shows it). Phase 2
-counts the worst blunders of those units, phase 3 what separates them from the linear algebra course.
+counts the worst blunders of those units, phase 3 what separates them from the linear algebra course. Phase 2 also
+counts the goals whose image, text or application case a review rejected: the plan names their register, and a
+goal is done once none of its rejected contents is active any more.
 
 The pace of a kind of work is its progress since the start of the history, in the Gymnasium and in the linear
 algebra course, divided by the days on which it progressed ("early"), or by all days since its first progress,
@@ -59,6 +61,7 @@ REMOTE = "https://github.com/enpasos/skillpilot.git"
 BERLIN = ZoneInfo("Europe/Berlin")
 GYMNASIUM = "curricula/DE/Gymnasium/"
 COURSE = "curricula/US/MIT_OCW/18.06-aligned/"
+ASSETS = "/assets/goal-visualizations/"
 UNIT_SIZE = 8  # understanding goals of one unit, as in the linear algebra course
 MINIMUM_ITEMS, MINIMUM_DAYS = 10, 2  # less progress than this is a side effect of other work, not a pace
 DAY = 86400
@@ -84,6 +87,17 @@ class Objects:
             self.parsed[blob] = json.loads(self.process.stdout.read(size))
             self.process.stdout.read(1)
         return self.parsed[blob]
+
+    def read(self, name):
+        """Return the bytes of an object such as `<commit>:<path>`; None when the commit does not hold it."""
+        self.process.stdin.write(name.encode() + b"\n")
+        self.process.stdin.flush()
+        header = self.process.stdout.readline().split()
+        if header[-1] == b"missing":
+            return None
+        data = self.process.stdout.read(int(header[2]))
+        self.process.stdout.read(1)
+        return data
 
     def keep_only(self, live):
         self.parsed = {blob: data for blob, data in self.parsed.items() if blob in live}
@@ -412,6 +426,94 @@ def measure_course(files, objects):
         "formulas": [-sum(1 for goal in goals.values() for _, text in texts(goal) if formula_findings(text)), 0]}}
 
 
+def stable(value):
+    """Write a value as `stableGoalEvidenceJson` of app/scripts/goalEvidenceProfileModel.ts does.
+
+    That function sorts keys with JavaScript's `localeCompare`: signs before digits before letters, letters
+    without their case, lower case first on a tie. This holds for the plain names in use; the hashes of the
+    register on its base commit are the check.
+    """
+    if isinstance(value, list):
+        return "[" + ",".join(stable(item) for item in value) + "]"
+    if isinstance(value, dict):
+        names = sorted(value, key=lambda name: (
+            [(c.isalnum() + c.isalpha(), c.casefold()) for c in name], name.swapcase()))
+        return "{" + ",".join(json.dumps(name, ensure_ascii=False) + ":" + stable(value[name]) for name in names) + "}"
+    if isinstance(value, float) and value.is_integer():
+        value = int(value)
+    return json.dumps(value, ensure_ascii=False)
+
+
+def digest(data):
+    return "sha256:" + hashlib.sha256(data).hexdigest()
+
+
+def measure_findings(commit, register, files, objects):
+    """Count per subject the goals of the phase 2 register whose rejected contents are no longer active.
+
+    A line of the register names the SHA-256 of an image, a goal text or an application case that a review
+    rejected. The finding is open while exactly that content is active in the commit and done as soon as other
+    content is; a goal is done when all its findings are (decision of 3 December 2026: the gates of the subject
+    secure that the successor is an accepted one). A commit without the register counts nothing. A finding that
+    cannot be read stops the run: it must never count as done by accident.
+    """
+    lines = objects.read(f"{commit}:{register}")
+    if lines is None:
+        return {}
+    documents, goals, owners = {}, {}, {}
+
+    def raw(path):
+        data = objects.read(f"{commit}:{path}")
+        if data is None:
+            raise ValueError(f"{path} is missing")
+        return data
+
+    def document(path):
+        if path not in documents:
+            documents[path] = objects.json(files[path]) if path in files else json.loads(raw(path))
+        return documents[path]
+
+    def active(row):
+        if row["catalogPath"] not in goals:
+            goals[row["catalogPath"]] = {goal["id"]: goal for goal in document(row["catalogPath"])["goals"]}
+        goal = goals[row["catalogPath"]][row["goalId"]]
+        if row["kind"] == "goalText":
+            return digest(stable({name: goal[name] for name in ("description", "descriptionEn")}).encode())
+        if row["kind"] == "image":
+            link, = (link for link in goal.get("resourceLinks") or [] if link.get("type") == "goal-visualization"
+                     and link.get("resourceType") == "image" and link.get("role") == "primary")
+            if not link["url"].startswith(ASSETS):
+                raise ValueError(f"the image address {link['url']} is no asset of the repository")
+            copy, = {digest(raw(path)) for path in (  # the catalog copy and the delivered copy are one file
+                "app/public" + link["url"], GYMNASIUM + "visualizations/" + link["url"][len(ASSETS):])}
+            return copy
+        if row["kind"] != "applicationCase":
+            raise ValueError(f"unknown kind {row['kind']}")
+        key = row["registryPath"], row["subject"]
+        if key not in owners:  # goal -> the review files of the profiles that own it
+            subject, = (item for item in document(key[0])["subjects"] if item["subject"] == key[1])
+            owners[key] = defaultdict(list)
+            for config in map(document, subject["positiveEvidenceConfigPaths"]):
+                for goal_id in config["scope"]["goalIds"]:
+                    owners[key][goal_id].append(config["reviewPath"])
+        review, = owners[key][row["goalId"]]
+        record, = (item for item in map(json.loads, filter(None, raw(review).splitlines()))
+                   if item["goalId"] == row["goalId"])
+        case, = (item for item in record["profile"]["applicationCaseBriefs"] if item["id"] == row["caseId"])
+        return digest(stable(case).encode())
+
+    still_open = defaultdict(dict)  # subject -> goal -> whether one of its rejected contents is active
+    for row in map(json.loads, filter(None, lines.splitlines())):
+        try:
+            rejected = active(row) == row["rejectedSha256"]
+        except (KeyError, TypeError, ValueError) as error:
+            raise SystemExit(f"{commit[:10]}: the finding of goal {row.get('goalId')} ({row.get('kind')}) "
+                             f"cannot be read: {error!r}") from error
+        still_open[row["subject"]][row["goalId"]] = still_open[row["subject"]].get(row["goalId"], False) or rejected
+    return {subject: {"corrected": [sum(not state for state in states.values()), len(states)]}
+            for subject, states in still_open.items()}
+
+
 def inputs(config, files, markers=()):
     """Return the files one subject reads, so that an unchanged subject is never counted twice."""
     if config is None:
@@ -436,6 +538,10 @@ def measure(commit, plan, objects, cache, rules):
                           else measure_course(chosen, objects))
             live |= set(chosen.values()) - {files.get(name) for name in markers}
         counts[subject] = cache[key]
+    register = (plan.get("findings") or {}).get("register")
+    for subject, corrected in (measure_findings(commit, register, files, objects) if register else {}).items():
+        if subject in counts:
+            counts[subject] = {**counts[subject], "findings/all": corrected}
     if live:
         objects.keep_only(live)
     return counts
@@ -448,7 +554,8 @@ def history(plan, head, log=print):
     # Counts of older rules or of other subjects must not mix with the present ones.
     code = b"".join((ROOT / "scripts" / name).read_bytes() for name in (
         "progress_dashboard.py", "check_course_formulas.py", "check_exam_pass_marks.py"))
-    rules = hashlib.sha256(code + json.dumps([plan["subjects"], plan.get("unitRule"), plan.get("taskRule")], sort_keys=True).encode()).hexdigest()
+    counted = [plan["subjects"], *(plan.get(name) for name in ("unitRule", "taskRule", "findings"))]
+    rules = hashlib.sha256(code + json.dumps(counted, sort_keys=True).encode()).hexdigest()
     saved = json.loads(store.read_text()) if store.exists() else {}
     if saved.get("rules") != rules:
         saved = {"rules": rules, "cache": {}, "commits": {}}
@@ -610,8 +717,9 @@ def forecast(log, plan, now):
                     row["days"] = dict(queue[kind])
                 rows.append(row)
             waiting = [row for row in rows if row["open"] > 0]
-            tasks.append({"id": task["id"], "label": task["label"], "rows": rows, "finished": not waiting,
-                          "share": sum(r["done"] / r["total"] for r in rows) / len(rows) if rows else 1,
+            # A task that has nothing to count yet (its list is not on main) is open work, never a ticked one.
+            tasks.append({"id": task["id"], "label": task["label"], "rows": rows, "finished": bool(rows) and not waiting,
+                          "share": sum(r["done"] / r["total"] for r in rows) / len(rows) if rows else 0,
                           "unknown": [row["kind"] for row in waiting if "days" not in row],
                           "days": latest(row.get("days") for row in waiting)})
         for item in [*tasks, *(row for task in tasks for row in task["rows"])]:
@@ -619,8 +727,9 @@ def forecast(log, plan, now):
             if item.get("days") and start:
                 item["eta"] = {name: now + (start[name] + item["days"][name]) * DAY for name in start}
         days, finished = latest(task["days"] for task in tasks), all(task["finished"] for task in tasks)
+        counted = [task for task in tasks if task["rows"]] or tasks  # nothing to count yet is no share
         result.append({"id": phase["id"], "label": phase["label"], "note": phase.get("note", ""), "tasks": tasks,
-                       "finished": finished, "share": sum(task["share"] for task in tasks) / len(tasks),
+                       "finished": finished, "share": sum(task["share"] for task in counted) / len(counted),
                        "days": days, "eta": latest(task.get("eta") for task in tasks), "waits": start is None,
                        "atOnce": bool(phase.get("atOnce")), "ownPace": bool(phase.get("ownPace")),
                        "unknown": sorted({kind for task in tasks for kind in task["unknown"]})})

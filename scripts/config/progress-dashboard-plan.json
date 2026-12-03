@@ -1,5 +1,5 @@
 {
-  "description": "Order and scope of the work shown by scripts/progress_dashboard.py, in the three phases of 3 December 2026: conversion to units, the worst blunders, the level of the linear algebra course. A task is a subject with one or more scopes (Land/stage, `views/all`, `catalog/...`) and the kinds of work counted there; a scope may use `*` for all Länder and `except` leaves scopes out; `split` cuts a task into the half-years or school years of its view. The order of phases and tasks is the order in which open work is expected to be done. A phase starts when the one before is finished, unless it `overlaps` it. A phase marked `atOnce` ends with one package for all views: it has no pace and nothing queues behind it. A phase marked `ownPace` gets a pace only from what moved after the phases before it were finished; earlier movement in its kinds of work was a side effect of other work. `unitRule.marker` names the file whose presence in a commit shows that the rule \"every section of a view with a regular target is a learning unit\" is in the code; without it only sections declared in their view count as units.",
+  "description": "Order and scope of the work shown by scripts/progress_dashboard.py, in the three phases of 3 December 2026: conversion to units, the worst blunders, the level of the linear algebra course. A task is a subject with one or more scopes (Land/stage, `views/all`, `catalog/...`) and the kinds of work counted there; a scope may use `*` for all Länder and `except` leaves scopes out; `split` cuts a task into the half-years or school years of its view. The order of phases and tasks is the order in which open work is expected to be done. A phase starts when the one before is finished, unless it `overlaps` it. A phase marked `atOnce` ends with one package for all views: it has no pace and nothing queues behind it. A phase marked `ownPace` gets a pace only from what moved after the phases before it were finished; earlier movement in its kinds of work was a side effect of other work. `unitRule.marker` names the file whose presence in a commit shows that the rule \"every section of a view with a regular target is a learning unit\" is in the code; without it only sections declared in their view count as units. `taskRule.marker` does the same for the rule \"a task belongs to the unit of what it examines\". `findings.register` names the list of contents a review rejected (one line per image, goal text or application case, with the SHA-256 of the rejected content); the scope `findings/all` of a subject counts its goals from the commit that carries the list, and a goal is done once none of its rejected contents is active.",
   "historyStart": "2026-11-27",
   "subjects": {
     "mathematik": {
@@ -68,6 +68,11 @@
       "label": "Abschnitte als Einheiten",
       "unit": "Einheiten",
       "help": "Abschnitte mit mindestens einem regulären Ziel darunter, die als Lerneinheit gelten: per Regel, sobald sie auf main liegt, vorher nur mit Eintrag in der Ansicht"
+    },
+    "corrected": {
+      "label": "Fachliche Fehler behoben",
+      "unit": "Ziele",
+      "help": "Ziele, an denen eine Prüfung einen fachlichen Fehler im Bild, im Zieltext oder in einem Anwendungsfall festgestellt hat (Liste vom 3. Dezember 2026). Ein Ziel zählt als behoben, sobald keiner der beanstandeten Inhalte mehr aktiv ist"
     },
     "placed": {
       "label": "Aufgaben in einer Einheit mit Zielen",
@@ -213,8 +218,30 @@
       "id": "p2",
       "label": "Phase 2 · Die gröbsten Schnitzer",
       "ownPace": true,
-      "note": "Gezählt wird, was sich an den Dateien messen lässt. Inhaltliche Fehler kommen dazu, sobald ihre Liste im Repository liegt.",
+      "note": "Gezählt wird, was sich an den Dateien messen lässt. Die fachlichen Fehler zählen ab dem Stand, der ihre Liste enthält.",
       "tasks": [
+        {
+          "id": "p2-fe-ph",
+          "label": "Physik · fachliche Fehler",
+          "subject": "physik",
+          "scopes": [
+            "findings/all"
+          ],
+          "kinds": [
+            "corrected"
+          ]
+        },
+        {
+          "id": "p2-fe-ma",
+          "label": "Mathematik · fachliche Fehler",
+          "subject": "mathematik",
+          "scopes": [
+            "findings/all"
+          ],
+          "kinds": [
+            "corrected"
+          ]
+        },
         {
           "id": "p2-he-ph-2",
           "label": "Hessen · Physik, Oberstufe",
@@ -602,5 +629,8 @@
   },
   "taskRule": {
     "marker": "app/src/utils/taskUnitPlacement.ts"
+  },
+  "findings": {
+    "register": "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-03/phase-2-schnitzer.findings.jsonl"
   }
 }

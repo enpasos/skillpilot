@@ -242,8 +242,85 @@ class PaceAndEta(unittest.TestCase):
         self.assertTrue(one["finished"])
         self.assertEqual(one["share"], 1)
 
+    def test_a_task_with_nothing_to_count_yet_is_open_and_no_share_of_its_phase(self):
+        plan = self.plan()
+        plan["phases"][0]["tasks"].append({"id": "later", "label": "Later", "subject": "physik",
+                                           "scopes": ["findings/all"], "kinds": ["units"]})
+        one = dashboard.forecast(self.log((at(1), 0, 0), (at(2), 10, 10), (at(3), 20, 20)), plan, at(4))[0][0]
+        later = one["tasks"][-1]
+        self.assertEqual((later["rows"], later["finished"], later["share"]), ([], False, 0))
+        self.assertFalse(one["finished"])  # its list is still to come
+        self.assertEqual(one["share"], 1)  # ... and until then the phase shows what can be counted
+
     def test_open_counts_get_the_largest_open_number_as_total(self):
         self.assertEqual(dashboard.with_baselines([(1, -4, 0), (2, -7, 0), (3, 0, 0)]), [(1, 3, 7), (2, 0, 7), (3, 7, 7)])
+
+
+class Commit:
+    """Stands in for the reader of a commit's files: path -> bytes, or a value that is written as JSON."""
+
+    def __init__(self, **files):
+        self.files = files
+
+    def read(self, name):
+        value = self.files.get(name.split(":", 1)[1])
+        return value if value is None or isinstance(value, bytes) else json.dumps(value, ensure_ascii=False).encode()
+
+
+class Findings(unittest.TestCase):
+    REGISTER, CATALOG, REGISTRY = "register.jsonl", "catalog.json", "registry.json"
+
+    def commit(self, image=b"old image", delivered=None, text="Alt", case="rejected", rows=None):
+        link = {"type": "goal-visualization", "resourceType": "image", "role": "primary",
+                "url": "/assets/goal-visualizations/physik/g1/g1.png"}
+        goals = [{"id": "g1", "description": text, "descriptionEn": "Old", "resourceLinks": [link]},
+                 {"id": "g2", "description": "Bleibt", "descriptionEn": "Stays"}]
+        brief = {"id": "case-1", "prompt": case}
+        base = {"catalogPath": self.CATALOG, "subject": "physik", "cohort": "listed42"}
+        rejected = [
+            {**base, "goalId": "g1", "kind": "image", "rejectedSha256": dashboard.digest(b"old image")},
+            {**base, "goalId": "g1", "kind": "goalText",
+             "rejectedSha256": dashboard.digest('{"description":"Alt","descriptionEn":"Old"}'.encode())},
+            {**base, "goalId": "g2", "kind": "applicationCase", "caseId": "case-1", "registryPath": self.REGISTRY,
+             "rejectedSha256": dashboard.digest('{"id":"case-1","prompt":"rejected"}'.encode())}]
+        return Commit(**{
+            self.REGISTER: "\n".join(json.dumps(row) for row in (rejected if rows is None else rows)).encode(),
+            self.CATALOG: {"goals": goals},
+            "app/public/assets/goal-visualizations/physik/g1/g1.png": image if delivered is None else delivered,
+            dashboard.GYMNASIUM + "visualizations/physik/g1/g1.png": image,
+            self.REGISTRY: {"subjects": [{"subject": "physik", "positiveEvidenceConfigPaths": ["a.json", "b.json"]}]},
+            "a.json": {"scope": {"goalIds": ["g2"]}, "reviewPath": "a.jsonl"},
+            "b.json": {"scope": {"goalIds": ["g1"]}, "reviewPath": "b.jsonl"},
+            "a.jsonl": json.dumps({"goalId": "g2", "profile": {"applicationCaseBriefs": [brief]}}).encode()})
+
+    def count(self, commit):
+        return dashboard.measure_findings("c0ffee", self.REGISTER, {}, commit)
+
+    def test_a_finding_is_open_while_the_rejected_content_is_active(self):
+        self.assertEqual(self.count(self.commit()), {"physik": {"corrected": [0, 2]}})
+        self.assertEqual(self.count(self.commit(case="new")), {"physik": {"corrected": [1, 2]}})
+
+    def test_a_goal_is_done_when_all_its_findings_are(self):
+        self.assertEqual(self.count(self.commit(image=b"new image"))["physik"]["corrected"], [0, 2])
+        self.assertEqual(self.count(self.commit(image=b"new image", text="Neu"))["physik"]["corrected"], [1, 2])
+        self.assertEqual(self.count(self.commit(image=b"new image", text="Neu", case="new")),
+                         {"physik": {"corrected": [2, 2]}})
+
+    def test_a_commit_without_the_register_counts_no_findings(self):
+        self.assertEqual(dashboard.measure_findings("c0ffee", "other.jsonl", {}, self.commit()), {})
+
+    def test_a_finding_that_cannot_be_read_stops_the_run(self):
+        with self.assertRaises(SystemExit):  # the delivered copy differs from the copy in the catalog
+            self.count(self.commit(image=b"new image", delivered=b"old image"))
+        unknown = [{"catalogPath": self.CATALOG, "subject": "physik", "goalId": "g9", "kind": "goalText",
+                    "rejectedSha256": "sha256:0"}]
+        with self.assertRaises(SystemExit):
+            self.count(self.commit(rows=unknown))
+
+    def test_content_is_written_as_the_evidence_tools_write_it(self):
+        value = {"b": [1, 2.0, True, None], "aB": "ä/\"\n", "aa": {"Z": 1, "z": 2}, "a": 1.5, "a1": 0, "a_b": 0}
+        self.assertEqual(dashboard.stable(value),  # the order of JavaScript's `localeCompare`
+                         '{"a":1.5,"a_b":0,"a1":0,"aa":{"z":2,"Z":1},"aB":"ä/\\"\\n","b":[1,2,true,null]}')
 
 
 class Plan(unittest.TestCase):
@@ -254,6 +331,7 @@ class Plan(unittest.TestCase):
         for task in tasks:
             self.assertIn(task["subject"], plan["subjects"])
             self.assertLessEqual(set(task["kinds"]), set(plan["kinds"]))
+        self.assertTrue(plan["findings"]["register"].startswith(dashboard.GYMNASIUM))
         page = dashboard.PAGE.read_text(encoding="utf-8")
         self.assertIn("/*DATA*/null", page)
         self.assertIn("fetch('data.json'", page)  # relative: the application serves the page below its own address
