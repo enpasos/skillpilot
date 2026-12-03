@@ -16,7 +16,7 @@ import { getDisplayFiltersForLandscapeSelection } from '../utils/landscapeFilter
 import { normalizeTrainerLandscapeId } from '../utils/trainerLandscapeContext'
 import { normalizeLearnerProjectedEntries } from '../utils/learnerTreeProjection'
 import { placeTasksInLearnerTree, shownSectionsAbove } from '../utils/taskUnitPlacement'
-import { applyCatalogUnitsByRule, selectCatalogUnitLandscapeIds } from '../utils/catalogUnitsByRule'
+import { placeCatalogUnitsByRule, selectCatalogUnitLandscapeIds, shownCatalogClustersAbove } from '../utils/catalogUnitsByRule'
 import { CANONICAL_GYMNASIUM_ROOT_ID, isRepositoryGymnasiumFramework } from '../utils/curriculumDisplay'
 import { getGoalNavigationSearch, getStoredLandscapeIdForRole, normalizeLearnerLandscapeId } from '../utils/learnerProfile'
 import {
@@ -755,13 +755,15 @@ export function useAppCore({
     // 1 and 2 of 3 December 2026), before the Personal Curriculum keeps the first of several places.
     // A task belongs to the unit of what it examines (rule of 3 December 2026): the last step of the learner's tree,
     // shared by the goal tree, the learner map and the focus picker. The trainer above keeps the authored view. A
-    // section the moves leave without a goal is not shown; a focus or route on it reads as the nearest shown section above.
+    // section or catalog cluster the rules leave without a goal is not shown; a focus or route on it reads as the
+    // nearest shown section above.
+    const catalogUnits = placeCatalogUnitsByRule(normalizeLearnerProjectedEntries(routeProjectedEntries), { landscapeIds: catalogUnitLandscapeIds })
     const placed = placeTasksInLearnerTree(applyPersonalCurriculumProjection(
-      applyCatalogUnitsByRule(normalizeLearnerProjectedEntries(routeProjectedEntries), { landscapeIds: catalogUnitLandscapeIds }),
+      catalogUnits.entries,
       graphSourceLandscapeEntries,
       language,
     ), { canonicalGoals: graphSourceLandscapeEntries.flatMap((entry) => entry.goals) })
-    return { entries: placed.entries, shownSectionAbove: shownSectionsAbove(placed) }
+    return { entries: placed.entries, shownSectionAbove: shownCatalogClustersAbove(catalogUnits.catalogs, shownSectionsAbove(placed)) }
   }, [
     activeFilter,
     effectiveMatchedCompositionViewsByLandscapeId,

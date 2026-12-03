@@ -15,10 +15,13 @@
  *      in `contains` order). Its other places are not part of the learner's tree. So no target lies under two units,
  *      and unit coverage is complete by construction. A cluster those places leave without children holds no goal and
  *      is no unit; the Cockpit does not show it, as it does not show a section the task rule leaves without a goal (a
- *      display rule of the Cockpit only: the backend keeps such a cluster, and it stays addressable here).
- *   3. Tasks. The rule that a task belongs to the unit of what it examines (`taskUnitPlacement.ts`) applies unchanged,
- *      the clusters being its sections. No Gymnasium catalog declares a unit, so no cluster is a declared unit that a
- *      moved task passes over.
+ *      display rule of the Cockpit only: the backend keeps such a cluster, and it stays addressable here). A focus on
+ *      either displays the nearest shown cluster above (`shownCatalogClustersAbove`, decision R13 of the rework).
+ *   3. Tasks. The rule that a task belongs to the unit of what it examines (`taskUnitPlacement.ts`) applies as reworked,
+ *      the clusters being its sections: several moved tasks keep the order of the learner's tree before the rule (R5),
+ *      their rank among the moved tasks is runtime-only (`MOVED_TASK_RANK`, R10). A unit that takes no moved task (R2: a
+ *      declared unit, or one a learning material binds) does not occur here: the rule leaves out every catalog that
+ *      declares units of its own, no Gymnasium cluster carries a learning unit, and no material binds a cluster by rule.
  *
  * This is no third unit model. The rule marks each cluster of the one-place tree as a section of a view by rule
  * (`compositionViewId` `catalog-units:<landscapeId>`, `compositionAnchorNodeId` its own goal ID, the mark the runtime
@@ -63,7 +66,7 @@ export interface CatalogSecondPlace {
   goalId: string
   /** The parent whose place it keeps. */
   keptParentId: string
-  /** The parents whose places leave the tree, in catalog order. */
+  /** The parents whose places are not part of the learner's tree, in catalog order. */
   droppedParentIds: string[]
   /** `lowest`: one place lies below the others; `first`: of places none of which lies below another, the first. */
   by: 'lowest' | 'first'
@@ -78,6 +81,8 @@ export interface CatalogOnePlaceTree {
   secondPlaces: CatalogSecondPlace[]
   /** Clusters that the dropped places leave without children (bottom-up): no unit, not shown by the Cockpit. */
   emptiedClusterIds: string[]
+  /** Per emptied cluster, the nearest cluster above it that keeps children (along the places kept); null: none. */
+  shownAbove: Map<string, string | null>
 }
 
 /**
@@ -151,7 +156,24 @@ export function catalogOnePlace(roots: readonly string[], childrenOf: (id: strin
       if (!rest.length) pending.push(parent)
     }
   }
-  return { order, children, secondPlaces, emptiedClusterIds }
+  // A focus on an emptied cluster reads as the nearest cluster above that keeps children, along the places kept.
+  const keptParent = new Map(secondPlaces.map(place => [place.goalId, place.keptParentId] as const))
+  const emptiedSet = new Set(emptiedClusterIds)
+  const shownAbove = new Map<string, string | null>()
+  for (const id of emptiedClusterIds) {
+    let above: string | null = null
+    const seen = new Set<string>([id])
+    for (let current = keptParent.get(id) ?? parents.get(id)?.[0]; current !== undefined && !seen.has(current);
+      current = keptParent.get(current) ?? parents.get(current)?.[0]) {
+      seen.add(current)
+      if (!emptiedSet.has(current)) {
+        above = current
+        break
+      }
+    }
+    shownAbove.set(id, above)
+  }
+  return { order, children, secondPlaces, emptiedClusterIds, shownAbove }
 }
 
 /** What the rule did with one catalog. */
@@ -163,6 +185,8 @@ export interface CatalogUnitsResult {
   sectionIds: string[]
   secondPlaces: CatalogSecondPlace[]
   emptiedClusterIds: string[]
+  /** Per emptied cluster, the nearest cluster above it that the Cockpit shows (before the task rule); null: none. */
+  shownClusterAbove: Map<string, string | null>
 }
 
 export interface CatalogUnitsOptions {
@@ -198,7 +222,8 @@ export function placeCatalogUnitsByRule<T extends { meta: CatalogMeta; goals: Ui
     const inTree = new Set(tree.order.filter(id => !emptied.has(id)))
     const sectionIds = tree.order.filter(id => inTree.has(id) && childrenOf(id).length > 0)
     const sections = new Set(sectionIds)
-    catalogs.set(landscapeId, { landscapeId, viewId, rootIds, sectionIds, secondPlaces: tree.secondPlaces, emptiedClusterIds: tree.emptiedClusterIds })
+    catalogs.set(landscapeId, { landscapeId, viewId, rootIds, sectionIds, secondPlaces: tree.secondPlaces, emptiedClusterIds: tree.emptiedClusterIds,
+      shownClusterAbove: tree.shownAbove })
     return {
       ...entry,
       goals: entry.goals.map(goal => {
@@ -215,6 +240,29 @@ export function placeCatalogUnitsByRule<T extends { meta: CatalogMeta; goals: Ui
     }
   })
   return { entries: result, catalogs }
+}
+
+/**
+ * The Cockpit's reading of a focus on a cluster or section it does not show (decision R13 of 3 December 2026): the
+ * nearest shown section above. Joins the clusters rule 2 leaves without children (`shownClusterAbove`) with the sections
+ * the task rule leaves without a goal (`shownSectionsAbove` of `taskUnitPlacement.ts`); a cluster whose cluster above
+ * the task rule then empties reads further up. Display only: nothing stored changes.
+ */
+export function shownCatalogClustersAbove(catalogs: ReadonlyMap<string, CatalogUnitsResult>,
+  shownSectionAbove: ReadonlyMap<string, string | null>): Map<string, string | null> {
+  const result = new Map(shownSectionAbove)
+  for (const catalog of catalogs.values()) {
+    for (const [clusterId, first] of catalog.shownClusterAbove) {
+      let above = first
+      const seen = new Set<string>()
+      while (above !== null && shownSectionAbove.has(above) && !seen.has(above)) {
+        seen.add(above)
+        above = shownSectionAbove.get(above) ?? null
+      }
+      result.set(clusterId, above)
+    }
+  }
+  return result
 }
 
 /** The learner's entries after rules 1 and 2 (see `placeCatalogUnitsByRule`). */
