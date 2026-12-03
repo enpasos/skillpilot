@@ -446,8 +446,10 @@ schema version 3. See the decision at the top of `AGENTS.md`.
 **All Gymnasium subjects belong to phase 1 (Product Owner, 3 December 2026);
 a subject without a view takes its catalog clusters as units (decided by
 Claude under his blanket approval and reported to him).** Where no view
-exists for a learner's subject, Land and stage (593 of 960 combinations), the
-backend delivers the catalog, and the catalog is the structure: every cluster
+exists for a learner's subject, Land and stage (593 of 960 combinations; for
+a learner without a stored course also in the upper stage and across both
+stages where the views name a course profile), the backend delivers the
+catalog, and the catalog is the structure: every cluster
 with a regular target below it is a unit (ID and focus ID its goal ID,
 `title`/`titleEn`, parent the nearest cluster, own goals the atoms directly
 under it, opening its own orientation goal as first child); a goal or
@@ -473,8 +475,7 @@ version 3 (`catalogs`, `staysExaminingNothing`). The backend half is built:
 `DeclaredCourseUnits` and `TaskUnitPlacement` read (focus, navigation, plans,
 card scope, coach; a cluster's containment is read in that tree, so a cluster
 left without a goal selects nothing new, is never offered and a stored focus
-on it reads as the nearest shown cluster above; the opening is the unit's own
-first-child orientation goal), and app and backend count the same in every
+on it reads as the nearest shown cluster above), and app and backend count the same in every
 subject (934 units, of 1,059 tasks 32 stay, 197 close the unit above, 802
 move, 28 examine nothing). Fixture:
 `contracts/composition-view/v1.4/examples/catalog-units`,

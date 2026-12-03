@@ -246,8 +246,9 @@ goal that no root of its catalog reaches has none (seven retired goals over
 the 20 catalogs: Chemie 1, Mathematik 5, Physik 1), and
 `validate:learning-units` reports each as a level 2 finding `noCatalogRoot`
 (`CU-NO-ROOT`). In the Cockpit a stored focus on such a unit marks what the
-learner's tree shows below it, so a task the task rule moved away leaves it. The Cockpit's legacy phase filter keeps every placement of such a
-catalog, as it keeps a reviewed view placement: before, it hid 44 goals and
+learner's tree shows below it, so a task the task rule moved away leaves it.
+The Cockpit's legacy phase filter keeps every placement of such a catalog, as
+it keeps a reviewed view placement: before, it hid 44 goals and
 4 clusters (Mathematik, Wirtschaftswissenschaften, Chemie) that the backend
 delivers. The trainer, goal books, exports, packages and
 `validate:composition-views` read what they read before; no tree of a view
@@ -278,8 +279,13 @@ without an examined goal (27 of them the Mathematics Abitur proposal tasks
 that name only the subject's opening), and none stays in a unit while
 examining nothing; 75 sections and 22 clusters are not shown; 291 second
 places (185 lowest, 106 first). Mathematics,
-Physics and Chemistry have a view in every combination and reach this
-delivery only for a learner without a stage. App and backend assert one
+Physics and Chemistry have a view in every combination of Land and stage, yet
+the backend delivers their catalog to a learner without a stage and, in the
+upper stage and across both stages, to a learner without a stored course
+(their views there name a course profile; 32 combinations each). The Cockpit,
+whose default filter asks for both course profiles, shows the views there:
+over all subjects 171 such combinations (review of 3 December 2026, finding
+4b, measured and open). App and backend assert one
 fixture, `contracts/composition-view/v1.4/examples/catalog-units`.
 
 ## Product decision of 3 December 2026: three more subjects, and progress with an ETA is measured
@@ -1996,8 +2002,9 @@ order (`treeSiblingOrder.ts`, catalog order for ties) and in the focus scope
 (`buildCanonicalFocusScope`: a focus on such a unit reads the children the
 learner's tree shows, not the canonical ones). `placeLearnerTreeUnits` runs
 the tail of the learner's tree. `projectViewLearningUnits` never follows a
-presentation folder (`personalCurriculumProjection.presentationOnly`). A cluster that rule 2
-leaves without children, or that arrives without one, is not shown in the
+presentation folder (`personalCurriculumProjection.presentationOnly`). A
+cluster that rule 2 leaves without children, or that arrives without one, is
+not shown in the
 Cockpit and stays addressable, like a cluster the task rule leaves without a
 goal; `shownCatalogClustersAbove` joins both to the nearest shown cluster
 above, which a focus on them displays (`useAppCore`, display only). The map
@@ -2008,12 +2015,14 @@ catalog as the superset of the backend's filters) and the findings report
 has schema version 3 (with `staysExaminingNothing`): `catalogs` holds per
 subject the counts of a view row,
 `reachesFallback`, `scopes` (combinations of Land and stage with and without a
-view, matched as `findLearnerScopeView` matches), `secondPlaces` and
+view of exactly that stage for the Land or all Länder, any course profile or
+duration model), `secondPlaces` and
 `emptiedClusters`; the configurations `catalog:<subject>` appear in
 `configurations` and `findings`, never in the view rows. In the Physics
 catalog without a view the map does not show the programme unit
 `physics-constant-acceleration`, whose goals lie under two clusters (one map
-finding, reached only without a stage).
+finding, reached only without a stage or, in the upper stage and across both
+stages, without a stored course).
 
 **Guided unit entry, Product Owner decision of 22 November 2026.** Each
 pedagogical unit with assessments of its own has one atomic orientation goal.
