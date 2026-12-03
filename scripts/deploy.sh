@@ -22,6 +22,7 @@ SKIP_DB_BACKUP="${SKILLPILOT_DEPLOY_SKIP_DB_BACKUP:-0}"
 SYSTEMCTL_BIN=""
 NGINX_BIN=""
 STABLE_ORIGIN_CUTOVER="${SKILLPILOT_OPENAI_STABLE_ORIGIN_CUTOVER:-0}"
+SKIP_CLAUDE_ENDPOINT_CHECK="${SKILLPILOT_DEPLOY_SKIP_CLAUDE_ENDPOINT_CHECK:-0}"
 
 require_explicit_coach_variant() {
   local configured_variant="${VITE_SKILLPILOT_COACH_VARIANT:-}"
@@ -179,6 +180,72 @@ activate_openai_stable_origin_cutover() {
   "${SYSTEMCTL_BIN}" is-active nginx
 }
 
+# The backend answers the Claude connector only under the host its build names
+# (ClaudeV1HostBoundaryFilter: every other host gets 404). A build that names a
+# host nginx does not serve would take the connector away from every learner
+# with the restart. So that host must answer with a certificate of its own
+# before the checkout is updated and before anything is built. Any HTTP status
+# passes: only a missing host or certificate is refused.
+CLAUDE_CONTRACT_PATH="backend/src/main/java/com/skillpilot/backend/connectors/claude/v1/ClaudeV1Contract.java"
+
+# Reads the text of ClaudeV1Contract.java and prints the public address in it.
+claude_base_url_in() {
+  sed -n 's|^.*DEFAULT_PUBLIC_BASE_URL = "\(https://[A-Za-z0-9.-]*\)";.*$|\1|p' | head -n 1
+}
+
+require_claude_endpoint_at_edge() {
+  local base_url="$1"
+  local untouched="$2"
+
+  echo "Prüfe, ob nginx den Claude-Endpunkt bedient: ${base_url}"
+  if ! curl --silent --show-error --output /dev/null \
+    --connect-timeout 5 --max-time 15 "${base_url}/"; then
+    echo "Abbruch: ${base_url} antwortet nicht mit einem eigenen gültigen Zertifikat." >&2
+    echo "Der auszurollende Stand bedient den Claude-Konnektor nur unter dieser Adresse; ohne" >&2
+    echo "den nginx-Host dort fiele der Konnektor mit dem Neustart für alle Lernenden aus." >&2
+    echo "Erst den Host einrichten (docs/deploy/claude-connector-v1-release.de.md," >&2
+    echo "Abschnitt 11.1), dann erneut ausrollen." >&2
+    echo "${untouched}" >&2
+    exit 1
+  fi
+  echo "CHECK claude_endpoint_at_edge PASS ${base_url}"
+}
+
+# Before the Git update: a refusal must leave the checkout as it is, because the
+# running backend reads the curriculum from it.
+require_claude_endpoint_of_incoming_state() {
+  [ "${SKIP_CLAUDE_ENDPOINT_CHECK}" != "1" ] || return 0
+
+  local base_url
+  base_url="$(git show "@{upstream}:${CLAUDE_CONTRACT_PATH}" 2>/dev/null | claude_base_url_in || true)"
+  if [ -z "${base_url}" ]; then
+    # The fresh engine knows where its state keeps the address and decides
+    # after the update.
+    echo "Die Claude-Adresse des neuen Stands ist vor dem Git-Update nicht lesbar; sie wird danach geprüft."
+    return 0
+  fi
+  require_claude_endpoint_at_edge "${base_url}" \
+    "Der Checkout wurde nicht aktualisiert; es wurde nichts gebaut und nichts neu gestartet."
+}
+
+require_claude_endpoint_of_checked_out_state() {
+  if [ "${SKIP_CLAUDE_ENDPOINT_CHECK}" = "1" ]; then
+    echo "Überspringe die Prüfung des Claude-Endpunkts (SKILLPILOT_DEPLOY_SKIP_CLAUDE_ENDPOINT_CHECK=1)."
+    return 0
+  fi
+
+  local base_url=""
+  if [ -r "${PROJECT_ROOT}/${CLAUDE_CONTRACT_PATH}" ]; then
+    base_url="$(claude_base_url_in < "${PROJECT_ROOT}/${CLAUDE_CONTRACT_PATH}")"
+  fi
+  if [ -z "${base_url}" ]; then
+    echo "Abbruch: Die Adresse des Claude-Konnektors ist in diesem Stand nicht lesbar (${CLAUDE_CONTRACT_PATH})." >&2
+    echo "Es wurde nichts gebaut und nichts neu gestartet." >&2
+    exit 1
+  fi
+  require_claude_endpoint_at_edge "${base_url}" "Es wurde nichts gebaut und nichts neu gestartet."
+}
+
 require_public_readiness_configuration() {
   local timeout_seconds="${SKILLPILOT_DEPLOY_READINESS_TIMEOUT_SECONDS:-180}"
   local interval_seconds="${SKILLPILOT_DEPLOY_READINESS_INTERVAL_SECONDS:-5}"
@@ -321,6 +388,10 @@ if [ "${SKILLPILOT_SKIP_GIT_UPDATE:-0}" = "1" ]; then
 else
   deployment_engine_commit_before_pull="$(git rev-parse HEAD)"
 
+  echo "Lese den neuen Stand, ohne den Checkout zu ändern..."
+  git fetch
+  require_claude_endpoint_of_incoming_state
+
   echo "Stash local changes..."
   git stash
 
@@ -353,6 +424,8 @@ else
     esac
   done
 fi
+
+require_claude_endpoint_of_checked_out_state
 
 echo "Prüfe konsistente OpenAI-Plugin-V1-Versionierung..."
 node scripts/check_openai_plugin_versioning.mjs

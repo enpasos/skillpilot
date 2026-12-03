@@ -172,6 +172,12 @@ if [ "${SKILLPILOT_SKIP_GIT_UPDATE:-0}" = "1" ]; then
 else
   deployment_engine_commit_before_pull="$(git rev-parse HEAD)"
 
+  echo "Lese den neuen Stand, ohne den Checkout zu aendern..."
+  git fetch
+  # The host the new state names for the Claude connector must answer with a
+  # certificate of its own. A state whose host nginx does not serve is refused
+  # here: the checkout stays as it is, because the running backend reads it.
+
   echo "Stash local changes..."
   git stash
 
@@ -204,6 +210,10 @@ else
     esac
   done
 fi
+
+echo "Pruefe, ob nginx den Claude-Endpunkt bedient..."
+# The same question for the checked-out state, before any build step. It
+# decides when the Git update was skipped or the new state could not be read.
 
 echo "Pruefe konsistente OpenAI-Plugin-V1-Versionierung..."
 node scripts/check_openai_plugin_versioning.mjs
@@ -461,6 +471,17 @@ separate operational decisions.
     `./deploy_skillpilot.sh --coach-variant visible-session`
   - The `openai-mcp` build uses the same V1 App for every backend-supported
     communication locale.
+- The backend answers the Claude connector only under the host its build
+  names. The engine therefore fetches the new state, asks the host that state
+  names and continues only when it answers with a certificate of its own
+  (`CHECK claude_endpoint_at_edge`); any HTTP status passes. A state whose
+  host nginx does not serve yet is refused before the Git update, so the
+  checkout the running backend reads stays as it is, and the cutover to
+  the permanent Claude endpoint cannot go live before its host is set up
+  ([runbook, section 11](claude-connector-v1-release.md#11-cutover-to-the-permanent-endpoint)).
+  `SKILLPILOT_DEPLOY_SKIP_CLAUDE_ENDPOINT_CHECK=1` skips the check; it exists
+  for a server on which the connector is switched off on purpose, and the
+  production entrypoint never sets it.
 - The canonical OpenAI V1 public values are safe, versioned application
   defaults:
   - MCP endpoint: `https://mcp-openai.skillpilot.com/mcp`

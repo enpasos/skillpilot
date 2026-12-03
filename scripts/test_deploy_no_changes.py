@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 from pathlib import Path
+import re
 import shutil
 import subprocess
 import tempfile
@@ -11,6 +12,7 @@ import unittest
 
 
 ROOT = Path(__file__).resolve().parents[1]
+CLAUDE_CONTRACT = "backend/src/main/java/com/skillpilot/backend/connectors/claude/v1/ClaudeV1Contract.java"
 
 
 class DeployNoChangesTest(unittest.TestCase):
@@ -27,6 +29,23 @@ class DeployNoChangesTest(unittest.TestCase):
         (self.root / "scripts/lib/openai_v1_service_environment.sh").write_text("# inert test dependency\n")
         (self.root / "scripts/lib/deploy_database_backup.sh").write_text(
             "require_database_backup_prerequisites() { return 0; }\n")
+        self.contract = self.root / CLAUDE_CONTRACT
+        self.contract.parent.mkdir(parents=True)
+        shutil.copy2(ROOT / CLAUDE_CONTRACT, self.contract)
+        self.claude_base_url = re.search(
+            r'DEFAULT_PUBLIC_BASE_URL = "(https://[^"]+)"', self.contract.read_text()).group(1)
+        self.incoming_contract = self.root / "incoming-ClaudeV1Contract.java"
+        # The edge is a stand-in too: it records the address asked for and
+        # answers like nginx, which has a certificate for the served hosts only.
+        self.command("curl", r'''
+url="${@: -1}"
+printf 'curl:%s\n' "$url" >> "$DEPLOY_TEST_LOG"
+case " $DEPLOY_TEST_CLAUDE_EDGE " in
+  *" ${url%/} "*) exit 0 ;;
+esac
+echo "curl: (60) SSL: no alternative certificate subject name matches target host name" >&2
+exit 60
+''')
         self.command("systemctl", "echo loaded\n")
         self.command("sudo", "exit 0\n")
         for name in ("pdfinfo", "pdftohtml", "fc-list", "fc-match"):
@@ -37,10 +56,16 @@ class DeployNoChangesTest(unittest.TestCase):
         self.command("git", r'''
 printf '%s\n' "$*" >> "$DEPLOY_TEST_LOG"
 case "$1" in
-  stash) exit 0 ;;
+  stash|fetch) exit 0 ;;
+  show)
+    # The incoming state as GitHub holds it; absent means it cannot be read.
+    [ "$2" = "@{upstream}:$DEPLOY_TEST_CONTRACT_PATH" ] && [ -e "$DEPLOY_TEST_INCOMING_CONTRACT" ] || exit 128
+    cat "$DEPLOY_TEST_INCOMING_CONTRACT"
+    ;;
   pull)
     [ "$DEPLOY_TEST_MODE" != pull-fails ] || exit 42
     touch "$DEPLOY_TEST_PULLED"
+    [ ! -e "$DEPLOY_TEST_INCOMING_CONTRACT" ] || cp "$DEPLOY_TEST_INCOMING_CONTRACT" "$DEPLOY_TEST_CONTRACT"
     ;;
   rev-parse)
     if [ "$DEPLOY_TEST_MODE" = changed ] && [ -e "$DEPLOY_TEST_PULLED" ]; then
@@ -64,7 +89,9 @@ esac
         path.write_text("#!/bin/bash\nset -e\n" + body)
         path.chmod(0o755)
 
-    def run_entrypoint(self, answer: str, *, mode: str = "unchanged", skip_git: bool = False):
+    def run_entrypoint(self, answer: str, *, mode: str = "unchanged", skip_git: bool = False,
+                       served: tuple[str, ...] | None = None,
+                       skip_claude_endpoint_check: bool = False):
         log = self.root / "commands.log"
         log.unlink(missing_ok=True)
         pulled = self.root / "pulled"
@@ -78,9 +105,16 @@ esac
             "DEPLOY_TEST_LOG": str(log),
             "DEPLOY_TEST_PULLED": str(pulled),
             "DEPLOY_TEST_MODE": mode,
+            "DEPLOY_TEST_CLAUDE_EDGE": " ".join(
+                (self.claude_base_url,) if served is None else served),
+            "DEPLOY_TEST_CONTRACT_PATH": CLAUDE_CONTRACT,
+            "DEPLOY_TEST_CONTRACT": str(self.contract),
+            "DEPLOY_TEST_INCOMING_CONTRACT": str(self.incoming_contract),
         }
         if skip_git:
             env["SKILLPILOT_SKIP_GIT_UPDATE"] = "1"
+        if skip_claude_endpoint_check:
+            env["SKILLPILOT_DEPLOY_SKIP_CLAUDE_ENDPOINT_CHECK"] = "1"
         result = subprocess.run(
             [str(self.root / "deploy_skillpilot.sh")], input=answer,
             text=True, capture_output=True, env=env, cwd=self.root, timeout=10)
@@ -130,6 +164,80 @@ esac
         self.assertNotIn("pull", commands)
         self.assertNotIn("Trotzdem erneut ausrollen?", result.stdout)
         self.assertIn("post-git:scripts/check_openai_plugin_versioning.mjs", commands)
+
+    def incoming_state_names(self, base_url: str) -> None:
+        self.incoming_contract.write_text(self.contract.read_text().replace(
+            f'DEFAULT_PUBLIC_BASE_URL = "{self.claude_base_url}"',
+            f'DEFAULT_PUBLIC_BASE_URL = "{base_url}"'))
+
+    def test_the_claude_host_of_the_state_is_asked_at_the_edge_before_the_first_release_check(self) -> None:
+        result, commands = self.run_entrypoint("", skip_git=True)
+        self.assertEqual(result.returncode, 73, result.stderr)
+        asked = f"curl:{self.claude_base_url}/"
+        self.assertIn(asked, commands)
+        self.assertLess(
+            commands.index(asked),
+            commands.index("post-git:scripts/check_openai_plugin_versioning.mjs"))
+        self.assertIn(f"CHECK claude_endpoint_at_edge PASS {self.claude_base_url}", result.stdout)
+
+    def test_a_checked_out_state_whose_claude_host_the_edge_does_not_serve_stops_before_any_build_step(self) -> None:
+        result, commands = self.run_entrypoint("", skip_git=True, served=())
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn(f"Abbruch: {self.claude_base_url} antwortet nicht", result.stderr)
+        self.assertIn("Es wurde nichts gebaut und nichts neu gestartet.", result.stderr)
+        self.assertFalse(any(c.startswith("post-git:") for c in commands))
+
+    def test_an_incoming_state_whose_claude_host_is_not_served_leaves_the_checkout_untouched(self) -> None:
+        # The cutover to the permanent endpoint arrives as a new state. The
+        # running backend reads the curriculum from the checkout, so the refusal
+        # has to come before the stash and the pull.
+        permanent = "https://mcp-claude.skillpilot.com"
+        self.incoming_state_names(permanent)
+        result, commands = self.run_entrypoint("", mode="changed")
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn(f"Abbruch: {permanent} antwortet nicht", result.stderr)
+        self.assertIn("Der Checkout wurde nicht aktualisiert", result.stderr)
+        self.assertEqual([c for c in commands if c.startswith("curl:")], [f"curl:{permanent}/"])
+        self.assertIn("fetch", commands)
+        self.assertNotIn("stash", commands)
+        self.assertNotIn("pull", commands)
+        self.assertFalse(any(c.startswith("post-git:") for c in commands))
+
+    def test_an_incoming_state_whose_claude_host_is_served_is_pulled_and_checked_again(self) -> None:
+        permanent = "https://mcp-claude.skillpilot.com"
+        self.incoming_state_names(permanent)
+        result, commands = self.run_entrypoint("", mode="changed", served=(permanent,))
+        self.assertEqual(result.returncode, 73, result.stderr)
+        self.assertEqual(
+            [c for c in commands if c.startswith("curl:")], [f"curl:{permanent}/"] * 2)
+        self.assertLess(commands.index(f"curl:{permanent}/"), commands.index("pull"))
+        self.assertIn("post-git:scripts/check_openai_plugin_versioning.mjs", commands)
+
+    def test_an_incoming_state_that_cannot_be_read_is_decided_after_the_update(self) -> None:
+        # The engine that runs first is the old one; where a later state keeps
+        # its address is known only to the engine of that state.
+        result, commands = self.run_entrypoint("", mode="changed")
+        self.assertEqual(result.returncode, 73, result.stderr)
+        self.assertIn("vor dem Git-Update nicht lesbar", result.stdout)
+        self.assertEqual(commands.count("pull"), 1)
+        self.assertEqual(
+            [c for c in commands if c.startswith("curl:")], [f"curl:{self.claude_base_url}/"])
+
+    def test_a_checked_out_state_without_a_readable_claude_address_stops(self) -> None:
+        self.contract.unlink()
+        result, commands = self.run_entrypoint("", skip_git=True)
+        self.assertEqual(result.returncode, 1, result.stderr)
+        self.assertIn("Die Adresse des Claude-Konnektors ist in diesem Stand nicht lesbar", result.stderr)
+        self.assertFalse(any(c.startswith(("curl:", "post-git:")) for c in commands))
+
+    def test_the_explicit_skip_asks_nothing_and_says_so(self) -> None:
+        self.incoming_state_names("https://mcp-claude.skillpilot.com")
+        result, commands = self.run_entrypoint(
+            "", mode="changed", served=(), skip_claude_endpoint_check=True)
+        self.assertEqual(result.returncode, 73, result.stderr)
+        self.assertIn("SKILLPILOT_DEPLOY_SKIP_CLAUDE_ENDPOINT_CHECK=1", result.stdout)
+        self.assertFalse(any(c.startswith("curl:") for c in commands))
+        self.assertEqual(commands.count("pull"), 1)
 
 
 if __name__ == "__main__":

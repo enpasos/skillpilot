@@ -1,9 +1,13 @@
 package com.skillpilot.backend.connectors.claude.v1;
 
+import java.nio.charset.StandardCharsets;
+import java.security.MessageDigest;
 import java.time.Duration;
+import java.util.HexFormat;
 import org.junit.jupiter.api.Test;
 import org.springframework.mock.env.MockEnvironment;
 
+import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
@@ -26,6 +30,22 @@ class ClaudeV1RuntimeValidationTest {
     private static boolean hasViolationContaining(
             ClaudeV1RuntimeValidation.ValidationResult result, String fragment) {
         return result.violations().stream().anyMatch(violation -> violation.contains(fragment));
+    }
+
+    /**
+     * Claude serves an MCP App from a host it derives from the connector's endpoint: the first
+     * 32 hex digits of the SHA-256 of the MCP URL. The published domain therefore has to follow
+     * the endpoint, also through the cutover to the permanent host (AGENTS.md section 0.1,
+     * decision of 3 December 2026); a domain left behind would show no goal image and no card.
+     */
+    @Test
+    void theMcpAppDomainFollowsThePublicEndpoint() throws Exception {
+        byte[] digest = MessageDigest.getInstance("SHA-256")
+                .digest(ClaudeV1Contract.DEFAULT_PUBLIC_MCP_URL.getBytes(StandardCharsets.UTF_8));
+
+        assertEquals(
+                HexFormat.of().formatHex(digest).substring(0, 32) + ".claudemcpcontent.com",
+                ClaudeV1Contract.MCP_APP_UI_DOMAIN);
     }
 
     @Test
