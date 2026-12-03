@@ -264,7 +264,7 @@ class CompositionViewUnitsTest {
             int b = mechanik.indexOf(bewegungNode), k = mechanik.indexOf(kraftNode);
             mechanik.set(b, kraftNode);
             mechanik.set(k, bewegungNode);
-        }, "stand in a different order (family, merged: the merged tree keeps those of the view merged first)");
+        }, "stand in a different order " + KEEPS_FIRST);
         assertFamilyRefused(lk -> {
             lk.put("viewFormatVersion", "1.2");
             lk.remove(CompositionViewUnits.COVERAGE);
@@ -573,8 +573,8 @@ class CompositionViewUnitsTest {
                 assertThat(finding.level()).isEqualTo(2);
                 assertThat(finding.rule()).isEqualTo(CompositionViewUnits.RULE_FAMILY);
                 assertThat(finding.unit()).isEqualTo("unit");
-                assertThat(finding.detail()).isEqualTo("unit unit differs in its declaration, labels, parent, opening or order"
-                        + " (family, merged: the merged tree keeps those of the view merged first)");
+                assertThat(finding.detail()).isEqualTo("unit unit differs in its declaration, labels, parent, opening or order "
+                        + KEEPS_FIRST);
             });
         }
     }
@@ -612,29 +612,112 @@ class CompositionViewUnitsTest {
 
     @Test
     @SuppressWarnings("unchecked")
-    void theOrderOfDeclaredUnitsInTwoMergedProfilesIsThatOfTheFirst(@org.junit.jupiter.api.io.TempDir Path directory) throws Exception {
-        // The Leistungskurs orders b after a, the Grundkurs a after b (or keeps its sibling order b, a without childOrder):
-        // the merged tree keeps the order of the Leistungskurs instead of refusing a cycle.
-        Map<String, Object> lkOrder = Map.of("childOrder", Map.of("after", List.of(Map.of("unit", "b", "after", "a"))));
+    void theOrderOfTwoDeclaredUnitsInTwoMergedProfilesIsThatOfTheFirst(@org.junit.jupiter.api.io.TempDir Path directory) throws Exception {
+        // The Leistungskurs orders b after a, the Grundkurs a after b: a proven unit conflict, measured as a level 2
+        // finding for both units, and the merged tree keeps the order of the Leistungskurs instead of refusing a cycle.
+        var a = probeSection("a", true, Map.of(), probeGoal(PROBE_A));
+        var b = probeSection("b", true, Map.of(), probeGoal(PROBE_B));
+        var lk = probeView("LK", true, probeSection("whole", false, order(pair("b", "a")), a, b));
+        var gk = probeView("GK", true, probeSection("whole", false, order(pair("a", "b")), a, b));
+        var service = probeService(directory.resolve("declared"), gk, lk);
+        var merged = service.findLearnerScopeView(PROBE_LANDSCAPE, probeScope("GK+LK"));
+        assertThat(node(merged, "whole").get("childOrder")).isEqualTo(order(pair("b", "a")).get("childOrder"));
+        assertThat(CompositionViewUnits.declaredUnits(merged)).extracting(CompositionViewUnits.Unit::nodeId).containsExactly("a", "b");
+        assertThat(unit(merged, "b").after()).containsExactly("a");
+        assertThat(service.unitFindings().values()).flatMap(list -> list)
+                .allSatisfy(finding -> assertThat(finding.level()).isEqualTo(2))
+                .extracting(CompositionViewUnits.Finding::unit, CompositionViewUnits.Finding::detail)
+                .containsExactlyInAnyOrder(
+                        org.assertj.core.groups.Tuple.tuple("a", "unit a differs in its declaration, labels, parent, opening or order " + KEEPS_FIRST),
+                        org.assertj.core.groups.Tuple.tuple("b", "unit b differs in its declaration, labels, parent, opening or order " + KEEPS_FIRST));
+    }
+
+    @Test
+    void anOrderConflictThatTheFamilyRuleDoesNotProveStillRefusesTheMergedView(@org.junit.jupiter.api.io.TempDir Path directory)
+            throws Exception {
+        // The review's cases (3 December 2026): the profiles order only the undeclared sections x and y against each other.
+        // That is no finding, so the merged view is refused as before, whatever a third sibling declares; a tolerated
+        // difference and a measured finding are one set.
+        var x = probeSection("x", false, Map.of(), probeGoal(PROBE_A));
+        var y = probeSection("y", false, Map.of(), probeGoal(PROBE_B));
+        var z = probeSection("z", true, Map.of(), probeGoal("c082072b-eff9-555b-8e82-f8ae49b64669"));
+        Map<String, List<Map<String, Object>>> siblings = new LinkedHashMap<>();
+        siblings.put("undeclared", List.of(x, y));
+        siblings.put("declared-third", List.of(x, y, z));
+        for (var entry : siblings.entrySet()) {
+            boolean declared = entry.getValue().contains(z);
+            var lk = probeView("LK", declared, probeSection("whole", false, order(pair("y", "x")), entry.getValue().toArray(Map[]::new)));
+            var gk = probeView("GK", declared, probeSection("whole", false, order(pair("x", "y")), entry.getValue().toArray(Map[]::new)));
+            var service = probeService(directory.resolve(entry.getKey()), gk, lk);
+            assertThat(service.findLearnerScopeView(PROBE_LANDSCAPE, probeScope("GK"))).as(entry.getKey()).isNotNull();
+            assertThat(service.unitFindings()).as(entry.getKey()).isEmpty();
+            assertThatThrownBy(() -> service.selectExtensionsForLearnerScope(
+                    service.findLearnerScopeView(PROBE_LANDSCAPE, probeScope("GK+LK")), null))
+                    .as(entry.getKey()).hasMessageContaining("Conflicting cyclic composition childOrder");
+        }
+        // An order conflict between a declared unit and an undeclared section is a finding for the unit, but no proven
+        // conflict of two units: it refuses the merged view as well, and an implicit sibling order beside an explicit one too.
+        var a = probeSection("a", true, Map.of(), probeGoal(PROBE_A));
+        var u = probeSection("u", false, Map.of(), probeGoal(PROBE_B));
         Map<String, Map<String, Object>> gkOrders = new LinkedHashMap<>();
-        gkOrders.put("reversed", Map.of("childOrder", Map.of("after", List.of(Map.of("unit", "a", "after", "b")))));
+        gkOrders.put("mixed", order(pair("a", "u")));
         gkOrders.put("implicit", Map.of());
         for (var gkOrder : gkOrders.entrySet()) {
-            var a = probeSection("a", true, Map.of(), probeGoal(PROBE_A));
-            var b = probeSection("b", true, Map.of(), probeGoal(PROBE_B));
-            var gk = probeView("GK", true, probeSection("whole", false, gkOrder.getValue(),
-                    "implicit".equals(gkOrder.getKey()) ? b : a, "implicit".equals(gkOrder.getKey()) ? a : b));
-            var lk = probeView("LK", true, probeSection("whole", false, lkOrder, a, b));
+            var lk = probeView("LK", true, probeSection("whole", false, order(pair("u", "a")), a, u));
+            var gk = probeView("GK", true, probeSection("whole", false, gkOrder.getValue(), "implicit".equals(gkOrder.getKey()) ? u : a,
+                    "implicit".equals(gkOrder.getKey()) ? a : u));
             var service = probeService(directory.resolve(gkOrder.getKey()), gk, lk);
-            var merged = service.findLearnerScopeView(PROBE_LANDSCAPE, probeScope("GK+LK"));
-            assertThat(node(merged, "whole").get("childOrder")).as(gkOrder.getKey()).isEqualTo(lkOrder.get("childOrder"));
-            assertThat(CompositionViewUnits.declaredUnits(merged)).extracting(CompositionViewUnits.Unit::nodeId).containsExactly("a", "b");
-            assertThat(unit(merged, "b").after()).containsExactly("a");
-            assertThat(service.unitFindings().values()).as(gkOrder.getKey()).flatMap(list -> list).isNotEmpty().allSatisfy(finding -> {
-                assertThat(finding.level()).isEqualTo(2);
-                assertThat(finding.detail()).contains("(family, merged: the merged tree keeps those of the view merged first)");
-            });
+            assertThat(service.findLearnerScopeView(PROBE_LANDSCAPE, probeScope("LK"))).isNotNull();
+            assertThatThrownBy(() -> service.selectExtensionsForLearnerScope(
+                    service.findLearnerScopeView(PROBE_LANDSCAPE, probeScope("GK+LK")), null))
+                    .as(gkOrder.getKey()).hasMessageContaining("composition childOrder");
         }
+    }
+
+    @Test
+    @SuppressWarnings("unchecked")
+    void aDeclaredUnitKeepsTheTitleOfTheFirstProfileWhileOrdinarySectionsCombineTheirTitles(
+            @org.junit.jupiter.api.io.TempDir Path directory) throws Exception {
+        // The review's cases (3 December 2026): titles with course-profile tokens, and two ordinary titles on an ID with a
+        // profile token. A declared unit keeps the Leistungskurs title, as its finding says; an undeclared section keeps the
+        // combined title it has always had.
+        Map<String, List<String>> cases = new LinkedHashMap<>();
+        // id, Grundkurs title, Leistungskurs title, combined title of an undeclared section
+        cases.put("tokens", List.of("mechanik", "Mechanik GK", "Mechanik LK", "Mechanik GK + LK"));
+        cases.put("divergent", List.of("unit-lk", "Erstes", "Zweites", "GK + LK: Erstes / Zweites"));
+        for (var entry : cases.entrySet()) {
+            List<String> values = entry.getValue();
+            for (boolean declared : List.of(true, false)) {
+                var gk = probeView("GK", declared, probeSection(values.get(0), declared, Map.of("label", values.get(1)),
+                        probeGoal(PROBE_B), probeGoal(PROBE_A)));
+                var lk = probeView("LK", declared, probeSection(values.get(0), declared, Map.of("label", values.get(2)),
+                        probeGoal(PROBE_B), probeGoal(PROBE_A)));
+                var service = probeService(directory.resolve(entry.getKey() + "-" + declared), gk, lk);
+                var merged = service.selectExtensionsForLearnerScope(service.findLearnerScopeView(PROBE_LANDSCAPE, probeScope("GK+LK")),
+                        null).view();
+                assertThat(((List<Map<String, Object>>) merged.get("rootNodes")).getFirst().get("label")).as("%s, declared %s",
+                        entry.getKey(), declared).isEqualTo(declared ? values.get(2) : values.get(3));
+                if (declared) {
+                    assertThat(service.unitFindings().values()).flatMap(list -> list).singleElement().satisfies(finding ->
+                            assertThat(finding.detail()).isEqualTo("unit " + values.get(0)
+                                    + " differs in its declaration, labels, parent, opening or order " + KEEPS_FIRST));
+                } else {
+                    assertThat(service.unitFindings()).isEmpty();
+                }
+            }
+        }
+    }
+
+    private static final String KEEPS_FIRST = "(family, merged: the merged tree keeps those of the view merged first; an order"
+            + " conflict with an undeclared section or an implicit sibling order refuses it)";
+
+    private static Map<String, Object> pair(String unit, String after) {
+        return Map.of("unit", unit, "after", after);
+    }
+
+    @SafeVarargs
+    private static Map<String, Object> order(Map<String, Object>... pairs) {
+        return Map.of("childOrder", Map.of("after", List.of(pairs)));
     }
 
     @Test

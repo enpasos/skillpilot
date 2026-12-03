@@ -580,9 +580,11 @@ public final class CompositionViewUnits {
      * unit may then belong to that node's unit in the other view. Two views merged for one learner (equal scope
      * but the course profile) differ in none of this. Since 3 December 2026 the rule is measured, not refused: each
      * disagreement is a level 2 finding, and the declared units are compared as they were read since 1 December. Their
-     * merged tree stays loadable: it keeps the labels, declaration, parent, opening and order of the view merged first,
-     * and a declaration that only one of them states; two different extensions of a unit, or an elective placement
-     * holding goals the regular one lacks, still refuse the merged tree.
+     * merged tree stays loadable: it keeps the labels, declaration, parent and opening of the view merged first, its
+     * order where two declared sibling units are ordered against each other, and a declaration that only one of them
+     * states. Two different extensions of a unit, an elective placement holding goals the regular one lacks, an order
+     * conflict with an undeclared section at either end, and an implicit sibling order beside an explicit one still
+     * refuse the merged tree; an order conflict among undeclared sections alone is no finding and refuses it as before.
      */
     public static List<Finding> validateFamily(Collection<Map<String, Object>> views, String family, Map<String, List<String>> contains) {
         List<Finding> findings = new ArrayList<>();
@@ -615,8 +617,11 @@ public final class CompositionViewUnits {
         boolean merged = mergeKey(a) != null && mergeKey(a).equals(mergeKey(b));
         Set<String> nodesA = structureIds(a), nodesB = structureIds(b);
         // Two views merged for one learner stay loadable (3 December 2026): the merged tree keeps the labels, declaration
-        // and order of the view merged first, and a declaration that only one view states.
-        String keeps = merged ? " (family, merged: the merged tree keeps those of the view merged first)" : " (family)";
+        // and order of declared sibling units of the view merged first, and a declaration that only one view states. An
+        // order conflict with an undeclared section at either end, or an implicit sibling order beside an explicit one,
+        // still refuses the merged view.
+        String keeps = merged ? " (family, merged: the merged tree keeps those of the view merged first; an order conflict"
+                + " with an undeclared section or an implicit sibling order refuses it)" : " (family)";
         String declares = " is declared in one of two views merged for one learner (family, merged: the merged tree declares it)";
         for (var entry : unitsA.entrySet()) {
             Unit other = unitsB.get(entry.getKey());

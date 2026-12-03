@@ -919,12 +919,14 @@ public final class CourseProfileCompositionViewMerger {
         }
 
         List<String> labels = sources.stream().map(source -> text(source.get("label"))).toList();
-        if (!allEqual(labels)) {
+        // A declared learning unit keeps the title of the first profile (merged is its copy), as the family finding says;
+        // the combined titles of profile tokens and divergent labels stay a rule of undeclared sections only.
+        if (!allEqual(labels) && !unit) {
             if (allProfileEquivalentLabels(labels)) {
                 merged.put("label", combinedLabel(labels.getFirst()));
             } else if (allProfileEquivalentIds(ids) && allChildrenContentEquivalent(sources)) {
                 merged.put("label", combinedDivergentLabel(labels));
-            } else if (!unit) {
+            } else {
                 throw conflict(sources.getFirst());
             }
         }
@@ -1030,10 +1032,15 @@ public final class CourseProfileCompositionViewMerger {
     private static void mergeChildOrders(Map<String, Object> merged,
             List<Map<String, Object>> sources, Map<String, String> aliases) {
         if (sources.stream().noneMatch(source -> source.containsKey("childOrder"))) return;
-        // The order of declared learning units is an authored fact of a profile (3 December 2026): where the profiles
-        // order them differently, the order of the first profile in the merge order applies, and a later profile adds
-        // only the pairs that agree with it. The load measures the difference as a level 2 finding (family, merged).
-        boolean units = nodeMaps(merged.get("children")).stream().anyMatch(CourseProfileCompositionViewMerger::declaresUnit);
+        // The order of two declared learning units is an authored fact of a profile (3 December 2026): where a later
+        // profile orders two declared sibling units against the order so far, its pair yields and the first profile's
+        // order applies. That pair is a proven unit conflict, which the load measures as a level 2 finding (family,
+        // merged). Every other order conflict, one with an undeclared sibling at either end or an implicit sibling order
+        // beside an explicit one, fails closed as before, whatever the other siblings declare.
+        Set<String> declared = new HashSet<>();
+        for (Map<String, Object> child : nodeMaps(merged.get("children"))) {
+            if (declaresUnit(child)) declared.add(text(child.get("id")));
+        }
         Map<String, Set<String>> combined = new LinkedHashMap<>();
         aliases.values().forEach(id -> combined.putIfAbsent(id, new LinkedHashSet<>()));
         for (Map<String, Object> source : sources) {
@@ -1044,11 +1051,7 @@ public final class CourseProfileCompositionViewMerger {
             if (!source.containsKey("childOrder")) {
                 // Zero or one structural child has no implicit adjacency. A
                 // larger legacy source cannot silently lose its ordering.
-                if (children.size() > 1) {
-                    if (!units) throw new IllegalStateException("Conflicting explicit and implicit composition childOrder");
-                    // Among declared units the first profile's sibling order applies; a later one yields to its pairs.
-                    if (source == sources.getFirst()) return;
-                }
+                if (children.size() > 1) throw new IllegalStateException("Conflicting explicit and implicit composition childOrder");
                 continue;
             }
             Map<String, Set<String>> order = readChildOrder(source.get("childOrder"), children);
@@ -1057,8 +1060,7 @@ public final class CourseProfileCompositionViewMerger {
                 if (unit == null || before == null || unit.equals(before)) {
                     throw new IllegalStateException("Invalid merged composition childOrder endpoint");
                 }
-                // Among declared units a pair that would close a cycle with the earlier profiles' order is dropped.
-                if (units && orderAncestors(combined, before).contains(unit)) continue;
+                if (declared.contains(unit) && declared.contains(before) && orderAncestors(combined, before).contains(unit)) continue;
                 combined.get(unit).add(before);
             }
         }
