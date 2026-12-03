@@ -119,6 +119,32 @@ course that comes through a view in `app/src/utils/learningUnitHierarchy.ts`,
 and the backend code that checked rules 2 and 4 as load errors (a view is no
 longer refused for them).
 
+## Product decision of 3 December 2026: three more subjects, and progress with an ETA is measured
+
+On **3 December 2026** the Product Owner decided two things on the way to the
+new form (the level of the linear algebra course).
+
+- **Subjects.** After Mathematics and Physics, in Hesse and then in all Länder
+  with the canonical form, **Chemistry, Biology and Economics**
+  (Wirtschaftswissenschaften) follow. Economics is new against the strategy of
+  27 November, which kept it without new work; the order of the strategy stays.
+- **A local dashboard instead of estimates in days.** It shows the tasks, ticks
+  them off and estimates their end from progress per time.
+  `python3 scripts/progress_dashboard.py` serves it at
+  `http://127.0.0.1:8770`, and the locally started application lists it in its
+  Workbench (`/workbench`): the dev server serves the same page at
+  `/__progress-dashboard/` and starts the measurement itself. Every number is counted in the files of a commit of
+  `main`, also for the past commits; nothing is entered or ticked by hand.
+  Order and scope of the work are in
+  `scripts/config/progress-dashboard-plan.json`, in the three phases he set
+  the same day: the conversion to units for all subjects and Länder, the worst
+  blunders, the level of the linear algebra course. Phase 1 ends with one
+  package for all views and has no pace. Phase 2 gets its pace only from what
+  moves after phase 1 is finished, because earlier movement in its counts was a
+  side effect of other work. A kind of work without measured progress has no
+  ETA. Human acceptance is not counted. The dashboard is a report: it blocks
+  nothing and proves no quality level.
+
 ## Product decision of 3 December 2026: the learning focus replaces exam preparation
 
 On **3 December 2026** the Product Owner replaced the "preparation for an
@@ -1643,7 +1669,11 @@ outside every unit with goals, family differences and merged views that
 disagree are level 2 findings; no opening, `LU-R1`, no English label, no
 promise and `LU-R3` are level 3. Family findings compare only facts both
 views carry, and only a Grundkurs and a Leistungskurs view of one Land and
-duration are merged (a stored GK+LK view is no merge partner). The projection
+duration are merged (a stored GK+LK view is no merge partner), the
+Leistungskurs first as the backend does
+(`CompositionViewService.matchCourseProfileScope`): a section the two views
+place under different parents keeps the parent of the Leistungskurs, and the
+difference is a level 2 family finding. The projection
 is `projectViewLearningUnits` (`app/src/utils/compositionViewUnits.ts`); the
 scripts read it through `app/scripts/lib/viewLearningUnits.ts`, and
 `app/scripts/lib/viewUnitFindingsReport.ts` writes the report

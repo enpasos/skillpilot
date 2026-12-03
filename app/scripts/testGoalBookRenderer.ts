@@ -1106,6 +1106,8 @@ const runChromiumSmoke = async (required: boolean) => {
         },
       }, {
         ...model.pages[1],
+        // A final-line radical tests the description box in the real Chromium writers.
+        description: 'Die lernende Person kann die Funktion $f(x)=\\sqrt{x}$ ableiten.',
         requires: mathModel.pages[1].requires,
       }],
     } as GoalBookModel

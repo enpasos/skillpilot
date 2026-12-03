@@ -1,0 +1,220 @@
+#!/usr/bin/env python3
+# SPDX-License-Identifier: Apache-2.0
+"""Tests for the counting rules, the pace and the ETA of scripts/progress_dashboard.py."""
+
+from datetime import datetime
+import json
+import unittest
+
+import progress_dashboard as dashboard
+
+DAY = dashboard.DAY
+
+
+def at(day, hour=12):
+    return datetime(2026, 12, day, hour, tzinfo=dashboard.BERLIN).timestamp()
+
+
+def catalog(**kinds):
+    goals = {}
+    for goal_id, kind in kinds.items():
+        goals[goal_id] = {"id": goal_id, "contains": [], "requires": []}
+        if kind == "opening":
+            goals[goal_id]["semanticKind"] = "orientation"
+        if isinstance(kind, list):
+            goals[goal_id]["examData"] = {"coveredGoalIds": kind}
+    return goals
+
+
+def structure(name, *children, **fields):
+    return {"kind": "structure", "id": name, "label": name.upper(), "children": list(children), **fields}
+
+
+def entries(*goal_ids, **fields):
+    return [{"kind": "goalEntry", "goalId": goal_id, **fields} for goal_id in goal_ids]
+
+
+def count(goals, *roots, profile=None, live=False):
+    sections = dashboard.sections_of({"rootNodes": list(roots), "scope": {"courseProfile": profile}}, goals)
+    return dashboard.unit_counter(sections, goals, live)([s for s in sections if s.parent is None]), sections
+
+
+class Files:
+    """Stands in for the files of a commit and for the reader of their contents."""
+
+    def __init__(self):
+        self.files, self.documents = {}, {}
+
+    def add(self, path, document):
+        self.files[path], self.documents[path] = path, document
+
+    def json(self, blob):
+        return self.documents[blob]
+
+
+class Counting(unittest.TestCase):
+    def test_a_section_with_a_target_below_is_a_unit_once_the_rule_is_there(self):
+        goals = catalog(g1="goal", g2="goal", t1=["g1"])
+        roots = structure("root", structure("a", *entries("g1"), learningUnit={"revision": 1}), structure("b", *entries("g2")),
+                          structure("exercises", *entries("t1")), structure("empty"))
+        self.assertEqual(count(goals, roots)[0]["sections"], [1, 4])  # only the declared one; the empty one is none
+        self.assertEqual(count(goals, roots, live=True)[0]["sections"], [4, 4])
+
+    def test_the_blunders_of_phase_two(self):
+        ids = [f"g{i}" for i in range(11)]
+        goals = catalog(**{goal_id: "goal" for goal_id in ids}, t1=["g0"], t2=["g9"])
+        roots = structure("root", structure("big", *entries(*ids[:9], "t1")), structure("c", *entries("g9")),
+                          structure("d", *entries("g10")), structure("exercises", *entries("t2")))
+        counts, _ = count(goals, roots)
+        self.assertEqual(counts["tasked"], [1, 3])  # only `big` holds a task of its own
+        self.assertEqual(counts["sized"], [2, 3])  # `big` has nine goals
+        self.assertEqual(counts["placed"], [1, 2])  # t2 lies in a section without goals
+        self.assertEqual(counts["ordered"], [1, 1])
+        goals["g9"]["requires"] = ["g10"]
+        roots["childOrder"] = {"after": [{"unit": "d", "after": "c"}]}  # the authored step contradicts the requirement
+        self.assertEqual(count(goals, roots)[0]["ordered"], [0, 1])
+
+    def test_openings_labels_and_promises_are_counted_per_unit(self):
+        goals = catalog(o1="opening", g1="goal", g2="goal")
+        counts, _ = count(goals, structure("root", structure("a", *entries("o1", "g1"), labelEn="A", learningUnit={"promise": "p"}),
+                                           structure("b", *entries("g2"))))
+        self.assertEqual(counts["openings"], [1, 2])
+        self.assertEqual(counts["labels"], [1, 3])
+        self.assertEqual(counts["promises"], [1, 3])
+
+    def test_a_subject_counts_its_views_by_the_rule_and_one_place_in_the_land(self):
+        store, goals = Files(), catalog(g1="goal", g2="goal")
+        store.add(dashboard.GYMNASIUM + "canonical/DE_DEU_S_GYM_CANONICAL_X.de.json", {"landscapeId": "x", "goals": list(goals.values())})
+        for name, second in (("one", "b"), ("two", "c")):
+            store.add(dashboard.GYMNASIUM + f"composition-views/x/{name}.view.json", {
+                "scope": {"jurisdiction": "DE-BY", "stage": "SekII"},
+                "rootNodes": [structure("root", structure("a", *entries("g1")), structure(second, *entries("g2")))]})
+        config = {"catalog": "X", "views": "x", "ledger": "x", "mapping": []}
+        before = dashboard.measure_subject(config, store.files, store, "rule.md")
+        self.assertEqual(before["views/all"], {"views": [0, 2], "sections": [0, 6]})
+        store.add("rule.md", None)
+        after = dashboard.measure_subject(config, store.files, store, "rule.md")
+        self.assertEqual(after["views/all"], {"views": [2, 2], "sections": [6, 6]})
+        self.assertEqual(after["DE-BY/all"]["family"], [1, 2])  # g2 lies in `b` in one view and in `c` in the other
+        store.documents[dashboard.GYMNASIUM + "composition-views/x/two.view.json"]["rootNodes"][0]["children"].append(
+            structure("twice", *entries("g1")))
+        again = dashboard.measure_subject(config, store.files, store, "rule.md")
+        self.assertEqual(again["views/all"], {"views": [1, 2], "sections": [3, 7]})  # a target with two places converts nothing
+
+    def test_a_closing_task_counts_only_inside_its_unit_or_the_one_above(self):
+        goals = catalog(g1="goal", g2="goal", g3="goal", near=["g1"], above=["g2"], far=["g3"])
+        counts, _ = count(goals, structure("root", structure("part", structure("a", *entries("g1", "near")),
+                                                             structure("b", *entries("g2")), *entries("above")),
+                                           structure("other", *entries("g3")), structure("exercises", *entries("far"))))
+        self.assertEqual(counts["closing"], [2, 3])
+
+    def test_preparations_and_goals_of_the_other_course_are_no_targets(self):
+        goals = catalog(g1="goal", g2="goal", g3="goal")
+        goals["g2"]["tags"] = ["LK"]
+        _, sections = count(goals, structure("root", *entries("g1", "g2"), *entries("g3", projectionRole="prerequisiteOnly")),
+                            profile="GK")
+        self.assertEqual(sections[0].own, {"g1"})
+
+    def test_parts_are_the_sections_below_the_last_common_one(self):
+        goals = catalog(**{f"g{i}": "goal" for i in range(10)})
+        _, sections = count(goals, structure("subject", structure("stage", structure("q1", *entries("g0", "g1", "g2", "g3")),
+                                                                  structure("q2", *entries("g4", "g5", "g6", "g7", "g8"))),
+                                             structure("single", *entries("g9"))))
+        self.assertEqual([part.id for part in dashboard.parts_of(sections, goals)], ["q1", "q2"])
+
+
+class PaceAndEta(unittest.TestCase):
+    def log(self, *steps):
+        """One course of two tasks; each step is (time, done of a, done of b, openings)."""
+        return [{"time": when, "counts": {"physik": {
+            "catalog/all": {}, "x/a": {"units": [a, 20]}, "x/b": {"units": [b, 20]}, "y/all": {"units": [0, 10]}}}}
+            for when, a, b in steps]
+
+    def plan(self, **second):
+        def task(scope):
+            return {"id": scope, "label": scope, "subject": "physik", "scopes": [scope], "kinds": ["units"]}
+        return {"subjects": {"physik": {}}, "goalKinds": [], "kinds": {"units": {}},
+                "phases": [{"id": "one", "label": "One", "tasks": [task("x/a"), task("x/b")]},
+                           {"id": "two", "label": "Two", "tasks": [task("y/all")], **second}]}
+
+    def test_pace_counts_working_days_and_pauses(self):
+        points = [(at(1), 0, 99), (at(2), 8, 99), (at(3), 12, 99)]
+        rate = dashboard.pace([points], at(6, 0))
+        self.assertEqual(rate["early"], 6)  # 12 items on 2 and 3 December
+        self.assertAlmostEqual(rate["late"], 12 / 4.25)  # 2 December until the first hours of 6 December
+
+    def test_a_side_effect_is_no_pace(self):
+        self.assertIsNone(dashboard.pace([[(at(1), 0, 99), (at(2), 50, 99)]], at(3)))  # one day only
+        self.assertIsNone(dashboard.pace([[(at(1), 0, 99), (at(2), 3, 99), (at(3), 6, 99)]], at(3)))  # few items
+
+    def test_open_work_queues_in_the_order_of_the_plan(self):
+        log = self.log((at(1), 0, 0), (at(2), 5, 0), (at(3), 10, 0))
+        now = at(4, 0)
+        (one, two), rates = dashboard.forecast(log, self.plan(), now)
+        self.assertEqual(rates["units"]["early"], 5)
+        self.assertEqual([task["days"]["early"] for task in one["tasks"]], [2, 6])
+        self.assertAlmostEqual(one["eta"]["early"], now + 6 * DAY)
+        self.assertAlmostEqual(two["eta"]["early"], now + 8 * DAY)  # it starts when the first phase is finished
+
+    def test_a_phase_that_ends_with_one_package_holds_nothing_up(self):
+        log = self.log((at(1), 0, 0), (at(2), 5, 0), (at(3), 10, 0))
+        for entry in log:
+            entry["counts"]["physik"]["views/all"] = {"views": [0, 3]}
+        plan, now = self.plan(), at(4, 0)
+        plan["kinds"]["views"] = {}
+        plan["phases"].insert(0, {"id": "zero", "label": "Zero", "atOnce": True, "tasks": [
+            {"id": "z", "label": "z", "subject": "physik", "scopes": ["views/all"], "kinds": ["views"]}]})
+        zero, one, _ = dashboard.forecast(log, plan, now)[0]
+        self.assertIsNone(zero["eta"])
+        self.assertTrue(zero["atOnce"] and zero["tasks"][0]["rows"][0]["atOnce"])
+        self.assertAlmostEqual(one["eta"]["early"], now + 6 * DAY)  # forecast from today, not after the package
+
+    def test_a_phase_with_its_own_pace_counts_only_what_moved_after_it_began(self):
+        def entry(when, first, second):
+            return {"time": when, "counts": {"physik": {"x/a": {"units": [first, 10]}, "y/all": {"other": [second, 100]}}}}
+
+        def task(scope, kind):
+            return {"id": scope, "label": scope, "subject": "physik", "scopes": [scope], "kinds": [kind]}
+        plan = {"subjects": {"physik": {}}, "goalKinds": [], "kinds": {"units": {}, "other": {}}, "phases": [
+            {"id": "one", "label": "One", "tasks": [task("x/a", "units")]},
+            {"id": "two", "label": "Two", "ownPace": True, "tasks": [task("y/all", "other")]}]}
+        early = [entry(at(1), 0, 0), entry(at(2), 5, 20), entry(at(3), 8, 40)]
+        two = dashboard.forecast(early, plan, at(4, 0))[0][1]  # the first phase is open: 40 items were a side effect
+        self.assertIsNone(two["days"])
+        self.assertEqual(two["unknown"], ["other"])
+        late = [*early, entry(at(4), 10, 40), entry(at(5), 10, 50), entry(at(6), 10, 60)]
+        two = dashboard.forecast(late, plan, at(7, 0))[0][1]  # begun on 4 December, 20 items on the two days after
+        self.assertEqual(two["days"]["early"], 4)
+
+    def test_a_scope_pattern_takes_every_land_but_the_excepted_one(self):
+        log = [{"time": at(1), "counts": {"physik": dict.fromkeys(
+            ("DE-HE/all", "DE-BY/all", "DE/all", "DE-HE/SekII", "DE-HE/SekII/all", "catalog/all"), {})}}]
+        plan = {"phases": [{"id": "p", "label": "P", "tasks": [{
+            "id": "t", "label": "T", "subject": "physik", "scopes": ["DE*/all"], "except": ["DE-HE/all"], "kinds": []}]}]}
+        self.assertEqual(dashboard.expand(log, plan)[0]["tasks"][0]["scopes"], ["DE-BY/all", "DE/all"])
+
+    def test_finished_work_is_ticked_off(self):
+        log = self.log((at(1), 0, 0), (at(2), 10, 10), (at(3), 20, 20))
+        one = dashboard.forecast(log, self.plan(), at(4))[0][0]
+        self.assertTrue(one["finished"])
+        self.assertEqual(one["share"], 1)
+
+    def test_open_counts_get_the_largest_open_number_as_total(self):
+        self.assertEqual(dashboard.with_baselines([(1, -4, 0), (2, -7, 0), (3, 0, 0)]), [(1, 3, 7), (2, 0, 7), (3, 7, 7)])
+
+
+class Plan(unittest.TestCase):
+    def test_the_plan_names_only_known_subjects_and_kinds(self):
+        plan = json.loads(dashboard.PLAN.read_text(encoding="utf-8"))
+        tasks = [task for phase in plan["phases"] for task in phase["tasks"]]
+        self.assertEqual(len({task["id"] for task in tasks}), len(tasks))
+        for task in tasks:
+            self.assertIn(task["subject"], plan["subjects"])
+            self.assertLessEqual(set(task["kinds"]), set(plan["kinds"]))
+        page = dashboard.PAGE.read_text(encoding="utf-8")
+        self.assertIn("/*DATA*/null", page)
+        self.assertIn("fetch('data.json'", page)  # relative: the application serves the page below its own address
+
+
+if __name__ == "__main__":
+    unittest.main()

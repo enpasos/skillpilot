@@ -51,6 +51,9 @@ const SOURCE_GOAL_MEMBERSHIP_REGISTRY_PATH = path.resolve(CURRICULA_ROOT, 'DE', 
 const SOURCE_GOAL_CLOSURE_REGISTRY_PATH = path.resolve(CURRICULA_ROOT, 'DE', 'Gymnasium', 'provenance', 'source-goal-closure-registry.json')
 const QUALITY_STATUS_ROOT = path.resolve(REPO_ROOT, 'docs', 'qa-ci', 'status')
 const QUALITY_STATUS_PATH = path.resolve(REPO_ROOT, 'docs', 'qa-ci', 'status', 'curriculum-quality-status.json')
+const PROGRESS_DASHBOARD_SCRIPT_PATH = path.resolve(REPO_ROOT, 'scripts', 'progress_dashboard.py')
+const PROGRESS_DASHBOARD_PAGE_PATH = path.resolve(REPO_ROOT, 'scripts', 'config', 'progress-dashboard.html')
+const PROGRESS_DASHBOARD_REFRESH_MS = 5 * 60 * 1000
 const PUBLIC_DATA_ROOT = path.resolve(APP_ROOT, 'public', 'data')
 const execFileAsync = promisify(execFile)
 
@@ -2124,6 +2127,39 @@ const sendText = (res: ServerResponse, statusCode: number, body: string, content
   res.end(body)
 }
 
+// The progress dashboard is measured by its own script (scripts/progress_dashboard.py --json). The dev server
+// starts one measurement at a time, at most every five minutes, and answers with the last one meanwhile.
+const progressDashboard: { answer: { data: unknown; error: string | null }; measuredAt: number; running: boolean } = {
+  answer: { data: null, error: null },
+  measuredAt: 0,
+  running: false,
+}
+
+const progressDashboardAnswer = (): { data: unknown; error: string | null } => {
+  if (!progressDashboard.running && Date.now() - progressDashboard.measuredAt > PROGRESS_DASHBOARD_REFRESH_MS) {
+    progressDashboard.running = true
+    execFile(
+      'python3',
+      ['-B', PROGRESS_DASHBOARD_SCRIPT_PATH, '--json'],
+      { cwd: REPO_ROOT, maxBuffer: 64 * 1024 * 1024, timeout: 10 * 60 * 1000 },
+      (error, stdout, stderr) => {
+        progressDashboard.running = false
+        progressDashboard.measuredAt = Date.now()
+        try {
+          if (error) throw new Error(String(stderr).trim().split('\n').at(-1) || error.message)
+          progressDashboard.answer = JSON.parse(String(stdout))
+        } catch (failure) {
+          progressDashboard.answer = {
+            data: progressDashboard.answer.data,
+            error: failure instanceof Error ? failure.message : String(failure),
+          }
+        }
+      },
+    )
+  }
+  return progressDashboard.answer
+}
+
 type SkillpilotBuildVersion = {
   app: 'skillpilot'
   buildId: string
@@ -2293,6 +2329,7 @@ const deckEditorDevPlugin = (useLocalApiProxy: boolean) => ({
         && !requestUrl.pathname.startsWith('/__semantic-atomicity-review')
         && !requestUrl.pathname.startsWith('/__goal-visualization-qa')
         && !requestUrl.pathname.startsWith('/__quality-dashboard')
+        && !requestUrl.pathname.startsWith('/__progress-dashboard')
         && !requestUrl.pathname.startsWith('/__curriculum-mapping-workbench')
         && !requestUrl.pathname.startsWith('/__authoring')
         // A configured local backend owns composition matching, including merged course views.
@@ -2303,6 +2340,26 @@ const deckEditorDevPlugin = (useLocalApiProxy: boolean) => ({
       }
 
       void (async () => {
+        if (requestUrl.pathname.startsWith('/__progress-dashboard')) {
+          if (req.method !== 'GET') {
+            sendJson(res, 405, { error: 'Method not allowed' })
+            return
+          }
+          res.setHeader('Cache-Control', 'no-store')
+          if (requestUrl.pathname === '/__progress-dashboard/data.json') {
+            sendJson(res, 200, progressDashboardAnswer())
+          } else if (requestUrl.pathname === '/__progress-dashboard/') {
+            sendText(res, 200, await fs.readFile(PROGRESS_DASHBOARD_PAGE_PATH, 'utf8'), 'text/html; charset=utf-8')
+          } else if (requestUrl.pathname === '/__progress-dashboard') {
+            res.statusCode = 302  // the page asks for its data relative to its own address
+            res.setHeader('Location', '/__progress-dashboard/')
+            res.end()
+          } else {
+            sendJson(res, 404, { error: 'Not found' })
+          }
+          return
+        }
+
         if (requestUrl.pathname === '/__quality-dashboard/status') {
           if (req.method !== 'GET') {
             sendJson(res, 405, { error: 'Method not allowed' })
