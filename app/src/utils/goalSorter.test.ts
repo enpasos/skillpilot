@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import type { UiGoal } from '../goalTypes'
-import { sortGoalsTopologically } from './goalSorter'
+import { MOVED_TASK_ORDER_KEY, sortGoalsTopologically } from './goalSorter'
 import type { LearningMapFixture, MapPracticeMaterial } from '../components/learningUnitMap/types'
 import { getLearningScopeRelations } from '../components/learningUnitMap/scopeRelations'
 import { placeUnitLearningResources, unitResourcePlacements } from '../components/learningUnitMap/unitLearningMaterialActions'
@@ -34,6 +34,18 @@ assert.deepEqual(order([
   goal('why', 'Warum Physik?'),
   goal('pinned', 'Zuletzt im Alphabet', { tags: ['order:1'] }),
 ]), ['pinned', 'why', 'tutorial', 'cards', 'exercise'])
+
+// A task moved into a unit by the rule "a task belongs to the unit of what it examines" comes after every other child,
+// before any other order key, the moved tasks in their marked (authored) order; a sibling prerequisite still comes first.
+assert.deepEqual(order([
+  goal('moved-second', 'A zweite verschobene Aufgabe', { nodeKind: 'exam', extendedData: { [MOVED_TASK_ORDER_KEY]: 1 } }),
+  goal('moved-first', 'B erste verschobene Aufgabe', { nodeKind: 'exam', extendedData: { [MOVED_TASK_ORDER_KEY]: 0, treeOrder: 0 } }),
+  goal('cards', 'Begriffe', { nodeKind: 'memory' }),
+  goal('own-task', 'Eigene Aufgabe', { nodeKind: 'exam' }),
+  goal('tutorial', 'Zusammenhang'),
+  goal('pinned', 'Zuletzt im Alphabet', { extendedData: { treeOrder: 5 } }),
+  goal('after-moved', 'Folgt einer verschobenen Aufgabe', { requires: ['moved-first'] }),
+]), ['pinned', 'tutorial', 'cards', 'own-task', 'moved-first', 'after-moved', 'moved-second'])
 
 // The authored course of any unit orders the visible steps even when a
 // manually positioned assessment, an alphabetical tie or a filtered step intervenes.

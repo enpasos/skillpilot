@@ -398,6 +398,26 @@ Mathematics batch M04. Removable, not removed: `PROVISIONAL_STAGE_PLAN_UNITS`,
 the Hesse compatibility records, the refusal of a viewed course. See the
 decision at the top of `AGENTS.md` and §2.4.
 
+**A task belongs to the unit of what it examines (3 December 2026, decided by
+Claude under the Product Owner's blanket approval and reported to him).** A
+task examines the ordinary and orientation goals among its direct atomic
+requires that are regular targets of a unit in the learner's tree
+(preparations, memory goals and other tasks do not count). It stays when its
+section holds such a goal; otherwise its unit is the lowest section holding
+every examined goal: above the task's section the task stays and closes that
+unit ("Abiturprüfung"), otherwise it moves to the end of that unit in authored
+order. A unit a learning material binds (Hessian E.1 to E.3) takes no moved
+task, so no E.1 task moves. A task that examines nothing or has no common
+section stays (level 2 `taskOutsideUnits`); a section left without goals
+leaves the learner's tree. The rule (`app/src/utils/taskUnitPlacement.ts`) runs
+on the learner's tree after merge, extension choice and every projection step:
+Cockpit tree, map and focus picker (`useAppCore`), `projectSourceViewUnits`
+and the validator's merged pairs; it changes only the parent and order of
+moved tasks and the removed sections. Trainer, goal books, exports, packages
+and `validate:composition-views` keep the authored view. The fixture is
+`contracts/composition-view/v1.4/examples/task-units`; the findings report has
+schema version 2. See the decision at the top of `AGENTS.md`.
+
 **Course units on their catalog cluster (Product Owner, 1 December 2026).**
 A course unit is declared on its catalog cluster by a `learningUnit` object
 (`promise`, `promiseEn`, `revision`, optional `after` with sibling goal IDs),

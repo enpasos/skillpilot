@@ -19,10 +19,17 @@
  * malformed declaration, a false coverage statement) is an error; 2 blunders and 3 course level are
  * measured, never a reason to refuse a view. Across the views of a subject and Land, family (rule 4,
  * `compareViewUnitFamily`) is a level 2 finding.
+ *
+ * The projection reads the tree it is given. The learner's tree has gone through the rule that a task belongs to
+ * the unit of what it examines (`taskUnitPlacement.ts`, 3 December 2026): a moved task is an own goal of its unit,
+ * a task that closes the unit above stays in its labelled group and is named in that unit's `closingTaskIds`, and
+ * a section left without goals is no unit. Where the projection was read through the rule, `taskPlacement` holds
+ * its decisions.
  */
 import { openingCandidate, type AuthoredChild, type ViewLearningUnitDeclaration, type LearningUnitCoverageStatement } from './authoring/compositionViewLearningUnits'
 import { compositionSiblingOrder } from './unitStudyOrder'
 import type { UiGoal } from '../goalTypes'
+import type { TaskUnitPlacement } from './taskUnitPlacement'
 
 export type ViewUnitRule = 'declaration' | 'connected' | 'opening' | 'onePlace' | 'coverage' | 'family' | 'noEnglishLabel' | 'noPromise'
 
@@ -79,6 +86,8 @@ export interface ProjectedViewUnit {
   extensionId?: string
   /** Its preparation places (prerequisite-only acquisition places under it and under no deeper section). */
   preparationGoalIds: string[]
+  /** The tasks of a labelled group below the unit that close it (the rule of 3 December 2026), where it has any. */
+  closingTaskIds?: string[]
 }
 
 export interface ViewUnitProjection {
@@ -101,6 +110,8 @@ export interface ViewUnitProjection {
   /** The catalog clusters between every atomic target and its nearest section, outermost first (goal ids). */
   targetClusterIds: Record<string, string[]>
   findings: ViewUnitFinding[]
+  /** The decisions of the rule that a task belongs to the unit of what it examines, where the projection reads the learner's tree. */
+  taskPlacement?: TaskUnitPlacement
 }
 
 type TreeGoal = Pick<UiGoal, 'id' | 'title' | 'tags' | 'extendedData'> & Partial<Pick<UiGoal, 'type' | 'semanticKind' | 'landscapeId'>>

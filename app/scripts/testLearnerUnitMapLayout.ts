@@ -13,6 +13,7 @@ import { prepareLandscapeEntries, type LandscapeEntry } from '../src/hooks/useLa
 import { applyCompositionViewProjection } from '../src/utils/compositionViewRuntime'
 import { collapseLearnerSubjectRoots, normalizeLearnerProjectedEntries } from '../src/utils/learnerTreeProjection'
 import { buildDirectChildrenMap } from '../src/utils/treeProjectionRuntime'
+import { applyTaskUnitPlacement } from '../src/utils/taskUnitPlacement'
 
 // The bundled Node engine uses an in-process fake worker, as in the app's layout core test.
 const elk = new Elk()
@@ -235,8 +236,9 @@ const assertSeparateArrows = (layout: LearningScopeLayout, label: string) => {
 const read = async (path: string) => JSON.parse(await readFile(fileURLToPath(new URL(`../../curricula/DE/Gymnasium/${path}`, import.meta.url)), 'utf8'))
 const source = prepareLandscapeEntries(await Promise.all(['MATHEMATIK', 'PHYSIK'].map(subject => read(`canonical/DE_DEU_S_GYM_CANONICAL_${subject}.de.json`))))
 const views = [await read('composition-views/mathematik/de-by-gk.view.json'), await read('composition-views/physik/de-by-gk.view.json')]
-const projected = views.reduce<LandscapeEntry[]>((entries, view) => applyCompositionViewProjection(entries, view), source)
-  .map(entry => normalizeLearnerProjectedEntries([entry])[0] ?? entry)
+// The Cockpit's learner tree: after the rule that a task belongs to the unit of what it examines (3 December 2026).
+const projected = applyTaskUnitPlacement(views.reduce<LandscapeEntry[]>((entries, view) => applyCompositionViewProjection(entries, view), source)
+  .map(entry => normalizeLearnerProjectedEntries([entry])[0] ?? entry), { canonicalGoals: source.flatMap(entry => entry.goals) })
 const goalIndexAll = new Map(projected.flatMap(entry => entry.goals).map(goal => [goal.id, goal]))
 const { childrenByParent: visibleChildrenByParent } = collapseLearnerSubjectRoots(goalIndexAll, buildDirectChildrenMap(goalIndexAll))
 const rootGoals = [...goalIndexAll.values()].filter(goal => goal.tags?.includes('root'))

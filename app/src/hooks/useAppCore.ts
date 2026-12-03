@@ -15,6 +15,7 @@ import { applyGoalPlacementProjection } from '../utils/goalPlacementProjection'
 import { getDisplayFiltersForLandscapeSelection } from '../utils/landscapeFilterOptions'
 import { normalizeTrainerLandscapeId } from '../utils/trainerLandscapeContext'
 import { normalizeLearnerProjectedEntries } from '../utils/learnerTreeProjection'
+import { applyTaskUnitPlacement } from '../utils/taskUnitPlacement'
 import { CANONICAL_GYMNASIUM_ROOT_ID, isRepositoryGymnasiumFramework } from '../utils/curriculumDisplay'
 import { getGoalNavigationSearch, getStoredLandscapeIdForRole, normalizeLearnerLandscapeId } from '../utils/learnerProfile'
 import {
@@ -728,11 +729,13 @@ export function useAppCore({
     }
 
     const routeProjectedEntries = applyMatchedCompositionRouteGoalProjection(compositionProjectedEntries, goalId)
-    return applyPersonalCurriculumProjection(
+    // A task belongs to the unit of what it examines (rule of 3 December 2026): the last step of the learner's tree,
+    // shared by the goal tree, the learner map and the focus picker. The trainer above keeps the authored view.
+    return applyTaskUnitPlacement(applyPersonalCurriculumProjection(
       normalizeLearnerProjectedEntries(routeProjectedEntries),
       graphSourceLandscapeEntries,
       language,
-    )
+    ), { canonicalGoals: graphSourceLandscapeEntries.flatMap((entry) => entry.goals) })
   }, [
     activeFilter,
     effectiveMatchedCompositionViewsByLandscapeId,

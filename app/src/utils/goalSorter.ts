@@ -18,6 +18,19 @@ const DEFAULT_LOCALE = 'de-DE'
 
 type SoftMatrix = Map<string, Map<string, number>>
 
+/**
+ * The mark of a task that the rule "a task belongs to the unit of what it examines" moved into a unit
+ * (`app/src/utils/taskUnitPlacement.ts`): its place among the tasks moved into that unit, in their authored order. Such
+ * a task comes after every other child of the unit, before any other order key; only a prerequisite among the
+ * siblings still comes first.
+ */
+export const MOVED_TASK_ORDER_KEY = 'movedTaskOrder'
+
+const getMovedTaskOrder = (goal: UiGoal): number | undefined => {
+  const value = (goal.extendedData as Record<string, unknown> | undefined)?.[MOVED_TASK_ORDER_KEY]
+  return typeof value === 'number' && Number.isFinite(value) ? value : undefined
+}
+
 const MANUAL_ORDER_TAG_PREFIX = 'order:'
 const MANUAL_ORDER_KEYS = ['treeOrder', 'sortOrder', 'displayOrder', 'order', 'position']
 const WHY_TITLE_PREFIXES = ['warum', 'why']
@@ -226,6 +239,7 @@ export function sortGoalsTopologically(goals: UiGoal[], options: GoalSortOptions
   const siblingIds = new Set(goals.map((goal) => goal.id))
   const goalById = new Map(goals.map((goal) => [goal.id, goal]))
   const manualOrderById = new Map(goals.map((goal) => [goal.id, getManualOrder(goal)]))
+  const movedTaskOrderById = new Map(goals.map((goal) => [goal.id, getMovedTaskOrder(goal)]))
   const learningFlowBucketById = new Map(goals.map((goal) => [goal.id, getLearningFlowBucket(goal)]))
   const phaseRankById = new Map(goals.map((goal) => [goal.id, getPhaseRank(goal.phase)]))
 
@@ -293,6 +307,11 @@ export function sortGoalsTopologically(goals: UiGoal[], options: GoalSortOptions
   )
 
   const compareConfiguredOrder = (aId: string, bId: string) => {
+    const aMoved = movedTaskOrderById.get(aId)
+    const bMoved = movedTaskOrderById.get(bId)
+    if ((aMoved === undefined) !== (bMoved === undefined)) return aMoved === undefined ? -1 : 1
+    if (aMoved !== undefined && bMoved !== undefined && aMoved !== bMoved) return aMoved - bMoved
+
     const aManual = manualOrderById.get(aId)
     const bManual = manualOrderById.get(bId)
     const aHasManual = aManual !== undefined

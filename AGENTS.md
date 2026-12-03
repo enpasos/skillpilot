@@ -119,6 +119,44 @@ course that comes through a view in `app/src/utils/learningUnitHierarchy.ts`,
 and the backend code that checked rules 2 and 4 as load errors (a view is no
 longer refused for them).
 
+**A task belongs to the unit of what it examines (3 December 2026, phase 2,
+decided by Claude under the Product Owner's blanket approval and reported to
+him).** An understanding goal is an atomic goal of kind ordinary or
+orientation, a task one of kind assessment. A task examines the understanding
+goals among the atomic goals it requires directly (its own and its catalog
+ancestors' requires, a required cluster with its atoms) that are regular
+targets of a unit in the learner's tree; preparations, memory goals and other
+tasks do not count. A task whose section holds an understanding goal (its own
+or below it) stays. Otherwise its unit is the lowest section that holds every
+goal it examines: if that unit lies above the task's section, the task stays
+in its labelled group and closes that unit ("Abiturprüfung", "Themenübergreifende
+Prüfungen"); otherwise it moves to the end of that unit, after the unit's goals
+and child units, several moved tasks in their authored order (ties by title),
+which the Cockpit's sorter keeps (`MOVED_TASK_ORDER_KEY` in
+`app/src/utils/goalSorter.ts`). A unit that a learning material binds (the reviewed Hessian E.1 to E.3 units
+of `curricula/unit-learning-materials.json`) takes no moved task, and the rule
+passes over it to the section above, so no E.1 task moves and the own task
+with two free-fall series stays in "Themenübergreifende Prüfungen", closing
+the Einführungsphase. A task that
+examines nothing, or whose goals lie under no common section, stays and stays
+a level 2 `taskOutsideUnits` finding; a section that holds no goal any more
+leaves the learner's tree. The rule runs on the learner's tree after the
+Grundkurs and Leistungskurs merge, the extension choice and every projection
+step (`app/src/utils/taskUnitPlacement.ts`: the Cockpit's learner projection
+in `useAppCore`, which the goal tree, the learner map and the focus picker
+share, `projectSourceViewUnits` and the merged pairs of the unit validator)
+and changes only the parent of moved tasks, their order in the unit and the
+removed sections: never `requires`, mastery, an ID or a file under
+`curricula/`. The trainer, the goal books, exports, packages and
+`validate:composition-views` read the authored view as before. Shared fixture:
+`contracts/composition-view/v1.4/examples/task-units`. On the 289 views of
+Mathematics, Physics, Chemistry, Biology and Economics 23,406 tasks: 5,846
+stay, 2,483 close the unit above, 13,000 move, 2,077 stay without an examined
+goal or common section; 1,293 sections leave; units owning goals with a task
+rise from 964 to 5,296 of 11,323. Over all 387 views `taskOutsideUnits` falls
+from 17,725 to 2,087 and `noTask` from 12,630 to 7,678; the findings report has
+schema version 2 with these counts per view and subject.
+
 ## Product decision of 3 December 2026: three more subjects, and progress with an ETA is measured
 
 On **3 December 2026** the Product Owner decided two things on the way to the
@@ -1770,7 +1808,9 @@ unit progress and card scope keep reading declared units. The projection
 is `projectViewLearningUnits` (`app/src/utils/compositionViewUnits.ts`); the
 scripts read it through `app/scripts/lib/viewLearningUnits.ts`, and
 `app/scripts/lib/viewUnitFindingsReport.ts` writes the report
-`tmp/learning-unit-findings/findings.json` (schema version 1: `subjects`,
+`tmp/learning-unit-findings/findings.json` (schema version 2 since the rule
+that a task belongs to the unit of what it examines, with the task counts per
+rule and the removed sections: `subjects`,
 `views`, `oversizedUnits`, `configurations`, `findings` with the columns
 `level`, `rule`, `unitId`, `goalId`, `code`, `merged`); only
 `validate:learning-units` writes it, and `validate:composition-views` counts
