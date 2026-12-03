@@ -2,6 +2,7 @@ import type { LabelLanguage } from './filterLabels'
 
 export interface PublicLandingCopy {
   sectionLabel: string
+  opensInNewTab: string
   learning: {
     title: string
     eyebrow: string
@@ -15,6 +16,7 @@ export interface PublicLandingCopy {
     }
     description: string
     primaryAction: string
+    coachingVideoAction: string
     quickstartAction: string
     faqAction: string
     accessSummary: string
@@ -47,6 +49,7 @@ export interface PublicLandingCopy {
 const COPY: Record<LabelLanguage, PublicLandingCopy> = {
   de: {
     sectionLabel: 'Einstiege nach Anliegen',
+    opensInNewTab: 'Öffnet in einem neuen Tab',
     learning: {
       title: 'Dein Lernen.\nDein Tempo.',
       eyebrow: 'Verstehen. Üben. Weiterkommen.',
@@ -60,6 +63,7 @@ const COPY: Record<LabelLanguage, PublicLandingCopy> = {
       },
       description: 'Wähle dein Curriculum und deinen Lerncoach für die Beta. Entdecke, was du kannst – und freu dich über jeden Erfolg.',
       primaryAction: 'Jetzt lernen',
+      coachingVideoAction: 'So lernst du mit dem Coach · 7 Min.',
       quickstartAction: '5-Minuten-Quickstart',
       faqAction: 'FAQ',
       accessSummary: 'Mit Claude lernen – auch in der App und mit Voice-Mode. ChatGPT Desktop ist als Beta verfügbar. Gemini wird in einem kontrollierten Betatest erprobt; ein öffentlicher Zugang ist noch nicht eingerichtet.',
@@ -90,6 +94,7 @@ const COPY: Record<LabelLanguage, PublicLandingCopy> = {
   },
   en: {
     sectionLabel: 'Entry points by need',
+    opensInNewTab: 'Opens in a new tab',
     learning: {
       title: 'Your learning.\nYour pace.',
       eyebrow: 'Understand. Practise. Progress.',
@@ -103,6 +108,7 @@ const COPY: Record<LabelLanguage, PublicLandingCopy> = {
       },
       description: 'Choose your curriculum and your learning coach for the beta. Discover what you can do – and celebrate every success.',
       primaryAction: 'Learn now',
+      coachingVideoAction: 'Watch a coaching session · 6 min',
       quickstartAction: '5-minute quickstart',
       faqAction: 'FAQ',
       accessSummary: 'Learn with Claude – including the app and voice mode. ChatGPT Desktop is available as a beta. Gemini is being tried in a controlled beta test; public access is not yet set up.',

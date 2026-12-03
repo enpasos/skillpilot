@@ -2,6 +2,8 @@ import React, { useCallback, useEffect, useMemo, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { ThemeToggle } from '../components/ThemeToggle'
 import { LanguageToggle } from '../components/LanguageToggle'
+import { MathText } from '../components/MathText'
+import { mathTextPreview } from '../utils/mathSegments'
 import { PublicPageHeader } from '../components/PublicPageHeader'
 import { useTranslation } from '../hooks/useTranslation'
 import { useLanguage } from '../contexts/LanguageContext'
@@ -84,6 +86,29 @@ const isCurriculaData = (value: unknown): value is CurriculaData => {
 
 type ChampionFilter = 'with' | 'without' | 'all'
 type CategoryFilter = 'all' | 'school' | 'uni' | 'other'
+
+function CurriculumDescription({ text, language }: { text: string; language: 'de' | 'en' }) {
+  const [expanded, setExpanded] = useState(false)
+  const id = React.useId()
+  const preview = mathTextPreview(text, 180)
+  const more = language === 'de' ? 'Mehr anzeigen' : 'Show more'
+  const less = language === 'de' ? 'Weniger anzeigen' : 'Show less'
+
+  return (
+    <div data-testid="curriculum-description" className="mt-1 text-sm text-text-secondary">
+      <p id={id} className="overflow-x-auto whitespace-pre-line break-words">
+        <MathText text={expanded ? text : preview} />
+      </p>
+      {preview !== text && (
+        <button type="button" aria-expanded={expanded} aria-controls={id}
+          className="mt-1 text-sky-700 underline underline-offset-2 dark:text-sky-300"
+          onClick={() => setExpanded(!expanded)}>
+          {expanded ? less : more}
+        </button>
+      )}
+    </div>
+  )
+}
 
 const isMaturityLevel = (value: unknown): value is MaturityLevel =>
   maturityOrder.includes(value as MaturityLevel)
@@ -514,7 +539,7 @@ export const CurriculaView: React.FC = () => {
               {filteredCurricula.map((curriculum) => (
                 <div
                   key={curriculum.curriculumId}
-                  className={`rounded-2xl border border-border-color bg-white/40 p-5 dark:bg-slate-800/40 ${
+                  className={`min-w-0 rounded-2xl border border-border-color bg-white/40 p-5 dark:bg-slate-800/40 ${
                     isCanonicalGymnasiumOverview(curriculum) ? 'md:col-span-2' : ''
                   }`}
                   data-testid={isCanonicalGymnasiumOverview(curriculum)
@@ -547,9 +572,11 @@ export const CurriculaView: React.FC = () => {
                       </div>
                     )
                   })()}
-                  <div className="text-sm text-text-secondary mt-1">
-                    {getCurriculumDescription(curriculum) || t.curriculaPage.directory.noDescription}
-                  </div>
+                  <CurriculumDescription
+                    key={localizedLanguage}
+                    text={getCurriculumDescription(curriculum).trim() || t.curriculaPage.directory.noDescription}
+                    language={localizedLanguage}
+                  />
                   {curriculum.humanTrial?.state === 'in_progress' && curriculum.humanTrial.scopeCoverage === 'partial' && (
                     <p className="mt-1 text-xs text-text-secondary">{localizedLanguage === 'en' ? 'Trial scope: ' : 'Erprobungsumfang: '}{curriculum.humanTrial.scopeLabel}</p>
                   )}

@@ -1,0 +1,101 @@
+.film-player {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  height: 100vh;
+  height: 100dvh;
+  color-scheme: dark;
+  color: #e7edf1;
+  background: #07090a;
+}
+
+.film-player-screen {
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+  container-type: size;
+}
+
+.film-player-screen video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 177.77778cqh;
+  max-height: 56.25cqw;
+  object-fit: contain;
+  background: #000;
+}
+
+.film-player-play {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  padding: .8rem 1.4rem;
+  border-radius: 9999px;
+  background: #ffba43;
+  color: #15100b;
+  font-size: 1.05rem;
+  font-weight: 700;
+  box-shadow: 0 3px 24px #0008;
+  cursor: pointer;
+}
+
+.film-player-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  column-gap: .3rem;
+  row-gap: 0;
+  padding: 2px max(.45rem, env(safe-area-inset-right)) max(2px, env(safe-area-inset-bottom)) max(.45rem, env(safe-area-inset-left));
+  border-top: 1px solid #293239;
+  background: #151a1e;
+}
+
+.film-player-bar :is(button, a) {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+  gap: .4rem;
+  padding-inline: clamp(.2rem, 0.9vw, .9rem);
+  border-radius: .4rem;
+  color: #d7dfe3;
+  font-size: .875rem;
+  cursor: pointer;
+}
+
+.film-player-bar :is(button, a):hover { background: #263138; color: white; }
+.film-player-play:hover { background: #ffca67; }
+.film-player :is(button, a):focus-visible { outline: 2px solid #ffba43; outline-offset: -2px; }
+
+/* On a wide screen a separate navigation row would make the film smaller. */
+@media (min-aspect-ratio: 16/9) {
+  .film-player {
+    position: relative;
+    grid-template-rows: minmax(0, 1fr);
+  }
+  .film-player-bar {
+    position: absolute;
+    inset: 0 0 auto;
+    padding-top: max(2px, env(safe-area-inset-top));
+    border-top: 0;
+    background: rgb(16 20 24 / 94%);
+    transition: opacity 140ms ease-out;
+  }
+  .film-player-bar[data-visible="false"]:not(:has(:focus-visible)) {
+    opacity: 0;
+    pointer-events: none;
+  }
+}
+
+@media (min-aspect-ratio: 16/9) and (hover: hover) {
+  .film-player-bar[data-visible="false"]:hover {
+    opacity: 1;
+    pointer-events: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .film-player-bar { transition: none; }
+}

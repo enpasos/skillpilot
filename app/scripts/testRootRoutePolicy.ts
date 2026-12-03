@@ -50,6 +50,14 @@ assert.equal(
   false,
   'the feedback-pilot placeholder must not issue learner or mastery requests',
 )
+for (const route of ['/presentation', '/learning-map', '/coaching']) {
+  for (const suffix of ['', '/de', '/en/']) {
+    const path = route + suffix
+    assert.equal(shouldRunApplicationCore(path), false, `the film at ${path} opens without a learner session`)
+    assert.equal(shouldSyncRouteStateToUrl(path), false, `the film at ${path} keeps its public URL`)
+  }
+}
+
 assert.equal(
   shouldRunApplicationCore('/plugins'),
   false,
@@ -189,4 +197,4 @@ assert.match(
   'a trainer overview must not acquire the sole package root as a hidden global course context',
 )
 
-console.log('Root route policy passed: 25 guarantees.')
+console.log('Root route policy passed.')

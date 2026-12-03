@@ -40,6 +40,7 @@ const expectedByLanguage: Record<Language, LanguageExpectation> = {
     sceneLabels: ['Mit Stift & Papier', 'Im Gespräch'],
     landingPillLabels: [
       'Jetzt lernen',
+      'So lernst du mit dem Coach · 7 Min.',
       '5-Minuten-Quickstart',
       'FAQ',
       'Kursorganisation öffnen',
@@ -70,6 +71,7 @@ const expectedByLanguage: Record<Language, LanguageExpectation> = {
     sceneLabels: ['With pen & paper', 'In conversation'],
     landingPillLabels: [
       'Learn now',
+      'Watch a coaching session · 6 min',
       '5-minute quickstart',
       'FAQ',
       'Open course organization',
@@ -111,6 +113,7 @@ const callbackActions: Array<{
 
 const landingPillActionTestIds = [
   'public-landing-action-learning',
+  'public-landing-action-coaching-video',
   'public-landing-action-quickstart',
   'public-landing-action-faq',
   'public-landing-action-course-planning',
@@ -118,6 +121,12 @@ const landingPillActionTestIds = [
   'public-landing-action-explorer',
   'public-landing-action-goal-book',
   'public-landing-action-curriculum-champions',
+] as const
+
+const filmActionTestIds = [
+  'public-landing-action-coaching-video',
+  'public-landing-action-map-video',
+  'skillpilot-overview-format-video',
 ] as const
 
 const interactiveLandingPanels = [
@@ -136,11 +145,12 @@ const interactiveLandingPanels = [
 ] as const
 
 const routeActions = (language: Language) => ([
+  ['public-landing-action-coaching-video', `/coaching/${language}`],
   ['public-landing-action-quickstart', `/quickstart/${language}`],
   ['public-landing-action-faq', '/faq'],
   ['public-landing-action-map-video', `/learning-map/${language}`],
   ['skillpilot-overview-format-audio', `/whitepaper/${language}?play=audio#audio`],
-  ['skillpilot-overview-format-video', `/whitepaper/${language}?play=video#video`],
+  ['skillpilot-overview-format-video', `/presentation/${language}`],
   ['skillpilot-overview-format-whitepaper', `/whitepaper/${language}#whitepaper`],
   ['public-landing-action-goal-book', '/lernzielbuch'],
   ['public-landing-action-curriculum-champions', '/curricula'],
@@ -394,18 +404,18 @@ const assertPillContentAndSizing = async (
     )
 
     const metrics = await readPillVisualMetrics(action)
-    if (testId === 'public-landing-action-learning') {
+    if (testId === 'public-landing-action-learning' || testId === 'public-landing-action-coaching-video') {
       assert(
         metrics.height >= 44,
-        `${language} ${viewport}: the primary hero action has a touch-friendly height of at least 44px`,
+        `${language} ${viewport}: ${testId} has a touch-friendly height of at least 44px`,
       )
       assert(
         Number.parseFloat(metrics.fontSize) >= 14,
-        `${language} ${viewport}: the primary hero action uses readable, prominent text`,
+        `${language} ${viewport}: ${testId} uses readable, prominent text`,
       )
       assert(
         metrics.iconHeight > 0 && metrics.iconWidth > 0,
-        `${language} ${viewport}: the primary hero action keeps its visible decorative icon`,
+        `${language} ${viewport}: ${testId} keeps its visible decorative icon`,
       )
       continue
     }
@@ -1267,6 +1277,29 @@ const assertLandingContract = async (page: Page, language: Language, viewport: s
     `${language}: the video tour opens directly from the first action in the curricula card`,
   )
 
+  const [learn, film, quickstart] = await Promise.all(
+    ['learning', 'coaching-video', 'quickstart'].map((action) =>
+      page.getByTestId(`public-landing-action-${action}`).boundingBox()),
+  )
+  assert(learn && film && quickstart, `${language}: the coaching entry is visible alongside the other hero actions`)
+  if (page.viewportSize()!.width < 480) {
+    assert(film.y >= learn.y + learn.height, `${language}: the film follows the primary action on phones`)
+  } else if (page.viewportSize()!.width >= 600) {
+    assert(film.x >= learn.x + learn.width && Math.abs(film.y - learn.y) < 2,
+      `${language}: the film sits beside the primary action on wider screens`)
+  }
+  assert(quickstart.y >= film.y + film.height, `${language}: help links have a separate row`)
+
+  const usesNewTab = page.viewportSize()!.width >= 1024
+  const newTabNotice = language === 'de' ? 'Öffnet in einem neuen Tab' : 'Opens in a new tab'
+  for (const testId of filmActionTestIds) {
+    const link = page.getByTestId(testId)
+    assert.equal(await link.getAttribute('target'), usesNewTab ? '_blank' : null)
+    assert.equal(await link.getAttribute('rel'), usesNewTab ? 'noopener' : null)
+    assert.equal(await link.getAttribute('title'), usesNewTab ? newTabNotice : null)
+    assert.equal(await link.getAttribute('aria-description'), usesNewTab ? newTabNotice : null)
+  }
+
   for (const [testId, expectedHref] of routeActions(language)) {
     const action = page.getByTestId(testId)
     assert.equal(await action.count(), 1, `${language}: ${testId} is unique`)
@@ -1383,6 +1416,21 @@ try {
   const viewportFailures: string[] = []
 
   await assertStaticLayoutStylesCancelRunningTransitions(browser)
+
+  const touchContext = await browser.newContext({ hasTouch: true, isMobile: true, viewport: { width: 390, height: 844 } })
+  try {
+    const phone = await touchContext.newPage()
+    await phone.goto(baseUrl)
+    for (const viewport of [{ width: 390, height: 844 }, { width: 844, height: 390 }, { width: 1080, height: 600 }]) {
+      await phone.setViewportSize(viewport)
+      for (const testId of filmActionTestIds) {
+        assert.equal(await phone.getByTestId(testId).getAttribute('target'), null,
+          `touch devices keep ${testId} in the current tab at every orientation`)
+      }
+    }
+  } finally {
+    await touchContext.close()
+  }
 
   for (const language of ['de', 'en'] as const) {
     for (const viewport of [
@@ -1573,8 +1621,12 @@ try {
         await assertOerBadge(page, language, 'package-consumer')
         assert.equal(await page.getByTestId('public-landing-action-goal-book').count(), 0,
           `${language}: the original learning-goal-book promotion remains gated in package-consumer mode`)
+        assert.equal(await page.getByTestId('public-landing-action-coaching-video').count(), 0,
+          `${language}: standalone packages omit the repository-hosted coaching film`)
         assert.equal(await page.getByTestId('public-landing-action-map-video').count(), 0,
           `${language}: standalone packages omit the repository-hosted tour`)
+        assert.equal(await page.getByTestId('skillpilot-overview-format-video').getAttribute('href'), `/presentation/${language}`,
+          `${language}: standalone packages keep the existing presentation entry`)
         assert.equal(await page.getByTestId('public-landing-action-learning').count(), 1,
           `${language}: package-consumer mode preserves the existing learning entry`)
       } finally {

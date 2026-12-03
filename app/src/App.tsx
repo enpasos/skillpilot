@@ -17,7 +17,7 @@ import {
 } from './utils/skillpilotIdBrowserStorage'
 import { startCockpitRequests } from './utils/cockpitStartRequests'
 import { getSkillPilotOverviewCopy } from './utils/skillPilotOverviewCopy'
-import { getLearningMapVideo, learningMapVideoPaths } from './config/learningMapVideo'
+import { getPublicVideo, localizedVideoPaths, publicVideoRoutes } from './config/publicVideos'
 import { CANONICAL_GYMNASIUM_ROOT_ID, isRepositoryGymnasiumFramework } from './utils/curriculumDisplay'
 import {
   isRootRoute,
@@ -34,6 +34,8 @@ import {
 type Role = 'learner' | 'trainer' | 'explorer'
 
 const IS_PACKAGE_CONSUMER_BUILD = import.meta.env.MODE === 'package-consumer'
+const VIDEO_ROUTES = IS_PACKAGE_CONSUMER_BUILD ? ['/presentation'] as const : publicVideoRoutes
+const VIDEO_PATHS = localizedVideoPaths(VIDEO_ROUTES)
 const REPOSITORY_AUTHORING_PATHS = [
   '/users',
   '/workbench',
@@ -59,7 +61,8 @@ const PUBLIC_PATHS = new Set([
   '/stats',
   '/successes',
   '/start',
-  ...(IS_PACKAGE_CONSUMER_BUILD ? [] : ['/lernzielbuch', '/lernziel-feedback', ...learningMapVideoPaths, ...REPOSITORY_AUTHORING_PATHS]),
+  ...VIDEO_PATHS.keys(),
+  ...(IS_PACKAGE_CONSUMER_BUILD ? [] : ['/lernzielbuch', '/lernziel-feedback', ...REPOSITORY_AUTHORING_PATHS]),
 ])
 const GOAL_VIEWS = new Set(['learner', 'trainer', 'explorer'])
 const MAX_DESCRIPTION_LENGTH = 160
@@ -77,7 +80,7 @@ const ImprintView = lazy(() => import('./views/ImprintView').then((module) => ({
 const CurriculaView = lazy(() => import('./views/CurriculaView').then((module) => ({ default: module.CurriculaView })))
 const WhitepaperView = lazy(() => import('./views/WhitepaperView').then((module) => ({ default: module.WhitepaperView })))
 const StoryView = lazy(() => import('./views/StoryView').then((module) => ({ default: module.StoryView })))
-const LearningMapVideoView = IS_PACKAGE_CONSUMER_BUILD ? () => null : lazy(() => import('./views/LearningMapVideoView').then((module) => ({ default: module.LearningMapVideoView })))
+const PublicVideoView = lazy(() => import('./views/PublicVideoView').then((module) => ({ default: module.PublicVideoView })))
 const UsersView = IS_PACKAGE_CONSUMER_BUILD ? () => null : lazy(() => import('./views/UsersView').then((module) => ({ default: module.UsersView })))
 const StatsView = lazy(() => import('./views/StatsView').then((module) => ({ default: module.StatsView })))
 const SuccessView = lazy(() => import('./views/SuccessView').then((module) => ({ default: module.SuccessView })))
@@ -439,8 +442,8 @@ const App: React.FC = () => {
     const isQuickstartPath = path === '/quickstart' || path.startsWith('/quickstart/')
     const isWhitepaperPath = path === '/whitepaper' || path.startsWith('/whitepaper/')
     const publicDocumentRouteLanguage = path.split('/')[2]?.toLowerCase()
-    const isLearningMapVideoPath = !IS_PACKAGE_CONSUMER_BUILD && learningMapVideoPaths.includes(path)
-    const metadataLanguage = (isQuickstartPath || isWhitepaperPath || isLearningMapVideoPath)
+    const videoRoute = VIDEO_PATHS.get(path)
+    const metadataLanguage = (isQuickstartPath || isWhitepaperPath || videoRoute)
       && (publicDocumentRouteLanguage === 'de' || publicDocumentRouteLanguage === 'en')
       ? publicDocumentRouteLanguage
       : language
@@ -495,8 +498,8 @@ const App: React.FC = () => {
         description = language === 'en'
           ? 'Share feedback about SkillPilot, learning content, the coach, or usability in one simple form.'
           : 'Feedback zu SkillPilot, Lerninhalten, Coach oder Bedienung einfach in einem Textfeld geben.'
-      } else if (isLearningMapVideoPath) {
-        const video = getLearningMapVideo(metadataLanguage)
+      } else if (videoRoute) {
+        const video = getPublicVideo(videoRoute, metadataLanguage)
         title = `${video.title} | ${baseTitle}`
         description = video.description
       } else if (isWhitepaperPath) {
@@ -698,6 +701,9 @@ const App: React.FC = () => {
         <>
           <Routes>
             <Route path="/whitepaper/:lang?" element={<WhitepaperView />} />
+            {VIDEO_ROUTES.map(route => (
+              <Route key={route} path={`${route}/:lang?`} element={<PublicVideoView route={route} />} />
+            ))}
             <Route path="/faq" element={<FaqView />} />
             <Route path="/faq/coach-setup" element={<CoachProviderMatrixView />} />
             <Route path="/plugins" element={<PluginCatalogView />} />
@@ -709,7 +715,6 @@ const App: React.FC = () => {
               <>
                 <Route path="/lernzielbuch" element={<GoalBookView />} />
                 <Route path="/lernziel-feedback" element={<GoalBookFeedbackPilotView />} />
-                <Route path="/learning-map/:lang?" element={<LearningMapVideoView />} />
               </>
             )}
             <Route path="/stats" element={<StatsView />} />

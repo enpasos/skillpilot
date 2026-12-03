@@ -6,6 +6,22 @@
 export type MathSegment = { kind: 'text'; value: string } | { kind: 'math'; value: string; display: boolean }
 
 const TOKEN = /\\\$|\$\$([\s\S]+?)\$\$|\$([^$\n]+?)\$/g
+const PREVIEW_BREAKS = new RegExp(`${TOKEN.source}|\\s+`, 'g')
+
+/** Prefer a complete opening sentence. Only spaces outside TeX can end the preview. */
+export function mathTextPreview(text: string, maxLength: number): string {
+  if (text.length <= maxLength) return text
+  let end = 0
+  for (const match of text.matchAll(PREVIEW_BREAKS)) {
+    if (!/^\s/u.test(match[0])) continue
+    const at = match.index
+    if (at > maxLength && end > 0) break
+    end = at
+    if (/[.!?]/u.test(text.charAt(at - 1))) return text.slice(0, at)
+    if (at >= maxLength) break
+  }
+  return end > 0 ? text.slice(0, end) + ' …' : text
+}
 
 export function splitMath(text: string): MathSegment[] {
   const segments: MathSegment[] = []
