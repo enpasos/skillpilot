@@ -59,6 +59,11 @@ import org.springframework.web.server.ResponseStatusException;
  * learner's trees, where the build has them (absent on main). {@code SKILLPILOT_CATALOG_EQUALITY_AUTHORED=true} measures
  * the authored trees through package A's test-only flag, so two runs of one build differ by the task rule only;
  * {@code SKILLPILOT_CATALOG_EQUALITY_CLASS} ({@code catalog} or {@code view}, default both) records one class of shapes.
+ *
+ * <p>Review of package C (3 December 2026): {@code SKILLPILOT_CATALOG_EQUALITY_COURSE} sets the subject's course
+ * filter (e.g. {@code LK}), so the upper-stage shapes that a view serves only with a course are recorded, and
+ * {@code SKILLPILOT_CATALOG_EQUALITY_WITH} adds a second subject (a landscape ID) without a course: mixed enrolment.
+ * The key of a shape names neither, so each setting is a run of its own label.
  */
 @SpringBootTest(properties = {
         "spring.datasource.url=jdbc:h2:mem:catalog-units-equality;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;NON_KEYWORDS=VALUE;LOCK_TIMEOUT=30000",
@@ -355,7 +360,14 @@ class CatalogUnitsEqualityHarnessTest {
             config.put("__skillpilot_stage_scope_sek1__", Map.of("selected", true));
             config.put("__skillpilot_stage_scope_sek2__", Map.of("selected", true));
         }
-        config.put(subject, new LinkedHashMap<>(Map.of("selected", true)));
+        Map<String, Object> entry = new LinkedHashMap<>(Map.of("selected", true));
+        String course = System.getenv("SKILLPILOT_CATALOG_EQUALITY_COURSE");
+        if (course != null && !course.isBlank()) entry.put("filterId", course);
+        config.put(subject, entry);
+        String with = System.getenv("SKILLPILOT_CATALOG_EQUALITY_WITH");
+        if (with != null && !with.isBlank() && !with.equals(subject)) {
+            config.put(with, new LinkedHashMap<>(Map.of("selected", true)));
+        }
         config.put("__skillpilotPersonalizationFlow",
                 Map.of("rootLandscapeId", ROOT, "completedOptionIds", List.of(), "migrationCompleted", true));
         learner.setPersonalCurriculum(json.writeValueAsString(config));
