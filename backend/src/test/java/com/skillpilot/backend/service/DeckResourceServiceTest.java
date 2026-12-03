@@ -85,6 +85,38 @@ class DeckResourceServiceTest {
     }
 
     @Test
+    void recallDecksKeepTheExistingRepositoryAndFilenameBoundaries() throws Exception {
+        Path deckDir = tempDir.resolve("DE/Gymnasium/memory-decks");
+        var accepted = new String[]{"sample_recall.de.json", "sample_recall.en.json"};
+        for (String fileName : accepted) {
+            writeDeck(deckDir.resolve(fileName));
+        }
+        var rejected = new String[]{"sample_recall_extra.de.json",
+                "sample_recall.de.reviewed.inactive.candidate.json"};
+        for (String fileName : rejected) {
+            writeDeck(deckDir.resolve(fileName));
+        }
+        writeDeck(tempDir.resolve("DE/Gymnasium/quality/review/memory-decks/quality_only_recall.de.json"));
+
+        DeckResourceService live = repositoryService(tempDir);
+        DeckResourceService pinned = repositoryService(tempDir);
+        pinned.pinRuntimeGeneration();
+        for (DeckResourceService service : new DeckResourceService[]{live, pinned}) {
+            for (String fileName : accepted) {
+                Resource resource = service.resolveDeckResource("/data/" + fileName);
+                assertThat(resource).isNotNull();
+                assertThat(resource.getFilename()).isEqualTo(fileName);
+                assertThat(resource.getContentAsString(StandardCharsets.UTF_8)).isEqualTo("{\"cards\":[]}");
+            }
+            for (String fileName : rejected) {
+                assertThat(service.resolveDeckResource("/data/" + fileName)).isNull();
+            }
+            assertThat(service.resolveDeckResource("/data/quality_only_recall.de.json")).isNull();
+            assertThat(service.resolveDeckResource("https://example.com/data/sample_recall.de.json")).isNull();
+        }
+    }
+
+    @Test
     void resolveDeckResource_rejectsInvalidFileNames() {
         LandscapeProperties properties = new LandscapeProperties();
         properties.setDirectory(tempDir.toString());
