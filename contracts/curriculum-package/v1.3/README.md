@@ -257,3 +257,14 @@ A v2 review declares its schema URI and the integer `schemaVersion` 2. Readers
 select the document schema from these two fields. Earlier reviews use their
 original schema URI and omit `schemaVersion`. Both formats belong to runtime
 1.3. [Redistribution review v2](package-redistribution-review-v2.schema.json)
+
+## Redistribution successor, 3 December 2026
+
+Mathematics upper-secondary batch 03 has three byte-identically replayed
+replacement illustrations, with 1,599,152,045 embedded image bytes (570 JPEG,
+280 PNG and 18 SVG). The existing 2 December v2 redistribution review remains
+unchanged. The new dated successor retains every pending human rights decision;
+the two composed illustrations retain their generated raster origin as well as
+the verified composition. Human approval of visualizations remains 113 of 811,
+with 698 open, so the existing publication evidence candidate and source
+verification profile do not change. Publication remains blocked.

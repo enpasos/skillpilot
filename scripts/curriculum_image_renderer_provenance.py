@@ -24,7 +24,10 @@ PHYSICS_MANIFEST_PATH = "curricula/DE/Gymnasium/quality/goal-visualization-revie
 PHYSICS_MANIFEST_SHA256 = "sha256:831ab223898d271e4db6312445cff8a23fc0e1aef4a40d04038ee4ef3a8904c7"
 # Historical consumers iterate TRUSTED_MANIFESTS directly. Preserve the math-only
 # default and select Physics explicitly for its independent source-bound proof.
-TRUSTED_MANIFESTS = {MANIFEST_PATH: MANIFEST_SHA256}
+TRUSTED_MANIFESTS = {
+    MANIFEST_PATH: MANIFEST_SHA256,
+    "curricula/DE/Gymnasium/quality/goal-visualization-review/math-p3-20261202-renderer-b03-v1/manifest.json": "sha256:fb8c55d5c97b92afc4bdc844e56cb1fbb43d04f3871a3e85d49fcd6e461c1f2d",
+}
 TRUSTED_MANIFESTS_BY_SUBJECT = {
     "mathematik": TRUSTED_MANIFESTS,
     "physik": {PHYSICS_MANIFEST_PATH: PHYSICS_MANIFEST_SHA256},

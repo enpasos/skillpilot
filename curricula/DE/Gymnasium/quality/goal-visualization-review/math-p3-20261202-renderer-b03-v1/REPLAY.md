@@ -1,0 +1,3 @@
+# Renderer provenance · Mathematics M03 candidate
+
+Three candidate PNGs: one programmatic SVG and two original ImageGen compositions. The SVG bytes and the raw provider PNGs are the retained authentic author sources; the c406d5a0 program selects its exact original calculation and composition statements, with only loader and paths relocated. The a8d4eb81 SVG's embedded PNG equals the original raw provider image converted to RGB and encoded losslessly, byte for byte. No new provider call or rights clearance. All redistribution decisions remain pending. The checked outputs bind only the already reviewed candidate bytes.
