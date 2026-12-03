@@ -108,7 +108,7 @@ public class ClaudeV1CoachContextProjector {
 
     Map<String, Object> projectContext(String skillpilotId, long stateVersion, String language, int choicePage) {
         UnifiedLearnerStateResponse rawState = coachToolFacade.getLearnerState(skillpilotId);
-        UnifiedLearnerStateResponse projectedState = coachStateProjection.project(rawState, language);
+        UnifiedLearnerStateResponse projectedState = coachStateProjection.project(rawState, language, CoachStateProjection.ExamImages.INLINE);
         return projectContext(skillpilotId, stateVersion, language, projectedState, false, choicePage);
     }
 
@@ -118,7 +118,7 @@ public class ClaudeV1CoachContextProjector {
             String language,
             LandscapeSummary curriculum,
             MasteryUpdateResponse update) {
-        MasteryUpdateResponse projectedUpdate = coachStateProjection.project(update, language);
+        MasteryUpdateResponse projectedUpdate = coachStateProjection.project(update, language, CoachStateProjection.ExamImages.INLINE);
         if (projectedUpdate == null) {
             throw new IllegalArgumentException("Mastery update is required for successor projection.");
         }
@@ -300,7 +300,7 @@ public class ClaudeV1CoachContextProjector {
      * lock: what {@code frontier} would publish now (issue #230). It reads no further coach state.
      */
     CoachGoalOffer goalOffer(String skillpilotId, UnifiedLearnerStateResponse rawState, String language) {
-        UnifiedLearnerStateResponse projectedState = coachStateProjection.project(rawState, language);
+        UnifiedLearnerStateResponse projectedState = coachStateProjection.project(rawState, language, CoachStateProjection.ExamImages.INLINE);
         if (projectedState == null) return CoachGoalOffer.of(null, null, true, null);
         boolean completionRoute = CompletionRouteChoices.active(projectedState.levelCompletion());
         FrontierGoal activeGoal = completionRoute && !CompletionRouteChoices.CLAUDE.supported()

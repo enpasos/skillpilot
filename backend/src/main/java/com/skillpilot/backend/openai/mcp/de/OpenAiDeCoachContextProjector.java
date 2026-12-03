@@ -2,6 +2,7 @@ package com.skillpilot.backend.openai.mcp.de;
 
 import com.skillpilot.backend.openai.mcp.de.v1.OpenAiDeV1McpContractAdapter;
 import com.skillpilot.backend.ai.CoachStateProjection;
+import com.skillpilot.backend.ai.ExamTaskFigures;
 import com.skillpilot.backend.ai.ExamAttemptGuidance;
 import com.skillpilot.backend.api.FrontierGoal;
 import com.skillpilot.backend.api.GoalSourceLink;
@@ -23,18 +24,12 @@ import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Locale;
 import java.util.Objects;
-import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 
 /** Provider-specific compaction layered on the shared AI-safety projection. */
 public final class OpenAiDeCoachContextProjector {
 
     private static final String IMAGE_PATH_PREFIX = "IMAGE_PATH: ";
-    private static final Pattern EXAM_IMAGE = Pattern.compile("!\\[([^\\]\\r\\n]*)]\\(([^\\r\\n)]*)\\)");
-    private static final Pattern EXAM_ASSET = Pattern.compile(
-            "^/(?:assets|ai-assets)/(?:assessment-materials|abi|goal-visualizations)/"
-                    + "(?:[A-Za-z0-9_-]+/)*[A-Za-z0-9_-]+(?:\\.[A-Za-z0-9_-]+)*\\.(?:png|jpe?g|webp|svg|gif)$",
-            Pattern.CASE_INSENSITIVE);
     private static final String GOAL_VISUALIZATION_ASSET_PREFIX =
             "/assets/goal-visualizations/";
     private static final Pattern SERVER_BUILD_PATTERN = Pattern.compile("^[0-9a-f]{40}$");
@@ -722,24 +717,15 @@ public final class OpenAiDeCoachContextProjector {
             int lineEnd = task.indexOf('\n');
             String legacyPath = task.substring(IMAGE_PATH_PREFIX.length(), lineEnd < 0 ? task.length() : lineEnd).strip();
             String remaining = lineEnd < 0 ? "" : task.substring(lineEnd + 1).stripLeading();
-            missingImage = !EXAM_ASSET.matcher(legacyPath).matches();
+            missingImage = !ExamTaskFigures.isAsset(legacyPath);
             task = missingImage ? remaining : "![" + (OpenAiCoachLocale.isEnglish(locale) ? "Task figure" : "Aufgabenabbildung")
                     + "](" + legacyPath.replaceFirst("^/ai-assets/", "/assets/") + ")\n\n" + remaining;
         }
 
-        Matcher matcher = EXAM_IMAGE.matcher(task);
-        StringBuilder safeTask = new StringBuilder();
-        while (matcher.find()) {
-            hasImage = true;
-            String path = matcher.group(2);
-            boolean safe = EXAM_ASSET.matcher(path).matches();
-            missingImage |= !safe;
-            String image = safe ? "![" + matcher.group(1) + "](" + path.replaceFirst("^/ai-assets/", "/assets/") + ")" : "";
-            matcher.appendReplacement(safeTask, Matcher.quoteReplacement(image));
-        }
-        matcher.appendTail(safeTask);
+        ExamTaskFigures figures = ExamTaskFigures.parse(task);
         return new OpenAiDeCoachContext.ExamTask(
-                stateProjection.projectReleasedEvaluationContent(safeTask.toString()), maxPoints, hasImage, missingImage);
+                stateProjection.projectReleasedEvaluationContent(figures.text()), maxPoints,
+                hasImage || figures.hasImage(), missingImage || figures.missingImage());
     }
 
     private List<OpenAiDeCoachContext.Goal> goals(List<FrontierGoal> goals) {

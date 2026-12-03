@@ -75,6 +75,10 @@ dependencies {
 
 tasks.test {
     useJUnitPlatform()
+    // The catalog-backed exam tests must run again when an authored task changes.
+    val canonicalExamCatalogs = fileTree("../curricula/DE/Gymnasium/canonical") { include("*.json") }
+    inputs.files(canonicalExamCatalogs).withPropertyName("canonicalExamCatalogs")
+        .withPathSensitivity(PathSensitivity.RELATIVE)
     // In CI this class runs in the job that restores the verified goal books.
     if (providers.gradleProperty("backendExcludePublishedCatalog").orNull == "true") {
         filter.excludeTestsMatching("com.skillpilot.backend.goalfeedback.GoalFeedbackPublishedCatalogTest")
