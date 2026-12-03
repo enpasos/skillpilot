@@ -2,6 +2,7 @@ package com.skillpilot.backend.service;
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.skillpilot.backend.api.ChampionRegistrationRequest;
+import com.skillpilot.backend.api.ChampionRoleApi;
 import com.skillpilot.backend.api.ChampionTrialRequest;
 import com.skillpilot.backend.api.ChampionTrialStatus;
 import com.skillpilot.backend.api.HumanTrialSummary;
@@ -225,7 +226,8 @@ public class CurriculaService {
                     topLevelTopics,
                     topLevelTopicsEn,
                     champions,
-                    CANONICAL_GYMNASIUM_ROOT_ID.equals(curriculumId) ? null : qualityStatus(qualityEntry, champions),
+                    CANONICAL_GYMNASIUM_ROOT_ID.equals(curriculumId) ? null
+                            : qualityStatus(qualitySnapshot, summary, landscape, champions),
                     CANONICAL_GYMNASIUM_ROOT_ID.equals(curriculumId) ? null : summarizeTrial(champions),
                     (int) subjectQuality.stream().filter(q -> q.humanTrial() != null
                             && !"not_started".equals(q.humanTrial().state())).count()));
@@ -271,7 +273,7 @@ public class CurriculaService {
                 entry.atomicGoals(),
                 entry.warnings(),
                 entry.failures(),
-                qualityStatus(entry, champions),
+                qualityStatus(coreReady(entry), champions),
                 summarizeTrial(champions));
     }
 
@@ -297,103 +299,111 @@ public class CurriculaService {
                 .toList();
     }
 
+    /**
+     * Ends one role of the account. The record stays: a confirmed trial remains evidence. A role of
+     * another account is reported like a missing one.
+     */
     @org.springframework.transaction.annotation.Transactional
-    public void deregisterChampions(String githubId, List<String> curriculumIds) {
-        if (githubId == null || githubId.isBlank() || curriculumIds == null || curriculumIds.isEmpty()) {
+    public void endChampionRole(String githubId, String championId) {
+        CurriculumChampion champion = championId == null ? null
+                : championRepository.findByIdForUpdate(championId).orElse(null);
+        if (champion == null || githubId == null
+                || !normalizeGithubId(githubId).equals(champion.getGithubId())) {
+            throw new ChampionRoleRefusal(HttpStatus.NOT_FOUND, ChampionRoleApi.ROLE_NOT_FOUND);
+        }
+        if (champion.getAssignmentEndedAt() != null) {
             return;
         }
-        String normalizedGithubId = normalizeGithubId(githubId);
-        for (String curriculumId : curriculumIds) {
-            List<CurriculumChampion> champions = championRepository.findAllByCurriculumIdAndGithubId(
-                    curriculumId,
-                    normalizedGithubId);
-            if (!champions.isEmpty()) {
-                for (CurriculumChampion champion : champions) {
-                    champion.setAssignmentEndedAt(Instant.now());
-                    champion.setTrialPausedAt(Instant.now());
-                }
-                championRepository.saveAll(champions);
-            }
-        }
+        champion.setAssignmentEndedAt(Instant.now());
+        champion.setTrialPausedAt(Instant.now());
+        championRepository.save(champion);
         trialRevision.incrementAndGet();
-        // Force refresh metrics after modification
         refreshMetrics();
     }
 
     @org.springframework.transaction.annotation.Transactional
     public ChampionRegistrationResponse registerChampion(ChampionRegistrationRequest request) {
         if (request == null) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Request body required");
+            throw new ChampionRoleRefusal(HttpStatus.BAD_REQUEST, ChampionRoleApi.REQUEST_INCOMPLETE);
         }
 
         String curriculumId = normalize(request.curriculumId());
-        String skillpilotId = normalize(request.skillpilotId());
         String githubId = normalizeGithubId(request.githubId());
-
-        if (curriculumId.isEmpty() || skillpilotId.isEmpty() || githubId.isEmpty()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
-                    "curriculumId, skillpilotId, and githubId are required");
+        if (curriculumId.isEmpty() || githubId.isEmpty() || !GITHUB_ID_PATTERN.matcher(githubId).matches()) {
+            throw new ChampionRoleRefusal(HttpStatus.BAD_REQUEST, ChampionRoleApi.REQUEST_INCOMPLETE);
         }
+        String skillpilotId = learnerOfNewRole(request, githubId);
 
         String topicId = normalize(request.topicId());
         if (topicId.isEmpty()) {
             topicId = null;
         }
 
-        if (!GITHUB_ID_PATTERN.matcher(githubId).matches()) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Invalid GitHub ID");
-        }
-
         if (!isValidCurriculum(curriculumId)) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unknown curriculumId");
+            throw new ChampionRoleRefusal(HttpStatus.BAD_REQUEST, ChampionRoleApi.CURRICULUM_UNKNOWN);
         }
 
         if (!learnerRepository.existsById(skillpilotId)) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Unknown SkillPilot ID");
+            throw new ChampionRoleRefusal(HttpStatus.BAD_REQUEST, ChampionRoleApi.LEARNER_UNKNOWN);
         }
 
-        CurriculumChampion former = championRepository.findByCurriculumIdAndTopicIdAndGithubId(
-                curriculumId, topicId, githubId).orElse(null);
-        if (former != null) {
-            if (former.getAssignmentEndedAt() != null && skillpilotId.equals(former.getSkillpilotId())) {
-                former.setAssignmentEndedAt(null);
-                championRepository.save(former);
-                trialRevision.incrementAndGet();
-                return new ChampionRegistrationResponse(toProfile(former, curriculumId,
-                        metricsSnapshot.get().goalToRoots(), new HashMap<>()));
-            }
-            throw new ResponseStatusException(HttpStatus.CONFLICT,
-                    "GitHub ID already registered for this curriculum/topic");
+        // Ended roles stay as records, so one account can have several rows for one scope.
+        List<CurriculumChampion> own = championRepository.findAllByCurriculumIdAndTopicIdAndGithubId(
+                curriculumId, topicId, githubId);
+        if (own.stream().anyMatch(role -> role.getAssignmentEndedAt() == null)) {
+            throw new ChampionRoleRefusal(HttpStatus.CONFLICT, ChampionRoleApi.ROLE_EXISTS);
         }
-
-        if (championRepository.findByCurriculumIdAndTopicIdAndSkillpilotId(curriculumId, topicId, skillpilotId)
-                .isPresent()) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT,
-                    "SkillPilot ID already registered for this curriculum/topic");
+        if (championRepository.findAllByCurriculumIdAndTopicIdAndSkillpilotId(curriculumId, topicId, skillpilotId)
+                .stream().anyMatch(role -> role.getAssignmentEndedAt() == null)) {
+            throw new ChampionRoleRefusal(HttpStatus.CONFLICT, ChampionRoleApi.LEARNER_HOLDS_ROLE);
         }
-
         if (topicId != null && !collectGoalAndDescendantIds(curriculumId).contains(topicId)
                 && !isReachable(curriculumId, topicId)) {
-            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Topic is outside the selected curriculum");
+            throw new ChampionRoleRefusal(HttpStatus.BAD_REQUEST, ChampionRoleApi.SCOPE_OUTSIDE_CURRICULUM);
         }
-        CurriculumChampion champion = new CurriculumChampion();
-        champion.setCurriculumId(curriculumId);
-        champion.setTopicId(topicId);
-        champion.setSkillpilotId(skillpilotId);
-        champion.setGithubId(githubId);
-        champion.setIssuesCount(0);
-        champion.setPullRequestsCount(0);
+
+        // Taking a role up again with the same learning record continues its trial evidence. With
+        // another learning record a new role begins; the ended one keeps what it has proven.
+        CurriculumChampion champion = own.stream()
+                .filter(role -> skillpilotId.equals(role.getSkillpilotId()))
+                .findFirst().orElse(null);
+        if (champion != null) {
+            champion.setAssignmentEndedAt(null);
+        } else {
+            champion = new CurriculumChampion();
+            champion.setCurriculumId(curriculumId);
+            champion.setTopicId(topicId);
+            champion.setSkillpilotId(skillpilotId);
+            champion.setGithubId(githubId);
+            champion.setIssuesCount(0);
+            champion.setPullRequestsCount(0);
+        }
 
         CurriculumChampion saved = championRepository.save(champion);
         trialRevision.incrementAndGet();
-        CurriculaMetricsSnapshot snapshot = metricsSnapshot.get();
-        Map<String, List<Mastery>> masteryCache = new HashMap<>();
         CurriculumChampionProfile profile = toProfile(
                 saved,
                 saved.getCurriculumId(),
-                snapshot.goalToRoots(),
-                masteryCache);
+                metricsSnapshot.get().goalToRoots(),
+                new HashMap<>());
         return new ChampionRegistrationResponse(profile);
+    }
+
+    /** The learning record of a new role: the one the request names, or the one of an own active role. */
+    private String learnerOfNewRole(ChampionRegistrationRequest request, String githubId) {
+        String sourceRoleId = normalize(request.learnerFromRoleId());
+        if (sourceRoleId.isEmpty()) {
+            String skillpilotId = normalize(request.skillpilotId());
+            if (skillpilotId.isEmpty()) {
+                throw new ChampionRoleRefusal(HttpStatus.BAD_REQUEST, ChampionRoleApi.REQUEST_INCOMPLETE);
+            }
+            return skillpilotId;
+        }
+        CurriculumChampion source = championRepository.findById(sourceRoleId).orElse(null);
+        if (source == null || source.getAssignmentEndedAt() != null || !githubId.equals(source.getGithubId())) {
+            throw new ChampionRoleRefusal(HttpStatus.NOT_FOUND, ChampionRoleApi.ROLE_NOT_FOUND);
+        }
+        return source.getSkillpilotId();
     }
 
     private List<CurriculumChampionProfile> loadChampions(
@@ -403,9 +413,13 @@ public class CurriculaService {
         if (curriculumId == null || curriculumId.isBlank()) {
             return Collections.emptyList();
         }
+        // An ended role is listed only for what it has proven: a confirmed trial stays evidence.
         return championRepository.findByCurriculumIdOrderByCreatedAtAsc(curriculumId)
                 .stream()
-                .map(champion -> toProfile(champion, curriculumId, goalToRoots, masteryCache))
+                .map(champion -> Map.entry(champion, toProfile(champion, curriculumId, goalToRoots, masteryCache)))
+                .filter(entry -> entry.getKey().getAssignmentEndedAt() == null
+                        || entry.getValue().trial() != null && "completed".equals(entry.getValue().trial().state()))
+                .map(Map.Entry::getValue)
                 .toList();
     }
 
@@ -550,7 +564,8 @@ public class CurriculaService {
         int blockers = findingsAvailable ? quality.humanTrialBlockingRuleFailures() + quality.humanTrialBlockingFindings() : 0;
         long masteredGoals = countMasteredAtomicIds(goals.keySet(),
                 learnerService.getMasteryProjectedToGoalIds(champion.getSkillpilotId(), goals.keySet()));
-        return new ChampionTrialService.Scope(context, label, full, goals, coreReady(quality), blockers,
+        return new ChampionTrialService.Scope(context, label, full, goals,
+                quality != null ? coreReady(quality) : heldByUnitGates(landscape), blockers,
                 findingsAvailable, masteredGoals);
     }
 
@@ -558,9 +573,34 @@ public class CurriculaService {
         return entry != null && Set.of("M5", "M6", "M7").contains(entry.maturity());
     }
 
-    private static String qualityStatus(CurriculumQualityEntry entry, List<CurriculumChampionProfile> champions) {
-        if (entry == null) return null;
-        if (!coreReady(entry)) return "experimental";
+    /**
+     * A course built with units states complete unit coverage; that statement puts it under the unit
+     * gates of CI (unit validator, course formulas, unit contracts). It is the machine QA of a
+     * curriculum the maturity ladder does not cover (Product Owner, 3 December 2026).
+     */
+    private static boolean heldByUnitGates(SkillLandscape landscape) {
+        return landscape != null && "complete".equals(landscape.getLearningUnitCoverage());
+    }
+
+    /**
+     * The public status of a curriculum. One the maturity ladder covers reads its maturity. One it does
+     * not cover is experimental unless the unit gates hold it. Two cases get no judgement at all: a
+     * compatibility or legacy view, which is another look at curricula judged elsewhere, and every
+     * curriculum while no quality status can be read, so that a missing file never turns all of them
+     * experimental.
+     */
+    private static String qualityStatus(CurriculumQualitySnapshot snapshot, LandscapeSummary summary,
+            SkillLandscape landscape, List<CurriculumChampionProfile> champions) {
+        CurriculumQualityEntry entry = snapshot.byLandscapeId().get(summary.getCurriculumId());
+        if (entry == null && (snapshot.byLandscapeId().isEmpty()
+                || summary.isCompatibilityOnly() || summary.isLegacyHiddenByDefault())) {
+            return null;
+        }
+        return qualityStatus(entry != null ? coreReady(entry) : heldByUnitGates(landscape), champions);
+    }
+
+    private static String qualityStatus(boolean machineChecked, List<CurriculumChampionProfile> champions) {
+        if (!machineChecked) return "experimental";
         HumanTrialSummary trial = summarizeTrial(champions);
         if ("completed".equals(trial.state()) && "full".equals(trial.scopeCoverage())) return "human_trial_completed";
         if ("in_progress".equals(trial.state())) return "human_trial_in_progress";

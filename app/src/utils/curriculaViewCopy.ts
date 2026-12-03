@@ -25,13 +25,9 @@ export interface CurriculaViewCopy {
   championIntroTitle: string
   championIntroDescription: string
   championPanels: readonly { title: string; text: string }[]
-  registrationDescription: string
   learningProgressLabel: string
   topicsLabel: string
   noTopicsAvailable: string
-  loggedInAsGithubUser: string
-  deregisterEntriesBadge: (count: number) => string
-  deregisterGoalsBadge: (count: number) => string
   qualityFilterLabel: string
   qualityFilterOptions: Record<CurriculumQualityFilter, string>
   qualityStatusLabels: Record<CurriculumQualityStatus, string>
@@ -71,13 +67,9 @@ export const getCurriculaViewCopy = (language: LabelLanguage): CurriculaViewCopy
           { title: 'Improve', text: 'Give feedback directly on a learning goal. Bring larger or technical topics to GitHub.' },
           { title: 'Connect', text: 'Bring teachers, learners and curriculum owners together.' },
         ],
-        registrationDescription: 'Champion registration is optional and independent of public goal feedback. Register here if you want to take on a longer-term role, or manage an existing role.',
         learningProgressLabel: 'Learning progress',
         topicsLabel: 'Topics',
         noTopicsAvailable: 'No topics available.',
-        loggedInAsGithubUser: 'Logged in as GitHub user',
-        deregisterEntriesBadge: (count: number) => `${count} entries`,
-        deregisterGoalsBadge: (count: number) => `${count} goals`,
         qualityFilterLabel: 'Quality status at least',
         qualityFilterOptions: getCurriculumQualityCopy('en').filterOptions,
         qualityStatusLabels: getCurriculumQualityCopy('en').statusLabels,
@@ -114,13 +106,9 @@ export const getCurriculaViewCopy = (language: LabelLanguage): CurriculaViewCopy
           { title: 'Verbessern', text: 'Gib Feedback direkt am Lernziel. Größere oder technische Themen gehören auf GitHub.' },
           { title: 'Vernetzen', text: 'Verbinde Lehrende, Lernende und Curriculum-Verantwortliche.' },
         ],
-        registrationDescription: 'Die Champion-Registrierung ist freiwillig und unabhängig vom öffentlichen Lernziel-Feedback. Melde dich hier für ein längerfristiges Engagement an oder verwalte eine bestehende Rolle.',
         learningProgressLabel: 'Lernfortschritt',
         topicsLabel: 'Themen',
         noTopicsAvailable: 'Keine Themen verfügbar.',
-        loggedInAsGithubUser: 'Als GitHub-Nutzer eingeloggt',
-        deregisterEntriesBadge: (count: number) => `${count} Einträge`,
-        deregisterGoalsBadge: (count: number) => `${count} Ziele`,
         qualityFilterLabel: 'Qualitätsstatus mindestens',
         qualityFilterOptions: getCurriculumQualityCopy('de').filterOptions,
         qualityStatusLabels: getCurriculumQualityCopy('de').statusLabels,

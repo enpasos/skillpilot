@@ -29,7 +29,7 @@ export const getCurriculumDropdownCopy = (
         qualityFilterLabel: getCurriculumQualityCopy(language).filterLabel,
         qualityFilterOptions: getCurriculumQualityCopy(language).filterOptions,
         qualityStatusUnavailable: 'QS-Status derzeit nicht verfügbar. Alle Curricula dieser Kategorie werden angezeigt.',
-        noQualityMatches: 'Keine Curricula mit mindestens diesem QS-Status in dieser Kategorie.',
+        noQualityMatches: 'Keine Curricula mit mindestens diesem QS-Status in dieser Kategorie. Ein niedrigerer Status oder „Alle“ zeigt weitere.',
       }
     : {
         categoryLabels: {
@@ -42,6 +42,6 @@ export const getCurriculumDropdownCopy = (
         qualityFilterLabel: getCurriculumQualityCopy(language).filterLabel,
         qualityFilterOptions: getCurriculumQualityCopy(language).filterOptions,
         qualityStatusUnavailable: 'QA status is currently unavailable. All curricula in this category are shown.',
-        noQualityMatches: 'No curricula with at least this QA status in this category.',
+        noQualityMatches: 'No curricula with at least this QA status in this category. A lower status or “All” shows more.',
       }
 )

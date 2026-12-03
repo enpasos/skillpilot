@@ -42,6 +42,16 @@ learning sections. Removed: "Vorbereitung vervollständigen" with its preview,
 the "Aufgabenabdeckung" comparison and the exam wording; do not rebuild them.
 See the decision at the top of `AGENTS.md` and §10.2.
 
+**Quality status outside the maturity ladder (Product Owner, 3 December
+2026).** A curriculum the ladder M0–M7 does not cover is experimental, except
+a course built with units that states `learningUnitCoverage: "complete"`: its
+unit gates make it machine-checked (today Linear Algebra, the only university
+offer the preset of the learning start shows). Compatibility and legacy views
+get no judgement, and nothing does while no status can be read. Champion roles
+are shown and ended one at a time on the curricula page, a new role can take
+the learning record of an own role, and refusals carry a code of
+`ChampionRoleApi`. See `AGENTS.md` §7.5.
+
 **Card memorization (23 November 2026, issue #85).** Cards are not graph
 goals. A card enters the learner's box only when its understanding goals
 (card field `originGoalIds`) in the Personal Curriculum are passed or credited,
