@@ -94,6 +94,23 @@ class Counting(unittest.TestCase):
         after = dashboard.unit_counter(sections, goals, True)([s for s in sections if s.parent is None])
         self.assertEqual((after["placed"], after["tasked"]), ([5, 6], [2, 3]))
 
+    def test_a_unit_bound_by_a_learning_material_takes_no_moved_task(self):
+        goals = catalog(g1="goal", g2="goal", one=[], twice=[])
+        goals["one"]["requires"], goals["twice"]["requires"] = ["g1"], ["g2"]
+        roots = structure("root", structure("part", structure("a", *entries("g1")), structure("b", *entries("g2")),
+                                            structure("exercises", *entries("one", "twice")),
+                                            structure("more", *entries("twice"))))
+        sections = dashboard.sections_of({"rootNodes": [roots]}, goals)
+        dashboard.place_tasks(sections, goals, {"a"})
+        self.assertEqual({s.id: s.own for s in sections}["a"], {"g1"})  # the reviewed cut stays as it is
+        self.assertEqual({s.id: s.closes for s in sections}["exercises"], {"one"})  # `one` closes `part` instead
+        self.assertEqual({s.id: s.own for s in sections}["b"], {"g2"})  # a task the view places twice stays
+
+        store = Files()
+        store.add(dashboard.MATERIALS, {"materials": ["DE/Gymnasium/materials/x/a.json"]})
+        store.add(dashboard.GYMNASIUM + "materials/x/a.json", {"unit": {"compositionNodeId": "a", "viewIds": ["v1", "v2"]}})
+        self.assertEqual(dashboard.bound_units(store.files, store), {"v1": {"a"}, "v2": {"a"}})
+
     def test_the_task_rule_counts_only_from_the_commit_that_carries_it(self):
         store, goals = Files(), catalog(g1="goal", t1=[])
         goals["t1"]["requires"] = ["g1"]

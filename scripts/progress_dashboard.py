@@ -34,7 +34,7 @@ Only the standard library is needed. The page listens on 127.0.0.1 and sends not
 """
 
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from datetime import datetime
 from fnmatch import fnmatchcase
 import hashlib
@@ -62,6 +62,7 @@ BERLIN = ZoneInfo("Europe/Berlin")
 GYMNASIUM = "curricula/DE/Gymnasium/"
 COURSE = "curricula/US/MIT_OCW/18.06-aligned/"
 ASSETS = "/assets/goal-visualizations/"
+MATERIALS = "curricula/unit-learning-materials.json"
 UNIT_SIZE = 8  # understanding goals of one unit, as in the linear algebra course
 MINIMUM_ITEMS, MINIMUM_DAYS = 10, 2  # less progress than this is a side effect of other work, not a pace
 DAY = 86400
@@ -110,8 +111,8 @@ class Objects:
 def tree(commit, markers=()):
     """Return the JSON files the dashboard reads, as path -> blob ID; the marker of each rule that is there."""
     listing = git("ls-tree", "-r", "-z", commit, "--", *(GYMNASIUM + name for name in (
-        "canonical/", "composition-views/", "memory-decks/", "mapping/", "quality/goal-visualization-qa/")), COURSE,
-        *markers)
+        "canonical/", "composition-views/", "memory-decks/", "mapping/", "materials/",
+        "quality/goal-visualization-qa/")), COURSE, MATERIALS, *markers)
     files = {}
     for entry in filter(None, listing.decode().split("\0")):
         meta, path = entry.split("\t", 1)
@@ -185,13 +186,26 @@ def sections_of(view, goals):
     return sections
 
 
-def place_tasks(sections, goals):
+def bound_units(files, objects):
+    """Return view -> the sections whose cut a learning material binds: such a unit takes no moved task."""
+    bound = defaultdict(set)
+    for name in objects.json(files[MATERIALS]).get("materials") or [] if MATERIALS in files else []:
+        unit = (objects.json(files["curricula/" + name]) if "curricula/" + name in files else {}).get("unit") or {}
+        for view_id in unit.get("viewIds") or []:
+            bound[view_id].add(unit.get("compositionNodeId"))
+    return bound
+
+
+def place_tasks(sections, goals, bound=frozenset()):
     """Apply the rule of phase 2: a task belongs to the unit of what it examines.
 
     A task in a section without understanding goals examines the understanding goals it requires directly. It moves to
-    the lowest section that holds all of them. Where that section lies above its own, it stays: its section is the
-    task group of that unit ("Abiturprüfung"). A task that examines no goal of the view stays as well.
+    the lowest section that holds all of them and that no learning material binds (`bound`, the reviewed cuts). Where
+    that section lies above its own, it stays: its section is the task group of that unit ("Abiturprüfung"). A task
+    that examines no goal of the view stays as well, and so does a task that the view places twice. The application
+    has the rule in app/src/utils/taskUnitPlacement.ts; keep the two aligned.
     """
+    twice = {g for g, count in Counter(g for s in sections for g in s.own).items() if count > 1}
     home = {g: s for s in sections for g in s.own if kind_of(goals[g]) in ("goal", "opening")}
     content = {}
     for section in reversed(sections):  # children come after their parent
@@ -206,10 +220,11 @@ def place_tasks(sections, goals):
         if content[id(section)]:
             continue
         above = list(chain(section))
-        for task in sorted(g for g in section.own if kind_of(goals[g]) == "task"):
+        for task in sorted(g for g in section.own if kind_of(goals[g]) == "task" and g not in twice):
             examined = {atom for required in goals[task].get("requires") or [] for atom in atoms_below(required, goals)}
             chains = [list(chain(home[g])) for g in sorted(examined & home.keys())]
-            unit = next((s for s in chains[0] if all(any(s is o for o in c) for c in chains)), None) if chains else None
+            unit = next((s for s in chains[0] if s.id not in bound and all(any(s is o for o in c) for c in chains)),
+                        None) if chains else None
             if unit is None:
                 continue
             if any(unit is s for s in above):
@@ -339,6 +354,7 @@ def measure_subject(config, files, objects, marker=None, task_marker=None):
                         sourced[path.split("/")[4]].update(atoms_below(goal_id, goals))
 
     views = defaultdict(lambda: defaultdict(list))
+    bound = bound_units(files, objects) if tasks_follow else {}
     places = defaultdict(lambda: defaultdict(set))  # Land -> target -> the sections that own it in the Land's views
     hessian, converted, as_units = set(), [0, 0], [0, 0]
     for path, blob in sorted(files.items()):
@@ -346,7 +362,7 @@ def measure_subject(config, files, objects, marker=None, task_marker=None):
             view = objects.json(blob)
             scope, sections = view.get("scope") or {}, sections_of(view, goals)
             if tasks_follow:
-                place_tasks(sections, goals)
+                place_tasks(sections, goals, bound.get(view.get("viewId"), frozenset()))
             land = scope.get("jurisdiction") or "DE"
             if scope.get("durationModel") != "G8":  # G8 places the same goals in other school years by design
                 for section in sections:
@@ -520,7 +536,8 @@ def inputs(config, files, markers=()):
         return {path: blob for path, blob in files.items() if path.startswith(COURSE)}
     starts = (GYMNASIUM + f"canonical/DE_DEU_S_GYM_CANONICAL_{config['catalog']}.de.json",
               GYMNASIUM + f"composition-views/{config['views']}/", GYMNASIUM + "memory-decks/",
-              GYMNASIUM + f"quality/goal-visualization-qa/{config['ledger']}.qa.json")
+              GYMNASIUM + f"quality/goal-visualization-qa/{config['ledger']}.qa.json", GYMNASIUM + "materials/",
+              MATERIALS)
     return {path: blob for path, blob in files.items() if path.startswith(starts) or path in markers
             or path.startswith(GYMNASIUM + "mapping/") and any(word in path for word in config["mapping"])}
 
