@@ -33,6 +33,15 @@ export interface CoursePlanCopy {
   kindLearning: string
   kindBuffer: string
   kindMilestone: string
+  kindFocus: string
+  kindDate: string
+  focusLabel: string
+  focusEmpty: string
+  chooseFocus: string
+  closeFocusSelection: string
+  setFocus: string
+  focusDefaultTitle: string
+  focusGoalCount: (goals: number, tasks: number) => string
   milestonePlanningHint: string
   goalLabel: string
   goalPlaceholder: string
@@ -138,7 +147,7 @@ const de: CoursePlanCopy = {
   addFirstBlock: 'Ersten Abschnitt planen',
   addBlock: 'Abschnitt hinzufügen',
   emptyTitle: 'Dein erster Planabschnitt',
-  emptyBody: 'Beginne mit einem überschaubaren Abschnitt. Weitere Lernphasen, Puffer und Termine kannst du danach ergänzen.',
+  emptyBody: 'Beginne mit einem überschaubaren Abschnitt, oder setze mit „Lernfokus setzen“ einen Fokus auf frei gewählte Lernziele. Weitere Lernphasen, Puffer und Termine kannst du danach ergänzen.',
   emptySteps: [
     'Thema im Curriculum auswählen und Von-bis-Zeitraum festlegen',
     'Abschnitt speichern; weitere Themen, Puffer oder Termine ergänzen',
@@ -152,7 +161,7 @@ const de: CoursePlanCopy = {
   undoUnavailable: 'Noch keine Planänderung zum Rückgängigmachen',
   savedLocally: 'Entwurf auf diesem Gerät gespeichert',
   applyChangesHint: 'Für den Schüler gilt er erst nach „Änderungen übernehmen“ oder „Für Schüler aktivieren“.',
-  milestoneScopeWithoutSchedule: 'Klausurstoff ausgewählt · Zeitplanung offen',
+  milestoneScopeWithoutSchedule: 'Lernfokus gesetzt · kein Tages- oder Wochenziel',
   unsavedLocally: 'Nicht gespeicherte Änderungen',
   saveFailed: 'Der Kursplan konnte in diesem Browser nicht gespeichert werden.',
   formTitleNew: 'Neuen Planabschnitt anlegen',
@@ -160,18 +169,27 @@ const de: CoursePlanCopy = {
   kindLabel: 'Art des Abschnitts',
   kindLearning: 'Lernabschnitt',
   kindBuffer: 'Puffer',
-  kindMilestone: 'Termin / Meilenstein',
-  milestonePlanningHint: 'Die ausgewählten Themen legen den Lernumfang für diesen Termin fest. Für Tages- oder Wochenziele plane die Vorbereitung als eigenen Lernabschnitt.',
+  kindMilestone: 'Lernfokus / Termin',
+  kindFocus: 'Lernfokus',
+  kindDate: 'Termin',
+  focusLabel: 'Lernfokus',
+  focusEmpty: 'Noch keine Lernziele ausgewählt. Ohne Auswahl ist dies ein reiner Termin.',
+  chooseFocus: 'Lernziele auswählen',
+  closeFocusSelection: 'Auswahl schließen',
+  setFocus: 'Lernfokus setzen',
+  focusDefaultTitle: 'Lernfokus',
+  focusGoalCount: (goals, tasks) => `${goals} Lernziel${goals === 1 ? '' : 'e'}${tasks > 0 ? ` · ${tasks} Aufgabe${tasks === 1 ? '' : 'n'}` : ''}`,
+  milestonePlanningHint: 'Der Schüler arbeitet an den ausgewählten Lernzielen; Voraussetzungen innerhalb der Auswahl kommen zuerst. Der Fokus gilt, bis du ihn pausierst oder entfernst; der Termin zeigt, bis wann er gedacht ist. Tages- oder Wochenziele entstehen nur durch Lernabschnitte.',
   goalLabel: 'Thema',
   goalPlaceholder: 'Noch kein Thema ausgewählt',
   chooseTopic: 'Thema auswählen',
   changeTopic: 'Thema ändern',
   closeTopicSelection: 'Themenauswahl schließen',
   customTitleLabel: 'Bezeichnung',
-  customTitlePlaceholder: 'z. B. Klausurvorbereitung oder Reserve',
+  customTitlePlaceholder: 'z. B. Reserve oder Wiederholung',
   startDateLabel: 'Von',
   endDateLabel: 'Bis einschließlich',
-  dueDateLabel: 'Fällig am',
+  dueDateLabel: 'Termin',
   saveBlock: 'Abschnitt speichern',
   cancel: 'Abbrechen',
   edit: 'Bearbeiten',
@@ -243,7 +261,7 @@ const de: CoursePlanCopy = {
   publishUnavailable: 'Der Plan kann nicht bereitgestellt werden, weil ein Abschnitt keine Lernziele des aktuellen Curriculums enthält.',
   publishDisabledUnsaved: 'Speichere oder verwirf zuerst die noch offenen Änderungen.',
   publishDisabledNotCalculable: 'Der Plan muss vollständig auswertbar sein, bevor er bereitgestellt werden kann.',
-  publishDisabledNoLearningGoals: 'Wähle Klausurstoff oder ergänze einen Lernabschnitt mit offenen Lernzielen.',
+  publishDisabledNoLearningGoals: 'Setze einen Lernfokus oder ergänze einen Lernabschnitt mit offenen Lernzielen.',
   publishNoOpenGoals: 'Der Plan enthält für dieses Fach keine offenen Lernziele mehr.',
   publishConflict: 'Der Fachplan im Cockpit wurde inzwischen geändert. Nichts wurde überschrieben. Bitte prüfe den aktuellen Stand erneut.',
   publishFailed: 'Der Plan konnte nicht im Cockpit bereitgestellt werden.',
@@ -266,7 +284,7 @@ const en: CoursePlanCopy = {
   addFirstBlock: 'Plan the first section',
   addBlock: 'Add section',
   emptyTitle: 'Your first plan section',
-  emptyBody: 'Start with one manageable section. Add learning phases, buffers, and milestones afterwards.',
+  emptyBody: 'Start with one manageable section, or use “Set a learning focus” to focus on freely chosen learning goals. Add learning phases, buffers, and dates afterwards.',
   emptySteps: [
     'Choose a topic in the curriculum and set its date range',
     'Save the section; add topics, buffer time or milestones',
@@ -280,7 +298,7 @@ const en: CoursePlanCopy = {
   undoUnavailable: 'No plan change to undo yet',
   savedLocally: 'Draft saved on this device',
   applyChangesHint: 'It applies to the learner only after “Apply changes” or “Activate for learner”.',
-  milestoneScopeWithoutSchedule: 'Exam topics selected · schedule pending',
+  milestoneScopeWithoutSchedule: 'Learning focus set · no daily or weekly target',
   unsavedLocally: 'Unsaved changes',
   saveFailed: 'The course plan could not be saved in this browser.',
   formTitleNew: 'Add a plan section',
@@ -288,18 +306,27 @@ const en: CoursePlanCopy = {
   kindLabel: 'Section type',
   kindLearning: 'Learning section',
   kindBuffer: 'Buffer',
-  kindMilestone: 'Milestone / deadline',
-  milestonePlanningHint: 'The selected topics define the learning scope for this date. Schedule preparation as a separate learning section to set daily or weekly targets.',
+  kindMilestone: 'Learning focus / date',
+  kindFocus: 'Learning focus',
+  kindDate: 'Date',
+  focusLabel: 'Learning focus',
+  focusEmpty: 'No learning goals selected yet. Without a selection this is a date only.',
+  chooseFocus: 'Select learning goals',
+  closeFocusSelection: 'Close selection',
+  setFocus: 'Set a learning focus',
+  focusDefaultTitle: 'Learning focus',
+  focusGoalCount: (goals, tasks) => `${goals} learning goal${goals === 1 ? '' : 's'}${tasks > 0 ? ` · ${tasks} task${tasks === 1 ? '' : 's'}` : ''}`,
+  milestonePlanningHint: 'The learner works on the selected learning goals; prerequisites within the selection come first. The focus applies until you pause or remove it; the date shows by when it is meant. Daily or weekly targets come only from learning sections.',
   goalLabel: 'Topic',
   goalPlaceholder: 'No topic selected yet',
   chooseTopic: 'Select topic',
   changeTopic: 'Change topic',
   closeTopicSelection: 'Close topic selection',
   customTitleLabel: 'Label',
-  customTitlePlaceholder: 'e.g. Exam preparation or reserve',
+  customTitlePlaceholder: 'e.g. Reserve or revision',
   startDateLabel: 'From',
   endDateLabel: 'Through',
-  dueDateLabel: 'Due on',
+  dueDateLabel: 'Date',
   saveBlock: 'Save section',
   cancel: 'Cancel',
   edit: 'Edit',
@@ -371,7 +398,7 @@ const en: CoursePlanCopy = {
   publishUnavailable: 'The plan cannot be made available because a section contains no learning goals of the current curriculum.',
   publishDisabledUnsaved: 'Save or discard the pending changes first.',
   publishDisabledNotCalculable: 'The plan must be fully evaluable before it can be made available.',
-  publishDisabledNoLearningGoals: 'Select exam topics or add a learning section with open learning goals.',
+  publishDisabledNoLearningGoals: 'Set a learning focus or add a learning section with open learning goals.',
   publishNoOpenGoals: 'The plan contains no remaining open learning goals for this subject.',
   publishConflict: 'The cockpit subject plan has changed in the meantime. Nothing was overwritten. Please check the current version again.',
   publishFailed: 'The plan could not be made available in the cockpit.',

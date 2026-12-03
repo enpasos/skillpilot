@@ -239,7 +239,7 @@ class ExamLearningScopeIntegrationTest {
         assertThat(status.learningScope().targetGoalCount()).isEqualTo(12);
         assertThat(status.learningScope().schedulingState()).isEqualTo("unscheduled");
         assertThat(status.periodText()).isEqualTo("Zeitplanung offen");
-        assertThat(status.subjectLine()).contains("Klausurvorbereitung: 1 von 12").doesNotContain("Keine Lernziele eingeplant");
+        assertThat(status.subjectLine()).contains("Lernfokus: 1 von 12").doesNotContain("Keine Lernziele eingeplant");
         assertThat(status.periodGauge().target()).isZero();
         assertThat(status.balanceGauge()).isNull();
         assertThat(status.balance().rueckstand()).isZero();

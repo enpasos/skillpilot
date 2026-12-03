@@ -8,7 +8,7 @@ Am 5. September 2026 vom Product Owner zur Planung und Umsetzung freigegeben; er
 
 Die Lehrkraft kann aus dem für ihren Kurs geltenden Lernzielbuch eine überschaubare Unterrichtseinheit planen: passende Ziele verstehen und auswählen, zeitlich einordnen und anschließend erkennen, welche Ziele noch ungeplant sind und welche Voraussetzungen außerhalb oder zeitlich nach der Einheit liegen.
 
-Die erste Ausbaustufe verbindet die vorhandene Kursplanung mit dem Lernzielbuch, ohne ein zweites Planmodell oder eine zentrale Klassenverwaltung einzuführen. Bestehende Planabschnitte, lokale Revisionen, Datumsprüfungen und die ausdrückliche Übernahme in persönliche Lernpläne werden wiederverwendet. Die anschließende Klausurvorbereitung (@ref{sec:exam-preparation-planning}) ergänzt Klausurstoff- und Aufgabenabdeckung, eine Vorschau zur Vorbereitungsvervollständigung und einzeln deaktivierbare Planabschnitte.
+Die erste Ausbaustufe verbindet die vorhandene Kursplanung mit dem Lernzielbuch, ohne ein zweites Planmodell oder eine zentrale Klassenverwaltung einzuführen. Bestehende Planabschnitte, lokale Revisionen, Datumsprüfungen und die ausdrückliche Übernahme in persönliche Lernpläne werden wiederverwendet. Der Lernfokus (@ref{sec:exam-preparation-planning}) ergänzt eine frei gewählte Menge von Lernzielen als Plan für sich und einzeln deaktivierbare Planabschnitte.
 
 Ein lokaler Lernabschnitt ordnet Unterrichtstermine und ausgewählte Ziel-IDs. Sein Titel kann beispielsweise „Kinematik“ lauten. Ob eine Person das Lernversprechen einer bestimmten Einheitenfassung nachgewiesen hat, ist eine andere Auskunft. Ein späterer Einheitenauftrag müsste diesen Anspruch bei der Planerstellung ausdrücklich benennen.
 

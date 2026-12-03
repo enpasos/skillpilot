@@ -8,6 +8,7 @@ import type { ClassSession } from '../trainerTypes'
 import {
   activateLearnerLearningPlans,
   previewLearnerLearningPlans,
+  LEARNING_PLAN_NO_OPEN_GOALS,
   LEARNING_PLAN_PREREQUISITE_SCHEDULE_CONFLICT,
   LearnerLearningPlanApiError,
 } from '../utils/learnerLearningPlanApi'
@@ -67,6 +68,13 @@ const isDefiniteRejection = (error: unknown) => error instanceof LearnerLearning
   && error.status !== 408
   && error.status !== 429
 
+/**
+ * The one refusal a trainer can act on at once: every scheduled goal of a plan is already achieved.
+ * The server names it by code; its error bodies carry no message text.
+ */
+const isNoOpenGoalsRejection = (error: unknown) => error instanceof LearnerLearningPlanApiError
+  && error.errorCode === LEARNING_PLAN_NO_OPEN_GOALS
+
 const copyFor = (language: 'de' | 'en') => language === 'de'
   ? {
       listLabel: 'Gemeinsame Lernplanung',
@@ -78,7 +86,7 @@ const copyFor = (language: 'de' | 'en') => language === 'de'
       update: 'Änderungen übernehmen',
       curriculumReview: 'Curriculum geändert – Plan prüfen',
       current: 'Aktiv für den Schüler',
-      examScopeWithoutSchedule: 'Klausurstoff ausgewählt · Zeitplanung offen',
+      focusWithoutSchedule: 'Lernfokus gesetzt · kein Tages- oder Wochenziel',
       preview: 'Schülervorschau',
       paused: 'Planbegleitetes Lernen ist derzeit ausgeschaltet.',
       noPlans: 'Noch ist kein Fachplan angelegt. Lege unten einen Abschnitt an.',
@@ -89,9 +97,10 @@ const copyFor = (language: 'de' | 'en') => language === 'de'
       goalsChanged: (labels: string) => `${labels}: Der Entwurf umfasst heute andere Lernziele als der Plan des Schülers. Beim Übernehmen wird sein Plan auf diesen Stand gebracht.`,
       previewUnavailable: 'Die Planung konnte gerade nicht geprüft werden. Es wurde nichts geändert. Bitte versuche es erneut.',
       previewRejected: 'Diese Planung kann so nicht übernommen werden. Es wurde nichts geändert. Prüfe die Abschnitte der geänderten Fächer.',
+      noOpenGoals: 'Ein geänderter Fachplan enthält keine offenen Lernziele mehr: Was seine Lernabschnitte einplanen, ist schon erreicht. Wähle andere Lernziele oder setze einen Lernfokus. Es wurde nichts geändert.',
       scopeChanged: 'Beim Schüler gibt es weitere gültige Fachpläne, die in dieser Fächerauswahl fehlen. Prüfe das persönliche Curriculum und aktualisiere die Fächerauswahl, bevor du die gemeinsame Planung übernimmst.',
       confirmTitle: 'Diese Planung für den Schüler übernehmen?',
-      confirmBody: 'Die aufgeführten Fachpläne werden übernommen und planbegleitetes Lernen wird eingeschaltet. Ausgewählter Klausurstoff legt den Lernumfang fest; Tages- oder Wochenziele entstehen erst durch Lernabschnitte. Ein zulässiges Lernziel wird ausgewählt, sofern eines verfügbar ist.',
+      confirmBody: 'Die aufgeführten Fachpläne werden übernommen und planbegleitetes Lernen wird eingeschaltet. Ein Lernfokus legt fest, woran der Schüler arbeitet; Tages- oder Wochenziele entstehen erst durch Lernabschnitte. Ein zulässiges Lernziel wird ausgewählt, sofern eines verfügbar ist.',
       cancel: 'Abbrechen',
       confirm: 'Planung jetzt übernehmen',
       saving: 'Wird wirksam gemacht …',
@@ -124,7 +133,7 @@ const copyFor = (language: 'de' | 'en') => language === 'de'
       update: 'Apply changes',
       curriculumReview: 'Curriculum changed – review plan',
       current: 'Active for learner',
-      examScopeWithoutSchedule: 'Exam topics selected · schedule pending',
+      focusWithoutSchedule: 'Learning focus set · no daily or weekly target',
       preview: 'Learner preview',
       paused: 'Plan-guided learning is currently switched off.',
       noPlans: 'No subject plan exists yet. Add a section below.',
@@ -135,9 +144,10 @@ const copyFor = (language: 'de' | 'en') => language === 'de'
       goalsChanged: (labels: string) => `${labels}: the draft holds other learning goals today than the learner's plan. Applying it brings the learner's plan to this state.`,
       previewUnavailable: 'The planning could not be checked just now. Nothing was changed. Try again.',
       previewRejected: 'This planning cannot be applied as it is. Nothing was changed. Check the sections of the changed subjects.',
+      noOpenGoals: 'A changed subject plan holds no open learning goals any more: what its learning sections schedule is already achieved. Choose other learning goals or set a learning focus. Nothing was changed.',
       scopeChanged: 'The learner has other valid subject plans missing from this subject selection. Check the personal curriculum and update the subject selection before applying the shared planning.',
       confirmTitle: 'Apply this planning for the learner?',
-      confirmBody: 'The listed subject plans will be applied and plan-guided learning will be enabled. Selected exam topics define the learning scope; daily or weekly targets require learning sections. An eligible learning goal is selected when available.',
+      confirmBody: 'The listed subject plans will be applied and plan-guided learning will be enabled. A learning focus defines what the learner works on; daily or weekly targets require learning sections. An eligible learning goal is selected when available.',
       cancel: 'Cancel',
       confirm: 'Apply planning now',
       saving: 'Activating …',
@@ -400,7 +410,9 @@ export const TrainerLearningPlanActivation = ({
           ? copy.scopeChanged
           : !subjectsWereRead
             ? ''
-            : isDefiniteRejection(loadError) ? copy.previewRejected : copy.previewUnavailable)
+            : isNoOpenGoalsRejection(loadError)
+              ? copy.noOpenGoals
+              : isDefiniteRejection(loadError) ? copy.previewRejected : copy.previewUnavailable)
     } finally {
       if (loadRequestTokenRef.current === token) prepareInFlightRef.current = false
     }
@@ -574,7 +586,7 @@ export const TrainerLearningPlanActivation = ({
                       <span className="block text-sm font-semibold">{subject.label}</span>
                       <span className="block text-xs">{subject.status === 'review-required' && subject.issue === 'server-plan-stale' ? copy.curriculumReview : copy.status[subject.status]}</span>
                       {subject.copy?.atomicGoalCount === 0 && hasActiveCoursePlanMilestoneScope(subject.copy.blocks)
-                        && <span className="mt-1 block text-xs">{copy.examScopeWithoutSchedule}</span>}
+                        && <span className="mt-1 block text-xs">{copy.focusWithoutSchedule}</span>}
                     </span>
                     <Pencil size={14} className="shrink-0" aria-hidden="true" />
                   </button>

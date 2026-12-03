@@ -1,4 +1,4 @@
-# Klausurstoff, Aufgabenabdeckung und Vorbereitung
+# Lernfokus: frei gewählte Lernziele
 
 > Generated artifact. Do not edit manually.
 >
@@ -8,54 +8,54 @@
 
 **Sprache / Language:** **Deutsch (DE)** · [English (EN)](exam-preparation-planning.en.md) | **PDF:** [Deutsches PDF](../didactic/skillpilot-didactics-and-planning.de.pdf) · [English PDF](../didactic/skillpilot-didactics-and-planning.en.pdf)
 
-**Kompendium:** [§1 Feynman](../didactic/feynman-rules.de.md) · [§2 Autopilot](../didactic/frontier-goal-selection-strategies-autopilot.de.md) · [§3 Lerngeschwindigkeit](../didactic/learning-velocity.de.md) · [§4 Lernplanstatus](../didactic/unified-learning-plan-status.md) · [§5 Lernzielbuch-Planung](../skill-graph/teacher-goal-book-time-planning.md) · **§6 Klausurvorbereitung** · [§7 Update-Kontinuität](course-plan-update-continuity.md) · [§8 Lehrkraftansicht](existing-learner-teacher-view.de.md)
+**Kompendium:** [§1 Feynman](../didactic/feynman-rules.de.md) · [§2 Autopilot](../didactic/frontier-goal-selection-strategies-autopilot.de.md) · [§3 Lerngeschwindigkeit](../didactic/learning-velocity.de.md) · [§4 Lernplanstatus](../didactic/unified-learning-plan-status.md) · [§5 Lernzielbuch-Planung](../skill-graph/teacher-goal-book-time-planning.md) · **§6 Lernfokus** · [§7 Update-Kontinuität](course-plan-update-continuity.md) · [§8 Lehrkraftansicht](existing-learner-teacher-view.de.md)
 
 ---
 <a id="sec-exam-preparation-planning"></a>
-## 6. Klausurstoff, Aufgabenabdeckung und Vorbereitung
+## 6. Lernfokus: frei gewählte Lernziele
 
-Die Kursplanung verbindet einen Klausurtermin mit ausdrücklich ausgewählten Themen und Aufgabenpaketen (ohne Prioritätsgewichtung). Der Meilenstein beschreibt Termin und gewählten Lernumfang; erst datierte Lernabschnitte erzeugen Wochenpensen und zeitliche Bilanzen. Einstieg: **Kursplanung → Kurs öffnen → Planung**.
+Ein **Lernfokus** ist eine frei gewählte Menge von Lernzielen eines Fachs, auf die sich eine Lernperson für eine Zeit konzentriert, zum Beispiel die mit ihr vereinbarten Lernziele vor einer Klausur. Die Lernziele müssen nicht zusammenhängen und dürfen aus beliebigen Themen stammen. Ein Lernfokus ist ein Plan für sich: Er braucht keinen Lernabschnitt neben sich. Er hat einen Termin, bis zu dem er gedacht ist; Tages- und Wochenziele entstehen nur durch datierte Lernabschnitte. Einstieg: **Kursplanung → Kurs öffnen → Planung → Lernfokus setzen**.
 
-<a id="sec-exam-three-statements"></a>
-### 6.1. Drei verschiedene Aussagen
+Der Lernfokus ersetzt seit dem 3. Dezember 2026 die frühere Klausurvorbereitung (Entscheidung des Product Owners). Entfallen sind der Vergleich von Klausurstoff und Aufgabenabdeckung und die Vorschau „Vorbereitung vervollständigen“ mit dem daraus erzeugten Lernabschnitt. Was die Lernperson bearbeitet, sagt jetzt die Auswahl selbst.
+
+<a id="sec-learning-focus-selection"></a>
+### 6.1. Auswahl und passende Aufgaben
 
 | Bereich | Bedeutung |
 | --- | --- |
-| **Klausurstoff** | Ausgewählte Themen und ihre sichtbaren `contains`-Unterbäume. |
-| **Aufgabenabdeckung** | Explizite `examData.coveredGoalIds` der ausgewählten Aufgabenpakete. |
-| **Vorbereitung** | Noch offene Lernziele und erforderliche Grundlagen, die vor dem Termin bearbeitet werden sollen. |
+| **Lernziele** | Einzeln angekreuzte Lernziele aus beliebigen Themen. Ein Häkchen an einem Thema wählt alle sichtbaren Lernziele seines `contains`-Unterbaums. |
+| **Passende Aufgaben** | Aufgaben, deren ausdrücklich zugeordnete Lernziele (`examData.coveredGoalIds`) alle in der Auswahl liegen. Eine angekreuzte Aufgabe ist Teil des Lernfokus. |
+| **Termin** | Der Tag, bis zu dem der Lernfokus gedacht ist. Er erzeugt kein Pensum und beendet den Lernfokus nicht. |
 
-Die Abdeckungsansicht zeigt beide Richtungen: ausgewählte Themen ohne zugeordnete Aufgabe und zusätzliche Aufgabenthemen. Verfügbare Aufgaben zählen erst nach Auswahl; Prüfungsziele werden getrennt von Lernthemen gezählt, kanonische Ziele jeweils höchstens einmal.
+Lernziele und Aufgaben werden getrennt gezählt, kanonische Ziele jeweils höchstens einmal. Eine Aufgabe zählt erst, wenn sie angekreuzt ist. Eine `requires`-Kante macht ein Lernziel nicht zum Teil der Auswahl. Verweist `coveredGoalIds` auf einen kanonischen Cluster, den die Kursansicht in sichtbare Einzelziele auflöst, fasst die Referenz nur diese sichtbaren Ziele zusammen; ausgeblendete Ziele kommen dadurch nicht in den Kurs.
 
-Eine `requires`-Kante begründet Vorbereitung, keine geprüfte Leistung, und Metadatenzuordnungen sind kein neuer fachlicher Qualitätsnachweis (die Oberfläche spricht von *hinterlegter Themenzuordnung*). Nicht verfügbare Aufgaben werden ausgewiesen statt eingeplant; verweist `coveredGoalIds` auf einen kanonischen Cluster, den die Kursansicht in sichtbare Einzelziele auflöst, fasst die Referenz nur diese bereits sichtbaren Ziele zusammen, ohne ausgeblendete Ziele einzuschleusen.
+Ob eine absolvierte Aufgabe zu einem qualifizierenden Einheitenabschluss beiträgt, entscheidet im Entwurf vom 19. November die fachlich geprüfte Einheiten- und Prüfungsfassung. Ein Vermerk in `coveredGoalIds` allein trägt diesen Schluss nicht.
 
-Die Auswahl eines Aufgabenpakets vereinbart den Stoff für die Vorbereitung. Ob eine absolvierte Aufgabe zu einem qualifizierenden Einheitenabschluss beiträgt, entscheidet im Entwurf vom 19. November die fachlich geprüfte Einheiten- und Prüfungsfassung. Ein Vermerk in `coveredGoalIds` allein trägt diesen Schluss nicht.
+In der Kinematik stehen unter **Physik → E-Phase → Übungen** zwei Aufgaben zur Wahl (*Senkrechter Wurf: Vorzeichen, Scheitelpunkt und Rückkehr* sowie *Waagerechter Wurf: Zwei Bewegungen, eine gemeinsame Zeit*), je sechs Teilaufgaben (36 BE) mit deutschen und englischen Lösungen und Bewertungsrastern für schriftliche Bewegungsgesetze, Diagramme und Begründungen ohne Vektorrechnung (ohne Nachweis praktischer Experimentierkompetenz).
 
-In der Kinematik ergänzen unter **Physik → E-Phase → Übungen** zwei Aufgabenpakete (*Senkrechter Wurf: Vorzeichen, Scheitelpunkt und Rückkehr* sowie *Waagerechter Wurf: Zwei Bewegungen, eine gemeinsame Zeit*) je sechs Teilaufgaben (36 BE) mit deutschen und englischen Lösungen und Bewertungsrastern für schriftliche Bewegungsgesetze, Diagramme und Begründungen ohne Vektorrechnung (ohne Nachweis praktischer Experimentierkompetenz).
+<a id="sec-learning-focus-own-plan"></a>
+### 6.2. Ein Lernfokus ist ein Plan für sich
 
-<a id="sec-exam-complete-prep"></a>
-### 6.2. Vorbereitung vervollständigen
+Ein Fachplan gilt, wenn er etwas zu bearbeiten enthält: offene Lernziele eines Lernabschnitts, einen Einheitenauftrag oder einen aktiven Lernfokus. Ein Plan, der nur aus einem Lernfokus besteht, wird deshalb geprüft und übernommen wie jeder andere. Die ausdrückliche Liste der Lernziele zählt; das Backend prüft sie beim Speichern gegen das persönliche Curriculum der Lernperson. Ein Termin ohne Lernziele ist kein Plan.
 
-Am gespeicherten aktiven Klausurtermin öffnet **Vorbereitung vervollständigen** eine zustandsneutrale Vorschau (auf Basis der gespeicherten Planungsbasis bzw. alle Ziele offen ohne persönlichen Lernstand). Sie unterscheidet beherrschte, rechtzeitig eingeplante und noch zu ergänzende Ziele, zusätzliche Grundlagen sowie offene Zuordnungen in einem Zeitraum mit mindestens einem Werktag vor dem Klausurtermin.
+Wird ein solcher Plan für ein Fach übernommen, ersetzt er den bisherigen Plan dieses Fachs mit dessen Lernabschnitten. Soll ein Lernabschnitt neben dem Lernfokus bestehen bleiben, gehört er in denselben Plan.
 
-Standardmäßig wird nur die ausdrückliche Auswahl vorbereitet; zusätzliche Aufgabenthemen und Grundlagen sind per Option zuschaltbar. Außerhalb des Kursumfangs liegende Voraussetzungen werden gesondert angezeigt und niemals stillschweigend zu Kurszielen; die Backend-Frontier prüft Voraussetzungen beim Lernen weiterhin regulär.
+Ohne Lernabschnitt zeigt die Planung **Lernfokus gesetzt · kein Tages- oder Wochenziel**. Der Backendstatus nennt den Fortschritt im Lernfokus („Lernfokus: 2 von 6“) und **Zeitplanung offen**.
 
-**Vorbereitung übernehmen** erzeugt einen aktiven Lernabschnitt mit mehreren kanonischen Wurzeln, ohne den Klausurstoff selbst zu verändern oder bereits rechtzeitig geplante Ziele doppelt einzuplanen. Werden Ziele aus anderen Abschnitten vorgezogen, benennt die Vorschau alle betroffenen Abschnitte und verlangt ausdrückliche Zustimmung (entleerte Abschnitte bleiben inaktiv erhalten). Die unveränderliche persönliche Planungsbasis bleibt gewahrt; bei Fehlern bleibt die Vorschau mit klarer Meldung geöffnet, und die Übernahme ins Lerncockpit erfolgt anschließend explizit.
-
-<a id="sec-exam-active-inactive"></a>
+<a id="sec-learning-focus-active-inactive"></a>
 ### 6.3. Aktive und inaktive Abschnitte
 
-Jeder Lernabschnitt, Puffer und Meilenstein kann einzeln aktiv oder inaktiv sein (fehlendes `active` gilt in Bestandsdaten als aktiv). Inaktive Elemente bleiben sichtbar, bearbeitbar und reaktivierbar, werden aber vor Zielzuordnung und Deduplizierung entfernt: Sie erzeugen weder Soll noch Rückstand, schützen als Puffer keine Tage und gelten nicht als nächster Termin.
+Jeder Lernabschnitt, Puffer, Lernfokus und Termin kann einzeln aktiv oder inaktiv sein (fehlendes `active` gilt in Bestandsdaten als aktiv). Inaktive Elemente bleiben sichtbar, bearbeitbar und reaktivierbar, werden aber vor Zielzuordnung und Deduplizierung entfernt: Sie erzeugen weder Soll noch Rückstand, schützen als Puffer keine Tage, gelten nicht als nächster Termin und binden als Lernfokus keine Lernziele.
 
-Deaktivieren verändert weder gespeicherten Lernstand noch persönliche Kursziele oder das laufende aktive Lernziel; Reaktivieren behält die Termine bei. Auch ein vollständig inaktiver Plan kann ausdrücklich ins Cockpit übernommen werden, um eine zuvor aktive Planung kontrolliert zu pausieren.
+Deaktivieren verändert weder gespeicherten Lernstand noch persönliche Kursziele oder das laufende aktive Lernziel; Reaktivieren behält die Termine bei. Ein Plan, dessen Lernabschnitte und Lernfokusse alle inaktiv sind, ist die ausdrückliche Pause dieses Plans: Er kann ins Cockpit übernommen werden, um eine zuvor aktive Planung kontrolliert zu pausieren.
 
-<a id="sec-exam-focus-and-launch"></a>
-### 6.4. Lernstand, Klausurfokus und Coach-Einstieg
+<a id="sec-learning-focus-scope-and-launch"></a>
+### 6.4. Lernstand, Fokus und Coach-Einstieg
 
-Klausurstoff und Zeitplanung sind getrennte Mengen: Der Lernumfang einer aktiven Klausur umfasst genau die sichtbaren atomaren Lernziele der gewählten Themen und Aufgabenpakete (einschließlich bereits erreichter Ziele im Fortschrittsnenner; Aufgabenabdeckung und Voraussetzungen erweitern ihn nicht). Ohne datierte Vorbereitung nennt der Backendstatus den Klausurfortschritt und **Zeitplanung offen**; das Cockpit zeigt Gesamtfortschritt und Zielliste ohne erfundenes Wochenpensum oder Bilanzskala (freie Wochen innerhalb aktiver Zeitplanung behalten dagegen ihren Planstand).
+Lernfokus und Zeitplanung sind getrennte Mengen: Der Lernumfang eines aktiven Lernfokus umfasst genau die sichtbaren atomaren Lernziele der gewählten Lernziele, Themen und Aufgaben (einschließlich bereits erreichter Ziele im Fortschrittsnenner; Voraussetzungen erweitern ihn nicht). Das Cockpit zeigt Gesamtfortschritt und Zielliste ohne erfundenes Wochenpensum oder Bilanzskala (freie Wochen innerhalb aktiver Zeitplanung behalten dagegen ihren Planstand).
 
-Ein gemeinsamer Backendresolver bestimmt den Lernumfang für Anzeige, Planstart und Coach (bei mehreren aktiven Klausuren zählt der nächste Termin, bei Gleichstand stabil nach Abschnitts-ID, ohne Stoffmengen verschiedener Klausuren zu mischen). Eine Planaktivierung setzt den gesamten atomaren Klausurumfang als Fokus; das aktive Lernziel ist nur der nächste Schritt darin. Nur ein Plan, der sich heute auswerten lässt, legt einen Klausurumfang fest. Ist der Plan veraltet oder lässt sich das Thema seines Klausurtags nicht mehr auflösen, bleibt gewöhnliches Lernen im Fach offen, auch wenn die Lernperson Plänen folgt; der Planstatus meldet den Plan weiter als nicht auswertbar.
+Ein gemeinsamer Backendresolver bestimmt den Lernumfang für Anzeige, Planstart und Coach. Bei mehreren aktiven Lernfokussen zählt beim Start der nächste Termin, bei Gleichstand stabil nach Abschnitts-ID; die Mengen verschiedener Lernfokusse werden nie vereinigt. Ein gestarteter Lernfokus gilt auch nach seinem Termin weiter, bis er pausiert oder entfernt wird oder ein anderer ausdrücklich gestartet wird. Eine Planaktivierung setzt den gesamten atomaren Umfang des Lernfokus als Fokus; das aktive Lernziel ist nur der nächste Schritt darin. Nur ein Plan, der sich heute auswerten lässt, legt einen Lernumfang fest. Ist der Plan veraltet oder lässt sich ein Lernziel seines Lernfokus nicht mehr auflösen, bleibt gewöhnliches Lernen im Fach offen, auch wenn die Lernperson Plänen folgt; der Planstatus meldet den Plan weiter als nicht auswertbar.
 
-Im normalen (*optimistischen*) Modus gelten die wirksamen Voraussetzungen innerhalb des Klausurfokus (im Kinematik-Beispiel ab *„Bewegungen mit Diagrammen untersuchen“*), ohne externe Grundlagen als beherrscht zu werten oder einzufügen; nur der ausdrücklich eingeschaltete Striktmodus blockiert an offenen externen Voraussetzungen. Ohne aktiven Klausurstoff bleibt freies Weiterlernen im persönlichen Curriculum unverändert möglich.
+Im normalen (*optimistischen*) Modus gelten die wirksamen Voraussetzungen innerhalb des Lernfokus (im Kinematik-Beispiel ab *„Bewegungen mit Diagrammen untersuchen“*), ohne externe Grundlagen als beherrscht zu werten oder einzufügen; nur der ausdrücklich eingeschaltete Striktmodus blockiert an offenen externen Voraussetzungen. Ohne aktiven Lernfokus bleibt freies Weiterlernen im persönlichen Curriculum unverändert möglich.
 
 **Lernen starten** führt aus dem Cockpit mit serverseitiger Prüfung der gespeicherten ID und Curriculum-Auswahl direkt zur Providerwahl und zum ausdrücklichen Start einer neuen Lernsession. Dieses Paket schreibt keine Lernergebnisse und leitet aus Themenzuordnungen keine Beherrschung ab.

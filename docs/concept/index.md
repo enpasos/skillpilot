@@ -92,7 +92,7 @@ Sections 11 and 13 describe the recognition contract in force since 4/11 Novembe
 - [Unified Learning Plan Status](didactic/unified-learning-plan-status.en.md)
 - [Learning Velocity](didactic/learning-velocity.md)
 - [Course Plan Update Continuity](runtime-workflows/course-plan-update-continuity.en.md)
-- [Exam Scope, Coverage, and Preparation](runtime-workflows/exam-preparation-planning.en.md)
+- [Learning Focus: Freely Chosen Learning Goals](runtime-workflows/exam-preparation-planning.en.md)
 
 ## Runtime & Coach Workflows
 
@@ -216,7 +216,7 @@ Die §§11 und 13 beschreiben den geltenden Anerkennungsvertrag vom 4./11. Novem
 - [Einheitlicher Lernplanstatus](didactic/unified-learning-plan-status.md)
 - [Lerngeschwindigkeit (Learning Velocity)](didactic/learning-velocity.de.md)
 - [Kursplanung nach Curriculum-Updates](runtime-workflows/course-plan-update-continuity.md)
-- [Klausurstoff, Aufgabenabdeckung und Vorbereitung](runtime-workflows/exam-preparation-planning.md)
+- [Lernfokus: frei gewählte Lernziele](runtime-workflows/exam-preparation-planning.md)
 
 ## Laufzeit- & Coach-Workflows
 

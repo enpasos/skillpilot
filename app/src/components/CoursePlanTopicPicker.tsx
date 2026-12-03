@@ -20,8 +20,11 @@ export interface CoursePlanTopicPickerProps {
   onChange: (goalIds: string[]) => void
   language: 'de' | 'en'
   disabled?: boolean
-  /** A learning section plans topics; only an exam compares them with assessment packages. */
-  variant?: 'exam' | 'learning'
+  /**
+   * A learning section plans topics. A learning focus is a free selection of single goals and
+   * topics; it also offers the assessment tasks that belong to the selection.
+   */
+  variant?: 'focus' | 'learning'
 }
 
 function TopicCheckbox({ checked, mixed, disabled, label, onChange }: {
@@ -40,9 +43,9 @@ function TopicCheckbox({ checked, mixed, disabled, label, onChange }: {
 
 export function CoursePlanTopicPicker({
   goals, referenceGoals, visibleChildrenByParent, selectedGoalIds, onChange, language, disabled = false,
-  variant = 'exam',
+  variant = 'focus',
 }: CoursePlanTopicPickerProps) {
-  const forExam = variant === 'exam'
+  const forFocus = variant === 'focus'
   const prefix = useId()
   const de = language === 'de'
   const [query, setQuery] = useState('')
@@ -67,7 +70,7 @@ export function CoursePlanTopicPicker({
   const selectedRoots = [...new Set(selectedGoalIds)]
   const changeSelection = (id: string, selected: boolean) => {
     const roots = setCoursePlanTopicSelected(selectedGoalIds, id, selected, goals, visibleChildrenByParent)
-    if (!forExam && selected) {
+    if (!forFocus && selected) {
       // A learning section whose whole content is the ticked topic names that topic itself, also
       // where it is a section of the course structure: the plan then reads as the teacher chose it.
       const ticked = nodeResolutions.get(id)
@@ -119,14 +122,14 @@ export function CoursePlanTopicPicker({
   return <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(0,1.6fr)_minmax(260px,1fr)]" data-testid="course-plan-topic-picker">
     <section className="min-w-0 overflow-hidden rounded-2xl border border-slate-200 bg-white dark:border-slate-700 dark:bg-slate-900" aria-labelledby={`${prefix}-topics`}>
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-slate-100 px-4 py-4 dark:border-slate-800">
-        <h3 id={`${prefix}-topics`} className="font-semibold text-slate-900 dark:text-slate-100">{de ? 'Themen auswählen' : 'Select topics'}</h3>
+        <h3 id={`${prefix}-topics`} className="font-semibold text-slate-900 dark:text-slate-100">{forFocus ? (de ? 'Lernziele auswählen' : 'Select learning goals') : (de ? 'Themen auswählen' : 'Select topics')}</h3>
         <span className="text-xs text-slate-500 dark:text-slate-400">{de ? 'Mehrfachauswahl' : 'Multiple selection'}</span>
       </div>
       <div className="flex flex-wrap items-center gap-2 px-4 py-3">
         <label className="flex min-w-0 basis-full items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 sm:flex-1 sm:basis-48 dark:border-slate-700 dark:bg-slate-800">
           <Search size={16} className="shrink-0 text-slate-400" aria-hidden="true" />
           <input type="search" value={query} disabled={disabled} onChange={(event) => setQuery(event.target.value)}
-            aria-label={de ? 'Themen durchsuchen' : 'Search topics'} placeholder={de ? 'Thema suchen …' : 'Search topics …'}
+            aria-label={de ? 'Themen durchsuchen' : 'Search topics'} placeholder={forFocus ? (de ? 'Lernziel oder Thema suchen …' : 'Search goals or topics …') : (de ? 'Thema suchen …' : 'Search topics …')}
             className="w-full min-w-0 bg-transparent py-2 text-sm text-slate-900 outline-none placeholder:text-slate-400 dark:text-slate-100" />
         </label>
         <button type="button" disabled={disabled || selectedRoots.length === 0} onClick={() => onChange([])}
@@ -141,9 +144,13 @@ export function CoursePlanTopicPicker({
         {filteredTree.length > 0 ? <ul className="space-y-0.5" aria-label={de ? 'Themen und Lernziele' : 'Topics and learning goals'}>{filteredTree.map((node) => renderNode(node))}</ul>
           : <p className="px-3 py-8 text-center text-sm text-slate-500 dark:text-slate-400">{de ? 'Keine passenden Themen gefunden.' : 'No matching topics found.'}</p>}
       </div>
-      <p className="border-t border-slate-100 px-4 py-3 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">{de
-        ? 'Ein Häkchen wählt das Thema mit seinen Unterthemen aus.'
-        : 'A checkbox selects the topic and its subtopics.'}</p>
+      <p className="border-t border-slate-100 px-4 py-3 text-xs text-slate-500 dark:border-slate-800 dark:text-slate-400">{forFocus
+        ? de
+          ? 'Wähle einzelne Lernziele aus beliebigen Themen. Ein Häkchen an einem Thema wählt alle seine Lernziele.'
+          : 'Select single learning goals from any topics. Ticking a topic selects all of its learning goals.'
+        : de
+          ? 'Ein Häkchen wählt das Thema mit seinen Unterthemen aus.'
+          : 'A checkbox selects the topic and its subtopics.'}</p>
     </section>
 
     <aside className="min-w-0 space-y-4" aria-labelledby={`${prefix}-selection`}>
@@ -151,9 +158,11 @@ export function CoursePlanTopicPicker({
         <h3 id={`${prefix}-selection`} className="flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100"><ClipboardCheck size={19} className="text-sky-600 dark:text-sky-400" aria-hidden="true" />{de ? 'Deine Auswahl' : 'Your selection'}</h3>
         <p className="my-4 flex items-baseline gap-2 text-slate-700 dark:text-slate-200" aria-live="polite" aria-atomic="true">
           <strong className="text-3xl font-semibold tabular-nums text-sky-700 dark:text-sky-300">{coverage.topicGoalIds.length}</strong>
-          {de ? (coverage.topicGoalIds.length === 1 ? 'Lernthema' : 'Lernthemen') : (coverage.topicGoalIds.length === 1 ? 'learning topic' : 'learning topics')}
+          {forFocus
+            ? de ? (coverage.topicGoalIds.length === 1 ? 'Lernziel' : 'Lernziele') : (coverage.topicGoalIds.length === 1 ? 'learning goal' : 'learning goals')
+            : de ? (coverage.topicGoalIds.length === 1 ? 'Lernthema' : 'Lernthemen') : (coverage.topicGoalIds.length === 1 ? 'learning topic' : 'learning topics')}
         </p>
-        {forExam && coverage.taskGoalIds.length > 0 && <p className="mb-3 text-sm text-sky-800 dark:text-sky-300">{coverage.taskGoalIds.length} {de ? 'Aufgabenpakete ausgewählt' : 'selected assessment packages'}</p>}
+        {forFocus && coverage.taskGoalIds.length > 0 && <p className="mb-3 text-sm text-sky-800 dark:text-sky-300">{coverage.taskGoalIds.length} {de ? (coverage.taskGoalIds.length === 1 ? 'Aufgabe ausgewählt' : 'Aufgaben ausgewählt') : (coverage.taskGoalIds.length === 1 ? 'task selected' : 'tasks selected')}</p>}
         {selectedRoots.length > 0 ? <ul className="max-h-72 space-y-2 overflow-y-auto">{selectedRoots.map((id) => {
           const invalid = invalidIds.has(id)
           const title = goals.get(id)?.title ?? id
@@ -164,7 +173,7 @@ export function CoursePlanTopicPicker({
             <button type="button" disabled={disabled} onClick={() => changeSelection(id, false)} aria-label={`${title} ${de ? 'entfernen' : 'remove'}`}
               className="-mt-2 flex h-11 w-11 shrink-0 items-center justify-center rounded text-slate-400 hover:bg-sky-100 hover:text-slate-700 focus-visible:outline-2 focus-visible:outline-sky-500 disabled:opacity-40 sm:-mt-1 sm:h-8 sm:w-8 dark:hover:bg-sky-900 dark:hover:text-slate-100"><X size={16} aria-hidden="true" /></button>
           </li>
-        })}</ul> : <p className="text-sm text-slate-500 dark:text-slate-400">{de ? 'Wähle ein oder mehrere Themen aus.' : 'Select one or more topics.'}</p>}
+        })}</ul> : <p className="text-sm text-slate-500 dark:text-slate-400">{forFocus ? (de ? 'Wähle ein oder mehrere Lernziele aus.' : 'Select one or more learning goals.') : (de ? 'Wähle ein oder mehrere Themen aus.' : 'Select one or more topics.')}</p>}
         <p className="mt-4 text-xs text-slate-500 dark:text-slate-400">{de ? 'Gemeinsame Lernziele werden nur einmal gezählt.' : 'Shared learning goals are counted once.'}</p>
         {resolution.atomicGoalIds.length > 0 && <details className="mt-3 border-t border-sky-100 pt-3 text-sm dark:border-sky-900">
           <summary className="cursor-pointer font-medium text-sky-800 dark:text-sky-300">{de ? 'Lernziele ansehen' : 'View learning goals'}</summary>
@@ -172,29 +181,10 @@ export function CoursePlanTopicPicker({
         </details>}
       </section>
 
-      {forExam && <section className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900" aria-labelledby={`${prefix}-tasks`}>
+      {forFocus && availableTasks.length > 0 && <section className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900" aria-labelledby={`${prefix}-tasks`} data-testid="course-plan-focus-tasks">
         <h3 id={`${prefix}-tasks`} className="flex items-center gap-2 font-semibold text-slate-900 dark:text-slate-100"><FileText size={18} className="text-sky-600 dark:text-sky-400" aria-hidden="true" />{de ? 'Passende Aufgaben' : 'Matching tasks'}</h3>
-        {availableTasks.length > 0 ? <details className="mt-3 text-sm" open={coverage.taskGoalIds.length > 0}>
-          <summary className="cursor-pointer font-medium text-sky-800 dark:text-sky-300">{availableTasks.length} {de ? (availableTasks.length === 1 ? 'Aufgabe ansehen' : 'Aufgaben ansehen') : (availableTasks.length === 1 ? 'task available' : 'tasks available')}</summary>
-          <ul className="mt-3 max-h-60 space-y-2 overflow-y-auto text-slate-600 dark:text-slate-300">{availableTasks.map((task) => <li key={task.id} className="break-words"><label className="flex min-h-11 cursor-pointer items-start gap-2 py-2"><input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-sky-600" disabled={disabled} checked={selectedTasks.has(task.id)} aria-label={`${task.title} ${de ? 'als Aufgabenpaket auswählen' : 'select assessment package'}`} onChange={(event) => changeSelection(task.id, event.target.checked)} /><InlineMathText text={task.title} /></label></li>)}</ul>
-        </details> : <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{de
-          ? 'Für diese Auswahl sind keine passenden Aufgaben hinterlegt.'
-          : 'No matching tasks are available for this selection.'}</p>}
-        <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">{de ? 'Wähle die Aufgabenpakete aus, mit denen du dich vorbereiten möchtest. Weitere Pakete findest du im Themenbaum.' : 'Select the assessment packages for your preparation. Find additional packages in the topic tree.'}</p>
-      </section>}
-
-      {forExam && <section data-testid="course-plan-task-coverage" className="rounded-2xl border border-slate-200 bg-white p-4 dark:border-slate-700 dark:bg-slate-900">
-        <h3 className="font-semibold text-slate-900 dark:text-slate-100">{de ? 'Aufgabenabdeckung' : 'Assessment coverage'}</h3>
-        {coverage.taskGoalIds.length === 0 ? <p className="mt-2 text-sm text-slate-500 dark:text-slate-400">{de ? 'Wähle ein Aufgabenpaket aus, um seine Themenzuordnung zu vergleichen.' : 'Select an assessment package to compare its topic coverage.'}</p> : <>
-          <p className="mt-2 text-sm text-slate-700 dark:text-slate-200">{coverage.topicGoalIds.length - coverage.uncoveredGoalIds.length} / {coverage.topicGoalIds.length} {de ? 'ausgewählte Lernthemen zugeordnet' : 'selected topics mapped'}</p>
-          {[
-            { ids: coverage.uncoveredGoalIds, label: de ? 'Ohne Aufgabenabdeckung' : 'Not covered by selected tasks' },
-            { ids: coverage.additionalGoalIds, label: de ? 'Zusätzliche Themen der Aufgaben' : 'Additional assessment topics' },
-            { ids: coverage.unknownTaskIds, label: de ? 'Zuordnung noch ungeklärt' : 'Coverage not established' },
-            { ids: coverage.unavailableGoalIds, label: de ? 'Im Kurs nicht verfügbare Zuordnungen' : 'Mappings unavailable in this course' },
-          ].map(({ ids, label }) => <details key={label} className="mt-3 text-sm" open={ids.length > 0}><summary className={ids.length ? 'cursor-pointer font-medium text-amber-800 dark:text-amber-300' : 'cursor-pointer text-slate-500 dark:text-slate-400'}>{ids.length} {label}</summary>{ids.length > 0 && <ul className="mt-2 max-h-48 list-disc space-y-1 overflow-y-auto pl-5 text-slate-600 dark:text-slate-300">{ids.map((id) => <li key={id}><InlineMathText text={goals.get(id)?.title ?? id} /></li>)}</ul>}</details>)}
-          <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">{de ? 'Gemäß der hinterlegten Themenzuordnung. Notwendige Grundlagen werden bei der Vorbereitung getrennt ausgewiesen.' : 'Based on the authored topic mapping. Required foundations are listed separately in preparation.'}</p>
-        </>}
+        <ul className="mt-3 max-h-60 space-y-2 overflow-y-auto text-sm text-slate-600 dark:text-slate-300">{availableTasks.map((task) => <li key={task.id} className="break-words"><label className="flex min-h-11 cursor-pointer items-start gap-2 py-2"><input type="checkbox" className="mt-1 h-4 w-4 shrink-0 accent-sky-600" disabled={disabled} checked={selectedTasks.has(task.id)} aria-label={`${task.title} ${de ? 'in den Lernfokus aufnehmen' : 'add to the learning focus'}`} onChange={(event) => changeSelection(task.id, event.target.checked)} /><InlineMathText text={task.title} /></label></li>)}</ul>
+        <p className="mt-3 text-xs text-slate-500 dark:text-slate-400">{de ? 'Aufgaben, die zu deiner Auswahl gehören. Angekreuzte Aufgaben sind Teil des Lernfokus.' : 'Tasks that belong to your selection. Ticked tasks are part of the learning focus.'}</p>
       </section>}
     </aside>
   </div>

@@ -30,6 +30,18 @@ start, also in the Cockpit). With AutoPilot on, another
 reachable goal stays selectable on request. Claude first; ChatGPT follows,
 Gemini unchanged. See the decision near the top of `AGENTS.md`.
 
+**Learning focus (Product Owner, 3 December 2026).** The course planning
+has no "exam preparation" any more: a trainer sets a learning focus
+("Lernfokus setzen"), a freely chosen set of learning goals of one subject,
+connected or not. A focus is a plan on its own: a subject plan holds open
+goals of a learning section, a unit assignment or an active focus, and a plan
+whose sections and foci are all inactive is its pause. It is the existing
+`milestone` block with `goalIds`; the backend scope keeps the internal kind
+`exam`, shown as "Lernfokus: x von y", with no daily or weekly target without
+learning sections. Removed: "Vorbereitung vervollständigen" with its preview,
+the "Aufgabenabdeckung" comparison and the exam wording; do not rebuild them.
+See the decision at the top of `AGENTS.md` and §10.2.
+
 **Card memorization (23 November 2026, issue #85).** Cards are not graph
 goals. A card enters the learner's box only when its understanding goals
 (card field `originGoalIds`) in the Personal Curriculum are passed or credited,

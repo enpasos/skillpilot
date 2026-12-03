@@ -215,7 +215,7 @@ const examScope = {
   kind: 'exam' as const, sourceBlockId: 'kinematics', title: 'Klausur Kinematik',
   goalIds: ['vertical-throw', 'horizontal-throw', 'exam-task'],
   achievedGoalCount: 1, targetGoalCount: 3, needlePosition: 1 / 3,
-  schedulingState: 'unscheduled' as const, progressText: 'Klausurvorbereitung: 1 von 3 Lernzielen',
+  schedulingState: 'unscheduled' as const, progressText: 'Lernfokus: 1 von 3 Lernzielen',
 }
 const examScopeMarkup = renderToStaticMarkup(
   <LearnerPlanTodayOverview
@@ -231,7 +231,7 @@ const examScopeMarkup = renderToStaticMarkup(
   />,
 )
 assert.match(examScopeMarkup, /learner-plan-scope-without-schedule/u)
-assert.match(examScopeMarkup, /Klausur: <span[^>]*>1 von 3<\/span>/u)
+assert.match(examScopeMarkup, /Lernfokus: <span[^>]*>1 von 3<\/span>/u)
 assert.match(examScopeMarkup, /Zeitplanung offen/u)
 assert.match(examScopeMarkup, /data-needle-position="0\.3333333333333333"/u)
 assert.match(examScopeMarkup, /Lernstand im gesamten Fach: 18 von 128 Lernziele/u)
@@ -247,7 +247,7 @@ const blockedExamMarkup = renderToStaticMarkup(
     status={status([subject('physik', 'Physik', 'Zeitplanung offen', examScope.progressText, 'on_track', {
       statusDirection: null, periodGauge: { completed: 0, target: 0, needlePosition: null }, balanceGauge: null,
       canContinue: false, learningScope: { ...examScope,
-        progressText: 'Klausurvorbereitung: 1 von 3 · Offene Voraussetzungen: Weg-Zeit-Diagramme',
+        progressText: 'Lernfokus: 1 von 3 · Offene Voraussetzungen: Weg-Zeit-Diagramme',
       },
     })])}
     plans={[physics]} language="de" planModeEnabled subjectLabel={() => 'Physik'}

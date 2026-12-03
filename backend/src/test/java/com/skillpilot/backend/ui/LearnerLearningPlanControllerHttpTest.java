@@ -20,6 +20,7 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.skillpilot.backend.api.LearnerLearningPlanApi;
+import com.skillpilot.backend.service.LearningPlanNoOpenGoalsException;
 import com.skillpilot.backend.service.LearningPlanPrerequisiteScheduleConflictException;
 import com.skillpilot.backend.service.LearnerLearningPlanService;
 import com.skillpilot.backend.service.LearnerLifecycleService;
@@ -158,6 +159,22 @@ class LearnerLearningPlanControllerHttpTest {
                 .andExpect(header().string(HttpHeaders.CACHE_CONTROL, "no-store"))
                 .andExpect(content().string("{\"errorCode\":\""
                         + LearnerLearningPlanApi.PREREQUISITE_SCHEDULE_CONFLICT_ERROR_CODE + "\"}"));
+
+        verifyNoInteractions(lifecycle);
+    }
+
+    @Test
+    void aPlanWithNothingToWorkOnIsRefusedWithACodeThePlanningInterfaceCanName() throws Exception {
+        when(learningPlans.previewPlans(eq(LEARNER_ID), any(), org.mockito.ArgumentMatchers.isNull()))
+                .thenThrow(new LearningPlanNoOpenGoalsException());
+
+        mockMvc.perform(post("/api/ui/learners/{id}/learning-plans/preview", LEARNER_ID)
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"asOf\":\"2026-09-04\",\"plans\":[]}"))
+                .andExpect(status().isConflict())
+                .andExpect(header().string(HttpHeaders.CACHE_CONTROL, "no-store"))
+                .andExpect(content().string("{\"errorCode\":\""
+                        + LearnerLearningPlanApi.NO_OPEN_GOALS_ERROR_CODE + "\"}"));
 
         verifyNoInteractions(lifecycle);
     }

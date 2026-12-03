@@ -19,6 +19,50 @@ complete the assignment and, if desired, start eligible voluntary study.
 A required Cockpit handoff is a product gap even if it occurs only once.
 See the [learning workflow](docs/concept/runtime-workflows/learning-workflow.md#sec-learning-workflow).
 
+## Product decision of 3 December 2026: the learning focus replaces exam preparation
+
+On **3 December 2026** the Product Owner replaced the "preparation for an
+exam" of the course planning by the **learning focus** ("Lernfokus"): a freely
+chosen set of learning goals of one subject that a learner concentrates on for
+a while. The goals need not be connected. His case: a learner who works
+through a very limited number of goals per period, and six goals of different
+sections agreed with that learner before a written exam. He named it "not the
+pedagogical ideal", and it is what this learner needs.
+
+- **A learning focus is a plan on its own.** A subject plan holds something to
+  work on: open goals of a learning section, a unit assignment, or an active
+  learning focus. Until then a plan needed a learning section beside the
+  selection, so a trainer could select the goals and never apply them (409
+  "The plan contains no currently open atomic goals"). The explicit goal list
+  of the focus counts (`goalIds`); a date without goals is no plan. A plan
+  whose sections and foci are all inactive is the deliberate pause of that
+  plan (`LearnerLearningPlanService.normalizeBlocks`, `isLearningFocus`).
+- **No new format.** A learning focus is the existing `milestone` block with
+  `goalIds`, and its backend learning scope keeps the internal kind `exam`
+  (`LearningPlanScopeResolver`): the whole selection is the learner's focus,
+  progress reads "Lernfokus: x von y" ("Learning focus: x of y"), and no daily
+  or weekly target exists without learning sections. Stored plans and device
+  drafts stay valid unchanged. A milestone without goals is a date ("Termin").
+- **Removed** (the concrete list the Product Owner sees in the pull request):
+  the button "Vorbereitung vervollständigen" with its preview and the learning
+  section it created (`CoursePlanExamPreparationPreview`,
+  `coursePlanExamPreparation`), the panel "Aufgabenabdeckung" that compared the
+  selection with the tasks' covered goals, and the words Klausur,
+  Klausurstoff, Klausurvorbereitung and Aufgabenpaket in the planning editor,
+  the activation panel, the Cockpit dial and the plan status. "Passende
+  Aufgaben" stays: a task whose covered goals all lie in the selection can be
+  ticked and is then part of the focus.
+- **Unchanged rules.** Several foci are never united; a start takes the next
+  date and a started focus stays in force after its date until it is paused or
+  removed. Prerequisites within the focus apply, goals outside it are not
+  added. Applying a plan that holds only a focus replaces the subject's
+  earlier plan with its sections, like every plan of a subject does.
+
+Do not rebuild a preparation preview or a coverage comparison beside the
+focus. See the
+[learning focus](docs/concept/runtime-workflows/exam-preparation-planning.en.md)
+and §10.2.
+
 ## Product decision of 1 December 2026: the coach starts only what was offered, and the learner chooses
 
 On **1 December 2026** the Product Owner decided issue
@@ -3656,24 +3700,24 @@ legacy documents. Inactive sections remain persisted and editable but are
 excluded before goal allocation/deduplication, scheduling, backlog and plan-led
 continuation. This never excludes goals from free learning or changes mastery.
 Learning sections may use `goalIds` for a union of canonical visible `contains`
-subtrees; an explicit list supersedes the legacy single `goalId`. Milestones
-record exam scope without scheduling additional work. Assessment coverage uses
-explicit `examData.coveredGoalIds`, never prerequisite closure. Preparation
-completion previews changes and separately discloses additional and out-of-scope
-foundations; it never silently widens the Personal Curriculum or writes mastery.
-Additional topics and foundations are optional and off by default. Declining
-them must not prevent preparing the selected topics and usable assessments or
-activating that plan. Unresolved assessment metadata and external prerequisites
-remain advisory; invalid selected roots, actual scheduling errors and the normal
-backend prerequisite/frontier checks remain enforced. Canonical cluster
-references may resolve to already-visible target atoms, never add hidden atoms.
-An active exam's explicitly selected visible atomic goals form a learnable
-scope even without a dated preparation section. Keep this scope separate from
+subtrees; an explicit list supersedes the legacy single `goalId`. A milestone
+with `goalIds` is a **learning focus** (Product Owner, 3 December 2026; see the
+decision at the top): a freely chosen set of goals, recorded without scheduling
+additional work, and a plan on its own. Its backend scope keeps the internal
+kind `exam`, and "exam scope" below names that scope. The tasks offered for a
+focus are those whose explicit `examData.coveredGoalIds` all lie in the
+selection, never a prerequisite closure; a selection never silently widens the
+Personal Curriculum or writes mastery. External prerequisites remain advisory;
+invalid selected roots, actual scheduling errors and the normal backend
+prerequisite/frontier checks remain enforced. Canonical cluster references may
+resolve to already-visible target atoms, never add hidden atoms.
+The explicitly selected visible atomic goals of an active learning focus form
+a learnable scope without any learning section. Keep this scope separate from
 scheduled work: no invented quota, due date or balance. A shared backend
 resolver supplies the exact scope to Cockpit, plan transitions and coach;
 activation preserves its full goal set as Level-3 focus rather than narrowing
 it to the active goal cursor. Multiple exam scopes are not unioned; the next
-active exam is the initial selection. Automatic handoff and date changes must
+active focus is the initial selection. Automatic handoff and date changes must
 not silently replace a running exam scope or add prerequisite goals.
 Only a plan that can be evaluated today defines an exam scope (Product Owner,
 26 November 2026, issue #205). An outdated plan, and a plan whose exam topic no
