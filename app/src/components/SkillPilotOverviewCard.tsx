@@ -1,6 +1,7 @@
 import { BookOpenText, ChevronDown, Compass, Headphones, PlayCircle } from 'lucide-react'
 import { useId, useState } from 'react'
 import { Link } from 'react-router-dom'
+import { useFilmLinkProps } from '../hooks/useFilmLinkProps'
 import type { LabelLanguage } from '../utils/filterLabels'
 import { getSkillPilotOverviewCopy } from '../utils/skillPilotOverviewCopy'
 
@@ -19,6 +20,7 @@ const overviewActionActiveClassName =
 
 export const SkillPilotOverviewCard = ({ language }: SkillPilotOverviewCardProps) => {
   const copy = getSkillPilotOverviewCopy(language)
+  const filmLinkProps = useFilmLinkProps(language)
   const headingId = useId()
   const disclosurePanelId = useId()
   const [isDisclosureOpen, setIsDisclosureOpen] = useState(false)
@@ -35,7 +37,7 @@ export const SkillPilotOverviewCard = ({ language }: SkillPilotOverviewCardProps
       label: copy.formats.video.title,
       action: copy.formats.video.action,
       target: 'video',
-      to: `/whitepaper/${language}?play=video#video`,
+      to: `/presentation/${language}`,
     },
     {
       icon: BookOpenText,
@@ -78,6 +80,7 @@ export const SkillPilotOverviewCard = ({ language }: SkillPilotOverviewCardProps
             <li key={target}>
               <Link
                 to={to}
+                {...(target === 'video' && filmLinkProps)}
                 data-testid={`skillpilot-overview-format-${target}`}
                 aria-label={`${label}: ${action}`}
                 className={`${overviewActionGeometryClassName} ${overviewActionRestingClassName}`}

@@ -10,6 +10,7 @@ import {
   Timer,
   Trophy,
 } from 'lucide-react'
+import { useFilmLinkProps } from '../hooks/useFilmLinkProps'
 import { Link } from 'react-router-dom'
 import type { LabelLanguage } from '../utils/filterLabels'
 import { getPublicLandingCopy } from '../utils/publicLandingCopy'
@@ -79,6 +80,7 @@ export const PublicLandingPanels = ({
   onExploreSkillGraph,
 }: PublicLandingPanelsProps) => {
   const copy = getPublicLandingCopy(language)
+  const filmLinkProps = useFilmLinkProps(language)
   const showGoalBook =
     PUBLIC_GOAL_BOOK_PROMOTION_ENABLED && import.meta.env.MODE !== 'package-consumer'
 
@@ -101,8 +103,8 @@ export const PublicLandingPanels = ({
         <p className="public-landing-hero-description mt-1 text-sm leading-relaxed text-text-secondary">
           {copy.learning.description}
         </p>
-        <ul className="public-landing-hero-actions mt-3 flex flex-wrap items-center gap-2" aria-label={copy.learning.title}>
-          <li>
+        <div className="public-landing-hero-actions" role="group" aria-label={copy.learning.title}>
+          <div className="flex flex-col items-start gap-2 min-[480px]:flex-row min-[480px]:flex-wrap min-[480px]:items-center">
             <button
               type="button"
               onClick={onStartLearning}
@@ -112,8 +114,19 @@ export const PublicLandingPanels = ({
               <GraduationCap size={14} aria-hidden="true" />
               <span>{copy.learning.primaryAction}</span>
             </button>
-          </li>
-          <li>
+            {import.meta.env.MODE !== 'package-consumer' && (
+              <Link
+                to={`/coaching/${language}`}
+                {...filmLinkProps}
+                data-testid="public-landing-action-coaching-video"
+                className={`public-landing-hero-film ${learningActionClassName}`}
+              >
+                <Play size={16} className="shrink-0 text-amber-600 dark:text-amber-300" aria-hidden="true" />
+                <span>{copy.learning.coachingVideoAction}</span>
+              </Link>
+            )}
+          </div>
+          <div className="mt-3 flex flex-wrap items-center gap-2">
             <Link
               to={`/quickstart/${language}`}
               data-testid="public-landing-action-quickstart"
@@ -122,8 +135,6 @@ export const PublicLandingPanels = ({
               <Timer size={14} className="text-amber-600 dark:text-amber-300" aria-hidden="true" />
               <span>{copy.learning.quickstartAction}</span>
             </Link>
-          </li>
-          <li>
             <Link
               to="/faq"
               data-testid="public-landing-action-faq"
@@ -132,8 +143,8 @@ export const PublicLandingPanels = ({
               <CircleHelp size={14} className="text-amber-600 dark:text-amber-300" aria-hidden="true" />
               <span>{copy.learning.faqAction}</span>
             </Link>
-          </li>
-        </ul>
+          </div>
+        </div>
 
         <details
           data-testid="public-landing-access-notice"
@@ -212,7 +223,7 @@ export const PublicLandingPanels = ({
               <li className="w-full">
                 <Link
                   to={`/learning-map/${language}`}
-                  state={{ playVideo: true }}
+                  {...filmLinkProps}
                   data-testid="public-landing-action-map-video"
                   className={curriculaActionClassName}
                 >

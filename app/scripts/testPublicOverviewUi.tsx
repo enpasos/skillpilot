@@ -182,9 +182,8 @@ const storyboardFixture = (language: Language) => [
 ].join('\n')
 
 const rootFormatHref = (language: Language, formatId: FormatId) => {
-  if (formatId === 'audio' || formatId === 'video') {
-    return `/whitepaper/${language}?play=${formatId}#${formatId}`
-  }
+  if (formatId === 'video') return `/presentation/${language}`
+  if (formatId === 'audio') return `/whitepaper/${language}?play=audio#audio`
   return `/whitepaper/${language}#whitepaper`
 }
 
@@ -231,6 +230,11 @@ const fixtureHtml = `<!doctype html>
           default: module.WhitepaperView,
         })),
       )
+      const LazyFilmView = React.lazy(() =>
+        import('/src/views/PublicVideoView.tsx').then((module) => ({
+          default: module.PublicVideoView,
+        })),
+      )
       const LazyStoryView = React.lazy(() =>
         import('/src/views/StoryView.tsx').then((module) => ({
           default: module.StoryView,
@@ -256,6 +260,10 @@ const fixtureHtml = `<!doctype html>
         null,
         e(Route, { path: '/', element: e(RootOverview) }),
         e(Route, { path: '/whitepaper/:lang?', element: overviewRoute }),
+        e(Route, {
+          path: '/presentation/:lang?',
+          element: e(React.Suspense, { fallback: null }, e(LazyFilmView, { route: '/presentation' })),
+        }),
         e(Route, {
           path: '/quickstart/:lang?',
           element: e(React.Suspense, { fallback: e('p', null, 'Loading quickstart') }, e(LazyStoryView)),
@@ -285,6 +293,7 @@ const http = createHttpServer((request, response) => {
         || pathname === '/whitepaper'
         || pathname === '/whitepaper/de'
         || pathname === '/whitepaper/en'
+        || /^\/presentation\/(de|en)$/u.test(pathname)
         || pathname === '/quickstart'
         || pathname === '/quickstart/de'
         || pathname === '/quickstart/en'
@@ -745,6 +754,18 @@ const assertPlaybackState = async (
     expectedPlaying !== 'video',
     `video paused state matches ${expectedPlaying ?? 'no autoplay'}`,
   )
+}
+
+const assertPresentationPlaying = async (page: Page, language: Language) => {
+  await page.waitForURL(`${origin}/presentation/${language}`)
+  const video = page.locator('video')
+  await video.waitFor()
+  assert.equal(await video.getAttribute('src'), `/whitepaper/SkillPilot_Whitepaper_${language}.mp4`)
+  assert.notEqual(await video.getAttribute('controls'), null)
+  await page.waitForFunction(() => {
+    const film = document.querySelector('video')
+    return film && !film.paused && !film.muted && film.currentTime > 0
+  })
 }
 
 const assertDirectPlayCall = async (
@@ -1339,14 +1360,30 @@ try {
     await assertNoHorizontalOverflow(page, `${language}: two-column card has no overflow from 850px`)
     await page.setViewportSize({ width: 375, height: 900 })
 
-    // Every root action must survive the lazy route load, focus/scroll the exact
-    // destination and, for media formats, consume one explicit play intent.
-    for (const formatId of formatIds) {
+    const movieLink = page.getByTestId('skillpilot-overview-format-video')
+    await movieLink.click()
+    await assertPresentationPlaying(page, language)
+    assert.equal(context.pages().length, 1, 'on narrow screens the film plays in the current tab')
+    await page.goBack()
+    await movieLink.waitFor()
+    await page.setViewportSize({ width: 1280, height: 900 })
+    const [movieTab] = await Promise.all([page.waitForEvent('popup'), movieLink.click()])
+    try {
+      await assertPresentationPlaying(movieTab, language)
+      assert.equal(await movieTab.evaluate(() => window.opener), null)
+      assert.equal(page.url(), `${origin}/`, 'the desktop film leaves the homepage in its original tab')
+    } finally {
+      await movieTab.close()
+    }
+    await page.setViewportSize({ width: 375, height: 900 })
+
+    // The remaining entry points focus their section in the shared overview document.
+    for (const formatId of ['audio', 'whitepaper'] as const) {
       await page.goto(`${origin}/`)
       await page.getByTestId(`skillpilot-overview-format-${formatId}`).click()
       await assertLocationAndTarget(page, language, formatId, expected.formats[formatId][1])
 
-      if (formatId === 'audio' || formatId === 'video') {
+      if (formatId === 'audio') {
         await assertPlaybackState(page, formatId)
 
         // The play query is replaced after consumption, so a reload of the

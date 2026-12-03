@@ -1,4 +1,4 @@
-import { learningMapVideoPaths } from '../config/learningMapVideo'
+import { localizedVideoPaths } from '../config/publicVideos'
 
 interface SessionSetupRouteContext {
   pathname: string
@@ -13,7 +13,7 @@ const CORELESS_PUBLIC_PATHS = new Set([
   '/lernzielbuch',
   '/lernziel-feedback',
   '/plugins',
-  ...learningMapVideoPaths,
+  ...localizedVideoPaths().keys(),
 ])
 
 export const shouldRunApplicationCore = (pathname: string) => (
