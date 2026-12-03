@@ -1,5 +1,5 @@
 {
-  "description": "Expected learning units of the artificial view family (composition view 1.4), per view, merged pair of course profiles and stored extension choice. The unit validator's projection, the learner map and the backend assert this one fixture. Kraft is an elective extension in the Grundkurs and regular in the Leistungskurs, so the merged pair keeps it under every choice. Selections: \"absent\" = no extensionSelection field, \"basis\" = [], \"maximum\" = \"maximum\". ownGoalIds are the atomic targets under the node and under no deeper declared node; preparationGoalIds are prerequisite-only acquisition places under the node, which count for the unit's cards and focus once the prerequisite closure takes them in, but are no own goals. The total scope of a unit adds the scopes of its child units. boardEdges are the arrows the learner map draws on the unit's board, derived by hand from the board rule (declared after, demand lifted from requires, opening first, closing goals after every child unit) as its Hasse diagram, without an arrow that only a rule draws to a deck; \"unit:<id>\" names a child unit, other entries are keys of \"goals\". They are written independently of the map code.",
+  "description": "Expected learning units of the artificial view family, by the rule of 3 December 2026: in a composition view of any format every structure node that holds a regular target below it is a learning unit of the view's course. Listed per view, merged pair of course profiles and stored extension choice. Selections: \"absent\" = no extensionSelection field, \"basis\" = [], \"maximum\" = \"maximum\"; a view of format 1.2 has no extensions, so its three choices are equal. Units are listed in tree order (pre-order), parents before their children. id is the node id; the unit's focus id stays composition:<viewId>:structure:<id>. labelEn is null where the node has none. declared says whether the node carries a learningUnit object, which only adds authored facts (promise, revision). parentUnitId is the nearest section above; order is the place among the sibling units in tree order; after is the parent's childOrder projected onto them. openingGoalId is the unit's own orientation goal when it is its first child (null: a unit without opening, which is a valid unit). ownGoalIds are the targets under the node and under no deeper section; preparationGoalIds are the prerequisite-only acquisition places under the node and under no deeper section (they count for cards and focus, no own goals). statedCoverage is the view's learningUnitCoverage as authored (null: absent); learningUnitCoverage is the derived value (complete when every target lies in a unit). boardOrder is \"built\" when the board's order (boardOrder.ts: declared after, demand lifted from requires, opening first, closing goals after every child unit) is acyclic and \"cycle\" when it cannot be built; then the map keeps today's arrows. boardEdges are the arrows the learner map draws on the unit's board, written down by hand, without an arrow that only a rule draws to a deck; \"unit:<id>\" names a child unit, other entries are keys of \"goals\". findings are the level 2 (blunders) and level 3 (course level) findings of the TypeScript validator per configuration (rules: boardOrder, noTask, aboveEightGoals, taskOutsideUnits, opening, R1, R3, noEnglishLabel, noPromise); level 1 (a target under two units) is an error and absent here. familyFindings are the rule 4 findings across each family (landscape and jurisdiction). The backend asserts the units; the findings are the validators' report and need not be asserted by the backend.",
   "subject": "subject.json",
   "goals": {
     "O1": "c082072b-eff9-555b-8e82-f8ae49b64669",
@@ -28,13 +28,29 @@
         "absent",
         "maximum"
       ],
-      "learningUnitCoverage": "partial",
+      "statedCoverage": "partial",
+      "learningUnitCoverage": "complete",
       "units": [
+        {
+          "id": "fach",
+          "label": "Einheitenfach",
+          "labelEn": "Unit subject",
+          "declared": false,
+          "parentUnitId": null,
+          "order": 0,
+          "after": [],
+          "openingGoalId": null,
+          "ownGoalIds": [],
+          "preparationGoalIds": [],
+          "boardOrder": "built",
+          "boardEdges": []
+        },
         {
           "id": "mechanik",
           "label": "Mechanik",
           "labelEn": "Mechanics",
-          "parentUnitId": null,
+          "declared": true,
+          "parentUnitId": "fach",
           "order": 0,
           "after": [],
           "openingGoalId": "c082072b-eff9-555b-8e82-f8ae49b64669",
@@ -45,6 +61,7 @@
             "c082072b-eff9-555b-8e82-f8ae49b64669"
           ],
           "preparationGoalIds": [],
+          "boardOrder": "built",
           "boardEdges": [
             [
               "O1",
@@ -68,31 +85,49 @@
           "id": "bewegung",
           "label": "Bewegung",
           "labelEn": "Motion",
+          "declared": true,
           "parentUnitId": "mechanik",
           "order": 0,
           "after": [],
           "openingGoalId": "4f6b7bb5-8c32-5387-92e2-a62969554bae",
           "ownGoalIds": [
             "29f67321-2e3a-516c-978e-9782e1e25832",
-            "4f6b7bb5-8c32-5387-92e2-a62969554bae",
-            "70a97dd3-af18-58ac-88f7-ff7994ec7c7f",
-            "b5ece0a4-403d-51b7-bcc3-40d5cde767b4"
+            "4f6b7bb5-8c32-5387-92e2-a62969554bae"
           ],
           "preparationGoalIds": [
             "53f7bc6b-e72e-50dd-8a7d-b71d41914b9d"
           ],
+          "boardOrder": "built",
           "boardEdges": [
             [
               "O2",
-              "G1"
+              "unit:bewegung-groessen"
             ],
+            [
+              "unit:bewegung-groessen",
+              "T1"
+            ]
+          ]
+        },
+        {
+          "id": "bewegung-groessen",
+          "label": "Größen der Bewegung",
+          "labelEn": "Quantities of motion",
+          "declared": false,
+          "parentUnitId": "bewegung",
+          "order": 0,
+          "after": [],
+          "openingGoalId": null,
+          "ownGoalIds": [
+            "70a97dd3-af18-58ac-88f7-ff7994ec7c7f",
+            "b5ece0a4-403d-51b7-bcc3-40d5cde767b4"
+          ],
+          "preparationGoalIds": [],
+          "boardOrder": "built",
+          "boardEdges": [
             [
               "G1",
               "G2"
-            ],
-            [
-              "G2",
-              "T1"
             ]
           ]
         },
@@ -100,6 +135,7 @@
           "id": "kraft",
           "label": "Kraft",
           "labelEn": "Force",
+          "declared": true,
           "parentUnitId": "mechanik",
           "order": 1,
           "after": [
@@ -112,6 +148,7 @@
             "c24102c9-f170-5b03-af46-dcb360b29ee4"
           ],
           "preparationGoalIds": [],
+          "boardOrder": "built",
           "boardEdges": [
             [
               "O3",
@@ -122,10 +159,79 @@
               "T3"
             ]
           ]
+        },
+        {
+          "id": "werkstatt",
+          "label": "Werkstatt",
+          "labelEn": "Workshop",
+          "declared": false,
+          "parentUnitId": "fach",
+          "order": 1,
+          "after": [],
+          "openingGoalId": null,
+          "ownGoalIds": [
+            "78c41792-14fe-589b-95e0-d57cb4f1a13d"
+          ],
+          "preparationGoalIds": [],
+          "boardOrder": "built",
+          "boardEdges": []
         }
       ],
-      "targetsOutsideUnits": [
-        "78c41792-14fe-589b-95e0-d57cb4f1a13d"
+      "targetsOutsideUnits": [],
+      "findings": [
+        {
+          "level": 2,
+          "rule": "noTask",
+          "unitId": "bewegung-groessen"
+        },
+        {
+          "level": 2,
+          "rule": "noTask",
+          "unitId": "werkstatt"
+        },
+        {
+          "level": 3,
+          "rule": "R1",
+          "unitId": "bewegung-groessen",
+          "goalId": "70a97dd3-af18-58ac-88f7-ff7994ec7c7f"
+        },
+        {
+          "level": 3,
+          "rule": "R1",
+          "unitId": "bewegung-groessen",
+          "goalId": "b5ece0a4-403d-51b7-bcc3-40d5cde767b4"
+        },
+        {
+          "level": 3,
+          "rule": "R1",
+          "unitId": "werkstatt",
+          "goalId": "78c41792-14fe-589b-95e0-d57cb4f1a13d"
+        },
+        {
+          "level": 3,
+          "rule": "noPromise",
+          "unitId": "bewegung-groessen"
+        },
+        {
+          "level": 3,
+          "rule": "noPromise",
+          "unitId": "fach"
+        },
+        {
+          "level": 3,
+          "rule": "noPromise",
+          "unitId": "werkstatt"
+        },
+        {
+          "level": 3,
+          "rule": "opening",
+          "unitId": "bewegung-groessen"
+        },
+        {
+          "level": 3,
+          "rule": "opening",
+          "unitId": "werkstatt"
+        }
       ]
     },
     {
@@ -136,13 +242,29 @@
       "selections": [
         "basis"
       ],
-      "learningUnitCoverage": "partial",
+      "statedCoverage": "partial",
+      "learningUnitCoverage": "complete",
       "units": [
+        {
+          "id": "fach",
+          "label": "Einheitenfach",
+          "labelEn": "Unit subject",
+          "declared": false,
+          "parentUnitId": null,
+          "order": 0,
+          "after": [],
+          "openingGoalId": null,
+          "ownGoalIds": [],
+          "preparationGoalIds": [],
+          "boardOrder": "built",
+          "boardEdges": []
+        },
         {
           "id": "mechanik",
           "label": "Mechanik",
           "labelEn": "Mechanics",
-          "parentUnitId": null,
+          "declared": true,
+          "parentUnitId": "fach",
           "order": 0,
           "after": [],
           "openingGoalId": "c082072b-eff9-555b-8e82-f8ae49b64669",
@@ -153,6 +275,7 @@
             "c082072b-eff9-555b-8e82-f8ae49b64669"
           ],
           "preparationGoalIds": [],
+          "boardOrder": "built",
           "boardEdges": [
             [
               "O1",
@@ -176,37 +299,124 @@
           "id": "bewegung",
           "label": "Bewegung",
           "labelEn": "Motion",
+          "declared": true,
           "parentUnitId": "mechanik",
           "order": 0,
           "after": [],
           "openingGoalId": "4f6b7bb5-8c32-5387-92e2-a62969554bae",
           "ownGoalIds": [
             "29f67321-2e3a-516c-978e-9782e1e25832",
-            "4f6b7bb5-8c32-5387-92e2-a62969554bae",
-            "70a97dd3-af18-58ac-88f7-ff7994ec7c7f",
-            "b5ece0a4-403d-51b7-bcc3-40d5cde767b4"
+            "4f6b7bb5-8c32-5387-92e2-a62969554bae"
           ],
           "preparationGoalIds": [
             "53f7bc6b-e72e-50dd-8a7d-b71d41914b9d"
           ],
+          "boardOrder": "built",
           "boardEdges": [
             [
               "O2",
-              "G1"
+              "unit:bewegung-groessen"
             ],
             [
-              "G1",
-              "G2"
-            ],
-            [
-              "G2",
+              "unit:bewegung-groessen",
               "T1"
             ]
           ]
+        },
+        {
+          "id": "bewegung-groessen",
+          "label": "Größen der Bewegung",
+          "labelEn": "Quantities of motion",
+          "declared": false,
+          "parentUnitId": "bewegung",
+          "order": 0,
+          "after": [],
+          "openingGoalId": null,
+          "ownGoalIds": [
+            "70a97dd3-af18-58ac-88f7-ff7994ec7c7f",
+            "b5ece0a4-403d-51b7-bcc3-40d5cde767b4"
+          ],
+          "preparationGoalIds": [],
+          "boardOrder": "built",
+          "boardEdges": [
+            [
+              "G1",
+              "G2"
+            ]
+          ]
+        },
+        {
+          "id": "werkstatt",
+          "label": "Werkstatt",
+          "labelEn": "Workshop",
+          "declared": false,
+          "parentUnitId": "fach",
+          "order": 1,
+          "after": [],
+          "openingGoalId": null,
+          "ownGoalIds": [
+            "78c41792-14fe-589b-95e0-d57cb4f1a13d"
+          ],
+          "preparationGoalIds": [],
+          "boardOrder": "built",
+          "boardEdges": []
         }
       ],
-      "targetsOutsideUnits": [
-        "78c41792-14fe-589b-95e0-d57cb4f1a13d"
+      "targetsOutsideUnits": [],
+      "findings": [
+        {
+          "level": 2,
+          "rule": "noTask",
+          "unitId": "bewegung-groessen"
+        },
+        {
+          "level": 2,
+          "rule": "noTask",
+          "unitId": "werkstatt"
+        },
+        {
+          "level": 3,
+          "rule": "R1",
+          "unitId": "bewegung-groessen",
+          "goalId": "70a97dd3-af18-58ac-88f7-ff7994ec7c7f"
+        },
+        {
+          "level": 3,
+          "rule": "R1",
+          "unitId": "bewegung-groessen",
+          "goalId": "b5ece0a4-403d-51b7-bcc3-40d5cde767b4"
+        },
+        {
+          "level": 3,
+          "rule": "R1",
+          "unitId": "werkstatt",
+          "goalId": "78c41792-14fe-589b-95e0-d57cb4f1a13d"
+        },
+        {
+          "level": 3,
+          "rule": "noPromise",
+          "unitId": "bewegung-groessen"
+        },
+        {
+          "level": 3,
+          "rule": "noPromise",
+          "unitId": "fach"
+        },
+        {
+          "level": 3,
+          "rule": "noPromise",
+          "unitId": "werkstatt"
+        },
+        {
+          "level": 3,
+          "rule": "opening",
+          "unitId": "bewegung-groessen"
+        },
+        {
+          "level": 3,
+          "rule": "opening",
+          "unitId": "werkstatt"
+        }
       ]
     },
     {
@@ -219,13 +429,29 @@
         "basis",
         "maximum"
       ],
+      "statedCoverage": "complete",
       "learningUnitCoverage": "complete",
       "units": [
+        {
+          "id": "fach",
+          "label": "Einheitenfach",
+          "labelEn": "Unit subject",
+          "declared": false,
+          "parentUnitId": null,
+          "order": 0,
+          "after": [],
+          "openingGoalId": null,
+          "ownGoalIds": [],
+          "preparationGoalIds": [],
+          "boardOrder": "built",
+          "boardEdges": []
+        },
         {
           "id": "mechanik",
           "label": "Mechanik",
           "labelEn": "Mechanics",
-          "parentUnitId": null,
+          "declared": true,
+          "parentUnitId": "fach",
           "order": 0,
           "after": [],
           "openingGoalId": "c082072b-eff9-555b-8e82-f8ae49b64669",
@@ -236,6 +462,7 @@
             "c082072b-eff9-555b-8e82-f8ae49b64669"
           ],
           "preparationGoalIds": [],
+          "boardOrder": "built",
           "boardEdges": [
             [
               "O1",
@@ -259,6 +486,7 @@
           "id": "bewegung",
           "label": "Bewegung",
           "labelEn": "Motion",
+          "declared": true,
           "parentUnitId": "mechanik",
           "order": 0,
           "after": [],
@@ -266,29 +494,24 @@
           "ownGoalIds": [
             "29f67321-2e3a-516c-978e-9782e1e25832",
             "4f6b7bb5-8c32-5387-92e2-a62969554bae",
-            "70a97dd3-af18-58ac-88f7-ff7994ec7c7f",
-            "b5ece0a4-403d-51b7-bcc3-40d5cde767b4",
             "bec90bc0-5e02-541d-9e5d-85c6e4e6fd93",
             "f8d4decc-f798-5ceb-b4cd-c53a3b1ddce1"
           ],
           "preparationGoalIds": [
             "53f7bc6b-e72e-50dd-8a7d-b71d41914b9d"
           ],
+          "boardOrder": "built",
           "boardEdges": [
             [
               "O2",
-              "G1"
+              "unit:bewegung-groessen"
             ],
             [
-              "G1",
-              "G2"
-            ],
-            [
-              "G2",
+              "unit:bewegung-groessen",
               "T1"
             ],
             [
-              "G2",
+              "unit:bewegung-groessen",
               "L1"
             ],
             [
@@ -298,9 +521,32 @@
           ]
         },
         {
+          "id": "bewegung-groessen",
+          "label": "Größen der Bewegung",
+          "labelEn": "Quantities of motion",
+          "declared": false,
+          "parentUnitId": "bewegung",
+          "order": 0,
+          "after": [],
+          "openingGoalId": null,
+          "ownGoalIds": [
+            "70a97dd3-af18-58ac-88f7-ff7994ec7c7f",
+            "b5ece0a4-403d-51b7-bcc3-40d5cde767b4"
+          ],
+          "preparationGoalIds": [],
+          "boardOrder": "built",
+          "boardEdges": [
+            [
+              "G1",
+              "G2"
+            ]
+          ]
+        },
+        {
           "id": "kraft",
           "label": "Kraft",
           "labelEn": "Force",
+          "declared": true,
           "parentUnitId": "mechanik",
           "order": 1,
           "after": [
@@ -313,6 +559,7 @@
             "c24102c9-f170-5b03-af46-dcb360b29ee4"
           ],
           "preparationGoalIds": [],
+          "boardOrder": "built",
           "boardEdges": [
             [
               "O3",
@@ -325,7 +572,41 @@
           ]
         }
       ],
-      "targetsOutsideUnits": []
+      "targetsOutsideUnits": [],
+      "findings": [
+        {
+          "level": 2,
+          "rule": "noTask",
+          "unitId": "bewegung-groessen"
+        },
+        {
+          "level": 3,
+          "rule": "R1",
+          "unitId": "bewegung-groessen",
+          "goalId": "70a97dd3-af18-58ac-88f7-ff7994ec7c7f"
+        },
+        {
+          "level": 3,
+          "rule": "R1",
+          "unitId": "bewegung-groessen",
+          "goalId": "b5ece0a4-403d-51b7-bcc3-40d5cde767b4"
+        },
+        {
+          "level": 3,
+          "rule": "noPromise",
+          "unitId": "bewegung-groessen"
+        },
+        {
+          "level": 3,
+          "rule": "noPromise",
+          "unitId": "fach"
+        },
+        {
+          "level": 3,
+          "rule": "opening",
+          "unitId": "bewegung-groessen"
+        }
+      ]
     },
     {
       "id": "gk+lk:absent+basis+maximum",
@@ -338,13 +619,29 @@
         "basis",
         "maximum"
       ],
-      "learningUnitCoverage": "partial",
+      "statedCoverage": "partial",
+      "learningUnitCoverage": "complete",
       "units": [
+        {
+          "id": "fach",
+          "label": "Einheitenfach",
+          "labelEn": "Unit subject",
+          "declared": false,
+          "parentUnitId": null,
+          "order": 0,
+          "after": [],
+          "openingGoalId": null,
+          "ownGoalIds": [],
+          "preparationGoalIds": [],
+          "boardOrder": "built",
+          "boardEdges": []
+        },
         {
           "id": "mechanik",
           "label": "Mechanik",
           "labelEn": "Mechanics",
-          "parentUnitId": null,
+          "declared": true,
+          "parentUnitId": "fach",
           "order": 0,
           "after": [],
           "openingGoalId": "c082072b-eff9-555b-8e82-f8ae49b64669",
@@ -355,6 +652,7 @@
             "c082072b-eff9-555b-8e82-f8ae49b64669"
           ],
           "preparationGoalIds": [],
+          "boardOrder": "built",
           "boardEdges": [
             [
               "O1",
@@ -378,6 +676,7 @@
           "id": "bewegung",
           "label": "Bewegung",
           "labelEn": "Motion",
+          "declared": true,
           "parentUnitId": "mechanik",
           "order": 0,
           "after": [],
@@ -385,29 +684,24 @@
           "ownGoalIds": [
             "29f67321-2e3a-516c-978e-9782e1e25832",
             "4f6b7bb5-8c32-5387-92e2-a62969554bae",
-            "70a97dd3-af18-58ac-88f7-ff7994ec7c7f",
-            "b5ece0a4-403d-51b7-bcc3-40d5cde767b4",
             "bec90bc0-5e02-541d-9e5d-85c6e4e6fd93",
             "f8d4decc-f798-5ceb-b4cd-c53a3b1ddce1"
           ],
           "preparationGoalIds": [
             "53f7bc6b-e72e-50dd-8a7d-b71d41914b9d"
           ],
+          "boardOrder": "built",
           "boardEdges": [
             [
               "O2",
-              "G1"
+              "unit:bewegung-groessen"
             ],
             [
-              "G1",
-              "G2"
-            ],
-            [
-              "G2",
+              "unit:bewegung-groessen",
               "T1"
             ],
             [
-              "G2",
+              "unit:bewegung-groessen",
               "L1"
             ],
             [
@@ -417,9 +711,32 @@
           ]
         },
         {
+          "id": "bewegung-groessen",
+          "label": "Größen der Bewegung",
+          "labelEn": "Quantities of motion",
+          "declared": false,
+          "parentUnitId": "bewegung",
+          "order": 0,
+          "after": [],
+          "openingGoalId": null,
+          "ownGoalIds": [
+            "70a97dd3-af18-58ac-88f7-ff7994ec7c7f",
+            "b5ece0a4-403d-51b7-bcc3-40d5cde767b4"
+          ],
+          "preparationGoalIds": [],
+          "boardOrder": "built",
+          "boardEdges": [
+            [
+              "G1",
+              "G2"
+            ]
+          ]
+        },
+        {
           "id": "kraft",
           "label": "Kraft",
           "labelEn": "Force",
+          "declared": true,
           "parentUnitId": "mechanik",
           "order": 1,
           "after": [
@@ -432,6 +749,7 @@
             "c24102c9-f170-5b03-af46-dcb360b29ee4"
           ],
           "preparationGoalIds": [],
+          "boardOrder": "built",
           "boardEdges": [
             [
               "O3",
@@ -442,17 +760,227 @@
               "T3"
             ]
           ]
+        },
+        {
+          "id": "werkstatt",
+          "label": "Werkstatt",
+          "labelEn": "Workshop",
+          "declared": false,
+          "parentUnitId": "fach",
+          "order": 1,
+          "after": [],
+          "openingGoalId": null,
+          "ownGoalIds": [
+            "78c41792-14fe-589b-95e0-d57cb4f1a13d"
+          ],
+          "preparationGoalIds": [],
+          "boardOrder": "built",
+          "boardEdges": []
         }
       ],
-      "targetsOutsideUnits": [
-        "78c41792-14fe-589b-95e0-d57cb4f1a13d"
+      "targetsOutsideUnits": [],
+      "findings": [
+        {
+          "level": 2,
+          "rule": "noTask",
+          "unitId": "bewegung-groessen"
+        },
+        {
+          "level": 2,
+          "rule": "noTask",
+          "unitId": "werkstatt"
+        },
+        {
+          "level": 3,
+          "rule": "R1",
+          "unitId": "bewegung-groessen",
+          "goalId": "70a97dd3-af18-58ac-88f7-ff7994ec7c7f"
+        },
+        {
+          "level": 3,
+          "rule": "R1",
+          "unitId": "bewegung-groessen",
+          "goalId": "b5ece0a4-403d-51b7-bcc3-40d5cde767b4"
+        },
+        {
+          "level": 3,
+          "rule": "R1",
+          "unitId": "werkstatt",
+          "goalId": "78c41792-14fe-589b-95e0-d57cb4f1a13d"
+        },
+        {
+          "level": 3,
+          "rule": "noPromise",
+          "unitId": "bewegung-groessen"
+        },
+        {
+          "level": 3,
+          "rule": "noPromise",
+          "unitId": "fach"
+        },
+        {
+          "level": 3,
+          "rule": "noPromise",
+          "unitId": "werkstatt"
+        },
+        {
+          "level": 3,
+          "rule": "opening",
+          "unitId": "bewegung-groessen"
+        },
+        {
+          "level": 3,
+          "rule": "opening",
+          "unitId": "werkstatt"
+        }
+      ]
+    },
+    {
+      "id": "sek1:absent+basis+maximum",
+      "views": [
+        "units-sek1.view.json"
+      ],
+      "selections": [
+        "absent",
+        "basis",
+        "maximum"
+      ],
+      "statedCoverage": null,
+      "learningUnitCoverage": "complete",
+      "units": [
+        {
+          "id": "sek1",
+          "label": "Mechanik",
+          "labelEn": "Mechanics",
+          "declared": false,
+          "parentUnitId": null,
+          "order": 0,
+          "after": [],
+          "openingGoalId": "c082072b-eff9-555b-8e82-f8ae49b64669",
+          "ownGoalIds": [
+            "4872dc56-bb53-563d-948c-47ae4d3c9e73",
+            "c082072b-eff9-555b-8e82-f8ae49b64669"
+          ],
+          "preparationGoalIds": [],
+          "boardOrder": "cycle",
+          "boardEdges": [
+            [
+              "unit:messen",
+              "unit:rechnen"
+            ],
+            [
+              "unit:rechnen",
+              "unit:messen"
+            ],
+            [
+              "unit:rechnen",
+              "G0"
+            ]
+          ]
+        },
+        {
+          "id": "messen",
+          "label": "Messen",
+          "labelEn": null,
+          "declared": false,
+          "parentUnitId": "sek1",
+          "order": 0,
+          "after": [],
+          "openingGoalId": null,
+          "ownGoalIds": [
+            "9e1665a8-24db-5d63-9e4e-732d8628c196",
+            "b5ece0a4-403d-51b7-bcc3-40d5cde767b4",
+            "c24102c9-f170-5b03-af46-dcb360b29ee4"
+          ],
+          "preparationGoalIds": [],
+          "boardOrder": "built",
+          "boardEdges": [
+            [
+              "G3",
+              "T3"
+            ]
+          ]
+        },
+        {
+          "id": "rechnen",
+          "label": "Rechnen",
+          "labelEn": "Calculating",
+          "declared": false,
+          "parentUnitId": "sek1",
+          "order": 1,
+          "after": [],
+          "openingGoalId": null,
+          "ownGoalIds": [
+            "70a97dd3-af18-58ac-88f7-ff7994ec7c7f"
+          ],
+          "preparationGoalIds": [],
+          "boardOrder": "built",
+          "boardEdges": []
+        }
+      ],
+      "targetsOutsideUnits": [],
+      "findings": [
+        {
+          "level": 2,
+          "rule": "boardOrder",
+          "unitId": "sek1"
+        },
+        {
+          "level": 2,
+          "rule": "noTask",
+          "unitId": "rechnen"
+        },
+        {
+          "level": 3,
+          "rule": "R1",
+          "unitId": "rechnen",
+          "goalId": "70a97dd3-af18-58ac-88f7-ff7994ec7c7f"
+        },
+        {
+          "level": 3,
+          "rule": "R1",
+          "unitId": "sek1",
+          "goalId": "4872dc56-bb53-563d-948c-47ae4d3c9e73"
+        },
+        {
+          "level": 3,
+          "rule": "noEnglishLabel",
+          "unitId": "messen"
+        },
+        {
+          "level": 3,
+          "rule": "noPromise",
+          "unitId": "messen"
+        },
+        {
+          "level": 3,
+          "rule": "noPromise",
+          "unitId": "rechnen"
+        },
+        {
+          "level": 3,
+          "rule": "noPromise",
+          "unitId": "sek1"
+        },
+        {
+          "level": 3,
+          "rule": "opening",
+          "unitId": "messen"
+        },
+        {
+          "level": 3,
+          "rule": "opening",
+          "unitId": "rechnen"
+        }
       ]
     }
   ],
+  "familyFindings": [],
   "cards": {
     "deckGoalId": "1e5418f9-8b50-5fc6-bc7a-24a59ef6c948",
+    "description": "For the views units-gk and units-lk: the unit that owns each card's origin goal. The cards of a unit are those of its own goals and of the goals of its descendant units.",
     "cardsByOriginUnit": {
-      "bewegung": [
+      "bewegung-groessen": [
         "ba42b42c-a25a-5792-85b8-37759e7e7527"
       ],
       "kraft": [
