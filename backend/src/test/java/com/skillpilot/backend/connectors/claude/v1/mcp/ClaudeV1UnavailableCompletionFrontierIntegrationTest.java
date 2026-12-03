@@ -43,17 +43,19 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.bean.override.mockito.MockitoSpyBean;
 
 /**
- * An unavailable completion calculation never empties or blocks the learning frontier in coach chat (defect 1 of the
- * phase 2 runtime review of 3 December 2026).
+ * A deck the runtime cannot resolve counts as not passed in the frontier's demand (defect 1 of the phase 2 runtime
+ * review of 3 December 2026).
  *
  * <p>On main b823b2fbec the deck of the Chemistry memory goal "Säuren- und Basennamen mit Formeln abrufen" is an
- * inactive candidate that the runtime cannot resolve. The strict card input of the automatic completion calculation then
- * fails, the calculation is unavailable, and the frontier used to be empty: a fresh Chemistry Grundkurs learner in
- * North Rhine-Westphalia, Berlin and Hesse saw no goal in chat although the backend allows one. The test reproduces the
- * unavailable deck explicitly, so it holds when that deck is released, and compares every context with the same learner
- * whose deck is readable (a valid calculation): the frontier and the state machine step are the same, only
- * {@code levelCompletion} truthfully says "unavailable". With a valid calculation in Mathematics and Physics nothing
- * changes.</p>
+ * inactive candidate that the runtime cannot resolve. The strict card input of the frontier's demand then failed and
+ * the required frontier was empty: a fresh Chemistry Grundkurs learner in North Rhine-Westphalia, Berlin and Hesse saw
+ * no goal in chat although the backend allows one. Such a deck is a property of the catalog, the same for every
+ * learner, and no Verified Recall evidence can exist for it, so the frontier's demand counts the goal as not passed;
+ * the completion statement stays strict and {@code levelCompletion} says "unavailable". The test reproduces the
+ * unavailable deck explicitly, so it holds when that deck is released, and compares every context with the same
+ * learner whose deck is readable and whose one card is not released (a valid calculation with the deck goal not
+ * passed): the frontier and the state machine step are the same. With a valid calculation in Mathematics and Physics
+ * nothing changes.</p>
  */
 @SpringBootTest(properties = {
         "spring.datasource.url=jdbc:h2:mem:unavailable-completion-frontier;DB_CLOSE_DELAY=-1;NON_KEYWORDS=VALUE;LOCK_TIMEOUT=30000",
@@ -74,6 +76,11 @@ class ClaudeV1UnavailableCompletionFrontierIntegrationTest {
     private static final String UNRESOLVED_DECK_GOAL = "417e65ec-68be-5f2e-9452-c3ba9b1d362f";
     /** "Warum Chemie? - Relevanz und Orientierung", the one goal a fresh Chemistry learner may start. */
     private static final String CHEMISTRY_ORIENTATION = "a9c22adc-b543-5b0c-a2d8-3189facdff08";
+    /** "Saure, alkalische und neutrale Lösungen unterscheiden", the direct preparation of the deck goal. */
+    private static final String DECK_GOAL_PREPARATION = "d2ccd1d5-56f7-583f-9724-e97441367f91";
+    /** Every transitive preparation of the deck goal, in learning order. */
+    private static final List<String> DECK_GOAL_PREPARATIONS = List.of(CHEMISTRY_ORIENTATION,
+            "13d4f336-ab16-54a7-9479-c920b458f385", DECK_GOAL_PREPARATION);
 
     record Scope(String name, String subject, String jurisdiction, String stage, String course) {
         @Override
@@ -200,6 +207,40 @@ class ClaudeV1UnavailableCompletionFrontierIntegrationTest {
         }
     }
 
+    /**
+     * The deck goal itself once its preparation is passed: with a readable deck and a released card the backend offers
+     * it; with the unresolvable deck it is not offered (nothing can be practised or checked), the coach cannot start it,
+     * and it stays an open obligation. No new dead end: the rest of the curriculum stays on offer.
+     */
+    @Test
+    void theUnresolvableDeckGoalIsNotOfferedAndCannotBeStartedInChat() throws Exception {
+        createLearner(NRW, false);
+        deckUnresolved();
+        Learner learner = learners.findById(learnerId).orElseThrow();
+        masteries.saveAllAndFlush(DECK_GOAL_PREPARATIONS.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
+        newChat();
+        JsonNode readable = readableContext(DECK_GOAL_PREPARATION);
+        assertThat(uncompactedIdsWithReadableDeck(DECK_GOAL_PREPARATION))
+                .as("control: with a readable deck and a released card the goal is work on offer").contains(UNRESOLVED_DECK_GOAL);
+        assertThat(readable.path("levelCompletion").path("calculationStatus").asText()).isEqualTo("valid");
+
+        JsonNode unavailable = context();
+        assertThat(unavailable.path("levelCompletion").path("calculationStatus").asText()).isEqualTo("unavailable");
+        assertThat(nativeAtomicFrontier()).doesNotContain(UNRESOLVED_DECK_GOAL).isNotEmpty();
+        assertThat(frontierIds(unavailable)).isNotEmpty().doesNotContain(UNRESOLVED_DECK_GOAL);
+        assertThat(unavailable.path("stateMachine").path("requiredAction").asText()).isEqualTo("setActiveGoal");
+
+        Map<String, Object> start = new LinkedHashMap<>();
+        start.put("goalId", UNRESOLVED_DECK_GOAL);
+        start.put("expectedStateVersion", unavailable.path("stateVersion").asLong(-1));
+        start.put("clientRequestId", UUID.randomUUID().toString());
+        McpSchema.CallToolResult refused = call(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, start);
+        assertThat(refused.isError()).as("the coach cannot start a goal that is not offered").isTrue();
+        assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).isNull();
+        assertThat(masteries.findByLearner_SkillpilotId(learnerId)).extracting(Mastery::getGoalKey)
+                .doesNotContain(UNRESOLVED_DECK_GOAL);
+    }
+
     private void assertSameLearningOffer(JsonNode unavailable, JsonNode valid) {
         assertThat(valid.path("levelCompletion").path("calculationStatus").asText())
                 .as("a readable deck makes the calculation valid").isEqualTo("valid");
@@ -216,18 +257,36 @@ class ClaudeV1UnavailableCompletionFrontierIntegrationTest {
 
     /** The coach context of the same learner whose deck is readable; its one card is not released. */
     private JsonNode validContext() throws Exception {
-        String deck = """
-                {"schemaVersion": 2, "deckId": "unavailable-completion-frontier-fixture", "cards": [
-                  {"id": "fixture-card", "front": "Formel der Schwefelsäure?", "back": "H2SO4",
-                   "originGoalIds": ["00000000-0000-4000-8000-000000000000"], "tags": ["GK", "LK"]}]}
-                """;
-        doReturn(new ByteArrayResource(deck.getBytes(StandardCharsets.UTF_8), "fixture deck"))
-                .when(decks).resolveDeckResource(eq(UNRESOLVED_DECK_GOAL), anyString());
+        return readableContext("00000000-0000-4000-8000-000000000000");
+    }
+
+    /** The coach context with a readable one-card deck whose card belongs to {@code originGoalId}. */
+    private JsonNode readableContext(String originGoalId) throws Exception {
+        deckReadable(originGoalId);
         try {
             return context();
         } finally {
             deckUnresolved();
         }
+    }
+
+    private List<String> uncompactedIdsWithReadableDeck(String originGoalId) {
+        deckReadable(originGoalId);
+        try {
+            return nativeAtomicFrontier();
+        } finally {
+            deckUnresolved();
+        }
+    }
+
+    private void deckReadable(String originGoalId) {
+        String deck = """
+                {"schemaVersion": 2, "deckId": "unavailable-completion-frontier-fixture", "cards": [
+                  {"id": "fixture-card", "front": "Formel der Schwefelsäure?", "back": "H2SO4",
+                   "originGoalIds": ["%s"], "tags": ["GK", "LK"]}]}
+                """.formatted(originGoalId);
+        doReturn(new ByteArrayResource(deck.getBytes(StandardCharsets.UTF_8), "fixture deck"))
+                .when(decks).resolveDeckResource(eq(UNRESOLVED_DECK_GOAL), anyString());
     }
 
     private List<String> nativeAtomicFrontier() {
@@ -277,14 +336,18 @@ class ClaudeV1UnavailableCompletionFrontierIntegrationTest {
     }
 
     private JsonNode read(String name, Map<String, ?> args) throws Exception {
+        McpSchema.CallToolResult response = call(name, args);
+        assertThat(response.isError()).as("%s returned %s", name, response.content()).isFalse();
+        if (response.structuredContent() != null) return mapper.valueToTree(response.structuredContent());
+        return mapper.readTree(((McpSchema.TextContent) response.content().getFirst()).text());
+    }
+
+    private McpSchema.CallToolResult call(String name, Map<String, ?> args) {
         Map<String, Object> request = new LinkedHashMap<>(args);
         request.put("learningSessionId", session);
         request.put("language", "de");
         var tool = adapter.toolSpecifications().stream().filter(spec -> name.equals(spec.tool().name())).findFirst().orElseThrow();
-        var response = tool.callHandler().apply(McpTransportContext.EMPTY, new McpSchema.CallToolRequest(name, request));
-        assertThat(response.isError()).as("%s returned %s", name, response.content()).isFalse();
-        if (response.structuredContent() != null) return mapper.valueToTree(response.structuredContent());
-        return mapper.readTree(((McpSchema.TextContent) response.content().getFirst()).text());
+        return tool.callHandler().apply(McpTransportContext.EMPTY, new McpSchema.CallToolRequest(name, request));
     }
 
     private static String activeId(JsonNode context) {

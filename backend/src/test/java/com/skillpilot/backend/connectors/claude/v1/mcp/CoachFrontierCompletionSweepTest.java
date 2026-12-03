@@ -50,6 +50,10 @@ import org.springframework.test.context.ActiveProfiles;
  * {@code backend/build/frontier-sweep/<label>/}. Run it on the base commit and on the change with two labels and compare
  * {@code rows.json} (the digests of the views whose calculation is valid must be equal).
  * {@code SKILLPILOT_FRONTIER_SWEEP_ONLY} narrows a run to views whose file path matches a pattern.</p>
+ *
+ * <p>By default the sweep is a check: after writing the report it fails on any row whose context read failed and on
+ * any dead end. {@code SKILLPILOT_FRONTIER_SWEEP_MODE=diagnostic} only writes the report, for a baseline such as the
+ * base commit, where dead ends are the finding.</p>
  */
 @SpringBootTest(properties = {
         "spring.datasource.url=jdbc:h2:mem:coach-frontier-sweep;DB_CLOSE_DELAY=-1;NON_KEYWORDS=VALUE;LOCK_TIMEOUT=30000",
@@ -114,7 +118,12 @@ class CoachFrontierCompletionSweepTest {
         Files.write(out.resolve("rows.json"), CANONICAL.writerWithDefaultPrettyPrinter().writeValueAsBytes(rows));
         Files.write(out.resolve("summary.json"), CANONICAL.writerWithDefaultPrettyPrinter().writeValueAsBytes(summary));
         System.out.println("CoachFrontierSweep: " + rows.size() + " rows, dead ends " + ((List<?>) summary.get("deadEnds")).size()
-                + ", written to " + out.toAbsolutePath());
+                + ", errors " + ((List<?>) summary.get("errors")).size() + ", written to " + out.toAbsolutePath());
+        if ("diagnostic".equals(System.getenv("SKILLPILOT_FRONTIER_SWEEP_MODE"))) return;
+        assertThat(rows).hasSize(2 * files.size());
+        assertThat((List<?>) summary.get("errors")).as("rows whose coach context could not be read").isEmpty();
+        assertThat((List<?>) summary.get("deadEnds")).as("rows without a frontier goal although the backend allows one")
+                .isEmpty();
     }
 
     private Map<String, Object> row(String file, Map<String, Object> view, boolean autoPilot) {
