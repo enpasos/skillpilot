@@ -20,7 +20,15 @@ MANIFEST_PATH = (
     "math-p3-20261202-renderer-v1/manifest.json"
 )
 MANIFEST_SHA256 = "sha256:8f6cf8b3e369d8f879071ce122a0865d2d86de41ef0a0c326e7a0b0177a3adc9"
+PHYSICS_MANIFEST_PATH = "curricula/DE/Gymnasium/quality/goal-visualization-review/physics-p3-20261202-renderer-v1/manifest.json"
+PHYSICS_MANIFEST_SHA256 = "sha256:831ab223898d271e4db6312445cff8a23fc0e1aef4a40d04038ee4ef3a8904c7"
+# Historical consumers iterate TRUSTED_MANIFESTS directly. Preserve the math-only
+# default and select Physics explicitly for its independent source-bound proof.
 TRUSTED_MANIFESTS = {MANIFEST_PATH: MANIFEST_SHA256}
+TRUSTED_MANIFESTS_BY_SUBJECT = {
+    "mathematik": TRUSTED_MANIFESTS,
+    "physik": {PHYSICS_MANIFEST_PATH: PHYSICS_MANIFEST_SHA256},
+}
 ORIGIN_IMAGEGEN = "OpenAI/ChatGPT-Codex imagegen (model/version not exposed)"
 
 
@@ -65,10 +73,12 @@ def drawing_evidence(row: dict) -> dict:
     }
 
 
-def load_records(root: Path, *, replay: bool = False) -> dict[str, dict]:
+def load_records(root: Path, *, replay: bool = False, subject: str = "mathematik") -> dict[str, dict]:
     root = Path(root).resolve()
     result: dict[str, dict] = {}
-    for manifest_path, manifest_sha in TRUSTED_MANIFESTS.items():
+    if subject not in TRUSTED_MANIFESTS_BY_SUBJECT:
+        raise ValueError("Unknown renderer evidence subject")
+    for manifest_path, manifest_sha in TRUSTED_MANIFESTS_BY_SUBJECT[subject].items():
         manifest = json.loads(trusted_file(root, manifest_path, manifest_sha))
         if manifest["schemaVersion"] != 1:
             raise ValueError("Unknown renderer manifest version")
@@ -86,14 +96,18 @@ def load_records(root: Path, *, replay: bool = False) -> dict[str, dict]:
             out, prompt = row["output"], row["prompt"]
             if not re.fullmatch(r"[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}", goal):
                 raise ValueError("Invalid renderer goal ID")
-            name = artifact.split("/")[-1]
-            expected_prefix = f"assets/goal-visualizations/mathematik/{goal}/"
+            parts = PurePosixPath(artifact).parts
+            if (len(parts) != 5 or parts[:2] != ("assets", "goal-visualizations")
+                    or parts[2] != subject):
+                raise ValueError("Invalid renderer visualization subject path")
+            name = parts[4]
+            expected_prefix = f"assets/goal-visualizations/{subject}/{goal}/"
             if (
                 row["resourceId"] != f"goal-resource:{goal}:0"
                 or not re.fullmatch(re.escape(goal) + r"\.[a-z0-9-]+\.png", name)
                 or artifact != expected_prefix + name
                 or out["publicPath"] != "app/public/" + artifact
-                or out["path"] != "curricula/DE/Gymnasium/visualizations/mathematik/" + goal + "/" + name
+                or out["path"] != f"curricula/DE/Gymnasium/visualizations/{subject}/{goal}/{name}"
                 or prompt["path"] != out["path"].removesuffix(".png") + ".prompt.md"
                 or goal in result
             ):
@@ -133,7 +147,7 @@ def load_records(root: Path, *, replay: bool = False) -> dict[str, dict]:
             row = {**row, "manifestPath": manifest_path, "manifestSha256": manifest_sha}
             result[goal] = row
     if replay:
-        replay_records(root, result)
+        replay_records(root, result, subject=subject)
     return result
 
 
@@ -160,10 +174,10 @@ def match_record(
     return row
 
 
-def replay_records(root: Path, records: dict[str, dict], *, kind: str | None = None) -> None:
+def replay_records(root: Path, records: dict[str, dict], *, kind: str | None = None, subject: str = "mathematik") -> None:
     """Execute only fixed entrypoints previously verified under a trusted registry."""
     # Disallow a caller from supplying arbitrary programs even through this Python API.
-    verified = load_records(root)
+    verified = load_records(root, subject=subject)
     if records != verified:
         raise ValueError("Renderer records are not the exact trusted registry")
     for goal, row in verified.items():
@@ -184,11 +198,12 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repository-root", type=Path, default=Path(__file__).resolve().parents[1])
     parser.add_argument("--replay", choices=("own-program", "imagegen-composite"))
+    parser.add_argument("--subject", choices=tuple(TRUSTED_MANIFESTS_BY_SUBJECT), default="mathematik")
     args = parser.parse_args()
     root = args.repository_root.resolve()
-    rows = load_records(root)
+    rows = load_records(root, subject=args.subject)
     if args.replay:
-        replay_records(root, rows, kind=args.replay)
+        replay_records(root, rows, kind=args.replay, subject=args.subject)
     print(f"Bound renderer provenance verified: {len(rows)} records; rights remain pending.")
     return 0
 
