@@ -655,6 +655,7 @@ def generate(view):
     author_e1_child_units(view["viewId"], phases[0], motion, find)
     author_e2_child_units(view["viewId"], find, extract, atoms, selected)
     author_e3_unit(view["viewId"], find(E3_TOPIC)[2], atoms)
+    author_q1_structures(find, extract)
     pull_earlier(phases, atoms, lambda identifier: extract(identifier, upper["children"]), shifts)
     for phase in phases:
         pull_earlier([node for node in phase["children"] if node["kind"] == "structure" and atoms(node)], atoms,
@@ -695,6 +696,128 @@ def generate(view):
     if before["target"] != after["target"] or not before["prerequisiteOnly"] <= after["prerequisiteOnly"] or not (after["prerequisiteOnly"] - before["prerequisiteOnly"]) <= {p for atom in selected for p in prerequisites(atom)}:
         raise ValueError(f"{view['viewId']}: atomic projection roles changed: " + str({role: (before[role] - after[role], after[role] - before[role]) for role in before}))
     return result, shifts
+
+
+Q1_CAPACITOR = "electrical-source-0895074d-c4af-56ea-88dd-ae0fdae443ed"
+Q1_MAGNETIC_FIELD = "he-physics-topic-13e882bd-2fc6-59c6-a2a8-32eb1fbf1751"
+Q2_INDUCTION = "he-physics-topic-b2b74d0a-575c-5c6b-8e24-b0b0f32c1126"
+
+# The old GK capacitor section is selectable in stored plans. All profiles
+# now use that same identifier for its voltage and plate-capacitor content.
+Q1_GROUPS = (
+    (H1_ELECTRIC_FIELD, "physics-q1-charge-current", "Ladung und Stromstärke", (
+        "a6e48b88-51ed-5942-bdb8-8d2192652e0d",
+        "dc7dd287-6eac-574d-818d-65cfb23a2d94",
+        "25998fed-ea4d-4c3e-b606-e965b5d7f290",
+        "bbee4c52-4e95-5529-990f-706aa99316a3",
+        "8939373f-a243-54e4-99c6-7a18f212edcf",
+        "28884133-b448-5eb2-a589-8907a78d7687",
+    )),
+    (H1_ELECTRIC_FIELD, "physics-q1-coulomb-field", "Coulomb-Gesetz, Feldstärke und Feldlinien", (
+        "8da5c981-8216-5fcd-a393-19f392ae2006",
+        "98e42cda-9e5d-5910-b2c0-3e631fd20c78",
+        "4ca83b3f-3605-5c0d-abc4-9f24b9e29bbe",
+        "455c65ca-814a-56ad-918a-013155883c52",
+        "f3de5922-dd45-4fb6-87c1-525d1952dd89",
+        "9fb1dd85-11b7-4a5a-b124-27fea8d1788e",
+    )),
+    (Q1_CAPACITOR, "he-physics-open-8fca14c7-3251-5526-adde-2567ea6816b2", "Spannung, Potenzial und Plattenkondensator", (
+        "1730c01d-8c85-57df-b031-c11e2a0511b1",
+        "2622bef1-bdbc-504e-b468-b600b2ca3ed8",
+        "9f59a088-3939-59e9-821d-167fadfda782",
+        "e3bce51c-cfeb-4706-b95e-a22b76e7dd73",
+        "38e0ff49-f132-44c8-b17a-73dada5344db",
+        "d96479ce-5d3e-57e9-83f4-a8ba2e7ddaa8",
+    )),
+    (Q1_CAPACITOR, "physics-q1-energy-storage", "Kondensator als Energiespeicher", (
+        "fd9fd8ad-c4a1-5552-9ea0-1878e0636f20",
+        "73b309ed-1aab-5778-8494-d9b65f5a352b",
+        "0b4f2020-8486-5372-9cb9-6e59f698ac2d",
+        "09f2cdbd-64e0-55d2-ada7-1190f4fd50df",
+        "330808f6-789a-583d-86df-e271a7683d8b",
+    )),
+    (H1_ELECTRIC_FIELD, "physics-q1-electric-particles", "Geladene Teilchen im elektrischen Feld", (
+        "741774ef-15fc-4bcf-a370-e2c5cf4257d0",
+        "0f803c37-8191-5a07-9b31-9603ded98fe2",
+        "5fda8623-69e0-5503-9c6d-86d054a8cf91",
+        "74a74132-fa39-541c-8d3c-696cf228452d",
+        "8d34228c-da38-5c1e-97cc-571f3eafb9f4",
+    )),
+    (Q1_MAGNETIC_FIELD, "physics-q1-magnetic-field", "Magnetfeld und Flussdichte", (
+        "0f6b798b-594e-5480-8c5f-95e2486a4d85",
+        "106417ed-80db-5490-a1ee-bb4160d3f2b4",
+        "c6355a22-24cf-5d8b-88af-ea11711460fb",
+    )),
+    (Q1_MAGNETIC_FIELD, "physics-q1-magnetic-particles", "Lorentzkraft und Teilchenbahnen", (
+        "8c9394cb-f54a-508d-9750-4c49e31b3fa9",
+        "9854589c-5feb-4942-b90f-311ddf36eb78",
+        "3b866aea-3e4d-5f23-91de-759148382710",
+        "7fe6f8a1-5580-4e37-bf8e-9772964a6b0a",
+        "966782e5-690d-4fae-bbab-fa3fa30525c3",
+        "3f17d0d2-562d-4c1c-9ebc-1a1a43f28f9c",
+        "b39ae8fb-4358-5866-8adf-3d5365368eeb",
+        "2d62b444-796e-548d-aeee-cfd9c6665ddc",
+    )),
+    (Q1_MAGNETIC_FIELD, "physics-q1-magnets-dipoles", "Magnete, Dipole und technische Anwendungen", (
+        "0924162b-46d0-5c56-93bc-33e1f5ac6886",
+        "52bdabb2-d9a1-56e6-bccf-ff58f299c739",
+        "d02438ba-0cc9-5993-831e-5e44d35e32c4",
+        "58db62d4-458f-5e2d-9ca0-968e09f4944b",
+        "eb30189c-27c6-510b-b235-6543afa18b90",
+    )),
+    (Q2_INDUCTION, "physics-q2-induction-foundations", "Induktion: Grundlagen", (
+        "a522c8c0-f3a4-5568-acae-3010ed9feb87",
+        "1a037489-3c95-540b-8cae-0acd360358ee",
+        "fdcd5faf-f9bf-4fa9-87f4-4e22d8d3387c",
+        "af1094c1-511a-5aae-9e0a-3e9196a82d9a",
+    )),
+)
+
+Q1_CHILD_ORDER = {
+    H1_ELECTRIC_FIELD: ("physics-q1-charge-current", "physics-q1-coulomb-field",
+                        Q1_CAPACITOR, "physics-q1-electric-particles"),
+    Q1_CAPACITOR: ("he-physics-open-8fca14c7-3251-5526-adde-2567ea6816b2", "physics-q1-energy-storage"),
+    Q1_MAGNETIC_FIELD: ("physics-q1-magnetic-field", "physics-q1-magnetic-particles", "physics-q1-magnets-dipoles"),
+}
+
+
+def author_q1_structures(find, extract):
+    """Split the upper-stage field topics and place induction at its Q2.2 source."""
+    q1 = find("physics-q1")[2]
+    q2 = find("physics-q2")[2]
+    for parent_id, section_id, label, goal_ids in Q1_GROUPS:
+        # Only the upper-stage references are eligible to move. A lower-stage
+        # acquisition keeps its place even when the same goal also occurs here.
+        members = []
+        for goal_id in goal_ids:
+            node = extract(goal_id, q1["children"]) or extract(goal_id, q2["children"])
+            if node is not None:
+                members.append(node)
+
+        current = find(section_id)
+        if current is None:
+            section = structure(section_id, label, members)
+        else:
+            siblings, index, section = current
+            siblings.pop(index)
+            # Retain exclusion and support references which the target extractor
+            # skipped, and any existing section metadata besides its new label.
+            section["label"] = label
+            section["children"] = members + section["children"]
+        if section["children"]:
+            children = find(parent_id)[2]["children"]
+            if parent_id == Q2_INDUCTION:
+                children.insert(0, section)
+            else:
+                children.append(section)
+
+    # In the authored field sequence, potential and energy precede motion.
+    electric = find(H1_ELECTRIC_FIELD)[2]["children"]
+    capacitor = find(Q1_CAPACITOR)[2]
+    electric.remove(capacitor)
+    particle_index = next((index for index, node in enumerate(electric)
+                           if node.get("id") == "physics-q1-electric-particles"), len(electric))
+    electric.insert(particle_index, capacitor)
 
 
 def author_e1_child_units(view_id, phase, motion, find):
@@ -951,7 +1074,10 @@ def author_partial_orders(view, atoms):
             node["childOrder"], _ = partial_order(groups, atoms, lambda atom: set(GOALS[atom].get("requires", [])), E_PHASE_PLANNING_POLICY)
             return
         temporal = []
-        if node["id"] == "physics-root":
+        if node["id"] in Q1_CHILD_ORDER:
+            present = {group["id"] for group in groups}
+            temporal = [section_id for section_id in Q1_CHILD_ORDER[node["id"]] if section_id in present]
+        elif node["id"] == "physics-root":
             temporal = [child["id"] for child in groups if child["id"] == "physics-seki" or child["id"].startswith("physics-sekii-")]
         elif node["id"] == "physics-seki":
             temporal = [child["id"] for child in groups if child["id"].startswith("physics-he-seki-j")]
