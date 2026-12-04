@@ -41,6 +41,8 @@ import java.util.Optional;
 import java.util.Set;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.context.ApplicationEventPublisher;
 import org.springframework.test.util.ReflectionTestUtils;
 
@@ -164,14 +166,39 @@ class RegularTargetOwnDemandTest {
         assertThat(mastery).doesNotContainKeys("A", "B", "C");
     }
 
-    @Test void anUncoveredTargetBesideACoveredOneCarriesItsOwnDemandAndItsPreparationGainsDemand() {
+    /**
+     * Z beside the exam's chain. With a shared prerequisite Z also requires B, which the exam Q covers: the demand of Z
+     * never enters a covered goal, so the direct pass of Q credits A, B and C exactly as before the rule, in the Personal
+     * Curriculum, on the frontier and in a plan, and Z is offered on that credit.
+     */
+    @ParameterizedTest(name = "shared prerequisite {0}")
+    @ValueSource(booleans = {false, true})
+    void anUncoveredTargetBesideACoveredOneCarriesItsOwnDemandAndItsPreparationGainsDemand(boolean sharedPrerequisite) {
+        if (sharedPrerequisite) graph.get("Z").setRequires(List.of("P", "B"));
         assertThat(seeds()).doesNotContain("P");
         assertThat(waived()).doesNotContain("Z", "P");
         assertThat(ids(service.getRichFrontier(LEARNER))).containsExactlyInAnyOrder("A", "P");
         mastery.put("P", 1.0);
-        assertThat(ids(service.getRichFrontier(LEARNER))).containsExactlyInAnyOrder("A", "Z");
-        mastery.put("Z", 1.0);
-        assertThat(ids(service.getRichFrontier(LEARNER))).containsExactly("A");
+        if (!sharedPrerequisite) {
+            assertThat(ids(service.getRichFrontier(LEARNER))).containsExactlyInAnyOrder("A", "Z");
+            mastery.put("Z", 1.0);
+            assertThat(ids(service.getRichFrontier(LEARNER))).containsExactly("A");
+        } else {
+            // While the exam that covers B is open, B is demanded through it and Z waits for B.
+            assertThat(ids(service.getRichFrontier(LEARNER))).containsExactly("A");
+            assertThat(waived()).doesNotContain("A", "B", "C");
+            mastery.put("Q", 1.0);
+            assertThat(waived()).contains("A", "B", "C").doesNotContain("Z");
+            assertThat(completion.evaluate(compiled(PERSONAL), mastery).pendingTargetGoalIds()).containsExactly("Z");
+            assertThat(ids(service.getRichFrontier(LEARNER))).containsExactly("Z");
+            assertThat(service.getFrontier(LEARNER)).contains("Z");
+            assertThat(new LearningPlanCompletionProjection().waivedGoals(service.getLearningPlanCompletionContext(LEARNER),
+                    Set.of("A", "B", "Z"), ids -> Map.copyOf(mastery))).containsExactlyInAnyOrder("A", "B");
+            mastery.put("Z", 1.0);
+            assertThat(service.getRichFrontier(LEARNER)).isEmpty();
+            assertThat(service.getCoachLearnerState(LEARNER).goals().scope_completed()).isTrue();
+            assertThat(mastery).doesNotContainKeys("A", "B", "C");
+        }
         // The covered goals stay without an obligation of their own.
         assertThat(compiled(PERSONAL).protectedGoalIds()).doesNotContain("A", "B", "C", "P");
     }
@@ -194,7 +221,9 @@ class RegularTargetOwnDemandTest {
 
     @Test void thePlanCompletionContextCarriesTheSameOwnDemand() {
         LearningPlanCompletionContext context = service.getLearningPlanCompletionContext(LEARNER);
-        assertThat(context.requiredRegularGoalIds()).containsExactly("Z");
+        assertThat(context.requiredRegularGoalIds()).isEmpty();
+        assertThat(context.ownDemand().rootGoalIds()).containsExactly("Z");
+        assertThat(context.ownDemand().coveredGoalIds()).containsExactlyInAnyOrder("A", "B", "C");
         var plans = new LearningPlanCompletionProjection();
         mastery.put("Q", 1.0);
         assertThat(plans.waivedGoals(context, Set.of("A", "B", "Z"), ids -> Map.copyOf(mastery)))

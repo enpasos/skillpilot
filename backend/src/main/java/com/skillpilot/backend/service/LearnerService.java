@@ -372,30 +372,18 @@ public class LearnerService {
     }
 
     /**
-     * Regular goals that carry demand of their own in a scope with these targets: the extension preparations
-     * still required, the exercises a learning material marks {@code requiredForRegularLearning}, and (Product
-     * Owner, 3 December 2026) every regular target that no assessment and no card deck of the learner's
-     * Personal Curriculum covers. Each is cut to the targets of the scope being compiled.
+     * The own demand of the learner's Personal Curriculum (Product Owner, 3 December 2026): every regular target that
+     * no assessment and no card deck covers is an obligation of its own, and its demand stops at the coverage, so a
+     * covered goal keeps the demand its assessments, decks and the required set below give it. A regular target is an
+     * atom the learner's views carry with the target role (for a catalog: a delivered goal), that is a seed of the
+     * learning basis, and no assessment, card deck or orientation goal. Without a learning basis the seeds are the
+     * targets minus the preparations. Coverage is computed against the whole Personal Curriculum
+     * ({@code automatic:personal-curriculum}), never against a single unit, so a goal that an assessment elsewhere
+     * covers never becomes an obligation of one unit; a scope cuts the roots to its targets
+     * ({@link OwnDemand#within}). When that coverage cannot be compiled, nothing can be said about it: no regular
+     * target gains an obligation of its own, as before the rule, and one warning names the scope.
      */
-    private Set<String> requiredRegularGoals(Learner learner, GoalProjection projection,
-            Map<String, LearningGoal> graph, Set<String> targets) {
-        Set<String> required = requiredRegularGoals(projection, targets);
-        for (String id : uncoveredRegularTargets(learner, projection, graph)) {
-            if (targets.contains(id)) required.add(id);
-        }
-        return required;
-    }
-
-    /**
-     * A regular target is an atom the learner's views carry with the target role (for a catalog: a delivered
-     * goal), that is a seed of the learning basis, and no assessment, card deck or orientation goal. Without a
-     * learning basis the seeds are the targets minus the preparations. Coverage is computed against the whole
-     * Personal Curriculum ({@code automatic:personal-curriculum}), never against a single unit, so a goal that
-     * an assessment elsewhere covers never becomes an obligation of one unit. A scope whose coverage cannot be
-     * compiled cannot be completed either; its regular targets then count as uncovered, so no credit is invented.
-     */
-    private Set<String> uncoveredRegularTargets(Learner learner, GoalProjection projection,
-            Map<String, LearningGoal> graph) {
+    private OwnDemand ownDemand(Learner learner, GoalProjection projection, Map<String, LearningGoal> graph) {
         Set<String> seeds;
         if (projection.learningScope() != null) {
             seeds = projection.learningScope().seedAtomicGoalIds();
@@ -412,18 +400,27 @@ public class LearnerService {
                 regular.add(id);
             }
         }
-        if (regular.isEmpty()) return regular;
+        if (regular.isEmpty()) return OwnDemand.NONE;
+        String identity = learner.getSelectedCurriculum() + ":" + completionScopeDigest(learner);
+        OwnDemand coverage;
         try {
-            regular.removeAll(completionApplicationService.automaticAssessmentCoverage(
-                    automaticCompletionDefinition(AUTOMATIC_COMPLETION_DEFAULT, projection),
-                    learner.getSelectedCurriculum() + ":" + completionScopeDigest(learner), graph, targets,
-                    projection.targetGoalIds(), voluntaryAssessments(AUTOMATIC_COMPLETION_DEFAULT, projection, graph, targets)));
+            coverage = completionApplicationService.automaticAssessmentCoverage(
+                    automaticCompletionDefinition(AUTOMATIC_COMPLETION_DEFAULT, projection), identity, graph, targets,
+                    projection.targetGoalIds(), voluntaryAssessments(AUTOMATIC_COMPLETION_DEFAULT, projection, graph, targets));
         } catch (IllegalArgumentException notCompilable) {
-            // The scope's own compilation fails on the same graph and reports it; nothing is waived meanwhile.
+            LOGGER.warn("Assessment coverage of the Personal Curriculum {} cannot be compiled ({}); "
+                    + "no regular target gets an obligation of its own", identity, notCompilable.getMessage());
+            return OwnDemand.NONE;
         }
-        return regular;
+        regular.removeAll(coverage.coveredGoalIds());
+        return coverage.withRoots(regular);
     }
 
+    /**
+     * Regular goals that carry full demand of their own in a scope with these targets: the extension preparations
+     * still required and the exercises a learning material marks {@code requiredForRegularLearning}, each cut to the
+     * targets of the scope being compiled. The uncovered regular targets come separately ({@link #ownDemand}).
+     */
     private Set<String> requiredRegularGoals(GoalProjection projection, Set<String> targets) {
         Set<String> required = new TreeSet<>(projection.extensionPreparations());
         required.retainAll(targets);
@@ -519,7 +516,8 @@ public class LearnerService {
         return completionApplicationService.compileAutomatic(definition,
                 learner.getSelectedCurriculum() + ":" + completionScopeDigest(learner), graph, targets,
                 projection.targetGoalIds(), voluntaryAssessments(id, projection, graph, targets),
-                unitAssessmentRoute ? Set.of() : requiredRegularGoals(learner, projection, graph, targets));
+                unitAssessmentRoute ? Set.of() : requiredRegularGoals(projection, targets),
+                unitAssessmentRoute ? OwnDemand.NONE : ownDemand(learner, projection, graph).within(targets));
     }
 
     /** An individual assessment offer is optional in a broader assignment and required when explicitly selected. */
@@ -750,8 +748,8 @@ public class LearnerService {
             Map<String, LearningGoal> graph = completionGraph(learner, projection);
             return LearningPlanCompletionContext.automatic(
                     learner.getSelectedCurriculum() + ":" + completionScopeDigest(learner), catalog.generation(),
-                    graph, projection.targetGoalIds(),
-                    requiredRegularGoals(learner, projection, graph, projection.targetGoalIds()));
+                    graph, projection.targetGoalIds(), requiredRegularGoals(projection, projection.targetGoalIds()),
+                    ownDemand(learner, projection, graph).within(projection.targetGoalIds()));
         }
         if (catalog.profiles().isEmpty()) return null;
         // An unrelated curriculum must not require a prepared completion base.
@@ -8555,10 +8553,26 @@ public class LearnerService {
      */
     private Set<String> automaticFrontierWaivers(Learner learner, GoalProjection projection,
             Map<String, Double> existingMastery) {
+        FrontierCompletion completion = automaticFrontierCompletion(learner, projection, existingMastery);
+        return completion == null ? null : completion.waived();
+    }
+
+    /**
+     * What the frontier reads of the Personal Curriculum's evaluation: its waivers, and the open goals demanded only by
+     * an uncovered regular target (Product Owner, 3 December 2026). Such a goal may build on a waived prerequisite: its
+     * demand stops at the coverage, so a covered prerequisite is waived exactly when its assessments credit it.
+     */
+    private record FrontierCompletion(Set<String> waived, Set<String> ownDemand) {
+        private static final FrontierCompletion NONE = new FrontierCompletion(Set.of(), Set.of());
+    }
+
+    /** See {@link #automaticFrontierWaivers}; null means unavailable automatic inputs. */
+    private FrontierCompletion automaticFrontierCompletion(Learner learner, GoalProjection projection,
+            Map<String, Double> existingMastery) {
         if (completionApplicationService == null || !completionApplicationService.catalog().automatic()
-                || !completionApplicationService.catalog().enabled()) return Set.of();
+                || !completionApplicationService.catalog().enabled()) return FrontierCompletion.NONE;
         if (!completionApplicationService.catalog().available()) return null;
-        if (projection.targetGoalIds().isEmpty()) return Set.of();
+        if (projection.targetGoalIds().isEmpty()) return FrontierCompletion.NONE;
         try {
             Map<String, LearningGoal> graph = completionGraph(learner, projection);
             CompiledCompletionProfile compiled = compileCompletionScope(learner, AUTOMATIC_COMPLETION_DEFAULT,
@@ -8569,8 +8583,9 @@ public class LearnerService {
                     contextGoals, existingMastery, resolveProjectionStateFilterId(learner)));
             resolveSrsGoalSnapshots(learner.getSkillpilotId(), List.copyOf(contextGoals.values()), true, null,
                     projection, true).forEach((id, snapshot) -> mastery.put(id, snapshot.mastered() ? 1.0 : 0.0));
-            return withUnitPlanningCredits(completionApplicationService.evaluate(compiled, mastery),
-                    compiled, learner, projection, graph).waivedGoalIds();
+            CompletionEvaluation evaluation = withUnitPlanningCredits(completionApplicationService.evaluate(compiled, mastery),
+                    compiled, learner, projection, graph);
+            return new FrontierCompletion(evaluation.waivedGoalIds(), evaluation.ownDemandGoalIds());
         } catch (RuntimeException unavailable) {
             // The context projection publishes the error. Do not recommend work from an
             // invented fallback outcome; explicit raw availability remains separate.
@@ -8626,8 +8641,9 @@ public class LearnerService {
         Map<String, LearningGoal> allGoals = projection.visibleGoals();
         Map<String, Double> masteryMap = getMastery(skillpilotId);
         Map<String, Double> effectiveMastery = computeEffectiveMastery(allGoals, masteryMap);
-        Set<String> waived = automaticFrontierWaivers(learner, projection, masteryMap);
-        if (waived == null) return List.of();
+        FrontierCompletion frontierCompletion = automaticFrontierCompletion(learner, projection, masteryMap);
+        if (frontierCompletion == null) return List.of();
+        Set<String> waived = frontierCompletion.waived();
         Set<String> completedWork = completedFrontierWork(allGoals, effectiveMastery, waived);
 
         List<String> projectedFocusIds = resolveRuntimeProjectedFocusIds(
@@ -8664,7 +8680,7 @@ public class LearnerService {
                 projection.structuralGoals(),
                 projectedFocusIds);
         FrontierPrerequisites prerequisites = frontierPrerequisites(
-                learner, projection, masteryMap, plannedIds.isEmpty() ? null : scope);
+                learner, projection, masteryMap, plannedIds.isEmpty() ? null : scope, frontierCompletion);
         Set<String> laterStudyGoals = deferredUnitStudyGoals(learner, projection, projectedFocusIds, scope,
                 followedScope, unitOrientationScopes, effectiveMastery, waived, prerequisites.planningCredits());
 
@@ -8778,9 +8794,10 @@ public class LearnerService {
 
     private RichFrontierFacts richFrontierFacts(Learner learner, GoalProjection projection) {
         var mastery = getMastery(learner.getSkillpilotId());
+        FrontierCompletion completion = automaticFrontierCompletion(learner, projection, mastery);
         return new RichFrontierFacts(mastery, computeEffectiveMastery(projection.visibleGoals(), mastery),
-                automaticFrontierWaivers(learner, projection, mastery), SingletonSupplier.of(
-                        () -> frontierPrerequisites(learner, projection, mastery, null)));
+                completion == null ? null : completion.waived(), SingletonSupplier.of(
+                        () -> frontierPrerequisites(learner, projection, mastery, null, completion)));
     }
 
     private List<FrontierGoal> getRichFrontier(Learner learner, GoalProjection projection, RichFrontierFacts facts,
@@ -9092,9 +9109,10 @@ public class LearnerService {
     }
 
     /** One prerequisite policy for simple, rich and prospective plan frontiers. */
-    private FrontierPrerequisites frontierPrerequisites(
-            Learner learner, GoalProjection projection, Map<String, Double> mastery, Set<String> scope) {
+    private FrontierPrerequisites frontierPrerequisites(Learner learner, GoalProjection projection,
+            Map<String, Double> mastery, Set<String> scope, FrontierCompletion completion) {
         boolean strictMode = Boolean.TRUE.equals(learner.getStrictMode());
+        FrontierCompletion credit = completion == null ? FrontierCompletion.NONE : completion;
         Set<String> prerequisiteScope = strictMode ? null : projection.targetGoalIds().stream()
                 .filter(id -> scope == null || scope.contains(id))
                 .collect(Collectors.toCollection(LinkedHashSet::new));
@@ -9103,20 +9121,20 @@ public class LearnerService {
             var topology = frontierPrerequisiteCompiler.normalizePrerequisites(lookup);
             topology.validateContext(automaticCompletionTargets(AUTOMATIC_COMPLETION_DEFAULT, projection));
             return new FrontierPrerequisites(lookup, topology, mastery, prerequisiteScope,
-                    unitPlanningCredits(learner, projection, lookup).keySet());
+                    unitPlanningCredits(learner, projection, lookup).keySet(), credit);
         } catch (CompletionCompilationException invalid) {
             // Broken authored definitions never become an empty, successful demand.
-            return new FrontierPrerequisites(Map.of(), null, mastery, prerequisiteScope, Set.of());
+            return new FrontierPrerequisites(Map.of(), null, mastery, prerequisiteScope, Set.of(), credit);
         }
     }
 
     private record FrontierPrerequisites(Map<String, LearningGoal> lookup,
             CompletionProfileCompiler.PrerequisiteTopology topology, Map<String, Double> mastery,
-            Set<String> scope, Set<String> planningCredits) {
+            Set<String> scope, Set<String> planningCredits, FrontierCompletion completion) {
         FrontierPrerequisites within(Set<String> focus) {
             if (scope == null || focus == null) return this;
             Set<String> selected = focus.stream().filter(scope::contains).collect(Collectors.toSet());
-            return new FrontierPrerequisites(lookup, topology, mastery, selected, planningCredits);
+            return new FrontierPrerequisites(lookup, topology, mastery, selected, planningCredits, completion);
         }
     }
 
@@ -9159,10 +9177,14 @@ public class LearnerService {
                         && !projection.prerequisiteOnlyGoalIds().contains(id)) return false;
             }
         }
+        // A goal demanded only by an uncovered regular target builds on the credit its covered prerequisites
+        // receive from passed assessments (3 December 2026); any other goal needs them passed or planning-credited.
+        Set<String> credited = prerequisites.completion().ownDemand().contains(goal.getId())
+                ? prerequisites.completion().waived() : Set.of();
         for (String id : requiredAtoms) {
             if (prerequisites.scope() != null && !prerequisites.scope().contains(id)) continue;
             if (prerequisites.mastery().getOrDefault(id, 0.0) < PLANNING_SCOPE_MASTERY_THRESHOLD
-                    && !prerequisites.planningCredits().contains(id)) return false;
+                    && !prerequisites.planningCredits().contains(id) && !credited.contains(id)) return false;
         }
         return true;
     }

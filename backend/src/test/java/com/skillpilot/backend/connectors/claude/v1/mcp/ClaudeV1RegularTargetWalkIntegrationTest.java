@@ -116,14 +116,17 @@ class ClaudeV1RegularTargetWalkIntegrationTest {
         assertThat(learnable(end)).as("no regular target is left to learn").isEmpty();
         assertThat(end.path("levelCompletion").path("complete").asBoolean(true))
                 .as("the card decks still need Verified Recall").isFalse();
-        assertThat(frontierIds(end)).as("only card decks remain on offer").allSatisfy(id ->
+        // The remaining work is card work: a deck on offer, or the deck AutoPilot started.
+        List<String> remaining = new ArrayList<>(frontierIds(end));
+        if (!activeId(end).isBlank()) remaining.add(activeId(end));
+        assertThat(remaining).as("a card deck is on offer or active").isNotEmpty().allSatisfy(id ->
                 assertThat(CompletionProfileCompiler.isMemory(structural.get(id))).as("%s is a deck", id).isTrue());
         System.out.println("RegularTargetWalk: AutoPilot " + autoPilot + ", regular targets " + regular.size()
                 + ", first frontier " + frontierIds(first).size() + " (" + learnable(first).size() + " learnable)"
                 + ", start text '" + start.path("text").asText() + "'"
                 + ", learned in chat from the start " + learned.size() + " (" + learnedRegular.size() + " regular)"
                 + ", text after them '" + middle.path("text").asText() + "'"
-                + ", final frontier " + frontierIds(end).size() + ", final text '" + end.path("levelCompletion").path("text").asText() + "'");
+                + ", final frontier " + frontierIds(end).size() + ", active '" + activeId(end) + "', final text '" + end.path("levelCompletion").path("text").asText() + "'");
     }
 
     /**

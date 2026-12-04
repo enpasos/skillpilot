@@ -279,6 +279,7 @@ class AutomaticCompletionFrontierTest {
         assertThat(ids(service.getRichFrontier(LEARNER))).contains("A", "Z").doesNotContain("B", "C", "Q", "O");
         var state = service.getCoachLearnerState(LEARNER);
         assertThat(state.goals().scope_completed()).isFalse();
+        assertThat(state.goals().scope().mastered_atomic()).isZero();
         assertThat(state.levelCompletion().requiredAssessmentCount()).isZero();
         assertThat(state.levelCompletion().complete()).isFalse();
         // Only the orientation is outside the demand; no regular target is waived.
