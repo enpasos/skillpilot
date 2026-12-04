@@ -257,6 +257,15 @@ in the upper-stage views the new prerequisites bring placed preparations
 into the learning basis. The 84 goals outside the demand, the four rows with
 10 or 11 covered targets pending and the four recorded walks are unchanged.
 
+**After the repair of H2 (main `70f30e7b6f`)**, which gives the Mathematics
+preparation `7dea79d2` a learning place in 84 Physics views, preparations
+with a learning place that carry demand are 22,401 instead of 22,339: in 62
+Physics rows (Sek II and cross-stage, GK and LK, all 16 Länder, in
+Baden-Württemberg LK only) the goal was already demanded without a place and
+now has one, one more each. The learning basis, the regular, covered and
+uncovered targets and the Hessian lower-stage Mathematics figures are
+unchanged.
+
 ## Product decision of 3 December 2026: every section of a view is a learning unit
 
 On **3 December 2026** the Product Owner ordered the conversion to learning
