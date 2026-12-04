@@ -7,7 +7,8 @@
 // subject gets one place per goal and complete units, Englisch and Chinesisch in numbers, the linear algebra course and
 // the overview never; and the review findings of 3 December 2026 on the real catalogs and views: no units for a subject
 // that only supplies prerequisites (F4a), a focus on a catalog unit follows the moved tasks (F6), a presentation folder
-// gives no unit and an atom no root reaches is a level 2 finding (F7).
+// gives no unit and an atom no root reaches is a level 2 finding (F7); and a learner of the upper stage without a stored
+// course gets tree, map and focus picker of the catalog units, as the backend delivers them (decision of 4 December 2026).
 import assert from 'node:assert/strict'
 import { readFileSync, readdirSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
@@ -21,7 +22,8 @@ import {
   placeLearnerTreeUnits, projectCatalogUnits, selectCatalogUnitLandscapeIds, shownCatalogClustersAbove,
 } from '../src/utils/catalogUnitsByRule'
 import {
-  applyCompositionViewProjection, applyPersonalCurriculumProjection, deriveRuntimeCompositionScope, isPersonalCurriculumSubjectSelected,
+  applyCompositionViewProjection, applyPersonalCurriculumProjection, deriveRuntimeCompositionScope, isLearnerViewCandidate,
+  isPersonalCurriculumSubjectSelected, planLearnerCompositionRequest, resolveLearnerCompositionRequest,
 } from '../src/utils/compositionViewRuntime'
 import { CANONICAL_GYMNASIUM_ROOT_ID } from '../src/utils/curriculumDisplay'
 import {
@@ -370,39 +372,68 @@ const f4a = { preparation: 0, mathematicsInPreparation: 0 }
   }
 }
 
+// The Gymnasium catalogs and views of the repository, and the view lookup as the dev server and the backend answer it for
+// one view: the best scored view of the landscape, else 204 (null). The backend answers GK+LK with the merged pair; one of
+// its two views stands for it here.
+const gymnasiumCatalogs = readdirSync(resolve(root, 'curricula/DE/Gymnasium/canonical')).filter(file => file.endsWith('.json') && !/_deck/u.test(file))
+  .sort().map(file => read(`curricula/DE/Gymnasium/canonical/${file}`) as SkillLandscape)
+const gymnasiumSubject = (name: string) => gymnasiumCatalogs.find(catalog => (catalog as { subject?: string }).subject === name)!
+const repositoryViews = readdirSync(resolve(root, 'curricula/DE/Gymnasium/composition-views'), { recursive: true }).map(String)
+  .filter(file => file.endsWith('.view.json')).map(file => read(`curricula/DE/Gymnasium/composition-views/${file}`) as Record<string, unknown>)
+const lookupView = (landscapeId: string, scope: Record<string, string | undefined> | null) => {
+  if (!scope) return undefined
+  const requested = normalizeLearnerCompositionScope(Object.fromEntries(Object.entries(scope).filter(([key]) => key !== 'landscapeId')))
+  return repositoryViews.filter(view => view.landscapeId === landscapeId)
+    .map(view => ({ view, score: scoreLearnerCompositionScope(view.scope as Record<string, unknown>, requested) }))
+    .filter(match => match.score)
+    .sort((left, right) => compareLearnerCompositionScopeMatches(left.score!, right.score!) || String(left.view.viewId).localeCompare(String(right.view.viewId)))[0]?.view ?? null
+}
+/** The Cockpit's lookups of a learner (useAppCore): the plan of each delivered landscape, its dispatch, the admission. */
+async function learnerLookups(sources: LandscapeEntry[], personalCurriculum: string, curriculumId = CANONICAL_GYMNASIUM_ROOT_ID) {
+  const matched: Record<string, unknown> = {}
+  const noViewIds: string[] = []
+  const requested: string[] = []
+  for (const entry of sources) {
+    const request = planLearnerCompositionRequest({ landscapeId: entry.meta.landscapeId, frameworkId: entry.meta.frameworkId, curriculumId,
+      learnerPersonalCurriculum: personalCurriculum })
+    if (!request) continue
+    const answer = await resolveLearnerCompositionRequest(request, async (query) => {
+      requested.push(entry.meta.landscapeId)
+      const found = lookupView(query.landscapeId, query)
+      return found ? { status: 200, view: found } : { status: 204 }
+    })
+    if (answer === 'noView') noViewIds.push(entry.meta.landscapeId)
+    else matched[entry.meta.landscapeId] = normalizeCompositionView(answer.view)
+  }
+  const candidates = sources.map(entry => entry.meta.landscapeId)
+    .filter(landscapeId => isLearnerViewCandidate(personalCurriculum, landscapeId, curriculumId))
+  return { matched, noViewIds, requested, catalogUnitLandscapeIds: selectCatalogUnitLandscapeIds(sources, noViewIds, matched, candidates) }
+}
+/** The views of the matched landscapes and the entries of the catalog-unit subjects, as useAppCore joins them. */
+const viewedEntries = (sources: LandscapeEntry[], matched: Record<string, unknown>, catalogUnitLandscapeIds: readonly string[]) =>
+  Object.values(matched).reduce<LandscapeEntry[]>((entries, view) => applyCompositionViewProjection(entries, view as never),
+    sources.filter(entry => matched[entry.meta.landscapeId] || catalogUnitLandscapeIds.includes(entry.meta.landscapeId)))
+
 // 7. A subject that only supplies prerequisites gets no units (review finding F4a of 3 December 2026). Bavarian Physics,
 // lower stage: the overview names DE-BY, Physics names Sek I, Mathematics is not selected. The Physics view of the Land
 // matches; Physics goals of that view require Mathematics goals, so the backend delivers those Mathematics atoms with
 // their catalog ancestors as prerequisites only (`LearnerService.isCompositionViewCandidate`: no candidate). The Cockpit
-// asks for a Mathematics view as well and gets 204; before the correction it made 36 Mathematics units of the clusters
-// that came with the prerequisites. Now Mathematics stays out as on bef9aaeebe: its prerequisites wait in the Physics
+// asked for a Mathematics view as well and got 204 (since 4 December 2026 it settles Mathematics as "no view" without a
+// lookup, as the backend looks up none); before the correction it made 36 Mathematics units of the clusters that came
+// with the prerequisites. Now Mathematics stays out as on bef9aaeebe: its prerequisites wait in the Physics
 // view's own section "Notwendige Grundlagen". The delivery is modelled from the repository: the atoms of the learner's Physics tree, closed
 // over their atomic requires in every catalog, each with its catalog ancestors.
 {
-  const canonicalDir = resolve(root, 'curricula/DE/Gymnasium/canonical')
-  const catalogs = readdirSync(canonicalDir).filter(file => file.endsWith('.json') && !/_deck/u.test(file)).sort()
-    .map(file => JSON.parse(readFileSync(resolve(canonicalDir, file), 'utf8')) as SkillLandscape)
-  const bySubject = (name: string) => catalogs.find(catalog => (catalog as { subject?: string }).subject === name)!
-  const physics = bySubject('Physik'), mathematics = bySubject('Mathematik')
-  const viewsDir = resolve(root, 'curricula/DE/Gymnasium/composition-views')
-  const views = readdirSync(viewsDir, { recursive: true }).map(String).filter(file => file.endsWith('.view.json'))
-    .map(file => JSON.parse(readFileSync(resolve(viewsDir, file), 'utf8')) as Record<string, unknown>)
-  // The view lookup as the dev server and the backend answer it: the best scored view of the landscape, else 204 (null).
-  const lookup = (landscapeId: string, scope: Record<string, string | undefined> | null) => {
-    if (!scope) return undefined
-    const requested = normalizeLearnerCompositionScope(Object.fromEntries(Object.entries(scope).filter(([key]) => key !== 'landscapeId')))
-    return views.filter(view => view.landscapeId === landscapeId)
-      .map(view => ({ view, score: scoreLearnerCompositionScope(view.scope as Record<string, unknown>, requested) }))
-      .filter(match => match.score)
-      .sort((left, right) => compareLearnerCompositionScopeMatches(left.score!, right.score!) || String(left.view.viewId).localeCompare(String(right.view.viewId)))[0]?.view ?? null
-  }
+  const catalogs = gymnasiumCatalogs
+  const physics = gymnasiumSubject('Physik'), mathematics = gymnasiumSubject('Mathematik')
   const personalCurriculum = JSON.stringify({
     [CANONICAL_GYMNASIUM_ROOT_ID]: { selected: true, filterId: 'DE-BY' },
     [physics.landscapeId]: { selected: true, stage: 'SekI' },
   })
+  // The scope the Cockpit read before 4 December 2026 (display filter 'all'); for Physics the stored data name the same.
   const scopeOf = (landscapeId: string) => deriveRuntimeCompositionScope({ landscapeId, scopeEnabled: true, activeFilter: 'all',
     learnerPersonalCurriculum: personalCurriculum }) as Record<string, string | undefined> | null
-  const physicsView = lookup(physics.landscapeId, scopeOf(physics.landscapeId))
+  const physicsView = lookupView(physics.landscapeId, scopeOf(physics.landscapeId))
   assert.equal(physicsView?.viewId, 'de-by-gym-seki-physics', 'F4a: the Bavarian lower-stage Physics view matches')
   // The modelled delivery of the backend.
   const physicsTree = normalizeLearnerProjectedEntries(applyCompositionViewProjection(prepareLandscapeEntries([structuredClone(physics)]),
@@ -450,24 +481,21 @@ const f4a = { preparation: 0, mathematicsInPreparation: 0 }
     'F4a: the Physics goal 2eecd0e2 requires the Mathematics goal a6469c01, which the backend delivers')
   assert.deepEqual(deliveredLandscapes.map(landscape => landscape.landscapeId).sort(), [mathematics.landscapeId, physics.landscapeId].sort(),
     'F4a: Physics and the Mathematics prerequisites are delivered')
-  // The Cockpit (`useAppCore`): view lookups, the subjects without a view, the selection, the views, then the shared tail.
+  // The Cockpit (`useAppCore`): the plan of each delivered landscape, its dispatch, the subjects without a view, the
+  // admission, the views, then the shared tail. Since 4 December 2026 the Cockpit asks for no Mathematics view: the
+  // backend looks up none for a subject that is not selected, and the plan settles it as "no view" without a lookup.
   const sources = prepareLandscapeEntries(deliveredLandscapes as SkillLandscape[])
-  const matched: Record<string, unknown> = {}
-  const noViewIds: string[] = []
-  for (const entry of sources) {
-    const found = lookup(entry.meta.landscapeId, scopeOf(entry.meta.landscapeId))
-    if (found) matched[entry.meta.landscapeId] = normalizeCompositionView(found)
-    else if (found === null) noViewIds.push(entry.meta.landscapeId)
-  }
-  assert.deepEqual(noViewIds, [mathematics.landscapeId], 'F4a: the Cockpit asks for a Mathematics view and gets 204')
+  const { matched, noViewIds, requested, catalogUnitLandscapeIds } = await learnerLookups(sources, personalCurriculum)
+  assert.deepEqual(requested, [physics.landscapeId], 'F4a: the Cockpit looks a view up for Physics only')
+  assert.deepEqual(noViewIds, [mathematics.landscapeId], 'F4a: Mathematics is settled as "no view" without a lookup')
+  assert.equal(lookupView(mathematics.landscapeId, scopeOf(mathematics.landscapeId)), null, 'F4a: a lookup would have answered 204')
   const selected = sources.map(entry => entry.meta.landscapeId)
     .filter(landscapeId => isPersonalCurriculumSubjectSelected(personalCurriculum, landscapeId, CANONICAL_GYMNASIUM_ROOT_ID))
   assert.deepEqual(selected, [physics.landscapeId], 'F4a: Physics is selected, Mathematics is not')
   assert.deepEqual(selectCatalogUnitLandscapeIds(sources, noViewIds, matched, [...selected, mathematics.landscapeId]), [mathematics.landscapeId],
     'F4a: a selected Mathematics without a view would take its catalog units')
-  const catalogUnitLandscapeIds = selectCatalogUnitLandscapeIds(sources, noViewIds, matched, selected)
-  const viewed = (ids: readonly string[]) => Object.values(matched).reduce<LandscapeEntry[]>((entries, view) =>
-    applyCompositionViewProjection(entries, view as never), sources.filter(entry => matched[entry.meta.landscapeId] || ids.includes(entry.meta.landscapeId)))
+  assert.deepEqual(catalogUnitLandscapeIds, [], 'F4a: no subject is admitted to its catalog units')
+  const viewed = (ids: readonly string[]) => viewedEntries(sources, matched, ids)
   const tree = placeLearnerTreeUnits(viewed(catalogUnitLandscapeIds), { catalogUnitLandscapeIds, learnerSourceEntries: sources, language: 'de' })
   const treeGoals = tree.entries.flatMap(entry => entry.goals)
   const mathematicsUnits = treeGoals.filter(goal => goal.landscapeId === mathematics.landscapeId && isCatalogUnitByRule(goal))
@@ -563,8 +591,94 @@ const f7 = { noRoot: [] as string[] }
   assert(f7.noRoot.includes(`Chemie ${grignard}`), 'F7: counted over the catalogs')
 }
 
+// 10. A learner of the upper stage without a stored course (decision of 4 December 2026, by Claude under the Product
+// Owner's standing approval after the independent review). Hessen Mathematik and Bayern Physik, Sek II, no course stored:
+// two of the 171 combinations in which the Cockpit showed a view and the backend delivered the catalog. The backend finds
+// no view and delivers the catalog with its units by rule (LearnerScopeFixtureTest). The Cockpit plans its lookup from the
+// stored Personal Curriculum alone (no course), finds no view either and builds the goal tree, the learner map and the
+// focus picker from the catalog units. Before, its display filter 'all' named GK+LK, a view matched, and tree, map and
+// focus picker showed that view's sections, which the backend's projection does not hold: a focus on one was refused
+// (LearnerService.setPlannedGoals: 409, "Planned goals must be learner-facing targets in the current curriculum
+// projection") and rolled back by the Cockpit (LearnerView.togglePlan: setPlannedGoals(previousPlannedGoals), notice
+// plannedGoalSaveFailed). The whole catalog is read, the superset of what the backend delivers.
+const course171: string[] = []
+for (const [land, name] of [['DE-HE', 'Mathematik'], ['DE-BY', 'Physik']] as const) {
+  const catalog = gymnasiumSubject(name)
+  const label = `${land} ${name} Sek II without a course`
+  const personalCurriculum = JSON.stringify({ [CANONICAL_GYMNASIUM_ROOT_ID]: { selected: true, filterId: land, stage: 'SekII' },
+    [catalog.landscapeId]: { selected: true } })
+  const sources = prepareLandscapeEntries([structuredClone(catalog)])
+  const catalogGoalIds = new Set(catalog.goals.map(goal => goal.id))
+  /** Tree, map and focus rows as the learner's Cockpit builds them (useAppCore, LearnerView, CompetenceTree). */
+  const cockpit = (matched: Record<string, unknown>, catalogUnitLandscapeIds: readonly string[]) => {
+    const tree = placeLearnerTreeUnits(viewedEntries(sources, matched, catalogUnitLandscapeIds), { catalogUnitLandscapeIds,
+      learnerSourceEntries: sources, language: 'de' })
+    const goals = new Map(tree.entries.flatMap(entry => entry.goals).map(goal => [goal.id, goal]))
+    const { childrenByParent, navigationGoals } = buildLearnerNavigationProjection(goals, buildDirectChildrenMap(goals))
+    const rootGoals = [...navigationGoals.values()].filter(goal => goal.tags?.includes('root'))
+    const visibleGoalIds = new Set<string>()
+    const visit = (id: string) => {
+      if (visibleGoalIds.has(id)) return
+      visibleGoalIds.add(id)
+      for (const child of childrenByParent.get(id) ?? []) visit(child)
+    }
+    rootGoals.forEach(goal => visit(goal.id))
+    const input = { rootGoals, goalIndexAll: navigationGoals, visibleGoalIds, visibleChildrenByParent: childrenByParent, language: 'de' as const,
+      canonicalGoalIndexAll: new Map(sources.flatMap(entry => entry.goals).map(goal => [goal.id, goal])), materials: [] }
+    const preview = deriveLearnerUnitMapPreview({ ...input, landscapeSources: sources })
+    const map = buildLearnerUnitMapProjection({ ...input, units: preview.units, after: preview.after, memberUnits: preview.memberUnits })
+    // The focus picker: the focus control of every shown row of the learner's tree but a presentation folder
+    // (CompetenceTree, allowClusterPlanning for a learner); a row with shown children is a focus on a whole branch.
+    const focusRows = [...visibleGoalIds].filter(id => navigationGoals.get(id)?.personalCurriculumProjection?.presentationOnly !== true)
+    const branchFocusRows = focusRows.filter(id => (childrenByParent.get(id) ?? []).length > 0)
+    return { tree, navigationGoals, visibleGoalIds, preview, map, focusRows, branchFocusRows }
+  }
+  // Before: the display filter 'all' named both courses, and a view of the subject matched.
+  const baseScope = deriveRuntimeCompositionScope({ landscapeId: catalog.landscapeId, scopeEnabled: true, activeFilter: 'all',
+    learnerPersonalCurriculum: personalCurriculum })
+  assert.equal(baseScope?.courseProfile, 'GK+LK', `${label}: the display filter 'all' named both courses before`)
+  const baseView = lookupView(catalog.landscapeId, baseScope as Record<string, string | undefined>)
+  assert(baseView, `${label}: a view matched before`)
+  const before = cockpit({ [catalog.landscapeId]: normalizeCompositionView(baseView) }, [])
+  const refused = before.branchFocusRows.filter(id => !catalogGoalIds.has(id))
+  assert(refused.length > 0 && refused.every(id => id.startsWith(`composition:${String(baseView.viewId)}:`)),
+    `${label}: before, the focus picker offered the view's sections, which no catalog delivery holds`)
+  // Now: the stored data name no course; no view matches; the subject takes its catalog units.
+  const { matched, noViewIds, requested, catalogUnitLandscapeIds } = await learnerLookups(sources, personalCurriculum)
+  assert.deepEqual([requested, noViewIds, Object.keys(matched), catalogUnitLandscapeIds],
+    [[catalog.landscapeId], [catalog.landscapeId], [], [catalog.landscapeId]], `${label}: one lookup, 204, the catalog units`)
+  const now = cockpit(matched, catalogUnitLandscapeIds)
+  const viewId = catalogUnitsViewId(catalog.landscapeId)
+  assert.equal(now.tree.catalogs.get(catalog.landscapeId)?.viewId, viewId, `${label}: the catalog is read by the rule`)
+  // (a) The tree: catalog goals only, every shown branch a catalog unit by rule.
+  assert.deepEqual([...now.visibleGoalIds].filter(id => !catalogGoalIds.has(id)), [], `${label}: the tree shows catalog goals only`)
+  // (a) The map: its units are the catalog units, each keyed by the catalog-units view.
+  const mapUnits = [...now.preview.units.values()]
+  assert(mapUnits.length > 0, `${label}: the learner map has units`)
+  assert.deepEqual(mapUnits.filter(unit => !unit.key.startsWith(`${catalog.landscapeId}:${viewId}:`)).map(unit => unit.key), [],
+    `${label}: every map unit is a catalog unit`)
+  assert.deepEqual([...now.preview.units.keys()].filter(id => !isCatalogUnitByRule(now.navigationGoals.get(id))), [],
+    `${label}: every map unit is a cluster marked as a unit by rule`)
+  // The map's findings on declared units of the catalog (Physik: the declared unit physics-constant-acceleration, whose
+  // own goals lie under two catalog clusters of the whole catalog) are the catalog's and stay as on the base; none names a
+  // catalog unit.
+  assert.deepEqual(now.map.findings.filter(finding => (finding.unitKeys ?? []).some(key => key.startsWith(`${catalog.landscapeId}:${viewId}:`))), [],
+    `${label}: no map finding on a catalog unit`)
+  // (b) The focus picker: every focus on a branch is a catalog cluster that is a unit by rule, and every focus is a
+  // catalog goal, which the backend's projection of the catalog can hold.
+  assert(now.branchFocusRows.length > 0, `${label}: the focus picker offers branches`)
+  assert.deepEqual(now.branchFocusRows.filter(id => !(catalogGoalIds.has(id) && now.navigationGoals.get(id)?.type === 'cluster'
+    && isCatalogUnitByRule(now.navigationGoals.get(id)))), [], `${label}: every branch focus is a catalog cluster that is a unit by rule`)
+  assert.deepEqual(now.focusRows.filter(id => !catalogGoalIds.has(id)), [], `${label}: every focus is a catalog goal`)
+  assert.deepEqual([...now.preview.units.keys()].sort(), [...now.branchFocusRows].filter(id => now.preview.units.has(id)).sort(),
+    `${label}: every map unit can be chosen as focus`)
+  course171.push(`${land} ${name}: before ${refused.length} view sections offered as focus (${String(baseView.viewId)}), now `
+    + `${now.branchFocusRows.length} catalog units${now.map.findings.length ? ` (${now.map.findings.map(finding => finding.kind).join(', ')} of a declared unit)` : ''}`)
+}
+
 console.log('catalog units by rule: fixture (rules 1 to 4, tree, sorted tree, map, validator, report, R8, R10, R13), view case, real catalogs ok'
   + ` (R5: ${reworkCounts.unitsWithMovedTasks} units take several moved tasks, ${reworkCounts.titleOrderDiffers} of them not in title order;`
   + ` R13: ${reworkCounts.notShown} clusters not shown, each read as a shown cluster above; F4a: Bavarian Physics Sek I keeps`
   + ` Mathematics out, ${f4a.mathematicsInPreparation} of ${f4a.preparation} foundations are Mathematics prerequisites; F6: the focus on "Übungen Q3" holds ${f6.focusScope} goals without the moved "Deepfakes";`
-  + ` F7: ${f7.noRoot.length} atoms of the catalogs no root reaches: ${f7.noRoot.join(', ')})`)
+  + ` F7: ${f7.noRoot.length} atoms of the catalogs no root reaches: ${f7.noRoot.join(', ')};`
+  + ` upper stage without a course: ${course171.join('; ')})`)
