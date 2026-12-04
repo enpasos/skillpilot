@@ -429,6 +429,25 @@ class LearnerLearningPlanServiceTest {
     }
 
     @Test
+    void aGoalOfABlockWhoseOnlySectionWasEmptiedRunsUnderItsOwnFocus() {
+        var block = new LearnerLearningPlanApi.Block("old", "learning", "section", "Section",
+                LocalDate.parse("2026-09-03"), LocalDate.parse("2026-09-04"), null, List.of("task", "later"));
+        java.util.function.Function<List<String>, java.util.Set<String>> frontier = roots ->
+                roots.equals(List.of("task")) ? java.util.Set.of("task") : java.util.Set.of();
+        // The section resolves today but holds no goal (decision R1 of 3 December 2026): its goals run under their own focus.
+        var emptied = LearnerLearningPlanService.firstEligibleDueGoal(List.of(block), block.endDate(), Map.of(),
+                java.util.Set.of(), frontier, (goal, roots) -> null, ignored -> true, Map.of(),
+                roots -> java.util.Set.of()).orElseThrow();
+        assertThat(emptied.atomicGoalId()).isEqualTo("task");
+        assertThat(emptied.requestedGoalId()).isEqualTo("task");
+        assertThat(emptied.focusGoalId()).isEqualTo("task");
+        // A section that does not resolve is unknown: the section decides as before, and its frontier holds nothing.
+        assertThat(LearnerLearningPlanService.firstEligibleDueGoal(List.of(block), block.endDate(), Map.of(),
+                java.util.Set.of(), frontier, (goal, roots) -> null, ignored -> true, Map.of(),
+                roots -> null)).isEmpty();
+    }
+
+    @Test
     void anOldFixedPlanCanStartItsUnscheduledOpeningWithoutChangingItsBasisOrDueDate() {
         var block = new LearnerLearningPlanApi.Block("old", "learning", "unit", "Unit",
                 LocalDate.parse("2026-09-03"), LocalDate.parse("2026-09-04"), null,

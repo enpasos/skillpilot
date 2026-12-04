@@ -121,6 +121,9 @@ class LearnerLearningPlanServiceIntegrationTest {
                 .thenAnswer(invocation -> invocation.getArgument(1));
         doCallRealMethod().when(learnerService).isLearningPlanCompatible(
                 eq(LEARNER_ID), any(), any(), any());
+        // The content of a block's sections is unknown to these scenarios: the section decides. A mock's
+        // default empty set would read as a section the learner's tree left without a goal.
+        when(learnerService.getLearningPlanFocusAtomicGoalIds(any(), any(), any())).thenReturn(null);
         when(landscapeService.getById(LANDSCAPE_ID))
                 .thenReturn(landscape(LANDSCAPE_ID, "Mathematik"));
         when(landscapeService.getById(PHYSICS_LANDSCAPE_ID))

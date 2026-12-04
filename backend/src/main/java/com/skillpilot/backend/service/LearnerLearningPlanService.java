@@ -2303,13 +2303,14 @@ public class LearnerLearningPlanService {
 
     /**
      * True for a goal of an ordinary learning block that no longer lies under a focus of that block.
-     * A resolved focus always holds at least one goal, so no answer and an empty answer both mean
-     * that the content of the focus is not known; the section then decides as before.
+     * {@code underFocus} is what the block's foci resolve to today: empty when every focus is a section
+     * the learner's tree left without a goal (decision R1 of 3 December 2026), whose captured goals then
+     * run under their own focus like any goal a regrouping moved; {@code null} when a focus does not
+     * resolve, and the section then decides as before.
      */
     private static boolean isOutsideBlockFocus(LearnerLearningPlanApi.Block block, String atomicGoalId,
             Set<String> underFocus) {
-        return underFocus != null && !underFocus.isEmpty() && block.unitAssignment() == null
-                && !underFocus.contains(atomicGoalId);
+        return underFocus != null && block.unitAssignment() == null && !underFocus.contains(atomicGoalId);
     }
 
     private static String runtimeFocusGoalId(LearnerLearningPlanApi.Block block, String atomicGoalId) {
@@ -2374,10 +2375,10 @@ public class LearnerLearningPlanService {
     }
 
     /**
-     * {@code focusAtomicIds} names the goals that lie under a block's foci today; {@code null} or
-     * an empty set when that is not known. A scheduled goal outside them was moved out of its section by a
-     * regrouping. It keeps its place in the schedule and runs under its own focus, exactly like a
-     * goal of a block without a section.
+     * {@code focusAtomicIds} names the goals that lie under a block's foci today: an empty set when
+     * every focus is an emptied section, {@code null} when that is not known. A scheduled goal outside
+     * them was moved out of its section by a regrouping. It keeps its place in the schedule and runs
+     * under its own focus, exactly like a goal of a block without a section.
      */
     static Optional<DueGoal> firstEligibleDueGoal(List<LearnerLearningPlanApi.Block> blocks,
             LocalDate asOf, Map<String, Double> mastery, Set<String> waived,

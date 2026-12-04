@@ -4,7 +4,9 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.skillpilot.backend.api.FrontierGoal;
 import com.skillpilot.backend.api.LearnerLearningPlanApi;
+import com.skillpilot.backend.completion.CompletionProfileCompiler;
 import com.skillpilot.backend.composition.TaskUnitPlacement;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1Contract;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1TestProperties;
@@ -29,9 +31,11 @@ import java.util.HashSet;
 import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
+import java.util.Locale;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Supplier;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
 import org.junit.jupiter.api.AfterEach;
@@ -39,6 +43,7 @@ import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.Arguments;
 import org.junit.jupiter.params.provider.MethodSource;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
@@ -47,6 +52,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.util.AopTestUtils;
 import org.springframework.test.util.ReflectionTestUtils;
+import org.springframework.transaction.support.TransactionTemplate;
 
 /**
  * The rule of 3 December 2026 (a task belongs to the unit of what it examines) in coach chat on the real catalog. A
@@ -125,14 +131,21 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
     @Autowired LearnerLearningPlanService learningPlans;
     @Autowired ObjectMapper mapper;
     @Autowired com.skillpilot.backend.repository.LearnerLearningPlanRepository planRepository;
+    @Autowired TransactionTemplate transactions;
     private String learnerId;
     private String session;
     private Map<String, LearningGoal> structural;
+    private Boolean pilotBefore;
 
     @AfterEach
     void restore() {
         SecurityContextHolder.clearContext();
         rule(true);
+        if (pilotBefore != null) {
+            Object target = AopTestUtils.getUltimateTargetObject(learnerService);
+            ReflectionTestUtils.setField(target, "unitAssessmentPilotEnabled", pilotBefore);
+            pilotBefore = null;
+        }
     }
 
     @ParameterizedTest(name = "{0}, AutoPilot {1}")
@@ -455,6 +468,362 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
         });
     }
 
+    // Plan continuation after the rule (finding of 4 December 2026): a block whose only section the rule emptied still
+    // holds its captured tasks, and its open, startable task is offered and started under the task's own focus, as the
+    // rule for goals a regrouping moved requires (Product Owner, 24 and 25 November 2026), instead of the subject's first
+    // goal. On the base 086884aed1 the plan offered the subject's first goal instead and activation dropped the task.
+
+    /** "Weitere Übungen und Anwendungen" (Q1) of both Hessian courses: the rule moves all its tasks into the Q1 units. */
+    private static final String PRACTICE_Q1 = "physics-he-practice-physics-q1";
+    /** "Prüfungsaufgabe: Radialfelder zeichnen und überlagern": a task a block on PRACTICE_Q1 captured, in both courses. */
+    private static final String RADIAL_TASK = "908a7f3d-0e2e-56e3-b04e-bff50c899309";
+
+    /** A block on PRACTICE_Q1 saved while the section held its tasks (before the rule), read with the rule. */
+    private record HistoricBlock(String section, List<String> captured, LocalDate today) { }
+
+    /** What a transition returned and what it stored: the active goal and the learner's focus. */
+    private record Started(String activeGoalId, String focusGoalId, String persistedActiveGoalId, List<String> storedFocus) {
+        static Started of(String goalId) {
+            return new Started(goalId, goalId, goalId, List.of(goalId));
+        }
+    }
+
+    static Stream<Arguments> historicBlocks() {
+        return Stream.of("GK", "LK").flatMap(course -> Stream.of(false, true).flatMap(pilot -> Stream.of(false, true)
+                .map(autoPilot -> Arguments.of(course, pilot, autoPilot))));
+    }
+
+    static Stream<Arguments> historicCourses() {
+        return Stream.of("GK", "LK").flatMap(course -> Stream.of(false, true).map(pilot -> Arguments.of(course, pilot)));
+    }
+
+    /**
+     * Plan view, Cockpit continuation, reconciliation, explicit continuation and the published coach path agree: the open
+     * task of the block, startable under its own focus, is the plan's next goal and starts under that focus.
+     */
+    @ParameterizedTest(name = "{0}, unit pilot {1}, AutoPilot {2}")
+    @MethodSource("historicBlocks")
+    void planContinuation_aBlockOnAnEmptiedSectionContinuesWithItsOpenTaskUnderTheTasksOwnFocus(
+            String course, boolean pilot, boolean autoPilot) throws Exception {
+        HistoricBlock historic = historicBlock(course, pilot, autoPilot);
+        pass(historic, Set.of(RADIAL_TASK), true);
+        startableAndNotFirstInTheSubject(RADIAL_TASK);
+        LocalDate today = historic.today();
+
+        // The plan view names the task.
+        var plan = learningPlans.getPlan(learnerId, PHYSICS, today);
+        assertThat(plan.stale()).isFalse();
+        assertThat(plan.canContinue()).isTrue();
+        assertThat(plan.nextEligibleGoal()).isNotNull();
+        assertThat(plan.nextEligibleGoal().goalId()).isEqualTo(RADIAL_TASK);
+
+        // The Cockpit's continuation, the coach's explicit continuation and the automatic reconciliation (which starts a
+        // goal only with AutoPilot on, issue #230) start it under its own focus. Each runs on the same stored state.
+        assertThat(rolledBack(() -> transition(learningPlans.continuePlan(learnerId, plan.planId(),
+                new LearnerLearningPlanApi.ContinueRequest(plan.revision(), today))))).isEqualTo(Started.of(RADIAL_TASK));
+        assertThat(rolledBack(() -> transition(learningPlans.resumeExplicitly(learnerId,
+                new LearnerLearningPlanApi.ReconcileRequest(today))))).isEqualTo(Started.of(RADIAL_TASK));
+        assertThat(rolledBack(() -> transition(learningPlans.reconcile(learnerId,
+                new LearnerLearningPlanApi.ReconcileRequest(today))))).isEqualTo(autoPilot ? Started.of(RADIAL_TASK)
+                : new Started(null, null, null, List.of(historic.section())));
+
+        // The published coach path: the context offers the task, the coach's writes accept it, and "weiter" starts it.
+        newChat();
+        JsonNode entry = context();
+        assertThat(entry.path("learningPlanToday").path("resumeAvailable").asBoolean()).isTrue();
+        if (!autoPilot) {
+            assertThat(entry.path("learningPlanToday").path("guidance").path("state").asText()).isEqualTo("chooseGoal");
+            assertThat(entry.path("frontier").path(0).path("id").asText()).isEqualTo(RADIAL_TASK);
+            assertThat(entry.path("frontier").path(0).path("planProposal").asBoolean()).isTrue();
+            json(published().callAndRollBack(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL,
+                    Map.of("goalId", RADIAL_TASK, "expectedStateVersion", entry.path("stateVersion").asLong())));
+        }
+        JsonNode wouldResume = json(published().callAndRollBack(ClaudeV1Contract.TOOL_RESUME_LEARNING_PLAN,
+                Map.of("expectedStateVersion", entry.path("stateVersion").asLong())));
+        assertThat(activeId(wouldResume.path("context"))).isEqualTo(RADIAL_TASK);
+        JsonNode resumed = write(ClaudeV1Contract.TOOL_RESUME_LEARNING_PLAN, entry, Map.of());
+        assertThat(activeId(resumed.path("context"))).isEqualTo(RADIAL_TASK);
+        assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(RADIAL_TASK);
+        assertThat(focusIds()).containsExactly(RADIAL_TASK);
+        assertThat(activeId(context())).isEqualTo(RADIAL_TASK);
+    }
+
+    /** The handoff after a passed goal (a real setMastery in chat) reads the block like the continuation. */
+    @ParameterizedTest(name = "{0}, unit pilot {1}, AutoPilot {2}")
+    @MethodSource("historicBlocks")
+    void planContinuation_passingTheTaskOfABlockOnAnEmptiedSectionLeadsToItsNextOpenTask(
+            String course, boolean pilot, boolean autoPilot) throws Exception {
+        HistoricBlock historic = historicBlock(course, pilot, autoPilot);
+        var topology = topology();
+        List<String> after = historic.captured().subList(historic.captured().indexOf(RADIAL_TASK) + 1, historic.captured().size());
+        String second = after.stream()
+                .filter(goal -> !topology.transitivePrerequisites(goal).contains(RADIAL_TASK)
+                        && !topology.transitivePrerequisites(RADIAL_TASK).contains(goal))
+                .findFirst().orElseThrow(() -> new AssertionError("no independent task after " + RADIAL_TASK));
+        pass(historic, Set.of(RADIAL_TASK, second), true);
+        startableAndNotFirstInTheSubject(RADIAL_TASK);
+        startableAndNotFirstInTheSubject(second);
+        assertThat(learningPlans.getPlan(learnerId, PHYSICS, historic.today()).nextEligibleGoal().goalId()).isEqualTo(RADIAL_TASK);
+
+        newChat();
+        assertThat(activeId(write(ClaudeV1Contract.TOOL_RESUME_LEARNING_PLAN, context(), Map.of()).path("context")))
+                .isEqualTo(RADIAL_TASK);
+        complete(context());
+        assertThat(learnerService.getMastery(learnerId)).containsEntry(RADIAL_TASK, 1.0);
+        if (autoPilot) {
+            // With AutoPilot on the backend hands over to the block's next task, under that task's own focus.
+            assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(second);
+            assertThat(focusIds()).containsExactly(second);
+            assertThat(activeId(context())).isEqualTo(second);
+        } else {
+            // With AutoPilot off nothing starts by itself; the plan's next goal leads the learner's choices.
+            assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).isNull();
+            assertThat(learningPlans.getPlan(learnerId, PHYSICS, historic.today()).nextEligibleGoal().goalId()).isEqualTo(second);
+            JsonNode next = context();
+            assertThat(next.path("frontier").path(0).path("id").asText()).isEqualTo(second);
+            assertThat(next.path("frontier").path(0).path("planProposal").asBoolean()).isTrue();
+        }
+    }
+
+    /** Activating the plan keeps the task of the block in progress, under its own focus. */
+    @ParameterizedTest(name = "{0}, unit pilot {1}")
+    @MethodSource("historicCourses")
+    void planContinuation_activatingThePlanKeepsTheTaskOfABlockOnAnEmptiedSectionInProgress(String course, boolean pilot)
+            throws Exception {
+        HistoricBlock historic = historicBlock(course, pilot, false);
+        pass(historic, Set.of(RADIAL_TASK), true);
+        startableAndNotFirstInTheSubject(RADIAL_TASK);
+        // The learner had started the task under the section before the rule; the Cockpit stored it so.
+        Learner learner = learners.findById(learnerId).orElseThrow();
+        learner.setActiveGoalId(RADIAL_TASK);
+        learners.saveAndFlush(learner);
+        var plan = learningPlans.getPlan(learnerId, PHYSICS, historic.today());
+        var activated = learningPlans.activatePlans(learnerId, new LearnerLearningPlanApi.ActivateRequest(historic.today(),
+                List.of(new LearnerLearningPlanApi.ActivationPlan(PHYSICS, plan.revision(), plan.planLabel(), plan.blocks()))));
+        assertThat(activated.activeGoalId()).isEqualTo(RADIAL_TASK);
+        assertThat(activated.focusGoalId()).isEqualTo(RADIAL_TASK);
+        assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(RADIAL_TASK);
+        assertThat(focusIds()).containsExactly(RADIAL_TASK);
+        assertThat(atomic(activated.plans().getFirst())).isEqualTo(atomic(plan));
+    }
+
+    /** Counter-test: a block whose section does not resolve makes the plan outdated; nothing is offered from it. */
+    @Test
+    void planContinuation_aBlockWhoseSectionDoesNotResolveStaysOutdated() throws Exception {
+        HistoricBlock historic = historicBlock("GK", false, false);
+        pass(historic, Set.of(RADIAL_TASK), true);
+        String subjectFirst = startableAndNotFirstInTheSubject(RADIAL_TASK);
+        String gone = section(HE_PHYSICS_VIEW, "no-such-section");
+        var stored = planRepository.findByLearner_SkillpilotIdAndLandscapeId(learnerId, PHYSICS).orElseThrow();
+        stored.setBlocksJson(stored.getBlocksJson().replace(historic.section(), gone));
+        planRepository.saveAndFlush(stored);
+        assertThat(learnerService.getLearningPlanFocusAtomicGoalIds(learnerId, PHYSICS, List.of(gone))).isNull();
+        var plan = learningPlans.getPlan(learnerId, PHYSICS, historic.today());
+        assertThat(plan.stale()).isTrue();
+        assertThat(plan.nextEligibleGoal()).isNull();
+        // Explicit continuation stays open and takes the subject's first goal, never the task of the outdated plan.
+        assertThat(rolledBack(() -> transition(learningPlans.resumeExplicitly(learnerId,
+                new LearnerLearningPlanApi.ReconcileRequest(historic.today()))))).isEqualTo(Started.of(subjectFirst));
+    }
+
+    /** Counter-test: a unit assignment continues as before. */
+    @Test
+    void planContinuation_aUnitAssignmentContinuesAsBefore() throws Exception {
+        createLearner(PHYSICS, "DE-HE", "SekII", "GK", false, "G9");
+        pilot(true);
+        String unit = section(HE_PHYSICS_VIEW, "physics-e1-motion");
+        var option = learnerService.getUnitAssignmentOptions(learnerId, PHYSICS).stream()
+                .filter(candidate -> unit.equals(candidate.sectionGoalId())).findFirst().orElseThrow();
+        LocalDate today = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        learningPlans.upsert(learnerId, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(0L, "E.1", List.of(
+                new LearnerLearningPlanApi.Block("unit", "learning", null, "E.1", today, today, null,
+                        option.parts().stream().map(LearnerLearningPlanApi.UnitAssignmentPart::goalId).toList(),
+                        List.of(unit), true, option.binding()))), today);
+        learnerService.setPreferences(learnerId, null, null, true, null, true);
+        var plan = learningPlans.getPlan(learnerId, PHYSICS, today);
+        assertThat(plan.stale()).isFalse();
+        assertThat(plan.nextEligibleGoal()).isNull();
+        // The assignment publishes its parts for the learner to choose; continuation starts nothing.
+        assertThat(rolledBack(() -> transition(learningPlans.resumeExplicitly(learnerId,
+                new LearnerLearningPlanApi.ReconcileRequest(today))))).isEqualTo(new Started(null, null, null, List.of()));
+    }
+
+    /** Counter-test: a goal of a regular section that still holds it is judged under the section, as before. */
+    @Test
+    void planContinuation_aGoalOfARegularSectionIsStillJudgedUnderTheSection() throws Exception {
+        createLearner(PHYSICS, "DE-HE", "SekII", "GK", false, "G9");
+        String waves = section(WAVES);
+        List<String> selection = select(waves);
+        LocalDate today = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        LocalDate monday = today.with(DayOfWeek.MONDAY);
+        learningPlans.upsert(learnerId, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Q2", List.of(
+                new LearnerLearningPlanApi.Block("waves", "learning", waves, WAVES, monday, monday, null, selection,
+                        List.of(waves), true))), today);
+        credit(new LinkedHashSet<>(selection));
+        learnerService.setPreferences(learnerId, null, null, true, null, true);
+        assertThat(learnerService.getLearningPlanFocusAtomicGoalIds(learnerId, PHYSICS, List.of(waves))).containsAll(selection);
+        var plan = learningPlans.getPlan(learnerId, PHYSICS, today);
+        String next = plan.nextEligibleGoal().goalId();
+        assertThat(selection).contains(next);
+        assertThat(atomicIds(learnerService.getUncompactedRichFrontierForFocus(learnerId, List.of(waves)))).contains(next);
+        assertThat(rolledBack(() -> transition(learningPlans.resumeExplicitly(learnerId,
+                new LearnerLearningPlanApi.ReconcileRequest(today))))).isEqualTo(new Started(next, waves, next, List.of(waves)));
+    }
+
+    /** Counter-test: a block with the emptied section and a regular section judged its moved task under its own focus already. */
+    @Test
+    void planContinuation_aBlockWithTheEmptiedAndARegularSectionContinuesAsBefore() throws Exception {
+        createLearner(PHYSICS, "DE-HE", "SekII", "GK", false, "G9");
+        String practice = section(PRACTICE_Q1);
+        String waves = section(WAVES);
+        LocalDate today = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        LocalDate monday = today.with(DayOfWeek.MONDAY);
+        LinkedHashSet<String> captured = new LinkedHashSet<>();
+        rule(false);
+        try {
+            captured.addAll(select(practice));
+            captured.addAll(select(waves));
+            learningPlans.upsert(learnerId, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Q1 und Q2", List.of(
+                    new LearnerLearningPlanApi.Block("both", "learning", practice, "Q1 und Q2", monday, monday, null,
+                            List.copyOf(captured), List.of(practice, waves), true))), today);
+        } finally {
+            rule(true);
+        }
+        var read = learningPlans.getPlan(learnerId, PHYSICS, today);
+        assertThat(read.stale()).isFalse();
+        assertThat(read.blocks().getFirst().atomicGoalIds()).containsExactlyInAnyOrderElementsOf(captured);
+        pass(new HistoricBlock(practice, read.blocks().getFirst().atomicGoalIds(), today), Set.of(RADIAL_TASK), true);
+        startableAndNotFirstInTheSubject(RADIAL_TASK);
+        assertThat(learnerService.getLearningPlanFocusAtomicGoalIds(learnerId, PHYSICS, List.of(practice, waves)))
+                .isNotEmpty().doesNotContain(RADIAL_TASK);
+        assertThat(learningPlans.getPlan(learnerId, PHYSICS, today).nextEligibleGoal().goalId()).isEqualTo(RADIAL_TASK);
+        assertThat(rolledBack(() -> transition(learningPlans.resumeExplicitly(learnerId,
+                new LearnerLearningPlanApi.ReconcileRequest(today))))).isEqualTo(Started.of(RADIAL_TASK));
+    }
+
+    /**
+     * Measured, not changed: while the task's own prerequisites are open, it is not startable under its own focus, and
+     * continuation takes the subject's first goal, on the base as after the fix.
+     */
+    @ParameterizedTest(name = "{0}")
+    @ValueSource(strings = {"GK", "LK"})
+    void planContinuation_measured_aBlockOnAnEmptiedSectionWhoseTaskIsNotYetStartable(String course) throws Exception {
+        HistoricBlock historic = historicBlock(course, false, false);
+        pass(historic, Set.of(RADIAL_TASK), false);
+        List<String> taskFrontier = atomicIds(learnerService.getUncompactedRichFrontierForFocus(learnerId, List.of(RADIAL_TASK)));
+        String subjectFirst = learnerService.getPersonalCurriculumSubjectFrontier(learnerId, PHYSICS).stream()
+                .filter(entry -> "atomic".equals(entry.type()) && !entry.voluntaryStudy()).map(FrontierGoal::id)
+                .findFirst().orElseThrow();
+        var plan = learningPlans.getPlan(learnerId, PHYSICS, historic.today());
+        Started resumed = rolledBack(() -> transition(learningPlans.resumeExplicitly(learnerId,
+                new LearnerLearningPlanApi.ReconcileRequest(historic.today()))));
+        System.out.println("PlanContinuationMeasure unprepared " + course + ": task frontier " + taskFrontier
+                + ", subject first " + subjectFirst + ", next " + plan.nextEligibleGoal() + ", resumed " + resumed);
+        assertThat(taskFrontier).doesNotContain(RADIAL_TASK);
+        assertThat(plan.nextEligibleGoal().goalId()).isEqualTo(subjectFirst);
+        assertThat(resumed).isEqualTo(Started.of(subjectFirst));
+    }
+
+    /**
+     * Saves a block on PRACTICE_Q1 with the authored tree, as before the rule, and the section as the learner's focus, as
+     * the focus picker of that time wrote it; then reads it with the rule.
+     */
+    private HistoricBlock historicBlock(String course, boolean pilot, boolean autoPilot) throws Exception {
+        createLearner(PHYSICS, "DE-HE", "SekII", course, autoPilot, "G9");
+        pilot(pilot);
+        String section = section("de-he-gym-sekii-physics-" + course.toLowerCase(Locale.ROOT), PRACTICE_Q1);
+        LocalDate today = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        LocalDate monday = today.with(DayOfWeek.MONDAY);
+        List<String> captured;
+        rule(false);
+        try {
+            captured = select(section);
+            learningPlans.upsert(learnerId, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Q1", List.of(
+                    new LearnerLearningPlanApi.Block("historical", "learning", section, PRACTICE_Q1, monday, monday, null,
+                            captured, List.of(section), true))), today);
+            learnerService.setPlannedGoals(learnerId, Set.of(section));
+        } finally {
+            rule(true);
+        }
+        assertThat(captured).hasSize("GK".equals(course) ? 15 : 27).contains(RADIAL_TASK);
+        var read = learningPlans.getPlan(learnerId, PHYSICS, today);
+        assertThat(read.stale()).isFalse();
+        assertThat(read.blocks()).singleElement().satisfies(block -> {
+            assertThat(block.focusGoalIds()).containsExactly(section);
+            assertThat(block.atomicGoalIds()).containsExactlyInAnyOrderElementsOf(captured);
+        });
+        // The rule emptied the section: it stays valid with an empty complete selection.
+        assertThat(select(section)).isEmpty();
+        assertThat(learnerService.getLearningPlanFocusAtomicGoalIds(learnerId, PHYSICS, List.of(section))).isNotNull().isEmpty();
+        assertThat(focusIds()).containsExactly(section);
+        return new HistoricBlock(section, read.blocks().getFirst().atomicGoalIds(), today);
+    }
+
+    /** Passes every goal of the block except {@code open}, with {@code ready} also their prerequisites; follows plans. */
+    private void pass(HistoricBlock historic, Set<String> open, boolean ready) {
+        var topology = topology();
+        Set<String> passed = new LinkedHashSet<>(historic.captured());
+        if (ready) open.forEach(goal -> passed.addAll(topology.transitivePrerequisites(goal)));
+        passed.removeAll(open);
+        Learner learner = learners.findById(learnerId).orElseThrow();
+        masteries.saveAllAndFlush(passed.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
+        learnerService.setPreferences(learnerId, null, null, true, null, true);
+    }
+
+    private CompletionProfileCompiler.PrerequisiteTopology topology() {
+        return new CompletionProfileCompiler().normalizePrerequisites(
+                learnerService.getLearningPlanCompletionContext(learnerId).canonicalGoals());
+    }
+
+    /** The goal is open and startable under its own focus, and the subject frontier offers another goal first. */
+    private String startableAndNotFirstInTheSubject(String goal) {
+        assertThat(learnerService.getMastery(learnerId).getOrDefault(goal, 0.0)).isZero();
+        assertThat(atomicIds(learnerService.getUncompactedRichFrontierForFocus(learnerId, List.of(goal)))).containsExactly(goal);
+        String subjectFirst = learnerService.getPersonalCurriculumSubjectFrontier(learnerId, PHYSICS).stream()
+                .filter(entry -> "atomic".equals(entry.type()) && !entry.voluntaryStudy()).map(FrontierGoal::id)
+                .findFirst().orElseThrow();
+        assertThat(subjectFirst).as("the subject's first goal").isNotEqualTo(goal);
+        return subjectFirst;
+    }
+
+    private static List<String> atomicIds(List<FrontierGoal> frontier) {
+        return frontier.stream().filter(goal -> "atomic".equals(goal.type())).map(FrontierGoal::id).toList();
+    }
+
+    private static Started transition(LearnerLearningPlanApi.TransitionResponse response) {
+        return new Started(response.activeGoalId(), response.focusGoalId(), null, null);
+    }
+
+    private static Started transition(LearnerLearningPlanApi.ContinueResponse response) {
+        return new Started(response.activeGoalId(), response.focusGoalId(), null, null);
+    }
+
+    /** Runs a transition on the stored state and reads what it stored, then rolls everything back. */
+    private Started rolledBack(Supplier<Started> transition) {
+        return transactions.execute(status -> {
+            status.setRollbackOnly();
+            Started returned = transition.get();
+            return new Started(returned.activeGoalId(), returned.focusGoalId(),
+                    learners.findById(learnerId).orElseThrow().getActiveGoalId(), focusIds());
+        });
+    }
+
+    private void pilot(boolean enabled) {
+        Object target = AopTestUtils.getUltimateTargetObject(learnerService);
+        if (pilotBefore == null) pilotBefore = (Boolean) ReflectionTestUtils.getField(target, "unitAssessmentPilotEnabled");
+        ReflectionTestUtils.setField(target, "unitAssessmentPilotEnabled", enabled);
+    }
+
+    private ClaudeV1PublishedActions published() {
+        return new ClaudeV1PublishedActions(mapper, transactions, this::call);
+    }
+
+    private JsonNode json(McpSchema.CallToolResult result) throws Exception {
+        assertThat(result.isError()).as("%s", result.content()).isNotEqualTo(Boolean.TRUE);
+        if (result.structuredContent() != null) return mapper.valueToTree(result.structuredContent());
+        return mapper.readTree(((McpSchema.TextContent) result.content().getFirst()).text());
+    }
+
     private List<LearnerLearningPlanApi.Block> storedBlocks() throws Exception {
         var plan = planRepository.findByLearner_SkillpilotIdAndLandscapeId(learnerId, PHYSICS).orElseThrow();
         return List.of(mapper.readValue(plan.getBlocksJson(), LearnerLearningPlanApi.Block[].class));
@@ -641,6 +1010,11 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
     }
 
     private void createLearner(String subject, String jurisdiction, String stage, String course, boolean autoPilot) throws Exception {
+        createLearner(subject, jurisdiction, stage, course, autoPilot, null);
+    }
+
+    private void createLearner(String subject, String jurisdiction, String stage, String course, boolean autoPilot,
+            String duration) throws Exception {
         learnerId = "task-unit-" + UUID.randomUUID();
         structural = null;
         Learner learner = new Learner();
@@ -650,7 +1024,9 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
         learner.setStrictMode(true);
         learner.setLearningStrategy("SEQUENTIAL");
         Map<String, Object> config = new LinkedHashMap<>();
-        config.put(ROOT, new LinkedHashMap<>(Map.of("selected", true, "filterId", jurisdiction, "stage", stage)));
+        Map<String, Object> scope = new LinkedHashMap<>(Map.of("selected", true, "filterId", jurisdiction, "stage", stage));
+        if (duration != null) scope.put("durationModel", duration);
+        config.put(ROOT, scope);
         if ("CrossStage".equals(stage)) {
             config.put("__skillpilot_stage_scope_sek1__", Map.of("selected", true));
             config.put("__skillpilot_stage_scope_sek2__", Map.of("selected", true));
@@ -715,12 +1091,16 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
         return read(name, args);
     }
 
-    private JsonNode read(String name, Map<String, ?> args) throws Exception {
+    private McpSchema.CallToolResult call(String name, Map<String, ?> args) {
         Map<String, Object> request = new LinkedHashMap<>(args);
         request.put("learningSessionId", session);
         request.put("language", "de");
         var tool = adapter.toolSpecifications().stream().filter(spec -> name.equals(spec.tool().name())).findFirst().orElseThrow();
-        var response = tool.callHandler().apply(McpTransportContext.EMPTY, new McpSchema.CallToolRequest(name, request));
+        return tool.callHandler().apply(McpTransportContext.EMPTY, new McpSchema.CallToolRequest(name, request));
+    }
+
+    private JsonNode read(String name, Map<String, ?> args) throws Exception {
+        var response = call(name, args);
         assertThat(response.isError()).as("%s returned %s", name, response.content()).isFalse();
         if (response.structuredContent() != null) return mapper.valueToTree(response.structuredContent());
         return mapper.readTree(((McpSchema.TextContent) response.content().getFirst()).text());
