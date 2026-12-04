@@ -85,16 +85,27 @@ Installieren Sie jede Datei im Besitz von `root` unter `/etc/nginx/` und binden 
 aus dem `http`-Kontext von Nginx ein. Sichern Sie vor dem Bearbeiten der übergeordneten Include-Liste
 byte-identische Backups und Hashes der OpenAI-Dateien.
 
-Installieren Sie zunächst nur das HTTP-Bootstrap, validieren Sie es und laden Sie Nginx neu:
+Installieren Sie zunächst nur das HTTP-Bootstrap. Nginx lädt eine Datei nur über eine
+Include-Zeile: Tragen Sie diese im `http`-Block von `/etc/nginx/nginx.conf` bei den anderen
+SkillPilot-Includes ein und sichern Sie die Datei vorher.
+
+```nginx
+include /etc/nginx/skillpilot-claude-endpoint-acme.conf;
+```
+
+Validieren Sie dann, laden Sie Nginx neu und bestätigen Sie, dass Nginx den Host geladen hat:
 
 ```bash
 sudo nginx -t
 sudo systemctl reload nginx
+sudo nginx -T 2>/dev/null | grep -c 'server_name mcp-claude.skillpilot.com;'
 curl -sS -o /dev/null -w '%{http_code}\n' \
   http://mcp-claude.skillpilot.com/
 ```
 
-Erwarteter Root-Statuscode: `404`.
+Erwartete Anzahl: `1`. Erwarteter Root-Statuscode: `404`. Der Statuscode allein beweist nichts,
+denn auch ein anderer Server-Block antwortet einem unbekannten Host mit `404`, und Certbot kann
+das Zertifikat ohne die Include-Zeile ausstellen.
 
 Stellen Sie das dedizierte ECDSA-Zertifikat über denselben `nginx`/`http-01`-Pfad aus, der auch
 für die reguläre Erneuerung genutzt wird:
@@ -116,13 +127,24 @@ erfolgreich ist. Eine manuelle DNS-Challenge ist nicht der reguläre Erneuerungs
 
 Installieren Sie `deploy/nginx/skillpilot-claude-endpoint.conf` byte-identisch,
 binden Sie die Datei einmalig ein und prüfen Sie, dass die beiden OpenAI-Nginx-Dateien weiterhin
-mit ihren Hashes vor der Änderung übereinstimmen. Anschließend:
+mit ihren Hashes vor der Änderung übereinstimmen. Die Include-Zeile steht unter der des
+HTTP-Bootstraps:
+
+```nginx
+include /etc/nginx/skillpilot-claude-endpoint.conf;
+```
+
+Anschließend:
 
 ```bash
 sudo nginx -t
 sudo systemctl reload nginx
 sudo systemctl is-active nginx
+sudo nginx -T 2>/dev/null | grep -c 'server_name mcp-claude.skillpilot.com;'
 ```
+
+Erwartete Anzahl: `2`. Solange die Include-Zeile fehlt, zeigt der Host das Zertifikat des ersten
+TLS-Server-Blocks, und eine HTTPS-Anfrage an ihn scheitert mit einem Zertifikatsfehler.
 
 Der Claude-vHost enthält exakt per Allowlist freigegebene Locations und liefert für alle
 übrigen Routen `404`. Er darf keinen Claude-Alias zu `skillpilot.com` hinzufügen und darf
@@ -419,6 +441,11 @@ Claude hat einen Endpunkt, `https://mcp-claude.skillpilot.com/mcp` (Product Owne
 3. Dezember 2026). Vor der Umschaltung bediente die Produktion `mcp-claude-v1.skillpilot.com`.
 Die Umschaltung ist das erste Deployment eines Stands, dessen Backend den dauerhaften Host nennt,
 wie es dieser Stand tut. Jeder Schritt auf dem Server braucht die Anweisung des Product Owners.
+
+Die Umschaltung fand am 4. Dezember 2026 statt. Der Product Owner hat Nginx und das Zertifikat
+vorbereitet und den Stand ausgerollt; um 14:09 UTC wurde er von außen beobachtet, und
+`lifecycle.json` hält es fest (`cutoverState: "done"`). Die beiden Nginx-Includes, das Zertifikat
+und der DNS-Eintrag des früheren Hosts bestehen noch (Schritt 5 in Abschnitt 11.2).
 
 Das Backend beantwortet die Routen des Connectors nur unter dem Host, den sein Build nennt; eine
 Anfrage unter jedem anderen Host erhält `404`. Daraus folgt dreierlei:

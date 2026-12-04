@@ -583,11 +583,16 @@ test("lifecycle keeps Claude on one endpoint and submits only the permanent one"
   assert.ok(result.errors.some((message) => message.includes("every other state keeps cutoverObserved=null")));
 });
 
-test("the checked-in lifecycle records the cutover as prepared, not as done", () => {
+test("the checked-in lifecycle records the cutover as done with its observation of 4 December 2026", () => {
   const { endpointPolicy } = readJson("ai/claude/connector-v1/release/lifecycle.json");
-  assert.equal(endpointPolicy.cutoverState, "prepared",
-    "done is written only after the deployment of the cutover state was observed on production");
-  assert.equal(endpointPolicy.cutoverObserved, null);
+  assert.equal(endpointPolicy.cutoverState, "done");
+  const observed = endpointPolicy.cutoverObserved;
+  assert.equal(observed.observedAt, "2026-12-04");
+  assert.match(observed.observedBy, /product-owner/u);
+  // The record names what was seen on production: the served plugin and both hosts.
+  for (const seen of ["skillpilot-coach 1.2.0", "mcp-claude.skillpilot.com", "mcp-claude-v1.skillpilot.com", "404"]) {
+    assert.ok(observed.evidenceRef.includes(seen), seen);
+  }
 });
 
 test("lifecycle defines the candidate as the running commit without a submission freeze", () => {

@@ -914,16 +914,18 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   the old tool. A rule that must hold at once belongs in a backend check or a
   tool result, not in the skill or late in the server instructions. The
   plugin of the cutover state is SkillPilot Coach 1.2.0 with the name
-  `skillpilot-coach` (prepared locally on 4 December 2026, unpublished; its
-  source folder keeps the path `ai/claude/plugin/skillpilot-coach-v1/`):
+  `skillpilot-coach` (published in the personal Marketplace on 4 December
+  2026, revision `811aeaa233`, not submitted; its source folder keeps the
+  path `ai/claude/plugin/skillpilot-coach-v1/`):
   versions up to 1.1.16 keep the name `skillpilot-coach-v1` in their history,
   Claude does not update an installed earlier plugin to the new one, and the
   gate `automated-coach-web-ui-e2e` is open again in both dossiers until a
   run passes after the cutover, and no record made with a plugin of another
-  name passes it. The lifecycle says `cutoverState: "prepared"` until the
-  deployment was observed on production (`done` with `cutoverObserved`).
-  Until the Marketplace publication of 1.2.0 the Cockpit offers the plugin
-  file as the one installation route. See `AGENTS.md` §0.1.
+  name passes it. The cutover is done: deployed and observed on production
+  on 4 December 2026 (`cutoverState: "done"` with `cutoverObserved`). The
+  Cockpit offers the plugin file as the one installation route until the
+  Product Owner decides on the Marketplace guide for 1.2.0. See `AGENTS.md`
+  §0.1.
 - **Licensing**: Apache-2.0 for software, CC-BY-4.0 for own curriculum content
   (see `LICENSING.md`); never relicense third-party material.
 

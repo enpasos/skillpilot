@@ -998,7 +998,7 @@ test("published verification is pinned to the configured repository", () => {
   );
 });
 
-test("pinned 1.2.0 reproduces its export under the new name with publication and account evidence pending", () => {
+test("published 1.2.0 reproduces the verified repository tree under the new name and awaits real-account acceptance", () => {
   const result = checkClaudeMarketplace({ repositoryRoot });
   assert.equal(result.pluginName, "skillpilot-coach");
   assert.equal(result.version, "1.2.0");
@@ -1011,10 +1011,18 @@ test("pinned 1.2.0 reproduces its export under the new name with publication and
   assert.equal(currentMarketplaceLane.plugin.name, "skillpilot-coach");
   assert.equal(currentMarketplaceLane.plugin.source, "./plugins/skillpilot-coach");
   assert.equal(currentMarketplaceLane.plugin.version, "1.2.0");
-  assert.equal(currentMarketplaceLane.activation.state, "prepared_not_published");
-  assert.equal(currentMarketplaceLane.activation.firstPartyGuideDecision.status, "pending");
-  assert.equal(currentMarketplaceLane.activation.marketplaceUiSwitchAllowed, false);
-  assert.ok(currentMarketplaceLane.activation.evidence.every(({ status }) => status === "pending"));
+  const { activation } = currentMarketplaceLane;
+  assert.equal(activation.state, "published_pending_acceptance");
+  assert.equal(activation.firstPartyGuideDecision.status, "pending");
+  assert.equal(activation.marketplaceUiSwitchAllowed, false);
+  const [repositoryEvidence, ...accountEvidence] = activation.evidence;
+  assert.equal(repositoryEvidence.status, "pass");
+  assert.equal(repositoryEvidence.revision, "811aeaa23306a0c3e4f6bda047f3996bde2886a7");
+  assert.equal(repositoryEvidence.treeSha256, result.treeSha256);
+  assert.equal(repositoryEvidence.candidateVersion, result.version);
+  assert.equal(repositoryEvidence.candidateSha256, result.directInstallSha256);
+  assert.equal(repositoryEvidence.verifiedAt, "2026-12-04T14:26:51.567Z");
+  assert.ok(accountEvidence.every(({ status }) => status === "pending"));
 });
 
 test("published 1.1.16 retains its archive, repository revision and pending real-account checks", () => {

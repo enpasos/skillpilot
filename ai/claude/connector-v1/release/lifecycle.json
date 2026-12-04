@@ -34,9 +34,13 @@
     "rule": "Claude has one endpoint. No second endpoint and no listing per version is created. An incompatible change is made on this endpoint with a replacement tool beside the old one; a change of OAuth issuer, resource or identity is a one-time cutover with a new connection.",
     "permanentEndpoint": "https://mcp-claude.skillpilot.com/mcp",
     "servedBeforeCutover": "https://mcp-claude-v1.skillpilot.com/mcp",
-    "cutoverState": "prepared",
-    "cutoverObserved": null,
-    "cutoverRule": "The connector moves to the permanent endpoint once, before the submission: the deployment of the first state that names it is the cutover. This state names it (prepared); the cutover is recorded as done only after that deployment was observed on production, with its date, the observer and a reference. From the cutover on every route of the earlier host answers 404, and learners install the plugin that names the permanent endpoint and connect again."
+    "cutoverState": "done",
+    "cutoverObserved": {
+      "observedAt": "2026-12-04",
+      "observedBy": "product-owner (deployment and approval of this record) and Claude (read-only observation from outside)",
+      "evidenceRef": "The Product Owner deployed main on 2026-12-04, a state at or after 086884aed1 (merge of pull request #361), and approved this record the same day. Observed from outside at 14:09:55Z: skillpilot.com serves the plugin skillpilot-coach 1.2.0 (51,740 bytes, SHA-256 01dda76db9e6fa64a1e95154208321febb6869ef5c86d9a1a94721ee33a64f2f); mcp-claude.skillpilot.com answers under its own certificate, /mcp with 401, both OAuth metadata documents and /privacy with 200; mcp-claude-v1.skillpilot.com answers /mcp, both metadata documents and /privacy with 404. The public support synthetic passed all eight checks at 2026-12-04T14:10:26.356Z."
+    },
+    "cutoverRule": "The connector moves to the permanent endpoint once, before the submission: the deployment of the first state that names it is the cutover. A state that names it and is not deployed yet is prepared; the cutover is recorded as done only after that deployment was observed on production, with its date, the observer and a reference. From the cutover on every route of the earlier host answers 404, and learners install the plugin that names the permanent endpoint and connect again."
   },
   "majorLines": [
     {
