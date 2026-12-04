@@ -1705,10 +1705,13 @@ was submitted, deployed or published.
   Claude does not update an installed `skillpilot-coach-v1` to it: learners
   remove the earlier plugin, install the new one and connect once, and the
   Cockpit guide says so and refuses a publication index of the earlier name.
-  The Marketplace export stays pinned to the published 1.1.16 until the 1.2.0
-  source is on `main`; the pin, the Marketplace publication (whose pull
-  request deletes `plugins/skillpilot-coach-v1`) and the submission each need
-  their own instruction. Between the cutover deployment and that publication
+  The source of 1.2.0 is on `main` since pull request #361 (4 December
+  2026), and the Marketplace export is pinned to it (source commit
+  `086884aed1`); the same day the Product Owner asked Claude to carry out the
+  Marketplace publication, to follow the cutover as soon as possible. Its
+  pull request deletes `plugins/skillpilot-coach-v1` and is merged only after
+  the cutover deployment was observed on production; the submission needs its
+  own instruction. Between the cutover deployment and that publication
   the Marketplace still offers 1.1.16, which names an endpoint that no longer
   answers; the website download is 1.2.0 from the cutover deployment on.
   Publish to the Marketplace soon after the cutover. Until then the Cockpit
