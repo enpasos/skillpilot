@@ -80,6 +80,30 @@ record DeclaredCourseUnits(List<Unit> units, Map<String, Unit> byFocus, Map<Stri
     static DeclaredCourseUnits build(List<SkillLandscape> courses, Map<String, LearningGoal> visible,
             Set<String> targets, Predicate<String> hasViews, Function<String, Set<String>> projectedAtoms,
             Collection<Map<String, Object>> views, MaterialOpenings materialOpenings) {
+        return build(courses, visible, targets, hasViews, projectedAtoms, views, materialOpenings, List.of());
+    }
+
+    /** As below, an atomic entry of a view by rule being one of its unit's atoms when it is a target. */
+    static DeclaredCourseUnits build(List<SkillLandscape> courses, Map<String, LearningGoal> visible,
+            Set<String> targets, Predicate<String> hasViews, Function<String, Set<String>> projectedAtoms,
+            Collection<Map<String, Object>> views, MaterialOpenings materialOpenings,
+            Collection<Map<String, Object>> catalogViews) {
+        return build(courses, visible, targets, hasViews, projectedAtoms, views, materialOpenings, catalogViews, targets::contains);
+    }
+
+    /**
+     * As above, with the views by rule of the Gymnasium subjects the learner gets without a view
+     * ({@link CatalogUnitsByRule}, 3 December 2026): every section of such a view is a unit, read by the section rule.
+     * Its focus and card scope are its cluster's goal ID, so a stored focus, plan section or card state on the cluster
+     * keeps its meaning. It opens through its own orientation goal when that is its one own orientation goal and its
+     * first child, as the app reads it; a unit without one is valid, and no orientation goal of it is set aside. An
+     * atomic entry of such a view is an atom of its unit exactly when {@code catalogTargets} names it (the learner's
+     * regular targets that are no preparation), read directly; only another entry goes through {@code projectedAtoms}.
+     */
+    static DeclaredCourseUnits build(List<SkillLandscape> courses, Map<String, LearningGoal> visible,
+            Set<String> targets, Predicate<String> hasViews, Function<String, Set<String>> projectedAtoms,
+            Collection<Map<String, Object>> views, MaterialOpenings materialOpenings,
+            Collection<Map<String, Object>> catalogViews, Predicate<String> catalogTargets) {
         var units = new LinkedHashMap<String, Unit>();
         var focuses = new LinkedHashMap<String, Unit>();
         var scopes = new LinkedHashMap<String, Unit>();
@@ -93,7 +117,13 @@ record DeclaredCourseUnits(List<Unit> units, Map<String, Unit> byFocus, Map<Stri
                         && !hasViews.test(course.getLandscapeId()))
                 .toList();
         for (Map<String, Object> view : views == null ? List.<Map<String, Object>>of() : views) {
-            addViewUnits(view, visible, targets, projectedAtoms, units, focuses, paths, rejectedOpenings, materialOpenings);
+            addViewUnits(view, false, visible, targets, projectedAtoms, units, focuses, paths, rejectedOpenings, materialOpenings);
+        }
+        for (Map<String, Object> view : catalogViews == null ? List.<Map<String, Object>>of() : catalogViews) {
+            // An atomic entry is its own projection when it is a target: no scan of the target set per atom.
+            Function<String, Set<String>> catalogAtoms = reference -> LearnerService.isAtomicGoal(visible.get(reference))
+                    ? (catalogTargets.test(reference) ? Set.of(reference) : Set.of()) : projectedAtoms.apply(reference);
+            addViewUnits(view, true, visible, targets, catalogAtoms, units, focuses, paths, rejectedOpenings, null);
         }
         units.values().forEach(unit -> scopes.putIfAbsent(unit.scopeId(), unit));
         if (eligible.isEmpty()) return result(units, focuses, scopes, paths, rejectedOpenings);
@@ -247,12 +277,16 @@ record DeclaredCourseUnits(List<Unit> units, Map<String, Unit> byFocus, Map<Stri
      * of its child units. Its opening is its first child when that is its one own orientation goal, else the own
      * orientation goal a learning material binds to its section; any other own orientation goal opens nothing.
      * Only declared nodes are read here (since 3 December 2026 every section is a unit of the view's course; an
-     * undeclared section reaches the learner through the section path, unchanged).
+     * undeclared section reaches the learner through the section path, unchanged). A view by rule of a catalog
+     * ({@code byRule}) has no other path: every section is read, focus and scope are the node ID (its cluster's goal ID),
+     * it opens through its first child when that is its one own orientation goal (no learning material binds a catalog
+     * cluster), and none of its orientation goals is set aside.
      */
-    private static void addViewUnits(Map<String, Object> view, Map<String, LearningGoal> visible, Set<String> targets,
+    private static void addViewUnits(Map<String, Object> view, boolean byRule, Map<String, LearningGoal> visible, Set<String> targets,
             Function<String, Set<String>> projectedAtoms, Map<String, Unit> units, Map<String, Unit> focuses,
             Map<String, List<Unit>> paths, Set<String> rejectedOpenings, MaterialOpenings materialOpenings) {
-        List<CompositionViewUnits.Unit> declared = CompositionViewUnits.declaredUnits(view);
+        // A view by rule of a catalog (CatalogUnitsByRule) has every section as a unit, named by its cluster's goal ID.
+        List<CompositionViewUnits.Unit> declared = byRule ? CompositionViewUnits.units(view) : CompositionViewUnits.declaredUnits(view);
         if (declared.isEmpty() || !(view.get("landscapeId") instanceof String landscape)) return;
         var placed = new HashSet<String>();
         var direct = new LinkedHashMap<String, Set<String>>();
@@ -282,14 +316,16 @@ record DeclaredCourseUnits(List<Unit> units, Map<String, Unit> byFocus, Map<Stri
         var byNode = new LinkedHashMap<String, Unit>();
         for (var unit : declared) {
             Set<String> atoms = total.get(unit.nodeId());
-            String focusId = unit.focusId();
+            String focusId = byRule ? unit.nodeId() : unit.focusId();
             if (atoms.isEmpty() || focuses.containsKey(focusId)) continue;
             List<String> orientations = ownAtoms.get(unit.nodeId()).stream()
                     .filter(goal -> LearnerService.isOrientationGoal(visible.get(goal))).toList();
             String opening = orientations.size() == 1 && orientations.getFirst().equals(unit.firstChildGoalId())
                     ? orientations.getFirst() : null;
-            if (opening == null) opening = materialOpening(view, landscape, unit.nodeId(), ownAtoms.get(unit.nodeId()), visible, materialOpenings);
-            for (String orientation : orientations) if (!orientation.equals(opening)) rejectedOpenings.add(orientation);
+            if (!byRule) {
+                if (opening == null) opening = materialOpening(view, landscape, unit.nodeId(), ownAtoms.get(unit.nodeId()), visible, materialOpenings);
+                for (String orientation : orientations) if (!orientation.equals(opening)) rejectedOpenings.add(orientation);
+            }
             Unit projected = new Unit(landscape, focusId, unit.nodeId(), unit.label(), unit.labelEn(),
                     Collections.unmodifiableSet(new LinkedHashSet<>(atoms)), opening, unit.nodeId());
             units.put(focusId, projected);

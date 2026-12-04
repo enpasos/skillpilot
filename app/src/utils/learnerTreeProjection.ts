@@ -453,7 +453,15 @@ export function normalizeLearnerVisibleChildrenMap(
   return prunedChildrenByParent
 }
 
-export function normalizeLearnerProjectedEntries<T extends { goals: UiGoal[] }>(entries: T[]): T[] {
+/**
+ * `retainPlacement`: entries whose every placement stays as delivered, like a reviewed composition placement. The
+ * Cockpit passes the subjects delivered without a view, whose catalog clusters are units by rule
+ * (`catalogUnitsByRule.ts`): legacy phase hints never prune such a catalog, so the Cockpit reads the tree the backend reads.
+ */
+export function normalizeLearnerProjectedEntries<T extends { goals: UiGoal[] }>(
+  entries: T[],
+  retainPlacement: (entry: T) => boolean = () => false,
+): T[] {
   return entries.map((entry) => {
     if (!Array.isArray(entry.goals) || entry.goals.length === 0) return entry
 
@@ -471,8 +479,11 @@ export function normalizeLearnerProjectedEntries<T extends { goals: UiGoal[] }>(
     }
     // A reviewed composition placement may intentionally precede or differ
     // from a canonical phase. Legacy phase hints cannot prune that placement.
+    const retainsEveryPlacement = retainPlacement(entry)
     for (const goal of clonedGoals) {
-      if (supportsCompositionLearningPlacements(goal.extendedData?.compositionViewFormatVersion)) retainAuthoredPlacement(goal.id)
+      if (retainsEveryPlacement || supportsCompositionLearningPlacements(goal.extendedData?.compositionViewFormatVersion)) {
+        retainAuthoredPlacement(goal.id)
+      }
     }
     const relevanceCache = new Map<string, boolean>()
     const normalizedChildrenCache = new Map<string, string[]>()

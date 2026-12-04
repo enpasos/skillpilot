@@ -3052,7 +3052,7 @@ public class LearnerService {
         List<ProjectedUnit> path;
         if (activeId == null) {
             path = focus == null ? List.of() : List.of(focus);
-        } else if (!projection.declaredUnits().path(activeId).isEmpty()) {
+        } else if (!projection.declaredUnits().path(activeId).isEmpty() && !viewFocusHoldsOverCatalog(focus, activeId, projection)) {
             path = projection.declaredUnits().path(activeId).stream().map(unit -> ProjectedUnit.declared(unit, language)).toList();
             if (focus != null && path.stream().anyMatch(unit -> unit.focusId().equals(focus.focusId()))) path = List.of(focus);
         } else {
@@ -3073,6 +3073,19 @@ public class LearnerService {
             if (!cards.isEmpty()) return new CardContext(section, cards);
         }
         return null;
+    }
+
+    /**
+     * Whether the learner's explicit focus is a section of a view that holds the active goal while the goal's declared
+     * path is that of a catalog delivered without a view: the explicit focus decides the card context before the
+     * implicit catalog path, as it did before catalogs had units (review of package C, 3 December 2026).
+     */
+    private boolean viewFocusHoldsOverCatalog(ProjectedUnit focus, String activeId, GoalProjection projection) {
+        if (focus == null || focus.declaration() != null || focus.viewId() == null || compositionViewService == null) return false;
+        var declaredPath = projection.declaredUnits().path(activeId);
+        if (declaredPath.isEmpty() || !projection.catalogUnitLandscapeIds().contains(declaredPath.getFirst().landscapeId())) return false;
+        return projectedFocusPaths(focus.viewId(), activeId, projection).stream().flatMap(List::stream)
+                .anyMatch(section -> section.viewId().equals(focus.viewId()) && section.nodeId().equals(focus.scopeId()));
     }
 
     private ProjectedUnit projectedCardUnit(String focusId, GoalProjection projection, String language) {
@@ -4250,9 +4263,10 @@ public class LearnerService {
                 projectedGoalIds.add(declaredFocusId(projectedGoalId, projection));
             }
         }
-        return collapseContainedGoalIds(
+        return collapseContainedFocusIds(
                 new ArrayList<>(projectedGoalIds),
-                projection.visibleGoals());
+                projection.visibleGoals(),
+                projection);
     }
 
     /**
@@ -4304,7 +4318,21 @@ public class LearnerService {
 
         var unit = projection.declaredUnits().focus(focusGoalId);
         if (unit != null) return List.copyOf(unit.atoms());
+        // A cluster of the learner's catalog tree that is no unit holds no regular target there: rule 2 or the task
+        // placement left it without one, as a section of a view (decision R1 of 3 December 2026). Its catalog
+        // contains, which neither rule changes, are not read for it.
+        if (projection.catalogTrees().cluster(focusGoalId)) return List.of();
+        return canonicalFocusTargetIds(focusGoalId, projection);
+    }
 
+    /**
+     * The regular targets a focus entry names when read through the catalog's {@code contains} or a view's structure:
+     * the reading of every focus that is no unit and no cluster of a catalog tree, and the reading a catalog cluster
+     * had before rules 2 and 3 (what a stored focus or plan captured on it held).
+     */
+    private List<String> canonicalFocusTargetIds(String focusGoalId, GoalProjection projection) {
+        if (focusGoalId == null || focusGoalId.isBlank() || projection == null || projection.targetGoalIds().isEmpty()
+                || projection.structuralGoals().isEmpty()) return List.of();
         LinkedHashSet<String> scopeRoots = new LinkedHashSet<>();
         if (isCompositionStructureGoalId(focusGoalId)) {
             if (compositionViewService == null) {
@@ -4394,6 +4422,31 @@ public class LearnerService {
             }
         }
         return new ArrayList<>(mappedGoalIds);
+    }
+
+    /**
+     * {@link #collapseContainedGoalIds} for the learner's focus: a cluster of a catalog tree contains what lies below it
+     * in that tree (rules 2 and 3), not what its catalog {@code contains} names, so the foci the navigation offers from
+     * that tree are stored and read as offered (review of package C, 3 December 2026). Every other ID reads as before.
+     */
+    private List<String> collapseContainedFocusIds(List<String> goalIds, Map<String, LearningGoal> goals,
+            GoalProjection projection) {
+        var trees = projection == null ? CatalogUnitsByRule.Trees.EMPTY : projection.catalogTrees();
+        if (trees.isEmpty() || goalIds == null || goalIds.isEmpty() || goals == null || goals.isEmpty()) {
+            return collapseContainedGoalIds(goalIds, goals);
+        }
+        LinkedHashSet<String> orderedGoalIds = new LinkedHashSet<>(goalIds);
+        Set<String> redundantGoalIds = new HashSet<>();
+        for (String goalId : orderedGoalIds) {
+            if (trees.cluster(goalId)) {
+                redundantGoalIds.addAll(trees.descendants(goalId));
+            } else if (goals.containsKey(goalId)) {
+                Set<String> descendants = new HashSet<>();
+                collectDescendants(goalId, goals, descendants);
+                redundantGoalIds.addAll(descendants);
+            }
+        }
+        return orderedGoalIds.stream().filter(goalId -> !redundantGoalIds.contains(goalId)).toList();
     }
 
     private List<String> collapseContainedGoalIds(List<String> goalIds, Map<String, LearningGoal> visibleGoals) {
@@ -5661,11 +5714,11 @@ public class LearnerService {
             String requestedLandscapeId,
             GoalProjection projection) {
         List<String> focusTargetIds = resolveProjectedFocusTargetIds(goalId, projection);
-        // A section of this subject that the task placement left without a goal (decision R1 of 3 December 2026) stays a
-        // section whose complete selection is empty, also when it keeps a preparation; a plan block keeps what it
-        // captured there as a regrouping's goal.
-        boolean emptiedSection = emptiedBy(goalId, projection) instanceof TaskUnitPlacement.Result placement
-                && requestedLandscapeId.equals(placement.view().get("landscapeId"));
+        // A section of this subject that the learner's tree left without a goal (decision R1 of 3 December 2026: the task
+        // placement, or rule 2 in a catalog tree) stays a section whose complete selection is empty, also when it keeps a
+        // preparation; a plan block keeps what it captured there as a regrouping's goal.
+        boolean emptiedSection = emptiedBy(goalId, projection) instanceof EmptiedSection emptied
+                && requestedLandscapeId.equals(emptied.landscapeId());
         if (focusTargetIds.isEmpty() && !emptiedSection) throw invalidLearningPlanFocus(blockId);
         // A section of this subject's own view can hold the learning place of a goal of another
         // subject, for example a Mathematics preparation in a Physics section. That goal belongs
@@ -6333,7 +6386,8 @@ public class LearnerService {
      * are not kept this way: an exam outside the focus is governed by its own direct-assessment
      * binding or by the explicit choice of its offer, a deck by its practice context. A task the
      * task placement moved into the unit of what it examines (3 December 2026) was moved by the
-     * curriculum as well and stays in progress like an ordinary goal. A learner
+     * curriculum as well and stays in progress like an ordinary goal, and so does a task whose place in a chosen
+     * catalog cluster rule 2 dropped (it keeps its other place in the learner's catalog tree). A learner
      * who follows plans is governed by the scope of the plans.
      */
     private String regroupedGoalInProgress(
@@ -6348,7 +6402,8 @@ public class LearnerService {
         LearningGoal goal = activeGoalId == null ? null : projection.visibleGoals().get(activeGoalId);
         if (!storedActiveGoalId.equals(activeGoalId)
                 || !projection.targetGoalIds().contains(activeGoalId)
-                || !isAtomicGoal(goal) || (isExamGoal(goal) && !movedByTaskPlacement(activeGoalId, projection))
+                || !isAtomicGoal(goal) || (isExamGoal(goal) && !movedByTaskPlacement(activeGoalId, projection)
+                        && !leftChosenCatalogCluster(activeGoalId, chosenFocusIds, projection))
                 || CompletionProfileCompiler.isMemory(goal)) {
             return null;
         }
@@ -6364,6 +6419,16 @@ public class LearnerService {
             return null;
         }
         return activeGoalId;
+    }
+
+    /**
+     * Whether the goal lies under a chosen cluster of a catalog tree by the catalog's {@code contains} but not in the
+     * learner's tree: rule 2 kept its other place (review of package C, 3 December 2026), so the curriculum moved it.
+     */
+    private boolean leftChosenCatalogCluster(String goalId, List<String> chosenFocusIds, GoalProjection projection) {
+        var trees = projection.catalogTrees();
+        return !trees.isEmpty() && chosenFocusIds.stream().anyMatch(id -> trees.cluster(id)
+                && !trees.descendants(id).contains(goalId) && canonicalFocusTargetIds(id, projection).contains(goalId));
     }
 
     /** Whether the task placement of 3 December 2026 moved the task into the unit of what it examines in a learner tree. */
@@ -6650,7 +6715,7 @@ public class LearnerService {
                                 + String.join(", ", invalidTargetIds));
             }
             saneTargetIds = new LinkedHashSet<>(
-                    collapseContainedGoalIds(new ArrayList<>(mappedTargetIds), structuralGoals));
+                    collapseContainedFocusIds(new ArrayList<>(mappedTargetIds), structuralGoals, projection));
             if (saneTargetIds.isEmpty() && hasCompletedPersonalCurriculum(learner)) {
                 String defaultFocusId = resolveDefaultProjectedFocusId(
                         learner.getSelectedCurriculum(),
@@ -6684,6 +6749,7 @@ public class LearnerService {
             String invalidationReason = resolveActiveGoalInvalidationReason(
                     learner,
                     projection,
+                    newProjectedFocusIds,
                     newProjectedFocusIds);
             if (invalidationReason != null) {
                 clearPersistedActiveGoal(learner, skillpilotId, invalidationReason);
@@ -8046,7 +8112,8 @@ public class LearnerService {
         String invalidationReason = resolveActiveGoalInvalidationReason(
                 learner,
                 projection,
-                projectedFocusIds);
+                projectedFocusIds,
+                assessmentFocusChoices(learner, projection, projectedFocusIds));
         if (invalidationReason != null) {
             learner.setActiveGoalId(null);
             learner.setLearningState(LearningState.FRONTIER);
@@ -8062,7 +8129,8 @@ public class LearnerService {
     private String resolveActiveGoalInvalidationReason(
             Learner learner,
             GoalProjection projection,
-            List<String> projectedFocusIds) {
+            List<String> projectedFocusIds,
+            List<String> assessmentFocusChoices) {
         if (learner == null || projection == null) {
             return null;
         }
@@ -8095,7 +8163,7 @@ public class LearnerService {
 
         GlobalAssessmentFocus globalAssessmentFocus = resolveGlobalAssessmentFocus(
                 projection.structuralGoals(),
-                projectedFocusIds == null ? Collections.emptyList() : projectedFocusIds);
+                assessmentFocusChoices == null ? Collections.emptyList() : assessmentFocusChoices);
         if (!preservesDirectAssessment(learner, projectedActiveGoalId) && isGlobalAssessmentGoalWithoutExplicitFocus(
                 projectedActiveGoalId,
                 globalAssessmentFocus)) {
@@ -10183,9 +10251,16 @@ public class LearnerService {
         }
 
         Set<String> focus = new LinkedHashSet<>(resolveRuntimeProjectedFocusIds(learner, projection));
-        List<List<CompositionViewService.CompositionStructureResolution>> paths = compositionViewService == null
+        List<List<CompositionViewService.CompositionStructureResolution>> paths = new ArrayList<>(compositionViewService == null
                 ? List.of()
-                : projection.compositionViewIds().stream().flatMap(viewId -> projectedFocusPaths(viewId, activeId, projection).stream()).toList();
+                : projection.compositionViewIds().stream().flatMap(viewId -> projectedFocusPaths(viewId, activeId, projection).stream()).toList());
+        // A goal of a catalog delivered without a view: its path of catalog units, read as the sections of that catalog's
+        // view by rule (review of package C, 3 December 2026).
+        List<DeclaredCourseUnits.Unit> catalogPath = projection.declaredUnits().path(activeId);
+        if (!catalogPath.isEmpty() && projection.catalogUnitLandscapeIds().contains(catalogPath.getFirst().landscapeId())) {
+            paths.add(catalogPath.stream().map(unit -> new CompositionViewService.CompositionStructureResolution(unit.focusId(),
+                    CatalogUnitsByRule.viewId(unit.landscapeId()), unit.scopeId(), unit.label(), List.of(), unit.labelEn())).toList());
+        }
         return buildCoachUnitContext(learner, goal, phase, projection, focus, paths,
                 publishedFrontierIds, includeActivities, landscapeService.getLandscapeIdForGoal(activeId), language);
     }
@@ -10852,7 +10927,7 @@ public class LearnerService {
                 && !activeGoalId.equals(regroupedGoalInProgress(learner, goalProjection, plannedIds));
         GlobalAssessmentFocus globalAssessmentFocus = resolveGlobalAssessmentFocus(
                 structuralGoals,
-                plannedIds);
+                assessmentFocusChoices(learner, goalProjection, plannedIds));
         boolean activeGoalOutOfCompletionContext = completionOwnsNavigation && completion != null
                 && completion.compiled() != null && activeGoalId != null
                 && !completion.compiled().contextGoalIds().contains(activeGoalId)
@@ -11854,7 +11929,7 @@ public class LearnerService {
                 canonicalAnchors.add(focusId);
             }
         }
-        candidateIds.addAll(findCanonicalFocusAncestorIds(canonicalAnchors, projection.structuralGoals()));
+        candidateIds.addAll(findFocusAncestorIds(canonicalAnchors, projection));
 
         Map<String, Double> effectiveMastery = computeEffectiveMastery(
                 projection.visibleGoals(),
@@ -12033,6 +12108,29 @@ public class LearnerService {
      */
     private boolean isCountedAtomicGoal(LearningGoal goal) {
         return goal != null && !"cluster".equals(resolveNodeType(goal));
+    }
+
+    /**
+     * The clusters above each anchor, nearest first: in the learner's catalog tree for a node of one (rules 2 and 3,
+     * review of package C, 3 December 2026), else along the first catalog parent.
+     */
+    private List<String> findFocusAncestorIds(List<String> anchors, GoalProjection projection) {
+        var trees = projection.catalogTrees();
+        if (trees.isEmpty()) return findCanonicalFocusAncestorIds(anchors, projection.structuralGoals());
+        LinkedHashSet<String> ancestors = new LinkedHashSet<>();
+        List<String> catalogParentWalk = new ArrayList<>();
+        for (String anchor : anchors) {
+            if (trees.landscape(anchor) == null) {
+                catalogParentWalk.add(anchor);
+                continue;
+            }
+            // The anchors before this one in order: their first-parent chains, then this node's clusters in its tree.
+            ancestors.addAll(findCanonicalFocusAncestorIds(catalogParentWalk, projection.structuralGoals()));
+            catalogParentWalk.clear();
+            ancestors.addAll(trees.ancestors(anchor));
+        }
+        ancestors.addAll(findCanonicalFocusAncestorIds(catalogParentWalk, projection.structuralGoals()));
+        return new ArrayList<>(ancestors);
     }
 
     private List<String> findCanonicalFocusAncestorIds(
@@ -12533,6 +12631,24 @@ public class LearnerService {
         return !globalAssessmentGoal
                 && isExamGoal(goal)
                 && (goal.getRequires() == null || goal.getRequires().isEmpty());
+    }
+
+    /**
+     * The focus whose explicit offer choice authorizes an assessment in progress: the focus as read, plus every stored
+     * focus that reads as a section above because the learner's tree left it without a goal (an Abitur offer whose tasks
+     * the task placement moved into their units). That reading serves navigation, frontier and coach context only; the
+     * stored offer stays the learner's explicit choice (review of package C, 3 December 2026).
+     */
+    private List<String> assessmentFocusChoices(Learner learner, GoalProjection projection, List<String> focusIds) {
+        // Only a catalog cluster is a stored focus of this kind: a section of a view is never an offer choice.
+        if (learner == null || projection == null || projection.catalogTrees().isEmpty()) return focusIds;
+        List<String> emptied = getStoredPlannedGoals(learner.getSkillpilotId()).stream()
+                .filter(id -> !isCompositionStructureGoalId(id))
+                .filter(id -> emptiedSectionReading(id, learner.getSelectedCurriculum(), projection) != null).toList();
+        if (emptied.isEmpty()) return focusIds;
+        List<String> choices = new ArrayList<>(focusIds == null ? List.of() : focusIds);
+        emptied.stream().filter(id -> !choices.contains(id)).forEach(choices::add);
+        return choices;
     }
 
     private boolean isGlobalAssessmentGoalWithoutExplicitFocus(
@@ -13676,20 +13792,50 @@ public class LearnerService {
         GoalProjection seeds = applyCompositionViewProjection(curriculumId, allGoals, structuralGoals, config, runtimeLandscapes);
         if (!closeLearningScope) return seeds;
         GoalProjection projection = closePersonalCurriculumLearningScope(curriculumId, seeds);
+        // The catalog views by rule place their tasks like every learner tree, clusters being the sections.
+        Map<String, Map<String, Object>> catalogTrees = catalogUnitViews(runtimeLandscapes, projection);
+        Map<String, Map<String, Object>> placedCatalogTrees = new LinkedHashMap<>(catalogTrees);
+        Map<String, TaskUnitPlacement.Result> taskPlacements = new LinkedHashMap<>(projection.taskPlacements());
+        taskPlacements.putAll(placeTasks(catalogTrees, projection.structuralGoals(), projection.visibleGoals(), placedCatalogTrees));
         // A foundation restored by prerequisite closure belongs to its unit and releases its cards there.
         // Units of a course's own placement layer, and units declared on the nodes of the learner's filtered views (1.4).
+        // An atomic entry of a catalog view by rule is an atom of its unit when it is a regular target and no preparation,
+        // as projectedAtomicTargetIds reads it, without a scan of the target set per atom.
+        Set<String> regularTargets = projection.regularTargetGoalIds();
         DeclaredCourseUnits declared = DeclaredCourseUnits.build(runtimeLandscapes, projection.visibleGoals(),
                 projection.targetGoalIds(), id -> compositionViewService != null
                         && (compositionViewService.isAuthoritativeForLandscape(id) || compositionViewService.hasRepositoryViews(id)),
                 id -> projectedAtomicTargetIds(List.of(id), projection), projection.learnerViews().values(),
                 unitLearningMaterialService == null ? null : (landscape, view, node) -> unitLearningMaterialService
-                        .find(landscape, view, node).map(UnitLearningMaterialService.Material::orientationGoalId).orElse(null));
-        if (declared == DeclaredCourseUnits.EMPTY) return projection;
+                        .find(landscape, view, node).map(UnitLearningMaterialService.Material::orientationGoalId).orElse(null),
+                List.copyOf(placedCatalogTrees.values()),
+                id -> regularTargets.contains(id) && !projection.prerequisiteOnlyGoalIds().contains(id));
+        if (declared == DeclaredCourseUnits.EMPTY && taskPlacements.size() == projection.taskPlacements().size()
+                && placedCatalogTrees.isEmpty()) return projection;
         return new GoalProjection(projection.visibleGoals(), projection.targetGoalIds(), projection.prerequisiteOnlyGoalIds(),
                 projection.structuralGoals(), projection.compositionViewIds(), projection.presentationRootGoalIds(),
                 projection.compositionViewApplied(), projection.learningScope(), projection.canonicalPrerequisiteGoals(),
                 declared, projection.learnerViews(), projection.extensionPreparations(), projection.explicitExtensionLandscapeIds(),
-                projection.extensionPreparationTopology(), projection.removedExtensionGoalIdsByLandscape(), projection.taskPlacements());
+                projection.extensionPreparationTopology(), projection.removedExtensionGoalIdsByLandscape(), Map.copyOf(taskPlacements),
+                projection.catalogUnitLandscapeIds(), CatalogUnitsByRule.Trees.of(placedCatalogTrees.values()));
+    }
+
+    /**
+     * The views by rule of the Gymnasium subjects the learner gets without a view (3 December 2026), by view ID: rules 1
+     * and 2 on the learner's delivered goals of each such catalog, its targets being the regular targets. The task rule
+     * ({@link #placeTasks}) runs on them like on every learner tree; their sections are the clusters, named by their
+     * goal IDs ({@link #sectionId}).
+     */
+    private Map<String, Map<String, Object>> catalogUnitViews(List<SkillLandscape> runtimeLandscapes, GoalProjection projection) {
+        if (projection.catalogUnitLandscapeIds().isEmpty()) return Map.of();
+        Map<String, Map<String, Object>> views = new LinkedHashMap<>();
+        for (SkillLandscape landscape : runtimeLandscapes) {
+            if (landscape == null || !projection.catalogUnitLandscapeIds().contains(landscape.getLandscapeId())) continue;
+            views.put(CatalogUnitsByRule.viewId(landscape.getLandscapeId()), CatalogUnitsByRule.project(landscape,
+                    projection.visibleGoals(), id -> projection.targetGoalIds().contains(id)
+                            && !projection.prerequisiteOnlyGoalIds().contains(id)).view());
+        }
+        return views;
     }
 
     /** Select reviewed seeds first, then retain their full canonical atomic demand. */
@@ -13744,7 +13890,7 @@ public class LearnerService {
                 projection.compositionViewApplied(), learningScope, immutableGoalMap(canonical), DeclaredCourseUnits.EMPTY,
                 projection.learnerViews(), Set.copyOf(extensionPreparations), projection.explicitExtensionLandscapeIds(),
                 extensionPreparations.isEmpty() ? null : compilation.topology(), Map.copyOf(removedExtensionGoalIdsByLandscape),
-                projection.taskPlacements());
+                projection.taskPlacements(), projection.catalogUnitLandscapeIds(), projection.catalogTrees());
     }
 
     /**
@@ -13859,7 +14005,16 @@ public class LearnerService {
         }
         boolean authoritativeCurriculum = compositionViewService.isAuthoritativeForLandscape(curriculumId);
         if ((config == null || config.isEmpty()) && !authoritativeCurriculum) {
-            return identityGoalProjection(allGoals, structuralGoals);
+            GoalProjection identity = identityGoalProjection(allGoals, structuralGoals);
+            // A Gymnasium subject chosen directly with Land and stage unset has no view either (the Cockpit's lookup
+            // answers 204): its catalog clusters are its units, as for a subject of the overview (review of package C).
+            boolean catalogUnits = closure.stream().anyMatch(landscape -> landscape != null
+                    && curriculumId.equals(landscape.getLandscapeId()) && CatalogUnitsByRule.applies(landscape));
+            return !catalogUnits ? identity : new GoalProjection(identity.visibleGoals(), identity.targetGoalIds(),
+                    identity.prerequisiteOnlyGoalIds(), identity.structuralGoals(), identity.compositionViewIds(),
+                    identity.presentationRootGoalIds(), identity.compositionViewApplied(), identity.learningScope(),
+                    identity.canonicalPrerequisiteGoals(), DeclaredCourseUnits.EMPTY, Map.of(), Set.of(), Set.of(), null,
+                    Map.of(), Map.of(), Set.of(curriculumId), CatalogUnitsByRule.Trees.EMPTY);
         }
         Map<String, Map<String, Object>> effectiveConfig =
                 config == null ? Collections.emptyMap() : config;
@@ -13875,6 +14030,7 @@ public class LearnerService {
         Map<String, Map<String, CompositionGoalReference>> deselectedExtensionReferences = new LinkedHashMap<>();
         Set<String> explicitExtensionLandscapeIds = new LinkedHashSet<>();
         LinkedHashSet<String> presentationRootGoalIds = new LinkedHashSet<>();
+        Set<String> catalogUnitLandscapeIds = new LinkedHashSet<>();
         boolean authoritativeCandidateSeen = authoritativeCurriculum;
         boolean defaultCurriculumViewRequested = authoritativeCurriculum && effectiveConfig.isEmpty();
         if (defaultCurriculumViewRequested) {
@@ -13904,17 +14060,14 @@ public class LearnerService {
             boolean authoritative = compositionViewService.isAuthoritativeForLandscape(landscapeId);
             authoritativeCandidateSeen |= authoritative;
             Map<String, String> requestedScope = deriveCompositionScope(landscapeId, effectiveConfig);
-            if (requestedScope.isEmpty()) {
+            // An empty scope finds no view either; the view lookup of the Cockpit answers 204 for both.
+            Map<String, Object> matchedView = requestedScope.isEmpty() ? null
+                    : compositionViewService.findLearnerScopeView(landscapeId, requestedScope);
+            if (CompositionViewService.noMatchingView(matchedView)) {
                 if (!authoritative) {
                     addFilteredLandscapeGoalIds(landscape, allGoals, fallbackGoalIds);
-                }
-                continue;
-            }
-            Map<String, Object> matchedView =
-                    compositionViewService.findLearnerScopeView(landscapeId, requestedScope);
-            if (matchedView == null || matchedView.isEmpty()) {
-                if (!authoritative) {
-                    addFilteredLandscapeGoalIds(landscape, allGoals, fallbackGoalIds);
+                    // A Gymnasium subject delivered without a view takes its catalog clusters as units (3 December 2026).
+                    if (CatalogUnitsByRule.applies(landscape)) catalogUnitLandscapeIds.add(landscapeId);
                 }
                 continue;
             }
@@ -14076,7 +14229,8 @@ public class LearnerService {
                 Collections.unmodifiableSet(compositionViewIds),
                 Collections.emptyList(),
                 true, null, Map.of(), DeclaredCourseUnits.EMPTY,
-                projectedViews, extensionPreparations, explicitLandscapeIds, null, removedOrigins, taskPlacements);
+                projectedViews, extensionPreparations, explicitLandscapeIds, null, removedOrigins, taskPlacements,
+                Set.copyOf(catalogUnitLandscapeIds), CatalogUnitsByRule.Trees.EMPTY);
         List<String> effectivePresentationRootGoalIds = orderVisibleFocusGoalIds(
                         presentationRootGoalIds,
                         provisionalProjection.visibleGoals()).stream()
@@ -14090,7 +14244,8 @@ public class LearnerService {
                 provisionalProjection.compositionViewIds(),
                 effectivePresentationRootGoalIds,
                 true, null, Map.of(), DeclaredCourseUnits.EMPTY,
-                projectedViews, extensionPreparations, explicitLandscapeIds, null, removedOrigins, taskPlacements);
+                projectedViews, extensionPreparations, explicitLandscapeIds, null, removedOrigins, taskPlacements,
+                Set.copyOf(catalogUnitLandscapeIds), CatalogUnitsByRule.Trees.EMPTY);
     }
 
     /**
@@ -14131,27 +14286,50 @@ public class LearnerService {
     }
 
     /**
-     * The one reading of a stored focus on a section the task placement left without a target (decision R1 of
-     * 3 December 2026; a task group whose tasks all moved into their units): for the frontier and the coach context it
-     * reads as the nearest section above that still holds a target of the learner's tree, or as the subject's default
-     * focus where none does. Null for every other ID. Nothing is written: the stored focus stays, is shown, exported and
-     * restored as stored, and the checks that delete an invalid stored focus keep it.
+     * The one reading of a stored focus on a section the learner's tree left without a target (decision R1 of
+     * 3 December 2026): a task group whose tasks all moved into their units, or a catalog cluster whose goals rule 2
+     * keeps in their other places. For the frontier and the coach context it reads as the nearest section above that
+     * still holds a target of the learner's tree, or as the subject's default focus where none does. Null for every
+     * other ID. Nothing is written: the stored focus stays, is shown, exported and restored as stored, and the checks
+     * that delete an invalid stored focus keep it.
      */
     private String emptiedSectionReading(String storedId, String curriculumId, GoalProjection projection) {
-        var placement = emptiedBy(storedId, projection);
-        if (placement == null || isProjectedTargetFocus(storedId, projection)) return null;
-        String above = placement.emptiedSections().get(sectionNodeId(storedId));
-        return above != null ? "composition:" + compositionViewService.structureReferenceViewId(storedId) + ":structure:" + above
-                : resolveDefaultProjectedFocusId(curriculumId, projection);
+        var emptied = emptiedBy(storedId, projection);
+        if (emptied == null || isProjectedTargetFocus(storedId, projection)) return null;
+        return emptied.above() != null ? emptied.above() : resolveDefaultProjectedFocusId(curriculumId, projection);
     }
 
-    /** The task placement of the view whose section this ID names, when it left that section without a goal; else null. */
-    private TaskUnitPlacement.Result emptiedBy(String sectionId, GoalProjection projection) {
-        if (sectionId == null || projection == null || projection.taskPlacements().isEmpty() || compositionViewService == null
-                || !isCompositionStructureGoalId(sectionId)) return null;
+    /** A section the learner's tree left without a goal: the subject of its tree and the nearest section above with one. */
+    private record EmptiedSection(String landscapeId, String above) {}
+
+    /**
+     * The section this ID names when the learner's tree left it without a goal; else null. A section of a view: the task
+     * placement of its view emptied it. A cluster of a catalog tree: it is no unit there, while its catalog
+     * {@code contains} held a regular target (rule 2 or the task placement took them elsewhere); a cluster that never
+     * held one is no emptied section.
+     */
+    private EmptiedSection emptiedBy(String sectionId, GoalProjection projection) {
+        if (sectionId == null || projection == null) return null;
+        if (!isCompositionStructureGoalId(sectionId)) {
+            var trees = projection.catalogTrees();
+            if (!trees.cluster(sectionId) || projection.declaredUnits().focus(sectionId) != null
+                    || canonicalFocusTargetIds(sectionId, projection).isEmpty()) return null;
+            String above = trees.ancestors(sectionId).stream()
+                    .filter(id -> projection.declaredUnits().focus(id) != null).findFirst().orElse(null);
+            return new EmptiedSection(trees.landscape(sectionId), above);
+        }
+        if (projection.taskPlacements().isEmpty() || compositionViewService == null) return null;
         String viewId = compositionViewService.structureReferenceViewId(sectionId);
         var placement = viewId == null ? null : projection.taskPlacements().get(viewId);
-        return placement != null && placement.emptiedSections().containsKey(sectionNodeId(sectionId)) ? placement : null;
+        String nodeId = sectionNodeId(sectionId);
+        if (placement == null || !placement.emptiedSections().containsKey(nodeId)) return null;
+        String above = placement.emptiedSections().get(nodeId);
+        return new EmptiedSection(readString(placement.view().get("landscapeId")), above == null ? null : sectionId(viewId, above));
+    }
+
+    /** The ID of a section of a learner tree: a cluster of a catalog view by rule is its goal ID, a view's its structure ID. */
+    private static String sectionId(String viewId, String nodeId) {
+        return viewId.startsWith(CatalogUnitsByRule.VIEW_PREFIX) ? nodeId : "composition:" + viewId + ":structure:" + nodeId;
     }
 
     private static String sectionNodeId(String sectionId) {
@@ -14161,7 +14339,7 @@ public class LearnerService {
     /** The learner's stored focus as the frontier and the coach read it ({@link #emptiedSectionReading}). */
     private List<String> storedFocusAsRead(Learner learner, GoalProjection projection) {
         List<String> stored = getStoredPlannedGoals(learner.getSkillpilotId());
-        if (projection == null || projection.taskPlacements().isEmpty()) return stored;
+        if (projection == null || (projection.taskPlacements().isEmpty() && projection.catalogTrees().isEmpty())) return stored;
         return stored.stream().map(id -> Objects.requireNonNullElse(
                 emptiedSectionReading(id, learner.getSelectedCurriculum(), projection), id)).toList();
     }
@@ -14276,14 +14454,19 @@ public class LearnerService {
             CompletionProfileCompiler.PrerequisiteTopology extensionPreparationTopology,
             Map<String, Set<String>> removedExtensionGoalIdsByLandscape,
             /** What the task placement of 3 December 2026 did in each tree it placed, by view ID. */
-            Map<String, TaskUnitPlacement.Result> taskPlacements) {
+            Map<String, TaskUnitPlacement.Result> taskPlacements,
+            // The Gymnasium subjects delivered without a view, whose catalog clusters are units (CatalogUnitsByRule).
+            Set<String> catalogUnitLandscapeIds,
+            /** Their trees after rules 2 and 3, where the focus, plan and offer readers read a cluster's containment. */
+            CatalogUnitsByRule.Trees catalogTrees) {
         GoalProjection(Map<String, LearningGoal> visibleGoals, Set<String> targetGoalIds, Set<String> prerequisiteOnlyGoalIds,
                 Map<String, LearningGoal> structuralGoals, Set<String> compositionViewIds, List<String> presentationRootGoalIds,
                 boolean compositionViewApplied, PersonalCurriculumLearningScope learningScope,
                 Map<String, LearningGoal> canonicalPrerequisiteGoals) {
             this(visibleGoals, targetGoalIds, prerequisiteOnlyGoalIds, structuralGoals, compositionViewIds,
                     presentationRootGoalIds, compositionViewApplied, learningScope, canonicalPrerequisiteGoals,
-                    DeclaredCourseUnits.EMPTY, Map.of(), Set.of(), Set.of(), null, Map.of(), Map.of());
+                    DeclaredCourseUnits.EMPTY, Map.of(), Set.of(), Set.of(), null, Map.of(), Map.of(), Set.of(),
+                    CatalogUnitsByRule.Trees.EMPTY);
         }
 
         private Set<String> regularTargetGoalIds() {

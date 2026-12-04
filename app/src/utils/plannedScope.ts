@@ -1,4 +1,5 @@
 import type { UiGoal } from '../goalTypes'
+import { isCatalogUnitByRule } from './catalogUnitsByRule'
 import { isCompositionStructureNode, isSyntheticProgramUnit } from './treeProjectionRuntime'
 
 export const buildGoalContainsClosure = (
@@ -24,7 +25,11 @@ export const buildGoalContainsClosure = (
   return closure
 }
 
-/** A stored canonical focus keeps its membership when presentation moves preparation elsewhere. */
+/**
+ * A stored canonical focus keeps its membership when presentation moves preparation elsewhere. A focus on a catalog unit
+ * by rule (a cluster of a subject delivered without a view, `catalogUnitsByRule.ts`) reads the children the learner's
+ * tree shows: the task rule moved a task to the unit it examines, and the focus follows it.
+ */
 export const buildCanonicalFocusScope = (
   rootGoalIds: Iterable<string>,
   presentedGoals: Map<string, UiGoal>,
@@ -38,11 +43,11 @@ export const buildCanonicalFocusScope = (
       focusGoals.set(goal.id, goal)
     }
   }
-  // Synthetic groups retain their current children. This is a focus lookup,
+  // Synthetic groups and catalog units retain their current children. This is a focus lookup,
   // not a change to the visible tree, enrollment, prerequisites or mastery.
   const scope = new Set<string>()
   for (const rootId of rootGoalIds) {
-    const goals = canonicalIds.has(rootId) ? focusGoals : presentedGoals
+    const goals = canonicalIds.has(rootId) && !isCatalogUnitByRule(presentedGoals.get(rootId)) ? focusGoals : presentedGoals
     for (const id of buildGoalContainsClosure([rootId], goals)) scope.add(id)
   }
   return scope

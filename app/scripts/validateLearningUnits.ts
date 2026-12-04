@@ -11,6 +11,11 @@
  * levels 2 and 3 are measured and written to tmp/learning-unit-findings/findings.json
  * (git-ignored, see lib/viewUnitFindingsReport.ts for its shape) with a summary table.
  *
+ * Each Gymnasium subject is also read as delivered without a view (configuration
+ * `catalog:<subject>`): its catalog clusters are its units by rule (src/utils/catalogUnitsByRule.ts),
+ * with the same counts and findings as a view; a subject whose every combination of Land and
+ * stage has a view is measured all the same and marked as never reaching that delivery.
+ *
  *   tsx scripts/validateLearningUnits.ts [--root <landscape-id> ...]
  *   tsx scripts/validateLearningUnits.ts --offered tmp/learning-units/offered-membership.json
  *   tsx scripts/validateLearningUnits.ts --views <directory of *.view.json>
@@ -26,11 +31,13 @@ import {
   type OfferedMembershipClass, type UnitFinding, type UnitGraphLandscape,
 } from './lib/learningUnitContracts'
 import { readUnitMapMaterials } from './lib/unitLearningMaterialCatalog'
-import { checkViewLearningUnits } from './lib/viewLearningUnits'
+import { checkViewLearningUnits, type SourceCatalogWithoutView } from './lib/viewLearningUnits'
 import {
-  VIEW_UNIT_FINDINGS_REPORT_PATH, buildViewUnitFindingsReport, formatViewUnitFindingsSummary, type ReportedView,
+  VIEW_UNIT_FINDINGS_REPORT_PATH, buildViewUnitFindingsReport, catalogScopes, formatCatalogUnitsSummary, formatViewUnitFindingsSummary,
+  type ReportedView,
 } from './lib/viewUnitFindingsReport'
 import type { SkillLandscape } from '../src/landscapeTypes'
+import { catalogUnitsApply } from '../src/utils/catalogUnitsByRule'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 
@@ -133,7 +140,15 @@ async function main(): Promise<number> {
   const findings: UnitFinding[] = [...result.findings, ...(offered ? validateOfferedScopes(result.catalogs, graph, offered) : [])]
   const canonicalByLandscape = new Map(allLandscapes.map((landscape) => [landscape.landscapeId, landscape as unknown as SkillLandscape]))
   const materials = existsSync(resolve(root, 'curricula/unit-learning-materials.json')) ? readUnitMapMaterials(resolve(root, 'curricula')) : []
-  const viewCheck = checkViewLearningUnits(views, canonicalByLandscape, graph, undefined, { materials })
+  // Each Gymnasium subject as delivered without a view; its name is the folder of its views, else its catalog's subject
+  // in the folders' spelling (lower case, words joined by hyphens).
+  const folderOf = new Map(views.map(view => [String(view.landscapeId), subjectByView.get(view)]))
+  const catalogs: SourceCatalogWithoutView[] = landscapes.filter(landscape => catalogUnitsApply(landscape)).map(landscape => ({
+    subject: folderOf.get(landscape.landscapeId)
+      ?? String((landscape as { subject?: unknown }).subject ?? landscape.landscapeId).toLowerCase().split(/\s+/u).join('-'),
+    landscape: landscape as unknown as SkillLandscape,
+  }))
+  const viewCheck = checkViewLearningUnits(views, canonicalByLandscape, graph, undefined, { materials, catalogs })
   for (const ledger of result.ledgers) {
     const open = ledger.unownedGoals
     console.log(`${ledger.landscapeId} (${ledger.completeness}): ${ledger.ownedGoals}/${ledger.atomicGoals} atomic goals owned;`
@@ -161,16 +176,19 @@ async function main(): Promise<number> {
       ...(typeof view.viewFormatVersion === 'string' ? { viewFormatVersion: view.viewFormatVersion } : {}) }
   })
   if (viewCheck.configurations.length) {
-    const report = buildViewUnitFindingsReport(viewCheck, reported, graph)
+    const report = buildViewUnitFindingsReport(viewCheck, reported, graph,
+      new Map(catalogs.map(({ landscape }) => [landscape.landscapeId, catalogScopes(landscape.landscapeId, views)])))
     const reportPath = resolve(root, options.report)
     mkdirSync(dirname(reportPath), { recursive: true })
     writeFileSync(reportPath, `${JSON.stringify(report)}\n`)
     console.log(formatViewUnitFindingsSummary(report))
+    if (report.catalogs.length) console.log(`\n${formatCatalogUnitsSummary(report)}`)
     console.log(`View unit findings (levels 1 to 3) written to ${relative(root, reportPath)}`)
   }
   const total = findings.length + viewErrors.length
   const offeredNote = offered ? `, ${offered.length} offered membership classes checked` : ''
-  const viewNote = `, ${viewCheck.configurations.length} view configuration(s), ${viewErrors.length} level 1 view finding(s)`
+  const viewNote = `, ${viewCheck.configurations.length - viewCheck.catalogs.length} view configuration(s), ${viewCheck.catalogs.length} subject(s) `
+    + `without a view, ${viewErrors.length} level 1 view finding(s)`
   console.log(`Learning-unit validation ${total ? 'FAILED' : 'passed'}: ${landscapes.length} landscape(s), ${result.units.length} unit(s), ${total} finding(s)${offeredNote}${viewNote}`)
   return total ? 1 : 0
 }
