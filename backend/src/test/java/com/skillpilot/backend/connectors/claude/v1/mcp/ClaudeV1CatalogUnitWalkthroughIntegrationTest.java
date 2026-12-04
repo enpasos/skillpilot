@@ -54,14 +54,14 @@ import org.springframework.web.server.ResponseStatusException;
 
 /**
  * Walkthroughs in coach chat on the real catalog for the rule of 3 December 2026 that a Gymnasium subject delivered
- * without a view takes its catalog clusters as units, with AutoPilot off and on: English in Hesse (upper stage), Biology
- * in Bavaria (upper stage), Politics and Economics in Bavaria (lower stage) and German in Bremen (upper stage, a subject
- * without a single exam). A learner who has passed what one unit requires outside it focuses the unit through the
- * published navigation options (its focus is the cluster's goal ID) and learns it in chat only, every goal of it up to
- * the last: a regular target that no exam and no deck covers must be passed itself (Product Owner, 3 December 2026), so
- * no goal of a catalog unit is waived, also in a subject without exams. The unit's complete plan selection is its atoms.
- * The subject root is a unit too: its opening, the subject's orientation goal, comes first for a learner who starts
- * there.
+ * without a view takes its catalog clusters as units, with AutoPilot off and on: English in Hesse (upper stage),
+ * Biology in Bavaria (upper stage), Politics and Economics in Bavaria (lower stage), German in Bremen and Italian in
+ * Bavaria (upper stage, subjects without a single exam). A learner who has passed what one unit requires outside it
+ * focuses the unit through the published navigation options (its focus is the cluster's goal ID) and learns it in chat
+ * only, every goal of it up to the last: a regular target that no exam and no deck covers must be passed itself
+ * (Product Owner, 3 December 2026), so no goal of a catalog unit is waived, also in a subject without exams. The unit's
+ * complete plan selection is its atoms. The subject root is a unit too: its opening, the subject's orientation goal,
+ * comes first for a learner who starts there.
  *
  * <p>The task rule of package A runs on the catalog as on every learner tree, the clusters being its sections (rule 3):
  * a unit's atoms hold the tasks moved into it. A cluster the rule leaves without a goal ("Übungen Q1" of English in
@@ -89,6 +89,7 @@ class ClaudeV1CatalogUnitWalkthroughIntegrationTest {
     private static final String BIOLOGY = "08a43a1b-d97e-522c-9dfa-c950a493364e";
     private static final String POLITICS = "51b60137-46e8-5498-973e-ea38bb32f327";
     private static final String GERMAN = "67bd301b-e11a-582d-94ba-4f4b1a4cefff";
+    private static final String ITALIAN = "25c6b527-10d6-5d92-9d76-fab23585f29b";
     private static final String ENGLISH_ROOT = "c787e8c5-fc6e-5a8b-8482-92a8fe65553f";
     private static final String ENGLISH_OPENING = "8610bd4b-6c16-579e-a741-5f602b3c2ea4";
     /** "Übungen Q1" of English: its two tasks move into the unit of what they examine; it reads as the subject root. */
@@ -123,7 +124,10 @@ class ClaudeV1CatalogUnitWalkthroughIntegrationTest {
                 new Walk("Deutsch Bremen SekII, E1 Sprache", GERMAN, "DE-HB", "SekII",
                         "53462f11-c368-51df-bb68-c36a83d761b1", null),
                 new Walk("Deutsch Bremen SekII, the subject root", GERMAN, "DE-HB", "SekII",
-                        "a9154942-479f-54e7-9f65-7312be75686d", "eff86a92-e048-5494-b561-6ecdda1fbf67"));
+                        "a9154942-479f-54e7-9f65-7312be75686d", "eff86a92-e048-5494-b561-6ecdda1fbf67"),
+                // A subject without exams and decks whose root is its only cluster: its opening and six regular targets.
+                new Walk("Italienisch Bayern SekII, the subject root", ITALIAN, "DE-BY", "SekII",
+                        "cb32eb5a-9a4b-5dd5-80be-73d8fbda172c", "7c89bfc4-b001-59c1-9a19-9c9e4a83fd21"));
         String only = System.getenv().getOrDefault("SKILLPILOT_CATALOG_WALK_ONLY", ".*");
         return walks.stream().filter(walk -> walk.name().matches(only))
                 .flatMap(walk -> Stream.of(Arguments.of(walk, false), Arguments.of(walk, true)));

@@ -141,7 +141,7 @@ class RegularTargetCreditIntegrationTest {
      * Property on real projections, for the mastery states "nothing passed", "one exam passed alone" (every exam of the
      * scope in turn) and "every exam and deck passed": every covered goal has the status (mastered, waived, pending) of
      * the evaluation without the new obligations, and every uncovered regular target is pending until it is passed.
-     * With every exam and deck passed the pending regular targets are exactly the uncovered ones and the covered ones an
+     * With nothing passed every regular target is pending, none is waived. With every exam and deck passed the pending regular targets are exactly the uncovered ones and the covered ones an
      * unchanged obligation of another kind still demands, as without the rule.
      */
     @ParameterizedTest(name = "{0}")
@@ -215,6 +215,7 @@ class RegularTargetCreditIntegrationTest {
                 + pendingRegular.size() + " (" + surplus.size() + " covered ones demanded by " + surplus + ")");
         assertThat(differences).as("covered goals whose status differs from the evaluation without the new obligations").isEmpty();
         assertThat(uncoveredNotPending).as("uncovered regular targets that are not pending before their own pass").isEmpty();
+        assertThat(pendingAtStart).as("regular targets pending with nothing passed").isEqualTo(shape.regular());
         Set<String> expected = new TreeSet<>(shape.uncovered());
         expected.addAll(unchangedDemand);
         assertThat(pendingRegular).as("pending regular targets with every exam and deck passed").isEqualTo(expected);
