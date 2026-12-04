@@ -200,6 +200,46 @@ public class LearnerFrontierInvariantTest {
                 .isEqualTo(state.activeGoal().id());
     }
 
+    /**
+     * The coach read carries, without activating it, the goal the Cockpit read then activates (4 December 2026); the
+     * Cockpit read carries none, and with AutoPilot off there is none.
+     */
+    @Test
+    void coachReadCarriesTheGoalTheCockpitReadActivates() throws Exception {
+        learner.setAutoPilot(false);
+        setPlannedGoals(Q22_CLUSTER_ID);
+        setMastery(Collections.emptyMap());
+        assertThat(learnerService.getCoachLearnerState(LEARNER_ID).autopilotChoiceGoalId()).isNull();
+
+        learner.setAutoPilot(true);
+        long revisionBeforeRead = learner.getCoachStateRevision();
+        var coachState = learnerService.getCoachLearnerState(LEARNER_ID);
+        assertThat(coachState.autopilotChoiceGoalId()).isNotNull();
+        assertThat(coachState.activeGoal()).isNull();
+        assertThat(learner.getActiveGoalId()).isNull();
+        assertThat(learner.getCoachStateRevision()).isEqualTo(revisionBeforeRead);
+
+        var cockpitState = learnerService.getLearnerState(LEARNER_ID);
+        assertThat(cockpitState.activeGoal()).isNotNull();
+        assertThat(cockpitState.activeGoal().id()).isEqualTo(coachState.autopilotChoiceGoalId());
+        assertThat(cockpitState.autopilotChoiceGoalId()).isNull();
+        assertThat(learnerService.getCoachLearnerState(LEARNER_ID).autopilotChoiceGoalId())
+                .as("a goal in progress").isNull();
+    }
+
+    /** With every goal of the focus passed the frontier is empty: no choice, and the Cockpit read starts nothing. */
+    @Test
+    void coachReadWithAnEmptyFrontierCarriesNoChoice() throws Exception {
+        learner.setAutoPilot(true);
+        setPlannedGoals("analysis-scope");
+        setMastery(Map.of(ORIENTATION_ID, 1.0, POLYNOMIAL_BASICS_ID, 1.0, SYMMETRY_ID, 1.0));
+
+        var coachState = learnerService.getCoachLearnerState(LEARNER_ID);
+        assertThat(coachState.frontier()).noneMatch(goal -> "atomic".equals(goal.type()));
+        assertThat(coachState.autopilotChoiceGoalId()).isNull();
+        assertThat(learnerService.getLearnerState(LEARNER_ID).activeGoal()).isNull();
+    }
+
     @Test
     void coachReadProjectionDoesNotActivateAutopilotOrAdvanceRevision() throws Exception {
         learner.setAutoPilot(true);

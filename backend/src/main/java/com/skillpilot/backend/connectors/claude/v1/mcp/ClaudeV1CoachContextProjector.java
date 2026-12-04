@@ -180,6 +180,11 @@ public class ClaudeV1CoachContextProjector {
                     "The selected completion route owns navigation. Use only levelCompletion choices; do not resume the regular plan."));
         }
         if (offer.learnerChoosesFromPlan()) dailyPlan = withLearnerPlanChoice(dailyPlan, offer);
+        // AutoPilot on, no goal in progress and no followed plan: the backend has chosen the frontier goal the
+        // Cockpit would start, and the coach starts it in chat (4 December 2026).
+        boolean autopilotChoice = offer.backendChoice() != null && activeGoal == null && !masteryFeedback
+                && !Boolean.TRUE.equals(dailyPlan.get("followLearningPlans"));
+        if (autopilotChoice) dailyPlan = withAutopilotChoice(dailyPlan);
         context.put("learningPlanToday", dailyPlan);
         boolean guidedPlan = Boolean.TRUE.equals(dailyPlan.get("followLearningPlans"));
         context.put("curriculum", projectCurriculum(projectedState.curriculum()));
@@ -272,7 +277,8 @@ public class ClaudeV1CoachContextProjector {
         } else {
             context.put("frontier", offer.route() == CoachGoalOffer.Route.PLAN
                     ? offer.planChoices().stream().map(this::formatPlanChoice).toList()
-                    : offer.frontierGoals().stream().map(this::formatGoal).toList());
+                    : offer.frontierGoals().stream().map(goal -> formatFrontierGoal(goal,
+                            autopilotChoice && goal == offer.backendChoice())).toList());
         }
 
         LearnerGoals goals = projectedState.goals();
@@ -312,6 +318,24 @@ public class ClaudeV1CoachContextProjector {
             FrontierGoal activeGoal, boolean completionRoute, String language) {
         return CoachGoalOffer.of(projectedState, activeGoal, completionRoute,
                 () -> coachToolFacade.getManualCoachPlanGoals(skillpilotId, language));
+    }
+
+    /** An offered frontier goal; the backend's AutoPilot choice carries {@code autopilotChoice=true}. */
+    private Map<String, Object> formatFrontierGoal(FrontierGoal goal, boolean autopilotChoice) {
+        Map<String, Object> formatted = formatGoal(goal);
+        if (autopilotChoice) formatted.put("autopilotChoice", true);
+        return formatted;
+    }
+
+    /**
+     * With AutoPilot on and no followed plan the backend chooses (Product Owner, 23 November 2026): the guidance
+     * tells the coach to start the marked frontier goal in chat (4 December 2026, decided by Claude under the
+     * Product Owner's standing approval and reported to him).
+     */
+    private Map<String, Object> withAutopilotChoice(Map<String, Object> dailyPlan) {
+        Map<String, Object> projected = new LinkedHashMap<>(dailyPlan);
+        projected.put("guidance", dailyPlanGuidance("autopilotChoice"));
+        return Map.copyOf(projected);
     }
 
     /** A plan choice names the goal and its subject; the order is the backend's, the plan's next goal first. */
@@ -487,6 +511,12 @@ public class ClaudeV1CoachContextProjector {
                     + "use its exact published subject with canContinue=true; it may return that subject's choices "
                     + "without an active goal. For a status-only question or pause, output 'text' verbatim without "
                     + "starting a goal.";
+            case "autopilotChoice" -> "AutoPilot is on and the backend has chosen the next goal: the frontier "
+                    + "entry with autopilotChoice=true. On a normal learning start or a request to learn or continue, "
+                    + "start it at once with set_skillpilot_active_goal and the current stateVersion, without presenting "
+                    + "a list and without asking for confirmation. If the learner explicitly names another goal listed "
+                    + "in frontier, select that one instead. A status-only question or a pause starts nothing; when "
+                    + "reporting plan status, output 'text' verbatim. Do not resume a plan.";
             case "complete" -> "Acknowledge only reached period targets named in the backend text. "
                     + "When reporting plan status, output 'text' verbatim and add no numbers, totals "
                     + "or overall judgement of your own; it already states any remaining backlog and whether the "

@@ -365,7 +365,10 @@ public class ClaudeV1McpContractAdapter {
                 (planProposal) first, and wait for the choice. A plain request to continue, such as "weiter",
                 chooses the plan's next goal: call resume_skillpilot_learning_plan, which starts it.
                 With guidance.state=resume the plan's next goal starts by resume unless the learner
-                explicitly names another goal listed in frontier.
+                explicitly names another goal listed in frontier. With guidance.state=autopilotChoice
+                AutoPilot has chosen the frontier entry with autopilotChoice=true: on a learning start or a
+                request to learn or continue, start it with set_skillpilot_active_goal without a list or
+                confirmation, unless the learner explicitly names another goal listed in frontier.
                 Answer a status-only question or respect a pause without starting a goal or exercise.
                 A clear explicit subject request takes priority over generic resume: select its
                 published subject directly, without first activating another subject. Otherwise,

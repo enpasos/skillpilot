@@ -11132,6 +11132,7 @@ public class LearnerService {
         boolean personalizationRequired =
                 personalizationPlan.required() || !personalizationPlan.valid();
 
+        String autopilotChoiceGoalId = null;
         if (allowSideEffects && !followingLearningPlans) {
             activeGoalId = maybeAutoActivateFrontierGoal(
                     learner,
@@ -11142,6 +11143,18 @@ public class LearnerService {
                     sequentialAutopilotAnchorGoalId,
                     goalProjection,
                     publishTransitionEvents);
+        } else if (!allowSideEffects && !followingLearningPlans && !completionOwnsNavigation) {
+            // The coach read activates nothing; it carries the goal the Cockpit read would activate here, chosen by
+            // the same function on the same frontier, so the coach can start it in chat (4 December 2026).
+            FrontierGoal choice = autopilotFrontierChoice(
+                    learner,
+                    activeGoalId,
+                    frontierAtomic,
+                    sequentialAutopilotSearchAtomic,
+                    personalizationRequired,
+                    sequentialAutopilotAnchorGoalId,
+                    goalProjection);
+            autopilotChoiceGoalId = choice == null ? null : choice.id();
         }
         activeGoalMastered = activeGoalId != null && !activeGoalId.isBlank()
                 && mastery.getOrDefault(activeGoalId, 0.0) >= PLANNING_SCOPE_MASTERY_THRESHOLD;
@@ -11208,6 +11221,7 @@ public class LearnerService {
             learningState = LearningState.FRONTIER;
             nextAllowedActions.clear();
             frontierAtomic = List.of();
+            autopilotChoiceGoalId = null;
         }
         if (completionOwnsNavigation) nextAllowedActions.remove("setActiveGoal");
         StateMachineInfo stateMachine = invalidDirect || blockedCoach
@@ -11249,7 +11263,7 @@ public class LearnerService {
                         personalizedStats, scopeStats, scopeCompleted),
                 nextAllowedActions, activeFilters,
                 learner.getCopySources(), learningState.name(), activeGoal, stateMachine,
-                completion == null ? null : completion.response());
+                completion == null ? null : completion.response(), autopilotChoiceGoalId);
     }
 
     private List<FrontierGoal> completionRecommendations(List<FrontierGoal> normal,
@@ -11562,32 +11576,10 @@ public class LearnerService {
             String sequentialAutopilotAnchorGoalId,
             GoalProjection projection,
             boolean publishEvent) {
-        CompletionWorkflowState workflow = completionWorkflow(learner);
-        if (workflow != null && "paused".equals(workflow.navigationIntent())) return activeGoalId;
-        if (!Boolean.TRUE.equals(learner.getAutoPilot())) {
+        FrontierGoal nextGoal = autopilotFrontierChoice(learner, activeGoalId, frontierAtomic,
+                sequentialAutopilotSearchAtomic, personalizationRequired, sequentialAutopilotAnchorGoalId, projection);
+        if (nextGoal == null) {
             return activeGoalId;
-        }
-        if (activeGoalId != null && !activeGoalId.isBlank()) {
-            return activeGoalId;
-        }
-        if (personalizationRequired || frontierAtomic == null || frontierAtomic.isEmpty()) {
-            return activeGoalId;
-        }
-
-        FrontierGoal nextGoal = completionRouteOwnsNavigation(learner) ? frontierAtomic.get(0) : chooseAutopilotFrontierGoal(
-                learner,
-                frontierAtomic,
-                sequentialAutopilotSearchAtomic,
-                sequentialAutopilotAnchorGoalId,
-                projection == null ? Map.of() : projection.structuralGoals());
-        if (nextGoal == null || nextGoal.id() == null || nextGoal.id().isBlank()) {
-            return activeGoalId;
-        }
-
-        // An active exam or deck owns the chat. Let newly released unit cards be offered at this boundary first.
-        if (projection != null && !projection.declaredUnits().units().isEmpty()) {
-            LearningGoal next = projection.visibleGoals().get(nextGoal.id());
-            if ((isSrsGoal(next) || isExamGoal(next)) && dueDeclaredUnitCards(learner, projection, nextGoal.id())) return activeGoalId;
         }
 
         learner.setActiveGoalId(nextGoal.id());
@@ -11598,6 +11590,49 @@ public class LearnerService {
                     new LearnerStateChangedEvent(this, learner.getSkillpilotId(), "ACTIVE_GOAL_UPDATE_AUTOPILOT"));
         }
         return nextGoal.id();
+    }
+
+    /**
+     * The frontier goal AutoPilot starts in this state, or null when it starts none. It reads only: the Cockpit read
+     * activates the goal, and the coach read, which writes nothing, publishes the same goal as the backend's choice
+     * (4 December 2026, decided by Claude under the Product Owner's standing approval and reported to him).
+     */
+    private FrontierGoal autopilotFrontierChoice(
+            Learner learner,
+            String activeGoalId,
+            List<FrontierGoal> frontierAtomic,
+            List<FrontierGoal> sequentialAutopilotSearchAtomic,
+            boolean personalizationRequired,
+            String sequentialAutopilotAnchorGoalId,
+            GoalProjection projection) {
+        CompletionWorkflowState workflow = completionWorkflow(learner);
+        if (workflow != null && "paused".equals(workflow.navigationIntent())) return null;
+        if (!Boolean.TRUE.equals(learner.getAutoPilot())) {
+            return null;
+        }
+        if (activeGoalId != null && !activeGoalId.isBlank()) {
+            return null;
+        }
+        if (personalizationRequired || frontierAtomic == null || frontierAtomic.isEmpty()) {
+            return null;
+        }
+
+        FrontierGoal nextGoal = completionRouteOwnsNavigation(learner) ? frontierAtomic.get(0) : chooseAutopilotFrontierGoal(
+                learner,
+                frontierAtomic,
+                sequentialAutopilotSearchAtomic,
+                sequentialAutopilotAnchorGoalId,
+                projection == null ? Map.of() : projection.structuralGoals());
+        if (nextGoal == null || nextGoal.id() == null || nextGoal.id().isBlank()) {
+            return null;
+        }
+
+        // An active exam or deck owns the chat. Let newly released unit cards be offered at this boundary first.
+        if (projection != null && !projection.declaredUnits().units().isEmpty()) {
+            LearningGoal next = projection.visibleGoals().get(nextGoal.id());
+            if ((isSrsGoal(next) || isExamGoal(next)) && dueDeclaredUnitCards(learner, projection, nextGoal.id())) return null;
+        }
+        return nextGoal;
     }
 
     private boolean dueDeclaredUnitCards(Learner learner, GoalProjection projection, String nextId) {
