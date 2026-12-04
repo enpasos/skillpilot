@@ -9108,6 +9108,12 @@ public class LearnerService {
                         || "Motivation".equalsIgnoreCase(tag));
     }
 
+    /** The prerequisite policy without the credit of an automatic completion evaluation. */
+    private FrontierPrerequisites frontierPrerequisites(Learner learner, GoalProjection projection,
+            Map<String, Double> mastery, Set<String> scope) {
+        return frontierPrerequisites(learner, projection, mastery, scope, null);
+    }
+
     /** One prerequisite policy for simple, rich and prospective plan frontiers. */
     private FrontierPrerequisites frontierPrerequisites(Learner learner, GoalProjection projection,
             Map<String, Double> mastery, Set<String> scope, FrontierCompletion completion) {
