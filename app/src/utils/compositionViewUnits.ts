@@ -121,7 +121,8 @@ export interface ViewUnitProjection {
   taskPlacement?: TaskUnitPlacement
 }
 
-type TreeGoal = Pick<UiGoal, 'id' | 'title' | 'tags' | 'extendedData'> & Partial<Pick<UiGoal, 'type' | 'semanticKind' | 'landscapeId'>>
+type TreeGoal = Pick<UiGoal, 'id' | 'title' | 'tags' | 'extendedData'>
+  & Partial<Pick<UiGoal, 'type' | 'semanticKind' | 'landscapeId' | 'personalCurriculumProjection'>>
 
 export interface ViewUnitTree<G extends TreeGoal = TreeGoal> {
   goals: ReadonlyMap<string, G>
@@ -205,6 +206,9 @@ export function projectViewLearningUnits<G extends TreeGoal>(tree: ViewUnitTree<
     }
   }
   const visitGoal = (id: string, goal: G, children: readonly string[], unit: ProjectedViewUnit | undefined, treeParent: string | undefined) => {
+    // A presentation folder (the Personal Curriculum's foundations, `personalCurriculumProjection.presentationOnly`) gives
+    // no ownership: a goal that waits there has no unit, and the map shows it among the foundations (review finding F7).
+    if (goal.personalCurriculumProjection?.presentationOnly) return
     const section = sectionOf(goal)
     if (section) {
       viewId ||= viewIdOf(goal)

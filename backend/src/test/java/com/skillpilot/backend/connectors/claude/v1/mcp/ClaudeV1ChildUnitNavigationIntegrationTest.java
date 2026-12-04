@@ -77,6 +77,24 @@ class ClaudeV1ChildUnitNavigationIntegrationTest {
     private static final String BERLIN = "de-be-gym-sekii-math-gk";
     private static final String BERLIN_FILE = "mathematik/de-be-sekii-gk.view.json";
     private static final String HESSE_PHYSICS = "de-he-gym-physics-gk";
+    private static final String BIOLOGY = "08a43a1b-d97e-522c-9dfa-c950a493364e";
+    private static final String ENGLISH = "c8c84073-46ae-57ec-898a-882d08d7a72f";
+    /** Mathematics in Hesse without a course: "Funktionsgrundlagen", which rule 2 leaves without a goal (package C). */
+    private static final String MATH_FUNCTION_BASICS = "5c6b7342-0f67-4b4c-894d-fd83a6df64b3";
+
+    /** A subject the learner gets without a view, so its catalog clusters are its units (package C, 3 December 2026). */
+    record CatalogScope(String name, String subject, String jurisdiction, String stage) {
+        @Override
+        public String toString() {
+            return name;
+        }
+    }
+
+    static Stream<CatalogScope> catalogScopes() {
+        return Stream.of(new CatalogScope("Biology Bavaria Sek II", BIOLOGY, "DE-BY", "SekII"),
+                new CatalogScope("English Hesse Sek II", ENGLISH, "DE-HE", "SekII"),
+                new CatalogScope("Mathematics Hesse Sek II without a course", MATHEMATICS, "DE-HE", "SekII"));
+    }
 
     /**
      * A descent: the learner's scope, the view, the sections the coach focuses one after the other (one level per step;
@@ -217,19 +235,33 @@ class ClaudeV1ChildUnitNavigationIntegrationTest {
         assertThat(optionIds()).as("every target of %s is passed", child).doesNotContain(child).containsAll(siblings);
     }
 
-    /** A section the task placement left without a goal is not offered; with the authored tree it holds its tasks and is. */
+    /**
+     * A section the task placement left without a goal is not offered from the section above it; with the authored tree
+     * it holds its tasks and is. In Berlin it is the E-phase task "Prüfungsaufgabe zu zusammengesetzten trigonometrischen
+     * Funktionen", whose task moved into its unit (since package C the Abitur tasks, which examine only the subject's
+     * opening, stay where they are).
+     */
     @Test
     void anEmptiedSectionIsNeverOffered() throws Exception {
         createLearner(MATHEMATICS, "DE-BE", "SekII", "GK", false);
-        String sekTwo = section(BERLIN, "sek-ii");
-        String abitur = section(BERLIN, "math-layout-sekii-abitur");
-        learnerService.setPlannedGoals(learnerId, Set.of(sekTwo));
+        String emptiedNode = "math-v7-assessment-under-sek-ii-sekii-e-subject-content-d7290a35-dc08-588b-86d5-0cc725355b64";
+        String emptied = section(BERLIN, emptiedNode);
+        String ePhase = section(BERLIN, "math-layout-sekii-e");
+        learnerService.setPlannedGoals(learnerId, Set.of(ePhase));
         Map<String, TaskUnitPlacement.Result> placements = invoke(projection(), "taskPlacements");
-        assertThat(placements.get(BERLIN).emptiedSections()).containsKey("math-layout-sekii-abitur");
-        assertThat(optionIds()).contains(section(BERLIN, "math-layout-sekii-q1")).doesNotContain(abitur);
+        assertThat(placements.get(BERLIN).emptiedSections()).containsEntry(emptiedNode, "math-layout-sekii-e");
+        List<String> siblings = authoredChildSections(BERLIN_FILE, "math-layout-sekii-e").stream()
+                .map(node -> section(BERLIN, node)).toList();
+        assertThat(siblings).contains(emptied);
+        List<String> options = optionIds();
+        assertThat(options.stream().filter(siblings::contains).toList()).as("child sections of the E phase").isNotEmpty();
+        assertThat(options).doesNotContain(emptied);
+        learnerService.setPlannedGoals(learnerId, Set.of(section(BERLIN, "sek-ii")));
+        assertThat(optionIds()).as("from Sek II").contains(ePhase).doesNotContain(emptied);
 
         authoredTrees(true);
-        assertThat(optionIds()).as("the authored tree, before the task placement").contains(abitur);
+        learnerService.setPlannedGoals(learnerId, Set.of(ePhase));
+        assertThat(optionIds()).as("the authored tree, before the task placement").contains(emptied);
     }
 
     /**
@@ -291,6 +323,124 @@ class ClaudeV1ChildUnitNavigationIntegrationTest {
         assertThat(after.getPersonalCurriculum()).isEqualTo(before.getPersonalCurriculum());
         assertThat(focusIds()).isEqualTo(focus);
         assertThat(masteries.findByLearner_SkillpilotId(learnerId)).hasSize(results);
+    }
+
+    /**
+     * A catalog focus (package C): its child options are the child units of the learner's placed catalog tree. Each is
+     * offered and the focus write accepts it as offered; a cluster of that tree that is no unit (rule 2 or the task rule
+     * left it without a goal, so it is not shown) and a cluster whose place in the focus rule 2 dropped are not offered
+     * from it, no option names a cluster of a subject the learner did not select, and no option comes twice.
+     */
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("catalogScopes")
+    void aCatalogFocusOffersTheChildUnitsOfTheLearnersCatalogTree(CatalogScope scope) throws Exception {
+        createLearner(scope.subject(), scope.jurisdiction(), scope.stage(), null, false);
+        Object projection = projection();
+        assertThat((Set<String>) invoke(projection, "catalogUnitLandscapeIds")).as("%s has no view", scope).contains(scope.subject());
+        Object trees = invoke(projection, "catalogTrees");
+        Object declared = invoke(projection, "declaredUnits");
+        Map<String, LearningGoal> structural = invoke(projection, "structuralGoals");
+        Map<String, String> parents = invoke(trees, "parents");
+        Map<String, String> landscapes = invoke(trees, "landscapes");
+        String root = landscapes.entrySet().stream().filter(entry -> scope.subject().equals(entry.getValue()))
+                .map(Map.Entry::getKey).filter(id -> !parents.containsKey(id) && treeCluster(trees, id)).findFirst().orElseThrow();
+
+        // The root, then the first two units in tree order with at least two child units.
+        List<String> foci = new ArrayList<>(List.of(root));
+        List<String> pending = new ArrayList<>(treeChildren(trees, root));
+        while (!pending.isEmpty() && foci.size() < 3) {
+            String next = pending.removeFirst();
+            if (!treeCluster(trees, next) || !unit(declared, next)) continue;
+            if (treeChildren(trees, next).stream().filter(child -> unit(declared, child)).count() >= 2) foci.add(next);
+            pending.addAll(treeChildren(trees, next));
+        }
+        assertThat(foci).as("units with child units in %s", scope).hasSizeGreaterThan(1);
+        for (String focus : foci) {
+            List<String> childUnits = treeChildren(trees, focus).stream().filter(child -> unit(declared, child)).toList();
+            List<String> notShown = treeChildren(trees, focus).stream()
+                    .filter(child -> treeCluster(trees, child) && !unit(declared, child)).toList();
+            LearningGoal goal = structural.get(focus);
+            List<String> droppedPlaces = (goal == null || goal.getContains() == null ? List.<String>of() : goal.getContains())
+                    .stream().filter(child -> treeCluster(trees, child) && !treeChildren(trees, focus).contains(child)
+                            && !unit(declared, child)).toList();
+            learnerService.setPlannedGoals(learnerId, Set.of(focus));
+            newChat();
+            JsonNode navigation = read(ClaudeV1Contract.TOOL_GET_NAVIGATION_OPTIONS, Map.of());
+            List<List<String>> offered = offered(navigation);
+            List<String> ids = offered.stream().flatMap(List::stream).toList();
+            assertThat(offered).as("no option twice from %s", focus).doesNotHaveDuplicates();
+            for (String child : childUnits) assertThat(offered).as("child unit %s of %s", child, focus).contains(List.of(child));
+            assertThat(ids.stream().filter(id -> notShown.contains(id) || droppedPlaces.contains(id)).toList())
+                    .as("not shown below %s, or a place rule 2 dropped", focus).isEmpty();
+            // Every catalog option belongs to the selected subject: a subject that only supplies preparations has no units.
+            assertThat(ids.stream().filter(id -> !id.startsWith("composition:") && landscapes.containsKey(id))
+                    .map(landscapes::get).distinct().toList()).as("subjects of the options from %s", focus)
+                    .allSatisfy(landscape -> assertThat(landscape).isEqualTo(scope.subject()));
+            assertThat(ids.stream().filter(id -> !id.startsWith("composition:") && !landscapes.containsKey(id)
+                    && !ROOT.equals(id) && structural.containsKey(id)).toList()).as("catalog options outside the trees").isEmpty();
+            // Offer and write agree: the focus write accepts every child option as published.
+            for (String child : childUnits) {
+                learnerService.setPlannedGoals(learnerId, Set.of(focus));
+                JsonNode fresh = read(ClaudeV1Contract.TOOL_GET_NAVIGATION_OPTIONS, Map.of());
+                assertThat(offered(fresh)).contains(List.of(child));
+                write(ClaudeV1Contract.TOOL_SET_FOCUS, fresh, Map.of("goalIds", List.of(child)));
+                assertThat(focusIds()).as("focus after writing %s", child).containsExactly(child);
+            }
+            System.out.println("CatalogChildOptions: " + scope + ", focus " + focus + " (" + (goal == null ? "?" : goal.getTitle())
+                    + "): " + offered.size() + " options, " + childUnits.size() + " child units offered and written, "
+                    + notShown.size() + " not shown and " + droppedPlaces.size() + " dropped places not offered");
+        }
+    }
+
+    /**
+     * A catalog cluster the task rule or rule 2 left without a goal (an exercise collection such as "Übungen Q3" whose
+     * tasks moved into their units, or "Funktionsgrundlagen") is never offered: not from the subject's root, not from
+     * its parent, and not as a stored focus, which reads as the nearest shown cluster above.
+     */
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("catalogScopes")
+    void anEmptiedCatalogClusterIsNeverOffered(CatalogScope scope) throws Exception {
+        createLearner(scope.subject(), scope.jurisdiction(), scope.stage(), null, false);
+        Object projection = projection();
+        Object service = AopTestUtils.getUltimateTargetObject(learnerService);
+        Object trees = invoke(projection, "catalogTrees");
+        Map<String, String> parents = invoke(trees, "parents");
+        Map<String, String> landscapes = invoke(trees, "landscapes");
+        Map<String, LearningGoal> structural = invoke(projection, "structuralGoals");
+        List<String> emptied = landscapes.keySet().stream().filter(id -> scope.subject().equals(landscapes.get(id)))
+                .filter(id -> ReflectionTestUtils.invokeMethod(service, "emptiedBy", id, projection) != null).sorted().toList();
+        List<String> titles = emptied.stream().map(id -> structural.get(id).getTitle()).toList();
+        System.out.println("CatalogEmptied: " + scope + ": " + emptied.size() + " clusters left without a goal " + titles);
+        assertThat(emptied).as("clusters left without a goal in %s", scope).isNotEmpty();
+        if (BIOLOGY.equals(scope.subject())) assertThat(titles).as("an exercise collection").anySatisfy(t -> assertThat(t).startsWith("Übungen"));
+        if (MATHEMATICS.equals(scope.subject())) assertThat(emptied).contains(MATH_FUNCTION_BASICS);
+
+        String root = landscapes.keySet().stream().filter(id -> scope.subject().equals(landscapes.get(id)) && !parents.containsKey(id))
+                .filter(id -> treeCluster(trees, id)).findFirst().orElseThrow();
+        learnerService.setPlannedGoals(learnerId, Set.of(root));
+        assertThat(optionIds()).as("from the root of %s", scope).doesNotContainAnyElementsOf(emptied);
+        for (String parent : emptied.stream().map(parents::get).filter(id -> id != null && !emptied.contains(id)).distinct().limit(3).toList()) {
+            learnerService.setPlannedGoals(learnerId, Set.of(parent));
+            assertThat(optionIds()).as("from %s", parent).doesNotContainAnyElementsOf(emptied);
+        }
+        Learner learner = learners.findById(learnerId).orElseThrow();
+        plannedGoals.deleteAll(plannedGoals.findByLearner_SkillpilotId(learnerId));
+        plannedGoals.saveAndFlush(new PlannedGoal(learner, emptied.getFirst()));
+        assertThat(optionIds()).as("from a stored focus on %s", emptied.getFirst()).doesNotContainAnyElementsOf(emptied);
+        assertThat(focusIds()).as("the stored focus stays").containsExactly(emptied.getFirst());
+    }
+
+    private static List<String> treeChildren(Object trees, String id) {
+        Map<String, List<String>> children = invoke(trees, "children");
+        return children.getOrDefault(id, List.of());
+    }
+
+    private static boolean treeCluster(Object trees, String id) {
+        return Boolean.TRUE.equals(ReflectionTestUtils.invokeMethod(trees, "cluster", id));
+    }
+
+    private static boolean unit(Object declared, String id) {
+        return ReflectionTestUtils.invokeMethod(declared, "focus", id) != null;
     }
 
     private static String section(String viewId, String node) {
@@ -398,7 +548,9 @@ class ClaudeV1ChildUnitNavigationIntegrationTest {
             config.put("__skillpilot_stage_scope_sek1__", Map.of("selected", true));
             config.put("__skillpilot_stage_scope_sek2__", Map.of("selected", true));
         }
-        config.put(subject, new LinkedHashMap<>(Map.of("selected", true, "filterId", course)));
+        Map<String, Object> entry = new LinkedHashMap<>(Map.of("selected", true));
+        if (course != null) entry.put("filterId", course);
+        config.put(subject, entry);
         config.put("__skillpilotPersonalizationFlow", Map.of("rootLandscapeId", ROOT, "completedOptionIds", List.of(), "migrationCompleted", true));
         learner.setPersonalCurriculum(mapper.writeValueAsString(config));
         learners.saveAndFlush(learner);

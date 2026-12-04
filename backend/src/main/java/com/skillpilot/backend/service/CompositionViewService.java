@@ -727,6 +727,16 @@ public class CompositionViewService {
                 matches.get(0).offering().offeringId());
     }
 
+    /**
+     * The one condition "no matching view" (3 December 2026): {@link #findLearnerScopeView} found no view for the
+     * learner's scope. The view lookup answers 204 to the Cockpit for it ({@code CompositionViewUiController}), and the
+     * learner runtime delivers the subject's filtered catalog for it, whose catalog clusters are the units of a
+     * Gymnasium subject ({@code CatalogUnitsByRule}). A scope without school form and stage finds no view either.
+     */
+    public static boolean noMatchingView(Map<String, Object> learnerScopeView) {
+        return learnerScopeView == null || learnerScopeView.isEmpty();
+    }
+
     boolean hasRepositoryExtensionViews(String landscapeId) {
         return packageState == null && repositoryViewIndex().byLandscapeId()
                 .getOrDefault(normalizeValue(landscapeId), List.of()).stream()

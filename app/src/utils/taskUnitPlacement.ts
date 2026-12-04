@@ -3,9 +3,12 @@
  * A task belongs to the unit of what it examines (rule of 3 December 2026, decided by Claude under the Product
  * Owner's blanket approval, reworked after its independent review the same day). Terms: an understanding goal is an atomic goal of kind `ordinary` or `orientation`, a
  * task one of kind `assessment` (`atomicGoalKind`, the kinds of `UnitGraph.kind` and of the backend's completion
- * profile). What a task examines are the understanding goals among the atomic goals it requires directly (its own
+ * profile). What a task examines are the goals of kind `ordinary` among the atomic goals it requires directly (its own
  * requires and those of its catalog ancestors, a required cluster with the atomic goals below it) that are regular
- * targets of a unit in the learner's tree; preparations, memory goals and other tasks do not count.
+ * targets of a unit in the learner's tree; orientation goals, preparations, memory goals and other tasks do not count.
+ * An orientation goal opens a unit and is confirmed, not assessed (correction of the same day): 27 Mathematics tasks,
+ * the Abitur proposal tasks A1 to D1, named only the subject's opening and would have moved to the end of the
+ * Einführungsphase.
  *
  *   1. A task whose section holds an understanding goal (its own or below it) stays where the view puts it.
  *   2. Otherwise its unit is the lowest section that holds every goal it examines. If that unit lies above the task's
@@ -17,7 +20,7 @@
  *      cut and opening gate are reviewed, and a unit whose cut a learning material binds (the reviewed Hessian E.1 to
  *      E.3 units of `curricula/unit-learning-materials.json`). A course unit declared on its catalog cluster and a
  *      `programUnits` unit are no section of a view and keep their catalog members, so no task moves into them.
- *   3. A task that examines no understanding goal of the learner's tree stays (a level 2 finding as before). So does
+ *   3. A task that examines no ordinary goal of the learner's tree stays (a level 2 finding as before). So does
  *      a task whose examined goals lie under no common section.
  *   4. A section that the moves leave without a goal is not shown: a display rule of the Cockpit
  *      (`placeTasksInLearnerTree`). The backend keeps it as a section of the learner's tree without a goal of its
@@ -63,6 +66,8 @@ export function atomicGoalKind(goal: KindGoal): AtomicGoalKind {
 }
 
 const understands = (kind: AtomicGoalKind) => kind === 'ordinary' || kind === 'orientation'
+/** What a task examines: an ordinary goal. An orientation goal opens a unit and is confirmed, not assessed. */
+const examinable = (kind: AtomicGoalKind) => kind === 'ordinary'
 
 export type TaskUnitRule = 'stays' | 'closesUnitAbove' | 'moves' | 'staysNoExaminedGoal' | 'staysNoCommonUnit'
 export const TASK_UNIT_RULES: readonly TaskUnitRule[] = ['stays', 'closesUnitAbove', 'moves', 'staysNoExaminedGoal', 'staysNoCommonUnit']
@@ -74,7 +79,7 @@ export interface TaskUnitPlace {
   sectionId: string | null
   /** moves: the unit it moves into; closesUnitAbove: the unit it closes; stays: its section; otherwise null. */
   unitId: string | null
-  /** The understanding goals it examines, sorted. */
+  /** The ordinary goals it examines, sorted. */
   examinedGoalIds: string[]
 }
 
@@ -153,7 +158,7 @@ export function decideTaskUnitPlacement(projection: { units: readonly PlacementU
   for (const taskId of [...candidates.keys()].sort(treeOrder)) {
     const sectionId = candidates.get(taskId)!
     const examinedGoalIds = [...new Set(graph.requiredAtomsOf(taskId))]
-      .filter(goalId => goalId !== taskId && owners.has(goalId) && understands(graph.kindOf(goalId))).sort()
+      .filter(goalId => goalId !== taskId && owners.has(goalId) && examinable(graph.kindOf(goalId))).sort()
     const place = (rule: TaskUnitRule, unitId: string | null) => { tasks.set(taskId, { rule, sectionId, unitId, examinedGoalIds }) }
     if ((sectionId !== null && holdsUnderstanding.has(sectionId)) || (owners.get(taskId)?.length ?? 0) > 1 || graph.placedMoreThanOnce?.(taskId)) {
       place('stays', sectionId)
@@ -189,7 +194,7 @@ export function countTaskUnitPlacement(placement: TaskUnitPlacement | undefined)
   return counts
 }
 
-/** The tasks that stay in their section (rule 1) although they examine no understanding goal (a count of the report). */
+/** The tasks that stay in their section (rule 1) although they examine no ordinary goal (a count of the report). */
 export function countTasksExaminingNothing(placement: TaskUnitPlacement | undefined): number {
   return [...placement?.tasks.values() ?? []].filter(place => place.rule === 'stays' && place.examinedGoalIds.length === 0).length
 }

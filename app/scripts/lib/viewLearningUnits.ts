@@ -14,6 +14,12 @@
  * (`src/utils/taskUnitPlacement.ts`), the units are read on the learner's tree: each view after its extension
  * choice and each merged pair of course profiles after the merge go through the rule. Level 1 and rule 4 across a
  * family stay on the authored view; levels 2 and 3 of a configuration are read after the rule.
+ *
+ * Since the same day a Gymnasium subject delivered without a view has units too: its catalog clusters
+ * (`src/utils/catalogUnitsByRule.ts`). Each subject catalog is one more configuration, `catalog:<subject>`, read
+ * like a view: the whole catalog, one place for every goal and cluster, the clusters as sections, then the task rule.
+ * An atom that no root of the catalog reaches has no unit; each is a level 2 finding of its configuration
+ * (`noCatalogRoot`, code `CU-NO-ROOT`).
  */
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
@@ -24,6 +30,7 @@ import type { MapPracticeMaterial } from '../../src/components/learningUnitMap/t
 import {
   EXTENSION_SELECTIONS, selectCompositionViewExtensions,
 } from '../../src/utils/authoring/compositionViewLearningUnits'
+import { catalogUnitsApply, placeCatalogUnitsByRule, projectCatalogUnits, type CatalogUnitsResult } from '../../src/utils/catalogUnitsByRule'
 import { applyCompositionViewProjection } from '../../src/utils/compositionViewRuntime'
 import {
   compareViewUnitFamily, mergeViewUnitProjections, projectViewLearningUnits, viewUnitsAsCourse,
@@ -159,6 +166,75 @@ export function projectSourceViewUnitsBoth(canonical: SkillLandscape, view: Sour
     findings: [...authored.findings.filter(finding => finding.level === 1), ...learner.findings.filter(finding => finding.level > 1)] }, placement) }
 }
 
+/** A Gymnasium subject catalog, read as delivered without a view (the configuration `catalog:<subject>`). */
+export interface SourceCatalogWithoutView {
+  /** The subject: the folder of its views under the views root, else the catalog's title in lower case. */
+  subject: string
+  landscape: SkillLandscape
+}
+
+/** The units by rule of a catalog delivered without a view, before and after the task rule, with what rule 2 did. */
+export interface CatalogUnitProjections extends SourceViewUnitProjections {
+  rule: CatalogUnitsResult
+}
+
+/**
+ * The units of a Gymnasium subject delivered without a view, as the Cockpit projects them (`useAppCore`): the catalog,
+ * the Cockpit's phase filter, one place for every goal and cluster with the clusters marked as sections (rules 1 and 2
+ * of `src/utils/catalogUnitsByRule.ts`), then the task rule (rule 3). The whole catalog is read: it is the superset of
+ * the trees the backend delivers after the course filter and the Land's coverage. `authored` is the one-place tree
+ * before the task rule. Undefined where the rule does not apply (no Gymnasium subject, or units of its own).
+ */
+export function projectCatalogUnitsWithoutView(canonical: SkillLandscape,
+  options: Omit<SourceViewProjectionOptions, 'taskPlacement'> = {}): CatalogUnitProjections | undefined {
+  const { isOrientation = isOrientationGoal, graph } = options
+  const materials = options.materials ?? repositoryUnitMaterials()
+  const prepared = prepareLandscapeEntries([structuredClone(canonical)])
+  const canonicalGoals = prepared.flatMap(entry => entry.goals)
+  // As the Cockpit reads it: legacy phase hints never prune a catalog delivered without a view.
+  const { entries, catalogs } = placeCatalogUnitsByRule(normalizeLearnerProjectedEntries(prepared, entry => catalogUnitsApply(entry.meta)))
+  const rule = catalogs.get(canonical.landscapeId)
+  if (!rule) return undefined
+  const project = (projected: typeof entries) =>
+    projectCatalogUnits(new Map(projected.flatMap(entry => entry.goals).map(goal => [goal.id, goal])), canonical.landscapeId, { isOrientation })
+  const authored = project(entries)
+  const placed = placeTasksInLearnerTree(entries, { canonicalGoals, isOrientation, materials,
+    ...(graph ? taskUnitGraphFacts(graph, canonical.landscapeId) : {}) })
+  const placement = placed.placements.get(rule.viewId)
+  if (!placement) return { authored, learner: authored, rule }
+  const learner = project(placed.entries)
+  return { authored, rule, learner: annotateTaskUnitPlacement({ ...learner,
+    findings: [...authored.findings.filter(finding => finding.level === 1), ...learner.findings.filter(finding => finding.level > 1)] }, placement) }
+}
+
+/**
+ * The atoms of a catalog that no root reaches through `contains` (review finding F7 of 3 December 2026). Delivered, such an
+ * atom has no unit: the Personal Curriculum projection shows it among its foundations, a presentation folder that gives no
+ * ownership, and the backend gives it no owner. The validator reports each as a level 2 finding (`noCatalogRoot`,
+ * `CU-NO-ROOT`).
+ */
+export function catalogAtomsNoRootReaches(landscape: SkillLandscape): string[] {
+  const byId = new Map(landscape.goals.map(goal => [goal.id, goal]))
+  const reached = new Set<string>()
+  const pending = landscape.goals.filter(goal => (goal.tags ?? []).includes('root')).map(goal => goal.id)
+  while (pending.length) {
+    const id = pending.pop()!
+    if (reached.has(id)) continue
+    reached.add(id)
+    pending.push(...(byId.get(id)?.contains ?? []))
+  }
+  return landscape.goals.filter(goal => !goal.contains?.length && goal.type !== 'cluster' && !reached.has(goal.id)).map(goal => goal.id)
+}
+
+/** The configuration of one subject delivered without a view. */
+export interface CatalogUnitConfiguration {
+  label: string
+  subject: string
+  landscapeId: string
+  viewId: string
+  rule: CatalogUnitsResult
+}
+
 /** One validated configuration: a view (or merged pair) under one extension choice. */
 export interface ViewUnitConfiguration {
   label: string
@@ -168,7 +244,7 @@ export interface ViewUnitConfiguration {
 }
 
 export type ViewUnitReportRule = ViewUnitFinding['rule'] | 'boardOrder' | 'noTask' | 'aboveEightGoals' | 'taskOutsideUnits' | 'R1' | 'R3'
-  | 'unitValidator'
+  | 'unitValidator' | 'noCatalogRoot'
 
 /** One finding of the report, with its level. */
 export interface ViewUnitReportFinding {
@@ -194,6 +270,8 @@ export interface ViewUnitCheck {
   results: Map<string, UnitValidationResult>
   /** Every finding with its level: the report of levels 2 and 3, and level 1 (the errors). */
   report: ViewUnitReportFinding[]
+  /** The subjects read as delivered without a view (their configurations are among `configurations`). */
+  catalogs: CatalogUnitConfiguration[]
 }
 
 /** The level of a finding of the unchanged unit validator on a view's units. */
@@ -245,7 +323,7 @@ function unitShapeFindings(label: string, projection: ViewUnitProjection, graph:
       for (const goalId of unit.ownGoalIds.filter(goalId => kind(goalId) === 'assessment')) {
         const rule = placement.tasks.get(goalId)?.rule
         if (rule === 'staysNoExaminedGoal') findings.push(at('taskOutsideUnits', unit.id,
-          `Task ${goalId} lies in unit ${unit.id} and examines no understanding goal of the learner's tree`, goalId))
+          `Task ${goalId} lies in unit ${unit.id} and examines no ordinary goal of the learner's tree`, goalId))
         else if (rule === 'staysNoCommonUnit') findings.push(at('taskOutsideUnits', unit.id,
           `Task ${goalId} lies in unit ${unit.id} and examines goals under no common section`, goalId))
       }
@@ -276,8 +354,10 @@ function mergedUnitFindings(projection: ViewUnitProjection): ViewUnitFinding[] {
  * extension choice that changes the view (absent, `[]`, `"maximum"`).
  */
 export function checkViewLearningUnits(views: readonly SourceView[], canonicalByLandscape: ReadonlyMap<string, SkillLandscape>,
-  graph: UnitGraph, isOrientation?: (goal: UiGoal) => boolean, options: Omit<SourceViewProjectionOptions, 'isOrientation'> = {}): ViewUnitCheck {
-  const projectionOptions: SourceViewProjectionOptions = { ...options, ...(isOrientation ? { isOrientation } : {}) }
+  graph: UnitGraph, isOrientation?: (goal: UiGoal) => boolean,
+  options: Omit<SourceViewProjectionOptions, 'isOrientation'> & { catalogs?: readonly SourceCatalogWithoutView[] } = {}): ViewUnitCheck {
+  const { catalogs: catalogSources = [], ...viewOptions } = options
+  const projectionOptions: SourceViewProjectionOptions = { ...viewOptions, ...(isOrientation ? { isOrientation } : {}) }
   const viewFindings: ViewUnitFinding[] = []
   const unitFindings: ViewUnitCheck['unitFindings'] = []
   const report: ViewUnitReportFinding[] = []
@@ -390,5 +470,19 @@ export function checkViewLearningUnits(views: readonly SourceView[], canonicalBy
         [...mergedUnitFindings(projection), ...projection.findings])
     }
   }
-  return { configurations, viewFindings, unitFindings, results, report }
+  // Each Gymnasium subject delivered without a view: its catalog clusters by rule, read like a view.
+  const catalogs: CatalogUnitConfiguration[] = []
+  for (const { subject, landscape } of catalogSources) {
+    const projections = projectCatalogUnitsWithoutView(landscape, { ...projectionOptions, graph })
+    if (!projections) continue
+    const label = `catalog:${subject}`
+    catalogs.push({ label, subject, landscapeId: landscape.landscapeId, viewId: projections.rule.viewId, rule: projections.rule })
+    validate(label, [projections.rule.viewId], ['catalog'], projections.learner, projections.learner.findings)
+    // An atom no root of the catalog reaches has no unit (level 2): delivered, it waits among the foundations.
+    for (const goalId of catalogAtomsNoRootReaches(landscape)) {
+      report.push({ level: 2, rule: 'noCatalogRoot', code: 'CU-NO-ROOT', configuration: label, viewId: projections.rule.viewId, goalId,
+        message: `Goal ${goalId} lies under no cluster a root of the catalog reaches: delivered, it has no unit` })
+    }
+  }
+  return { configurations, viewFindings, unitFindings, results, report, catalogs }
 }

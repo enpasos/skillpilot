@@ -4,6 +4,7 @@ import { sortGoalsTopologically } from '../goalSorter'
 import { isUnitMaterialSource, UNIT_MAP_LEARNING_MATERIALS } from '../unitLearningMaterial'
 import { compositionSiblingOrder, projectedOrientationGoalId, projectedSiblingOrder, projectUnitStudyRecommendations } from '../unitStudyOrder'
 import { isCompositionStructureNode, type TreeAudience } from '../treeProjectionRuntime'
+import { isCatalogUnitByRule } from '../catalogUnitsByRule'
 
 export function buildSortedChildrenMap(
   visibleChildrenByParent: Map<string, string[]>,
@@ -40,7 +41,9 @@ export function buildSortedChildrenMap(
     // their authored order, and only a visible prerequisite or an authored unit step moves one before its successor.
     const drawsBoardOrder = !!parent && !!unitFixture?.entries[parentId]?.boardOrder
     const sorted = sortGoalsTopologically(goals, {
-      ...(drawsBoardOrder ? { authoredOrder: goals.filter(isCompositionStructureNode).map(goal => goal.id) } : {}),
+      // A catalog cluster that is a unit by rule has no authored view order: all its children keep the catalog order.
+      ...(drawsBoardOrder ? { authoredOrder: (isCatalogUnitByRule(parent) ? goals : goals.filter(isCompositionStructureNode))
+        .map(goal => goal.id) } : {}),
       allGoalsById: allGoals,
       orientationGoalId: material?.unit.orientationGoalId
         ?? (parent && unitFixture ? projectedOrientationGoalId(unitFixture, parentId, childIds) : undefined),

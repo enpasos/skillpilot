@@ -280,3 +280,14 @@ four outputs reproduce byte for byte. The batch 04 review preserves the
 pending redistribution decisions and the previous batch's review. Existing
 human visualization approvals cover 113 of 811 goals, with 698 open.
 Publication remains blocked.
+
+## Redistribution successor for Mathematics precision corrections, 3 December 2026
+
+The 23 replacement illustrations bring the embedded total to 1,559,664,312
+bytes (552 JPEG, 298 PNG and 18 SVG).
+The predecessor redistribution ledger and all human rights decisions remain
+unchanged. Human visualization approvals are bound to exact reviewed image
+bytes: three replaced images lose their old approvals. The dated 1.3.2
+publication-evidence successor therefore records 110 of 811 approved
+and 701 open, with the source-verification decisions unchanged.
+Publication remains blocked.
