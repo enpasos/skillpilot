@@ -127,6 +127,19 @@ the rule: the required unit entries `09029573` "Freier Fall experimentell
 untersuchen" and `971beafa` "Gleichförmige Bewegung und Geschwindigkeit" and
 the required exercise `e0004439` demand them.
 
+**After the merge of main on 4 December 2026** (catalog clusters as units and
+the deck reader) the numbers above stay the same with two exceptions. The deck
+state is now readable in every shape, also in the 111 Chemistry, Economics and
+Biology shapes that could not read it before. And for a fresh learner 84 goals
+stay outside the demand instead of 116, among them 80 Physics orientation
+goals in 58 shapes instead of 112 in 86: in the Physics catalog without a
+course, "Vom Sand zum Smartphone" (`70b358bf`) opens the unit
+"Festkörperphysik" and, in Hesse, "Ein Auto in der Kurve beobachten"
+(`1e587f49`) opens "Waagerechter Wurf und Kreisbewegung", and a unit's opening
+is demanded as its entry. In chat a learner of German in Bremen, upper stage
+(no exam), learns every goal of the cluster "E1 Sprache" and of the subject
+root with AutoPilot off and on.
+
 ## Product decision of 3 December 2026: every section of a view is a learning unit
 
 On **3 December 2026** the Product Owner ordered the conversion to learning
