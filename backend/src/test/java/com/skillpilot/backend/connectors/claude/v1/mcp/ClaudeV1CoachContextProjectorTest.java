@@ -741,6 +741,79 @@ class ClaudeV1CoachContextProjectorTest {
         assertEquals(false, daily.get("resumeAvailable"));
     }
 
+    /**
+     * AutoPilot on, no goal in progress and no followed plan (4 December 2026): the backend's choice is marked on its
+     * frontier entry and the guidance tells the coach to start it; the frontier keeps its goals and order.
+     */
+    @Test
+    @SuppressWarnings("unchecked")
+    void withAutopilotTheBackendsChoiceIsMarkedAndTheGuidanceStartsIt() {
+        CoachStateProjection stateProjection = mock(CoachStateProjection.class);
+        CoachToolFacade facade = mock(CoachToolFacade.class);
+        ClaudeV1CoachContextProjector projector = new ClaudeV1CoachContextProjector(stateProjection, facade);
+        UnifiedLearnerStateResponse state = stateWithChoice(null,
+                List.of(goal("candidate-a", List.of()), goal("candidate-b", List.of())), "candidate-b");
+        when(facade.getLearnerState("learner")).thenReturn(state);
+        when(stateProjection.project(eq(state), any(), eq(INLINE))).thenReturn(state);
+        when(facade.getPersonalizationPlan("learner")).thenReturn(PersonalizationPlan.complete(List.of()));
+        when(facade.getLearningPlanTodayStatus("learner", "de")).thenReturn(dailyStatus(false, false, 2, 0, 0));
+
+        Map<String, Object> context = projector.projectContext("learner", 15, "de");
+
+        List<Map<String, Object>> frontier = (List<Map<String, Object>>) context.get("frontier");
+        assertEquals(List.of("candidate-a", "candidate-b"), frontier.stream().map(entry -> entry.get("id")).toList());
+        assertFalse(frontier.getFirst().containsKey("autopilotChoice"));
+        assertEquals(true, frontier.get(1).get("autopilotChoice"));
+        assertEquals("setActiveGoal", ((Map<String, Object>) context.get("stateMachine")).get("requiredAction"));
+        Map<String, Object> daily = (Map<String, Object>) context.get("learningPlanToday");
+        Map<String, Object> guidance = (Map<String, Object>) daily.get("guidance");
+        assertEquals("autopilotChoice", guidance.get("state"));
+        assertEquals("AutoPilot is on and the backend has chosen the next goal: the frontier entry with "
+                + "autopilotChoice=true. On a normal learning start or a request to learn or continue, keep this order. "
+                + "First, with completionContract.status=pending, silently call confirm_skillpilot_completion_contract "
+                + "with its exact receiptCapability and reload get_skillpilot_coach_context. Then, when the newest "
+                + "cardStep publishes a card step, follow cardStep.instruction: call cardStep.practiceAction first, or "
+                + "with cardStep.proposeCheck=true propose the unit card check and call cardStep.checkAction only after "
+                + "the learner agrees. Then start the frontier entry with autopilotChoice=true of the newest context at "
+                + "once with set_skillpilot_active_goal and its stateVersion, without presenting a list and without "
+                + "asking for confirmation; after a card step reload get_skillpilot_coach_context first, and when the "
+                + "learner declines the card check, start it the same way. If the learner explicitly names another goal "
+                + "listed in frontier, select that one instead. A status-only question or a pause starts nothing; when "
+                + "reporting plan status, output 'text' verbatim. Do not resume a plan.", guidance.get("instruction"));
+        assertEquals(false, daily.get("followLearningPlans"));
+        assertEquals(false, daily.get("resumeAvailable"));
+    }
+
+    /** No mark and no AutoPilot guidance with a followed plan, a goal in progress or a choice the offer does not hold. */
+    @ParameterizedTest
+    @CsvSource({"followedPlan", "goalInProgress", "notOffered"})
+    @SuppressWarnings("unchecked")
+    void theBackendsChoiceIsMarkedOnlyOnTheOrdinaryFrontierWithoutAGoalOrPlan(String situation) {
+        CoachStateProjection stateProjection = mock(CoachStateProjection.class);
+        CoachToolFacade facade = mock(CoachToolFacade.class);
+        ClaudeV1CoachContextProjector projector = new ClaudeV1CoachContextProjector(stateProjection, facade);
+        FrontierGoal candidateA = goal("candidate-a", List.of());
+        FrontierGoal candidateB = goal("candidate-b", List.of());
+        UnifiedLearnerStateResponse state = switch (situation) {
+            case "goalInProgress" -> stateWithChoice(candidateA, List.of(candidateA, candidateB), "candidate-b");
+            case "notOffered" -> stateWithChoice(null, List.of(candidateA, candidateB), "elsewhere");
+            default -> stateWithChoice(null, List.of(candidateA, candidateB), "candidate-b");
+        };
+        when(facade.getLearnerState("learner")).thenReturn(state);
+        when(stateProjection.project(eq(state), any(), eq(INLINE))).thenReturn(state);
+        when(facade.getPersonalizationPlan("learner")).thenReturn(PersonalizationPlan.complete(List.of()));
+        when(facade.getLearningPlanTodayStatus("learner", "de"))
+                .thenReturn(dailyStatus("followedPlan".equals(situation), "followedPlan".equals(situation), 2, 0, 0));
+
+        Map<String, Object> context = projector.projectContext("learner", 15, "de");
+
+        List<Map<String, Object>> frontier = (List<Map<String, Object>>) context.get("frontier");
+        assertFalse(frontier.isEmpty());
+        assertTrue(frontier.stream().noneMatch(entry -> entry.containsKey("autopilotChoice")), situation);
+        Map<String, Object> guidance = (Map<String, Object>) ((Map<String, Object>) context.get("learningPlanToday")).get("guidance");
+        assertFalse("autopilotChoice".equals(guidance.get("state")), situation);
+    }
+
     /** A day target of two goals, {@code openToday} of them still open, plus {@code overdue} backlog. */
     private static LearnerPlanTodayStatus dailyStatus(
             boolean enabled, boolean resumable, int openToday, int overdue, int unavailable) {
@@ -1273,6 +1346,14 @@ class ClaudeV1CoachContextProjectorTest {
                 "TEACHING",
                 activeGoal,
                 null);
+    }
+
+    private UnifiedLearnerStateResponse stateWithChoice(FrontierGoal activeGoal, List<FrontierGoal> frontier,
+            String autopilotChoiceGoalId) {
+        UnifiedLearnerStateResponse state = state(activeGoal, frontier, activeGoal == null ? "setActiveGoal" : "teachActiveGoal");
+        return new UnifiedLearnerStateResponse(state.skillpilotId(), state.curriculum(), state.frontier(), state.goals(),
+                state.nextAllowedActions(), state.activeFilters(), state.copySources(), state.learningState(),
+                state.activeGoal(), state.stateMachine(), null, autopilotChoiceGoalId);
     }
 
     private UnifiedLearnerStateResponse state(

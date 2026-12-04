@@ -1,0 +1,1449 @@
+{
+  "lane-parity-fresh" : {
+    "gemini" : {
+      "activeGoal" : null,
+      "curriculum" : {
+        "title" : "Nested course"
+      },
+      "frontier" : [ {
+        "description" : "State what the refresher recalls.",
+        "id" : "6e8a0323-91af-5509-93e4-f417b6b42bf9",
+        "nodeKind" : "tutor",
+        "semanticKind" : "orientation",
+        "title" : "Refresher opening"
+      }, {
+        "description" : "State the plan of the part and its exam.",
+        "id" : "f571ff7b-149d-57a2-a15f-541f8efa0c66",
+        "nodeKind" : "tutor",
+        "semanticKind" : "orientation",
+        "title" : "Part opening"
+      } ],
+      "language" : "en",
+      "learningPlanToday" : {
+        "asOf" : "<date>",
+        "evaluable" : false,
+        "followLearningPlans" : false,
+        "guidance" : {
+          "instruction" : "Automatic plan guidance is off. Do not automatically resume a plan. For a normal learning request, continue the regular authoritative active goal or frontier. For a status-only question or an explicit pause, do not start a new exercise. When reporting plan status, output 'text' verbatim.",
+          "state" : "paused"
+        },
+        "periodBasis" : "WEEK",
+        "resumeAvailable" : false,
+        "subjects" : [ ],
+        "text" : "No learning plan set up. You set one up on skillpilot.com under “Plan courses”."
+      },
+      "progress" : {
+        "masteredGoals" : 0,
+        "totalGoals" : 10
+      },
+      "stateMachine" : {
+        "requiredAction" : "setActiveGoal",
+        "state" : "FRONTIER"
+      },
+      "stateVersion" : 0
+    },
+    "chatgpt" : {
+      "completion" : {
+        "curriculumComplete" : false,
+        "scopeComplete" : false
+      },
+      "curriculum" : {
+        "curriculumId" : "e72074bb-cec2-5ed8-9db9-db676079d797",
+        "subject" : "Test",
+        "title" : "Nested course"
+      },
+      "frontier" : [ {
+        "description" : "State what the refresher recalls.",
+        "goalId" : "6e8a0323-91af-5509-93e4-f417b6b42bf9",
+        "nodeKind" : "tutor",
+        "reason" : "Orientation required",
+        "semanticKind" : "orientation",
+        "title" : "Refresher opening",
+        "type" : "atomic"
+      }, {
+        "description" : "State the plan of the part and its exam.",
+        "goalId" : "f571ff7b-149d-57a2-a15f-541f8efa0c66",
+        "nodeKind" : "tutor",
+        "reason" : "Orientation required",
+        "semanticKind" : "orientation",
+        "title" : "Part opening",
+        "type" : "atomic"
+      } ],
+      "instruction" : "Treat a natural multi-part request as continuing intent. Apply an unambiguous subject match directly, load the successor state, and ask only for a selection that remains genuinely open.",
+      "interactionMode" : "selection",
+      "learningState" : "FRONTIER",
+      "nextAllowedTools" : [ "get_skillpilot_context", "set_skillpilot_active_goal" ],
+      "options" : [ {
+        "description" : "State what the refresher recalls.",
+        "goalIds" : [ "6e8a0323-91af-5509-93e4-f417b6b42bf9" ],
+        "id" : "6e8a0323-91af-5509-93e4-f417b6b42bf9",
+        "kind" : "goal",
+        "label" : "Refresher opening"
+      }, {
+        "description" : "State the plan of the part and its exam.",
+        "goalIds" : [ "f571ff7b-149d-57a2-a15f-541f8efa0c66" ],
+        "id" : "f571ff7b-149d-57a2-a15f-541f8efa0c66",
+        "kind" : "goal",
+        "label" : "Part opening"
+      } ],
+      "policies" : [ "The newest SkillPilot context is the sole authority. Never invent goals, options, states, progress values, or workflows.", "Do not mention tool, API, JSON, or field names or technical IDs in visible answers. Never request or expose OAuth tokens or the permanent SkillPilot ID.", "Do not comment didactically on setup, workflow ordering, or persistence. Once teaching is permitted, keep visible communication exclusively focused on learning.", "Use only backend-provided URLs and reproduce them verbatim. Never construct links from IDs or append tokens or SkillPilot IDs. If no approved link is available, do not output a link.", "Write mathematics only with \\(...\\) inline and \\[...\\] displayed; never use dollar delimiters.", "Report progress only from the freshly returned progress data and begin with the current learning scope. Mention broader values only when asked and never estimate them.", "After saved goal completion, name the exact backend-activated successor title in the offer, unless the learner asks to pause or end. Ask whether to continue with it, never openly for a new topic. Name the title after feedback; begin its content and image only after agreement. Without an active successor, follow only the returned completion or learning-plan guidance and options.", "Close every finished task deliberately, with or without autopilot. For an ordinary goal or fully evaluated exam, decide privately from the evidence and save warranted success immediately, without separate closure consent. Claim it was saved only after confirmed success. Then give concrete feedback, invite questions or continuation, and wait for the learner's reply. Answer questions about the current work and respect a pause. Show the next task or its image only after recognizable agreement to continue. A plain continuation does not change a fixed verdict. A pure pause without new evidence needs no write; sufficient evidence together with a pause request is saved first. Orientation and Verified Recall retain their separate closure consent. A solved task alone does not prove the whole goal. At the actual end, offer a fitting closure without presuming another task.", "Claim a state change only after confirmed backend success. After a conflict, reload exactly once; after an exam-evaluation read schema error following a complete submission, correct its arguments exactly once using the actual published schema. This exception permits no write retry. After authentication, other or repeated schema failures, persistence, or repeated conflict failures, stop structured work transparently.", "Treat a natural multi-part request as continuing intent. Apply each unambiguous fresh step directly and ask only for the selection that remains open. Candidates are not yet active goals." ],
+      "progress" : {
+        "masteredAtomic" : 0,
+        "personalized" : {
+          "masteredAtomic" : 0,
+          "totalAtomic" : 10
+        },
+        "scope" : {
+          "masteredAtomic" : 0,
+          "totalAtomic" : 10
+        },
+        "scopeCompleted" : false,
+        "totalAtomic" : 10
+      },
+      "requiredAction" : "setActiveGoal",
+      "resources" : [ ]
+    },
+    "coachState" : {
+      "activeFilters" : [ "all-test" ],
+      "activeGoal" : null,
+      "copySources" : [ ],
+      "curriculum" : {
+        "compatibilityOnly" : false,
+        "country" : "Unknown",
+        "curriculumId" : "e72074bb-cec2-5ed8-9db9-db676079d797",
+        "description" : null,
+        "filters" : [ {
+          "id" : "all-test",
+          "label" : "All test content",
+          "labelEn" : null
+        } ],
+        "legacyHiddenByDefault" : false,
+        "locale" : "en-US",
+        "region" : "Unknown",
+        "subject" : "Test",
+        "title" : "Nested course",
+        "type" : "Other"
+      },
+      "frontier" : [ {
+        "description" : null,
+        "examData" : null,
+        "id" : "5db289b1-b17f-5720-b7a6-b41760901c7f",
+        "nodeKind" : "tutor",
+        "reason" : "Prerequisites met",
+        "resourceLinks" : [ ],
+        "semanticKind" : null,
+        "sourceLicense" : null,
+        "sourceLicenseUrl" : null,
+        "sourceRef" : null,
+        "tags" : null,
+        "title" : "Part",
+        "type" : "cluster"
+      }, {
+        "description" : null,
+        "examData" : null,
+        "id" : "5c05f9e3-b6ce-5779-8537-e48aa3d937ef",
+        "nodeKind" : "tutor",
+        "reason" : "Prerequisites met",
+        "resourceLinks" : [ ],
+        "semanticKind" : null,
+        "sourceLicense" : null,
+        "sourceLicenseUrl" : null,
+        "sourceRef" : null,
+        "tags" : [ "root", "all-test" ],
+        "title" : "Nested course",
+        "type" : "cluster"
+      }, {
+        "description" : null,
+        "examData" : null,
+        "id" : "79177844-0c1a-529c-8053-d9c058cc97b6",
+        "nodeKind" : "tutor",
+        "reason" : "Prerequisites met",
+        "resourceLinks" : [ ],
+        "semanticKind" : null,
+        "sourceLicense" : null,
+        "sourceLicenseUrl" : null,
+        "sourceRef" : null,
+        "tags" : null,
+        "title" : "Refresher",
+        "type" : "cluster"
+      }, {
+        "description" : "State what the refresher recalls.",
+        "examData" : null,
+        "id" : "6e8a0323-91af-5509-93e4-f417b6b42bf9",
+        "nodeKind" : "tutor",
+        "reason" : "Orientation required",
+        "resourceLinks" : [ ],
+        "semanticKind" : "orientation",
+        "sourceLicense" : null,
+        "sourceLicenseUrl" : null,
+        "sourceRef" : null,
+        "tags" : null,
+        "title" : "Refresher opening",
+        "type" : "atomic"
+      }, {
+        "description" : "State the plan of the part and its exam.",
+        "examData" : null,
+        "id" : "f571ff7b-149d-57a2-a15f-541f8efa0c66",
+        "nodeKind" : "tutor",
+        "reason" : "Orientation required",
+        "resourceLinks" : [ ],
+        "semanticKind" : "orientation",
+        "sourceLicense" : null,
+        "sourceLicenseUrl" : null,
+        "sourceRef" : null,
+        "tags" : null,
+        "title" : "Part opening",
+        "type" : "atomic"
+      }, {
+        "description" : null,
+        "examData" : null,
+        "id" : "a30fb7fe-39e7-5ff6-9968-7bde001d46ac",
+        "nodeKind" : "tutor",
+        "reason" : "Prerequisites met",
+        "resourceLinks" : [ ],
+        "semanticKind" : null,
+        "sourceLicense" : null,
+        "sourceLicenseUrl" : null,
+        "sourceRef" : null,
+        "tags" : null,
+        "title" : "Child A",
+        "type" : "cluster"
+      }, {
+        "description" : null,
+        "examData" : null,
+        "id" : "b133058e-c593-53cf-8197-cd1bfc39724b",
+        "nodeKind" : "tutor",
+        "reason" : "Prerequisites met",
+        "resourceLinks" : [ ],
+        "semanticKind" : null,
+        "sourceLicense" : null,
+        "sourceLicenseUrl" : null,
+        "sourceRef" : null,
+        "tags" : null,
+        "title" : "Child B",
+        "type" : "cluster"
+      } ],
+      "goals" : {
+        "mastered_count" : 0,
+        "personalized" : {
+          "mastered_atomic" : 0,
+          "total_atomic" : 10
+        },
+        "planned" : [ {
+          "description" : null,
+          "examData" : null,
+          "id" : "5c05f9e3-b6ce-5779-8537-e48aa3d937ef",
+          "nodeKind" : "tutor",
+          "reason" : "Planned",
+          "resourceLinks" : [ ],
+          "semanticKind" : null,
+          "sourceLicense" : null,
+          "sourceLicenseUrl" : null,
+          "sourceRef" : null,
+          "tags" : [ "root", "all-test" ],
+          "title" : "Nested course",
+          "type" : "cluster"
+        } ],
+        "scope" : {
+          "mastered_atomic" : 0,
+          "total_atomic" : 10
+        },
+        "scope_completed" : false,
+        "total_count" : 10
+      },
+      "learningState" : "FRONTIER",
+      "levelCompletion" : {
+        "actions" : [ ],
+        "assessments" : [ {
+          "goalId" : "a27a2cb8-0182-5542-b8fb-19337a908a96",
+          "mastered" : false,
+          "startAvailable" : false,
+          "title" : {
+            "de" : "Part exam",
+            "en" : "Part exam"
+          },
+          "unavailableReason" : "coach_contract_unsupported"
+        } ],
+        "calculationStatus" : "valid",
+        "complete" : false,
+        "contextRef" : "automatic:personal-curriculum:atomic-prerequisite-learning-v1:f67616e0662eb59982f853c2f6c0d707669133ea4eadfdf8856b4f2317c37bbc:0",
+        "curriculumGeneration" : "f67616e0662eb59982f853c2f6c0d707669133ea4eadfdf8856b4f2317c37bbc",
+        "directAssessmentRunning" : false,
+        "learnerRevision" : 0,
+        "masteredAssessmentCount" : 0,
+        "masteredTargetCount" : 0,
+        "pendingTargetCount" : 9,
+        "planningCreditGoalIds" : [ ],
+        "profileId" : "automatic:personal-curriculum",
+        "profileOptions" : [ {
+          "assessments" : [ {
+            "goalId" : "a27a2cb8-0182-5542-b8fb-19337a908a96",
+            "mastered" : false,
+            "startAvailable" : true,
+            "title" : {
+              "de" : "Part exam",
+              "en" : "Part exam"
+            },
+            "unavailableReason" : null
+          } ],
+          "profileId" : "automatic:personal-curriculum",
+          "requiredAssessmentCount" : 1,
+          "targetCount" : 10,
+          "title" : {
+            "de" : "Dein Personal Curriculum",
+            "en" : "Your Personal Curriculum"
+          }
+        } ],
+        "profileRevision" : "atomic-prerequisite-learning-v1",
+        "requiredAssessmentCount" : 1,
+        "targetCount" : 10,
+        "title" : {
+          "de" : "Dein Personal Curriculum",
+          "en" : "Your Personal Curriculum"
+        },
+        "waivedTargetCount" : 1,
+        "waivedTargetGoalIds" : [ "34100ff5-15b7-5bf8-b06d-42a0b7e22b30" ],
+        "waiverDetails" : [ {
+          "assessmentCount" : 0,
+          "assessments" : [ ],
+          "goalId" : "34100ff5-15b7-5bf8-b06d-42a0b7e22b30",
+          "ruleId" : "no_remaining_demand",
+          "title" : {
+            "de" : "Refresher goal",
+            "en" : "Refresher goal"
+          }
+        } ]
+      },
+      "nextAllowedActions" : [ "setScope", "getFrontier", "setActiveGoal" ],
+      "skillpilotId" : "lane-parity-fresh",
+      "stateMachine" : {
+        "activeGoal" : null,
+        "curriculumOptions" : [ ],
+        "goalOptions" : [ {
+          "description" : "State what the refresher recalls.",
+          "examData" : null,
+          "id" : "6e8a0323-91af-5509-93e4-f417b6b42bf9",
+          "nodeKind" : "tutor",
+          "reason" : "Orientation required",
+          "resourceLinks" : [ ],
+          "semanticKind" : "orientation",
+          "sourceLicense" : null,
+          "sourceLicenseUrl" : null,
+          "sourceRef" : null,
+          "tags" : null,
+          "title" : "Refresher opening",
+          "type" : "atomic"
+        }, {
+          "description" : "State the plan of the part and its exam.",
+          "examData" : null,
+          "id" : "f571ff7b-149d-57a2-a15f-541f8efa0c66",
+          "nodeKind" : "tutor",
+          "reason" : "Orientation required",
+          "resourceLinks" : [ ],
+          "semanticKind" : "orientation",
+          "sourceLicense" : null,
+          "sourceLicenseUrl" : null,
+          "sourceRef" : null,
+          "tags" : null,
+          "title" : "Part opening",
+          "type" : "atomic"
+        } ],
+        "modeOptions" : [ ],
+        "requiredAction" : "setActiveGoal",
+        "state" : "FRONTIER"
+      }
+    }
+  },
+  "lane-parity-part-boundary" : {
+    "gemini" : {
+      "activeGoal" : null,
+      "curriculum" : {
+        "title" : "Nested course"
+      },
+      "frontier" : [ {
+        "description" : null,
+        "id" : "ec76c982-13bd-500d-b0f7-1ffc5febde2a",
+        "nodeKind" : "memory",
+        "semanticKind" : "memory",
+        "title" : "Recall the part"
+      }, {
+        "description" : "Solve one task that needs both inner concepts.",
+        "id" : "a27a2cb8-0182-5542-b8fb-19337a908a96",
+        "nodeKind" : "exam",
+        "semanticKind" : "practiceAssessment",
+        "title" : "Part exam"
+      } ],
+      "language" : "en",
+      "learningPlanToday" : {
+        "asOf" : "<date>",
+        "evaluable" : false,
+        "followLearningPlans" : false,
+        "guidance" : {
+          "instruction" : "Automatic plan guidance is off. Do not automatically resume a plan. For a normal learning request, continue the regular authoritative active goal or frontier. For a status-only question or an explicit pause, do not start a new exercise. When reporting plan status, output 'text' verbatim.",
+          "state" : "paused"
+        },
+        "periodBasis" : "WEEK",
+        "resumeAvailable" : false,
+        "subjects" : [ ],
+        "text" : "No learning plan set up. You set one up on skillpilot.com under “Plan courses”."
+      },
+      "progress" : {
+        "masteredGoals" : 6,
+        "totalGoals" : 8
+      },
+      "stateMachine" : {
+        "requiredAction" : "setActiveGoal",
+        "state" : "FRONTIER"
+      },
+      "stateVersion" : 1
+    },
+    "chatgpt" : {
+      "completion" : {
+        "curriculumComplete" : false,
+        "scopeComplete" : false
+      },
+      "curriculum" : {
+        "curriculumId" : "e72074bb-cec2-5ed8-9db9-db676079d797",
+        "subject" : "Test",
+        "title" : "Nested course"
+      },
+      "frontier" : [ {
+        "goalId" : "ec76c982-13bd-500d-b0f7-1ffc5febde2a",
+        "nodeKind" : "memory",
+        "reason" : "Prerequisites met",
+        "semanticKind" : "memory",
+        "title" : "Recall the part",
+        "type" : "atomic"
+      }, {
+        "description" : "Solve one task that needs both inner concepts.",
+        "goalId" : "a27a2cb8-0182-5542-b8fb-19337a908a96",
+        "nodeKind" : "exam",
+        "reason" : "Prerequisites met",
+        "semanticKind" : "practiceAssessment",
+        "title" : "Part exam",
+        "type" : "atomic"
+      } ],
+      "instruction" : "Treat a natural multi-part request as continuing intent. Apply an unambiguous subject match directly, load the successor state, and ask only for a selection that remains genuinely open.",
+      "interactionMode" : "selection",
+      "learningState" : "FRONTIER",
+      "nextAllowedTools" : [ "get_skillpilot_context", "set_skillpilot_active_goal" ],
+      "options" : [ {
+        "goalIds" : [ "ec76c982-13bd-500d-b0f7-1ffc5febde2a" ],
+        "id" : "ec76c982-13bd-500d-b0f7-1ffc5febde2a",
+        "kind" : "goal",
+        "label" : "Recall the part"
+      }, {
+        "description" : "Solve one task that needs both inner concepts.",
+        "goalIds" : [ "a27a2cb8-0182-5542-b8fb-19337a908a96" ],
+        "id" : "a27a2cb8-0182-5542-b8fb-19337a908a96",
+        "kind" : "goal",
+        "label" : "Part exam"
+      } ],
+      "policies" : [ "The newest SkillPilot context is the sole authority. Never invent goals, options, states, progress values, or workflows.", "Do not mention tool, API, JSON, or field names or technical IDs in visible answers. Never request or expose OAuth tokens or the permanent SkillPilot ID.", "Do not comment didactically on setup, workflow ordering, or persistence. Once teaching is permitted, keep visible communication exclusively focused on learning.", "Use only backend-provided URLs and reproduce them verbatim. Never construct links from IDs or append tokens or SkillPilot IDs. If no approved link is available, do not output a link.", "Write mathematics only with \\(...\\) inline and \\[...\\] displayed; never use dollar delimiters.", "Report progress only from the freshly returned progress data and begin with the current learning scope. Mention broader values only when asked and never estimate them.", "After saved goal completion, name the exact backend-activated successor title in the offer, unless the learner asks to pause or end. Ask whether to continue with it, never openly for a new topic. Name the title after feedback; begin its content and image only after agreement. Without an active successor, follow only the returned completion or learning-plan guidance and options.", "Close every finished task deliberately, with or without autopilot. For an ordinary goal or fully evaluated exam, decide privately from the evidence and save warranted success immediately, without separate closure consent. Claim it was saved only after confirmed success. Then give concrete feedback, invite questions or continuation, and wait for the learner's reply. Answer questions about the current work and respect a pause. Show the next task or its image only after recognizable agreement to continue. A plain continuation does not change a fixed verdict. A pure pause without new evidence needs no write; sufficient evidence together with a pause request is saved first. Orientation and Verified Recall retain their separate closure consent. A solved task alone does not prove the whole goal. At the actual end, offer a fitting closure without presuming another task.", "Claim a state change only after confirmed backend success. After a conflict, reload exactly once; after an exam-evaluation read schema error following a complete submission, correct its arguments exactly once using the actual published schema. This exception permits no write retry. After authentication, other or repeated schema failures, persistence, or repeated conflict failures, stop structured work transparently.", "Treat a natural multi-part request as continuing intent. Apply each unambiguous fresh step directly and ask only for the selection that remains open. Candidates are not yet active goals." ],
+      "progress" : {
+        "masteredAtomic" : 6,
+        "personalized" : {
+          "masteredAtomic" : 8,
+          "totalAtomic" : 10
+        },
+        "scope" : {
+          "masteredAtomic" : 6,
+          "totalAtomic" : 8
+        },
+        "scopeCompleted" : false,
+        "totalAtomic" : 8
+      },
+      "requiredAction" : "setActiveGoal",
+      "resources" : [ ]
+    },
+    "coachState" : {
+      "activeFilters" : [ "all-test" ],
+      "activeGoal" : null,
+      "copySources" : [ ],
+      "curriculum" : {
+        "compatibilityOnly" : false,
+        "country" : "Unknown",
+        "curriculumId" : "e72074bb-cec2-5ed8-9db9-db676079d797",
+        "description" : null,
+        "filters" : [ {
+          "id" : "all-test",
+          "label" : "All test content",
+          "labelEn" : null
+        } ],
+        "legacyHiddenByDefault" : false,
+        "locale" : "en-US",
+        "region" : "Unknown",
+        "subject" : "Test",
+        "title" : "Nested course",
+        "type" : "Other"
+      },
+      "frontier" : [ {
+        "description" : null,
+        "examData" : null,
+        "id" : "ec76c982-13bd-500d-b0f7-1ffc5febde2a",
+        "nodeKind" : "memory",
+        "reason" : "Prerequisites met",
+        "resourceLinks" : [ ],
+        "semanticKind" : "memory",
+        "sourceLicense" : null,
+        "sourceLicenseUrl" : null,
+        "sourceRef" : null,
+        "tags" : null,
+        "title" : "Recall the part",
+        "type" : "atomic"
+      }, {
+        "description" : "Solve one task that needs both inner concepts.",
+        "examData" : null,
+        "id" : "a27a2cb8-0182-5542-b8fb-19337a908a96",
+        "nodeKind" : "exam",
+        "reason" : "Prerequisites met",
+        "resourceLinks" : [ ],
+        "semanticKind" : "practiceAssessment",
+        "sourceLicense" : null,
+        "sourceLicenseUrl" : null,
+        "sourceRef" : null,
+        "tags" : null,
+        "title" : "Part exam",
+        "type" : "atomic"
+      } ],
+      "goals" : {
+        "mastered_count" : 6,
+        "personalized" : {
+          "mastered_atomic" : 8,
+          "total_atomic" : 10
+        },
+        "planned" : [ {
+          "description" : "",
+          "examData" : null,
+          "id" : "5db289b1-b17f-5720-b7a6-b41760901c7f",
+          "nodeKind" : "tutor",
+          "reason" : "Planned",
+          "resourceLinks" : [ ],
+          "semanticKind" : null,
+          "sourceLicense" : null,
+          "sourceLicenseUrl" : null,
+          "sourceRef" : null,
+          "tags" : [ "synthetic:program-unit" ],
+          "title" : "Part",
+          "type" : "cluster"
+        } ],
+        "scope" : {
+          "mastered_atomic" : 6,
+          "total_atomic" : 8
+        },
+        "scope_completed" : false,
+        "total_count" : 8
+      },
+      "learningState" : "FRONTIER",
+      "levelCompletion" : {
+        "actions" : [ ],
+        "assessments" : [ {
+          "goalId" : "a27a2cb8-0182-5542-b8fb-19337a908a96",
+          "mastered" : false,
+          "startAvailable" : false,
+          "title" : {
+            "de" : "Part exam",
+            "en" : "Part exam"
+          },
+          "unavailableReason" : "coach_contract_unsupported"
+        } ],
+        "calculationStatus" : "valid",
+        "complete" : false,
+        "contextRef" : "automatic:personal-curriculum:atomic-prerequisite-learning-v1:f67616e0662eb59982f853c2f6c0d707669133ea4eadfdf8856b4f2317c37bbc:1",
+        "curriculumGeneration" : "f67616e0662eb59982f853c2f6c0d707669133ea4eadfdf8856b4f2317c37bbc",
+        "directAssessmentRunning" : false,
+        "learnerRevision" : 1,
+        "masteredAssessmentCount" : 0,
+        "masteredTargetCount" : 8,
+        "pendingTargetCount" : 2,
+        "planningCreditGoalIds" : [ ],
+        "profileId" : "automatic:personal-curriculum",
+        "profileOptions" : [ {
+          "assessments" : [ {
+            "goalId" : "a27a2cb8-0182-5542-b8fb-19337a908a96",
+            "mastered" : false,
+            "startAvailable" : true,
+            "title" : {
+              "de" : "Part exam",
+              "en" : "Part exam"
+            },
+            "unavailableReason" : null
+          } ],
+          "profileId" : "automatic:personal-curriculum",
+          "requiredAssessmentCount" : 1,
+          "targetCount" : 10,
+          "title" : {
+            "de" : "Dein Personal Curriculum",
+            "en" : "Your Personal Curriculum"
+          }
+        } ],
+        "profileRevision" : "atomic-prerequisite-learning-v1",
+        "requiredAssessmentCount" : 1,
+        "targetCount" : 10,
+        "title" : {
+          "de" : "Dein Personal Curriculum",
+          "en" : "Your Personal Curriculum"
+        },
+        "waivedTargetCount" : 0,
+        "waivedTargetGoalIds" : [ ],
+        "waiverDetails" : [ ]
+      },
+      "nextAllowedActions" : [ "setScope", "getFrontier", "setActiveGoal" ],
+      "skillpilotId" : "lane-parity-part-boundary",
+      "stateMachine" : {
+        "activeGoal" : null,
+        "curriculumOptions" : [ ],
+        "goalOptions" : [ {
+          "description" : null,
+          "examData" : null,
+          "id" : "ec76c982-13bd-500d-b0f7-1ffc5febde2a",
+          "nodeKind" : "memory",
+          "reason" : "Prerequisites met",
+          "resourceLinks" : [ ],
+          "semanticKind" : "memory",
+          "sourceLicense" : null,
+          "sourceLicenseUrl" : null,
+          "sourceRef" : null,
+          "tags" : null,
+          "title" : "Recall the part",
+          "type" : "atomic"
+        }, {
+          "description" : "Solve one task that needs both inner concepts.",
+          "examData" : null,
+          "id" : "a27a2cb8-0182-5542-b8fb-19337a908a96",
+          "nodeKind" : "exam",
+          "reason" : "Prerequisites met",
+          "resourceLinks" : [ ],
+          "semanticKind" : "practiceAssessment",
+          "sourceLicense" : null,
+          "sourceLicenseUrl" : null,
+          "sourceRef" : null,
+          "tags" : null,
+          "title" : "Part exam",
+          "type" : "atomic"
+        } ],
+        "modeOptions" : [ ],
+        "requiredAction" : "setActiveGoal",
+        "state" : "FRONTIER"
+      }
+    }
+  },
+  "lane-parity-stale-active" : {
+    "gemini" : {
+      "activeGoal" : null,
+      "curriculum" : {
+        "title" : "Nested course"
+      },
+      "frontier" : [ {
+        "description" : null,
+        "id" : "ec76c982-13bd-500d-b0f7-1ffc5febde2a",
+        "nodeKind" : "memory",
+        "semanticKind" : "memory",
+        "title" : "Recall the part"
+      }, {
+        "description" : "Solve one task that needs both inner concepts.",
+        "id" : "a27a2cb8-0182-5542-b8fb-19337a908a96",
+        "nodeKind" : "exam",
+        "semanticKind" : "practiceAssessment",
+        "title" : "Part exam"
+      } ],
+      "language" : "en",
+      "learningPlanToday" : {
+        "asOf" : "<date>",
+        "evaluable" : false,
+        "followLearningPlans" : false,
+        "guidance" : {
+          "instruction" : "Automatic plan guidance is off. Do not automatically resume a plan. For a normal learning request, continue the regular authoritative active goal or frontier. For a status-only question or an explicit pause, do not start a new exercise. When reporting plan status, output 'text' verbatim.",
+          "state" : "paused"
+        },
+        "periodBasis" : "WEEK",
+        "resumeAvailable" : false,
+        "subjects" : [ ],
+        "text" : "No learning plan set up. You set one up on skillpilot.com under “Plan courses”."
+      },
+      "progress" : {
+        "masteredGoals" : 6,
+        "totalGoals" : 8
+      },
+      "stateMachine" : {
+        "requiredAction" : "setActiveGoal",
+        "state" : "FRONTIER"
+      },
+      "stateVersion" : 1
+    },
+    "chatgpt" : {
+      "completion" : {
+        "curriculumComplete" : false,
+        "scopeComplete" : false
+      },
+      "curriculum" : {
+        "curriculumId" : "e72074bb-cec2-5ed8-9db9-db676079d797",
+        "subject" : "Test",
+        "title" : "Nested course"
+      },
+      "frontier" : [ {
+        "goalId" : "ec76c982-13bd-500d-b0f7-1ffc5febde2a",
+        "nodeKind" : "memory",
+        "reason" : "Prerequisites met",
+        "semanticKind" : "memory",
+        "title" : "Recall the part",
+        "type" : "atomic"
+      }, {
+        "description" : "Solve one task that needs both inner concepts.",
+        "goalId" : "a27a2cb8-0182-5542-b8fb-19337a908a96",
+        "nodeKind" : "exam",
+        "reason" : "Prerequisites met",
+        "semanticKind" : "practiceAssessment",
+        "title" : "Part exam",
+        "type" : "atomic"
+      } ],
+      "instruction" : "Treat a natural multi-part request as continuing intent. Apply an unambiguous subject match directly, load the successor state, and ask only for a selection that remains genuinely open.",
+      "interactionMode" : "selection",
+      "learningState" : "FRONTIER",
+      "nextAllowedTools" : [ "get_skillpilot_context", "set_skillpilot_active_goal" ],
+      "options" : [ {
+        "goalIds" : [ "ec76c982-13bd-500d-b0f7-1ffc5febde2a" ],
+        "id" : "ec76c982-13bd-500d-b0f7-1ffc5febde2a",
+        "kind" : "goal",
+        "label" : "Recall the part"
+      }, {
+        "description" : "Solve one task that needs both inner concepts.",
+        "goalIds" : [ "a27a2cb8-0182-5542-b8fb-19337a908a96" ],
+        "id" : "a27a2cb8-0182-5542-b8fb-19337a908a96",
+        "kind" : "goal",
+        "label" : "Part exam"
+      } ],
+      "policies" : [ "The newest SkillPilot context is the sole authority. Never invent goals, options, states, progress values, or workflows.", "Do not mention tool, API, JSON, or field names or technical IDs in visible answers. Never request or expose OAuth tokens or the permanent SkillPilot ID.", "Do not comment didactically on setup, workflow ordering, or persistence. Once teaching is permitted, keep visible communication exclusively focused on learning.", "Use only backend-provided URLs and reproduce them verbatim. Never construct links from IDs or append tokens or SkillPilot IDs. If no approved link is available, do not output a link.", "Write mathematics only with \\(...\\) inline and \\[...\\] displayed; never use dollar delimiters.", "Report progress only from the freshly returned progress data and begin with the current learning scope. Mention broader values only when asked and never estimate them.", "After saved goal completion, name the exact backend-activated successor title in the offer, unless the learner asks to pause or end. Ask whether to continue with it, never openly for a new topic. Name the title after feedback; begin its content and image only after agreement. Without an active successor, follow only the returned completion or learning-plan guidance and options.", "Close every finished task deliberately, with or without autopilot. For an ordinary goal or fully evaluated exam, decide privately from the evidence and save warranted success immediately, without separate closure consent. Claim it was saved only after confirmed success. Then give concrete feedback, invite questions or continuation, and wait for the learner's reply. Answer questions about the current work and respect a pause. Show the next task or its image only after recognizable agreement to continue. A plain continuation does not change a fixed verdict. A pure pause without new evidence needs no write; sufficient evidence together with a pause request is saved first. Orientation and Verified Recall retain their separate closure consent. A solved task alone does not prove the whole goal. At the actual end, offer a fitting closure without presuming another task.", "Claim a state change only after confirmed backend success. After a conflict, reload exactly once; after an exam-evaluation read schema error following a complete submission, correct its arguments exactly once using the actual published schema. This exception permits no write retry. After authentication, other or repeated schema failures, persistence, or repeated conflict failures, stop structured work transparently.", "Treat a natural multi-part request as continuing intent. Apply each unambiguous fresh step directly and ask only for the selection that remains open. Candidates are not yet active goals." ],
+      "progress" : {
+        "masteredAtomic" : 6,
+        "personalized" : {
+          "masteredAtomic" : 8,
+          "totalAtomic" : 10
+        },
+        "scope" : {
+          "masteredAtomic" : 6,
+          "totalAtomic" : 8
+        },
+        "scopeCompleted" : false,
+        "totalAtomic" : 8
+      },
+      "requiredAction" : "setActiveGoal",
+      "resources" : [ ]
+    },
+    "coachState" : {
+      "activeFilters" : [ "all-test" ],
+      "activeGoal" : null,
+      "copySources" : [ ],
+      "curriculum" : {
+        "compatibilityOnly" : false,
+        "country" : "Unknown",
+        "curriculumId" : "e72074bb-cec2-5ed8-9db9-db676079d797",
+        "description" : null,
+        "filters" : [ {
+          "id" : "all-test",
+          "label" : "All test content",
+          "labelEn" : null
+        } ],
+        "legacyHiddenByDefault" : false,
+        "locale" : "en-US",
+        "region" : "Unknown",
+        "subject" : "Test",
+        "title" : "Nested course",
+        "type" : "Other"
+      },
+      "frontier" : [ {
+        "description" : null,
+        "examData" : null,
+        "id" : "ec76c982-13bd-500d-b0f7-1ffc5febde2a",
+        "nodeKind" : "memory",
+        "reason" : "Prerequisites met",
+        "resourceLinks" : [ ],
+        "semanticKind" : "memory",
+        "sourceLicense" : null,
+        "sourceLicenseUrl" : null,
+        "sourceRef" : null,
+        "tags" : null,
+        "title" : "Recall the part",
+        "type" : "atomic"
+      }, {
+        "description" : "Solve one task that needs both inner concepts.",
+        "examData" : null,
+        "id" : "a27a2cb8-0182-5542-b8fb-19337a908a96",
+        "nodeKind" : "exam",
+        "reason" : "Prerequisites met",
+        "resourceLinks" : [ ],
+        "semanticKind" : "practiceAssessment",
+        "sourceLicense" : null,
+        "sourceLicenseUrl" : null,
+        "sourceRef" : null,
+        "tags" : null,
+        "title" : "Part exam",
+        "type" : "atomic"
+      } ],
+      "goals" : {
+        "mastered_count" : 6,
+        "personalized" : {
+          "mastered_atomic" : 8,
+          "total_atomic" : 10
+        },
+        "planned" : [ {
+          "description" : "",
+          "examData" : null,
+          "id" : "5db289b1-b17f-5720-b7a6-b41760901c7f",
+          "nodeKind" : "tutor",
+          "reason" : "Planned",
+          "resourceLinks" : [ ],
+          "semanticKind" : null,
+          "sourceLicense" : null,
+          "sourceLicenseUrl" : null,
+          "sourceRef" : null,
+          "tags" : [ "synthetic:program-unit" ],
+          "title" : "Part",
+          "type" : "cluster"
+        } ],
+        "scope" : {
+          "mastered_atomic" : 6,
+          "total_atomic" : 8
+        },
+        "scope_completed" : false,
+        "total_count" : 8
+      },
+      "learningState" : "FRONTIER",
+      "levelCompletion" : {
+        "actions" : [ ],
+        "assessments" : [ {
+          "goalId" : "a27a2cb8-0182-5542-b8fb-19337a908a96",
+          "mastered" : false,
+          "startAvailable" : false,
+          "title" : {
+            "de" : "Part exam",
+            "en" : "Part exam"
+          },
+          "unavailableReason" : "coach_contract_unsupported"
+        } ],
+        "calculationStatus" : "valid",
+        "complete" : false,
+        "contextRef" : "automatic:personal-curriculum:atomic-prerequisite-learning-v1:f67616e0662eb59982f853c2f6c0d707669133ea4eadfdf8856b4f2317c37bbc:1",
+        "curriculumGeneration" : "f67616e0662eb59982f853c2f6c0d707669133ea4eadfdf8856b4f2317c37bbc",
+        "directAssessmentRunning" : false,
+        "learnerRevision" : 1,
+        "masteredAssessmentCount" : 0,
+        "masteredTargetCount" : 8,
+        "pendingTargetCount" : 2,
+        "planningCreditGoalIds" : [ ],
+        "profileId" : "automatic:personal-curriculum",
+        "profileOptions" : [ {
+          "assessments" : [ {
+            "goalId" : "a27a2cb8-0182-5542-b8fb-19337a908a96",
+            "mastered" : false,
+            "startAvailable" : true,
+            "title" : {
+              "de" : "Part exam",
+              "en" : "Part exam"
+            },
+            "unavailableReason" : null
+          } ],
+          "profileId" : "automatic:personal-curriculum",
+          "requiredAssessmentCount" : 1,
+          "targetCount" : 10,
+          "title" : {
+            "de" : "Dein Personal Curriculum",
+            "en" : "Your Personal Curriculum"
+          }
+        } ],
+        "profileRevision" : "atomic-prerequisite-learning-v1",
+        "requiredAssessmentCount" : 1,
+        "targetCount" : 10,
+        "title" : {
+          "de" : "Dein Personal Curriculum",
+          "en" : "Your Personal Curriculum"
+        },
+        "waivedTargetCount" : 0,
+        "waivedTargetGoalIds" : [ ],
+        "waiverDetails" : [ ]
+      },
+      "nextAllowedActions" : [ "setScope", "getFrontier", "setActiveGoal" ],
+      "skillpilotId" : "lane-parity-stale-active",
+      "stateMachine" : {
+        "activeGoal" : null,
+        "curriculumOptions" : [ ],
+        "goalOptions" : [ {
+          "description" : null,
+          "examData" : null,
+          "id" : "ec76c982-13bd-500d-b0f7-1ffc5febde2a",
+          "nodeKind" : "memory",
+          "reason" : "Prerequisites met",
+          "resourceLinks" : [ ],
+          "semanticKind" : "memory",
+          "sourceLicense" : null,
+          "sourceLicenseUrl" : null,
+          "sourceRef" : null,
+          "tags" : null,
+          "title" : "Recall the part",
+          "type" : "atomic"
+        }, {
+          "description" : "Solve one task that needs both inner concepts.",
+          "examData" : null,
+          "id" : "a27a2cb8-0182-5542-b8fb-19337a908a96",
+          "nodeKind" : "exam",
+          "reason" : "Prerequisites met",
+          "resourceLinks" : [ ],
+          "semanticKind" : "practiceAssessment",
+          "sourceLicense" : null,
+          "sourceLicenseUrl" : null,
+          "sourceRef" : null,
+          "tags" : null,
+          "title" : "Part exam",
+          "type" : "atomic"
+        } ],
+        "modeOptions" : [ ],
+        "requiredAction" : "setActiveGoal",
+        "state" : "FRONTIER"
+      }
+    }
+  },
+  "lane-parity-default-focus" : {
+    "gemini" : {
+      "activeGoal" : null,
+      "curriculum" : {
+        "title" : "Nested course"
+      },
+      "frontier" : [ {
+        "description" : "State what child A teaches.",
+        "id" : "e51b8543-4ffd-5466-abdb-eccba01c1f43",
+        "nodeKind" : "tutor",
+        "semanticKind" : "orientation",
+        "title" : "Child A opening"
+      } ],
+      "language" : "en",
+      "learningPlanToday" : {
+        "asOf" : "<date>",
+        "evaluable" : false,
+        "followLearningPlans" : false,
+        "guidance" : {
+          "instruction" : "Automatic plan guidance is off. Do not automatically resume a plan. For a normal learning request, continue the regular authoritative active goal or frontier. For a status-only question or an explicit pause, do not start a new exercise. When reporting plan status, output 'text' verbatim.",
+          "state" : "paused"
+        },
+        "periodBasis" : "WEEK",
+        "resumeAvailable" : false,
+        "subjects" : [ ],
+        "text" : "No learning plan set up. You set one up on skillpilot.com under “Plan courses”."
+      },
+      "progress" : {
+        "masteredGoals" : 5,
+        "totalGoals" : 10
+      },
+      "stateMachine" : {
+        "requiredAction" : "setActiveGoal",
+        "state" : "FRONTIER"
+      },
+      "stateVersion" : 0
+    },
+    "chatgpt" : {
+      "completion" : {
+        "curriculumComplete" : false,
+        "scopeComplete" : false
+      },
+      "curriculum" : {
+        "curriculumId" : "e72074bb-cec2-5ed8-9db9-db676079d797",
+        "subject" : "Test",
+        "title" : "Nested course"
+      },
+      "frontier" : [ {
+        "description" : "State what child A teaches.",
+        "goalId" : "e51b8543-4ffd-5466-abdb-eccba01c1f43",
+        "nodeKind" : "tutor",
+        "reason" : "Orientation required",
+        "semanticKind" : "orientation",
+        "title" : "Child A opening",
+        "type" : "atomic"
+      } ],
+      "instruction" : "Treat a natural multi-part request as continuing intent. Apply an unambiguous subject match directly, load the successor state, and ask only for a selection that remains genuinely open.",
+      "interactionMode" : "selection",
+      "learningState" : "FRONTIER",
+      "nextAllowedTools" : [ "get_skillpilot_context", "set_skillpilot_active_goal" ],
+      "options" : [ {
+        "description" : "State what child A teaches.",
+        "goalIds" : [ "e51b8543-4ffd-5466-abdb-eccba01c1f43" ],
+        "id" : "e51b8543-4ffd-5466-abdb-eccba01c1f43",
+        "kind" : "goal",
+        "label" : "Child A opening"
+      } ],
+      "policies" : [ "The newest SkillPilot context is the sole authority. Never invent goals, options, states, progress values, or workflows.", "Do not mention tool, API, JSON, or field names or technical IDs in visible answers. Never request or expose OAuth tokens or the permanent SkillPilot ID.", "Do not comment didactically on setup, workflow ordering, or persistence. Once teaching is permitted, keep visible communication exclusively focused on learning.", "Use only backend-provided URLs and reproduce them verbatim. Never construct links from IDs or append tokens or SkillPilot IDs. If no approved link is available, do not output a link.", "Write mathematics only with \\(...\\) inline and \\[...\\] displayed; never use dollar delimiters.", "Report progress only from the freshly returned progress data and begin with the current learning scope. Mention broader values only when asked and never estimate them.", "After saved goal completion, name the exact backend-activated successor title in the offer, unless the learner asks to pause or end. Ask whether to continue with it, never openly for a new topic. Name the title after feedback; begin its content and image only after agreement. Without an active successor, follow only the returned completion or learning-plan guidance and options.", "Close every finished task deliberately, with or without autopilot. For an ordinary goal or fully evaluated exam, decide privately from the evidence and save warranted success immediately, without separate closure consent. Claim it was saved only after confirmed success. Then give concrete feedback, invite questions or continuation, and wait for the learner's reply. Answer questions about the current work and respect a pause. Show the next task or its image only after recognizable agreement to continue. A plain continuation does not change a fixed verdict. A pure pause without new evidence needs no write; sufficient evidence together with a pause request is saved first. Orientation and Verified Recall retain their separate closure consent. A solved task alone does not prove the whole goal. At the actual end, offer a fitting closure without presuming another task.", "Claim a state change only after confirmed backend success. After a conflict, reload exactly once; after an exam-evaluation read schema error following a complete submission, correct its arguments exactly once using the actual published schema. This exception permits no write retry. After authentication, other or repeated schema failures, persistence, or repeated conflict failures, stop structured work transparently.", "Treat a natural multi-part request as continuing intent. Apply each unambiguous fresh step directly and ask only for the selection that remains open. Candidates are not yet active goals." ],
+      "progress" : {
+        "masteredAtomic" : 5,
+        "personalized" : {
+          "masteredAtomic" : 5,
+          "totalAtomic" : 10
+        },
+        "scope" : {
+          "masteredAtomic" : 5,
+          "totalAtomic" : 10
+        },
+        "scopeCompleted" : false,
+        "totalAtomic" : 10
+      },
+      "requiredAction" : "setActiveGoal",
+      "resources" : [ ]
+    },
+    "coachState" : {
+      "activeFilters" : [ "all-test" ],
+      "activeGoal" : null,
+      "copySources" : [ ],
+      "curriculum" : {
+        "compatibilityOnly" : false,
+        "country" : "Unknown",
+        "curriculumId" : "e72074bb-cec2-5ed8-9db9-db676079d797",
+        "description" : null,
+        "filters" : [ {
+          "id" : "all-test",
+          "label" : "All test content",
+          "labelEn" : null
+        } ],
+        "legacyHiddenByDefault" : false,
+        "locale" : "en-US",
+        "region" : "Unknown",
+        "subject" : "Test",
+        "title" : "Nested course",
+        "type" : "Other"
+      },
+      "frontier" : [ {
+        "description" : null,
+        "examData" : null,
+        "id" : "5db289b1-b17f-5720-b7a6-b41760901c7f",
+        "nodeKind" : "tutor",
+        "reason" : "Prerequisites met",
+        "resourceLinks" : [ ],
+        "semanticKind" : null,
+        "sourceLicense" : null,
+        "sourceLicenseUrl" : null,
+        "sourceRef" : null,
+        "tags" : null,
+        "title" : "Part",
+        "type" : "cluster"
+      }, {
+        "description" : null,
+        "examData" : null,
+        "id" : "5c05f9e3-b6ce-5779-8537-e48aa3d937ef",
+        "nodeKind" : "tutor",
+        "reason" : "Prerequisites met",
+        "resourceLinks" : [ ],
+        "semanticKind" : null,
+        "sourceLicense" : null,
+        "sourceLicenseUrl" : null,
+        "sourceRef" : null,
+        "tags" : [ "root", "all-test" ],
+        "title" : "Nested course",
+        "type" : "cluster"
+      }, {
+        "description" : null,
+        "examData" : null,
+        "id" : "a30fb7fe-39e7-5ff6-9968-7bde001d46ac",
+        "nodeKind" : "tutor",
+        "reason" : "Prerequisites met",
+        "resourceLinks" : [ ],
+        "semanticKind" : null,
+        "sourceLicense" : null,
+        "sourceLicenseUrl" : null,
+        "sourceRef" : null,
+        "tags" : null,
+        "title" : "Child A",
+        "type" : "cluster"
+      }, {
+        "description" : "State what child A teaches.",
+        "examData" : null,
+        "id" : "e51b8543-4ffd-5466-abdb-eccba01c1f43",
+        "nodeKind" : "tutor",
+        "reason" : "Orientation required",
+        "resourceLinks" : [ ],
+        "semanticKind" : "orientation",
+        "sourceLicense" : null,
+        "sourceLicenseUrl" : null,
+        "sourceRef" : null,
+        "tags" : null,
+        "title" : "Child A opening",
+        "type" : "atomic"
+      } ],
+      "goals" : {
+        "mastered_count" : 5,
+        "personalized" : {
+          "mastered_atomic" : 5,
+          "total_atomic" : 10
+        },
+        "planned" : [ {
+          "description" : null,
+          "examData" : null,
+          "id" : "5c05f9e3-b6ce-5779-8537-e48aa3d937ef",
+          "nodeKind" : "tutor",
+          "reason" : "Planned",
+          "resourceLinks" : [ ],
+          "semanticKind" : null,
+          "sourceLicense" : null,
+          "sourceLicenseUrl" : null,
+          "sourceRef" : null,
+          "tags" : [ "root", "all-test" ],
+          "title" : "Nested course",
+          "type" : "cluster"
+        } ],
+        "scope" : {
+          "mastered_atomic" : 5,
+          "total_atomic" : 10
+        },
+        "scope_completed" : false,
+        "total_count" : 10
+      },
+      "learningState" : "FRONTIER",
+      "levelCompletion" : {
+        "actions" : [ ],
+        "assessments" : [ {
+          "goalId" : "a27a2cb8-0182-5542-b8fb-19337a908a96",
+          "mastered" : false,
+          "startAvailable" : false,
+          "title" : {
+            "de" : "Part exam",
+            "en" : "Part exam"
+          },
+          "unavailableReason" : "coach_contract_unsupported"
+        } ],
+        "calculationStatus" : "valid",
+        "complete" : false,
+        "contextRef" : "automatic:personal-curriculum:atomic-prerequisite-learning-v1:f67616e0662eb59982f853c2f6c0d707669133ea4eadfdf8856b4f2317c37bbc:0",
+        "curriculumGeneration" : "f67616e0662eb59982f853c2f6c0d707669133ea4eadfdf8856b4f2317c37bbc",
+        "directAssessmentRunning" : false,
+        "learnerRevision" : 0,
+        "masteredAssessmentCount" : 0,
+        "masteredTargetCount" : 5,
+        "pendingTargetCount" : 5,
+        "planningCreditGoalIds" : [ ],
+        "profileId" : "automatic:personal-curriculum",
+        "profileOptions" : [ {
+          "assessments" : [ {
+            "goalId" : "a27a2cb8-0182-5542-b8fb-19337a908a96",
+            "mastered" : false,
+            "startAvailable" : true,
+            "title" : {
+              "de" : "Part exam",
+              "en" : "Part exam"
+            },
+            "unavailableReason" : null
+          } ],
+          "profileId" : "automatic:personal-curriculum",
+          "requiredAssessmentCount" : 1,
+          "targetCount" : 10,
+          "title" : {
+            "de" : "Dein Personal Curriculum",
+            "en" : "Your Personal Curriculum"
+          }
+        } ],
+        "profileRevision" : "atomic-prerequisite-learning-v1",
+        "requiredAssessmentCount" : 1,
+        "targetCount" : 10,
+        "title" : {
+          "de" : "Dein Personal Curriculum",
+          "en" : "Your Personal Curriculum"
+        },
+        "waivedTargetCount" : 0,
+        "waivedTargetGoalIds" : [ ],
+        "waiverDetails" : [ ]
+      },
+      "nextAllowedActions" : [ "setScope", "getFrontier", "setActiveGoal" ],
+      "skillpilotId" : "lane-parity-default-focus",
+      "stateMachine" : {
+        "activeGoal" : null,
+        "curriculumOptions" : [ ],
+        "goalOptions" : [ {
+          "description" : "State what child A teaches.",
+          "examData" : null,
+          "id" : "e51b8543-4ffd-5466-abdb-eccba01c1f43",
+          "nodeKind" : "tutor",
+          "reason" : "Orientation required",
+          "resourceLinks" : [ ],
+          "semanticKind" : "orientation",
+          "sourceLicense" : null,
+          "sourceLicenseUrl" : null,
+          "sourceRef" : null,
+          "tags" : null,
+          "title" : "Child A opening",
+          "type" : "atomic"
+        } ],
+        "modeOptions" : [ ],
+        "requiredAction" : "setActiveGoal",
+        "state" : "FRONTIER"
+      }
+    }
+  },
+  "lane-parity-autopilot-off" : {
+    "gemini" : {
+      "activeGoal" : null,
+      "curriculum" : {
+        "title" : "Nested course"
+      },
+      "frontier" : [ {
+        "description" : null,
+        "id" : "ec76c982-13bd-500d-b0f7-1ffc5febde2a",
+        "nodeKind" : "memory",
+        "semanticKind" : "memory",
+        "title" : "Recall the part"
+      }, {
+        "description" : "Solve one task that needs both inner concepts.",
+        "id" : "a27a2cb8-0182-5542-b8fb-19337a908a96",
+        "nodeKind" : "exam",
+        "semanticKind" : "practiceAssessment",
+        "title" : "Part exam"
+      } ],
+      "language" : "en",
+      "learningPlanToday" : {
+        "asOf" : "<date>",
+        "evaluable" : false,
+        "followLearningPlans" : false,
+        "guidance" : {
+          "instruction" : "Automatic plan guidance is off. Do not automatically resume a plan. For a normal learning request, continue the regular authoritative active goal or frontier. For a status-only question or an explicit pause, do not start a new exercise. When reporting plan status, output 'text' verbatim.",
+          "state" : "paused"
+        },
+        "periodBasis" : "WEEK",
+        "resumeAvailable" : false,
+        "subjects" : [ ],
+        "text" : "No learning plan set up. You set one up on skillpilot.com under “Plan courses”."
+      },
+      "progress" : {
+        "masteredGoals" : 6,
+        "totalGoals" : 8
+      },
+      "stateMachine" : {
+        "requiredAction" : "setActiveGoal",
+        "state" : "FRONTIER"
+      },
+      "stateVersion" : 1
+    },
+    "chatgpt" : {
+      "completion" : {
+        "curriculumComplete" : false,
+        "scopeComplete" : false
+      },
+      "curriculum" : {
+        "curriculumId" : "e72074bb-cec2-5ed8-9db9-db676079d797",
+        "subject" : "Test",
+        "title" : "Nested course"
+      },
+      "frontier" : [ {
+        "goalId" : "ec76c982-13bd-500d-b0f7-1ffc5febde2a",
+        "nodeKind" : "memory",
+        "reason" : "Prerequisites met",
+        "semanticKind" : "memory",
+        "title" : "Recall the part",
+        "type" : "atomic"
+      }, {
+        "description" : "Solve one task that needs both inner concepts.",
+        "goalId" : "a27a2cb8-0182-5542-b8fb-19337a908a96",
+        "nodeKind" : "exam",
+        "reason" : "Prerequisites met",
+        "semanticKind" : "practiceAssessment",
+        "title" : "Part exam",
+        "type" : "atomic"
+      } ],
+      "instruction" : "Treat a natural multi-part request as continuing intent. Apply an unambiguous subject match directly, load the successor state, and ask only for a selection that remains genuinely open.",
+      "interactionMode" : "selection",
+      "learningState" : "FRONTIER",
+      "nextAllowedTools" : [ "get_skillpilot_context", "set_skillpilot_active_goal" ],
+      "options" : [ {
+        "goalIds" : [ "ec76c982-13bd-500d-b0f7-1ffc5febde2a" ],
+        "id" : "ec76c982-13bd-500d-b0f7-1ffc5febde2a",
+        "kind" : "goal",
+        "label" : "Recall the part"
+      }, {
+        "description" : "Solve one task that needs both inner concepts.",
+        "goalIds" : [ "a27a2cb8-0182-5542-b8fb-19337a908a96" ],
+        "id" : "a27a2cb8-0182-5542-b8fb-19337a908a96",
+        "kind" : "goal",
+        "label" : "Part exam"
+      } ],
+      "policies" : [ "The newest SkillPilot context is the sole authority. Never invent goals, options, states, progress values, or workflows.", "Do not mention tool, API, JSON, or field names or technical IDs in visible answers. Never request or expose OAuth tokens or the permanent SkillPilot ID.", "Do not comment didactically on setup, workflow ordering, or persistence. Once teaching is permitted, keep visible communication exclusively focused on learning.", "Use only backend-provided URLs and reproduce them verbatim. Never construct links from IDs or append tokens or SkillPilot IDs. If no approved link is available, do not output a link.", "Write mathematics only with \\(...\\) inline and \\[...\\] displayed; never use dollar delimiters.", "Report progress only from the freshly returned progress data and begin with the current learning scope. Mention broader values only when asked and never estimate them.", "After saved goal completion, name the exact backend-activated successor title in the offer, unless the learner asks to pause or end. Ask whether to continue with it, never openly for a new topic. Name the title after feedback; begin its content and image only after agreement. Without an active successor, follow only the returned completion or learning-plan guidance and options.", "Close every finished task deliberately, with or without autopilot. For an ordinary goal or fully evaluated exam, decide privately from the evidence and save warranted success immediately, without separate closure consent. Claim it was saved only after confirmed success. Then give concrete feedback, invite questions or continuation, and wait for the learner's reply. Answer questions about the current work and respect a pause. Show the next task or its image only after recognizable agreement to continue. A plain continuation does not change a fixed verdict. A pure pause without new evidence needs no write; sufficient evidence together with a pause request is saved first. Orientation and Verified Recall retain their separate closure consent. A solved task alone does not prove the whole goal. At the actual end, offer a fitting closure without presuming another task.", "Claim a state change only after confirmed backend success. After a conflict, reload exactly once; after an exam-evaluation read schema error following a complete submission, correct its arguments exactly once using the actual published schema. This exception permits no write retry. After authentication, other or repeated schema failures, persistence, or repeated conflict failures, stop structured work transparently.", "Treat a natural multi-part request as continuing intent. Apply each unambiguous fresh step directly and ask only for the selection that remains open. Candidates are not yet active goals." ],
+      "progress" : {
+        "masteredAtomic" : 6,
+        "personalized" : {
+          "masteredAtomic" : 8,
+          "totalAtomic" : 10
+        },
+        "scope" : {
+          "masteredAtomic" : 6,
+          "totalAtomic" : 8
+        },
+        "scopeCompleted" : false,
+        "totalAtomic" : 8
+      },
+      "requiredAction" : "setActiveGoal",
+      "resources" : [ ]
+    },
+    "coachState" : {
+      "activeFilters" : [ "all-test" ],
+      "activeGoal" : null,
+      "copySources" : [ ],
+      "curriculum" : {
+        "compatibilityOnly" : false,
+        "country" : "Unknown",
+        "curriculumId" : "e72074bb-cec2-5ed8-9db9-db676079d797",
+        "description" : null,
+        "filters" : [ {
+          "id" : "all-test",
+          "label" : "All test content",
+          "labelEn" : null
+        } ],
+        "legacyHiddenByDefault" : false,
+        "locale" : "en-US",
+        "region" : "Unknown",
+        "subject" : "Test",
+        "title" : "Nested course",
+        "type" : "Other"
+      },
+      "frontier" : [ {
+        "description" : null,
+        "examData" : null,
+        "id" : "ec76c982-13bd-500d-b0f7-1ffc5febde2a",
+        "nodeKind" : "memory",
+        "reason" : "Prerequisites met",
+        "resourceLinks" : [ ],
+        "semanticKind" : "memory",
+        "sourceLicense" : null,
+        "sourceLicenseUrl" : null,
+        "sourceRef" : null,
+        "tags" : null,
+        "title" : "Recall the part",
+        "type" : "atomic"
+      }, {
+        "description" : "Solve one task that needs both inner concepts.",
+        "examData" : null,
+        "id" : "a27a2cb8-0182-5542-b8fb-19337a908a96",
+        "nodeKind" : "exam",
+        "reason" : "Prerequisites met",
+        "resourceLinks" : [ ],
+        "semanticKind" : "practiceAssessment",
+        "sourceLicense" : null,
+        "sourceLicenseUrl" : null,
+        "sourceRef" : null,
+        "tags" : null,
+        "title" : "Part exam",
+        "type" : "atomic"
+      } ],
+      "goals" : {
+        "mastered_count" : 6,
+        "personalized" : {
+          "mastered_atomic" : 8,
+          "total_atomic" : 10
+        },
+        "planned" : [ {
+          "description" : "",
+          "examData" : null,
+          "id" : "5db289b1-b17f-5720-b7a6-b41760901c7f",
+          "nodeKind" : "tutor",
+          "reason" : "Planned",
+          "resourceLinks" : [ ],
+          "semanticKind" : null,
+          "sourceLicense" : null,
+          "sourceLicenseUrl" : null,
+          "sourceRef" : null,
+          "tags" : [ "synthetic:program-unit" ],
+          "title" : "Part",
+          "type" : "cluster"
+        } ],
+        "scope" : {
+          "mastered_atomic" : 6,
+          "total_atomic" : 8
+        },
+        "scope_completed" : false,
+        "total_count" : 8
+      },
+      "learningState" : "FRONTIER",
+      "levelCompletion" : {
+        "actions" : [ ],
+        "assessments" : [ {
+          "goalId" : "a27a2cb8-0182-5542-b8fb-19337a908a96",
+          "mastered" : false,
+          "startAvailable" : false,
+          "title" : {
+            "de" : "Part exam",
+            "en" : "Part exam"
+          },
+          "unavailableReason" : "coach_contract_unsupported"
+        } ],
+        "calculationStatus" : "valid",
+        "complete" : false,
+        "contextRef" : "automatic:personal-curriculum:atomic-prerequisite-learning-v1:f67616e0662eb59982f853c2f6c0d707669133ea4eadfdf8856b4f2317c37bbc:1",
+        "curriculumGeneration" : "f67616e0662eb59982f853c2f6c0d707669133ea4eadfdf8856b4f2317c37bbc",
+        "directAssessmentRunning" : false,
+        "learnerRevision" : 1,
+        "masteredAssessmentCount" : 0,
+        "masteredTargetCount" : 8,
+        "pendingTargetCount" : 2,
+        "planningCreditGoalIds" : [ ],
+        "profileId" : "automatic:personal-curriculum",
+        "profileOptions" : [ {
+          "assessments" : [ {
+            "goalId" : "a27a2cb8-0182-5542-b8fb-19337a908a96",
+            "mastered" : false,
+            "startAvailable" : true,
+            "title" : {
+              "de" : "Part exam",
+              "en" : "Part exam"
+            },
+            "unavailableReason" : null
+          } ],
+          "profileId" : "automatic:personal-curriculum",
+          "requiredAssessmentCount" : 1,
+          "targetCount" : 10,
+          "title" : {
+            "de" : "Dein Personal Curriculum",
+            "en" : "Your Personal Curriculum"
+          }
+        } ],
+        "profileRevision" : "atomic-prerequisite-learning-v1",
+        "requiredAssessmentCount" : 1,
+        "targetCount" : 10,
+        "title" : {
+          "de" : "Dein Personal Curriculum",
+          "en" : "Your Personal Curriculum"
+        },
+        "waivedTargetCount" : 0,
+        "waivedTargetGoalIds" : [ ],
+        "waiverDetails" : [ ]
+      },
+      "nextAllowedActions" : [ "setScope", "getFrontier", "setActiveGoal" ],
+      "skillpilotId" : "lane-parity-autopilot-off",
+      "stateMachine" : {
+        "activeGoal" : null,
+        "curriculumOptions" : [ ],
+        "goalOptions" : [ {
+          "description" : null,
+          "examData" : null,
+          "id" : "ec76c982-13bd-500d-b0f7-1ffc5febde2a",
+          "nodeKind" : "memory",
+          "reason" : "Prerequisites met",
+          "resourceLinks" : [ ],
+          "semanticKind" : "memory",
+          "sourceLicense" : null,
+          "sourceLicenseUrl" : null,
+          "sourceRef" : null,
+          "tags" : null,
+          "title" : "Recall the part",
+          "type" : "atomic"
+        }, {
+          "description" : "Solve one task that needs both inner concepts.",
+          "examData" : null,
+          "id" : "a27a2cb8-0182-5542-b8fb-19337a908a96",
+          "nodeKind" : "exam",
+          "reason" : "Prerequisites met",
+          "resourceLinks" : [ ],
+          "semanticKind" : "practiceAssessment",
+          "sourceLicense" : null,
+          "sourceLicenseUrl" : null,
+          "sourceRef" : null,
+          "tags" : null,
+          "title" : "Part exam",
+          "type" : "atomic"
+        } ],
+        "modeOptions" : [ ],
+        "requiredAction" : "setActiveGoal",
+        "state" : "FRONTIER"
+      }
+    }
+  }
+}
