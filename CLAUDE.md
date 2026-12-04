@@ -739,6 +739,7 @@ npm --prefix app run check:transitive-minimality
 npm --prefix app run validate:learning-units            # learning units in the canonical landscapes (R1, R3, R4, E2)
 npm --prefix app run report:board-order                 # board order rule on the Gymnasium maps (report, no gate)
 python3 scripts/progress_dashboard.py                   # local dashboard: tasks, measured progress, ETA (port 8770)
+python3 scripts/unit_review_report.py --view <viewId> [--section <id or label>]   # read-only review of a view's sections before a cut: official rows per goal, findings, first cut
 npm --prefix app run check:learning-unit-assessments    # unit assessments in the catalog equal their source files
 npm --prefix app run check:memory-deck-origins          # card `originGoalIds` equal the kept card-review records
 npm --prefix app run quality:memory-card-review:check:all   # card reviews, incl. the deck field against the ledgers
