@@ -11,7 +11,9 @@ import com.skillpilot.backend.connectors.claude.v1.mcp.ClaudeV1CompletionContrac
 import com.skillpilot.backend.connectors.claude.v1.mcp.ClaudeV1McpContractAdapter;
 import io.modelcontextprotocol.common.McpTransportContext;
 import io.modelcontextprotocol.spec.McpSchema;
+import com.skillpilot.backend.api.LevelCompletionResponse;
 import com.skillpilot.backend.domain.Learner;
+import com.skillpilot.backend.domain.Mastery;
 import com.skillpilot.backend.domain.PlannedGoal;
 import com.skillpilot.backend.repository.LearnerRepository;
 import com.skillpilot.backend.repository.MasteryRepository;
@@ -67,6 +69,15 @@ class AssessmentCompletionBackendBrowserIntegrationTest {
     private static final String MATH = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
     private static final String PREPARATION = "3016ec37-1c2e-47db-83f5-e767923bc97e";
     private static final String EXAM = "e98672c6-871a-5d0b-889c-5afc51040f0d";
+    /**
+     * The other two exams that demand PREPARATION in this scope: "Skalarprodukt über die orthogonale Projektion
+     * begründen" (requires it directly) and "Orthogonale Projektion als lineare Abbildung prüfen" (through
+     * PROJECTION_INTUITION). With them passed earlier, EXAM is the last obligation that demands PREPARATION.
+     */
+    private static final List<String> EARLIER_EXAMS = List.of("be48054d-48f7-54c0-8248-d0a462ad6dc9",
+            "e3c70a12-7886-51f7-8bcd-ed54865415d6");
+    /** "Orthogonale Projektionen als erste lineare Abbildungsintuition deuten": demanded only by the second earlier exam. */
+    private static final String PROJECTION_INTUITION = "ed5d869b-af4e-4b80-b34d-a2338e16ce34";
     @LocalServerPort int port;
     @Autowired LearnerRepository learners;
     @Autowired PlannedGoalRepository focus;
@@ -159,8 +170,27 @@ class AssessmentCompletionBackendBrowserIntegrationTest {
                 String.class, id, workflow.directAssessment().sessionBinding())).isEqualTo(completionContract.pendingStamp());
     }
 
+    /**
+     * The confirmed result makes a goal actually implicit, and the card explains it. Product Owner, 3 December 2026: a
+     * regular target that no exam and no deck covers must be passed itself, so before any result nothing of this real
+     * scope is without demand (before, 16 uncovered regular targets were waived from the start, and the explanation showed
+     * one of them). The learner has passed the two other exams that demand the focus preparation earlier; the exam passed
+     * through the actual MCP handlers is then the last obligation that demands it, and its pass leaves it without demand.
+     */
     @Test void failedAndSlowHttpRecoverAndConfirmedMcpResultHasAnAccessibleScopedExplanation() throws Exception {
         String id = createSyntheticLearner();
+        LevelCompletionResponse fresh = learnerService.getLearnerState(id).levelCompletion();
+        assertThat(fresh.calculationStatus()).isEqualTo("valid");
+        assertThat(fresh.waivedTargetGoalIds()).as("no target of the real scope is without demand before any result").isEmpty();
+        assertThat(fresh.waivedTargetCount()).isZero();
+        assertThat(fresh.pendingTargetCount()).isEqualTo(fresh.targetCount());
+        Learner learner = learners.findById(id).orElseThrow();
+        for (String exam : EARLIER_EXAMS) mastery.save(new Mastery(learner, exam, 1.0));
+        mastery.flush();
+        LevelCompletionResponse earlier = learnerService.getLearnerState(id).levelCompletion();
+        assertThat(earlier.waivedTargetGoalIds()).as("what the earlier results alone leave without demand")
+                .containsExactly(PROJECTION_INTUITION);
+        assertThat(earlier.masteredAssessmentCount()).isEqualTo(EARLIER_EXAMS.size());
         Path app = Path.of("../app").toAbsolutePath().normalize();
         Path evidence = app.resolve("../tmp/level-completion-backend-browser").normalize();
         Files.createDirectories(evidence);
@@ -196,7 +226,8 @@ class AssessmentCompletionBackendBrowserIntegrationTest {
                         "expectedStateVersion", current.path("stateVersion").asLong(),
                         "clientRequestId", UUID.randomUUID().toString()));
                 assertThat(saved.path("context").path("levelCompletion").path("complete").asBoolean()).isFalse();
-                assertThat(learnerService.getLearnerState(id).levelCompletion().masteredAssessmentCount()).isEqualTo(1);
+                assertThat(learnerService.getLearnerState(id).levelCompletion().masteredAssessmentCount())
+                        .isEqualTo(EARLIER_EXAMS.size() + 1);
             } finally { SecurityContextHolder.clearContext(); }
             Files.writeString(ipc.resolve("result-ready"), "confirmed");
             browser.assertSuccessful();
@@ -210,11 +241,14 @@ class AssessmentCompletionBackendBrowserIntegrationTest {
         assertThat(report.path("resultChecks").valueStream().map(JsonNode::asText).toList())
                 .contains("leave-and-return-retains-profile-and-results");
         assertThat(report.path("hostAcceptance").asBoolean()).isFalse();
-        assertThat(mastery.findByLearner_SkillpilotId(id)).singleElement().satisfies(result -> {
-            assertThat(result.getGoalKey()).isEqualTo(EXAM); assertThat(result.getValue()).isEqualTo(1.0);
-        });
+        assertThat(mastery.findByLearner_SkillpilotId(id)).extracting(Mastery::getGoalKey)
+                .containsExactlyInAnyOrder(EXAM, EARLIER_EXAMS.get(0), EARLIER_EXAMS.get(1));
+        assertThat(mastery.findByLearner_SkillpilotId(id)).allSatisfy(result -> assertThat(result.getValue()).isEqualTo(1.0));
         assertThat(learnerService.getLearnerState(id).levelCompletion().complete()).isFalse();
-        assertThat(learnerService.getLearnerState(id).levelCompletion().masteredAssessmentCount()).isEqualTo(1);
+        assertThat(learnerService.getLearnerState(id).levelCompletion().masteredAssessmentCount()).isEqualTo(EARLIER_EXAMS.size() + 1);
+        assertThat(learnerService.getLearnerState(id).levelCompletion().waivedTargetGoalIds())
+                .as("the confirmed result leaves the focus preparation without demand")
+                .containsExactlyInAnyOrder(PREPARATION, PROJECTION_INTUITION);
         assertThat(learnerService.getLearnerState(id).levelCompletion().navigationIntent()).isEqualTo("required");
         assertThat(learners.findById(id).orElseThrow().getActiveGoalId()).isNull();
         assertThat(focus.findByLearner_SkillpilotId(id)).extracting(PlannedGoal::getGoalId).containsExactly(PREPARATION);
