@@ -70,6 +70,8 @@ class ClaudeV1StrictFocusIntegrationTest {
     private static final String MATHEMATICS = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
     private static final String INTERPRET_DIAGRAMS = "0c2ddfcd-1399-41ad-aaed-4f061812602a";
     private static final String DIAGRAM_EXAM = "4f265904-c805-57c3-8b40-25a1d32c7e7f";
+    /** "Diagramme lesen": the prerequisite of "Diagramme deuten" that the exam above requires and assesses. */
+    private static final String READ_DIAGRAMS = "5e7d5ff2-b92c-4989-85bc-8d87ad7edadd";
     /** Mathematics catalog: a cluster with five places, and its first catalog parent, which rule 2 leaves without a goal. */
     private static final String PROPORTIONAL_CLUSTER = "2d055630-0655-4b23-ad2b-972fbb0d05cd";
     private static final String FUNCTION_BASICS = "5c6b7342-0f67-4b4c-894d-fd83a6df64b3";
@@ -131,6 +133,62 @@ class ClaudeV1StrictFocusIntegrationTest {
         assertThat(learnerService.getLearnerState(learnerId).goals().scope_completed()).isFalse();
         System.out.println("StrictFocus: focus " + focusGoal + ", broader choices " + choices.size() + ", chosen " + path
                 + ", then frontier " + frontierIds(context).size());
+    }
+
+    /**
+     * AutoPilot on (pull request #360: a coach read marks the goal the Cockpit read starts) in the strict focus on
+     * "Diagramme deuten": the widening and the AutoPilot choice never meet, since the widening needs a focus with nothing
+     * to start and the choice an offered goal. While the focus waits for "Diagramme lesen" outside it, the coach is led to
+     * the broader focus, nothing is marked and the Cockpit starts nothing. Once the exam on "Diagramme lesen" is passed
+     * and every other prerequisite is learned, "Diagramme deuten", which no exam covers, is offered on the exam's credit
+     * (Product Owner, 3 December 2026): the widening is gone, the coach read marks this goal and the Cockpit starts it.
+     */
+    @Test
+    void withAutopilotTheWaitingStrictFocusWidensAndTheCreditedTargetIsTheChoice() throws Exception {
+        Learner learner = createLearner();
+        learner.setAutoPilot(true);
+        learner = learners.saveAndFlush(learner);
+        plannedGoals.saveAndFlush(new PlannedGoal(learner, INTERPRET_DIAGRAMS));
+        newChat();
+
+        JsonNode waiting = context();
+        assertThat(frontierIds(waiting)).as("the strict focus has nothing to start").isEmpty();
+        assertThat(waiting.path("activeGoal").path("id").asText()).isBlank();
+        assertThat(waiting.path("stateMachine").path("requiredAction").asText()).as("the widening").isEqualTo("setScope");
+        assertThat(marked(waiting)).as("no AutoPilot choice beside the widening").isEmpty();
+        assertThat(guidanceState(waiting)).isNotEqualTo("autopilotChoice");
+        UnifiedLearnerStateResponse cockpit = learnerService.getLearnerState(learnerId);
+        assertThat(cockpit.activeGoal()).as("AutoPilot starts nothing in the waiting focus").isNull();
+        assertThat(cockpit.autopilotChoiceGoalId()).isNull();
+        assertThat(cockpit.stateMachine().requiredAction()).isEqualTo("setScope");
+        assertThat(cockpit.stateMachine().goalOptions()).as("the broader focus has choices").isNotEmpty();
+
+        // The exam credits "Diagramme lesen"; every other prerequisite of "Diagramme deuten" is learned.
+        Map<String, LearningGoal> structural = invoke(projection(learner), "structuralGoals");
+        Set<String> learned = prerequisitesOutside(INTERPRET_DIAGRAMS, Set.of(), structural);
+        assertThat(learned).contains(READ_DIAGRAMS);
+        learned.remove(READ_DIAGRAMS);
+        assertThat(learned).as("other prerequisites").isNotEmpty().noneSatisfy(id -> assertThat(
+                CompletionProfileCompiler.isAssessment(structural.get(id))
+                        || CompletionProfileCompiler.isMemory(structural.get(id))).isTrue());
+        Set<String> passed = new TreeSet<>(learned);
+        passed.add(DIAGRAM_EXAM);
+        credit(learner, passed, structural);
+
+        JsonNode offered = context();
+        assertThat(frontierIds(offered)).as("the target is offered on the credit of the exam").containsExactly(INTERPRET_DIAGRAMS);
+        assertThat(offered.path("stateMachine").path("requiredAction").asText()).isEqualTo("setActiveGoal");
+        assertThat(marked(offered)).as("the backend's choice").containsExactly(INTERPRET_DIAGRAMS);
+        assertThat(guidanceState(offered)).isEqualTo("autopilotChoice");
+        assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).as("the coach read starts nothing").isNull();
+        cockpit = learnerService.getLearnerState(learnerId);
+        assertThat(cockpit.activeGoal()).as("the Cockpit read starts the marked goal").isNotNull();
+        assertThat(cockpit.activeGoal().id()).isEqualTo(INTERPRET_DIAGRAMS);
+        assertThat(cockpit.stateMachine().requiredAction()).isNotEqualTo("setScope");
+        assertThat(masteries.findByLearner_SkillpilotId(learnerId)).extracting(Mastery::getGoalKey)
+                .as("Diagramme lesen is credited, never passed").doesNotContain(READ_DIAGRAMS);
+        System.out.println("StrictFocus AutoPilot: setScope while waiting; after the exam and " + learned.size()
+                + " other prerequisites " + INTERPRET_DIAGRAMS + " marked and started, then " + cockpit.stateMachine().requiredAction());
     }
 
     /**
@@ -566,5 +624,15 @@ class ClaudeV1StrictFocusIntegrationTest {
 
     private static List<String> frontierIds(JsonNode context) {
         return StreamSupport.stream(context.path("frontier").spliterator(), false).map(entry -> entry.path("id").asText()).toList();
+    }
+
+    /** The frontier entries the coach read marks as the backend's AutoPilot choice. */
+    private static List<String> marked(JsonNode context) {
+        return StreamSupport.stream(context.path("frontier").spliterator(), false)
+                .filter(entry -> entry.path("autopilotChoice").asBoolean(false)).map(entry -> entry.path("id").asText()).toList();
+    }
+
+    private static String guidanceState(JsonNode context) {
+        return context.path("learningPlanToday").path("guidance").path("state").asText();
     }
 }
