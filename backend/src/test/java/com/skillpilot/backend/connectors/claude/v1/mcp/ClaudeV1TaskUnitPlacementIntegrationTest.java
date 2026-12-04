@@ -77,9 +77,10 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
     private static final String HE_PHYSICS_VIEW = "de-he-gym-sekii-physics-gk";
     /** "Übungen Q2" of the Hessian Physics Grundkurs (Sek II view): its tasks move into the Q2 topics, one closes Q2. */
     private static final String EXERCISES_Q2 = "he-physics-topic-9dd7c596-a751-523c-acba-916f73e900a5";
-    /** "Mechanische Wellen" (Q2): two tasks of "Übungen Q2" move into it. */
+    /** "Mechanische Wellen" (Q2): two tasks move into its subtree, one at the parent and one at a child in the Grundkurs. */
     private static final String WAVES = "he-physics-topic-dc38c943-11f6-5f4f-945b-67e330814727";
     private static final String WAVES_TASK = "eecb0af8-a45a-51fc-8987-2acb6292ca7f";
+    private static final String WAVE_APPLICATION_TASK = "ab2b9c0f-db98-5d20-adee-e46eafe037b4";
     /** "Aufgaben zu Magnetfeldern und Induktion" under Q2: its one task moves into "Magnetisches Feld" (Q1), it is removed. */
     private static final String EMPTIED_Q2 = "physics-current-magnetic-fields-1969c687";
     private static final String EMPTIED_Q2_TASK = "e0932fef-9e1c-5c95-b00c-7589e76d0e83";
@@ -145,15 +146,24 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
                 .filter(entry -> entry.getValue().moves().stream().anyMatch(move -> walk.node().equals(move.unit())))
                 .map(Map.Entry::getKey).findFirst().orElseThrow(() -> new AssertionError("no task moves into " + walk.node()));
         TaskUnitPlacement.Result result = placements.get(viewId);
-        List<String> moved = result.moves().stream().filter(move -> walk.node().equals(move.unit()))
+        List<String> directMoves = result.moves().stream().filter(move -> walk.node().equals(move.unit()))
                 .map(TaskUnitPlacement.Placement::taskId).toList();
         // In the learner's tree the moved tasks are the unit's last children, in their order.
         List<String> children = childGoalIds(result.view(), walk.node());
-        assertThat(children.subList(children.size() - moved.size(), children.size())).isEqualTo(moved);
+        assertThat(children.subList(children.size() - directMoves.size(), children.size())).isEqualTo(directMoves);
 
         // The complete selection of the unit in a new learning plan includes them.
         String focus = "composition:" + viewId + ":structure:" + walk.node();
         Set<String> selection = new LinkedHashSet<>(learnerService.resolveLearningPlanGoalIds(learnerId, walk.subject(), List.of(focus)));
+        // The coach counts the entire focused subtree, including tasks moved to a child section.
+        List<String> moved = result.moves().stream()
+                .filter(move -> chain(result.view(), move.unit()).contains(walk.node()))
+                .map(TaskUnitPlacement.Placement::taskId).toList();
+        if (WAVES.equals(walk.node())) {
+            assertThat(directMoves).containsExactly(WAVES_TASK);
+            assertThat(childGoalIds(result.view(), "physics-q2-wave-applications")).endsWith(WAVE_APPLICATION_TASK);
+            assertThat(moved).containsExactlyInAnyOrder(WAVES_TASK, WAVE_APPLICATION_TASK);
+        }
         assertThat(selection).as("complete selection of %s", walk.node()).containsAll(moved);
 
         structural = invoke(projection, "structuralGoals");
