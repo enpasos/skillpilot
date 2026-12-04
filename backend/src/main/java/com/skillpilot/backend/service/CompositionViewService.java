@@ -197,6 +197,25 @@ public class CompositionViewService {
     }
 
     /**
+     * The direct children of a section in the learner's tree, in the tree's order, resolved like the root options: a
+     * section by its reference, a catalog subtree or goal entry by its goal. Children that are no target are left out.
+     */
+    public List<CompositionStructureResolution> findChildScopeOptions(
+            String sectionGoalId, Map<String, Map<String, Object>> learnerViews) {
+        CompositionStructureReference reference = parseStructureReference(sectionGoalId);
+        Map<String, Object> view = reference == null ? null : learnerView(reference.viewId(), learnerViews);
+        Map<String, Object> section = view == null ? null : findStructureNode(view.get("rootNodes"), reference.nodeId());
+        if (section == null) {
+            return Collections.emptyList();
+        }
+        return asNodeList(section.get("children")).stream()
+                .filter(node -> projectionRole(node, null, "child scope option") == ProjectionRole.TARGET)
+                .map(node -> resolveScopeSibling(node, reference.viewId()))
+                .filter(Objects::nonNull)
+                .toList();
+    }
+
+    /**
      * Returns the learner-facing ancestors of one current focus in a matched
      * composition view.
      *
