@@ -21,6 +21,7 @@ PUBLICATION_PROFILE_ID = source_verification.V13_CANDIDATE.profile_id
 PUBLICATION_PROFILE = ROOT / source_verification.V13_CANDIDATE.profile_path
 PUBLICATION_PROFILE_PREDECESSOR = ROOT / source_verification.V13_CANDIDATE_PREDECESSOR.profile_path
 PUBLICATION_PROFILE_20261202 = ROOT / source_verification.V13_CANDIDATE_20261202.profile_path
+PUBLICATION_PROFILE_20261203 = ROOT / source_verification.V13_CANDIDATE_20261203.profile_path
 PUBLICATION_20261202_EVIDENCE = (
     ROOT / "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-02/"
     "math-publication-evidence-candidate-20261202-v1/human-approval-lapsed.actual.json"
@@ -294,12 +295,35 @@ def publication_evidence_20261202_profile() -> dict:
     )
 
 
-def publication_evidence_profile() -> dict:
+def publication_evidence_20261203_profile() -> dict:
     return lapse_publication_profile(
         PUBLICATION_PROFILE_20261202, publication_evidence_20261202_profile(),
-        PUBLICATION_SUCCESSOR_EVIDENCE, PUBLICATION_PROFILE,
-        PUBLICATION_PROFILE_ID, "1.3.2", 3,
+        PUBLICATION_SUCCESSOR_EVIDENCE, PUBLICATION_PROFILE_20261203,
+        source_verification.V13_CANDIDATE_20261203.profile_id, "1.3.2", 3,
     )
+
+
+def publication_evidence_profile() -> dict:
+    profile = publication_evidence_20261203_profile()
+    profile["profileId"] = PUBLICATION_PROFILE_ID
+    profile["version"] = "1.3.3"
+    evidence = load(ROOT / "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-04"
+                    / "he-math-seki-h2-counterexample-AM/successions.actual.json")
+    reviews = {row["category"]: row for row in evidence["reviews"]}
+    if len(reviews) != len(evidence["reviews"]) or set(reviews) != {"A", "M"}:
+        raise ValueError("The publication profile requires distinct reviewed A and M successions")
+    for lane, category in (("semanticAtomicity", "A"), ("memoryCards", "M")):
+        binding = profile["qualitySources"][lane]
+        record = reviews[category]
+        for field in ("Config", "Review"):
+            key = field.lower() + "Path"
+            if binding[key] != record["old" + field + "Path"]:
+                raise ValueError(f"{lane} predecessor {key} differs from its reviewed succession")
+            path = record["next" + field + "Path"]
+            if "sha256:" + hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != record["next" + field + "Sha256"]:
+                raise ValueError(f"{lane} successor {key} differs from its reviewed bytes")
+            binding[key] = path
+    return profile
 
 
 def build_profile() -> dict:
@@ -458,9 +482,11 @@ def generated() -> dict[Path, bytes]:
     result[OUTPUT / "profiles" / f"{contracts.BUILD_PROFILE_ID}.profile.json"] = raw(build_profile())
     result[PUBLICATION_PROFILE_PREDECESSOR] = raw(publication_evidence_predecessor_profile())
     result[PUBLICATION_PROFILE_20261202] = raw(publication_evidence_20261202_profile())
+    result[PUBLICATION_PROFILE_20261203] = raw(publication_evidence_20261203_profile())
     result[PUBLICATION_PROFILE] = raw(publication_evidence_profile())
     result[source_verification.V13_CANDIDATE_PREDECESSOR.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_PREDECESSOR))
     result[source_verification.V13_CANDIDATE_20261202.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261202))
+    result[source_verification.V13_CANDIDATE_20261203.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261203))
     result[source_verification.V13_CANDIDATE.schema_path] = raw(source_verification.candidate_schema())
     result[OUTPUT / "profiles" / contracts.FIELD_REGISTRY_NAME] = raw(field_registry())
     result[OUTPUT / "package-redistribution-review.schema.json"] = raw(review)

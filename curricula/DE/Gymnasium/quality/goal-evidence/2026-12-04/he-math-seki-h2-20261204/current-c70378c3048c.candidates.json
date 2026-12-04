@@ -1,0 +1,256 @@
+{
+  "schemaVersion": 1,
+  "authoringContract": "positive-understanding-evidence-candidates-v1",
+  "reviewId": "he-math-seki-h2-c70378c3048c",
+  "reviewedAt": "2026-12-04T02:41:01.488845+00:00",
+  "reviewer": "independent-h2-profile",
+  "goals": [
+    {
+      "goalId": "81527aac-1abf-588d-acae-b82a86564b06",
+      "reason": "paritaet: n=2k+1 ⇒ n²=2(2k²+2k)+1; schließt genau n² gerade/n ungerade aus. intervall: Negierte offene Intervallbedingung x≤−2 oder x≥2 führt zu x²≥4, Rand enthalten.",
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "dissent": [
+        "Die priorisierte Quellenzuordnung ist offen. Dieses AI-Profil konkretisiert nur den aktuellen kanonischen Leistungskern; Geschwisteranker und Projektion werden nicht als normative Vollbelege ausgegeben.",
+        "Der bereits verworfene pauschale HE-Q4.2-Anker ist kein Vollbeleg für Kontraposition. Die gemeinsame page.applicability enthält auch HE SekI; die elementaren Fälle setzen daher weder Analysis noch formale Aussagenlogik über diesen Zielkern hinaus voraus."
+      ],
+      "profile": {
+        "archetype": "proof",
+        "expectations": [
+          {
+            "id": "kontrapositiver-beweis",
+            "essentialUnderstandingDe": "Der Beweis von ¬B⇒¬A sichert A⇒B, weil beide genau den Fall A wahr und B falsch ausschließen.",
+            "essentialUnderstandingEn": "Proving ¬B⇒¬A establishes A⇒B because both exclude exactly the case where A is true and B is false.",
+            "observablePerformanceDe": "Kennzeichnet Annahme und Ziel des kontrapositiven Beweises, führt ihn für den angegebenen Bereich allgemein und verbindet ihn ausdrücklich mit der ursprünglichen Implikation.",
+            "observablePerformanceEn": "Identifies the assumption and target of the contrapositive proof, proves it generally on the stated domain and explicitly connects it to the original implication."
+          },
+          {
+            "id": "negation-im-bereich",
+            "essentialUnderstandingDe": "Negierte Bedingungen behalten den ursprünglichen Geltungsbereich; bei Ungleichungen gehören Gleichheitsfälle gegebenenfalls zur Negation.",
+            "essentialUnderstandingEn": "Negated conditions retain the original domain; equality cases may belong to the negation of an inequality.",
+            "observablePerformanceDe": "Verwendet im Beweis die vollständige negierte Bedingung und begründet die logische Äquivalenz ohne Wechsel zur Umkehrung.",
+            "observablePerformanceEn": "Uses the complete negated condition in the proof and justifies logical equivalence without substituting the converse."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "kontrapositiver-beweis",
+            "negation-im-bereich"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "aussagestruktur",
+            "textDe": "Ganzzahlige Gerade/Ungerade-Aussage gegenüber einer reellen Intervallaussage mit negierter Doppelungleichung.",
+            "textEn": "An integer even/odd statement versus a real interval statement with a negated double inequality."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "paritaet",
+            "taskDemandDe": "Beweise für jede ganze Zahl n durch Kontraposition: Ist n² gerade, dann ist n gerade. Erläutere, warum dein Beweis die ursprüngliche Aussage beweist.",
+            "taskDemandEn": "For every integer n, prove by contraposition: if n² is even, then n is even. Explain why your proof establishes the original statement.",
+            "expectedPerformanceDe": "Für ungerades n=2k+1 mit k∈Z gilt n²=2(2k²+2k)+1, also ist n² ungerade. Damit ist ¬B⇒¬A gezeigt. Beide Implikationen schließen n² gerade bei n ungerade aus.",
+            "expectedPerformanceEn": "For odd n=2k+1 with k∈Z, n²=2(2k²+2k)+1 is odd. Thus ¬B⇒¬A is proved. Both implications exclude n² even with n odd.",
+            "understandingFocusDe": "Die Beweiskette gilt für alle ungeraden ganzen Zahlen, nicht nur für gewählte Beispiele.",
+            "understandingFocusEn": "The proof chain applies to all odd integers, not merely selected examples."
+          },
+          {
+            "id": "intervall",
+            "taskDemandDe": "Beweise für x∈R durch Kontraposition: Aus x²<4 folgt −2<x<2. Begründe die Äquivalenz und berücksichtige die Randwerte.",
+            "taskDemandEn": "For x∈R, prove by contraposition: x²<4 implies −2<x<2. Justify equivalence and account for the boundary values.",
+            "expectedPerformanceDe": "Die negierte Folgerung lautet x≤−2 oder x≥2. Dann |x|≥2 und x²≥4, also die Negation der Voraussetzung. x=±2 gehört dazu. Beide Aussagen schließen x²<4 bei x außerhalb (−2,2) aus.",
+            "expectedPerformanceEn": "The negated conclusion is x≤−2 or x≥2. Then |x|≥2 and x²≥4, the negation of the premise. x=±2 is included. Both statements exclude x²<4 with x outside (−2,2).",
+            "understandingFocusDe": "Vollständige Negation und allgemeine Ungleichungsbegründung tragen den kontrapositiven Schluss.",
+            "understandingFocusEn": "Complete negation and general inequality reasoning support the contrapositive inference."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "9ea981ed-8b78-502c-b316-01d8cb885814",
+      "reason": "aufeinanderfolgende-zahlen: Für n gerade ist erster Faktor gerade, für n ungerade zweiter; beide Fälle decken Z ab. betragsbereiche: Betragsdefinition gegeben: links −2x>4, Mitte genau 4, rechts 2x>4, Randpunkte in Mitte.",
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "dissent": [
+        "Die priorisierte Quellenzuordnung ist offen. Dieses AI-Profil konkretisiert nur den aktuellen kanonischen Leistungskern; Geschwisteranker und Projektion werden nicht als normative Vollbelege ausgegeben.",
+        "Die vorbereitete Projektion enthält auch HE SekI. Die Fälle nutzen daher elementare Teilbarkeit und Beträge statt höherstufiger Spezialbeweise."
+      ],
+      "profile": {
+        "archetype": "proof",
+        "expectations": [
+          {
+            "id": "vollstaendige-zerlegung",
+            "essentialUnderstandingDe": "Eine Fallunterscheidung beweist eine Aussage für den gesamten Geltungsbereich, wenn die gewählten Fälle ihn vollständig abdecken.",
+            "essentialUnderstandingEn": "A proof by cases establishes a statement on its entire domain when the chosen cases cover that domain completely.",
+            "observablePerformanceDe": "Benennt eine vollständige Fallzerlegung, ordnet Randwerte zu und erklärt, weshalb kein zulässiger Fall übrig bleibt.",
+            "observablePerformanceEn": "States a complete division into cases, assigns boundary values and explains why no admissible case remains."
+          },
+          {
+            "id": "beweis-in-jedem-fall",
+            "essentialUnderstandingDe": "In jedem Teilfall muss die behauptete Aussage aus dessen Annahmen allgemein folgen.",
+            "essentialUnderstandingEn": "In every case the claimed statement must follow generally from that case's assumptions.",
+            "observablePerformanceDe": "Führt für jeden Fall eine gültige Beweiskette und fasst die Teilresultate zur ursprünglichen allgemeinen Aussage zusammen.",
+            "observablePerformanceEn": "Gives a valid proof chain for each case and combines the results into the original general statement."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "vollstaendige-zerlegung",
+            "beweis-in-jedem-fall"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "fallstruktur",
+            "textDe": "Zwei Restklassen für ganze Zahlen gegenüber drei Intervallen an zwei Betragsgrenzen.",
+            "textEn": "Two parity classes of integers versus three intervals separated by two absolute-value boundaries."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "aufeinanderfolgende-zahlen",
+            "taskDemandDe": "Beweise durch vollständige Fallunterscheidung, dass n(n+1) für jedes n∈Z gerade ist.",
+            "taskDemandEn": "Prove by a complete case distinction that n(n+1) is even for every n∈Z.",
+            "expectedPerformanceDe": "Jedes n ist gerade oder ungerade. Für n=2k ist der erste Faktor gerade; für n=2k+1 ist n+1=2(k+1) gerade. In beiden Fällen ist das Produkt ein ganzzahliges Vielfaches von 2.",
+            "expectedPerformanceEn": "Every n is even or odd. For n=2k the first factor is even; for n=2k+1, n+1=2(k+1) is even. In both cases the product is an integer multiple of 2.",
+            "understandingFocusDe": "Die Paritätsfälle erschöpfen Z und tragen jeweils eine allgemeine Begründung.",
+            "understandingFocusEn": "The parity cases exhaust Z and each supports a general argument."
+          },
+          {
+            "id": "betragsbereiche",
+            "taskDemandDe": "Beweise mit vollständiger Fallunterscheidung für alle x∈R: |x−2|+|x+2|≥4. Verwende die gegebene Definition: Für u≥0 ist |u|=u, für u<0 ist |u|=−u.",
+            "taskDemandEn": "Prove by a complete case distinction for every x∈R: |x−2|+|x+2|≥4. Use the given definition: for u≥0, |u|=u, and for u<0, |u|=−u.",
+            "expectedPerformanceDe": "Die Fälle x<−2, −2≤x≤2 und x>2 decken R ab. Die Summe ist dort −2x>4, genau 4 beziehungsweise 2x>4. Die Randwerte liegen im mittleren Fall.",
+            "expectedPerformanceEn": "The cases x<−2, −2≤x≤2 and x>2 cover R. The sum is respectively −2x>4, exactly 4 and 2x>4. The boundary values belong to the middle case.",
+            "understandingFocusDe": "Die Fallgrenzen folgen aus den Beträgen; die globale Behauptung entsteht aus allen Teilbereichen.",
+            "understandingFocusEn": "The case boundaries arise from the absolute values; all subdomains together establish the global claim."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "f40fcaf7-c630-589c-9f48-6c9e69da0b9d",
+      "reason": "cubic-two-halvings: f(1)=−4, f(2)=3; m1=1,5 mit −1,625, m2=1,75 mit 0,359375; Endintervall [1,5;1,75], Mittelpunkt 1,625, maximale Abweichung 0,125. exact-hit-and-continuity: f(−3)=−15, f(−1)=3, Mittelpunkt −2 exakt null; bei 1/x fehlt Stetigkeit an 0 trotz Randvorzeichenwechsel.",
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "dissent": [],
+      "profile": {
+        "archetype": "procedure",
+        "expectations": [
+          {
+            "id": "bisection-enclosure-and-validity",
+            "essentialUnderstandingDe": "Stetigkeit und entgegengesetzte Randvorzeichen sichern mindestens eine Nullstelle im Intervall. Bei der Bisektion bleibt die Hälfte mit Vorzeichenwechsel erhalten, sodass sich die Einschließung und ihre Breite kontrolliert verkleinern.",
+            "essentialUnderstandingEn": "Continuity and opposite endpoint signs guarantee at least one zero in the interval. Bisection retains the half with a sign change, so the enclosure and its width shrink in a controlled way.",
+            "observablePerformanceDe": "Die lernende Person begründet ein zulässiges Startintervall, berechnet Mittelpunkte und Funktionsvorzeichen, wählt jeweils die richtige Hälfte und erklärt den verbleibenden Näherungsfehler anhand der Intervallbreite; eine genau getroffene Nullstelle erkennt sie als Abschluss.",
+            "observablePerformanceEn": "The learner justifies a valid initial interval, computes midpoints and function signs, selects the correct half each time and explains the remaining approximation error from the interval width; an exact zero is recognized as completion."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "bisection-enclosure-and-validity"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "bisection-enclosure-and-validity-variation",
+            "textDe": "Von zwei echten Intervallhalbierungen zum exakten Mittelpunkttreffer und zur Prüfung einer unstetigen Gegenkonfiguration wechseln.",
+            "textEn": "Move from two genuine interval halvings to an exact midpoint hit and a discontinuous contrasting configuration."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "cubic-two-halvings",
+            "taskDemandDe": "Begründe für f(x)=x³−5 das Startintervall [1;2]. Führe zwei Bisektionsschritte aus und gib anschließend eine mittige Näherung samt gesicherter maximaler Abweichung aus dem verbleibenden Intervall an.",
+            "taskDemandEn": "Justify [1,2] as a starting interval for f(x)=x³−5. Perform two bisection steps and then give the midpoint approximation with the maximum error guaranteed by the remaining interval.",
+            "expectedPerformanceDe": "f ist stetig, f(1)=−4 und f(2)=3. m1=1,5 liefert −1,625, also [1,5;2]. m2=1,75 liefert 0,359375, also [1,5;1,75]. Dessen Mittelpunkt ist 1,625; eine eingeschlossene Nullstelle liegt höchstens 0,125 davon entfernt.",
+            "expectedPerformanceEn": "f is continuous, with f(1)=−4 and f(2)=3. m1=1.5 gives −1.625, retaining [1.5,2]. m2=1.75 gives 0.359375, retaining [1.5,1.75]. The remaining midpoint is 1.625; an enclosed zero is at most 0.125 away.",
+            "understandingFocusDe": "Vorzeichenentscheidung und Intervallbreite als begründete Näherung verknüpfen.",
+            "understandingFocusEn": "Connect sign-based interval selection and interval width to a justified approximation."
+          },
+          {
+            "id": "exact-hit-and-continuity",
+            "taskDemandDe": "Prüfe f(x)=x(x−2)(x+2) auf [−3;−1] und beginne die Bisektion. Vergleiche anschließend mit h(x)=1/x auf [−1;1]: Darf ein Vorzeichenwechsel dort ebenso als Nullstelleneinschließung gelten?",
+            "taskDemandEn": "Check f(x)=x(x−2)(x+2) on [−3,−1] and begin bisection. Then compare h(x)=1/x on [−1,1]: does the sign change likewise provide a root enclosure?",
+            "expectedPerformanceDe": "Für das Polynom sind f(−3)=−15 und f(−1)=3; der Mittelpunkt −2 ist exakt eine Nullstelle, daher ist keine weitere Halbierung nötig. Bei 1/x ist 0 nicht definiert und das Intervall nicht stetig überbrückt; h hat überhaupt keine Nullstelle. Der Randvorzeichenwechsel allein genügt hier nicht.",
+            "expectedPerformanceEn": "For the polynomial, f(−3)=−15 and f(−1)=3; midpoint −2 is exactly a zero, so no further halving is needed. For 1/x, 0 is undefined and continuity does not span the interval; h has no zero at all. Endpoint signs alone are insufficient here.",
+            "understandingFocusDe": "Exakten Abschluss und die tragende Stetigkeitsvoraussetzung eigenständig erkennen.",
+            "understandingFocusEn": "Independently recognize exact completion and the essential continuity prerequisite."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "2d75fd3f-c68b-4a11-89ae-19a30fefc47a",
+      "reason": "rental-cost: 4 Euro bei t=0, 3 Euro/h konstante Steigung, Bezug zu Graph und Term. draining-tank-graph: Zeitdifferenz 4 min, Volumen −20 l, Steigung −5 l/min; je zwei Rasterintervalle, kein Einheitenkonflikt.",
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "dissent": [],
+      "profile": {
+        "archetype": "concept",
+        "expectations": [
+          {
+            "id": "slope-and-intercept-meaning",
+            "essentialUnderstandingDe": "Bei f(x)=mx+b gibt m die Änderung von y pro Einheit in x an; b ist der Wert bei x=0. Im Sachzusammenhang hat m die Einheit der Ausgabe pro Eingabeeinheit und b die Einheit der Ausgabe.",
+            "essentialUnderstandingEn": "In f(x)=mx+b, m gives the change in y per unit of x; b is the value at x=0. In context, m has output units per input unit and b has output units.",
+            "observablePerformanceDe": "Die lernende Person erklärt beide Parameter anhand von Graph und einfacher Sachsituation, deutet Vorzeichen und Größen und ordnet die passenden Einheiten zu.",
+            "observablePerformanceEn": "The learner explains both parameters using a graph and a simple contextual situation, interprets signs and magnitudes and assigns the appropriate units."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "slope-and-intercept-meaning"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "increasing-or-decreasing-context",
+            "textDe": "Von wachsenden Kosten mit Grundbetrag zu einer abnehmenden Füllmenge wechseln; Achsen und Einheiten ändern sich.",
+            "textEn": "Change from increasing costs with a fixed charge to a decreasing volume; axes and units change."
+          },
+          {
+            "id": "axis-scale",
+            "textDe": "Parameter an einem Graphen mit unterschiedlichen Zahlenabständen pro Rastereinheit deuten.",
+            "textEn": "Interpret parameters on a graph with different numerical increments per grid unit."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "rental-cost",
+            "taskDemandDe": "Ein linearer Mietpreis wird durch C(t)=4+3t für t≥0 beschrieben; t zählt Stunden und C Euro. Der zugehörige Graph ist gegeben. Erläutere am Graphen und im Kontext die Bedeutung von 4 und 3.",
+            "taskDemandEn": "A linear rental charge is described by C(t)=4+3t for t≥0, with t in hours and C in euros. The corresponding graph is supplied. Explain the meanings of 4 and 3 in the graph and context.",
+            "expectedPerformanceDe": "4 Euro ist die Grundgebühr bei t=0 und der y-Achsenabschnitt. 3 Euro pro Stunde ist die Steigung: pro weiterer Stunde steigt der Preis um 3 Euro. Die Erklärung ordnet Grundbetrag und Änderung den entsprechenden Graphenmerkmalen zu.",
+            "expectedPerformanceEn": "4 euros is the fixed charge at t=0 and the y-intercept. 3 euros per hour is the slope: each additional hour increases the cost by 3 euros. The explanation connects the fixed amount and change to the corresponding graph features.",
+            "understandingFocusDe": "Der Achsenabschnitt benennt einen Betrag, die Steigung einen Betrag pro Zeiteinheit.",
+            "understandingFocusEn": "The intercept names an amount, whereas the slope names an amount per unit of time."
+          },
+          {
+            "id": "draining-tank-graph",
+            "taskDemandDe": "Ein frischer linearer Graph zeigt den Inhalt eines sich leerenden Tanks. Die horizontale Achse zeigt t in Minuten (2 min pro Rasterintervall), die vertikale Achse V in Litern (10 l pro Rasterintervall). Die Gerade verläuft durch die Messpunkte t=0 min, V=60 l und t=4 min, V=40 l. Deute Steigung und y-Achsenabschnitt mit Einheiten und erkläre das Vorzeichen der Steigung.",
+            "taskDemandEn": "A fresh linear graph shows the volume in a draining tank. The horizontal axis gives t in minutes (2 min per grid interval); the vertical axis gives V in litres (10 L per grid interval). The line passes through the measured points t=0 min, V=60 L and t=4 min, V=40 L. Interpret the slope and y-intercept with units and explain the sign of the slope.",
+            "expectedPerformanceDe": "Der Achsenabschnitt 60 Liter ist die anfängliche Füllmenge. Die Änderung beträgt −20 Liter in 4 Minuten, also −5 Liter pro Minute; das negative Vorzeichen bedeutet Abnahme. Die unterschiedlichen Rastermaßstäbe werden in die Deutung einbezogen.",
+            "expectedPerformanceEn": "The intercept of 60 litres is the initial volume. The change is −20 litres over 4 minutes, hence −5 litres per minute; the negative sign means a decrease. The different grid scales are accounted for in the interpretation.",
+            "understandingFocusDe": "Ein abnehmender Zusammenhang und veränderte Achsenskalierung verlangen die inhaltliche Deutung beider Parameter.",
+            "understandingFocusEn": "A decreasing relationship and changed axis scales require contextual interpretation of both parameters."
+          }
+        ]
+      }
+    }
+  ]
+}
