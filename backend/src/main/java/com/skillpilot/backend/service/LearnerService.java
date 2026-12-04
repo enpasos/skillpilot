@@ -181,6 +181,8 @@ public class LearnerService {
     private final ObjectMapper objectMapper;
     private final ApplicationEventPublisher eventPublisher;
     private final TransactionTemplate transactionTemplate;
+    /** The card data of the coach's AutoPilot choice, read in its own read-only transaction (review of 4 December 2026). */
+    private final TransactionTemplate coachChoiceTransaction;
     /** Parsed decks shared by all learners of this runtime generation (issue #85). */
     private final SrsDeckCatalog deckCatalog;
     private final CompletionProfileCompiler frontierPrerequisiteCompiler = new CompletionProfileCompiler();
@@ -1792,6 +1794,10 @@ public class LearnerService {
         this.eventPublisher = eventPublisher;
         this.transactionTemplate = new TransactionTemplate(transactionManager);
         this.transactionTemplate.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
+        this.coachChoiceTransaction = new TransactionTemplate(transactionManager);
+        this.coachChoiceTransaction.setPropagationBehavior(TransactionDefinition.PROPAGATION_REQUIRES_NEW);
+        this.coachChoiceTransaction.setReadOnly(true);
+        this.coachChoiceTransaction.setTimeout(5);
     }
 
     private static final class NoOpTransactionManager implements PlatformTransactionManager {
@@ -3040,10 +3046,23 @@ public class LearnerService {
 
     private CardContext resolveCardContext(Learner learner, GoalProjection projection, String language,
             Supplier<LearnerGoalCompletion> latestCompletion) {
+        return resolveCardContext(learner, projection, language, latestCompletion, null);
+    }
+
+    /**
+     * The focus and the active goal a card context is read for. Without them ({@code null}) the context reads the
+     * learner's stored focus and active goal, as every stored card workflow does.
+     */
+    private record CardInputs(String focusId, String activeGoalId) {
+    }
+
+    private CardContext resolveCardContext(Learner learner, GoalProjection projection, String language,
+            Supplier<LearnerGoalCompletion> latestCompletion, CardInputs inputs) {
         if (learner == null || projection == null || !hasCompletedPersonalCurriculum(learner)
                 || (projection.compositionViewIds().isEmpty() && projection.declaredUnits().units().isEmpty())) return null;
-        String focusId = explicitUnitFocusId(learner, projection);
-        String activeId = resolveGoalIdInVisibleGoals(learner.getActiveGoalId(), projection.visibleGoals(), false);
+        String focusId = inputs == null ? explicitUnitFocusId(learner, projection) : inputs.focusId();
+        String activeId = resolveGoalIdInVisibleGoals(inputs == null ? learner.getActiveGoalId() : inputs.activeGoalId(),
+                projection.visibleGoals(), false);
         var focus = projectedCardUnit(focusId, projection, language);
         if (activeId == null && focus == null) {
             LearnerGoalCompletion anchor = latestCompletion.get();
@@ -3179,8 +3198,14 @@ public class LearnerService {
 
     private UnitCardBox unitCardBox(Learner learner, GoalProjection projection, String language,
             Map<String, Double> mastery, Set<String> credits, Supplier<LearnerGoalCompletion> latestCompletion) {
+        return unitCardBox(learner, projection, language, mastery, credits, latestCompletion, null);
+    }
+
+    private UnitCardBox unitCardBox(Learner learner, GoalProjection projection, String language,
+            Map<String, Double> mastery, Set<String> credits, Supplier<LearnerGoalCompletion> latestCompletion,
+            CardInputs inputs) {
         if (learner == null || projection == null || completionRouteOwnsNavigation(learner)) return null;
-        CardContext context = resolveCardContext(learner, projection, language, latestCompletion);
+        CardContext context = resolveCardContext(learner, projection, language, latestCompletion, inputs);
         if (context == null || requiredUnitOrientationGoalId(learner, projection,
                 context.section().focusId(), null, mastery, credits) != null) return null;
         SrsCardRelease release = cardRelease(projection, mastery, credits);
@@ -3225,10 +3250,10 @@ public class LearnerService {
         if (!hasCompletedPersonalCurriculum(learner)) return SrsCardStepFacts.none();
         GoalProjection projection = getGoalProjection(learner.getSelectedCurriculum(), learner.getPersonalCurriculum());
         if (activeGoalOwnsCardWork(learner, projection)) return SrsCardStepFacts.none();
-        Map<String, Double> mastery = ordinaryGoalMastery(learner);
-        Set<String> credits = unitEntryPlanningCredits(learner, projection);
         Supplier<LearnerGoalCompletion> latest = SingletonSupplier.of(() -> latestGoalCompletion(learner));
-        UnitCardBox box = unitCardBox(learner, projection, language, mastery, credits, latest);
+        ChoiceCardSnapshot snapshot = choiceCardSnapshot(learner, projection, language);
+        UnitCardBox box = snapshot != null ? snapshot.box() : unitCardBox(learner, projection, language,
+                ordinaryGoalMastery(learner), unitEntryPlanningCredits(learner, projection), latest);
         if (box == null) return SrsCardStepFacts.none();
         List<String> deckGoalIds = new ArrayList<>();
         String practiceGoalId = null;
@@ -11143,10 +11168,12 @@ public class LearnerService {
                     sequentialAutopilotAnchorGoalId,
                     goalProjection,
                     publishTransitionEvents);
-        } else if (!allowSideEffects && !followingLearningPlans && !completionOwnsNavigation) {
-            // The coach read activates nothing; it carries the goal the Cockpit read would activate here, chosen by
-            // the same function on the same frontier, so the coach can start it in chat (4 December 2026).
-            FrontierGoal choice = autopilotFrontierChoice(
+        } else if (!allowSideEffects && !followingLearningPlans && !completionOwnsNavigation
+                && CoachAutopilotChoiceRequest.current() != null) {
+            // Only the Claude coach's context read asks. It activates nothing; it carries the goal the Cockpit read would
+            // activate here, chosen by the same function on the same frontier, so the coach can start it in chat
+            // (4 December 2026). Every other read takes the base path.
+            autopilotChoiceGoalId = coachAutopilotChoice(
                     learner,
                     activeGoalId,
                     frontierAtomic,
@@ -11154,7 +11181,6 @@ public class LearnerService {
                     personalizationRequired,
                     sequentialAutopilotAnchorGoalId,
                     goalProjection);
-            autopilotChoiceGoalId = choice == null ? null : choice.id();
         }
         activeGoalMastered = activeGoalId != null && !activeGoalId.isBlank()
                 && mastery.getOrDefault(activeGoalId, 0.0) >= PLANNING_SCOPE_MASTERY_THRESHOLD;
@@ -11577,7 +11603,8 @@ public class LearnerService {
             GoalProjection projection,
             boolean publishEvent) {
         FrontierGoal nextGoal = autopilotFrontierChoice(learner, activeGoalId, frontierAtomic,
-                sequentialAutopilotSearchAtomic, personalizationRequired, sequentialAutopilotAnchorGoalId, projection);
+                sequentialAutopilotSearchAtomic, personalizationRequired, sequentialAutopilotAnchorGoalId, projection,
+                nextId -> dueDeclaredUnitCards(learner, projection, nextId));
         if (nextGoal == null) {
             return activeGoalId;
         }
@@ -11604,7 +11631,8 @@ public class LearnerService {
             List<FrontierGoal> sequentialAutopilotSearchAtomic,
             boolean personalizationRequired,
             String sequentialAutopilotAnchorGoalId,
-            GoalProjection projection) {
+            GoalProjection projection,
+            java.util.function.Predicate<String> dueUnitCards) {
         CompletionWorkflowState workflow = completionWorkflow(learner);
         if (workflow != null && "paused".equals(workflow.navigationIntent())) return null;
         if (!Boolean.TRUE.equals(learner.getAutoPilot())) {
@@ -11630,20 +11658,107 @@ public class LearnerService {
         // An active exam or deck owns the chat. Let newly released unit cards be offered at this boundary first.
         if (projection != null && !projection.declaredUnits().units().isEmpty()) {
             LearningGoal next = projection.visibleGoals().get(nextGoal.id());
-            if ((isSrsGoal(next) || isExamGoal(next)) && dueDeclaredUnitCards(learner, projection, nextGoal.id())) return null;
+            if ((isSrsGoal(next) || isExamGoal(next)) && dueUnitCards.test(nextGoal.id())) return null;
         }
         return nextGoal;
     }
 
+    /** The Cockpit's card gate: the learner's stored focus and active goal, which its read has just normalized. */
     private boolean dueDeclaredUnitCards(Learner learner, GoalProjection projection, String nextId) {
         try {
-            var box = unitCardBox(learner, projection, null, ordinaryGoalMastery(learner), unitEntryPlanningCredits(learner, projection));
-            return box != null && box.context().section().declaration() != null
-                    && box.context().section().landscapeId().equals(landscapeService.getLandscapeIdForGoal(nextId))
-                    && box.tallies().values().stream().anyMatch(tally -> tally.dueCards() > 0);
+            return dueDeclaredUnitCards(unitCardBox(learner, projection, null, ordinaryGoalMastery(learner),
+                    unitEntryPlanningCredits(learner, projection)), nextId);
         } catch (SrsStateUnavailableException unavailable) {
             return false;
         }
+    }
+
+    private boolean dueDeclaredUnitCards(UnitCardBox box, String nextId) {
+        return box != null && box.context().section().declaration() != null
+                && box.context().section().landscapeId().equals(landscapeService.getLandscapeIdForGoal(nextId))
+                && box.tallies().values().stream().anyMatch(tally -> tally.dueCards() > 0);
+    }
+
+    /**
+     * The AutoPilot choice of the Claude coach's context read (review of 4 December 2026). The card decision reads the
+     * focus and the active goal the Cockpit read has after its normalization: no active goal (the choice is made only
+     * without one, and a stale stored goal counts as cleared) and the stored focus or, without one, the default focus
+     * the Cockpit read stores (finding 2). The card data is read in its own read-only transaction, so a failing optional
+     * lookup never marks the coach's transaction for rollback; any failure of the choice yields no choice and one
+     * warning, never a failed context read (finding 5). The card box is kept for the card step of the same read.
+     */
+    private String coachAutopilotChoice(
+            Learner learner,
+            String activeGoalId,
+            List<FrontierGoal> frontierAtomic,
+            List<FrontierGoal> sequentialAutopilotSearchAtomic,
+            boolean personalizationRequired,
+            String sequentialAutopilotAnchorGoalId,
+            GoalProjection projection) {
+        CoachAutopilotChoiceRequest request = CoachAutopilotChoiceRequest.current();
+        try {
+            FrontierGoal choice = autopilotFrontierChoice(learner, activeGoalId, frontierAtomic,
+                    sequentialAutopilotSearchAtomic, personalizationRequired, sequentialAutopilotAnchorGoalId, projection,
+                    nextId -> dueDeclaredUnitCards(coachChoiceCardBox(learner, projection, request), nextId));
+            return choice == null ? null : choice.id();
+        } catch (RuntimeException failure) {
+            LOGGER.warn("AutoPilot choice of the coach read skipped: its supplementary data is unavailable ({}).",
+                    failure.toString());
+            return null;
+        }
+    }
+
+    /** The card box of the choice, read in its own read-only transaction and kept for the card step of the read. */
+    private UnitCardBox coachChoiceCardBox(Learner learner, GoalProjection projection, CoachAutopilotChoiceRequest request) {
+        ChoiceCardSnapshot snapshot = coachChoiceTransaction.execute(status -> {
+            CardInputs inputs = new CardInputs(effectiveExplicitUnitFocusId(learner, projection), null);
+            return new ChoiceCardSnapshot(learner.getSkillpilotId(), projection, inputs.focusId(),
+                    unitCardBox(learner, projection, null, ordinaryGoalMastery(learner),
+                            unitEntryPlanningCredits(learner, projection), () -> latestGoalCompletion(learner), inputs));
+        });
+        if (request != null && snapshot != null) request.cardSnapshot(snapshot);
+        return snapshot == null ? null : snapshot.box();
+    }
+
+    /** The card box the choice of this read computed, with the inputs it was computed for (no active goal, no language). */
+    private record ChoiceCardSnapshot(String skillpilotId, GoalProjection projection, String focusId, UnitCardBox box) {
+    }
+
+    /**
+     * The choice's card box when the card step of the same read has the same inputs: the same learner and projection,
+     * no active goal, the stored focus equal to the focus the choice read and a session language whose decks are the
+     * default ones. Otherwise {@code null}, and the card step reads its own box as before.
+     */
+    private ChoiceCardSnapshot choiceCardSnapshot(Learner learner, GoalProjection projection, String language) {
+        CoachAutopilotChoiceRequest request = CoachAutopilotChoiceRequest.current();
+        if (request == null || !(request.cardSnapshot() instanceof ChoiceCardSnapshot snapshot)) return null;
+        boolean english = language != null && language.trim().toLowerCase(Locale.ROOT).startsWith("en");
+        return !english && snapshot.skillpilotId().equals(learner.getSkillpilotId()) && snapshot.projection() == projection
+                && resolveGoalIdInVisibleGoals(learner.getActiveGoalId(), projection.visibleGoals(), false) == null
+                && Objects.equals(snapshot.focusId(), explicitUnitFocusId(learner, projection)) ? snapshot : null;
+    }
+
+    /**
+     * The explicit unit focus as the Cockpit read has it after its normalization: the stored focus as the frontier reads
+     * it or, with none, the default focus that read stores ({@link #unstoredDefaultFocusIds}).
+     */
+    private String effectiveExplicitUnitFocusId(Learner learner, GoalProjection projection) {
+        List<String> focus = resolveProjectedTargetFocusIds(storedFocusAsRead(learner, projection), projection);
+        if (focus.isEmpty()) focus = unstoredDefaultFocusIds(learner, projection);
+        return focus.size() == 1 && isProjectedTargetFocus(focus.getFirst(), projection) ? focus.getFirst() : null;
+    }
+
+    /**
+     * The default focus the Cockpit read stores when the learner has none ({@link #ensurePersistedDefaultProjectedFocus}:
+     * level 3 is never empty), or none while a completion route or a followed plan owns navigation. Nothing is stored.
+     */
+    private List<String> unstoredDefaultFocusIds(Learner learner, GoalProjection projection) {
+        if (learner == null || projection == null || !hasCompletedPersonalCurriculum(learner)
+                || completionRouteOwnsNavigation(learner) || followedLearningScopeIds(learner, projection, null) != null) {
+            return List.of();
+        }
+        String defaultFocusId = resolveDefaultProjectedFocusId(learner.getSelectedCurriculum(), projection);
+        return defaultFocusId == null ? List.of() : List.of(defaultFocusId);
     }
 
     private FrontierGoal chooseAutopilotFrontierGoal(
@@ -12444,13 +12559,18 @@ public class LearnerService {
                 var binding = projectedOpenings(entryProjection).stream()
                         .filter(item -> requestedGoalId.equals(item.openingId())).findFirst().orElseThrow();
                 List<PlannedGoal> existingFocus = plannedGoalRepository.findByLearner_SkillpilotId(skillpilotId);
-                List<PlannedGoal> coveringFocus = existingFocus.stream().filter(item -> computeScope(
-                        resolveProjectedTargetScopeIds(List.of(item.getGoalId()), entryProjection),
-                        entryProjection.structuralGoals(), Map.of()).contains(requestedGoalId)).toList();
+                java.util.function.Predicate<String> covers = focusId -> computeScope(
+                        resolveProjectedTargetScopeIds(List.of(focusId), entryProjection),
+                        entryProjection.structuralGoals(), Map.of()).contains(requestedGoalId);
+                List<PlannedGoal> coveringFocus = existingFocus.stream().filter(item -> covers.test(item.getGoalId())).toList();
+                // Without a stored focus the learner's focus is the default focus the Cockpit read stores, so a
+                // start in chat keeps it as the Cockpit does (review of 4 December 2026, finding 4).
+                boolean focusCovers = !coveringFocus.isEmpty()
+                        || existingFocus.isEmpty() && unstoredDefaultFocusIds(learner, entryProjection).stream().anyMatch(covers);
                 // Guided descent keeps the chosen parent, as automatic activation does: an opening the
                 // frontier offers under that focus is its next step. Direct entry into a child (an
                 // opening the guided path does not offer yet) makes the child the focus (22 Nov 2026).
-                boolean guidedDescent = !coveringFocus.isEmpty() && filterAtomicFrontier(
+                boolean guidedDescent = focusCovers && filterAtomicFrontier(
                         getUncompactedRichFrontier(skillpilotId)).stream().anyMatch(goal -> requestedGoalId.equals(goal.id()));
                 if (!guidedDescent && existingFocus.stream().noneMatch(item -> binding.focusId().equals(item.getGoalId()))) {
                     plannedGoalRepository.deleteAll(coveringFocus);

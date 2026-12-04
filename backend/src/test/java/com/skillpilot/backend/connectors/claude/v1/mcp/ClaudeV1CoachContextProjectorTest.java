@@ -769,11 +769,17 @@ class ClaudeV1CoachContextProjectorTest {
         Map<String, Object> guidance = (Map<String, Object>) daily.get("guidance");
         assertEquals("autopilotChoice", guidance.get("state"));
         assertEquals("AutoPilot is on and the backend has chosen the next goal: the frontier entry with "
-                + "autopilotChoice=true. On a normal learning start or a request to learn or continue, start it at once "
-                + "with set_skillpilot_active_goal and the current stateVersion, without presenting a list and without "
-                + "asking for confirmation. If the learner explicitly names another goal listed in frontier, select that "
-                + "one instead. A status-only question or a pause starts nothing; when reporting plan status, output "
-                + "'text' verbatim. Do not resume a plan.", guidance.get("instruction"));
+                + "autopilotChoice=true. On a normal learning start or a request to learn or continue, keep this order. "
+                + "First, with completionContract.status=pending, silently call confirm_skillpilot_completion_contract "
+                + "with its exact receiptCapability and reload get_skillpilot_coach_context. Then, when the newest "
+                + "cardStep publishes a card step, follow cardStep.instruction: call cardStep.practiceAction first, or "
+                + "with cardStep.proposeCheck=true propose the unit card check and call cardStep.checkAction only after "
+                + "the learner agrees. Then start the frontier entry with autopilotChoice=true of the newest context at "
+                + "once with set_skillpilot_active_goal and its stateVersion, without presenting a list and without "
+                + "asking for confirmation; after a card step reload get_skillpilot_coach_context first, and when the "
+                + "learner declines the card check, start it the same way. If the learner explicitly names another goal "
+                + "listed in frontier, select that one instead. A status-only question or a pause starts nothing; when "
+                + "reporting plan status, output 'text' verbatim. Do not resume a plan.", guidance.get("instruction"));
         assertEquals(false, daily.get("followLearningPlans"));
         assertEquals(false, daily.get("resumeAvailable"));
     }

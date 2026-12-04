@@ -5,6 +5,7 @@ import com.skillpilot.backend.ai.CoachGoalOffer;
 import com.skillpilot.backend.ai.ExamAttemptGuidance;
 import com.skillpilot.backend.completion.CompletionRouteChoices;
 import com.skillpilot.backend.ai.CoachStateProjection;
+import com.skillpilot.backend.service.CoachAutopilotChoiceRequest;
 import com.skillpilot.backend.ai.CoachToolFacade;
 import com.skillpilot.backend.ai.CoachUnitProjection;
 import com.skillpilot.backend.api.FrontierGoal;
@@ -102,11 +103,23 @@ public class ClaudeV1CoachContextProjector {
         this.unitProjection = new CoachUnitProjection(coachToolFacade, this::cockpitUrl);
     }
 
+    /**
+     * The context that write tools and the image render return. It carries no AutoPilot choice: that choice belongs to
+     * the context read, whose next call has it (review of 4 December 2026).
+     */
     public Map<String, Object> projectContext(String skillpilotId, long stateVersion, String language) {
-        return projectContext(skillpilotId, stateVersion, language, 1);
+        return projectStateContext(skillpilotId, stateVersion, language, 1);
     }
 
+    /**
+     * The context of get_skillpilot_coach_context: the one read that asks the backend for its AutoPilot choice
+     * ({@link CoachAutopilotChoiceRequest}).
+     */
     Map<String, Object> projectContext(String skillpilotId, long stateVersion, String language, int choicePage) {
+        return CoachAutopilotChoiceRequest.asking(() -> projectStateContext(skillpilotId, stateVersion, language, choicePage));
+    }
+
+    private Map<String, Object> projectStateContext(String skillpilotId, long stateVersion, String language, int choicePage) {
         UnifiedLearnerStateResponse rawState = coachToolFacade.getLearnerState(skillpilotId);
         UnifiedLearnerStateResponse projectedState = coachStateProjection.project(rawState, language, CoachStateProjection.ExamImages.INLINE);
         return projectContext(skillpilotId, stateVersion, language, projectedState, false, choicePage);
@@ -513,10 +526,17 @@ public class ClaudeV1CoachContextProjector {
                     + "starting a goal.";
             case "autopilotChoice" -> "AutoPilot is on and the backend has chosen the next goal: the frontier "
                     + "entry with autopilotChoice=true. On a normal learning start or a request to learn or continue, "
-                    + "start it at once with set_skillpilot_active_goal and the current stateVersion, without presenting "
-                    + "a list and without asking for confirmation. If the learner explicitly names another goal listed "
-                    + "in frontier, select that one instead. A status-only question or a pause starts nothing; when "
-                    + "reporting plan status, output 'text' verbatim. Do not resume a plan.";
+                    + "keep this order. First, with completionContract.status=pending, silently call "
+                    + "confirm_skillpilot_completion_contract with its exact receiptCapability and reload "
+                    + "get_skillpilot_coach_context. Then, when the newest cardStep publishes a card step, follow "
+                    + "cardStep.instruction: call cardStep.practiceAction first, or with cardStep.proposeCheck=true "
+                    + "propose the unit card check and call cardStep.checkAction only after the learner agrees. Then start "
+                    + "the frontier entry with autopilotChoice=true of the newest context at once with "
+                    + "set_skillpilot_active_goal and its stateVersion, without presenting a list and without asking for "
+                    + "confirmation; after a card step reload get_skillpilot_coach_context first, and when the learner "
+                    + "declines the card check, start it the same way. If the learner explicitly names another goal "
+                    + "listed in frontier, select that one instead. A status-only question or a pause starts nothing; "
+                    + "when reporting plan status, output 'text' verbatim. Do not resume a plan.";
             case "complete" -> "Acknowledge only reached period targets named in the backend text. "
                     + "When reporting plan status, output 'text' verbatim and add no numbers, totals "
                     + "or overall judgement of your own; it already states any remaining backlog and whether the "

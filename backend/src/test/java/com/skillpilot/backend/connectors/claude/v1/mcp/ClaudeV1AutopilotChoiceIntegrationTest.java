@@ -4,8 +4,6 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.skillpilot.backend.ai.CoachStateProjection;
-import com.skillpilot.backend.ai.CoachToolFacade;
 import com.skillpilot.backend.api.LearnerLearningPlanApi;
 import com.skillpilot.backend.api.LevelCompletionActionRequest;
 import com.skillpilot.backend.api.UnifiedLearnerStateResponse;
@@ -14,10 +12,8 @@ import com.skillpilot.backend.connectors.claude.v1.ClaudeV1Contract;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1TestProperties;
 import com.skillpilot.backend.connectors.claude.v1.session.ClaudeV1LearningSessionService;
 import com.skillpilot.backend.connectors.claude.v1.web.ClaudeV1CoachStartRequest;
-import com.skillpilot.backend.connectors.gemini.v1.mcp.GeminiV1CoachContextProjector;
 import com.skillpilot.backend.domain.Learner;
 import com.skillpilot.backend.domain.Mastery;
-import com.skillpilot.backend.openai.mcp.de.OpenAiDeCoachContextProjector;
 import com.skillpilot.backend.repository.LearnerRepository;
 import com.skillpilot.backend.repository.MasteryRepository;
 import com.skillpilot.backend.service.CompositionViewService;
@@ -47,7 +43,6 @@ import org.springframework.security.authentication.UsernamePasswordAuthenticatio
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.test.context.ActiveProfiles;
-import org.springframework.test.util.ReflectionTestUtils;
 import org.springframework.transaction.support.TransactionTemplate;
 
 /**
@@ -106,8 +101,7 @@ class ClaudeV1AutopilotChoiceIntegrationTest {
     @Autowired LearnerService learnerService;
     @Autowired LearnerLearningPlanService learningPlans;
     @Autowired CompositionViewService compositionViews;
-    @Autowired CoachStateProjection coachStateProjection;
-    @Autowired CoachToolFacade coachToolFacade;
+    @Autowired com.skillpilot.backend.landscape.LandscapeService landscapes;
     @Autowired TransactionTemplate transactions;
     @Autowired ObjectMapper mapper;
     private String session;
@@ -189,7 +183,6 @@ class ClaudeV1AutopilotChoiceIntegrationTest {
             assertThat(guidanceState(context)).as("AutoPilot %s", autoPilot).isEqualTo(autoPilot ? "resume" : "chooseGoal");
             assertThat(frontierIds(context)).isNotEmpty();
             assertThat(marked(context)).as("AutoPilot %s", autoPilot).isEmpty();
-            assertThat(learnerService.getCoachLearnerState(learner).autopilotChoiceGoalId()).isNull();
         }
     }
 
@@ -206,7 +199,6 @@ class ClaudeV1AutopilotChoiceIntegrationTest {
         assertThat(context.path("levelCompletion").isObject()).isTrue();
         assertThat(marked(context)).isEmpty();
         assertThat(guidanceState(context)).isNotEqualTo(GUIDANCE);
-        assertThat(learnerService.getCoachLearnerState(learner).autopilotChoiceGoalId()).isNull();
     }
 
     /**
@@ -262,40 +254,85 @@ class ClaudeV1AutopilotChoiceIntegrationTest {
     }
 
     /**
-     * The ChatGPT and Gemini lanes do not publish the choice: their context for a learner whose coach read carries one
-     * equals their context for the same state without it, and the Cockpit's JSON of the state does not name it.
+     * Review finding 2, without a stored focus row: the Linear Algebra course with every ordinary goal passed, so only
+     * its decks and exams remain and every released card is due, and no completion ledger. The Cockpit stores the default
+     * focus, the course unit, and defers the closing goal for the due cards of that unit; the coach reads the same
+     * effective focus and marks nothing.
      */
     @Test
-    void theChatGptAndGeminiLanesAndTheCockpitJsonAreUnchanged() throws Exception {
-        Scope scope = scopes().findFirst().orElseThrow();
-        String learner = createLearner(scope, true);
-        UnifiedLearnerStateResponse state = learnerService.getCoachLearnerState(learner);
-        assertThat(state.autopilotChoiceGoalId()).isNotNull();
-        UnifiedLearnerStateResponse withoutChoice = new UnifiedLearnerStateResponse(state.skillpilotId(), state.curriculum(),
-                state.frontier(), state.goals(), state.nextAllowedActions(), state.activeFilters(), state.copySources(),
-                state.learningState(), state.activeGoal(), state.stateMachine(), state.levelCompletion());
-        assertThat(withoutChoice.autopilotChoiceGoalId()).isNull();
+    void withoutAStoredFocusTheDueCardsOfTheDefaultFocusDeferTheClosingGoal() throws Exception {
+        String twin = closingLearner(LINEAR_ALGEBRA);
+        UnifiedLearnerStateResponse cockpit = learnerService.getLearnerState(twin);
+        assertThat(cockpit.activeGoal()).as("the Cockpit defers the closing goal for the due cards").isNull();
+        assertThat(learnerService.getPlannedGoals(twin)).as("the Cockpit stored the default focus").hasSize(1);
 
-        OpenAiDeCoachContextProjector openAi = new OpenAiDeCoachContextProjector(coachStateProjection, "https://skillpilot.com");
-        var plan = coachToolFacade.getPersonalizationPlan(learner);
-        String openAiWith = mapper.writeValueAsString(openAi.project(state, plan, true, "de"));
-        String openAiWithout = mapper.writeValueAsString(openAi.project(withoutChoice, plan, true, "de"));
-        assertThat(openAiWith).isEqualTo(openAiWithout).doesNotContain("autopilotChoice");
+        String coach = closingLearner(LINEAR_ALGEBRA);
+        newChat(coach);
+        JsonNode context = context();
+        assertThat(frontierIds(context)).isNotEmpty();
+        assertThat(marked(context)).as("the coach marks what the Cockpit starts: nothing").isEmpty();
+        assertThat(guidanceState(context)).isNotEqualTo(GUIDANCE);
+        assertThat(learnerService.getPlannedGoals(coach)).isEqualTo(learnerService.getPlannedGoals(twin));
+        System.out.println("AutopilotChoice default focus: frontier " + frontierIds(context).size() + ", cardStep "
+                + context.path("cardStep"));
+    }
 
-        GeminiV1CoachContextProjector gemini = new GeminiV1CoachContextProjector(coachStateProjection, coachToolFacade,
-                "https://skillpilot.com");
-        long version = learners.findById(learner).orElseThrow().getCoachStateRevision();
-        Map<String, Object> geminiWith = ReflectionTestUtils.invokeMethod(gemini, "projectContext", learner, version, "de",
-                coachStateProjection.project(state, null, CoachStateProjection.ExamImages.INLINE), false);
-        Map<String, Object> geminiWithout = ReflectionTestUtils.invokeMethod(gemini, "projectContext", learner, version, "de",
-                coachStateProjection.project(withoutChoice, null, CoachStateProjection.ExamImages.INLINE), false);
-        assertThat(mapper.writeValueAsString(geminiWith)).isEqualTo(mapper.writeValueAsString(geminiWithout))
-                .doesNotContain("autopilotChoice");
-        assertThat(mapper.writeValueAsString(gemini.projectContext(learner, version, "de")))
-                .isEqualTo(mapper.writeValueAsString(geminiWithout));
+    /**
+     * The reviewer's first input on this base: canonical Biology chosen directly (no Land, no stage), every goal but the
+     * decks passed. The default focus the Cockpit stores is the overview's Biology node, which holds no card unit, so the
+     * Cockpit starts the deck; the coach marks the same deck.
+     */
+    @Test
+    void canonicalBiologyChosenDirectlyMarksTheDeckTheCockpitStarts() throws Exception {
+        String twin = closingLearner(BIOLOGY);
+        UnifiedLearnerStateResponse cockpit = learnerService.getLearnerState(twin);
+        String coach = closingLearner(BIOLOGY);
+        newChat(coach);
+        JsonNode context = context();
+        assertThat(marked(context)).isEqualTo(cockpit.activeGoal() == null ? List.of() : List.of(cockpit.activeGoal().id()));
+        System.out.println("AutopilotChoice Biology: Cockpit starts " + (cockpit.activeGoal() == null ? null
+                : cockpit.activeGoal().id()) + ", focus " + learnerService.getPlannedGoals(twin) + ", coach marks "
+                + marked(context) + ", cardStep " + context.path("cardStep"));
+    }
 
-        assertThat(mapper.writeValueAsString(state)).doesNotContain("autopilotChoice")
-                .isEqualTo(mapper.writeValueAsString(withoutChoice));
+    /** A course or subject chosen directly, AutoPilot on, every goal of its projection passed except decks and exams. */
+    private String closingLearner(String landscapeId) {
+        String id = "autopilot-choice-closing-" + UUID.randomUUID();
+        Learner learner = new Learner();
+        learner.setSkillpilotId(id);
+        learner.setAutoPilot(true);
+        learner.setStrictMode(true);
+        learner.setLearningStrategy("SEQUENTIAL");
+        learner.setSelectedCurriculum(landscapeId);
+        try {
+            learner.setPersonalCurriculum(mapper.writeValueAsString(Map.of(landscapeId, Map.of("selected", true),
+                    "__skillpilotPersonalizationFlow", Map.of("rootLandscapeId", landscapeId,
+                            "completedOptionIds", List.of(), "migrationCompleted", true))));
+        } catch (Exception impossible) {
+            throw new IllegalStateException(impossible);
+        }
+        learners.saveAndFlush(learner);
+        pass(id, landscapes.getById(landscapeId).getGoals().stream()
+                .filter(goal -> "atomic".equals(goal.getType()) && !closing(goal)).map(goal -> goal.getId()).toList());
+        for (int round = 0; round < 40; round++) {
+            List<String> open = atomicFrontier(id).stream().filter(goalId -> !closing(landscapes.getGoalDefinition(goalId))).toList();
+            if (open.isEmpty()) break;
+            pass(id, open);
+        }
+        assertThat(atomicFrontier(id)).as("only decks and exams remain").isNotEmpty()
+                .allSatisfy(goalId -> assertThat(closing(landscapes.getGoalDefinition(goalId))).isTrue());
+        return id;
+    }
+
+    private List<String> atomicFrontier(String learnerId) {
+        return learnerService.getCoachLearnerState(learnerId).frontier().stream()
+                .filter(goal -> "atomic".equals(goal.type())).map(goal -> goal.id()).toList();
+    }
+
+    /** A deck goal or an exam: the goals whose start waits for due unit cards. */
+    private static boolean closing(com.skillpilot.backend.landscape.LearningGoal goal) {
+        return goal != null && (goal.getExtendedData() != null && goal.getExtendedData().get("vocabularySource") != null
+                || "exam".equalsIgnoreCase(goal.getNodeKind()) || goal.getExamData() != null);
     }
 
     private String createLearner(Scope scope, boolean autoPilot) throws Exception {
