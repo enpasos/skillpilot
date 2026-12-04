@@ -208,6 +208,23 @@ targets (61,216, exactly the pending ones in 1,069 of the 1,073 rows), the 84
 goals outside the demand and the four rows with 10 or 11 covered targets
 pending are unchanged.
 
+**After package H2 (pull request #359, Hessian lower-stage Mathematics
+prerequisites)** the harness counts 200,745 regular targets, none waived,
+and 61,181 uncovered ones, exactly the pending ones in the same 1,069 of the
+1,073 rows. The 21 goals that leave Hesse's two lower-stage views (G8 10,
+G9 21) were all uncovered: there 58 and 55 regular targets are uncovered
+instead of 68 and 76. Bavaria's catalog without a course (Sek II and
+cross-stage) loses two uncovered targets that the catalog no longer applies
+there (`09e85220`, `e2d56885`). The changed prerequisites move coverage in
+two catalogs: in Bremen `7dea79d2` is now covered, in Schleswig-Holstein
+`08259bad` and `2e40a879` are now uncovered, each in its Sek II and
+cross-stage rows. Preparations with a learning place that carry demand are
+22,339 instead of 22,302: the lower-stage views of Hesse, Rhineland-Palatinate
+and Baden-Württemberg and two Bavarian Leistungskurs views place fewer, and
+in the upper-stage views the new prerequisites bring placed preparations
+into the learning basis. The 84 goals outside the demand, the four rows with
+10 or 11 covered targets pending and the four recorded walks are unchanged.
+
 ## Product decision of 3 December 2026: every section of a view is a learning unit
 
 On **3 December 2026** the Product Owner ordered the conversion to learning
