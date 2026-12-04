@@ -200,6 +200,11 @@ tasks.test {
         "../curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json"
     )).withPropertyName("canonicalMathExamEvaluation")
         .withPathSensitivity(PathSensitivity.RELATIVE)
+    // The canonical deck coverage test reads the authored catalogs and decks directly.
+    inputs.files(
+        fileTree("../curricula/DE/Gymnasium/canonical") { include("*.json") },
+        fileTree("../curricula/DE/Gymnasium/memory-decks") { include("*.json") }
+    ).withPathSensitivity(PathSensitivity.RELATIVE)
     // The suite runs 22 @SpringBootTest classes whose distinct property sets each pin their own
     // cached Spring context in this one JVM. 1536m stopped being enough when the Claude v1
     // connector added ten of them, and the executor died with "Java heap space" rather than a
