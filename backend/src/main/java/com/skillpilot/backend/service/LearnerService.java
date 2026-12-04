@@ -11069,8 +11069,9 @@ public class LearnerService {
 
         List<FrontierGoal> scopeExpansionOptions = Collections.emptyList();
         if (curriculumId != null && !completionOwnsNavigation && !personalizationRequired && activeGoal == null
-                && !exactFollowedScope
-                && scopeCompleted && !plannedScopeIds.isEmpty()) {
+                && !exactFollowedScope && !plannedScopeIds.isEmpty()
+                && (scopeCompleted || frontierAtomic.isEmpty()
+                        && strictFocusWaitsOutside(learner, goalProjection, focusTargetAtoms, mastery, ordinaryWaivers))) {
             scopeExpansionOptions = buildBroaderFocusOptions(
                     goalProjection,
                     plannedIds,
@@ -11817,6 +11818,41 @@ public class LearnerService {
             return false;
         }
         return goal.tags().stream().anyMatch(tag -> "memorization".equals(tag) || tag.startsWith("srs-deck:"));
+    }
+
+    /**
+     * A strict focus with nothing to start whose open work waits for a prerequisite outside it: an open target of
+     * the focus requires, directly or transitively, an open goal of the Personal Curriculum that lies outside the
+     * focus. The learner then gets the broader-focus choices, as after a completed focus, and the focus stays
+     * incomplete. Waived goals count as done on both sides, as in the frontier.
+     */
+    private boolean strictFocusWaitsOutside(Learner learner, GoalProjection projection, Set<String> focusAtoms,
+            Map<String, Double> mastery, Set<String> waived) {
+        if (!Boolean.TRUE.equals(learner.getStrictMode()) || projection == null || waived == null || focusAtoms.isEmpty()) {
+            return false;
+        }
+        CompletionProfileCompiler.PrerequisiteTopology topology;
+        try {
+            topology = frontierPrerequisiteCompiler.normalizePrerequisites(prerequisiteGraph(learner, projection));
+        } catch (CompletionCompilationException invalid) {
+            return false;
+        }
+        java.util.function.Predicate<String> open = id -> !waived.contains(id)
+                && mastery.getOrDefault(id, 0.0) < PLANNING_SCOPE_MASTERY_THRESHOLD;
+        for (String id : focusAtoms) {
+            if (!open.test(id) || !isAtomicGoal(projection.visibleGoals().get(id))) continue;
+            Set<String> prerequisites;
+            try {
+                prerequisites = topology.transitivePrerequisites(id);
+            } catch (CompletionCompilationException unknown) {
+                continue;
+            }
+            for (String prerequisite : prerequisites) {
+                if (!focusAtoms.contains(prerequisite) && projection.targetGoalIds().contains(prerequisite)
+                        && open.test(prerequisite)) return true;
+            }
+        }
+        return false;
     }
 
     /**
