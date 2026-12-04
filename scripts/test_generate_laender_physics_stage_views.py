@@ -21,6 +21,7 @@ V1_PLACEMENTS = QUALITY_LEARNING_UNITS / "physics-planar-vector-acquisition-2026
 # Successor of V1 for the Hessian pilot E.1 to E.3 (1 December 2026): current view bytes, added unit goals, moves.
 HE_P1_PLACEMENTS = QUALITY_LEARNING_UNITS / "physics-he-e1-e3-units-20261201-v1/integration/reference-place-successor.actual.json"
 H1_PLACEMENTS = QUALITY_LEARNING_UNITS / "physics-he-h1-task-places-20261203-v1/reference-place-successor.actual.json"
+H2_PLACEMENTS = QUALITY_LEARNING_UNITS / "physics-he-h2-math-preparation-20261204-v1/reference-place-successor.actual.json"
 V1_VECTOR_GOALS = {
     "06194412-59dc-5768-96e0-71ca206b473c",
     "bffb05f4-9887-54d8-99f0-5ec670e8e04c",
@@ -57,6 +58,61 @@ def ordered_reference_places(view):
             else:
                 yield {"path": trail, "reference": node}
     return list(visit(view["rootNodes"]))
+
+
+@functools.cache
+def h2_prior_view_bytes():
+    """Replay exact H2 line deltas to preserve historic H1/P1 source byte pins."""
+    receipt = json.loads(H2_PLACEMENTS.read_text())
+    assert receipt["predecessorPath"] == str(H1_PLACEMENTS.relative_to(authoring.ROOT))
+    assert receipt["predecessorSha256"] == hashlib.sha256(H1_PLACEMENTS.read_bytes()).hexdigest()
+    prior = {row["path"]: row["currentSourceSha256"]
+             for row in json.loads(HE_P1_PLACEMENTS.read_text())["views"]}
+    prior.update({row["path"]: row["currentSha256"] for row in json.loads(H1_PLACEMENTS.read_text())["views"]})
+    unchanged = {"de-bw-gk.view.json", "de-bw-seki.view.json", "de-bw-sekii-gk.view.json", "de-de-gym-seki-physics.view.json",
+                 "de-he-seki-g8.view.json", "de-he-seki-g9.view.json"}
+    expected = {str(path.relative_to(authoring.ROOT)) for path in authoring.DIRECTORY.glob("*.view.json") if path.name not in unchanged}
+    assert len(receipt["views"]) == len(expected) == 84
+    assert {row["path"] for row in receipt["views"]} == expected
+    reconstructed = {}
+    marked = unmarked = 0
+    def encode(ref):
+        return json.dumps(ref, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+    for row in receipt["views"]:
+        path = row["path"]
+        raw = (authoring.ROOT / path).read_bytes()
+        assert hashlib.sha256(raw).hexdigest() == row["currentSha256"], path
+        assert row["previousSha256"] == prior[path], path
+        lines = raw.decode().splitlines(keepends=True)
+        for hunk in reversed(row["reverseLineHunks"]):
+            start, length = hunk["newStart"], len(hunk["newLines"])
+            assert lines[start:start+length] == hunk["newLines"], path
+            lines[start:start+length] = hunk["oldLines"]
+        old_raw = "".join(lines).encode()
+        assert hashlib.sha256(old_raw).hexdigest() == row["previousSha256"], path
+        before, after = map(json.loads, (old_raw, raw))
+        assert before["viewId"] == after["viewId"] == row["viewId"]
+        assert before["scope"] == after["scope"], path
+        assert row["removedExactReferences"] == []
+        for item in row["addedExactReferences"]:
+            reference = item["reference"]
+            expected_ref = {"kind": "goalEntry", "goalId": "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d", "projectionRole": "prerequisiteOnly"}
+            if reference.get("acquisitionPlacement") is True:
+                expected_ref["acquisitionPlacement"] = True
+                marked += 1
+            else:
+                unmarked += 1
+            assert reference == expected_ref, path
+        a, b = map(ordered_reference_places, (before, after))
+        old_refs, new_refs = map(lambda refs: collections.Counter(map(encode, refs)), (a, b))
+        assert new_refs - old_refs == collections.Counter(map(encode, row["addedExactReferences"])), path
+        assert not old_refs - new_refs, path
+        regular = lambda refs: [ref for ref in refs if ref["reference"].get("projectionRole") != "prerequisiteOnly"]
+        assert regular(a) == regular(b), path
+        assert authoring.graph.role_atoms(before) == authoring.graph.role_atoms(after), path
+        reconstructed[path] = old_raw
+    assert (marked, unmarked) == (70, 90)
+    return reconstructed
 
 
 REVIEWED_LOWER_ASSESSMENTS = {
@@ -568,6 +624,9 @@ class PhysicsStageAuthoring(unittest.TestCase):
                     self.assertEqual(len(references), current["afterReferenceCount"])
                     self.assertEqual(digest, current["afterOrderedReferencePlacesSha256"])
 
+    def test_h2_exact_math_preparation_place_successor(self):
+        self.assertEqual(len(h2_prior_view_bytes()), 84)
+
     def test_h1_exact_task_place_successor(self):
         receipt = json.loads(H1_PLACEMENTS.read_text())
         self.assertEqual(receipt["predecessorPath"], str(HE_P1_PLACEMENTS.relative_to(authoring.ROOT)))
@@ -582,7 +641,7 @@ class PhysicsStageAuthoring(unittest.TestCase):
         self.assertEqual(len(expected_paths), 2)
         for row in receipt["views"]:
             with self.subTest(view=row["viewId"]):
-                raw = (authoring.ROOT / row["path"]).read_bytes()
+                raw = h2_prior_view_bytes().get(row["path"], (authoring.ROOT / row["path"]).read_bytes())
                 old = frozen[row["path"]].encode()
                 self.assertEqual(hashlib.sha256(old).hexdigest(), row["previousSha256"])
                 self.assertEqual(row["previousSha256"], prior[row["path"]]["currentSourceSha256"])
@@ -616,7 +675,8 @@ class PhysicsStageAuthoring(unittest.TestCase):
                     self.assertEqual(pair_refs[0]["path"][-1], authoring.graph.H1_ELECTRIC_FIELD)
                     self.assertTrue(all(r["reference"].get("projectionRole") != "prerequisiteOnly"
                                         and not r["reference"].get("acquisitionPlacement") for r in pair_refs))
-                self.assertEqual(authoring.graph.generate_complete(after)[0], after)
+                live = json.loads((authoring.ROOT / row["path"]).read_bytes())
+                self.assertEqual(authoring.graph.generate_complete(live)[0], live)
 
 
     def test_planar_vector_successor_preserves_regular_places_and_matches_actual_course_demand(self):
@@ -643,7 +703,8 @@ class PhysicsStageAuthoring(unittest.TestCase):
         for row, v1_row in zip(pilot["views"], successor["views"]):
             with self.subTest(view=row["path"]):
                 live_raw = (authoring.ROOT / row["path"]).read_bytes()
-                raw = frozen_pilot[row["path"]].encode() if row["path"] in frozen_pilot else live_raw
+                raw = (frozen_pilot[row["path"]].encode() if row["path"] in frozen_pilot
+                       else h2_prior_view_bytes().get(row["path"], live_raw))
                 self.assertEqual(hashlib.sha256(raw).hexdigest(), row["currentSourceSha256"])
                 view = json.loads(raw)
                 references = ordered_reference_places(view)

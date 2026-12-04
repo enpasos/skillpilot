@@ -2010,6 +2010,16 @@ for (const row of vectorE2Preparation.hesseViews) {
   assert.deepEqual(vectorE2ForceGoalIds.filter(id => visible.has(id)), row.forceGoals, row.viewId)
   assert(row.planarDisplacementVisible && visible.has(vectorE2Added[0]), row.viewId)
 }
+// H2 adds exactly one atom to the thermodynamics material's historical
+// W1 preparation closure. Keep every frozen list intact; compare complete
+// live sets to the single, measured addition (all other rows unchanged).
+const h2ThermodynamicsId = '6ba2e47f-7e88-5d30-8f1a-3f4b4f785ca1'
+const h2FunctionAtomId = '7dea79d2-67f2-4d92-b6cc-ad1b953dca3d'
+function h2CurrentClosureIds(goalId: string, historicalIds: string[]): string[] {
+  if (goalId !== h2ThermodynamicsId) return historicalIds
+  assert(!historicalIds.includes(h2FunctionAtomId), goalId)
+  return [...historicalIds, h2FunctionAtomId].sort(compareCodePoints)
+}
 for (const [index, closure] of forcePreparation.closures.entries()) {
   assert.deepEqual(closure.beforeIds, arrowPreparation.closures[index].currentIds)
   assert.deepEqual(closure.removed, [])
@@ -2021,7 +2031,7 @@ for (const [index, closure] of forcePreparation.closures.entries()) {
   const hasVectorSuccessor = closure.goalId === vectorE2ExamId
   if (hasVectorSuccessor) assert.deepEqual(closure.currentIds, vectorE2Preparation.previousIds)
   assert.deepEqual([...actual.atomicGoalIds].sort(compareCodePoints),
-    hasVectorSuccessor ? vectorE2Preparation.currentIds : closure.currentIds, closure.goalId)
+    h2CurrentClosureIds(closure.goalId, hasVectorSuccessor ? vectorE2Preparation.currentIds : closure.currentIds), closure.goalId)
 }
 // Per pin: a goal with its frozen raw digest keeps the source-stage statement
 // and must keep its frozen normalized digest too (normalization drift fails);
@@ -2048,8 +2058,9 @@ for (const kind of ['assessments', 'rejected'] as const) {
     const force = forcePreparation.closures.find(receipt => receipt.goalId === row.goalId)!
     const currentIds = row.goalId === vectorE2ExamId ? vectorE2Preparation.currentIds : force.currentIds
     const vectorDelta = row.goalId === vectorE2ExamId ? vectorE2Added.length - vectorE2Removed.length : 0
-    assert.equal(actual.atomicGoalIds.size, row.currentCount + arrow.added.length + force.added.length + vectorDelta)
-    assert.deepEqual([...actual.atomicGoalIds].sort(compareCodePoints), currentIds, row.goalId)
+    const currentWithH2 = h2CurrentClosureIds(row.goalId, currentIds)
+    assert.equal(actual.atomicGoalIds.size, row.currentCount + arrow.added.length + force.added.length + vectorDelta + (currentWithH2.length - currentIds.length))
+    assert.deepEqual([...actual.atomicGoalIds].sort(compareCodePoints), currentWithH2, row.goalId)
   }
 }
 assert.deepEqual(currentStageOffers.assessments.map(row => row.goalId), [saxonAccelerationExam, saxonFreeFallExam])
@@ -4413,12 +4424,90 @@ const w1FrozenOnly = (ids: ReadonlySet<string>) => new Set([...ids].filter(id =>
 // H1's source-backed charge promotion changes one old frozen goal
 // role in each of the two upper-only HE views. Keep the W1 set checks exact by undoing
 // those measured promotions only for the historical comparison.
+const h1RoleReceiptPath = 'curricula/DE/Gymnasium/quality/learning-units/physics-he-h1-task-places-20261203-v1/reference-place-successor.actual.json'
 const h1RoleReceipt = readJson<{views: Array<{path: string; viewId: string; currentSha256: string;
-  promotedGoalIds: string[]}>}>('curricula/DE/Gymnasium/quality/learning-units/physics-he-h1-task-places-20261203-v1/reference-place-successor.actual.json')
+  promotedGoalIds: string[]}>}>(h1RoleReceiptPath)
 const h1RolePromotions = new Map(h1RoleReceipt.views.map(row => [row.viewId, row.promotedGoalIds]))
 assert.equal(h1RolePromotions.size, 2)
+// H2's mathematical prerequisite repair changes 84 authored Physics views.
+// Replay its exact byte deltas to keep every historical H1/P1 source pin;
+// independently test the physical reference additions, ordered regular
+// references and raw role sets, rather than replacing the old hashes.
+type H2Ref = {path: string[]; reference: Record<string, unknown>}
+const h2PlaceReceiptPath = 'curricula/DE/Gymnasium/quality/learning-units/physics-he-h2-math-preparation-20261204-v1/reference-place-successor.actual.json'
+const h2PlaceReceipt = readJson<{
+  predecessorPath: string; predecessorSha256: string
+  views: Array<{
+    path: string; viewId: string; previousSha256: string; currentSha256: string
+    removedExactReferences: H2Ref[]; addedExactReferences: H2Ref[]
+    reverseLineHunks: Array<{newStart: number; oldLines: string[]; newLines: string[]}>
+  }>
+}>(h2PlaceReceiptPath)
+assert.equal(h2PlaceReceipt.predecessorPath, h1RoleReceiptPath)
+assert.equal(h2PlaceReceipt.predecessorSha256, sha256(readFileSync(resolve(repoRoot, h1RoleReceiptPath), 'utf8')))
+const h2ExpectedViewPaths = allPhysicsViewPaths.filter(path => !/de-(?:bw-(?:gk|seki|sekii-gk)|de-gym-seki-physics|he-seki-g[89])\.view\.json$/u.test(path))
+assert.equal(h2ExpectedViewPaths.length, 84)
+assert.deepEqual(h2PlaceReceipt.views.map(row => row.path).sort(compareCodePoints), h2ExpectedViewPaths)
+const h1OrPilotSha = new Map(readJson<{views: Array<{path: string; currentSourceSha256: string}>}>(
+  'curricula/DE/Gymnasium/quality/learning-units/physics-he-e1-e3-units-20261201-v1/integration/reference-place-successor.actual.json',
+).views.map(row => [row.path, row.currentSourceSha256]))
+for (const row of h1RoleReceipt.views) h1OrPilotSha.set(row.path, row.currentSha256)
+function h2ReferencePlaces(nodes: CompositionViewNode[], path: string[] = []): H2Ref[] {
+  return nodes.flatMap(node => node.kind === 'structure'
+    ? h2ReferencePlaces(node.children, [...path, node.id])
+    : [{path, reference: node as unknown as Record<string, unknown>}])
+}
+const h2RefKey = ({path, reference}: H2Ref) => JSON.stringify([path,
+  Object.entries(reference).sort(([a], [b]) => compareCodePoints(a, b))])
+const h2Subtract = (left: string[], right: string[]) => {
+  const available = [...right]
+  return left.filter(key => {
+    const i = available.indexOf(key)
+    if (i < 0) return true
+    available.splice(i, 1)
+    return false
+  }).sort(compareCodePoints)
+}
+const h2PriorRawByPath = new Map<string, string>()
+let h2MarkedCount = 0
+let h2UnmarkedCount = 0
+for (const row of h2PlaceReceipt.views) {
+  const raw = readFileSync(resolve(repoRoot, row.path), 'utf8')
+  assert.equal(sha256(raw), row.currentSha256)
+  assert.equal(row.previousSha256, h1OrPilotSha.get(row.path))
+  const lines = raw.match(/[^\n]*\n|[^\n]+$/gu) ?? []
+  for (const hunk of [...row.reverseLineHunks].reverse()) {
+    assert.deepEqual(lines.slice(hunk.newStart, hunk.newStart + hunk.newLines.length), hunk.newLines, row.path)
+    lines.splice(hunk.newStart, hunk.newLines.length, ...hunk.oldLines)
+  }
+  const priorRaw = lines.join('')
+  assert.equal(sha256(priorRaw), row.previousSha256, row.path)
+  const before = JSON.parse(priorRaw) as {viewId: string; scope: unknown; rootNodes: CompositionViewNode[]}
+  const after = JSON.parse(raw) as typeof before
+  assert.equal(before.viewId, row.viewId)
+  assert.equal(after.viewId, row.viewId)
+  assert.deepEqual(before.scope, after.scope, row.path)
+  assert.deepEqual(row.removedExactReferences, [])
+  for (const {reference} of row.addedExactReferences) {
+    const marked = reference.acquisitionPlacement === true
+    assert.deepEqual(reference, {kind: 'goalEntry', goalId: h2FunctionAtomId, projectionRole: 'prerequisiteOnly',
+      ...(marked ? {acquisitionPlacement: true} : {})})
+    if (marked) h2MarkedCount++; else h2UnmarkedCount++
+  }
+  const oldRefs = h2ReferencePlaces(before.rootNodes), newRefs = h2ReferencePlaces(after.rootNodes)
+  const oldKeys = oldRefs.map(h2RefKey), newKeys = newRefs.map(h2RefKey)
+  assert.deepEqual(h2Subtract(newKeys, oldKeys), row.addedExactReferences.map(h2RefKey).sort(compareCodePoints), row.path)
+  assert.deepEqual(h2Subtract(oldKeys, newKeys), [], row.path)
+  const regular = (refs: H2Ref[]) => refs.filter(({reference}) => reference.projectionRole !== 'prerequisiteOnly').map(h2RefKey)
+  assert.deepEqual(regular(oldRefs), regular(newRefs), row.path)
+  assert.deepEqual(collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById),
+    collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById), row.path)
+  h2PriorRawByPath.set(row.path, priorRaw)
+}
+assert.equal(h2MarkedCount, 70)
+assert.equal(h2UnmarkedCount, 90)
 for (const row of h1RoleReceipt.views) {
-  assert.equal(sha256(readFileSync(resolve(repoRoot, row.path), 'utf8')), row.currentSha256)
+  assert.equal(sha256(h2PriorRawByPath.get(row.path) ?? readFileSync(resolve(repoRoot, row.path), 'utf8')), row.currentSha256)
 }
 type W1AtlasViewRow = (typeof w1VectorAtlas.views)[number]
 // Per frozen view: target and support sets on the goals of the index; each
