@@ -168,8 +168,9 @@ class ClaudeV1CatalogUnitWalkthroughIntegrationTest {
         credit(placed);
         newChat();
 
-        // The published navigation options name the unit by its cluster's goal ID; the coach focuses it with them.
-        JsonNode navigation = read(ClaudeV1Contract.TOOL_GET_NAVIGATION_OPTIONS, Map.of());
+        // The published navigation options name the unit by its cluster's goal ID; the coach reaches it one level per
+        // step (4 December 2026) and focuses it with them.
+        JsonNode navigation = descendTo(walk.unit(), invoke(projection, "catalogTrees"));
         JsonNode option = null;
         List<String> offered = new ArrayList<>();
         for (JsonNode candidate : navigation.path("navigationOptions")) {
@@ -232,6 +233,34 @@ class ClaudeV1CatalogUnitWalkthroughIntegrationTest {
                 + "' frontier " + frontierIds(first).stream().filter(placed::contains).count() + " of the unit, "
                 + demanded.size() + " goals with demand, learned " + learned
                 + ", card step " + context().path("cardStep"));
+    }
+
+    /**
+     * The navigation that offers the unit, reached in chat one level per step (4 December 2026): while the unit is not
+     * offered, the coach focuses the offered cluster of the catalog tree that holds it. The subject root is not offered
+     * where the focus already holds exactly its targets (a learner who has chosen no focus); it is offered from each of
+     * its child units, so the coach first steps into the first child offered.
+     */
+    private JsonNode descendTo(String unit, Object trees) throws Exception {
+        List<String> trail = new ArrayList<>();
+        for (int step = 0; step < 12; step++) {
+            JsonNode navigation = read(ClaudeV1Contract.TOOL_GET_NAVIGATION_OPTIONS, Map.of());
+            String towards = null;
+            String child = null;
+            for (JsonNode candidate : navigation.path("navigationOptions")) {
+                List<String> goalIds = StreamSupport.stream(candidate.path("goalIds").spliterator(), false).map(JsonNode::asText).toList();
+                if (goalIds.equals(List.of(unit))) return navigation;
+                if (goalIds.size() != 1 || !Boolean.TRUE.equals(ReflectionTestUtils.invokeMethod(trees, "cluster", goalIds.getFirst()))) continue;
+                Set<String> below = ReflectionTestUtils.invokeMethod(trees, "descendants", goalIds.getFirst());
+                if (towards == null && below.contains(unit)) towards = goalIds.getFirst();
+                if (child == null) child = goalIds.getFirst();
+            }
+            String next = towards != null ? towards : child;
+            assertThat(next).as("a step towards %s after %s", unit, trail).isNotNull();
+            trail.add(next);
+            write(ClaudeV1Contract.TOOL_SET_FOCUS, navigation, Map.of("goalIds", List.of(next)));
+        }
+        throw new AssertionError("no navigation offers " + unit + " after " + trail);
     }
 
     /** Rule 3 on the learner's catalog: the emptied cluster is no unit, its tasks are atoms of the unit they moved into. */

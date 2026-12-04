@@ -79,6 +79,7 @@ class ClaudeV1ChildUnitNavigationIntegrationTest {
     private static final String HESSE_PHYSICS = "de-he-gym-physics-gk";
     private static final String BIOLOGY = "08a43a1b-d97e-522c-9dfa-c950a493364e";
     private static final String ENGLISH = "c8c84073-46ae-57ec-898a-882d08d7a72f";
+    private static final String ITALIAN = "25c6b527-10d6-5d92-9d76-fab23585f29b";
     /** Mathematics in Hesse without a course: "Funktionsgrundlagen", which rule 2 leaves without a goal (package C). */
     private static final String MATH_FUNCTION_BASICS = "5c6b7342-0f67-4b4c-894d-fd83a6df64b3";
 
@@ -94,6 +95,14 @@ class ClaudeV1ChildUnitNavigationIntegrationTest {
         return Stream.of(new CatalogScope("Biology Bavaria Sek II", BIOLOGY, "DE-BY", "SekII"),
                 new CatalogScope("English Hesse Sek II", ENGLISH, "DE-HE", "SekII"),
                 new CatalogScope("Mathematics Hesse Sek II without a course", MATHEMATICS, "DE-HE", "SekII"));
+    }
+
+    /** The catalog shapes of the reachability walk: Italian has no view at all and its root is its only unit. */
+    static Stream<CatalogScope> reachScopes() {
+        return Stream.of(new CatalogScope("Biology Bavaria Sek II", BIOLOGY, "DE-BY", "SekII"),
+                new CatalogScope("English Hesse Sek II", ENGLISH, "DE-HE", "SekII"),
+                new CatalogScope("Italian Bavaria Sek II", ITALIAN, "DE-BY", "SekII"),
+                new CatalogScope("Mathematics Hesse without a stage", MATHEMATICS, "DE-HE", null));
     }
 
     /**
@@ -326,10 +335,13 @@ class ClaudeV1ChildUnitNavigationIntegrationTest {
     }
 
     /**
-     * A catalog focus (package C): its child options are the child units of the learner's placed catalog tree. Each is
-     * offered and the focus write accepts it as offered; a cluster of that tree that is no unit (rule 2 or the task rule
-     * left it without a goal, so it is not shown) and a cluster whose place in the focus rule 2 dropped are not offered
-     * from it, no option names a cluster of a subject the learner did not select, and no option comes twice.
+     * A catalog focus (package C) is navigated as a view focus, one level per step (4 December 2026): its child options
+     * are the child units of the learner's placed catalog tree, a child with exactly the focus's targets standing for its
+     * own children. Each is offered and the focus write accepts it as offered. No unit further below is offered (no
+     * grandchild), and no sibling: every catalog option is the focus's child or one of its ancestors. A cluster of that
+     * tree that is no unit (rule 2 or the task rule left it without a goal, so it is not shown) and a cluster whose place
+     * in the focus rule 2 dropped are not offered from it, no option names a cluster of a subject the learner did not
+     * select, and no option comes twice.
      */
     @ParameterizedTest(name = "{0}")
     @MethodSource("catalogScopes")
@@ -356,13 +368,16 @@ class ClaudeV1ChildUnitNavigationIntegrationTest {
         }
         assertThat(foci).as("units with child units in %s", scope).hasSizeGreaterThan(1);
         for (String focus : foci) {
-            List<String> childUnits = treeChildren(trees, focus).stream().filter(child -> unit(declared, child)).toList();
+            List<String> childUnits = childUnits(trees, declared, focus);
+            List<String> below = descendants(trees, focus).stream().filter(id -> unit(declared, id) && !childUnits.contains(id)).toList();
             List<String> notShown = treeChildren(trees, focus).stream()
                     .filter(child -> treeCluster(trees, child) && !unit(declared, child)).toList();
             LearningGoal goal = structural.get(focus);
             List<String> droppedPlaces = (goal == null || goal.getContains() == null ? List.<String>of() : goal.getContains())
                     .stream().filter(child -> treeCluster(trees, child) && !treeChildren(trees, focus).contains(child)
                             && !unit(declared, child)).toList();
+            Set<String> ancestors = new LinkedHashSet<>();
+            for (String at = parents.get(focus); at != null && ancestors.add(at); at = parents.get(at)) { }
             learnerService.setPlannedGoals(learnerId, Set.of(focus));
             newChat();
             JsonNode navigation = read(ClaudeV1Contract.TOOL_GET_NAVIGATION_OPTIONS, Map.of());
@@ -370,6 +385,10 @@ class ClaudeV1ChildUnitNavigationIntegrationTest {
             List<String> ids = offered.stream().flatMap(List::stream).toList();
             assertThat(offered).as("no option twice from %s", focus).doesNotHaveDuplicates();
             for (String child : childUnits) assertThat(offered).as("child unit %s of %s", child, focus).contains(List.of(child));
+            // One level per step: no unit below a child unit is offered at the focus (the flat list offered them all).
+            assertThat(ids.stream().filter(below::contains).toList()).as("units below the child units of %s", focus).isEmpty();
+            assertThat(ids.stream().filter(id -> scope.subject().equals(landscapes.get(id)) && !childUnits.contains(id)
+                    && !ancestors.contains(id)).toList()).as("catalog options of %s that are no child and no ancestor", focus).isEmpty();
             assertThat(ids.stream().filter(id -> notShown.contains(id) || droppedPlaces.contains(id)).toList())
                     .as("not shown below %s, or a place rule 2 dropped", focus).isEmpty();
             // Every catalog option belongs to the selected subject: a subject that only supplies preparations has no units.
@@ -388,8 +407,110 @@ class ClaudeV1ChildUnitNavigationIntegrationTest {
             }
             System.out.println("CatalogChildOptions: " + scope + ", focus " + focus + " (" + (goal == null ? "?" : goal.getTitle())
                     + "): " + offered.size() + " options, " + childUnits.size() + " child units offered and written, "
-                    + notShown.size() + " not shown and " + droppedPlaces.size() + " dropped places not offered");
+                    + below.size() + " units further below, " + notShown.size() + " not shown and " + droppedPlaces.size()
+                    + " dropped places not offered");
         }
+    }
+
+    /**
+     * Reachability in chat (4 December 2026): with one unit passed completely, every unit of the subject's catalog tree
+     * that holds a regular target the learner has not passed is reached from the root by choosing an offered child at
+     * every step, each with {@code set_skillpilot_focus} as offered, and no other unit is (no unit lost, the passed one
+     * not offered). A learner who has chosen no focus reads the overview root, which holds exactly the subject root's
+     * targets and stands for it: the root's child units are offered there. From every unit the root and the nearest
+     * ancestor that adds an open target are offered (no dead end). A unit with exactly the targets of a reached unit
+     * only wraps them and counts as reached with it.
+     */
+    @ParameterizedTest(name = "{0}")
+    @MethodSource("reachScopes")
+    void everyOpenCatalogUnitIsReachedFromTheRootOneLevelPerStep(CatalogScope scope) throws Exception {
+        createLearner(scope.subject(), scope.jurisdiction(), scope.stage(), null, false);
+        Object projection = projection();
+        assertThat((Set<String>) invoke(projection, "catalogUnitLandscapeIds")).as("%s has no view", scope).contains(scope.subject());
+        Object trees = invoke(projection, "catalogTrees");
+        Object declared = invoke(projection, "declaredUnits");
+        Map<String, LearningGoal> visible = invoke(projection, "visibleGoals");
+        Map<String, String> parents = invoke(trees, "parents");
+        Map<String, String> landscapes = invoke(trees, "landscapes");
+        String root = landscapes.keySet().stream().filter(id -> scope.subject().equals(landscapes.get(id)) && !parents.containsKey(id))
+                .filter(id -> treeCluster(trees, id)).findFirst().orElseThrow();
+        List<String> units = new ArrayList<>(List.of(root));
+        units.addAll(descendants(trees, root).stream().filter(id -> treeCluster(trees, id) && unit(declared, id)).toList());
+        String passed = units.stream().filter(id -> parents.get(id) != null && unit(declared, parents.get(id))
+                        && !unitAtoms(declared, id).equals(unitAtoms(declared, parents.get(id)))
+                        && unitAtoms(declared, id).stream().noneMatch(atom -> CompletionProfileCompiler.isMemory(visible.get(atom))))
+                .findFirst().orElse(null);
+        if (passed != null) pass(List.copyOf(unitAtoms(declared, passed)));
+        Object service = AopTestUtils.getUltimateTargetObject(learnerService);
+        Map<String, Double> effective = ReflectionTestUtils.invokeMethod(service, "computeEffectiveMastery", visible,
+                learnerService.getMastery(learnerId));
+        java.util.function.Predicate<String> openAtom = atom -> effective.getOrDefault(atom, 0.0) < Mastery.LEGACY_MASTERED_THRESHOLD;
+        Set<String> open = new LinkedHashSet<>(units.stream().filter(id -> unitAtoms(declared, id).stream().anyMatch(openAtom)).toList());
+
+        // The learner has chosen no focus: the overview root stands for the subject's root.
+        newChat();
+        assertThat(focusIds()).isEmpty();
+        List<List<String>> start = offered(read(ClaudeV1Contract.TOOL_GET_NAVIGATION_OPTIONS, Map.of()));
+        List<String> rootChildren = childUnits(trees, declared, root).stream().filter(open::contains).toList();
+        for (String child : rootChildren) assertThat(start).as("child unit %s of the root without a focus", child).contains(List.of(child));
+        assertThat(start.stream().flatMap(List::stream).filter(id -> units.contains(id) && !rootChildren.contains(id) && !root.equals(id))
+                .toList()).as("units below the root's child units without a focus").isEmpty();
+
+        // Breadth first from the root: a unit is entered from its parent's offer, one level per step.
+        Map<String, String> enteredFrom = new LinkedHashMap<>();
+        enteredFrom.put(root, null);
+        List<String> pending = new ArrayList<>(List.of(root));
+        int longest = 0;
+        while (!pending.isEmpty()) {
+            String unit = pending.removeFirst();
+            String from = enteredFrom.get(unit);
+            if (from == null) {
+                learnerService.setPlannedGoals(learnerId, Set.of(unit));
+            } else {
+                learnerService.setPlannedGoals(learnerId, Set.of(from));
+                write(ClaudeV1Contract.TOOL_SET_FOCUS, currentVersion(), Map.of("goalIds", List.of(unit)));
+                assertThat(focusIds()).as("focus after choosing %s in %s", unit, from).containsExactly(unit);
+            }
+            List<List<String>> offered = offered(read(ClaudeV1Contract.TOOL_GET_NAVIGATION_OPTIONS, Map.of()));
+            longest = Math.max(longest, offered.size());
+            Set<String> atoms = unitAtoms(declared, unit);
+            if (!unit.equals(root) && !unitAtoms(declared, root).equals(atoms)) {
+                assertThat(offered).as("the root from %s", unit).contains(List.of(root));
+            }
+            String up = null;
+            for (String at = parents.get(unit); at != null && up == null; at = parents.get(at)) {
+                if (unitAtoms(declared, at).stream().anyMatch(atom -> !atoms.contains(atom) && openAtom.test(atom))) up = at;
+            }
+            if (up != null) assertThat(offered).as("the nearest broader unit %s from %s", up, unit).contains(List.of(up));
+            Set<String> below = descendants(trees, unit);
+            for (List<String> option : offered) {
+                if (option.size() != 1 || !below.contains(option.getFirst()) || enteredFrom.containsKey(option.getFirst())) continue;
+                enteredFrom.put(option.getFirst(), unit);
+                pending.add(option.getFirst());
+            }
+        }
+        Set<Set<String>> reachedScopes = new HashSet<>();
+        enteredFrom.keySet().forEach(id -> reachedScopes.add(unitAtoms(declared, id)));
+        List<String> wrappers = open.stream().filter(id -> !enteredFrom.containsKey(id) && reachedScopes.contains(unitAtoms(declared, id))).toList();
+        assertThat(open.stream().filter(id -> !enteredFrom.containsKey(id) && !wrappers.contains(id)).toList())
+                .as("open units of %s not reached", scope).isEmpty();
+        assertThat(enteredFrom.keySet()).as("reached units of %s", scope).allSatisfy(id -> assertThat(open).contains(id));
+        if (passed != null) assertThat(enteredFrom).as("the passed unit").doesNotContainKey(passed);
+
+        // Report only (the write is unchanged): does the focus write accept a unit that is not offered at this step?
+        String deeper = units.stream().filter(id -> open.contains(id) && parents.get(id) != null && !root.equals(parents.get(id))
+                && !rootChildren.contains(id)).findFirst().orElse(null);
+        String unofferedWrite = "none below the root's children";
+        if (deeper != null) {
+            learnerService.setPlannedGoals(learnerId, Set.of(root));
+            assertThat(optionIds()).doesNotContain(deeper);
+            unofferedWrite = (accepted(ClaudeV1Contract.TOOL_SET_FOCUS, Map.of("goalIds", List.of(deeper))) ? "accepted" : "refused")
+                    + " for " + deeper + ", focus now " + focusIds();
+        }
+        System.out.println("CatalogReach: " + scope + ": " + units.size() + " units, " + open.size() + " open, " + enteredFrom.size()
+                + " reached one level per step, " + wrappers.size() + " only wrapping a reached unit, passed "
+                + passed + ", longest list " + longest + ", root without a focus " + start.size()
+                + " options; write of a unit not offered from the root: " + unofferedWrite);
     }
 
     /**
@@ -433,6 +554,30 @@ class ClaudeV1ChildUnitNavigationIntegrationTest {
     private static List<String> treeChildren(Object trees, String id) {
         Map<String, List<String>> children = invoke(trees, "children");
         return children.getOrDefault(id, List.of());
+    }
+
+    /**
+     * The child units of a cluster in the learner's catalog tree, in tree order, for a learner who has passed nothing: a
+     * child unit with exactly the cluster's targets only wraps them and stands for its own child units.
+     */
+    private static List<String> childUnits(Object trees, Object declared, String id) {
+        Set<String> atoms = unitAtoms(declared, id);
+        List<String> result = new ArrayList<>();
+        for (String child : treeChildren(trees, id)) {
+            if (!treeCluster(trees, child) || !unit(declared, child)) continue;
+            if (unitAtoms(declared, child).equals(atoms)) result.addAll(childUnits(trees, declared, child));
+            else result.add(child);
+        }
+        return result;
+    }
+
+    private static Set<String> descendants(Object trees, String id) {
+        return ReflectionTestUtils.invokeMethod(trees, "descendants", id);
+    }
+
+    private static Set<String> unitAtoms(Object declared, String id) {
+        Object unit = ReflectionTestUtils.invokeMethod(declared, "focus", id);
+        return unit == null ? Set.of() : invoke(unit, "atoms");
     }
 
     private static boolean treeCluster(Object trees, String id) {
@@ -543,7 +688,9 @@ class ClaudeV1ChildUnitNavigationIntegrationTest {
         learner.setStrictMode(true);
         learner.setLearningStrategy("SEQUENTIAL");
         Map<String, Object> config = new LinkedHashMap<>();
-        config.put(ROOT, new LinkedHashMap<>(Map.of("selected", true, "filterId", jurisdiction, "stage", stage)));
+        Map<String, Object> root = new LinkedHashMap<>(Map.of("selected", true, "filterId", jurisdiction));
+        if (stage != null) root.put("stage", stage);
+        config.put(ROOT, root);
         if ("CrossStage".equals(stage)) {
             config.put("__skillpilot_stage_scope_sek1__", Map.of("selected", true));
             config.put("__skillpilot_stage_scope_sek2__", Map.of("selected", true));
@@ -574,6 +721,22 @@ class ClaudeV1ChildUnitNavigationIntegrationTest {
         args.put("expectedStateVersion", context.path("stateVersion").asLong(-1));
         args.put("clientRequestId", UUID.randomUUID().toString());
         return read(name, args);
+    }
+
+    /** The state version a write expects now, read from the learner (the navigation read reports the same). */
+    private JsonNode currentVersion() {
+        return mapper.createObjectNode().put("stateVersion", learners.findById(learnerId).orElseThrow().getCoachStateRevision());
+    }
+
+    /** Whether a write at the current state version is accepted (no tool error). */
+    private boolean accepted(String name, Map<String, ?> extra) {
+        Map<String, Object> request = new LinkedHashMap<>(extra);
+        request.put("expectedStateVersion", learners.findById(learnerId).orElseThrow().getCoachStateRevision());
+        request.put("clientRequestId", UUID.randomUUID().toString());
+        request.put("learningSessionId", session);
+        request.put("language", "de");
+        var tool = adapter.toolSpecifications().stream().filter(spec -> name.equals(spec.tool().name())).findFirst().orElseThrow();
+        return !tool.callHandler().apply(McpTransportContext.EMPTY, new McpSchema.CallToolRequest(name, request)).isError();
     }
 
     private JsonNode read(String name, Map<String, ?> args) throws Exception {

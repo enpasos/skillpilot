@@ -10697,8 +10697,11 @@ public class LearnerService {
         LinkedHashMap<String, FrontierGoal> options = new LinkedHashMap<>();
         buildBroaderFocusOptions(projection, currentFocusIds, mastery)
                 .forEach(option -> options.putIfAbsent(option.id(), option));
+        CatalogUnitsByRule.Trees catalogTrees = projection.catalogTrees();
         for (DeclaredCourseUnits.Unit unit : projection.declaredUnits().units()) {
             if (currentFocusIds.contains(unit.focusId())) continue;
+            // A unit by the catalog rule (a cluster of the learner's catalog tree) is reached one level per step below.
+            if (catalogTrees.cluster(unit.focusId())) continue;
             FrontierGoal option = focusNavigationGoal(unit.focusId(), projection, "Module");
             if (option != null) options.putIfAbsent(option.id(), option);
         }
@@ -10720,6 +10723,10 @@ public class LearnerService {
         Set<String> currentTargetAtoms = projectedAtomicTargetIds(
                 currentFocusIds,
                 projection);
+        // A focus with exactly the targets of a catalog root (the overview root, which a learner who has chosen no
+        // focus reads) stands for that root, as a child that only wraps its parent's targets: the root's top-level
+        // units follow. Without any focus the catalog roots among the root options stand for it.
+        LinkedHashSet<String> parentIds = new LinkedHashSet<>(currentFocusIds);
         for (FrontierGoal rootOption : getInitialScopeOptions(curriculumId, projection)) {
             if (rootOption == null || rootOption.id() == null || rootOption.id().isBlank()) {
                 continue;
@@ -10727,15 +10734,17 @@ public class LearnerService {
             Set<String> optionTargetAtoms = projectedAtomicTargetIds(
                     List.of(rootOption.id()),
                     projection);
-            if (optionTargetAtoms.equals(currentTargetAtoms)) {
+            boolean wrapped = optionTargetAtoms.equals(currentTargetAtoms);
+            if ((wrapped || currentFocusIds.isEmpty()) && catalogTrees.cluster(rootOption.id())) parentIds.add(rootOption.id());
+            if (wrapped) {
                 continue;
             }
             options.putIfAbsent(rootOption.id(), rootOption);
         }
         // The child units come last, so every option above keeps its place.
         Map<String, Double> effectiveMastery = computeEffectiveMastery(projection.visibleGoals(), mastery);
-        Set<String> visited = new HashSet<>(currentFocusIds);
-        for (String focusId : currentFocusIds) {
+        Set<String> visited = new HashSet<>(parentIds);
+        for (String focusId : parentIds) {
             addChildFocusOptions(focusId, projectedAtomicTargetIds(List.of(focusId), projection), projection,
                     effectiveMastery, visited, options);
         }
@@ -10744,16 +10753,23 @@ public class LearnerService {
 
     /**
      * The direct child units of a focus in the learner's tree (3 December 2026), in the tree's order: for a section its
-     * child sections and the catalog groups placed in it, for a subject's root the top level of its view. A child is
-     * offered when it holds a regular target the learner has not passed, by the test of the broader options (no
-     * completion calculation is read). A child with exactly the targets of its parent only wraps them and stands for its
-     * own children. A section without a target, an atomic goal and anything below a catalog group are never offered.
+     * child sections and the catalog groups placed in it, for a subject's root the top level of its view, for a cluster
+     * of a catalog tree (a subject without a view, units by rule) its child clusters in that tree. A child is offered
+     * when it holds a regular target the learner has not passed, by the test of the broader options (no completion
+     * calculation is read). A child with exactly the targets of its parent only wraps them and stands for its own
+     * children. A section or cluster without a target, an atomic goal and anything below a catalog group of a view are
+     * never offered.
      */
     private void addChildFocusOptions(String parentId, Set<String> parentAtoms, GoalProjection projection,
             Map<String, Double> effectiveMastery, Set<String> visited, Map<String, FrontierGoal> options) {
-        if (parentAtoms.isEmpty() || !projection.compositionViewApplied() || compositionViewService == null) return;
+        if (parentAtoms.isEmpty()) return;
+        var catalogTrees = projection.catalogTrees();
         List<String> children = new ArrayList<>();
-        if (isCompositionStructureGoalId(parentId)) {
+        if (catalogTrees.cluster(parentId)) {
+            catalogTrees.children().get(parentId).stream().filter(catalogTrees::cluster).forEach(children::add);
+        } else if (!projection.compositionViewApplied() || compositionViewService == null) {
+            return;
+        } else if (isCompositionStructureGoalId(parentId)) {
             compositionViewService.findChildScopeOptions(parentId, projection.learnerViews())
                     .forEach(child -> children.add(child.syntheticGoalId()));
         } else if (projection.presentationRootGoalIds().contains(parentId)) {
@@ -10766,7 +10782,7 @@ public class LearnerService {
             }
         }
         for (String rawChildId : children) {
-            String childId = isCompositionStructureGoalId(rawChildId) ? rawChildId
+            String childId = isCompositionStructureGoalId(rawChildId) || catalogTrees.cluster(rawChildId) ? rawChildId
                     : resolveGoalIdInVisibleGoals(rawChildId, projection.visibleGoals(), true);
             if (childId == null || isAtomicGoal(projection.visibleGoals().get(childId)) || !visited.add(childId)) continue;
             Set<String> atoms = projectedAtomicTargetIds(List.of(childId), projection);

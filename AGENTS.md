@@ -1815,12 +1815,20 @@ Interpretation rules:
   child follows the unchanged rules (its own opening, guided work after
   confirmed orientation or planning credit). The Cockpit does not read this
   list (its widening offer is `stateMachine.goalOptions`); the legacy
-  visible-session channel shows the children as further scope choices. For a
-  subject without a view (catalog clusters as units, the same day) the
-  navigation already offers every unit of the learner's catalog tree, so a
-  catalog focus adds no child options of its own; its children are read in
-  that tree, the focus write accepts each as offered, and a cluster left
-  without a goal is never offered.
+  visible-session channel shows the children as further scope choices. A
+  subject without a view (catalog clusters as units, the same day) is
+  navigated the same way since 4 December 2026 (decided by Claude under the
+  Product Owner's standing approval): its units by rule (clusters of the
+  learner's catalog tree, `GoalProjection.catalogTrees()`) are no longer
+  listed flat; a catalog focus offers its child clusters in that tree, and a
+  focus with exactly the targets of a catalog root (the overview root that a
+  learner who has chosen no focus reads) stands for that root and offers its
+  top-level units. The flat list stays for units a course or view declares
+  (Linear Algebra). A cluster left without a goal, an atomic goal and a
+  subject the learner did not select are never offered; every open unit is
+  reached from the root one level per step, and from every unit the root and
+  the nearest broader unit are offered. The focus write is unchanged and
+  accepts every offered child.
 - `requires` alone never writes prerequisite mastery. Under the 4 November
   2026 correction, independent application in valid local assessment contracts
   derives globally effective mastery of ordinary prerequisites. Required-work
