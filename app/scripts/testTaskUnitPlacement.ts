@@ -595,6 +595,24 @@ for (const [folder, pattern] of [['physik', /^de-he-/], ['mathematik', /^de-he-/
       tasks: sortedObject(Object.fromEntries([...projection.taskPlacement!.tasks].map(([id, place]) => [id, place.rule + ':' + place.unitId]))),
       moved: [...projection.taskPlacement!.movedInto], removed: projection.taskPlacement!.removedUnitIds })
     assert.deepEqual(shape(viaUnits), shape(learner), `${view.viewId}: projection applier equals tree applier`)
+    if (folder === 'mathematik' && /^de-he-(?:sekii-)?(?:gk|lk)\b/.test(file)) {
+      // The mixed task spans four E fields. In upper-stage-only views its authored
+      // place closes E directly. Cross-stage views keep the historical exercise collection.
+      const mixedId = 'e7013f6e-6051-5c88-8b4b-e054dc8db4cc'
+      const mixed = learner.taskPlacement!.tasks.get(mixedId)
+      assert(mixed, view.viewId)
+      const upperOnly = file.startsWith('de-he-sekii-')
+      assert.deepEqual([mixed.rule, mixed.sectionId, mixed.unitId],
+        [upperOnly ? 'stays' : 'closesUnitAbove', upperOnly ? 'e-phase' : 'he-upper-0-exercises', 'e-phase'], view.viewId)
+      assert.deepEqual([...mixed.examinedGoalIds].sort(), [...landscape.goals.find(goal => goal.id === mixedId)!.requires!].sort(), view.viewId)
+
+      const trig = learner.taskPlacement!.tasks.get('2c30949d-0381-5d32-81cf-c6eac7711399')
+      assert(trig, view.viewId)
+      assert.deepEqual([trig.sectionId, trig.unitId], ['he-upper-0-exercises', 'he-upper-0-e-5'], view.viewId)
+      assert.deepEqual([...trig.examinedGoalIds].sort(), [
+        '56fba457-ab98-5b96-963e-ec284458c17f', '58d2f963-4fb9-550d-a832-f5ac60808900',
+      ], view.viewId)
+    }
     views++
   }
 }

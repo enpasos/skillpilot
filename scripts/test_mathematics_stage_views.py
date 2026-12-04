@@ -549,6 +549,35 @@ class MathematicsStageViewsTest(unittest.TestCase):
                     upper = n.atomic_roles([stages['SekII']])
                     self.assertTrue(all(upper.get(goal) == 'target' for goal in n.he_upper_stage_goals))
 
+    def test_hessian_introductory_analysis_recovers_derived_view_after_replay(self):
+        view = read(VIEW_DIR / 'de-he-gk-g8.view.json')
+        candidate = copy.deepcopy(view)
+
+        def structures(nodes):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    yield node
+                    yield from structures(node['children'])
+
+        indexed = {node['id']: node for node in structures(candidate['rootNodes'])}
+        phase = [child.get('id') for child in indexed['e-phase']['children']]
+        start = phase.index('he-upper-0-e-6')
+        self.assertEqual(phase[start:start + 3], ['he-upper-0-e-6', 'he-upper-0-e-digital-tools', 'he-upper-0-e-7'])
+        self.assertEqual(indexed['he-upper-0-e-digital-tools']['label'], 'Digitale Werkzeuge in der Analysis')
+        field = indexed['he-upper-0-e-1']
+        self.assertEqual(sum(child.get('id') == 'he-upper-0-e-1-polynomial-properties'
+                             for child in field['children']), 1)
+        # This goal is a regular GK and LK target. Replaying a derived G8 input must also repair
+        # its old direct E.1 location without duplicating children H1 has already populated.
+        continuous = 'f05acdc5-4949-54c7-b8cd-56ddd1fbdbad'
+        natural = indexed['he-upper-0-e-4-natural-exponential']
+        entry = next(child for child in natural['children'] if child.get('goalId') == continuous)
+        self.assertEqual(entry.get('projectionRole', 'target'), 'target')
+        natural['children'].remove(entry)
+        field['children'].append(entry)
+        self.assertEqual(self.normalizer.normalize(candidate), view)
+        self.assertEqual(self.normalizer.normalize(view), view)
+
     def test_all_live_mathematics_views_are_normalized(self):
         paths = sorted((ROOT / 'curricula/DE/Gymnasium/composition-views/mathematik').glob('*.view.json'))
         self.assertEqual(len(paths), 100)
