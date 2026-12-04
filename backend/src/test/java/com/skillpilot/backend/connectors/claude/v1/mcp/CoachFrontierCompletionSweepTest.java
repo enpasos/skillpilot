@@ -107,12 +107,19 @@ class CoachFrontierCompletionSweepTest {
                 .map(row -> row.get("file") + " autoPilot=" + row.get("autoPilot") + " status=" + row.get("calculationStatus")
                         + " native=" + ((List<?>) row.get("nativeFrontier")).size())
                 .toList());
-        summary.put("autopilotOnWithoutActiveGoalWithFrontier", rows.stream().filter(CoachFrontierCompletionSweepTest::awaitsAChoice)
-                .count());
-        summary.put("autopilotOnWithoutActiveGoalWithFrontierMarked", rows.stream().filter(CoachFrontierCompletionSweepTest::awaitsAChoice)
-                .filter(row -> ((List<?>) row.get("autopilotChoice")).size() == 1).count());
-        summary.put("markedWithoutAutopilotOrWithActiveGoal", rows.stream().filter(row -> row.get("autopilotChoice") instanceof List<?> marked
-                && !marked.isEmpty() && !awaitsAChoice(row)).count());
+        List<String> awaiting = rows.stream().filter(CoachFrontierCompletionSweepTest::awaitsAChoice).map(row -> describe(row)).toList();
+        List<String> awaitingWithoutOneMark = rows.stream().filter(CoachFrontierCompletionSweepTest::awaitsAChoice)
+                .filter(row -> marks(row).size() != 1).map(row -> describe(row)).toList();
+        List<String> markedOtherwise = rows.stream().filter(row -> !awaitsAChoice(row) && !marks(row).isEmpty())
+                .map(row -> describe(row)).toList();
+        List<String> choiceGuidanceWithoutMark = rows.stream()
+                .filter(row -> "autopilotChoice".equals(row.get("guidanceState")) != (marks(row).size() == 1))
+                .map(row -> describe(row)).toList();
+        summary.put("autopilotOnWithoutActiveGoalWithFrontier", awaiting.size());
+        summary.put("autopilotOnWithoutActiveGoalWithFrontierMarked", awaiting.size() - awaitingWithoutOneMark.size());
+        summary.put("awaitingWithoutExactlyOneMark", awaitingWithoutOneMark);
+        summary.put("markedWithoutAwaitingAChoice", markedOtherwise);
+        summary.put("choiceGuidanceAndMarkDisagree", choiceGuidanceWithoutMark);
         summary.put("emptyCoachFrontierWithNativeGoals", rows.stream()
                 .filter(row -> ((List<?>) row.get("frontier")).isEmpty() && !((List<?>) row.get("nativeFrontier")).isEmpty())
                 .count());
@@ -125,6 +132,13 @@ class CoachFrontierCompletionSweepTest {
         Files.write(out.resolve("summary.json"), CANONICAL.writerWithDefaultPrettyPrinter().writeValueAsBytes(summary));
         System.out.println("CoachFrontierSweep: " + rows.size() + " rows, dead ends " + ((List<?>) summary.get("deadEnds")).size()
                 + ", errors " + ((List<?>) summary.get("errors")).size() + ", written to " + out.toAbsolutePath());
+        // The AutoPilot choice of the coach read (4 December 2026), in every mode: each row with AutoPilot on, nothing
+        // in progress, plan following off, a non-empty offered frontier and no completion route carries exactly one
+        // mark and the choice guidance; no other row carries a mark (a fresh learner has no due card to defer for).
+        assertThat(awaiting).as("rows awaiting AutoPilot's choice").isNotEmpty();
+        assertThat(awaitingWithoutOneMark).as("rows awaiting AutoPilot's choice without exactly one mark").isEmpty();
+        assertThat(markedOtherwise).as("marked rows that await no choice").isEmpty();
+        assertThat(choiceGuidanceWithoutMark).as("rows whose choice guidance and mark disagree").isEmpty();
         if ("diagnostic".equals(System.getenv("SKILLPILOT_FRONTIER_SWEEP_MODE"))) return;
         assertThat(rows).hasSize(2 * files.size());
         assertThat((List<?>) summary.get("errors")).as("rows whose coach context could not be read").isEmpty();
@@ -158,12 +172,16 @@ class CoachFrontierCompletionSweepTest {
             stable.remove("completionContract");
             row.put("contextDigest", sha(CANONICAL.writeValueAsString(mapper.convertValue(stable, Object.class))));
             // The backend's AutoPilot choice of a coach read (4 December 2026): the marked entry and the guidance. The
-            // digest without both compares a run before the mark with a run after it.
+            // digest without the mark and without the choice guidance, which replaces the base's guidance only in a row
+            // that carries the choice, compares a run before the mark with a run after it; every other guidance counts.
             row.put("autopilotChoice", StreamSupport.stream(context.path("frontier").spliterator(), false)
                     .filter(entry -> entry.path("autopilotChoice").asBoolean()).map(entry -> entry.path("id").asText()).toList());
             row.put("guidanceState", context.path("learningPlanToday").path("guidance").path("state").asText(""));
+            row.put("followLearningPlans", context.path("learningPlanToday").path("followLearningPlans").asBoolean());
+            row.put("completionRoute", "levelCompletion".equals(context.path("stateMachine").path("state").asText()));
             stable.path("frontier").forEach(entry -> ((ObjectNode) entry).remove("autopilotChoice"));
-            if (stable.path("learningPlanToday") instanceof ObjectNode plan) plan.remove("guidance");
+            if (stable.path("learningPlanToday") instanceof ObjectNode plan
+                    && "autopilotChoice".equals(plan.path("guidance").path("state").asText())) plan.remove("guidance");
             row.put("digestWithoutAutopilotChoice", sha(CANONICAL.writeValueAsString(mapper.convertValue(stable, Object.class))));
         } catch (Exception | AssertionError failure) {
             row.put("error", failure.getClass().getSimpleName() + ": " + failure.getMessage());
@@ -225,10 +243,20 @@ class CoachFrontierCompletionSweepTest {
         return mapper.readTree(((McpSchema.TextContent) response.content().getFirst()).text());
     }
 
-    /** AutoPilot on, no goal in progress and a non-empty coach frontier: the backend chooses. */
+    /** AutoPilot on, no goal in progress, plan following off, no completion route and a non-empty frontier. */
     private static boolean awaitsAChoice(Map<String, Object> row) {
         return Boolean.TRUE.equals(row.get("autoPilot")) && "".equals(row.get("activeGoal"))
+                && Boolean.FALSE.equals(row.get("followLearningPlans")) && Boolean.FALSE.equals(row.get("completionRoute"))
                 && row.get("frontier") instanceof List<?> frontier && !frontier.isEmpty();
+    }
+
+    private static List<?> marks(Map<String, Object> row) {
+        return row.get("autopilotChoice") instanceof List<?> marked ? marked : List.of();
+    }
+
+    private static String describe(Map<String, Object> row) {
+        return row.get("file") + " autoPilot=" + row.get("autoPilot") + " active=" + row.get("activeGoal")
+                + " marks=" + marks(row) + " guidance=" + row.get("guidanceState");
     }
 
     private static String sha(String text) throws Exception {

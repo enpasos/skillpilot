@@ -133,6 +133,19 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
         credit(walk.subject(), placed);
         newChat();
 
+        // With AutoPilot on, the start of the chat has nothing in progress: the coach context marks the frontier goal
+        // AutoPilot chose, with its guidance (4 December 2026). No fallback: a missing mark fails here, before the
+        // focus write, which starts a goal itself.
+        if (autoPilot) {
+            JsonNode start = context();
+            assertThat(activeId(start)).as("nothing in progress at the start").isBlank();
+            assertThat(frontierIds(start)).as("goals on offer at the start").isNotEmpty();
+            String startChoice = autopilotChoice(start);
+            if (startChoice == null) dump(walk, autoPilot, -1, start);
+            assertThat(startChoice).as("AutoPilot's choice is marked at the start").isNotNull().isIn(frontierIds(start));
+            assertThat(start.path("learningPlanToday").path("guidance").path("state").asText()).isEqualTo("autopilotChoice");
+        }
+
         // The coach enters the section through the published navigation options, which offer the child units of the
         // focus since 3 December 2026: every section is reached in chat, the ones without an opening included.
         boolean focused = descend(chain);
@@ -160,8 +173,13 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
             // The coach takes the goal AutoPilot started or chose; otherwise the learner names one of the section's goals on offer.
             List<String> learnable = learnable(context).stream().filter(placed::contains).toList();
             String chosen = autopilotChoice(context);
+            // No fallback: with AutoPilot on and nothing in progress the context must carry the backend's choice.
+            if (autoPilot && active.isBlank()) {
+                if (chosen == null) dump(walk, autoPilot, step, context);
+                assertThat(chosen).as("step %d: AutoPilot's choice is marked when no goal is in progress", step).isNotNull();
+            }
             String goal = !active.isBlank() && autoPilot ? active : placed.contains(active) ? active
-                    : autoPilot && chosen != null ? chosen : learnable.isEmpty() ? null : learnable.getFirst();
+                    : autoPilot ? chosen : learnable.isEmpty() ? null : learnable.getFirst();
             if (goal == null) dump(walk, autoPilot, step, context);
             assertThat(goal).as("step %d offers a goal of the section to learn in chat", step).isNotNull();
             complete(activate(context, goal));
