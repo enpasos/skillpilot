@@ -22,6 +22,7 @@ PUBLICATION_PROFILE = ROOT / source_verification.V13_CANDIDATE.profile_path
 PUBLICATION_PROFILE_PREDECESSOR = ROOT / source_verification.V13_CANDIDATE_PREDECESSOR.profile_path
 PUBLICATION_PROFILE_20261202 = ROOT / source_verification.V13_CANDIDATE_20261202.profile_path
 PUBLICATION_PROFILE_20261203 = ROOT / source_verification.V13_CANDIDATE_20261203.profile_path
+PUBLICATION_PROFILE_20261204 = ROOT / source_verification.V13_CANDIDATE_20261204.profile_path
 PUBLICATION_20261202_EVIDENCE = (
     ROOT / "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-02/"
     "math-publication-evidence-candidate-20261202-v1/human-approval-lapsed.actual.json"
@@ -303,12 +304,11 @@ def publication_evidence_20261203_profile() -> dict:
     )
 
 
-def publication_evidence_profile() -> dict:
-    profile = publication_evidence_20261203_profile()
-    profile["profileId"] = PUBLICATION_PROFILE_ID
-    profile["version"] = "1.3.3"
-    evidence = load(ROOT / "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-04"
-                    / "he-math-seki-h2-counterexample-AM/successions.actual.json")
+def apply_review_successions(profile: dict, evidence_path: Path, profile_id: str, version: str) -> dict:
+    profile = copy.deepcopy(profile)
+    profile["profileId"] = profile_id
+    profile["version"] = version
+    evidence = load(evidence_path)
     reviews = {row["category"]: row for row in evidence["reviews"]}
     if len(reviews) != len(evidence["reviews"]) or set(reviews) != {"A", "M"}:
         raise ValueError("The publication profile requires distinct reviewed A and M successions")
@@ -319,11 +319,33 @@ def publication_evidence_profile() -> dict:
             key = field.lower() + "Path"
             if binding[key] != record["old" + field + "Path"]:
                 raise ValueError(f"{lane} predecessor {key} differs from its reviewed succession")
-            path = record["next" + field + "Path"]
-            if "sha256:" + hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != record["next" + field + "Sha256"]:
-                raise ValueError(f"{lane} successor {key} differs from its reviewed bytes")
-            binding[key] = path
+            for generation in ("old", "next"):
+                path = record[generation + field + "Path"]
+                if "sha256:" + hashlib.sha256((ROOT / path).read_bytes()).hexdigest() != record[generation + field + "Sha256"]:
+                    raise ValueError(f"{lane} {generation} {key} differs from its reviewed bytes")
+            binding[key] = record["next" + field + "Path"]
     return profile
+
+
+def publication_evidence_20261204_profile() -> dict:
+    return apply_review_successions(
+        publication_evidence_20261203_profile(),
+        ROOT / "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-04"
+             / "he-math-seki-h2-counterexample-AM/successions.actual.json",
+        source_verification.V13_CANDIDATE_20261204.profile_id, "1.3.3",
+    )
+
+
+def publication_evidence_profile() -> dict:
+    predecessor = publication_evidence_20261204_profile()
+    if PUBLICATION_PROFILE_20261204.read_bytes() != raw(predecessor):
+        raise ValueError("Immutable 4 December H2 publication profile differs from its derivation")
+    return apply_review_successions(
+        predecessor,
+        ROOT / "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-04"
+             / "he-math-seki-h3-tool-settings-AM/successions.actual.json",
+        PUBLICATION_PROFILE_ID, "1.3.4",
+    )
 
 
 def build_profile() -> dict:
@@ -483,10 +505,12 @@ def generated() -> dict[Path, bytes]:
     result[PUBLICATION_PROFILE_PREDECESSOR] = raw(publication_evidence_predecessor_profile())
     result[PUBLICATION_PROFILE_20261202] = raw(publication_evidence_20261202_profile())
     result[PUBLICATION_PROFILE_20261203] = raw(publication_evidence_20261203_profile())
+    result[PUBLICATION_PROFILE_20261204] = raw(publication_evidence_20261204_profile())
     result[PUBLICATION_PROFILE] = raw(publication_evidence_profile())
     result[source_verification.V13_CANDIDATE_PREDECESSOR.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_PREDECESSOR))
     result[source_verification.V13_CANDIDATE_20261202.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261202))
     result[source_verification.V13_CANDIDATE_20261203.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261203))
+    result[source_verification.V13_CANDIDATE_20261204.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261204))
     result[source_verification.V13_CANDIDATE.schema_path] = raw(source_verification.candidate_schema())
     result[OUTPUT / "profiles" / contracts.FIELD_REGISTRY_NAME] = raw(field_registry())
     result[OUTPUT / "package-redistribution-review.schema.json"] = raw(review)

@@ -387,7 +387,7 @@ const planarVectorIds = new Set(existsSync(planarVectorPath)
   ? readJson<{ managedGoalIds: string[] }>(planarVectorPath).managedGoalIds : [])
 const canonicalMath = structuredClone(canonicalMathWithPlanarVectors)
 // The split-layout and stage-placement decisions replay the exact predecessor
-// graph. Apply its reviewed H2 inverse only to this working copy. The final
+// graph. Replay the H3 and H2 amendments only on this working copy. The final
 // normalizer and compiler still consume the live catalog and its requirements.
 const hesseRequiresReview = readJson<{
   oldSha256WithoutLearningUnitLayer: string
@@ -398,10 +398,32 @@ const hesseRequiresReview = readJson<{
 }>(resolve(repoRoot,
   'curricula/DE/Gymnasium/quality/learning-units/hessen-mathematik-seki-kanten-h2-20261204/requires-changes.actual.json',
 ))
-if (sha256WithoutLearningUnitLayer(canonicalMathBytes) !== hesseRequiresReview.newSha256WithoutLearningUnitLayer) {
-  throw new Error('Current Mathematics catalog differs from the reviewed H2 graph')
-}
+const toolSettingsReview = readJson<{
+  goalId: string
+  currentCatalogSha256WithoutLearningUnits: string
+  previous: Required<Pick<LearningGoal, 'description' | 'descriptionEn' | 'resourceLinks' | 'requires'>>
+  current: Required<Pick<LearningGoal, 'description' | 'descriptionEn' | 'resourceLinks' | 'requires'>>
+}>(resolve(repoRoot,
+  'curricula/DE/Gymnasium/quality/learning-units/hessen-mathematik-werkzeugeinstellungen-h3-20261204/catalog-change.actual.json',
+))
 const predecessorGoals = new Map(canonicalMath.goals?.map(goal => [goal.id, goal] as const))
+const toolSettingsGoal = predecessorGoals.get(toolSettingsReview.goalId)
+if (sha256WithoutLearningUnitLayer(canonicalMathBytes) !== toolSettingsReview.currentCatalogSha256WithoutLearningUnits
+  || !toolSettingsGoal
+  || toolSettingsGoal.description !== toolSettingsReview.current.description
+  || toolSettingsGoal.descriptionEn !== toolSettingsReview.current.descriptionEn
+  || JSON.stringify(toolSettingsGoal.requires) !== JSON.stringify(toolSettingsReview.current.requires)
+  || JSON.stringify(toolSettingsGoal.resourceLinks) !== JSON.stringify(toolSettingsReview.current.resourceLinks)) {
+  throw new Error('Current Mathematics catalog differs from the reviewed tool-settings amendment')
+}
+toolSettingsGoal.description = toolSettingsReview.previous.description
+toolSettingsGoal.descriptionEn = toolSettingsReview.previous.descriptionEn
+toolSettingsGoal.requires = toolSettingsReview.previous.requires
+toolSettingsGoal.resourceLinks = toolSettingsReview.previous.resourceLinks
+if (createHash('sha256').update(JSON.stringify(canonicalMath, null, 2) + '\n').digest('hex')
+  !== hesseRequiresReview.newSha256WithoutLearningUnitLayer) {
+  throw new Error('Tool-settings amendment did not replay the reviewed H2 predecessor')
+}
 for (const change of hesseRequiresReview.changes) {
   const goal = predecessorGoals.get(change.id)
   if (!goal || JSON.stringify(goal.requires) !== JSON.stringify(change.newRequires)) {
