@@ -3003,7 +3003,7 @@ public class LearnerServiceTest {
 
     @Test
     @Transactional
-    void blockedIncompleteFocusDoesNotTriggerAutomaticFocusWidening() {
+    void blockedIncompleteStrictFocusProposesTheBroaderFocusWithoutWideningIt() {
         selectCompletedHessenSekTwoLkCurriculum();
         Learner learner = learnerRepository.findById(learnerId).orElseThrow();
         learner.setStrictMode(true);
@@ -3014,12 +3014,15 @@ public class LearnerServiceTest {
 
         var state = learnerService.getLearnerState(learnerId);
 
+        // The strict focus waits for the open orientation outside it. It stays incomplete, and instead of an empty
+        // frontier the learner gets the broader-focus choices (review of 4 December 2026). Nothing is widened until
+        // the learner accepts a choice.
         assertThat(state.goals().scope_completed()).isFalse();
         assertThat(state.frontier()).isEmpty();
-        assertThat(state.stateMachine().requiredAction()).isNotEqualTo("setScope");
-        assertThat(state.stateMachine().goalOptions())
-                .extracting(FrontierGoal::id)
-                .doesNotContain(CANONICAL_REPRESENTATION_CLUSTER_ID);
+        assertThat(state.stateMachine().requiredAction()).isEqualTo("setScope");
+        assertThat(state.stateMachine().goalOptions()).isNotEmpty();
+        assertThat(learnerService.getPlannedGoals(learnerId)).containsExactly(CANONICAL_CREATE_REPRESENTATION_ID);
+        assertThat(learnerService.getMastery(learnerId)).doesNotContainKey(CANONICAL_MATH_ORIENTATION_ID);
     }
 
     @Test

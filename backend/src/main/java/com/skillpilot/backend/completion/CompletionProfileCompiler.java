@@ -149,13 +149,21 @@ public final class CompletionProfileCompiler {
     CompiledCompletionProfile compileAutomaticProfile(CompletionProfileDefinition definition,
             Map<String, LearningGoal> canonicalGoals, Set<String> resolvedScopeTargetIds, Set<String> level2TargetIds,
             String curriculumGeneration, Set<String> voluntaryAssessments, Set<String> requiredRegularGoalIds) {
+        return compileAutomaticProfile(definition, canonicalGoals, resolvedScopeTargetIds, level2TargetIds,
+                curriculumGeneration, voluntaryAssessments, requiredRegularGoalIds, OwnDemand.NONE);
+    }
+
+    CompiledCompletionProfile compileAutomaticProfile(CompletionProfileDefinition definition,
+            Map<String, LearningGoal> canonicalGoals, Set<String> resolvedScopeTargetIds, Set<String> level2TargetIds,
+            String curriculumGeneration, Set<String> voluntaryAssessments, Set<String> requiredRegularGoalIds,
+            OwnDemand ownDemand) {
         if (definition == null || definition.schemaVersion() != 1 || !text(definition.id())
                 || !text(definition.revision()) || !text(definition.levelScopeRef())
                 || !text(definition.title().get("de")) || !text(definition.title().get("en"))) {
             fail("INVALID_PROFILE", "Scope identity, version and titles are required");
         }
         CompiledAutomaticCompletion graph = compileAutomatic(canonicalGoals, resolvedScopeTargetIds,
-                level2TargetIds, curriculumGeneration, requiredRegularGoalIds);
+                level2TargetIds, curriculumGeneration, requiredRegularGoalIds, ownDemand);
         if (!graph.assessmentGoalIds().containsAll(voluntaryAssessments) || !resolvedScopeTargetIds.containsAll(voluntaryAssessments)) {
             fail("INVALID_PROFILE", "Voluntary assessments must be actual assessment targets of this section");
         }
@@ -167,7 +175,7 @@ public final class CompletionProfileCompiler {
                 java.util.stream.IntStream.range(0, graph.size()).mapToObj(graph::prerequisiteIndices)
                         .toArray(int[][]::new),
                 graph.order(), graph.targetGoalIds(), graph.assessmentGoalIds(), obligations,
-                List.of(), true, required);
+                List.of(), true, required, graph.ownDemand());
     }
 
     /**
@@ -187,10 +195,23 @@ public final class CompletionProfileCompiler {
     CompiledAutomaticCompletion compileAutomatic(Map<String, LearningGoal> canonicalGoals,
             Set<String> resolvedScopeTargetIds, Set<String> level2TargetIds, String curriculumGeneration,
             Set<String> requiredRegularGoalIds) {
+        return compileAutomatic(canonicalGoals, resolvedScopeTargetIds, level2TargetIds, curriculumGeneration,
+                requiredRegularGoalIds, OwnDemand.NONE);
+    }
+
+    /**
+     * {@code requiredRegularGoalIds} carry full demand like every other obligation. The roots of {@code ownDemand}
+     * are obligations too, but their demand stops at the coverage; a root that is an obligation of another kind as
+     * well keeps that kind's full demand.
+     */
+    CompiledAutomaticCompletion compileAutomatic(Map<String, LearningGoal> canonicalGoals,
+            Set<String> resolvedScopeTargetIds, Set<String> level2TargetIds, String curriculumGeneration,
+            Set<String> requiredRegularGoalIds, OwnDemand ownDemand) {
         if (!text(curriculumGeneration)) fail("INVALID_GENERATION", "Curriculum generation is required");
         CompiledCompletionGraph graph = compileGraph(canonicalGoals, resolvedScopeTargetIds, level2TargetIds,
                 List.of(), List.of(), false);
-        if (!graph.targetGoalIds().containsAll(requiredRegularGoalIds)) {
+        if (!graph.targetGoalIds().containsAll(requiredRegularGoalIds)
+                || !graph.targetGoalIds().containsAll(ownDemand.rootGoalIds())) {
             fail("FOREIGN_TARGET", "Required regular learning must belong to the current atomic targets");
         }
         Set<String> assessments = new TreeSet<>();
@@ -200,7 +221,11 @@ public final class CompletionProfileCompiler {
             LearningGoal goal = canonicalGoals.get(id);
             if (isAssessment(goal) || isMemory(goal) || isRequiredUnitEntry(goal)) explicitObligations.add(id);
         }
-        return new CompiledAutomaticCompletion(graph, assessments, explicitObligations, curriculumGeneration);
+        Set<String> roots = new TreeSet<>(ownDemand.rootGoalIds());
+        roots.removeAll(explicitObligations);
+        explicitObligations.addAll(roots);
+        return new CompiledAutomaticCompletion(graph, assessments, explicitObligations, curriculumGeneration,
+                ownDemand.withRoots(roots));
     }
 
     public CompiledCompletionProfile compile(

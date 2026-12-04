@@ -28,7 +28,15 @@ public final class CompiledCompletionProfile extends CompiledCompletionGraph {
             List<String> goalIds, int[][] prerequisites, int[] order, Set<String> targets,
             Set<String> assessments, Set<String> protectedGoals, List<CompiledRule> rules, boolean automatic,
             Set<String> requiredAssessments) {
-        super(goalIds, prerequisites, order, targets, assessments, protectedGoals, rules);
+        this(definition, curriculumGeneration, goalIds, prerequisites, order, targets, assessments, protectedGoals,
+                rules, automatic, requiredAssessments, OwnDemand.NONE);
+    }
+
+    CompiledCompletionProfile(CompletionProfileDefinition definition, String curriculumGeneration,
+            List<String> goalIds, int[][] prerequisites, int[] order, Set<String> targets,
+            Set<String> assessments, Set<String> protectedGoals, List<CompiledRule> rules, boolean automatic,
+            Set<String> requiredAssessments, OwnDemand ownDemand) {
+        super(goalIds, prerequisites, order, targets, assessments, protectedGoals, rules, null, ownDemand);
         this.definition = definition;
         this.curriculumGeneration = curriculumGeneration;
         this.automatic = automatic;

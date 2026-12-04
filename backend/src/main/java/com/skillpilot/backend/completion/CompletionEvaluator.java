@@ -13,6 +13,8 @@ public final class CompletionEvaluator {
      * paths through explicitly mastered intermediate goals.
      * Every unmastered ordinary node outside that demand is implicitly complete in this
      * context, even when no mastery or assessment exists in the context.
+     * An open uncovered regular target (Product Owner, 3 December 2026) carries the same demand,
+     * but only into goals outside the coverage: a covered goal is demanded exactly as without the rule.
      */
     public CompletionEvaluation evaluateAutomatic(CompiledAutomaticCompletion graph, Set<String> mastery) {
         return evaluateAutomaticGraph(graph, mastery);
@@ -26,29 +28,34 @@ public final class CompletionEvaluator {
         int[] blockingObligation = new int[graph.size()];
         java.util.Arrays.fill(blockingObligation, -1);
         java.util.ArrayDeque<Integer> pending = new java.util.ArrayDeque<>();
+        Set<String> ownDemandRoots = graph.ownDemand().rootGoalIds();
         for (int i = 0; i < graph.size(); i++) {
             String id = graph.goalIds().get(i);
             mastered[i] = mastery.contains(id);
-            if (!mastered[i] && graph.protectedGoalIds().contains(id)) {
+            if (!mastered[i] && graph.protectedGoalIds().contains(id) && !ownDemandRoots.contains(id)) {
                 needed[i] = true;
                 blockingObligation[i] = i;
                 pending.addLast(i);
             }
         }
-        while (!pending.isEmpty()) {
-            int consumer = pending.removeFirst();
-            for (int prerequisite : graph.prerequisiteIndices(consumer)) {
-                if (needed[prerequisite]) continue;
-                needed[prerequisite] = true;
-                blockingObligation[prerequisite] = blockingObligation[consumer];
-                pending.addLast(prerequisite);
+        propagate(graph, pending, needed, blockingObligation, null, null);
+        // Second pass: the demand of an open uncovered regular target never enters a covered goal.
+        boolean[] ownDemand = new boolean[graph.size()];
+        for (int i = 0; i < graph.size(); i++) {
+            if (!mastered[i] && !needed[i] && ownDemandRoots.contains(graph.goalIds().get(i))) {
+                needed[i] = true;
+                ownDemand[i] = true;
+                blockingObligation[i] = i;
+                pending.addLast(i);
             }
         }
+        propagate(graph, pending, needed, blockingObligation, graph.ownDemand().coveredGoalIds(), ownDemand);
 
         Set<String> masteredIds = new LinkedHashSet<>();
         Set<String> waivedIds = new LinkedHashSet<>();
         Set<String> pendingTargets = new LinkedHashSet<>();
         Set<String> passedAssessments = new LinkedHashSet<>();
+        Set<String> ownDemandIds = new LinkedHashSet<>();
         Map<String, CompletionEvaluation.WaiverReason> reasons = new LinkedHashMap<>();
         Map<String, String> blockers = new LinkedHashMap<>();
         var reason = new CompletionEvaluation.WaiverReason("no_remaining_demand", java.util.List.of());
@@ -63,6 +70,7 @@ public final class CompletionEvaluator {
             } else if (!graph.protectedGoalIds().contains(id)) {
                 blockers.put(id, graph.goalIds().get(blockingObligation[i]));
             }
+            if (ownDemand[i] && !mastered[i]) ownDemandIds.add(id);
             if (graph.targetGoalIds().contains(id)) {
                 if (mastered[i]) masteredTargetCount++;
                 else if (!needed[i]) waivedTargetCount++;
@@ -72,7 +80,24 @@ public final class CompletionEvaluator {
         }
         return new CompletionEvaluation(masteredIds, waivedIds, pendingTargets, passedAssessments, reasons, blockers,
                 pendingTargets.isEmpty() && graph.protectedGoalIds().stream().allMatch(mastery::contains),
-                graph.targetGoalIds().size(), masteredTargetCount, waivedTargetCount, graph.requiredAssessmentGoalIds().size());
+                graph.targetGoalIds().size(), masteredTargetCount, waivedTargetCount, graph.requiredAssessmentGoalIds().size(),
+                ownDemandIds);
+    }
+
+    /** Breadth-first demand from the queued obligations; with {@code covered} it stops before a covered goal. */
+    private static void propagate(CompiledCompletionGraph graph, java.util.ArrayDeque<Integer> pending, boolean[] needed,
+            int[] blockingObligation, Set<String> covered, boolean[] marked) {
+        while (!pending.isEmpty()) {
+            int consumer = pending.removeFirst();
+            for (int prerequisite : graph.prerequisiteIndices(consumer)) {
+                if (needed[prerequisite]) continue;
+                if (covered != null && covered.contains(graph.goalIds().get(prerequisite))) continue;
+                needed[prerequisite] = true;
+                if (marked != null) marked[prerequisite] = true;
+                blockingObligation[prerequisite] = blockingObligation[consumer];
+                pending.addLast(prerequisite);
+            }
+        }
     }
 
     public CompletionEvaluation evaluate(CompiledCompletionProfile profile, Set<String> mastery) {

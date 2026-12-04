@@ -42,6 +42,25 @@ learning sections. Removed: "Vorbereitung vervollständigen" with its preview,
 the "Aufgabenabdeckung" comparison and the exam wording; do not rebuild them.
 See the decision at the top of `AGENTS.md` and §10.2.
 
+**Regular targets that nothing covers (Product Owner, 3 December 2026).** A
+regular target that no exam and no card deck of the learner's Personal
+Curriculum covers must be passed itself: it is an obligation of its own in the
+automatic completion (`LearnerService.ownDemand`), its uncovered prerequisites
+and preparations gain demand, and the coach offers it in chat once each
+prerequisite is passed or credited. Its demand stops at covered goals: a goal
+an assessment or deck covers keeps exactly the status it has without the rule,
+so it is passed itself or credited through the passed assessment, also when an
+uncovered target requires it. Coverage is computed once for the whole Personal
+Curriculum, without results, and cut to the scope being compiled; if it cannot
+be compiled, no target gets an obligation of its own and one warning names the
+scope. A selected unit assessment route (parts A to D of Hessian E.1) keeps its
+own obligations. Orientation goals and individual assessment offers are no
+obligations of their own, but an orientation goal that a demanded goal
+requires is demanded with it; preparations nothing needs stay outside the
+demand. A strict focus whose target waits for a goal outside it leads to the
+broader focus (`setScope`). Nothing stored is rewritten. See the decision at
+the top of `AGENTS.md`.
+
 **Quality status outside the maturity ladder (Product Owner, 3 December
 2026).** A curriculum the ladder M0–M7 does not cover is experimental, except
 a course built with units that states `learningUnitCoverage: "complete"`: its

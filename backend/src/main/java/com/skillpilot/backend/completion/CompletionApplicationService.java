@@ -23,6 +23,11 @@ public class CompletionApplicationService {
     private final Map<String, Map<String, LearningGoal>> canonicalGraphs = new LinkedHashMap<>(4, .75f, true);
     // Automatic scopes use the same fixed budgets independently of the sealed historical warm set.
     private final Map<AutomaticCacheKey, CompiledCompletionProfile> automaticCache = new LinkedHashMap<>(16, .75f, true);
+    // The coverage of an automatic scope is static like its compiled graph and kept with the same budgets.
+    private static final String COVERAGE_SEMANTICS_VERSION = "assessment-and-deck-coverage-v1";
+    private final Map<AutomaticCacheKey, OwnDemand> coverageCache = new LinkedHashMap<>(16, .75f, true);
+    // Goal IDs the coverage cache retains: the target and offer sets of each key and the covered set of each value.
+    private long coverageCachedNodes;
     private final Map<String, Map<String, LearningGoal>> automaticCanonicalGraphs = new LinkedHashMap<>(4, .75f, true);
     private static final int MAX_CACHED_CONTEXTS = 32;
     private static final long MAX_CACHED_EDGES = 500_000;
@@ -127,6 +132,15 @@ public class CompletionApplicationService {
     public synchronized CompiledCompletionProfile compileAutomatic(CompletionProfileDefinition definition,
             String canonicalGraphIdentity, Map<String, LearningGoal> canonicalGoals, Set<String> scopeTargetIds,
             Set<String> level2TargetIds, Set<String> voluntaryAssessments, Set<String> requiredRegularGoalIds) {
+        return compileAutomatic(definition, canonicalGraphIdentity, canonicalGoals, scopeTargetIds, level2TargetIds,
+                voluntaryAssessments, requiredRegularGoalIds, OwnDemand.NONE);
+    }
+
+    /** The cache key holds the roots and the coverage identity of {@code ownDemand}, never its covered set. */
+    public synchronized CompiledCompletionProfile compileAutomatic(CompletionProfileDefinition definition,
+            String canonicalGraphIdentity, Map<String, LearningGoal> canonicalGoals, Set<String> scopeTargetIds,
+            Set<String> level2TargetIds, Set<String> voluntaryAssessments, Set<String> requiredRegularGoalIds,
+            OwnDemand ownDemand) {
         if (!catalog.available()) throw new IllegalStateException("Completion curriculum generation is unavailable");
         if (canonicalGraphIdentity == null || canonicalGraphIdentity.isBlank()) {
             throw new IllegalArgumentException("A pinned canonical graph identity is required");
@@ -138,12 +152,13 @@ public class CompletionApplicationService {
         Set<String> targets = Set.copyOf(java.util.Objects.requireNonNull(scopeTargetIds));
         if (level2TargetIds == null || !level2TargetIds.containsAll(targets)) throw new ScopeNotApplicableException();
         AutomaticCacheKey key = new AutomaticCacheKey(definition, catalog.generation(), canonicalGraphIdentity,
-                AUTOMATIC_SEMANTICS_VERSION, targets, Set.copyOf(voluntaryAssessments), Set.copyOf(requiredRegularGoalIds));
+                AUTOMATIC_SEMANTICS_VERSION, targets, Set.copyOf(voluntaryAssessments), Set.copyOf(requiredRegularGoalIds),
+                ownDemand.rootGoalIds(), ownDemand.coverageIdentity());
         CompiledCompletionProfile compiled = automaticCache.get(key);
         telemetry.cacheRequest(CompletionTelemetry.CacheKind.COMPILED, compiled != null);
         if (compiled != null) return compiled;
-        compiled = telemetry.timeCompile(() -> compiler.compileAutomaticProfile(
-                definition, canonicalGoals, targets, level2TargetIds, catalog.generation(), voluntaryAssessments, requiredRegularGoalIds));
+        compiled = telemetry.timeCompile(() -> compiler.compileAutomaticProfile(definition, canonicalGoals, targets,
+                level2TargetIds, catalog.generation(), voluntaryAssessments, requiredRegularGoalIds, ownDemand));
         if (compiled.expandedEdgeCount() > maximumEdges || compiled.contextGoalIds().size() > maximumNodes) {
             throw new IllegalArgumentException("Automatic completion context exceeds the graph budget");
         }
@@ -160,6 +175,61 @@ public class CompletionApplicationService {
         automaticCachedNodes += compiled.contextGoalIds().size();
         recordCacheSize();
         return compiled;
+    }
+
+    /**
+     * The goals that an assessment or a card deck of this automatic scope requires, directly or transitively
+     * (Product Owner, 3 December 2026): the prerequisite closure of the scope's assessment and deck
+     * obligations, after its optional assessments are removed, as an {@link OwnDemand} without roots. Coverage
+     * belongs to the scope, not to a learner: no result is read. It is compiled once per scope identity and
+     * generation and cached beside the compiled scopes within the same node budget, which counts the IDs of the
+     * key and of the value; an entry above the budget is returned without being cached.
+     */
+    public synchronized OwnDemand automaticAssessmentCoverage(CompletionProfileDefinition definition,
+            String canonicalGraphIdentity, Map<String, LearningGoal> canonicalGoals, Set<String> scopeTargetIds,
+            Set<String> level2TargetIds, Set<String> voluntaryAssessments) {
+        if (!catalog.available()) throw new IllegalStateException("Completion curriculum generation is unavailable");
+        if (canonicalGraphIdentity == null || canonicalGraphIdentity.isBlank()) {
+            throw new IllegalArgumentException("A pinned canonical graph identity is required");
+        }
+        if (definition == null || definition.id() == null || !definition.id().startsWith("automatic:")) {
+            throw new IllegalArgumentException("An automatic scope identity is required");
+        }
+        Set<String> targets = Set.copyOf(java.util.Objects.requireNonNull(scopeTargetIds));
+        if (level2TargetIds == null || !level2TargetIds.containsAll(targets)) throw new ScopeNotApplicableException();
+        AutomaticCacheKey key = new AutomaticCacheKey(definition, catalog.generation(), canonicalGraphIdentity,
+                COVERAGE_SEMANTICS_VERSION, targets, Set.copyOf(voluntaryAssessments), Set.of(), Set.of(), "");
+        OwnDemand cached = coverageCache.get(key);
+        if (cached != null) return cached;
+        CompiledCompletionProfile scope = telemetry.timeCompile(() -> compiler.compileAutomaticProfile(
+                definition, canonicalGoals, targets, level2TargetIds, catalog.generation(), voluntaryAssessments, Set.of()));
+        Set<String> reached = new java.util.HashSet<>();
+        ArrayDeque<String> pending = new ArrayDeque<>();
+        for (String id : scope.protectedGoalIds()) {
+            LearningGoal goal = canonicalGoals.get(id);
+            if (CompletionProfileCompiler.isAssessment(goal) || CompletionProfileCompiler.isMemory(goal)) {
+                pending.addAll(scope.directPrerequisites(id));
+            }
+        }
+        while (!pending.isEmpty()) {
+            String id = pending.removeFirst();
+            if (reached.add(id)) pending.addAll(scope.directPrerequisites(id));
+        }
+        OwnDemand coverage = OwnDemand.coverage(reached);
+        long weight = coverageWeight(key, coverage);
+        if (weight > maximumNodes) return coverage;
+        while (!coverageCache.isEmpty() && (coverageCache.size() >= maximumContexts
+                || coverageCachedNodes + weight > maximumNodes)) {
+            AutomaticCacheKey oldest = coverageCache.keySet().iterator().next();
+            coverageCachedNodes -= coverageWeight(oldest, coverageCache.remove(oldest));
+        }
+        coverageCache.put(key, coverage);
+        coverageCachedNodes += weight;
+        return coverage;
+    }
+
+    private static long coverageWeight(AutomaticCacheKey key, OwnDemand coverage) {
+        return (long) key.targetGoalIds().size() + key.voluntaryAssessments().size() + coverage.coveredGoalIds().size();
     }
 
     public synchronized CompiledCompletionProfile compile(String profileId, String canonicalGraphIdentity,
@@ -274,5 +344,6 @@ public class CompletionApplicationService {
                             String canonicalGraphIdentity, String resolverSemanticsVersion) { }
     private record AutomaticCacheKey(CompletionProfileDefinition definition, String generation,
             String canonicalGraphIdentity, String resolverSemanticsVersion, Set<String> targetGoalIds,
-            Set<String> voluntaryAssessments, Set<String> requiredRegularGoalIds) { }
+            Set<String> voluntaryAssessments, Set<String> requiredRegularGoalIds, Set<String> ownDemandGoalIds,
+            String coverageIdentity) { }
 }

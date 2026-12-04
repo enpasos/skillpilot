@@ -54,12 +54,14 @@ import org.springframework.web.server.ResponseStatusException;
 
 /**
  * Walkthroughs in coach chat on the real catalog for the rule of 3 December 2026 that a Gymnasium subject delivered
- * without a view takes its catalog clusters as units, with AutoPilot off and on: English in Hesse (upper stage), Biology
- * in Bavaria (upper stage) and Politics and Economics in Bavaria (lower stage). A learner who has passed what one unit
- * requires outside it focuses the unit through the published navigation options (its focus is the cluster's goal ID)
- * and learns it in chat only. The unit's complete plan selection is its atoms. The subject root is a unit too: its
- * opening, the subject's orientation goal, comes first for a learner who starts there. A unit whose goals the automatic
- * completion waives all is reached and focused, and the walk asserts that the coach then offers nothing.
+ * without a view takes its catalog clusters as units, with AutoPilot off and on: English in Hesse (upper stage),
+ * Biology in Bavaria (upper stage), Politics and Economics in Bavaria (lower stage), German in Bremen and Italian in
+ * Bavaria (upper stage, subjects without a single exam). A learner who has passed what one unit requires outside it
+ * focuses the unit through the published navigation options (its focus is the cluster's goal ID) and learns it in chat
+ * only, every goal of it up to the last: a regular target that no exam and no deck covers must be passed itself
+ * (Product Owner, 3 December 2026), so no goal of a catalog unit is waived, also in a subject without exams. The unit's
+ * complete plan selection is its atoms. The subject root is a unit too: its opening, the subject's orientation goal,
+ * comes first for a learner who starts there.
  *
  * <p>The task rule of package A runs on the catalog as on every learner tree, the clusters being its sections (rule 3):
  * a unit's atoms hold the tasks moved into it. A cluster the rule leaves without a goal ("Übungen Q1" of English in
@@ -77,7 +79,8 @@ import org.springframework.web.server.ResponseStatusException;
         ClaudeV1TestProperties.ENABLED,
         ClaudeV1TestProperties.SIGNING_SECRET,
         ClaudeV1TestProperties.CAPABILITY_SECRET,
-        ClaudeV1TestProperties.BETA_DISABLED
+        ClaudeV1TestProperties.BETA_DISABLED,
+        "skillpilot.claude.connector.v1.max-tool-calls-per-connection-per-minute=600"
 })
 @ActiveProfiles("test")
 class ClaudeV1CatalogUnitWalkthroughIntegrationTest {
@@ -85,6 +88,8 @@ class ClaudeV1CatalogUnitWalkthroughIntegrationTest {
     private static final String ENGLISH = "c8c84073-46ae-57ec-898a-882d08d7a72f";
     private static final String BIOLOGY = "08a43a1b-d97e-522c-9dfa-c950a493364e";
     private static final String POLITICS = "51b60137-46e8-5498-973e-ea38bb32f327";
+    private static final String GERMAN = "67bd301b-e11a-582d-94ba-4f4b1a4cefff";
+    private static final String ITALIAN = "25c6b527-10d6-5d92-9d76-fab23585f29b";
     private static final String ENGLISH_ROOT = "c787e8c5-fc6e-5a8b-8482-92a8fe65553f";
     private static final String ENGLISH_OPENING = "8610bd4b-6c16-579e-a741-5f602b3c2ea4";
     /** "Übungen Q1" of English: its two tasks move into the unit of what they examine; it reads as the subject root. */
@@ -110,11 +115,20 @@ class ClaudeV1CatalogUnitWalkthroughIntegrationTest {
                         "aefe30a8-cb8e-54dc-b1db-da7634f32584", null),
                 new Walk("Biologie Bayern SekII, Q1.1", BIOLOGY, "DE-BY", "SekII",
                         "9eb03a1e-33e2-5a40-9307-7769d5df08e9", null),
-                // Every goal of this unit is waived by the automatic completion (no remaining demand): see below.
+                // A unit of a subject without exams: before 3 December 2026 the automatic completion waived all its goals.
                 new Walk("Politik und Wirtschaft Bayern SekI, Kommune und Bayern", POLITICS, "DE-BY", "SekI",
                         "77e75973-99ea-53b5-b0ee-0148cce19bea", null),
                 new Walk("Politik und Wirtschaft Bayern SekI, Q1.1 Verfassung und Rechtsstaat", POLITICS, "DE-BY", "SekI",
-                        "8438a4b4-1275-51de-a222-c421b243d6fc", null));
+                        "8438a4b4-1275-51de-a222-c421b243d6fc", null),
+                // A subject without exams (its four decks cover five regular targets): a cluster two levels down, and the root.
+                new Walk("Deutsch Bremen SekII, E1 Sprache", GERMAN, "DE-HB", "SekII",
+                        "53462f11-c368-51df-bb68-c36a83d761b1", null),
+                new Walk("Deutsch Bremen SekII, the subject root", GERMAN, "DE-HB", "SekII",
+                        "a9154942-479f-54e7-9f65-7312be75686d", "eff86a92-e048-5494-b561-6ecdda1fbf67"),
+                // A subject without exams and decks whose root is its only cluster: its opening and six regular targets,
+                // learned without a focus, since the overview the learner reads without one stands for the root.
+                new Walk("Italienisch Bayern SekII, the subject root", ITALIAN, "DE-BY", "SekII",
+                        "cb32eb5a-9a4b-5dd5-80be-73d8fbda172c", "7c89bfc4-b001-59c1-9a19-9c9e4a83fd21"));
         String only = System.getenv().getOrDefault("SKILLPILOT_CATALOG_WALK_ONLY", ".*");
         return walks.stream().filter(walk -> walk.name().matches(only))
                 .flatMap(walk -> Stream.of(Arguments.of(walk, false), Arguments.of(walk, true)));
@@ -171,6 +185,9 @@ class ClaudeV1CatalogUnitWalkthroughIntegrationTest {
         // The published navigation options name the unit by its cluster's goal ID; the coach reaches it one level per
         // step (4 December 2026) and focuses it with them.
         JsonNode navigation = descendTo(walk.unit(), invoke(projection, "catalogTrees"));
+        // Where the subject's root is its only unit, the learner without a focus already reads it (no focus is written).
+        List<String> unitFocus = navigation == null ? List.of() : List.of(walk.unit());
+        if (navigation == null) navigation = read(ClaudeV1Contract.TOOL_GET_NAVIGATION_OPTIONS, Map.of());
         JsonNode option = null;
         List<String> offered = new ArrayList<>();
         for (JsonNode candidate : navigation.path("navigationOptions")) {
@@ -178,69 +195,134 @@ class ClaudeV1CatalogUnitWalkthroughIntegrationTest {
             offered.addAll(goalIds);
             if (goalIds.equals(List.of(walk.unit()))) option = candidate;
         }
-        assertThat(option).as("the navigation options of %s reach the unit; offered %s", walk, offered).isNotNull();
-        write(ClaudeV1Contract.TOOL_SET_FOCUS, navigation, Map.of("goalIds", List.of(walk.unit())));
-        assertThat(focusIds()).containsExactly(walk.unit());
-
-        // A goal that the automatic completion waives (no assessment, card or unit entry needs it: "no remaining
-        // demand") is implicitly completed and never offered in the frontier, with or without units by rule. A unit all
-        // of whose goals are waived is focused in chat and then offers nothing: asserted exactly, named in the report.
-        Set<String> waived = waivers();
-        List<String> demanded = placed.stream().filter(id -> !waived.contains(id)).toList();
-        if (demanded.isEmpty()) {
-            JsonNode context = context();
-            assertThat(activeId(context)).as("nothing of %s is started", walk).isBlank();
-            assertThat(frontierIds(context)).as("the frontier of the focused unit %s", walk).isEmpty();
-            System.out.println("CatalogWalk finding: " + walk.name() + ", AutoPilot " + autoPilot + ": unit of " + atoms.size()
-                    + " atoms reached by the navigation options and focused, but all " + placed.size()
-                    + " goals are waived by the automatic completion (no remaining demand), so the coach offers none;"
-                    + " state machine " + context.path("stateMachine"));
-            return;
+        if (!unitFocus.isEmpty()) {
+            assertThat(option).as("the navigation options of %s reach the unit; offered %s", walk, offered).isNotNull();
+            write(ClaudeV1Contract.TOOL_SET_FOCUS, navigation, Map.of("goalIds", List.of(walk.unit())));
         }
+        assertThat(focusIds()).containsExactlyElementsOf(unitFocus);
+
+        // Product Owner, 3 December 2026: a regular target that no exam and no deck covers must be passed itself. The
+        // atoms of a catalog unit are regular targets, so none of them is waived for a learner who arrives at the unit
+        // in order: each waits for its own pass, its exam or its deck (before, a unit of a subject without exams could
+        // read as entirely waived, and the coach offered nothing in it).
+        Set<String> waived = waivers();
+        assertThat(waived).as("regular targets of %s waived by the automatic completion", walk).doesNotContainAnyElementsOf(placed);
+        // The walk passes every goal of the unit in chat, one at a time as the coach offers it, up to the last one. Two
+        // offers besides the frontier are followed as a coach follows them: an exam of the final-assessment layer
+        // (release kind offer: the Abitur tasks of English in Hesse, which the task rule moved into the subject root)
+        // is never in the frontier of an ordinary focus and is attempted directly through the published completion
+        // choice; and where a deck's cards fall due, the card step comes before AutoPilot starts anything (decision of
+        // 23 November 2026), so the learner names the next goal of the unit, and the deck itself is not walked here.
         List<String> learned = new ArrayList<>();
-        JsonNode first = null;
-        for (int step = 0; step < Math.min(3, demanded.size()); step++) {
-            JsonNode context = context();
-            if (first == null) first = context;
+        List<String> direct = new ArrayList<>();
+        int cardStepsFirst = 0;
+        JsonNode context = context();
+        JsonNode first = context;
+        while (!passed().containsAll(placed)) {
+            int step = learned.size();
+            assertThat(step).as("steps in %s, learned %s", walk, learned).isLessThan(placed.size());
             String active = activeId(context);
-            if (autoPilot && step > 0) assertThat(active).as("AutoPilot starts the next goal after step %d", step - 1).isNotBlank();
             List<String> learnable = learnable(context).stream().filter(placed::contains).toList();
+            boolean cardsDue = context.path("cardStep").path("dueCards").asInt() > 0
+                    && context.path("cardStep").path("practiceAction").isObject();
+            if (autoPilot && step > 0 && active.isBlank()) {
+                assertThat(cardsDue || learnable.isEmpty()).as("AutoPilot starts the next goal after step %d: state machine %s,"
+                        + " frontier %s, card step %s", step - 1, context.path("stateMachine"), frontierIds(context),
+                        context.path("cardStep")).isTrue();
+                if (cardsDue && !learnable.isEmpty()) cardStepsFirst++;
+            }
             String goal = !active.isBlank() && autoPilot ? active : placed.contains(active) ? active
                     : learnable.isEmpty() ? null : learnable.getFirst();
+            if (goal == null) {
+                goal = attemptDirectly(context, placed, walk);
+                if (goal != null) {
+                    direct.add(goal);
+                    context = context();
+                }
+            }
             if (goal == null) diagnose(walk, autoPilot, placed, context);
             assertThat(goal).as("step %d offers a goal of the unit in chat: active '%s', frontier %s", step, active,
                     frontierIds(context)).isNotNull();
             complete(activate(context, goal));
             learned.add(goal);
+            // A long walk goes on in a new chat now and then, as a learner's does, within the tool-call rate of one chat.
+            if (learned.size() % 30 == 0) newChat();
+            context = context();
             // The card step of the coach names the unit or a unit above it, never a section of a view.
-            JsonNode cardStep = context().path("cardStep");
+            JsonNode cardStep = context.path("cardStep");
             if (cardStep.path("scopeId").isTextual()) {
                 assertThat(cardStep.path("scopeId").asText()).as("card scope after %s", goal).doesNotStartWith("composition:");
             }
         }
-        assertThat(learned.getFirst()).as("first goal learned in %s", walk).isIn(placed);
-        assertThat(learned).as("every goal learned in %s lies in the unit", walk).allSatisfy(goal -> assertThat(placed).contains(goal));
-        assertThat(focusIds()).as("the focus stays the cluster's goal ID").containsExactly(walk.unit());
+        assertThat(learned).as("every goal of %s is learned once, in chat", walk).doesNotHaveDuplicates()
+                .containsExactlyInAnyOrderElementsOf(placed);
+        if (unitFocus.isEmpty()) {
+            // Without a chosen focus the backend keeps the overview root as the learner's focus; it holds exactly the
+            // targets of the subject's root and stands for it.
+            Object service = AopTestUtils.getUltimateTargetObject(learnerService);
+            Object current = projection();
+            Set<String> rootTargets = ReflectionTestUtils.invokeMethod(service, "projectedAtomicTargetIds", List.of(walk.unit()), current);
+            Set<String> focusTargets = ReflectionTestUtils.invokeMethod(service, "projectedAtomicTargetIds", focusIds(), current);
+            if (!focusIds().isEmpty()) assertThat(focusTargets).as("the focus %s stands for %s", focusIds(), walk).isEqualTo(rootTargets);
+        } else {
+            assertThat(focusIds()).as("the focus stays the cluster's goal ID").containsExactlyElementsOf(unitFocus);
+        }
         if (walk.opening() != null) {
             // The ordinary orientation rule offers the unit's opening first to a learner who starts there.
             assertThat(learned.getFirst()).isEqualTo(walk.opening());
             if (!autoPilot) assertThat(frontierIds(first).stream().filter(placed::contains).toList()).containsExactly(walk.opening());
         }
+        assertThat(learnable(context).stream().filter(placed::contains).toList()).as("nothing of %s is left to learn", walk).isEmpty();
         System.out.println("CatalogWalk: " + walk.name() + ", AutoPilot " + autoPilot + ": unit of " + atoms.size()
                 + " atoms (" + movedIn.size() + " tasks moved in, the catalog's tasks " + (placement == null ? Map.of() : placement.counts())
                 + ", " + (placement == null ? 0 : placement.emptiedSections().size()) + " clusters emptied)"
                 + ", navigation offered " + offered.size() + " options, first context active '" + activeId(first)
                 + "' frontier " + frontierIds(first).stream().filter(placed::contains).count() + " of the unit, "
-                + demanded.size() + " goals with demand, learned " + learned
-                + ", card step " + context().path("cardStep"));
+                + placed.size() + " goals to learn (" + (atoms.size() - placed.size()) + " decks), none waived, all "
+                + learned.size() + " learned in chat (" + direct.size() + " exams attempted directly through the published"
+                + " completion choice, " + cardStepsFirst + " times a due card step came before AutoPilot), first "
+                + learned.subList(0, Math.min(3, learned.size())) + ", card step " + context.path("cardStep"));
+    }
+
+    /**
+     * The direct attempt a coach starts in chat when the frontier offers nothing more of the unit: the published
+     * completion choice "Prüfung direkt versuchen" for an open exam of the unit. Returns the exam, now active, or null.
+     */
+    private String attemptDirectly(JsonNode context, Set<String> placed, Walk walk) throws Exception {
+        Map<String, LearningGoal> visible = invoke(projection(), "visibleGoals");
+        Set<String> passed = passed();
+        for (JsonNode choice : context.path("levelCompletion").path("choices")) {
+            String label = choice.asText();
+            if (!label.startsWith("Prüfung direkt versuchen: ")) continue;
+            String title = label.substring("Prüfung direkt versuchen: ".length());
+            List<String> exams = placed.stream().filter(id -> !passed.contains(id) && visible.get(id) != null
+                    && title.equals(visible.get(id).getTitle())).toList();
+            if (exams.size() != 1) continue;
+            write(ClaudeV1McpContractAdapter.TOOL_CHOOSE_COMPLETION_ROUTE, context, Map.of("choice", label));
+            JsonNode pending = context().path("completionContract").path("receiptCapability");
+            if (pending.isTextual()) read(ClaudeV1CompletionContractRegistry.TOOL_CONFIRM, Map.of("receiptCapability", pending.asText()));
+            assertThat(activeId(context())).as("the direct attempt at %s in %s", title, walk).isEqualTo(exams.getFirst());
+            return exams.getFirst();
+        }
+        return null;
+    }
+
+    private Set<String> passed() {
+        Set<String> passed = new HashSet<>();
+        masteries.findByLearner_SkillpilotId(learnerId).forEach(mastery -> {
+            if (Mastery.isMastered(mastery.getValue())) passed.add(mastery.getGoalKey());
+        });
+        return passed;
     }
 
     /**
      * The navigation that offers the unit, reached in chat one level per step (4 December 2026): while the unit is not
      * offered, the coach focuses the offered cluster of the catalog tree that holds it. The subject root is not offered
      * where the focus already holds exactly its targets (a learner who has chosen no focus); it is offered from each of
-     * its child units, so the coach first steps into the first child offered.
+     * its child units, so the coach first steps into the first child offered. Null where the root is the subject's only
+     * unit and the learner without a focus already reads it.
      */
+    @SuppressWarnings("unchecked")
     private JsonNode descendTo(String unit, Object trees) throws Exception {
         List<String> trail = new ArrayList<>();
         for (int step = 0; step < 12; step++) {
@@ -256,6 +338,15 @@ class ClaudeV1CatalogUnitWalkthroughIntegrationTest {
                 if (child == null) child = goalIds.getFirst();
             }
             String next = towards != null ? towards : child;
+            // A subject whose root is its only unit (Italian in Bavaria): a learner who has chosen no focus reads the
+            // overview root, which holds exactly the root's targets and stands for it, so the root is not offered and no
+            // step leads there (pull request #356). The walk learns the unit without a focus.
+            if (next == null && step == 0 && focusIds().isEmpty()
+                    && !((Map<String, String>) ReflectionTestUtils.invokeMethod(trees, "parents")).containsKey(unit)
+                    && ((Set<String>) ReflectionTestUtils.invokeMethod(trees, "descendants", unit)).stream()
+                            .noneMatch(id -> Boolean.TRUE.equals(ReflectionTestUtils.invokeMethod(trees, "cluster", id)))) {
+                return null;
+            }
             assertThat(next).as("a step towards %s after %s", unit, trail).isNotNull();
             trail.add(next);
             write(ClaudeV1Contract.TOOL_SET_FOCUS, navigation, Map.of("goalIds", List.of(next)));
@@ -494,10 +585,7 @@ class ClaudeV1CatalogUnitWalkthroughIntegrationTest {
 
     /**
      * Prior knowledge of a learner who arrives at the unit in order: every goal the unit's goals require outside the unit,
-     * directly or transitively (a requirement on a cluster counting for its atoms), is passed, and nothing else. A
-     * learner who has passed everything else can find the unit's goals waived as preparation by the automatic
-     * completion profile (Politics and Economics in Bavaria, lower stage: all five goals of this unit), which empties
-     * the frontier with or without units by rule; that is the completion rule, not the unit's, and not walked here.
+     * directly or transitively (a requirement on a cluster counting for its atoms), is passed, and nothing else.
      */
     private void credit(Set<String> unit) {
         Object projection = projection();

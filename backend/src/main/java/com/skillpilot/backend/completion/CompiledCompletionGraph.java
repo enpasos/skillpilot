@@ -18,6 +18,7 @@ class CompiledCompletionGraph {
     private final Set<String> protectedGoalIds;
     private final List<CompiledRule> rules;
     private final Set<String> demandGoalIds;
+    private final OwnDemand ownDemand;
 
     CompiledCompletionGraph(
             List<String> goalIds,
@@ -33,6 +34,13 @@ class CompiledCompletionGraph {
     CompiledCompletionGraph(List<String> goalIds, int[][] prerequisites, int[] topologicalOrder,
             Set<String> targetGoalIds, Set<String> assessmentGoalIds, Set<String> protectedGoalIds,
             List<CompiledRule> rules, Set<String> obligations) {
+        this(goalIds, prerequisites, topologicalOrder, targetGoalIds, assessmentGoalIds, protectedGoalIds, rules,
+                obligations, OwnDemand.NONE);
+    }
+
+    CompiledCompletionGraph(List<String> goalIds, int[][] prerequisites, int[] topologicalOrder,
+            Set<String> targetGoalIds, Set<String> assessmentGoalIds, Set<String> protectedGoalIds,
+            List<CompiledRule> rules, Set<String> obligations, OwnDemand ownDemand) {
         this.goalIds = List.copyOf(goalIds);
         Map<String, Integer> index = new LinkedHashMap<>();
         for (int i = 0; i < goalIds.size(); i++) index.put(goalIds.get(i), i);
@@ -52,6 +60,11 @@ class CompiledCompletionGraph {
             if (demand.add(id)) pending.addAll(directPrerequisites(id));
         }
         this.demandGoalIds = immutableSet(demand);
+        // Only the coverage inside this context matters; the roots are protected goals of this context.
+        Set<String> covered = new LinkedHashSet<>(ownDemand.coveredGoalIds());
+        covered.retainAll(this.indices.keySet());
+        this.ownDemand = ownDemand.rootGoalIds().isEmpty() ? OwnDemand.NONE
+                : new OwnDemand(ownDemand.rootGoalIds(), covered, ownDemand.coverageIdentity());
     }
 
     static <T> Set<T> immutableSet(Set<T> values) {
@@ -64,6 +77,8 @@ class CompiledCompletionGraph {
     public Set<String> assessmentGoalIds() { return assessmentGoalIds; }
     public Set<String> requiredAssessmentGoalIds() { return assessmentGoalIds; }
     public Set<String> protectedGoalIds() { return protectedGoalIds; }
+    /** Uncovered regular targets whose demand stops at the coverage (Product Owner, 3 December 2026). */
+    public OwnDemand ownDemand() { return ownDemand; }
     public long expandedEdgeCount() {
         long count = 0;
         for (int[] row : prerequisites) count += row.length;

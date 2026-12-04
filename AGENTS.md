@@ -108,6 +108,108 @@ parameter `offering` of a package and a campaign link with `f`
 completion route can keep a `currentGoalId` that a read just cleared; the
 display filter does not mask a merged pair.
 
+## Product decision of 3 December 2026: a regular target that nothing covers must be passed itself
+
+On **3 December 2026** the Product Owner decided: a regular target that no
+exam and no card deck of the learner's scope covers must be passed itself. For
+a target that an assessment covers everything stays as it is: it is passed on
+its own, or credited through the passed assessment. The rule for the parts A to
+D of the Hessian E.1 unit assignment is untouched.
+
+**Why.** The automatic completion gave a goal demand only as an obligation
+(assessment, card deck, required unit entry, required regular goal) or as a
+prerequisite of one. A regular target without such a consumer was waived with
+`no_remaining_demand` before the learner had done anything, together with the
+preparations only it needed. In chat a learner of Politik und Wirtschaft,
+Bavaria, Sek I (no exam) was offered only card decks after 16 goals; 298 of
+its 308 regular targets were waived at the start.
+
+**The rule as built.**
+
+- A *regular target* is an atom of the seeds of the learner's learning basis
+  (`learningScope().seedAtomicGoalIds()`; without a learning basis the targets
+  minus the preparations) that is no assessment, no card deck and no
+  orientation goal.
+- It is *covered* when it lies in the prerequisite closure of an assessment or
+  deck obligation of the learner's Personal Curriculum. The closure is computed
+  without results on the compiled scope `automatic:personal-curriculum`, after
+  the individual assessment offers that this scope treats as optional are
+  removed (`CompletionApplicationService.automaticAssessmentCoverage`), and is
+  cached beside the compiled scopes per scope identity and catalog generation.
+  Cache keys hold a digest of the coverage, the cache counts the IDs of its
+  keys and entries against its budget and keeps no entry above it. When the
+  coverage cannot be compiled (for example a cycle), no regular target gets an
+  obligation of its own and one warning names the scope identity; the scopes
+  read as without the rule.
+- An uncovered regular target is an obligation of its own
+  (`LearnerService.ownDemand`, carried as `OwnDemand` into the compiled
+  scope), cut to the targets of the scope being compiled. Its demand reaches
+  only goals outside the coverage: its uncovered prerequisites, preparations
+  with a learning place included, carry derived demand, while a covered goal
+  keeps exactly the status that the assessments, decks and the earlier
+  required set (extension preparations, exercises marked
+  `requiredForRegularLearning`) give it (`CompletionEvaluator`, second pass). The direct pass of
+  an exam therefore still credits what it covers, also when an uncovered
+  target requires it (Hessian Mathematics G9: the passed exam `4f265904`
+  credits "Diagramme lesen", and "Diagramme deuten", which no exam covers, is
+  offered on that credit). The frontier offers an uncovered target once each
+  prerequisite is passed or credited (`CompletionEvaluation.ownDemandGoalIds`).
+  A unit scope never takes over a goal that an assessment elsewhere in the
+  Personal Curriculum covers. The automatic completion, the frontier,
+  `scope_completed`, the completion route tools and the plan completion
+  (`getLearningPlanCompletionContext`) read the same obligations.
+- A strict focus whose open target waits for an open target of the Personal
+  Curriculum outside the focus is not complete and offers nothing to start; the
+  backend leads to the broader focus (`requiredAction=setScope` with its
+  choices), as for a completed focus. The same dead end existed before the rule
+  for a strict focus on an exam whose open prerequisite lies outside it.
+- Unchanged: a selected unit assessment route keeps an empty required set (four
+  matching passes A to D still complete Hessian E.1); extension preparations
+  and exercises marked `requiredForRegularLearning`; the refusal of a required
+  goal outside the graph's targets; exams, decks, orientation goals and
+  required unit entries; the card release (a card enters the box only when its
+  understanding goals are passed or credited); every stored result. A covered
+  goal keeps derived demand only; not every regular target is an obligation.
+  Orientation goals are no obligations of their own, but one that a demanded
+  goal requires is demanded with it (Bavaria, Italian Sek II: the opening
+  `7c89bfc4` before its six regular targets).
+- A covered regular target can stay pending after every exam and deck is
+  passed when another unchanged obligation requires it, as without the rule
+  (Hessian Physics Sek II and cross-stage: the required unit entries
+  `09029573` "Freier Fall experimentell untersuchen" and `971beafa`
+  "Gleichförmige Bewegung und Geschwindigkeit" and the required exercise
+  `e0004439`).
+- Nothing stored is rewritten. A stored automatic completion workflow keeps its
+  revision and is evaluated under the rule: a scope that read complete only
+  because uncovered targets were waived reads incomplete, without a notice. The
+  completion contract of the coach (fingerprint of tools and instructions) does
+  not change.
+
+**Measurement of 4 December 2026 on the catalog after package H5 (commit
+`5521cfe47f`).** This paragraph records one measurement, bound to that
+commit; later curriculum packages do not update it, so its totals are no
+standing facts. The scratch harness `WaivedTargetsMeasurementTest` (not committed) evaluates
+a fresh learner in 1,506 rows: each subject of the Gymnasium catalog alone,
+for every Land and the stages Sek I, Sek II and cross-stage, with course (GK,
+LK) and duration (G8, G9) varied separately and a variant skipped when its
+regular targets equal those of its base row. 1,073 rows hold 200,745 regular
+targets; none is waived (before the rule, on 3 December 2026 and that day's
+catalog, 845 rows waived 61,212 of 200,769). 61,223 of them are uncovered.
+With every exam and deck passed and nothing else, the pending regular targets
+are exactly the uncovered ones in 1,069 rows; in the other four, Hessian
+Physics Sek II and cross-stage with GK or LK, 10 or 11 covered targets are
+pending as well, through the obligations named above. No covered goal has
+another status than without the rule, at empty mastery and with every exam
+and deck passed. 22,327 preparations with a learning place carry demand and
+none is waived. For a fresh learner 84 goals stay outside the demand: 80
+Physics orientation goals in 58 rows that no target requires, and the
+individual assessment offer of the Hessian E.1 material in the four Hessian
+Physics rows named above. Passing everything the required frontier offers,
+round by round, reaches every regular target: Politik und Wirtschaft Bavaria
+Sek I 308 of 308, Biologie Bavaria Sek II 352 of 352, Physik Hesse Sek II GK
+288 of 288, Englisch Hesse Sek II 89 of 89. The measurements of 3 and
+4 December 2026 before H5 are in the history of pull request #363.
+
 ## Product decision of 3 December 2026: every section of a view is a learning unit
 
 On **3 December 2026** the Product Owner ordered the conversion to learning
@@ -1881,9 +1983,13 @@ Interpretation rules:
   invalid authored Level 2 references remain configuration errors.
 - Level 3 focus widening follows the single learner-facing `contains` path
   toward the root. The backend publishes strict supersets that add at least one
-  unmastered target, nearest suitable ancestor first. It proposes widening only
-  after actual current-focus completion, never from an empty frontier alone,
-  and persists the published option only after learner acceptance. With
+  unmastered target, nearest suitable ancestor first. It proposes widening
+  after actual current-focus completion, and (4 December 2026, decided by
+  Claude under the Product Owner's standing approval and reported to him) for
+  a strict focus whose open target waits for an open target of the Personal
+  Curriculum outside the focus, which stays incomplete; never from an empty
+  frontier alone. It persists the published option only after learner
+  acceptance. With
   multiple focus roots, widening replaces only the covered branch and the
   option's complete ordered `goalIds` payload retains every independent root
 - **Chat navigation reaches child units (3 December 2026, decided by Claude
@@ -3368,8 +3474,11 @@ A while the local exam Q is open. Once all relevant local assessment/card
 obligations are met, A and B can be recognized and remain completed for later
 units. A child unit can finish while a later or parent exam is open. A temporary
 focus is not a learning unit. Uncovered ordinary endpoints are authoring
-faults, never zero-work recognition; a failed structural calculation gives no
-new implicit credit. Required card targets remain explicit independently.
+faults, never zero-work recognition: since 3 December 2026 the runtime requires
+a regular target that no assessment and no card deck of the learner's Personal
+Curriculum covers to be passed itself (see the decision at the top). A failed
+structural calculation gives no new implicit credit. Required card targets
+remain explicit independently.
 
 **Confirmation of 11 November 2026 (Product Owner).** This recognition rule
 stays: implicit mastery is derived per valid local contract of the owning
@@ -3535,6 +3644,25 @@ Agents that recommend tasks should:
 
 The frontier is backend-owned (§12.1). The Cockpit and the coach adapters
 consume the backend result instead of recomputing it.
+
+The required frontier (what the coach offers in chat) holds the goals with
+remaining demand: the open obligations of the automatic completion
+(assessments, card decks, required unit entries, required regular goals) and
+their open prerequisites. Since 3 December 2026 every regular target that no
+assessment and no card deck of the learner's Personal Curriculum covers is an
+obligation of its own, so the coach offers it until it is passed; it is
+offered once each prerequisite is passed or credited. A covered goal keeps the
+demand and credit it has without the rule: it is offered while an assessment,
+deck or other unchanged obligation that requires it is open, and credited once
+none is, also when an uncovered target requires it. Orientation goals are no
+obligations of their own; one that a demanded goal requires is demanded with
+it (Bavaria, Italian Sek II: the opening `7c89bfc4` before the six regular
+targets), and a material-bound opening can be an explicit obligation.
+Preparations that nothing needs stay outside the demand and remain available
+on explicit choice. A strict focus whose open target waits for an open target
+of the Personal Curriculum outside the focus offers nothing to start; the
+backend then leads to the broader focus (`requiredAction=setScope` with its
+choices, as for a completed focus) and the focus stays incomplete.
 
 A deck the runtime cannot resolve counts as not passed in the frontier's
 demand (3 December 2026, after the phase 2 runtime review). Such a deck (no

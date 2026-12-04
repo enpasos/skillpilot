@@ -122,6 +122,33 @@ class AutomaticCompletionApplicationServiceTest {
         }
     }
 
+    /**
+     * The coverage of a Personal Curriculum (Product Owner, 3 December 2026) is cached within the node budget of the
+     * compiled scopes. The budget counts every ID an entry retains, the targets and offers of its key as well as its
+     * covered goals, and an entry above the budget is returned without being cached.
+     */
+    @Test void coverageCacheCountsTheIdsOfItsKeyAndNeverKeepsAnEntryAboveTheBudget() {
+        var graph = graph();
+        var definition = definition("personal-curriculum", "coverage-v1");
+        // Three target IDs and one covered ID (A1, required by Q1): four IDs per entry.
+        Set<String> first = Set.of("A1", "Q1", "A2");
+        Set<String> second = Set.of("A1", "A2", "Q2");
+        var tight = service(32, 100, 3);
+        Object uncached = tight.automaticAssessmentCoverage(definition, "base", graph, first, graph.keySet(), Set.of());
+        assertThat(tight.automaticAssessmentCoverage(definition, "base", graph, first, graph.keySet(), Set.of()))
+                .as("an entry above the budget is computed again").isEqualTo(uncached).isNotSameAs(uncached);
+
+        var service = service(32, 100, 6);
+        Object cached = service.automaticAssessmentCoverage(definition, "base", graph, first, graph.keySet(), Set.of());
+        assertThat(service.automaticAssessmentCoverage(definition, "base", graph, first, graph.keySet(), Set.of()))
+                .isSameAs(cached);
+        Object other = service.automaticAssessmentCoverage(definition, "base", graph, second, graph.keySet(), Set.of());
+        assertThat(service.automaticAssessmentCoverage(definition, "base", graph, second, graph.keySet(), Set.of()))
+                .isSameAs(other);
+        assertThat(service.automaticAssessmentCoverage(definition, "base", graph, first, graph.keySet(), Set.of()))
+                .as("two entries of four IDs exceed a budget of six").isEqualTo(cached).isNotSameAs(cached);
+    }
+
     private static CompletionApplicationService service(int contexts, long edges, long nodes) {
         var legacy = new CompletionProfileDefinition(1, "legacy", "1", Map.of("de", "Alt", "en", "Old"),
                 "legacy", Map.of(), List.of(), new CompletionProfileDefinition.Review("review", "1", "1", "1"),
