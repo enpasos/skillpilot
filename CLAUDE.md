@@ -233,8 +233,11 @@ algebra course). Phase 1 covers all 20 subjects of the Gymnasium catalog
 (the same day): per subject the dashboard counts the combinations of Land and
 stage in which a learner gets units. A view serves a learner only when it
 names exactly the learner's stage; ten subjects have no view at all and seven
-more lack one in single stages, and there a learner gets the catalog without
-units until the rule for it is on `main`. Answer questions about the
+more lack one in single stages, and there a learner gets the catalog, whose
+clusters are units by the rule below (the dashboard counts such a combination
+from the commit that carries both halves of the rule, app and backend, and
+only where the subject is offered: 528 of 960 combinations; the 432 others
+are counted apart as not applicable). Answer questions about the
 remaining effort with its measured pace. See the decision at the top of
 `AGENTS.md`.
 
@@ -438,7 +441,45 @@ goal books, exports, packages and `validate:composition-views` keep the
 authored view, and the Cockpit does not know a learner's extension choice yet
 (known points). The fixture is
 `contracts/composition-view/v1.4/examples/task-units`; the findings report has
-schema version 2. See the decision at the top of `AGENTS.md`.
+schema version 3. See the decision at the top of `AGENTS.md`.
+
+**All Gymnasium subjects belong to phase 1 (Product Owner, 3 December 2026);
+a subject without a view takes its catalog clusters as units (decided by
+Claude under his blanket approval and reported to him).** Where no view
+exists for a learner's subject, Land and stage (593 of 960 combinations; for
+a learner without a stored course also in the upper stage and across both
+stages where the views name a course profile), the backend delivers the
+catalog, and the catalog is the structure: every cluster
+with a regular target below it is a unit (ID and focus ID its goal ID,
+`title`/`titleEn`, parent the nearest cluster, own goals the atoms directly
+under it, opening its own orientation goal as first child); a goal or
+cluster placed several times keeps the lowest place, else the first in
+catalog order; the task rule applies with the clusters as sections (no unit
+there is declared or bound by a material); findings are levels, nothing is
+refused; a cluster without a goal is not shown in the Cockpit, and a focus on
+it displays the nearest shown cluster above. `app/src/utils/catalogUnitsByRule.ts` marks the clusters (view ID
+`catalog-units:<landscapeId>`), `useAppCore` admits the subject after the view
+lookup's 204 and only when the learner selected it (a subject that only
+supplies prerequisites gets no units; they wait in the preparation branch),
+and tree, map and focus picker share the units (a focus on such a unit reads
+the children the tree shows); the preparation folder gives no unit, and an
+atomic goal that no root of its catalog reaches has none (a level 2 finding
+`CU-NO-ROOT`; seven retired goals today); the legacy
+phase filter keeps every placement of such a catalog (it hid 44 goals the
+backend delivers); views, the
+linear algebra course, trainer, goal books, exports, packages and
+`validate:composition-views` are unchanged. `validate:learning-units` adds a
+configuration `catalog:<subject>` per subject; the findings report has schema
+version 3 (`catalogs`, `staysExaminingNothing`). The backend half is built:
+`CatalogUnitsByRule` writes the catalog as a view by rule that
+`DeclaredCourseUnits` and `TaskUnitPlacement` read (focus, navigation, plans,
+card scope, coach; a cluster's containment is read in that tree, so a cluster
+left without a goal selects nothing new, is never offered and a stored focus
+on it reads as the nearest shown cluster above), and app and backend count the same in every
+subject (934 units, of 1,059 tasks 32 stay, 197 close the unit above, 802
+move, 28 examine nothing). Fixture:
+`contracts/composition-view/v1.4/examples/catalog-units`,
+asserted by both. See the decision at the top of `AGENTS.md`.
 
 **Course units on their catalog cluster (Product Owner, 1 December 2026).**
 A course unit is declared on its catalog cluster by a `learningUnit` object

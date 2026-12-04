@@ -344,6 +344,18 @@ export const deriveRuntimeGoalPlacementFilters = ({
   return filters
 }
 
+/**
+ * Whether the learner selected a subject, as the backend reads a view candidate (`LearnerService.isCompositionViewCandidate`):
+ * the learner's curriculum itself, or a subject its Personal Curriculum marks `selected`. A subject that is neither
+ * reaches the learner only as the source of prerequisites of a selected one.
+ */
+export const isPersonalCurriculumSubjectSelected = (
+  learnerPersonalCurriculum: string | null | undefined,
+  landscapeId: string,
+  curriculumId?: string | null,
+): boolean => !!landscapeId && (landscapeId === curriculumId
+  || parsePersonalCurriculum(learnerPersonalCurriculum)[landscapeId]?.selected === true)
+
 export const selectCompositionManagedLandscapeIds = (
   role: 'learner' | 'trainer' | 'explorer',
   requestedLandscapeIds: Iterable<string>,

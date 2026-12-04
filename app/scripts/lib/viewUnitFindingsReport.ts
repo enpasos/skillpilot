@@ -7,7 +7,8 @@
  * level) are measured here and refuse nothing.
  *
  * Shape (`schemaVersion` 2, since the rule of 3 December 2026 that a task belongs to the unit of what it examines;
- * the units are counted on the learner's tree after that rule, see `src/utils/taskUnitPlacement.ts`):
+ * the units are counted on the learner's tree after that rule, see `src/utils/taskUnitPlacement.ts`; `schemaVersion` 3
+ * adds `tasks.staysExaminingNothing` and `catalogs[]`, see the end of this list):
  *
  * - `subjects[]`: one row per subject (the folder of the view under the views root): `views`, `units`,
  *   `unitsOwningGoals` (own ordinary goals), `unitsOwningGoalsWithTask` (of those, the units with a task in their
@@ -30,8 +31,20 @@
  *   family under `family:<viewId>`), each a row in the order of `findingColumns`:
  *   `[level, rule, unitId | null, goalId | null, code | null, merged]` (`code`: the unit validator's code, for
  *   example `LU-R1`, `LU-E2`; `merged`: a disagreement of a merged pair of course profiles).
+ * - `catalogs[]` (version 3): one row per Gymnasium subject read as delivered without a view, whose catalog clusters
+ *   are its units by rule (`src/utils/catalogUnitsByRule.ts`; its configuration `catalog:<subject>` with the choice
+ *   `catalog` is among `configurations[]` and `findings`, never among the view rows): `subject`, `landscapeId`, `viewId`
+ *   (`catalog-units:<landscapeId>`), `configuration`, `reachesFallback` (some combination of Land and stage has no view
+ *   of the subject; one that never reaches it is measured all the same), `scopes` (`total`, `withView`, `withoutView`:
+ *   the 16 Länder times lower stage, upper stage and both stages, a view matching as the backend matches a learner),
+ *   the counts of a view row (`views` 0), `secondPlaces` (goals and clusters the catalog places more than once:
+ *   `lowest` and `first` by the place they keep, `clusters` among them) and `emptiedClusters` (clusters the dropped
+ *   places leave without children; like `removedSections` they stay in the learner's tree and the Cockpit does not
+ *   show them). The whole catalog is read: the superset of the backend's course and Land filters. An atom that no root of
+ *   the catalog reaches has no unit and is a level 2 finding of its configuration (`noCatalogRoot`, code `CU-NO-ROOT`).
  */
 import type { ViewUnitProjection } from '../../src/utils/compositionViewUnits'
+import { KNOWN_JURISDICTIONS } from '../../src/utils/jurisdictionMetadata'
 import { countTaskUnitPlacement, countTasksExaminingNothing, type TaskUnitRule } from '../../src/utils/taskUnitPlacement'
 import type { UnitGraph } from './learningUnitContracts'
 import { UNIT_SIZE, type ViewUnitCheck, type ViewUnitReportFinding } from './viewLearningUnits'
@@ -67,13 +80,14 @@ export interface OversizedUnit {
 }
 
 export interface ViewUnitFindingsReport {
-  schemaVersion: 2
+  schemaVersion: 3
   generatedBy: string
   rule: string
   levels: Record<'1' | '2' | '3', string>
   subjects: Array<Counts & { subject: string; clusterWhatIf: { oversizedUnits: number; fallToEightOrLess: number; remainAboveEight: number } }>
   views: Array<Counts & { subject: string; viewId: string; landscapeId: string; jurisdiction?: string; viewFormatVersion: string }>
   oversizedUnits: OversizedUnit[]
+  catalogs: CatalogUnitsReportRow[]
   configurations: Array<{ label: string; viewIds: string[]; selections: string[]; units: number; level1: number; level2: number; level3: number
     tasks: TaskCounts; removedSections: string[] }>
   findingColumns: ['level', 'rule', 'unitId', 'goalId', 'code', 'merged']
@@ -115,7 +129,8 @@ function clusterSplit(projection: ViewUnitProjection, ordinary: readonly string[
   return { inClusters, direct: direct.size, nested: nested.size, largest: Math.max(0, ...pieces.values()) }
 }
 
-export function buildViewUnitFindingsReport(check: ViewUnitCheck, views: readonly ReportedView[], graph: UnitGraph): ViewUnitFindingsReport {
+export function buildViewUnitFindingsReport(check: ViewUnitCheck, views: readonly ReportedView[], graph: UnitGraph,
+  catalogScopesBy: ReadonlyMap<string, CatalogScopes> = new Map()): ViewUnitFindingsReport {
   const viewById = new Map(views.map(view => [view.viewId, view]))
   const subjectOf = (viewId: string) => viewById.get(viewId)?.subject ?? '(unknown)'
   const subjects = new Map<string, ViewUnitFindingsReport['subjects'][number]>()
@@ -191,7 +206,7 @@ export function buildViewUnitFindingsReport(check: ViewUnitCheck, views: readonl
   // Rule 4 across a family has no configuration: it counts for the subject of its view.
   for (const finding of byConfiguration.get('') ?? []) addFinding(subjectRow(subjectOf(finding.viewId)), finding)
   return {
-    schemaVersion: 2,
+    schemaVersion: 3,
     generatedBy: 'app/scripts/validateLearningUnits.ts',
     rule: 'Every structure node of a composition view that holds a regular target below it is a learning unit, and a task belongs to '
       + 'the unit of what it examines (both 3 December 2026); units are counted on the learner\'s tree after the second rule.',
@@ -204,6 +219,7 @@ export function buildViewUnitFindingsReport(check: ViewUnitCheck, views: readonl
     subjects: [...subjects.values()].sort((left, right) => left.subject.localeCompare(right.subject)),
     views: viewRows,
     oversizedUnits,
+    catalogs: catalogUnitsReportRows(check, graph, catalogScopesBy),
     configurations: configurationRows,
     findingColumns: ['level', 'rule', 'unitId', 'goalId', 'code', 'merged'],
     findings: Object.fromEntries([...byConfiguration].flatMap(([label, findings]) => {
@@ -228,6 +244,78 @@ export function formatViewUnitFindingsSummary(report: ViewUnitFindingsReport): s
   const total = (index: number) => String(report.subjects.reduce((sum, row) => sum + Number(rows[report.subjects.indexOf(row)][index]), 0))
   if (rows.length > 1) rows.push(['all', ...Array.from({ length: header.length - 2 }, (_, index) => total(index + 1)),
     `${report.subjects.reduce((sum, row) => sum + row.clusterWhatIf.fallToEightOrLess, 0)}/${report.subjects.reduce((sum, row) => sum + row.clusterWhatIf.remainAboveEight, 0)}`])
+  const widths = header.map((title, index) => Math.max(title.length, ...rows.map(row => row[index].length)))
+  const line = (cells: string[]) => cells.map((cell, index) => index === 0 ? cell.padEnd(widths[index]) : cell.padStart(widths[index])).join('  ')
+  return [line(header), ...rows.map(line)].join('\n')
+}
+
+// The subjects delivered without a view (version 3). A catalog configuration carries the choice `catalog`, so the view
+// rows above never count it; its row takes the counts of a view row from the same code, read on that configuration alone.
+
+type CatalogScopes = { total: number; withView: number; withoutView: number }
+
+export type CatalogUnitsReportRow = Counts & { subject: string; landscapeId: string; viewId: string; configuration: string
+  reachesFallback: boolean; scopes: CatalogScopes; secondPlaces: { lowest: number; first: number; clusters: number }; emptiedClusters: number }
+
+/** The stages a learner's scope names: lower, upper and both stages. */
+export const LEARNER_SCOPE_STAGES = ['SekI', 'SekII', 'CrossStage'] as const
+
+/**
+ * The combinations of Land and stage of one subject with and without a view, a view matching as the backend matches a
+ * learner's scope (`CompositionViewService.findLearnerScopeView`: school form and stage equal, the view names no
+ * jurisdiction or the Land's; course profile and duration model only choose among the matching views).
+ */
+export function catalogScopes(landscapeId: string, views: readonly { landscapeId?: unknown; scope?: unknown }[]): CatalogScopes {
+  const scopes = views.filter(view => String(view.landscapeId) === landscapeId)
+    .map(view => view.scope && typeof view.scope === 'object' ? view.scope as Record<string, unknown> : {})
+  let withView = 0
+  for (const land of KNOWN_JURISDICTIONS) for (const stage of LEARNER_SCOPE_STAGES) {
+    if (scopes.some(scope => scope.schoolForm === 'Gymnasium' && scope.stage === stage
+      && (scope.jurisdiction === undefined || scope.jurisdiction === land))) withView++
+  }
+  const total = KNOWN_JURISDICTIONS.length * LEARNER_SCOPE_STAGES.length
+  return { total, withView, withoutView: total - withView }
+}
+
+function catalogUnitsReportRows(check: ViewUnitCheck, graph: UnitGraph, scopesBy: ReadonlyMap<string, CatalogScopes>): CatalogUnitsReportRow[] {
+  if (!check.catalogs.length) return []
+  const labels = new Set(check.catalogs.map(catalog => catalog.label))
+  // The catalog configurations as views of their own, under the choice whose counts a view row takes.
+  const asViews = buildViewUnitFindingsReport({ ...check, catalogs: [],
+    configurations: check.configurations.filter(item => labels.has(item.label)).map(item => ({ ...item, selections: ['maximum'] })),
+    report: check.report.filter(finding => finding.configuration !== undefined && labels.has(finding.configuration)),
+  }, check.catalogs.map(catalog => ({ viewId: catalog.viewId, subject: catalog.subject, landscapeId: catalog.landscapeId })), graph)
+  return check.catalogs.map((catalog): CatalogUnitsReportRow => {
+    const { subject, landscapeId, viewId, label: configuration, rule } = catalog
+    const counts = asViews.views.find(row => row.viewId === viewId)!
+    const scopes = scopesBy.get(landscapeId) ?? { total: 0, withView: 0, withoutView: 0 }
+    const pick = <K extends keyof Counts>(keys: readonly K[]) => Object.fromEntries(keys.map(key => [key, counts[key]])) as Pick<Counts, K>
+    return { subject, landscapeId, viewId, configuration, reachesFallback: scopes.withoutView > 0, scopes,
+      ...pick(['units', 'unitsOwningGoals', 'unitsOwningGoalsWithTask', 'unitsWithOpening', 'unitsWithoutEnglishLabel', 'unitsAboveEight',
+        'targetsInUnits', 'targetsOutsideUnits', 'tasks', 'removedSections', 'findings'] as const), views: 0,
+      secondPlaces: { lowest: rule.secondPlaces.filter(place => place.by === 'lowest').length,
+        first: rule.secondPlaces.filter(place => place.by === 'first').length, clusters: rule.secondPlaces.filter(place => place.cluster).length },
+      emptiedClusters: rule.emptiedClusterIds.length }
+  }).sort((left, right) => left.subject.localeCompare(right.subject))
+}
+
+/**
+ * The table of the subjects delivered without a view: one line per subject (`reached`: the combinations of Land and stage
+ * without a view; `never`: every combination has a view, measured all the same) and the total.
+ */
+export function formatCatalogUnitsSummary(report: ViewUnitFindingsReport): string {
+  if (!report.catalogs.length) return ''
+  const header = ['subject (no view)', 'reached', 'units', 'owning', 'withTask', 'opening', 'noLabelEn', '>8', 'L1', 'L2', 'L3', 'tasks', 'stay',
+    'stayNone', 'close', 'move', 'stray', 'notShown', '2nd: lowest', 'first', 'emptied']
+  const rows = report.catalogs.map(row => [row.subject, row.reachesFallback ? `${row.scopes.withoutView}/${row.scopes.total}` : 'never', row.units,
+    row.unitsOwningGoals, row.unitsOwningGoalsWithTask, row.unitsWithOpening, row.unitsWithoutEnglishLabel, row.unitsAboveEight,
+    row.findings.level1, row.findings.level2, row.findings.level3, row.tasks.total, row.tasks.stays, row.tasks.staysExaminingNothing,
+    row.tasks.closesUnitAbove, row.tasks.moves,
+    row.tasks.staysNoExaminedGoal + row.tasks.staysNoCommonUnit, row.removedSections, row.secondPlaces.lowest, row.secondPlaces.first,
+    row.emptiedClusters].map(String))
+  const sum = (index: number) => String(rows.reduce((total, row) => total + Number(row[index]), 0))
+  if (rows.length > 1) rows.push(['all', `${report.catalogs.reduce((total, row) => total + row.scopes.withoutView, 0)}/${report.catalogs.reduce((total, row) => total + row.scopes.total, 0)}`,
+    ...Array.from({ length: header.length - 2 }, (_, index) => sum(index + 2))])
   const widths = header.map((title, index) => Math.max(title.length, ...rows.map(row => row[index].length)))
   const line = (cells: string[]) => cells.map((cell, index) => index === 0 ? cell.padEnd(widths[index]) : cell.padStart(widths[index])).join('  ')
   return [line(header), ...rows.map(line)].join('\n')
