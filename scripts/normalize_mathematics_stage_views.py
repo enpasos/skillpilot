@@ -105,6 +105,15 @@ class Normalizer:
             if actual != expected:
                 raise ValueError('Changed Bremen source-time authority: ' + path)
             self.sources[path] = actual
+        event_places = read(self.root / 'curricula/DE/Gymnasium/quality/learning-units/'
+                            'hessen-mathematik-zugaenge-h5-20261204/retained-event-places.json')
+        self.retained_event_places = event_places['views']
+        for source in event_places['sources'].values():
+            path = source['retainedPath']
+            actual = hashlib.sha256((self.root / path).read_bytes()).hexdigest()
+            if actual != source['sha256']:
+                raise ValueError('Stale H5 event placement source: ' + path)
+            self.sources[path] = actual
         authority_manifest = read(self.root / 'app/scripts/config/math-stage-view-authority.manifest.json')
         authority = read(self.root / authority_manifest['baseViewsPath'])['baseViews']
         external = read(self.root / authority_manifest['externalBaseViewsPath'])['baseViews']
@@ -313,11 +322,15 @@ class Normalizer:
             unit = 'E' if phase == 'E' else 'Q'
         if state == 'RP' and duration == 'G8' and unit == 'J9_10':
             unit = 'J9'
+        retained = getattr(self, 'retained_event_places', {}).get(getattr(self, 'current_view_id', None))
+        if retained and retained['goalId'] == atom and retained['stage'] == stage:
+            unit = retained['unit']
         self.decisions[(state, stage, duration, atom)] = dict(goalId=atom, state=state, stage=stage,
             durationModel=duration, unit=unit, evidence=matches,
             excludedPartialClusterSourceGoalIds=sorted({e['sourceGoalId'] for e in self.evidence[(state, stage)].get(atom, [])
                 if e.get('matchType') == 'partial' and e['canonicalDistance'] > 0}),
-            basis=('special-access-editorial-placement' if matches and all(m.get('specialAccess') for m in matches)
+            basis=('H5-retained-editorial-placement' if retained and retained['goalId'] == atom and retained['stage'] == stage
+                   else 'special-access-editorial-placement' if matches and all(m.get('specialAccess') for m in matches)
                    else 'source-mapping' if matches else 'retained-editorial-placement'))
         return unit
 
@@ -2064,7 +2077,11 @@ class Normalizer:
                 children[spatial], children[pythagoras] = children[pythagoras], children[spatial]
 
     def normalize(self, value):
-        return self.apply_planar_vector_places(self.normalize_base_view(value))
+        self.current_view_id = value['viewId']
+        try:
+            return self.apply_planar_vector_places(self.normalize_base_view(value))
+        finally:
+            self.current_view_id = None
 
     def normalize_base_view(self, value):
         # Rebuild genuine bases from their preserved authoring inputs. Replaying
