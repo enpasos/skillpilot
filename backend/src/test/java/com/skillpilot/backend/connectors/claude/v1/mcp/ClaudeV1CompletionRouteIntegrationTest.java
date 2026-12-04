@@ -4514,6 +4514,14 @@ class ClaudeV1CompletionRouteIntegrationTest {
         selectHessianMotionUnit(duration, stage, course);
         var block = replayHistoricalHessianBlock(physics, capture);
         String target = capture.required("target").asText();
+        if (section.endsWith("-children-6")) {
+            // The capture left the orientation goal of "Festkörperphysik" open. It is no required unit entry and
+            // no obligation of its own: with every other goal of the block passed it has no remaining demand, the
+            // block is complete and continuation goes on beyond it (the fallback the capture records). Leave a
+            // task of the section open instead.
+            assertThat(capture.required("beforeCutFallback").asText()).isEqualTo(MOTION_OPENING);
+            target = "5902ebe8-2025-5a7c-b95d-13057398d6e6";
+        }
         var fresh = learners.resolveLearningPlanGoalIds(learnerId, physics, block.focusGoalIds());
         if (section.equals("learner/physics-b034-nuclear-sekii")) {
             // The cross-stage predecessor held radiation risk. New selections put that goal in the first child.
@@ -4531,13 +4539,9 @@ class ClaudeV1CompletionRouteIntegrationTest {
         boolean semester = section.equals("learner/physics-q4");
         String offered = offerHistoricalHessianGoal(physics, block, target,
                 semester ? HistoricalPlanProgress.ALL_OPEN : HistoricalPlanProgress.ONLY_TARGET_OPEN, today);
-        if (capture.has("beforeCutFallback")) {
-            // A separately tracked explicit-plan issue also occurred against the uncut historical view.
-            assertThat(capture.required("beforeCutFallback").asText()).isEqualTo(MOTION_OPENING);
-            assertThat(offered).isIn(target, MOTION_OPENING);
-        } else {
-            assertThat(offered).isEqualTo(target);
-        }
+        // Every stored block continues with the goal left open, also a retained task whose section task
+        // placement has emptied (PR #373; the capture of two such blocks records the earlier fallback).
+        assertThat(offered).isEqualTo(target);
         assertHistoricalHessianResume(offered, today);
     }
 
