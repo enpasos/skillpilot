@@ -1723,11 +1723,12 @@ Interpretation rules:
 - Level 3 focus widening follows the single learner-facing `contains` path
   toward the root. The backend publishes strict supersets that add at least one
   unmastered target, nearest suitable ancestor first. It proposes widening
-  after actual current-focus completion, and (review of 4 December 2026,
-  pending Product Owner confirmation) for a strict focus whose open target
-  waits for an open target of the Personal Curriculum outside the focus, which
-  stays incomplete; never from an empty frontier alone. It persists the
-  published option only after learner acceptance. With
+  after actual current-focus completion, and (4 December 2026, decided by
+  Claude under the Product Owner's standing approval and reported to him) for
+  a strict focus whose open target waits for an open target of the Personal
+  Curriculum outside the focus, which stays incomplete; never from an empty
+  frontier alone. It persists the published option only after learner
+  acceptance. With
   multiple focus roots, widening replaces only the covered branch and the
   option's complete ordered `goalIds` payload retains every independent root
 - `requires` alone never writes prerequisite mastery. Under the 4 November
