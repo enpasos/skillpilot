@@ -449,7 +449,9 @@ runs in `LearnerService.getGoalProjection` with no production switch
 data is reinterpreted except that a stored focus on an emptied section reads,
 for the frontier and the coach context only, as the nearest section above that
 holds a goal (else the subject's default focus), never rewritten; a plan
-captured before the rule keeps its goals, and a moved task in progress stays
+captured before the rule keeps its goals and plan navigation offers each of
+them under the goal's own focus (since 4 December 2026 also when the rule
+emptied the block's whole section), and a moved task in progress stays
 active. In the app `app/src/utils/taskUnitPlacement.ts` runs on the learner's
 tree after merge, extension choice and every projection step: Cockpit tree,
 map and focus picker (`useAppCore`), `projectSourceViewUnits` and the
@@ -739,6 +741,7 @@ npm --prefix app run check:transitive-minimality
 npm --prefix app run validate:learning-units            # learning units in the canonical landscapes (R1, R3, R4, E2)
 npm --prefix app run report:board-order                 # board order rule on the Gymnasium maps (report, no gate)
 python3 scripts/progress_dashboard.py                   # local dashboard: tasks, measured progress, ETA (port 8770)
+python3 scripts/unit_review_report.py --view <viewId> [--section <id or label>]   # read-only review of a view's sections before a cut: official rows per goal, findings, first cut
 npm --prefix app run check:learning-unit-assessments    # unit assessments in the catalog equal their source files
 npm --prefix app run check:memory-deck-origins          # card `originGoalIds` equal the kept card-review records
 npm --prefix app run quality:memory-card-review:check:all   # card reviews, incl. the deck field against the ledgers
@@ -913,16 +916,18 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   the old tool. A rule that must hold at once belongs in a backend check or a
   tool result, not in the skill or late in the server instructions. The
   plugin of the cutover state is SkillPilot Coach 1.2.0 with the name
-  `skillpilot-coach` (prepared locally on 4 December 2026, unpublished; its
-  source folder keeps the path `ai/claude/plugin/skillpilot-coach-v1/`):
+  `skillpilot-coach` (published in the personal Marketplace on 4 December
+  2026, revision `811aeaa233`, not submitted; its source folder keeps the
+  path `ai/claude/plugin/skillpilot-coach-v1/`):
   versions up to 1.1.16 keep the name `skillpilot-coach-v1` in their history,
   Claude does not update an installed earlier plugin to the new one, and the
   gate `automated-coach-web-ui-e2e` is open again in both dossiers until a
   run passes after the cutover, and no record made with a plugin of another
-  name passes it. The lifecycle says `cutoverState: "prepared"` until the
-  deployment was observed on production (`done` with `cutoverObserved`).
-  Until the Marketplace publication of 1.2.0 the Cockpit offers the plugin
-  file as the one installation route. See `AGENTS.md` §0.1.
+  name passes it. The cutover is done: deployed and observed on production
+  on 4 December 2026 (`cutoverState: "done"` with `cutoverObserved`). The
+  Cockpit offers the plugin file as the one installation route until the
+  Product Owner decides on the Marketplace guide for 1.2.0. See `AGENTS.md`
+  §0.1.
 - **Licensing**: Apache-2.0 for software, CC-BY-4.0 for own curriculum content
   (see `LICENSING.md`); never relicense third-party material.
 

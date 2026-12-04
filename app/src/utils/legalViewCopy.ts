@@ -36,7 +36,7 @@ Diese Nutzungsbedingungen regeln die Nutzung des von der enpasos - Enterprise Pa
 
 Anbieter ist die **enpasos - Enterprise Patterns & Solutions GmbH**, Heuhohlweg 42, 61462 Königstein, Deutschland. Vertretungsberechtigung, Registerangaben und Umsatzsteuer-ID stehen im [Impressum](/imprint). Kontakt für Support und rechtliche Anliegen: [support@skillpilot.com](mailto:support@skillpilot.com).
 
-Diese Bedingungen gelten für den gehosteten SkillPilot-Dienst auf skillpilot.com, insbesondere für Lernenden-, Trainer- und Explorer-Funktionen, die Verwaltung pseudonymer Lernstände sowie SkillPilot Coach v1 und andere optionale Verbindungen zu KI-Lerncoaches über die von SkillPilot betriebenen Schnittstellen. Für öffentlich lizenzierte eigene Projektbeiträge gilt stattdessen die jeweilige Lizenz; die Regeln für den gehosteten Dienst beschränken die dort gewährten Rechte nicht.
+Diese Bedingungen gelten für den gehosteten SkillPilot-Dienst auf skillpilot.com, insbesondere für Lernenden-, Trainer- und Explorer-Funktionen, die Verwaltung pseudonymer Lernstände sowie SkillPilot Coach und andere optionale Verbindungen zu KI-Lerncoaches über die von SkillPilot betriebenen Schnittstellen. Für öffentlich lizenzierte eigene Projektbeiträge gilt stattdessen die jeweilige Lizenz; die Regeln für den gehosteten Dienst beschränken die dort gewährten Rechte nicht.
 
 ## 2. Vertragsschluss und unentgeltliche Nutzung
 
@@ -176,7 +176,7 @@ These Terms of Use govern the SkillPilot service provided by enpasos - Enterpris
 
 The provider is **enpasos - Enterprise Patterns & Solutions GmbH**, Heuhohlweg 42, 61462 Königstein, Germany. Representation, company-register details and VAT ID are available in the [Imprint](/imprint). Contact for support and legal matters: [support@skillpilot.com](mailto:support@skillpilot.com).
 
-These Terms apply to the hosted SkillPilot service on skillpilot.com, in particular learner, trainer, and explorer features, the management of pseudonymous learning state, SkillPilot Coach v1, and other optional connections to AI learning coaches through interfaces operated by SkillPilot. Our publicly licensed own project contributions are governed by their respective licenses instead; rules for the hosted service do not restrict the rights granted by those licenses.
+These Terms apply to the hosted SkillPilot service on skillpilot.com, in particular learner, trainer, and explorer features, the management of pseudonymous learning state, SkillPilot Coach, and other optional connections to AI learning coaches through interfaces operated by SkillPilot. Our publicly licensed own project contributions are governed by their respective licenses instead; rules for the hosted service do not restrict the rights granted by those licenses.
 
 ## 2. Contract formation and free use
 

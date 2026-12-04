@@ -1491,6 +1491,38 @@ def runtime_closure_manifest(
     }
 
 
+def manifest_field_difference(first: Any, second: Any, limit: int = 12) -> str:
+    """Name the file paths that a manifest field binds in only one of two runs or with other bytes."""
+
+    def bound_files(value: Any) -> dict[str, Any]:
+        found: dict[str, Any] = {}
+        pending = [value]
+        while pending:
+            current = pending.pop()
+            if isinstance(current, Mapping):
+                if isinstance(current.get("path"), str):
+                    found[current["path"]] = current.get("sha256")
+                pending.extend(current.values())
+            elif isinstance(current, list):
+                pending.extend(current)
+        return found
+
+    files_a, files_b = bound_files(first), bound_files(second)
+    parts: list[str] = []
+    for label, paths in (
+        ("only run-a", sorted(set(files_a) - set(files_b))),
+        ("only run-b", sorted(set(files_b) - set(files_a))),
+        (
+            "different bytes",
+            sorted(path for path in set(files_a) & set(files_b) if files_a[path] != files_b[path]),
+        ),
+    ):
+        if paths:
+            more = f" and {len(paths) - limit} more" if len(paths) > limit else ""
+            parts.append(f"{label} ({len(paths)}): {', '.join(paths[:limit])}{more}")
+    return ", ".join(parts)
+
+
 def runtime_closure_difference(evidence_root: Path, limit: int = 12) -> str:
     """Say how the runtime closures of run-a and run-b differ, for the failure message only.
 
@@ -1532,6 +1564,12 @@ def runtime_closure_difference(evidence_root: Path, limit: int = 12) -> str:
     )
     if fields:
         parts.append(f"different manifest fields: {', '.join(fields)}")
+    for field in fields:
+        detail = manifest_field_difference(
+            manifests[0].get(field), manifests[1].get(field), limit
+        )
+        if detail:
+            parts.append(f"{field}: {detail}")
     summary = "; ".join(parts) or "the manifests differ only in their encoding"
     return f" ({len(first)} files in run-a, {len(second)} in run-b; {summary})"
 
@@ -1600,9 +1638,28 @@ def elf_interpreter_binding(executable: PinnedFile) -> dict[str, Any]:
         return tool_binding(pinned)
 
 
+def has_started_a_child(pid: int) -> bool:
+    """True once the process has a child; also true where the kernel does not list children."""
+    own = os.getpid()
+    if not Path(f"/proc/{own}/task/{own}/children").exists():
+        return True
+    try:
+        return bool(
+            Path(f"/proc/{pid}/task/{pid}/children").read_text(encoding="ascii").split()
+        )
+    except (OSError, UnicodeError):
+        return False
+
+
 def capture_process_runtime(
     process: subprocess.Popen[str], expected_executable: PinnedFile
 ) -> list[dict[str, Any]]:
+    """Bind the files the live trace tool has mapped.
+
+    The mappings are read only after the trace tool has started its tracee. Before that the dynamic
+    loader is still mapping its libraries one by one, and on a busy host a partial set can look stable
+    for three samples, so that two runs of the same tool bound different library lists.
+    """
     executable_path: Path | None = None
     maps_raw: str | None = None
     stable_paths: set[str] | None = None
@@ -1622,7 +1679,11 @@ def capture_process_runtime(
             raise RunnerError(
                 f"cannot inspect host trace-tool runtime: {error}"
             ) from error
-        if executable_path == expected_executable.path and maps_raw:
+        if (
+            executable_path == expected_executable.path
+            and maps_raw
+            and has_started_a_child(process.pid)
+        ):
             observed_paths = {
                 fields[5].removesuffix(" (deleted)")
                 for line in maps_raw.splitlines()

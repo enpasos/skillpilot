@@ -22,7 +22,7 @@ jobs:
       - uses: actions/checkout@v6
         with:
           repository: enpasos/skillpilot
-          ref: cc613cf7c465e4c3c95a5ab7a8d3fb2e7785f0cc
+          ref: 086884aed1867b8005f0b9339f8ff5b789dcbdf0
           path: canonical
           sparse-checkout: ai/claude/plugin/skillpilot-coach-v1
           persist-credentials: false
@@ -34,8 +34,8 @@ jobs:
       - name: Verify pinned source and immutable package parity
         run: |
           canonical="${GITHUB_WORKSPACE}/canonical/ai/claude/plugin/skillpilot-coach-v1"
-          artifact="${RUNNER_TEMP}/skillpilot-coach-v1-1.1.16.plugin"
-          extracted="${RUNNER_TEMP}/skillpilot-coach-v1-1.1.16"
+          artifact="${RUNNER_TEMP}/skillpilot-coach-1.2.0.plugin"
+          extracted="${RUNNER_TEMP}/skillpilot-coach-1.2.0"
           # Publication must not depend on a download that is only indexed after publication.
           # Use the reviewed, immutable source dossier and its builder, never PR-supplied code.
           node --input-type=module - "${canonical}" "${artifact}" <<'NODE'
@@ -70,19 +70,19 @@ jobs:
             sourceHash.update(createHash("sha256").update(readFileSync(absolute)).digest("hex"), "utf8");
             sourceHash.update("\0", "utf8");
           }
-          assert.equal(sourceHash.digest("hex"), "638d229914eebd5f5ba8ea57d0c6f306ffba8872c1ac7a69a9a6c8f33f386511", "Pinned canonical source tree");
+          assert.equal(sourceHash.digest("hex"), "54ce5d6a348cd5d21a6b46c50c306bf37ff78058d32840368c3e2e4f94eecb8d", "Pinned canonical source tree");
           const { buildClaudePluginPackage } = await import(pathToFileURL(resolve(canonicalRoot, "build-package.mjs")));
           const { publicationFiles } = await import(pathToFileURL(resolve(canonicalRoot, "check-package.mjs")));
           const baseline = JSON.parse(readFileSync(resolve(canonicalRoot, "release/contract-baseline.json"), "utf8"));
-          assert.equal(baseline.pluginVersion, "1.1.16", "Pinned dossier version");
-          assert.equal(baseline.archive.bytes, 50819, "Pinned dossier archive bytes");
-          assert.equal(baseline.archive.sha256, "94e870d362e2e4c003b323a56c15d19e08a7b3aa13b316cd628279ac98d47779", "Pinned dossier archive digest");
+          assert.equal(baseline.pluginVersion, "1.2.0", "Pinned dossier version");
+          assert.equal(baseline.archive.bytes, 51740, "Pinned dossier archive bytes");
+          assert.equal(baseline.archive.sha256, "01dda76db9e6fa64a1e95154208321febb6869ef5c86d9a1a94721ee33a64f2f", "Pinned dossier archive digest");
           assert.deepEqual([...publicationFiles].sort(), baseline.archive.entries.map(({ packagePath }) => packagePath).sort(), "Pinned dossier inventory");
 
           const expectedFiles = [
             ".claude-plugin/marketplace.json", ".github/workflows/validate.yml",
             "CHANGELOG.md", "LICENSE", "README.md",
-            ...publicationFiles.map((path) => `plugins/skillpilot-coach-v1/${path}`),
+            ...publicationFiles.map((path) => `plugins/skillpilot-coach/${path}`),
           ].sort();
           const expectedDirectories = new Set();
           for (const path of expectedFiles) {
@@ -106,21 +106,21 @@ jobs:
           }
           assert.deepEqual(listFiles(), expectedFiles, "Closed Marketplace inventory");
           for (const path of publicationFiles) {
-            assert.ok(readFileSync(resolve(canonicalRoot, path)).equals(readFileSync(resolve("plugins/skillpilot-coach-v1", path))), `Canonical source parity: ${path}`);
+            assert.ok(readFileSync(resolve(canonicalRoot, path)).equals(readFileSync(resolve("plugins/skillpilot-coach", path))), `Canonical source parity: ${path}`);
           }
-          const built = buildClaudePluginPackage({ root: resolve("plugins/skillpilot-coach-v1"), outputPath: artifactPath });
+          const built = buildClaudePluginPackage({ root: resolve("plugins/skillpilot-coach"), outputPath: artifactPath });
           assert.equal(built.bytes, baseline.archive.bytes, "Rebuilt archive bytes");
           assert.equal(built.sha256, baseline.archive.sha256, "Rebuilt archive digest");
           assert.deepEqual(built.entries, baseline.archive.entries, "Rebuilt archive entries");
           NODE
           printf '%s  %s\n' \
-            '94e870d362e2e4c003b323a56c15d19e08a7b3aa13b316cd628279ac98d47779' \
+            '01dda76db9e6fa64a1e95154208321febb6869ef5c86d9a1a94721ee33a64f2f' \
             "${artifact}" | sha256sum --check --strict
           mkdir "${extracted}"
           unzip -q "${artifact}" -d "${extracted}"
           diff --recursive --brief --no-dereference \
-            "${extracted}" ./plugins/skillpilot-coach-v1
+            "${extracted}" ./plugins/skillpilot-coach
       - name: Validate marketplace and plugin
         run: |
           claude plugin validate --strict .
-          claude plugin validate --strict ./plugins/skillpilot-coach-v1
+          claude plugin validate --strict ./plugins/skillpilot-coach

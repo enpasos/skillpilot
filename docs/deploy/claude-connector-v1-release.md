@@ -86,16 +86,27 @@ Install each as a root-owned file in `/etc/nginx/` and include it exactly once
 from the nginx `http` context. Preserve byte-identical backups and hashes of the
 OpenAI files before editing the parent include list.
 
-First install only the HTTP bootstrap, validate and reload:
+First install only the HTTP bootstrap. nginx loads a file only through an
+include line: add this one to the `http` block of `/etc/nginx/nginx.conf`,
+beside the other SkillPilot includes, and keep a copy of the file first.
+
+```nginx
+include /etc/nginx/skillpilot-claude-endpoint-acme.conf;
+```
+
+Then validate, reload and confirm that nginx loaded the host:
 
 ```bash
 sudo nginx -t
 sudo systemctl reload nginx
+sudo nginx -T 2>/dev/null | grep -c 'server_name mcp-claude.skillpilot.com;'
 curl -sS -o /dev/null -w '%{http_code}\n' \
   http://mcp-claude.skillpilot.com/
 ```
 
-Expected root status: `404`.
+Expected count: `1`. Expected root status: `404`. The status alone proves
+nothing, because another server block answers `404` for an unknown host too,
+and certbot can issue the certificate without the include.
 
 Issue the dedicated ECDSA certificate through the same nginx/http-01 path used
 for normal renewal:
@@ -117,13 +128,25 @@ succeeds. A manual DNS challenge is not the normal renewal path.
 
 Install `deploy/nginx/skillpilot-claude-endpoint.conf` byte-identically,
 include it once, and verify that the two OpenAI nginx files still match
-their pre-change hashes. Then:
+their pre-change hashes. The include line goes below the one of the HTTP
+bootstrap:
+
+```nginx
+include /etc/nginx/skillpilot-claude-endpoint.conf;
+```
+
+Then:
 
 ```bash
 sudo nginx -t
 sudo systemctl reload nginx
 sudo systemctl is-active nginx
+sudo nginx -T 2>/dev/null | grep -c 'server_name mcp-claude.skillpilot.com;'
 ```
+
+Expected count: `2`. While the include is missing, the host presents the
+certificate of the first TLS server block, and an HTTPS request to it fails
+with a certificate error.
 
 The Claude vhost contains exact allowlisted locations and returns `404` for all
 other routes. It must not add a Claude alias to `skillpilot.com` and must not
@@ -427,6 +450,12 @@ Owner, 3 December 2026). Before the cutover production served
 `mcp-claude-v1.skillpilot.com`. The cutover is the first deployment of a state
 whose backend names the permanent host, as this state does. Every step on the
 server needs the Product Owner's instruction.
+
+The cutover took place on 4 December 2026. The Product Owner prepared nginx
+and the certificate and deployed the state; it was observed from outside at
+14:09 UTC, and `lifecycle.json` records it (`cutoverState: "done"`). The two
+nginx includes, the certificate and the DNS entry of the earlier host are
+still in place (step 5 of section 11.2).
 
 The backend answers the connector's routes only under the host its build
 names; a request under any other host gets `404`. Three things follow:

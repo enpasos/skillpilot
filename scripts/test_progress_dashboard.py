@@ -224,6 +224,19 @@ class Counting(unittest.TestCase):
         counts = dashboard.measure_subject(config, store.files, store, "rule.md")
         self.assertEqual(counts["DE-HE/all"]["family"], [2, 2])  # G8 teaches g2 a year earlier; that is its design
 
+    def test_a_source_row_counts_only_for_the_goal_it_names(self):
+        store, goals = Files(), catalog(g1="goal", g2="goal", g3="goal")
+        goals["topic"] = {"id": "topic", "contains": ["g1", "g2"], "requires": []}
+        store.add(dashboard.GYMNASIUM + "canonical/DE_DEU_S_GYM_CANONICAL_X.de.json", {"landscapeId": "x", "goals": list(goals.values())})
+        store.add(dashboard.GYMNASIUM + "composition-views/x/one.view.json", {
+            "scope": {"jurisdiction": "DE-HE", "stage": "SekII"},
+            "rootNodes": [structure("root", structure("a", *entries("g1", "g2", "g3")))]})
+        store.add(dashboard.GYMNASIUM + "mapping/DE-HE/upper-secondary/he_x_source_extraction_to_canonical_x.review.json",
+                  {"targetLandscapeId": "x", "decisions": [{"canonicalGoalIds": ["topic"]}, {"canonicalGoalIds": ["g1"]}]})
+        config = {"catalog": "X", "views": "x", "ledger": "x", "mapping": []}
+        counts = dashboard.measure_subject(config, store.files, store, "rule.md")
+        self.assertEqual(counts["DE-HE/all"]["sources"], [1, 3])  # g1 is named; g2 only through its cluster
+
     def test_a_closing_task_counts_only_inside_its_unit_or_the_one_above(self):
         goals = catalog(g1="goal", g2="goal", g3="goal", near=["g1"], above=["g2"], far=["g3"])
         counts, _ = count(goals, structure("root", structure("part", structure("a", *entries("g1", "near")),

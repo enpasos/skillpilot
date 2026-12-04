@@ -361,7 +361,7 @@ def measure_subject(config, files, objects, marker=None, task_marker=None, catal
             if isinstance(review, dict) and review.get("targetLandscapeId") == document.get("landscapeId"):
                 for decision in review.get("decisions") or []:
                     for goal_id in decision.get("canonicalGoalIds") or []:
-                        sourced[path.split("/")[4]].update(atoms_below(goal_id, goals))
+                        sourced[path.split("/")[4]].update({goal_id} & atoms)
 
     views = defaultdict(lambda: defaultdict(list))
     bound = bound_units(files, objects) if tasks_follow else {}

@@ -364,7 +364,12 @@ rewritten and is exported as stored. A plan captured before the rule keeps its
 goals (the rule for goals a regrouping moved, decisions of 24 and 25
 November): for a plan the complete selection of a section the rule emptied is
 empty, also when the section keeps a preparation, so a block that names it
-keeps exactly the tasks it captured there and takes no new goal. A moved task
+keeps exactly the tasks it captured there and takes no new goal. Plan
+navigation offers and starts each such task at its scheduled place under the
+task's own focus, as for any goal a regrouping moved (plan view, continuation,
+handoff, activation; since 4 December 2026, before that the empty content of
+the section was read as unknown and continuation fell back to the subject's
+first goal). A moved task
 in progress stays active: its attempt reads as bound to the unit the task
 moved into, and no read writes. In the app the rule
 (`app/src/utils/taskUnitPlacement.ts`) runs after the Grundkurs and
@@ -1680,6 +1685,11 @@ was submitted, deployed or published.
   `prepared` while the deployment is not recorded; `done` needs
   `cutoverObserved` (date, observer, reference) and is written only after the
   deployment was observed on production. A branch or a merge never sets it.
+  The cutover is **done**: the Product Owner deployed the cutover state on
+  4 December 2026, and it was observed from outside at 14:09 UTC (the website
+  served `skillpilot-coach` 1.2.0, the permanent host answered, every route
+  of the earlier host answered 404, all eight public synthetic checks
+  passed); he approved the record the same day.
 - Before the cutover the preparation confirms that the service environment
   sets no `SKILLPILOT_CLAUDE_CONNECTOR_V1_PUBLIC…` variable: such a line
   would keep the earlier host alive, and the deployment check reads only the
@@ -1690,8 +1700,9 @@ was submitted, deployed or published.
   plugin names (the earlier host below 1.2.0), so a website and a connector
   of different states never pass together.
 - The plugin of the cutover state is **SkillPilot Coach 1.2.0**, prepared
-  locally on 4 December 2026 with the Product Owner's authorization of that
-  day; nothing was published or submitted. It carries the name
+  on 4 December 2026 with the Product Owner's authorization of that day and
+  published in the personal Marketplace the same day (below); nothing was
+  submitted. It carries the name
   `skillpilot-coach`, the display name "SkillPilot Coach", the skill folder
   `skills/skillpilot-coach` and the permanent endpoint; its coaching rules are
   those of 1.1.16. The source folder stays
@@ -1705,14 +1716,20 @@ was submitted, deployed or published.
   Claude does not update an installed `skillpilot-coach-v1` to it: learners
   remove the earlier plugin, install the new one and connect once, and the
   Cockpit guide says so and refuses a publication index of the earlier name.
-  The Marketplace export stays pinned to the published 1.1.16 until the 1.2.0
-  source is on `main`; the pin, the Marketplace publication (whose pull
-  request deletes `plugins/skillpilot-coach-v1`) and the submission each need
-  their own instruction. Between the cutover deployment and that publication
-  the Marketplace still offers 1.1.16, which names an endpoint that no longer
-  answers; the website download is 1.2.0 from the cutover deployment on.
-  Publish to the Marketplace soon after the cutover. Until then the Cockpit
-  offers the plugin file as the one installation route
+  The source of 1.2.0 is on `main` since pull request #361 (4 December
+  2026), and the Marketplace export is pinned to it (source commit
+  `086884aed1`, pull request #365). The same day the Product Owner asked
+  Claude to carry out the Marketplace publication: after the cutover was
+  observed, the Marketplace pull request #20 replaced
+  `plugins/skillpilot-coach-v1` with `plugins/skillpilot-coach` as public
+  revision `811aeaa233`, verified from a fresh clone with an installation
+  from the public source at 14:26 UTC (`published_pending_acceptance`; the
+  account checks and the guide decision are pending). The submission needs
+  its own instruction. A Marketplace installation of the earlier plugin is
+  not updated: after the Marketplace update Claude Code reports it as not
+  found, and the learner removes it and installs the new one. The Cockpit
+  keeps the plugin file as the one installation route until the Product
+  Owner decides on the Marketplace guide for this plugin
   (`CLAUDE_MARKETPLACE_INSTALLATION_ENABLED` is `false`, bound to
   `marketplaceUiSwitchAllowed` of the candidate's Marketplace lane), and it
   tells a learner to remove the earlier plugin only while it shows the

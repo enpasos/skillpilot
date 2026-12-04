@@ -4,21 +4,28 @@ Dieses Runbook regelt den Repository-gestützten persönlichen Marketplace für 
 SkillPilot Coach: `skillpilot-coach-v1` bis Version 1.1.16 und `skillpilot-coach` ab
 Version 1.2.0. Er verteilt genau einen konkreten Claude-Plugin-Kandidaten; der
 Marketplace-Mechanismus selbst verändert diesen Kandidaten nicht. Es handelt sich nicht um
-einen von Anthropic kuratierten oder von Anthropic verifizierten Eintrag. Version 1.1.16 ist im
-öffentlichen persönlichen Marketplace veröffentlicht; Version 1.2.0 ist lokal vorbereitet und
-nicht veröffentlicht. Die Abschnitte zu den Versionen 1.1.14 bis 1.1.16 stehen bisher nur in der
+einen von Anthropic kuratierten oder von Anthropic verifizierten Eintrag. Version 1.2.0 ist seit
+dem 4. Dezember 2026 im öffentlichen persönlichen Marketplace veröffentlicht, unter dem neuen
+Namen des Plugins. Die Installation mit Claude Code aus der öffentlichen Quelle ist geprüft, und
+dort wurde beobachtet, was eine Installation des früheren Plugins nach der Aktualisierung des
+Marketplace zeigt. Die Abschnitte zu den Versionen 1.1.14 bis 1.1.16 stehen bisher nur in der
 [englischen Fassung](claude-personal-marketplace-release.md).
 Die vollständige Abnahme im echten Client steht weiterhin aus; die Repository-Veröffentlichung belegt weder
 eine Installation noch eine Synchronisierung in jedem Konto.
 Früher veröffentlichte Pakete und deren Nachweise bleiben unveränderliche Historie.
 
-## 1.2.0 neuer Name und der eine Endpunkt (lokal, nicht veröffentlicht)
+## 1.2.0 neuer Name und der eine Endpunkt
 
 Am 3. Dezember 2026 hat der Product Owner entschieden, dass Claude einen Endpunkt hat,
 `https://mcp-claude.skillpilot.com/mcp`, der vor der Einreichung mit einer Umschaltung erreicht
 wird, und dass das Plugin mit der versionsneutralen Identität `skillpilot-coach`
 („SkillPilot Coach“) folgt. Am 4. Dezember 2026 hat er die lokale Vorbereitung der Version 1.2.0
-freigegeben, die beides trägt. Nichts wurde veröffentlicht, eingereicht oder ausgerollt.
+freigegeben, die beides trägt. Ihr Quellstand kam am selben Tag mit
+[SkillPilot PR #361](https://github.com/enpasos/skillpilot/pull/361) auf `main`, Merge-Commit
+`086884aed1867b8005f0b9339f8ff5b789dcbdf0`; dieser Merge war die Entscheidung zur Umschaltung. Am
+selben Tag hat er Claude beauftragt, die Veröffentlichung von 1.2.0 im Marketplace auszuführen,
+möglichst direkt nach der Umschaltung. Die Festlegung unten war ihr erster Schritt. Eingereicht
+wurde nichts.
 
 Version 1.2.0 ändert drei Dinge und keine Coaching-Regel: den Plugin-Namen in `plugin.json`,
 den Skill-Ordner (`skills/skillpilot-coach`) und die Adresse des Konnektors in `.mcp.json`. Der
@@ -50,30 +57,74 @@ Namens ab. Sobald sie die aktuelle Datei anbietet, weist sie Lernende an, SkillP
 entfernen und SkillPilot Coach zu installieren; solange sie keine Datei anbietet, sollen
 Lernende nichts entfernen.
 
-Der Marketplace-Export bleibt auf die veröffentlichte Version 1.1.16 festgelegt:
-`node scripts/claude_marketplace_release.mjs check` meldet
-`MARKETPLACE_EXPORT_PENDING version=1.2.0`. Sobald der Quellstand 1.2.0 auf `main` liegt, legt
-eine eigene Änderung Quellrevision, Digest des Quellbaums, Version und Archivgröße fest und gibt
-dem Vorlageneintrag `name`, `displayName` und `source` des neuen Namens. Der Pull Request im
-Marketplace fügt dann `plugins/skillpilot-coach` hinzu und löscht `plugins/skillpilot-coach-v1`.
-Festlegung, Veröffentlichung und Einreichung brauchen jeweils die Anweisung des Product Owners.
+Der Marketplace-Export ist auf 1.2.0 festgelegt:
+`node scripts/claude_marketplace_release.mjs check` meldet `plugin=skillpilot-coach version=1.2.0`.
+Der Vorlageneintrag trägt `name`, `displayName` und `source` des neuen Namens, und die Vorlagen
+nennen das neue Plugin, seine Installations-ID `skillpilot-coach@skillpilot-marketplace` und die
+dauerhafte Datenschutzadresse des Konnektors. Der vorbereitete Export enthält zwölf Dateien mit dem
+Baum-SHA-256 `baa4b819308467fe71e400bb27ca057b5f25f6612f816ccb11f23ebab82c99fc`. Sein Workflow
+checkt den SkillPilot-Quellcommit `086884aed1867b8005f0b9339f8ff5b789dcbdf0` aus. Die 190 Dateien
+im Quellverzeichnis des Plugins haben den Baum-SHA-256
+`54ce5d6a348cd5d21a6b46c50c306bf37ff78058d32840368c3e2e4f94eecb8d`. Der Workflow-Schritt, lokal
+gegen das Plugin-Verzeichnis dieses Commits ausgeführt, hat das Archiv oben bytegleich neu gebaut.
+Beide strikten Validierungen des lokalen Claude Code 2.1.332 haben den Export bestanden, und ein
+isoliertes Profil hat daraus 1.2.0 installiert, aktiviert und mit dem dauerhaften Endpunkt.
 
-Die Abläufe weiter unten auf dieser Seite sind für den früheren Namen geschrieben und passen zur
-festgelegten Version 1.1.16. Die Änderung, die 1.2.0 festlegt, schreibt sie auf den neuen Namen
-um: Die strikte Validierung läuft auf
-`tmp/claude-marketplace/skillpilot-claude-marketplace/plugins/skillpilot-coach`, und die Abnahme
-auf einem frischen Konto erwartet genau einen Eintrag **SkillPilot Coach** und keinen Eintrag
-**SkillPilot Coach v1**. Die datierten Aufzeichnungen früherer Versionen bleiben unverändert.
+Der Product Owner hat den Stand der Umschaltung am 4. Dezember 2026 ausgerollt. Um 14:09 UTC
+wurde er von außen beobachtet: skillpilot.com lieferte das Archiv oben, der dauerhafte Host
+antwortete mit seinem eigenen Zertifikat, und `/mcp`, beide Metadaten-Dokumente und `/privacy` des
+früheren Hosts antworteten mit 404. Alle acht öffentlichen synthetischen Prüfungen bestanden um
+14:10 UTC. Die Festlegung wurde als
+[SkillPilot PR #365](https://github.com/enpasos/skillpilot/pull/365) gemergt. Das frühere Plugin
+verband nicht mehr, deshalb bat der Product Owner um Tempo: #365 wurde gemergt, während der
+Wiederholungslauf eines Backend-Jobs noch lief. Dessen erster Versuch war vor jedem Build-Schritt
+am Herunterladen eines Gradle-Plugins gescheitert; der Wiederholungslauf bestand eine Minute nach
+dem Merge.
 
-Aus der Reihenfolge folgt eine Lücke. Der Backend-Build erzeugt den Download der Website,
-deshalb bietet die Website ab dem Rollout der Umschaltung 1.2.0 an. Der Marketplace bietet
-weiter 1.1.16 an, das die frühere Adresse nennt, bis 1.2.0 dort veröffentlicht ist. In dieser
-Zeit zeigt die Anleitung der Website die Plugin-Datei als einzigen Installationsweg
-(`CLAUDE_MARKETPLACE_INSTALLATION_ENABLED` ist `false`, gebunden an `marketplaceUiSwitchAllowed`
-im Marketplace-Eintrag dieses Kandidaten): Die Freigabe der Marketplace-Anleitung galt dem Plugin
-des früheren Namens und geht nicht auf den neuen über. Der Marketplace-Weg kehrt mit der
-Veröffentlichung von 1.2.0 und einer eigenen Entscheidung zur Anleitung zurück. Die
-Veröffentlichung im Marketplace sollte bald nach der Umschaltung folgen.
+Der Pull Request im Marketplace, der `plugins/skillpilot-coach` hinzufügt und
+`plugins/skillpilot-coach-v1` löscht, wurde mit Head-SHA-Schutz als öffentliche Revision
+`811aeaa23306a0c3e4f6bda047f3996bde2886a7` per Squash gemergt. Ein frischer HTTPS-Klon dieser
+Revision bestand beide strikten Validierungen des lokalen Claude Code 2.1.332; der Workflow des
+Marketplace behält seinen festgelegten Validator 2.1.241. Ein isoliertes Profil installierte das
+Plugin aus der öffentlichen Quelle, und der entfernte Head blieb währenddessen unverändert. Die
+Prüfung des Repositorys wurde um `2026-12-04T14:26:51.567Z` festgehalten.
+
+Von 1.1.16 gibt es kein Update auf Version 1.2.0, weil der neue Name sie zu einem eigenen Plugin
+macht. Ein eigenes Wegwerfprofil von Claude Code 2.1.332 zeigte deshalb, was eine Installation des
+früheren Plugins antrifft. Es fügte den öffentlichen Marketplace festgelegt auf die Revision
+`73202766e5ccd563561d143321bed06d5a133f59` von 1.1.16 hinzu und installierte
+`skillpilot-coach-v1` 1.1.16. Danach wurde die Marketplace-Quelle des Profils als öffentlicher
+Standard-Branch ohne Ref eingetragen und von dort erneut hinzugefügt. Nach
+`claude plugin marketplace update skillpilot-marketplace` stand der Checkout auf Revision
+`811aeaa2` und enthielt nur `plugins/skillpilot-coach`. Dann scheiterte
+`claude plugin update skillpilot-coach-v1@skillpilot-marketplace --scope user` mit
+`Plugin "skillpilot-coach-v1" not found`. Das frühere Plugin blieb mit 1.1.16 aufgeführt, mit dem
+Fehler `Plugin skillpilot-coach-v1 not found in marketplace skillpilot-marketplace` und ohne seinen
+MCP-Server. `claude plugin install skillpilot-coach@skillpilot-marketplace --scope user`
+installierte 1.2.0 daneben, aktiviert und mit dem dauerhaften Endpunkt. Der frühere Eintrag bleibt,
+bis er von Hand entfernt wird. Das belegt den ausdrücklichen CLI-Weg, nicht eine automatische
+Auslieferung, eine Migration eines hochgeladenen Plugins oder einen Lernablauf in Claude Web.
+
+Der Release-Eintrag führt diese Version als `published_pending_acceptance`; nur der Nachweis des
+öffentlichen Repositorys ist bestanden. Die Entscheidung zur Anleitung auf der Website und die
+Prüfungen in echten Konten stehen aus, ebenso die Paketprüfungen und die Prüfung der öffentlichen
+Quelle im Plugin-Dossier. Die Einreichung braucht eine eigene Anweisung.
+[Marketplace PR #20](https://github.com/enpasos/skillpilot-claude-marketplace/pull/20) · [PR-Validierung](https://github.com/enpasos/skillpilot-claude-marketplace/actions/runs/47351243603) · [Validierung der veröffentlichten Revision](https://github.com/enpasos/skillpilot-claude-marketplace/actions/runs/47353982917)
+
+Die Abläufe weiter unten auf dieser Seite nennen das aktuelle Plugin: Die strikte Validierung
+läuft auf `tmp/claude-marketplace/skillpilot-claude-marketplace/plugins/skillpilot-coach`, und die
+Abnahme auf einem frischen Konto erwartet genau einen Eintrag **SkillPilot Coach** und keinen
+Eintrag **SkillPilot Coach v1**. Die datierten Aufzeichnungen früherer Versionen bleiben unverändert
+und nennen das Plugin ihrer Zeit.
+
+Aus der Reihenfolge folgte eine Lücke. Der Backend-Build erzeugt den Download der Website,
+deshalb bot die Website ab dem Rollout der Umschaltung 1.2.0 an, während der Marketplace bis zur
+Veröffentlichung etwa eine Viertelstunde nach der Beobachtung 1.1.16 anbot, das die frühere
+Adresse nennt. Die Anleitung der Website zeigt weiterhin die Plugin-Datei als einzigen
+Installationsweg (`CLAUDE_MARKETPLACE_INSTALLATION_ENABLED` ist `false`, gebunden an
+`marketplaceUiSwitchAllowed` im Marketplace-Eintrag dieses Kandidaten): Die Freigabe der
+Marketplace-Anleitung galt dem Plugin des früheren Namens und geht nicht auf den neuen über. Der
+Marketplace-Weg kehrt in der Anleitung mit einer eigenen Entscheidung zurück.
 
 Alle 14 erforderlichen Gates des Plugin-Dossiers sind offen. Der automatisierte Coach-Test über
 die Weboberfläche von Claude hat mit 1.1.15 bestanden und galt für 1.1.16 weiter. Er ist wieder
@@ -1171,11 +1222,12 @@ Marketplace-Zweig fest gebunden sind.
 ## Korrigierter Vertrag
 
 - Marketplace-Name: `skillpilot-marketplace`
-- Stabiler technischer Plugin-Name: `skillpilot-coach-v1`
-- Aktuell veröffentlichte Kandidatenversion: `1.1.13` (Website-Download und persönlicher Marketplace verifiziert)
-- Plugin-Quelle: `./plugins/skillpilot-coach-v1`
-- Maßgebliche Versionsquelle:
-  ausschließlich `plugins/skillpilot-coach-v1/.claude-plugin/plugin.json`
+- Technischer Plugin-Name: `skillpilot-coach-v1` bis Version 1.1.16, `skillpilot-coach` ab
+  Version 1.2.0
+- Veröffentlichte Version im persönlichen Marketplace: `1.2.0`
+- Plugin-Quelle: `./plugins/skillpilot-coach-v1` bis Version 1.1.16,
+  `./plugins/skillpilot-coach` ab Version 1.2.0
+- Maßgebliche Versionsquelle: ausschließlich `.claude-plugin/plugin.json` dieses Plugin-Ordners
 - SHA-256 des aktuellen Kandidaten: die exakte Bindung in
   `ai/claude/plugin/skillpilot-coach-v1/release/direct-install-beta.json`;
   früher veröffentlichte Bindungen verbleiben in ihren archivierten Release-Dossiers.
@@ -1293,7 +1345,7 @@ beide erforderlichen Validierungen aus:
 claude plugin validate --strict \
   tmp/claude-marketplace/skillpilot-claude-marketplace
 claude plugin validate --strict \
-  tmp/claude-marketplace/skillpilot-claude-marketplace/plugins/skillpilot-coach-v1
+  tmp/claude-marketplace/skillpilot-claude-marketplace/plugins/skillpilot-coach
 ```
 
 Nur das Marketplace-Wurzelverzeichnis zu validieren reicht nicht aus, da hierbei
@@ -1462,7 +1514,8 @@ gegen die exakte Remote-Revision:
    Add (oben rechts) → Add marketplace → Add from a repository** und fügen Sie die
    nun öffentliche kanonische Repository-URL hinzu. Der oben genannte beobachtete Deep-Link ist ein
    optionaler Navigations-Shortcut, keine Installations- oder Synchronisierungsaktion.
-2. Bestätigen Sie, dass genau ein Eintrag `SkillPilot Coach v1` erscheint, und installieren Sie ihn.
+2. Bestätigen Sie, dass genau ein Eintrag `SkillPilot Coach` und kein Eintrag `SkillPilot Coach v1`
+   erscheint, und installieren Sie ihn.
 3. Verbinden Sie den gebündelten SkillPilot-Connector über seinen regulären OAuth-Ablauf. Fügen Sie
    keinen zweiten benutzerdefinierten Connector hinzu und geben Sie die MCP-URL nicht manuell ein.
 4. Kehren Sie zu `https://skillpilot.com/` zurück und starten Sie über die etablierte
@@ -1567,14 +1620,18 @@ Bei jeder inhaltlichen Änderung am Plugin:
    Pull Request im Ziel-Repository;
 8. führen Sie nach dem Merge `verify-repository` aus;
 9. testen Sie das echte Marketplace-Update ausgehend von der zuvor installierten Version; dies
-   ist für jedes Release nach der ersten Marketplace-Veröffentlichung verpflichtend.
+   ist für jedes Release nach der ersten Marketplace-Veröffentlichung verpflichtend. Für Version
+   1.2.0 gibt es kein solches Update, weil der neue Name sie zu einem eigenen Plugin macht. Ihr
+   Test ist, was ein Profil mit einem aus dem Marketplace installierten `skillpilot-coach-v1` nach
+   der Aktualisierung des Marketplace zeigt: Der neue Eintrag wird angeboten, der frühere nicht,
+   und das Ergebnis wird so festgehalten, wie es beobachtet wurde.
 
 Updates über Drittanbieter-Marketplaces müssen als manuell behandelt werden, sofern der getestete
 Claude-Client nicht das Gegenteil beweist. In Claude Code lautet der explizite Diagnosepfad:
 
 ```text
 /plugin marketplace update skillpilot-marketplace
-/plugin update skillpilot-coach-v1@skillpilot-marketplace
+/plugin update skillpilot-coach@skillpilot-marketplace
 ```
 
 Ein Rollback erfolgt stets als neues Release mit höherer SemVer, das geprüfte Inhalte wiederherstellt. Führen Sie niemals
