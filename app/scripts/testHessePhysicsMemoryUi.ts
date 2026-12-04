@@ -678,23 +678,55 @@ try {
         ? await checkProjectionGraph(page, dialog, releaseDeck, () => { mastery[horizontalThrow.id] = 1 }, cameraContext)
         : await checkNestedProjectionGraph(page, dialog, releaseDeck, () => { mastery[horizontalThrow.id] = 1 }, dataView.viewId, cameraContext)
       if (width === 390 || width === 1440) {
+        // A task belongs to the unit of what it examines (3 December 2026). Both tasks sat alone in a task group that
+        // the map showed as the task itself on the phase board ("Prüfung · Übungen"). Under the rule each moves into the
+        // unit of the one goal it examines, its group is left without a goal and not shown, so the map opens that unit's
+        // board and the leaf names its kind without the group. The Q2 task examines a goal of Q1's "Magnetisches Feld".
+        const scope = (section: string) => `composition:${dataView.viewId}:structure:${section}`
+        const stage = (dataView.rootNodes as { id: string; children?: { id?: string; children?: unknown[] }[] }[])
+          .flatMap(root => root.children ?? []).find(node => node.children?.some(child => (child as { id?: string }).id === 'physics-q1'))!.id!
+        // The map renders only the nodes in view, so each board is fitted before a node is counted.
+        const board = async (section: string) => {
+          const canvas = dialog.locator(`.lum-canvas[data-scope-id="${scope(section)}"][aria-busy="false"]`)
+          await canvas.waitFor()
+          await fitLevel(dialog)
+          return canvas
+        }
         const cases = [
-          { id: '716acf20-d882-5152-9735-099876d631b4', phase: 'physics-q1', source: 'Übungen' },
-          { id: 'e0932fef-9e1c-5c95-b00c-7589e76d0e83', phase: 'physics-q2', source: 'Aufgaben zu Magnetfeldern und Induktion' },
+          { id: '716acf20-d882-5152-9735-099876d631b4', unit: 'electrical-source-d7bc20e0-5ee9-593a-a7a9-d7cbb88392e6',
+            group: 'existing-assessment-path-549a427d-f10a-5537-990e-6fdd7466848b', groupPhase: 'physics-q1' },
+          { id: 'e0932fef-9e1c-5c95-b00c-7589e76d0e83', unit: 'he-physics-topic-13e882bd-2fc6-59c6-a2a8-32eb1fbf1751',
+            group: 'physics-current-magnetic-fields-1969c687', groupPhase: 'physics-q2' },
         ]
         for (const example of cases) {
           const title = canonical.goals.find(goal => goal.id === example.id)!.title
           await page.goto(`${origin}/learner/${example.id}?l=${id.root}`, { waitUntil: 'domcontentloaded' })
           await page.getByTestId('learner-current-goal').getByRole('heading', { name: title, exact: true }).first().waitFor()
           await opener.click()
-          const phase = `composition:${dataView.viewId}:structure:${example.phase}`
-          await dialog.locator(`.lum-canvas[data-scope-id="${phase}"][aria-busy="false"]`).waitFor()
+          await dialog.locator(`.lum-canvas[data-scope-id="${scope(example.unit)}"][aria-busy="false"]`).waitFor().catch(async error => {
+            console.error({ viewFile, width, task: example.id, board: await dialog.locator('.lum-canvas').getAttribute('data-scope-id'),
+              map: (await dialog.innerText()).slice(0, 1600), errors, unexpected })
+            throw error
+          })
           const leaf = dialog.locator(`[data-entry-id="${example.id}"][data-entry-kind="assessment"]`)
           await leaf.waitFor()
-          assert.equal(await leaf.locator('.lum-node-meta').innerText(), `Prüfung · ${example.source}`)
+          assert.equal(await leaf.locator('.lum-node-meta').innerText(), 'Prüfung', 'a moved task names its kind, not the group it left')
           assert.equal(await leaf.locator('.lum-node-open').count(), 0)
           await leaf.locator('.lum-node-main').press('Enter')
           await dialog.locator(`[data-selected-goal-id="${example.id}"]`).waitFor()
+          // The phase board where the group stood shows neither the task nor its emptied group any more.
+          await dialog.getByRole('button', { name: 'Eine Ebene auftauchen', exact: true }).click()
+          const q1 = await board('physics-q1')
+          await q1.locator(`[data-entry-id="${scope(example.unit)}"]`).waitFor()
+          let groupBoard = q1
+          if (example.groupPhase !== 'physics-q1') {
+            await dialog.getByRole('button', { name: 'Eine Ebene auftauchen', exact: true }).click()
+            await (await board(stage)).locator(`[data-entry-id="${scope(example.groupPhase)}"] .lum-node-open`).press('Enter')
+            groupBoard = await board(example.groupPhase)
+            await groupBoard.locator('[data-entry-id]').first().waitFor()
+          }
+          assert.equal(await groupBoard.locator(`[data-entry-id="${example.id}"]`).count(), 0, 'the task left the phase board')
+          assert.equal(await groupBoard.locator(`[data-entry-id="${scope(example.group)}"]`).count(), 0, 'its emptied group is not shown')
         }
       }
       assert.deepEqual(errors, [])

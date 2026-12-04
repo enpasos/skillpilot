@@ -15,6 +15,7 @@ import { applyGoalPlacementProjection } from '../utils/goalPlacementProjection'
 import { getDisplayFiltersForLandscapeSelection } from '../utils/landscapeFilterOptions'
 import { normalizeTrainerLandscapeId } from '../utils/trainerLandscapeContext'
 import { normalizeLearnerProjectedEntries } from '../utils/learnerTreeProjection'
+import { placeTasksInLearnerTree, shownSectionsAbove } from '../utils/taskUnitPlacement'
 import { CANONICAL_GYMNASIUM_ROOT_ID, isRepositoryGymnasiumFramework } from '../utils/curriculumDisplay'
 import { getGoalNavigationSearch, getStoredLandscapeIdForRole, normalizeLearnerLandscapeId } from '../utils/learnerProfile'
 import {
@@ -672,7 +673,7 @@ export function useAppCore({
     [matchedCompositionViewsByLandscapeId],
   )
 
-  const projectedLandscapeEntries = useMemo(() => {
+  const learnerTree = useMemo(() => {
     const compositionManagedLandscapeIds = selectCompositionManagedLandscapeIds(
       role,
       stableCompositionRequests.keys(),
@@ -724,15 +725,19 @@ export function useAppCore({
       orderedProjectedEntries,
     )
     if (role !== 'learner') {
-      return compositionProjectedEntries
+      return { entries: compositionProjectedEntries, shownSectionAbove: new Map<string, string | null>() }
     }
 
     const routeProjectedEntries = applyMatchedCompositionRouteGoalProjection(compositionProjectedEntries, goalId)
-    return applyPersonalCurriculumProjection(
+    // A task belongs to the unit of what it examines (rule of 3 December 2026): the last step of the learner's tree,
+    // shared by the goal tree, the learner map and the focus picker. The trainer above keeps the authored view. A
+    // section the moves leave without a goal is not shown; a focus or route on it reads as the nearest shown section above.
+    const placed = placeTasksInLearnerTree(applyPersonalCurriculumProjection(
       normalizeLearnerProjectedEntries(routeProjectedEntries),
       graphSourceLandscapeEntries,
       language,
-    )
+    ), { canonicalGoals: graphSourceLandscapeEntries.flatMap((entry) => entry.goals) })
+    return { entries: placed.entries, shownSectionAbove: shownSectionsAbove(placed) }
   }, [
     activeFilter,
     effectiveMatchedCompositionViewsByLandscapeId,
@@ -744,6 +749,12 @@ export function useAppCore({
     runtimeCatalogState,
     stableCompositionRequests,
   ])
+  const projectedLandscapeEntries = learnerTree.entries
+  /** The goal the Cockpit shows for an id: a section it does not show reads as the nearest shown section above. */
+  const shownGoalIdOf = useCallback((id: string): string | undefined => {
+    const above = learnerTree.shownSectionAbove.get(id)
+    return above === undefined ? id : above ?? undefined
+  }, [learnerTree])
 
   const projectedCurrentLandscapeEntry = useMemo(() => {
     const targetLandscapeId = currentLandscapeEntry?.meta.landscapeId ?? selectedLandscapeId
@@ -795,11 +806,12 @@ export function useAppCore({
 
   const currentGoal = useMemo(() => {
     if (goalId) {
-      const candidate = goalIndexAll.get(goalId)
+      const shownId = shownGoalIdOf(goalId)
+      const candidate = shownId === undefined ? undefined : goalIndexAll.get(shownId)
       if (candidate) return candidate
     }
     return goals[0] ?? null
-  }, [goalId, goalIndexAll, goals])
+  }, [goalId, goalIndexAll, goals, shownGoalIdOf])
 
   const currentGoalId = currentGoal?.id ?? ''
 
@@ -1069,6 +1081,7 @@ export function useAppCore({
     handleFilterChange,
     currentGoal,
     goalIndexAll,
+    shownGoalIdOf,
     // Exposing source references builds no extra index on the default tree path.
     prerequisiteGoalSources: graphSourceLandscapeEntries,
     getMasteryValue,

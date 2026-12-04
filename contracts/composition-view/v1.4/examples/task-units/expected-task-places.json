@@ -1,0 +1,1894 @@
+{
+ "description": "Expected learner trees of the artificial task family under the rule of 3 December 2026, as reworked after its independent review: a task belongs to the unit of what it examines. Terms: an understanding goal is an atomic goal of kind ordinary or orientation, a task one of kind assessment (the kinds of UnitGraph.kind, mirrored by atomicGoalKind in app/src/utils/taskUnitPlacement.ts). What a task examines are the goals of kind ordinary among the atomic goals it requires directly (the requires of the goal and of its catalog ancestors, a required cluster with the atomic goals below it) that are regular targets of a unit in the learner's tree (the atoms that a goalEntry or canonicalSubtree of a catalog cluster shows belong to the section that holds that entry); orientation goals, preparations (prerequisiteOnly), memory goals and other tasks do not count (an orientation goal opens a unit and is confirmed, not assessed: correction of the same day, after 27 Mathematics tasks that named only the subject's opening would have moved to the end of the Einführungsphase). The rule, applied to the tree the learner gets (after the merge of Grundkurs and Leistungskurs, the Leistungskurs first, where a regular target in one profile wins over a preparation in the other, and after the extension choice): stays = the task's own section holds an understanding goal (own or below it) and keeps it; otherwise its unit is the lowest section that holds every goal it examines, passing over every unit that takes no moved task (a declared unit, that is a section with a learningUnit object, and a unit a learning material binds): closesUnitAbove = that unit lies above the task's own section, the task stays in its labelled group and closes that unit; moves = otherwise the task becomes an own goal of that unit, after the unit's goals and child units, several moved tasks in the order in which the learner's tree lists them before the rule (depth first in document order, inside one catalog subtree the order of contains; no title tie-break); staysNoExaminedGoal = it examines no ordinary goal of the learner's tree; staysNoCommonUnit = the goals it examines lie under no common section (two root sections), so it stays where it is (a level 2 finding as rule 3). removedSections are the sections the rule leaves without a goal: the Cockpit does not show them (a display rule), while the backend keeps them as sections of the learner's tree without a goal of their own (decision R1 of the rework). shownSectionAbove names for each of them the nearest section above that is shown (null: none); a focus on such a section reads as that section, in the Cockpit for display and in the backend for the frontier and the coach context, and without one as the subject's default focus. Nothing else changes: requires, ids, mastery, the authored view, stored focus and plans. Per case: views (merged in the backend's order, the Leistungskurs first), selections (absent = no extensionSelection field, basis = [], maximum = \"maximum\"; thema-c is an extension with previouslyRegular true, so absent equals maximum). tasks: per task key its rule, section (its own section in the authored tree, null: under no section), unit (moves: the unit it moves into; closesUnitAbove: the unit it closes; stays: its section; staysNo*: null) and examines (keys, sorted). units: the units of the learner's tree after the rule, in tree order (pre-order), with parentUnitId, children (the section's children in the Cockpit's tree in order: goal keys, a catalog cluster by its key, a child section as unit:<id>; P is a preparation without a placement in the learner's tree and absent) and ownGoals (the atomic targets under the section and under no deeper section, keys sorted). rootChildren are the top-level entries of the Cockpit's tree in order. targetsOutsideUnits lists the targets under no section after the rule. counts count the tasks per rule. findings are the level 2 findings of kinds noTask and taskOutsideUnits of the TypeScript validator after the rule (taskOutsideUnits only for a task that stays without examined goal or without common unit, or lies outside every unit); goal keys, unitId null for a task outside every unit. All values name goals by the keys of goals. The family of task-units-gk and task-units-lk has no rule 4 finding: rule 4 compares the authored views, whose owners agree (the task TM moves into thema-a in the Grundkurs alone, but closes stufe in the Leistungskurs and in the merged tree, because the goal GL it also examines is a target of the Leistungskurs only). The views task-units-cases and task-units-cluster-entry (format 1.4, scope DE-HE, a family of their own, no extension) hold five independent parts, each under its own top-level sections. In task-units-cases: dk-* a declared unit passed over (TD examines GD of the declared unit dk-einheit and moves into dk-thema above it), or-* the nested order S=[N[T1],T2] (TR1 in or-gruppe comes before TR2 in or-sammlung, although TR2 comes first by title and by the place of its own section), tl-* two top-level sections where the task's section empties and has no shown section above, ow-* a task whose only direct require is the orientation goal OW of another section (TW examines nothing, stays in ow-aufgaben and leaves it shown; under the rule before the correction it moved into ow-thema). In task-units-cluster-entry: a goalEntry of the catalog cluster KE whose atom GE1 the task TE examines (TE moves into ce-thema). Its case carries personalCurriculum \"viewClosure\": its learner's tree is the view under a Personal Curriculum whose targets are the view's atomic targets with the atoms of its target cluster entries (GE1, GE2, TE), as the backend's closure gives them and the Cockpit's Personal Curriculum projection restores them under the cluster; the static view, which the TypeScript validator reads, shows KE without its atoms (a known difference of the static readers), so that case has no validator findings (null).",
+ "subject": "subject.json",
+ "goals": {
+  "OA": "a3d4b0b4-55b5-5d0b-86c8-eb8de555f94f",
+  "P": "2e99a458-f89b-5f90-bcea-6936db03ffc0",
+  "GA1": "b805ad85-11f0-593c-af02-a18227ff458c",
+  "GA2": "6b37bc5b-b239-5afa-8923-ec13b55cf842",
+  "D": "31f32c8b-cb9f-5d18-ac0b-eb96ae213736",
+  "TA0": "bf2cd6ae-2488-5398-94b9-d5500535ff0e",
+  "TAU": "27966943-c105-5cd5-ad7d-e9c642ccb8e4",
+  "GB1": "706136a8-9d4d-5a47-a055-0d3551768d21",
+  "GB2": "181ce18d-1df2-5d7b-b4c8-adf7124d75eb",
+  "KB": "fb67732c-9645-5b04-818f-736c7e26a755",
+  "GL": "834fae81-eb96-5669-a007-67e9e8eecd0a",
+  "GC1": "8de3b7e7-ad2b-5072-b84f-066290ec4754",
+  "GX": "d263167c-df63-5462-98b7-ccfba81d93fd",
+  "TB1": "8961f6d7-17aa-5252-b0c3-a23abe67fafd",
+  "TB2": "bec55bd0-f06f-58d9-9218-3d373a502d9e",
+  "TB3": "d03b34ea-660b-5cad-8141-dfef0dea8a4f",
+  "TAB": "b52ae694-f3d8-5ca9-a404-921e37d23b86",
+  "TN": "6ddac449-5236-52d0-a724-9f610b985a8e",
+  "TM": "0b720343-24b7-5432-acd3-c989308d952e",
+  "TC": "315d3cd4-fa71-517c-a1ab-4edee3f57102",
+  "TS": "c86bc710-f1cb-547f-9ba4-87d6c5158c4f",
+  "TF": "d85efd50-e99e-5748-b15f-aea341ca8a5e",
+  "TO": "235b7e62-8cb7-535e-987f-55c741b11d0d",
+  "TZ": "6682a065-2fda-55f4-b183-352bbcefeba9",
+  "OD": "9bfb94ff-6f01-58a0-aa20-88b37f30ac39",
+  "GD": "e5d15759-3f5b-5622-942d-a31ab26e5918",
+  "TD": "b5630fdd-7b4a-56dd-94a3-891be22d8f30",
+  "GR": "8348e70f-1143-53fc-8906-7dc845ac46a5",
+  "TR1": "618c13f1-2d41-596b-bc02-f84600e43b7d",
+  "TR2": "778350aa-c5fc-5324-9cd2-e9c34c4d57b4",
+  "GE1": "986e6169-74a3-5c6e-9906-28e970c26f80",
+  "GE2": "d1e97f7a-0117-5d80-80ae-4bf29e0f8b0e",
+  "KE": "30c96e90-9c2c-5fd9-960c-1a4c9296bce3",
+  "TE": "a58112b5-57b4-53f5-8f70-b82c830baa09",
+  "GT": "466f630b-78ad-5edd-9fdd-a2630e2508f1",
+  "TT": "fb6a6965-d601-5f1f-ae61-c6888f93a8ba",
+  "OW": "cb54257a-d4fe-56ca-bb7a-e93e6a95527f",
+  "GW": "5bd88285-2bcb-5266-bdcf-a386fa096ae0",
+  "TW": "359f8a2b-b3e6-5403-a0e7-77ccada8425f"
+ },
+ "cases": [
+  {
+   "id": "gk:absent+maximum",
+   "views": [
+    "task-units-gk.view.json"
+   ],
+   "selections": [
+    "absent",
+    "maximum"
+   ],
+   "tasks": {
+    "TA0": {
+     "rule": "stays",
+     "section": "thema-a",
+     "unit": "thema-a",
+     "examines": [
+      "GA1"
+     ]
+    },
+    "TAU": {
+     "rule": "closesUnitAbove",
+     "section": "uebungen-a",
+     "unit": "thema-a",
+     "examines": [
+      "GA1",
+      "GA2"
+     ]
+    },
+    "TB1": {
+     "rule": "moves",
+     "section": "uebungen",
+     "unit": "thema-b",
+     "examines": [
+      "GB1"
+     ]
+    },
+    "TB2": {
+     "rule": "moves",
+     "section": "uebungen",
+     "unit": "thema-b",
+     "examines": [
+      "GB1",
+      "GB2"
+     ]
+    },
+    "TAB": {
+     "rule": "closesUnitAbove",
+     "section": "uebungen",
+     "unit": "stufe",
+     "examines": [
+      "GA2",
+      "GB2"
+     ]
+    },
+    "TN": {
+     "rule": "staysNoExaminedGoal",
+     "section": "uebungen",
+     "unit": null,
+     "examines": []
+    },
+    "TM": {
+     "rule": "moves",
+     "section": "uebungen",
+     "unit": "thema-a",
+     "examines": [
+      "GA2"
+     ]
+    },
+    "TC": {
+     "rule": "closesUnitAbove",
+     "section": "uebungen",
+     "unit": "stufe",
+     "examines": [
+      "GB2",
+      "GC1"
+     ]
+    },
+    "TB3": {
+     "rule": "moves",
+     "section": "weitere-uebungen",
+     "unit": "thema-b",
+     "examines": [
+      "GB2"
+     ]
+    },
+    "TS": {
+     "rule": "moves",
+     "section": "uebungen-gesamt",
+     "unit": "stufe",
+     "examines": [
+      "GA1",
+      "GB1"
+     ]
+    },
+    "TF": {
+     "rule": "stays",
+     "section": "fach",
+     "unit": "fach",
+     "examines": [
+      "GB1"
+     ]
+    },
+    "TO": {
+     "rule": "moves",
+     "section": null,
+     "unit": "anhang",
+     "examines": [
+      "GX"
+     ]
+    },
+    "TZ": {
+     "rule": "staysNoCommonUnit",
+     "section": null,
+     "unit": null,
+     "examines": [
+      "GA1",
+      "GX"
+     ]
+    }
+   },
+   "removedSections": [
+    "uebungen-gesamt",
+    "weitere-uebungen"
+   ],
+   "shownSectionAbove": {
+    "uebungen-gesamt": "fach",
+    "weitere-uebungen": "stufe"
+   },
+   "rootChildren": [
+    "unit:fach",
+    "unit:anhang",
+    "TZ"
+   ],
+   "units": [
+    {
+     "id": "fach",
+     "parentUnitId": null,
+     "children": [
+      "unit:stufe",
+      "TF"
+     ],
+     "ownGoals": [
+      "TF"
+     ]
+    },
+    {
+     "id": "stufe",
+     "parentUnitId": "fach",
+     "children": [
+      "unit:thema-a",
+      "unit:thema-b",
+      "unit:thema-c",
+      "unit:uebungen",
+      "TS"
+     ],
+     "ownGoals": [
+      "TS"
+     ]
+    },
+    {
+     "id": "thema-a",
+     "parentUnitId": "stufe",
+     "children": [
+      "OA",
+      "GA1",
+      "GA2",
+      "D",
+      "TA0",
+      "unit:uebungen-a",
+      "TM"
+     ],
+     "ownGoals": [
+      "D",
+      "GA1",
+      "GA2",
+      "OA",
+      "TA0",
+      "TM"
+     ]
+    },
+    {
+     "id": "uebungen-a",
+     "parentUnitId": "thema-a",
+     "children": [
+      "TAU"
+     ],
+     "ownGoals": [
+      "TAU"
+     ]
+    },
+    {
+     "id": "thema-b",
+     "parentUnitId": "stufe",
+     "children": [
+      "KB",
+      "TB1",
+      "TB2",
+      "TB3"
+     ],
+     "ownGoals": [
+      "GB1",
+      "GB2",
+      "TB1",
+      "TB2",
+      "TB3"
+     ]
+    },
+    {
+     "id": "thema-c",
+     "parentUnitId": "stufe",
+     "children": [
+      "GC1"
+     ],
+     "ownGoals": [
+      "GC1"
+     ]
+    },
+    {
+     "id": "uebungen",
+     "parentUnitId": "stufe",
+     "children": [
+      "TAB",
+      "TN",
+      "TC"
+     ],
+     "ownGoals": [
+      "TAB",
+      "TC",
+      "TN"
+     ]
+    },
+    {
+     "id": "anhang",
+     "parentUnitId": null,
+     "children": [
+      "GX",
+      "TO"
+     ],
+     "ownGoals": [
+      "GX",
+      "TO"
+     ]
+    }
+   ],
+   "targetsOutsideUnits": [
+    "TZ"
+   ],
+   "counts": {
+    "stays": 2,
+    "closesUnitAbove": 3,
+    "moves": 6,
+    "staysNoExaminedGoal": 1,
+    "staysNoCommonUnit": 1
+   },
+   "findings": [
+    {
+     "level": 2,
+     "rule": "noTask",
+     "unitId": "thema-c"
+    },
+    {
+     "level": 2,
+     "rule": "taskOutsideUnits",
+     "unitId": "uebungen",
+     "goalId": "TN"
+    },
+    {
+     "level": 2,
+     "rule": "taskOutsideUnits",
+     "unitId": null,
+     "goalId": "TZ"
+    }
+   ]
+  },
+  {
+   "id": "gk:basis",
+   "views": [
+    "task-units-gk.view.json"
+   ],
+   "selections": [
+    "basis"
+   ],
+   "tasks": {
+    "TA0": {
+     "rule": "stays",
+     "section": "thema-a",
+     "unit": "thema-a",
+     "examines": [
+      "GA1"
+     ]
+    },
+    "TAU": {
+     "rule": "closesUnitAbove",
+     "section": "uebungen-a",
+     "unit": "thema-a",
+     "examines": [
+      "GA1",
+      "GA2"
+     ]
+    },
+    "TB1": {
+     "rule": "moves",
+     "section": "uebungen",
+     "unit": "thema-b",
+     "examines": [
+      "GB1"
+     ]
+    },
+    "TB2": {
+     "rule": "moves",
+     "section": "uebungen",
+     "unit": "thema-b",
+     "examines": [
+      "GB1",
+      "GB2"
+     ]
+    },
+    "TAB": {
+     "rule": "closesUnitAbove",
+     "section": "uebungen",
+     "unit": "stufe",
+     "examines": [
+      "GA2",
+      "GB2"
+     ]
+    },
+    "TN": {
+     "rule": "staysNoExaminedGoal",
+     "section": "uebungen",
+     "unit": null,
+     "examines": []
+    },
+    "TM": {
+     "rule": "moves",
+     "section": "uebungen",
+     "unit": "thema-a",
+     "examines": [
+      "GA2"
+     ]
+    },
+    "TC": {
+     "rule": "moves",
+     "section": "uebungen",
+     "unit": "thema-b",
+     "examines": [
+      "GB2"
+     ]
+    },
+    "TB3": {
+     "rule": "moves",
+     "section": "weitere-uebungen",
+     "unit": "thema-b",
+     "examines": [
+      "GB2"
+     ]
+    },
+    "TS": {
+     "rule": "moves",
+     "section": "uebungen-gesamt",
+     "unit": "stufe",
+     "examines": [
+      "GA1",
+      "GB1"
+     ]
+    },
+    "TF": {
+     "rule": "stays",
+     "section": "fach",
+     "unit": "fach",
+     "examines": [
+      "GB1"
+     ]
+    },
+    "TO": {
+     "rule": "moves",
+     "section": null,
+     "unit": "anhang",
+     "examines": [
+      "GX"
+     ]
+    },
+    "TZ": {
+     "rule": "staysNoCommonUnit",
+     "section": null,
+     "unit": null,
+     "examines": [
+      "GA1",
+      "GX"
+     ]
+    }
+   },
+   "removedSections": [
+    "uebungen-gesamt",
+    "weitere-uebungen"
+   ],
+   "shownSectionAbove": {
+    "uebungen-gesamt": "fach",
+    "weitere-uebungen": "stufe"
+   },
+   "rootChildren": [
+    "unit:fach",
+    "unit:anhang",
+    "TZ"
+   ],
+   "units": [
+    {
+     "id": "fach",
+     "parentUnitId": null,
+     "children": [
+      "unit:stufe",
+      "TF"
+     ],
+     "ownGoals": [
+      "TF"
+     ]
+    },
+    {
+     "id": "stufe",
+     "parentUnitId": "fach",
+     "children": [
+      "unit:thema-a",
+      "unit:thema-b",
+      "unit:uebungen",
+      "TS"
+     ],
+     "ownGoals": [
+      "TS"
+     ]
+    },
+    {
+     "id": "thema-a",
+     "parentUnitId": "stufe",
+     "children": [
+      "OA",
+      "GA1",
+      "GA2",
+      "D",
+      "TA0",
+      "unit:uebungen-a",
+      "TM"
+     ],
+     "ownGoals": [
+      "D",
+      "GA1",
+      "GA2",
+      "OA",
+      "TA0",
+      "TM"
+     ]
+    },
+    {
+     "id": "uebungen-a",
+     "parentUnitId": "thema-a",
+     "children": [
+      "TAU"
+     ],
+     "ownGoals": [
+      "TAU"
+     ]
+    },
+    {
+     "id": "thema-b",
+     "parentUnitId": "stufe",
+     "children": [
+      "KB",
+      "TB1",
+      "TB2",
+      "TC",
+      "TB3"
+     ],
+     "ownGoals": [
+      "GB1",
+      "GB2",
+      "TB1",
+      "TB2",
+      "TB3",
+      "TC"
+     ]
+    },
+    {
+     "id": "uebungen",
+     "parentUnitId": "stufe",
+     "children": [
+      "TAB",
+      "TN"
+     ],
+     "ownGoals": [
+      "TAB",
+      "TN"
+     ]
+    },
+    {
+     "id": "anhang",
+     "parentUnitId": null,
+     "children": [
+      "GX",
+      "TO"
+     ],
+     "ownGoals": [
+      "GX",
+      "TO"
+     ]
+    }
+   ],
+   "targetsOutsideUnits": [
+    "TZ"
+   ],
+   "counts": {
+    "stays": 2,
+    "closesUnitAbove": 2,
+    "moves": 7,
+    "staysNoExaminedGoal": 1,
+    "staysNoCommonUnit": 1
+   },
+   "findings": [
+    {
+     "level": 2,
+     "rule": "taskOutsideUnits",
+     "unitId": "uebungen",
+     "goalId": "TN"
+    },
+    {
+     "level": 2,
+     "rule": "taskOutsideUnits",
+     "unitId": null,
+     "goalId": "TZ"
+    }
+   ]
+  },
+  {
+   "id": "lk:absent+maximum",
+   "views": [
+    "task-units-lk.view.json"
+   ],
+   "selections": [
+    "absent",
+    "maximum"
+   ],
+   "tasks": {
+    "TA0": {
+     "rule": "stays",
+     "section": "thema-a",
+     "unit": "thema-a",
+     "examines": [
+      "GA1"
+     ]
+    },
+    "TAU": {
+     "rule": "closesUnitAbove",
+     "section": "uebungen-a",
+     "unit": "thema-a",
+     "examines": [
+      "GA1",
+      "GA2"
+     ]
+    },
+    "TB1": {
+     "rule": "moves",
+     "section": "uebungen",
+     "unit": "thema-b",
+     "examines": [
+      "GB1"
+     ]
+    },
+    "TB2": {
+     "rule": "moves",
+     "section": "uebungen",
+     "unit": "thema-b",
+     "examines": [
+      "GB1",
+      "GB2"
+     ]
+    },
+    "TAB": {
+     "rule": "closesUnitAbove",
+     "section": "uebungen",
+     "unit": "stufe",
+     "examines": [
+      "GA2",
+      "GB2"
+     ]
+    },
+    "TN": {
+     "rule": "staysNoExaminedGoal",
+     "section": "uebungen",
+     "unit": null,
+     "examines": []
+    },
+    "TM": {
+     "rule": "closesUnitAbove",
+     "section": "uebungen",
+     "unit": "stufe",
+     "examines": [
+      "GA2",
+      "GL"
+     ]
+    },
+    "TC": {
+     "rule": "closesUnitAbove",
+     "section": "uebungen",
+     "unit": "stufe",
+     "examines": [
+      "GB2",
+      "GC1"
+     ]
+    },
+    "TB3": {
+     "rule": "moves",
+     "section": "weitere-uebungen",
+     "unit": "thema-b",
+     "examines": [
+      "GB2"
+     ]
+    },
+    "TS": {
+     "rule": "moves",
+     "section": "uebungen-gesamt",
+     "unit": "stufe",
+     "examines": [
+      "GA1",
+      "GB1"
+     ]
+    },
+    "TF": {
+     "rule": "stays",
+     "section": "fach",
+     "unit": "fach",
+     "examines": [
+      "GB1"
+     ]
+    },
+    "TO": {
+     "rule": "moves",
+     "section": null,
+     "unit": "anhang",
+     "examines": [
+      "GX"
+     ]
+    },
+    "TZ": {
+     "rule": "staysNoCommonUnit",
+     "section": null,
+     "unit": null,
+     "examines": [
+      "GA1",
+      "GX"
+     ]
+    }
+   },
+   "removedSections": [
+    "uebungen-gesamt",
+    "weitere-uebungen"
+   ],
+   "shownSectionAbove": {
+    "uebungen-gesamt": "fach",
+    "weitere-uebungen": "stufe"
+   },
+   "rootChildren": [
+    "unit:fach",
+    "unit:anhang",
+    "TZ"
+   ],
+   "units": [
+    {
+     "id": "fach",
+     "parentUnitId": null,
+     "children": [
+      "unit:stufe",
+      "TF"
+     ],
+     "ownGoals": [
+      "TF"
+     ]
+    },
+    {
+     "id": "stufe",
+     "parentUnitId": "fach",
+     "children": [
+      "unit:thema-a",
+      "unit:thema-b",
+      "unit:thema-c",
+      "unit:uebungen",
+      "TS"
+     ],
+     "ownGoals": [
+      "TS"
+     ]
+    },
+    {
+     "id": "thema-a",
+     "parentUnitId": "stufe",
+     "children": [
+      "OA",
+      "GA1",
+      "GA2",
+      "D",
+      "TA0",
+      "unit:uebungen-a"
+     ],
+     "ownGoals": [
+      "D",
+      "GA1",
+      "GA2",
+      "OA",
+      "TA0"
+     ]
+    },
+    {
+     "id": "uebungen-a",
+     "parentUnitId": "thema-a",
+     "children": [
+      "TAU"
+     ],
+     "ownGoals": [
+      "TAU"
+     ]
+    },
+    {
+     "id": "thema-b",
+     "parentUnitId": "stufe",
+     "children": [
+      "KB",
+      "GL",
+      "TB1",
+      "TB2",
+      "TB3"
+     ],
+     "ownGoals": [
+      "GB1",
+      "GB2",
+      "GL",
+      "TB1",
+      "TB2",
+      "TB3"
+     ]
+    },
+    {
+     "id": "thema-c",
+     "parentUnitId": "stufe",
+     "children": [
+      "GC1"
+     ],
+     "ownGoals": [
+      "GC1"
+     ]
+    },
+    {
+     "id": "uebungen",
+     "parentUnitId": "stufe",
+     "children": [
+      "TAB",
+      "TN",
+      "TM",
+      "TC"
+     ],
+     "ownGoals": [
+      "TAB",
+      "TC",
+      "TM",
+      "TN"
+     ]
+    },
+    {
+     "id": "anhang",
+     "parentUnitId": null,
+     "children": [
+      "GX",
+      "TO"
+     ],
+     "ownGoals": [
+      "GX",
+      "TO"
+     ]
+    }
+   ],
+   "targetsOutsideUnits": [
+    "TZ"
+   ],
+   "counts": {
+    "stays": 2,
+    "closesUnitAbove": 4,
+    "moves": 5,
+    "staysNoExaminedGoal": 1,
+    "staysNoCommonUnit": 1
+   },
+   "findings": [
+    {
+     "level": 2,
+     "rule": "noTask",
+     "unitId": "thema-c"
+    },
+    {
+     "level": 2,
+     "rule": "taskOutsideUnits",
+     "unitId": "uebungen",
+     "goalId": "TN"
+    },
+    {
+     "level": 2,
+     "rule": "taskOutsideUnits",
+     "unitId": null,
+     "goalId": "TZ"
+    }
+   ]
+  },
+  {
+   "id": "lk:basis",
+   "views": [
+    "task-units-lk.view.json"
+   ],
+   "selections": [
+    "basis"
+   ],
+   "tasks": {
+    "TA0": {
+     "rule": "stays",
+     "section": "thema-a",
+     "unit": "thema-a",
+     "examines": [
+      "GA1"
+     ]
+    },
+    "TAU": {
+     "rule": "closesUnitAbove",
+     "section": "uebungen-a",
+     "unit": "thema-a",
+     "examines": [
+      "GA1",
+      "GA2"
+     ]
+    },
+    "TB1": {
+     "rule": "moves",
+     "section": "uebungen",
+     "unit": "thema-b",
+     "examines": [
+      "GB1"
+     ]
+    },
+    "TB2": {
+     "rule": "moves",
+     "section": "uebungen",
+     "unit": "thema-b",
+     "examines": [
+      "GB1",
+      "GB2"
+     ]
+    },
+    "TAB": {
+     "rule": "closesUnitAbove",
+     "section": "uebungen",
+     "unit": "stufe",
+     "examines": [
+      "GA2",
+      "GB2"
+     ]
+    },
+    "TN": {
+     "rule": "staysNoExaminedGoal",
+     "section": "uebungen",
+     "unit": null,
+     "examines": []
+    },
+    "TM": {
+     "rule": "closesUnitAbove",
+     "section": "uebungen",
+     "unit": "stufe",
+     "examines": [
+      "GA2",
+      "GL"
+     ]
+    },
+    "TC": {
+     "rule": "moves",
+     "section": "uebungen",
+     "unit": "thema-b",
+     "examines": [
+      "GB2"
+     ]
+    },
+    "TB3": {
+     "rule": "moves",
+     "section": "weitere-uebungen",
+     "unit": "thema-b",
+     "examines": [
+      "GB2"
+     ]
+    },
+    "TS": {
+     "rule": "moves",
+     "section": "uebungen-gesamt",
+     "unit": "stufe",
+     "examines": [
+      "GA1",
+      "GB1"
+     ]
+    },
+    "TF": {
+     "rule": "stays",
+     "section": "fach",
+     "unit": "fach",
+     "examines": [
+      "GB1"
+     ]
+    },
+    "TO": {
+     "rule": "moves",
+     "section": null,
+     "unit": "anhang",
+     "examines": [
+      "GX"
+     ]
+    },
+    "TZ": {
+     "rule": "staysNoCommonUnit",
+     "section": null,
+     "unit": null,
+     "examines": [
+      "GA1",
+      "GX"
+     ]
+    }
+   },
+   "removedSections": [
+    "uebungen-gesamt",
+    "weitere-uebungen"
+   ],
+   "shownSectionAbove": {
+    "uebungen-gesamt": "fach",
+    "weitere-uebungen": "stufe"
+   },
+   "rootChildren": [
+    "unit:fach",
+    "unit:anhang",
+    "TZ"
+   ],
+   "units": [
+    {
+     "id": "fach",
+     "parentUnitId": null,
+     "children": [
+      "unit:stufe",
+      "TF"
+     ],
+     "ownGoals": [
+      "TF"
+     ]
+    },
+    {
+     "id": "stufe",
+     "parentUnitId": "fach",
+     "children": [
+      "unit:thema-a",
+      "unit:thema-b",
+      "unit:uebungen",
+      "TS"
+     ],
+     "ownGoals": [
+      "TS"
+     ]
+    },
+    {
+     "id": "thema-a",
+     "parentUnitId": "stufe",
+     "children": [
+      "OA",
+      "GA1",
+      "GA2",
+      "D",
+      "TA0",
+      "unit:uebungen-a"
+     ],
+     "ownGoals": [
+      "D",
+      "GA1",
+      "GA2",
+      "OA",
+      "TA0"
+     ]
+    },
+    {
+     "id": "uebungen-a",
+     "parentUnitId": "thema-a",
+     "children": [
+      "TAU"
+     ],
+     "ownGoals": [
+      "TAU"
+     ]
+    },
+    {
+     "id": "thema-b",
+     "parentUnitId": "stufe",
+     "children": [
+      "KB",
+      "GL",
+      "TB1",
+      "TB2",
+      "TC",
+      "TB3"
+     ],
+     "ownGoals": [
+      "GB1",
+      "GB2",
+      "GL",
+      "TB1",
+      "TB2",
+      "TB3",
+      "TC"
+     ]
+    },
+    {
+     "id": "uebungen",
+     "parentUnitId": "stufe",
+     "children": [
+      "TAB",
+      "TN",
+      "TM"
+     ],
+     "ownGoals": [
+      "TAB",
+      "TM",
+      "TN"
+     ]
+    },
+    {
+     "id": "anhang",
+     "parentUnitId": null,
+     "children": [
+      "GX",
+      "TO"
+     ],
+     "ownGoals": [
+      "GX",
+      "TO"
+     ]
+    }
+   ],
+   "targetsOutsideUnits": [
+    "TZ"
+   ],
+   "counts": {
+    "stays": 2,
+    "closesUnitAbove": 3,
+    "moves": 6,
+    "staysNoExaminedGoal": 1,
+    "staysNoCommonUnit": 1
+   },
+   "findings": [
+    {
+     "level": 2,
+     "rule": "taskOutsideUnits",
+     "unitId": "uebungen",
+     "goalId": "TN"
+    },
+    {
+     "level": 2,
+     "rule": "taskOutsideUnits",
+     "unitId": null,
+     "goalId": "TZ"
+    }
+   ]
+  },
+  {
+   "id": "lk+gk:absent+maximum",
+   "views": [
+    "task-units-lk.view.json",
+    "task-units-gk.view.json"
+   ],
+   "selections": [
+    "absent",
+    "maximum"
+   ],
+   "tasks": {
+    "TA0": {
+     "rule": "stays",
+     "section": "thema-a",
+     "unit": "thema-a",
+     "examines": [
+      "GA1"
+     ]
+    },
+    "TAU": {
+     "rule": "closesUnitAbove",
+     "section": "uebungen-a",
+     "unit": "thema-a",
+     "examines": [
+      "GA1",
+      "GA2"
+     ]
+    },
+    "TB1": {
+     "rule": "moves",
+     "section": "uebungen",
+     "unit": "thema-b",
+     "examines": [
+      "GB1"
+     ]
+    },
+    "TB2": {
+     "rule": "moves",
+     "section": "uebungen",
+     "unit": "thema-b",
+     "examines": [
+      "GB1",
+      "GB2"
+     ]
+    },
+    "TAB": {
+     "rule": "closesUnitAbove",
+     "section": "uebungen",
+     "unit": "stufe",
+     "examines": [
+      "GA2",
+      "GB2"
+     ]
+    },
+    "TN": {
+     "rule": "staysNoExaminedGoal",
+     "section": "uebungen",
+     "unit": null,
+     "examines": []
+    },
+    "TM": {
+     "rule": "closesUnitAbove",
+     "section": "uebungen",
+     "unit": "stufe",
+     "examines": [
+      "GA2",
+      "GL"
+     ]
+    },
+    "TC": {
+     "rule": "closesUnitAbove",
+     "section": "uebungen",
+     "unit": "stufe",
+     "examines": [
+      "GB2",
+      "GC1"
+     ]
+    },
+    "TB3": {
+     "rule": "moves",
+     "section": "weitere-uebungen",
+     "unit": "thema-b",
+     "examines": [
+      "GB2"
+     ]
+    },
+    "TS": {
+     "rule": "moves",
+     "section": "uebungen-gesamt",
+     "unit": "stufe",
+     "examines": [
+      "GA1",
+      "GB1"
+     ]
+    },
+    "TF": {
+     "rule": "stays",
+     "section": "fach",
+     "unit": "fach",
+     "examines": [
+      "GB1"
+     ]
+    },
+    "TO": {
+     "rule": "moves",
+     "section": null,
+     "unit": "anhang",
+     "examines": [
+      "GX"
+     ]
+    },
+    "TZ": {
+     "rule": "staysNoCommonUnit",
+     "section": null,
+     "unit": null,
+     "examines": [
+      "GA1",
+      "GX"
+     ]
+    }
+   },
+   "removedSections": [
+    "uebungen-gesamt",
+    "weitere-uebungen"
+   ],
+   "shownSectionAbove": {
+    "uebungen-gesamt": "fach",
+    "weitere-uebungen": "stufe"
+   },
+   "rootChildren": [
+    "unit:fach",
+    "unit:anhang",
+    "TZ"
+   ],
+   "units": [
+    {
+     "id": "fach",
+     "parentUnitId": null,
+     "children": [
+      "unit:stufe",
+      "TF"
+     ],
+     "ownGoals": [
+      "TF"
+     ]
+    },
+    {
+     "id": "stufe",
+     "parentUnitId": "fach",
+     "children": [
+      "unit:thema-a",
+      "unit:thema-b",
+      "unit:thema-c",
+      "unit:uebungen",
+      "TS"
+     ],
+     "ownGoals": [
+      "TS"
+     ]
+    },
+    {
+     "id": "thema-a",
+     "parentUnitId": "stufe",
+     "children": [
+      "OA",
+      "GA1",
+      "GA2",
+      "D",
+      "TA0",
+      "unit:uebungen-a"
+     ],
+     "ownGoals": [
+      "D",
+      "GA1",
+      "GA2",
+      "OA",
+      "TA0"
+     ]
+    },
+    {
+     "id": "uebungen-a",
+     "parentUnitId": "thema-a",
+     "children": [
+      "TAU"
+     ],
+     "ownGoals": [
+      "TAU"
+     ]
+    },
+    {
+     "id": "thema-b",
+     "parentUnitId": "stufe",
+     "children": [
+      "KB",
+      "GL",
+      "TB1",
+      "TB2",
+      "TB3"
+     ],
+     "ownGoals": [
+      "GB1",
+      "GB2",
+      "GL",
+      "TB1",
+      "TB2",
+      "TB3"
+     ]
+    },
+    {
+     "id": "thema-c",
+     "parentUnitId": "stufe",
+     "children": [
+      "GC1"
+     ],
+     "ownGoals": [
+      "GC1"
+     ]
+    },
+    {
+     "id": "uebungen",
+     "parentUnitId": "stufe",
+     "children": [
+      "TAB",
+      "TN",
+      "TM",
+      "TC"
+     ],
+     "ownGoals": [
+      "TAB",
+      "TC",
+      "TM",
+      "TN"
+     ]
+    },
+    {
+     "id": "anhang",
+     "parentUnitId": null,
+     "children": [
+      "GX",
+      "TO"
+     ],
+     "ownGoals": [
+      "GX",
+      "TO"
+     ]
+    }
+   ],
+   "targetsOutsideUnits": [
+    "TZ"
+   ],
+   "counts": {
+    "stays": 2,
+    "closesUnitAbove": 4,
+    "moves": 5,
+    "staysNoExaminedGoal": 1,
+    "staysNoCommonUnit": 1
+   },
+   "findings": [
+    {
+     "level": 2,
+     "rule": "noTask",
+     "unitId": "thema-c"
+    },
+    {
+     "level": 2,
+     "rule": "taskOutsideUnits",
+     "unitId": "uebungen",
+     "goalId": "TN"
+    },
+    {
+     "level": 2,
+     "rule": "taskOutsideUnits",
+     "unitId": null,
+     "goalId": "TZ"
+    }
+   ]
+  },
+  {
+   "id": "lk+gk:basis",
+   "views": [
+    "task-units-lk.view.json",
+    "task-units-gk.view.json"
+   ],
+   "selections": [
+    "basis"
+   ],
+   "tasks": {
+    "TA0": {
+     "rule": "stays",
+     "section": "thema-a",
+     "unit": "thema-a",
+     "examines": [
+      "GA1"
+     ]
+    },
+    "TAU": {
+     "rule": "closesUnitAbove",
+     "section": "uebungen-a",
+     "unit": "thema-a",
+     "examines": [
+      "GA1",
+      "GA2"
+     ]
+    },
+    "TB1": {
+     "rule": "moves",
+     "section": "uebungen",
+     "unit": "thema-b",
+     "examines": [
+      "GB1"
+     ]
+    },
+    "TB2": {
+     "rule": "moves",
+     "section": "uebungen",
+     "unit": "thema-b",
+     "examines": [
+      "GB1",
+      "GB2"
+     ]
+    },
+    "TAB": {
+     "rule": "closesUnitAbove",
+     "section": "uebungen",
+     "unit": "stufe",
+     "examines": [
+      "GA2",
+      "GB2"
+     ]
+    },
+    "TN": {
+     "rule": "staysNoExaminedGoal",
+     "section": "uebungen",
+     "unit": null,
+     "examines": []
+    },
+    "TM": {
+     "rule": "closesUnitAbove",
+     "section": "uebungen",
+     "unit": "stufe",
+     "examines": [
+      "GA2",
+      "GL"
+     ]
+    },
+    "TC": {
+     "rule": "moves",
+     "section": "uebungen",
+     "unit": "thema-b",
+     "examines": [
+      "GB2"
+     ]
+    },
+    "TB3": {
+     "rule": "moves",
+     "section": "weitere-uebungen",
+     "unit": "thema-b",
+     "examines": [
+      "GB2"
+     ]
+    },
+    "TS": {
+     "rule": "moves",
+     "section": "uebungen-gesamt",
+     "unit": "stufe",
+     "examines": [
+      "GA1",
+      "GB1"
+     ]
+    },
+    "TF": {
+     "rule": "stays",
+     "section": "fach",
+     "unit": "fach",
+     "examines": [
+      "GB1"
+     ]
+    },
+    "TO": {
+     "rule": "moves",
+     "section": null,
+     "unit": "anhang",
+     "examines": [
+      "GX"
+     ]
+    },
+    "TZ": {
+     "rule": "staysNoCommonUnit",
+     "section": null,
+     "unit": null,
+     "examines": [
+      "GA1",
+      "GX"
+     ]
+    }
+   },
+   "removedSections": [
+    "uebungen-gesamt",
+    "weitere-uebungen"
+   ],
+   "shownSectionAbove": {
+    "uebungen-gesamt": "fach",
+    "weitere-uebungen": "stufe"
+   },
+   "rootChildren": [
+    "unit:fach",
+    "unit:anhang",
+    "TZ"
+   ],
+   "units": [
+    {
+     "id": "fach",
+     "parentUnitId": null,
+     "children": [
+      "unit:stufe",
+      "TF"
+     ],
+     "ownGoals": [
+      "TF"
+     ]
+    },
+    {
+     "id": "stufe",
+     "parentUnitId": "fach",
+     "children": [
+      "unit:thema-a",
+      "unit:thema-b",
+      "unit:uebungen",
+      "TS"
+     ],
+     "ownGoals": [
+      "TS"
+     ]
+    },
+    {
+     "id": "thema-a",
+     "parentUnitId": "stufe",
+     "children": [
+      "OA",
+      "GA1",
+      "GA2",
+      "D",
+      "TA0",
+      "unit:uebungen-a"
+     ],
+     "ownGoals": [
+      "D",
+      "GA1",
+      "GA2",
+      "OA",
+      "TA0"
+     ]
+    },
+    {
+     "id": "uebungen-a",
+     "parentUnitId": "thema-a",
+     "children": [
+      "TAU"
+     ],
+     "ownGoals": [
+      "TAU"
+     ]
+    },
+    {
+     "id": "thema-b",
+     "parentUnitId": "stufe",
+     "children": [
+      "KB",
+      "GL",
+      "TB1",
+      "TB2",
+      "TC",
+      "TB3"
+     ],
+     "ownGoals": [
+      "GB1",
+      "GB2",
+      "GL",
+      "TB1",
+      "TB2",
+      "TB3",
+      "TC"
+     ]
+    },
+    {
+     "id": "uebungen",
+     "parentUnitId": "stufe",
+     "children": [
+      "TAB",
+      "TN",
+      "TM"
+     ],
+     "ownGoals": [
+      "TAB",
+      "TM",
+      "TN"
+     ]
+    },
+    {
+     "id": "anhang",
+     "parentUnitId": null,
+     "children": [
+      "GX",
+      "TO"
+     ],
+     "ownGoals": [
+      "GX",
+      "TO"
+     ]
+    }
+   ],
+   "targetsOutsideUnits": [
+    "TZ"
+   ],
+   "counts": {
+    "stays": 2,
+    "closesUnitAbove": 3,
+    "moves": 6,
+    "staysNoExaminedGoal": 1,
+    "staysNoCommonUnit": 1
+   },
+   "findings": [
+    {
+     "level": 2,
+     "rule": "taskOutsideUnits",
+     "unitId": "uebungen",
+     "goalId": "TN"
+    },
+    {
+     "level": 2,
+     "rule": "taskOutsideUnits",
+     "unitId": null,
+     "goalId": "TZ"
+    }
+   ]
+  },
+  {
+   "id": "cases:absent+basis+maximum",
+   "views": [
+    "task-units-cases.view.json"
+   ],
+   "selections": [
+    "absent",
+    "basis",
+    "maximum"
+   ],
+   "tasks": {
+    "TD": {
+     "rule": "moves",
+     "section": "dk-uebungen",
+     "unit": "dk-thema",
+     "examines": [
+      "GD"
+     ]
+    },
+    "TR1": {
+     "rule": "moves",
+     "section": "or-gruppe",
+     "unit": "or-thema",
+     "examines": [
+      "GR"
+     ]
+    },
+    "TR2": {
+     "rule": "moves",
+     "section": "or-sammlung",
+     "unit": "or-thema",
+     "examines": [
+      "GR"
+     ]
+    },
+    "TT": {
+     "rule": "moves",
+     "section": "tl-uebungen",
+     "unit": "tl-thema",
+     "examines": [
+      "GT"
+     ]
+    },
+    "TW": {
+     "rule": "staysNoExaminedGoal",
+     "section": "ow-aufgaben",
+     "unit": null,
+     "examines": []
+    }
+   },
+   "removedSections": [
+    "dk-uebungen",
+    "or-gruppe",
+    "or-sammlung",
+    "tl-uebungen"
+   ],
+   "shownSectionAbove": {
+    "dk-uebungen": "dk-fach",
+    "or-gruppe": "or-fach",
+    "or-sammlung": "or-fach",
+    "tl-uebungen": null
+   },
+   "rootChildren": [
+    "unit:dk-fach",
+    "unit:or-fach",
+    "unit:tl-thema",
+    "unit:ow-fach"
+   ],
+   "units": [
+    {
+     "id": "dk-fach",
+     "parentUnitId": null,
+     "children": [
+      "unit:dk-thema"
+     ],
+     "ownGoals": []
+    },
+    {
+     "id": "dk-thema",
+     "parentUnitId": "dk-fach",
+     "children": [
+      "unit:dk-einheit",
+      "TD"
+     ],
+     "ownGoals": [
+      "TD"
+     ]
+    },
+    {
+     "id": "dk-einheit",
+     "parentUnitId": "dk-thema",
+     "children": [
+      "OD",
+      "GD"
+     ],
+     "ownGoals": [
+      "GD",
+      "OD"
+     ]
+    },
+    {
+     "id": "or-fach",
+     "parentUnitId": null,
+     "children": [
+      "unit:or-thema"
+     ],
+     "ownGoals": []
+    },
+    {
+     "id": "or-thema",
+     "parentUnitId": "or-fach",
+     "children": [
+      "GR",
+      "TR1",
+      "TR2"
+     ],
+     "ownGoals": [
+      "GR",
+      "TR1",
+      "TR2"
+     ]
+    },
+    {
+     "id": "tl-thema",
+     "parentUnitId": null,
+     "children": [
+      "GT",
+      "TT"
+     ],
+     "ownGoals": [
+      "GT",
+      "TT"
+     ]
+    },
+    {
+     "id": "ow-fach",
+     "parentUnitId": null,
+     "children": [
+      "unit:ow-thema",
+      "unit:ow-aufgaben"
+     ],
+     "ownGoals": []
+    },
+    {
+     "id": "ow-thema",
+     "parentUnitId": "ow-fach",
+     "children": [
+      "OW",
+      "GW"
+     ],
+     "ownGoals": [
+      "GW",
+      "OW"
+     ]
+    },
+    {
+     "id": "ow-aufgaben",
+     "parentUnitId": "ow-fach",
+     "children": [
+      "TW"
+     ],
+     "ownGoals": [
+      "TW"
+     ]
+    }
+   ],
+   "targetsOutsideUnits": [],
+   "counts": {
+    "stays": 0,
+    "closesUnitAbove": 0,
+    "moves": 4,
+    "staysNoExaminedGoal": 1,
+    "staysNoCommonUnit": 0
+   },
+   "findings": [
+    {
+     "level": 2,
+     "rule": "noTask",
+     "unitId": "dk-einheit"
+    },
+    {
+     "level": 2,
+     "rule": "noTask",
+     "unitId": "ow-thema"
+    },
+    {
+     "level": 2,
+     "rule": "taskOutsideUnits",
+     "unitId": "ow-aufgaben",
+     "goalId": "TW"
+    }
+   ]
+  },
+  {
+   "id": "cluster-entry:absent+basis+maximum",
+   "views": [
+    "task-units-cluster-entry.view.json"
+   ],
+   "selections": [
+    "absent",
+    "basis",
+    "maximum"
+   ],
+   "personalCurriculum": "viewClosure",
+   "tasks": {
+    "TE": {
+     "rule": "moves",
+     "section": "ce-uebungen",
+     "unit": "ce-thema",
+     "examines": [
+      "GE1"
+     ]
+    }
+   },
+   "removedSections": [
+    "ce-uebungen"
+   ],
+   "shownSectionAbove": {
+    "ce-uebungen": null
+   },
+   "rootChildren": [
+    "unit:ce-thema"
+   ],
+   "units": [
+    {
+     "id": "ce-thema",
+     "parentUnitId": null,
+     "children": [
+      "KE",
+      "TE"
+     ],
+     "ownGoals": [
+      "GE1",
+      "GE2",
+      "TE"
+     ]
+    }
+   ],
+   "targetsOutsideUnits": [],
+   "counts": {
+    "stays": 0,
+    "closesUnitAbove": 0,
+    "moves": 1,
+    "staysNoExaminedGoal": 0,
+    "staysNoCommonUnit": 0
+   },
+   "findings": null
+  }
+ ],
+ "familyFindings": []
+}

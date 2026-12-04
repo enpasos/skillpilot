@@ -229,7 +229,12 @@ lists it, served by the dev server at `/__progress-dashboard/`): tasks, progress
 `main`, nothing entered by hand; the plan is
 `scripts/config/progress-dashboard-plan.json`, in three phases (conversion to
 units for all subjects and Länder, the worst blunders, the level of the linear
-algebra course). Answer questions about the
+algebra course). Phase 1 covers all 20 subjects of the Gymnasium catalog
+(the same day): per subject the dashboard counts the combinations of Land and
+stage in which a learner gets units. A view serves a learner only when it
+names exactly the learner's stage; ten subjects have no view at all and seven
+more lack one in single stages, and there a learner gets the catalog without
+units until the rule for it is on `main`. Answer questions about the
 remaining effort with its measured pace. See the decision at the top of
 `AGENTS.md`.
 
@@ -397,6 +402,43 @@ materializer and view editor are unchanged. The image line ended with
 Mathematics batch M04. Removable, not removed: `PROVISIONAL_STAGE_PLAN_UNITS`,
 the Hesse compatibility records, the refusal of a viewed course. See the
 decision at the top of `AGENTS.md` and §2.4.
+
+**A task belongs to the unit of what it examines (3 December 2026, decided by
+Claude under the Product Owner's blanket approval and reported to him;
+reworked the same day after the independent review).** A task examines the
+ordinary goals among its direct atomic requires that are regular targets of a
+unit in the learner's tree (orientation goals, preparations, memory goals and
+other tasks do not count; in a merged GK/LK pair a goal regular in one profile
+is regular). An orientation goal opens a unit and is confirmed, not assessed:
+27 Mathematics tasks named only the subject's opening and would have moved to
+the end of the Einführungsphase (correction of the same day). It stays when
+its section holds an ordinary or orientation goal; otherwise
+its unit is the lowest section holding every examined goal: above the task's
+section the task stays and closes that unit ("Abiturprüfung"), otherwise it
+moves to the end of that unit, several moved tasks in the order the learner's
+tree listed them before the rule (no title tie-break). A declared unit and a
+unit a learning material binds (Hessian E.1 to E.3) take no moved task, so no
+E.1 task moves. A task that examines nothing or has no common section stays
+(level 2 `taskOutsideUnits`). The backend removes no section: that a section
+left without goals is not shown is the Cockpit's display rule, and a focus on
+it shows the nearest shown section above. In the backend `TaskUnitPlacement`
+runs in `LearnerService.getGoalProjection` with no production switch
+(`skillpilot.learning-units.task-placement-enabled` is removed); no stored
+data is reinterpreted except that a stored focus on an emptied section reads,
+for the frontier and the coach context only, as the nearest section above that
+holds a goal (else the subject's default focus), never rewritten; a plan
+captured before the rule keeps its goals, and a moved task in progress stays
+active. In the app `app/src/utils/taskUnitPlacement.ts` runs on the learner's
+tree after merge, extension choice and every projection step: Cockpit tree,
+map and focus picker (`useAppCore`), `projectSourceViewUnits` and the
+validator's merged pairs. A moved task's place is runtime-only
+(`MOVED_TASK_RANK`, never `extendedData`), and an entry that requires a moved
+task still comes after it. Trainer (its whole-section selection included),
+goal books, exports, packages and `validate:composition-views` keep the
+authored view, and the Cockpit does not know a learner's extension choice yet
+(known points). The fixture is
+`contracts/composition-view/v1.4/examples/task-units`; the findings report has
+schema version 2. See the decision at the top of `AGENTS.md`.
 
 **Course units on their catalog cluster (Product Owner, 1 December 2026).**
 A course unit is declared on its catalog cluster by a `learningUnit` object

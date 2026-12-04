@@ -36,6 +36,8 @@ public final class CoachStateProjection {
 
     private static final String IMAGE_PATH_PREFIX = "IMAGE_PATH: ";
 
+    public enum ExamImages { LEADING_PATH, INLINE }
+
     private final String assetBase;
 
     public CoachStateProjection(
@@ -49,18 +51,22 @@ public final class CoachStateProjection {
 
     /** The projection in the session language ({@code de} or {@code en}); see the class comment. */
     public UnifiedLearnerStateResponse project(UnifiedLearnerStateResponse state, String language) {
+        return project(state, language, ExamImages.LEADING_PATH);
+    }
+
+    public UnifiedLearnerStateResponse project(UnifiedLearnerStateResponse state, String language, ExamImages images) {
         if (state == null) {
             return null;
         }
         StateMachineInfo stateMachine = state.stateMachine();
-        FrontierGoal activeGoal = prepareActiveGoal(state.activeGoal(), language);
+        FrontierGoal activeGoal = prepareActiveGoal(state.activeGoal(), language, images);
         List<FrontierGoal> frontier = prepareSelectableGoals(filterFrontier(
                 rewriteGoals(state.frontier(), language),
                 stateMachine));
         LearnerGoals goals = rewriteLearnerGoals(state.goals(), language);
         FrontierGoal stateMachineActiveGoal = stateMachine == null
                 ? null
-                : prepareActiveGoal(stateMachine.activeGoal(), language);
+                : prepareActiveGoal(stateMachine.activeGoal(), language, images);
         StateMachineInfo preparedStateMachine = stateMachine == null
                 ? null
                 : new StateMachineInfo(
@@ -90,6 +96,10 @@ public final class CoachStateProjection {
     }
 
     public MasteryUpdateResponse project(MasteryUpdateResponse update, String language) {
+        return project(update, language, ExamImages.LEADING_PATH);
+    }
+
+    public MasteryUpdateResponse project(MasteryUpdateResponse update, String language, ExamImages images) {
         if (update == null) {
             return null;
         }
@@ -104,7 +114,7 @@ public final class CoachStateProjection {
                 update.learningState(),
                 update.activeGoal(),
                 update.stateMachine(),
-                update.levelCompletion()), language);
+                update.levelCompletion()), language, images);
         return new MasteryUpdateResponse(
                 update.saved(),
                 update.savedGoalId(),
@@ -175,15 +185,28 @@ public final class CoachStateProjection {
         return normalizeMathDelimitersForChat(rewriteAssetLinks(content));
     }
 
-    private FrontierGoal prepareActiveGoal(FrontierGoal goal, String language) {
+    private FrontierGoal prepareActiveGoal(FrontierGoal goal, String language, ExamImages images) {
         FrontierGoal rewritten = rewriteGoal(goal, language);
         if (rewritten == null || rewritten.examData() == null) {
             return rewritten;
         }
-        if (isExamDataReadyForHardCheck(rewritten.examData())) {
-            return withExamData(rewritten, taskOnlyExamData(rewritten.examData(), language));
+        ExamData released = rewritten.examData();
+        if (!isExamDataReadyForHardCheck(released)) {
+            return withExamData(rewritten, null);
         }
-        return withExamData(rewritten, null);
+        if (images == ExamImages.INLINE && !usesPackagedExamFrame(goal.id())) {
+            released.setTaskContent(inlineExamTask(goal.examData().getTaskContent(), released.getTaskContent()));
+            released.setTaskContentEn(inlineExamTask(goal.examData().getTaskContentEn(), released.getTaskContentEn()));
+        }
+        return withExamData(rewritten, taskOnlyExamData(released, language));
+    }
+
+    private String inlineExamTask(String authored, String projected) {
+        if (authored == null || !authored.contains("![")) {
+            return projected;
+        }
+        ExamTaskFigures figures = ExamTaskFigures.parse(authored);
+        return figures.hasImage() ? projectReleasedEvaluationContent(figures.text()) : projected;
     }
 
     private FrontierGoal withExamData(FrontierGoal goal, ExamData examData) {
@@ -506,11 +529,15 @@ public final class CoachStateProjection {
             return stripped;
         }
         String normalized = IMAGE_PATH_PREFIX + relativePath + "\n\n" + stripped;
-        if ("bc60e300-96be-599a-89b6-8fcca380803d".equals(goalId)
-                || "68a262fc-43f4-5d23-af30-853870bfd45b".equals(goalId)) {
+        if (usesPackagedExamFrame(goalId)) {
             normalized = buildExamPackagedContent(relativePath, stripped);
         }
         return normalized;
+    }
+
+    private static boolean usesPackagedExamFrame(String goalId) {
+        return "bc60e300-96be-599a-89b6-8fcca380803d".equals(goalId)
+                || "68a262fc-43f4-5d23-af30-853870bfd45b".equals(goalId);
     }
 
     private String buildExamPackagedContent(String imagePath, String body) {

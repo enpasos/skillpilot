@@ -8,6 +8,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.skillpilot.backend.api.MasteryEntryDTO;
 import com.skillpilot.backend.ai.CoachStateProjection;
+import com.skillpilot.backend.completion.CompletionProfileCompiler;
 import com.skillpilot.backend.completion.PersonalCurriculumLearningScope;
 import com.skillpilot.backend.api.FrontierGoal;
 import com.skillpilot.backend.api.ClientStateRequest;
@@ -2868,7 +2869,8 @@ public class LearnerServiceTest {
 
         learnerService.setPlannedGoals(learnerId, Set.of(COMPOSITION_J8_SCOPE_ID));
         learner = learnerRepository.findById(learnerId).orElseThrow();
-        learner.setActiveGoalId(J8_EXAM_TASK_3_ID);
+        // Task 2 stays in Year 8; task 3 examines a Year 7 goal and belongs to Year 7 since 3 December 2026.
+        learner.setActiveGoalId(J8_EXAM_TASK_2_ID);
         learner.setLearningState(LearningState.TEACHING);
         learner.setAutoPilot(true);
         learnerRepository.saveAndFlush(learner);
@@ -2883,7 +2885,7 @@ public class LearnerServiceTest {
                 .containsExactly(COMPOSITION_J7_SCOPE_ID);
         assertThat(mutation.state().activeGoal()).isNotNull();
         assertThat(mutation.state().activeGoal().id())
-                .isNotEqualTo(J8_EXAM_TASK_3_ID)
+                .isNotEqualTo(J8_EXAM_TASK_2_ID)
                 .isIn(j7FrontierIds);
         assertThat(mutation.state().learningState()).isEqualTo("TEACHING");
         assertThat(learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId())
@@ -2898,7 +2900,8 @@ public class LearnerServiceTest {
         Learner learner = learnerRepository.findById(learnerId).orElseThrow();
         learner.setLearningStrategy("SEQUENTIAL");
         learner.setAutoPilot(false);
-        learner.setActiveGoalId(J8_EXAM_TASK_3_ID);
+        // Task 2 stays in Year 8; task 3 examines a Year 7 goal and belongs to Year 7 since 3 December 2026.
+        learner.setActiveGoalId(J8_EXAM_TASK_2_ID);
         learner.setLearningState(LearningState.TEACHING);
         learnerRepository.saveAndFlush(learner);
 
@@ -3369,8 +3372,14 @@ public class LearnerServiceTest {
         assertThat(excludedAuthoredAtoms).containsExactlyInAnyOrderElementsOf(supportOnlyAssessments);
         authoredJ8Atoms.removeAll(supportOnlyAssessments);
         // The reviewed Hessen year has 67 authored atoms; these five support
-        // assessments are outside L, leaving 62 actual focus targets.
-        assertThat(currentAtoms).containsExactlyInAnyOrderElementsOf(authoredJ8Atoms).hasSize(62);
+        // assessments are outside L, leaving 62 authored focus targets. Since 3 December 2026 a
+        // task belongs to the unit of what it examines: tasks 3 and 6 of the Year 8 part test
+        // examine Year 7 goals and leave, a Year 9 task on quadratic equations examines a Year 8
+        // goal and joins, leaving 61.
+        Set<String> placedJ8Atoms = new LinkedHashSet<>(authoredJ8Atoms);
+        placedJ8Atoms.removeAll(Set.of(J8_EXAM_TASK_3_ID, "fbf10244-9e55-597a-98d4-006d972a5c41"));
+        placedJ8Atoms.add("6224d04c-bc07-4b60-b4c2-a1c7223adc9f");
+        assertThat(currentAtoms).containsExactlyInAnyOrderElementsOf(placedJ8Atoms).hasSize(61);
         Set<String> precedingAtoms = currentAtoms;
         for (FrontierGoal option : state.stateMachine().goalOptions()) {
             Set<String> optionAtoms = assertMathFocusAtomicTargets(learner, option.selectionGoalIds());
@@ -5679,26 +5688,89 @@ public class LearnerServiceTest {
         return ReflectionTestUtils.invokeMethod(projection, "learningScope");
     }
 
-    /** Assert F = canonical contains descendants of roots intersected with L. */
+    /**
+     * Assert F = canonical contains descendants of roots intersected with L, with an expectation independent of the
+     * production tree: the authored view gives it, and only tasks may differ from it, each as the rule of 3 December
+     * 2026 says (a task belongs to the unit of what it examines). A task the focus gains examines only goals of the
+     * authored focus; a task it loses examines a goal outside the authored section that held it.
+     */
     private Set<String> assertMathFocusAtomicTargets(Learner learner, List<String> focusIds) {
         Map<String, LearningGoal> canonicalGoals = landscapeService.getById(CANONICAL_MATH_LANDSCAPE_ID)
                 .getGoals().stream().collect(java.util.stream.Collectors.toMap(LearningGoal::getId, goal -> goal));
+        Set<String> scope = personalLearningScope(learner).learningAtomicGoalIds();
+        Map<String, Set<String>> authored = new LinkedHashMap<>();
         Set<String> expected = new LinkedHashSet<>();
         for (String focusId : focusIds) {
+            Set<String> atoms = new LinkedHashSet<>();
             if (focusId.startsWith("composition:")) {
                 compositionViewService.resolveStructureReference(focusId).referencedGoalIds()
-                        .forEach(id -> collectAtomicGoalIds(id, canonicalGoals, expected));
+                        .forEach(id -> collectAtomicGoalIds(id, canonicalGoals, atoms));
             } else {
-                collectAtomicGoalIds(focusId, canonicalGoals, expected);
+                collectAtomicGoalIds(focusId, canonicalGoals, atoms);
             }
+            atoms.retainAll(scope);
+            authored.put(focusId, atoms);
+            expected.addAll(atoms);
         }
-        expected.retainAll(personalLearningScope(learner).learningAtomicGoalIds());
         Object projection = ReflectionTestUtils.invokeMethod(
                 learnerService, "getGoalProjection", learner.getSelectedCurriculum(), learner.getPersonalCurriculum());
         Set<String> actual = ReflectionTestUtils.invokeMethod(
                 learnerService, "projectedAtomicTargetIds", focusIds, projection);
-        assertThat(actual).containsExactlyInAnyOrderElementsOf(expected);
+        Map<String, List<String>> parents = new HashMap<>();
+        canonicalGoals.values().forEach(goal -> {
+            if (goal.getContains() != null) goal.getContains().forEach(child ->
+                    parents.computeIfAbsent(child, ignored -> new ArrayList<>()).add(goal.getId()));
+        });
+        Set<String> gained = new LinkedHashSet<>(actual);
+        gained.removeAll(expected);
+        for (String task : gained) {
+            assertThat(canonicalGoals.get(task)).as("goal %s joins the focus", task).isNotNull()
+                    .matches(CompletionProfileCompiler::isAssessment, "is a task");
+            assertThat(examinedGoals(task, canonicalGoals, parents, scope)).as("what the task %s joining examines", task)
+                    .isNotEmpty().isSubsetOf(expected);
+        }
+        Set<String> lost = new LinkedHashSet<>(expected);
+        lost.removeAll(actual);
+        for (String task : lost) {
+            assertThat(canonicalGoals.get(task)).as("goal %s leaves the focus", task)
+                    .matches(CompletionProfileCompiler::isAssessment, "is a task");
+            Set<String> examined = examinedGoals(task, canonicalGoals, parents, scope);
+            authored.forEach((focusId, atoms) -> {
+                if (atoms.contains(task)) assertThat(examined).as("what the task %s leaving %s examines", task, focusId)
+                        .isNotEmpty().anyMatch(goal -> !atoms.contains(goal));
+            });
+        }
         return actual;
+    }
+
+    /** The understanding goals a task examines: its own and inherited requires, expanded to atoms, in the scope. */
+    private static Set<String> examinedGoals(String task, Map<String, LearningGoal> canonicalGoals,
+            Map<String, List<String>> parents, Set<String> scope) {
+        Set<String> sources = new LinkedHashSet<>();
+        List<String> pending = new ArrayList<>(List.of(task));
+        while (!pending.isEmpty()) {
+            String current = pending.removeFirst();
+            if (sources.add(current)) pending.addAll(parents.getOrDefault(current, List.of()));
+        }
+        Set<String> examined = new LinkedHashSet<>();
+        for (String source : sources) {
+            LearningGoal goal = canonicalGoals.get(source);
+            if (goal == null || goal.getRequires() == null) continue;
+            for (String required : goal.getRequires()) {
+                String id = required.contains(":") ? required.substring(required.lastIndexOf(':') + 1) : required;
+                if (canonicalGoals.containsKey(id)) atomsOf(id, canonicalGoals, examined);
+            }
+        }
+        examined.removeIf(id -> !scope.contains(id) || CompletionProfileCompiler.isAssessment(canonicalGoals.get(id))
+                || CompletionProfileCompiler.isMemory(canonicalGoals.get(id)));
+        return examined;
+    }
+
+    private static void atomsOf(String id, Map<String, LearningGoal> canonicalGoals, Set<String> atoms) {
+        LearningGoal goal = canonicalGoals.get(id);
+        if (goal == null) return;
+        if (goal.getContains() == null || goal.getContains().isEmpty()) atoms.add(id);
+        else goal.getContains().forEach(child -> atomsOf(child, canonicalGoals, atoms));
     }
 
     private void assertCanonicalMathRootAndStructureIncludeCircumference(Learner learner) {
