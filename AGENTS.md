@@ -1598,7 +1598,8 @@ Bremsmuster"). Nothing was submitted.
   is tried later on a real device. The published 1.1.15 `README.md` and
   `SETUP.md` still describe Android use; the next plugin version corrects them.
 - Both checkers run in the Claude job of CI. The plugin dossier has 14 required
-  gates, the connector dossier 17; `automated-coach-web-ui-e2e` passes in both.
+  gates, the connector dossier 17; `automated-coach-web-ui-e2e` passed in both
+  until the cutover candidate reopened it on 4 December 2026 (below).
 
 On **3 December 2026** the Product Owner decided that **Claude has one
 endpoint**, and that it is `https://mcp-claude.skillpilot.com/mcp`. Nothing
@@ -1621,9 +1622,11 @@ was submitted, deployed or published.
   stays); the cutover package settles it. Its DNS entry has existed since
   3 December 2026. Certificate, nginx host, backend address and a plugin that
   names the new address are that package, and production needs the Product
-  Owner's instruction. Until then production serves the earlier host. The
-  internal routes `/internal/connectors/claude/v1/` keep their name: the
-  number names the adapter, no public version.
+  Owner's instruction. The repository names the permanent host since the
+  cutover state; production serves it from the first deployment of that state
+  on, and before that it served the earlier host. The internal routes
+  `/internal/connectors/claude/v1/` keep their name: the number names the
+  adapter, no public version.
 - How the cutover works (prepared on 3 December 2026): the backend answers
   the connector only under the host its build names and every other host gets
   404 (`ClaudeV1HostBoundaryFilter`); an access token counts only with that
@@ -1636,8 +1639,9 @@ was submitted, deployed or published.
   state whose Claude host nginx does not serve with a certificate of its own
   (`CHECK claude_endpoint_at_edge`), and it does so before the Git update,
   because the running backend reads the checkout. The nginx templates of the
-  permanent host (`deploy/nginx/skillpilot-claude-endpoint*.conf`) are the
-  served ones with the other host name; the connector checker compares them.
+  permanent host are `deploy/nginx/skillpilot-claude-endpoint*.conf`; those of
+  the earlier host left the repository with the cutover state, and its files
+  on the server stay until a rollback is no longer wanted.
   Merging the state that names the permanent host into `main` is the cutover,
   because the next deployment carries it out: only the Product Owner decides
   it. Steps: section 11 of `docs/deploy/claude-connector-v1-release.md`.
@@ -1672,7 +1676,58 @@ was submitted, deployed or published.
   outside the live checkout, or let the server read a pinned copy.
 - `ai/claude/connector-v1/release/lifecycle.json` (`endpointPolicy`) and the
   connector checker hold the decision: one endpoint, and no state from
-  `READY_FOR_SUBMISSION` on before the cutover is done.
+  `READY_FOR_SUBMISSION` on before the cutover is done. `cutoverState` is
+  `prepared` while the deployment is not recorded; `done` needs
+  `cutoverObserved` (date, observer, reference) and is written only after the
+  deployment was observed on production. A branch or a merge never sets it.
+- Before the cutover the preparation confirms that the service environment
+  sets no `SKILLPILOT_CLAUDE_CONNECTOR_V1_PUBLIC…` variable: such a line
+  would keep the earlier host alive, and the deployment check reads only the
+  address in the repository. While the nginx includes of the earlier host
+  stay for a rollback, an incident revocation first takes its TLS vhost out
+  of the include list (`claude_v1_revoke` refuses while a loaded vhost names
+  the internal path). The support synthetic probes the connector the served
+  plugin names (the earlier host below 1.2.0), so a website and a connector
+  of different states never pass together.
+- The plugin of the cutover state is **SkillPilot Coach 1.2.0**, prepared
+  locally on 4 December 2026 with the Product Owner's authorization of that
+  day; nothing was published or submitted. It carries the name
+  `skillpilot-coach`, the display name "SkillPilot Coach", the skill folder
+  `skills/skillpilot-coach` and the permanent endpoint; its coaching rules are
+  those of 1.1.16. The source folder stays
+  `ai/claude/plugin/skillpilot-coach-v1/`: it is a path, no name. A version
+  decides its name: up to 1.1.16 `skillpilot-coach-v1` with the earlier
+  endpoint, from 1.2.0 on `skillpilot-coach`
+  (`claudePluginIdOfVersion` in
+  `scripts/claude_direct_install_beta_release.mjs`); the history dossiers and
+  the 17 archives of the earlier name stay untouched in the repository, and
+  the backend build ships and serves only archives of the current name.
+  Claude does not update an installed `skillpilot-coach-v1` to it: learners
+  remove the earlier plugin, install the new one and connect once, and the
+  Cockpit guide says so and refuses a publication index of the earlier name.
+  The Marketplace export stays pinned to the published 1.1.16 until the 1.2.0
+  source is on `main`; the pin, the Marketplace publication (whose pull
+  request deletes `plugins/skillpilot-coach-v1`) and the submission each need
+  their own instruction. Between the cutover deployment and that publication
+  the Marketplace still offers 1.1.16, which names an endpoint that no longer
+  answers; the website download is 1.2.0 from the cutover deployment on.
+  Publish to the Marketplace soon after the cutover. Until then the Cockpit
+  offers the plugin file as the one installation route
+  (`CLAUDE_MARKETPLACE_INSTALLATION_ENABLED` is `false`, bound to
+  `marketplaceUiSwitchAllowed` of the candidate's Marketplace lane), and it
+  tells a learner to remove the earlier plugin only while it shows the
+  current version. The publication API serves the current name from 1.2.0 on
+  and nothing else.
+- The same day he decided that `automated-coach-web-ui-e2e` is **open again in
+  both dossiers**: the run of 28 November 2026 was made at the earlier
+  endpoint with the plugin's earlier name, and the cutover touches what it
+  proves. It is run again after the cutover with 1.2.0 installed. This is the
+  one exception to "a new plugin candidate needs no new complete run"; all 14
+  and 17 required gates are pending. The plugin checker refuses for this gate
+  every record made with a plugin of another name, and the web harness
+  records a load of the earlier plugin's skill as that skill, never as the
+  candidate's. A record of a Product Owner approval or a change of a gate's
+  state is written only on his explicit word.
 
 On **24 September 2026**, the Product Owner explicitly authorized trying the
 documented ChatGPT archive upload and adapting the server to native desktop
@@ -4421,7 +4476,7 @@ When an LLM/agent works on this repo, it should:
 * **Leave production and the run's files alone while the coach web test runs** (rule since 28 November 2026):
   * `node scripts/claude_coach_web_e2e.mjs run` judges the coach through claude.ai against production. A run is valid only while one build answers throughout. Deployments spoiled two complete runs: `2026-11-27T16-06-51.819Z`, and `2026-11-28T03-52-18.153Z`, which began four minutes after the merge of #242.
   * The agent that starts a run tells the person, and says "deploy ok" when the run has ended. Until then no agent deploys, asks for a deployment or switches the branch of the checkout the run uses. No agent changes the files the run binds either: `scripts/claude_coach_web_e2e.mjs`, `scripts/claude_plugin_e2e.mjs`, `scripts/claude_plugin_e2e_assertions.mjs`, `scripts/config/claude-coach-web-e2e.json`, `ai/claude/plugin-e2e/` and the plugin package. A run in progress shows in the process list: `ps -eo args | grep '[c]laude_coach_web_e2e.mjs run'`.
-  * A new plugin candidate needs no new complete run (Product Owner, 28 November 2026). The record `automated-coach-web-ui-e2e-final-candidate` names run `2026-11-28T04-13-07.053Z` and the candidate it ran with, and it carries over to later candidates by itself; do not rebind it. Further runs are regression checks and block no candidate.
+  * A new plugin candidate needs no new complete run (Product Owner, 28 November 2026). The record `automated-coach-web-ui-e2e-final-candidate` names run `2026-11-28T04-13-07.053Z` and the candidate it ran with, and it carries over to later candidates by itself; do not rebind it. Further runs are regression checks and block no candidate. Exception (Product Owner, 4 December 2026): the cutover candidate 1.2.0 changes endpoint and plugin name, so the gate is open again in both dossiers until a complete run passes after the cutover.
 
 * **Use the two CI tiers** (Product Owner decision of 11 November 2026):
   * Remote CI is the final quality control, not a step after every intermediate change.
@@ -5035,7 +5090,7 @@ Provider-facing contracts must use derived temporary context instead:
   authenticated an OAuth connection subject and resolved it inside the backend.
   It is neither the active Claude lane nor a release path; leave the dormant
   code untouched unless its cleanup is explicitly decided.
-- Claude Connector v1 (`https://mcp-claude-v1.skillpilot.com/mcp`): connector
+- Claude Connector v1 (`https://mcp-claude.skillpilot.com/mcp`): connector
   OAuth, including optional `offline_access`, is transport-only. The shared
   first-party start creates a fresh opaque `spc_` learning session valid for
   exactly 24 hours only after the learner explicitly chooses Claude; every
@@ -5188,7 +5243,7 @@ Provider-facing contracts must use derived temporary context instead:
   authentication/context boundary. Do not expose the permanent SkillPilot ID just
   because an internal facade accepts it.
 - The SkillPilot Claude Connector v1 is a provider-isolated remote-MCP lane at
-  `https://mcp-claude-v1.skillpilot.com/mcp`. Its OAuth connection, including
+  `https://mcp-claude.skillpilot.com/mcp`. Its OAuth connection, including
   optional `offline_access`, is transport-only and never selects a learner:
   every tool requires the lane's own current `spc_` learning session as
   `learningSessionId`, and it never accepts or exposes an OpenAI

@@ -31,6 +31,24 @@ const privacyNoticeRelativePath =
 const expectedPublicationRoot =
   "backend/src/main/resources/claude-plugin-publication";
 const expectedDownloadBasePath = "/api/public/claude/plugins";
+// The plugin's published name. Versions before 1.2.0 were published as
+// skillpilot-coach-v1 and name the endpoint served until the one-time cutover
+// of December 2026; their dossiers and archives are immutable history.
+export const claudePluginId = "skillpilot-coach";
+export const earlierClaudePluginId = "skillpilot-coach-v1";
+export const publishedClaudePluginIds = [claudePluginId, earlierClaudePluginId];
+const firstVersionOfClaudePluginId = [1, 2, 0];
+
+export function claudePluginIdOfVersion(version) {
+  assertSemanticVersion(version, "Claude plugin version");
+  const parts = version.split(".").map(Number);
+  for (const [index, first] of firstVersionOfClaudePluginId.entries()) {
+    if (parts[index] !== first) {
+      return parts[index] > first ? claudePluginId : earlierClaudePluginId;
+    }
+  }
+  return claudePluginId;
+}
 const expectedPublicOrigin = "https://skillpilot.com";
 const expectedControlledEvidence = new Map([
   ["local-package-structural-and-unit-validation", "local_validation"],
@@ -246,7 +264,11 @@ export function validateDirectInstallBetaLane(lane) {
     ],
     "lane.plugin",
   );
-  assertEqual(lane.plugin.id, "skillpilot-coach-v1", "lane.plugin.id");
+  assertEqual(
+    lane.plugin.id,
+    claudePluginIdOfVersion(lane.candidate.version),
+    "lane.plugin.id",
+  );
   assertNonEmptyString(lane.plugin.name, "lane.plugin.name");
   assertEqual(lane.plugin.status, "beta", "lane.plugin.status");
   assertHttpsUrl(lane.plugin.sourceUrl, "lane.plugin.sourceUrl");
@@ -1066,7 +1088,7 @@ export function prepareClaudeDirectInstallBetaPublication({
   const manifest = loadPluginManifest(paths.manifestPath, lane);
   assertCanonicalTimestamp(preparedAt, "preparedAt");
 
-  validateExistingRegistryBeforePrepare(paths.publicationRoot, lane);
+  validateExistingRegistryBeforePrepare(paths.publicationRoot, lane, repositoryRoot);
   const built = buildCurrentPackage({ paths, buildPackage });
   try {
     assertEqual(built.sha256, lane.candidate.sha256, "rebuilt candidate SHA-256");
@@ -1509,43 +1531,74 @@ function validateRequirements(requirements, label) {
   assertBoolean(requirements.voiceMode, `${label}.voiceMode`);
 }
 
-function validateExistingRegistryBeforePrepare(publicationRoot, lane) {
+function validateExistingRegistryBeforePrepare(publicationRoot, lane, repositoryRoot) {
   if (!existsSync(publicationRoot)) {
     return;
   }
   assertDirectory(publicationRoot, "Claude plugin publication root");
   const entries = readSafeDirectory(publicationRoot, "Claude plugin publication root");
   for (const entry of entries) {
-    if (entry.name !== "index.json" && entry.name !== lane.plugin.id) {
+    if (entry.name !== "index.json" && !publishedClaudePluginIds.includes(entry.name)) {
       throw new Error(
         `Closed Claude plugin registry contains unexpected top-level entry: ${entry.name}`,
       );
     }
   }
-  if (existsSync(resolve(publicationRoot, lane.plugin.id))) {
-    validateStoredPluginHistory(resolve(publicationRoot, lane.plugin.id), lane.plugin.id);
+  for (const pluginId of publishedClaudePluginIds) {
+    if (existsSync(resolve(publicationRoot, pluginId))) {
+      validateStoredPluginHistory(resolve(publicationRoot, pluginId), pluginId);
+    }
   }
   const indexPath = resolve(publicationRoot, "index.json");
   if (existsSync(indexPath)) {
     assertRegularFile(indexPath, "existing Claude plugin publication index");
     const existingIndex = readJson(indexPath, "existing Claude plugin publication index");
-    const existingPlugin = validateClaudePluginPublicationIndex(existingIndex, lane);
+    // The index a release left behind is checked against that release's own archived dossier:
+    // a version before the cutover carries the plugin's earlier name, address and notice, and
+    // the lane of the candidate that replaces it describes none of them.
+    const existingVersion = existingIndex?.plugins?.[0]?.version;
+    const existingLane = existingVersion === lane.candidate.version
+      ? lane
+      : archivedDirectInstallLane(repositoryRoot, existingVersion);
+    const existingPlugin = validateClaudePluginPublicationIndex(existingIndex, existingLane);
     validateIndexedArtifact(publicationRoot, existingPlugin);
   }
+}
+
+function archivedDirectInstallLane(repositoryRoot, version) {
+  assertSemanticVersion(version, "existing index version");
+  const lanePath = resolveWithin(repositoryRoot,
+    `${packageRelativeRoot}/release/history/${version}/direct-install-beta.json`,
+    "archived direct-install lane");
+  if (!existsSync(lanePath)) {
+    throw new Error(
+      `The existing Claude plugin publication index names version ${version}, which has no archived dossier.`,
+    );
+  }
+  const archived = readJson(lanePath, "archived direct-install lane");
+  validateDirectInstallBetaLane(archived);
+  assertEqual(archived.candidate.version, version, "archived direct-install lane version");
+  return archived;
 }
 
 function validateClosedPublicationRegistry(publicationRoot, lane, index, manifest) {
   assertDirectory(publicationRoot, "Claude plugin publication root");
   const entries = readSafeDirectory(publicationRoot, "Claude plugin publication root");
+  // The registry holds the index, the folder of the indexed plugin and at most
+  // the folder of the other published name; each folder is checked under its own name.
   const names = entries.map(({ name }) => name).sort(compareCodeUnits);
+  const otherPluginIds = publishedClaudePluginIds.filter((pluginId) =>
+    pluginId !== lane.plugin.id && names.includes(pluginId));
   assertJsonEqual(
     names,
-    ["index.json", lane.plugin.id].sort(compareCodeUnits),
+    ["index.json", lane.plugin.id, ...otherPluginIds].sort(compareCodeUnits),
     "closed Claude plugin registry top-level entries",
   );
   assertRegularFile(resolve(publicationRoot, "index.json"), "publication index");
   validateClaudePluginPublicationIndex(index, lane, manifest);
-  validateStoredPluginHistory(resolve(publicationRoot, lane.plugin.id), lane.plugin.id);
+  for (const pluginId of [lane.plugin.id, ...otherPluginIds]) {
+    validateStoredPluginHistory(resolve(publicationRoot, pluginId), pluginId);
+  }
   validateIndexedArtifact(publicationRoot, index.plugins[0]);
 }
 

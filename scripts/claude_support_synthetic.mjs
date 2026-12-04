@@ -3,6 +3,9 @@ import { tmpdir } from "node:os";
 import { join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
+  claudePluginId,
+  claudePluginIdOfVersion,
+  publishedClaudePluginIds,
   verifyPublicClaudeDirectInstallBetaPublication,
   verifyPublicClaudeHistoricalBuildPublication,
 } from "./claude_direct_install_beta_release.mjs";
@@ -10,25 +13,35 @@ import { generateClaudePluginPublication } from "./generate_claude_plugin_public
 
 const scriptPath = fileURLToPath(import.meta.url);
 const mainOrigin = "https://skillpilot.com";
-const connectorOrigin = "https://mcp-claude-v1.skillpilot.com";
-const protectedResourceUrl =
-  `${connectorOrigin}/.well-known/oauth-protected-resource/mcp`;
-const authorizationServerUrl =
-  `${connectorOrigin}/.well-known/oauth-authorization-server`;
+const connectorOrigin = "https://mcp-claude.skillpilot.com";
+// A plugin published under the earlier name carries the address that was served until
+// the one-time cutover. The synthetic probes the connector of the plugin the website
+// hands out, so a website and a connector of different states never pass together.
+const earlierConnectorOrigin = "https://mcp-claude-v1.skillpilot.com";
+const connectorOrigins = [connectorOrigin, earlierConnectorOrigin];
 const connectorDocumentationUrl =
   "https://enpasos.github.io/skillpilot/deploy/claude-connector-v1-user-guide/";
 const requiredScopes = ["skillpilot.read", "skillpilot.write"];
 
-export const claudeSupportSyntheticTargets = Object.freeze({
-  pluginPage: `${mainOrigin}/plugins`,
-  legal: `${mainOrigin}/legal`,
-  mainPrivacy: `${mainOrigin}/privacy`,
-  connectorPrivacy: `${connectorOrigin}/privacy`,
-  readiness: `${mainOrigin}/actuator/health/readiness`,
-  protectedResourceMetadata: protectedResourceUrl,
-  authorizationServerMetadata: authorizationServerUrl,
-  mcp: `${connectorOrigin}/mcp`,
-});
+export function claudeSupportSyntheticTargetsOf(version) {
+  const origin = claudePluginIdOfVersion(version) === claudePluginId
+    ? connectorOrigin
+    : earlierConnectorOrigin;
+  return Object.freeze({
+    pluginPage: `${mainOrigin}/plugins`,
+    legal: `${mainOrigin}/legal`,
+    mainPrivacy: `${mainOrigin}/privacy`,
+    connectorOrigin: origin,
+    connectorPrivacy: `${origin}/privacy`,
+    readiness: `${mainOrigin}/actuator/health/readiness`,
+    protectedResourceMetadata: `${origin}/.well-known/oauth-protected-resource/mcp`,
+    authorizationServerMetadata: `${origin}/.well-known/oauth-authorization-server`,
+    mcp: `${origin}/mcp`,
+  });
+}
+
+// The targets of the plugin name published from 1.2.0 on.
+export const claudeSupportSyntheticTargets = claudeSupportSyntheticTargetsOf("1.2.0");
 
 export async function verifyClaudeSupportSynthetic({
   fetchImpl = globalThis.fetch,
@@ -78,11 +91,12 @@ export async function verifyClaudeSupportSynthetic({
       }),
   });
   checks.push(publication.check);
+  const targets = claudeSupportSyntheticTargetsOf(publication.value.version);
 
   checks.push(
     await checkHtml({
       id: "public-legal-page",
-      url: claudeSupportSyntheticTargets.legal,
+      url: targets.legal,
       readOnlyFetch,
       maximumResponseBytes,
       clock,
@@ -91,7 +105,7 @@ export async function verifyClaudeSupportSynthetic({
   checks.push(
     await checkHtml({
       id: "public-main-privacy-page",
-      url: claudeSupportSyntheticTargets.mainPrivacy,
+      url: targets.mainPrivacy,
       readOnlyFetch,
       maximumResponseBytes,
       clock,
@@ -100,7 +114,7 @@ export async function verifyClaudeSupportSynthetic({
   checks.push(
     await checkHtml({
       id: "public-connector-privacy-page",
-      url: claudeSupportSyntheticTargets.connectorPrivacy,
+      url: targets.connectorPrivacy,
       readOnlyFetch,
       maximumResponseBytes,
       clock,
@@ -117,7 +131,7 @@ export async function verifyClaudeSupportSynthetic({
   checks.push(
     await checkJson({
       id: "application-readiness",
-      url: claudeSupportSyntheticTargets.readiness,
+      url: targets.readiness,
       readOnlyFetch,
       maximumResponseBytes,
       clock,
@@ -133,29 +147,30 @@ export async function verifyClaudeSupportSynthetic({
   checks.push(
     await checkJson({
       id: "oauth-protected-resource-metadata",
-      url: protectedResourceUrl,
+      url: targets.protectedResourceMetadata,
       readOnlyFetch,
       maximumResponseBytes,
       clock,
-      validate: validateProtectedResourceMetadata,
+      validate: (body) => validateProtectedResourceMetadata(body, targets.connectorOrigin),
     }),
   );
 
   checks.push(
     await checkJson({
       id: "oauth-authorization-server-metadata",
-      url: authorizationServerUrl,
+      url: targets.authorizationServerMetadata,
       readOnlyFetch,
       maximumResponseBytes,
       clock,
-      validate: validateAuthorizationServerMetadata,
+      validate: (body) => validateAuthorizationServerMetadata(body, targets.connectorOrigin),
     }),
   );
 
   checks.push(
     await checkMcpChallenge({
       id: "unauthenticated-mcp-challenge",
-      url: claudeSupportSyntheticTargets.mcp,
+      url: targets.mcp,
+      protectedResourceUrl: targets.protectedResourceMetadata,
       readOnlyFetch,
       clock,
     }),
@@ -186,7 +201,7 @@ async function verifySupportedPluginPublication(options) {
     // advances. Its immutable local dossier and retained bytes are the authority.
   }
   try {
-    return await verifyPublicClaudeHistoricalBuildPublication({ ...options, version: "1.1.15" });
+    return await verifyPublicClaudeHistoricalBuildPublication({ ...options, version: "1.1.16" });
   } catch {
     // Backend builds publish the current candidate without rewriting that history.
     // Reproduce its exact index and archive locally; remote metadata is never authority.
@@ -333,9 +348,10 @@ function normalizeApprovedUrl(input) {
       url.pathname === "/privacy" ||
       url.pathname === "/actuator/health/readiness" ||
       url.pathname === "/api/public/claude/plugins/index.json" ||
-      url.pathname.startsWith("/api/public/claude/plugins/skillpilot-coach-v1/"));
+      publishedClaudePluginIds.some((pluginId) =>
+        url.pathname.startsWith(`/api/public/claude/plugins/${pluginId}/`)));
   const approvedConnectorPath =
-    url.origin === connectorOrigin &&
+    connectorOrigins.includes(url.origin) &&
     [
       "/privacy",
       "/.well-known/oauth-protected-resource/mcp",
@@ -409,7 +425,7 @@ async function checkJson({
   ).check;
 }
 
-async function checkMcpChallenge({ id, url, readOnlyFetch, clock }) {
+async function checkMcpChallenge({ id, url, protectedResourceUrl, readOnlyFetch, clock }) {
   return (
     await runCheck({
       id,
@@ -479,7 +495,7 @@ function assertMediaType(response, expected) {
   }
 }
 
-function validateProtectedResourceMetadata(body) {
+function validateProtectedResourceMetadata(body, connectorOrigin) {
   if (!isRecord(body)) {
     throw new Error("protected-resource metadata is not an object.");
   }
@@ -506,7 +522,7 @@ function validateProtectedResourceMetadata(body) {
   }
 }
 
-function validateAuthorizationServerMetadata(body) {
+function validateAuthorizationServerMetadata(body, connectorOrigin) {
   if (!isRecord(body)) {
     throw new Error("authorization-server metadata is not an object.");
   }

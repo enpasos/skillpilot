@@ -40,13 +40,13 @@ test("builds a deterministic root-level Claude .plugin archive", () => {
       ".mcp.json",
       "README.md",
       "SETUP.md",
-      "skills/skillpilot-coach-v1/SKILL.md",
-      "skills/skillpilot-coach-v1/references/task-closure.md",
-      "skills/skillpilot-coach-v1/references/verified-recall.md",
+      "skills/skillpilot-coach/SKILL.md",
+      "skills/skillpilot-coach/references/task-closure.md",
+      "skills/skillpilot-coach/references/verified-recall.md",
     ].sort((left, right) =>
       left < right ? -1 : left > right ? 1 : 0);
     assert.deepEqual(entries.map(({ name }) => name), expectedPaths);
-    assert.equal(entries[0].name.startsWith("skillpilot-coach-v1/"), false);
+    assert.equal(entries[0].name.startsWith("skillpilot-coach"), false);
 
     for (const entry of entries) {
       assert.equal(entry.flags, 0x0800);
@@ -70,7 +70,7 @@ test("refuses to package a structurally invalid Claude plugin", () => {
     writeFileSync(
       mcpPath,
       readFileSync(mcpPath, "utf8").replace(
-        "https://mcp-claude-v1.skillpilot.com/mcp",
+        "https://mcp-claude.skillpilot.com/mcp",
         "https://skillpilot.com/mcp",
       ),
     );

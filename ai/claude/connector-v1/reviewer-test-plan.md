@@ -44,7 +44,7 @@ that only the other client can observe.
 
 ## Discovery and catalogue
 
-1. Connect to `https://mcp-claude-v1.skillpilot.com/mcp` using Streamable HTTP.
+1. Connect to `https://mcp-claude.skillpilot.com/mcp` using Streamable HTTP.
 2. Confirm unauthenticated MCP requests receive HTTP 401 with the protected-
    resource metadata challenge.
 3. Connect the SkillPilot Directory connector candidate through OAuth. Confirm

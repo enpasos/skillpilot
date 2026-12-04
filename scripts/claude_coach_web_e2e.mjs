@@ -222,6 +222,9 @@ export function validateObservation(kind, raw) {
 
 const normalize = text => text.toLowerCase().replace(/[^a-z0-9]+/gu, '_').replace(/^_+|_+$/gu, '')
 const namesSkillPilot = text => /skill[\s_-]*pilot/iu.test(text)
+// The plugin and skill names a skill block spells out, as "skillpilot-coach-v1" in
+// "Skill geladen skillpilot-coach-v1 (skillpilot-coach-v1)".
+const namedCoachIds = text => text.toLowerCase().match(/skillpilot-coach(?:-[a-z0-9]+)*/gu) ?? []
 
 /** The technical name of a displayed tool call, or null when the label fits no tool. */
 export function resolveToolName(call, catalog) {
@@ -284,8 +287,13 @@ export function observationEvents(observation, turnId, { catalog, inputs, candid
   const events = []
   // The page gives no order between a skill block and the tool blocks that this program could
   // rely on: a skill block counts as loaded at the start of the turn it appears in.
+  // A block that spells out another plugin's name loaded that plugin's skill, not the candidate's:
+  // the earlier plugin skillpilot-coach-v1 beside a working connector is no evidence for this one.
+  const ownIds = new Set(candidate.skillId.split(':'))
   for (const label of observation.skillBlocks) {
-    if (namesSkillPilot(label)) events.push({ type: 'tool', turnId, source: 'host', name: 'Skill', label: label.slice(0, 200), input: { skill: candidate.skillId }, completed: true, evidence: 'page' })
+    if (!namesSkillPilot(label)) continue
+    const other = namedCoachIds(label).find(id => !ownIds.has(id))
+    events.push({ type: 'tool', turnId, source: 'host', name: 'Skill', label: label.slice(0, 200), input: { skill: other ? `${other}:${other}` : candidate.skillId }, completed: true, evidence: 'page' })
   }
   for (const call of observation.toolCalls) {
     const identity = identifyToolCall(call, { catalog, inputs })

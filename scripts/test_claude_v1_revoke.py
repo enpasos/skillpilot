@@ -912,7 +912,7 @@ class ClaudeV1RevokeUnitTest(unittest.TestCase):
             args=["nginx", "-T"],
             returncode=0,
             stdout=(
-                "server { server_name mcp-claude-v1.skillpilot.com; "
+                "server { server_name mcp-claude.skillpilot.com; "
                 f'add_header {revoke.CONTAINMENT_HEADER_NAME} "{revoke.CONTAINMENT_MARKER}" always; '
                 "return 404; }"
             ),
@@ -991,7 +991,7 @@ class ClaudeV1RevokeUnitTest(unittest.TestCase):
     def test_containment_vhost_source_matches_the_embedded_hash(self) -> None:
         source = (
             Path(__file__).resolve().parent.parent
-            / "deploy/nginx/skillpilot-claude-connector-v1-contained.conf"
+            / "deploy/nginx/skillpilot-claude-endpoint-contained.conf"
         )
         self.assertEqual(revoke._sha256(source), revoke.CONTAINMENT_CONFIG_SHA256)
         contents = source.read_text(encoding="utf-8")

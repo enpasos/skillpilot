@@ -31,6 +31,11 @@ Release-Freigabe.
 > umbenannt noch funktional verändert werden. Claude v1 kommt als zusätzliche,
 > standardmäßig deaktivierte Provider-Lane in dasselbe Backend.
 
+> **Endpunkt seit Dezember 2026:** Claude hat einen Endpunkt,
+> `https://mcp-claude.skillpilot.com/mcp` (Product Owner, 3. Dezember 2026;
+> `AGENTS.md` §0.1). Dieser Plan vom 23. August 2026 nennt weiter den Host und
+> die Nginx-Dateien seiner Zeit, `mcp-claude-v1.skillpilot.com`.
+
 ---
 
 ## 1. Zielzustand

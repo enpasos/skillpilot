@@ -34,13 +34,14 @@
     "rule": "Claude has one endpoint. No second endpoint and no listing per version is created. An incompatible change is made on this endpoint with a replacement tool beside the old one; a change of OAuth issuer, resource or identity is a one-time cutover with a new connection.",
     "permanentEndpoint": "https://mcp-claude.skillpilot.com/mcp",
     "servedBeforeCutover": "https://mcp-claude-v1.skillpilot.com/mcp",
-    "cutoverState": "pending",
-    "cutoverRule": "The connector moves to the permanent endpoint once, before the submission. Until then production serves the earlier host; the listing is submitted only with the permanent endpoint."
+    "cutoverState": "prepared",
+    "cutoverObserved": null,
+    "cutoverRule": "The connector moves to the permanent endpoint once, before the submission: the deployment of the first state that names it is the cutover. This state names it (prepared); the cutover is recorded as done only after that deployment was observed on production, with its date, the observer and a reference. From the cutover on every route of the earlier host answers 404, and learners install the plugin that names the permanent endpoint and connect again."
   },
   "majorLines": [
     {
       "major": 1,
-      "endpoint": "https://mcp-claude-v1.skillpilot.com/mcp",
+      "endpoint": "https://mcp-claude.skillpilot.com/mcp",
       "status": "pre_submission_candidate_rebuild",
       "compatibilityPolicy": "The Product Owner may still change the pre-submission candidate. The server keeps every tool that a published skill names for as long as that plugin version names the endpoint the server serves; the backend contract test holds this. There is no submission freeze (Product Owner, 28 November 2026) and no second endpoint (Product Owner, 3 December 2026). The number 1 names the internal adapter and no public version."
     }

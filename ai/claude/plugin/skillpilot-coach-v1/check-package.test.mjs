@@ -9,32 +9,48 @@ import { instructionByteLimits, validateClaudeCoachInstructions } from "./check-
 
 const packageRoot = dirname(fileURLToPath(import.meta.url));
 const instructionPaths = {
-  skill: "skills/skillpilot-coach-v1/SKILL.md",
-  taskClosure: "skills/skillpilot-coach-v1/references/task-closure.md",
-  recall: "skills/skillpilot-coach-v1/references/verified-recall.md",
+  skill: "skills/skillpilot-coach/SKILL.md",
+  taskClosure: "skills/skillpilot-coach/references/task-closure.md",
+  recall: "skills/skillpilot-coach/references/verified-recall.md",
 };
 
 test("validates the checked-in Claude plugin package", () => {
   assert.deepEqual(validateClaudePluginPackage(packageRoot), { errors: [], toolCount: 14 });
 });
 
-test("rejects a replacement candidate version other than 1.1.16", () => {
+test("rejects a replacement candidate version other than 1.2.0", () => {
   withPackageCopy((root) => {
     mutate(root, ".claude-plugin/plugin.json", (value) => value.replace(
+      '"version": "1.2.0"',
       '"version": "1.1.16"',
-      '"version": "1.0.4"',
     ));
     assert.match(
       validateClaudePluginPackage(root).errors.join("\n"),
-      /replacement candidate must be version 1\.1\.16/u,
+      /replacement candidate must be version 1\.2\.0/u,
     );
+  });
+});
+
+test("rejects the earlier plugin name and the earlier endpoint", () => {
+  withPackageCopy((root) => {
+    mutate(root, ".claude-plugin/plugin.json", (value) => value.replace(
+      '"name": "skillpilot-coach"',
+      '"name": "skillpilot-coach-v1"',
+    ));
+    mutate(root, ".mcp.json", (value) => value.replace(
+      "https://mcp-claude.skillpilot.com/mcp",
+      "https://mcp-claude-v1.skillpilot.com/mcp",
+    ));
+    const errors = validateClaudePluginPackage(root).errors.join("\n");
+    assert.match(errors, /Unexpected plugin name/u);
+    assert.match(errors, /Unexpected SkillPilot MCP endpoint/u);
   });
 });
 
 test("rejects a provider-foreign MCP endpoint", () => {
   withPackageCopy((root) => {
     mutate(root, ".mcp.json", (value) => value.replace(
-      "https://mcp-claude-v1.skillpilot.com/mcp",
+      "https://mcp-claude.skillpilot.com/mcp",
       "https://skillpilot.com/mcp",
     ));
     assert.match(validateClaudePluginPackage(root).errors.join("\n"), /Unexpected SkillPilot MCP endpoint/u);
@@ -43,7 +59,7 @@ test("rejects a provider-foreign MCP endpoint", () => {
 
 test("rejects loss of the required first-party learning session", () => {
   withPackageCopy((root) => {
-    mutate(root, "skills/skillpilot-coach-v1/SKILL.md", (value) => value.replaceAll(
+    mutate(root, "skills/skillpilot-coach/SKILL.md", (value) => value.replaceAll(
       "learningSessionId",
       "temporaryLearningReference",
     ));
@@ -288,7 +304,7 @@ test("rejects a missing Recall workflow reference before packaging", () => {
   withPackageCopy((root) => {
     rmSync(resolve(root, instructionPaths.recall));
     assert.match(validateClaudePluginPackage(root).errors.join("\n"),
-      /Missing or unreadable skills\/skillpilot-coach-v1\/references\//u);
+      /Missing or unreadable skills\/skillpilot-coach\/references\//u);
   });
 });
 
@@ -296,7 +312,7 @@ test("rejects a missing task-closure workflow reference before packaging", () =>
   withPackageCopy((root) => {
     rmSync(resolve(root, instructionPaths.taskClosure));
     assert.match(validateClaudePluginPackage(root).errors.join("\n"),
-      /Missing or unreadable skills\/skillpilot-coach-v1\/references\/task-closure\.md/u);
+      /Missing or unreadable skills\/skillpilot-coach\/references\/task-closure\.md/u);
   });
 });
 
@@ -397,7 +413,7 @@ test("rejects loss of same-server coexistence and custom-connector boundaries", 
   });
 });
 
-test("rejects conflation of historical observations with 1.1.16 acceptance", () => {
+test("rejects conflation of historical observations with 1.2.0 acceptance", () => {
   withPackageCopy((root) => {
     mutate(root, "SETUP.md", (value) => value.replace(
       /Earlier packages were\s+observed in paid Claude Web chat and, after account-level direct installation\s+on Claude Pro, in the native Claude app on Android/u,
@@ -405,7 +421,7 @@ test("rejects conflation of historical observations with 1.1.16 acceptance", () 
     ));
     assert.match(
       validateClaudePluginPackage(root).errors.join("\n"),
-      /distinguish historical observations from pending 1\.1\.16 exact-candidate acceptance/u,
+      /distinguish historical observations from pending 1\.2\.0 exact-candidate acceptance/u,
     );
   });
 });
@@ -413,12 +429,12 @@ test("rejects conflation of historical observations with 1.1.16 acceptance", () 
 test("rejects expansion beyond the paid Claude Web publication scope", () => {
   withPackageCopy((root) => {
     mutate(root, "SETUP.md", (value) => value.replace(
-      /The v1 publication scope is limited to eligible paid Claude Chat on the Web\./u,
-      "SkillPilot Coach v1 is supported everywhere.",
+      /The publication scope is limited to eligible paid Claude Chat on the Web\./u,
+      "SkillPilot Coach is supported everywhere.",
     ));
     assert.match(
       validateClaudePluginPackage(root).errors.join("\n"),
-      /v1 publication scope limited to eligible paid Claude Web chat and keep Claude Pro Android chat deferred/u,
+      /keep the publication scope limited to eligible paid Claude Web chat and keep Claude Pro Android chat deferred/u,
     );
   });
 });

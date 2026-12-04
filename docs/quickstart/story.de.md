@@ -37,14 +37,14 @@ Unter **Los geht’s** wählst du **Claude-Lerncoach** und dann **Plugin einrich
 
     ![Claude Web zeigt das Repository-Feld, die automatische Synchronisierung und die Schaltfläche „Synchronisieren“.](quickstart-claude-marketplace.de.webp)
 
-3. **Plugin hinzufügen.** Suche unter **Entdecken** nach **SkillPilot Coach v1** aus dem Marketplace **skillpilot-claude-marketplace**. Vergleiche die Version mit der Angabe im Tab **SkillPilot-Plugins**. Wähle **Hinzufügen**. Unter **Deine Plugins** sollte der Coach jetzt als aktiviert erscheinen.
+3. **Plugin hinzufügen.** Suche unter **Entdecken** nach **SkillPilot Coach** aus dem Marketplace **skillpilot-claude-marketplace**. Vergleiche die Version mit der Angabe im Tab **SkillPilot-Plugins**. Wähle **Hinzufügen**. Unter **Deine Plugins** sollte der Coach jetzt als aktiviert erscheinen. Das Plugin hieß früher **SkillPilot Coach v1**, und Claude aktualisiert es nicht auf den neuen Namen. Bietet der Marketplace nur **SkillPilot Coach v1** an, nutze die Plugin-Datei aus dem Tab **SkillPilot-Plugins**. Ein noch installiertes **SkillPilot Coach v1** entfernst du erst, wenn du **SkillPilot Coach** vor dir hast: im Marketplace angeboten oder als heruntergeladene Datei.
 4. **Verbinden.** Öffne im installierten Plugin **Konnektoren → skillpilot**. Falls nötig, wähle **Verbinden**, melde dich an und bestätige die Freigabe. Sobald dort **Verbunden** steht, kannst du mit dem Lernen starten.
 
 ![Unter „Konnektoren“ zeigt Claude beim Eintrag „skillpilot“ den Status „Verbunden“.](quickstart-claude-connector.de.webp)
 
 *Claude-Webansicht vom 13. September 2026.*
 
-Fehlt der Marketplace oder bietet er eine ältere Version an? Lade auf der SkillPilot-Installationsseite die aktuelle `.plugin`-Datei herunter. Wähle in Claude unter **Plugins → Hinzufügen → Plugin hochladen** die Datei und verbinde anschließend wie oben den Konnektor. [SkillPilot-Installationsseite](https://skillpilot.com/plugins#claude-plugin)
+Fehlt der Marketplace, bietet er eine ältere Version oder nur **SkillPilot Coach v1** an? Lade auf der SkillPilot-Installationsseite die aktuelle `.plugin`-Datei herunter. Wähle in Claude unter **Plugins → Hinzufügen → Plugin hochladen** die Datei und verbinde anschließend wie oben den Konnektor. [SkillPilot-Installationsseite](https://skillpilot.com/plugins#claude-plugin)
 
 ## 4. Die erste Aufgabe im Chat lösen
 

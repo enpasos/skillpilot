@@ -7,7 +7,7 @@ an issue, CI output, unapproved email or a screen recording.
 ## Public connection information
 
 - Connector name: SkillPilot
-- MCP URL: `https://mcp-claude-v1.skillpilot.com/mcp`
+- MCP URL: `https://mcp-claude.skillpilot.com/mcp`
 - Transport: Streamable HTTP
 - Authentication: Always required, OAuth 2.0 with hosted Claude client metadata
 - Custom headers: none

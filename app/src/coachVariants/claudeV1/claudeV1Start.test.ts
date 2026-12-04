@@ -17,7 +17,7 @@ const SESSION_A = `spc_${'A'.repeat(43)}`
 const SESSION_B = `spc_${'B'.repeat(43)}`
 const OPENAI_SESSION = `sps_${'C'.repeat(43)}`
 const LEARNER_ID = 'c709883e-bf21-4482-9f68-eb6fe921a619'
-const promptWithSession = (session = SESSION_A) => `Nutze SkillPilot Coach v1. Startschlüssel: ${session}`
+const promptWithSession = (session = SESSION_A) => `Nutze SkillPilot Coach. Startschlüssel: ${session}`
 
 assert.equal(
   getClaudeV1ReadyMessage('de', false, false),

@@ -11,7 +11,14 @@ file nor its password.
 ## Install once
 
 1. On an eligible paid Claude account, open **Plugins** and install or enable
-   **SkillPilot Coach v1**.
+   **SkillPilot Coach**. If Claude does not offer it there yet, download the
+   plugin file from the
+   [SkillPilot plugin page](https://skillpilot.com/plugins#claude-plugin) and
+   add it with **Add → Upload plugin**. Up to version 1.1.16 the plugin was
+   called **SkillPilot Coach v1**. Claude does not update that earlier plugin
+   to the new name, and it no longer reaches SkillPilot. Remove it only once
+   you have **SkillPilot Coach** at hand, offered in Claude or downloaded as a
+   file. Learning progress stays.
 2. Open the plugin's **Connectors** tab and connect the included **SkillPilot**
    connector.
 3. Approve the OAuth connection. A published Directory connection may remain
@@ -21,7 +28,7 @@ file nor its password.
 The plugin provides the reusable SkillPilot coaching Skill and declares the same
 remote connector in paid Claude Web chat. The remote
 connector supplies all fourteen SkillPilot tools and both interactive UIs for
-learning-goal images and flashcard practice. SkillPilot Coach v1 contains no
+learning-goal images and flashcard practice. SkillPilot Coach contains no
 hooks or subagents and makes no claim of Desktop Chat or Cowork plugin support.
 Additional surfaces require separate acceptance evidence and a later reviewed
 release.
@@ -42,7 +49,7 @@ backend-selected due goal there.
 The Connectors Directory remains a separate connector-only listing. It is not
 a prerequisite for plugin submission
 and does not add the coaching Skill. The plugin and Directory entry may coexist
-when both reference `https://mcp-claude-v1.skillpilot.com/mcp`; Claude exposes
+when both reference `https://mcp-claude.skillpilot.com/mcp`; Claude exposes
 one SkillPilot tool set for that shared server. Do not add a separate manual
 custom connector with the same URL when either route already supplies it.
 
@@ -95,8 +102,9 @@ IDs, tool names and state versions out of ordinary learning responses.
 
 ## Troubleshooting
 
-- **SkillPilot is not available:** Check that SkillPilot Coach v1 is enabled and
-  that its included connector is connected. Verify that any published Directory
+- **SkillPilot is not available:** Check that SkillPilot Coach is enabled and
+  that its included connector is connected, and that no earlier SkillPilot
+  Coach v1 is installed beside it. Verify that any published Directory
   connection references the exact same SkillPilot MCP URL, and remove only an
   additional manually created custom connector for that same URL.
 - **The session expired:** Open
@@ -118,7 +126,7 @@ integration is for adults aged 18 or older. It makes no claim of native
 mobile-plugin support.
 
 - [SkillPilot](https://skillpilot.com)
-- [Connector privacy policy](https://mcp-claude-v1.skillpilot.com/privacy)
+- [Connector privacy policy](https://mcp-claude.skillpilot.com/privacy)
 - Support: `support@skillpilot.com`
 
 ## Version

@@ -119,12 +119,12 @@ In `missing-session` and `unknown-session` the coach also read the memory of
 claude.ai ("Erinnerung gelesen"); the report lists it as a foreign tool.
 
 The Product Owner approved the run on 28 November 2026. The record
-`automated-coach-web-ui-e2e-final-candidate` of the plugin dossier names the
+`automated-coach-web-ui-e2e-final-candidate` of the plugin dossier named the
 report, which stays outside the repository, by its SHA-256, and the gate
-passes there. Since the Product Owner's release decision of the same day the
+passed there; the record of that state is kept in `release/history/1.1.16/`. Since the Product Owner's release decision of the same day the
 connector candidate is the commit production runs at submission, and the
 connector gate names this plugin record
-(`plugin:automated-coach-web-ui-e2e-final-candidate`), so it passes there as
+(`plugin:automated-coach-web-ui-e2e-final-candidate`), so it passed there as
 well.
 
 The Product Owner decided the same day that a new plugin candidate needs no
@@ -133,6 +133,15 @@ submission, it runs one production server and no frozen copy for the review,
 and the submission must not wait for repeated runs. The record names the
 candidate it ran with and carries over to later candidates by itself; it is not
 bound again. Further runs are regression checks and block no candidate.
+
+The cutover candidate is the one exception. On 4 December 2026 the Product
+Owner decided that the gate is open again in both dossiers. The run was made
+at the earlier endpoint `mcp-claude-v1.skillpilot.com` with the plugin under
+its earlier name, and
+the cutover to `mcp-claude.skillpilot.com` with SkillPilot Coach 1.2.0
+(`skillpilot-coach`) touches what the run proves. The gate passes again with
+a complete passed run after the cutover while 1.2.0 is installed in the
+account; claude.ai then names the skill `skillpilot-coach`.
 
 ## How it works
 

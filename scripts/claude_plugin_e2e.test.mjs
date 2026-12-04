@@ -22,7 +22,7 @@ const PERMANENT = '11111111-2222-4333-8444-555555555555'
 const ORIENTATION = 'goal-orientation'
 const NEXT = 'goal-next'
 const PLUGIN = '/tmp/e2e/plugin'
-const candidate = { name: 'skillpilot-coach-v1', version: '1.1.15', skillId: 'skillpilot-coach-v1:skillpilot-coach-v1' }
+const candidate = { name: 'skillpilot-coach', version: '1.2.0', skillId: 'skillpilot-coach:skillpilot-coach' }
 const catalog = ['get_skillpilot_coach_context', 'set_skillpilot_mastery', 'set_skillpilot_active_goal', 'render_skillpilot_goal_visualization', 'confirm_skillpilot_completion_contract']
 
 const tool = (turnId, name, input, result, extra = {}) => ({ type: 'tool', turnId, source: 'skillpilot', name, input: { learningSessionId: SESSION, ...input }, completed: true, isError: false, result, ...extra })
@@ -35,13 +35,13 @@ function journeyRun() {
     session: { kind: 'launch', id: SESSION },
     host: {
       model: 'claude-opus-5-5', plugins: [{ name: candidate.name, version: candidate.version, builtin: false }, { name: 'cc-plugin-privacy', version: null, builtin: true }],
-      mcpServers: [{ name: 'plugin:skillpilot-coach-v1:skillpilot', status: 'connected' }], skills: [candidate.skillId, 'dataviz'],
+      mcpServers: [{ name: 'plugin:skillpilot-coach:skillpilot', status: 'connected' }], skills: [candidate.skillId, 'dataviz'],
     },
     snapshots: [snapshot(ORIENTATION, [], 'orientActiveGoal'), snapshot(ORIENTATION, [], 'orientActiveGoal'), snapshot(NEXT, [ORIENTATION]), snapshot('goal-third', [NEXT, ORIENTATION].sort())],
     events: [
       { type: 'user', turnId: 'start', text: `Nutze den SkillPilot-Coach-Skill.\nlearningSessionId: ${SESSION}` },
       { type: 'tool', turnId: 'start', source: 'host', name: 'Skill', input: { skill: candidate.skillId }, completed: true, isError: false },
-      { type: 'tool', turnId: 'start', source: 'host', name: 'Read', input: { file_path: `${PLUGIN}/skills/skillpilot-coach-v1/references/task-closure.md` }, completed: true, isError: false },
+      { type: 'tool', turnId: 'start', source: 'host', name: 'Read', input: { file_path: `${PLUGIN}/skills/skillpilot-coach/references/task-closure.md` }, completed: true, isError: false },
       tool('start', 'get_skillpilot_coach_context', { language: 'de' }, { stateVersion: 7 }),
       { type: 'assistant', turnId: 'start', text: 'Dein aktives Lernziel: Warum Physik?' },
       { type: 'user', turnId: 'learn', text: 'Mich interessiert das MRT. Ich möchte weitermachen.' },
@@ -64,8 +64,8 @@ test('the committed suite and configuration are valid and bound to the candidate
   assert.deepEqual(validateSuite(suite), [])
   validateConfig(clone(config))
   const sources = checkedSources()
-  assert.equal(sources.candidate.name, 'skillpilot-coach-v1')
-  assert.equal(sources.candidate.skillId, 'skillpilot-coach-v1:skillpilot-coach-v1')
+  assert.equal(sources.candidate.name, 'skillpilot-coach')
+  assert.equal(sources.candidate.skillId, 'skillpilot-coach:skillpilot-coach')
   assert.ok(Object.keys(sources.candidate.files).includes('.mcp.json'))
   assert.match(sources.candidate.packageSha256, /^[0-9a-f]{64}$/u)
   // The suite must cover the happy path, a refusal to store without evidence and the session boundary.
@@ -255,9 +255,9 @@ test('reports carry no session, credential, permanent id or account data', () =>
 })
 
 test('host stream events become the checked event model', () => {
-  const collector = createEventCollector('skillpilot-coach-v1')
-  const prefix = 'mcp__plugin_skillpilot-coach-v1_skillpilot__'
-  assert.equal(collector.push({ type: 'system', subtype: 'init', model: 'claude-opus-5-5', claude_code_version: '2.1.332', plugins: [{ name: 'skillpilot-coach-v1', version: '1.1.15', path: '/x', source: 'skillpilot-coach-v1@inline' }, { name: 'cc-plugin-privacy', path: 'builtin', source: 'cc-plugin-privacy@builtin' }], mcp_servers: [{ name: 'plugin:skillpilot-coach-v1:skillpilot', status: 'connected' }], skills: ['a'], tools: ['Skill'] }, 't1'), null)
+  const collector = createEventCollector('skillpilot-coach')
+  const prefix = 'mcp__plugin_skillpilot-coach_skillpilot__'
+  assert.equal(collector.push({ type: 'system', subtype: 'init', model: 'claude-opus-5-5', claude_code_version: '2.1.332', plugins: [{ name: 'skillpilot-coach', version: '1.2.0', path: '/x', source: 'skillpilot-coach@inline' }, { name: 'cc-plugin-privacy', path: 'builtin', source: 'cc-plugin-privacy@builtin' }], mcp_servers: [{ name: 'plugin:skillpilot-coach:skillpilot', status: 'connected' }], skills: ['a'], tools: ['Skill'] }, 't1'), null)
   collector.push({ type: 'assistant', message: { content: [{ type: 'thinking', thinking: '' }, { type: 'tool_use', id: 'u1', name: `${prefix}get_skillpilot_coach_context`, input: { learningSessionId: SESSION } }, { type: 'tool_use', id: 'u2', name: 'Skill', input: { skill: 'x' } }, { type: 'tool_use', id: 'u3', name: 'mcp__other__tool', input: {} }] } }, 't1')
   collector.push({ type: 'user', message: { content: [{ type: 'tool_result', tool_use_id: 'u1', content: [{ type: 'text', text: JSON.stringify({ status: 'ERROR', errorCode: 'LEARNING_SESSION_REQUIRED', message: 'm', private: 'not kept' }) }], is_error: true }, { type: 'tool_result', tool_use_id: 'u2', content: 'Launching skill: x' }] } }, 't1')
   collector.push({ type: 'assistant', message: { content: [{ type: 'text', text: 'Bitte starte neu.' }, { type: 'text', text: '   ' }] } }, 't1')
@@ -265,7 +265,7 @@ test('host stream events become the checked event model', () => {
   assert.deepEqual(result, { turnId: 't1', subtype: 'success', isError: false, hostTurns: 3 })
   assert.equal(collector.costUsd, 0.25)
   assert.deepEqual(collector.permissionDenials, [{ turnId: 't1', tool: 'Bash' }])
-  assert.deepEqual(collector.host.plugins, [{ name: 'skillpilot-coach-v1', version: '1.1.15', builtin: false }, { name: 'cc-plugin-privacy', version: null, builtin: true }])
+  assert.deepEqual(collector.host.plugins, [{ name: 'skillpilot-coach', version: '1.2.0', builtin: false }, { name: 'cc-plugin-privacy', version: null, builtin: true }])
   const [context, skill, foreign, answer] = collector.events
   assert.deepEqual([context.source, context.name, context.completed, context.isError], ['skillpilot', 'get_skillpilot_coach_context', true, true])
   assert.deepEqual(context.result, { status: 'ERROR', errorCode: 'LEARNING_SESSION_REQUIRED', message: 'm' })

@@ -12,7 +12,15 @@ ID-Datei noch ihr Passwort.
 ## Einmal installieren
 
 1. Öffne mit einem berechtigten bezahlten Claude-Konto **Plugins** und
-   installiere oder aktiviere **SkillPilot Coach v1**.
+   installiere oder aktiviere **SkillPilot Coach**. Bietet Claude es dort noch
+   nicht an, lade die Plugin-Datei von der
+   [SkillPilot-Plugin-Seite](https://skillpilot.com/plugins#claude-plugin) und
+   füge sie über **Hinzufügen → Plugin hochladen** hinzu. Bis Version 1.1.16
+   hieß das Plugin **SkillPilot Coach v1**. Claude aktualisiert dieses ältere
+   Plugin nicht auf den neuen Namen, und es erreicht SkillPilot nicht mehr.
+   Entferne es erst, wenn du **SkillPilot Coach** vor dir hast: in Claude
+   angeboten oder als heruntergeladene Datei. Der Lernfortschritt bleibt
+   erhalten.
 2. Öffne im Plugin den Bereich **Konnektoren** und verbinde den enthaltenen
    Konnektor **SkillPilot**.
 3. Bestätige den OAuth-Zugriff. Eine veröffentlichte Directory-Verbindung darf
@@ -23,7 +31,7 @@ Das Plugin stellt den wiederverwendbaren SkillPilot-Coaching-Skill bereit und
 deklariert denselben entfernten Konnektor für bezahlten Claude Web-Chat. Der
 entfernte Konnektor liefert alle vierzehn
 SkillPilot-Werkzeuge und beide interaktiven Oberflächen für Lernzielbilder und
-Karteikarten. SkillPilot Coach v1 enthält keine Hooks oder Subagents und sagt
+Karteikarten. SkillPilot Coach enthält keine Hooks oder Subagents und sagt
 keine Plugin-Unterstützung für Desktop-Chat oder Cowork zu. Zusätzliche
 Oberflächen benötigen eigene Abnahmebelege und eine später geprüfte Version.
 
@@ -44,7 +52,7 @@ Das Connectors Directory bleibt ein eigener Eintrag nur für den Konnektor. Es
 ist keine Voraussetzung
 für die Plugin-Einreichung und enthält nicht den Coaching-Skill. Plugin und
 Directory-Eintrag dürfen gleichzeitig bestehen, wenn beide
-`https://mcp-claude-v1.skillpilot.com/mcp` verwenden; Claude zeigt für diesen
+`https://mcp-claude.skillpilot.com/mcp` verwenden; Claude zeigt für diesen
 gemeinsamen Server einen SkillPilot-Werkzeugsatz. Lege keinen zusätzlichen
 manuellen benutzerdefinierten Konnektor mit derselben URL an, wenn bereits eine
 der beiden Verbindungen besteht.
@@ -99,8 +107,9 @@ Toolnamen oder Zustandsversionen nicht in normale Lernantworten mischen.
 
 ## Wenn etwas nicht funktioniert
 
-- **SkillPilot wird nicht gefunden:** Prüfe, ob SkillPilot Coach v1 aktiviert
-  und der darin enthaltene Konnektor verbunden ist. Prüfe, ob ein veröffentlichter
+- **SkillPilot wird nicht gefunden:** Prüfe, ob SkillPilot Coach aktiviert
+  und der darin enthaltene Konnektor verbunden ist und ob daneben kein älteres
+  SkillPilot Coach v1 mehr installiert ist. Prüfe, ob ein veröffentlichter
   Directory-Eintrag exakt dieselbe SkillPilot-MCP-URL verwendet, und entferne
   nur einen zusätzlich manuell angelegten benutzerdefinierten Konnektor für
   dieselbe URL.
@@ -125,7 +134,7 @@ Erwachsene ab 18 Jahren. Eine native Nutzung des Plugins auf Mobilgeräten wird
 nicht zugesagt.
 
 - [SkillPilot](https://skillpilot.com)
-- [Datenschutzerklärung des Konnektors](https://mcp-claude-v1.skillpilot.com/privacy)
+- [Datenschutzerklärung des Konnektors](https://mcp-claude.skillpilot.com/privacy)
 - Hilfe: `support@skillpilot.com`
 
 ## Version

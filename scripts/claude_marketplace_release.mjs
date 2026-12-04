@@ -20,7 +20,12 @@ import {
   publicationFiles,
   validateClaudePluginPackage,
 } from "../ai/claude/plugin/skillpilot-coach-v1/check-package.mjs";
-import { loadDirectInstallBetaLane } from "./claude_direct_install_beta_release.mjs";
+import {
+  claudePluginId,
+  claudePluginIdOfVersion,
+  earlierClaudePluginId,
+  loadDirectInstallBetaLane,
+} from "./claude_direct_install_beta_release.mjs";
 import { verifyHistoricalReleaseHistory } from "./check_claude_plugin_v1_release.mjs";
 
 const scriptPath = fileURLToPath(import.meta.url);
@@ -67,8 +72,37 @@ const separateExamReferencePublicationFiles = [
   "skills/skillpilot-coach-v1/references/verified-recall.md",
   "skills/skillpilot-coach-v1/references/exams.md",
 ];
+// Versions 1.1.8 to 1.1.16 were published under the earlier plugin name, with its
+// skill folder, display name and the endpoint served before the cutover of December 2026.
+const earlierNamePublicationFiles = [
+  ".claude-plugin/plugin.json",
+  ".mcp.json",
+  "README.md",
+  "SETUP.md",
+  "skills/skillpilot-coach-v1/SKILL.md",
+  "skills/skillpilot-coach-v1/references/task-closure.md",
+  "skills/skillpilot-coach-v1/references/verified-recall.md",
+];
+const publishedPluginProfiles = new Map([
+  [claudePluginId, {
+    displayName: "SkillPilot Coach",
+    connectorUrl: "https://mcp-claude.skillpilot.com/mcp",
+  }],
+  [earlierClaudePluginId, {
+    displayName: "SkillPilot Coach v1",
+    connectorUrl: "https://mcp-claude-v1.skillpilot.com/mcp",
+  }],
+]);
 const compareCodeUnits = (left, right) =>
   left < right ? -1 : left > right ? 1 : 0;
+
+function publicationFilesOfVersion(version) {
+  if (legacyInstructionVersions.has(version)) return legacyPublicationFiles;
+  if (separateExamReferenceVersions.has(version)) return separateExamReferencePublicationFiles;
+  return claudePluginIdOfVersion(version) === earlierClaudePluginId
+    ? earlierNamePublicationFiles
+    : publicationFiles;
+}
 
 export function loadClaudeMarketplaceLane(
   repositoryRoot = defaultRepositoryRoot,
@@ -130,11 +164,10 @@ export function validateClaudeMarketplaceLane(lane) {
     "lane.source.pluginRoot",
   );
   assertEqual(lane.source.licenseFile, "LICENSE", "lane.source.licenseFile");
+  assertSemanticVersion(lane.plugin?.version, "lane.plugin.version");
   assertJsonEqual(
     lane.source.publicationFiles,
-    legacyInstructionVersions.has(lane.plugin?.version) ? legacyPublicationFiles
-      : separateExamReferenceVersions.has(lane.plugin?.version)
-        ? separateExamReferencePublicationFiles : publicationFiles,
+    publicationFilesOfVersion(lane.plugin.version),
     "lane.source.publicationFiles must remain the version-specific package allowlist",
   );
 
@@ -144,7 +177,11 @@ export function validateClaudeMarketplaceLane(lane) {
     ["name", "source", "version", "directInstallSha256"],
     "lane.plugin",
   );
-  assertEqual(lane.plugin.name, "skillpilot-coach-v1", "lane.plugin.name");
+  assertEqual(
+    lane.plugin.name,
+    claudePluginIdOfVersion(lane.plugin.version),
+    "lane.plugin.name",
+  );
   assertEqual(
     lane.plugin.source,
     `./plugins/${lane.plugin.name}`,
@@ -461,7 +498,11 @@ export function validateClaudeMarketplaceManifest(
     "marketplace.json.plugins[0]",
   );
   assertEqual(plugin.name, lane.plugin.name, "marketplace plugin name");
-  assertEqual(plugin.displayName, "SkillPilot Coach v1", "marketplace plugin displayName");
+  assertEqual(
+    plugin.displayName,
+    publishedPluginProfiles.get(lane.plugin.name).displayName,
+    "marketplace plugin displayName",
+  );
   assertEqual(plugin.source, lane.plugin.source, "marketplace plugin source");
   assertNonEmptyString(plugin.description, "marketplace plugin description");
   assertEqual(plugin.strict, true, "marketplace plugin strict mode");
@@ -736,7 +777,7 @@ export function smokeTestLocalClaudeMarketplace({
     assertEqual(installed.enabled, true, "locally installed plugin enabled state");
     assertEqual(
       installed.mcpServers?.skillpilot?.url,
-      "https://mcp-claude-v1.skillpilot.com/mcp",
+      publishedPluginProfiles.get(verified.pluginName).connectorUrl,
       "locally installed SkillPilot MCP URL",
     );
     return { ...verified, installedId: expectedId };
@@ -1049,8 +1090,8 @@ export function validateClaudeMarketplaceWorkflow(
     'assert.ok(expectedDirectories.has(path), `Unexpected directory: ${path}`);',
     'assert.ok(stat.isFile(), `Non-regular file forbidden: ${path}`);',
     'assert.deepEqual(listFiles(), expectedFiles, "Closed Marketplace inventory");',
-    'assert.ok(readFileSync(resolve(canonicalRoot, path)).equals(readFileSync(resolve("plugins/skillpilot-coach-v1", path))), `Canonical source parity: ${path}`);',
-    'const built = buildClaudePluginPackage({ root: resolve("plugins/skillpilot-coach-v1"), outputPath: artifactPath });',
+    `assert.ok(readFileSync(resolve(canonicalRoot, path)).equals(readFileSync(resolve("plugins/${lane.plugin.name}", path))), \`Canonical source parity: \${path}\`);`,
+    `const built = buildClaudePluginPackage({ root: resolve("plugins/${lane.plugin.name}"), outputPath: artifactPath });`,
     'assert.equal(built.bytes, baseline.archive.bytes, "Rebuilt archive bytes");',
     'assert.equal(built.sha256, baseline.archive.sha256, "Rebuilt archive digest");',
     'assert.deepEqual(built.entries, baseline.archive.entries, "Rebuilt archive entries");',
@@ -1058,9 +1099,9 @@ export function validateClaudeMarketplaceWorkflow(
     '"${artifact}" | sha256sum --check --strict',
     'unzip -q "${artifact}" -d "${extracted}"',
     "diff --recursive --brief --no-dereference \\",
-    '"${extracted}" ./plugins/skillpilot-coach-v1',
+    `"\${extracted}" ./plugins/${lane.plugin.name}`,
     "claude plugin validate --strict .",
-    "claude plugin validate --strict ./plugins/skillpilot-coach-v1",
+    `claude plugin validate --strict ./plugins/${lane.plugin.name}`,
   ]) {
     if (!workflowLines.has(requiredWorkflowText)) {
       throw new Error(`Marketplace workflow contract: ${requiredWorkflowText} is missing a required executable line.`);

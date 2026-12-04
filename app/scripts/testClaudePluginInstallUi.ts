@@ -167,6 +167,32 @@ try {
         ? 'Entferne keine bestehende Installation'
         : 'Do not remove an existing installation'),
       'missing version information must not encourage removing an existing installation')
+      assert.equal(await page.getByTestId('claude-plugin-rename-notice').count(), 0,
+        'the notice that asks to remove the earlier plugin waits for the current publication')
+      // No replacement is offered in this state, so no instruction may name the earlier plugin
+      // for removal: neither the file guide nor, where it is shown, the Marketplace update mode.
+      const card = page.locator('#claude-plugin')
+      const namesEarlierPlugin = async () => ((await card.textContent()) ?? '').includes('SkillPilot Coach v1')
+      assert.equal(await namesEarlierPlugin(), false,
+        'without a current publication the guide does not ask to remove the earlier plugin')
+      const updateMode = page.getByTestId('claude-plugin-mode-update')
+      if (await updateMode.count() > 0) {
+        await updateMode.click()
+        assert.equal(await namesEarlierPlugin(), false,
+          'without a current publication the update instructions do not ask to remove the earlier plugin')
+        await page.getByTestId('claude-plugin-mode-install').click()
+      }
+    }
+    const assertRenameNotice = async () => {
+      const notice = await page.getByTestId('claude-plugin-rename-notice').innerText()
+      assert(notice.includes(language === 'de'
+        ? 'Entferne „SkillPilot Coach v1“ unter „Deine Plugins“, installiere „SkillPilot Coach“'
+        : 'Remove SkillPilot Coach v1 under Your plugins, install SkillPilot Coach'),
+      'the guide says that the renamed plugin replaces the earlier one and is no update of it')
+      assert(notice.includes(language === 'de' ? 'Dein Lernfortschritt bleibt erhalten' : 'Your learning progress stays'),
+        'the guide says that learning progress stays')
+      assert.equal(await page.locator('#claude-plugin').getByRole('heading', { level: 2 }).first().innerText(),
+        'SkillPilot Coach', 'the card carries the version-neutral plugin name')
     }
     const assertCurrentBetaUsage = async () => {
       const body = await page.locator('body').innerText()
@@ -282,6 +308,7 @@ try {
       'the file guide does not advertise a marketplace route disabled by the current publication gate')
       assert.equal(await downloadLink.getAttribute('href'), plugin.downloadUrl)
       assert((await page.getByTestId('claude-plugin-version-badge').innerText()).includes(plugin.version))
+      await assertRenameNotice()
       assert.equal(await finish.getByTestId('claude-plugin-install-step-return').getByRole('link').getAttribute('href'), '/')
       const storageBeforeDownload = await page.evaluate(() => JSON.stringify(localStorage))
       const downloadEvent = page.waitForEvent('download')
@@ -364,6 +391,7 @@ try {
     releaseInitialPublication()
     await downloadLink.waitFor()
     const assertPublishedVersion = async (expectedPlugin: typeof plugin) => {
+      await assertRenameNotice()
       assert.equal(await downloadLink.getAttribute('href'), expectedPlugin.downloadUrl)
       assert.equal(await downloadLink.getAttribute('download'), expectedPlugin.filename)
       assert.equal(await page.getByTestId('claude-plugin-version-badge').innerText(),

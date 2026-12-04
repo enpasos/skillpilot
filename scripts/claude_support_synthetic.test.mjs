@@ -6,6 +6,7 @@ import { fileURLToPath } from "node:url";
 import test from "node:test";
 import {
   claudeSupportSyntheticTargets,
+  claudeSupportSyntheticTargetsOf,
   verifyClaudeSupportSynthetic,
 } from "./claude_support_synthetic.mjs";
 import { generateClaudePluginPublication } from "./generate_claude_plugin_publication.mjs";
@@ -15,9 +16,11 @@ const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const recordedRoot = resolve(repositoryRoot, "backend/src/main/resources/claude-plugin-publication");
 
 const candidate = {
-  version: "1.0.2",
-  sha256: "9c38746fff5ec51778bd922286bc1c142c6f03488894652ed295ab6ad230a09d",
+  version: "1.2.0",
+  sha256: "01dda76db9e6fa64a1e95154208321febb6869ef5c86d9a1a94721ee33a64f2f",
 };
+const currentConnectorOrigin = "https://mcp-claude.skillpilot.com";
+const earlierConnectorOrigin = "https://mcp-claude-v1.skillpilot.com";
 
 test("synthetic strictly verifies recorded and generated publications during rollout", async (t) => {
   const recordedIndex = readFileSync(join(recordedRoot, "index.json"));
@@ -26,11 +29,12 @@ test("synthetic strictly verifies recorded and generated publications during rol
   const generatedRoot = join(temporaryRoot, "claude-plugin-publication");
   generateClaudePluginPublication({ repositoryRoot, publicationRoot: generatedRoot });
   const generatedIndex = JSON.parse(readFileSync(join(generatedRoot, "index.json"), "utf8"));
-  assert.equal(generatedIndex.preparedAt, "2026-11-29T00:00:00.000Z");
-  assert.equal(generatedIndex.plugins[0].version, "1.1.16");
-  assert.equal(generatedIndex.plugins[0].bytes, 50819);
+  assert.equal(generatedIndex.preparedAt, "2026-12-04T00:00:00.000Z");
+  assert.equal(generatedIndex.plugins[0].id, "skillpilot-coach");
+  assert.equal(generatedIndex.plugins[0].version, "1.2.0");
+  assert.equal(generatedIndex.plugins[0].bytes, 51740);
   assert.equal(generatedIndex.plugins[0].sha256,
-    "94e870d362e2e4c003b323a56c15d19e08a7b3aa13b316cd628279ac98d47779");
+    "01dda76db9e6fa64a1e95154208321febb6869ef5c86d9a1a94721ee33a64f2f");
 
   for (const [label, publicationRoot] of [["recorded publication before rollout", recordedRoot],
     ["deterministic build publication after rollout", generatedRoot]]) {
@@ -41,9 +45,13 @@ test("synthetic strictly verifies recorded and generated publications during rol
       assert.equal(result.candidate.version, fixture.plugin.version);
       assert.equal(result.candidate.sha256, fixture.plugin.sha256);
       assert.ok(fixture.requested.some(({ url }) => url.endsWith(fixture.plugin.downloadUrl)));
+      // Each publication is probed at the connector its own plugin names.
+      const connector = publicationRoot === recordedRoot ? earlierConnectorOrigin : currentConnectorOrigin;
+      assert.equal(claudeSupportSyntheticTargetsOf(fixture.plugin.version).connectorOrigin, connector);
       for (const { url } of fixture.requested) {
-        assert.ok(["https://skillpilot.com", "https://mcp-claude-v1.skillpilot.com"].includes(new URL(url).origin));
+        assert.ok(["https://skillpilot.com", connector].includes(new URL(url).origin));
       }
+      assert.ok(fixture.requested.some(({ url }) => url === `${connector}/mcp`));
       assert.ok(fixture.requested.every(({ method }) => method === "GET"));
     });
   }
@@ -75,17 +83,48 @@ test("synthetic strictly verifies recorded and generated publications during rol
   assert.deepEqual(readFileSync(join(recordedRoot, "index.json")), recordedIndex);
 });
 
-test("synthetic verifies published 1.1.15 while the exact 1.1.16 successor is only prepared", async () => {
+test("synthetic verifies published 1.1.16 at its own connector while 1.2.0 is only prepared", async () => {
   const fixture = historicalPublicationFixture();
   const result = await verifyClaudeSupportSynthetic({ fetchImpl: fixture.fetchImpl });
   assert.deepEqual(result.candidate, {
-    version: "1.1.15",
-    sha256: "bec6045dbba0e399b01b223901527083a1c5c437d522211dd1c06f049aba3acb",
+    version: "1.1.16",
+    sha256: "94e870d362e2e4c003b323a56c15d19e08a7b3aa13b316cd628279ac98d47779",
   });
   assert.equal(result.outcome, "pass");
   assert.ok(fixture.requested.some(({ url }) => url.endsWith(fixture.plugin.downloadUrl)));
-  assert.equal(fixture.requested.some(({ url }) => url.includes("/1.1.16/")), false);
+  assert.equal(fixture.requested.some(({ url }) => url.includes("/1.2.0/")), false);
   assert.ok(fixture.requested.every(({ method }) => method === "GET"));
+  assert.ok(fixture.requested.some(({ url }) => url === `${earlierConnectorOrigin}/mcp`));
+  assert.equal(fixture.requested.some(({ url }) => url.startsWith(currentConnectorOrigin)), false);
+});
+
+test("a website and a connector of different states never pass together", async (t) => {
+  const temporaryRoot = mkdtempSync(join(tmpdir(), "skillpilot-support-mixed-"));
+  t.after(() => rmSync(temporaryRoot, { recursive: true, force: true }));
+  const generatedRoot = join(temporaryRoot, "claude-plugin-publication");
+  generateClaudePluginPublication({ repositoryRoot, publicationRoot: generatedRoot });
+
+  // The website still hands out 1.1.16 although the server answers at the one endpoint only.
+  const staleWebsite = historicalPublicationFixture({ connectorOrigin: currentConnectorOrigin });
+  await assert.rejects(verifyClaudeSupportSynthetic({ fetchImpl: staleWebsite.fetchImpl }),
+    /public-connector-privacy-page failed: expected HTTP 200, received HTTP 404/u);
+  assert.equal(staleWebsite.requested.some(({ url }) => url.startsWith(currentConnectorOrigin)), false);
+
+  // The website hands out 1.2.0 although the server still answers at the earlier host only.
+  const staleConnector = publicationFixture(generatedRoot, { connectorOrigin: earlierConnectorOrigin });
+  await assert.rejects(verifyClaudeSupportSynthetic({ fetchImpl: staleConnector.fetchImpl }),
+    /public-connector-privacy-page failed: expected HTTP 200, received HTTP 404/u);
+  assert.equal(staleConnector.requested.some(({ url }) => url.startsWith(earlierConnectorOrigin)), false);
+
+  // A connector that answers at the right host but names the other one is refused as well.
+  const wrongMetadata = publicationFixture(generatedRoot, {
+    overrides: {
+      [`${currentConnectorOrigin}/.well-known/oauth-protected-resource/mcp`]:
+        jsonResponse(validProtectedResourceMetadata(earlierConnectorOrigin)),
+    },
+  });
+  await assert.rejects(verifyClaudeSupportSynthetic({ fetchImpl: wrongMetadata.fetchImpl }),
+    /oauth-protected-resource-metadata failed: protected-resource metadata has the wrong resource/u);
 });
 
 test("published historical fallback rejects changed index metadata and archive bytes", async () => {
@@ -93,7 +132,7 @@ test("published historical fallback rejects changed index metadata and archive b
     const fixture = historicalPublicationFixture({
       mutateIndex(index) {
         if (field === "sha256") index.plugins[0].sha256 = "f".repeat(64);
-        else if (field === "version") index.plugins[0].version = "1.1.16";
+        else if (field === "version") index.plugins[0].version = "1.2.0";
         else if (field === "testedSurfaces") index.plugins[0].requirements.testedSurfaces = ["claude-android"];
         else index.preparedAt = "2026-11-18T00:00:00.000Z";
       },
@@ -104,7 +143,7 @@ test("published historical fallback rejects changed index metadata and archive b
   }
   const fixture = historicalPublicationFixture({ corruptArchive: true });
   await assert.rejects(verifyPublicClaudeHistoricalBuildPublication({
-    version: "1.1.15", baseUrl: "https://skillpilot.com", fetchImpl: fixture.fetchImpl,
+    version: "1.1.16", baseUrl: "https://skillpilot.com", fetchImpl: fixture.fetchImpl,
   }), /artifact SHA-256/u);
   await assert.rejects(verifyClaudeSupportSynthetic({ fetchImpl: fixture.fetchImpl }),
     /public-plugin-publication failed/u);
@@ -112,7 +151,7 @@ test("published historical fallback rejects changed index metadata and archive b
 
 test("historical verification cannot adopt an unknown version or an unpublished successor", async () => {
   const requested = [];
-  for (const version of ["1.1.99", "1.1.16"]) {
+  for (const version of ["1.1.99", "1.2.0"]) {
     await assert.rejects(verifyPublicClaudeHistoricalBuildPublication({
       version, baseUrl: "https://skillpilot.com", fetchImpl: fixtureFetch({ requested }),
     }));
@@ -236,7 +275,7 @@ test("synthetic requires the exact MCP challenge without extra parameters", asyn
             status: 401,
             headers: {
               "www-authenticate":
-                'Bearer realm="unexpected", resource_metadata="https://mcp-claude-v1.skillpilot.com/.well-known/oauth-protected-resource/mcp"',
+                'Bearer realm="unexpected", resource_metadata="https://mcp-claude.skillpilot.com/.well-known/oauth-protected-resource/mcp"',
             },
           }),
         },
@@ -310,7 +349,7 @@ test("synthetic requires the deployed bilingual Claude privacy notice", async ()
     verifyClaudeSupportSynthetic({
       fetchImpl: fixtureFetch({
         overrides: {
-          "https://mcp-claude-v1.skillpilot.com/privacy": htmlResponse(),
+          "https://mcp-claude.skillpilot.com/privacy": htmlResponse(),
         },
       }),
       verifyPublication: async () => candidate,
@@ -378,12 +417,12 @@ function historicalPublicationFixture(options = {}) {
   // Reproduce the previously deployed index from the retained catalog metadata;
   // these version/hash/date values are fixed test evidence, never remote input.
   const index = JSON.parse(readFileSync(join(recordedRoot, "index.json"), "utf8"));
-  index.preparedAt = "2026-11-19T00:00:00.000Z";
+  index.preparedAt = "2026-11-29T00:00:00.000Z";
   Object.assign(index.plugins[0], {
-    version: "1.1.15", bytes: 47454,
-    sha256: "bec6045dbba0e399b01b223901527083a1c5c437d522211dd1c06f049aba3acb",
-    filename: "skillpilot-coach-v1-1.1.15.plugin",
-    downloadUrl: "/api/public/claude/plugins/skillpilot-coach-v1/1.1.15/sha256-bec6045dbba0e399b01b223901527083a1c5c437d522211dd1c06f049aba3acb/skillpilot-coach-v1-1.1.15.plugin",
+    version: "1.1.16", bytes: 50819,
+    sha256: "94e870d362e2e4c003b323a56c15d19e08a7b3aa13b316cd628279ac98d47779",
+    filename: "skillpilot-coach-v1-1.1.16.plugin",
+    downloadUrl: "/api/public/claude/plugins/skillpilot-coach-v1/1.1.16/sha256-94e870d362e2e4c003b323a56c15d19e08a7b3aa13b316cd628279ac98d47779/skillpilot-coach-v1-1.1.16.plugin",
   });
   return publicationFixture(recordedRoot, {
     ...options, indexBytes: Buffer.from(`${JSON.stringify(index, null, 2)}\n`),
@@ -392,6 +431,7 @@ function historicalPublicationFixture(options = {}) {
 
 function publicationFixture(publicationRoot, {
   indexBytes = readFileSync(join(publicationRoot, "index.json")), mutateIndex, corruptArchive = false,
+  connectorOrigin, overrides = {},
 } = {}) {
   const index = JSON.parse(indexBytes.toString("utf8"));
   const plugin = { ...index.plugins[0] };
@@ -406,7 +446,10 @@ function publicationFixture(publicationRoot, {
     requested,
     fetchImpl: fixtureFetch({
       requested,
+      // A coherent deployment answers at the connector its published plugin names.
+      connectorOrigin: connectorOrigin ?? claudeSupportSyntheticTargetsOf(plugin.version).connectorOrigin,
       overrides: {
+        ...overrides,
         "/plugins": new Response('<!doctype html><div id="root"></div>', {
           headers: { "content-type": "text/html" },
         }),
@@ -430,7 +473,9 @@ function publicationFixture(publicationRoot, {
   };
 }
 
-function fixtureFetch({ requested = [], overrides = {} } = {}) {
+function fixtureFetch({
+  requested = [], overrides = {}, connectorOrigin = currentConnectorOrigin,
+} = {}) {
   return async (url, options) => {
     requested.push({
       url: url.href,
@@ -443,26 +488,30 @@ function fixtureFetch({ requested = [], overrides = {} } = {}) {
     if (override !== undefined) {
       return typeof override === "function" ? override() : override.clone();
     }
+    // The deployment serves one connector host; the other one is no alias.
+    if (url.origin !== "https://skillpilot.com" && url.origin !== connectorOrigin) {
+      return new Response("not found", { status: 404 });
+    }
     switch (url.pathname) {
       case "/plugins":
       case "/legal":
         return htmlResponse();
       case "/privacy":
-        return url.origin === "https://mcp-claude-v1.skillpilot.com"
+        return url.origin === connectorOrigin
           ? connectorPrivacyHtmlResponse()
           : htmlResponse();
       case "/actuator/health/readiness":
         return actuatorResponse({ status: "UP" });
       case "/.well-known/oauth-protected-resource/mcp":
-        return jsonResponse(validProtectedResourceMetadata());
+        return jsonResponse(validProtectedResourceMetadata(connectorOrigin));
       case "/.well-known/oauth-authorization-server":
-        return jsonResponse(validAuthorizationMetadata());
+        return jsonResponse(validAuthorizationMetadata(connectorOrigin));
       case "/mcp":
         return new Response("", {
           status: 401,
           headers: {
             "www-authenticate":
-              'Bearer resource_metadata="https://mcp-claude-v1.skillpilot.com/.well-known/oauth-protected-resource/mcp"',
+              `Bearer resource_metadata="${connectorOrigin}/.well-known/oauth-protected-resource/mcp"`,
           },
         });
       default:
@@ -509,24 +558,23 @@ function actuatorResponse(body) {
   });
 }
 
-function validProtectedResourceMetadata() {
+function validProtectedResourceMetadata(origin = currentConnectorOrigin) {
   return {
     bearer_methods_supported: ["header"],
-    authorization_servers: ["https://mcp-claude-v1.skillpilot.com"],
-    resource: "https://mcp-claude-v1.skillpilot.com/mcp",
+    authorization_servers: [origin],
+    resource: `${origin}/mcp`,
     scopes_supported: ["skillpilot.read", "skillpilot.write"],
     resource_documentation:
       "https://enpasos.github.io/skillpilot/deploy/claude-connector-v1-user-guide/",
   };
 }
 
-function validAuthorizationMetadata() {
+function validAuthorizationMetadata(origin = currentConnectorOrigin) {
   return {
-    issuer: "https://mcp-claude-v1.skillpilot.com",
-    authorization_endpoint:
-      "https://mcp-claude-v1.skillpilot.com/oauth2/authorize",
-    token_endpoint: "https://mcp-claude-v1.skillpilot.com/oauth2/token",
-    revocation_endpoint: "https://mcp-claude-v1.skillpilot.com/oauth2/revoke",
+    issuer: origin,
+    authorization_endpoint: `${origin}/oauth2/authorize`,
+    token_endpoint: `${origin}/oauth2/token`,
+    revocation_endpoint: `${origin}/oauth2/revoke`,
     scopes_supported: ["skillpilot.read", "skillpilot.write", "offline_access"],
     response_types_supported: ["code"],
     grant_types_supported: ["authorization_code", "refresh_token"],

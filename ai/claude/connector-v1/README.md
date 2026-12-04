@@ -24,7 +24,7 @@ Directory claim until that client has its own recorded acceptance run.
 ## Stable decisions
 
 - Remote MCP endpoint:
-  `https://mcp-claude-v1.skillpilot.com/mcp`
+  `https://mcp-claude.skillpilot.com/mcp`
 - Transport: Streamable HTTP
 - Authentication: OAuth 2.0 with Client ID Metadata Documents and PKCE S256
 - OAuth is the long-lived technical connector transport. `offline_access` may
@@ -52,7 +52,7 @@ Directory claim until that client has its own recorded acceptance run.
   prerequisite for the plugin; Anthropic recommends submitting the connector
   first, then the plugin bundle, and pairing both listings.
 - The plugin and published Directory entry may coexist when both reference
-  `https://mcp-claude-v1.skillpilot.com/mcp`; Claude exposes one SkillPilot tool
+  `https://mcp-claude.skillpilot.com/mcp`; Claude exposes one SkillPilot tool
   set for that shared server. Do not add a separate manual custom SkillPilot
   connector with the same URL when either route already supplies it.
 - SkillPilot's Claude integration targets adults aged 18 or older. The plugin
@@ -60,7 +60,7 @@ Directory claim until that client has its own recorded acceptance run.
 - Public documentation:
   `https://enpasos.github.io/skillpilot/deploy/claude-connector-v1-user-guide/`
 - Connector privacy policy:
-  `https://mcp-claude-v1.skillpilot.com/privacy`
+  `https://mcp-claude.skillpilot.com/privacy`
 - Candidate permanent Directory slug: `skillpilot`
 - MCP Apps: two dedicated, content-addressed resources for approved goal
   visualization and private normal flashcard practice; no `ui/open-link`
@@ -167,9 +167,12 @@ documented procedure for a major version. The permanent slug is independent of
 that tool surface.
 
 Claude has one endpoint (Product Owner, 3 December 2026):
-`https://mcp-claude.skillpilot.com/mcp`. The connector moves there in one
-cutover before the submission; until then production serves
-`mcp-claude-v1.skillpilot.com`. No second endpoint and no listing per version
+`https://mcp-claude.skillpilot.com/mcp`. The connector moves there from
+`mcp-claude-v1.skillpilot.com` in one cutover before the submission: the
+deployment of the first state that names the permanent endpoint is the cutover,
+and from then on the earlier host answers 404. `release/lifecycle.json` says
+`prepared` while that deployment is not recorded and `done` once it was
+observed on production. No second endpoint and no listing per version
 is created. Before submission the candidate remains mutable within the
 Product Owner's recorded Claude-only unfreeze, and there is no submission
 freeze (Product Owner, 28 November 2026). This compatibility policy holds,

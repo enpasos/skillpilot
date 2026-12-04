@@ -39,10 +39,10 @@ TRUSTED_COMMAND_PATHS = {
     "systemctl": Path("/usr/bin/systemctl"),
 }
 MAX_TRUSTED_COMMAND_SYMLINKS = 8
-CLAUDE_V1_ORIGIN = "mcp-claude-v1.skillpilot.com"
-CONTAINMENT_CONFIG_PATH = Path("/etc/nginx/skillpilot-claude-connector-v1.conf")
+CLAUDE_V1_ORIGIN = "mcp-claude.skillpilot.com"
+CONTAINMENT_CONFIG_PATH = Path("/etc/nginx/skillpilot-claude-endpoint.conf")
 CONTAINMENT_CONFIG_SHA256 = (
-    "23a9302fa24132a69c9bf3b134f0a4e9079541a2871eeed69a4a68117042020e"
+    "6c0de6dc7cb12a1251591ef5da5d3daa1337960cbcee3b65e8855a38e1151df2"
 )
 CONTAINMENT_HEADER_NAME = "X-SkillPilot-Claude-V1-Containment"
 CONTAINMENT_MARKER = "SP-CLAUDE-V1-CONTAINED-1"
