@@ -153,6 +153,11 @@ class ClaudeV1DeclaredUnitIntegrationTest {
         assertBox(parentCheck, 1, 1);
         passRecall(parentCheck, parentScope, PARENT_CARD);
         assertBox(context(), 0, 0);
+        // No assessment and no deck covers the unrelated goal of the unit, so it must be passed itself (Product Owner,
+        // 3 December 2026); the coach offers it, and only its own pass completes the unit.
+        JsonNode unrelatedOpen = context();
+        assertThat(unrelatedOpen.path("levelCompletion").path("complete").asBoolean()).isFalse();
+        complete(activatePublished(unrelatedOpen, EXCLUDED_GOAL));
         assertThat(context().path("levelCompletion").path("complete").asBoolean()).isTrue();
     }
 
@@ -168,6 +173,13 @@ class ClaudeV1DeclaredUnitIntegrationTest {
         JsonNode parentBoundary = context();
         markKnown(parentBoundary, openPractice(parentBoundary, PARENT_CARD));
         assertBox(context(), 0, 1);
+        // The unrelated goal of the unit is a regular target that nothing covers (Product Owner, 3 December 2026): the
+        // learner asks for it and learns it, so the deck stays the next eligible goal after the child goal.
+        JsonNode beforeUnrelated = context();
+        if (!EXCLUDED_GOAL.equals(activeId(beforeUnrelated))) {
+            write(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, beforeUnrelated, Map.of("goalId", EXCLUDED_GOAL, "redirect", true));
+        }
+        complete(activatePublished(context(), EXCLUDED_GOAL));
 
         // The entire course includes the deck as the next eligible goal after the child goal.
         focus("Synthetic course");
