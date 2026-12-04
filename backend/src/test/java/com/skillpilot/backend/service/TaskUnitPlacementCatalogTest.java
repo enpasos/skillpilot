@@ -99,6 +99,13 @@ class TaskUnitPlacementCatalogTest {
         assertThat(result.placements()).filteredOn(placement -> placement.taskId().startsWith("c6e2942d"))
                 .singleElement().isEqualTo(new TaskUnitPlacement.Placement("c6e2942d-1ff4-5e86-a52a-4ca4c8568291",
                         "physics-he-ephase-cross-topic-assessments", TaskUnitPlacement.Outcome.CLOSES_UNIT_ABOVE, "physics-e-phase"));
+        // Magnetic flux density is taught in Q1 and the application of induction in Q2.
+        // Their shared Q2 exercise therefore closes the upper stage at its original place.
+        String inductionApplication = "dbe230d5-31e1-5fca-8e11-2226821952ff";
+        assertThat(result.placements()).filteredOn(p -> p.taskId().equals(inductionApplication))
+                .singleElement().isEqualTo(new TaskUnitPlacement.Placement(inductionApplication,
+                        "he-physics-topic-9dd7c596-a751-523c-acba-916f73e900a5",
+                        TaskUnitPlacement.Outcome.CLOSES_UNIT_ABOVE, "physics-sekii-gk"));
         // The exercises of Q2 to Q4 move into their topic units where they examine one topic, and stay (closing the
         // stage section) where they examine several.
         Map<String, String> exercises = Map.of("he-physics-topic-9dd7c596-a751-523c-acba-916f73e900a5", "physics-q2",
@@ -111,7 +118,8 @@ class TaskUnitPlacementCatalogTest {
             assertThat(tasks).allSatisfy(placement -> assertThat(placement.outcome()).isIn(TaskUnitPlacement.Outcome.MOVES,
                     TaskUnitPlacement.Outcome.CLOSES_UNIT_ABOVE, TaskUnitPlacement.Outcome.STAYS_NO_EXAMINED_GOAL));
             assertThat(tasks).filteredOn(placement -> placement.outcome() == TaskUnitPlacement.Outcome.CLOSES_UNIT_ABOVE)
-                    .allSatisfy(placement -> assertThat(placement.unit()).isEqualTo(stage));
+                    .allSatisfy(placement -> assertThat(placement.unit()).isEqualTo(
+                            placement.taskId().equals(inductionApplication) ? "physics-sekii-gk" : stage));
         });
         // The learner's tree holds every moved task at the end of its unit, and every section it held before (decision
         // R1): the four task groups the rule empties stay as sections without a task; what they keep is no target of
