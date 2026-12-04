@@ -418,8 +418,9 @@ class ClaudeV1ChildUnitNavigationIntegrationTest {
      * every step, each with {@code set_skillpilot_focus} as offered, and no other unit is (no unit lost, the passed one
      * not offered). A learner who has chosen no focus reads the overview root, which holds exactly the subject root's
      * targets and stands for it: the root's child units are offered there. From every unit the root and the nearest
-     * ancestor that adds an open target are offered (no dead end). A unit with exactly the targets of a reached unit
-     * only wraps them and counts as reached with it.
+     * ancestor that adds an open target are offered (no dead end), and from a deepest unit reached the learner returns to
+     * the root by accepting offered broader options only. A unit with exactly the targets of a reached unit only wraps
+     * them and counts as reached with it.
      */
     @ParameterizedTest(name = "{0}")
     @MethodSource("reachScopes")
@@ -497,6 +498,23 @@ class ClaudeV1ChildUnitNavigationIntegrationTest {
         assertThat(enteredFrom.keySet()).as("reached units of %s", scope).allSatisfy(id -> assertThat(open).contains(id));
         if (passed != null) assertThat(enteredFrom).as("the passed unit").doesNotContainKey(passed);
 
+        // The way back: from a deepest unit reached, the learner returns to the root by accepting offered broader
+        // options only (the write refuses a unit that was not offered), each time the nearest ancestor offered.
+        String deepest = enteredFrom.keySet().stream()
+                .max(java.util.Comparator.comparingInt(id -> treeAncestors(parents, id).size())).orElseThrow();
+        List<String> wayBack = new ArrayList<>(List.of(deepest));
+        learnerService.setPlannedGoals(learnerId, Set.of(deepest));
+        for (String at = deepest; !at.equals(root); ) {
+            JsonNode navigation = read(ClaudeV1Contract.TOOL_GET_NAVIGATION_OPTIONS, Map.of());
+            List<List<String>> offered = offered(navigation);
+            String next = treeAncestors(parents, at).stream().filter(id -> offered.contains(List.of(id))).findFirst().orElse(null);
+            assertThat(next).as("a broader option offered at %s on the way back %s; offered %s", at, wayBack, offered).isNotNull();
+            write(ClaudeV1Contract.TOOL_SET_FOCUS, navigation, Map.of("goalIds", List.of(next)));
+            assertThat(focusIds()).as("focus after going back to %s", next).containsExactly(next);
+            wayBack.add(next);
+            at = next;
+        }
+
         // Report only (the write is unchanged): does the focus write accept a unit that is not offered at this step?
         String deeper = units.stream().filter(id -> open.contains(id) && parents.get(id) != null && !root.equals(parents.get(id))
                 && !rootChildren.contains(id)).findFirst().orElse(null);
@@ -510,7 +528,8 @@ class ClaudeV1ChildUnitNavigationIntegrationTest {
         System.out.println("CatalogReach: " + scope + ": " + units.size() + " units, " + open.size() + " open, " + enteredFrom.size()
                 + " reached one level per step, " + wrappers.size() + " only wrapping a reached unit, passed "
                 + passed + ", longest list " + longest + ", root without a focus " + start.size()
-                + " options; write of a unit not offered from the root: " + unofferedWrite);
+                + " options, way back from a deepest unit in " + (wayBack.size() - 1) + " steps (depth "
+                + treeAncestors(parents, deepest).size() + "); write of a unit not offered from the root: " + unofferedWrite);
     }
 
     /**
@@ -568,6 +587,13 @@ class ClaudeV1ChildUnitNavigationIntegrationTest {
             if (unitAtoms(declared, child).equals(atoms)) result.addAll(childUnits(trees, declared, child));
             else result.add(child);
         }
+        return result;
+    }
+
+    /** The clusters above a node in the learner's catalog tree, the nearest first. */
+    private static List<String> treeAncestors(Map<String, String> parents, String id) {
+        List<String> result = new ArrayList<>();
+        for (String at = parents.get(id); at != null && !result.contains(at); at = parents.get(at)) result.add(at);
         return result;
     }
 
