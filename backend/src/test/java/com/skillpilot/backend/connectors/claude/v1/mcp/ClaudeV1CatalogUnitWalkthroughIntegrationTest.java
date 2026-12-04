@@ -125,7 +125,8 @@ class ClaudeV1CatalogUnitWalkthroughIntegrationTest {
                         "53462f11-c368-51df-bb68-c36a83d761b1", null),
                 new Walk("Deutsch Bremen SekII, the subject root", GERMAN, "DE-HB", "SekII",
                         "a9154942-479f-54e7-9f65-7312be75686d", "eff86a92-e048-5494-b561-6ecdda1fbf67"),
-                // A subject without exams and decks whose root is its only cluster: its opening and six regular targets.
+                // A subject without exams and decks whose root is its only cluster: its opening and six regular targets,
+                // learned without a focus, since the overview the learner reads without one stands for the root.
                 new Walk("Italienisch Bayern SekII, the subject root", ITALIAN, "DE-BY", "SekII",
                         "cb32eb5a-9a4b-5dd5-80be-73d8fbda172c", "7c89bfc4-b001-59c1-9a19-9c9e4a83fd21"));
         String only = System.getenv().getOrDefault("SKILLPILOT_CATALOG_WALK_ONLY", ".*");
@@ -184,6 +185,9 @@ class ClaudeV1CatalogUnitWalkthroughIntegrationTest {
         // The published navigation options name the unit by its cluster's goal ID; the coach reaches it one level per
         // step (4 December 2026) and focuses it with them.
         JsonNode navigation = descendTo(walk.unit(), invoke(projection, "catalogTrees"));
+        // Where the subject's root is its only unit, the learner without a focus already reads it (no focus is written).
+        List<String> unitFocus = navigation == null ? List.of() : List.of(walk.unit());
+        if (navigation == null) navigation = read(ClaudeV1Contract.TOOL_GET_NAVIGATION_OPTIONS, Map.of());
         JsonNode option = null;
         List<String> offered = new ArrayList<>();
         for (JsonNode candidate : navigation.path("navigationOptions")) {
@@ -191,9 +195,11 @@ class ClaudeV1CatalogUnitWalkthroughIntegrationTest {
             offered.addAll(goalIds);
             if (goalIds.equals(List.of(walk.unit()))) option = candidate;
         }
-        assertThat(option).as("the navigation options of %s reach the unit; offered %s", walk, offered).isNotNull();
-        write(ClaudeV1Contract.TOOL_SET_FOCUS, navigation, Map.of("goalIds", List.of(walk.unit())));
-        assertThat(focusIds()).containsExactly(walk.unit());
+        if (!unitFocus.isEmpty()) {
+            assertThat(option).as("the navigation options of %s reach the unit; offered %s", walk, offered).isNotNull();
+            write(ClaudeV1Contract.TOOL_SET_FOCUS, navigation, Map.of("goalIds", List.of(walk.unit())));
+        }
+        assertThat(focusIds()).containsExactlyElementsOf(unitFocus);
 
         // Product Owner, 3 December 2026: a regular target that no exam and no deck covers must be passed itself. The
         // atoms of a catalog unit are regular targets, so none of them is waived for a learner who arrives at the unit
@@ -250,7 +256,17 @@ class ClaudeV1CatalogUnitWalkthroughIntegrationTest {
         }
         assertThat(learned).as("every goal of %s is learned once, in chat", walk).doesNotHaveDuplicates()
                 .containsExactlyInAnyOrderElementsOf(placed);
-        assertThat(focusIds()).as("the focus stays the cluster's goal ID").containsExactly(walk.unit());
+        if (unitFocus.isEmpty()) {
+            // Without a chosen focus the backend keeps the overview root as the learner's focus; it holds exactly the
+            // targets of the subject's root and stands for it.
+            Object service = AopTestUtils.getUltimateTargetObject(learnerService);
+            Object current = projection();
+            Set<String> rootTargets = ReflectionTestUtils.invokeMethod(service, "projectedAtomicTargetIds", List.of(walk.unit()), current);
+            Set<String> focusTargets = ReflectionTestUtils.invokeMethod(service, "projectedAtomicTargetIds", focusIds(), current);
+            if (!focusIds().isEmpty()) assertThat(focusTargets).as("the focus %s stands for %s", focusIds(), walk).isEqualTo(rootTargets);
+        } else {
+            assertThat(focusIds()).as("the focus stays the cluster's goal ID").containsExactlyElementsOf(unitFocus);
+        }
         if (walk.opening() != null) {
             // The ordinary orientation rule offers the unit's opening first to a learner who starts there.
             assertThat(learned.getFirst()).isEqualTo(walk.opening());
@@ -303,8 +319,10 @@ class ClaudeV1CatalogUnitWalkthroughIntegrationTest {
      * The navigation that offers the unit, reached in chat one level per step (4 December 2026): while the unit is not
      * offered, the coach focuses the offered cluster of the catalog tree that holds it. The subject root is not offered
      * where the focus already holds exactly its targets (a learner who has chosen no focus); it is offered from each of
-     * its child units, so the coach first steps into the first child offered.
+     * its child units, so the coach first steps into the first child offered. Null where the root is the subject's only
+     * unit and the learner without a focus already reads it.
      */
+    @SuppressWarnings("unchecked")
     private JsonNode descendTo(String unit, Object trees) throws Exception {
         List<String> trail = new ArrayList<>();
         for (int step = 0; step < 12; step++) {
@@ -320,6 +338,15 @@ class ClaudeV1CatalogUnitWalkthroughIntegrationTest {
                 if (child == null) child = goalIds.getFirst();
             }
             String next = towards != null ? towards : child;
+            // A subject whose root is its only unit (Italian in Bavaria): a learner who has chosen no focus reads the
+            // overview root, which holds exactly the root's targets and stands for it, so the root is not offered and no
+            // step leads there (pull request #356). The walk learns the unit without a focus.
+            if (next == null && step == 0 && focusIds().isEmpty()
+                    && !((Map<String, String>) ReflectionTestUtils.invokeMethod(trees, "parents")).containsKey(unit)
+                    && ((Set<String>) ReflectionTestUtils.invokeMethod(trees, "descendants", unit)).stream()
+                            .noneMatch(id -> Boolean.TRUE.equals(ReflectionTestUtils.invokeMethod(trees, "cluster", id)))) {
+                return null;
+            }
             assertThat(next).as("a step towards %s after %s", unit, trail).isNotNull();
             trail.add(next);
             write(ClaudeV1Contract.TOOL_SET_FOCUS, navigation, Map.of("goalIds", List.of(next)));

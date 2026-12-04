@@ -6,6 +6,7 @@ import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.skillpilot.backend.api.FrontierGoal;
 import com.skillpilot.backend.api.UnifiedLearnerStateResponse;
+import com.skillpilot.backend.completion.CompletionProfileCompiler;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1Contract;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1TestProperties;
 import com.skillpilot.backend.connectors.claude.v1.session.ClaudeV1LearningSessionService;
@@ -20,6 +21,7 @@ import com.skillpilot.backend.landscape.LearningGoal;
 import com.skillpilot.backend.service.LearnerService;
 import io.modelcontextprotocol.common.McpTransportContext;
 import io.modelcontextprotocol.spec.McpSchema;
+import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.HashSet;
 import java.util.LinkedHashSet;
@@ -42,6 +44,7 @@ import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.util.AopTestUtils;
 import org.springframework.test.util.ReflectionTestUtils;
+import org.springframework.web.server.ResponseStatusException;
 
 /**
  * No dead end in a strict focus. Hessian Mathematics, Sek I G9, strict mode, AutoPilot off, no plan: the ordinary focus
@@ -70,6 +73,9 @@ class ClaudeV1StrictFocusIntegrationTest {
     /** Mathematics catalog: a cluster with five places, and its first catalog parent, which rule 2 leaves without a goal. */
     private static final String PROPORTIONAL_CLUSTER = "2d055630-0655-4b23-ad2b-972fbb0d05cd";
     private static final String FUNCTION_BASICS = "5c6b7342-0f67-4b4c-894d-fd83a6df64b3";
+    /** Hesse's Sek I G9 view of Mathematics, which the learner of the view tests gets. */
+    private static final String SEKI_G9_VIEW = "de-he-gym-seki-math-g9";
+    private static final Path SEKI_G9_FILE = Path.of("../curricula/DE/Gymnasium/composition-views/mathematik/de-he-seki-g9.view.json");
 
     @Autowired ClaudeV1McpContractAdapter adapter;
     @Autowired ClaudeV1LearningSessionService sessions;
@@ -116,7 +122,9 @@ class ClaudeV1StrictFocusIntegrationTest {
             assertThat(offered).as("after the broader foci %s", path).isNotEmpty();
             List<String> broader = offered.getFirst().selectionGoalIds();
             assertThat(published()).as("the first broader choice is a published navigation option").contains(broader);
-            write(ClaudeV1Contract.TOOL_SET_FOCUS, context, Map.of("goalIds", broader));
+            assertEveryChoiceIsABroaderOptionTheWriteAccepts(offered.stream().map(FrontierGoal::selectionGoalIds).toList(),
+                    focus(), projection(learner));
+            write(ClaudeV1Contract.TOOL_SET_FOCUS, context(), Map.of("goalIds", broader));
             path.add(String.join(",", broader));
             context = context();
         }
@@ -132,7 +140,10 @@ class ClaudeV1StrictFocusIntegrationTest {
      * "Funktionsgrundlagen", is left without a goal by rule 2, and the learner's placed tree keeps the cluster under
      * another parent. Everything the cluster requires outside it is passed except one regular target, and every goal of
      * the cluster that does not wait for it is passed. The first broader choice is then the nearest cluster above in the
-     * placed tree, never the dropped catalog parent, and no emptied cluster is offered.
+     * placed tree, never the dropped catalog parent, and no emptied cluster is offered. With the child units of the
+     * focus in the navigation (pull request #356): every broader choice is a published option the focus write accepts and
+     * none is a child unit, and once the learner has passed what waited outside, the learner goes back down to the
+     * cluster through the child units offered at each step, where its goals are then on offer.
      */
     @Test
     @SuppressWarnings("unchecked")
@@ -155,25 +166,10 @@ class ClaudeV1StrictFocusIntegrationTest {
 
         // One open regular target outside the cluster that a goal of the cluster requires; everything else it requires
         // outside is passed, and so is every goal of the cluster that does not wait for it.
-        Set<String> targets = invoke(projection, "targetGoalIds");
-        Set<String> preparations = invoke(projection, "prerequisiteOnlyGoalIds");
-        Map<String, Set<String>> outside = new LinkedHashMap<>();
-        for (String atom : atoms) outside.put(atom, prerequisitesOutside(atom, atoms, structural));
-        String waiting = atoms.stream().sorted().filter(atom -> outside.get(atom).stream()
-                .anyMatch(id -> targets.contains(id) && !preparations.contains(id))).findFirst().orElseThrow();
-        String open = outside.get(waiting).stream().sorted().filter(id -> targets.contains(id) && !preparations.contains(id))
-                .findFirst().orElseThrow();
-        Set<String> passed = new TreeSet<>();
-        outside.values().forEach(passed::addAll);
-        passed.removeIf(id -> id.equals(open) || prerequisitesOutside(id, Set.of(), structural).contains(open));
-        Set<String> blocked = new TreeSet<>();
-        for (String atom : atoms) {
-            if (atom.equals(open) || prerequisitesOutside(atom, Set.of(), structural).contains(open)) blocked.add(atom);
-            else passed.add(atom);
-        }
-        List<Mastery> credited = new ArrayList<>();
-        for (String id : passed) if (structural.get(id) != null && !"cluster".equals(structural.get(id).getType())) credited.add(new Mastery(learner, id, 1.0));
-        masteries.saveAllAndFlush(credited);
+        Waiting waiting = waiting(atoms, projection);
+        assertThat(waiting).as("a goal of the cluster waits for a regular target outside it").isNotNull();
+        String open = waiting.open();
+        List<Mastery> credited = credit(learner, waiting.passed(), structural);
         plannedGoals.saveAndFlush(new PlannedGoal(learner, PROPORTIONAL_CLUSTER));
         Set<String> waived = ReflectionTestUtils.invokeMethod(target(), "automaticFrontierWaivers", learner, projection,
                 learnerService.getMastery(learnerId));
@@ -181,10 +177,10 @@ class ClaudeV1StrictFocusIntegrationTest {
         newChat();
 
         JsonNode context = context();
-        System.out.println("StrictFocus catalog: cluster " + PROPORTIONAL_CLUSTER + " of " + atoms.size() + " atoms, " + blocked.size()
-                + " waiting for " + open + " " + structural.get(open).getTitle() + ", placed tree above " + above
-                + ", passed " + credited.size() + ", frontier " + frontierIds(context) + ", required action "
-                + context.path("stateMachine").path("requiredAction").asText());
+        System.out.println("StrictFocus catalog: cluster " + PROPORTIONAL_CLUSTER + " of " + atoms.size() + " atoms, "
+                + waiting.blocked().size() + " waiting for " + open + " " + structural.get(open).getTitle()
+                + ", placed tree above " + above + ", passed " + credited.size() + ", frontier " + frontierIds(context)
+                + ", required action " + context.path("stateMachine").path("requiredAction").asText());
         assertThat(frontierIds(context)).as("the strict focus has nothing to start").isEmpty();
         assertThat(context.path("stateMachine").path("requiredAction").asText()).isEqualTo("setScope");
         UnifiedLearnerStateResponse cockpit = learnerService.getLearnerState(learnerId);
@@ -211,7 +207,8 @@ class ClaudeV1StrictFocusIntegrationTest {
             assertOnlyUnitsOffered(offered, published, structural, declared);
             List<String> broader = offered.getFirst();
             assertThat(broader).as("the next broader choice after %s", path).containsExactly(above.get(path.size()));
-            write(ClaudeV1Contract.TOOL_SET_FOCUS, context, Map.of("goalIds", broader));
+            assertEveryChoiceIsABroaderOptionTheWriteAccepts(offered, focus(), projection);
+            write(ClaudeV1Contract.TOOL_SET_FOCUS, context(), Map.of("goalIds", broader));
             assertThat(plannedGoals.findByLearner_SkillpilotId(learnerId)).extracting(PlannedGoal::getGoalId)
                     .containsExactlyElementsOf(broader);
             path.add(String.join(",", broader));
@@ -221,6 +218,83 @@ class ClaudeV1StrictFocusIntegrationTest {
         assertThat(frontierIds(context)).as("the open target outside the cluster").contains(open);
         assertThat(learnerService.getLearnerState(learnerId).goals().scope_completed()).isFalse();
         assertThat(masteries.findByLearner_SkillpilotId(learnerId)).hasSize(credited.size());
+
+        // Back down: the learner passes what waited outside and returns to the cluster through the offered child units.
+        List<String> back = returnToTheUnit(learner, waiting, structural, List.of(PROPORTIONAL_CLUSTER), projection);
+        assertThat(back).as("the way back down the clusters of the placed tree").containsExactlyElementsOf(
+                wayBack(path, PROPORTIONAL_CLUSTER));
+        System.out.println("StrictFocus catalog: back down through " + back + ", then frontier " + frontierIds(context()));
+    }
+
+    /**
+     * The view counterpart: a strict focus on a section of Hesse's Sek I G9 view of Mathematics, the first section of
+     * grade 7 in the view's order whose goals wait for an open regular target outside it (sections with a card deck left
+     * out). The coach is led to the broader focus; every broader choice is a published option the focus write accepts and
+     * none is a child unit of the focus (pull request #356). Once the learner has passed what waited outside, the learner
+     * goes back down to the section through the child units offered at each step, where its goals are then on offer.
+     */
+    @Test
+    void aStrictFocusOnAViewSectionWidensAndTheLearnerReturnsThroughTheChildUnits() throws Exception {
+        Learner learner = createLearner();
+        Object projection = projection(learner);
+        Set<String> views = invoke(projection, "compositionViewIds");
+        assertThat(views).as("the learner's view").contains(SEKI_G9_VIEW);
+        Map<String, LearningGoal> structural = invoke(projection, "structuralGoals");
+        String section = null;
+        Waiting waiting = null;
+        for (String node : childSections(SEKI_G9_FILE, "j7-g9")) {
+            String candidate = "composition:" + SEKI_G9_VIEW + ":structure:" + node;
+            Set<String> goals;
+            try {
+                goals = new TreeSet<>(learnerService.resolveLearningPlanGoalIds(learnerId, MATHEMATICS, List.of(candidate)));
+            } catch (ResponseStatusException noMathematicsSection) {
+                continue; // a section that holds only goals of another subject (Physics' needed content)
+            }
+            if (goals.isEmpty() || goals.stream().anyMatch(id -> structural.get(id) != null
+                    && CompletionProfileCompiler.isMemory(structural.get(id)))) continue;
+            waiting = waiting(goals, projection);
+            if (waiting != null) {
+                section = candidate;
+                break;
+            }
+        }
+        assertThat(section).as("a section of grade 7 whose goals wait for a regular target outside it").isNotNull();
+        String open = waiting.open();
+        List<Mastery> credited = credit(learner, waiting.passed(), structural);
+        learnerService.setPlannedGoals(learnerId, Set.of(section));
+        newChat();
+
+        JsonNode context = context();
+        System.out.println("StrictFocus view: section " + section + ", " + waiting.blocked().size() + " goals waiting for "
+                + open + " " + structural.get(open).getTitle() + ", passed " + credited.size() + ", frontier "
+                + frontierIds(context) + ", required action " + context.path("stateMachine").path("requiredAction").asText());
+        assertThat(frontierIds(context)).as("the strict focus has nothing to start").isEmpty();
+        assertThat(context.path("stateMachine").path("requiredAction").asText()).isEqualTo("setScope");
+        assertThat(learnerService.getLearnerState(learnerId).goals().scope_completed()).as("the focus stays incomplete").isFalse();
+
+        // The coach takes the first broader choice, round by round, until a goal is on offer.
+        List<String> path = new ArrayList<>();
+        while (frontierIds(context).isEmpty()) {
+            assertThat(path).as("broader foci chosen").hasSizeLessThan(8);
+            assertThat(context.path("stateMachine").path("requiredAction").asText()).as("after %s", path).isEqualTo("setScope");
+            List<List<String>> offered = learnerService.getLearnerState(learnerId).stateMachine().goalOptions().stream()
+                    .map(FrontierGoal::selectionGoalIds).toList();
+            assertThat(offered).as("broader choices after %s", path).isNotEmpty();
+            assertEveryChoiceIsABroaderOptionTheWriteAccepts(offered, focus(), projection);
+            List<String> broader = offered.getFirst();
+            write(ClaudeV1Contract.TOOL_SET_FOCUS, context(), Map.of("goalIds", broader));
+            path.add(String.join(",", broader));
+            context = context();
+        }
+        System.out.println("StrictFocus view: chosen " + path + ", then frontier " + frontierIds(context).size()
+                + " goals, the open target among them: " + frontierIds(context).contains(open));
+        assertThat(learnerService.getLearnerState(learnerId).goals().scope_completed()).isFalse();
+        assertThat(masteries.findByLearner_SkillpilotId(learnerId)).hasSize(credited.size());
+
+        // Back down: the learner passes what waited outside and returns to the section through the offered child units.
+        List<String> back = returnToTheUnit(learner, waiting, structural, List.of(section), projection);
+        assertThat(back).as("the way back down to %s", section).isNotEmpty().last().isEqualTo(section);
+        System.out.println("StrictFocus view: back down through " + back + ", then frontier " + frontierIds(context()));
     }
 
     /** Every cluster a broader choice or a published navigation option names is a unit, never an emptied cluster. */
@@ -233,6 +307,154 @@ class ClaudeV1StrictFocusIntegrationTest {
         assertThat(clusters).as("offered clusters").isNotEmpty().doesNotContain(FUNCTION_BASICS)
                 .allSatisfy(id -> assertThat((Object) ReflectionTestUtils.invokeMethod(declared, "focus", id))
                         .as("the offered cluster %s is a unit, not an emptied cluster", id).isNotNull());
+    }
+
+    /**
+     * Every choice of the widening (setScope) is a published navigation option that holds the focus and adds targets to
+     * it, so no child unit of the focus, which the navigation publishes since pull request #356, is among the choices; and
+     * the focus write accepts each choice as offered at this step. The focus is set back after each write.
+     */
+    private void assertEveryChoiceIsABroaderOptionTheWriteAccepts(List<List<String>> choices, List<String> focus,
+            Object projection) throws Exception {
+        Set<String> focusAtoms = targetAtoms(focus, projection);
+        List<List<String>> published = published();
+        List<List<String>> children = published.stream().filter(option -> {
+            Set<String> atoms = targetAtoms(option, projection);
+            return !atoms.isEmpty() && focusAtoms.containsAll(atoms) && !atoms.equals(focusAtoms);
+        }).toList();
+        for (List<String> choice : choices) {
+            assertThat(published).as("the widening choice %s is a published navigation option", choice).contains(choice);
+            Set<String> atoms = targetAtoms(choice, projection);
+            assertThat(atoms).as("the widening choice %s holds the focus %s", choice, focus).containsAll(focusAtoms);
+            assertThat(atoms).as("the widening choice %s adds targets to the focus %s", choice, focus)
+                    .hasSizeGreaterThan(focusAtoms.size());
+        }
+        assertThat(choices.stream().filter(children::contains).toList()).as("child units of %s among the widening choices", focus)
+                .isEmpty();
+        for (List<String> choice : choices) {
+            learnerService.setPlannedGoals(learnerId, new LinkedHashSet<>(focus));
+            JsonNode navigation = read(ClaudeV1Contract.TOOL_GET_NAVIGATION_OPTIONS, Map.of());
+            write(ClaudeV1Contract.TOOL_SET_FOCUS, navigation, Map.of("goalIds", choice));
+            assertThat(focus()).as("the focus write accepts the widening choice %s", choice).containsExactlyInAnyOrderElementsOf(choice);
+        }
+        learnerService.setPlannedGoals(learnerId, new LinkedHashSet<>(focus));
+        System.out.println("StrictFocus choices: focus " + focus + ", " + choices.size() + " broader choices published and"
+                + " accepted, " + children.size() + " child units published, none of them a choice");
+    }
+
+    /**
+     * The learner passes what waited outside the unit (the open target and what depends on it) and goes back down to the
+     * unit from the broader focus, one offered child unit per step (pull request #356), each with the focus write on a
+     * published option. Back in the unit, its goals are on offer. Returns the foci chosen on the way down.
+     */
+    private List<String> returnToTheUnit(Learner learner, Waiting waiting, Map<String, LearningGoal> structural,
+            List<String> unit, Object projection) throws Exception {
+        Set<String> rest = new TreeSet<>(waiting.outside());
+        rest.removeAll(waiting.passed());
+        credit(learner, rest, structural);
+        Set<String> unitAtoms = targetAtoms(unit, projection);
+        List<String> trail = new ArrayList<>();
+        while (!focus().equals(unit)) {
+            assertThat(trail).as("steps back down to %s", unit).hasSizeLessThan(12);
+            List<String> current = focus();
+            Set<String> currentAtoms = targetAtoms(current, projection);
+            JsonNode navigation = read(ClaudeV1Contract.TOOL_GET_NAVIGATION_OPTIONS, Map.of());
+            List<String> next = null;
+            for (JsonNode option : navigation.path("navigationOptions")) {
+                List<String> ids = new ArrayList<>();
+                option.path("goalIds").forEach(id -> ids.add(id.asText()));
+                Set<String> atoms = targetAtoms(ids, projection);
+                if (!atoms.containsAll(unitAtoms) || !currentAtoms.containsAll(atoms) || atoms.equals(currentAtoms)) continue;
+                if (ids.equals(unit)) {
+                    next = ids;
+                    break;
+                }
+                if (next == null) next = ids;
+            }
+            assertThat(next).as("a child unit towards %s offered at %s after %s", unit, current, trail).isNotNull();
+            write(ClaudeV1Contract.TOOL_SET_FOCUS, navigation, Map.of("goalIds", next));
+            trail.add(String.join(",", next));
+        }
+        List<String> frontier = frontierIds(context());
+        Set<String> goals = new HashSet<>(learnerService.resolveLearningPlanGoalIds(learnerId, MATHEMATICS, unit));
+        assertThat(frontier).as("the goals of %s on offer once the learner is back", unit).isNotEmpty()
+                .allSatisfy(id -> assertThat(goals).as("a frontier goal back in %s", unit).contains(id));
+        return trail;
+    }
+
+    /** The foci on the way back down from the last broader focus chosen: the earlier ones in reverse order, then the unit. */
+    private static List<String> wayBack(List<String> path, String unit) {
+        List<String> back = new ArrayList<>(path.subList(0, path.size() - 1).reversed());
+        back.add(unit);
+        return back;
+    }
+
+    /** Goals of a unit that wait for one open regular target outside it, and what is passed so that only they wait. */
+    private record Waiting(String open, Set<String> passed, Set<String> blocked, Set<String> outside) { }
+
+    /**
+     * The first goal of a unit, in ID order, that requires an open regular target outside the unit; that target; and the
+     * goals passed so that nothing else is missing: everything the unit requires outside it except the target and what
+     * depends on it, and every goal of the unit that does not wait for it. Null when no goal of the unit waits outside.
+     */
+    private static Waiting waiting(Set<String> atoms, Object projection) {
+        Map<String, LearningGoal> structural = invoke(projection, "structuralGoals");
+        Set<String> targets = invoke(projection, "targetGoalIds");
+        Set<String> preparations = invoke(projection, "prerequisiteOnlyGoalIds");
+        Map<String, Set<String>> outside = new LinkedHashMap<>();
+        for (String atom : atoms) outside.put(atom, prerequisitesOutside(atom, atoms, structural));
+        String waiting = atoms.stream().sorted().filter(atom -> outside.get(atom).stream()
+                .anyMatch(id -> targets.contains(id) && !preparations.contains(id))).findFirst().orElse(null);
+        if (waiting == null) return null;
+        String open = outside.get(waiting).stream().sorted().filter(id -> targets.contains(id) && !preparations.contains(id))
+                .findFirst().orElseThrow();
+        Set<String> all = new TreeSet<>();
+        outside.values().forEach(all::addAll);
+        Set<String> passed = new TreeSet<>(all);
+        passed.removeIf(id -> id.equals(open) || prerequisitesOutside(id, Set.of(), structural).contains(open));
+        Set<String> blocked = new TreeSet<>();
+        for (String atom : atoms) {
+            if (atom.equals(open) || prerequisitesOutside(atom, Set.of(), structural).contains(open)) blocked.add(atom);
+            else passed.add(atom);
+        }
+        return new Waiting(open, passed, blocked, all);
+    }
+
+    /** Stores a pass for every atomic goal of the set. */
+    private List<Mastery> credit(Learner learner, Set<String> ids, Map<String, LearningGoal> structural) {
+        List<Mastery> credited = new ArrayList<>();
+        for (String id : ids) {
+            if (structural.get(id) != null && !"cluster".equals(structural.get(id).getType())) credited.add(new Mastery(learner, id, 1.0));
+        }
+        masteries.saveAllAndFlush(credited);
+        return credited;
+    }
+
+    /** The regular targets of a focus, as the backend computes them for broader and child options. */
+    private Set<String> targetAtoms(List<String> focus, Object projection) {
+        return ReflectionTestUtils.invokeMethod(target(), "projectedAtomicTargetIds", List.copyOf(focus), projection);
+    }
+
+    private List<String> focus() {
+        return plannedGoals.findByLearner_SkillpilotId(learnerId).stream().map(PlannedGoal::getGoalId).toList();
+    }
+
+    /** The structure children of a section of an authored view, in document order. */
+    @SuppressWarnings("unchecked")
+    private List<String> childSections(Path viewFile, String node) throws Exception {
+        Map<String, Object> view = mapper.readValue(viewFile.toFile(), Map.class);
+        List<Map<String, Object>> pending = new ArrayList<>((List<Map<String, Object>>) view.get("rootNodes"));
+        while (!pending.isEmpty()) {
+            Map<String, Object> current = pending.removeFirst();
+            List<Map<String, Object>> children = current.get("children") instanceof List<?> list
+                    ? (List<Map<String, Object>>) list : List.of();
+            if ("structure".equals(current.get("kind")) && node.equals(current.get("id"))) {
+                return children.stream().filter(child -> "structure".equals(child.get("kind")))
+                        .map(child -> (String) child.get("id")).toList();
+            }
+            pending.addAll(children);
+        }
+        throw new AssertionError("no section " + node + " in " + viewFile);
     }
 
     /** The atomic goals a goal requires outside a set, transitively, a requirement on a cluster counting for its atoms. */
