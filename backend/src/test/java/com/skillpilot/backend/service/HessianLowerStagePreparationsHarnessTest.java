@@ -56,6 +56,11 @@ class HessianLowerStagePreparationsHarnessTest {
     private static final String ROOT = "a0e13c56-c25f-4742-9272-3a1a603ee52e";
     private static final String MATHEMATICS = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
     private static final String PERSONAL = "automatic:personal-curriculum";
+    /** The three digital-tool targets of the lower stage: "Digitale Werkzeuge korrekt einsetzen" and the two beside it. */
+    private static final List<String> TOOL_TARGETS = List.of("14af09c2-999f-52fa-8d42-1f2f6b23629b",
+            "56f9632d-37fe-5edf-a654-f53dbb373c91", "7ac32297-023c-5914-9109-6285e4ce5846");
+    /** "Werkzeugeinstellungen zielgerichtet setzen", which the tool targets require. */
+    private static final String TOOL_SETTINGS = "879f9c84-d6fb-58c3-b219-696e0070d67f";
 
     @Autowired LearnerService learnerService;
     @Autowired LearnerRepository learners;
@@ -167,6 +172,33 @@ class HessianLowerStagePreparationsHarnessTest {
                 queue.addAll(rule.directPrerequisites(id));
             }
         }
+        // Which uncovered targets reach an upper-stage preparation, and how many each reaches; the upper-stage preparations
+        // that only the digital-tool targets reach; and, as a check, the covered targets that reach one.
+        Map<String, Integer> reachCount = new HashMap<>();
+        Set<String> coveredReaching = new TreeSet<>();
+        int onlyTools = 0;
+        for (String id : upperStage) {
+            Set<String> by = reachedBy.getOrDefault(id, Set.of());
+            by.stream().filter(t -> !uncovered.contains(t)).forEach(coveredReaching::add);
+            List<String> uncoveredBy = by.stream().filter(uncovered::contains).toList();
+            uncoveredBy.forEach(t -> reachCount.merge(t, 1, Integer::sum));
+            if (!uncoveredBy.isEmpty() && TOOL_TARGETS.containsAll(uncoveredBy)) onlyTools++;
+        }
+        List<String> topReaching = reachCount.entrySet().stream()
+                .sorted(Map.Entry.<String, Integer>comparingByValue().reversed().thenComparing(Map.Entry.comparingByKey()))
+                .limit(8).map(e -> e.getKey() + " " + graph.get(e.getKey()).getTitle() + " (" + e.getValue() + ")").toList();
+        // Counterfactual reach: the upper-stage preparations that no uncovered target reaches any more once the prerequisites
+        // of the cut goals are not followed. Cut at the three tool targets, and at them together with the goal they all
+        // reach their preparations through ("Werkzeugeinstellungen zielgerichtet setzen").
+        int reached = reached(uncovered, upperStage, rule, Set.of()).size();
+        int onlyThroughTools = reached - reached(uncovered, upperStage, rule, Set.copyOf(TOOL_TARGETS)).size();
+        Set<String> funnel = new HashSet<>(TOOL_TARGETS);
+        funnel.add(TOOL_SETTINGS);
+        int onlyThroughFunnel = reached - reached(uncovered, upperStage, rule, funnel).size();
+        List<String> tools = TOOL_TARGETS.stream().map(t -> t.substring(0, 8) + " " + (regular.contains(t)
+                ? (uncovered.contains(t) ? "uncovered" : "covered") : "no regular target") + ", reaches "
+                + reachCount.getOrDefault(t, 0)).toList();
+
         // The longest chain of upper-stage preparations below one uncovered target: along any prerequisite path, counting
         // only the upper-stage preparations on it.
         Map<String, Integer> depth = new HashMap<>();
@@ -231,10 +263,33 @@ class HessianLowerStagePreparationsHarnessTest {
                 + "- preparations the demand reaches: own-demand rule " + demandedRule + ", base rule " + demandedBase + "\n"
                 + "- upper-stage preparations " + upperStage.size() + ": demanded under the own-demand rule " + upperRule
                 + ", under the base rule " + upperBase + ", only under the own-demand rule " + upperOnlyRule + "\n"
+                + "- uncovered lower-stage targets that reach an upper-stage preparation: " + reachCount.size()
+                + "; the eight that reach the most: " + topReaching + "\n"
+                + "- covered lower-stage targets that reach an upper-stage preparation: " + coveredReaching.size() + "\n"
+                + "- upper-stage preparations whose uncovered lower-stage targets are only the three digital-tool targets: "
+                + onlyTools + " of " + upperStage.size() + " (tool targets: " + tools + ")\n"
+                + "- upper-stage preparations no uncovered target reaches any more when the prerequisites of the three tool"
+                + " targets are not followed: " + onlyThroughTools + "; when those of " + TOOL_SETTINGS.substring(0, 8) + " "
+                + graph.get(TOOL_SETTINGS).getTitle() + " are not followed either: " + onlyThroughFunnel + "\n"
                 + "- longest chain of upper-stage preparations below one uncovered target: " + longest
                 + (longestTarget == null ? "" : " (" + longestTarget + " " + graph.get(longestTarget).getTitle() + ": "
                         + longestChain + ")") + "\n"
                 + "- TSV " + file.toAbsolutePath() + "\n";
+    }
+
+    /** The goals of a set that some start reaches along prerequisites, not following the prerequisites of the cut goals. */
+    private static Set<String> reached(Set<String> starts, Set<String> goals, CompiledCompletionProfile rule, Set<String> cut) {
+        Set<String> seen = new HashSet<>();
+        ArrayDeque<String> queue = new ArrayDeque<>();
+        for (String start : starts) if (!cut.contains(start)) queue.addAll(rule.directPrerequisites(start));
+        while (!queue.isEmpty()) {
+            String id = queue.removeFirst();
+            if (!seen.add(id) || cut.contains(id)) continue;
+            queue.addAll(rule.directPrerequisites(id));
+        }
+        Set<String> result = new TreeSet<>(goals);
+        result.retainAll(seen);
+        return result;
     }
 
     /** The number of upper-stage preparations on the longest prerequisite path that starts at a goal (memoized). */
