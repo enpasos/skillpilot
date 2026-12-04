@@ -222,6 +222,24 @@ cut branch is ready only after the complete local runs. Closing tasks for the
 Q2, Q3 and Q4 children without a task of their own are open. See the Q1 to Q4
 cuts in [AGENTS.md §2.4](AGENTS.md#24-recursive-learning-units).
 
+**E cut of Hessian Mathematics (4 December 2026).** In the eight Hessian
+Mathematics views with the upper stage the Einführungsphase is grouped by the
+Themenfelder E.1 to E.7 of the Kerncurriculum: E.1 has four children (five in
+the pure Grundkurs view), E.2 four, E.3 two, E.4 three, E.5 two, E.6 stays one
+section, "Digitale Werkzeuge in der Analysis" follows E.6 as a section of its
+own, and E.7 has two children (three in the Leistungskurs). E.1 had been a
+collecting place (62 understanding goals in the Grundkurs, 69 in the
+Leistungskurs) and now holds 26 and 21. The rules of the Physics cuts apply:
+views only, no section ID disappears, every view keeps its regular targets,
+preparations and learning bases, and the timing of the Mathematics
+prerequisites of Physics is unchanged. The mixed task `e7013f6e` closes the
+Einführungsphase. Eleven of twenty leaves per course have no task of their
+own. Every change of a Mathematics view gives the Mathematics package v1.3 a
+new content digest and a further redistribution ledger. A replay of a stored
+plan block must leave open a goal that still has demand, otherwise the block
+counts as complete and "weiter" rightly goes on beyond the plan. See the E cut
+in [AGENTS.md §2.4](AGENTS.md#24-recursive-learning-units).
+
 **Product Owner decisions of 26 November 2026.** A plan that cannot be
 evaluated defines no exam scope: ordinary learning stays open and the plan
 remains visible as outdated (issue #205; the frontier and the plan service

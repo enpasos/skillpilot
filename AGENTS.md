@@ -3068,6 +3068,64 @@ Records:
 and
 `curricula/DE/Gymnasium/quality/learning-units/physics-he-q4-child-structures-2026-12-04/`.
 
+**E cut of Hessian Mathematics, 4 December 2026 (decided by Claude under the
+Product Owner's standing approval and reported to him; built by Codex).** In
+the eight Hessian Mathematics views that hold the upper stage the
+Einführungsphase is grouped by the Themenfelder of the Kerncurriculum (print
+pages 27 and 30 to 34), in learning order:
+
+- E.1 "Funktionen und ihre Darstellung": "Diagramme lesen und Aussagen
+  prüfen" (only in the pure Grundkurs view), "Funktionsbegriff, Definitions-
+  und Wertemenge", "Darstellungen erstellen und wechseln", "Ganzrationale
+  Funktionen: Symmetrie, Randverhalten, Verschieben und Strecken" and
+  "Besondere Punkte und Modellieren mit linearen und quadratischen
+  Funktionen".
+- E.2 "Einführung des Ableitungsbegriffs": "Änderungsraten und Ableitung an
+  einer Stelle", "Ableitungsregeln", "Tangente, Normale und Steigungswinkel"
+  and "Ableitungsfunktion, grafisches Ableiten und Stammfunktion".
+- E.3 "Anwendungen des Ableitungsbegriffs": "Funktionsuntersuchung
+  ganzrationaler Funktionen" and "Rekonstruktion, Modellieren und
+  Extremalprobleme".
+- E.4 "Exponentialfunktionen": "Wachstums- und Zerfallsprozesse", "Natürliche
+  Exponentialfunktion" and "Produkt- und Kettenregel".
+- E.5 "Trigonometrische Funktionen": "Periodische Prozesse" and "Ableitungen
+  der Sinus- und Kosinusfunktion".
+- E.6 "Weitere Verfahren zum Lösen von Gleichungen" stays one section with
+  eight goals. "Digitale Werkzeuge in der Analysis" follows it as a section of
+  its own, because the use of the calculator requires bisection.
+- E.7 "Folgen und Reihen": "Folgen", "Reihen" and, in the Leistungskurs only,
+  "Taylorpolynome der Exponentialfunktion".
+
+Before the cut E.1 held 62 understanding goals in the Grundkurs and 69 in the
+Leistungskurs, most of them from other Themenfelder; now it holds 26 and 21,
+and the goals with a source row of their own field rose from 49 to 80 and
+from 51 to 82. The rules of the Physics cuts apply: the catalog is unchanged,
+every view keeps its regular targets, preparations, seed sets and closed
+learning bases, no section ID disappears (19 are added per view, 20 in the
+pure Grundkurs view), and no leaf holds more than eight understanding goals.
+The timing of all 202,604 relations between Physics goals and their
+Mathematics prerequisites in the eight Hessian Physics views is unchanged.
+The mixed task `e7013f6e` examines goals of E.1, E.2, E.4 and E.6 and closes
+the Einführungsphase; in the two pure upper-stage views its authored reference
+moved from E.1 behind E.7. `2c30949d` examines goals of both children of E.5
+and closes E.5; `c87597fd` and `9634bfe1` together close E.4, which now holds
+18 regular understanding goals in the Grundkurs instead of ten. Three backend
+tests pinned such values (the size and closing task of E.4, the content digest
+of the provisioned Mathematics package, the first scope offered after a
+completed goal) and only the complete backend run found them. Open: eleven of the twenty leaves per course have no task of
+their own, and 39 of the 112 understanding goals of the Leistungskurs cut
+have no Hessian row of their own, among them the three tool goals and the
+three Taylor goals. Every change of a Mathematics view gives the Mathematics
+package v1.3 a new content digest and adds a redistribution ledger of about
+1.1 MiB to `curricula/DE/Gymnasium/quality/package-redistribution/` (15 of
+the 30 MiB allowed for an evidence folder after this cut); the earlier
+ledgers are bound by sealed evidence and stay. The plan regression replays
+228 stored blocks of twelve profiles
+(`backend/src/test/resources/fixtures/he-math-e-before-cut-20261204.json`)
+and leaves open, besides the goal under test, every assessment of the block
+that requires it. Record:
+`curricula/DE/Gymnasium/quality/learning-units/mathematics-he-e-child-structures-2026-12-04/`.
+
 **Achievable pass marks, Product Owner decision of 24 November 2026.** His
 words: pass marks must be achievable, without frustration for learners "who
 have understood everything but now and then make small formal errors out of
