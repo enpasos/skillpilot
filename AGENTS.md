@@ -140,6 +140,17 @@ is demanded as its entry. In chat a learner of German in Bremen, upper stage
 (no exam), learns every goal of the cluster "E1 Sprache" and of the subject
 root with AutoPilot off and on.
 
+**After package H1 (pull request #357, Hessian task places)** eleven goals
+that six Hessian shapes placed as preparations are regular targets of their
+views: Mathematics Sek II GK 1 and LK 2, cross-stage GK 3 and LK 3, Physics
+Sek II GK 1 and LK 1. All eleven are covered. The harness now counts 200,780
+regular targets instead of 200,769, none waived, and 22,302 preparations with
+a learning place that carry demand instead of 22,313; the walk of Physik Hesse
+Sek II GK passes 288 of 288 regular targets instead of 287. The uncovered
+targets (61,216, exactly the pending ones in 1,069 of the 1,073 rows), the 84
+goals outside the demand and the four rows with 10 or 11 covered targets
+pending are unchanged.
+
 ## Product decision of 3 December 2026: every section of a view is a learning unit
 
 On **3 December 2026** the Product Owner ordered the conversion to learning
