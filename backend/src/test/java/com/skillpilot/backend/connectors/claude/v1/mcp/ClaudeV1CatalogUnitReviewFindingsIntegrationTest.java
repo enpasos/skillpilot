@@ -55,11 +55,6 @@ import org.springframework.web.server.ResponseStatusException;
  * focus that holds the active goal decides the card context before a catalog path (F5), the coach names the catalog path
  * of an active goal (P2), a catalog unit opens through its own first-child orientation goal (P3), and a subject chosen
  * directly with Land and stage unset (P4).
- *
- * <p>Since 4 December 2026 a subject in the upper stage without a stored course reads as both courses, so Mathematics,
- * Physics and Chemistry in Hesse get their views there, as they have a view in every combination of Land and stage. The
- * findings on these subjects keep the catalog path that they examine with a learner without a stage (F2, F3, P3), and F5
- * stores the stage on the Physics entry only, so that Chemistry has none.
  */
 @SpringBootTest(properties = {
         "spring.datasource.url=jdbc:h2:mem:catalog-unit-review;DB_CLOSE_DELAY=-1;NON_KEYWORDS=VALUE;LOCK_TIMEOUT=30000",
@@ -106,7 +101,7 @@ class ClaudeV1CatalogUnitReviewFindingsIntegrationTest {
     /** English in Hesse: the subject root and its opening. */
     private static final String ENGLISH_ROOT = "c787e8c5-fc6e-5a8b-8482-92a8fe65553f";
     private static final String ENGLISH_OPENING = "8610bd4b-6c16-579e-a741-5f602b3c2ea4";
-    /** Physics in Hesse without a stage: a unit whose first child is its one own orientation goal. */
+    /** Physics in Hesse without a course: a unit whose first child is its one own orientation goal. */
     private static final String PHYSICS_CURVE_UNIT = "287739a3-6143-55d0-abe7-1a08889e9b49";
     private static final String PHYSICS_CURVE_OPENING = "1e587f49-93ac-5142-8f4b-fedb0ad3b255";
 
@@ -175,13 +170,13 @@ class ClaudeV1CatalogUnitReviewFindingsIntegrationTest {
     }
 
     /**
-     * F2: Mathematics in Hesse, no stage (the catalog path). With the foci a cluster and an atom whose second place under the
+     * F2: Mathematics in Hesse, upper stage, no course. With the foci a cluster and an atom whose second place under the
      * cluster's parent rule 2 dropped, chat offers widening the cluster to its parent while keeping the atom; the write
      * stores what was offered, because it reads the learner's tree as the offer does.
      */
     @Test
     void f2TheWriteStoresTheFociTheNavigationOffered() throws Exception {
-        createLearner(MATHEMATICS, "DE-HE", null, null, Map.of());
+        createLearner(MATHEMATICS, "DE-HE", "SekII", null, Map.of());
         learnerService.setPlannedGoals(learnerId, Set.of(MATH_DATA_CLUSTER, MATH_DIAGRAMS));
         assertThat(focusIds()).containsExactlyInAnyOrder(MATH_DATA_CLUSTER, MATH_DIAGRAMS);
         newChat();
@@ -200,14 +195,14 @@ class ClaudeV1CatalogUnitReviewFindingsIntegrationTest {
     }
 
     /**
-     * F3, Chemistry in Hesse, no stage (the catalog path): rule 2 keeps the only child of a cluster in its other place. The
+     * F3, Chemistry in Hesse, upper stage, no course: rule 2 keeps the only child of a cluster in its other place. The
      * cluster selects no current atom and is refused as a new focus, and a stored focus on it reads as the nearest shown
      * cluster above (the subject root) and stays stored.
      */
     @Test
     @SuppressWarnings("unchecked")
     void f3AClusterRuleTwoEmptiedSelectsNothingAndReadsAsTheClusterAbove() throws Exception {
-        createLearner(CHEMISTRY, "DE-HE", null, null, Map.of());
+        createLearner(CHEMISTRY, "DE-HE", "SekII", null, Map.of());
         Object projection = projection();
         Object declared = invoke(projection, "declaredUnits");
         Map<String, LearningGoal> visible = invoke(projection, "visibleGoals");
@@ -242,7 +237,7 @@ class ClaudeV1CatalogUnitReviewFindingsIntegrationTest {
         assertThat(offeredGoalIds()).as("never offered").doesNotContain(CHEMISTRY_EMPTIED);
 
         // A focus stored on it before (main had no rule 2) reads as the root and stays stored.
-        createLearner(CHEMISTRY, "DE-HE", null, null, Map.of());
+        createLearner(CHEMISTRY, "DE-HE", "SekII", null, Map.of());
         Learner learner = learners.findById(learnerId).orElseThrow();
         plannedGoals.saveAndFlush(new PlannedGoal(learner, CHEMISTRY_EMPTIED));
         learnerService.getLearnerState(learnerId);
@@ -267,13 +262,13 @@ class ClaudeV1CatalogUnitReviewFindingsIntegrationTest {
     }
 
     /**
-     * F3, Mathematics in Hesse, no stage (the catalog path): "Funktionsgrundlagen" holds no goal once rule 2 kept its children
+     * F3, Mathematics in Hesse, upper stage, no course: "Funktionsgrundlagen" holds no goal once rule 2 kept its children
      * elsewhere; from a focus on a cluster with five places it is never offered as a broader focus, it selects no current
      * atom, and a plan block captured on it before keeps the goals it captured.
      */
     @Test
     void f3AClusterRuleTwoEmptiedIsNeverOfferedAsABroaderFocus() throws Exception {
-        createLearner(MATHEMATICS, "DE-HE", null, null, Map.of());
+        createLearner(MATHEMATICS, "DE-HE", "SekII", null, Map.of());
         Object declared = invoke(projection(), "declaredUnits");
         assertThat((Object) ReflectionTestUtils.invokeMethod(declared, "focus", MATH_FUNCTION_BASICS)).as("no unit").isNull();
         assertThat((Object) ReflectionTestUtils.invokeMethod(declared, "focus", MATH_FIVE_PLACES)).as("a unit").isNotNull();
@@ -309,18 +304,16 @@ class ClaudeV1CatalogUnitReviewFindingsIntegrationTest {
     }
 
     /**
-     * F5: Bavaria, Physics LK in the upper stage with its view plus Chemistry without a stage, so Chemistry takes its
-     * catalog (the stage stored on the Physics entry only; with a stage Chemistry has its view since 4 December 2026).
-     * The explicit focus is a section of the Physics view that holds the active Chemistry goal; it decides the card
-     * context before the Chemistry catalog unit, so a due Chemistry card of another unit gives no card step (as on
-     * bef9aaeebe).
+     * F5: Bavaria, upper stage, Physics LK with its view plus Chemistry without a course. The explicit focus is a section of
+     * the Physics view that holds the active Chemistry goal; it decides the card context before the Chemistry catalog
+     * unit, so a due Chemistry card of another unit gives no card step (as on bef9aaeebe).
      */
     @Test
     void f5AnExplicitViewFocusHoldingTheActiveGoalDecidesTheCardContext() throws Exception {
         Map<String, Map<String, Object>> subjects = new LinkedHashMap<>();
-        subjects.put(PHYSICS, new LinkedHashMap<>(Map.of("selected", true, "filterId", "LK", "stage", "SekII")));
+        subjects.put(PHYSICS, new LinkedHashMap<>(Map.of("selected", true, "filterId", "LK")));
         subjects.put(CHEMISTRY, new LinkedHashMap<>(Map.of("selected", true)));
-        createLearner(null, "DE-BY", null, null, subjects);
+        createLearner(null, "DE-BY", "SekII", null, subjects);
         Object projection = projection();
         Set<String> views = invoke(projection, "compositionViewIds");
         Set<String> catalogs = invoke(projection, "catalogUnitLandscapeIds");
@@ -356,12 +349,12 @@ class ClaudeV1CatalogUnitReviewFindingsIntegrationTest {
     }
 
     /**
-     * P3: Physics in Hesse, no stage (the catalog path). The unit's own first-child orientation goal is its opening, as in the
+     * P3: Physics in Hesse, upper stage, no course. The unit's own first-child orientation goal is its opening, as in the
      * app, and guided entry starts there although a learning material binds that goal in another view.
      */
     @Test
     void p3ACatalogUnitOpensThroughItsFirstChildOrientationGoal() throws Exception {
-        createLearner(PHYSICS, "DE-HE", null, null, Map.of());
+        createLearner(PHYSICS, "DE-HE", "SekII", null, Map.of());
         Object declared = invoke(projection(), "declaredUnits");
         Object unit = ReflectionTestUtils.invokeMethod(declared, "focus", PHYSICS_CURVE_UNIT);
         assertThat(unit).isNotNull();
@@ -492,7 +485,7 @@ class ClaudeV1CatalogUnitReviewFindingsIntegrationTest {
         return (T) ReflectionTestUtils.invokeMethod(target, method);
     }
 
-    /** A learner of the Gymnasium in a Land and stage (none when null) with one subject, or with the given subjects. */
+    /** A learner of the Gymnasium in a Land and stage with one subject, or with the given subjects. */
     private void createLearner(String subject, String jurisdiction, String stage, String course,
             Map<String, Map<String, Object>> subjects) throws Exception {
         learnerId = "catalog-review-" + UUID.randomUUID();
@@ -503,9 +496,7 @@ class ClaudeV1CatalogUnitReviewFindingsIntegrationTest {
         learner.setStrictMode(true);
         learner.setLearningStrategy("SEQUENTIAL");
         Map<String, Object> config = new LinkedHashMap<>();
-        Map<String, Object> root = new LinkedHashMap<>(Map.of("selected", true, "filterId", jurisdiction));
-        if (stage != null) root.put("stage", stage);
-        config.put(ROOT, root);
+        config.put(ROOT, new LinkedHashMap<>(Map.of("selected", true, "filterId", jurisdiction, "stage", stage)));
         if (subject != null) {
             Map<String, Object> entry = new LinkedHashMap<>(Map.of("selected", true));
             if (course != null) entry.put("filterId", course);

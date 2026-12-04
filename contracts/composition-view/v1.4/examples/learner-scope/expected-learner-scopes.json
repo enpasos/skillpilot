@@ -1,149 +1,491 @@
 {
-  "description": "The view scope a learner's stored Personal Curriculum requests for one subject, written down by hand. The backend derives it for the learner's projection (LearnerService and CurriculaService through PersonalCurriculumScope) and the Cockpit derives it for the view lookup of the learner's tree (deriveLearnerCompositionScope in app/src/utils/compositionViewRuntime.ts); both assert this one file, so both ask for the same view. Only stored data counts: the Cockpit's display filter (the URL parameter f, default 'all') is no input. Each case runs once for every Land of jurisdictions, with $LAND replaced by that Land, $ROOT by rootLandscapeId and $SUBJECT by subjectLandscapeId; a scope of null means that the learner asks for no view (the backend's empty scope).",
-  "decision": "4 December 2026, decided under the Product Owner's standing approval: in the upper stage and across both stages a subject without a stored course profile is read as both courses (GK+LK), exactly like a stored ALL. Before, the backend asked for no course and found no view (it delivered the catalog), while the Cockpit asked for both courses through its display filter 'all' and showed the views. In the lower stage the course profile is never part of the scope, and without a stage no view matches, so neither gets the default.",
-  "rootLandscapeId": "a0e13c56-c25f-4742-9272-3a1a603ee52e",
-  "subjectLandscapeId": "fixture.subject",
-  "jurisdictions": ["DE-BB", "DE-BE", "DE-BW", "DE-BY", "DE-HB", "DE-HE", "DE-HH", "DE-MV", "DE-NI", "DE-NW", "DE-RP", "DE-SH", "DE-SL", "DE-SN", "DE-ST", "DE-TH"],
+  "description": "What a learner's Cockpit asks the view lookup for each landscape of the learner's tree, and what the backend delivers for it, for one stored Personal Curriculum. Each case names the learner's curriculum, the stored Personal Curriculum and every landscape the backend delivers to the Cockpit (the learner's closure): request is the query of /api/ui/composition-views/match the Cockpit sends (null: it sends none, because the backend looks up no view either), match is the view that query finds (null: HTTP 204), backendViews are the views the backend's projection uses for that landscape, and catalogUnits says whether it is delivered without a view as its catalog with its clusters as units. The backend (LearnerScopeFixtureTest, on the real catalogs and views through the learner's closure, projection and the match endpoint) and the Cockpit (app/scripts/testLearnerScopeFixture.ts, through the request plan, dispatch and catalog-unit admission of useAppCore) assert this one file. $ROOT, $MATH, $PHYSICS, $ENGLISH and $CHEMISTRY stand for the landscapes below.",
+  "decision": "4 December 2026, decided by Claude under the Product Owner's standing approval after the independent review: the course of a subject scope is none in the lower stage, GK+LK for a stored ALL, the stored GK, LK or GK+LK otherwise, and none when nothing is stored, in every stage; the backend's delivery is unchanged. The learner's Cockpit derives its view lookups from the stored Personal Curriculum alone, as the backend reads it; the display filter and the URL parameter f are no input. Reading a missing course as both courses was built, reviewed and not adopted.",
+  "landscapes": {
+    "$ROOT": "a0e13c56-c25f-4742-9272-3a1a603ee52e",
+    "$MATH": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced",
+    "$PHYSICS": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a",
+    "$ENGLISH": "c8c84073-46ae-57ec-898a-882d08d7a72f",
+    "$CHEMISTRY": "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0"
+  },
+  "knownDifferences": [
+    {
+      "id": "overview-presentation-view",
+      "note": "The Cockpit looks up the overview's own view for the overview root (its views name only school form and stage) and arranges the subject roots with it; the backend's projection uses no overview view for a learner with a stored Personal Curriculum. Same as before this change; it selects no learning content."
+    }
+  ],
   "cases": [
     {
-      "id": "sekii-course-unset",
-      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "SekII" }, "$SUBJECT": { "selected": true } },
-      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekII", "courseProfile": "GK+LK" }
+      "id": "he-math-sekii-course-unset",
+      "note": "One of the 171 combinations: Hessen, upper stage, no stored course. The backend finds no view and delivers the catalog, whose clusters are the units; the Cockpit asks for exactly that scope and gets 204.",
+      "curriculumId": "$ROOT",
+      "personalCurriculum": {"$ROOT": {"selected": true, "filterId": "DE-HE", "stage": "SekII"}, "$MATH": {"selected": true}},
+      "landscapes": {
+        "$ROOT": {
+          "request": {"landscapeId": "$ROOT", "schoolForm": "Gymnasium", "jurisdiction": "DE-HE", "stage": "SekII", "courseProfile": "", "durationModel": ""},
+          "match": "de-de-gym-overview-sekii",
+          "backendViews": [],
+          "catalogUnits": false
+        },
+        "$MATH": {
+          "request": {"landscapeId": "$MATH", "schoolForm": "Gymnasium", "jurisdiction": "DE-HE", "stage": "SekII", "courseProfile": "", "durationModel": ""},
+          "match": null,
+          "backendViews": [],
+          "catalogUnits": true
+        }
+      }
     },
     {
-      "id": "sekii-course-ALL",
-      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "SekII" }, "$SUBJECT": { "selected": true, "filterId": "ALL" } },
-      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekII", "courseProfile": "GK+LK" }
+      "id": "he-math-sekii-course-unset-display-filter-GK",
+      "note": "As he-math-sekii-course-unset, opened with the URL parameter f=GK: the display filter is no input of the learner's view lookup.",
+      "curriculumId": "$ROOT",
+      "displayFilter": "GK",
+      "personalCurriculum": {"$ROOT": {"selected": true, "filterId": "DE-HE", "stage": "SekII"}, "$MATH": {"selected": true}},
+      "landscapes": {
+        "$ROOT": {
+          "request": {"landscapeId": "$ROOT", "schoolForm": "Gymnasium", "jurisdiction": "DE-HE", "stage": "SekII", "courseProfile": "", "durationModel": ""},
+          "match": "de-de-gym-overview-sekii",
+          "backendViews": [],
+          "catalogUnits": false
+        },
+        "$MATH": {
+          "request": {"landscapeId": "$MATH", "schoolForm": "Gymnasium", "jurisdiction": "DE-HE", "stage": "SekII", "courseProfile": "", "durationModel": ""},
+          "match": null,
+          "backendViews": [],
+          "catalogUnits": true
+        }
+      }
     },
     {
-      "id": "sekii-course-all-lower-case",
-      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "SekII" }, "$SUBJECT": { "selected": true, "filterId": "all" } },
-      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekII", "courseProfile": "GK+LK" }
+      "id": "he-math-sekii-course-unset-display-filter-LK",
+      "note": "As he-math-sekii-course-unset, opened with the URL parameter f=LK: the display filter is no input of the learner's view lookup.",
+      "curriculumId": "$ROOT",
+      "displayFilter": "LK",
+      "personalCurriculum": {"$ROOT": {"selected": true, "filterId": "DE-HE", "stage": "SekII"}, "$MATH": {"selected": true}},
+      "landscapes": {
+        "$ROOT": {
+          "request": {"landscapeId": "$ROOT", "schoolForm": "Gymnasium", "jurisdiction": "DE-HE", "stage": "SekII", "courseProfile": "", "durationModel": ""},
+          "match": "de-de-gym-overview-sekii",
+          "backendViews": [],
+          "catalogUnits": false
+        },
+        "$MATH": {
+          "request": {"landscapeId": "$MATH", "schoolForm": "Gymnasium", "jurisdiction": "DE-HE", "stage": "SekII", "courseProfile": "", "durationModel": ""},
+          "match": null,
+          "backendViews": [],
+          "catalogUnits": true
+        }
+      }
     },
     {
-      "id": "sekii-course-GK+LK",
-      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "SekII" }, "$SUBJECT": { "selected": true, "filterId": "GK+LK" } },
-      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekII", "courseProfile": "GK+LK" }
+      "id": "he-math-sekii-GK",
+      "note": "A stored GK gets the GK view.",
+      "curriculumId": "$ROOT",
+      "personalCurriculum": {"$ROOT": {"selected": true, "filterId": "DE-HE", "stage": "SekII"}, "$MATH": {"selected": true, "filterId": "GK"}},
+      "landscapes": {
+        "$ROOT": {
+          "request": {"landscapeId": "$ROOT", "schoolForm": "Gymnasium", "jurisdiction": "DE-HE", "stage": "SekII", "courseProfile": "", "durationModel": ""},
+          "match": "de-de-gym-overview-sekii",
+          "backendViews": [],
+          "catalogUnits": false
+        },
+        "$MATH": {
+          "request": {"landscapeId": "$MATH", "schoolForm": "Gymnasium", "jurisdiction": "DE-HE", "stage": "SekII", "courseProfile": "GK", "durationModel": ""},
+          "match": "de-he-gym-sekii-math-gk",
+          "backendViews": ["de-he-gym-sekii-math-gk"],
+          "catalogUnits": false
+        }
+      }
     },
     {
-      "id": "sekii-course-GK",
-      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "SekII" }, "$SUBJECT": { "selected": true, "filterId": "GK" } },
-      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekII", "courseProfile": "GK" }
+      "id": "he-math-sekii-LK",
+      "note": "A stored LK gets the LK view.",
+      "curriculumId": "$ROOT",
+      "personalCurriculum": {"$ROOT": {"selected": true, "filterId": "DE-HE", "stage": "SekII"}, "$MATH": {"selected": true, "filterId": "LK"}},
+      "landscapes": {
+        "$ROOT": {
+          "request": {"landscapeId": "$ROOT", "schoolForm": "Gymnasium", "jurisdiction": "DE-HE", "stage": "SekII", "courseProfile": "", "durationModel": ""},
+          "match": "de-de-gym-overview-sekii",
+          "backendViews": [],
+          "catalogUnits": false
+        },
+        "$MATH": {
+          "request": {"landscapeId": "$MATH", "schoolForm": "Gymnasium", "jurisdiction": "DE-HE", "stage": "SekII", "courseProfile": "LK", "durationModel": ""},
+          "match": "de-he-gym-sekii-math-lk",
+          "backendViews": ["de-he-gym-sekii-math-lk"],
+          "catalogUnits": false
+        }
+      }
     },
     {
-      "id": "sekii-course-LK",
-      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "SekII" }, "$SUBJECT": { "selected": true, "filterId": "LK" } },
-      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekII", "courseProfile": "LK" }
+      "id": "he-math-sekii-GK+LK",
+      "note": "A stored GK+LK reads as both courses and gets the merged view.",
+      "curriculumId": "$ROOT",
+      "personalCurriculum": {"$ROOT": {"selected": true, "filterId": "DE-HE", "stage": "SekII"}, "$MATH": {"selected": true, "filterId": "GK+LK"}},
+      "landscapes": {
+        "$ROOT": {
+          "request": {"landscapeId": "$ROOT", "schoolForm": "Gymnasium", "jurisdiction": "DE-HE", "stage": "SekII", "courseProfile": "", "durationModel": ""},
+          "match": "de-de-gym-overview-sekii",
+          "backendViews": [],
+          "catalogUnits": false
+        },
+        "$MATH": {
+          "request": {
+            "landscapeId": "$MATH",
+            "schoolForm": "Gymnasium",
+            "jurisdiction": "DE-HE",
+            "stage": "SekII",
+            "courseProfile": "GK+LK",
+            "durationModel": ""
+          },
+          "match": "merged:de-he-gym-sekii-math-lk+de-he-gym-sekii-math-gk",
+          "backendViews": ["merged:de-he-gym-sekii-math-lk+de-he-gym-sekii-math-gk"],
+          "catalogUnits": false
+        }
+      }
     },
     {
-      "id": "sekii-subject-filter-holds-the-land",
-      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "SekII" }, "$SUBJECT": { "selected": true, "filterId": "$LAND" } },
-      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekII", "courseProfile": "GK+LK" }
+      "id": "he-math-sekii-ALL",
+      "note": "A stored ALL reads as both courses and gets the merged view.",
+      "curriculumId": "$ROOT",
+      "personalCurriculum": {"$ROOT": {"selected": true, "filterId": "DE-HE", "stage": "SekII"}, "$MATH": {"selected": true, "filterId": "ALL"}},
+      "landscapes": {
+        "$ROOT": {
+          "request": {"landscapeId": "$ROOT", "schoolForm": "Gymnasium", "jurisdiction": "DE-HE", "stage": "SekII", "courseProfile": "", "durationModel": ""},
+          "match": "de-de-gym-overview-sekii",
+          "backendViews": [],
+          "catalogUnits": false
+        },
+        "$MATH": {
+          "request": {
+            "landscapeId": "$MATH",
+            "schoolForm": "Gymnasium",
+            "jurisdiction": "DE-HE",
+            "stage": "SekII",
+            "courseProfile": "GK+LK",
+            "durationModel": ""
+          },
+          "match": "merged:de-he-gym-sekii-math-lk+de-he-gym-sekii-math-gk",
+          "backendViews": ["merged:de-he-gym-sekii-math-lk+de-he-gym-sekii-math-gk"],
+          "catalogUnits": false
+        }
+      }
     },
     {
-      "id": "crossstage-course-unset",
-      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "CrossStage" }, "$SUBJECT": { "selected": true } },
-      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "CrossStage", "courseProfile": "GK+LK" }
+      "id": "he-math-crossstage-course-unset",
+      "note": "Both stages without a stored course: no view, the catalog.",
+      "curriculumId": "$ROOT",
+      "personalCurriculum": {"$ROOT": {"selected": true, "filterId": "DE-HE", "stage": "CrossStage"}, "$MATH": {"selected": true}},
+      "landscapes": {
+        "$ROOT": {
+          "request": {
+            "landscapeId": "$ROOT",
+            "schoolForm": "Gymnasium",
+            "jurisdiction": "DE-HE",
+            "stage": "CrossStage",
+            "courseProfile": "",
+            "durationModel": ""
+          },
+          "match": "de-de-gym-overview",
+          "backendViews": [],
+          "catalogUnits": false
+        },
+        "$MATH": {
+          "request": {
+            "landscapeId": "$MATH",
+            "schoolForm": "Gymnasium",
+            "jurisdiction": "DE-HE",
+            "stage": "CrossStage",
+            "courseProfile": "",
+            "durationModel": ""
+          },
+          "match": null,
+          "backendViews": [],
+          "catalogUnits": true
+        }
+      }
     },
     {
-      "id": "crossstage-course-ALL",
-      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "CrossStage" }, "$SUBJECT": { "selected": true, "filterId": "ALL" } },
-      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "CrossStage", "courseProfile": "GK+LK" }
+      "id": "he-math-crossstage-duration-without-course",
+      "note": "A stored duration without a course: the duration is part of the scope, the course is not; no view.",
+      "curriculumId": "$ROOT",
+      "personalCurriculum": {"$ROOT": {"selected": true, "filterId": "DE-HE", "stage": "CrossStage", "durationModel": "G9"}, "$MATH": {"selected": true}},
+      "landscapes": {
+        "$ROOT": {
+          "request": {
+            "landscapeId": "$ROOT",
+            "schoolForm": "Gymnasium",
+            "jurisdiction": "DE-HE",
+            "stage": "CrossStage",
+            "courseProfile": "",
+            "durationModel": "G9"
+          },
+          "match": "de-de-gym-overview",
+          "backendViews": [],
+          "catalogUnits": false
+        },
+        "$MATH": {
+          "request": {
+            "landscapeId": "$MATH",
+            "schoolForm": "Gymnasium",
+            "jurisdiction": "DE-HE",
+            "stage": "CrossStage",
+            "courseProfile": "",
+            "durationModel": "G9"
+          },
+          "match": null,
+          "backendViews": [],
+          "catalogUnits": true
+        }
+      }
     },
     {
-      "id": "crossstage-course-GK+LK",
-      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "CrossStage" }, "$SUBJECT": { "selected": true, "filterId": "GK+LK" } },
-      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "CrossStage", "courseProfile": "GK+LK" }
+      "id": "he-math-seki-G9",
+      "note": "The lower stage has no course dimension; Hessen's lower-stage views name the duration.",
+      "curriculumId": "$ROOT",
+      "personalCurriculum": {"$ROOT": {"selected": true, "filterId": "DE-HE", "stage": "SekI", "durationModel": "G9"}, "$MATH": {"selected": true, "filterId": "ALL"}},
+      "landscapes": {
+        "$ROOT": {
+          "request": {"landscapeId": "$ROOT", "schoolForm": "Gymnasium", "jurisdiction": "DE-HE", "stage": "SekI", "courseProfile": "", "durationModel": "G9"},
+          "match": "de-de-gym-overview-seki",
+          "backendViews": [],
+          "catalogUnits": false
+        },
+        "$MATH": {
+          "request": {"landscapeId": "$MATH", "schoolForm": "Gymnasium", "jurisdiction": "DE-HE", "stage": "SekI", "courseProfile": "", "durationModel": "G9"},
+          "match": "de-he-gym-seki-math-g9",
+          "backendViews": ["de-he-gym-seki-math-g9"],
+          "catalogUnits": false
+        }
+      }
     },
     {
-      "id": "crossstage-course-GK",
-      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "CrossStage" }, "$SUBJECT": { "selected": true, "filterId": "GK" } },
-      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "CrossStage", "courseProfile": "GK" }
+      "id": "he-math-subject-filter-holds-the-land",
+      "note": "A Land in the subject's filter slot names no course.",
+      "curriculumId": "$ROOT",
+      "personalCurriculum": {"$ROOT": {"selected": true, "filterId": "DE-HE", "stage": "SekII"}, "$MATH": {"selected": true, "filterId": "DE-HE"}},
+      "landscapes": {
+        "$ROOT": {
+          "request": {"landscapeId": "$ROOT", "schoolForm": "Gymnasium", "jurisdiction": "DE-HE", "stage": "SekII", "courseProfile": "", "durationModel": ""},
+          "match": "de-de-gym-overview-sekii",
+          "backendViews": [],
+          "catalogUnits": false
+        },
+        "$MATH": {
+          "request": {"landscapeId": "$MATH", "schoolForm": "Gymnasium", "jurisdiction": "DE-HE", "stage": "SekII", "courseProfile": "", "durationModel": ""},
+          "match": null,
+          "backendViews": [],
+          "catalogUnits": true
+        }
+      }
     },
     {
-      "id": "crossstage-course-LK",
-      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "CrossStage" }, "$SUBJECT": { "selected": true, "filterId": "LK" } },
-      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "CrossStage", "courseProfile": "LK" }
+      "id": "he-math-legacy-sek2-flag-GK",
+      "note": "The legacy stage flags: the upper-stage flag alone gives the upper stage.",
+      "curriculumId": "$ROOT",
+      "personalCurriculum": {
+        "$ROOT": {"selected": true, "filterId": "DE-HE"},
+        "__skillpilot_stage_scope_sek1__": {"selected": false},
+        "__skillpilot_stage_scope_sek2__": {"selected": true},
+        "$MATH": {"selected": true, "filterId": "GK"}
+      },
+      "landscapes": {
+        "$ROOT": {
+          "request": {"landscapeId": "$ROOT", "schoolForm": "Gymnasium", "jurisdiction": "DE-HE", "stage": "SekII", "courseProfile": "", "durationModel": ""},
+          "match": "de-de-gym-overview-sekii",
+          "backendViews": [],
+          "catalogUnits": false
+        },
+        "$MATH": {
+          "request": {"landscapeId": "$MATH", "schoolForm": "Gymnasium", "jurisdiction": "DE-HE", "stage": "SekII", "courseProfile": "GK", "durationModel": ""},
+          "match": "de-he-gym-sekii-math-gk",
+          "backendViews": ["de-he-gym-sekii-math-gk"],
+          "catalogUnits": false
+        }
+      }
     },
     {
-      "id": "crossstage-subject-filter-holds-the-land",
-      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "CrossStage" }, "$SUBJECT": { "selected": true, "filterId": "$LAND" } },
-      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "CrossStage", "courseProfile": "GK+LK" }
+      "id": "he-math-legacy-both-flags-course-unset",
+      "note": "The legacy stage flags: both flags give both stages; no stored course, no view.",
+      "curriculumId": "$ROOT",
+      "personalCurriculum": {
+        "$ROOT": {"selected": true, "filterId": "DE-HE"},
+        "__skillpilot_stage_scope_sek1__": {"selected": true},
+        "__skillpilot_stage_scope_sek2__": {"selected": true},
+        "$MATH": {"selected": true}
+      },
+      "landscapes": {
+        "$ROOT": {
+          "request": {
+            "landscapeId": "$ROOT",
+            "schoolForm": "Gymnasium",
+            "jurisdiction": "DE-HE",
+            "stage": "CrossStage",
+            "courseProfile": "",
+            "durationModel": ""
+          },
+          "match": "de-de-gym-overview",
+          "backendViews": [],
+          "catalogUnits": false
+        },
+        "$MATH": {
+          "request": {
+            "landscapeId": "$MATH",
+            "schoolForm": "Gymnasium",
+            "jurisdiction": "DE-HE",
+            "stage": "CrossStage",
+            "courseProfile": "",
+            "durationModel": ""
+          },
+          "match": null,
+          "backendViews": [],
+          "catalogUnits": true
+        }
+      }
     },
     {
-      "id": "seki-course-unset",
-      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "SekI" }, "$SUBJECT": { "selected": true } },
-      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekI" }
+      "id": "he-math-root-stage-spelled-Sek-II",
+      "note": "A root stage spelled 'Sek II' names no stage for the backend; the Cockpit reads it the same way, so no view matches on either side.",
+      "curriculumId": "$ROOT",
+      "personalCurriculum": {"$ROOT": {"selected": true, "filterId": "DE-HE", "stage": "Sek II"}, "$MATH": {"selected": true, "filterId": "GK"}},
+      "landscapes": {
+        "$ROOT": {
+          "request": {"landscapeId": "$ROOT", "schoolForm": "Gymnasium", "jurisdiction": "DE-HE", "stage": "", "courseProfile": "", "durationModel": ""},
+          "match": null,
+          "backendViews": [],
+          "catalogUnits": false
+        },
+        "$MATH": {
+          "request": {"landscapeId": "$MATH", "schoolForm": "Gymnasium", "jurisdiction": "DE-HE", "stage": "", "courseProfile": "GK", "durationModel": ""},
+          "match": null,
+          "backendViews": [],
+          "catalogUnits": true
+        }
+      }
     },
     {
-      "id": "seki-course-ALL-is-no-scope-dimension",
-      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "SekI" }, "$SUBJECT": { "selected": true, "filterId": "ALL" } },
-      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekI" }
+      "id": "he-math-wrapper-sole-key",
+      "note": "A stored wrapper {\"personalCurriculum\": {...}} as its only key is read as its content.",
+      "curriculumId": "$ROOT",
+      "personalCurriculum": {"personalCurriculum": {"$ROOT": {"selected": true, "filterId": "DE-HE", "stage": "SekII"}, "$MATH": {"selected": true, "filterId": "GK"}}},
+      "landscapes": {
+        "$ROOT": {
+          "request": {"landscapeId": "$ROOT", "schoolForm": "Gymnasium", "jurisdiction": "DE-HE", "stage": "SekII", "courseProfile": "", "durationModel": ""},
+          "match": "de-de-gym-overview-sekii",
+          "backendViews": [],
+          "catalogUnits": false
+        },
+        "$MATH": {
+          "request": {"landscapeId": "$MATH", "schoolForm": "Gymnasium", "jurisdiction": "DE-HE", "stage": "SekII", "courseProfile": "GK", "durationModel": ""},
+          "match": "de-he-gym-sekii-math-gk",
+          "backendViews": ["de-he-gym-sekii-math-gk"],
+          "catalogUnits": false
+        }
+      }
     },
     {
-      "id": "seki-course-LK-is-no-scope-dimension",
-      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "SekI" }, "$SUBJECT": { "selected": true, "filterId": "LK" } },
-      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekI" }
+      "id": "he-math-wrapper-with-schema-version",
+      "note": "A stored wrapper with a second key is not unwrapped by the backend: no subject is selected; the Cockpit reads it the same way.",
+      "curriculumId": "$ROOT",
+      "personalCurriculum": {
+        "personalCurriculum": {"$ROOT": {"selected": true, "filterId": "DE-HE", "stage": "SekII"}, "$MATH": {"selected": true, "filterId": "GK"}},
+        "schemaVersion": 1
+      },
+      "landscapes": {"$ROOT": {"request": null, "match": null, "backendViews": [], "catalogUnits": false}}
     },
     {
-      "id": "seki-duration-model",
-      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "SekI", "durationModel": "G9" }, "$SUBJECT": { "selected": true } },
-      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekI", "durationModel": "G9" }
+      "id": "by-physics-sekii-course-unset",
+      "note": "One of the 171 combinations: Bavaria, Physics, upper stage, no stored course: the catalog with its units. Mathematics and Chemistry only supply prerequisites: no lookup, no units.",
+      "curriculumId": "$ROOT",
+      "personalCurriculum": {"$ROOT": {"selected": true, "filterId": "DE-BY", "stage": "SekII"}, "$PHYSICS": {"selected": true}},
+      "landscapes": {
+        "$ROOT": {
+          "request": {"landscapeId": "$ROOT", "schoolForm": "Gymnasium", "jurisdiction": "DE-BY", "stage": "SekII", "courseProfile": "", "durationModel": ""},
+          "match": "de-de-gym-overview-sekii",
+          "backendViews": [],
+          "catalogUnits": false
+        },
+        "$PHYSICS": {
+          "request": {"landscapeId": "$PHYSICS", "schoolForm": "Gymnasium", "jurisdiction": "DE-BY", "stage": "SekII", "courseProfile": "", "durationModel": ""},
+          "match": null,
+          "backendViews": [],
+          "catalogUnits": true
+        },
+        "$MATH": {"request": null, "match": null, "backendViews": [], "catalogUnits": false},
+        "$CHEMISTRY": {"request": null, "match": null, "backendViews": [], "catalogUnits": false}
+      }
     },
     {
-      "id": "no-stage-course-unset",
-      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND" }, "$SUBJECT": { "selected": true } },
-      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND" }
+      "id": "by-physics-seki-unselected-prerequisite-subject",
+      "note": "Review finding 7: Mathematics is delivered only for prerequisites of the selected Physics. The backend looks up no Mathematics view; the Cockpit no longer asks for one (before, it got the Bavarian lower-stage Mathematics view).",
+      "curriculumId": "$ROOT",
+      "personalCurriculum": {"$ROOT": {"selected": true, "filterId": "DE-BY", "stage": "SekI"}, "$PHYSICS": {"selected": true}},
+      "landscapes": {
+        "$ROOT": {
+          "request": {"landscapeId": "$ROOT", "schoolForm": "Gymnasium", "jurisdiction": "DE-BY", "stage": "SekI", "courseProfile": "", "durationModel": ""},
+          "match": "de-de-gym-overview-seki",
+          "backendViews": [],
+          "catalogUnits": false
+        },
+        "$PHYSICS": {
+          "request": {"landscapeId": "$PHYSICS", "schoolForm": "Gymnasium", "jurisdiction": "DE-BY", "stage": "SekI", "courseProfile": "", "durationModel": ""},
+          "match": "de-by-gym-seki-physics",
+          "backendViews": ["de-by-gym-seki-physics"],
+          "catalogUnits": false
+        },
+        "$MATH": {"request": null, "match": null, "backendViews": [], "catalogUnits": false}
+      }
     },
     {
-      "id": "no-stage-course-LK",
-      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND" }, "$SUBJECT": { "selected": true, "filterId": "LK" } },
-      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "courseProfile": "LK" }
+      "id": "english-direct-empty",
+      "note": "Review finding 2: English chosen directly with an empty Personal Curriculum. No Land and no stage: no lookup, and the subject is still delivered as its catalog with its units.",
+      "curriculumId": "$ENGLISH",
+      "personalCurriculum": {},
+      "landscapes": {
+        "$ENGLISH": {"request": null, "match": null, "backendViews": [], "catalogUnits": true},
+        "$ROOT": {"request": null, "match": null, "backendViews": [], "catalogUnits": false}
+      }
     },
     {
-      "id": "no-stage-course-ALL",
-      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND" }, "$SUBJECT": { "selected": true, "filterId": "ALL" } },
-      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "courseProfile": "GK+LK" }
-    },
-    {
-      "id": "sekii-stage-stored-on-the-subject",
-      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND" }, "$SUBJECT": { "selected": true, "stage": "SekII" } },
-      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekII", "courseProfile": "GK+LK" }
-    },
-    {
-      "id": "legacy-stage-flags-upper-stage",
-      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND" }, "$SUBJECT": { "selected": true }, "__skillpilot_stage_scope_sek1__": { "selected": false }, "__skillpilot_stage_scope_sek2__": { "selected": true } },
-      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekII", "courseProfile": "GK+LK" }
-    },
-    {
-      "id": "legacy-stage-flags-both-stages",
-      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND" }, "$SUBJECT": { "selected": true }, "__skillpilot_stage_scope_sek1__": { "selected": true }, "__skillpilot_stage_scope_sek2__": { "selected": true } },
-      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "CrossStage", "courseProfile": "GK+LK" }
-    },
-    {
-      "id": "legacy-stage-flags-lower-stage",
-      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND" }, "$SUBJECT": { "selected": true }, "__skillpilot_stage_scope_sek1__": { "selected": true }, "__skillpilot_stage_scope_sek2__": { "selected": false } },
-      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekI" }
-    },
-    {
-      "id": "sekii-land-only-in-the-subject-filter",
-      "personalCurriculum": { "$ROOT": { "selected": true, "stage": "SekII" }, "$SUBJECT": { "selected": true, "filterId": "$LAND" } },
-      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekII", "courseProfile": "GK+LK" }
-    },
-    {
-      "id": "sekii-duration-model-and-course-unset",
-      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "SekII", "durationModel": "G8" }, "$SUBJECT": { "selected": true } },
-      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekII", "courseProfile": "GK+LK", "durationModel": "G8" }
-    },
-    {
-      "id": "sekii-without-a-land",
-      "personalCurriculum": { "$ROOT": { "selected": true, "stage": "SekII" }, "$SUBJECT": { "selected": true } },
-      "scope": { "schoolForm": "Gymnasium", "stage": "SekII", "courseProfile": "GK+LK" }
-    },
-    {
-      "id": "nothing-stored-asks-for-no-view",
-      "personalCurriculum": { "$SUBJECT": { "selected": true } },
-      "scope": null
+      "id": "math-direct-sekii-GK",
+      "note": "Mathematics chosen directly, with the Land and stage on the overview entry and the course on the subject.",
+      "curriculumId": "$MATH",
+      "personalCurriculum": {"$ROOT": {"filterId": "DE-HE", "stage": "SekII"}, "$MATH": {"filterId": "GK"}},
+      "landscapes": {
+        "$MATH": {
+          "request": {"landscapeId": "$MATH", "schoolForm": "Gymnasium", "jurisdiction": "DE-HE", "stage": "SekII", "courseProfile": "GK", "durationModel": ""},
+          "match": "de-he-gym-sekii-math-gk",
+          "backendViews": ["de-he-gym-sekii-math-gk"],
+          "catalogUnits": false
+        },
+        "$ROOT": {
+          "request": {"landscapeId": "$ROOT", "schoolForm": "Gymnasium", "jurisdiction": "DE-HE", "stage": "SekII", "courseProfile": "", "durationModel": ""},
+          "match": "de-de-gym-overview-sekii",
+          "backendViews": [],
+          "catalogUnits": false
+        }
+      }
     }
-  ]
+  ],
+  "matrix": {
+    "description": "Every canonical Gymnasium subject (the flat folder curricula/DE/Gymnasium/canonical without the overview), every Land and stage (960 combinations), each with the stored course unset, GK, LK and GK+LK: the Personal Curriculum below, with $LAND, $STAGE and $SUBJECT replaced and the subject's filterId left out when the course is unset. The backend's scope and the Cockpit's request are both the request below; courseProfile is empty in the lower stage and when no course is stored. counts compares the view the Cockpit's request finds with the view the backend delivers; a canonical Land and stage without duration and course give 174 views and 786 catalogs (367 and 593 count instead whether any authored offering exists for the subject, Land and stage, whatever its course or duration).",
+    "jurisdictions": ["DE-BB", "DE-BE", "DE-BW", "DE-BY", "DE-HB", "DE-HE", "DE-HH", "DE-MV", "DE-NI", "DE-NW", "DE-RP", "DE-SH", "DE-SL", "DE-SN", "DE-ST", "DE-TH"],
+    "stages": ["SekI", "SekII", "CrossStage"],
+    "courses": [null, "GK", "LK", "GK+LK"],
+    "personalCurriculum": {"$ROOT": {"selected": true, "filterId": "$LAND", "stage": "$STAGE"}, "$SUBJECT": {"selected": true, "filterId": "$COURSE"}},
+    "request": {
+      "landscapeId": "$SUBJECT",
+      "schoolForm": "Gymnasium",
+      "jurisdiction": "$LAND",
+      "stage": "$STAGE",
+      "courseProfile": "$COURSE_UNLESS_SEKI",
+      "durationModel": ""
+    },
+    "counts": {
+      "unset": {"sameView": 174, "cockpitViewBackendCatalog": 0, "backendViewCockpitCatalog": 0, "differentViews": 0, "bothCatalog": 786},
+      "GK": {"sameView": 345, "cockpitViewBackendCatalog": 0, "backendViewCockpitCatalog": 0, "differentViews": 0, "bothCatalog": 615},
+      "LK": {"sameView": 289, "cockpitViewBackendCatalog": 0, "backendViewCockpitCatalog": 0, "differentViews": 0, "bothCatalog": 671},
+      "GK+LK": {"sameView": 345, "cockpitViewBackendCatalog": 0, "backendViewCockpitCatalog": 0, "differentViews": 0, "bothCatalog": 615}
+    }
+  }
 }

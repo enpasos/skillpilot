@@ -1,241 +1,233 @@
 package com.skillpilot.backend.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.mockito.Mockito.mock;
-import static org.mockito.Mockito.when;
 
 import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
-import com.skillpilot.backend.landscape.GoalMappingService;
-import com.skillpilot.backend.landscape.LandscapeProperties;
+import com.skillpilot.backend.domain.Learner;
 import com.skillpilot.backend.landscape.LandscapeService;
 import com.skillpilot.backend.landscape.SkillLandscape;
-import com.skillpilot.backend.repository.CurriculumChampionRepository;
-import com.skillpilot.backend.repository.LearnerClientStateRepository;
 import com.skillpilot.backend.repository.LearnerRepository;
-import com.skillpilot.backend.repository.MasteryRepository;
-import com.skillpilot.backend.repository.PlannedGoalRepository;
+import com.skillpilot.backend.ui.CompositionViewUiController;
 import java.io.IOException;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.Iterator;
 import java.util.LinkedHashMap;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
+import java.util.Objects;
+import java.util.Set;
 import java.util.TreeMap;
+import java.util.UUID;
 import org.junit.jupiter.api.Test;
-import org.springframework.context.ApplicationEventPublisher;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.http.ResponseEntity;
+import org.springframework.test.context.ActiveProfiles;
+import org.springframework.test.util.AopTestUtils;
 import org.springframework.test.util.ReflectionTestUtils;
-import org.springframework.transaction.PlatformTransactionManager;
 
 /**
- * The view scope of a learner's stored Personal Curriculum (decision of 4 December 2026, under the Product Owner's
- * standing approval): in the upper stage and across both stages a subject without a stored course is read as both
- * courses, like a stored ALL; the lower stage, a stored GK or LK and a learner without a stage are unchanged. Asserts the
- * shared fixture {@code contracts/composition-view/v1.4/examples/learner-scope/expected-learner-scopes.json}, which the
- * Cockpit asserts too ({@code app/scripts/testLearnerScopeFixture.ts}), on both readers of the rule, {@code LearnerService}
- * (the learner's projection) and {@code CurriculaService} (the champion counts), and measures on the real views that for
- * every Gymnasium subject, Land and stage (960 combinations) and the stored course states unset, GK, LK and GK+LK the view
- * the Cockpit asks for (the fixture's scope through the view lookup it calls) is the view the backend delivers.
+ * What a learner's Cockpit asks the view lookup for and what the backend delivers, for one stored Personal Curriculum
+ * (decision of 4 December 2026, by Claude under the Product Owner's standing approval after the independent review: the
+ * backend's delivery is unchanged, the learner's Cockpit reads the stored Personal Curriculum as the backend does). Asserts
+ * the shared fixture {@code contracts/composition-view/v1.4/examples/learner-scope/expected-learner-scopes.json}, which
+ * the Cockpit asserts through its request plan, dispatch and catalog-unit admission ({@code
+ * app/scripts/testLearnerScopeFixture.ts}), on the real catalogs and views: the learner's closure (the landscapes the
+ * Cockpit gets), the backend's scope for every landscape it looks a view up for, the views and catalog units of the
+ * learner's projection, and the answer of the match endpoint to the query the Cockpit sends. The matrix measures every
+ * Gymnasium subject, Land and stage with the stored course unset, GK, LK and GK+LK.
  */
+@SpringBootTest(properties = {
+        "spring.datasource.url=jdbc:h2:mem:learner-scope-fixture;DB_CLOSE_DELAY=-1;NON_KEYWORDS=VALUE;LOCK_TIMEOUT=30000",
+        "spring.jpa.show-sql=false",
+        "logging.level.com.skillpilot.backend=WARN"
+})
+@ActiveProfiles("test")
 class LearnerScopeFixtureTest {
-    private static final ObjectMapper JSON = new ObjectMapper()
-            .configure(com.fasterxml.jackson.databind.DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES, false);
     private static final Path FIXTURE =
             Path.of("../contracts/composition-view/v1.4/examples/learner-scope/expected-learner-scopes.json");
-    private static final Map<String, String> STAGE_PREFIX = Map.of("SekI", "seki", "SekII", "sekii", "CrossStage", "crossstage");
-    private static final Map<String, String> COURSE_STATES = new LinkedHashMap<>(Map.of(
-            "unset", "course-unset", "GK", "course-GK", "LK", "course-LK", "GK+LK", "course-GK+LK"));
+    private static final String ROOT = "a0e13c56-c25f-4742-9272-3a1a603ee52e";
 
-    record Fixture(String rootLandscapeId, String subjectLandscapeId, List<String> jurisdictions, List<Case> cases) { }
+    @Autowired LearnerService learnerService;
+    @Autowired CurriculaService curriculaService;
+    @Autowired CompositionViewService compositionViewService;
+    @Autowired LandscapeService landscapeService;
+    @Autowired LearnerRepository learners;
+    @Autowired ObjectMapper mapper;
 
-    record Case(String id, Map<String, Map<String, Object>> personalCurriculum, Map<String, String> scope) { }
-
+    /** Every case: closure, scopes, projection and the match endpoint, each as the fixture says. */
     @Test
-    void bothReadersDeriveTheFixtureScopeForEveryCaseAndLand() throws IOException {
-        Fixture fixture = fixture();
-        assertThat(fixture.jurisdictions()).hasSize(16);
-        LearnerService learners = learnerService();
-        CurriculaService curricula = curriculaService(fixture.subjectLandscapeId());
-        int checked = 0;
-        for (Case item : fixture.cases()) {
-            for (String land : fixture.jurisdictions()) {
-                Map<String, Map<String, Object>> config = replace(fixture, item.personalCurriculum(), land, fixture.subjectLandscapeId());
-                Map<String, String> expected = item.scope() == null ? Map.of()
-                        : replace(fixture, item.scope(), land, fixture.subjectLandscapeId());
-                assertThat(learnerScope(learners, fixture.subjectLandscapeId(), config)).as("LearnerService %s in %s", item.id(), land)
-                        .isEqualTo(expected);
-                assertThat(curriculaScope(curricula, fixture.subjectLandscapeId(), config)).as("CurriculaService %s in %s", item.id(), land)
-                        .isEqualTo(expected);
-                checked++;
-            }
-        }
-        assertThat(checked).isEqualTo(fixture.cases().size() * 16);
-    }
+    void everyCaseDeliversWhatTheCockpitAsksFor() throws Exception {
+        JsonNode fixture = fixture();
+        CompositionViewUiController endpoint = new CompositionViewUiController(compositionViewService);
+        Object service = AopTestUtils.getUltimateTargetObject(learnerService);
+        List<String> failures = new ArrayList<>();
+        int cases = 0;
+        for (JsonNode item : fixture.path("cases")) {
+            JsonNode resolved = replace(item, fixture.path("landscapes"));
+            String id = resolved.path("id").asText();
+            String curriculumId = resolved.path("curriculumId").asText();
+            String personalCurriculum = mapper.writeValueAsString(resolved.path("personalCurriculum"));
+            String learnerId = "learner-scope-" + UUID.randomUUID();
+            Learner learner = new Learner();
+            learner.setSkillpilotId(learnerId);
+            learner.setSelectedCurriculum(curriculumId);
+            learner.setPersonalCurriculum(personalCurriculum);
+            learners.saveAndFlush(learner);
 
-    @Test
-    void anUpperStageSubjectWithoutAStoredCourseReadsAsAStoredAll() throws IOException {
-        Fixture fixture = fixture();
-        LearnerService learners = learnerService();
-        CurriculaService curricula = curriculaService(fixture.subjectLandscapeId());
-        for (String stage : List.of("SekII", "CrossStage")) {
-            for (String land : fixture.jurisdictions()) {
-                var unset = config(fixture, land, stage, null);
-                var all = config(fixture, land, stage, "ALL");
-                assertThat(learnerScope(learners, fixture.subjectLandscapeId(), unset))
-                        .isEqualTo(learnerScope(learners, fixture.subjectLandscapeId(), all))
-                        .containsEntry("courseProfile", "GK+LK");
-                assertThat(curriculaScope(curricula, fixture.subjectLandscapeId(), unset))
-                        .isEqualTo(curriculaScope(curricula, fixture.subjectLandscapeId(), all))
-                        .containsEntry("courseProfile", "GK+LK");
-                for (String course : List.of("GK", "LK")) {
-                    assertThat(learnerScope(learners, fixture.subjectLandscapeId(), config(fixture, land, stage, course)))
-                            .containsEntry("courseProfile", course);
-                    assertThat(curriculaScope(curricula, fixture.subjectLandscapeId(), config(fixture, land, stage, course)))
-                            .containsEntry("courseProfile", course);
+            JsonNode expected = resolved.path("landscapes");
+            Set<String> delivered = new LinkedHashSet<>(learnerService.getLearnerLandscapeClosure(learnerId, curriculumId, "de")
+                    .stream().map(SkillLandscape::getLandscapeId).toList());
+            check(failures, id + ": the landscapes the Cockpit gets", delivered, fieldNames(expected));
+
+            Object projection = ReflectionTestUtils.invokeMethod(service, "getGoalProjection", curriculumId, personalCurriculum);
+            Set<String> views = new LinkedHashSet<>(ReflectionTestUtils.<Set<String>>invokeMethod(projection, "compositionViewIds"));
+            Set<String> catalogUnits = new LinkedHashSet<>(ReflectionTestUtils.<Set<String>>invokeMethod(projection, "catalogUnitLandscapeIds"));
+            Set<String> expectedViews = new LinkedHashSet<>();
+            Set<String> expectedCatalogUnits = new LinkedHashSet<>();
+            Map<String, Map<String, Object>> config = ReflectionTestUtils.invokeMethod(service, "parsePersonalCurriculumConfig", personalCurriculum);
+            for (Iterator<Map.Entry<String, JsonNode>> it = expected.fields(); it.hasNext(); ) {
+                var entry = it.next();
+                String landscapeId = entry.getKey();
+                JsonNode landscape = entry.getValue();
+                landscape.path("backendViews").forEach(view -> expectedViews.add(view.asText()));
+                if (landscape.path("catalogUnits").asBoolean()) expectedCatalogUnits.add(landscapeId);
+                JsonNode request = landscape.path("request");
+                SkillLandscape source = landscapeService.getById(landscapeId);
+                boolean candidate = Boolean.TRUE.equals(ReflectionTestUtils.invokeMethod(service, "isCompositionViewCandidate",
+                        curriculumId, source, config));
+                if (request.isNull()) {
+                    // No lookup: the backend looks up no view for it, or its scope is empty (it then finds none either).
+                    Map<String, String> scope = ReflectionTestUtils.invokeMethod(service, "deriveCompositionScope", landscapeId, config);
+                    check(failures, id + " " + landscapeId + ": no lookup, as the backend looks up none or has no scope",
+                            !candidate || scope.isEmpty(), true);
+                    continue;
                 }
+                Map<String, String> query = mapper.convertValue(request, new TypeReference<LinkedHashMap<String, String>>() { });
+                if (candidate) {
+                    Map<String, String> scope = ReflectionTestUtils.invokeMethod(service, "deriveCompositionScope", landscapeId, config);
+                    Map<String, String> sent = new TreeMap<>(query);
+                    sent.remove("landscapeId");
+                    sent.values().removeIf(String::isEmpty);
+                    check(failures, id + " " + landscapeId + ": the backend's scope is the Cockpit's query", new TreeMap<>(scope), sent);
+                    check(failures, id + " " + landscapeId + ": the champion counts read the same scope",
+                            new TreeMap<>(ReflectionTestUtils.<Map<String, String>>invokeMethod(curriculaService,
+                                    "deriveRuntimeCompositionScope", landscapeId, personalCurriculum)), sent);
+                }
+                ResponseEntity<Map<String, Object>> answer = endpoint.matchCompositionView(landscapeId, query);
+                String match = answer.getStatusCode().value() == 204 ? null : String.valueOf(answer.getBody().get("viewId"));
+                check(failures, id + " " + landscapeId + ": the view the Cockpit's query finds", match,
+                        landscape.path("match").isNull() ? null : landscape.path("match").asText());
             }
+            check(failures, id + ": the views of the backend's projection", views, expectedViews);
+            check(failures, id + ": the subjects delivered as their catalog with its units", catalogUnits, expectedCatalogUnits);
+            cases++;
         }
-        for (String course : java.util.Arrays.asList(null, "ALL", "GK", "LK")) {
-            assertThat(learnerScope(learners, fixture.subjectLandscapeId(), config(fixture, "DE-HE", "SekI", course)))
-                    .as("the lower stage has no course dimension").doesNotContainKey("courseProfile").containsEntry("stage", "SekI");
-            assertThat(curriculaScope(curricula, fixture.subjectLandscapeId(), config(fixture, "DE-HE", "SekI", course)))
-                    .doesNotContainKey("courseProfile").containsEntry("stage", "SekI");
-        }
+        assertThat(failures).as("fixture cases").isEmpty();
+        assertThat(cases).isEqualTo(fixture.path("cases").size()).isGreaterThanOrEqualTo(20);
     }
 
     /**
-     * 960 combinations of subject, Land and stage, each with the stored course unset, GK, LK and GK+LK: the backend's
-     * scope is the Cockpit's (the fixture's) and so is the view, and an upper-stage combination without a stored course
-     * gets the view a stored ALL gets. The table is printed; no count is pinned, since views are added over time.
+     * 960 combinations of subject, Land and stage, each with the stored course unset, GK, LK and GK+LK: the backend's scope
+     * is the fixture's request (which the Cockpit asserts as its own), and the view the request finds through the match
+     * endpoint is the view the backend's reader and matcher deliver. The counts are the fixture's.
      */
     @Test
-    void theCockpitAndTheBackendSelectTheSameViewInEveryCombination() throws IOException {
-        Fixture fixture = fixture();
-        LearnerService learners = learnerService();
-        LandscapeProperties properties = new LandscapeProperties();
-        properties.setDirectory("../curricula");
-        CompositionViewService views = new CompositionViewService(properties, JSON);
+    void theMatrixCountsAreTheFixturesAndTheCockpitNeverShowsAViewTheBackendDoesNotDeliver() throws Exception {
+        JsonNode fixture = fixture();
+        JsonNode matrix = fixture.path("matrix");
+        CompositionViewUiController endpoint = new CompositionViewUiController(compositionViewService);
+        Object service = AopTestUtils.getUltimateTargetObject(learnerService);
         List<String> subjects = new ArrayList<>();
         try (var files = Files.list(Path.of("../curricula/DE/Gymnasium/canonical"))) {
             for (Path file : files.filter(path -> path.toString().endsWith(".json")).sorted().toList()) {
-                String landscapeId = (String) JSON.readValue(file.toFile(), new TypeReference<Map<String, Object>>() { }).get("landscapeId");
-                if (!fixture.rootLandscapeId().equals(landscapeId)) subjects.add(landscapeId);
+                String landscapeId = (String) mapper.readValue(file.toFile(), new TypeReference<Map<String, Object>>() { }).get("landscapeId");
+                if (!ROOT.equals(landscapeId)) subjects.add(landscapeId);
             }
         }
         assertThat(subjects).hasSize(20);
-        Map<String, int[]> table = new TreeMap<>();
-        List<String> differences = new ArrayList<>();
-        List<String> notAsAll = new ArrayList<>();
+        Map<String, Map<String, Integer>> counts = new LinkedHashMap<>();
+        List<String> failures = new ArrayList<>();
         int combinations = 0;
         for (String subject : subjects) {
-            for (String land : fixture.jurisdictions()) {
-                for (String stage : List.of("SekI", "SekII", "CrossStage")) {
-                    for (var course : COURSE_STATES.entrySet()) {
-                        var config = config(fixture, land, stage, "unset".equals(course.getKey()) ? null : course.getKey(), subject);
-                        Map<String, String> backendScope = learnerScope(learners, subject, config);
-                        String caseId = "SekI".equals(stage) ? "seki-course-unset" : STAGE_PREFIX.get(stage) + "-" + course.getValue();
-                        Map<String, String> cockpitScope = replace(fixture, caseOf(fixture, caseId).scope(), land, subject);
-                        String backendView = viewId(views, subject, backendScope);
-                        String cockpitView = viewId(views, subject, cockpitScope);
-                        int[] row = table.computeIfAbsent(course.getKey(), key -> new int[4]);
-                        if (backendView != null && backendView.equals(cockpitView)) row[0]++;
-                        else if (cockpitView != null && backendView == null) row[1]++;
-                        else if (backendView != null && cockpitView == null) row[2]++;
-                        else if (backendView == null) row[3]++;
-                        if (!backendScope.equals(cockpitScope) || !java.util.Objects.equals(backendView, cockpitView)) {
-                            differences.add(subject + " " + land + " " + stage + " " + course.getKey() + ": backend " + backendView
-                                    + " " + backendScope + ", Cockpit " + cockpitView + " " + cockpitScope);
+            for (JsonNode land : matrix.path("jurisdictions")) {
+                for (JsonNode stage : matrix.path("stages")) {
+                    for (JsonNode course : matrix.path("courses")) {
+                        String courseKey = course.isNull() ? "unset" : course.asText();
+                        Map<String, String> values = Map.of("$SUBJECT", subject, "$ROOT", ROOT, "$LAND", land.asText(),
+                                "$STAGE", stage.asText(), "$COURSE", courseKey,
+                                "$COURSE_UNLESS_SEKI", course.isNull() || "SekI".equals(stage.asText()) ? "" : course.asText());
+                        Map<String, Map<String, Object>> config = mapper.convertValue(substitute(matrix.path("personalCurriculum"), values),
+                                new TypeReference<LinkedHashMap<String, Map<String, Object>>>() { });
+                        if (course.isNull()) config.get(subject).remove("filterId");
+                        Map<String, String> query = mapper.convertValue(substitute(matrix.path("request"), values),
+                                new TypeReference<LinkedHashMap<String, String>>() { });
+                        Map<String, String> scope = ReflectionTestUtils.invokeMethod(service, "deriveCompositionScope", subject, config);
+                        Map<String, String> sent = new TreeMap<>(query);
+                        sent.remove("landscapeId");
+                        sent.values().removeIf(String::isEmpty);
+                        if (!new TreeMap<>(scope).equals(sent)) {
+                            failures.add(subject + " " + land.asText() + " " + stage.asText() + " " + courseKey + ": backend " + scope
+                                    + ", request " + sent);
                         }
-                        if (!"SekI".equals(stage) && "unset".equals(course.getKey()) && !java.util.Objects.equals(backendView,
-                                viewId(views, subject, learnerScope(learners, subject, config(fixture, land, stage, "ALL", subject))))) {
-                            notAsAll.add(subject + " " + land + " " + stage);
-                        }
+                        Map<String, Object> delivered = scope.isEmpty() ? null : compositionViewService.findLearnerScopeView(subject, scope);
+                        String backendView = CompositionViewService.noMatchingView(delivered) ? null : String.valueOf(delivered.get("viewId"));
+                        ResponseEntity<Map<String, Object>> answer = endpoint.matchCompositionView(subject, query);
+                        String cockpitView = answer.getStatusCode().value() == 204 ? null : String.valueOf(answer.getBody().get("viewId"));
+                        String cell = backendView != null && backendView.equals(cockpitView) ? "sameView"
+                                : cockpitView != null && backendView == null ? "cockpitViewBackendCatalog"
+                                : backendView != null && cockpitView == null ? "backendViewCockpitCatalog"
+                                : backendView != null ? "differentViews" : "bothCatalog";
+                        counts.computeIfAbsent(courseKey, key -> new LinkedHashMap<>(Map.of("sameView", 0, "cockpitViewBackendCatalog", 0,
+                                "backendViewCockpitCatalog", 0, "differentViews", 0, "bothCatalog", 0))).merge(cell, 1, Integer::sum);
                         combinations++;
                     }
                 }
             }
         }
-        System.out.println("LearnerScopeFixtureTest: course state | same view | Cockpit view, backend catalog"
-                + " | backend view, Cockpit catalog | both catalog");
-        table.forEach((course, row) -> System.out.println("LearnerScopeFixtureTest: " + course + " | " + row[0] + " | " + row[1]
-                + " | " + row[2] + " | " + row[3]));
+        counts.forEach((course, row) -> System.out.println("LearnerScopeFixtureTest: " + course + " " + row));
         assertThat(combinations).isEqualTo(960 * 4);
-        differences.stream().limit(5).forEach(difference -> System.out.println("LearnerScopeFixtureTest: differs " + difference));
-        System.out.println("LearnerScopeFixtureTest: " + differences.size() + " differences, " + notAsAll.size()
-                + " upper-stage combinations without a course that do not read as ALL");
-        assertThat(differences).as("combinations where the Cockpit and the backend differ").isEmpty();
-        assertThat(notAsAll).as("upper-stage combinations without a stored course that do not get the view of a stored ALL").isEmpty();
+        assertThat(failures).as("combinations where the backend's scope is not the request").isEmpty();
+        Map<String, Map<String, Integer>> expected = mapper.convertValue(matrix.path("counts"),
+                new TypeReference<LinkedHashMap<String, Map<String, Integer>>>() { });
+        assertThat(counts).isEqualTo(expected);
     }
 
-    private static String viewId(CompositionViewService views, String landscapeId, Map<String, String> scope) {
-        Map<String, Object> view = scope.isEmpty() ? null : views.findLearnerScopeView(landscapeId, scope);
-        return CompositionViewService.noMatchingView(view) ? null : (String) view.get("viewId");
+    private static void check(List<String> failures, String what, Object actual, Object expected) {
+        if (!Objects.equals(actual, expected)) failures.add(what + ": expected " + expected + " but was " + actual);
     }
 
-    private static Case caseOf(Fixture fixture, String id) {
-        return fixture.cases().stream().filter(item -> item.id().equals(id)).findFirst().orElseThrow();
+    private static Set<String> fieldNames(JsonNode node) {
+        Set<String> names = new LinkedHashSet<>();
+        node.fieldNames().forEachRemaining(names::add);
+        return names;
     }
 
-    private static Fixture fixture() throws IOException {
-        return JSON.readValue(FIXTURE.toFile(), Fixture.class);
+    private JsonNode fixture() throws IOException {
+        return mapper.readTree(FIXTURE.toFile());
     }
 
-    private static Map<String, Map<String, Object>> config(Fixture fixture, String land, String stage, String course) {
-        return config(fixture, land, stage, course, fixture.subjectLandscapeId());
+    /** The case with $ROOT, $MATH, ... replaced by their landscape IDs, in keys and values. */
+    private JsonNode replace(JsonNode item, JsonNode landscapes) throws IOException {
+        Map<String, String> values = new LinkedHashMap<>();
+        landscapes.fields().forEachRemaining(entry -> values.put(entry.getKey(), entry.getValue().asText()));
+        return substitute(item, values);
     }
 
-    private static Map<String, Map<String, Object>> config(Fixture fixture, String land, String stage, String course, String subject) {
-        Map<String, Map<String, Object>> config = new LinkedHashMap<>();
-        config.put(fixture.rootLandscapeId(), new LinkedHashMap<>(Map.of("selected", true, "filterId", land, "stage", stage)));
-        Map<String, Object> entry = new LinkedHashMap<>(Map.of("selected", true));
-        if (course != null) entry.put("filterId", course);
-        config.put(subject, entry);
-        return config;
-    }
-
-    private static <T> T replace(Fixture fixture, T value, String land, String subject) {
+    private JsonNode substitute(JsonNode node, Map<String, String> values) {
         try {
-            String text = JSON.writeValueAsString(value).replace("$ROOT", fixture.rootLandscapeId())
-                    .replace("$SUBJECT", subject).replace("$LAND", land);
-            @SuppressWarnings("unchecked")
-            T replaced = (T) JSON.readValue(text, value.getClass());
-            return replaced;
+            String text = mapper.writeValueAsString(node);
+            for (var entry : values.entrySet().stream().sorted((a, b) -> b.getKey().length() - a.getKey().length()).toList()) {
+                text = text.replace(entry.getKey(), entry.getValue());
+            }
+            return mapper.readTree(text);
         } catch (IOException exception) {
             throw new IllegalStateException(exception);
         }
-    }
-
-    @SuppressWarnings("unchecked")
-    private static Map<String, String> learnerScope(LearnerService service, String landscapeId, Map<String, Map<String, Object>> config) {
-        return (Map<String, String>) ReflectionTestUtils.invokeMethod(service, "deriveCompositionScope", landscapeId, config);
-    }
-
-    @SuppressWarnings("unchecked")
-    private static Map<String, String> curriculaScope(CurriculaService service, String landscapeId, Map<String, Map<String, Object>> config) {
-        try {
-            return (Map<String, String>) ReflectionTestUtils.invokeMethod(service, "deriveRuntimeCompositionScope", landscapeId,
-                    JSON.writeValueAsString(config));
-        } catch (IOException exception) {
-            throw new IllegalStateException(exception);
-        }
-    }
-
-    private static LearnerService learnerService() {
-        return new LearnerService(mock(LearnerRepository.class), mock(LearnerClientStateRepository.class), mock(MasteryRepository.class),
-                mock(PlannedGoalRepository.class), mock(LandscapeService.class), mock(GoalMappingService.class),
-                mock(DeckResourceService.class), mock(CompositionViewService.class), JSON, mock(ApplicationEventPublisher.class),
-                mock(PlatformTransactionManager.class));
-    }
-
-    private static CurriculaService curriculaService(String landscapeId) {
-        SkillLandscape landscape = new SkillLandscape();
-        landscape.setLandscapeId(landscapeId);
-        landscape.setFrameworkId("canonical-gymnasium-test");
-        LandscapeService landscapes = mock(LandscapeService.class);
-        when(landscapes.getById(landscapeId)).thenReturn(landscape);
-        return new CurriculaService(landscapes, mock(MasteryRepository.class), mock(LearnerRepository.class),
-                mock(CurriculumChampionRepository.class), mock(GitHubStatsService.class), mock(LearnerService.class),
-                mock(CompositionViewService.class), JSON, new PackageCurriculumQualitySnapshotProvider());
     }
 }

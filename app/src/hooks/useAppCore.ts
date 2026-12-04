@@ -15,15 +15,16 @@ import { applyGoalPlacementProjection } from '../utils/goalPlacementProjection'
 import { getDisplayFiltersForLandscapeSelection } from '../utils/landscapeFilterOptions'
 import { normalizeTrainerLandscapeId } from '../utils/trainerLandscapeContext'
 import { placeLearnerTreeUnits, selectCatalogUnitLandscapeIds } from '../utils/catalogUnitsByRule'
-import { CANONICAL_GYMNASIUM_ROOT_ID, isRepositoryGymnasiumFramework } from '../utils/curriculumDisplay'
+import { CANONICAL_GYMNASIUM_ROOT_ID } from '../utils/curriculumDisplay'
 import { getGoalNavigationSearch, getStoredLandscapeIdForRole, normalizeLearnerLandscapeId } from '../utils/learnerProfile'
 import {
   applyMatchedCompositionRouteGoalProjection,
   applyCompositionViewProjection,
   deriveRuntimeGoalPlacementFilters,
-  deriveLearnerCompositionScope,
   deriveRuntimeCompositionScope,
-  isPersonalCurriculumSubjectSelected,
+  isLearnerViewCandidate,
+  planLearnerCompositionRequest,
+  resolveLearnerCompositionRequest,
   selectCompositionManagedLandscapeIds,
   shouldApplyLearnerPlacementFallback,
 } from '../utils/compositionViewRuntime'
@@ -519,12 +520,23 @@ export function useAppCore({
       const rootLandscapeId = runtimeCatalogState.mode === 'package'
         ? findRuntimeRootLandscapeId(runtimeCatalogState.catalog, entry.meta.landscapeId)
         : undefined
-      // The learner's stored Personal Curriculum alone decides the view, as in the backend; the display filter does not.
-      const scope = deriveLearnerCompositionScope({
+      if (runtimeCatalogState.mode === 'repository') {
+        // The learner's stored Personal Curriculum alone decides the lookup, as the backend decides the delivery; the
+        // display filter does not. A landscape the backend looks up no view for is settled as "no view" without a lookup.
+        const request = planLearnerCompositionRequest({
+          landscapeId: entry.meta.landscapeId,
+          frameworkId: entry.meta.frameworkId,
+          curriculumId: selectedLandscapeId,
+          learnerPersonalCurriculum,
+        })
+        if (request) requests.set(entry.meta.landscapeId, request)
+        return
+      }
+      // A package's offering: the stored Personal Curriculum decides the scope; the display filter does not.
+      const scope = deriveRuntimeCompositionScope({
         landscapeId: entry.meta.landscapeId,
         rootLandscapeId,
-        scopeEnabled: runtimeCatalogState.mode === 'package'
-          || isRepositoryGymnasiumFramework(entry.meta.frameworkId),
+        scopeEnabled: runtimeCatalogState.mode === 'package',
         catalogJurisdictions: runtimeCatalogState.mode === 'package'
           ? runtimeCatalogState.catalog.offerings
               .filter((offering) => offering.landscapeId === entry.meta.landscapeId)
@@ -572,10 +584,6 @@ export function useAppCore({
                 requestedScope,
               ),
         })
-        return
-      }
-      if (runtimeCatalogState.mode === 'repository' && scope) {
-        requests.set(entry.meta.landscapeId, { scope })
       }
     })
     return requests
@@ -624,30 +632,17 @@ export function useAppCore({
           const data = await res.json()
           return [landscapeId, normalizeCompositionView(data)] as const
         }
-        const scope = request.scope
-        if (!scope) return null
-        const params = new URLSearchParams({
-          landscapeId: scope.landscapeId,
-          schoolForm: scope.schoolForm ?? '',
-          jurisdiction: scope.jurisdiction ?? '',
-          stage: scope.stage ?? '',
-          courseProfile: scope.courseProfile ?? '',
-          durationModel: scope.durationModel ?? '',
+        const answer = await resolveLearnerCompositionRequest(request, async (query) => {
+          // Keep composition-view matching same-origin so local dev middleware and proxying
+          // can serve the current repo state instead of bypassing it via an absolute API base.
+          const res = await fetch(`/api/ui/composition-views/match?${new URLSearchParams(query).toString()}`, { signal })
+          return { status: res.status, view: res.ok && res.status !== 204 ? await res.json() as Record<string, unknown> : undefined }
         })
-        // Keep composition-view matching same-origin so local dev middleware and proxying
-        // can serve the current repo state instead of bypassing it via an absolute API base.
-        const url = `/api/ui/composition-views/match?${params.toString()}`
-
-        const res = await fetch(url, { signal })
-        if (res.status === 204) {
+        if (answer === 'noView') {
           noView.push(landscapeId)
           return null
         }
-        if (!res.ok) {
-          throw new Error(`Failed to load composition view for ${landscapeId} (${res.status})`)
-        }
-        const data = await res.json()
-        return [landscapeId, normalizeCompositionView(data)] as const
+        return [landscapeId, normalizeCompositionView(answer.view)] as const
       }),
     )
       .then((matches) => {
@@ -695,7 +690,7 @@ export function useAppCore({
     const catalogUnitLandscapeIds = role === 'learner'
       ? selectCatalogUnitLandscapeIds(graphSourceLandscapeEntries, noViewLandscapeIds, effectiveMatchedCompositionViewsByLandscapeId,
         graphSourceLandscapeEntries.map((entry) => entry.meta.landscapeId).filter((landscapeId) =>
-          isPersonalCurriculumSubjectSelected(learnerPersonalCurriculum, landscapeId, selectedLandscapeId)))
+          isLearnerViewCandidate(learnerPersonalCurriculum, landscapeId, selectedLandscapeId)))
       : []
     const rawEntriesWithoutView = graphSourceLandscapeEntries.filter((entry) =>
       catalogUnitLandscapeIds.includes(entry.meta.landscapeId),
