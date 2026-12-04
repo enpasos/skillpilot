@@ -36,6 +36,11 @@ import org.springframework.test.context.ActiveProfiles;
  * review names: AutoPilot on with nothing passed, a closing goal next with due cards, a stale active goal, a default
  * focus without stored rows and the same boundary with AutoPilot off.
  *
+ * <p>One recorded value moved with the rule that a regular target no exam and no deck covers must be passed itself
+ * (Product Owner, 3 December 2026): in the coach state of the learner with nothing passed, the level completion counts
+ * the refresher goal, which nothing of the course covers, as pending instead of waived ({@code no_remaining_demand}).
+ * The ChatGPT and Gemini contexts of all five learners are unchanged from the recording on main.</p>
+ *
  * <p>Excluded from the comparison: calendar dates (the plan status names today's date and week), which the
  * normalization replaces, and the build-stamped visualization URL of the OpenAI lane ({@code ?v=<build>}): the
  * projector is built here without a server build, as the recording was. To record anew, run with
