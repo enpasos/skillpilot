@@ -40,6 +40,21 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
         cls.views = {name: json.loads((generator.DIRECTORY / name).read_text())
                      for name in generator.FILES}
 
+    def test_h1_q1_charge_is_a_single_regular_pair(self):
+        for name, view in self.views.items():
+            if view["scope"]["stage"] != "SekII":
+                continue
+            goal, task = generator.H1_CHARGE_PAIR
+            with self.subTest(view=name):
+                children = find(view, generator.H1_ELECTRIC_FIELD)["children"]
+                for identifier in (goal, task):
+                    references = [n for n in generator.walk(view["rootNodes"]) if n.get("goalId") == identifier]
+                    self.assertEqual(len(references), 1)
+                    self.assertIn(references[0], children)
+                    self.assertNotEqual(references[0].get("projectionRole"), "prerequisiteOnly")
+                    self.assertNotIn("acquisitionPlacement", references[0])
+                self.assertIn(goal, generator.GOALS[task]["requires"])
+
     def test_energy_derivation_and_ordinary_assessment_in_all_eight_ephase_views(self):
         # Since the pilot integration of 1 December 2026 the K3 edition closes the derivation in its child
         # unit; the released K3 stays a target of the views and stands in E.2 after the children.

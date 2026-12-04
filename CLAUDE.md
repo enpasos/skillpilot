@@ -446,10 +446,10 @@ schema version 3. See the decision at the top of `AGENTS.md`.
 **All Gymnasium subjects belong to phase 1 (Product Owner, 3 December 2026);
 a subject without a view takes its catalog clusters as units (decided by
 Claude under his blanket approval and reported to him).** Where no view
-exists for a learner's subject, Land and stage (593 of 960 combinations; for
-a learner without a stored course also in the upper stage and across both
-stages where the views name a course profile), the backend delivers the
-catalog, and the catalog is the structure: every cluster
+exists for a learner's subject, Land and stage (593 of 960 combinations have
+no authored view; for a learner without a stored course also in the upper
+stage and across both stages where the views name a course profile), the
+backend delivers the catalog, and the catalog is the structure: every cluster
 with a regular target below it is a unit (ID and focus ID its goal ID,
 `title`/`titleEn`, parent the nearest cluster, own goals the atoms directly
 under it, opening its own orientation goal as first child); a goal or
@@ -480,6 +480,25 @@ subject (934 units, of 1,059 tasks 32 stay, 197 close the unit above, 802
 move, 28 examine nothing). Fixture:
 `contracts/composition-view/v1.4/examples/catalog-units`,
 asserted by both. See the decision at the top of `AGENTS.md`.
+
+**The Cockpit follows the stored course (4 December 2026, decided by Claude
+under the Product Owner's standing approval after the independent
+review).** The course of a subject scope comes from the stored Personal
+Curriculum alone, in backend and Cockpit: none in the lower stage, a stored
+`ALL` means `GK+LK`, a stored `GK`, `LK` or `GK+LK` is kept, nothing stored
+means no course in every stage. The backend's delivery is unchanged. The
+learner's Cockpit plans its view lookups from the stored Personal Curriculum
+only (`planLearnerCompositionRequest`): display filter and URL parameter `f`
+are no input, and a landscape the backend looks up no view for is settled as
+"no view" without a lookup. A learner of the upper stage or both stages
+without a stored course sees the catalog with its units, as the backend
+delivers it (before, 171 of 960 combinations showed a view against a backend
+catalog, finding 4b). Trainer and Explorer keep their filter. Reading a
+missing course as both courses was built, reviewed and not adopted.
+Denominators: 174 view / 786 no match for a canonical Land and stage without
+duration and course; 367 / 593 count whether any authored offering exists.
+Fixture: `contracts/composition-view/v1.4/examples/learner-scope`, asserted
+by both. See the decision at the top of `AGENTS.md`.
 
 **Course units on their catalog cluster (Product Owner, 1 December 2026).**
 A course unit is declared on its catalog cluster by a `learningUnit` object

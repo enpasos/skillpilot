@@ -34,6 +34,63 @@ with AutoPilot keep their paths. Built for Claude; the ChatGPT lane follows in
 its own package (P5), Gemini is unchanged. See the
 [coach boundary](docs/concept/runtime-workflows/provider-neutral-coach-boundary.en.md).
 
+## Decision of 4 December 2026: the Cockpit follows the stored course
+
+On **4 December 2026**, decided by Claude under the Product Owner's standing
+approval after the independent review: the course of a subject scope is read
+from the stored Personal Curriculum alone, in the backend and in the
+learner's Cockpit alike. The lower stage has no course; a stored `ALL` means
+`GK+LK`; a stored `GK`, `LK` or `GK+LK` is kept; nothing stored means no
+course, in every stage. The backend's delivery is unchanged
+(`LearnerService.deriveCompositionScope`, `CurriculaService`). The learner's
+Cockpit plans its view lookups from the stored Personal Curriculum only
+(`planLearnerCompositionRequest` in `app/src/utils/compositionViewRuntime.ts`):
+the display filter and the URL parameter `f` are no input for a learner's
+views; it reads a stored stage and a wrapped Personal Curriculum as the
+backend does; it looks a view up only where the backend does
+(`isCompositionViewCandidate`: the learner's curriculum or a selected subject)
+and settles every other landscape as "no view" without a lookup, so a subject
+chosen directly with an empty Personal Curriculum takes its catalog units and
+a subject that only supplies prerequisites takes none. A learner of the upper
+stage or of both stages without a stored course therefore sees what the
+backend delivers: the catalog with its units by rule. Trainer and Explorer
+keep their scope (`deriveRuntimeCompositionScope` with the class or display
+filter).
+
+Before, the Cockpit's display filter (default `all`) asked for both courses
+and showed a view where the backend delivered the catalog: 171 of the 960
+combinations of subject, Land and stage (finding 4b of 3 December 2026;
+Mathematics, Physics and Chemistry 32 each, Biology and History 17 each,
+Latin and Economics 16 each, German 9; 51 in the upper stage, 120 across both
+stages). A focus on one of the view's sections there was refused
+(`LearnerService.setPlannedGoals`, 409) and rolled back
+(`LearnerView.togglePlan`). Now, over the 960 combinations with each stored
+course state (none, `GK`, `LK`, `GK+LK`), the Cockpit never shows a view where
+the backend delivers the catalog. The guided personalization asks for the
+course in all 171 combinations before it completes (for every duration it
+offers), so a learner without a stored course there has a Personal
+Curriculum written outside it. Both sides assert one fixture,
+`contracts/composition-view/v1.4/examples/learner-scope`
+(`LearnerScopeFixtureTest`, `app/scripts/testLearnerScopeFixture.ts`); the
+overview root keeps its own presentation view, a named known difference.
+
+Reading a missing course in the upper stage and across both stages as both
+courses was built, reviewed and not adopted: it changed the backend's
+delivery for existing learners (an active exam or a Verified Recall batch in
+progress could be cleared or refused).
+
+Two denominators are in use. For a canonical Land and stage without duration
+and course, 174 of the 960 combinations find a view and 786 none. Counted by
+whether any authored offering exists for the subject, Land and stage,
+whatever its course or duration, 367 have one and 593 none.
+
+Known points, not part of this decision: the Vite development matcher
+answers `GK+LK` with one course where the backend merges the pair; the URL
+parameter `offering` of a package and a campaign link with `f`
+(`?start=abi26-he-mathe-k1&f=LK`) can still set a learner's course; a
+completion route can keep a `currentGoalId` that a read just cleared; the
+display filter does not mask a merged pair.
+
 ## Product decision of 3 December 2026: every section of a view is a learning unit
 
 On **3 December 2026** the Product Owner ordered the conversion to learning
@@ -227,7 +284,9 @@ its catalog clusters as units (Product Owner, 3 December 2026; the rule for a
 subject without a view decided by Claude under his blanket approval and
 reported to him).** Phase 1 covers all 20 subjects of the Gymnasium. In 593 of
 the 960 combinations of subject, Land and stage (lower, upper, both) no view
-exists, and the backend delivers the subject's catalog: `findLearnerScopeView`
+is authored, whatever its course or duration (for a canonical Land and stage
+without duration and course 786 find none; see the decision of 4 December
+2026), and the backend delivers the subject's catalog: `findLearnerScopeView`
 finds none, and `LearnerService` adds every goal of the catalog that passes
 the subject's course filter and the Land's coverage. There the catalog is the
 structure. (1) Every catalog cluster with a regular target below it is a
@@ -297,10 +356,11 @@ places (185 lowest, 106 first). Mathematics,
 Physics and Chemistry have a view in every combination of Land and stage, yet
 the backend delivers their catalog to a learner without a stage and, in the
 upper stage and across both stages, to a learner without a stored course
-(their views there name a course profile; 32 combinations each). The Cockpit,
-whose default filter asks for both course profiles, shows the views there:
-over all subjects 171 such combinations (review of 3 December 2026, finding
-4b, measured and open). App and backend assert one
+(their views there name a course profile; 32 combinations each). Since
+4 December 2026 the Cockpit shows that catalog too: it reads the course from
+the stored Personal Curriculum alone (over all subjects 171 such
+combinations, finding 4b of the review of 3 December 2026; see the decision
+of 4 December 2026 above). App and backend assert one
 fixture, `contracts/composition-view/v1.4/examples/catalog-units`.
 
 ## Product decision of 3 December 2026: three more subjects, and progress with an ETA is measured
@@ -318,8 +378,8 @@ new form (the level of the linear algebra course).
   phase 1 and counts, per subject, the combinations of Land and stage (lower
   stage, upper stage, both) in which a learner gets learning units. A view
   serves a learner only when it names exactly the learner's stage, for the
-  Land or for all Länder. Measured that day: 367 of 960 combinations have a
-  view. Ten subjects have none at all (Chinesisch, Englisch, Französisch,
+  Land or for all Länder. Measured that day: 367 of 960 combinations have an
+  authored view, whatever its course or duration. Ten subjects have none at all (Chinesisch, Englisch, Französisch,
   Griechisch, Italienisch, Musik, Polnisch, Russisch, Spanisch, Tschechisch),
   and seven more lack one in single stages, mostly the upper stage (Biologie,
   Deutsch, Geschichte, Informatik, Latein, Politik und Wirtschaft,
