@@ -3008,14 +3008,15 @@ class ClaudeV1CompletionRouteIntegrationTest {
             masteryRepository.saveAllAndFlush(completed.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
             learners.setPreferences(learnerId, null, false, true, null, true);
 
-            var offer = learningPlans.getPlan(learnerId, physics, day);
+            var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
+            var offer = learningPlans.getPlan(learnerId, physics, today);
             assertThat(offer.canContinue()).isTrue();
             assertThat(offer.nextEligibleGoal()).isNotNull();
             String offered = offer.nextEligibleGoal().goalId();
             // H6 already fell back to the E.1 opening. The separate 4 December backend repair
             // makes the retained exercise itself start when task placement has emptied its old section.
             assertThat(offered).isIn(exercise, MOTION_OPENING);
-            var resumed = learningPlans.resumeExplicitly(learnerId, new LearnerLearningPlanApi.ReconcileRequest(day));
+            var resumed = learningPlans.resumeExplicitly(learnerId, new LearnerLearningPlanApi.ReconcileRequest(today));
             assertThat(resumed.activeGoalId()).isEqualTo(offered);
             assertThat(learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(offered);
         }
