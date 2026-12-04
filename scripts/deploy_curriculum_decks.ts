@@ -43,11 +43,17 @@ const CHEMISTRY_DECK_FILES = [
   'de_gymnasium_chemistry_flashcards_natural_q2.de.json',
   'de_gymnasium_chemistry_flashcards_equilibria_q3.de.json',
   'de_gymnasium_chemistry_flashcards_energy_q4.de.json',
+  'de_gymnasium_chemistry_flashcards_arrhenius_names_formulas.de.json',
+  'de_gymnasium_chemistry_flashcards_arrhenius_names_formulas.en.json',
 ]
 
 const BIOLOGY_DECK_FILES = [
   'de_gymnasium_biology_flashcards_core.de.json',
   'de_gymnasium_biology_flashcards_core.en.json',
+  'de_gymnasium_biology_flashcards_native_tree_species.de.json',
+  'de_gymnasium_biology_flashcards_native_tree_species.en.json',
+  'de_gymnasium_biology_flashcards_vertebrate_groups.de.json',
+  'de_gymnasium_biology_flashcards_vertebrate_groups.en.json',
 ]
 
 const INFORMATICS_DECK_FILES = [

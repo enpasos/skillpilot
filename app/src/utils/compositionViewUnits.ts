@@ -19,10 +19,17 @@
  * malformed declaration, a false coverage statement) is an error; 2 blunders and 3 course level are
  * measured, never a reason to refuse a view. Across the views of a subject and Land, family (rule 4,
  * `compareViewUnitFamily`) is a level 2 finding.
+ *
+ * The projection reads the tree it is given. The learner's tree has gone through the rule that a task belongs to
+ * the unit of what it examines (`taskUnitPlacement.ts`, 3 December 2026): a moved task is an own goal of its unit,
+ * a task that closes the unit above stays in its labelled group and is named in that unit's `closingTaskIds`, and
+ * a section left without goals is no unit. Where the projection was read through the rule, `taskPlacement` holds
+ * its decisions.
  */
 import { openingCandidate, type AuthoredChild, type ViewLearningUnitDeclaration, type LearningUnitCoverageStatement } from './authoring/compositionViewLearningUnits'
 import { compositionSiblingOrder } from './unitStudyOrder'
 import type { UiGoal } from '../goalTypes'
+import type { TaskUnitPlacement } from './taskUnitPlacement'
 
 export type ViewUnitRule = 'declaration' | 'connected' | 'opening' | 'onePlace' | 'coverage' | 'family' | 'noEnglishLabel' | 'noPromise'
 
@@ -79,6 +86,8 @@ export interface ProjectedViewUnit {
   extensionId?: string
   /** Its preparation places (prerequisite-only acquisition places under it and under no deeper section). */
   preparationGoalIds: string[]
+  /** The tasks of a labelled group below the unit that close it (the rule of 3 December 2026), where it has any. */
+  closingTaskIds?: string[]
 }
 
 export interface ViewUnitProjection {
@@ -92,6 +101,13 @@ export interface ViewUnitProjection {
   units: ProjectedViewUnit[]
   /** Atomic targets that lie under no section. */
   goalIdsOutsideUnits: string[]
+  /**
+   * The atomic targets in the order in which the tree lists them (depth first in document order, each at its first
+   * place; inside a catalog subtree the order of `contains`). Several moved tasks keep this order
+   * (`taskUnitPlacement.ts`). A merged pair lists the first view's order, then what only a later view adds, as the
+   * merged view lists its children. Absent where no tree is read.
+   */
+  targetOrder?: string[]
   /** Node ids of every structure node of the view. */
   structureNodeIds: string[]
   /** Kept for its readers: no section only groups any more, so it is empty. */
@@ -101,9 +117,12 @@ export interface ViewUnitProjection {
   /** The catalog clusters between every atomic target and its nearest section, outermost first (goal ids). */
   targetClusterIds: Record<string, string[]>
   findings: ViewUnitFinding[]
+  /** The decisions of the rule that a task belongs to the unit of what it examines, where the projection reads the learner's tree. */
+  taskPlacement?: TaskUnitPlacement
 }
 
-type TreeGoal = Pick<UiGoal, 'id' | 'title' | 'tags' | 'extendedData'> & Partial<Pick<UiGoal, 'type' | 'semanticKind' | 'landscapeId'>>
+type TreeGoal = Pick<UiGoal, 'id' | 'title' | 'tags' | 'extendedData'>
+  & Partial<Pick<UiGoal, 'type' | 'semanticKind' | 'landscapeId' | 'personalCurriculumProjection'>>
 
 export interface ViewUnitTree<G extends TreeGoal = TreeGoal> {
   goals: ReadonlyMap<string, G>
@@ -169,6 +188,8 @@ export function projectViewLearningUnits<G extends TreeGoal>(tree: ViewUnitTree<
   const clusters: string[] = []
   const targetNodeIds: Record<string, string[]> = {}
   const targetClusterIds: Record<string, string[]> = {}
+  const targetOrder: string[] = []
+  const listed = new Set<string>()
   const pathEntry = (goal: G, nodeId: string) => {
     const extension = goal.extendedData?.compositionExtensionId
     return typeof extension === 'string' ? `${nodeId}#${extension}` : nodeId
@@ -185,6 +206,9 @@ export function projectViewLearningUnits<G extends TreeGoal>(tree: ViewUnitTree<
     }
   }
   const visitGoal = (id: string, goal: G, children: readonly string[], unit: ProjectedViewUnit | undefined, treeParent: string | undefined) => {
+    // A presentation folder (the Personal Curriculum's foundations, `personalCurriculumProjection.presentationOnly`) gives
+    // no ownership: a goal that waits there has no unit, and the map shows it among the foundations (review finding F7).
+    if (goal.personalCurriculumProjection?.presentationOnly) return
     const section = sectionOf(goal)
     if (section) {
       viewId ||= viewIdOf(goal)
@@ -236,6 +260,10 @@ export function projectViewLearningUnits<G extends TreeGoal>(tree: ViewUnitTree<
     // A catalog cluster left without children here (its atoms sit elsewhere in the view or are not offered)
     // groups nothing in this place and is no target.
     if (goal.type === 'cluster' || isViewStructureGoal(goal) || !isTarget(goal)) return
+    if (!listed.has(id)) {
+      listed.add(id)
+      targetOrder.push(id)
+    }
     targetNodeIds[id] ??= path.map(entry => entry.split('#')[0])
     targetClusterIds[id] ??= [...clusters]
     if (!unit) {
@@ -316,7 +344,7 @@ export function projectViewLearningUnits<G extends TreeGoal>(tree: ViewUnitTree<
   }
   for (const unit of units) unit.ownGoalIds.sort()
   return { viewId, landscapeId, coverage, ...(stated ? { statedCoverage: stated } : {}), units,
-    goalIdsOutsideUnits: [...new Set(outside)].sort(), structureNodeIds, groupingGoalIds: [], targetNodeIds, targetClusterIds, findings }
+    goalIdsOutsideUnits: [...new Set(outside)].sort(), targetOrder, structureNodeIds, groupingGoalIds: [], targetNodeIds, targetClusterIds, findings }
 }
 
 /** The members of a view family: the views of one subject and Land, compared by rule 4. */
@@ -452,8 +480,11 @@ export function compareViewUnitFamily(members: readonly ViewUnitFamilyMember[]):
 
 /**
  * The units a learner of two merged course profiles sees, from the two views' units: every unit of either view,
- * its own goals the union of both. Where rule 4 is broken the merged units stay a usable tree: each unit keeps the
- * parent of the first view that carries it, and a unit whose parent differs is a level 2 `family` finding.
+ * its own goals the union of both. A goal that is a regular target of a unit in one view and a preparation there in
+ * the other is a regular target of the merged unit, as the backend's merger decides
+ * (`CourseProfileCompositionViewMerger.applyTargetDominantProjectionRole`). Where rule 4 is broken the merged units
+ * stay a usable tree: each unit keeps the parent of the first view that carries it, and a unit whose parent differs
+ * is a level 2 `family` finding.
  */
 export function mergeViewUnitProjections(projections: readonly ViewUnitProjection[]): ViewUnitProjection {
   const viewId = `merged:${projections.map(projection => projection.viewId).join('+')}`
@@ -461,7 +492,13 @@ export function mergeViewUnitProjections(projections: readonly ViewUnitProjectio
   const firstViewOf = new Map<string, string>()
   const units: ProjectedViewUnit[] = []
   const familyFindings: ViewUnitFinding[] = []
+  // Per merged unit the goals that are a regular target in some view: a preparation of the other view does not win.
+  const regularIn = new Map<string, Set<string>>()
   for (const projection of projections) for (const unit of projection.units) {
+    const preparations = new Set(unit.preparationGoalIds)
+    const regular = regularIn.get(unit.id) ?? new Set<string>()
+    unit.ownGoalIds.filter(goalId => !preparations.has(goalId)).forEach(goalId => regular.add(goalId))
+    regularIn.set(unit.id, regular)
     const known = byId.get(unit.id)
     if (!known) {
       const copy = { ...unit, ownGoalIds: [...unit.ownGoalIds], childUnitIds: [], after: [...unit.after],
@@ -487,6 +524,7 @@ export function mergeViewUnitProjections(projections: readonly ViewUnitProjectio
     known.preparationGoalIds = [...new Set([...known.preparationGoalIds, ...unit.preparationGoalIds])].sort()
     known.after = [...new Set([...known.after, ...unit.after])]
   }
+  for (const unit of units) unit.preparationGoalIds = unit.preparationGoalIds.filter(goalId => !regularIn.get(unit.id)!.has(goalId))
   // Every unit has exactly one parent: its parent in the first view that carries it. That parent is a unit of the same
   // view, so the first view that carries the parent is that view or an earlier one, and within one view a parent lies
   // one level higher. Along a chain of parents the pair (index of the first view, depth in it) therefore falls strictly:
@@ -525,6 +563,7 @@ export function mergeViewUnitProjections(projections: readonly ViewUnitProjectio
   const owned = new Set(units.flatMap(unit => unit.ownGoalIds))
   const statements = projections.map(projection => projection.statedCoverage)
   const outside = [...new Set(projections.flatMap(projection => projection.goalIdsOutsideUnits))].filter(id => !owned.has(id)).sort()
+  const targetOrder = mergedTargetOrder(projections, units, outside)
   return {
     viewId,
     landscapeId: projections[0]?.landscapeId ?? '',
@@ -533,12 +572,69 @@ export function mergeViewUnitProjections(projections: readonly ViewUnitProjectio
       : statements.some(statement => statement) ? { statedCoverage: 'partial' as const } : {}),
     units,
     goalIdsOutsideUnits: outside,
+    ...(targetOrder ? { targetOrder } : {}),
     structureNodeIds: [...new Set(projections.flatMap(projection => projection.structureNodeIds))],
     groupingGoalIds: [...new Set(projections.flatMap(projection => projection.groupingGoalIds))],
     targetNodeIds: Object.assign({}, ...projections.map(projection => projection.targetNodeIds)) as Record<string, string[]>,
     targetClusterIds: Object.assign({}, ...projections.map(projection => projection.targetClusterIds)) as Record<string, string[]>,
     findings: [...projections.flatMap(projection => projection.findings), ...familyFindings],
   }
+}
+
+/**
+ * The order of the merged tree's targets, depth first, as the backend's merger lists the children of a merged section:
+ * the first view's children in its order, then the children only a later view has, in that view's order. A section's
+ * place among its siblings is the place of its first target in that view (a view lists a section's targets together).
+ * Undefined when a view carries no order.
+ */
+function mergedTargetOrder(projections: readonly ViewUnitProjection[], units: readonly ProjectedViewUnit[], outside: readonly string[]) {
+  if (projections.some(projection => !projection.targetOrder)) return undefined
+  type Slot = { kind: 'goal' | 'unit'; id: string; key: [number, number] }
+  const views = projections.map(projection => {
+    const rank = new Map(projection.targetOrder!.map((goalId, index) => [goalId, index] as const))
+    const unitById = new Map(projection.units.map(unit => [unit.id, unit]))
+    // The rank of a section: its first target in this view (bottom-up, children after their parent in the list).
+    const first = new Map<string, number>()
+    for (const unit of [...projection.units].reverse()) {
+      first.set(unit.id, Math.min(Number.MAX_SAFE_INTEGER, ...unit.ownGoalIds.map(goalId => rank.get(goalId) ?? Number.MAX_SAFE_INTEGER),
+        ...unit.childUnitIds.map(child => first.get(child) ?? Number.MAX_SAFE_INTEGER)))
+    }
+    return { rank, unitById, first, outside: new Set(projection.goalIdsOutsideUnits) }
+  })
+  const keyOf = (find: (view: typeof views[number]) => number | undefined): [number, number] => {
+    for (const [index, view] of views.entries()) {
+      const value = find(view)
+      if (value !== undefined) return [index, value]
+    }
+    return [views.length, Number.MAX_SAFE_INTEGER]
+  }
+  const slotsOf = (unit: ProjectedViewUnit | undefined): Slot[] => {
+    const goals = unit ? unit.ownGoalIds : outside
+    const children = unit ? unit.childUnitIds : units.filter(candidate => candidate.parentUnitId === undefined).map(candidate => candidate.id)
+    return [
+      ...goals.map((goalId): Slot => ({ kind: 'goal', id: goalId, key: keyOf(view => (unit ? view.unitById.get(unit.id)?.ownGoalIds.includes(goalId)
+        : view.outside.has(goalId)) ? view.rank.get(goalId) : undefined) })),
+      ...children.map((childId): Slot => ({ kind: 'unit', id: childId, key: keyOf(view => view.unitById.has(childId)
+        && (view.unitById.get(childId)!.parentUnitId ?? null) === (unit?.id ?? null) ? view.first.get(childId) : undefined) })),
+    ].sort((left, right) => left.key[0] - right.key[0] || left.key[1] - right.key[1] || (left.id < right.id ? -1 : left.id > right.id ? 1 : 0))
+  }
+  const byId = new Map(units.map(unit => [unit.id, unit]))
+  const order: string[] = [], listed = new Set<string>(), visited = new Set<string>()
+  const visit = (unit: ProjectedViewUnit | undefined) => {
+    for (const slot of slotsOf(unit)) {
+      if (slot.kind === 'goal') {
+        if (!listed.has(slot.id)) {
+          listed.add(slot.id)
+          order.push(slot.id)
+        }
+      } else if (!visited.has(slot.id) && byId.has(slot.id)) {
+        visited.add(slot.id)
+        visit(byId.get(slot.id))
+      }
+    }
+  }
+  visit(undefined)
+  return order
 }
 
 /**

@@ -22,7 +22,7 @@ public class DeckResourceService {
 
     private static final Logger log = LoggerFactory.getLogger(DeckResourceService.class);
     private static final Pattern DECK_FILENAME_PATTERN = Pattern.compile(
-            "^[A-Za-z0-9._-]+(?:_deck|_flashcards_[A-Za-z0-9._-]+)(?:[._][a-z]{2})?\\.json$",
+            "^[A-Za-z0-9._-]+(?:_deck|_recall|_flashcards_[A-Za-z0-9._-]+)(?:[._][a-z]{2})?\\.json$",
             Pattern.CASE_INSENSITIVE);
     // These 20 former public decks remain in the repository as source evidence.
     private static final Pattern RETIRED_MIT_DECK_FILENAME = Pattern.compile(

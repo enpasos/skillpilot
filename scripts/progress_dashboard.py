@@ -15,7 +15,9 @@ the first start. Order and scope of the work are in scripts/config/progress-dash
 school years come from the views.
 
 The plan has the three phases of 3 December 2026. Phase 1: every section of a view that holds a regular target is
-a learning unit, by rule from the commit that carries the rule (the plan names the file that shows it). Phase 2
+a learning unit, by rule from the commit that carries the rule (the plan names the file that shows it; the rule for a
+subject without a view counts only once the backend's half, `CATALOG_RULE_BACKEND`, is there too). Its scopes of Land
+and stage count only where the subject is offered; the others are not applicable and are counted apart. Phase 2
 counts the worst blunders of those units, phase 3 what separates them from the linear algebra course. Phase 2 also
 counts the goals whose image, text or application case a review rejected: the plan names their register, and a
 goal is done once none of its rejected contents is active any more.
@@ -67,6 +69,9 @@ UNIT_SIZE = 8  # understanding goals of one unit, as in the linear algebra cours
 LANDS = tuple("DE-" + code for code in "BW BY BE BB HB HH HE MV NI NW RP SL SN ST SH TH".split())
 STAGES = ("SekI", "SekII", "CrossStage")  # the stage of a learner's scope; a view must name exactly this one
 RULES = ("unitRule", "taskRule", "catalogRule")  # each names the file whose presence shows the rule is in the code
+# The catalog rule has two halves: the plan's marker is the Cockpit's file, and the backend's counterpart must be there
+# too, or a learner's tree and the coach would disagree on the units.
+CATALOG_RULE_BACKEND = "backend/src/main/java/com/skillpilot/backend/service/CatalogUnitsByRule.java"
 MINIMUM_ITEMS, MINIMUM_DAYS = 10, 2  # less progress than this is a side effect of other work, not a pace
 DAY = 86400
 
@@ -331,7 +336,8 @@ def measure_subject(config, files, objects, marker=None, task_marker=None, catal
     """Count one Gymnasium subject in all its Länder; the result depends only on the files it is given."""
     live = marker in files  # the commit carries the rule that every section with a target is a unit
     tasks_follow = task_marker in files  # ... and the rule that a task belongs to the unit of what it examines
-    clusters_are_units = catalog_marker in files  # ... and the rule for a subject a learner gets without a view
+    # ... and the rule for a subject a learner gets without a view, in the Cockpit and in the backend
+    clusters_are_units = catalog_marker in files and CATALOG_RULE_BACKEND in files
     catalog = GYMNASIUM + f"canonical/DE_DEU_S_GYM_CANONICAL_{config['catalog']}.de.json"
     if catalog not in files:
         return {}
@@ -427,12 +433,23 @@ def measure_subject(config, files, objects, marker=None, task_marker=None, catal
     # A learner's scope is a Land and a stage. The backend gives it the view of exactly that stage, of the Land or of
     # all Länder; where there is none, the learner gets the catalog of the subject, whose clusters are units by a rule
     # of its own. Course profile and duration model are left out here, so a scope counts once a view of it exists.
-    with_units = 0
+    # Only a scope that holds the subject counts: a view is offered there, or a current atom of the catalog names the
+    # Land (the atoms name no stage but 26 of Mathematics, so a named Land holds the subject in all three stages). The
+    # others (Chinese in Baden-Württemberg, for example) are not applicable and are counted apart.
+    named = set()
+    for goal_id in atoms:
+        if (goals[goal_id].get("extendedData") or {}).get("applicabilityProjection") == "excluded":
+            continue  # a retired goal is offered nowhere
+        jurisdiction = (goals[goal_id].get("applicability") or {}).get("jurisdiction")
+        named.update([jurisdiction] if isinstance(jurisdiction, str) else jurisdiction or [])
+    with_units = applicable = 0
     for land in LANDS:
         for stage in STAGES:
             views_there = offered[stage, land] + offered[stage, None]
-            with_units += all(views_there) if views_there else clusters_are_units
-    result["lands/all"] = {"scopes": [with_units, len(LANDS) * len(STAGES)]}
+            if views_there or land in named:
+                applicable += 1
+                with_units += all(views_there) if views_there else clusters_are_units
+    result["lands/all"] = {"scopes": [with_units, applicable], "notApplicable": len(LANDS) * len(STAGES) - applicable}
     if hessian:
         result["catalog/beyond-hesse"] = goal_counts(atoms - hessian)
     return result
@@ -559,7 +576,7 @@ def inputs(config, files, markers=()):
 
 def measure(commit, plan, objects, cache, rules):
     marker, task_marker, catalog_marker = ((plan.get(rule) or {}).get("marker") for rule in RULES)
-    markers = tuple(filter(None, (marker, task_marker, catalog_marker)))
+    markers = tuple(filter(None, (marker, task_marker, catalog_marker, catalog_marker and CATALOG_RULE_BACKEND)))
     files = tree(commit, markers)
     counts, live = {}, set()
     for subject, config in [*plan["subjects"].items(), ("course", None)]:
@@ -743,6 +760,13 @@ def forecast(log, plan, now):
                 row = {"kind": kind, "done": done, "total": total, "open": total - done,
                        "week": done - sum(done_at(c, now - 7 * DAY) for c in columns),
                        "points": steps([[e["time"], sum(done_at(c, e["time"]) for c in columns)] for e in log])}
+                # What a scope leaves out of its total because it does not apply there (`lands/all`: the combinations
+                # of Land and stage that do not hold the subject), as of the latest commit.
+                latest_counts = log[-1]["counts"].get(task["subject"]) or {}
+                apart = sum((latest_counts.get(scope) or {}).get("notApplicable", 0) for scope in task["scopes"]
+                            if kind in (latest_counts.get(scope) or {}))
+                if apart:
+                    row["notApplicable"] = apart
                 if row["open"] > 0 and rates[kind]:
                     for name in queue[kind]:
                         queue[kind][name] += row["open"] / rates[kind][name]

@@ -1,0 +1,591 @@
+{
+ "description": "Expected learner trees of the artificial subject Fixfach under the rule of 3 December 2026 for a Gymnasium subject delivered without a view (the learner's Land and stage have no composition view for it; app/src/utils/catalogUnitsByRule.ts). Rule 1: every catalog cluster with a regular target below it is a learning unit; its id and focus id are the cluster's goal ID (here its key), label and labelEn its title and titleEn, parentUnitId the nearest cluster above, ownGoals the atomic goals directly under it (keys sorted), opening its own orientation goal when that is its first child (else null). Rule 2: one place for every goal and cluster: where one of its places lies below another, the lowest wins (by lowest); otherwise the first in catalog order, a depth-first walk from the root in contains order (by first). secondPlaces lists each goal or cluster the catalog places more than once, in catalog order, with the parent it keeps and the parents it leaves. A cluster that the dropped places leave without children has no child either (emptiedClusters). Rule 3: the task rule of package A as reworked after its review (contracts/composition-view/v1.4/examples/task-units/expected-task-places.json, same terms) with the clusters as sections; several tasks moved into one unit keep the order of the learner's tree before the rule (decision R5); tasks gives per task its rule, section (its cluster in the one-place tree), unit and examines (keys sorted); emptiedSections are the clusters the moved tasks leave without a goal. A task examines no orientation goal (correction of the same day): TW in ABI requires only W, the opening of the subject kept in S1, so it examines nothing and stays in ABI (under the rule before the correction it moved to the end of S1). A single root is a section, so staysNoCommonUnit cannot occur; no Gymnasium catalog declares a unit and no learning material binds a cluster by rule, so no cluster is a unit that a moved task passes over (decision R2). A cluster without a goal (emptiedClusters and emptiedSections) stays in the learner's tree as a cluster without children and is no unit; the Cockpit does not show it (a display rule of the Cockpit only, decision R1 of the package A rework of 3 December 2026); notShownInCockpit lists them, and shownSectionAbove gives for each the nearest shown cluster above it, which a focus on it displays (decision R13; null: none, the subject's default focus). units are the units of the learner's tree after all three rules in tree order (pre-order) with children (the cluster's children in the learner's tree in order: goal keys, a child unit as unit:<key>, a cluster without a goal as cluster:<key>); rootChildren the top level. The Cockpit's children of a unit are its children without the entries of notShownInCockpit. Rule 4 (levels; nothing is refused): findings are the findings of the TypeScript validator (validate:learning-units, configuration catalog:<subject>) after the rule: level 2 noTask, aboveEightGoals (more than 8 own ordinary goals), taskOutsideUnits, boardOrder (a cycle in the board order, LU-E2); level 3 opening, R1 (LU-R1), noEnglishLabel, noPromise (every unit: a cluster declares no learning promise), R3 (LU-R3). A level 1 finding (onePlace, coverage, declaration) cannot occur by construction. Goal keys; unitId is the unit's key. Cases: no-view, the scope of a learner for whom no view exists (Lower Saxony, upper stage): the rule applies; view-sek1, the scope of the view catalog-units-sek1.view.json (Lower Saxony, lower stage): the learner gets the view, the rule does not apply, and the units are the view's sections (ids are node ids); no catalog cluster is a unit and no goal carries the mark of the rule.",
+ "subject": "subject.json",
+ "goals": {
+  "R": "e4317f91-6f08-5ac1-a52f-ee09681ce1e7",
+  "W": "23c4fa9a-ce92-530b-998d-fd94c710a336",
+  "S1": "56546234-cf29-5c62-a3cd-34521b180bbc",
+  "T1": "61060abe-17e2-5464-bda7-53bb52bdf6ee",
+  "O1": "7e74a5a4-e978-5562-a937-014303583d52",
+  "G11": "5a3453c4-f34f-5b1c-b1e3-a02e6f9da1e8",
+  "K1": "88ec6666-e126-5bd3-9405-fb41d74d98b3",
+  "G12": "c054509c-ce53-5ba8-b17e-7dbb0aca8c14",
+  "G13": "cbc83a27-e71d-52cf-a10e-8dda3349c32b",
+  "T2": "7e9bde7b-f6a4-5ca2-be66-05e430bb27a5",
+  "G21": "7734c8f4-a4b4-5962-98a9-c3db69a98b5f",
+  "TS2": "23728e1f-5f01-59df-85fb-9b01f8f3009f",
+  "T5": "2f07fd54-ab50-5478-b508-72801db72ece",
+  "O5": "b4d730fa-b304-5196-bcea-4885805f5129",
+  "G51": "01bf26c0-9555-511f-9e2c-a304edb87b0f",
+  "G52": "699b497c-a8f8-5f08-b468-7ab708290161",
+  "G53": "ae66ab63-95f4-506a-ad20-27a63332d697",
+  "G54": "bcab93f0-48c0-592f-bb1a-49a644f4bb73",
+  "G55": "90b8840a-da32-56aa-9bb5-4acd08fe39f8",
+  "G56": "2f9ec816-75bd-56e3-aa5b-49c80a51375d",
+  "G57": "cd499c39-3c1a-5681-8fba-9b2bfb29caf7",
+  "G58": "9d58718d-8a03-5585-9c70-1a464b33d8ef",
+  "G59": "e3e5c2df-42ba-549e-8bd3-8a1e5d80238b",
+  "T5A": "8646af35-47cd-56ad-9d8f-a7b51c073912",
+  "S2": "89a95233-25b6-533d-a979-a52e6cbb2380",
+  "T3": "b82eef08-f1c6-5b0e-b8bd-2c7f34affd9e",
+  "O3": "197920f3-2a43-52a2-b205-23fc76213253",
+  "G31": "e4efde0c-61ed-5b23-9246-04da3d41d32b",
+  "G32": "17b3d4ba-89b8-5a4a-949e-5c765abd69a3",
+  "GS": "846e8657-8625-5338-830e-82d0ae4829ac",
+  "T3A": "29de6fc8-c341-59ec-a617-7480dcff52d2",
+  "T4": "29b7ffb2-6949-5798-b915-6beaa0a279cb",
+  "O4": "b41213cb-b74b-545e-a23e-6ce5d54f1925",
+  "G41": "fb88e4c3-dfa1-522f-bb07-83c0f4be7780",
+  "G42": "2df629e4-9980-5374-8abd-57ed36a2b00a",
+  "KD": "eea11bfb-0dcf-50bc-ace2-e2f7bebe3887",
+  "GD1": "279d29c5-f715-5eea-acbe-5604c1203ad7",
+  "TD1": "328f8636-333e-579e-a2b0-60f6d2a2cd0f",
+  "T4A": "46677e9d-5601-5360-ad5d-4452927171a4",
+  "UEB": "c9fff5aa-9f75-5246-957f-e1340f2a90a8",
+  "TU1": "879003c3-fa9f-52dc-9c75-6e0fc7455c72",
+  "TU2": "ce2a684d-ffad-55e4-b7e6-d8a4e73957a6",
+  "ABI": "6054587b-a6be-5fb0-9c7f-64cf326f0bed",
+  "TA1": "5d469e5c-1b0b-5824-b719-62248ea1ef23",
+  "TN": "4443b4a6-09cd-523b-8479-eced864f227b",
+  "TW": "ccb64d30-0733-5962-9ef8-1da8202ab4e9",
+  "LEER": "aee0ba6f-7298-5546-85bb-2dbd82f0e402"
+ },
+ "cases": [
+  {
+   "id": "no-view",
+   "scope": {
+    "schoolForm": "Gymnasium",
+    "jurisdiction": "DE-NI",
+    "stage": "SekII"
+   },
+   "view": null,
+   "ruleApplies": true,
+   "secondPlaces": [
+    {
+     "goal": "W",
+     "kept": "S1",
+     "dropped": [
+      "R"
+     ],
+     "by": "lowest",
+     "cluster": false
+    },
+    {
+     "goal": "GS",
+     "kept": "T3",
+     "dropped": [
+      "T4"
+     ],
+     "by": "first",
+     "cluster": false
+    },
+    {
+     "goal": "G41",
+     "kept": "T4",
+     "dropped": [
+      "LEER"
+     ],
+     "by": "first",
+     "cluster": false
+    },
+    {
+     "goal": "KD",
+     "kept": "T4",
+     "dropped": [
+      "S2"
+     ],
+     "by": "lowest",
+     "cluster": true
+    }
+   ],
+   "emptiedClusters": [
+    "LEER"
+   ],
+   "emptiedSections": [
+    "UEB"
+   ],
+   "notShownInCockpit": [
+    "LEER",
+    "UEB"
+   ],
+   "shownSectionAbove": {
+    "LEER": "R",
+    "UEB": "R"
+   },
+   "tasks": {
+    "TS2": {
+     "rule": "stays",
+     "section": "T2",
+     "unit": "T2",
+     "examines": [
+      "G21"
+     ]
+    },
+    "T5A": {
+     "rule": "stays",
+     "section": "T5",
+     "unit": "T5",
+     "examines": [
+      "G51",
+      "G52",
+      "G53",
+      "G54",
+      "G55",
+      "G56",
+      "G57",
+      "G58",
+      "G59"
+     ]
+    },
+    "T3A": {
+     "rule": "stays",
+     "section": "T3",
+     "unit": "T3",
+     "examines": [
+      "G31",
+      "G32",
+      "GS"
+     ]
+    },
+    "TD1": {
+     "rule": "stays",
+     "section": "KD",
+     "unit": "KD",
+     "examines": [
+      "GD1"
+     ]
+    },
+    "T4A": {
+     "rule": "stays",
+     "section": "T4",
+     "unit": "T4",
+     "examines": [
+      "G41",
+      "G42"
+     ]
+    },
+    "TU1": {
+     "rule": "moves",
+     "section": "UEB",
+     "unit": "T1",
+     "examines": [
+      "G11"
+     ]
+    },
+    "TU2": {
+     "rule": "moves",
+     "section": "UEB",
+     "unit": "S2",
+     "examines": [
+      "G31",
+      "G41"
+     ]
+    },
+    "TA1": {
+     "rule": "closesUnitAbove",
+     "section": "ABI",
+     "unit": "R",
+     "examines": [
+      "G11",
+      "G31"
+     ]
+    },
+    "TN": {
+     "rule": "staysNoExaminedGoal",
+     "section": "ABI",
+     "unit": null,
+     "examines": []
+    },
+    "TW": {
+     "rule": "staysNoExaminedGoal",
+     "section": "ABI",
+     "unit": null,
+     "examines": []
+    }
+   },
+   "counts": {
+    "stays": 5,
+    "closesUnitAbove": 1,
+    "moves": 2,
+    "staysNoExaminedGoal": 2,
+    "staysNoCommonUnit": 0
+   },
+   "rootChildren": [
+    "unit:R"
+   ],
+   "units": [
+    {
+     "id": "R",
+     "parentUnitId": null,
+     "children": [
+      "unit:S1",
+      "unit:S2",
+      "cluster:UEB",
+      "unit:ABI",
+      "cluster:LEER"
+     ],
+     "ownGoals": [],
+     "opening": null,
+     "label": "Fixfach",
+     "labelEn": "Fixture subject"
+    },
+    {
+     "id": "S1",
+     "parentUnitId": "R",
+     "children": [
+      "W",
+      "unit:T1",
+      "unit:T2",
+      "unit:T5"
+     ],
+     "ownGoals": [
+      "W"
+     ],
+     "opening": "W",
+     "label": "Erster Bereich",
+     "labelEn": "First area"
+    },
+    {
+     "id": "T1",
+     "parentUnitId": "S1",
+     "children": [
+      "O1",
+      "G11",
+      "unit:K1",
+      "TU1"
+     ],
+     "ownGoals": [
+      "G11",
+      "O1",
+      "TU1"
+     ],
+     "opening": "O1",
+     "label": "Thema 1",
+     "labelEn": "Topic 1"
+    },
+    {
+     "id": "K1",
+     "parentUnitId": "T1",
+     "children": [
+      "G12",
+      "G13"
+     ],
+     "ownGoals": [
+      "G12",
+      "G13"
+     ],
+     "opening": null,
+     "label": "Vertiefung 1",
+     "labelEn": null
+    },
+    {
+     "id": "T2",
+     "parentUnitId": "S1",
+     "children": [
+      "G21",
+      "TS2"
+     ],
+     "ownGoals": [
+      "G21",
+      "TS2"
+     ],
+     "opening": null,
+     "label": "Thema 2",
+     "labelEn": "Topic 2"
+    },
+    {
+     "id": "T5",
+     "parentUnitId": "S1",
+     "children": [
+      "O5",
+      "G51",
+      "G52",
+      "G53",
+      "G54",
+      "G55",
+      "G56",
+      "G57",
+      "G58",
+      "G59",
+      "T5A"
+     ],
+     "ownGoals": [
+      "G51",
+      "G52",
+      "G53",
+      "G54",
+      "G55",
+      "G56",
+      "G57",
+      "G58",
+      "G59",
+      "O5",
+      "T5A"
+     ],
+     "opening": "O5",
+     "label": "Thema 5",
+     "labelEn": "Topic 5"
+    },
+    {
+     "id": "S2",
+     "parentUnitId": "R",
+     "children": [
+      "unit:T3",
+      "unit:T4",
+      "TU2"
+     ],
+     "ownGoals": [
+      "TU2"
+     ],
+     "opening": null,
+     "label": "Zweiter Bereich",
+     "labelEn": "Second area"
+    },
+    {
+     "id": "T3",
+     "parentUnitId": "S2",
+     "children": [
+      "O3",
+      "G31",
+      "G32",
+      "GS",
+      "T3A"
+     ],
+     "ownGoals": [
+      "G31",
+      "G32",
+      "GS",
+      "O3",
+      "T3A"
+     ],
+     "opening": "O3",
+     "label": "Thema 3",
+     "labelEn": "Topic 3"
+    },
+    {
+     "id": "T4",
+     "parentUnitId": "S2",
+     "children": [
+      "O4",
+      "G41",
+      "G42",
+      "unit:KD",
+      "T4A"
+     ],
+     "ownGoals": [
+      "G41",
+      "G42",
+      "O4",
+      "T4A"
+     ],
+     "opening": "O4",
+     "label": "Thema 4",
+     "labelEn": "Topic 4"
+    },
+    {
+     "id": "KD",
+     "parentUnitId": "T4",
+     "children": [
+      "GD1",
+      "TD1"
+     ],
+     "ownGoals": [
+      "GD1",
+      "TD1"
+     ],
+     "opening": null,
+     "label": "Doppelt eingeordneter Bereich",
+     "labelEn": "Area placed twice"
+    },
+    {
+     "id": "ABI",
+     "parentUnitId": "R",
+     "children": [
+      "TA1",
+      "TN",
+      "TW"
+     ],
+     "ownGoals": [
+      "TA1",
+      "TN",
+      "TW"
+     ],
+     "opening": null,
+     "label": "Abschlussprüfung",
+     "labelEn": "Final examination"
+    }
+   ],
+   "findings": [
+    {
+     "level": 2,
+     "rule": "noTask",
+     "unitId": "K1"
+    },
+    {
+     "level": 2,
+     "rule": "aboveEightGoals",
+     "unitId": "T5"
+    },
+    {
+     "level": 2,
+     "rule": "taskOutsideUnits",
+     "unitId": "ABI",
+     "goalId": "TN"
+    },
+    {
+     "level": 2,
+     "rule": "taskOutsideUnits",
+     "unitId": "ABI",
+     "goalId": "TW"
+    },
+    {
+     "level": 2,
+     "rule": "boardOrder",
+     "unitId": "S2"
+    },
+    {
+     "level": 3,
+     "rule": "opening",
+     "unitId": "K1"
+    },
+    {
+     "level": 3,
+     "rule": "opening",
+     "unitId": "T2"
+    },
+    {
+     "level": 3,
+     "rule": "opening",
+     "unitId": "S2"
+    },
+    {
+     "level": 3,
+     "rule": "opening",
+     "unitId": "KD"
+    },
+    {
+     "level": 3,
+     "rule": "opening",
+     "unitId": "ABI"
+    },
+    {
+     "level": 3,
+     "rule": "R1",
+     "unitId": "K1",
+     "goalId": "G12"
+    },
+    {
+     "level": 3,
+     "rule": "R1",
+     "unitId": "K1",
+     "goalId": "G13"
+    },
+    {
+     "level": 3,
+     "rule": "noEnglishLabel",
+     "unitId": "K1"
+    },
+    {
+     "level": 3,
+     "rule": "noPromise",
+     "unitId": "R"
+    },
+    {
+     "level": 3,
+     "rule": "noPromise",
+     "unitId": "S1"
+    },
+    {
+     "level": 3,
+     "rule": "noPromise",
+     "unitId": "T1"
+    },
+    {
+     "level": 3,
+     "rule": "noPromise",
+     "unitId": "K1"
+    },
+    {
+     "level": 3,
+     "rule": "noPromise",
+     "unitId": "T2"
+    },
+    {
+     "level": 3,
+     "rule": "noPromise",
+     "unitId": "T5"
+    },
+    {
+     "level": 3,
+     "rule": "noPromise",
+     "unitId": "S2"
+    },
+    {
+     "level": 3,
+     "rule": "noPromise",
+     "unitId": "T3"
+    },
+    {
+     "level": 3,
+     "rule": "noPromise",
+     "unitId": "T4"
+    },
+    {
+     "level": 3,
+     "rule": "noPromise",
+     "unitId": "KD"
+    },
+    {
+     "level": 3,
+     "rule": "noPromise",
+     "unitId": "ABI"
+    },
+    {
+     "level": 3,
+     "rule": "R3",
+     "unitId": "T2",
+     "goalId": "TS2"
+    }
+   ]
+  },
+  {
+   "id": "view-sek1",
+   "scope": {
+    "schoolForm": "Gymnasium",
+    "jurisdiction": "DE-NI",
+    "stage": "SekI"
+   },
+   "view": "catalog-units-sek1.view.json",
+   "ruleApplies": false,
+   "units": [
+    {
+     "id": "sek1",
+     "parentUnitId": null,
+     "ownGoals": [
+      "W"
+     ],
+     "opening": "W"
+    },
+    {
+     "id": "thema-1",
+     "parentUnitId": "sek1",
+     "ownGoals": [
+      "G11",
+      "O1",
+      "TU1"
+     ],
+     "opening": "O1"
+    },
+    {
+     "id": "thema-2",
+     "parentUnitId": "sek1",
+     "ownGoals": [
+      "G21",
+      "TS2"
+     ],
+     "opening": null
+    }
+   ]
+  }
+ ]
+}
