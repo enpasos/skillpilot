@@ -7,7 +7,8 @@
 > auf `pass`.
 
 Dieses Runbook regelt Support und Incident Response für den bestehenden
-Personal-Marketplace-Kandidaten `skillpilot-coach-v1` sowie dessen dedizierten Remote-Connector.
+Personal-Marketplace-Kandidaten `skillpilot-coach` (bis Version 1.1.16 als `skillpilot-coach-v1`
+veröffentlicht) sowie dessen dedizierten Remote-Connector.
 Es autorisiert weder eine Veröffentlichung noch eine Änderung der Produktionskonfiguration,
 einen Token- oder Sitzungswiderruf oder eine Ausweitung des getesteten Client-Vertrags.
 Der eingefrorene Vertrag für OpenAI Coach v1 bleibt unverändert.

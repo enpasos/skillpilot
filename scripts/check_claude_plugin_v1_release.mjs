@@ -365,7 +365,7 @@ export function verifyClaudePluginV1Release({
     "Plugin lifecycle must exclude Claude Free, iOS, Android in-app installation, Desktop Chat, Cowork, public Claude Code, hooks and subagent claims.",
   );
   check(
-    lifecycle?.productOwnerAuthorization?.approvedAt === "2026-12-03"
+    lifecycle?.productOwnerAuthorization?.approvedAt === "2026-12-04"
       && lifecycle?.productOwnerAuthorization?.approvedBy === "product-owner"
       && /local preparation of the exact SkillPilot Coach 1\.2\.0 candidate/u.test(lifecycle?.productOwnerAuthorization?.scope ?? "")
       && /Preserve all published 1\.1\.16 files and evidence/u.test(lifecycle?.productOwnerAuthorization?.scope ?? "")

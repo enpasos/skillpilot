@@ -9,6 +9,7 @@ import {
   CLAUDE_MARKETPLACE_REPOSITORY_URL,
   CLAUDE_PLUGINS_DISCOVER_URL,
   CLAUDE_PLUGIN_BETA_REQUIREMENTS,
+  CLAUDE_PLUGIN_ID,
   CLAUDE_PLUGIN_PUBLICATION_INDEX_URL,
   loadClaudePluginPublicationIndex,
   parseClaudePluginPublicationIndex,
@@ -21,14 +22,14 @@ const validIndex = {
   preparedAt: '2026-08-25T12:00:00.000Z',
   plugins: [
     {
-      id: 'skillpilot-coach-v1',
-      name: 'SkillPilot Claude Coach',
-      version: '1.1.2',
+      id: 'skillpilot-coach',
+      name: 'SkillPilot Coach',
+      version: '1.2.0',
       status: 'beta',
-      filename: 'skillpilot-coach-v1-1.1.2.plugin',
+      filename: 'skillpilot-coach-1.2.0.plugin',
       bytes: 42_000,
       sha256: digest,
-      downloadUrl: `/api/public/claude/plugins/skillpilot-coach-v1/1.1.2/sha256-${digest}/skillpilot-coach-v1-1.1.2.plugin`,
+      downloadUrl: `/api/public/claude/plugins/skillpilot-coach/1.2.0/sha256-${digest}/skillpilot-coach-1.2.0.plugin`,
       sourceUrl: 'https://github.com/enpasos/skillpilot',
       privacyUrl: 'https://skillpilot.com/privacy',
       termsUrl: 'https://skillpilot.com/legal',
@@ -63,10 +64,11 @@ assert.equal(parsed.channel, 'beta')
 assert.equal(parsed.plugins[0]?.requirements.minimumAge, 18)
 assert.equal(parsed.plugins[0]?.requirements.voiceMode, false)
 assert.deepEqual(parsed.plugins[0]?.requirements.testedSurfaces, [])
-for (const version of ['1.1.2', '1.1.3', '1.1.4', '1.1.5', '1.2.0']) {
+assert.equal(CLAUDE_PLUGIN_ID, 'skillpilot-coach')
+for (const version of ['1.2.0', '1.2.1', '1.3.0', '1.10.4']) {
   const current = parseClaudePluginPublicationIndex(indexForVersion(version)).plugins[0]!
   assert.equal(current.version, version, 'the publication index selects compatible newer versions without a frontend rebuild')
-  assert.equal(current.filename, `skillpilot-coach-v1-${version}.plugin`)
+  assert.equal(current.filename, `skillpilot-coach-${version}.plugin`)
 }
 
 const originalFetch = globalThis.fetch
@@ -176,7 +178,7 @@ assert.throws(
 )
 
 const nonCanonicalDownload = cloneValidIndex()
-nonCanonicalDownload.plugins[0]!.downloadUrl = '/api/public/claude/plugins/skillpilot-coach-v1-1.1.2.plugin'
+nonCanonicalDownload.plugins[0]!.downloadUrl = '/api/public/claude/plugins/skillpilot-coach-1.2.0.plugin'
 assert.throws(
   () => parseClaudePluginPublicationIndex(nonCanonicalDownload),
   /downloadUrl must match the versioned SHA-256 artifact path/u,
@@ -208,10 +210,10 @@ assert.throws(
   /sha256 must contain 64 hexadecimal characters/u,
 )
 
-for (const retiredVersion of ['0.9.9', '1.0.4', '1.1.0', '1.1.1', '2.0.0']) {
+for (const retiredVersion of ['0.9.9', '1.0.4', '1.1.0', '1.1.1', '1.1.16', '2.0.0']) {
   assert.throws(
     () => parseClaudePluginPublicationIndex(indexForVersion(retiredVersion)),
-    /version must be a compatible 1\.x release at least 1\.1\.2/u,
+    /version must be a compatible 1\.x release at least 1\.2\.0/u,
     `the first-party guide must reject retired or incompatible Claude ${retiredVersion}`,
   )
 }
@@ -225,10 +227,10 @@ assert.throws(
   () => parseClaudePluginPublicationIndex(indexForVersion('1.9007199254740992.0')),
   /version must be a compatible 1\.x release/u,
 )
-const mismatchedVersion = indexForVersion('1.2.0')
+const mismatchedVersion = indexForVersion('1.2.1')
 mismatchedVersion.plugins[0]!.filename = validIndex.plugins[0]!.filename
 assert.throws(() => parseClaudePluginPublicationIndex(mismatchedVersion), /filename must equal/u)
-const mismatchedVersionPath = indexForVersion('1.2.0')
+const mismatchedVersionPath = indexForVersion('1.2.1')
 mismatchedVersionPath.plugins[0]!.downloadUrl = validIndex.plugins[0]!.downloadUrl
 assert.throws(() => parseClaudePluginPublicationIndex(mismatchedVersionPath), /versioned SHA-256 artifact path/u)
 const mismatchedDigestPath = cloneValidIndex()
@@ -248,19 +250,45 @@ for (const downloadUrl of [
 
 const wrongPlugin = cloneValidIndex()
 wrongPlugin.plugins[0]!.id = 'different-plugin'
-wrongPlugin.plugins[0]!.filename = 'different-plugin-1.1.2.plugin'
-wrongPlugin.plugins[0]!.downloadUrl = `/api/public/claude/plugins/different-plugin/1.1.2/sha256-${digest}/different-plugin-1.1.2.plugin`
+wrongPlugin.plugins[0]!.filename = 'different-plugin-1.2.0.plugin'
+wrongPlugin.plugins[0]!.downloadUrl = `/api/public/claude/plugins/different-plugin/1.2.0/sha256-${digest}/different-plugin-1.2.0.plugin`
 assert.throws(
   () => parseClaudePluginPublicationIndex(wrongPlugin),
-  /id must equal skillpilot-coach-v1/u,
+  /id must equal skillpilot-coach$/u,
 )
+// The earlier plugin name belongs to the versions up to 1.1.16, which name the connector
+// address served before the cutover. The guide never offers one of them.
+for (const earlierVersion of ['1.1.16', '1.2.0']) {
+  const earlierName = indexForVersion(earlierVersion)
+  earlierName.plugins[0]!.id = 'skillpilot-coach-v1'
+  earlierName.plugins[0]!.filename = `skillpilot-coach-v1-${earlierVersion}.plugin`
+  earlierName.plugins[0]!.downloadUrl =
+    `/api/public/claude/plugins/skillpilot-coach-v1/${earlierVersion}/sha256-${digest}/skillpilot-coach-v1-${earlierVersion}.plugin`
+  assert.throws(
+    () => parseClaudePluginPublicationIndex(earlierName),
+    /id must equal skillpilot-coach$/u,
+  )
+}
 
 const productionIndexPath = resolve(
   dirname(fileURLToPath(import.meta.url)),
   '../../../backend/src/main/resources/claude-plugin-publication/index.json',
 )
-const productionIndex = parseClaudePluginPublicationIndex(
-  JSON.parse(readFileSync(productionIndexPath, 'utf8')) as unknown,
+// The checked-in index is the immutable record of the publication of 1.1.7 under the
+// earlier plugin name; the backend build generates the index it serves. The record keeps
+// the guide approval of that release, and this guide refuses an index of the earlier name.
+const productionIndex = JSON.parse(readFileSync(productionIndexPath, 'utf8')) as {
+  plugins: Array<{
+    id: string
+    version: string
+    sha256: string
+    privacyUrl: string
+    requirements: typeof CLAUDE_PLUGIN_BETA_REQUIREMENTS
+  }>
+}
+assert.throws(
+  () => parseClaudePluginPublicationIndex(productionIndex),
+  /id must equal skillpilot-coach$/u,
 )
 assert.equal(productionIndex.plugins.length, 1)
 assert.equal(productionIndex.plugins[0]?.id, 'skillpilot-coach-v1')
@@ -268,11 +296,12 @@ const candidateManifest = JSON.parse(readFileSync(resolve(
   dirname(fileURLToPath(import.meta.url)),
   '../../../ai/claude/plugin/skillpilot-coach-v1/.claude-plugin/plugin.json',
 ), 'utf8')) as { name: string, version: string }
-assert.equal(productionIndex.plugins[0]?.id, candidateManifest.name)
+assert.equal(candidateManifest.name, CLAUDE_PLUGIN_ID)
 const publishedVersion = productionIndex.plugins[0]!.version
 assert.equal(productionIndex.plugins[0]?.requirements.plan, 'claude-pro')
 assert.deepEqual(productionIndex.plugins[0]?.requirements, CLAUDE_PLUGIN_BETA_REQUIREMENTS)
-assert.equal(productionIndex.plugins[0]?.privacyUrl, CLAUDE_CONNECTOR_PRIVACY_URL)
+assert.equal(productionIndex.plugins[0]?.privacyUrl, 'https://mcp-claude-v1.skillpilot.com/privacy')
+assert.equal(CLAUDE_CONNECTOR_PRIVACY_URL, 'https://mcp-claude.skillpilot.com/privacy')
 
 const marketplaceLanePath = resolve(
   dirname(fileURLToPath(import.meta.url)),
@@ -639,6 +668,10 @@ for (const requiredNavigationCopy of [
   'Do not add a second manual connector',
   'cannot automatically read the version installed in your Claude account',
   'Return to SkillPilot',
+  'Entferne „SkillPilot Coach v1“ unter „Deine Plugins“',
+  'Dein Lernfortschritt bleibt erhalten',
+  'Remove SkillPilot Coach v1 under Your plugins',
+  'Your learning progress stays',
 ]) {
   assert(pluginCatalogSource.includes(requiredNavigationCopy),
     `plugin guide contains the required Claude Web navigation copy: ${requiredNavigationCopy}`)
@@ -647,6 +680,8 @@ assert.match(pluginCatalogSource, /to="\/"/u)
 assert.match(pluginCatalogSource, /Claude Pro/u)
 assert.match(pluginCatalogSource, /data-testid="claude-plugin-marketplace-guide"/u)
 assert.match(pluginCatalogSource, /data-testid="claude-plugin-direct-upload-guide"/u)
+assert.match(pluginCatalogSource, /data-testid="claude-plugin-rename-notice"/u)
+assert.doesNotMatch(pluginCatalogSource, /cardTitle: 'SkillPilot Coach v1'/u)
 assert.doesNotMatch(pluginCatalogSource, /mcp-claude-v1\.skillpilot\.com/u)
 assert.doesNotMatch(pluginCatalogSource, /benutzerdefinierten Konnektor hinzufügen|Add custom connector/u)
 assert.doesNotMatch(pluginCatalogSource, /Löschen, Neuinstallieren oder Datei-Upload sind keine bestätigten Updatewege|Removal, reinstallation, or file upload are not confirmed update routes/u)

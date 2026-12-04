@@ -278,7 +278,9 @@ vom Product Owner geprüft und protokolliert wurde.
 
 Das Paket unter `ai/claude/plugin/skillpilot-coach-v1/` bündelt den wiederverwendbaren SkillPilot-Coaching-Skill
 mit einer Deklaration für denselben Remote-Connector; der Connector bleibt
-alleiniger Eigentümer aller vierzehn Tools und beider MCP-Apps-UIs. SkillPilot Coach v1
+alleiniger Eigentümer aller vierzehn Tools und beider MCP-Apps-UIs. Das Plugin wird ab
+Version 1.2.0 als SkillPilot Coach (`skillpilot-coach`) veröffentlicht und hieß bis 1.1.16
+SkillPilot Coach v1 (`skillpilot-coach-v1`); der Ordner behält seinen Pfad. Es
 enthält weder Hooks noch Subagents. Es erhebt keinen Anspruch auf Unterstützung von Claude Desktop Chat oder Cowork.
 Jede zusätzliche Oberfläche erfordert separate Abnahmenachweise und ein
 späteres geprüftes Release, bevor SkillPilot damit wirbt.
@@ -320,11 +322,15 @@ und Aufwand „mittel", und das Urteil wird aus dem öffentlichen Backend gelese
 Lernern, die der Test wieder löscht. Das Gate ist erst mit einem vollständigen bestandenen Lauf
 erfüllt, bei dem der Kandidat im Konto installiert ist. Der Lauf `2026-11-28T04-13-07.053Z` hat
 mit dem installierten Plugin-Kandidaten 1.1.15 bestanden; der Product Owner hat ihn am
-28. November 2026 angenommen. Das Gate ist in beiden Dossiers erfüllt: Das Connector-Gate nennt
+28. November 2026 angenommen. Das Connector-Gate nennt
 den Plugin-Nachweis desselben Laufs (`plugin:automated-coach-web-ui-e2e-final-candidate`). Der
 Product Owner hat am selben Tag entschieden, dass ein neuer Plugin-Kandidat keinen neuen
 vollständigen Lauf braucht: Die Produktion ändert sich auch nach der Einreichung weiter, und der
-Nachweis gilt für spätere Kandidaten weiter.
+Nachweis gilt für spätere Kandidaten weiter. Für 1.1.16 galt er weiter. Der Kandidat der
+Umschaltung ist die Ausnahme: Jener Lauf fand am früheren Endpunkt und mit dem früheren Namen des
+Plugins statt. Deshalb hat der Product Owner am 4. Dezember 2026 entschieden, dass das Gate in
+beiden Dossiers wieder offen ist, bis nach der Umschaltung ein vollständiger Lauf mit
+installiertem SkillPilot Coach 1.2.0 besteht.
 
 Als Vorprüfung dient `node scripts/claude_plugin_e2e.mjs run`, beschrieben in
 [Claude plugin pre-check with a real model](../qa-ci/claude-plugin-e2e.md). Sie führt

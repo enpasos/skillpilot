@@ -32,10 +32,10 @@ test("checked-in public plugin lane is structurally valid but fail-closed PRE_SU
   assert.equal(result.requiredPendingCount, pendingGateCount);
   assert.equal(result.blockers.length, pendingGateCount);
   assert.ok(pendingGateCount > 0);
-  assert.equal(result.pluginVersion, "1.1.16");
+  assert.equal(result.pluginVersion, "1.2.0");
 
   const baseline = readJson(repositoryRoot, `${releasePath}/contract-baseline.json`);
-  assert.equal(baseline.pluginVersion, "1.1.16");
+  assert.equal(baseline.pluginVersion, "1.2.0");
   assert.equal(baseline.remoteContract.tools.length, 14);
   assert.deepEqual(baseline.remoteContract.optionalCompletionTools, [
     "confirm_skillpilot_completion_contract",
@@ -61,7 +61,15 @@ test("checked-in public plugin lane is structurally valid but fail-closed PRE_SU
   );
 });
 
-test("the published 1.1.15 release dossier remains immutable beside the local 1.1.16 candidate", (t) => {
+test("the published 1.1.16 release dossier remains immutable beside the local 1.2.0 candidate", (t) => {
+  const fixture = createFixture(t);
+  const historicalPath = resolve(fixture, releasePath, "history/1.1.16/marketplace-publication.json");
+  writeFileSync(historicalPath, `${readFileSync(historicalPath, "utf8")}\n`);
+  const result = verifyClaudePluginV1Release({ repositoryRoot: fixture });
+  assert.match(result.errors.join("\n"), /Historical plugin release file changed: 1\.1\.16\/marketplace-publication\.json/u);
+});
+
+test("the published 1.1.15 release dossier remains immutable history", (t) => {
   const fixture = createFixture(t);
   const historicalPath = resolve(fixture, releasePath, "history/1.1.15/marketplace-publication.json");
   writeFileSync(historicalPath, `${readFileSync(historicalPath, "utf8")}\n`);
@@ -77,15 +85,31 @@ test("the published 1.1.14 release dossier remains immutable history", (t) => {
   assert.match(result.errors.join("\n"), /Historical plugin release file changed: 1\.1\.14\/marketplace-publication\.json/u);
 });
 
-test("a service-test record made with 1.1.15 carries over to the 1.1.16 candidate", () => {
+test("the web test made with 1.1.15 carried over to 1.1.16 and is open again for the cutover candidate", () => {
+  // Its record stays valid until a change touches what it proves. The cutover changes the
+  // endpoint, the plugin's name and the connection (Product Owner, 4 December 2026).
   const evidence = readJson(repositoryRoot, `${releasePath}/evidence-manifest.json`);
   const baseline = readJson(repositoryRoot, `${releasePath}/contract-baseline.json`);
-  const historical = readJson(repositoryRoot, `${releasePath}/history/1.1.15/contract-baseline.json`);
+  const gates = readJson(repositoryRoot, `${releasePath}/release-gates.json`);
+  const carried = evidenceEntry(
+    readJson(repositoryRoot, `${releasePath}/history/1.1.16/evidence-manifest.json`),
+    "automated-coach-web-ui-e2e-final-candidate",
+  );
+  const made = readJson(repositoryRoot, `${releasePath}/history/1.1.15/contract-baseline.json`);
+  const carriedTo = readJson(repositoryRoot, `${releasePath}/history/1.1.16/contract-baseline.json`);
+  assert.equal(carried.status, "approved");
+  assert.equal(carried.candidateContractSha256, made.candidateContractSha256);
+  assert.equal(carried.candidateRevision, made.baseRevision);
+  assert.notEqual(carried.candidateContractSha256, carriedTo.candidateContractSha256);
+
   const web = evidenceEntry(evidence, "automated-coach-web-ui-e2e-final-candidate");
-  assert.equal(web.status, "approved");
-  assert.equal(web.candidateContractSha256, historical.candidateContractSha256);
-  assert.equal(web.candidateRevision, historical.baseRevision);
-  assert.notEqual(web.candidateContractSha256, baseline.candidateContractSha256);
+  assert.equal(web.status, "reference_required");
+  assert.equal(web.externalEvidenceId, null);
+  assert.equal(web.approvedBy, null);
+  assert.equal(
+    gates.gates.find(({ id }) => id === "automated-coach-web-ui-e2e").status,
+    "pending",
+  );
   for (const id of [
     "plugin-package-structural-final-candidate",
     "anthropic-plugin-cli-validation-final-candidate",

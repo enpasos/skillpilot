@@ -37,7 +37,7 @@ Unter **Los geht’s** wählst du **Claude-Lerncoach** und dann **Plugin einrich
 
     ![Claude Web zeigt das Repository-Feld, die automatische Synchronisierung und die Schaltfläche „Synchronisieren“.](quickstart-claude-marketplace.de.webp)
 
-3. **Plugin hinzufügen.** Suche unter **Entdecken** nach **SkillPilot Coach v1** aus dem Marketplace **skillpilot-claude-marketplace**. Vergleiche die Version mit der Angabe im Tab **SkillPilot-Plugins**. Wähle **Hinzufügen**. Unter **Deine Plugins** sollte der Coach jetzt als aktiviert erscheinen.
+3. **Plugin hinzufügen.** Suche unter **Entdecken** nach **SkillPilot Coach** aus dem Marketplace **skillpilot-claude-marketplace**. Vergleiche die Version mit der Angabe im Tab **SkillPilot-Plugins**. Wähle **Hinzufügen**. Unter **Deine Plugins** sollte der Coach jetzt als aktiviert erscheinen. Das Plugin hieß früher **SkillPilot Coach v1**: Ist es noch installiert, entferne es vorher, denn Claude aktualisiert es nicht auf den neuen Namen. Bietet der Marketplace nur **SkillPilot Coach v1** an, nutze die Plugin-Datei aus dem Tab **SkillPilot-Plugins**.
 4. **Verbinden.** Öffne im installierten Plugin **Konnektoren → skillpilot**. Falls nötig, wähle **Verbinden**, melde dich an und bestätige die Freigabe. Sobald dort **Verbunden** steht, kannst du mit dem Lernen starten.
 
 ![Unter „Konnektoren“ zeigt Claude beim Eintrag „skillpilot“ den Status „Verbunden“.](quickstart-claude-connector.de.webp)

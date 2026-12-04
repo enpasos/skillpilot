@@ -7,7 +7,8 @@
 > to `pass`.
 
 This runbook covers support and incident response for the existing
-`skillpilot-coach-v1` personal-marketplace candidate and its dedicated remote
+`skillpilot-coach` personal-marketplace candidate (published as
+`skillpilot-coach-v1` up to version 1.1.16) and its dedicated remote
 connector. It does not authorize publication, a production configuration
 change, token or session revocation, or an expansion of the tested client
 contract. The frozen OpenAI Coach v1 contract remains unchanged.

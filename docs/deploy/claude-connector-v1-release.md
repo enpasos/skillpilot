@@ -279,8 +279,10 @@ the Product Owner.
 
 The package at `ai/claude/plugin/skillpilot-coach-v1/` bundles the reusable SkillPilot coaching
 Skill with one declaration for the same remote connector; the connector remains
-the sole owner of all fourteen tools and both MCP Apps UIs. SkillPilot Coach v1
-contains no hooks or subagents. It does not claim Claude Desktop Chat or Cowork
+the sole owner of all fourteen tools and both MCP Apps UIs. The plugin is
+published as SkillPilot Coach (`skillpilot-coach`) from version 1.2.0 on and was
+SkillPilot Coach v1 (`skillpilot-coach-v1`) up to 1.1.16; the folder keeps its
+path. It contains no hooks or subagents. It does not claim Claude Desktop Chat or Cowork
 support. Each additional surface requires separate acceptance evidence and a
 later reviewed release before SkillPilot advertises it.
 
@@ -324,11 +326,15 @@ backend with synthetic learners that the test deletes again. The gate passes
 only with a complete passed run while the candidate is installed in the
 account. Run `2026-11-28T04-13-07.053Z` passed with the plugin candidate
 1.1.15 installed; the Product Owner approved it on 28 November 2026. The
-gate passes in both dossiers: the connector gate names the plugin record of
-the same run (`plugin:automated-coach-web-ui-e2e-final-candidate`). The
-Product Owner decided the same day that a new plugin candidate needs no new
-complete run: production keeps changing after the submission, and the record
-carries over to later candidates.
+connector gate names the plugin record of the same run
+(`plugin:automated-coach-web-ui-e2e-final-candidate`). The Product Owner
+decided the same day that a new plugin candidate needs no new complete run:
+production keeps changing after the submission, and the record carries over
+to later candidates. It carried over to 1.1.16. The cutover candidate is the
+exception: that run was made at the earlier endpoint with the plugin's
+earlier name, so on 4 December 2026 the Product Owner decided that the gate
+is open again in both dossiers until a complete run passes after the cutover
+with SkillPilot Coach 1.2.0 installed.
 
 As a preliminary check, run `node scripts/claude_plugin_e2e.mjs run` as
 described in

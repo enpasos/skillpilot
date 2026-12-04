@@ -2,10 +2,14 @@ export const CLAUDE_PLUGIN_PUBLICATION_INDEX_URL = '/api/public/claude/plugins/i
 export const CLAUDE_MARKETPLACE_REPOSITORY_URL = 'https://github.com/enpasos/skillpilot-claude-marketplace'
 // Observed Claude Web navigation, not an installation or synchronization API.
 export const CLAUDE_PLUGINS_DISCOVER_URL = 'https://claude.ai/new#customize/plugins/discover'
-export const CLAUDE_CONNECTOR_PRIVACY_URL = 'https://mcp-claude-v1.skillpilot.com/privacy'
+export const CLAUDE_CONNECTOR_PRIVACY_URL = 'https://mcp-claude.skillpilot.com/privacy'
+// The plugin is published as skillpilot-coach since version 1.2.0. Versions up to
+// 1.1.16 carried the name skillpilot-coach-v1 and the connector address served before
+// the cutover of December 2026; this guide never offers one of them.
+export const CLAUDE_PLUGIN_ID = 'skillpilot-coach'
 // This is a compatibility floor, not the current publication. The public index
 // selects the version; incompatible major versions require a new guide contract.
-const CLAUDE_PLUGIN_MINIMUM_VERSION = [1, 1, 2] as const
+const CLAUDE_PLUGIN_MINIMUM_VERSION = [1, 2, 0] as const
 // Candidate-bound guide-only approval: docs/quickstart/video-production.md.
 // Repository publication and this route do not claim real-client acceptance.
 export const CLAUDE_MARKETPLACE_INSTALLATION_ENABLED = true
@@ -182,8 +186,8 @@ const parsePlugin = (value: unknown, index: number): ClaudePluginPublication => 
   if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/u.test(id)) {
     return publicationError(`${path}.id must be a lowercase kebab-case identifier`)
   }
-  if (id !== 'skillpilot-coach-v1') {
-    return publicationError(`${path}.id must equal skillpilot-coach-v1`)
+  if (id !== CLAUDE_PLUGIN_ID) {
+    return publicationError(`${path}.id must equal ${CLAUDE_PLUGIN_ID}`)
   }
 
   const version = requiredString(value, 'version', path)
@@ -198,7 +202,7 @@ const parsePlugin = (value: unknown, index: number): ClaudePluginPublication => 
     || minor! < minimumMinor
     || (minor === minimumMinor && patch! < minimumPatch)
   ) {
-    return publicationError(`${path}.version must be a compatible 1.x release at least 1.1.2`)
+    return publicationError(`${path}.version must be a compatible 1.x release at least 1.2.0`)
   }
 
   const status = requiredString(value, 'status', path)

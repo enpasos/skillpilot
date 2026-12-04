@@ -78,24 +78,48 @@ function fixtureBuildBaseline(root, overrides = {}) {
   });
 }
 
-test("backend build generates current deterministic publication and preserves checked-in historical bytes", () => {
+test("backend build generates current deterministic publication and ships no version of the earlier plugin name", () => {
   withHistoricalPublicationFixture(({ root, publicationRoot }) => {
     fixtureBuildBaseline(root);
     const sourceIndex = readFileSync(resolve(publicationRoot, "index.json"));
     const historicPlugin = JSON.parse(sourceIndex).plugins[0];
     const historicPath = `${historicPlugin.id}/${historicPlugin.version}/sha256-${historicPlugin.sha256}/${historicPlugin.filename}`;
+    assert.equal(historicPlugin.id, "skillpilot-coach-v1");
+    const historicBytes = readFileSync(resolve(publicationRoot, historicPath));
     const output = resolve(root, "backend/build/generated-resources/claude-plugin-publication");
     const options = { repositoryRoot: root, publicationRoot: output, buildPackage: fixtureBuilder(deterministicBytes) };
     const result = generateClaudePluginPublication(options);
     assert.equal(result.version, fixtureVersion);
     assert.equal(readJson(result.indexPath).preparedAt, "2026-09-21T00:00:00.000Z");
     assert.deepEqual(readFileSync(result.artifactPath), deterministicBytes);
-    assert.deepEqual(readFileSync(resolve(output, historicPath)), readFileSync(resolve(publicationRoot, historicPath)));
+    // A version of the earlier name names the endpoint served before the cutover: it stays
+    // in the repository, unchanged, and the build serves none of it.
+    assert.deepEqual(readdirSync(output).sort(), ["index.json", "skillpilot-coach"]);
+    assert.deepEqual(readFileSync(resolve(publicationRoot, historicPath)), historicBytes);
     assert.deepEqual(readFileSync(resolve(publicationRoot, "index.json")), sourceIndex);
     const firstIndex = readFileSync(result.indexPath);
     generateClaudePluginPublication(options);
     assert.deepEqual(readFileSync(result.indexPath), firstIndex);
     assert.equal(verifyClaudeDirectInstallBetaPublication(options).version, fixtureVersion);
+  });
+});
+
+test("backend build retains the versions published under the current plugin name", () => {
+  withFixture(({ root, publicationRoot }) => {
+    fixtureBuildBaseline(root);
+    const buildPackage = fixtureBuilder(deterministicBytes);
+    prepareClaudeDirectInstallBetaPublication({ repositoryRoot: root, preparedAt, buildPackage });
+    const earlierBytes = Buffer.from("an earlier version published under the current name\n");
+    const earlierPath =
+      `skillpilot-coach/1.2.2/sha256-${sha256(earlierBytes)}/skillpilot-coach-1.2.2.plugin`;
+    mkdirSync(dirname(resolve(publicationRoot, earlierPath)), { recursive: true });
+    writeFileSync(resolve(publicationRoot, earlierPath), earlierBytes);
+    const output = resolve(root, "backend/build/generated-resources/claude-plugin-publication");
+    const result = generateClaudePluginPublication({ repositoryRoot: root, publicationRoot: output, buildPackage });
+    assert.deepEqual(readdirSync(output).sort(), ["index.json", "skillpilot-coach"]);
+    assert.deepEqual(readFileSync(resolve(output, earlierPath)), earlierBytes);
+    assert.deepEqual(readFileSync(result.artifactPath), deterministicBytes);
+    assert.equal(readJson(result.indexPath).plugins[0].version, fixtureVersion);
   });
 });
 
@@ -159,7 +183,7 @@ test("a clean backend build cannot rebind published Marketplace or archived vers
         });
       } else {
         writeJson(resolve(releaseRoot, "history", fixtureVersion, "contract-baseline.json"), {
-          pluginIdentity: "skillpilot-coach-v1", pluginVersion: fixtureVersion,
+          pluginIdentity: "skillpilot-coach", pluginVersion: fixtureVersion,
           archive: { sha256: sha256(deterministicBytes) },
         });
       }
@@ -190,10 +214,11 @@ test("published Marketplace evidence does not prevent building a new candidate v
 });
 
 test("explicit built-publication verification rejects an obsolete source index", () => {
+  // The obsolete index names the earlier plugin name, which is refused before its version.
   withHistoricalPublicationFixture(({ root, publicationRoot }) => {
     assert.throws(() => verifyClaudeDirectInstallBetaPublication({
       repositoryRoot: root, publicationRoot, buildPackage: fixtureBuilder(deterministicBytes),
-    }), /version.*mismatch/u);
+    }), /index\.plugins\[0\]\.id mismatch/u);
   });
 });
 
@@ -228,7 +253,7 @@ test("production direct-install lane has the isolated, fail-closed beta semantic
     downloadBasePath: "/api/public/claude/plugins",
     accessModel: "first_party_guided_beta",
   });
-  assert.equal(canonicalLane.candidate.version, "1.1.16");
+  assert.equal(canonicalLane.candidate.version, "1.2.0");
   assert.match(canonicalLane.candidate.sha256, /^[0-9a-f]{64}$/u);
   for (const id of [
     "web-learning-plan-compact-summary", "android-voice-learning-plan-compact-summary",
@@ -518,9 +543,9 @@ test("prepare writes only the closed index and immutable versioned artifact, the
     });
 
     const digest = sha256(deterministicBytes);
-    const filename = `skillpilot-coach-v1-${fixtureVersion}.plugin`;
+    const filename = `skillpilot-coach-${fixtureVersion}.plugin`;
     const artifactRelativePath =
-      `skillpilot-coach-v1/${fixtureVersion}/sha256-${digest}/${filename}`;
+      `skillpilot-coach/${fixtureVersion}/sha256-${digest}/${filename}`;
     assert.equal(prepared.filename, filename);
     assert.equal(prepared.version, fixtureVersion);
     assert.equal(prepared.bytes, deterministicBytes.length);
@@ -568,7 +593,7 @@ test("prepare writes only the closed index and immutable versioned artifact, the
     assert.equal(index.plugins[0].requirements.voiceMode, false);
     assert.deepEqual(
       readdirSync(publicationRoot).sort(),
-      ["index.json", "skillpilot-coach-v1"],
+      ["index.json", "skillpilot-coach"],
     );
 
     const verified = verifyClaudeDirectInstallBetaPublication({
@@ -1200,7 +1225,7 @@ test("verify rejects manifest, approved candidate and index version drift", () =
       buildPackage: fixtureBuilder(deterministicBytes),
     });
     writeJson(manifestPath, {
-      name: "skillpilot-coach-v1",
+      name: "skillpilot-coach",
       version: "1.2.4",
     });
     assert.throws(
@@ -1260,7 +1285,7 @@ async function withPreparedFixtureAsync(callback) {
   const buildPackage = fixtureBuilder(deterministicBytes);
   try {
     writeJson(manifestPath, {
-      name: "skillpilot-coach-v1",
+      name: "skillpilot-coach",
       version: fixtureVersion,
     });
     const fixtureLane = clone(canonicalLane);
@@ -1313,7 +1338,7 @@ function withFixture(callback, candidateBytes = deterministicBytes) {
   const publicationRoot = resolve(root, publicationRelativeRoot);
   try {
     writeJson(manifestPath, {
-      name: "skillpilot-coach-v1",
+      name: "skillpilot-coach",
       version: fixtureVersion,
     });
     const fixtureLane = clone(canonicalLane);

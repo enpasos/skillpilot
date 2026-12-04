@@ -11,7 +11,10 @@ file nor its password.
 ## Install once
 
 1. On an eligible paid Claude account, open **Plugins** and install or enable
-   **SkillPilot Coach v1**.
+   **SkillPilot Coach**. Up to version 1.1.16 the plugin was called
+   **SkillPilot Coach v1**. Claude does not update that earlier plugin to the
+   new name, and it no longer reaches SkillPilot: remove it first. Learning
+   progress stays.
 2. Open the plugin's **Connectors** tab and connect the included **SkillPilot**
    connector.
 3. Approve the OAuth connection. A published Directory connection may remain
@@ -21,7 +24,7 @@ file nor its password.
 The plugin provides the reusable SkillPilot coaching Skill and declares the same
 remote connector in paid Claude Web chat. The remote
 connector supplies all fourteen SkillPilot tools and both interactive UIs for
-learning-goal images and flashcard practice. SkillPilot Coach v1 contains no
+learning-goal images and flashcard practice. SkillPilot Coach contains no
 hooks or subagents and makes no claim of Desktop Chat or Cowork plugin support.
 Additional surfaces require separate acceptance evidence and a later reviewed
 release.
@@ -95,8 +98,9 @@ IDs, tool names and state versions out of ordinary learning responses.
 
 ## Troubleshooting
 
-- **SkillPilot is not available:** Check that SkillPilot Coach v1 is enabled and
-  that its included connector is connected. Verify that any published Directory
+- **SkillPilot is not available:** Check that SkillPilot Coach is enabled and
+  that its included connector is connected, and that no earlier SkillPilot
+  Coach v1 is installed beside it. Verify that any published Directory
   connection references the exact same SkillPilot MCP URL, and remove only an
   additional manually created custom connector for that same URL.
 - **The session expired:** Open
