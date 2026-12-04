@@ -30,7 +30,11 @@ import java.net.URI;
 import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
+import java.nio.charset.StandardCharsets;
 import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.security.NoSuchAlgorithmException;
+import java.util.HexFormat;
 import java.util.ArrayList;
 import java.util.ArrayDeque;
 import java.util.LinkedHashMap;
@@ -1917,6 +1921,23 @@ public class LearnerControllerIntegrationTest {
             applySeedFixtureDelta(fixture, key, "Seed", delta);
             applySeedFixtureDelta(fixture, key, "Learning", delta);
         }
+        // H1 changes four Hessian cross-stage seed sets. Keep the sealed baseline and
+        // bind the learning closure separately because the old fixture pinned only its size.
+        JsonNode h1 = objectMapper.readTree(Path.of(
+                "../contracts/stage-plan-review-evidence/2026-12-03/h1-math-crossstage-seed-successor-v1/"
+                        + "seed-fixtures.actual.json").toFile()).path("scopes");
+        assertThat(h1.size()).isEqualTo(4);
+        for (String duration : List.of("G8", "G9")) {
+            for (String course : List.of("GK", "LK")) {
+                String key = String.join("|", CANONICAL_MATH_ID, "DE-HE", "CrossStage", duration, course);
+                assertThat(h1.has(key)).as("H1 projection %s", key).isTrue();
+                var fixture = (com.fasterxml.jackson.databind.node.ObjectNode) scopes.get(key);
+                JsonNode delta = h1.get(key);
+                applySeedFixtureDelta(fixture, key, "Seed", delta);
+                fixture.set("currentLearningCount", delta.required("currentLearningCount"));
+                fixture.set("currentLearningAtomicGoalIdsSha256", delta.required("currentLearningAtomicGoalIdsSha256"));
+            }
+        }
         return scopes;
     }
 
@@ -1939,7 +1960,8 @@ public class LearnerControllerIntegrationTest {
     }
 
     private void assertReviewedSeedFixture(SoftAssertions softly, JsonNode fixtures, String landscapeId,
-            String jurisdiction, String stage, String duration, String course, RequiredLearningProjection projection) {
+            String jurisdiction, String stage, String duration, String course, RequiredLearningProjection projection)
+            throws NoSuchAlgorithmException {
         String key = String.join("|", landscapeId, jurisdiction, stage, duration, course);
         assertThat(fixtures.has(key)).as("reviewed seed fixture exists for %s", key).isTrue();
         JsonNode fixture = fixtures.path(key);
@@ -1948,6 +1970,14 @@ public class LearnerControllerIntegrationTest {
         if (fixture.has("currentLearningAtomicGoalIds")) {
             softly.assertThat(projection.targetGoalIds()).as(key + " exact independently closed learning identities")
                     .containsExactlyInAnyOrderElementsOf(jsonTextValues(fixture.path("currentLearningAtomicGoalIds")));
+        }
+        if (fixture.has("currentLearningAtomicGoalIdsSha256")) {
+            List<String> ids = projection.targetGoalIds().stream().sorted().toList();
+            byte[] canonical = (String.join("\n", ids) + "\n").getBytes(StandardCharsets.UTF_8);
+            String digest = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(canonical));
+            softly.assertThat(ids).as(key + " independently closed learning set").hasSize(fixture.get("currentLearningCount").asInt());
+            softly.assertThat(digest).as(key + " exact closed learning identities")
+                    .isEqualTo(fixture.get("currentLearningAtomicGoalIdsSha256").asText());
         }
         List<String> addedIds = jsonTextValues(fixture.path("addedSeedAtomicGoalIds"));
         List<String> removedIds = jsonTextValues(fixture.path("removedSeedAtomicGoalIds"));
@@ -2050,11 +2080,11 @@ public class LearnerControllerIntegrationTest {
         // it leaves S everywhere it was a seed; in HE/RP G9 so do the two J10
         // derivative goals that only its route completion had placed in Sek I,
         // and in SH LK G9 the J10 task 3 whose direct prerequisite it is.
-        // "Ganzrationale Funktionen ueber Term und Graph beschreiben" is
-        // preparation only outside BY, NW and NI and leaves S in all six scopes.
+        // H1 restores the officially taught polynomial-function goal in HE.
+        // LK also gains the inverse-function task previously offered only in GK.
         String[][] scopes = {
-                { "DE-HE", "GK", "779", "793" },
-                { "DE-HE", "LK", "918", "932" },
+                { "DE-HE", "GK", "780", "794" },
+                { "DE-HE", "LK", "920", "934" },
                 { "DE-RP", "GK", "716", "726" },
                 { "DE-RP", "LK", "830", "840" },
                 { "DE-SH", "GK", "711", "715" },

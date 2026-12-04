@@ -498,7 +498,6 @@ assert.ok(canonicalMathEntry, 'The canonical mathematics landscape must be loada
 
 const bridgeGoalIds = [
   '30c013ac-5164-4c3c-8bc1-9a10b2f49533',
-  '1ce8af38-082a-477b-af48-b924c92761bf',
 ]
 const formulaCollectionGoalIds = [
   '1e77bb2f-0cd6-5961-b0fb-230317c73fce',
@@ -521,6 +520,9 @@ const prerequisiteOnlyGoalIds = [
 const representativeSekundarstufeTwoTargetGoalIds = [
   '1878f680-095c-511d-aaed-e98393f7fde9',
   '7337049a-c85c-5b94-adaa-81dc93528bf8',
+  // H1: KCGO Mathematics 2024, E.1 (p.31), polynomial term/graph,
+  // zeros and end behaviour. The other bridge atom stays preparation.
+  '1ce8af38-082a-477b-af48-b924c92761bf',
 ]
 const hesseLkProjectionRegressionIds = {
   orientation: '71cec9fb-3751-4d61-8b34-c5adbbf6e5f2',
@@ -578,6 +580,41 @@ representativeSekundarstufeTwoTargetGoalIds.forEach((goalId) => {
     `The Hessen Sekundarstufe II LK view must keep genuine target goal ${goalId} selectable.`,
   )
 })
+
+// H1 changes only the reviewed goal/task roles and their authored sites.
+// Assert the successor identities at those sites, not a looser target count.
+const h1LkStructures = collectCompositionStructures(hesseSekundarstufeTwoLkView.rootNodes)
+const h1LkRoles = collectCompositionProjectionRoleGoalIds(
+  hesseSekundarstufeTwoLkView.rootNodes,
+  new Map(canonicalMathEntry.goals.map(goal => [goal.id, goal] as const)),
+)
+for (const [sectionId, goalIds, role] of [
+  ['he-upper-0-e-1', [
+    '1ce8af38-082a-477b-af48-b924c92761bf',
+    '3e0017bd-f305-5d25-91fd-62b772c3e757',
+  ], 'target'],
+  // KCGO Mathematics 2024, Q3.1 (p.46), compound experiments and path rules.
+  ['he-upper-3-q3-1', [
+    'efc3506a-5f35-4d77-9498-d70a091a470b',
+    '82c1deff-b359-5813-9aae-8843df3bc2a1',
+  ], 'target'],
+  // Isolated lower-secondary practice is preparation in an upper-stage view.
+  ['he-lower-8-g9-8-1', ['9a42d9cd-2c17-514b-879e-2686b29d86f2'], 'prerequisiteOnly'],
+  ['he-lower-9-g9-9-3', ['bc87680f-ece0-542d-a5fb-e75ea122d675'], 'prerequisiteOnly'],
+  ['j8-physics-needed-content-2fb12329-9160-5c44-af5b-8731ecb05ba4',
+    ['e2174adb-545f-5119-8f23-45f67e358d70'], 'prerequisiteOnly'],
+] as const) {
+  const section = h1LkStructures.find(node => node.id === sectionId)
+  assert.ok(section, `H1 section ${sectionId} must remain defined.`)
+  for (const goalId of goalIds) {
+    assert.ok(canonicalMathEntry.goals.some(goal => goal.id === goalId), `H1 goal ${goalId} must keep its canonical ID.`)
+    assert.ok(section.children.some(node => node.kind !== 'structure' && node.kind !== 'landscapeEntry'
+      && node.goalId === goalId && getCompositionProjectionRole(node) === role),
+    `H1 goal ${goalId} must have role ${role} at ${sectionId}.`)
+    assert.equal(h1LkRoles.targetGoalIds.has(goalId), role === 'target')
+    assert.equal(h1LkRoles.prerequisiteOnlyGoalIds.has(goalId), role === 'prerequisiteOnly')
+  }
+}
 
 assert.equal(
   compositionViewExposesGoal(

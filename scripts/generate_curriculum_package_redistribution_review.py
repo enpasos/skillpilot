@@ -42,7 +42,8 @@ V13_PREVIOUS_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-par
 V13_M02_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-he-p3-20261202.review.json")
 V13_M03_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-he-p3-20261203.review.json")
 V13_M04_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-he-p3-20261203-b04.review.json")
-V13_ACTIVE_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-phase2-20261203.review.json")
+V13_PHASE2_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-phase2-20261203.review.json")
+V13_ACTIVE_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-h1-20261203.review.json")
 V13_SCHEMA = CONTRACT_ROOT.parent / "v1.3/package-redistribution-review.schema.json"
 V13_SCHEMA_V2 = CONTRACT_ROOT.parent / "v1.3/package-redistribution-review-v2.schema.json"
 V13_SCHEMA_ID = "https://skillpilot.com/schemas/curriculum-package/v1.3/package-redistribution-review.schema.json"
@@ -2600,7 +2601,7 @@ def main() -> int:
         parser.error("The active runtime 1.3 review requires its exact candidate profile")
     historical_v13_ledger = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3.review.json")
     if args.generate and args.ledger.resolve() in {historical_v13_ledger.resolve(),
-            V13_PREVIOUS_LEDGER.resolve(), V13_VECTOR_LEDGER.resolve(), V13_M02_LEDGER.resolve(), V13_M03_LEDGER.resolve(), V13_M04_LEDGER.resolve()}:
+            V13_PREVIOUS_LEDGER.resolve(), V13_VECTOR_LEDGER.resolve(), V13_M02_LEDGER.resolve(), V13_M03_LEDGER.resolve(), V13_M04_LEDGER.resolve(), V13_PHASE2_LEDGER.resolve()}:
         parser.error("The historical runtime 1.3 ledger is retained by sealed evidence; generate a separate candidate with explicit --ledger")
     if args.runtime_v13_candidate:
         if args.ledger.resolve() in {
@@ -2655,7 +2656,7 @@ def main() -> int:
         if args.generate:
             previous = supplied_review
             if previous is None and args.runtime_v13_candidate:
-                previous = read_json(V13_M04_LEDGER)
+                previous = read_json(V13_PHASE2_LEDGER)
             review = build_review(source, previous)
             diagnostics = validate_review(review, source, schema)
             if diagnostics:

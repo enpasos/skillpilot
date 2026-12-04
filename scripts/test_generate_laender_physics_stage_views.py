@@ -20,6 +20,7 @@ W1_ROUTES = QUALITY_LEARNING_UNITS / "physics-e2-forces-20261126-w1/source-roles
 V1_PLACEMENTS = QUALITY_LEARNING_UNITS / "physics-planar-vector-acquisition-20261128-v1/reference-place-successor.actual.json"
 # Successor of V1 for the Hessian pilot E.1 to E.3 (1 December 2026): current view bytes, added unit goals, moves.
 HE_P1_PLACEMENTS = QUALITY_LEARNING_UNITS / "physics-he-e1-e3-units-20261201-v1/integration/reference-place-successor.actual.json"
+H1_PLACEMENTS = QUALITY_LEARNING_UNITS / "physics-he-h1-task-places-20261203-v1/reference-place-successor.actual.json"
 V1_VECTOR_GOALS = {
     "06194412-59dc-5768-96e0-71ca206b473c",
     "bffb05f4-9887-54d8-99f0-5ec670e8e04c",
@@ -276,6 +277,13 @@ def hesse_unit_delta(view, roles):
     return expected
 
 
+def h1_promoted_goals(view):
+    """Only the source-backed Q1.1 role correction in upper-only HE views."""
+    if view["scope"].get("jurisdiction") == "DE-HE" and view["scope"]["stage"] == "SekII":
+        return {authoring.graph.H1_CHARGE_PAIR[0]}
+    return set()
+
+
 def retained_authority_seeds(view, roles, baseline):
     """Remove only explicit reviewed additions, then enforce the old authority."""
     allowed_new_task = set()
@@ -300,6 +308,7 @@ def retained_authority_seeds(view, roles, baseline):
     allowed_new_task.update(arrow_delta(view, roles))
     allowed_new_task.update(force_balance_delta(view, roles))
     allowed_new_task.update(hesse_unit_delta(view, roles))
+    allowed_new_task.update(h1_promoted_goals(view))
     if not allowed_new_task <= roles["target"]:
         raise AssertionError("A reviewed addition is missing")
     retained = roles["target"] - allowed_new_task
@@ -342,7 +351,7 @@ def retained_authority_seeds(view, roles, baseline):
         raise AssertionError("Retained source-seed fingerprint changed")
     if len(retained) != baseline["selectedAtomicCount"]:
         raise AssertionError("Retained source-seed count changed")
-    if not set(baseline["prerequisiteOnlyAtomicGoalIds"]) <= roles["prerequisiteOnly"]:
+    if not set(baseline["prerequisiteOnlyAtomicGoalIds"]) <= roles["prerequisiteOnly"] | h1_promoted_goals(view):
         raise AssertionError("Historical support role lost")
     return retained
 
@@ -559,6 +568,57 @@ class PhysicsStageAuthoring(unittest.TestCase):
                     self.assertEqual(len(references), current["afterReferenceCount"])
                     self.assertEqual(digest, current["afterOrderedReferencePlacesSha256"])
 
+    def test_h1_exact_task_place_successor(self):
+        receipt = json.loads(H1_PLACEMENTS.read_text())
+        self.assertEqual(receipt["predecessorPath"], str(HE_P1_PLACEMENTS.relative_to(authoring.ROOT)))
+        self.assertEqual(receipt["predecessorSha256"], hashlib.sha256(HE_P1_PLACEMENTS.read_bytes()).hexdigest())
+        prior = {row["path"]: row for row in json.loads(HE_P1_PLACEMENTS.read_text())["views"]}
+        archive = (authoring.ROOT / receipt["retainedPilotViewsPath"]).read_bytes()
+        self.assertEqual(hashlib.sha256(archive).hexdigest(), receipt["retainedPilotViewsSha256"])
+        frozen = json.loads(gzip.decompress(archive))
+        expected_paths = {path for path in prior if h1_promoted_goals(self.views[path.rsplit("/", 1)[1]])}
+        self.assertEqual(set(frozen), expected_paths)
+        self.assertEqual({row["path"] for row in receipt["views"]}, expected_paths)
+        self.assertEqual(len(expected_paths), 2)
+        for row in receipt["views"]:
+            with self.subTest(view=row["viewId"]):
+                raw = (authoring.ROOT / row["path"]).read_bytes()
+                old = frozen[row["path"]].encode()
+                self.assertEqual(hashlib.sha256(old).hexdigest(), row["previousSha256"])
+                self.assertEqual(row["previousSha256"], prior[row["path"]]["currentSourceSha256"])
+                self.assertEqual(hashlib.sha256(raw).hexdigest(), row["currentSha256"])
+                before, after = map(json.loads, (old, raw))
+                promoted = h1_promoted_goals(after)
+                self.assertEqual(set(row["promotedGoalIds"]), promoted)
+                pairs = [authoring.graph.H1_CHARGE_PAIR]
+                tasks = {task for _, task in pairs}
+                self.assertEqual(set(row["movedTaskIds"]), tasks)
+                affected = promoted | tasks
+                # The entire path/reference sequence outside the approved pairs
+                # is unchanged; the exact pair deltas are separately recorded.
+                def partition(view):
+                    refs = ordered_reference_places(view)
+                    return ([r for r in refs if r["reference"]["goalId"] in affected],
+                            [r for r in refs if r["reference"]["goalId"] not in affected])
+                former, other_former = partition(before)
+                current, other_current = partition(after)
+                self.assertEqual(json.loads(json.dumps(former)), row["beforeReferences"])
+                self.assertEqual(json.loads(json.dumps(current)), row["afterReferences"])
+                self.assertEqual(other_former, other_current)
+                before_roles, after_roles = map(authoring.graph.role_atoms, (before, after))
+                self.assertEqual(after_roles["target"], before_roles["target"] | promoted)
+                self.assertEqual(after_roles["prerequisiteOnly"], before_roles["prerequisiteOnly"] - promoted)
+                self.assertEqual(len(current), len(affected))
+                for goal, task in pairs:
+                    pair_refs = [r for r in current if r["reference"]["goalId"] in (goal, task)]
+                    self.assertEqual(len(pair_refs), 2)
+                    self.assertEqual(pair_refs[0]["path"], pair_refs[1]["path"])
+                    self.assertEqual(pair_refs[0]["path"][-1], authoring.graph.H1_ELECTRIC_FIELD)
+                    self.assertTrue(all(r["reference"].get("projectionRole") != "prerequisiteOnly"
+                                        and not r["reference"].get("acquisitionPlacement") for r in pair_refs))
+                self.assertEqual(authoring.graph.generate_complete(after)[0], after)
+
+
     def test_planar_vector_successor_preserves_regular_places_and_matches_actual_course_demand(self):
         successor = json.loads(V1_PLACEMENTS.read_text())
         predecessor = W1_ROUTES / "reference-place-successor.actual.json"
@@ -571,6 +631,10 @@ class PhysicsStageAuthoring(unittest.TestCase):
         self.assertEqual(pilot["predecessorSha256"], hashlib.sha256(V1_PLACEMENTS.read_bytes()).hexdigest())
         self.assertEqual(set(pilot["addedGoalIds"]), authoring.graph.placed_unit_goals())
         self.assertEqual([row["path"] for row in pilot["views"]], [row["path"] for row in successor["views"]])
+        h1 = json.loads(H1_PLACEMENTS.read_text())
+        archive = (authoring.ROOT / h1["retainedPilotViewsPath"]).read_bytes()
+        self.assertEqual(hashlib.sha256(archive).hexdigest(), h1["retainedPilotViewsSha256"])
+        frozen_pilot = json.loads(gzip.decompress(archive))
         moved = {(move["path"], move["goalId"]): tuple(move["toPath"]) for move in pilot["moves"]}
         moved_ids = {goal for _, goal in moved}
         previous = retained_w1_views()
@@ -578,7 +642,8 @@ class PhysicsStageAuthoring(unittest.TestCase):
         self.assertEqual({row["path"] for row in successor["views"]}, set(previous))
         for row, v1_row in zip(pilot["views"], successor["views"]):
             with self.subTest(view=row["path"]):
-                raw = (authoring.ROOT / row["path"]).read_bytes()
+                live_raw = (authoring.ROOT / row["path"]).read_bytes()
+                raw = frozen_pilot[row["path"]].encode() if row["path"] in frozen_pilot else live_raw
                 self.assertEqual(hashlib.sha256(raw).hexdigest(), row["currentSourceSha256"])
                 view = json.loads(raw)
                 references = ordered_reference_places(view)
@@ -593,6 +658,10 @@ class PhysicsStageAuthoring(unittest.TestCase):
                     key = (row["path"], item["reference"].get("goalId"))
                     if changed and key[1] in moved_ids:
                         self.assertEqual(tuple(item["path"]), moved[key])
+                # The vector-demand invariant continues to hold on the live H1
+                # view; the preceding V1/P1 historical checks use frozen bytes.
+                view = json.loads(live_raw)
+                references = ordered_reference_places(view)
                 targets = authoring.graph.role_atoms(view)["target"]
                 seeds = course_seeds(targets, authoring.graph.GOALS, view["scope"])
                 demanded = V1_VECTOR_GOALS & {p for goal in seeds for p in authoring.graph.prerequisites(goal)}
