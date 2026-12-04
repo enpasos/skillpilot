@@ -116,7 +116,12 @@ class ClaudeV1CompletionContractReceiptIntegrationTest {
     }
 
     @Test void theAdvertisedContractIsTheContractOfMain() {
-        assertThat(contract.contractFingerprint()).isEqualTo(MAIN_CONTRACT_FINGERPRINT);
+        assertThat(contract.contractFingerprint())
+                .as("The advertised Claude contract (server instructions and tool definitions) changed. At deployment "
+                        + "every completion session confirmed or pending before it loses its receipt and stays paused until "
+                        + "the learner starts a new learning session. If the change is deliberate, replace "
+                        + "MAIN_CONTRACT_FINGERPRINT and name this effect in the pull request.")
+                .isEqualTo(MAIN_CONTRACT_FINGERPRINT);
     }
 
     /** A session confirmed, or pending, against main's contract keeps its receipt at the same catalog generation. */
