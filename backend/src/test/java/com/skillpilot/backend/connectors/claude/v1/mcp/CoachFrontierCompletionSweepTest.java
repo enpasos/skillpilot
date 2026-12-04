@@ -107,6 +107,12 @@ class CoachFrontierCompletionSweepTest {
                 .map(row -> row.get("file") + " autoPilot=" + row.get("autoPilot") + " status=" + row.get("calculationStatus")
                         + " native=" + ((List<?>) row.get("nativeFrontier")).size())
                 .toList());
+        summary.put("autopilotOnWithoutActiveGoalWithFrontier", rows.stream().filter(CoachFrontierCompletionSweepTest::awaitsAChoice)
+                .count());
+        summary.put("autopilotOnWithoutActiveGoalWithFrontierMarked", rows.stream().filter(CoachFrontierCompletionSweepTest::awaitsAChoice)
+                .filter(row -> ((List<?>) row.get("autopilotChoice")).size() == 1).count());
+        summary.put("markedWithoutAutopilotOrWithActiveGoal", rows.stream().filter(row -> row.get("autopilotChoice") instanceof List<?> marked
+                && !marked.isEmpty() && !awaitsAChoice(row)).count());
         summary.put("emptyCoachFrontierWithNativeGoals", rows.stream()
                 .filter(row -> ((List<?>) row.get("frontier")).isEmpty() && !((List<?>) row.get("nativeFrontier")).isEmpty())
                 .count());
@@ -151,6 +157,14 @@ class CoachFrontierCompletionSweepTest {
             ObjectNode stable = context.deepCopy();
             stable.remove("completionContract");
             row.put("contextDigest", sha(CANONICAL.writeValueAsString(mapper.convertValue(stable, Object.class))));
+            // The backend's AutoPilot choice of a coach read (4 December 2026): the marked entry and the guidance. The
+            // digest without both compares a run before the mark with a run after it.
+            row.put("autopilotChoice", StreamSupport.stream(context.path("frontier").spliterator(), false)
+                    .filter(entry -> entry.path("autopilotChoice").asBoolean()).map(entry -> entry.path("id").asText()).toList());
+            row.put("guidanceState", context.path("learningPlanToday").path("guidance").path("state").asText(""));
+            stable.path("frontier").forEach(entry -> ((ObjectNode) entry).remove("autopilotChoice"));
+            if (stable.path("learningPlanToday") instanceof ObjectNode plan) plan.remove("guidance");
+            row.put("digestWithoutAutopilotChoice", sha(CANONICAL.writeValueAsString(mapper.convertValue(stable, Object.class))));
         } catch (Exception | AssertionError failure) {
             row.put("error", failure.getClass().getSimpleName() + ": " + failure.getMessage());
         } finally {
@@ -209,6 +223,12 @@ class CoachFrontierCompletionSweepTest {
         if (response.isError()) throw new IllegalStateException(name + " returned " + response.content());
         if (response.structuredContent() != null) return mapper.valueToTree(response.structuredContent());
         return mapper.readTree(((McpSchema.TextContent) response.content().getFirst()).text());
+    }
+
+    /** AutoPilot on, no goal in progress and a non-empty coach frontier: the backend chooses. */
+    private static boolean awaitsAChoice(Map<String, Object> row) {
+        return Boolean.TRUE.equals(row.get("autoPilot")) && "".equals(row.get("activeGoal"))
+                && row.get("frontier") instanceof List<?> frontier && !frontier.isEmpty();
     }
 
     private static String sha(String text) throws Exception {
