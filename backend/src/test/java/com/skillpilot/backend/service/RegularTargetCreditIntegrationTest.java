@@ -148,7 +148,10 @@ class RegularTargetCreditIntegrationTest {
     @CsvSource(delimiter = '|', nullValues = "-", value = {
             "Mathematik Hessen Sek I G9 | DE-HE | SekI | G9 | 68a8ac50-f5f5-4e24-8aa9-5e408ca01ced | -",
             "Physik Hessen Sek II GK | DE-HE | SekII | - | 7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a | GK",
-            "Biologie Bayern Sek II (catalog) | DE-BY | SekII | - | 08a43a1b-d97e-522c-9dfa-c950a493364e | -"})
+            "Biologie Bayern Sek II (catalog) | DE-BY | SekII | - | 08a43a1b-d97e-522c-9dfa-c950a493364e | -",
+            // Catalog subjects without a single exam, delivered with their clusters as units (3 December 2026).
+            "Deutsch Bremen Sek II (catalog, decks only) | DE-HB | SekII | - | 67bd301b-e11a-582d-94ba-4f4b1a4cefff | -",
+            "Italienisch Bayern Sek II (catalog, no exam, no deck) | DE-BY | SekII | - | 25c6b527-10d6-5d92-9d76-fab23585f29b | -"})
     void everyCoveredGoalKeepsItsStatusAndEveryUncoveredTargetWaitsForItsOwnPass(String name, String land, String stage,
             String duration, String subject, String course) throws Exception {
         Shape shape = shape(learner(land, stage, duration, subject, course, false));
@@ -188,6 +191,8 @@ class RegularTargetCreditIntegrationTest {
                 }
             }
         }
+        Set<String> pendingAtStart = new TreeSet<>(completion.evaluate(shape.rule(), Map.of()).pendingTargetGoalIds());
+        pendingAtStart.retainAll(shape.regular());
         CompletionEvaluation everything = completion.evaluate(shape.rule(), everyExamAndDeck);
         Set<String> pendingRegular = new TreeSet<>(everything.pendingTargetGoalIds());
         pendingRegular.retainAll(shape.regular());
@@ -204,6 +209,7 @@ class RegularTargetCreditIntegrationTest {
         }
         System.out.println("RegularTargetCredit: " + name + ", regular targets " + shape.regular().size() + ", covered "
                 + (shape.regular().size() - shape.uncovered().size()) + ", uncovered " + shape.uncovered().size()
+                + ", pending with nothing passed " + pendingAtStart.size()
                 + ", covered goals in context " + coveredInContext.size() + ", exams " + exams.size() + ", states "
                 + states.size() + ", status comparisons " + comparisons + ", pending regular with every exam and deck "
                 + pendingRegular.size() + " (" + surplus.size() + " covered ones demanded by " + surplus + ")");
