@@ -263,12 +263,12 @@ const f4a = { preparation: 0, mathematicsInPreparation: 0 }
   const catalogs = files.map(file => JSON.parse(readFileSync(resolve(canonicalDir, file), 'utf8')) as SkillLandscape)
   assert.deepEqual(catalogs.filter(catalog => catalogUnitsApply(catalog)).length, 20, 'the 20 Gymnasium subjects')
   assert(!catalogUnitsApply(catalogs.find(catalog => catalog.frameworkId === 'canonical-gymnasium-overview')), 'the overview')
-  const linearAlgebra = readdirSync(resolve(root, 'curricula')).flatMap(dir => {
-    try {
-      return readdirSync(resolve(root, 'curricula', dir), { recursive: true }).map(String)
-        .filter(file => /linear[-_]?algebra/iu.test(file) && file.endsWith('.json') && !/_deck/iu.test(file)).map(file => resolve(root, 'curricula', dir, file))
-    } catch { return [] }
-  }).map(path => JSON.parse(readFileSync(path, 'utf8')) as SkillLandscape).filter(landscape => Array.isArray(landscape.goals) && landscape.landscapeId)
+  // The course's own folder is listed, never `curricula/` as a whole: the sealed evidence capsules under `quality/` hold
+  // directory links back into the live tree, and a recursive listing follows them without end in a complete checkout.
+  const courseDir = resolve(root, 'curricula/US/MIT_OCW/18.06-aligned/json')
+  const linearAlgebra = readdirSync(courseDir).filter(file => file.endsWith('.json') && !/_deck/iu.test(file)).sort()
+    .map(file => JSON.parse(readFileSync(resolve(courseDir, file), 'utf8')) as SkillLandscape)
+    .filter(landscape => Array.isArray(landscape.goals) && landscape.landscapeId)
   assert(linearAlgebra.length > 0, 'the linear algebra course is in the repository')
   for (const course of linearAlgebra) {
     assert(!catalogUnitsApply(course), `${course.title}: the rule never applies to a course with units of its own`)
