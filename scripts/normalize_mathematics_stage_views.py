@@ -96,6 +96,8 @@ class Normalizer:
         self.reviewed_topic_hierarchy = read(self.root / 'app/scripts/config/math-reviewed-topic-hierarchy.json')['rules']
         self.reviewed_topic_cuts = read(self.root / 'app/scripts/config/math-reviewed-topic-reference-cuts.json')['rules']
         self.he_h1_placements = read(self.root / 'app/scripts/config/math-he-h1-assessment-placements.json')['views']
+        hesse_stage_policy = read(self.root / 'app/scripts/config/math-he-seki-stage-placements.json')
+        self.he_upper_stage_goals = {row['goalId'] for row in hesse_stage_policy['upperStageGoals']}
         bremen_policy = read(self.root / 'app/scripts/config/math-bremen-current-stage-placements.json')
         self.bremen_placements = {row['goalId']: row for row in bremen_policy['rows']}
         for path, expected in bremen_policy['sourcePins'].items():
@@ -743,6 +745,40 @@ class Normalizer:
             else:
                 result.append(node)
         view['rootNodes'] = result
+
+    def repair_he_lower_stage_targets(self, view):
+        """Apply Hessian source decisions before deriving prerequisite acquisition places."""
+        if view['scope'].get('jurisdiction') != 'DE-HE':
+            return
+        lower_topics = {}
+
+        def visit(nodes, stage=None):
+            retained = []
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    current_stage = self.stage(node) or stage
+                    if current_stage == 'SekI':
+                        lower_topics[node['id']] = node
+                    children = visit(node['children'], current_stage)
+                    if node['children'] and not children:
+                        continue
+                    node['children'] = children
+                elif (stage == 'SekI' and node.get('projectionRole', 'target') == 'target'
+                      and node['goalId'] in self.he_upper_stage_goals):
+                    continue
+                retained.append(node)
+            return retained
+
+        view['rootNodes'] = visit(view['rootNodes'])
+        if view['viewId'] == 'de-he-gym-seki-math-g9':
+            # G9 introduces radians with circles in 9.6 (p. 34) and uses them
+            # in periodic models in year 10 (pp. 36, 41).
+            origin = lower_topics['he-lower-9-g9-9-6']
+            destination = lower_topics['he-lower-10-g9-10-4']
+            for child in list(origin['children']):
+                if child.get('goalId') == 'cdf49335-cebf-54b4-9f52-50d5badabe2f':
+                    origin['children'].remove(child)
+                    destination['children'].append(child)
 
     def repair_he_neutral_preparation(self, view):
         """Retain neutral HE targets while honoring their actual early consumers."""
@@ -2039,6 +2075,7 @@ class Normalizer:
         view = deepcopy(value)
         self.repair_fraction_topic(view)
         self.repair_he_probability_place(view)
+        self.repair_he_lower_stage_targets(view)
         self.repair_he_neutral_preparation(view)
         self.repair_topic_boundaries(view)
         self.stable_editorial_ids(view)

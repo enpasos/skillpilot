@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "goalId": "09e85220-afc3-5357-b5bc-c4b2c17e85aa",
+  "reviewInputFingerprint": "sha256:b748e2388248b66f86cbc210b7fcc185163adba7b2b7f5e8b2efddd098204c5b",
+  "first": {
+    "goalId": "09e85220-afc3-5357-b5bc-c4b2c17e85aa",
+    "packetSha256": "sha256:1060e209b69da60bddec181cd1ac06e48a51a15ce537b390cf3c30e9e0443df7",
+    "profileFingerprint": "sha256:e8a085743377251209eabae858f2746cd3a159712b878034841f6fdcdf01db1a",
+    "reviewInputFingerprint": "sha256:b748e2388248b66f86cbc210b7fcc185163adba7b2b7f5e8b2efddd098204c5b",
+    "decision": "revise",
+    "reviewedAt": "2026-12-04T03:09:32.724Z",
+    "caseReviews": [
+      {
+        "caseId": "sum-of-squares",
+        "reason": "(1,1), (1,−1), (0,2) liefern korrekt 4≠2, 0≠2 und 4=4. Ein Gegenfall widerlegt die allgemeine Behauptung, der Nullfall zeigt einen Sonderfall. Die Aufgabenstellung gibt aber die drei Kategorien gleicher, entgegengesetzter und verschwindender Komponenten vollständig vor. Zahlen auswählen prüft die eigenständige Planung der Fallstruktur nur teilweise. Engste Reparatur: im Auftrag selbst verschiedene strukturell begründete Paare wählen und die Auswahl begründen lassen; die drei Fallklassen im Erwartungshorizont als mögliche Lösung behalten."
+      },
+      {
+        "caseId": "rectangle-area",
+        "reason": "Alle vier Seitenpaare haben Produkt 36. Die Umfänge 24, 26, 30 und 74 stützen die Minimalvermutung, beweisen sie für alle positiven reellen Seitenlängen aber nicht. Der Auftrag gibt Quadrat, zwei mäßig gestreckte und ein sehr schmales Rechteck bereits vor. Engste Reparatur: Fallplan mit einem aussagekräftigen Vergleich und dessen Begründung eigenständig entwickeln lassen, die vier geprüften Paare als mögliche Antwort behalten. Die VariationAxis nennt irrtümlich ein Maximum; DE „geometrische Minimalvermutung“, EN „geometric minimum conjecture“ trifft den tatsächlichen Fall."
+      }
+    ],
+    "reason": "Beide Fälle passen zur mathematischen Zielhandlung und zur Vorbedingung Geltungsbereich bestimmen. Die gebundene Illustration untersucht die Geradeheit von n²−n anhand von 0,1,2,3,10 und unterscheidet Plausibilität vom Beweis; sie enthält keine der beiden Aufgabenlösungen. Bei der geforderten zweifachen unabhängigen Demonstration muss die Wahl der Teststruktur bei den Lernenden liegen. Die vollständig vorgegebenen Fallpläne und die vertauschte Extremrichtung der Variationsachse bedürfen der beschriebenen lokalen Korrektur. Kein Befund an Zieltext, Bild oder Umfang der Kompetenz."
+  },
+  "firstCandidateProfile": {
+    "archetype": "concept",
+    "expectations": [
+      {
+        "id": "systematic-conjecture-test",
+        "essentialUnderstandingDe": "Eine systematische Fallauswahl macht erkennbar, welche strukturellen Bedingungen eine Vermutung stützen oder einschränken. Testdaten sind von einem allgemeinen Beweis zu unterscheiden.",
+        "essentialUnderstandingEn": "Systematic case selection reveals structural conditions supporting or restricting a conjecture. Test data must be distinguished from a general proof.",
+        "observablePerformanceDe": "Die Person plant vergleichbare Fälle einschließlich Grenzen oder Extremfällen, wertet sie aus und formuliert eine in ihrer Reichweite ehrliche Schlussfolgerung.",
+        "observablePerformanceEn": "The learner plans comparable cases including boundaries or extremes, evaluates them and states a conclusion with honest scope."
+      }
+    ],
+    "coverageExpectations": {
+      "requiredExpectationIds": [
+        "systematic-conjecture-test"
+      ],
+      "alternativeExpectationGroups": [],
+      "minimumIndependentDemonstrations": 2,
+      "freshVariationRequired": true,
+      "independentTransferRequired": true
+    },
+    "variationAxes": [
+      {
+        "id": "structural-transfer",
+        "textDe": "Von einer algebraischen Zerlegungsvermutung zur geometrischen Maximalvermutung.",
+        "textEn": "Move from an algebraic decomposition conjecture to a geometric maximum conjecture."
+      }
+    ],
+    "applicationCaseBriefs": [
+      {
+        "id": "sum-of-squares",
+        "taskDemandDe": "Untersuche systematisch die Vermutung (a+b)²=a²+b² für reelle a,b: Teste gleiche, entgegengesetzte und eine verschwindende Komponente. Interpretiere das Muster.",
+        "taskDemandEn": "Systematically investigate (a+b)²=a²+b² for real a,b: test equal, opposite and one zero component. Interpret the pattern.",
+        "expectedPerformanceDe": "(1,1):4≠2; (1,−1):0≠2; (0,2):4=4. Die allgemeine Vermutung ist falsch; eine Nullkomponente liefert passende Spezialfälle. Die Struktur des Tests deckt Verstärkung, Aufhebung und Randfall ab.",
+        "expectedPerformanceEn": "(1,1):4≠2; (1,−1):0≠2; (0,2):4=4. The general conjecture is false; a zero component gives confirming special cases. The test probes reinforcement, cancellation and a boundary case.",
+        "understandingFocusDe": "Die Fälle werden nach Struktur statt zufällig gewählt.",
+        "understandingFocusEn": "Select cases by structure rather than randomly."
+      },
+      {
+        "id": "rectangle-area",
+        "taskDemandDe": "Rechtecke haben Fläche 36. Prüfe die Vermutung „Das Quadrat hat den kleinsten Umfang“ mit einem Quadrat, zwei mäßig gestreckten und einem sehr schmalen Rechteck. Reicht dies als Beweis?",
+        "taskDemandEn": "Rectangles have area 36. Test “the square has the smallest perimeter” using a square, two moderately stretched and one very narrow rectangle. Is this a proof?",
+        "expectedPerformanceDe": "Etwa (6,6),(4,9),(3,12),(1,36): Umfänge 24,26,30,74. Fläche bleibt konstant, Streckung wird verändert; das Muster stützt die Vermutung, schließt aber ohne weiteren Nachweis nicht alle anderen Rechtecke aus.",
+        "expectedPerformanceEn": "For example (6,6),(4,9),(3,12),(1,36) give perimeters 24,26,30,74. Area is held constant while elongation varies. The pattern supports the conjecture but does not rule out every other rectangle without a further argument.",
+        "understandingFocusDe": "Kontrollierte Variation einer Größe und begrenzte Aussagekraft.",
+        "understandingFocusEn": "Controlled variation of one feature and limited evidential reach."
+      }
+    ]
+  },
+  "successor": {
+    "goalId": "09e85220-afc3-5357-b5bc-c4b2c17e85aa",
+    "packetSha256": "sha256:812f8ccc8c47d5d70962e5ab24cd6039735685ebda316987396b705b04046572",
+    "profileFingerprint": "sha256:d237bed3f9c3c60f20f78a72aa99d58b0a8e5a0ea0e18c11b3c5e2effec28d87",
+    "reviewInputFingerprint": "sha256:b748e2388248b66f86cbc210b7fcc185163adba7b2b7f5e8b2efddd098204c5b",
+    "decision": "accept",
+    "reviewedAt": "2026-12-04T03:10:52.846Z",
+    "caseReviews": [
+      {
+        "caseId": "sum-of-squares",
+        "reason": "DE und EN überlassen den Lernenden die Wahl der Zahlenpaare und fordern eine Begründung. Erst die Musterlösung hält a=2 fest und variiert das Vorzeichen von b einschließlich 0. Für b=−2, 0, 2 ergeben sich links 0, 4, 16 und rechts 8, 4, 8. Der mittlere Fall erfüllt die Gleichung; jeder der beiden anderen widerlegt die Allaussage. Gegenprobe: Für a=3 und b=−1 ergibt sich 4 statt 10. Auch diese selbst gewählte Probe gehört zu einem gültigen Fallplan."
+      },
+      {
+        "caseId": "rectangle-area",
+        "reason": "Der Auftrag setzt in beiden Sprachen den Flächeninhalt 36 cm² und die Vermutung über den kleinsten Umfang. Die Person entwickelt selbst den Vergleich und entscheidet über Seitenmaße und Begründung. Der Erwartungshorizont zeigt eine mögliche Reihe von Seitenverhältnissen. Die Produkte aller Paare sind 36, die Umfänge der Reihe sind 74, 30, 26 und 24 cm. Als unabhängige Gegenrechnung liefern auch 4,5×8 und 6×6 bei gleicher Fläche 25 und 24 cm. Ein solcher Vergleich stützt das Minimum am Quadrat empirisch; ein Beweis für alle positiven Seitenlängen bleibt offen."
+      }
+    ],
+    "reason": "Die beiden Aufgaben lösen unterschiedliche Schlussweisen aus: ein Gegenbeispiel entscheidet über die algebraische Allaussage, eine Stichprobe von Rechtecken stützt eine Minimalvermutung. In beiden Aufträgen sind Fallplan und Deutung eigenständige Leistungen. Die Musterlösungen akzeptieren gleichwertige eigene Pläne, und die zweisprachige Variationsachse beschreibt den Transfer korrekt. Die unverändert gebundene Illustration benutzt einen dritten Sachverhalt (Parität von n²−n) und gibt keine der beiden Lösungen vor. Akzeptiert wird das vorliegende Profil mit seinen zwei Anwendungsfällen."
+  },
+  "successorConfigPaths": [
+    "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-04/he-math-seki-h2-cache-20261204/current-f920c6dccf83.config.json"
+  ]
+}

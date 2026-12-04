@@ -457,6 +457,24 @@ class MathematicsStageViewsTest(unittest.TestCase):
         self.assertEqual(view['rootNodes'][0]['children'][0]['label'], 'Variablen und Terme')
         self.assertEqual(n.atomic_roles(view['rootNodes']), roles)
 
+    def test_interleaved_geometry_preparations_share_one_unit_in_both_rp_courses(self):
+        required = {
+            'de393ab3-d2af-5476-8b46-315185abb805',  # isosceles and equilateral triangles
+            '8da730f1-8947-498d-9e78-7fb20b00a994',  # symmetry
+            'ffd1ae26-c461-4439-9b18-d835c8f38e1a',  # similarity
+            'f0a49da2-018b-4cda-adbd-27047b610a0f',  # congruence
+        }
+        def preparation_units(nodes):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    yield {child.get('goalId') for child in node['children']
+                           if child.get('acquisitionPlacement') and child.get('projectionRole') == 'prerequisiteOnly'}
+                    yield from preparation_units(node['children'])
+        for course in ('gk', 'lk'):
+            with self.subTest(course=course):
+                view = read(VIEW_DIR / f'de-rp-sekii-{course}.view.json')
+                self.assertEqual(sum(required <= unit for unit in preparation_units(view['rootNodes'])), 1)
+
     def test_standalone_stage_templates_have_explicit_stage_order(self):
         n = object.__new__(Normalizer)
         n.goals = {}; n.order_conflicts = []
@@ -498,6 +516,19 @@ class MathematicsStageViewsTest(unittest.TestCase):
         self.assertEqual(paths['a-dependent'][1], 'math-acquisition-seki-j8')
         self.assertEqual(paths['z-preparation'][1], 'math-acquisition-seki-j8')
         self.assertEqual({g for g, role in n.atomic_roles(view['rootNodes']).items() if role == 'target'}, {'target'})
+
+    def test_hessian_upper_stage_mathematics_has_only_upper_regular_places(self):
+        n = self.normalizer
+        for path in sorted(VIEW_DIR.glob('de-he-*.view.json')):
+            with self.subTest(view=path.name):
+                view = read(path)
+                stages = {n.stage(branch): branch for root in view['rootNodes']
+                          for branch in root.get('children', []) if n.stage(branch)}
+                lower = n.atomic_roles([stages['SekI']])
+                self.assertFalse(any(lower.get(goal) == 'target' for goal in n.he_upper_stage_goals))
+                if view['scope']['stage'] != 'SekI':
+                    upper = n.atomic_roles([stages['SekII']])
+                    self.assertTrue(all(upper.get(goal) == 'target' for goal in n.he_upper_stage_goals))
 
     def test_all_live_mathematics_views_are_normalized(self):
         paths = sorted((ROOT / 'curricula/DE/Gymnasium/composition-views/mathematik').glob('*.view.json'))
