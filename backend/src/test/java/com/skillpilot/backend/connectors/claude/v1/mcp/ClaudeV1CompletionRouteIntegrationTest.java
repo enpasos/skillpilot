@@ -2944,6 +2944,85 @@ class ClaudeV1CompletionRouteIntegrationTest {
     }
 
     @ParameterizedTest
+    @CsvSource({"GK,exercises", "LK,exercises", "GK,magnet", "LK,magnet", "GK,capacitor"})
+    void hessianQ1CutKeepsHistoricalPlanSelections(String course, String topic) throws Exception {
+        String physics = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
+        selectHessianMotionUnit("G9", "SekII", course);
+        com.fasterxml.jackson.databind.JsonNode capture;
+        try (var input = getClass().getResourceAsStream("/fixtures/he-physics-q1-before-cut-20261204.json")) {
+            assertThat(input).isNotNull();
+            capture = mapper.readTree(input).required("cases").required(topic + "-" + course);
+        }
+        var block = mapper.treeToValue(capture.required("block"), LearnerLearningPlanApi.Block.class);
+        var captured = List.of(block);
+        var day = block.startDate();
+        var current = learners.resolveLearningPlanGoalIds(learnerId, physics, block.focusGoalIds());
+        if ("exercises".equals(topic)) {
+            // Task placement empties the section for new selections. Its historical block still names it.
+            assertThat(current).isEmpty();
+        } else {
+            String moved = "magnet".equals(topic) ? "1a037489-3c95-540b-8cae-0acd360358ee"
+                    : "0b4f2020-8486-5372-9cb9-6e59f698ac2d";
+            assertThat(block.atomicGoalIds()).contains(moved);
+            assertThat(current).doesNotContain(moved);
+        }
+
+        // Create the row through the public service. Replay the original block and its capture fingerprint.
+        var rowSeed = "98e42cda-9e5d-5910-b2c0-3e631fd20c78";
+        var seed = new LearnerLearningPlanApi.Block("seed", "learning", rowSeed, "Feldstärke", day, day,
+                null, List.of(rowSeed), List.of(rowSeed), true);
+        learningPlans.upsert(learnerId, physics, new LearnerLearningPlanApi.UpsertRequest(0L, "Q1", List.of(seed)), day);
+        var stored = storedPlans.findByLearner_SkillpilotIdAndLandscapeId(learnerId, physics).orElseThrow();
+        stored.setBlocksJson(mapper.writeValueAsString(captured));
+        stored.setScopeFingerprint(capture.required("scopeFingerprint").asText());
+        storedPlans.saveAndFlush(stored);
+        // A learner could save the exercises section itself as their general focus before task placement.
+        if ("exercises".equals(topic)) {
+            focus.deleteAll(focus.findByLearner_SkillpilotId(learnerId));
+            focus.flush();
+            focus.saveAndFlush(new PlannedGoal(learnerRepository.findById(learnerId).orElseThrow(),
+                    block.focusGoalIds().getFirst()));
+        }
+        var original = learningPlans.getPlan(learnerId, physics, day);
+        assertThat(original.stale()).isFalse();
+        assertThat(original.blocks()).isEqualTo(captured);
+
+        learners.importLearner(learnerId, learners.exportLearner(learnerId));
+        var restored = learningPlans.getPlan(learnerId, physics, day);
+        assertThat(restored.stale()).isFalse();
+        assertThat(restored.blocks()).isEqualTo(captured);
+        var edited = learningPlans.upsert(learnerId, physics, new LearnerLearningPlanApi.UpsertRequest(
+                restored.revision(), "Q1 weiterlernen", restored.blocks()), day);
+        assertThat(edited.stale()).isFalse();
+        assertThat(edited.blocks()).isEqualTo(captured);
+
+        if ("exercises".equals(topic)) {
+            String exercise = "908a7f3d-0e2e-56e3-b04e-bff50c899309";
+            assertThat(block.atomicGoalIds()).contains(exercise);
+            var completed = new java.util.LinkedHashSet<>(block.atomicGoalIds());
+            completed.remove(exercise);
+            var prerequisites = new CompletionProfileCompiler().normalizePrerequisites(
+                    learners.getLearningPlanCompletionContext(learnerId).canonicalGoals());
+            completed.addAll(prerequisites.transitivePrerequisites(exercise));
+            var learner = learnerRepository.findById(learnerId).orElseThrow();
+            masteryRepository.saveAllAndFlush(completed.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
+            learners.setPreferences(learnerId, null, false, true, null, true);
+
+            var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
+            var offer = learningPlans.getPlan(learnerId, physics, today);
+            assertThat(offer.canContinue()).isTrue();
+            assertThat(offer.nextEligibleGoal()).isNotNull();
+            String offered = offer.nextEligibleGoal().goalId();
+            // H6 already fell back to the E.1 opening. The separate 4 December backend repair
+            // makes the retained exercise itself start when task placement has emptied its old section.
+            assertThat(offered).isIn(exercise, MOTION_OPENING);
+            var resumed = learningPlans.resumeExplicitly(learnerId, new LearnerLearningPlanApi.ReconcileRequest(today));
+            assertThat(resumed.activeGoalId()).isEqualTo(offered);
+            assertThat(learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(offered);
+        }
+    }
+
+    @ParameterizedTest
     @ValueSource(strings = {"GK", "LK"})
     void storedE2SectionKeepsItsGoalsAfterTheEnergyAddition(String course) throws Exception {
         String physics = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";

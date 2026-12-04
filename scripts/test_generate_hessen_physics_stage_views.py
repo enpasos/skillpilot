@@ -46,7 +46,9 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
                 continue
             goal, task = generator.H1_CHARGE_PAIR
             with self.subTest(view=name):
-                children = find(view, generator.H1_ELECTRIC_FIELD)["children"]
+                field = find(view, generator.H1_ELECTRIC_FIELD)
+                child = find({"rootNodes": [field]}, "physics-q1-charge-current")
+                children = child["children"]
                 for identifier in (goal, task):
                     references = [n for n in generator.walk(view["rootNodes"]) if n.get("goalId") == identifier]
                     self.assertEqual(len(references), 1)
@@ -54,6 +56,37 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
                     self.assertNotEqual(references[0].get("projectionRole"), "prerequisiteOnly")
                     self.assertNotIn("acquisitionPlacement", references[0])
                 self.assertIn(goal, generator.GOALS[task]["requires"])
+
+    def test_induction_is_acquired_in_q2_and_keeps_earlier_power_acquisition(self):
+        induction = {
+            "a522c8c0-f3a4-5568-acae-3010ed9feb87",
+            "1a037489-3c95-540b-8cae-0acd360358ee",
+            "fdcd5faf-f9bf-4fa9-87f4-4e22d8d3387c",
+            "af1094c1-511a-5aae-9e0a-3e9196a82d9a",
+        }
+        power = "b92827a7-5d62-5fdb-a6f5-ac44461f4a7b"
+        for path in sorted(generator.DIRECTORY.glob("de-he-*.view.json")):
+            view = json.loads(path.read_text())
+            stage = view["scope"]["stage"]
+            if stage == "SekI":
+                continue
+            with self.subTest(view=view["viewId"]):
+                children = find(view, generator.Q2_INDUCTION)["children"]
+                section = next(node for node in children
+                               if generator.role_atoms({"rootNodes": [node]})["target"])
+                self.assertEqual(section["id"], "physics-q2-induction-foundations")
+                roles = generator.role_atoms({"rootNodes": [section]})
+                self.assertEqual(roles["target"], induction)
+                q1 = generator.role_atoms({"rootNodes": [find(view, "physics-q1")]})
+                self.assertTrue(induction.isdisjoint(q1["target"]))
+                if stage == "SekII":
+                    self.assertIn(power, roles["prerequisiteOnly"])
+                    acquisition = next(node for node in section["children"] if node.get("goalId") == power)
+                    self.assertIs(acquisition.get("acquisitionPlacement"), True)
+                else:
+                    earlier = generator.role_atoms({"rootNodes": [find(view, "physics-seki")]})
+                    self.assertIn(power, earlier["target"])
+                    self.assertNotIn(power, roles["prerequisiteOnly"])
 
     def test_energy_derivation_and_ordinary_assessment_in_all_eight_ephase_views(self):
         # Since the pilot integration of 1 December 2026 the K3 edition closes the derivation in its child
@@ -398,6 +431,15 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
 
     def test_all_he_thematic_parents_are_partial_and_srt_has_no_invented_q4_predecessor(self):
         views = list(self.views.values()) + [view for _, view, _ in generator.duration_outputs()]
+        # Q1 editorial progression approved on 4 December: these two
+        # specific sibling pairs are pedagogical order, not prerequisites.
+        q1_policy = {
+            generator.H1_ELECTRIC_FIELD: ("electrical-source-0895074d-c4af-56ea-88dd-ae0fdae443ed", "physics-q1-coulomb-field"),
+            "he-physics-topic-13e882bd-2fc6-59c6-a2a8-32eb1fbf1751": ("physics-q1-magnets-dipoles", "physics-q1-magnetic-particles"),
+        }
+        expected_q1_views = {view["viewId"] for view in views if view["scope"]["stage"] in ("CrossStage", "SekII")}
+        self.assertEqual(len(expected_q1_views), 8)
+        seen_q1_views = {parent: set() for parent in q1_policy}
         for view in views:
             for parent in generator.walk(view["rootNodes"]):
                 if parent["kind"] != "structure":
@@ -423,6 +465,11 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
                         # independently demand-ordered rather than inventing
                         # an extra whole-unit predecessor.
                         allowed = actual | set(generator.E_PHASE_PLANNING_POLICY if parent["id"] == "physics-e-phase" else [])
+                        if parent["id"] in q1_policy:
+                            reviewed_pair = q1_policy[parent["id"]]
+                            self.assertIn(reviewed_pair, pairs)
+                            seen_q1_views[parent["id"]].add(view["viewId"])
+                            allowed.add(reviewed_pair)
                         for unit, previous in actual:
                             self.assertIn(previous, self.order_ancestors(unit, pairs))
                         for unit, previous in pairs:
@@ -435,6 +482,8 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
                 srt_atoms = generator.role_atoms({"rootNodes": [srt]})["target"]
                 other_q4 = generator.role_atoms({"rootNodes": [q4]})["target"] - srt_atoms
                 self.assertFalse({required for atom in srt_atoms for required in generator.prerequisites(atom)} & other_q4)
+        for covered in seen_q1_views.values():
+            self.assertEqual(covered, expected_q1_views)
 
 
 class HessenPhysicsDurationViews(unittest.TestCase):

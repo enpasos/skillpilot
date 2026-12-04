@@ -4468,11 +4468,71 @@ const h2Subtract = (left: string[], right: string[]) => {
     return false
   }).sort(compareCodePoints)
 }
+// Q1 changes only the authored place/order of goals in the eight upper-stage
+// HE views. Verify its exact successor and replay it before the H2 checks.
+const q1PlaceReceiptPath = 'curricula/DE/Gymnasium/quality/learning-units/physics-he-q1-child-structures-2026-12-04/reference-place-successor.actual.json'
+const q1PlaceReceipt = readJson<{
+  predecessorPath: string; predecessorSha256: string
+  views: Array<{path: string; viewId: string; previousSha256: string; currentSha256: string
+    removedExactReferences: H2Ref[]; addedExactReferences: H2Ref[]
+    reverseLineHunks: Array<{newStart: number; oldLines: string[]; newLines: string[]}>}>
+}>(q1PlaceReceiptPath)
+assert.equal(q1PlaceReceipt.predecessorPath, h2PlaceReceiptPath)
+assert.equal(q1PlaceReceipt.predecessorSha256, sha256(readFileSync(resolve(repoRoot, h2PlaceReceiptPath), 'utf8')))
+const q1ExpectedPaths = h2ExpectedViewPaths.filter(path => path.split('/').at(-1)!.startsWith('de-he-'))
+assert.equal(q1ExpectedPaths.length, 8)
+assert.deepEqual(q1PlaceReceipt.views.map(row => row.path).sort(compareCodePoints), q1ExpectedPaths)
+const q1PriorRawByPath = new Map<string, string>()
+// Opening a canonical grouping removes only its raw non-atomic target ID,
+// not the targets it contains. Preserve that exact historical delta for W1.
+const q1OpenedTargetGroupIds = [
+  '43eb9b9e-cfdf-5cf1-88db-87391c7ba595', // Ladungen in Feldern
+  '47f76c5c-05d1-59eb-876d-cafb98a66c5b', // Bewegung geladener Teilchen im elektrischen Feld
+  '6a955b34-1b90-5193-8f7e-ebb777f7b7bd', // Mikroskopische und makroskopische Wirkung magnetischer Felder
+  '7df599e8-21ac-5be4-89f9-9b2a6f2e4465', // Grundlagen des elektrischen Feldes
+  '8fca14c7-3251-5526-adde-2567ea6816b2', // Kondensator (already opened in upper-only GK)
+  'c0634f78-efb9-51cb-ad4f-0e0e4d18bad0', // Technische Anwendungen magnetischer Felder
+  'ed6cfd98-38fa-59c3-af0d-0f9f61d52d25', // Grundlagen und Entstehung des Magnetfeldes
+]
+const q1OpenedTargetGroupsByView = new Map<string, string[]>()
+for (const row of q1PlaceReceipt.views) {
+  const raw = readFileSync(resolve(repoRoot, row.path), 'utf8')
+  assert.equal(sha256(raw), row.currentSha256, row.path)
+  assert.equal(row.previousSha256, h2PlaceReceipt.views.find(item => item.path === row.path)?.currentSha256, row.path)
+  const lines = raw.match(/[^\n]*\n|[^\n]+$/gu) ?? []
+  for (const hunk of [...row.reverseLineHunks].reverse()) {
+    assert.deepEqual(lines.slice(hunk.newStart, hunk.newStart + hunk.newLines.length), hunk.newLines, row.path)
+    lines.splice(hunk.newStart, hunk.newLines.length, ...hunk.oldLines)
+  }
+  const priorRaw = lines.join('')
+  assert.equal(sha256(priorRaw), row.previousSha256, row.path)
+  const before = JSON.parse(priorRaw) as {viewId: string; scope: unknown; rootNodes: CompositionViewNode[]}
+  const after = JSON.parse(raw) as typeof before
+  assert.equal(before.viewId, row.viewId)
+  assert.equal(after.viewId, row.viewId)
+  assert.deepEqual(before.scope, after.scope, row.path)
+  const beforeRoles = collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById)
+  const afterRoles = collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById)
+  const opened = q1OpenedTargetGroupIds.filter(id => beforeRoles.targetGoalIds.has(id))
+  assert.equal(opened.length, row.viewId === 'de-he-gym-sekii-physics-gk' ? 6 : 7, row.path)
+  for (const id of opened) {
+    assert((rawStagePreparationById.get(id)?.contains?.length ?? 0) > 0, `Q1 open group is atomic: ${id}`)
+    assert(!afterRoles.targetGoalIds.has(id), `Q1 group not opened: ${id}`)
+  }
+  assert.deepEqual(afterRoles.targetGoalIds, new Set([...beforeRoles.targetGoalIds].filter(id => !opened.includes(id))), row.path)
+  assert.deepEqual(afterRoles.prerequisiteOnlyGoalIds, beforeRoles.prerequisiteOnlyGoalIds, row.path)
+  q1OpenedTargetGroupsByView.set(row.viewId, opened)
+  const oldKeys = h2ReferencePlaces(before.rootNodes).map(h2RefKey)
+  const newKeys = h2ReferencePlaces(after.rootNodes).map(h2RefKey)
+  assert.deepEqual(h2Subtract(newKeys, oldKeys), row.addedExactReferences.map(h2RefKey).sort(compareCodePoints), row.path)
+  assert.deepEqual(h2Subtract(oldKeys, newKeys), row.removedExactReferences.map(h2RefKey).sort(compareCodePoints), row.path)
+  q1PriorRawByPath.set(row.path, priorRaw)
+}
 const h2PriorRawByPath = new Map<string, string>()
 let h2MarkedCount = 0
 let h2UnmarkedCount = 0
 for (const row of h2PlaceReceipt.views) {
-  const raw = readFileSync(resolve(repoRoot, row.path), 'utf8')
+  const raw = q1PriorRawByPath.get(row.path) ?? readFileSync(resolve(repoRoot, row.path), 'utf8')
   assert.equal(sha256(raw), row.currentSha256)
   assert.equal(row.previousSha256, h1OrPilotSha.get(row.path))
   const lines = raw.match(/[^\n]*\n|[^\n]+$/gu) ?? []
@@ -4519,6 +4579,12 @@ function checkW1AtlasView(row: W1AtlasViewRow, viewSource: unknown,
   assert.equal(view.viewId, row.viewId)
   const liveRoles = collectCompositionProjectionRoleGoalIds(view.rootNodes, goalsById)
   const roles = { targetGoalIds: w1FrozenOnly(liveRoles.targetGoalIds), prerequisiteOnlyGoalIds: w1FrozenOnly(liveRoles.prerequisiteOnlyGoalIds) }
+  // Restore only the exact opened Q1 non-atomic group IDs for the W1 raw
+  // membership comparison. All live atom roles and witness edges remain checked.
+  for (const id of q1OpenedTargetGroupsByView.get(row.viewId) ?? []) {
+    assert(!liveRoles.targetGoalIds.has(id), `Q1 group unexpectedly restored: ${row.viewId} ${id}`)
+    if (w1FrozenViewGoalIds.has(id)) roles.targetGoalIds.add(id)
+  }
   for (const id of h1RolePromotions.get(row.viewId) ?? []) {
     assert(roles.targetGoalIds.delete(id), `H1 regular goal missing: ${row.viewId} ${id}`)
     assert(!roles.prerequisiteOnlyGoalIds.has(id), `H1 preparation still present: ${row.viewId} ${id}`)
