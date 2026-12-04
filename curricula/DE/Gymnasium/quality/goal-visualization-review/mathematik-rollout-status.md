@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-12-04T04:09:03.686Z
+Generated: 2026-12-04T12:16:11.182Z
 
 Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 
@@ -38,10 +38,10 @@ Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 
 | Status | Count |
 | --- | --- |
-| `accepted` | 29 |
+| `accepted` | 30 |
 | `ai-reviewed` | 10 |
 | `approved` | 13 |
-| `pilot` | 759 |
+| `pilot` | 758 |
 
 ## Ledger Decisions
 

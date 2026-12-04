@@ -25,6 +25,7 @@ PHYSICS_MANIFEST_SHA256 = "sha256:831ab223898d271e4db6312445cff8a23fc0e1aef4a40d
 # Historical consumers iterate TRUSTED_MANIFESTS directly. Preserve the math-only
 # default and select Physics explicitly for its independent source-bound proof.
 TRUSTED_MANIFESTS = {
+    "curricula/DE/Gymnasium/quality/goal-visualization-review/mathematik-h6-koerpereigenschaften-20261204-v1/manifest.json": "sha256:b63f072ef6cb8248b449cf2e15aae5c8099a8eb41876adb3b4354d7d548d0a89",
     "curricula/DE/Gymnasium/quality/goal-visualization-review/mathematik-h3-werkzeugeinstellungen-20261204-v1/manifest.json": "sha256:cab582bd517de182c9885c7012bd6ab5fdb7b72bcbef7f652ab54cc24af8bb96",
     MANIFEST_PATH: MANIFEST_SHA256,
     "curricula/DE/Gymnasium/quality/goal-visualization-review/math-p3-20261202-renderer-b03-v1/manifest.json": "sha256:fb8c55d5c97b92afc4bdc844e56cb1fbb43d04f3871a3e85d49fcd6e461c1f2d",
@@ -34,6 +35,7 @@ TRUSTED_MANIFESTS = {
 TRUSTED_MANIFESTS_BY_SUBJECT = {
     "mathematik": TRUSTED_MANIFESTS,
     "physik": {
+        "curricula/DE/Gymnasium/quality/goal-visualization-review/physik-h6-bildbefunde-20261204-v1/manifest.json": "sha256:0adc90d4afe252df1531025ae1a95809786273ed7c35595d2878c5daaa15660d",
         "curricula/DE/Gymnasium/quality/goal-visualization-review/physics-p3-20261202-renderer-v1/retained-phase2-20261203.manifest.json": "sha256:0a673d8a6f875076c30723b93b67562722c47dd16bf7790b6a94bd826f2532da",
         "curricula/DE/Gymnasium/quality/goal-visualization-review/physics-phase2-20261203-renderer-v1/manifest.json": "sha256:2ca9a153e050dcf7c128852827009be370316ba3e1fb3c8458a2c1970136ad87",
     },

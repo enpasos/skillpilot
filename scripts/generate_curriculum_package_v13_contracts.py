@@ -24,6 +24,7 @@ PUBLICATION_PROFILE_20261202 = ROOT / source_verification.V13_CANDIDATE_20261202
 PUBLICATION_PROFILE_20261203 = ROOT / source_verification.V13_CANDIDATE_20261203.profile_path
 PUBLICATION_PROFILE_20261204 = ROOT / source_verification.V13_CANDIDATE_20261204.profile_path
 PUBLICATION_PROFILE_20261204_H3 = ROOT / source_verification.V13_CANDIDATE_20261204_H3.profile_path
+PUBLICATION_PROFILE_20261204_H5 = ROOT / source_verification.V13_CANDIDATE_20261204_H5.profile_path
 PUBLICATION_20261202_EVIDENCE = (
     ROOT / "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-02/"
     "math-publication-evidence-candidate-20261202-v1/human-approval-lapsed.actual.json"
@@ -349,7 +350,7 @@ def publication_evidence_20261204_h3_profile() -> dict:
     )
 
 
-def publication_evidence_profile() -> dict:
+def publication_evidence_20261204_h5_profile() -> dict:
     predecessor = publication_evidence_20261204_h3_profile()
     if PUBLICATION_PROFILE_20261204_H3.read_bytes() != raw(predecessor):
         raise ValueError("Immutable 4 December H3 publication profile differs from its derivation")
@@ -357,7 +358,19 @@ def publication_evidence_profile() -> dict:
         predecessor,
         ROOT / "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-04"
              / "he-math-zugaenge-h5-AM/successions.actual.json",
-        PUBLICATION_PROFILE_ID, "1.3.5",
+        source_verification.V13_CANDIDATE_20261204_H5.profile_id, "1.3.5",
+    )
+
+
+def publication_evidence_profile() -> dict:
+    predecessor = publication_evidence_20261204_h5_profile()
+    if PUBLICATION_PROFILE_20261204_H5.read_bytes() != raw(predecessor):
+        raise ValueError("Immutable 4 December H5 publication profile differs from its derivation")
+    return apply_review_successions(
+        predecessor,
+        ROOT / "curricula/DE/Gymnasium/quality/goal-evidence/2026-12-04"
+             / "he-math-bildbefund-h6-AM/successions.actual.json",
+        PUBLICATION_PROFILE_ID, "1.3.6",
     )
 
 
@@ -520,12 +533,14 @@ def generated() -> dict[Path, bytes]:
     result[PUBLICATION_PROFILE_20261203] = raw(publication_evidence_20261203_profile())
     result[PUBLICATION_PROFILE_20261204] = raw(publication_evidence_20261204_profile())
     result[PUBLICATION_PROFILE_20261204_H3] = raw(publication_evidence_20261204_h3_profile())
+    result[PUBLICATION_PROFILE_20261204_H5] = raw(publication_evidence_20261204_h5_profile())
     result[PUBLICATION_PROFILE] = raw(publication_evidence_profile())
     result[source_verification.V13_CANDIDATE_PREDECESSOR.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_PREDECESSOR))
     result[source_verification.V13_CANDIDATE_20261202.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261202))
     result[source_verification.V13_CANDIDATE_20261203.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261203))
     result[source_verification.V13_CANDIDATE_20261204.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261204))
     result[source_verification.V13_CANDIDATE_20261204_H3.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261204_H3))
+    result[source_verification.V13_CANDIDATE_20261204_H5.schema_path] = raw(source_verification.candidate_schema(source_verification.V13_CANDIDATE_20261204_H5))
     result[source_verification.V13_CANDIDATE.schema_path] = raw(source_verification.candidate_schema())
     result[OUTPUT / "profiles" / contracts.FIELD_REGISTRY_NAME] = raw(field_registry())
     result[OUTPUT / "package-redistribution-review.schema.json"] = raw(review)
