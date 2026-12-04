@@ -44,8 +44,8 @@ import org.springframework.test.util.ReflectionTestUtils;
 /**
  * Walkthroughs in coach chat on the real catalog for the rule of 3 December 2026 (every section of a view is a learning
  * unit of the view's course), with AutoPilot off and on. A learner who has passed everything outside one section, except
- * what builds on it, learns that section in chat only. Where the published navigation options lead to the section the
- * coach focuses it with them; elsewhere the learner simply asks to continue. A section whose learning material binds an
+ * what builds on it, learns that section in chat only. The coach focuses the section with the published navigation
+ * options (since 3 December 2026 they offer the child units of the focus). A section whose learning material binds an
  * opening (a child of the Hessian Physics unit E.2) starts at that opening; a section without one (Mathematics Q1 in
  * Berlin, the Bavarian Chemistry Sek I section, a Bavarian Physics section, a Bavarian cross-stage Mathematics section)
  * offers its goals at once: nothing waits for an opening. A merged Grundkurs and Leistungskurs learner and a cross-stage
@@ -133,14 +133,12 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
         credit(walk.subject(), placed);
         newChat();
 
-        // The coach enters the section through the published navigation options where they lead there; the options
-        // offer some levels only, so elsewhere the learner simply asks to continue: everything else is passed.
+        // The coach enters the section through the published navigation options, which offer the child units of the
+        // focus since 3 December 2026: every section is reached in chat, the ones without an opening included.
         boolean focused = descend(chain);
-        if (walk.opening() != null) assertThat(focused).as("the unit with an opening is reached through navigation").isTrue();
-        if (focused) {
-            assertThat(focusIds()).as("stored focus").anySatisfy(id -> assertThat(id).endsWith(":structure:" + walk.node()));
-            assertThat(focusIds()).allSatisfy(id -> assertThat(id).startsWith("composition:"));
-        }
+        assertThat(focused).as("%s is reached through navigation", walk.node()).isTrue();
+        assertThat(focusIds()).as("stored focus").anySatisfy(id -> assertThat(id).endsWith(":structure:" + walk.node()));
+        assertThat(focusIds()).allSatisfy(id -> assertThat(id).startsWith("composition:"));
 
         List<String> learned = new ArrayList<>();
         JsonNode first = null;

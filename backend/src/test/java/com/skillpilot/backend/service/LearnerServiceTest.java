@@ -2949,9 +2949,14 @@ public class LearnerServiceTest {
         assertThat(initialState.frontier())
                 .extracting(FrontierGoal::semanticKind)
                 .containsOnly("orientation");
+        // The view root holds exactly the targets of the focus and is no option; since 3 December 2026 its child
+        // sections are (it only wraps them), and nothing else.
         assertThat(learnerService.getScopeNavigationOptions(learnerId))
                 .extracting(FrontierGoal::id)
-                .isEmpty();
+                .doesNotContain(COMPOSITION_DE_MATH_LK_ROOT_SCOPE_ID)
+                .containsExactly(
+                        "composition:de-de-gym-math-lk:structure:sek1",
+                        "composition:de-de-gym-math-lk:structure:sek2-lk");
         assertCanonicalMathRootAndStructureIncludeCircumference(learner);
 
         assertThatCode(() -> learnerService.setScope(
@@ -3085,9 +3090,13 @@ public class LearnerServiceTest {
         assertThat(plannedGoalRepository.findByLearner_SkillpilotId(learnerId))
                 .extracting(PlannedGoal::getGoalId)
                 .containsExactly(CANONICAL_MATH_ROOT_SCOPE_ID);
+        // The other subject's root, then (since 3 December 2026) the child sections of the Mathematics root focus.
         assertThat(learnerService.getScopeNavigationOptions(learnerId))
                 .extracting(FrontierGoal::id)
-                .containsExactly(COMPOSITION_DE_PHYSICS_LK_ROOT_SCOPE_ID);
+                .containsExactly(
+                        COMPOSITION_DE_PHYSICS_LK_ROOT_SCOPE_ID,
+                        "composition:de-de-gym-math-lk:structure:sek1",
+                        "composition:de-de-gym-math-lk:structure:sek2-lk");
         assertCanonicalMathRootAndStructureIncludeCircumference(learner);
 
         learnerService.setScope(

@@ -1919,6 +1919,41 @@ Interpretation rules:
   acceptance. With
   multiple focus roots, widening replaces only the covered branch and the
   option's complete ordered `goalIds` payload retains every independent root
+- **Chat navigation reaches child units (3 December 2026, decided by Claude
+  under the Product Owner's blanket approval and reported to him).** Besides
+  broader foci, declared units, units a learning material binds and the
+  roots, `LearnerService.getScopeNavigationOptions` (every coach lane) also
+  publishes the direct child units of each effective focus in the learner's
+  tree, after all of those and each option once: for a section its child
+  sections and the catalog groups placed in it, resolved like the root options
+  (`CompositionViewService.findChildScopeOptions`), for a subject's root the
+  top level of its view. A child is offered while it holds a regular target
+  the learner has not passed, by the test of the broader options (effective
+  mastery of the learner's own results; no completion calculation is read, so
+  an unknown or stale one never empties the list). A section without a target,
+  one the task placement emptied included, is never offered, nor an atomic
+  goal or anything below a catalog group. One level per step, in the
+  document order of the learner's tree; a child with exactly the targets of
+  its parent only wraps them and stands for its own children. The option shape
+  and kind (`Module`) are unchanged, `set_skillpilot_focus` accepts a child
+  through its unchanged check of a freshly published option, and entering a
+  child follows the unchanged rules (its own opening, guided work after
+  confirmed orientation or planning credit). The Cockpit does not read this
+  list (its widening offer is `stateMachine.goalOptions`); the legacy
+  visible-session channel shows the children as further scope choices. A
+  subject without a view (catalog clusters as units, the same day) is
+  navigated the same way since 4 December 2026 (decided by Claude under the
+  Product Owner's standing approval): its units by rule (clusters of the
+  learner's catalog tree, `GoalProjection.catalogTrees()`) are no longer
+  listed flat; a catalog focus offers its child clusters in that tree, and a
+  focus with exactly the targets of a catalog root (the overview root that a
+  learner who has chosen no focus reads) stands for that root and offers its
+  top-level units. The flat list stays for units a course or view declares
+  (Linear Algebra). A cluster left without a goal, an atomic goal and a
+  subject the learner did not select are never offered; every open unit is
+  reached from the root one level per step, and from every unit the root and
+  the nearest broader unit are offered. The focus write is unchanged and
+  accepts every offered child.
 - `requires` alone never writes prerequisite mastery. Under the 4 November
   2026 correction, independent application in valid local assessment contracts
   derives globally effective mastery of ordinary prerequisites. Required-work
