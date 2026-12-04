@@ -449,7 +449,9 @@ runs in `LearnerService.getGoalProjection` with no production switch
 data is reinterpreted except that a stored focus on an emptied section reads,
 for the frontier and the coach context only, as the nearest section above that
 holds a goal (else the subject's default focus), never rewritten; a plan
-captured before the rule keeps its goals, and a moved task in progress stays
+captured before the rule keeps its goals and plan navigation offers each of
+them under the goal's own focus (since 4 December 2026 also when the rule
+emptied the block's whole section), and a moved task in progress stays
 active. In the app `app/src/utils/taskUnitPlacement.ts` runs on the learner's
 tree after merge, extension choice and every projection step: Cockpit tree,
 map and focus picker (`useAppCore`), `projectSourceViewUnits` and the

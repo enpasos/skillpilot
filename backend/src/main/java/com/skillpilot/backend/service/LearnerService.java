@@ -5526,7 +5526,9 @@ public class LearnerService {
 
     /**
      * The counted goals of this subject that lie under the given plan foci today, including
-     * voluntary assessments. {@code null} when a focus no longer resolves; that plan is outdated.
+     * voluntary assessments. Empty when every focus is a section of this subject that the learner's
+     * tree left without a goal (decision R1 of 3 December 2026); {@code null} when a focus no longer
+     * resolves, and that plan is outdated.
      * Plan navigation uses this to find a goal that a regrouping moved out of its block's section.
      */
     @Transactional(readOnly = true)
