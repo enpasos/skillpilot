@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-12-03T17:18:40.022Z
+Generated: 2026-12-04T12:12:28.564Z
 
 Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 
@@ -24,21 +24,21 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 | Dokumentierte Coverage | 100.0% |
 | Coverage-Gate | bestanden |
 | Release-approved Visualisierungen | 0 |
-| Review-Ledger-Dateien | 115 |
+| Review-Ledger-Dateien | 116 |
 | Offene Provider-Deferred-Ziele | 0 |
 | Offene Quality-Deferred-Ziele | 0 |
 | Offene Provider-Quota-Ziele | 0 |
 | Provider-Quota-blockierte Ledger | 1 |
 | Regulaere unvisualisierte Ziele ohne Deferred-Status | 0 |
-| Verlinkt ohne akzeptierende Review-Entscheidung | 31 |
+| Verlinkt ohne akzeptierende Review-Entscheidung | 30 |
 | Akzeptierende Review-Entscheidung ohne Link | 0 |
 
 ## Linked Review Status
 
 | Status | Count |
 | --- | --- |
-| `accepted` | 101 |
-| `pilot` | 396 |
+| `accepted` | 102 |
+| `pilot` | 395 |
 
 ## Ledger Decisions
 
@@ -47,7 +47,7 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 | `accepted_after_notation_correction` | 1 |
 | `accepted_ai_pilot` | 11 |
 | `accepted_cluster_overview_after_atomic_split` | 1 |
-| `accepted_documented_repo_native_fallback` | 6 |
+| `accepted_documented_repo_native_fallback` | 8 |
 | `accepted_existing_asset` | 10 |
 | `accepted_existing_asset_as_cluster_overview` | 8 |
 | `accepted_existing_asset_metadata_rebound` | 15 |
@@ -78,7 +78,7 @@ Scope: canonical `DE Gymnasium Physik`, atomic goal visualizations.
 
 | Metric | Value |
 | --- | --- |
-| Latest ledger | `curricula/DE/Gymnasium/quality/goal-visualization-review/physik-p3-hessen-physik-sekii-wiederaufnahme-06-20261202.md` |
+| Latest ledger | `curricula/DE/Gymnasium/quality/goal-visualization-review/physik-h6-bildbefunde-20261204-v1.md` |
 | Latest ledger status | `accepted_ai_pilot` |
 | Configured resume file | - |
 | Configured prompt append dir | `tmp/goal-visualization-prompt-appends/physik-batch-073-regeneration-2` |
@@ -138,7 +138,6 @@ Keine Eintraege.
 
 | Goal ID | Title | Link status | Latest ledger decision |
 | --- | --- | --- | --- |
-| `1593d95c-2aac-504c-8527-37cb61877da9` | Alpha-, Beta- und Gammastrahlung unterscheiden | `pilot` | `deferred_provider_limitation` |
 | `e1b21fe9-ab6f-58c4-a0b6-9895061fbabb` | Argumentationen zur Entstehung schwerer Elemente beurteilen | `accepted` | - |
 | `861ba00a-e89c-5b3d-8c76-8ff0bcb0f1cd` | Biologische Wirkungen ionisierender Strahlung einordnen | `pilot` | `deferred_provider_limitation` |
 | `68034218-8f3e-5f7f-ae4e-ed057dd4e44e` | Die Funktion eines thermischen Kernreaktors erklären | `accepted` | - |
@@ -168,8 +167,7 @@ Keine Eintraege.
 | `69280706-5af6-5788-85b7-93287c2ffe74` | Stern-Endstadien aus Anfangsmasse und Massenverlust prognostizieren | `accepted` | - |
 | `77ab31a9-8961-511c-8637-06e98023d869` | Transistorschaltung selbst aufbauen und untersuchen | `accepted` | - |
 | `d8b2b349-b83a-5225-a180-1afe205750cd` | Transistorstromverstärkung selbst experimentell untersuchen | `accepted` | - |
-
-Weitere 1 Eintraege stehen in der JSON-Begleitdatei.
+| `c52d55c3-b687-586c-b0f9-8ffcd1069424` | Urknallmodell anhand kosmologischer Beobachtungen erläutern | `pilot` | - |
 
 ### Accepted Review Without Link
 

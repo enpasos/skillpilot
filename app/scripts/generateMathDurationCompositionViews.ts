@@ -387,7 +387,7 @@ const planarVectorIds = new Set(existsSync(planarVectorPath)
   ? readJson<{ managedGoalIds: string[] }>(planarVectorPath).managedGoalIds : [])
 const canonicalMath = structuredClone(canonicalMathWithPlanarVectors)
 // The split-layout and stage-placement decisions replay the exact predecessor
-// graph. Replay the H5, H3 and H2 amendments only on this working copy. The final
+// graph. Replay the H6, H5, H3 and H2 amendments only on this working copy. The final
 // normalizer and compiler still consume the live catalog and its requirements.
 const hesseRequiresReview = readJson<{
   oldSha256WithoutLearningUnitLayer: string
@@ -413,8 +413,26 @@ const accessReview = readJson<{
 }>(resolve(repoRoot,
   'curricula/DE/Gymnasium/quality/learning-units/hessen-mathematik-zugaenge-h5-20261204/catalog-change.actual.json',
 ))
-if (sha256WithoutLearningUnitLayer(canonicalMathBytes) !== accessReview.currentCatalogSha256WithoutLearningUnits) {
-  throw new Error('Current Mathematics catalog differs from the reviewed H5 access amendment')
+const solidPropertiesReview = readJson<{
+  goalId: string
+  currentCatalogSha256WithoutLearningUnits: string
+  previous: Required<Pick<LearningGoal, 'description' | 'descriptionEn' | 'resourceLinks'>>
+  current: Required<Pick<LearningGoal, 'description' | 'descriptionEn' | 'resourceLinks'>>
+}>(resolve(repoRoot,
+  'curricula/DE/Gymnasium/quality/learning-units/phase2-bildbefunde-h6-20261204/mathematik-katalogaenderung.actual.json',
+))
+const solidPropertiesGoal = predecessorGoals.get(solidPropertiesReview.goalId)
+if (sha256WithoutLearningUnitLayer(canonicalMathBytes) !== solidPropertiesReview.currentCatalogSha256WithoutLearningUnits
+  || !solidPropertiesGoal
+  || solidPropertiesGoal.description !== solidPropertiesReview.current.description
+  || solidPropertiesGoal.descriptionEn !== solidPropertiesReview.current.descriptionEn
+  || JSON.stringify(solidPropertiesGoal.resourceLinks) !== JSON.stringify(solidPropertiesReview.current.resourceLinks)) {
+  throw new Error('Current Mathematics catalog differs from the reviewed solid-properties amendment')
+}
+Object.assign(solidPropertiesGoal, solidPropertiesReview.previous)
+if (createHash('sha256').update(JSON.stringify(canonicalMath, null, 2) + '\n').digest('hex')
+  !== accessReview.currentCatalogSha256WithoutLearningUnits) {
+  throw new Error('Solid-properties amendment did not replay the reviewed H5 predecessor')
 }
 for (const change of accessReview.changes) {
   const goal = predecessorGoals.get(change.id)
