@@ -364,7 +364,12 @@ rewritten and is exported as stored. A plan captured before the rule keeps its
 goals (the rule for goals a regrouping moved, decisions of 24 and 25
 November): for a plan the complete selection of a section the rule emptied is
 empty, also when the section keeps a preparation, so a block that names it
-keeps exactly the tasks it captured there and takes no new goal. A moved task
+keeps exactly the tasks it captured there and takes no new goal. Plan
+navigation offers and starts each such task at its scheduled place under the
+task's own focus, as for any goal a regrouping moved (plan view, continuation,
+handoff, activation; since 4 December 2026, before that the empty content of
+the section was read as unknown and continuation fell back to the subject's
+first goal). A moved task
 in progress stays active: its attempt reads as bound to the unit the task
 moved into, and no read writes. In the app the rule
 (`app/src/utils/taskUnitPlacement.ts`) runs after the Grundkurs and
