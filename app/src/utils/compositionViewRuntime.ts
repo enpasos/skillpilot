@@ -12,11 +12,12 @@ import {
   type CompositionViewNode,
 } from './authoring/compositionViewAuthoring'
 import { readViewLearningUnitMetadata } from './authoring/compositionViewLearningUnits'
-import { CANONICAL_GYMNASIUM_ROOT_ID } from './curriculumDisplay'
+import { CANONICAL_GYMNASIUM_ROOT_ID, isRepositoryGymnasiumFramework } from './curriculumDisplay'
 import { normalizeDurationModel } from './durationModel'
 import { splitFilterIds } from './goalFilters'
 import { normalizeJurisdictionCode } from './jurisdictionMetadata'
 import {
+  GLOBAL_STAGE_SCOPE_OPTIONS,
   isCourseProfileFilterId,
   resolvePersonalCurriculumStageScope,
 } from './personalCurriculumStageScope'
@@ -267,7 +268,9 @@ const stripRootTag = (goal: UiGoal): UiGoal => ({
   inheritedRequires: goal.inheritedRequires ? [...goal.inheritedRequires] : goal.inheritedRequires,
 })
 
-const parsePersonalCurriculum = (value?: string | null): PersonalCurriculumConfig => {
+// `soleWrapper`: unwrap {"personalCurriculum": {...}} only when it is the only key, as the backend reads a stored
+// Personal Curriculum (LearnerService.coercePersonalCurriculumConfig); the learner's view lookups read it that way.
+const parsePersonalCurriculum = (value?: string | null, { soleWrapper = false }: { soleWrapper?: boolean } = {}): PersonalCurriculumConfig => {
   if (!value) return {}
 
   try {
@@ -278,7 +281,8 @@ const parsePersonalCurriculum = (value?: string | null): PersonalCurriculumConfi
 
     const rawConfig = (() => {
       const nested = (parsed as Record<string, unknown>).personalCurriculum
-      if (nested && typeof nested === 'object' && !Array.isArray(nested)) {
+      if (nested && typeof nested === 'object' && !Array.isArray(nested)
+        && (!soleWrapper || Object.keys(parsed as Record<string, unknown>).length === 1)) {
         return nested as Record<string, unknown>
       }
       return parsed as Record<string, unknown>
@@ -363,6 +367,11 @@ export const selectCompositionManagedLandscapeIds = (
   ? new Set(requestedLandscapeIds)
   : new Set<string>()
 
+/**
+ * The view scope of a stored Personal Curriculum, completed by a trainer's class filter or the Explorer's display filter
+ * (`activeFilter`) where the stored data leave a dimension open. A learner's own tree reads the stored data alone
+ * (deriveLearnerCompositionScope).
+ */
 export const deriveRuntimeCompositionScope = ({
   landscapeId,
   rootLandscapeId = CANONICAL_GYMNASIUM_ROOT_ID,
@@ -383,9 +392,129 @@ export const deriveRuntimeCompositionScope = ({
   }
 
   const personalCurriculum = parsePersonalCurriculum(learnerPersonalCurriculum)
+  return compositionScopeOf(personalCurriculum, {
+    landscapeId,
+    rootLandscapeId,
+    catalogJurisdictions,
+    activeFilters: splitFilterIds(activeFilter),
+    stage: resolvePersonalCurriculumStageScope(personalCurriculum, { landscapeId, rootLandscapeId }),
+  })
+}
+
+// The backend's reading of a stored stage (LearnerService.resolveStageScope): the trimmed value, case ignored, exactly
+// SekI, SekII or CrossStage; another spelling ("Sek II") names no stage.
+const storedStageScope = (value?: string) => {
+  const normalized = value?.trim().toUpperCase()
+  return normalized === 'SEKI' ? 'SekI' : normalized === 'SEKII' ? 'SekII' : normalized === 'CROSSSTAGE' ? 'CrossStage' : undefined
+}
+
+/**
+ * The view scope of a learner's own tree in the Cockpit: the stored Personal Curriculum alone, read as the backend reads
+ * it for the learner's projection (LearnerService.deriveCompositionScope): the course is the subject's stored course
+ * (ALL reads as GK+LK) and never part of a lower-stage scope, and nothing stored is no course, in every stage. The
+ * Cockpit's display filter (the URL parameter f) is no input. Asserted with the backend on
+ * contracts/composition-view/v1.4/examples/learner-scope/expected-learner-scopes.json.
+ */
+export const deriveLearnerCompositionScope = ({
+  landscapeId,
+  rootLandscapeId = CANONICAL_GYMNASIUM_ROOT_ID,
+  scopeEnabled,
+  catalogJurisdictions,
+  learnerPersonalCurriculum,
+}: {
+  landscapeId: string
+  rootLandscapeId?: string
+  scopeEnabled: boolean
+  catalogJurisdictions?: readonly string[]
+  learnerPersonalCurriculum?: string | null
+}): RuntimeCompositionScope | null => {
+  if (!landscapeId || !scopeEnabled) {
+    return null
+  }
+  const personalCurriculum = parsePersonalCurriculum(learnerPersonalCurriculum, { soleWrapper: true })
+  const legacy = GLOBAL_STAGE_SCOPE_OPTIONS.map(({ id }) => personalCurriculum[id]?.selected)
+  const stage = storedStageScope(personalCurriculum[rootLandscapeId]?.stage)
+    ?? storedStageScope(personalCurriculum[landscapeId]?.stage)
+    ?? (legacy.every((selected) => selected === undefined) ? undefined
+      : legacy[0] === true && legacy[1] === true ? 'CrossStage' : legacy[0] === true ? 'SekI' : legacy[1] === true ? 'SekII' : undefined)
+  return compositionScopeOf(personalCurriculum, { landscapeId, rootLandscapeId, catalogJurisdictions, activeFilters: [], stage })
+}
+
+/**
+ * Whether the backend looks up a view for a landscape of the learner's tree (LearnerService.isCompositionViewCandidate):
+ * the learner's curriculum itself or a subject the stored Personal Curriculum marks `selected`, never the overview. A
+ * subject that only supplies prerequisites of a selected one gets no view.
+ */
+export const isLearnerViewCandidate = (
+  learnerPersonalCurriculum: string | null | undefined,
+  landscapeId: string,
+  curriculumId?: string | null,
+  rootLandscapeId: string = CANONICAL_GYMNASIUM_ROOT_ID,
+): boolean => !!landscapeId && landscapeId !== rootLandscapeId && (landscapeId === curriculumId
+  || parsePersonalCurriculum(learnerPersonalCurriculum, { soleWrapper: true })[landscapeId]?.selected === true)
+
+/**
+ * What the Cockpit asks for one landscape of a learner's tree in repository mode: a view lookup with the learner's scope
+ * (`scope`), the answer "no view" without a lookup (`scope: null`: the backend looks up no view for it either, so it is
+ * delivered without one), or nothing (`undefined`: not a Gymnasium landscape; its own placement applies). The overview
+ * root keeps its own lookup (its views name only school form and stage); without a scope it has no view either.
+ */
+export const planLearnerCompositionRequest = ({
+  landscapeId,
+  frameworkId,
+  curriculumId,
+  learnerPersonalCurriculum,
+}: {
+  landscapeId: string
+  frameworkId?: string | null
+  curriculumId?: string | null
+  learnerPersonalCurriculum?: string | null
+}): { scope: RuntimeCompositionScope | null } | undefined => {
+  if (!isRepositoryGymnasiumFramework(frameworkId)) return undefined
+  const scope = deriveLearnerCompositionScope({ landscapeId, scopeEnabled: true, learnerPersonalCurriculum })
+  if (landscapeId === CANONICAL_GYMNASIUM_ROOT_ID) return { scope }
+  return { scope: isLearnerViewCandidate(learnerPersonalCurriculum, landscapeId, curriculumId) ? scope : null }
+}
+
+/** The query of the view lookup (`/api/ui/composition-views/match`) for a scope, as the Cockpit sends it. */
+export const learnerCompositionMatchQuery = (scope: RuntimeCompositionScope): Record<string, string> => ({
+  landscapeId: scope.landscapeId,
+  schoolForm: scope.schoolForm ?? '',
+  jurisdiction: scope.jurisdiction ?? '',
+  stage: scope.stage ?? '',
+  courseProfile: scope.courseProfile ?? '',
+  durationModel: scope.durationModel ?? '',
+})
+
+/**
+ * The answer for one planned request: the matched view, or "no view" for a lookup that answered 204 and for a landscape
+ * the plan settles without a lookup. A failed lookup throws (the Cockpit then shows no catalog units: fail-closed).
+ */
+export const resolveLearnerCompositionRequest = async <V>(
+  request: { scope: RuntimeCompositionScope | null },
+  fetchMatch: (query: Record<string, string>) => Promise<{ status: number; view?: V }>,
+): Promise<{ view: V } | 'noView'> => {
+  if (!request.scope) return 'noView'
+  const answer = await fetchMatch(learnerCompositionMatchQuery(request.scope))
+  if (answer.status === 204) return 'noView'
+  if (answer.status < 200 || answer.status >= 300 || answer.view === undefined) {
+    throw new Error(`Failed to load composition view for ${request.scope.landscapeId} (${answer.status})`)
+  }
+  return { view: answer.view }
+}
+
+const compositionScopeOf = (
+  personalCurriculum: PersonalCurriculumConfig,
+  { landscapeId, rootLandscapeId, catalogJurisdictions, activeFilters, stage }: {
+    landscapeId: string
+    rootLandscapeId: string
+    catalogJurisdictions?: readonly string[]
+    activeFilters: string[]
+    stage: ReturnType<typeof resolvePersonalCurriculumStageScope>
+  },
+): RuntimeCompositionScope | null => {
   const rootFilterId = personalCurriculum[rootLandscapeId]?.filterId
   const landscapeFilterId = personalCurriculum[landscapeId]?.filterId
-  const activeFilters = splitFilterIds(activeFilter)
   const scopedFilters = [rootFilterId, landscapeFilterId, ...activeFilters]
   const catalogJurisdictionSet = new Set(catalogJurisdictions ?? [])
   const jurisdiction = scopedFilters
@@ -396,10 +525,6 @@ export const deriveRuntimeCompositionScope = ({
       .find((value): value is NonNullable<typeof value> => !!value)
   const courseProfileCandidate = [landscapeFilterId, ...activeFilters].find((value) => isCourseProfileFilterId(value))
   const courseProfile = normalizeCourseProfileScope(courseProfileCandidate)
-  const stage = resolvePersonalCurriculumStageScope(personalCurriculum, {
-    landscapeId,
-    rootLandscapeId,
-  })
   const durationModel = [
     personalCurriculum[landscapeId]?.durationModel,
     personalCurriculum[rootLandscapeId]?.durationModel,

@@ -191,7 +191,8 @@ class ClaudeV1ChildUnitNavigationIntegrationTest {
         if (introduction.isMissingNode()) introduction = context.path("activeGoalContext").path("unitIntroduction");
         if (descent.opening() != null) {
             // Direct entry into a child opens its own orientation: it is the goal in progress or the one goal offered
-            // (AutoPilot may start it; with nothing in progress the coach follows requiredAction setActiveGoal).
+            // (AutoPilot may start it; with nothing in progress the coach starts it with set_skillpilot_active_goal, the goal
+            // AutoPilot chose where it is on).
             if (!active.isBlank()) assertThat(active).isEqualTo(descent.opening());
             else assertThat(frontier).containsExactly(descent.opening());
             assertThat(introduction.path("orientationGoalId").asText()).isEqualTo(descent.opening());

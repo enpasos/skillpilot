@@ -5,6 +5,7 @@ import com.skillpilot.backend.ai.CoachGoalOffer;
 import com.skillpilot.backend.ai.ExamAttemptGuidance;
 import com.skillpilot.backend.completion.CompletionRouteChoices;
 import com.skillpilot.backend.ai.CoachStateProjection;
+import com.skillpilot.backend.service.CoachAutopilotChoiceRequest;
 import com.skillpilot.backend.ai.CoachToolFacade;
 import com.skillpilot.backend.ai.CoachUnitProjection;
 import com.skillpilot.backend.api.FrontierGoal;
@@ -102,11 +103,23 @@ public class ClaudeV1CoachContextProjector {
         this.unitProjection = new CoachUnitProjection(coachToolFacade, this::cockpitUrl);
     }
 
+    /**
+     * The context that write tools and the image render return. It carries no AutoPilot choice: that choice belongs to
+     * the context read, whose next call has it (review of 4 December 2026).
+     */
     public Map<String, Object> projectContext(String skillpilotId, long stateVersion, String language) {
-        return projectContext(skillpilotId, stateVersion, language, 1);
+        return projectStateContext(skillpilotId, stateVersion, language, 1);
     }
 
+    /**
+     * The context of get_skillpilot_coach_context: the one read that asks the backend for its AutoPilot choice
+     * ({@link CoachAutopilotChoiceRequest}).
+     */
     Map<String, Object> projectContext(String skillpilotId, long stateVersion, String language, int choicePage) {
+        return CoachAutopilotChoiceRequest.asking(() -> projectStateContext(skillpilotId, stateVersion, language, choicePage));
+    }
+
+    private Map<String, Object> projectStateContext(String skillpilotId, long stateVersion, String language, int choicePage) {
         UnifiedLearnerStateResponse rawState = coachToolFacade.getLearnerState(skillpilotId);
         UnifiedLearnerStateResponse projectedState = coachStateProjection.project(rawState, language, CoachStateProjection.ExamImages.INLINE);
         return projectContext(skillpilotId, stateVersion, language, projectedState, false, choicePage);
@@ -180,6 +193,11 @@ public class ClaudeV1CoachContextProjector {
                     "The selected completion route owns navigation. Use only levelCompletion choices; do not resume the regular plan."));
         }
         if (offer.learnerChoosesFromPlan()) dailyPlan = withLearnerPlanChoice(dailyPlan, offer);
+        // AutoPilot on, no goal in progress and no followed plan: the backend has chosen the frontier goal the
+        // Cockpit would start, and the coach starts it in chat (4 December 2026).
+        boolean autopilotChoice = offer.backendChoice() != null && activeGoal == null && !masteryFeedback
+                && !Boolean.TRUE.equals(dailyPlan.get("followLearningPlans"));
+        if (autopilotChoice) dailyPlan = withAutopilotChoice(dailyPlan);
         context.put("learningPlanToday", dailyPlan);
         boolean guidedPlan = Boolean.TRUE.equals(dailyPlan.get("followLearningPlans"));
         context.put("curriculum", projectCurriculum(projectedState.curriculum()));
@@ -272,7 +290,8 @@ public class ClaudeV1CoachContextProjector {
         } else {
             context.put("frontier", offer.route() == CoachGoalOffer.Route.PLAN
                     ? offer.planChoices().stream().map(this::formatPlanChoice).toList()
-                    : offer.frontierGoals().stream().map(this::formatGoal).toList());
+                    : offer.frontierGoals().stream().map(goal -> formatFrontierGoal(goal,
+                            autopilotChoice && goal == offer.backendChoice())).toList());
         }
 
         LearnerGoals goals = projectedState.goals();
@@ -312,6 +331,24 @@ public class ClaudeV1CoachContextProjector {
             FrontierGoal activeGoal, boolean completionRoute, String language) {
         return CoachGoalOffer.of(projectedState, activeGoal, completionRoute,
                 () -> coachToolFacade.getManualCoachPlanGoals(skillpilotId, language));
+    }
+
+    /** An offered frontier goal; the backend's AutoPilot choice carries {@code autopilotChoice=true}. */
+    private Map<String, Object> formatFrontierGoal(FrontierGoal goal, boolean autopilotChoice) {
+        Map<String, Object> formatted = formatGoal(goal);
+        if (autopilotChoice) formatted.put("autopilotChoice", true);
+        return formatted;
+    }
+
+    /**
+     * With AutoPilot on and no followed plan the backend chooses (Product Owner, 23 November 2026): the guidance
+     * tells the coach to start the marked frontier goal in chat (4 December 2026, decided by Claude under the
+     * Product Owner's standing approval and reported to him).
+     */
+    private Map<String, Object> withAutopilotChoice(Map<String, Object> dailyPlan) {
+        Map<String, Object> projected = new LinkedHashMap<>(dailyPlan);
+        projected.put("guidance", dailyPlanGuidance("autopilotChoice"));
+        return Map.copyOf(projected);
     }
 
     /** A plan choice names the goal and its subject; the order is the backend's, the plan's next goal first. */
@@ -487,6 +524,19 @@ public class ClaudeV1CoachContextProjector {
                     + "use its exact published subject with canContinue=true; it may return that subject's choices "
                     + "without an active goal. For a status-only question or pause, output 'text' verbatim without "
                     + "starting a goal.";
+            case "autopilotChoice" -> "AutoPilot is on and the backend has chosen the next goal: the frontier "
+                    + "entry with autopilotChoice=true. On a normal learning start or a request to learn or continue, "
+                    + "keep this order. First, with completionContract.status=pending, silently call "
+                    + "confirm_skillpilot_completion_contract with its exact receiptCapability and reload "
+                    + "get_skillpilot_coach_context. Then, when the newest cardStep publishes a card step, follow "
+                    + "cardStep.instruction: call cardStep.practiceAction first, or with cardStep.proposeCheck=true "
+                    + "propose the unit card check and call cardStep.checkAction only after the learner agrees. Then start "
+                    + "the frontier entry with autopilotChoice=true of the newest context at once with "
+                    + "set_skillpilot_active_goal and its stateVersion, without presenting a list and without asking for "
+                    + "confirmation; after a card step reload get_skillpilot_coach_context first, and when the learner "
+                    + "declines the card check, start it the same way. If the learner explicitly names another goal "
+                    + "listed in frontier, select that one instead. A status-only question or a pause starts nothing; "
+                    + "when reporting plan status, output 'text' verbatim. Do not resume a plan.";
             case "complete" -> "Acknowledge only reached period targets named in the backend text. "
                     + "When reporting plan status, output 'text' verbatim and add no numbers, totals "
                     + "or overall judgement of your own; it already states any remaining backlog and whether the "
