@@ -357,7 +357,10 @@ to later candidates. It carried over to 1.1.16. The cutover candidate is the
 exception: that run was made at the earlier endpoint with the plugin's
 earlier name, so on 4 December 2026 the Product Owner decided that the gate
 is open again in both dossiers until a complete run passes after the cutover
-with SkillPilot Coach 1.2.0 installed.
+with SkillPilot Coach 1.2.0 installed. Run `2026-12-04T19-22-53.418Z` is that
+run: it passed six of six scenarios at `mcp-claude.skillpilot.com`, and the
+Product Owner approved it the same day. The gate passes again in both
+dossiers, and the record carries over to later candidates as before.
 
 As a preliminary check, run `node scripts/claude_plugin_e2e.mjs run` as
 described in

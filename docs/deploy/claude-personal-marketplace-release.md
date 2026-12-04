@@ -136,11 +136,13 @@ guide still shows the plugin file as the one installation route
 approval covered the plugin of the earlier name and does not pass to the new
 one. The Marketplace route returns in the guide with its own decision.
 
-All 14 required gates of the plugin dossier are pending. The automated coach
-test through Claude's web interface passed with 1.1.15 and carried over to
-1.1.16. It is open again (Product Owner, 4 December 2026), because it ran at
-the earlier address with the plugin's earlier name. It is run again after the
-cutover with 1.2.0 installed.
+Of the 14 required gates of the plugin dossier one passes and 13 are pending.
+The automated coach test through Claude's web interface passed with 1.1.15
+and carried over to 1.1.16. The cutover opened it again (Product Owner,
+4 December 2026), because it ran at the earlier address with the plugin's
+earlier name. Run `2026-12-04T19-22-53.418Z` passed six of six scenarios
+after the cutover with 1.2.0 installed; the Product Owner approved it the
+same day, and that gate passes again.
 
 ## 1.1.16 written-test exams and the learner's language
 

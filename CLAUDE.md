@@ -921,9 +921,10 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   path `ai/claude/plugin/skillpilot-coach-v1/`):
   versions up to 1.1.16 keep the name `skillpilot-coach-v1` in their history,
   Claude does not update an installed earlier plugin to the new one, and the
-  gate `automated-coach-web-ui-e2e` is open again in both dossiers until a
-  run passes after the cutover, and no record made with a plugin of another
-  name passes it. The cutover is done: deployed and observed on production
+  gate `automated-coach-web-ui-e2e`, open again in both dossiers after the
+  cutover, passes again with run `2026-12-04T19-22-53.418Z` (six of six,
+  approved by the Product Owner on 4 December 2026); no record made with a
+  plugin of another name passes it. The cutover is done: deployed and observed on production
   on 4 December 2026 (`cutoverState: "done"` with `cutoverObserved`). The
   Cockpit offers the plugin file as the one installation route until the
   Product Owner decides on the Marketplace guide for 1.2.0. See `AGENTS.md`

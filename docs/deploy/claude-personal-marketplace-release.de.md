@@ -126,10 +126,13 @@ Installationsweg (`CLAUDE_MARKETPLACE_INSTALLATION_ENABLED` ist `false`, gebunde
 Marketplace-Anleitung galt dem Plugin des früheren Namens und geht nicht auf den neuen über. Der
 Marketplace-Weg kehrt in der Anleitung mit einer eigenen Entscheidung zurück.
 
-Alle 14 erforderlichen Gates des Plugin-Dossiers sind offen. Der automatisierte Coach-Test über
-die Weboberfläche von Claude hat mit 1.1.15 bestanden und galt für 1.1.16 weiter. Er ist wieder
-offen (Product Owner, 4. Dezember 2026), weil er an der früheren Adresse und mit dem früheren
-Namen des Plugins lief. Er wird nach der Umschaltung mit installiertem 1.2.0 wiederholt.
+Von den 14 erforderlichen Gates des Plugin-Dossiers ist eines erfüllt, 13 sind offen. Der
+automatisierte Coach-Test über die Weboberfläche von Claude hat mit 1.1.15 bestanden und galt für
+1.1.16 weiter. Die Umschaltung hat ihn wieder geöffnet (Product Owner, 4. Dezember 2026), weil er
+an der früheren Adresse und mit dem früheren Namen des Plugins lief. Der Lauf
+`2026-12-04T19-22-53.418Z` hat nach der Umschaltung mit installiertem 1.2.0 sechs von sechs
+Szenarien bestanden; der Product Owner hat ihn am selben Tag angenommen, und dieses Gate ist
+wieder erfüllt.
 
 ## 1.1.13 Veröffentlichung der Assessment-Direkteinstiege
 

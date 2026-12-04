@@ -86,9 +86,10 @@ test("the published 1.1.14 release dossier remains immutable history", (t) => {
   assert.match(result.errors.join("\n"), /Historical plugin release file changed: 1\.1\.14\/marketplace-publication\.json/u);
 });
 
-test("the web test made with 1.1.15 carried over to 1.1.16 and is open again for the cutover candidate", () => {
-  // Its record stays valid until a change touches what it proves. The cutover changes the
-  // endpoint, the plugin's name and the connection (Product Owner, 4 December 2026).
+test("the web test made with 1.1.15 carried over to 1.1.16 and was run anew with the cutover candidate", () => {
+  // A record stays valid until a change touches what it proves. The cutover changed the
+  // endpoint, the plugin's name and the connection, so the gate was open again (Product
+  // Owner, 4 December 2026) until the run of that evening passed with this candidate.
   const evidence = readJson(repositoryRoot, `${releasePath}/evidence-manifest.json`);
   const baseline = readJson(repositoryRoot, `${releasePath}/contract-baseline.json`);
   const gates = readJson(repositoryRoot, `${releasePath}/release-gates.json`);
@@ -104,12 +105,21 @@ test("the web test made with 1.1.15 carried over to 1.1.16 and is open again for
   assert.notEqual(carried.candidateContractSha256, carriedTo.candidateContractSha256);
 
   const web = evidenceEntry(evidence, "automated-coach-web-ui-e2e-final-candidate");
-  assert.equal(web.status, "reference_required");
-  assert.equal(web.externalEvidenceId, null);
-  assert.equal(web.approvedBy, null);
+  assert.equal(web.status, "approved");
+  assert.equal(web.candidateContractSha256, baseline.candidateContractSha256);
+  assert.equal(web.candidateRevision, baseline.baseRevision);
+  assert.notEqual(web.candidateContractSha256, carried.candidateContractSha256);
+  assert.match(
+    web.externalEvidenceId,
+    /^local-report:tmp\/claude-coach-web-e2e\/runs\/2026-12-04T19-22-53\.418Z\/report\.json /u,
+  );
+  assert.match(web.externalEvidenceId, /production build 086884aed186-2026-12-04T13:58:10\.270Z throughout/u);
+  assert.notEqual(web.sha256, carried.sha256);
+  assert.equal(web.approvedBy, "product-owner");
+  assert.equal(web.approvedAt, "2026-12-04");
   assert.equal(
     gates.gates.find(({ id }) => id === "automated-coach-web-ui-e2e").status,
-    "pending",
+    "pass",
   );
   for (const id of [
     "plugin-package-structural-final-candidate",

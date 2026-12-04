@@ -352,7 +352,10 @@ Nachweis gilt für spätere Kandidaten weiter. Für 1.1.16 galt er weiter. Der K
 Umschaltung ist die Ausnahme: Jener Lauf fand am früheren Endpunkt und mit dem früheren Namen des
 Plugins statt. Deshalb hat der Product Owner am 4. Dezember 2026 entschieden, dass das Gate in
 beiden Dossiers wieder offen ist, bis nach der Umschaltung ein vollständiger Lauf mit
-installiertem SkillPilot Coach 1.2.0 besteht.
+installiertem SkillPilot Coach 1.2.0 besteht. Der Lauf `2026-12-04T19-22-53.418Z` ist dieser
+Lauf: Er hat an `mcp-claude.skillpilot.com` sechs von sechs Szenarien bestanden, und der Product
+Owner hat ihn am selben Tag angenommen. Das Gate ist in beiden Dossiers wieder erfüllt, und der
+Nachweis gilt wie zuvor für spätere Kandidaten weiter.
 
 Als Vorprüfung dient `node scripts/claude_plugin_e2e.mjs run`, beschrieben in
 [Claude plugin pre-check with a real model](../qa-ci/claude-plugin-e2e.md). Sie führt
