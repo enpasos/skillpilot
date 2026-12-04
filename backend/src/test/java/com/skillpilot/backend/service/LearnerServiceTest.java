@@ -1531,7 +1531,10 @@ public class LearnerServiceTest {
     @ValueSource(booleans = {false, true})
     void automaticReconciliationStartsAPlanGoalOnlyWithAutopilot(boolean autoPilot) {
         prepareRepresentationLearningPlan();
-        LocalDate today = learnerLearningPlanService.getTodayStatus(learnerId, "de").asOf();
+        Clock planClock = Clock.fixed(Instant.parse("2026-09-02T08:00:00Z"), ZoneId.of("Europe/Berlin"));
+        ReflectionTestUtils.setField(learnerLearningPlanService, "clock", planClock);
+        ReflectionTestUtils.setField(learnerService, "learningPlanClock", planClock);
+        LocalDate today = LocalDate.now(planClock);
         replaceRepresentationLearningPlanSchedule(today, today,
                 List.of(CANONICAL_CHOOSE_REPRESENTATION_ID, CANONICAL_CREATE_REPRESENTATION_ID));
         learnerService.setPreferences(learnerId, "SEQUENTIAL", autoPilot, null, null, true);
