@@ -19,6 +19,45 @@ complete the assignment and, if desired, start eligible voluntary study.
 A required Cockpit handoff is a product gap even if it occurs only once.
 See the [learning workflow](docs/concept/runtime-workflows/learning-workflow.md#sec-learning-workflow).
 
+## Decision of 4 December 2026: a subject without a stored course reads as both courses
+
+On **4 December 2026**, decided under the Product Owner's standing approval:
+in the upper stage and across both stages, a subject whose stored Personal
+Curriculum names no course profile is read as both course profiles
+(`GK+LK`), exactly like a stored `ALL`. The lower stage has no course profile,
+and without a stage no view matches, so neither gets the default. Before, the
+backend read no course there, found no view and delivered the catalog, while
+the Cockpit asked for both courses through its display filter (default `all`)
+and showed the views: 171 of the 960 combinations of subject, Land and stage
+(finding 4b of the review of 3 December 2026; Mathematics, Physics and
+Chemistry 32 each, Biology and History 17 each, Latin and Economics 16 each,
+German 9). One rule, `PersonalCurriculumScope`, serves the learner's
+projection (`LearnerService`) and the champion counts (`CurriculaService`).
+The Cockpit asks for the view of the learner's own tree with the stored
+Personal Curriculum alone (`deriveLearnerCompositionScope`); its display
+filter stays a pure display filter, and the trainer keeps its class filter
+where the stored data leave the course open. Both sides assert one fixture,
+`contracts/composition-view/v1.4/examples/learner-scope`, and
+`LearnerScopeFixtureTest` finds the same view for both in all 960
+combinations with each stored course state (none, `GK`, `LK`, both). Nothing
+stored is rewritten.
+
+**Existing learners of the 171 combinations (open point, reported, not
+decided).** Their stored state stays and the coach reads write nothing, but
+the first Cockpit read applies the existing rules for a curriculum that no
+longer holds a goal or a focus: an active goal or exam that the view does
+not carry is cleared (`ACTIVE_GOAL_CLEARED_INVALID_VIEW`; a direct
+assessment's route is paused), and a stored focus on a catalog cluster that
+the view does not show is replaced by the subject's default focus
+(`ensurePersistedDefaultProjectedFocus`). Summed over the 171 combinations,
+12,531 atomic catalog targets (4,495 of them tasks) are not in the view and
+1,614 catalog units are no focus there; Latin has none. A plan captured on
+catalog clusters keeps its blocks and goals and shows as outdated (issue
+#205); mastery stays stored, and goals the view does not carry no longer
+count in its progress. An active goal or a focus that the view holds stays.
+`ClaudeV1CourseDefaultLearnerIntegrationTest` holds each case on real
+catalogs and views.
+
 ## Product decision of 3 December 2026: every section of a view is a learning unit
 
 On **3 December 2026** the Product Owner ordered the conversion to learning
@@ -279,13 +318,12 @@ without an examined goal (27 of them the Mathematics Abitur proposal tasks
 that name only the subject's opening), and none stays in a unit while
 examining nothing; 75 sections and 22 clusters are not shown; 291 second
 places (185 lowest, 106 first). Mathematics,
-Physics and Chemistry have a view in every combination of Land and stage, yet
-the backend delivers their catalog to a learner without a stage and, in the
-upper stage and across both stages, to a learner without a stored course
-(their views there name a course profile; 32 combinations each). The Cockpit,
-whose default filter asks for both course profiles, shows the views there:
-over all subjects 171 such combinations (review of 3 December 2026, finding
-4b, measured and open). App and backend assert one
+Physics and Chemistry have a view in every combination of Land and stage, so
+the backend delivers their catalog only to a learner without a stage. A
+learner in the upper stage or across both stages without a stored course
+reads as both courses since 4 December 2026 and gets the views the Cockpit
+shows (finding 4b of the review of 3 December 2026, 171 combinations over all
+subjects; see the decision of 4 December 2026 above). App and backend assert one
 fixture, `contracts/composition-view/v1.4/examples/catalog-units`.
 
 ## Product decision of 3 December 2026: three more subjects, and progress with an ETA is measured
@@ -2021,8 +2059,7 @@ duration model), `secondPlaces` and
 `configurations` and `findings`, never in the view rows. In the Physics
 catalog without a view the map does not show the programme unit
 `physics-constant-acceleration`, whose goals lie under two clusters (one map
-finding, reached only without a stage or, in the upper stage and across both
-stages, without a stored course).
+finding, reached only without a stage).
 
 **Guided unit entry, Product Owner decision of 22 November 2026.** Each
 pedagogical unit with assessments of its own has one atomic orientation goal.

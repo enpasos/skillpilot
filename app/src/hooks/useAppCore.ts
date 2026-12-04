@@ -21,6 +21,7 @@ import {
   applyMatchedCompositionRouteGoalProjection,
   applyCompositionViewProjection,
   deriveRuntimeGoalPlacementFilters,
+  deriveLearnerCompositionScope,
   deriveRuntimeCompositionScope,
   isPersonalCurriculumSubjectSelected,
   selectCompositionManagedLandscapeIds,
@@ -518,7 +519,8 @@ export function useAppCore({
       const rootLandscapeId = runtimeCatalogState.mode === 'package'
         ? findRuntimeRootLandscapeId(runtimeCatalogState.catalog, entry.meta.landscapeId)
         : undefined
-      const scope = deriveRuntimeCompositionScope({
+      // The learner's stored Personal Curriculum alone decides the view, as in the backend; the display filter does not.
+      const scope = deriveLearnerCompositionScope({
         landscapeId: entry.meta.landscapeId,
         rootLandscapeId,
         scopeEnabled: runtimeCatalogState.mode === 'package'
@@ -529,7 +531,6 @@ export function useAppCore({
               .map((offering) => offering.scope.jurisdiction)
               .filter((jurisdiction): jurisdiction is string => typeof jurisdiction === 'string')
           : undefined,
-        activeFilter,
         learnerPersonalCurriculum,
       })
       if (runtimeCatalogState.mode === 'package') {
@@ -578,7 +579,7 @@ export function useAppCore({
       }
     })
     return requests
-  }, [activeFilter, selectedOfferingId, graphSourceLandscapeEntries, learnerPersonalCurriculum, runtimeCatalogState, selectedLandscapeId, role, loadingLearnerProfile, currentLearnerProfile?.error])
+  }, [selectedOfferingId, graphSourceLandscapeEntries, learnerPersonalCurriculum, runtimeCatalogState, selectedLandscapeId, role, loadingLearnerProfile, currentLearnerProfile?.error])
 
   const compositionRequestKey = JSON.stringify([learnerProfileKey, [...runtimeCompositionRequests]])
   // The request set is rebuilt whenever one of its inputs gets a new identity.

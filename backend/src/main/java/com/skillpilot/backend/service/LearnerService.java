@@ -14541,142 +14541,17 @@ public class LearnerService {
         return readSelectedFlag(config, landscapeId);
     }
 
+    /** The view scope of the learner's stored Personal Curriculum for one subject: the one rule {@link PersonalCurriculumScope}. */
     private Map<String, String> deriveCompositionScope(String landscapeId, Map<String, Map<String, Object>> config) {
-        String rootFilterId = readFilterId(config, CANONICAL_GYMNASIUM_ROOT_ID);
-        String landscapeFilterId = readFilterId(config, landscapeId);
-        String jurisdiction = resolveJurisdictionFilter(rootFilterId, landscapeFilterId);
-        String courseProfile = normalizeCourseProfileScope(landscapeFilterId);
-        String stage = inferCompositionStageScope(config, landscapeId);
-        String durationModel = resolveDurationModelScope(
-                readScopeValue(config, landscapeId, "durationModel"),
-                readScopeValue(config, CANONICAL_GYMNASIUM_ROOT_ID, "durationModel"),
-                rootFilterId,
-                landscapeFilterId);
-
-        if (jurisdiction == null && stage == null && courseProfile == null && durationModel == null) {
-            return Collections.emptyMap();
-        }
-
-        Map<String, String> scope = new LinkedHashMap<>();
-        scope.put("schoolForm", "Gymnasium");
-        if (jurisdiction != null) {
-            scope.put("jurisdiction", jurisdiction);
-        }
-        if (stage != null) {
-            scope.put("stage", stage);
-        }
-        if (courseProfile != null && !"SekI".equals(stage)) {
-            scope.put("courseProfile", courseProfile);
-        }
-        if (durationModel != null) {
-            scope.put("durationModel", durationModel);
-        }
-        return scope;
-    }
-
-    private String readFilterId(Map<String, Map<String, Object>> config, String landscapeId) {
-        Map<String, Object> entry = config.get(landscapeId);
-        if (entry == null) {
-            return null;
-        }
-        Object filterId = entry.get("filterId");
-        return filterId instanceof String textFilterId ? normalizeFilterId(textFilterId) : null;
-    }
-
-    private String readScopeValue(Map<String, Map<String, Object>> config, String landscapeId, String key) {
-        Map<String, Object> entry = config.get(landscapeId);
-        if (entry == null) {
-            return null;
-        }
-        Object value = entry.get(key);
-        return value instanceof String textValue ? normalizeFilterId(textValue) : null;
-    }
-
-    private String resolveJurisdictionFilter(String... filterCandidates) {
-        for (String filterCandidate : filterCandidates) {
-            String jurisdiction = BundeslandCodeNormalizer.normalize(filterCandidate);
-            if (jurisdiction != null && !jurisdiction.isBlank()) {
-                return jurisdiction;
-            }
-        }
-        return null;
-    }
-
-    private String resolveDurationModelScope(String... candidates) {
-        for (String candidate : candidates) {
-            String durationModel = normalizeDurationModelScope(candidate);
-            if (durationModel != null) {
-                return durationModel;
-            }
-        }
-        return null;
+        return PersonalCurriculumScope.of(landscapeId, config);
     }
 
     private String normalizeDurationModelScope(String value) {
-        String normalized = normalizeFilterId(value);
-        if (normalized == null) {
-            return null;
-        }
-        if ("DURATIONMODEL:G8".equals(normalized) || "DURATION-MODEL:G8".equals(normalized)) {
-            return "G8";
-        }
-        if ("DURATIONMODEL:G9".equals(normalized) || "DURATION-MODEL:G9".equals(normalized)) {
-            return "G9";
-        }
-        return DURATION_MODEL_FILTER_IDS.contains(normalized) ? normalized : null;
-    }
-
-    private String normalizeCourseProfileScope(String filterId) {
-        String normalized = normalizeFilterId(filterId);
-        if (normalized == null) {
-            return null;
-        }
-        if ("ALL".equals(normalized) || COMBINED_COURSE_FILTER_ID.equals(normalized)) {
-            return COMBINED_COURSE_FILTER_ID;
-        }
-        return COURSE_FILTER_IDS.contains(normalized) ? normalized : null;
-    }
-
-    private String inferCompositionStageScope(
-            Map<String, Map<String, Object>> config,
-            String landscapeId) {
-        String explicitStage = resolveStageScope(
-                readScopeValue(config, CANONICAL_GYMNASIUM_ROOT_ID, "stage"),
-                readScopeValue(config, landscapeId, "stage"));
-        if (explicitStage != null) {
-            return explicitStage;
-        }
-        Boolean sek1Selected = readSelectedFlagIfPresent(config, STAGE_SCOPE_SEK1_ID);
-        Boolean sek2Selected = readSelectedFlagIfPresent(config, STAGE_SCOPE_SEK2_ID);
-        if (sek1Selected == null && sek2Selected == null) {
-            return null;
-        }
-        if (Boolean.TRUE.equals(sek1Selected) && Boolean.TRUE.equals(sek2Selected)) {
-            return "CrossStage";
-        }
-        if (Boolean.TRUE.equals(sek1Selected)) {
-            return "SekI";
-        }
-        if (Boolean.TRUE.equals(sek2Selected)) {
-            return "SekII";
-        }
-        return null;
+        return PersonalCurriculumScope.normalizeDurationModel(value);
     }
 
     private String resolveStageScope(String... candidates) {
-        for (String candidate : candidates) {
-            String normalized = normalizeFilterId(candidate);
-            if ("SEKI".equals(normalized)) {
-                return "SekI";
-            }
-            if ("SEKII".equals(normalized)) {
-                return "SekII";
-            }
-            if ("CROSSSTAGE".equals(normalized)) {
-                return "CrossStage";
-            }
-        }
-        return null;
+        return PersonalCurriculumScope.stage(candidates);
     }
 
     private boolean readSelectedFlag(Map<String, Map<String, Object>> config, String configId, boolean defaultValue) {
@@ -14694,15 +14569,7 @@ public class LearnerService {
     private Boolean readSelectedFlagIfPresent(
             Map<String, Map<String, Object>> config,
             String configId) {
-        if (config == null || config.isEmpty()) {
-            return null;
-        }
-        Map<String, Object> entry = config.get(configId);
-        if (entry == null || !entry.containsKey("selected")) {
-            return null;
-        }
-        Object selected = entry.get("selected");
-        return selected instanceof Boolean selectedFlag ? selectedFlag : null;
+        return PersonalCurriculumScope.selectedFlag(config, configId);
     }
 
     private CompositionGoalReference mergeCompositionGoalReferences(
@@ -15409,21 +15276,7 @@ public class LearnerService {
     }
 
     private String normalizeFilterId(String filterId) {
-        if (filterId == null || filterId.isBlank()) {
-            return null;
-        }
-        String normalized = filterId.trim().toUpperCase(Locale.ROOT);
-        String normalizedBundesland = BundeslandCodeNormalizer.normalize(normalized);
-        if (normalizedBundesland != null) {
-            return normalizedBundesland;
-        }
-        if ("DURATIONMODEL:G8".equals(normalized) || "DURATION-MODEL:G8".equals(normalized)) {
-            return "G8";
-        }
-        if ("DURATIONMODEL:G9".equals(normalized) || "DURATION-MODEL:G9".equals(normalized)) {
-            return "G9";
-        }
-        return normalized;
+        return PersonalCurriculumScope.normalizeFilterId(filterId);
     }
 
     // Package-private for testing

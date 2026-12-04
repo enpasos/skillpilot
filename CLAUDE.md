@@ -446,10 +446,8 @@ schema version 3. See the decision at the top of `AGENTS.md`.
 **All Gymnasium subjects belong to phase 1 (Product Owner, 3 December 2026);
 a subject without a view takes its catalog clusters as units (decided by
 Claude under his blanket approval and reported to him).** Where no view
-exists for a learner's subject, Land and stage (593 of 960 combinations; for
-a learner without a stored course also in the upper stage and across both
-stages where the views name a course profile), the backend delivers the
-catalog, and the catalog is the structure: every cluster
+exists for a learner's subject, Land and stage (593 of 960 combinations), the
+backend delivers the catalog, and the catalog is the structure: every cluster
 with a regular target below it is a unit (ID and focus ID its goal ID,
 `title`/`titleEn`, parent the nearest cluster, own goals the atoms directly
 under it, opening its own orientation goal as first child); a goal or
@@ -480,6 +478,25 @@ subject (934 units, of 1,059 tasks 32 stay, 197 close the unit above, 802
 move, 28 examine nothing). Fixture:
 `contracts/composition-view/v1.4/examples/catalog-units`,
 asserted by both. See the decision at the top of `AGENTS.md`.
+
+**A subject without a stored course reads as both courses (4 December 2026,
+decided under the Product Owner's standing approval).** In the upper stage and
+across both stages a subject whose stored Personal Curriculum names no course
+profile is read as `GK+LK`, exactly like a stored `ALL`; the lower stage has
+no course profile and an open stage gets none. Before, the backend delivered
+the catalog there while the Cockpit's display filter showed the views (171 of
+960 combinations, finding 4b of 3 December). One rule serves the backend
+(`PersonalCurriculumScope`, read by `LearnerService` and `CurriculaService`);
+the Cockpit asks for the learner's view with the stored Personal Curriculum
+alone (`deriveLearnerCompositionScope`), its display filter only filters, and
+the trainer keeps its class filter where no course is stored. Fixture:
+`contracts/composition-view/v1.4/examples/learner-scope`, asserted by both.
+Open point, reported and not decided: for existing learners of those
+combinations the first Cockpit read clears an active goal or exam the view
+does not carry and replaces a stored focus on a catalog cluster the view does
+not show by the default focus (existing rules; coach reads write nothing; a
+plan on catalog clusters keeps its goals and shows as outdated). See the
+decision at the top of `AGENTS.md`.
 
 **Course units on their catalog cluster (Product Owner, 1 December 2026).**
 A course unit is declared on its catalog cluster by a `learningUnit` object

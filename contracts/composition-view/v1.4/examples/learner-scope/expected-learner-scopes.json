@@ -1,0 +1,149 @@
+{
+  "description": "The view scope a learner's stored Personal Curriculum requests for one subject, written down by hand. The backend derives it for the learner's projection (LearnerService and CurriculaService through PersonalCurriculumScope) and the Cockpit derives it for the view lookup of the learner's tree (deriveLearnerCompositionScope in app/src/utils/compositionViewRuntime.ts); both assert this one file, so both ask for the same view. Only stored data counts: the Cockpit's display filter (the URL parameter f, default 'all') is no input. Each case runs once for every Land of jurisdictions, with $LAND replaced by that Land, $ROOT by rootLandscapeId and $SUBJECT by subjectLandscapeId; a scope of null means that the learner asks for no view (the backend's empty scope).",
+  "decision": "4 December 2026, decided under the Product Owner's standing approval: in the upper stage and across both stages a subject without a stored course profile is read as both courses (GK+LK), exactly like a stored ALL. Before, the backend asked for no course and found no view (it delivered the catalog), while the Cockpit asked for both courses through its display filter 'all' and showed the views. In the lower stage the course profile is never part of the scope, and without a stage no view matches, so neither gets the default.",
+  "rootLandscapeId": "a0e13c56-c25f-4742-9272-3a1a603ee52e",
+  "subjectLandscapeId": "fixture.subject",
+  "jurisdictions": ["DE-BB", "DE-BE", "DE-BW", "DE-BY", "DE-HB", "DE-HE", "DE-HH", "DE-MV", "DE-NI", "DE-NW", "DE-RP", "DE-SH", "DE-SL", "DE-SN", "DE-ST", "DE-TH"],
+  "cases": [
+    {
+      "id": "sekii-course-unset",
+      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "SekII" }, "$SUBJECT": { "selected": true } },
+      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekII", "courseProfile": "GK+LK" }
+    },
+    {
+      "id": "sekii-course-ALL",
+      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "SekII" }, "$SUBJECT": { "selected": true, "filterId": "ALL" } },
+      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekII", "courseProfile": "GK+LK" }
+    },
+    {
+      "id": "sekii-course-all-lower-case",
+      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "SekII" }, "$SUBJECT": { "selected": true, "filterId": "all" } },
+      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekII", "courseProfile": "GK+LK" }
+    },
+    {
+      "id": "sekii-course-GK+LK",
+      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "SekII" }, "$SUBJECT": { "selected": true, "filterId": "GK+LK" } },
+      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekII", "courseProfile": "GK+LK" }
+    },
+    {
+      "id": "sekii-course-GK",
+      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "SekII" }, "$SUBJECT": { "selected": true, "filterId": "GK" } },
+      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekII", "courseProfile": "GK" }
+    },
+    {
+      "id": "sekii-course-LK",
+      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "SekII" }, "$SUBJECT": { "selected": true, "filterId": "LK" } },
+      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekII", "courseProfile": "LK" }
+    },
+    {
+      "id": "sekii-subject-filter-holds-the-land",
+      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "SekII" }, "$SUBJECT": { "selected": true, "filterId": "$LAND" } },
+      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekII", "courseProfile": "GK+LK" }
+    },
+    {
+      "id": "crossstage-course-unset",
+      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "CrossStage" }, "$SUBJECT": { "selected": true } },
+      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "CrossStage", "courseProfile": "GK+LK" }
+    },
+    {
+      "id": "crossstage-course-ALL",
+      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "CrossStage" }, "$SUBJECT": { "selected": true, "filterId": "ALL" } },
+      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "CrossStage", "courseProfile": "GK+LK" }
+    },
+    {
+      "id": "crossstage-course-GK+LK",
+      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "CrossStage" }, "$SUBJECT": { "selected": true, "filterId": "GK+LK" } },
+      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "CrossStage", "courseProfile": "GK+LK" }
+    },
+    {
+      "id": "crossstage-course-GK",
+      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "CrossStage" }, "$SUBJECT": { "selected": true, "filterId": "GK" } },
+      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "CrossStage", "courseProfile": "GK" }
+    },
+    {
+      "id": "crossstage-course-LK",
+      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "CrossStage" }, "$SUBJECT": { "selected": true, "filterId": "LK" } },
+      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "CrossStage", "courseProfile": "LK" }
+    },
+    {
+      "id": "crossstage-subject-filter-holds-the-land",
+      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "CrossStage" }, "$SUBJECT": { "selected": true, "filterId": "$LAND" } },
+      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "CrossStage", "courseProfile": "GK+LK" }
+    },
+    {
+      "id": "seki-course-unset",
+      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "SekI" }, "$SUBJECT": { "selected": true } },
+      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekI" }
+    },
+    {
+      "id": "seki-course-ALL-is-no-scope-dimension",
+      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "SekI" }, "$SUBJECT": { "selected": true, "filterId": "ALL" } },
+      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekI" }
+    },
+    {
+      "id": "seki-course-LK-is-no-scope-dimension",
+      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "SekI" }, "$SUBJECT": { "selected": true, "filterId": "LK" } },
+      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekI" }
+    },
+    {
+      "id": "seki-duration-model",
+      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "SekI", "durationModel": "G9" }, "$SUBJECT": { "selected": true } },
+      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekI", "durationModel": "G9" }
+    },
+    {
+      "id": "no-stage-course-unset",
+      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND" }, "$SUBJECT": { "selected": true } },
+      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND" }
+    },
+    {
+      "id": "no-stage-course-LK",
+      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND" }, "$SUBJECT": { "selected": true, "filterId": "LK" } },
+      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "courseProfile": "LK" }
+    },
+    {
+      "id": "no-stage-course-ALL",
+      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND" }, "$SUBJECT": { "selected": true, "filterId": "ALL" } },
+      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "courseProfile": "GK+LK" }
+    },
+    {
+      "id": "sekii-stage-stored-on-the-subject",
+      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND" }, "$SUBJECT": { "selected": true, "stage": "SekII" } },
+      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekII", "courseProfile": "GK+LK" }
+    },
+    {
+      "id": "legacy-stage-flags-upper-stage",
+      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND" }, "$SUBJECT": { "selected": true }, "__skillpilot_stage_scope_sek1__": { "selected": false }, "__skillpilot_stage_scope_sek2__": { "selected": true } },
+      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekII", "courseProfile": "GK+LK" }
+    },
+    {
+      "id": "legacy-stage-flags-both-stages",
+      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND" }, "$SUBJECT": { "selected": true }, "__skillpilot_stage_scope_sek1__": { "selected": true }, "__skillpilot_stage_scope_sek2__": { "selected": true } },
+      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "CrossStage", "courseProfile": "GK+LK" }
+    },
+    {
+      "id": "legacy-stage-flags-lower-stage",
+      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND" }, "$SUBJECT": { "selected": true }, "__skillpilot_stage_scope_sek1__": { "selected": true }, "__skillpilot_stage_scope_sek2__": { "selected": false } },
+      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekI" }
+    },
+    {
+      "id": "sekii-land-only-in-the-subject-filter",
+      "personalCurriculum": { "$ROOT": { "selected": true, "stage": "SekII" }, "$SUBJECT": { "selected": true, "filterId": "$LAND" } },
+      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekII", "courseProfile": "GK+LK" }
+    },
+    {
+      "id": "sekii-duration-model-and-course-unset",
+      "personalCurriculum": { "$ROOT": { "selected": true, "filterId": "$LAND", "stage": "SekII", "durationModel": "G8" }, "$SUBJECT": { "selected": true } },
+      "scope": { "schoolForm": "Gymnasium", "jurisdiction": "$LAND", "stage": "SekII", "courseProfile": "GK+LK", "durationModel": "G8" }
+    },
+    {
+      "id": "sekii-without-a-land",
+      "personalCurriculum": { "$ROOT": { "selected": true, "stage": "SekII" }, "$SUBJECT": { "selected": true } },
+      "scope": { "schoolForm": "Gymnasium", "stage": "SekII", "courseProfile": "GK+LK" }
+    },
+    {
+      "id": "nothing-stored-asks-for-no-view",
+      "personalCurriculum": { "$SUBJECT": { "selected": true } },
+      "scope": null
+    }
+  ]
+}

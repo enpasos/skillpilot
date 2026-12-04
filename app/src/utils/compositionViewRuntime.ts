@@ -363,6 +363,24 @@ export const selectCompositionManagedLandscapeIds = (
   ? new Set(requestedLandscapeIds)
   : new Set<string>()
 
+/**
+ * The view scope of a learner's own tree in the Cockpit: the stored Personal Curriculum only, the same rule as the
+ * backend's projection (PersonalCurriculumScope), so the Cockpit and the coach read the same view. The Cockpit's display
+ * filter (the URL parameter f, default 'all') is no input; it only filters what the tree of this scope shows. Both sides
+ * assert contracts/composition-view/v1.4/examples/learner-scope/expected-learner-scopes.json.
+ */
+export const deriveLearnerCompositionScope = (input: {
+  landscapeId: string
+  rootLandscapeId?: string
+  scopeEnabled: boolean
+  catalogJurisdictions?: readonly string[]
+  learnerPersonalCurriculum?: string | null
+}): RuntimeCompositionScope | null => deriveRuntimeCompositionScope(input)
+
+/**
+ * The view scope of a stored Personal Curriculum, plus a trainer's class filter (`activeFilter`) where the stored data
+ * leave a dimension open. A learner's tree passes no filter (deriveLearnerCompositionScope).
+ */
 export const deriveRuntimeCompositionScope = ({
   landscapeId,
   rootLandscapeId = CANONICAL_GYMNASIUM_ROOT_ID,
@@ -395,11 +413,14 @@ export const deriveRuntimeCompositionScope = ({
       .map((value) => normalizeJurisdictionCode(value))
       .find((value): value is NonNullable<typeof value> => !!value)
   const courseProfileCandidate = [landscapeFilterId, ...activeFilters].find((value) => isCourseProfileFilterId(value))
-  const courseProfile = normalizeCourseProfileScope(courseProfileCandidate)
   const stage = resolvePersonalCurriculumStageScope(personalCurriculum, {
     landscapeId,
     rootLandscapeId,
   })
+  // Without a course, the upper stage and both stages read as both courses, like a stored ALL (decision of
+  // 4 December 2026, under the Product Owner's standing approval; the backend's PersonalCurriculumScope reads the same).
+  const courseProfile = normalizeCourseProfileScope(courseProfileCandidate)
+    ?? (stage === 'SekII' || stage === 'CrossStage' ? 'GK+LK' : undefined)
   const durationModel = [
     personalCurriculum[landscapeId]?.durationModel,
     personalCurriculum[rootLandscapeId]?.durationModel,
