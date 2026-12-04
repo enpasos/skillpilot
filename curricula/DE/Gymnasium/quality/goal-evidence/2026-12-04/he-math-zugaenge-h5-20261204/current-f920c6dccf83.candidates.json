@@ -1,0 +1,119 @@
+{
+  "schemaVersion": 1,
+  "authoringContract": "positive-understanding-evidence-candidates-v1",
+  "reviewId": "he-math-zugaenge-h5-f920c6dccf83",
+  "reviewedAt": "2026-12-04T08:21:44Z",
+  "reviewer": "h5_package / GPT-6.2 independent P reviewer",
+  "goals": [
+    {
+      "goalId": "7e1b43e2-40f9-5751-9735-d97763eb4ea2",
+      "reason": "direct-case: Akzeptiert: Die Grafik zeigt ausschließlich K=n·p ohne Gebühr; die neue feste Gebühr muss als eigene Größe in Euro eingeführt werden. Die Bildlösung darf nicht gezeigt werden. Die ganzzahlige Personenanzahl und die Preis- und Zusatzkostenannahmen machen den Modellierungszweck sichtbar, ohne Gleichungsaufstellung zu verlangen. transfer-case: Akzeptiert: Die gerade Mauer begrenzt eine Seite ohne Zaun; x,y>0 und L als gegebene Zaunlänge sind geeignete Größen. Rechtwinkligkeit und ausreichende Mauerlänge/vernachlässigte Verluste sind verständliche Rahmenbedingungen. Das neue geometrische Modell verlangt eine neue Auswahl statt einen Zahlenwechsel.",
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "dissent": [],
+      "profile": {
+        "archetype": "modeling",
+        "expectations": [
+          {
+            "id": "core-understanding",
+            "essentialUnderstandingDe": "Variablen und Parameter brauchen eindeutige Bedeutung und Einheiten; Annahmen legen fest, welche Aspekte der Situation konstant, einbezogen oder vereinfacht werden.",
+            "essentialUnderstandingEn": "Variables and parameters need unambiguous meaning and units; assumptions specify which aspects of a situation stay constant, are included or are simplified.",
+            "observablePerformanceDe": "Die Person definiert passende Größen mit Einheiten und trennt gegebene Bedingungen von ausdrücklich gesetzten Modellannahmen.",
+            "observablePerformanceEn": "The learner defines suitable quantities with units and separates given conditions from explicit modeling assumptions."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "core-understanding"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "structural-transfer",
+            "textDe": "Von einer Fahrt mit Personen und Preisgrößen zu geometrischen Längen und einer vorhandenen Mauer wechseln.",
+            "textEn": "Change from a trip with headcount and price quantities to geometric lengths and an existing wall."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "direct-case",
+            "taskDemandDe": "Eine Klasse plant eine Busfahrt; pro mitfahrender Person wird derselbe Ticketpreis verlangt, zusätzlich fällt eine feste Buchungsgebühr an. Definiere geeignete Größen und nenne zentrale Annahmen, bevor du rechnest.",
+            "taskDemandEn": "A class plans a bus trip; each participating person is charged the same ticket price, plus a fixed booking fee. Define suitable quantities and state key assumptions before calculating.",
+            "expectedPerformanceDe": "n ist die ganzzahlige Anzahl Mitfahrender, p der Preis in Euro pro Person, F die feste Gebühr in Euro und K die Gesamtkosten in Euro. Annahmen: alle gezählten Personen fahren tatsächlich mit, p bleibt je Person gleich und weitere Kosten fehlen.",
+            "expectedPerformanceEn": "n is the integer number of riders, p the price in euros per person, F the fixed fee in euros and K the total cost in euros. Assumptions: all counted people actually ride, p stays equal per person and there are no other costs.",
+            "understandingFocusDe": "Bedeutung, Einheit und konstante Preisannahme sind explizit, ohne die Folgemodellierung zu verlangen.",
+            "understandingFocusEn": "Meaning, unit and constant-price assumption are explicit without requiring the subsequent modeling step."
+          },
+          {
+            "id": "transfer-case",
+            "taskDemandDe": "Ein rechteckiges Gehege soll an einer geraden Mauer mit Zaun auf nur drei Seiten entstehen. Lege Größen fest und benenne die Annahmen, die eine Flächenplanung ermöglichen.",
+            "taskDemandEn": "A rectangular pen is to be built against a straight wall, with fencing on only three sides. Define quantities and name assumptions that enable area planning.",
+            "expectedPerformanceDe": "x>0 bezeichnet die beiden gleich langen Breiten in Metern, y>0 die Länge an der Mauer, L den verfügbaren Zaun in Metern. Annahmen: Mauer ist gerade und lang genug, das Gehege rechtwinklig, die Mauerseite braucht keinen Zaun und Zaunverlust wird vernachlässigt.",
+            "expectedPerformanceEn": "x>0 denotes the two equal widths in meters, y>0 the length along the wall and L the available fence in meters. Assumptions: the wall is straight and long enough, the pen is rectangular, the wall side needs no fence and fence loss is ignored.",
+            "understandingFocusDe": "Die Rollen von Variablen und Gegebenem ändern sich mit dem Kontext und werden neu festgelegt.",
+            "understandingFocusEn": "Variable roles and given conditions change with the context and are defined anew."
+          }
+        ]
+      }
+    },
+    {
+      "goalId": "2a1158e5-d4ca-51d4-860c-f43bd5a86836",
+      "reason": "biased-coin: Akzeptiert unter unabhängiger Vorlage ohne die Grafik: Der faire 1/2-Baum des Bildes liefert keine richtigen Werte für die verzerrte Münze; KZ und ZK ergeben je 2/9 und zusammen 4/9; alle Pfade summieren sich korrekt zu 1. Der Lernende muss die Pfade selbst auswählen. changing-urn: Akzeptiert: Ohne Zurücklegen sind die Folgeäste von der Vorgeschichte abhängig. Nach Rot sind R und B je 1/2, nach Blau R sicher; RB und BR ergeben je 1/3 und zusammen 2/3. Die neue Struktur überprüft die Erhaltung der Pfadregeln bei veränderlichen Zweigen.",
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "dissent": [],
+      "profile": {
+        "archetype": "representation",
+        "expectations": [
+          {
+            "id": "tree-path-probabilities",
+            "essentialUnderstandingDe": "Ein Baum stellt die Stufen und bedingten Zweigwahrscheinlichkeiten eines Zufallsexperiments dar. Ein Pfad erhält das Produkt seiner Zweige; ein Ereignis erhält die Summe seiner disjunkten passenden Pfade.",
+            "essentialUnderstandingEn": "A tree represents stages and conditional branch probabilities of a random experiment. A path receives the product of its branches; an event receives the sum of its disjoint matching paths.",
+            "observablePerformanceDe": "Die Person erstellt einen passenden Baum, kennzeichnet ein Ereignis durch vollständige Pfade und berechnet seine Wahrscheinlichkeit mit begründeter Produkt- und Summenregel.",
+            "observablePerformanceEn": "The learner builds an appropriate tree, identifies an event through complete paths and calculates its probability using justified product and sum rules."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "tree-path-probabilities"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "structural-transfer",
+            "textDe": "Von unabhängigen Wiederholungen mit konstanten Zweigen zu Ziehungen mit veränderten Zweigwahrscheinlichkeiten.",
+            "textEn": "Move from independent repetitions with constant branches to draws with changing branch probabilities."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "biased-coin",
+            "taskDemandDe": "Eine Münze zeigt bei jedem von zwei unabhängigen Würfen mit Wahrscheinlichkeit2/3 Kopf. Zeichne einen Baum und berechne die Wahrscheinlichkeit für genau einmal Kopf. Begründe, welche Pfade du addierst.",
+            "taskDemandEn": "A coin shows heads with probability2/3 on each of two independent tosses. Draw a tree and calculate the probability of exactly one head. Justify which paths you add.",
+            "expectedPerformanceDe": "Jede Stufe hat K:2/3,Z:1/3. Genau einmal Kopf umfasst KZ und ZK, jeweils2/9; insgesamt4/9. KK=4/9 und ZZ=1/9 sind andere Ereignisse; alle vier Pfade summieren sich zu1.",
+            "expectedPerformanceEn": "Each stage has H:2/3,T:1/3. Exactly one head comprises HT and TH, each2/9; total4/9. HH=4/9 and TT=1/9 are different events; all four paths sum to1.",
+            "understandingFocusDe": "Mehrere Ereignispfade werden korrekt abgegrenzt und summiert.",
+            "understandingFocusEn": "Identify and add the appropriate event paths."
+          },
+          {
+            "id": "changing-urn",
+            "taskDemandDe": "In einer Urne liegen2 rote und1 blaue Kugel. Es werden zwei Kugeln ohne Zurücklegen gezogen. Erstelle den Baum und bestimme die Wahrscheinlichkeit, genau eine rote Kugel zu ziehen.",
+            "taskDemandEn": "An urn contains2 red balls and1 blue ball. Two balls are drawn without replacement. Build the tree and determine the probability of drawing exactly one red ball.",
+            "expectedPerformanceDe": "Erste Stufe R:2/3,B:1/3. Nach R folgt R oder B mit je1/2; nach B folgt R mit1. RR=1/3,RB=1/3,BR=1/3. Genau eine rote Kugel liegt auf RB oder BR, also2/3. Der zweite Zweig hängt vom ersten Ergebnis ab.",
+            "expectedPerformanceEn": "First stage R:2/3,B:1/3. After R, R and B each have1/2; after B, R has1. RR=1/3,RB=1/3,BR=1/3. Exactly one red occurs on RB or BR, hence2/3. Second-stage branches depend on the first outcome.",
+            "understandingFocusDe": "Die Baumstruktur passt sich dem veränderten Bestand an; dieselben Pfadregeln bleiben gültig.",
+            "understandingFocusEn": "The tree adapts to the changed composition while the same path rules remain valid."
+          }
+        ]
+      }
+    }
+  ]
+}
