@@ -1817,7 +1817,8 @@ class CompositionViewServiceTest {
                     List<Map<String, Object>> children = (List<Map<String, Object>>) stage.get("children");
                     assertThat(children).filteredOn(node -> "structure".equals(node.get("kind")))
                             .extracting(node -> node.get("id"))
-                            .containsExactly("physics-e-phase", "physics-q1", "physics-q2", "physics-q3", "physics-q4", "physics-he-abitur");
+                            .containsExactly("physics-e-phase", "physics-q1", "physics-q2", "physics-q3", "physics-q4",
+                                    "he-physics-topic-b47a2a23-b56d-5433-9036-075d6bb7c782", "physics-he-abitur");
                     Map<String, Object> abitur = children.stream()
                             .filter(node -> "physics-he-abitur".equals(node.get("id"))).findFirst().orElseThrow();
                     assertThat(abitur).containsEntry("kind", "structure").containsEntry("label", "Abiturprüfung");
