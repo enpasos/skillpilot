@@ -11,7 +11,7 @@ Q3 hat sechs Fachabschnitte. Die Spektrenauswertung mit dem Gitter gehört zum A
 | Bohr’sches Atommodell und Energieniveaus | 4 / 1 | 6 / 1 |
 | Spektren und Röntgenstrahlung | 3 / 0 | 6 / 0 |
 
-Die Aufgabe „Interferenz, Beugung und optische Instrumente“ (`36d5b915`) prüft im GK die Gitterspektren und stehenden elektromagnetischen Wellen, die hier gemeinsam in „Interferenz und Beugung von Licht“ liegen. Im LK kommen unter anderem Dispersion und optisches Auflösungsvermögen aus der Optikvertiefung hinzu, deshalb liegt die Aufgabe dort am gemeinsamen Themenfeld Q3.1.
+Die Aufgabe „Interferenz, Beugung und optische Instrumente“ (`36d5b915`) bewertet den Maximaabstand am Doppelspalt, den ersten Beugungswinkel am Gitter, die Auflösungsgrenze eines Mikroskops und die Rolle der Beugung als Messhilfe und Auflösungsgrenze. Im GK liegt sie in „Interferenz und Beugung von Licht“, weil die Aufgabenregel hier zwei Voraussetzungen berücksichtigt, Gitterspektren und stehende elektromagnetische Wellen. Im LK zählen auch Voraussetzungen aus der Optikvertiefung, darunter Dispersion und optisches Auflösungsvermögen. Deshalb liegt die Aufgabe dort am gemeinsamen Themenfeld Q3.1.
 
 Von den bestehenden Aufgaben prüft nur „Absorptionsspektren und Fluoreszenz deuten“ ausschließlich Ziele des Themenfelds Q3.3. Sie liegt im Abschnitt zum Atommodell. Eigene Aufgaben für die Optikvertiefung und für „Spektren und Röntgenstrahlung“ bleiben offen.
 
