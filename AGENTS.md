@@ -2918,6 +2918,105 @@ technical term the learner reads in the two tasks and cards, with the goal
 that secures it. Record:
 `curricula/DE/Gymnasium/quality/learning-units/physics-e2-forces-20261126-w1/`.
 
+**Q1, Q2 and Q3 cuts of Hessian Physics, 4 December 2026 (decided by Claude
+under the Product Owner's standing approval and reported to him; built by
+Codex).** The Qualifikationsphase is cut like E.1 and E.2, half-year by
+half-year. In the eight Hessian views that hold the upper stage:
+
+- Q1 "Elektrisches Feld" has four children in learning order: "Ladung und
+  Stromstärke", "Coulomb-Gesetz, Feldstärke und Feldlinien", "Potenzial und
+  Kondensator" (with the two parts "Spannung, Potenzial und Plattenkondensator"
+  and "Kondensator als Energiespeicher") and "Geladene Teilchen im elektrischen
+  Feld". "Magnetisches Feld" has three: "Magnetfeld und Flussdichte",
+  "Lorentzkraft und Teilchenbahnen" and "Magnete, Dipole und technische
+  Anwendungen".
+- Q2 "Schwingungen" has two children: "Harmonische Schwingungen" and "Gedämpfte
+  und erzwungene Schwingungen". "Induktion" has three: "Induktion",
+  "Selbstinduktion und elektromagnetischer Schwingkreis" and "Wechselstrom und
+  Maxwell-Überblick". "Mechanische Wellen" has three: "Harmonische Wellen",
+  "Wellenphänomene, Überlagerung und stehende Wellen" and "Anwendungen der
+  Wellenlehre".
+- Q3 "Elektromagnetische Wellen" has three children: "Licht als
+  elektromagnetische Welle", "Interferenz und Beugung von Licht" and
+  "Vertiefungen zur Optik". "Welle-Teilchen-Dualismus" stays one section.
+  "Atomvorstellungen" has two: "Bohr'sches Atommodell und Energieniveaus" and
+  "Spektren und Röntgenstrahlung".
+
+These are view structures, not declared units; each of the 22 leaf sections
+has at most eight understanding goals. The catalog is unchanged, and in every
+view the atomic regular targets and preparations are the same goal by goal.
+
+Nine goals moved to the half-year of their official row. The four induction
+goals `a522c8c0`, `1a037489`, `fdcd5faf` and `af1094c1` moved from Q1 to Q2.2,
+where the Kerncurriculum lists them (printed page 37); they are part of the
+child "Induktion", which keeps the section ID
+`physics-q2-induction-foundations`. The hydrogen orbitals `b1f00a6d` with the
+history of atomic models `8ea46612`, and in the Leistungskurs single-photon
+interference `c5413852`, moved from Q3 to Q4.1; the laser with resonator modes
+`0172ca41` (Leistungskurs) from Q3.3 to Q4.2; electron diffraction `e296aba6`
+from Q4.1 to Q3.2. Linear polarisation of light (`549269d3`) stays in Q3.1,
+its official place.
+
+Rules for every cut of the Qualifikationsphase:
+
+- **No stored plan becomes outdated.** No section ID disappears (the Grundkurs
+  section "Kondensator" keeps its ID under the new label, and the three
+  cross-stage Grundkurs views keep the section "Notwendige Grundlagen" under
+  Q2.2 with its four capacitor preparations), and the authored task sections
+  stay as written; the task placement decides where a task is learned. A
+  stored plan keeps the entries it captured (six for the induction section,
+  where a new selection now gets ten), and a block on a task section that the
+  placement has emptied continues with its task under the task's own focus.
+- **The official row decides the half-year** of a goal.
+- **A task that examines goals of two sections closes their smallest common
+  section**: `dbe230d5` (one goal of Q1, one of Q2) closes the common upper
+  stage, and `ab2b9c0f` closes "Anwendungen der Wellenlehre" in the Grundkurs
+  and "Mechanische Wellen" in the Leistungskurs. A task collection whose tasks
+  examine goals of two half-years lies behind the later half-year at the
+  common upper stage: the collection of Q3
+  (`he-physics-topic-b47a2a23-b56d-5433-9036-075d6bb7c782`) keeps its ID and
+  tasks, is labelled "Übungen Q3 und Q4" and hangs directly behind Q4, because
+  three of its tasks (`a94f9b05`, and in the Leistungskurs `23530be9` and
+  `2c3f9ee1`) examine goals that now lie in Q4.
+- **A group without a Hessian source row stays pure.** A group boundary is not
+  moved to give a group a task of its own when that puts a goal with a Hessian
+  row of its own into a group that otherwise has none; such a group can become
+  an elective extension of the personalization ("Vertiefungen zur Optik"; the
+  grating goal `91683676` stays in "Interferenz und Beugung von Licht").
+- **Sibling order follows the actual demand.** Two orders in Q1 follow the
+  teaching sequence without a prerequisite between their goals (capacitor
+  after Coulomb's law, magnets and dipoles after the particle paths) and are
+  recorded as named exceptions of the order check.
+
+Trap found by Codex's complete run: helpers and tests that read the direct
+children of a section break when a cut nests them one level deeper
+(`app/scripts/lib/hePhysicsQuantumScope.ts` for the Berlin and Brandenburg
+template; `CompositionViewServiceTest` pins the direct structures of the upper
+stage). A cut branch is ready only after the complete local job balance.
+
+Open after the three cuts: every Q1 leaf has a task of its own, in Q2 only two
+of the eight children in the Leistungskurs and four in the Grundkurs, in Q3
+four of the six ("Vertiefungen zur Optik" and "Spektren und Röntgenstrahlung"
+have none); the missing closing tasks are a package of their own. Q3 has no
+half-year exam of its own for now; narrowing `a94f9b05` to Q3 is catalog work
+with a comparison of all Länder. "Wechselstrom und Maxwell-Überblick",
+"Anwendungen der Wellenlehre" and "Vertiefungen zur Optik" bundle existing
+goals without a Hessian source row of their own and wait for the
+personalization with a base and extensions. The general interference of two
+point sources and the polarisability of mechanical transverse waves (rows of
+Q2.3) have no goal that carries their wording, and three points of Q3 wait for
+a catalog package (the mass-energy equivalence `bfea7a23`, which the
+Grundkurs does not get as a regular target although Hesse and Saxony list it
+there, because the goal carries only the Leistungskurs tag, and which its
+prerequisite keeps out of Q3.2; the edge between the Bragg condition and X-ray
+spectra; the source mapping of the photoelectric data evaluation); each needs
+a comparison of all Länder first.
+Records:
+`curricula/DE/Gymnasium/quality/learning-units/physics-he-q1-child-structures-2026-12-04/`,
+`curricula/DE/Gymnasium/quality/learning-units/physics-he-q2-child-structures-2026-12-04/`
+and
+`curricula/DE/Gymnasium/quality/learning-units/physics-he-q3-child-structures-2026-12-04/`.
+
 **Achievable pass marks, Product Owner decision of 24 November 2026.** His
 words: pass marks must be achievable, without frustration for learners "who
 have understood everything but now and then make small formal errors out of

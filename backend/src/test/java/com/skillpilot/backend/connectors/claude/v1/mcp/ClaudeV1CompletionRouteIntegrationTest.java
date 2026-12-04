@@ -3001,9 +3001,9 @@ class ClaudeV1CompletionRouteIntegrationTest {
             assertThat(offer.canContinue()).isTrue();
             assertThat(offer.nextEligibleGoal()).isNotNull();
             String offered = offer.nextEligibleGoal().goalId();
-            // H6 already fell back to the E.1 opening. The separate 4 December backend repair
-            // makes the retained exercise itself start when task placement has emptied its old section.
-            assertThat(offered).isIn(exercise, MOTION_OPENING);
+            // Task placement has emptied the block's old section; the retained exercise starts
+            // under its own focus (4 December 2026, PR #373).
+            assertThat(offered).isEqualTo(exercise);
             var resumed = learningPlans.resumeExplicitly(learnerId, new LearnerLearningPlanApi.ReconcileRequest(today));
             assertThat(resumed.activeGoalId()).isEqualTo(offered);
             assertThat(learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(offered);
@@ -4377,13 +4377,9 @@ class ClaudeV1CompletionRouteIntegrationTest {
 
         var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
         var offered = offerHistoricalHessianGoal(physics, block, target, HistoricalPlanProgress.ONLY_TARGET_OPEN, today);
-        // The pre-cut service fell back to E.1 for a retained task whose section had emptied.
-        // The separate 4 December backend repair starts the held task through its own focus.
-        if ("single".equals(topic)) {
-            assertThat(offered).isIn(target, MOTION_OPENING);
-        } else {
-            assertThat(offered).isEqualTo(target);
-        }
+        // Also the retained task whose section task placement has emptied ("single") starts
+        // under its own focus (4 December 2026, PR #373).
+        assertThat(offered).isEqualTo(target);
         assertHistoricalHessianResume(offered, today);
     }
 
@@ -4427,12 +4423,11 @@ class ClaudeV1CompletionRouteIntegrationTest {
         String offered = offerHistoricalHessianGoal(physics, block, target,
                 semester ? HistoricalPlanProgress.ALL_OPEN : HistoricalPlanProgress.ONLY_TARGET_OPEN, today);
         if ("crossAuthoredMaterials".equals(topic)) {
-            // Task placement empties the former one-task Q4 section in both G8 courses (PR #373).
+            // Task placement empties the former one-task Q4 section in both G8 courses; the
+            // retained task still starts under its own focus (PR #373).
             assertThat(fresh).isEmpty();
-            assertThat(offered).isIn(target, MOTION_OPENING);
-        } else {
-            assertThat(offered).isEqualTo(target);
         }
+        assertThat(offered).isEqualTo(target);
         assertHistoricalHessianResume(offered, today);
     }
 
