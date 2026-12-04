@@ -60,6 +60,25 @@ class MathematicsStageViewsTest(unittest.TestCase):
         self.assertTrue(self.normalizer.goal_applies(atom, scope))
         self.assertFalse(self.normalizer.goal_applies(atom, dict(scope, jurisdiction='DE-HE')))
 
+    def test_h5_retained_event_places_are_scoped_to_reviewed_views(self):
+        n = self.normalizer
+        source_goal = '71d1fd4d-8471-5f25-94a0-4c531a74783c'
+        policy = n.retained_event_places
+        for path in sorted(VIEW_DIR.glob('*.view.json')):
+            doc = read(path)
+            row = policy.get(doc['viewId'])
+            if not row:
+                continue
+            self.assertEqual(row['goalId'], source_goal)
+            self.assertEqual(row['stage'], 'SekII')
+            place = authored_places(doc, n)[source_goal]
+            self.assertEqual(place['place'], ('SekII', row['unit']))
+        # The independent NI upper-stage routes do not acquire a new E override.
+        for level in ('gk', 'lk'):
+            doc = read(VIEW_DIR / f'de-ni-sekii-{level}.view.json')
+            self.assertNotIn(doc['viewId'], policy)
+            self.assertEqual(authored_places(doc, n)[source_goal]['place'], ('SekII', 'Q'))
+
     def test_bremen_has_no_canonical_year10_time_override(self):
         n = self.normalizer
         self.assertEqual(n.nominal_place('3d8f5e4c-8f7b-49cf-bd83-1d9876db5bf6', 'HB', 'SekI', None), ('SekI', 'J9'))
