@@ -167,9 +167,12 @@ documented procedure for a major version. The permanent slug is independent of
 that tool surface.
 
 Claude has one endpoint (Product Owner, 3 December 2026):
-`https://mcp-claude.skillpilot.com/mcp`. The connector moved there from
-`mcp-claude-v1.skillpilot.com` in one cutover before the submission, and the
-earlier host answers 404. No second endpoint and no listing per version
+`https://mcp-claude.skillpilot.com/mcp`. The connector moves there from
+`mcp-claude-v1.skillpilot.com` in one cutover before the submission: the
+deployment of the first state that names the permanent endpoint is the cutover,
+and from then on the earlier host answers 404. `release/lifecycle.json` says
+`prepared` while that deployment is not recorded and `done` once it was
+observed on production. No second endpoint and no listing per version
 is created. Before submission the candidate remains mutable within the
 Product Owner's recorded Claude-only unfreeze, and there is no submission
 freeze (Product Owner, 28 November 2026). This compatibility policy holds,

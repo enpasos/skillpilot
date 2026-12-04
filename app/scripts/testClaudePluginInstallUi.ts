@@ -169,6 +169,19 @@ try {
       'missing version information must not encourage removing an existing installation')
       assert.equal(await page.getByTestId('claude-plugin-rename-notice').count(), 0,
         'the notice that asks to remove the earlier plugin waits for the current publication')
+      // No replacement is offered in this state, so no instruction may name the earlier plugin
+      // for removal: neither the file guide nor, where it is shown, the Marketplace update mode.
+      const card = page.locator('#claude-plugin')
+      const namesEarlierPlugin = async () => ((await card.textContent()) ?? '').includes('SkillPilot Coach v1')
+      assert.equal(await namesEarlierPlugin(), false,
+        'without a current publication the guide does not ask to remove the earlier plugin')
+      const updateMode = page.getByTestId('claude-plugin-mode-update')
+      if (await updateMode.count() > 0) {
+        await updateMode.click()
+        assert.equal(await namesEarlierPlugin(), false,
+          'without a current publication the update instructions do not ask to remove the earlier plugin')
+        await page.getByTestId('claude-plugin-mode-install').click()
+      }
     }
     const assertRenameNotice = async () => {
       const notice = await page.getByTestId('claude-plugin-rename-notice').innerText()

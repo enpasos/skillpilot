@@ -12,10 +12,15 @@ ID-Datei noch ihr Passwort.
 ## Einmal installieren
 
 1. Öffne mit einem berechtigten bezahlten Claude-Konto **Plugins** und
-   installiere oder aktiviere **SkillPilot Coach**. Bis Version 1.1.16 hieß das
-   Plugin **SkillPilot Coach v1**. Claude aktualisiert dieses ältere Plugin nicht
-   auf den neuen Namen, und es erreicht SkillPilot nicht mehr: Entferne es
-   vorher. Der Lernfortschritt bleibt erhalten.
+   installiere oder aktiviere **SkillPilot Coach**. Bietet Claude es dort noch
+   nicht an, lade die Plugin-Datei von der
+   [SkillPilot-Plugin-Seite](https://skillpilot.com/plugins#claude-plugin) und
+   füge sie über **Hinzufügen → Plugin hochladen** hinzu. Bis Version 1.1.16
+   hieß das Plugin **SkillPilot Coach v1**. Claude aktualisiert dieses ältere
+   Plugin nicht auf den neuen Namen, und es erreicht SkillPilot nicht mehr.
+   Entferne es erst, wenn du **SkillPilot Coach** vor dir hast: in Claude
+   angeboten oder als heruntergeladene Datei. Der Lernfortschritt bleibt
+   erhalten.
 2. Öffne im Plugin den Bereich **Konnektoren** und verbinde den enthaltenen
    Konnektor **SkillPilot**.
 3. Bestätige den OAuth-Zugriff. Eine veröffentlichte Directory-Verbindung darf

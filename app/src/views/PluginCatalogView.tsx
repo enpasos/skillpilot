@@ -63,7 +63,9 @@ const copy = (version?: string) => ({
     marketplaceUpdateActions: [
       'Öffne „Hinzufügen“ oben rechts → „Marketplaces verwalten“.',
       'Wähle bei „skillpilot-claude-marketplace“ das Menü „⋮“ → „Nach Updates suchen“.',
-      'Prüfe danach die angebotene Version und zusätzlich unter „Deine Plugins“ die installierte Version. Bleibt diese älter, nutze die Plugin-Datei unten. Ein installiertes „SkillPilot Coach v1“ wird dabei nicht aktualisiert: Entferne es und füge „SkillPilot Coach“ neu hinzu.',
+      version
+        ? 'Prüfe danach die angebotene Version und zusätzlich unter „Deine Plugins“ die installierte Version. Bleibt diese älter, nutze die Plugin-Datei unten. Ein installiertes „SkillPilot Coach v1“ wird dabei nicht aktualisiert: Entferne es und füge „SkillPilot Coach“ neu hinzu.'
+        : 'Prüfe danach die angebotene Version und zusätzlich unter „Deine Plugins“ die installierte Version. Entferne keine bestehende Installation, solange diese Seite keine aktuelle Version anzeigt.',
     ],
     uploadUpdateHint: 'Bisher per Datei installiert? Verwende die Datei-Alternative unten. Eine Marketplace-Synchronisierung bestätigt kein Update deiner Dateiinstallation.',
     repositoryLabel: 'Marketplace-Adresse',
@@ -82,7 +84,9 @@ const copy = (version?: string) => ({
     stepOpenBody: 'Erst nach dem Download:',
     stepOpenActions: [
       'Öffne in Claude „Deine Plugins“. Ist die hier angezeigte Version bereits installiert, musst du nichts entfernen oder neu hochladen.',
-      'Für den Wechsel auf die aktuelle Datei entferne nur eine ältere SkillPilot-Coach-Installation, auch „SkillPilot Coach v1“, über deren „⋮“-Menü → „Entfernen“. Andere Plugins und Konnektoren bleiben unverändert.',
+      version
+        ? 'Für den Wechsel auf die aktuelle Datei entferne nur eine ältere SkillPilot-Coach-Installation, auch „SkillPilot Coach v1“, über deren „⋮“-Menü → „Entfernen“. Andere Plugins und Konnektoren bleiben unverändert.'
+        : 'Entferne keine bestehende Installation, solange diese Seite keine aktuelle Plugin-Datei anbietet.',
     ],
     stepOpenCheck: 'Nicht den gesamten Marketplace entfernen. Bei einer Neuinstallation entfällt dieser Schritt.',
     stepInstallTitle: 'Plugin-Datei hochladen',
@@ -180,7 +184,9 @@ const copy = (version?: string) => ({
     marketplaceUpdateActions: [
       'Open Add at the top right → Manage marketplaces.',
       'Next to skillpilot-claude-marketplace, open ⋮ → Check for updates.',
-      'Then check the offered version and, separately, the installed version under Your plugins. If it is still older, use the plugin file below. An installed SkillPilot Coach v1 is not updated this way: remove it and add SkillPilot Coach.',
+      version
+        ? 'Then check the offered version and, separately, the installed version under Your plugins. If it is still older, use the plugin file below. An installed SkillPilot Coach v1 is not updated this way: remove it and add SkillPilot Coach.'
+        : 'Then check the offered version and, separately, the installed version under Your plugins. Do not remove an existing installation while this page shows no current version.',
     ],
     uploadUpdateHint: 'Previously installed by file upload? Use the file alternative below. A marketplace sync does not confirm an update to your uploaded installation.',
     repositoryLabel: 'Marketplace address',
@@ -199,7 +205,9 @@ const copy = (version?: string) => ({
     stepOpenBody: 'Only after downloading the file:',
     stepOpenActions: [
       'Open Your plugins in Claude. If the version shown here is already installed, there is no need to remove it or upload again.',
-      'To switch to the current file, remove only an older SkillPilot Coach installation, including SkillPilot Coach v1, using its ⋮ menu → Remove. Leave other plugins and connectors unchanged.',
+      version
+        ? 'To switch to the current file, remove only an older SkillPilot Coach installation, including SkillPilot Coach v1, using its ⋮ menu → Remove. Leave other plugins and connectors unchanged.'
+        : 'Do not remove an existing installation while this page offers no current plugin file.',
     ],
     stepOpenCheck: 'Do not remove the entire marketplace. Skip this step for a new installation.',
     stepInstallTitle: 'Upload the plugin file',

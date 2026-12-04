@@ -600,9 +600,22 @@ export function validateClaudeReleaseState({
     (endpointPolicy?.cutoverState === "pending"
       && servedEndpoint === endpointPolicy?.servedBeforeCutover
       && servedEndpoint !== endpointPolicy?.permanentEndpoint)
-      || (endpointPolicy?.cutoverState === "done"
+      || (["prepared", "done"].includes(endpointPolicy?.cutoverState)
         && servedEndpoint === endpointPolicy?.permanentEndpoint),
-    "The cutover state must say which endpoint the listing names: the earlier host while pending, the permanent endpoint when done.",
+    "The cutover state must say which endpoint the listing names: the earlier host while pending, the permanent endpoint when prepared or done.",
+  );
+  // A repository that names the permanent endpoint has prepared the cutover. That production
+  // moved is an observation: it is recorded with its date, the observer and a reference, and
+  // only then the cutover is done.
+  const cutoverObserved = endpointPolicy?.cutoverObserved;
+  check(
+    endpointPolicy?.cutoverState === "done"
+      ? /^\d{4}-\d{2}-\d{2}$/u.test(cutoverObserved?.observedAt ?? "")
+        && cutoverObserved.observedAt >= "2026-12-04"
+        && nonBlankWithin(cutoverObserved?.observedBy, 200)
+        && nonBlankWithin(cutoverObserved?.evidenceRef, 1_000)
+      : cutoverObserved === null,
+    "cutoverState=done needs cutoverObserved with observedAt (not before 2026-12-04), observedBy and evidenceRef; every other state keeps cutoverObserved=null.",
   );
   check(
     lifecycle?.productOwnerUnfreeze?.approvedAt === "2026-08-23"
@@ -673,7 +686,7 @@ export function validateClaudeReleaseState({
     check(lifecycle?.directoryIdentity?.slugApproved === true, `${state} requires slugApproved=true.`);
     check(
       endpointPolicy?.cutoverState === "done",
-      `${state} requires the connector on its permanent endpoint (cutoverState=done).`,
+      `${state} requires the observed cutover to the permanent endpoint (cutoverState=done).`,
     );
   }
 

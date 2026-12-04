@@ -548,12 +548,46 @@ test("lifecycle keeps Claude on one endpoint and submits only the permanent one"
   submittedBeforeCutover.listing.connector.serverUrl =
     realLifecycle.endpointPolicy.servedBeforeCutover;
   result = validateClaudeReleaseState(submittedBeforeCutover);
-  assert.ok(result.errors.some((message) => message.includes("permanent endpoint (cutoverState=done)")));
+  assert.ok(result.errors.some((message) => message.includes("observed cutover to the permanent endpoint (cutoverState=done)")));
 
   const stateContradictsListing = readyFixture();
   stateContradictsListing.lifecycle.endpointPolicy.cutoverState = "pending";
   result = validateClaudeReleaseState(stateContradictsListing);
   assert.ok(result.errors.some((message) => message.includes("cutover state must say which endpoint")));
+
+  // A repository that names the permanent endpoint has prepared the cutover and no more: a
+  // submission needs the recorded observation that production moved.
+  const submittedWhilePrepared = readyFixture();
+  submittedWhilePrepared.lifecycle.endpointPolicy.cutoverState = "prepared";
+  submittedWhilePrepared.lifecycle.endpointPolicy.cutoverObserved = null;
+  result = validateClaudeReleaseState(submittedWhilePrepared);
+  assert.ok(result.errors.some((message) => message.includes("observed cutover to the permanent endpoint (cutoverState=done)")));
+
+  for (const cutoverObserved of [
+    null,
+    { observedAt: "2026-12-03", observedBy: "product-owner", evidenceRef: "deployment log" },
+    { observedAt: "2026-12-05", observedBy: " ", evidenceRef: "deployment log" },
+    { observedAt: "2026-12-05", observedBy: "product-owner", evidenceRef: "" },
+    { observedAt: "5 December 2026", observedBy: "product-owner", evidenceRef: "deployment log" },
+  ]) {
+    const doneWithoutObservation = readyFixture();
+    doneWithoutObservation.lifecycle.endpointPolicy.cutoverObserved = cutoverObserved;
+    result = validateClaudeReleaseState(doneWithoutObservation);
+    assert.ok(result.errors.some((message) => message.includes("cutoverState=done needs cutoverObserved")),
+      JSON.stringify(cutoverObserved));
+  }
+
+  const preparedClaimsObservation = readyFixture();
+  preparedClaimsObservation.lifecycle.endpointPolicy.cutoverState = "prepared";
+  result = validateClaudeReleaseState(preparedClaimsObservation);
+  assert.ok(result.errors.some((message) => message.includes("every other state keeps cutoverObserved=null")));
+});
+
+test("the checked-in lifecycle records the cutover as prepared, not as done", () => {
+  const { endpointPolicy } = readJson("ai/claude/connector-v1/release/lifecycle.json");
+  assert.equal(endpointPolicy.cutoverState, "prepared",
+    "done is written only after the deployment of the cutover state was observed on production");
+  assert.equal(endpointPolicy.cutoverObserved, null);
 });
 
 test("lifecycle defines the candidate as the running commit without a submission freeze", () => {
@@ -631,6 +665,15 @@ test("candidate contract digest uses deterministic code-unit ordering", () => {
   );
 });
 
+// Fixture only: what a recorded observation of the cutover on production looks like.
+function observedCutover() {
+  return {
+    observedAt: "2026-12-05",
+    observedBy: "product-owner",
+    evidenceRef: "fixture: deployment of the cutover state observed on production",
+  };
+}
+
 function readyFixture() {
   const listing = readJson("ai/claude/connector-v1/directory-listing.json");
   const gates = readJson("ai/claude/connector-v1/release-gates.json");
@@ -641,6 +684,7 @@ function readyFixture() {
   lifecycle.directoryIdentity.slugApproved = true;
   // A listing is submitted only after the one-time cutover to the permanent endpoint.
   lifecycle.endpointPolicy.cutoverState = "done";
+  lifecycle.endpointPolicy.cutoverObserved = observedCutover();
   lifecycle.majorLines[0].endpoint = lifecycle.endpointPolicy.permanentEndpoint;
   listing.connector.serverUrl = lifecycle.endpointPolicy.permanentEndpoint;
   gates.submissionReady = true;

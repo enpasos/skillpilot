@@ -46,7 +46,9 @@ Eine Version bestimmt ihren Namen. Die Release-Werkzeuge lesen eine Version vor 
 Backend-Build erzeugt den Download, den er ausliefert, und enthält nur Archive des aktuellen
 Namens; die 17 Archive des früheren Namens bleiben als Historie im Repository und werden nie
 ausgeliefert. Die Anleitung auf der Website lehnt einen Veröffentlichungsindex des früheren
-Namens ab und weist Lernende an, SkillPilot Coach v1 zuerst zu entfernen.
+Namens ab. Sobald sie die aktuelle Datei anbietet, weist sie Lernende an, SkillPilot Coach v1 zu
+entfernen und SkillPilot Coach zu installieren; solange sie keine Datei anbietet, sollen
+Lernende nichts entfernen.
 
 Der Marketplace-Export bleibt auf die veröffentlichte Version 1.1.16 festgelegt:
 `node scripts/claude_marketplace_release.mjs check` meldet
@@ -56,12 +58,22 @@ dem Vorlageneintrag `name`, `displayName` und `source` des neuen Namens. Der Pul
 Marketplace fügt dann `plugins/skillpilot-coach` hinzu und löscht `plugins/skillpilot-coach-v1`.
 Festlegung, Veröffentlichung und Einreichung brauchen jeweils die Anweisung des Product Owners.
 
+Die Abläufe weiter unten auf dieser Seite sind für den früheren Namen geschrieben und passen zur
+festgelegten Version 1.1.16. Die Änderung, die 1.2.0 festlegt, schreibt sie auf den neuen Namen
+um: Die strikte Validierung läuft auf
+`tmp/claude-marketplace/skillpilot-claude-marketplace/plugins/skillpilot-coach`, und die Abnahme
+auf einem frischen Konto erwartet genau einen Eintrag **SkillPilot Coach** und keinen Eintrag
+**SkillPilot Coach v1**. Die datierten Aufzeichnungen früherer Versionen bleiben unverändert.
+
 Aus der Reihenfolge folgt eine Lücke. Der Backend-Build erzeugt den Download der Website,
 deshalb bietet die Website ab dem Rollout der Umschaltung 1.2.0 an. Der Marketplace bietet
 weiter 1.1.16 an, das die frühere Adresse nennt, bis 1.2.0 dort veröffentlicht ist. In dieser
-Zeit schickt die Anleitung der Website Lernende, die im Marketplace nur SkillPilot Coach v1
-finden, zum Datei-Download. Die Veröffentlichung im Marketplace sollte bald nach der Umschaltung
-folgen.
+Zeit zeigt die Anleitung der Website die Plugin-Datei als einzigen Installationsweg
+(`CLAUDE_MARKETPLACE_INSTALLATION_ENABLED` ist `false`, gebunden an `marketplaceUiSwitchAllowed`
+im Marketplace-Eintrag dieses Kandidaten): Die Freigabe der Marketplace-Anleitung galt dem Plugin
+des früheren Namens und geht nicht auf den neuen über. Der Marketplace-Weg kehrt mit der
+Veröffentlichung von 1.2.0 und einer eigenen Entscheidung zur Anleitung zurück. Die
+Veröffentlichung im Marketplace sollte bald nach der Umschaltung folgen.
 
 Alle 14 erforderlichen Gates des Plugin-Dossiers sind offen. Der automatisierte Coach-Test über
 die Weboberfläche von Claude hat mit 1.1.15 bestanden und galt für 1.1.16 weiter. Er ist wieder

@@ -570,7 +570,17 @@ for (const pendingEvidenceId of [
   assert.equal(evidence?.verifiedAt, null)
   assert.equal(evidence?.evidenceRef, null)
 }
-assert.equal(CLAUDE_MARKETPLACE_INSTALLATION_ENABLED, marketplaceLane.activation?.marketplaceUiSwitchAllowed)
+// The guide approval of the indexed release covers the plugin it names. A candidate with
+// another plugin name is not in the Marketplace before its own publication, so its own lane
+// decides the switch, and a prepared, unpublished lane never allows it.
+const candidateNameIsIndexed = productionIndex.plugins[0]?.id === candidateManifest.name
+const switchLane = candidateNameIsIndexed ? marketplaceLane : candidateMarketplaceLane
+if (candidateMarketplaceLane.activation?.state === 'prepared_not_published') {
+  assert.equal(candidateMarketplaceLane.activation?.marketplaceUiSwitchAllowed, false,
+    'a plugin that is not published in the Marketplace has no Marketplace guide')
+}
+assert.equal(CLAUDE_MARKETPLACE_INSTALLATION_ENABLED, switchLane.activation?.marketplaceUiSwitchAllowed,
+  'the renamed plugin does not inherit the Marketplace guide approval of the earlier name')
 
 const historical115MarketplaceLane = JSON.parse(readFileSync(
   resolve(dirname(marketplaceLanePath), 'history/1.1.5/marketplace-publication.json'),

@@ -11,10 +11,14 @@ file nor its password.
 ## Install once
 
 1. On an eligible paid Claude account, open **Plugins** and install or enable
-   **SkillPilot Coach**. Up to version 1.1.16 the plugin was called
-   **SkillPilot Coach v1**. Claude does not update that earlier plugin to the
-   new name, and it no longer reaches SkillPilot: remove it first. Learning
-   progress stays.
+   **SkillPilot Coach**. If Claude does not offer it there yet, download the
+   plugin file from the
+   [SkillPilot plugin page](https://skillpilot.com/plugins#claude-plugin) and
+   add it with **Add → Upload plugin**. Up to version 1.1.16 the plugin was
+   called **SkillPilot Coach v1**. Claude does not update that earlier plugin
+   to the new name, and it no longer reaches SkillPilot. Remove it only once
+   you have **SkillPilot Coach** at hand, offered in Claude or downloaded as a
+   file. Learning progress stays.
 2. Open the plugin's **Connectors** tab and connect the included **SkillPilot**
    connector.
 3. Approve the OAuth connection. A published Directory connection may remain

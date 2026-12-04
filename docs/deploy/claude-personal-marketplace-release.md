@@ -46,8 +46,9 @@ version from 1.2.0 on as `skillpilot-coach` (`claudePluginIdOfVersion` in
 The backend build generates the download it serves and ships only archives of
 the current name; the 17 archives of the earlier name stay in the repository
 as history and are never served. The website guide refuses a publication
-index of the earlier name and tells learners to remove SkillPilot Coach v1
-first.
+index of the earlier name. Once it offers the current file, it tells learners
+to remove SkillPilot Coach v1 and install SkillPilot Coach; while it offers no
+file, it asks them to remove nothing.
 
 The Marketplace export stays pinned to the published 1.1.16:
 `node scripts/claude_marketplace_release.mjs check` reports
@@ -58,12 +59,24 @@ the version and the archive bytes, and gives the template entry its new
 `plugins/skillpilot-coach` and deletes `plugins/skillpilot-coach-v1`. The pin,
 the publication and the submission each need the Product Owner's instruction.
 
+The procedures further down this page were written for the earlier name and
+fit the pinned 1.1.16. The change that pins 1.2.0 rewrites them for the new
+one: the strict validation runs on
+`tmp/claude-marketplace/skillpilot-claude-marketplace/plugins/skillpilot-coach`,
+and the acceptance on a clean account expects exactly one **SkillPilot
+Coach** entry and no **SkillPilot Coach v1**. The dated records of earlier
+releases stay as they are.
+
 One gap follows from the order. The backend build generates the website
 download, so the website offers 1.2.0 from the cutover deployment on. The
 Marketplace keeps offering 1.1.16, which names the earlier address, until
-1.2.0 is published there. In that time the website guide sends a learner who
-finds only SkillPilot Coach v1 in the Marketplace to the file download.
-Publish to the Marketplace soon after the cutover.
+1.2.0 is published there. For that time the website guide shows the plugin
+file as the one installation route (`CLAUDE_MARKETPLACE_INSTALLATION_ENABLED`
+is `false`, bound to `marketplaceUiSwitchAllowed` of this candidate's lane):
+the Marketplace guide approval covered the plugin of the earlier name and does
+not pass to the new one. The Marketplace route returns with the publication
+of 1.2.0 and its own guide decision. Publish to the Marketplace soon after
+the cutover.
 
 All 14 required gates of the plugin dossier are pending. The automated coach
 test through Claude's web interface passed with 1.1.15 and carried over to
