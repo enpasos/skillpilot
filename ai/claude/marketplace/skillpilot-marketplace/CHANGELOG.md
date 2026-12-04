@@ -1,5 +1,16 @@
 # Changelog
 
+## 1.2.0 - 2026-12-04
+
+- The plugin is now called SkillPilot Coach (`skillpilot-coach`). Claude
+  treats it as a new plugin and does not update an installed SkillPilot Coach
+  v1 to it: remove the earlier plugin, install this one and connect its
+  SkillPilot connector once. Learning progress stays.
+- The connector has one permanent address,
+  `https://mcp-claude.skillpilot.com/mcp`. The earlier address no longer
+  answers, and packages up to 1.1.16 cannot connect any more.
+- The coaching rules are unchanged.
+
 ## 1.1.16 - 2026-11-29
 
 - Run an exam like a written test. The coach presents the whole task at once
