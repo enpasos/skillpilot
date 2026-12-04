@@ -95,6 +95,7 @@ class Normalizer:
         self.common_family_labels = topic_labels.get('familyLabels', {})
         self.reviewed_topic_hierarchy = read(self.root / 'app/scripts/config/math-reviewed-topic-hierarchy.json')['rules']
         self.reviewed_topic_cuts = read(self.root / 'app/scripts/config/math-reviewed-topic-reference-cuts.json')['rules']
+        self.he_h1_placements = read(self.root / 'app/scripts/config/math-he-h1-assessment-placements.json')['views']
         bremen_policy = read(self.root / 'app/scripts/config/math-bremen-current-stage-placements.json')
         self.bremen_placements = {row['goalId']: row for row in bremen_policy['rows']}
         for path, expected in bremen_policy['sourcePins'].items():
@@ -1946,6 +1947,86 @@ class Normalizer:
         self.declare_orders(view)
         return view
 
+    def apply_he_h1_placements(self, view):
+        """Replay the approved H1 atomic role and place decisions on final structures.
+
+        This is a view-only policy. A non-acquisition support reference elsewhere
+        remains a reference, not a second place to learn an atomic goal.
+        """
+        view_id = view['viewId']
+        filename = (view_id.replace('de-he-gym-math-', 'de-he-')
+                    .replace('de-he-gym-sekii-math-', 'de-he-sekii-')
+                    .replace('de-he-gym-seki-math-', 'de-he-seki-'))
+        if filename not in getattr(self, 'he_h1_placements', {}):
+            return
+        policy = self.he_h1_placements[filename]
+
+        def structures(nodes):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    yield node
+                    yield from structures(node['children'])
+
+        by_id = {node['id']: node for node in structures(view['rootNodes'])}
+        initially_nonempty = {key for key, node in by_id.items() if node['children']}
+        if filename.startswith('de-he-sekii-') and 'he-lower-9-g9-9-3' not in by_id:
+            node = structure('he-lower-9-g9-9-3',
+                             '9.3 Quadratische Gleichungen und Funktionen – Vorbereitung', [])
+            by_id['j9']['children'].append(node)
+            by_id[node['id']] = node
+        for row in policy['placements']:
+            goal_id, destination, role = row['goalId'], row['destination'], row['role']
+            target = by_id[destination]
+            moved = []
+            for parent in by_id.values():
+                keep = []
+                for child in parent['children']:
+                    if child.get('goalId') == goal_id and (
+                        parent is target or row['assessment'] or
+                        child.get('projectionRole', 'target') == 'target' or
+                        child.get('acquisitionPlacement')
+                    ):
+                        moved.append(child)
+                    else:
+                        keep.append(child)
+                parent['children'] = keep
+            if not moved and row['point'] != 'point6':
+                raise ValueError(f'H1 source reference missing: {filename}, {goal_id}')
+            entry = deepcopy(moved[0]) if moved else dict(kind='goalEntry', goalId=goal_id)
+            if role == 'target':
+                entry.pop('projectionRole', None)
+            else:
+                entry['projectionRole'] = 'prerequisiteOnly'
+            entry.pop('acquisitionPlacement', None)
+            if row.get('acquisitionPlacement'):
+                entry['acquisitionPlacement'] = True
+            target['children'].append(entry)
+
+        for row in policy['q2']:
+            origin, destination = by_id[row['origin']], by_id[row['destination']]
+            goal_id = row['goalId']
+            matches = [n for n in origin['children'] if n.get('goalId') == goal_id]
+            if not matches and any(n.get('goalId') == goal_id for n in destination['children']):
+                continue  # Already normalized derived input.
+            if len(matches) != 1:
+                raise ValueError(f'H1 Q2 source reference missing or ambiguous: {filename}, {goal_id}')
+            origin['children'].remove(matches[0])
+            destination['children'].append(matches[0])
+        def prune_empty(nodes):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    node['children'] = prune_empty(node['children'])
+            return [n for n in nodes if n['kind'] != 'structure' or n['children']
+                    or n['id'] not in initially_nonempty]
+
+        view['rootNodes'] = prune_empty(view['rootNodes'])
+        if policy.get('grade9Order'):
+            children = by_id['j9-g9']['children']
+            spatial = next(i for i, n in enumerate(children) if n.get('id') == 'he-seki-spatial-applications-g9')
+            pythagoras = next(i for i, n in enumerate(children) if n.get('id') == 'he-lower-9-g9-9-5')
+            if spatial < pythagoras:
+                children[spatial], children[pythagoras] = children[pythagoras], children[spatial]
+
     def normalize(self, value):
         return self.apply_planar_vector_places(self.normalize_base_view(value))
 
@@ -1982,6 +2063,7 @@ class Normalizer:
             self.clean_redundant_wrappers(view)
             self.group_reviewed_topic_hierarchy(view)
             self.restore_selected_examination_unit(view)
+            self.apply_he_h1_placements(view)
             self.declare_orders(view)
             return view
         supports, contents = [], []
