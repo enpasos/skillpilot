@@ -554,12 +554,7 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
     void planContinuation_passingTheTaskOfABlockOnAnEmptiedSectionLeadsToItsNextOpenTask(
             String course, boolean pilot, boolean autoPilot) throws Exception {
         HistoricBlock historic = historicBlock(course, pilot, autoPilot);
-        var topology = topology();
-        List<String> after = historic.captured().subList(historic.captured().indexOf(RADIAL_TASK) + 1, historic.captured().size());
-        String second = after.stream()
-                .filter(goal -> !topology.transitivePrerequisites(goal).contains(RADIAL_TASK)
-                        && !topology.transitivePrerequisites(RADIAL_TASK).contains(goal))
-                .findFirst().orElseThrow(() -> new AssertionError("no independent task after " + RADIAL_TASK));
+        String second = independentGoalAfter(historic, RADIAL_TASK);
         pass(historic, Set.of(RADIAL_TASK, second), true);
         startableAndNotFirstInTheSubject(RADIAL_TASK);
         startableAndNotFirstInTheSubject(second);
@@ -605,6 +600,67 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
         assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(RADIAL_TASK);
         assertThat(focusIds()).containsExactly(RADIAL_TASK);
         assertThat(atomic(activated.plans().getFirst())).isEqualTo(atomic(plan));
+    }
+
+    /**
+     * Activation keeps the task in progress, not merely the task the schedule would choose: with two open, startable tasks
+     * of the block the plan names the earlier one, and a later one stored as in progress stays in progress.
+     */
+    @ParameterizedTest(name = "{0}, unit pilot {1}")
+    @MethodSource("historicCourses")
+    void planContinuation_activatingThePlanKeepsALaterTaskInProgressAheadOfTheEarlierPlannedOne(String course, boolean pilot)
+            throws Exception {
+        HistoricBlock historic = historicBlock(course, pilot, false);
+        String later = independentGoalAfter(historic, RADIAL_TASK);
+        pass(historic, Set.of(RADIAL_TASK, later), true);
+        startableAndNotFirstInTheSubject(RADIAL_TASK);
+        startableAndNotFirstInTheSubject(later);
+        var plan = learningPlans.getPlan(learnerId, PHYSICS, historic.today());
+        // Precondition: ordinary scheduling chooses the earlier task, so only preservation can keep the later one.
+        assertThat(plan.nextEligibleGoal().goalId()).isEqualTo(RADIAL_TASK);
+        Learner learner = learners.findById(learnerId).orElseThrow();
+        learner.setActiveGoalId(later);
+        learners.saveAndFlush(learner);
+        var activated = learningPlans.activatePlans(learnerId, new LearnerLearningPlanApi.ActivateRequest(historic.today(),
+                List.of(new LearnerLearningPlanApi.ActivationPlan(PHYSICS, plan.revision(), plan.planLabel(), plan.blocks()))));
+        assertThat(activated.activeGoalId()).isEqualTo(later);
+        assertThat(activated.focusGoalId()).isEqualTo(later);
+        assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(later);
+        assertThat(focusIds()).containsExactly(later);
+        assertThat(atomic(activated.plans().getFirst())).isEqualTo(atomic(plan));
+    }
+
+    /**
+     * The committed state, read after the transition's own transaction: the Cockpit's continuation (AutoPilot off), the
+     * automatic reconciliation (AutoPilot on) and the coach's choice of the plan's proposal (AutoPilot off) store the task
+     * as the active goal and as the learner's only focus.
+     */
+    @ParameterizedTest(name = "{0}")
+    @ValueSource(strings = {"continuePlan", "reconcile", "set_skillpilot_active_goal"})
+    void planContinuation_theCockpitPathsAndTheCoachChoiceCommitTheTaskUnderItsOwnFocus(String path) throws Exception {
+        boolean autoPilot = "reconcile".equals(path);
+        HistoricBlock historic = historicBlock("GK", false, autoPilot);
+        pass(historic, Set.of(RADIAL_TASK), true);
+        startableAndNotFirstInTheSubject(RADIAL_TASK);
+        LocalDate today = historic.today();
+        switch (path) {
+            case "continuePlan" -> {
+                var plan = learningPlans.getPlan(learnerId, PHYSICS, today);
+                var continued = learningPlans.continuePlan(learnerId, plan.planId(),
+                        new LearnerLearningPlanApi.ContinueRequest(plan.revision(), today));
+                assertThat(continued.activeGoalId()).isEqualTo(RADIAL_TASK);
+            }
+            case "reconcile" -> assertThat(learningPlans.reconcile(learnerId,
+                    new LearnerLearningPlanApi.ReconcileRequest(today)).activeGoalId()).isEqualTo(RADIAL_TASK);
+            default -> {
+                newChat();
+                JsonNode entry = context();
+                assertThat(entry.path("frontier").path(0).path("id").asText()).isEqualTo(RADIAL_TASK);
+                write(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, entry, Map.of("goalId", RADIAL_TASK));
+            }
+        }
+        assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(RADIAL_TASK);
+        assertThat(focusIds()).containsExactly(RADIAL_TASK);
     }
 
     /** Counter-test: a block whose section does not resolve makes the plan outdated; nothing is offered from it. */
@@ -768,6 +824,16 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
         Learner learner = learners.findById(learnerId).orElseThrow();
         masteries.saveAllAndFlush(passed.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
         learnerService.setPreferences(learnerId, null, null, true, null, true);
+    }
+
+    /** The first goal the block captured after {@code goal} that neither requires it nor is required by it. */
+    private String independentGoalAfter(HistoricBlock historic, String goal) {
+        var topology = topology();
+        List<String> after = historic.captured().subList(historic.captured().indexOf(goal) + 1, historic.captured().size());
+        return after.stream()
+                .filter(candidate -> !topology.transitivePrerequisites(candidate).contains(goal)
+                        && !topology.transitivePrerequisites(goal).contains(candidate))
+                .findFirst().orElseThrow(() -> new AssertionError("no independent task after " + goal));
     }
 
     private CompletionProfileCompiler.PrerequisiteTopology topology() {
