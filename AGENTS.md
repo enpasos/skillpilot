@@ -185,22 +185,22 @@ its 308 regular targets were waived at the start.
   completion contract of the coach (fingerprint of tools and instructions) does
   not change.
 
-**Measurement of 4 December 2026 on main `0a69e49ee8` (after package H3).**
-This paragraph records one measurement, bound to that commit; later
-curriculum packages do not update it, so its totals are no standing facts.
-The scratch harness `WaivedTargetsMeasurementTest` (not committed) evaluates
+**Measurement of 4 December 2026 on the catalog after package H5 (commit
+`5521cfe47f`).** This paragraph records one measurement, bound to that
+commit; later curriculum packages do not update it, so its totals are no
+standing facts. The scratch harness `WaivedTargetsMeasurementTest` (not committed) evaluates
 a fresh learner in 1,506 rows: each subject of the Gymnasium catalog alone,
 for every Land and the stages Sek I, Sek II and cross-stage, with course (GK,
 LK) and duration (G8, G9) varied separately and a variant skipped when its
 regular targets equal those of its base row. 1,073 rows hold 200,745 regular
 targets; none is waived (before the rule, on 3 December 2026 and that day's
-catalog, 845 rows waived 61,212 of 200,769). 61,181 of them are uncovered.
+catalog, 845 rows waived 61,212 of 200,769). 61,223 of them are uncovered.
 With every exam and deck passed and nothing else, the pending regular targets
 are exactly the uncovered ones in 1,069 rows; in the other four, Hessian
 Physics Sek II and cross-stage with GK or LK, 10 or 11 covered targets are
 pending as well, through the obligations named above. No covered goal has
 another status than without the rule, at empty mastery and with every exam
-and deck passed. 22,344 preparations with a learning place carry demand and
+and deck passed. 22,327 preparations with a learning place carry demand and
 none is waived. For a fresh learner 84 goals stay outside the demand: 80
 Physics orientation goals in 58 rows that no target requires, and the
 individual assessment offer of the Hessian E.1 material in the four Hessian
@@ -208,7 +208,7 @@ Physics rows named above. Passing everything the required frontier offers,
 round by round, reaches every regular target: Politik und Wirtschaft Bavaria
 Sek I 308 of 308, Biologie Bavaria Sek II 352 of 352, Physik Hesse Sek II GK
 288 of 288, Englisch Hesse Sek II 89 of 89. The measurements of 3 and
-4 December 2026 before H3 are in the history of pull request #363.
+4 December 2026 before H5 are in the history of pull request #363.
 
 ## Product decision of 3 December 2026: every section of a view is a learning unit
 
