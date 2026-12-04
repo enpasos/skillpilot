@@ -223,7 +223,7 @@ class ClaudeV1PublicRefreshFamilyIntegrationTest {
     }
     private HttpRequest.Builder request(String path) {
         return HttpRequest.newBuilder(URI.create("http://127.0.0.1:" + port + path))
-                .header("X-Forwarded-Host", "mcp-claude-v1.skillpilot.com").header("X-Forwarded-Proto", "https");
+                .header("X-Forwarded-Host", "mcp-claude.skillpilot.com").header("X-Forwarded-Proto", "https");
     }
     private static String form(Map<String,String> values) {
         return values.entrySet().stream().map(e -> URLEncoder.encode(e.getKey(), StandardCharsets.UTF_8) + "="

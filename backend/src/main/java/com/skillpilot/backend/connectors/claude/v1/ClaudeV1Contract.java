@@ -15,7 +15,7 @@ public final class ClaudeV1Contract {
     public static final String PROPERTY_PREFIX = "skillpilot.claude.connector.v1";
     public static final String ENABLED_PROPERTY = PROPERTY_PREFIX + ".enabled";
     public static final String LEGACY_BETA_ENABLED_PROPERTY = "skillpilot.claude.enabled";
-    public static final String DEFAULT_PUBLIC_BASE_URL = "https://mcp-claude-v1.skillpilot.com";
+    public static final String DEFAULT_PUBLIC_BASE_URL = "https://mcp-claude.skillpilot.com";
     public static final String DEFAULT_PUBLIC_MCP_URL = DEFAULT_PUBLIC_BASE_URL + "/mcp";
     public static final String DEFAULT_PUBLIC_RESOURCE_METADATA_URL =
             DEFAULT_PUBLIC_BASE_URL + "/.well-known/oauth-protected-resource/mcp";
@@ -29,7 +29,7 @@ public final class ClaudeV1Contract {
      * SkillPilot application origin and the connector's public MCP origin.
      */
     public static final String MCP_APP_UI_DOMAIN =
-            "ee8f5203b9b3d186c660c802e340f19c.claudemcpcontent.com";
+            "1a0f79b461a1329e709a81eba32c7daf.claudemcpcontent.com";
     public static final String MCP_APP_RESOURCE_MIME_TYPE = "text/html;profile=mcp-app";
     public static final String MCP_APP_RESOURCE_URI_PREFIX =
             "ui://skillpilot/claude/connector/v1/";

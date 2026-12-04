@@ -25,9 +25,19 @@ const releaseRoot = `${pluginRoot}/release`;
 const historicalReleaseRoot = `${releaseRoot}/history`;
 const connectorContractBaselinePath =
   "ai/claude/connector-v1/release/contract-baseline.json";
-const expectedPluginIdentity = "skillpilot-coach-v1";
-const expectedPluginVersion = "1.1.16";
+// The published name since 1.2.0; the dossiers through 1.1.16 under release/history
+// keep the earlier name skillpilot-coach-v1 and the endpoint served before the cutover.
+const expectedPluginIdentity = "skillpilot-coach";
+const expectedPluginVersion = "1.2.0";
+const archiveLabel = `${expectedPluginIdentity}.plugin`;
 const expectedHistoricalReleaseFiles = new Map([
+  ["1.1.16/contract-baseline.json", "5843385bec0734afd701b6a5b5e3ba33f45763c0508f5d85fc6a1b867a9f5f56"],
+  ["1.1.16/direct-install-beta.json", "d76f6ef67c6e661a1307a068b2c938ae66af774758e96edffcc8cb4f299d88a9"],
+  ["1.1.16/evidence-manifest.json", "4465f056f0504a54b6bbc70e1ce56cab31f6fb3cf37fea8a7fbabc16320ad38d"],
+  ["1.1.16/lifecycle.json", "9335a88b63045760c0d78bab50ee5af52ee5a63d6b3da1338cfe6ac9de579d63"],
+  ["1.1.16/marketplace-publication.json", "4a922d639c7c7b7ecf94d25a75839edfc17c8654a44979c37e1d23e4c87f37f5"],
+  ["1.1.16/release-gates.json", "fbbf0bf5dc1470b23b247d61f10f034ab9dbb6f344b516d00c2b55223b77de3a"],
+  ["1.1.16/support-readiness-drill.template.md", "f00c46f66dc61ec73c13a8c4aebd9727af172b17db20d2933bd604d5f397c494"],
   ["1.1.15/contract-baseline.json", "c33d0dfc52c283773d88af09d833fa98f40fcc75e575718e78471c4f5b22e2b5"],
   ["1.1.15/direct-install-beta.json", "e251c771ed8c03b5b923842bea380ab79e4ad7e558c510644a8c1afda6150921"],
   ["1.1.15/evidence-manifest.json", "a17f238f83e4563583de76e5d3082ffe9c88f0b8b39e20e05f4eb67ef3732928"],
@@ -171,7 +181,7 @@ const expectedHistoricalReleaseFiles = new Map([
   ["1.1.1/release-gates.json", "1f681bafad9422f6a6fe7622e821dcbbb93b2db88973ef5f6fb110c09eff18d5"],
   ["1.1.1/support-readiness-drill.template.md", "161fc615a5a2aa947c8ec2c056e8caf0efea9946573254816be975a9db7be787"],
 ]);
-const expectedEndpoint = "https://mcp-claude-v1.skillpilot.com/mcp";
+const expectedEndpoint = "https://mcp-claude.skillpilot.com/mcp";
 const expectedTools = [
   "get_skillpilot_coach_context",
   "resume_skillpilot_learning_plan",
@@ -218,6 +228,12 @@ const candidateBoundGates = new Set([
   "anthropic-plugin-cli-validation",
   "reproducible-plugin-archive",
   "public-github-source-sanitization",
+]);
+// The cutover of 3 and 4 December 2026 gave the plugin its one endpoint and its name. A record
+// of these gates that was made with a plugin of another name proves neither and does not carry
+// over: the automated coach test through Claude's web interface has to run with this plugin.
+const identityBoundGates = new Set([
+  "automated-coach-web-ui-e2e",
 ]);
 const expectedSubmissionPrerequisiteEvidence = [
   {
@@ -288,7 +304,7 @@ export function verifyClaudePluginV1Release({
     );
     check(
       document?.pluginVersion === expectedPluginVersion,
-      "Every plugin release document must use Claude plugin version 1.1.16.",
+      `Every plugin release document must use Claude plugin version ${expectedPluginVersion}.`,
     );
   }
 
@@ -355,15 +371,15 @@ export function verifyClaudePluginV1Release({
     "Plugin lifecycle must exclude Claude Free, iOS, Android in-app installation, Desktop Chat, Cowork, public Claude Code, hooks and subagent claims.",
   );
   check(
-    lifecycle?.productOwnerAuthorization?.approvedAt === "2026-11-29"
+    lifecycle?.productOwnerAuthorization?.approvedAt === "2026-12-04"
       && lifecycle?.productOwnerAuthorization?.approvedBy === "product-owner"
-      && /local preparation of the exact SkillPilot Coach v1\.1\.16 candidate/u.test(lifecycle?.productOwnerAuthorization?.scope ?? "")
-      && /Preserve all published 1\.1\.15 files and evidence/u.test(lifecycle?.productOwnerAuthorization?.scope ?? "")
+      && /local preparation of the exact SkillPilot Coach 1\.2\.0 candidate/u.test(lifecycle?.productOwnerAuthorization?.scope ?? "")
+      && /Preserve all published 1\.1\.16 files and evidence/u.test(lifecycle?.productOwnerAuthorization?.scope ?? "")
       && /all external publication and exact-candidate host acceptance remain pending/u.test(lifecycle?.productOwnerAuthorization?.scope ?? "")
       && Array.isArray(lifecycle?.productOwnerAuthorization?.excludes)
       && lifecycle.productOwnerAuthorization.excludes.some((entry) => /Developer-portal submission, Marketplace publication, guide activation and credential changes/u.test(entry))
       && lifecycle.productOwnerAuthorization.excludes.some((entry) => /Connector Directory/u.test(entry)),
-    "Plugin lifecycle must record local 1.1.16 preparation authority without submission or publication.",
+    "Plugin lifecycle must record local 1.2.0 preparation authority without submission or publication.",
   );
   check(
     lifecycle?.releaseLine?.major === 1
@@ -434,6 +450,7 @@ export function verifyClaudePluginV1Release({
     entries: evidenceEntries,
     gateIds: new Set(gateIds),
     baseline,
+    otherIdentityDigests: candidateDigestsOfOtherIdentities(repositoryRoot, baseline?.pluginIdentity),
     check,
   });
 
@@ -616,7 +633,7 @@ export function buildCurrentPluginBaseline({
   try {
     archive = buildClaudePluginPackage({
       root,
-      outputPath: resolve(temporaryRoot, "skillpilot-coach-v1.plugin"),
+      outputPath: resolve(temporaryRoot, archiveLabel),
     });
   } finally {
     rmSync(temporaryRoot, { recursive: true, force: true });
@@ -651,7 +668,7 @@ export function buildCurrentPluginBaseline({
     digestAlgorithm: "SHA-256 over sorted UTF-8 records for base revision, publication-file digests, deterministic .plugin archive digest and canonical remote-contract JSON including the exact Claude connector-v1 contract-baseline digest",
     purpose: "Pins the local Claude plugin v1 candidate package and retains the unchanged historical Claude connector-v1 contract baseline as a reference. That reference does not certify the updated local backend, which requires separate focused contract tests; Connector Directory and exact-candidate host acceptance remain independent.",
     archive: {
-      name: "skillpilot-coach-v1.plugin",
+      name: archiveLabel,
       format: "deterministic-stored-zip",
       bytes: archive.bytes,
       sha256: archive.sha256,
@@ -662,24 +679,55 @@ export function buildCurrentPluginBaseline({
   };
 }
 
+// archiveName is the name the archive carries in its baseline (archive.name): a dossier made
+// under the plugin's earlier name is reproduced with that name, the current one by default.
 export function calculatePluginCandidateContractSha256({
   baseRevision,
   files,
   archiveSha256,
   remoteContract,
+  archiveName = archiveLabel,
 }) {
   const records = [
     `base:${baseRevision}\n`,
     ...files.map((entry) => `file:${entry.path}\0${entry.sha256}\n`),
-    `package:skillpilot-coach-v1.plugin\0${archiveSha256}\n`,
+    `package:${archiveName}\0${archiveSha256}\n`,
     `remote:${stableStringify(remoteContract)}\n`,
   ].sort((left, right) => compareCodeUnits(left, right));
   return sha256(Buffer.from(records.join(""), "utf8"));
 }
 
-function validateEvidence({ entries, gateIds, baseline, check }) {
+// The candidate digests of every archived dossier whose plugin carries another name.
+function candidateDigestsOfOtherIdentities(repositoryRoot, pluginIdentity) {
+  const digests = new Set();
+  const historyRoot = safeRepositoryPath(repositoryRoot, historicalReleaseRoot);
+  if (!existsSync(historyRoot)) return digests;
+  for (const versionEntry of readdirSync(historyRoot, { withFileTypes: true })) {
+    if (!versionEntry.isDirectory()) continue;
+    const baselinePath = resolve(historyRoot, versionEntry.name, "contract-baseline.json");
+    if (!existsSync(baselinePath)) continue;
+    let historical;
+    try {
+      historical = JSON.parse(readFileSync(baselinePath, "utf8"));
+    } catch {
+      continue;
+    }
+    if (historical?.pluginIdentity !== pluginIdentity
+        && /^[0-9a-f]{64}$/u.test(historical?.candidateContractSha256 ?? "")) {
+      digests.add(historical.candidateContractSha256);
+    }
+  }
+  return digests;
+}
+
+function validateEvidence({ entries, gateIds, baseline, otherIdentityDigests = new Set(), check }) {
   for (const entry of entries) {
     const entryGateIds = Array.isArray(entry?.gateIds) ? entry.gateIds : [];
+    check(
+      !entryGateIds.some((gateId) => identityBoundGates.has(gateId))
+        || !otherIdentityDigests.has(entry?.candidateContractSha256),
+      `Plugin evidence ${entry?.id ?? "UNKNOWN"} was made with a plugin of another name and does not carry over across the cutover.`,
+    );
     const entryLifecycleStates = Array.isArray(entry?.lifecycleStates)
       ? entry.lifecycleStates
       : [];

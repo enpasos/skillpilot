@@ -1,15 +1,84 @@
 # SkillPilot-Release für den persönlichen Claude-Marketplace
 
-Dieses Runbook regelt den Repository-gestützten persönlichen Marketplace für
-`skillpilot-coach-v1`. Er verteilt genau einen konkreten Claude-Plugin-Kandidaten; der
+Dieses Runbook regelt den Repository-gestützten persönlichen Marketplace für das Plugin
+SkillPilot Coach: `skillpilot-coach-v1` bis Version 1.1.16 und `skillpilot-coach` ab
+Version 1.2.0. Er verteilt genau einen konkreten Claude-Plugin-Kandidaten; der
 Marketplace-Mechanismus selbst verändert diesen Kandidaten nicht. Es handelt sich nicht um
-einen von Anthropic kuratierten oder von Anthropic verifizierten Eintrag. Version 1.1.13 ist im
-öffentlichen persönlichen Marketplace veröffentlicht; ihr exakter Quellstand, das Paket und das Repository wurden
-unabhängig verifiziert. Die Website bietet derzeit das passende Archiv 1.1.13
-an.
+einen von Anthropic kuratierten oder von Anthropic verifizierten Eintrag. Version 1.1.16 ist im
+öffentlichen persönlichen Marketplace veröffentlicht; Version 1.2.0 ist lokal vorbereitet und
+nicht veröffentlicht. Die Abschnitte zu den Versionen 1.1.14 bis 1.1.16 stehen bisher nur in der
+[englischen Fassung](claude-personal-marketplace-release.md).
 Die vollständige Abnahme im echten Client steht weiterhin aus; die Repository-Veröffentlichung belegt weder
 eine Installation noch eine Synchronisierung in jedem Konto.
 Früher veröffentlichte Pakete und deren Nachweise bleiben unveränderliche Historie.
+
+## 1.2.0 neuer Name und der eine Endpunkt (lokal, nicht veröffentlicht)
+
+Am 3. Dezember 2026 hat der Product Owner entschieden, dass Claude einen Endpunkt hat,
+`https://mcp-claude.skillpilot.com/mcp`, der vor der Einreichung mit einer Umschaltung erreicht
+wird, und dass das Plugin mit der versionsneutralen Identität `skillpilot-coach`
+(„SkillPilot Coach“) folgt. Am 4. Dezember 2026 hat er die lokale Vorbereitung der Version 1.2.0
+freigegeben, die beides trägt. Nichts wurde veröffentlicht, eingereicht oder ausgerollt.
+
+Version 1.2.0 ändert drei Dinge und keine Coaching-Regel: den Plugin-Namen in `plugin.json`,
+den Skill-Ordner (`skills/skillpilot-coach`) und die Adresse des Konnektors in `.mcp.json`. Der
+Quellordner behält seinen Pfad `ai/claude/plugin/skillpilot-coach-v1/`. `README.md` und
+`SETUP.md` des Pakets sagen, was Lernende tun. Claude behandelt das umbenannte Plugin als neues
+Plugin und aktualisiert ein installiertes `skillpilot-coach-v1` nicht darauf. Lernende entfernen
+das frühere Plugin, installieren SkillPilot Coach und verbinden dessen Konnektor einmal. Der
+Lernfortschritt bleibt erhalten, denn er gehört zur SkillPilot-ID und nicht zur Verbindung. Die
+frühere Adresse ist kein Alias: Ab dem Rollout der Umschaltung antwortet sie mit 404, und Pakete
+bis 1.1.16 funktionieren nicht mehr.
+
+Die sieben installierbaren Dateien ergeben ein Archiv mit 51.740 Bytes und SHA-256
+`01dda76db9e6fa64a1e95154208321febb6869ef5c86d9a1a94721ee33a64f2f`; zwei unabhängige Builds
+waren bytegleich. Der Kandidaten-Digest des Plugins ist
+`9ae90c58f9726fdc3a4e0118be7b274ac73d797d102c55254cd69b252640359c` über der Basisrevision
+`cc5c3c546377e620d018cca56b5bb5f6249fcc46`. Das Dossier 1.1.16 liegt unverändert unter
+`release/history/1.1.16/`. Sein Archiv mit 50.819 Bytes wurde unverändert in die aufbewahrte
+Download-Historie aufgenommen; es ist bytegleich mit dem Download, den die Produktion am
+3. Dezember 2026 auslieferte.
+
+Eine Version bestimmt ihren Namen. Die Release-Werkzeuge lesen eine Version vor 1.2.0 als
+`skillpilot-coach-v1` mit der früheren Adresse und dem früheren Anzeigenamen und eine Version ab
+1.2.0 als `skillpilot-coach` (`claudePluginIdOfVersion` in
+`scripts/claude_direct_install_beta_release.mjs`). Keine Datei der Historie ändert sich. Der
+Backend-Build erzeugt den Download, den er ausliefert, und enthält nur Archive des aktuellen
+Namens; die 17 Archive des früheren Namens bleiben als Historie im Repository und werden nie
+ausgeliefert. Die Anleitung auf der Website lehnt einen Veröffentlichungsindex des früheren
+Namens ab. Sobald sie die aktuelle Datei anbietet, weist sie Lernende an, SkillPilot Coach v1 zu
+entfernen und SkillPilot Coach zu installieren; solange sie keine Datei anbietet, sollen
+Lernende nichts entfernen.
+
+Der Marketplace-Export bleibt auf die veröffentlichte Version 1.1.16 festgelegt:
+`node scripts/claude_marketplace_release.mjs check` meldet
+`MARKETPLACE_EXPORT_PENDING version=1.2.0`. Sobald der Quellstand 1.2.0 auf `main` liegt, legt
+eine eigene Änderung Quellrevision, Digest des Quellbaums, Version und Archivgröße fest und gibt
+dem Vorlageneintrag `name`, `displayName` und `source` des neuen Namens. Der Pull Request im
+Marketplace fügt dann `plugins/skillpilot-coach` hinzu und löscht `plugins/skillpilot-coach-v1`.
+Festlegung, Veröffentlichung und Einreichung brauchen jeweils die Anweisung des Product Owners.
+
+Die Abläufe weiter unten auf dieser Seite sind für den früheren Namen geschrieben und passen zur
+festgelegten Version 1.1.16. Die Änderung, die 1.2.0 festlegt, schreibt sie auf den neuen Namen
+um: Die strikte Validierung läuft auf
+`tmp/claude-marketplace/skillpilot-claude-marketplace/plugins/skillpilot-coach`, und die Abnahme
+auf einem frischen Konto erwartet genau einen Eintrag **SkillPilot Coach** und keinen Eintrag
+**SkillPilot Coach v1**. Die datierten Aufzeichnungen früherer Versionen bleiben unverändert.
+
+Aus der Reihenfolge folgt eine Lücke. Der Backend-Build erzeugt den Download der Website,
+deshalb bietet die Website ab dem Rollout der Umschaltung 1.2.0 an. Der Marketplace bietet
+weiter 1.1.16 an, das die frühere Adresse nennt, bis 1.2.0 dort veröffentlicht ist. In dieser
+Zeit zeigt die Anleitung der Website die Plugin-Datei als einzigen Installationsweg
+(`CLAUDE_MARKETPLACE_INSTALLATION_ENABLED` ist `false`, gebunden an `marketplaceUiSwitchAllowed`
+im Marketplace-Eintrag dieses Kandidaten): Die Freigabe der Marketplace-Anleitung galt dem Plugin
+des früheren Namens und geht nicht auf den neuen über. Der Marketplace-Weg kehrt mit der
+Veröffentlichung von 1.2.0 und einer eigenen Entscheidung zur Anleitung zurück. Die
+Veröffentlichung im Marketplace sollte bald nach der Umschaltung folgen.
+
+Alle 14 erforderlichen Gates des Plugin-Dossiers sind offen. Der automatisierte Coach-Test über
+die Weboberfläche von Claude hat mit 1.1.15 bestanden und galt für 1.1.16 weiter. Er ist wieder
+offen (Product Owner, 4. Dezember 2026), weil er an der früheren Adresse und mit dem früheren
+Namen des Plugins lief. Er wird nach der Umschaltung mit installiertem 1.2.0 wiederholt.
 
 ## 1.1.13 Veröffentlichung der Assessment-Direkteinstiege
 

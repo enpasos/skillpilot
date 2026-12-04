@@ -1,8 +1,8 @@
 {
   "schemaVersion": 1,
   "lane": "CLAUDE_PUBLIC_PLUGIN_V1",
-  "pluginIdentity": "skillpilot-coach-v1",
-  "pluginVersion": "1.1.16",
+  "pluginIdentity": "skillpilot-coach",
+  "pluginVersion": "1.2.0",
   "state": "PRE_SUBMISSION",
   "submissionTarget": "ANTHROPIC_DIRECTORY_DEVELOPER_PORTAL",
   "connectorDirectoryDependency": "none",
@@ -31,11 +31,11 @@
     "subagents"
   ],
   "productOwnerAuthorization": {
-    "approvedAt": "2026-11-29",
+    "approvedAt": "2026-12-04",
     "approvedBy": "product-owner",
-    "scope": "On 29 November 2026 the Product Owner decided that an exam runs like a written test and that the coach speaks the learner's language and translates learning content of another language faithfully. Both rules are carried by the local preparation of the exact SkillPilot Coach v1.1.16 candidate, which stays unpublished until its publication is authorized. Preserve all published 1.1.15 files and evidence. At preparation, all external publication and exact-candidate host acceptance remain pending.",
+    "scope": "On 3 December 2026 the Product Owner decided that Claude has one endpoint, https://mcp-claude.skillpilot.com/mcp, reached by one cutover before the submission, and that the plugin follows with the version-neutral identity skillpilot-coach (\"SkillPilot Coach\"). On 4 December 2026 he authorized the local preparation of the exact SkillPilot Coach 1.2.0 candidate that carries both, and that the automated coach test through Claude's web interface is open again until it passes after the cutover; the coaching rules are those of 1.1.16. Preserve all published 1.1.16 files and evidence. At preparation, all external publication and exact-candidate host acceptance remain pending.",
     "excludes": [
-      "Developer-portal submission, Marketplace publication, guide activation and credential changes; each needs its own authorization. Deployment is handled by the Product Owner.",
+      "Developer-portal submission, Marketplace publication, guide activation and credential changes; each needs its own authorization. Merging the state that names the permanent endpoint is the cutover and the Product Owner's decision; its deployment, which the Product Owner handles, serves this candidate as the website download.",
       "Connector Directory lifecycle and gates"
     ]
   },
@@ -45,9 +45,9 @@
   },
   "releaseLine": {
     "major": 1,
-    "version": "1.1.16",
+    "version": "1.2.0",
     "status": "pre_submission_candidate",
-    "compatibilityPolicy": "An exam runs like a written test: the whole task at once, one complete submission and no feedback on a part before it. The coach speaks the learner's language and translates learning content of another language faithfully. The release retains learning-unit context, scoped assessment choices, the fourteen base tools, optional completion tools, OAuth, session isolation and binary mastery. Historical Connector Directory evidence and published 1.1.15 bytes are retained. Package checks bind to this candidate; service tests and approvals carry over until a change touches what they prove. Android chat is deferred (Product Owner, 28 November 2026)."
+    "compatibilityPolicy": "Version 1.2.0 changes the published name to skillpilot-coach and the connector address to the one permanent endpoint https://mcp-claude.skillpilot.com/mcp. Claude does not update an installed skillpilot-coach-v1 to it: learners install it and connect once, and learning progress stays. The coaching rules are those of 1.1.16: an exam runs like a written test, and the coach speaks the learner's language and translates learning content of another language faithfully. The release retains learning-unit context, scoped assessment choices, the fourteen base tools, optional completion tools, session isolation and binary mastery. Historical Connector Directory evidence and published 1.1.16 bytes are retained. Package checks bind to this candidate; service tests and approvals carry over until a change touches what they prove, and the cutover touches the automated coach test through Claude's web interface, which is open again. Android chat is deferred (Product Owner, 28 November 2026)."
   },
   "stateTransitions": [
     {
@@ -66,7 +66,7 @@
       "requires": "An approved record of the actual public listing of the same frozen plugin candidate digest and exact candidate revision, with a fresh installation from that listing in paid Claude Web chat."
     }
   ],
-  "breakingChangePolicy": "Preserve all released package bytes and evidence. The Product Owner expressly authorized the 12 September 2026 controlled-beta removal of prohibited assessment-prose inputs as correction 1.1.4 under the existing identity, with coordinated backend and catalog rollout. This narrow privacy correction is not a general compatibility exception. Other breaking plugin, identity, OAuth, state or tool-contract changes require a separately approved major-line candidate.",
+  "breakingChangePolicy": "Preserve all released package bytes and evidence. The Product Owner expressly authorized the 12 September 2026 controlled-beta removal of prohibited assessment-prose inputs as correction 1.1.4 under the existing identity, with coordinated backend and catalog rollout. This narrow privacy correction is not a general compatibility exception. Claude has one endpoint (Product Owner, 3 December 2026): the server keeps every tool a published skill names, an incompatible tool change gets a replacement tool beside the old one, and a change of OAuth, identity or resource is a one-time cutover with a new connection, as version 1.2.0 carries out. This replaces the earlier rule that such changes need a separately approved major-line candidate.",
   "planStatusContractAdoption": {
     "approvedAt": "2026-09-16",
     "approvedBy": "product-owner",
@@ -84,6 +84,12 @@
       "approvedBy": "product-owner",
       "scope": "Remove release brakes that protect nothing for the Anthropic submission. The OpenAI review-freeze gate is gone. Package checks and the public source review stay bound to the exact candidate; service tests and approvals carry over to later candidates until a change touches what they prove. Claude Pro Android chat is deferred. The ChatGPT acceptance is no step before the Claude submission.",
       "supersedes": "The exclusion of inherited candidate acceptance in productOwnerAuthorization of 2026-11-19, for service tests and approvals only."
+    },
+    {
+      "approvedAt": "2026-12-03",
+      "approvedBy": "product-owner",
+      "scope": "Claude has one endpoint, https://mcp-claude.skillpilot.com/mcp. No second endpoint and no listing per version is created; the neutral host replaces mcp-claude-v1.skillpilot.com in one cutover before the submission, and the plugin follows with the version-neutral identity skillpilot-coach.",
+      "supersedes": "The major-line model of the earlier breakingChangePolicy."
     }
   ]
 }

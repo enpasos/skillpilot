@@ -18,7 +18,7 @@ const packageRoot = dirname(fileURLToPath(import.meta.url));
 const repoRoot = resolve(packageRoot, "../../../..");
 const defaultOutput = resolve(
   repoRoot,
-  "tmp/claude-plugin/skillpilot-coach-v1.plugin",
+  "tmp/claude-plugin/skillpilot-coach.plugin",
 );
 const fixedDosTime = 0;
 const fixedDosDate = (1 << 5) | 1;

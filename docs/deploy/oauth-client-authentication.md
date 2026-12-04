@@ -250,9 +250,9 @@ Die bestehende primäre Registrierung behält ihre Revision.
 
 | Rolle | ChatGPT V1 | Claude V1 |
 | --- | --- | --- |
-| Öffentliche MCP-Resource / Token-Audience | `https://mcp-coach-v1.skillpilot.com/mcp` | `https://mcp-claude-v1.skillpilot.com/mcp` |
+| Öffentliche MCP-Resource / Token-Audience | `https://mcp-coach-v1.skillpilot.com/mcp` | `https://mcp-claude.skillpilot.com/mcp` |
 | Protected-Resource-Metadaten | MCP-Origin + `/.well-known/oauth-protected-resource/mcp` | MCP-Origin + `/.well-known/oauth-protected-resource/mcp` |
-| AS-Issuer | `https://skillpilot.com/api/openai/v1` | `https://mcp-claude-v1.skillpilot.com` |
+| AS-Issuer | `https://skillpilot.com/api/openai/v1` | `https://mcp-claude.skillpilot.com` |
 | AS-Discovery | `https://skillpilot.com/.well-known/oauth-authorization-server/api/openai/v1` | MCP-Origin + `/.well-known/oauth-authorization-server` |
 | Authorize / Token / Revoke | `https://skillpilot.com/api/openai/v1/oauth2/authorize`, `/token`, `/revoke` mit demselben Pfadpräfix | MCP-Origin + `/oauth2/authorize`, `/oauth2/token`, `/oauth2/revoke` |
 | Fachliche Scopes | `skillpilot.openai.v1.read`, `skillpilot.openai.v1.write`; zusätzlich `offline_access` für Refresh | `skillpilot.read`, `skillpilot.write`; zusätzlich `offline_access` für Refresh |
@@ -443,7 +443,8 @@ enthält nur den bcrypt-kodierten Secret-Wert.
 
 1. Die [Installations- und Update-Anleitung](claude-personal-plugin-update-options.md)
    verwenden. Quelle: `https://github.com/enpasos/skillpilot-claude-marketplace`.
-2. Im eigenen Claude-Konto **SkillPilot Coach v1** installieren; installierte
+2. Im eigenen Claude-Konto **SkillPilot Coach** installieren (ein früher
+   installiertes **SkillPilot Coach v1** vorher entfernen); installierte
    Version mit der aktuellen SkillPilot-Anzeige vergleichen. Nur eine aktive
    Installation halten. Katalogsynchronisierung allein ist kein Paketupdate.
 3. Den enthaltenen SkillPilot-Connector verbinden und OAuth bestätigen.
@@ -456,7 +457,7 @@ enthält nur den bcrypt-kodierten Secret-Wert.
    Nachweis eines Paketupdates.
 
 Zusätzlicher Einstieg:
-[Custom Connector mit vorausgefülltem Namen und MCP-URL](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=SkillPilot%20Coach%20v1&connectorUrl=https%3A%2F%2Fmcp-claude-v1.skillpilot.com%2Fmcp).
+[Custom Connector mit vorausgefülltem Namen und MCP-URL](https://claude.ai/customize/connectors?modal=add-custom-connector&connectorName=SkillPilot&connectorUrl=https%3A%2F%2Fmcp-claude.skillpilot.com%2Fmcp).
 Der Nutzer bestätigt die Einrichtung; konkrete Kontoverfügbarkeit prüfen.
 **Der Link installiert weder das Plugin noch seine Skills.** Für den
 vollständigen Lerncoach bleibt die Paketinstallation erforderlich.

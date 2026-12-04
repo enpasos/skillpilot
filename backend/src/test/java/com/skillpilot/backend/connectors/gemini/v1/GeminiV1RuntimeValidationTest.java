@@ -42,7 +42,7 @@ class GeminiV1RuntimeValidationTest {
         properties.setPublicAuthServerMetadataUrl("https://gemini-test.example/.well-known/oauth-authorization-server");
         properties.setGatewayAudience(properties.getPublicMcpUrl());
         assertTrue(GeminiV1RuntimeValidation.inspect(properties, new MockEnvironment()).valid());
-        properties.setGatewayAudience("https://mcp-claude-v1.skillpilot.com/mcp");
+        properties.setGatewayAudience("https://mcp-claude.skillpilot.com/mcp");
         assertFalse(GeminiV1RuntimeValidation.inspect(properties, new MockEnvironment()).valid());
     }
 

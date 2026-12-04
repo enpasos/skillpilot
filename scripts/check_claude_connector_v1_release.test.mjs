@@ -16,7 +16,6 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   calculateCandidateContractSha256,
-  permanentEdgeTemplateErrors,
   validateClaudeDistributionClaimSafety,
   validateMcpAppCarousel,
   validateClaudeReleaseState,
@@ -49,7 +48,7 @@ test("retired Claude learner-binding and standalone-start surfaces stay absent",
   );
 
   const vhost = readFileSync(
-    resolve(repositoryRoot, "deploy/nginx/skillpilot-claude-connector-v1.conf"),
+    resolve(repositoryRoot, "deploy/nginx/skillpilot-claude-endpoint.conf"),
     "utf8",
   );
   assert.doesNotMatch(vhost, /location\s+(?:=|\^~)\s+\/connect\/?\s*\{/u);
@@ -173,8 +172,10 @@ test("Claude v1 dossier is a structurally valid pre-submission candidate", () =>
   assert.ok(gates.gates.some(
     ({ id }) => id === "hosted-claude-all-fourteen-tools-two-apps",
   ));
+  // Open again since 4 December 2026: the run of 28 November was made at the earlier
+  // endpoint, and the cutover touches what it proves.
   const web = gates.gates.find(({ id }) => id === "automated-coach-web-ui-e2e");
-  assert.equal(web.status, "pass");
+  assert.equal(web.status, "pending");
   assert.deepEqual(web.evidence, ["plugin:automated-coach-web-ui-e2e-final-candidate"]);
   assert.equal(
     gates.gates.some(({ id }) => (
@@ -509,45 +510,6 @@ test("lifecycle rejects a widened or missing Claude-v1-only unfreeze", () => {
 
 });
 
-test("the nginx templates of the permanent endpoint differ from the served ones by the host only", () => {
-  const servedHost = "mcp-claude-v1.skillpilot.com";
-  const permanentHost = "mcp-claude.skillpilot.com";
-  const pairs = [
-    ["deploy/nginx/skillpilot-claude-acme.conf", "deploy/nginx/skillpilot-claude-endpoint-acme.conf"],
-    ["deploy/nginx/skillpilot-claude-connector-v1.conf", "deploy/nginx/skillpilot-claude-endpoint.conf"],
-    ["deploy/nginx/skillpilot-claude-connector-v1-contained.conf",
-      "deploy/nginx/skillpilot-claude-endpoint-contained.conf"],
-  ].map(([served, permanent]) => ({
-    served,
-    permanent,
-    servedText: readFileSync(resolve(repositoryRoot, served), "utf8"),
-    permanentText: readFileSync(resolve(repositoryRoot, permanent), "utf8"),
-  }));
-  assert.deepEqual(permanentEdgeTemplateErrors({ servedHost, permanentHost, pairs }), []);
-  for (const { permanentText } of pairs) {
-    assert.ok(permanentText.includes(`server_name ${permanentHost};`));
-    assert.ok(!permanentText.includes(servedHost));
-  }
-
-  const widened = structuredClone(pairs);
-  widened[1].permanentText = widened[1].permanentText.replace(
-    "location / {\n        return 404;", "location / {\n        return 200;");
-  assert.notEqual(widened[1].permanentText, pairs[1].permanentText);
-  assert.deepEqual(permanentEdgeTemplateErrors({ servedHost, permanentHost, pairs: widened }), [
-    "deploy/nginx/skillpilot-claude-endpoint.conf must be deploy/nginx/skillpilot-claude-connector-v1.conf "
-      + "with the host mcp-claude.skillpilot.com and no other difference.",
-  ]);
-
-  const mixedHosts = structuredClone(pairs);
-  mixedHosts[1].permanentText = mixedHosts[1].permanentText.replace(
-    `proxy_set_header Host ${permanentHost};`, `proxy_set_header Host ${servedHost};`);
-  assert.equal(permanentEdgeTemplateErrors({ servedHost, permanentHost, pairs: mixedHosts }).length, 1);
-
-  // After the cutover the served host is the permanent one and nothing is compared.
-  assert.deepEqual(permanentEdgeTemplateErrors({
-    servedHost: permanentHost, permanentHost, pairs: widened }), []);
-});
-
 test("lifecycle keeps Claude on one endpoint and submits only the permanent one", () => {
   const current = {
     listing: readJson("ai/claude/connector-v1/directory-listing.json"),
@@ -586,12 +548,46 @@ test("lifecycle keeps Claude on one endpoint and submits only the permanent one"
   submittedBeforeCutover.listing.connector.serverUrl =
     realLifecycle.endpointPolicy.servedBeforeCutover;
   result = validateClaudeReleaseState(submittedBeforeCutover);
-  assert.ok(result.errors.some((message) => message.includes("permanent endpoint (cutoverState=done)")));
+  assert.ok(result.errors.some((message) => message.includes("observed cutover to the permanent endpoint (cutoverState=done)")));
 
   const stateContradictsListing = readyFixture();
   stateContradictsListing.lifecycle.endpointPolicy.cutoverState = "pending";
   result = validateClaudeReleaseState(stateContradictsListing);
   assert.ok(result.errors.some((message) => message.includes("cutover state must say which endpoint")));
+
+  // A repository that names the permanent endpoint has prepared the cutover and no more: a
+  // submission needs the recorded observation that production moved.
+  const submittedWhilePrepared = readyFixture();
+  submittedWhilePrepared.lifecycle.endpointPolicy.cutoverState = "prepared";
+  submittedWhilePrepared.lifecycle.endpointPolicy.cutoverObserved = null;
+  result = validateClaudeReleaseState(submittedWhilePrepared);
+  assert.ok(result.errors.some((message) => message.includes("observed cutover to the permanent endpoint (cutoverState=done)")));
+
+  for (const cutoverObserved of [
+    null,
+    { observedAt: "2026-12-03", observedBy: "product-owner", evidenceRef: "deployment log" },
+    { observedAt: "2026-12-05", observedBy: " ", evidenceRef: "deployment log" },
+    { observedAt: "2026-12-05", observedBy: "product-owner", evidenceRef: "" },
+    { observedAt: "5 December 2026", observedBy: "product-owner", evidenceRef: "deployment log" },
+  ]) {
+    const doneWithoutObservation = readyFixture();
+    doneWithoutObservation.lifecycle.endpointPolicy.cutoverObserved = cutoverObserved;
+    result = validateClaudeReleaseState(doneWithoutObservation);
+    assert.ok(result.errors.some((message) => message.includes("cutoverState=done needs cutoverObserved")),
+      JSON.stringify(cutoverObserved));
+  }
+
+  const preparedClaimsObservation = readyFixture();
+  preparedClaimsObservation.lifecycle.endpointPolicy.cutoverState = "prepared";
+  result = validateClaudeReleaseState(preparedClaimsObservation);
+  assert.ok(result.errors.some((message) => message.includes("every other state keeps cutoverObserved=null")));
+});
+
+test("the checked-in lifecycle records the cutover as prepared, not as done", () => {
+  const { endpointPolicy } = readJson("ai/claude/connector-v1/release/lifecycle.json");
+  assert.equal(endpointPolicy.cutoverState, "prepared",
+    "done is written only after the deployment of the cutover state was observed on production");
+  assert.equal(endpointPolicy.cutoverObserved, null);
 });
 
 test("lifecycle defines the candidate as the running commit without a submission freeze", () => {
@@ -669,6 +665,15 @@ test("candidate contract digest uses deterministic code-unit ordering", () => {
   );
 });
 
+// Fixture only: what a recorded observation of the cutover on production looks like.
+function observedCutover() {
+  return {
+    observedAt: "2026-12-05",
+    observedBy: "product-owner",
+    evidenceRef: "fixture: deployment of the cutover state observed on production",
+  };
+}
+
 function readyFixture() {
   const listing = readJson("ai/claude/connector-v1/directory-listing.json");
   const gates = readJson("ai/claude/connector-v1/release-gates.json");
@@ -679,6 +684,7 @@ function readyFixture() {
   lifecycle.directoryIdentity.slugApproved = true;
   // A listing is submitted only after the one-time cutover to the permanent endpoint.
   lifecycle.endpointPolicy.cutoverState = "done";
+  lifecycle.endpointPolicy.cutoverObserved = observedCutover();
   lifecycle.majorLines[0].endpoint = lifecycle.endpointPolicy.permanentEndpoint;
   listing.connector.serverUrl = lifecycle.endpointPolicy.permanentEndpoint;
   gates.submissionReady = true;

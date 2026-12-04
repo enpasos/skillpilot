@@ -11,6 +11,7 @@ import java.net.http.HttpClient;
 import java.net.http.HttpRequest;
 import java.net.http.HttpResponse;
 import java.time.Duration;
+import java.util.List;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
@@ -31,7 +32,9 @@ import org.springframework.test.context.TestPropertySource;
 })
 class ClaudeV1SecurityChainIntegrationTest {
 
-    private static final String CLAUDE_HOST = "mcp-claude-v1.skillpilot.com";
+    private static final String CLAUDE_HOST = "mcp-claude.skillpilot.com";
+    /** The host production served until the one-time cutover of December 2026. */
+    private static final String EARLIER_CLAUDE_HOST = "mcp-claude-v1.skillpilot.com";
 
     @LocalServerPort private int port;
     @Autowired private LearnerRepository learners;
@@ -75,6 +78,36 @@ class ClaudeV1SecurityChainIntegrationTest {
                 .build());
         assertEquals(403, foreignOrigin.statusCode());
         assertTrue(foreignOrigin.headers().firstValue("Cache-Control").orElse("").contains("no-store"));
+    }
+
+    /**
+     * Claude has one endpoint (AGENTS.md section 0.1, decision of 3 December 2026). The earlier
+     * host is no alias of it: nginx may still forward that host for a while, but every connector
+     * route answers 404 there, and the published identifiers name the permanent host only.
+     */
+    @Test
+    void theEarlierHostIsNoAliasOfThePermanentEndpoint() throws Exception {
+        for (String path : List.of(
+                ClaudeV1Contract.INTERNAL_MCP_PATH,
+                ClaudeV1Contract.INTERNAL_PROTECTED_RESOURCE_METADATA_PATH,
+                ClaudeV1Contract.INTERNAL_AUTH_SERVER_METADATA_PATH,
+                ClaudeV1Contract.INTERNAL_AUTHORIZE_PATH,
+                ClaudeV1Contract.INTERNAL_PRIVACY_PATH)) {
+            HttpResponse<String> response = send(HttpRequest.newBuilder(uri(path))
+                    .header("X-Forwarded-Host", EARLIER_CLAUDE_HOST)
+                    .header("X-Forwarded-Proto", "https")
+                    .GET()
+                    .build());
+            assertEquals(404, response.statusCode(), path);
+        }
+
+        for (String path : List.of(
+                ClaudeV1Contract.INTERNAL_PROTECTED_RESOURCE_METADATA_PATH,
+                ClaudeV1Contract.INTERNAL_AUTH_SERVER_METADATA_PATH)) {
+            String metadata = sendGet(path).body();
+            assertTrue(metadata.contains("\"https://" + CLAUDE_HOST), path);
+            assertFalse(metadata.contains(EARLIER_CLAUDE_HOST), path);
+        }
     }
 
     @Test

@@ -7,7 +7,8 @@
 > auf `pass`.
 
 Dieses Runbook regelt Support und Incident Response für den bestehenden
-Personal-Marketplace-Kandidaten `skillpilot-coach-v1` sowie dessen dedizierten Remote-Connector.
+Personal-Marketplace-Kandidaten `skillpilot-coach` (bis Version 1.1.16 als `skillpilot-coach-v1`
+veröffentlicht) sowie dessen dedizierten Remote-Connector.
 Es autorisiert weder eine Veröffentlichung noch eine Änderung der Produktionskonfiguration,
 einen Token- oder Sitzungswiderruf oder eine Ausweitung des getesteten Client-Vertrags.
 Der eingefrorene Vertrag für OpenAI Coach v1 bleibt unverändert.
@@ -62,11 +63,14 @@ die nicht authentifizierte MCP-Challenge.
 
 Während eines Backend-Rollouts akzeptiert die Publikationsprüfung die exakte unveränderliche
 eingecheckte Veröffentlichung, den ausdrücklich ausgewählten bereits veröffentlichten Build
-**1.1.12** oder die aktuell lokal mit dem deterministischen Build-Generator des Backends
+**1.1.16** oder die aktuell lokal mit dem deterministischen Build-Generator des Backends
 reproduzierte Veröffentlichung. Der historische Build wird gegen sein
 unveränderliches archiviertes Dossier, die protokollierte Publikationsbindung und das aufbewahrte Archiv verifiziert;
 sein erwarteter Index wird aus lokalen Release-Metadaten rekonstruiert. Die Vorbereitung von
-**1.1.13** setzt daher nicht voraus, dass dieser Nachfolger bereits ausgerollt ist.
+**1.2.0** setzt daher nicht voraus, dass dieser Nachfolger bereits ausgerollt ist.
+Die Connector-Prüfungen gehen an den Host, den das ausgelieferte Plugin nennt: an den früheren Host
+bei einer Version unter 1.2.0, an den einen Endpunkt ab 1.2.0. Eine Website und ein Connector
+unterschiedlicher Stände bestehen deshalb nie gemeinsam.
 Jeder Pfad verifiziert den gesamten Index und das gesamte Archiv; eine beliebige Remote-Version
 oder ein beliebiger Hash wird niemals akzeptiert. Temporäre Build-Ressourcen werden nach der
 Prüfung entfernt. Der gemeldete Kandidat benennt die tatsächlich ausgelieferte Veröffentlichung.
@@ -265,7 +269,7 @@ Installationsbeispiel bewusst inaktiv, bis der freigegebene Commit vorliegt.
 Der vor der Veröffentlichung erstellte Plan autorisiert niemals ein `execute`. Ersetzen Sie während eines tatsächlichen
 Vorfalls die installierten aktiven Claude-v1-Vhost-Bytes unter demselben Include-Pfad
 durch die geprüfte, rein abweisende Datei
-[`skillpilot-claude-connector-v1-contained.conf`](https://github.com/enpasos/skillpilot/blob/main/deploy/nginx/skillpilot-claude-connector-v1-contained.conf),
+[`skillpilot-claude-endpoint-contained.conf`](https://github.com/enpasos/skillpilot/blob/main/deploy/nginx/skillpilot-claude-endpoint-contained.conf),
 setzen Sie das Claude-v1-Backend-Flag auf `false`, starten Sie den gemeinsamen Dienst neu bis zur
 Betriebsbereitschaft, validieren Sie Nginx und laden Sie Nginx neu. Die `root` gehörende Eindämmungsdatei muss den
 Modus `0644` besitzen; Quell- und installierter SHA-256 müssen übereinstimmen. Eine frische TLS-Anfrage an
@@ -275,17 +279,24 @@ Antwort beweist, dass eine neue Verbindung die geladene rein abweisende Konfigur
 und nicht lediglich über einen alten Proxy-Worker auf ein deaktiviertes Backend traf.
 
 ```bash
-sha256sum deploy/nginx/skillpilot-claude-connector-v1-contained.conf
+sha256sum deploy/nginx/skillpilot-claude-endpoint-contained.conf
 sudo install -o root -g root -m 0644 \
-  deploy/nginx/skillpilot-claude-connector-v1-contained.conf \
-  /etc/nginx/skillpilot-claude-connector-v1.conf
-sudo sha256sum /etc/nginx/skillpilot-claude-connector-v1.conf
+  deploy/nginx/skillpilot-claude-endpoint-contained.conf \
+  /etc/nginx/skillpilot-claude-endpoint.conf
+sudo sha256sum /etc/nginx/skillpilot-claude-endpoint.conf
 sudo nginx -t
 sudo systemctl reload nginx
 curl --silent --show-error --proto '=https' --max-time 10 --dump-header - \
   --output /dev/null \
-  https://mcp-claude-v1.skillpilot.com/mcp
+  https://mcp-claude.skillpilot.com/mcp
 ```
+
+Solange nach der Umschaltung die beiden Nginx-Includes des früheren Hosts noch installiert sind
+(Release-Runbook, Abschnitt 11.2, Schritt 5), nennt dessen TLS-Vhost weiterhin den internen Pfad
+des Connectors, und das Widerrufswerkzeug lehnt mit `claude_v1_proxy_still_active` ab, obwohl der
+dauerhafte Host eingedämmt ist. Nehmen Sie vor `nginx -t` und dem Neuladen die Include-Zeile des
+früheren TLS-Vhosts (installiert aus der früheren Vorlage `skillpilot-claude-connector-v1.conf`)
+aus der übergeordneten Include-Liste und behalten Sie seine Datei für einen Rollback.
 
 Wiederholen Sie anschließend `plan` mit der Vorfallskennung `SPINC-...`. Erst danach darf der
 Security Owner diese vier frischen Zählerstände, den `targetSha256` dieses Plans sowie dessen
@@ -313,7 +324,7 @@ sudo /usr/local/libexec/skillpilot/claude_v1_revoke execute \
 Die Platzhalter halten dieses Beispiel bewusst nicht direkt ausführbar. `execute`
 erfordert sämtliche Werte, den exakten Tool-Hash, das ausdrücklich auf `false` gesetzte Claude-v1-Flag,
 einen unverändert laufenden Dienst sowie exakt den `root` gehörenden, rein abweisenden Nginx-Vhost
-unter `/etc/nginx/skillpilot-claude-connector-v1.conf`. Die Proxy-Prüfung bindet
+unter `/etc/nginx/skillpilot-claude-endpoint.conf`. Die Proxy-Prüfung bindet
 den SHA-256 dieser Datei, verifiziert, dass die auf der Festplatte geladene Konfiguration keinen
 Claude-v1-Upstream enthält, und verlangt den charakteristischen Header samt `404` aus einer frischen,
 anmeldedatenfreien Loopback-TLS-Anfrage. Das Werkzeug sperrt die sechs beteiligten Tabellen, noch bevor

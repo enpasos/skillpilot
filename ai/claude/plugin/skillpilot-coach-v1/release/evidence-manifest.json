@@ -1,11 +1,11 @@
 {
   "schemaVersion": 1,
   "lane": "CLAUDE_PUBLIC_PLUGIN_V1",
-  "pluginIdentity": "skillpilot-coach-v1",
-  "pluginVersion": "1.1.16",
-  "candidateContractSha256": "8a0d3695ca183be0dccd590cb0f68a46288d6a5ff590c9ed8c6f730df6eec981",
-  "candidateRevision": "4f8878a5758e4628fe62c352e95ea30973f765b7",
-  "policy": "Store only non-secret evidence references and SHA-256 digests. The records of the package checks (gates plugin-package-structural-check, anthropic-plugin-cli-validation, reproducible-plugin-archive and public-github-source-sanitization) and the submission and publication records bind to this exact candidate digest and revision. Every other record names the candidate digest and revision it was made with, and a service test also the production build in its external reference; it stays valid for later candidates until a change touches what it proves, and a new run of it is a regression check (Product Owner, 28 November 2026; this replaces the rule that no earlier approval transfers). The immutable prior dossiers through 1.1.15 remain under release/history. Plugin submission and publication remain fail-closed until the required records are approved.",
+  "pluginIdentity": "skillpilot-coach",
+  "pluginVersion": "1.2.0",
+  "candidateContractSha256": "9ae90c58f9726fdc3a4e0118be7b274ac73d797d102c55254cd69b252640359c",
+  "candidateRevision": "cc5c3c546377e620d018cca56b5bb5f6249fcc46",
+  "policy": "Store only non-secret evidence references and SHA-256 digests. The records of the package checks (gates plugin-package-structural-check, anthropic-plugin-cli-validation, reproducible-plugin-archive and public-github-source-sanitization) and the submission and publication records bind to this exact candidate digest and revision. Every other record names the candidate digest and revision it was made with, and a service test also the production build in its external reference; it stays valid for later candidates until a change touches what it proves, and a new run of it is a regression check (Product Owner, 28 November 2026; this replaces the rule that no earlier approval transfers). The immutable prior dossiers through 1.1.16 remain under release/history. Plugin submission and publication remain fail-closed until the required records are approved.",
   "entries": [
     {
       "id": "plugin-package-structural-final-candidate",
@@ -16,7 +16,7 @@
         "plugin-package-structural-check"
       ],
       "lifecycleStates": [],
-      "candidateContractSha256": "8a0d3695ca183be0dccd590cb0f68a46288d6a5ff590c9ed8c6f730df6eec981",
+      "candidateContractSha256": "9ae90c58f9726fdc3a4e0118be7b274ac73d797d102c55254cd69b252640359c",
       "candidateRevision": null,
       "externalEvidenceId": null,
       "sha256": null,
@@ -32,7 +32,7 @@
         "anthropic-plugin-cli-validation"
       ],
       "lifecycleStates": [],
-      "candidateContractSha256": "8a0d3695ca183be0dccd590cb0f68a46288d6a5ff590c9ed8c6f730df6eec981",
+      "candidateContractSha256": "9ae90c58f9726fdc3a4e0118be7b274ac73d797d102c55254cd69b252640359c",
       "candidateRevision": null,
       "externalEvidenceId": null,
       "sha256": null,
@@ -48,7 +48,7 @@
         "reproducible-plugin-archive"
       ],
       "lifecycleStates": [],
-      "candidateContractSha256": "8a0d3695ca183be0dccd590cb0f68a46288d6a5ff590c9ed8c6f730df6eec981",
+      "candidateContractSha256": "9ae90c58f9726fdc3a4e0118be7b274ac73d797d102c55254cd69b252640359c",
       "candidateRevision": null,
       "externalEvidenceId": null,
       "sha256": null,
@@ -74,18 +74,18 @@
     {
       "id": "automated-coach-web-ui-e2e-final-candidate",
       "kind": "automated-web-ui-acceptance-record",
-      "status": "approved",
+      "status": "reference_required",
       "description": "Sanitized report reference for a complete passed automated run against the coach through Claude's web interface with a plugin candidate installed (the record names which), in which the coach used the backend on its own (Product Owner requirement of 2026-11-27, executable with Claude Opus 5.5, local run sufficient). A headless run of scripts/claude_plugin_e2e.mjs against a local backend does not satisfy this record.",
       "gateIds": [
         "automated-coach-web-ui-e2e"
       ],
       "lifecycleStates": [],
-      "candidateContractSha256": "2cf3a3da519747ae7e22344287c4f9f09c08209dd7c843b8fdb34bf49aa2167c",
-      "candidateRevision": "d59574f848ccd4c326b584d72938294f7680c54d",
-      "externalEvidenceId": "local-report:tmp/claude-coach-web-e2e/runs/2026-11-28T04-13-07.053Z/report.json (kept outside the repository; run 2026-11-28T04-13-07.053Z passed, 6 of 6 scenarios, no test learner left; harness commit 132c40057aa4b43a90ed19b3583231783820eed8 with a clean working tree, plugin package equal to this candidate; production build 0b408aace317-2026-11-28T03:59:48.326Z throughout)",
-      "sha256": "6e95903eec13d4f6e25c5eece27a4694f173a927daf0e19ed52e057e7f928704",
-      "approvedBy": "product-owner",
-      "approvedAt": "2026-11-28"
+      "candidateContractSha256": "9ae90c58f9726fdc3a4e0118be7b274ac73d797d102c55254cd69b252640359c",
+      "candidateRevision": null,
+      "externalEvidenceId": null,
+      "sha256": null,
+      "approvedBy": null,
+      "approvedAt": null
     },
     {
       "id": "paid-web-chat-real-client-final-candidate",
@@ -208,7 +208,7 @@
         "public-github-source-sanitization"
       ],
       "lifecycleStates": [],
-      "candidateContractSha256": "8a0d3695ca183be0dccd590cb0f68a46288d6a5ff590c9ed8c6f730df6eec981",
+      "candidateContractSha256": "9ae90c58f9726fdc3a4e0118be7b274ac73d797d102c55254cd69b252640359c",
       "candidateRevision": null,
       "externalEvidenceId": null,
       "sha256": null,
@@ -240,7 +240,7 @@
       "lifecycleStates": [
         "SUBMITTED"
       ],
-      "candidateContractSha256": "8a0d3695ca183be0dccd590cb0f68a46288d6a5ff590c9ed8c6f730df6eec981",
+      "candidateContractSha256": "9ae90c58f9726fdc3a4e0118be7b274ac73d797d102c55254cd69b252640359c",
       "candidateRevision": null,
       "externalEvidenceId": null,
       "sha256": null,
@@ -256,7 +256,7 @@
       "lifecycleStates": [
         "PUBLISHED"
       ],
-      "candidateContractSha256": "8a0d3695ca183be0dccd590cb0f68a46288d6a5ff590c9ed8c6f730df6eec981",
+      "candidateContractSha256": "9ae90c58f9726fdc3a4e0118be7b274ac73d797d102c55254cd69b252640359c",
       "candidateRevision": null,
       "externalEvidenceId": null,
       "sha256": null,

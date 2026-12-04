@@ -226,6 +226,8 @@ val generateClaudePluginPublication = tasks.register<Exec>("generateClaudePlugin
         "../scripts/check_claude_plugin_v1_release.mjs"
     )
     outputs.dir(claudePublicationResources)
+    // The generator itself removes an output left by a build of the plugin's earlier name,
+    // after it has checked the path; nothing is deleted here.
     commandLine("node", "scripts/generate_claude_plugin_publication.mjs", claudePublicationResources.get().asFile.absolutePath)
 }
 

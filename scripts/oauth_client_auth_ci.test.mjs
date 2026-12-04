@@ -98,7 +98,7 @@ test('Claude revocation checkout contains its safety dependencies without curric
     '.github/actions/ubuntu-apt/apt.conf',
     '.github/actions/ubuntu-apt/render-ubuntu-sources.sh',
     '.github/actions/ubuntu-apt/order-ubuntu-mirrors.sh',
-    'deploy/nginx/skillpilot-claude-connector-v1-contained.conf',
+    'deploy/nginx/skillpilot-claude-endpoint-contained.conf',
   ]) {
     assert.ok(directories.some(directory => file.startsWith(`${directory}/`)), `Checkout excludes ${file}`)
     assert.ok(existsSync(new URL(`../${file}`, import.meta.url)), `Missing safety dependency ${file}`)

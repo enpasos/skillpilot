@@ -34,7 +34,7 @@ const copy = (version?: string) => ({
     back: 'Zurück zur Startseite',
     title: 'SkillPilot-Plugins',
     subtitle: 'SkillPilot in Claude, ChatGPT Desktop oder im kontrollierten Gemini-Betatest einrichten und aktuell halten.',
-    cardTitle: 'SkillPilot Coach v1',
+    cardTitle: 'SkillPilot Coach',
     betaNotice: version ? 'Claude-Beta ' + version : 'Claude-Beta',
     betaDescription: CLAUDE_MARKETPLACE_INSTALLATION_ENABLED
       ? 'Empfohlen: Installation über unseren Marketplace. Falls das nicht klappt, lade die Plugin-Datei herunter und in Claude hoch.'
@@ -54,8 +54,8 @@ const copy = (version?: string) => ({
       'Öffne in Claude „Einstellungen“ → „Plugins“ → „Hinzufügen“ oben rechts → „Marketplace hinzufügen“ → „Aus einem Repository hinzufügen“.',
       'Füge die unten stehende Repository-Adresse ein. Lass „Automatisch synchronisieren“ eingeschaltet und wähle „Synchronisieren“.',
       version
-        ? 'Öffne „Entdecken“ und suche „SkillPilot Coach v1“ aus der Quelle „skillpilot-claude-marketplace“. Prüfe vor „Hinzufügen“, dass Version ' + version + ' angeboten wird. Ist die angebotene Version älter, nutze die Datei-Alternative unten.'
-        : 'Öffne „Entdecken“ und suche „SkillPilot Coach v1“ aus der Quelle „skillpilot-claude-marketplace“. Warte vor „Hinzufügen“ auf die aktuelle Versionsangabe dieser Seite und vergleiche sie mit der angebotenen Version.',
+        ? 'Öffne „Entdecken“ und suche „SkillPilot Coach“ aus der Quelle „skillpilot-claude-marketplace“. Prüfe vor „Hinzufügen“, dass Version ' + version + ' angeboten wird. Findest du dort nur „SkillPilot Coach v1“ oder eine ältere Version, nutze die Datei-Alternative unten.'
+        : 'Öffne „Entdecken“ und suche „SkillPilot Coach“ aus der Quelle „skillpilot-claude-marketplace“. Warte vor „Hinzufügen“ auf die aktuelle Versionsangabe dieser Seite und vergleiche sie mit der angebotenen Version.',
     ],
     marketplaceAlreadyAdded: '„Dieser Marketplace wurde bereits hinzugefügt“? Nicht erneut hinzufügen, sondern oben zu „Aktualisieren“ wechseln.',
     marketplaceMigration: 'Wechsel vom Datei-Upload? Prüfe zuerst, ob der Marketplace die hier genannte Version anbietet. Entferne dann nur die ältere SkillPilot-Dateiinstallation unter „Deine Plugins“, bevor du das Marketplace-Plugin hinzufügst. Ist deine Version bereits aktuell, ist kein Wechsel nötig.',
@@ -63,7 +63,9 @@ const copy = (version?: string) => ({
     marketplaceUpdateActions: [
       'Öffne „Hinzufügen“ oben rechts → „Marketplaces verwalten“.',
       'Wähle bei „skillpilot-claude-marketplace“ das Menü „⋮“ → „Nach Updates suchen“.',
-      'Prüfe danach die angebotene Version und zusätzlich unter „Deine Plugins“ die installierte Version. Bleibt diese älter, nutze die Plugin-Datei unten.',
+      version
+        ? 'Prüfe danach die angebotene Version und zusätzlich unter „Deine Plugins“ die installierte Version. Bleibt diese älter, nutze die Plugin-Datei unten. Ein installiertes „SkillPilot Coach v1“ wird dabei nicht aktualisiert: Entferne es und füge „SkillPilot Coach“ neu hinzu.'
+        : 'Prüfe danach die angebotene Version und zusätzlich unter „Deine Plugins“ die installierte Version. Entferne keine bestehende Installation, solange diese Seite keine aktuelle Version anzeigt.',
     ],
     uploadUpdateHint: 'Bisher per Datei installiert? Verwende die Datei-Alternative unten. Eine Marketplace-Synchronisierung bestätigt kein Update deiner Dateiinstallation.',
     repositoryLabel: 'Marketplace-Adresse',
@@ -82,7 +84,9 @@ const copy = (version?: string) => ({
     stepOpenBody: 'Erst nach dem Download:',
     stepOpenActions: [
       'Öffne in Claude „Deine Plugins“. Ist die hier angezeigte Version bereits installiert, musst du nichts entfernen oder neu hochladen.',
-      'Für den Wechsel auf die aktuelle Datei entferne nur eine ältere SkillPilot-Coach-Installation über deren „⋮“-Menü → „Entfernen“. Andere Plugins und Konnektoren bleiben unverändert.',
+      version
+        ? 'Für den Wechsel auf die aktuelle Datei entferne nur eine ältere SkillPilot-Coach-Installation, auch „SkillPilot Coach v1“, über deren „⋮“-Menü → „Entfernen“. Andere Plugins und Konnektoren bleiben unverändert.'
+        : 'Entferne keine bestehende Installation, solange diese Seite keine aktuelle Plugin-Datei anbietet.',
     ],
     stepOpenCheck: 'Nicht den gesamten Marketplace entfernen. Bei einer Neuinstallation entfällt dieser Schritt.',
     stepInstallTitle: 'Plugin-Datei hochladen',
@@ -94,7 +98,7 @@ const copy = (version?: string) => ({
     finishTitle: CLAUDE_MARKETPLACE_INSTALLATION_ENABLED ? 'Für beide Wege: prüfen und starten' : 'Prüfen und starten',
     versionTitle: 'Installierte Version prüfen',
     versionBody: version
-      ? 'Unter „Deine Plugins“ muss „SkillPilot Coach v1“ genau einmal installiert, aktiviert und in Version ' + version + ' angezeigt sein.'
+      ? 'Unter „Deine Plugins“ muss „SkillPilot Coach“ genau einmal installiert, aktiviert und in Version ' + version + ' angezeigt sein. „SkillPilot Coach v1“ darf dort nicht mehr stehen.'
       : 'Warte auf die aktuelle Versionsangabe dieser Seite, bevor du die installierte Version vergleichst.',
     stepConnectorTitle: 'SkillPilot-Konnektor verbinden',
     stepConnectorBody: 'Öffne im installierten Plugin „Konnektoren“ → „skillpilot“.',
@@ -144,12 +148,14 @@ const copy = (version?: string) => ({
       ? 'Lade Version ' + version + ' herunter, bevor du eine alte Installation entfernst. Der Download allein installiert das Plugin nicht.'
       : 'Die aktuelle Datei steht nach erfolgreichem Laden der Versionsangabe bereit.',
     versionCheckLimit: 'SkillPilot kann die in deinem Claude-Konto installierte Version nicht automatisch auslesen.',
+    renameTitle: 'Neuer Name: SkillPilot Coach',
+    renameBody: 'Das Plugin heißt jetzt „SkillPilot Coach“. Claude behandelt es als neues Plugin und aktualisiert ein installiertes „SkillPilot Coach v1“ nicht; dieses ältere Plugin erreicht SkillPilot nicht mehr. Entferne „SkillPilot Coach v1“ unter „Deine Plugins“, installiere „SkillPilot Coach“ und verbinde den enthaltenen SkillPilot-Konnektor einmal neu. Dein Lernfortschritt bleibt erhalten.',
   },
   en: {
     back: 'Back to the home page',
     title: 'SkillPilot plugins',
     subtitle: 'Set up SkillPilot in Claude, ChatGPT Desktop or the controlled Gemini beta and keep it current.',
-    cardTitle: 'SkillPilot Coach v1',
+    cardTitle: 'SkillPilot Coach',
     betaNotice: version ? 'Claude beta ' + version : 'Claude beta',
     betaDescription: CLAUDE_MARKETPLACE_INSTALLATION_ENABLED
       ? 'Recommended: install through our marketplace. If that does not work, download the plugin file and upload it to Claude.'
@@ -169,8 +175,8 @@ const copy = (version?: string) => ({
       'In Claude, open Settings → Plugins → the Add dropdown at the top right → Add marketplace → Add from a repository.',
       'Paste the repository address below. Leave Automatically sync enabled and select Sync.',
       version
-        ? 'Open Discover and find SkillPilot Coach v1 from skillpilot-claude-marketplace. Before selecting Add, check that it offers version ' + version + '. If the offered version is older, use the file alternative below.'
-        : 'Open Discover and find SkillPilot Coach v1 from skillpilot-claude-marketplace. Before selecting Add, wait for this page’s current version information and compare it with the offered version.',
+        ? 'Open Discover and find SkillPilot Coach from skillpilot-claude-marketplace. Before selecting Add, check that it offers version ' + version + '. If you find only SkillPilot Coach v1 or an older version there, use the file alternative below.'
+        : 'Open Discover and find SkillPilot Coach from skillpilot-claude-marketplace. Before selecting Add, wait for this page’s current version information and compare it with the offered version.',
     ],
     marketplaceAlreadyAdded: 'Marketplace already added? Do not add it again; switch to Update above.',
     marketplaceMigration: 'Switching from file upload? First check that the marketplace offers the version shown here. Then remove only the older SkillPilot file installation under Your plugins before adding the marketplace plugin. If your installed version is already current, there is no need to switch.',
@@ -178,7 +184,9 @@ const copy = (version?: string) => ({
     marketplaceUpdateActions: [
       'Open Add at the top right → Manage marketplaces.',
       'Next to skillpilot-claude-marketplace, open ⋮ → Check for updates.',
-      'Then check the offered version and, separately, the installed version under Your plugins. If it is still older, use the plugin file below.',
+      version
+        ? 'Then check the offered version and, separately, the installed version under Your plugins. If it is still older, use the plugin file below. An installed SkillPilot Coach v1 is not updated this way: remove it and add SkillPilot Coach.'
+        : 'Then check the offered version and, separately, the installed version under Your plugins. Do not remove an existing installation while this page shows no current version.',
     ],
     uploadUpdateHint: 'Previously installed by file upload? Use the file alternative below. A marketplace sync does not confirm an update to your uploaded installation.',
     repositoryLabel: 'Marketplace address',
@@ -197,7 +205,9 @@ const copy = (version?: string) => ({
     stepOpenBody: 'Only after downloading the file:',
     stepOpenActions: [
       'Open Your plugins in Claude. If the version shown here is already installed, there is no need to remove it or upload again.',
-      'To switch to the current file, remove only an older SkillPilot Coach installation using its ⋮ menu → Remove. Leave other plugins and connectors unchanged.',
+      version
+        ? 'To switch to the current file, remove only an older SkillPilot Coach installation, including SkillPilot Coach v1, using its ⋮ menu → Remove. Leave other plugins and connectors unchanged.'
+        : 'Do not remove an existing installation while this page offers no current plugin file.',
     ],
     stepOpenCheck: 'Do not remove the entire marketplace. Skip this step for a new installation.',
     stepInstallTitle: 'Upload the plugin file',
@@ -209,7 +219,7 @@ const copy = (version?: string) => ({
     finishTitle: CLAUDE_MARKETPLACE_INSTALLATION_ENABLED ? 'For both routes: check and start' : 'Check and start',
     versionTitle: 'Check the installed version',
     versionBody: version
-      ? 'Under Your plugins, SkillPilot Coach v1 must appear exactly once, installed, enabled and showing version ' + version + '.'
+      ? 'Under Your plugins, SkillPilot Coach must appear exactly once, installed, enabled and showing version ' + version + '. SkillPilot Coach v1 must no longer be listed there.'
       : 'Wait for this page’s current version information before comparing the installed version.',
     stepConnectorTitle: 'Connect the SkillPilot connector',
     stepConnectorBody: 'In the installed plugin, open Connectors → skillpilot.',
@@ -259,6 +269,8 @@ const copy = (version?: string) => ({
       ? 'Download version ' + version + ' before removing an older installation. Downloading alone does not install the plugin.'
       : 'The current file becomes available once the version information has loaded successfully.',
     versionCheckLimit: 'SkillPilot cannot automatically read the version installed in your Claude account.',
+    renameTitle: 'New name: SkillPilot Coach',
+    renameBody: 'The plugin is now called SkillPilot Coach. Claude treats it as a new plugin and does not update an installed SkillPilot Coach v1; that earlier plugin no longer reaches SkillPilot. Remove SkillPilot Coach v1 under Your plugins, install SkillPilot Coach and connect its bundled SkillPilot connector once. Your learning progress stays.',
   },
 } as const)
 
@@ -365,7 +377,7 @@ const PublicationCard: React.FC<PublicationCardProps> = ({
   const plugin = publication?.plugins[0]
   const text = copy(plugin?.version)[language]
   const requirements = plugin?.requirements ?? CLAUDE_PLUGIN_BETA_REQUIREMENTS
-  const cardId = plugin?.id ?? 'skillpilot-coach-v1'
+  const cardId = plugin?.id ?? 'skillpilot-coach'
   const supportHref = `mailto:${plugin?.supportEmail ?? 'support@skillpilot.com'}`
   const copyRepository = async () => {
     try {
@@ -415,6 +427,13 @@ const PublicationCard: React.FC<PublicationCardProps> = ({
           <p className="mt-2 text-sm leading-relaxed text-text-secondary">{text.updateBody}</p>
           <p className="mt-2 text-sm leading-relaxed text-text-secondary">{text.versionCheckLimit}</p>
         </aside>
+
+        {plugin && (
+          <aside data-testid="claude-plugin-rename-notice" className="rounded-2xl border border-amber-300 bg-amber-50 p-5 dark:border-amber-700 dark:bg-amber-950/30">
+            <h3 className="font-semibold text-slate-900 dark:text-white">{text.renameTitle}</h3>
+            <p className="mt-2 text-sm leading-relaxed text-slate-800 dark:text-slate-200">{text.renameBody}</p>
+          </aside>
+        )}
 
         {!publication && !loadError && (
           <div className="mt-4 flex items-center gap-3 rounded-xl border border-border-color bg-white/70 p-4 text-sm text-text-secondary dark:bg-slate-900/50" data-testid="claude-plugin-publication-status" role="status">

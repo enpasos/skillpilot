@@ -12,8 +12,8 @@
 | Field | Value |
 | --- | --- |
 | Drill status | `pending` |
-| Candidate version | `1.1.16` |
-| Candidate SHA-256 | `94e870d362e2e4c003b323a56c15d19e08a7b3aa13b316cd628279ac98d47779` |
+| Candidate version | `1.2.0` |
+| Candidate SHA-256 | `01dda76db9e6fa64a1e95154208321febb6869ef5c86d9a1a94721ee33a64f2f` |
 | Source commit (40 characters) | `UNASSIGNED - BLOCKING` |
 | Remote marketplace revision (40 characters) | `NOT YET AVAILABLE - PREPUBLICATION`; replace in later activation evidence |
 | Marketplace tree SHA-256 | `UNASSIGNED - BLOCKING` |
@@ -84,7 +84,7 @@ check. The personal-marketplace beta has no proactive per-operation monitor,
 real-time detection promise or SLA. This template neither satisfies nor
 duplicates the separate exact-client acceptance gate.
 
-The 1.1.16 exact-client gate remains `pending` until a fresh Marketplace or
+The 1.2.0 exact-client gate remains `pending` until a fresh Marketplace or
 explicit exact-candidate install on the controlled Web and Android Voice
 clients independently completes the daily-plan, automatic-resume and
 orientation scenarios. No earlier package or evidence satisfies this gate.

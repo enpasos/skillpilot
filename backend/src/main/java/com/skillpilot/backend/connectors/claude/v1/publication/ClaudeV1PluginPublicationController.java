@@ -52,7 +52,13 @@ public final class ClaudeV1PluginPublicationController {
             .immutable();
     private static final int MAXIMUM_INDEX_BYTES = 1024 * 1024;
     private static final int MAXIMUM_PLUGIN_BYTES = 50 * 1024 * 1024;
-    private static final String EXPECTED_PLUGIN_ID = "skillpilot-coach-v1";
+    /** The published name since 1.2.0; the earlier name skillpilot-coach-v1 is never served. */
+    private static final String EXPECTED_PLUGIN_ID = "skillpilot-coach";
+    /**
+     * The first version published under that name. A lower version under it would be a release
+     * of the earlier name with a new label, which names the endpoint served before the cutover.
+     */
+    private static final int[] FIRST_VERSION_OF_PLUGIN_ID = {1, 2, 0};
     private static final String EXPECTED_STATUS = "beta";
     private static final String EXPECTED_PLAN = "claude-pro";
     private static final String EXPECTED_INSTALL_SURFACE = "claude-web";
@@ -217,6 +223,7 @@ public final class ClaudeV1PluginPublicationController {
                 || !EXPECTED_PLUGIN_ID.equals(entry.id())
                 || !isNonBlank(entry.name())
                 || !matches(VERSION_PATTERN, entry.version())
+                || !isVersionOfExpectedPluginId(entry.version())
                 || !EXPECTED_STATUS.equals(entry.status())
                 || !isSafeFilename(entry.filename())
                 || !entry.filename().equals(entry.id() + "-" + entry.version() + ".plugin")
@@ -231,6 +238,21 @@ public final class ClaudeV1PluginPublicationController {
                 || !matches(SUPPORT_EMAIL_PATTERN, entry.supportEmail())
                 || !validRequirements(entry.requirements())) {
             throw new IllegalStateException("Invalid plugin entry in publication index.");
+        }
+    }
+
+    private static boolean isVersionOfExpectedPluginId(String version) {
+        String[] core = version.split("-", 2)[0].split("\\.");
+        try {
+            for (int index = 0; index < FIRST_VERSION_OF_PLUGIN_ID.length; index++) {
+                int part = Integer.parseInt(core[index]);
+                if (part != FIRST_VERSION_OF_PLUGIN_ID[index]) {
+                    return part > FIRST_VERSION_OF_PLUGIN_ID[index];
+                }
+            }
+            return true;
+        } catch (NumberFormatException exception) {
+            return false;
         }
     }
 

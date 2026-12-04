@@ -1,12 +1,88 @@
 # SkillPilot Claude personal marketplace release
 
-This runbook governs the repository-backed personal marketplace for
-`skillpilot-coach-v1`. It distributes one exact Claude plugin candidate; the
-marketplace mechanism itself does not alter that candidate. It is not an
-Anthropic-curated or Anthropic-verified listing. Version 1.1.16 is published in
-the personal Marketplace. Claude Code installation and the manual update from
-1.1.15 have been verified. Acceptance in a learner’s Claude Web session remains
-open; Android chat is deferred.
+This runbook governs the repository-backed personal marketplace for the
+SkillPilot Coach plugin: `skillpilot-coach-v1` up to version 1.1.16 and
+`skillpilot-coach` from version 1.2.0 on. It distributes one exact Claude
+plugin candidate; the marketplace mechanism itself does not alter that
+candidate. It is not an Anthropic-curated or Anthropic-verified listing.
+Version 1.1.16 is published in the personal Marketplace. Claude Code
+installation and the manual update from 1.1.15 have been verified. Acceptance
+in a learner’s Claude Web session remains open; Android chat is deferred.
+Version 1.2.0 is prepared locally and unpublished.
+
+## 1.2.0 new name and the one endpoint (local, unpublished)
+
+On 3 December 2026 the Product Owner decided that Claude has one endpoint,
+`https://mcp-claude.skillpilot.com/mcp`, reached by one cutover before the
+submission, and that the plugin follows with the version-neutral identity
+`skillpilot-coach` ("SkillPilot Coach"). On 4 December 2026 he authorized the
+local preparation of version 1.2.0, which carries both. Nothing has been
+published, submitted or deployed.
+
+Version 1.2.0 changes three things and no coaching rule: the plugin name in
+`plugin.json`, the skill folder (`skills/skillpilot-coach`) and the connector
+address in `.mcp.json`. The source folder keeps its path
+`ai/claude/plugin/skillpilot-coach-v1/`. The package `README.md` and
+`SETUP.md` say what a learner does. Claude treats the renamed plugin as a new
+one and does not update an installed `skillpilot-coach-v1` to it. A learner
+removes the earlier plugin, installs SkillPilot Coach and connects its
+connector once. Learning progress stays, because it belongs to the SkillPilot
+ID and not to the connection. The earlier address is no alias: from the
+cutover deployment on it answers 404, and packages up to 1.1.16 stop working.
+
+The seven installable files build a 51,740-byte archive with SHA-256
+`01dda76db9e6fa64a1e95154208321febb6869ef5c86d9a1a94721ee33a64f2f`; two
+independent builds were byte-identical. The plugin candidate digest is
+`9ae90c58f9726fdc3a4e0118be7b274ac73d797d102c55254cd69b252640359c` over base
+revision `cc5c3c546377e620d018cca56b5bb5f6249fcc46`. The 1.1.16 dossier is
+retained unchanged under `release/history/1.1.16/`. Its 50,819-byte archive
+was added unchanged to the retained download history; it is byte-identical to
+the download production served on 3 December 2026.
+
+A version decides its name. The release tools read a version before 1.2.0 as
+`skillpilot-coach-v1` with the earlier address and display name, and a
+version from 1.2.0 on as `skillpilot-coach` (`claudePluginIdOfVersion` in
+`scripts/claude_direct_install_beta_release.mjs`). No history file changes.
+The backend build generates the download it serves and ships only archives of
+the current name; the 17 archives of the earlier name stay in the repository
+as history and are never served. The website guide refuses a publication
+index of the earlier name. Once it offers the current file, it tells learners
+to remove SkillPilot Coach v1 and install SkillPilot Coach; while it offers no
+file, it asks them to remove nothing.
+
+The Marketplace export stays pinned to the published 1.1.16:
+`node scripts/claude_marketplace_release.mjs check` reports
+`MARKETPLACE_EXPORT_PENDING version=1.2.0`. Once the 1.2.0 source is on
+`main`, a separate change pins the source revision, the source tree digest,
+the version and the archive bytes, and gives the template entry its new
+`name`, `displayName` and `source`. The Marketplace pull request then adds
+`plugins/skillpilot-coach` and deletes `plugins/skillpilot-coach-v1`. The pin,
+the publication and the submission each need the Product Owner's instruction.
+
+The procedures further down this page were written for the earlier name and
+fit the pinned 1.1.16. The change that pins 1.2.0 rewrites them for the new
+one: the strict validation runs on
+`tmp/claude-marketplace/skillpilot-claude-marketplace/plugins/skillpilot-coach`,
+and the acceptance on a clean account expects exactly one **SkillPilot
+Coach** entry and no **SkillPilot Coach v1**. The dated records of earlier
+releases stay as they are.
+
+One gap follows from the order. The backend build generates the website
+download, so the website offers 1.2.0 from the cutover deployment on. The
+Marketplace keeps offering 1.1.16, which names the earlier address, until
+1.2.0 is published there. For that time the website guide shows the plugin
+file as the one installation route (`CLAUDE_MARKETPLACE_INSTALLATION_ENABLED`
+is `false`, bound to `marketplaceUiSwitchAllowed` of this candidate's lane):
+the Marketplace guide approval covered the plugin of the earlier name and does
+not pass to the new one. The Marketplace route returns with the publication
+of 1.2.0 and its own guide decision. Publish to the Marketplace soon after
+the cutover.
+
+All 14 required gates of the plugin dossier are pending. The automated coach
+test through Claude's web interface passed with 1.1.15 and carried over to
+1.1.16. It is open again (Product Owner, 4 December 2026), because it ran at
+the earlier address with the plugin's earlier name. It is run again after the
+cutover with 1.2.0 installed.
 
 ## 1.1.16 written-test exams and the learner's language
 
@@ -1220,11 +1296,12 @@ bound in the marketplace lane.
 ## Corrected contract
 
 - Marketplace name: `skillpilot-marketplace`
-- Stable technical plugin name: `skillpilot-coach-v1`
+- Technical plugin name: `skillpilot-coach-v1` up to version 1.1.16,
+  `skillpilot-coach` from version 1.2.0 on
 - Published personal Marketplace version: `1.1.16`
-- Plugin source: `./plugins/skillpilot-coach-v1`
-- Version authority:
-  `plugins/skillpilot-coach-v1/.claude-plugin/plugin.json` only
+- Plugin source: `./plugins/skillpilot-coach-v1` for the published 1.1.16,
+  `./plugins/skillpilot-coach` from version 1.2.0 on
+- Version authority: `.claude-plugin/plugin.json` of that plugin folder only
 - Current candidate SHA-256: the exact binding in
   `ai/claude/plugin/skillpilot-coach-v1/release/direct-install-beta.json`;
   earlier published bindings remain in their archived release dossiers.

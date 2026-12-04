@@ -134,7 +134,7 @@ class OpenAiDeNativeOAuthFlowIntegrationTest {
     @Test void nativeRequiresS256AndResourceBeforeConsent() throws Exception {
         assertThat(authorize(CALLBACK, "plain", RESOURCE, NATIVE).statusCode()).isEqualTo(400);
         assertThat(authorize(CALLBACK, "S256", RESOURCE + "/", NATIVE).statusCode()).isEqualTo(400);
-        assertThat(authorize(CALLBACK, "S256", "https://mcp-claude-v1.skillpilot.com/mcp", NATIVE).statusCode()).isEqualTo(400);
+        assertThat(authorize(CALLBACK, "S256", "https://mcp-claude.skillpilot.com/mcp", NATIVE).statusCode()).isEqualTo(400);
         assertThat(authorize(CALLBACK, "S256", "https://mcp-coach-v1.skillpilot.com/mcp", NATIVE).statusCode()).isEqualTo(400);
     }
 
