@@ -8,7 +8,7 @@
 > Source of truth: `curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json`
 > Source of truth: `curricula/DE/Gymnasium/quality/goal-visualization-review`
 
-Generated: 2026-12-03T07:41:05.572Z
+Generated: 2026-12-03T17:18:41.019Z
 
 Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 
@@ -30,18 +30,18 @@ Scope: canonical `DE Gymnasium Mathematik`, atomic goal visualizations.
 | Offene Provider-Quota-Ziele | 0 |
 | Provider-Quota-blockierte Ledger | 2 |
 | Regulaere unvisualisierte Ziele ohne Deferred-Status | 0 |
-| Verlinkt ohne akzeptierende Ledger-Entscheidung oder aktuelle AI-QA | 0 |
-| Verlinkt mit aktueller hashgebundener AI-QA, ohne akzeptierende Ledger-Entscheidung | 64 |
+| Verlinkt ohne akzeptierende Ledger-Entscheidung oder aktuelle AI-QA | 1 |
+| Verlinkt mit aktueller hashgebundener AI-QA, ohne akzeptierende Ledger-Entscheidung | 63 |
 | Akzeptierende Review-Entscheidung ohne Link | 0 |
 
 ## Linked Review Status
 
 | Status | Count |
 | --- | --- |
-| `accepted` | 6 |
+| `accepted` | 29 |
 | `ai-reviewed` | 10 |
 | `approved` | 13 |
-| `pilot` | 782 |
+| `pilot` | 759 |
 
 ## Ledger Decisions
 
@@ -204,11 +204,13 @@ Weitere 27 Eintraege stehen in der JSON-Begleitdatei.
 | `ae5010cc-ea8d-5b14-aa4a-b0f2b5846a75` | Kettenregel beim Ableiten anwenden (LK) | `deferred_provider_limitation` | `sha256:6c71876d3782952b2e7293092a44f10d536b341f14c46a1b9108079ea8526f8f` |
 | `5c9ac68c-3928-518c-bbe0-e044667035a6` | Konfidenzintervalle im Kontext interpretieren | `deferred_provider_limitation` | `sha256:08326e4e189cf65f7d7ec89bcfb8e7e6a5ea7802782de79fe3c507a7d687f3ea` |
 
-Weitere 34 Eintraege stehen in der JSON-Begleitdatei.
+Weitere 33 Eintraege stehen in der JSON-Begleitdatei.
 
 ### Linked Without Accepted Ledger Review or Current AI QA
 
-Keine Eintraege.
+| Goal ID | Title | Link status | Latest ledger decision |
+| --- | --- | --- | --- |
+| `34200b88-c616-58f6-aa03-efb9fd766f88` | Mittelsenkrechten konstruieren und begründen | `accepted` | `deferred_provider_limitation` |
 
 ### Accepted Review Without Link
 

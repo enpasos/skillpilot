@@ -4410,6 +4410,16 @@ const w1FrozenPhysicsIds = new Set(w1GoalIndex.physics.rows.map(([id]) => id))
 const w1FrozenViewGoalIds = new Set([...w1FrozenPhysicsIds, ...w1GoalIndex.mathematics.rows.map(([id]) => id),
   ...w1GoalIndex.viewGoalsOfOtherSubjects])
 const w1FrozenOnly = (ids: ReadonlySet<string>) => new Set([...ids].filter(id => w1FrozenViewGoalIds.has(id)))
+// H1's source-backed charge promotion changes one old frozen goal
+// role in each of the two upper-only HE views. Keep the W1 set checks exact by undoing
+// those measured promotions only for the historical comparison.
+const h1RoleReceipt = readJson<{views: Array<{path: string; viewId: string; currentSha256: string;
+  promotedGoalIds: string[]}>}>('curricula/DE/Gymnasium/quality/learning-units/physics-he-h1-task-places-20261203-v1/reference-place-successor.actual.json')
+const h1RolePromotions = new Map(h1RoleReceipt.views.map(row => [row.viewId, row.promotedGoalIds]))
+assert.equal(h1RolePromotions.size, 2)
+for (const row of h1RoleReceipt.views) {
+  assert.equal(sha256(readFileSync(resolve(repoRoot, row.path), 'utf8')), row.currentSha256)
+}
 type W1AtlasViewRow = (typeof w1VectorAtlas.views)[number]
 // Per frozen view: target and support sets on the goals of the index; each
 // added support goal is a claim whose witness path is checked on the live
@@ -4420,6 +4430,11 @@ function checkW1AtlasView(row: W1AtlasViewRow, viewSource: unknown,
   assert.equal(view.viewId, row.viewId)
   const liveRoles = collectCompositionProjectionRoleGoalIds(view.rootNodes, goalsById)
   const roles = { targetGoalIds: w1FrozenOnly(liveRoles.targetGoalIds), prerequisiteOnlyGoalIds: w1FrozenOnly(liveRoles.prerequisiteOnlyGoalIds) }
+  for (const id of h1RolePromotions.get(row.viewId) ?? []) {
+    assert(roles.targetGoalIds.delete(id), `H1 regular goal missing: ${row.viewId} ${id}`)
+    assert(!roles.prerequisiteOnlyGoalIds.has(id), `H1 preparation still present: ${row.viewId} ${id}`)
+    roles.prerequisiteOnlyGoalIds.add(id)
+  }
   assert.equal(roles.targetGoalIds.size, row.priorTargetCount, row.viewId)
   assert.equal(sha256(JSON.stringify([...roles.targetGoalIds].sort(compareCodePoints))), row.targetIdsSha256, row.viewId)
   const newerSupport = [...row.addedSupport, ...row.addedByContainment]

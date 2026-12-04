@@ -197,6 +197,25 @@ public class CompositionViewService {
     }
 
     /**
+     * The direct children of a section in the learner's tree, in the tree's order, resolved like the root options: a
+     * section by its reference, a catalog subtree or goal entry by its goal. Children that are no target are left out.
+     */
+    public List<CompositionStructureResolution> findChildScopeOptions(
+            String sectionGoalId, Map<String, Map<String, Object>> learnerViews) {
+        CompositionStructureReference reference = parseStructureReference(sectionGoalId);
+        Map<String, Object> view = reference == null ? null : learnerView(reference.viewId(), learnerViews);
+        Map<String, Object> section = view == null ? null : findStructureNode(view.get("rootNodes"), reference.nodeId());
+        if (section == null) {
+            return Collections.emptyList();
+        }
+        return asNodeList(section.get("children")).stream()
+                .filter(node -> projectionRole(node, null, "child scope option") == ProjectionRole.TARGET)
+                .map(node -> resolveScopeSibling(node, reference.viewId()))
+                .filter(Objects::nonNull)
+                .toList();
+    }
+
+    /**
      * Returns the learner-facing ancestors of one current focus in a matched
      * composition view.
      *
@@ -706,6 +725,16 @@ public class CompositionViewService {
         }
         return packageState.resolveOfferingDocument(
                 matches.get(0).offering().offeringId());
+    }
+
+    /**
+     * The one condition "no matching view" (3 December 2026): {@link #findLearnerScopeView} found no view for the
+     * learner's scope. The view lookup answers 204 to the Cockpit for it ({@code CompositionViewUiController}), and the
+     * learner runtime delivers the subject's filtered catalog for it, whose catalog clusters are the units of a
+     * Gymnasium subject ({@code CatalogUnitsByRule}). A scope without school form and stage finds no view either.
+     */
+    public static boolean noMatchingView(Map<String, Object> learnerScopeView) {
+        return learnerScopeView == null || learnerScopeView.isEmpty();
     }
 
     boolean hasRepositoryExtensionViews(String landscapeId) {

@@ -28,10 +28,14 @@ TRUSTED_MANIFESTS = {
     MANIFEST_PATH: MANIFEST_SHA256,
     "curricula/DE/Gymnasium/quality/goal-visualization-review/math-p3-20261202-renderer-b03-v1/manifest.json": "sha256:fb8c55d5c97b92afc4bdc844e56cb1fbb43d04f3871a3e85d49fcd6e461c1f2d",
     "curricula/DE/Gymnasium/quality/goal-visualization-review/math-p3-20261203-renderer-b04-v1/manifest.json": "sha256:ba8a610f76cdcc4fd3bbd913ded98253e152144f133478fe3c56c15961ab1b3b",
+    "curricula/DE/Gymnasium/quality/goal-visualization-review/math-phase2-20261203-renderer-v1/manifest.json": "sha256:9bdce99fba9712dfb2a9579e028b5455d2679074f3a86d1a3b1276a5f3137d30",
 }
 TRUSTED_MANIFESTS_BY_SUBJECT = {
     "mathematik": TRUSTED_MANIFESTS,
-    "physik": {PHYSICS_MANIFEST_PATH: PHYSICS_MANIFEST_SHA256},
+    "physik": {
+        "curricula/DE/Gymnasium/quality/goal-visualization-review/physics-p3-20261202-renderer-v1/retained-phase2-20261203.manifest.json": "sha256:0a673d8a6f875076c30723b93b67562722c47dd16bf7790b6a94bd826f2532da",
+        "curricula/DE/Gymnasium/quality/goal-visualization-review/physics-phase2-20261203-renderer-v1/manifest.json": "sha256:2ca9a153e050dcf7c128852827009be370316ba3e1fb3c8458a2c1970136ad87",
+    },
 }
 ORIGIN_IMAGEGEN = "OpenAI/ChatGPT-Codex imagegen (model/version not exposed)"
 

@@ -74,6 +74,55 @@ class Counting(unittest.TestCase):
         roots["childOrder"] = {"after": [{"unit": "d", "after": "c"}]}  # the authored step contradicts the requirement
         self.assertEqual(count(goals, roots)[0]["ordered"], [0, 1])
 
+    def test_a_task_belongs_to_the_unit_of_what_it_examines(self):
+        goals = catalog(g1="goal", g2="goal", g3="goal", inside=[], one=[], two=[], both=[], none=[], cluster=[])
+        goals["topic"] = {"id": "topic", "contains": ["g2"], "requires": []}
+        for task, required in {"inside": ["g1"], "one": ["g1"], "two": ["g2"], "both": ["g1", "g2"], "cluster": ["topic"],
+                               "none": ["elsewhere"]}.items():
+            goals[task]["requires"] = required
+        roots = structure("root", structure("part", structure("a", *entries("g1", "inside")), structure("b", *entries("g2")),
+                                            structure("exercises", *entries("one", "two", "both", "none", "cluster"))),
+                          structure("other", *entries("g3")))
+        before, _ = count(goals, roots)
+        self.assertEqual((before["placed"], before["tasked"]), ([1, 6], [1, 3]))
+        sections = dashboard.sections_of({"rootNodes": [roots]}, goals)
+        dashboard.place_tasks(sections, goals)
+        own = {section.id: section.own for section in sections}
+        self.assertEqual(own["a"], {"g1", "inside", "one"})  # `one` examines only `a`
+        self.assertEqual(own["b"], {"g2", "two", "cluster"})  # a required cluster counts with the goals below it
+        self.assertEqual(own["exercises"], {"both", "none"})  # `both` closes `part` above it, `none` examines nothing here
+        after = dashboard.unit_counter(sections, goals, True)([s for s in sections if s.parent is None])
+        self.assertEqual((after["placed"], after["tasked"]), ([5, 6], [2, 3]))
+
+    def test_a_unit_bound_by_a_learning_material_takes_no_moved_task(self):
+        goals = catalog(g1="goal", g2="goal", one=[], twice=[])
+        goals["one"]["requires"], goals["twice"]["requires"] = ["g1"], ["g2"]
+        roots = structure("root", structure("part", structure("a", *entries("g1")), structure("b", *entries("g2")),
+                                            structure("exercises", *entries("one", "twice")),
+                                            structure("more", *entries("twice"))))
+        sections = dashboard.sections_of({"rootNodes": [roots]}, goals)
+        dashboard.place_tasks(sections, goals, {"a"})
+        self.assertEqual({s.id: s.own for s in sections}["a"], {"g1"})  # the reviewed cut stays as it is
+        self.assertEqual({s.id: s.closes for s in sections}["exercises"], {"one"})  # `one` closes `part` instead
+        self.assertEqual({s.id: s.own for s in sections}["b"], {"g2"})  # a task the view places twice stays
+
+        store = Files()
+        store.add(dashboard.MATERIALS, {"materials": ["DE/Gymnasium/materials/x/a.json"]})
+        store.add(dashboard.GYMNASIUM + "materials/x/a.json", {"unit": {"compositionNodeId": "a", "viewIds": ["v1", "v2"]}})
+        self.assertEqual(dashboard.bound_units(store.files, store), {"v1": {"a"}, "v2": {"a"}})
+
+    def test_the_task_rule_counts_only_from_the_commit_that_carries_it(self):
+        store, goals = Files(), catalog(g1="goal", t1=[])
+        goals["t1"]["requires"] = ["g1"]
+        store.add(dashboard.GYMNASIUM + "canonical/DE_DEU_S_GYM_CANONICAL_X.de.json", {"landscapeId": "x", "goals": list(goals.values())})
+        store.add(dashboard.GYMNASIUM + "composition-views/x/one.view.json", {
+            "scope": {"jurisdiction": "DE-BY", "stage": "SekII"},
+            "rootNodes": [structure("root", structure("a", *entries("g1")), structure("exercises", *entries("t1")))]})
+        config = {"catalog": "X", "views": "x", "ledger": "x", "mapping": []}
+        self.assertEqual(dashboard.measure_subject(config, store.files, store, "rule.md", "tasks.ts")["DE-BY/all"]["placed"], [0, 1])
+        store.add("tasks.ts", None)
+        self.assertEqual(dashboard.measure_subject(config, store.files, store, "rule.md", "tasks.ts")["DE-BY/all"]["placed"], [1, 1])
+
     def test_openings_labels_and_promises_are_counted_per_unit(self):
         goals = catalog(o1="opening", g1="goal", g2="goal")
         counts, _ = count(goals, structure("root", structure("a", *entries("o1", "g1"), labelEn="A", learningUnit={"promise": "p"}),
@@ -100,6 +149,80 @@ class Counting(unittest.TestCase):
             structure("twice", *entries("g1")))
         again = dashboard.measure_subject(config, store.files, store, "rule.md")
         self.assertEqual(again["views/all"], {"views": [1, 2], "sections": [3, 7]})  # a target with two places converts nothing
+
+    def test_a_land_and_stage_has_units_through_its_view_or_through_the_catalog_rule(self):
+        store, goals = Files(), catalog(g1="goal")
+        goals["g1"]["applicability"] = {"jurisdiction": list(dashboard.LANDS)}
+        store.add(dashboard.GYMNASIUM + "canonical/DE_DEU_S_GYM_CANONICAL_X.de.json", {"landscapeId": "x", "goals": list(goals.values())})
+        views = dashboard.GYMNASIUM + "composition-views/x/"
+        root = structure("root", structure("a", *entries("g1")))
+        store.add(views + "by.view.json", {"scope": {"jurisdiction": "DE-BY", "stage": "SekII"}, "rootNodes": [root]})
+        store.add(views + "de.view.json", {"scope": {"stage": "SekI"}, "rootNodes": [root]})  # for all Länder
+        config, total = {"catalog": "X", "views": "x"}, 16 * 3
+
+        def scopes():
+            return dashboard.measure_subject(config, store.files, store, "units.md", "tasks.md", "catalog.md")["lands/all"]["scopes"]
+
+        self.assertEqual(scopes(), [0, total])  # no rule yet
+        store.add("units.md", None)
+        self.assertEqual(scopes(), [17, total])  # the upper stage in Bavaria and the lower stage in all 16 Länder
+        store.documents[views + "by.view.json"] = {"scope": {"jurisdiction": "DE-BY", "stage": "SekII"}, "rootNodes": [
+            structure("root", structure("a", *entries("g1")), structure("twice", *entries("g1")))]}
+        self.assertEqual(scopes(), [16, total])  # a target with two places converts nothing
+        store.add("catalog.md", None)
+        self.assertEqual(scopes(), [16, total])  # the Cockpit's half of the catalog rule alone counts nothing
+        store.add(dashboard.CATALOG_RULE_BACKEND, None)
+        self.assertEqual(scopes(), [47, total])  # with the backend's half it covers every scope without a view, and only those
+
+    def test_a_subject_without_any_view_waits_for_the_catalog_rule(self):
+        store, goals = Files(), catalog(g1="goal")
+        goals["g1"]["applicability"] = {"jurisdiction": list(dashboard.LANDS)}
+        store.add(dashboard.GYMNASIUM + "canonical/DE_DEU_S_GYM_CANONICAL_X.de.json", {"landscapeId": "x", "goals": list(goals.values())})
+        store.add("units.md", None)
+        before = dashboard.measure_subject({"catalog": "X"}, store.files, store, "units.md", None, "catalog.md")
+        self.assertEqual(before["views/all"], {"views": [0, 0], "sections": [0, 0]})
+        self.assertEqual(before["lands/all"], {"scopes": [0, 48], "notApplicable": 0})
+        self.assertEqual(dashboard.inputs({"catalog": "X"}, store.files, ("units.md",)), store.files)
+        store.add("catalog.md", None)
+        after = dashboard.measure_subject({"catalog": "X"}, store.files, store, "units.md", None, "catalog.md")
+        self.assertEqual(after["lands/all"], {"scopes": [0, 48], "notApplicable": 0})  # the backend's half is missing
+        store.add(dashboard.CATALOG_RULE_BACKEND, None)
+        after = dashboard.measure_subject({"catalog": "X"}, store.files, store, "units.md", None, "catalog.md")
+        self.assertEqual(after["lands/all"], {"scopes": [48, 48], "notApplicable": 0})
+
+    def test_a_land_and_stage_without_the_subject_is_not_applicable(self):
+        # The atoms name their Länder; a Land that none names and that has no view does not hold the subject (Chinese in
+        # Baden-Württemberg); a retired atom names no Land. Each named Land holds all three stages.
+        store, goals = Files(), catalog(g1="goal", g2="goal", old="goal")
+        goals["g1"]["applicability"] = {"jurisdiction": ["DE-BE", "DE-HE"]}
+        goals["g2"]["applicability"] = {"jurisdiction": "DE-HE"}
+        goals["old"]["applicability"] = {"jurisdiction": ["DE-BW"]}
+        goals["old"]["extendedData"] = {"applicabilityProjection": "excluded"}
+        store.add(dashboard.GYMNASIUM + "canonical/DE_DEU_S_GYM_CANONICAL_X.de.json", {"landscapeId": "x", "goals": list(goals.values())})
+        views = dashboard.GYMNASIUM + "composition-views/x/"
+        store.add(views + "by.view.json", {"scope": {"jurisdiction": "DE-BY", "stage": "SekII"},
+                                           "rootNodes": [structure("root", structure("a", *entries("g1")))]})
+        store.add("units.md", None)
+
+        def lands():
+            return dashboard.measure_subject({"catalog": "X", "views": "x"}, store.files, store, "units.md", None, "catalog.md")["lands/all"]
+
+        self.assertEqual(lands(), {"scopes": [1, 7], "notApplicable": 41})  # Berlin and Hesse in three stages, the view in Bavaria
+        store.add("catalog.md", None)
+        store.add(dashboard.CATALOG_RULE_BACKEND, None)
+        self.assertEqual(lands(), {"scopes": [7, 7], "notApplicable": 41})
+
+
+    def test_the_g8_arrangement_is_no_difference_inside_the_land(self):
+        store, goals = Files(), catalog(g1="goal", g2="goal")
+        store.add(dashboard.GYMNASIUM + "canonical/DE_DEU_S_GYM_CANONICAL_X.de.json", {"landscapeId": "x", "goals": list(goals.values())})
+        for name, second, model in (("nine", "year7", "G9"), ("eight", "year6", "G8")):
+            store.add(dashboard.GYMNASIUM + f"composition-views/x/{name}.view.json", {
+                "scope": {"jurisdiction": "DE-HE", "stage": "SekI", "durationModel": model},
+                "rootNodes": [structure("root", structure("a", *entries("g1")), structure(second, *entries("g2")))]})
+        config = {"catalog": "X", "views": "x", "ledger": "x", "mapping": []}
+        counts = dashboard.measure_subject(config, store.files, store, "rule.md")
+        self.assertEqual(counts["DE-HE/all"]["family"], [2, 2])  # G8 teaches g2 a year earlier; that is its design
 
     def test_a_closing_task_counts_only_inside_its_unit_or_the_one_above(self):
         goals = catalog(g1="goal", g2="goal", g3="goal", near=["g1"], above=["g2"], far=["g3"])
@@ -199,8 +322,85 @@ class PaceAndEta(unittest.TestCase):
         self.assertTrue(one["finished"])
         self.assertEqual(one["share"], 1)
 
+    def test_a_task_with_nothing_to_count_yet_is_open_and_no_share_of_its_phase(self):
+        plan = self.plan()
+        plan["phases"][0]["tasks"].append({"id": "later", "label": "Later", "subject": "physik",
+                                           "scopes": ["findings/all"], "kinds": ["units"]})
+        one = dashboard.forecast(self.log((at(1), 0, 0), (at(2), 10, 10), (at(3), 20, 20)), plan, at(4))[0][0]
+        later = one["tasks"][-1]
+        self.assertEqual((later["rows"], later["finished"], later["share"]), ([], False, 0))
+        self.assertFalse(one["finished"])  # its list is still to come
+        self.assertEqual(one["share"], 1)  # ... and until then the phase shows what can be counted
+
     def test_open_counts_get_the_largest_open_number_as_total(self):
         self.assertEqual(dashboard.with_baselines([(1, -4, 0), (2, -7, 0), (3, 0, 0)]), [(1, 3, 7), (2, 0, 7), (3, 7, 7)])
+
+
+class Commit:
+    """Stands in for the reader of a commit's files: path -> bytes, or a value that is written as JSON."""
+
+    def __init__(self, **files):
+        self.files = files
+
+    def read(self, name):
+        value = self.files.get(name.split(":", 1)[1])
+        return value if value is None or isinstance(value, bytes) else json.dumps(value, ensure_ascii=False).encode()
+
+
+class Findings(unittest.TestCase):
+    REGISTER, CATALOG, REGISTRY = "register.jsonl", "catalog.json", "registry.json"
+
+    def commit(self, image=b"old image", delivered=None, text="Alt", case="rejected", rows=None):
+        link = {"type": "goal-visualization", "resourceType": "image", "role": "primary",
+                "url": "/assets/goal-visualizations/physik/g1/g1.png"}
+        goals = [{"id": "g1", "description": text, "descriptionEn": "Old", "resourceLinks": [link]},
+                 {"id": "g2", "description": "Bleibt", "descriptionEn": "Stays"}]
+        brief = {"id": "case-1", "prompt": case}
+        base = {"catalogPath": self.CATALOG, "subject": "physik", "cohort": "listed42"}
+        rejected = [
+            {**base, "goalId": "g1", "kind": "image", "rejectedSha256": dashboard.digest(b"old image")},
+            {**base, "goalId": "g1", "kind": "goalText",
+             "rejectedSha256": dashboard.digest('{"description":"Alt","descriptionEn":"Old"}'.encode())},
+            {**base, "goalId": "g2", "kind": "applicationCase", "caseId": "case-1", "registryPath": self.REGISTRY,
+             "rejectedSha256": dashboard.digest('{"id":"case-1","prompt":"rejected"}'.encode())}]
+        return Commit(**{
+            self.REGISTER: "\n".join(json.dumps(row) for row in (rejected if rows is None else rows)).encode(),
+            self.CATALOG: {"goals": goals},
+            "app/public/assets/goal-visualizations/physik/g1/g1.png": image if delivered is None else delivered,
+            dashboard.GYMNASIUM + "visualizations/physik/g1/g1.png": image,
+            self.REGISTRY: {"subjects": [{"subject": "physik", "positiveEvidenceConfigPaths": ["a.json", "b.json"]}]},
+            "a.json": {"scope": {"goalIds": ["g2"]}, "reviewPath": "a.jsonl"},
+            "b.json": {"scope": {"goalIds": ["g1"]}, "reviewPath": "b.jsonl"},
+            "a.jsonl": json.dumps({"goalId": "g2", "profile": {"applicationCaseBriefs": [brief]}}).encode()})
+
+    def count(self, commit):
+        return dashboard.measure_findings("c0ffee", self.REGISTER, {}, commit)
+
+    def test_a_finding_is_open_while_the_rejected_content_is_active(self):
+        self.assertEqual(self.count(self.commit()), {"physik": {"corrected": [0, 2]}})
+        self.assertEqual(self.count(self.commit(case="new")), {"physik": {"corrected": [1, 2]}})
+
+    def test_a_goal_is_done_when_all_its_findings_are(self):
+        self.assertEqual(self.count(self.commit(image=b"new image"))["physik"]["corrected"], [0, 2])
+        self.assertEqual(self.count(self.commit(image=b"new image", text="Neu"))["physik"]["corrected"], [1, 2])
+        self.assertEqual(self.count(self.commit(image=b"new image", text="Neu", case="new")),
+                         {"physik": {"corrected": [2, 2]}})
+
+    def test_a_commit_without_the_register_counts_no_findings(self):
+        self.assertEqual(dashboard.measure_findings("c0ffee", "other.jsonl", {}, self.commit()), {})
+
+    def test_a_finding_that_cannot_be_read_stops_the_run(self):
+        with self.assertRaises(SystemExit):  # the delivered copy differs from the copy in the catalog
+            self.count(self.commit(image=b"new image", delivered=b"old image"))
+        unknown = [{"catalogPath": self.CATALOG, "subject": "physik", "goalId": "g9", "kind": "goalText",
+                    "rejectedSha256": "sha256:0"}]
+        with self.assertRaises(SystemExit):
+            self.count(self.commit(rows=unknown))
+
+    def test_content_is_written_as_the_evidence_tools_write_it(self):
+        value = {"b": [1, 2.0, True, None], "aB": "ä/\"\n", "aa": {"Z": 1, "z": 2}, "a": 1.5, "a1": 0, "a_b": 0}
+        self.assertEqual(dashboard.stable(value),  # the order of JavaScript's `localeCompare`
+                         '{"a":1.5,"a_b":0,"a1":0,"aa":{"z":2,"Z":1},"aB":"ä/\\"\\n","b":[1,2,true,null]}')
 
 
 class Plan(unittest.TestCase):
@@ -211,6 +411,12 @@ class Plan(unittest.TestCase):
         for task in tasks:
             self.assertIn(task["subject"], plan["subjects"])
             self.assertLessEqual(set(task["kinds"]), set(plan["kinds"]))
+        self.assertTrue(plan["findings"]["register"].startswith(dashboard.GYMNASIUM))
+        first = [task["subject"] for task in plan["phases"][0]["tasks"]]
+        self.assertEqual(sorted(first), sorted(plan["subjects"]))  # phase 1 holds every Gymnasium subject, each once
+        self.assertEqual(len(first), 20)
+        for rule in dashboard.RULES:
+            self.assertTrue(plan[rule]["marker"])
         page = dashboard.PAGE.read_text(encoding="utf-8")
         self.assertIn("/*DATA*/null", page)
         self.assertIn("fetch('data.json'", page)  # relative: the application serves the page below its own address

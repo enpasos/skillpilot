@@ -88,7 +88,7 @@ public class GeminiV1CoachContextProjector {
 
     public Map<String, Object> projectContext(String skillpilotId, long stateVersion, String language) {
         UnifiedLearnerStateResponse rawState = coachToolFacade.getLearnerState(skillpilotId);
-        UnifiedLearnerStateResponse projectedState = coachStateProjection.project(rawState);
+        UnifiedLearnerStateResponse projectedState = coachStateProjection.project(rawState, null, CoachStateProjection.ExamImages.INLINE);
         return projectContext(skillpilotId, stateVersion, language, projectedState, false);
     }
 
@@ -98,7 +98,7 @@ public class GeminiV1CoachContextProjector {
             String language,
             LandscapeSummary curriculum,
             MasteryUpdateResponse update) {
-        MasteryUpdateResponse projectedUpdate = coachStateProjection.project(update);
+        MasteryUpdateResponse projectedUpdate = coachStateProjection.project(update, null, CoachStateProjection.ExamImages.INLINE);
         if (projectedUpdate == null) {
             throw new IllegalArgumentException("Mastery update is required for successor projection.");
         }

@@ -81,7 +81,9 @@ export function collectViewLearningUnitFindings(input: ViewLearningUnitRuleInput
       const kind = goal && 'id' in goal && goal.id ? input.semanticKind?.(landscapeId, goal.id) : undefined
       return kind !== undefined ? kind === 'orientation' : isOrientationGoal(goal)
     }
-    const options = { isOrientation, materials: input.materials ?? [] }
+    // The gate reads the authored view: the rule that a task belongs to the unit of what it examines shapes the
+    // learner's tree only (`validate:learning-units` reports it).
+    const options = { isOrientation, materials: input.materials ?? [], taskPlacement: false }
     // The units of the whole authored view (every extension included) and of the view each stored choice
     // leaves (absent, [], "maximum"): removing an extension can remove a preparation override and so expose a
     // second orientation goal or a second place.

@@ -25,6 +25,26 @@ def main() -> int:
     root = args.repository_root.resolve()
 
     math = renderer.load_records(root)
+    active = renderer.load_records(root, subject="physik")
+    assert set(math).isdisjoint(active)
+    historical = json.loads((root / renderer.PHYSICS_MANIFEST_PATH).read_bytes())["records"]
+    for previous in historical:
+        goal = previous["ownerGoalId"]
+        old_binding = {
+            "owner_goal_id": goal, "resource_id": previous["resourceId"],
+            "provider": previous["declaredProvider"], "artifact_path": previous["artifactPath"],
+            "asset_sha256": previous["output"]["sha256"], "asset_bytes": previous["output"]["bytes"],
+            "prompt_path": previous["prompt"]["path"], "prompt_sha256": previous["prompt"]["sha256"],
+        }
+        if goal == "455c65ca-814a-56ad-918a-013155883c52":
+            assert active[goal]["output"]["sha256"] != previous["output"]["sha256"]
+            require_rejection(lambda: renderer.match_record(active, **old_binding))
+        else:
+            assert renderer.match_record(active, **old_binding) == active[goal]
+
+    # Exercise every mutation below on the two original physical editions and their real files.
+    current_manifests = renderer.TRUSTED_MANIFESTS_BY_SUBJECT["physik"]
+    renderer.TRUSTED_MANIFESTS_BY_SUBJECT["physik"] = {renderer.PHYSICS_MANIFEST_PATH: renderer.PHYSICS_MANIFEST_SHA256}
     records = renderer.load_records(root, subject="physik")
     assert set(math).isdisjoint(records)
     source = root / renderer.PHYSICS_MANIFEST_PATH
@@ -117,8 +137,35 @@ def main() -> int:
                 shutil.copyfile(root / name, target)
         assert not (fixture / renderer.PHYSICS_MANIFEST_PATH).exists()
         assert renderer.load_records(fixture) == math
+        # A previous image remains archived on disk after its primary link changes.
+        # Its registered successor must reject both its predecessor and rejected candidates.
+        phase2 = {goal: row for goal, row in math.items()
+                  if "/math-phase2-20261203-renderer-v1/" in row["manifestPath"]}
+        assert len(phase2) == 17
+        assert "636b3e2d-c687-5469-8850-e085df06878d" not in phase2  # deferred from this release
+        assert {
+            "34200b88-c616-58f6-aa03-efb9fd766f88",  # geometry
+            "f14e1643-ad8d-5235-a832-97987fa18489",  # functions
+            "7bd8f022-5002-5610-994c-a9cec1890558",  # corrected rotation
+        } <= phase2.keys()
+        for goal, row in phase2.items():
+            metadata = json.loads((fixture / row["sourceMetadataPath"]).read_bytes())
+            binding = {
+                "owner_goal_id": goal, "resource_id": row["resourceId"],
+                "provider": row["declaredProvider"], "artifact_path": row["artifactPath"],
+                "asset_sha256": row["output"]["sha256"], "asset_bytes": row["output"]["bytes"],
+                "prompt_path": row["prompt"]["path"], "prompt_sha256": row["prompt"]["sha256"],
+            }
+            assert renderer.match_record(math, **binding) == row
+            old_bytes = metadata["previousAssetSha256"]
+            require_rejection(lambda: renderer.match_record(math, **(binding | {"asset_sha256": old_bytes})))
+            if "rejectedCandidateSha256" in metadata:
+                variant = metadata["rejectedCandidateSha256"]
+                require_rejection(lambda: renderer.match_record(math, **(binding | {"asset_sha256": variant})))
         require_rejection(lambda: renderer.replay_records(fixture, records))
-    print(f"Verified explicit Physics-only ({len(records)} records), default Math-only ({len(math)} records), and cross-subject replay rejection.")
+    renderer.TRUSTED_MANIFESTS_BY_SUBJECT["physik"] = current_manifests
+    assert renderer.load_records(root, subject="physik") == active
+    print(f"Verified explicit Physics-only ({len(active)} records), default Math-only ({len(math)} records), and cross-subject replay rejection.")
     return 0
 
 

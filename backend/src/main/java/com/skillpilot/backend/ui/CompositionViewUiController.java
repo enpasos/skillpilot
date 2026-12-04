@@ -34,7 +34,7 @@ public class CompositionViewUiController {
 
         Map<String, Object> matchedView =
                 compositionViewService.findLearnerScopeView(landscapeId, requestedScope);
-        if (matchedView == null) {
+        if (CompositionViewService.noMatchingView(matchedView)) {
             return ResponseEntity.noContent().build();
         }
 

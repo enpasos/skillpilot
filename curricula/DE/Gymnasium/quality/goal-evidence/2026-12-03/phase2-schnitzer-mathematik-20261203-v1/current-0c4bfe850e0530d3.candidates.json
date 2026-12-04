@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "authoringContract": "positive-understanding-evidence-candidates-v1",
+  "reviewId": "phase2-schnitzer-mathematik-20261203-v1-0c4bfe850e0530d3",
+  "reviewedAt": "2026-12-03T15:02:59.563745+00:00",
+  "reviewer": "Codex / unabhängige Zweitsicht",
+  "goals": [
+    {
+      "goalId": "315093d4-515a-542c-b776-d72a12763d1a",
+      "reason": "Die Bildtafel gibt die positive e-Reihe und Teilsummen bis k=4 vor. Lena behauptet jedoch eine Gleichheit mit e, lässt in S₆ die Stufe 5 aus und überträgt den Zuwachs bei x=1 unzulässig auf x=2. Das Bild löst diese Diagnose und den Wert 2⁷/7!=8/315 nicht. Die Erwartung 1957/720=T₆(1)<e stimmt in beiden Sprachen. Im zweiten Fall müssen Zuordnung und Vorzeichenfolge bei x=−1 weiterhin selbst begründet werden.",
+      "dissent": [],
+      "evidenceLevel": "E1",
+      "maximumClaimScope": "G1",
+      "profile": {
+        "archetype": "concept",
+        "expectations": [
+          {
+            "id": "number-from-function-series",
+            "essentialUnderstandingDe": "Die Zahl e ist Σ(k=0…∞)1/k!; die endlichen Partialsummen sind die Werte Tₙ(1) der Taylorpolynome von e^x an 0. Der Reihenwert e und ein endlicher Polynomwert sind unterschiedliche Objekte.",
+            "essentialUnderstandingEn": "The number e equals Σ(k=0…∞)1/k!; its finite partial sums are the values Tₙ(1) of the Taylor polynomials of e^x at 0. The series value e and a finite polynomial value are different objects.",
+            "observablePerformanceDe": "Die lernende Person gibt die Reihe mit korrekter Indexierung an, ordnet ihre Partialsummen dem Wert x=1 zu und erklärt, wie eine andere Einsetzstelle die Bedeutung der Summe verändert.",
+            "observablePerformanceEn": "The learner states the correctly indexed series, relates its partial sums to x=1 and explains how a different evaluation point changes the meaning of the sum."
+          }
+        ],
+        "coverageExpectations": {
+          "requiredExpectationIds": [
+            "number-from-function-series"
+          ],
+          "alternativeExpectationGroups": [],
+          "minimumIndependentDemonstrations": 2,
+          "freshVariationRequired": true,
+          "independentTransferRequired": true
+        },
+        "variationAxes": [
+          {
+            "id": "evaluation-point",
+            "textDe": "Von der Zahlenreihe zurück zum Polynom in einer Variablen und zu einer anderen Einsetzstelle wechseln.",
+            "textEn": "Move from the numerical series back to a polynomial in a variable and a different evaluation point."
+          }
+        ],
+        "applicationCaseBriefs": [
+          {
+            "id": "series-and-partial",
+            "taskDemandDe": "Lena schreibt: „S₆ = 1 + 1 + 1/2! + 1/3! + 1/4! + 1/6! = e. Beim Wechsel von Grad 6 zu Grad 7 kommt 1/7! dazu, also gilt auch T₇(2) − T₆(2) = 1/7!.“ Dabei bezeichnet Sₙ die n-te Partialsumme der e-Reihe und Tₙ das Taylorpolynom von eˣ um 0. Prüfe beide Aussagen. Korrigiere die endliche Summe, gib die zugehörige unendliche Reihe an und begründe den tatsächlichen Unterschied der beiden Polynomwerte.",
+            "taskDemandEn": "Lena writes: “S₆ = 1 + 1 + 1/2! + 1/3! + 1/4! + 1/6! = e. Going from degree 6 to degree 7 adds 1/7!, so T₇(2) − T₆(2) also equals 1/7!.” Here Sₙ is the nth partial sum of the series for e and Tₙ is the Taylor polynomial of eˣ about 0. Check both statements. Correct the finite sum, state the corresponding infinite series, and explain the actual difference between the two polynomial values.",
+            "expectedPerformanceDe": "In S₆ fehlt 1/5!. Korrekt ist S₆ = ∑(k=0…6) 1/k! = 1957/720 = T₆(1). Alle späteren Summanden sind positiv, also S₆ < e = ∑(k=0…∞) 1/k!. Bei Grad 7 kommt zum Polynom x⁷/7! hinzu. Bei x = 1 liefert dieser Term 1/7!, bei x = 2 aber 2⁷/7! = 8/315. Die Entwicklungsstelle bleibt 0.",
+            "expectedPerformanceEn": "S₆ is missing 1/5!. The correct sum is S₆ = ∑(k=0…6) 1/k! = 1957/720 = T₆(1). Every later term is positive, so S₆ < e = ∑(k=0…∞) 1/k!. The extra term in the degree-7 polynomial is x⁷/7!. At x = 1 it contributes 1/7!, whereas at x = 2 it contributes 2⁷/7! = 8/315. The expansion point remains 0.",
+            "understandingFocusDe": "Eine ausgelassene Potenzstufe erkennen, endliche Summe und Grenzwert unterscheiden und den neuen Polynomterm an zwei verschiedenen Stellen auswerten.",
+            "understandingFocusEn": "Identify an omitted degree, distinguish a finite sum from its limit, and evaluate the new polynomial term at two different points."
+          },
+          {
+            "id": "alternating-evaluation",
+            "taskDemandDe": "Zu T₄(x)=1+x+x²/2+x³/6+x⁴/24 stehen die Zahlen 65/24 und 3/8. Ordne sie T₄(1) und T₄(−1) zu und erkläre mit der Reihendarstellung, welche Folge von Polynomwerten e annähert und welche e^−1.",
+            "taskDemandEn": "For T₄(x)=1+x+x²/2+x³/6+x⁴/24 the values 65/24 and 3/8 are given. Match them to T₄(1) and T₄(−1), and use the series representation to explain which sequence of polynomial values approximates e and which e^−1.",
+            "expectedPerformanceDe": "T₄(1)=65/24, T₄(−1)=3/8. Bei x=1 entstehen die positiven Terme 1/k! der e-Reihe; bei x=−1 entstehen (−1)^k/k! und damit die Taylorwerte für e^−1. Die Entwicklungsstelle der Polynome bleibt in beiden Fällen 0.",
+            "expectedPerformanceEn": "T₄(1)=65/24 and T₄(−1)=3/8. At x=1 the positive terms 1/k! of the e series arise; at x=−1 the terms are (−1)^k/k!, giving Taylor values for e^−1. In both cases the polynomials remain expanded at 0.",
+            "understandingFocusDe": "Entwicklungsstelle und Einsetzstelle sowie Zahlenwert und Funktionsreihe auseinanderhalten.",
+            "understandingFocusEn": "Distinguishing expansion point from evaluation point and numerical value from function series."
+          }
+        ]
+      }
+    }
+  ]
+}

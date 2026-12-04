@@ -14,15 +14,17 @@ import { goalMatchesFilter, isWildcardFilter, splitFilterIds } from '../utils/go
 import { applyGoalPlacementProjection } from '../utils/goalPlacementProjection'
 import { getDisplayFiltersForLandscapeSelection } from '../utils/landscapeFilterOptions'
 import { normalizeTrainerLandscapeId } from '../utils/trainerLandscapeContext'
-import { normalizeLearnerProjectedEntries } from '../utils/learnerTreeProjection'
-import { CANONICAL_GYMNASIUM_ROOT_ID, isRepositoryGymnasiumFramework } from '../utils/curriculumDisplay'
+import { placeLearnerTreeUnits, selectCatalogUnitLandscapeIds } from '../utils/catalogUnitsByRule'
+import { CANONICAL_GYMNASIUM_ROOT_ID } from '../utils/curriculumDisplay'
 import { getGoalNavigationSearch, getStoredLandscapeIdForRole, normalizeLearnerLandscapeId } from '../utils/learnerProfile'
 import {
   applyMatchedCompositionRouteGoalProjection,
   applyCompositionViewProjection,
-  applyPersonalCurriculumProjection,
   deriveRuntimeGoalPlacementFilters,
   deriveRuntimeCompositionScope,
+  isLearnerViewCandidate,
+  planLearnerCompositionRequest,
+  resolveLearnerCompositionRequest,
   selectCompositionManagedLandscapeIds,
   shouldApplyLearnerPlacementFallback,
 } from '../utils/compositionViewRuntime'
@@ -336,6 +338,9 @@ export function useAppCore({
   const [loadingMatchedCompositionViews, setLoadingMatchedCompositionViews] = React.useState(false)
   const [compositionViewError, setCompositionViewError] = React.useState<Error | null>(null)
   const [matchedCompositionRequestKey, setMatchedCompositionRequestKey] = React.useState('')
+  // The landscapes whose view lookup answered "no view" (HTTP 204): a Gymnasium subject among them is delivered as its
+  // catalog, whose clusters are its units (rule of 3 December 2026, catalogUnitsByRule.ts).
+  const [noViewLandscapeIds, setNoViewLandscapeIds] = React.useState<string[]>([])
 
   const [learnerGraphRefreshToken, setLearnerGraphRefreshToken] = React.useState(0)
   const runtimeCatalogReady = runtimeCatalogState.mode === 'package' || runtimeCatalogState.mode === 'repository'
@@ -515,18 +520,29 @@ export function useAppCore({
       const rootLandscapeId = runtimeCatalogState.mode === 'package'
         ? findRuntimeRootLandscapeId(runtimeCatalogState.catalog, entry.meta.landscapeId)
         : undefined
+      if (runtimeCatalogState.mode === 'repository') {
+        // The learner's stored Personal Curriculum alone decides the lookup, as the backend decides the delivery; the
+        // display filter does not. A landscape the backend looks up no view for is settled as "no view" without a lookup.
+        const request = planLearnerCompositionRequest({
+          landscapeId: entry.meta.landscapeId,
+          frameworkId: entry.meta.frameworkId,
+          curriculumId: selectedLandscapeId,
+          learnerPersonalCurriculum,
+        })
+        if (request) requests.set(entry.meta.landscapeId, request)
+        return
+      }
+      // A package's offering: the stored Personal Curriculum decides the scope; the display filter does not.
       const scope = deriveRuntimeCompositionScope({
         landscapeId: entry.meta.landscapeId,
         rootLandscapeId,
-        scopeEnabled: runtimeCatalogState.mode === 'package'
-          || isRepositoryGymnasiumFramework(entry.meta.frameworkId),
+        scopeEnabled: runtimeCatalogState.mode === 'package',
         catalogJurisdictions: runtimeCatalogState.mode === 'package'
           ? runtimeCatalogState.catalog.offerings
               .filter((offering) => offering.landscapeId === entry.meta.landscapeId)
               .map((offering) => offering.scope.jurisdiction)
               .filter((jurisdiction): jurisdiction is string => typeof jurisdiction === 'string')
           : undefined,
-        activeFilter,
         learnerPersonalCurriculum,
       })
       if (runtimeCatalogState.mode === 'package') {
@@ -568,14 +584,10 @@ export function useAppCore({
                 requestedScope,
               ),
         })
-        return
-      }
-      if (runtimeCatalogState.mode === 'repository' && scope) {
-        requests.set(entry.meta.landscapeId, { scope })
       }
     })
     return requests
-  }, [activeFilter, selectedOfferingId, graphSourceLandscapeEntries, learnerPersonalCurriculum, runtimeCatalogState, selectedLandscapeId, role, loadingLearnerProfile, currentLearnerProfile?.error])
+  }, [selectedOfferingId, graphSourceLandscapeEntries, learnerPersonalCurriculum, runtimeCatalogState, selectedLandscapeId, role, loadingLearnerProfile, currentLearnerProfile?.error])
 
   const compositionRequestKey = JSON.stringify([learnerProfileKey, [...runtimeCompositionRequests]])
   // The request set is rebuilt whenever one of its inputs gets a new identity.
@@ -594,6 +606,7 @@ export function useAppCore({
       setMatchedCompositionViewsByLandscapeId((current) =>
         Object.keys(current).length === 0 ? current : {},
       )
+      setNoViewLandscapeIds((current) => current.length === 0 ? current : [])
       setLoadingMatchedCompositionViews(false)
       setCompositionViewError(null)
       setMatchedCompositionRequestKey(compositionRequestKey)
@@ -602,6 +615,7 @@ export function useAppCore({
 
     const controller = new AbortController()
     const signal = controller.signal
+    const noView: string[] = []
     setLoadingMatchedCompositionViews(true)
     setCompositionViewError(null)
     void Promise.all(
@@ -618,29 +632,17 @@ export function useAppCore({
           const data = await res.json()
           return [landscapeId, normalizeCompositionView(data)] as const
         }
-        const scope = request.scope
-        if (!scope) return null
-        const params = new URLSearchParams({
-          landscapeId: scope.landscapeId,
-          schoolForm: scope.schoolForm ?? '',
-          jurisdiction: scope.jurisdiction ?? '',
-          stage: scope.stage ?? '',
-          courseProfile: scope.courseProfile ?? '',
-          durationModel: scope.durationModel ?? '',
+        const answer = await resolveLearnerCompositionRequest(request, async (query) => {
+          // Keep composition-view matching same-origin so local dev middleware and proxying
+          // can serve the current repo state instead of bypassing it via an absolute API base.
+          const res = await fetch(`/api/ui/composition-views/match?${new URLSearchParams(query).toString()}`, { signal })
+          return { status: res.status, view: res.ok && res.status !== 204 ? await res.json() as Record<string, unknown> : undefined }
         })
-        // Keep composition-view matching same-origin so local dev middleware and proxying
-        // can serve the current repo state instead of bypassing it via an absolute API base.
-        const url = `/api/ui/composition-views/match?${params.toString()}`
-
-        const res = await fetch(url, { signal })
-        if (res.status === 204) {
+        if (answer === 'noView') {
+          noView.push(landscapeId)
           return null
         }
-        if (!res.ok) {
-          throw new Error(`Failed to load composition view for ${landscapeId} (${res.status})`)
-        }
-        const data = await res.json()
-        return [landscapeId, normalizeCompositionView(data)] as const
+        return [landscapeId, normalizeCompositionView(answer.view)] as const
       }),
     )
       .then((matches) => {
@@ -651,6 +653,7 @@ export function useAppCore({
           next[entry[0]] = entry[1]
         })
         setMatchedCompositionViewsByLandscapeId(next)
+        setNoViewLandscapeIds(noView.sort())
         setLoadingMatchedCompositionViews(false)
         setCompositionViewError(null)
         setMatchedCompositionRequestKey(compositionRequestKey)
@@ -659,6 +662,7 @@ export function useAppCore({
         if (signal.aborted) return
         console.warn('[useAppCore] Failed to load matching composition views', error)
         setMatchedCompositionViewsByLandscapeId({})
+        setNoViewLandscapeIds([])
         setLoadingMatchedCompositionViews(false)
         setCompositionViewError(error instanceof Error ? error : new Error('Failed to load composition view'))
         setMatchedCompositionRequestKey(compositionRequestKey)
@@ -672,7 +676,7 @@ export function useAppCore({
     [matchedCompositionViewsByLandscapeId],
   )
 
-  const projectedLandscapeEntries = useMemo(() => {
+  const learnerTree = useMemo(() => {
     const compositionManagedLandscapeIds = selectCompositionManagedLandscapeIds(
       role,
       stableCompositionRequests.keys(),
@@ -680,12 +684,24 @@ export function useAppCore({
     const rawEntriesWithMatchedCompositionView = graphSourceLandscapeEntries.filter((entry) =>
       !!effectiveMatchedCompositionViewsByLandscapeId[entry.meta.landscapeId],
     )
+    // A Gymnasium subject the learner selected without a view for the learner's scope: the backend delivers its catalog,
+    // whose clusters are its units by rule. Its entry joins the learner's tree as delivered (no placement heuristics). A
+    // subject that only supplies prerequisites stays omitted: its delivered targets join the foundations below.
+    const catalogUnitLandscapeIds = role === 'learner'
+      ? selectCatalogUnitLandscapeIds(graphSourceLandscapeEntries, noViewLandscapeIds, effectiveMatchedCompositionViewsByLandscapeId,
+        graphSourceLandscapeEntries.map((entry) => entry.meta.landscapeId).filter((landscapeId) =>
+          isLearnerViewCandidate(learnerPersonalCurriculum, landscapeId, selectedLandscapeId)))
+      : []
+    const rawEntriesWithoutView = graphSourceLandscapeEntries.filter((entry) =>
+      catalogUnitLandscapeIds.includes(entry.meta.landscapeId),
+    )
     const entriesNeedingPlacementProjection = graphSourceLandscapeEntries.filter((entry) => {
       const landscapeId = entry.meta.landscapeId
       // A learner scope managed by composition views is authoritative. While
       // loading, after a 204 "no match", and after a lookup error, omit the
       // broad canonical landscape instead of falling back to placement/title
-      // heuristics.
+      // heuristics (a Gymnasium subject after a 204 joins below as its catalog
+      // units by rule).
       return shouldApplyLearnerPlacementFallback(
         landscapeId,
         compositionManagedLandscapeIds,
@@ -715,6 +731,10 @@ export function useAppCore({
       projectedByLandscapeId.set(entry.meta.landscapeId, entry)
     })
 
+    rawEntriesWithoutView.forEach((entry) => {
+      projectedByLandscapeId.set(entry.meta.landscapeId, entry)
+    })
+
     const orderedProjectedEntries = graphSourceLandscapeEntries
       .map((entry) => projectedByLandscapeId.get(entry.meta.landscapeId))
       .filter((entry): entry is (typeof graphSourceLandscapeEntries)[number] => !!entry)
@@ -724,26 +744,42 @@ export function useAppCore({
       orderedProjectedEntries,
     )
     if (role !== 'learner') {
-      return compositionProjectedEntries
+      return { entries: compositionProjectedEntries, shownSectionAbove: new Map<string, string | null>() }
     }
 
     const routeProjectedEntries = applyMatchedCompositionRouteGoalProjection(compositionProjectedEntries, goalId)
-    return applyPersonalCurriculumProjection(
-      normalizeLearnerProjectedEntries(routeProjectedEntries),
-      graphSourceLandscapeEntries,
+    // A subject delivered without a view: one place for every goal and cluster, its clusters marked as sections (rules
+    // 1 and 2 of 3 December 2026), before the Personal Curriculum keeps the first of several places. Legacy phase hints
+    // never prune such a catalog: the Cockpit reads the tree the backend reads.
+    // A task belongs to the unit of what it examines (rule of 3 December 2026): the last step of the learner's tree,
+    // shared by the goal tree, the learner map and the focus picker. The trainer above keeps the authored view. A
+    // section or catalog cluster the rules leave without a goal is not shown; a focus or route on it reads as the
+    // nearest shown section above.
+    const placed = placeLearnerTreeUnits(routeProjectedEntries, {
+      catalogUnitLandscapeIds,
+      learnerSourceEntries: graphSourceLandscapeEntries,
       language,
-    )
+    })
+    return { entries: placed.entries, shownSectionAbove: placed.shownSectionAbove }
   }, [
     activeFilter,
     effectiveMatchedCompositionViewsByLandscapeId,
+    noViewLandscapeIds,
     graphSourceLandscapeEntries,
     goalId,
     learnerPersonalCurriculum,
     language,
     role,
     runtimeCatalogState,
+    selectedLandscapeId,
     stableCompositionRequests,
   ])
+  const projectedLandscapeEntries = learnerTree.entries
+  /** The goal the Cockpit shows for an id: a section it does not show reads as the nearest shown section above. */
+  const shownGoalIdOf = useCallback((id: string): string | undefined => {
+    const above = learnerTree.shownSectionAbove.get(id)
+    return above === undefined ? id : above ?? undefined
+  }, [learnerTree])
 
   const projectedCurrentLandscapeEntry = useMemo(() => {
     const targetLandscapeId = currentLandscapeEntry?.meta.landscapeId ?? selectedLandscapeId
@@ -795,11 +831,12 @@ export function useAppCore({
 
   const currentGoal = useMemo(() => {
     if (goalId) {
-      const candidate = goalIndexAll.get(goalId)
+      const shownId = shownGoalIdOf(goalId)
+      const candidate = shownId === undefined ? undefined : goalIndexAll.get(shownId)
       if (candidate) return candidate
     }
     return goals[0] ?? null
-  }, [goalId, goalIndexAll, goals])
+  }, [goalId, goalIndexAll, goals, shownGoalIdOf])
 
   const currentGoalId = currentGoal?.id ?? ''
 
@@ -1069,6 +1106,7 @@ export function useAppCore({
     handleFilterChange,
     currentGoal,
     goalIndexAll,
+    shownGoalIdOf,
     // Exposing source references builds no extra index on the default tree path.
     prerequisiteGoalSources: graphSourceLandscapeEntries,
     getMasteryValue,
