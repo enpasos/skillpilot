@@ -20,7 +20,12 @@ file nor its password.
    you have **SkillPilot Coach** at hand, offered in Claude or downloaded as a
    file. Learning progress stays.
 2. Open the plugin's **Connectors** tab and connect the included **SkillPilot**
-   connector.
+   connector. Claude may show a dialog titled **Add custom connector** in
+   which the name `skillpilot` and the address
+   `https://mcp-claude.skillpilot.com/mcp` are already filled in (seen on
+   4 December 2026). Keep the two choices Claude marks as **Detected**,
+   **Sign in now** and **Use Claude's published identity**, add no request
+   header and confirm.
 3. Approve the OAuth connection. A published Directory connection may remain
    active when it references the same SkillPilot MCP URL. Do not add another
    manual custom connector for that URL.

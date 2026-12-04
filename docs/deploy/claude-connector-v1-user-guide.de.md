@@ -22,7 +22,12 @@ ID-Datei noch ihr Passwort.
    angeboten oder als heruntergeladene Datei. Der Lernfortschritt bleibt
    erhalten.
 2. Öffne im Plugin den Bereich **Konnektoren** und verbinde den enthaltenen
-   Konnektor **SkillPilot**.
+   Konnektor **SkillPilot**. Claude zeigt dabei unter Umständen einen Dialog
+   **Add custom connector**, in dem der Name `skillpilot` und die Adresse
+   `https://mcp-claude.skillpilot.com/mcp` schon eingetragen sind (gesehen am
+   4. Dezember 2026). Lass die beiden Optionen stehen, die Claude als
+   **Detected** markiert, **Sign in now** und **Use Claude's published
+   identity**, füge keinen Request-Header hinzu und bestätige.
 3. Bestätige den OAuth-Zugriff. Eine veröffentlichte Directory-Verbindung darf
    aktiv bleiben, wenn sie dieselbe SkillPilot-MCP-URL verwendet. Lege für diese
    URL keinen weiteren manuellen benutzerdefinierten Konnektor an.
