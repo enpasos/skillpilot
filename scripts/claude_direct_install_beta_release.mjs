@@ -1088,7 +1088,7 @@ export function prepareClaudeDirectInstallBetaPublication({
   const manifest = loadPluginManifest(paths.manifestPath, lane);
   assertCanonicalTimestamp(preparedAt, "preparedAt");
 
-  validateExistingRegistryBeforePrepare(paths.publicationRoot, lane);
+  validateExistingRegistryBeforePrepare(paths.publicationRoot, lane, repositoryRoot);
   const built = buildCurrentPackage({ paths, buildPackage });
   try {
     assertEqual(built.sha256, lane.candidate.sha256, "rebuilt candidate SHA-256");
@@ -1531,7 +1531,7 @@ function validateRequirements(requirements, label) {
   assertBoolean(requirements.voiceMode, `${label}.voiceMode`);
 }
 
-function validateExistingRegistryBeforePrepare(publicationRoot, lane) {
+function validateExistingRegistryBeforePrepare(publicationRoot, lane, repositoryRoot) {
   if (!existsSync(publicationRoot)) {
     return;
   }
@@ -1553,9 +1553,32 @@ function validateExistingRegistryBeforePrepare(publicationRoot, lane) {
   if (existsSync(indexPath)) {
     assertRegularFile(indexPath, "existing Claude plugin publication index");
     const existingIndex = readJson(indexPath, "existing Claude plugin publication index");
-    const existingPlugin = validateClaudePluginPublicationIndex(existingIndex, lane);
+    // The index a release left behind is checked against that release's own archived dossier:
+    // a version before the cutover carries the plugin's earlier name, address and notice, and
+    // the lane of the candidate that replaces it describes none of them.
+    const existingVersion = existingIndex?.plugins?.[0]?.version;
+    const existingLane = existingVersion === lane.candidate.version
+      ? lane
+      : archivedDirectInstallLane(repositoryRoot, existingVersion);
+    const existingPlugin = validateClaudePluginPublicationIndex(existingIndex, existingLane);
     validateIndexedArtifact(publicationRoot, existingPlugin);
   }
+}
+
+function archivedDirectInstallLane(repositoryRoot, version) {
+  assertSemanticVersion(version, "existing index version");
+  const lanePath = resolveWithin(repositoryRoot,
+    `${packageRelativeRoot}/release/history/${version}/direct-install-beta.json`,
+    "archived direct-install lane");
+  if (!existsSync(lanePath)) {
+    throw new Error(
+      `The existing Claude plugin publication index names version ${version}, which has no archived dossier.`,
+    );
+  }
+  const archived = readJson(lanePath, "archived direct-install lane");
+  validateDirectInstallBetaLane(archived);
+  assertEqual(archived.candidate.version, version, "archived direct-install lane version");
+  return archived;
 }
 
 function validateClosedPublicationRegistry(publicationRoot, lane, index, manifest) {

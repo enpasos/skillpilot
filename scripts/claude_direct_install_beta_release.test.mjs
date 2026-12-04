@@ -620,6 +620,52 @@ test("prepare writes only the closed index and immutable versioned artifact, the
   });
 });
 
+test("prepare checks an index of the earlier plugin name against that release's own dossier", () => {
+  const temporary = mkdtempSync(resolve(tmpdir(), "skillpilot-claude-prepare-earlier-"));
+  try {
+    const stage = (name) => {
+      const staged = resolve(temporary, name, "claude-plugin-publication");
+      cpSync(resolve(repositoryRoot, publicationRelativeRoot), staged, { recursive: true });
+      return staged;
+    };
+    const staged = stage("valid");
+    const earlier = readJson(resolve(staged, "index.json")).plugins[0];
+    assert.equal(earlier.id, "skillpilot-coach-v1", "the checked-in index is release history of the earlier name");
+    const earlierArtifact = resolve(staged, earlier.id, earlier.version, `sha256-${earlier.sha256}`, earlier.filename);
+    const earlierBytes = readFileSync(earlierArtifact);
+
+    const result = prepareClaudeDirectInstallBetaPublication({
+      repositoryRoot, publicationRoot: staged, preparedAt: "2026-12-04T00:00:00.000Z",
+    });
+
+    const prepared = readJson(resolve(staged, "index.json")).plugins[0];
+    assert.equal(prepared.id, canonicalLane.plugin.id);
+    assert.equal(prepared.version, canonicalLane.candidate.version);
+    assert.equal(prepared.sha256, canonicalLane.candidate.sha256);
+    assert.equal(result.sha256, canonicalLane.candidate.sha256);
+    assert.deepEqual(readFileSync(earlierArtifact), earlierBytes, "the archive of the earlier name stays as it is");
+
+    // The earlier index is still checked: against its own dossier, not waved through.
+    const tampered = stage("tampered");
+    const index = readJson(resolve(tampered, "index.json"));
+    index.plugins[0].privacyUrl = canonicalLane.plugin.privacyUrl;
+    writeFileSync(resolve(tampered, "index.json"), `${JSON.stringify(index, null, 2)}\n`);
+    assert.throws(() => prepareClaudeDirectInstallBetaPublication({
+      repositoryRoot, publicationRoot: tampered, preparedAt: "2026-12-04T00:00:00.000Z",
+    }), /privacyUrl/u);
+
+    const unknown = stage("unknown");
+    const unknownIndex = readJson(resolve(unknown, "index.json"));
+    unknownIndex.plugins[0].version = "1.0.99";
+    writeFileSync(resolve(unknown, "index.json"), `${JSON.stringify(unknownIndex, null, 2)}\n`);
+    assert.throws(() => prepareClaudeDirectInstallBetaPublication({
+      repositoryRoot, publicationRoot: unknown, preparedAt: "2026-12-04T00:00:00.000Z",
+    }), /has no archived dossier/u);
+  } finally {
+    rmSync(temporary, { recursive: true, force: true });
+  }
+});
+
 test("local candidate preparation preserves the served index and verifies candidate bytes separately", () => {
   withFixture(({ root, publicationRoot }) => {
     const buildPackage = fixtureBuilder(deterministicBytes);

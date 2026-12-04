@@ -229,6 +229,12 @@ const candidateBoundGates = new Set([
   "reproducible-plugin-archive",
   "public-github-source-sanitization",
 ]);
+// The cutover of 3 and 4 December 2026 gave the plugin its one endpoint and its name. A record
+// of these gates that was made with a plugin of another name proves neither and does not carry
+// over: the automated coach test through Claude's web interface has to run with this plugin.
+const identityBoundGates = new Set([
+  "automated-coach-web-ui-e2e",
+]);
 const expectedSubmissionPrerequisiteEvidence = [
   {
     gateId: "public-github-source-sanitization",
@@ -444,6 +450,7 @@ export function verifyClaudePluginV1Release({
     entries: evidenceEntries,
     gateIds: new Set(gateIds),
     baseline,
+    otherIdentityDigests: candidateDigestsOfOtherIdentities(repositoryRoot, baseline?.pluginIdentity),
     check,
   });
 
@@ -672,24 +679,55 @@ export function buildCurrentPluginBaseline({
   };
 }
 
+// archiveName is the name the archive carries in its baseline (archive.name): a dossier made
+// under the plugin's earlier name is reproduced with that name, the current one by default.
 export function calculatePluginCandidateContractSha256({
   baseRevision,
   files,
   archiveSha256,
   remoteContract,
+  archiveName = archiveLabel,
 }) {
   const records = [
     `base:${baseRevision}\n`,
     ...files.map((entry) => `file:${entry.path}\0${entry.sha256}\n`),
-    `package:${archiveLabel}\0${archiveSha256}\n`,
+    `package:${archiveName}\0${archiveSha256}\n`,
     `remote:${stableStringify(remoteContract)}\n`,
   ].sort((left, right) => compareCodeUnits(left, right));
   return sha256(Buffer.from(records.join(""), "utf8"));
 }
 
-function validateEvidence({ entries, gateIds, baseline, check }) {
+// The candidate digests of every archived dossier whose plugin carries another name.
+function candidateDigestsOfOtherIdentities(repositoryRoot, pluginIdentity) {
+  const digests = new Set();
+  const historyRoot = safeRepositoryPath(repositoryRoot, historicalReleaseRoot);
+  if (!existsSync(historyRoot)) return digests;
+  for (const versionEntry of readdirSync(historyRoot, { withFileTypes: true })) {
+    if (!versionEntry.isDirectory()) continue;
+    const baselinePath = resolve(historyRoot, versionEntry.name, "contract-baseline.json");
+    if (!existsSync(baselinePath)) continue;
+    let historical;
+    try {
+      historical = JSON.parse(readFileSync(baselinePath, "utf8"));
+    } catch {
+      continue;
+    }
+    if (historical?.pluginIdentity !== pluginIdentity
+        && /^[0-9a-f]{64}$/u.test(historical?.candidateContractSha256 ?? "")) {
+      digests.add(historical.candidateContractSha256);
+    }
+  }
+  return digests;
+}
+
+function validateEvidence({ entries, gateIds, baseline, otherIdentityDigests = new Set(), check }) {
   for (const entry of entries) {
     const entryGateIds = Array.isArray(entry?.gateIds) ? entry.gateIds : [];
+    check(
+      !entryGateIds.some((gateId) => identityBoundGates.has(gateId))
+        || !otherIdentityDigests.has(entry?.candidateContractSha256),
+      `Plugin evidence ${entry?.id ?? "UNKNOWN"} was made with a plugin of another name and does not carry over across the cutover.`,
+    );
     const entryLifecycleStates = Array.isArray(entry?.lifecycleStates)
       ? entry.lifecycleStates
       : [];

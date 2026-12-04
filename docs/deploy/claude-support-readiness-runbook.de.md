@@ -63,11 +63,14 @@ die nicht authentifizierte MCP-Challenge.
 
 Während eines Backend-Rollouts akzeptiert die Publikationsprüfung die exakte unveränderliche
 eingecheckte Veröffentlichung, den ausdrücklich ausgewählten bereits veröffentlichten Build
-**1.1.12** oder die aktuell lokal mit dem deterministischen Build-Generator des Backends
+**1.1.16** oder die aktuell lokal mit dem deterministischen Build-Generator des Backends
 reproduzierte Veröffentlichung. Der historische Build wird gegen sein
 unveränderliches archiviertes Dossier, die protokollierte Publikationsbindung und das aufbewahrte Archiv verifiziert;
 sein erwarteter Index wird aus lokalen Release-Metadaten rekonstruiert. Die Vorbereitung von
-**1.1.13** setzt daher nicht voraus, dass dieser Nachfolger bereits ausgerollt ist.
+**1.2.0** setzt daher nicht voraus, dass dieser Nachfolger bereits ausgerollt ist.
+Die Connector-Prüfungen gehen an den Host, den das ausgelieferte Plugin nennt: an den früheren Host
+bei einer Version unter 1.2.0, an den einen Endpunkt ab 1.2.0. Eine Website und ein Connector
+unterschiedlicher Stände bestehen deshalb nie gemeinsam.
 Jeder Pfad verifiziert den gesamten Index und das gesamte Archiv; eine beliebige Remote-Version
 oder ein beliebiger Hash wird niemals akzeptiert. Temporäre Build-Ressourcen werden nach der
 Prüfung entfernt. Der gemeldete Kandidat benennt die tatsächlich ausgelieferte Veröffentlichung.
@@ -287,6 +290,13 @@ curl --silent --show-error --proto '=https' --max-time 10 --dump-header - \
   --output /dev/null \
   https://mcp-claude.skillpilot.com/mcp
 ```
+
+Solange nach der Umschaltung die beiden Nginx-Includes des früheren Hosts noch installiert sind
+(Release-Runbook, Abschnitt 11.2, Schritt 5), nennt dessen TLS-Vhost weiterhin den internen Pfad
+des Connectors, und das Widerrufswerkzeug lehnt mit `claude_v1_proxy_still_active` ab, obwohl der
+dauerhafte Host eingedämmt ist. Nehmen Sie vor `nginx -t` und dem Neuladen die Include-Zeile des
+früheren TLS-Vhosts (installiert aus der früheren Vorlage `skillpilot-claude-connector-v1.conf`)
+aus der übergeordneten Include-Liste und behalten Sie seine Datei für einen Rollback.
 
 Wiederholen Sie anschließend `plan` mit der Vorfallskennung `SPINC-...`. Erst danach darf der
 Security Owner diese vier frischen Zählerstände, den `targetSha256` dieses Plans sowie dessen

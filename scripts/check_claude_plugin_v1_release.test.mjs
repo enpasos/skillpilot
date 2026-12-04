@@ -13,6 +13,7 @@ import { dirname, resolve } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import {
+  calculatePluginCandidateContractSha256,
   verifyClaudePluginV1Release,
 } from "./check_claude_plugin_v1_release.mjs";
 
@@ -484,6 +485,60 @@ test("a service test made with an earlier candidate still passes its gate", (t) 
   });
 
   assert.deepEqual(result.errors, []);
+});
+
+test("a web run made with the plugin's earlier name does not pass the reopened gate", (t) => {
+  const fixture = createFixture(t);
+  promoteAllPluginGates(fixture, "READY_FOR_SUBMISSION");
+  const evidence = readJson(fixture, `${releasePath}/evidence-manifest.json`);
+  // The record of 28 November 2026 as the archived 1.1.16 dossier keeps it: approved, and made
+  // with the candidate of the earlier name at the earlier endpoint.
+  const archived = evidenceEntry(
+    readJson(fixture, `${releasePath}/history/1.1.16/evidence-manifest.json`),
+    "automated-coach-web-ui-e2e-final-candidate",
+  );
+  assert.equal(archived.status, "approved");
+  const index = evidence.entries.findIndex(({ id }) => id === archived.id);
+  assert.notEqual(index, -1);
+  evidence.entries[index] = archived;
+  writeJson(fixture, `${releasePath}/evidence-manifest.json`, evidence);
+
+  const result = verifyClaudePluginV1Release({
+    repositoryRoot: fixture,
+    expectedState: "READY_FOR_SUBMISSION",
+  });
+
+  assert.match(
+    result.errors.join("\n"),
+    /automated-coach-web-ui-e2e-final-candidate was made with a plugin of another name and does not carry over across the cutover/u,
+  );
+});
+
+test("a dossier's candidate digest is reproduced with the archive name of its own baseline", () => {
+  for (const [path, archiveName] of [
+    [`${releasePath}/history/1.1.16/contract-baseline.json`, "skillpilot-coach-v1.plugin"],
+    [`${releasePath}/contract-baseline.json`, "skillpilot-coach.plugin"],
+  ]) {
+    const baseline = readJson(repositoryRoot, path);
+    assert.equal(baseline.archive.name, archiveName);
+    const reproduce = (name) => calculatePluginCandidateContractSha256({
+      baseRevision: baseline.baseRevision,
+      files: baseline.files,
+      archiveSha256: baseline.archive.sha256,
+      remoteContract: baseline.remoteContract,
+      ...(name === undefined ? {} : { archiveName: name }),
+    });
+    assert.equal(reproduce(baseline.archive.name), baseline.candidateContractSha256, path);
+    assert.notEqual(reproduce("another-name.plugin"), baseline.candidateContractSha256, path);
+  }
+  // Without a name the function reproduces the current dossier and no dossier of the earlier name.
+  const current = readJson(repositoryRoot, `${releasePath}/contract-baseline.json`);
+  assert.equal(calculatePluginCandidateContractSha256({
+    baseRevision: current.baseRevision,
+    files: current.files,
+    archiveSha256: current.archive.sha256,
+    remoteContract: current.remoteContract,
+  }), current.candidateContractSha256);
 });
 
 test("a record that carries over must still name the candidate it was made with", (t) => {

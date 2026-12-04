@@ -484,7 +484,10 @@ certificate, and `200` for the earlier host.
 4. Publish the plugin that names the permanent endpoint (section 10).
 5. Remove the earlier host once the checks have passed and a rollback is no
    longer wanted: its two nginx includes, then its certificate and its DNS
-   record.
+   record. Until then an incident revocation first takes the earlier TLS
+   vhost out of the include list (support readiness runbook, incident
+   containment), because the revocation tool refuses while any loaded vhost
+   names the connector's internal path.
 
 A rollback after the cutover is the deployment of a state that names the
 earlier host again. The connections made at the permanent host stop working

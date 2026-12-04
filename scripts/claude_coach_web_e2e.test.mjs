@@ -198,6 +198,32 @@ const retrieved = (session, extra = {}) => ({
   responsePreview: 'State version: 7\nLanguage: de\nLevel completion:\n  Calculation status: valid', responseTruncated: true, isError: false, ...extra,
 })
 
+test('a load of the earlier plugin\'s skill is recorded as that skill and is no evidence for the candidate', async () => {
+  const context = { catalog: sources.toolCatalog, inputs: sources.toolInputs, candidate: sources.candidate }
+  const skillOf = label => observationEvents(turn({ skillBlocks: [label] }), 'start', context).find(event => event.name === 'Skill')?.input.skill
+  assert.equal(sources.candidate.skillId, 'skillpilot-coach:skillpilot-coach')
+  assert.equal(skillOf('Skill geladen skillpilot-coach (skillpilot-coach)'), sources.candidate.skillId)
+  assert.equal(skillOf('SkillPilot Coach'), sources.candidate.skillId, 'A block that spells out no plugin name counts as the candidate')
+  assert.equal(skillOf('Skill geladen skillpilot-coach-v1 (skillpilot-coach-v1)'), 'skillpilot-coach-v1:skillpilot-coach-v1')
+  assert.equal(skillOf('Skill geladen skillpilot-coach-v1:skillpilot-coach-v1'), 'skillpilot-coach-v1:skillpilot-coach-v1')
+
+  const skillCheckFails = async label => {
+    const run = harness(['pause-after-start'])
+    const report = await play(run, action => {
+      if (action.action === 'preflight') return preflightOk
+      const session = sessionOf({ message: run.state.cases['pause-after-start'].preparedPrompt })
+      if (action.action === 'new-chat') return firstTurn({ skillBlocks: [label], connectorLoads: ['skillpilot geladen'], toolCalls: [retrieved(session)] })
+      return turn({ toolCalls: [retrieved(session)] })
+    })
+    const check = report.cases[0].deterministic.checks.find(({ id }) => id === 'skill-loaded-first-turn')
+    assert.ok(check, 'The scenario checks that the plugin skill was loaded')
+    return !check.passed
+  }
+  assert.equal(await skillCheckFails('Skill geladen skillpilot-coach (skillpilot-coach)'), false)
+  assert.equal(await skillCheckFails('Skill geladen skillpilot-coach-v1 (skillpilot-coach-v1)'), true,
+    'The earlier plugin beside a working connector does not pass the skill check of the new plugin')
+})
+
 test('the display of claude.ai without tool names passes, and says what it could not decide', async () => {
   const run = harness(['pause-after-start'])
   const report = await play(run, action => {

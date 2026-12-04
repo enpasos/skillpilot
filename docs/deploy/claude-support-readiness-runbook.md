@@ -63,11 +63,14 @@ the unauthenticated MCP challenge.
 
 During a backend rollout, the publication check accepts the exact immutable
 checked-in publication, the explicitly selected already published build
-**1.1.12**, or the current publication reproduced locally with the backend's
+**1.1.16**, or the current publication reproduced locally with the backend's
 deterministic build generator. The historical build is verified against its
 immutable archived dossier, recorded publication binding and retained archive;
 its expected index is reconstructed from local release metadata. Preparing
-**1.1.13** therefore does not require that successor to be deployed already.
+**1.2.0** therefore does not require that successor to be deployed already.
+The connector checks go to the host the served plugin names: the earlier host
+for a version below 1.2.0, the one endpoint from 1.2.0 on. A website and a
+connector of different states therefore never pass together.
 Every path verifies the entire index and archive; an arbitrary remote version
 or hash is never accepted. Temporary build resources are removed after the
 check. The reported candidate identifies the publication actually served.
@@ -287,6 +290,14 @@ curl --silent --show-error --proto '=https' --max-time 10 --dump-header - \
   --output /dev/null \
   https://mcp-claude.skillpilot.com/mcp
 ```
+
+While the two nginx includes of the earlier host are still installed after
+the cutover (release runbook, section 11.2, step 5), its TLS vhost still names
+the connector's internal path, and the revocation tool refuses with
+`claude_v1_proxy_still_active` although the permanent host is contained. Take
+the include line of the earlier TLS vhost (installed from the earlier template
+`skillpilot-claude-connector-v1.conf`) out of the parent include list before
+`nginx -t` and the reload, and keep its file for a rollback.
 
 Then repeat `plan` with the incident's `SPINC-...` identifier. Only then may the
 security owner copy those four fresh counts, that plan's `targetSha256` and its

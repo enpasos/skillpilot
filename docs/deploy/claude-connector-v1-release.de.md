@@ -474,6 +474,9 @@ für den früheren Host.
 4. Veröffentlichen Sie das Plugin, das den dauerhaften Endpunkt nennt (Abschnitt 10).
 5. Entfernen Sie den früheren Host, sobald die Prüfungen bestanden sind und kein Rollback mehr
    gewünscht ist: seine beiden Nginx-Includes, danach sein Zertifikat und seinen DNS-Eintrag.
+   Bis dahin nimmt ein Widerruf im Vorfall zuerst den früheren TLS-Vhost aus der Include-Liste
+   (Runbook zur Supportbereitschaft, Eindämmung im Vorfall), weil das Widerrufswerkzeug ablehnt,
+   solange ein geladener Vhost den internen Pfad des Connectors nennt.
 
 Ein Rollback nach der Umschaltung ist das Deployment eines Stands, der wieder den früheren Host
 nennt. Die Verbindungen, die am dauerhaften Host entstanden sind, arbeiten damit nicht mehr, und
