@@ -4510,4 +4510,60 @@ class ClaudeV1CompletionRouteIntegrationTest {
         assertThat(resumed.activeGoalId()).isEqualTo(offered);
         assertThat(learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(offered);
     }
+
+    @ParameterizedTest(name = "{0}, {1}, {2}: {3}")
+    @org.junit.jupiter.params.provider.MethodSource("historicalQ4PlanSelections")
+    void hessianQ4CutKeepsHistoricalPlanSelections(String stage, String duration, String course, String section,
+                                                    com.fasterxml.jackson.databind.JsonNode capture) throws Exception {
+        String physics = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
+        selectHessianMotionUnit(duration, stage, course);
+        var block = replayHistoricalHessianBlock(physics, capture);
+        String target = capture.required("target").asText();
+        var fresh = learners.resolveLearningPlanGoalIds(learnerId, physics, block.focusGoalIds());
+        if (section.equals("learner/physics-b034-nuclear-sekii")) {
+            // The cross-stage predecessor held radiation risk. New selections put that goal in the first child.
+            String radiationRisk = "bb5c5eab-2fc1-5336-b8cf-14d147695487";
+            assertThat(block.atomicGoalIds()).contains(radiationRisk);
+            assertThat(fresh).doesNotContain(radiationRisk);
+        } else if (section.equals("learner/physics-b034-stars")) {
+            // Reusing the star section ID must preserve the one-goal block saved under its previous title.
+            assertThat(block.atomicGoalIds()).containsExactly(target);
+            assertThat(fresh).contains(target);
+        } else if ("CrossStage".equals(stage) && section.equals("authored/physics-b034-assessments")) {
+            assertThat(fresh).isEmpty();
+        }
+        var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
+        boolean semester = section.equals("learner/physics-q4");
+        String offered = offerHistoricalHessianGoal(physics, block, target, !semester, today);
+        if (capture.has("beforeCutFallback")) {
+            // A separately tracked explicit-plan issue also occurred against the uncut historical view.
+            assertThat(capture.required("beforeCutFallback").asText()).isEqualTo(MOTION_OPENING);
+            assertThat(offered).isIn(target, MOTION_OPENING);
+        } else {
+            assertThat(offered).isEqualTo(target);
+        }
+        assertHistoricalHessianResume(offered, today);
+    }
+
+    private static java.util.stream.Stream<org.junit.jupiter.params.provider.Arguments> historicalQ4PlanSelections()
+            throws java.io.IOException {
+        try (var input = ClaudeV1CompletionRouteIntegrationTest.class
+                .getResourceAsStream("/fixtures/he-physics-q4-before-cut-20261204.json")) {
+            assertThat(input).isNotNull();
+            var fixture = new ObjectMapper().readTree(input);
+            var examples = java.util.stream.Stream.<org.junit.jupiter.params.provider.Arguments>builder();
+            for (var scope : fixture.required("scopes")) {
+                for (var entry : scope.required("examples").properties()) {
+                    var capture = (com.fasterxml.jackson.databind.node.ObjectNode) entry.getValue();
+                    var block = (com.fasterxml.jackson.databind.node.ObjectNode) capture.required("block");
+                    String selection = block.required("atomicGoalIds").asText();
+                    block.set("atomicGoalIds", fixture.required("selections").required(selection));
+                    examples.add(org.junit.jupiter.params.provider.Arguments.of(scope.required("stage").asText(),
+                            scope.required("duration").asText(null), scope.required("course").asText(),
+                            entry.getKey(), capture));
+                }
+            }
+            return examples.build();
+        }
+    }
 }

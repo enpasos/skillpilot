@@ -279,7 +279,9 @@ for (const profile of ['GK', 'LK'] as const) {
       `${profile}: ${childId} belongs directly under ${parentId}`)
   }
   const riskGoalId = 'bb5c5eab-2fc1-5336-b8cf-14d147695487'
-  assert(structure(view, 'b034-preserved-rootNodes-0-children-13-children-3').children
+  const decay = structure(view, 'physics-q4-radioactive-decay')
+  assert(structure(view, 'b034-preserved-rootNodes-0-children-13-children-3').children.includes(decay))
+  assert(flatten(decay.children)
     .some(node => node.kind !== 'structure' && node.goalId === riskGoalId),
   'Late risk evaluation must remain beside applications in Q4 nuclear physics.')
   assert(!flatten(structure(view, 'physics-b034-nuclear').children)

@@ -942,8 +942,230 @@ def move_q3_reference(topics, reference_id, source_id, destination_id):
         topics[destination_id]["children"].append(node)
 
 
+Q4_GROUPS = {
+    ('he-physics-topic-ab636b78-6031-5a5b-afa2-9ffefbdd5dda', 'he-physics-topic-ab636b78-6031-5a5b-afa2-9ffefbdd5dda'): (
+        ("physics-q4-double-slit", "Quantenobjekte am Doppelspalt: Zufall, Interferenz, Komplementarität", (
+            "a359c859-eee0-40ef-a9d1-88db2e6c55b2",
+            "4245c54f-d609-41bc-9eff-e9ceeff4902f",
+            "5c57dbc7-d258-4aad-a84c-e773f3c493ae",
+            "1a1c09f0-96b7-4c33-a623-0e8101537876",
+            "c5413852-abae-566b-b435-f9939209ca63",
+            "6031bed0-9baa-4f45-b2a5-57ffb00d39cc",
+        )),
+        ("physics-q4-potential-well", "Atommodell im Potenzialtopf", (
+            "b1f00a6d-1a03-496c-b1bd-c1f2259f59a8",
+            "8ea46612-7f0d-4ef4-a732-9428e640ae92",
+            "51bc5513-6879-548f-b19a-9746b667f1a3",
+            "cc2d5e8e-4599-54ac-b8de-87c8cfd39ea7",
+            "ad021f2e-6b94-5e6e-a264-3d1110094b87",
+            "d5bff282-741f-4cc5-9622-b77584fdcc5a",
+            "43adaa0b-1f37-5d55-a496-6900555274a1",
+        )),
+        ("physics-q4-uncertainty", "Unbestimmtheit und Messung", (
+            "f6e5929f-d52a-42a4-a5d2-ff498ee7083f",
+            "9e881b3b-68cd-5f52-819f-c2e33b5ba631",
+            "b05da028-65e4-5cd1-a13c-6c1a95b6dfdf",
+            "8c97c234-a932-5e84-aed5-237b4e2a8336",
+            "aef1e312-6a0c-5323-9202-c22ae84086f2",
+            "48e3d6c2-00bf-5afd-8846-ba3dbd01e96d",
+            "52b6722a-b3b2-5d2d-a507-0215532b0422",
+        )),
+        ("physics-q4-quantum-worldview", "Quantenphysikalisches Weltbild", (
+            "defe44d2-c3d3-456b-a786-fad2cef13fe8",
+            "727d0946-7019-50ed-8fc6-85db12508733",
+            "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+        )),
+    ),
+    ('b034-preserved-rootNodes-0-children-13-children-3', 'b034-preserved-rootNodes-0-children-11-children-4-children-3'): (
+        ("physics-q4-radioactive-decay", "Radioaktive Strahlung und Zerfallsgesetze", (
+            "e5c08365-a0d3-592c-ad8e-d2c2c6e2b717",
+            "bb5c5eab-2fc1-5336-b8cf-14d147695487",
+            "a12fddce-0215-58d9-bd91-21be8a960d25",
+            "3b50255a-6b01-578b-8f5c-4383536a3221",
+            "64b30d2e-cbe1-55d8-915a-a050d736b96e",
+            "e6a50c74-c922-508c-aa27-07bac2566955",
+            "b1ad9493-acca-5366-9ecd-4b7bf7edaf4a",
+        )),
+        ("physics-b034-nuclear", "Bindungsenergie, Kernreaktionen und Kernmodelle", (
+            "cde9b548-2cf4-59ad-b5d4-a71872afbe56",
+            "50877233-7abf-54df-b347-6d3224678fc9",
+            "7d78da7f-6af5-440a-9d6b-6cab4bee8dd2",
+            "7e719cc2-0866-5267-a252-e7e7ac0d03f1",
+            "5492f0e0-cbae-574e-a853-182616205ed3",
+            "6e7c35e0-7a38-5996-a42e-005038eff0db",
+            "76bcbdcb-3003-5e6a-952e-aa36eb8f97ee",
+        )),
+    ),
+    ('he-physics-topic-157c404a-e14b-598a-9389-6924f8f9262e', 'he-physics-topic-157c404a-e14b-598a-9389-6924f8f9262e'): (
+        ("physics-q4-relativity-postulates", "Postulate, Zeitdilatation und Längenkontraktion", (
+            "a684bec1-ba59-59d0-98d2-4ca37236f64c",
+            "512f81af-1480-56a8-ae52-af3aa1a6a859",
+            "a08e33db-d821-457b-86dd-870e7648c5f4",
+            "19aef2ed-eb46-55b1-9486-ee83f7520bb6",
+            "0c305cf9-3923-51cf-a9ae-5849edc99c9f",
+            "a9169a74-de19-54a9-a8ac-a2ce43c7342e",
+            "6ebb6182-f221-5f4c-b112-4ac72b104321",
+        )),
+        ("physics-q4-lorentz-energy", "Lorentztransformation, Masse und Energie", (
+            "57ec031c-9a91-5331-81a7-6ef900f7c63e",
+            "2239cb67-82cb-585f-ab82-e1f2510eb4f7",
+            "79da5c34-86b2-5c10-9726-9de886ccef7d",
+            "bfea7a23-1ce1-4a42-badd-1fc9bf30124a",
+        )),
+    ),
+    ('b034-preserved-rootNodes-0-children-13-children-7', 'b034-preserved-rootNodes-0-children-11-children-4-children-7'): (
+        ("physics-q4-solar-system", "Unser Sonnensystem", (
+            "af5dfdbc-5fd6-5c3e-a81b-093cb7c14b93",
+            "37013646-f13a-5faf-954c-940f2fd7502f",
+            "982df2f3-e040-5f4b-b668-0fe05d994b29",
+            "2b700858-bc2e-5ddf-a791-b14d44160480",
+            "7c986fca-1129-5eff-a17e-0a04bb7346ee",
+        )),
+        ("physics-q4-cosmology", "Kosmologie", (
+            "1b060e79-dc2d-5e4e-abb5-42eca39f9cc7",
+            "c52d55c3-b687-586c-b0f9-8ffcd1069424",
+            "db0394ca-297c-5892-b414-525ec186f928",
+            "3d466956-04fb-58d7-9008-ad8090f8706d",
+            "b4772b06-b10c-52dd-841b-a96ffb7c7e28",
+            "6ae54ff9-dc3b-563b-b2ee-09a0f0d00162",
+        )),
+        ("physics-b034-stars", "Sonne und Sterne", (
+            "4c5c7cb1-f238-52c8-b82c-159c6c299c0e",
+            "9b47a758-1b5d-5906-84c9-8621050d5aa5",
+            "6f896466-e0ec-5f8d-82ad-2890433c82ba",
+        )),
+        ("physics-q4-sky-observation", "Vertiefung: Himmelsbeobachtung", (
+            "2bc068de-5d2b-5f94-bd51-755982befb6f",
+            "0a172021-dfd9-5926-b92c-c01a9dfe9aa8",
+            "db6b8de4-21e0-58e8-a347-2ae39f538f92",
+            "5cf160e5-e0c2-5552-b2cf-0f04871c5e7e",
+            "826af579-3e51-5ac9-bc2a-208d8a2fc99e",
+        )),
+        ("physics-q4-stellar-spectra", "Vertiefung: Sonne und Sternspektren", (
+            "94a3a80e-f1de-51a2-b834-1e3431c5d3ca",
+            "4e823349-b60c-5d2a-b96f-d3f23ae50e3a",
+            "a7bec355-48c5-5107-bfab-d6956f9c9205",
+            "da3169ae-c72a-5782-ad95-408167a5c6da",
+        )),
+        ("physics-q4-stars-and-gravity", "Vertiefung: Sterne, Doppelsterne und Gravitationswellen", (
+            "e07f36de-2819-59f8-a707-fa25b4633ed3",
+            "14d99a65-8d58-5647-88ab-02137b96d55b",
+            "ba16948b-5e07-54af-b77b-776e677c6906",
+            "7c8f1e34-d81a-51a2-8aa0-a6ee8e1b03a4",
+        )),
+        ("physics-q4-galaxies-and-exoplanets", "Vertiefung: Galaxien, Kosmologie und Exoplaneten", (
+            "f203a552-fcf0-560c-baa2-47d4eb2379c8",
+            "aa0fa5fb-7bfb-5f9f-a606-3f7187cfb745",
+            "61e84097-57b9-5434-9909-8ed8368a7823",
+            "e28381b4-50ef-5cac-bfa4-b7c8e03aef82",
+            "e2014db8-c97f-5ce1-82c5-2a42741f4a61",
+            "a5031dfc-6d25-5a04-850a-5c7d8a254c21",
+        )),
+    ),
+}
+
+Q4_HISTORICAL_GROUPS = {
+    "physics-b034-nuclear": ("Kernreaktionen: Grundlagen", (
+        "50877233-7abf-54df-b347-6d3224678fc9",
+        "7d78da7f-6af5-440a-9d6b-6cab4bee8dd2",
+        "7e719cc2-0866-5267-a252-e7e7ac0d03f1",
+    )),
+    "physics-b034-nuclear-sekii": ("Kernreaktionen: Grundlagen", (
+        "7d78da7f-6af5-440a-9d6b-6cab4bee8dd2",
+        "bb5c5eab-2fc1-5336-b8cf-14d147695487",
+        "7e719cc2-0866-5267-a252-e7e7ac0d03f1",
+    )),
+    "physics-b034-stars": ("Sternentwicklung und Materiekreislauf", (
+        "6f896466-e0ec-5f8d-82ad-2890433c82ba",
+    )),
+}
+
+def q4_topic_groups(topics):
+    for (upper, cross), sections in Q4_GROUPS.items():
+        parent = topics.get(cross) or topics.get(upper)
+        if parent is None:
+            continue
+        if "physics-b034-nuclear-sekii" in topics and sections[0][0] == "physics-q4-radioactive-decay":
+            sections = [(("physics-b034-nuclear-sekii" if key == "physics-b034-nuclear" else key), label, refs)
+                        for key, label, refs in sections]
+        yield parent, sections
+
+
+def q4_generation_input(view):
+    """Restore the shared stage compiler’s input in its private working copy."""
+    topics = q3_topics(view)
+    if "physics-q4-double-slit" not in topics:
+        return view
+    result = copy.deepcopy(view)
+    topics = q3_topics(result)
+    for parent, sections in q4_topic_groups(topics):
+        planned = [key for key, _, _ in sections]
+        old_child = next((topics[key] for key in planned if key in Q4_HISTORICAL_GROUPS), None)
+        old_ids = Q4_HISTORICAL_GROUPS[old_child["id"]][1] if old_child else ()
+        outside = []
+        previous_members = []
+        for key in planned:
+            child = topics[key]
+            parent["children"].remove(child)
+            for node in child["children"]:
+                if old_child and (node.get("goalId") in old_ids or node.get("acquisitionPlacement")):
+                    previous_members.append(node)
+                else:
+                    outside.append(node)
+        parent["children"].extend(outside)
+        if old_child:
+            old_child["label"] = Q4_HISTORICAL_GROUPS[old_child["id"]][0]
+            old_child["children"] = previous_members
+            parent["children"].append(old_child)
+        parent.pop("childOrder", None)
+    return result
+
+
+def author_q4_structure(view):
+    """Group existing Q4 references, including compact catalog subtrees and both historical child IDs."""
+    topics = q3_topics(view)
+    if Q4_QUANTA not in topics:
+        return view
+    raw = role_atoms(view)["target"]
+    seeds = course_seeds(raw, GOALS, view["scope"])
+    basis = seeds | {required for seed in seeds for required in prerequisites(seed)}
+    def atoms(node):
+        return learning_atoms(node, raw & basis, basis)
+    for parent, sections in q4_topic_groups(topics):
+        children = parent["children"]
+        pools = [children]
+        for key, _, _ in sections:
+            if key in topics:
+                existing = topics[key]
+                children.remove(existing)
+                pools.append(existing["children"])
+        wanted = {r for _, _, refs in sections for r in refs}
+        references = {}
+        for pool in pools:
+            for node in list(pool):
+                goal = node.get("goalId")
+                if goal in wanted and node.get("projectionRole", "target") == "target" and not node.get("acquisitionPlacement"):
+                    if goal in references:
+                        raise ValueError(f"{view['viewId']}: repeated Q4 target {goal} in {parent['id']}")
+                    references[goal] = node
+                    pool.remove(node)
+        ordered = []
+        for key, label, refs in sections:
+            section = topics.get(key) or structure(key, label, [])
+            section["label"] = label
+            section["children"].extend(references[r] for r in refs if r in references)
+            ordered.append(section)
+        children.extend(ordered)
+        fixed = [(b["id"],a["id"]) for a,b in zip(ordered,ordered[1:])]
+        parent["childOrder"], _ = partial_order(
+            [child for child in children if child["kind"] == "structure"], atoms,
+            lambda goal: set(GOALS[goal].get("requires", [])), fixed)
+    return view
+
+
 def q3_generation_input(view):
     """Restore the shared stage generator's input model inside its private working copy."""
+    view = q4_generation_input(view)
     topics = q3_topics(view)
     if Q3_LIGHT_GROUPS[0][0] not in topics:
         return view
@@ -1012,7 +1234,7 @@ def author_q3_structure(view):
     upper["children"].insert(upper["children"].index(topics["physics-q4"])+1, exercises)
     q3["childOrder"]["after"] = [edge for edge in q3["childOrder"]["after"] if Q3_EXERCISES not in edge.values()]
     upper["childOrder"]["after"].append({"unit": Q3_EXERCISES, "after": "physics-q4"})
-    return view
+    return author_q4_structure(view)
 
 
 def author_q2_structures(find):
