@@ -4357,4 +4357,93 @@ class ClaudeV1CompletionRouteIntegrationTest {
     @SuppressWarnings("unchecked") private Map<String, Object> map(Map<String, Object> parent, String key) {
         assertThat(parent.get(key)).as(key).isInstanceOf(Map.class); return (Map<String, Object>) parent.get(key);
     }
+
+    @ParameterizedTest
+    @CsvSource({"GK,exercises", "LK,exercises", "GK,single", "LK,single", "GK,waves", "LK,waves",
+            "GK,induction", "LK,induction", "GK,currentExercises", "LK,currentExercises", "GK,preparation"})
+    void hessianQ2CutKeepsHistoricalPlanSelections(String course, String topic) throws Exception {
+        String physics = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
+        boolean crossStage = "preparation".equals(topic);
+        selectHessianMotionUnit(crossStage ? "G8" : "G9", crossStage ? "CrossStage" : "SekII", course);
+        com.fasterxml.jackson.databind.JsonNode capture;
+        try (var input = getClass().getResourceAsStream("/fixtures/he-physics-q2-before-cut-20261204.json")) {
+            assertThat(input).isNotNull();
+            capture = mapper.readTree(input).required("cases").required(topic + "-" + course);
+        }
+        var block = mapper.treeToValue(capture.required("block"), LearnerLearningPlanApi.Block.class);
+        var captured = List.of(block);
+        var day = block.startDate();
+        // Create the row through the public service. Replay the original block and its capture fingerprint.
+        var rowSeed = "98e42cda-9e5d-5910-b2c0-3e631fd20c78";
+        var seed = new LearnerLearningPlanApi.Block("seed", "learning", rowSeed, "Feldstärke", day, day,
+                null, List.of(rowSeed), List.of(rowSeed), true);
+        learningPlans.upsert(learnerId, physics, new LearnerLearningPlanApi.UpsertRequest(0L, "Physik", List.of(seed)), day);
+        var stored = storedPlans.findByLearner_SkillpilotIdAndLandscapeId(learnerId, physics).orElseThrow();
+        stored.setBlocksJson(mapper.writeValueAsString(captured));
+        stored.setScopeFingerprint(capture.required("scopeFingerprint").asText());
+        storedPlans.saveAndFlush(stored);
+        // Replay the general focus saved with the original section.
+        focus.deleteAll(focus.findByLearner_SkillpilotId(learnerId));
+        focus.flush();
+        focus.saveAndFlush(new PlannedGoal(learnerRepository.findById(learnerId).orElseThrow(),
+                block.focusGoalIds().getFirst()));
+        var original = learningPlans.getPlan(learnerId, physics, day);
+        assertThat(original.stale()).isFalse();
+        assertThat(original.blocks()).isEqualTo(captured);
+
+        learners.importLearner(learnerId, learners.exportLearner(learnerId));
+        var restored = learningPlans.getPlan(learnerId, physics, day);
+        assertThat(restored.stale()).isFalse();
+        assertThat(restored.blocks()).isEqualTo(captured);
+        assertThat(focus.findByLearner_SkillpilotId(learnerId)).extracting(PlannedGoal::getGoalId)
+                .containsExactly(block.focusGoalIds().getFirst());
+        var edited = learningPlans.upsert(learnerId, physics, new LearnerLearningPlanApi.UpsertRequest(
+                restored.revision(), "Physik weiterlernen", restored.blocks()), day);
+        assertThat(edited.stale()).isFalse();
+        assertThat(edited.blocks()).isEqualTo(captured);
+
+        String target = switch (topic) {
+            case "exercises" -> "82feb329-c3bc-58ba-a5b0-6ccdf226dbeb";
+            case "single" -> "e0932fef-9e1c-5c95-b00c-7589e76d0e83";
+            case "waves" -> "d5772db3-120c-5c37-ab46-2336d02236b0";
+            case "induction" -> "fdcd5faf-f9bf-4fa9-87f4-4e22d8d3387c";
+            case "currentExercises" -> "dbe230d5-31e1-5fca-8e11-2226821952ff";
+            case "preparation" -> "e3bce51c-cfeb-4706-b95e-a22b76e7dd73";
+            default -> throw new IllegalArgumentException(topic);
+        };
+        var current = learners.resolveLearningPlanGoalIds(learnerId, physics, block.focusGoalIds());
+        if ("single".equals(topic)) {
+            assertThat(current).isEmpty();
+        } else if (crossStage) {
+            assertThat(current).containsExactlyElementsOf(block.atomicGoalIds());
+        }
+
+        assertThat(block.atomicGoalIds()).contains(target);
+        var completed = new java.util.LinkedHashSet<>(block.atomicGoalIds());
+        completed.remove(target);
+        var prerequisites = new CompletionProfileCompiler().normalizePrerequisites(
+                learners.getLearningPlanCompletionContext(learnerId).canonicalGoals());
+        completed.addAll(prerequisites.transitivePrerequisites(target));
+        var learner = learnerRepository.findById(learnerId).orElseThrow();
+        masteryRepository.saveAllAndFlush(completed.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
+        learners.setPreferences(learnerId, null, false, true, null, true);
+
+        var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
+        assertThat(learners.getUncompactedRichFrontierForFocus(learnerId, List.of(target)))
+                .anySatisfy(goal -> assertThat(goal.id()).isEqualTo(target));
+        var offer = learningPlans.getPlan(learnerId, physics, today);
+        assertThat(offer.canContinue()).isTrue();
+        assertThat(offer.nextEligibleGoal()).isNotNull();
+        String offered = offer.nextEligibleGoal().goalId();
+        // The pre-cut service fell back to E.1 for a retained task whose section had emptied.
+        // The separate 4 December backend repair starts the held task through its own focus.
+        if ("single".equals(topic)) {
+            assertThat(offered).isIn(target, MOTION_OPENING);
+        } else {
+            assertThat(offered).isEqualTo(target);
+        }
+        var resumed = learningPlans.resumeExplicitly(learnerId, new LearnerLearningPlanApi.ReconcileRequest(today));
+        assertThat(resumed.activeGoalId()).isEqualTo(offered);
+        assertThat(learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(offered);
+    }
 }

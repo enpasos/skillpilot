@@ -656,6 +656,7 @@ def generate(view):
     author_e2_child_units(view["viewId"], find, extract, atoms, selected)
     author_e3_unit(view["viewId"], find(E3_TOPIC)[2], atoms)
     author_q1_structures(find, extract)
+    author_q2_structures(find)
     pull_earlier(phases, atoms, lambda identifier: extract(identifier, upper["children"]), shifts)
     for phase in phases:
         pull_earlier([node for node in phase["children"] if node["kind"] == "structure" and atoms(node)], atoms,
@@ -686,6 +687,7 @@ def generate(view):
             raise ValueError(f"{view['viewId']}: expected one atomic orientation in its own unit")
         children.remove(references[0])
         children.insert(0, references[0])
+    retain_q2_induction_preparation(result)
     author_partial_orders(result, lambda node: learning_atoms(node, selected & applicable_learning, applicable_learning))
     after = role_atoms(result)
     # Opening a subtree changes reference distance. Retain the reviewed atomic
@@ -773,12 +775,105 @@ Q1_GROUPS = (
     )),
 )
 
-Q1_CHILD_ORDER = {
+Q2_OSCILLATIONS = "he-physics-topic-aee9676f-7cd6-50f0-a504-fd88ef67b59e"
+Q2_WAVES = "he-physics-topic-dc38c943-11f6-5f4f-945b-67e330814727"
+
+FIELD_CHILD_ORDER = {
+    Q2_WAVES: ("physics-q2-harmonic-waves", "physics-q2-wave-phenomena", "physics-q2-wave-applications"),
+    Q2_INDUCTION: ("physics-q2-induction-foundations", "physics-q2-self-induction-lc", "physics-q2-alternating-current"),
+    Q2_OSCILLATIONS: ("physics-q2-harmonic-oscillations", "physics-q2-damped-forced-oscillations"),
     H1_ELECTRIC_FIELD: ("physics-q1-charge-current", "physics-q1-coulomb-field",
                         Q1_CAPACITOR, "physics-q1-electric-particles"),
     Q1_CAPACITOR: ("he-physics-open-8fca14c7-3251-5526-adde-2567ea6816b2", "physics-q1-energy-storage"),
     Q1_MAGNETIC_FIELD: ("physics-q1-magnetic-field", "physics-q1-magnetic-particles", "physics-q1-magnets-dipoles"),
 }
+
+
+Q2_GROUPS = (
+    (Q2_OSCILLATIONS, "physics-q2-harmonic-oscillations", "Harmonische Schwingungen", (
+        "d03f1cb6-c224-53db-ad91-76cc7827978d",
+        "fcf8580c-ecfd-58ea-bbf5-a1b29c9ecf8e",
+        "05af2893-0201-4d7f-985b-272d7b88e26e",
+        "78cf6eff-b3bc-5444-9ef8-5d39dae8d17d",
+        "b2fb9a25-4d26-5cf2-a917-823909dcb6bd",
+        "4888444f-4520-437a-9ba7-e74e8f8ed129",
+    )),
+    (Q2_OSCILLATIONS, "physics-q2-damped-forced-oscillations", "Gedämpfte und erzwungene Schwingungen", (
+        "e6895bc3-fcbd-59ad-baef-a78c97a13e11",
+        "18c1f954-487e-5121-bb18-6c64a82f573d",
+        "3efa0cda-f55b-5534-8fac-ffe1d312aed1",
+        "c0205f47-185c-5e27-b89c-c3ff8809b1d1",
+    )),
+    (Q2_INDUCTION, "physics-q2-induction-foundations", "Induktion", (
+        "a522c8c0-f3a4-5568-acae-3010ed9feb87",
+        "1a037489-3c95-540b-8cae-0acd360358ee",
+        "fdcd5faf-f9bf-4fa9-87f4-4e22d8d3387c",
+        "af1094c1-511a-5aae-9e0a-3e9196a82d9a",
+        "eb1ea150-ec6c-5000-bce3-f46c820dccf8",
+        "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+        "e5c33afc-a233-50ff-a17f-63c085dfb89c",
+    )),
+    (Q2_INDUCTION, "physics-q2-self-induction-lc", "Selbstinduktion und elektromagnetischer Schwingkreis", (
+        "37f28bc4-def2-57cf-a06b-191dfd228205",
+        "692db5b6-8be1-5c7b-8307-3a02afb21ea0",
+        "a1389d4e-dc97-5557-babe-a31a2bd57217",
+        "ac4ba260-6086-5fcc-bea2-c06f1425a1cc",
+        "f36a5946-f2a8-59b8-b3bd-a2f246defa4f",
+        "a844895e-2cdc-4665-aad2-a49c62f11759",
+        "a7255b83-336c-4d42-ba5c-bc2f6248ea36",
+    )),
+    (Q2_INDUCTION, "physics-q2-alternating-current", "Wechselstrom und Maxwell-Überblick", (
+        "5f97952e-5ac9-5749-94d0-d1dc50dda358",
+        "ef0f2391-fd8e-5ae3-ae86-7adcdd833c7a",
+        "e413a352-33c4-53ae-b54a-30e52c3e65ae",
+        "ffbbf243-c2eb-4330-b050-837de994c130",
+    )),
+    (Q2_WAVES, "physics-q2-harmonic-waves", "Harmonische Wellen", (
+        "bf559969-a05c-58b5-82c5-3d719d96555d",
+        "cb0ced6d-b7c1-5b7d-9922-8c394f6030e8",
+        "158e1c19-7ccb-4c8c-931c-b685951ab161",
+        "68020906-e615-462e-a56f-dd1ccc14b8d7",
+        "e160acb4-5b88-509e-8055-2653df420c65",
+    )),
+    (Q2_WAVES, "physics-q2-wave-phenomena", "Wellenphänomene, Überlagerung und stehende Wellen", (
+        "9dba2826-b179-59f0-8d91-5916079e5abe",
+        "d716a35e-e422-5aba-b39a-f2e22f1e1e74",
+        # Its single child is the ANC goal; keep the canonical subtree intact.
+        "224243cd-5a53-5d6e-bed5-564cca167a80",
+        "d5772db3-120c-5c37-ab46-2336d02236b0",
+        "215f5558-562c-5686-b649-931f324c7983",
+    )),
+    (Q2_WAVES, "physics-q2-wave-applications", "Anwendungen der Wellenlehre", (
+        "f47a7fa0-b929-5264-b038-b83fd682967f",
+        "e7131fe3-1da6-5555-80ec-fb6bdf8fcc29",
+        "0d2a4690-d891-503b-96f4-42c2de48fd8b",
+        "1c430e0a-b63e-5729-8715-a96a5a68740f",
+    )),
+)
+
+
+def author_q2_structures(find):
+    """Regroup authored Q2 references within their existing topic; retain task collections and section IDs."""
+    for parent_id, section_id, label, reference_ids in Q2_GROUPS:
+        parent = find(parent_id)[2]
+        current = find(section_id, parent["children"])
+        if current:
+            siblings, index, section = current
+            siblings.pop(index)
+        else:
+            section = structure(section_id, label, [])
+        section["label"] = label
+        members = []
+        # On replay the references are already in the child. In both inputs a
+        # canonical subtree remains one reference, including its projection role.
+        for reference_id in reference_ids:
+            found = find(reference_id, section["children"]) or find(reference_id, parent["children"])
+            if found:
+                siblings, index, node = found
+                members.append(siblings.pop(index))
+        section["children"] = members + section["children"]
+        if section["children"]:
+            parent["children"].append(section)
 
 
 def author_q1_structures(find, extract):
@@ -1074,9 +1169,9 @@ def author_partial_orders(view, atoms):
             node["childOrder"], _ = partial_order(groups, atoms, lambda atom: set(GOALS[atom].get("requires", [])), E_PHASE_PLANNING_POLICY)
             return
         temporal = []
-        if node["id"] in Q1_CHILD_ORDER:
+        if node["id"] in FIELD_CHILD_ORDER:
             present = {group["id"] for group in groups}
-            temporal = [section_id for section_id in Q1_CHILD_ORDER[node["id"]] if section_id in present]
+            temporal = [section_id for section_id in FIELD_CHILD_ORDER[node["id"]] if section_id in present]
         elif node["id"] == "physics-root":
             temporal = [child["id"] for child in groups if child["id"] == "physics-seki" or child["id"].startswith("physics-sekii-")]
         elif node["id"] == "physics-seki":
@@ -1268,6 +1363,7 @@ def generate_g8(view):
     applicable_learning = applicable_seeds | {p for a in applicable_seeds for p in prerequisites(a)}
     acquisition_placements(result, GOALS, before["target"], prerequisites, structure,
                            consumer_seeds=before["target"] & applicable_learning)
+    retain_q2_induction_preparation(result)
     author_partial_orders(result, lambda node: learning_atoms(node, before["target"] & applicable_learning, applicable_learning))
     expected = {**before, "prerequisiteOnly": before["prerequisiteOnly"] | (FORCE_GOAL_IDS & applicable_learning - before["target"])}
     if role_atoms(result) != expected:
@@ -1411,6 +1507,33 @@ def order_unit_entries(view):
         if not node["labelEn"]:
             raise ValueError(f"{result['viewId']}: unit {node['id']} lacks its English label")
     return result
+
+
+def retain_q2_induction_preparation(view):
+    """Keep the existing cross-stage GK preparation at its Q2.2 topic after acquisition placement."""
+    if view["scope"].get("stage") != "CrossStage" or view["scope"].get("courseProfile") != "GK":
+        return view
+    topic = next((node for node in walk(view["rootNodes"]) if node.get("id") == Q2_INDUCTION), None)
+    if topic is None:
+        return view
+    section_id = "physics-required-preparation-" + Q2_INDUCTION
+    if any(node.get("id") == section_id for node in topic["children"]):
+        return view
+    carrier = next((node for node in topic["children"] if node.get("id") == "physics-q2-alternating-current"), None)
+    if carrier is None:
+        return view
+    saved_ids = {
+        "e3bce51c-cfeb-4706-b95e-a22b76e7dd73",
+        "73b309ed-1aab-5778-8494-d9b65f5a352b",
+        "38e0ff49-f132-44c8-b17a-73dada5344db",
+        "330808f6-789a-583d-86df-e271a7683d8b",
+    }
+    saved = [node for node in carrier["children"]
+             if node.get("acquisitionPlacement") and node.get("goalId") in saved_ids]
+    if saved:
+        carrier["children"] = [node for node in carrier["children"] if node not in saved]
+        topic["children"].insert(0, structure(section_id, "Notwendige Grundlagen", saved))
+    return view
 
 
 def complete_authoring(view):

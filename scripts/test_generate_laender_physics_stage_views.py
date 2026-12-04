@@ -23,6 +23,7 @@ HE_P1_PLACEMENTS = QUALITY_LEARNING_UNITS / "physics-he-e1-e3-units-20261201-v1/
 H1_PLACEMENTS = QUALITY_LEARNING_UNITS / "physics-he-h1-task-places-20261203-v1/reference-place-successor.actual.json"
 H2_PLACEMENTS = QUALITY_LEARNING_UNITS / "physics-he-h2-math-preparation-20261204-v1/reference-place-successor.actual.json"
 Q1_PLACEMENTS = authoring.ROOT / "curricula/DE/Gymnasium/quality/learning-units/physics-he-q1-child-structures-2026-12-04/reference-place-successor.actual.json"
+Q2_PLACEMENTS = authoring.ROOT / "curricula/DE/Gymnasium/quality/learning-units/physics-he-q2-child-structures-2026-12-04/reference-place-successor.actual.json"
 V1_VECTOR_GOALS = {
     "06194412-59dc-5768-96e0-71ca206b473c",
     "bffb05f4-9887-54d8-99f0-5ec670e8e04c",
@@ -61,14 +62,13 @@ def ordered_reference_places(view):
     return list(visit(view["rootNodes"]))
 
 
-@functools.cache
-def q1_prior_view_bytes():
-    """Replay the Q1 relocation, without relaxing the historical H2 byte pins."""
-    receipt = json.loads(Q1_PLACEMENTS.read_text())
-    assert receipt["predecessorPath"] == str(H2_PLACEMENTS.relative_to(authoring.ROOT))
-    assert receipt["predecessorSha256"] == hashlib.sha256(H2_PLACEMENTS.read_bytes()).hexdigest()
-    h2 = {row["path"]: row["currentSha256"] for row in json.loads(H2_PLACEMENTS.read_text())["views"]}
-    expected = {path for path in h2 if path.rsplit("/", 1)[-1].startswith("de-he-")}
+def replay_hessen_relocation(receipt_path, predecessor_path, current_bytes):
+    """Exact relocation replay, without relaxing any previous byte pins."""
+    receipt = json.loads(receipt_path.read_text())
+    assert receipt["predecessorPath"] == str(predecessor_path.relative_to(authoring.ROOT))
+    assert receipt["predecessorSha256"] == hashlib.sha256(predecessor_path.read_bytes()).hexdigest()
+    prior = {row["path"]: row["currentSha256"] for row in json.loads(predecessor_path.read_text())["views"]}
+    expected = {path for path in prior if path.rsplit("/", 1)[-1].startswith("de-he-")}
     assert len(receipt["views"]) == len(expected) == 8
     assert {row["path"] for row in receipt["views"]} == expected
     reconstructed = {}
@@ -76,9 +76,9 @@ def q1_prior_view_bytes():
         return json.dumps(ref, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     for row in receipt["views"]:
         path = row["path"]
-        raw = (authoring.ROOT / path).read_bytes()
+        raw = current_bytes.get(path, (authoring.ROOT / path).read_bytes())
         assert hashlib.sha256(raw).hexdigest() == row["currentSha256"], path
-        assert row["previousSha256"] == h2[path], path
+        assert row["previousSha256"] == prior[path], path
         lines = raw.decode().splitlines(keepends=True)
         for hunk in reversed(row["reverseLineHunks"]):
             start, length = hunk["newStart"], len(hunk["newLines"])
@@ -95,6 +95,16 @@ def q1_prior_view_bytes():
         assert old_refs - new_refs == collections.Counter(map(encode, row["removedExactReferences"])), path
         reconstructed[path] = old_raw
     return reconstructed
+
+
+@functools.cache
+def q2_prior_view_bytes():
+    return replay_hessen_relocation(Q2_PLACEMENTS, Q1_PLACEMENTS, {})
+
+
+@functools.cache
+def q1_prior_view_bytes():
+    return replay_hessen_relocation(Q1_PLACEMENTS, H2_PLACEMENTS, q2_prior_view_bytes())
 
 
 @functools.cache
