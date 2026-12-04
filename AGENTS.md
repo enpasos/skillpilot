@@ -19,6 +19,21 @@ complete the assignment and, if desired, start eligible voluntary study.
 A required Cockpit handoff is a product gap even if it occurs only once.
 See the [learning workflow](docs/concept/runtime-workflows/learning-workflow.md#sec-learning-workflow).
 
+**The coach starts the goal AutoPilot chose (4 December 2026, decided by
+Claude under the Product Owner's standing approval and reported to him).** A
+coach read writes nothing. With AutoPilot on, no goal in progress, no followed
+plan and no completion route owning navigation, it carries the frontier goal
+the Cockpit read would start, chosen read-only by the same function on the same
+frontier (`LearnerService.autopilotFrontierChoice`), as `backendChoice` of
+`ai/CoachGoalOffer`. The offer, its order and the ids
+`set_skillpilot_active_goal` accepts are unchanged. The Claude context marks
+that frontier entry `autopilotChoice=true`, and the guidance state
+`autopilotChoice` tells the coach to start it without a list or confirmation
+unless the learner names another listed goal. Writes that already start a goal
+with AutoPilot keep their paths. Built for Claude; the ChatGPT lane follows in
+its own package (P5), Gemini is unchanged. See the
+[coach boundary](docs/concept/runtime-workflows/provider-neutral-coach-boundary.en.md).
+
 ## Product decision of 3 December 2026: every section of a view is a learning unit
 
 On **3 December 2026** the Product Owner ordered the conversion to learning
