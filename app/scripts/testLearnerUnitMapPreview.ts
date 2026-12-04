@@ -133,15 +133,19 @@ assert.deepEqual(filterLearnerUnitMapToSubjects(buildLearnerUnitMapProjection({ 
 // Real views: Bavaria and Hesse share one node per stage, without contradictory declarations.
 const read = async (path: string) => JSON.parse(await readFile(fileURLToPath(new URL(`../../curricula/DE/Gymnasium/${path}`, import.meta.url)), 'utf8'))
 const canonical = prepareLandscapeEntries(await Promise.all(['MATHEMATIK', 'PHYSIK'].map(subject => read(`canonical/DE_DEU_S_GYM_CANONICAL_${subject}.de.json`))))
-for (const file of ['de-he-gk-g8', 'de-he-sekii-gk']) {
+for (const file of ['de-he-gk-g8', 'de-he-sekii-gk', 'de-de-gym-sekii-physics-gk']) {
+  const hessian = file !== 'de-de-gym-sekii-physics-gk'
   const view = await read(`composition-views/physik/${file}.view.json`)
   const real = learnerTree(canonical.filter(entry => entry.meta.landscapeId === physics), [view])
   const map = buildLearnerUnitMapProjection({ ...real, ...deriveLearnerUnitMapPreview(real) })
   const sourceId = (node: string) => `composition:${view.viewId}:structure:${node}`
   for (const [leaf, group, title, preceding] of [
-    ['716acf20-d882-5152-9735-099876d631b4', 'existing-assessment-path-549a427d-f10a-5537-990e-6fdd7466848b', 'Übungen', 'electrical-source-d7bc20e0-5ee9-593a-a7a9-d7cbb88392e6'],
-    ['b4175564-4397-5c08-90ba-4f13231a75ec', 'physics-current-magnetic-fields-0bd4a459', 'Aufgaben zu Magnetfeldern und Induktion', 'he-physics-topic-13e882bd-2fc6-59c6-a2a8-32eb1fbf1751'],
-    ['e0932fef-9e1c-5c95-b00c-7589e76d0e83', 'physics-current-magnetic-fields-1969c687', 'Aufgaben zu Magnetfeldern und Induktion'],
+    ['716acf20-d882-5152-9735-099876d631b4', 'existing-assessment-path-549a427d-f10a-5537-990e-6fdd7466848b', 'Übungen',
+      hessian ? 'electrical-source-d7bc20e0-5ee9-593a-a7a9-d7cbb88392e6' : 'physics-canonical-topic-7df599e8-21ac-5be4-89f9-9b2a6f2e4465'],
+    ['b4175564-4397-5c08-90ba-4f13231a75ec', 'physics-current-magnetic-fields-0bd4a459', 'Aufgaben zu Magnetfeldern und Induktion',
+      hessian ? 'he-physics-topic-13e882bd-2fc6-59c6-a2a8-32eb1fbf1751' : 'physics-canonical-topic-ed6cfd98-38fa-59c3-af0d-0f9f61d52d25'],
+    ['e0932fef-9e1c-5c95-b00c-7589e76d0e83', 'physics-current-magnetic-fields-1969c687', 'Aufgaben zu Magnetfeldern und Induktion',
+      hessian ? 'he-physics-topic-b2b74d0a-575c-5c6b-8e24-b0b0f32c1126' : undefined],
   ]) {
     assert.equal(map.entries[leaf].kind, 'assessment')
     assert.deepEqual(map.entries[leaf].sourceSections, [{ id: sourceId(group), title }])
@@ -151,7 +155,7 @@ for (const file of ['de-he-gk-g8', 'de-he-sekii-gk']) {
     assert(map.entries[parent].children?.includes(leaf))
     const incoming = (map.scopeRelations?.[parent] ?? []).filter(edge => edge.target === leaf && edge.unitOrder === 'declared')
     assert.deepEqual(incoming.map(edge => edge.source), preceding ? [sourceId(preceding)] : [],
-      `${file}: each declared order remains and an unordered topic stays unordered`)
+      `${file}: the assessment ${leaf} inherits exactly the declared predecessors of its section`)
     if (preceding) assert(incoming[0].provenance.some(witness => witness.dependentGoalId === leaf))
   }
 }
