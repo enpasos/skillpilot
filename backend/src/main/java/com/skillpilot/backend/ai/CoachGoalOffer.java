@@ -25,16 +25,30 @@ import java.util.function.Supplier;
  *       mastery feedback; that does not change which goals are eligible.</li>
  * </ul>
  *
+ * <p>{@link #backendChoice()}: with AutoPilot on, no goal in progress and no followed plan, the frontier
+ * goal the backend chose, the one the Cockpit read would start (4 December 2026, decided by Claude under
+ * the Product Owner's standing approval and reported to him). It is one of the offered frontier goals and
+ * changes neither the offer nor its order: every offered goal stays selectable. Null on every other route
+ * and state; an adapter that does not publish it behaves as before.</p>
+ *
  * <p>Provider-neutral: adapters format the choices; transitions the backend starts itself
  * (AutoPilot, plan handoff, plan resume and subject switch, completion routes) keep their paths.</p>
  */
-public record CoachGoalOffer(Route route, List<FrontierGoal> frontierGoals, List<CoachPlanGoal> planChoices) {
+public record CoachGoalOffer(Route route, List<FrontierGoal> frontierGoals, List<CoachPlanGoal> planChoices,
+        FrontierGoal backendChoice) {
 
     public enum Route { NONE, FRONTIER, PLAN }
 
     public CoachGoalOffer {
         frontierGoals = frontierGoals == null ? List.of() : List.copyOf(frontierGoals);
         planChoices = planChoices == null ? List.of() : List.copyOf(planChoices);
+        if (backendChoice != null && (route != Route.FRONTIER || !frontierGoals.contains(backendChoice))) {
+            throw new IllegalArgumentException("The backend's choice must be an offered frontier goal.");
+        }
+    }
+
+    public CoachGoalOffer(Route route, List<FrontierGoal> frontierGoals, List<CoachPlanGoal> planChoices) {
+        this(route, frontierGoals, planChoices, null);
     }
 
     /**
@@ -59,11 +73,16 @@ public record CoachGoalOffer(Route route, List<FrontierGoal> frontierGoals, List
             return new CoachGoalOffer(Route.FRONTIER, List.of(), List.of());
         }
         String activeGoalId = activeGoal == null ? null : activeGoal.id();
-        return new CoachGoalOffer(Route.FRONTIER, frontier.stream()
+        List<FrontierGoal> offered = frontier.stream()
                 .filter(Objects::nonNull)
                 .filter(goal -> "atomic".equals(goal.type()) && goal.id() != null && !goal.id().isBlank())
                 .filter(goal -> !Objects.equals(activeGoalId, goal.id()))
-                .toList(), List.of());
+                .toList();
+        // The backend's AutoPilot choice of a coach read; a choice the offer does not hold is no choice.
+        String choiceId = activeGoal == null ? projectedState.autopilotChoiceGoalId() : null;
+        FrontierGoal backendChoice = choiceId == null ? null : offered.stream()
+                .filter(goal -> choiceId.equals(goal.id())).findFirst().orElse(null);
+        return new CoachGoalOffer(Route.FRONTIER, offered, List.of(), backendChoice);
     }
 
     /** The offered goal ids in their published order. */

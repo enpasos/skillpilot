@@ -19,6 +19,38 @@ complete the assignment and, if desired, start eligible voluntary study.
 A required Cockpit handoff is a product gap even if it occurs only once.
 See the [learning workflow](docs/concept/runtime-workflows/learning-workflow.md#sec-learning-workflow).
 
+**The coach starts the goal AutoPilot chose (4 December 2026, decided by
+Claude under the Product Owner's standing approval and reported to him;
+qualified after the independent review of the same day).** A coach read writes
+nothing. Only the context read of the Claude coach asks for the choice; the
+contexts Claude's write tools return, the ChatGPT and Gemini lanes and every
+other read carry none. For a learner whose Personal Curriculum is set up and
+migrated, with AutoPilot on, no goal in progress, the plan-following
+preference off (also with zero plans) and no completion route owning
+navigation, the read carries the frontier goal the Cockpit read would start,
+chosen read-only by the same function on the same frontier
+(`LearnerService.autopilotFrontierChoice`) and with the Cockpit's card
+inputs: the default focus counts when no focus row is stored, and a stale
+stored active goal counts as cleared. It is `backendChoice` of
+`ai/CoachGoalOffer`. The offer, its order and the ids
+`set_skillpilot_active_goal` accepts are unchanged. The Claude context marks
+that frontier entry `autopilotChoice=true`; with a published choice the
+guidance state is `autopilotChoice` and `stateMachine.requiredAction` is
+`setActiveGoal`. The guidance gives one order: first a pending completion
+contract is confirmed and the context reloaded, then the card step the newest
+`cardStep` publishes (`practiceAction`, or the unit card check once the
+learner agrees), then the marked goal of the newest context starts without a
+list or confirmation; a declined card check leads to the marked goal, and a
+learner who names another listed goal gets that one. A failure of the
+choice's own data yields no mark and one warning, never a failed read. An
+active-goal write of a frontier opening that the default focus covers keeps
+that focus when no focus row is stored, as the Cockpit does; a direct entry
+into a child the frontier does not offer still makes the child the focus
+(22 November decision). Writes that already start a goal with AutoPilot keep
+their paths. Built for Claude; the ChatGPT lane follows in its own package
+(P5), Gemini is unchanged. See the
+[coach boundary](docs/concept/runtime-workflows/provider-neutral-coach-boundary.en.md).
+
 ## Decision of 4 December 2026: the Cockpit follows the stored course
 
 On **4 December 2026**, decided by Claude under the Product Owner's standing

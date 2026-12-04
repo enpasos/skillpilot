@@ -51,8 +51,15 @@ class ClaudeV1CompletionContractReceiptIntegrationTest {
     private static final String MATH = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
     private static final String PREPARATION = "3016ec37-1c2e-47db-83f5-e767923bc97e";
     private static final String EXAM = "e98672c6-871a-5d0b-889c-5afc51040f0d";
+    /**
+     * The advertised contract of main {@code cc5c3c5463} (4 December 2026), recorded there before the AutoPilot choice
+     * of the coach. That change keeps it, so sessions confirmed or pending before it keep their receipt (review
+     * finding 1). A deliberate change of the server instructions or tool definitions replaces this pin.
+     */
+    private static final String MAIN_CONTRACT_FINGERPRINT = "0f1ed6c2c1bb4b986d9eaba643a47141ecccb3151f3d05bedc8a99b20932fa4a";
     @Autowired ClaudeV1McpContractAdapter adapter;
     @Autowired ClaudeV1CompletionContractRegistry contract;
+    @Autowired CompletionProfileCatalog catalog;
     @Autowired ClaudeV1SessionCoordinator coordinator;
     @Autowired ClaudeV1LearningSessionService sessions;
     @Autowired ClaudeV1LearningSessionRepository sessionRepository;
@@ -106,6 +113,50 @@ class ClaudeV1CompletionContractReceiptIntegrationTest {
         assertThat(focus.findByLearner_SkillpilotId(learnerId)).extracting(PlannedGoal::getGoalId).containsExactly(PREPARATION);
         assertThat(mastery.findByLearner_SkillpilotId(learnerId)).isEmpty();
         assertThat(context()).containsKey("levelCompletion").doesNotContainKey("completionContract");
+    }
+
+    @Test void theAdvertisedContractIsTheContractOfMain() {
+        assertThat(contract.contractFingerprint())
+                .as("The advertised Claude contract (server instructions and tool definitions) changed. At deployment "
+                        + "every completion session confirmed or pending before it loses its receipt and stays paused until "
+                        + "the learner starts a new learning session. If the change is deliberate, replace "
+                        + "MAIN_CONTRACT_FINGERPRINT and name this effect in the pull request.")
+                .isEqualTo(MAIN_CONTRACT_FINGERPRINT);
+    }
+
+    /** A session confirmed, or pending, against main's contract keeps its receipt at the same catalog generation. */
+    @Test void sessionsConfirmedOrPendingBeforeTheAutopilotChoiceKeepTheirReceipt() throws Exception {
+        sessionRepository.updateCompletionContract(sessionTokens.hash(session), "confirmed:" + mainBindingDigest());
+        Map<String, Object> confirmed = context();
+        assertThat(confirmed).containsKey("levelCompletion").doesNotContainKey("completionContract");
+        assertThat(confirmed.get("state")).isNotEqualTo("completionContractPaused");
+
+        String pendingSession = sessions.createFirstPartyLaunch(learnerId, new ClaudeV1CoachStartRequest("de", "web-start"))
+                .learningSessionId();
+        sessionRepository.updateCompletionContract(sessionTokens.hash(pendingSession), "pending:" + mainBindingDigest());
+        Map<String, Object> pending = successful(pendingSession, ClaudeV1Contract.TOOL_GET_COACH_CONTEXT, Map.of());
+        assertThat(map(pending, "completionContract")).containsEntry("status", "pending").containsKey("receiptCapability");
+        successful(pendingSession, ClaudeV1CompletionContractRegistry.TOOL_CONFIRM, Map.of("receiptCapability", receipt(pending)));
+        assertThat(successful(pendingSession, ClaudeV1Contract.TOOL_GET_COACH_CONTEXT, Map.of()))
+                .containsKey("levelCompletion").doesNotContainKey("completionContract");
+    }
+
+    /** A receipt carried over from main in an ordinary session with AutoPilot on: the context marks AutoPilot's choice. */
+    @Test void aCarriedOverReceiptKeepsTheAutopilotChoiceOfAnOrdinarySession() throws Exception {
+        learners.chooseLevelCompletion(learnerId, new LevelCompletionActionRequest("leaveProfile", null, null, null, version()));
+        Learner learner = learnerRepository.findById(learnerId).orElseThrow();
+        learner.setAutoPilot(true);
+        learner.setStrictMode(false); // the strict preparation focus of this fixture offers nothing outside a route
+        learnerRepository.saveAndFlush(learner);
+        sessionRepository.updateCompletionContract(sessionTokens.hash(session), "confirmed:" + mainBindingDigest());
+        Map<String, Object> context = context();
+        assertThat(context).doesNotContainKey("completionContract");
+        assertThat(context.get("activeGoal")).isNull();
+        List<?> marked = ((List<?>) context.get("frontier")).stream()
+                .filter(entry -> Boolean.TRUE.equals(((Map<?, ?>) entry).get("autopilotChoice"))).toList();
+        assertThat(marked).as("frontier %s, guidance %s, stateMachine %s", context.get("frontier"),
+                map(context, "learningPlanToday").get("guidance"), context.get("stateMachine")).hasSize(1);
+        assertThat(map(map(context, "learningPlanToday"), "guidance")).containsEntry("state", "autopilotChoice");
     }
 
     @Test void pendingActiveProfileCannotReadAssessmentOrWriteThroughOrdinaryTools() throws Exception {
@@ -245,6 +296,12 @@ class ClaudeV1CompletionContractReceiptIntegrationTest {
         }
     }
 
+    /** The binding of main's contract at the current catalog generation, as the registry computes it. */
+    private String mainBindingDigest() throws Exception {
+        String binding = "completion-binding-v1\0" + MAIN_CONTRACT_FINGERPRINT + "\0" + java.util.Objects.toString(catalog.generation(), "");
+        return java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256")
+                .digest(binding.getBytes(java.nio.charset.StandardCharsets.UTF_8)));
+    }
     private String stamp(String id) { return sessionRepository.findByTokenHash(sessionTokens.hash(id)).orElseThrow().completionContract(); }
     private long version() { return learnerRepository.findById(learnerId).orElseThrow().getCoachStateRevision(); }
     private Map<String, Object> context() throws Exception { return successful(session, ClaudeV1Contract.TOOL_GET_COACH_CONTEXT, Map.of()); }
