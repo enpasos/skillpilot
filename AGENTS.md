@@ -120,19 +120,9 @@ D of the Hessian E.1 unit assignment is untouched.
 (assessment, card deck, required unit entry, required regular goal) or as a
 prerequisite of one. A regular target without such a consumer was waived with
 `no_remaining_demand` before the learner had done anything, together with the
-preparations only it needed. Measured for a fresh learner with the scratch
-harness `WaivedTargetsMeasurementTest` (not committed) in 1,506 rows: each
-subject of the Gymnasium catalog alone, for every Land and the stages Sek I,
-Sek II and cross-stage, with course (GK, LK) and duration (G8, G9) varied
-separately and a variant skipped when its regular targets equal those of its
-base row. 1,073 rows hold regular targets; 962 of them had a readable strict
-card-state snapshot, the other 111 were evaluated without deck state. Before
-the change 845 of these 1,073 rows waived at least one, 61,212 of 200,769 regular
-targets in all (Hesse: Mathematics Sek I 14, G8 68, G9 76, Sek II GK 2, LK 0;
-Physics Sek I 0, Sek II GK 50, LK 49), and 1,054 preparations with a learning
-place. In chat a learner of Politik und Wirtschaft, Bavaria, Sek I (no exam)
-was offered only card decks after 16 goals; 298 of its 308 regular targets
-were waived at the start.
+preparations only it needed. In chat a learner of Politik und Wirtschaft,
+Bavaria, Sek I (no exam) was offered only card decks after 16 goals; 298 of
+its 308 regular targets were waived at the start.
 
 **The rule as built.**
 
@@ -183,88 +173,42 @@ were waived at the start.
   Orientation goals are no obligations of their own, but one that a demanded
   goal requires is demanded with it (Bavaria, Italian Sek II: the opening
   `7c89bfc4` before its six regular targets).
+- A covered regular target can stay pending after every exam and deck is
+  passed when another unchanged obligation requires it, as without the rule
+  (Hessian Physics Sek II and cross-stage: the required unit entries
+  `09029573` "Freier Fall experimentell untersuchen" and `971beafa`
+  "Gleichförmige Bewegung und Geschwindigkeit" and the required exercise
+  `e0004439`).
 - Nothing stored is rewritten. A stored automatic completion workflow keeps its
   revision and is evaluated under the rule: a scope that read complete only
   because uncovered targets were waived reads incomplete, without a notice. The
   completion contract of the coach (fingerprint of tools and instructions) does
   not change.
 
-**Measured after the change** (same harness): no row waives a regular
-target (0 of 200,769), and no preparation with a learning place is waived
-(22,313 carry demand). For a fresh learner only 116 goals stay outside the
-demand, against 54,720 before: 112 Physics orientation goals in 86 shapes that
-no target requires, and the individual assessment offer of the Hessian E.1
-material in the four Hessian Physics GK and LK shapes of Sek II and the
-cross-stage scope. Passing everything the required frontier offers, round by
-round, now reaches every regular target: Politik und Wirtschaft Bavaria Sek I
-308 of 308 (10 before), Biologie Bavaria Sek II 352 of 352 (187), Physik Hesse
-Sek II GK 287 of 287 (237), Englisch Hesse Sek II 89 of 89 (unchanged). The
-exams and decks that stayed open in these walks before stay open. In chat the
-coach's completion line for the Politik und Wirtschaft learner reads
-"entfallene Vorbereitung (0), offene Zielpflichten (319)" instead of "(298)"
-and "(21)".
-
-**After the review of 4 December 2026** the demand of an uncovered target
-stops at the coverage. The numbers above stay the same, and the harness checks
-two more facts in every row. No covered goal has another status than without
-the rule, both at empty mastery and with every exam and deck passed. With
-every exam and deck passed and nothing else, the pending regular targets are
-exactly the uncovered ones (61,216 in all) in 1,069 of the 1,073 rows. In the
-other four, Hessian Physics Sek II and cross-stage with GK or LK, 10 or 11
-covered regular targets are pending as well, all of them also pending without
-the rule: the required unit entries `09029573` "Freier Fall experimentell
-untersuchen" and `971beafa` "Gleichförmige Bewegung und Geschwindigkeit" and
-the required exercise `e0004439` demand them.
-
-**After the merge of main on 4 December 2026** (catalog clusters as units and
-the deck reader) the numbers above stay the same with two exceptions. The deck
-state is now readable in every shape, also in the 111 Chemistry, Economics and
-Biology shapes that could not read it before. And for a fresh learner 84 goals
-stay outside the demand instead of 116, among them 80 Physics orientation
-goals in 58 shapes instead of 112 in 86: in the Physics catalog without a
-course, "Vom Sand zum Smartphone" (`70b358bf`) opens the unit
-"Festkörperphysik" and, in Hesse, "Ein Auto in der Kurve beobachten"
-(`1e587f49`) opens "Waagerechter Wurf und Kreisbewegung", and a unit's opening
-is demanded as its entry. In chat a learner of German in Bremen, upper stage
-(no exam), learns every goal of the cluster "E1 Sprache" and of the subject
-root with AutoPilot off and on.
-
-**After package H1 (pull request #357, Hessian task places)** eleven goals
-that six Hessian shapes placed as preparations are regular targets of their
-views: Mathematics Sek II GK 1 and LK 2, cross-stage GK 3 and LK 3, Physics
-Sek II GK 1 and LK 1. All eleven are covered. The harness now counts 200,780
-regular targets instead of 200,769, none waived, and 22,302 preparations with
-a learning place that carry demand instead of 22,313; the walk of Physik Hesse
-Sek II GK passes 288 of 288 regular targets instead of 287. The uncovered
-targets (61,216, exactly the pending ones in 1,069 of the 1,073 rows), the 84
-goals outside the demand and the four rows with 10 or 11 covered targets
-pending are unchanged.
-
-**After package H2 (pull request #359, Hessian lower-stage Mathematics
-prerequisites)** the harness counts 200,745 regular targets, none waived,
-and 61,181 uncovered ones, exactly the pending ones in the same 1,069 of the
-1,073 rows. The 21 goals that leave Hesse's two lower-stage views (G8 10,
-G9 21) were all uncovered: there 58 and 55 regular targets are uncovered
-instead of 68 and 76. Bavaria's catalog without a course (Sek II and
-cross-stage) loses two uncovered targets that the catalog no longer applies
-there (`09e85220`, `e2d56885`). The changed prerequisites move coverage in
-two catalogs: in Bremen `7dea79d2` is now covered, in Schleswig-Holstein
-`08259bad` and `2e40a879` are now uncovered, each in its Sek II and
-cross-stage rows. Preparations with a learning place that carry demand are
-22,339 instead of 22,302: the lower-stage views of Hesse, Rhineland-Palatinate
-and Baden-Württemberg and two Bavarian Leistungskurs views place fewer, and
-in the upper-stage views the new prerequisites bring placed preparations
-into the learning basis. The 84 goals outside the demand, the four rows with
-10 or 11 covered targets pending and the four recorded walks are unchanged.
-
-**After the repair of H2 (main `70f30e7b6f`)**, which gives the Mathematics
-preparation `7dea79d2` a learning place in 84 Physics views, preparations
-with a learning place that carry demand are 22,401 instead of 22,339: in 62
-Physics rows (Sek II and cross-stage, GK and LK, all 16 Länder, in
-Baden-Württemberg LK only) the goal was already demanded without a place and
-now has one, one more each. The learning basis, the regular, covered and
-uncovered targets and the Hessian lower-stage Mathematics figures are
-unchanged.
+**Measurement of 4 December 2026 on main `0a69e49ee8` (after package H3).**
+This paragraph records one measurement, bound to that commit; later
+curriculum packages do not update it, so its totals are no standing facts.
+The scratch harness `WaivedTargetsMeasurementTest` (not committed) evaluates
+a fresh learner in 1,506 rows: each subject of the Gymnasium catalog alone,
+for every Land and the stages Sek I, Sek II and cross-stage, with course (GK,
+LK) and duration (G8, G9) varied separately and a variant skipped when its
+regular targets equal those of its base row. 1,073 rows hold 200,745 regular
+targets; none is waived (before the rule, on 3 December 2026 and that day's
+catalog, 845 rows waived 61,212 of 200,769). 61,181 of them are uncovered.
+With every exam and deck passed and nothing else, the pending regular targets
+are exactly the uncovered ones in 1,069 rows; in the other four, Hessian
+Physics Sek II and cross-stage with GK or LK, 10 or 11 covered targets are
+pending as well, through the obligations named above. No covered goal has
+another status than without the rule, at empty mastery and with every exam
+and deck passed. 22,344 preparations with a learning place carry demand and
+none is waived. For a fresh learner 84 goals stay outside the demand: 80
+Physics orientation goals in 58 rows that no target requires, and the
+individual assessment offer of the Hessian E.1 material in the four Hessian
+Physics rows named above. Passing everything the required frontier offers,
+round by round, reaches every regular target: Politik und Wirtschaft Bavaria
+Sek I 308 of 308, Biologie Bavaria Sek II 352 of 352, Physik Hesse Sek II GK
+288 of 288, Englisch Hesse Sek II 89 of 89. The measurements of 3 and
+4 December 2026 before H3 are in the history of pull request #363.
 
 ## Product decision of 3 December 2026: every section of a view is a learning unit
 
