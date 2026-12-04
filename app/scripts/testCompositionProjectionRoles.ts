@@ -537,7 +537,7 @@ const hesseLkDirectPrerequisiteClosure = [
   ['29ce4053-b5c5-4a82-9ff0-3acc492284d8', '6c26a00a-ad1e-59cc-93e2-a38e1683665c'],
   ['29ce4053-b5c5-4a82-9ff0-3acc492284d8', 'a1c79897-6ded-57f8-bee1-2d365a5083c9'],
   ['29ce4053-b5c5-4a82-9ff0-3acc492284d8', '7bff61c1-1a69-4991-97de-0cff764f507e'],
-  ['29ce4053-b5c5-4a82-9ff0-3acc492284d8', '39fa30f2-e1ae-5c36-be56-793b77906abb'],
+  ['29ce4053-b5c5-4a82-9ff0-3acc492284d8', 'a8c42ee9-2898-4247-819f-c235032ac78a'],
   ['075f1ef2-6860-4b20-9df2-878157eb395e', 'f242a3e8-55a3-492e-8354-b81b24cdbb78'],
   ['075f1ef2-6860-4b20-9df2-878157eb395e', '19f170e4-b88f-4c06-b72a-ce6923748bb4'],
   ['944dd479-9f30-5acb-ab32-3ea0b6dc8e06', '54541d08-61cc-5a6d-b6d9-d0270a7d1949'],
@@ -853,21 +853,25 @@ assert.deepEqual(
   'B032v must retain the old graph-properties ID as the cluster of its two atomic competencies.',
 )
 const quadraticGraphPrerequisiteIds = [
-  'c65ecabf-d00b-4e2d-99ae-b64692325ffb',
   'a8c42ee9-2898-4247-819f-c235032ac78a',
   '6c26a00a-ad1e-59cc-93e2-a38e1683665c',
   'a1c79897-6ded-57f8-bee1-2d365a5083c9',
   '7bff61c1-1a69-4991-97de-0cff764f507e',
-  '39fa30f2-e1ae-5c36-be56-793b77906abb',
 ].sort()
 for (const [scope, goalById] of [
   ['canonical', canonicalGoalById],
   ['learner-facing Hessen LK', learnerFacingGoalById],
 ] as const) {
+  for (const algebraGoalId of [
+    'c65ecabf-d00b-4e2d-99ae-b64692325ffb',
+    '39fa30f2-e1ae-5c36-be56-793b77906abb',
+  ]) {
+    assert.ok(goalById.has(algebraGoalId), `The ${scope} lookup must still expose the separate algebra goal ${algebraGoalId}.`)
+  }
   assert.deepEqual(
     [...(goalById.get('29ce4053-b5c5-4a82-9ff0-3acc492284d8')?.requires ?? [])].sort(),
     quadraticGraphPrerequisiteIds,
-    `The ${scope} quadratic-graph target must require both B032v atoms and its four unchanged prerequisites, not their aggregate cluster.`,
+    `The ${scope} quadratic-graph target must retain both B032v atoms, reading values from a graph, and choosing a representation.`,
   )
 }
 canonicalMathEntry.goals

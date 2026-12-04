@@ -1938,6 +1938,22 @@ public class LearnerControllerIntegrationTest {
                 fixture.set("currentLearningAtomicGoalIdsSha256", delta.required("currentLearningAtomicGoalIdsSha256"));
             }
         }
+        // H2 changes lower-stage Mathematics targets in HE and Mathematics prerequisite closures.
+        JsonNode h2 = objectMapper.readTree(Path.of(
+                "../contracts/stage-plan-review-evidence/2026-12-04/h2-math-seed-successor-v1/"
+                        + "seed-fixtures.actual.json").toFile()).required("scopes");
+        assertThat(h2.size()).isEqualTo(6);
+        for (var entry : h2.properties()) {
+            String key = entry.getKey();
+            var fixture = (com.fasterxml.jackson.databind.node.ObjectNode) scopes.required(key);
+            JsonNode delta = entry.getValue();
+            applySeedFixtureDelta(fixture, key, "Seed", delta);
+            if (fixture.has("currentLearningAtomicGoalIds")) {
+                applySeedFixtureDelta(fixture, key, "Learning", delta);
+            }
+            fixture.set("currentLearningCount", delta.required("currentLearningCount"));
+            fixture.set("currentLearningAtomicGoalIdsSha256", delta.required("currentLearningAtomicGoalIdsSha256"));
+        }
         return scopes;
     }
 
@@ -2002,7 +2018,7 @@ public class LearnerControllerIntegrationTest {
                 { "DE-BW", "304", "304" },
                 { "DE-BY", "288", "288" },
                 { "DE-HB", "221", "221" },
-                { "DE-HE", "345", "375" },
+                { "DE-HE", "335", "354" },
                 { "DE-HH", "279", "279" },
                 { "DE-MV", "220", "220" },
                 { "DE-NI", "265", "265" },
