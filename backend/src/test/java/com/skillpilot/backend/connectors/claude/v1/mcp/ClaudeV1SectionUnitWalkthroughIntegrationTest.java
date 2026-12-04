@@ -133,6 +133,19 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
         credit(walk.subject(), placed);
         newChat();
 
+        // With AutoPilot on, the start of the chat has nothing in progress: the coach context marks the frontier goal
+        // AutoPilot chose, with its guidance (4 December 2026). No fallback: a missing mark fails here, before the
+        // focus write, which starts a goal itself.
+        if (autoPilot) {
+            JsonNode start = context();
+            assertThat(activeId(start)).as("nothing in progress at the start").isBlank();
+            assertThat(frontierIds(start)).as("goals on offer at the start").isNotEmpty();
+            String startChoice = autopilotChoice(start);
+            if (startChoice == null) dump(walk, autoPilot, -1, start);
+            assertThat(startChoice).as("AutoPilot's choice is marked at the start").isNotNull().isIn(frontierIds(start));
+            assertThat(start.path("learningPlanToday").path("guidance").path("state").asText()).isEqualTo("autopilotChoice");
+        }
+
         // The coach enters the section through the published navigation options, which offer the child units of the
         // focus since 3 December 2026: every section is reached in chat, the ones without an opening included.
         boolean focused = descend(chain);
@@ -153,14 +166,20 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
             }
             assertThat(active.isBlank() && frontier.isEmpty()).as("step %d offers something to learn (context in build/section-walk)", step)
                     .isFalse();
-            // With AutoPilot on the backend starts the successor of every passed goal; a new chat without an active
-            // goal follows stateMachine.requiredAction setActiveGoal like any other.
+            // With AutoPilot on the backend starts the successor of every passed goal; a context without a goal in
+            // progress marks the frontier goal AutoPilot chose (autopilotChoice), which the coach starts (4 December 2026).
             if (autoPilot && step > 0) assertThat(active).as("AutoPilot starts the next goal after step %d", step - 1).isNotBlank();
             // A card deck is practised in its own card step, not passed here: the coach then starts the next goal on offer.
-            // The coach takes the goal AutoPilot started; otherwise the learner names one of the section's goals on offer.
+            // The coach takes the goal AutoPilot started or chose; otherwise the learner names one of the section's goals on offer.
             List<String> learnable = learnable(context).stream().filter(placed::contains).toList();
+            String chosen = autopilotChoice(context);
+            // No fallback: with AutoPilot on and nothing in progress the context must carry the backend's choice.
+            if (autoPilot && active.isBlank()) {
+                if (chosen == null) dump(walk, autoPilot, step, context);
+                assertThat(chosen).as("step %d: AutoPilot's choice is marked when no goal is in progress", step).isNotNull();
+            }
             String goal = !active.isBlank() && autoPilot ? active : placed.contains(active) ? active
-                    : learnable.isEmpty() ? null : learnable.getFirst();
+                    : autoPilot ? chosen : learnable.isEmpty() ? null : learnable.getFirst();
             if (goal == null) dump(walk, autoPilot, step, context);
             assertThat(goal).as("step %d offers a goal of the section to learn in chat", step).isNotNull();
             complete(activate(context, goal));
@@ -498,6 +517,13 @@ class ClaudeV1SectionUnitWalkthroughIntegrationTest {
 
     private static String activeId(JsonNode context) {
         return context.path("activeGoal").path("id").asText();
+    }
+
+    /** The frontier goal the backend marked as its AutoPilot choice, or null. */
+    private static String autopilotChoice(JsonNode context) {
+        return StreamSupport.stream(context.path("frontier").spliterator(), false)
+                .filter(entry -> entry.path("autopilotChoice").asBoolean()).map(entry -> entry.path("id").asText())
+                .findFirst().orElse(null);
     }
 
     private static List<String> learnable(JsonNode context) {

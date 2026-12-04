@@ -88,7 +88,8 @@ public final class CoachStateProjection {
                 state.learningState(),
                 activeGoal,
                 preparedStateMachine,
-                state.levelCompletion());
+                state.levelCompletion(),
+                state.autopilotChoiceGoalId());
     }
 
     public MasteryUpdateResponse project(MasteryUpdateResponse update) {
