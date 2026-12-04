@@ -48,8 +48,17 @@ interface CompositionView {
   [key: string]: unknown
 }
 
+interface ReviewedGoalText {
+  description: string
+  descriptionEn: string
+  imageAltText: string
+}
+
 interface LearningGoal {
   id?: string
+  description?: string
+  descriptionEn?: string
+  resourceLinks?: Array<{ url?: string; altText?: string }>
   title?: string
   contains?: string[]
   requires?: string[]
@@ -376,9 +385,55 @@ const canonicalMathWithPlanarVectors = projectOutLearningUnits(JSON.parse(canoni
 const planarVectorPath = resolve(scriptDir, 'config/math-planar-vector-placements.json')
 const planarVectorIds = new Set(existsSync(planarVectorPath)
   ? readJson<{ managedGoalIds: string[] }>(planarVectorPath).managedGoalIds : [])
-// Replay the locked duration input without the reviewed additive V1 graph.
-// The original digest still binds every other field and relation.
 const canonicalMath = structuredClone(canonicalMathWithPlanarVectors)
+// The split-layout and stage-placement decisions replay the exact predecessor
+// graph. Apply its reviewed H2 inverse only to this working copy. The final
+// normalizer and compiler still consume the live catalog and its requirements.
+const hesseRequiresReview = readJson<{
+  oldSha256WithoutLearningUnitLayer: string
+  newSha256WithoutLearningUnitLayer: string
+  changes: Array<{ id: string; oldRequires: string[]; newRequires: string[] }>
+  derivedApplicabilityChanges: Array<{ goalId: string; before: string[]; after: string[] }>
+  reviewedTextChange: { goalId: string; resourceUrl: string; before: ReviewedGoalText; after: ReviewedGoalText }
+}>(resolve(repoRoot,
+  'curricula/DE/Gymnasium/quality/learning-units/hessen-mathematik-seki-kanten-h2-20261204/requires-changes.actual.json',
+))
+if (sha256WithoutLearningUnitLayer(canonicalMathBytes) !== hesseRequiresReview.newSha256WithoutLearningUnitLayer) {
+  throw new Error('Current Mathematics catalog differs from the reviewed H2 graph')
+}
+const predecessorGoals = new Map(canonicalMath.goals?.map(goal => [goal.id, goal] as const))
+for (const change of hesseRequiresReview.changes) {
+  const goal = predecessorGoals.get(change.id)
+  if (!goal || JSON.stringify(goal.requires) !== JSON.stringify(change.newRequires)) {
+    throw new Error(`Changed H2 prerequisite review for ${change.id}`)
+  }
+  goal.requires = change.oldRequires
+}
+for (const change of hesseRequiresReview.derivedApplicabilityChanges) {
+  const goal = predecessorGoals.get(change.goalId)
+  if (!goal?.applicability || JSON.stringify(goal.applicability.jurisdiction) !== JSON.stringify(change.after)) {
+    throw new Error(`Changed H2 derived jurisdiction for ${change.goalId}`)
+  }
+  goal.applicability.jurisdiction = change.before
+}
+const reviewedText = hesseRequiresReview.reviewedTextChange
+const textGoal = predecessorGoals.get(reviewedText.goalId)
+const { before, after } = reviewedText
+if (!textGoal || textGoal.description !== after.description || textGoal.descriptionEn !== after.descriptionEn) {
+  throw new Error(`Changed H2 reviewed goal text for ${reviewedText.goalId}`)
+}
+const imageLinks = textGoal.resourceLinks?.filter(link => link.url === reviewedText.resourceUrl) ?? []
+if (imageLinks.length !== 1 || imageLinks[0].altText !== after.imageAltText) {
+  throw new Error(`Changed H2 reviewed alternative text for ${reviewedText.goalId}`)
+}
+textGoal.description = before.description
+textGoal.descriptionEn = before.descriptionEn
+imageLinks[0].altText = before.imageAltText
+const predecessorSha256 = createHash('sha256').update(JSON.stringify(canonicalMath, null, 2) + '\n').digest('hex')
+if (predecessorSha256 !== hesseRequiresReview.oldSha256WithoutLearningUnitLayer) {
+  throw new Error('H2 changes did not replay the reviewed Mathematics predecessor')
+}
+// Replay the locked duration input without the reviewed additive V1 graph.
 if (planarVectorIds.size > 0) {
   canonicalMath.goals = canonicalMath.goals?.filter(goal => !planarVectorIds.has(goal.id!))
   for (const goal of canonicalMath.goals ?? []) {

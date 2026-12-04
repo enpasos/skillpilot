@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:9d32331a26ad22aeca9bc1994d522bba97892373e1d346c6f10e57f0b70b91b6",
+  "reviewInputFingerprint": "sha256:a02846bede641430d8b031f742f73001c17e7c7e4c0b1cad8644db155fb77816",
+  "goalCount": 2,
+  "rounds": {
+    "first": {
+      "campaignId": "he-math-seki-h2-anwendbarkeit-20261204-a",
+      "roundId": "he-math-seki-h2-anwendbarkeit-20261204-first-pass-a",
+      "independenceGroupId": "he-math-seki-h2-anwendbarkeit-20261204-independent-a",
+      "runIds": [
+        "he-math-seki-h2-anwendbarkeit-20261204-first-pass-a-codex-reading"
+      ],
+      "providers": [
+        "OpenAI"
+      ],
+      "modelIdentities": [
+        "OpenAI::GPT-6 (Codex)::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "he-math-seki-h2-anwendbarkeit-20261204-b",
+      "roundId": "he-math-seki-h2-anwendbarkeit-20261204-first-pass-b",
+      "independenceGroupId": "he-math-seki-h2-anwendbarkeit-20261204-independent-b",
+      "runIds": [
+        "he-math-seki-h2-anwendbarkeit-20261204-first-pass-b-codex-reading"
+      ],
+      "providers": [
+        "OpenAI"
+      ],
+      "modelIdentities": [
+        "OpenAI::gpt-6.2::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [
+      "OpenAI"
+    ],
+    "sharedModelIdentities": [],
+    "distinctProviderOrModel": true,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 2,
+    "unavailable": 0,
+    "requiresSynthesis": 2
+  },
+  "goals": [
+    {
+      "goalId": "09e85220-afc3-5357-b5bc-c4b2c17e85aa",
+      "firstRecordId": "he-math-seki-h2-anwendbarkeit-20261204-first-pass-a-codex-reading.09e85220-afc3-5357-b5bc-c4b2c17e85aa",
+      "secondRecordId": "he-math-seki-h2-anwendbarkeit-20261204-first-pass-b-codex-reading.09e85220-afc3-5357-b5bc-c4b2c17e85aa",
+      "firstRunId": "he-math-seki-h2-anwendbarkeit-20261204-first-pass-a-codex-reading",
+      "secondRunId": "he-math-seki-h2-anwendbarkeit-20261204-first-pass-b-codex-reading",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    },
+    {
+      "goalId": "e2d56885-a204-54b4-8717-a46d029ef416",
+      "firstRecordId": "he-math-seki-h2-anwendbarkeit-20261204-first-pass-a-codex-reading.e2d56885-a204-54b4-8717-a46d029ef416",
+      "secondRecordId": "he-math-seki-h2-anwendbarkeit-20261204-first-pass-b-codex-reading.e2d56885-a204-54b4-8717-a46d029ef416",
+      "firstRunId": "he-math-seki-h2-anwendbarkeit-20261204-first-pass-a-codex-reading",
+      "secondRunId": "he-math-seki-h2-anwendbarkeit-20261204-first-pass-b-codex-reading",
+      "firstDecision": "revise",
+      "secondDecision": "revise",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "proposedDescriptionDe",
+        "proposedDescriptionEn",
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}
