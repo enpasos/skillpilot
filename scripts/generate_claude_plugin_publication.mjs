@@ -1,9 +1,10 @@
-import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, lstatSync, mkdirSync, readFileSync, readdirSync, rmSync, writeFileSync } from "node:fs";
 import { basename, dirname, resolve, sep } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   loadDirectInstallBetaLane,
   prepareClaudeDirectInstallBetaPublication,
+  publishedClaudePluginIds,
   verifyClaudeDirectInstallBetaPublication,
 } from "./claude_direct_install_beta_release.mjs";
 
@@ -34,6 +35,8 @@ export function generateClaudePluginPublication({
       || new Date(preparedAt).toISOString() !== preparedAt) {
     throw new Error("Claude build publication requires a valid baseline capturedAt date.");
   }
+
+  removeOutputOfAnotherPluginName(output, lane.plugin.id);
 
   const source = resolve(root, sourcePublicationPath);
   if (existsSync(resolve(source, "index.json"))) {
@@ -104,6 +107,24 @@ function buildPublicationRoot(repositoryRoot, value) {
     if (ancestor === dirname(ancestor)) break;
   }
   return output;
+}
+
+// An output left by a build of the plugin's other name holds only archives the backend no
+// longer serves. It is removed here, after the path checks of buildPublicationRoot; a symbolic
+// link inside it is unlinked and never followed. An output of the current name stays, because
+// its index and archives guard a version against being bound to other bytes.
+function removeOutputOfAnotherPluginName(output, pluginId) {
+  const indexPath = resolve(output, "index.json");
+  if (!existsSync(indexPath)) return;
+  let existingId;
+  try {
+    existingId = JSON.parse(readFileSync(indexPath, "utf8"))?.plugins?.[0]?.id;
+  } catch {
+    return; // The preparation refuses an index it cannot read.
+  }
+  if (existingId !== pluginId && publishedClaudePluginIds.includes(existingId)) {
+    rmSync(output, { recursive: true, force: true });
+  }
 }
 
 function copyImmutableHistory(source, target) {

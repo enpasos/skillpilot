@@ -226,11 +226,9 @@ val generateClaudePluginPublication = tasks.register<Exec>("generateClaudePlugin
         "../scripts/check_claude_plugin_v1_release.mjs"
     )
     outputs.dir(claudePublicationResources)
-    // The output is rebuilt from the sources each time: a publication left by an earlier build
-    // may name an earlier version or the plugin's earlier name, which the generator refuses.
-    val publicationOutput = claudePublicationResources.get().asFile
-    doFirst { publicationOutput.deleteRecursively() }
-    commandLine("node", "scripts/generate_claude_plugin_publication.mjs", publicationOutput.absolutePath)
+    // The generator itself removes an output left by a build of the plugin's earlier name,
+    // after it has checked the path; nothing is deleted here.
+    commandLine("node", "scripts/generate_claude_plugin_publication.mjs", claudePublicationResources.get().asFile.absolutePath)
 }
 
 // The checked-in index is immutable release history, not the version deployed by a new build.

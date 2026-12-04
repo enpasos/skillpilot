@@ -41,7 +41,7 @@ The generated manifest pins the exact integration contract:
   the SHA-256 of the exact HTML bytes.
 
 Resource metadata uses Claude's endpoint-derived sandbox domain
-`ee8f5203b9b3d186c660c802e340f19c.claudemcpcontent.com` (without a URL
+`1a0f79b461a1329e709a81eba32c7daf.claudemcpcontent.com` (without a URL
 scheme). CSP is declared only on each resource and uses only the standard MCP
 Apps fields.
 

@@ -573,7 +573,9 @@ for (const pendingEvidenceId of [
 // The guide approval of the indexed release covers the plugin it names. A candidate with
 // another plugin name is not in the Marketplace before its own publication, so its own lane
 // decides the switch, and a prepared, unpublished lane never allows it.
-const candidateNameIsIndexed = productionIndex.plugins[0]?.id === candidateManifest.name
+const indexedPluginName: string | undefined = productionIndex.plugins[0]?.id
+const candidatePluginName: string = candidateManifest.name
+const candidateNameIsIndexed = indexedPluginName === candidatePluginName
 const switchLane = candidateNameIsIndexed ? marketplaceLane : candidateMarketplaceLane
 if (candidateMarketplaceLane.activation?.state === 'prepared_not_published') {
   assert.equal(candidateMarketplaceLane.activation?.marketplaceUiSwitchAllowed, false,

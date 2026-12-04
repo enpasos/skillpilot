@@ -26,8 +26,10 @@ import org.springframework.test.web.servlet.setup.MockMvcBuilders;
 class ClaudeV1PluginPublicationControllerTest {
 
     private static final String PLUGIN_ID = "skillpilot-coach";
-    private static final String VERSION = "1.1.1";
-    private static final String FILENAME = "skillpilot-coach-1.1.1.plugin";
+    private static final String VERSION = "1.2.0";
+    private static final String FILENAME = "skillpilot-coach-1.2.0.plugin";
+    private static final String EARLIER_PLUGIN_ID = "skillpilot-coach-v1";
+    private static final String EARLIER_VERSION = "1.1.16";
     private static final byte[] PLUGIN_BYTES = "deterministic-plugin-fixture\n"
             .getBytes(StandardCharsets.UTF_8);
 
@@ -148,29 +150,74 @@ class ClaudeV1PluginPublicationControllerTest {
                 .andExpect(status().isServiceUnavailable());
     }
 
-    /** The plugin's earlier name is history: an index that names it is never served. */
+    /**
+     * The plugin's earlier name is history: an index that names it is never served. Its archive
+     * lies at its own path with the bytes the index names, and with a version from 1.2.0 on the
+     * name alone is the reason.
+     */
     @Test
     void failsClosedForTheEarlierPluginName() throws Exception {
+        for (String version : new String[] {EARLIER_VERSION, VERSION}) {
+            Fixture fixture = fixture(EARLIER_PLUGIN_ID, version);
+
+            fixture.mockMvc().perform(get(ClaudeV1PluginPublicationController.PUBLIC_BASE_PATH + "/index.json"))
+                    .andExpect(status().isServiceUnavailable());
+            fixture.mockMvc().perform(get(fixture.downloadUrl()))
+                    .andExpect(status().isServiceUnavailable());
+        }
+    }
+
+    /** An archive of the earlier name that lies beside a valid current catalog is not served. */
+    @Test
+    void servesNoArchiveOfTheEarlierPluginNameBesideTheCurrentCatalog() throws Exception {
         Fixture fixture = fixture();
-        Files.writeString(
-                fixture.indexPath(),
-                fixture.indexJson().replace(PLUGIN_ID, "skillpilot-coach-v1"),
-                StandardCharsets.UTF_8);
+        String earlierFilename = EARLIER_PLUGIN_ID + "-" + EARLIER_VERSION + ".plugin";
+        Path earlierArtifact = fixture.indexPath().getParent()
+                .resolve(EARLIER_PLUGIN_ID)
+                .resolve(EARLIER_VERSION)
+                .resolve("sha256-" + fixture.sha256())
+                .resolve(earlierFilename);
+        Files.createDirectories(earlierArtifact.getParent());
+        Files.write(earlierArtifact, PLUGIN_BYTES);
 
         fixture.mockMvc().perform(get(ClaudeV1PluginPublicationController.PUBLIC_BASE_PATH + "/index.json"))
-                .andExpect(status().isServiceUnavailable());
+                .andExpect(status().isOk());
+        fixture.mockMvc().perform(get(ClaudeV1PluginPublicationController.PUBLIC_BASE_PATH
+                        + "/" + EARLIER_PLUGIN_ID + "/" + EARLIER_VERSION
+                        + "/sha256-" + fixture.sha256() + "/" + earlierFilename))
+                .andExpect(status().isNotFound());
+    }
+
+    /**
+     * A version below 1.2.0 under the current name is a release of the earlier name with a new
+     * label. Its paths and hashes agree with each other; the version alone refuses it.
+     */
+    @Test
+    void failsClosedForAVersionBelowTheFirstOneOfTheCurrentName() throws Exception {
+        for (String version : new String[] {"1.1.16", "1.1.99", "0.9.0", "1.2.0"}) {
+            Fixture fixture = fixture(PLUGIN_ID, version);
+            var expected = version.equals("1.2.0") ? status().isOk() : status().isServiceUnavailable();
+            fixture.mockMvc().perform(get(ClaudeV1PluginPublicationController.PUBLIC_BASE_PATH + "/index.json"))
+                    .andExpect(expected);
+            fixture.mockMvc().perform(get(fixture.downloadUrl())).andExpect(expected);
+        }
     }
 
     private Fixture fixture() throws IOException {
+        return fixture(PLUGIN_ID, VERSION);
+    }
+
+    private Fixture fixture(String pluginId, String version) throws IOException {
         String digest = sha256(PLUGIN_BYTES);
+        String filename = pluginId + "-" + version + ".plugin";
         String downloadUrl = ClaudeV1PluginPublicationController.PUBLIC_BASE_PATH
-                + "/" + PLUGIN_ID + "/" + VERSION + "/sha256-" + digest + "/" + FILENAME;
-        Path root = temporaryDirectory.resolve("claude-plugin-publication");
+                + "/" + pluginId + "/" + version + "/sha256-" + digest + "/" + filename;
+        Path root = temporaryDirectory.resolve(pluginId + "-" + version).resolve("claude-plugin-publication");
         Path artifactPath = root
-                .resolve(PLUGIN_ID)
-                .resolve(VERSION)
+                .resolve(pluginId)
+                .resolve(version)
                 .resolve("sha256-" + digest)
-                .resolve(FILENAME);
+                .resolve(filename);
         Files.createDirectories(artifactPath.getParent());
         Files.write(artifactPath, PLUGIN_BYTES);
 
@@ -204,9 +251,9 @@ class ClaudeV1PluginPublicationControllerTest {
                   ]
                 }
                 """.formatted(
-                        PLUGIN_ID,
-                        VERSION,
-                        FILENAME,
+                        pluginId,
+                        version,
+                        filename,
                         PLUGIN_BYTES.length,
                         digest,
                         downloadUrl);

@@ -899,7 +899,11 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   versions up to 1.1.16 keep the name `skillpilot-coach-v1` in their history,
   Claude does not update an installed earlier plugin to the new one, and the
   gate `automated-coach-web-ui-e2e` is open again in both dossiers until a
-  run passes after the cutover. See `AGENTS.md` §0.1.
+  run passes after the cutover, and no record made with a plugin of another
+  name passes it. The lifecycle says `cutoverState: "prepared"` until the
+  deployment was observed on production (`done` with `cutoverObserved`).
+  Until the Marketplace publication of 1.2.0 the Cockpit offers the plugin
+  file as the one installation route. See `AGENTS.md` §0.1.
 - **Licensing**: Apache-2.0 for software, CC-BY-4.0 for own curriculum content
   (see `LICENSING.md`); never relicense third-party material.
 

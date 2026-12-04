@@ -466,6 +466,18 @@ curl -sS -o /dev/null -w '%{http_code}\n' \
 Expected before the cutover: `404` for the permanent host, with a valid
 certificate, and `200` for the earlier host.
 
+The backend takes the Claude address from its build unless the service
+environment sets it. No runbook sets it there, but a line left over from an
+earlier setup would keep the earlier host alive after the cutover, and the
+deployment check does not see it. Confirm once that there is none; the command
+prints a count and no value:
+
+```bash
+sudo grep -c '^SKILLPILOT_CLAUDE_CONNECTOR_V1_PUBLIC' /etc/skillpilot/skillpilot.env
+```
+
+Expected: `0`. Remove such a line before the cutover.
+
 ### 11.2 Cutover
 
 1. A deployment refuses a state whose Claude host nginx does not serve with

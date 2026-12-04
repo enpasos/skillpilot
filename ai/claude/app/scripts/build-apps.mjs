@@ -27,7 +27,12 @@ const tools = Object.freeze({
 
 const resourceBase = "ui://skillpilot/claude/connector/v1";
 const mimeType = "text/html;profile=mcp-app";
-const widgetDomain = "ee8f5203b9b3d186c660c802e340f19c.claudemcpcontent.com";
+// Claude derives the sandbox domain of an MCP App from the connector's MCP address: the first
+// 32 hex characters of its SHA-256. The backend serves the same value
+// (ClaudeV1Contract.MCP_APP_UI_DOMAIN); the build test compares the two.
+const mcpEndpoint = "https://mcp-claude.skillpilot.com/mcp";
+const widgetDomain =
+  `${createHash("sha256").update(mcpEndpoint).digest("hex").slice(0, 32)}.claudemcpcontent.com`;
 const maxResourceBytes = 1_048_576;
 const maxRetainedResources = 128;
 

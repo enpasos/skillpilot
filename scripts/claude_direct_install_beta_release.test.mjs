@@ -8,6 +8,7 @@ import {
   readFileSync,
   readdirSync,
   rmSync,
+  symlinkSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
@@ -101,6 +102,45 @@ test("backend build generates current deterministic publication and ships no ver
     generateClaudePluginPublication(options);
     assert.deepEqual(readFileSync(result.indexPath), firstIndex);
     assert.equal(verifyClaudeDirectInstallBetaPublication(options).version, fixtureVersion);
+  });
+});
+
+test("backend build replaces an output left by a build of the earlier plugin name without following links", () => {
+  withHistoricalPublicationFixture(({ root, publicationRoot }) => {
+    fixtureBuildBaseline(root);
+    const output = resolve(root, "backend/build/generated-resources/claude-plugin-publication");
+    // What a build before the cutover left behind: an index and archives of the earlier name.
+    cpSync(publicationRoot, output, { recursive: true });
+    assert.equal(readJson(resolve(output, "index.json")).plugins[0].id, "skillpilot-coach-v1");
+    const outside = resolve(root, "outside");
+    mkdirSync(outside);
+    writeFileSync(resolve(outside, "kept.txt"), "kept\n");
+    symlinkSync(outside, resolve(output, "skillpilot-coach-v1", "link"));
+
+    const result = generateClaudePluginPublication({
+      repositoryRoot: root, publicationRoot: output, buildPackage: fixtureBuilder(deterministicBytes),
+    });
+
+    assert.deepEqual(readdirSync(output).sort(), ["index.json", "skillpilot-coach"]);
+    assert.equal(readJson(result.indexPath).plugins[0].id, "skillpilot-coach");
+    assert.equal(readFileSync(resolve(outside, "kept.txt"), "utf8"), "kept\n");
+  });
+});
+
+test("backend build refuses an output path through a symbolic link before it removes anything", () => {
+  withHistoricalPublicationFixture(({ root, publicationRoot }) => {
+    fixtureBuildBaseline(root);
+    const real = resolve(root, "elsewhere/claude-plugin-publication");
+    cpSync(publicationRoot, real, { recursive: true });
+    const before = readdirSync(real).sort();
+    mkdirSync(resolve(root, "backend/build"), { recursive: true });
+    symlinkSync(resolve(root, "elsewhere"), resolve(root, "backend/build/generated-resources"));
+    assert.throws(() => generateClaudePluginPublication({
+      repositoryRoot: root,
+      publicationRoot: resolve(root, "backend/build/generated-resources/claude-plugin-publication"),
+      buildPackage: fixtureBuilder(deterministicBytes),
+    }), /must not traverse symbolic links/u);
+    assert.deepEqual(readdirSync(real).sort(), before);
   });
 });
 

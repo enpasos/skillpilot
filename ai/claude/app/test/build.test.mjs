@@ -9,7 +9,19 @@ import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const repositoryRoot = join(root, "../../..");
-const expectedDomain = "ee8f5203b9b3d186c660c802e340f19c.claudemcpcontent.com";
+const expectedDomain = "1a0f79b461a1329e709a81eba32c7daf.claudemcpcontent.com";
+
+test("the build's sandbox domain is the one the backend serves for its MCP address", async () => {
+  const contract = await readFile(join(repositoryRoot,
+    "backend/src/main/java/com/skillpilot/backend/connectors/claude/v1/ClaudeV1Contract.java"), "utf8");
+  const baseUrl = /DEFAULT_PUBLIC_BASE_URL = "(https:\/\/[a-z0-9.-]+)";/u.exec(contract)?.[1];
+  const served = /MCP_APP_UI_DOMAIN =\s*"([a-z0-9.]+)";/u.exec(contract)?.[1];
+  assert.ok(baseUrl, "the backend contract names its public address");
+  const derived = `${createHash("sha256").update(`${baseUrl}/mcp`).digest("hex").slice(0, 32)}.claudemcpcontent.com`;
+  assert.equal(served, derived, "the backend's domain follows from its own MCP address");
+  assert.equal((await readManifest()).widgetDomain, served);
+  assert.equal(expectedDomain, served);
+});
 
 test("manifest pins Claude MCP Apps security and tool metadata", async () => {
   const manifest = await readManifest();

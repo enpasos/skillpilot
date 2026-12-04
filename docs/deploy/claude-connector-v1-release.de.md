@@ -457,6 +457,17 @@ curl -sS -o /dev/null -w '%{http_code}\n' \
 Erwartet vor der Umschaltung: `404` für den dauerhaften Host, mit gültigem Zertifikat, und `200`
 für den früheren Host.
 
+Das Backend nimmt die Claude-Adresse aus seinem Build, solange die Dienstumgebung sie nicht setzt.
+Kein Runbook setzt sie dort, aber eine Zeile aus einer früheren Einrichtung hielte den früheren
+Host nach der Umschaltung am Leben, und die Prüfung des Deployments sieht sie nicht. Bestätigen Sie
+einmal, dass es keine gibt; der Befehl gibt eine Anzahl und keinen Wert aus:
+
+```bash
+sudo grep -c '^SKILLPILOT_CLAUDE_CONNECTOR_V1_PUBLIC' /etc/skillpilot/skillpilot.env
+```
+
+Erwartet: `0`. Entfernen Sie eine solche Zeile vor der Umschaltung.
+
 ### 11.2 Umschaltung
 
 1. Ein Deployment lehnt einen Stand ab, dessen Claude-Host Nginx nicht mit einem eigenen

@@ -1574,7 +1574,19 @@ was submitted, deployed or published.
   outside the live checkout, or let the server read a pinned copy.
 - `ai/claude/connector-v1/release/lifecycle.json` (`endpointPolicy`) and the
   connector checker hold the decision: one endpoint, and no state from
-  `READY_FOR_SUBMISSION` on before the cutover is done.
+  `READY_FOR_SUBMISSION` on before the cutover is done. `cutoverState` is
+  `prepared` while the deployment is not recorded; `done` needs
+  `cutoverObserved` (date, observer, reference) and is written only after the
+  deployment was observed on production. A branch or a merge never sets it.
+- Before the cutover the preparation confirms that the service environment
+  sets no `SKILLPILOT_CLAUDE_CONNECTOR_V1_PUBLIC…` variable: such a line
+  would keep the earlier host alive, and the deployment check reads only the
+  address in the repository. While the nginx includes of the earlier host
+  stay for a rollback, an incident revocation first takes its TLS vhost out
+  of the include list (`claude_v1_revoke` refuses while a loaded vhost names
+  the internal path). The support synthetic probes the connector the served
+  plugin names (the earlier host below 1.2.0), so a website and a connector
+  of different states never pass together.
 - The plugin of the cutover state is **SkillPilot Coach 1.2.0**, prepared
   locally on 4 December 2026 with the Product Owner's authorization of that
   day; nothing was published or submitted. It carries the name
@@ -1597,14 +1609,23 @@ was submitted, deployed or published.
   their own instruction. Between the cutover deployment and that publication
   the Marketplace still offers 1.1.16, which names an endpoint that no longer
   answers; the website download is 1.2.0 from the cutover deployment on.
-  Publish to the Marketplace soon after the cutover.
+  Publish to the Marketplace soon after the cutover. Until then the Cockpit
+  offers the plugin file as the one installation route
+  (`CLAUDE_MARKETPLACE_INSTALLATION_ENABLED` is `false`, bound to
+  `marketplaceUiSwitchAllowed` of the candidate's Marketplace lane), and it
+  tells a learner to remove the earlier plugin only while it shows the
+  current version. The publication API serves the current name from 1.2.0 on
+  and nothing else.
 - The same day he decided that `automated-coach-web-ui-e2e` is **open again in
   both dossiers**: the run of 28 November 2026 was made at the earlier
   endpoint with the plugin's earlier name, and the cutover touches what it
   proves. It is run again after the cutover with 1.2.0 installed. This is the
   one exception to "a new plugin candidate needs no new complete run"; all 14
-  and 17 required gates are pending. A record of a Product Owner approval or
-  a change of a gate's state is written only on his explicit word.
+  and 17 required gates are pending. The plugin checker refuses for this gate
+  every record made with a plugin of another name, and the web harness
+  records a load of the earlier plugin's skill as that skill, never as the
+  candidate's. A record of a Product Owner approval or a change of a gate's
+  state is written only on his explicit word.
 
 On **24 September 2026**, the Product Owner explicitly authorized trying the
 documented ChatGPT archive upload and adapting the server to native desktop
