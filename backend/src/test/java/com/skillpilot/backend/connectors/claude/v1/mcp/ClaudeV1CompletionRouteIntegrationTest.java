@@ -4370,6 +4370,85 @@ class ClaudeV1CompletionRouteIntegrationTest {
             assertThat(input).isNotNull();
             capture = mapper.readTree(input).required("cases").required(topic + "-" + course);
         }
+        var block = replayHistoricalHessianBlock(physics, capture);
+        String target = switch (topic) {
+            case "exercises" -> "82feb329-c3bc-58ba-a5b0-6ccdf226dbeb";
+            case "single" -> "e0932fef-9e1c-5c95-b00c-7589e76d0e83";
+            case "waves" -> "d5772db3-120c-5c37-ab46-2336d02236b0";
+            case "induction" -> "fdcd5faf-f9bf-4fa9-87f4-4e22d8d3387c";
+            case "currentExercises" -> "dbe230d5-31e1-5fca-8e11-2226821952ff";
+            case "preparation" -> "e3bce51c-cfeb-4706-b95e-a22b76e7dd73";
+            default -> throw new IllegalArgumentException(topic);
+        };
+        var current = learners.resolveLearningPlanGoalIds(learnerId, physics, block.focusGoalIds());
+        if ("single".equals(topic)) {
+            assertThat(current).isEmpty();
+        } else if (crossStage) {
+            assertThat(current).containsExactlyElementsOf(block.atomicGoalIds());
+        }
+
+        var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
+        var offered = offerHistoricalHessianGoal(physics, block, target, true, today);
+        // The pre-cut service fell back to E.1 for a retained task whose section had emptied.
+        // The separate 4 December backend repair starts the held task through its own focus.
+        if ("single".equals(topic)) {
+            assertThat(offered).isIn(target, MOTION_OPENING);
+        } else {
+            assertThat(offered).isEqualTo(target);
+        }
+        assertHistoricalHessianResume(offered, today);
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "GK,optics", "LK,optics",
+            "GK,crossOptics", "LK,crossOptics",
+            "GK,dualism", "LK,dualism",
+            "GK,atoms", "LK,atoms",
+            "GK,quanta", "LK,quanta",
+            "GK,technology", "LK,technology",
+            "GK,q3AuthoredExercises", "LK,q3AuthoredExercises",
+            "GK,q3Exercises", "LK,q3Exercises",
+            "GK,q4AuthoredExercises", "LK,q4AuthoredExercises",
+            "GK,q4Exercises", "LK,q4Exercises",
+            "GK,crossAuthoredExercises", "LK,crossAuthoredExercises",
+            "GK,crossExercises", "LK,crossExercises",
+            "GK,crossAuthoredMaterials", "LK,crossAuthoredMaterials",
+            "GK,q3", "LK,q3",
+            "GK,q4", "LK,q4"
+    })
+    void hessianQ3CutKeepsHistoricalPlanSelections(String course, String topic) throws Exception {
+        String physics = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
+        boolean crossStage = topic.startsWith("cross");
+        selectHessianMotionUnit(crossStage ? "G8" : "G9", crossStage ? "CrossStage" : "SekII", course);
+        com.fasterxml.jackson.databind.JsonNode capture;
+        try (var input = getClass().getResourceAsStream("/fixtures/he-physics-q3-before-cut-20261204.json")) {
+            assertThat(input).isNotNull();
+            capture = mapper.readTree(input).required("cases").required(topic + "-" + course);
+        }
+        var block = replayHistoricalHessianBlock(physics, capture);
+        String target = capture.required("target").asText();
+        var fresh = learners.resolveLearningPlanGoalIds(learnerId, physics, block.focusGoalIds());
+        if (List.of("atoms", "dualism", "quanta").contains(topic)) {
+            // This target crossed the semester boundary after the original plan was saved.
+            assertThat(fresh).doesNotContain(target);
+        }
+        // Full-semester blocks start with the first due goal. For a smaller block, leave its target for last.
+        boolean semester = "q3".equals(topic) || "q4".equals(topic);
+        var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
+        String offered = offerHistoricalHessianGoal(physics, block, target, !semester, today);
+        if ("crossAuthoredMaterials".equals(topic)) {
+            // Task placement empties the former one-task Q4 section in both G8 courses (PR #373).
+            assertThat(fresh).isEmpty();
+            assertThat(offered).isIn(target, MOTION_OPENING);
+        } else {
+            assertThat(offered).isEqualTo(target);
+        }
+        assertHistoricalHessianResume(offered, today);
+    }
+
+    private LearnerLearningPlanApi.Block replayHistoricalHessianBlock(
+            String physics, com.fasterxml.jackson.databind.JsonNode capture) throws Exception {
         var block = mapper.treeToValue(capture.required("block"), LearnerLearningPlanApi.Block.class);
         var captured = List.of(block);
         var day = block.startDate();
@@ -4401,47 +4480,32 @@ class ClaudeV1CompletionRouteIntegrationTest {
                 restored.revision(), "Physik weiterlernen", restored.blocks()), day);
         assertThat(edited.stale()).isFalse();
         assertThat(edited.blocks()).isEqualTo(captured);
+        return block;
+    }
 
-        String target = switch (topic) {
-            case "exercises" -> "82feb329-c3bc-58ba-a5b0-6ccdf226dbeb";
-            case "single" -> "e0932fef-9e1c-5c95-b00c-7589e76d0e83";
-            case "waves" -> "d5772db3-120c-5c37-ab46-2336d02236b0";
-            case "induction" -> "fdcd5faf-f9bf-4fa9-87f4-4e22d8d3387c";
-            case "currentExercises" -> "dbe230d5-31e1-5fca-8e11-2226821952ff";
-            case "preparation" -> "e3bce51c-cfeb-4706-b95e-a22b76e7dd73";
-            default -> throw new IllegalArgumentException(topic);
-        };
-        var current = learners.resolveLearningPlanGoalIds(learnerId, physics, block.focusGoalIds());
-        if ("single".equals(topic)) {
-            assertThat(current).isEmpty();
-        } else if (crossStage) {
-            assertThat(current).containsExactlyElementsOf(block.atomicGoalIds());
-        }
-
+    private String offerHistoricalHessianGoal(String physics, LearnerLearningPlanApi.Block block, String target,
+                                               boolean finishOtherHeldGoals, java.time.LocalDate today) {
         assertThat(block.atomicGoalIds()).contains(target);
-        var completed = new java.util.LinkedHashSet<>(block.atomicGoalIds());
-        completed.remove(target);
+        var completed = new java.util.LinkedHashSet<String>();
+        if (finishOtherHeldGoals) {
+            completed.addAll(block.atomicGoalIds());
+            completed.remove(target);
+        }
         var prerequisites = new CompletionProfileCompiler().normalizePrerequisites(
                 learners.getLearningPlanCompletionContext(learnerId).canonicalGoals());
         completed.addAll(prerequisites.transitivePrerequisites(target));
         var learner = learnerRepository.findById(learnerId).orElseThrow();
         masteryRepository.saveAllAndFlush(completed.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
         learners.setPreferences(learnerId, null, false, true, null, true);
-
-        var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
         assertThat(learners.getUncompactedRichFrontierForFocus(learnerId, List.of(target)))
                 .anySatisfy(goal -> assertThat(goal.id()).isEqualTo(target));
         var offer = learningPlans.getPlan(learnerId, physics, today);
         assertThat(offer.canContinue()).isTrue();
         assertThat(offer.nextEligibleGoal()).isNotNull();
-        String offered = offer.nextEligibleGoal().goalId();
-        // The pre-cut service fell back to E.1 for a retained task whose section had emptied.
-        // The separate 4 December backend repair starts the held task through its own focus.
-        if ("single".equals(topic)) {
-            assertThat(offered).isIn(target, MOTION_OPENING);
-        } else {
-            assertThat(offered).isEqualTo(target);
-        }
+        return offer.nextEligibleGoal().goalId();
+    }
+
+    private void assertHistoricalHessianResume(String offered, java.time.LocalDate today) {
         var resumed = learningPlans.resumeExplicitly(learnerId, new LearnerLearningPlanApi.ReconcileRequest(today));
         assertThat(resumed.activeGoalId()).isEqualTo(offered);
         assertThat(learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(offered);
