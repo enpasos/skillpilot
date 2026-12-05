@@ -14,7 +14,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, relative, resolve } from 'node:path'
 import { createInterface } from 'node:readline'
 import { fileURLToPath } from 'node:url'
-import { APP_ONLY_TOOLS, CARD_PRACTICE, cardCounts, cardPracticeOpening, evaluateScenario, preconditionProblem, ratingsStoredBetween, summarizeRun, toolCoverage, untilReached, validateSuite } from './claude_plugin_e2e_assertions.mjs'
+import { APP_ONLY_TOOLS, CARD_PRACTICE, cardCounts, cardPracticeOpening, evaluateScenario, preconditionProblem, ratingsStoredBetween, summarizeRun, toolCoverage, unknownSuiteTools, untilReached, validateSuite } from './claude_plugin_e2e_assertions.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const PLUGIN_SOURCE = 'ai/claude/plugin/skillpilot-coach-v1'
@@ -336,6 +336,8 @@ export class BackendClient {
   /**
    * The route "Kurse planen" of the web app saves with: one plan per subject, each with one block
    * over the subject's first open goals, from yesterday to twenty days ahead, and plan following on.
+   * The backend takes its own current date for the activation: the block holds it also when
+   * midnight in Berlin passes between this program's clock and the write.
    */
   async activateLearningPlans(id, learningPlans, now = new Date()) {
     const base = `/api/ui/learners/${id}`
@@ -348,8 +350,9 @@ export class BackendClient {
       assert.equal(goals.length, plan.goals, `The subject ${plan.label} offers ${goals.length} open goals, the profile plans ${plan.goals}`)
       plans.push({ landscapeId: plan.landscapeId, expectedRevision: 0, planLabel: plan.label, blocks: [{ id: randomUUID(), kind: 'learning', title: plan.label, startDate: day(-1), endDate: day(20), atomicGoalIds: goals }] })
     }
-    const activated = await this.json('POST', `${base}/learning-plans/activate`, { asOf: today, plans })
-    assert.ok(activated?.followLearningPlans === true && activated.plans?.length === plans.length, 'The backend did not activate the learning plans of the profile')
+    const activated = await this.json('POST', `${base}/learning-plans/activate`, { plans })
+    const subjects = list => list.map(plan => plan?.landscapeId).sort()
+    assert.ok(activated?.followLearningPlans === true && Array.isArray(activated.plans) && JSON.stringify(subjects(activated.plans)) === JSON.stringify(subjects(plans)), 'The backend did not activate the learning plans of the profile')
   }
 
   /** The same route the web start "Lernen starten" calls for Claude. */
@@ -458,11 +461,19 @@ export function toolInputsOf(tools) {
   }))
 }
 
-/** What differs between the connector's tool inputs and the recorded list the coach web test decides by. */
-export function toolInputDifferences(actual, repositoryRoot = root) {
+/**
+ * What differs between the connector's tools and the recorded list the coach web test decides by.
+ * The tools a model can call and the component-only tools are compared apart: a tool that changes
+ * sides differs, also with unchanged title and inputs.
+ */
+export function toolInputDifferences(connector, repositoryRoot = root) {
   const file = readJson(resolve(repositoryRoot, TOOL_INPUTS))
-  const recorded = Object.fromEntries(Object.entries({ ...file.tools, ...file.componentTools }).map(([name, entry]) => [name, { title: entry.title ?? null, required: entry.required, optional: entry.optional }]))
-  return [...new Set([...Object.keys(actual), ...Object.keys(recorded)])].sort().filter(name => JSON.stringify(actual[name]) !== JSON.stringify(recorded[name]))
+  const differing = new Set()
+  for (const [names, group] of [[connector.modelTools, file.tools], [connector.appOnlyTools, file.componentTools]]) {
+    const recorded = Object.fromEntries(Object.entries(group).map(([name, entry]) => [name, { title: entry.title ?? null, required: entry.required, optional: entry.optional }]))
+    for (const name of new Set([...names, ...Object.keys(recorded)])) if (!names.includes(name) || JSON.stringify(connector.toolInputs[name]) !== JSON.stringify(recorded[name])) differing.add(name)
+  }
+  return [...differing].sort()
 }
 
 export async function runScenario({ scenario, suite, config, candidate, cli, backend, model, learnerModel, toolCatalog }) {
@@ -627,7 +638,7 @@ async function backendStart(config) {
     await sleep(3000)
   }
   const connector = await new BackendClient({ config, state }).connectorInfo(await new BackendClient({ config, state }).accessToken())
-  const differing = toolInputDifferences(connector.toolInputs)
+  const differing = toolInputDifferences(connector)
   console.log(`Test backend ready: ${connector.serverInfo?.name} ${connector.serverInfo?.version}, ${connector.modelTools.length} model tools; recorded tool inputs ${differing.length ? `DIFFER for ${differing.join(', ')}` : 'equal the connector'}.`)
 }
 
@@ -709,7 +720,8 @@ export async function main(argv = process.argv.slice(2)) {
   save()
   try {
     assert.deepEqual(connector.toolsWithoutAnnotations, [], `Connector tools without title or read/destructive annotation: ${connector.toolsWithoutAnnotations.join(', ')}`)
-    assert.deepEqual(toolInputDifferences(connector.toolInputs), [], `${TOOL_INPUTS} no longer equals the input fields of these connector tools`)
+    assert.deepEqual(toolInputDifferences(connector), [], `${TOOL_INPUTS} no longer equals these connector tools: their side (model or component only), title or input fields`)
+    assert.deepEqual(unknownSuiteTools(sources.suite, connector.modelTools), [], 'The scenario suite names tools the connector does not offer to the model')
     for (let repetition = 1; repetition <= config.repetitions; repetition++) {
       for (const scenario of scenarios) {
         const result = await runScenario({ scenario, suite: sources.suite, config, candidate: sources.candidate, cli, backend, model: config.model, learnerModel: config.learnerModel, toolCatalog: connector.modelTools })

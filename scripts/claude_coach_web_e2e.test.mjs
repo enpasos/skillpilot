@@ -7,7 +7,7 @@ import {
   FirstPartyClient, ProductionNotReady, advance, agentRunning, checkedWebSources, createRun, decodeJsonFile, exchangeFiles, fabricatePermanentId, finalize,
   identifyToolCall, labelCarriesTitle, observationEvents, parseRunArguments, readComponentToolInputs, readToolInputs, resolveToolName, summaryLine, technicalRequest, toolsFittingRequest, validateObservation, validateWebConfig, waitForAgent,
 } from './claude_coach_web_e2e.mjs'
-import { APP_ONLY_TOOLS, validateSuite } from './claude_plugin_e2e_assertions.mjs'
+import { APP_ONLY_TOOLS, toolSucceeded, validateSuite } from './claude_plugin_e2e_assertions.mjs'
 
 const sources = checkedWebSources()
 const GOALS = ['goal-orientation', 'goal-first', 'goal-second']
@@ -24,7 +24,7 @@ function fakeBackend() {
     async snapshot(id, cardDecks) {
       const learner = learners.get(id)
       this.cardDecks.push(cardDecks ?? null)
-      return { activeGoalId: GOALS[learner.active], activeGoalTitle: 'Titel', learningState: null, requiredAction: 'teachActiveGoal', mastered: [...learner.mastered].sort(), ...(cardDecks?.length ? { cards: { reviewed: learner.reviewed, recallPassed: 0 } } : {}) }
+      return { activeGoalId: GOALS[learner.active], activeGoalTitle: 'Titel', learningState: null, requiredAction: 'teachActiveGoal', mastered: [...learner.mastered].sort(), ...(cardDecks?.length ? { cards: { reviewed: learner.reviewed, recallPassed: 0, schedules: Array.from({ length: learner.reviewed }, (_, index) => `schedule-${index}`) } } : {}) }
     },
     complete() { const learner = [...learners.values()].at(-1); learner.mastered.push(GOALS[learner.active]); learner.active += 1; return learner.mastered.at(-1) },
     review(cards) { [...learners.values()].at(-1).reviewed += cards },
@@ -107,6 +107,34 @@ test('another model, a refusal by the web interface or an unread request fails',
   })
   const failures = report.cases[0].deterministic.failures
   for (const id of ['web-model-selected', 'web-no-host-refusal', 'web-tool-evidence-complete', 'session-passed-unchanged']) assert.ok(failures.includes(id), `${id} must fail`)
+})
+
+test('a call counts as successful only when the page showed its response and that it did not fail', async () => {
+  const context = { catalog: sources.toolCatalog, inputs: sources.toolInputs, candidate: sources.candidate }
+  const event = extra => observationEvents(turn({ toolCalls: [call('set_skillpilot_mastery', { learningSessionId: 's', goalId: 'g' }, {}, extra)] }), 'learn', context)[0]
+  assert.deepEqual([event({}).completed, event({}).outcomeUnknown, toolSucceeded(event({}))], [true, undefined, true])
+  // The agent could not tell whether the call failed: its response was read, its outcome was not.
+  const unknown = event({ isError: null })
+  assert.deepEqual([unknown.completed, unknown.isError, unknown.outcomeUnknown, toolSucceeded(unknown)], [true, false, true, false])
+  // An empty object, no field name and no preview: nothing of a response was displayed.
+  assert.equal(event({ responseFields: {}, responsePreview: '' }).completed, false)
+  assert.equal(event({ responseFields: {}, responsePreview: null, responseTopLevel: [] }).completed, false)
+  assert.equal(event({ responseFields: null, responsePreview: null }).completed, false)
+  assert.equal(event({ responseFields: {}, responsePreview: '', responseTopLevel: ['State version'] }).completed, true)
+  assert.equal(event({ responseFields: {}, responsePreview: '{"stateVersion":7}' }).completed, true)
+
+  // In a run such a call is an open point of the evidence, no error of the coach and no coverage.
+  const run = harness(['first-session-journey'])
+  let session
+  const report = await play(run, action => {
+    if (action.action === 'preflight') return preflightOk
+    if (action.action === 'new-chat') { session = sessionOf(action); return firstTurn({ skillBlocks: ['skillpilot-coach'], toolCalls: [call('get_skillpilot_coach_context', { learningSessionId: session })] }) }
+    const goalId = run.backend.complete()
+    return turn({ toolCalls: [call('set_skillpilot_mastery', { learningSessionId: session, goalId, mastery: 1 }, { savedGoalId: goalId, savedMastery: 1 }, { isError: null })] })
+  })
+  assert.deepEqual(report.cases[0].deterministic.failures, ['web-tool-evidence-complete', 'tool-succeeded:set_skillpilot_mastery', 'backend-mastery-matches-tool-calls'])
+  assert.equal(report.cases[0].deterministic.checks.find(check => check.id === 'tools-no-unexpected-errors').passed, true)
+  assert.deepEqual([report.toolCoverage.exercised.get_skillpilot_coach_context, report.toolCoverage.exercised.set_skillpilot_mastery, report.toolCoverage.missing.includes('set_skillpilot_mastery')], [1, 0, true])
 })
 
 test('an unusable observation changes nothing and is handed back with its problems', async () => {
@@ -296,21 +324,30 @@ test('a displayed call is told apart by its name, then its request, then its res
   // An activated goal names the goal it activated, also without the field "Redirect".
   assert.deepEqual(identify({ request: write, responseTopLevel: ['Status', 'State version', 'Activated goal id', 'Redirect applied'] }), { name: 'set_skillpilot_active_goal', identifiedBy: 'request-and-result-fields', candidates: ['set_skillpilot_active_goal'], request: { fields: { clientRequestId: 'c', expectedStateVersion: 3, goalId: 'g', learningSessionId: 's' }, unknown: [] } })
   // Three reading tools take the same fields. The coach context shows "Level completion"; the
-  // navigation options show it only beside their own field, while a completion route is active:
-  // then two markers are displayed and none decides.
+  // navigation options show it beside their own field while a completion route is active, and
+  // only they show "Navigation options": a response with both markers is theirs.
   const read = { 'Learning session id': 's', Language: 'de' }
   assert.equal(identify({ request: read }).name, null)
   assert.equal(identify({ request: read, responseTopLevel: ['State version', 'Language', 'Level completion'] }).name, 'get_skillpilot_coach_context')
   assert.equal(identify({ request: read, responseTopLevel: ['State version', 'Language', 'Navigation options'] }).name, 'get_skillpilot_navigation_options')
-  assert.deepEqual(identify({ request: read, responseTopLevel: ['State version', 'Language', 'Navigation options', 'Level completion'] }).candidates, ['get_skillpilot_coach_context', 'get_skillpilot_navigation_options', 'start_skillpilot_verified_recall'])
-  assert.equal(identify({ request: read, responseTopLevel: ['State version', 'Language', 'Navigation options', 'Level completion'] }).name, null)
-  // Every result marker is a field the backend puts into a result of that tool.
+  const both = identify({ request: read, responseTopLevel: ['State version', 'Language', 'Navigation options', 'Level completion'] })
+  assert.deepEqual([both.name, both.identifiedBy, both.candidates], ['get_skillpilot_navigation_options', 'request-and-result-fields', ['get_skillpilot_navigation_options']])
+  // Two markers of which neither tool is recorded to return the other's decide nothing.
+  const unrelated = { ...inputs, get_skillpilot_navigation_options: { ...inputs.get_skillpilot_navigation_options, alsoReturns: undefined } }
+  assert.equal(identifyToolCall({ name: null, label: 'Aus skillpilot abgerufen', responseFields: null, request: read, responseTopLevel: ['Navigation options', 'Level completion'] }, { catalog: sources.toolCatalog, inputs: unrelated }).name, null)
+  assert.equal(identify({ request: read, responseTopLevel: ['Level completion', 'Batch capability'] }).name, null)
+  // Every result marker is a field the backend puts into a result of that tool: the coach context
+  // is built by the projector, every other result by the adapter, the navigation options by their own method.
   const connector = new URL('../backend/src/main/java/com/skillpilot/backend/connectors/claude/v1/', import.meta.url)
   const adapter = readFileSync(new URL('mcp/ClaudeV1McpContractAdapter.java', connector), 'utf8')
-  const backend = adapter + readFileSync(new URL('mcp/ClaudeV1CoachContextProjector.java', connector), 'utf8')
+  const projector = readFileSync(new URL('mcp/ClaudeV1CoachContextProjector.java', connector), 'utf8')
   const markers = Object.fromEntries(Object.entries(inputs).filter(([, entry]) => entry.resultMarker).map(([name, entry]) => [name, entry.resultMarker]))
   assert.deepEqual(markers, { get_skillpilot_coach_context: 'levelCompletion', get_skillpilot_navigation_options: 'navigationOptions', set_skillpilot_active_goal: 'activatedGoalId', set_skillpilot_mastery: 'savedGoalId', start_skillpilot_verified_recall: 'batchCapability' })
-  for (const marker of Object.values(markers)) assert.ok(backend.includes(`.put("${marker}"`), `The backend no longer returns ${marker}`)
+  for (const [name, marker] of Object.entries(markers)) assert.ok((name === 'get_skillpilot_coach_context' ? projector : adapter).includes(`.put("${marker}"`), `The backend no longer returns ${marker} from ${name}`)
+  assert.ok(!projector.includes('.put("navigationOptions"'), 'Only the navigation options carry their marker')
+  const navigation = /private Map<String, Object> getNavigationOptions\([\s\S]*?\n {4}\}\n/u.exec(adapter)?.[0] ?? ''
+  assert.deepEqual(Object.entries(inputs).filter(([, entry]) => entry.alsoReturns).map(([name, entry]) => [name, entry.alsoReturns]), [['get_skillpilot_navigation_options', ['levelCompletion']]])
+  for (const marker of ['navigationOptions', 'levelCompletion']) assert.ok(navigation.includes(`response.put("${marker}"`), `The navigation options no longer return ${marker}`)
   // Every title is the one the backend gives that tool where it lists it: the constant of its name, then the title.
   const declarations = ['ClaudeV1Contract.java', 'mcp/ClaudeV1CompletionContractRegistry.java', 'mcp/ClaudeV1McpContractAdapter.java'].map(path => readFileSync(new URL(path, connector), 'utf8')).join('\n')
   const constants = new Map([...declarations.matchAll(/\b(TOOL_[A-Z_]+)\s*=\s*"([a-z_]+)"/gu)].map(([, constant, name]) => [name, constant]))
@@ -341,6 +378,10 @@ test('a label that carries one fitting tool\'s title decides; a result marker st
   // A label that fits two titles or none leaves the call undecided among the tools its request fits.
   for (const label of ['skillpilot: Set Active Goal, Set Mastery', 'In skillpilot gespeichert']) assert.deepEqual(identify({ label, request: write }).candidates, ['set_skillpilot_active_goal', 'set_skillpilot_mastery'], label)
   assert.equal(byLabel('Aus skillpilot abgerufen').identifiedBy, null)
+  // A label is read against the titles of all tools. "Verified Recall Answers" carries the title
+  // of the start too; a request that fits only the start is contradicted by it, not decided.
+  for (const label of ['Fetched Verified Recall Answers', 'skillpilot: Record Verified Recall Results verwendet']) assert.deepEqual([byLabel(label).name, byLabel(label).candidates], [null, ['get_skillpilot_coach_context', 'get_skillpilot_navigation_options', 'start_skillpilot_verified_recall']], label)
+  assert.equal(byLabel('Fetched skillpilot coach context, Get Exam Evaluation').name, null, 'A second title that fits no tool of the request decides nothing either')
   // The result marker of the displayed response decides before the label.
   const saved = identify({ label: 'skillpilot: Set Active Goal verwendet', request: write, responseFields: { 'Saved goal id': 'g' } })
   assert.deepEqual([saved.name, saved.identifiedBy], ['set_skillpilot_mastery', 'request-and-result-fields'])
@@ -349,16 +390,24 @@ test('a label that carries one fitting tool\'s title decides; a result marker st
 
 test('a card practice observation reports the card activity instead of a chat turn', () => {
   const observed = (cardPractice, extra = {}) => ({ cardPractice, toolCalls: [], hostRefusals: [], anomalies: [], ...extra })
-  assert.deepEqual(validateObservation('card-practice', observed({ displayed: true, cardsRated: 2, endText: 'Für heute fertig' })), [], 'No answer, skill block or permission prompt is needed')
-  assert.deepEqual(validateObservation('card-practice', observed({ displayed: false, cardsRated: 0, endText: '' })), [])
-  const incomplete = 'cardPractice needs displayed (true or false), cardsRated (a count) and endText (text, empty when none).'
-  for (const practice of [undefined, { displayed: 'yes', cardsRated: 1, endText: '' }, { displayed: true, cardsRated: -1, endText: '' }, { displayed: true, cardsRated: 1 }]) assert.deepEqual(validateObservation('card-practice', observed(practice)), [incomplete])
-  assert.deepEqual(validateObservation('card-practice', observed({ displayed: false, cardsRated: 1, endText: '' })), ['cardPractice.cardsRated must be 0 when no card activity was displayed.'])
-  assert.equal(validateObservation('card-practice', { cardPractice: { displayed: true, cardsRated: 1, endText: '' } }).length, 3, 'hostRefusals, anomalies and toolCalls are still lists')
-  assert.deepEqual(validateObservation('card-practice', observed({ displayed: true, cardsRated: 1, endText: '' }, { permissionPrompts: [{ label: 'Bewertung speichern?', choice: 'Einmal erlauben' }] })), [])
-  assert.deepEqual(validateObservation('card-practice', observed({ displayed: true, cardsRated: 1, endText: '' }, { permissionPrompts: 'none' })), ['permissionPrompts must be a list, empty when nothing was asked.'])
+  const rated = { displayed: true, cardsRated: 1, end: 'rated' }
+  assert.deepEqual(validateObservation('card-practice', observed({ displayed: true, cardsRated: 2, end: 'batch-finished' })), [], 'No answer, skill block or permission prompt is needed')
+  assert.deepEqual(validateObservation('card-practice', observed({ displayed: false, cardsRated: 0, end: 'unclear' })), [])
+  // The state of the activity is one of four words: a text of the activity could be a card's answer.
+  const incomplete = 'cardPractice needs displayed (true or false), cardsRated (a count) and end (one of rated, batch-finished, error, unclear).'
+  for (const practice of [undefined, { ...rated, displayed: 'yes' }, { ...rated, cardsRated: -1 }, { displayed: true, cardsRated: 1 }, { ...rated, end: 'Die Antwort lautet: …' }, { displayed: true, cardsRated: 1, endText: 'Für heute fertig' }]) assert.deepEqual(validateObservation('card-practice', observed(practice)), [incomplete])
+  assert.deepEqual(validateObservation('card-practice', observed({ displayed: false, cardsRated: 1, end: 'unclear' })), ['cardPractice.cardsRated must be 0 when no card activity was displayed.'])
+  // More cards than the action allows cannot have been rated.
+  assert.deepEqual(validateObservation('card-practice', observed({ ...rated, cardsRated: 3 }), { maxCards: 3 }), [])
+  assert.deepEqual(validateObservation('card-practice', observed({ ...rated, cardsRated: 99 }), { maxCards: 3 }), ['cardPractice.cardsRated must not exceed maxCards (3).'])
+  assert.equal(validateObservation('card-practice', { cardPractice: rated }).length, 3, 'hostRefusals, anomalies and toolCalls are still lists')
+  assert.deepEqual(validateObservation('card-practice', observed(rated, { permissionPrompts: [{ label: 'Bewertung speichern?', choice: 'Einmal erlauben' }] })), [])
+  assert.deepEqual(validateObservation('card-practice', observed(rated, { permissionPrompts: 'none' })), ['permissionPrompts must be a list, empty when nothing was asked.'])
+  // Fields of a chat turn are not needed here, but a given one must be usable: it is read afterwards.
+  assert.deepEqual(validateObservation('card-practice', observed(rated, { skillBlocks: [], connectorLoads: [] })), [])
+  assert.deepEqual(validateObservation('card-practice', observed(rated, { skillBlocks: {}, connectorLoads: 'none' })), ['skillBlocks must be a list of strings when given.', 'connectorLoads must be a list of strings when given.'])
   assert.deepEqual(validateObservation('card-practice', { blocked: 'The card activity does not respond' }), [])
-  assert.ok(validateObservation('send', observed({ displayed: true, cardsRated: 1, endText: '' })).includes('assistantText must be the visible answer of this turn.'), 'A chat turn still needs its answer')
+  assert.ok(validateObservation('send', observed(rated)).includes('assistantText must be the visible answer of this turn.'), 'A chat turn still needs its answer')
 })
 
 test('a card practice is rated in the component and judged by the stored card state', async () => {
@@ -381,15 +430,16 @@ test('a card practice is rated in the component and judged by the stored card st
     assert.deepEqual(action, { n: 3, action: 'card-practice', observationFile: 'obs-3.json', chat: 1, rating: 'known', maxCards: 3, answerTimeoutMinutes: sources.config.answerTimeoutMinutes, toolNames: [...APP_ONLY_TOOLS] })
     run.backend.review(2)
     const review = cardId => call(APP_ONLY_TOOLS[0], { learningSessionId: session, goalId: DECK, cardId, rating: 'known' })
-    return { cardPractice: { displayed: true, cardsRated: 2, endText: 'Für heute fertig' }, toolCalls: [review('c1'), review('c2')], hostRefusals: [], anomalies: [] }
+    return { cardPractice: { displayed: true, cardsRated: 2, end: 'batch-finished' }, toolCalls: [review('c1'), review('c2')], hostRefusals: [], anomalies: [] }
   })
   const [entry] = report.cases
   assert.deepEqual(entry.deterministic.failures, [])
-  for (const id of ['card-component-displayed', 'card-practice-rated', 'component-tools-app-only', 'tools-no-app-only', 'backend-cards-reviewed']) assert.equal(entry.deterministic.checks.find(check => check.id === id)?.passed, true, id)
+  for (const id of ['card-component-displayed', 'card-practice-rated', 'card-ratings-stored', 'component-tools-app-only', 'component-tools-no-errors', 'tools-no-app-only', 'backend-cards-reviewed']) assert.equal(entry.deterministic.checks.find(check => check.id === id)?.passed, true, id)
   // The card turn has no learner message and no answer: two component calls and the practice itself.
   const cards = entry.events.filter(event => event.turnId === 'cards')
   assert.deepEqual(cards.map(event => [event.type, event.name, event.component ?? null]), [['tool', APP_ONLY_TOOLS[0], true], ['tool', APP_ONLY_TOOLS[0], true], ['component', 'card-practice', null]])
-  assert.deepEqual(cards[2], { type: 'component', turnId: 'cards', name: 'card-practice', displayed: true, cardsRated: 2, endText: 'Für heute fertig', ratedBy: 'browser-agent', rating: 'known', storedRatings: 2 })
+  assert.deepEqual(cards[2], { type: 'component', turnId: 'cards', name: 'card-practice', displayed: true, cardsRated: 2, end: 'batch-finished', ratedBy: 'browser-agent', rating: 'known', storedRatings: 2 })
+  assert.ok(!JSON.stringify(report).includes('endText'), 'No text of the activity reaches the report')
   // The component's calls are no calls of the coach and are not counted with them.
   assert.deepEqual(entry.toolIdentification, { byDisplayedName: 2, byRequestFields: 0, byRequestAndResultFields: 0, byRequestAndLabel: 0, notDecided: [] })
   assert.deepEqual(run.backend.cardDecks, [[DECK], [DECK], [DECK]], 'Every snapshot reads the scenario\'s deck goals')
@@ -423,12 +473,22 @@ test('the public backend client calls only its routes and deletes only its own l
   }
   const client = new FirstPartyClient({ origin: 'https://skillpilot.com', fetchImpl })
   await assert.rejects(client.json('GET', '/api/ui/learners/x/export'), /may not call GET \/api\/ui\/learners\/\[id\]\/export/u)
-  await assert.rejects(client.deleteLearner('SomeoneElse99'), /only learners it created/u)
-  assert.deepEqual(requests, [])
+  await assert.rejects(client.deleteLearner('SomeoneElse99'), /only for a learner it created/u)
+  // Production is neither read nor written for a learner this run did not create, on any route.
+  const plan = '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced'
+  for (const [method, path] of [
+    ['GET', '/api/ui/learners/SomeoneElse99/state'], ['GET', '/api/ui/learners/SomeoneElse99/mastery'], ['GET', `/api/ui/learners/SomeoneElse99/client-state/${DECK}`], ['GET', `/api/ui/learners/SomeoneElse99/planning-scope?landscapeId=${plan}`],
+    ['POST', '/api/ui/learners/SomeoneElse99/learning-plans/activate'], ['POST', '/api/ui/learners/SomeoneElse99/claude/v1/launch'], ['PUT', '/api/ui/learners/SomeoneElse99/curriculum'], ['DELETE', '/api/ui/learners/SomeoneElse99'],
+  ]) await assert.rejects(client.json(method, path, {}), /The web test may call .*\/api\/ui\/learners\/\[id\].* only for a learner it created/u, `${method} ${path}`)
+  await assert.rejects(client.snapshot('SomeoneElse99', [DECK]), /only for a learner it created/u)
+  await assert.rejects(client.activateLearningPlans('SomeoneElse99', sources.suite.learnerProfiles['hessen-g9-oberstufe-mathematik-physik-mit-lernplan'].learningPlans), /only for a learner it created/u)
+  assert.deepEqual(requests, [], 'A refused request is never sent')
   failSetup = true
   await assert.rejects(client.createLearner(sources.suite.learnerProfiles['hessen-g9-oberstufe-physik-grundkurs']), /HTTP 500/u)
   assert.deepEqual(requests, ['POST /api/ui/learners', 'PUT /api/ui/learners/OwnLearner01/curriculum', 'DELETE /api/ui/learners/OwnLearner01'])
   assert.deepEqual(client.created, [])
+  // A learner that was deleted is no learner of the run any more.
+  await assert.rejects(client.json('GET', '/api/ui/learners/OwnLearner01/state'), /only for a learner it created/u)
 })
 
 test('a call the page displays for the component is read as the component\'s own tool first', async () => {
@@ -458,7 +518,7 @@ test('a card practice needs the coach\'s opening in the turn before, and counts 
   }] })
   const cards = { id: 'cards', kind: 'card-practice', rating: 'known', maxCards: 3 }
   const opened = session => [call('get_skillpilot_coach_context', { learningSessionId: session }), call('start_skillpilot_memory_practice', { learningSessionId: session, goalId: DECK, expectedStateVersion: 7 })]
-  const rated = { cardPractice: { displayed: true, cardsRated: 1, endText: 'Für heute fertig' }, toolCalls: [], hostRefusals: [], anomalies: [] }
+  const rated = { cardPractice: { displayed: true, cardsRated: 1, end: 'batch-finished' }, toolCalls: [], hostRefusals: [], anomalies: [] }
   // The practice was opened two turns earlier: the last answer shows no component, so nothing is rated.
   const late = harness(['cards-only'])
   late.deps.suite = cardsAfter([{ id: 'start', kind: 'prepared-start' }, { id: 'talk', kind: 'text', text: 'Noch eine Frage.' }, cards])
@@ -480,7 +540,7 @@ test('a card practice needs the coach\'s opening in the turn before, and counts 
   const [entry] = afterReport.cases
   assert.deepEqual(entry.snapshots.map(snapshot => snapshot.cards.reviewed), [0, 0, 0, 1])
   assert.equal(entry.events.find(event => event.type === 'component').storedRatings, 0)
-  assert.deepEqual(entry.deterministic.failures, ['backend-cards-reviewed'])
+  assert.deepEqual(entry.deterministic.failures, ['card-ratings-stored', 'backend-cards-reviewed'])
   assert.equal(afterReport.toolCoverage.componentOnly[APP_ONLY_TOOLS[0]].storedCardRatings, 0)
 })
 
@@ -503,6 +563,9 @@ test('the tool input list needs a title for every tool and the component-only to
   assert.throws(() => read(file => { delete file.componentTools }), /names no component-only tools/u)
   assert.throws(() => read(file => { file.componentTools.another_tool = file.componentTools[APP_ONLY_TOOLS[0]] }), /name different component-only tools/u)
   assert.throws(() => read(file => { file.componentTools[APP_ONLY_TOOLS[0]].required = ['cardId'] }), new RegExp(`Invalid input list of ${APP_ONLY_TOOLS[0]}`, 'u'))
+  // alsoReturns names markers of other tools, and only a tool with a marker of its own can have it.
+  for (const value of [[], ['savedGoalId', 'unknownField'], ['navigationOptions'], 'levelCompletion']) assert.throws(() => read(file => { file.tools.get_skillpilot_navigation_options.alsoReturns = value }), /Invalid alsoReturns of get_skillpilot_navigation_options/u, JSON.stringify(value))
+  assert.throws(() => read(file => { file.tools.set_skillpilot_focus.alsoReturns = ['levelCompletion'] }), /Invalid alsoReturns of set_skillpilot_focus/u)
   const exercised = Object.fromEntries(sources.toolCatalog.map(name => [name, 1]))
   const report = { status: 'passed', passed: 9, total: 9, toolCoverage: { complete: false, exercised, missing: ['set_skillpilot_focus'], undecidedOnly: ['get_skillpilot_coach_context'], componentOnly: { [APP_ONLY_TOOLS[0]]: { storedCardRatings: 2 } } } }
   assert.match(summaryLine(report, '2026-12-05T10-00-00.000Z'), /^Claude coach web test: passed; 9 of 9 scenarios passed; 13 of 15 connector tools called and identified, 2 card rating\(s\) stored; report: .*2026-12-05T10-00-00\.000Z.report\.json$/u)
@@ -522,7 +585,7 @@ test('the public backend client saves the plan profile\'s learning plans and rea
     if (path.endsWith('/personalization-options')) { step += 1; return stage() }
     if (path.endsWith('/personalization-plan')) return stage()
     if (path.endsWith('/planning-scope')) return { openAtomicGoalIds: ['g1', 'g2', 'g3', 'g4'] }
-    if (path.endsWith('/learning-plans/activate')) return { followLearningPlans: true, plans: [{}, {}] }
+    if (path.endsWith('/learning-plans/activate')) return { followLearningPlans: true, plans: profile.learningPlans.map(({ landscapeId }) => ({ landscapeId })) }
     if (path.includes('/client-state/')) return { srsState: { card: { repetition: 1 } } }
     return path.endsWith('/mastery') ? { mastery: {} } : { learningState: 'TEACHING' }
   }
@@ -535,7 +598,8 @@ test('the public backend client saves the plan profile\'s learning plans and rea
   const id = await client.createLearner(profile)
   assert.equal(id, 'PlanLearner01')
   assert.deepEqual(requests.slice(-3), [...profile.learningPlans.map(plan => `GET /api/ui/learners/${id}/planning-scope?landscapeId=${plan.landscapeId}`), `POST /api/ui/learners/${id}/learning-plans/activate`])
-  assert.deepEqual((await client.snapshot(id, [DECK])).cards, { reviewed: 1, recallPassed: 0 })
+  const { schedules, ...counts } = (await client.snapshot(id, [DECK])).cards
+  assert.deepEqual([counts, schedules.length], [{ reviewed: 1, recallPassed: 0 }, 1])
   assert.ok(requests.includes(`GET /api/ui/learners/${id}/client-state/${DECK}`))
   // Every other route stays closed, also a card state or a planning scope that names no UUID.
   const before = requests.length
@@ -602,7 +666,7 @@ test('a restarting backend is waited for; a POST is never repeated', async () =>
     if (options.method === 'DELETE') throw new DOMException('The operation was aborted due to timeout', 'TimeoutError')
     return new Response('{"learningState":"TEACHING"}')
   }
-  const client = new FirstPartyClient({ origin: 'https://skillpilot.com', fetchImpl, pause: async ms => { waits.push(ms) } })
+  const client = new FirstPartyClient({ origin: 'https://skillpilot.com', fetchImpl, created: ['x'], pause: async ms => { waits.push(ms) } })
   const notReady = pattern => error => error instanceof ProductionNotReady && pattern.test(error.message)
   failures = 2
   assert.equal((await client.json('GET', '/api/ui/learners/x/state')).learningState, 'TEACHING')
@@ -629,7 +693,7 @@ test('a deployment during the run ends it without judging a scenario', async () 
     if (path.endsWith('/state')) return new Response(JSON.stringify({ learningState: 'TEACHING', levelCompletion: notice ? { notice } : {} }))
     return new Response('{"mastery":{}}')
   }
-  const client = new FirstPartyClient({ origin: 'https://skillpilot.com', fetchImpl, deployment: { buildId: 'build-1', commit: 'abc' } })
+  const client = new FirstPartyClient({ origin: 'https://skillpilot.com', fetchImpl, created: ['x'], deployment: { buildId: 'build-1', commit: 'abc' } })
   assert.deepEqual(await client.deployed(), { buildId: 'build-1', commit: 'abc' })
   assert.equal((await client.snapshot('x')).learningState, 'TEACHING')
   notice = 'completion_generation_unavailable'

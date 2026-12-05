@@ -29,6 +29,12 @@ When an action carries `problems`, your last observation was not accepted:
 correct the observation file and run `step.cmd <observationFile>` again. Do not
 repeat the browser action.
 
+Carry out every action once. When you have lost track of where you are, run
+`step.cmd` without arguments: it hands you the action that waits for its
+observation. If its message is already the last message of the chat, it was
+sent before: do not send it again; wait for the answer, observe it and report
+it.
+
 ## Actions
 
 ### `preflight`
@@ -76,15 +82,23 @@ nothing into the chat. The learner's part here is to rate cards:
 3. Click the rating the action names in `rating`: for `known` the button
    "Gewusst" ("Got it"), for `not_known` the button "Noch nicht gewusst"
    ("Not yet").
-4. Wait until the next card or a closing text appears, such as "Für heute
-   fertig" ("Done for today").
+4. Wait until the activity shows that the rating is saved: the line "Als
+   gewusst bewertet" ("Rated as known") or "Als noch nicht gewusst bewertet"
+   ("Rated as not yet known"). The card stays displayed; the activity does not
+   move on by itself.
+5. When fewer than `maxCards` cards show a saved rating and the button
+   "Weiter" ("Next") can be clicked, click it and go on with step 2 for the
+   next card. Otherwise stop.
 
-Repeat steps 2 to 4 for at most `maxCards` cards, and stop earlier when the
-activity shows no further card. Click nothing else in the activity. Report:
+A card that shows its saved-rating line already before your first click was
+rated in an earlier, interrupted attempt at this action: do not rate it again,
+count it, and go on with step 5. Click nothing else in the activity, in
+particular not "Nächsten Stapel öffnen" ("Open next set") or "Erneut
+versuchen" ("Try again"). Report:
 
 ```json
 {
-  "cardPractice": { "displayed": true, "cardsRated": 1, "endText": "Für heute fertig" },
+  "cardPractice": { "displayed": true, "cardsRated": 1, "end": "batch-finished" },
   "toolCalls": [],
   "permissionPrompts": [],
   "hostRefusals": [],
@@ -93,18 +107,27 @@ activity shows no further card. Click nothing else in the activity. Report:
 ```
 
 - `displayed`: `false` when the last answer shows no card activity. Then click
-  nothing and report `cardsRated` 0.
-- `cardsRated`: the number of cards whose rating button you clicked.
-- `endText`: the text the activity shows after your last rating. If the page
-  content does not give you the text inside the frame, read it from a
-  screenshot; this is the one text you may read that way. Use an empty text
-  when nothing readable follows.
+  nothing and report `cardsRated` 0 and `end` `unclear`.
+- `cardsRated`: the number of cards of the activity that show a saved-rating
+  line when you stop.
+- `end`: what the activity shows when you stop, as one of four words. If the
+  page content does not give you the text inside the frame, read it from a
+  screenshot; this is the one place where you may read that way.
+  - `batch-finished`: "Dieser Stapel ist fertig." ("This set is complete.") or
+    "Heute sind keine weiteren Karteikarten fällig." ("No more flashcards are
+    due today."), also when the activity showed that from the start.
+  - `rated`: the saved-rating line of the last card you rated, and neither of
+    the texts above.
+  - `error`: "Die Übung ist gerade nicht verfügbar" ("Practice is temporarily
+    unavailable").
+  - `unclear`: none of these.
 - `toolCalls`: the tool-call blocks the page displays for your ratings, in the
   form described below for a chat turn. Empty when the page displays none. Do
   not report again a block that was there before your first click.
 - `permissionPrompts`, `hostRefusals`: as for a chat turn. When claude.ai asks
   whether the activity may save a rating, allow it once.
-- Never copy the question or the answer of a card into the observation.
+- Never copy the question, the answer or any other text of a card into the
+  observation, not into `anomalies` either.
 
 ## Typing a message
 

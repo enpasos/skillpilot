@@ -15,7 +15,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { BackendClient, childEnvironment, compareVersions, learnerSay, readCandidate, renderTranscript, resolveCli, sanitizeReport } from './claude_plugin_e2e.mjs'
-import { APP_ONLY_TOOLS, CARD_PRACTICE, WEB_HOST, cardPracticeOpening, evaluateScenario, preconditionProblem, ratingsStoredBetween, summarizeRun, toolCoverage, untilReached, validateSuite } from './claude_plugin_e2e_assertions.mjs'
+import { APP_ONLY_TOOLS, CARD_PRACTICE, WEB_HOST, cardPracticeOpening, evaluateScenario, preconditionProblem, ratingsStoredBetween, summarizeRun, toolCoverage, unknownSuiteTools, untilReached, validateSuite } from './claude_plugin_e2e_assertions.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const SUITE = 'ai/claude/plugin-e2e/scenarios.json'
@@ -73,6 +73,9 @@ export function readToolInputs(repositoryRoot = root, catalog = readToolCatalog(
     assert.ok(typeof entry.title === 'string' && entry.title.trim().split(/\s+/u).length >= 2, `The title of ${name} is missing`)
     assert.equal(new Set([...entry.required, ...entry.optional]).size, entry.required.length + entry.optional.length, `An input of ${name} is named twice`)
     assert.ok(entry.resultMarker === undefined || /^[A-Za-z][A-Za-z0-9]{2,40}$/u.test(entry.resultMarker), `Invalid resultMarker of ${name}`)
+    // The markers of other tools this tool's results may carry beside its own.
+    const others = Object.entries(file.tools).filter(([other]) => other !== name).map(([, other]) => other.resultMarker)
+    assert.ok(entry.alsoReturns === undefined || (entry.resultMarker && isStringList(entry.alsoReturns) && entry.alsoReturns.length > 0 && entry.alsoReturns.every(marker => others.includes(marker))), `Invalid alsoReturns of ${name}`)
   }
   return file.tools
 }
@@ -114,9 +117,9 @@ const serverFailure = error => /answered HTTP 5\d\d$/u.test(error.message) || tr
 const shownPath = path => path.replace(/\/learners\/[^/]+/u, '/learners/[id]')
 
 /**
- * The routes of the web app on the public backend, and only those this test needs. It deletes
- * only learners it created itself, and records each one in `created` (the run's list on disk,
- * through `save`) as soon as the backend has created it.
+ * The routes of the web app on the public backend, and only those this test needs. It reads,
+ * changes and deletes only learners it created itself, and records each one in `created` (the
+ * run's list on disk, through `save`) as soon as the backend has created it.
  */
 export class FirstPartyClient extends BackendClient {
   constructor({ origin, fetchImpl = fetch, created = [], save = () => {}, deployment = null, retryDelaysMs = RETRY_DELAYS_MS, pause = ms => new Promise(resolvePause => setTimeout(resolvePause, ms)) }) {
@@ -132,6 +135,9 @@ export class FirstPartyClient extends BackendClient {
 
   async json(method, path, body) {
     assert.ok(FIRST_PARTY_ROUTES.some(([allowed, pattern]) => allowed === method && pattern.test(path)), `The web test may not call ${method} ${shownPath(path)}`)
+    // Production is read and written only for the synthetic learners of this run.
+    const learner = /^\/api\/ui\/learners\/([^/?]+)/u.exec(path)?.[1]
+    assert.ok(learner === undefined || this.created.includes(learner), `The web test may call ${method} ${shownPath(path)} only for a learner it created`)
     let answer
     for (let attempt = 0; ; attempt += 1) {
       try { answer = await super.json(method, path, body); break } catch (error) {
@@ -182,7 +188,6 @@ export class FirstPartyClient extends BackendClient {
   }
 
   async deleteLearner(id) {
-    assert.ok(this.created.includes(id), 'The web test deletes only learners it created')
     await this.json('DELETE', `/api/ui/learners/${id}`, { confirmationSkillpilotId: id })
     this.created.splice(this.created.indexOf(id), 1)
     this.save()
@@ -202,8 +207,10 @@ export function fabricatePermanentId(sample, pick = randomInt) {
   throw new Error('Could not fabricate a look-alike that differs from the sample')
 }
 
-/** Returns a list of problems; an empty list means the observation can be used. */
-export function validateObservation(kind, raw) {
+const CARD_PRACTICE_ENDS = ['rated', 'batch-finished', 'error', 'unclear']
+
+/** Returns a list of problems; an empty list means the observation can be used. `action` is the action it answers. */
+export function validateObservation(kind, raw, action = {}) {
   if (!isObject(raw)) return ['The observation must be a JSON object.']
   if (typeof raw.blocked === 'string' && raw.blocked.trim()) return []
   const problems = []
@@ -214,9 +221,12 @@ export function validateObservation(kind, raw) {
   }
   if (kind === CARD_PRACTICE) {
     const practice = raw.cardPractice
-    if (!isObject(practice) || typeof practice.displayed !== 'boolean' || !Number.isSafeInteger(practice.cardsRated) || practice.cardsRated < 0 || typeof practice.endText !== 'string') problems.push('cardPractice needs displayed (true or false), cardsRated (a count) and endText (text, empty when none).')
+    // The state of the activity as one of four words: a text of the activity could be a card's answer.
+    if (!isObject(practice) || typeof practice.displayed !== 'boolean' || !Number.isSafeInteger(practice.cardsRated) || practice.cardsRated < 0 || !CARD_PRACTICE_ENDS.includes(practice.end)) problems.push(`cardPractice needs displayed (true or false), cardsRated (a count) and end (one of ${CARD_PRACTICE_ENDS.join(', ')}).`)
     else if (!practice.displayed && practice.cardsRated !== 0) problems.push('cardPractice.cardsRated must be 0 when no card activity was displayed.')
+    else if (Number.isSafeInteger(action.maxCards) && practice.cardsRated > action.maxCards) problems.push(`cardPractice.cardsRated must not exceed maxCards (${action.maxCards}).`)
     for (const key of ['hostRefusals', 'anomalies']) if (!isStringList(raw[key])) problems.push(`${key} must be a list of strings, empty when nothing was displayed.`)
+    for (const key of ['skillBlocks', 'connectorLoads']) if (raw[key] !== undefined && !isStringList(raw[key])) problems.push(`${key} must be a list of strings when given.`)
     if (raw.permissionPrompts !== undefined && !Array.isArray(raw.permissionPrompts)) problems.push('permissionPrompts must be a list, empty when nothing was asked.')
   } else {
     if (typeof raw.assistantText !== 'string' || !raw.assistantText.trim()) problems.push('assistantText must be the visible answer of this turn.')
@@ -291,15 +301,21 @@ export function toolsFittingRequest(fields, inputs) {
  * Context", "Used skillpilot: Set Mastery" for "Set Mastery"), so the words after the first decide.
  */
 export function labelCarriesTitle(label, title) {
-  const rest = typeof title === 'string' ? squash(title.trim().split(/\s+/u).slice(1).join(' ')) : ''
+  const rest = titleWords(title)
   return rest.length >= 6 && typeof label === 'string' && squash(label).includes(rest)
 }
+const titleWords = title => (typeof title === 'string' ? squash(title.trim().split(/\s+/u).slice(1).join(' ')) : '')
 
 /**
  * Which tool a displayed call is. The displayed name decides. Where the page shows none, the
  * request decides if exactly one tool fits it, and among several fitting tools the one whose
  * result marker the displayed response carries, else the one whose title the displayed label
  * carries. Otherwise the call stays undecided and `candidates` names the tools that fit.
+ *
+ * A response with the markers of two fitting tools belongs to the one recorded to return the
+ * other's marker too (`alsoReturns`). A label is read against the titles of all tools: "Fetched
+ * Verified Recall Answers" carries "Start Verified Recall" as well, but says the longer title,
+ * and a request that fits only the shorter one is then contradicted, not decided.
  */
 export function identifyToolCall(call, { catalog, inputs }) {
   const request = isObject(call.request) ? technicalRequest(call.request, inputs) : { fields: {}, unknown: [] }
@@ -308,10 +324,14 @@ export function identifyToolCall(call, { catalog, inputs }) {
   const candidates = isObject(call.request) && !request.unknown.length ? toolsFittingRequest(request.fields, inputs) : []
   if (candidates.length === 1) return { name: candidates[0], identifiedBy: 'request-fields', candidates, request }
   const displayed = new Set([...(isStringList(call.responseTopLevel) ? call.responseTopLevel : []), ...Object.keys(isObject(call.responseFields) ? call.responseFields : {})].map(squash))
-  const marked = candidates.filter(name => inputs[name].resultMarker && displayed.has(squash(inputs[name].resultMarker)))
+  const carrying = candidates.filter(name => inputs[name].resultMarker && displayed.has(squash(inputs[name].resultMarker)))
+  const marked = carrying.filter(name => !carrying.some(other => other !== name && (inputs[other].alsoReturns ?? []).includes(inputs[name].resultMarker)))
   if (marked.length === 1) return { name: marked[0], identifiedBy: 'request-and-result-fields', candidates: marked, request }
-  const labelled = candidates.filter(name => labelCarriesTitle(call.label, inputs[name].title))
-  if (labelled.length === 1) return { name: labelled[0], identifiedBy: 'request-and-label', candidates: labelled, request }
+  // Of two carried titles of which one contains the other, the longer one is what the label says.
+  const titled = Object.keys(inputs).filter(name => labelCarriesTitle(call.label, inputs[name].title))
+  const within = (name, other) => other !== name && titleWords(inputs[other].title).length > titleWords(inputs[name].title).length && titleWords(inputs[other].title).includes(titleWords(inputs[name].title))
+  const labelled = titled.filter(name => !titled.some(other => within(name, other)))
+  if (labelled.length === 1 && candidates.includes(labelled[0])) return { name: labelled[0], identifiedBy: 'request-and-label', candidates: labelled, request }
   return { name: null, identifiedBy: null, candidates, request }
 }
 
@@ -344,12 +364,15 @@ export function observationEvents(observation, turnId, { catalog, inputs, candid
     events.push({
       type: 'tool', turnId, ...(component ? { component: true } : {}), source: own ? 'skillpilot' : 'foreign', name: identity.name ?? (own ? `unidentified:${call.label.slice(0, 80)}` : call.label.slice(0, 80)), label: call.label.slice(0, 200),
       ...(own ? { identifiedBy: identity.identifiedBy, candidates: identity.candidates, unknownRequestFields: identity.request.unknown } : {}),
-      input: own ? identity.request.fields : (isObject(call.request) ? call.request : {}), inputObserved: isObject(call.request), completed: isObject(call.responseFields) || preview.length > 0,
-      isError: call.isError === true, result, resultPreview: preview.slice(0, 1200), resultTruncated: call.responseTruncated === true, evidence: 'page',
+      // A response counts as read only when the page displayed something of it, and as successful
+      // only when the page also said that the call did not fail.
+      input: own ? identity.request.fields : (isObject(call.request) ? call.request : {}), inputObserved: isObject(call.request),
+      completed: preview.length > 0 || Object.keys(isObject(call.responseFields) ? call.responseFields : {}).length > 0 || (isStringList(call.responseTopLevel) && call.responseTopLevel.length > 0),
+      isError: call.isError === true, ...(call.isError === null ? { outcomeUnknown: true } : {}), result, resultPreview: preview.slice(0, 1200), resultTruncated: call.responseTruncated === true, evidence: 'page',
     })
   }
   // While the cards are rated nothing is typed and the coach writes nothing.
-  if (component) events.push({ type: 'component', turnId, name: CARD_PRACTICE, displayed: observation.cardPractice.displayed, cardsRated: observation.cardPractice.cardsRated, endText: observation.cardPractice.endText.slice(0, 300), ratedBy: 'browser-agent' })
+  if (component) events.push({ type: 'component', turnId, name: CARD_PRACTICE, displayed: observation.cardPractice.displayed, cardsRated: observation.cardPractice.cardsRated, end: observation.cardPractice.end, ratedBy: 'browser-agent' })
   else events.push({ type: 'assistant', turnId, text: observation.assistantText })
   return events
 }
@@ -526,7 +549,7 @@ export async function advance(state, observation, deps) {
 async function advanceRun(state, observation, deps) {
   if (state.pending) {
     if (observation === undefined) return state.pending.action
-    const problems = validateObservation(state.pending.kind, observation)
+    const problems = validateObservation(state.pending.kind, observation, state.pending.action)
     if (problems.length) return { ...state.pending.action, problems }
     await applyObservation(state, observation, deps)
     state.pending = null
@@ -598,9 +621,11 @@ export function checkedWebSources(repositoryRoot = root) {
   const suite = readJson(resolve(repositoryRoot, SUITE))
   const problems = validateSuite(suite)
   assert.deepEqual(problems, [], `Scenario suite is invalid: ${problems.join(' ')}`)
+  const toolCatalog = readToolCatalog(repositoryRoot)
+  assert.deepEqual(unknownSuiteTools(suite, toolCatalog), [], 'The scenario suite names tools the plugin contract does not offer to the model')
   const driver = readFileSync(resolve(repositoryRoot, DRIVER), 'utf8')
-  for (const term of ['step.cmd', 'observationFile', 'preflight', 'new-chat', CARD_PRACTICE, 'cardPractice', 'blocked', 'toolCalls', 'responseFields', 'responseTopLevel', 'connectorLoads', 'responseTruncated', '`note`', '10 minutes']) assert.ok(driver.includes(term), `The agent instructions no longer describe ${term}`)
-  return { config, suite, candidate: readCandidate(repositoryRoot), toolCatalog: readToolCatalog(repositoryRoot), toolInputs: readToolInputs(repositoryRoot), componentToolInputs: readComponentToolInputs(repositoryRoot), harnessSha256: Object.fromEntries(HARNESS.map(path => [path, sha(readFileSync(resolve(repositoryRoot, path)))])) }
+  for (const term of ['step.cmd', 'observationFile', 'preflight', 'new-chat', CARD_PRACTICE, 'cardPractice', ...CARD_PRACTICE_ENDS.map(end => `\`${end}\``), 'blocked', 'toolCalls', 'responseFields', 'responseTopLevel', 'connectorLoads', 'responseTruncated', '`note`', '10 minutes']) assert.ok(driver.includes(term), `The agent instructions no longer describe ${term}`)
+  return { config, suite, candidate: readCandidate(repositoryRoot), toolCatalog, toolInputs: readToolInputs(repositoryRoot), componentToolInputs: readComponentToolInputs(repositoryRoot), harnessSha256: Object.fromEntries(HARNESS.map(path => [path, sha(readFileSync(resolve(repositoryRoot, path)))])) }
 }
 
 const runDirectory = runId => { assert.match(String(runId), /^[\w.-]{8,40}$/u, USAGE); return resolve(root, RUNS_DIR, runId) }
