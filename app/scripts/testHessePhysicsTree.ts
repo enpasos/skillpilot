@@ -254,8 +254,8 @@ for (const profile of ['GK', 'LK'] as const) {
   }
   assert.deepEqual(stage.children.filter((node) => node.kind === 'structure').map((node) => node.id),
     ['physics-e-phase', 'physics-q1', 'physics-q2', 'physics-q3', 'physics-q4',
-      'physics-he-abitur'],
-    'Keep the reviewed E/Q order and the separate exam unit; preparation is nested in the introductory phase.')
+      'he-physics-topic-b47a2a23-b56d-5433-9036-075d6bb7c782', 'physics-he-abitur'],
+    'Keep the reviewed E/Q order, the preserved Q3/Q4 exercise section after Q4 and the separate exam unit; preparation stays in the introductory phase.')
   assert(structure(view, 'physics-e-phase').children.includes(
     structure(view, 'physics-methods-k3-upper-preparation-assessments')),
   'The existing preparation and assessment branch must remain available in the introductory phase.')

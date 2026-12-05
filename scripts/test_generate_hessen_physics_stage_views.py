@@ -435,6 +435,131 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Cyclic E-phase planning order"):
                 generator.ephase_child_order(phase, lambda node: atoms[node["id"]])
 
+    def test_q3_groups_keep_named_members_and_move_five_goals_to_their_reviewed_phase(self):
+        # Raw authored references include LK-only goals even in GK; the
+        # native course filter, not editing scope, determines their seeds.
+        groups = (
+            ('physics-q3-electromagnetic-light', 'Licht als elektromagnetische Welle', (
+                "4a7cbe83-b694-57d3-85ce-1eeca418daaf",
+                "5da7d4d0-878e-44fd-b398-1b1de8b636a4",
+                "5b90066f-b5b3-4e82-8d31-7b95ff0a0451",
+                "8ad305d2-bde0-4223-9477-517b2943148b",
+                "549269d3-1aef-5c55-9640-ee2a8e2ee9a1",
+                "58fc7852-722c-5a67-be6a-bfd1be0b527e",
+            )),
+            ('physics-q3-light-interference', 'Interferenz und Beugung von Licht', (
+                "c71315c1-f329-4289-a145-d99819da7bad",
+                "2c6af966-7703-4176-a117-5ddb8295bedf",
+                "6270e558-d657-5363-a6b2-e49a032a453b",
+                "f6a3a602-1e45-5018-b0ff-3d49933cf634",
+                "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+                "4c919da9-157a-5a14-a725-f7343975c9ab",
+                "91683676-01cf-5003-80fa-a04d043b4e61",
+            )),
+            ('physics-q3-optical-applications', 'Vertiefungen zur Optik', (
+                "91f1838c-80fc-55f5-ac30-e7d1498fccee",
+                "122e83ac-c9cf-50c1-8a73-a1e3db347f21",
+                "31ed4e95-3ed4-4cfb-9b11-9f3c1341f2d4",
+                "c2b6acd8-b298-4e4e-aa7a-553a8a65f913",
+                "709e688c-eb07-5f83-a506-82c9bfe0d89f",
+                "0693f68f-1bd4-50a9-ba2b-af95b1c949ee",
+                "3d3e5917-d367-535d-a6ad-b9d87259e6ce",
+            )),
+            ('he-physics-topic-9fd26b99-b790-5efd-8858-c7e6c20b005e', 'Welle-Teilchen-Dualismus', (
+                "d2860d7f-32ff-5d74-b2f8-b7bfc8d75aec",
+                "cb0e05ff-e47d-55e7-bd5b-f8d78f2cb91f",
+                "28f6a324-5f5e-5771-91d2-c007f6c275aa",
+                "5476480f-7ff2-529f-aade-968198c782a9",
+                "dfa53498-34f5-5326-9d94-87e7b528caf3",
+                "2aa2ef4b-8204-59b9-ad53-71c994cd6180",
+                "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6",
+                "e296aba6-f407-5944-a2bd-e5296e4c9f06",
+            )),
+            ('physics-q3-bohr-energy-levels', "Bohr'sches Atommodell und Energieniveaus", (
+                "ce89fa04-bbd8-53b2-be01-812e3b3044ed",
+                "d7244ce4-5409-58d1-a1b4-bfae35f391e1",
+                "cf340ce4-8d91-5d22-a1d9-53bf408abdb3",
+                "bacae732-2016-5a83-bc61-d0f94ed5a0e4",
+                "904670af-8e4c-543e-bc9b-e6248d87a10d",
+                "badb0ef3-233d-560e-bc2a-9df99f09fe7d",
+            )),
+            ('physics-q3-spectra-x-rays', 'Spektren und Röntgenstrahlung', (
+                "974a2d1c-2225-519d-965f-7744fe8aafd5",
+                "ea2d5085-4ec1-5e33-87e0-15edcad635bf",
+                "7e9e814c-fe12-42a9-8d80-e09e7fb52964",
+                "48e77690-17f7-5ebe-a8f7-87b2ee9820da",
+                "81c0d811-e6de-5489-8415-3b257c734a2e",
+                "c14857d3-634f-4a59-9a3f-8d0638fc5784",
+            )),
+        )
+        moves = (
+            ("b1f00a6d-1a03-496c-b1bd-c1f2259f59a8", "he-physics-topic-ab636b78-6031-5a5b-afa2-9ffefbdd5dda", "physics-q4"),
+            ("8ea46612-7f0d-4ef4-a732-9428e640ae92", "he-physics-topic-ab636b78-6031-5a5b-afa2-9ffefbdd5dda", "physics-q4"),
+            ("0172ca41-cc42-51d6-94ad-f0f4680059e4", "he-physics-topic-2f4190c6-7803-5f9e-b5cd-864970aa5bec", "physics-q4"),
+            ("c5413852-abae-566b-b435-f9939209ca63", "he-physics-topic-ab636b78-6031-5a5b-afa2-9ffefbdd5dda", "physics-q4"),
+            ("e296aba6-f407-5944-a2bd-e5296e4c9f06", "he-physics-topic-9fd26b99-b790-5efd-8858-c7e6c20b005e", "physics-q3"),
+        )
+        views = list(self.views.values()) + [view for _, view, _ in generator.duration_outputs()]
+        named_goals = {goal for _, _, members in groups for goal in members} | {goal for goal, _, _ in moves}
+        seen = set()
+        for view in views:
+            if view["scope"]["stage"] == "SekI":
+                continue
+            with self.subTest(view=view["viewId"]):
+                seen.add(view["viewId"])
+                q3 = find(view, "physics-q3")
+                optics_ids = {"b034-preserved-rootNodes-0-children-12-children-0",
+                              "b034-preserved-rootNodes-0-children-11-children-3-children-0"}
+                optics = [node for node in q3["children"] if node.get("id") in optics_ids]
+                self.assertEqual(len(optics), 1)
+                atom = find({"rootNodes": [q3]}, "he-physics-topic-dd5a8efd-5d11-5388-aa2a-5147dec4348f")
+                for index, (identifier, label, goals) in enumerate(groups):
+                    parent = optics[0] if index < 3 else atom if index >= 4 else q3
+                    matches = [node for node in parent["children"] if node.get("id") == identifier]
+                    self.assertEqual(len(matches), 1, identifier)
+                    group = matches[0]
+                    self.assertEqual(group["label"], label)
+                    references = {node["goalId"] for node in generator.walk(group["children"]) if node.get("goalId")}
+                    self.assertEqual(references & named_goals, set(goals), identifier)
+                exercise_id = "he-physics-topic-b47a2a23-b56d-5433-9036-075d6bb7c782"
+                upper = find(view, "physics-sekii-" + view["scope"]["courseProfile"].lower())
+                child_ids = [child.get("id") for child in upper["children"]]
+                self.assertEqual(child_ids.count(exercise_id), 1)
+                self.assertLess(child_ids.index("physics-q4"), child_ids.index(exercise_id))
+                self.assertLess(child_ids.index(exercise_id), child_ids.index("physics-he-abitur"))
+                exercise = find({"rootNodes": [upper]}, exercise_id)
+                self.assertEqual(exercise["label"], "Übungen Q3 und Q4")
+                original_tasks = (
+                    "7e2017d0-e76e-559c-bace-d5d7809a241f",
+                    "36d5b915-1cb8-5a05-b64a-5f9497a33d1f",
+                    "22bdd29e-00d3-5d43-97d6-8b442b8bfc8c",
+                    "2c3f9ee1-fe78-5583-8eb1-fa6369b95905",
+                    "d0eb16e9-9a52-5237-baca-ad5a14a4c59b",
+                    "23530be9-66b6-57d7-9ff8-0c55dd5b1295",
+                    "a94f9b05-ecb1-5a13-8364-44c1c98be8e4",
+                    "caf8fc1e-83d5-5aaf-8863-0f7d4948ace5",
+                    "45b3a745-16ec-57b0-8f54-dd36292f4958",
+                    "90f8f0dc-d919-54a2-a487-93547706e40e",
+                    "e1abfda1-f1c4-5b32-a6bd-da605698bf73",
+                )
+                self.assertEqual(tuple(child["goalId"] for child in exercise["children"]
+                                       if child.get("projectionRole") != "prerequisiteOnly"), original_tasks)
+                support_goal = ("bacae732-2016-5a83-bc61-d0f94ed5a0e4" if view["scope"]["courseProfile"] == "GK"
+                                else "c64820e1-c0ee-4342-9225-f981650f0c52")
+                support = [child for child in exercise["children"] if child.get("projectionRole") == "prerequisiteOnly"]
+                self.assertEqual(len(support), 1)
+                self.assertEqual(support[0]["goalId"], support_goal)
+                self.assertTrue(support[0]["acquisitionPlacement"])
+                pairs = {(pair["unit"], pair["after"]) for pair in upper["childOrder"]["after"]}
+                self.assertIn("physics-q4", self.order_ancestors(exercise_id, pairs))
+                for goal, destination, phase in moves:
+                    phase_node = find(view, phase)
+                    other_phase = find(view, "physics-q4" if phase == "physics-q3" else "physics-q3")
+                    target = find({"rootNodes": [phase_node]}, destination)
+                    self.assertIn(goal, generator.role_atoms({"rootNodes": [target]})["target"])
+                    self.assertNotIn(goal, generator.role_atoms({"rootNodes": [other_phase]})["target"])
+        self.assertEqual(len(seen), 8)
+
     def test_all_he_thematic_parents_are_partial_and_srt_has_no_invented_q4_predecessor(self):
         views = list(self.views.values()) + [view for _, view, _ in generator.duration_outputs()]
         # Q1 editorial progression approved on 4 December: these two
@@ -443,6 +568,16 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
             generator.H1_ELECTRIC_FIELD: ("electrical-source-0895074d-c4af-56ea-88dd-ae0fdae443ed", "physics-q1-coulomb-field"),
             "he-physics-topic-13e882bd-2fc6-59c6-a2a8-32eb1fbf1751": ("physics-q1-magnets-dipoles", "physics-q1-magnetic-particles"),
         }
+        # The three additional didactic progression pairs are Q3-specific.
+        optics_order = {("physics-q3-light-interference", "physics-q3-electromagnetic-light"),
+                        ("physics-q3-optical-applications", "physics-q3-light-interference")}
+        atom_order = {("physics-q3-spectra-x-rays", "physics-q3-bohr-energy-levels")}
+        q3_policy = {
+            "b034-preserved-rootNodes-0-children-12-children-0": optics_order,
+            "b034-preserved-rootNodes-0-children-11-children-3-children-0": optics_order,
+            "he-physics-topic-dd5a8efd-5d11-5388-aa2a-5147dec4348f": atom_order,
+        }
+        seen_q3_views = {"optics": set(), "atom": set()}
         expected_q1_views = {view["viewId"] for view in views if view["scope"]["stage"] in ("CrossStage", "SekII")}
         self.assertEqual(len(expected_q1_views), 8)
         seen_q1_views = {parent: set() for parent in q1_policy}
@@ -476,6 +611,12 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
                             self.assertIn(reviewed_pair, pairs)
                             seen_q1_views[parent["id"]].add(view["viewId"])
                             allowed.add(reviewed_pair)
+                        if parent["id"] in q3_policy:
+                            reviewed = q3_policy[parent["id"]]
+                            for unit, previous in reviewed:
+                                self.assertIn(previous, self.order_ancestors(unit, pairs))
+                            seen_q3_views["atom" if reviewed is atom_order else "optics"].add(view["viewId"])
+                            allowed.update(reviewed)
                         for unit, previous in actual:
                             self.assertIn(previous, self.order_ancestors(unit, pairs))
                         for unit, previous in pairs:
@@ -490,6 +631,7 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
                 self.assertFalse({required for atom in srt_atoms for required in generator.prerequisites(atom)} & other_q4)
         for covered in seen_q1_views.values():
             self.assertEqual(covered, expected_q1_views)
+        self.assertEqual(seen_q3_views, {"optics": expected_q1_views, "atom": expected_q1_views})
 
 
 class HessenPhysicsDurationViews(unittest.TestCase):

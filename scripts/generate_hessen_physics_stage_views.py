@@ -326,6 +326,7 @@ def author_h1_target_roles(view):
 
 
 def generate(view):
+    view = q3_generation_input(view)
     scope = view["scope"]
     if scope.get("jurisdiction") != "DE-HE" or scope.get("stage") not in ("CrossStage", "SekII"):
         raise ValueError("Hessen Physics authoring requires an HE CrossStage or SekII view")
@@ -697,7 +698,7 @@ def generate(view):
     after = role_atoms(result)
     if before["target"] != after["target"] or not before["prerequisiteOnly"] <= after["prerequisiteOnly"] or not (after["prerequisiteOnly"] - before["prerequisiteOnly"]) <= {p for atom in selected for p in prerequisites(atom)}:
         raise ValueError(f"{view['viewId']}: atomic projection roles changed: " + str({role: (before[role] - after[role], after[role] - before[role]) for role in before}))
-    return result, shifts
+    return author_q3_structure(result), shifts
 
 
 Q1_CAPACITOR = "electrical-source-0895074d-c4af-56ea-88dd-ae0fdae443ed"
@@ -778,6 +779,13 @@ Q1_GROUPS = (
 Q2_OSCILLATIONS = "he-physics-topic-aee9676f-7cd6-50f0-a504-fd88ef67b59e"
 Q2_WAVES = "he-physics-topic-dc38c943-11f6-5f4f-945b-67e330814727"
 
+Q3_LIGHT_SEKII = "b034-preserved-rootNodes-0-children-12-children-0"
+Q3_LIGHT_CROSS = "b034-preserved-rootNodes-0-children-11-children-3-children-0"
+Q3_DUAL = "he-physics-topic-9fd26b99-b790-5efd-8858-c7e6c20b005e"
+Q3_ATOM = "he-physics-topic-dd5a8efd-5d11-5388-aa2a-5147dec4348f"
+Q4_QUANTA = "he-physics-topic-ab636b78-6031-5a5b-afa2-9ffefbdd5dda"
+Q4_TECHNOLOGY = "he-physics-topic-2f4190c6-7803-5f9e-b5cd-864970aa5bec"
+
 FIELD_CHILD_ORDER = {
     Q2_WAVES: ("physics-q2-harmonic-waves", "physics-q2-wave-phenomena", "physics-q2-wave-applications"),
     Q2_INDUCTION: ("physics-q2-induction-foundations", "physics-q2-self-induction-lc", "physics-q2-alternating-current"),
@@ -850,6 +858,161 @@ Q2_GROUPS = (
         "1c430e0a-b63e-5729-8715-a96a5a68740f",
     )),
 )
+
+
+Q3_EXERCISES = "he-physics-topic-b47a2a23-b56d-5433-9036-075d6bb7c782"
+
+Q3_LIGHT_GROUPS = (
+    ("physics-q3-electromagnetic-light", "Licht als elektromagnetische Welle", (
+        "4a7cbe83-b694-57d3-85ce-1eeca418daaf",
+        "5da7d4d0-878e-44fd-b398-1b1de8b636a4",
+        "5b90066f-b5b3-4e82-8d31-7b95ff0a0451",
+        "8ad305d2-bde0-4223-9477-517b2943148b",
+        "549269d3-1aef-5c55-9640-ee2a8e2ee9a1",
+        "58fc7852-722c-5a67-be6a-bfd1be0b527e",
+    )),
+    ("physics-q3-light-interference", "Interferenz und Beugung von Licht", (
+        "c71315c1-f329-4289-a145-d99819da7bad",
+        "2c6af966-7703-4176-a117-5ddb8295bedf",
+        "6270e558-d657-5363-a6b2-e49a032a453b",
+        "91683676-01cf-5003-80fa-a04d043b4e61",
+        "f6a3a602-1e45-5018-b0ff-3d49933cf634",
+        "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+        "4c919da9-157a-5a14-a725-f7343975c9ab",
+    )),
+    ("physics-q3-optical-applications", "Vertiefungen zur Optik", (
+        "91f1838c-80fc-55f5-ac30-e7d1498fccee",
+        "122e83ac-c9cf-50c1-8a73-a1e3db347f21",
+        "31ed4e95-3ed4-4cfb-9b11-9f3c1341f2d4",
+        "c2b6acd8-b298-4e4e-aa7a-553a8a65f913",
+        "709e688c-eb07-5f83-a506-82c9bfe0d89f",
+        "0693f68f-1bd4-50a9-ba2b-af95b1c949ee",
+        "3d3e5917-d367-535d-a6ad-b9d87259e6ce",
+    )),
+)
+
+Q3_ATOM_GROUPS = (
+    ("physics-q3-bohr-energy-levels", "Bohr'sches Atommodell und Energieniveaus", (
+        "ce89fa04-bbd8-53b2-be01-812e3b3044ed",
+        "d7244ce4-5409-58d1-a1b4-bfae35f391e1",
+        "cf340ce4-8d91-5d22-a1d9-53bf408abdb3",
+        "bacae732-2016-5a83-bc61-d0f94ed5a0e4",
+        "904670af-8e4c-543e-bc9b-e6248d87a10d",
+        "badb0ef3-233d-560e-bc2a-9df99f09fe7d",
+    )),
+    ("physics-q3-spectra-x-rays", "Spektren und Röntgenstrahlung", (
+        "974a2d1c-2225-519d-965f-7744fe8aafd5",
+        "ea2d5085-4ec1-5e33-87e0-15edcad635bf",
+        "7e9e814c-fe12-42a9-8d80-e09e7fb52964",
+        "48e77690-17f7-5ebe-a8f7-87b2ee9820da",
+        "81c0d811-e6de-5489-8415-3b257c734a2e",
+        "c14857d3-634f-4a59-9a3f-8d0638fc5784",
+    )),
+)
+
+Q3_DUAL_GOALS = (
+    "d2860d7f-32ff-5d74-b2f8-b7bfc8d75aec",
+    "cb0e05ff-e47d-55e7-bd5b-f8d78f2cb91f",
+    "28f6a324-5f5e-5771-91d2-c007f6c275aa",
+    "5476480f-7ff2-529f-aade-968198c782a9",
+    "dfa53498-34f5-5326-9d94-87e7b528caf3",
+    "2aa2ef4b-8204-59b9-ad53-71c994cd6180",
+    "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6",
+    "e296aba6-f407-5944-a2bd-e5296e4c9f06",
+)
+
+Q3_PHASE_RELOCATIONS = (
+    ("b1f00a6d-1a03-496c-b1bd-c1f2259f59a8", Q3_ATOM, Q4_QUANTA),
+    ("8ea46612-7f0d-4ef4-a732-9428e640ae92", Q3_ATOM, Q4_QUANTA),
+    ("0172ca41-cc42-51d6-94ad-f0f4680059e4", Q3_ATOM, Q4_TECHNOLOGY),
+    ("c5413852-abae-566b-b435-f9939209ca63", Q3_DUAL, Q4_QUANTA),
+    ("e296aba6-f407-5944-a2bd-e5296e4c9f06", Q4_QUANTA, Q3_DUAL),
+)
+
+
+def q3_topics(view):
+    return {node["id"]: node for node in walk(view["rootNodes"]) if node["kind"] == "structure"}
+
+
+def move_q3_reference(topics, reference_id, source_id, destination_id):
+    source = topics[source_id]["children"]
+    moved = [node for node in source if node.get("goalId") == reference_id and not node.get("acquisitionPlacement")]
+    for node in moved:
+        source.remove(node)
+        topics[destination_id]["children"].append(node)
+
+
+def q3_generation_input(view):
+    """Restore the shared stage generator's input model inside its private working copy."""
+    topics = q3_topics(view)
+    if Q3_LIGHT_GROUPS[0][0] not in topics:
+        return view
+    result = copy.deepcopy(view)
+    topics = q3_topics(result)
+    light = Q3_LIGHT_CROSS if Q3_LIGHT_CROSS in topics else Q3_LIGHT_SEKII
+    for parent, groups in ((light, Q3_LIGHT_GROUPS), (Q3_ATOM, Q3_ATOM_GROUPS)):
+        children = topics[parent]["children"]
+        for section_id, _, _ in groups:
+            section = topics[section_id]
+            index = children.index(section)
+            children[index:index+1] = section["children"]
+        topics[parent].pop("childOrder", None)
+    q3 = topics["physics-q3"]
+    upper = next(node for node in topics.values() if q3 in node["children"])
+    exercises = topics[Q3_EXERCISES]
+    upper["children"].remove(exercises)
+    q3["children"].append(exercises)
+    upper["childOrder"]["after"] = [edge for edge in upper["childOrder"]["after"] if Q3_EXERCISES not in edge.values()]
+    for goal_id, source_id, destination_id in Q3_PHASE_RELOCATIONS:
+        move_q3_reference(topics, goal_id, destination_id, source_id)
+    return result
+
+
+def author_q3_structure(view):
+    """Author the final source-based Q3/Q4 locations after historical stage materialization."""
+    topics = q3_topics(view)
+    if Q3_DUAL not in topics:
+        return view
+    light = Q3_LIGHT_CROSS if Q3_LIGHT_CROSS in topics else Q3_LIGHT_SEKII
+    for goal_id, source_id, destination_id in Q3_PHASE_RELOCATIONS:
+        move_q3_reference(topics, goal_id, source_id, destination_id)
+    raw = role_atoms(view)["target"]
+    seeds = course_seeds(raw, GOALS, view["scope"])
+    basis = seeds | {required for seed in seeds for required in prerequisites(seed)}
+    def atoms(node):
+        return learning_atoms(node, raw & basis, basis)
+    for parent, groups in ((light, Q3_LIGHT_GROUPS), (Q3_ATOM, Q3_ATOM_GROUPS)):
+        children = topics[parent]["children"]
+        sections = []
+        for section_id, label, reference_ids in groups:
+            members = []
+            for goal_id in reference_ids:
+                found = next((node for node in children if node.get("goalId") == goal_id
+                              and not node.get("acquisitionPlacement")), None)
+                if found:
+                    children.remove(found)
+                    members.append(found)
+            sections.append(structure(section_id, label, members))
+        children.extend(sections)
+        order = [(next_section["id"], prior["id"]) for prior, next_section in zip(sections, sections[1:])]
+        topics[parent]["childOrder"], _ = partial_order(
+            [child for child in children if child["kind"] == "structure"], atoms,
+            lambda goal: set(GOALS[goal].get("requires", [])), order)
+    sequence = {goal: rank for rank, goal in enumerate(Q3_DUAL_GOALS)}
+    topics[Q3_DUAL]["children"].sort(key=lambda node: sequence.get(node.get("goalId"), len(sequence)))
+    # The historical exercise collection contains cross-phase tasks. Keep every
+    # selectable reference in the same collection, scheduled after the Q4 topics it examines.
+    q3 = topics["physics-q3"]
+    upper = next(node for node in topics.values() if q3 in node["children"])
+    exercises = topics[Q3_EXERCISES]
+    exercises["label"] = "Übungen Q3 und Q4"
+    if "labelEn" in exercises:
+        exercises["labelEn"] = "Q3 and Q4 practice"
+    q3["children"].remove(exercises)
+    upper["children"].insert(upper["children"].index(topics["physics-q4"])+1, exercises)
+    q3["childOrder"]["after"] = [edge for edge in q3["childOrder"]["after"] if Q3_EXERCISES not in edge.values()]
+    upper["childOrder"]["after"].append({"unit": Q3_EXERCISES, "after": "physics-q4"})
+    return view
 
 
 def author_q2_structures(find):
@@ -1262,6 +1425,7 @@ def generate_g8(view):
     Source years stay in the extraction even when a real prerequisite needs an
     earlier acquisition place. No source/goal/prerequisite record is rewritten.
     """
+    view = q3_generation_input(view)
     if hashlib.sha256(G8_SOURCE.read_bytes()).hexdigest() != G8_SOURCE_SHA256:
         raise ValueError("G8 Physics placement extraction digest mismatch")
     source = json.loads(G8_SOURCE.read_text())
@@ -1372,7 +1536,7 @@ def generate_g8(view):
     new_stage_roles = role_atoms({"rootNodes": [stage]})
     if any(old_stage_roles[role] - FORCE_GOAL_IDS != new_stage_roles[role] - FORCE_GOAL_IDS for role in old_stage_roles):
         raise ValueError("G8 authoring changed reviewed SekI atomic roles")
-    return result, {"earlierDemandPlacements": shifts, "sourcePlacements": source_placement,
+    return author_q3_structure(result), {"earlierDemandPlacements": shifts, "sourcePlacements": source_placement,
                     "exercisePlacements": {task["goalId"]: years[max((ownership[identifier]
                         for identifier in prerequisites(task["goalId"]) if identifier in ownership), default=0)]["id"]
                         for task in tasks}}
@@ -1538,7 +1702,7 @@ def retain_q2_induction_preparation(view):
 
 def complete_authoring(view):
     """Public final source/role/acquisition/order completion used by main."""
-    return order_unit_entries(complete_force_authoring(view, GOALS))
+    return author_q3_structure(order_unit_entries(complete_force_authoring(q3_generation_input(view), GOALS)))
 
 
 def generate_complete(view):

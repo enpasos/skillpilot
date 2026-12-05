@@ -4511,9 +4511,23 @@ function replayHessenRelocation(row: HessenRelocationReceipt['views'][number], r
   assert.deepEqual(h2Subtract(oldKeys, newKeys), row.removedExactReferences.map(h2RefKey).sort(compareCodePoints), row.path)
   return {priorRaw, before, after}
 }
+// Replay Q3 before the immutable Q2/Q1/H2 receipts.
+const q3PlaceReceiptPath = 'curricula/DE/Gymnasium/quality/learning-units/physics-he-q3-child-structures-2026-12-04/reference-place-successor.actual.json'
+const q3PlaceReceipt = readJson<HessenRelocationReceipt>(q3PlaceReceiptPath)
+assert.equal(q3PlaceReceipt.predecessorPath, q2PlaceReceiptPath)
+assert.equal(q3PlaceReceipt.predecessorSha256, sha256(readFileSync(resolve(repoRoot, q2PlaceReceiptPath), 'utf8')))
+assert.deepEqual(q3PlaceReceipt.views.map(row => row.path).sort(compareCodePoints), q1ExpectedPaths)
+const q3PriorRawByPath = new Map<string, string>()
+for (const row of q3PlaceReceipt.views) {
+  const {priorRaw, before, after} = replayHessenRelocation(row, readFileSync(resolve(repoRoot, row.path), 'utf8'),
+    q2PlaceReceipt.views.find(item => item.path === row.path)?.currentSha256)
+  assert.deepEqual(collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById),
+    collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById), row.path)
+  q3PriorRawByPath.set(row.path, priorRaw)
+}
 const q2PriorRawByPath = new Map<string, string>()
 for (const row of q2PlaceReceipt.views) {
-  const {priorRaw, before, after} = replayHessenRelocation(row, readFileSync(resolve(repoRoot, row.path), 'utf8'),
+  const {priorRaw, before, after} = replayHessenRelocation(row, q3PriorRawByPath.get(row.path)!,
     q1PlaceReceipt.views.find(item => item.path === row.path)?.currentSha256)
   assert.deepEqual(collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById),
     collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById), row.path)

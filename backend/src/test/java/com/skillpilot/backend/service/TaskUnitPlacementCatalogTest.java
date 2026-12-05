@@ -106,6 +106,13 @@ class TaskUnitPlacementCatalogTest {
                 .singleElement().isEqualTo(new TaskUnitPlacement.Placement(inductionApplication,
                         "he-physics-topic-9dd7c596-a751-523c-acba-916f73e900a5",
                         TaskUnitPlacement.Outcome.CLOSES_UNIT_ABOVE, "physics-sekii-gk"));
+        // This Q3 exam also covers the development of atomic models, which is taught in Q4.
+        String quantumExam = "a94f9b05-ecb1-5a13-8364-44c1c98be8e4";
+        assertThat(result.placements()).filteredOn(p -> p.taskId().equals(quantumExam))
+                .singleElement().isEqualTo(new TaskUnitPlacement.Placement(quantumExam,
+                        "he-physics-topic-b47a2a23-b56d-5433-9036-075d6bb7c782",
+                        TaskUnitPlacement.Outcome.CLOSES_UNIT_ABOVE, "physics-sekii-gk"));
+        Set<String> crossPhaseTasks = Set.of(inductionApplication, quantumExam);
         // The exercises of Q2 to Q4 move into their topic units where they examine one topic, and stay (closing the
         // stage section) where they examine several.
         Map<String, String> exercises = Map.of("he-physics-topic-9dd7c596-a751-523c-acba-916f73e900a5", "physics-q2",
@@ -119,7 +126,7 @@ class TaskUnitPlacementCatalogTest {
                     TaskUnitPlacement.Outcome.CLOSES_UNIT_ABOVE, TaskUnitPlacement.Outcome.STAYS_NO_EXAMINED_GOAL));
             assertThat(tasks).filteredOn(placement -> placement.outcome() == TaskUnitPlacement.Outcome.CLOSES_UNIT_ABOVE)
                     .allSatisfy(placement -> assertThat(placement.unit()).isEqualTo(
-                            placement.taskId().equals(inductionApplication) ? "physics-sekii-gk" : stage));
+                            crossPhaseTasks.contains(placement.taskId()) ? "physics-sekii-gk" : stage));
         });
         // The learner's tree holds every moved task at the end of its unit, and every section it held before (decision
         // R1): the four task groups the rule empties stay as sections without a task; what they keep is no target of

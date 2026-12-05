@@ -32,6 +32,21 @@ for (const jurisdiction of ['DE-BB', 'DE-BE', 'DE-BY']) {
   stripHeQuantumOverridesFromClonedView(other)
   assert.deepEqual(other, snapshot, `Template cleanup must not rewrite ${jurisdiction}.`)
 }
+// The Q3 cut places the same two references in a teaching unit of the atom-model field.
+const nestAtomField = (source: typeof fixture) => {
+  const view = structuredClone(source)
+  const field = view.rootNodes[0].children![0]
+  field.children = [{
+    kind: 'structure', id: 'physics-q3-bohr-energy-levels',
+    children: [...field.children!, support(quantum[0], 'goalEntry')],
+  }]
+  return view
+}
+const nested = nestAtomField(fixture)
+stripHeQuantumOverridesFromClonedView(nested)
+assert.deepEqual(nested, nestAtomField(expected),
+  'Nested atom-model targets are restored while an identically named prerequisite goal entry is preserved.')
+
 const unresolved = { rootNodes: structuredClone(fixture.rootNodes) }, unresolvedSnapshot = structuredClone(unresolved)
 stripHeQuantumOverridesFromClonedView(unresolved)
 assert.deepEqual(unresolved, unresolvedSnapshot, 'Missing HE scope cannot authorize template cleanup.')

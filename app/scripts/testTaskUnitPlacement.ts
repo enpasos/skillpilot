@@ -458,6 +458,41 @@ for (const [sectionId, phase] of [['he-physics-topic-9dd7c596-a751-523c-acba-916
   }
 }
 
+// Q3: the previously authored exercise section keeps all its tasks and its
+// historical section ID under the upper stage, after Q4. The learner rule
+// places each independently; mixed Q3/Q4 tasks close the upper stage, not Q3.
+for (const profile of ['gk', 'lk'] as const) {
+  for (const stem of [profile, `${profile}-g8`, `${profile}-g9`, `sekii-${profile}`]) {
+    const view = read(`curricula/DE/Gymnasium/composition-views/physik/de-he-${stem}.view.json`) as View
+    const projected = projectSourceViewUnitsBoth(physics, view, { graph: catalog, materials })
+    const placement = projected.learner.taskPlacement!
+    const source = 'he-physics-topic-b47a2a23-b56d-5433-9036-075d6bb7c782'
+    const stage = `physics-sekii-${profile}`
+    assert.equal(projected.authored.units.find(unit => unit.id === source)?.parentUnitId, stage, view.viewId)
+    const mixed = [
+      'a94f9b05-ecb1-5a13-8364-44c1c98be8e4',
+      ...(profile === 'lk' ? ['23530be9-66b6-57d7-9ff8-0c55dd5b1295', '2c3f9ee1-fe78-5583-8eb1-fa6369b95905'] : []),
+    ]
+    for (const taskId of mixed) {
+      const place = placement.tasks.get(taskId)!
+      assert.deepEqual([place.rule, place.sectionId, place.unitId], ['closesUnitAbove', source, stage], view.viewId + '/' + taskId)
+    }
+    const own: Record<string, string[]> = {
+      'physics-q3-electromagnetic-light': ['7e2017d0-e76e-559c-bace-d5d7809a241f'],
+      'physics-q3-light-interference': ['caf8fc1e-83d5-5aaf-8863-0f7d4948ace5', '90f8f0dc-d919-54a2-a487-93547706e40e', ...(profile === 'lk' ? ['e1abfda1-f1c4-5b32-a6bd-da605698bf73'] : ['36d5b915-1cb8-5a05-b64a-5f9497a33d1f'])],
+      'physics-q3-optical-applications': [],
+      'he-physics-topic-9fd26b99-b790-5efd-8858-c7e6c20b005e': ['22bdd29e-00d3-5d43-97d6-8b442b8bfc8c'],
+      'physics-q3-bohr-energy-levels': ['d0eb16e9-9a52-5237-baca-ad5a14a4c59b'],
+      'physics-q3-spectra-x-rays': [],
+    }
+    for (const [unitId, expectedTasks] of Object.entries(own)) {
+      const actual = [...placement.tasks].filter(([, place]) => place.unitId === unitId).map(([taskId]) => taskId).sort()
+      assert.deepEqual(actual, [...expectedTasks].sort(), view.viewId + '/' + unitId)
+      assert(projected.learner.units.some(unit => unit.id === unitId && expectedTasks.every(task => unit.ownGoalIds.includes(task))), unitId)
+    }
+  }
+}
+
 // The Cockpit's sorted tree of the real view: in every unit that takes moved tasks they come last, in their authored order.
 {
   const { placed, shown } = learnerTree(physicsView, physics, materials)
