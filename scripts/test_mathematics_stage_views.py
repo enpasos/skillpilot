@@ -689,6 +689,240 @@ class MathematicsStageViewsTest(unittest.TestCase):
                         self.assertEqual(sorted(entries(by_id['q2'])), before)
                         self.assertEqual(self.normalizer.normalize(view), original)
 
+    def test_hessian_q3_groups_move_goals_and_recover_replays(self):
+        def sections(nodes):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    yield node
+                    yield from sections(node['children'])
+
+        def entries(node):
+            for child in node['children']:
+                if child['kind'] == 'structure':
+                    yield from entries(child)
+                else:
+                    yield child
+
+        n = self.normalizer
+        config = read(ROOT / 'app/scripts/config/math-he-q3-groups.json')
+        children = {child['id']: child for child in config['children']}
+        fields = config['fields']
+        q31, q32, q34 = fields[0], fields[1], fields[3]
+        normal = 'he-upper-3-q3-2-normal-distribution'
+        diagrams = 'he-upper-3-q3-1-event-diagrams'
+        moves = {move['goalId']: move['destination'] for move in config['moves']}
+        self.assertEqual(len(moves), 35)
+        # W1: in the six cross-stage views these keep their lower-stage places; H1 puts the last two into Q3.1 in Sek II.
+        laplace, trees, tree_task = ('5ab17678-bba7-4e6b-9aff-5a909e24d40e', 'efc3506a-5f35-4d77-9498-d70a091a470b',
+                                     '82c1deff-b359-5813-9aae-8843df3bc2a1')
+        lower_places = {
+            '': {laplace: ['sek1', 'j5', 'he-lower-5-g9-5-1'], trees: ['sek1', 'j7', 'he-lower-7-g9-7-4'],
+                 tree_task: ['sek1', 'j10', 'he-lower-10-exercises']},
+            '-g8': {laplace: ['sek1-g8', 'j5-g8', 'he-lower-5-g8-5g-1'], trees: ['sek1-g8', 'j6-g8', 'he-lower-6-g8-6g-3'],
+                    tree_task: ['sek1-g8', 'j6-g8', 'he-lower-6-exercises']},
+            '-g9': {laplace: ['sek1-g9', 'j5-g9', 'he-lower-5-g9-5-1'], trees: ['sek1-g9', 'j7-g9', 'he-lower-7-g9-7-4'],
+                    tree_task: ['sek1-g9', 'j7-g9', 'he-lower-7-exercises']},
+        }
+
+        def places(view, goal):
+            found = []
+
+            def visit(nodes, path):
+                for node in nodes:
+                    if node['kind'] == 'structure':
+                        visit(node['children'], path + [node['id']])
+                    elif goal in (n.atoms(node['goalId']) if node['kind'] == 'canonicalSubtree' else {node['goalId']}):
+                        found.append((path, node.get('projectionRole', 'target')))
+            visit(view['rootNodes'], [])
+            return found
+
+        preparations = ['759485a9-51c0-4261-af7d-caa3c0e5d68b', '4ac925cf-3862-4810-be2a-d92efff7d735']
+        split = set(config['splitClusters'])
+        whole = ['e9fa1a26-6c5a-548b-95ff-bfadfb6bc733', '1769fcdc-33a6-586f-9b15-17f6f32579cf']
+        for course in ('gk', 'lk'):
+            for name in (course, course + '-g8', course + '-g9', 'sekii-' + course):
+                with self.subTest(view=name):
+                    view = read(VIEW_DIR / f'de-he-{name}.view.json')
+                    self.assertIn(view['viewId'], config['viewIds'])
+                    scope = view['scope']
+                    upper_only = name.startswith('sekii-')
+                    by_id = {node['id']: node for node in sections(view['rootNodes'])}
+
+                    def atoms_under(key):
+                        return set().union(*(n.atoms(entry['goalId']) for entry in entries(by_id[key])))
+
+                    # A child exists exactly where it holds a regular target of the course (W2: no normal-distribution
+                    # leaf in the Grundkurs); Q3.4 keeps its ID and gets no children.
+                    expected = [key for key in children if not (course == 'gk' and key == normal)]
+                    self.assertEqual({key for key in by_id if key in children}, set(expected))
+                    self.assertFalse(any(node['kind'] == 'structure' for node in by_id[q34]['children']))
+                    for parent in fields:
+                        self.assertEqual([node['id'] for node in by_id[parent]['children'] if node['kind'] == 'structure'],
+                                         [key for key in expected if children[key]['parentId'] == parent])
+                    for key in expected:
+                        node = by_id[key]
+                        self.assertEqual(node['label'], children[key]['label'])
+                        held = atoms_under(key)
+                        self.assertLessEqual(held, set(children[key]['goalIds']))
+                        understanding = {goal for goal in held if n.goal_applies(goal, scope)
+                                         and not n.goals[goal].get('examData') and not n.goals[goal].get('nodeKind')}
+                        self.assertTrue(understanding, key)
+                        self.assertLessEqual(len(understanding), 8, key)
+                    # Part A: every moved goal of the view lies in its destination Themenfeld, none stays in Q3.1.
+                    q3_atoms = atoms_under('q3')
+                    for goal, destination in moves.items():
+                        if goal in q3_atoms:
+                            self.assertIn(goal, atoms_under(destination))
+                            self.assertNotIn(goal, atoms_under(q31))
+                    self.assertEqual(set(config['fieldGoals'][q34]) & q3_atoms, atoms_under(q34))
+                    # W2: course-filtered raw references stay; in the Grundkurs the seven lie directly under Q3.2.
+                    if course == 'gk':
+                        self.assertEqual([entry['goalId'] for entry in by_id[q32]['children'] if entry['kind'] != 'structure'],
+                                         children[normal]['goalIds'])
+                    # A course-filtered goal of a child that exists in the course goes with it (relative spread, LK).
+                    self.assertIn('5b54f272-f588-5009-8b42-eb15f846d3e2', atoms_under('he-upper-3-q3-2-binomial-distribution'))
+                    # W1 and H1: lower-stage places in the cross-stage views, Q3.1 in the pure upper-stage views.
+                    if upper_only:
+                        self.assertIn(laplace, atoms_under('he-upper-3-q3-1-frequencies'))
+                        self.assertEqual([entry['goalId'] for entry in by_id[diagrams]['children']
+                                          if entry['goalId'] in (trees, tree_task)], [trees, tree_task])
+                        direct = [(entry['goalId'], entry.get('projectionRole'), entry.get('acquisitionPlacement'))
+                                  for entry in by_id[q31]['children'] if entry['kind'] != 'structure']
+                        self.assertEqual(direct, [(goal, 'prerequisiteOnly', True) for goal in preparations])
+                    else:
+                        # W1: each keeps its one pre-cut place as a target. The view without duration authors the task
+                        # in the exercises of Klasse 10; task placement shows it to learners in Klasse 7.
+                        self.assertFalse({laplace, trees, tree_task} & q3_atoms)
+                        for goal, path in lower_places[name[len(course):]].items():
+                            self.assertEqual(places(view, goal), [(['math-root', *path], 'target')], goal)
+                        self.assertFalse([entry for entry in by_id[q31]['children'] if entry['kind'] != 'structure'])
+                    # W9: only the two mixed clusters are opened; the homogeneous subtrees stay whole references.
+                    references = [entry['goalId'] for entry in entries(by_id['q3']) if entry['kind'] == 'canonicalSubtree']
+                    self.assertFalse(split & set(references))
+                    if upper_only:
+                        frequencies = [entry['goalId'] for entry in by_id['he-upper-3-q3-1-frequencies']['children']]
+                        self.assertEqual(frequencies, whole)
+                        opened = n.atoms('dd550132-2a3f-5b4e-a3c6-f940621186ac')
+                        self.assertEqual(len([goal for goal in references if n.atoms(goal) <= opened]), 19)
+                    # W6: the exercise section and the card deck stay as they are.
+                    self.assertEqual([(entry['kind'], entry['goalId']) for entry in by_id['he-upper-3-exercises']['children']],
+                                     [('canonicalSubtree', 'f24096c6-6ca0-5c15-a2f5-7bdaec789a8d')])
+                    self.assertIn('ffbdd7a9-45c6-54f1-988c-58256ca05eeb',
+                                  [entry.get('goalId') for entry in by_id['q3']['children']])
+                    # W7: order from the actual demand only.
+                    edges = {(edge['after'], edge['unit']) for edge in by_id['q3']['childOrder']['after']}
+                    self.assertEqual(edges, {(fields[0], fields[1]), (fields[1], fields[2]), (fields[1], fields[3]),
+                                             (fields[1], fields[4])} | {(field, 'he-upper-3-exercises') for field in fields[2:]})
+                    chain = [key for key in expected if children[key]['parentId'] == q31]
+                    self.assertEqual({(edge['after'], edge['unit']) for edge in by_id[q31]['childOrder']['after']},
+                                     set(zip(chain, chain[1:])))
+                    a, b, c, d = (key for key in children if children[key]['parentId'] == q32)
+                    self.assertEqual({(edge['after'], edge['unit']) for edge in by_id[q32]['childOrder']['after']},
+                                     {(a, c), (b, c)} | ({(c, d)} if course == 'lk' else set()))
+                    # Replays: without its authoring input the cut view normalizes to itself (H1 also finds its two goals
+                    # inside Q3.1), and so does a pre-cut tree with every moved goal back in Q3.1 and the children dissolved.
+                    original = copy.deepcopy(view)
+                    flat = copy.deepcopy(view)
+                    flat_ids = {node['id']: node for node in sections(flat['rootNodes'])}
+                    for field in fields:
+                        loose = []
+                        for entry in flat_ids[field]['children']:
+                            loose.extend(entry['children'] if entry['kind'] == 'structure' else [entry])
+                        flat_ids[field]['children'] = loose
+                    for field in fields[1:]:
+                        back = [entry for entry in flat_ids[field]['children'] if entry.get('goalId') in moves]
+                        for entry in back:
+                            flat_ids[field]['children'].remove(entry)
+                            flat_ids[q31]['children'].append(entry)
+                    authority = n.authority_views.pop(view['viewId'], None) if hasattr(n, 'authority_views') else None
+                    try:
+                        self.assertEqual(n.normalize(copy.deepcopy(view)), original)
+                        self.assertEqual(n.normalize(flat), original)
+                    finally:
+                        if authority is not None:
+                            n.authority_views[view['viewId']] = authority
+
+    def test_hessian_q3_cut_refuses_missing_sections_and_builds_no_task_only_child(self):
+        n = self.normalizer
+
+        def sections(nodes):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    yield node
+                    yield from sections(node['children'])
+
+        def normalize(view):
+            # Without its authoring input the normalizer reads the given tree, as in the replays above.
+            authority = n.authority_views.pop(view['viewId'], None)
+            try:
+                return n.normalize(view)
+            finally:
+                if authority is not None:
+                    n.authority_views[view['viewId']] = authority
+
+        def cut(name, change):
+            view = read(VIEW_DIR / f'de-he-{name}.view.json')
+            change({node['id']: node for node in sections(view['rootNodes'])}, view)
+            return view
+
+        def without(node_id):
+            def change(by_id, view):
+                for node in sections(view['rootNodes']):
+                    node['children'] = [child for child in node['children'] if child.get('id') != node_id]
+            return change
+
+        def renamed(by_id, view):
+            by_id['q3']['id'] = 'q3-renamed'
+
+        def field_outside(by_id, view):
+            field = by_id['he-upper-3-q3-2']
+            by_id['q3']['children'].remove(field)
+            by_id['q4']['children'].append(field)
+
+        def emptied(by_id, view):
+            by_id['he-upper-3-exercises']['children'] = []
+
+        refusals = [('renamed semester', renamed, 'Q3 semester missing'),
+                    ('missing Themenfeld', without('he-upper-3-q3-4'), 'Q3 Themenfeld missing'),
+                    ('Themenfeld outside Q3', field_outside, 'Q3 Themenfeld missing'),
+                    ('missing exercises', without('he-upper-3-exercises'), 'Q3 exercises missing'),
+                    ('empty exercises', emptied, 'Q3 exercises missing')]
+        for name in ('gk-g9', 'sekii-lk'):
+            for case, change, message in refusals:
+                with self.subTest(view=name, case=case):
+                    with self.assertRaisesRegex(ValueError, message):
+                        normalize(cut(name, change))
+        configured = n.he_q3_groups
+        n.he_q3_groups = copy.deepcopy(configured)
+        n.he_q3_groups['children'][0]['parentId'] = 'q3'
+        try:
+            with self.assertRaisesRegex(ValueError, 'names no Themenfeld as parent'):
+                normalize(cut('gk-g9', lambda by_id, view: None))
+        finally:
+            n.he_q3_groups = configured
+
+        # A task alone creates no leaf. A configuration that gives the task 82c1deff a child of its own, next to
+        # "Baumdiagramme ...", leaves it loose in Q3.1, although the task is a regular target of both courses.
+        task, diagrams, alone = '82c1deff-b359-5813-9aae-8843df3bc2a1', 'he-upper-3-q3-1-event-diagrams', 'task-only'
+        n.he_q3_groups = copy.deepcopy(configured)
+        groups = n.he_q3_groups['children']
+        index = next(i for i, child in enumerate(groups) if child['id'] == diagrams)
+        groups[index]['goalIds'].remove(task)
+        groups.insert(index + 1, dict(id=alone, parentId='he-upper-3-q3-1', label='Aufgabe', goalIds=[task]))
+        try:
+            for name in ('sekii-gk', 'sekii-lk'):
+                with self.subTest(view=name, case='task-only child'):
+                    view = read(VIEW_DIR / f'de-he-{name}.view.json')
+                    self.assertTrue(n.goal_applies(task, view['scope']))
+                    result = normalize(view)
+                    by_id = {node['id']: node for node in sections(result['rootNodes'])}
+                    self.assertNotIn(alone, by_id)
+                    self.assertIn(diagrams, by_id)
+                    self.assertIn((task, 'target'), [(entry.get('goalId'), entry.get('projectionRole', 'target'))
+                                                     for entry in by_id['he-upper-3-q3-1']['children']])
+        finally:
+            n.he_q3_groups = configured
+
     def test_all_live_mathematics_views_are_normalized(self):
         paths = sorted((ROOT / 'curricula/DE/Gymnasium/composition-views/mathematik').glob('*.view.json'))
         self.assertEqual(len(paths), 100)

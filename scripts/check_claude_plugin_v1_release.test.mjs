@@ -137,9 +137,23 @@ test("the web test run anew with the cutover candidate 1.2.0 carries over unchan
     gates.gates.filter(({ status }) => status === "pass").map(({ id }) => id),
     ["automated-coach-web-ui-e2e"],
   );
+  // Three package checks of 1.2.1 are recorded and wait for the Product Owner's
+  // approval; their gates stay pending. Every other record is still empty.
+  const recordedPackageChecks = new Set([
+    "plugin-package-structural-final-candidate",
+    "anthropic-plugin-cli-validation-final-candidate",
+    "reproducible-plugin-archive-final-candidate",
+  ]);
   for (const entry of evidence.entries) {
     if (entry.id === web.id) continue;
-    assert.equal(entry.status, "reference_required", entry.id);
+    if (recordedPackageChecks.has(entry.id)) {
+      assert.equal(entry.status, "recorded", entry.id);
+      assert.equal(entry.candidateContractSha256, baseline.candidateContractSha256, entry.id);
+      assert.equal(entry.candidateRevision, baseline.baseRevision, entry.id);
+      assert.equal(entry.approvedAt, null, entry.id);
+    } else {
+      assert.equal(entry.status, "reference_required", entry.id);
+    }
     assert.equal(entry.approvedBy, null, entry.id);
   }
 });

@@ -272,6 +272,19 @@ plan block must leave open a goal that still has demand, otherwise the block
 counts as complete and "weiter" rightly goes on beyond the plan. See the E cut
 in [AGENTS.md §2.4](AGENTS.md#24-recursive-learning-units).
 
+**Further cuts of 4 and 5 December 2026.** The earlier rules for view
+structure, target and preparation roles, section IDs and stored plan blocks
+apply to all four cuts. In Hessian Mathematics, Q1.3 has three children and
+three of its former goals move to Q1.4 “Integrationsmethoden”. All five topics
+of Q2 have children. “Skalarprodukt und Analytische Geometrie” keeps its ID
+under Q2.3 as “Gerade und Ebene: Lage, Schnittpunkt und Winkel”. In Hessian
+Physics, E.5, E.6 and E.7 have three, six and two children. In the
+Leistungskurs the three Grundkurs-only goals of cluster `eb31f0a7` sit in
+“Astronomische Weltbilder” as prerequisites of `6d18104b`. In the lower stage,
+7.1, 7.4 and 8.2 each have three children. The only authored task move in this
+cut is `d513289a`, into the forces child of 7.4 in `de-he-seki-g9`.
+See the four records in [AGENTS.md §2.4](AGENTS.md#24-recursive-learning-units).
+
 **Product Owner decisions of 26 November 2026.** A plan that cannot be
 evaluated defines no exam scope: ordinary learning stays open and the plan
 remains visible as outdated (issue #205; the frontier and the plan service
@@ -351,7 +364,10 @@ only is open, or the reverse, also when that goal belongs to another
 subject's catalog; each such goal counts once, however many of these
 prerequisites it has), units with at most 8
 goals, an order of units without a circle, and one place per goal among the
-views of one Land and stage, read from the authored view. A unit without a
+views of one Land and stage, read from the authored view. The dashboard
+reads a view as the backend projects it for a learner: entry precedence,
+Land applicability with the sources, and in Bavaria the Mathematics view
+deciding the course of Mathematics goals (pull request #392). A unit without a
 task of its own counts in phase 3, because a task of the unit above usually
 examines its goals and every cut adds such units; the levels of the
 validator's findings report are unchanged. A forecast carries only as far as
@@ -1033,8 +1049,9 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   on 4 December 2026 (`cutoverState: "done"` with `cutoverObserved`). The
   Cockpit offers the plugin file as the one installation route until the
   Product Owner decides on the Marketplace guide for 1.2.0. Version 1.2.1
-  (5 December 2026, prepared, not published) adds the listing icon and
-  `privacyPolicyUrl` and nothing else, because Anthropic takes the listing
+  (published in the personal Marketplace on 5 December 2026, public revision
+  `4c12e53dd6`, Marketplace pull request #21, not submitted) adds the listing
+  icon and `privacyPolicyUrl` and nothing else, because Anthropic takes the listing
   icon from the plugin folder only at the first save in its portal. The same
   day he decided what counts as evidence for the security gates (backend
   tests in the green CI of the production commit plus the observations on

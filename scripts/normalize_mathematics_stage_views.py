@@ -43,6 +43,7 @@ class Normalizer:
         self.he_introductory_analysis = read(self.root / 'app/scripts/config/math-he-e-analysis-groups.json')
         self.he_q1_analysis = read(self.root / 'app/scripts/config/math-he-q1-analysis-groups.json')
         self.he_q2_groups = read(self.root / 'app/scripts/config/math-he-q2-groups.json')
+        self.he_q3_groups = read(self.root / 'app/scripts/config/math-he-q3-groups.json')
         self.math_atoms = set()
         for path in (self.root / 'curricula/DE/Gymnasium/canonical').glob('*.json'):
             goals = read(path).get('goals', [])
@@ -2165,6 +2166,7 @@ class Normalizer:
             phase['children'][index:index] = phase_tasks
         self.group_he_q1_analysis(contents)
         self.group_he_q2(view, contents)
+        self.group_he_q3(view, contents)
         self.declare_orders(view)
         return view
 
@@ -2300,6 +2302,112 @@ class Normalizer:
                     field['children'].append(node)
                 else:
                     field['children'].append(structure(child['id'], child['label'], built[child['id']]))
+
+    def group_he_q3(self, view, sections):
+        """Group the Hessian Q3 Themenfelder into their reviewed children and move goals to their Themenfeld.
+
+        Applies only to the eight Hessian views with the upper stage named in the configuration, after the Q2 step.
+        Every entry of Q3.1 to Q3.5 goes to the child or Themenfeld that owns its goals (Q3.4 has no children and owns
+        its goals itself). A child is created only where it holds a regular understanding goal of the view's course (a
+        task or a card deck alone creates none); otherwise its entries stay loose in its Themenfeld. The step refuses a
+        view whose semester, Themenfelder or exercises are missing or not where the cut expects them. Preparations stay
+        directly in their Themenfeld, and an entry of no listed goal stays where it is. A reference whose goals belong
+        to several places is refused, except the two listed catalog clusters, which are opened into their direct
+        children (recursively, only as far as needed). A replay first dissolves the children it created earlier, so a
+        second normalization produces the same structure.
+        """
+        config = self.he_q3_groups
+        if view['viewId'] not in config['viewIds']:
+            return
+        scope = view['scope']
+        fields = config['fields']
+        semester, exercises = config['semester'], config['exercises']
+        if semester not in sections:
+            raise ValueError(f'{self.current_view_id}: Q3 semester missing: {semester}')
+        direct = {entry['id']: entry for entry in sections[semester]['children'] if entry['kind'] == 'structure'}
+        missing = [field_id for field_id in fields if field_id not in direct]
+        if missing:
+            raise ValueError(f'{self.current_view_id}: Q3 Themenfeld missing: {missing}')
+        if exercises not in direct or not direct[exercises]['children']:
+            raise ValueError(f'{self.current_view_id}: Q3 exercises missing: {exercises}')
+        children = config['children']
+        for child in children:
+            if child['parentId'] not in fields:
+                raise ValueError(f'Q3 configuration: child {child["id"]} names no Themenfeld as parent')
+        places = {child['id']: child['goalIds'] for child in children}
+        places.update(config['fieldGoals'])
+        owners = {goal: key for key, goals in places.items() for goal in goals}
+        rank = {key: {goal: i for i, goal in enumerate(goals)} for key, goals in places.items()}
+        parent_of = {child['id']: child['parentId'] for child in children}
+        parent_of.update({field_id: field_id for field_id in config['fieldGoals']})
+        for move in config['moves']:
+            if parent_of.get(owners.get(move['goalId'])) != move['destination']:
+                raise ValueError(f'Q3 configuration: move of {move["goalId"]} disagrees with its owning place')
+        known = {child['id'] for child in children}
+        split = set(config['splitClusters'])
+        retained = defaultdict(list)
+        collected = defaultdict(list)
+
+        def atoms_of(entry):
+            return self.atoms(entry['goalId']) if entry['kind'] == 'canonicalSubtree' else {entry['goalId']}
+
+        def collect(entry, home):
+            if entry['kind'] == 'structure' or not entry.get('goalId') or entry.get('projectionRole') == 'prerequisiteOnly':
+                retained[home].append(entry)
+                return
+            atoms = atoms_of(entry)
+            destinations = {owners.get(atom) for atom in atoms}
+            if len(destinations) != 1:
+                if entry['kind'] == 'canonicalSubtree' and entry['goalId'] in split and set(entry) == {'kind', 'goalId'}:
+                    for inner in self.goals[entry['goalId']].get('contains', []):
+                        collect(dict(kind='canonicalSubtree', goalId=inner), home)
+                    return
+                raise ValueError(f'{self.current_view_id}: mixed reference in Q3 groups: {entry["goalId"]}')
+            destination = destinations.pop()
+            if destination is None:
+                retained[home].append(entry)
+            else:
+                collected[destination].append((min(rank[destination][atom] for atom in atoms), entry))
+
+        for field_id in fields:
+            for entry in sections[field_id]['children']:
+                if entry['kind'] == 'structure' and entry['id'] in known:
+                    for inner in entry['children']:
+                        collect(inner, field_id)
+                else:
+                    collect(entry, field_id)
+
+        def understanding(atom):
+            # As atomicGoalKind in app/src/utils/taskUnitPlacement.ts: neither an assessment nor a memory goal.
+            goal = self.goals[atom]
+            kind, semantic = (str(goal.get(key) or '').strip().lower() for key in ('nodeKind', 'semanticKind'))
+            tags = [tag for tag in goal.get('tags', []) if isinstance(tag, str)]
+            if kind == 'exam' or goal.get('examData') is not None or semantic in ('practiceassessment', 'assessment'):
+                return False
+            return not (kind == 'memory' or semantic in ('memory', 'memorization')
+                        or isinstance((goal.get('extendedData') or {}).get('vocabularySource'), str)
+                        or any(tag.startswith('srs-deck') or tag == 'memorization' for tag in tags))
+
+        def regular(entry):
+            return entry.get('projectionRole', 'target') != 'prerequisiteOnly' and any(
+                understanding(atom) and self.goal_applies(atom, scope) for atom in atoms_of(entry))
+
+        def ordered(key):
+            return [entry for _, entry in sorted(collected[key], key=lambda pair: pair[0])]
+
+        built = {}
+        loose = defaultdict(list)
+        for child in children:
+            entries = ordered(child['id'])
+            if any(regular(entry) for entry in entries):
+                built[child['id']] = entries
+            else:
+                loose[child['parentId']].extend(entries)
+        for field_id in fields:
+            field = sections[field_id]
+            field['children'] = retained[field_id] + loose[field_id] + ordered(field_id) + [
+                structure(child['id'], child['label'], built[child['id']])
+                for child in children if child['parentId'] == field_id and child['id'] in built]
 
     def normalize(self, value):
         self.current_view_id = value['viewId']
