@@ -180,8 +180,10 @@ else
   echo "Stash local changes..."
   git stash
 
-  echo "Hole Updates..."
-  git pull
+  # The fetch above is the only connection to GitHub, so the passphrase of
+  # the SSH key is asked once. The checked state is taken over as it is.
+  echo "Uebernehme den gelesenen Stand..."
+  git merge --ff-only "@{upstream}"
 
   deployment_engine_commit_after_pull="$(git rev-parse HEAD)"
   if [ "${deployment_engine_commit_after_pull}" != "${deployment_engine_commit_before_pull}" ]; then
@@ -315,10 +317,13 @@ npm run smoke:goal-source-rationales:deployment -- --base-url="${SMOKE_BASE_URL}
     dem Kopieren von Assets oder dem Build ab, falls die aktuelle Umgebung den
     `systemd`-Service nicht erreichen kann, keine befehlsspezifische passwortlose Neustartberechtigung besitzt oder
     `pdfinfo`/`pdftohtml` fehlen. Es öffnet niemals eine allgemeine `sudo`-Passwortabfrage.
-3.  **`git stash` + `git pull`**: Das aktuelle Skript geht davon aus, dass das Deployment
-    aus einem möglicherweise modifizierten Arbeitsbaum erfolgt, und schützt den Pull durch vorheriges Stashen.
-    Ändert der Pull `HEAD`, startet es die neu ausgecheckte Deployment-Engine
-    neu, bevor es fortfährt. Für den koordinierten Cutover auf die stabile Origin sind zuerst
+3.  **`git fetch` + `git stash` + geradlinige Übernahme**: Das Skript verbindet sich einmal
+    mit GitHub (`git fetch`); ein SSH-Schlüssel mit Passphrase fragt sie deshalb einmal ab.
+    Es geht davon aus, dass das Deployment aus einem möglicherweise modifizierten Arbeitsbaum
+    erfolgt, stasht zuerst und übernimmt dann genau den gelesenen und geprüften Stand mit
+    `git merge --ff-only "@{upstream}"`; ein Checkout mit Commits, die GitHub nicht kennt,
+    wird vor jedem Build abgelehnt. Ändert die Übernahme `HEAD`, startet es die neu
+    ausgecheckte Deployment-Engine neu, bevor es fortfährt. Für den koordinierten Cutover auf die stabile Origin sind zuerst
     generierte Serverdateien zu sichern und der exakt verifizierte Quellstand vorzubereiten; anschließend ist
     `SKILLPILOT_SKIP_GIT_UPDATE=1` zu nutzen, um ein Stashen oder Verändern dieses Quellstands zu vermeiden.
     Siehe das [Cutover-Runbook](openai-stable-origin.md).

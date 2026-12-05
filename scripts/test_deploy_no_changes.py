@@ -13,6 +13,11 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
 CLAUDE_CONTRACT = "backend/src/main/java/com/skillpilot/backend/connectors/claude/v1/ClaudeV1Contract.java"
+# The checkout takes over the state the fetch brought, without a second connection.
+UPDATE = "merge --ff-only @{upstream}"
+# Git commands that open a connection to the remote; each one asks for the
+# passphrase of the SSH key when no agent holds it.
+REMOTE_GIT_COMMANDS = ("fetch", "pull", "clone", "ls-remote", "push", "remote", "submodule")
 
 
 class DeployNoChangesTest(unittest.TestCase):
@@ -62,8 +67,10 @@ case "$1" in
     [ "$2" = "@{upstream}:$DEPLOY_TEST_CONTRACT_PATH" ] && [ -e "$DEPLOY_TEST_INCOMING_CONTRACT" ] || exit 128
     cat "$DEPLOY_TEST_INCOMING_CONTRACT"
     ;;
-  pull)
-    [ "$DEPLOY_TEST_MODE" != pull-fails ] || exit 42
+  merge)
+    # Only the state the fetch brought, and only as a fast-forward.
+    [ "$*" = "merge --ff-only @{upstream}" ] || exit 98
+    [ "$DEPLOY_TEST_MODE" != update-fails ] || exit 42
     touch "$DEPLOY_TEST_PULLED"
     [ ! -e "$DEPLOY_TEST_INCOMING_CONTRACT" ] || cp "$DEPLOY_TEST_INCOMING_CONTRACT" "$DEPLOY_TEST_CONTRACT"
     ;;
@@ -120,6 +127,21 @@ esac
             text=True, capture_output=True, env=env, cwd=self.root, timeout=10)
         return result, log.read_text().splitlines() if log.exists() else []
 
+    @staticmethod
+    def connections_to_github(commands: list[str]) -> list[str]:
+        return [c for c in commands if c.split(" ", 1)[0] in REMOTE_GIT_COMMANDS]
+
+    def test_the_git_update_connects_to_github_exactly_once(self) -> None:
+        # The operator types the passphrase of the SSH key once per connection.
+        # The new state is read once and that same state is taken over, also
+        # when the engine restarts itself after the update.
+        for mode, answer in (("unchanged", "j\n"), ("changed", "")):
+            with self.subTest(mode=mode):
+                result, commands = self.run_entrypoint(answer, mode=mode)
+                self.assertEqual(result.returncode, 73, result.stderr)
+                self.assertEqual(self.connections_to_github(commands), ["fetch"])
+                self.assertLess(commands.index("fetch"), commands.index(UPDATE))
+
     def test_unchanged_commit_decline_empty_answer_or_eof_stops_before_rollout(self) -> None:
         for answer in ("n\n", "nein\n", "\n", ""):
             with self.subTest(answer=repr(answer)):
@@ -134,7 +156,7 @@ esac
             with self.subTest(answer=answer.strip()):
                 result, commands = self.run_entrypoint(answer)
                 self.assertEqual(result.returncode, 73, result.stderr)
-                self.assertEqual(commands.count("pull"), 1)
+                self.assertEqual(commands.count(UPDATE), 1)
                 self.assertIn("post-git:scripts/check_openai_plugin_versioning.mjs", commands)
 
     def test_unknown_input_reprompts_and_can_then_abort(self) -> None:
@@ -148,20 +170,23 @@ esac
         self.assertEqual(result.returncode, 73, result.stderr)
         self.assertIn("frisch ausgecheckte Deployment-Engine", result.stdout)
         self.assertNotIn("Trotzdem erneut ausrollen?", result.stdout)
-        self.assertEqual(commands.count("pull"), 1)
+        self.assertEqual(commands.count(UPDATE), 1)
         self.assertEqual(result.stdout.count("Coach-Variante für diesen Build:"), 2)
         self.assertIn("post-git:scripts/check_openai_plugin_versioning.mjs", commands)
 
-    def test_failed_pull_never_prompts_or_redeploys(self) -> None:
-        result, commands = self.run_entrypoint("j\n", mode="pull-fails")
+    def test_failed_update_never_prompts_or_redeploys(self) -> None:
+        result, commands = self.run_entrypoint("j\n", mode="update-fails")
         self.assertEqual(result.returncode, 42, result.stderr)
+        self.assertIn("Abbruch: Der gelesene Stand lässt sich nicht geradlinig übernehmen.", result.stderr)
+        self.assertIn("Es wurde nichts gebaut und nichts neu gestartet.", result.stderr)
         self.assertNotIn("Trotzdem erneut ausrollen?", result.stdout)
         self.assertFalse(any(c.startswith("post-git:") for c in commands))
 
     def test_explicit_existing_skip_git_route_remains_noninteractive(self) -> None:
         result, commands = self.run_entrypoint("", skip_git=True)
         self.assertEqual(result.returncode, 73, result.stderr)
-        self.assertNotIn("pull", commands)
+        self.assertNotIn(UPDATE, commands)
+        self.assertEqual(self.connections_to_github(commands), [])
         self.assertNotIn("Trotzdem erneut ausrollen?", result.stdout)
         self.assertIn("post-git:scripts/check_openai_plugin_versioning.mjs", commands)
 
@@ -190,7 +215,7 @@ esac
     def test_an_incoming_state_whose_claude_host_is_not_served_leaves_the_checkout_untouched(self) -> None:
         # A change of the endpoint arrives as a new state. The
         # running backend reads the curriculum from the checkout, so the refusal
-        # has to come before the stash and the pull.
+        # has to come before the stash and the update of the checkout.
         later = "https://mcp-claude-later.example"
         self.incoming_state_names(later)
         result, commands = self.run_entrypoint("", mode="changed")
@@ -200,17 +225,17 @@ esac
         self.assertEqual([c for c in commands if c.startswith("curl:")], [f"curl:{later}/"])
         self.assertIn("fetch", commands)
         self.assertNotIn("stash", commands)
-        self.assertNotIn("pull", commands)
+        self.assertNotIn(UPDATE, commands)
         self.assertFalse(any(c.startswith("post-git:") for c in commands))
 
-    def test_an_incoming_state_whose_claude_host_is_served_is_pulled_and_checked_again(self) -> None:
+    def test_an_incoming_state_whose_claude_host_is_served_is_taken_over_and_checked_again(self) -> None:
         later = "https://mcp-claude-later.example"
         self.incoming_state_names(later)
         result, commands = self.run_entrypoint("", mode="changed", served=(later,))
         self.assertEqual(result.returncode, 73, result.stderr)
         self.assertEqual(
             [c for c in commands if c.startswith("curl:")], [f"curl:{later}/"] * 2)
-        self.assertLess(commands.index(f"curl:{later}/"), commands.index("pull"))
+        self.assertLess(commands.index(f"curl:{later}/"), commands.index(UPDATE))
         self.assertIn("post-git:scripts/check_openai_plugin_versioning.mjs", commands)
 
     def test_an_incoming_state_that_cannot_be_read_is_decided_after_the_update(self) -> None:
@@ -219,7 +244,7 @@ esac
         result, commands = self.run_entrypoint("", mode="changed")
         self.assertEqual(result.returncode, 73, result.stderr)
         self.assertIn("vor dem Git-Update nicht lesbar", result.stdout)
-        self.assertEqual(commands.count("pull"), 1)
+        self.assertEqual(commands.count(UPDATE), 1)
         self.assertEqual(
             [c for c in commands if c.startswith("curl:")], [f"curl:{self.claude_base_url}/"])
 
@@ -237,7 +262,7 @@ esac
         self.assertEqual(result.returncode, 73, result.stderr)
         self.assertIn("SKILLPILOT_DEPLOY_SKIP_CLAUDE_ENDPOINT_CHECK=1", result.stdout)
         self.assertFalse(any(c.startswith("curl:") for c in commands))
-        self.assertEqual(commands.count("pull"), 1)
+        self.assertEqual(commands.count(UPDATE), 1)
 
 
 if __name__ == "__main__":
