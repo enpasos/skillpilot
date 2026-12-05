@@ -185,6 +185,61 @@ task, its solution and the cards of its goal are read against
 `knowledge-context --full` before they are sealed. See the
 E.2 cut in [AGENTS.md §2.4](AGENTS.md#24-recursive-learning-units).
 
+**Q1 to Q4 cuts of Hessian Physics (4 December 2026).** In the eight
+Hessian views with the upper stage "Elektrisches Feld" has four children in
+learning order (charge and current; Coulomb's law, field strength and field
+lines; potential and capacitor, in two parts; charged particles in the
+electric field) and "Magnetisches Feld" three (field and flux density; Lorentz
+force and particle paths; magnets, dipoles and technical applications). In Q2
+"Schwingungen" has two (harmonic; damped and forced), "Induktion" three
+(induction; self-induction and the oscillating circuit; alternating current
+and the Maxwell overview) and "Mechanische Wellen" three (harmonic waves; wave
+phenomena, superposition and standing waves; applications). In Q3
+"Elektromagnetische Wellen" has three (light as an electromagnetic wave;
+interference and diffraction of light; deepenings in optics),
+"Welle-Teilchen-Dualismus" stays one section and "Atomvorstellungen" has two
+(Bohr's model and energy levels; spectra and X-rays). In Q4 "Quantenobjekte"
+has four (double slit; atom model in the potential well; uncertainty and
+measurement; quantum worldview), "Kernphysik" two (radioactive radiation and
+decay laws; binding energy, nuclear reactions and models), "Spezielle
+Relativitätstheorie" two (postulates, time dilation and length contraction;
+Lorentz transformation, mass and energy, Leistungskurs only) and "Astrophysik"
+seven (solar system; cosmology; sun and stars; four deepenings without a
+Hessian source row). Nine goals moved to the
+half-year of their official row: four induction goals from Q1 to Q2.2, four
+goals from Q3 to Q4 and electron diffraction from Q4.1 to Q3.2. The Q3 task
+collection keeps its ID and tasks, is labelled "Übungen Q3 und Q4" and hangs
+behind Q4, because three of its tasks examine goals of both half-years. These
+are view structures, not declared units; the catalog and each view's regular
+targets and preparations are unchanged. Rules for every such cut: no stored
+plan becomes outdated (no section ID disappears, authored task sections stay
+as written; a child may continue an existing section ID under a new label,
+and a stored block keeps the goals it captured); the official row decides the
+half-year; a group without a
+Hessian source row stays pure, as a later elective extension; helpers and
+tests that read a section's direct children break when a cut nests them, so a
+cut branch is ready only after the complete local runs. Closing tasks for the
+Q2, Q3 and Q4 children without a task of their own are open. See the Q1 to Q4
+cuts in [AGENTS.md §2.4](AGENTS.md#24-recursive-learning-units).
+
+**E cut of Hessian Mathematics (4 December 2026).** In the eight Hessian
+Mathematics views with the upper stage the Einführungsphase is grouped by the
+Themenfelder E.1 to E.7 of the Kerncurriculum: E.1 has four children (five in
+the pure Grundkurs view), E.2 four, E.3 two, E.4 three, E.5 two, E.6 stays one
+section, "Digitale Werkzeuge in der Analysis" follows E.6 as a section of its
+own, and E.7 has two children (three in the Leistungskurs). E.1 had been a
+collecting place (62 understanding goals in the Grundkurs, 69 in the
+Leistungskurs) and now holds 26 and 21. The rules of the Physics cuts apply:
+views only, no section ID disappears, every view keeps its regular targets,
+preparations and learning bases, and the timing of the Mathematics
+prerequisites of Physics is unchanged. The mixed task `e7013f6e` closes the
+Einführungsphase. Eleven of twenty leaves per course have no task of their
+own. Every change of a Mathematics view gives the Mathematics package v1.3 a
+new content digest and a further redistribution ledger. A replay of a stored
+plan block must leave open a goal that still has demand, otherwise the block
+counts as complete and "weiter" rightly goes on beyond the plan. See the E cut
+in [AGENTS.md §2.4](AGENTS.md#24-recursive-learning-units).
+
 **Product Owner decisions of 26 November 2026.** A plan that cannot be
 evaluated defines no exam scope: ordinary learning stays open and the plan
 remains visible as outdated (issue #205; the frontier and the plan service

@@ -2,6 +2,7 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 import { chromium, type Browser, type Page } from 'playwright'
+import { expect } from 'playwright/test'
 
 import { startViteTestServer } from './viteTestServer'
 import { CURRENT_TERMS_VERSION } from '../src/utils/legalTermsVersion'
@@ -405,7 +406,8 @@ try {
   await openClassButton.click()
   await page.waitForURL((url) => url.pathname === `/trainer/${mathRootGoalId}`)
   const trainerTreePanel = page.getByTestId('trainer-competence-tree-panel')
-  await trainerTreePanel.getByText('Sekundarstufe II (LK)', { exact: true }).waitFor()
+  const compositionLabel = trainerTreePanel.getByText('Sekundarstufe II (LK)', { exact: true })
+  await compositionLabel.waitFor()
   const distractorEverVisible = await page.evaluate(() => {
     const probe = (window as Window & {
       __trainerDistractorFlashProbe?: {
@@ -420,22 +422,20 @@ try {
     !distractorEverVisible,
     'the trainer tree never flashes the lower-secondary distractor while opening an upper-secondary class',
   )
-  assert(
-    await trainerTreePanel.getByText('Sekundarstufe II (LK)', { exact: true }).count() === 1,
-    'the trainer tree uses the exact learner-facing composition label without adding another LK suffix',
-  )
-  const compositionStructureRow = trainerTreePanel
-    .getByText('Sekundarstufe II (LK)', { exact: true })
-    .locator('xpath=ancestor::*[@data-goal-id][1]')
+  await expect(compositionLabel).toHaveCount(1)
+  const compositionStructureRow = compositionLabel.locator('xpath=ancestor::*[@data-goal-id][1]')
   await compositionStructureRow.getByRole('button').first().click()
-  const explicitCompositionTarget = trainerTreePanel.getByText('Sekundarstufe II Mathematik', { exact: true })
-  await explicitCompositionTarget.waitFor()
-  await explicitCompositionTarget.click()
+  const targetTitle = 'Sekundarstufe II Mathematik'
+  const targetRow = trainerTreePanel.locator(`[data-goal-id="${mathSek2GoalId}"]`)
+  const targetLabel = targetRow.getByText(targetTitle, { exact: true })
+  await targetLabel.click()
   await page.waitForURL((url) => url.pathname === `/trainer/${mathSek2GoalId}`)
-  assert(
-    await trainerTreePanel.getByText('Sekundarstufe II Mathematik', { exact: true }).count() === 1,
+  await page.getByRole('heading', { level: 2, name: targetTitle, exact: true }).waitFor()
+  await expect(targetRow).toHaveCount(1)
+  await expect(
+    targetLabel,
     'an explicit composition target remains authoritative even when legacy stage tags disagree',
-  )
+  ).toBeVisible()
 
   const mathCompositionRequests = getCompositionViewRequests().slice(compositionRequestCountBeforeOpen)
   assert(

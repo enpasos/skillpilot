@@ -595,6 +595,34 @@ for (const [folder, pattern] of [['physik', /^de-he-/], ['mathematik', /^de-he-/
       tasks: sortedObject(Object.fromEntries([...projection.taskPlacement!.tasks].map(([id, place]) => [id, place.rule + ':' + place.unitId]))),
       moved: [...projection.taskPlacement!.movedInto], removed: projection.taskPlacement!.removedUnitIds })
     assert.deepEqual(shape(viaUnits), shape(learner), `${view.viewId}: projection applier equals tree applier`)
+    if (folder === 'mathematik' && /^de-he-(?:sekii-)?(?:gk|lk)\b/.test(file)) {
+      // The mixed task spans four E fields. In upper-stage-only views its authored
+      // place closes E directly. Cross-stage views keep the historical exercise collection.
+      const mixedId = 'e7013f6e-6051-5c88-8b4b-e054dc8db4cc'
+      const mixed = learner.taskPlacement!.tasks.get(mixedId)
+      assert(mixed, view.viewId)
+      const upperOnly = file.startsWith('de-he-sekii-')
+      assert.deepEqual([mixed.rule, mixed.sectionId, mixed.unitId],
+        [upperOnly ? 'stays' : 'closesUnitAbove', upperOnly ? 'e-phase' : 'he-upper-0-exercises', 'e-phase'], view.viewId)
+      assert.deepEqual([...mixed.examinedGoalIds].sort(), [...landscape.goals.find(goal => goal.id === mixedId)!.requires!].sort(), view.viewId)
+
+      const trig = learner.taskPlacement!.tasks.get('2c30949d-0381-5d32-81cf-c6eac7711399')
+      assert(trig, view.viewId)
+      assert.deepEqual([trig.sectionId, trig.unitId], ['he-upper-0-exercises', 'he-upper-0-e-5'], view.viewId)
+      assert.deepEqual([...trig.examinedGoalIds].sort(), [
+        '56fba457-ab98-5b96-963e-ec284458c17f', '58d2f963-4fb9-550d-a832-f5ac60808900',
+      ], view.viewId)
+
+      // The growth assessment spans two Q1.3 children. The integral assessment closes just the first child.
+      const growth = learner.taskPlacement!.tasks.get('5886c6e8-2bea-5401-a834-9bd621b04bda')
+      assert(growth, view.viewId)
+      assert.deepEqual([growth.rule, growth.unitId], ['moves', 'he-upper-1-q1-3'], view.viewId)
+      for (const id of ['e7350739-c89f-5c7b-b4d1-717d6a767298', 'df7338ef-65ba-5ece-8aec-7f520dfe5710']) {
+        assert.equal(growth.examinedGoalIds.includes(id), view.scope.courseProfile === 'LK', view.viewId)
+      }
+      assert.equal(learner.taskPlacement!.tasks.get('2a371566-b59c-5e32-98b4-c2e41e2b7280')?.unitId,
+        'he-upper-1-q1-3-integral-function', view.viewId)
+    }
     views++
   }
 }

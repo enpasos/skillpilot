@@ -584,12 +584,15 @@ representativeSekundarstufeTwoTargetGoalIds.forEach((goalId) => {
 // H1 changes only the reviewed goal/task roles and their authored sites.
 // Assert the successor identities at those sites, not a looser target count.
 const h1LkStructures = collectCompositionStructures(hesseSekundarstufeTwoLkView.rootNodes)
+assert.ok(h1LkStructures.find(node => node.id === 'he-upper-0-e-1')?.children.some(
+  node => node.kind === 'structure' && node.id === 'he-upper-0-e-1-polynomial-properties',
+), 'The relocated H1 polynomial goals must stay within the E.1 source topic.')
 const h1LkRoles = collectCompositionProjectionRoleGoalIds(
   hesseSekundarstufeTwoLkView.rootNodes,
   new Map(canonicalMathEntry.goals.map(goal => [goal.id, goal] as const)),
 )
 for (const [sectionId, goalIds, role] of [
-  ['he-upper-0-e-1', [
+  ['he-upper-0-e-1-polynomial-properties', [
     '1ce8af38-082a-477b-af48-b924c92761bf',
     '3e0017bd-f305-5d25-91fd-62b772c3e757',
   ], 'target'],

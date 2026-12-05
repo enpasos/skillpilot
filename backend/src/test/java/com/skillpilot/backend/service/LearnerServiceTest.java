@@ -126,6 +126,8 @@ public class LearnerServiceTest {
             "composition:de-he-gym-sekii-math-lk:structure:sek2-lk";
     private static final String COMPOSITION_HE_SEK_TWO_MATH_LK_E_ONE_SCOPE_ID =
             "composition:de-he-gym-sekii-math-lk:structure:he-upper-0-e-1";
+    private static final String COMPOSITION_HE_SEK_TWO_MATH_LK_E_ONE_REPRESENTATIONS_SCOPE_ID =
+            "composition:de-he-gym-sekii-math-lk:structure:he-upper-0-e-1-representations";
     private static final String COMPOSITION_HE_SEK_TWO_MATH_LK_E_PHASE_SCOPE_ID =
             "composition:de-he-gym-sekii-math-lk:structure:e-phase";
     private static final String COMPOSITION_DE_PHYSICS_LK_ROOT_SCOPE_ID =
@@ -3046,7 +3048,10 @@ public class LearnerServiceTest {
         assertThat(completedNarrowState.stateMachine().requiredAction()).isEqualTo("setScope");
         assertThat(completedNarrowState.stateMachine().goalOptions())
                 .extracting(FrontierGoal::id)
-                .startsWith(COMPOSITION_HE_SEK_TWO_MATH_LK_E_ONE_SCOPE_ID);
+                .startsWith(
+                        COMPOSITION_HE_SEK_TWO_MATH_LK_E_ONE_REPRESENTATIONS_SCOPE_ID,
+                        COMPOSITION_HE_SEK_TWO_MATH_LK_E_ONE_SCOPE_ID,
+                        COMPOSITION_HE_SEK_TWO_MATH_LK_E_PHASE_SCOPE_ID);
 
         var widenedState = learnerService.setScope(
                 learnerId,
