@@ -21,6 +21,60 @@ er erhält die Dokumentationschecks. Die große CI schließt `docs/dev/**` und
 `AGENTS.md` bei reinen Änderungen dieser Pfade derzeit aus. Der dokumentierte
 CI-Nachweis gilt weiterhin für den benannten Implementierungscommit.
 
+## 5. Dezember 2026, 16:48 MEZ – Hessen Mathematik Q2
+
+Die fünf Themenfelder erhalten im GK 18, im stufenübergreifenden LK 24 und im reinen Oberstufen-LK 23 Kindabschnitte. Der bisherige Abschnitt „Skalarprodukt und Analytische Geometrie“ behält seine Kennung und steht unter Q2.3 als „Gerade und Ebene: Lage, Schnittpunkt und Winkel“. In zwölf Profilen lassen sich 72 historische Planblöcke mit ihren erfassten Zielen wiederherstellen und fortsetzen. [Messwerte der acht Ansichten](https://github.com/enpasos/skillpilot/blob/abfb12132f5a3ff4f2382fa989cc97583f521be2/curricula/DE/Gymnasium/quality/learning-units/mathematics-he-q2-child-structures-2026-12-05/q2.actual.json)
+
+**Integration offen.** Die unabhängige Prüfung meldete um 16:48 MEZ keinen blockierenden Befund. Auf dem geprüften PR-Kopf `abfb12132f` bestanden die PR-CI und die Paketprüfung mit drei Jobs. Merge `02cdf837ca` um 17:09 MEZ; die Main-CI auf diesem Stand lief zu diesem Zeitpunkt noch. [PR #393](https://github.com/enpasos/skillpilot/pull/393) · [Paketprüfung](https://github.com/enpasos/skillpilot/actions/runs/47532955740) · [PR-CI](https://github.com/enpasos/skillpilot/actions/runs/47532986055) · [Main-CI](https://github.com/enpasos/skillpilot/actions/runs/47540374265)
+
+## 5. Dezember 2026, 14:16 MEZ – Hessen Physik Mittelstufe, 7.1, 7.4 und 8.2
+
+Fünf Ansichten nach dem G9-Lehrplan gliedern Optik 1, Mechanik und Elektrizität 2 in je drei Abschnitte. Die Aufgabenregel ordnet 14 Aufgaben einem Kind zu. Nur in der reinen Mittelstufe rückt zusätzlich der verfasste Verweis auf `d513289a` innerhalb von 7.4 zu den Kräften. Alle sieben Abschlussaufgaben der Sekundarstufe I behalten ihren Platz. Der Vergleich von 166 gespeicherten Blöcken über sieben Profile ergab dieselbe Auswahl, Wiederherstellung und Fortsetzung. [Protokoll und Aufgabenorte](https://github.com/enpasos/skillpilot/blob/edb38234fe6648977fa13b837e87c081ec8255d5/curricula/DE/Gymnasium/quality/learning-units/physics-he-seki-child-structures-2026-12-05/README.md)
+
+**Integration abgeschlossen.** Geprüfter PR-Kopf `eaeb90e81e`, Merge `edb38234fe`. Nach dem abgebrochenen Mergelauf bestand die Main-CI auf `fd588ad428` mit 41 erfolgreichen und fünf übersprungenen Jobs. [PR #390](https://github.com/enpasos/skillpilot/pull/390) · [PR-CI](https://github.com/enpasos/skillpilot/actions/runs/47516343791) · [Main-CI](https://github.com/enpasos/skillpilot/actions/runs/47528295645)
+
+## 5. Dezember 2026, 12:18 MEZ – Hessen Physik E.5 bis E.7
+
+Gravitation erhält drei, Thermodynamik sechs und Drehbewegungen zwei Kindabschnitte. Alle drei Themenfelder bleiben nicht verbindlich. Im LK liegen die drei GK-Ziele des Clusters `eb31f0a7` als Voraussetzungen im zweiten Kind von E.5 vor dem Ziel, das sie braucht. Der Vergleich aller 92 anlegbaren Altblöcke bestätigt Auswahl, Zielangebot, Fortsetzung und Wiederherstellung in zwölf Profilen. [Protokoll und Planvergleich](https://github.com/enpasos/skillpilot/blob/6e3a5f5039133748fde5c32027460669ac0656f7/curricula/DE/Gymnasium/quality/learning-units/physics-he-e5-e7-child-structures-2026-12-05/README.md)
+
+**Integration abgeschlossen.** Geprüfter PR-Kopf `bbe70e2bd9`, Merge `6e3a5f5039`. Nach dem abgebrochenen Mergelauf bestand die Main-CI auf `fd588ad428` mit 41 erfolgreichen und fünf übersprungenen Jobs. [PR #387](https://github.com/enpasos/skillpilot/pull/387) · [PR-CI](https://github.com/enpasos/skillpilot/actions/runs/47507446098) · [Main-CI](https://github.com/enpasos/skillpilot/actions/runs/47528295645)
+
+## 5. Dezember 2026, 09:36 MEZ – Hessen Mathematik Q1
+
+Q1.3 erhält drei Kindabschnitte für Integralfunktion und Hauptsatz, verknüpfte Exponentialfunktionen sowie Wachstums- und Zerfallsmodelle. Drei Ziele zu Formansatz und Integrationstechniken wechseln in das Themenfeld Q1.4, das damit auch im GK sichtbar wird. Die Regression prüft 84 gespeicherte Planblöcke in zwölf Profilen, darunter das Fortsetzen des verschobenen Formansatzziels aus seinem alten Q1.3-Block. [Protokoll und historische Auswahlen](https://github.com/enpasos/skillpilot/blob/17158c60330e674e195b2fdc39d25c5b9bb56406/curricula/DE/Gymnasium/quality/learning-units/mathematics-he-q1-child-structures-2026-12-05/README.md)
+
+**Integration abgeschlossen.** Nach einem Rechnerneustart ersetzten die erfolgreichen GitHub-Läufe die unterbrochenen lokalen Abschlussläufe auf `aa4c400eb3`. Die Main-CI bestand auf dem Merge `17158c6033` mit 41 erfolgreichen und fünf übersprungenen Jobs. [PR #382](https://github.com/enpasos/skillpilot/pull/382) · [PR-CI](https://github.com/enpasos/skillpilot/actions/runs/47493208295) · [Paketprüfung](https://github.com/enpasos/skillpilot/actions/runs/47493207903) · [Main-CI](https://github.com/enpasos/skillpilot/actions/runs/47499947176)
+
+## 5. Dezember 2026, 08:13 MEZ – Hessen Mathematik E.1 bis E.7
+
+Der Zuschnitt vom 4. Dezember ordnet die Einführungsphase in acht Ansichten nach den sieben Themenfeldern. „Digitale Werkzeuge in der Analysis“ folgt auf E.6, weil die Rechneranwendung das Bisektionsverfahren voraussetzt. Die gemischte Aufgabe `e7013f6e` schließt die Einführungsphase ab. 228 Altblöcke in zwölf Profilen behalten beim Laden, Wiederherstellen und Bearbeiten ihre Auswahl und Reihenfolge. [Protokoll und Bestandsschutz](https://github.com/enpasos/skillpilot/blob/b47ede8425db09c660ee99a17a3675738ddf9ffd/curricula/DE/Gymnasium/quality/learning-units/mathematics-he-e-child-structures-2026-12-04/README.md)
+
+**Integration abgeschlossen.** Geprüfter PR-Kopf `d911134dd8`, Merge `b47ede8425`. Nach dem abgebrochenen Mergelauf bestand die Main-CI auf `83a6879132` mit 41 erfolgreichen und fünf übersprungenen Jobs. [PR #380](https://github.com/enpasos/skillpilot/pull/380) · [PR-CI](https://github.com/enpasos/skillpilot/actions/runs/47492937540) · [Main-CI](https://github.com/enpasos/skillpilot/actions/runs/47493002348)
+
+## 5. Dezember 2026, 08:11 MEZ – Hessen Physik Q4
+
+Der Zuschnitt vom 4. Dezember gliedert Quantenobjekte, Kernphysik, spezielle Relativitätstheorie und Astrophysik in 14 im GK bzw. 15 im LK sichtbare Kindabschnitte. Vier Vertiefungen der Astrophysik bündeln Inhalte ohne eigene hessische Quellenzeile. Der Vergleich von 228 Altblöcken in zwölf Profilen ergab dieselbe gespeicherte Auswahl, Wiederherstellung und Fortsetzung. [Protokoll und Aufgaben je Kindabschnitt](https://github.com/enpasos/skillpilot/blob/2b5daa512c492923f02bce965adbcf67f0ea9000/curricula/DE/Gymnasium/quality/learning-units/physics-he-q4-child-structures-2026-12-04/README.md)
+
+**Integration abgeschlossen.** Geprüfter PR-Kopf `4cb000bea1`, Merge `2b5daa512c`. Nach dem abgebrochenen Mergelauf bestand die Main-CI auf `83a6879132` mit 41 erfolgreichen und fünf übersprungenen Jobs. [PR #376](https://github.com/enpasos/skillpilot/pull/376) · [PR-CI](https://github.com/enpasos/skillpilot/actions/runs/47416807157) · [Main-CI](https://github.com/enpasos/skillpilot/actions/runs/47493002348)
+
+## 5. Dezember 2026, 08:10 MEZ – Hessen Physik Q3
+
+Der Zuschnitt vom 4. Dezember gliedert elektromagnetische Wellen, Welle-Teilchen-Dualismus und Atomvorstellungen in insgesamt sechs Fachabschnitte. Vier Ziele wechseln nach Q4, die Elektronenbeugung nach Q3.2. Die bisherige Sammlung „Übungen Q3“ steht als „Übungen Q3 und Q4“ hinter Q4, weil drei ihrer Aufgaben Ziele beider Halbjahre prüfen. Die gespeicherten Aufgabenblöcke behalten ihre Auswahl und Reihenfolge. [Protokoll mit Quellen und Aufgabenorten](https://github.com/enpasos/skillpilot/blob/3a8b90f14d7b38405e79c33ec7d96c7d2a77fcc8/curricula/DE/Gymnasium/quality/learning-units/physics-he-q3-child-structures-2026-12-04/README.md)
+
+**Integration abgeschlossen.** Geprüfter PR-Kopf `0efd453c84`, Merge `3a8b90f14d`. Nach dem abgebrochenen Mergelauf bestand die Main-CI auf `83a6879132` mit 41 erfolgreichen und fünf übersprungenen Jobs. [PR #375](https://github.com/enpasos/skillpilot/pull/375) · [PR-CI](https://github.com/enpasos/skillpilot/actions/runs/47395333654) · [Main-CI](https://github.com/enpasos/skillpilot/actions/runs/47493002348)
+
+## 5. Dezember 2026, 08:10 MEZ – Hessen Physik Q2
+
+Der Zuschnitt vom 4. Dezember gliedert Schwingungen in zwei, Induktion und mechanische Wellen in je drei Fachgruppen. Die Induktionsgrundlagen behalten ihre Abschnittskennung. Der alte Plan enthält weiterhin seine sechs erfassten Einträge, eine neue Auswahl desselben Abschnitts umfasst zehn. Eigene Abschlussaufgaben fehlen im GK in vier und im LK in sechs der acht Fachgruppen. [Protokoll und historische Auswahl](https://github.com/enpasos/skillpilot/blob/1b5782fe1d0faf7f0d2d555bc5f4ae47399fda39/curricula/DE/Gymnasium/quality/learning-units/physics-he-q2-child-structures-2026-12-04/README.md)
+
+**Integration abgeschlossen.** Geprüfter PR-Kopf `31f4eb5c13`, Merge `1b5782fe1d`. Nach dem abgebrochenen Mergelauf bestand die Main-CI auf `83a6879132` mit 41 erfolgreichen und fünf übersprungenen Jobs. [PR #374](https://github.com/enpasos/skillpilot/pull/374) · [PR-CI](https://github.com/enpasos/skillpilot/actions/runs/47377898917) · [Main-CI](https://github.com/enpasos/skillpilot/actions/runs/47493002348)
+
+## 4. Dezember 2026, 17:03 MEZ – Hessen Physik Q1
+
+Die acht Ansichten mit Oberstufe gliedern elektrisches und magnetisches Feld. Vier Ziele zur Induktion wechseln gemäß Kerncurriculum von Q1 nach Q2.2. Die Spannung am Kondensator geht den Teilchenbahnen voraus. Alte Aufgabenblöcke behalten ihre Mitglieder. Beim Fortsetzen eines inzwischen leeren Aufgabenabschnitts führte das Backend teils zum E.1-Einstieg. Die Korrektur startet die erfasste Aufgabe am vorgesehenen Platz. [Protokoll und Quellen](https://github.com/enpasos/skillpilot/blob/e72a69294577037dfbe75b51fa6a9a4842772e21/curricula/DE/Gymnasium/quality/learning-units/physics-he-q1-child-structures-2026-12-04/README.md) · [Korrektur in PR #373](https://github.com/enpasos/skillpilot/pull/373)
+
+**Integration abgeschlossen.** Geprüfter PR-Kopf `f9b4596344`, Merge `e72a692945`. Nach dem abgebrochenen Mergelauf bestand die Main-CI auf `2f2c608abd` einschließlich der Plankorrektur mit 41 erfolgreichen und fünf übersprungenen Jobs. [PR #370](https://github.com/enpasos/skillpilot/pull/370) · [PR-CI](https://github.com/enpasos/skillpilot/actions/runs/47359780762) · [Main-CI](https://github.com/enpasos/skillpilot/actions/runs/47385186343)
+
 ## 1. Dezember 2026, 11:14 MEZ – Hessen Physik E.1 bis E.3: Einstiege, Karten und Bilder des Piloten eingebaut
 
 Der Product Owner will Hessen Mathematik und Physik auf das Niveau des Kurses Lineare Algebra bringen; der Pilot sind die 13 Einheiten der Physik E.1 bis E.3. Lane A hat die Inhalte geschrieben, Codex hat sie unabhängig geprüft („mit Änderungen übernehmen“), Revision 2 setzt die Befunde um. Dieses Paket baut sie in Katalog und Sichten ein, ohne die Abschlussaufgaben schon freizugeben.
