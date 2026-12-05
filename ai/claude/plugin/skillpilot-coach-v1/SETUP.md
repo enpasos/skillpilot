@@ -4,12 +4,12 @@
 
 SkillPilot has two deliberately separate Claude package routes:
 
-- **Current 1.2.0 replacement candidate:** install it only through an explicitly
+- **Current 1.2.1 replacement candidate:** install it only through an explicitly
   opened SkillPilot candidate test. It contains the coaching Skill and one
   declaration for the same remote SkillPilot connector. Earlier packages were
   observed in paid Claude Web chat and, after account-level direct installation
   on Claude Pro, in the native Claude app on Android. Those observations are
-  historical evidence only: exact-candidate Web acceptance for 1.2.0 is still
+  historical evidence only: exact-candidate Web acceptance for 1.2.1 is still
   pending, and no earlier package is a supported fallback for candidate
   acceptance. Preparing this candidate does not update existing installations,
   the published Marketplace release or the deployed download.
@@ -34,16 +34,16 @@ The fourteen base MCP tools, the two optional assessment-completion tools and bo
 SkillPilot connector. The Skill provides coaching instructions only. Neither
 the Skill nor the plugin shell implements or duplicates the tools or UIs.
 
-## Current 1.2.0 candidate test
+## Current 1.2.1 candidate test
 
-1. This 1.2.0 candidate is local and unpublished. During an explicitly authorized
+1. This 1.2.1 candidate is local and unpublished. During an explicitly authorized
    candidate test on an eligible paid Claude account, use the exact prepared
-   **SkillPilot Coach** 1.2.0 package and enable it. Remove an installed
+   **SkillPilot Coach** 1.2.1 package and enable it. Remove an installed
    **SkillPilot Coach v1** first: Claude treats the renamed plugin as a new
    one, and the earlier package names a connector address that no longer
    answers after the cutover. At preparation time, the public Marketplace at
    `https://github.com/enpasos/skillpilot-claude-marketplace` and the website
-   download continue to provide published 1.1.16 until a
+   download continue to provide published 1.2.0 until a
    separately authorized publication and rollout.
    Do not use an earlier package as a fallback. Do not describe this
    account-level direct installation as an official Directory publication.
@@ -74,7 +74,7 @@ the Skill nor the plugin shell implements or duplicates the tools or UIs.
 
 An earlier account-level package was used successfully with Claude Pro in the
 native Claude app on Android; that observation is history. Exact-candidate
-1.2.0 acceptance in paid Claude Web chat must still exercise the verbatim
+1.2.1 acceptance in paid Claude Web chat must still exercise the verbatim
 multi-subject plan status, automatic plan resume, bundled connector, an
 explicit switch between two planned subjects, OAuth, intended SkillPilot
 learning flow and both interactive MCP Apps. The current SkillPilot handoff
@@ -166,7 +166,7 @@ governed by Anthropic.
 
 Historical direct-install evidence demonstrates the Web surface and a native
 Android use on Claude Pro for an earlier package, but it does not validate
-1.2.0 or settle whether Anthropic's official plugin distribution serves either
+1.2.1 or settle whether Anthropic's official plugin distribution serves either
 surface. Public-listing reach is verified after publication against the exact
 candidate.
 

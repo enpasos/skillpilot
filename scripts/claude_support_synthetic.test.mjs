@@ -16,7 +16,12 @@ const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const recordedRoot = resolve(repositoryRoot, "backend/src/main/resources/claude-plugin-publication");
 
 const candidate = {
+  version: "1.2.1",
+  sha256: "f98e76f6e195b5222711a27016e5a211aec543ff2a5f2755bfe5ddacad55142b",
+};
+const published = {
   version: "1.2.0",
+  bytes: 51740,
   sha256: "01dda76db9e6fa64a1e95154208321febb6869ef5c86d9a1a94721ee33a64f2f",
 };
 const currentConnectorOrigin = "https://mcp-claude.skillpilot.com";
@@ -29,12 +34,11 @@ test("synthetic strictly verifies recorded and generated publications during rol
   const generatedRoot = join(temporaryRoot, "claude-plugin-publication");
   generateClaudePluginPublication({ repositoryRoot, publicationRoot: generatedRoot });
   const generatedIndex = JSON.parse(readFileSync(join(generatedRoot, "index.json"), "utf8"));
-  assert.equal(generatedIndex.preparedAt, "2026-12-04T00:00:00.000Z");
+  assert.equal(generatedIndex.preparedAt, "2026-12-05T00:00:00.000Z");
   assert.equal(generatedIndex.plugins[0].id, "skillpilot-coach");
-  assert.equal(generatedIndex.plugins[0].version, "1.2.0");
-  assert.equal(generatedIndex.plugins[0].bytes, 51740);
-  assert.equal(generatedIndex.plugins[0].sha256,
-    "01dda76db9e6fa64a1e95154208321febb6869ef5c86d9a1a94721ee33a64f2f");
+  assert.equal(generatedIndex.plugins[0].version, candidate.version);
+  assert.equal(generatedIndex.plugins[0].bytes, 144770);
+  assert.equal(generatedIndex.plugins[0].sha256, candidate.sha256);
 
   for (const [label, publicationRoot] of [["recorded publication before rollout", recordedRoot],
     ["deterministic build publication after rollout", generatedRoot]]) {
@@ -83,19 +87,16 @@ test("synthetic strictly verifies recorded and generated publications during rol
   assert.deepEqual(readFileSync(join(recordedRoot, "index.json")), recordedIndex);
 });
 
-test("synthetic verifies published 1.1.16 at its own connector while 1.2.0 is only prepared", async () => {
+test("synthetic verifies published 1.2.0 at the one endpoint while 1.2.1 is only prepared", async () => {
   const fixture = historicalPublicationFixture();
   const result = await verifyClaudeSupportSynthetic({ fetchImpl: fixture.fetchImpl });
-  assert.deepEqual(result.candidate, {
-    version: "1.1.16",
-    sha256: "94e870d362e2e4c003b323a56c15d19e08a7b3aa13b316cd628279ac98d47779",
-  });
+  assert.deepEqual(result.candidate, { version: published.version, sha256: published.sha256 });
   assert.equal(result.outcome, "pass");
   assert.ok(fixture.requested.some(({ url }) => url.endsWith(fixture.plugin.downloadUrl)));
-  assert.equal(fixture.requested.some(({ url }) => url.includes("/1.2.0/")), false);
+  assert.equal(fixture.requested.some(({ url }) => url.includes(`/${candidate.version}/`)), false);
   assert.ok(fixture.requested.every(({ method }) => method === "GET"));
-  assert.ok(fixture.requested.some(({ url }) => url === `${earlierConnectorOrigin}/mcp`));
-  assert.equal(fixture.requested.some(({ url }) => url.startsWith(currentConnectorOrigin)), false);
+  assert.ok(fixture.requested.some(({ url }) => url === `${currentConnectorOrigin}/mcp`));
+  assert.equal(fixture.requested.some(({ url }) => url.startsWith(earlierConnectorOrigin)), false);
 });
 
 test("a website and a connector of different states never pass together", async (t) => {
@@ -104,13 +105,14 @@ test("a website and a connector of different states never pass together", async 
   const generatedRoot = join(temporaryRoot, "claude-plugin-publication");
   generateClaudePluginPublication({ repositoryRoot, publicationRoot: generatedRoot });
 
-  // The website still hands out 1.1.16 although the server answers at the one endpoint only.
-  const staleWebsite = historicalPublicationFixture({ connectorOrigin: currentConnectorOrigin });
+  // The website still hands out 1.1.16 although the server answers at the one endpoint only:
+  // since 1.2.0 is the published fallback, 1.1.16 is no supported publication any more.
+  const staleWebsite = earlierNamePublicationFixture({ connectorOrigin: currentConnectorOrigin });
   await assert.rejects(verifyClaudeSupportSynthetic({ fetchImpl: staleWebsite.fetchImpl }),
-    /public-connector-privacy-page failed: expected HTTP 200, received HTTP 404/u);
+    /public-plugin-publication failed/u);
   assert.equal(staleWebsite.requested.some(({ url }) => url.startsWith(currentConnectorOrigin)), false);
 
-  // The website hands out 1.2.0 although the server still answers at the earlier host only.
+  // The website hands out 1.2.1 although the server still answers at the earlier host only.
   const staleConnector = publicationFixture(generatedRoot, { connectorOrigin: earlierConnectorOrigin });
   await assert.rejects(verifyClaudeSupportSynthetic({ fetchImpl: staleConnector.fetchImpl }),
     /public-connector-privacy-page failed: expected HTTP 200, received HTTP 404/u);
@@ -132,7 +134,7 @@ test("published historical fallback rejects changed index metadata and archive b
     const fixture = historicalPublicationFixture({
       mutateIndex(index) {
         if (field === "sha256") index.plugins[0].sha256 = "f".repeat(64);
-        else if (field === "version") index.plugins[0].version = "1.2.0";
+        else if (field === "version") index.plugins[0].version = candidate.version;
         else if (field === "testedSurfaces") index.plugins[0].requirements.testedSurfaces = ["claude-android"];
         else index.preparedAt = "2026-11-18T00:00:00.000Z";
       },
@@ -143,7 +145,7 @@ test("published historical fallback rejects changed index metadata and archive b
   }
   const fixture = historicalPublicationFixture({ corruptArchive: true });
   await assert.rejects(verifyPublicClaudeHistoricalBuildPublication({
-    version: "1.1.16", baseUrl: "https://skillpilot.com", fetchImpl: fixture.fetchImpl,
+    version: published.version, baseUrl: "https://skillpilot.com", fetchImpl: fixture.fetchImpl,
   }), /artifact SHA-256/u);
   await assert.rejects(verifyClaudeSupportSynthetic({ fetchImpl: fixture.fetchImpl }),
     /public-plugin-publication failed/u);
@@ -151,7 +153,7 @@ test("published historical fallback rejects changed index metadata and archive b
 
 test("historical verification cannot adopt an unknown version or an unpublished successor", async () => {
   const requested = [];
-  for (const version of ["1.1.99", "1.2.0"]) {
+  for (const version of ["1.1.99", candidate.version]) {
     await assert.rejects(verifyPublicClaudeHistoricalBuildPublication({
       version, baseUrl: "https://skillpilot.com", fetchImpl: fixtureFetch({ requested }),
     }));
@@ -324,6 +326,26 @@ test("synthetic error output never echoes response bodies or fetch errors", asyn
   );
 });
 
+test("synthetic admits the plugin archive up to its own bound and no further", async (t) => {
+  const temporaryRoot = mkdtempSync(join(tmpdir(), "skillpilot-support-archive-bound-"));
+  t.after(() => rmSync(temporaryRoot, { recursive: true, force: true }));
+  const generatedRoot = join(temporaryRoot, "claude-plugin-publication");
+  generateClaudePluginPublication({ repositoryRoot, publicationRoot: generatedRoot });
+  const fixture = publicationFixture(generatedRoot);
+  assert.ok(fixture.plugin.bytes > 65_536, "the 1.2.1 archive is larger than an ordinary response");
+  const passed = await verifyClaudeSupportSynthetic({ fetchImpl: fixture.fetchImpl });
+  assert.equal(passed.candidate.version, candidate.version);
+  await assert.rejects(verifyClaudeSupportSynthetic({
+    fetchImpl: publicationFixture(generatedRoot).fetchImpl,
+    maximumPluginArchiveBytes: fixture.plugin.bytes - 1,
+  }), /public-plugin-publication failed: .*response exceeds the configured byte limit/u);
+  for (const maximumPluginArchiveBytes of [65_535, 1_048_577, 1.5]) {
+    await assert.rejects(verifyClaudeSupportSynthetic({
+      fetchImpl: fixture.fetchImpl, maximumPluginArchiveBytes,
+    }), /maximumPluginArchiveBytes must be an integer/u);
+  }
+});
+
 test("synthetic bounds public response bodies", async () => {
   await assert.rejects(
     verifyClaudeSupportSynthetic({
@@ -414,8 +436,24 @@ test("synthetic timeout remains active while reading a response body", async () 
 });
 
 function historicalPublicationFixture(options = {}) {
-  // Reproduce the previously deployed index from the retained catalog metadata;
+  // Reproduce the index production serves for 1.2.0 from the retained catalog metadata;
   // these version/hash/date values are fixed test evidence, never remote input.
+  const index = JSON.parse(readFileSync(join(recordedRoot, "index.json"), "utf8"));
+  index.preparedAt = "2026-12-04T00:00:00.000Z";
+  Object.assign(index.plugins[0], {
+    id: "skillpilot-coach", name: "SkillPilot Coach",
+    version: published.version, bytes: published.bytes, sha256: published.sha256,
+    filename: `skillpilot-coach-${published.version}.plugin`,
+    downloadUrl: `/api/public/claude/plugins/skillpilot-coach/${published.version}/sha256-${published.sha256}/skillpilot-coach-${published.version}.plugin`,
+    privacyUrl: `${currentConnectorOrigin}/privacy`,
+  });
+  return publicationFixture(recordedRoot, {
+    ...options, indexBytes: Buffer.from(`${JSON.stringify(index, null, 2)}\n`),
+  });
+}
+
+function earlierNamePublicationFixture(options = {}) {
+  // The last index of the earlier name (1.1.16), kept to prove a mixed deployment is refused.
   const index = JSON.parse(readFileSync(join(recordedRoot, "index.json"), "utf8"));
   index.preparedAt = "2026-11-29T00:00:00.000Z";
   Object.assign(index.plugins[0], {

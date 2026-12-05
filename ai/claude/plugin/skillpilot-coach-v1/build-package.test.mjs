@@ -36,6 +36,7 @@ test("builds a deterministic root-level Claude .plugin archive", () => {
 
     const entries = readStoredZip(firstBytes);
     const expectedPaths = [
+      ".claude-plugin/icon.png",
       ".claude-plugin/plugin.json",
       ".mcp.json",
       "README.md",
@@ -47,6 +48,22 @@ test("builds a deterministic root-level Claude .plugin archive", () => {
       left < right ? -1 : left > right ? 1 : 0);
     assert.deepEqual(entries.map(({ name }) => name), expectedPaths);
     assert.equal(entries[0].name.startsWith("skillpilot-coach"), false);
+    const icon = entries.find(({ name }) => name === ".claude-plugin/icon.png");
+    assert.equal(
+      createHash("sha256").update(icon.content).digest("hex"),
+      "3d46b8a80ef081878bb28bce7915b4d1308a45e75f8771dedcf23aeb2f277052",
+    );
+    assert.equal(icon.content.length, 92843);
+    assert.equal(icon.content.readUInt32BE(16), 512);
+    assert.equal(icon.content.readUInt32BE(20), 512);
+    assert.deepEqual(
+      first.entries.find(({ packagePath }) => packagePath === ".claude-plugin/icon.png"),
+      {
+        packagePath: ".claude-plugin/icon.png",
+        bytes: 92843,
+        sha256: "3d46b8a80ef081878bb28bce7915b4d1308a45e75f8771dedcf23aeb2f277052",
+      },
+    );
 
     for (const entry of entries) {
       assert.equal(entry.flags, 0x0800);
@@ -80,6 +97,33 @@ test("refuses to package a structurally invalid Claude plugin", () => {
         outputPath: resolve(temporaryRoot, "invalid.plugin"),
       }),
       /Unexpected SkillPilot MCP endpoint/u,
+    );
+  } finally {
+    rmSync(temporaryRoot, { recursive: true, force: true });
+  }
+});
+
+test("refuses to package a plugin without the pinned icon", () => {
+  const temporaryRoot = mkdtempSync(resolve(tmpdir(), "skillpilot-claude-plugin-icon-"));
+  try {
+    const sourceRoot = resolve(temporaryRoot, "source");
+    cpSync(packageRoot, sourceRoot, { recursive: true });
+    const iconPath = resolve(sourceRoot, ".claude-plugin/icon.png");
+    writeFileSync(iconPath, Buffer.concat([readFileSync(iconPath), Buffer.from([0])]));
+    assert.throws(
+      () => buildClaudePluginPackage({
+        root: sourceRoot,
+        outputPath: resolve(temporaryRoot, "changed-icon.plugin"),
+      }),
+      /must be the pinned SkillPilot icon/u,
+    );
+    rmSync(iconPath);
+    assert.throws(
+      () => buildClaudePluginPackage({
+        root: sourceRoot,
+        outputPath: resolve(temporaryRoot, "missing-icon.plugin"),
+      }),
+      /Missing or unreadable \.claude-plugin\/icon\.png/u,
     );
   } finally {
     rmSync(temporaryRoot, { recursive: true, force: true });
