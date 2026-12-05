@@ -458,6 +458,79 @@ for (const [sectionId, phase] of [['he-physics-topic-9dd7c596-a751-523c-acba-916
   }
 }
 
+// Q3: the previously authored exercise section keeps all its tasks and its
+// historical section ID under the upper stage, after Q4. The learner rule
+// places each independently; mixed Q3/Q4 tasks close the upper stage, not Q3.
+for (const profile of ['gk', 'lk'] as const) {
+  for (const stem of [profile, `${profile}-g8`, `${profile}-g9`, `sekii-${profile}`]) {
+    const view = read(`curricula/DE/Gymnasium/composition-views/physik/de-he-${stem}.view.json`) as View
+    const projected = projectSourceViewUnitsBoth(physics, view, { graph: catalog, materials })
+    const placement = projected.learner.taskPlacement!
+    const source = 'he-physics-topic-b47a2a23-b56d-5433-9036-075d6bb7c782'
+    const stage = `physics-sekii-${profile}`
+    assert.equal(projected.authored.units.find(unit => unit.id === source)?.parentUnitId, stage, view.viewId)
+    const mixed = [
+      'a94f9b05-ecb1-5a13-8364-44c1c98be8e4',
+      ...(profile === 'lk' ? ['23530be9-66b6-57d7-9ff8-0c55dd5b1295', '2c3f9ee1-fe78-5583-8eb1-fa6369b95905'] : []),
+    ]
+    for (const taskId of mixed) {
+      const place = placement.tasks.get(taskId)!
+      assert.deepEqual([place.rule, place.sectionId, place.unitId], ['closesUnitAbove', source, stage], view.viewId + '/' + taskId)
+    }
+    const own: Record<string, string[]> = {
+      'physics-q3-electromagnetic-light': ['7e2017d0-e76e-559c-bace-d5d7809a241f'],
+      'physics-q3-light-interference': ['caf8fc1e-83d5-5aaf-8863-0f7d4948ace5', '90f8f0dc-d919-54a2-a487-93547706e40e', ...(profile === 'lk' ? ['e1abfda1-f1c4-5b32-a6bd-da605698bf73'] : ['36d5b915-1cb8-5a05-b64a-5f9497a33d1f'])],
+      'physics-q3-optical-applications': [],
+      'he-physics-topic-9fd26b99-b790-5efd-8858-c7e6c20b005e': ['22bdd29e-00d3-5d43-97d6-8b442b8bfc8c'],
+      'physics-q3-bohr-energy-levels': ['d0eb16e9-9a52-5237-baca-ad5a14a4c59b'],
+      'physics-q3-spectra-x-rays': [],
+    }
+    // Q4 changes no task or source collection. Native destinations are
+    // finer children, or the genuine common parent if several are examined.
+    const upperOnly = stem.startsWith('sekii-')
+    const q4Source = upperOnly ? 'physics-b034-assessments' : 'he-physics-topic-85bbad98-2f48-5d64-85c4-ab6cf67f24c2'
+    const nuclear = upperOnly ? 'b034-preserved-rootNodes-0-children-13-children-3' : 'b034-preserved-rootNodes-0-children-11-children-4-children-3'
+    for (const taskId of ['4daef009-6425-526a-8574-4fa75f28f946', '5a5bc118-4420-5bb7-94c3-67837f2ce0dd']) {
+      const place = placement.tasks.get(taskId)!
+      assert.deepEqual([place.rule, place.sectionId, place.unitId], ['moves', q4Source, nuclear], view.viewId + '/' + taskId)
+    }
+    const quanta = placement.tasks.get('b585ff81-6332-5d11-ae63-ee6a9928c00d')!
+    assert.deepEqual([quanta.rule, quanta.sectionId, quanta.unitId], ['moves', q4Source, 'he-physics-topic-ab636b78-6031-5a5b-afa2-9ffefbdd5dda'], view.viewId)
+    const q4Own: Record<string, string[]> = {
+      'physics-q4-double-slit': [],
+      'physics-q4-potential-well': profile === 'lk' ? ['2f8d4250-66c5-54e9-abb8-80735dc408d2'] : [],
+      'physics-q4-uncertainty': [],
+      'physics-q4-quantum-worldview': [],
+      'physics-q4-radioactive-decay': [],
+      [upperOnly ? 'physics-b034-nuclear' : 'physics-b034-nuclear-sekii']: [],
+      'physics-q4-relativity-postulates': [],
+      'physics-q4-lorentz-energy': [],
+      'physics-q4-solar-system': ['b34f3e03-bbe7-5ede-941c-3f26c9b07bb8', '14cc61c4-4909-5671-b1ee-930a02cb9f51'],
+      'physics-q4-cosmology': ['2874902d-eccd-513e-ab60-98892497911d', 'c518e9dc-8514-5fde-9811-19caa85cfb1a', 'c77d28e5-a03e-5518-8c3a-55e9e9a2cea3', 'b3b365f4-4988-57d5-97cd-5d8446483ef7', '50521f0d-71b1-51cf-b30d-650e3abf3036'],
+      'physics-b034-stars': [],
+      'physics-q4-sky-observation': [],
+      'physics-q4-stellar-spectra': ['71af215d-c6d5-59ce-a3f6-4a2e60f1216d'],
+      'physics-q4-stars-and-gravity': ['04832ee1-648a-5421-a01d-0a15c3536c5f'],
+      'physics-q4-galaxies-and-exoplanets': ['f61c424e-f091-5f9d-9d58-c1bd29733fc8'],
+    }
+    for (const [unitId, expectedTasks] of Object.entries(q4Own)) {
+      const actual = [...placement.tasks].filter(([, place]) => place.unitId === unitId).map(([taskId]) => taskId).sort()
+      assert.deepEqual(actual, [...expectedTasks].sort(), view.viewId + '/' + unitId)
+      for (const taskId of expectedTasks) {
+        const place = placement.tasks.get(taskId)!
+        assert.equal(place.rule, 'moves', taskId)
+        assert.equal(place.sectionId, q4Source, taskId)
+        assert(projected.learner.units.some(unit => unit.id === unitId && unit.ownGoalIds.includes(taskId)), taskId)
+      }
+    }
+    for (const [unitId, expectedTasks] of Object.entries(own)) {
+      const actual = [...placement.tasks].filter(([, place]) => place.unitId === unitId).map(([taskId]) => taskId).sort()
+      assert.deepEqual(actual, [...expectedTasks].sort(), view.viewId + '/' + unitId)
+      assert(projected.learner.units.some(unit => unit.id === unitId && expectedTasks.every(task => unit.ownGoalIds.includes(task))), unitId)
+    }
+  }
+}
+
 // The Cockpit's sorted tree of the real view: in every unit that takes moved tasks they come last, in their authored order.
 {
   const { placed, shown } = learnerTree(physicsView, physics, materials)

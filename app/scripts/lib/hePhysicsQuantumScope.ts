@@ -26,15 +26,19 @@ export function stripHeQuantumOverridesFromClonedView(view: { scope?: { jurisdic
         && child.projectionRole === 'prerequisiteOnly'
         && ids.has(child.goalId ?? '')
       ))
-      // The opened canonical atom-model field retains its two base references
-      // explicitly. Strip their HE-only exclusion on this template clone too;
-      // removing just the old phase-level overrides no longer restores them.
-      for (const field of node.children) {
-        if (field.kind !== 'structure' || field.id !== 'he-physics-topic-dd5a8efd-5d11-5388-aa2a-5147dec4348f') continue
-        for (const child of field.children ?? []) {
-          if (child.kind === 'canonicalSubtree' && child.projectionRole === 'prerequisiteOnly' && ids.has(child.goalId ?? '')) {
+      // Restore only the canonical references inside the atom-model field, including its teaching units.
+      const restoreFieldTargets = (children: ViewNode[]) => {
+        for (const child of children) {
+          if (child.kind === 'structure') {
+            restoreFieldTargets(child.children ?? [])
+          } else if (child.kind === 'canonicalSubtree' && child.projectionRole === 'prerequisiteOnly' && ids.has(child.goalId ?? '')) {
             delete child.projectionRole
           }
+        }
+      }
+      for (const field of node.children) {
+        if (field.kind === 'structure' && field.id === 'he-physics-topic-dd5a8efd-5d11-5388-aa2a-5147dec4348f') {
+          restoreFieldTargets(field.children ?? [])
         }
       }
     }

@@ -63,7 +63,11 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
             "1a037489-3c95-540b-8cae-0acd360358ee",
             "fdcd5faf-f9bf-4fa9-87f4-4e22d8d3387c",
             "af1094c1-511a-5aae-9e0a-3e9196a82d9a",
+            "eb1ea150-ec6c-5000-bce3-f46c820dccf8",
+            "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+            "e5c33afc-a233-50ff-a17f-63c085dfb89c",
         }
+        induction_lk_only = "d18d4190-ddc1-5181-b1b6-e79947b737c2"
         power = "b92827a7-5d62-5fdb-a6f5-ac44461f4a7b"
         for path in sorted(generator.DIRECTORY.glob("de-he-*.view.json")):
             view = json.loads(path.read_text())
@@ -77,6 +81,8 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
                 self.assertEqual(section["id"], "physics-q2-induction-foundations")
                 roles = generator.role_atoms({"rootNodes": [section]})
                 self.assertEqual(roles["target"], induction)
+                expected_seeds = induction - ({induction_lk_only} if view["scope"]["courseProfile"] == "GK" else set())
+                self.assertEqual(generator.course_seeds(roles["target"], generator.GOALS, view["scope"]), expected_seeds)
                 q1 = generator.role_atoms({"rootNodes": [find(view, "physics-q1")]})
                 self.assertTrue(induction.isdisjoint(q1["target"]))
                 if stage == "SekII":
@@ -429,6 +435,300 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Cyclic E-phase planning order"):
                 generator.ephase_child_order(phase, lambda node: atoms[node["id"]])
 
+    def test_q3_groups_keep_named_members_and_move_five_goals_to_their_reviewed_phase(self):
+        # Raw authored references include LK-only goals even in GK; the
+        # native course filter, not editing scope, determines their seeds.
+        groups = (
+            ('physics-q3-electromagnetic-light', 'Licht als elektromagnetische Welle', (
+                "4a7cbe83-b694-57d3-85ce-1eeca418daaf",
+                "5da7d4d0-878e-44fd-b398-1b1de8b636a4",
+                "5b90066f-b5b3-4e82-8d31-7b95ff0a0451",
+                "8ad305d2-bde0-4223-9477-517b2943148b",
+                "549269d3-1aef-5c55-9640-ee2a8e2ee9a1",
+                "58fc7852-722c-5a67-be6a-bfd1be0b527e",
+            )),
+            ('physics-q3-light-interference', 'Interferenz und Beugung von Licht', (
+                "c71315c1-f329-4289-a145-d99819da7bad",
+                "2c6af966-7703-4176-a117-5ddb8295bedf",
+                "6270e558-d657-5363-a6b2-e49a032a453b",
+                "f6a3a602-1e45-5018-b0ff-3d49933cf634",
+                "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+                "4c919da9-157a-5a14-a725-f7343975c9ab",
+                "91683676-01cf-5003-80fa-a04d043b4e61",
+            )),
+            ('physics-q3-optical-applications', 'Vertiefungen zur Optik', (
+                "91f1838c-80fc-55f5-ac30-e7d1498fccee",
+                "122e83ac-c9cf-50c1-8a73-a1e3db347f21",
+                "31ed4e95-3ed4-4cfb-9b11-9f3c1341f2d4",
+                "c2b6acd8-b298-4e4e-aa7a-553a8a65f913",
+                "709e688c-eb07-5f83-a506-82c9bfe0d89f",
+                "0693f68f-1bd4-50a9-ba2b-af95b1c949ee",
+                "3d3e5917-d367-535d-a6ad-b9d87259e6ce",
+            )),
+            ('he-physics-topic-9fd26b99-b790-5efd-8858-c7e6c20b005e', 'Welle-Teilchen-Dualismus', (
+                "d2860d7f-32ff-5d74-b2f8-b7bfc8d75aec",
+                "cb0e05ff-e47d-55e7-bd5b-f8d78f2cb91f",
+                "28f6a324-5f5e-5771-91d2-c007f6c275aa",
+                "5476480f-7ff2-529f-aade-968198c782a9",
+                "dfa53498-34f5-5326-9d94-87e7b528caf3",
+                "2aa2ef4b-8204-59b9-ad53-71c994cd6180",
+                "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6",
+                "e296aba6-f407-5944-a2bd-e5296e4c9f06",
+            )),
+            ('physics-q3-bohr-energy-levels', "Bohr'sches Atommodell und Energieniveaus", (
+                "ce89fa04-bbd8-53b2-be01-812e3b3044ed",
+                "d7244ce4-5409-58d1-a1b4-bfae35f391e1",
+                "cf340ce4-8d91-5d22-a1d9-53bf408abdb3",
+                "bacae732-2016-5a83-bc61-d0f94ed5a0e4",
+                "904670af-8e4c-543e-bc9b-e6248d87a10d",
+                "badb0ef3-233d-560e-bc2a-9df99f09fe7d",
+            )),
+            ('physics-q3-spectra-x-rays', 'Spektren und Röntgenstrahlung', (
+                "974a2d1c-2225-519d-965f-7744fe8aafd5",
+                "ea2d5085-4ec1-5e33-87e0-15edcad635bf",
+                "7e9e814c-fe12-42a9-8d80-e09e7fb52964",
+                "48e77690-17f7-5ebe-a8f7-87b2ee9820da",
+                "81c0d811-e6de-5489-8415-3b257c734a2e",
+                "c14857d3-634f-4a59-9a3f-8d0638fc5784",
+            )),
+        )
+        moves = (
+            ("b1f00a6d-1a03-496c-b1bd-c1f2259f59a8", "he-physics-topic-ab636b78-6031-5a5b-afa2-9ffefbdd5dda", "physics-q4"),
+            ("8ea46612-7f0d-4ef4-a732-9428e640ae92", "he-physics-topic-ab636b78-6031-5a5b-afa2-9ffefbdd5dda", "physics-q4"),
+            ("0172ca41-cc42-51d6-94ad-f0f4680059e4", "he-physics-topic-2f4190c6-7803-5f9e-b5cd-864970aa5bec", "physics-q4"),
+            ("c5413852-abae-566b-b435-f9939209ca63", "he-physics-topic-ab636b78-6031-5a5b-afa2-9ffefbdd5dda", "physics-q4"),
+            ("e296aba6-f407-5944-a2bd-e5296e4c9f06", "he-physics-topic-9fd26b99-b790-5efd-8858-c7e6c20b005e", "physics-q3"),
+        )
+        views = list(self.views.values()) + [view for _, view, _ in generator.duration_outputs()]
+        named_goals = {goal for _, _, members in groups for goal in members} | {goal for goal, _, _ in moves}
+        seen = set()
+        for view in views:
+            if view["scope"]["stage"] == "SekI":
+                continue
+            with self.subTest(view=view["viewId"]):
+                seen.add(view["viewId"])
+                q3 = find(view, "physics-q3")
+                optics_ids = {"b034-preserved-rootNodes-0-children-12-children-0",
+                              "b034-preserved-rootNodes-0-children-11-children-3-children-0"}
+                optics = [node for node in q3["children"] if node.get("id") in optics_ids]
+                self.assertEqual(len(optics), 1)
+                atom = find({"rootNodes": [q3]}, "he-physics-topic-dd5a8efd-5d11-5388-aa2a-5147dec4348f")
+                for index, (identifier, label, goals) in enumerate(groups):
+                    parent = optics[0] if index < 3 else atom if index >= 4 else q3
+                    matches = [node for node in parent["children"] if node.get("id") == identifier]
+                    self.assertEqual(len(matches), 1, identifier)
+                    group = matches[0]
+                    self.assertEqual(group["label"], label)
+                    references = {node["goalId"] for node in generator.walk(group["children"]) if node.get("goalId")}
+                    self.assertEqual(references & named_goals, set(goals), identifier)
+                exercise_id = "he-physics-topic-b47a2a23-b56d-5433-9036-075d6bb7c782"
+                upper = find(view, "physics-sekii-" + view["scope"]["courseProfile"].lower())
+                child_ids = [child.get("id") for child in upper["children"]]
+                self.assertEqual(child_ids.count(exercise_id), 1)
+                self.assertLess(child_ids.index("physics-q4"), child_ids.index(exercise_id))
+                self.assertLess(child_ids.index(exercise_id), child_ids.index("physics-he-abitur"))
+                exercise = find({"rootNodes": [upper]}, exercise_id)
+                self.assertEqual(exercise["label"], "Übungen Q3 und Q4")
+                original_tasks = (
+                    "7e2017d0-e76e-559c-bace-d5d7809a241f",
+                    "36d5b915-1cb8-5a05-b64a-5f9497a33d1f",
+                    "22bdd29e-00d3-5d43-97d6-8b442b8bfc8c",
+                    "2c3f9ee1-fe78-5583-8eb1-fa6369b95905",
+                    "d0eb16e9-9a52-5237-baca-ad5a14a4c59b",
+                    "23530be9-66b6-57d7-9ff8-0c55dd5b1295",
+                    "a94f9b05-ecb1-5a13-8364-44c1c98be8e4",
+                    "caf8fc1e-83d5-5aaf-8863-0f7d4948ace5",
+                    "45b3a745-16ec-57b0-8f54-dd36292f4958",
+                    "90f8f0dc-d919-54a2-a487-93547706e40e",
+                    "e1abfda1-f1c4-5b32-a6bd-da605698bf73",
+                )
+                self.assertEqual(tuple(child["goalId"] for child in exercise["children"]
+                                       if child.get("projectionRole") != "prerequisiteOnly"), original_tasks)
+                support_goal = ("bacae732-2016-5a83-bc61-d0f94ed5a0e4" if view["scope"]["courseProfile"] == "GK"
+                                else "c64820e1-c0ee-4342-9225-f981650f0c52")
+                support = [child for child in exercise["children"] if child.get("projectionRole") == "prerequisiteOnly"]
+                self.assertEqual(len(support), 1)
+                self.assertEqual(support[0]["goalId"], support_goal)
+                self.assertTrue(support[0]["acquisitionPlacement"])
+                pairs = {(pair["unit"], pair["after"]) for pair in upper["childOrder"]["after"]}
+                self.assertIn("physics-q4", self.order_ancestors(exercise_id, pairs))
+                for goal, destination, phase in moves:
+                    phase_node = find(view, phase)
+                    other_phase = find(view, "physics-q4" if phase == "physics-q3" else "physics-q3")
+                    target = find({"rootNodes": [phase_node]}, destination)
+                    self.assertIn(goal, generator.role_atoms({"rootNodes": [target]})["target"])
+                    self.assertNotIn(goal, generator.role_atoms({"rootNodes": [other_phase]})["target"])
+        self.assertEqual(len(seen), 8)
+
+    def test_q4_groups_keep_reviewed_atoms_and_all_stable_parent_ids(self):
+        # Keep the independently reviewed Q4 group membership and the original
+        # nuclear/star section IDs. LK-only atom references remain authored in
+        # GK; course projection decides whether they become regular seeds.
+        groups = (
+            ('quanta', 'physics-q4-double-slit', 'Quantenobjekte am Doppelspalt: Zufall, Interferenz, Komplementarität', (
+                "a359c859-eee0-40ef-a9d1-88db2e6c55b2",
+                "4245c54f-d609-41bc-9eff-e9ceeff4902f",
+                "5c57dbc7-d258-4aad-a84c-e773f3c493ae",
+                "1a1c09f0-96b7-4c33-a623-0e8101537876",
+                "c5413852-abae-566b-b435-f9939209ca63",
+                "6031bed0-9baa-4f45-b2a5-57ffb00d39cc",
+            )),
+            ('quanta', 'physics-q4-potential-well', 'Atommodell im Potenzialtopf', (
+                "b1f00a6d-1a03-496c-b1bd-c1f2259f59a8",
+                "8ea46612-7f0d-4ef4-a732-9428e640ae92",
+                "51bc5513-6879-548f-b19a-9746b667f1a3",
+                "ef6d5067-96b0-5388-87dd-5ac4e6a3e313",
+                "d05a146f-7fcd-56ae-b9b9-b54203328579",
+                "f2538793-8b0a-5c3b-b216-5d329a4e87bd",
+                "d5bff282-741f-4cc5-9622-b77584fdcc5a",
+                "43adaa0b-1f37-5d55-a496-6900555274a1",
+            )),
+            ('quanta', 'physics-q4-uncertainty', 'Unbestimmtheit und Messung', (
+                "f6e5929f-d52a-42a4-a5d2-ff498ee7083f",
+                "9e881b3b-68cd-5f52-819f-c2e33b5ba631",
+                "b05da028-65e4-5cd1-a13c-6c1a95b6dfdf",
+                "8c97c234-a932-5e84-aed5-237b4e2a8336",
+                "aef1e312-6a0c-5323-9202-c22ae84086f2",
+                "52b6722a-b3b2-5d2d-a507-0215532b0422",
+                "48e3d6c2-00bf-5afd-8846-ba3dbd01e96d",
+            )),
+            ('quanta', 'physics-q4-quantum-worldview', 'Quantenphysikalisches Weltbild', (
+                "defe44d2-c3d3-456b-a786-fad2cef13fe8",
+                "727d0946-7019-50ed-8fc6-85db12508733",
+                "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+            )),
+            ('nuclear', 'physics-q4-radioactive-decay', 'Radioaktive Strahlung und Zerfallsgesetze', (
+                "e5c08365-a0d3-592c-ad8e-d2c2c6e2b717",
+                "bb5c5eab-2fc1-5336-b8cf-14d147695487",
+                "a12fddce-0215-58d9-bd91-21be8a960d25",
+                "3b50255a-6b01-578b-8f5c-4383536a3221",
+                "64b30d2e-cbe1-55d8-915a-a050d736b96e",
+                "e6a50c74-c922-508c-aa27-07bac2566955",
+                "b1ad9493-acca-5366-9ecd-4b7bf7edaf4a",
+            )),
+            ('nuclear', 'physics-b034-nuclear', 'Bindungsenergie, Kernreaktionen und Kernmodelle', (
+                "cde9b548-2cf4-59ad-b5d4-a71872afbe56",
+                "50877233-7abf-54df-b347-6d3224678fc9",
+                "7d78da7f-6af5-440a-9d6b-6cab4bee8dd2",
+                "7e719cc2-0866-5267-a252-e7e7ac0d03f1",
+                "5492f0e0-cbae-574e-a853-182616205ed3",
+                "6e7c35e0-7a38-5996-a42e-005038eff0db",
+                "76bcbdcb-3003-5e6a-952e-aa36eb8f97ee",
+            )),
+            ('relativity', 'physics-q4-relativity-postulates', 'Postulate, Zeitdilatation und Längenkontraktion', (
+                "a684bec1-ba59-59d0-98d2-4ca37236f64c",
+                "512f81af-1480-56a8-ae52-af3aa1a6a859",
+                "a08e33db-d821-457b-86dd-870e7648c5f4",
+                "19aef2ed-eb46-55b1-9486-ee83f7520bb6",
+                "0c305cf9-3923-51cf-a9ae-5849edc99c9f",
+                "a9169a74-de19-54a9-a8ac-a2ce43c7342e",
+                "6ebb6182-f221-5f4c-b112-4ac72b104321",
+            )),
+            ('relativity', 'physics-q4-lorentz-energy', 'Lorentztransformation, Masse und Energie', (
+                "57ec031c-9a91-5331-81a7-6ef900f7c63e",
+                "2239cb67-82cb-585f-ab82-e1f2510eb4f7",
+                "79da5c34-86b2-5c10-9726-9de886ccef7d",
+                "bfea7a23-1ce1-4a42-badd-1fc9bf30124a",
+            )),
+            ('astro', 'physics-q4-solar-system', 'Unser Sonnensystem', (
+                "af5dfdbc-5fd6-5c3e-a81b-093cb7c14b93",
+                "37013646-f13a-5faf-954c-940f2fd7502f",
+                "982df2f3-e040-5f4b-b668-0fe05d994b29",
+                "2b700858-bc2e-5ddf-a791-b14d44160480",
+                "7c986fca-1129-5eff-a17e-0a04bb7346ee",
+            )),
+            ('astro', 'physics-q4-cosmology', 'Kosmologie', (
+                "1b060e79-dc2d-5e4e-abb5-42eca39f9cc7",
+                "c52d55c3-b687-586c-b0f9-8ffcd1069424",
+                "db0394ca-297c-5892-b414-525ec186f928",
+                "3d466956-04fb-58d7-9008-ad8090f8706d",
+                "b4772b06-b10c-52dd-841b-a96ffb7c7e28",
+                "6ae54ff9-dc3b-563b-b2ee-09a0f0d00162",
+            )),
+            ('astro', 'physics-b034-stars', 'Sonne und Sterne', (
+                "4c5c7cb1-f238-52c8-b82c-159c6c299c0e",
+                "206fe51d-cc78-5422-b139-32cc97eb1c37",
+                "6f896466-e0ec-5f8d-82ad-2890433c82ba",
+            )),
+            ('astro', 'physics-q4-sky-observation', 'Vertiefung: Himmelsbeobachtung', (
+                "d024aa45-5dbb-51f7-87a6-9ba939858696",
+                "e06dd9c7-8c36-5ca4-880b-57b02d837085",
+                "0b8a4215-e6ed-56c8-88c3-b3a2a99723c7",
+                "6e1cd027-040b-51d9-8764-3cf3daddb5ec",
+                "44766569-6379-5fbc-8976-cd3fc2fd6ec4",
+                "5cf160e5-e0c2-5552-b2cf-0f04871c5e7e",
+                "db6b8de4-21e0-58e8-a347-2ae39f538f92",
+                "826af579-3e51-5ac9-bc2a-208d8a2fc99e",
+            )),
+            ('astro', 'physics-q4-stellar-spectra', 'Vertiefung: Sonne und Sternspektren', (
+                "bebc3738-0be6-52cf-83db-f8b948f7cf7b",
+                "5e9cd796-3887-5457-8a1f-26863ca7eb28",
+                "9851bd02-ca48-5ce4-8e9f-9ec4af1c43b8",
+                "23335a89-f8e6-5c22-8705-d71193aeac96",
+                "4e823349-b60c-5d2a-b96f-d3f23ae50e3a",
+                "f9c025ce-4327-5de7-8288-a3358e14a576",
+                "89124b92-5769-5e13-8a5d-78497936260f",
+                "da3169ae-c72a-5782-ad95-408167a5c6da",
+            )),
+            ('astro', 'physics-q4-stars-and-gravity', 'Vertiefung: Sterne, Doppelsterne und Gravitationswellen', (
+                "9f85de48-1b3f-5afb-8a34-ce94cf7a1b49",
+                "ce037050-f94c-5828-883a-76385c84d1f7",
+                "5c5d6698-c056-5850-8ecd-6dd87fb44549",
+                "2014791b-af68-58d0-838b-fc9701202096",
+                "1b7e800a-1c0d-5faa-886b-7ef2f3b8348c",
+                "09995ab9-86aa-5b02-8a58-62b16a37831d",
+                "ba16948b-5e07-54af-b77b-776e677c6906",
+                "14d99a65-8d58-5647-88ab-02137b96d55b",
+            )),
+            ('astro', 'physics-q4-galaxies-and-exoplanets', 'Vertiefung: Galaxien, Kosmologie und Exoplaneten', (
+                "f3dbcafa-1849-5ee1-8807-81e8d7fed73d",
+                "c53b3f0c-b4fe-5509-8803-a36c2883e5d6",
+                "206a7d3d-9b11-56be-89ff-73898445c4f5",
+                "44f0eefa-2d93-5954-879f-f6c49e5cebc7",
+                "aa0fa5fb-7bfb-5f9f-a606-3f7187cfb745",
+                "e28381b4-50ef-5cac-bfa4-b7c8e03aef82",
+                "e2014db8-c97f-5ce1-82c5-2a42741f4a61",
+                "a5031dfc-6d25-5a04-850a-5c7d8a254c21",
+            )),
+        )
+        views = list(self.views.values()) + [view for _, view, _ in generator.duration_outputs()]
+        named_goals = {goal for _, _, _, goals in groups for goal in goals}
+        seen = set()
+        for view in views:
+            if view["scope"]["stage"] == "SekI":
+                continue
+            with self.subTest(view=view["viewId"]):
+                seen.add(view["viewId"])
+                q4 = find(view, "physics-q4")
+                cross = view["scope"]["stage"] == "CrossStage"
+                parents = {
+                    "quanta": "he-physics-topic-ab636b78-6031-5a5b-afa2-9ffefbdd5dda",
+                    "nuclear": "b034-preserved-rootNodes-0-children-11-children-4-children-3" if cross else "b034-preserved-rootNodes-0-children-13-children-3",
+                    "relativity": "he-physics-topic-157c404a-e14b-598a-9389-6924f8f9262e",
+                    "astro": "b034-preserved-rootNodes-0-children-11-children-4-children-7" if cross else "b034-preserved-rootNodes-0-children-13-children-7",
+                }
+                for field, identifier, label, expected in groups:
+                    if cross and identifier == "physics-b034-nuclear":
+                        identifier = "physics-b034-nuclear-sekii"
+                        # The old lower-stage acquisition of nuclear reactions
+                        # remains exactly in the retained SekI section.
+                        early = "50877233-7abf-54df-b347-6d3224678fc9"
+                        expected = tuple(goal for goal in expected if goal != early)
+                        lower = find(view, "physics-he-g8-topic-9g-3" if view["scope"].get("durationModel") == "G8" else "physics-b034-nuclear-seki")
+                        self.assertIn(early, generator.role_atoms({"rootNodes": [lower]})["target"])
+                    parent = find({"rootNodes": [q4]}, parents[field])
+                    matches = [node for node in parent["children"] if node.get("id") == identifier]
+                    self.assertEqual(len(matches), 1, identifier)
+                    group = matches[0]
+                    self.assertEqual(group["label"], label)
+                    roles = generator.role_atoms({"rootNodes": [group]})
+                    self.assertEqual((roles["target"] | roles["prerequisiteOnly"]) & named_goals, set(expected), identifier)
+                antimatter = "48e3d6c2-00bf-5afd-8846-ba3dbd01e96d"
+                particles = find({"rootNodes": [q4]}, "he-physics-topic-7add799b-2d76-58db-81e5-d54393718f50")
+                self.assertNotIn(antimatter, generator.role_atoms({"rootNodes": [particles]})["target"])
+                self.assertIn(antimatter, generator.role_atoms({"rootNodes": [find(view, parents["quanta"])]})["target"])
+        self.assertEqual(len(seen), 8)
+
     def test_all_he_thematic_parents_are_partial_and_srt_has_no_invented_q4_predecessor(self):
         views = list(self.views.values()) + [view for _, view, _ in generator.duration_outputs()]
         # Q1 editorial progression approved on 4 December: these two
@@ -437,6 +737,26 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
             generator.H1_ELECTRIC_FIELD: ("electrical-source-0895074d-c4af-56ea-88dd-ae0fdae443ed", "physics-q1-coulomb-field"),
             "he-physics-topic-13e882bd-2fc6-59c6-a2a8-32eb1fbf1751": ("physics-q1-magnets-dipoles", "physics-q1-magnetic-particles"),
         }
+        # The three additional didactic progression pairs are Q3-specific.
+        optics_order = {("physics-q3-light-interference", "physics-q3-electromagnetic-light"),
+                        ("physics-q3-optical-applications", "physics-q3-light-interference")}
+        atom_order = {("physics-q3-spectra-x-rays", "physics-q3-bohr-energy-levels")}
+        q3_policy = {
+            "b034-preserved-rootNodes-0-children-12-children-0": optics_order,
+            "b034-preserved-rootNodes-0-children-11-children-3-children-0": optics_order,
+            "he-physics-topic-dd5a8efd-5d11-5388-aa2a-5147dec4348f": atom_order,
+        }
+        seen_q3_views = {"optics": set(), "atom": set()}
+        q4_sequences = {
+            "he-physics-topic-ab636b78-6031-5a5b-afa2-9ffefbdd5dda": ("physics-q4-double-slit", "physics-q4-potential-well", "physics-q4-uncertainty", "physics-q4-quantum-worldview"),
+            "he-physics-topic-157c404a-e14b-598a-9389-6924f8f9262e": ("physics-q4-relativity-postulates", "physics-q4-lorentz-energy"),
+            "b034-preserved-rootNodes-0-children-13-children-3": ("physics-q4-radioactive-decay", "physics-b034-nuclear"),
+            "b034-preserved-rootNodes-0-children-11-children-4-children-3": ("physics-q4-radioactive-decay", "physics-b034-nuclear-sekii"),
+            "b034-preserved-rootNodes-0-children-13-children-7": ("physics-q4-solar-system", "physics-q4-cosmology", "physics-b034-stars", "physics-q4-sky-observation", "physics-q4-stellar-spectra", "physics-q4-stars-and-gravity", "physics-q4-galaxies-and-exoplanets"),
+            "b034-preserved-rootNodes-0-children-11-children-4-children-7": ("physics-q4-solar-system", "physics-q4-cosmology", "physics-b034-stars", "physics-q4-sky-observation", "physics-q4-stellar-spectra", "physics-q4-stars-and-gravity", "physics-q4-galaxies-and-exoplanets"),
+        }
+        seen_q4_views = {key: set() for key in q4_sequences}
+
         expected_q1_views = {view["viewId"] for view in views if view["scope"]["stage"] in ("CrossStage", "SekII")}
         self.assertEqual(len(expected_q1_views), 8)
         seen_q1_views = {parent: set() for parent in q1_policy}
@@ -470,6 +790,19 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
                             self.assertIn(reviewed_pair, pairs)
                             seen_q1_views[parent["id"]].add(view["viewId"])
                             allowed.add(reviewed_pair)
+                        if parent["id"] in q3_policy:
+                            reviewed = q3_policy[parent["id"]]
+                            for unit, previous in reviewed:
+                                self.assertIn(previous, self.order_ancestors(unit, pairs))
+                            seen_q3_views["atom" if reviewed is atom_order else "optics"].add(view["viewId"])
+                            allowed.update(reviewed)
+                        if parent["id"] in q4_sequences:
+                            sequence = q4_sequences[parent["id"]]
+                            reviewed = set(zip(sequence[1:], sequence[:-1]))
+                            for unit, previous in reviewed:
+                                self.assertIn(previous, self.order_ancestors(unit, pairs))
+                            allowed.update(reviewed)
+                            seen_q4_views[parent["id"]].add(view["viewId"])
                         for unit, previous in actual:
                             self.assertIn(previous, self.order_ancestors(unit, pairs))
                         for unit, previous in pairs:
@@ -484,6 +817,15 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
                 self.assertFalse({required for atom in srt_atoms for required in generator.prerequisites(atom)} & other_q4)
         for covered in seen_q1_views.values():
             self.assertEqual(covered, expected_q1_views)
+        self.assertEqual(seen_q3_views, {"optics": expected_q1_views, "atom": expected_q1_views})
+        self.assertEqual(seen_q4_views["he-physics-topic-ab636b78-6031-5a5b-afa2-9ffefbdd5dda"], expected_q1_views)
+        self.assertEqual(seen_q4_views["he-physics-topic-157c404a-e14b-598a-9389-6924f8f9262e"], expected_q1_views)
+        for suffix in ("3", "7"):
+            cross = seen_q4_views["b034-preserved-rootNodes-0-children-11-children-4-children-" + suffix]
+            upper = seen_q4_views["b034-preserved-rootNodes-0-children-13-children-" + suffix]
+            self.assertFalse(cross & upper)
+            self.assertEqual(cross | upper, expected_q1_views)
+
 
 
 class HessenPhysicsDurationViews(unittest.TestCase):
@@ -654,7 +996,9 @@ class HessenPhysicsDurationViews(unittest.TestCase):
             self.assertEqual(stage["label"], "Sekundarstufe II (" + profile.upper() + ")")
             risk = "bb5c5eab-2fc1-5336-b8cf-14d147695487"
             field = find(current, "b034-preserved-rootNodes-0-children-13-children-3")
-            self.assertTrue(any(node.get("goalId") == risk for node in field["children"]))
+            decay = find(current, "physics-q4-radioactive-decay")
+            self.assertIn(decay, field["children"])
+            self.assertTrue(any(node.get("goalId") == risk for node in generator.walk(decay["children"])))
             self.assertFalse(any(node.get("goalId") == risk for node in generator.walk(find(current, "physics-b034-nuclear")["children"])))
             legacy = copy.deepcopy(current)
             root = find(legacy, "physics-root")
@@ -662,9 +1006,9 @@ class HessenPhysicsDurationViews(unittest.TestCase):
             global_support = [node for node in root["children"] if node is not stage]
             legacy["rootNodes"] = [root, *global_support]
             root["label"], root["labelEn"], root["children"] = stage["label"], stage["labelEn"], stage["children"]
-            field = find(legacy, "b034-preserved-rootNodes-0-children-13-children-3")
-            reference = next(node for node in field["children"] if node.get("goalId") == risk)
-            field["children"].remove(reference)
+            decay = find(legacy, "physics-q4-radioactive-decay")
+            reference = next(node for node in decay["children"] if node.get("goalId") == risk)
+            decay["children"].remove(reference)
             find(legacy, "physics-b034-nuclear")["children"].append(reference)
             repaired, _ = generator.generate_complete(legacy)
             self.assertEqual(generator.role_atoms(repaired), generator.role_atoms(legacy))

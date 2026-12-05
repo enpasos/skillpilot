@@ -4471,17 +4471,82 @@ const h2Subtract = (left: string[], right: string[]) => {
 // Q1 changes only the authored place/order of goals in the eight upper-stage
 // HE views. Verify its exact successor and replay it before the H2 checks.
 const q1PlaceReceiptPath = 'curricula/DE/Gymnasium/quality/learning-units/physics-he-q1-child-structures-2026-12-04/reference-place-successor.actual.json'
-const q1PlaceReceipt = readJson<{
+type HessenRelocationReceipt = {
   predecessorPath: string; predecessorSha256: string
   views: Array<{path: string; viewId: string; previousSha256: string; currentSha256: string
     removedExactReferences: H2Ref[]; addedExactReferences: H2Ref[]
     reverseLineHunks: Array<{newStart: number; oldLines: string[]; newLines: string[]}>}>
-}>(q1PlaceReceiptPath)
+}
+const q1PlaceReceipt = readJson<HessenRelocationReceipt>(q1PlaceReceiptPath)
 assert.equal(q1PlaceReceipt.predecessorPath, h2PlaceReceiptPath)
 assert.equal(q1PlaceReceipt.predecessorSha256, sha256(readFileSync(resolve(repoRoot, h2PlaceReceiptPath), 'utf8')))
 const q1ExpectedPaths = h2ExpectedViewPaths.filter(path => path.split('/').at(-1)!.startsWith('de-he-'))
 assert.equal(q1ExpectedPaths.length, 8)
 assert.deepEqual(q1PlaceReceipt.views.map(row => row.path).sort(compareCodePoints), q1ExpectedPaths)
+// Q2's place/structure cut preserves the entire Q1 raw target and support sets.
+// Replay its exact successor before re-reading the historical Q1 and H2 bytes.
+const q2PlaceReceiptPath = 'curricula/DE/Gymnasium/quality/learning-units/physics-he-q2-child-structures-2026-12-04/reference-place-successor.actual.json'
+const q2PlaceReceipt = readJson<HessenRelocationReceipt>(q2PlaceReceiptPath)
+assert.equal(q2PlaceReceipt.predecessorPath, q1PlaceReceiptPath)
+assert.equal(q2PlaceReceipt.predecessorSha256, sha256(readFileSync(resolve(repoRoot, q1PlaceReceiptPath), 'utf8')))
+assert.deepEqual(q2PlaceReceipt.views.map(row => row.path).sort(compareCodePoints), q1ExpectedPaths)
+function replayHessenRelocation(row: HessenRelocationReceipt['views'][number], raw: string, previousSha256: string | undefined) {
+  assert.equal(sha256(raw), row.currentSha256, row.path)
+  assert.equal(row.previousSha256, previousSha256, row.path)
+  const lines = raw.match(/[^\n]*\n|[^\n]+$/gu) ?? []
+  for (const hunk of [...row.reverseLineHunks].reverse()) {
+    assert.deepEqual(lines.slice(hunk.newStart, hunk.newStart + hunk.newLines.length), hunk.newLines, row.path)
+    lines.splice(hunk.newStart, hunk.newLines.length, ...hunk.oldLines)
+  }
+  const priorRaw = lines.join('')
+  assert.equal(sha256(priorRaw), row.previousSha256, row.path)
+  const before = JSON.parse(priorRaw) as {viewId: string; scope: unknown; rootNodes: CompositionViewNode[]}
+  const after = JSON.parse(raw) as typeof before
+  assert.equal(before.viewId, row.viewId)
+  assert.equal(after.viewId, row.viewId)
+  assert.deepEqual(before.scope, after.scope, row.path)
+  const oldKeys = h2ReferencePlaces(before.rootNodes).map(h2RefKey)
+  const newKeys = h2ReferencePlaces(after.rootNodes).map(h2RefKey)
+  assert.deepEqual(h2Subtract(newKeys, oldKeys), row.addedExactReferences.map(h2RefKey).sort(compareCodePoints), row.path)
+  assert.deepEqual(h2Subtract(oldKeys, newKeys), row.removedExactReferences.map(h2RefKey).sort(compareCodePoints), row.path)
+  return {priorRaw, before, after}
+}
+// Replay Q3 before the immutable Q2/Q1/H2 receipts.
+const q3PlaceReceiptPath = 'curricula/DE/Gymnasium/quality/learning-units/physics-he-q3-child-structures-2026-12-04/reference-place-successor.actual.json'
+const q3PlaceReceipt = readJson<HessenRelocationReceipt>(q3PlaceReceiptPath)
+assert.equal(q3PlaceReceipt.predecessorPath, q2PlaceReceiptPath)
+assert.equal(q3PlaceReceipt.predecessorSha256, sha256(readFileSync(resolve(repoRoot, q2PlaceReceiptPath), 'utf8')))
+assert.deepEqual(q3PlaceReceipt.views.map(row => row.path).sort(compareCodePoints), q1ExpectedPaths)
+// Replay Q4 before the immutable Q3/Q2/Q1/H2 receipts.
+const q4PlaceReceiptPath = 'curricula/DE/Gymnasium/quality/learning-units/physics-he-q4-child-structures-2026-12-04/reference-place-successor.actual.json'
+const q4PlaceReceipt = readJson<HessenRelocationReceipt>(q4PlaceReceiptPath)
+assert.equal(q4PlaceReceipt.predecessorPath, q3PlaceReceiptPath)
+assert.equal(q4PlaceReceipt.predecessorSha256, sha256(readFileSync(resolve(repoRoot, q3PlaceReceiptPath), 'utf8')))
+assert.deepEqual(q4PlaceReceipt.views.map(row => row.path).sort(compareCodePoints), q1ExpectedPaths)
+const q4PriorRawByPath = new Map<string, string>()
+for (const row of q4PlaceReceipt.views) {
+  const {priorRaw, before, after} = replayHessenRelocation(row, readFileSync(resolve(repoRoot, row.path), 'utf8'),
+    q3PlaceReceipt.views.find(item => item.path === row.path)?.currentSha256)
+  assert.deepEqual(collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById),
+    collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById), row.path)
+  q4PriorRawByPath.set(row.path, priorRaw)
+}
+const q3PriorRawByPath = new Map<string, string>()
+for (const row of q3PlaceReceipt.views) {
+  const {priorRaw, before, after} = replayHessenRelocation(row, q4PriorRawByPath.get(row.path)!,
+    q2PlaceReceipt.views.find(item => item.path === row.path)?.currentSha256)
+  assert.deepEqual(collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById),
+    collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById), row.path)
+  q3PriorRawByPath.set(row.path, priorRaw)
+}
+const q2PriorRawByPath = new Map<string, string>()
+for (const row of q2PlaceReceipt.views) {
+  const {priorRaw, before, after} = replayHessenRelocation(row, q3PriorRawByPath.get(row.path)!,
+    q1PlaceReceipt.views.find(item => item.path === row.path)?.currentSha256)
+  assert.deepEqual(collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById),
+    collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById), row.path)
+  q2PriorRawByPath.set(row.path, priorRaw)
+}
 const q1PriorRawByPath = new Map<string, string>()
 // Opening a canonical grouping removes only its raw non-atomic target ID,
 // not the targets it contains. Preserve that exact historical delta for W1.
@@ -4496,21 +4561,8 @@ const q1OpenedTargetGroupIds = [
 ]
 const q1OpenedTargetGroupsByView = new Map<string, string[]>()
 for (const row of q1PlaceReceipt.views) {
-  const raw = readFileSync(resolve(repoRoot, row.path), 'utf8')
-  assert.equal(sha256(raw), row.currentSha256, row.path)
-  assert.equal(row.previousSha256, h2PlaceReceipt.views.find(item => item.path === row.path)?.currentSha256, row.path)
-  const lines = raw.match(/[^\n]*\n|[^\n]+$/gu) ?? []
-  for (const hunk of [...row.reverseLineHunks].reverse()) {
-    assert.deepEqual(lines.slice(hunk.newStart, hunk.newStart + hunk.newLines.length), hunk.newLines, row.path)
-    lines.splice(hunk.newStart, hunk.newLines.length, ...hunk.oldLines)
-  }
-  const priorRaw = lines.join('')
-  assert.equal(sha256(priorRaw), row.previousSha256, row.path)
-  const before = JSON.parse(priorRaw) as {viewId: string; scope: unknown; rootNodes: CompositionViewNode[]}
-  const after = JSON.parse(raw) as typeof before
-  assert.equal(before.viewId, row.viewId)
-  assert.equal(after.viewId, row.viewId)
-  assert.deepEqual(before.scope, after.scope, row.path)
+  const {priorRaw, before, after} = replayHessenRelocation(row, q2PriorRawByPath.get(row.path)!,
+    h2PlaceReceipt.views.find(item => item.path === row.path)?.currentSha256)
   const beforeRoles = collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById)
   const afterRoles = collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById)
   const opened = q1OpenedTargetGroupIds.filter(id => beforeRoles.targetGoalIds.has(id))
@@ -4522,10 +4574,6 @@ for (const row of q1PlaceReceipt.views) {
   assert.deepEqual(afterRoles.targetGoalIds, new Set([...beforeRoles.targetGoalIds].filter(id => !opened.includes(id))), row.path)
   assert.deepEqual(afterRoles.prerequisiteOnlyGoalIds, beforeRoles.prerequisiteOnlyGoalIds, row.path)
   q1OpenedTargetGroupsByView.set(row.viewId, opened)
-  const oldKeys = h2ReferencePlaces(before.rootNodes).map(h2RefKey)
-  const newKeys = h2ReferencePlaces(after.rootNodes).map(h2RefKey)
-  assert.deepEqual(h2Subtract(newKeys, oldKeys), row.addedExactReferences.map(h2RefKey).sort(compareCodePoints), row.path)
-  assert.deepEqual(h2Subtract(oldKeys, newKeys), row.removedExactReferences.map(h2RefKey).sort(compareCodePoints), row.path)
   q1PriorRawByPath.set(row.path, priorRaw)
 }
 const h2PriorRawByPath = new Map<string, string>()

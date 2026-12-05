@@ -4357,4 +4357,213 @@ class ClaudeV1CompletionRouteIntegrationTest {
     @SuppressWarnings("unchecked") private Map<String, Object> map(Map<String, Object> parent, String key) {
         assertThat(parent.get(key)).as(key).isInstanceOf(Map.class); return (Map<String, Object>) parent.get(key);
     }
+
+    @ParameterizedTest
+    @CsvSource({"GK,exercises", "LK,exercises", "GK,single", "LK,single", "GK,waves", "LK,waves",
+            "GK,induction", "LK,induction", "GK,currentExercises", "LK,currentExercises", "GK,preparation"})
+    void hessianQ2CutKeepsHistoricalPlanSelections(String course, String topic) throws Exception {
+        String physics = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
+        boolean crossStage = "preparation".equals(topic);
+        selectHessianMotionUnit(crossStage ? "G8" : "G9", crossStage ? "CrossStage" : "SekII", course);
+        com.fasterxml.jackson.databind.JsonNode capture;
+        try (var input = getClass().getResourceAsStream("/fixtures/he-physics-q2-before-cut-20261204.json")) {
+            assertThat(input).isNotNull();
+            capture = mapper.readTree(input).required("cases").required(topic + "-" + course);
+        }
+        var block = replayHistoricalHessianBlock(physics, capture);
+        String target = switch (topic) {
+            case "exercises" -> "82feb329-c3bc-58ba-a5b0-6ccdf226dbeb";
+            case "single" -> "e0932fef-9e1c-5c95-b00c-7589e76d0e83";
+            case "waves" -> "d5772db3-120c-5c37-ab46-2336d02236b0";
+            case "induction" -> "fdcd5faf-f9bf-4fa9-87f4-4e22d8d3387c";
+            case "currentExercises" -> "dbe230d5-31e1-5fca-8e11-2226821952ff";
+            case "preparation" -> "e3bce51c-cfeb-4706-b95e-a22b76e7dd73";
+            default -> throw new IllegalArgumentException(topic);
+        };
+        var current = learners.resolveLearningPlanGoalIds(learnerId, physics, block.focusGoalIds());
+        if ("single".equals(topic)) {
+            assertThat(current).isEmpty();
+        } else if (crossStage) {
+            assertThat(current).containsExactlyElementsOf(block.atomicGoalIds());
+        }
+
+        var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
+        var offered = offerHistoricalHessianGoal(physics, block, target, true, today);
+        // The pre-cut service fell back to E.1 for a retained task whose section had emptied.
+        // The separate 4 December backend repair starts the held task through its own focus.
+        if ("single".equals(topic)) {
+            assertThat(offered).isIn(target, MOTION_OPENING);
+        } else {
+            assertThat(offered).isEqualTo(target);
+        }
+        assertHistoricalHessianResume(offered, today);
+    }
+
+    @ParameterizedTest
+    @CsvSource({
+            "GK,optics", "LK,optics",
+            "GK,crossOptics", "LK,crossOptics",
+            "GK,dualism", "LK,dualism",
+            "GK,atoms", "LK,atoms",
+            "GK,quanta", "LK,quanta",
+            "GK,technology", "LK,technology",
+            "GK,q3AuthoredExercises", "LK,q3AuthoredExercises",
+            "GK,q3Exercises", "LK,q3Exercises",
+            "GK,q4AuthoredExercises", "LK,q4AuthoredExercises",
+            "GK,q4Exercises", "LK,q4Exercises",
+            "GK,crossAuthoredExercises", "LK,crossAuthoredExercises",
+            "GK,crossExercises", "LK,crossExercises",
+            "GK,crossAuthoredMaterials", "LK,crossAuthoredMaterials",
+            "GK,q3", "LK,q3",
+            "GK,q4", "LK,q4"
+    })
+    void hessianQ3CutKeepsHistoricalPlanSelections(String course, String topic) throws Exception {
+        String physics = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
+        boolean crossStage = topic.startsWith("cross");
+        selectHessianMotionUnit(crossStage ? "G8" : "G9", crossStage ? "CrossStage" : "SekII", course);
+        com.fasterxml.jackson.databind.JsonNode capture;
+        try (var input = getClass().getResourceAsStream("/fixtures/he-physics-q3-before-cut-20261204.json")) {
+            assertThat(input).isNotNull();
+            capture = mapper.readTree(input).required("cases").required(topic + "-" + course);
+        }
+        var block = replayHistoricalHessianBlock(physics, capture);
+        String target = capture.required("target").asText();
+        var fresh = learners.resolveLearningPlanGoalIds(learnerId, physics, block.focusGoalIds());
+        if (List.of("atoms", "dualism", "quanta").contains(topic)) {
+            // This target crossed the semester boundary after the original plan was saved.
+            assertThat(fresh).doesNotContain(target);
+        }
+        // Full-semester blocks start with the first due goal. For a smaller block, leave its target for last.
+        boolean semester = "q3".equals(topic) || "q4".equals(topic);
+        var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
+        String offered = offerHistoricalHessianGoal(physics, block, target, !semester, today);
+        if ("crossAuthoredMaterials".equals(topic)) {
+            // Task placement empties the former one-task Q4 section in both G8 courses (PR #373).
+            assertThat(fresh).isEmpty();
+            assertThat(offered).isIn(target, MOTION_OPENING);
+        } else {
+            assertThat(offered).isEqualTo(target);
+        }
+        assertHistoricalHessianResume(offered, today);
+    }
+
+    private LearnerLearningPlanApi.Block replayHistoricalHessianBlock(
+            String physics, com.fasterxml.jackson.databind.JsonNode capture) throws Exception {
+        var block = mapper.treeToValue(capture.required("block"), LearnerLearningPlanApi.Block.class);
+        var captured = List.of(block);
+        var day = block.startDate();
+        // Create the row through the public service. Replay the original block and its capture fingerprint.
+        var rowSeed = "98e42cda-9e5d-5910-b2c0-3e631fd20c78";
+        var seed = new LearnerLearningPlanApi.Block("seed", "learning", rowSeed, "Feldstärke", day, day,
+                null, List.of(rowSeed), List.of(rowSeed), true);
+        learningPlans.upsert(learnerId, physics, new LearnerLearningPlanApi.UpsertRequest(0L, "Physik", List.of(seed)), day);
+        var stored = storedPlans.findByLearner_SkillpilotIdAndLandscapeId(learnerId, physics).orElseThrow();
+        stored.setBlocksJson(mapper.writeValueAsString(captured));
+        stored.setScopeFingerprint(capture.required("scopeFingerprint").asText());
+        storedPlans.saveAndFlush(stored);
+        // Replay the general focus saved with the original section.
+        focus.deleteAll(focus.findByLearner_SkillpilotId(learnerId));
+        focus.flush();
+        focus.saveAndFlush(new PlannedGoal(learnerRepository.findById(learnerId).orElseThrow(),
+                block.focusGoalIds().getFirst()));
+        var original = learningPlans.getPlan(learnerId, physics, day);
+        assertThat(original.stale()).isFalse();
+        assertThat(original.blocks()).isEqualTo(captured);
+
+        learners.importLearner(learnerId, learners.exportLearner(learnerId));
+        var restored = learningPlans.getPlan(learnerId, physics, day);
+        assertThat(restored.stale()).isFalse();
+        assertThat(restored.blocks()).isEqualTo(captured);
+        assertThat(focus.findByLearner_SkillpilotId(learnerId)).extracting(PlannedGoal::getGoalId)
+                .containsExactly(block.focusGoalIds().getFirst());
+        var edited = learningPlans.upsert(learnerId, physics, new LearnerLearningPlanApi.UpsertRequest(
+                restored.revision(), "Physik weiterlernen", restored.blocks()), day);
+        assertThat(edited.stale()).isFalse();
+        assertThat(edited.blocks()).isEqualTo(captured);
+        return block;
+    }
+
+    private String offerHistoricalHessianGoal(String physics, LearnerLearningPlanApi.Block block, String target,
+                                               boolean finishOtherHeldGoals, java.time.LocalDate today) {
+        assertThat(block.atomicGoalIds()).contains(target);
+        var completed = new java.util.LinkedHashSet<String>();
+        if (finishOtherHeldGoals) {
+            completed.addAll(block.atomicGoalIds());
+            completed.remove(target);
+        }
+        var prerequisites = new CompletionProfileCompiler().normalizePrerequisites(
+                learners.getLearningPlanCompletionContext(learnerId).canonicalGoals());
+        completed.addAll(prerequisites.transitivePrerequisites(target));
+        var learner = learnerRepository.findById(learnerId).orElseThrow();
+        masteryRepository.saveAllAndFlush(completed.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
+        learners.setPreferences(learnerId, null, false, true, null, true);
+        assertThat(learners.getUncompactedRichFrontierForFocus(learnerId, List.of(target)))
+                .anySatisfy(goal -> assertThat(goal.id()).isEqualTo(target));
+        var offer = learningPlans.getPlan(learnerId, physics, today);
+        assertThat(offer.canContinue()).isTrue();
+        assertThat(offer.nextEligibleGoal()).isNotNull();
+        return offer.nextEligibleGoal().goalId();
+    }
+
+    private void assertHistoricalHessianResume(String offered, java.time.LocalDate today) {
+        var resumed = learningPlans.resumeExplicitly(learnerId, new LearnerLearningPlanApi.ReconcileRequest(today));
+        assertThat(resumed.activeGoalId()).isEqualTo(offered);
+        assertThat(learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(offered);
+    }
+
+    @ParameterizedTest(name = "{0}, {1}, {2}: {3}")
+    @org.junit.jupiter.params.provider.MethodSource("historicalQ4PlanSelections")
+    void hessianQ4CutKeepsHistoricalPlanSelections(String stage, String duration, String course, String section,
+                                                    com.fasterxml.jackson.databind.JsonNode capture) throws Exception {
+        String physics = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
+        selectHessianMotionUnit(duration, stage, course);
+        var block = replayHistoricalHessianBlock(physics, capture);
+        String target = capture.required("target").asText();
+        var fresh = learners.resolveLearningPlanGoalIds(learnerId, physics, block.focusGoalIds());
+        if (section.equals("learner/physics-b034-nuclear-sekii")) {
+            // The cross-stage predecessor held radiation risk. New selections put that goal in the first child.
+            String radiationRisk = "bb5c5eab-2fc1-5336-b8cf-14d147695487";
+            assertThat(block.atomicGoalIds()).contains(radiationRisk);
+            assertThat(fresh).doesNotContain(radiationRisk);
+        } else if (section.equals("learner/physics-b034-stars")) {
+            // Reusing the star section ID must preserve the one-goal block saved under its previous title.
+            assertThat(block.atomicGoalIds()).containsExactly(target);
+            assertThat(fresh).contains(target);
+        } else if ("CrossStage".equals(stage) && section.equals("authored/physics-b034-assessments")) {
+            assertThat(fresh).isEmpty();
+        }
+        var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
+        boolean semester = section.equals("learner/physics-q4");
+        String offered = offerHistoricalHessianGoal(physics, block, target, !semester, today);
+        if (capture.has("beforeCutFallback")) {
+            // A separately tracked explicit-plan issue also occurred against the uncut historical view.
+            assertThat(capture.required("beforeCutFallback").asText()).isEqualTo(MOTION_OPENING);
+            assertThat(offered).isIn(target, MOTION_OPENING);
+        } else {
+            assertThat(offered).isEqualTo(target);
+        }
+        assertHistoricalHessianResume(offered, today);
+    }
+
+    private static java.util.stream.Stream<org.junit.jupiter.params.provider.Arguments> historicalQ4PlanSelections()
+            throws java.io.IOException {
+        try (var input = ClaudeV1CompletionRouteIntegrationTest.class
+                .getResourceAsStream("/fixtures/he-physics-q4-before-cut-20261204.json")) {
+            assertThat(input).isNotNull();
+            var fixture = new ObjectMapper().readTree(input);
+            var examples = java.util.stream.Stream.<org.junit.jupiter.params.provider.Arguments>builder();
+            for (var scope : fixture.required("scopes")) {
+                for (var entry : scope.required("examples").properties()) {
+                    var capture = (com.fasterxml.jackson.databind.node.ObjectNode) entry.getValue();
+                    var block = (com.fasterxml.jackson.databind.node.ObjectNode) capture.required("block");
+                    String selection = block.required("atomicGoalIds").asText();
+                    block.set("atomicGoalIds", fixture.required("selections").required(selection));
+                    examples.add(org.junit.jupiter.params.provider.Arguments.of(scope.required("stage").asText(),
+                            scope.required("duration").asText(null), scope.required("course").asText(),
+                            entry.getKey(), capture));
+                }
+            }
+            return examples.build();
+        }
+    }
 }
