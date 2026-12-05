@@ -875,6 +875,144 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
                 repaired, _ = generator.generate_complete(mutated)
                 self.assertEqual(repaired, current)
 
+    def test_seki_7_1_7_4_8_2_children_keep_their_references_and_order_from_demand(self):
+        # Decisions of 5 December 2026 on package PS: the Hessian lower-stage sections 7.1, 7.4 and 8.2 (G9) get
+        # child sections after the official numbered items, the catalog clusters stay whole, only target references
+        # move, preparations acquired in a section stay loose before its children, the section labels are unchanged
+        # and the order of the children comes from actual demand only (no reviewed chain). G8 keeps its own sections.
+        sections = {
+            "physics-he-seki-light": ("7.1 Optik 1", ("b378c8b3-5e83-5abf-8243-b0f345037bfc",)),
+            "physics-he-seki-mechanics": ("7.4 Mechanik", (
+                "b77a7e93-22f9-5722-a4cc-f18a149ab030",
+                "da26294f-4316-5bd5-a37a-bd89397b3b8b",
+                "d3c153b9-e09b-5668-8386-73105546a7c1",
+            )),
+            "physics-seki-voltage-circuits-safety-batch-011": ("8.2 Elektrizität 2", ()),
+        }
+        # (section, ID, label, references, references in the lower-stage view where they differ)
+        groups = (
+            ("physics-he-seki-light", "physics-he-seki-light-rays", "Licht, Schatten und Strahlenmodell", (
+                "dd7cdcea-0950-461b-96ac-ce49989fca47",
+                "79cb1695-f985-443a-b93e-27b57ab474b7",
+                "9a9e2085-5ab6-534f-b622-83774d51f36b",
+                "1fede37b-6554-5dd3-93d9-08ed1fd09c91",
+                "1ab5f599-0927-579d-94cc-feecdf3b5603",
+            ), None),
+            ("physics-he-seki-light", "physics-he-seki-light-reflection-refraction", "Reflexion und Brechung", (
+                "cca06d84-28fe-4b80-9bcd-968dda026e0e",
+                "6a4c6042-052b-502b-a39a-0ed8941247ac",
+            ), None),
+            ("physics-he-seki-light", "physics-he-seki-light-lenses-eye", "Linsen, Auge und Sicherheit", (
+                "078ce4d2-3193-4cd0-ae59-4fb8ab16e9e5",
+                "90e1e6cf-4092-41d6-81f7-5206f9d68f84",
+                "71b51afd-c71b-506f-8128-d6de36b509d1",
+            ), None),
+            ("physics-he-seki-mechanics", "physics-he-seki-mechanics-bodies", "Eigenschaften von Körpern: Volumen, Masse, Dichte", (
+                "e41356c1-968b-435a-af25-b663f080ae5a",
+            ), None),
+            ("physics-he-seki-mechanics", "physics-he-seki-mechanics-motion", "Bewegungen beschreiben", (
+                "ae67bcf1-f3ee-50d6-9a12-25a159dff659",
+                "d61ea362-f6c3-5eab-ac30-2d0e265ac0f6",
+                "677a192d-8bbe-57fc-bb7a-1c1ed5fba32b",
+            ), None),
+            ("physics-he-seki-mechanics", "physics-he-seki-mechanics-forces", "Kräfte: Wirkung, Eigenschaften und Reibung", (
+                "5ea765ac-c279-551a-8a94-a07da2381e5b",
+                "9c328f68-41ed-55dd-9e02-34414a6246f2",
+                "10bb8262-fb0f-40cf-94ef-408420ec7cf2",
+                "581c0766-b84b-54cb-b8b6-375310329a41",
+                "722857cf-f327-5740-8151-64eb92195ec8",
+            ), (
+                # The balance of forces on a line and its task lie in E.2 in the cross-stage views.
+                "5ea765ac-c279-551a-8a94-a07da2381e5b",
+                "9c328f68-41ed-55dd-9e02-34414a6246f2",
+                "6ba20688-8cbf-5db1-bda8-346893798d2f",
+                "10bb8262-fb0f-40cf-94ef-408420ec7cf2",
+                "581c0766-b84b-54cb-b8b6-375310329a41",
+                "722857cf-f327-5740-8151-64eb92195ec8",
+                "d513289a-80a3-5e48-95d3-5791736cddba",
+            )),
+            ("physics-seki-voltage-circuits-safety-batch-011", "physics-he-seki-electricity-static", "Statische Elektrizität und Spannung", (
+                "32111497-d5ca-453e-906d-d352f885b126",
+            ), None),
+            ("physics-seki-voltage-circuits-safety-batch-011", "physics-he-seki-electricity-circuits", "Spannung, Stromstärke und Widerstand in Schaltungen", (
+                "53196a71-9dbd-4835-b2f9-ff21b8a8962c",
+                "01bebdfc-5819-4610-a03e-ea5e794fc954",
+                "8a84de16-2fde-58ec-827a-f803e2ce8564",
+                "267170bd-f880-56a7-9719-ffb9751872c5",
+                "8f833b36-4126-52db-b210-79fb0023c7d9",
+                "ec5cac7b-ad31-590c-8ab0-5b3ef24d2bca",
+                "0dd1e39c-8557-5a4e-b467-caae964fff67",
+            ), None),
+            ("physics-seki-voltage-circuits-safety-batch-011", "physics-he-seki-electricity-household", "Umgang mit elektrischen Stromkreisen: Versorgung, Geräte, Sicherheit", (
+                "b92827a7-5d62-5fdb-a6f5-ac44461f4a7b",
+                "50431e92-eec9-54d6-b437-ea7a51b6f474",
+                "1911920e-b099-4310-82f2-b47f51a78b33",
+            ), None),
+        )
+        # Every pair has a direct demand between the two children; no pair without one.
+        demand = {
+            "physics-he-seki-light": {("physics-he-seki-light-reflection-refraction", "physics-he-seki-light-rays"),
+                                      ("physics-he-seki-light-lenses-eye", "physics-he-seki-light-rays")},
+            "physics-he-seki-mechanics": {("physics-he-seki-mechanics-forces", "physics-he-seki-mechanics-motion")},
+            "physics-seki-voltage-circuits-safety-batch-011": {
+                ("physics-he-seki-electricity-circuits", "physics-he-seki-electricity-static"),
+                ("physics-he-seki-electricity-household", "physics-he-seki-electricity-circuits")},
+        }
+        child_ids = {group[1] for group in groups}
+        views = list(self.views.values()) + [view for _, view, _ in generator.duration_outputs()]
+        seen = set()
+        for view in views:
+            identifiers = {node.get("id") for node in generator.walk(view["rootNodes"])}
+            if "physics-he-seki-light" not in identifiers:
+                self.assertFalse(child_ids & identifiers, view["viewId"])
+                continue
+            lower_stage = view["scope"]["stage"] == "SekI"
+            with self.subTest(view=view["viewId"]):
+                seen.add(view["viewId"])
+                for identifier, (label, preparations) in sections.items():
+                    section = find(view, identifier)
+                    self.assertEqual(section["label"], label)
+                    expected = [group for group in groups if group[0] == identifier]
+                    children = [node for node in section["children"] if node["kind"] == "structure"]
+                    self.assertEqual([node["id"] for node in children], [group[1] for group in expected])
+                    first = section["children"].index(children[0])
+                    loose = section["children"][:first]
+                    self.assertEqual(section["children"][first:], children, "nothing loose after the children")
+                    self.assertEqual(tuple(node["goalId"] for node in loose), preparations)
+                    for node in loose:
+                        self.assertEqual(node["projectionRole"], "prerequisiteOnly")
+                        self.assertTrue(node.get("acquisitionPlacement"))
+                    for (_, key, name, references, lower), child in zip(expected, children):
+                        self.assertEqual(child["label"], name)
+                        self.assertNotIn("labelEn", child)
+                        wanted = lower if lower_stage and lower is not None else references
+                        self.assertEqual(tuple(node["goalId"] for node in child["children"]), wanted, key)
+                        for node in child["children"]:
+                            self.assertEqual(node.get("projectionRole", "target"), "target", key)
+                            self.assertFalse(node.get("acquisitionPlacement"), key)
+                    pairs = {(pair["unit"], pair["after"]) for pair in section["childOrder"]["after"]}
+                    self.assertEqual(pairs, demand[identifier])
+                if not lower_stage:
+                    e2 = find(view, generator.E2_TOPIC)
+                    held = {node.get("goalId") for node in generator.walk(e2["children"])}
+                    self.assertTrue({"6ba20688-8cbf-5db1-bda8-346893798d2f", "d513289a-80a3-5e48-95d3-5791736cddba"} <= held)
+        self.assertEqual(seen, {"de-he-gym-physics-gk", "de-he-gym-physics-lk", "de-he-gym-physics-gk-g9",
+                                "de-he-gym-physics-lk-g9", "de-he-gym-seki-physics-g9"})
+
+    def test_seki_cut_restores_a_moved_reference(self):
+        for name, current in self.views.items():
+            if current["scope"]["stage"] != "CrossStage":
+                continue
+            with self.subTest(view=name):
+                mutated = copy.deepcopy(current)
+                section = find(mutated, "physics-he-seki-mechanics")
+                child = find(mutated, "physics-he-seki-mechanics-forces")
+                moved = child["children"].pop(0)
+                section["children"].append(moved)
+                section["childOrder"]["after"] = []
+                repaired, _ = generator.generate_complete(mutated)
+                self.assertEqual(repaired, current)
+
     def test_all_he_thematic_parents_are_partial_and_srt_has_no_invented_q4_predecessor(self):
         views = list(self.views.values()) + [view for _, view, _ in generator.duration_outputs()]
         # Q1 editorial progression approved on 4 December: these two

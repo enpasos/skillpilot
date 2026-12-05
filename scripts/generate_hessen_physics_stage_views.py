@@ -1316,6 +1316,7 @@ def author_q4_structure(view):
 
 def q3_generation_input(view):
     """Restore the shared stage generator's input model inside its private working copy."""
+    view = ps_generation_input(view)
     view = q4_generation_input(view)
     topics = q3_topics(view)
     if Q3_LIGHT_GROUPS[0][0] not in topics:
@@ -2073,9 +2074,141 @@ def retain_q2_induction_preparation(view):
     return view
 
 
+# Hessian lower stage (G9), sections 7.1 Optik 1, 7.4 Mechanik and 8.2 Elektrizität 2: child sections after the
+# official numbered items. Only targets move; preparations acquired in a section stay loose at that section, so
+# learning places and the timing of their Mathematics prerequisites are unchanged. A task that examines only goals of
+# one child moves with them; any other task stays at the section. The catalog clusters stay whole. The order of the children comes from actual demand only.
+SEKI_PS_GROUPS = (
+    ("physics-he-seki-light", (
+        ("physics-he-seki-light-rays", "Licht, Schatten und Strahlenmodell", (
+            "dd7cdcea-0950-461b-96ac-ce49989fca47",
+            "79cb1695-f985-443a-b93e-27b57ab474b7",
+            "9a9e2085-5ab6-534f-b622-83774d51f36b",
+            "1fede37b-6554-5dd3-93d9-08ed1fd09c91",
+            "1ab5f599-0927-579d-94cc-feecdf3b5603",
+        )),
+        ("physics-he-seki-light-reflection-refraction", "Reflexion und Brechung", (
+            "cca06d84-28fe-4b80-9bcd-968dda026e0e",
+            "6a4c6042-052b-502b-a39a-0ed8941247ac",
+        )),
+        ("physics-he-seki-light-lenses-eye", "Linsen, Auge und Sicherheit", (
+            "078ce4d2-3193-4cd0-ae59-4fb8ab16e9e5",
+            "90e1e6cf-4092-41d6-81f7-5206f9d68f84",
+            "71b51afd-c71b-506f-8128-d6de36b509d1",
+        )),
+    )),
+    ("physics-he-seki-mechanics", (
+        ("physics-he-seki-mechanics-bodies", "Eigenschaften von Körpern: Volumen, Masse, Dichte", (
+            "e41356c1-968b-435a-af25-b663f080ae5a",
+        )),
+        ("physics-he-seki-mechanics-motion", "Bewegungen beschreiben", (
+            "ae67bcf1-f3ee-50d6-9a12-25a159dff659",
+            "d61ea362-f6c3-5eab-ac30-2d0e265ac0f6",
+            "677a192d-8bbe-57fc-bb7a-1c1ed5fba32b",
+        )),
+        ("physics-he-seki-mechanics-forces", "Kräfte: Wirkung, Eigenschaften und Reibung", (
+            "5ea765ac-c279-551a-8a94-a07da2381e5b",
+            "9c328f68-41ed-55dd-9e02-34414a6246f2",
+            "6ba20688-8cbf-5db1-bda8-346893798d2f",
+            "10bb8262-fb0f-40cf-94ef-408420ec7cf2",
+            "581c0766-b84b-54cb-b8b6-375310329a41",
+            "722857cf-f327-5740-8151-64eb92195ec8",
+        )),
+    )),
+    ("physics-seki-voltage-circuits-safety-batch-011", (
+        ("physics-he-seki-electricity-static", "Statische Elektrizität und Spannung", (
+            "32111497-d5ca-453e-906d-d352f885b126",
+        )),
+        ("physics-he-seki-electricity-circuits", "Spannung, Stromstärke und Widerstand in Schaltungen", (
+            "53196a71-9dbd-4835-b2f9-ff21b8a8962c",
+            "01bebdfc-5819-4610-a03e-ea5e794fc954",
+            "8a84de16-2fde-58ec-827a-f803e2ce8564",
+            "267170bd-f880-56a7-9719-ffb9751872c5",
+            "8f833b36-4126-52db-b210-79fb0023c7d9",
+            "ec5cac7b-ad31-590c-8ab0-5b3ef24d2bca",
+            "0dd1e39c-8557-5a4e-b467-caae964fff67",
+        )),
+        ("physics-he-seki-electricity-household", "Umgang mit elektrischen Stromkreisen: Versorgung, Geräte, Sicherheit", (
+            "b92827a7-5d62-5fdb-a6f5-ac44461f4a7b",
+            "50431e92-eec9-54d6-b437-ea7a51b6f474",
+            "1911920e-b099-4310-82f2-b47f51a78b33",
+        )),
+    )),
+)
+SEKI_PS_CHILD_IDS = {key for _, sections in SEKI_PS_GROUPS for key, _, _ in sections}
+
+
+def ps_generation_input(view):
+    """Restore the flat sections 7.1, 7.4 and 8.2 of the shared compiler's input in its private working copy."""
+    if not any(node.get("id") in SEKI_PS_CHILD_IDS for node in walk(view["rootNodes"])):
+        return view
+    result = copy.deepcopy(view)
+    nodes = {node["id"]: node for node in walk(result["rootNodes"]) if node["kind"] == "structure"}
+    for parent_id, sections in SEKI_PS_GROUPS:
+        parent = nodes.get(parent_id)
+        if parent is None:
+            continue
+        for key, _, _ in sections:
+            child = nodes.get(key)
+            if child is None or not any(node is child for node in parent["children"]):
+                continue
+            index = next(i for i, node in enumerate(parent["children"]) if node is child)
+            parent["children"][index:index + 1] = child["children"]
+        parent.pop("childOrder", None)
+    return result
+
+
+def author_ps_structure(view):
+    """Group the targets of 7.1, 7.4 and 8.2 into their child sections; preparations stay loose at the section."""
+    nodes = {node["id"]: node for node in walk(view["rootNodes"]) if node["kind"] == "structure"}
+    if not any(parent_id in nodes for parent_id, _ in SEKI_PS_GROUPS):
+        return view
+    raw = role_atoms(view)["target"]
+    seeds = course_seeds(raw, GOALS, view["scope"])
+    basis = seeds | {required for seed in seeds for required in prerequisites(seed)}
+    def atoms(node):
+        return learning_atoms(node, raw & basis, basis)
+    for parent_id, sections in SEKI_PS_GROUPS:
+        parent = nodes.get(parent_id)
+        if parent is None:
+            continue
+        if any(node.get("id") in SEKI_PS_CHILD_IDS for node in parent["children"]):
+            raise ValueError(f"{view['viewId']}: {parent_id} is already cut")
+        children = parent["children"]
+        wanted = {r for _, _, refs in sections for r in refs}
+        references = {}
+        for node in list(children):
+            goal = node.get("goalId")
+            if goal in wanted and node.get("projectionRole", "target") == "target" and not node.get("acquisitionPlacement"):
+                if goal in references:
+                    raise ValueError(f"{view['viewId']}: repeated PS target {goal} in {parent_id}")
+                references[goal] = node
+                children.remove(node)
+        ordered = [structure(key, label, [references[r] for r in refs if r in references]) for key, label, refs in sections]
+        for task in [node for node in children if node.get("projectionRole", "target") == "target"
+                     and not node.get("acquisitionPlacement") and node["kind"] != "structure"
+                     and GOALS[node["goalId"]].get("examData")]:
+            examined = set(GOALS[task["goalId"]].get("requires", []))
+            home = next((section for section in ordered
+                         if examined & {atom for child in section["children"] for atom in atoms(child)}), None)
+            if home is not None and examined <= {atom for child in home["children"] for atom in atoms(child)}:
+                children.remove(task)
+                home["children"].append(task)
+        leftovers = [node["goalId"] for node in children if node.get("projectionRole", "target") == "target"
+                     and not node.get("acquisitionPlacement") and node["kind"] != "structure"
+                     and not GOALS[node["goalId"]].get("examData") and atoms(node)]
+        if leftovers:
+            raise ValueError(f"{view['viewId']}: PS targets without a child in {parent_id}: {leftovers}")
+        children.extend(section for section in ordered if section["children"])
+        parent["childOrder"], _ = partial_order(
+            [child for child in children if child["kind"] == "structure"], atoms,
+            lambda goal: set(GOALS[goal].get("requires", [])), [])
+    return view
+
+
 def complete_authoring(view):
     """Public final source/role/acquisition/order completion used by main."""
-    return author_q3_structure(order_unit_entries(complete_force_authoring(q3_generation_input(view), GOALS)))
+    return author_ps_structure(author_q3_structure(order_unit_entries(complete_force_authoring(q3_generation_input(view), GOALS))))
 
 
 def generate_complete(view):

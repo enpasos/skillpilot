@@ -25,6 +25,10 @@ H2_PLACEMENTS = QUALITY_LEARNING_UNITS / "physics-he-h2-math-preparation-2026120
 Q1_PLACEMENTS = authoring.ROOT / "curricula/DE/Gymnasium/quality/learning-units/physics-he-q1-child-structures-2026-12-04/reference-place-successor.actual.json"
 Q4_PLACEMENTS = authoring.ROOT / "curricula/DE/Gymnasium/quality/learning-units/physics-he-q4-child-structures-2026-12-04/reference-place-successor.actual.json"
 PE_PLACEMENTS = authoring.ROOT / "curricula/DE/Gymnasium/quality/learning-units/physics-he-e5-e7-child-structures-2026-12-05/reference-place-successor.actual.json"
+PS_PLACEMENTS = authoring.ROOT / "curricula/DE/Gymnasium/quality/learning-units/physics-he-seki-child-structures-2026-12-05/reference-place-successor.actual.json"
+# Package PS changes the two Hessian cross-stage views of each duration and the lower-stage G9 view.
+PS_VIEWS = {f"curricula/DE/Gymnasium/composition-views/physik/de-he-{name}.view.json" for name in ("gk", "lk", "gk-g9", "lk-g9", "seki-g9")}
+HE_SEKI_G9 = "curricula/DE/Gymnasium/composition-views/physik/de-he-seki-g9.view.json"
 Q3_PLACEMENTS = authoring.ROOT / "curricula/DE/Gymnasium/quality/learning-units/physics-he-q3-child-structures-2026-12-04/reference-place-successor.actual.json"
 Q2_PLACEMENTS = authoring.ROOT / "curricula/DE/Gymnasium/quality/learning-units/physics-he-q2-child-structures-2026-12-04/reference-place-successor.actual.json"
 V1_VECTOR_GOALS = {
@@ -65,16 +69,25 @@ def ordered_reference_places(view):
     return list(visit(view["rootNodes"]))
 
 
-def replay_hessen_relocation(receipt_path, predecessor_path, current_bytes):
-    """Exact relocation replay, without relaxing any previous byte pins."""
+def replay_hessen_relocation(receipt_path, predecessor_path, current_bytes, expected=None, untouched=None):
+    """Exact relocation replay, without relaxing any previous byte pins.
+
+    By default a record changes the eight Hessian views of its predecessor. A record with another set names it in
+    `expected`; a view its predecessor did not change is pinned by `untouched` with the bytes an older record bound.
+    Bytes of later records that this record does not replay are passed through to the older records."""
     receipt = json.loads(receipt_path.read_text())
     assert receipt["predecessorPath"] == str(predecessor_path.relative_to(authoring.ROOT))
     assert receipt["predecessorSha256"] == hashlib.sha256(predecessor_path.read_bytes()).hexdigest()
     prior = {row["path"]: row["currentSha256"] for row in json.loads(predecessor_path.read_text())["views"]}
-    expected = {path for path in prior if path.rsplit("/", 1)[-1].startswith("de-he-")}
-    assert len(receipt["views"]) == len(expected) == 8
+    if expected is None:
+        expected = {path for path in prior if path.rsplit("/", 1)[-1].startswith("de-he-")}
+        assert len(expected) == 8
+    for path, digest in (untouched or {}).items():
+        assert path not in prior, path
+        prior[path] = digest
+    assert len(receipt["views"]) == len(expected)
     assert {row["path"] for row in receipt["views"]} == expected
-    reconstructed = {}
+    reconstructed = dict(current_bytes)
     def encode(ref):
         return json.dumps(ref, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
     for row in receipt["views"]:
@@ -101,8 +114,15 @@ def replay_hessen_relocation(receipt_path, predecessor_path, current_bytes):
 
 
 @functools.cache
+def ps_prior_view_bytes():
+    # The lower-stage G9 view was last changed before the Hessian pilot P1 bound its bytes.
+    pilot = {row["path"]: row["currentSourceSha256"] for row in json.loads(HE_P1_PLACEMENTS.read_text())["views"]}
+    return replay_hessen_relocation(PS_PLACEMENTS, PE_PLACEMENTS, {}, PS_VIEWS, {HE_SEKI_G9: pilot[HE_SEKI_G9]})
+
+
+@functools.cache
 def pe_prior_view_bytes():
-    return replay_hessen_relocation(PE_PLACEMENTS, Q4_PLACEMENTS, {})
+    return replay_hessen_relocation(PE_PLACEMENTS, Q4_PLACEMENTS, ps_prior_view_bytes())
 
 
 @functools.cache
@@ -139,7 +159,8 @@ def h2_prior_view_bytes():
     expected = {str(path.relative_to(authoring.ROOT)) for path in authoring.DIRECTORY.glob("*.view.json") if path.name not in unchanged}
     assert len(receipt["views"]) == len(expected) == 84
     assert {row["path"] for row in receipt["views"]} == expected
-    reconstructed = {}
+    # The views H2 did not change keep the bytes the later records restored (the lower-stage G9 view from PS).
+    reconstructed = {path: raw for path, raw in q1_prior_view_bytes().items() if path not in expected}
     marked = unmarked = 0
     def encode(ref):
         return json.dumps(ref, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
@@ -690,7 +711,11 @@ class PhysicsStageAuthoring(unittest.TestCase):
                     self.assertEqual(digest, current["afterOrderedReferencePlacesSha256"])
 
     def test_h2_exact_math_preparation_place_successor(self):
-        self.assertEqual(len(h2_prior_view_bytes()), 84)
+        # 84 views replayed by H2 and the lower-stage G9 view passed through from PS with the bytes P1 bound.
+        self.assertEqual(len(h2_prior_view_bytes()), 85)
+        self.assertEqual(set(ps_prior_view_bytes()), PS_VIEWS)
+        pilot = {row["path"]: row["currentSourceSha256"] for row in json.loads(HE_P1_PLACEMENTS.read_text())["views"]}
+        self.assertEqual(hashlib.sha256(h2_prior_view_bytes()[HE_SEKI_G9]).hexdigest(), pilot[HE_SEKI_G9])
 
     def test_h1_exact_task_place_successor(self):
         receipt = json.loads(H1_PLACEMENTS.read_text())

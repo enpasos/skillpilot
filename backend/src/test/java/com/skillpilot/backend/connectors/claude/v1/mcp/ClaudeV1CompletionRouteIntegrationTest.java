@@ -4572,6 +4572,31 @@ class ClaudeV1CompletionRouteIntegrationTest {
         return historicalSectionPlanSelections("/fixtures/he-physics-e5-e7-before-cut-20261205.json");
     }
 
+    @ParameterizedTest(name = "{0}, {1}, {2}: {3}")
+    @org.junit.jupiter.params.provider.MethodSource("historicalLowerStagePlanSelections")
+    void hessianLowerStageCutKeepsHistoricalPlanSelections(String stage, String duration, String course, String section,
+                                                           com.fasterxml.jackson.databind.JsonNode capture) throws Exception {
+        // Blocks captured before 7.1, 7.4 and 8.2 were cut into child sections (package PS, 5 December 2026): the
+        // lower stage, years 7 and 8, their sections and exercise collections and the catalog clusters inside them.
+        String physics = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
+        learners.chooseLevelCompletion(learnerId, new LevelCompletionActionRequest("leaveProfile", PROFILE, null, null, version()));
+        configurePhysicsTestUnit(duration, stage, course, "DE-HE", "physics-he-seki-light");
+        // The plan row is created with a goal of the learner's scope; a Sek I learner has no upper-stage goal.
+        String rowSeed = stage.equals("SekI") ? "dd7cdcea-0950-461b-96ac-ce49989fca47" : "98e42cda-9e5d-5910-b2c0-3e631fd20c78";
+        var block = replayHistoricalHessianBlock(physics, capture, rowSeed);
+        String target = capture.required("target").asText();
+        var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
+        String offered = offerHistoricalHessianGoal(physics, block, target,
+                HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN, today);
+        assertThat(offered).isEqualTo(target);
+        assertHistoricalHessianResume(offered, today);
+    }
+
+    private static java.util.stream.Stream<org.junit.jupiter.params.provider.Arguments> historicalLowerStagePlanSelections()
+            throws java.io.IOException {
+        return historicalSectionPlanSelections("/fixtures/he-physics-ps-before-cut-20261205.json");
+    }
+
     private static java.util.stream.Stream<org.junit.jupiter.params.provider.Arguments> historicalSectionPlanSelections(
             String fixturePath) throws java.io.IOException {
         try (var input = ClaudeV1CompletionRouteIntegrationTest.class.getResourceAsStream(fixturePath)) {

@@ -559,6 +559,57 @@ for (const profile of ['gk', 'lk'] as const) {
   }
 }
 
+// Package PS (5 December 2026): 7.1, 7.4 and 8.2 of the lower stage (G9) get child sections. The only task that changes its
+// authored place is d513289a in the lower-stage view, which moves from 7.4 into its force child (see below). A task of
+// "Übungen Jahrgangsstufe 7" or "Übungen Jahrgangsstufe 8" that examines goals of one child moves into that child, the
+// two mixed optics tasks into 7.1 and the mixed electricity task into 8.2. Tasks that also examine goals
+// of other sections keep closing the lower stage. "Bewegungen beschreiben" and 7.4 itself have no task in Hesse.
+for (const stem of ['gk', 'lk', 'gk-g9', 'lk-g9', 'seki-g9']) {
+  const view = read(`curricula/DE/Gymnasium/composition-views/physik/de-he-${stem}.view.json`) as View
+  const projected = projectSourceViewUnitsBoth(physics, view, { graph: catalog, materials })
+  const placement = projected.learner.taskPlacement!
+  const year7 = 'physics-he-seki-practice-0', year8 = 'physics-he-seki-practice-1'
+  const psMoved: Record<string, [string, string[]]> = {
+    'physics-he-seki-light': [year7, ['35dd0a33-e5d5-53b9-8438-3d339173db1b', '5353aabf-68c9-5788-8c25-8ed7e3ea42f3']],
+    'physics-he-seki-light-rays': [year7, ['1a0dd12c-f30f-5e62-860b-93e393db9ce8']],
+    'physics-he-seki-light-reflection-refraction': [year7, ['899481ae-2917-5fb0-805e-29e7c3c051be', 'a6f40821-695f-5c38-a572-3bc912e3d8e7']],
+    'physics-he-seki-light-lenses-eye': [year7, ['2437c7ee-3d59-544a-b9a0-8c5de0af54ad']],
+    'physics-he-seki-mechanics': [year7, []],
+    'physics-he-seki-mechanics-bodies': [year7, ['d304cfd0-f87c-51f7-8dee-f5f405da4b3d']],
+    'physics-he-seki-mechanics-motion': [year7, []],
+    'physics-he-seki-mechanics-forces': [year7, ['449d9732-a869-5126-8879-564da5c3d263', '7072dfbc-f684-5d4e-8c9a-ee74f7ebeeba',
+      '8f62ab5e-20fc-562f-8121-63c082313e6e', 'd8bad724-03ea-510a-8415-928332ed4979']],
+    'physics-seki-voltage-circuits-safety-batch-011': [year8, ['de7528cc-8c5d-5cd6-8d08-f8ce7457e666']],
+    'physics-he-seki-electricity-static': [year8, ['119cb138-b0c4-559d-8f1a-a4ae42db0656', '8939373f-a243-54e4-99c6-7a18f212edcf']],
+    'physics-he-seki-electricity-circuits': [year8, ['5a530302-1303-517f-82cc-9cd457b792a8', '5f3bbce4-b0b9-5997-8c41-f58b2a8a8fa6']],
+    'physics-he-seki-electricity-household': [year8, ['eb5e147f-a67c-542e-858b-533a00af7af2']],
+  }
+  // In the lower-stage view the balance of forces on a line and its task lie in 7.4; the task stays in the force child.
+  const forceBalanceTask = 'd513289a-80a3-5e48-95d3-5791736cddba'
+  for (const [unitId, [source, taskIds]] of Object.entries(psMoved)) {
+    const unit = projected.learner.units.find(item => item.id === unitId)
+    assert(unit, view.viewId + '/' + unitId)
+    const own = [...placement.tasks].filter(([taskId, place]) => place.unitId === unitId && taskId !== forceBalanceTask).map(([taskId]) => taskId).sort()
+    assert.deepEqual(own, [...taskIds].sort(), view.viewId + '/' + unitId)
+    for (const taskId of taskIds) {
+      const place = placement.tasks.get(taskId)!
+      assert.deepEqual([place.rule, place.sectionId], ['moves', source], view.viewId + '/' + taskId)
+      assert(unit.ownGoalIds.includes(taskId), view.viewId + '/' + taskId)
+    }
+  }
+  const forceBalance = placement.tasks.get(forceBalanceTask)!
+  if (stem === 'seki-g9') {
+    assert.deepEqual([forceBalance.rule, forceBalance.sectionId, forceBalance.unitId],
+      ['stays', 'physics-he-seki-mechanics-forces', 'physics-he-seki-mechanics-forces'], view.viewId)
+  } else assert.equal(forceBalance.unitId, 'physics-e2-several-forces', view.viewId)
+  for (const [taskId, source] of [['924e1187-a067-5eb6-8d8d-85525ee6c837', year8], ['a3c513d0-8fb9-5bd5-88cc-041527ff097d', year8],
+    ['2c195204-2e21-5369-8782-7bf4fc41bf9f', year8], ['0b8aff9a-6c77-51b9-82d4-725a21f32a90', 'physics-he-seki-practice-2'],
+    ['def74475-7126-5e55-8517-498951118f26', 'physics-he-seki-practice-2']] as const) {
+    const place = placement.tasks.get(taskId)!
+    assert.deepEqual([place.rule, place.sectionId, place.unitId], ['closesUnitAbove', source, 'physics-seki'], view.viewId + '/' + taskId)
+  }
+}
+
 // The Cockpit's sorted tree of the real view: in every unit that takes moved tasks they come last, in their authored order.
 {
   const { placed, shown } = learnerTree(physicsView, physics, materials)

@@ -4529,9 +4529,30 @@ const pePlaceReceipt = readJson<HessenRelocationReceipt>(pePlaceReceiptPath)
 assert.equal(pePlaceReceipt.predecessorPath, q4PlaceReceiptPath)
 assert.equal(pePlaceReceipt.predecessorSha256, sha256(readFileSync(resolve(repoRoot, q4PlaceReceiptPath), 'utf8')))
 assert.deepEqual(pePlaceReceipt.views.map(row => row.path).sort(compareCodePoints), q1ExpectedPaths)
+// Replay the lower-stage cut of 7.1, 7.4 and 8.2 (package PS) before PE. It changes the four cross-stage views and
+// the lower-stage G9 view; that view was last changed before the Hessian pilot P1 bound its bytes.
+const psPlaceReceiptPath = 'curricula/DE/Gymnasium/quality/learning-units/physics-he-seki-child-structures-2026-12-05/reference-place-successor.actual.json'
+const psPlaceReceipt = readJson<HessenRelocationReceipt>(psPlaceReceiptPath)
+assert.equal(psPlaceReceipt.predecessorPath, pePlaceReceiptPath)
+assert.equal(psPlaceReceipt.predecessorSha256, sha256(readFileSync(resolve(repoRoot, pePlaceReceiptPath), 'utf8')))
+const heSekiG9Path = `${COMPOSITION_VIEW_DIRECTORY}/de-he-seki-g9.view.json`
+const psExpectedPaths = [...q1ExpectedPaths.filter(path => /de-he-(?:gk|lk)(?:-g9)?\.view\.json$/u.test(path)), heSekiG9Path]
+  .sort(compareCodePoints)
+assert.equal(psExpectedPaths.length, 5)
+assert.deepEqual(psPlaceReceipt.views.map(row => row.path).sort(compareCodePoints), psExpectedPaths)
+const psPriorRawByPath = new Map<string, string>()
+for (const row of psPlaceReceipt.views) {
+  const {priorRaw, before, after} = replayHessenRelocation(row, readFileSync(resolve(repoRoot, row.path), 'utf8'),
+    row.path === heSekiG9Path ? h1OrPilotSha.get(row.path)
+      : pePlaceReceipt.views.find(item => item.path === row.path)?.currentSha256)
+  assert.deepEqual(collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById),
+    collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById), row.path)
+  psPriorRawByPath.set(row.path, priorRaw)
+}
+assert(!pePlaceReceipt.views.some(row => row.path === heSekiG9Path))
 const pePriorRawByPath = new Map<string, string>()
 for (const row of pePlaceReceipt.views) {
-  const {priorRaw, before, after} = replayHessenRelocation(row, readFileSync(resolve(repoRoot, row.path), 'utf8'),
+  const {priorRaw, before, after} = replayHessenRelocation(row, psPriorRawByPath.get(row.path) ?? readFileSync(resolve(repoRoot, row.path), 'utf8'),
     q4PlaceReceipt.views.find(item => item.path === row.path)?.currentSha256)
   assert.deepEqual(collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById),
     collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById), row.path)
