@@ -266,14 +266,16 @@ def place_tasks(sections, goals, bound=frozenset()):
 
 
 def beyond_course(sections, goals):
-    """Return the tasks of a view that require a goal of the other course: a Grundkurs task with Leistungskurs content.
+    """Return the targets of a view that require a goal of the other course: a Grundkurs goal with Leistungskurs content.
 
-    A view of a course leaves out the goals that belong to the other course only (`sections_of`). A task it offers
-    still requires what its catalog entry names; such a goal then comes in as a preparation, and the learner of the
-    Grundkurs has to learn content of the Leistungskurs for a task of the Grundkurs. A view without a course has none.
+    A view of a course leaves out the goals that belong to the other course only (`sections_of`). A goal or task it
+    offers still requires what its catalog entry names; such a goal then comes in as a preparation, and the learner of
+    the Grundkurs has to learn content of the Leistungskurs for a target of the Grundkurs. Only the direct requirement
+    counts, so every such edge is open once, at the target that names it: what requires that target in turn is not
+    open as well, and is in its course again once the edge is. A view without a course has none.
     """
-    return {task for section in sections for task in section.own if kind_of(goals[task]) == "task"
-            and not all(section.offered(atom) for required in goals[task].get("requires") or []
+    return {target for section in sections for target in section.own if kind_of(goals[target]) != "deck"
+            and not all(section.offered(atom) for required in goals[target].get("requires") or []
                         for atom in atoms_below(required, goals))}
 
 
@@ -433,8 +435,7 @@ def measure_subject(config, files, objects, marker=None, task_marker=None, catal
             places, beyond = together
             placed = [g for g in chosen if kind_of(goals[g]) != "deck"]  # one place for everything a learner works on
             counts["family"] = [sum(len(places[g]) == 1 for g in placed), len(placed)]
-            tasks = {g for g in chosen if kind_of(goals[g]) == "task"}
-            counts["incourse"] = [len(tasks - beyond), len(tasks)]
+            counts["incourse"] = [len(set(placed) - beyond), len(placed)]
         return counts
 
     result = {}
@@ -458,7 +459,7 @@ def measure_subject(config, files, objects, marker=None, task_marker=None, catal
             for section in (section for entry in entries for section in entry):
                 for goal_id in section.authored:
                     places[goal_id].add(section.id)
-            # The units are counted in the largest view, the Leistungskurs. A task beyond its course shows in the
+            # The units are counted in the largest view, the Leistungskurs. A target beyond its course shows in the
             # view of the other course, so it is looked for in all of them.
             together = places, set().union(*(beyond_course(entry, goals) for entry in entries))
             units = unit_counter(sections, goals, live)

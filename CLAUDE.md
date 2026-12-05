@@ -313,8 +313,9 @@ from the commit that carries both halves of the rule, app and backend, and
 only where the subject is offered: 528 of 960 combinations; the 432 others
 are counted apart as not applicable). Since 5 December 2026 phase 2 counts
 only what harms a learner today: tasks in the unit of what they examine,
-tasks that require only goals of their course (a Grundkurs task with a goal
-of the Leistungskurs only is open, or the reverse), units with at most 8
+goals and tasks that directly require only goals of their course (a
+Grundkurs goal or task with a goal of the Leistungskurs only is open, or the
+reverse; each such edge once, where it stands), units with at most 8
 goals, an order of units without a circle, and one place per goal among the
 views of one Land and stage, read from the authored view. A unit without a
 task of its own counts in phase 3, because a task of the unit above usually

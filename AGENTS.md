@@ -541,9 +541,13 @@ new form (the level of the linear algebra course).
   Product Owner's request to improve it, and reported to him).** A blunder of
   phase 2 is what harms a learner today and what a package can remove. Per
   Land and stage the dashboard counts there: tasks in the unit of what they
-  examine; tasks that require only goals of their course (new: open is a
-  Grundkurs task that requires a goal of the Leistungskurs only, or the
-  reverse; a view without a course has nothing open); units with at most 8
+  examine; goals and tasks that directly require only goals of their course
+  (new: open is a Grundkurs goal or task that requires a goal of the
+  Leistungskurs only, or the reverse; every such edge counts once, at the
+  target that names it, and what builds on that target is not open as well;
+  a view without a course has nothing open; goals are counted since the same
+  day, after a trial showed that 19 Hessian goals carry such an edge and
+  bring further tasks beyond their course with them); units with at most 8
   understanding goals; an order of units without a circle; and goals and
   tasks with one place in the views of the Land. A unit without a task of its
   own moved to phase 3: a task of the unit above usually examines its goals,
