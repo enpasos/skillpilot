@@ -311,9 +311,24 @@ more lack one in single stages, and there a learner gets the catalog, whose
 clusters are units by the rule below (the dashboard counts such a combination
 from the commit that carries both halves of the rule, app and backend, and
 only where the subject is offered: 528 of 960 combinations; the 432 others
-are counted apart as not applicable). Answer questions about the
-remaining effort with its measured pace. See the decision at the top of
-`AGENTS.md`.
+are counted apart as not applicable). Since 5 December 2026 phase 2 counts
+only what harms a learner today: tasks in the unit of what they examine,
+tasks that require only goals of their course (a Grundkurs task with a goal
+of the Leistungskurs only is open, or the reverse), units with at most 8
+goals, an order of units without a circle, and one place per goal among the
+views of one Land and stage, read from the authored view. A unit without a
+task of its own counts in phase 3, because a task of the unit above usually
+examines its goals and every cut adds such units; the levels of the
+validator's findings report are unchanged. A forecast carries only as far as
+its measurement (the same day, after the Product Owner called the date of
+phase 3, 2031 to 2045, nonsense): a pace forecasts at most ten times the
+amount it was measured on, a step beyond that says "noch nicht abschätzbar",
+a date that leaves part of the open work out is a lower bound ("frühestens"),
+the pace of a cut counts the units above 8 goals that disappear, and the
+plan lists phases 2 and 3 first for Mathematics and Physics in Hesse and
+then for the other Länder and subjects. Answer questions about the
+remaining effort with its measured pace, and never with a date the
+dashboard does not carry. See the decision at the top of `AGENTS.md`.
 
 **Focus and less complexity (Product Owner, 27 November 2026).** The focus
 is Mathematics and Physics for Hesse, lower and upper stage; Chemistry and
