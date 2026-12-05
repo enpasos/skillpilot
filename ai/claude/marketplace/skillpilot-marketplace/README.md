@@ -1,20 +1,27 @@
 # SkillPilot Claude Marketplace
 
-**SkillPilot Coach · Version 1.2.0** provides curriculum-grounded learning
-coaching for Claude. This Marketplace export matches the exact 1.2.0
+**SkillPilot Coach · Version 1.2.1** provides curriculum-grounded learning
+coaching for Claude. This Marketplace export matches the exact 1.2.1
 SkillPilot download artifact. Repository publication, installation and actual
 learning behavior in individual Claude accounts are checked separately.
 
-### In version 1.2.0
+### In version 1.2.1
 
-The plugin has a new name, **SkillPilot Coach**, and its connector has one
-permanent address. The coaching is unchanged. Claude treats SkillPilot Coach
-as a new plugin and does not update an installed **SkillPilot Coach v1** to
-it. If you have SkillPilot Coach v1 installed, remove it, install SkillPilot
-Coach and connect its SkillPilot connector once. Your learning progress
-stays, because it belongs to your SkillPilot ID and not to the connection.
-The connector address of SkillPilot Coach v1 no longer answers, so that
-earlier plugin cannot connect any more.
+The plugin carries the SkillPilot icon and names its privacy policy in its
+manifest. Name, connector address and coaching are unchanged, and the
+connection stays as it is. Claude updates an installed SkillPilot Coach to
+this version in the ordinary way.
+
+### SkillPilot Coach v1
+
+The plugin is called **SkillPilot Coach**, and its connector has one
+permanent address. Claude treats SkillPilot Coach as a different plugin from
+the earlier **SkillPilot Coach v1** and does not update SkillPilot Coach v1
+to it. If you still have SkillPilot Coach v1 installed, remove it, install
+SkillPilot Coach and connect its SkillPilot connector once. Your learning
+progress stays, because it belongs to your SkillPilot ID and not to the
+connection. The connector address of SkillPilot Coach v1 no longer answers,
+so that earlier plugin cannot connect any more.
 
 ### Exams and language
 
@@ -109,7 +116,7 @@ An update never turns SkillPilot Coach v1 into SkillPilot Coach: the new name
 makes it a separate plugin, which you install once yourself.
 
 Update timing and available synchronization controls can vary by Claude client.
-After installing or updating, check that your installed plugin shows **1.2.0**,
+After installing or updating, check that your installed plugin shows **1.2.1**,
 then start a fresh learning session from SkillPilot. If an update has not
 arrived, use the refresh control where available or contact
 <support@skillpilot.com>.
@@ -120,15 +127,15 @@ Check the installed version in your account before starting a new learning sessi
 ## About this beta
 
 This personal marketplace is published independently by SkillPilot; it is not
-reviewed, endorsed, curated, or verified by Anthropic. The seven packaged plugin
-files match the prepared 1.2.0 direct-install candidate byte for byte.
+reviewed, endorsed, curated, or verified by Anthropic. The eight packaged plugin
+files match the prepared 1.2.1 direct-install candidate byte for byte.
 For supported clients, setup and the security boundary, see the
 [plugin README](./plugins/skillpilot-coach/README.md) and
 [setup guide](./plugins/skillpilot-coach/SETUP.md).
 
 Those packaged documents retain their canonical pre-publication snapshot;
 their preparation-time release notes are not a live availability indicator.
-This Marketplace export contains **1.2.0**, matching the exact SkillPilot download
+This Marketplace export contains **1.2.1**, matching the exact SkillPilot download
 artifact. Repository publication alone will not prove that an
 installed Claude account has updated.
 
