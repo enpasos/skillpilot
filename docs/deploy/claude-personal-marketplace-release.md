@@ -6,10 +6,61 @@ SkillPilot Coach plugin: `skillpilot-coach-v1` up to version 1.1.16 and
 plugin candidate; the marketplace mechanism itself does not alter that
 candidate. It is not an Anthropic-curated or Anthropic-verified listing.
 Version 1.2.0 is published in the personal Marketplace since 4 December 2026,
-under the plugin's new name. Claude Code installation from the public source
+under the plugin's new name. Version 1.2.1, which adds the plugin icon, is
+prepared and not published (next section). Claude Code installation from the public source
 has been verified, and what an installation of the earlier plugin shows after
 the Marketplace update has been observed there. Acceptance in a learner’s
 Claude Web session remains open; Android chat is deferred.
+
+## 1.2.1 listing icon and privacy URL
+
+On 5 December 2026 the Product Owner decided that the plugin carries its icon
+and its privacy URL before it is submitted to Anthropic, and authorized the
+local preparation of version 1.2.1. The reason is a rule of Anthropic's
+validator: `claude plugin validate --strict` of Claude Code 2.1.332 passes
+1.2.0, warns `ICON_MISSING`, notes `PRIVACY_URL_MISSING` and says that an icon
+in the plugin folder becomes the listing icon only once, the first time the
+plugin is saved or submitted in the developer portal. Version 1.2.1 is
+prepared and not published: the Marketplace, the website download and every
+installation still carry 1.2.0. Nothing has been submitted.
+
+Version 1.2.1 adds two things and changes no coaching rule:
+`.claude-plugin/icon.png`, the SkillPilot paper plane, byte-identical to the
+connector's 512 px icon `ai/claude/connector-v1/assets/icon-512.png` (SHA-256
+`3d46b8a80ef081878bb28bce7915b4d1308a45e75f8771dedcf23aeb2f277052`), and the
+manifest field `privacyPolicyUrl` with
+`https://mcp-claude.skillpilot.com/privacy`. The manifest names no `icon` key;
+the validator finds the file at its conventional path. Name, connector
+address, Skill and references are byte-identical to 1.2.0. It is therefore
+the same plugin at the same endpoint, an installed 1.2.0 keeps its
+connection, and the record of the automated coach web test of 4 December 2026
+carries over. The package does not follow the validator's advice to add a
+Claude Code install line to the README, because the plugin claims paid Claude
+Web chat only.
+
+The eight installable files build a 144,770-byte archive with SHA-256
+`f98e76f6e195b5222711a27016e5a211aec543ff2a5f2755bfe5ddacad55142b`; two
+independent builds were byte-identical. The plugin candidate digest is
+`610f9baa9f2160bb83347f451df5e40ce684c335a56995dd402e6a3a9bf8e210` over base
+revision `b63462bd983fd7d18a999300535ee31136da124d`. The strict validator
+2.1.332 reports no warning for the package and for a local copy laid out like
+the Marketplace repository; its one remaining advice is the install line. The
+1.2.0 dossier is retained unchanged under `release/history/1.2.0/`, and its
+51,740-byte archive was added unchanged to the retained download history.
+
+Two tools changed with the icon. The hourly public check admits the plugin
+archive up to a bound of its own, 1 MiB, because the archive is larger than
+the general bound of 65,536 bytes for a response; while production still
+serves 1.2.0 it verifies that build against its archived dossier. The
+Marketplace validation uses Claude Code 2.1.332, which runs Anthropic's
+directory checks, in this repository and in the template for the public
+repository; the public repository keeps 2.1.241 until the next export.
+
+The Marketplace export stays pinned to the published 1.2.0 until the source of
+1.2.1 is on `main`: `node scripts/claude_marketplace_release.mjs check`
+reports the 1.2.0 export and `MARKETPLACE_EXPORT_PENDING` for 1.2.1. Pinning
+1.2.1, publishing it in the Marketplace and deploying the website download
+each need the Product Owner's instruction.
 
 ## 1.2.0 new name and the one endpoint
 
@@ -87,7 +138,8 @@ The Marketplace pull request, which adds `plugins/skillpilot-coach` and
 deletes `plugins/skillpilot-coach-v1`, was squash-merged with a head-SHA guard
 as public revision `811aeaa23306a0c3e4f6bda047f3996bde2886a7`. A fresh HTTPS
 clone of that revision passed both strict validators of the local Claude Code
-2.1.332; the Marketplace workflow keeps its pinned 2.1.241 validator. An
+2.1.332; the Marketplace workflow kept its pinned 2.1.241 validator (2.1.332
+from the export of 1.2.1 on). An
 isolated profile installed the plugin from the public source, and the remote
 head stayed unchanged throughout. Repository verification was recorded at
 `2026-12-04T14:26:51.567Z`.
@@ -136,11 +188,13 @@ guide still shows the plugin file as the one installation route
 approval covered the plugin of the earlier name and does not pass to the new
 one. The Marketplace route returns in the guide with its own decision.
 
-All 14 required gates of the plugin dossier are pending. The automated coach
-test through Claude's web interface passed with 1.1.15 and carried over to
-1.1.16. It is open again (Product Owner, 4 December 2026), because it ran at
-the earlier address with the plugin's earlier name. It is run again after the
-cutover with 1.2.0 installed.
+Of the 14 required gates of the plugin dossier one passes and 13 are pending.
+The automated coach test through Claude's web interface passed with 1.1.15
+and carried over to 1.1.16. The cutover opened it again (Product Owner,
+4 December 2026), because it ran at the earlier address with the plugin's
+earlier name. Run `2026-12-04T19-22-53.418Z` passed six of six scenarios
+after the cutover with 1.2.0 installed; the Product Owner approved it the
+same day, and that gate passes again.
 
 ## 1.1.16 written-test exams and the learner's language
 
@@ -182,7 +236,7 @@ eight public synthetic checks passed. The Marketplace pull request was
 squash-merged with a head-SHA guard as public revision
 `73202766e5ccd563561d143321bed06d5a133f59`. A fresh HTTPS clone of that
 revision passed both strict validators of the local Claude Code 2.1.332; the
-Marketplace workflow keeps its pinned 2.1.241 validator. An isolated profile
+Marketplace workflow kept its pinned 2.1.241 validator. An isolated profile
 installed the plugin from the public source, and the remote head stayed
 unchanged throughout. Repository verification was recorded at
 `2026-11-29T09:00:40.270Z`.
@@ -1345,8 +1399,8 @@ the personal **Add from a repository** flow. Exposing the complete application
 repository would also broaden the publication surface far beyond the reviewed
 plugin. The target repository is therefore a small generated publication tree.
 
-The generator copies exactly the seven files in the existing `publicationFiles`
-allowlist. It never copies package tests, builders, release evidence, learner
+The generator copies exactly the files in the `publicationFiles` allowlist of
+the version: eight from 1.2.1 on, with the icon, and seven before. It never copies package tests, builders, release evidence, learner
 data, sessions, credentials, or other monorepo content. The exported files are
 byte-identical to the direct-install candidate, whose version and SHA-256 are
 bound in the marketplace lane.

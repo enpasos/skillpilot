@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -5,6 +6,14 @@ import { validateClaudeCoachInstructions } from "./check-instructions.mjs";
 
 const packageRoot = dirname(fileURLToPath(import.meta.url));
 const expectedEndpoint = "https://mcp-claude.skillpilot.com/mcp";
+const expectedPrivacyPolicyUrl = "https://mcp-claude.skillpilot.com/privacy";
+// The plugin icon is the connector's own 512 px icon (ai/claude/connector-v1/assets/icon-512.png),
+// shipped byte for byte; Claude finds it by its conventional path, the manifest names no icon.
+export const pluginIconPath = ".claude-plugin/icon.png";
+export const expectedPluginIconSha256 =
+  "3d46b8a80ef081878bb28bce7915b4d1308a45e75f8771dedcf23aeb2f277052";
+const expectedPluginIconPixels = 512;
+const pngSignature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const expectedTools = [
   "get_skillpilot_coach_context",
   "render_skillpilot_goal_visualization",
@@ -105,6 +114,7 @@ function allMatches(pattern, value) {
   return [...value.matchAll(new RegExp(pattern.source, flags))];
 }
 export const publicationFiles = [
+  pluginIconPath,
   ".claude-plugin/plugin.json",
   ".mcp.json",
   "README.md",
@@ -121,14 +131,21 @@ export function validateClaudePluginPackage(root = packageRoot) {
   };
 
   const text = new Map();
+  let iconBytes;
   for (const relativePath of publicationFiles) {
     try {
-      text.set(relativePath, readFileSync(resolve(root, relativePath), "utf8"));
+      if (relativePath === pluginIconPath) {
+        iconBytes = readFileSync(resolve(root, relativePath));
+      } else {
+        text.set(relativePath, readFileSync(resolve(root, relativePath), "utf8"));
+      }
     } catch (error) {
       errors.push(`Missing or unreadable ${relativePath}: ${error.message}`);
     }
   }
   if (errors.length > 0) return { errors, toolCount: 0 };
+
+  errors.push(...validatePluginIcon(iconBytes));
 
   let manifest;
   let mcp;
@@ -146,12 +163,14 @@ export function validateClaudePluginPackage(root = packageRoot) {
   if (manifest) {
     check(manifest.name === "skillpilot-coach", "Unexpected plugin name.");
     check(/^\d+\.\d+\.\d+$/u.test(manifest.version ?? ""), "Plugin version must be SemVer.");
-    check(manifest.version === "1.2.0", "Claude replacement candidate must be version 1.2.0.");
+    check(manifest.version === "1.2.1", "Claude replacement candidate must be version 1.2.1.");
     check(nonBlank(manifest.description), "Plugin description is required.");
     check(manifest.author?.name === "enpasos GmbH", "Unexpected plugin author.");
     check(manifest.homepage === "https://skillpilot.com", "Unexpected plugin homepage.");
     check(manifest.repository === "https://github.com/enpasos/skillpilot", "Unexpected repository URL.");
     check(manifest.license === "Apache-2.0", "Unexpected plugin license.");
+    check(manifest.privacyPolicyUrl === expectedPrivacyPolicyUrl, "Plugin privacyPolicyUrl must name the SkillPilot Claude privacy notice.");
+    check(!Object.hasOwn(manifest, "icon"), "The plugin icon is found at its conventional path; the manifest must not name one.");
     check(Array.isArray(manifest.keywords) && manifest.keywords.includes("skillpilot"), "Plugin keywords must include skillpilot.");
     check(!Object.hasOwn(manifest, "interface"), "Anthropic manifest must not contain a provider-foreign interface block.");
     check(!Object.hasOwn(manifest, "mcpServers"), "MCP discovery belongs in root .mcp.json, not the manifest.");
@@ -252,10 +271,10 @@ export function validateClaudePluginPackage(root = packageRoot) {
   check(
     normalizedSetupText.includes("Earlier packages were observed in paid Claude Web chat and, after account-level direct installation on Claude Pro, in the native Claude app on Android")
       && normalizedSetupText.includes("Those observations are historical evidence only")
-      && normalizedSetupText.includes("exact-candidate Web acceptance for 1.2.0 is still pending")
+      && normalizedSetupText.includes("exact-candidate Web acceptance for 1.2.1 is still pending")
       && normalizedSetupText.includes("no earlier package is a supported fallback")
       && normalizedSetupText.includes("Fresh public-listing installation is verified after publication and does not form a circular pre-submission gate"),
-    "SETUP.md must distinguish historical observations from pending 1.2.0 exact-candidate acceptance.",
+    "SETUP.md must distinguish historical observations from pending 1.2.1 exact-candidate acceptance.",
   );
   check(
     normalizedSetupText.includes("The publication scope is limited to eligible paid Claude Chat on the Web.")
@@ -285,15 +304,15 @@ export function validateClaudePluginPackage(root = packageRoot) {
   );
   check(
     normalizedReadmeText.includes("Its product scope is limited to eligible paid Claude Chat on the Web.")
-      && normalizedReadmeText.includes("Version 1.2.0 is the sole current replacement candidate")
+      && normalizedReadmeText.includes("Version 1.2.1 is the sole current replacement candidate")
       && normalizedReadmeText.includes("Local preparation does not establish deployment, Marketplace publication or real-client acceptance")
-      && normalizedReadmeText.includes("The published 1.1.16 Marketplace package and website download remain immutable")
+      && normalizedReadmeText.includes("The published 1.2.0 Marketplace package and website download remain immutable")
       && normalizedReadmeText.includes("This is an intentional input-contract contraction, not backward compatibility")
       && normalizedReadmeText.includes("older packages are not a fallback for testing this candidate")
       && normalizedReadmeText.includes("Claude Pro Android chat remains the goal but is deferred: it is not claimed for the first submission")
-      && normalizedReadmeText.includes("Those observations are history and do not transfer to the 1.2.0 candidate")
-      && normalizedReadmeText.includes("Exact-candidate direct-install and public-listing installation in paid Claude Web chat remain pending until they are verified for 1.2.0")
-      && normalizedReadmeText.includes("Version 1.2.0 keeps the chat plan-first with a compact plan status formulated by the backend")
+      && normalizedReadmeText.includes("Those observations are history and do not transfer to the 1.2.1 candidate")
+      && normalizedReadmeText.includes("Exact-candidate direct-install and public-listing installation in paid Claude Web chat remain pending until they are verified for 1.2.1")
+      && normalizedReadmeText.includes("Version 1.2.1 keeps the chat plan-first with a compact plan status formulated by the backend")
       && normalizedReadmeText.includes("go through Anthropic's developer portal at <https://claude.ai/directory/manage>, where any paid Claude plan can submit; nothing has been submitted")
       && normalizedReadmeText.includes("Public-listing reach remains a publication verification, not a circular pre-submission requirement")
       && normalizedReadmeText.includes("The permanent SkillPilot ID remains inside SkillPilot")
@@ -304,6 +323,24 @@ export function validateClaudePluginPackage(root = packageRoot) {
   );
 
   return { errors, toolCount: expectedTools.length };
+}
+
+function validatePluginIcon(bytes) {
+  const errors = [];
+  if (!Buffer.isBuffer(bytes)) return [`Missing or unreadable ${pluginIconPath}.`];
+  const sha256 = createHash("sha256").update(bytes).digest("hex");
+  if (sha256 !== expectedPluginIconSha256) {
+    errors.push(`${pluginIconPath} must be the pinned SkillPilot icon (SHA-256 ${expectedPluginIconSha256}), got ${sha256}.`);
+  }
+  const isPng = bytes.length >= 24
+    && bytes.subarray(0, 8).equals(pngSignature)
+    && bytes.toString("latin1", 12, 16) === "IHDR";
+  if (!isPng) {
+    errors.push(`${pluginIconPath} must be a PNG image.`);
+  } else if (bytes.readUInt32BE(16) !== expectedPluginIconPixels || bytes.readUInt32BE(20) !== expectedPluginIconPixels) {
+    errors.push(`${pluginIconPath} must be ${expectedPluginIconPixels}x${expectedPluginIconPixels} pixels, got ${bytes.readUInt32BE(16)}x${bytes.readUInt32BE(20)}.`);
+  }
+  return errors;
 }
 
 function parseFrontmatter(content) {

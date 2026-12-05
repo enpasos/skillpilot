@@ -991,12 +991,20 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   path `ai/claude/plugin/skillpilot-coach-v1/`):
   versions up to 1.1.16 keep the name `skillpilot-coach-v1` in their history,
   Claude does not update an installed earlier plugin to the new one, and the
-  gate `automated-coach-web-ui-e2e` is open again in both dossiers until a
-  run passes after the cutover, and no record made with a plugin of another
-  name passes it. The cutover is done: deployed and observed on production
+  gate `automated-coach-web-ui-e2e`, open again in both dossiers after the
+  cutover, passes again with run `2026-12-04T19-22-53.418Z` (six of six,
+  approved by the Product Owner on 4 December 2026); no record made with a
+  plugin of another name passes it. The cutover is done: deployed and observed on production
   on 4 December 2026 (`cutoverState: "done"` with `cutoverObserved`). The
   Cockpit offers the plugin file as the one installation route until the
-  Product Owner decides on the Marketplace guide for 1.2.0. See `AGENTS.md`
+  Product Owner decides on the Marketplace guide for 1.2.0. Version 1.2.1
+  (5 December 2026, prepared, not published) adds the listing icon and
+  `privacyPolicyUrl` and nothing else, because Anthropic takes the listing
+  icon from the plugin folder only at the first save in its portal. The same
+  day he decided what counts as evidence for the security gates (backend
+  tests in the green CI of the production commit plus the observations on
+  production, no manual MCP Inspector lane) and that the coach web test
+  covers all tools and both MCP Apps. See `AGENTS.md`
   §0.1.
 - **Licensing**: Apache-2.0 for software, CC-BY-4.0 for own curriculum content
   (see `LICENSING.md`); never relicense third-party material.

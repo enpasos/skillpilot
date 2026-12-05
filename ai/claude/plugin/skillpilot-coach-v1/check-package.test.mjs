@@ -1,10 +1,16 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, resolve } from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
-import { publicationFiles, validateClaudePluginPackage } from "./check-package.mjs";
+import {
+  expectedPluginIconSha256,
+  pluginIconPath,
+  publicationFiles,
+  validateClaudePluginPackage,
+} from "./check-package.mjs";
 import { instructionByteLimits, validateClaudeCoachInstructions } from "./check-instructions.mjs";
 
 const packageRoot = dirname(fileURLToPath(import.meta.url));
@@ -18,16 +24,77 @@ test("validates the checked-in Claude plugin package", () => {
   assert.deepEqual(validateClaudePluginPackage(packageRoot), { errors: [], toolCount: 14 });
 });
 
-test("rejects a replacement candidate version other than 1.2.0", () => {
+test("rejects a replacement candidate version other than 1.2.1", () => {
   withPackageCopy((root) => {
     mutate(root, ".claude-plugin/plugin.json", (value) => value.replace(
+      '"version": "1.2.1"',
       '"version": "1.2.0"',
-      '"version": "1.1.16"',
     ));
     assert.match(
       validateClaudePluginPackage(root).errors.join("\n"),
-      /replacement candidate must be version 1\.2\.0/u,
+      /replacement candidate must be version 1\.2\.1/u,
     );
+  });
+});
+
+test("ships the pinned 512 px SkillPilot icon at the conventional path", () => {
+  assert.equal(publicationFiles[0], pluginIconPath);
+  assert.equal(pluginIconPath, ".claude-plugin/icon.png");
+  const icon = readFileSync(resolve(packageRoot, pluginIconPath));
+  assert.equal(createHash("sha256").update(icon).digest("hex"), expectedPluginIconSha256);
+  assert.deepEqual(icon, readFileSync(resolve(packageRoot, "../../connector-v1/assets/icon-512.png")));
+  assert.equal(icon.readUInt32BE(16), 512);
+  assert.equal(icon.readUInt32BE(20), 512);
+});
+
+test("rejects a missing, changed, resized or non-PNG icon", () => {
+  withPackageCopy((root) => {
+    rmSync(resolve(root, pluginIconPath));
+    assert.match(validateClaudePluginPackage(root).errors.join("\n"), /Missing or unreadable \.claude-plugin\/icon\.png/u);
+  });
+  withPackageCopy((root) => {
+    const icon = readFileSync(resolve(root, pluginIconPath));
+    writeFileSync(resolve(root, pluginIconPath), Buffer.concat([icon, Buffer.from([0])]));
+    const errors = validateClaudePluginPackage(root).errors.join("\n");
+    assert.match(errors, /must be the pinned SkillPilot icon/u);
+    assert.doesNotMatch(errors, /pixels|must be a PNG/u);
+  });
+  withPackageCopy((root) => {
+    const icon = Buffer.from(readFileSync(resolve(root, pluginIconPath)));
+    icon.writeUInt32BE(256, 16);
+    icon.writeUInt32BE(256, 20);
+    writeFileSync(resolve(root, pluginIconPath), icon);
+    const errors = validateClaudePluginPackage(root).errors.join("\n");
+    assert.match(errors, /must be the pinned SkillPilot icon/u);
+    assert.match(errors, /must be 512x512 pixels, got 256x256/u);
+  });
+  withPackageCopy((root) => {
+    writeFileSync(resolve(root, pluginIconPath), "not an image\n");
+    assert.match(validateClaudePluginPackage(root).errors.join("\n"), /must be a PNG image/u);
+  });
+});
+
+test("requires the privacy policy URL and leaves the icon to its conventional path", () => {
+  withPackageCopy((root) => {
+    mutate(root, ".claude-plugin/plugin.json", (value) => value.replace(
+      '  "privacyPolicyUrl": "https://mcp-claude.skillpilot.com/privacy",\n',
+      "",
+    ));
+    assert.match(validateClaudePluginPackage(root).errors.join("\n"), /privacyPolicyUrl must name the SkillPilot Claude privacy notice/u);
+  });
+  withPackageCopy((root) => {
+    mutate(root, ".claude-plugin/plugin.json", (value) => value.replace(
+      "https://mcp-claude.skillpilot.com/privacy",
+      "https://skillpilot.com/privacy",
+    ));
+    assert.match(validateClaudePluginPackage(root).errors.join("\n"), /privacyPolicyUrl must name/u);
+  });
+  withPackageCopy((root) => {
+    mutate(root, ".claude-plugin/plugin.json", (value) => value.replace(
+      '"license": "Apache-2.0",',
+      '"license": "Apache-2.0",\n  "icon": "./.claude-plugin/icon.png",',
+    ));
+    assert.match(validateClaudePluginPackage(root).errors.join("\n"), /manifest must not name one/u);
   });
 });
 
@@ -318,6 +385,7 @@ test("rejects a missing task-closure workflow reference before packaging", () =>
 
 test("publishes the exam workflow within the Skill without a second file to load", () => {
   assert.deepEqual(publicationFiles, [
+    ".claude-plugin/icon.png",
     ".claude-plugin/plugin.json",
     ".mcp.json",
     "README.md",
@@ -413,7 +481,7 @@ test("rejects loss of same-server coexistence and custom-connector boundaries", 
   });
 });
 
-test("rejects conflation of historical observations with 1.2.0 acceptance", () => {
+test("rejects conflation of historical observations with 1.2.1 acceptance", () => {
   withPackageCopy((root) => {
     mutate(root, "SETUP.md", (value) => value.replace(
       /Earlier packages were\s+observed in paid Claude Web chat and, after account-level direct installation\s+on Claude Pro, in the native Claude app on Android/u,
@@ -421,7 +489,7 @@ test("rejects conflation of historical observations with 1.2.0 acceptance", () =
     ));
     assert.match(
       validateClaudePluginPackage(root).errors.join("\n"),
-      /distinguish historical observations from pending 1\.2\.0 exact-candidate acceptance/u,
+      /distinguish historical observations from pending 1\.2\.1 exact-candidate acceptance/u,
     );
   });
 });

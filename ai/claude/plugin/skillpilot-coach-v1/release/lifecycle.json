@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "lane": "CLAUDE_PUBLIC_PLUGIN_V1",
   "pluginIdentity": "skillpilot-coach",
-  "pluginVersion": "1.2.0",
+  "pluginVersion": "1.2.1",
   "state": "PRE_SUBMISSION",
   "submissionTarget": "ANTHROPIC_DIRECTORY_DEVELOPER_PORTAL",
   "connectorDirectoryDependency": "none",
@@ -31,11 +31,11 @@
     "subagents"
   ],
   "productOwnerAuthorization": {
-    "approvedAt": "2026-12-04",
+    "approvedAt": "2026-12-05",
     "approvedBy": "product-owner",
-    "scope": "On 3 December 2026 the Product Owner decided that Claude has one endpoint, https://mcp-claude.skillpilot.com/mcp, reached by one cutover before the submission, and that the plugin follows with the version-neutral identity skillpilot-coach (\"SkillPilot Coach\"). On 4 December 2026 he authorized the local preparation of the exact SkillPilot Coach 1.2.0 candidate that carries both, and that the automated coach test through Claude's web interface is open again until it passes after the cutover; the coaching rules are those of 1.1.16. Preserve all published 1.1.16 files and evidence. At preparation, all external publication and exact-candidate host acceptance remain pending.",
+    "scope": "On 3 December 2026 the Product Owner decided that Claude has one endpoint, https://mcp-claude.skillpilot.com/mcp, and that the plugin carries the version-neutral identity skillpilot-coach (\"SkillPilot Coach\"); version 1.2.0 carried both and is published. On 5 December 2026 he decided that the plugin carries its icon and its privacy URL before the submission, and authorized the local preparation of the exact SkillPilot Coach 1.2.1 candidate, which adds the SkillPilot icon (the connector's 512 px icon at .claude-plugin/icon.png) and the manifest field privacyPolicyUrl naming https://mcp-claude.skillpilot.com/privacy before the submission. The Skill, its references and the connector declaration are byte-identical to 1.2.0, so the automated coach test through Claude's web interface, passed with 1.2.0 after the cutover, carries over unchanged. Preserve all published 1.2.0 files and evidence. At preparation, all external publication and exact-candidate host acceptance remain pending.",
     "excludes": [
-      "Developer-portal submission, Marketplace publication, guide activation and credential changes; each needs its own authorization. Merging the state that names the permanent endpoint is the cutover and the Product Owner's decision; its deployment, which the Product Owner handles, serves this candidate as the website download.",
+      "Developer-portal submission, Marketplace publication, guide activation and credential changes; each needs its own authorization. Merging and deploying this candidate are the Product Owner's decision; its deployment, which the Product Owner handles, serves this candidate as the website download.",
       "Connector Directory lifecycle and gates"
     ]
   },
@@ -45,9 +45,9 @@
   },
   "releaseLine": {
     "major": 1,
-    "version": "1.2.0",
+    "version": "1.2.1",
     "status": "pre_submission_candidate",
-    "compatibilityPolicy": "Version 1.2.0 changes the published name to skillpilot-coach and the connector address to the one permanent endpoint https://mcp-claude.skillpilot.com/mcp. Claude does not update an installed skillpilot-coach-v1 to it: learners install it and connect once, and learning progress stays. The coaching rules are those of 1.1.16: an exam runs like a written test, and the coach speaks the learner's language and translates learning content of another language faithfully. The release retains learning-unit context, scoped assessment choices, the fourteen base tools, optional completion tools, session isolation and binary mastery. Historical Connector Directory evidence and published 1.1.16 bytes are retained. Package checks bind to this candidate; service tests and approvals carry over until a change touches what they prove, and the cutover touches the automated coach test through Claude's web interface, which is open again. Android chat is deferred (Product Owner, 28 November 2026)."
+    "compatibilityPolicy": "Version 1.2.1 adds the SkillPilot icon at the conventional path .claude-plugin/icon.png (the connector's 512 px icon, byte for byte; the manifest names no icon) and the manifest field privacyPolicyUrl naming https://mcp-claude.skillpilot.com/privacy. Name, endpoint, Skill, references and connector declaration are unchanged from 1.2.0, so 1.2.1 is the same plugin skillpilot-coach at the same endpoint. Version 1.2.0 changed the published name to skillpilot-coach and the connector address to the one permanent endpoint; Claude does not update an installed skillpilot-coach-v1 to it. The coaching rules are those of 1.1.16: an exam runs like a written test, and the coach speaks the learner's language and translates learning content of another language faithfully. The release retains learning-unit context, scoped assessment choices, the fourteen base tools, optional completion tools, session isolation and binary mastery. Historical Connector Directory evidence and published 1.2.0 and earlier bytes are retained. Package checks bind to this candidate; service tests and approvals carry over until a change touches what they prove, and the automated coach test through Claude's web interface, passed with 1.2.0, carries over because the Skill and the connector declaration are unchanged. Android chat is deferred (Product Owner, 28 November 2026)."
   },
   "stateTransitions": [
     {
@@ -66,7 +66,7 @@
       "requires": "An approved record of the actual public listing of the same frozen plugin candidate digest and exact candidate revision, with a fresh installation from that listing in paid Claude Web chat."
     }
   ],
-  "breakingChangePolicy": "Preserve all released package bytes and evidence. The Product Owner expressly authorized the 12 September 2026 controlled-beta removal of prohibited assessment-prose inputs as correction 1.1.4 under the existing identity, with coordinated backend and catalog rollout. This narrow privacy correction is not a general compatibility exception. Claude has one endpoint (Product Owner, 3 December 2026): the server keeps every tool a published skill names, an incompatible tool change gets a replacement tool beside the old one, and a change of OAuth, identity or resource is a one-time cutover with a new connection, as version 1.2.0 carries out. This replaces the earlier rule that such changes need a separately approved major-line candidate.",
+  "breakingChangePolicy": "Preserve all released package bytes and evidence. The Product Owner expressly authorized the 12 September 2026 controlled-beta removal of prohibited assessment-prose inputs as correction 1.1.4 under the existing identity, with coordinated backend and catalog rollout. This narrow privacy correction is not a general compatibility exception. Claude has one endpoint (Product Owner, 3 December 2026): the server keeps every tool a published skill names, an incompatible tool change gets a replacement tool beside the old one, and a change of OAuth, identity or resource is a one-time cutover with a new connection, as version 1.2.0 carried out. This replaces the earlier rule that such changes need a separately approved major-line candidate.",
   "planStatusContractAdoption": {
     "approvedAt": "2026-09-16",
     "approvedBy": "product-owner",

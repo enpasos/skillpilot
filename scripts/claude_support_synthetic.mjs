@@ -48,6 +48,8 @@ export async function verifyClaudeSupportSynthetic({
   verifyPublication = verifySupportedPluginPublication,
   timeoutMs = 10_000,
   maximumResponseBytes = 65_536,
+  // The plugin archive is the one larger response: 1.2.1 carries the 512 px icon (144,770 bytes).
+  maximumPluginArchiveBytes = 1_048_576,
   clock = () => Date.now(),
   checkedAt = () => new Date().toISOString(),
 } = {}) {
@@ -69,6 +71,15 @@ export async function verifyClaudeSupportSynthetic({
       "maximumResponseBytes must be an integer from 1 through 1048576.",
     );
   }
+  if (
+    !Number.isSafeInteger(maximumPluginArchiveBytes) ||
+    maximumPluginArchiveBytes < maximumResponseBytes ||
+    maximumPluginArchiveBytes > 1_048_576
+  ) {
+    throw new Error(
+      "maximumPluginArchiveBytes must be an integer from maximumResponseBytes through 1048576.",
+    );
+  }
   if (typeof clock !== "function" || typeof checkedAt !== "function") {
     throw new Error("clock and checkedAt must be functions.");
   }
@@ -77,6 +88,7 @@ export async function verifyClaudeSupportSynthetic({
     fetchImpl,
     timeoutMs,
     maximumResponseBytes,
+    maximumPluginArchiveBytes,
   });
   const checks = [];
 
@@ -201,7 +213,7 @@ async function verifySupportedPluginPublication(options) {
     // advances. Its immutable local dossier and retained bytes are the authority.
   }
   try {
-    return await verifyPublicClaudeHistoricalBuildPublication({ ...options, version: "1.1.16" });
+    return await verifyPublicClaudeHistoricalBuildPublication({ ...options, version: "1.2.0" });
   } catch {
     // Backend builds publish the current candidate without rewriting that history.
     // Reproduce its exact index and archive locally; remote metadata is never authority.
@@ -219,7 +231,9 @@ async function verifySupportedPluginPublication(options) {
   }
 }
 
-function createReadOnlyFetch({ fetchImpl, timeoutMs, maximumResponseBytes }) {
+function createReadOnlyFetch({
+  fetchImpl, timeoutMs, maximumResponseBytes, maximumPluginArchiveBytes = maximumResponseBytes,
+}) {
   return async (input, init = {}) => {
     const url = normalizeApprovedUrl(input);
     const method = String(init.method ?? "GET").toUpperCase();
@@ -261,7 +275,8 @@ function createReadOnlyFetch({ fetchImpl, timeoutMs, maximumResponseBytes }) {
       throw new Error(`request failed for approved target ${url.origin}${url.pathname}.`);
     }
     try {
-      return await copyBoundedResponse(response, maximumResponseBytes);
+      return await copyBoundedResponse(response,
+        isPluginArchiveUrl(url) ? maximumPluginArchiveBytes : maximumResponseBytes);
     } catch (error) {
       if (error instanceof SafeSyntheticError) {
         throw error;
@@ -322,6 +337,14 @@ async function copyBoundedResponse(response, maximumResponseBytes) {
       headers: response.headers,
     },
   );
+}
+
+// A versioned plugin archive below the public download path of the main origin.
+function isPluginArchiveUrl(url) {
+  return url.origin === mainOrigin
+    && publishedClaudePluginIds.some((pluginId) =>
+      url.pathname.startsWith(`/api/public/claude/plugins/${pluginId}/`))
+    && url.pathname.endsWith(".plugin");
 }
 
 function normalizeApprovedUrl(input) {

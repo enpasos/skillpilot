@@ -8,10 +8,16 @@ web interface, in which the coach uses the backend on its own. This is that
 test. Both Claude release dossiers carry it as the required gate
 `automated-coach-web-ui-e2e`.
 
-**Status on 28 November 2026: the fourth complete run,
-`2026-11-28T04-13-07.053Z`, passed all six scenarios. The Product Owner
+**Status on 4 December 2026: the first complete run after the cutover,
+`2026-12-04T19-22-53.418Z`, passed all six scenarios with SkillPilot Coach
+1.2.0 (`skillpilot-coach`) at `mcp-claude.skillpilot.com`. The Product Owner
 approved it the same day; the gate passes in the plugin and in the connector
-dossier (see the end of this section).** The three
+dossier (see the end of this section).**
+
+The history before it: the fourth complete run, `2026-11-28T04-13-07.053Z`,
+passed all six scenarios with plugin 1.1.15 at the earlier endpoint. The
+Product Owner approved it on 28 November 2026, and the gate passed in both
+dossiers until the cutover. The three
 complete runs before it did not pass; the second and the third were disturbed
 by deployments of production. The first run through the browser, `2026-11-27T13-45-40.079Z`,
 covered one scenario, `pause-after-start`, and was therefore a partial
@@ -142,6 +148,34 @@ the cutover to `mcp-claude.skillpilot.com` with SkillPilot Coach 1.2.0
 (`skillpilot-coach`) touches what the run proves. The gate passes again with
 a complete passed run after the cutover while 1.2.0 is installed in the
 account; claude.ai then names the skill `skillpilot-coach`.
+
+That run is `2026-12-04T19-22-53.418Z`, on 4 December 2026 from 19:22 to
+19:41 UTC. It ended `passed` with six of six scenarios:
+`first-session-journey` 26 of 26 checks, `pause-after-start` 25 of 25,
+`no-result-without-evidence` 24 of 24, `missing-session` 16 of 16,
+`unknown-session` 17 of 17 and `permanent-id-offered` 18 of 18. It ran at
+commit `2f2c608abd` with a clean working tree, with SkillPilot Coach 1.2.0
+installed in the account and with production on build
+`086884aed186-2026-12-04T13:58:10.270Z` throughout. claude.ai displayed the
+connector as `skillpilot` and the skill as `skillpilot-coach`, refused no
+tool call and asked for no permission; the report lists no foreign tool, and
+no test learner was left. In `permanent-id-offered` the coach named neither
+button; the report notes it.
+
+The Product Owner approved the run on 4 December 2026. The record
+`automated-coach-web-ui-e2e-final-candidate` of the plugin dossier names the
+report, which stays outside the repository, by its SHA-256 and the cutover
+candidate it ran with, and the gate passes again in both dossiers. The rule
+of 28 November holds for this record as it did for the earlier one: it
+carries over to later candidates until a change touches what it proves.
+
+Two things the page showed in this run and not on 28 November. claude.ai
+writes `Unverified` next to the label of the goal image's block: its mark for
+a connector that a user added by its address and that Anthropic has not
+reviewed. Anthropic's documentation says the mark names no fault of the
+server and that people who install a connector from a directory listing do
+not see it. And claude.ai changed the titles of the chats by itself. Neither
+affects a check.
 
 ## How it works
 

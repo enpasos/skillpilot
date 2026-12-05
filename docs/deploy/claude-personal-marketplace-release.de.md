@@ -6,13 +6,60 @@ Version 1.2.0. Er verteilt genau einen konkreten Claude-Plugin-Kandidaten; der
 Marketplace-Mechanismus selbst verändert diesen Kandidaten nicht. Es handelt sich nicht um
 einen von Anthropic kuratierten oder von Anthropic verifizierten Eintrag. Version 1.2.0 ist seit
 dem 4. Dezember 2026 im öffentlichen persönlichen Marketplace veröffentlicht, unter dem neuen
-Namen des Plugins. Die Installation mit Claude Code aus der öffentlichen Quelle ist geprüft, und
+Namen des Plugins. Version 1.2.1, die das Icon des Plugins ergänzt, ist vorbereitet und nicht
+veröffentlicht (nächster Abschnitt). Die Installation mit Claude Code aus der öffentlichen Quelle ist geprüft, und
 dort wurde beobachtet, was eine Installation des früheren Plugins nach der Aktualisierung des
 Marketplace zeigt. Die Abschnitte zu den Versionen 1.1.14 bis 1.1.16 stehen bisher nur in der
 [englischen Fassung](claude-personal-marketplace-release.md).
 Die vollständige Abnahme im echten Client steht weiterhin aus; die Repository-Veröffentlichung belegt weder
 eine Installation noch eine Synchronisierung in jedem Konto.
 Früher veröffentlichte Pakete und deren Nachweise bleiben unveränderliche Historie.
+
+## 1.2.1 Listing-Icon und Datenschutz-URL
+
+Am 5. Dezember 2026 hat der Product Owner entschieden, dass das Plugin sein Icon und seine
+Datenschutz-URL trägt, bevor es bei Anthropic eingereicht wird, und die lokale Vorbereitung der
+Version 1.2.1 freigegeben. Der Grund ist eine Regel von Anthropics Validator:
+`claude plugin validate --strict` aus Claude Code 2.1.332 lässt 1.2.0 bestehen, warnt mit
+`ICON_MISSING`, vermerkt `PRIVACY_URL_MISSING` und sagt, dass ein Icon im Plugin-Ordner nur einmal
+zum Icon des Eintrags wird: beim ersten Speichern oder Einreichen des Plugins im Entwicklerportal.
+Version 1.2.1 ist vorbereitet und nicht veröffentlicht: Der Marketplace, der Download der Website
+und jede Installation tragen weiterhin 1.2.0. Eingereicht wurde nichts.
+
+Version 1.2.1 ergänzt zwei Dinge und ändert keine Coaching-Regel: `.claude-plugin/icon.png`, den
+SkillPilot-Papierflieger, bytegleich mit dem 512-Pixel-Icon des Konnektors
+`ai/claude/connector-v1/assets/icon-512.png` (SHA-256
+`3d46b8a80ef081878bb28bce7915b4d1308a45e75f8771dedcf23aeb2f277052`), und das Manifestfeld
+`privacyPolicyUrl` mit `https://mcp-claude.skillpilot.com/privacy`. Das Manifest nennt keinen
+Schlüssel `icon`; der Validator findet die Datei an ihrem üblichen Pfad. Name, Adresse des
+Konnektors, Skill und Referenzen sind bytegleich mit 1.2.0. Es ist also dasselbe Plugin am selben
+Endpunkt, ein installiertes 1.2.0 behält seine Verbindung, und der Nachweis des automatisierten
+Coach-Tests über die Weboberfläche vom 4. Dezember 2026 gilt weiter. Dem Rat des Validators, eine
+Installationszeile für Claude Code in die README aufzunehmen, folgt das Paket nicht, weil das
+Plugin nur den bezahlten Claude-Web-Chat zusagt.
+
+Die acht installierbaren Dateien ergeben ein Archiv mit 144.770 Bytes und SHA-256
+`f98e76f6e195b5222711a27016e5a211aec543ff2a5f2755bfe5ddacad55142b`; zwei unabhängige Builds
+waren bytegleich. Der Kandidaten-Digest des Plugins ist
+`610f9baa9f2160bb83347f451df5e40ce684c335a56995dd402e6a3a9bf8e210` über der Basisrevision
+`b63462bd983fd7d18a999300535ee31136da124d`. Der strikte Validator 2.1.332 meldet für das Paket und
+für eine lokale Kopie im Aufbau des Marketplace-Repositorys keine Warnung; sein einziger
+verbleibender Rat ist die Installationszeile. Das Dossier 1.2.0 liegt unverändert unter
+`release/history/1.2.0/`, und sein Archiv mit 51.740 Bytes wurde unverändert in die aufbewahrte
+Download-Historie aufgenommen.
+
+Zwei Werkzeuge haben sich mit dem Icon geändert. Die stündliche öffentliche Prüfung lässt das
+Plugin-Archiv bis zu einer eigenen Grenze von 1 MiB zu, weil das Archiv größer ist als die
+allgemeine Grenze von 65.536 Bytes je Antwort; solange die Produktion noch 1.2.0 ausliefert, prüft
+sie diesen Build gegen sein archiviertes Dossier. Die Marketplace-Validierung nutzt in diesem
+Repository und in der Vorlage für das öffentliche Repository Claude Code 2.1.332, das Anthropics
+Verzeichnisprüfungen ausführt; das öffentliche Repository behält 2.1.241 bis zum nächsten Export.
+
+Der Marketplace-Export bleibt auf das veröffentlichte 1.2.0 festgelegt, bis der Quellstand von
+1.2.1 auf `main` liegt: `node scripts/claude_marketplace_release.mjs check` meldet den Export 1.2.0
+und `MARKETPLACE_EXPORT_PENDING` für 1.2.1. Die Festlegung auf 1.2.1, die Veröffentlichung im
+Marketplace und der Rollout des Website-Downloads brauchen jeweils die Anweisung des Product
+Owners.
 
 ## 1.2.0 neuer Name und der eine Endpunkt
 
@@ -85,7 +132,7 @@ Der Pull Request im Marketplace, der `plugins/skillpilot-coach` hinzufügt und
 `plugins/skillpilot-coach-v1` löscht, wurde mit Head-SHA-Schutz als öffentliche Revision
 `811aeaa23306a0c3e4f6bda047f3996bde2886a7` per Squash gemergt. Ein frischer HTTPS-Klon dieser
 Revision bestand beide strikten Validierungen des lokalen Claude Code 2.1.332; der Workflow des
-Marketplace behält seinen festgelegten Validator 2.1.241. Ein isoliertes Profil installierte das
+Marketplace behielt seinen festgelegten Validator 2.1.241 (2.1.332 ab dem Export von 1.2.1). Ein isoliertes Profil installierte das
 Plugin aus der öffentlichen Quelle, und der entfernte Head blieb währenddessen unverändert. Die
 Prüfung des Repositorys wurde um `2026-12-04T14:26:51.567Z` festgehalten.
 
@@ -126,10 +173,13 @@ Installationsweg (`CLAUDE_MARKETPLACE_INSTALLATION_ENABLED` ist `false`, gebunde
 Marketplace-Anleitung galt dem Plugin des früheren Namens und geht nicht auf den neuen über. Der
 Marketplace-Weg kehrt in der Anleitung mit einer eigenen Entscheidung zurück.
 
-Alle 14 erforderlichen Gates des Plugin-Dossiers sind offen. Der automatisierte Coach-Test über
-die Weboberfläche von Claude hat mit 1.1.15 bestanden und galt für 1.1.16 weiter. Er ist wieder
-offen (Product Owner, 4. Dezember 2026), weil er an der früheren Adresse und mit dem früheren
-Namen des Plugins lief. Er wird nach der Umschaltung mit installiertem 1.2.0 wiederholt.
+Von den 14 erforderlichen Gates des Plugin-Dossiers ist eines erfüllt, 13 sind offen. Der
+automatisierte Coach-Test über die Weboberfläche von Claude hat mit 1.1.15 bestanden und galt für
+1.1.16 weiter. Die Umschaltung hat ihn wieder geöffnet (Product Owner, 4. Dezember 2026), weil er
+an der früheren Adresse und mit dem früheren Namen des Plugins lief. Der Lauf
+`2026-12-04T19-22-53.418Z` hat nach der Umschaltung mit installiertem 1.2.0 sechs von sechs
+Szenarien bestanden; der Product Owner hat ihn am selben Tag angenommen, und dieses Gate ist
+wieder erfüllt.
 
 ## 1.1.13 Veröffentlichung der Assessment-Direkteinstiege
 
@@ -1213,8 +1263,8 @@ den persönlichen Ablauf **Add from a repository**. Die Bereitstellung des gesam
 würde zudem die Veröffentlichungsfläche weit über das geprüfte
 Plugin hinaus vergrößern. Das Ziel-Repository ist daher ein kleiner, generierter Publikationsbaum.
 
-Der Generator kopiert exakt die sieben in der bestehenden Allowlist `publicationFiles`
-aufgeführten Dateien. Er kopiert niemals Pakettests, Builder, Release-Nachweise, Lernendendaten,
+Der Generator kopiert exakt die Dateien der Allowlist `publicationFiles` der jeweiligen Version:
+acht ab 1.2.1, mit dem Icon, und sieben davor. Er kopiert niemals Pakettests, Builder, Release-Nachweise, Lernendendaten,
 Sitzungen, Zugangsdaten oder sonstige Monorepo-Inhalte. Die exportierten Dateien sind
 byte-identisch zum Direktinstallations-Kandidaten, dessen Version und SHA-256 im
 Marketplace-Zweig fest gebunden sind.

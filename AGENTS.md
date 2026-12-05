@@ -1667,7 +1667,8 @@ Bremsmuster"). Nothing was submitted.
   `SETUP.md` still describe Android use; the next plugin version corrects them.
 - Both checkers run in the Claude job of CI. The plugin dossier has 14 required
   gates, the connector dossier 17; `automated-coach-web-ui-e2e` passed in both
-  until the cutover candidate reopened it on 4 December 2026 (below).
+  until the cutover candidate reopened it on 4 December 2026, and passes
+  again with the run of that evening (below).
 
 On **3 December 2026** the Product Owner decided that **Claude has one
 endpoint**, and that it is `https://mcp-claude.skillpilot.com/mcp`. Nothing
@@ -1802,12 +1803,49 @@ was submitted, deployed or published.
   both dossiers**: the run of 28 November 2026 was made at the earlier
   endpoint with the plugin's earlier name, and the cutover touches what it
   proves. It is run again after the cutover with 1.2.0 installed. This is the
-  one exception to "a new plugin candidate needs no new complete run"; all 14
-  and 17 required gates are pending. The plugin checker refuses for this gate
+  one exception to "a new plugin candidate needs no new complete run". The
+  plugin checker refuses for this gate
   every record made with a plugin of another name, and the web harness
   records a load of the earlier plugin's skill as that skill, never as the
   candidate's. A record of a Product Owner approval or a change of a gate's
   state is written only on his explicit word.
+- **The gate passes again (Product Owner, 4 December 2026).** Run
+  `2026-12-04T19-22-53.418Z` passed six of six scenarios with SkillPilot
+  Coach 1.2.0 at the one endpoint, production on build `086884aed186`
+  throughout and no test learner left; claude.ai displayed the connector as
+  `skillpilot` and the skill as `skillpilot-coach`. He approved it the same
+  day. The record `automated-coach-web-ui-e2e-final-candidate` names the
+  report by its SHA-256 and the cutover candidate; it carries over to later
+  candidates until a change touches what it proves. Of the required gates
+  this one passes; the other 13 of the plugin dossier and 16 of the connector
+  dossier are pending. Details:
+  `docs/qa-ci/claude-coach-web-e2e.md`.
+- **Decisions for the submission (Product Owner, 5 December 2026).** (1) The
+  plugin carries its icon and its privacy URL before the first submission:
+  SkillPilot Coach 1.2.1 adds `.claude-plugin/icon.png` (the SkillPilot paper
+  plane, byte-identical to `ai/claude/connector-v1/assets/icon-512.png`) and
+  the manifest field `privacyPolicyUrl`, because Anthropic's validator takes
+  the listing icon from the plugin folder only at the first save in the
+  developer portal. Name, endpoint, Skill and references are those of 1.2.0,
+  so the web test record carries over. 1.2.1 is prepared and not published;
+  publishing, deploying and submitting stay his instructions. (2) The first
+  carousel image shows the opening of upper-stage Mathematics; the Physics
+  opening image spells "erklaeren". (3) Evidence for the four shared security
+  records (24-hour learning session, separation of OAuth and learning
+  session, permanent-ID nondisclosure, and the negative, replay, Origin and
+  redaction cases) is the named backend tests of the Claude lane in the
+  complete green CI of the commit production runs, together with what was
+  observed on production: the coach web run and the public edge checks of
+  section 5 of the connector runbook. The manual lane with MCP Inspector and
+  a reviewer profile in `ai/claude/connector-v1/reviewer-test-plan.md` is no
+  condition of these gates any more and is kept for a Verified review by
+  Anthropic. Expiry after exactly 24 hours and log redaction are then proven
+  by tests only. (4) The record for all tools and both MCP Apps on hosted
+  Claude comes from the automated coach web test, which gets scenarios for
+  card practice with Verified Recall, an exam through the assessment
+  shortcut, the choice of area and goal, and the learning plan; the run of
+  4 December exercised three tools and one app. Each record is written as
+  `recorded` and becomes `approved` only on his word.
 
 On **24 September 2026**, the Product Owner explicitly authorized trying the
 documented ChatGPT archive upload and adapting the server to native desktop
@@ -4764,7 +4802,7 @@ When an LLM/agent works on this repo, it should:
 * **Leave production and the run's files alone while the coach web test runs** (rule since 28 November 2026):
   * `node scripts/claude_coach_web_e2e.mjs run` judges the coach through claude.ai against production. A run is valid only while one build answers throughout. Deployments spoiled two complete runs: `2026-11-27T16-06-51.819Z`, and `2026-11-28T03-52-18.153Z`, which began four minutes after the merge of #242.
   * The agent that starts a run tells the person, and says "deploy ok" when the run has ended. Until then no agent deploys, asks for a deployment or switches the branch of the checkout the run uses. No agent changes the files the run binds either: `scripts/claude_coach_web_e2e.mjs`, `scripts/claude_plugin_e2e.mjs`, `scripts/claude_plugin_e2e_assertions.mjs`, `scripts/config/claude-coach-web-e2e.json`, `ai/claude/plugin-e2e/` and the plugin package. A run in progress shows in the process list: `ps -eo args | grep '[c]laude_coach_web_e2e.mjs run'`.
-  * A new plugin candidate needs no new complete run (Product Owner, 28 November 2026). The record `automated-coach-web-ui-e2e-final-candidate` names run `2026-11-28T04-13-07.053Z` and the candidate it ran with, and it carries over to later candidates by itself; do not rebind it. Further runs are regression checks and block no candidate. Exception (Product Owner, 4 December 2026): the cutover candidate 1.2.0 changes endpoint and plugin name, so the gate is open again in both dossiers until a complete run passes after the cutover.
+  * A new plugin candidate needs no new complete run (Product Owner, 28 November 2026). The record `automated-coach-web-ui-e2e-final-candidate` names run `2026-11-28T04-13-07.053Z` and the candidate it ran with, and it carries over to later candidates by itself; do not rebind it. Further runs are regression checks and block no candidate. Exception (Product Owner, 4 December 2026): the cutover candidate 1.2.0 changed endpoint and plugin name, so the gate was open again in both dossiers until a complete run passed after the cutover. That run is `2026-12-04T19-22-53.418Z`, approved the same day; the record names it and the cutover candidate and carries over in the same way.
 
 * **Use the two CI tiers** (Product Owner decision of 11 November 2026):
   * Remote CI is the final quality control, not a step after every intermediate change.

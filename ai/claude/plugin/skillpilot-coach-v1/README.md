@@ -2,9 +2,9 @@
 
 SkillPilot Coach is the public-plugin candidate for curriculum-grounded
 SkillPilot learning coaching. Its product scope is limited to eligible paid
-Claude Chat on the Web. Version 1.2.0 is the sole current replacement
+Claude Chat on the Web. Version 1.2.1 is the sole current replacement
 candidate. Local preparation does not establish deployment, Marketplace
-publication or real-client acceptance. The published 1.1.16 Marketplace
+publication or real-client acceptance. The published 1.2.0 Marketplace
 package and website download remain immutable; older packages are not a
 fallback for testing this candidate.
 
@@ -14,9 +14,9 @@ own acceptance record (Product Owner, 28 November 2026). Earlier
 direct-install packages were demonstrated in paid Claude Web chat, and the
 Product Owner used an earlier account-level direct installation with a Claude
 Pro account in the native Claude app on Android. Those observations are
-history and do not transfer to the 1.2.0 candidate. Exact-candidate
+history and do not transfer to the 1.2.1 candidate. Exact-candidate
 direct-install and public-listing installation in paid Claude Web chat remain
-pending until they are verified for 1.2.0. iOS, Claude Desktop Chat, Cowork
+pending until they are verified for 1.2.1. iOS, Claude Desktop Chat, Cowork
 and public Claude Code remain outside this candidate's claims.
 
 ## Install and start
@@ -80,7 +80,7 @@ remote SkillPilot connector. The fourteen base MCP tools, the two optional asses
 come from that connector; the plugin does not duplicate their schemas,
 resources, or UI bytes.
 
-Version 1.2.0 retains the immediate explanation of a new concept in an ordinary
+Version 1.2.1 retains the immediate explanation of a new concept in an ordinary
 understanding goal, building on what the learner already knows. Questions,
 restating an idea and optional practice remain available; evidence and exam
 rules still apply. Use this candidate with the updated local Claude backend.
@@ -89,7 +89,7 @@ backend contract tests validate the updated server guidance separately.
 
 In a learning unit the coach uses its opening question, learning promise and relevant prerequisites. Individual evidence and section-specific planning credit guide the conversation. Learners can practise a credited goal on request and choose separately whether to include such goals in their plan.
 
-Version 1.2.0 retains deliberate assessment-shortcut entry from the coach. Ask which
+Version 1.2.1 retains deliberate assessment-shortcut entry from the coach. Ask which
 assessments are available; the coach offers only current reviewed choices by
 their exact titles. An explicit choice starts the assessment in the same
 learning session without preliminary section selection. Inspection starts
@@ -97,7 +97,7 @@ nothing and reveals no task or solution. Section-specific waived preparation
 never becomes global mastery. These optional tools require the current server
 contract. Learners can return to the regular learning path during an attempt.
 
-Version 1.2.0 retains the evidence check before reporting task or goal completion. It
+Version 1.2.1 retains the evidence check before reporting task or goal completion. It
 keeps internal assessment deliberation out of learner-facing text and speech.
 For an ordinary goal or a passed exam, the coach decides privately from the
 learner's work and saves demonstrated mastery immediately. After the write is
@@ -127,7 +127,7 @@ plugin version. Old cached inputs are rejected; they must not be reintroduced
 to make an old installation work. OAuth, learner-session, tool identity and
 backend-owned progression boundaries remain unchanged.
 
-Version 1.2.0 keeps the chat plan-first with a compact plan status formulated by
+Version 1.2.1 keeps the chat plan-first with a compact plan status formulated by
 the backend. Claude quotes `learningPlanToday.text` verbatim and adds no counts
 or judgement of its own, for example:
 “Mathematik: Tagesziel 2 von 3 · im Plan” and
@@ -175,7 +175,7 @@ from inside the Android app, Claude Desktop Chat, Cowork, hooks, subagents, or
 public Claude Code. Those surfaces require their own acceptance evidence and a
 later reviewed release before SkillPilot can advertise them.
 
-The historical direct-install observations are not evidence for 1.2.0 or for
+The historical direct-install observations are not evidence for 1.2.1 or for
 a public listing. Submission readiness requires the paid Claude Web acceptance
 and the other release gates of this candidate. Both listings, the SkillPilot
 connector and this plugin, go through Anthropic's developer portal at

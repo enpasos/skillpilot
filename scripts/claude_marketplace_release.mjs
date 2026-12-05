@@ -83,6 +83,18 @@ const earlierNamePublicationFiles = [
   "skills/skillpilot-coach-v1/references/task-closure.md",
   "skills/skillpilot-coach-v1/references/verified-recall.md",
 ];
+// Version 1.2.0 was published under the current name without the plugin icon, which
+// arrives with 1.2.1.
+const iconlessVersions = new Set(["1.2.0"]);
+const iconlessPublicationFiles = [
+  ".claude-plugin/plugin.json",
+  ".mcp.json",
+  "README.md",
+  "SETUP.md",
+  "skills/skillpilot-coach/SKILL.md",
+  "skills/skillpilot-coach/references/task-closure.md",
+  "skills/skillpilot-coach/references/verified-recall.md",
+];
 const publishedPluginProfiles = new Map([
   [claudePluginId, {
     displayName: "SkillPilot Coach",
@@ -99,6 +111,7 @@ const compareCodeUnits = (left, right) =>
 function publicationFilesOfVersion(version) {
   if (legacyInstructionVersions.has(version)) return legacyPublicationFiles;
   if (separateExamReferenceVersions.has(version)) return separateExamReferencePublicationFiles;
+  if (iconlessVersions.has(version)) return iconlessPublicationFiles;
   return claudePluginIdOfVersion(version) === earlierClaudePluginId
     ? earlierNamePublicationFiles
     : publicationFiles;
@@ -1066,7 +1079,7 @@ export function validateClaudeMarketplaceWorkflow(
   for (const requiredWorkflowText of [
     "working-directory: marketplace",
     "node-version: 22",
-    "run: npm install --global @anthropic-ai/claude-code@2.1.241",
+    "run: npm install --global @anthropic-ai/claude-code@2.1.332",
     'canonical="${GITHUB_WORKSPACE}/canonical/ai/claude/plugin/skillpilot-coach-v1"',
     `artifact="\${RUNNER_TEMP}/${lane.plugin.name}-${lane.plugin.version}.plugin"`,
     'node --input-type=module - "${canonical}" "${artifact}" <<\'NODE\'',

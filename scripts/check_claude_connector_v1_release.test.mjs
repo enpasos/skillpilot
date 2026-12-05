@@ -172,10 +172,10 @@ test("Claude v1 dossier is a structurally valid pre-submission candidate", () =>
   assert.ok(gates.gates.some(
     ({ id }) => id === "hosted-claude-all-fourteen-tools-two-apps",
   ));
-  // Open again since 4 December 2026: the run of 28 November was made at the earlier
-  // endpoint, and the cutover touches what it proves.
+  // The run of 28 November was made at the earlier endpoint, and the cutover touched what
+  // it proves. The gate passes again with the run of 4 December 2026 at the one endpoint.
   const web = gates.gates.find(({ id }) => id === "automated-coach-web-ui-e2e");
-  assert.equal(web.status, "pending");
+  assert.equal(web.status, "pass");
   assert.deepEqual(web.evidence, ["plugin:automated-coach-web-ui-e2e-final-candidate"]);
   assert.equal(
     gates.gates.some(({ id }) => (

@@ -26,11 +26,19 @@ const historicalReleaseRoot = `${releaseRoot}/history`;
 const connectorContractBaselinePath =
   "ai/claude/connector-v1/release/contract-baseline.json";
 // The published name since 1.2.0; the dossiers through 1.1.16 under release/history
-// keep the earlier name skillpilot-coach-v1 and the endpoint served before the cutover.
+// keep the earlier name skillpilot-coach-v1 and the endpoint served before the cutover,
+// the dossier of 1.2.0 the current name.
 const expectedPluginIdentity = "skillpilot-coach";
-const expectedPluginVersion = "1.2.0";
+const expectedPluginVersion = "1.2.1";
 const archiveLabel = `${expectedPluginIdentity}.plugin`;
 const expectedHistoricalReleaseFiles = new Map([
+  ["1.2.0/contract-baseline.json", "d390b46ee33cbf7963fd2d89764d233d6e62b8ead7561e1c96302d54df6b829a"],
+  ["1.2.0/direct-install-beta.json", "32ff2c32b6dd1b4ad33f664306362f25a8313f4a27d62160e9fbe1d233af6717"],
+  ["1.2.0/evidence-manifest.json", "238c9fd31b9a22faf158812201e5db45d16a8696e67a672645269d44e905903d"],
+  ["1.2.0/lifecycle.json", "5ba58eff1cfdc6ab5c7685bde6996306df6581a48bf3fb04f9e7d994db76a0a8"],
+  ["1.2.0/marketplace-publication.json", "9956c7c0a0cedc8b2b2813c98fceef24540f763550c27b15824ced43da337be4"],
+  ["1.2.0/release-gates.json", "78a1239f165499664678e6485f84393c332b62427f9ef720d32b14c4c1c81a15"],
+  ["1.2.0/support-readiness-drill.template.md", "c5006d76a0a8cd36cc26a951c18fc2cbe7b39f0774d08fa41d93dc6bc6700a76"],
   ["1.1.16/contract-baseline.json", "5843385bec0734afd701b6a5b5e3ba33f45763c0508f5d85fc6a1b867a9f5f56"],
   ["1.1.16/direct-install-beta.json", "d76f6ef67c6e661a1307a068b2c938ae66af774758e96edffcc8cb4f299d88a9"],
   ["1.1.16/evidence-manifest.json", "4465f056f0504a54b6bbc70e1ce56cab31f6fb3cf37fea8a7fbabc16320ad38d"],
@@ -371,15 +379,15 @@ export function verifyClaudePluginV1Release({
     "Plugin lifecycle must exclude Claude Free, iOS, Android in-app installation, Desktop Chat, Cowork, public Claude Code, hooks and subagent claims.",
   );
   check(
-    lifecycle?.productOwnerAuthorization?.approvedAt === "2026-12-04"
+    lifecycle?.productOwnerAuthorization?.approvedAt === "2026-12-05"
       && lifecycle?.productOwnerAuthorization?.approvedBy === "product-owner"
-      && /local preparation of the exact SkillPilot Coach 1\.2\.0 candidate/u.test(lifecycle?.productOwnerAuthorization?.scope ?? "")
-      && /Preserve all published 1\.1\.16 files and evidence/u.test(lifecycle?.productOwnerAuthorization?.scope ?? "")
+      && /local preparation of the exact SkillPilot Coach 1\.2\.1 candidate/u.test(lifecycle?.productOwnerAuthorization?.scope ?? "")
+      && /Preserve all published 1\.2\.0 files and evidence/u.test(lifecycle?.productOwnerAuthorization?.scope ?? "")
       && /all external publication and exact-candidate host acceptance remain pending/u.test(lifecycle?.productOwnerAuthorization?.scope ?? "")
       && Array.isArray(lifecycle?.productOwnerAuthorization?.excludes)
       && lifecycle.productOwnerAuthorization.excludes.some((entry) => /Developer-portal submission, Marketplace publication, guide activation and credential changes/u.test(entry))
       && lifecycle.productOwnerAuthorization.excludes.some((entry) => /Connector Directory/u.test(entry)),
-    "Plugin lifecycle must record local 1.2.0 preparation authority without submission or publication.",
+    "Plugin lifecycle must record local 1.2.1 preparation authority without submission or publication.",
   );
   check(
     lifecycle?.releaseLine?.major === 1

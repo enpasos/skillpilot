@@ -2,6 +2,7 @@ package com.skillpilot.backend.connectors.claude.v1.publication;
 
 import static org.hamcrest.Matchers.containsString;
 import static org.junit.jupiter.api.Assertions.assertEquals;
+import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
@@ -63,6 +64,30 @@ class ClaudeV1PluginPublicationControllerTest {
                 .andReturn().getResponse().getContentAsByteArray();
         assertEquals(plugin.path("sha256").asText(), sha256(artifactBytes));
         assertEquals(plugin.path("bytes").asInt(), artifactBytes.length);
+    }
+
+    /**
+     * The build keeps the published 1.2.0 archive beside the current candidate, so the version
+     * cannot be bound to other bytes; the backend serves only the archive its index names.
+     */
+    @Test
+    void retainsThePublishedArchiveInTheGeneratedClasspathWithoutServingIt() throws Exception {
+        String publishedDigest = "01dda76db9e6fa64a1e95154208321febb6869ef5c86d9a1a94721ee33a64f2f";
+        String publishedPath = PLUGIN_ID + "/1.2.0/sha256-" + publishedDigest + "/" + PLUGIN_ID + "-1.2.0.plugin";
+        DefaultResourceLoader loader = new DefaultResourceLoader();
+        byte[] retained = loader.getResource(ClaudeV1PluginPublicationController.DEFAULT_RESOURCE_ROOT + publishedPath)
+                .getContentAsByteArray();
+        assertEquals(51740, retained.length);
+        assertEquals(publishedDigest, sha256(retained));
+
+        ObjectMapper mapper = new ObjectMapper();
+        var plugin = mapper.readTree(loader.getResource(ClaudeV1PluginPublicationController.DEFAULT_INDEX_LOCATION)
+                .getContentAsByteArray()).path("plugins").get(0);
+        assertNotEquals("1.2.0", plugin.path("version").asText());
+        MockMvc mvc = MockMvcBuilders.standaloneSetup(
+                new ClaudeV1PluginPublicationController(loader, mapper)).build();
+        mvc.perform(get(ClaudeV1PluginPublicationController.PUBLIC_BASE_PATH + "/" + publishedPath))
+                .andExpect(status().isNotFound());
     }
 
     @Test
