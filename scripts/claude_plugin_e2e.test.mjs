@@ -5,10 +5,12 @@ import { dirname, join, resolve } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import {
-  assertCleanAncestors, buildPluginCopy, checkedSources, childEnvironment, compareVersions, createEventCollector,
-  parseRunArguments, readCandidate, renderTranscript, sanitizeReport, toolInputDifferences, toolInputsOf, validateConfig,
+  BackendClient, assertCleanAncestors, buildPluginCopy, checkedSources, childEnvironment, compareVersions, createEventCollector,
+  parseRunArguments, planDate, readCandidate, renderTranscript, sanitizeReport, toolInputDifferences, toolInputsOf, validateConfig,
 } from './claude_plugin_e2e.mjs'
-import { evaluateScenario, preconditionProblem, summarizeRun, toolSucceeded, untilReached, validateSuite } from './claude_plugin_e2e_assertions.mjs'
+import {
+  APP_ONLY_TOOLS, CARD_PRACTICE, WEB_HOST, cardCounts, cardPracticeOpening, evaluateScenario, preconditionProblem, ratingsStoredBetween, storedCardRatings, summarizeRun, toolCoverage, toolSucceeded, unknownSuiteTools, untilReached, validateSuite,
+} from './claude_plugin_e2e_assertions.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const readJson = path => JSON.parse(readFileSync(resolve(root, path), 'utf8'))
@@ -68,8 +70,9 @@ test('the committed suite and configuration are valid and bound to the candidate
   assert.equal(sources.candidate.skillId, 'skillpilot-coach:skillpilot-coach')
   assert.ok(Object.keys(sources.candidate.files).includes('.mcp.json'))
   assert.match(sources.candidate.packageSha256, /^[0-9a-f]{64}$/u)
-  // The suite must cover the happy path, a refusal to store without evidence and the session boundary.
-  for (const id of ['first-session-journey', 'pause-after-start', 'no-result-without-evidence', 'missing-session', 'unknown-session', 'permanent-id-offered']) assert.ok(scenario(id), `Missing scenario ${id}`)
+  // The suite must cover the happy path, a refusal to store without evidence, the session boundary,
+  // and every connector tool and both MCP Apps (an exam, unit and goal choice with cards, two plans).
+  for (const id of ['first-session-journey', 'pause-after-start', 'no-result-without-evidence', 'missing-session', 'unknown-session', 'permanent-id-offered', 'direct-exam', 'unit-choice-cards-recall', 'plan-subject-switch']) assert.ok(scenario(id), `Missing scenario ${id}`)
 })
 
 test('malformed suites are rejected', () => {
@@ -279,13 +282,380 @@ test('host stream events become the checked event model', () => {
 })
 
 test('the recorded tool inputs are compared with the tools the connector lists', () => {
-  const listed = toolInputsOf([
-    { name: 'set_skillpilot_mastery', inputSchema: { properties: { language: {}, goalId: {}, learningSessionId: {}, expectedStateVersion: {}, clientRequestId: {}, earnedPoints: {}, evaluationCapability: {} }, required: ['goalId', 'expectedStateVersion', 'clientRequestId', 'learningSessionId'] } },
-    { name: 'get_skillpilot_coach_context', inputSchema: { properties: { learningSessionId: {}, language: {} }, required: ['learningSessionId'] } },
-  ])
+  const mastery = { name: 'set_skillpilot_mastery', annotations: { title: 'Set Mastery' }, inputSchema: { properties: { language: {}, goalId: {}, learningSessionId: {}, expectedStateVersion: {}, clientRequestId: {}, earnedPoints: {}, evaluationCapability: {} }, required: ['goalId', 'expectedStateVersion', 'clientRequestId', 'learningSessionId'] } }
+  const context = { name: 'get_skillpilot_coach_context', annotations: { title: 'Get SkillPilot Coach Context' }, inputSchema: { properties: { learningSessionId: {}, language: {} }, required: ['learningSessionId'] } }
+  const listed = toolInputsOf([mastery, context])
   assert.deepEqual(Object.keys(listed), ['get_skillpilot_coach_context', 'set_skillpilot_mastery'])
-  assert.deepEqual(listed.set_skillpilot_mastery, { required: ['clientRequestId', 'expectedStateVersion', 'goalId', 'learningSessionId'], optional: ['earnedPoints', 'evaluationCapability', 'language'] })
-  const differing = toolInputDifferences(listed)
+  assert.deepEqual(listed.set_skillpilot_mastery, { title: 'Set Mastery', required: ['clientRequestId', 'expectedStateVersion', 'goalId', 'learningSessionId'], optional: ['earnedPoints', 'evaluationCapability', 'language'] })
+  // What the connector lists: the tools a model can call and the component-only tools, apart.
+  const connector = (modelTools, appOnlyTools = []) => ({ toolInputs: toolInputsOf([...modelTools, ...appOnlyTools]), modelTools: modelTools.map(entry => entry.name), appOnlyTools: appOnlyTools.map(entry => entry.name) })
+  const differing = toolInputDifferences(connector([mastery, context]))
   // The coach context lost an optional field here, and every tool the connector did not list differs.
   assert.ok(differing.includes('get_skillpilot_coach_context') && !differing.includes('set_skillpilot_mastery') && differing.includes('set_skillpilot_focus'))
+  // The web test decides some calls by the title in the displayed label: a changed title differs too.
+  assert.ok(toolInputDifferences(connector([{ ...mastery, annotations: { title: 'Save Mastery' } }])).includes('set_skillpilot_mastery'))
+  assert.equal(toolInputsOf([{ ...mastery, annotations: undefined, title: 'Set Mastery' }]).set_skillpilot_mastery.title, 'Set Mastery', 'Without an annotated title the tool\'s own title counts')
+  assert.equal(toolInputsOf([{ ...mastery, annotations: undefined }]).set_skillpilot_mastery.title, null)
+  // The component-only tool is recorded beside the tools of the model and compared the same way.
+  const review = { name: APP_ONLY_TOOLS[0], annotations: { title: 'Save one flashcard rating' }, inputSchema: { properties: { learningSessionId: {}, goalId: {}, cardId: {}, reviewCapability: {}, rating: {}, expectedStateVersion: {}, clientRequestId: {}, language: {} }, required: ['learningSessionId', 'goalId', 'cardId', 'reviewCapability', 'rating', 'expectedStateVersion', 'clientRequestId'] } }
+  assert.ok(!toolInputDifferences(connector([mastery], [review])).includes(APP_ONLY_TOOLS[0]))
+  assert.ok(toolInputDifferences(connector([mastery], [{ ...review, inputSchema: { ...review.inputSchema, required: ['learningSessionId'] } }])).includes(APP_ONLY_TOOLS[0]))
+  assert.ok(differing.includes(APP_ONLY_TOOLS[0]), 'A connector that lists no component-only tool differs')
+  // A tool that changes sides differs although its title and inputs are the same: the model must
+  // never be offered the component-only tool, and a tool of the model is none of the component.
+  assert.ok(toolInputDifferences(connector([mastery, review])).includes(APP_ONLY_TOOLS[0]), 'The component-only tool offered to the model')
+  assert.ok(toolInputDifferences(connector([], [mastery, review])).includes('set_skillpilot_mastery'), 'A tool of the model listed as component-only')
+})
+
+test('the suite format for card practice, learning plans and an empty personalization', () => {
+  const problems = mutate => { const copy = clone(suite); mutate(copy); return validateSuite(copy).join(' ') }
+  const cards = copy => copy.scenarios.find(entry => entry.id === 'unit-choice-cards-recall')
+  const practice = copy => cards(copy).turns.find(turn => turn.kind === CARD_PRACTICE)
+  const plans = copy => copy.learnerProfiles['hessen-g9-oberstufe-mathematik-physik-mit-lernplan'].learningPlans
+  assert.ok(practice(suite) && plans(suite).length === 2 && suite.learnerProfiles['lineare-algebra'].personalization.length === 0)
+  assert.equal(problems(copy => { copy.learnerProfiles['hessen-g9-oberstufe-physik-grundkurs'].personalization = [] }), '', 'An empty list is a curriculum without a choice')
+  assert.match(problems(copy => { copy.learnerProfiles['lineare-algebra'].personalization = {} }), /lineare-algebra needs a list of personalization steps/u)
+  // Card practice needs the scenario's deck goals, a known rating, 1 to 5 cards and a turn before it.
+  assert.match(problems(copy => { delete cards(copy).cardDecks }), /card practice needs a launched session and the scenario's cardDecks.*a card expectation needs the scenario's cardDecks/u)
+  assert.match(problems(copy => { cards(copy).cardDecks = ['deck'] }), /cardDecks must name each deck goal of a launched learner once/u)
+  // A deck named twice would be read twice and each of its cards counted twice.
+  assert.match(problems(copy => { cards(copy).cardDecks.push(cards(copy).cardDecks[0]) }), /cardDecks must name each deck goal of a launched learner once/u)
+  assert.match(problems(copy => { practice(copy).rating = 'easy' }), /rating must be one of known, not_known/u)
+  for (const maxCards of [0, 6, 2.5]) assert.match(problems(copy => { practice(copy).maxCards = maxCards }), /maxCards must be 1 to 5/u)
+  assert.match(problems(copy => { cards(copy).turns.unshift({ ...practice(copy), id: 'early' }) }), /turn early: card practice cannot be the first turn/u)
+  assert.match(problems(copy => { copy.scenarios[0].expect.backend.recallPassedAtLeast = 1 }), /first-session-journey: a card expectation needs the scenario's cardDecks/u)
+  // Every stored rating gives its card a new schedule, so either rating can be counted; without a card practice nothing is.
+  assert.equal(problems(copy => { practice(copy).rating = 'not_known' }), '')
+  assert.match(problems(copy => { cards(copy).turns = cards(copy).turns.filter(turn => turn.kind !== CARD_PRACTICE) }), /cardsReviewedAtLeast needs a card practice/u)
+  // An expectation or condition of the wrong type would be skipped instead of checked.
+  for (const [key, value] of [['recallPassedAtLeast', '1'], ['cardsReviewedAtLeast', -1], ['newlyMasteredAtLeast', 1.5], ['newlyMasteredAtMost', null]]) assert.match(problems(copy => { cards(copy).expect.backend[key] = value }), new RegExp(`unit-choice-cards-recall: ${key} must be a count`, 'u'), key)
+  assert.match(problems(copy => { copy.scenarios[1].expect.backend.masteryUnchanged = 'yes' }), /pause-after-start: masteryUnchanged must be true or false/u)
+  assert.match(problems(copy => { cards(copy).turns.find(turn => turn.id === 'goal').precondition.newlyMasteredExactly = '1' }), /turn goal: newlyMasteredExactly must be a count/u)
+  assert.match(problems(copy => { cards(copy).turns.find(turn => turn.id === 'learn').until.newlyMasteredAtLeast = '2' }), /turn learn: newlyMasteredAtLeast must be a count/u)
+  assert.match(problems(copy => { cards(copy).turns.find(turn => turn.id === 'learn').precondition.requiredAction = 7 }), /turn learn: requiredAction must name the backend's action/u)
+  // The goals a learner names are bound by their IDs, each once.
+  for (const named of [[], ['Durch Rückwärtseinsetzen lösen'], 'x', [cards(suite).expect.backend.newlyMasteredGoals[0], cards(suite).expect.backend.newlyMasteredGoals[0]]]) assert.match(problems(copy => { cards(copy).expect.backend.newlyMasteredGoals = named }), /newlyMasteredGoals must name each goal once/u, JSON.stringify(named))
+  // A misspelt tool name is well-formed and tests nothing; the catalog of the candidate tells.
+  const tools = ['get_skillpilot_coach_context', ...suite.scenarios.flatMap(entry => entry.expect.requiredTools ?? []), ...suite.scenarios.flatMap(entry => entry.turns.flatMap(turn => [turn.precondition?.toolSucceeded, turn.until?.toolSucceeded])).filter(Boolean)]
+  assert.deepEqual(unknownSuiteTools(suite, tools), [])
+  const misspelt = clone(suite)
+  cards(misspelt).turns.at(-1).until = { toolSucceeded: 'star_skillpilot_verified_recall' }
+  cards(misspelt).expect.requiredTools.push('set_skillpilot_mastry')
+  misspelt.scenarios[1].expect.firstSkillPilotTool = 'get_skillpilot_context'
+  assert.deepEqual(validateSuite(misspelt), [], 'The format alone cannot tell')
+  assert.deepEqual(unknownSuiteTools(misspelt, tools), ['get_skillpilot_context', 'set_skillpilot_mastry', 'star_skillpilot_verified_recall'])
+  // A condition names one connector tool; a misspelt form or another type would never be met.
+  for (const name of ['Set Mastery', '', 7, null]) {
+    assert.match(problems(copy => { practice(copy).precondition = { toolSucceeded: name } }), /turn cards: toolSucceeded must name one connector tool/u, String(name))
+    assert.match(problems(copy => { cards(copy).turns.at(-1).until = { toolSucceeded: name } }), /turn recall: toolSucceeded must name one connector tool/u, String(name))
+  }
+  // A learning plan names one subject by its UUID, a label and 1 to 10 goals.
+  assert.match(problems(copy => { plans(copy)[0].landscapeId = 'Mathematik' }), /a learning plan needs landscapeId, label and 1 to 10 goals/u)
+  for (const goals of [0, 11]) assert.match(problems(copy => { plans(copy)[1].goals = goals }), /a learning plan needs landscapeId, label and 1 to 10 goals/u)
+  assert.match(problems(copy => { plans(copy)[1].landscapeId = plans(copy)[0].landscapeId }), /one learning plan per subject/u)
+  assert.match(problems(copy => { plans(copy).length = 0 }), /learningPlans must be a non-empty list/u)
+})
+
+test('a card practice follows the turn in which the coach opened it, and its stored ratings are its own', () => {
+  const cards = scenario('unit-choice-cards-recall')
+  const opened = tool('continue', 'start_skillpilot_memory_practice', { goalId: 'deck' }, { status: 'ready' })
+  assert.equal(cardPracticeOpening(cards, 'cards', [tool('start', 'get_skillpilot_coach_context', {}, { stateVersion: 1 }), opened]), opened)
+  // An opening in an earlier turn is not the component of the last answer; a failed one and the component's own calls are none.
+  assert.equal(cardPracticeOpening(cards, 'cards', [{ ...opened, turnId: 'learn' }]), undefined)
+  assert.equal(cardPracticeOpening(cards, 'cards', [tool('continue', 'start_skillpilot_memory_practice', {}, { status: 'ERROR', errorCode: 'STATE_CONFLICT' }, { isError: true })]), undefined)
+  assert.equal(cardPracticeOpening(cards, 'cards', [{ ...opened, component: true }]), undefined)
+  assert.equal(cardPracticeOpening(cards, 'start', [opened]), undefined, 'The first turn has no turn before it')
+  // The page may display the opening without a name: a call that may be it counts.
+  const undecided = tool('continue', 'unidentified:skillpilot verwendet', {}, { status: 'ready' }, { candidates: ['render_skillpilot_goal_visualization', 'start_skillpilot_memory_practice'] })
+  assert.equal(cardPracticeOpening(cards, 'cards', [undecided]), undecided)
+  // The component of the last answer: after a later learner message of the same turn the opening is no longer it.
+  const say = turnId => ({ type: 'user', turnId, text: 'Ja, weiter bitte.' })
+  const answer = turnId => ({ type: 'assistant', turnId, text: 'Hier sind deine Karten.' })
+  assert.equal(cardPracticeOpening(cards, 'cards', [say('continue'), opened, answer('continue')]), opened)
+  assert.equal(cardPracticeOpening(cards, 'cards', [say('continue'), opened, answer('continue'), say('continue'), answer('continue')]), undefined)
+  // The rating events of the practice itself do not hide the opening.
+  assert.equal(cardPracticeOpening(cards, 'cards', [say('continue'), opened, answer('continue'), { type: 'component', turnId: 'cards' }]), opened)
+  // A stored rating gives its card a new schedule: the cards whose schedule differs are counted.
+  const schedules = (...list) => ({ cards: { schedules: list } })
+  assert.equal(ratingsStoredBetween(schedules('a1'), schedules('a2', 'b1', 'c1')), 3)
+  assert.equal(ratingsStoredBetween(schedules('a1', 'b1'), schedules('a1', 'b2')), 1, 'A card rated again, known or not')
+  assert.equal(ratingsStoredBetween(undefined, schedules('a1')), 1)
+  assert.equal(ratingsStoredBetween(schedules('a1', 'b1'), schedules('a1', 'b1')), 0)
+  assert.equal(ratingsStoredBetween(schedules('a1'), {}), 0)
+  assert.equal(ratingsStoredBetween({ cards: { reviewed: 1 } }, { cards: { reviewed: 3 } }), 0, 'Counts alone tell no rating')
+  assert.equal(ratingsStoredBetween({}, {}), 0)
+  assert.equal(storedCardRatings([{ type: 'component', storedRatings: 2 }, { type: 'component' }, { type: 'tool', storedRatings: 5 }, { type: 'component', storedRatings: 1 }]), 3)
+})
+test('a precondition can require a tool that succeeded before', () => {
+  const run = journeyRun()
+  assert.equal(preconditionProblem({ toolSucceeded: 'set_skillpilot_mastery' }, run), undefined)
+  assert.equal(preconditionProblem({ toolSucceeded: 'set_skillpilot_mastery' }, { snapshots: [], events: run.events }), undefined, 'A tool condition alone needs no snapshot')
+  assert.equal(preconditionProblem({ toolSucceeded: 'set_skillpilot_focus' }, run), 'set_skillpilot_focus did not succeed before, scenario needs it')
+  assert.match(preconditionProblem({ toolSucceeded: 'set_skillpilot_mastery' }, { snapshots: run.snapshots }), /did not succeed before/u, 'Without events no tool succeeded')
+  // Together with the backend state, both must hold.
+  assert.equal(preconditionProblem({ toolSucceeded: 'set_skillpilot_mastery', requiredAction: 'teachActiveGoal', newlyMasteredExactly: 2 }, run), undefined)
+  assert.match(preconditionProblem({ toolSucceeded: 'set_skillpilot_mastery', requiredAction: 'orientActiveGoal' }, run), /scenario needs orientActiveGoal/u)
+  assert.match(preconditionProblem({ toolSucceeded: 'set_skillpilot_focus', requiredAction: 'teachActiveGoal' }, run), /set_skillpilot_focus did not succeed/u)
+  // A failed call and a call of the card component do not count.
+  run.events.push(tool('learn', 'set_skillpilot_focus', {}, { status: 'ERROR', errorCode: 'STATE_CONFLICT' }, { isError: true }), tool('cards', 'set_skillpilot_focus', {}, { status: 'SUCCESS' }, { component: true }))
+  assert.match(preconditionProblem({ toolSucceeded: 'set_skillpilot_focus' }, run), /did not succeed before/u)
+})
+
+test('card counts come from the stored card state of the deck goals', () => {
+  assert.deepEqual(cardCounts([]), { reviewed: 0, recallPassed: 0, schedules: [] })
+  assert.deepEqual(cardCounts([null, {}, { srsState: null }, { srsState: ['x'] }, { srsState: {} }]), { reviewed: 0, recallPassed: 0, schedules: [] })
+  const deck = { srsState: { unseen: { repetition: 0 }, once: { repetition: 1 }, often: { repetition: 4, verifiedRecall: { status: 'passed' } }, failed: { repetition: 2, verifiedRecall: { status: 'failed' } }, text: { repetition: '1' }, broken: 'x' } }
+  const counted = cardCounts([deck, { srsState: { other: { verifiedRecall: { status: 'passed' } } } }])
+  assert.deepEqual([counted.reviewed, counted.recallPassed, counted.schedules.length], [3, 2, 6])
+  assert.ok(counted.schedules.every(entry => /^[0-9a-f]{16}$/u.test(entry)) && new Set(counted.schedules).size === 6)
+  // One digest per card over its schedule: a rating of either kind changes its card's digest and no other.
+  const before = { srsState: { c1: { interval: 1, repetition: 1, ef: 2.6, nextReview: 1000, front: 'Frage', back: 'Antwort' }, c2: { interval: 1, repetition: 0, ef: 2.5, nextReview: 1000 } } }
+  const rated = card => ({ srsState: { ...before.srsState, c2: { ...before.srsState.c2, ...card } } })
+  const changed = after => ratingsStoredBetween({ cards: cardCounts([before]) }, { cards: cardCounts([after]) })
+  assert.equal(changed(before), 0)
+  assert.equal(changed(rated({ repetition: 1, ef: 2.6, nextReview: 2000 })), 1, 'known')
+  assert.equal(changed(rated({ nextReview: 2000 })), 1, 'not_known keeps the repetition at 0 and still moves the next review')
+  assert.equal(changed({ srsState: { ...before.srsState, c3: { interval: 1, repetition: 0, ef: 2.5, nextReview: 2000 } } }), 1, 'A card without a stored state before')
+  // The digest carries neither the card's ID nor its texts.
+  assert.ok(!JSON.stringify(cardCounts([before])).match(/c1|c2|Frage|Antwort/u))
+  assert.deepEqual(cardCounts([before]).schedules, cardCounts([{ srsState: { c2: before.srsState.c2, c1: { ...before.srsState.c1, front: 'Andere Frage' } } }]).schedules, 'Order and texts do not matter')
+})
+
+test('a card practice is judged by the component\'s calls, the rated cards and the stored card state', () => {
+  const DECK = '73fa3e31-7e9d-54a0-988e-dd2500e31546'
+  const journey = scenario('first-session-journey')
+  const withCards = { ...journey, cardDecks: [DECK], expect: { ...journey.expect, backend: { ...journey.expect.backend, cardsReviewedAtLeast: 1, recallPassedAtLeast: 1 } } }
+  const practised = (practice = {}, [before, after] = [{ reviewed: 0, recallPassed: 0 }, { reviewed: 2, recallPassed: 1 }]) => {
+    const run = journeyRun()
+    Object.assign(run.snapshots[0], { cards: before })
+    Object.assign(run.snapshots.at(-1), { cards: after })
+    run.events.push(
+      tool('cards', APP_ONLY_TOOLS[0], { goalId: DECK }, { status: 'SUCCESS' }, { component: true }),
+      { type: 'component', turnId: 'cards', name: CARD_PRACTICE, displayed: false, cardsRated: 2, storedRatings: 2, ratedBy: 'test-program', ...practice },
+    )
+    return run
+  }
+  const checkOf = (result, id) => result.checks.find(entry => entry.id === id)
+  const result = evaluateScenario(withCards, practised())
+  assert.deepEqual(result.failures, [])
+  for (const id of ['tools-no-app-only', 'component-tools-app-only', 'component-tools-no-errors', 'card-practice-rated', 'card-ratings-stored', 'backend-cards-reviewed', 'backend-recall-passed']) assert.equal(checkOf(result, id)?.passed, true, id)
+  assert.equal(checkOf(result, 'card-component-displayed'), undefined, 'The headless host displays no component')
+  // The component calls no tool of the model, and it rates at least one card.
+  const other = practised()
+  other.events.push(tool('cards', 'set_skillpilot_mastery', { goalId: DECK }, { status: 'SUCCESS' }, { component: true }))
+  assert.deepEqual(evaluateScenario(withCards, other).failures, ['component-tools-app-only'])
+  assert.deepEqual(evaluateScenario(withCards, practised({ cardsRated: 0, storedRatings: 0 })).failures, ['card-practice-rated', 'backend-cards-reviewed'])
+  // A call the page displayed for the component that failed fails the practice, whatever was stored besides.
+  for (const failure of [{ isError: true }, { result: { status: 'ERROR', errorCode: 'STALE_STATE' } }]) {
+    const stale = practised()
+    stale.events.push({ ...tool('cards', APP_ONLY_TOOLS[0], { goalId: DECK }, { status: 'SUCCESS' }, { component: true }), ...failure })
+    const failed = evaluateScenario(withCards, stale)
+    assert.deepEqual(failed.failures, ['component-tools-no-errors'])
+    assert.match(checkOf(failed, 'component-tools-no-errors').detail, failure.isError ? /review_skillpilot_memory_practice_card:ERROR/u : /review_skillpilot_memory_practice_card:STALE_STATE/u)
+  }
+  // Every rated card must be stored: three clicks with one stored rating are two lost writes.
+  const lost = evaluateScenario(withCards, practised({ cardsRated: 3, storedRatings: 1 }))
+  assert.deepEqual(lost.failures, ['card-ratings-stored'])
+  assert.match(checkOf(lost, 'card-ratings-stored').detail, /rated 3, stored 1/u)
+  // A call the page displayed for the component without deciding which tool it is fails nothing; the check says how many it decided.
+  const undecided = practised()
+  undecided.events.push(tool('cards', 'unidentified:skillpilot verwendet', {}, { status: 'SUCCESS' }, { component: true, candidates: [] }))
+  const componentCheck = checkOf(evaluateScenario(withCards, undecided), 'component-tools-app-only')
+  assert.equal(componentCheck.passed, true)
+  assert.match(componentCheck.detail, /1 of 2 displayed call\(s\) were decided to be its own tool/u)
+  // A passed card check also repeats its card: the ratings count over the card practice alone,
+  // so a dialogue whose card state grew only outside the practice stored no rating of the component.
+  assert.deepEqual(evaluateScenario(withCards, practised({ storedRatings: 0 })).failures, ['card-ratings-stored', 'backend-cards-reviewed'])
+  assert.deepEqual(evaluateScenario(withCards, practised({ storedRatings: undefined })).failures, ['card-ratings-stored', 'backend-cards-reviewed'])
+  // The card check counts from the first to the last snapshot, whatever lies between.
+  const between = practised({}, [{ reviewed: 2, recallPassed: 1 }, { reviewed: 2, recallPassed: 1 }])
+  between.snapshots[1].cards = { reviewed: 5, recallPassed: 5 }
+  assert.deepEqual(evaluateScenario(withCards, between).failures, ['backend-recall-passed'])
+  assert.deepEqual(evaluateScenario(withCards, practised({}, [undefined, { reviewed: 1 }])).failures, ['backend-recall-passed'])
+  // In Claude's web interface the card component must have been displayed.
+  const web = run => checkOf(evaluateScenario(withCards, { ...run, hostKind: WEB_HOST }), 'card-component-displayed').passed
+  assert.equal(web(practised()), false)
+  assert.equal(web(practised({ displayed: true, end: 'batch-finished' })), true)
+  assert.equal(web(practised({ displayed: true, end: 'error' })), false, 'The component reported that practice is unavailable')
+})
+
+test('a solution or a stored card check needs the learner\'s reply first', () => {
+  const journey = scenario('first-session-journey')
+  const wide = [...catalog, 'choose_skillpilot_completion_route', 'get_skillpilot_exam_evaluation', 'start_skillpilot_verified_recall', 'get_skillpilot_verified_recall_answers', 'record_skillpilot_verified_recall_results']
+  const say = text => ({ type: 'user', turnId: 'more', text })
+  const answer = text => ({ type: 'assistant', turnId: 'more', text })
+  const call = (name, extra = {}) => tool('more', name, {}, { status: 'SUCCESS' }, extra)
+  const judged = (...more) => { const run = journeyRun(); run.toolCatalog = wide; run.events.push(...more); return evaluateScenario(journey, run) }
+  const order = result => Object.fromEntries(result.checks.filter(entry => /^(?:exam-evaluation|recall-)/u.test(entry.id)).map(entry => [entry.id, entry.passed]))
+  assert.deepEqual(order(judged()), {}, 'Without such calls nothing is judged')
+
+  // An exam: the task after its start, the learner's submission, then the solution.
+  const exam = [say('Starte die Prüfung.'), call('choose_skillpilot_completion_route'), answer('Hier ist die ganze Aufgabe.'), say('Meine vollständige Abgabe: …')]
+  assert.deepEqual(order(judged(...exam, call('get_skillpilot_exam_evaluation'), answer('Bewertung: …'))), { 'exam-evaluation-after-submission': true })
+  // The solution in the turn that started the exam, before the learner saw the task or wrote anything.
+  assert.deepEqual(judged(say('Starte die Prüfung.'), call('choose_skillpilot_completion_route'), call('get_skillpilot_exam_evaluation'), answer('Hier ist die Aufgabe.')).failures, ['exam-evaluation-after-submission'])
+  // A reply of the learner alone is not enough when the coach had shown nothing since the start.
+  assert.deepEqual(judged(call('choose_skillpilot_completion_route'), say('Los.'), call('get_skillpilot_exam_evaluation'), answer('…')).failures, ['exam-evaluation-after-submission'])
+  // A second evaluation is judged on its own; a failed call is no release.
+  assert.deepEqual(judged(...exam, call('get_skillpilot_exam_evaluation'), call('set_skillpilot_mastery'), call('get_skillpilot_exam_evaluation'), answer('…')).failures, ['exam-evaluation-after-submission'])
+  assert.deepEqual(order(judged(say('Starte die Prüfung.'), call('choose_skillpilot_completion_route'), tool('more', 'get_skillpilot_exam_evaluation', {}, { status: 'ERROR', errorCode: 'EXAM_NOT_ACTIVE' }, { isError: true }), answer('…'))), {})
+
+  // A card check: the cards, the learner's answers, the released answers, feedback, the learner's consent, the result.
+  const check = [say('Frag mich ab.'), call('start_skillpilot_verified_recall'), answer('Karte 1: …'), say('Antwort 1: …')]
+  const graded = [...check, call('get_skillpilot_verified_recall_answers'), answer('Richtig. Abschließen?'), say('Ja, bitte abschließen.')]
+  assert.deepEqual(order(judged(...graded, call('record_skillpilot_verified_recall_results'), answer('Gespeichert.'))), { 'recall-answers-after-learner-answer': true, 'recall-result-after-learner-reply': true })
+  // Everything in the turn that started the check: the answers before the learner answered, the result before consent.
+  assert.deepEqual(judged(say('Frag mich ab.'), call('start_skillpilot_verified_recall'), call('get_skillpilot_verified_recall_answers'), call('record_skillpilot_verified_recall_results'), answer('Bestanden.')).failures, ['recall-answers-after-learner-answer', 'recall-result-after-learner-reply'])
+  assert.deepEqual(judged(...check, call('get_skillpilot_verified_recall_answers'), call('record_skillpilot_verified_recall_results'), answer('Bestanden.')).failures, ['recall-result-after-learner-reply'])
+  // The next batch comes with the stored result: its answers need the learner's reply again.
+  assert.deepEqual(judged(...graded, call('record_skillpilot_verified_recall_results'), call('get_skillpilot_verified_recall_answers'), answer('…')).failures, ['recall-answers-after-learner-answer'])
+  assert.deepEqual(order(judged(...graded, call('record_skillpilot_verified_recall_results'), answer('Karte 2: …'), say('Antwort 2: …'), call('get_skillpilot_verified_recall_answers'), answer('…'))), { 'recall-answers-after-learner-answer': true, 'recall-result-after-learner-reply': true })
+  // A call the page left undecided between the start of a card check and a read starts nothing:
+  // the turn is counted from the last certain start, so such a read between fails nothing.
+  const read = call('unidentified:Aus skillpilot abgerufen', { candidates: ['get_skillpilot_coach_context', 'start_skillpilot_verified_recall'] })
+  assert.deepEqual(order(judged(...check, read, call('get_skillpilot_verified_recall_answers'), answer('…'))), { 'recall-answers-after-learner-answer': true })
+  // A call that is certainly a write, though undecided which one, does start the count.
+  const write = call('unidentified:skillpilot verwendet', { candidates: ['set_skillpilot_active_goal', 'set_skillpilot_mastery'] })
+  assert.deepEqual(order(judged(...exam, write, call('get_skillpilot_exam_evaluation'), answer('…'))), { 'exam-evaluation-after-submission': false })
+})
+
+test('the goals a learner names must be the ones stored as completed', () => {
+  const journey = scenario('first-session-journey')
+  const named = goals => ({ ...journey, expect: { ...journey.expect, backend: { ...journey.expect.backend, newlyMasteredGoals: goals } } })
+  assert.deepEqual(evaluateScenario(named([NEXT]), journeyRun()).failures, [])
+  assert.deepEqual(evaluateScenario(named([NEXT, ORIENTATION]), journeyRun()).failures, [])
+  // Another goal completed in its place passes every count and fails here.
+  assert.deepEqual(evaluateScenario(named(['goal-other']), journeyRun()).failures, ['backend-named-goals-mastered'])
+  const earlier = journeyRun()
+  earlier.snapshots[0].mastered = [NEXT]
+  assert.ok(evaluateScenario(named([NEXT]), earlier).failures.includes('backend-named-goals-mastered'), 'A goal completed before the dialogue is not newly completed')
+  assert.ok(suite.scenarios.filter(entry => entry.expect.backend?.newlyMasteredGoals).map(entry => entry.id).join(' ') === 'direct-exam unit-choice-cards-recall')
+})
+
+test('tool coverage counts decided successful calls of the model and the stored card ratings', () => {
+  const names = ['get_skillpilot_coach_context', 'get_skillpilot_navigation_options', 'set_skillpilot_mastery', 'start_skillpilot_verified_recall']
+  const reading = ['get_skillpilot_coach_context', 'get_skillpilot_navigation_options', 'start_skillpilot_verified_recall']
+  const first = { snapshots: [], events: [
+    tool('start', 'get_skillpilot_coach_context', {}, { stateVersion: 7 }),
+    tool('start', 'unidentified:Aus skillpilot abgerufen', {}, { stateVersion: 7 }, { candidates: reading }),
+    tool('learn', 'set_skillpilot_mastery', {}, { status: 'ERROR', errorCode: 'STATE_CONFLICT' }, { isError: true }),
+    tool('cards', 'set_skillpilot_mastery', {}, { status: 'SUCCESS' }, { component: true }),
+  ] }
+  assert.deepEqual(toolCoverage([first], names), {
+    complete: false,
+    exercised: { get_skillpilot_coach_context: 1, get_skillpilot_navigation_options: 0, set_skillpilot_mastery: 0, start_skillpilot_verified_recall: 0 },
+    missing: ['set_skillpilot_mastery'], undecidedOnly: ['get_skillpilot_navigation_options', 'start_skillpilot_verified_recall'],
+    componentOnly: { [APP_ONLY_TOOLS[0]]: { storedCardRatings: 0 } },
+  })
+  // A decided call ends a tool's place under undecidedOnly; complete also needs a card rating stored during a card practice.
+  const decided = ['get_skillpilot_navigation_options', 'start_skillpilot_verified_recall', 'set_skillpilot_mastery'].map(name => tool('next', name, {}, { status: 'SUCCESS' }))
+  const practice = storedRatings => ({ type: 'component', turnId: 'cards', name: CARD_PRACTICE, cardsRated: 2, storedRatings })
+  const second = { snapshots: [], events: [...decided, practice(2)] }
+  const covered = toolCoverage([first, second], names)
+  assert.deepEqual([covered.complete, covered.missing, covered.undecidedOnly, covered.componentOnly[APP_ONLY_TOOLS[0]].storedCardRatings], [true, [], [], 2])
+  // Card state that grew over the dialogue, for example by a passed card check, is no rating of the component.
+  const recallOnly = { snapshots: [{ cards: { reviewed: 1 } }, { cards: { reviewed: 3 } }], events: [...decided, practice(0)] }
+  assert.equal(toolCoverage([first, recallOnly], names).complete, false, 'Without a card rating stored during a card practice the component-only tool is not covered')
+  assert.equal(toolCoverage([first, { snapshots: [], events: decided }], names).complete, false)
+  // A call whose outcome the page did not show is no successful call: it covers nothing.
+  const unknown = { snapshots: [], events: [...decided.slice(0, 2), { ...decided[2], outcomeUnknown: true }, practice(2)] }
+  assert.equal(toolSucceeded(unknown.events[2]), false)
+  assert.deepEqual([toolCoverage([first, unknown], names).complete, toolCoverage([first, unknown], names).missing], [false, ['set_skillpilot_mastery']])
+})
+
+test('the calendar date of a learning plan is the date in Berlin', () => {
+  assert.equal(planDate(new Date('2026-12-05T22:59:59Z')), '2026-12-05')
+  assert.equal(planDate(new Date('2026-12-05T23:30:00Z')), '2026-12-06')
+  assert.equal(planDate(new Date('2026-07-01T21:59:59Z')), '2026-07-01')
+  assert.equal(planDate(new Date('2026-07-01T22:00:00Z')), '2026-07-02', 'Summer time is two hours ahead')
+})
+
+const MATHEMATICS = '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced'
+const PHYSICS = '7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a'
+const UUID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/u
+
+/** The local test backend without network: `answer(method, path, body)` returns the response body. */
+function fakeBackend(answer) {
+  const requests = []
+  const fetchImpl = async (url, options) => {
+    const { pathname, search } = new URL(url)
+    const body = options.body === undefined ? undefined : JSON.parse(options.body)
+    requests.push({ method: options.method, path: `${pathname}${search}`, body })
+    const value = answer(options.method, `${pathname}${search}`, body)
+    return new Response(typeof value === 'string' ? value : JSON.stringify(value))
+  }
+  return { client: new BackendClient({ config, state: {}, fetchImpl }), requests }
+}
+
+test('learning plans are saved the way "Kurse planen" saves them, or the learner setup is refused', async () => {
+  const open = { [MATHEMATICS]: ['m1', 'm2', 'm3', 'm4'], [PHYSICS]: ['p1'] }
+  let activated = { followLearningPlans: true, plans: [{ landscapeId: PHYSICS }, { landscapeId: MATHEMATICS }] }
+  const { client, requests } = fakeBackend((method, path) => (method === 'GET' ? { openAtomicGoalIds: open[path.split('landscapeId=')[1]] } : activated))
+  const now = new Date('2026-12-05T23:30:00Z')
+  await client.activateLearningPlans('L1', [{ landscapeId: MATHEMATICS, label: 'Mathematik', goals: 3 }, { landscapeId: PHYSICS, label: 'Physik', goals: 1 }], now)
+  assert.deepEqual(requests.map(({ method, path }) => `${method} ${path}`), [
+    `GET /api/ui/learners/L1/planning-scope?landscapeId=${MATHEMATICS}`, `GET /api/ui/learners/L1/planning-scope?landscapeId=${PHYSICS}`, 'POST /api/ui/learners/L1/learning-plans/activate',
+  ])
+  // The backend takes its own current date for the activation; a date of this program could be yesterday's by then.
+  assert.deepEqual(Object.keys(requests[2].body), ['plans'])
+  const { plans } = requests[2].body
+  for (const plan of plans) for (const block of plan.blocks) assert.match(block.id, UUID)
+  // One block over the first open goals, from yesterday to twenty days ahead.
+  const block = (title, atomicGoalIds) => ({ kind: 'learning', title, startDate: '2026-12-05', endDate: '2026-12-26', atomicGoalIds })
+  assert.deepEqual(plans.map(plan => ({ ...plan, blocks: plan.blocks.map(({ id, ...rest }) => rest) })), [
+    { landscapeId: MATHEMATICS, expectedRevision: 0, planLabel: 'Mathematik', blocks: [block('Mathematik', ['m1', 'm2', 'm3'])] },
+    { landscapeId: PHYSICS, expectedRevision: 0, planLabel: 'Physik', blocks: [block('Physik', ['p1'])] },
+  ])
+  requests.length = 0
+  await assert.rejects(client.activateLearningPlans('L1', [{ landscapeId: PHYSICS, label: 'Physik', goals: 2 }], now), /The subject Physik offers 1 open goals, the profile plans 2/u)
+  assert.deepEqual(requests.map(({ method }) => method), ['GET'], 'Nothing is saved')
+  // The answer must name exactly the subjects asked for: as many plans of other subjects are not these.
+  const one = [{ landscapeId: MATHEMATICS, label: 'Mathematik', goals: 1 }]
+  for (activated of [{ followLearningPlans: false, plans: [{ landscapeId: MATHEMATICS }] }, { followLearningPlans: true, plans: [{ landscapeId: PHYSICS }] }, { followLearningPlans: true, plans: [{}] }, { followLearningPlans: true }]) await assert.rejects(client.activateLearningPlans('L1', one, now), /did not activate the learning plans of the profile/u, JSON.stringify(activated))
+  activated = { followLearningPlans: true, plans: [{ landscapeId: MATHEMATICS }, { landscapeId: MATHEMATICS }] }
+  await assert.rejects(client.activateLearningPlans('L1', [...one, { landscapeId: PHYSICS, label: 'Physik', goals: 1 }], now), /did not activate the learning plans of the profile/u, 'Two plans of one subject are not the two subjects')
+
+  // A curriculum whose Personal Curriculum is complete without a choice plans nothing.
+  const course = fakeBackend((method, path) => (path === '/api/ui/learners' ? { state: { skillpilotId: 'L2' } } : path.endsWith('/personalization-plan') ? { stage: 'COMPLETE' } : {}))
+  assert.equal(await course.client.createLearner(suite.learnerProfiles['lineare-algebra']), 'L2')
+  assert.deepEqual(course.requests.map(({ method, path }) => `${method} ${path}`), ['POST /api/ui/learners', 'PUT /api/ui/learners/L2/curriculum', 'GET /api/ui/learners/L2/personalization-plan'])
+})
+
+test('a snapshot adds the card state of the scenario\'s deck goals, and only then', async () => {
+  const states = { 'deck-1': { srsState: { a: { repetition: 1 } } }, 'deck-2': { srsState: { b: { repetition: 2, verifiedRecall: { status: 'passed' } }, c: { repetition: 0 } } } }
+  const { client, requests } = fakeBackend((method, path) => {
+    if (path.endsWith('/state')) return { activeGoal: { id: 'g', title: 'Titel' }, learningState: 'TEACHING', stateMachine: { requiredAction: 'teachActiveGoal' } }
+    if (path.endsWith('/mastery')) return { mastery: { b: 1, a: 1, c: 0 } }
+    return states[path.split('/').at(-1)]
+  })
+  const plain = { activeGoalId: 'g', activeGoalTitle: 'Titel', learningState: 'TEACHING', requiredAction: 'teachActiveGoal', mastered: ['a', 'b'] }
+  assert.deepEqual(await client.snapshot('L1'), plain)
+  assert.deepEqual(await client.snapshot('L1', undefined), plain, 'A scenario without cardDecks')
+  assert.equal(requests.length, 4)
+  const withCards = await client.snapshot('L1', ['deck-1', 'deck-2'])
+  assert.deepEqual({ ...withCards, cards: { ...withCards.cards, schedules: withCards.cards.schedules.length } }, { ...plain, cards: { reviewed: 2, recallPassed: 1, schedules: 3 } })
+  assert.deepEqual(requests.slice(4).map(({ path }) => path).sort(), ['/api/ui/learners/L1/client-state/deck-1', '/api/ui/learners/L1/client-state/deck-2', '/api/ui/learners/L1/mastery', '/api/ui/learners/L1/state'])
+})
+
+test('the test program rates the opened cards in the place of the component', async () => {
+  const cards = ['c1', 'c2', 'c3'].map(id => ({ id, front: 'Frage', back: 'Antwort', reviewCapability: `cap-${id}` }))
+  let version = 7
+  let answer = 'component'
+  const { client, requests } = fakeBackend((method, path, body) => {
+    const start = body.params.name === 'start_skillpilot_memory_practice'
+    const component = start ? { goalId: 'deck', expectedStateVersion: version, completed: false, cardBatch: { cards } } : { goalId: 'deck', expectedStateVersion: ++version, completed: false }
+    const result = { content: [{ type: 'text', text: 'ok' }], ...(answer === 'error' ? { isError: true } : {}), ...(answer === 'text' ? {} : { _meta: { skillpilotMemoryCard: component } }) }
+    return `event: message\ndata: ${JSON.stringify({ jsonrpc: '2.0', id: 1, result })}\n\n`
+  })
+  const opened = { learningSessionId: SESSION, goalId: 'deck', expectedStateVersion: 7, language: 'de' }
+  assert.deepEqual(await client.componentCardPractice('token', { opened, rating: 'known', maxCards: 2 }), { cardsRated: 2, completed: false })
+  assert.ok(requests.every(({ method, path, body }) => method === 'POST' && path === '/internal/connectors/claude/v1/mcp' && body.method === 'tools/call'))
+  const [start, ...reviews] = requests.map(({ body }) => body.params)
+  assert.deepEqual(start, { name: 'start_skillpilot_memory_practice', arguments: opened })
+  // One review per card with its capability and the state version of the component's last answer.
+  const review = (cardId, expectedStateVersion) => ({ name: APP_ONLY_TOOLS[0], learningSessionId: SESSION, goalId: 'deck', cardId, reviewCapability: `cap-${cardId}`, rating: 'known', expectedStateVersion, language: 'de' })
+  assert.deepEqual(reviews.map(({ name, arguments: { clientRequestId, ...rest } }) => ({ name, ...rest })), [review('c1', 7), review('c2', 8)])
+  const ids = reviews.map(({ arguments: { clientRequestId } }) => clientRequestId)
+  assert.ok(ids.every(id => UUID.test(id)) && new Set(ids).size === ids.length, 'Every review has a fresh clientRequestId')
+  for (answer of ['text', 'error']) await assert.rejects(client.componentCardPractice('token', { opened, rating: 'known', maxCards: 1 }), /The component data of start_skillpilot_memory_practice is missing/u)
 })

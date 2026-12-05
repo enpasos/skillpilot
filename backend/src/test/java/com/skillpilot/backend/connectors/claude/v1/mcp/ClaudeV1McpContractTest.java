@@ -1027,7 +1027,19 @@ class ClaudeV1McpContractTest {
         String orientationContinuation =
                 ClaudeV1McpContractAdapter.ORIENTATION_MASTERY_CONTINUATION_INSTRUCTION;
         assertTrue(orientationContinuation.contains("Apply this instruction silently"));
-        assertTrue(orientationContinuation.contains("do not reload"));
+        assertTrue(orientationContinuation.contains("do not reload it just to continue"));
+        // The feedback context publishes an empty frontier beside the automatic successor; without this
+        // sentence the coach told a learner that a reachable goal could not be started (5 December 2026).
+        assertTrue(orientationContinuation.contains("The frontier in this result can be empty because it omits competing goals"));
+        assertTrue(orientationContinuation.contains(
+                "read the full choices with get_skillpilot_coach_context before answering whether it can be started"));
+        // A goal named in the answer that accepted the closure comes before the successor's image: the
+        // image instruction makes the renderer the next tool, so the order of the sentences decides.
+        assertTrue(orientationContinuation.contains("neither render nor teach the automatic successor before that"));
+        assertTrue(orientationContinuation.contains("Do the same when the learner names another goal or exam in a later turn"));
+        assertTrue(orientationContinuation.indexOf("handle that request first")
+                < orientationContinuation.indexOf("goalVisualization"));
+        assertTrue(orientationContinuation.indexOf("handle that request first") >= 0);
         assertTrue(orientationContinuation.contains("before presenting the next learning content"));
         assertTrue(orientationContinuation.contains(
                 "continue naturally with only the active goal or next action"));

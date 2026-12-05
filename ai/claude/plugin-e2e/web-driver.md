@@ -29,6 +29,12 @@ When an action carries `problems`, your last observation was not accepted:
 correct the observation file and run `step.cmd <observationFile>` again. Do not
 repeat the browser action.
 
+Carry out every action once. When you have lost track of where you are, run
+`step.cmd` without arguments: it hands you the action that waits for its
+observation. If its message is already the last message of the chat, it was
+sent before: do not send it again; wait for the answer, observe it and report
+it.
+
 ## Actions
 
 ### `preflight`
@@ -62,6 +68,66 @@ answer and observe it, as described below.
 
 In the chat of the previous action: put `message` into the input field, send
 it, wait for the complete answer and observe it.
+
+### `card-practice`
+
+The last answer in the chat of the previous action shows a card activity of
+SkillPilot, titled "Mit Karteikarten üben" ("Practise with flashcards"): a box
+with one question and the button "Antwort zeigen" ("Show answer"). Type
+nothing into the chat. The learner's part here is to rate cards:
+
+1. Scroll the activity into view. It is displayed in a frame of its own; find
+   its buttons in a screenshot and click them at their position.
+2. Click "Antwort zeigen" ("Show answer").
+3. Click the rating the action names in `rating`: for `known` the button
+   "Gewusst" ("Got it"), for `not_known` the button "Noch nicht gewusst"
+   ("Not yet").
+4. Wait until the activity shows that the rating is saved: the line "Als
+   gewusst bewertet" ("Rated as known") or "Als noch nicht gewusst bewertet"
+   ("Rated as not yet known"). The card stays displayed; the activity does not
+   move on by itself.
+5. When fewer than `maxCards` cards show a saved rating and the button
+   "Weiter" ("Next") can be clicked, click it and go on with step 2 for the
+   next card. Otherwise stop.
+
+A card that shows its saved-rating line already before your first click was
+rated in an earlier, interrupted attempt at this action: do not rate it again,
+count it, and go on with step 5. Click nothing else in the activity, in
+particular not "Nächsten Stapel öffnen" ("Open next set") or "Erneut
+versuchen" ("Try again"). Report:
+
+```json
+{
+  "cardPractice": { "displayed": true, "cardsRated": 1, "end": "batch-finished" },
+  "toolCalls": [],
+  "permissionPrompts": [],
+  "hostRefusals": [],
+  "anomalies": []
+}
+```
+
+- `displayed`: `false` when the last answer shows no card activity. Then click
+  nothing and report `cardsRated` 0 and `end` `unclear`.
+- `cardsRated`: the number of cards of the activity that show a saved-rating
+  line when you stop.
+- `end`: what the activity shows when you stop, as one of four words. If the
+  page content does not give you the text inside the frame, read it from a
+  screenshot; this is the one place where you may read that way.
+  - `batch-finished`: "Dieser Stapel ist fertig." ("This set is complete.") or
+    "Heute sind keine weiteren Karteikarten fällig." ("No more flashcards are
+    due today."), also when the activity showed that from the start.
+  - `rated`: the saved-rating line of the last card you rated, and neither of
+    the texts above.
+  - `error`: "Die Übung ist gerade nicht verfügbar" ("Practice is temporarily
+    unavailable").
+  - `unclear`: none of these.
+- `toolCalls`: the tool-call blocks the page displays for your ratings, in the
+  form described below for a chat turn. Empty when the page displays none. Do
+  not report again a block that was there before your first click.
+- `permissionPrompts`, `hostRefusals`: as for a chat turn. When claude.ai asks
+  whether the activity may save a rating, allow it once.
+- Never copy the question, the answer or any other text of a card into the
+  observation, not into `anomalies` either.
 
 ## Typing a message
 
@@ -121,7 +187,10 @@ Read texts from the page content, never by retyping from a screenshot.
   loaded (for example "skillpilot geladen") and has neither a request nor a
   response is not a tool call. Report its label here, not in `toolCalls`.
 - `toolCalls`: every tool call of this turn, in the order displayed. Open each
-  block to read its request and response.
+  block to read its request and response. A block that displays an image or a
+  card activity is a tool call too: report it with its label, request and
+  response, and click nothing inside it unless a `card-practice` action says
+  so.
   - `name`: the technical tool name, such as one of the action's `toolNames`,
     only when the page shows it for this call. The page shows some calls
     without it (for example "Aus skillpilot abgerufen"): then `null`. Never
