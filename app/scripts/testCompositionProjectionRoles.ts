@@ -481,15 +481,29 @@ hesseMathematicsViewsWithQ2Supplements.forEach((viewFileName) => {
     1,
     `${viewFileName} must retain exactly one reviewed Q2 supplement structure.`,
   )
+  // Since the Q2 cut of 5 December 2026 the reviewed supplements are a child of Q2.3 under their own topic label.
+  const q23Structures = q2Structures[0].children.filter((node): node is CompositionStructureNode => (
+    node.kind === 'structure' && node.id === 'he-upper-2-q2-3'
+  ))
+  assert.equal(
+    q23Structures.length,
+    1,
+    `${viewFileName} must keep Q2.3 as a direct child of its one Q2 structure.`,
+  )
+  assert.equal(
+    q23Structures[0].children.includes(q2SupplementStructures[0]),
+    true,
+    `${viewFileName} must place the reviewed supplemental content below Q2.3.`,
+  )
   assert.equal(
     q2Structures[0].children.includes(q2SupplementStructures[0]),
-    true,
-    `${viewFileName} must place the reviewed supplemental content below its one Q2 structure.`,
+    false,
+    `${viewFileName} must not present the supplemental content as a second Q2 phase.`,
   )
   assert.equal(
     q2SupplementStructures[0].label,
-    'Skalarprodukt und Analytische Geometrie',
-    `${viewFileName} must not present the supplemental content as a second Q2 phase.`,
+    'Gerade und Ebene: Lage, Schnittpunkt und Winkel',
+    `${viewFileName} must label the supplemental content by its topic.`,
   )
 })
 

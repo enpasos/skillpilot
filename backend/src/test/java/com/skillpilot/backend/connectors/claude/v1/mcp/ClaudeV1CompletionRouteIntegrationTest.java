@@ -4684,4 +4684,30 @@ class ClaudeV1CompletionRouteIntegrationTest {
             throws java.io.IOException {
         return historicalSectionPlanSelections("/fixtures/he-math-q1-before-cut-20261205.json");
     }
+
+    @ParameterizedTest(name = "{0}, {1}, {2}: {3}")
+    @org.junit.jupiter.params.provider.MethodSource("historicalMathQ2PlanSelections")
+    void hessianMathQ2CutKeepsHistoricalPlanSelections(String stage, String duration, String course, String section,
+                                                       com.fasterxml.jackson.databind.JsonNode capture) throws Exception {
+        // Blocks captured on the six Q2 sections before the Themenfelder were grouped into children (package MQ2).
+        learners.chooseLevelCompletion(learnerId, new LevelCompletionActionRequest("leaveProfile", PROFILE, null, null, version()));
+        configureSubjectTestCurriculum(duration, stage, course, "DE-HE", MATH);
+        var block = replayHistoricalHessianBlock(MATH, capture, "09f47964-2cd0-410e-93ee-9632b582fc91");
+        String target = capture.required("target").asText();
+        if (section.equals("learner/he-upper-2-q2-3") || section.equals("learner/he-source-extraction-supplements-sekii")) {
+            // The dot-product angle goal moved to Q2.2, the parameter goal of group D to Q2.1 and the angle between
+            // two lines from the supplements into the lines group of Q2.3, but an existing plan keeps its selection.
+            assertThat(block.atomicGoalIds()).contains(target);
+            assertThat(learners.resolveLearningPlanGoalIds(learnerId, MATH, block.focusGoalIds())).doesNotContain(target);
+        }
+        var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
+        var offered = offerHistoricalHessianGoal(MATH, block, target, HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN, today);
+        assertThat(offered).isEqualTo(target);
+        assertHistoricalHessianResume(offered, today);
+    }
+
+    private static java.util.stream.Stream<org.junit.jupiter.params.provider.Arguments> historicalMathQ2PlanSelections()
+            throws java.io.IOException {
+        return historicalSectionPlanSelections("/fixtures/he-math-q2-before-cut-20261205.json");
+    }
 }

@@ -42,6 +42,7 @@ class Normalizer:
         self.goals = {}
         self.he_introductory_analysis = read(self.root / 'app/scripts/config/math-he-e-analysis-groups.json')
         self.he_q1_analysis = read(self.root / 'app/scripts/config/math-he-q1-analysis-groups.json')
+        self.he_q2_groups = read(self.root / 'app/scripts/config/math-he-q2-groups.json')
         self.math_atoms = set()
         for path in (self.root / 'curricula/DE/Gymnasium/canonical').glob('*.json'):
             goals = read(path).get('goals', [])
@@ -2053,12 +2054,17 @@ class Normalizer:
                 entry['acquisitionPlacement'] = True
             target['children'].append(entry)
 
+        def holds_goal(node, goal_id):
+            # Since the Q2 cut the Themenfelder Q2.2 to Q2.5 have children; a replay finds a moved entry in them.
+            return any(n.get('goalId') == goal_id or (n['kind'] == 'structure' and holds_goal(n, goal_id))
+                       for n in node['children'])
+
         for row in policy['q2']:
             origin, destination = by_id[row['origin']], by_id[row['destination']]
             goal_id = row['goalId']
             matches = [n for n in origin['children'] if n.get('goalId') == goal_id]
-            if not matches and any(n.get('goalId') == goal_id for n in destination['children']):
-                continue  # Already normalized derived input.
+            if not matches and holds_goal(destination, goal_id):
+                continue  # Already normalized derived input, also inside a child of the destination.
             if len(matches) != 1:
                 raise ValueError(f'H1 Q2 source reference missing or ambiguous: {filename}, {goal_id}')
             origin['children'].remove(matches[0])
@@ -2158,6 +2164,7 @@ class Normalizer:
             index = phase['children'].index(fields[6]) + 1
             phase['children'][index:index] = phase_tasks
         self.group_he_q1_analysis(contents)
+        self.group_he_q2(view, contents)
         self.declare_orders(view)
         return view
 
@@ -2206,6 +2213,93 @@ class Normalizer:
             if entries:
                 integrals['children'].append(structure(group['id'], group['label'], entries))
         applications['children'][0:0] = ordered_entries(applications['id'])
+
+    def group_he_q2(self, view, sections):
+        """Group the Hessian Q2 Themenfelder into their reviewed children; references stay whole.
+
+        Applies only to the eight Hessian views with the upper stage named in the configuration. A child is created
+        only where it holds a regular target of the view's course. Preparations and course-filtered targets of a
+        listed goal go with their child where it exists, otherwise they stay loose in the child's Themenfeld. Every
+        other entry stays loose where it is. A replay first dissolves the children it created earlier. A nested
+        section (the reviewed supplements) keeps its ID and becomes a child of its Themenfeld.
+        """
+        config = self.he_q2_groups
+        if view['viewId'] not in config['viewIds']:
+            return
+        scope = view['scope']
+        children = config['children']
+        owners = {goal: child['id'] for child in children for goal in child['goalIds']}
+        rank = {child['id']: {goal: i for i, goal in enumerate(child['goalIds'])} for child in children}
+        known = {child['id'] for child in children}
+        nested = config['nestedSections']
+        missing = [field_id for field_id in config['fields'] if field_id not in sections]
+        if missing:
+            raise ValueError(f'{self.current_view_id}: Q2 Themenfeld missing: {missing}')
+        retained = defaultdict(list)
+        collected = defaultdict(list)
+
+        def atoms_of(entry):
+            return self.atoms(entry['goalId']) if entry['kind'] == 'canonicalSubtree' else {entry['goalId']}
+
+        def collect(entry, home):
+            if entry['kind'] == 'structure' or not entry.get('goalId'):
+                retained[home].append(entry)
+                return
+            atoms = atoms_of(entry)
+            destinations = {owners.get(atom) for atom in atoms}
+            if len(destinations) != 1:
+                raise ValueError(f'{self.current_view_id}: mixed reference in Q2 groups: {entry["goalId"]}')
+            destination = destinations.pop()
+            if destination is None:
+                retained[home].append(entry)
+            else:
+                collected[destination].append((min(rank[destination][atom] for atom in atoms), entry))
+
+        for field_id in config['fields']:
+            for entry in sections[field_id]['children']:
+                if entry['kind'] == 'structure' and entry['id'] in known and entry['id'] not in nested:
+                    for inner in entry['children']:
+                        collect(inner, field_id)
+                elif entry['kind'] == 'structure' and entry['id'] in nested:
+                    continue  # read as a field of its own
+                else:
+                    collect(entry, field_id)
+
+        def regular(entry):
+            return entry.get('projectionRole', 'target') != 'prerequisiteOnly' and any(
+                self.goal_applies(atom, scope) for atom in atoms_of(entry))
+
+        built = {}
+        loose = defaultdict(list)
+        for child in children:
+            entries = [entry for _, entry in sorted(collected[child['id']], key=lambda pair: pair[0])]
+            if any(regular(entry) for entry in entries):
+                built[child['id']] = entries
+            else:
+                loose[child['parentId']].extend(entries)
+        for section_id in nested:
+            node = sections[section_id]
+            for holder in sections.values():
+                if node in holder['children']:
+                    holder['children'].remove(node)
+            if section_id not in built:
+                raise ValueError(f'{self.current_view_id}: nested Q2 section without a regular target: {section_id}')
+        for field_id in config['fields']:
+            if field_id in nested:
+                continue
+            field = sections[field_id]
+            field['children'] = retained[field_id] + loose[field_id]
+            for child in children:
+                if child['parentId'] != field_id or child['id'] not in built:
+                    continue
+                if child['id'] in nested:
+                    node = sections[child['id']]
+                    node['label'] = child['label']
+                    node['children'] = retained[child['id']] + built[child['id']]
+                    node.setdefault('childOrder', {'after': []})
+                    field['children'].append(node)
+                else:
+                    field['children'].append(structure(child['id'], child['label'], built[child['id']]))
 
     def normalize(self, value):
         self.current_view_id = value['viewId']
