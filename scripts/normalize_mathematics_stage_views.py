@@ -2308,21 +2308,32 @@ class Normalizer:
 
         Applies only to the eight Hessian views with the upper stage named in the configuration, after the Q2 step.
         Every entry of Q3.1 to Q3.5 goes to the child or Themenfeld that owns its goals (Q3.4 has no children and owns
-        its goals itself). A child is created only where it holds a regular target of the view's course; otherwise its
-        entries stay loose in its Themenfeld. Preparations stay directly in their Themenfeld, and an entry of no listed
-        goal stays where it is. A reference whose goals belong to several places is refused, except the two listed
-        catalog clusters, which are opened into their direct children (recursively, only as far as needed). A replay
-        first dissolves the children it created earlier, so a second normalization produces the same structure.
+        its goals itself). A child is created only where it holds a regular understanding goal of the view's course (a
+        task or a card deck alone creates none); otherwise its entries stay loose in its Themenfeld. The step refuses a
+        view whose semester, Themenfelder or exercises are missing or not where the cut expects them. Preparations stay
+        directly in their Themenfeld, and an entry of no listed goal stays where it is. A reference whose goals belong
+        to several places is refused, except the two listed catalog clusters, which are opened into their direct
+        children (recursively, only as far as needed). A replay first dissolves the children it created earlier, so a
+        second normalization produces the same structure.
         """
         config = self.he_q3_groups
         if view['viewId'] not in config['viewIds']:
             return
         scope = view['scope']
         fields = config['fields']
-        missing = [field_id for field_id in fields if field_id not in sections]
+        semester, exercises = config['semester'], config['exercises']
+        if semester not in sections:
+            raise ValueError(f'{self.current_view_id}: Q3 semester missing: {semester}')
+        direct = {entry['id']: entry for entry in sections[semester]['children'] if entry['kind'] == 'structure'}
+        missing = [field_id for field_id in fields if field_id not in direct]
         if missing:
             raise ValueError(f'{self.current_view_id}: Q3 Themenfeld missing: {missing}')
+        if exercises not in direct or not direct[exercises]['children']:
+            raise ValueError(f'{self.current_view_id}: Q3 exercises missing: {exercises}')
         children = config['children']
+        for child in children:
+            if child['parentId'] not in fields:
+                raise ValueError(f'Q3 configuration: child {child["id"]} names no Themenfeld as parent')
         places = {child['id']: child['goalIds'] for child in children}
         places.update(config['fieldGoals'])
         owners = {goal: key for key, goals in places.items() for goal in goals}
@@ -2366,9 +2377,20 @@ class Normalizer:
                 else:
                     collect(entry, field_id)
 
+        def understanding(atom):
+            # As atomicGoalKind in app/src/utils/taskUnitPlacement.ts: neither an assessment nor a memory goal.
+            goal = self.goals[atom]
+            kind, semantic = (str(goal.get(key) or '').strip().lower() for key in ('nodeKind', 'semanticKind'))
+            tags = [tag for tag in goal.get('tags', []) if isinstance(tag, str)]
+            if kind == 'exam' or goal.get('examData') is not None or semantic in ('practiceassessment', 'assessment'):
+                return False
+            return not (kind == 'memory' or semantic in ('memory', 'memorization')
+                        or isinstance((goal.get('extendedData') or {}).get('vocabularySource'), str)
+                        or any(tag.startswith('srs-deck') or tag == 'memorization' for tag in tags))
+
         def regular(entry):
             return entry.get('projectionRole', 'target') != 'prerequisiteOnly' and any(
-                self.goal_applies(atom, scope) for atom in atoms_of(entry))
+                understanding(atom) and self.goal_applies(atom, scope) for atom in atoms_of(entry))
 
         def ordered(key):
             return [entry for _, entry in sorted(collected[key], key=lambda pair: pair[0])]

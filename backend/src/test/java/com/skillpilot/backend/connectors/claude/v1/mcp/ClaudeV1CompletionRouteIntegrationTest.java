@@ -4730,7 +4730,28 @@ class ClaudeV1CompletionRouteIntegrationTest {
         var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
         var offered = offerHistoricalHessianGoal(MATH, block, target, HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN, today);
         assertThat(offered).isEqualTo(target);
+        assertHistoricalPlanProgress(MATH, block, target, today);
         assertHistoricalHessianResume(offered, today);
+    }
+
+    /**
+     * The progress counter of the plan answer counts the block's captured selection after the mastery is set: every
+     * selected goal, a moved one included, and as achieved exactly the passed ones; the offered target stays open.
+     */
+    private void assertHistoricalPlanProgress(String subject, LearnerLearningPlanApi.Block block, String target,
+                                              java.time.LocalDate today) {
+        var mastery = learners.getMastery(learnerId);
+        var selected = List.copyOf(new java.util.LinkedHashSet<>(block.atomicGoalIds()));
+        var open = selected.stream().filter(id -> mastery.getOrDefault(id, 0.0) < 1.0).toList();
+        assertThat(open).contains(target);
+        var scope = learningPlans.getPlan(learnerId, subject, today).learningScope();
+        assertThat(scope).isNotNull();
+        assertThat(scope.kind()).isEqualTo("plan");
+        assertThat(scope.goalIds()).containsExactlyInAnyOrderElementsOf(selected);
+        assertThat(scope.targetGoalCount()).isEqualTo(selected.size());
+        assertThat(scope.achievedGoalCount()).isEqualTo(selected.size() - open.size());
+        assertThat(scope.progressText())
+                .startsWith("Lernplan: " + (selected.size() - open.size()) + " von " + selected.size());
     }
 
     private static java.util.stream.Stream<org.junit.jupiter.params.provider.Arguments> historicalMathQ3PlanSelections()
