@@ -83,6 +83,10 @@ GYMNASIUM = "curricula/DE/Gymnasium/"
 COURSE = "curricula/US/MIT_OCW/18.06-aligned/"
 ASSETS = "/assets/goal-visualizations/"
 MATERIALS = "curricula/unit-learning-materials.json"
+# The sources of a goal, as the backend reads them for the Land of a learner (`sources_of_goals`).
+PROVENANCE = GYMNASIUM + "provenance/canonical-goal-provenance-registry.json"
+SOURCE_LANDSCAPES = GYMNASIUM + "provenance/source-landscape-registry.json"
+MATHEMATICS = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced"  # LearnerService.CANONICAL_GYMNASIUM_MATH_ID
 UNIT_SIZE = 8  # understanding goals of one unit, as in the linear algebra course
 LANDS = tuple("DE-" + code for code in "BW BY BE BB HB HH HE MV NI NW RP SL SN ST SH TH".split())
 STAGES = ("SekI", "SekII", "CrossStage")  # the stage of a learner's scope; a view must name exactly this one
@@ -139,7 +143,7 @@ def tree(commit, markers=()):
     """Return the JSON files the dashboard reads, as path -> blob ID; the marker of each rule that is there."""
     listing = git("ls-tree", "-r", "-z", commit, "--", *(GYMNASIUM + name for name in (
         "canonical/", "composition-views/", "memory-decks/", "mapping/", "materials/",
-        "quality/goal-visualization-qa/")), COURSE, MATERIALS, *markers)
+        "quality/goal-visualization-qa/")), COURSE, MATERIALS, PROVENANCE, SOURCE_LANDSCAPES, *markers)
     files = {}
     for entry in filter(None, listing.decode().split("\0")):
         meta, path = entry.split("\t", 1)
@@ -171,6 +175,97 @@ def atoms_below(goal_id, goals, seen=None):
         yield from atoms_below(child, goals, seen)
 
 
+def goal_mapping(path, document=None):
+    """Tell whether a file is a goal mapping that the backend loads (`GoalMappingService`): a JSON file below a folder
+    `mapping` and outside `quality`, no `.review.json`, with `version`, `sourceLandscapeId`, `targetLandscapeId` and a
+    list `mappings`, and without the marks of a review of a source extraction. Without a document only the path is
+    checked."""
+    folders = path.split("/")[1:-1]
+    if not path.endswith(".json") or path.endswith(".review.json") or "mapping" not in folders or "quality" in folders:
+        return False
+    return document is None or (
+        isinstance(document, dict) and "version" in document and document.get("sourceLandscapeId") is not None
+        and document.get("targetLandscapeId") is not None and isinstance(document.get("mappings"), list)
+        and document.get("reviewId") is None and document.get("sourceExtractionPath") is None
+        and "decisions" not in document)
+
+
+def lands_of_provenance(provenance, lands):
+    """Return the Länder of the source landscapes a provenance names (`LearnerService.hasStateProvenance`)."""
+    found = set()
+    for name in ("sourceLandscapeId", "additionalSourceLandscapeIds", "crossSubjectPrerequisiteLandscapeIds"):
+        value = provenance.get(name)
+        named = [value] if isinstance(value, str) else value if isinstance(value, list) else []
+        found.update(lands[landscape] for landscape in named if isinstance(landscape, str) and landscape in lands)
+    return found
+
+
+SOURCES = {}  # the sources of the last set of files that was read (`sources_of_goals`)
+COVERED = {}  # catalog blob -> `covered_lands` of its goals under these sources
+
+
+def sources_of_goals(files, objects):
+    """Return what the backend reads about the sources of the goals, for the Land of a learner.
+
+    The backend admits a goal in the Land of a learner when that Land is among the jurisdictions of the goal or when a
+    source of the Land names it (`LearnerService.hasCanonicalStateCoverage`): its provenance names a source landscape
+    of the Land, or a goal mapping of such a landscape maps onto it (`goal_mapping`). The Land of a source landscape is
+    the one its registry names (`LandscapeService.resolveSourceLandscapeJurisdiction`; the registry points to
+    snapshots, which the backend does not load as landscapes). Returned are goal -> its provenance in the registry,
+    goal -> the Länder of the mappings onto it, and source landscape -> its Land; `covered_lands` adds the provenance
+    in the catalog. The files are read once for each set of them.
+    """
+    paths = sorted(path for path in files if path in (PROVENANCE, SOURCE_LANDSCAPES)
+                   or path.startswith(GYMNASIUM + "mapping/") and goal_mapping(path))
+    key = tuple((path, files[path]) for path in paths)
+    if key not in SOURCES:
+        lands = {entry.get("landscapeId"): entry.get("jurisdiction") for entry in
+                 (objects.json(files[SOURCE_LANDSCAPES]).get("entries") or [] if SOURCE_LANDSCAPES in files else [])
+                 if entry.get("jurisdiction")}
+        registry = {goal_id: provenance for entry in
+                    (objects.json(files[PROVENANCE]).get("landscapes") or [] if PROVENANCE in files else [])
+                    for goal_id, provenance in (entry.get("goalProvenance") or {}).items()}
+        mapped = defaultdict(set)
+        for path in paths:
+            document = objects.json(files[path]) if path not in (PROVENANCE, SOURCE_LANDSCAPES) else None
+            if document is not None and goal_mapping(path, document) and document["sourceLandscapeId"] in lands:
+                for mapping in document["mappings"]:
+                    if isinstance(mapping, dict) and mapping.get("canonicalGoalId"):
+                        mapped[mapping["canonicalGoalId"]].add(lands[document["sourceLandscapeId"]])
+        SOURCES.clear()
+        COVERED.clear()
+        SOURCES[key] = registry, dict(mapped), lands
+    return SOURCES[key]
+
+
+def covered_lands(goals, sources):
+    """Return goal -> the Länder whose sources name it or one of its descendants, for the goals of one catalog.
+
+    `sources` comes from `sources_of_goals`. The provenance in the catalog (`extendedData.provenance`) overrides the
+    registry key by key, as `LandscapeService.resolveGoalProvenance` merges them. As `hasCanonicalStateCoverage`, a
+    cluster is covered where one of its descendants is.
+    """
+    registry, mapped, lands = sources
+    found = {}
+
+    def visit(goal_id, visiting):
+        if goal_id not in found and goal_id not in visiting:
+            visiting.add(goal_id)
+            goal = goals.get(goal_id) or {}
+            embedded = (goal.get("extendedData") or {}).get("provenance")
+            provenance = {**(registry.get(goal_id) or {}), **(embedded if isinstance(embedded, dict) else {})}
+            own = set(mapped.get(goal_id, ())) | lands_of_provenance(provenance, lands)
+            for child in goal.get("contains") or []:
+                own |= set(visit(child, visiting))
+            visiting.discard(goal_id)
+            found[goal_id] = sorted(own)
+        return found.get(goal_id, ())
+
+    for goal_id in goals:
+        visit(goal_id, set())
+    return {goal_id: lands_of_goal for goal_id, lands_of_goal in found.items() if lands_of_goal}
+
+
 class Section:
     def __init__(self, node, parent, offered):
         self.id, self.label = node["id"], node.get("label") or node["id"]
@@ -197,15 +292,91 @@ class Sections(list):
     """
 
 
-def sections_of(view, goals):
-    """Place every regular target of a view in its innermost section, as a learner of its course sees it."""
-    profile = (view.get("scope") or {}).get("courseProfile")
+def regular_targets(nodes, goals):
+    """Return the goals that the entries of a view make regular targets, as the backend projects the view.
+
+    A goal can be reached by several entries; the most specific one decides its role
+    (`LearnerService.resolveCompositionProjectionAssignments`; `CompositionViewUnits` and the application's
+    `collectCompositionProjectionRoleGoalIds` keep the same order): an entry that names the goal itself beats a
+    canonical subtree above it, a nearer subtree beats a farther one, and on a tie the target wins. An entry that names
+    a cluster reaches the goals below it as a subtree does, as in `LearnerService`. A preparation entry beside the
+    subtree of a topic thus makes its goal no target, wherever else the subtree places it.
+    """
+    best = {}  # goal -> (rank, target); the lower rank is the more specific entry
+
+    def assign(goal_id, rank, target):
+        known = best.get(goal_id)
+        if known is None or rank < known[0] or rank == known[0] and target:
+            best[goal_id] = (rank, target)
+
+    def subtree(goal_id, target):
+        nearest, queue = set(), [(goal_id, 0)]
+        for current, distance in queue:  # breadth first: the first visit of a goal is its shortest distance
+            if current in goals and current not in nearest:
+                nearest.add(current)
+                assign(current, (1, distance), target)
+                queue += [(child, distance + 1) for child in goals[current].get("contains") or []]
+
+    def visit(nodes):
+        for node in nodes:
+            goal_id, target = node.get("goalId"), node.get("projectionRole") != "prerequisiteOnly"
+            if node.get("kind") == "canonicalSubtree" or node.get("kind") == "goalEntry" and (
+                    goals.get(goal_id) or {}).get("contains"):
+                subtree(goal_id, target)
+            if node.get("kind") == "goalEntry":
+                assign(goal_id, (0, 0), target)
+            visit(node.get("children") or [])
+
+    visit(nodes)
+    return {goal_id for goal_id, (_, target) in best.items() if target}
+
+
+def sections_of(view, goals, covered=None):
+    """Place every regular target of a view in its sections, as a learner of its course sees it.
+
+    The regular targets are those of the backend's projection (`regular_targets`). A target counts only where it
+    applies in the scope of the view (`applies`, with `covered` from `covered_lands`) and where its course offers it
+    (`offered`). It belongs to every section whose entries name it outside a preparation; a target with two places is
+    a finding of its own (`measure_subject`). A caller that does not read the sources passes no `covered`
+    (scripts/unit_review_report.py); then a goal that names no Land is kept, since only its sources could tell.
+    """
+    scope = view.get("scope") or {}
+    profile = scope.get("courseProfile")
     other = {"GK", "LK"} - {profile} if profile in ("GK", "LK") else None
+    sources_read, covered = covered is not None, covered or {}
     sections = Sections()
+    targets = regular_targets(view.get("rootNodes") or [], goals)
+    # In Bavaria the view of Mathematics decides the course: for a Bavarian learner whose scope in Mathematics has a
+    # view, the backend lifts the course filter for the goals of the Mathematics catalog (LearnerService, "Bavaria uses
+    # GK for compulsory Mathematics"). A required goal of another catalog is read for a learner of the same course and
+    # stage there (`beyond_course`), and Bavaria has a Mathematics view for each course and stage that a Bavarian view
+    # of another subject names; so no Mathematics goal is filtered by course in a Bavarian view. A goal of another
+    # catalog carries its catalog's `landscapeId` (`required_elsewhere`).
+    lifted = scope.get("jurisdiction") == "DE-BY"
 
     def offered(goal):  # the catalog entry of the goal, which may lie in the catalog of another subject
+        if lifted and goal.get("landscapeId", view.get("landscapeId")) == MATHEMATICS:
+            return True
         tags = set(goal.get("tags") or [])
         return not (other and other <= tags and profile not in tags)
+
+    # The backend leaves out a goal whose applicability names other values than the learner's Land or duration model
+    # (`LearnerService.matchesStateFilter`, `matchesDurationModelFilter`); the course is read from the tags (`offered`).
+    # A dimension counts only where the scope of the view names it: a view for all Länder or without a duration model
+    # keeps every goal. The catalog field holds what the backend merges into it from the override registry and from
+    # `extendedData.applicabilityOverrides` (none of these added a value on 5 December 2026), so neither is read. A
+    # goal whose jurisdictions do not name the Land still applies where a source of the Land names it or one of its
+    # descendants (`hasCanonicalStateCoverage`, here `covered`); a goal that names no Land and has no such source
+    # applies in no Land (on 5 December 2026 seven Physics and three Economics tasks, which their Land views name).
+    land, duration = scope.get("jurisdiction"), scope.get("durationModel")
+
+    def applies(goal):  # unlike `offered` only for the goals of this view: what they require may come from anywhere
+        applicability = goal.get("applicability") or {}
+        named = "jurisdiction" in applicability or sources_read
+        return ((not land or not named or land in (applicability.get("jurisdiction") or ())
+                 or land in covered.get(goal["id"], ()))
+                and (not duration or "durationModel" not in applicability
+                     or duration in (applicability["durationModel"] or ())))
 
     sections.root = Section({"id": view.get("viewId") or ""}, None, offered)
 
@@ -219,7 +390,8 @@ def sections_of(view, goals):
                     section.children.append(here)
             elif mine != "prerequisiteOnly":
                 (section or sections.root).own.update(
-                    atom for atom in atoms_below(node.get("goalId"), goals) if offered(goals[atom]))
+                    atom for atom in atoms_below(node.get("goalId"), goals)
+                    if atom in targets and offered(goals[atom]) and applies(goals[atom]))
             visit(node.get("children") or [], here, mine)
 
     visit(view.get("rootNodes") or [], None, "target")
@@ -241,14 +413,21 @@ def bound_units(files, objects):
 def place_tasks(sections, goals, bound=frozenset()):
     """Apply the rule of phase 2: a task belongs to the unit of what it examines.
 
-    A task in a section without understanding goals examines the understanding goals it requires directly. It moves to
-    the lowest section that holds all of them and that no learning material binds (`bound`, the reviewed cuts). Where
+    A task in a section without understanding goals (ordinary goals and openings) examines the ordinary goals it
+    requires directly; an opening is confirmed, not examined. It moves to the lowest section that holds all of them and
+    that neither a learning material binds (`bound`, the reviewed cuts) nor a `learningUnit` declaration names. Where
     that section lies above its own, it stays: its section is the task group of that unit ("Abiturprüfung"). A task
     that examines no goal of the view stays as well, and so does a task that the view places twice. The application
-    has the rule in app/src/utils/taskUnitPlacement.ts; keep the two aligned.
+    has the rule in app/src/utils/taskUnitPlacement.ts and the backend in `TaskUnitPlacement`; both check it against
+    contracts/composition-view/v1.4/examples/task-units, and so does the test of this function. A task at the root of
+    the view, in no section, is left where it is: no count reads it but the course scope. The rule reads the regular
+    targets of `sections_of`, the goals the backend gives a learner of the view: a task the runtime does not give
+    him, because a preparation entry overrides it or because it applies only in another Land, does not occur here.
+    Returned is task -> (outcome, unit) for the tasks in sections, with the outcomes and units of the shared example.
     """
     twice = {g for g, count in Counter(g for s in sections for g in s.own).items() if count > 1}
     home = {g: s for s in sections for g in s.own if kind_of(goals[g]) in ("goal", "opening")}
+    examinable = {g for g in home if kind_of(goals[g]) == "goal"}
     content = {}
     for section in reversed(sections):  # children come after their parent
         content[id(section)] = any(g in home for g in section.own) or any(content[id(c)] for c in section.children)
@@ -258,22 +437,31 @@ def place_tasks(sections, goals, bound=frozenset()):
             yield section
             section = section.parent
 
+    outcome = {}
     for section in sections:
+        tasks = sorted(g for g in section.own if kind_of(goals[g]) == "task" and g not in outcome)
         if content[id(section)]:
+            outcome.update((task, ("stays", section.id)) for task in tasks)
             continue
         above = list(chain(section))
-        for task in sorted(g for g in section.own if kind_of(goals[g]) == "task" and g not in twice):
-            examined = {atom for required in goals[task].get("requires") or [] for atom in atoms_below(required, goals)}
-            chains = [list(chain(home[g])) for g in sorted(examined & home.keys())]
-            unit = next((s for s in chains[0] if s.id not in bound and all(any(s is o for o in c) for c in chains)),
-                        None) if chains else None
-            if unit is None:
+        for task in tasks:
+            if task in twice:
+                outcome[task] = ("stays", section.id)
                 continue
-            if any(unit is s for s in above):
+            examined = {atom for required in goals[task].get("requires") or [] for atom in atoms_below(required, goals)}
+            chains = [list(chain(home[g])) for g in sorted(examined & examinable)]
+            unit = next((s for s in chains[0] if s.id not in bound and not s.declared
+                         and all(any(s is o for o in c) for c in chains)), None) if chains else None
+            if unit is None:
+                outcome[task] = ("staysNoCommonUnit" if chains else "staysNoExaminedGoal", None)
+            elif any(unit is s for s in above):
                 section.closes.add(task)
+                outcome[task] = ("closesUnitAbove", unit.id)
             else:
                 section.own.discard(task)
                 unit.own.add(task)
+                outcome[task] = ("moves", unit.id)
+    return outcome
 
 
 def beyond_course(sections, goals, lookup=None):
@@ -295,11 +483,12 @@ def beyond_course(sections, goals, lookup=None):
                         for atom in atoms_below(required, lookup))}
 
 
-def required_elsewhere(goals, everything):
+def required_elsewhere(goals, everything, catalog_of=None):
     """Return the goals of other catalogs that the goals of one catalog require directly, with the goals below them.
 
-    `everything` holds the goals of all Gymnasium catalogs of the commit. Only the fields that `beyond_course` reads
-    are kept, so that a subject is counted anew only when one of them changes.
+    `everything` holds the goals of all Gymnasium catalogs of the commit, `catalog_of` the `landscapeId` of each one's
+    catalog. Only the fields that `beyond_course` reads are kept, so that a subject is counted anew only when one of
+    them changes; the catalog decides whether the course filter applies in Bavaria (`sections_of`).
     """
     found, waiting = {}, [required for goal in goals.values() for required in goal.get("requires") or []]
     while waiting:
@@ -307,7 +496,8 @@ def required_elsewhere(goals, everything):
         if goal_id in goals or goal_id in found or goal_id not in everything:
             continue
         goal = everything[goal_id]
-        found[goal_id] = {"id": goal_id, "contains": goal.get("contains") or [], "tags": goal.get("tags") or []}
+        found[goal_id] = {"id": goal_id, "contains": goal.get("contains") or [], "tags": goal.get("tags") or [],
+                          "landscapeId": (catalog_of or {}).get(goal_id)}
         waiting += found[goal_id]["contains"]
     return found
 
@@ -403,11 +593,13 @@ def approved_images(files, objects, path):
     return images
 
 
-def measure_subject(config, files, objects, marker=None, task_marker=None, catalog_marker=None, foreign=None):
+def measure_subject(config, files, objects, marker=None, task_marker=None, catalog_marker=None, foreign=None,
+                    covered=None):
     """Count one Gymnasium subject in all its Länder.
 
-    The result depends only on the files it is given and on `foreign`, the goals of other catalogs that the subject's
-    goals require (`required_elsewhere`).
+    The result depends only on the files it is given, on `foreign`, the goals of other catalogs that the subject's
+    goals require (`required_elsewhere`), and on `covered`, the Länder whose sources name a goal of the subject
+    (`covered_lands`).
     """
     live = marker in files  # the commit carries the rule that every section with a target is a unit
     tasks_follow = task_marker in files  # ... and the rule that a task belongs to the unit of what it examines
@@ -446,7 +638,7 @@ def measure_subject(config, files, objects, marker=None, task_marker=None, catal
     for path, blob in sorted(files.items()):
         if path.startswith(GYMNASIUM + f"composition-views/{config.get('views')}/") and path.endswith(".view.json"):
             view = objects.json(blob)
-            scope, sections = view.get("scope") or {}, sections_of(view, goals)
+            scope, sections = view.get("scope") or {}, sections_of(view, goals, covered)
             if tasks_follow:
                 place_tasks(sections, goals, bound.get(view.get("viewId"), frozenset()))
             land = scope.get("jurisdiction") or "DE"
@@ -652,7 +844,13 @@ def measure_findings(commit, register, files, objects):
 
 
 def inputs(config, files, markers=()):
-    """Return the files one subject reads, so that an unchanged subject is never counted twice."""
+    """Return the files one subject reads, so that an unchanged subject is never counted twice.
+
+    The applicability of a goal is read from its catalog entry. The override registry is no input: the backend merges
+    it into the same field, where the catalog already holds every value it names. The sources of the goals (the
+    provenance registries and the goal mappings) are read once per commit for all subjects; what they say about the
+    goals of one subject is an input of its own (`covered_lands`).
+    """
     if config is None:
         return {path: blob for path, blob in files.items() if path.startswith(COURSE)}
     starts = (GYMNASIUM + f"canonical/DE_DEU_S_GYM_CANONICAL_{config['catalog']}.de.json",
@@ -671,16 +869,22 @@ def measure(commit, plan, objects, cache, rules):
     catalogs = [blob for path, blob in sorted(files.items())
                 if path.startswith(GYMNASIUM + "canonical/DE_DEU_S_GYM_CANONICAL_")]
     everything = {goal["id"]: goal for blob in catalogs for goal in objects.json(blob).get("goals") or []}
+    catalog_of = {goal["id"]: objects.json(blob).get("landscapeId") for blob in catalogs
+                  for goal in objects.json(blob).get("goals") or []}
+    sources = sources_of_goals(files, objects)
     counts, live = {}, set()
     for subject, config in [*plan["subjects"].items(), ("course", None)]:
         chosen = inputs(config, files, markers)
         catalog = config and files.get(GYMNASIUM + f"canonical/DE_DEU_S_GYM_CANONICAL_{config['catalog']}.de.json")
-        foreign = required_elsewhere({goal["id"]: goal for goal in objects.json(catalog)["goals"]},
-                                     everything) if catalog else {}
-        key = hashlib.sha256(json.dumps([rules, config, sorted(chosen.items()), sorted(foreign.items())]).encode()
-                             ).hexdigest()
+        own = {goal["id"]: goal for goal in objects.json(catalog)["goals"]} if catalog else {}
+        foreign = required_elsewhere(own, everything, catalog_of) if catalog else {}
+        if catalog and catalog not in COVERED:
+            COVERED[catalog] = covered_lands(own, sources)
+        covered = COVERED.get(catalog) or {}
+        key = hashlib.sha256(json.dumps([rules, config, sorted(chosen.items()), sorted(foreign.items()),
+                                         sorted(covered.items())]).encode()).hexdigest()
         if key not in cache:
-            cache[key] = (measure_subject(config, chosen, objects, marker, task_marker, catalog_marker, foreign)
+            cache[key] = (measure_subject(config, chosen, objects, marker, task_marker, catalog_marker, foreign, covered)
                           if config else measure_course(chosen, objects))
             live |= set(chosen.values()) - {files.get(name) for name in markers}
         counts[subject] = cache[key]
@@ -688,8 +892,9 @@ def measure(commit, plan, objects, cache, rules):
     for subject, corrected in (measure_findings(commit, register, files, objects) if register else {}).items():
         if subject in counts:
             counts[subject] = {**counts[subject], "findings/all": corrected}
-    if live:
-        objects.keep_only(live | set(catalogs))  # the catalogs are read in every commit
+    if live:  # the catalogs and the sources are read in every commit
+        objects.keep_only(live | set(catalogs) | {blob for path, blob in files.items() if path in (
+            PROVENANCE, SOURCE_LANDSCAPES) or path.startswith(GYMNASIUM + "mapping/") and goal_mapping(path)})
     return counts
 
 
