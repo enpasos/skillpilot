@@ -395,8 +395,17 @@ else
   echo "Stash local changes..."
   git stash
 
-  echo "Hole Updates..."
-  git pull
+  # The fetch above is the only connection to GitHub. Its state is the one
+  # that was just checked; a pull would connect a second time, ask for the
+  # passphrase of the SSH key again and could bring a state nobody checked.
+  echo "Übernehme den gelesenen Stand..."
+  git merge --ff-only "@{upstream}" || {
+    update_status=$?
+    echo "Abbruch: Der gelesene Stand lässt sich nicht geradlinig übernehmen." >&2
+    echo "Der Checkout enthält Commits, die GitHub nicht kennt, oder Git meldet oben einen anderen Fehler." >&2
+    echo "Es wurde nichts gebaut und nichts neu gestartet." >&2
+    exit "${update_status}"
+  }
 
   deployment_engine_commit_after_pull="$(git rev-parse HEAD)"
   if [ "${deployment_engine_commit_after_pull}" != "${deployment_engine_commit_before_pull}" ]; then

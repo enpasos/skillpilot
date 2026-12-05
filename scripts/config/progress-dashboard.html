@@ -102,7 +102,9 @@ svg text { fill: var(--ink-2); font: 11px system-ui, "Segoe UI", sans-serif; }
         Der frühe Termin rechnet mit dem Tempo an Arbeitstagen, der späte mit allen Tagen seit dem ersten Fortschritt,
         also einschließlich Pausen. Arbeitsarten laufen nebeneinander, Aufgaben einer Art in der gezeigten Reihenfolge.
         Gezählt werden das Gymnasium und der Kurs Lineare Algebra, weil er als einziger Kurs die neue Form schon ganz hat.
-        Ohne gemessenes Tempo gibt es keinen Termin. Menschliche Abnahmen sind nicht enthalten.
+        Ohne gemessenes Tempo gibt es keinen Termin. Ein Tempo trägt außerdem nur so weit, wie gemessen wurde:
+        Hochgerechnet wird höchstens das <span id="reach">Zehn</span>fache der Menge, an der es gemessen ist; dahinter steht
+        „noch nicht abschätzbar“. Menschliche Abnahmen sind nicht enthalten.
       </p>
     </section>
   </div>
@@ -122,16 +124,21 @@ const date = seconds => new Date(seconds * 1000)
 function etaText(item) {
   if (item.finished || item.open === 0) return 'erledigt'
   if (item.atOnce) return 'mit einem Paket'
+  // A date that leaves part of the open work out is a lower bound and says so.
+  const least = item.unknown?.length ? 'frühestens ' : ''
   if (item.eta) {
     const [early, late] = [date(item.eta.early), date(item.eta.late)]
     const first = early.getFullYear() === late.getFullYear() ? day : dayYear
-    return day.format(early) === day.format(late) && first === day ? dayYear.format(late) : `${first.format(early)} – ${dayYear.format(late)}`
+    return least + (day.format(early) === day.format(late) && first === day ? dayYear.format(late) : `${first.format(early)} – ${dayYear.format(late)}`)
   }
-  if (item.days) return `${number(Math.ceil(item.days.early))}–${number(Math.ceil(item.days.late))} Tage ab Beginn`
-  return 'noch kein Tempo'
+  if (item.waits) return 'noch nicht abschätzbar'  // a phase behind one that carries no date
+  if (item.days) return `${least}${number(Math.ceil(item.days.early))}–${number(Math.ceil(item.days.late))} Tage ab Beginn`
+  return item.kind && !item.beyond ? 'noch kein Tempo' : 'noch nicht abschätzbar'  // only a single step knows which of the two
 }
+// Why a step has no date although its kind of work has a pace: the pace was measured on too little to carry that far.
+const beyond = row => row.beyond ? `Gemessen sind bisher ${number(row.beyond.measured)} ${data.kinds[row.kind].unit}, offen sind bis hierher ${number(row.beyond.ahead)}. Eine Hochrechnung reicht höchstens ${number(data.reach)}-mal so weit wie die Messung.` : ''
 const names = kinds => kinds.map(kind => data.kinds[kind].label).join(', ')
-const without = item => item.unknown?.length && (item.eta || item.days) ? `ohne ${names(item.unknown)}: dafür ist noch kein Tempo gemessen` : ''
+const without = item => item.unknown?.length && (item.eta || item.days) && !item.waits ? `ohne ${names(item.unknown)}: dafür trägt die Messung noch keinen Termin` : ''
 const check = done => done
   ? '<svg class="check" viewBox="0 0 18 18" role="img" aria-label="erledigt"><rect width="18" height="18" rx="4" fill="var(--good)"/><path d="M4.5 9.4l3 3 6-6.6" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
   : '<svg class="check" viewBox="0 0 18 18" role="img" aria-label="offen"><rect x="1" y="1" width="16" height="16" rx="3" fill="none" stroke="var(--axis)" stroke-width="1.6"/></svg>'
@@ -142,7 +149,7 @@ function stepsTable(task) {
   if (!task.rows.length) return '<p class="small muted">Hier gibt es noch nichts zu zählen.</p>'
   return `<table><thead><tr><th>Arbeitsschritt</th><th></th><th class="r">Stand</th><th class="r">letzte 7 Tage</th><th class="r">Termin</th></tr></thead><tbody>${task.rows.map(row => `
     <tr title="${escape(data.kinds[row.kind].help)}"><td><span class="named">${check(row.open === 0)}${escape(data.kinds[row.kind].label)}</span></td><td>${meter(row.done / row.total)}</td>
-    <td class="r num">${number(row.done)} von ${number(row.total)}${row.notApplicable ? ` <span class="muted small">(${number(row.notApplicable)} nicht zutreffend)</span>` : ''}</td><td class="r num">${row.week > 0 ? '+' : ''}${row.week ? number(row.week) : '–'}</td><td class="r num">${etaText(row)}</td></tr>`).join('')}</tbody></table>`
+    <td class="r num">${number(row.done)} von ${number(row.total)}${row.notApplicable ? ` <span class="muted small">(${number(row.notApplicable)} nicht zutreffend)</span>` : ''}</td><td class="r num">${row.week > 0 ? '+' : ''}${row.week ? number(row.week) : '–'}</td><td class="r num" title="${escape(beyond(row))}">${etaText(row)}</td></tr>`).join('')}</tbody></table>`
 }
 
 function tiles() {
@@ -162,7 +169,7 @@ function phases() {
   const first = !document.querySelector('details')
   $('phases').innerHTML = data.phases.map((phase, index) => `<details class="card phase" data-id="${phase.id}" ${open.has(phase.id) || first && index === 0 ? 'open' : ''}>
     <summary>${head(phase).replace(`<span>${escape(phase.label)}</span>`, `<h3>${escape(phase.label)}</h3>`)}</summary>
-    ${phase.note || phase.ownPace && !phase.days || without(phase) ? `<p class="note small muted">${escape(phase.note)} ${phase.ownPace && !phase.days ? 'Ein Tempo gibt es, sobald die Phase davor erledigt ist und hier gearbeitet wird. Was sich bisher bewegt hat, war Nebenwirkung anderer Arbeit.' : ''}${without(phase) ? ` * ${escape(without(phase))}.` : ''}</p>` : ''}
+    ${phase.note || phase.ownPace && !phase.days || without(phase) ? `<p class="note small muted">${escape(phase.note)} ${phase.ownPace && !phase.days ? 'Ein Tempo gibt es, sobald die Phase davor erledigt ist und hier gearbeitet wird. Was sich bisher bewegt hat, war Nebenwirkung anderer Arbeit.' : ''}${phase.waits ? 'Die Phase beginnt nach der davor, und für die gibt es noch keinen Termin. Die Tage an den einzelnen Schritten zählen ab ihrem Beginn.' : ''}${without(phase) ? ` * ${escape(without(phase))}.` : ''}</p>` : ''}
     ${phase.tasks.map(task => `<details class="task" data-id="${task.id}" ${open.has(task.id) ? 'open' : ''}><summary>${head(task)}</summary><div class="steps">${stepsTable(task)}</div></details>`).join('')}</details>`).join('')
 }
 
@@ -217,6 +224,7 @@ function render(error) {
   if (!data) return
   $('content').hidden = false
   $('state').innerHTML = `Gemessen am ${clock.format(date(data.generated))} Uhr an main <span class="num">${data.commit.sha.slice(0, 10)}</span> vom ${clock.format(date(data.commit.time))} Uhr${data.fetched ? '' : ' (ohne neuen Abruf von main)'}. Grundlage sind ${number(data.commits)} Stände von main seit ${day.format(date(data.historyStart))} Nichts davon ist von Hand eingetragen.`
+  $('reach').textContent = number(data.reach)
   tiles(); phases(); paces(); charts()
 }
 async function refresh() {

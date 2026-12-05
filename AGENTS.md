@@ -247,7 +247,11 @@ built:
   outside every unit with goals, a Land family that places a shared goal or
   section differently, merged views that disagree. Level 3 (the course level,
   phase 3): no opening, `LU-R1`, no English label, no promise, `LU-R3`. No
-  reader refuses a view for a level 2 or 3 finding.
+  reader refuses a view for a level 2 or 3 finding. The progress dashboard
+  cuts its phases 2 and 3 a little differently since 5 December 2026 (a unit
+  without a task of its own counts in phase 3, a task beyond its course in
+  phase 2; see the dashboard in the decision on progress above); the levels
+  of the findings report are unchanged.
 - **Readers.** `validate:composition-views` and `validate:learning-units` stay
   hard for level 1 and, unchanged, for the linear algebra course. For views,
   only `validate:learning-units` writes every level 2 and 3 finding to
@@ -533,6 +537,65 @@ new form (the level of the linear algebra course).
   side effect of other work. A kind of work without measured progress has no
   ETA. Human acceptance is not counted. The dashboard is a report: it blocks
   nothing and proves no quality level.
+- **The cut between phases 2 and 3 (5 December 2026, changed by Claude at the
+  Product Owner's request to improve it, and reported to him).** A blunder of
+  phase 2 is what harms a learner today and what a package can remove. Per
+  Land and stage the dashboard counts there: tasks in the unit of what they
+  examine; tasks that require only goals of their course (new: open is a
+  Grundkurs task that requires a goal of the Leistungskurs only, or the
+  reverse; a view without a course has nothing open); units with at most 8
+  understanding goals; an order of units without a circle; and goals and
+  tasks with one place in the views of the Land. A unit without a task of its
+  own moved to phase 3: a task of the unit above usually examines its goals,
+  every cut of a unit above 8 goals adds such units and so made the number
+  worse, and in the linear algebra course every unit has its task. One place
+  is asked among the views of one Land and one stage (Grundkurs and
+  Leistungskurs, G9 and no stated duration; G8 stays out) and of the place
+  the view wrote: such views are merged for a learner of both courses and a
+  plan stores the section. Views of different stages are compared no longer,
+  because the view of the upper stage alone has no lower-stage sections and
+  gives the lower-stage content it needs places of its own; where the task
+  rule puts a task depends on the course and is no difference either.
+  Measured on main `83a6879132`: beyond their course are 15 of 142 tasks of
+  the Hessian upper stage in Physics (14 of the Grundkurs, one of the
+  Leistungskurs) and 18 of 110 in Mathematics, the same catalog tasks again
+  in every other Land (210 of 2,600 and 249 of 2,674), 8 of 400 in Chemistry,
+  12 of 21 in Biology and none in Economics. Without one place per stage are
+  2 of 640 goals and tasks of the Hessian upper stage in Mathematics and none
+  in Hessian Physics (54 and 41 by the earlier count), 995 of 13,652 in the
+  other Länder in Mathematics, 3 of 9,183 in Physics, 2,950 of 4,487 in
+  Chemistry, whose views of the two courses use section IDs of their own, and
+  2,899 of 5,182 in Economics.
+  The validator's findings report is unchanged: it lists a unit without a
+  task under level 2 and has no finding for a task beyond its course; moving
+  both needs the shared fixtures of
+  `contracts/composition-view/v1.4/examples/` and is a separate step.
+- **A forecast carries only as far as its measurement (5 December 2026).**
+  The Product Owner called the date the dashboard showed for phase 3, 2031 to
+  2045, nonsense, and it was: a pace measured on 30 openings and 20 source
+  decisions written by hand was multiplied by the 3,085 openings and 15,168
+  source decisions open in the other Länder and subjects, for which no method
+  exists yet. Three rules since then. A pace forecasts at most ten times the amount it was measured
+  on (`REACH` in the script), in the order of the plan; a step beyond that
+  says "noch nicht abschätzbar", and the forecast reaches further as more is
+  measured. A kind of work that a rule of phase 1 moved (`sinceRules` in the
+  plan: units with a task of their own, goals with a closing task) gets its
+  pace only from what moved after those rules stood. A kind of work that
+  replaces one faulty item by several good ones (`byOpen`: units with at most
+  8 goals, an order without a circle) takes as progress how much less is
+  open; before, one cut counted as four units done and phase 2 seemed to end
+  the next day. A date that leaves part of the open work out is shown as a
+  lower bound ("frühestens"), and a phase behind one without a date shows
+  none. The plan lists phases 2 and 3 twice, first for the focus, Mathematics
+  and Physics in Hesse, then for the other Länder and subjects: the Hessian
+  course level is forecast after the Hessian blunders and before the work on
+  the others, as the strategy of 27 November 2026 orders it. The three phases
+  and their content are unchanged, and reversing the order of the four blocks
+  is one change in the plan. Measured that day: phase 3 for the Hessian focus
+  at the earliest between 31 January and 22 February 2027, without six kinds
+  of work that have no pace yet (closing tasks, formulas, English labels,
+  pass marks, promises, source decisions); the other Länder and subjects
+  cannot be estimated yet.
 
 ## Product decision of 3 December 2026: the learning focus replaces exam preparation
 
