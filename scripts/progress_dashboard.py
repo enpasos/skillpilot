@@ -197,15 +197,76 @@ class Sections(list):
     """
 
 
+def regular_targets(nodes, goals):
+    """Return the goals that the entries of a view make regular targets, as the backend projects the view.
+
+    A goal can be reached by several entries; the most specific one decides its role
+    (`LearnerService.resolveCompositionProjectionAssignments`; `CompositionViewUnits` and the application's
+    `collectCompositionProjectionRoleGoalIds` keep the same order): an entry that names the goal itself beats a
+    canonical subtree above it, a nearer subtree beats a farther one, and on a tie the target wins. An entry that names
+    a cluster reaches the goals below it as a subtree does, as in `LearnerService`. A preparation entry beside the
+    subtree of a topic thus makes its goal no target, wherever else the subtree places it.
+    """
+    best = {}  # goal -> (rank, target); the lower rank is the more specific entry
+
+    def assign(goal_id, rank, target):
+        known = best.get(goal_id)
+        if known is None or rank < known[0] or rank == known[0] and target:
+            best[goal_id] = (rank, target)
+
+    def subtree(goal_id, target):
+        nearest, queue = set(), [(goal_id, 0)]
+        for current, distance in queue:  # breadth first: the first visit of a goal is its shortest distance
+            if current in goals and current not in nearest:
+                nearest.add(current)
+                assign(current, (1, distance), target)
+                queue += [(child, distance + 1) for child in goals[current].get("contains") or []]
+
+    def visit(nodes):
+        for node in nodes:
+            goal_id, target = node.get("goalId"), node.get("projectionRole") != "prerequisiteOnly"
+            if node.get("kind") == "canonicalSubtree" or node.get("kind") == "goalEntry" and (
+                    goals.get(goal_id) or {}).get("contains"):
+                subtree(goal_id, target)
+            if node.get("kind") == "goalEntry":
+                assign(goal_id, (0, 0), target)
+            visit(node.get("children") or [])
+
+    visit(nodes)
+    return {goal_id for goal_id, (_, target) in best.items() if target}
+
+
 def sections_of(view, goals):
-    """Place every regular target of a view in its innermost section, as a learner of its course sees it."""
-    profile = (view.get("scope") or {}).get("courseProfile")
+    """Place every regular target of a view in its innermost section, as a learner of its course sees it.
+
+    The regular targets are those of the backend's projection (`regular_targets`). A target counts only where it
+    applies in the scope of the view (`applies`) and where its course offers it (`offered`); its place is the first
+    entry that names it as a target.
+    """
+    scope = view.get("scope") or {}
+    profile = scope.get("courseProfile")
     other = {"GK", "LK"} - {profile} if profile in ("GK", "LK") else None
     sections = Sections()
+    targets = regular_targets(view.get("rootNodes") or [], goals)
 
     def offered(goal):  # the catalog entry of the goal, which may lie in the catalog of another subject
         tags = set(goal.get("tags") or [])
         return not (other and other <= tags and profile not in tags)
+
+    # The backend leaves out a goal whose applicability names other values than the learner's Land or duration model
+    # (`LearnerService.matchesStateFilter`, `matchesDurationModelFilter`); the course is read from the tags (`offered`).
+    # A dimension counts only where the scope of the view names it: a view for all Länder or without a duration model
+    # keeps every goal. The catalog field holds what the backend merges into it from the override registry and from
+    # `extendedData.applicabilityOverrides` (none of these added a value on 5 December 2026), so neither is read. The
+    # backend also reads the sources of a goal (`hasCanonicalStateCoverage`): a provenance or source mapping in the
+    # learner's Land admits a goal of another Land, and a goal that names no Land needs one. The dashboard does not;
+    # on that day this left out one goal in two Bavarian and one in two Lower Saxon views that the sources admit, none
+    # in Hesse, and kept up to seven Physics targets per Land that name no Land and have no such source.
+    wanted = {dimension: scope[dimension] for dimension in ("jurisdiction", "durationModel") if scope.get(dimension)}
+
+    def applies(goal):  # unlike `offered` only for the goals of this view: what they require may come from anywhere
+        applicability = goal.get("applicability") or {}
+        return all(value in applicability[dimension] for dimension, value in wanted.items() if dimension in applicability)
 
     sections.root = Section({"id": view.get("viewId") or ""}, None, offered)
 
@@ -219,7 +280,8 @@ def sections_of(view, goals):
                     section.children.append(here)
             elif mine != "prerequisiteOnly":
                 (section or sections.root).own.update(
-                    atom for atom in atoms_below(node.get("goalId"), goals) if offered(goals[atom]))
+                    atom for atom in atoms_below(node.get("goalId"), goals)
+                    if atom in targets and offered(goals[atom]) and applies(goals[atom]))
             visit(node.get("children") or [], here, mine)
 
     visit(view.get("rootNodes") or [], None, "target")
@@ -245,7 +307,9 @@ def place_tasks(sections, goals, bound=frozenset()):
     the lowest section that holds all of them and that no learning material binds (`bound`, the reviewed cuts). Where
     that section lies above its own, it stays: its section is the task group of that unit ("Abiturprüfung"). A task
     that examines no goal of the view stays as well, and so does a task that the view places twice. The application
-    has the rule in app/src/utils/taskUnitPlacement.ts; keep the two aligned.
+    has the rule in app/src/utils/taskUnitPlacement.ts; keep the two aligned. The rule reads the regular targets of
+    `sections_of`, the goals the backend gives a learner of the view: a task the runtime does not give him, because
+    a preparation entry overrides it or because it applies only in another Land, does not occur here.
     """
     twice = {g for g, count in Counter(g for s in sections for g in s.own).items() if count > 1}
     home = {g: s for s in sections for g in s.own if kind_of(goals[g]) in ("goal", "opening")}
@@ -652,7 +716,12 @@ def measure_findings(commit, register, files, objects):
 
 
 def inputs(config, files, markers=()):
-    """Return the files one subject reads, so that an unchanged subject is never counted twice."""
+    """Return the files one subject reads, so that an unchanged subject is never counted twice.
+
+    The applicability of a goal is read from its catalog entry. The override registry and the provenance registry
+    under curricula/DE/Gymnasium/provenance/ are no input: the backend merges the former into the same field, where
+    the catalog already holds every value it names, and the dashboard does not follow the sources (see `sections_of`).
+    """
     if config is None:
         return {path: blob for path, blob in files.items() if path.startswith(COURSE)}
     starts = (GYMNASIUM + f"canonical/DE_DEU_S_GYM_CANONICAL_{config['catalog']}.de.json",

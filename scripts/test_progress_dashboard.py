@@ -270,15 +270,15 @@ class Counting(unittest.TestCase):
     def test_a_land_and_stage_without_the_subject_is_not_applicable(self):
         # The atoms name their Länder; a Land that none names and that has no view does not hold the subject (Chinese in
         # Baden-Württemberg); a retired atom names no Land. Each named Land holds all three stages.
-        store, goals = Files(), catalog(g1="goal", g2="goal", old="goal")
+        store, goals = Files(), catalog(g1="goal", g2="goal", g3="goal", old="goal")
         goals["g1"]["applicability"] = {"jurisdiction": ["DE-BE", "DE-HE"]}
         goals["g2"]["applicability"] = {"jurisdiction": "DE-HE"}
         goals["old"]["applicability"] = {"jurisdiction": ["DE-BW"]}
         goals["old"]["extendedData"] = {"applicabilityProjection": "excluded"}
         store.add(dashboard.GYMNASIUM + "canonical/DE_DEU_S_GYM_CANONICAL_X.de.json", {"landscapeId": "x", "goals": list(goals.values())})
         views = dashboard.GYMNASIUM + "composition-views/x/"
-        store.add(views + "by.view.json", {"scope": {"jurisdiction": "DE-BY", "stage": "SekII"},
-                                           "rootNodes": [structure("root", structure("a", *entries("g1")))]})
+        store.add(views + "by.view.json", {"scope": {"jurisdiction": "DE-BY", "stage": "SekII"},  # g3 names no Land
+                                           "rootNodes": [structure("root", structure("a", *entries("g3")))]})
         store.add("units.md", None)
 
         def lands():
@@ -357,6 +357,75 @@ class Counting(unittest.TestCase):
         _, sections = count(goals, structure("root", *entries("g1", "g2"), *entries("g3", projectionRole="prerequisiteOnly")),
                             profile="GK")
         self.assertEqual(sections[0].own, {"g1"})
+
+    def test_an_entry_that_names_a_goal_decides_over_the_subtree_above_it(self):
+        # As 74a32716 in the Hessian upper stage: the subtree of the topic makes the task a target, a direct entry as a
+        # preparation beside it overrides that. The backend gives no such task; it is no task of any unit.
+        goals = catalog(g1="goal", g2="goal", t1=["g1"])
+        goals["t1"]["requires"] = ["g1"]
+        goals["topic"] = {"id": "topic", "contains": ["g1", "g2", "t1"], "requires": []}
+        subtree = {"kind": "canonicalSubtree", "goalId": "topic"}
+        before, sections = count(goals, structure("root", structure("a", subtree)))
+        self.assertEqual((sections[-1].own, before["placed"]), ({"g1", "g2", "t1"}, [1, 1]))
+        after, sections = count(goals, structure("root", structure("a", subtree)),
+                                *entries("t1", "g2", projectionRole="prerequisiteOnly"))
+        self.assertEqual((sections[-1].own, sections.root.own, after["placed"]), ({"g1"}, set(), [0, 0]))
+        # The other way round: a direct target entry beats a preparation subtree.
+        prepared = {**subtree, "projectionRole": "prerequisiteOnly"}
+        self.assertEqual(count(goals, structure("root", structure("a", prepared, *entries("g2"))))[1][-1].own, {"g2"})
+
+    def test_the_nearer_of_two_subtrees_decides_and_a_tie_goes_to_the_target(self):
+        goals = catalog(g0="goal", g1="goal")
+        goals["outer"] = {"id": "outer", "contains": ["inner", "g0"], "requires": []}
+        goals["inner"] = {"id": "inner", "contains": ["g1"], "requires": []}
+        goals["other"] = {"id": "other", "contains": ["g1"], "requires": []}  # g1 lies below two clusters
+
+        def targets(*nodes):
+            return dashboard.regular_targets(list(nodes), goals) & {"g0", "g1"}
+
+        def tree(goal_id, role="target"):
+            return {"kind": "canonicalSubtree", "goalId": goal_id, "projectionRole": role}
+        self.assertEqual(targets(tree("outer", "prerequisiteOnly"), tree("inner")), {"g1"})
+        self.assertEqual(targets(tree("outer"), tree("inner", "prerequisiteOnly")), {"g0"})
+        self.assertEqual(targets(tree("other", "prerequisiteOnly"), tree("inner")), {"g1"})  # both one step away
+        self.assertEqual(targets(tree("inner"), tree("other", "prerequisiteOnly")), {"g1"})  # the order does not matter
+
+    def test_a_goal_of_another_land_or_duration_is_no_target_of_the_view(self):
+        goals = catalog(here="goal", there="goal", both="goal", anywhere="goal", eight="goal")
+        goals["here"]["applicability"] = {"jurisdiction": ["DE-HE"]}
+        goals["there"]["applicability"] = {"jurisdiction": ["DE-BY"]}  # another Land only, as 45b3a745 (Baden-Württemberg)
+        goals["both"]["applicability"] = {"jurisdiction": ["DE-BY", "DE-HE"], "durationModel": ["G8", "G9"]}
+        goals["eight"]["applicability"] = {"durationModel": ["G8"]}
+        root = structure("root", structure("a", *entries(*goals)))
+
+        def own(**scope):
+            return dashboard.sections_of({"scope": scope, "rootNodes": [root]}, goals)[-1].own
+
+        self.assertEqual(own(jurisdiction="DE-HE", durationModel="G9"), {"here", "both", "anywhere"})
+        self.assertEqual(own(jurisdiction="DE-BY", durationModel="G8"), {"there", "both", "anywhere", "eight"})
+
+    def test_a_view_filters_only_by_what_its_scope_names(self):
+        goals = catalog(there="goal", eight="goal")
+        goals["there"]["applicability"] = {"jurisdiction": ["DE-BY"]}
+        goals["eight"]["applicability"] = {"durationModel": ["G8"]}
+        root = structure("root", structure("a", *entries("there", "eight")))
+
+        def own(**scope):
+            return dashboard.sections_of({"scope": scope, "rootNodes": [root]}, goals)[-1].own
+
+        self.assertEqual(own(jurisdiction="DE-HE"), {"eight"})  # a view without a duration model keeps every duration
+        self.assertEqual(own(durationModel="G9"), {"there"})  # a view for all Länder keeps every Land
+        self.assertEqual(own(), {"there", "eight"})
+
+    def test_a_requirement_of_another_land_is_no_content_of_the_other_course(self):
+        goals = catalog(bavarian="goal", advanced="goal", t1=[], t2=[])
+        goals["bavarian"]["applicability"] = {"jurisdiction": ["DE-BY"]}  # no target in Hesse, but no course of its own
+        goals["advanced"]["tags"] = ["LK"]
+        goals["t1"]["requires"], goals["t2"]["requires"] = ["bavarian"], ["advanced"]
+        sections = dashboard.sections_of({"scope": {"jurisdiction": "DE-HE", "courseProfile": "GK"},
+                                          "rootNodes": [structure("root", structure("a", *entries(*goals)))]}, goals)
+        self.assertEqual(sections[-1].own, {"t1", "t2"})
+        self.assertEqual(dashboard.beyond_course(sections, goals), {"t2"})
 
     def test_parts_are_the_sections_below_the_last_common_one(self):
         goals = catalog(**{f"g{i}": "goal" for i in range(10)})
@@ -618,6 +687,12 @@ class Plan(unittest.TestCase):
         for phase in plan["phases"][1:3]:
             self.assertTrue(all(task["subject"] in ("physik", "mathematik") for task in phase["tasks"]))
             self.assertTrue(all(scope.startswith(("DE-HE/", "findings/")) for task in phase["tasks"] for scope in task["scopes"]))
+        # The count of placed tasks says which view of a Land and stage it measures and what it therefore leaves out.
+        help_text = plan["kinds"]["placed"]["help"]
+        self.assertIn("nur die Ansicht mit den meisten regulären Zielen ohne G8, bei Gleichstand die erste nach Dateiname",
+                      help_text)
+        self.assertIn("de-he-sekii-lk für die Oberstufe und de-he-lk-g9 für beide Stufen zusammen", help_text)
+        self.assertIn("Grundkursansicht oder einer Ansicht ohne Dauerangabe", help_text)
         page = dashboard.PAGE.read_text(encoding="utf-8")
         self.assertIn("/*DATA*/null", page)
         self.assertIn("fetch('data.json'", page)  # relative: the application serves the page below its own address
