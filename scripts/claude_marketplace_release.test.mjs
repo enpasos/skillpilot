@@ -1008,7 +1008,7 @@ test("published verification is pinned to the configured repository", () => {
   );
 });
 
-test("pinned 1.2.1 reproduces its export with the icon and with publication and account evidence pending", () => {
+test("published 1.2.1 reproduces the verified repository tree with the icon and awaits real-account acceptance", () => {
   const result = checkClaudeMarketplace({ repositoryRoot });
   assert.equal(result.pluginName, "skillpilot-coach");
   assert.equal(result.version, "1.2.1");
@@ -1027,10 +1027,18 @@ test("pinned 1.2.1 reproduces its export with the icon and with publication and 
   assert.equal(currentMarketplaceLane.plugin.version, "1.2.1");
   assert.deepEqual(currentMarketplaceLane.source.publicationFiles,
     [".claude-plugin/icon.png", ...previousMarketplaceLane.source.publicationFiles]);
-  assert.equal(currentMarketplaceLane.activation.state, "prepared_not_published");
-  assert.equal(currentMarketplaceLane.activation.firstPartyGuideDecision.status, "pending");
-  assert.equal(currentMarketplaceLane.activation.marketplaceUiSwitchAllowed, false);
-  assert.ok(currentMarketplaceLane.activation.evidence.every(({ status }) => status === "pending"));
+  const { activation } = currentMarketplaceLane;
+  assert.equal(activation.state, "published_pending_acceptance");
+  assert.equal(activation.firstPartyGuideDecision.status, "pending");
+  assert.equal(activation.marketplaceUiSwitchAllowed, false);
+  const [repositoryEvidence, ...accountEvidence] = activation.evidence;
+  assert.equal(repositoryEvidence.status, "pass");
+  assert.equal(repositoryEvidence.revision, "4c12e53dd65bf6c638803d1c10e0dd13d10f99b5");
+  assert.equal(repositoryEvidence.treeSha256, result.treeSha256);
+  assert.equal(repositoryEvidence.candidateVersion, result.version);
+  assert.equal(repositoryEvidence.candidateSha256, result.directInstallSha256);
+  assert.equal(repositoryEvidence.verifiedAt, "2026-12-05T15:09:09.437Z");
+  assert.ok(accountEvidence.every(({ status }) => status === "pending"));
 });
 
 test("published 1.2.0 retains its archive, repository revision and pending real-account checks", () => {
