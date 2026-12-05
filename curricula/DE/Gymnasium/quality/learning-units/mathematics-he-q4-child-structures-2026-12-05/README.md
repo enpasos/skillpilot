@@ -135,5 +135,7 @@ Offen bleibt die Rolle von `0b2c68f9`: Sie prüft nur eine Sek-I-Vorbereitung. D
   - `b9a501c4` → `b35f8254`;
   - `e45a39e5` → `4ae439c0`, `dd1d9f9c`;
   - `f77b9b40` → `613871f6`, `ae3483e3`.
+
+  Seit der Kursregel der Aufgaben (#398) bietet der GK diese acht Aufgaben `1969d4dc`, `4c319dfd`, `7337049a`, `99b3435a`, `a8525adc`, `b9a501c4`, `e45a39e5` und `f77b9b40` nicht an; die Zählungen dieses Protokolls lesen die Ansichten ohne die Kursregel.
 - **Keine Aufgabe schließt Q4 als Ganzes ab.**
 - **Autorenvorschau.** Mit den Atomreferenzen zeigt die kompilierte Autorenvorschau unter Q4.2 im LK keine Katalogcluster mehr; die beiden geschnittenen Eltern `a5f07620` und `552111c6` verlieren ihren bisherigen Vorschaupfad. Alte Blöcke mit diesen Clustern als Fokus lesen und setzen fort (oben).
