@@ -47,7 +47,8 @@ V13_H1_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-h1-202612
 V13_H2_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-h2-20261204.review.json")
 V13_H3_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-h3-20261204.review.json")
 V13_H5_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-h5-20261204.review.json")
-V13_ACTIVE_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-h6-20261204.review.json")
+V13_H6_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-h6-20261204.review.json")
+V13_ACTIVE_LEDGER = DEFAULT_LEDGER.with_name("de-gymnasium-mathematik-v1.3-me-20261204.review.json")
 V13_SCHEMA = CONTRACT_ROOT.parent / "v1.3/package-redistribution-review.schema.json"
 V13_SCHEMA_V2 = CONTRACT_ROOT.parent / "v1.3/package-redistribution-review-v2.schema.json"
 V13_SCHEMA_ID = "https://skillpilot.com/schemas/curriculum-package/v1.3/package-redistribution-review.schema.json"
@@ -2616,6 +2617,7 @@ def main() -> int:
         V13_H2_LEDGER.resolve(),
         V13_H3_LEDGER.resolve(),
         V13_H5_LEDGER.resolve(),
+        V13_H6_LEDGER.resolve(),
     }:
         parser.error("The historical runtime 1.3 ledger is retained by sealed evidence; generate a separate candidate with explicit --ledger")
     if args.runtime_v13_candidate:
@@ -2671,7 +2673,7 @@ def main() -> int:
         if args.generate:
             previous = supplied_review
             if previous is None and args.runtime_v13_candidate:
-                previous = read_json(V13_H5_LEDGER)
+                previous = read_json(V13_H6_LEDGER)
             review = build_review(source, previous)
             diagnostics = validate_review(review, source, schema)
             if diagnostics:
