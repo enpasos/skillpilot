@@ -106,13 +106,12 @@ class TaskUnitPlacementCatalogTest {
                 .singleElement().isEqualTo(new TaskUnitPlacement.Placement(inductionApplication,
                         "he-physics-topic-9dd7c596-a751-523c-acba-916f73e900a5",
                         TaskUnitPlacement.Outcome.CLOSES_UNIT_ABOVE, "physics-sekii-gk"));
-        // This Q3 exam also covers the development of atomic models, which is taught in Q4.
+        // The Q3 exam "Q3-Klausuraufgaben" requires Leistungskurs goals (Compton effect, Bragg condition and more): since
+        // the course rule of 5 December 2026 it is no task of a Grundkurs learner, so the rule places it nowhere. Before,
+        // it closed the upper stage from "Übungen Q3 und Q4".
         String quantumExam = "a94f9b05-ecb1-5a13-8364-44c1c98be8e4";
-        assertThat(result.placements()).filteredOn(p -> p.taskId().equals(quantumExam))
-                .singleElement().isEqualTo(new TaskUnitPlacement.Placement(quantumExam,
-                        "he-physics-topic-b47a2a23-b56d-5433-9036-075d6bb7c782",
-                        TaskUnitPlacement.Outcome.CLOSES_UNIT_ABOVE, "physics-sekii-gk"));
-        Set<String> crossPhaseTasks = Set.of(inductionApplication, quantumExam);
+        assertThat(result.placements()).noneMatch(p -> p.taskId().equals(quantumExam));
+        Set<String> crossPhaseTasks = Set.of(inductionApplication);
         // The exercises of Q2 to Q4 move into their topic units where they examine one topic, and stay (closing the
         // stage section) where they examine several.
         Map<String, String> exercises = Map.of("he-physics-topic-9dd7c596-a751-523c-acba-916f73e900a5", "physics-q2",
@@ -129,8 +128,10 @@ class TaskUnitPlacementCatalogTest {
                             crossPhaseTasks.contains(placement.taskId()) ? "physics-sekii-gk" : stage));
         });
         // The learner's tree holds every moved task at the end of its unit, and every section it held before (decision
-        // R1): the four task groups the rule empties stay as sections without a task; what they keep is no target of
-        // the learner (preparations, as "Übungen Q1" keeps twelve).
+        // R1): the task groups the rule empties stay as sections without a task; what they keep is no target of the
+        // learner (preparations, as "Übungen Q1" keeps twelve). There are six: since the course rule of 5 December 2026
+        // took out their closing tasks, which require Leistungskurs goals ("Q3-Klausuraufgaben"; "Q4-Klausuraufgaben" and
+        // two further Q4 tasks), "Übungen Q3 und Q4" and "Übungen Q4" are emptied too, as their other tasks move.
         Map<String, Object> tree = result.view();
         Map<String, List<String>> children = childIds(tree);
         for (var move : result.moves()) {
@@ -138,7 +139,8 @@ class TaskUnitPlacementCatalogTest {
         }
         assertThat(children.keySet()).containsExactlyInAnyOrderElementsOf(childIds(view).keySet());
         Set<String> tasks = result.placements().stream().map(TaskUnitPlacement.Placement::taskId).collect(Collectors.toSet());
-        assertThat(result.emptiedSections()).hasSize(4)
+        assertThat(result.emptiedSections()).hasSize(6)
+                .containsKeys("he-physics-topic-b47a2a23-b56d-5433-9036-075d6bb7c782", "physics-b034-assessments")
                 .allSatisfy((section, above) -> assertThat(children.get(section)).as(section).doesNotContainAnyElementsOf(tasks));
     }
 

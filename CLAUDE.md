@@ -64,6 +64,35 @@ demand. A strict focus whose target waits for a goal outside it leads to the
 broader focus (`setScope`). Nothing stored is rewritten. See the decision at
 the top of `AGENTS.md`.
 
+**A course offers a task only within its course (Product Owner, 5 December
+2026).** For a canonical Gymnasium subject whose stored course is exactly one
+course (GK or LK), also in the lower stage where the backend filters by the
+stored course (Baden-Württemberg and Rhineland-Palatinate Mathematics Sek I), a
+task (exam or practice assessment) whose direct own-subject prerequisites, a
+cluster read as its atomic goals, include a goal of the other course only is
+no goal of the Personal Curriculum: no target, offer, count or demand, and
+goals only it brought in leave the learning basis. A task that directly
+requires such a task is out as well, up to the fixpoint; neither comes back as
+a prerequisite of another goal, and an understanding goal that requires one
+stays. Course membership is the backend filter's (tags and release course
+level, not applicability). A prerequisite of another subject never takes a
+task out; both courses, no course and the Bavarian Mathematics view keep every
+task. One function decides it (`CourseTaskScope` in the backend's
+projection); the app twin `app/src/utils/courseTaskScope.ts` serves the
+learner reading of the unit validator with the learner's stored course, the
+Cockpit follows what the backend delivers, and authored readers (trainer,
+goal books, exports, view checks) keep every task. Both assert
+`contracts/composition-view/v1.4/examples/course-scope`. Coverage of regular
+targets is computed without these tasks. The rule acts only when state is
+read: a passed result stays; a stored active task, focus or bound exam stays
+stored and reads as not active (a focus as the shown section above it); a
+stored plan is read without the entries and a backup import stores it without
+the rule; a card whose counted origins all left is not counted; nothing is
+rewritten. An open personalization (the guided way back to the course
+decision, or the Cockpit write without a saved scope choice, which is every
+canonical course change today) still removes the active goal and focus
+(existing, outside the rule). See the decision at the top of `AGENTS.md`.
+
 **Quality status outside the maturity ladder (Product Owner, 3 December
 2026).** A curriculum the ladder M0–M7 does not cover is experimental, except
 a course built with units that states `learningUnitCoverage: "complete"`: its
@@ -243,6 +272,19 @@ plan block must leave open a goal that still has demand, otherwise the block
 counts as complete and "weiter" rightly goes on beyond the plan. See the E cut
 in [AGENTS.md §2.4](AGENTS.md#24-recursive-learning-units).
 
+**Further cuts of 4 and 5 December 2026.** The earlier rules for view
+structure, target and preparation roles, section IDs and stored plan blocks
+apply to all four cuts. In Hessian Mathematics, Q1.3 has three children and
+three of its former goals move to Q1.4 “Integrationsmethoden”. All five topics
+of Q2 have children. “Skalarprodukt und Analytische Geometrie” keeps its ID
+under Q2.3 as “Gerade und Ebene: Lage, Schnittpunkt und Winkel”. In Hessian
+Physics, E.5, E.6 and E.7 have three, six and two children. In the
+Leistungskurs the three Grundkurs-only goals of cluster `eb31f0a7` sit in
+“Astronomische Weltbilder” as prerequisites of `6d18104b`. In the lower stage,
+7.1, 7.4 and 8.2 each have three children. The only authored task move in this
+cut is `d513289a`, into the forces child of 7.4 in `de-he-seki-g9`.
+See the four records in [AGENTS.md §2.4](AGENTS.md#24-recursive-learning-units).
+
 **Product Owner decisions of 26 November 2026.** A plan that cannot be
 evaluated defines no exam scope: ordinary learning stays open and the plan
 remains visible as outdated (issue #205; the frontier and the plan service
@@ -322,7 +364,10 @@ only is open, or the reverse, also when that goal belongs to another
 subject's catalog; each such goal counts once, however many of these
 prerequisites it has), units with at most 8
 goals, an order of units without a circle, and one place per goal among the
-views of one Land and stage, read from the authored view. A unit without a
+views of one Land and stage, read from the authored view. The dashboard
+reads a view as the backend projects it for a learner: entry precedence,
+Land applicability with the sources, and in Bavaria the Mathematics view
+deciding the course of Mathematics goals (pull request #392). A unit without a
 task of its own counts in phase 3, because a task of the unit above usually
 examines its goals and every cut adds such units; the levels of the
 validator's findings report are unchanged. A forecast carries only as far as
@@ -1004,8 +1049,9 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   on 4 December 2026 (`cutoverState: "done"` with `cutoverObserved`). The
   Cockpit offers the plugin file as the one installation route until the
   Product Owner decides on the Marketplace guide for 1.2.0. Version 1.2.1
-  (5 December 2026, prepared, not published) adds the listing icon and
-  `privacyPolicyUrl` and nothing else, because Anthropic takes the listing
+  (published in the personal Marketplace on 5 December 2026, public revision
+  `4c12e53dd6`, Marketplace pull request #21, not submitted) adds the listing
+  icon and `privacyPolicyUrl` and nothing else, because Anthropic takes the listing
   icon from the plugin folder only at the first save in its portal. The same
   day he decided what counts as evidence for the security gates (backend
   tests in the green CI of the production commit plus the observations on

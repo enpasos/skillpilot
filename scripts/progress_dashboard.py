@@ -27,7 +27,9 @@ package can remove: a task outside the unit of its goals, a goal or task that re
 unit above 8 goals, an order of units that runs in a circle, and views of one Land and stage that place the same goal
 in different sections (they are merged for a learner of both courses, and a plan stores the section). A unit without a
 task of its own is none: a task of the unit above usually examines its goals, and every cut of a large unit adds
-such units. It is counted in phase 3, where the linear algebra course has a task in every unit.
+such units. It is counted in phase 3, where the linear algebra course has a task in every unit. From the commit that
+carries the course rule for tasks (5 December 2026), a course no longer offers a task that requires a goal of its own
+subject outside the course, so such a task is no blunder of that course any more; a goal still is.
 
 The pace of a kind of work is its progress since the start of the history, in the Gymnasium and in the linear
 algebra course, divided by the days on which it progressed ("early"), or by all days since its first progress,
@@ -38,7 +40,9 @@ package for all views; it has no pace and the phases after it are forecast from 
 counts only what moved after the phases before it were finished: earlier movement in its kinds of work was a side
 effect of other work and says nothing about its pace. A kind marked `sinceRules` counts only what moved after the
 `atOnce` phases were finished: the rule that a task belongs to the unit of what it examines gave thousands of
-goals a task in their unit on one day, and nobody wrote a task for that. A kind marked `byOpen` takes as progress
+goals a task in their unit on one day, and nobody wrote a task for that. A kind that names a rule in `sinceRule`
+counts only what moved after the first commit that carries the marker of that rule: the course rule for tasks took
+the tasks beyond their course out of the open count at once. A kind marked `byOpen` takes as progress
 how much less is open, not how much more is done: the cut of one unit above 8 goals leaves four units that fit,
 and that is one unit of work, not four.
 
@@ -90,7 +94,7 @@ MATHEMATICS = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced"  # LearnerService.CANONICAL
 UNIT_SIZE = 8  # understanding goals of one unit, as in the linear algebra course
 LANDS = tuple("DE-" + code for code in "BW BY BE BB HB HH HE MV NI NW RP SL SN ST SH TH".split())
 STAGES = ("SekI", "SekII", "CrossStage")  # the stage of a learner's scope; a view must name exactly this one
-RULES = ("unitRule", "taskRule", "catalogRule")  # each names the file whose presence shows the rule is in the code
+RULES = ("unitRule", "taskRule", "catalogRule", "courseRule")  # each names the file whose presence shows the rule is in the code
 # The catalog rule has two halves: the plan's marker is the Cockpit's file, and the backend's counterpart must be there
 # too, or a learner's tree and the coach would disagree on the units.
 CATALOG_RULE_BACKEND = "backend/src/main/java/com/skillpilot/backend/service/CatalogUnitsByRule.java"
@@ -464,7 +468,7 @@ def place_tasks(sections, goals, bound=frozenset()):
     return outcome
 
 
-def beyond_course(sections, goals, lookup=None):
+def beyond_course(sections, goals, lookup=None, course_rule=False):
     """Return the targets of a view that require a goal of the other course: a Grundkurs goal with Leistungskurs content.
 
     A view of a course leaves out the goals that belong to the other course only (`sections_of`). A goal or task it
@@ -475,12 +479,49 @@ def beyond_course(sections, goals, lookup=None):
     Mathematics goal of the Leistungskurs); `lookup` holds the goals of the other catalogs as well
     (`required_elsewhere`), and the course of a required goal is read in its own catalog. The targets at the root of
     the view, in no section, count as well. A view without a course has none.
+
+    `course_rule` applies the course rule for tasks (5 December 2026): a course offers a task only when every goal of
+    its own subject that it requires directly belongs to the course (`tasks_outside_course`, with the fixpoint over
+    tasks that require such a task). A task the course does not offer is no target of this course and is not open; a
+    goal is, and so is a task whose goal of the other course lies in another subject's catalog (the rule reads only
+    the task's own subject). The application and the backend have the rule in app/src/utils/courseTaskScope.ts and
+    CourseTaskScope.java.
     """
     lookup = goals if lookup is None else lookup
-    return {target for section in (*sections, sections.root) for target in section.own
-            if kind_of(goals[target]) != "deck"
-            and not all(section.offered(lookup[atom]) for required in goals[target].get("requires") or []
-                        for atom in atoms_below(required, lookup))}
+    beyond = set()
+    excluded = tasks_outside_course(goals, lookup, sections.root.offered) if course_rule else set()
+    for section in (*sections, sections.root):
+        for target in section.own:
+            kind = kind_of(goals[target])
+            outside = {atom for required in goals[target].get("requires") or [] for atom in atoms_below(required, lookup)
+                       if not section.offered(lookup[atom])}
+            if kind == "deck" or not outside or target in excluded:
+                continue
+            beyond.add(target)
+    return beyond
+
+
+def tasks_outside_course(goals, lookup, offered):
+    """Return the tasks of one subject that its course does not offer, as the backend decides it (`CourseTaskScope`).
+
+    Among the tasks the course filter keeps (`offered`), a task is not offered when a goal of its own subject that it
+    requires directly, a required cluster read as its atomic goals, lies outside the course; and then, until nothing
+    changes, a task that directly requires such a task. An understanding goal that requires such a task stays a target.
+    """
+    def own_atoms(goal_id):
+        return {atom for required in goals[goal_id].get("requires") or [] for atom in atoms_below(required, lookup)
+                if atom in goals}
+
+    tasks = [g for g in goals if kind_of(goals[g]) == "task" and not goals[g].get("contains") and offered(goals[g])]
+    excluded = {g for g in tasks if any(not offered(goals[atom]) for atom in own_atoms(g))}
+    grown = bool(excluded)
+    while grown:
+        grown = False
+        for task in tasks:
+            if task not in excluded and own_atoms(task) & excluded:
+                excluded.add(task)
+                grown = True
+    return excluded
 
 
 def required_elsewhere(goals, everything, catalog_of=None):
@@ -594,7 +635,7 @@ def approved_images(files, objects, path):
 
 
 def measure_subject(config, files, objects, marker=None, task_marker=None, catalog_marker=None, foreign=None,
-                    covered=None):
+                    covered=None, course_marker=None):
     """Count one Gymnasium subject in all its Länder.
 
     The result depends only on the files it is given, on `foreign`, the goals of other catalogs that the subject's
@@ -603,6 +644,7 @@ def measure_subject(config, files, objects, marker=None, task_marker=None, catal
     """
     live = marker in files  # the commit carries the rule that every section with a target is a unit
     tasks_follow = task_marker in files  # ... and the rule that a task belongs to the unit of what it examines
+    tasks_in_course = course_marker in files  # ... and the rule that a course offers a task only within the course
     # ... and the rule for a subject a learner gets without a view, in the Cockpit and in the backend
     clusters_are_units = catalog_marker in files and CATALOG_RULE_BACKEND in files
     catalog = GYMNASIUM + f"canonical/DE_DEU_S_GYM_CANONICAL_{config['catalog']}.de.json"
@@ -693,7 +735,10 @@ def measure_subject(config, files, objects, marker=None, task_marker=None, catal
                     places[goal_id].add(section.id)
             # The units are counted in the largest view, the Leistungskurs. A target beyond its course shows in the
             # view of the other course, so it is looked for in all of them.
-            together = places, set().union(*(beyond_course(entry, goals, lookup) for entry in entries))
+            # The course rule for tasks is switched off where the backend's course filter is: the Bavarian
+            # Mathematics view (there `sections_of` lifts the course of every Mathematics goal anyway).
+            course_rule = tasks_in_course and not (land == "DE-BY" and document.get("landscapeId") == MATHEMATICS)
+            together = places, set().union(*(beyond_course(entry, goals, lookup, course_rule) for entry in entries))
             loose = set().union(*(entry.root.own for entry in entries)) - (upper if stage == "SekI" else set())
             units = unit_counter(sections, goals, live)
             whole = {**units([s for s in sections if s.parent is None]), **goal_counts(mine, land, together, loose)}
@@ -862,8 +907,9 @@ def inputs(config, files, markers=()):
 
 
 def measure(commit, plan, objects, cache, rules):
-    marker, task_marker, catalog_marker = ((plan.get(rule) or {}).get("marker") for rule in RULES)
-    markers = tuple(filter(None, (marker, task_marker, catalog_marker, catalog_marker and CATALOG_RULE_BACKEND)))
+    marker, task_marker, catalog_marker, course_marker = ((plan.get(rule) or {}).get("marker") for rule in RULES)
+    markers = tuple(filter(None, (marker, task_marker, catalog_marker, catalog_marker and CATALOG_RULE_BACKEND,
+                                  course_marker)))
     files = tree(commit, markers)
     # A goal may require a goal of another subject's catalog; the catalogs are read once per commit for that.
     catalogs = [blob for path, blob in sorted(files.items())
@@ -884,8 +930,8 @@ def measure(commit, plan, objects, cache, rules):
         key = hashlib.sha256(json.dumps([rules, config, sorted(chosen.items()), sorted(foreign.items()),
                                          sorted(covered.items())]).encode()).hexdigest()
         if key not in cache:
-            cache[key] = (measure_subject(config, chosen, objects, marker, task_marker, catalog_marker, foreign, covered)
-                          if config else measure_course(chosen, objects))
+            cache[key] = (measure_subject(config, chosen, objects, marker, task_marker, catalog_marker, foreign, covered,
+                                          course_marker) if config else measure_course(chosen, objects))
             live |= set(chosen.values()) - {files.get(name) for name in markers}
         counts[subject] = cache[key]
     register = (plan.get("findings") or {}).get("register")
@@ -895,7 +941,10 @@ def measure(commit, plan, objects, cache, rules):
     if live:  # the catalogs and the sources are read in every commit
         objects.keep_only(live | set(catalogs) | {blob for path, blob in files.items() if path in (
             PROVENANCE, SOURCE_LANDSCAPES) or path.startswith(GYMNASIUM + "mapping/") and goal_mapping(path)})
-    return counts
+    # The rules whose marker the commit carries: a kind marked `sinceRule` counts its pace from the first of them.
+    carried = [rule for rule, name in zip(RULES, (marker, task_marker, catalog_marker, course_marker))
+               if name and name in files]
+    return {"counts": counts, "rules": carried}
 
 
 def history(plan, head, log=print):
@@ -925,8 +974,7 @@ def history(plan, head, log=print):
         temporary = store.with_suffix(".part")
         temporary.write_text(json.dumps(saved, separators=(",", ":")))
         temporary.replace(store)
-    return [{"sha": sha, "time": int(stamp), "title": title, "counts": saved["commits"][sha]}
-            for sha, stamp, title in commits]
+    return [{"sha": sha, "time": int(stamp), "title": title, **saved["commits"][sha]} for sha, stamp, title in commits]
 
 
 # Pace and ETA
@@ -1015,6 +1063,14 @@ def began(log, earlier):
     return since
 
 
+def carries(log, rule):
+    """Return since when the commits carry the marker of a rule; 0 (the whole history) before any does or without one.
+
+    Before the rule is on main it has moved nothing, so everything that moved until then was work.
+    """
+    return next((entry["time"] for entry in log if rule in entry.get("rules", ())), 0) if rule else 0
+
+
 def paces(log, plan, phases, now):
     """Measure the pace of every kind of work; a phase with a pace of its own counts only what moved after it began."""
     def placed(chosen, kind):
@@ -1022,6 +1078,9 @@ def paces(log, plan, phases, now):
                        for scope in task["scopes"] if kind in task["kinds"]})
 
     def columns(kind, scopes, since=0):
+        # A kind that names a rule in `sinceRule` was moved once by that rule: it counts from the first commit that
+        # carries the rule's marker, in every pace it enters.
+        since = since if since is None else max(since, carries(log, plan["kinds"][kind].get("sinceRule")))
         found = [[point for point in series(log, *scope, kind) if since is not None and point[0] >= since] for scope in scopes]
         if plan["kinds"][kind].get("byOpen"):  # the work removes a faulty item; the good ones it adds are no progress
             found = [by_open(column) for column in found]

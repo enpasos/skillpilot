@@ -45,6 +45,8 @@ class AutomaticCompletionIntegrationTest {
     private static final String PREPARATION = "3016ec37-1c2e-47db-83f5-e767923bc97e";
     private static final String PILOT_EXAM = "e98672c6-871a-5d0b-889c-5afc51040f0d";
     private static final String SEK1_EXAM = "311ab2f2-3364-5166-ac22-3ef01419fee4";
+    /** The shared matrix assessment (GK, LK): it requires two Leistungskurs goals, so the Grundkurs does not offer it. */
+    private static final String MATRIX_TASK = "81823f27-0c92-5444-ac4e-32b83169f318";
     @Autowired LearnerService learners;
     @Autowired LearnerRepository learnerRepository;
     @Autowired MasteryRepository masteryRepository;
@@ -196,6 +198,42 @@ class AutomaticCompletionIntegrationTest {
         assertThat(context.reviewedProfiles()).isEmpty();
         assertThat(context.canonicalGoals()).containsKey(PREPARATION);
         assertUnchanged(revision);
+    }
+
+    /**
+     * The course rule of tasks acts only on reading (Product Owner, 5 December 2026): a direct assessment that a
+     * Grundkurs learner started before the rule, of a task the Grundkurs does not offer, reads as not bound, but the
+     * read clears neither its active goal nor its navigation.
+     */
+    @SuppressWarnings("unchecked")
+    @Test void aDirectAssessmentTheCourseRuleHidesKeepsItsActiveGoal() throws Exception {
+        Map<String, Object> config = mapper.readValue(learner.getPersonalCurriculum(), Map.class);
+        config.put(MATH, Map.of("selected", true, "filterId", "GK"));
+        learner.setPersonalCurriculum(mapper.writeValueAsString(config));
+        learner = learnerRepository.saveAndFlush(learner);
+        ThreadLocal<Boolean> withoutRule = (ThreadLocal<Boolean>) ReflectionTestUtils.getField(
+                LearnerService.class, "WITHOUT_COURSE_RULE_OF_TASKS");
+        withoutRule.set(true);
+        try {
+            start(MATRIX_TASK);
+            assertThat(learners.getLearnerState(learner.getSkillpilotId()).activeGoal().id()).isEqualTo(MATRIX_TASK);
+        } finally {
+            withoutRule.remove();
+        }
+        String workflow = learner.getCompletionWorkflow();
+        assertThat(workflow).contains("owner");
+
+        var state = learners.getLearnerState(learner.getSkillpilotId());
+        assertThat(state.activeGoal()).isNull();
+        assertThat(learner.getActiveGoalId()).as("the read keeps the active goal").isEqualTo(MATRIX_TASK);
+        assertThat(learner.getCompletionWorkflow()).as("and the binding").isEqualTo(workflow);
+        // A scope that offers the task reads the attempt as bound again.
+        withoutRule.set(true);
+        try {
+            assertThat(learners.getLearnerState(learner.getSkillpilotId()).activeGoal().id()).isEqualTo(MATRIX_TASK);
+        } finally {
+            withoutRule.remove();
+        }
     }
 
     private LevelCompletionResponse preview() {

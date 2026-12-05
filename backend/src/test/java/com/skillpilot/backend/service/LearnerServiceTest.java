@@ -1986,8 +1986,12 @@ public class LearnerServiceTest {
                 .hasMessageContaining("not a subject-local ancestor");
         // Which of several sections a goal came from is not stored. A block that names another set
         // of sections is therefore a new selection: adding a section must not make it a place of
-        // the kept goals, and removing one must not leave them with the other.
-        String thirdSection = "5da9f264-25d1-54c7-a4d3-709c1b9b287a";
+        // the kept goals, and removing one must not leave them with the other. The third section is
+        // "Potenzfunktionen und ganzrationale Funktionen in Grundzügen beschreiben": since the course rule of
+        // 5 December 2026 the earlier "Diagramme und Visualisierungen interpretieren" (5da9f264)
+        // holds no goal of this Grundkurs learner, whose basis took its four goals in only through
+        // the Q4 task 7337049a, which requires the Leistungskurs goal d0475ed5.
+        String thirdSection = "7a28dc26-0f05-4d58-a1f0-76f64c19f0bf";
         assertThat(learnerService.resolveLearningPlanGoalIds(learnerId, plan.getLandscapeId(), List.of(thirdSection)))
                 .isNotEmpty().doesNotContainAnyElementsOf(original.atomicGoalIds());
         var twoSections = new com.skillpilot.backend.api.LearnerLearningPlanApi.Block(
@@ -3387,19 +3391,26 @@ public class LearnerServiceTest {
         PersonalCurriculumLearningScope learningScope = personalLearningScope(learner);
         assertThat(learningScope.seedAtomicGoalIds()).doesNotContainAnyElementsOf(supportOnlyAssessments);
         assertThat(learningScope.learningAtomicGoalIds()).doesNotContainAnyElementsOf(supportOnlyAssessments);
+        // Since the course rule of 5 December 2026 the support goal "Formale Schreibweisen
+        // situationsgerecht nutzen" (647ec09d, an acquisition placement in Year 8) is outside L as
+        // well: the Grundkurs basis took it in only through the Q4 task 4c319dfd, which requires
+        // Leistungskurs goals and is no goal of a Grundkurs learner.
+        String formalNotation = "647ec09d-68ae-57db-9ca4-aeb2da4218f1";
+        Set<String> outsideLearning = new LinkedHashSet<>(supportOnlyAssessments);
+        outsideLearning.add(formalNotation);
         Set<String> excludedAuthoredAtoms = new LinkedHashSet<>(authoredJ8Atoms);
         excludedAuthoredAtoms.removeAll(learningScope.learningAtomicGoalIds());
-        assertThat(excludedAuthoredAtoms).containsExactlyInAnyOrderElementsOf(supportOnlyAssessments);
-        authoredJ8Atoms.removeAll(supportOnlyAssessments);
+        assertThat(excludedAuthoredAtoms).containsExactlyInAnyOrderElementsOf(outsideLearning);
+        authoredJ8Atoms.removeAll(outsideLearning);
         // The reviewed Hessen year has 67 authored atoms; these five support
         // assessments are outside L, leaving 62 authored focus targets. Since 3 December 2026 a
         // task belongs to the unit of what it examines: tasks 3 and 6 of the Year 8 part test
         // examine Year 7 goals and leave, a Year 9 task on quadratic equations examines a Year 8
-        // goal and joins, leaving 61.
+        // goal and joins, leaving 61; without the support goal the course rule takes out, 60.
         Set<String> placedJ8Atoms = new LinkedHashSet<>(authoredJ8Atoms);
         placedJ8Atoms.removeAll(Set.of(J8_EXAM_TASK_3_ID, "fbf10244-9e55-597a-98d4-006d972a5c41"));
         placedJ8Atoms.add("6224d04c-bc07-4b60-b4c2-a1c7223adc9f");
-        assertThat(currentAtoms).containsExactlyInAnyOrderElementsOf(placedJ8Atoms).hasSize(61);
+        assertThat(currentAtoms).containsExactlyInAnyOrderElementsOf(placedJ8Atoms).hasSize(60);
         Set<String> precedingAtoms = currentAtoms;
         for (FrontierGoal option : state.stateMachine().goalOptions()) {
             Set<String> optionAtoms = assertMathFocusAtomicTargets(learner, option.selectionGoalIds());
