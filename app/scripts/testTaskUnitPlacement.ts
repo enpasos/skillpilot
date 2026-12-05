@@ -650,6 +650,34 @@ for (const [folder, pattern] of [['physik', /^de-he-/], ['mathematik', /^de-he-/
       }
       assert.equal(learner.taskPlacement!.tasks.get('2a371566-b59c-5e32-98b4-c2e41e2b7280')?.unitId,
         'he-upper-1-q1-3-integral-function', view.viewId)
+
+      // Q2 cut (package MQ2, 5 December 2026): a task follows the topic child of Q2.1 to Q2.5 that holds what it
+      // examines. The Leistungskurs tasks are absent from the Grundkurs; the volume task is absent where the volume
+      // goals are preparations (de-he-sekii-lk).
+      const lk = view.scope.courseProfile === 'LK'
+      const q2 = (taskId: string) => {
+        const place = learner.taskPlacement!.tasks.get(taskId)
+        return place ? [place.rule, place.unitId] : null
+      }
+      const lkOnly = (unitId: string) => lk ? ['moves', unitId] : null
+      // The Leistungskurs task of Q2.1 examines goals of three of its children and now closes Q2.1, not all of Q2.
+      assert.deepEqual(q2('bd2c5e29-31c6-58bf-9858-d08e9c8a32ad'), lkOnly('he-upper-2-q2-1'), view.viewId)
+      assert.deepEqual(q2('e457af0b-e87f-5d61-9177-41daa6361dd3'), lkOnly('he-upper-2-q2-1-parameters-compositions'), view.viewId)
+      for (const taskId of ['be48054d-48f7-54c0-8248-d0a462ad6dc9', 'e98672c6-871a-5d0b-889c-5afc51040f0d']) {
+        assert.deepEqual(q2(taskId), lkOnly('he-upper-2-q2-2-vectors-dot-product'), view.viewId)
+      }
+      // The pyramid task closes Q2 where the volume goals are regular targets and the solids child where they are not.
+      assert.deepEqual(q2('1878f680-095c-511d-aaed-e98393f7fde9'),
+        lk && upperOnly ? ['moves', 'he-upper-2-q2-2-solids'] : ['closesUnitAbove', 'q2'], view.viewId)
+      assert.deepEqual(q2('338135aa-d5bb-5b53-8413-90fa8f1e4fb6'), ['moves', 'he-upper-2-q2-3-lines'], view.viewId)
+      for (const taskId of ['240f7716-7c6f-5705-876e-8046fd8a6720', '60dbe2ed-55fb-5352-8829-1ea23fbee024']) {
+        assert.deepEqual(q2(taskId), lkOnly('he-upper-2-q2-3-distances-reflection'), view.viewId)
+      }
+      assert.deepEqual(q2('a7896fa5-993e-52b9-8aa4-10420b35bfd9'), lkOnly('he-upper-2-q2-3-reflections-cross-product-parabolas'), view.viewId)
+      assert.deepEqual(q2('b321e32c-1dff-5529-8200-6879ee8fb10b'), lkOnly('he-upper-2-q2-3-vector-deepening'), view.viewId)
+      assert.deepEqual(q2('d110ab96-275e-5ccb-8851-e02725baf31c'),
+        lk && upperOnly ? null : ['moves', 'he-upper-2-q2-3-volumes'], view.viewId)
+      assert.deepEqual(q2('42752317-6022-47f2-8b34-160db5ef01fb'), lkOnly('he-upper-2-q2-5-rotations-fixed-points'), view.viewId)
     }
     views++
   }

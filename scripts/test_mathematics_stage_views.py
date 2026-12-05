@@ -621,6 +621,74 @@ class MathematicsStageViewsTest(unittest.TestCase):
                         by_id[integral]['children'].append(subtree)
                         self.assertEqual(self.normalizer.normalize(view), original)
 
+    def test_hessian_q2_groups_keep_entries_and_recover_derived_views(self):
+        def sections(nodes):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    yield node
+                    yield from sections(node['children'])
+
+        def entries(node):
+            for child in node['children']:
+                if child['kind'] == 'structure':
+                    yield from entries(child)
+                else:
+                    yield child['goalId'], child.get('projectionRole', 'target'), child.get('acquisitionPlacement', False)
+
+        config = read(ROOT / 'app/scripts/config/math-he-q2-groups.json')
+        children = {child['id']: child for child in config['children']}
+        supplements = 'he-source-extraction-supplements-sekii'
+        self.assertEqual(config['nestedSections'], {supplements: 'he-upper-2-q2-3'})
+        lk_only = {'he-upper-2-q2-1-logarithm-compositions', 'he-upper-2-q2-1-parameters-compositions',
+                   'he-upper-2-q2-4-long-term', 'he-upper-2-q2-5-rotations-fixed-points',
+                   'he-upper-2-q2-3-two-planes-families', 'he-upper-2-q2-3-reflections-cross-product-parabolas'}
+        for course in ('gk', 'lk'):
+            for name in (course, course + '-g8', course + '-g9', 'sekii-' + course):
+                with self.subTest(view=name):
+                    view = read(VIEW_DIR / f'de-he-{name}.view.json')
+                    self.assertIn(view['viewId'], config['viewIds'])
+                    by_id = {node['id']: node for node in sections(view['rootNodes'])}
+                    # A child exists exactly where it holds a regular target: the volumes (7b) are preparations in
+                    # de-he-sekii-lk only, and the six Leistungskurs children are absent from the Grundkurs.
+                    expected = [key for key in children if not (course == 'gk' and key in lk_only)
+                                and not (name == 'sekii-lk' and key == 'he-upper-2-q2-3-volumes')]
+                    self.assertEqual({key for key in by_id if key in children}, set(expected))
+                    for parent in {children[key]['parentId'] for key in expected}:
+                        # Learning order within each Themenfeld is the reviewed order of the configuration.
+                        self.assertEqual([node['id'] for node in by_id[parent]['children'] if node.get('id') in children],
+                                         [key for key in expected if children[key]['parentId'] == parent])
+                    for key in expected:
+                        self.assertEqual(by_id[key]['label'], children[key]['label'])
+                        self.assertEqual(sum(node.get('id') == key for node in by_id[children[key]['parentId']]['children']), 1)
+                        if key in config['nestedSections']:
+                            continue  # The authored supplements section also keeps its own Leistungskurs entries.
+                        # New children hold only their reviewed goals (purity of D, 7 and 7b without own Hessian rows).
+                        held = set()
+                        for goal, _, _ in entries(by_id[key]):
+                            held |= self.normalizer.atoms(goal)
+                        self.assertLessEqual(held, set(children[key]['goalIds']))
+                    self.assertNotIn(supplements, [node.get('id') for node in by_id['q2']['children']])
+                    if name.endswith(('-g8', '-g9')):
+                        # Replay the pre-cut places through each derived duration: the supplements as a direct Q2
+                        # section with its two line goals, and the dot-product angle goal loose in Q2.3.
+                        original = copy.deepcopy(view)
+                        before = sorted(entries(by_id['q2']))
+                        field = by_id['he-upper-2-q2-3']
+                        nested = by_id[supplements]
+                        field['children'].remove(nested)
+                        by_id['q2']['children'].insert(by_id['q2']['children'].index(field) + 1, nested)
+                        lines = by_id['he-upper-2-q2-3-lines']
+                        for goal in ('18be713b-7d90-4f01-b60a-5582ac4df0e8', '58f613da-03be-5c6a-90a9-ff0958aa7849'):
+                            entry, = (child for child in lines['children'] if child.get('goalId', '').startswith(goal[:8]))
+                            lines['children'].remove(entry)
+                            nested['children'].append(entry)
+                        angle, = (child for child in by_id['he-upper-2-q2-2-vectors-dot-product']['children']
+                                  if child.get('goalId') == '265af6af-8eac-5632-b730-800aafcde26a')
+                        by_id['he-upper-2-q2-2-vectors-dot-product']['children'].remove(angle)
+                        field['children'].append(angle)
+                        self.assertEqual(sorted(entries(by_id['q2'])), before)
+                        self.assertEqual(self.normalizer.normalize(view), original)
+
     def test_all_live_mathematics_views_are_normalized(self):
         paths = sorted((ROOT / 'curricula/DE/Gymnasium/composition-views/mathematik').glob('*.view.json'))
         self.assertEqual(len(paths), 100)
