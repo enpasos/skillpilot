@@ -1004,8 +1004,9 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   on 4 December 2026 (`cutoverState: "done"` with `cutoverObserved`). The
   Cockpit offers the plugin file as the one installation route until the
   Product Owner decides on the Marketplace guide for 1.2.0. Version 1.2.1
-  (5 December 2026, prepared, not published) adds the listing icon and
-  `privacyPolicyUrl` and nothing else, because Anthropic takes the listing
+  (published in the personal Marketplace on 5 December 2026, public revision
+  `4c12e53dd6`, Marketplace pull request #21, not submitted) adds the listing
+  icon and `privacyPolicyUrl` and nothing else, because Anthropic takes the listing
   icon from the plugin folder only at the first save in its portal. The same
   day he decided what counts as evidence for the security gates (backend
   tests in the green CI of the production commit plus the observations on
