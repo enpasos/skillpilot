@@ -27,7 +27,10 @@ AutoPilot off the learner chooses in chat on every path (plan's next goal
 first, as resume starts it; plain "weiter" chooses it; a named subject leaves
 the goal open; no handoff after a passed goal and no automatic reconciliation
 start, also in the Cockpit). With AutoPilot on, another
-reachable goal stays selectable on request. Claude first; ChatGPT follows,
+reachable goal stays selectable on request. The context a saved result
+returns leaves `frontier` empty beside the automatic successor; each
+instruction of such a result must send the coach to a fresh context when the
+learner names another goal (5 December 2026). Claude first; ChatGPT follows,
 Gemini unchanged. See the decision near the top of `AGENTS.md`.
 
 **Learning focus (Product Owner, 3 December 2026).** The course planning

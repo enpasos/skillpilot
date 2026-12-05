@@ -617,6 +617,18 @@ Built for Claude. The ChatGPT lane follows in its own package (P5); Gemini is
 unchanged (strategy of 27 November 2026). The card step (no unit card practice
 or unit check while an exam or deck goal is active) is a separate package.
 
+**The context of a saved result hides the other goals (5 December 2026).** The
+context that `set_skillpilot_mastery` returns leaves `frontier` empty beside
+the automatic successor, so that the feedback shows no competing goals
+(2 December 2026); a fresh `get_skillpilot_coach_context` lists them. Both
+instructions of that result say so and send the coach to a fresh context when
+the learner names another goal or exam. The instruction after an orientation
+goal lacked the sentence until 5 December 2026: the coach then told a learner
+that a reachable goal could not be started (found by the coach test scenario
+`unit-choice-cards-recall`; `ClaudeV1McpContractTest` holds the sentence). A
+new continuation instruction that returns a context with an emptied
+`frontier` needs the same sentence.
+
 ## Product decision on card memorization with learning units
 
 On **23 November 2026**, the Product Owner decided how memory cards work
@@ -1782,7 +1794,14 @@ was submitted, deployed or published.
   card practice with Verified Recall, an exam through the assessment
   shortcut, the choice of area and goal, and the learning plan; the run of
   4 December exercised three tools and one app. Each record is written as
-  `recorded` and becomes `approved` only on his word.
+  `recorded` and becomes `approved` only on his word. The three scenarios
+  exist since 5 December 2026 (`direct-exam`, `unit-choice-cards-recall`,
+  `plan-subject-switch`; nine in the suite) and have passed in the headless
+  pre-check only; the run through claude.ai is outstanding. A web run is
+  evidence for this record only when its report states
+  `toolCoverage.complete`: every one of the 15 model tools called and
+  identified, and a card rating stored while the cards were rated in the
+  card component (`docs/qa-ci/claude-coach-web-e2e.md`).
 
 On **24 September 2026**, the Product Owner explicitly authorized trying the
 documented ChatGPT archive upload and adapting the server to native desktop
