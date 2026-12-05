@@ -716,11 +716,15 @@ class MathematicsStageViewsTest(unittest.TestCase):
         laplace, trees, tree_task = ('5ab17678-bba7-4e6b-9aff-5a909e24d40e', 'efc3506a-5f35-4d77-9498-d70a091a470b',
                                      '82c1deff-b359-5813-9aae-8843df3bc2a1')
         lower_places = {
-            '': {laplace: ['sek1', 'j5', 'he-lower-5-g9-5-1'], trees: ['sek1', 'j7', 'he-lower-7-g9-7-4'],
+            # MS (5 December 2026) groups 5.1 of the views for G9 and without a duration: the Laplace goal lies in its
+            # data child there.
+            '': {laplace: ['sek1', 'j5', 'he-lower-5-g9-5-1', 'he-lower-5-g9-5-1-data-statistics'],
+                 trees: ['sek1', 'j7', 'he-lower-7-g9-7-4'],
                  tree_task: ['sek1', 'j10', 'he-lower-10-exercises']},
             '-g8': {laplace: ['sek1-g8', 'j5-g8', 'he-lower-5-g8-5g-1'], trees: ['sek1-g8', 'j6-g8', 'he-lower-6-g8-6g-3'],
                     tree_task: ['sek1-g8', 'j6-g8', 'he-lower-6-exercises']},
-            '-g9': {laplace: ['sek1-g9', 'j5-g9', 'he-lower-5-g9-5-1'], trees: ['sek1-g9', 'j7-g9', 'he-lower-7-g9-7-4'],
+            '-g9': {laplace: ['sek1-g9', 'j5-g9', 'he-lower-5-g9-5-1', 'he-lower-5-g9-5-1-data-statistics'],
+                    trees: ['sek1-g9', 'j7-g9', 'he-lower-7-g9-7-4'],
                     tree_task: ['sek1-g9', 'j7-g9', 'he-lower-7-exercises']},
         }
 
@@ -1347,6 +1351,430 @@ class MathematicsStageViewsTest(unittest.TestCase):
                     else:
                         self.assertEqual(places(view, vertex), [(['math-root', 'sek1', 'j9', 'he-lower-9-exercises'], 'target')]
                                          if name == course else [(['math-root', 'sek1-g9', 'j8-g9', 'he-lower-8-exercises'], 'target')])
+
+    def test_hessian_seki_groups_move_goals_and_recover_replays(self):
+        # MS (5 December 2026): the twelve Sek I sections of the five Hessian views for G9 or without a duration get topic
+        # children by the G9 syllabus, and twelve trigonometry goals move from 10.1 and 10.3 to 10.4. A child exists
+        # exactly where it holds a regular understanding goal of the view's course, with at most eight; the G8 views stay
+        # untouched.
+        n = self.normalizer
+        config = read(ROOT / 'app/scripts/config/math-he-seki-groups.json')
+        configured = config['sections']
+        children = {child['id']: child for section in configured.values() for child in section}
+        self.assertEqual(len(configured), 12)
+        self.assertEqual(len(children), 55)
+        s101, s103, s104 = 'he-lower-10-g9-10-1', 'he-lower-10-g9-10-3', 'he-lower-10-g9-10-4'
+        self.assertEqual([(move['origin'], move['destination']) for move in config['moves']], [(s101, s104), (s103, s104)])
+        twelve = {goal for move in config['moves'] for goal in move['goalIds']}
+        self.assertEqual(len(twelve), 12)
+        # Children a view does not build: their goals are no regular understanding goal of its course there.
+        absent = {
+            'seki-g9': {'he-lower-6-g9-6-2-reflections-constructing', 'he-lower-10-g9-10-3-space-coordinates',
+                        'he-lower-10-g9-10-3-space-lines'},
+            'gk-g9': {'he-lower-8-g9-8-2-proofs-figures', 'he-lower-9-g9-9-2-direct-proofs',
+                      'he-lower-9-g9-9-2-proof-methods', 'he-lower-10-g9-10-1-root-inverse-functions',
+                      'he-lower-6-g9-6-2-reflections-constructing', 'he-lower-10-g9-10-3-space-coordinates',
+                      'he-lower-10-g9-10-3-space-lines'},
+            'gk': {'he-lower-8-g9-8-2-proofs-figures', 'he-lower-9-g9-9-2-direct-proofs',
+                   'he-lower-9-g9-9-2-proof-methods', 'he-lower-10-g9-10-1-root-inverse-functions',
+                   'he-lower-6-g9-6-2-intercept-converse', 'he-lower-10-g9-10-1-root-equations-substitution',
+                   'he-lower-10-g9-10-4-trigonometric-relations'},
+        }
+        absent['lk-g9'], absent['lk'] = absent['gk-g9'], absent['gk']
+        # The Sek I view is an excerpt of the cross-stage Grundkurs view for G9 and reads that view's authoring input,
+        # as the command line and the live-view test provide it by normalizing the full view first.
+        saved_inputs = dict(n.full_view_inputs)
+        n.normalize(read(VIEW_DIR / 'de-he-gk-g9.view.json'))
+
+        def sections(nodes):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    yield node
+                    yield from sections(node['children'])
+
+        def entries(node):
+            for child in node['children']:
+                if child['kind'] == 'structure':
+                    yield from entries(child)
+                else:
+                    yield child
+
+        def understanding(atom):
+            # As atomicGoalKind in app/src/utils/taskUnitPlacement.ts: neither an assessment nor a memory goal.
+            goal = n.goals[atom]
+            tags = [tag for tag in goal.get('tags', []) if isinstance(tag, str)]
+            return not (goal.get('nodeKind') or goal.get('examData') is not None
+                        or str(goal.get('semanticKind') or '').lower() in ('assessment', 'practiceassessment', 'memory',
+                                                                            'memorization')
+                        or any(tag.startswith('srs-deck') or tag == 'memorization' for tag in tags))
+
+        def regular(entry, scope):
+            return entry.get('projectionRole', 'target') != 'prerequisiteOnly' and any(
+                understanding(atom) and n.goal_applies(atom, scope) for atom in n.atoms(entry['goalId']))
+
+        for name, missing in absent.items():
+            with self.subTest(view=name):
+                view = read(VIEW_DIR / f'de-he-{name}.view.json')
+                self.assertIn(view['viewId'], config['viewIds'])
+                scope = view['scope']
+                by_id = {node['id']: node for node in sections(view['rootNodes'])}
+
+                def atoms_under(key):
+                    return set().union(*(n.atoms(entry['goalId']) for entry in entries(by_id[key])))
+
+                def structures(key):
+                    return [node['id'] for node in by_id[key]['children'] if node['kind'] == 'structure']
+
+                expected = [key for key in children if key not in missing]
+                self.assertEqual({key for key in by_id if key in children}, set(expected))
+                self.assertEqual(len(expected), 52 if name == 'seki-g9' else 48)
+                for section_id, listed in configured.items():
+                    section = by_id[section_id]
+                    self.assertEqual(structures(section_id), [child['id'] for child in listed if child['id'] not in missing])
+                    # Nothing regular stays loose: preparations and entries that are no regular understanding goal of
+                    # the course stay directly in the section, before its children.
+                    loose = [entry for entry in section['children'] if entry['kind'] != 'structure']
+                    self.assertFalse([entry['goalId'] for entry in loose if regular(entry, scope)], section_id)
+                    kinds = [entry['kind'] == 'structure' for entry in section['children']]
+                    self.assertEqual(kinds, sorted(kinds), section_id)
+                    for key in structures(section_id):
+                        child = by_id[key]
+                        self.assertEqual(child['label'], children[key]['label'])
+                        self.assertNotEqual(child['label'], section['label'])
+                        self.assertNotIn('labelEn', child)
+                        self.assertEqual(structures(key), [])
+                        held = atoms_under(key)
+                        self.assertLessEqual(held, set(children[key]['goalIds']), key)
+                        understood = {entry['goalId'] for entry in entries(child) if regular(entry, scope)}
+                        self.assertTrue(understood, key)
+                        self.assertLessEqual(len({atom for goal in understood for atom in n.atoms(goal)}), 8, key)
+                        self.assertNotIn(child['label'], {n.goals[atom]['title'] for atom in held})
+                # W2: the twelve stand in 10.4 and neither in 10.1 nor in 10.3.
+                self.assertLessEqual(twelve, atoms_under(s104))
+                self.assertFalse(twelve & (atoms_under(s101) | atoms_under(s103)))
+                # Order from the actual demand: the 10.4 children follow one another; in the school year 10 now 10.4
+                # follows 10.3 and 10.1 no longer does; the display order stays 10.3, 10.1, 10.2, 10.4.
+                built = structures(s104)
+                self.assertEqual({(edge['after'], edge['unit']) for edge in by_id[s104]['childOrder']['after']},
+                                 set(zip(built, built[1:])))
+                year = 'j10-g9' if name.endswith('g9') else 'j10'
+                self.assertEqual([key for key in structures(year) if key.startswith('he-lower-10-g9-10-')][:4],
+                                 [s103, s101, 'he-lower-10-g9-10-2', s104])
+                year_edges = {(edge['after'], edge['unit']) for edge in by_id[year]['childOrder']['after']}
+                self.assertIn((s103, s104), year_edges)
+                self.assertNotIn((s103, s101), year_edges)
+                self.assertNotIn((s101, s104), year_edges)
+                # Replays: the cut view normalizes to itself, and so does the tree before the cut, with every child
+                # dissolved and the twelve goals back in their origin sections.
+                original = copy.deepcopy(view)
+                flat = copy.deepcopy(view)
+                flat_ids = {node['id']: node for node in sections(flat['rootNodes'])}
+                for section_id in configured:
+                    flat_ids[section_id]['children'] = list(entries(flat_ids[section_id]))
+                for move in config['moves']:
+                    back = [entry for entry in flat_ids[s104]['children']
+                            if entry.get('goalId') and n.atoms(entry['goalId']) <= set(move['goalIds'])]
+                    for entry in back:
+                        flat_ids[s104]['children'].remove(entry)
+                        flat_ids[move['origin']]['children'].append(entry)
+                self.assertEqual(sum(len(n.atoms(entry['goalId']) & twelve) for entry in entries(flat_ids[s104])), 0)
+                authority = n.authority_views.pop(view['viewId'], None)
+                try:
+                    self.assertEqual(n.normalize(copy.deepcopy(view)), original)
+                    self.assertEqual(n.normalize(flat), original)
+                finally:
+                    if authority is not None:
+                        n.authority_views[view['viewId']] = authority
+        n.full_view_inputs = saved_inputs
+        # The G8 views are not part of the cut.
+        for name in ('seki-g8', 'gk-g8', 'lk-g8'):
+            with self.subTest(view=name):
+                view = read(VIEW_DIR / f'de-he-{name}.view.json')
+                self.assertNotIn(view['viewId'], config['viewIds'])
+                self.assertFalse({node['id'] for node in sections(view['rootNodes'])} & set(children))
+
+    def test_hessian_seki_cut_refuses_and_drops_nothing_silently(self):
+        # Codex reviews of MQ3 and MQ4 (5 December 2026), applied to MS: the Sek I step refuses a missing or renamed
+        # section, a structure below a section that the group file does not name, a configured goal that does not stand
+        # in its origin, a wrong origin of a move, a partial reference in a move, a child that would hold only a task or
+        # a card deck, a goal ID that is no catalog goal, a stale notInOrigin entry and a regular goal it would leave
+        # loose. Every case runs in memory on a copy of a cut view or of its pre-cut tree; the committed views stay
+        # untouched.
+        n = self.normalizer
+        configured = n.he_seki_groups
+        s101, s102, s103, s104 = (f'he-lower-10-g9-10-{i}' for i in range(1, 5))
+
+        def sections(nodes):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    yield node
+                    yield from sections(node['children'])
+
+        def entries(node):
+            for child in node['children']:
+                if child['kind'] == 'structure':
+                    yield from entries(child)
+                else:
+                    yield child
+
+        def ids(view):
+            return {node['id']: node for node in sections(view['rootNodes'])}
+
+        def normalize(view):
+            authority = n.authority_views.pop(view['viewId'], None)
+            try:
+                return n.normalize(view)
+            finally:
+                if authority is not None:
+                    n.authority_views[view['viewId']] = authority
+
+        def cut_view(name):
+            return read(VIEW_DIR / f'de-he-{name}.view.json')
+
+        def pre_cut(name, move_back=True):
+            # The tree before the cut: every child dissolved and, unless told otherwise, the twelve goals back in 10.1
+            # and 10.3, where they stood on e7bf3b467d.
+            view = cut_view(name)
+            by_id = ids(view)
+            for section_id in configured['sections']:
+                by_id[section_id]['children'] = list(entries(by_id[section_id]))
+            if move_back:
+                for move in configured['moves']:
+                    back = [entry for entry in by_id[s104]['children']
+                            if entry.get('goalId') and n.atoms(entry['goalId']) <= set(move['goalIds'])]
+                    for entry in back:
+                        by_id[s104]['children'].remove(entry)
+                        by_id[move['origin']]['children'].append(entry)
+            return view
+
+        def refused(view, message):
+            with self.assertRaisesRegex(ValueError, message):
+                normalize(view)
+
+        def reconfigured(change):
+            n.he_seki_groups = copy.deepcopy(configured)
+            change(n.he_seki_groups)
+
+        first = configured['sections']['he-lower-5-g9-5-1'][0]
+        self.assertEqual(first['id'], 'he-lower-5-g9-5-1-natural-numbers')
+        goal = first['goalIds'][0]
+        typo = goal[:-1] + ('0' if goal[-1] != '0' else '1')
+        radian = next(child for child in configured['sections'][s104] if child['id'].endswith('-radian-unit-circle'))
+        moved_from_101 = next(goal for goal in radian['goalIds'] if goal in configured['moves'][0]['goalIds'])
+        moved_from_103 = configured['sections'][s104][0]['goalIds'][0]
+        self.assertIn(moved_from_103, configured['moves'][1]['goalIds'])
+        task, deck = 'c82e4a0a-0af8-54a3-99f1-2789ec4dc3ea', '4eefbd04-9e49-41ea-a087-9ad6ac71ec5a'
+        saved_inputs = dict(n.full_view_inputs)
+        n.normalize(read(VIEW_DIR / 'de-he-gk-g9.view.json'))
+        try:
+            for name in ('seki-g9', 'gk'):
+                with self.subTest(view=name, case='pre-cut tree'):
+                    # Positive control: the reconstructed pre-cut tree passes every guard and gives the committed view.
+                    self.assertEqual(normalize(pre_cut(name)), cut_view(name))
+                # In the Sek I view an earlier repair (repair_he_lower_stage_targets) already needs 10.4 and stops with a
+                # KeyError, so for 10.4 the step's own refusal is checked on the step itself.
+                for section_id in ('he-lower-5-g9-5-1', s102, s104):
+                    for case in ('renamed', 'missing'):
+                        with self.subTest(view=name, case=f'{case} {section_id}'):
+                            view = cut_view(name)
+                            if case == 'renamed':
+                                ids(view)[section_id]['id'] = section_id + '-old'
+                            else:
+                                for node in sections(view['rootNodes']):
+                                    node['children'] = [child for child in node['children']
+                                                        if child.get('id') != section_id]
+                            message = f"Sek I section missing: \\['{section_id}'\\]"
+                            if section_id == s104:
+                                n.current_view_id = view['viewId']
+                                with self.assertRaisesRegex(ValueError, message):
+                                    n.group_he_seki(view)
+                                n.current_view_id = None
+                            else:
+                                refused(view, message)
+                with self.subTest(view=name, case='renamed child'):
+                    view = cut_view(name)
+                    ids(view)[first['id']]['id'] = first['id'] + '-old'
+                    refused(view, 'structures below the Sek I sections that the Sek I group file does not name: '
+                                  f"\\['{first['id']}-old'\\]")
+                with self.subTest(view=name, case='goal outside its origin'):
+                    view = cut_view(name)
+                    by_id = ids(view)
+                    entry = next(child for child in by_id[first['id']]['children'] if child.get('goalId') == goal)
+                    by_id[first['id']]['children'].remove(entry)
+                    by_id['he-lower-5-g9-5-2']['children'].append(entry)
+                    refused(view, f'Sek I goal {goal} of {first["id"]} is missing from its origin he-lower-5-g9-5-1$')
+                with self.subTest(view=name, case='moved goal not at its origin before the cut'):
+                    refused(pre_cut(name, move_back=False), f'Sek I goal {moved_from_103} of {s104}-triangles-solids is '
+                                                            f'missing from its origin {s103}$')
+                reconfigured(lambda config: config['sections']['he-lower-5-g9-5-1'][0]['goalIds'].__setitem__(0, typo))
+                for state, view in (('cut', cut_view(name)), ('pre-cut', pre_cut(name))):
+                    with self.subTest(view=name, case=f'one wrong character in a goal ID, {state}'):
+                        refused(view, f'Sek I configuration: {typo} of {first["id"]} is no atomic catalog goal')
+                reconfigured(lambda config: config['moves'][0].__setitem__('origin', s102))
+                with self.subTest(view=name, case='wrong origin of a move'):
+                    refused(pre_cut(name), f'Sek I goal {moved_from_101} of {radian["id"]} is missing from its origin '
+                                           f'{s102}$')
+                    # On a cut view the goal already stands in its destination, so only a pre-cut tree shows its origin.
+                    self.assertEqual(normalize(cut_view(name)), cut_view(name))
+                for origin in (s104, 'j10-g9'):
+                    reconfigured(lambda config: config['moves'][0].__setitem__('origin', origin))
+                    with self.subTest(view=name, case=f'origin {origin}'):
+                        refused(cut_view(name), f'names no other configured section as origin: {origin}')
+                reconfigured(lambda config: config['moves'][0].__setitem__('destination', s102))
+                with self.subTest(view=name, case='destination without the goal'):
+                    refused(cut_view(name), 'move of .* disagrees with its owning place')
+                reconfigured(lambda config: config['notInOrigin'][cut_view(name)['viewId']].append(goal))
+                with self.subTest(view=name, case='stale notInOrigin entry'):
+                    refused(cut_view(name), f'Sek I goal {goal} of {first["id"]} stands in its origin he-lower-5-g9-5-1, '
+                                            'but the group file lists it under notInOrigin')
+                left_out = first['goalIds'][-1]
+                reconfigured(lambda config: config['sections']['he-lower-5-g9-5-1'][0]['goalIds'].remove(left_out))
+                with self.subTest(view=name, case='regular goal left loose'):
+                    refused(cut_view(name), 'regular understanding goals in he-lower-5-g9-5-1 that the Sek I group '
+                                            f"file does not place: \\['{left_out}'\\]")
+                n.he_seki_groups = configured
+
+            # A partial reference in a move: the logarithm reference aa334054 holds c19d1f8f and 308f19e2 (W3). Listing
+            # only c19d1f8f in a move from 10.2 is refused.
+            view = cut_view('seki-g9')
+            reference = next(entry for entry in entries(ids(view)[s102])
+                             if entry['goalId'] == 'aa334054-d145-4ece-a796-f5b8159ef76f')
+            self.assertEqual(len(n.atoms(reference['goalId'])), 2)
+            single = next(atom for atom in n.atoms(reference['goalId']) if atom.startswith('c19d1f8f'))
+
+            def partial(config):
+                owner = next(child for child in config['sections'][s102] if single in child['goalIds'])
+                owner['goalIds'].remove(single)
+                config['sections'][s104][0]['goalIds'].append(single)
+                config['moves'].append(dict(origin=s102, destination=s104, goalIds=[single]))
+            reconfigured(partial)
+            with self.subTest(case='partial reference in a move'):
+                refused(view, f'mixed reference in Sek I move: {reference["goalId"]}')
+            n.he_seki_groups = configured
+
+            # A task or a card deck alone creates no child: configured as the only goal of a child of 5.1 and placed
+            # into 5.1, either is refused.
+            for kind, goal_id, home in (('task', task, 'he-lower-7-exercises'), ('deck', deck, 'j10-g9')):
+                view = cut_view('seki-g9')
+                by_id = ids(view)
+                entry = next(child for child in by_id[home]['children'] if child.get('goalId') == goal_id)
+                self.assertTrue(n.goal_applies(goal_id, view['scope']))
+                by_id[home]['children'].remove(entry)
+                by_id['he-lower-5-g9-5-1']['children'].append(entry)
+                reconfigured(lambda config: config['sections']['he-lower-5-g9-5-1'].append(
+                    dict(id=f'he-lower-5-g9-5-1-{kind}-only', label=kind, goalIds=[goal_id])))
+                with self.subTest(case=f'{kind} alone'):
+                    n.current_view_id = view['viewId']
+                    with self.assertRaisesRegex(ValueError, f'Sek I child he-lower-5-g9-5-1-{kind}-only would hold '
+                                                            'only a task or a card deck'):
+                        n.group_he_seki(view)
+                    n.current_view_id = None
+                n.he_seki_groups = configured
+        finally:
+            n.he_seki_groups = configured
+            n.current_view_id = None
+            n.full_view_inputs = saved_inputs
+
+    def test_hessian_seki_pure_groups_have_no_hessian_source_row(self):
+        # Codex reviews of MQ3 and MQ4, applied to MS: the pure groups (later elective extensions, W4 and W6) are checked
+        # against the Hessian source bindings, never against the group file. A row ("Zeile") is a decision or mapping
+        # that names the goal itself, not one of its clusters. The lower-stage binding is the one of these sections;
+        # the upper-stage binding counts too, because one goal of the sections (f2df01c0 in the direct-proofs child of
+        # 9.2) carries only an upper-stage row.
+        # The goals are read from the cut views. The other children hold a goal without a row only where a regular goal
+        # with a row of the same view needs it, with the one named exception 308f19e2 (W3).
+        n = self.normalizer
+        base = ROOT / 'curricula/DE/Gymnasium/mapping/DE-HE'
+        rows = set()
+        for path in (base / 'lower-secondary/hessen_math_lower_secondary_source_extraction_to_canonical_math.review.json',
+                     base / 'upper-secondary/hessen_math_upper_secondary_source_extraction_to_canonical_math.review.json'):
+            binding = read(path)
+            rows |= {goal for decision in binding['decisions'] for goal in decision.get('canonicalGoalIds') or []}
+            rows |= {mapping['canonicalGoalId'] for mapping in binding['mappings']}
+        lower = read(base / 'lower-secondary/hessen_math_lower_secondary_source_extraction_to_canonical_math.review.json')
+        lower_rows = ({goal for decision in lower['decisions'] for goal in decision.get('canonicalGoalIds') or []}
+                      | {mapping['canonicalGoalId'] for mapping in lower['mappings']})
+        pure = {'he-lower-6-g9-6-1-patterns-dynamics', 'he-lower-6-g9-6-2-intercept-converse',
+                'he-lower-6-g9-6-2-reflections-constructing', 'he-lower-7-g9-7-1-interest-tables',
+                'he-lower-8-g9-8-1-term-values-ratio-equations', 'he-lower-8-g9-8-1-hyperbola-parabola-deepening',
+                'he-lower-8-g9-8-2-tangents-loci', 'he-lower-9-g9-9-2-cube-roots-denominators',
+                'he-lower-9-g9-9-2-proof-methods', 'he-lower-10-g9-10-1-root-equations-substitution',
+                'he-lower-10-g9-10-1-polynomial-graph-reading', 'he-lower-10-g9-10-3-space-lines'}
+        exception = '308f19e2-e202-5300-a2fa-1eaa717f4e73'
+        children = {child['id'] for section in n.he_seki_groups['sections'].values() for child in section}
+
+        def understanding(atom):
+            # As atomicGoalKind in app/src/utils/taskUnitPlacement.ts: neither an assessment nor a memory goal.
+            goal = n.goals[atom]
+            tags = [tag for tag in goal.get('tags', []) if isinstance(tag, str)]
+            return not (goal.get('nodeKind') or goal.get('examData') is not None
+                        or str(goal.get('semanticKind') or '').lower() in ('assessment', 'practiceassessment', 'memory',
+                                                                            'memorization')
+                        or any(tag.startswith('srs-deck') or tag == 'memorization' for tag in tags))
+
+        def requires(atom):
+            return set().union(set(), *(n.atoms(goal.split(':')[-1]) for goal in n.goals[atom].get('requires') or []))
+
+        def closure(atom):
+            seen, stack = set(), list(requires(atom))
+            while stack:
+                goal = stack.pop()
+                if goal not in seen and goal in n.goals:
+                    seen.add(goal)
+                    stack.extend(requires(goal))
+            return seen
+
+        def regular_by_place(view):
+            places = defaultdict(set)
+
+            def visit(nodes, place):
+                for node in nodes:
+                    if node['kind'] == 'structure':
+                        visit(node['children'], node['id'])
+                    elif node.get('projectionRole', 'target') != 'prerequisiteOnly':
+                        places[place] |= {atom for atom in n.atoms(node['goalId']) if atom in n.goals
+                                          and understanding(atom) and n.goal_applies(atom, view['scope'])}
+            visit(view['rootNodes'], None)
+            return places
+
+        def impurities(places):
+            regular = set().union(*places.values())
+            needed = set().union(set(), *(closure(atom) for atom in regular if atom in rows))
+            found = {}
+            for key, goals in places.items():
+                if key not in children:
+                    continue
+                unneeded = {goal for goal in goals if goal not in rows and goal not in needed}
+                if key in pure:
+                    if goals & rows or goals & needed:
+                        found[key] = sorted(goals & (rows | needed))
+                elif unneeded:
+                    found[key] = sorted(unneeded)
+            return found
+
+        found_pure = set()
+        for name in ('seki-g9', 'gk-g9', 'lk-g9', 'gk', 'lk'):
+            with self.subTest(view=name):
+                places = regular_by_place(read(VIEW_DIR / f'de-he-{name}.view.json'))
+                found_pure |= pure & set(places)
+                for key in pure & set(places):
+                    self.assertFalse(places[key] & lower_rows, key)
+                self.assertEqual(impurities(places), {} if name in ('gk', 'lk') else
+                                 {'he-lower-10-g9-10-2-logarithms-modelling': [exception]})
+        self.assertEqual(found_pure, pure)
+        # Counter-probes: a goal with a lower-stage row placed into a pure group is found, and so is a goal without a
+        # row that nothing needs in a group with rows.
+        view = read(VIEW_DIR / 'de-he-seki-g9.view.json')
+        places = regular_by_place(view)
+        rowed = sorted(places['he-lower-5-g9-5-1-natural-numbers'] & lower_rows)[0]
+        places['he-lower-7-g9-7-1-interest-tables'].add(rowed)
+        self.assertIn('he-lower-7-g9-7-1-interest-tables', impurities(places))
+        self.assertTrue(places['he-lower-7-g9-7-1-interest-tables'] & lower_rows)
+        places = regular_by_place(view)
+        loner = sorted(places['he-lower-8-g9-8-2-tangents-loci'])[0]
+        places['he-lower-8-g9-8-2-tangents-loci'].discard(loner)
+        places['he-lower-8-g9-8-2-triangles-circle'].add(loner)
+        self.assertEqual(impurities(places).get('he-lower-8-g9-8-2-triangles-circle'), [loner])
 
     def test_all_live_mathematics_views_are_normalized(self):
         paths = sorted((ROOT / 'curricula/DE/Gymnasium/composition-views/mathematik').glob('*.view.json'))

@@ -824,6 +824,47 @@ for (const [folder, pattern] of [['physik', /^de-he-/], ['mathematik', /^de-he-/
           ['stays', 'he-upper-0-e-1-special-points', 'he-upper-0-e-1-special-points'], view.viewId)
       }
     }
+    if (folder === 'mathematik' && /^de-he-(?:seki-g9|gk-g9|lk-g9|gk|lk)\.view\.json$/.test(file)) {
+      // Sek I cut (package MS, 5 December 2026): the twelve Sek I sections of the five Hessian views for G9 or without a
+      // duration have topic children, and twelve trigonometry goals moved from 10.1 and 10.3 to 10.4. Every Sek I task
+      // keeps its authored place; the rule places it on the child or section that holds what it examines. Without a
+      // duration (de-he-gk, de-he-lk) the year tasks lie in the assessment parts of the views: c82e4a0a and df9ecf0f
+      // stay in theirs, 8a360e18 examines only 2041f4ec there and moves into the congruence child, the radian and sine
+      // tasks examine only preparations and stay, and the three tasks on trigonometric relations are preparations
+      // themselves, so the rule does not place them.
+      const seki = (taskId: string) => {
+        const place = learner.taskPlacement!.tasks.get(taskId)
+        return place ? [place.rule, place.sectionId, place.unitId] : null
+      }
+      const g9 = view.scope.durationModel === 'G9'
+      const tenth = 'he-lower-10-exercises'
+      const moves = (sectionId: string, unitId: string) => ['moves', sectionId, unitId]
+      const stays = (sectionId: string) => ['stays', sectionId, sectionId]
+      assert.deepEqual(seki('c82e4a0a-0af8-54a3-99f1-2789ec4dc3ea'),
+        g9 ? moves('he-lower-7-exercises', 'he-lower-5-g9-5-1-data-statistics') : stays('he-assessment-part-j7'), view.viewId)
+      // Tasks that examine goals of several children close their section.
+      assert.deepEqual(seki('311ab2f2-3364-5166-ac22-3ef01419fee4'),
+        moves(g9 ? 'he-lower-5-exercises' : 'he-assessment-part-j5', 'he-lower-5-g9-5-1'), view.viewId)
+      assert.deepEqual(seki('0fdb553b-9712-504f-8c45-cc00df28762d'),
+        moves(g9 ? 'he-lower-5-exercises' : 'he-assessment-part-j5', 'he-lower-5-g9-5-2'), view.viewId)
+      assert.deepEqual(seki('8a360e18-c40f-5e77-a445-1311a8f8430e'),
+        moves('he-assessment-part-j9', g9 ? 'he-lower-6-g9-6-2' : 'he-lower-6-g9-6-2-angles-congruence-similarity'), view.viewId)
+      assert.deepEqual(seki('df9ecf0f-f4c9-5859-b99e-11cb62f6bb35'),
+        g9 ? moves('he-lower-8-exercises', 'he-lower-8-g9-8-1') : stays('he-assessment-part-j8'), view.viewId)
+      // 10.4: 4d46f8c4 followed its goals from 10.3 into the triangle child, 105027ea examines its native goals.
+      for (const taskId of ['4d46f8c4-b83a-5f7a-aba4-6d0e03dff998', '105027ea-45ec-5086-80a9-34a52e25e860']) {
+        assert.deepEqual(seki(taskId), moves(tenth, 'he-lower-10-g9-10-4-triangles-solids'), view.viewId)
+      }
+      // For G9 the radian and sine tasks followed 82597dfb and 46bdcc16 from 10.1 into their 10.4 children.
+      assert.deepEqual(seki('a8dfd3ce-7e43-560c-8ac1-c8b1ee7c5547'),
+        g9 ? moves(tenth, 'he-lower-10-g9-10-4-radian-unit-circle') : ['staysNoExaminedGoal', tenth, null], view.viewId)
+      assert.deepEqual(seki('967e0b4a-8b18-541f-8ba0-2bc24982a470'),
+        g9 ? moves(tenth, 'he-lower-10-g9-10-4-sine-cosine-functions') : ['staysNoExaminedGoal', tenth, null], view.viewId)
+      for (const taskId of ['17e73e5b-ae25-5b4c-bd05-b06381dacdb7', 'a68fcfd9-675c-59a0-8dde-ee90bb374483',
+        'aca3f4d8-87e9-5733-b6e8-bc595b09c746']) {
+        assert.deepEqual(seki(taskId), g9 ? moves(tenth, 'he-lower-10-g9-10-4-trigonometric-relations') : null, view.viewId)
+      }
+    }
     views++
   }
 }
