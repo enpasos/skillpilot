@@ -8,8 +8,8 @@ candidate. It is not an Anthropic-curated or Anthropic-verified listing.
 Version 1.2.0 was published in the personal Marketplace on 4 December 2026,
 under the plugin's new name. Version 1.2.1, which adds the plugin icon, is
 published there since 5 December 2026; it is not submitted. Version 1.2.2,
-whose README and setup guide are the public listing texts, is prepared and not
-published (next section).
+whose README and setup guide are the public listing texts, is on `main` and
+pinned as the Marketplace export; it is not published (next section).
 Claude Code installation from the public source and the manual update from
 1.2.0 have been verified, and what an installation of the earlier plugin shows
 after the Marketplace update has been observed there. Acceptance in a learner’s
@@ -57,12 +57,39 @@ dossier is retained unchanged under `release/history/1.2.1/`, and its
 While production still serves 1.2.1, the hourly public check verifies that
 build against its archived dossier.
 
-The Marketplace export stays pinned to the published 1.2.1 until the source of
-1.2.2 is on `main`: `node scripts/claude_marketplace_release.mjs check`
-reports the 1.2.1 export and `MARKETPLACE_EXPORT_PENDING version=1.2.2`. The
-package checks of 1.2.2 are not recorded yet. Pinning 1.2.2, publishing it in
-the Marketplace and deploying the website download each need the Product
-Owner's instruction.
+The source of 1.2.2 reached `main` with
+[SkillPilot PR #400](https://github.com/enpasos/skillpilot/pull/400), merge
+commit `a704ef63d26b09fd2d97c5e41bd739fa0e2ffe83`. On 5 December 2026 the
+Product Owner handed Claude all remaining rollout tasks and approved its
+merges; within them Claude pinned 1.2.2 and prepared its Marketplace export.
+
+The Marketplace export is pinned to 1.2.2:
+`node scripts/claude_marketplace_release.mjs check` reports
+`plugin=skillpilot-coach version=1.2.2` and no `MARKETPLACE_EXPORT_PENDING`.
+The template entry keeps the `name`, `displayName` and `source` of 1.2.1. The
+Marketplace owner is named simply "enpasos", as the Product Owner decided; the
+release tool expects that name from 1.2.2 on and the full legal name, which the
+exports up to 1.2.1 carry, for those versions. README and changelog name
+1.2.2; the README says that Claude updates an installed SkillPilot Coach to it
+in the ordinary way and keeps the steps for a learner who still has SkillPilot
+Coach v1. The prepared export contains the same thirteen files as the
+published 1.2.1 export, with tree SHA-256
+`ce38fb8eaf6b08292337fbb59fe7e05902fe5ae12904946d7070e65a786f4683`. The
+workflow checks out SkillPilot source commit
+`a704ef63d26b09fd2d97c5e41bd739fa0e2ffe83`. The 209 files in the plugin source
+directory have tree SHA-256
+`ae398740be6e1aaf4fb87f70c89ed73c9a9f99a01ac221234cdd070ce0e3193a`. The
+workflow step, run locally against that commit's plugin directory, rebuilt
+the archive above byte for byte. Both strict validators of the local Claude
+Code 2.1.332 passed on the export, with the install-line advice as their only
+remark, and an isolated profile installed 1.2.2 from it, enabled and with the
+permanent endpoint.
+
+Version 1.2.2 is not published in the Marketplace, which still offers 1.2.1;
+it is published there only when the Marketplace pull request is merged. The
+package checks of 1.2.2 are not recorded yet. After the publication, the real
+Marketplace update from 1.2.1 is tested, as step 9 of the subsequent releases
+requires. The submission needs its own instruction.
 
 ## 1.2.1 listing icon and privacy URL
 
@@ -1530,7 +1557,8 @@ bound in the marketplace lane.
 - Marketplace name: `skillpilot-marketplace`
 - Technical plugin name: `skillpilot-coach-v1` up to version 1.1.16,
   `skillpilot-coach` from version 1.2.0 on
-- Published personal Marketplace version: `1.2.1`
+- Published personal Marketplace version: `1.2.1`; pinned export awaiting
+  publication: `1.2.2`
 - Plugin source: `./plugins/skillpilot-coach-v1` up to version 1.1.16,
   `./plugins/skillpilot-coach` from version 1.2.0 on
 - Version authority: `.claude-plugin/plugin.json` of that plugin folder only
