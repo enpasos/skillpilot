@@ -1,5 +1,5 @@
 {
-  "description": "Order and scope of the work shown by scripts/progress_dashboard.py, in the three phases of 3 December 2026: conversion to units, the worst blunders, the level of the linear algebra course. A task is a subject with one or more scopes (Land/stage, `views/all`, `catalog/...`) and the kinds of work counted there; a scope may use `*` for all Länder and `except` leaves scopes out; `split` cuts a task into the half-years or school years of its view. The order of phases and tasks is the order in which open work is expected to be done. A phase starts when the one before is finished, unless it `overlaps` it. A phase marked `atOnce` ends with one package for all views: it has no pace and nothing queues behind it. A phase marked `ownPace` gets a pace only from what moved after the phases before it were finished; earlier movement in its kinds of work was a side effect of other work. `unitRule.marker` names the file whose presence in a commit shows that the rule \"every section of a view with a regular target is a learning unit\" is in the code; without it only sections declared in their view count as units. `taskRule.marker` does the same for the rule \"a task belongs to the unit of what it examines\". `catalogRule.marker` does the same for the rule \"where a learner gets a subject without a view, every catalog cluster with a regular target below it is a learning unit\", together with the backend's half, which the script names (`CATALOG_RULE_BACKEND`); the scope `lands/all` of a subject counts the combinations of Land and stage (lower stage, upper stage, both) that hold the subject (a view is offered there, or a current goal of the catalog names the Land) in which a learner gets units, through a view of exactly that stage for the Land or for all Länder, or through that rule; the others are counted apart as not applicable (`notApplicable`). A subject without `views` has no view at all. `findings.register` names the list of contents a review rejected (one line per image, goal text or application case, with the SHA-256 of the rejected content); the scope `findings/all` of a subject counts its goals from the commit that carries the list, and a goal is done once none of its rejected contents is active.",
+  "description": "Order and scope of the work shown by scripts/progress_dashboard.py, in the three phases of 3 December 2026: conversion to units, the worst blunders, the level of the linear algebra course. A task is a subject with one or more scopes (Land/stage, `views/all`, `catalog/...`) and the kinds of work counted there; a scope may use `*` for all Länder and `except` leaves scopes out; `split` cuts a task into the half-years or school years of its view. The order of phases and tasks is the order in which open work is expected to be done. Phases 2 and 3 are therefore listed twice: first for the focus of 27 November 2026, Mathematics and Physics in Hesse, then for the other Länder and subjects, so the Hessian course level is forecast after the Hessian blunders and before the work on the others. A pace forecasts at most ten times the amount it was measured on (`REACH` in the script); the rows beyond that carry no date. A phase starts when the one before is finished, unless it `overlaps` it. A phase marked `atOnce` ends with one package for all views: it has no pace and nothing queues behind it. A phase marked `ownPace` gets a pace only from what moved after the phases before it were finished; earlier movement in its kinds of work was a side effect of other work. A kind marked `sinceRules` gets its pace only from what moved after the `atOnce` phases were finished, because a rule of those phases moved it without any work on it. A kind marked `byOpen` takes as progress how much less is open instead of how much more is done, because its work replaces one faulty item by several good ones. `unitRule.marker` names the file whose presence in a commit shows that the rule \"every section of a view with a regular target is a learning unit\" is in the code; without it only sections declared in their view count as units. `taskRule.marker` does the same for the rule \"a task belongs to the unit of what it examines\". `catalogRule.marker` does the same for the rule \"where a learner gets a subject without a view, every catalog cluster with a regular target below it is a learning unit\", together with the backend's half, which the script names (`CATALOG_RULE_BACKEND`); the scope `lands/all` of a subject counts the combinations of Land and stage (lower stage, upper stage, both) that hold the subject (a view is offered there, or a current goal of the catalog names the Land) in which a learner gets units, through a view of exactly that stage for the Land or for all Länder, or through that rule; the others are counted apart as not applicable (`notApplicable`). A subject without `views` has no view at all. `findings.register` names the list of contents a review rejected (one line per image, goal text or application case, with the SHA-256 of the rejected content); the scope `findings/all` of a subject counts its goals from the commit that carries the list, and a goal is done once none of its rejected contents is active.",
   "historyStart": "2026-11-27",
   "subjects": {
     "mathematik": {
@@ -134,35 +134,44 @@
       "unit": "Aufgaben",
       "help": "Aufgaben in der Einheit, deren Ziele sie prüfen: in einem Abschnitt mit Verständniszielen oder als Abschluss der Einheit darüber. Sobald die Regel dazu auf main liegt, zählt eine Aufgabe dort, wo die Regel sie hinlegt"
     },
-    "tasked": {
-      "label": "Einheiten mit eigener Aufgabe",
-      "unit": "Einheiten",
-      "help": "Einheiten mit eigenen Verständniszielen, in denen mindestens eine Aufgabe liegt; mit der Regel auch eine Aufgabe, die nur Ziele dieser Einheit prüft"
+    "incourse": {
+      "label": "Aufgaben im Umfang ihres Kurses",
+      "unit": "Aufgaben",
+      "help": "Aufgaben, die nur Ziele ihres Kurses verlangen. Offen ist eine Aufgabe des Grundkurses, die ein Ziel verlangt, das nur zum Leistungskurs gehört, oder umgekehrt. Gezählt wird in allen Ansichten der Stufe, denn der Fehler zeigt sich in der Ansicht des anderen Kurses. Eine Ansicht ohne Kurs, etwa die der Sekundarstufe I, hat hier nichts offen"
     },
     "sized": {
       "label": "Einheiten mit höchstens 8 Zielen",
       "unit": "Einheiten",
-      "help": "Einheiten mit eigenen Verständniszielen, die höchstens 8 davon haben, wie im Kurs Lineare Algebra"
+      "help": "Einheiten mit eigenen Verständniszielen, die höchstens 8 davon haben, wie im Kurs Lineare Algebra. Das Tempo zählt die zu großen Einheiten, die verschwinden: Ein Zuschnitt macht aus einer zu großen Einheit mehrere passende und ist doch nur ein Schritt",
+      "byOpen": true
     },
     "ordered": {
       "label": "Reihenfolge der Einheiten ohne Kreis",
       "unit": "Abschnitte",
-      "help": "Abschnitte mit mehreren Einheiten, deren Voraussetzungen und festgelegte Schritte sich nicht im Kreis drehen"
+      "help": "Abschnitte mit mehreren Einheiten, deren Voraussetzungen und festgelegte Schritte sich nicht im Kreis drehen. Das Tempo zählt die Kreise, die verschwinden, nicht die neuen Abschnitte ohne Kreis",
+      "byOpen": true
     },
     "family": {
-      "label": "Im Land einheitlich einsortiert",
+      "label": "Im Land je Stufe einheitlich einsortiert",
       "unit": "Ziele",
-      "help": "Ziele und Aufgaben, die in allen Ansichten des Landes im selben Abschnitt liegen"
+      "help": "Ziele und Aufgaben, die in allen Ansichten des Landes für dieselbe Stufe im selben Abschnitt liegen: Grundkurs und Leistungskurs, G9 und ohne Angabe der Dauer. Verglichen wird der Platz, den die Ansicht festlegt. Ansichten verschiedener Stufen werden nicht verglichen, denn die reine Oberstufenansicht hat keine Abschnitte der Sekundarstufe I"
     },
     "openings": {
       "label": "Einheiten mit Einstieg",
       "unit": "Einstiege",
       "help": "Einheiten mit eigenen Verständniszielen, die einen eigenen Einstieg haben"
     },
+    "tasked": {
+      "label": "Einheiten mit eigener Aufgabe",
+      "unit": "Einheiten",
+      "help": "Einheiten mit eigenen Verständniszielen, in denen mindestens eine Aufgabe liegt, wie im Kurs Lineare Algebra; mit der Regel auch eine Aufgabe, die nur Ziele dieser Einheit prüft. Fehlt sie, prüft meist eine Aufgabe der Einheit darüber die Ziele mit. Das Tempo zählt erst ab dem Stand, auf dem die Regeln der Phase 1 liegen",
+      "sinceRules": true
+    },
     "closing": {
       "label": "Ziele mit Abschlussaufgabe",
       "unit": "Ziele",
-      "help": "Verständnisziele, die eine Aufgabe in ihrer eigenen Einheit oder der Einheit darüber prüft"
+      "help": "Verständnisziele, die eine Aufgabe in ihrer eigenen Einheit oder der Einheit darüber prüft. Das Tempo zählt erst ab dem Stand, auf dem die Regeln der Phase 1 liegen",
+      "sinceRules": true
     },
     "labels": {
       "label": "Englische Bezeichnung",
@@ -491,9 +500,9 @@
     },
     {
       "id": "p2",
-      "label": "Phase 2 · Die gröbsten Schnitzer",
+      "label": "Phase 2 · Die gröbsten Schnitzer · Mathematik und Physik in Hessen",
       "ownPace": true,
-      "note": "Gezählt wird, was sich an den Dateien messen lässt. Die fachlichen Fehler zählen ab dem Stand, der ihre Liste enthält.",
+      "note": "Gezählt wird, was sich an den Dateien messen lässt: fachliche Fehler, Aufgaben außerhalb ihrer Einheit oder ihres Kurses, zu große Einheiten, eine Reihenfolge im Kreis und Ansichten eines Landes, die dasselbe Ziel in derselben Stufe verschieden einsortieren. Die fachlichen Fehler zählen ab dem Stand, der ihre Liste enthält. Eine Einheit ohne eigene Aufgabe ist kein Schnitzer und zählt in Phase 3.",
       "tasks": [
         {
           "id": "p2-fe-ph",
@@ -526,7 +535,7 @@
           ],
           "kinds": [
             "placed",
-            "tasked",
+            "incourse",
             "sized",
             "ordered",
             "family"
@@ -541,7 +550,7 @@
           ],
           "kinds": [
             "placed",
-            "tasked",
+            "incourse",
             "sized",
             "ordered",
             "family"
@@ -556,7 +565,7 @@
           ],
           "kinds": [
             "placed",
-            "tasked",
+            "incourse",
             "sized",
             "ordered",
             "family"
@@ -571,88 +580,7 @@
           ],
           "kinds": [
             "placed",
-            "tasked",
-            "sized",
-            "ordered",
-            "family"
-          ]
-        },
-        {
-          "id": "p2-la-ph",
-          "label": "Andere Länder · Physik",
-          "subject": "physik",
-          "scopes": [
-            "DE*/all"
-          ],
-          "kinds": [
-            "placed",
-            "tasked",
-            "sized",
-            "ordered",
-            "family"
-          ],
-          "except": [
-            "DE-HE/all"
-          ]
-        },
-        {
-          "id": "p2-la-ma",
-          "label": "Andere Länder · Mathematik",
-          "subject": "mathematik",
-          "scopes": [
-            "DE*/all"
-          ],
-          "kinds": [
-            "placed",
-            "tasked",
-            "sized",
-            "ordered",
-            "family"
-          ],
-          "except": [
-            "DE-HE/all"
-          ]
-        },
-        {
-          "id": "p2-ch",
-          "label": "Chemie",
-          "subject": "chemie",
-          "scopes": [
-            "DE*/all"
-          ],
-          "kinds": [
-            "placed",
-            "tasked",
-            "sized",
-            "ordered",
-            "family"
-          ]
-        },
-        {
-          "id": "p2-bi",
-          "label": "Biologie",
-          "subject": "biologie",
-          "scopes": [
-            "DE*/all"
-          ],
-          "kinds": [
-            "placed",
-            "tasked",
-            "sized",
-            "ordered",
-            "family"
-          ]
-        },
-        {
-          "id": "p2-wi",
-          "label": "Wirtschaftswissenschaften",
-          "subject": "wirtschaft",
-          "scopes": [
-            "DE*/all"
-          ],
-          "kinds": [
-            "placed",
-            "tasked",
+            "incourse",
             "sized",
             "ordered",
             "family"
@@ -662,8 +590,8 @@
     },
     {
       "id": "p3",
-      "label": "Phase 3 · Niveau des Kurses Lineare Algebra",
-      "note": "Texte, Bilder und Karten teilen sich alle Länder. Je Land kommen Einstiege, Abschlussaufgaben, Bezeichnungen und Belege dazu.",
+      "label": "Phase 3 · Niveau des Kurses Lineare Algebra · Mathematik und Physik in Hessen",
+      "note": "Texte, Bilder und Karten teilen sich alle Länder. Je Land kommen Einstiege, eigene Aufgaben der Einheiten, Abschlussaufgaben, Bezeichnungen und Belege dazu.",
       "tasks": [
         {
           "id": "p3-he-ph-2",
@@ -674,6 +602,7 @@
           ],
           "kinds": [
             "openings",
+            "tasked",
             "closing",
             "labels",
             "promises",
@@ -694,6 +623,7 @@
           ],
           "kinds": [
             "openings",
+            "tasked",
             "closing",
             "labels",
             "promises",
@@ -714,6 +644,7 @@
           ],
           "kinds": [
             "openings",
+            "tasked",
             "closing",
             "labels",
             "promises",
@@ -734,6 +665,7 @@
           ],
           "kinds": [
             "openings",
+            "tasked",
             "closing",
             "labels",
             "promises",
@@ -744,7 +676,103 @@
             "passmarks"
           ],
           "split": true
+        }
+      ]
+    },
+    {
+      "id": "p2-rest",
+      "label": "Phase 2 · Die gröbsten Schnitzer · weitere Länder und Fächer",
+      "ownPace": true,
+      "note": "Dieselben Zählungen für die anderen Länder und für Chemie, Biologie und Wirtschaftswissenschaften. Was am gemeinsamen Katalog behoben wird, etwa eine Aufgabe außerhalb ihres Kurses, gilt für alle Länder zugleich.",
+      "tasks": [
+        {
+          "id": "p2-la-ph",
+          "label": "Andere Länder · Physik",
+          "subject": "physik",
+          "scopes": [
+            "DE*/all"
+          ],
+          "kinds": [
+            "placed",
+            "incourse",
+            "sized",
+            "ordered",
+            "family"
+          ],
+          "except": [
+            "DE-HE/all"
+          ]
         },
+        {
+          "id": "p2-la-ma",
+          "label": "Andere Länder · Mathematik",
+          "subject": "mathematik",
+          "scopes": [
+            "DE*/all"
+          ],
+          "kinds": [
+            "placed",
+            "incourse",
+            "sized",
+            "ordered",
+            "family"
+          ],
+          "except": [
+            "DE-HE/all"
+          ]
+        },
+        {
+          "id": "p2-ch",
+          "label": "Chemie",
+          "subject": "chemie",
+          "scopes": [
+            "DE*/all"
+          ],
+          "kinds": [
+            "placed",
+            "incourse",
+            "sized",
+            "ordered",
+            "family"
+          ]
+        },
+        {
+          "id": "p2-bi",
+          "label": "Biologie",
+          "subject": "biologie",
+          "scopes": [
+            "DE*/all"
+          ],
+          "kinds": [
+            "placed",
+            "incourse",
+            "sized",
+            "ordered",
+            "family"
+          ]
+        },
+        {
+          "id": "p2-wi",
+          "label": "Wirtschaftswissenschaften",
+          "subject": "wirtschaft",
+          "scopes": [
+            "DE*/all"
+          ],
+          "kinds": [
+            "placed",
+            "incourse",
+            "sized",
+            "ordered",
+            "family"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "p3-rest",
+      "label": "Phase 3 · Niveau des Kurses Lineare Algebra · weitere Länder und Fächer",
+      "note": "Für die Einheiten der anderen Länder und der weiteren Fächer gibt es noch kein Verfahren und keine Messung; die Kostenprobe mit einem weiteren Land steht aus. Wo die Messung nicht trägt, steht deshalb kein Termin.",
+      "tasks": [
         {
           "id": "p3-la-ph",
           "label": "Andere Länder · Physik",
@@ -754,6 +782,7 @@
           ],
           "kinds": [
             "openings",
+            "tasked",
             "closing",
             "labels",
             "promises",
@@ -772,6 +801,7 @@
           ],
           "kinds": [
             "openings",
+            "tasked",
             "closing",
             "labels",
             "promises",
@@ -818,6 +848,7 @@
           ],
           "kinds": [
             "openings",
+            "tasked",
             "closing",
             "labels",
             "promises",
@@ -847,6 +878,7 @@
           ],
           "kinds": [
             "openings",
+            "tasked",
             "closing",
             "labels",
             "promises",
@@ -876,6 +908,7 @@
           ],
           "kinds": [
             "openings",
+            "tasked",
             "closing",
             "labels",
             "promises",

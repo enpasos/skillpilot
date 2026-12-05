@@ -22,6 +22,13 @@ counts the worst blunders of those units, phase 3 what separates them from the l
 counts the goals whose image, text or application case a review rejected: the plan names their register, and a
 goal is done once none of its rejected contents is active any more.
 
+The cut between phases 2 and 3 is the plan's (5 December 2026). A blunder is what harms a learner today and what a
+package can remove: a task outside the unit of its goals, a task that requires a goal of the other course, a unit
+above 8 goals, an order of units that runs in a circle, and views of one Land and stage that place the same goal in
+different sections (they are merged for a learner of both courses, and a plan stores the section). A unit without a
+task of its own is none: a task of the unit above usually examines its goals, and every cut of a large unit adds
+such units. It is counted in phase 3, where the linear algebra course has a task in every unit.
+
 The pace of a kind of work is its progress since the start of the history, in the Gymnasium and in the linear
 algebra course, divided by the days on which it progressed ("early"), or by all days since its first progress,
 pauses included ("late"). An ETA is the open work in the order of the plan divided by that pace, as a range from
@@ -29,7 +36,18 @@ early to late. Kinds run side by side, phases one after the other unless the pla
 without measured progress has no pace and no ETA; the page says so. A phase marked `atOnce` ends with one
 package for all views; it has no pace and the phases after it are forecast from today. A phase marked `ownPace`
 counts only what moved after the phases before it were finished: earlier movement in its kinds of work was a side
-effect of other work and says nothing about its pace.
+effect of other work and says nothing about its pace. A kind marked `sinceRules` counts only what moved after the
+`atOnce` phases were finished: the rule that a task belongs to the unit of what it examines gave thousands of
+goals a task in their unit on one day, and nobody wrote a task for that. A kind marked `byOpen` takes as progress
+how much less is open, not how much more is done: the cut of one unit above 8 goals leaves four units that fit,
+and that is one unit of work, not four.
+
+A pace carries only so far. Thirty openings written by hand say nothing about two thousand openings in fifteen
+other Länder: that work has no method yet, and a date for it would be invented (the page once showed 2031 to 2045
+for phase 3). So a kind of work is forecast for at most `REACH` times the amount its pace was measured on, in the
+order of the plan; the rows beyond it say that they cannot be estimated yet, and the forecast reaches further as
+more is measured. The plan therefore lists phases 2 and 3 first for the focus, Mathematics and Physics in Hesse,
+and then for the other Länder and subjects.
 
 Only the standard library is needed. The page listens on 127.0.0.1 and sends nothing anywhere; an anonymous
 `git fetch` of the public main is its only network access (`--no-fetch` turns it off).
@@ -73,6 +91,7 @@ RULES = ("unitRule", "taskRule", "catalogRule")  # each names the file whose pre
 # too, or a learner's tree and the coach would disagree on the units.
 CATALOG_RULE_BACKEND = "backend/src/main/java/com/skillpilot/backend/service/CatalogUnitsByRule.java"
 MINIMUM_ITEMS, MINIMUM_DAYS = 10, 2  # less progress than this is a side effect of other work, not a pace
+REACH = 10  # a pace forecasts at most this many times the work it was measured on; nobody knows what lies beyond
 DAY = 86400
 
 
@@ -153,12 +172,14 @@ def atoms_below(goal_id, goals, seen=None):
 
 
 class Section:
-    def __init__(self, node, parent):
+    def __init__(self, node, parent, offered):
         self.id, self.label = node["id"], node.get("label") or node["id"]
+        self.offered = offered  # tells whether a goal belongs to the course of this section's view
         unit = node.get("learningUnit") or {}
         self.declared, self.promise, self.english = bool(unit), bool(unit.get("promise")), bool(node.get("labelEn"))
         self.after = [(pair.get("unit"), pair.get("after")) for pair in (node.get("childOrder") or {}).get("after") or []]
         self.parent, self.children, self.own = parent, [], set()
+        self.authored = frozenset()  # `own` as the view wrote it, before a rule moves a task (see `sections_of`)
         self.closes = set()  # tasks of a task group that close a unit above it (see `place_tasks`)
 
     def tree(self):
@@ -182,7 +203,7 @@ def sections_of(view, goals):
         for node in nodes:
             here, mine = section, node.get("projectionRole") or role
             if node.get("kind") == "structure":
-                here = Section(node, section)
+                here = Section(node, section, offered)
                 sections.append(here)
                 if section:
                     section.children.append(here)
@@ -191,6 +212,8 @@ def sections_of(view, goals):
             visit(node.get("children") or [], here, mine)
 
     visit(view.get("rootNodes") or [], None, "target")
+    for section in sections:
+        section.authored = frozenset(section.own)
     return sections
 
 
@@ -242,6 +265,18 @@ def place_tasks(sections, goals, bound=frozenset()):
                 unit.own.add(task)
 
 
+def beyond_course(sections, goals):
+    """Return the tasks of a view that require a goal of the other course: a Grundkurs task with Leistungskurs content.
+
+    A view of a course leaves out the goals that belong to the other course only (`sections_of`). A task it offers
+    still requires what its catalog entry names; such a goal then comes in as a preparation, and the learner of the
+    Grundkurs has to learn content of the Leistungskurs for a task of the Grundkurs. A view without a course has none.
+    """
+    return {task for section in sections for task in section.own if kind_of(goals[task]) == "task"
+            and not all(section.offered(atom) for required in goals[task].get("requires") or []
+                        for atom in atoms_below(required, goals))}
+
+
 def has_cycle(after):
     """Tell whether "comes after" between the units of one board runs in a circle."""
     state = {}
@@ -262,7 +297,8 @@ def unit_counter(sections, goals, live):
 
     A section with a regular target below it is a unit: by rule from the commit that carries the rule (`live`),
     before that only where the view declares it. The other counts are the worst blunders of those units (phase 2)
-    and what separates them from the linear algebra course (phase 3).
+    and what separates them from the linear algebra course (phase 3). A unit without a task of its own belongs to
+    phase 3: a task of the unit above usually examines its goals, and every cut of a large unit adds such units.
     """
     own = {id(s): defaultdict(set) for s in sections}
     for section in sections:
@@ -365,7 +401,6 @@ def measure_subject(config, files, objects, marker=None, task_marker=None, catal
 
     views = defaultdict(lambda: defaultdict(list))
     bound = bound_units(files, objects) if tasks_follow else {}
-    places = defaultdict(lambda: defaultdict(set))  # Land -> target -> the sections that own it in the Land's views
     hessian, converted, as_units = set(), [0, 0], [0, 0]
     offered = defaultdict(list)  # (stage, Land or None for all Länder) -> whether each view offered there is converted
     for path, blob in sorted(files.items()):
@@ -375,10 +410,6 @@ def measure_subject(config, files, objects, marker=None, task_marker=None, catal
             if tasks_follow:
                 place_tasks(sections, goals, bound.get(view.get("viewId"), frozenset()))
             land = scope.get("jurisdiction") or "DE"
-            if scope.get("durationModel") != "G8":  # G8 places the same goals in other school years by design
-                for section in sections:
-                    for goal_id in section.own:
-                        places[land][goal_id].add(section.id)
             # Phase 1 counts every view: a view is converted when its sections are units and no target has two places.
             units = unit_counter(sections, goals, live)([s for s in sections if s.parent is None])["sections"]
             one_place = sum(len(s.own) for s in sections) == len(set().union(*(s.own for s in sections)))
@@ -391,16 +422,19 @@ def measure_subject(config, files, objects, marker=None, task_marker=None, catal
             if scope.get("durationModel") != "G8":  # G8 gets no unit work of its own (30 November 2026)
                 views[land][scope.get("stage") or "CrossStage"].append(sections)
 
-    def goal_counts(chosen, land=None):
+    def goal_counts(chosen, land=None, together=None):
         content = {g for g in chosen if kind_of(goals[g]) == "goal"}
         shown = {g for g in chosen if g in images and kind_of(goals[g]) in ("goal", "opening")}
         counts = {"cards": [len(content & carded), len(content)], "images": [sum(images[g] for g in shown), len(shown)],
                   "formulas": [-sum(plain[g] for g in chosen), 0], "passmarks": [-len(strict & set(chosen)), 0]}
         if land in sourced:
             counts["sources"] = [len(content & sourced[land]), len(content)]
-        if land:  # one place in all views of the Land, for everything a learner works on
-            placed = [g for g in chosen if kind_of(goals[g]) != "deck"]
-            counts["family"] = [sum(len(places[land][g]) == 1 for g in placed), len(placed)]
+        if together:  # what the views of one Land and stage say together
+            places, beyond = together
+            placed = [g for g in chosen if kind_of(goals[g]) != "deck"]  # one place for everything a learner works on
+            counts["family"] = [sum(len(places[g]) == 1 for g in placed), len(placed)]
+            tasks = {g for g in chosen if kind_of(goals[g]) == "task"}
+            counts["incourse"] = [len(tasks - beyond), len(tasks)]
         return counts
 
     result = {}
@@ -414,8 +448,21 @@ def measure_subject(config, files, objects, marker=None, task_marker=None, catal
             mine = set().union(*own) - (upper if stage == "SekI" else set())
             upper = mine if stage == "SekII" else upper
             sections = entries[max(range(len(entries)), key=lambda index: len(own[index]))]
+            # The views of one Land and stage differ by course and by G9 against no stated duration; G8 is left out
+            # above, because it places the same goals in other school years by design. Such views are merged for a
+            # learner of both courses, and a section ID that a plan stores must mean the same in each of them. Views
+            # of different stages are compared no longer: the upper-stage view has no lower-stage sections and gives
+            # the lower-stage content it needs places of its own, by design. The place is the authored one: where
+            # the task rule puts a task depends on the course and is no difference between the views.
+            places = defaultdict(set)  # target -> the sections that own it in these views
+            for section in (section for entry in entries for section in entry):
+                for goal_id in section.authored:
+                    places[goal_id].add(section.id)
+            # The units are counted in the largest view, the Leistungskurs. A task beyond its course shows in the
+            # view of the other course, so it is looked for in all of them.
+            together = places, set().union(*(beyond_course(entry, goals) for entry in entries))
             units = unit_counter(sections, goals, live)
-            whole = {**units([s for s in sections if s.parent is None]), **goal_counts(mine, land)}
+            whole = {**units([s for s in sections if s.parent is None]), **goal_counts(mine, land, together)}
             result[f"{land}/{stage}"] = whole
             if stage == "all" or len(chosen_stages) == 1:
                 continue
@@ -423,7 +470,7 @@ def measure_subject(config, files, objects, marker=None, task_marker=None, catal
             for part in parts_of(sections, goals):
                 inside = mine & set().union(*(s.below() for entry in entries for s in entry if s.id == part.id))
                 mine = mine - inside
-                counts = {**units([part]), **goal_counts(inside, land)}
+                counts = {**units([part]), **goal_counts(inside, land, together)}
                 result[f"{land}/{stage}/{part.id}"] = {**counts, "label": part.label}
                 for kind, pair in counts.items():
                     rest[kind] = [rest[kind][0] - pair[0], rest[kind][1] - pair[1]]
@@ -714,16 +761,25 @@ def paces(log, plan, phases, now):
         return sorted({(task["subject"], scope) for phase in chosen for task in phase["tasks"]
                        for scope in task["scopes"] if kind in task["kinds"]})
 
+    def columns(kind, scopes, since=0):
+        found = [[point for point in series(log, *scope, kind) if since is not None and point[0] >= since] for scope in scopes]
+        if plan["kinds"][kind].get("byOpen"):  # the work removes a faulty item; the good ones it adds are no progress
+            found = [[(when, done - total, total) for when, done, total in column] for column in found]
+        return found
+
     common, own = {}, {}
+    rules = began(log, [phase for phase in phases if phase.get("atOnce")])  # since when the rules of phase 1 stand
     for kind in plan["kinds"]:
         scopes = ([(subject, "catalog/all") for subject in plan["subjects"]] if kind in plan["goalKinds"]
                   else placed([phase for phase in phases if not phase.get("ownPace")], kind))
-        common[kind] = pace([series(log, *scope, kind) for scope in [*scopes, ("course", "course/all")]], now)
+        # A kind marked `sinceRules` was moved by a rule before: that says nothing about the work on it.
+        since = rules if plan["kinds"][kind].get("sinceRules") else 0
+        common[kind] = pace(columns(kind, [*scopes, ("course", "course/all")], since), now)
     for index, phase in enumerate(phases):
         if phase.get("ownPace"):  # what moved before the phase began was a side effect of other work
             since = began(log, phases[:index])
-            own[phase["id"]] = {kind: since and pace([[point for point in series(log, *scope, kind) if point[0] >= since]
-                                                      for scope in placed([phase], kind)], now) for kind in plan["kinds"]}
+            own[phase["id"]] = {kind: since and pace(columns(kind, placed([phase], kind), since), now)
+                                for kind in plan["kinds"]}
     return common, own
 
 
@@ -748,6 +804,7 @@ def forecast(log, plan, now):
         if queue is None or not phase.get("overlaps"):
             start = wave_end
             queue = defaultdict(lambda: {"early": 0.0, "late": 0.0})
+            ahead = defaultdict(int)  # the open work of each kind in this wave, in the order of the plan
         rates = own.get(phase["id"], common)
         tasks = []
         for task in phase["tasks"]:
@@ -768,9 +825,13 @@ def forecast(log, plan, now):
                 if apart:
                     row["notApplicable"] = apart
                 if row["open"] > 0 and rates[kind]:
-                    for name in queue[kind]:
-                        queue[kind][name] += row["open"] / rates[kind][name]
-                    row["days"] = dict(queue[kind])
+                    ahead[kind] += row["open"]
+                    if ahead[kind] > REACH * rates[kind]["items"]:  # the measurement does not carry that far
+                        row["beyond"] = {"measured": rates[kind]["items"], "ahead": ahead[kind]}
+                    else:
+                        for name in queue[kind]:
+                            queue[kind][name] += row["open"] / rates[kind][name]
+                        row["days"] = dict(queue[kind])
                 rows.append(row)
             waiting = [row for row in rows if row["open"] > 0]
             # A task that has nothing to count yet (its list is not on main) is open work, never a ticked one.
@@ -802,7 +863,8 @@ def report(plan, fetched, now=None):
     now = now or time.time()
     phases, rates = forecast(log, plan, now)
     return {"generated": now, "fetched": fetched, "commit": {k: log[-1][k] for k in ("sha", "time", "title")},
-            "commits": len(log), "historyStart": log[0]["time"], "kinds": plan["kinds"], "rates": rates, "phases": phases}
+            "commits": len(log), "historyStart": log[0]["time"], "kinds": plan["kinds"], "rates": rates, "phases": phases,
+            "reach": REACH}
 
 
 # Delivery
