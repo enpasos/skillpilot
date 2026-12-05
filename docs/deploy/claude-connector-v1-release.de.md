@@ -258,10 +258,12 @@ Product Owner, 28. November 2026). Üben Sie die folgende Reihenfolge:
 
 Löschen Sie als operatives Rollback weder Provider-Tabellen noch verwenden Sie `git reset --hard`.
 Dokumentieren Sie Zeitpunkte, ausführende Person, beobachtete Unterbrechung, Ergebnisse und Wiederherstellung
-im externen Nachweisspeicher. Das Gate zur Support-Bereitschaft bleibt blockiert,
-bis benannte Verantwortliche für Support, Betrieb und Sicherheit die
-Übung zu Postfach, Alarmierung, Eindämmung und Wiederherstellung aus diesem
-Runbook vollständig absolviert haben.
+im externen Nachweisspeicher. Das Gate `support-and-security-owner` verlangt
+die benannte verantwortliche Rolle (Product Owner), einen erfolgreichen
+Roundtrip über `support@skillpilot.com` und die akzeptierte
+Best-Effort-Erklärung; die Übungen zu Alarmierung, Widerruf und Eindämmung aus
+dem Support-Readiness-Runbook sind wie diese empfohlen (Product Owner,
+5. Dezember 2026).
 
 ## 9. Directory-Einreichung
 
@@ -277,7 +279,8 @@ Erst nachdem `node scripts/check_claude_connector_v1_release.mjs
 1. melden Sie sich in dem Claude-Konto an, dem der Eintrag dauerhaft gehören soll. Einreichen
    kann jeder Bezahlplan: bei Pro, Max und Ultra vom eigenen Konto, bei Team und Enterprise als
    Owner, bei Enterprise auch als Mitglied mit der Directory-Berechtigung. Der Eintrag gehört der
-   Organisation, aus der eingereicht wird;
+   Organisation, aus der eingereicht wird. SkillPilot reicht mit dem eigenen bezahlten
+   Claude-Konto des Product Owners ein, finanziert von enpasos (Product Owner, 5. Dezember 2026);
 2. öffnen Sie das Entwicklerportal unter `https://claude.ai/directory/manage`, wählen Sie
    **Submit new** und dann **MCP connector** und halten Sie die für die Einreichung
    verantwortliche Person fest;

@@ -25,10 +25,10 @@
 
 | Field | Value |
 | --- | --- |
-| Accountable support owner | Dr. Matthias Unverzagt |
+| Accountable support owner | Product Owner |
 | Backup support owner | `NOT APPLICABLE`; no backup assigned |
-| Operations owner | Dr. Matthias Unverzagt |
-| Security owner | Dr. Matthias Unverzagt |
+| Operations owner | Product Owner |
+| Security owner | Product Owner |
 | Covered support hours | No fixed staffed window; best effort; no guaranteed SLA |
 | Approved internal response objectives | Best effort; on discovery of a security or privacy incident, pause promotion and contain the connector as necessary as soon as practicable |
 | Best-effort monitoring boundary | Product Owner accepted on 2026-09-03: no host-side per-operation email monitor and no real-time detection or SLA claim; the production deployment must not include a related SMTP credential |
@@ -281,18 +281,18 @@ restricted procedure.
 
 | Scenario | Responder | Outcome | Evidence reference |
 | --- | --- | --- | --- |
-| Primary responder end-to-end triage | Dr. Matthias Unverzagt | `pending` | `UNASSIGNED - BLOCKING` |
-| Single-owner contingency rehearsal | Dr. Matthias Unverzagt | `pending` | `UNASSIGNED - BLOCKING` |
+| Primary responder end-to-end triage | Product Owner | `pending` | `UNASSIGNED - BLOCKING` |
+| Single-owner contingency rehearsal | Product Owner | `pending` | `UNASSIGNED - BLOCKING` |
 
 ## Sign-Off
 
-| Role | Name | Decision | Canonical UTC timestamp | Evidence reference |
+| Role | Held by | Decision | Canonical UTC timestamp | Evidence reference |
 | --- | --- | --- | --- | --- |
-| Support owner | Dr. Matthias Unverzagt | `pending` | `UNASSIGNED - BLOCKING` | `UNASSIGNED - BLOCKING` |
+| Support owner | Product Owner | `pending` | `UNASSIGNED - BLOCKING` | `UNASSIGNED - BLOCKING` |
 | Assigned backup support owner | `NOT APPLICABLE` | `not_applicable` | `NOT APPLICABLE` | `NOT APPLICABLE` |
-| Operations owner | Dr. Matthias Unverzagt | `pending` | `UNASSIGNED - BLOCKING` | `UNASSIGNED - BLOCKING` |
-| Security owner | Dr. Matthias Unverzagt | `pending` | `UNASSIGNED - BLOCKING` | `UNASSIGNED - BLOCKING` |
-| Product Owner | Dr. Matthias Unverzagt | `pending` | `UNASSIGNED - BLOCKING` | `UNASSIGNED - BLOCKING` |
+| Operations owner | Product Owner | `pending` | `UNASSIGNED - BLOCKING` | `UNASSIGNED - BLOCKING` |
+| Security owner | Product Owner | `pending` | `UNASSIGNED - BLOCKING` | `UNASSIGNED - BLOCKING` |
+| Product Owner | Product Owner | `pending` | `UNASSIGNED - BLOCKING` | `UNASSIGNED - BLOCKING` |
 
 ## Data-Minimization Check
 

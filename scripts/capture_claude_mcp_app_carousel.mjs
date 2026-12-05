@@ -129,8 +129,8 @@ try {
       toolName: "start_skillpilot_memory_practice",
       resource: memoryResource,
       pairedPrompt:
-        "Starte die normale SkillPilot-Karteikartenübung für mein aktives "
-        + "Lernkartenziel. Verwende keinen Verified Recall und ändere keine Meisterung.",
+        "Zeig mir bei der aktuellen Karteikarte die Antwort, damit ich mich "
+        + "selbst bewerten kann.",
       interaction: "learner selected Antwort zeigen inside the MCP App",
     }));
   } finally {
