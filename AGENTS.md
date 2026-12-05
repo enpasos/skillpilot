@@ -1797,7 +1797,7 @@ was submitted, deployed or published.
   remove the earlier plugin, install the new one and connect once, and the
   Cockpit guide says so and refuses a publication index of the earlier name.
   The source of 1.2.0 is on `main` since pull request #361 (4 December
-  2026), and the Marketplace export is pinned to it (source commit
+  2026), and the Marketplace export was pinned to it (source commit
   `086884aed1`, pull request #365). The same day the Product Owner asked
   Claude to carry out the Marketplace publication: after the cutover was
   observed, the Marketplace pull request #20 replaced
@@ -1843,7 +1843,9 @@ was submitted, deployed or published.
   the manifest field `privacyPolicyUrl`, because Anthropic's validator takes
   the listing icon from the plugin folder only at the first save in the
   developer portal. Name, endpoint, Skill and references are those of 1.2.0,
-  so the web test record carries over. 1.2.1 is prepared and not published;
+  so the web test record carries over. The source of 1.2.1 is on `main` since
+  pull request #385, and at his request of the same day the Marketplace export
+  is pinned to it (source commit `f458a3a46b`). 1.2.1 is not published;
   publishing, deploying and submitting stay his instructions. (2) The first
   carousel image shows the opening of upper-stage Mathematics; the Physics
   opening image spells "erklaeren". (3) Evidence for the four shared security

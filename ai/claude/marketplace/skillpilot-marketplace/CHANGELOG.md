@@ -5,7 +5,8 @@
 - The plugin carries the SkillPilot icon and names its privacy policy,
   <https://mcp-claude.skillpilot.com/privacy>, in its manifest.
 - Name, connector address and coaching rules are unchanged from 1.2.0; the
-  connection stays as it is.
+  connection stays as it is. Claude updates an installed 1.2.0 to this
+  version in the ordinary way.
 
 ## 1.2.0 - 2026-12-04
 

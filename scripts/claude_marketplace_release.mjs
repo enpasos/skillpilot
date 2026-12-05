@@ -47,10 +47,10 @@ const expectedExternalEvidence = [
   "uploaded-plugin-migration-and-marketplace-refresh",
 ];
 const expectedRepositoryName = "skillpilot-claude-marketplace";
-// Pin the Marketplace export to the exact committed 1.2.0 source.
-const canonicalSourceRevision = "086884aed1867b8005f0b9339f8ff5b789dcbdf0";
-const canonicalSourceTreeSha256 = "54ce5d6a348cd5d21a6b46c50c306bf37ff78058d32840368c3e2e4f94eecb8d";
-const pinnedTemplateVersion = "1.2.0";
+// Pin the Marketplace export to the exact committed 1.2.1 source.
+const canonicalSourceRevision = "f458a3a46b25a93199282b7c161089b424fe1ac5";
+const canonicalSourceTreeSha256 = "f9ff45e85891ef64df8566c0f9dac7598db813f0a922a68c16d13e5253987fce";
+const pinnedTemplateVersion = "1.2.1";
 const legacyInstructionVersions = new Set([
   "1.0.2", "1.0.3", "1.0.4", "1.1.0", "1.1.1", "1.1.2", "1.1.3", "1.1.4",
 ]);
@@ -1096,7 +1096,7 @@ export function validateClaudeMarketplaceWorkflow(
     'const { publicationFiles } = await import(pathToFileURL(resolve(canonicalRoot, "check-package.mjs")));',
     'const baseline = JSON.parse(readFileSync(resolve(canonicalRoot, "release/contract-baseline.json"), "utf8"));',
     `assert.equal(baseline.pluginVersion, "${lane.plugin.version}", "Pinned dossier version");`,
-    'assert.equal(baseline.archive.bytes, 51740, "Pinned dossier archive bytes");',
+    'assert.equal(baseline.archive.bytes, 144770, "Pinned dossier archive bytes");',
     `assert.equal(baseline.archive.sha256, "${lane.plugin.directInstallSha256}", "Pinned dossier archive digest");`,
     'assert.deepEqual([...publicationFiles].sort(), baseline.archive.entries.map(({ packagePath }) => packagePath).sort(), "Pinned dossier inventory");',
     'assert.ok(!stat.isSymbolicLink(), `Symlink forbidden: ${path}`);',
