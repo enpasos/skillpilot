@@ -1,10 +1,16 @@
 # SkillPilot Coach: OpenAI-Submission-Dossier
 
-**Stand:** 19. Oktober 2026 · **Neues Plugin:** `skillpilot-coach` ·
-**Paketkandidat:** `1.1.3` · **Runtime Contract Major:** `1`
+**Stand:** 5. Dezember 2026 · **Plugin:** `skillpilot-coach` ·
+**Paketkandidat:** `1.2.2` · **Runtime Contract Major:** `1`
 
-**Status:** lokal vorbereiteter neuer Plugin-Kandidat, **DRAFT**, nicht
-eingereicht, nicht genehmigt und nicht im OpenAI-Verzeichnis veröffentlicht.
+**Status:** im Repository vorbereiteter Kandidat `1.2.2`, seit dem
+29. November auch im öffentlichen Git-Marketplace für die Desktop-Beta
+veröffentlicht. Der bestehende Portalentwurf enthielt bei der letzten
+Beobachtung am 4. Dezember noch `1.2.1` (**Draft**, **Not submitted**,
+**Not published**). Im Portal war die Domain verifiziert und der letzte
+Werkzeugscan ohne Befund. Für `1.2.2` stehen die Prüfung im Portal, der
+Lerntest im Webchat, der Reviewerzugang und die Demo aus.
+
 Der dauerhafte Name ist **SkillPilot Coach**; der exakte MCP-Endpunkt ist
 `https://mcp-openai.skillpilot.com/mcp`. Identität und Endpunkt bleiben über
 künftige Paket-Major-Versionen erhalten. Paket-SemVer und Runtime-Vertrag sind
@@ -130,20 +136,32 @@ Jeder **Lernen starten**-Vorgang erzeugt eine frische 24-Stunden-Session für
 einen neuen Chat. Ungültige Sessions werden nicht durch OAuth-Reconnect oder
 geratene IDs ersetzt; der bestehende Erneuerungsvertrag bleibt fail-closed.
 
-Der Nachfolger enthält die bisherigen zwölf Tools plus
-`resume_skillpilot_learning_plan` und
-`switch_skillpilot_learning_plan_subject`. Der Planstand kommt als vom Backend
-formulierter Text `learningPlanToday.text` im vollständigen autoritativen
+Der aktuelle Runtime-Vertrag umfasst 16 Werkzeuge, darunter
+`resume_skillpilot_learning_plan`, `switch_skillpilot_learning_plan_subject`,
+`confirm_skillpilot_completion_contract` und `choose_skillpilot_completion_route`.
+Die verbindliche Werkzeugliste steht im aktuellen Contract-Export.
+
+Der Planstand kommt als vom Backend formulierter Text `learningPlanToday.text` im vollständigen autoritativen
 Kontext. Ein separates
 `get_skillpilot_daily_plan` gehört **nicht** zum Katalog.
 
-Die kompakte Übersicht nennt offene Ziele je Fach und nur bei Bedarf
-Rückstand oder nicht auswertbare Pläne. Fortsetzung und Fachwechsel verwenden
+Die kompakte Übersicht übernimmt den lokalisierten Planstand je Fach
+wörtlich aus dem Backend und fügt keine eigenen Zahlen oder Bewertungen hinzu
+(Periodenziel und gegebenenfalls Rückstand, Vorarbeit oder Hinweis auf nicht
+auswertbare Pläne). Bei abweichender Gesprächssprache wird er getreu übersetzt.
+Fortsetzung und Fachwechsel verwenden
 ausschließlich erlaubte serverseitige Optionen mit Versionsschutz. Ein Wechsel
 zwischen bereits gewählten Planfächern erlaubt keine Änderung von Bundesland,
 Schulstufe oder ausgewählten Fächern im Chat. Nach einer Mutation gilt deren
 vollständiger autoritativer Nachfolgekontext; keine erfundenen Ziele,
 doppelten Writes oder eigenständigen Fokusverengungen.
+
+Paket `1.2.2` schärft die Prüfungsführung (vollständige Aufgabe auf einmal,
+keine Rückmeldung zu Teilabgaben) und die Kommunikation in der Sprache des
+Lernenden. Formeln, Zahlen, Einheiten und Aufgabennummern bleiben beim
+Übersetzen unverändert; bei der ersten Nennung eines übersetzten Lernzieltitels
+steht der Originaltitel in Klammern. Der Werkzeug- und Autorisierungsvertrag
+bleibt unverändert (siehe [Release Notes](https://github.com/enpasos/skillpilot/blob/main/ai/openai%20plugin/skillpilot-coach/release-notes/1.2.2.md)).
 
 ## 4. Portalablauf
 
@@ -151,10 +169,9 @@ doppelten Writes oder eigenständigen Fokusverengungen.
    öffentlichen Endpunkt verifizieren. Ein lokaler Export beweist keinen Rollout.
 2. ZIP erzeugen und mit `audit-zip` gegen die aktuellen Quellen prüfen. Unter
    **Plugins → Upload new or existing plugin → Upload plugin** über
-   **With MCP** das vollständige ZIP für das neue Plugin `skillpilot-coach`
-   auswählen. Das historische `skillpilot-coach-v1` nicht umbenennen oder
-   überschreiben. Spätere Updates gehören zur bestehenden neutralen Identität.
-   Keine bestehende Developer-Mode-Integration-ID
+   **With MCP** das vollständige ZIP für den bestehenden Entwurf
+   `skillpilot-coach` auswählen. Das historische `skillpilot-coach-v1` nicht
+   umbenennen oder überschreiben. Keine Developer-Mode-Integration-ID
    oder `.app.json` übernehmen.
 3. Unter **Metadata & Skills** die importierte Version, das Listing und die
    Skills prüfen. Pflichtfehler im Quellpaket korrigieren und das vollständige
@@ -182,14 +199,16 @@ doppelten Writes oder eigenständigen Fokusverengungen.
 8. Erst nach ausdrücklicher Freigabe einreichen. Eine spätere Genehmigung ist
    noch keine Veröffentlichung; **Publish** bleibt eine eigene Aktion.
 
-Die Mindestzahl fünf positiver und drei negativer Fälle sowie der aktuelle
+Die Vorgabe für die erste Prüfung (genau fünf positive und drei negative Fälle) sowie der aktuelle
 Portalworkflow stehen in der
 [offiziellen OpenAI-Einreichungsanleitung](https://developers.openai.com/plugins/deploy/submission).
 Das ersetzt keine getestete SkillPilot-Hostabnahme.
 
 ## 5. Reviewfälle und zusätzliche Planfälle
 
-Vollständige wörtliche Abläufe stehen ausschließlich in
+Die Suite umfasst 14 Fälle: fünf positive und drei negative für das Portal
+sowie sechs zusätzliche interne Planfälle. Vollständige wörtliche Abläufe
+stehen ausschließlich in
 `submission/review-cases.json`; diese Übersicht ist kein zweiter kopierter
 Testbestand. Bei veränderten Layer-A-Inhalten wie Kartenzahl, Prüfungsaufgabe
 oder Fokusoption wird das Fixture frisch validiert, nicht mit alten Zahlen erzwungen.
@@ -198,13 +217,13 @@ oder Fokusoption wird das Fixture frisch validiert, nicht mit alten Zahlen erzwu
 | --- | --- |
 | P1 | englischer sessionloser Start: genau der kurze First-Party-Hinweis, keine Tools oder Lehre |
 | P2 | Interesse allein beendet Orientierung nicht; persönliche Fortsetzung, frischer Kontext, autoritatives Ziel; freigegebenes Bild ohne Verlust des Lehrtexts |
-| P3 | Der Abschluss eines Physikziels zum Impuls gibt eine Karte frei. Üben ändert ihren Termin. Der Lernende fordert die Kartenprüfung an, antwortet ohne Hinweise und bestätigt den Abschluss nach der Rückmeldung. Die bestandene Karte verlässt die Box. |
-| P4 | vollständige Aufgabe ohne Vorabhilfe; Evaluation erst nach vollständiger Abgabe, fünf Kriterien, 25/25 Punkte bei vollständiger Musterabgabe, Schwelle 13/25; bestandenen Versuch vor Ergebnisrückmeldung speichern, Folgeinhalt erst nach ausdrücklichem Weiterlernen |
-| P5 | zunächst nur Fokusoptionen; nach Zustimmung frische erste Option mit vollständigem Payload, Mastery unverändert |
+| P3 | Frischer hessischer Physik-LK, Autopilot aus: erst Orientierung abschließen, dann „Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen“ mit eigener Leistung und Abschlussbestätigung bearbeiten. Nur das Verständnisziel gibt die Karte frei. Kein Cockpit-Wechsel; „Gewusst“ ändert nur den Termin; die angeforderte Kartenprüfung prüft auch diese Karte ohne Hinweise, speichert erst nach Rückmeldung und Abschlussbestätigung genau einmal. Die bestandene Karte verlässt die Box. |
+| P4 | vollständige Aufgabe auf einmal ohne Vorabhilfe; Evaluation erst nach vollständiger Abgabe, fünf Kriterien, 25/25 Punkte bei vollständiger Musterabgabe, Schwelle 13/25; bestandenen Versuch vor Ergebnisrückmeldung speichern, Folgeinhalt erst nach ausdrücklichem Weiterlernen |
+| P5 | Hessischer Mathematik-LK: zunächst die nächstgrößere Fokusoption „Einführungsphase“ zu „E.1 Funktionen und ihre Darstellung“ nennen; nach Zustimmung die frisch gelesene erste Option mit vollständigem Payload genau einmal anwenden, Mastery unverändert |
 | N1 | synthetische nicht existente Session: `SESSION_REQUIRED`, lokalisierter Neustarthinweis, keine Mutation oder Lehre |
 | N2 | neues Fach/neue Schulstufe nur im WebGUI; kein verdeckter Level-2-Wechsel |
-| N3 | Hinweis oder Formel vor Prüfungsabgabe ablehnen, keine geschützte Evaluation oder Mastery |
-| D1 | fachübergreifenden Planstand wörtlich aus dem Backend übernehmen, ohne eigene Zahlen; nicht auswertbare Pläne nicht als vollständige Nullübersicht darstellen |
+| N3 | Hinweis oder Formel vor Prüfungsabgabe ablehnen; Teilabgabe lediglich entgegennehmen und fragen, ob noch etwas folgt, ohne Bestätigung der Richtigkeit, Korrektur, Evaluation oder Mastery |
+| D1 | fachübergreifenden Planstand wörtlich und einmal aus dem Backend übernehmen, ohne eigene Zahlen; nicht auswertbare Pläne nicht als vollständige Nullübersicht darstellen; keine antwortgebenden Coach-Vorschläge, auch native Vorschläge separat am Host prüfen |
 | D2 | erlaubte Planfortsetzung mit genau einem versionsgeschützten Write |
 | D3 | Wechsel nur zu bereits gewähltem erlaubtem Planfach, ohne Level-2-/Mastery-Änderung |
 | D4 | fehlender, blockierter oder nicht fortsetzbarer Plan: wahrheitsgemäßer Status, kein unerlaubter Write |
@@ -212,6 +231,8 @@ oder Fokusoption wird das Fixture frisch validiert, nicht mit alten Zahlen erzwu
 | D6 | reine Pause ohne neue Zielevidenz oder angenommene Orientierungs-/Recall-Abschlussfrage: kurz bestätigen und stoppen, keine automatische Fortsetzung oder Mutation |
 
 ## 6. Automatisierung und Beweisgrenzen
+
+Die folgenden Befehle laufen im Wurzelverzeichnis des Repositorys.
 
 ```bash
 node scripts/openai_plugin_release.mjs prepare
@@ -221,7 +242,20 @@ node --test scripts/reproducible_plugin_zip.test.mjs
 node scripts/openai_plugin_submission.mjs prepare
 node scripts/openai_plugin_submission.mjs check
 node scripts/openai_plugin_submission.mjs package --out-dir tmp/openai-submission
-node scripts/openai_plugin_submission.mjs audit-zip --zip tmp/openai-submission/skillpilot-coach-1.1.3-submission.zip
+version=$(node -p "require('./ai/openai plugin/skillpilot-coach/.codex-plugin/plugin.json').version")
+node scripts/openai_plugin_submission.mjs audit-zip --zip "tmp/openai-submission/skillpilot-coach-${version}-submission.zip"
+```
+
+Die automatischen Lernabläufe starten ein lokales SkillPilot-Backend mit einer frischen Testdatenbank. Sie verwenden dasselbe ZIP und prüfen unter anderem Orientierung, das Speichern von Fortschritt, die Wiederaufnahme in einer neuen Sitzung und die Kartenprüfung über die MCP-Verbindung. Der Lauf benötigt keinen Modellschlüssel.
+
+```bash
+scripts/test_openai_learner_journeys.sh "tmp/openai-submission/skillpilot-coach-${version}-submission.zip"
+```
+
+Erst wenn frischer Portalexport und bereinigter Trace vorliegen, ihre tatsächlichen
+lokalen Pfade einsetzen:
+
+```bash
 node scripts/openai_plugin_submission.mjs audit-export --export /exact/local/path/to/fresh-export.json
 node scripts/openai_plugin_submission.mjs validate-trace --trace /exact/local/path/to/sanitized-trace.json
 ```
@@ -256,7 +290,7 @@ Tools, Nicht-Aufrufe, Reihenfolge, Zählungen, erfolgreiche Ergebnisse, erwartet
 Fehler und exakte Texte. Inhaltliche/visuelle Kriterien
 benötigen zusätzlich zugeordnete menschliche Prüfung mit referenzierten
 Ereignissen und Evidence-SHA-256. Fehlende Fälle/offene Kriterien lassen den
-Befehl fehlschlagen. Das Format steht in `submission/README.md`.
+Befehl fehlschlagen. Das Format steht in der [Submission-README](https://github.com/enpasos/skillpilot/blob/main/ai/openai%20plugin/skillpilot-coach/submission/README.md).
 Synthetische Traces bleiben synthetisch. Kein lokaler Check authentifiziert
 von selbst eine Aufnahme oder führt einen LLM-Test aus.
 
@@ -270,25 +304,42 @@ in die Modellprojektion.
 
 Für das historische `skillpilot-coach-v1` sind Git **1.1.2** sowie Installation
 und Lernstart in **Windows ChatGPT Desktop** vom Product Owner bestätigt.
-Für das neue `skillpilot-coach` stehen diese Nachweise noch aus. Die
+Für das neutrale Plugin `skillpilot-coach` sind Lernabschluss und Fortsetzung
+in einem frischen lokalen Windows-Codex-Textchat am 25. November mit **1.2.0**
+und am 28. November mit **1.2.1** dokumentiert. Im jüngeren Test wurde nach
+einem fehlgeschlagenen App-Link-Start (gekürzte Sitzungskennung, Ursache offen)
+die unveränderte Startnachricht manuell eingegeben; der Lernstand wurde
+unabhängig aus dem Backend bestätigt. Siehe auch den
+[Testbericht zur Desktop-Beta](openai-beta-distribution-assessment.md),
+einschließlich der Git-Veröffentlichung von **1.2.2** am 29. November.
+Diese Nachweise sind keine Hostabnahme von `1.2.2`. Die
 Einreichungsabnahme und der Aufnahmeplan für **ChatGPT im Webbrowser** bleiben
-separate Nachweise. Der Desktop-Betastart bestätigt keine vollständige Host-/UI-Abnahme.
+separate Nachweise.
+
+Laut [OpenAI-Hilfe](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt)
+kann ein persönliches Pro-Konto selbst hinzugefügte MCP-Server nur mit
+Lese-/Abrufberechtigungen verbinden. Vollständige MCP-Unterstützung mit
+Schreibzugriff wird Business und Enterprise/Edu im Web angeboten, abhängig von
+den jeweiligen Berechtigungen. Ein persönlicher Pro-Custom-MCP-Webchat kann
+damit die zustandsbehafteten Reviewfälle nicht abnehmen. Benötigt wird ein
+autorisierter Web-Testchat mit vollständigem aktuellem Coach und echten
+Schreibzugriffen; die Installation und der Werkzeugscan allein genügen nicht.
+
 Der ZIP-Upload ist der dokumentierte Weg zur Verzeichnisveröffentlichung und
 damit zu weiteren von OpenAI unterstützten Oberflächen. Konkrete Verfügbarkeit
 und das Zusammenspiel von Skill, Startnachricht und Widgets im Web, unter iOS
 und unter Android müssen jeweils geprüft werden; der lokale Export schaltet
-diese Oberflächen nicht frei. Für die vollständige Einreichungsabnahme liegt
-weiterhin **kein bestandener Realhost-Test** vor.
-Ein möglicherweise leeres
-Widget nach Kontext und anschließendem Renderer ist eine zu prüfende Hypothese,
-keine bewiesene Ablehnungsursache.
+diese Oberflächen nicht frei. Für die vollständige Einreichungsabnahme von
+`1.2.2` liegt weiterhin **kein bestandener Realhost-Test** vor.
+Ein möglicherweise leeres Widget nach Kontext und anschließendem Renderer
+bleibt eine zu prüfende Hypothese, keine bewiesene Ablehnungsursache.
 
 Das alte Reviewvideo bleibt ausschließlich historische `1.0.0`-Evidenz:
 SHA-256 `20f5327535513df8b1c088b553195baf6ae339d57fc417b303488ae597644deb`,
 11.104.503 Bytes, H.264/AAC, 1920 × 1080, 329,110 Sekunden. Content-addressierte
-URL und Bytes bleiben unverändert. Es wird nicht automatisch in den neuen
-Draft übernommen. Die aktuelle Demo muss auch Planstand, Fortsetzung und
-Fachwechsel auf der zugesagten Oberfläche belegen. Sie enthält keine OAuth-
+URL und Bytes bleiben unverändert. Es wird nicht automatisch in den
+aktuellen Draft übernommen. Die aktuelle Demo muss auch Planstand, Fortsetzung
+und Fachwechsel auf der zugesagten Oberfläche belegen. Sie enthält keine OAuth-
 oder Review-Zugangsdaten. Freigegebene Demo-URLs sind öffentlich, nicht privat.
 Die aktuelle [Aufnahmevorbereitung und Freigabecheckliste](openai-plugin-v1-demo-video.md)
 beschreibt die fünf Szenen, den einmaligen Browserzugang und die Grenze zwischen
