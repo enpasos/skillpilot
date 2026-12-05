@@ -82,12 +82,14 @@ const marketplaceTemplate = JSON.parse(
 );
 const publishedMarketplaceLane = loadHistorical110MarketplaceLane();
 const currentMarketplaceLane = loadClaudeMarketplaceLane(repositoryRoot);
-// The Marketplace export is pinned to the 1.2.1 source: the pinned lane and dossier are
-// the current ones. The published 1.2.0 is retained in history, and so is the last export
-// under the earlier name, the published 1.1.16.
-const pinnedMarketplaceLane = currentMarketplaceLane;
+// The Marketplace export stays pinned to the published 1.2.1 source while the 1.2.2
+// successor is only prepared; the pinned lane and dossier are retained in history. The
+// published 1.2.0 is retained there too, and so is the last export under the earlier name,
+// the published 1.1.16.
+const pinnedMarketplaceLane = JSON.parse(readFileSync(resolve(canonicalPluginRoot,
+  "release/history/1.2.1/marketplace-publication.json"), "utf8"));
 const pinnedBaseline = JSON.parse(readFileSync(resolve(canonicalPluginRoot,
-  "release/contract-baseline.json"), "utf8"));
+  "release/history/1.2.1/contract-baseline.json"), "utf8"));
 const previousMarketplaceLane = JSON.parse(readFileSync(resolve(canonicalPluginRoot,
   "release/history/1.2.0/marketplace-publication.json"), "utf8"));
 const previousBaseline = JSON.parse(readFileSync(resolve(canonicalPluginRoot,
@@ -438,7 +440,7 @@ test("marketplace manifest keeps one stable plugin identity and one version auth
   );
 });
 
-test("the 1.2.1 export carries the current name and display name like the published 1.2.0, and the earlier entry fits only 1.1.16", () => {
+test("the 1.2.1 export and the 1.2.2 candidate carry the current name and display name like the published 1.2.0, and the earlier entry fits only 1.1.16", () => {
   const lane = loadClaudeMarketplaceLane(repositoryRoot);
   assert.equal(pluginManifest.name, "skillpilot-coach");
   validateClaudeMarketplaceManifest(marketplaceTemplate, lane, pluginManifest);
@@ -454,7 +456,7 @@ test("the 1.2.1 export carries the current name and display name like the publis
     version: previousBaseline.pluginVersion,
   });
 
-  // The entry of the earlier name is refused for 1.2.1 and stays the valid one for 1.1.16.
+  // The entry of the earlier name is refused for 1.2.2 and stays the valid one for 1.1.16.
   const earlierEntry = structuredClone(marketplaceTemplate);
   Object.assign(earlierEntry.plugins[0], {
     name: "skillpilot-coach-v1",
@@ -482,7 +484,7 @@ test("the 1.2.1 export carries the current name and display name like the publis
     /marketplace plugin displayName mismatch/u,
   );
 
-  // A version decides its name: a 1.2.1 lane cannot keep the earlier one, nor an earlier
+  // A version decides its name: a 1.2.2 lane cannot keep the earlier one, nor an earlier
   // version take the new one.
   const earlierName = structuredClone(lane);
   earlierName.plugin.name = "skillpilot-coach-v1";
@@ -1008,35 +1010,51 @@ test("published verification is pinned to the configured repository", () => {
   );
 });
 
-test("published 1.2.1 reproduces the verified repository tree with the icon and awaits real-account acceptance", () => {
+test("prepared 1.2.2 leaves the published 1.2.1 export in place with publication and account evidence pending", () => {
   const result = checkClaudeMarketplace({ repositoryRoot });
   assert.equal(result.pluginName, "skillpilot-coach");
   assert.equal(result.version, "1.2.1");
-  assert.equal(result.pendingCandidateVersion, undefined);
-  assert.equal(typeof result.outputRoot, "string");
+  assert.equal(result.pendingCandidateVersion, "1.2.2");
+  assert.equal(result.outputRoot, null);
   assert.equal(result.files.length, 13);
   assert.equal(result.files.includes("plugins/skillpilot-coach/.claude-plugin/icon.png"), true);
   assert.equal(result.files.some((path) => path.includes("skillpilot-coach-v1")), false);
-  assert.equal(result.directInstallSha256, pinnedBaseline.archive.sha256);
   assert.equal(result.treeSha256, "7079b040090d195b712382ea7b719155d38434fd60aebff9eec66e546d9f63a4");
-  assert.equal(pinnedBaseline.pluginIdentity, "skillpilot-coach");
-  assert.equal(pinnedBaseline.pluginVersion, "1.2.1");
-  assert.equal(pinnedBaseline.archive.bytes, 144770);
   assert.equal(currentMarketplaceLane.plugin.name, "skillpilot-coach");
   assert.equal(currentMarketplaceLane.plugin.source, "./plugins/skillpilot-coach");
-  assert.equal(currentMarketplaceLane.plugin.version, "1.2.1");
+  assert.equal(currentMarketplaceLane.plugin.version, "1.2.2");
   assert.deepEqual(currentMarketplaceLane.source.publicationFiles,
+    pinnedMarketplaceLane.source.publicationFiles);
+  assert.equal(currentMarketplaceLane.activation.state, "prepared_not_published");
+  assert.equal(currentMarketplaceLane.activation.firstPartyGuideDecision.status, "pending");
+  assert.equal(currentMarketplaceLane.activation.marketplaceUiSwitchAllowed, false);
+  assert.ok(currentMarketplaceLane.activation.evidence.every(({ status }) => status === "pending"));
+});
+
+test("published 1.2.1 retains its archive, repository revision and pending real-account checks", () => {
+  validateClaudeMarketplaceLane(pinnedMarketplaceLane);
+  const digest = "f98e76f6e195b5222711a27016e5a211aec543ff2a5f2755bfe5ddacad55142b";
+  const bytes = readFileSync(resolve(repositoryRoot,
+    `backend/src/main/resources/claude-plugin-publication/skillpilot-coach/1.2.1/sha256-${digest}/skillpilot-coach-1.2.1.plugin`));
+  assert.equal(createHash("sha256").update(bytes).digest("hex"), digest);
+  assert.equal(bytes.length, 144770);
+  assert.equal(pinnedBaseline.pluginIdentity, "skillpilot-coach");
+  assert.equal(pinnedBaseline.pluginVersion, "1.2.1");
+  assert.equal(pinnedBaseline.archive.sha256, digest);
+  assert.equal(pinnedBaseline.archive.bytes, 144770);
+  assert.equal(pinnedMarketplaceLane.plugin.directInstallSha256, digest);
+  assert.deepEqual(pinnedMarketplaceLane.source.publicationFiles,
     [".claude-plugin/icon.png", ...previousMarketplaceLane.source.publicationFiles]);
-  const { activation } = currentMarketplaceLane;
+  const { activation } = pinnedMarketplaceLane;
   assert.equal(activation.state, "published_pending_acceptance");
   assert.equal(activation.firstPartyGuideDecision.status, "pending");
   assert.equal(activation.marketplaceUiSwitchAllowed, false);
   const [repositoryEvidence, ...accountEvidence] = activation.evidence;
   assert.equal(repositoryEvidence.status, "pass");
   assert.equal(repositoryEvidence.revision, "4c12e53dd65bf6c638803d1c10e0dd13d10f99b5");
-  assert.equal(repositoryEvidence.treeSha256, result.treeSha256);
-  assert.equal(repositoryEvidence.candidateVersion, result.version);
-  assert.equal(repositoryEvidence.candidateSha256, result.directInstallSha256);
+  assert.equal(repositoryEvidence.treeSha256, "7079b040090d195b712382ea7b719155d38434fd60aebff9eec66e546d9f63a4");
+  assert.equal(repositoryEvidence.candidateVersion, "1.2.1");
+  assert.equal(repositoryEvidence.candidateSha256, digest);
   assert.equal(repositoryEvidence.verifiedAt, "2026-12-05T15:09:09.437Z");
   assert.ok(accountEvidence.every(({ status }) => status === "pending"));
 });
@@ -1156,12 +1174,12 @@ test("published 1.1.14 retains its archive, repository revision and pending real
 test("an unpinned future candidate cannot use the published workflow export", () => {
   withOutput(({ root, outputRoot }) => {
     const futureLane = withoutPublicationEvidence(currentMarketplaceLane);
-    futureLane.plugin.version = "1.2.2";
+    futureLane.plugin.version = "1.2.3";
     const lanePath = resolve(root, "ai/claude/plugin/skillpilot-coach-v1/release/marketplace-publication.json");
     mkdirSync(dirname(lanePath), { recursive: true });
     writeFileSync(lanePath, JSON.stringify(futureLane));
     assert.throws(() => prepareCurrentMarketplace({ repositoryRoot: root, outputRoot }),
-      /export version 1\.2\.2 does not match pinned template version 1\.2\.1/u);
+      /export version 1\.2\.3 does not match pinned template version 1\.2\.1/u);
   });
 });
 
@@ -1231,10 +1249,10 @@ test("source CI always checks the marketplace and exports only an eligible candi
     assert.match(exportStep, new RegExp("node scripts/claude_marketplace_release\\.mjs " + action, "u"));
   }
 
-  // The pinned 1.2.1 is the candidate, so its export is reproduced.
+  // The prepared 1.2.2 candidate is not exported while 1.2.1 stays the pinned export.
   const current = runSourceWorkflowGate(checkStep);
   assert.equal(current.status, 0, current.stderr);
-  assert.equal(current.output, "export_ready=true\n");
+  assert.equal(current.output, "export_ready=false\n");
 
   const pending = runSourceWorkflowGate(checkStep,
     "{ version: '1.1.16', pendingCandidateVersion: loadClaudeMarketplaceLane().plugin.version, outputRoot: null }"); // a later candidate over an earlier pin

@@ -7,7 +7,9 @@ Marketplace-Mechanismus selbst verändert diesen Kandidaten nicht. Es handelt si
 einen von Anthropic kuratierten oder von Anthropic verifizierten Eintrag. Version 1.2.0 wurde am
 4. Dezember 2026 im öffentlichen persönlichen Marketplace veröffentlicht, unter dem neuen Namen
 des Plugins. Version 1.2.1, die das Icon des Plugins ergänzt, ist dort seit dem 5. Dezember 2026
-veröffentlicht; eingereicht ist sie nicht (nächster Abschnitt). Die Installation mit Claude Code
+veröffentlicht; eingereicht ist sie nicht. Version 1.2.2, deren README und Einrichtungsanleitung die
+öffentlichen Texte des Eintrags sind, ist vorbereitet und nicht veröffentlicht (nächster Abschnitt).
+Die Installation mit Claude Code
 aus der öffentlichen Quelle und die manuelle Aktualisierung von 1.2.0 sind geprüft, und dort wurde
 beobachtet, was eine Installation des früheren Plugins nach der Aktualisierung des Marketplace
 zeigt. Die Abschnitte zu den Versionen 1.1.14 bis 1.1.16 stehen bisher nur in der
@@ -15,6 +17,50 @@ zeigt. Die Abschnitte zu den Versionen 1.1.14 bis 1.1.16 stehen bisher nur in de
 Die vollständige Abnahme im echten Client steht weiterhin aus; die Repository-Veröffentlichung belegt weder
 eine Installation noch eine Synchronisierung in jedem Konto.
 Früher veröffentlichte Pakete und deren Nachweise bleiben unveränderliche Historie.
+
+## 1.2.2 öffentliche Texte des Eintrags
+
+Am 5. Dezember 2026 wurde die lokale Vorbereitung der Version 1.2.2 angefordert: Die mitgelieferten
+Dateien `README.md` und `SETUP.md` werden die öffentlichen Texte für Lernende und für Anthropics
+Prüfer, bevor das Plugin eingereicht wird. Bis 1.2.1 enthielten beide Dateien auch internen
+Release-Stand, etwa Hinweise zu Kandidat, Gates und Nachweisen, mit dem Lernende nichts anfangen
+können und den ein Eintrag nicht zeigen soll. Version 1.2.2 ist vorbereitet und nicht
+veröffentlicht: Der Marketplace, der Website-Download und jede Installation tragen weiter 1.2.1.
+Eingereicht wurde nichts.
+
+Version 1.2.2 ändert die beiden Texte und in `plugin.json` die Version und den Namen des
+Herausgebers, sonst nichts. Der Product Owner hat am selben Tag entschieden, dass das Manifest und
+die Texte den Herausgeber einfach „enpasos“ nennen; der vollständige rechtliche Name steht nur auf
+den Rechtsseiten. Die README
+sagt, was der Coach tut, für wen er ist (erwachsene Lernende mit einem SkillPilot-Lernstand), was
+er braucht (einen bezahlten Claude-Tarif mit Plugins und Konnektoren, den Konnektor
+`https://mcp-claude.skillpilot.com/mcp` und eine auf skillpilot.com gestartete Lernsitzung), wie
+man mit der Schaltfläche **Lernen mit Claude starten** (**Start learning with Claude**) beginnt, wo
+die Grenze des Datenschutzes liegt, mit dem Datenschutzhinweis, was Lernende tun, die noch
+SkillPilot Coach v1 haben, und nennt die Links zu Support, Nutzungsbedingungen und Quelltext sowie
+die Lizenz mit dem Namen des Herausgebers. `SETUP.md` beschreibt die Schritte der lernenden Person. Jede Aussage wurde am Skill, am
+Quelltext des Konnektors und am Quelltext des Cockpits geprüft. Die Paketprüfung verlangt diese
+Teile jetzt und weist internen Release-Stand in beiden Texten zurück. Icon, Skill, Referenzen und
+Konnektor-Deklaration sind bytegleich mit 1.2.1; ein installiertes 1.2.1 behält also seine
+Verbindung, und der Nachweis des automatisierten Coach-Tests über die Weboberfläche vom
+4. Dezember 2026 gilt weiter.
+
+Die acht installierbaren Dateien ergeben ein Archiv mit 129.874 Bytes und SHA-256
+`ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071`; zwei unabhängige Builds
+waren bytegleich. Der Kandidaten-Digest des Plugins ist
+`5ce0850fadaba43ea54254001848cb4d7bef90c0cb7c3fde64855ea74f8789ca` über der Basisrevision
+`0abc490d82f35ec1ceaeffcf5d78c2a954503850`. Der strikte Validator aus Claude Code 2.1.332 lässt
+das Paket ohne Befund bestehen; sein einziger Rat ist weiterhin die Installationszeile für Claude
+Code, die die README nicht aufnimmt. Das Dossier 1.2.1 liegt unverändert unter
+`release/history/1.2.1/`, und sein Archiv mit 144.770 Bytes wurde unverändert in die aufbewahrte
+Download-Historie aufgenommen. Solange die Produktion noch 1.2.1 ausliefert, prüft die stündliche
+öffentliche Prüfung diesen Build gegen sein archiviertes Dossier.
+
+Der Marketplace-Export bleibt auf das veröffentlichte 1.2.1 festgelegt, bis der Quellstand von
+1.2.2 auf `main` ist: `node scripts/claude_marketplace_release.mjs check` meldet den Export 1.2.1
+und `MARKETPLACE_EXPORT_PENDING version=1.2.2`. Die Paketprüfungen von 1.2.2 sind noch nicht
+erfasst. Das Festlegen von 1.2.2, seine Veröffentlichung im Marketplace und das Ausrollen des
+Website-Downloads brauchen jeweils eine Anweisung des Product Owners.
 
 ## 1.2.1 Listing-Icon und Datenschutz-URL
 

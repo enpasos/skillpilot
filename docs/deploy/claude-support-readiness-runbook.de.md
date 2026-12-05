@@ -37,15 +37,27 @@ den SHA-256 jedes finalen Nachweispakets.
 | Zuständigkeit | Aktueller Wert | Anforderung an die Bereitschaft |
 | --- | --- | --- |
 | Öffentliche Annahmestelle | `support@skillpilot.com` | Postfach-Roundtrip, Zugriff durch die hauptverantwortliche Person und jede benannte Vertretung sowie die aktuelle Kontosicherheits- bzw. ausdrücklich akzeptierte Restrisiko-Entscheidung müssen im zugriffsbeschränkten Speicher nachgewiesen sein. |
-| Hauptverantwortlicher Support Owner | Dr. Matthias Unverzagt (zugleich Product Owner) | Verantwortet Meldungsannahme und Vorfallsausrufung. |
+| Hauptverantwortlicher Support Owner | Product Owner (zugleich Operations und Security Owner) | Verantwortet Meldungsannahme und Vorfallsausrufung. |
 | Stellvertretender Support Owner | Keine; Product Owner hat das Einzelverantwortlichen-Risiko akzeptiert | Aktive öffentliche Bewerbung während einer unbeaufsichtigten Abwesenheit pausieren; das Repository und bestehende Installationen müssen nicht allein wegen Abwesenheit des Owners deaktiviert werden. |
-| Operations Owner | Dr. Matthias Unverzagt | Autorisiert zur Durchführung von Connector-Eindämmung und Wiederherstellung. |
-| Security Owner | Dr. Matthias Unverzagt | Verantwortet Vorfälle zu Zugangsdaten, Tokens und Lernendensitzungen. |
+| Operations Owner | Product Owner | Autorisiert zur Durchführung von Connector-Eindämmung und Wiederherstellung. |
+| Security Owner | Product Owner | Verantwortet Vorfälle zu Zugangsdaten, Tokens und Lernendensitzungen. |
 | Abgedeckte Supportzeiten | Kein fest besetztes Zeitfenster; Best Effort; kein garantiertes SLA | Aktive öffentliche Bewerbung pausiert während einer unbeaufsichtigten Abwesenheit. |
 | Interne Reaktionsziele | Best Effort; keine garantierte Reaktionszeit | Bei Feststellung eines Sicherheits- oder Datenschutzvorfalls Bewerbung pausieren und den Connector so bald wie praktisch möglich im erforderlichen Umfang eindämmen. |
 | Workflow-Alarmroute | Private GitHub-Benachrichtigungsroute des verantwortlichen Owners | Die private Zustelladresse verbleibt ausschließlich im zugriffsbeschränkten Nachweis; Zustellung und Quittierung erfordern weiterhin eine Übung (Drill). |
 | Erkennung bei authentifizierten Tools | `BEST-EFFORT REACTIVE BETA - ACCEPTED` | Es gibt keinen hostseitigen E-Mail-Monitor pro Einzeloperation und keinen Anspruch auf Echtzeiterkennung oder SLA. Signale sind der nach Best Effort geplante öffentliche synthetische Check, die konfigurierte GitHub-Benachrichtigungsroute bei Workflow-Fehlern, Supportmeldungen sowie die gezielte Einsichtnahme in das providergebundene Operationsfehler-Protokoll. |
-| Zugriffsbeschränktes Widerrufsverfahren | `SP-CLAUDE-V1-IR-001` Version `1.0.0` (`draft`; isolierte Probe und Freigabe blockieren weiterhin) | Operations und Security Owner ist Dr. Matthias Unverzagt. Der geprüfte One-Shot-Quellcode und die zugehörigen Tests liegen unter [`scripts/claude_v1_revoke.py`](https://github.com/enpasos/skillpilot/blob/main/scripts/claude_v1_revoke.py) und [`scripts/test_claude_v1_revoke.py`](https://github.com/enpasos/skillpilot/blob/main/scripts/test_claude_v1_revoke.py). Vorfallsspezifische Befehle, Zugriffsdetails und Nachweise ausschließlich im freigegebenen zugriffsbeschränkten Nachweisspeicher aufbewahren; niemals Geheimnisse oder Live-Werte committen. |
+| Zugriffsbeschränktes Widerrufsverfahren | `SP-CLAUDE-V1-IR-001` Version `1.0.0` (`draft`; isolierte Probe und Freigabe blockieren weiterhin) | Operations und Security Owner ist der Product Owner. Der geprüfte One-Shot-Quellcode und die zugehörigen Tests liegen unter [`scripts/claude_v1_revoke.py`](https://github.com/enpasos/skillpilot/blob/main/scripts/claude_v1_revoke.py) und [`scripts/test_claude_v1_revoke.py`](https://github.com/enpasos/skillpilot/blob/main/scripts/test_claude_v1_revoke.py). Vorfallsspezifische Befehle, Zugriffsdetails und Nachweise ausschließlich im freigegebenen zugriffsbeschränkten Nachweisspeicher aufbewahren; niemals Geheimnisse oder Live-Werte committen. |
+
+Für die Einreichung im Directory hat der Product Owner am 5. Dezember 2026
+entschieden: Er ist Support, Operations und Security Owner, ohne Vertretung,
+nach Best Effort ohne SLA. Das Connector-Gate `support-and-security-owner`
+verlangt die benannte verantwortliche Rolle (Product Owner), einen
+erfolgreichen Roundtrip über `support@skillpilot.com` und die akzeptierte
+Best-Effort-Erklärung. Die Übung zur Workflow-Alarmierung, die Probe von
+`SP-CLAUDE-V1-IR-001` und die Eindämmungsprobe dieses Runbooks sind empfohlen
+und blockieren keine Einreichung im Directory, wie die Rollback-Übung des
+Connectors seit dem 28. November 2026. Die Mindestkriterien am Ende dieses
+Runbooks gelten weiter für den Support-Readiness-Blocker des persönlichen
+Marketplace.
 
 Die unterstützte Produktgrenze entspricht der Dokumentation im
 [Claude-Connector-Benutzerhandbuch](claude-connector-v1-user-guide.md) und im
@@ -63,11 +75,11 @@ die nicht authentifizierte MCP-Challenge.
 
 Während eines Backend-Rollouts akzeptiert die Publikationsprüfung die exakte unveränderliche
 eingecheckte Veröffentlichung, den ausdrücklich ausgewählten bereits veröffentlichten Build
-**1.2.0** oder die aktuell lokal mit dem deterministischen Build-Generator des Backends
+**1.2.1** oder die aktuell lokal mit dem deterministischen Build-Generator des Backends
 reproduzierte Veröffentlichung. Der historische Build wird gegen sein
 unveränderliches archiviertes Dossier, die protokollierte Publikationsbindung und das aufbewahrte Archiv verifiziert;
 sein erwarteter Index wird aus lokalen Release-Metadaten rekonstruiert. Die Vorbereitung von
-**1.2.1** setzt daher nicht voraus, dass dieser Nachfolger bereits ausgerollt ist.
+**1.2.2** setzt daher nicht voraus, dass dieser Nachfolger bereits ausgerollt ist.
 Die Connector-Prüfungen gehen an den Host, den das ausgelieferte Plugin nennt: an den früheren Host
 bei einer Version unter 1.2.0, an den einen Endpunkt ab 1.2.0. Eine Website und ein Connector
 unterschiedlicher Stände bestehen deshalb nie gemeinsam.

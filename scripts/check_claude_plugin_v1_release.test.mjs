@@ -33,10 +33,10 @@ test("checked-in public plugin lane is structurally valid but fail-closed PRE_SU
   assert.equal(result.requiredPendingCount, pendingGateCount);
   assert.equal(result.blockers.length, pendingGateCount);
   assert.ok(pendingGateCount > 0);
-  assert.equal(result.pluginVersion, "1.2.1");
+  assert.equal(result.pluginVersion, "1.2.2");
 
   const baseline = readJson(repositoryRoot, `${releasePath}/contract-baseline.json`);
-  assert.equal(baseline.pluginVersion, "1.2.1");
+  assert.equal(baseline.pluginVersion, "1.2.2");
   assert.ok(baseline.archive.entries.some(({ packagePath, sha256 }) =>
     packagePath === ".claude-plugin/icon.png"
       && sha256 === "3d46b8a80ef081878bb28bce7915b4d1308a45e75f8771dedcf23aeb2f277052"));
@@ -65,7 +65,15 @@ test("checked-in public plugin lane is structurally valid but fail-closed PRE_SU
   );
 });
 
-test("the published 1.2.0 release dossier remains immutable beside the local 1.2.1 candidate", (t) => {
+test("the published 1.2.1 release dossier remains immutable beside the local 1.2.2 candidate", (t) => {
+  const fixture = createFixture(t);
+  const historicalPath = resolve(fixture, releasePath, "history/1.2.1/evidence-manifest.json");
+  writeFileSync(historicalPath, `${readFileSync(historicalPath, "utf8")}\n`);
+  const result = verifyClaudePluginV1Release({ repositoryRoot: fixture });
+  assert.match(result.errors.join("\n"), /Historical plugin release file changed: 1\.2\.1\/evidence-manifest\.json/u);
+});
+
+test("the published 1.2.0 release dossier remains immutable history", (t) => {
   const fixture = createFixture(t);
   const historicalPath = resolve(fixture, releasePath, "history/1.2.0/evidence-manifest.json");
   writeFileSync(historicalPath, `${readFileSync(historicalPath, "utf8")}\n`);
@@ -97,12 +105,13 @@ test("the published 1.1.14 release dossier remains immutable history", (t) => {
   assert.match(result.errors.join("\n"), /Historical plugin release file changed: 1\.1\.14\/marketplace-publication\.json/u);
 });
 
-test("the web test run anew with the cutover candidate 1.2.0 carries over unchanged to 1.2.1", () => {
+test("the web test run anew with the cutover candidate 1.2.0 carries over unchanged through 1.2.1 to 1.2.2", () => {
   // A record stays valid until a change touches what it proves. The cutover changed the
   // endpoint, the plugin's name and the connection, so the gate was open again (Product
   // Owner, 4 December 2026) until the run of that evening passed with 1.2.0. Version 1.2.1
-  // adds the icon and the privacy URL only: the Skill, its references and the connector
-  // declaration are byte-identical, so the record carries over as it is.
+  // adds the icon and the privacy URL only, and version 1.2.2 replaces README.md and
+  // SETUP.md only: the Skill, its references and the connector declaration are
+  // byte-identical, so the record carries over as it is.
   const evidence = readJson(repositoryRoot, `${releasePath}/evidence-manifest.json`);
   const baseline = readJson(repositoryRoot, `${releasePath}/contract-baseline.json`);
   const gates = readJson(repositoryRoot, `${releasePath}/release-gates.json`);
@@ -111,7 +120,12 @@ test("the web test run anew with the cutover candidate 1.2.0 carries over unchan
     readJson(repositoryRoot, `${releasePath}/history/1.2.0/evidence-manifest.json`),
     "automated-coach-web-ui-e2e-final-candidate",
   );
+  const carried = evidenceEntry(
+    readJson(repositoryRoot, `${releasePath}/history/1.2.1/evidence-manifest.json`),
+    "automated-coach-web-ui-e2e-final-candidate",
+  );
   const web = evidenceEntry(evidence, "automated-coach-web-ui-e2e-final-candidate");
+  assert.deepEqual(carried, recorded);
   assert.deepEqual(web, recorded);
   assert.equal(web.status, "approved");
   assert.equal(web.candidateContractSha256, madeWith.candidateContractSha256);
@@ -137,15 +151,27 @@ test("the web test run anew with the cutover candidate 1.2.0 carries over unchan
     gates.gates.filter(({ status }) => status === "pass").map(({ id }) => id),
     ["automated-coach-web-ui-e2e"],
   );
-  // Three package checks of 1.2.1 are recorded and wait for the Product Owner's
-  // approval; their gates stay pending. Every other record is still empty.
+  // The package checks of 1.2.2 are not recorded yet; every other record is still empty.
+  for (const entry of evidence.entries) {
+    if (entry.id === web.id) continue;
+    assert.equal(entry.status, "reference_required", entry.id);
+    assert.equal(entry.approvedBy, null, entry.id);
+    assert.equal(entry.approvedAt, null, entry.id);
+  }
+});
+
+test("the published 1.2.1 dossier keeps its three recorded package checks", () => {
+  // The package checks of 1.2.1 were recorded for its exact candidate and wait for the
+  // Product Owner's approval; the archived dossier keeps them as they were.
+  const evidence = readJson(repositoryRoot, `${releasePath}/history/1.2.1/evidence-manifest.json`);
+  const baseline = readJson(repositoryRoot, `${releasePath}/history/1.2.1/contract-baseline.json`);
   const recordedPackageChecks = new Set([
     "plugin-package-structural-final-candidate",
     "anthropic-plugin-cli-validation-final-candidate",
     "reproducible-plugin-archive-final-candidate",
   ]);
   for (const entry of evidence.entries) {
-    if (entry.id === web.id) continue;
+    if (entry.id === "automated-coach-web-ui-e2e-final-candidate") continue;
     if (recordedPackageChecks.has(entry.id)) {
       assert.equal(entry.status, "recorded", entry.id);
       assert.equal(entry.candidateContractSha256, baseline.candidateContractSha256, entry.id);
@@ -600,6 +626,7 @@ test("a dossier's candidate digest is reproduced with the archive name of its ow
   for (const [path, archiveName] of [
     [`${releasePath}/history/1.1.16/contract-baseline.json`, "skillpilot-coach-v1.plugin"],
     [`${releasePath}/history/1.2.0/contract-baseline.json`, "skillpilot-coach.plugin"],
+    [`${releasePath}/history/1.2.1/contract-baseline.json`, "skillpilot-coach.plugin"],
     [`${releasePath}/contract-baseline.json`, "skillpilot-coach.plugin"],
   ]) {
     const baseline = readJson(repositoryRoot, path);

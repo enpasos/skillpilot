@@ -1,5 +1,14 @@
 # Changelog
 
+## 1.2.2 - 2026-12-05
+
+- The README and the setup guide are rewritten for learners and for the
+  directory listing: what the coach does, who it is for, what it needs, how to
+  start a learning session and how SkillPilot handles your data.
+- The manifest and the README name the publisher simply as enpasos.
+- Name, connector address and coaching are unchanged from 1.2.1; the
+  connection stays as it is.
+
 ## 1.2.1 - 2026-12-05
 
 - The plugin carries the SkillPilot icon and names its privacy policy,

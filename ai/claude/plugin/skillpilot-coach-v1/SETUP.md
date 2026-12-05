@@ -1,229 +1,114 @@
 # Set up SkillPilot Coach
 
-## Choose an installation route
+SkillPilot Coach is for adult learners aged 18 or older with a SkillPilot
+learning record. You need a paid Claude plan that allows plugins and
+connectors, such as Claude Pro. The plugin is not available on Claude Free. On
+Team and Enterprise plans an administrator may first need to allow it.
+SkillPilot starts every learning session in Claude on the web.
 
-SkillPilot has two deliberately separate Claude package routes:
+## 1. Set up your learning record on skillpilot.com
 
-- **Current 1.2.1 replacement candidate:** install it only through an explicitly
-  opened SkillPilot candidate test. It contains the coaching Skill and one
-  declaration for the same remote SkillPilot connector. Earlier packages were
-  observed in paid Claude Web chat and, after account-level direct installation
-  on Claude Pro, in the native Claude app on Android. Those observations are
-  historical evidence only: exact-candidate Web acceptance for 1.2.1 is still
-  pending, and no earlier package is a supported fallback for candidate
-  acceptance. Preparing this candidate does not update existing installations,
-  the published Marketplace release or the deployed download.
-- **Separate connector-only installation:** use the **SkillPilot** entry in the
-  **Connectors Directory**, once it is listed, only when a connector without
-  the coaching Skill is deliberately required. The Connectors Directory remains
-  a separate connector-only distribution route; its release gates do not gate
-  plugin submission.
+Open <https://skillpilot.com/>, choose **Start Learning** and create or load
+your learning record. Choose your curriculum and set up your Personal
+Curriculum there. Claude coaches what you set up: changes to your curriculum or
+learning plan, and corrections of a saved result, are made on skillpilot.com.
 
-SkillPilot Coach does not broaden its support scope to Claude Desktop Chat,
-Cowork or public Claude Code. Claude Pro Android chat remains the goal but is
-deferred: it is not claimed for the first submission and will be tried later
-on a real device, with its own acceptance record. Official submission requires
-exact-candidate acceptance in paid Claude Web chat. Fresh public-listing
-installation is verified after publication and does not form a circular
-pre-submission gate.
+## 2. Install the plugin and connect it once
 
-A plugin and Directory installation that reference this exact remote MCP URL may coexist; Claude exposes one set of tools for the shared server.
-Do not add a second manual custom SkillPilot connector with the same URL when the plugin or Directory connection already supplies it.
+1. Install **SkillPilot Coach** in Claude and enable it. On skillpilot.com,
+   **Set up plugin** in the start step opens SkillPilot's installation guide.
+2. In the installed plugin, open **Connectors** → **skillpilot**. If it does
+   not say **Connected** yet, select **Connect**, sign in and approve the
+   connection.
+3. The connection uses OAuth with the `offline_access` scope, so this
+   technical connection stays available between chats. It contains
+   no learner identity and selects no SkillPilot learning record.
+
+The plugin already includes the SkillPilot connector, so do not add its address
+again as a custom connector. If the SkillPilot connector from Claude's
+Connectors Directory is also connected with this exact address, both may stay;
+Claude exposes one set of tools for the shared server.
+
+## 3. Start a learning session
+
+1. On <https://skillpilot.com/>, choose **Start Learning**, check your
+   learning record and curriculum, choose the **Claude learning coach** and
+   select **Start learning with Claude**. On the German page these read
+   **Lernen starten**, **Claude-Lerncoach** and **Lernen mit Claude starten**.
+2. SkillPilot creates a new learning session. Its value begins with `spc_` and
+   is valid for exactly 24 hours. The permanent SkillPilot ID remains inside
+   SkillPilot and is never sent to Claude.
+3. SkillPilot opens a new chat in Claude on the web with the start message
+   already filled in. Review it and select **Send**. An English start message
+   begins with “Use the SkillPilot Coach skill and continue with my current
+   SkillPilot learning context.”, a German one with “Nutze den
+   SkillPilot-Coach-Skill und lerne mit meinem aktuellen SkillPilot-Lernkontext
+   weiter.”
+
+Keep the start message and your learning chat to yourself. Do not copy the
+session value into other chats and do not type it in separately; every
+SkillPilot tool call in this chat uses it.
+
+After 24 hours the chat stays readable, but the coach can no longer reach your
+learning record. Choose **Start Learning** on skillpilot.com again and begin a
+new chat. Connect the plugin's connector again only if Claude says that its
+connection is no longer active.
+
+## Learning in the chat
+
+- “Continue” (or “weiter”) continues your current goal or starts the next one.
+- “Now Physics” (or “jetzt Physik”) switches to that subject of your plan when
+  it has work available.
+- “What is left for today?” asks only for the plan status. The coach quotes the
+  status text that SkillPilot formulates, word for word, for example
+  “Mathematik: Tagesziel 2 von 3 · im Plan”. A reached daily or weekly target
+  never stops you from learning more when you ask.
+- If you already know a topic, ask which assessments are available. The coach
+  offers the current choices by their exact titles and starts the one you
+  choose. Asking for information starts nothing and shows no task or solution.
+- An exam works like a written test. The coach shows the whole task with all
+  its parts at once. You work alone and hand in one complete answer, spoken or
+  written; before that, the coach checks or discusses no part and gives no
+  hint. If you are stuck, hand in what you have or leave the exam without a
+  score. A failed attempt changes nothing and can be repeated.
+- Speak or write in the language you prefer. The coach begins in the language
+  of your SkillPilot session and switches when you clearly use or ask for
+  another one. Goal titles, tasks, cards and solutions written in another
+  language are translated faithfully: formulas, numbers, units and the
+  numbering of parts stay unchanged.
+- When a goal has an image, the coach shows it in the chat. Flashcard practice
+  opens as an interactive view in the chat as well.
+
+## What comes from where
 
 The fourteen base MCP tools, the two optional assessment-completion tools and both interactive MCP Apps come from the remote
-SkillPilot connector. The Skill provides coaching instructions only. Neither
-the Skill nor the plugin shell implements or duplicates the tools or UIs.
+SkillPilot connector at `https://mcp-claude.skillpilot.com/mcp`. The two MCP
+Apps are the goal image and flashcard practice. The Skill provides coaching
+instructions only. The plugin contains the coaching Skill and the declaration
+of that connector and uses the connector's tools and MCP Apps without copying
+their schemas, resources or UI bytes into the plugin package.
 
-## Current 1.2.1 candidate test
+## Privacy and your data
 
-1. This 1.2.1 candidate is local and unpublished. During an explicitly authorized
-   candidate test on an eligible paid Claude account, use the exact prepared
-   **SkillPilot Coach** 1.2.1 package and enable it. Remove an installed
-   **SkillPilot Coach v1** first: Claude treats the renamed plugin as a new
-   one, and the earlier package names a connector address that no longer
-   answers after the cutover. At preparation time, the public Marketplace at
-   `https://github.com/enpasos/skillpilot-claude-marketplace` and the website
-   download continue to provide published 1.2.0 until a
-   separately authorized publication and rollout.
-   Do not use an earlier package as a fallback. Do not describe this
-   account-level direct installation as an official Directory publication.
-   The retained privacy correction requires the corrected backend and a refreshed
-   connector tool catalog. Its mastery and Verified Recall inputs no longer
-   accept assessment prose; old cached schemas are not compatible. Feedback
-   and success messages are generated by Claude in the chat, not sent to Core.
-2. In the plugin's **Connectors** tab, connect the included **SkillPilot**
-   connector. An existing published Directory connection may remain active
-   when it references the same remote MCP URL; do not add another manual custom
-   connection for that URL.
-3. Complete the normal OAuth flow. The `offline_access` scope keeps this
-   technical connection available; it contains no learner identity
-   and selects no SkillPilot learning profile.
-4. Open <https://skillpilot.com/> in the first-party SkillPilot WebGUI. In the
-   shared web start, visibly choose or load the SkillPilot ID, confirm the
-   curriculum and Personal Curriculum, then explicitly choose **Mit Claude
-   starten**. SkillPilot creates a fresh opaque `spc_...` learning-session value
-   that is valid for exactly 24 hours and prepares the Claude start prompt. The
-   permanent SkillPilot ID remains inside SkillPilot.
-5. SkillPilot opens Claude Web with its generated start prompt already filled
-   into the composer. Review it and select **Send**; do not manually transport
-   the prompt. Claude may show its warning for externally supplied input. For
-   a German session, the learning request begins with:
+- Your SkillPilot learning record is pseudonymous.
+- OAuth authorizes only the technical connection. Access to your learning
+  record needs the learning session from skillpilot.com as well.
+- Your answers and the coach's feedback stay in the Claude conversation.
+  SkillPilot receives only structured learning results, such as a passed goal.
+- Disconnecting the connector ends the technical connection; your learning
+  record and your SkillPilot ID stay unchanged.
+- Details are in the privacy notice at
+  <https://mcp-claude.skillpilot.com/privacy>. Anthropic's terms and privacy
+  policy apply to your Claude account and conversations.
 
-   > Nutze den SkillPilot-Coach-Skill und lerne mit meinem aktuellen
-   > SkillPilot-Lernkontext weiter.
+## If something does not work
 
-An earlier account-level package was used successfully with Claude Pro in the
-native Claude app on Android; that observation is history. Exact-candidate
-1.2.1 acceptance in paid Claude Web chat must still exercise the verbatim
-multi-subject plan status, automatic plan resume, bundled connector, an
-explicit switch between two planned subjects, OAuth, intended SkillPilot
-learning flow and both interactive MCP Apps. The current SkillPilot handoff
-remains the reviewed `https://claude.ai/new` Web URL; no native deep-link
-contract is claimed.
-
-Every SkillPilot tool call in that chat uses the generated `learningSessionId`.
-The Web handoff places it transiently in the exact `q` parameter of
-`https://claude.ai/new`; do not share that address, copy the value into other
-chats, publish it, or ask the learner to type it separately. When the 24 hours
-have elapsed, return to the first-party start page and create a new session.
-Reconnect the plugin-bundled connector only if Claude reports that its
-technical OAuth connection is no longer active.
-
-## Assessment shortcuts
-
-Ask which assessments can shorten preparation. The coach uses current reviewed
-choices and their exact titles. Explicitly request one assessment to start it
-without a separate section-selection step. A request for information makes no
-learning-state change and exposes no task or solution. You can choose any assessment offered for the unit. To return to studying, tell
-the coach which topic you want to work on. Your saved assessment results stand.
-The server supplies fourteen base tools and, when completion is enabled,
-`confirm_skillpilot_completion_contract` and
-`choose_skillpilot_completion_route`. The technical receipt stays silent; it
-never replaces your assessment choice. Use a fresh SkillPilot session after
-the matching server rollout. Exact-candidate host behavior remains pending.
-
-## Exams and conversation language
-
-An exam works like a written test. The coach shows the whole task with all its
-parts at once. Work alone and hand in one complete answer, spoken or written;
-before that, the coach checks, confirms or discusses no part, even when asked,
-and gives no hint. If you send only part of your answer, the coach confirms
-receipt and asks whether more follows. If you are stuck, hand in what you have
-or leave the exam without a score. Single points are discussed after the
-evaluation.
-
-Speak or write in the language you prefer. The coach begins in the language of
-your SkillPilot session and switches when you clearly use or ask for another
-one. Learning content written in another language, such as goal titles, tasks,
-cards and solutions, is translated faithfully: formulas, numbers, units and
-the numbering of parts stay unchanged, and nothing is added, omitted or
-simplified. A translated goal title is named once with its original title in
-parentheses.
-
-## Learning with an existing plan
-
-Once the session has started, stay in the chat. “Weiter” continues the current
-goal or the next available planned goal. “Jetzt Physik” or “zurück zu Mathe”
-selects that planned subject when it has available work, without an additional
-confirmation. “Was fehlt mir heute?” asks only for the current plan status.
-The coach quotes the status text supplied by SkillPilot verbatim, for example
-“Mathematik: Tagesziel 2 von 3 · im Plan” and
-“Physik: Heute kein Tagesziel · 2 Lernziele im Rückstand”. When teaching
-begins, it announces the active learning goal once, for example
-“Dein aktives Lernziel: …”. SkillPilot evaluates each subject once across all of its
-plans, on the day or week basis chosen in the Personal Curriculum, and names
-unevaluable plans explicitly. The coach adds no counts or judgement of its own.
-Once all period targets are reached, automatic continuation stops. An explicit
-request can start voluntary additional work, and each extra completion is
-acknowledged separately. Reaching the period target does not mean that all
-backlog is finished. A plan
-that is paused, blocked or unavailable is explained briefly and is never
-silently replaced by an unrelated goal-selection menu.
-
-For a goal with an approved image, check the image displayed in this Claude
-chat. After the goal is completed, choose to continue before expecting the
-successor's image. A successful renderer response alone does not establish that
-either image was visible.
-
-The connector always requires OAuth. It needs no custom request headers and no
-manually registered client ID. OAuth authorizes only the technical connector
-transport; the separate 24-hour `spc_...` session authorizes learner access.
-
-## Supported plugin surfaces
-
-The publication scope is limited to eligible paid Claude Chat on the Web.
-Claude Pro Android chat after account-level installation is deferred; it
-remains the goal and is claimed only with its own acceptance record. This
-package does not claim Claude Desktop Chat or Cowork support and contains no
-hooks or subagents. Each additional surface requires separate acceptance evidence and a
-later reviewed release before SkillPilot advertises it.
-
-The plugin uses the connector-owned tools and MCP Apps without copying their
-schemas, resources or UI bytes into the plugin package. The current SkillPilot
-first-party launch handoff opens Claude Web. Availability of the
-plugin on a particular eligible paid plan, region or managed workspace is
-governed by Anthropic.
-
-Historical direct-install evidence demonstrates the Web surface and a native
-Android use on Claude Pro for an earlier package, but it does not validate
-1.2.1 or settle whether Anthropic's official plugin distribution serves either
-surface. Public-listing reach is verified after publication against the exact
-candidate.
-
-The plugin is not available on Claude Free. SkillPilot's Claude integration
-targets adults aged 18 or older. This package does not claim iOS plugin support,
-installation from inside the Android app or public Claude Code support.
-
-## Independent Connectors Directory route
-
-The Connector Directory submission is maintained separately. If that
-connector-only route is published and deliberately selected, connect it through
-**Customize > Connectors**. It may coexist with the plugin when both reference
-the exact same remote MCP URL, and Claude exposes one set of tools for that
-shared server. Do not add a separate manual custom connection for the same URL.
-The Directory route supplies the same base tools, optional assessment-completion tools and two MCP Apps UIs, but not
-the coaching Skill. Both listings go through Anthropic's developer portal at
-<https://claude.ai/directory/manage>, where any paid Claude plan can submit: the server as an MCP connector first, then this plugin as a plugin
-bundle with the same URL, and the two listings are paired. The earlier
-Team/Enterprise publisher requirement no longer applies. Nothing has been
-submitted.
-
-## If no learning context is available
-
-Create or resume the learning profile at <https://skillpilot.com>. Choose the
-personal curriculum and learning scope there, then return to Claude and reconnect
-or, preferably, create a fresh start at
-<https://skillpilot.com/>. Claude may coach and update the selected
-learning path, but the first-party SkillPilot site owns curriculum setup and
-later corrections or withdrawals of ordinary completion.
-
-## Maintainer validation and updates
-
-Run the repository-local structural check and tests:
-
-```bash
-node ai/claude/plugin/skillpilot-coach-v1/check-package.mjs
-node --test ai/claude/plugin/skillpilot-coach-v1/check-package.test.mjs
-node --test ai/claude/plugin/skillpilot-coach-v1/build-package.test.mjs
-node ai/claude/plugin/skillpilot-coach-v1/build-package.mjs
-```
-
-The build produces the deterministic release archive
-`skillpilot-coach.plugin`; do not hand-edit that generated archive.
-
-Before publication, also run the official Anthropic check in an environment with
-the Claude CLI installed:
-
-```bash
-claude plugin validate ai/claude/plugin/skillpilot-coach-v1 --strict
-```
-
-The local check does not replace the exact-candidate Claude OAuth and tool-flow
-acceptance run in paid Claude Web chat. Neither validation nor a successful direct
-upload proves public-listing availability; that is verified after publication.
-
-Compatible package improvements increment the plugin's semantic version. The
-connector has one endpoint. The server keeps every tool a published Skill
-names, and an incompatible tool change gets a replacement tool beside the old
-one. A change of OAuth, identity or resource is a one-time cutover with a new
-connection, as version 1.2.0 carried out.
+- The coach reports no current learning session: start a new one on
+  <https://skillpilot.com/>.
+- There is no learning record or curriculum yet: set it up on
+  <https://skillpilot.com/>, then start a new learning session.
+- You still have **SkillPilot Coach v1** installed: remove it, install
+  SkillPilot Coach and connect its SkillPilot connector once. Your learning
+  progress stays, because it belongs to your SkillPilot ID and not to the
+  connection.
+- For anything else, write to <mailto:support@skillpilot.com>.

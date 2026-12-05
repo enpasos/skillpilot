@@ -994,7 +994,10 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   production runs at submission, with no frozen copy and no submission freeze;
   six server checks are recorded once in the plugin dossier (`plugin:`
   references). Android chat is deferred. Both checkers run in CI; see
-  `AGENTS.md` §0.1.
+  `AGENTS.md` §0.1. Submission decisions of 5 December 2026: the full legal
+  name only where formally required, else "enpasos"; dossiers name the role
+  "Product Owner", never a person; the support gate's drills are recommended
+  and reviewer access stays required (`AGENTS.md` §0.1).
 - **Claude has one endpoint (3 December 2026)**:
   `https://mcp-claude.skillpilot.com/mcp`, which the repository names since
   the cutover state; the earlier host `mcp-claude-v1.skillpilot.com` is no
@@ -1023,7 +1026,10 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   (published in the personal Marketplace on 5 December 2026, public revision
   `4c12e53dd6`, Marketplace pull request #21, not submitted) adds the listing
   icon and `privacyPolicyUrl` and nothing else, because Anthropic takes the listing
-  icon from the plugin folder only at the first save in its portal. The same
+  icon from the plugin folder only at the first save in its portal. Version
+  1.2.2 (5 December 2026, prepared, not published) makes README and SETUP
+  public listing texts, names the publisher simply as "enpasos" and changes
+  nothing else. The same
   day he decided what counts as evidence for the security gates (backend
   tests in the green CI of the production commit plus the observations on
   production, no manual MCP Inspector lane) and that the coach web test

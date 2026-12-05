@@ -163,19 +163,24 @@ test("backend build retains the versions published under the current plugin name
   });
 });
 
-test("the backend build serves the 1.2.1 candidate and retains the published 1.2.0 bytes", () => {
+test("the backend build serves the 1.2.2 candidate and retains the published 1.2.0 and 1.2.1 bytes", () => {
   const temporary = mkdtempSync(resolve(tmpdir(), "skillpilot-claude-build-retains-"));
   try {
     const output = resolve(temporary, "claude-plugin-publication");
     const result = generateClaudePluginPublication({ repositoryRoot, publicationRoot: output });
     assert.equal(result.version, canonicalLane.candidate.version);
     assert.equal(result.sha256, canonicalLane.candidate.sha256);
-    const published = "skillpilot-coach/1.2.0/sha256-01dda76db9e6fa64a1e95154208321febb6869ef5c86d9a1a94721ee33a64f2f/skillpilot-coach-1.2.0.plugin";
-    const retained = readFileSync(resolve(output, published));
-    assert.equal(retained.length, 51740);
-    assert.equal(sha256(retained), "01dda76db9e6fa64a1e95154208321febb6869ef5c86d9a1a94721ee33a64f2f");
-    assert.deepEqual(retained, readFileSync(resolve(repositoryRoot, publicationRelativeRoot, published)));
-    assert.deepEqual(readdirSync(resolve(output, "skillpilot-coach")).sort(), ["1.2.0", "1.2.1"]);
+    for (const [version, digest, bytes] of [
+      ["1.2.0", "01dda76db9e6fa64a1e95154208321febb6869ef5c86d9a1a94721ee33a64f2f", 51740],
+      ["1.2.1", "f98e76f6e195b5222711a27016e5a211aec543ff2a5f2755bfe5ddacad55142b", 144770],
+    ]) {
+      const published = `skillpilot-coach/${version}/sha256-${digest}/skillpilot-coach-${version}.plugin`;
+      const retained = readFileSync(resolve(output, published));
+      assert.equal(retained.length, bytes, version);
+      assert.equal(sha256(retained), digest, version);
+      assert.deepEqual(retained, readFileSync(resolve(repositoryRoot, publicationRelativeRoot, published)), version);
+    }
+    assert.deepEqual(readdirSync(resolve(output, "skillpilot-coach")).sort(), ["1.2.0", "1.2.1", "1.2.2"]);
     assert.equal(readJson(result.indexPath).plugins.length, 1, "the index serves the candidate only");
   } finally {
     rmSync(temporary, { recursive: true, force: true });
@@ -312,7 +317,7 @@ test("production direct-install lane has the isolated, fail-closed beta semantic
     downloadBasePath: "/api/public/claude/plugins",
     accessModel: "first_party_guided_beta",
   });
-  assert.equal(canonicalLane.candidate.version, "1.2.1");
+  assert.equal(canonicalLane.candidate.version, "1.2.2");
   assert.match(canonicalLane.candidate.sha256, /^[0-9a-f]{64}$/u);
   for (const id of [
     "web-learning-plan-compact-summary", "android-voice-learning-plan-compact-summary",

@@ -7,11 +7,62 @@ plugin candidate; the marketplace mechanism itself does not alter that
 candidate. It is not an Anthropic-curated or Anthropic-verified listing.
 Version 1.2.0 was published in the personal Marketplace on 4 December 2026,
 under the plugin's new name. Version 1.2.1, which adds the plugin icon, is
-published there since 5 December 2026; it is not submitted (next section).
+published there since 5 December 2026; it is not submitted. Version 1.2.2,
+whose README and setup guide are the public listing texts, is prepared and not
+published (next section).
 Claude Code installation from the public source and the manual update from
 1.2.0 have been verified, and what an installation of the earlier plugin shows
 after the Marketplace update has been observed there. Acceptance in a learner’s
 Claude Web session remains open; Android chat is deferred.
+
+## 1.2.2 public listing texts
+
+On 5 December 2026 the local preparation of version 1.2.2 was requested: the
+packaged `README.md` and `SETUP.md` become the public texts for learners and
+for Anthropic's reviewers before the plugin is submitted. Until 1.2.1 both
+files also carried internal release state, such as candidate, gate and
+evidence notes, that a learner cannot use and a listing should not show.
+Version 1.2.2 is prepared and not published: the Marketplace, the website
+download and every installation still carry 1.2.1. Nothing has been
+submitted.
+
+Version 1.2.2 changes the two texts and, in `plugin.json`, the version and
+the publisher's name, and nothing else. The Product Owner decided the same day
+that the manifest and the texts name the publisher simply as "enpasos"; the
+full legal name stays on the legal pages. The README says what the coach
+does, who it is for (adult learners with a SkillPilot learning record), what
+it needs (a paid Claude plan with plugins and connectors, the connector
+`https://mcp-claude.skillpilot.com/mcp` and a learning session started on
+skillpilot.com), how to start with the button **Start learning with Claude**
+(**Lernen mit Claude starten**), the privacy boundary with the privacy notice,
+the step for a learner who still has SkillPilot Coach v1, and the support,
+terms and source links and the license with the publisher's name. `SETUP.md`
+gives the learner's steps.
+Each statement was checked against the Skill, the connector source and the
+Cockpit source. The package check now requires these parts and refuses
+internal release state in both texts. Icon, Skill, references and connector
+declaration are byte-identical to 1.2.1, so an installed 1.2.1 keeps its
+connection and the record of the automated coach web test of 4 December 2026
+carries over.
+
+The eight installable files build a 129,874-byte archive with SHA-256
+`ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071`; two
+independent builds were byte-identical. The plugin candidate digest is
+`5ce0850fadaba43ea54254001848cb4d7bef90c0cb7c3fde64855ea74f8789ca` over base
+revision `0abc490d82f35ec1ceaeffcf5d78c2a954503850`. The strict validator of
+Claude Code 2.1.332 passes the package with no finding; its one advice is
+still the Claude Code install line, which the README does not add. The 1.2.1
+dossier is retained unchanged under `release/history/1.2.1/`, and its
+144,770-byte archive was added unchanged to the retained download history.
+While production still serves 1.2.1, the hourly public check verifies that
+build against its archived dossier.
+
+The Marketplace export stays pinned to the published 1.2.1 until the source of
+1.2.2 is on `main`: `node scripts/claude_marketplace_release.mjs check`
+reports the 1.2.1 export and `MARKETPLACE_EXPORT_PENDING version=1.2.2`. The
+package checks of 1.2.2 are not recorded yet. Pinning 1.2.2, publishing it in
+the Marketplace and deploying the website download each need the Product
+Owner's instruction.
 
 ## 1.2.1 listing icon and privacy URL
 
