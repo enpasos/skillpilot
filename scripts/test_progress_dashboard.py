@@ -74,23 +74,29 @@ class Counting(unittest.TestCase):
         roots["childOrder"] = {"after": [{"unit": "d", "after": "c"}]}  # the authored step contradicts the requirement
         self.assertEqual(count(goals, roots)[0]["ordered"], [0, 1])
 
-    def test_a_task_requires_only_goals_of_its_course(self):
-        goals = catalog(g1="goal", g2="goal", g3="goal", basic=[], advanced=[], both=[], reverse=[])
+    def test_a_target_requires_only_goals_of_its_course(self):
+        goals = catalog(g1="goal", g2="goal", g3="goal", g4="goal", g5="goal", deck="goal",
+                        basic=[], advanced=[], both=[], reverse=[])
         goals["g2"]["tags"], goals["advanced"]["tags"] = ["LK"], ["LK"]
         goals["g3"]["tags"], goals["reverse"]["tags"] = ["GK"], ["LK"]
-        for task, required in {"basic": ["g1"], "advanced": ["g2"], "both": ["g1", "g2"], "reverse": ["g3"]}.items():
-            goals[task]["requires"] = required
-        root = structure("root", structure("a", *entries("g1", "g2", "g3", "basic", "advanced", "both", "reverse")))
+        goals["deck"]["nodeKind"] = "memory"
+        for target, required in {"basic": ["g1"], "advanced": ["g2"], "both": ["g1", "g2"], "reverse": ["g3"],
+                                 "g4": ["g2"], "g5": ["g4"], "deck": ["g2"]}.items():
+            goals[target]["requires"] = required
+        root = structure("root", structure("a", *entries("g1", "g2", "g3", "g4", "g5", "deck",
+                                                         "basic", "advanced", "both", "reverse")))
 
         def beyond(profile):
             return dashboard.beyond_course(count(goals, root, profile=profile)[1], goals)
 
-        self.assertEqual(beyond("GK"), {"both"})  # of `basic` and `both`, `both` requires a goal of the Leistungskurs only
-        self.assertEqual(beyond("LK"), {"reverse"})  # the Leistungskurs gets all four; `reverse` requires a Grundkurs goal
+        # The task `both` and the goal `g4` require a goal of the Leistungskurs only. `g5` requires `g4` and is not
+        # open as well: the edge is open once, where it stands. A deck is no target of this count.
+        self.assertEqual(beyond("GK"), {"both", "g4"})
+        self.assertEqual(beyond("LK"), {"reverse"})  # the Leistungskurs gets all of them; `reverse` requires a Grundkurs goal
         self.assertEqual(beyond(None), set())  # a view without a course has nothing open
 
-        # A Land counts its tasks once, and a task is open when the view of either course shows it beyond the course.
-        # The units are counted in the largest view, the Leistungskurs, which does not show `both`.
+        # A Land counts its targets once, and a target is open when the view of either course shows it beyond the
+        # course. The units are counted in the largest view, the Leistungskurs.
         store = Files()
         store.add(dashboard.GYMNASIUM + "canonical/DE_DEU_S_GYM_CANONICAL_X.de.json", {"landscapeId": "x", "goals": list(goals.values())})
         for profile in ("GK", "LK"):
@@ -98,8 +104,52 @@ class Counting(unittest.TestCase):
                 "scope": {"jurisdiction": "DE-BY", "stage": "SekII", "courseProfile": profile}, "rootNodes": [root]})
         config = {"catalog": "X", "views": "x", "ledger": "x", "mapping": []}
         counts = dashboard.measure_subject(config, store.files, store, "rule.md")["DE-BY/all"]
-        self.assertEqual(counts["incourse"], [2, 4])  # `both` in the Grundkurs, `reverse` in the Leistungskurs
+        self.assertEqual(counts["incourse"], [6, 9])  # `both` and `g4` in the Grundkurs, `reverse` in the Leistungskurs
         self.assertEqual(counts["placed"], [4, 4])
+
+    def test_a_requirement_of_another_subject_is_read_in_its_own_catalog(self):
+        goals = catalog(g1="goal", g2="goal", g3="goal", task=[])
+        maths = {"m1": {"id": "m1", "contains": ["m2"]}, "m2": {"id": "m2", "tags": ["LK"], "requires": ["m3"]},
+                 "m3": {"id": "m3", "tags": ["GK", "LK"]}}
+        goals["g1"]["requires"] = ["m1"]  # a cluster of the other catalog with a goal of the Leistungskurs only below it
+        goals["g2"]["requires"] = ["m3", "m2"]  # one target, however many such requirements it names
+        goals["g3"]["requires"], goals["task"]["requires"] = ["m3"], ["g1"]
+        foreign = dashboard.required_elsewhere(goals, {**maths, **goals})
+        self.assertEqual(foreign, {"m1": {"id": "m1", "contains": ["m2"], "tags": []},  # only what the count reads
+                                   "m2": {"id": "m2", "contains": [], "tags": ["LK"]},
+                                   "m3": {"id": "m3", "contains": [], "tags": ["GK", "LK"]}})
+        root = structure("root", structure("a", *entries("g1", "g2", "g3", "task")))
+        _, sections = count(goals, root, profile="GK")
+        self.assertEqual(dashboard.beyond_course(sections, goals), set())  # without the other catalog nothing is known
+        self.assertEqual(dashboard.beyond_course(sections, goals, {**foreign, **goals}), {"g1", "g2"})
+        _, sections = count(goals, root, profile="LK")
+        self.assertEqual(dashboard.beyond_course(sections, goals, {**foreign, **goals}), set())
+
+        store = Files()
+        store.add(dashboard.GYMNASIUM + "canonical/DE_DEU_S_GYM_CANONICAL_X.de.json", {"landscapeId": "x", "goals": list(goals.values())})
+        store.add(dashboard.GYMNASIUM + "composition-views/x/gk.view.json", {
+            "scope": {"jurisdiction": "DE-BY", "stage": "SekII", "courseProfile": "GK"}, "rootNodes": [root]})
+        config = {"catalog": "X", "views": "x", "ledger": "x", "mapping": []}
+        counts = dashboard.measure_subject(config, store.files, store, "rule.md", foreign=foreign)["DE-BY/all"]
+        self.assertEqual(counts["incourse"], [2, 4])  # `task` requires `g1` only and is not open as well
+
+    def test_a_target_at_the_root_of_a_view_counts_for_the_course_scope_only(self):
+        goals = catalog(g1="goal", lk="goal", top="goal", t1=["g1"])
+        goals["lk"]["tags"], goals["top"]["requires"], goals["t1"]["requires"] = ["LK"], ["lk"], ["g1"]
+        store = Files()
+        store.add(dashboard.GYMNASIUM + "canonical/DE_DEU_S_GYM_CANONICAL_X.de.json", {"landscapeId": "x", "goals": list(goals.values())})
+        for profile in ("GK", "LK"):  # `top` stands beside the sections, as two goals do in Economics in Lower Saxony
+            store.add(dashboard.GYMNASIUM + f"composition-views/x/{profile.lower()}.view.json", {
+                "scope": {"jurisdiction": "DE-BY", "stage": "SekII", "courseProfile": profile},
+                "rootNodes": [structure("root", structure("a", *entries("g1", "lk", "t1"))), *entries("top")]})
+        sections = dashboard.sections_of(store.documents[dashboard.GYMNASIUM + "composition-views/x/gk.view.json"], goals)
+        self.assertEqual((sections.root.own, sections[-1].own), ({"top"}, {"g1", "t1"}))
+        self.assertEqual(dashboard.beyond_course(sections, goals), {"top"})  # the Grundkurs gets `lk` for `top`
+        config = {"catalog": "X", "views": "x", "ledger": "x", "mapping": []}
+        counts = dashboard.measure_subject(config, store.files, store, "rule.md")["DE-BY/all"]
+        self.assertEqual(counts["incourse"], [3, 4])
+        # The other counts are unchanged: `top` lies in no section and so in no unit.
+        self.assertEqual((counts["family"], counts["cards"], counts["placed"]), ([3, 3], [0, 2], [1, 1]))
 
     def test_a_task_belongs_to_the_unit_of_what_it_examines(self):
         goals = catalog(g1="goal", g2="goal", g3="goal", inside=[], one=[], two=[], both=[], none=[], cluster=[])
@@ -410,6 +460,24 @@ class PaceAndEta(unittest.TestCase):
         self.assertEqual(two[0]["days"]["early"], 4)  # 20 are still open
         del plan["kinds"]["sized"]["byOpen"]
         self.assertEqual(dashboard.forecast(log, plan, at(4, 0))[0][0]["days"]["early"], 1)  # the date that was too good
+
+    def test_the_last_seven_days_of_a_kind_by_open_count_what_is_open_no_longer(self):
+        def entry(when, done, total):
+            return {"time": when, "counts": {"physik": {"x/a": {"incourse": [done, total]}, "x/b": {"family": [done, total]}}}}
+
+        def task(kind):
+            return {"id": kind, "label": kind, "subject": "physik", "scopes": ["x/a" if kind == "incourse" else "x/b"],
+                    "kinds": [kind]}
+        plan = {"subjects": {"physik": {}}, "goalKinds": [], "kinds": {"incourse": {"byOpen": True}, "family": {}},
+                "phases": [{"id": "two", "label": "Two", "tasks": [task("incourse"), task("family")]}]}
+
+        def week(log):
+            return {task["id"]: task["rows"][0]["week"] for task in dashboard.forecast(log, plan, at(4, 0))[0][0]["tasks"]}
+
+        log = [entry(at(1), 9, 10), entry(at(2), 10, 11)]
+        self.assertEqual(week(log), {"incourse": 0, "family": 1})  # one is still open: a new good goal is no step
+        log.append(entry(at(3), 11, 11))
+        self.assertEqual(week(log), {"incourse": 1, "family": 2})
 
     def test_a_pace_carries_only_ten_times_what_it_was_measured_on(self):
         log = self.log((at(1), 0, 0), (at(2), 5, 0), (at(3), 10, 0))  # 10 items measured at 5 a day

@@ -23,9 +23,9 @@ counts the goals whose image, text or application case a review rejected: the pl
 goal is done once none of its rejected contents is active any more.
 
 The cut between phases 2 and 3 is the plan's (5 December 2026). A blunder is what harms a learner today and what a
-package can remove: a task outside the unit of its goals, a task that requires a goal of the other course, a unit
-above 8 goals, an order of units that runs in a circle, and views of one Land and stage that place the same goal in
-different sections (they are merged for a learner of both courses, and a plan stores the section). A unit without a
+package can remove: a task outside the unit of its goals, a goal or task that requires a goal of the other course, a
+unit above 8 goals, an order of units that runs in a circle, and views of one Land and stage that place the same goal
+in different sections (they are merged for a learner of both courses, and a plan stores the section). A unit without a
 task of its own is none: a task of the unit above usually examines its goals, and every cut of a large unit adds
 such units. It is counted in phase 3, where the linear algebra course has a task in every unit.
 
@@ -189,15 +189,25 @@ class Section:
         return set().union(*(section.own for section in self.tree()))
 
 
+class Sections(list):
+    """The sections of a view, parents before children.
+
+    `root` holds the regular targets directly at the root of the view. They lie in no section, so they belong to no
+    unit and to no other count; only the count of the course scope reads them (`beyond_course`).
+    """
+
+
 def sections_of(view, goals):
     """Place every regular target of a view in its innermost section, as a learner of its course sees it."""
     profile = (view.get("scope") or {}).get("courseProfile")
     other = {"GK", "LK"} - {profile} if profile in ("GK", "LK") else None
-    sections = []
+    sections = Sections()
 
-    def offered(goal_id):
-        tags = set(goals[goal_id].get("tags") or [])
+    def offered(goal):  # the catalog entry of the goal, which may lie in the catalog of another subject
+        tags = set(goal.get("tags") or [])
         return not (other and other <= tags and profile not in tags)
+
+    sections.root = Section({"id": view.get("viewId") or ""}, None, offered)
 
     def visit(nodes, section, role):
         for node in nodes:
@@ -207,8 +217,9 @@ def sections_of(view, goals):
                 sections.append(here)
                 if section:
                     section.children.append(here)
-            elif mine != "prerequisiteOnly" and section:
-                section.own.update(filter(offered, atoms_below(node.get("goalId"), goals)))
+            elif mine != "prerequisiteOnly":
+                (section or sections.root).own.update(
+                    atom for atom in atoms_below(node.get("goalId"), goals) if offered(goals[atom]))
             visit(node.get("children") or [], here, mine)
 
     visit(view.get("rootNodes") or [], None, "target")
@@ -265,16 +276,40 @@ def place_tasks(sections, goals, bound=frozenset()):
                 unit.own.add(task)
 
 
-def beyond_course(sections, goals):
-    """Return the tasks of a view that require a goal of the other course: a Grundkurs task with Leistungskurs content.
+def beyond_course(sections, goals, lookup=None):
+    """Return the targets of a view that require a goal of the other course: a Grundkurs goal with Leistungskurs content.
 
-    A view of a course leaves out the goals that belong to the other course only (`sections_of`). A task it offers
-    still requires what its catalog entry names; such a goal then comes in as a preparation, and the learner of the
-    Grundkurs has to learn content of the Leistungskurs for a task of the Grundkurs. A view without a course has none.
+    A view of a course leaves out the goals that belong to the other course only (`sections_of`). A goal or task it
+    offers still requires what its catalog entry names; such a goal then comes in as a preparation, and the learner of
+    the Grundkurs has to learn content of the Leistungskurs for a target of the Grundkurs. Only the direct requirement
+    counts: a target is open once, however many such requirements it names, and what requires that target in turn is
+    not open as well. A requirement may name a goal of another subject (a Physics goal of both courses that requires a
+    Mathematics goal of the Leistungskurs); `lookup` holds the goals of the other catalogs as well
+    (`required_elsewhere`), and the course of a required goal is read in its own catalog. The targets at the root of
+    the view, in no section, count as well. A view without a course has none.
     """
-    return {task for section in sections for task in section.own if kind_of(goals[task]) == "task"
-            and not all(section.offered(atom) for required in goals[task].get("requires") or []
-                        for atom in atoms_below(required, goals))}
+    lookup = goals if lookup is None else lookup
+    return {target for section in (*sections, sections.root) for target in section.own
+            if kind_of(goals[target]) != "deck"
+            and not all(section.offered(lookup[atom]) for required in goals[target].get("requires") or []
+                        for atom in atoms_below(required, lookup))}
+
+
+def required_elsewhere(goals, everything):
+    """Return the goals of other catalogs that the goals of one catalog require directly, with the goals below them.
+
+    `everything` holds the goals of all Gymnasium catalogs of the commit. Only the fields that `beyond_course` reads
+    are kept, so that a subject is counted anew only when one of them changes.
+    """
+    found, waiting = {}, [required for goal in goals.values() for required in goal.get("requires") or []]
+    while waiting:
+        goal_id = waiting.pop()
+        if goal_id in goals or goal_id in found or goal_id not in everything:
+            continue
+        goal = everything[goal_id]
+        found[goal_id] = {"id": goal_id, "contains": goal.get("contains") or [], "tags": goal.get("tags") or []}
+        waiting += found[goal_id]["contains"]
+    return found
 
 
 def has_cycle(after):
@@ -368,8 +403,12 @@ def approved_images(files, objects, path):
     return images
 
 
-def measure_subject(config, files, objects, marker=None, task_marker=None, catalog_marker=None):
-    """Count one Gymnasium subject in all its Länder; the result depends only on the files it is given."""
+def measure_subject(config, files, objects, marker=None, task_marker=None, catalog_marker=None, foreign=None):
+    """Count one Gymnasium subject in all its Länder.
+
+    The result depends only on the files it is given and on `foreign`, the goals of other catalogs that the subject's
+    goals require (`required_elsewhere`).
+    """
     live = marker in files  # the commit carries the rule that every section with a target is a unit
     tasks_follow = task_marker in files  # ... and the rule that a task belongs to the unit of what it examines
     # ... and the rule for a subject a learner gets without a view, in the Cockpit and in the backend
@@ -379,6 +418,7 @@ def measure_subject(config, files, objects, marker=None, task_marker=None, catal
         return {}
     document = objects.json(files[catalog])
     goals = {goal["id"]: goal for goal in document["goals"]}
+    lookup = {**(foreign or {}), **goals}  # what a goal of the subject may require, for `beyond_course`
     atoms = {goal_id for goal_id, goal in goals.items() if not goal.get("contains")}
     images = approved_images(files, objects, GYMNASIUM + f"quality/goal-visualization-qa/{config.get('ledger')}.qa.json")
     carded = set()
@@ -422,7 +462,7 @@ def measure_subject(config, files, objects, marker=None, task_marker=None, catal
             if scope.get("durationModel") != "G8":  # G8 gets no unit work of its own (30 November 2026)
                 views[land][scope.get("stage") or "CrossStage"].append(sections)
 
-    def goal_counts(chosen, land=None, together=None):
+    def goal_counts(chosen, land=None, together=None, loose=frozenset()):
         content = {g for g in chosen if kind_of(goals[g]) == "goal"}
         shown = {g for g in chosen if g in images and kind_of(goals[g]) in ("goal", "opening")}
         counts = {"cards": [len(content & carded), len(content)], "images": [sum(images[g] for g in shown), len(shown)],
@@ -433,8 +473,9 @@ def measure_subject(config, files, objects, marker=None, task_marker=None, catal
             places, beyond = together
             placed = [g for g in chosen if kind_of(goals[g]) != "deck"]  # one place for everything a learner works on
             counts["family"] = [sum(len(places[g]) == 1 for g in placed), len(placed)]
-            tasks = {g for g in chosen if kind_of(goals[g]) == "task"}
-            counts["incourse"] = [len(tasks - beyond), len(tasks)]
+            # The course scope also counts the targets at the root of a view, which lie in no section (`loose`).
+            targets = set(placed) | {g for g in loose if kind_of(goals[g]) != "deck"}
+            counts["incourse"] = [len(targets - beyond), len(targets)]
         return counts
 
     result = {}
@@ -458,11 +499,12 @@ def measure_subject(config, files, objects, marker=None, task_marker=None, catal
             for section in (section for entry in entries for section in entry):
                 for goal_id in section.authored:
                     places[goal_id].add(section.id)
-            # The units are counted in the largest view, the Leistungskurs. A task beyond its course shows in the
+            # The units are counted in the largest view, the Leistungskurs. A target beyond its course shows in the
             # view of the other course, so it is looked for in all of them.
-            together = places, set().union(*(beyond_course(entry, goals) for entry in entries))
+            together = places, set().union(*(beyond_course(entry, goals, lookup) for entry in entries))
+            loose = set().union(*(entry.root.own for entry in entries)) - (upper if stage == "SekI" else set())
             units = unit_counter(sections, goals, live)
-            whole = {**units([s for s in sections if s.parent is None]), **goal_counts(mine, land, together)}
+            whole = {**units([s for s in sections if s.parent is None]), **goal_counts(mine, land, together, loose)}
             result[f"{land}/{stage}"] = whole
             if stage == "all" or len(chosen_stages) == 1:
                 continue
@@ -625,13 +667,21 @@ def measure(commit, plan, objects, cache, rules):
     marker, task_marker, catalog_marker = ((plan.get(rule) or {}).get("marker") for rule in RULES)
     markers = tuple(filter(None, (marker, task_marker, catalog_marker, catalog_marker and CATALOG_RULE_BACKEND)))
     files = tree(commit, markers)
+    # A goal may require a goal of another subject's catalog; the catalogs are read once per commit for that.
+    catalogs = [blob for path, blob in sorted(files.items())
+                if path.startswith(GYMNASIUM + "canonical/DE_DEU_S_GYM_CANONICAL_")]
+    everything = {goal["id"]: goal for blob in catalogs for goal in objects.json(blob).get("goals") or []}
     counts, live = {}, set()
     for subject, config in [*plan["subjects"].items(), ("course", None)]:
         chosen = inputs(config, files, markers)
-        key = hashlib.sha256(json.dumps([rules, config, sorted(chosen.items())]).encode()).hexdigest()
+        catalog = config and files.get(GYMNASIUM + f"canonical/DE_DEU_S_GYM_CANONICAL_{config['catalog']}.de.json")
+        foreign = required_elsewhere({goal["id"]: goal for goal in objects.json(catalog)["goals"]},
+                                     everything) if catalog else {}
+        key = hashlib.sha256(json.dumps([rules, config, sorted(chosen.items()), sorted(foreign.items())]).encode()
+                             ).hexdigest()
         if key not in cache:
-            cache[key] = (measure_subject(config, chosen, objects, marker, task_marker, catalog_marker) if config
-                          else measure_course(chosen, objects))
+            cache[key] = (measure_subject(config, chosen, objects, marker, task_marker, catalog_marker, foreign)
+                          if config else measure_course(chosen, objects))
             live |= set(chosen.values()) - {files.get(name) for name in markers}
         counts[subject] = cache[key]
     register = (plan.get("findings") or {}).get("register")
@@ -639,7 +689,7 @@ def measure(commit, plan, objects, cache, rules):
         if subject in counts:
             counts[subject] = {**counts[subject], "findings/all": corrected}
     if live:
-        objects.keep_only(live)
+        objects.keep_only(live | set(catalogs))  # the catalogs are read in every commit
     return counts
 
 
@@ -690,6 +740,11 @@ def series(log, subject, scope, kind):
         if pair:
             points.append((entry["time"], pair[0], pair[1]))
     return with_baselines(points)
+
+
+def by_open(points):
+    """Count a kind marked `byOpen` by what is open: progress is how much less is open, not how much more is done."""
+    return [(when, done - total, total) for when, done, total in points]
 
 
 def done_at(points, when):
@@ -764,7 +819,7 @@ def paces(log, plan, phases, now):
     def columns(kind, scopes, since=0):
         found = [[point for point in series(log, *scope, kind) if since is not None and point[0] >= since] for scope in scopes]
         if plan["kinds"][kind].get("byOpen"):  # the work removes a faulty item; the good ones it adds are no progress
-            found = [[(when, done - total, total) for when, done, total in column] for column in found]
+            found = [by_open(column) for column in found]
         return found
 
     common, own = {}, {}
@@ -814,8 +869,11 @@ def forecast(log, plan, now):
                 done, total = sum(c[-1][1] for c in columns), sum(c[-1][2] for c in columns)
                 if total <= 0:
                     continue
+                # The last seven days count as the pace does: for a kind marked `byOpen`, 9 of 10 and then 10 of 11
+                # is no step, because one is still open.
+                moved = [by_open(c) for c in columns] if plan["kinds"][kind].get("byOpen") else columns
                 row = {"kind": kind, "done": done, "total": total, "open": total - done,
-                       "week": done - sum(done_at(c, now - 7 * DAY) for c in columns),
+                       "week": sum(c[-1][1] for c in moved) - sum(done_at(c, now - 7 * DAY) for c in moved),
                        "points": steps([[e["time"], sum(done_at(c, e["time"]) for c in columns)] for e in log])}
                 # What a scope leaves out of its total because it does not apply there (`lands/all`: the combinations
                 # of Land and stage that do not hold the subject), as of the latest commit.
