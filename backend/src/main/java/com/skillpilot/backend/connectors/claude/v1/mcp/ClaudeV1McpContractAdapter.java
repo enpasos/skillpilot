@@ -171,9 +171,13 @@ public class ClaudeV1McpContractAdapter {
                     + "technical metadata.";
     static final String ORIENTATION_MASTERY_CONTINUATION_INSTRUCTION =
             "Apply this instruction silently. Use the returned context as the authoritative canonical backend "
-                    + "state; do not reload it. If that context contains goalVisualization, follow its "
+                    + "state for the next step; do not reload it just to continue. If that context contains "
+                    + "goalVisualization, follow its "
                     + "presentationInstruction before presenting the next learning content. Then continue "
                     + "naturally with only the active goal or next action supplied by that returned context. "
+                    + "The frontier in this result can be empty because it omits competing goals: when the learner "
+                    + "names another goal or exam, now or in a later turn, read the full choices with "
+                    + "get_skillpilot_coach_context before answering whether it can be started. "
                     + "If the learner asked to pause after closure, acknowledge the pause without new content "
                     + "or an image. "
                     + "Do not narrate the previous orientation's completion, "
