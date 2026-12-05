@@ -1856,13 +1856,14 @@ was submitted, deployed or published.
   developer portal. Name, endpoint, Skill and references are those of 1.2.0,
   so the web test record carries over. The source of 1.2.1 is on `main` since
   pull request #385, and at his request of the same day the Marketplace export
-  is pinned to it (source commit `f458a3a46b`). 1.2.1 was published in the
+  was pinned to it (source commit `f458a3a46b`). 1.2.1 was published in the
   personal Marketplace on 5 December 2026 (public revision `4c12e53dd6`,
   Marketplace pull request #21) and not submitted; deploying and submitting
   stay his instructions. Version 1.2.2 (5 December 2026, prepared, not
   published) makes `README.md` and `SETUP.md` the public listing texts for
   learners and Anthropic's reviewers, names the publisher simply as "enpasos" in the manifest and the README, and
-  changes nothing else. (2) The first
+  changes nothing else. Its source is on `main` since pull request #400, and
+  the Marketplace export is pinned to it (source commit `a704ef63d2`). (2) The first
   carousel image shows the opening of upper-stage Mathematics; the Physics
   opening image spells "erklaeren". (3) Evidence for the four shared security
   records (24-hour learning session, separation of OAuth and learning
