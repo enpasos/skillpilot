@@ -249,8 +249,8 @@ built:
   phase 3): no opening, `LU-R1`, no English label, no promise, `LU-R3`. No
   reader refuses a view for a level 2 or 3 finding. The progress dashboard
   cuts its phases 2 and 3 a little differently since 5 December 2026 (a unit
-  without a task of its own counts in phase 3, a task beyond its course in
-  phase 2; see the dashboard in the decision on progress above); the levels
+  without a task of its own counts in phase 3, a goal or task beyond its course
+  in phase 2; see the dashboard in the decision on progress below); the levels
   of the findings report are unchanged.
 - **Readers.** `validate:composition-views` and `validate:learning-units` stay
   hard for level 1 and, unchanged, for the linear algebra course. For views,
@@ -540,19 +540,22 @@ new form (the level of the linear algebra course).
 - **The cut between phases 2 and 3 (5 December 2026, changed by Claude at the
   Product Owner's request to improve it, and reported to him).** A blunder of
   phase 2 is what harms a learner today and what a package can remove. Per
-  Land and stage the dashboard counts there: tasks in the unit of what they
-  examine; goals and tasks that directly require only goals of their course
-  (new: open is a Grundkurs goal or task that directly requires a goal of
-  the Leistungskurs only, or the reverse, also when that goal belongs to
-  another subject's catalog, where its course is read (a Physics goal of
-  both courses that requires a Mathematics goal of the Leistungskurs); each
-  such goal or task counts once, however many of these prerequisites it has,
-  and what builds on it is not open as well; targets directly at the root of
-  a view, in no section, count too; a view without a course has nothing
-  open; goals are counted since the same day, after a trial showed that 20
-  Hessian goals carry such a prerequisite and bring further tasks beyond
-  their course with them); units with at most 8
-  understanding goals; an order of units without a circle; and goals and
+  Land and stage the dashboard measures whether tasks sit in the unit of what
+  they examine. It uses the non-G8 view with the most regular targets in its
+  sections (first by filename on a tie). The dashboard follows the backend's
+  precedence for target and preparation entries and filters targets by Land,
+  including provenance and source mappings, and by stated duration. Across
+  all non-G8 views of that Land and stage it also measures course scope.
+  A Grundkurs goal or task is open if it directly requires a goal exclusive
+  to the Leistungskurs, and vice versa, also when that goal belongs to
+  another subject's catalog. The prerequisite's own catalog gives its course,
+  except in Bavaria, where the Mathematics view decides it for Mathematics
+  goals, including those required by another subject. Each affected target
+  counts once, however many of these prerequisites it has.
+  Targets directly at the root of a view count too. A view without a course
+  has no such finding. The measure began counting goals after a trial found 20
+  Hessian goals with such a prerequisite. Phase 2 also counts units with at
+  most 8 understanding goals, an order without a circle, and goals and
   tasks with one place in the views of the Land. A unit without a task of its
   own moved to phase 3: a task of the unit above usually examines its goals,
   every cut of a unit above 8 goals adds such units and so made the number
@@ -564,9 +567,9 @@ new form (the level of the linear algebra course).
   because the view of the upper stage alone has no lower-stage sections and
   gives the lower-stage content it needs places of its own; where the task
   rule puts a task depends on the course and is no difference either.
-  Measured on main `83a6879132`: beyond their course are 15 of 142 tasks of
-  the Hessian upper stage in Physics (14 of the Grundkurs, one of the
-  Leistungskurs) and 18 of 110 in Mathematics, the same catalog tasks again
+  The earlier task-only measurement on main `83a6879132` found 15 of 142 tasks
+  beyond their course in Hessian upper-stage Physics (14 of the Grundkurs,
+  one of the Leistungskurs) and 18 of 110 in Mathematics, the same catalog tasks again
   in every other Land (210 of 2,600 and 249 of 2,674), 8 of 400 in Chemistry,
   12 of 21 in Biology and none in Economics. Without one place per stage are
   2 of 640 goals and tasks of the Hessian upper stage in Mathematics and none
@@ -3204,6 +3207,72 @@ Records:
 and
 `curricula/DE/Gymnasium/quality/learning-units/physics-he-q4-child-structures-2026-12-04/`.
 
+**E.5 to E.7 cut of Hessian Physics, 5 December 2026 (decided by Claude under
+the Product Owner's standing approval, built by an Opus 5.5 agent, reviewed
+independently by a Codex run).** In the eight Hessian views with the upper
+stage, the optional topics E.5 to E.7 each have a fixed order of children. E.5
+groups gravitation into planetary motion, astronomical worldviews and a
+deepening on gravitational potential and energy (5, 4 and 2 regular
+understanding goals in the Grundkurs, 5, 4 and 5 in the Leistungskurs). E.6
+covers internal energy and the two laws, the ideal gas, entropy as a state
+quantity, entropy balance, microstates and efficiency (4, 7, 7, 5, 4 and 6
+goals). E.7 covers torque, angular momentum and rotational energy, then
+precession and applications (5 and 4). Prerequisites carry the sequence in E.6
+and E.7. The last step in E.5 is a teaching decision. Each view gains eleven
+section IDs and keeps every earlier section and every entry with its role and
+learning-place flag. The catalog clusters stay whole. Only target entries
+move, and preparations acquired at a topic stay there before its children. In
+the Leistungskurs the target entry `eb31f0a7` brings its three Grundkurs-only
+goals into “Astronomische Weltbilder” before `6d18104b`, which needs them.
+That child shows four regular goals and these three prerequisites. The catalog
+and the other views keep their contents. All 1,112 combinations of view and
+visible task keep their task placement. The topic tasks follow the children
+and the two mixed tasks still close the Einführungsphase. The plan comparison
+replayed 92 stored blocks across twelve profiles with the same selection,
+offer, continuation and restoration. Four further foci were already
+unavailable. Fresh selections of 44 blocks differ only in order. The permanent
+fixture
+`backend/src/test/resources/fixtures/he-physics-e5-e7-before-cut-20261205.json`
+covers 34 blocks across six profiles. The timing of Mathematics prerequisites
+is unchanged. The topic labels keep “(nicht verbindlich)”. Elective extensions
+for mixed children, the course tags or prerequisite of `6d18104b`, English
+labels and closing tasks for all eleven children remain open.
+See the [E.5 to E.7 record](curricula/DE/Gymnasium/quality/learning-units/physics-he-e5-e7-child-structures-2026-12-05/README.md).
+
+**Lower-stage cut of Hessian Physics, 5 December 2026 (decided by Claude under
+the Product Owner's standing approval, built by an Opus 5.5 agent, reviewed
+independently by a Codex run).** The four cross-stage views for G9 or with no
+duration and the lower-stage G9 view follow the G9 syllabus (printed pages 6,
+9 and 11). Each of three sections gains three children. In 7.1 the ray model
+(6 understanding goals) precedes both reflection and refraction (3) and
+lenses, the eye and safety (3). In 7.4 the properties of bodies (4) stand on
+their own, and motion (1) precedes forces (7, or 8 in the pure lower stage).
+In 8.2 static electricity and voltage (3) precede circuits (8), then household
+applications and safety (5). These five links follow actual prerequisites.
+Each view gains nine section IDs. Every earlier section keeps its goals, each
+entry keeps its role and learning-place flag, and the timing of Mathematics
+prerequisites is unchanged. Clusters stay whole and preparations stay at the
+parent before its children. The catalog, other views and section 8.1 keep
+their contents. In each view the task rule assigns 14 tasks from the existing
+exercise collections to the new children. The sole authored task move is
+`d513289a` with its goal `6ba20688` into the forces child of 7.4 in
+`de-he-seki-g9`. Both already lie in E.2 in the cross-stage views. Two tasks
+still close 7.1, one closes 8.2 and seven close the whole lower stage. Five of
+those seven examine goals of the three regrouped sections. The plan comparison
+replayed all 166 blocks that could be created across seven profiles with the
+same selection, offer, continuation and restoration. Nine further foci were
+already unavailable. Fresh selections of 63 blocks differ only in order. The
+permanent fixture
+`backend/src/test/resources/fixtures/he-physics-ps-before-cut-20261205.json`
+covers 70 blocks across three profiles. Open points include the place of
+mechanical energy (`722857cf`), total internal reflection (`58fc7852`) and
+lens imaging (`078ce4d2`), the fixed year groups in the generator and the
+elective boundaries in six children. The source-row comparison for those
+boundaries covers regular goals of 7.1, 7.4 and 8.2 only. The nine children
+still need English labels. The motion child and 7.4 as a whole each lack a
+closing task.
+See the [lower-stage record](curricula/DE/Gymnasium/quality/learning-units/physics-he-seki-child-structures-2026-12-05/README.md).
+
 **E cut of Hessian Mathematics, 4 December 2026 (decided by Claude under the
 Product Owner's standing approval and reported to him; built by Codex).** In
 the eight Hessian Mathematics views that hold the upper stage the
@@ -3261,6 +3330,69 @@ ledgers are bound by sealed evidence and stay. The plan regression replays
 and leaves open, besides the goal under test, every assessment of the block
 that requires it. Record:
 `curricula/DE/Gymnasium/quality/learning-units/mathematics-he-e-child-structures-2026-12-04/`.
+
+**Q1 cut of Hessian Mathematics, 5 December 2026 (decided by Claude under the
+Product Owner's standing approval, built by Codex and reviewed independently
+by Claude).** In the eight views with the upper stage, Q1.3 now groups its
+understanding goals in three children, in list order with no prerequisite
+between them. "Integralfunktion und Hauptsatz vertiefen" holds 6 goals in the
+Grundkurs and 7 in the Leistungskurs, "Exponentialfunktionen mit
+ganzrationalen Funktionen verknüpfen" 3 and 6, and "Wachstums- und
+Zerfallsprozesse modellieren" 4 and 5. The first child groups only goals
+without a current Hessian source row of their own, so it can later become an
+elective extension. Three goals moved from Q1.3 to Q1.4, where the
+Kerncurriculum places the form approach for both courses. `dc3c6e19` has a
+source row there, while `d108ec1f` and `5ccf0d90` follow by content. This
+gives Q1.4 its first regular goals in all four Grundkurs views. The counts for
+Q1.1 through Q1.5 are now 7, 2, 13, 3 and 3 in the Grundkurs and 8, 7, 18, 5
+and 4 in the Leistungskurs. Each view gains three section IDs. Every view
+retains its catalog entries, roles, learning-place flags and existing section
+IDs. All 14 tested configurations retain their seed sets and closed learning
+bases. All 202,604 timing relations between Physics goals and Mathematics
+prerequisites retain their classification. The Mathematics package v1.3 has a
+new digest and redistribution ledger. The plan regression replays 84
+historical blocks across twelve configurations. A Q1.3 block still offers and
+resumes its captured form-approach goal in Q1.4 with its dependent assessments
+open. Task `5886c6e8` closes Q1.3. Its scoring covers the logistic model and
+its comparison with exponential growth. Logistic growth (also goal
+`848af536`), integration by parts and substitution (`226e5c66`), and solids of
+revolution (`6420e4be`) remain open Grundkurs content questions. Q1.2, Q1.4
+and the third child of Q1.3 have no task of their own. In the Grundkurs this
+also applies to Q1.1 and the second child of Q1.3.
+See the [Q1 record](curricula/DE/Gymnasium/quality/learning-units/mathematics-he-q1-child-structures-2026-12-05/README.md) and [PR #382](https://github.com/enpasos/skillpilot/pull/382).
+
+**Q2 cut of Hessian Mathematics, 5 December 2026 (decided by Claude under the
+Product Owner's standing approval, built by an Opus 5.5 agent, reviewed
+independently by a fresh Opus 5.5 agent, as Codex was at its usage limit).**
+In the eight views with the upper stage, the five Themenfelder Q2.1 to Q2.5
+cover calculus, vectors and figures in space, lines and planes, transition
+matrices and matrices for geometric transformations. Together they have 18
+children and 92 understanding goals per Grundkurs view, and 24 children and
+127 goals per cross-stage Leistungskurs view. The upper-stage-only
+Leistungskurs has 23 children and 122 goals because five volume goals there
+are preparations. A child needs a regular target, so those preparations remain
+directly in Q2.3. The former Q2 section "Skalarprodukt und Analytische
+Geometrie" keeps its ID and becomes the six-goal child "Gerade und Ebene:
+Lage, Schnittpunkt und Winkel" of Q2.3. Two goals move from Q2.3 to Q2.2 in
+both courses and five more move from Q2.3 to Q2.1 in the Leistungskurs. There
+`bd2c5e29` now closes Q2.1. Every leaf has at most eight understanding goals.
+Every earlier section ID survives. The task references stay in their authored
+exercise collection. Goal roles and learning-place flags, seed sets and closed
+learning bases of the 14 tested configurations, and the timing of Mathematics
+prerequisites in Physics are unchanged. The Mathematics package v1.3 has a new
+digest and redistribution ledger. The plan regression replays 72 stored blocks
+on six sections across twelve configurations. With dependent assessments open,
+a former Q2.3 block still offers and resumes the angle goal `265af6af`
+(Grundkurs) or the parameter goal `71683f37` (Leistungskurs and combined
+course). A block on the former supplements section likewise keeps `18be713b`.
+Ten of the 18 Grundkurs children and ten of the 24 cross-stage Leistungskurs
+children lack a task of their own, as do nine of the 23 upper-stage-only
+Leistungskurs children. The role and placement of the volume goals and the
+course-crossing prerequisites await catalog review. Two existing Q2.3
+preparations depend transitively on Q2.4. The independent review also recorded
+the missing LK label on "Parameter und zusammengesetzte Funktionen" and the
+partial replay of the pre-cut views in the new generator test.
+See the [Q2 record](https://github.com/enpasos/skillpilot/tree/abfb12132f5a3ff4f2382fa989cc97583f521be2/curricula/DE/Gymnasium/quality/learning-units/mathematics-he-q2-child-structures-2026-12-05) and [independent review](https://github.com/enpasos/skillpilot/pull/393#issuecomment-7440749098).
 
 **Achievable pass marks, Product Owner decision of 24 November 2026.** His
 words: pass marks must be achievable, without frustration for learners "who
