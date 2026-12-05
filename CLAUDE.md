@@ -1007,7 +1007,10 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   (published in the personal Marketplace on 5 December 2026, public revision
   `4c12e53dd6`, Marketplace pull request #21, not submitted) adds the listing
   icon and `privacyPolicyUrl` and nothing else, because Anthropic takes the listing
-  icon from the plugin folder only at the first save in its portal. The same
+  icon from the plugin folder only at the first save in its portal. Version
+  1.2.2 (5 December 2026, prepared, not published) makes README and SETUP
+  public listing texts, names the publisher simply as "enpasos" and changes
+  nothing else. The same
   day he decided what counts as evidence for the security gates (backend
   tests in the green CI of the production commit plus the observations on
   production, no manual MCP Inspector lane) and that the coach web test

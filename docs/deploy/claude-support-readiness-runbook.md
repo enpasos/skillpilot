@@ -63,11 +63,11 @@ the unauthenticated MCP challenge.
 
 During a backend rollout, the publication check accepts the exact immutable
 checked-in publication, the explicitly selected already published build
-**1.2.0**, or the current publication reproduced locally with the backend's
+**1.2.1**, or the current publication reproduced locally with the backend's
 deterministic build generator. The historical build is verified against its
 immutable archived dossier, recorded publication binding and retained archive;
 its expected index is reconstructed from local release metadata. Preparing
-**1.2.1** therefore does not require that successor to be deployed already.
+**1.2.2** therefore does not require that successor to be deployed already.
 The connector checks go to the host the served plugin names: the earlier host
 for a version below 1.2.0, the one endpoint from 1.2.0 on. A website and a
 connector of different states therefore never pass together.
