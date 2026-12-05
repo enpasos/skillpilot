@@ -181,8 +181,10 @@ else
   echo "Stash local changes..."
   git stash
 
-  echo "Hole Updates..."
-  git pull
+  # The fetch above is the only connection to GitHub, so the passphrase of
+  # the SSH key is asked once. The checked state is taken over as it is.
+  echo "Uebernehme den gelesenen Stand..."
+  git merge --ff-only "@{upstream}"
 
   deployment_engine_commit_after_pull="$(git rev-parse HEAD)"
   if [ "${deployment_engine_commit_after_pull}" != "${deployment_engine_commit_before_pull}" ]; then
@@ -317,10 +319,13 @@ npm run smoke:goal-source-rationales:deployment -- --base-url="${SMOKE_BASE_URL}
     `systemd` service, lacks a command-specific passwordless restart grant, or
     lacks `pdfinfo`/`pdftohtml`. It never opens a general `sudo` password
     prompt.
-3.  **`git stash` + `git pull`**: the current script assumes deployment happens
-    from a possibly dirty working tree and protects the pull by stashing first.
-    If the pull changes `HEAD`, it restarts the newly checked-out deployment
-    engine before continuing. For the coordinated stable-origin cutover, first
+3.  **`git fetch` + `git stash` + fast-forward**: the script connects to GitHub
+    once (`git fetch`), so an SSH key with a passphrase asks for it once. It
+    assumes deployment happens from a possibly dirty working tree, stashes
+    first and then takes over exactly the fetched and checked state with
+    `git merge --ff-only "@{upstream}"`; a checkout with commits GitHub does
+    not know is refused before any build. If the update changes `HEAD`, it
+    restarts the newly checked-out deployment engine before continuing. For the coordinated stable-origin cutover, first
     preserve generated server files and prepare the exact verified source, then
     use `SKILLPILOT_SKIP_GIT_UPDATE=1` to avoid stashing or changing that source.
     See the [cutover runbook](openai-stable-origin.md).
