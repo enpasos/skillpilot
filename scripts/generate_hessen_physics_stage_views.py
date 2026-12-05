@@ -1091,8 +1091,159 @@ def q4_topic_groups(topics):
         yield parent, sections
 
 
+# Hessian Einführungsphase, the elective topic fields E.5 to E.7: child sections in learning order. Only targets move;
+# preparations acquired in a topic stay at that topic (as in Q3 and Q4), so learning places and the timing of their
+# Mathematics prerequisites are unchanged. The catalog clusters eb31f0a7, 423e21b9, 5e7c8fdb and 7c33dae8 stay whole.
+E6_TOPIC = "he-physics-topic-df11eb33-4900-52bf-93b3-eb82ff0f9a28"
+E7_TOPIC = "he-physics-topic-9743baad-9371-52b6-98ee-72bc6dc68701"
+
+E_PHASE_CHILD_GROUPS = {
+    E5_TOPIC: (
+        ("physics-e5-gravitation-planets", "Massenanziehung und Planetenbewegung", (
+            "92d8f398-0c9f-523c-88d7-44165b6b4768",
+            "156edddc-ce8d-580d-8d17-d9376d59e60e",
+            "eb0ffdea-c12d-56df-b7e8-c0297d2f8aff",
+            "60211ac1-cbe1-5182-87ef-673a068c5b0a",
+            "497f1311-17d6-56ff-afb1-422a738e5c16",
+        )),
+        ("physics-e5-worldviews", "Astronomische Weltbilder", (
+            "eb31f0a7-f6c0-5737-b09a-90ce3eff41b3",
+            "423e21b9-0d0c-5709-899d-7ab738b55e36",
+            "6d18104b-5704-5c45-b39a-2c84565b1796",
+        )),
+        ("physics-e5-potential-energy-kepler", "Vertiefung: Gravitationspotenzial, Energie und Kepler-Gesetze", (
+            "a42f91a4-0d21-5aa9-ae11-f48be6f2e431",
+            "594f7f21-6b8a-531c-8424-5f1dcbaf0f23",
+            "e359f8bb-6106-44aa-9edf-694528d2d2a9",
+            "16caf92e-2800-57d1-946c-5b92ce848a96",
+            "89cadf81-143b-5f6b-82bd-29ba20d92a1b",
+        )),
+    ),
+    E6_TOPIC: (
+        ("physics-e6-internal-energy-laws", "Innere Energie und die beiden Hauptsätze", (
+            "88d07c80-5d7d-5c70-b385-b22769381e44",
+            "2088ccf0-48f4-51d4-be5f-67affd0fb099",
+            "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+            "912a5489-abcc-55f9-8f1a-9ee1e2d7fd9d",
+        )),
+        ("physics-e6-ideal-gas", "Ideales Gas und Zustandsänderungen", (
+            "37b33812-d428-5953-852e-57a53a4347fe",
+            "cd1903a5-d70a-5320-9124-b6b24917ba14",
+            "fb73c94b-6a23-5351-8fef-db2c2533e361",
+            "7fe3022f-fad0-5f41-af1c-d55ff214ebc6",
+            "7982cd8e-2151-59e7-858d-c1361c5d249e",
+            "93ece389-78c5-5141-9ef1-c68bd558306e",
+            "23c5382a-4b0f-5715-84b5-cf87b8323152",
+        )),
+        ("physics-e6-entropy-state", "Entropie als Zustandsgröße", (
+            "36c4590c-6032-5a37-b660-f15951dee076",
+            "0de2ca8c-7272-59ed-9c89-0971d6ce2f47",
+            "239aac49-1137-5df5-b197-49e72292e40c",
+            "e713dc34-beeb-5807-8a90-f872e049aa4e",
+            "6e79ef4a-2666-5f7a-885c-b175954506f8",
+            "741e7056-69e4-59be-a159-0e2583d748d1",
+            "eaef821b-4dbe-52a4-a0e2-574e5ce2040d",
+        )),
+        ("physics-e6-entropy-balance", "Entropiebilanz und Richtung der Vorgänge", (
+            "14099861-897c-53f4-8c6c-48d088ee9f01",
+            "be921c3b-7db9-50b5-a110-92f31673fc62",
+            "81a45dec-37be-529b-89ce-2f3101237293",
+            "616ac6cf-901b-509a-8cbb-bd422ddecf05",
+            "91b20476-12cf-50d6-880a-ea509ffe8a9a",
+        )),
+        ("physics-e6-entropy-microstates", "Entropie und Mikrozustände", (
+            "b61d233a-1902-526b-a9b5-6b3d553f4013",
+            "b6dfd3e6-2dd3-5983-9a27-7e7db70e8db8",
+            "77604656-7ffe-516c-8af3-7cbe7de2f2a4",
+            "161502b8-e52d-58d0-8f01-9f777b56d392",
+        )),
+        ("physics-e6-efficiency", "Wirkungsgrad und Energieentwertung", (
+            "d0cebf18-8b2a-52d6-857d-ef18cd64541c",
+            "18058384-a1bc-5ba2-8f5d-1fe9498acbf0",
+            "73b5af24-7750-520a-bb16-43136ce19a5c",
+            "cbdc0b5f-8a48-5ade-be53-ab6aacaa3e73",
+            "5e7c8fdb-8027-5a54-9e43-e1100da6fbdb",
+        )),
+    ),
+    E7_TOPIC: (
+        ("physics-e7-torque-angular-momentum", "Drehmoment, Drehimpuls und Rotationsenergie", (
+            "cf570e66-2ce2-5923-9033-c97d74119553",
+            "37f17e7e-9fcf-5dca-ac10-e94cb8420be5",
+            "642aebd7-66cd-5a50-b543-73c4b207525d",
+            "c2c3cdc5-3e87-47c4-89fd-4eb2c5c2f2ea",
+            "5a951a0b-fd6c-51a1-9ffb-2a34ed6d3931",
+        )),
+        ("physics-e7-precession-applications", "Präzession und Anwendungsbeispiele für Drehbewegungen", (
+            "b49e0f6b-df2a-5643-b3ce-a9dfdf25f3bc",
+            "7c33dae8-f57a-51a1-a1b4-75ee6d5b200e",
+        )),
+    ),
+}
+
+
+def e_phase_child_generation_input(view):
+    """Restore the flat E.5 to E.7 topics of the shared compiler's input in its private working copy."""
+    keys = {key for sections in E_PHASE_CHILD_GROUPS.values() for key, _, _ in sections}
+    if not keys & q3_topics(view).keys():
+        return view
+    result = copy.deepcopy(view)
+    topics = q3_topics(result)
+    for topic, sections in E_PHASE_CHILD_GROUPS.items():
+        parent = topics.get(topic)
+        if parent is None:
+            continue
+        members = []
+        for key, _, _ in sections:
+            child = topics.get(key)
+            if child is not None:
+                parent["children"].remove(child)
+                members.extend(child["children"])
+        support = [node for node in parent["children"] if node.get("projectionRole") == "prerequisiteOnly"]
+        rest = [node for node in parent["children"] if not any(node is kept for kept in support)]
+        parent["children"] = support + members + rest
+        parent.pop("childOrder", None)
+    return result
+
+
+def author_e_phase_child_structure(view):
+    """Group the E.5 to E.7 targets into their child sections, with a fixed chain in list order."""
+    topics = q3_topics(view)
+    if E6_TOPIC not in topics:
+        return view
+    raw = role_atoms(view)["target"]
+    seeds = course_seeds(raw, GOALS, view["scope"])
+    basis = seeds | {required for seed in seeds for required in prerequisites(seed)}
+    def atoms(node):
+        return learning_atoms(node, raw & basis, basis)
+    for topic, sections in E_PHASE_CHILD_GROUPS.items():
+        parent = topics.get(topic)
+        if parent is None:
+            continue
+        children = parent["children"]
+        wanted = {r for _, _, refs in sections for r in refs}
+        references = {}
+        for node in list(children):
+            goal = node.get("goalId")
+            if goal in wanted and node.get("projectionRole", "target") == "target" and not node.get("acquisitionPlacement"):
+                if goal in references:
+                    raise ValueError(f"{view['viewId']}: repeated E-phase target {goal} in {topic}")
+                references[goal] = node
+                children.remove(node)
+        ordered = [structure(key, label, [references[r] for r in refs if r in references]) for key, label, refs in sections]
+        ordered = [section for section in ordered if section["children"]]
+        support = [node for node in children if node["kind"] != "structure" and node.get("projectionRole") == "prerequisiteOnly"]
+        rest = [node for node in children if not any(node is kept for kept in support)]
+        parent["children"] = support + ordered + rest
+        fixed = [(b["id"], a["id"]) for a, b in zip(ordered, ordered[1:])]
+        parent["childOrder"], _ = partial_order(
+            [child for child in parent["children"] if child["kind"] == "structure"], atoms,
+            lambda goal: set(GOALS[goal].get("requires", [])), fixed)
+    return view
+
+
 def q4_generation_input(view):
     """Restore the shared stage compiler’s input in its private working copy."""
+    view = e_phase_child_generation_input(view)
     topics = q3_topics(view)
     if "physics-q4-double-slit" not in topics:
         return view
@@ -1125,7 +1276,7 @@ def author_q4_structure(view):
     """Group existing Q4 references, including compact catalog subtrees and both historical child IDs."""
     topics = q3_topics(view)
     if Q4_QUANTA not in topics:
-        return view
+        return author_e_phase_child_structure(view)
     raw = role_atoms(view)["target"]
     seeds = course_seeds(raw, GOALS, view["scope"])
     basis = seeds | {required for seed in seeds for required in prerequisites(seed)}
@@ -1160,7 +1311,7 @@ def author_q4_structure(view):
         parent["childOrder"], _ = partial_order(
             [child for child in children if child["kind"] == "structure"], atoms,
             lambda goal: set(GOALS[goal].get("requires", [])), fixed)
-    return view
+    return author_e_phase_child_structure(view)
 
 
 def q3_generation_input(view):
