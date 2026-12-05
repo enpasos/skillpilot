@@ -63,7 +63,11 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
             "1a037489-3c95-540b-8cae-0acd360358ee",
             "fdcd5faf-f9bf-4fa9-87f4-4e22d8d3387c",
             "af1094c1-511a-5aae-9e0a-3e9196a82d9a",
+            "eb1ea150-ec6c-5000-bce3-f46c820dccf8",
+            "d18d4190-ddc1-5181-b1b6-e79947b737c2",
+            "e5c33afc-a233-50ff-a17f-63c085dfb89c",
         }
+        induction_lk_only = "d18d4190-ddc1-5181-b1b6-e79947b737c2"
         power = "b92827a7-5d62-5fdb-a6f5-ac44461f4a7b"
         for path in sorted(generator.DIRECTORY.glob("de-he-*.view.json")):
             view = json.loads(path.read_text())
@@ -77,6 +81,8 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
                 self.assertEqual(section["id"], "physics-q2-induction-foundations")
                 roles = generator.role_atoms({"rootNodes": [section]})
                 self.assertEqual(roles["target"], induction)
+                expected_seeds = induction - ({induction_lk_only} if view["scope"]["courseProfile"] == "GK" else set())
+                self.assertEqual(generator.course_seeds(roles["target"], generator.GOALS, view["scope"]), expected_seeds)
                 q1 = generator.role_atoms({"rootNodes": [find(view, "physics-q1")]})
                 self.assertTrue(induction.isdisjoint(q1["target"]))
                 if stage == "SekII":
