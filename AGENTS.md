@@ -625,9 +625,13 @@ instructions of that result say so and send the coach to a fresh context when
 the learner names another goal or exam. The instruction after an orientation
 goal lacked the sentence until 5 December 2026: the coach then told a learner
 that a reachable goal could not be started (found by the coach test scenario
-`unit-choice-cards-recall`; `ClaudeV1McpContractTest` holds the sentence). A
-new continuation instruction that returns a context with an emptied
-`frontier` needs the same sentence.
+`unit-choice-cards-recall`; `ClaudeV1McpContractTest` holds the sentence). In
+both instructions the named request comes before the automatic successor and
+its goal image, also when the learner names the goal in the answer that
+accepts the closure: the image instruction makes the renderer the next tool,
+so the order of the sentences decides. A new continuation instruction that
+returns a context with an emptied `frontier` needs the same sentence in the
+same place.
 
 ## Product decision on card memorization with learning units
 
