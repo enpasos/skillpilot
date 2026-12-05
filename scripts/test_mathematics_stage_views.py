@@ -1169,6 +1169,153 @@ class MathematicsStageViewsTest(unittest.TestCase):
             n.he_q4_groups = configured
             n.current_view_id = None
 
+    def test_hessian_q4_cut_drops_nothing_silently(self):
+        # Codex review of MQ4 (5 December 2026, finding 3): the step refuses a structure below Q4 that the group file does
+        # not name (a renamed leaf survived a second run in de-he-lk-g9), a configured goal that does not stand in its
+        # origin Themenfeld (one wrong character in a goal ID left the first leaf with four of its five goals), and a move
+        # whose origin is not where the goal stood before the cut. Every case runs in memory on a copy of a cut view or
+        # of its pre-cut tree; the committed views stay untouched.
+        n = self.normalizer
+        configured = n.he_q4_groups
+        moves = {move['goalId'] for move in configured['moves']}
+
+        def sections(nodes):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    yield node
+                    yield from sections(node['children'])
+
+        def entries(node):
+            for child in node['children']:
+                if child['kind'] == 'structure':
+                    yield from entries(child)
+                else:
+                    yield child
+
+        def ids(view):
+            return {node['id']: node for node in sections(view['rootNodes'])}
+
+        def normalize(view):
+            authority = n.authority_views.pop(view['viewId'], None)
+            try:
+                return n.normalize(view)
+            finally:
+                if authority is not None:
+                    n.authority_views[view['viewId']] = authority
+
+        def cut_view(name):
+            return read(VIEW_DIR / f'de-he-{name}.view.json')
+
+        def pre_cut(name, move_back=True):
+            # The tree before the cut: sections and leaves dissolved and, unless told otherwise, the three moved goals
+            # back in Q4.2, where they stood on 11e6c36a57.
+            view = cut_view(name)
+            by_id = ids(view)
+            for field in configured['fields']:
+                by_id[field]['children'] = list(entries(by_id[field]))
+            if move_back:
+                back = [entry for entry in by_id['he-upper-4-q4-3']['children'] if entry.get('goalId') in moves]
+                for entry in back:
+                    by_id['he-upper-4-q4-3']['children'].remove(entry)
+                    by_id['he-upper-4-q4-2']['children'].append(entry)
+            return view
+
+        def refused(view, message):
+            with self.assertRaisesRegex(ValueError, message):
+                normalize(view)
+
+        first_leaf = configured['children'][0]
+        self.assertEqual(first_leaf['id'], 'he-upper-4-q4-1-parameter-effects')
+        goal = first_leaf['goalIds'][0]
+        typo = goal[:-1] + ('0' if goal[-1] != '0' else '1')
+        moved_goal = configured['moves'][0]['goalId']
+        try:
+            for name in ('lk-g9', 'gk-g9'):
+                # Positive control: the reconstructed pre-cut tree passes every guard and gives the committed view.
+                with self.subTest(view=name, case='pre-cut tree'):
+                    self.assertEqual(normalize(pre_cut(name)), cut_view(name))
+                for renamed in ('he-upper-4-q4-1-calculus', 'he-upper-4-q4-2-problem-solving'):
+                    with self.subTest(view=name, case=f'renamed {renamed}'):
+                        view = cut_view(name)
+                        ids(view)[renamed]['id'] = renamed + '-old'
+                        refused(view, f'structures below Q4 that the Q4 group file does not name: \\[\'{renamed}-old\'\\]')
+                with self.subTest(view=name, case='goal outside its origin'):
+                    view = cut_view(name)
+                    by_id = ids(view)
+                    entry = next(child for child in by_id[first_leaf['id']]['children'] if child.get('goalId') == goal)
+                    by_id[first_leaf['id']]['children'].remove(entry)
+                    by_id['he-upper-4-q4-3']['children'].append(entry)
+                    refused(view, f'Q4 goal {goal} of {first_leaf["id"]} is missing from its origin he-upper-4-q4-1$')
+                with self.subTest(view=name, case='moved goal not at its origin before the cut'):
+                    refused(pre_cut(name, move_back=False),
+                            f'Q4 goal {moved_goal} of he-upper-4-q4-3-further-topics is missing from its origin he-upper-4-q4-2$')
+                n.he_q4_groups = copy.deepcopy(configured)
+                n.he_q4_groups['children'][0]['goalIds'][0] = typo
+                for state, view in (('cut', cut_view(name)), ('pre-cut', pre_cut(name))):
+                    with self.subTest(view=name, case=f'one wrong character in a goal ID, {state}'):
+                        refused(view, f'Q4 goal {typo} of {first_leaf["id"]} is missing from its origin he-upper-4-q4-1$')
+                n.he_q4_groups = copy.deepcopy(configured)
+                n.he_q4_groups['moves'][0]['origin'] = 'he-upper-4-q4-1'
+                with self.subTest(view=name, case='wrong origin of a move'):
+                    refused(pre_cut(name), f'Q4 goal {moved_goal} of he-upper-4-q4-3-further-topics is missing from its '
+                                           'origin he-upper-4-q4-1$')
+                    # On a cut view the goal already stands in its destination, so only a pre-cut tree shows its origin.
+                    self.assertEqual(normalize(cut_view(name)), cut_view(name))
+                for origin in ('q4', 'he-upper-4-q4-3'):
+                    n.he_q4_groups['moves'][0]['origin'] = origin
+                    with self.subTest(view=name, case=f'origin {origin}'):
+                        refused(cut_view(name), f'move of {moved_goal} names no other Themenfeld as origin')
+                n.he_q4_groups = configured
+        finally:
+            n.he_q4_groups = configured
+            n.current_view_id = None
+
+    def test_hessian_q4_pure_groups_have_no_hessian_upper_stage_row(self):
+        # Codex review of MQ4 (finding 4): number theory and cryptology (G) and the deepenings on complex numbers (Q4.3-2)
+        # stay pure groups, a later elective extension, so no goal of theirs carries a row of the current Hessian
+        # upper-stage source binding. The goals are read from the four cut Leistungskurs views and the rows from the
+        # binding's mappings and decisions (a bound cluster counts for its atoms), never from the group file.
+        n = self.normalizer
+        binding = read(ROOT / 'curricula/DE/Gymnasium/mapping/DE-HE/upper-secondary/'
+                              'hessen_math_upper_secondary_source_extraction_to_canonical_math.review.json')
+        bound = ({mapping['canonicalGoalId'] for mapping in binding['mappings']}
+                 | {goal for decision in binding['decisions'] for goal in decision['canonicalGoalIds']})
+        with_row = bound.union(*(n.atoms(goal) for goal in bound))
+        pure = {'he-upper-4-q4-2-number-theory': 11, 'he-upper-4-q4-3-further-topics': 3}
+
+        def sections(nodes):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    yield node
+                    yield from sections(node['children'])
+
+        def held(node):
+            atoms = set()
+            for child in node['children']:
+                if child['kind'] == 'structure':
+                    atoms |= held(child)
+                elif child.get('goalId'):
+                    atoms |= n.atoms(child['goalId']) if child['kind'] == 'canonicalSubtree' else {child['goalId']}
+            return atoms
+
+        for name in ('lk', 'lk-g8', 'lk-g9', 'sekii-lk'):
+            view = read(VIEW_DIR / f'de-he-{name}.view.json')
+            by_id = {node['id']: node for node in sections(view['rootNodes'])}
+            for key, count in pure.items():
+                with self.subTest(view=name, group=key):
+                    self.assertEqual(len(held(by_id[key])), count)
+                    self.assertEqual(held(by_id[key]) & with_row, set())
+        # Counter-probe: a goal with a Q4.1 row of the binding, placed into a leaf of each group, is found.
+        rowed = next(goal for decision in binding['decisions'] if decision['topicCode'] == 'Q4.1'
+                     for goal in decision['canonicalGoalIds'] if not n.goals[goal].get('contains'))
+        view = read(VIEW_DIR / 'de-he-lk.view.json')
+        by_id = {node['id']: node for node in sections(view['rootNodes'])}
+        for key, leaf in (('he-upper-4-q4-2-number-theory', 'he-upper-4-q4-2-number-theory-fermat-rsa'),
+                          ('he-upper-4-q4-3-further-topics', 'he-upper-4-q4-3-further-topics')):
+            with self.subTest(case='goal with a row', group=key):
+                by_id[leaf]['children'].append(dict(kind='goalEntry', goalId=rowed))
+                self.assertEqual(held(by_id[key]) & with_row, {rowed})
+
     def test_hessian_ao_moves_two_upper_stage_task_places_without_role_change(self):
         # AO (5 December 2026, W3 and W4): in the two upper-stage views the H1 rows move 9634bfe1 (de-he-sekii-gk only)
         # to the E-phase exercises, as in the other five views without G8, and 0b2c68f9 into the E.1 child on special

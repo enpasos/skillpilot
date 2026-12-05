@@ -2423,7 +2423,10 @@ class Normalizer:
         whole Leistungskurs subtree of Q4.2) is opened into one explicit atom reference per atom; any other reference
         whose goals belong to several leaves is refused. The step refuses a view whose semester, Themenfelder or
         exercises are missing or not where the cut expects them, and a configuration whose section or leaf names no
-        Themenfeld or section as its parent. A replay first dissolves the sections and leaves it created earlier, so a
+        Themenfeld or section as its parent. Nothing configured is dropped silently: every goal of a leaf must stand in
+        the view below its origin Themenfeld (the one of its leaf, for a moved goal the origin the move names, or its
+        destination when the view is already cut), and after the step no structure below the semester may carry an ID
+        the configuration does not name. A replay first dissolves the sections and leaves it created earlier, so a
         second normalization produces the same structure.
         """
         config = self.he_q4_groups
@@ -2456,11 +2459,43 @@ class Normalizer:
                 raise ValueError(f'Q4 configuration: child {child["id"]} names no Themenfeld or section as parent')
         owners = {goal: child['id'] for child in children for goal in child['goalIds']}
         rank = {child['id']: {goal: i for i, goal in enumerate(child['goalIds'])} for child in children}
+        moved = {}
         for move in config['moves']:
             if field_of.get(owners.get(move['goalId'])) != move['destination']:
                 raise ValueError(f'Q4 configuration: move of {move["goalId"]} disagrees with its owning place')
+            if move['origin'] not in fields or move['origin'] == move['destination']:
+                raise ValueError(f'Q4 configuration: move of {move["goalId"]} names no other Themenfeld as origin')
+            moved[move['goalId']] = move
         known = set(field_of)
+        named = {semester, exercises, *fields, *known}
         atomized = set(config['atomizedClusters'])
+
+        def below(node):
+            for child in node['children']:
+                if child['kind'] == 'structure':
+                    yield child
+                    yield from below(child)
+
+        def held(node):
+            # Every atom referenced anywhere below a node, preparations and unnamed structures included.
+            atoms = set()
+            for child in node['children']:
+                if child['kind'] == 'structure':
+                    atoms |= held(child)
+                elif child.get('goalId'):
+                    atoms |= self.atoms(child['goalId']) if child['kind'] == 'canonicalSubtree' else {child['goalId']}
+            return atoms
+
+        already_cut = any(node['id'] in known for field_id in fields for node in below(sections[field_id]))
+        present = {field_id: held(sections[field_id]) for field_id in fields}
+        for child in children:
+            for goal in child['goalIds']:
+                move = moved.get(goal)
+                origins = ([move['origin']] + ([move['destination']] if already_cut else [])
+                           if move else [field_of[child['id']]])
+                if not any(goal in present[origin] for origin in origins):
+                    raise ValueError(f'{self.current_view_id}: Q4 goal {goal} of {child["id"]} is missing from its '
+                                     f'origin {" or ".join(origins)}')
         before = Counter(self.q4_entries(sections[semester]))
         roles = self.atomic_roles(view['rootNodes'])
         retained = defaultdict(list)
@@ -2541,6 +2576,9 @@ class Normalizer:
                 if node['parentId'] == field_id and node['id'] in built]
         if Counter(self.q4_entries(sections[semester])) != before or self.atomic_roles(view['rootNodes']) != roles:
             raise ValueError(f'{self.current_view_id}: the Q4 cut changed the entries or atomic roles of Q4')
+        unnamed = [node['id'] for node in below(sections[semester]) if node['id'] not in named]
+        if unnamed:
+            raise ValueError(f'{self.current_view_id}: structures below Q4 that the Q4 group file does not name: {unnamed}')
 
     def q4_entries(self, node):
         """Each atom of the entries below a section with its role and learning-place flag (a multiset)."""
