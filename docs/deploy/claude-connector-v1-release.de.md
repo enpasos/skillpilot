@@ -232,6 +232,11 @@ App-exklusives Review ausschließlich die Wiederholungsplanung ändert und dass 
 einzelnes Review die Mastery verändert. Claude Code ist nicht Teil der aktuellen Directory-Zusage,
 solange dafür kein eigener Abnahmenachweis vorliegt.
 
+Seit dem 5. Dezember 2026 ist dieser manuelle Plan keine Bedingung eines Release-Gates mehr
+(Abschnitt 10): Der automatisierte Coach-Test über die Weboberfläche benutzt die Tools und beide
+MCP Apps, und die Sicherheitsregeln stützen sich auf Backend-Tests und die Beobachtungen auf der
+Produktion. Der Plan bleibt für eine Verified-Prüfung durch Anthropic erhalten.
+
 ## 8. Rollback-Übung
 
 Die Übung ist vor der Einreichung empfohlen und blockiert sie nicht (Gate `rollback-drill`,
@@ -315,7 +320,7 @@ Supportumfang noch ersetzt sie die Abnahme des exakten Kandidaten.
 
 SkillPilots separate persönliche Git-Marketplace-Strecke ist in
 [`claude-personal-marketplace-release.md`](claude-personal-marketplace-release.md) spezifiziert.
-Sie exportiert ausschließlich die sechs geprüften Paketdateien in ein kleines eigenständiges
+Sie exportiert ausschließlich die geprüften Paketdateien (acht ab 1.2.1) in ein kleines eigenständiges
 Repository, bindet sie an die bestehende Version und den SHA-256-Wert der Direktinstallation und
 verlangt lokale, strikte CLI-, Remote-Repository-, Clean-Account-Installations- sowie
 Update-Verifikationen. Solange ihr Aktivierungszustand
@@ -356,6 +361,21 @@ installiertem SkillPilot Coach 1.2.0 besteht. Der Lauf `2026-12-04T19-22-53.418Z
 Lauf: Er hat an `mcp-claude.skillpilot.com` sechs von sechs Szenarien bestanden, und der Product
 Owner hat ihn am selben Tag angenommen. Das Gate ist in beiden Dossiers wieder erfüllt, und der
 Nachweis gilt wie zuvor für spätere Kandidaten weiter.
+
+Am 5. Dezember 2026 hat der Product Owner entschieden, was außerdem als Nachweis zählt. Die vier
+gemeinsamen Sicherheitsnachweise (24-Stunden-Lernsitzung, Trennung von OAuth und Lernsitzung,
+keine Preisgabe der dauerhaften ID sowie die Negativ-, Wiederholungs-, Origin- und
+Schwärzungsfälle) stützen sich auf die benannten Backend-Tests der Claude-Strecke in der
+vollständigen grünen CI des Commits, den die Produktion ausführt, zusammen mit dem, was auf der
+Produktion beobachtet wurde: dem Coach-Lauf über die Weboberfläche und den öffentlichen
+Edge-Prüfungen aus Abschnitt 5. Die manuelle Strecke des Prüfplans mit dem MCP Inspector ist keine
+Bedingung dieser Gates; der Ablauf nach genau 24 Stunden und die Log-Schwärzung sind dann nur
+durch Tests belegt. Der Nachweis für alle Tools und beide MCP Apps im gehosteten Claude kommt aus
+demselben automatisierten Web-Test, der dafür weitere Szenarien erhält (Kartenübung mit Verified
+Recall, eine Prüfung über den Assessment-Direkteinstieg, die Wahl von Bereich und Ziel, den
+Lernplan); der Lauf vom 4. Dezember hat drei Tools und eine App benutzt. Version 1.2.1 des Plugins
+ergänzt das Listing-Icon und die Datenschutz-URL und sonst nichts, sodass der Nachweis dieses
+Laufs für sie weiter gilt.
 
 Als Vorprüfung dient `node scripts/claude_plugin_e2e.mjs run`, beschrieben in
 [Claude plugin pre-check with a real model](../qa-ci/claude-plugin-e2e.md). Sie führt

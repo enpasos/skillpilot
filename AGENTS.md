@@ -1757,6 +1757,32 @@ was submitted, deployed or published.
   this one passes; the other 13 of the plugin dossier and 16 of the connector
   dossier are pending. Details:
   `docs/qa-ci/claude-coach-web-e2e.md`.
+- **Decisions for the submission (Product Owner, 5 December 2026).** (1) The
+  plugin carries its icon and its privacy URL before the first submission:
+  SkillPilot Coach 1.2.1 adds `.claude-plugin/icon.png` (the SkillPilot paper
+  plane, byte-identical to `ai/claude/connector-v1/assets/icon-512.png`) and
+  the manifest field `privacyPolicyUrl`, because Anthropic's validator takes
+  the listing icon from the plugin folder only at the first save in the
+  developer portal. Name, endpoint, Skill and references are those of 1.2.0,
+  so the web test record carries over. 1.2.1 is prepared and not published;
+  publishing, deploying and submitting stay his instructions. (2) The first
+  carousel image shows the opening of upper-stage Mathematics; the Physics
+  opening image spells "erklaeren". (3) Evidence for the four shared security
+  records (24-hour learning session, separation of OAuth and learning
+  session, permanent-ID nondisclosure, and the negative, replay, Origin and
+  redaction cases) is the named backend tests of the Claude lane in the
+  complete green CI of the commit production runs, together with what was
+  observed on production: the coach web run and the public edge checks of
+  section 5 of the connector runbook. The manual lane with MCP Inspector and
+  a reviewer profile in `ai/claude/connector-v1/reviewer-test-plan.md` is no
+  condition of these gates any more and is kept for a Verified review by
+  Anthropic. Expiry after exactly 24 hours and log redaction are then proven
+  by tests only. (4) The record for all tools and both MCP Apps on hosted
+  Claude comes from the automated coach web test, which gets scenarios for
+  card practice with Verified Recall, an exam through the assessment
+  shortcut, the choice of area and goal, and the learning plan; the run of
+  4 December exercised three tools and one app. Each record is written as
+  `recorded` and becomes `approved` only on his word.
 
 On **24 September 2026**, the Product Owner explicitly authorized trying the
 documented ChatGPT archive upload and adapting the server to native desktop

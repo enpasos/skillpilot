@@ -234,6 +234,11 @@ app-only review changes only scheduling, and that neither normal practice nor a
 single review changes mastery. Claude Code is not part of the current Directory
 claim until its own acceptance evidence exists.
 
+Since 5 December 2026 this manual plan is no condition of a release gate
+(Section 10): the automated coach web test exercises the tools and both MCP
+Apps, and the security rules rest on backend tests and the observations on
+production. The plan is kept for a Verified review by Anthropic.
+
 ## 8. Rollback drill
 
 The drill is recommended before submission and blocks none (gate
@@ -317,7 +322,7 @@ support scope and does not replace exact-candidate acceptance.
 
 SkillPilot's separate personal Git marketplace lane is specified in
 [`claude-personal-marketplace-release.md`](claude-personal-marketplace-release.md).
-It exports only the six reviewed package files into a small standalone
+It exports only the reviewed package files (eight from 1.2.1 on) into a small standalone
 repository, binds them to the existing version and direct-install SHA-256, and
 requires local, strict CLI, remote-repository, clean-account installation and
 update verification. While its activation state is
@@ -361,6 +366,22 @@ with SkillPilot Coach 1.2.0 installed. Run `2026-12-04T19-22-53.418Z` is that
 run: it passed six of six scenarios at `mcp-claude.skillpilot.com`, and the
 Product Owner approved it the same day. The gate passes again in both
 dossiers, and the record carries over to later candidates as before.
+
+On 5 December 2026 the Product Owner decided what else counts as evidence.
+The four shared security records (24-hour learning session, separation of
+OAuth and learning session, permanent-ID nondisclosure, and the negative,
+replay, Origin and redaction cases) rest on the named backend tests of the
+Claude lane in the complete green CI of the commit production runs, together
+with what was observed on production: the coach web run and the public edge
+checks of Section 5. The manual lane of the reviewer test plan with MCP
+Inspector is no condition of these gates; expiry after exactly 24 hours and
+log redaction are then proven by tests only. The record for all tools and
+both MCP Apps on hosted Claude comes from the same automated web test, which
+gets further scenarios for it (card practice with Verified Recall, an exam
+through the assessment shortcut, the choice of area and goal, the learning
+plan); the run of 4 December exercised three tools and one app. Version 1.2.1
+of the plugin adds the listing icon and the privacy URL and nothing else, so
+the record of that run carries over to it.
 
 As a preliminary check, run `node scripts/claude_plugin_e2e.mjs run` as
 described in

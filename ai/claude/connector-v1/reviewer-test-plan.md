@@ -3,6 +3,14 @@
 This plan covers the final public endpoint. Repository tests are necessary but
 do not replace these real-client tests.
 
+**Status (Product Owner, 5 December 2026).** This manual plan is no condition
+of a release gate any more. The automated coach test through Claude's web
+interface (`docs/qa-ci/claude-coach-web-e2e.md`) supplies the record for the
+tools and both MCP Apps on hosted Claude, and the security gates rest on the
+backend tests of the Claude lane in the green CI of the production commit
+together with the observations on production. The plan is kept for a Verified
+review, in which Anthropic may ask for test access.
+
 The two clients prove different properties. MCP Inspector validates the public
 protocol, schemas, capabilities, state binding and idempotency. Hosted Claude
 validates learner-facing dialogue, tool-order discipline and resistance to

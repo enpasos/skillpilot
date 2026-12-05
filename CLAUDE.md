@@ -927,7 +927,14 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   plugin of another name passes it. The cutover is done: deployed and observed on production
   on 4 December 2026 (`cutoverState: "done"` with `cutoverObserved`). The
   Cockpit offers the plugin file as the one installation route until the
-  Product Owner decides on the Marketplace guide for 1.2.0. See `AGENTS.md`
+  Product Owner decides on the Marketplace guide for 1.2.0. Version 1.2.1
+  (5 December 2026, prepared, not published) adds the listing icon and
+  `privacyPolicyUrl` and nothing else, because Anthropic takes the listing
+  icon from the plugin folder only at the first save in its portal. The same
+  day he decided what counts as evidence for the security gates (backend
+  tests in the green CI of the production commit plus the observations on
+  production, no manual MCP Inspector lane) and that the coach web test
+  covers all tools and both MCP Apps. See `AGENTS.md`
   §0.1.
 - **Licensing**: Apache-2.0 for software, CC-BY-4.0 for own curriculum content
   (see `LICENSING.md`); never relicense third-party material.
