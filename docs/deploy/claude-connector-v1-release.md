@@ -260,9 +260,11 @@ The drill is recommended before submission and blocks none (gate
 
 Do not delete provider tables or use `git reset --hard` as an operational
 rollback. Record timing, operator, observed interruption, results and recovery
-in the external evidence store. The support-readiness gate remains blocked
-until named support, operations and security owners have completed the
-mailbox, alert, containment and recovery drill defined in that runbook.
+in the external evidence store. The gate `support-and-security-owner` requires
+the named owner (the Product Owner), a successful round trip through
+`support@skillpilot.com` and the accepted best-effort statement; the alert,
+revocation and containment drills of that runbook are recommended like this
+one (Product Owner, 5 December 2026).
 
 ## 9. Directory submission
 
@@ -279,7 +281,8 @@ Only after `node scripts/check_claude_connector_v1_release.mjs
    paid plan can submit: on Pro, Max and Ultra from the own account, on Team
    and Enterprise as an Owner, on Enterprise also as a member who holds the
    Directory permission. The listing belongs to the organization it is
-   submitted from;
+   submitted from. SkillPilot submits with the Product Owner's own paid
+   Claude account, financed by enpasos (Product Owner, 5 December 2026);
 2. open the developer portal at `https://claude.ai/directory/manage`, select
    **Submit new**, choose **MCP connector** and record the submission owner;
 3. connect the final public Streamable HTTP server;

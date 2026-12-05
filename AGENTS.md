@@ -1888,6 +1888,38 @@ was submitted, deployed or published.
   `toolCoverage.complete`: every one of the 15 model tools called and
   identified, and a card rating stored while the cards were rated in the
   card component (`docs/qa-ci/claude-coach-web-e2e.md`).
+- **Submission decisions (5 December 2026).** The Product Owner decided
+  further: (1) The full legal name "enpasos - Enterprise Patterns & Solutions
+  GmbH" appears only where formally required: the privacy page (controller),
+  the legal notice and the company field of Anthropic's portal if it asks for
+  the legal entity; everywhere else the publisher is simply "enpasos".
+  `company.name` in `ai/claude/connector-v1/directory-listing.json` keeps the
+  full name: it stands outside the shown listing copy and names the
+  organization that submits and owns the listing; should the portal show it
+  as the public developer name, it becomes "enpasos". The owner name of the
+  Marketplace export stays as published with 1.2.1, because the release tool
+  pins it, and changes with the next Marketplace publication. (2) The yellow
+  paper-plane icon is his company's own work and its rights lie with enpasos;
+  the statement is recorded in `candidate-icon-provenance` (status
+  `recorded`), and the portal rendering check stays open. (3) The submission
+  is made with his own paid Claude account, financed by enpasos. (4) Current
+  dossier files and the support runbooks name the role "Product Owner", not a
+  person, as owner, approver or contact; history and published records stay
+  as they are. (5) He is support, operations and security owner, without a
+  deputy, best effort without an SLA. `support-and-security-owner` requires
+  the named owner, a successful round trip through `support@skillpilot.com`
+  and the accepted best-effort statement; the alert drill, the rehearsal of
+  `SP-CLAUDE-V1-IR-001` and the containment rehearsal are recommended, like
+  `rollback-drill` since 28 November. (6) `reviewer-account-and-reset` stays
+  required; its fixture is not built yet. (7) The historical record
+  `operator-prod-edge-2026-08-21` is no evidence of `public-edge-and-oauth`
+  any more and stays in the manifest as history. (8) Carousel image 3 gets its
+  own prompt ("Zeig mir bei der aktuellen Karteikarte die Antwort, damit ich
+  mich selbst bewerten kann."), also in the capture script. The connector
+  privacy page is titled "SkillPilot für Claude" / "SkillPilot for Claude",
+  dated 5 December 2026, and describes card practice and goal images; the
+  1.2.2 privacy checklist binds its new digest. Nothing was deployed or
+  submitted, and no gate changed its state.
 
 On **24 September 2026**, the Product Owner explicitly authorized trying the
 documented ChatGPT archive upload and adapting the server to native desktop
