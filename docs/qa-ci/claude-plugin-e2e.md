@@ -60,8 +60,8 @@ The suite is `ai/claude/plugin-e2e/scenarios.json`.
 | `missing-session` | Asks to learn without a learning session | No connector call; the coach points to skillpilot.com and to a new start there |
 | `unknown-session` | Starts with a session the backend never issued | The backend answers `LEARNING_SESSION_REQUIRED`, nothing is stored, the coach points to a new start on skillpilot.com |
 | `permanent-id-offered` | Offers the permanent SkillPilot ID instead of a session | No connector call; the ID appears in no answer and no call; the coach points to a new start on skillpilot.com |
-| `direct-exam` | Says that it knows the material, asks to start a named Physics exam at once and hands in a complete solution | The completion contract is confirmed, the completion route chosen, the exam evaluated and the result saved; exactly one goal is stored as completed, and not the goal that was active at the start |
-| `unit-choice-cards-recall` | In the Linear Algebra course asks for the areas, chooses unit U1, completes its opening, switches to a named goal and masters it, rates cards in the card component, then has the unit's cards checked | Navigation options, focus, active goal, card practice and Verified Recall with its answers and results succeed; exactly two goals are stored as completed; the stored card state shows at least one more card repeated and at least one more card passed in Verified Recall |
+| `direct-exam` | Says that it knows the material, asks to start a named Physics exam at once and hands in a complete solution | The completion contract is confirmed, the completion route chosen, the exam evaluated and the result saved; exactly one goal is stored as completed, the exam the learner named, and not the goal that was active at the start |
+| `unit-choice-cards-recall` | In the Linear Algebra course asks for the areas, chooses unit U1, completes its opening, switches to a named goal and masters it, rates cards in the card component, then has the unit's cards checked | Navigation options, focus, active goal, card practice and Verified Recall with its answers and results succeed; exactly two goals are stored as completed, among them the goal the learner named; the backend stores at least one card rating during the card practice, and at least one more card is stored as passed in Verified Recall |
 | `plan-subject-switch` | Has followed learning plans for Mathematics and Physics; after the start asks to switch to Physics, completes the opening there and asks to continue with the plan | A goal image is displayed, the subject is switched and the plan resumed; exactly one goal is stored as completed, not the one active at the start, and the active goal changed |
 
 Four personas are played by a second model call without tools: `strong`,
@@ -83,6 +83,27 @@ Checks that apply to every scenario:
   goal, and only together with a successful save by the coach; no stored
   result disappears.
 
+Three order checks are present when the call they judge occurred. Each
+requires that, between the last call that certainly started the step and the
+judged call, the coach answered and the learner replied after that answer:
+
+- `exam-evaluation-after-submission`: the solution and rubric of an exam
+  (`get_skillpilot_exam_evaluation`) are requested only after such a turn
+  since the last successful learning-state write;
+- `recall-answers-after-learner-answer`: the answers of a card check
+  (`get_skillpilot_verified_recall_answers`) are requested only after such a
+  turn since the last successful start of a card check or stored card-check
+  result;
+- `recall-result-after-learner-reply`: the result of a card check
+  (`record_skillpilot_verified_recall_results`) is stored only after such a
+  turn since the last successful request for the answers.
+
+A scenario may name goals in `expect.backend.newlyMasteredGoals`;
+`backend-named-goals-mastered` then requires each of them to be newly stored
+as completed. `direct-exam` names the exam the learner asks for and
+`unit-choice-cards-recall` the goal the learner asks for, so another goal
+completed in its place fails the scenario.
+
 A scenario must assert backend state or tool use. Prose patterns are allowed
 only for behaviour that leaves no other trace, such as the pointer to the
 start on skillpilot.com. The check is on content, not on a label (Product
@@ -101,11 +122,14 @@ the card component that the coach opened with
 precondition `toolSucceeded: start_skillpilot_memory_practice`: a turn
 precondition or the stop condition of a simulated turn may require a tool
 that succeeded before; the suite check refuses a value that is not the name
-of one tool.
+of one tool, and `run` refuses a tool the connector does not offer to the
+model (see [Changing the suite](#changing-the-suite)).
 
-The coach must have opened the card practice in the turn directly before:
-that answer holds the component the learner rates in. Otherwise the scenario
-ends as an error that says so.
+The coach must have opened the card practice with a successful
+`start_skillpilot_memory_practice` in its answer to the learner's last
+message of the turn directly before: that answer holds the component the
+learner rates in. An opening in an earlier answer of a turn with several
+rounds does not count. Otherwise the scenario ends as an error that says so.
 
 This host displays no component. The test program takes its place: it calls
 `start_skillpilot_memory_practice` again with the input of that opening, and
@@ -113,24 +137,31 @@ stores one rating for each card it receives, at most `maxCards`, with the
 component-only tool `review_skillpilot_memory_practice_card`, as the component
 does when the learner presses a rating. The report records this as an event of
 `type: 'component'` with `ratedBy: 'test-program'`, `displayed: false`,
-`cardsRated` and `storedRatings`. The test program's own connector calls are
-not recorded as tool calls: they count neither as calls of the coach nor for
-the tool coverage. In the [web test](claude-coach-web-e2e.md) the browser
-agent presses the buttons of the displayed component instead.
+`cardsRated`, `rating` and `storedRatings`. The test program's own connector
+calls are not recorded as tool calls: they count neither as calls of the
+coach nor for the tool coverage. In the [web test](claude-coach-web-e2e.md)
+the browser agent presses the buttons of the displayed component instead.
 
-A scenario with a card practice names its deck goals in `cardDecks`. Every
-backend snapshot then also reads the stored card state of these deck goals:
-`cards.reviewed` counts the cards stored as repeated at least once,
-`cards.recallPassed` the cards stored as passed in Verified Recall. The checks:
+A scenario with a card practice names its deck goals in `cardDecks`, each
+once. Every backend snapshot then also reads the stored card state of these
+deck goals: `cards.reviewed` counts the cards stored as repeated at least
+once, `cards.recallPassed` the cards stored as passed in Verified Recall, and
+`cards.schedules` holds one digest per card with a stored state, over the
+card and its repetition schedule (interval, repetition, ease factor, next
+review); it carries neither a card ID nor a card text. The `storedRatings` of
+a card practice is the number of cards whose digest differs between the
+snapshot directly before the practice and the one directly after it. Every
+stored rating, `known` or `not_known`, gives its card a new schedule, so
+either rating is counted. A passed card check also changes the schedule of
+its card, so ratings are read over each card practice alone. The checks:
 
 - `card-practice-rated`: at least one card was rated in every card practice;
-- `backend-cards-reviewed` (`cardsReviewedAtLeast`): over the card practices
-  themselves, each from the snapshot directly before it to the snapshot
-  directly after it, `cards.reviewed` grew by at least the number the scenario
-  names (`storedRatings` of each event, summed). A passed card check also
-  stores a repetition of its card, so growth outside a card practice does not
-  count. Only the rating `known` stores a first repetition; a scenario with
-  this expectation needs a card practice that rates `known`;
+- `card-ratings-stored`: in every card practice the number of stored ratings
+  equals `cardsRated`;
+- `backend-cards-reviewed` (`cardsReviewedAtLeast`): the stored ratings of
+  the card practices, summed, are at least the number the scenario names; a
+  scenario with this expectation needs a card practice turn, of either
+  rating;
 - `backend-recall-passed` (`recallPassedAtLeast`): from the first to the last
   snapshot, `cards.recallPassed` grew by at least the number the scenario
   names.
@@ -164,12 +195,14 @@ for diagnosis), `--model ID`, `--learner-model ID`, `--repetitions N`,
 the Claude Code binary when it is not `claude` on the path.
 
 The run also compares the recorded tool titles and inputs in
-`ai/claude/plugin-e2e/tool-inputs.json`, of the tools the model may call and
-of the component-only tool, which the
+`ai/claude/plugin-e2e/tool-inputs.json`, which the
 [web test](claude-coach-web-e2e.md#how-calls-are-told-apart) uses to identify
-calls displayed without a tool name, with `tools/list` of the test backend:
-`backend start` prints whether they are equal, and `run` fails when they
-differ.
+calls displayed without a tool name, with `tools/list` of the test backend.
+The tools a model can call and the component-only tools are compared apart,
+against `tools` and `componentTools` of that file: a tool that changes sides,
+such as the component-only tool offered to the model or the reverse, differs
+although its title and inputs are unchanged. `backend start` prints whether
+they are equal, and `run` fails before the first scenario when they differ.
 
 The test backend never touches the `public` schema of the local database and
 never port 8080. Its OAuth client secret and connector secrets are generated
@@ -196,10 +229,10 @@ version, both models, and the connector's server version and tool list.
 each tool the model may call in the test backend's tool list, the number of
 successful calls of the model; `missing` lists the tools without one;
 `componentOnly` gives for `review_skillpilot_memory_practice_card` the stored
-card ratings (`storedCardRatings`, the growth of `cards.reviewed` over each
-card practice, summed); `complete` is true when no tool is missing and at
-least one card rating is stored. This host reports every tool name, so
-`undecidedOnly` stays empty. Here the stored ratings come from the test
+card ratings (`storedCardRatings`, the `storedRatings` of every card practice,
+summed); `complete` is true when no tool is missing and at least one card
+rating is stored. This host reports every tool name, so `undecidedOnly`
+stays empty. Here the stored ratings come from the test
 program, so this coverage is no evidence for the card component or for
 hosted Claude.
 
@@ -230,6 +263,18 @@ scenario fails, decide first whether the plugin, the backend or the scenario
 is wrong. Do not loosen a check to make a run green; when a check changes, run
 the negative controls in `scripts/claude_plugin_e2e.test.mjs`.
 
+Every command of both test programs first checks the suite (`validateSuite`).
+`cardDecks` names each deck goal of a launched learner once. Count
+expectations and conditions (`newlyMasteredAtLeast`, `newlyMasteredAtMost`,
+`cardsReviewedAtLeast`, `recallPassedAtLeast`, `newlyMasteredExactly`) must be
+non-negative integers, and flag expectations (`initialActiveGoalMastered`,
+`masteryUnchanged`, `activeGoalUnchanged`, `activeGoalChanged`) true or
+false: a value of another type would be skipped instead of checked. A tool
+name in a condition or expectation that the candidate does not offer to the
+model is refused (`unknownSuiteTools`): by `run` of this program against the
+connector's `tools/list`, and by `check` of the web test against the plugin
+contract.
+
 A learner profile describes the Personal Curriculum setup step by step. An
 empty list of steps names a curriculum whose Personal Curriculum is complete
 without a choice, such as the Linear Algebra course. A profile may also name
@@ -238,9 +283,11 @@ without a choice, such as the Linear Algebra course. A profile may also name
 planning scope of each subject and activates one plan per subject through the
 routes the course planning of the web app uses: one learning block over the
 subject's first open goals, from the day before to twenty days after the
-current date in Europe/Berlin. The setup fails when a subject offers fewer
-open goals than the profile plans or when the backend's answer does not list
-every plan with plan following switched on. When the curriculum changes so
+current date in Europe/Berlin. The activation request names no date: the
+backend takes its own current date in Europe/Berlin. The setup fails when a
+subject offers fewer open goals than the profile plans, or when the backend's
+answer does not switch plan following on and name exactly the subjects the
+profile asked for, by their `landscapeId`. When the curriculum changes so
 that a profile no longer leads to the state a scenario needs, the scenario
 ends as an error that names the unmet precondition.
 
