@@ -559,9 +559,10 @@ for (const profile of ['gk', 'lk'] as const) {
   }
 }
 
-// Package PS (5 December 2026): 7.1, 7.4 and 8.2 of the lower stage (G9) get child sections; no task changes its authored
-// place. A task of "Übungen Jahrgangsstufe 7" or "Übungen Jahrgangsstufe 8" that examines goals of one child moves into
-// that child, the two mixed optics tasks into 7.1 and the mixed electricity task into 8.2. Tasks that also examine goals
+// Package PS (5 December 2026): 7.1, 7.4 and 8.2 of the lower stage (G9) get child sections. The only task that changes its
+// authored place is d513289a in the lower-stage view, which moves from 7.4 into its force child (see below). A task of
+// "Übungen Jahrgangsstufe 7" or "Übungen Jahrgangsstufe 8" that examines goals of one child moves into that child, the
+// two mixed optics tasks into 7.1 and the mixed electricity task into 8.2. Tasks that also examine goals
 // of other sections keep closing the lower stage. "Bewegungen beschreiben" and 7.4 itself have no task in Hesse.
 for (const stem of ['gk', 'lk', 'gk-g9', 'lk-g9', 'seki-g9']) {
   const view = read(`curricula/DE/Gymnasium/composition-views/physik/de-he-${stem}.view.json`) as View
