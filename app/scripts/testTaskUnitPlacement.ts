@@ -528,6 +528,34 @@ for (const profile of ['gk', 'lk'] as const) {
       assert.deepEqual(actual, [...expectedTasks].sort(), view.viewId + '/' + unitId)
       assert(projected.learner.units.some(unit => unit.id === unitId && expectedTasks.every(task => unit.ownGoalIds.includes(task))), unitId)
     }
+    // Package PE (5 December 2026) changes no task: the topic tasks of E.5 to E.7 stay at their topic behind its new
+    // children, the mixed E-phase task keeps closing the Einführungsphase, and no new child has a task of its own.
+    const eTopicTasks: Record<string, string[]> = {
+      'he-physics-topic-0ade0d10-8b32-5a95-a1a9-8ac64e2a8089': profile === 'lk'
+        ? ['1b432223-3d59-5586-86a9-2214b4844101', '8a1d4093-9832-5010-b1ca-9d32d8c05afa']
+        : ['7e0308d8-a239-5c0f-b2c0-724f21e4da60'],
+      'he-physics-topic-df11eb33-4900-52bf-93b3-eb82ff0f9a28': ['6ba2e47f-7e88-5d30-8f1a-3f4b4f785ca1'],
+      'he-physics-topic-9743baad-9371-52b6-98ee-72bc6dc68701': ['6d25344c-35d7-5853-925d-2bccbaf50630'],
+    }
+    for (const [topicId, taskIds] of Object.entries(eTopicTasks)) {
+      for (const taskId of taskIds) {
+        const place = placement.tasks.get(taskId)!
+        assert.deepEqual([place.rule, place.sectionId, place.unitId], ['stays', topicId, topicId], view.viewId + '/' + taskId)
+      }
+    }
+    const eChildren = [
+      'physics-e5-gravitation-planets', 'physics-e5-worldviews', 'physics-e5-potential-energy-kepler',
+      'physics-e6-internal-energy-laws', 'physics-e6-ideal-gas', 'physics-e6-entropy-state', 'physics-e6-entropy-balance',
+      'physics-e6-entropy-microstates', 'physics-e6-efficiency',
+      'physics-e7-torque-angular-momentum', 'physics-e7-precession-applications',
+    ]
+    for (const unitId of eChildren) {
+      assert(projected.learner.units.some(unit => unit.id === unitId), view.viewId + '/' + unitId)
+      assert.deepEqual([...placement.tasks].filter(([, place]) => place.unitId === unitId), [], view.viewId + '/' + unitId)
+    }
+    const ePhaseTask = profile === 'lk' ? '879491c0-7153-570b-91f4-c61d9fe8a143' : '5773ccbe-cd20-5ba0-99a5-7ccd5f42be51'
+    const ePhasePlace = placement.tasks.get(ePhaseTask)!
+    assert.deepEqual([ePhasePlace.rule, ePhasePlace.unitId], ['closesUnitAbove', 'physics-e-phase'], view.viewId + '/' + ePhaseTask)
   }
 }
 

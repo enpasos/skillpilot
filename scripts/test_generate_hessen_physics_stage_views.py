@@ -729,6 +729,152 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
                 self.assertIn(antimatter, generator.role_atoms({"rootNodes": [find(view, parents["quanta"])]})["target"])
         self.assertEqual(len(seen), 8)
 
+    def test_e5_to_e7_children_keep_reviewed_references_and_leave_preparations_at_the_topic(self):
+        # Decisions of 5 December 2026 on package PE: E.5 to E.7 get child sections in this order, the
+        # catalog clusters stay whole (7c33dae8 in the second E.7 child), only target references move,
+        # preparations acquired in a topic stay at the topic and the topic labels are unchanged.
+        topics = {
+            "E5": ("he-physics-topic-0ade0d10-8b32-5a95-a1a9-8ac64e2a8089", "E.5 Gravitation (nicht verbindlich)"),
+            "E6": ("he-physics-topic-df11eb33-4900-52bf-93b3-eb82ff0f9a28", "E.6 Grundlagen der Thermodynamik (nicht verbindlich)"),
+            "E7": ("he-physics-topic-9743baad-9371-52b6-98ee-72bc6dc68701", "E.7 Drehbewegungen (nicht verbindlich)"),
+        }
+        # (topic, ID, label, LK references, GK references where they differ)
+        groups = (
+            ("E5", "physics-e5-gravitation-planets", "Massenanziehung und Planetenbewegung", (
+                "92d8f398-0c9f-523c-88d7-44165b6b4768",
+                "156edddc-ce8d-580d-8d17-d9376d59e60e",
+                "eb0ffdea-c12d-56df-b7e8-c0297d2f8aff",
+                "60211ac1-cbe1-5182-87ef-673a068c5b0a",
+                "497f1311-17d6-56ff-afb1-422a738e5c16",
+            ), None),
+            ("E5", "physics-e5-worldviews", "Astronomische Weltbilder", (
+                "eb31f0a7-f6c0-5737-b09a-90ce3eff41b3",
+                "423e21b9-0d0c-5709-899d-7ab738b55e36",
+                "6d18104b-5704-5c45-b39a-2c84565b1796",
+            ), (
+                "eb31f0a7-f6c0-5737-b09a-90ce3eff41b3",
+                "6d18104b-5704-5c45-b39a-2c84565b1796",
+            )),
+            ("E5", "physics-e5-potential-energy-kepler", "Vertiefung: Gravitationspotenzial, Energie und Kepler-Gesetze", (
+                "a42f91a4-0d21-5aa9-ae11-f48be6f2e431",
+                "594f7f21-6b8a-531c-8424-5f1dcbaf0f23",
+                "e359f8bb-6106-44aa-9edf-694528d2d2a9",
+                "16caf92e-2800-57d1-946c-5b92ce848a96",
+                "89cadf81-143b-5f6b-82bd-29ba20d92a1b",
+            ), (
+                "a42f91a4-0d21-5aa9-ae11-f48be6f2e431",
+                "594f7f21-6b8a-531c-8424-5f1dcbaf0f23",
+                "e359f8bb-6106-44aa-9edf-694528d2d2a9",
+            )),
+            ("E6", "physics-e6-internal-energy-laws", "Innere Energie und die beiden Hauptsätze", (
+                "88d07c80-5d7d-5c70-b385-b22769381e44",
+                "2088ccf0-48f4-51d4-be5f-67affd0fb099",
+                "5f17e992-fd07-56ee-80a0-567f45bbd10c",
+                "912a5489-abcc-55f9-8f1a-9ee1e2d7fd9d",
+            ), None),
+            ("E6", "physics-e6-ideal-gas", "Ideales Gas und Zustandsänderungen", (
+                "37b33812-d428-5953-852e-57a53a4347fe",
+                "cd1903a5-d70a-5320-9124-b6b24917ba14",
+                "fb73c94b-6a23-5351-8fef-db2c2533e361",
+                "7fe3022f-fad0-5f41-af1c-d55ff214ebc6",
+                "7982cd8e-2151-59e7-858d-c1361c5d249e",
+                "93ece389-78c5-5141-9ef1-c68bd558306e",
+                "23c5382a-4b0f-5715-84b5-cf87b8323152",
+            ), None),
+            ("E6", "physics-e6-entropy-state", "Entropie als Zustandsgröße", (
+                "36c4590c-6032-5a37-b660-f15951dee076",
+                "0de2ca8c-7272-59ed-9c89-0971d6ce2f47",
+                "239aac49-1137-5df5-b197-49e72292e40c",
+                "e713dc34-beeb-5807-8a90-f872e049aa4e",
+                "6e79ef4a-2666-5f7a-885c-b175954506f8",
+                "741e7056-69e4-59be-a159-0e2583d748d1",
+                "eaef821b-4dbe-52a4-a0e2-574e5ce2040d",
+            ), None),
+            ("E6", "physics-e6-entropy-balance", "Entropiebilanz und Richtung der Vorgänge", (
+                "14099861-897c-53f4-8c6c-48d088ee9f01",
+                "be921c3b-7db9-50b5-a110-92f31673fc62",
+                "81a45dec-37be-529b-89ce-2f3101237293",
+                "616ac6cf-901b-509a-8cbb-bd422ddecf05",
+                "91b20476-12cf-50d6-880a-ea509ffe8a9a",
+            ), None),
+            ("E6", "physics-e6-entropy-microstates", "Entropie und Mikrozustände", (
+                "b61d233a-1902-526b-a9b5-6b3d553f4013",
+                "b6dfd3e6-2dd3-5983-9a27-7e7db70e8db8",
+                "77604656-7ffe-516c-8af3-7cbe7de2f2a4",
+                "161502b8-e52d-58d0-8f01-9f777b56d392",
+            ), None),
+            ("E6", "physics-e6-efficiency", "Wirkungsgrad und Energieentwertung", (
+                "d0cebf18-8b2a-52d6-857d-ef18cd64541c",
+                "18058384-a1bc-5ba2-8f5d-1fe9498acbf0",
+                "73b5af24-7750-520a-bb16-43136ce19a5c",
+                "cbdc0b5f-8a48-5ade-be53-ab6aacaa3e73",
+                "5e7c8fdb-8027-5a54-9e43-e1100da6fbdb",
+            ), None),
+            ("E7", "physics-e7-torque-angular-momentum", "Drehmoment, Drehimpuls und Rotationsenergie", (
+                "cf570e66-2ce2-5923-9033-c97d74119553",
+                "37f17e7e-9fcf-5dca-ac10-e94cb8420be5",
+                "642aebd7-66cd-5a50-b543-73c4b207525d",
+                "c2c3cdc5-3e87-47c4-89fd-4eb2c5c2f2ea",
+                "5a951a0b-fd6c-51a1-9ffb-2a34ed6d3931",
+            ), None),
+            ("E7", "physics-e7-precession-applications", "Präzession und Anwendungsbeispiele für Drehbewegungen", (
+                "b49e0f6b-df2a-5643-b3ce-a9dfdf25f3bc",
+                "7c33dae8-f57a-51a1-a1b4-75ee6d5b200e",
+            ), None),
+        )
+        tasks = {"E5": {"GK": ("7e0308d8",), "LK": ("1b432223", "8a1d4093")}, "E6": ("6ba2e47f",), "E7": ("6d25344c",)}
+        views = list(self.views.values()) + [view for _, view, _ in generator.duration_outputs()]
+        seen = set()
+        for view in views:
+            if view["scope"]["stage"] == "SekI":
+                continue
+            course = "LK" if view["scope"].get("courseProfile") == "LK" else "GK"
+            with self.subTest(view=view["viewId"]):
+                seen.add(view["viewId"])
+                for field, (identifier, label) in topics.items():
+                    topic = find(view, identifier)
+                    self.assertEqual(topic["label"], label)
+                    expected = [group for group in groups if group[0] == field]
+                    children = [node for node in topic["children"] if node["kind"] == "structure"]
+                    self.assertEqual([node["id"] for node in children], [group[1] for group in expected])
+                    for (_, key, name, lk, gk), child in zip(expected, children):
+                        self.assertEqual(child["label"], name)
+                        self.assertNotIn("labelEn", child)
+                        references = lk if course == "LK" or gk is None else gk
+                        self.assertEqual(tuple(node["goalId"] for node in child["children"]), references, key)
+                        for node in child["children"]:
+                            self.assertEqual(node.get("projectionRole", "target"), "target", key)
+                            self.assertFalse(node.get("acquisitionPlacement"), key)
+                    sequence = [group[1] for group in expected]
+                    pairs = {(pair["unit"], pair["after"]) for pair in topic["childOrder"]["after"]}
+                    for unit, previous in zip(sequence[1:], sequence[:-1]):
+                        self.assertIn(previous, self.order_ancestors(unit, pairs))
+                    last = max(topic["children"].index(child) for child in children)
+                    own = tasks[field][course] if isinstance(tasks[field], dict) else tasks[field]
+                    for prefix in own:
+                        place = [index for index, node in enumerate(topic["children"]) if node.get("goalId", "").startswith(prefix)]
+                        self.assertEqual(len(place), 1, prefix)
+                        self.assertGreater(place[0], last, prefix)
+                    # Acquired preparations stay at the topic, before its children.
+                    for index, node in enumerate(topic["children"]):
+                        if node.get("acquisitionPlacement"):
+                            self.assertLess(index, topic["children"].index(children[0]))
+        self.assertEqual(len(seen), 8)
+
+    def test_e5_to_e7_cut_restores_a_moved_reference(self):
+        for name, current in self.views.items():
+            if current["scope"]["stage"] == "SekI":
+                continue
+            with self.subTest(view=name):
+                mutated = copy.deepcopy(current)
+                child = find(mutated, "physics-e7-precession-applications")
+                topic = find(mutated, "he-physics-topic-9743baad-9371-52b6-98ee-72bc6dc68701")
+                moved = child["children"].pop(0)
+                topic["children"].append(moved)
+                topic["childOrder"]["after"] = []
+                repaired, _ = generator.generate_complete(mutated)
+                self.assertEqual(repaired, current)
+
     def test_all_he_thematic_parents_are_partial_and_srt_has_no_invented_q4_predecessor(self):
         views = list(self.views.values()) + [view for _, view, _ in generator.duration_outputs()]
         # Q1 editorial progression approved on 4 December: these two
@@ -756,6 +902,13 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
             "b034-preserved-rootNodes-0-children-11-children-4-children-7": ("physics-q4-solar-system", "physics-q4-cosmology", "physics-b034-stars", "physics-q4-sky-observation", "physics-q4-stellar-spectra", "physics-q4-stars-and-gravity", "physics-q4-galaxies-and-exoplanets"),
         }
         seen_q4_views = {key: set() for key in q4_sequences}
+        # Package PE (5 December 2026): the reviewed chains of the E.5 to E.7 children, in list order.
+        e_sequences = {
+            "he-physics-topic-0ade0d10-8b32-5a95-a1a9-8ac64e2a8089": ("physics-e5-gravitation-planets", "physics-e5-worldviews", "physics-e5-potential-energy-kepler"),
+            "he-physics-topic-df11eb33-4900-52bf-93b3-eb82ff0f9a28": ("physics-e6-internal-energy-laws", "physics-e6-ideal-gas", "physics-e6-entropy-state", "physics-e6-entropy-balance", "physics-e6-entropy-microstates", "physics-e6-efficiency"),
+            "he-physics-topic-9743baad-9371-52b6-98ee-72bc6dc68701": ("physics-e7-torque-angular-momentum", "physics-e7-precession-applications"),
+        }
+        seen_e_views = {key: set() for key in e_sequences}
 
         expected_q1_views = {view["viewId"] for view in views if view["scope"]["stage"] in ("CrossStage", "SekII")}
         self.assertEqual(len(expected_q1_views), 8)
@@ -803,6 +956,13 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
                                 self.assertIn(previous, self.order_ancestors(unit, pairs))
                             allowed.update(reviewed)
                             seen_q4_views[parent["id"]].add(view["viewId"])
+                        if parent["id"] in e_sequences:
+                            sequence = e_sequences[parent["id"]]
+                            reviewed = set(zip(sequence[1:], sequence[:-1]))
+                            for unit, previous in reviewed:
+                                self.assertIn(previous, self.order_ancestors(unit, pairs))
+                            allowed.update(reviewed)
+                            seen_e_views[parent["id"]].add(view["viewId"])
                         for unit, previous in actual:
                             self.assertIn(previous, self.order_ancestors(unit, pairs))
                         for unit, previous in pairs:
@@ -820,6 +980,7 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
         self.assertEqual(seen_q3_views, {"optics": expected_q1_views, "atom": expected_q1_views})
         self.assertEqual(seen_q4_views["he-physics-topic-ab636b78-6031-5a5b-afa2-9ffefbdd5dda"], expected_q1_views)
         self.assertEqual(seen_q4_views["he-physics-topic-157c404a-e14b-598a-9389-6924f8f9262e"], expected_q1_views)
+        self.assertEqual(seen_e_views, {key: expected_q1_views for key in e_sequences})
         for suffix in ("3", "7"):
             cross = seen_q4_views["b034-preserved-rootNodes-0-children-11-children-4-children-" + suffix]
             upper = seen_q4_views["b034-preserved-rootNodes-0-children-13-children-" + suffix]

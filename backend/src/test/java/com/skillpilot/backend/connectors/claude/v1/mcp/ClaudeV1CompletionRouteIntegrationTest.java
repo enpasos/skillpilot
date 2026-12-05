@@ -4550,6 +4550,28 @@ class ClaudeV1CompletionRouteIntegrationTest {
         return historicalSectionPlanSelections("/fixtures/he-physics-q4-before-cut-20261204.json");
     }
 
+    @ParameterizedTest(name = "{0}, {1}, {2}: {3}")
+    @org.junit.jupiter.params.provider.MethodSource("historicalE5E7PlanSelections")
+    void hessianE5E7CutKeepsHistoricalPlanSelections(String stage, String duration, String course, String section,
+                                                      com.fasterxml.jackson.databind.JsonNode capture) throws Exception {
+        // Blocks captured before E.5 to E.7 were cut into child sections (package PE, 5 December 2026): the three
+        // topics, the Einführungsphase and the catalog clusters eb31f0a7, 423e21b9, 5e7c8fdb and 7c33dae8 as foci.
+        String physics = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
+        selectHessianMotionUnit(duration, stage, course);
+        var block = replayHistoricalHessianBlock(physics, capture);
+        String target = capture.required("target").asText();
+        var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
+        String offered = offerHistoricalHessianGoal(physics, block, target,
+                HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN, today);
+        assertThat(offered).isEqualTo(target);
+        assertHistoricalHessianResume(offered, today);
+    }
+
+    private static java.util.stream.Stream<org.junit.jupiter.params.provider.Arguments> historicalE5E7PlanSelections()
+            throws java.io.IOException {
+        return historicalSectionPlanSelections("/fixtures/he-physics-e5-e7-before-cut-20261205.json");
+    }
+
     private static java.util.stream.Stream<org.junit.jupiter.params.provider.Arguments> historicalSectionPlanSelections(
             String fixturePath) throws java.io.IOException {
         try (var input = ClaudeV1CompletionRouteIntegrationTest.class.getResourceAsStream(fixturePath)) {

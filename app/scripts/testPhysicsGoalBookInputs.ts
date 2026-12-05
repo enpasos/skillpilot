@@ -4523,9 +4523,23 @@ const q4PlaceReceipt = readJson<HessenRelocationReceipt>(q4PlaceReceiptPath)
 assert.equal(q4PlaceReceipt.predecessorPath, q3PlaceReceiptPath)
 assert.equal(q4PlaceReceipt.predecessorSha256, sha256(readFileSync(resolve(repoRoot, q3PlaceReceiptPath), 'utf8')))
 assert.deepEqual(q4PlaceReceipt.views.map(row => row.path).sort(compareCodePoints), q1ExpectedPaths)
+// Replay the E.5 to E.7 cut (package PE) before Q4.
+const pePlaceReceiptPath = 'curricula/DE/Gymnasium/quality/learning-units/physics-he-e5-e7-child-structures-2026-12-05/reference-place-successor.actual.json'
+const pePlaceReceipt = readJson<HessenRelocationReceipt>(pePlaceReceiptPath)
+assert.equal(pePlaceReceipt.predecessorPath, q4PlaceReceiptPath)
+assert.equal(pePlaceReceipt.predecessorSha256, sha256(readFileSync(resolve(repoRoot, q4PlaceReceiptPath), 'utf8')))
+assert.deepEqual(pePlaceReceipt.views.map(row => row.path).sort(compareCodePoints), q1ExpectedPaths)
+const pePriorRawByPath = new Map<string, string>()
+for (const row of pePlaceReceipt.views) {
+  const {priorRaw, before, after} = replayHessenRelocation(row, readFileSync(resolve(repoRoot, row.path), 'utf8'),
+    q4PlaceReceipt.views.find(item => item.path === row.path)?.currentSha256)
+  assert.deepEqual(collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById),
+    collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById), row.path)
+  pePriorRawByPath.set(row.path, priorRaw)
+}
 const q4PriorRawByPath = new Map<string, string>()
 for (const row of q4PlaceReceipt.views) {
-  const {priorRaw, before, after} = replayHessenRelocation(row, readFileSync(resolve(repoRoot, row.path), 'utf8'),
+  const {priorRaw, before, after} = replayHessenRelocation(row, pePriorRawByPath.get(row.path)!,
     q3PlaceReceipt.views.find(item => item.path === row.path)?.currentSha256)
   assert.deepEqual(collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById),
     collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById), row.path)

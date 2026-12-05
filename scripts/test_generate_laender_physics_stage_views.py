@@ -24,6 +24,7 @@ H1_PLACEMENTS = QUALITY_LEARNING_UNITS / "physics-he-h1-task-places-20261203-v1/
 H2_PLACEMENTS = QUALITY_LEARNING_UNITS / "physics-he-h2-math-preparation-20261204-v1/reference-place-successor.actual.json"
 Q1_PLACEMENTS = authoring.ROOT / "curricula/DE/Gymnasium/quality/learning-units/physics-he-q1-child-structures-2026-12-04/reference-place-successor.actual.json"
 Q4_PLACEMENTS = authoring.ROOT / "curricula/DE/Gymnasium/quality/learning-units/physics-he-q4-child-structures-2026-12-04/reference-place-successor.actual.json"
+PE_PLACEMENTS = authoring.ROOT / "curricula/DE/Gymnasium/quality/learning-units/physics-he-e5-e7-child-structures-2026-12-05/reference-place-successor.actual.json"
 Q3_PLACEMENTS = authoring.ROOT / "curricula/DE/Gymnasium/quality/learning-units/physics-he-q3-child-structures-2026-12-04/reference-place-successor.actual.json"
 Q2_PLACEMENTS = authoring.ROOT / "curricula/DE/Gymnasium/quality/learning-units/physics-he-q2-child-structures-2026-12-04/reference-place-successor.actual.json"
 V1_VECTOR_GOALS = {
@@ -100,8 +101,13 @@ def replay_hessen_relocation(receipt_path, predecessor_path, current_bytes):
 
 
 @functools.cache
+def pe_prior_view_bytes():
+    return replay_hessen_relocation(PE_PLACEMENTS, Q4_PLACEMENTS, {})
+
+
+@functools.cache
 def q4_prior_view_bytes():
-    return replay_hessen_relocation(Q4_PLACEMENTS, Q3_PLACEMENTS, {})
+    return replay_hessen_relocation(Q4_PLACEMENTS, Q3_PLACEMENTS, pe_prior_view_bytes())
 
 
 @functools.cache
