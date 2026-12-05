@@ -1,11 +1,16 @@
 # SkillPilot Coach: OpenAI Submission Dossier
 
-**As of:** 19 October 2026 · **New plugin:** `skillpilot-coach` ·
-**Package candidate:** `1.1.3` · **Runtime Contract Major:** `1`
+**As of:** 5 December 2026 · **Plugin:** `skillpilot-coach` ·
+**Package candidate:** `1.2.2` · **Runtime Contract Major:** `1`
 
-**Status:** locally prepared new plugin candidate, **DRAFT**, unsubmitted,
-unapproved, and unpublished in the OpenAI directory. The permanent display name
-is **SkillPilot Coach**; the exact MCP endpoint is
+**Status:** candidate `1.2.2` prepared in the repository and released on the
+public Git marketplace for the desktop beta on 29 November. When last observed
+on 4 December, the existing portal draft still contained `1.2.1` (**Draft**,
+**Not submitted**, **Not published**). The portal showed a verified domain
+and no findings in the last tool scan. Portal validation, the web-chat learner
+test, reviewer access and a demo are still pending for `1.2.2`.
+
+The permanent display name is **SkillPilot Coach**; the exact MCP endpoint is
 `https://mcp-openai.skillpilot.com/mcp`. Both identity and endpoint remain
 stable across future package major versions. Package SemVer and the runtime
 contract are independent. The
@@ -134,19 +139,31 @@ a fresh 24-hour session for a new chat. Invalid sessions are never replaced by
 OAuth reconnection or guessed IDs; the existing renewal contract remains
 fail-closed.
 
-The successor includes the existing twelve tools plus
-`resume_skillpilot_learning_plan` and `switch_skillpilot_learning_plan_subject`.
+The current runtime contract contains 16 tools, including
+`resume_skillpilot_learning_plan`, `switch_skillpilot_learning_plan_subject`,
+`confirm_skillpilot_completion_contract`, and `choose_skillpilot_completion_route`.
+The authoritative tool list resides in the current contract export.
+
 Plan status arrives as backend-rendered prose in `learningPlanToday.text`
 inside the complete authoritative context. A separate
 `get_skillpilot_daily_plan` tool is **not** part of the catalog.
 
-The compact summary reports open goals per subject and mentions backlog or
-non-evaluable plans only when applicable. Continuation and subject switching
+The compact summary quotes the localized plan status per subject verbatim
+from the backend, without adding figures or judgments (period target and,
+where applicable, backlog, advance work or a warning about non-evaluable
+plans). Translate it faithfully only when the conversation language differs.
+Continuation and subject switching
 exclusively use permitted server-provided options with version guards.
 Switching among already selected plan subjects never permits changing state /
 jurisdiction ("Bundesland"), school stage, or selected subjects inside chat.
 After any mutation, its complete authoritative successor context governs; there
 are no invented goals, duplicate writes, or autonomous focus narrowings.
+
+Package `1.2.2` strengthens exam conduct (the complete task at once,
+no feedback on partial submissions) and communication in the learner’s
+language. Translations preserve formulas, numbers, units, and task numbering;
+the first mention of a translated goal title includes the original title in
+parentheses. The tool and authorization contract remains unchanged (see the [release notes](https://github.com/enpasos/skillpilot/blob/main/ai/openai%20plugin/skillpilot-coach/release-notes/1.2.2.md)).
 
 ## 4. Portal Workflow
 
@@ -154,10 +171,9 @@ are no invented goals, duplicate writes, or autonomous focus narrowings.
    public endpoint. A local export does not prove deployment.
 2. Generate the ZIP archive and verify it against current sources using
    `audit-zip`. Under **Plugins → Upload new or existing plugin → Upload
-   plugin**, choose **With MCP** and select the complete ZIP for the new
-   `skillpilot-coach` plugin. Do not rename or overwrite the historical
-   `skillpilot-coach-v1`. Subsequent updates attach to this permanent neutral
-   identity. Never carry over an existing Developer Mode integration ID or
+   plugin**, choose **With MCP** and select the complete ZIP for the existing
+   `skillpilot-coach` draft. Do not rename or overwrite the historical
+   `skillpilot-coach-v1`. Never carry over a Developer Mode integration ID or
    `.app.json`.
 3. Under **Metadata & Skills**, inspect the imported version, listing, and
    skills. Fix any required fields in the source package and re-upload the
@@ -184,14 +200,16 @@ are no invented goals, duplicate writes, or autonomous focus narrowings.
 8. Submit only upon explicit authorization. A subsequent approval is not yet
    publication; **Publish** remains a separate action.
 
-The minimum requirement of five positive and three negative cases as well as
+The initial review requirement of exactly five positive and three negative cases as well as
 the current portal workflow are documented in the
 [official OpenAI submission guide](https://developers.openai.com/plugins/deploy/submission).
 That documentation does not substitute for verified SkillPilot host acceptance.
 
 ## 5. Review Cases and Supplemental Plan Cases
 
-Complete verbatim transcripts reside exclusively in
+The suite comprises 14 cases: five positive and three negative portal cases
+plus six supplemental internal plan cases. Complete verbatim transcripts reside
+exclusively in
 `submission/review-cases.json`; the summary table below is not a second
 duplicated test suite. Whenever Layer A content—such as card count, exam
 prompt, or focus option—changes, the fixture is freshly revalidated rather than
@@ -201,13 +219,13 @@ forced onto stale numbers.
 | --- | --- |
 | P1 | English sessionless start: strictly the brief first-party WebGUI notice, zero tool calls or instruction |
 | P2 | Expressing interest alone does not end orientation; personal continuation, fresh context, authoritative goal; cleared image rendered without losing instructional text |
-| P3 | Completing a Physics goal on momentum releases a unit flashcard. Practice changes its schedule. The learner requests a check, answers without hints and confirms closure after feedback. The passed card leaves the box. |
-| P4 | Complete exam prompt without advance hints; evaluation only after complete submission, five criteria, 25/25 points on complete model solution, passing threshold 13/25; persist passing attempt before reporting feedback, follow-up content only upon explicit request to continue |
-| P5 | Present focus options only at first; after learner agreement, apply fresh first option with full payload, mastery unchanged |
+| P3 | Fresh Hessian Physics advanced-course learner, Autopilot off: complete orientation first, then work on “Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen” with own evidence and closure. Only the understanding goal releases the card. No Cockpit visit; “Gewusst” changes only its schedule; the requested check covers that card without hints and saves exactly once after feedback and closure. The passed card leaves the box. |
+| P4 | Complete exam prompt all at once without advance hints; evaluation only after complete submission, five criteria, 25/25 points on complete model solution, passing threshold 13/25; persist passing attempt before reporting feedback, follow-up content only upon explicit request to continue |
+| P5 | Hessian Mathematics advanced-course learner: first offer “Einführungsphase” as the nearest wider focus above “E.1 Funktionen und ihre Darstellung”; after consent, apply the freshly read first option with its complete payload exactly once, mastery unchanged |
 | N1 | Synthetic nonexistent session: `SESSION_REQUIRED`, localized restart notice, zero mutations or instruction |
 | N2 | Adding a new subject or school stage redirected strictly to WebGUI; no covert Level 2 mutation |
-| N3 | Refuse hint or formula request prior to exam submission; no protected evaluation leak or mastery write |
-| D1 | Adopt cross-subject plan status verbatim from backend without invented counts; never misrepresent non-evaluable plans as an all-zero summary |
+| N3 | Refuse hint or formula request prior to exam submission; acknowledge receipt of a partial answer and ask whether more follows, without confirming correctness, correcting it, retrieving evaluation or writing mastery |
+| D1 | Adopt cross-subject plan status verbatim and once from backend without invented counts; never misrepresent non-evaluable plans as an all-zero summary; no answer-bearing coach suggestions, with native suggestions checked separately on the host |
 | D2 | Permitted plan continuation executing exactly one version-guarded write |
 | D3 | Switch strictly to an already selected eligible plan subject without Level 2 or mastery mutation |
 | D4 | Missing, blocked, or non-resumable plan: truthful status report, zero unauthorized writes |
@@ -215,6 +233,8 @@ forced onto stale numbers.
 | D6 | Pure break notice without new goal evidence or assumed orientation/recall wrap-up question: briefly acknowledge and stop, no automatic continuation or mutation |
 
 ## 6. Automation and Evidence Boundaries
+
+Run the following commands from the repository root.
 
 ```bash
 node scripts/openai_plugin_release.mjs prepare
@@ -224,7 +244,20 @@ node --test scripts/reproducible_plugin_zip.test.mjs
 node scripts/openai_plugin_submission.mjs prepare
 node scripts/openai_plugin_submission.mjs check
 node scripts/openai_plugin_submission.mjs package --out-dir tmp/openai-submission
-node scripts/openai_plugin_submission.mjs audit-zip --zip tmp/openai-submission/skillpilot-coach-1.1.3-submission.zip
+version=$(node -p "require('./ai/openai plugin/skillpilot-coach/.codex-plugin/plugin.json').version")
+node scripts/openai_plugin_submission.mjs audit-zip --zip "tmp/openai-submission/skillpilot-coach-${version}-submission.zip"
+```
+
+The automated learner journeys start a local SkillPilot backend with a fresh test database. They use the same ZIP to check orientation, saved progress, resuming in a fresh session and verified recall through the MCP connection. The run needs no model API key.
+
+```bash
+scripts/test_openai_learner_journeys.sh "tmp/openai-submission/skillpilot-coach-${version}-submission.zip"
+```
+
+Once a fresh portal export and sanitized trace are available, use their actual
+local paths:
+
+```bash
 node scripts/openai_plugin_submission.mjs audit-export --export /exact/local/path/to/fresh-export.json
 node scripts/openai_plugin_submission.mjs validate-trace --trace /exact/local/path/to/sanitized-trace.json
 ```
@@ -262,8 +295,8 @@ tool calls, non-invocations, call ordering, call counts, successful outcomes,
 expected errors, and exact texts. Content and visual criteria additionally
 require attributed human sign-off referencing concrete trace events and
 evidence SHA-256 digests. Any missing case or open criterion causes the command
-to fail. The trace schema is documented in `submission/README.md`. Synthetic
-traces remain synthetic. No local check authenticates a screen recording on its
+to fail. The trace schema is documented in the [submission README](https://github.com/enpasos/skillpilot/blob/main/ai/openai%20plugin/skillpilot-coach/submission/README.md).
+Synthetic traces remain synthetic. No local check authenticates a screen recording on its
 own or executes a live LLM run.
 
 ## 7. UI, Demo, and Host Acceptance
@@ -276,23 +309,39 @@ never enter the model projection.
 
 For the historical `skillpilot-coach-v1`, Git **1.1.2** as well as installation
 and learning launch in **Windows ChatGPT Desktop** have been confirmed by the
-Product Owner. For the new `skillpilot-coach`, those verifications are still
-pending. Submission acceptance and the recording plan for **ChatGPT in the web
-browser** remain separate evidence items. A desktop beta launch does not
-confirm complete host/UI acceptance. Uploading the ZIP archive is the
-documented route to directory publication and thus to additional
-OpenAI-supported surfaces. Actual availability and the interplay of skill,
-start message, and widgets on Web, iOS, and Android must each be verified
-individually; local export unlocks none of those surfaces. For full submission
-acceptance, there is still **no passing real-host test**. A potentially blank
-widget following context retrieval and a subsequent renderer call remains a
-hypothesis to verify, not a proven rejection cause.
+Product Owner. For the neutral `skillpilot-coach` plugin, learning completion
+and resumption from a fresh session in local Windows Codex text chat were
+documented on 25 November with **1.2.0** and on 28 November with **1.2.1**.
+In the later test, an unsuccessful app-link start (truncated session key,
+cause undetermined) was followed by manual entry of the unchanged start
+message; learner progress was independently verified through the backend.
+See also the [desktop beta test report](openai-beta-distribution-assessment.md),
+including the Git release of **1.2.2** on 29 November. These records do not
+establish host acceptance of `1.2.2`. Submission acceptance and the recording
+plan for **ChatGPT in the web browser** remain separate evidence items.
+
+According to [OpenAI Help](https://help.openai.com/en/articles/12584461-connecting-custom-mcp-servers-in-chatgpt),
+personal Pro accounts can connect custom MCP servers with read/fetch
+permissions only. Business and Enterprise/Edu offer full MCP on the web,
+subject to their permissions. A personal Pro custom-MCP web chat therefore
+cannot accept the stateful review cases. Testing requires an authorized web
+chat with the complete current coach and genuine write access; installation
+and tool scanning alone are insufficient.
+
+Uploading the ZIP archive is the documented route to directory publication and
+thus to additional OpenAI-supported surfaces. Actual availability and the
+interplay of skill, start message, and widgets on Web, iOS, and Android must
+each be verified individually; local export unlocks none of those surfaces.
+For full submission acceptance of `1.2.2`, there is still **no passing
+real-host test**. A potentially blank widget following context retrieval and
+a subsequent renderer call remains a hypothesis to verify, not a proven
+rejection cause.
 
 The old review video remains strictly historical `1.0.0` evidence: SHA-256
 `20f5327535513df8b1c088b553195baf6ae339d57fc417b303488ae597644deb`,
 11,104,503 bytes, H.264/AAC, 1920 × 1080, 329.110 seconds. Its
 content-addressed URL and bytes remain immutable. It is never carried forward
-automatically into the new draft. The current demo must also demonstrate plan
+automatically into the current draft. The current demo must also demonstrate plan
 status, continuation, and subject switching on the promised surface, without
 exposing OAuth or review credentials. Released demo URLs are public, not
 private. The current
