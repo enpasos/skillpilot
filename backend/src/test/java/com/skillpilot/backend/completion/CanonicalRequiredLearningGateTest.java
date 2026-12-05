@@ -364,10 +364,27 @@ class CanonicalRequiredLearningGateTest {
             return new ResolvedScope(learner, projection, atomic, graph, topology);
         }
 
+        /** The transitive canonical prerequisites of {@code id} that are reached without passing a goal of {@code cut}. */
+        Set<String> prerequisitesOutside(String id, Set<String> cut) {
+            if (cut.isEmpty()) return canonicalTopology.transitivePrerequisites(id);
+            Set<String> reached = new TreeSet<>();
+            var pending = new java.util.ArrayDeque<>(canonicalTopology.directPrerequisites(id));
+            while (!pending.isEmpty()) {
+                String next = pending.removeFirst();
+                if (cut.contains(next) || !reached.add(next)) continue;
+                pending.addAll(canonicalTopology.directPrerequisites(next));
+            }
+            return reached;
+        }
+
         void assertLearningEmission(String personalCurriculum, Object projection) {
             Object seeds = ReflectionTestUtils.invokeMethod(service, "computeSeedGoalProjection", ROOT, personalCurriculum, false);
             Set<String> seedTargets = ReflectionTestUtils.invokeMethod(seeds, "targetGoalIds");
             Map<String, LearningGoal> seedDefinitions = ReflectionTestUtils.invokeMethod(seeds, "structuralGoals");
+            // The course rule of tasks (Product Owner, 5 December 2026): a task the course does not offer is no seed
+            // and does not come back as the prerequisite of another goal, so the independent closure stops at what
+            // the rule took out.
+            Set<String> notOffered = ReflectionTestUtils.invokeMethod(projection, "courseExcludedGoalIds");
             Set<String> expected = new TreeSet<>();
             for (String id : seedTargets) {
                 LearningGoal seed = seedDefinitions.get(id);
@@ -376,8 +393,9 @@ class CanonicalRequiredLearningGateTest {
                 LearningGoal goal = canonicalGoals.get(id);
                 assertThat(goal).as("APV-102 canonical atomic seed %s", id).isNotNull();
                 assertThat(goal.getContains()).as("APV-102 canonical seed must be atomic: %s", id).isEmpty();
+                assertThat(notOffered).as("APV-102 a seed is offered by the course: %s", id).doesNotContain(id);
                 expected.add(id);
-                expected.addAll(canonicalTopology.transitivePrerequisites(id));
+                expected.addAll(prerequisitesOutside(id, notOffered));
             }
             Set<String> targetIds = ReflectionTestUtils.invokeMethod(projection, "targetGoalIds");
             Map<String, LearningGoal> structural = ReflectionTestUtils.invokeMethod(projection, "structuralGoals");

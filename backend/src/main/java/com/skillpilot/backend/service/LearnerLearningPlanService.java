@@ -1381,8 +1381,11 @@ public class LearnerLearningPlanService {
         }
         Map<String, Double> mastery = learners.getMastery(skillpilotId);
         String activeId = learner.getActiveGoalId();
+        // A stored active task that the course rule hides reads as not active: the choices skip it
+        // instead of waiting for it (Product Owner, 5 December 2026).
         if (namedLandscape == null && activeId != null && !activeId.isBlank()
-                && mastery.getOrDefault(activeId, 0.0) < MASTERY_THRESHOLD) return Optional.empty();
+                && mastery.getOrDefault(activeId, 0.0) < MASTERY_THRESHOLD
+                && !learners.storedGoalHiddenByCourse(learner, activeId)) return Optional.empty();
         List<LearnerLearningPlan> currentPlans = plans.findByLearner_SkillpilotIdOrderByLandscapeIdAsc(skillpilotId);
         LocalDate asOf = LocalDate.now(clock.withZone(PLAN_ZONE));
         List<String> curriculumSubjects = learners.getPersonalCurriculumSubjectIds(skillpilotId);
@@ -1490,10 +1493,17 @@ public class LearnerLearningPlanService {
         Learner learner = learners.getLearner(skillpilotId);
         String previousActiveGoalId = learner.getActiveGoalId();
         Map<String, Double> mastery = learners.getMastery(skillpilotId);
+        // A stored active task that the course rule hides reads as not active. An explicit continuation
+        // skips it instead of waiting for it; the automatic reconciliation leaves it stored and starts
+        // nothing, and no path parks it (Product Owner, 5 December 2026).
+        boolean activeHiddenByCourse = previousActiveGoalId != null && !previousActiveGoalId.isBlank()
+                && learners.storedGoalHiddenByCourse(learner, previousActiveGoalId);
 
         if (!com.skillpilot.backend.completion.CompletionNavigationPolicy.followsPlans(learner)
+                || (activeHiddenByCourse && !allowExtra)
                 || (previousActiveGoalId != null
                         && !previousActiveGoalId.isBlank()
+                        && !activeHiddenByCourse
                         && mastery.getOrDefault(previousActiveGoalId, 0.0) < MASTERY_THRESHOLD)) {
             return new LearnerLearningPlanApi.TransitionResponse(
                     null,
@@ -1523,7 +1533,8 @@ public class LearnerLearningPlanService {
         } else {
             selected = firstCandidateAcrossPlans(skillpilotId, currentPlans, asOf, mastery, false, false, true, fulfillment);
         }
-        boolean parkedCompletedPointer = previousActiveGoalId != null && !previousActiveGoalId.isBlank();
+        boolean parkedCompletedPointer = previousActiveGoalId != null && !previousActiveGoalId.isBlank()
+                && !activeHiddenByCourse;
         if (selected.isEmpty()) {
             if (allowExtra) {
                 for (LearnerLearningPlan plan : currentPlans) {
@@ -3179,86 +3190,6 @@ public class LearnerLearningPlanService {
                     block.unitAssignment()));
         }
         return changed && !current.isEmpty() ? java.util.Collections.unmodifiableList(current) : stored;
-    }
-
-    /** Whether an ordinary block names one of these goals as an atomic goal or a root. */
-    static boolean namesAny(List<LearnerLearningPlanApi.Block> blocks, Set<String> goalIds) {
-        if (blocks == null || goalIds == null || goalIds.isEmpty()) return false;
-        for (LearnerLearningPlanApi.Block block : blocks) {
-            if (block == null || block.unitAssignment() != null) continue;
-            if (block.focusGoalIds().stream().anyMatch(goalIds::contains)
-                    || block.atomicGoalIds() != null && block.atomicGoalIds().stream().anyMatch(goalIds::contains)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
-    /**
-     * The blocks to store for a plan restored from a backup (course rule of tasks, 5 December 2026, decision E3): the
-     * blocks as read today ({@code read}, without the entries the learner's course leaves out), with those entries put
-     * back where the backup held them ({@code held}). Reading the result without them ({@link #withoutRetiredGoals})
-     * gives {@code read} again: a put-back atomic goal or root follows the entry that preceded it in the backup, and a
-     * block of which only such entries were left follows the block that preceded it. Nothing else of {@code read}
-     * changes. Without such entries {@code read} is returned as it is.
-     */
-    static List<LearnerLearningPlanApi.Block> withCourseExcludedEntries(List<LearnerLearningPlanApi.Block> read,
-            List<LearnerLearningPlanApi.Block> held, Set<String> excluded) {
-        if (read == null || held == null || !namesAny(held, excluded)) return read;
-        Map<String, LearnerLearningPlanApi.Block> heldById = new LinkedHashMap<>();
-        for (LearnerLearningPlanApi.Block block : held) if (block != null && block.id() != null) heldById.putIfAbsent(block.id(), block);
-        Set<String> readIds = new java.util.HashSet<>();
-        for (LearnerLearningPlanApi.Block block : read) readIds.add(block.id());
-        // Blocks of the backup that the reading left out, after the read block that preceded them in the backup.
-        Map<String, List<LearnerLearningPlanApi.Block>> leftOutAfter = new LinkedHashMap<>();
-        String previous = null;
-        for (LearnerLearningPlanApi.Block block : held) {
-            if (block == null) continue;
-            if (readIds.contains(block.id())) {
-                previous = block.id();
-            } else if (namesAny(List.of(block), excluded)) {
-                leftOutAfter.computeIfAbsent(previous, ignored -> new ArrayList<>()).add(block);
-            }
-        }
-        List<LearnerLearningPlanApi.Block> result = new ArrayList<>(leftOutAfter.getOrDefault(null, List.of()));
-        for (LearnerLearningPlanApi.Block block : read) {
-            LearnerLearningPlanApi.Block before = heldById.get(block.id());
-            if (before == null || block.unitAssignment() != null || !namesAny(List.of(before), excluded)) {
-                result.add(block);
-            } else {
-                List<String> atoms = block.atomicGoalIds() == null || before.atomicGoalIds() == null ? block.atomicGoalIds()
-                        : withExcludedPutBack(block.atomicGoalIds(), before.atomicGoalIds(), excluded);
-                List<String> roots = block.goalIds() == null || before.goalIds() == null ? block.goalIds()
-                        : withExcludedPutBack(block.goalIds(), before.goalIds(), excluded);
-                String root = before.goalId() != null && excluded.contains(before.goalId()) ? before.goalId() : block.goalId();
-                result.add(new LearnerLearningPlanApi.Block(block.id(), block.kind(), root, block.title(),
-                        block.startDate(), block.endDate(), block.date(), atoms, roots, block.active(),
-                        block.unitAssignment()));
-            }
-            result.addAll(leftOutAfter.getOrDefault(block.id(), List.of()));
-        }
-        return java.util.Collections.unmodifiableList(result);
-    }
-
-    /** {@code read} with every excluded entry of {@code held} after the read entry that preceded it there. */
-    private static List<String> withExcludedPutBack(List<String> read, List<String> held, Set<String> excluded) {
-        Map<String, List<String>> after = new LinkedHashMap<>();
-        Set<String> readSet = new java.util.HashSet<>(read);
-        String previous = null;
-        for (String id : held) {
-            if (id != null && excluded.contains(id) && !readSet.contains(id)) {
-                after.computeIfAbsent(previous, ignored -> new ArrayList<>()).add(id);
-            } else if (readSet.contains(id)) {
-                previous = id;
-            }
-        }
-        if (after.isEmpty()) return read;
-        List<String> result = new ArrayList<>(after.getOrDefault(null, List.of()));
-        for (String id : read) {
-            result.add(id);
-            result.addAll(after.getOrDefault(id, List.of()));
-        }
-        return List.copyOf(result);
     }
 
     private static List<LearnerLearningPlanApi.Block> applySectionAssessmentPolicy(LearnerService learners,

@@ -12,7 +12,7 @@ import { prepareLandscapeEntries } from '../src/hooks/useLandscapes'
 import type { UiGoal } from '../src/goalTypes'
 import type { SkillLandscape } from '../src/landscapeTypes'
 import {
-  courseOfTaskRule, courseOffersGoal, isCourseRuleTask, singleCourse, tasksOutsideCourse,
+  courseOfTaskRule, courseOffersGoal, goalInCourse, isCourseRuleTask, singleCourse, tasksOutsideCourse,
 } from '../src/utils/courseTaskScope'
 import { goalMatchesFilters } from '../src/utils/goalFilters'
 import { projectSourceViewUnitsBoth } from './lib/viewLearningUnits'
@@ -42,8 +42,8 @@ for (const row of expected.singleCourse) assert.equal(singleCourse(row.filters) 
 assert.equal(singleCourse('gk'), 'GK')
 assert.equal(singleCourse('all'), undefined)
 for (const row of expected.kinds) assert.equal(isCourseRuleTask(row.goal), row.task, `kind ${row.name}`)
-assert.deepEqual(keys(tasks.map(goal => goal.id)), ['aufgabeBuendel', 'aufgabeFremd', 'aufgabeGemeinsam', 'aufgabeMitGk', 'aufgabeMitLk',
-  'aufgabeNurGk', 'aufgabeVertiefung', 'uebungMitLk'])
+assert.deepEqual(keys(tasks.map(goal => goal.id)), ['aufgabeAufbau', 'aufgabeBuendel', 'aufgabeFremd', 'aufgabeGemeinsam',
+  'aufgabeMitApplicabilityLk', 'aufgabeMitGk', 'aufgabeMitLk', 'aufgabeMitReleaseLk', 'aufgabeNurGk', 'aufgabeVertiefung', 'uebungMitLk'])
 
 // Where the rule applies: a canonical Gymnasium subject, not the Bavarian Mathematics view.
 const mathematics = { landscapeId: '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced', frameworkId: 'canonical-gymnasium-mathematik' }
@@ -65,7 +65,7 @@ for (const fixture of expected.cases) {
   assert.deepEqual(keys(offered.map(goal => goal.id)), fixture.offeredTasks, `${at}: offered tasks`)
   checked++
 }
-assert.equal(checked, 5)
+assert.equal(checked, 6)
 
 // Decision E6 (way a): a requirement of another subject is read, never checked, whatever its course tags say.
 const byId = new Map([...subjectEntry.goals, ...foreignEntry.goals].map(goal => [goal.id, goal]))
@@ -75,15 +75,30 @@ assert.equal(courseOffersGoal(foreignTask, 'GK', id => byId.get(id), goal => own
 assert.equal(courseOffersGoal(foreignTask, 'GK', id => byId.get(id), () => true), false, 'the foreign goal is LK only')
 // Decision E1: a required cluster is read as its atomic goals; one of them outside the course takes the task out.
 assert.equal(courseOffersGoal(byId.get(expected.goals.aufgabeBuendel)!, 'GK', id => byId.get(id), goal => own.has(goal.id)), false)
+// The course membership of a goal is the backend's (`matchesCourseFilter`): tags and release level, not applicability.
+const goal = (key: string) => byId.get(expected.goals[key])!
+assert.equal(goalInCourse(goal('releaseLk'), 'GK'), false, 'a release level LK is outside the Grundkurs')
+assert.equal(goalInCourse(goal('releaseLk'), 'LK'), true)
+assert.equal(goalInCourse(goal('applicabilityLk'), 'GK'), true, 'applicability is not read: a goal without tags belongs to both')
+assert.equal(goalMatchesFilters(goal('applicabilityLk'), 'GK'), false, 'the ordinary app filter reads applicability')
+assert.equal(courseOffersGoal(goal('aufgabeMitReleaseLk'), 'GK', id => byId.get(id), required => own.has(required.id)), false)
+assert.equal(courseOffersGoal(goal('aufgabeMitApplicabilityLk'), 'GK', id => byId.get(id), required => own.has(required.id)), true)
+// The fixpoint: the base rule offers a task that requires an excluded task; the course does not.
+assert.equal(courseOffersGoal(goal('aufgabeAufbau'), 'GK', id => byId.get(id), required => own.has(required.id)), true)
+assert.ok(tasksOutsideCourse(subjectEntry.goals, 'GK', foreignEntry.goals).has(expected.goals.aufgabeAufbau))
+assert.ok(!tasksOutsideCourse(subjectEntry.goals, 'GK', foreignEntry.goals).has(expected.goals.verstehenNachUebung),
+  'an understanding goal that requires an excluded task is no task of the rule')
 // A qualified reference names the same goal.
 const qualified = { ...byId.get(expected.goals.aufgabeMitLk)!, requires: [`${subject.landscapeId}:${expected.goals.nurLk}`] }
 assert.equal(tasksOutsideCourse([...subjectEntry.goals.filter(goal => goal.id !== qualified.id), qualified], 'GK').has(qualified.id), true)
 
-// The unit validator: its learner reading leaves out the tasks the view's course does not offer, as the backend does;
-// its authored reading keeps them.
+// The unit validator: its learner reading leaves out the tasks the learner's course does not offer, as the backend does;
+// its authored reading keeps them. The course is the learner's stored course, also where the view names none.
+let viewsRead = 0
 for (const fixture of expected.cases.filter(entry => entry.view && !entry.view.startsWith('merged:'))) {
   const view = read(`${FIXTURE}/${fixture.view}.view.json`) as Record<string, unknown>
-  const { authored, learner } = projectSourceViewUnitsBoth(subject, view, { materials: [] })
+  const storedCourse = fixture.course ?? undefined
+  const { authored, learner } = projectSourceViewUnitsBoth(subject, view, { materials: [], courseProfile: storedCourse })
   const targetsOf = (projection: typeof authored) => new Set([...projection.units.flatMap(unit => unit.ownGoalIds), ...projection.goalIdsOutsideUnits])
   const authoredTargets = targetsOf(authored), learnerTargets = targetsOf(learner)
   const taskKeys = (targets: Set<string>) => keys(tasks.filter(goal => targets.has(goal.id)).map(goal => goal.id))
@@ -92,6 +107,13 @@ for (const fixture of expected.cases.filter(entry => entry.view && !entry.view.s
     assert.ok(authoredTargets.has(expected.goals[key]), `${fixture.id}: the authored reading keeps ${key}`)
     assert.ok(!learnerTargets.has(expected.goals[key]), `${fixture.id}: the learner reading leaves out ${key}`)
   }
+  if (!(view.scope as Record<string, unknown>).courseProfile) {
+    // Read from the view alone, the course-neutral view keeps every task: the stored course decides.
+    const fromView = targetsOf(projectSourceViewUnitsBoth(subject, view, { materials: [] }).learner)
+    for (const key of fixture.excludedTasks) assert.ok(fromView.has(expected.goals[key]), `${fixture.id}: without a stored course ${key} stays`)
+  }
+  viewsRead++
 }
+assert.equal(viewsRead, 3)
 
 console.log(`Course rule for tasks: ${checked} cases, ${expected.singleCourse.length} course readings and ${expected.kinds.length} kinds hold on the twin and the unit validator.`)

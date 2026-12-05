@@ -152,6 +152,25 @@ class Counting(unittest.TestCase):
             store.documents[dashboard.GYMNASIUM + f"composition-views/x/{profile.lower()}.view.json"]["scope"]["jurisdiction"] = "DE-BY"
         self.assertEqual(incourse("DE-BY"), [3, 8])
 
+    def test_a_task_that_requires_a_task_the_course_does_not_offer_is_not_offered_either(self):
+        goals = catalog(g1="goal", g2="goal", after="goal", both=[], built=[], further=[])
+        goals["g2"]["tags"] = ["LK"]
+        maths = {"m1": {"id": "m1", "contains": [], "tags": ["LK"]}}
+        for target, required in {"both": ["g1", "g2"], "built": ["both", "m1"], "further": ["built"],
+                                 "after": ["both", "m1"]}.items():
+            goals[target]["requires"] = required
+        root = structure("root", structure("a", *entries("g1", "g2", "after", "both", "built", "further")))
+        lookup = {**maths, **goals}
+        sections = count(goals, root, profile="GK")[1]
+
+        # `both` requires the Leistungskurs goal `g2`; `built` requires `both`, and `further` requires `built`: up to the
+        # fixpoint the Grundkurs offers none of them, as the backend decides (CourseTaskScope.notOffered).
+        self.assertEqual(dashboard.tasks_outside_course(goals, lookup, sections.root.offered), {"both", "built", "further"})
+        # `built` would be open for its Leistungskurs goal of another subject; it is no target of the Grundkurs. The
+        # understanding goal `after` requires the same and stays a target, open for that goal.
+        self.assertEqual(dashboard.beyond_course(sections, goals, lookup, True), {"after"})
+        self.assertEqual(dashboard.beyond_course(sections, goals, lookup, False), {"both", "built", "after"})
+
     def test_a_requirement_of_another_subject_is_read_in_its_own_catalog(self):
         goals = catalog(g1="goal", g2="goal", g3="goal", task=[])
         maths = {"m1": {"id": "m1", "contains": ["m2"]}, "m2": {"id": "m2", "tags": ["LK"], "requires": ["m3"]},

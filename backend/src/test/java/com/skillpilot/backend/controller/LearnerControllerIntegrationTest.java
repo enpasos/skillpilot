@@ -542,8 +542,21 @@ public class LearnerControllerIntegrationTest {
                 .loadForAtomicSeeds(learner.getSelectedCurriculum(), seeds, Map.of());
         var topology = new CompletionProfileCompiler().normalizePrerequisites(canonical);
         topology.validateContext(seeds);
+        // The course rule of tasks (Product Owner, 5 December 2026): a task the learner's course does not offer is no
+        // seed and does not come back as the prerequisite of another goal, so the demand stops at what the rule took out.
+        Object service = org.springframework.test.util.AopTestUtils.getUltimateTargetObject(learnerService);
+        Object projection = org.springframework.test.util.ReflectionTestUtils.invokeMethod(service, "getGoalProjection",
+                learner.getSelectedCurriculum(), learner.getPersonalCurriculum());
+        Set<String> notOffered = org.springframework.test.util.ReflectionTestUtils.invokeMethod(projection,
+                "courseExcludedGoalIds");
+        assertThat(seeds).as("a seed is offered by the course").noneMatch(notOffered::contains);
         Set<String> expected = new LinkedHashSet<>(seeds);
-        seeds.forEach(id -> expected.addAll(topology.transitivePrerequisites(id)));
+        java.util.ArrayDeque<String> pending = new java.util.ArrayDeque<>(seeds);
+        while (!pending.isEmpty()) {
+            for (String prerequisite : topology.directPrerequisites(pending.removeFirst())) {
+                if (!notOffered.contains(prerequisite) && expected.add(prerequisite)) pending.addLast(prerequisite);
+            }
+        }
         Set<String> derived = new LinkedHashSet<>(expected);
         derived.removeAll(seeds);
         assertThat(targets).as("S plus normalized canonical prerequisite demand for %s", learner.getSkillpilotId())

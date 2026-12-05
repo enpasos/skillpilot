@@ -481,22 +481,47 @@ def beyond_course(sections, goals, lookup=None, course_rule=False):
     the view, in no section, count as well. A view without a course has none.
 
     `course_rule` applies the course rule for tasks (5 December 2026): a course offers a task only when every goal of
-    its own subject that it requires directly belongs to the course. A task that requires such a goal of the other
-    course is then no target of this course and is not open; a goal is, and so is a task whose goal of the other
-    course lies in another subject's catalog (the rule reads only the task's own subject). The application and the
-    backend have the rule in app/src/utils/courseTaskScope.ts and CourseTaskScope.java.
+    its own subject that it requires directly belongs to the course (`tasks_outside_course`, with the fixpoint over
+    tasks that require such a task). A task the course does not offer is no target of this course and is not open; a
+    goal is, and so is a task whose goal of the other course lies in another subject's catalog (the rule reads only
+    the task's own subject). The application and the backend have the rule in app/src/utils/courseTaskScope.ts and
+    CourseTaskScope.java.
     """
     lookup = goals if lookup is None else lookup
     beyond = set()
+    excluded = tasks_outside_course(goals, lookup, sections.root.offered) if course_rule else set()
     for section in (*sections, sections.root):
         for target in section.own:
             kind = kind_of(goals[target])
             outside = {atom for required in goals[target].get("requires") or [] for atom in atoms_below(required, lookup)
                        if not section.offered(lookup[atom])}
-            if kind == "deck" or not outside or course_rule and kind == "task" and outside & goals.keys():
+            if kind == "deck" or not outside or target in excluded:
                 continue
             beyond.add(target)
     return beyond
+
+
+def tasks_outside_course(goals, lookup, offered):
+    """Return the tasks of one subject that its course does not offer, as the backend decides it (`CourseTaskScope`).
+
+    Among the tasks the course filter keeps (`offered`), a task is not offered when a goal of its own subject that it
+    requires directly, a required cluster read as its atomic goals, lies outside the course; and then, until nothing
+    changes, a task that directly requires such a task. An understanding goal that requires such a task stays a target.
+    """
+    def own_atoms(goal_id):
+        return {atom for required in goals[goal_id].get("requires") or [] for atom in atoms_below(required, lookup)
+                if atom in goals}
+
+    tasks = [g for g in goals if kind_of(goals[g]) == "task" and not goals[g].get("contains") and offered(goals[g])]
+    excluded = {g for g in tasks if any(not offered(goals[atom]) for atom in own_atoms(g))}
+    grown = bool(excluded)
+    while grown:
+        grown = False
+        for task in tasks:
+            if task not in excluded and own_atoms(task) & excluded:
+                excluded.add(task)
+                grown = True
+    return excluded
 
 
 def required_elsewhere(goals, everything, catalog_of=None):

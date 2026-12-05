@@ -31,10 +31,11 @@ import org.springframework.test.util.ReflectionTestUtils;
 
 /**
  * The shared fixture of the course rule for tasks (Product Owner, 5 December 2026): a course offers a task only when
- * everything it requires belongs to the course. Each case's learner (Grundkurs, Leistungskurs, both, no course, and a
- * Grundkurs scope delivered as the catalog) gets its projection through the production path; the tasks the rule takes
- * out, the goals that leave the learning basis with them, the offered tasks, the clusters that leave the targets and
- * the targets equal the expected file, which the app asserts too ({@code app/scripts/testCourseTaskScopeFixture.ts}).
+ * everything it requires belongs to the course. Each case's learner (Grundkurs, Leistungskurs, both, no course, a
+ * Grundkurs scope delivered as the catalog, and a stored Grundkurs on a course-neutral view) gets its projection through
+ * the production path; the tasks the rule takes out, the goals that leave the learning basis with them, the offered
+ * tasks, the clusters that leave the targets and the targets equal the expected file, which the app asserts too
+ * ({@code app/scripts/testCourseTaskScopeFixture.ts}).
  */
 @TestInstance(TestInstance.Lifecycle.PER_CLASS)
 class CourseTaskScopeFixtureTest {
@@ -48,7 +49,7 @@ class CourseTaskScopeFixtureTest {
     Map<String, String> keyOf;
     String subject;
 
-    /** The learner service over the fixture subject, the foreign subject and the two course views. */
+    /** The learner service over the fixture subject, the foreign subject and the course views. */
     @SuppressWarnings("unchecked")
     private LearnerService learners() throws Exception {
         if (learners != null) return learners;
@@ -116,19 +117,19 @@ class CourseTaskScopeFixtureTest {
             Map<String, LearningGoal> visible = invoke(projection, "visibleGoals");
             assertThat(visible.keySet().stream().filter(excluded::contains).toList()).as(at + " visible").isEmpty();
 
-            // The one decision, asked directly: the course's tasks that it does not offer are exactly the excluded ones.
+            // The one decision, asked directly: the course's tasks that it does not offer, up to the fixpoint, are exactly
+            // the excluded ones.
             String course = (String) fixture.get("course");
             Set<String> own = landscapes.getById(subject).getGoals().stream().map(LearningGoal::getId).collect(Collectors.toSet());
-            Set<String> refused = new TreeSet<>();
-            for (LearningGoal goal : landscapes.getById(subject).getGoals()) {
-                if (!CourseTaskScope.isTask(goal) || course != null && !courseFilter(service, goal, course)) continue;
-                if (!CourseTaskScope.offers(goal, course, landscapes::getGoalDefinition, required -> own.contains(required.getId()),
-                        (required, profile) -> courseFilter(service, required, profile))) refused.add(keyOf.get(goal.getId()));
-            }
+            List<LearningGoal> kept = landscapes.getById(subject).getGoals().stream()
+                    .filter(goal -> course == null || courseFilter(service, goal, course)).toList();
+            Set<String> refused = CourseTaskScope.notOffered(kept, course, landscapes::getGoalDefinition,
+                    required -> own.contains(required.getId()), (required, profile) -> courseFilter(service, required, profile))
+                    .stream().map(keyOf::get).collect(Collectors.toCollection(TreeSet::new));
             assertThat(refused).as(at + " decision").containsExactlyElementsOf((List<String>) fixture.get("excludedTasks"));
             checked++;
         }
-        assertThat(checked).isEqualTo(5);
+        assertThat(checked).isEqualTo(6);
     }
 
     @Test

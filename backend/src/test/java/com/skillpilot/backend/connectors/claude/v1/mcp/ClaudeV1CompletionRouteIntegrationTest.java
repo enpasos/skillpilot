@@ -2534,15 +2534,19 @@ class ClaudeV1CompletionRouteIntegrationTest {
                 });
 
         // A backup of it restores with the same goals. The restore is a new capture: it starts
-        // at revision 1 with a fingerprint of today's graph.
+        // at revision 1 with a fingerprint of today's graph. The import checks a plan against the
+        // Personal Curriculum without the course rule of tasks (Product Owner, 5 December 2026),
+        // and the fingerprint records that reading; in the Grundkurs it differs from the reading
+        // with the rule.
         learners.importLearner(learnerId, learners.exportLearner(learnerId));
         var restored = learningPlans.getPlan(learnerId, physics, today);
         assertThat(restored.stale()).isFalse();
         assertThat(restored.blocks()).isEqualTo(stored);
         assertThat(restored.revision()).isEqualTo(1L);
         assertThat(storedPlans.findByLearner_SkillpilotIdAndLandscapeId(learnerId, physics).orElseThrow()
-                .getScopeFingerprint()).isEqualTo(learners.learningPlanFingerprint(
-                        learnerId, physics, stored, LearnerService.learningPlanCapturedSelections(stored)));
+                .getScopeFingerprint()).isEqualTo(LearnerService.withoutCourseRuleOfTasks(() ->
+                        learners.learningPlanFingerprint(learnerId, physics, stored,
+                                LearnerService.learningPlanCapturedSelections(stored))));
 
         // Editing keeps what the plan had captured.
         var renamed = learningPlans.upsert(learnerId, physics,
@@ -4429,6 +4433,15 @@ class ClaudeV1CompletionRouteIntegrationTest {
             // retained task still starts under its own focus (PR #373).
             assertThat(fresh).isEmpty();
         }
+        if (historicalTargetWaived(target)) {
+            // Grundkurs optics: the course does not offer the exams that still required "Polarisation und
+            // Schwingungsebene" ("Interferenz, Beugung und optische Instrumente", "Q3-Klausuraufgaben Physik
+            // selbstständig lösen"); the passed practice task "Spektrum, Polarisation und Glasfaseroptik" of the
+            // block covers it. At the original learning state the block is complete and the plan goes on beyond it.
+            assertThat(historicalTargetCreditedInTheCourse(block, target)).as("only the course rule credits it").isTrue();
+            assertContinuationBeyondTheBlock(block, target, offered, today);
+            return;
+        }
         assertThat(offered).isEqualTo(target);
         assertHistoricalHessianResume(offered, today);
     }
@@ -4518,11 +4531,6 @@ class ClaudeV1CompletionRouteIntegrationTest {
     private String offerHistoricalHessianGoal(String subject, LearnerLearningPlanApi.Block block, String target,
                                                HistoricalPlanProgress progress, java.time.LocalDate today) {
         assertThat(block.atomicGoalIds()).contains(target);
-        if (progress == HistoricalPlanProgress.ONLY_TARGET_OPEN && !replayCourseExcluded.isEmpty()) {
-            // A task the course takes out no longer keeps the target's demand open: with every covering assessment
-            // of the block passed the target would have no remaining demand and the block would count as complete.
-            progress = HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN;
-        }
         var graph = learners.getLearningPlanCompletionContext(learnerId).canonicalGoals();
         var prerequisites = new CompletionProfileCompiler().normalizePrerequisites(graph);
         var completed = new java.util.LinkedHashSet<String>();
@@ -4545,6 +4553,55 @@ class ClaudeV1CompletionRouteIntegrationTest {
         assertThat(offer.canContinue()).isTrue();
         assertThat(offer.nextEligibleGoal()).isNotNull();
         return offer.nextEligibleGoal().goalId();
+    }
+
+    /**
+     * Whether the backend credits the replay's target at the learning state the replay set (no remaining demand), read
+     * from the plan's own completion context.
+     */
+    private boolean historicalTargetWaived(String target) {
+        var context = learners.getLearningPlanCompletionContext(learnerId);
+        var mastery = learners.getMastery(learnerId);
+        return new com.skillpilot.backend.completion.LearningPlanCompletionProjection()
+                .waivedGoals(context, java.util.Set.of(target), ids -> mastery).contains(target);
+    }
+
+    /**
+     * Whether the replay's one course took out an assessment that requires the target, while another assessment of the
+     * block covers it (course rule for tasks, 5 December 2026): the cause when the backend credits a target that the
+     * replay left open. Before the rule the open assessment of the other course kept the target in demand; where nothing
+     * the course offers still needs it, the passed covering assessment credits it (rule of 3 December 2026 for covered
+     * targets). Then the block is complete and the plan continues beyond it, as for a block whose last goal has no
+     * remaining demand. Where another open goal of the course still needs the target, it stays the block's next goal.
+     */
+    private boolean historicalTargetCreditedInTheCourse(LearnerLearningPlanApi.Block block, String target) {
+        if (replayCourseExcluded.isEmpty()) return false;
+        java.util.function.Predicate<String> coversTarget = id -> {
+            var goal = landscapeDefinitions.getGoalDefinition(id);
+            if (goal == null || !CompletionProfileCompiler.isAssessment(goal)) return false;
+            var pending = new java.util.ArrayDeque<String>(goal.getRequires() == null ? List.of() : goal.getRequires());
+            var seen = new java.util.HashSet<String>();
+            while (!pending.isEmpty()) {
+                String next = pending.removeFirst();
+                if (!seen.add(next)) continue;
+                if (next.equals(target)) return true;
+                var required = landscapeDefinitions.getGoalDefinition(next);
+                if (required == null) continue;
+                if (required.getRequires() != null) pending.addAll(required.getRequires());
+                if (required.getContains() != null) pending.addAll(required.getContains());
+            }
+            return false;
+        };
+        return replayCourseExcluded.stream().anyMatch(coversTarget)
+                && block.atomicGoalIds().stream().filter(id -> !id.equals(target)).anyMatch(coversTarget);
+    }
+
+    /** The plan's continuation beyond a block that is complete at the original learning state. */
+    private void assertContinuationBeyondTheBlock(LearnerLearningPlanApi.Block block, String target, String offered,
+                                                  java.time.LocalDate today) {
+        assertThat(offered).isNotEqualTo(target);
+        assertThat(block.atomicGoalIds()).doesNotContain(offered);
+        assertHistoricalHessianResume(offered, today);
     }
 
     private void assertHistoricalHessianResume(String offered, java.time.LocalDate today) {
@@ -4587,6 +4644,17 @@ class ClaudeV1CompletionRouteIntegrationTest {
         boolean semester = section.equals("learner/physics-q4");
         String offered = offerHistoricalHessianGoal(physics, block, target,
                 semester ? HistoricalPlanProgress.ALL_OPEN : HistoricalPlanProgress.ONLY_TARGET_OPEN, today);
+        if (historicalTargetWaived(target)) {
+            // Grundkurs, G9 and G8: the course does not offer the Q4 exams that still required the transistor switch
+            // and the structure of the solar system ("Q4-Klausuraufgaben Physik selbstständig lösen", for the transistor
+            // also "Festkoerperphysik und Halbleiterelektronik"); passed practice tasks of the block cover both. At the
+            // original learning state the block is complete, and continuation goes on beyond it to the fallback the
+            // capture records for a complete block (see "-children-6" above).
+            assertThat(historicalTargetCreditedInTheCourse(block, target)).as("only the course rule credits it").isTrue();
+            assertThat(offered).isEqualTo(MOTION_OPENING);
+            assertContinuationBeyondTheBlock(block, target, offered, today);
+            return;
+        }
         // Every stored block continues with the goal left open, also a retained task whose section task
         // placement has emptied (PR #373; the capture of two such blocks records the earlier fallback).
         assertThat(offered).isEqualTo(target);

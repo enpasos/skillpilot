@@ -296,6 +296,30 @@ public class LearnerService {
         } catch (RuntimeException error) { return false; }
     }
 
+    /**
+     * The course rule of tasks acts only on reading (Product Owner, 5 December 2026): a live attempt of the current
+     * Personal Curriculum whose task the stored course does not offer reads as not bound, but neither its active goal
+     * nor its navigation is cleared, so the attempt reads as bound again once the course offers the task.
+     */
+    private boolean directAssessmentHiddenByCourse(Learner learner, CompletionWorkflowState workflow) {
+        if (!completionWorkflowMatches(learner, workflow) || workflow.directAssessment() == null
+                || !workflow.directAssessment().live(Instant.now())) return false;
+        return storedGoalHiddenByCourse(learner, workflow.directAssessment().goalId());
+    }
+
+    /**
+     * Whether the course rule of tasks hides this stored goal ID (active goal, bound assessment) in the learner's
+     * current Personal Curriculum. Such a goal reads as not active; no path clears it for that reason alone.
+     */
+    public boolean storedGoalHiddenByCourse(Learner learner, String storedGoalId) {
+        if (learner == null || storedGoalId == null || storedGoalId.isBlank()
+                || learner.getSelectedCurriculum() == null) return false;
+        try {
+            return isCourseHidden(storedGoalId,
+                    getGoalProjection(learner.getSelectedCurriculum(), learner.getPersonalCurriculum()));
+        } catch (RuntimeException error) { return false; }
+    }
+
     private boolean preservesDirectAssessment(Learner learner, String goalId) {
         CompletionWorkflowState workflow = completionWorkflow(learner);
         return currentDirectAssessmentBinding(learner, workflow)
@@ -2211,8 +2235,9 @@ public class LearnerService {
 
     /**
      * The release of one deck with the cards that left the learner's deck: a card whose understanding goals were all
-     * removed by the learner's extension choice, or all left the learning basis with the tasks the course rule of
-     * 5 December 2026 takes out ({@link CourseTaskScope}), is neither counted nor released. Its stored state stays.
+     * removed by the learner's extension choice, or whose counted understanding goals all left with the tasks the course
+     * rule of 5 December 2026 takes out ({@link CourseTaskScope}; also when another one was outside the scope before),
+     * is neither counted nor released. Its stored state stays.
      */
     private SrsCardRelease deckCardRelease(GoalProjection projection, LearningGoal deck, SrsCardRelease release) {
         if (projection == null) return release;
@@ -2222,12 +2247,9 @@ public class LearnerService {
             Set<String> removed = landscapeId == null ? null : projection.removedExtensionGoalIdsByLandscape().get(landscapeId);
             if (removed != null) removedByExtension = removed;
         }
-        if (projection.courseExcludedGoalIds().isEmpty()) {
-            return removedByExtension.isEmpty() ? release : release.excludingRemovedOrigins(removedByExtension);
-        }
-        Set<String> removed = new HashSet<>(removedByExtension);
-        removed.addAll(projection.courseExcludedGoalIds());
-        return release.excludingRemovedOrigins(removed);
+        SrsCardRelease result = removedByExtension.isEmpty() ? release : release.excludingRemovedOrigins(removedByExtension);
+        return projection.courseExcludedGoalIds().isEmpty() ? result
+                : result.excludingCourseLeftOrigins(projection.courseExcludedGoalIds(), countedCardOriginGoals(projection));
     }
 
     private SrsCardRelease cardRelease(Learner learner, GoalProjection projection) {
@@ -4754,9 +4776,10 @@ public class LearnerService {
         GoalProjection projection = getGoalProjection(
                 curriculumId,
                 learner.getPersonalCurriculum());
-        // A stored section the task placement emptied is shown and exported as stored (decision R1 of 3 December 2026).
+        // A stored section the task placement emptied is shown and exported as stored (decision R1 of 3 December 2026),
+        // and so is a focus on a goal the course rule of tasks hides (5 December 2026), so a backup keeps it.
         List<String> stored = getStoredPlannedGoals(skillpilotId);
-        if (stored.stream().anyMatch(id -> emptiedSectionReading(id, curriculumId, projection) != null)
+        if (stored.stream().anyMatch(id -> storedFocusReading(id, curriculumId, projection) != null)
                 && followedLearningScopeIds(learner, projection, null) == null) return stored;
         return resolveEffectiveProjectedFocusIds(learner, projection);
     }
@@ -6637,10 +6660,11 @@ public class LearnerService {
         List<String> projectedFocusIds = resolveProjectedTargetFocusIds(
                 storedFocusAsRead(learner, projection),
                 projection);
+        // A focus on a goal the course rule of tasks hides stays too, and reads as the section above it.
         List<PlannedGoal> invalidGoals = storedGoals.stream()
                 .filter(Objects::nonNull)
                 .filter(goal -> !isProjectedTargetFocus(goal.getGoalId(), projection))
-                .filter(goal -> emptiedSectionReading(goal.getGoalId(), learner.getSelectedCurriculum(), projection) == null)
+                .filter(goal -> storedFocusReading(goal.getGoalId(), learner.getSelectedCurriculum(), projection) == null)
                 .toList();
         boolean changed = normalizeStoredDeclaredFocuses(learner, storedGoals, projection);
         if (!invalidGoals.isEmpty()) {
@@ -8197,12 +8221,13 @@ public class LearnerService {
         GoalProjection projection = getGoalProjection(
                 learner.getSelectedCurriculum(),
                 projectedConfigJson);
-        // A stored section the task placement emptied stays and is read (decision R1 of 3 December 2026).
+        // A stored section the task placement emptied stays and is read (decision R1 of 3 December 2026), and so does a
+        // focus on a goal the course rule of tasks hides in the new scope (5 December 2026).
         List<String> projectedFocusIds = resolveProjectedTargetFocusIds(
                 plannedGoals == null
                         ? Collections.emptyList()
                         : plannedGoals.stream().map(PlannedGoal::getGoalId).map(id -> Objects.requireNonNullElse(
-                                emptiedSectionReading(id, learner.getSelectedCurriculum(), projection), id)).toList(),
+                                storedFocusReading(id, learner.getSelectedCurriculum(), projection), id)).toList(),
                 projection);
         List<PlannedGoal> invalidGoals = plannedGoals == null
                 ? Collections.emptyList()
@@ -8211,7 +8236,7 @@ public class LearnerService {
                         .filter(plannedGoal -> !isProjectedTargetFocus(
                                 plannedGoal.getGoalId(),
                                 projection))
-                        .filter(plannedGoal -> emptiedSectionReading(
+                        .filter(plannedGoal -> storedFocusReading(
                                 plannedGoal.getGoalId(), learner.getSelectedCurriculum(), projection) == null)
                         .toList();
         normalizeStoredDeclaredFocuses(learner, plannedGoals, projection);
@@ -8255,6 +8280,11 @@ public class LearnerService {
         }
         String storedActiveGoalId = learner.getActiveGoalId();
         if (storedActiveGoalId == null || storedActiveGoalId.isBlank()) {
+            return null;
+        }
+        // A stored active task that the course rule of tasks hides in this scope stays stored (decision E2): it reads as
+        // not active, and a change back to a course that offers it reads it as active again.
+        if (isCourseHidden(storedActiveGoalId, projection)) {
             return null;
         }
 
@@ -10973,7 +11003,8 @@ public class LearnerService {
                         .orElseThrow(() -> new ResponseStatusException(NOT_FOUND, "Learner not found"));
         CompletionWorkflowState navigationAtRead = completionWorkflow(learner);
         if (allowSideEffects && navigationAtRead != null && navigationAtRead.directAssessment() != null
-                && !currentDirectAssessmentBinding(learner, navigationAtRead)) {
+                && !currentDirectAssessmentBinding(learner, navigationAtRead)
+                && !directAssessmentHiddenByCourse(learner, navigationAtRead)) {
             long beforeCleanup = learner.getCoachStateRevision();
             if (learner.getActiveGoalId() != null) {
                 clearPersistedActiveGoal(learner, skillpilotId, "ACTIVE_GOAL_CLEARED_ASSESSMENT_BINDING", publishTransitionEvents);
@@ -11148,9 +11179,7 @@ public class LearnerService {
         // The course rule for tasks (Product Owner, 5 December 2026, decision E2): a stored active task that the learner's
         // one course does not offer reads as not active, and the read leaves it stored, so a change of the course reads
         // it as active again.
-        boolean activeGoalOutsideCourse = activeGoalInvalidInView && goalProjection != null
-                && goalProjection.courseExcludedGoalIds().contains(
-                        storedActiveGoalId.substring(storedActiveGoalId.lastIndexOf(':') + 1));
+        boolean activeGoalOutsideCourse = activeGoalInvalidInView && isCourseHidden(storedActiveGoalId, goalProjection);
         if (activeGoalMastered
                 || activeGoalInvalidInView
                 || activeGoalOutOfScope
@@ -13972,7 +14001,28 @@ public class LearnerService {
 
     private record CurriculumConfigurationKey(String curriculumId, String personalCurriculumJson) { }
 
-    private record ProjectionKey(String curriculumId, String personalCurriculumJson, boolean ignoreCourseFilters) { }
+    private record ProjectionKey(String curriculumId, String personalCurriculumJson, boolean ignoreCourseFilters,
+            boolean withoutCourseRuleOfTasks) { }
+
+    /**
+     * Set while a backup's plans are checked: the course rule of tasks acts only when a plan is read (Product Owner,
+     * 5 December 2026), so the import checks and stores a plan against the Personal Curriculum without the rule.
+     */
+    private static final ThreadLocal<Boolean> WITHOUT_COURSE_RULE_OF_TASKS = ThreadLocal.withInitial(() -> false);
+
+    /**
+     * Runs {@code reading} on this thread against the Personal Curriculum without the course rule of tasks, as the
+     * import checks and stores a backup's plans; a nested call keeps the outer setting.
+     */
+    public static <T> T withoutCourseRuleOfTasks(java.util.function.Supplier<T> reading) {
+        boolean outer = WITHOUT_COURSE_RULE_OF_TASKS.get();
+        WITHOUT_COURSE_RULE_OF_TASKS.set(true);
+        try {
+            return reading.get();
+        } finally {
+            if (!outer) WITHOUT_COURSE_RULE_OF_TASKS.remove();
+        }
+    }
 
     private record OfferingScopeKey(String landscapeId, Map<String, String> requestedScope) { }
 
@@ -14045,7 +14095,8 @@ public class LearnerService {
         if (cache == null) {
             return computeGoalProjection(curriculumId, personalCurriculumJson, ignoreCourseFilters);
         }
-        ProjectionKey key = new ProjectionKey(curriculumId, personalCurriculumJson, ignoreCourseFilters);
+        ProjectionKey key = new ProjectionKey(curriculumId, personalCurriculumJson, ignoreCourseFilters,
+                WITHOUT_COURSE_RULE_OF_TASKS.get());
         return cache.projections.computeIfAbsent(key, ignored ->
                 computeGoalProjection(curriculumId, personalCurriculumJson, ignoreCourseFilters));
     }
@@ -14162,21 +14213,27 @@ public class LearnerService {
             if (l.getGoals() != null) {
                 // The course rule of 5 December 2026: a course offers a task only when everything it requires belongs
                 // to the course (CourseTaskScope, the one decision of the rule).
-                String course = ignoreCourseFilters ? null : courseOfTaskRule(l, effectiveFilterIds);
-                Set<String> ownGoalIds = course == null ? Set.of()
-                        : l.getGoals().stream().map(LearningGoal::getId).collect(Collectors.toSet());
+                String course = ignoreCourseFilters || WITHOUT_COURSE_RULE_OF_TASKS.get() ? null
+                        : courseOfTaskRule(l, effectiveFilterIds);
+                List<LearningGoal> kept = new ArrayList<>();
                 for (LearningGoal g : l.getGoals()) {
                     structuralGoals.put(g.getId(), g);
                     if (!matchesAllEffectiveFilters(g, l, effectiveFilterIds, ignoreCourseFilters, mappedCanonicalGoalIdsByState,
                             canonicalStateCoverageCache)) {
                         continue;
                     }
-                    if (course != null && !CourseTaskScope.offers(g, course, this::goalDefinitionOfReference,
-                            required -> ownGoalIds.contains(required.getId()), this::matchesCourseFilter)) {
+                    kept.add(g);
+                }
+                Set<String> ownGoalIds = course == null ? Set.of()
+                        : l.getGoals().stream().map(LearningGoal::getId).collect(Collectors.toSet());
+                Set<String> notOffered = CourseTaskScope.notOffered(kept, course, this::goalDefinitionOfReference,
+                        required -> ownGoalIds.contains(required.getId()), this::matchesCourseFilter);
+                for (LearningGoal g : kept) {
+                    if (notOffered.contains(g.getId())) {
                         courseExcludedTaskIds.add(g.getId());
-                        continue;
+                    } else {
+                        allGoals.put(g.getId(), g);
                     }
-                    allGoals.put(g.getId(), g);
                 }
             }
         }
@@ -14188,7 +14245,7 @@ public class LearnerService {
                 courseExcludedTaskIds, courseExcludedTargets);
         seeds = seeds.withCourseExcluded(seeds.compositionViewApplied() ? courseExcludedTargets : courseExcludedTaskIds);
         if (!closeLearningScope) return seeds;
-        GoalProjection projection = closePersonalCurriculumLearningScope(curriculumId, seeds);
+        GoalProjection projection = closePersonalCurriculumLearningScope(curriculumId, seeds, courseExcludedTaskIds);
         // The catalog views by rule place their tasks like every learner tree, clusters being the sections.
         Map<String, Map<String, Object>> catalogTrees = catalogUnitViews(runtimeLandscapes, projection);
         Map<String, Map<String, Object>> placedCatalogTrees = new LinkedHashMap<>(catalogTrees);
@@ -14240,20 +14297,21 @@ public class LearnerService {
     }
 
     /**
-     * What the course rule of tasks takes out of a closed learning basis: the tasks the learner's course does not
-     * offer, and the goals that were in the learning basis only through them (the goals of the other course they
-     * required and the preparations only those needed). A task or goal that the rest of the basis still needs is
-     * none of them. Nothing is stored for the rule: a stored plan is read without these entries, a card whose
-     * understanding goals all left with them leaves the deck, and a change of course brings them back.
+     * What the course rule of tasks takes out of a closed learning basis: the tasks the learner's course does not offer
+     * that would have been in it ({@code formerSeeds}: those that would have been targets and those a goal of the basis
+     * would have brought back as a prerequisite), and the goals that were in it only through them (the goals of the
+     * other course they required and the preparations only those needed). A goal that the rest of the basis still
+     * needs is none of them. Nothing is stored for the rule: a stored plan is read without these entries, a card whose
+     * counted understanding goals all left with them leaves the deck, and a change of course brings them back.
      */
-    private Set<String> courseExcludedGoalIds(String curriculumId, Set<String> excludedTaskIds,
+    private Set<String> courseExcludedGoalIds(String curriculumId, Set<String> formerSeeds,
             Map<String, LearningGoal> structuralGoals, Set<String> learningAtomicGoalIds,
             CompletionCanonicalGraphResolver resolver) {
-        if (excludedTaskIds.isEmpty()) return Set.of();
-        LinkedHashSet<String> excluded = new LinkedHashSet<>(excludedTaskIds);
+        if (formerSeeds.isEmpty()) return Set.of();
+        LinkedHashSet<String> excluded = new LinkedHashSet<>(formerSeeds);
         try {
-            Map<String, LearningGoal> graph = resolver.loadForAtomicSeeds(curriculumId, excludedTaskIds, structuralGoals);
-            excluded.addAll(PersonalCurriculumLearningScope.compile(graph, excludedTaskIds).learningAtomicGoalIds());
+            Map<String, LearningGoal> graph = resolver.loadForAtomicSeeds(curriculumId, formerSeeds, structuralGoals);
+            excluded.addAll(PersonalCurriculumLearningScope.compile(graph, formerSeeds).learningAtomicGoalIds());
         } catch (CompletionCompilationException notCompilable) {
             if (reportedSeedScopeFallbacks.add(curriculumId + ":course-rule:" + notCompilable.code())) {
                 LOGGER.warn("The course rule of curriculum {} reads only its tasks as left out: {} ({})",
@@ -14282,12 +14340,17 @@ public class LearnerService {
         return views;
     }
 
-    /** Select reviewed seeds first, then retain their full canonical atomic demand. */
+    /**
+     * Select reviewed seeds first, then retain their full canonical atomic demand. A task the learner's course does not
+     * offer ({@code courseExcludedTaskIds}, {@link CourseTaskScope}) never enters the basis as a prerequisite of another
+     * goal: that requirement is cut in the learner's prerequisite graph, so the goal stays and does not wait for it.
+     */
     private GoalProjection closePersonalCurriculumLearningScope(
-            String curriculumId, GoalProjection projection) {
+            String curriculumId, GoalProjection projection, Set<String> courseExcludedTaskIds) {
         LinkedHashSet<String> seeds = projection.targetGoalIds().stream()
                 .filter(id -> isAtomicGoal(projection.structuralGoals().get(id)))
                 .collect(Collectors.toCollection(LinkedHashSet::new));
+        Set<String> notOffered = withAll(projection.courseExcludedGoalIds(), courseExcludedTaskIds);
         if (seeds.isEmpty()) return projection;
 
         CompletionCanonicalGraphResolver resolver = completionCanonicalGraphResolver != null
@@ -14295,8 +14358,11 @@ public class LearnerService {
                 : new CompletionCanonicalGraphResolver(landscapeService, objectMapper);
         Map<String, LearningGoal> canonical;
         PersonalCurriculumLearningScope.Compilation compilation;
+        // The tasks of the course rule that a goal of the basis requires: before the cut they came back through it.
+        Set<String> cutRequirements = new LinkedHashSet<>();
         try {
-            canonical = resolver.loadForAtomicSeeds(curriculumId, seeds, projection.structuralGoals());
+            canonical = resolver.loadForAtomicSeeds(curriculumId, seeds, projection.structuralGoals(),
+                    notOffered, cutRequirements);
             compilation = PersonalCurriculumLearningScope.compileWithTopology(canonical, seeds);
         } catch (CompletionCompilationException notCompilable) {
             // A graph that is not strictly compilable keeps its reviewed seed scope without
@@ -14317,8 +14383,9 @@ public class LearnerService {
         canonical.forEach(visible::putIfAbsent);
         LinkedHashSet<String> targets = new LinkedHashSet<>(projection.targetGoalIds());
         targets.addAll(learningScope.learningAtomicGoalIds());
-        Set<String> courseExcluded = courseExcludedGoalIds(curriculumId, projection.courseExcludedGoalIds(),
-                projection.structuralGoals(), learningScope.learningAtomicGoalIds(), resolver);
+        Set<String> courseExcluded = courseExcludedGoalIds(curriculumId,
+                withAll(projection.courseExcludedGoalIds(), cutRequirements), projection.structuralGoals(),
+                learningScope.learningAtomicGoalIds(), resolver);
         if (!courseExcluded.isEmpty()) {
             // A cluster target none of whose goals is left in the learning basis after the course rule is no target:
             // it holds nothing to learn, and the completion of a plan could not resolve it.
@@ -14766,6 +14833,100 @@ public class LearnerService {
         return emptied.above() != null ? emptied.above() : resolveDefaultProjectedFocusId(curriculumId, projection);
     }
 
+    /**
+     * How a stored focus reads when it does not read as itself: a section the learner's tree left without a goal
+     * ({@link #emptiedSectionReading}), or a goal the course rule of tasks hides ({@link #courseHiddenFocusReading});
+     * null when it reads as itself. Nothing is written: the stored focus stays.
+     */
+    private String storedFocusReading(String storedId, String curriculumId, GoalProjection projection) {
+        String hidden = courseHiddenFocusReading(storedId, curriculumId, projection);
+        return hidden != null ? hidden : emptiedSectionReading(storedId, curriculumId, projection);
+    }
+
+    /**
+     * A stored focus on a goal that the course rule of tasks (5 December 2026, {@link CourseTaskScope}) takes out of the
+     * learner's Personal Curriculum reads like a focus on a section the tree left without a goal: as the nearest section
+     * above it that the learner's tree shows, else the subject's default focus. It stays stored, so a change of course
+     * reads it as itself again. Null for any other focus.
+     */
+    private String courseHiddenFocusReading(String storedId, String curriculumId, GoalProjection projection) {
+        if (storedId == null || projection == null || projection.courseExcludedGoalIds().isEmpty()) return null;
+        String goalId = storedId.substring(storedId.lastIndexOf(':') + 1);
+        if (!projection.courseExcludedGoalIds().contains(goalId) || isProjectedTargetFocus(storedId, projection)) return null;
+        String above = shownSectionAbove(goalId, projection);
+        return above != null ? above : resolveDefaultProjectedFocusId(curriculumId, projection);
+    }
+
+    /**
+     * The nearest section above a goal that the learner's tree shows: in a view of the learner the structure that places
+     * the goal and the structures above it, else the catalog clusters that contain it, upward; null when none is shown.
+     */
+    private String shownSectionAbove(String goalId, GoalProjection projection) {
+        // The learner's views: those the projection changed (task placement, extensions) as changed, the others as
+        // authored. A view the projection changed no longer holds a task it does not offer; the authored view still
+        // places it, and only the sections the learner's tree shows count.
+        for (String viewId : projection.compositionViewIds()) {
+            Map<String, Object> authored = compositionViewService == null ? null : compositionViewService.findViewById(viewId);
+            for (Map<String, Object> view : java.util.Arrays.asList(projection.learnerViews().get(viewId), authored)) {
+                if (view == null) continue;
+                List<String> path = structurePathTo(view.get("rootNodes"), goalId, projection.structuralGoals());
+                if (path == null) continue;
+                for (int index = path.size() - 1; index >= 0; index--) {
+                    String section = sectionId(viewId, path.get(index));
+                    if (isProjectedTargetFocus(section, projection)) return section;
+                }
+            }
+        }
+        Map<String, String> parentOf = new HashMap<>();
+        projection.structuralGoals().values().forEach(goal -> {
+            if (goal != null && goal.getContains() != null) {
+                for (String child : goal.getContains()) parentOf.putIfAbsent(child.substring(child.lastIndexOf(':') + 1), goal.getId());
+            }
+        });
+        Set<String> seen = new HashSet<>();
+        for (String cursor = parentOf.get(goalId); cursor != null && seen.add(cursor); cursor = parentOf.get(cursor)) {
+            if (isProjectedTargetFocus(cursor, projection)) return cursor;
+        }
+        return null;
+    }
+
+    /**
+     * The structure node IDs from a view's root down to the structure that places a goal (a {@code goalEntry} of it, or
+     * a {@code canonicalSubtree} whose catalog subtree holds it); null when the view does not place it.
+     */
+    private static List<String> structurePathTo(Object rawNodes, String goalId, Map<String, LearningGoal> structuralGoals) {
+        if (!(rawNodes instanceof List<?> nodes)) return null;
+        for (Object rawNode : nodes) {
+            if (!(rawNode instanceof Map<?, ?> node) || !(node.get("kind") instanceof String kind)) continue;
+            if ("structure".equals(kind) && node.get("id") instanceof String id) {
+                List<String> below = structurePathTo(node.get("children"), goalId, structuralGoals);
+                if (below != null) {
+                    List<String> path = new ArrayList<>();
+                    path.add(id);
+                    path.addAll(below);
+                    return path;
+                }
+            } else if (("goalEntry".equals(kind) || "canonicalSubtree".equals(kind)) && node.get("goalId") instanceof String entry
+                    && (goalId.equals(entry) || "canonicalSubtree".equals(kind) && containsGoal(entry, goalId, structuralGoals))) {
+                return new ArrayList<>();
+            }
+        }
+        return null;
+    }
+
+    private static boolean containsGoal(String rootId, String goalId, Map<String, LearningGoal> structuralGoals) {
+        ArrayDeque<String> pending = new ArrayDeque<>(List.of(rootId));
+        Set<String> seen = new HashSet<>();
+        while (!pending.isEmpty()) {
+            String id = pending.removeFirst();
+            String plain = id.substring(id.lastIndexOf(':') + 1);
+            if (plain.equals(goalId)) return true;
+            LearningGoal goal = structuralGoals.get(plain);
+            if (goal != null && goal.getContains() != null && seen.add(plain)) pending.addAll(goal.getContains());
+        }
+        return false;
+    }
+
     /** A section the learner's tree left without a goal: the subject of its tree and the nearest section above with one. */
     private record EmptiedSection(String landscapeId, String above) {}
 
@@ -14806,9 +14967,10 @@ public class LearnerService {
     /** The learner's stored focus as the frontier and the coach read it ({@link #emptiedSectionReading}). */
     private List<String> storedFocusAsRead(Learner learner, GoalProjection projection) {
         List<String> stored = getStoredPlannedGoals(learner.getSkillpilotId());
-        if (projection == null || (projection.taskPlacements().isEmpty() && projection.catalogTrees().isEmpty())) return stored;
+        if (projection == null || (projection.taskPlacements().isEmpty() && projection.catalogTrees().isEmpty()
+                && projection.courseExcludedGoalIds().isEmpty())) return stored;
         return stored.stream().map(id -> Objects.requireNonNullElse(
-                emptiedSectionReading(id, learner.getSelectedCurriculum(), projection), id)).toList();
+                storedFocusReading(id, learner.getSelectedCurriculum(), projection), id)).toList();
     }
 
     private GoalProjection identityGoalProjection(
@@ -14929,8 +15091,8 @@ public class LearnerService {
             /**
              * What the course rule of tasks (5 December 2026, {@link CourseTaskScope}) took out: the tasks the learner's
              * course does not offer that would have been targets, and, once the learning basis is closed, the goals
-             * that were in it only through them. Read like retired goals by stored plans; a card whose understanding
-             * goals all left with them leaves the deck.
+             * that were in it only through them. Read like retired goals by stored plans; a card whose counted
+             * understanding goals all left with them leaves the deck.
              */
             Set<String> courseExcludedGoalIds) {
         GoalProjection(Map<String, LearningGoal> visibleGoals, Set<String> targetGoalIds, Set<String> prerequisiteOnlyGoalIds,
@@ -15002,6 +15164,20 @@ public class LearnerService {
                 goalIds.add(goal.getId());
             }
         }
+    }
+
+    /** Whether the course rule of tasks takes this stored goal ID (also a qualified one) out of the learner's scope. */
+    private static boolean isCourseHidden(String storedGoalId, GoalProjection projection) {
+        return storedGoalId != null && projection != null && !projection.courseExcludedGoalIds().isEmpty()
+                && projection.courseExcludedGoalIds().contains(storedGoalId.substring(storedGoalId.lastIndexOf(':') + 1));
+    }
+
+    /** Both sets in one, without copying when the second adds nothing. */
+    private static Set<String> withAll(Set<String> first, Set<String> second) {
+        if (second == null || second.isEmpty() || first.containsAll(second)) return first;
+        Set<String> all = new LinkedHashSet<>(first);
+        all.addAll(second);
+        return Collections.unmodifiableSet(all);
     }
 
     /** The tasks of a landscape delivered without a view that the course rule took out: there they would be targets. */
@@ -16681,42 +16857,49 @@ public class LearnerService {
 
         LinkedHashSet<String> landscapeIds = new LinkedHashSet<>();
         List<LearnerLearningPlan> restored = new ArrayList<>();
-        for (LearnerLearningPlanApi.PortablePlan portable : importedPlans) {
-            if (portable == null) {
-                throw new ResponseStatusException(
-                        org.springframework.http.HttpStatus.BAD_REQUEST,
-                        "learningPlans must not contain null entries");
+        // The course rule of tasks acts only when a plan is read (Product Owner, 5 December 2026): a plan of the
+        // backup is checked and stored as the backup held it, against the Personal Curriculum without the rule. A
+        // course that does not offer some of its tasks then reads it without them, and a plan of which nothing is
+        // left reads as not evaluable there; the other course reads it whole.
+        withoutCourseRuleOfTasks(() -> {
+            for (LearnerLearningPlanApi.PortablePlan portable : importedPlans) {
+                if (portable == null) {
+                    throw new ResponseStatusException(
+                            org.springframework.http.HttpStatus.BAD_REQUEST,
+                            "learningPlans must not contain null entries");
+                }
+                String landscapeId = requirePortableText(portable.landscapeId(), "learningPlans.landscapeId", 255);
+                if (!landscapeIds.add(landscapeId)) {
+                    throw new ResponseStatusException(
+                            org.springframework.http.HttpStatus.BAD_REQUEST,
+                            "learningPlans must contain at most one plan per landscape");
+                }
+                String planLabel = optionalPortableText(portable.planLabel(), "learningPlans.planLabel", 160);
+                // The learning results of a backup are restored also when one of its plans cannot be
+                // read against the curriculum today (Product Owner, 25 November 2026). A server error
+                // is passed on and still refuses the backup. A plan that was read and then fails with a
+                // client error, and a plan that fails with an IllegalStateException or
+                // IllegalArgumentException, is kept as outdated too, because the results come first;
+                // it is reported as unexpected and not as an outdated reference.
+                LearnerLearningPlan plan;
+                RestoredPlanReading reading = null;
+                // A backup from before 1 December 2026 can name a unit section by its computed ID; it is written as its cluster.
+                List<LearnerLearningPlanApi.Block> blocks = withCurrentUnitFoci(learner.getSkillpilotId(), portable.blocks());
+                try {
+                    reading = readRestoredLearningPlan(learner, landscapeId, blocks);
+                    plan = restoredCurrentLearningPlan(learner, landscapeId, planLabel, reading);
+                } catch (ResponseStatusException exception) {
+                    if (!exception.getStatusCode().is4xxClientError()) throw exception;
+                    plan = restoredOutdatedLearningPlan(
+                            learner, landscapeId, planLabel, blocks, exception, reading != null);
+                } catch (IllegalStateException | IllegalArgumentException exception) {
+                    plan = restoredOutdatedLearningPlan(
+                            learner, landscapeId, planLabel, blocks, exception, true);
+                }
+                restored.add(plan);
             }
-            String landscapeId = requirePortableText(portable.landscapeId(), "learningPlans.landscapeId", 255);
-            if (!landscapeIds.add(landscapeId)) {
-                throw new ResponseStatusException(
-                        org.springframework.http.HttpStatus.BAD_REQUEST,
-                        "learningPlans must contain at most one plan per landscape");
-            }
-            String planLabel = optionalPortableText(portable.planLabel(), "learningPlans.planLabel", 160);
-            // The learning results of a backup are restored also when one of its plans cannot be
-            // read against the curriculum today (Product Owner, 25 November 2026). A server error
-            // is passed on and still refuses the backup. A plan that was read and then fails with a
-            // client error, and a plan that fails with an IllegalStateException or
-            // IllegalArgumentException, is kept as outdated too, because the results come first;
-            // it is reported as unexpected and not as an outdated reference.
-            LearnerLearningPlan plan;
-            RestoredPlanReading reading = null;
-            // A backup from before 1 December 2026 can name a unit section by its computed ID; it is written as its cluster.
-            List<LearnerLearningPlanApi.Block> blocks = withCurrentUnitFoci(learner.getSkillpilotId(), portable.blocks());
-            try {
-                reading = readRestoredLearningPlan(learner, landscapeId, blocks);
-                plan = restoredCurrentLearningPlan(learner, landscapeId, planLabel, reading);
-            } catch (ResponseStatusException exception) {
-                if (!exception.getStatusCode().is4xxClientError()) throw exception;
-                plan = restoredOutdatedLearningPlan(
-                        learner, landscapeId, planLabel, blocks, exception, reading != null);
-            } catch (IllegalStateException | IllegalArgumentException exception) {
-                plan = restoredOutdatedLearningPlan(
-                        learner, landscapeId, planLabel, blocks, exception, true);
-            }
-            restored.add(plan);
-        }
+            return null;
+        });
 
         learnerLearningPlanRepository.deleteByLearner_SkillpilotId(learner.getSkillpilotId());
         learnerLearningPlanRepository.flush();
@@ -16730,14 +16913,9 @@ public class LearnerService {
                 "LEARNING_PLAN_IMPORT"));
     }
 
-    /**
-     * The blocks of a restored plan as they apply today, with the scope they were read against, and the blocks to
-     * store: the blocks as read, with the entries the course rule of tasks leaves out kept where the backup held them
-     * ({@code keptAsHeld}: nothing but such entries is left, and the blocks are kept as the backup held them).
-     */
+    /** The blocks of a restored plan as they apply today, with the scope they were read against. */
     private record RestoredPlanReading(LearnerPlanningScopeResponse scope,
-            List<LearnerLearningPlanApi.Block> blocks, Map<Set<String>, Set<String>> capturedSelections,
-            List<LearnerLearningPlanApi.Block> storedBlocks, boolean keptAsHeld) { }
+            List<LearnerLearningPlanApi.Block> blocks, Map<Set<String>, Set<String>> capturedSelections) { }
 
     /**
      * Reads a plan of the backup against today's curriculum: subject, goals, sections, exam topics
@@ -16752,19 +16930,9 @@ public class LearnerService {
         // A backup restores a plan that existed. It is read like a stored plan: goals the
         // catalog retains only as history leave it, and goals a regrouping moved to another
         // section stay in their blocks.
-        List<LearnerLearningPlanApi.Block> heldBlocks = LearnerLearningPlanService.withoutRetiredGoals(
-                portableBlocks, catalogRetiredGoalIds(learner, landscapeId));
-        // The entries the course rule of tasks leaves out (5 December 2026, decision E3) are left out only when the
-        // plan is read: the restored plan keeps them where the backup held them, so a change of course brings them back.
-        Set<String> courseExcluded = courseExcludedGoalIds(learner, landscapeId);
+        // The import runs without the course rule of tasks, so only the catalog's retirements leave here.
         List<LearnerLearningPlanApi.Block> restorableBlocks = LearnerLearningPlanService.withoutRetiredGoals(
-                heldBlocks, courseExcluded);
-        if (restorableBlocks == heldBlocks && LearnerLearningPlanService.namesAny(heldBlocks, courseExcluded)) {
-            // Nothing but entries the course leaves out: the plan is kept as the backup held it and reads as
-            // outdated, like a stored plan of which nothing is left, until a change of course or a new save.
-            LearnerLearningPlanService.requireWellFormedBlocks(landscapeId, heldBlocks);
-            return new RestoredPlanReading(scope, heldBlocks, Map.of(), heldBlocks, true);
-        }
+                portableBlocks, catalogRetiredGoalIds(learner, landscapeId));
         Map<Set<String>, Set<String>> capturedSelections = learningPlanCapturedSelections(restorableBlocks);
         List<LearnerLearningPlanApi.Block> normalizedBlocks =
                 LearnerLearningPlanService.normalizeBlocks(
@@ -16780,8 +16948,7 @@ public class LearnerService {
         normalizedBlocks = orderLearningPlanBlocksByPrerequisites(
                 learner.getSkillpilotId(),
                 normalizedBlocks);
-        return new RestoredPlanReading(scope, normalizedBlocks, capturedSelections,
-                LearnerLearningPlanService.withCourseExcludedEntries(normalizedBlocks, heldBlocks, courseExcluded), false);
+        return new RestoredPlanReading(scope, normalizedBlocks, capturedSelections);
     }
 
     /** A plan of the backup that was read against today's curriculum, with its fingerprint. */
@@ -16792,26 +16959,16 @@ public class LearnerService {
         plan.setLearner(learner);
         plan.setLandscapeId(landscapeId);
         plan.setCurriculumId(reading.scope().curriculumId());
-        plan.setScopeFingerprint(reading.keptAsHeld() ? blocksDigest(portableBlocksJson(orderedBlocks))
-                : learningPlanFingerprint(
-                        learner.getSkillpilotId(),
-                        landscapeId,
-                        orderedBlocks,
-                        reading.capturedSelections()));
+        plan.setScopeFingerprint(learningPlanFingerprint(
+                learner.getSkillpilotId(),
+                landscapeId,
+                orderedBlocks,
+                reading.capturedSelections()));
         plan.setRevision(1);
         plan.setPlanLabel(planLabel);
-        plan.setBlocksJson(portableBlocksJson(reading.storedBlocks()));
+        plan.setBlocksJson(portableBlocksJson(orderedBlocks));
         plan.setCapturedAt(reading.scope().capturedAt());
         return plan;
-    }
-
-    private static String blocksDigest(String blocksJson) {
-        try {
-            return "sha256:" + java.util.HexFormat.of().formatHex(
-                    java.security.MessageDigest.getInstance("SHA-256").digest(blocksJson.getBytes(StandardCharsets.UTF_8)));
-        } catch (java.security.NoSuchAlgorithmException exception) {
-            throw new IllegalStateException("SHA-256 is unavailable", exception);
-        }
     }
 
     /**

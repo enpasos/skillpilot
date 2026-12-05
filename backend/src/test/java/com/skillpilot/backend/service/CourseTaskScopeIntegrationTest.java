@@ -12,11 +12,13 @@ import com.skillpilot.backend.completion.PersonalCurriculumLearningScope;
 import com.skillpilot.backend.domain.Learner;
 import com.skillpilot.backend.domain.LearningState;
 import com.skillpilot.backend.domain.Mastery;
+import com.skillpilot.backend.domain.PlannedGoal;
 import com.skillpilot.backend.landscape.LandscapeService;
 import com.skillpilot.backend.landscape.LearningGoal;
 import com.skillpilot.backend.repository.LearnerLearningPlanRepository;
 import com.skillpilot.backend.repository.LearnerRepository;
 import com.skillpilot.backend.repository.MasteryRepository;
+import com.skillpilot.backend.repository.PlannedGoalRepository;
 import com.skillpilot.backend.service.srs.SrsCard;
 import com.skillpilot.backend.service.srs.SrsCardRelease;
 import com.skillpilot.backend.service.srs.SrsDeckCatalog;
@@ -73,12 +75,19 @@ class CourseTaskScopeIntegrationTest {
     private static final String MATRIX_TASK = "81823f27-0c92-5444-ac4e-32b83169f318";
     /** The Physics card deck "Lernkarten - Q2". */
     private static final String Q2_DECK = "0ceb4400-3e8f-586c-a669-a8877906bd8d";
+    private static final String GERMAN = "67bd301b-e11a-582d-94ba-4f4b1a4cefff";
+    private static final String INFORMATICS = "7d51b38c-a149-5407-bddc-d2ce7878b020";
+    /** The German card deck "Lernkarten - Rhetorik, Medien und Sprachmodelle". */
+    private static final String RHETORIC_DECK = "d44c70eb-2cfb-5fc0-9a0c-64902ce1f1f6";
+    /** Its card "Was unterscheidet Stil und Register?": one origin leaves the Grundkurs, the other is outside its scope. */
+    private static final String STYLE_AND_REGISTER_CARD = "german_rhetoric_media_language_007";
 
     @Autowired LearnerService learnerService;
     @Autowired LearnerLearningPlanService learningPlans;
     @Autowired LearnerLearningPlanRepository planRepository;
     @Autowired LearnerRepository learners;
     @Autowired MasteryRepository masteries;
+    @Autowired PlannedGoalRepository focus;
     @Autowired LandscapeService landscapes;
     @Autowired DeckResourceService decks;
     @Autowired ObjectMapper mapper;
@@ -107,6 +116,33 @@ class CourseTaskScopeIntegrationTest {
             assertThat(learnerService.getPlanningScope(learner, PHYSICS).scopeAtomicGoalIds()).as("course %s", course)
                     .contains(WAVES_TASK, WAVE_APPLICATION_TASK);
         }
+    }
+
+    @Test
+    void aTaskTheCourseDoesNotOfferDoesNotComeBackAsAPrerequisiteOfAnotherGoal() throws Exception {
+        // The national Informatics Grundkurs view (decision of 5 December 2026 on finding 3): before, four tasks the
+        // Grundkurs does not offer came back into the learning basis as prerequisites of goals that stay.
+        String grundkurs = learner(INFORMATICS, null, "CrossStage", null, "GK");
+        Object projection = projection(grundkurs);
+        Set<String> excluded = invoke(projection, "courseExcludedGoalIds");
+        Set<String> basis = learningScope(grundkurs).learningAtomicGoalIds();
+        List<String> tasks = excluded.stream().filter(id -> CourseTaskScope.isTask(landscapes.getGoalDefinition(id))).toList();
+        // Measured on 5 December 2026: sixteen tasks, as the progress dashboard counts them.
+        assertThat(tasks).hasSize(16);
+        assertThat(basis).doesNotContainAnyElementsOf(excluded);
+        assertThat(targets(grundkurs)).doesNotContainAnyElementsOf(excluded);
+        // An understanding goal that requires such a task stays, and its requirement is cut in the learner's graph, so
+        // it does not wait for the task.
+        Map<String, LearningGoal> graph = invoke(projection, "canonicalPrerequisiteGoals");
+        List<String> staying = basis.stream().filter(id -> !CourseTaskScope.isTask(landscapes.getGoalDefinition(id)))
+                .filter(id -> landscapes.getGoalDefinition(id).getRequires() != null
+                        && landscapes.getGoalDefinition(id).getRequires().stream().anyMatch(tasks::contains)).toList();
+        assertThat(staying).isNotEmpty();
+        for (String id : staying) {
+            assertThat(graph.get(id).getRequires()).as("requirements of %s", id).doesNotContainAnyElementsOf(tasks);
+        }
+        // The Leistungskurs offers them.
+        assertThat(excluded(learner(INFORMATICS, null, "CrossStage", null, "LK"))).doesNotContainAnyElementsOf(tasks);
     }
 
     @Test
@@ -145,32 +181,94 @@ class CourseTaskScopeIntegrationTest {
     }
 
     @Test
-    void aStoredActiveTaskTheCourseDoesNotOfferReadsNotActiveUntilTheCourseOffersItAgain() throws Exception {
-        String learnerId = learner(PHYSICS, "DE-HE", "SekII", null, "LK");
+    void aStoredActiveTaskStaysThroughAChangeOfCourseAndReadsNotActiveUntilTheCourseOffersItAgain() throws Exception {
+        String learnerId = courseChangingLearner(PHYSICS, "DE-HE", "SekII", "LK");
         Learner learner = learners.findById(learnerId).orElseThrow();
         learner.setActiveGoalId(WAVES_TASK);
         learner.setLearningState(LearningState.TEACHING);
         learners.saveAndFlush(learner);
         assertThat(activeGoalId(learnerService.getLearnerState(learnerId))).isEqualTo(WAVES_TASK);
 
-        // Decision E2: the Grundkurs reads it as not active, in the Cockpit's read as in the coach's, and no read clears it.
-        setCourse(learnerId, PHYSICS, "GK");
+        // Decision E2, through the learner's own change of course: the personalization keeps the active task, the
+        // Grundkurs reads it as not active, in the Cockpit's read as in the coach's, and no read clears it.
+        changeCourse(learnerId, PHYSICS, "GK");
+        assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(WAVES_TASK);
         var cockpit = learnerService.getLearnerState(learnerId);
         assertThat(activeGoalId(cockpit)).isNull();
         assertThat(cockpit.learningState()).isEqualTo(LearningState.FRONTIER.name());
         assertThat(activeGoalId(learnerService.getCoachLearnerState(learnerId))).isNull();
         assertThat(learnerService.getUncompactedRichFrontier(learnerId)).extracting(FrontierGoal::id).doesNotContain(WAVES_TASK);
-        Learner stored = learners.findById(learnerId).orElseThrow();
-        assertThat(stored.getActiveGoalId()).as("nothing stored is rewritten").isEqualTo(WAVES_TASK);
-        assertThat(stored.getLearningState()).isEqualTo(LearningState.TEACHING);
+        assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).as("nothing stored is rewritten")
+                .isEqualTo(WAVES_TASK);
 
-        setCourse(learnerId, PHYSICS, "LK");
+        changeCourse(learnerId, PHYSICS, "LK");
         assertThat(activeGoalId(learnerService.getLearnerState(learnerId))).isEqualTo(WAVES_TASK);
     }
 
     @Test
+    void aStoredFocusOnATaskTheCourseDoesNotOfferStaysAndReadsAsTheSectionAboveIt() throws Exception {
+        String learnerId = courseChangingLearner(PHYSICS, "DE-HE", "SekII", "LK");
+        learnerService.setPlannedGoals(learnerId, Set.of(WAVES_TASK));
+        assertThat(focusAsRead(learnerId)).containsExactly(WAVES_TASK);
+
+        // The change of course and the Cockpit's read keep the stored focus; it reads like a focus on a section the
+        // tree left without a goal: as the nearest section above it that the Grundkurs shows.
+        changeCourse(learnerId, PHYSICS, "GK");
+        learnerService.getLearnerState(learnerId);
+        assertThat(storedFocus(learnerId)).containsExactly(WAVES_TASK);
+        List<String> read = focusAsRead(learnerId);
+        assertThat(read).isNotEmpty().doesNotContain(WAVES_TASK);
+        // The frontier is the one of that section as a focus (in strict mode only goals under it whose
+        // prerequisites are met, so none for this new learner); it never offers the task.
+        assertThat(learnerService.getUncompactedRichFrontier(learnerId)).extracting(FrontierGoal::id)
+                .doesNotContain(WAVES_TASK)
+                .containsExactlyInAnyOrderElementsOf(learnerService.getUncompactedRichFrontierForFocus(learnerId, read)
+                        .stream().map(FrontierGoal::id).toList());
+        // A backup holds the focus as stored, and its restore keeps it so.
+        var backup = learnerService.exportLearner(learnerId);
+        assertThat(backup.data().plannedGoals()).containsExactly(WAVES_TASK);
+        learnerService.importLearner(learnerId, backup);
+        assertThat(storedFocus(learnerId)).containsExactly(WAVES_TASK);
+        assertThat(focusAsRead(learnerId)).isEqualTo(read);
+
+        changeCourse(learnerId, PHYSICS, "LK");
+        assertThat(focusAsRead(learnerId)).containsExactly(WAVES_TASK);
+    }
+
+    @Test
+    void aStoredActiveTaskTheCourseDoesNotOfferIsSkippedByTheLearnersChoicesAndAnExplicitContinuation() throws Exception {
+        String learnerId = courseChangingLearner(PHYSICS, "DE-HE", "SekII", "LK");
+        LocalDate today = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        learningPlans.upsert(learnerId, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Q2", List.of(
+                block("q2", today.with(DayOfWeek.MONDAY), SHARED_Q2_TASKS))), today);
+        Learner learner = learners.findById(learnerId).orElseThrow();
+        learner.setFollowLearningPlans(true);
+        learner.setActiveGoalId(WAVES_TASK);
+        learner.setLearningState(LearningState.TEACHING);
+        learners.saveAndFlush(learner);
+        // The Leistungskurs waits for the active task.
+        assertThat(learningPlans.getManualCoachPlanGoals(learnerId, "de")).isEmpty();
+
+        changeCourse(learnerId, PHYSICS, "GK");
+        // The learner's choices skip the hidden task instead of waiting for it.
+        var choices = learningPlans.getManualCoachPlanGoals(learnerId, "de");
+        assertThat(choices).isPresent();
+        assertThat(choices.get()).isNotEmpty().extracting(LearnerLearningPlanService.CoachPlanGoal::goalId)
+                .doesNotContain(WAVES_TASK);
+        // The automatic reconciliation starts nothing and leaves the task stored.
+        var automatic = learningPlans.reconcile(learnerId, new LearnerLearningPlanApi.ReconcileRequest(today));
+        assertThat(automatic.changed()).isFalse();
+        assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(WAVES_TASK);
+        // An explicit continuation skips it and starts the next goal.
+        var resumed = learningPlans.resumeExplicitly(learnerId, new LearnerLearningPlanApi.ReconcileRequest(today));
+        assertThat(resumed.changed()).isTrue();
+        assertThat(resumed.activeGoalId()).isNotNull().isNotEqualTo(WAVES_TASK);
+        assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(resumed.activeGoalId());
+    }
+
+    @Test
     void aStoredPlanReadsWithoutTheTasksAndKeepsThemInStorageAndInABackup() throws Exception {
-        String learnerId = learner(PHYSICS, "DE-HE", "SekII", null, "LK");
+        String learnerId = courseChangingLearner(PHYSICS, "DE-HE", "SekII", "LK");
         LocalDate today = LocalDate.now(ZoneId.of("Europe/Berlin"));
         LocalDate monday = today.with(DayOfWeek.MONDAY);
         List<String> captured = List.of(SHARED_Q2_TASKS.get(0), SHARED_Q2_TASKS.get(1), WAVES_TASK);
@@ -178,7 +276,7 @@ class CourseTaskScopeIntegrationTest {
                 block("q2", monday, captured))), today);
         String storedBefore = storedBlocksJson(learnerId);
 
-        setCourse(learnerId, PHYSICS, "GK");
+        changeCourse(learnerId, PHYSICS, "GK");
         var read = learningPlans.getPlan(learnerId, PHYSICS, today);
         assertThat(read.stale()).isFalse();
         assertThat(read.blocks().getFirst().atomicGoalIds()).containsExactlyElementsOf(SHARED_Q2_TASKS);
@@ -191,18 +289,45 @@ class CourseTaskScopeIntegrationTest {
         assertThat(learningPlans.getPlan(learnerId, PHYSICS, today).blocks().getFirst().atomicGoalIds())
                 .containsExactlyElementsOf(SHARED_Q2_TASKS);
         // The course that offers the task reads it again.
-        setCourse(learnerId, PHYSICS, "LK");
+        changeCourse(learnerId, PHYSICS, "LK");
         assertThat(learningPlans.getPlan(learnerId, PHYSICS, today).blocks().getFirst().atomicGoalIds())
                 .containsExactlyElementsOf(captured);
 
         // A plan with nothing left reads as outdated; ordinary learning stays open.
-        String other = learner(PHYSICS, "DE-HE", "SekII", null, "LK");
+        String other = courseChangingLearner(PHYSICS, "DE-HE", "SekII", "LK");
         learningPlans.upsert(other, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Wellen", List.of(
                 block("waves", monday, List.of(WAVES_TASK, WAVE_APPLICATION_TASK)))), today);
-        setCourse(other, PHYSICS, "GK");
+        changeCourse(other, PHYSICS, "GK");
         assertThat(learningPlans.getPlan(other, PHYSICS, today).stale()).isTrue();
         assertThat(storedBlocks(other).getFirst().atomicGoalIds()).containsExactly(WAVES_TASK, WAVE_APPLICATION_TASK);
         assertThat(learnerService.getUncompactedRichFrontier(other)).isNotEmpty();
+    }
+
+    @Test
+    void aBackupIsRestoredWithoutTheCourseRuleAndReadWithItAfterwards() throws Exception {
+        // Decision E3: a block of "Übungen Q2" that names only the wave tasks has nothing left in the Grundkurs.
+        String learnerId = courseChangingLearner(PHYSICS, "DE-HE", "SekII", "LK");
+        LocalDate today = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        List<String> waves = List.of(WAVES_TASK, WAVE_APPLICATION_TASK);
+        learningPlans.upsert(learnerId, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Wellen", List.of(
+                block("waves", today.with(DayOfWeek.MONDAY), waves))), today);
+        changeCourse(learnerId, PHYSICS, "GK");
+        var backup = learnerService.exportLearner(learnerId);
+
+        // The import in the Grundkurs checks and stores the plan as the backup held it, not as outdated.
+        learnerService.importLearner(learnerId, backup);
+        var row = planRepository.findByLearner_SkillpilotIdAndLandscapeId(learnerId, PHYSICS).orElseThrow();
+        assertThat(row.getCurriculumId()).isEqualTo(ROOT).isNotEqualTo(
+                com.skillpilot.backend.domain.LearnerLearningPlan.RESTORED_OUTDATED_CURRICULUM_ID);
+        assertThat(storedBlocks(learnerId).getFirst().atomicGoalIds()).containsExactlyElementsOf(waves);
+        // The Grundkurs reads it without the tasks: nothing is left, so it is not evaluable; ordinary learning stays open.
+        assertThat(learningPlans.getPlan(learnerId, PHYSICS, today).stale()).isTrue();
+        assertThat(learnerService.getUncompactedRichFrontier(learnerId)).isNotEmpty();
+        // The Leistungskurs reads it as an ordinary plan.
+        changeCourse(learnerId, PHYSICS, "LK");
+        var advanced = learningPlans.getPlan(learnerId, PHYSICS, today);
+        assertThat(advanced.stale()).isFalse();
+        assertThat(advanced.blocks().getFirst().atomicGoalIds()).containsExactlyElementsOf(waves);
     }
 
     @Test
@@ -242,9 +367,11 @@ class CourseTaskScopeIntegrationTest {
         // Measured on 5 December 2026: 12 of the deck's 16 cards count for the Grundkurs; the deck stays completable.
         assertThat(cards).hasSize(16);
         assertThat(counted).hasSize(12);
+        Set<String> countedOrigins = ReflectionTestUtils.invokeMethod(target, "countedCardOriginGoals", projection);
         for (SrsCard card : cards) {
             if (counted.contains(card)) continue;
-            assertThat(excluded).as("origins of %s", card.id()).containsAll(card.understandingGoalIds());
+            assertThat(card.understandingGoalIds()).as("origins of %s", card.id()).anyMatch(excluded::contains)
+                    .noneMatch(countedOrigins::contains);
         }
         // A counted card that names an origin the course left keeps an origin among the targets, so the learner earns it.
         Learner learner = learners.findById(grundkurs).orElseThrow();
@@ -259,6 +386,44 @@ class CourseTaskScopeIntegrationTest {
         Object advanced = projection(learner(PHYSICS, "DE-HE", "SekII", null, "LK"));
         SrsCardRelease all = ReflectionTestUtils.invokeMethod(target, "deckCardRelease", advanced, deck, SrsCardRelease.all());
         assertThat(all.countedCards(cards)).hasSize(16);
+    }
+
+    @Test
+    void aCardWhoseCountedOriginsAllLeftTheCourseIsNotCountedAlsoWithAnOriginOutsideTheScope() throws Exception {
+        // Lücke 2 of the review: the card's one counted origin leaves the Hessian German Grundkurs with a task the course
+        // does not offer, its other origin was outside the scope before. It is neither counted nor released.
+        String grundkurs = learner(GERMAN, "DE-HE", "SekII", null, "GK");
+        Object target = AopTestUtils.getUltimateTargetObject(learnerService);
+        Object projection = projection(grundkurs);
+        Set<String> excluded = invoke(projection, "courseExcludedGoalIds");
+        Set<String> countedOrigins = ReflectionTestUtils.invokeMethod(target, "countedCardOriginGoals", projection);
+        LearningGoal deck = landscapes.getGoalDefinition(RHETORIC_DECK);
+        List<SrsCard> cards = deckCards(target, deck);
+        SrsCard card = cards.stream().filter(entry -> STYLE_AND_REGISTER_CARD.equals(entry.id())).findFirst().orElseThrow();
+        assertThat(card.understandingGoalIds()).hasSize(2).anyMatch(excluded::contains).noneMatch(countedOrigins::contains);
+        assertThat(card.understandingGoalIds()).as("one origin outside the scope before the rule")
+                .anyMatch(id -> !excluded.contains(id));
+        Learner learner = learners.findById(grundkurs).orElseThrow();
+        SrsCardRelease release = deckCardRelease(target, projection, deck,
+                ReflectionTestUtils.invokeMethod(target, "cardRelease", learner, projection));
+        assertThat(release.countsCard(card)).isFalse();
+        assertThat(release.isReleased(card)).as("no card is released without learning").isFalse();
+        // The deck stays completable: it is a target of the Grundkurs and keeps cards to learn. Measured on 5 December
+        // 2026: 11 of its 14 cards count for the Grundkurs; every card that leaves names a goal that left with the rule
+        // and keeps no counted one.
+        assertThat(targets(grundkurs)).contains(RHETORIC_DECK);
+        SrsCardRelease counting = deckCardRelease(target, projection, deck, SrsCardRelease.all());
+        List<SrsCard> counted = counting.countedCards(cards);
+        assertThat(cards).hasSize(14);
+        assertThat(counted).hasSize(11).doesNotContain(card);
+        for (SrsCard left : cards) {
+            if (counted.contains(left)) continue;
+            assertThat(left.understandingGoalIds()).as("origins of %s", left.id()).anyMatch(excluded::contains)
+                    .noneMatch(countedOrigins::contains);
+        }
+        // The Leistungskurs counts the card.
+        Object advanced = projection(learner(GERMAN, "DE-HE", "SekII", null, "LK"));
+        assertThat(deckCardRelease(target, advanced, deck, SrsCardRelease.all()).countsCard(card)).isTrue();
     }
 
     private SrsCardRelease deckCardRelease(Object target, Object projection, LearningGoal deck, SrsCardRelease release) {
@@ -315,14 +480,49 @@ class CourseTaskScopeIntegrationTest {
         return (T) ReflectionTestUtils.invokeMethod(target, method);
     }
 
-    private void setCourse(String learnerId, String subject, String course) throws Exception {
+    /**
+     * The learner's own change of course as the Cockpit saves it (decision E2): the whole Personal Curriculum with the
+     * subject's new course, without the server-managed flow state, through the personalization write and its revalidation.
+     * The learner keeps a completed personalization through it because the subject holds a saved scope choice, as a
+     * learner of a subject whose views offer elective extensions does (`SubjectExtensionScope`). Without one the write
+     * opens the personalization again, and so does the guided way back to the course decision; an open personalization
+     * removes the active goal and the focus whatever the course offers (existing rule, outside the course rule).
+     */
+    @SuppressWarnings("unchecked")
+    private void changeCourse(String learnerId, String subject, String course) throws Exception {
         Learner learner = learners.findById(learnerId).orElseThrow();
         Map<String, Object> config = mapper.readValue(learner.getPersonalCurriculum(), new TypeReference<>() { });
-        Map<String, Object> entry = new LinkedHashMap<>(Map.of("selected", true));
-        if (course != null) entry.put("filterId", course);
+        config.remove(CurriculumPersonalizationPlanner.FLOW_STATE_CONFIG_KEY);
+        Map<String, Object> entry = new LinkedHashMap<>((Map<String, Object>) config.get(subject));
+        entry.put("filterId", course);
+        config.put(subject, entry);
+        learnerService.setPersonalCurriculum(learnerId, config, null, null);
+        assertThat(learnerService.getPersonalizationPlan(learnerId).stage()).as("the personalization stays complete")
+                .isEqualTo(com.skillpilot.backend.api.PersonalizationPlan.Stage.COMPLETE);
+    }
+
+    /** A learner whose subject holds the saved scope choice "maximum", which keeps every elective extension. */
+    private String courseChangingLearner(String subject, String jurisdiction, String stage, String course) throws Exception {
+        String learnerId = learner(subject, jurisdiction, stage, null, course);
+        Learner learner = learners.findById(learnerId).orElseThrow();
+        Map<String, Object> config = mapper.readValue(learner.getPersonalCurriculum(), new TypeReference<>() { });
+        @SuppressWarnings("unchecked")
+        Map<String, Object> entry = new LinkedHashMap<>((Map<String, Object>) config.get(subject));
+        entry.put(SubjectExtensionScope.KEY, SubjectExtensionScope.storedValue(SubjectExtensionScope.MAXIMUM));
         config.put(subject, entry);
         learner.setPersonalCurriculum(mapper.writeValueAsString(config));
         learners.saveAndFlush(learner);
+        return learnerId;
+    }
+
+    private List<String> storedFocus(String learnerId) {
+        return focus.findByLearner_SkillpilotId(learnerId).stream().map(PlannedGoal::getGoalId).toList();
+    }
+
+    private List<String> focusAsRead(String learnerId) {
+        Learner learner = learners.findById(learnerId).orElseThrow();
+        Object target = AopTestUtils.getUltimateTargetObject(learnerService);
+        return ReflectionTestUtils.invokeMethod(target, "resolveEffectiveProjectedFocusIds", learner, projection(learnerId));
     }
 
     private String learner(String subject, String jurisdiction, String stage, String duration, String course) throws Exception {
@@ -332,7 +532,8 @@ class CourseTaskScopeIntegrationTest {
         learner.setAutoPilot(false);
         learner.setStrictMode(true);
         learner.setLearningStrategy("SEQUENTIAL");
-        Map<String, Object> scope = new LinkedHashMap<>(Map.of("selected", true, "filterId", jurisdiction, "stage", stage));
+        Map<String, Object> scope = new LinkedHashMap<>(Map.of("selected", true, "stage", stage));
+        if (jurisdiction != null) scope.put("filterId", jurisdiction);
         if (duration != null) scope.put("durationModel", duration);
         Map<String, Object> config = new LinkedHashMap<>();
         config.put(ROOT, scope);

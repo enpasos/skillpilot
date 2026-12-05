@@ -55,57 +55,106 @@ their paths. Built for Claude; the ChatGPT lane follows in its own package
 
 On **5 December 2026** the Product Owner decided: a course offers a task only
 when everything it requires belongs to the course. Built in package KR on the
-coordinator's decisions E1 to E6 of the same day.
+coordinator's decisions E1 to E6 of the same day and his decisions on the
+independent review of the same evening. Guideline of that review: the rule
+acts only when state is read; no read, personalization or import path deletes
+or devalues stored state because a task is not offered in the current course.
 
 - **Whom it affects.** A subject scope cut to exactly one course, a stored
-  `GK` or `LK`. Both courses (`GK+LK`, `ALL`), no course (the lower stage, a
-  catalog without a course) and the Bavarian Mathematics view, whose course
-  filter is switched off, keep every task.
+  `GK` or `LK`. The course is the learner's stored course of the subject,
+  not the view's: the rule acts in the lower stage too, wherever a `GK` or
+  `LK` is stored and the backend already filters the subject by course. With
+  a stored `GK`, the course-neutral Mathematics Sek I views of
+  Baden-Württemberg and Rhineland-Palatinate lose four tasks each. Both
+  courses (`GK+LK`, `ALL`), no stored course and the Bavarian Mathematics
+  view, whose course filter is switched off, keep every task.
 - **Which task.** An atomic assessment, an exam or a practice assessment
   (`CompletionProfileCompiler.isAssessment`); an understanding goal, an
   opening and a card deck never are. It is out when one of its direct
   `requires` of its own subject, a required cluster read as its atomic goals
-  (E1), belongs only to the other course by the course filter's own test
-  (`matchesCourseFilter`: tags and release course level). Both directions
-  count, a Grundkurs task with a goal of the Leistungskurs only and the
-  reverse. A requirement of another subject never takes a task out; it stays
-  a preparation as before (E6, way a).
+  (E1), belongs only to the other course by the backend course filter's test
+  (`matchesCourseFilter`: tags and release course level, not applicability).
+  Both directions count, a Grundkurs task with a goal of the Leistungskurs
+  only and the reverse. A task that directly requires a task taken out is
+  taken out as well, up to the fixpoint (`CourseTaskScope.notOffered`); this
+  reads only direct requirements and so keeps E1. A requirement of another
+  subject never takes a task out; it stays a preparation as before (E6,
+  way a).
 - **What "not offered" means.** The task is no goal of the learner's Personal
   Curriculum: no target, no offer (frontier, plan continuation, handoff,
   activation, navigation, resume, new plan selection, learning focus), no
-  count and no demand. The goals that were in the learning basis only through
-  such tasks leave it with them. A catalog cluster that keeps no atomic goal
-  in the learning basis leaves the targets; before, it made the coverage of a
-  new plan unavailable (409 in Hessian Physics GK).
+  count and no demand. It does not come back as a prerequisite of another
+  goal: the closure of the learning basis is cut at it
+  (`CompletionCanonicalGraphResolver.loadForAtomicSeeds` with the cut). An
+  understanding goal that requires such a task stays a target; its
+  requirement on the task is dropped from the learner's graph. The goals that
+  were in the learning basis only through such tasks leave it with them. A
+  catalog cluster that keeps no atomic goal in the learning basis leaves the
+  targets; before, it made the coverage of a new plan unavailable (409 in
+  Hessian Physics GK).
 - **One function decides.** `CourseTaskScope` in the backend, called once in
   the course filter of `LearnerService.projectGoals`; the projection carries
   what it took out (`courseExcludedGoalIds`). The app's twin
-  `app/src/utils/courseTaskScope.ts` serves the tools that rebuild a learner's
-  scope from the authored view, today the learner reading of the unit
-  validator (`app/scripts/lib/viewLearningUnits.ts`). The Cockpit follows the
-  backend's delivery, which holds no such task. Trainer, Explorer, goal books,
-  exports, packages, `validate:composition-views` and the quality gates keep
-  reading the authored view. Both sides assert the fixture
+  `app/src/utils/courseTaskScope.ts` takes the same course membership
+  (`goalInCourse`) and the same fixpoint; it serves the tools that rebuild a
+  learner's scope from the authored view, today the learner reading of the
+  unit validator (`app/scripts/lib/viewLearningUnits.ts`), which reads a
+  course-neutral view also under a stored `GK` and `LK` (73 readings with a
+  stored `GK` differ from the view's own and are validated, none with a
+  level 1 finding; none with `LK` differs). The Cockpit follows
+  the backend's delivery, which holds no such task. Trainer, Explorer, goal
+  books, exports, packages, `validate:composition-views` and the quality
+  gates keep reading the authored view. Both sides assert the fixture
   `contracts/composition-view/v1.4/examples/course-scope`
-  (`CourseTaskScopeFixtureTest`, `app/scripts/testCourseTaskScopeFixture.ts`).
+  (`CourseTaskScopeFixtureTest`, `app/scripts/testCourseTaskScopeFixture.ts`),
+  with one case each for the course membership by release level, for the
+  stored course on a course-neutral view and for the fixpoint.
 - **Coverage.** The coverage of the rule of 3 December 2026 is computed
   without such a task, so a regular target that only it covered becomes an
   obligation of its own. Measured with the probe prototype, whose exclusions
   equal those of the build in all 370 measured scopes: 158 to 162 new own
   obligations in the Hessian Mathematics GK views, 48 or 49 in Physics GK,
   none in LK.
-- **Stored state.** Nothing is stored for the rule and nothing is rewritten; a
-  change of course brings the tasks back (E4). A passed result stays and is
-  shown. A dropped task stored as the active goal reads as not active, like a
-  retired exam, and reads as active again after a change of course (E2). A
-  stored plan reads without the dropped entries, which join the retired goals
-  of stored plans, and stays valid while the rest carries; a plan of which
-  nothing is left is unevaluable (visible as outdated, ordinary learning
-  open). A backup import keeps the blocks as the backup held them and stores
-  the plan as current (E3). A card whose understanding goals all left with
-  dropped tasks leaves the deck's counted cards and is never released; a card
-  with another origin still counted keeps it. The coach responses carry no new
-  field (E5).
+- **Stored state.** Nothing is stored for the rule, and the rule changes
+  nothing stored; a change of course brings the tasks back (E4).
+  - A passed result stays and is shown.
+  - A stored active task the rule hides reads as not active (frontier, coach
+    context) and stays stored: through every read, the plan's automatic
+    reconciliation and a personalization write that leaves the
+    personalization complete (E2); it reads as active again once the course
+    offers it. An explicit continuation of the plan and the learner's manual
+    choices in chat pass over it and offer the next goal; only the goal then
+    chosen replaces it. A directly bound exam the rule hides keeps its stored
+    active goal and its binding.
+  - A stored focus on such a task stays stored and reads as the nearest
+    shown section above it, like a focus on a section the task placement
+    emptied (decision R1 of 3 December 2026).
+  - A stored plan reads without the dropped entries, which join the retired
+    goals of stored plans, and stays valid while the rest carries; a plan of
+    which nothing is left is unevaluable (visible as outdated, ordinary
+    learning open). The stored blocks are not rewritten. A backup import
+    checks and stores the plan without the course rule, as the backup held
+    it, so a block of only dropped tasks neither fails the import nor
+    outdates the plan; the rule applies when the plan is read (E3).
+  - A card whose origins counted in the scope all left with dropped tasks is
+    not counted and never released, also when a further origin lay outside
+    the scope before (two German cards, `german_rhetoric_media_language_007`
+    and `german_literary_forms_007`); a card with another counted origin
+    keeps it. No card state is rewritten, and every deck keeps a counted
+    card.
+  - The coach responses carry no new field (E5).
+- **Open, outside the rule.** An open personalization removes the active goal
+  and the focus whatever a course offers (`!valid || required` in the
+  revalidation of `LearnerService`, existing). A course change through the
+  guided personalization (back to the course decision) always passes such a
+  state, and so does the Cockpit's write of the Personal Curriculum for a
+  learner without a saved subject scope choice, because that write drops
+  the completed flow. No canonical view offers elective extensions today, so
+  every course change of a canonical Gymnasium learner takes one of these
+  ways; E2 holds for the reads, the plan paths and a personalization write
+  that stays complete (tested through the Cockpit write of a learner with a
+  saved scope choice). Any change of the Personal Curriculum also ends a
+  directly bound exam (`persistPersonalCurriculum`, existing).
 - **Measured on 5 December 2026** (build measurement, 370 scopes: every course
   view and every catalog scope with a stored course of Mathematics, Physics,
   Chemistry, Biology and Economics, plus Hessian controls). 106 scopes lose
@@ -114,23 +163,30 @@ coordinator's decisions E1 to E6 of the same day.
   basis), Physics GK 14 (66), Chemistry GK 4, German GK 11, History GK 11, the
   Biology catalog GK 12; no LK view and no `GK+LK` or course-free control loses
   anything. Ten decks lose cards in 74 scopes (150 pairs of scope and deck),
-  at most half of a deck; none is left without a counted card.
+  at most half of a deck; none is left without a counted card. After the
+  review fixes, measured again over 390 scopes (the same 370 and every other
+  canonical subject's catalog nationally under each course): on the 370
+  scopes 106 lose 100 tasks; the only change is the national Computer
+  Science GK view, 12 to 16 tasks, because no task comes back as a
+  prerequisite. The national catalogs add Chinese GK 6, English GK 10, Music
+  GK 9 and Spanish GK 6 (110 scopes and 131 tasks in all). The fixpoint takes
+  out no further task in any of the 390 scopes today. 25 understanding goals
+  require a task taken out and stay targets: 19 in the national Computer
+  Science GK view, 6 in the Chinese GK catalog. With the card rule of the
+  review 13 decks lose cards in 75 scopes (153 pairs), at most half of a
+  deck, none without a counted card.
 - **Dashboard.** From the commit that carries the shared fixture (the plan's
   `courseRule.marker`), the count of goals and tasks in the scope of their
   course no longer counts such a task as open, since its course does not
   offer it; a goal still counts, and so does a task whose prerequisite of the
-  other course lies in another subject. The pace of that count starts at the
+  other course lies in another subject. It takes the same fixpoint as the
+  backend (`tasks_outside_course`). The pace of that count starts at the
   same commit (`"sinceRule": "courseRule"`), because the tasks the rule takes
   out at once are no work. Hessian upper stage on main `02cdf837ca` against
   this change: Physics 32 to 18 open (all 18 goals), Mathematics 19 to 1; the
   14 and 18 tasks that leave the count are the ones the backend takes out of
-  the Grundkurs.
-- **Known.** In Computer Science and three language catalogs (Chinese, French,
-  Greek) understanding goals require practice tasks. Such a task stays in the
-  backend's learning basis as a prerequisite of a goal the course offers,
-  while the unit validator's learner reading leaves it out (four tasks in the
-  national Computer Science GK view). The app and the backend take the same
-  decision for every task that is a target on both sides.
+  the Grundkurs. The national Computer Science GK view: 16 tasks leave the
+  count, the same 16 the backend takes out.
 
 ## Decision of 4 December 2026: the Cockpit follows the stored course
 
@@ -2728,11 +2784,13 @@ course rule takes out of a learner's Personal Curriculum, and the goals that
 left the learning basis with them (`LearnerService.courseExcludedGoalIds`),
 join the retired goals of stored plans (`retiredGoalIds`): a stored plan
 reads without them and stays valid while the rest carries, and a plan of
-which nothing is left is outdated. Unlike a retired goal, a backup import
-keeps them in the restored blocks where the backup held them
-(`LearnerLearningPlanService.withCourseExcludedEntries`) and stores the plan as
-current, so a change of course brings them back without a migration. Nothing
-stored is rewritten. See the decision at the top.
+which nothing is left is unevaluable (outdated, ordinary learning open). The
+stored blocks are not rewritten. Unlike a retired goal, a backup import does
+not apply the rule at all: it checks and stores the plan as the backup held it
+(`LearnerService.withoutCourseRuleOfTasks`, part of the projection key), and
+the plan's fingerprint records that reading; so a block of only dropped tasks
+neither fails nor outdates it, and a change of course brings the entries back
+without a migration. See the decision at the top.
 
 **Existing plans after a regrouping, 25 November 2026.** The same decision
 covers goals that a regrouping of the curriculum moves to another section (the
