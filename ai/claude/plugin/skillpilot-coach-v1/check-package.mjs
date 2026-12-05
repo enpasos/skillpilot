@@ -7,12 +7,23 @@ import { validateClaudeCoachInstructions } from "./check-instructions.mjs";
 const packageRoot = dirname(fileURLToPath(import.meta.url));
 const expectedEndpoint = "https://mcp-claude.skillpilot.com/mcp";
 const expectedPrivacyPolicyUrl = "https://mcp-claude.skillpilot.com/privacy";
+// The publisher's name in the manifest and the public texts (Product Owner, 5 December 2026);
+// the full legal name stays on the legal pages.
+const expectedPublisher = "enpasos";
 // The plugin icon is the connector's own 512 px icon (ai/claude/connector-v1/assets/icon-512.png),
 // shipped byte for byte; Claude finds it by its conventional path, the manifest names no icon.
 export const pluginIconPath = ".claude-plugin/icon.png";
 export const expectedPluginIconSha256 =
   "3d46b8a80ef081878bb28bce7915b4d1308a45e75f8771dedcf23aeb2f277052";
 const expectedPluginIconPixels = 512;
+// The labels of the button that starts a Claude learning session on skillpilot.com
+// (app/src/locales/en.ts and de.ts, startPage.login.claudeStart).
+const claudeStartButton = "Start learning with Claude";
+const claudeStartButtonGerman = "Lernen mit Claude starten";
+// README.md and SETUP.md are the public listing texts: release state belongs into the
+// release dossier and the runbooks, never into what learners and reviewers read.
+const internalReleaseStatePattern =
+  /\b(?:candidates?|unpublished|local preparation|pre-submission|release gates?|dossiers?|digests?|Product Owner|acceptance (?:record|evidence)|exact-client|maintainers?)\b|\bnothing has been submitted\b/iu;
 const pngSignature = Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]);
 const expectedTools = [
   "get_skillpilot_coach_context",
@@ -163,9 +174,9 @@ export function validateClaudePluginPackage(root = packageRoot) {
   if (manifest) {
     check(manifest.name === "skillpilot-coach", "Unexpected plugin name.");
     check(/^\d+\.\d+\.\d+$/u.test(manifest.version ?? ""), "Plugin version must be SemVer.");
-    check(manifest.version === "1.2.1", "Claude replacement candidate must be version 1.2.1.");
+    check(manifest.version === "1.2.2", "Claude replacement candidate must be version 1.2.2.");
     check(nonBlank(manifest.description), "Plugin description is required.");
-    check(manifest.author?.name === "enpasos GmbH", "Unexpected plugin author.");
+    check(manifest.author?.name === expectedPublisher, `Plugin author must be "${expectedPublisher}".`);
     check(manifest.homepage === "https://skillpilot.com", "Unexpected plugin homepage.");
     check(manifest.repository === "https://github.com/enpasos/skillpilot", "Unexpected repository URL.");
     check(manifest.license === "Apache-2.0", "Unexpected plugin license.");
@@ -264,37 +275,24 @@ export function validateClaudePluginPackage(root = packageRoot) {
     recall: verifiedRecallText,
   }));
   check(
-    normalizedSetupText.includes("A plugin and Directory installation that reference this exact remote MCP URL may coexist; Claude exposes one set of tools for the shared server")
-      && normalizedSetupText.includes("Do not add a second manual custom SkillPilot connector with the same URL when the plugin or Directory connection already supplies it"),
+    normalizedSetupText.includes("do not add its address again as a custom connector")
+      && normalizedSetupText.includes("If the SkillPilot connector from Claude's Connectors Directory is also connected with this exact address, both may stay; Claude exposes one set of tools for the shared server"),
     "SETUP.md must allow same-server plugin and Directory coexistence while preventing redundant manual custom connections.",
   );
   check(
-    normalizedSetupText.includes("Earlier packages were observed in paid Claude Web chat and, after account-level direct installation on Claude Pro, in the native Claude app on Android")
-      && normalizedSetupText.includes("Those observations are historical evidence only")
-      && normalizedSetupText.includes("exact-candidate Web acceptance for 1.2.1 is still pending")
-      && normalizedSetupText.includes("no earlier package is a supported fallback")
-      && normalizedSetupText.includes("Fresh public-listing installation is verified after publication and does not form a circular pre-submission gate"),
-    "SETUP.md must distinguish historical observations from pending 1.2.1 exact-candidate acceptance.",
+    normalizedSetupText.includes("SkillPilot Coach is for adult learners aged 18 or older")
+      && normalizedSetupText.includes("You need a paid Claude plan that allows plugins and connectors")
+      && normalizedSetupText.includes("SkillPilot starts every learning session in Claude on the web."),
+    "SETUP.md must name the adult audience, the paid Claude plan and the start in Claude on the web.",
   );
   check(
-    normalizedSetupText.includes("The publication scope is limited to eligible paid Claude Chat on the Web.")
-      && normalizedSetupText.includes("Claude Pro Android chat after account-level installation is deferred")
-      && normalizedSetupText.includes("Claude Pro Android chat remains the goal but is deferred: it is not claimed for the first submission")
-      && normalizedSetupText.includes("does not claim Claude Desktop Chat or Cowork support"),
-    "SETUP.md must keep the publication scope limited to eligible paid Claude Web chat and keep Claude Pro Android chat deferred.",
+    normalizedSetupText.includes("The plugin is not available on Claude Free"),
+    "SETUP.md must reject a Claude Free claim.",
   );
   check(
-    normalizedSetupText.includes("The plugin is not available on Claude Free")
-      && normalizedSetupText.includes("does not claim iOS plugin support")
-      && normalizedSetupText.includes("installation from inside the Android app"),
-    "SETUP.md must reject Claude Free, iOS and Android in-app installation claims.",
-  );
-  check(
-    normalizedSetupText.includes("The Connectors Directory remains a separate connector-only distribution route; its release gates do not gate plugin submission")
-      && normalizedSetupText.includes("Both listings go through Anthropic's developer portal at <https://claude.ai/directory/manage>, where any paid Claude plan can submit")
-      && normalizedSetupText.includes("The earlier Team/Enterprise publisher requirement no longer applies")
-      && normalizedSetupText.includes("Nothing has been submitted"),
-    "SETUP.md must preserve the independent Connector Directory lane without gating plugin submission and name Anthropic's developer portal as the submission route.",
+    normalizedSetupText.includes(`select **${claudeStartButton}**`)
+      && normalizedSetupText.includes(`**${claudeStartButtonGerman}**`),
+    "SETUP.md must name the button that starts a Claude learning session on skillpilot.com.",
   );
   check(
     normalizedSetupText.includes("The fourteen base MCP tools, the two optional assessment-completion tools and both interactive MCP Apps come from the remote SkillPilot connector")
@@ -303,24 +301,35 @@ export function validateClaudePluginPackage(root = packageRoot) {
     "SETUP.md must attribute all tools and interactive UIs to the connector without duplicating them in the plugin.",
   );
   check(
-    normalizedReadmeText.includes("Its product scope is limited to eligible paid Claude Chat on the Web.")
-      && normalizedReadmeText.includes("Version 1.2.1 is the sole current replacement candidate")
-      && normalizedReadmeText.includes("Local preparation does not establish deployment, Marketplace publication or real-client acceptance")
-      && normalizedReadmeText.includes("The published 1.2.0 Marketplace package and website download remain immutable")
-      && normalizedReadmeText.includes("This is an intentional input-contract contraction, not backward compatibility")
-      && normalizedReadmeText.includes("older packages are not a fallback for testing this candidate")
-      && normalizedReadmeText.includes("Claude Pro Android chat remains the goal but is deferred: it is not claimed for the first submission")
-      && normalizedReadmeText.includes("Those observations are history and do not transfer to the 1.2.1 candidate")
-      && normalizedReadmeText.includes("Exact-candidate direct-install and public-listing installation in paid Claude Web chat remain pending until they are verified for 1.2.1")
-      && normalizedReadmeText.includes("Version 1.2.1 keeps the chat plan-first with a compact plan status formulated by the backend")
-      && normalizedReadmeText.includes("go through Anthropic's developer portal at <https://claude.ai/directory/manage>, where any paid Claude plan can submit; nothing has been submitted")
-      && normalizedReadmeText.includes("Public-listing reach remains a publication verification, not a circular pre-submission requirement")
-      && normalizedReadmeText.includes("The permanent SkillPilot ID remains inside SkillPilot")
+    normalizedReadmeText.includes("SkillPilot, not Claude, decides and stores your progress")
+      && normalizedReadmeText.includes("It never invents goals, tasks or results")
+      && normalizedReadmeText.includes("SkillPilot Coach is for adult learners aged 18 or older")
+      && normalizedReadmeText.includes("A paid Claude plan that allows plugins and connectors")
+      && normalizedReadmeText.includes("The plugin is not available on Claude Free")
+      && normalizedReadmeText.includes(`\`${expectedEndpoint}\``)
+      && normalizedReadmeText.includes(`select **${claudeStartButton}**`)
+      && normalizedReadmeText.includes(`**${claudeStartButtonGerman}**`)
+      && normalizedReadmeText.includes("The permanent SkillPilot ID remains inside SkillPilot and never reaches Claude")
+      && normalizedReadmeText.includes("valid for exactly 24 hours")
+      && normalizedReadmeText.includes(`<${expectedPrivacyPolicyUrl}>`)
+      && normalizedReadmeText.includes("Remove SkillPilot Coach v1, install SkillPilot Coach and connect its SkillPilot connector once. Your learning progress stays")
       && normalizedReadmeText.includes("[SETUP.md](./SETUP.md)")
       && normalizedReadmeText.includes("https://skillpilot.com/legal")
-      && normalizedReadmeText.includes("support@skillpilot.com"),
-    "README.md must state the paid Web direct-install boundary, the deferred Android chat, the developer-portal submission route, post-publication listing verification, first-party identity boundary, setup route and public support links.",
+      && normalizedReadmeText.includes("support@skillpilot.com")
+      && normalizedReadmeText.includes(`published by ${expectedPublisher} under the Apache-2.0 license`),
+    "README.md must state what the coach does, who it is for, what it needs, how to start, the privacy boundary, the step for SkillPilot Coach v1, the setup route, the public links and the license.",
   );
+  for (const [relativePath, value] of [["README.md", normalizedReadmeText], ["SETUP.md", normalizedSetupText]]) {
+    check(
+      !/\benpasos(?:\s+-\s+Enterprise Patterns|\s+GmbH)/u.test(value),
+      `${relativePath} must name the publisher simply as "${expectedPublisher}".`,
+    );
+    const internal = internalReleaseStatePattern.exec(value);
+    check(
+      internal === null,
+      `${relativePath} is a public listing text and must not carry internal release state (found "${internal?.[0]}").`,
+    );
+  }
 
   return { errors, toolCount: expectedTools.length };
 }

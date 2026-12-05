@@ -63,11 +63,11 @@ die nicht authentifizierte MCP-Challenge.
 
 Während eines Backend-Rollouts akzeptiert die Publikationsprüfung die exakte unveränderliche
 eingecheckte Veröffentlichung, den ausdrücklich ausgewählten bereits veröffentlichten Build
-**1.2.0** oder die aktuell lokal mit dem deterministischen Build-Generator des Backends
+**1.2.1** oder die aktuell lokal mit dem deterministischen Build-Generator des Backends
 reproduzierte Veröffentlichung. Der historische Build wird gegen sein
 unveränderliches archiviertes Dossier, die protokollierte Publikationsbindung und das aufbewahrte Archiv verifiziert;
 sein erwarteter Index wird aus lokalen Release-Metadaten rekonstruiert. Die Vorbereitung von
-**1.2.1** setzt daher nicht voraus, dass dieser Nachfolger bereits ausgerollt ist.
+**1.2.2** setzt daher nicht voraus, dass dieser Nachfolger bereits ausgerollt ist.
 Die Connector-Prüfungen gehen an den Host, den das ausgelieferte Plugin nennt: an den früheren Host
 bei einer Version unter 1.2.0, an den einen Endpunkt ab 1.2.0. Eine Website und ein Connector
 unterschiedlicher Stände bestehen deshalb nie gemeinsam.
