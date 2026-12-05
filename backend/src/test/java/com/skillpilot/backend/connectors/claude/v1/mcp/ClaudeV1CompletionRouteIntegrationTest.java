@@ -4758,4 +4758,92 @@ class ClaudeV1CompletionRouteIntegrationTest {
             throws java.io.IOException {
         return historicalSectionPlanSelections("/fixtures/he-math-q3-before-cut-20261205.json");
     }
+
+    @ParameterizedTest(name = "{0}, {1}, {2}: {3}")
+    @org.junit.jupiter.params.provider.MethodSource("historicalMathQ4PlanSelections")
+    void hessianMathQ4CutKeepsHistoricalPlanSelections(String stage, String duration, String course, String section,
+                                                       com.fasterxml.jackson.databind.JsonNode capture) throws Exception {
+        // Blocks captured before the Q4 Themenfelder were grouped into children (package MQ4) and before AO moved two
+        // task places of the pure upper-stage views: the semester, its three Themenfelder and the exercises in learner
+        // and authored reading, the Leistungskurs clusters as foci (the cut opens a5f07620 into atom references) and, in
+        // de-he-sekii-gk and de-he-sekii-lk, the E-phase sections AO touches.
+        learners.chooseLevelCompletion(learnerId, new LevelCompletionActionRequest("leaveProfile", PROFILE, null, null, version()));
+        configureSubjectTestCurriculum(duration, stage, course, "DE-HE", MATH);
+        var block = replayHistoricalHessianBlock(MATH, capture, "09f47964-2cd0-410e-93ee-9632b582fc91");
+        // A stored block keeps every goal it captured; a new selection of the same focus differs exactly by the goals
+        // the cut moved out of it or into it.
+        var moved = mathQ4MovedGoals(stage, course, section);
+        var fresh = freshLearningPlanSelection(section, block);
+        assertThat(moved.getKey()).allMatch(block.atomicGoalIds()::contains);
+        assertThat(moved.getValue()).noneMatch(block.atomicGoalIds()::contains);
+        var expected = new java.util.LinkedHashSet<>(block.atomicGoalIds());
+        expected.removeAll(moved.getKey());
+        expected.addAll(moved.getValue());
+        assertThat(fresh).containsExactlyInAnyOrderElementsOf(expected);
+        String target = capture.required("target").asText();
+        var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
+        var offered = offerHistoricalHessianGoal(MATH, block, target, HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN, today);
+        assertThat(offered).isEqualTo(target);
+        assertHistoricalPlanProgress(MATH, block, target, today);
+        assertHistoricalHessianResume(offered, today);
+    }
+
+    /** The goals the Q4 cut and AO moved out of (key) and into (value) a fresh selection of the captured focus. */
+    private static Map.Entry<List<String>, List<String>> mathQ4MovedGoals(String stage, String course, String section) {
+        var toQ43 = course.equals("GK") ? List.of("8e18154d-41d6-592e-ba98-537edad338e8") : List.of(
+                "8e18154d-41d6-592e-ba98-537edad338e8", "a8fdbaeb-7c0a-58ff-aab5-2fb871ae2fb0", "e105bad8-b4e5-53fc-b02e-604f1df5b503");
+        boolean learner = section.startsWith("learner/");
+        boolean lk = !course.equals("GK");
+        // In the learner reading the task rule follows them: 1ff9d055 into Q4.3-2 and a8525adc from the exercises into Q4.3.
+        var tasksToQ43 = learner && lk ? List.of("1ff9d055-70cd-52d7-98b1-4338bc1ee59a") : List.<String>of();
+        String a8525adc = "a8525adc-fad3-53f5-953f-213bd37b09e8";
+        String exponential = "9634bfe1-39ea-5428-a042-c3f970f811a3";
+        String vertex = "0b2c68f9-f9d4-57c1-af56-3b7d639f1631";
+        boolean upperGk = stage.equals("SekII") && course.equals("GK");
+        boolean upperLk = stage.equals("SekII") && course.equals("LK");
+        String focus = section.substring(section.indexOf('/') + 1);
+        var out = new java.util.ArrayList<String>();
+        var in = new java.util.ArrayList<String>();
+        switch (focus) {
+            case "he-upper-4-q4-2" -> { out.addAll(toQ43); out.addAll(tasksToQ43); }
+            case "he-upper-4-q4-3" -> {
+                in.addAll(toQ43);
+                in.addAll(tasksToQ43);
+                if (learner && lk) in.add(a8525adc);
+            }
+            case "he-upper-4-exercises" -> {
+                if (learner && lk) out.add(a8525adc);
+                if (upperGk) out.add(vertex);
+                if (upperGk && !learner) out.add(exponential);
+            }
+            case "q4" -> {
+                if (upperGk) out.add(vertex);
+                if (upperGk && !learner) out.add(exponential);
+            }
+            case "he-upper-0-exercises" -> {
+                if (upperLk) out.add(vertex);
+                if (upperGk && !learner) in.add(exponential);
+            }
+            case "he-upper-0-e-1", "he-upper-0-e-1-special-points" -> in.add(vertex);
+            default -> { }
+        }
+        return Map.entry(List.copyOf(out), List.copyOf(in));
+    }
+
+    /** A new selection of the block's focus in the reading of the capture (authored trees for an authored capture). */
+    private List<String> freshLearningPlanSelection(String section, LearnerLearningPlanApi.Block block) {
+        Object service = org.springframework.test.util.AopTestUtils.getUltimateTargetObject(learners);
+        Object previous = org.springframework.test.util.ReflectionTestUtils.getField(service, "authoredTreesForTests");
+        org.springframework.test.util.ReflectionTestUtils.setField(service, "authoredTreesForTests", section.startsWith("authored/"));
+        try {
+            return learners.resolveLearningPlanGoalIds(learnerId, MATH, block.focusGoalIds());
+        } finally {
+            org.springframework.test.util.ReflectionTestUtils.setField(service, "authoredTreesForTests", previous);
+        }
+    }
+
+    private static java.util.stream.Stream<org.junit.jupiter.params.provider.Arguments> historicalMathQ4PlanSelections()
+            throws java.io.IOException {
+        return historicalSectionPlanSelections("/fixtures/he-math-q4-before-cut-20261205.json");
+    }
 }
