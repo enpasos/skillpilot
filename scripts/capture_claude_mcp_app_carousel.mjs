@@ -15,14 +15,14 @@ const carouselRoot = resolve(
 const carouselManifestPath = resolve(carouselRoot, "manifest.json");
 const sourceAppManifestPath = resolve(carouselRoot, "source-app-manifest.json");
 const publicImageUrl =
-  "https://skillpilot.com/assets/goal-visualizations/physik/"
-  + "5c44b9ba-9b05-4774-95d5-073230d3fc4f/"
-  + "5c44b9ba-9b05-4774-95d5-073230d3fc4f.jpg";
+  "https://skillpilot.com/assets/goal-visualizations/mathematik/"
+  + "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2/"
+  + "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2.jpg";
 const publicImagePath = resolve(
   repositoryRoot,
-  "app/public/assets/goal-visualizations/physik/"
-  + "5c44b9ba-9b05-4774-95d5-073230d3fc4f/"
-  + "5c44b9ba-9b05-4774-95d5-073230d3fc4f.jpg",
+  "app/public/assets/goal-visualizations/mathematik/"
+  + "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2/"
+  + "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2.jpg",
 );
 const viewportWidth = 1280;
 const appWidth = 1200;
@@ -365,13 +365,13 @@ function goalToolResult() {
   return {
     structuredContent: {
       goalVisualization: {
-        goalId: "5c44b9ba-9b05-4774-95d5-073230d3fc4f",
-        title: "Warum Physik? – Weltverständnis & Zukunft",
+        goalId: "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2",
+        title: "Warum Mathematik? – Denken, Muster & Zukunft",
         description:
-          "Entdecke, wie Physik hilft, Alltag, Medizin, Sterne und Energie zu verstehen.",
+          "Entdecke, wie Mathematik hinter Algorithmen, Daten, Auswertungen und Modellen steckt.",
         imageUrl: publicImageUrl,
         altText:
-          "Illustration mit Smartphone, medizinischer Bildgebung, Sternen und erneuerbarer Energie.",
+          "Illustration mit Routenplanung, Klimadaten, medizinischer Auswertung und Wachstumsmodellen.",
         cockpitUrl: "https://skillpilot.com/cockpit",
       },
     },
