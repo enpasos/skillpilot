@@ -4710,4 +4710,52 @@ class ClaudeV1CompletionRouteIntegrationTest {
             throws java.io.IOException {
         return historicalSectionPlanSelections("/fixtures/he-math-q2-before-cut-20261205.json");
     }
+
+    @ParameterizedTest(name = "{0}, {1}, {2}: {3}")
+    @org.junit.jupiter.params.provider.MethodSource("historicalMathQ3PlanSelections")
+    void hessianMathQ3CutKeepsHistoricalPlanSelections(String stage, String duration, String course, String section,
+                                                       com.fasterxml.jackson.databind.JsonNode capture) throws Exception {
+        // Blocks captured before the Q3 Themenfelder were grouped into children (package MQ3): the semester, its five
+        // Themenfelder, the exercises in learner and authored reading and the catalog clusters as foci, among them
+        // dd550132 and f1a95baf, which the cut opens in the two pure upper-stage views.
+        learners.chooseLevelCompletion(learnerId, new LevelCompletionActionRequest("leaveProfile", PROFILE, null, null, version()));
+        configureSubjectTestCurriculum(duration, stage, course, "DE-HE", MATH);
+        var block = replayHistoricalHessianBlock(MATH, capture, "09f47964-2cd0-410e-93ee-9632b582fc91");
+        String target = capture.required("target").asText();
+        if (section.equals("learner/he-upper-3-q3-1")) {
+            // The prediction-interval goal moved from Q3.1 to Q3.4, but an existing Q3.1 plan keeps its selection.
+            assertThat(block.atomicGoalIds()).contains(target);
+            assertThat(learners.resolveLearningPlanGoalIds(learnerId, MATH, block.focusGoalIds())).doesNotContain(target);
+        }
+        var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
+        var offered = offerHistoricalHessianGoal(MATH, block, target, HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN, today);
+        assertThat(offered).isEqualTo(target);
+        assertHistoricalPlanProgress(MATH, block, target, today);
+        assertHistoricalHessianResume(offered, today);
+    }
+
+    /**
+     * The progress counter of the plan answer counts the block's captured selection after the mastery is set: every
+     * selected goal, a moved one included, and as achieved exactly the passed ones; the offered target stays open.
+     */
+    private void assertHistoricalPlanProgress(String subject, LearnerLearningPlanApi.Block block, String target,
+                                              java.time.LocalDate today) {
+        var mastery = learners.getMastery(learnerId);
+        var selected = List.copyOf(new java.util.LinkedHashSet<>(block.atomicGoalIds()));
+        var open = selected.stream().filter(id -> mastery.getOrDefault(id, 0.0) < 1.0).toList();
+        assertThat(open).contains(target);
+        var scope = learningPlans.getPlan(learnerId, subject, today).learningScope();
+        assertThat(scope).isNotNull();
+        assertThat(scope.kind()).isEqualTo("plan");
+        assertThat(scope.goalIds()).containsExactlyInAnyOrderElementsOf(selected);
+        assertThat(scope.targetGoalCount()).isEqualTo(selected.size());
+        assertThat(scope.achievedGoalCount()).isEqualTo(selected.size() - open.size());
+        assertThat(scope.progressText())
+                .startsWith("Lernplan: " + (selected.size() - open.size()) + " von " + selected.size());
+    }
+
+    private static java.util.stream.Stream<org.junit.jupiter.params.provider.Arguments> historicalMathQ3PlanSelections()
+            throws java.io.IOException {
+        return historicalSectionPlanSelections("/fixtures/he-math-q3-before-cut-20261205.json");
+    }
 }

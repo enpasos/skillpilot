@@ -601,6 +601,9 @@ const h1LkStructures = collectCompositionStructures(hesseSekundarstufeTwoLkView.
 assert.ok(h1LkStructures.find(node => node.id === 'he-upper-0-e-1')?.children.some(
   node => node.kind === 'structure' && node.id === 'he-upper-0-e-1-polynomial-properties',
 ), 'The relocated H1 polynomial goals must stay within the E.1 source topic.')
+assert.ok(h1LkStructures.find(node => node.id === 'he-upper-3-q3-1')?.children.some(
+  node => node.kind === 'structure' && node.id === 'he-upper-3-q3-1-event-diagrams',
+), 'The H1 tree-diagram goal and task must stay within the Q3.1 source topic, in its event-diagram child.')
 const h1LkRoles = collectCompositionProjectionRoleGoalIds(
   hesseSekundarstufeTwoLkView.rootNodes,
   new Map(canonicalMathEntry.goals.map(goal => [goal.id, goal] as const)),
@@ -610,8 +613,9 @@ for (const [sectionId, goalIds, role] of [
     '1ce8af38-082a-477b-af48-b924c92761bf',
     '3e0017bd-f305-5d25-91fd-62b772c3e757',
   ], 'target'],
-  // KCGO Mathematics 2024, Q3.1 (p.46), compound experiments and path rules.
-  ['he-upper-3-q3-1', [
+  // KCGO Mathematics 2024, Q3.1 (p.46), compound experiments and path rules. Since the Q3 cut of 5 December 2026
+  // both lie in the Q3.1 child on tree diagrams, events as sets and two-way tables (path checked below).
+  ['he-upper-3-q3-1-event-diagrams', [
     'efc3506a-5f35-4d77-9498-d70a091a470b',
     '82c1deff-b359-5813-9aae-8843df3bc2a1',
   ], 'target'],
