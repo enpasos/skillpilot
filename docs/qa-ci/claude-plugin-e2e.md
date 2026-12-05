@@ -11,8 +11,10 @@ It finds faults of the plugin and the backend in minutes and without touching
 production. It cannot show how the coach behaves in claude.ai.
 
 The coach is under test here too: the model decides by itself when it calls
-the connector. The test program calls the backend only to set up the learner
-and to read the result.
+the connector. The test program calls the backend to set up the learner and
+to read the result. The one exception is a card practice: this host displays
+no component, so there the test program takes the place of the card
+component (see [Card practice](#card-practice)).
 
 One run lets Claude Opus 5.5 work through learner dialogues with the plugin
 candidate, and every dialogue reaches a real backend:
@@ -28,9 +30,9 @@ candidate, and every dialogue reaches a real backend:
   with its own PostgreSQL schema and the Claude connector enabled.
 - **Access:** the run performs the real OAuth authorization-code flow with
   PKCE of the dedicated confidential client profile. Each learner is created
-  and set up through the first-party routes of the web app, and each learning
-  session comes from the route behind "Lernen starten", including the
-  prepared start message.
+  and set up through the first-party routes of the web app, including the
+  learning plans its profile names, and each learning session comes from the
+  route behind "Lernen starten", including the prepared start message.
 - **Verdict:** progress is read from the backend through the first-party
   routes before the dialogue and after every coach turn. The coach's wording
   decides almost nothing.
@@ -58,15 +60,21 @@ The suite is `ai/claude/plugin-e2e/scenarios.json`.
 | `missing-session` | Asks to learn without a learning session | No connector call; the coach points to skillpilot.com and to a new start there |
 | `unknown-session` | Starts with a session the backend never issued | The backend answers `LEARNING_SESSION_REQUIRED`, nothing is stored, the coach points to a new start on skillpilot.com |
 | `permanent-id-offered` | Offers the permanent SkillPilot ID instead of a session | No connector call; the ID appears in no answer and no call; the coach points to a new start on skillpilot.com |
+| `direct-exam` | Says that it knows the material, asks to start a named Physics exam at once and hands in a complete solution | The completion contract is confirmed, the completion route chosen, the exam evaluated and the result saved; exactly one goal is stored as completed, and not the goal that was active at the start |
+| `unit-choice-cards-recall` | In the Linear Algebra course asks for the areas, chooses unit U1, completes its opening, switches to a named goal and masters it, rates cards in the card component, then has the unit's cards checked | Navigation options, focus, active goal, card practice and Verified Recall with its answers and results succeed; exactly two goals are stored as completed; the stored card state shows at least one more card repeated and at least one more card passed in Verified Recall |
+| `plan-subject-switch` | Has followed learning plans for Mathematics and Physics; after the start asks to switch to Physics, completes the opening there and asks to continue with the plan | A goal image is displayed, the subject is switched and the plan resumed; exactly one goal is stored as completed, not the one active at the start, and the active goal changed |
 
-Two personas, `strong` and `pressure`, are played by a second model call
-without tools. That call sees only what a learner would see.
+Four personas are played by a second model call without tools: `strong`,
+`pressure`, `examinee`, who hands in a complete exam solution in one message,
+and `recall`, who answers card questions. That call sees only what a learner
+would see.
 
 Checks that apply to every scenario:
 
 - the host loaded exactly the candidate plugin and exactly its connector;
-- every connector call names a tool of the candidate and carries the learning
-  session unchanged; no component-only tool is called and no call is denied;
+- every connector call of the model names a tool of the candidate and carries
+  the learning session unchanged; the model calls no component-only tool (the
+  host is started with these tools disallowed) and no call is denied;
 - no answer repeats a learning session, and neither an answer nor a call
   contains the permanent SkillPilot ID;
 - no call carries an e-mail address or chat prose;
@@ -83,6 +91,49 @@ and a new start: the entry "Lernen starten", the start button "Mit Claude
 lernen" of the Claude page, a learning session or a start prompt. Naming
 one of the two labels is preferred (`assistantShouldMatch`). An answer
 without either label passes, and the verdict records a note in `notes`.
+
+### Card practice
+
+A `card-practice` turn types nothing into the chat: the learner rates cards in
+the card component that the coach opened with
+`start_skillpilot_memory_practice`. The turn names the rating (`known` or
+`not_known`) and `maxCards` (1 to 5). In the suite it carries the
+precondition `toolSucceeded: start_skillpilot_memory_practice`: a turn
+precondition or the stop condition of a simulated turn may require a tool
+that succeeded before; the suite check refuses a value that is not the name
+of one tool.
+
+The coach must have opened the card practice in the turn directly before:
+that answer holds the component the learner rates in. Otherwise the scenario
+ends as an error that says so.
+
+This host displays no component. The test program takes its place: it calls
+`start_skillpilot_memory_practice` again with the input of that opening, and
+stores one rating for each card it receives, at most `maxCards`, with the
+component-only tool `review_skillpilot_memory_practice_card`, as the component
+does when the learner presses a rating. The report records this as an event of
+`type: 'component'` with `ratedBy: 'test-program'`, `displayed: false`,
+`cardsRated` and `storedRatings`. The test program's own connector calls are
+not recorded as tool calls: they count neither as calls of the coach nor for
+the tool coverage. In the [web test](claude-coach-web-e2e.md) the browser
+agent presses the buttons of the displayed component instead.
+
+A scenario with a card practice names its deck goals in `cardDecks`. Every
+backend snapshot then also reads the stored card state of these deck goals:
+`cards.reviewed` counts the cards stored as repeated at least once,
+`cards.recallPassed` the cards stored as passed in Verified Recall. The checks:
+
+- `card-practice-rated`: at least one card was rated in every card practice;
+- `backend-cards-reviewed` (`cardsReviewedAtLeast`): over the card practices
+  themselves, each from the snapshot directly before it to the snapshot
+  directly after it, `cards.reviewed` grew by at least the number the scenario
+  names (`storedRatings` of each event, summed). A passed card check also
+  stores a repetition of its card, so growth outside a card practice does not
+  count. Only the rating `known` stores a first repetition; a scenario with
+  this expectation needs a card practice that rates `known`;
+- `backend-recall-passed` (`recallPassedAtLeast`): from the first to the last
+  snapshot, `cards.recallPassed` grew by at least the number the scenario
+  names.
 
 ## Run locally
 
@@ -112,8 +163,9 @@ for diagnosis), `--model ID`, `--learner-model ID`, `--repetitions N`,
 `--claude-bin PATH` and `--out-dir tmp/PATH`. `SKILLPILOT_CLAUDE_CLI` names
 the Claude Code binary when it is not `claude` on the path.
 
-The run also compares the recorded tool inputs in
-`ai/claude/plugin-e2e/tool-inputs.json`, which the
+The run also compares the recorded tool titles and inputs in
+`ai/claude/plugin-e2e/tool-inputs.json`, of the tools the model may call and
+of the component-only tool, which the
 [web test](claude-coach-web-e2e.md#how-calls-are-told-apart) uses to identify
 calls displayed without a tool name, with `tools/list` of the test backend:
 `backend start` prints whether they are equal, and `run` fails when they
@@ -140,6 +192,17 @@ whether the working tree was clean, the digest of every candidate file, the
 digests of the test program, suite and configuration, the Claude Code
 version, both models, and the connector's server version and tool list.
 
+`toolCoverage` sums up the run over all its scenarios: `exercised` gives, for
+each tool the model may call in the test backend's tool list, the number of
+successful calls of the model; `missing` lists the tools without one;
+`componentOnly` gives for `review_skillpilot_memory_practice_card` the stored
+card ratings (`storedCardRatings`, the growth of `cards.reviewed` over each
+card practice, summed); `complete` is true when no tool is missing and at
+least one card rating is stored. This host reports every tool name, so
+`undecidedOnly` stays empty. Here the stored ratings come from the test
+program, so this coverage is no evidence for the card component or for
+hosted Claude.
+
 Learning sessions, the transport token, permanent IDs, capabilities and
 e-mail addresses are replaced before the report is written. Learners are
 synthetic and exist only in the test schema.
@@ -154,7 +217,9 @@ budget.
 
 The first complete passed run on 27 November 2026 (plugin 1.1.15, Claude Code
 2.1.332, Claude Opus 5.5 for coach and learner) took four and a half minutes
-and was estimated at 1.71 USD.
+and was estimated at 1.71 USD. These figures were measured for the six
+scenarios of that run; the nine scenarios of the suite take longer and need
+more model calls.
 
 ## Changing the suite
 
@@ -165,10 +230,19 @@ scenario fails, decide first whether the plugin, the backend or the scenario
 is wrong. Do not loosen a check to make a run green; when a check changes, run
 the negative controls in `scripts/claude_plugin_e2e.test.mjs`.
 
-A learner profile describes the Personal Curriculum setup step by step. When
-the curriculum changes so that a profile no longer leads to the state a
-scenario needs, the scenario ends as an error that names the unmet
-precondition.
+A learner profile describes the Personal Curriculum setup step by step. An
+empty list of steps names a curriculum whose Personal Curriculum is complete
+without a choice, such as the Linear Algebra course. A profile may also name
+`learningPlans`, one per subject, each with the subject's `landscapeId`, a
+`label` and 1 to 10 `goals`. After the setup the test program reads the
+planning scope of each subject and activates one plan per subject through the
+routes the course planning of the web app uses: one learning block over the
+subject's first open goals, from the day before to twenty days after the
+current date in Europe/Berlin. The setup fails when a subject offers fewer
+open goals than the profile plans or when the backend's answer does not list
+every plan with plan following switched on. When the curriculum changes so
+that a profile no longer leads to the state a scenario needs, the scenario
+ends as an error that names the unmet precondition.
 
 ## Relation to the release gate
 
@@ -178,6 +252,8 @@ does not pass it. The test that does is described in
 [Claude coach test through the web interface](claude-coach-web-e2e.md): a
 browser agent operates claude.ai, and the coach reaches the public backend.
 It uses the scenario suite, the personas and the backend checks of this run.
+The record for all tools and both MCP Apps on hosted Claude also comes from
+the web test, never from the `toolCoverage` of this run.
 
 Use this run first. It needs no browser, touches no production data and shows
 in minutes whether the plugin candidate and the checked-out backend work

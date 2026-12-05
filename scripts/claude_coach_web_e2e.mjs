@@ -15,7 +15,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { BackendClient, childEnvironment, compareVersions, learnerSay, readCandidate, renderTranscript, resolveCli, sanitizeReport } from './claude_plugin_e2e.mjs'
-import { APP_ONLY_TOOLS, WEB_HOST, evaluateScenario, preconditionProblem, summarizeRun, untilReached, validateSuite } from './claude_plugin_e2e_assertions.mjs'
+import { APP_ONLY_TOOLS, CARD_PRACTICE, WEB_HOST, cardPracticeOpening, evaluateScenario, preconditionProblem, ratingsStoredBetween, summarizeRun, toolCoverage, untilReached, validateSuite } from './claude_plugin_e2e_assertions.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const SUITE = 'ai/claude/plugin-e2e/scenarios.json'
@@ -66,12 +66,21 @@ export function readToolInputs(repositoryRoot = root, catalog = readToolCatalog(
   const file = readJson(resolve(repositoryRoot, TOOL_INPUTS))
   assert.ok(isObject(file) && file.schemaVersion === 1 && isObject(file.tools), 'Unsupported tool input list')
   assert.deepEqual(Object.keys(file.tools).sort(), catalog, 'The tool input list and the plugin contract name different connector tools')
-  for (const [name, entry] of Object.entries(file.tools)) {
+  assert.ok(isObject(file.componentTools), 'The tool input list names no component-only tools')
+  assert.deepEqual(Object.keys(file.componentTools).sort(), [...APP_ONLY_TOOLS].sort(), 'The tool input list and the test program name different component-only tools')
+  for (const [name, entry] of Object.entries({ ...file.tools, ...file.componentTools })) {
     assert.ok(isObject(entry) && isStringList(entry.required) && isStringList(entry.optional) && entry.required.includes('learningSessionId'), `Invalid input list of ${name}`)
+    assert.ok(typeof entry.title === 'string' && entry.title.trim().split(/\s+/u).length >= 2, `The title of ${name} is missing`)
     assert.equal(new Set([...entry.required, ...entry.optional]).size, entry.required.length + entry.optional.length, `An input of ${name} is named twice`)
     assert.ok(entry.resultMarker === undefined || /^[A-Za-z][A-Za-z0-9]{2,40}$/u.test(entry.resultMarker), `Invalid resultMarker of ${name}`)
   }
   return file.tools
+}
+
+/** The title and input field names of the tools only a component may call, from the same file. */
+export function readComponentToolInputs(repositoryRoot = root) {
+  readToolInputs(repositoryRoot)
+  return readJson(resolve(repositoryRoot, TOOL_INPUTS)).componentTools
 }
 
 const FIRST_PARTY_ROUTES = [
@@ -81,6 +90,10 @@ const FIRST_PARTY_ROUTES = [
   ['POST', /^\/api\/ui\/learners\/[^/]+\/personalization-options$/u],
   ['POST', /^\/api\/ui\/learners\/[^/]+\/claude\/v1\/launch$/u],
   ['GET', /^\/api\/ui\/learners\/[^/]+\/(?:state|mastery)$/u],
+  // The stored card state of one deck goal, and the two routes "Kurse planen" saves a plan with.
+  ['GET', /^\/api\/ui\/learners\/[^/]+\/client-state\/[0-9a-f-]{36}$/u],
+  ['GET', /^\/api\/ui\/learners\/[^/]+\/planning-scope\?landscapeId=[0-9a-f-]{36}$/u],
+  ['POST', /^\/api\/ui\/learners\/[^/]+\/learning-plans\/activate$/u],
   ['DELETE', /^\/api\/ui\/learners\/[^/]+$/u],
   ['GET', /^\/version\.json$/u],
 ]
@@ -151,9 +164,9 @@ export class FirstPartyClient extends BackendClient {
   }
 
   /** Every judged state comes from the build the run started with. */
-  async snapshot(id) {
+  async snapshot(id, cardDecks) {
     await this.ready()
-    return super.snapshot(id)
+    return super.snapshot(id, cardDecks)
   }
 
   /**
@@ -199,11 +212,19 @@ export function validateObservation(kind, raw) {
     for (const key of ['connectorConnected', 'pluginListed']) if (![true, false, null].includes(raw.preflight[key])) problems.push(`preflight.${key} must be true, false or null.`)
     return problems
   }
-  if (typeof raw.assistantText !== 'string' || !raw.assistantText.trim()) problems.push('assistantText must be the visible answer of this turn.')
-  if (kind === 'new-chat' && !(isObject(raw.model) && typeof raw.model.label === 'string' && typeof raw.model.effort === 'string')) problems.push('model.label and model.effort must be the labels the page displays for this chat.')
-  for (const key of ['skillBlocks', 'hostRefusals', 'anomalies']) if (!isStringList(raw[key])) problems.push(`${key} must be a list of strings, empty when nothing was displayed.`)
-  if (raw.connectorLoads !== undefined && !isStringList(raw.connectorLoads)) problems.push('connectorLoads must be a list of the displayed loading rows.')
-  if (!Array.isArray(raw.permissionPrompts)) problems.push('permissionPrompts must be a list, empty when nothing was asked.')
+  if (kind === CARD_PRACTICE) {
+    const practice = raw.cardPractice
+    if (!isObject(practice) || typeof practice.displayed !== 'boolean' || !Number.isSafeInteger(practice.cardsRated) || practice.cardsRated < 0 || typeof practice.endText !== 'string') problems.push('cardPractice needs displayed (true or false), cardsRated (a count) and endText (text, empty when none).')
+    else if (!practice.displayed && practice.cardsRated !== 0) problems.push('cardPractice.cardsRated must be 0 when no card activity was displayed.')
+    for (const key of ['hostRefusals', 'anomalies']) if (!isStringList(raw[key])) problems.push(`${key} must be a list of strings, empty when nothing was displayed.`)
+    if (raw.permissionPrompts !== undefined && !Array.isArray(raw.permissionPrompts)) problems.push('permissionPrompts must be a list, empty when nothing was asked.')
+  } else {
+    if (typeof raw.assistantText !== 'string' || !raw.assistantText.trim()) problems.push('assistantText must be the visible answer of this turn.')
+    if (kind === 'new-chat' && !(isObject(raw.model) && typeof raw.model.label === 'string' && typeof raw.model.effort === 'string')) problems.push('model.label and model.effort must be the labels the page displays for this chat.')
+    for (const key of ['skillBlocks', 'hostRefusals', 'anomalies']) if (!isStringList(raw[key])) problems.push(`${key} must be a list of strings, empty when nothing was displayed.`)
+    if (raw.connectorLoads !== undefined && !isStringList(raw.connectorLoads)) problems.push('connectorLoads must be a list of the displayed loading rows.')
+    if (!Array.isArray(raw.permissionPrompts)) problems.push('permissionPrompts must be a list, empty when nothing was asked.')
+  }
   if (!Array.isArray(raw.toolCalls)) return [...problems, 'toolCalls must be a list, empty when no tool call was displayed.']
   raw.toolCalls.forEach((call, index) => {
     const label = `toolCalls[${index}]`
@@ -265,10 +286,20 @@ export function toolsFittingRequest(fields, inputs) {
 }
 
 /**
+ * Whether a displayed label carries a tool's title. The page builds the label from the title and
+ * may replace its first word ("Fetched skillpilot coach context" for "Get SkillPilot Coach
+ * Context", "Used skillpilot: Set Mastery" for "Set Mastery"), so the words after the first decide.
+ */
+export function labelCarriesTitle(label, title) {
+  const rest = typeof title === 'string' ? squash(title.trim().split(/\s+/u).slice(1).join(' ')) : ''
+  return rest.length >= 6 && typeof label === 'string' && squash(label).includes(rest)
+}
+
+/**
  * Which tool a displayed call is. The displayed name decides. Where the page shows none, the
  * request decides if exactly one tool fits it, and among several fitting tools the one whose
- * result marker the displayed response carries. Otherwise the call stays undecided and
- * `candidates` names the tools that fit.
+ * result marker the displayed response carries, else the one whose title the displayed label
+ * carries. Otherwise the call stays undecided and `candidates` names the tools that fit.
  */
 export function identifyToolCall(call, { catalog, inputs }) {
   const request = isObject(call.request) ? technicalRequest(call.request, inputs) : { fields: {}, unknown: [] }
@@ -279,24 +310,29 @@ export function identifyToolCall(call, { catalog, inputs }) {
   const displayed = new Set([...(isStringList(call.responseTopLevel) ? call.responseTopLevel : []), ...Object.keys(isObject(call.responseFields) ? call.responseFields : {})].map(squash))
   const marked = candidates.filter(name => inputs[name].resultMarker && displayed.has(squash(inputs[name].resultMarker)))
   if (marked.length === 1) return { name: marked[0], identifiedBy: 'request-and-result-fields', candidates: marked, request }
+  const labelled = candidates.filter(name => labelCarriesTitle(call.label, inputs[name].title))
+  if (labelled.length === 1) return { name: labelled[0], identifiedBy: 'request-and-label', candidates: labelled, request }
   return { name: null, identifiedBy: null, candidates, request }
 }
 
 /** Turns one observed chat turn into the event model the checks read. */
-export function observationEvents(observation, turnId, { catalog, inputs, candidate }) {
+export function observationEvents(observation, turnId, { catalog, inputs, candidate, component = false, componentInputs = {} }) {
   const events = []
   // The page gives no order between a skill block and the tool blocks that this program could
   // rely on: a skill block counts as loaded at the start of the turn it appears in.
   // A block that spells out another plugin's name loaded that plugin's skill, not the candidate's:
   // the earlier plugin skillpilot-coach-v1 beside a working connector is no evidence for this one.
   const ownIds = new Set(candidate.skillId.split(':'))
-  for (const label of observation.skillBlocks) {
+  for (const label of observation.skillBlocks ?? []) {
     if (!namesSkillPilot(label)) continue
     const other = namedCoachIds(label).find(id => !ownIds.has(id))
     events.push({ type: 'tool', turnId, source: 'host', name: 'Skill', label: label.slice(0, 200), input: { skill: other ? `${other}:${other}` : candidate.skillId }, completed: true, evidence: 'page' })
   }
-  for (const call of observation.toolCalls) {
-    const identity = identifyToolCall(call, { catalog, inputs })
+  for (const call of observation.toolCalls ?? []) {
+    // A call displayed while the cards are rated is read as a call of the component first: its
+    // tool takes fields that no tool of the model has.
+    const ownTool = component ? identifyToolCall(call, { catalog: [], inputs: componentInputs }) : null
+    const identity = ownTool?.name ? ownTool : identifyToolCall(call, { catalog, inputs })
     const own = identity.name !== null || namesSkillPilot(`${call.connector ?? ''} ${call.label} ${call.name ?? ''}`)
     const preview = typeof call.responsePreview === 'string' ? call.responsePreview : ''
     const result = isObject(call.responseFields) ? Object.fromEntries(Object.entries(technicalNames(call.responseFields, RESULT_FIELDS).fields).filter(([key]) => RESULT_FIELDS.includes(key))) : {}
@@ -306,13 +342,15 @@ export function observationEvents(observation, turnId, { catalog, inputs, candid
     if (errorCode && !result.errorCode) result.errorCode = errorCode
     if ((/"status"\s*:\s*"ERROR"/u.test(preview) || /^\s*Status:\s*"?ERROR\b/imu.test(preview)) && !result.status) result.status = 'ERROR'
     events.push({
-      type: 'tool', turnId, source: own ? 'skillpilot' : 'foreign', name: identity.name ?? (own ? `unidentified:${call.label.slice(0, 80)}` : call.label.slice(0, 80)), label: call.label.slice(0, 200),
+      type: 'tool', turnId, ...(component ? { component: true } : {}), source: own ? 'skillpilot' : 'foreign', name: identity.name ?? (own ? `unidentified:${call.label.slice(0, 80)}` : call.label.slice(0, 80)), label: call.label.slice(0, 200),
       ...(own ? { identifiedBy: identity.identifiedBy, candidates: identity.candidates, unknownRequestFields: identity.request.unknown } : {}),
       input: own ? identity.request.fields : (isObject(call.request) ? call.request : {}), inputObserved: isObject(call.request), completed: isObject(call.responseFields) || preview.length > 0,
       isError: call.isError === true, result, resultPreview: preview.slice(0, 1200), resultTruncated: call.responseTruncated === true, evidence: 'page',
     })
   }
-  events.push({ type: 'assistant', turnId, text: observation.assistantText })
+  // While the cards are rated nothing is typed and the coach writes nothing.
+  if (component) events.push({ type: 'component', turnId, name: CARD_PRACTICE, displayed: observation.cardPractice.displayed, cardsRated: observation.cardPractice.cardsRated, endText: observation.cardPractice.endText.slice(0, 300), ratedBy: 'browser-agent' })
+  else events.push({ type: 'assistant', turnId, text: observation.assistantText })
   return events
 }
 
@@ -355,7 +393,7 @@ async function startCase(scenario, state, deps) {
     assert.ok(typeof launch?.learningSessionId === 'string' && launch.prompt?.includes(launch.learningSessionId), 'Launch returned no prepared start message')
     entry.session = { kind: 'launch', id: launch.learningSessionId }
     entry.preparedPrompt = launch.prompt
-    entry.snapshots.push(await deps.backend.snapshot(entry.learnerId))
+    entry.snapshots.push(await deps.backend.snapshot(entry.learnerId, scenario.cardDecks))
   } else if (scenario.session === 'fabricated') {
     // Never issued by the backend: the shape of a session id, but unknown to it.
     entry.session = { kind: 'fabricated', id: `spc_${randomBytes(32).toString('base64url')}` }
@@ -389,8 +427,15 @@ async function nextMessage(state, scenario, deps) {
       const turn = scenario.turns[entry.turnIndex]
       const nextTurn = () => { entry.turnIndex += 1; entry.round = 0 }
       if (entry.round === 0) {
-        const problem = preconditionProblem(turn.precondition, { snapshots: entry.snapshots })
+        const problem = preconditionProblem(turn.precondition, { snapshots: entry.snapshots, events: entry.events })
         assert.ok(!problem, `Precondition of turn ${turn.id} not met (${problem}); the learner profile no longer leads to the state this scenario tests`)
+      }
+      if (turn.kind === CARD_PRACTICE) {
+        if (entry.round > 0) { nextTurn(); continue }
+        // The agent rates in the component of the last answer: the coach must have opened it there.
+        assert.ok(cardPracticeOpening(scenario, turn.id, entry.events), `Turn ${turn.id}: the coach opened no card practice in the turn before`)
+        entry.round += 1
+        return { caseId: entry.id, turnId: turn.id, cardPractice: { rating: turn.rating, maxCards: turn.maxCards }, first: false }
       }
       let message
       if (turn.kind === 'simulated') {
@@ -420,9 +465,10 @@ async function nextMessage(state, scenario, deps) {
 function issue(state, kind, detail, deps) {
   state.counter += 1
   const action = { n: state.counter, action: kind, observationFile: `obs-${state.counter}.json` }
-  if (kind !== 'send') action.url = deps.config.chatUrl
+  if (kind === 'preflight' || kind === 'new-chat') action.url = deps.config.chatUrl
   if (kind === 'new-chat') action.model = { name: deps.config.coach.modelLabel, effort: deps.config.coach.effortLabel }
-  if (kind !== 'preflight') Object.assign(action, { chat: state.index + 1, message: detail.message, answerTimeoutMinutes: deps.config.answerTimeoutMinutes, toolNames: deps.toolCatalog })
+  if (kind === CARD_PRACTICE) Object.assign(action, { chat: state.index + 1, ...detail.cardPractice, answerTimeoutMinutes: deps.config.answerTimeoutMinutes, toolNames: [...APP_ONLY_TOOLS] })
+  else if (kind !== 'preflight') Object.assign(action, { chat: state.index + 1, message: detail.message, answerTimeoutMinutes: deps.config.answerTimeoutMinutes, toolNames: deps.toolCatalog })
   if (detail?.note) action.note = detail.note
   state.pending = { kind, caseId: detail?.caseId ?? null, turnId: detail?.turnId ?? null, action }
   return action
@@ -445,19 +491,23 @@ async function applyObservation(state, observation, deps) {
     stop(observation.blocked)
     return
   }
-  const events = [{ type: 'user', turnId, text: action.message }, ...observationEvents(observation, turnId, { catalog: deps.toolCatalog, inputs: deps.toolInputs, candidate: deps.candidate })]
+  const component = kind === CARD_PRACTICE
+  const observed = observationEvents(observation, turnId, { catalog: deps.toolCatalog, inputs: deps.toolInputs, candidate: deps.candidate, component, componentInputs: deps.componentToolInputs })
+  const events = component ? observed : [{ type: 'user', turnId, text: action.message }, ...observed]
   // Read the backend before anything is recorded: a failed read leaves the step repeatable. A
   // scenario without a learner is judged only while production still serves the run's build.
-  const snapshot = entry.learnerId ? await deps.backend.snapshot(entry.learnerId) : null
+  const snapshot = entry.learnerId ? await deps.backend.snapshot(entry.learnerId, deps.suite.scenarios.find(scenario => scenario.id === caseId)?.cardDecks) : null
   if (!entry.learnerId) await deps.backend.ready?.()
+  // What the backend stored while the cards were rated: the state before this step and after it.
+  if (component) Object.assign(observed.at(-1), { rating: action.rating, storedRatings: ratingsStoredBetween(entry.snapshots.at(-1), snapshot) })
   entry.events.push(...events)
   if (snapshot) entry.snapshots.push(snapshot)
   if (kind === 'new-chat') entry.model = { label: observation.model.label.slice(0, 80), effort: observation.model.effort.slice(0, 80) }
-  entry.skillBlocks.push(...observation.skillBlocks.map(label => label.slice(0, 200)))
+  entry.skillBlocks.push(...(observation.skillBlocks ?? []).map(label => label.slice(0, 200)))
   ;(entry.connectorLoads ??= []).push(...(observation.connectorLoads ?? []).map(label => label.slice(0, 200)))
   entry.hostRefusals.push(...observation.hostRefusals.map(text => text.slice(0, 400)))
   entry.anomalies.push(...observation.anomalies.map(text => text.slice(0, 400)))
-  entry.permissionPrompts.push(...observation.permissionPrompts.map(prompt => ({ label: String(prompt?.label ?? '').slice(0, 200), choice: String(prompt?.choice ?? '').slice(0, 80) })))
+  entry.permissionPrompts.push(...(observation.permissionPrompts ?? []).map(prompt => ({ label: String(prompt?.label ?? '').slice(0, 200), choice: String(prompt?.choice ?? '').slice(0, 80) })))
 }
 
 /**
@@ -486,7 +536,7 @@ async function advanceRun(state, observation, deps) {
     const id = state.scenarioIds[state.index]
     if (id === undefined) { state.status = 'finished'; break }
     const next = await nextMessage(state, deps.suite.scenarios.find(scenario => scenario.id === id), deps)
-    if (next) return issue(state, next.first ? 'new-chat' : 'send', next, deps)
+    if (next) return issue(state, next.cardPractice ? CARD_PRACTICE : next.first ? 'new-chat' : 'send', next, deps)
     state.index += 1
   }
   return { n: state.counter + 1, action: 'done' }
@@ -494,10 +544,11 @@ async function advanceRun(state, observation, deps) {
 
 /** How the connector calls of a scenario were told apart: the page does not name every tool. */
 function toolIdentification(events) {
-  const calls = events.filter(event => event.type === 'tool' && event.source === 'skillpilot')
+  // The calls of the coach; a call the card component made is judged by its own check.
+  const calls = events.filter(event => event.type === 'tool' && event.source === 'skillpilot' && event.component !== true)
   const count = how => calls.filter(event => event.identifiedBy === how).length
   return {
-    byDisplayedName: count('displayed-name'), byRequestFields: count('request-fields'), byRequestAndResultFields: count('request-and-result-fields'),
+    byDisplayedName: count('displayed-name'), byRequestFields: count('request-fields'), byRequestAndResultFields: count('request-and-result-fields'), byRequestAndLabel: count('request-and-label'),
     notDecided: calls.filter(event => !event.identifiedBy).map(event => ({ label: event.label, fits: event.candidates ?? [] })),
   }
 }
@@ -536,7 +587,7 @@ export async function finalize(state, deps) {
   return sanitizeReport({
     schemaVersion: 1, layer: LAYER, host: WEB_HOST, toolEvidence: 'as displayed by the page and reported by the browser agent',
     startedAt: state.startedAt, finishedAt: state.finishedAt, bindings: state.bindings, preflight: state.preflight, selection: state.selection,
-    cases, ...summary, status, ...(state.error ? { error: state.error } : {}), cleanupProblems: state.cleanupProblems, learnersLeft: state.learners.length,
+    cases, ...summary, status, toolCoverage: toolCoverage(cases, deps.toolCatalog), ...(state.error ? { error: state.error } : {}), cleanupProblems: state.cleanupProblems, learnersLeft: state.learners.length,
   }, secrets)
 }
 
@@ -548,8 +599,8 @@ export function checkedWebSources(repositoryRoot = root) {
   const problems = validateSuite(suite)
   assert.deepEqual(problems, [], `Scenario suite is invalid: ${problems.join(' ')}`)
   const driver = readFileSync(resolve(repositoryRoot, DRIVER), 'utf8')
-  for (const term of ['step.cmd', 'observationFile', 'preflight', 'new-chat', 'blocked', 'toolCalls', 'responseFields', 'responseTopLevel', 'connectorLoads', 'responseTruncated', '`note`', '10 minutes']) assert.ok(driver.includes(term), `The agent instructions no longer describe ${term}`)
-  return { config, suite, candidate: readCandidate(repositoryRoot), toolCatalog: readToolCatalog(repositoryRoot), toolInputs: readToolInputs(repositoryRoot), harnessSha256: Object.fromEntries(HARNESS.map(path => [path, sha(readFileSync(resolve(repositoryRoot, path)))])) }
+  for (const term of ['step.cmd', 'observationFile', 'preflight', 'new-chat', CARD_PRACTICE, 'cardPractice', 'blocked', 'toolCalls', 'responseFields', 'responseTopLevel', 'connectorLoads', 'responseTruncated', '`note`', '10 minutes']) assert.ok(driver.includes(term), `The agent instructions no longer describe ${term}`)
+  return { config, suite, candidate: readCandidate(repositoryRoot), toolCatalog: readToolCatalog(repositoryRoot), toolInputs: readToolInputs(repositoryRoot), componentToolInputs: readComponentToolInputs(repositoryRoot), harnessSha256: Object.fromEntries(HARNESS.map(path => [path, sha(readFileSync(resolve(repositoryRoot, path)))])) }
 }
 
 const runDirectory = runId => { assert.match(String(runId), /^[\w.-]{8,40}$/u, USAGE); return resolve(root, RUNS_DIR, runId) }
@@ -571,7 +622,8 @@ function dependencies(state, sources) {
   return { ...sources, backend, say, save: () => saveState(state) }
 }
 
-const summaryLine = (report, runId) => `Claude coach web test: ${report.status}; ${report.passed} of ${report.total} scenarios passed;${report.error ? ` ${report.error};` : ''} report: ${relative(root, join(runDirectory(runId), 'report.json'))}`
+const coverageLine = coverage => { const names = Object.keys(coverage.exercised); return `${names.length - coverage.missing.length - coverage.undecidedOnly.length} of ${names.length} connector tools called and identified, ${coverage.componentOnly[APP_ONLY_TOOLS[0]].storedCardRatings} card rating(s) stored` }
+export const summaryLine = (report, runId) => `Claude coach web test: ${report.status}; ${report.passed} of ${report.total} scenarios passed; ${coverageLine(report.toolCoverage)};${report.error ? ` ${report.error};` : ''} report: ${relative(root, join(runDirectory(runId), 'report.json'))}`
 
 async function finishRun(state, sources) {
   const report = await finalize(state, dependencies(state, sources))

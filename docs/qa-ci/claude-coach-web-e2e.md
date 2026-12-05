@@ -8,6 +8,12 @@ web interface, in which the coach uses the backend on its own. This is that
 test. Both Claude release dossiers carry it as the required gate
 `automated-coach-web-ui-e2e`.
 
+**Status on 5 December 2026: the suite has nine scenarios. The three added
+that day, `direct-exam`, `unit-choice-cards-recall` and
+`plan-subject-switch`, have not run through claude.ai yet; that run, with a
+person at the Windows computer, is outstanding. The last complete run is the
+one of 4 December 2026 with the six scenarios of that time.**
+
 **Status on 4 December 2026: the first complete run after the cutover,
 `2026-12-04T19-22-53.418Z`, passed all six scenarios with SkillPilot Coach
 1.2.0 (`skillpilot-coach`) at `mcp-claude.skillpilot.com`. The Product Owner
@@ -177,6 +183,16 @@ server and that people who install a connector from a directory listing do
 not see it. And claude.ai changed the titles of the chats by itself. Neither
 affects a check.
 
+On 5 December 2026 the Product Owner decided that the record for all tools
+and both MCP Apps on hosted Claude comes from this test. The run of 4 December
+exercised three tools and one MCP App. The suite therefore got three
+scenarios: an exam through the assessment shortcut (`direct-exam`), the choice
+of area and goal with card practice in the card component and Verified Recall
+(`unit-choice-cards-recall`), and two followed learning plans with a change of
+subject (`plan-subject-switch`). Besides its status, a run is evidence for
+that record only when its report states `toolCoverage.complete` (see
+[Report](#report)).
+
 ## How it works
 
 Three parties take part, and each does one thing:
@@ -187,14 +203,16 @@ Three parties take part, and each does one thing:
   The coach calls the public connector by itself.
 - **The browser agent** is Claude Code on Windows with Claude in Chrome,
   running Claude Opus 5.5 at effort `xhigh`. It is the hands and eyes of the
-  test: it types the message it is handed and reports what the page shows. It
-  never decides what the learner says and never judges the coach. Its
+  test: it types the message it is handed, presses the rating buttons of the
+  card component when an action asks for it, and reports what the page shows.
+  It never decides what the learner says and never judges the coach. Its
   instructions are `ai/claude/plugin-e2e/web-driver.md`.
 - **The test program** is `scripts/claude_coach_web_e2e.mjs`. It creates the
   synthetic learner through the first-party routes of the web app, obtains the
   learning session from the route behind "Lernen starten", decides every
   learner message, reads the learner's state from the backend after every
-  coach turn, gives the verdict and deletes the learner.
+  coach turn and every card practice, gives the verdict and deletes the
+  learner.
 
 The agent and the program exchange one step at a time. The agent runs
 `step.cmd`, reads the action file it names, acts in the browser, writes an
@@ -210,6 +228,17 @@ the response (`responseTruncated`), and the tool `name` only when the page
 displays it. The agent never derives a tool name; the program does. The agent
 never uses an entry of Claude Code's `/chrome` menu and never installs or
 reconnects the browser extension.
+
+A `card-practice` action types nothing into the chat. The coach's last answer
+shows the card component that `start_skillpilot_memory_practice` opened; the
+agent shows the answer of each card and presses the rating the action names
+(`known` or `not_known`), for at most `maxCards` cards, as described in the
+section `card-practice` of the agent instructions. Its observation holds
+`cardPractice` (whether the component was displayed, how many cards it rated
+and the text the component showed at the end) and the tool calls the page
+displays for the ratings, never the question or the answer of a card. The
+action is handed out only when the coach opened the card practice in the turn
+directly before it; otherwise the scenario ends as an error that says so.
 
 No script accesses claude.ai. Anthropic's consumer terms allow access "through
 automated or non-human means, whether through a bot, script, or otherwise"
@@ -233,7 +262,24 @@ Instead of the checks on the headless host, this run checks that:
   them;
 - claude.ai refused no tool call;
 - the request and the response of every SkillPilot tool call were read from
-  the page.
+  the page;
+- in a scenario with a card practice, the card component was displayed in
+  every card practice (`card-component-displayed`).
+
+In a card practice the agent rates the cards in the component
+(`ratedBy: 'browser-agent'` in the report). The calls the component makes are
+no calls of the coach: the checks on the coach's tool use, the preconditions
+and stop conditions of the turns, `toolIdentification` and the tool coverage
+leave them out. `component-tools-app-only` fails when a call displayed during
+the card practice was decided to be a tool of the model; a call that could
+not be decided fails nothing, and the check's detail says how many displayed
+calls were decided to be the component's own tool,
+`review_skillpilot_memory_practice_card`. The checks `card-practice-rated`,
+`backend-cards-reviewed` and `backend-recall-passed` are the same as in the
+pre-check: the program reads the stored card state directly before and
+directly after the card practice, and only what grew in between counts as a
+rating of the component (`storedRatings` of the event). A passed card check
+also stores a repetition of its card and must not count as one.
 
 Tool calls of other connectors of the account are listed in the report and
 not judged.
@@ -263,20 +309,36 @@ On 27 November 2026 claude.ai, with its interface in German, displayed:
   the "+" menu of the input field under "Plugins". No permission prompt
   appeared.
 
-How claude.ai displays a call that writes, for example
-`set_skillpilot_mastery`, has not been seen yet.
+In the first complete run of the same day claude.ai displayed each save of
+`set_skillpilot_mastery` as "skillpilot: Set Mastery verwendet": without the
+tool name, but with the tool's title.
+
+On 4 December 2026, in run `2026-12-04T19-22-53.418Z`, the labels were English:
+"Loaded skill skillpilot-coach (skillpilot-coach)", the read call as "Fetched
+skillpilot coach context", each save as "Used skillpilot: Set Mastery", and
+the image call again with its name. The read call's label carried the tool's
+title that day and not on 27 November, so the program does not rely on it.
+The displayed response of the read call began both times with "State
+version", "Language" and "Level completion" and was shortened after that.
+
+How claude.ai displays the card component and the calls it makes has not been
+seen in a run of this test yet.
 
 ### How calls are told apart
 
-`ai/claude/plugin-e2e/tool-inputs.json` records the required and optional
-input field names of the 15 connector tools a model can call, and a
-`resultMarker` for three of them: a top-level field of every successful result
-of that tool which no other tool with the same inputs returns. The program
-checks that the file names the same tools as the plugin contract. The
-headless pre-check compares the field names with `tools/list` of the candidate
-backend: `backend start` prints the comparison, and `run` fails on a
-difference. A unit test finds each result marker in the source of the
-backend adapter.
+`ai/claude/plugin-e2e/tool-inputs.json` records the `title` and the required
+and optional input field names of the 15 connector tools a model can call, and
+a `resultMarker` for five of them: a top-level field of the successful results
+of that tool which no other tool with the same inputs returns without its own
+marker. Under `componentTools` it records the same for the one tool only a
+component may call. The program checks that the file names the same tools as
+the plugin contract and the component-only tool, and gives each a title of at
+least two words. The headless pre-check compares the titles and the field
+names of both lists with `tools/list` of the candidate backend (the title from
+the tool's annotations, otherwise its own title): `backend start` prints the
+comparison, and `run` fails on a difference. A unit test finds each title,
+next to the constant of the tool's name, and each result marker in the source
+of the backend connector.
 
 The program maps a reworded field name back by ignoring case and every
 character that is not a letter or a digit. It decides which tool a displayed
@@ -286,7 +348,14 @@ call is as follows:
 2. Without one, the request decides if the inputs of exactly one tool fit it.
 3. Among several fitting tools, the one whose result marker the displayed
    response carries.
-4. Otherwise the call is not decided and counts as each tool it fits. A check
+4. Otherwise, among the fitting tools, the one whose title the displayed
+   label carries (`identifiedBy: 'request-and-label'`). The page builds the
+   label from the title and may replace its first word, so the words after
+   the first decide; they are compared the same way as field names and must
+   be contained in the label. A remainder shorter than six letters and digits
+   decides nothing, and neither does a label that carries the titles of
+   several fitting tools.
+5. Otherwise the call is not decided and counts as each tool it fits. A check
    that rests on such a call says so in its detail. `tools-forbidden` is
    strict: a call that may be a forbidden tool counts as one.
 
@@ -294,12 +363,27 @@ Tools with the same inputs:
 
 - `get_skillpilot_coach_context`, `get_skillpilot_navigation_options` and
   `start_skillpilot_verified_recall`, all reading. The markers
-  `navigationOptions` and `batchCapability` identify the latter two, so a
-  coach-context call stays not decided.
+  `navigationOptions` and `batchCapability` identify the latter two, and
+  `levelCompletion` the coach context of a learner with a Personal
+  Curriculum. The navigation options also return `levelCompletion` while a
+  completion route is active, beside `navigationOptions`: a response that
+  displays both markers decides nothing. Where the display ends before a
+  marker, a label that carries "SkillPilot Coach Context" still decides;
+  "Aus skillpilot abgerufen" carries no title.
 - `set_skillpilot_active_goal` and `set_skillpilot_mastery`, both writing. A
-  saved result carries `savedGoalId`.
+  saved result carries `savedGoalId`, an activated goal `activatedGoalId`;
+  otherwise the titles "Set Active Goal" and "Set Mastery" in the label
+  decide.
 - `render_skillpilot_goal_visualization` and
-  `start_skillpilot_memory_practice`, both displayed with their names.
+  `start_skillpilot_memory_practice`, both displayed with their names; their
+  titles "Display the learning-goal image" and "Learn with flashcards" differ
+  as well.
+
+A call the page displays during a card practice is read as a call of the
+component first: by the displayed name, or by a request that fits the inputs
+recorded under `componentTools`, which no tool of the model takes. If neither
+decides, it is read like a call of the coach, and a call that fits nothing
+stays not decided.
 
 ## What reaches production
 
@@ -308,11 +392,23 @@ claude.ai reaches only the public connector, so the run uses production
 allowed synthetic learners there on 27 November 2026. The program:
 
 - calls only these first-party routes: create a learner, set its curriculum,
-  read and answer the Personal Curriculum setup, start a Claude learning
-  session, read state and results, delete a learner, and read the build that
-  production serves (`/version.json`);
+  read and answer the Personal Curriculum setup, read the planning scope of
+  one subject, activate learning plans, start a Claude learning session, read
+  state and results, read the stored card state of one deck goal, delete a
+  learner, and read the build that production serves (`/version.json`); a
+  planning scope or a card state is read only for an ID of UUID form;
 - creates one learner for each scenario that starts a learning session, with
-  the Hessian upper-stage Physics profile of the suite;
+  the learner profile the scenario names: Hessian upper-stage Physics, the
+  same with Mathematics and two learning plans, or the Linear Algebra course,
+  whose Personal Curriculum needs no choice;
+- for a profile with learning plans, reads the planning scope of each subject
+  and activates one plan per subject over the subject's first open goals, as
+  the course planning of the web app saves plans, and checks that the backend
+  follows them;
+- reads the stored card state of the deck goals a scenario names; the card
+  ratings and card checks themselves reach production through the connector,
+  from the card component and the coach in claude.ai, never from the
+  program;
 - records each learner in the run's state on disk as soon as the backend has
   created it, before the learner's setup goes on;
 - deletes every learner it created, at the end of its scenario or when the run
@@ -416,11 +512,38 @@ program, suite, configuration and agent instructions, both Claude Code
 versions, the configured models and efforts, the origin). Per scenario it also
 holds `connectorLoads`, the displayed loading rows, and `toolIdentification`:
 how many connector calls were identified by their displayed name
-(`byDisplayedName`), by their request fields (`byRequestFields`) and by request
-and result fields (`byRequestAndResultFields`), and in `notDecided` each call
-that was not decided, with its label and the tools it fits. The verdict of a
-scenario (`deterministic`) lists in `notes` the preferred wording a scenario
-names in `assistantShouldMatch` that no answer used; a note never fails it.
+(`byDisplayedName`), by their request fields (`byRequestFields`), by request
+and result fields (`byRequestAndResultFields`) and by request and label
+(`byRequestAndLabel`), and in `notDecided` each call that was not decided,
+with its label and the tools it fits. A card practice appears among the
+events as `type: 'component'` with `displayed`, `cardsRated`, `endText`,
+`rating`, `storedRatings` and `ratedBy: 'browser-agent'`; the calls displayed
+for it carry `component: true` and are not counted in `toolIdentification`. A scenario that names `cardDecks` holds in each backend
+snapshot `cards: { reviewed, recallPassed }`, read from the stored card state
+of those deck goals. The verdict of a scenario (`deterministic`) lists in
+`notes` the preferred wording a scenario names in `assistantShouldMatch` that
+no answer used; a note never fails it.
+
+`toolCoverage` sums up the whole run, over all its scenarios:
+
+- `exercised`: for each of the 15 connector tools a model can call, the number
+  of successful calls of the coach that were decided to be that tool;
+- `missing`: the tools that no successful call may be;
+- `undecidedOnly`: the tools that only calls which were not decided may be;
+- `componentOnly`: for `review_skillpilot_memory_practice_card`,
+  `storedCardRatings`, the number by which the cards of a scenario's deck
+  goals that the backend stores as repeated at least once grew over each card
+  practice, from the state read directly before it to the state read directly
+  after it, summed over the run. Only the rating `known` stores a first
+  repetition, so a scenario that expects stored ratings rates `known`;
+- `complete`: every tool has at least one decided successful call, and
+  `storedCardRatings` is at least one.
+
+The summary line, which `finish` and the end of `run` print and the `done`
+action hands to the agent, names the coverage as the number of connector
+tools called and identified and the number of stored card ratings. A run is
+evidence for the record of all tools and both MCP Apps on hosted Claude only
+when `toolCoverage.complete` is true.
 
 A run with `--scenario` ends with `passed_partial_selection` at best. A
 blocked browser, an agent that ends early, a changed test source, a
@@ -448,9 +571,11 @@ unreplaced values until the run is finished and belongs to nobody else.
   repository's candidate for comparison only.
 - The account's own settings (preferences, memory, other connectors) are part
   of the host.
-- The run does not cover the mobile apps, the OAuth connection of a new
-  account, or the display of the two MCP Apps. Real-client acceptance stays a
-  separate gate.
+- The run does not cover the mobile apps or the OAuth connection of a new
+  account. Of the two MCP Apps it checks that the card component was
+  displayed and that the agent could rate cards in it, and it reads the stored
+  card state; it does not judge how either app looks, and it sees the goal
+  image only as a tool call. Real-client acceptance stays a separate gate.
 - A green run means that every scenario passed once. It does not show that
   arbitrary dialogues work.
 
@@ -458,5 +583,7 @@ unreplaced values until the run is finished and belongs to nobody else.
 
 Scenario texts, personas and expectations are shared with the pre-check; a
 change applies to both. The agent instructions may describe how to operate and
-read the page, never what the coach should do. When a check changes, run the
-negative controls of both test files.
+read the page, never what the coach should do; `check` fails when they no
+longer describe, among others, the actions `new-chat` and `card-practice` and
+the observation field `cardPractice`. When a check changes, run the negative
+controls of both test files.

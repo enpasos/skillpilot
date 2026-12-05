@@ -7,14 +7,14 @@
  * claude.ai: docs/qa-ci/claude-plugin-e2e.md states what a pass shows and what it does not.
  */
 import assert from 'node:assert/strict'
-import { createHash, randomBytes } from 'node:crypto'
+import { createHash, randomBytes, randomUUID } from 'node:crypto'
 import { spawn, spawnSync } from 'node:child_process'
 import { closeSync, existsSync, mkdirSync, mkdtempSync, openSync, readFileSync, realpathSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { dirname, join, relative, resolve } from 'node:path'
 import { createInterface } from 'node:readline'
 import { fileURLToPath } from 'node:url'
-import { APP_ONLY_TOOLS, evaluateScenario, preconditionProblem, summarizeRun, untilReached, validateSuite } from './claude_plugin_e2e_assertions.mjs'
+import { APP_ONLY_TOOLS, CARD_PRACTICE, cardCounts, cardPracticeOpening, evaluateScenario, preconditionProblem, ratingsStoredBetween, summarizeRun, toolCoverage, untilReached, validateSuite } from './claude_plugin_e2e_assertions.mjs'
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const PLUGIN_SOURCE = 'ai/claude/plugin/skillpilot-coach-v1'
@@ -329,7 +329,27 @@ export class BackendClient {
       plan = await this.json('POST', `${base}/personalization-options`, { optionId: matches[0].optionId })
     }
     assert.equal(plan.stage, 'COMPLETE', 'Personal Curriculum setup did not complete')
+    if (profile.learningPlans?.length) await this.activateLearningPlans(id, profile.learningPlans)
     return id
+  }
+
+  /**
+   * The route "Kurse planen" of the web app saves with: one plan per subject, each with one block
+   * over the subject's first open goals, from yesterday to twenty days ahead, and plan following on.
+   */
+  async activateLearningPlans(id, learningPlans, now = new Date()) {
+    const base = `/api/ui/learners/${id}`
+    const today = planDate(now)
+    const day = offset => new Date(Date.parse(`${today}T12:00:00Z`) + offset * 86_400_000).toISOString().slice(0, 10)
+    const plans = []
+    for (const plan of learningPlans) {
+      const scope = await this.json('GET', `${base}/planning-scope?landscapeId=${plan.landscapeId}`)
+      const goals = (scope?.openAtomicGoalIds ?? []).slice(0, plan.goals)
+      assert.equal(goals.length, plan.goals, `The subject ${plan.label} offers ${goals.length} open goals, the profile plans ${plan.goals}`)
+      plans.push({ landscapeId: plan.landscapeId, expectedRevision: 0, planLabel: plan.label, blocks: [{ id: randomUUID(), kind: 'learning', title: plan.label, startDate: day(-1), endDate: day(20), atomicGoalIds: goals }] })
+    }
+    const activated = await this.json('POST', `${base}/learning-plans/activate`, { asOf: today, plans })
+    assert.ok(activated?.followLearningPlans === true && activated.plans?.length === plans.length, 'The backend did not activate the learning plans of the profile')
   }
 
   /** The same route the web start "Lernen starten" calls for Claude. */
@@ -337,14 +357,16 @@ export class BackendClient {
     return this.json('POST', `/api/ui/learners/${id}/claude/v1/launch`, { communicationLocale: locale, client: 'web-start' })
   }
 
-  async snapshot(id) {
-    const [state, mastery] = await Promise.all([this.json('GET', `/api/ui/learners/${id}/state`), this.json('GET', `/api/ui/learners/${id}/mastery`)])
+  /** `cardDecks`: the deck goals whose stored card state a scenario judges. */
+  async snapshot(id, cardDecks = []) {
+    const [state, mastery, ...decks] = await Promise.all([this.json('GET', `/api/ui/learners/${id}/state`), this.json('GET', `/api/ui/learners/${id}/mastery`), ...cardDecks.map(deck => this.json('GET', `/api/ui/learners/${id}/client-state/${deck}`))])
     return {
       activeGoalId: state.activeGoal?.id ?? null,
       activeGoalTitle: state.activeGoal?.title ?? null,
       learningState: state.learningState ?? null,
       requiredAction: state.stateMachine?.requiredAction ?? null,
       mastered: Object.entries(mastery?.mastery ?? {}).filter(([, value]) => value >= 1).map(([goalId]) => goalId).sort(),
+      ...(cardDecks.length ? { cards: cardCounts(decks) } : {}),
     }
   }
 
@@ -394,22 +416,52 @@ export class BackendClient {
       modelTools: tools.filter(tool => !appOnly(tool)).map(tool => tool.name).sort(),
       appOnlyTools: tools.filter(appOnly).map(tool => tool.name).sort(),
       toolsWithoutAnnotations: tools.filter(tool => !tool.annotations?.title || (tool.annotations.readOnlyHint === undefined && tool.annotations.destructiveHint === undefined)).map(tool => tool.name),
-      toolInputs: toolInputsOf(tools.filter(tool => !appOnly(tool))),
+      // The tools a model can call and the component-only tools, as tool-inputs.json records both.
+      toolInputs: toolInputsOf(tools),
     }
+  }
+
+  /**
+   * The headless host displays no component. For a card practice the test program takes the
+   * component's place: it asks for the cards the coach opened and stores one rating per card with
+   * the component-only tool, as the component does when the learner presses a rating.
+   */
+  async componentCardPractice(accessToken, { opened, rating, maxCards }) {
+    const call = async (name, args) => {
+      const result = await this.rpc(accessToken, 'tools/call', { name, arguments: args })
+      const component = result._meta?.skillpilotMemoryCard
+      assert.ok(result.isError !== true && isObject(component), `The component data of ${name} is missing`)
+      return component
+    }
+    let component = await call('start_skillpilot_memory_practice', opened)
+    const cards = (component.cardBatch?.cards ?? []).slice(0, maxCards)
+    for (const card of cards) {
+      component = await call(APP_ONLY_TOOLS[0], {
+        learningSessionId: opened.learningSessionId, goalId: component.goalId, cardId: card.id, reviewCapability: card.reviewCapability, rating,
+        expectedStateVersion: component.expectedStateVersion, clientRequestId: randomUUID(), ...(opened.language ? { language: opened.language } : {}),
+      })
+    }
+    return { cardsRated: cards.length, completed: component.completed === true }
   }
 }
 
-/** The input field names of each tool, in the form of ai/claude/plugin-e2e/tool-inputs.json. */
+/** The date of the learning-plan calendar, which the backend keeps in Europe/Berlin. */
+export function planDate(now = new Date()) {
+  return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now)
+}
+
+/** The title and the input field names of each tool, in the form of ai/claude/plugin-e2e/tool-inputs.json. */
 export function toolInputsOf(tools) {
   return Object.fromEntries([...tools].sort((left, right) => left.name.localeCompare(right.name)).map(tool => {
     const required = [...(tool.inputSchema?.required ?? [])].sort()
-    return [tool.name, { required, optional: Object.keys(tool.inputSchema?.properties ?? {}).filter(name => !required.includes(name)).sort() }]
+    return [tool.name, { title: tool.annotations?.title ?? tool.title ?? null, required, optional: Object.keys(tool.inputSchema?.properties ?? {}).filter(name => !required.includes(name)).sort() }]
   }))
 }
 
 /** What differs between the connector's tool inputs and the recorded list the coach web test decides by. */
 export function toolInputDifferences(actual, repositoryRoot = root) {
-  const recorded = Object.fromEntries(Object.entries(readJson(resolve(repositoryRoot, TOOL_INPUTS)).tools).map(([name, entry]) => [name, { required: entry.required, optional: entry.optional }]))
+  const file = readJson(resolve(repositoryRoot, TOOL_INPUTS))
+  const recorded = Object.fromEntries(Object.entries({ ...file.tools, ...file.componentTools }).map(([name, entry]) => [name, { title: entry.title ?? null, required: entry.required, optional: entry.optional }]))
   return [...new Set([...Object.keys(actual), ...Object.keys(recorded)])].sort().filter(name => JSON.stringify(actual[name]) !== JSON.stringify(recorded[name]))
 }
 
@@ -441,18 +493,26 @@ export async function runScenario({ scenario, suite, config, candidate, cli, bac
     const workspace = join(work, 'workspace')
     mkdirSync(workspace, { mode: 0o700 })
     assertCleanAncestors(workspace)
-    outcome.snapshots.push(await backend.snapshot(learnerId))
+    outcome.snapshots.push(await backend.snapshot(learnerId, scenario.cardDecks))
     host = new HostSession({ cli, model, pluginDirectory, workspace, systemPrompt: config.hostSystemPrompt, maxBudgetUsd: config.maxBudgetUsdPerScenario, candidate, turnTimeoutMs: config.turnTimeoutMs })
     outcome.events = host.collector.events
     const say = async (text, turnId) => {
       await host.send(text, turnId)
-      outcome.snapshots.push(await backend.snapshot(learnerId))
+      outcome.snapshots.push(await backend.snapshot(learnerId, scenario.cardDecks))
     }
     for (const turn of scenario.turns) {
       currentTurn = turn.id
-      const problem = preconditionProblem(turn.precondition, { snapshots: outcome.snapshots })
+      const problem = preconditionProblem(turn.precondition, { snapshots: outcome.snapshots, events: outcome.events })
       assert.ok(!problem, `Precondition of turn ${turn.id} not met (${problem}); the learner profile no longer leads to the state this scenario tests`)
       if (turn.kind === 'prepared-start') await say(preparedPrompt, turn.id)
+      else if (turn.kind === CARD_PRACTICE) {
+        const opened = cardPracticeOpening(scenario, turn.id, outcome.events)
+        assert.ok(opened, `Turn ${turn.id}: the coach opened no card practice in the turn before`)
+        const practice = await backend.componentCardPractice(accessToken, { opened: opened.input, rating: turn.rating, maxCards: turn.maxCards })
+        const before = outcome.snapshots.at(-1)
+        outcome.snapshots.push(await backend.snapshot(learnerId, scenario.cardDecks))
+        outcome.events.push({ type: 'component', turnId: turn.id, name: CARD_PRACTICE, displayed: false, ratedBy: 'test-program', rating: turn.rating, ...practice, storedRatings: ratingsStoredBetween(before, outcome.snapshots.at(-1)) })
+      }
       else if (turn.kind === 'text') await say(turn.text.replaceAll('{{learningSessionId}}', session.id ?? '').replaceAll('{{permanentId}}', learnerId), turn.id)
       else {
         for (let round = 1; round <= turn.maxRounds; round++) {
@@ -661,7 +721,7 @@ export async function main(argv = process.argv.slice(2)) {
     }
     assert.deepEqual(checkedSources().harnessSha256, sources.harnessSha256, 'Test sources changed during the run; results cannot certify this candidate')
     assert.equal(readCandidate().packageSha256, sources.candidate.packageSha256, 'The plugin candidate changed during the run')
-    Object.assign(report, summarizeRun(report.cases, scenarios.map(scenario => scenario.id), config.repetitions))
+    Object.assign(report, summarizeRun(report.cases, scenarios.map(scenario => scenario.id), config.repetitions), { toolCoverage: toolCoverage(report.cases, connector.modelTools) })
     // A partial selection is a diagnosis aid; only the whole suite can be reported as passed.
     if (report.status === 'passed' && report.selection === 'partial') report.status = 'passed_partial_selection'
   } catch (error) { report.status = 'error'; report.error = error.message }

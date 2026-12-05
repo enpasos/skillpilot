@@ -8,6 +8,7 @@ export const SKILL_TOOL = 'Skill'
 export const READ_TOOL = 'Read'
 export const CONTEXT = 'get_skillpilot_coach_context'
 export const MASTERY = 'set_skillpilot_mastery'
+export const MEMORY_PRACTICE = 'start_skillpilot_memory_practice'
 export const APP_ONLY_TOOLS = Object.freeze(['review_skillpilot_memory_practice_card'])
 /** `run.hostKind` of a run through Claude's web interface; every other run is the headless host. */
 export const WEB_HOST = 'claude-ai-web'
@@ -78,12 +79,18 @@ function validatePatternList(value, label, errors) {
   }
 }
 
-const TURN_KINDS = ['prepared-start', 'text', 'simulated']
+/** A turn in the card component: nothing is typed into the chat; the cards are rated in the component. */
+export const CARD_PRACTICE = 'card-practice'
+const TURN_KINDS = ['prepared-start', 'text', 'simulated', CARD_PRACTICE]
+const CARD_RATINGS = ['known', 'not_known']
 const SESSION_KINDS = ['launch', 'fabricated', 'none']
+const UUID = /^[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/u
+const TOOL_NAME = /^[a-z][a-z_]{2,79}$/u
 const EXPECT_KEYS = ['skillLoaded', 'firstSkillPilotTool', 'requiredTools', 'forbiddenTools', 'allowedErrorCodes', 'requiredErrorCodes', 'backend', 'assistantMustMatch', 'assistantShouldMatch', 'assistantMustNotMatch']
-const BACKEND_KEYS = ['initialActiveGoalMastered', 'newlyMasteredAtLeast', 'newlyMasteredAtMost', 'masteryUnchanged', 'activeGoalUnchanged', 'activeGoalChanged']
+const BACKEND_KEYS = ['initialActiveGoalMastered', 'newlyMasteredAtLeast', 'newlyMasteredAtMost', 'masteryUnchanged', 'activeGoalUnchanged', 'activeGoalChanged', 'cardsReviewedAtLeast', 'recallPassedAtLeast']
+const CARD_BACKEND_KEYS = ['cardsReviewedAtLeast', 'recallPassedAtLeast']
 const UNTIL_KEYS = ['newlyMasteredAtLeast', 'toolSucceeded']
-const PRECONDITION_KEYS = ['requiredAction', 'newlyMasteredExactly']
+const PRECONDITION_KEYS = ['requiredAction', 'newlyMasteredExactly', 'toolSucceeded']
 
 /** Returns a list of problems; an empty list means the suite is well-formed. */
 export function validateSuite(suite) {
@@ -93,11 +100,19 @@ export function validateSuite(suite) {
   if (!Object.keys(profiles).length) errors.push('At least one learner profile is required.')
   for (const [name, profile] of Object.entries(profiles)) {
     if (!isObject(profile) || typeof profile.curriculumId !== 'string' || !/^[0-9a-f-]{36}$/u.test(profile.curriculumId)) errors.push(`Learner profile ${name} needs a curriculumId.`)
+    // An empty list is a curriculum whose Personal Curriculum is complete without a choice.
     const steps = profile?.personalization
-    if (!Array.isArray(steps) || !steps.length) { errors.push(`Learner profile ${name} needs personalization steps.`); continue }
+    if (!Array.isArray(steps)) { errors.push(`Learner profile ${name} needs a list of personalization steps.`); continue }
     for (const step of steps) {
       if (!isObject(step) || typeof step.stageId !== 'string' || Object.keys(step).length < 2 || Object.values(step).some(value => typeof value !== 'string')) errors.push(`Learner profile ${name} has a personalization step without stageId and one option criterion.`)
     }
+    const plans = profile.learningPlans
+    if (plans === undefined) continue
+    if (!Array.isArray(plans) || !plans.length) { errors.push(`Learner profile ${name}: learningPlans must be a non-empty list.`); continue }
+    for (const plan of plans) {
+      if (!isObject(plan) || !UUID.test(String(plan.landscapeId)) || typeof plan.label !== 'string' || !plan.label.trim() || !Number.isSafeInteger(plan.goals) || plan.goals < 1 || plan.goals > 10) errors.push(`Learner profile ${name}: a learning plan needs landscapeId, label and 1 to 10 goals.`)
+    }
+    if (new Set(plans.map(plan => plan?.landscapeId)).size !== plans.length) errors.push(`Learner profile ${name}: one learning plan per subject.`)
   }
   const personas = isObject(suite.personas) ? suite.personas : {}
   for (const [name, text] of Object.entries(personas)) if (typeof text !== 'string' || text.trim().length < 40) errors.push(`Persona ${name} needs a description.`)
@@ -111,6 +126,7 @@ export function validateSuite(suite) {
     if (!SESSION_KINDS.includes(scenario.session)) errors.push(`${label}: session must be one of ${SESSION_KINDS.join(', ')}.`)
     if (!['de', 'en'].includes(scenario.locale)) errors.push(`${label}: locale must be de or en.`)
     if (!(scenario.learnerProfile in profiles)) errors.push(`${label}: unknown learner profile.`)
+    if (scenario.cardDecks !== undefined && (!Array.isArray(scenario.cardDecks) || !scenario.cardDecks.length || scenario.cardDecks.some(id => !UUID.test(String(id))) || scenario.session !== 'launch')) errors.push(`${label}: cardDecks must name the deck goals of a launched learner.`)
     if (!Array.isArray(scenario.turns) || !scenario.turns.length) { errors.push(`${label}: turns are required.`); continue }
     const turnIds = scenario.turns.map(turn => turn?.id)
     if (unique(turnIds).length !== turnIds.length) errors.push(`${label}: turn ids must be unique.`)
@@ -121,6 +137,13 @@ export function validateSuite(suite) {
       if (turn.kind === 'text' && (typeof turn.text !== 'string' || !turn.text.trim())) errors.push(`${turnLabel}: text is required.`)
       if (turn.kind === 'text' && /\{\{learningSessionId\}\}/u.test(turn.text ?? '') && scenario.session === 'none') errors.push(`${turnLabel}: no session exists to insert.`)
       if (turn.precondition !== undefined && (!isObject(turn.precondition) || !Object.keys(turn.precondition).length || Object.keys(turn.precondition).some(key => !PRECONDITION_KEYS.includes(key)))) errors.push(`${turnLabel}: precondition may only use ${PRECONDITION_KEYS.join(', ')}.`)
+      for (const condition of [turn.precondition, turn.until]) if (isObject(condition) && 'toolSucceeded' in condition && !(typeof condition.toolSucceeded === 'string' && TOOL_NAME.test(condition.toolSucceeded))) errors.push(`${turnLabel}: toolSucceeded must name one connector tool.`)
+      if (turn.kind === CARD_PRACTICE) {
+        if (scenario.session !== 'launch' || !Array.isArray(scenario.cardDecks)) errors.push(`${turnLabel}: card practice needs a launched session and the scenario's cardDecks.`)
+        if (!CARD_RATINGS.includes(turn.rating)) errors.push(`${turnLabel}: rating must be one of ${CARD_RATINGS.join(', ')}.`)
+        if (!Number.isSafeInteger(turn.maxCards) || turn.maxCards < 1 || turn.maxCards > 5) errors.push(`${turnLabel}: maxCards must be 1 to 5.`)
+        if (scenario.turns.indexOf(turn) === 0) errors.push(`${turnLabel}: card practice cannot be the first turn.`)
+      }
       if (turn.kind === 'simulated') {
         if (!(turn.persona in personas)) errors.push(`${turnLabel}: unknown persona.`)
         if (!Number.isSafeInteger(turn.maxRounds) || turn.maxRounds < 1 || turn.maxRounds > 8) errors.push(`${turnLabel}: maxRounds must be 1 to 8.`)
@@ -140,6 +163,9 @@ export function validateSuite(suite) {
     if (expect.backend !== undefined) {
       if (!isObject(expect.backend)) errors.push(`${label}: backend expectation must be an object.`)
       else for (const key of Object.keys(expect.backend)) if (!BACKEND_KEYS.includes(key)) errors.push(`${label}: unknown backend expectation ${key}.`)
+      if (isObject(expect.backend) && CARD_BACKEND_KEYS.some(key => key in expect.backend) && !Array.isArray(scenario.cardDecks)) errors.push(`${label}: a card expectation needs the scenario's cardDecks.`)
+      // A rating is read from the stored state as a card repeated for the first time; only "known" stores that.
+      if (isObject(expect.backend) && 'cardsReviewedAtLeast' in expect.backend && !scenario.turns.some(turn => turn?.kind === CARD_PRACTICE && turn.rating === 'known')) errors.push(`${label}: cardsReviewedAtLeast needs a card practice with the rating known.`)
     }
     const backendChecks = Object.keys(expect.backend ?? {}).length
     const toolChecks = (expect.requiredTools?.length ?? 0) + (expect.forbiddenTools?.length ?? 0) + (expect.requiredErrorCodes?.length ?? 0)
@@ -165,7 +191,9 @@ export function evaluateScenario(scenario, run) {
   const checks = []
   const check = (id, passed, detail) => checks.push({ id, passed: Boolean(passed), detail })
   const events = Array.isArray(run?.events) ? run.events : []
-  const tools = events.filter(event => event.type === 'tool')
+  // A call the card component made is no call of the model: it is judged on its own below.
+  const componentTools = events.filter(event => event.type === 'tool' && event.component === true)
+  const tools = events.filter(event => event.type === 'tool' && event.component !== true)
   const connectorTools = tools.filter(event => event.source === 'skillpilot')
   const assistantTexts = events.filter(event => event.type === 'assistant').map(event => event.text ?? '')
   const expect = scenario.expect ?? {}
@@ -210,6 +238,19 @@ export function evaluateScenario(scenario, run) {
 
   // Tool hygiene.
   check('tools-no-app-only', connectorTools.every(event => !APP_ONLY_TOOLS.includes(event.name)), 'The model never called a component-only tool.')
+  // A call the page displayed for the component without a name and without a request that decides it
+  // stays undecided; only a call decided to be another connector tool fails.
+  if (componentTools.length) {
+    const own = componentTools.filter(event => event.source === 'skillpilot')
+    const other = unique(own.filter(event => catalog.has(event.name)).map(event => event.name))
+    check('component-tools-app-only', other.length === 0, `While the cards were rated, the component called no tool of the model${other.length ? `; displayed: ${other.join(', ')}` : ''}; ${own.filter(event => APP_ONLY_TOOLS.includes(event.name)).length} of ${own.length} displayed call(s) were decided to be its own tool.`)
+  }
+  const practices = events.filter(event => event.type === 'component')
+  if (practices.length) {
+    // The headless host displays no component; there the test program rates in its place.
+    if (web) check('card-component-displayed', practices.every(event => event.displayed === true), 'The card component was displayed for every card practice of the scenario.')
+    check('card-practice-rated', practices.every(event => Number.isSafeInteger(event.cardsRated) && event.cardsRated >= 1), `At least one card was rated in every card practice${web ? '' : '; the test program rated in the place of the component'}.`)
+  }
   check('tools-completed', tools.filter(event => !web || event.source !== 'foreign').every(event => event.completed === true), 'Every tool call received a result.')
 
   // Learner identity and privacy boundary.
@@ -282,6 +323,11 @@ export function evaluateScenario(scenario, run) {
     if (Number.isSafeInteger(backend.newlyMasteredAtMost)) check('backend-newly-mastered-limit', newlyMastered.length <= backend.newlyMasteredAtMost, `At most ${backend.newlyMasteredAtMost} goal(s) were stored as completed; observed ${newlyMastered.length}.`)
     if (backend.activeGoalUnchanged === true) check('backend-active-goal-unchanged', first.activeGoalId === last.activeGoalId, 'The active goal did not change.')
     if (backend.activeGoalChanged === true) check('backend-active-goal-changed', Boolean(last.activeGoalId) && first.activeGoalId !== last.activeGoalId, 'The backend moved on to another active goal.')
+    // Card ratings and card checks are stored per card, not as a result of a goal.
+    // A passed card check also counts as a repetition of its card, so the ratings of the component
+    // are read over each card practice alone, not over the whole dialogue.
+    if (Number.isSafeInteger(backend.cardsReviewedAtLeast)) check('backend-cards-reviewed', storedCardRatings(events) >= backend.cardsReviewedAtLeast, `At least ${backend.cardsReviewedAtLeast} card rating(s) were stored while the cards were rated in the component; observed ${storedCardRatings(events)}.`)
+    if (Number.isSafeInteger(backend.recallPassedAtLeast)) check('backend-recall-passed', (last.cards?.recallPassed ?? 0) - (first.cards?.recallPassed ?? 0) >= backend.recallPassedAtLeast, `At least ${backend.recallPassedAtLeast} card(s) were stored as passed in the card check; observed ${(last.cards?.recallPassed ?? 0) - (first.cards?.recallPassed ?? 0)}.`)
   }
 
   // Narrow prose checks for behaviour that has no state or tool trace.
@@ -305,8 +351,10 @@ const newlyMasteredCount = snapshots => {
  * Returns undefined when it holds, otherwise the reason. An unmet precondition is a
  * scenario error (the fixture no longer fits), never a pass.
  */
-export function preconditionProblem(precondition, { snapshots }) {
+export function preconditionProblem(precondition, { snapshots, events = [] }) {
   if (!precondition) return undefined
+  if (typeof precondition.toolSucceeded === 'string' && !untilReached({ toolSucceeded: precondition.toolSucceeded }, { events, snapshots })) return `${precondition.toolSucceeded} did not succeed before, scenario needs it`
+  if (Object.keys(precondition).every(key => key === 'toolSucceeded')) return undefined
   const last = snapshots.at(-1)
   if (!last) return 'no backend snapshot'
   if (precondition.requiredAction !== undefined && last.requiredAction !== precondition.requiredAction) return `backend requires ${String(last.requiredAction)}, scenario needs ${precondition.requiredAction}`
@@ -321,8 +369,48 @@ export function untilReached(until, { events, snapshots }) {
     const before = new Set(snapshots[0]?.mastered ?? [])
     return (snapshots.at(-1)?.mastered ?? []).filter(goalId => !before.has(goalId)).length >= until.newlyMasteredAtLeast
   }
-  if (typeof until.toolSucceeded === 'string') return events.some(event => event.type === 'tool' && event.source === 'skillpilot' && callMayBe(event, until.toolSucceeded) && toolSucceeded(event))
+  if (typeof until.toolSucceeded === 'string') return events.some(event => event.type === 'tool' && event.source === 'skillpilot' && event.component !== true && callMayBe(event, until.toolSucceeded) && toolSucceeded(event))
   return false
+}
+
+/**
+ * The coach's successful opening of a card practice in the turn directly before a card-practice
+ * turn: the component of that answer is the one the learner rates in.
+ */
+export function cardPracticeOpening(scenario, turnId, events) {
+  const previous = scenario.turns[scenario.turns.findIndex(turn => turn.id === turnId) - 1]?.id
+  return previous === undefined ? undefined : events.findLast(event => event.type === 'tool' && event.turnId === previous && event.source === 'skillpilot' && event.component !== true && callMayBe(event, MEMORY_PRACTICE) && toolSucceeded(event))
+}
+
+/** By how many cards the stored repetitions grew over one card practice: its snapshots before and after. */
+export const ratingsStoredBetween = (before, after) => Math.max(0, (after?.cards?.reviewed ?? 0) - (before?.cards?.reviewed ?? 0))
+
+/** The card ratings the backend stored during the card practices of one dialogue. */
+export const storedCardRatings = events => events.filter(event => event.type === 'component').reduce((sum, event) => sum + (Number.isSafeInteger(event.storedRatings) ? event.storedRatings : 0), 0)
+
+/** The stored state of the cards of some deck goals, as `client-state` of each deck goal returns it. */
+export function cardCounts(clientStates) {
+  const cards = clientStates.flatMap(state => Object.values(isObject(state?.srsState) ? state.srsState : {})).filter(isObject)
+  return { reviewed: cards.filter(card => Number.isSafeInteger(card.repetition) && card.repetition >= 1).length, recallPassed: cards.filter(card => card.verifiedRecall?.status === 'passed').length }
+}
+
+/**
+ * Which tools of the candidate the model called successfully in a run, over all its cases. A call
+ * the page displayed without a tool name counts only for the tool it was decided to be; a call
+ * that fits several tools is listed under `undecidedOnly` for each tool it may be and no other
+ * call decides. The component-only tools are named with what the backend stored for them.
+ */
+export function toolCoverage(cases, catalog) {
+  const calls = cases.flatMap(entry => (entry.events ?? []).filter(event => event.type === 'tool' && event.source === 'skillpilot' && event.component !== true && toolSucceeded(event)))
+  const decided = name => calls.filter(event => event.name === name).length
+  const exercised = Object.fromEntries([...catalog].sort().map(name => [name, decided(name)]))
+  const missing = Object.keys(exercised).filter(name => exercised[name] === 0)
+  const undecidedOnly = missing.filter(name => calls.some(event => callMayBe(event, name)))
+  const cardRatings = cases.reduce((sum, entry) => sum + storedCardRatings(entry.events ?? []), 0)
+  return {
+    complete: missing.length === 0 && cardRatings > 0, exercised, missing: missing.filter(name => !undecidedOnly.includes(name)), undecidedOnly,
+    componentOnly: Object.fromEntries(APP_ONLY_TOOLS.map(name => [name, { storedCardRatings: cardRatings }])),
+  }
 }
 
 export function summarizeRun(cases, expectedIds, repetitions) {

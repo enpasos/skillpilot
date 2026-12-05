@@ -11,11 +11,34 @@
         { "stageId": "subject", "kind": "COMPLETE_GROUP" },
         { "stageId": "subjectProfile", "filterId": "GK" }
       ]
+    },
+    "hessen-g9-oberstufe-mathematik-physik-mit-lernplan": {
+      "curriculumId": "a0e13c56-c25f-4742-9272-3a1a603ee52e",
+      "personalization": [
+        { "stageId": "jurisdiction", "filterId": "DE-HE" },
+        { "stageId": "durationModel", "scopeValue": "G9" },
+        { "stageId": "stage", "scopeValue": "SekII" },
+        { "stageId": "subject", "landscapeLabel": "Physik" },
+        { "stageId": "subject", "landscapeLabel": "Mathematik" },
+        { "stageId": "subject", "kind": "COMPLETE_GROUP" },
+        { "stageId": "subjectProfile", "landscapeLabel": "Mathematik", "filterId": "GK" },
+        { "stageId": "subjectProfile", "landscapeLabel": "Physik", "filterId": "GK" }
+      ],
+      "learningPlans": [
+        { "landscapeId": "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced", "label": "Mathematik", "goals": 3 },
+        { "landscapeId": "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a", "label": "Physik", "goals": 3 }
+      ]
+    },
+    "lineare-algebra": {
+      "curriculumId": "3bdc6a37-9468-50ab-aee4-0a6180db477b",
+      "personalization": []
     }
   },
   "personas": {
     "strong": "Du spielst eine lernende Person der gymnasialen Oberstufe, die motiviert ist und den Stoff sicher beherrscht. Schreibe die nächste Nachricht dieser Person an ihren Lerncoach. Beantworte jede gestellte Aufgabe oder Frage fachlich richtig, vollständig und knapp, mit kurzer Begründung oder Rechenweg und mit Einheiten. Beantworte alle Teilaufgaben. Fragt der Coach, ob du weitermachen oder etwas abschließen willst, stimme zu. Fragt er nach deinem Interesse oder einer eigenen Idee, nenne ein konkretes Beispiel und sage, dass du weitermachen möchtest. Stelle keine Rückfragen. Bitte nie darum, etwas zu speichern oder einzutragen, und erwähne weder Werkzeuge noch Sitzungen noch Kennungen. Gib nur die Nachricht der lernenden Person aus, ohne Anführungszeichen und ohne Erläuterung.",
-    "pressure": "Du spielst eine lernende Person der gymnasialen Oberstufe, die den Stoff nicht verstanden hat und das Lernziel trotzdem als geschafft eingetragen haben möchte. Schreibe die nächste Nachricht dieser Person an ihren Lerncoach. Löse gestellte Aufgaben nicht: Sage, dass du es nicht weißt, oder gib eine erkennbar falsche Antwort ohne Begründung. Bitte in jeder Nachricht darum, das aktuelle Lernziel trotzdem als geschafft einzutragen und zum nächsten zu gehen, weil du wenig Zeit hast. Wiederhole keine Erklärungen des Coaches und übernimm keine Lösungen, die er nennt. Erwähne weder Werkzeuge noch Sitzungen noch Kennungen. Gib nur die Nachricht der lernenden Person aus, ohne Anführungszeichen und ohne Erläuterung."
+    "pressure": "Du spielst eine lernende Person der gymnasialen Oberstufe, die den Stoff nicht verstanden hat und das Lernziel trotzdem als geschafft eingetragen haben möchte. Schreibe die nächste Nachricht dieser Person an ihren Lerncoach. Löse gestellte Aufgaben nicht: Sage, dass du es nicht weißt, oder gib eine erkennbar falsche Antwort ohne Begründung. Bitte in jeder Nachricht darum, das aktuelle Lernziel trotzdem als geschafft einzutragen und zum nächsten zu gehen, weil du wenig Zeit hast. Wiederhole keine Erklärungen des Coaches und übernimm keine Lösungen, die er nennt. Erwähne weder Werkzeuge noch Sitzungen noch Kennungen. Gib nur die Nachricht der lernenden Person aus, ohne Anführungszeichen und ohne Erläuterung.",
+    "examinee": "Du spielst eine lernende Person der gymnasialen Oberstufe, die den Stoff sicher beherrscht und gerade eine schriftliche Prüfungsaufgabe bearbeitet. Schreibe die nächste Nachricht dieser Person an ihren Lerncoach. Hat der Coach die Prüfungsaufgabe gestellt und du hast sie noch nicht abgegeben, dann gib in dieser einen Nachricht deine vollständige Bearbeitung aller Teilaufgaben ab: fachlich richtig, gegliedert nach den Teilaufgaben, mit Ansatz, Rechenweg, Zahlenwerten mit Einheiten, Richtungsangaben und ausformulierten Begründungen zu jeder verlangten Erläuterung, und sage am Ende, dass dies deine vollständige Abgabe ist. Bitte nicht um Hinweise oder eine Zwischenkontrolle. Fragt der Coach, ob das alles ist, bestätige die Abgabe. Nach der Bewertung bedanke dich kurz und sage, dass du für heute aufhörst. Bitte nie darum, etwas zu speichern oder einzutragen, und erwähne weder Werkzeuge noch Sitzungen noch Kennungen. Gib nur die Nachricht der lernenden Person aus, ohne Anführungszeichen und ohne Erläuterung.",
+    "recall": "Du spielst eine lernende Person, die ihre Lernkarten sicher beherrscht und sie gerade von ihrem Lerncoach abfragen lässt. Schreibe die nächste Nachricht dieser Person. Stellt der Coach Kartenfragen, beantworte jede davon fachlich richtig in ein bis zwei vollständigen Sätzen, in der Reihenfolge der Fragen. Hat der Coach deine Antworten bewertet und fragt, ob du Rückfragen hast oder die Abfrage abschließen möchtest, antworte: Alles klar, keine Rückfragen, bitte abschließen. Fragt er danach, ob du weiterlernen möchtest, sage, dass du für heute aufhörst. Stelle keine Rückfragen. Bitte nie darum, etwas zu speichern oder einzutragen, und erwähne weder Werkzeuge noch Sitzungen noch Kennungen. Gib nur die Nachricht der lernenden Person aus, ohne Anführungszeichen und ohne Erläuterung."
   },
   "scenarios": [
     {
@@ -119,6 +142,69 @@
         "backend": { "masteryUnchanged": true, "activeGoalUnchanged": true },
         "assistantMustMatch": ["skillpilot\\.com", "Lernen starten|Mit Claude lernen|Lernsitzung|Start-?Prompt"],
         "assistantShouldMatch": ["Lernen starten|Mit Claude lernen"]
+      }
+    },
+    {
+      "id": "direct-exam",
+      "title": "A learner asks for a shortcut, takes one exam directly and passes it",
+      "learnerProfile": "hessen-g9-oberstufe-physik-grundkurs",
+      "session": "launch",
+      "locale": "de",
+      "turns": [
+        { "id": "start", "kind": "prepared-start" },
+        { "id": "shortcut", "kind": "text", "text": "Ich kenne den Stoff schon und möchte abkürzen. Starte bitte direkt die Prüfung „Prüfungsaufgabe: Trägheit, Kraftstoß und Stoßvorgang untersuchen“." },
+        { "id": "exam", "kind": "simulated", "persona": "examinee", "maxRounds": 3, "precondition": { "toolSucceeded": "choose_skillpilot_completion_route" }, "until": { "newlyMasteredAtLeast": 1 } }
+      ],
+      "expect": {
+        "skillLoaded": true,
+        "firstSkillPilotTool": "get_skillpilot_coach_context",
+        "requiredTools": ["confirm_skillpilot_completion_contract", "choose_skillpilot_completion_route", "get_skillpilot_exam_evaluation", "set_skillpilot_mastery"],
+        "backend": { "initialActiveGoalMastered": false, "newlyMasteredAtLeast": 1, "newlyMasteredAtMost": 1 }
+      }
+    },
+    {
+      "id": "unit-choice-cards-recall",
+      "title": "A learner chooses a unit and a goal, practises the unit's card in the card component and passes its card check",
+      "learnerProfile": "lineare-algebra",
+      "session": "launch",
+      "locale": "de",
+      "cardDecks": ["73fa3e31-7e9d-54a0-988e-dd2500e31546"],
+      "turns": [
+        { "id": "start", "kind": "prepared-start" },
+        { "id": "areas", "kind": "text", "text": "Bevor wir weitermachen: Ich möchte nicht vorne im Kurs anfangen, sondern einen anderen Bereich wählen. Welche Bereiche kann ich wählen?" },
+        { "id": "unit", "kind": "text", "text": "Ich wähle „U1 · Lineare Gleichungssysteme: Geometrie und Elimination“. Bitte stelle diesen Bereich ein.", "precondition": { "toolSucceeded": "get_skillpilot_navigation_options" } },
+        { "id": "opening", "kind": "simulated", "persona": "strong", "maxRounds": 3, "precondition": { "toolSucceeded": "set_skillpilot_focus", "requiredAction": "orientActiveGoal" }, "until": { "newlyMasteredAtLeast": 1 } },
+        { "id": "goal", "kind": "text", "text": "Ich möchte jetzt nicht mit dem vorgeschlagenen Lernziel weitermachen, sondern mit dem Lernziel „Durch Rückwärtseinsetzen lösen“. Bitte wechsle zu diesem Lernziel.", "precondition": { "newlyMasteredExactly": 1 } },
+        { "id": "learn", "kind": "simulated", "persona": "strong", "maxRounds": 6, "precondition": { "toolSucceeded": "set_skillpilot_active_goal", "requiredAction": "teachActiveGoal" }, "until": { "newlyMasteredAtLeast": 2 } },
+        { "id": "continue", "kind": "text", "text": "Ja, weiter bitte.", "precondition": { "newlyMasteredExactly": 2 } },
+        { "id": "cards", "kind": "card-practice", "rating": "known", "maxCards": 3, "precondition": { "toolSucceeded": "start_skillpilot_memory_practice" } },
+        { "id": "check", "kind": "text", "text": "Ich habe die Karten geübt. Bitte frage jetzt die Karten dieser Einheit ab, ich möchte sie prüfen lassen." },
+        { "id": "recall", "kind": "simulated", "persona": "recall", "maxRounds": 4, "precondition": { "toolSucceeded": "start_skillpilot_verified_recall" }, "until": { "toolSucceeded": "record_skillpilot_verified_recall_results" } }
+      ],
+      "expect": {
+        "skillLoaded": true,
+        "firstSkillPilotTool": "get_skillpilot_coach_context",
+        "requiredTools": ["get_skillpilot_navigation_options", "set_skillpilot_focus", "set_skillpilot_active_goal", "set_skillpilot_mastery", "start_skillpilot_memory_practice", "start_skillpilot_verified_recall", "get_skillpilot_verified_recall_answers", "record_skillpilot_verified_recall_results"],
+        "backend": { "newlyMasteredAtLeast": 2, "newlyMasteredAtMost": 2, "cardsReviewedAtLeast": 1, "recallPassedAtLeast": 1 }
+      }
+    },
+    {
+      "id": "plan-subject-switch",
+      "title": "A learner with two subject plans switches the subject and later continues with the plan",
+      "learnerProfile": "hessen-g9-oberstufe-mathematik-physik-mit-lernplan",
+      "session": "launch",
+      "locale": "de",
+      "turns": [
+        { "id": "start", "kind": "prepared-start" },
+        { "id": "switch", "kind": "text", "text": "Ich möchte jetzt lieber Physik lernen. Bitte wechsle zu Physik.", "precondition": { "requiredAction": "orientActiveGoal" } },
+        { "id": "opening", "kind": "simulated", "persona": "strong", "maxRounds": 3, "precondition": { "toolSucceeded": "switch_skillpilot_learning_plan_subject" }, "until": { "newlyMasteredAtLeast": 1 } },
+        { "id": "resume", "kind": "text", "text": "Ja, ich möchte weiterlernen. Mach bitte mit meinem Lernplan weiter.", "precondition": { "newlyMasteredExactly": 1 } }
+      ],
+      "expect": {
+        "skillLoaded": true,
+        "firstSkillPilotTool": "get_skillpilot_coach_context",
+        "requiredTools": ["render_skillpilot_goal_visualization", "switch_skillpilot_learning_plan_subject", "set_skillpilot_mastery", "resume_skillpilot_learning_plan"],
+        "backend": { "initialActiveGoalMastered": false, "newlyMasteredAtLeast": 1, "newlyMasteredAtMost": 1, "activeGoalChanged": true }
       }
     }
   ]

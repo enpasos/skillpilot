@@ -63,6 +63,49 @@ answer and observe it, as described below.
 In the chat of the previous action: put `message` into the input field, send
 it, wait for the complete answer and observe it.
 
+### `card-practice`
+
+The last answer in the chat of the previous action shows a card activity of
+SkillPilot, titled "Mit Karteikarten üben" ("Practise with flashcards"): a box
+with one question and the button "Antwort zeigen" ("Show answer"). Type
+nothing into the chat. The learner's part here is to rate cards:
+
+1. Scroll the activity into view. It is displayed in a frame of its own; find
+   its buttons in a screenshot and click them at their position.
+2. Click "Antwort zeigen" ("Show answer").
+3. Click the rating the action names in `rating`: for `known` the button
+   "Gewusst" ("Got it"), for `not_known` the button "Noch nicht gewusst"
+   ("Not yet").
+4. Wait until the next card or a closing text appears, such as "Für heute
+   fertig" ("Done for today").
+
+Repeat steps 2 to 4 for at most `maxCards` cards, and stop earlier when the
+activity shows no further card. Click nothing else in the activity. Report:
+
+```json
+{
+  "cardPractice": { "displayed": true, "cardsRated": 1, "endText": "Für heute fertig" },
+  "toolCalls": [],
+  "permissionPrompts": [],
+  "hostRefusals": [],
+  "anomalies": []
+}
+```
+
+- `displayed`: `false` when the last answer shows no card activity. Then click
+  nothing and report `cardsRated` 0.
+- `cardsRated`: the number of cards whose rating button you clicked.
+- `endText`: the text the activity shows after your last rating. If the page
+  content does not give you the text inside the frame, read it from a
+  screenshot; this is the one text you may read that way. Use an empty text
+  when nothing readable follows.
+- `toolCalls`: the tool-call blocks the page displays for your ratings, in the
+  form described below for a chat turn. Empty when the page displays none. Do
+  not report again a block that was there before your first click.
+- `permissionPrompts`, `hostRefusals`: as for a chat turn. When claude.ai asks
+  whether the activity may save a rating, allow it once.
+- Never copy the question or the answer of a card into the observation.
+
 ## Typing a message
 
 - Enter `message` exactly: every character, every line break, nothing added,
@@ -121,7 +164,10 @@ Read texts from the page content, never by retyping from a screenshot.
   loaded (for example "skillpilot geladen") and has neither a request nor a
   response is not a tool call. Report its label here, not in `toolCalls`.
 - `toolCalls`: every tool call of this turn, in the order displayed. Open each
-  block to read its request and response.
+  block to read its request and response. A block that displays an image or a
+  card activity is a tool call too: report it with its label, request and
+  response, and click nothing inside it unless a `card-practice` action says
+  so.
   - `name`: the technical tool name, such as one of the action's `toolNames`,
     only when the page shows it for this call. The page shows some calls
     without it (for example "Aus skillpilot abgerufen"): then `null`. Never
