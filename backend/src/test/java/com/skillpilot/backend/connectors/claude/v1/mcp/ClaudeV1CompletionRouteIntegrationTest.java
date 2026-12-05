@@ -4846,23 +4846,113 @@ class ClaudeV1CompletionRouteIntegrationTest {
             assertThat(block.atomicGoalIds()).contains(target);
             assertThat(learners.resolveLearningPlanGoalIds(learnerId, MATH, block.focusGoalIds())).doesNotContain(target);
         }
+        // The course rule of tasks (Product Owner, 5 December 2026): the Grundkurs does not offer the Q3 tasks 9cf020ee,
+        // 99e45593, 3c8c4a64 and c83dc2d1, and the goals only they brought into the learning basis leave it with them.
+        // The stored block is unchanged; its reading leaves exactly these entries out, as computed here independently.
+        var hidden = hiddenByTheHessianMathematicsGrundkurs(course);
+        assertThat(block.atomicGoalIds().stream().filter(replayCourseExcluded::contains).distinct().sorted().toList())
+                .as("the entries the course rule hides").isEqualTo(
+                        block.atomicGoalIds().stream().filter(hidden::contains).distinct().sorted().toList());
         var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
+        if (hidden.contains(target)) {
+            // Grundkurs, in all four configurations. The target of "Übungen Q3" (learner and authored reading) and of
+            // its catalog cluster f24096c6 is the data task c83dc2d1, which directly requires four goals of the
+            // Leistungskurs only. The target of Q3.4 is 410221ed "Stichprobenumfang für vorgegebene Konfidenzniveaus
+            // planen (LK)", which was in the Grundkurs basis only as a prerequisite of 3c8c4a64.
+            var left = block.atomicGoalIds().stream().filter(id -> !hidden.contains(id)).distinct().toList();
+            if (left.isEmpty()) {
+                // Q3.4 (410221ed, 77d607e0) and the learner reading of the exercises (9cf020ee, c83dc2d1): nothing of
+                // the block is left, so the plan is not evaluable (outdated, ordinary learning open) and no path offers
+                // the target.
+                assertThat(learningPlans.getPlan(learnerId, MATH, today).stale()).isTrue();
+                assertThat(historicalTargetLeftTheCourse(MATH, target, today)).isTrue();
+                return;
+            }
+            // The authored exercises and the cluster keep 77940875, 3f884dbe and 6644a4dc. At the original learning
+            // state, every other goal of the block passed, the block is complete and the plan goes on beyond it.
+            var learner = learnerRepository.findById(learnerId).orElseThrow();
+            masteryRepository.saveAllAndFlush(block.atomicGoalIds().stream().distinct().filter(id -> !id.equals(target))
+                    .map(id -> new Mastery(learner, id, 1.0)).toList());
+            learners.setPreferences(learnerId, null, false, true, null, true);
+            var next = learningPlans.getPlan(learnerId, MATH, today).nextEligibleGoal();
+            assertThat(next).isNotNull();
+            assertContinuationBeyondTheBlock(block, target, next.goalId(), today);
+            assertThat(historicalTargetLeftTheCourse(MATH, target, today)).isTrue();
+            assertHistoricalPlanProgress(MATH, block, target, hidden, today);
+            return;
+        }
         var offered = offerHistoricalHessianGoal(MATH, block, target, HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN, today);
         assertThat(offered).isEqualTo(target);
-        assertHistoricalPlanProgress(MATH, block, target, today);
+        assertHistoricalPlanProgress(MATH, block, target, hidden, today);
         assertHistoricalHessianResume(offered, today);
     }
 
     /**
+     * What the Grundkurs reading of Hessian Mathematics leaves out of the learning basis, computed without the course
+     * rule's code: the hand-written tasks it does not offer
+     * ({@link com.skillpilot.backend.service.CourseTaskScopeTestData#HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS}), a task of
+     * the scope that directly requires one of them, and every goal of the basis without the rule that the remaining
+     * seeds no longer reach once the closure stops at those tasks. Empty for any other course.
+     */
+    private java.util.Set<String> hiddenByTheHessianMathematicsGrundkurs(String course) {
+        if (!"GK".equals(course)) return java.util.Set.of();
+        Object service = org.springframework.test.util.AopTestUtils.getUltimateTargetObject(learners);
+        var learner = learnerRepository.findById(learnerId).orElseThrow();
+        Object withoutRule = LearnerService.withoutCourseRuleOfTasks(() -> org.springframework.test.util.ReflectionTestUtils
+                .invokeMethod(service, "getGoalProjection", learner.getSelectedCurriculum(), learner.getPersonalCurriculum()));
+        com.skillpilot.backend.completion.PersonalCurriculumLearningScope basis =
+                org.springframework.test.util.ReflectionTestUtils.invokeMethod(withoutRule, "learningScope");
+        assertThat(basis).isNotNull();
+        var seeds = basis.seedAtomicGoalIds();
+        var canonical = new com.skillpilot.backend.completion.CompletionCanonicalGraphResolver(landscapeDefinitions, mapper)
+                .loadForAtomicSeeds(learner.getSelectedCurriculum(), seeds, Map.of());
+        var topology = new CompletionProfileCompiler().normalizePrerequisites(canonical);
+        var notOffered = new java.util.HashSet<>(
+                com.skillpilot.backend.service.CourseTaskScopeTestData.HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS);
+        for (boolean grew = true; grew; ) {
+            grew = false;
+            for (String seed : seeds) {
+                if (!notOffered.contains(seed) && CompletionProfileCompiler.isAssessment(canonical.get(seed))
+                        && topology.directPrerequisites(seed).stream().anyMatch(notOffered::contains)) {
+                    grew |= notOffered.add(seed);
+                }
+            }
+        }
+        var all = reachedFrom(seeds, java.util.Set.of(), topology);
+        assertThat(all).as("the independent closure is the basis without the rule")
+                .isEqualTo(basis.learningAtomicGoalIds());
+        var kept = reachedFrom(seeds.stream().filter(id -> !notOffered.contains(id)).toList(), notOffered, topology);
+        var hidden = new java.util.TreeSet<>(all);
+        hidden.removeAll(kept);
+        return hidden;
+    }
+
+    /** The goals and their transitive prerequisites, without passing a goal of {@code cut}. */
+    private static java.util.Set<String> reachedFrom(java.util.Collection<String> goals, java.util.Set<String> cut,
+                                                     CompletionProfileCompiler.PrerequisiteTopology topology) {
+        var reached = new java.util.LinkedHashSet<String>();
+        var pending = new java.util.ArrayDeque<String>();
+        for (String goal : goals) if (!cut.contains(goal) && reached.add(goal)) pending.add(goal);
+        while (!pending.isEmpty()) {
+            for (String prerequisite : topology.directPrerequisites(pending.removeFirst())) {
+                if (!cut.contains(prerequisite) && reached.add(prerequisite)) pending.add(prerequisite);
+            }
+        }
+        return reached;
+    }
+
+    /**
      * The progress counter of the plan answer counts the block's captured selection after the mastery is set: every
-     * selected goal, a moved one included, and as achieved exactly the passed ones; the offered target stays open.
+     * selected goal, a moved one included, except those the learner's course hides ({@code hidden}), and as achieved
+     * exactly the passed ones; a target the course does not hide stays open.
      */
     private void assertHistoricalPlanProgress(String subject, LearnerLearningPlanApi.Block block, String target,
-                                              java.time.LocalDate today) {
+                                              java.util.Set<String> hidden, java.time.LocalDate today) {
         var mastery = learners.getMastery(learnerId);
-        var selected = List.copyOf(new java.util.LinkedHashSet<>(block.atomicGoalIds()));
+        var selected = new java.util.LinkedHashSet<>(block.atomicGoalIds()).stream()
+                .filter(id -> !hidden.contains(id)).toList();
         var open = selected.stream().filter(id -> mastery.getOrDefault(id, 0.0) < 1.0).toList();
-        assertThat(open).contains(target);
+        if (!hidden.contains(target)) assertThat(open).contains(target);
         var scope = learningPlans.getPlan(learnerId, subject, today).learningScope();
         assertThat(scope).isNotNull();
         assertThat(scope.kind()).isEqualTo("plan");

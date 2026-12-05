@@ -758,17 +758,19 @@ for (const [folder, pattern] of [['physik', /^de-he-/], ['mathematik', /^de-he-/
       assert.deepEqual(q2('42752317-6022-47f2-8b34-160db5ef01fb'), lkOnly('he-upper-2-q2-5-rotations-fixed-points'), view.viewId)
 
       // Q3 cut (package MQ3, 5 December 2026): the Q3 tasks follow the Themenfeld or child that holds what they examine.
-      // The exercise section keeps its eight references; Q3 is closed by one task in the Grundkurs and two in the
-      // Leistungskurs. The normal-distribution task exists only in the Leistungskurs.
+      // The exercise section keeps its eight references; Q3 is closed by two tasks in the Leistungskurs. The
+      // normal-distribution task exists only in the Leistungskurs. Since the course rule of 5 December 2026 the
+      // Grundkurs does not offer 9cf020ee, 99e45593, 3c8c4a64 and c83dc2d1: each directly requires a goal of the
+      // Leistungskurs only (HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS in LearnerControllerIntegrationTest), so Q3 has
+      // no closing task of its own in the Grundkurs.
       const q3 = q2
       assert.deepEqual(q3('77940875-ad1e-5272-9002-3ca9db810a18'), ['moves', 'he-upper-3-q3-1'], view.viewId)
-      assert.deepEqual(q3('9cf020ee-4f6b-554e-97d6-eca3e2aabe99'), ['closesUnitAbove', 'q3'], view.viewId)
-      assert.deepEqual(q3('99e45593-8509-5f51-832e-39ed2a9c10d9'), ['moves', 'he-upper-3-q3-3-test-errors'], view.viewId)
-      for (const taskId of ['3c8c4a64-f6d0-5eaf-b35a-d97c8566ee3b', '6644a4dc-a773-525f-a382-5e1e3c592b4f']) {
-        assert.deepEqual(q3(taskId), ['moves', 'he-upper-3-q3-4'], view.viewId)
-      }
+      assert.deepEqual(q3('9cf020ee-4f6b-554e-97d6-eca3e2aabe99'), lk ? ['closesUnitAbove', 'q3'] : null, view.viewId)
+      assert.deepEqual(q3('99e45593-8509-5f51-832e-39ed2a9c10d9'), lkOnly('he-upper-3-q3-3-test-errors'), view.viewId)
+      assert.deepEqual(q3('3c8c4a64-f6d0-5eaf-b35a-d97c8566ee3b'), lkOnly('he-upper-3-q3-4'), view.viewId)
+      assert.deepEqual(q3('6644a4dc-a773-525f-a382-5e1e3c592b4f'), ['moves', 'he-upper-3-q3-4'], view.viewId)
       // In the Leistungskurs the data task also examines 7d9c565c of the normal-distribution child and closes Q3.
-      assert.deepEqual(q3('c83dc2d1-f44f-5fae-86ce-280c68c3c55e'), lk ? ['closesUnitAbove', 'q3'] : ['moves', 'he-upper-3-q3-5'], view.viewId)
+      assert.deepEqual(q3('c83dc2d1-f44f-5fae-86ce-280c68c3c55e'), lk ? ['closesUnitAbove', 'q3'] : null, view.viewId)
       assert.deepEqual(q3('3f884dbe-108c-57eb-80cc-836bc4c79c9e'), ['moves', 'he-upper-3-q3-1-frequencies'], view.viewId)
       assert.deepEqual(q3('14e40ac8-9666-5bf5-a011-870d62b8e597'), lkOnly('he-upper-3-q3-2-normal-distribution'), view.viewId)
       // The tree-diagram task: H1 places it in Q3.1 of the pure upper-stage views (now its child), the six cross-stage
