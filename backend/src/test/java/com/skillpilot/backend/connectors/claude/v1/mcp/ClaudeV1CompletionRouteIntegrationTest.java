@@ -3001,9 +3001,9 @@ class ClaudeV1CompletionRouteIntegrationTest {
             assertThat(offer.canContinue()).isTrue();
             assertThat(offer.nextEligibleGoal()).isNotNull();
             String offered = offer.nextEligibleGoal().goalId();
-            // H6 already fell back to the E.1 opening. The separate 4 December backend repair
-            // makes the retained exercise itself start when task placement has emptied its old section.
-            assertThat(offered).isIn(exercise, MOTION_OPENING);
+            // Task placement has emptied the block's old section; the retained exercise starts
+            // under its own focus (4 December 2026, PR #373).
+            assertThat(offered).isEqualTo(exercise);
             var resumed = learningPlans.resumeExplicitly(learnerId, new LearnerLearningPlanApi.ReconcileRequest(today));
             assertThat(resumed.activeGoalId()).isEqualTo(offered);
             assertThat(learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(offered);
@@ -4377,13 +4377,9 @@ class ClaudeV1CompletionRouteIntegrationTest {
 
         var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
         var offered = offerHistoricalHessianGoal(physics, block, target, HistoricalPlanProgress.ONLY_TARGET_OPEN, today);
-        // The pre-cut service fell back to E.1 for a retained task whose section had emptied.
-        // The separate 4 December backend repair starts the held task through its own focus.
-        if ("single".equals(topic)) {
-            assertThat(offered).isIn(target, MOTION_OPENING);
-        } else {
-            assertThat(offered).isEqualTo(target);
-        }
+        // Also the retained task whose section task placement has emptied ("single") starts
+        // under its own focus (4 December 2026, PR #373).
+        assertThat(offered).isEqualTo(target);
         assertHistoricalHessianResume(offered, today);
     }
 
@@ -4427,12 +4423,11 @@ class ClaudeV1CompletionRouteIntegrationTest {
         String offered = offerHistoricalHessianGoal(physics, block, target,
                 semester ? HistoricalPlanProgress.ALL_OPEN : HistoricalPlanProgress.ONLY_TARGET_OPEN, today);
         if ("crossAuthoredMaterials".equals(topic)) {
-            // Task placement empties the former one-task Q4 section in both G8 courses (PR #373).
+            // Task placement empties the former one-task Q4 section in both G8 courses; the
+            // retained task still starts under its own focus (PR #373).
             assertThat(fresh).isEmpty();
-            assertThat(offered).isIn(target, MOTION_OPENING);
-        } else {
-            assertThat(offered).isEqualTo(target);
         }
+        assertThat(offered).isEqualTo(target);
         assertHistoricalHessianResume(offered, today);
     }
 
@@ -4519,6 +4514,14 @@ class ClaudeV1CompletionRouteIntegrationTest {
         selectHessianMotionUnit(duration, stage, course);
         var block = replayHistoricalHessianBlock(physics, capture);
         String target = capture.required("target").asText();
+        if (section.endsWith("-children-6")) {
+            // The capture left the orientation goal of "Festkörperphysik" open. It is no required unit entry and
+            // no obligation of its own: with every other goal of the block passed it has no remaining demand, the
+            // block is complete and continuation goes on beyond it (the fallback the capture records). Leave a
+            // task of the section open instead.
+            assertThat(capture.required("beforeCutFallback").asText()).isEqualTo(MOTION_OPENING);
+            target = "5902ebe8-2025-5a7c-b95d-13057398d6e6";
+        }
         var fresh = learners.resolveLearningPlanGoalIds(learnerId, physics, block.focusGoalIds());
         if (section.equals("learner/physics-b034-nuclear-sekii")) {
             // The cross-stage predecessor held radiation risk. New selections put that goal in the first child.
@@ -4536,13 +4539,9 @@ class ClaudeV1CompletionRouteIntegrationTest {
         boolean semester = section.equals("learner/physics-q4");
         String offered = offerHistoricalHessianGoal(physics, block, target,
                 semester ? HistoricalPlanProgress.ALL_OPEN : HistoricalPlanProgress.ONLY_TARGET_OPEN, today);
-        if (capture.has("beforeCutFallback")) {
-            // A separately tracked explicit-plan issue also occurred against the uncut historical view.
-            assertThat(capture.required("beforeCutFallback").asText()).isEqualTo(MOTION_OPENING);
-            assertThat(offered).isIn(target, MOTION_OPENING);
-        } else {
-            assertThat(offered).isEqualTo(target);
-        }
+        // Every stored block continues with the goal left open, also a retained task whose section task
+        // placement has emptied (PR #373; the capture of two such blocks records the earlier fallback).
+        assertThat(offered).isEqualTo(target);
         assertHistoricalHessianResume(offered, today);
     }
 

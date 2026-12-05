@@ -2918,6 +2918,214 @@ technical term the learner reads in the two tasks and cards, with the goal
 that secures it. Record:
 `curricula/DE/Gymnasium/quality/learning-units/physics-e2-forces-20261126-w1/`.
 
+**Q1 to Q4 cuts of Hessian Physics, 4 December 2026 (decided by Claude
+under the Product Owner's standing approval and reported to him; built by
+Codex).** The Qualifikationsphase is cut like E.1 and E.2, half-year by
+half-year. In the eight Hessian views that hold the upper stage:
+
+- Q1 "Elektrisches Feld" has four children in learning order: "Ladung und
+  Stromstärke", "Coulomb-Gesetz, Feldstärke und Feldlinien", "Potenzial und
+  Kondensator" (with the two parts "Spannung, Potenzial und Plattenkondensator"
+  and "Kondensator als Energiespeicher") and "Geladene Teilchen im elektrischen
+  Feld". "Magnetisches Feld" has three: "Magnetfeld und Flussdichte",
+  "Lorentzkraft und Teilchenbahnen" and "Magnete, Dipole und technische
+  Anwendungen".
+- Q2 "Schwingungen" has two children: "Harmonische Schwingungen" and "Gedämpfte
+  und erzwungene Schwingungen". "Induktion" has three: "Induktion",
+  "Selbstinduktion und elektromagnetischer Schwingkreis" and "Wechselstrom und
+  Maxwell-Überblick". "Mechanische Wellen" has three: "Harmonische Wellen",
+  "Wellenphänomene, Überlagerung und stehende Wellen" and "Anwendungen der
+  Wellenlehre".
+- Q3 "Elektromagnetische Wellen" has three children: "Licht als
+  elektromagnetische Welle", "Interferenz und Beugung von Licht" and
+  "Vertiefungen zur Optik". "Welle-Teilchen-Dualismus" stays one section.
+  "Atomvorstellungen" has two: "Bohr'sches Atommodell und Energieniveaus" and
+  "Spektren und Röntgenstrahlung".
+- Q4 "Quantenobjekte" has four children: "Quantenobjekte am Doppelspalt:
+  Zufall, Interferenz, Komplementarität", "Atommodell im Potenzialtopf",
+  "Unbestimmtheit und Messung" and "Quantenphysikalisches Weltbild".
+  "Kernphysik" has two: "Radioaktive Strahlung und Zerfallsgesetze" and
+  "Bindungsenergie, Kernreaktionen und Kernmodelle". "Spezielle
+  Relativitätstheorie" has two under the same section IDs in both courses:
+  "Postulate, Zeitdilatation und Längenkontraktion" and "Lorentztransformation,
+  Masse und Energie", whose four goals carry only the Leistungskurs tag, so
+  the Grundkurs shows the first child alone. "Astrophysik" has seven: "Unser
+  Sonnensystem", "Kosmologie", "Sonne und Sterne" and the four deepenings
+  "Vertiefung: Himmelsbeobachtung", "Vertiefung: Sonne und Sternspektren",
+  "Vertiefung: Sterne, Doppelsterne und Gravitationswellen" and "Vertiefung:
+  Galaxien, Kosmologie und Exoplaneten". "Technische Anwendungen der
+  Quantenphysik", "Elementarteilchen und Standardmodell" and
+  "Festkörperphysik" stay one section each.
+
+These are view structures, not declared units; each of the 22 leaf sections of
+Q1 to Q3 and each of the 15 children of Q4 has at most eight understanding
+goals. The catalog is unchanged, and in every view the atomic regular targets
+and preparations are the same goal by goal.
+
+Nine goals moved to the half-year of their official row. The four induction
+goals `a522c8c0`, `1a037489`, `fdcd5faf` and `af1094c1` moved from Q1 to Q2.2,
+where the Kerncurriculum lists them (printed page 37); they are part of the
+child "Induktion", which keeps the section ID
+`physics-q2-induction-foundations`. The hydrogen orbitals `b1f00a6d` with the
+history of atomic models `8ea46612`, and in the Leistungskurs single-photon
+interference `c5413852`, moved from Q3 to Q4.1; the laser with resonator modes
+`0172ca41` (Leistungskurs) from Q3.3 to Q4.2; electron diffraction `e296aba6`
+from Q4.1 to Q3.2. Linear polarisation of light (`549269d3`) stays in Q3.1,
+its official place. The Q4 cut moved no goal to another half-year. Antimatter
+and pair annihilation (`48e3d6c2`, Leistungskurs) stays in Q4.1, in
+"Unbestimmtheit und Messung": the task `b585ff81` examines it and closes Q4.1
+in both courses, and a move to "Elementarteilchen und Standardmodell" would
+have put that closing behind the elective fields in the Leistungskurs.
+
+Rules for every cut of the Qualifikationsphase:
+
+- **No stored plan becomes outdated.** No section ID disappears (the Grundkurs
+  section "Kondensator" keeps its ID under the new label, and the three
+  cross-stage Grundkurs views keep the section "Notwendige Grundlagen" under
+  Q2.2 with its four capacitor preparations), and the authored task sections
+  stay as written; the task placement decides where a task is learned. A
+  stored plan keeps the entries it captured (six for the induction section,
+  where a new selection now gets ten), and a block on a task section that the
+  placement has emptied continues with its task under the task's own focus.
+  A child may continue an existing section ID under a new label when its
+  earlier goals stay in it: "Bindungsenergie, Kernreaktionen und Kernmodelle"
+  continues `physics-b034-nuclear` (`physics-b034-nuclear-sekii` in the
+  cross-stage views) and "Sonne und Sterne" continues `physics-b034-stars`. A
+  block stored on such a section keeps exactly the goals it captured, also the
+  radiation-risk goal `bb5c5eab`, which a new selection of the cross-stage
+  nuclear child no longer gets because it now lies in "Radioaktive Strahlung
+  und Zerfallsgesetze".
+- **The official row decides the half-year** of a goal.
+- **A task that examines goals of two sections closes their smallest common
+  section**: `dbe230d5` (one goal of Q1, one of Q2) closes the common upper
+  stage, and `ab2b9c0f` closes "Anwendungen der Wellenlehre" in the Grundkurs
+  and "Mechanische Wellen" in the Leistungskurs. A task collection whose tasks
+  examine goals of two half-years lies behind the later half-year at the
+  common upper stage: the collection of Q3
+  (`he-physics-topic-b47a2a23-b56d-5433-9036-075d6bb7c782`) keeps its ID and
+  tasks, is labelled "Übungen Q3 und Q4" and hangs directly behind Q4, because
+  three of its tasks (`a94f9b05`, and in the Leistungskurs `23530be9` and
+  `2c3f9ee1`) examine goals that now lie in Q4. The two nuclear tasks
+  `4daef009` and `5a5bc118` examine goals of both nuclear children and close
+  "Kernphysik".
+- **A group without a Hessian source row stays pure.** A group boundary is not
+  moved to give a group a task of its own when that puts a goal with a Hessian
+  row of its own into a group that otherwise has none; such a group can become
+  an elective extension of the personalization ("Vertiefungen zur Optik"; the
+  grating goal `91683676` stays in "Interferenz und Beugung von Licht"; the
+  four astrophysics deepenings with 32 goals). The Kerncurriculum makes only
+  Themenfeld 1 of Q4 binding (printed page 44); the choice among Q4.2 to Q4.6
+  belongs to the personalization, and the cut keeps the present scope of every
+  course.
+- **Sibling order follows the actual demand.** Two orders in Q1 follow the
+  teaching sequence without a prerequisite between their goals (capacitor
+  after Coulomb's law, magnets and dipoles after the particle paths) and are
+  recorded as named exceptions of the order check, as are the reviewed
+  sequences of the Q3 and Q4 children.
+
+Trap found by Codex's complete run: helpers and tests that read the direct
+children of a section break when a cut nests them one level deeper
+(`app/scripts/lib/hePhysicsQuantumScope.ts` for the Berlin and Brandenburg
+template; `CompositionViewServiceTest` pins the direct structures of the upper
+stage). A cut branch is ready only after the complete local job balance.
+
+Open after the four cuts: every Q1 leaf has a task of its own, in Q2 only two
+of the eight children in the Leistungskurs and four in the Grundkurs, in Q3
+four of the six ("Vertiefungen zur Optik" and "Spektren und Röntgenstrahlung"
+have none), among the new Q4 children six of the fifteen in the Leistungskurs
+and five of the fourteen the Grundkurs shows; the missing closing tasks are a
+package of their own. Q3 has no
+half-year exam of its own for now; narrowing `a94f9b05` to Q3 is catalog work
+with a comparison of all Länder. "Wechselstrom und Maxwell-Überblick",
+"Anwendungen der Wellenlehre" and "Vertiefungen zur Optik" bundle existing
+goals without a Hessian source row of their own and wait for the
+personalization with a base and extensions. The general interference of two
+point sources and the polarisability of mechanical transverse waves (rows of
+Q2.3) have no goal that carries their wording, and three points of Q3 wait for
+a catalog package (the mass-energy equivalence `bfea7a23`, which the
+Grundkurs does not get as a regular target although Hesse and Saxony list it
+there, because the goal carries only the Leistungskurs tag, and which its
+prerequisite keeps out of Q3.2; the edge between the Bragg condition and X-ray
+spectra; the source mapping of the photoelectric data evaluation); each needs
+a comparison of all Länder first. Q4 adds four such points: the two
+overlapping goals on position-momentum uncertainty, three radiation
+preparations that also have partial upper-stage rows for Q4.3, the place of
+pair annihilation together with a narrower task `b585ff81`, and single source
+mappings (terms of the quantum worldview, solar system, star types,
+main-sequence stars). A replay of a stored block must leave open a goal that
+still has demand: continuation skips an open goal without remaining demand
+(an orientation goal that is no required unit entry, or a goal whose requiring
+assessments are all passed), the block then counts as complete and
+continuation goes on beyond the plan. The Q4 capture left the opening
+`70b358bf` of "Festkörperphysik" open in five control blocks and recorded
+the E.1 opening as their continuation; the Q4 plan test leaves a task of that
+section open instead and expects every stored block to continue with its own
+goal.
+Records:
+`curricula/DE/Gymnasium/quality/learning-units/physics-he-q1-child-structures-2026-12-04/`,
+`curricula/DE/Gymnasium/quality/learning-units/physics-he-q2-child-structures-2026-12-04/`,
+`curricula/DE/Gymnasium/quality/learning-units/physics-he-q3-child-structures-2026-12-04/`
+and
+`curricula/DE/Gymnasium/quality/learning-units/physics-he-q4-child-structures-2026-12-04/`.
+
+**E cut of Hessian Mathematics, 4 December 2026 (decided by Claude under the
+Product Owner's standing approval and reported to him; built by Codex).** In
+the eight Hessian Mathematics views that hold the upper stage the
+Einführungsphase is grouped by the Themenfelder of the Kerncurriculum (print
+pages 27 and 30 to 34), in learning order:
+
+- E.1 "Funktionen und ihre Darstellung": "Diagramme lesen und Aussagen
+  prüfen" (only in the pure Grundkurs view), "Funktionsbegriff, Definitions-
+  und Wertemenge", "Darstellungen erstellen und wechseln", "Ganzrationale
+  Funktionen: Symmetrie, Randverhalten, Verschieben und Strecken" and
+  "Besondere Punkte und Modellieren mit linearen und quadratischen
+  Funktionen".
+- E.2 "Einführung des Ableitungsbegriffs": "Änderungsraten und Ableitung an
+  einer Stelle", "Ableitungsregeln", "Tangente, Normale und Steigungswinkel"
+  and "Ableitungsfunktion, grafisches Ableiten und Stammfunktion".
+- E.3 "Anwendungen des Ableitungsbegriffs": "Funktionsuntersuchung
+  ganzrationaler Funktionen" and "Rekonstruktion, Modellieren und
+  Extremalprobleme".
+- E.4 "Exponentialfunktionen": "Wachstums- und Zerfallsprozesse", "Natürliche
+  Exponentialfunktion" and "Produkt- und Kettenregel".
+- E.5 "Trigonometrische Funktionen": "Periodische Prozesse" and "Ableitungen
+  der Sinus- und Kosinusfunktion".
+- E.6 "Weitere Verfahren zum Lösen von Gleichungen" stays one section with
+  eight goals. "Digitale Werkzeuge in der Analysis" follows it as a section of
+  its own, because the use of the calculator requires bisection.
+- E.7 "Folgen und Reihen": "Folgen", "Reihen" and, in the Leistungskurs only,
+  "Taylorpolynome der Exponentialfunktion".
+
+Before the cut E.1 held 62 understanding goals in the Grundkurs and 69 in the
+Leistungskurs, most of them from other Themenfelder; now it holds 26 and 21,
+and the goals with a source row of their own field rose from 49 to 80 and
+from 51 to 82. The rules of the Physics cuts apply: the catalog is unchanged,
+every view keeps its regular targets, preparations, seed sets and closed
+learning bases, no section ID disappears (19 are added per view, 20 in the
+pure Grundkurs view), and no leaf holds more than eight understanding goals.
+The timing of all 202,604 relations between Physics goals and their
+Mathematics prerequisites in the eight Hessian Physics views is unchanged.
+The mixed task `e7013f6e` examines goals of E.1, E.2, E.4 and E.6 and closes
+the Einführungsphase; in the two pure upper-stage views its authored reference
+moved from E.1 behind E.7. `2c30949d` examines goals of both children of E.5
+and closes E.5; `c87597fd` and `9634bfe1` together close E.4, which now holds
+18 regular understanding goals in the Grundkurs instead of ten. Three backend
+tests pinned such values (the size and closing task of E.4, the content digest
+of the provisioned Mathematics package, the first scope offered after a
+completed goal) and only the complete backend run found them. Open: eleven of the twenty leaves per course have no task of
+their own, and 39 of the 112 understanding goals of the Leistungskurs cut
+have no Hessian row of their own, among them the three tool goals and the
+three Taylor goals. Every change of a Mathematics view gives the Mathematics
+package v1.3 a new content digest and adds a redistribution ledger of about
+1.1 MiB to `curricula/DE/Gymnasium/quality/package-redistribution/` (15 of
+the 30 MiB allowed for an evidence folder after this cut); the earlier
+ledgers are bound by sealed evidence and stay. The plan regression replays
+228 stored blocks of twelve profiles
+(`backend/src/test/resources/fixtures/he-math-e-before-cut-20261204.json`)
+and leaves open, besides the goal under test, every assessment of the block
+that requires it. Record:
+`curricula/DE/Gymnasium/quality/learning-units/mathematics-he-e-child-structures-2026-12-04/`.
+
 **Achievable pass marks, Product Owner decision of 24 November 2026.** His
 words: pass marks must be achievable, without frustration for learners "who
 have understood everything but now and then make small formal errors out of
