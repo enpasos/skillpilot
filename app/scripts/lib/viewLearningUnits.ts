@@ -36,6 +36,7 @@ import {
   compareViewUnitFamily, mergeViewUnitProjections, projectViewLearningUnits, viewUnitsAsCourse,
   type ViewUnitFamilyMember, type ViewUnitFinding, type ViewUnitFindingLevel, type ViewUnitProjection,
 } from '../../src/utils/compositionViewUnits'
+import { courseOfTaskRule, tasksOutsideCourse } from '../../src/utils/courseTaskScope'
 import { goalMatchesFilters } from '../../src/utils/goalFilters'
 import { normalizeLearnerProjectedEntries } from '../../src/utils/learnerTreeProjection'
 import {
@@ -75,6 +76,11 @@ export interface SourceViewProjectionOptions {
   taskPlacement?: boolean
   /** The canonical graph whose goal kinds and requires the rule reads; default: the landscape's own goals. */
   graph?: UnitGraph
+  /**
+   * The learner's stored course of the subject (`GK` or `LK`), as the backend reads it: it filters the targets and decides
+   * the course rule for tasks also where the view names no course. Default: the view's own course profile.
+   */
+  courseProfile?: string
 }
 
 /** A view's units on the authored view and on the learner's tree (after the rule). */
@@ -127,7 +133,7 @@ export function projectSourceViewUnits(canonical: SkillLandscape, view: SourceVi
 /**
  * Both readings of one source view: the authored view and the learner's tree after the rule. The learner's units keep
  * the level 1 findings of the authored view (the rule never hides a structure error); their levels 2 and 3 are read
- * after the rule.
+ * after the rule. Without task placement the learner's reading is the authored tree with the course rule for tasks only.
  */
 export function projectSourceViewUnitsBoth(canonical: SkillLandscape, view: SourceView,
   options: Omit<SourceViewProjectionOptions, 'taskPlacement'> = {}, taskPlacement = true): SourceViewUnitProjections {
@@ -139,9 +145,14 @@ export function projectSourceViewUnitsBoth(canonical: SkillLandscape, view: Sour
   const viewId = String(view.viewId ?? '')
   const coverage = view.learningUnitCoverage === 'partial' || view.learningUnitCoverage === 'complete' ? view.learningUnitCoverage : undefined
   const scope = scopeOf(view)
-  const filters = [scope.courseProfile, scope.jurisdiction, scope.durationModel].filter((value): value is string => !!value)
+  const course = options.courseProfile ?? scope.courseProfile
+  const filters = [course, scope.jurisdiction, scope.durationModel].filter((value): value is string => !!value)
   const isTarget = (goal: UiGoal) => goalMatchesFilters(goal, filters)
-  const project = (projected: typeof entries) => {
+  // The course rule for tasks (5 December 2026, `src/utils/courseTaskScope.ts`): in the learner's reading a task that the
+  // learner's one course does not offer is no target, as the backend does not offer it; the authored reading keeps it.
+  const outsideCourse = tasksOutsideCourse(canonicalGoals, courseOfTaskRule(canonical, course, scope.jurisdiction))
+  const isLearnerTarget = (goal: UiGoal) => isTarget(goal) && !outsideCourse.has(goal.id)
+  const project = (projected: typeof entries, targetTest = isTarget) => {
     const goals = new Map(projected.flatMap(entry => entry.goals).map(goal => [goal.id, goal]))
     const children = buildDirectChildrenMap(goals)
     // The roots of the projected tree: the root goals and every other goal the view places at its top level.
@@ -151,17 +162,18 @@ export function projectSourceViewUnitsBoth(canonical: SkillLandscape, view: Sour
     // A single root structure that the runtime unwraps into the canonical root or a stage goal: the runtime marks that goal
     // itself (`compositionAnchorNodeId` with the node's authored facts), and the projection reads the mark.
     return projectViewLearningUnits({ goals, childrenOf: id => children.get(id) ?? [], roots, isOrientation, viewId,
-      ...(coverage ? { coverage } : {}), isTarget,
+      ...(coverage ? { coverage } : {}), isTarget: targetTest,
       materialOpening: goal => materials.find(material => isUnitMaterialSource(material, goal))?.unit.orientationGoalId })
   }
   const authored = project(entries)
-  if (!taskPlacement) return { authored, learner: authored }
-  const treeOptions: TaskUnitTreeOptions = { canonicalGoals, isTarget, isOrientation, materials,
+  const unplaced = () => outsideCourse.size ? project(entries, isLearnerTarget) : authored
+  if (!taskPlacement) return { authored, learner: unplaced() }
+  const treeOptions: TaskUnitTreeOptions = { canonicalGoals, isTarget: isLearnerTarget, isOrientation, materials,
     ...(graph ? taskUnitGraphFacts(graph, String(view.landscapeId ?? '')) : {}) }
   const placed = placeTasksInLearnerTree(entries, treeOptions)
   const placement = placed.placements.get(viewId)
-  if (!placement) return { authored, learner: authored }
-  const learner = project(placed.entries)
+  if (!placement) return { authored, learner: unplaced() }
+  const learner = project(placed.entries, isLearnerTarget)
   return { authored, learner: annotateTaskUnitPlacement({ ...learner,
     findings: [...authored.findings.filter(finding => finding.level === 1), ...learner.findings.filter(finding => finding.level > 1)] }, placement) }
 }
@@ -441,6 +453,27 @@ export function checkViewLearningUnits(views: readonly SourceView[], canonicalBy
     // The view rules of each choice (removing an extension can expose a second opening).
     for (const { selections, projection } of distinct.values()) {
       validate(`${String(view.viewId)}:${selections.join('+')}`, [String(view.viewId)], selections, projection, projection.findings)
+    }
+    // A view that names no course is also read by learners with a stored course: the backend filters by that course and
+    // applies its course rule for tasks. Each such reading that takes a task out is validated on its own.
+    if (scopeOf(view).courseProfile) continue
+    const canonical = canonicalByLandscape.get(String(view.landscapeId))!
+    for (const course of ['GK', 'LK']) {
+      if (!courseOfTaskRule(canonical, course, scopeOf(view).jurisdiction)) continue
+      const readings = new Map<string, { selections: string[]; projection: ViewUnitProjection }>()
+      for (const { key, value } of EXTENSION_SELECTIONS) {
+        const { learner: projection } = projectSourceViewUnitsBoth(canonical, selectCompositionViewExtensions(view, value),
+          { ...projectionOptions, graph, courseProfile: course })
+        const signature = signatureOf(projection)
+        if (signature === signatureOf(bySelection.get(view)!.get(key)!.learner)) continue
+        const known = readings.get(signature)
+        if (known) known.selections.push(key)
+        else readings.set(signature, { selections: [key], projection })
+      }
+      for (const { selections, projection } of readings.values()) {
+        validate(`${String(view.viewId)}:${selections.join('+')}:stored ${course}`, [String(view.viewId)], selections, projection,
+          projection.findings)
+      }
     }
   }
   // Each merged pair of course profiles (equal scope but the profile), per choice. The pair keeps its label in the order

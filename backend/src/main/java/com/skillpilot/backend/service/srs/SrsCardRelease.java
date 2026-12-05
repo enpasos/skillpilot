@@ -12,10 +12,15 @@ import java.util.Set;
  * Passed goals are the learner's own stored mastery at the existing threshold
  * and the evidence-backed unit planning credits (gray check). A learner's
  * extension choice can exclude a card whose understanding goals were all
- * removed by that choice. Cards without understanding goals stay in the deck.</p>
+ * removed by that choice. The course rule of tasks (5 December 2026) excludes a
+ * card that names a goal the rule took out and keeps no understanding goal among
+ * the goals that count with the rule ({@code courseCountedGoalIds}): its counted
+ * understanding goals all left, also when another one was outside the scope
+ * before. Cards without understanding goals stay in the deck. No card state is
+ * written for an exclusion.</p>
  */
 public record SrsCardRelease(Set<String> countedGoalIds, Set<String> passedGoalIds,
-        Set<String> removedOriginGoalIds) {
+        Set<String> removedOriginGoalIds, Set<String> courseLeftGoalIds, Set<String> courseCountedGoalIds) {
 
     private static final SrsCardRelease ALL = new SrsCardRelease(Set.of(), Set.of());
 
@@ -23,10 +28,16 @@ public record SrsCardRelease(Set<String> countedGoalIds, Set<String> passedGoalI
         countedGoalIds = countedGoalIds == null ? Set.of() : countedGoalIds;
         passedGoalIds = passedGoalIds == null ? Set.of() : passedGoalIds;
         removedOriginGoalIds = removedOriginGoalIds == null ? Set.of() : removedOriginGoalIds;
+        courseLeftGoalIds = courseLeftGoalIds == null ? Set.of() : courseLeftGoalIds;
+        courseCountedGoalIds = courseCountedGoalIds == null ? Set.of() : courseCountedGoalIds;
     }
 
     public SrsCardRelease(Set<String> countedGoalIds, Set<String> passedGoalIds) {
         this(countedGoalIds, passedGoalIds, Set.of());
+    }
+
+    public SrsCardRelease(Set<String> countedGoalIds, Set<String> passedGoalIds, Set<String> removedOriginGoalIds) {
+        this(countedGoalIds, passedGoalIds, removedOriginGoalIds, Set.of(), Set.of());
     }
 
     /** Releases every card; used where the learner has no curriculum projection. */
@@ -35,18 +46,30 @@ public record SrsCardRelease(Set<String> countedGoalIds, Set<String> passedGoalI
     }
 
     public SrsCardRelease excludingRemovedOrigins(Set<String> removedGoalIds) {
-        return new SrsCardRelease(countedGoalIds, passedGoalIds, removedGoalIds);
+        return new SrsCardRelease(countedGoalIds, passedGoalIds, removedGoalIds, courseLeftGoalIds, courseCountedGoalIds);
+    }
+
+    /**
+     * The release without the cards whose counted understanding goals all left with the course rule of tasks:
+     * {@code leftGoalIds} are the goals the rule took out, {@code countedWithRule} the goals that count with it.
+     */
+    public SrsCardRelease excludingCourseLeftOrigins(Set<String> leftGoalIds, Set<String> countedWithRule) {
+        return new SrsCardRelease(countedGoalIds, passedGoalIds, removedOriginGoalIds, leftGoalIds, countedWithRule);
     }
 
     public boolean countsCard(SrsCard card) {
         if (card == null) return false;
         List<String> origins = card.understandingGoalIds();
-        return origins.isEmpty() || !removedOriginGoalIds.containsAll(origins);
+        if (origins.isEmpty()) return true;
+        if (removedOriginGoalIds.containsAll(origins)) return false;
+        return courseLeftGoalIds.isEmpty() || origins.stream().noneMatch(courseLeftGoalIds::contains)
+                || origins.stream().anyMatch(courseCountedGoalIds::contains);
     }
 
     /** Deck order is retained for practice, recall and the derived mastery outcome. */
     public List<SrsCard> countedCards(List<SrsCard> cards) {
-        return removedOriginGoalIds.isEmpty() ? cards : cards.stream().filter(this::countsCard).toList();
+        return removedOriginGoalIds.isEmpty() && courseLeftGoalIds.isEmpty() ? cards
+                : cards.stream().filter(this::countsCard).toList();
     }
 
     public boolean isReleased(SrsCard card) {

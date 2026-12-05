@@ -61,6 +61,8 @@ export interface UiGoal {
   effectiveRequires?: string[]
   inheritedRequires?: string[]
   extendedData?: Record<string, unknown>
+  /** Release metadata of an exam; its course level is what the backend's course filter reads besides the tags. */
+  release?: import('./landscapeTypes').ReleaseMetadata
   examData?: import('./landscapeTypes').ExamData
   experimentData?: import('./landscapeTypes').ExperimentData
   semanticAtomic?: boolean
@@ -142,6 +144,7 @@ export function convertLearningGoal(
     effectiveRequires: goal.requires ?? [],
     inheritedRequires: [],
     extendedData: goal.extendedData,
+    ...(goal.release ? { release: goal.release } : {}),
     examData: goal.examData,
     experimentData: goal.experimentData,
     semanticAtomic: goal.semanticAtomic,

@@ -147,7 +147,8 @@ class AutomaticCompletionFrontierTest {
             assertThat(ids(service.getUncompactedRichFrontierForFocus(LEARNER, List.of("A"))))
                     .containsExactly("A");
             verify(resolver, times(1)).loadForAtomicSeeds(org.mockito.ArgumentMatchers.eq("base"),
-                    org.mockito.ArgumentMatchers.anySet(), org.mockito.ArgumentMatchers.anyMap());
+                    org.mockito.ArgumentMatchers.anySet(), org.mockito.ArgumentMatchers.anyMap(),
+                    org.mockito.ArgumentMatchers.anySet(), org.mockito.ArgumentMatchers.anySet());
 
             learner.setPersonalCurriculum("{\"base\":{\"selected\":true,\"filterId\":\"LK\"}}");
             assertThat(service.getFrontier(LEARNER)).containsExactly("A");
@@ -155,15 +156,18 @@ class AutomaticCompletionFrontierTest {
                     .contains("O");
             verify(resolver).loadForAtomicSeeds(org.mockito.ArgumentMatchers.eq("base"),
                     org.mockito.ArgumentMatchers.argThat(targets -> !targets.contains("O")),
-                    org.mockito.ArgumentMatchers.anyMap());
+                    org.mockito.ArgumentMatchers.anyMap(),
+                    org.mockito.ArgumentMatchers.anySet(), org.mockito.ArgumentMatchers.anySet());
             verify(resolver).loadForAtomicSeeds(org.mockito.ArgumentMatchers.eq("base"),
                     org.mockito.ArgumentMatchers.argThat(targets -> targets.contains("O")),
-                    org.mockito.ArgumentMatchers.anyMap());
+                    org.mockito.ArgumentMatchers.anyMap(),
+                    org.mockito.ArgumentMatchers.anySet(), org.mockito.ArgumentMatchers.anySet());
             learner.setPersonalCurriculum("{\"base\":{\"selected\":true,\"filterId\":\"GK\"}}");
             mastery.clear();
             assertThat(service.getFrontier(LEARNER)).containsExactly("A");
             verify(resolver, times(2)).loadForAtomicSeeds(org.mockito.ArgumentMatchers.eq("base"),
-                    org.mockito.ArgumentMatchers.anySet(), org.mockito.ArgumentMatchers.anyMap());
+                    org.mockito.ArgumentMatchers.anySet(), org.mockito.ArgumentMatchers.anyMap(),
+                    org.mockito.ArgumentMatchers.anySet(), org.mockito.ArgumentMatchers.anySet());
             verify(masteryRepository, never()).save(any());
             verify(masteryRepository, never()).saveAll(any());
         } finally {
