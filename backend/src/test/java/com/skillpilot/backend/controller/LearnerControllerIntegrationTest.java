@@ -63,7 +63,20 @@ public class LearnerControllerIntegrationTest {
     // Preserve the reviewed HE-GK seed count with exact legacy equivalence.
     // The reviewed 809ef split and the HE-GK prerequisite-only Q2 Spatprodukt
     // leave 289 such atoms; new Q2 assessment endpoints have no legacy equivalent.
-    private static final long HESSEN_GK_MATH_CHAMPION_SEED_GOALS = 289;
+    // The course rule of 5 December 2026 takes out the eighteen Q-phase tasks the
+    // Grundkurs no longer offers, each with an exact legacy equivalent: 271 remain.
+    private static final long HESSEN_GK_MATH_CHAMPION_SEED_GOALS = 271;
+    /** The Hessian Mathematics tasks the Grundkurs does not offer (course rule of 5 December 2026). */
+    private static final List<String> HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS = List.of(
+            "1969d4dc-2ba6-5c26-ad7c-6e0114ab1fdf", "226e5c66-b5ce-5b58-a11c-7ed64feadcc1",
+            "2f8a3a90-717d-5ac1-b54e-facca26e9008", "3c8c4a64-f6d0-5eaf-b35a-d97c8566ee3b",
+            "4c319dfd-ebb1-504b-a036-c780e1915900", "5886c6e8-2bea-5401-a834-9bd621b04bda",
+            "6420e4be-fcb1-537a-8367-206431e5b14e", "7337049a-c85c-5b94-adaa-81dc93528bf8",
+            "81823f27-0c92-5444-ac4e-32b83169f318", "97fb270f-9ede-5fe0-9a1f-600ffbd65610",
+            "99b3435a-fdda-5d1b-9681-0ae6d7d5bfcd", "99e45593-8509-5f51-832e-39ed2a9c10d9",
+            "9cf020ee-4f6b-554e-97d6-eca3e2aabe99", "a8525adc-fad3-53f5-953f-213bd37b09e8",
+            "b9a501c4-9d74-5514-b77b-895980b89b1b", "c83dc2d1-f44f-5fae-86ce-280c68c3c55e",
+            "e45a39e5-cc9b-577e-a28d-691319410b9a", "f77b9b40-6afc-5d9e-821e-79903bbbcb94");
     private static final String CANONICAL_PHYSICS_ID = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
     private static final String CANONICAL_PHYSICS_ROOT_ID = "bf980fff-b62b-4ea4-a20d-31681a7ad785";
     private static final String CANONICAL_CHEMISTRY_ID = "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0";
@@ -700,6 +713,10 @@ public class LearnerControllerIntegrationTest {
         RequiredLearningProjection projection = requiredLearningProjection(configured);
         assertThat(hessenLegacyEquivalentTopicIds(projection.seedAtomicGoalIds(), CANONICAL_MATH_ROOT_ID))
                 .hasSize((int) HESSEN_GK_MATH_CHAMPION_SEED_GOALS);
+        assertThat(projection.seedAtomicGoalIds()).doesNotContainAnyElementsOf(HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS);
+        Set<String> withTasksOutsideCourse = new LinkedHashSet<>(projection.seedAtomicGoalIds());
+        withTasksOutsideCourse.addAll(HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS);
+        assertThat(hessenLegacyEquivalentTopicIds(withTasksOutsideCourse, CANONICAL_MATH_ROOT_ID)).hasSize(289);
         long expectedTopicGoals = hessenLegacyEquivalentTopicIds(projection.expectedLearningGoalIds(), CANONICAL_MATH_ROOT_ID).size();
 
         masteryRepository.saveAll(List.of(
@@ -775,12 +792,16 @@ public class LearnerControllerIntegrationTest {
         String proof = "01217f4a-5221-5df9-b379-7b241fccf809";
         String gkAssessment = "e45a39e5-cc9b-577e-a28d-691319410b9a";
         String justification = "4ae439c0-ce3c-5c96-9755-9899bc70e948";
-        assertThat(projection.seedAtomicGoalIds()).contains(gkAssessment).doesNotContain(proof);
-        assertThat(projection.targetGoalIds()).contains(proof);
+        // Since the course rule of 5 December 2026 (a course offers a task only when everything it requires belongs to
+        // the course) the Grundkurs no longer offers the assessment "Aussagen präzise begründen und prüfen": it requires
+        // the Leistungskurs goals "Argumentation formalisieren und präzisieren" (the justification) and "Beweislücken
+        // identifizieren" directly. The Leistungskurs proof strategy it alone brought in as a preparation leaves the
+        // Grundkurs basis with it, and the legacy mastery of that goal no longer counts for the Grundkurs champion.
+        assertThat(projection.seedAtomicGoalIds()).doesNotContain(gkAssessment, proof);
+        assertThat(projection.targetGoalIds()).doesNotContain(gkAssessment, proof);
         assertOutsideSeedEntersOnlyAsRequiredPreparation(projection, proof);
-        var topology = new CompletionProfileCompiler().normalizePrerequisites(projection.canonicalGoals());
-        assertThat(topology.directPrerequisites(gkAssessment)).contains(justification);
-        assertThat(topology.directPrerequisites(justification)).contains(proof);
+        assertThat(landscapeService.getGoalDefinition(gkAssessment).getRequires()).contains(justification);
+        assertThat(landscapeService.getGoalDefinition(justification).getRequires()).contains(proof);
         assertThat(landscapeService.resolveGoalProvenanceValue(landscapeService.getGoalDefinition(proof), "sourceGoalId"))
                 .isEqualTo(LEGACY_MATH_LK_PROOF_STRATEGIES_ID);
 
@@ -791,7 +812,7 @@ public class LearnerControllerIntegrationTest {
                         "enpasos",
                         CANONICAL_MATH_ROOT_ID));
 
-        assertThat(response.champion().masteredCount()).isEqualTo(2);
+        assertThat(response.champion().masteredCount()).isEqualTo(1);
         assertThat(response.champion().totalTopicGoals()).isGreaterThan(1);
     }
 
@@ -824,6 +845,16 @@ public class LearnerControllerIntegrationTest {
         assertThat(response.champion().totalTopicGoals()).isGreaterThan(2);
     }
 
+    /** The tasks of Hessian upper-stage Physics the Grundkurs does not offer (course rule of 5 December 2026). */
+    private static final List<String> HESSIAN_PHYSICS_TASKS_OUTSIDE_GRUNDKURS = List.of(
+            "0f5346d6-de1b-5e38-aaba-68db205e594b", "15cb40f1-e2d3-5754-9e7b-e8888fe78340",
+            "22bdd29e-00d3-5d43-97d6-8b442b8bfc8c", "36d5b915-1cb8-5a05-b64a-5f9497a33d1f",
+            "4a58df57-f791-502f-8b8d-9ba155e46035", "4daef009-6425-526a-8574-4fa75f28f946",
+            "50328a4f-91e8-5c8b-8d61-8f9c98a5cddf", "5a5bc118-4420-5bb7-94c3-67837f2ce0dd",
+            "a3e22e70-6629-5c74-a8ae-a8c4f55c72a0", "a94f9b05-ecb1-5a13-8364-44c1c98be8e4",
+            "ab2b9c0f-db98-5d20-adee-e46eafe037b4", "b585ff81-6332-5d11-ae63-ee6a9928c00d",
+            "eecb0af8-a45a-51fc-8987-2acb6292ca7f", "f532c772-7b6e-59aa-ad65-e0eeafc3767f");
+
     @Test
     void registerChampionUsesLearnerFacingLegacyEquivalentPhysicsTotalsForHessenView() {
         Learner learner = learnerRepository.findById(learnerId).orElseThrow();
@@ -832,9 +863,13 @@ public class LearnerControllerIntegrationTest {
         completeCanonicalSekTwoPersonalization(CANONICAL_PHYSICS_ID);
         RequiredLearningProjection projection = requiredLearningProjection(learnerRepository.findById(learnerId).orElseThrow());
         // 220 since the mixed exam "Bewegungsanalyse und freier Fall", the equivalent of one legacy
-        // Hessian goal, was retired for all Länder on 25 Nov 2026 (221 before).
+        // Hessian goal, was retired for all Länder on 25 Nov 2026 (221 before). 209 since the course rule of
+        // 5 December 2026 (a course offers a task only when everything it requires belongs to the course): eleven
+        // of the fourteen tasks this Grundkurs no longer offers, because each requires a Leistungskurs goal, were
+        // among them.
         assertThat(hessenLegacyEquivalentTopicIds(projection.seedAtomicGoalIds(), CANONICAL_PHYSICS_ROOT_ID))
-                .hasSize(220).doesNotContain("a9562b05-c54d-5635-9244-3f7dd24a8642");
+                .hasSize(209).doesNotContain("a9562b05-c54d-5635-9244-3f7dd24a8642")
+                .doesNotContainAnyElementsOf(HESSIAN_PHYSICS_TASKS_OUTSIDE_GRUNDKURS);
         long expectedTopicGoals = hessenLegacyEquivalentTopicIds(projection.expectedLearningGoalIds(), CANONICAL_PHYSICS_ROOT_ID).size();
 
         masteryRepository.save(new Mastery(learner, LEGACY_PHYSICS_DIAGRAMS_ID, 1.0));
@@ -1745,17 +1780,29 @@ public class LearnerControllerIntegrationTest {
                 "82feb329-c3bc-58ba-a5b0-6ccdf226dbeb", // Q2: Induktion
                 "22bdd29e-00d3-5d43-97d6-8b442b8bfc8c", // Q3: Fotoeffekt
                 "4daef009-6425-526a-8574-4fa75f28f946"); // Q4: Radioaktivitaet
+        // Since the course rule of 5 December 2026 (a course offers a task only when everything it requires belongs
+        // to the course) the Grundkurs offers neither the Q3 nor the Q4 task: they require the Leistungskurs goals
+        // "Fotoeffekt-Daten auswerten" and "Zerfallsreihen analysieren" with "Strahlendosis und Schutz".
+        Set<String> leistungskursPracticeTasks = Set.of(
+                "22bdd29e-00d3-5d43-97d6-8b442b8bfc8c", "4daef009-6425-526a-8574-4fa75f28f946");
 
         for (String profile : List.of("GK", "LK", "GK+LK")) {
             String personalCurriculum = canonicalGymnasiumSubjectPersonalCurriculum(
                     CANONICAL_PHYSICS_ID, "DE-HE", "G9", profile, false, true);
             Set<String> targets = learnerService.getFilteredAtomicGoalIds(
                     CANONICAL_GYMNASIUM_ROOT_ID, personalCurriculum, CANONICAL_PHYSICS_ROOT_ID, false);
+            List<String> practiceTasks = "GK".equals(profile)
+                    ? sharedPracticeTasks.stream().filter(id -> !leistungskursPracticeTasks.contains(id)).toList()
+                    : sharedPracticeTasks;
             assertThat(targets).as(profile + " tasks from every phase")
-                    .containsAll(sharedPracticeTasks)
+                    .containsAll(practiceTasks)
                     .doesNotContain("0432a422-401b-5134-bf08-05cfd8c7a366",
                             "841edfdb-5e12-5a37-ab12-552a1d8e92ca");
-            List<String> expectedTasks = new ArrayList<>(sharedPracticeTasks);
+            if ("GK".equals(profile)) {
+                assertThat(targets).as("GK tasks that require Leistungskurs goals")
+                        .doesNotContainAnyElementsOf(leistungskursPracticeTasks);
+            }
+            List<String> expectedTasks = new ArrayList<>(practiceTasks);
             for (Map.Entry<String, String> branch : examBranches.entrySet()) {
                 LearningGoal offer = goals.get(branch.getValue());
                 assertThat(offer.getContains()).as(branch.getKey() + " sample exams").hasSize(2);
@@ -1792,6 +1839,11 @@ public class LearnerControllerIntegrationTest {
     @Test
     void savedPhysicsQ4FocusStillResolvesAfterCrossStagePracticeRestoration() throws Exception {
         String q4Root = "85bbad98-2f48-5d64-85c4-ab6cf67f24c2";
+        // "Prüfungsaufgabe: Halbleiter im Bändermodell deuten", a target of this view's Q4 exercises. Until the course
+        // rule of 5 December 2026 this test used "Radioaktivitaet, Zerfall und Strahlenschutz" (4daef009), which
+        // requires the Leistungskurs goals "Zerfallsreihen analysieren" and "Strahlendosis und Schutz": a course
+        // offers a task only when everything it requires belongs to the course, so this Grundkurs no longer offers it.
+        String q4Task = "1abfd5ef-1f42-5b71-8c9a-80c0a6b0322e";
         String radioactivityTask = "4daef009-6425-526a-8574-4fa75f28f946";
         String sekOneDiodeTask = "c61b2a69-b5cd-5785-bb04-5d6bca53b218";
         String personalCurriculum = canonicalGymnasiumSubjectPersonalCurriculum(
@@ -1806,11 +1858,11 @@ public class LearnerControllerIntegrationTest {
         assertThat(learnerService.getFilteredAtomicGoalIds(
                 CANONICAL_GYMNASIUM_ROOT_ID, personalCurriculum, null, false))
                 .as("CrossStage retains both existing Sek-I and restored Q4 tasks")
-                .contains(sekOneDiodeTask, radioactivityTask);
+                .contains(sekOneDiodeTask, q4Task).doesNotContain(radioactivityTask);
         assertThat(learnerService.getFilteredAtomicGoalIds(
                 CANONICAL_GYMNASIUM_ROOT_ID, personalCurriculum, q4Root, false))
                 .as("saved canonical Q4 focus still resolves its applicable tasks")
-                .contains(radioactivityTask);
+                .contains(q4Task).doesNotContain(radioactivityTask);
         HttpResponse<String> response = getRequest("/api/ui/learners/" + learnerId + "/state");
         assertThat(response.statusCode()).isEqualTo(HttpStatus.OK.value());
         JsonNode planned = objectMapper.readTree(response.body()).path("goals").path("planned");
@@ -2006,6 +2058,33 @@ public class LearnerControllerIntegrationTest {
                 fixture.set("currentLearningAtomicGoalIdsSha256", delta.required("currentLearningAtomicGoalIdsSha256"));
             }
         }
+        // The course rule of 5 December 2026: a Grundkurs scope no longer offers a task that directly requires a
+        // Leistungskurs goal of its own subject, and what only such tasks brought in leaves the learning set.
+        JsonNode kr = objectMapper.readTree(Path.of(
+                "../contracts/stage-plan-review-evidence/2026-12-05/kr-course-rule-seed-successor-v1/"
+                        + "seed-fixtures.actual.json").toFile());
+        assertThat(kr.required("checkedScopes").intValue()).isEqualTo(scopes.size());
+        JsonNode krDeltas = kr.required("scopes");
+        assertThat(krDeltas.size()).isEqualTo(10);
+        for (var entry : krDeltas.properties()) {
+            String key = entry.getKey();
+            var fixture = (com.fasterxml.jackson.databind.node.ObjectNode) scopes.required(key);
+            JsonNode delta = entry.getValue();
+            assertThat(delta.required("addedSeedAtomicGoalIds").isEmpty()).isTrue();
+            assertThat(delta.required("addedLearningAtomicGoalIds").isEmpty()).isTrue();
+            applySeedFixtureDelta(fixture, key, "Seed", delta);
+            if (fixture.has("currentLearningAtomicGoalIds")) {
+                applySeedFixtureDelta(fixture, key, "Learning", delta);
+            }
+            // Only a fixture that binds its closed learning set gets the successor of that binding.
+            if (fixture.has("currentLearningAtomicGoalIdsSha256")) {
+                assertThat(fixture.required("currentLearningCount")).isEqualTo(delta.required("beforeLearningCount"));
+                assertThat(fixture.required("currentLearningAtomicGoalIdsSha256"))
+                        .isEqualTo(delta.required("beforeLearningAtomicGoalIdsSha256"));
+                fixture.set("currentLearningCount", delta.required("currentLearningCount"));
+                fixture.set("currentLearningAtomicGoalIdsSha256", delta.required("currentLearningAtomicGoalIdsSha256"));
+            }
+        }
         return scopes;
     }
 
@@ -2064,10 +2143,12 @@ public class LearnerControllerIntegrationTest {
         // applying projection-role precedence and jurisdiction applicability.
         // Preserve those seed counts, including local assessments. Full learning
         // totals additionally include the independently checked prerequisite demand.
+        // Since the course rule of 5 December 2026 the stored Grundkurs no longer offers
+        // the four tasks of BW and RP that directly require Leistungskurs goals.
         String[][] scopes = {
                 { "DE-BB", "280", "280" },
                 { "DE-BE", "265", "265" },
-                { "DE-BW", "304", "304" },
+                { "DE-BW", "300", "300" },
                 { "DE-BY", "288", "288" },
                 { "DE-HB", "221", "221" },
                 { "DE-HE", "335", "354" },
@@ -2075,7 +2156,7 @@ public class LearnerControllerIntegrationTest {
                 { "DE-MV", "220", "220" },
                 { "DE-NI", "265", "265" },
                 { "DE-NW", "266", "266" },
-                { "DE-RP", "291", "309" },
+                { "DE-RP", "287", "305" },
                 { "DE-SH", "293", "297" },
                 { "DE-SL", "291", "291" },
                 { "DE-SN", "280", "280" },
@@ -2150,12 +2231,14 @@ public class LearnerControllerIntegrationTest {
         // and in SH LK G9 the J10 task 3 whose direct prerequisite it is.
         // H1 restores the officially taught polynomial-function goal in HE.
         // LK also gains the inverse-function task previously offered only in GK.
+        // Since the course rule of 5 December 2026 a GK scope offers no task that directly
+        // requires a Leistungskurs goal (HE 18, RP 15, SH 5 tasks; LK loses none).
         String[][] scopes = {
-                { "DE-HE", "GK", "780", "794" },
+                { "DE-HE", "GK", "762", "776" },
                 { "DE-HE", "LK", "920", "934" },
-                { "DE-RP", "GK", "716", "726" },
+                { "DE-RP", "GK", "701", "711" },
                 { "DE-RP", "LK", "830", "840" },
-                { "DE-SH", "GK", "711", "715" },
+                { "DE-SH", "GK", "706", "710" },
                 { "DE-SH", "LK", "809", "813" }
         };
         SoftAssertions softly = new SoftAssertions();

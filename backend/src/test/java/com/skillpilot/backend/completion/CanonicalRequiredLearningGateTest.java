@@ -57,10 +57,11 @@ import org.springframework.web.server.ResponseStatusException;
  */
 class CanonicalRequiredLearningGateTest {
     private static final String ROOT = "a0e13c56-c25f-4742-9272-3a1a603ee52e";
+    private static final String MATHEMATICS = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
     private static final String BIOLOGY = "08a43a1b-d97e-522c-9dfa-c950a493364e";
     // Subjects with GUI offerings; this list changes only with the offerings, never with goals.
     private static final List<String> SUBJECTS = List.of(
-            "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced", // Mathematik
+            MATHEMATICS, // Mathematik
             BIOLOGY,
             "c436b994-8f44-5134-b9f8-0c9f5d6a5ba0", // Chemie
             "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a", // Physik
@@ -71,8 +72,8 @@ class CanonicalRequiredLearningGateTest {
             "668cf206-941e-51f8-8704-3e8938631235", // Latein
             "51b60137-46e8-5498-973e-ea38bb32f327"); // Politik und Wirtschaft
     private static final Path REPOSITORY = findRepositoryRoot();
-    private static final Path BIOLOGY_SOURCE = REPOSITORY.resolve(
-            "curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_BIOLOGIE.de.json");
+    private static final Path MATHEMATICS_SOURCE = REPOSITORY.resolve(
+            "curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json");
     private static final ObjectMapper MAPPER = new ObjectMapper();
 
     private static Path findRepositoryRoot() {
@@ -203,15 +204,20 @@ class CanonicalRequiredLearningGateTest {
     }
 
     @Test
-    void currentBiologyBavariaProjectionRetainsRequiredLearningAcrossJurisdictions() throws Exception {
-        String assessment = "487c79f5-7e4d-5da8-ad8f-f0f96c23a974";
-        String hessenPreparation = "afde0001-d7d7-5ed3-8a60-383e8da5620e";
-        String bavarianPreparation = "11675f1a-5de2-5926-be78-1e8275f19f5b";
+    void currentBavarianProjectionRetainsRequiredLearningAcrossJurisdictions() throws Exception {
+        // Until the course rule of 5 December 2026 this regression used Biology: "Vorschlag C (GK)" (487c79f5)
+        // brought the Hessen-only "Neurophysiologische Verfahren" (afde0001) into the Bavarian Grundkurs. That
+        // assessment directly requires fourteen Leistungskurs goals, so the Grundkurs no longer offers it, and no
+        // Biology scope of a Land keeps such a case (Bavaria offers Biology in the Grundkurs only). The same premise
+        // holds in the same Bavarian scope for Mathematics: the Q2 exam task "Vektorabhängigkeit und Kollinearität
+        // begründen" requires "Verschiebungen zeichnen und verketten", which applies only in NW and SL.
+        String assessment = "4f85d29a-bd52-5f21-8b57-55def4440e1b";
+        String foreignPreparation = "06194412-59dc-5768-96e0-71ca206b473c";
         var fixture = new CatalogFixture();
-        byte[] sourceBefore = Files.readAllBytes(BIOLOGY_SOURCE);
+        byte[] sourceBefore = Files.readAllBytes(MATHEMATICS_SOURCE);
         Map<String, Map<String, Object>> config = Map.of(
                 ROOT, Map.of("selected", true, "filterId", "DE-BY", "stage", "CrossStage", "durationModel", "G9"),
-                BIOLOGY, Map.of("selected", true, "filterId", "GK"));
+                MATHEMATICS, Map.of("selected", true, "filterId", "GK"));
         // Finish only the actual planner's outstanding group confirmations.
         // The selected country, stage, duration and subject remain fixed.
         for (int step = 0; ; step++) {
@@ -223,7 +229,7 @@ class CanonicalRequiredLearningGateTest {
             if (!plan.required()) break;
             PersonalizationPlan.Option option = plan.options().stream()
                     .filter(candidate -> candidate.kind() == PersonalizationPlan.OptionKind.COMPLETE_GROUP)
-                    .findFirst().orElseThrow(() -> new AssertionError("Unexpected unresolved Biology selection: " + plan));
+                    .findFirst().orElseThrow(() -> new AssertionError("Unexpected unresolved Mathematics selection: " + plan));
             Map<String, Object> mutable = new LinkedHashMap<>();
             config.forEach((id, settings) -> mutable.put(id, new LinkedHashMap<>(settings)));
             ReflectionTestUtils.invokeMethod(CurriculumPersonalizationPlanner.class,
@@ -232,15 +238,14 @@ class CanonicalRequiredLearningGateTest {
         }
         ResolvedScope scope = fixture.resolve(config);
         PersonalCurriculumLearningScope learning = ReflectionTestUtils.invokeMethod(scope.projection(), "learningScope");
-        assertThat(learning.seedAtomicGoalIds()).contains(assessment).doesNotContain(hessenPreparation);
-        assertThat(scope.topology().transitivePrerequisites(assessment))
-                .contains(hessenPreparation, bavarianPreparation);
-        assertThat(scope.atomicTargets()).contains(assessment, hessenPreparation, bavarianPreparation);
-        // The premise of this regression: a Hessen-only atom is required learning in Bavaria.
-        assertThat(fixture.canonicalGoals.get(hessenPreparation).getApplicability().get("jurisdiction"))
-                .containsExactly("DE-HE");
+        assertThat(learning.seedAtomicGoalIds()).contains(assessment).doesNotContain(foreignPreparation);
+        assertThat(scope.topology().transitivePrerequisites(assessment)).contains(foreignPreparation);
+        assertThat(scope.atomicTargets()).contains(assessment, foreignPreparation);
+        // The premise of this regression: an atom that does not apply in Bavaria is required learning there.
+        assertThat(fixture.canonicalGoals.get(foreignPreparation).getApplicability().get("jurisdiction"))
+                .containsExactly("DE-NW", "DE-SL");
 
-        String learnerId = "unsaved-biology-required-learning-control";
+        String learnerId = "unsaved-mathematics-required-learning-control";
         scope.learner().setSkillpilotId(learnerId);
         when(fixture.learners.findById(learnerId)).thenReturn(Optional.of(scope.learner()));
         var exported = fixture.service.getLearnerLandscapeClosure(learnerId, ROOT, "de");
@@ -254,14 +259,14 @@ class CanonicalRequiredLearningGateTest {
         }
         assertThat(exportedTargets).isEqualTo(scope.atomicTargets());
         assertThat(plannedTargets).isEqualTo(scope.atomicTargets());
-        assertThat(plannedTargets).contains(hessenPreparation, bavarianPreparation);
+        assertThat(plannedTargets).contains(foreignPreparation);
 
         // Keep the independently compiled L, seeds, canonical graph and full mastery intact.
         // Dropping only an emitted target or only its visible definition must fail.
         Map<String, Double> fullMastery = new TreeMap<>();
         scope.graph().keySet().forEach(id -> fullMastery.put(id, 1.0));
         for (boolean removeTarget : List.of(true, false)) {
-            Object broken = withoutEmittedAcquisitionAtom(scope.projection(), hessenPreparation, removeTarget);
+            Object broken = withoutEmittedAcquisitionAtom(scope.projection(), foreignPreparation, removeTarget);
             assertThat(ReflectionTestUtils.<PersonalCurriculumLearningScope>invokeMethod(broken, "learningScope"))
                     .isSameAs(learning);
             assertThatThrownBy(() -> fixture.assertLearningEmission(
@@ -276,7 +281,7 @@ class CanonicalRequiredLearningGateTest {
         }
         verify(fixture.mastery, never()).save(any(Mastery.class));
         verify(fixture.mastery, never()).saveAll(any());
-        assertThat(Files.readAllBytes(BIOLOGY_SOURCE)).isEqualTo(sourceBefore);
+        assertThat(Files.readAllBytes(MATHEMATICS_SOURCE)).isEqualTo(sourceBefore);
     }
 
     private record ResolvedScope(Learner learner, Object projection, Set<String> atomicTargets,

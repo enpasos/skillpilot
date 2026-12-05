@@ -94,6 +94,7 @@ At plan creation, the baseline records which scheduled goals did not yet have ex
 - **Stable IDs:** Evaluation uses stable subject and goal UUIDs rather than display titles or translations.
 - **Deduplication:** Multiple active plans for the same subject merge into one set where each goal ID counts at most once at its earliest valid due date; review/exam blocks add no duplicate due count, and clusters never count on top of their atomic goals.
 - **Explicit mutations only:** Scope, dates, or baselines change only through explicit plan edits. Passing a plan's end date does not silently drop open goals from an active plan. Ambiguous legacy baselines are flagged as non-evaluable rather than guessed from current mastery.
+- **Tasks outside the learner's course (5 December 2026):** A stored plan that names a task the learner's one course no longer offers, or a goal only such a task brought into the learning basis, is read without these entries and stays valid as long as the rest of it carries it; the stored blocks are not rewritten. A plan with nothing left reads as outdated, and ordinary learning stays open. A backup holds and restores the blocks as stored, and a change of the course profile brings the entries back.
 
 <a id="34-implizite-erledigung-und-optionale-explizit-zahlung"></a>
 <a id="sec-implicit-completion"></a>

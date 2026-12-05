@@ -64,6 +64,24 @@ demand. A strict focus whose target waits for a goal outside it leads to the
 broader focus (`setScope`). Nothing stored is rewritten. See the decision at
 the top of `AGENTS.md`.
 
+**A course offers a task only within its course (Product Owner, 5 December
+2026).** For a canonical Gymnasium subject cut to exactly one course (GK or
+LK), a task (exam or practice assessment) whose direct own-subject
+prerequisites, a cluster read as its atomic goals, include a goal of the
+other course only is no goal of the Personal Curriculum: no target, offer,
+count or demand, and goals only it brought in leave the learning basis. A
+prerequisite of another subject never takes a task out; both courses, no
+course and the Bavarian Mathematics view keep every task. One function
+decides it (`CourseTaskScope` in the backend's projection); the app twin
+`app/src/utils/courseTaskScope.ts` serves the learner reading of the unit
+validator, the Cockpit follows what the backend delivers, and authored
+readers (trainer, goal books, exports, view checks) keep every task. Both
+assert `contracts/composition-view/v1.4/examples/course-scope`. Coverage of
+regular targets is computed without these tasks. Nothing stored is rewritten:
+plans are read without the entries (a backup keeps them), a stored active
+task reads not active, a passed result stays and is shown, and a card whose
+origins all left is not counted. See the decision at the top of `AGENTS.md`.
+
 **Quality status outside the maturity ladder (Product Owner, 3 December
 2026).** A curriculum the ladder M0–M7 does not cover is experimental, except
 a course built with units that states `learningUnitCoverage: "complete"`: its

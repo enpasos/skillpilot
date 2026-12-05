@@ -4376,6 +4376,7 @@ class ClaudeV1CompletionRouteIntegrationTest {
         }
 
         var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
+        if (historicalTargetLeftTheCourse(physics, target, today)) return;
         var offered = offerHistoricalHessianGoal(physics, block, target, HistoricalPlanProgress.ONLY_TARGET_OPEN, today);
         // Also the retained task whose section task placement has emptied ("single") starts
         // under its own focus (4 December 2026, PR #373).
@@ -4420,6 +4421,7 @@ class ClaudeV1CompletionRouteIntegrationTest {
         // Full-semester blocks start with the first due goal. For a smaller block, leave its target for last.
         boolean semester = "q3".equals(topic) || "q4".equals(topic);
         var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
+        if (historicalTargetLeftTheCourse(physics, target, today)) return;
         String offered = offerHistoricalHessianGoal(physics, block, target,
                 semester ? HistoricalPlanProgress.ALL_OPEN : HistoricalPlanProgress.ONLY_TARGET_OPEN, today);
         if ("crossAuthoredMaterials".equals(topic)) {
@@ -4454,21 +4456,61 @@ class ClaudeV1CompletionRouteIntegrationTest {
         focus.flush();
         focus.saveAndFlush(new PlannedGoal(learnerRepository.findById(learnerId).orElseThrow(),
                 block.focusGoalIds().getFirst()));
+        // The course rule for tasks (Product Owner, 5 December 2026): the plan reads without what the replay's one
+        // course takes out (the tasks it does not offer and the goals that were in the learning basis only through
+        // them) and stays valid while the rest carries; when nothing is left it is outdated and the learner saves it
+        // anew. The backup restores the block as it held it, and nothing stored changes. A block the rule does not
+        // touch, and every block of both courses, reads as captured.
+        replayCourseExcluded = courseExcludedGoalIds(subject);
+        var expected = captured.stream().map(entry -> new LearnerLearningPlanApi.Block(entry.id(), entry.kind(),
+                entry.goalId(), entry.title(), entry.startDate(), entry.endDate(), entry.date(),
+                entry.atomicGoalIds().stream().filter(id -> !replayCourseExcluded.contains(id)).toList(),
+                entry.goalIds(), entry.active(), entry.unitAssignment())).toList();
+        boolean nothingLeft = expected.stream().allMatch(entry -> entry.atomicGoalIds().isEmpty());
         var original = learningPlans.getPlan(learnerId, subject, day);
-        assertThat(original.stale()).isFalse();
-        assertThat(original.blocks()).isEqualTo(captured);
+        assertThat(original.stale()).isEqualTo(nothingLeft);
+        if (!nothingLeft) assertThat(original.blocks()).isEqualTo(expected);
 
         learners.importLearner(learnerId, learners.exportLearner(learnerId));
         var restored = learningPlans.getPlan(learnerId, subject, day);
-        assertThat(restored.stale()).isFalse();
-        assertThat(restored.blocks()).isEqualTo(captured);
+        assertThat(restored.stale()).isEqualTo(nothingLeft);
+        if (!nothingLeft) assertThat(restored.blocks()).isEqualTo(expected);
+        assertThat(mapper.readValue(storedPlans.findByLearner_SkillpilotIdAndLandscapeId(learnerId, subject)
+                .orElseThrow().getBlocksJson(), new com.fasterxml.jackson.core.type.TypeReference<
+                        List<LearnerLearningPlanApi.Block>>() {})).as("the restored row holds the block as captured")
+                .isEqualTo(captured);
         assertThat(focus.findByLearner_SkillpilotId(learnerId)).extracting(PlannedGoal::getGoalId)
                 .containsExactly(block.focusGoalIds().getFirst());
+        if (nothingLeft) return block;
         var edited = learningPlans.upsert(learnerId, subject, new LearnerLearningPlanApi.UpsertRequest(
                 restored.revision(), "Weiterlernen", restored.blocks()), day);
         assertThat(edited.stale()).isFalse();
-        assertThat(edited.blocks()).isEqualTo(captured);
+        assertThat(edited.blocks()).isEqualTo(expected);
         return block;
+    }
+
+    /** What the course rule takes out for the replay's learner (empty for both courses and no course). */
+    private java.util.Set<String> replayCourseExcluded = java.util.Set.of();
+
+    private java.util.Set<String> courseExcludedGoalIds(String subject) {
+        Object service = org.springframework.test.util.AopTestUtils.getUltimateTargetObject(learners);
+        java.util.Set<String> excluded = org.springframework.test.util.ReflectionTestUtils.invokeMethod(service,
+                "courseExcludedGoalIds", learnerRepository.findById(learnerId).orElseThrow(), subject);
+        return excluded == null ? java.util.Set.of() : java.util.Set.copyOf(excluded);
+    }
+
+    /**
+     * Whether the replay's course takes out the replay's target (course rule for tasks, 5 December 2026). Then no path
+     * offers it, neither the frontier, nor the plan's next goal, nor an explicit resume, and its replay ends here.
+     */
+    private boolean historicalTargetLeftTheCourse(String subject, String target, java.time.LocalDate today) {
+        if (!replayCourseExcluded.contains(target)) return false;
+        assertThat(learners.getUncompactedRichFrontier(learnerId)).noneSatisfy(goal -> assertThat(goal.id()).isEqualTo(target));
+        var plan = learningPlans.getPlan(learnerId, subject, today);
+        if (plan.nextEligibleGoal() != null) assertThat(plan.nextEligibleGoal().goalId()).isNotEqualTo(target);
+        assertThat(learningPlans.resumeExplicitly(learnerId, new LearnerLearningPlanApi.ReconcileRequest(today))
+                .activeGoalId()).isNotEqualTo(target);
+        return true;
     }
 
     private enum HistoricalPlanProgress { ALL_OPEN, ONLY_TARGET_OPEN, TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN }
@@ -4476,6 +4518,11 @@ class ClaudeV1CompletionRouteIntegrationTest {
     private String offerHistoricalHessianGoal(String subject, LearnerLearningPlanApi.Block block, String target,
                                                HistoricalPlanProgress progress, java.time.LocalDate today) {
         assertThat(block.atomicGoalIds()).contains(target);
+        if (progress == HistoricalPlanProgress.ONLY_TARGET_OPEN && !replayCourseExcluded.isEmpty()) {
+            // A task the course takes out no longer keeps the target's demand open: with every covering assessment
+            // of the block passed the target would have no remaining demand and the block would count as complete.
+            progress = HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN;
+        }
         var graph = learners.getLearningPlanCompletionContext(learnerId).canonicalGoals();
         var prerequisites = new CompletionProfileCompiler().normalizePrerequisites(graph);
         var completed = new java.util.LinkedHashSet<String>();
@@ -4536,6 +4583,7 @@ class ClaudeV1CompletionRouteIntegrationTest {
             assertThat(fresh).isEmpty();
         }
         var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
+        if (historicalTargetLeftTheCourse(physics, target, today)) return;
         boolean semester = section.equals("learner/physics-q4");
         String offered = offerHistoricalHessianGoal(physics, block, target,
                 semester ? HistoricalPlanProgress.ALL_OPEN : HistoricalPlanProgress.ONLY_TARGET_OPEN, today);
@@ -4561,6 +4609,7 @@ class ClaudeV1CompletionRouteIntegrationTest {
         var block = replayHistoricalHessianBlock(physics, capture);
         String target = capture.required("target").asText();
         var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
+        if (historicalTargetLeftTheCourse(physics, target, today)) return;
         String offered = offerHistoricalHessianGoal(physics, block, target,
                 HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN, today);
         assertThat(offered).isEqualTo(target);
@@ -4651,6 +4700,7 @@ class ClaudeV1CompletionRouteIntegrationTest {
             assertThat(learners.resolveLearningPlanGoalIds(learnerId, MATH, block.focusGoalIds())).doesNotContain(target);
         }
         var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
+        if (historicalTargetLeftTheCourse(MATH, target, today)) return;
         String offered = offerHistoricalHessianGoal(MATH, block, target, HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN, today);
         assertThat(offered).isEqualTo(target);
         assertHistoricalHessianResume(offered, today);
@@ -4675,6 +4725,7 @@ class ClaudeV1CompletionRouteIntegrationTest {
             assertThat(learners.resolveLearningPlanGoalIds(learnerId, MATH, block.focusGoalIds())).doesNotContain(target);
         }
         var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
+        if (historicalTargetLeftTheCourse(MATH, target, today)) return;
         var offered = offerHistoricalHessianGoal(MATH, block, target, HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN, today);
         assertThat(offered).isEqualTo(target);
         assertHistoricalHessianResume(offered, today);
