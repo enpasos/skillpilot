@@ -612,6 +612,16 @@ for (const [folder, pattern] of [['physik', /^de-he-/], ['mathematik', /^de-he-/
       assert.deepEqual([...trig.examinedGoalIds].sort(), [
         '56fba457-ab98-5b96-963e-ec284458c17f', '58d2f963-4fb9-550d-a832-f5ac60808900',
       ], view.viewId)
+
+      // The growth assessment spans two Q1.3 children. The integral assessment closes just the first child.
+      const growth = learner.taskPlacement!.tasks.get('5886c6e8-2bea-5401-a834-9bd621b04bda')
+      assert(growth, view.viewId)
+      assert.deepEqual([growth.rule, growth.unitId], ['moves', 'he-upper-1-q1-3'], view.viewId)
+      for (const id of ['e7350739-c89f-5c7b-b4d1-717d6a767298', 'df7338ef-65ba-5ece-8aec-7f520dfe5710']) {
+        assert.equal(growth.examinedGoalIds.includes(id), view.scope.courseProfile === 'LK', view.viewId)
+      }
+      assert.equal(learner.taskPlacement!.tasks.get('2a371566-b59c-5e32-98b4-c2e41e2b7280')?.unitId,
+        'he-upper-1-q1-3-integral-function', view.viewId)
     }
     views++
   }

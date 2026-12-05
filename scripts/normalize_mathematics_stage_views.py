@@ -41,6 +41,7 @@ class Normalizer:
         self.root = Path(root)
         self.goals = {}
         self.he_introductory_analysis = read(self.root / 'app/scripts/config/math-he-e-analysis-groups.json')
+        self.he_q1_analysis = read(self.root / 'app/scripts/config/math-he-q1-analysis-groups.json')
         self.math_atoms = set()
         for path in (self.root / 'curricula/DE/Gymnasium/canonical').glob('*.json'):
             goals = read(path).get('goals', [])
@@ -2077,7 +2078,7 @@ class Normalizer:
             if spatial < pythagoras:
                 children[spatial], children[pythagoras] = children[pythagoras], children[spatial]
 
-    def group_he_introductory_analysis(self, view):
+    def group_he_analysis(self, view):
         scope = view['scope']
         if scope.get('jurisdiction') != 'DE-HE' or scope.get('stage') == 'SekI':
             return view
@@ -2156,13 +2157,60 @@ class Normalizer:
         if phase_tasks:
             index = phase['children'].index(fields[6]) + 1
             phase['children'][index:index] = phase_tasks
+        self.group_he_q1_analysis(contents)
         self.declare_orders(view)
         return view
+
+    def group_he_q1_analysis(self, sections):
+        """Keep reviewed references intact while restoring the same Q1 split on derived inputs."""
+        integrals = sections['he-upper-1-q1-3']
+        applications = sections['he-upper-1-q1-4']
+        groups = self.he_q1_analysis['q13Children']
+        transfers = self.he_q1_analysis['q14Transfers']
+        order = {group['id']: group['goalIds'] for group in groups}
+        order[applications['id']] = transfers
+        owners = {goal: key for key, goals in order.items() for goal in goals}
+        collected = defaultdict(list)
+
+        def collect(entry, retained):
+            if not entry.get('goalId') or entry.get('projectionRole') == 'prerequisiteOnly':
+                retained.append(entry)
+                return
+            goal = entry['goalId']
+            atoms = self.atoms(goal) if entry['kind'] == 'canonicalSubtree' else {goal}
+            destinations = {owners.get(atom) for atom in atoms}
+            if len(destinations) != 1:
+                raise ValueError(f'{self.current_view_id}: mixed reference in Q1 analysis: {goal}')
+            destination = destinations.pop()
+            if destination is None:
+                retained.append(entry)
+            else:
+                index = min(order[destination].index(atom) for atom in atoms)
+                collected[destination].append((index, entry))
+
+        for field in (integrals, applications):
+            retained = []
+            for entry in field['children']:
+                if entry.get('id') in order:
+                    for nested in entry['children']:
+                        collect(nested, retained)
+                else:
+                    collect(entry, retained)
+            field['children'] = retained
+
+        def ordered_entries(key):
+            return [entry for _, entry in sorted(collected[key], key=lambda pair: pair[0])]
+
+        for group in groups:
+            entries = ordered_entries(group['id'])
+            if entries:
+                integrals['children'].append(structure(group['id'], group['label'], entries))
+        applications['children'][0:0] = ordered_entries(applications['id'])
 
     def normalize(self, value):
         self.current_view_id = value['viewId']
         try:
-            return self.group_he_introductory_analysis(self.apply_planar_vector_places(self.normalize_base_view(value)))
+            return self.group_he_analysis(self.apply_planar_vector_places(self.normalize_base_view(value)))
         finally:
             self.current_view_id = None
 

@@ -4613,4 +4613,28 @@ class ClaudeV1CompletionRouteIntegrationTest {
             throws java.io.IOException {
         return historicalSectionPlanSelections("/fixtures/he-math-e-before-cut-20261204.json");
     }
+
+    @ParameterizedTest(name = "{0}, {1}, {2}: {3}")
+    @org.junit.jupiter.params.provider.MethodSource("historicalMathQ1PlanSelections")
+    void hessianMathQ1CutKeepsHistoricalPlanSelections(String stage, String duration, String course, String section,
+                                                       com.fasterxml.jackson.databind.JsonNode capture) throws Exception {
+        learners.chooseLevelCompletion(learnerId, new LevelCompletionActionRequest("leaveProfile", PROFILE, null, null, version()));
+        configureSubjectTestCurriculum(duration, stage, course, "DE-HE", MATH);
+        var block = replayHistoricalHessianBlock(MATH, capture, "09f47964-2cd0-410e-93ee-9632b582fc91");
+        String target = capture.required("target").asText();
+        if (section.equals("learner/he-upper-1-q1-3")) {
+            // The form-ansatz goal moved to Q1.4, but an existing Q1.3 plan keeps its original selection.
+            assertThat(block.atomicGoalIds()).contains(target);
+            assertThat(learners.resolveLearningPlanGoalIds(learnerId, MATH, block.focusGoalIds())).doesNotContain(target);
+        }
+        var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
+        var offered = offerHistoricalHessianGoal(MATH, block, target, HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN, today);
+        assertThat(offered).isEqualTo(target);
+        assertHistoricalHessianResume(offered, today);
+    }
+
+    private static java.util.stream.Stream<org.junit.jupiter.params.provider.Arguments> historicalMathQ1PlanSelections()
+            throws java.io.IOException {
+        return historicalSectionPlanSelections("/fixtures/he-math-q1-before-cut-20261205.json");
+    }
 }
