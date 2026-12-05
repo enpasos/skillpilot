@@ -578,6 +578,49 @@ class MathematicsStageViewsTest(unittest.TestCase):
         self.assertEqual(self.normalizer.normalize(candidate), view)
         self.assertEqual(self.normalizer.normalize(view), view)
 
+    def test_hessian_q1_analysis_retains_references_and_real_sibling_order(self):
+        def sections(nodes):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    yield node
+                    yield from sections(node['children'])
+
+        integral = 'he-upper-1-q1-3'
+        applications = 'he-upper-1-q1-4'
+        expected = [integral + '-' + suffix for suffix in ('integral-function', 'exponential-products', 'growth-decay')]
+        transfers = ['dc3c6e19-8ac2-532c-8d64-ca6e3d3f5cd9', 'd108ec1f-2c8f-5267-be75-10e1b77edd7a',
+                     '5ccf0d90-2967-576e-8f72-f002792d8515']
+        for course in ('gk', 'lk'):
+            for name in (course, course + '-g8', course + '-g9', 'sekii-' + course):
+                with self.subTest(view=name):
+                    view = read(VIEW_DIR / f'de-he-{name}.view.json')
+                    by_id = {node['id']: node for node in sections(view['rootNodes'])}
+                    fields = by_id[integral]['children']
+                    prep, = (entry for entry in fields if entry.get('projectionRole') == 'prerequisiteOnly')
+                    self.assertEqual(prep['goalId'], 'ead1f5ce-fdf4-5591-8982-395001017848')
+                    self.assertEqual([entry['id'] for entry in fields if entry['kind'] == 'structure'], expected)
+                    self.assertEqual(by_id[integral]['childOrder']['after'], [])
+                    self.assertEqual([by_id[key]['childOrder']['after'] for key in expected], [[], [], []])
+                    retained = by_id[expected[1]]['children']
+                    subtree, = (ref for ref in retained if ref.get('goalId') == '05946a6a-b41e-5cec-8a39-237f889f4d93')
+                    self.assertEqual(subtree['kind'], 'canonicalSubtree')
+                    self.assertEqual(self.normalizer.atoms(subtree['goalId']), {
+                        '164921f6-3bf7-5efc-a438-ea4759dca9ef', 'b71c332f-ef9d-5c27-983b-7103269ff419'})
+                    self.assertEqual([ref['goalId'] for ref in by_id[applications]['children']], transfers + [
+                        '6d89d813-29dc-5e76-b004-98ed6b6fe8ce', '12f4b957-da3d-53d5-a924-45a634ab8d44'])
+                    edges = {(edge['after'], edge['unit']) for edge in by_id['q1']['childOrder']['after']}
+                    self.assertIn(('he-upper-1-q1-1', applications), edges)
+                    self.assertIn((integral, 'he-upper-1-q1-5'), edges)
+                    self.assertNotIn((integral, applications), edges)
+                    if name.endswith(('-g8', '-g9')):
+                        # Replay both old field locations through each derived duration, preserving whole references.
+                        original = copy.deepcopy(view)
+                        joint = by_id[applications]['children'].pop(0)
+                        by_id[integral]['children'].append(joint)
+                        retained.remove(subtree)
+                        by_id[integral]['children'].append(subtree)
+                        self.assertEqual(self.normalizer.normalize(view), original)
+
     def test_all_live_mathematics_views_are_normalized(self):
         paths = sorted((ROOT / 'curricula/DE/Gymnasium/composition-views/mathematik').glob('*.view.json'))
         self.assertEqual(len(paths), 100)
