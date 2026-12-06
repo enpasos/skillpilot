@@ -6,12 +6,12 @@ SkillPilot Coach plugin: `skillpilot-coach-v1` up to version 1.1.16 and
 plugin candidate; the marketplace mechanism itself does not alter that
 candidate. It is not an Anthropic-curated or Anthropic-verified listing.
 Version 1.2.0 was published in the personal Marketplace on 4 December 2026,
-under the plugin's new name. Version 1.2.1, which adds the plugin icon, is
-published there since 5 December 2026; it is not submitted. Version 1.2.2,
-whose README and setup guide are the public listing texts, is on `main` and
-pinned as the Marketplace export; it is not published (next section).
-Claude Code installation from the public source and the manual update from
-1.2.0 have been verified, and what an installation of the earlier plugin shows
+under the plugin's new name. Version 1.2.1, which adds the plugin icon, was
+published there on 5 December 2026. Version 1.2.2, whose README and setup
+guide are the public listing texts, is published there since 6 December 2026;
+it is not submitted (next section).
+Claude Code installation from the public source and the manual updates from
+1.2.0 to 1.2.1 and from 1.2.1 to 1.2.2 have been verified, and what an installation of the earlier plugin shows
 after the Marketplace update has been observed there. Acceptance in a learner’s
 Claude Web session remains open; Android chat is deferred.
 
@@ -22,9 +22,9 @@ packaged `README.md` and `SETUP.md` become the public texts for learners and
 for Anthropic's reviewers before the plugin is submitted. Until 1.2.1 both
 files also carried internal release state, such as candidate, gate and
 evidence notes, that a learner cannot use and a listing should not show.
-Version 1.2.2 is prepared and not published: the Marketplace, the website
-download and every installation still carry 1.2.1. Nothing has been
-submitted.
+Version 1.2.2 was prepared first and published in the personal Marketplace on
+6 December 2026 (below); the website download still carries 1.2.1. Nothing
+has been submitted.
 
 Version 1.2.2 changes the two texts and, in `plugin.json`, the version and
 the publisher's name, and nothing else. The Product Owner decided the same day
@@ -60,8 +60,9 @@ build against its archived dossier.
 The source of 1.2.2 reached `main` with
 [SkillPilot PR #400](https://github.com/enpasos/skillpilot/pull/400), merge
 commit `a704ef63d26b09fd2d97c5e41bd739fa0e2ffe83`. On 5 December 2026 the
-Product Owner handed Claude all remaining rollout tasks and approved its
-merges; within them Claude pinned 1.2.2 and prepared its Marketplace export.
+Product Owner handed Claude all remaining rollout tasks, including Marketplace
+publications, and approved its merges; within them Claude pinned 1.2.2,
+prepared its Marketplace export and published it.
 
 The Marketplace export is pinned to 1.2.2:
 `node scripts/claude_marketplace_release.mjs check` reports
@@ -85,11 +86,50 @@ Code 2.1.332 passed on the export, with the install-line advice as their only
 remark, and an isolated profile installed 1.2.2 from it, enabled and with the
 permanent endpoint.
 
-Version 1.2.2 is not published in the Marketplace, which still offers 1.2.1;
-it is published there only when the Marketplace pull request is merged. The
-package checks of 1.2.2 are not recorded yet. After the publication, the real
-Marketplace update from 1.2.1 is tested, as step 9 of the subsequent releases
-requires. The submission needs its own instruction.
+The pin was merged into SkillPilot `main` with
+[SkillPilot PR #402](https://github.com/enpasos/skillpilot/pull/402), merge
+commit `e660c0bf69cdf7d704a85d6ff26ae1f321441259`. The complete
+[CI](https://github.com/enpasos/skillpilot/actions/runs/47579958991) of
+SkillPilot `main` at `2a7e49df824da9e885b5384d82d42b1e72b3a4ce`, which
+contains pull requests #400 and #402 and also #401, passed. Production still
+serves SkillPilot `main` commit `fd588ad428f02865c80e5f4c00aa11ad07380c8b`
+and with it the 1.2.1 download; skillpilot.com serves the 1.2.2 download only
+after the Product Owner deploys a `main` commit that contains pull request
+#400.
+
+The Marketplace pull request, which moves the export to 1.2.2 with the public
+listing texts and the owner name "enpasos", was squash-merged with a head-SHA
+guard on 6 December 2026 as public revision
+`b6733346294bbdd05eff9ab2b7c6388c259aed68`. The workflow on that revision
+passed.
+`node scripts/claude_marketplace_release.mjs verify-repository` passed
+against the public `main`: it cloned the public HTTPS repository at that
+revision, found all thirteen files equal to the canonical export (tree SHA-256
+`ce38fb8eaf6b08292337fbb59fe7e05902fe5ae12904946d7070e65a786f4683`), rebuilt
+the archive above, passed both strict validators of the local Claude Code
+2.1.332 and installed the plugin in an isolated profile from the public
+source. Repository verification was recorded at `2026-12-06T00:19:24.099Z`.
+
+The same disposable Claude Code 2.1.332 profile that had been updated from
+1.2.0 to 1.2.1 (next section) had `skillpilot-coach` 1.2.1 installed, enabled
+and with the endpoint `https://mcp-claude.skillpilot.com/mcp`. After the
+publication, `claude plugin marketplace update skillpilot-marketplace` moved
+its checkout to revision `b6733346`, and
+`claude plugin update skillpilot-coach@skillpilot-marketplace --scope user`
+answered
+`Plugin "skillpilot-coach" updated from 1.2.1 to 1.2.2 for scope user. Restart to apply changes.`
+at 00:19:34 UTC. The plugin remained enabled with the same endpoint. All
+eight installed files matched the files of the export byte for byte. This
+proves the explicit CLI update route, not automatic delivery or a learning
+flow in Claude Web.
+
+Version 1.2.2 is published in the personal Marketplace and not submitted. The
+release record marks it as `published_pending_acceptance`; only the public
+repository evidence passes. The first-party guide decision and the
+real-account checks remain pending, as do the package checks of 1.2.2 and the
+public source review of the plugin dossier. Deploying the website download
+and the submission each need the Product Owner's instruction.
+[Marketplace PR #22](https://github.com/enpasos/skillpilot-claude-marketplace/pull/22) · [PR validation](https://github.com/enpasos/skillpilot-claude-marketplace/actions/runs/47579873334) · [Published revision validation](https://github.com/enpasos/skillpilot-claude-marketplace/actions/runs/47587117249)
 
 ## 1.2.1 listing icon and privacy URL
 
@@ -1557,8 +1597,7 @@ bound in the marketplace lane.
 - Marketplace name: `skillpilot-marketplace`
 - Technical plugin name: `skillpilot-coach-v1` up to version 1.1.16,
   `skillpilot-coach` from version 1.2.0 on
-- Published personal Marketplace version: `1.2.1`; pinned export awaiting
-  publication: `1.2.2`
+- Published personal Marketplace version: `1.2.2`
 - Plugin source: `./plugins/skillpilot-coach-v1` up to version 1.1.16,
   `./plugins/skillpilot-coach` from version 1.2.0 on
 - Version authority: `.claude-plugin/plugin.json` of that plugin folder only

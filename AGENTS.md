@@ -1859,11 +1859,14 @@ was submitted, deployed or published.
   was pinned to it (source commit `f458a3a46b`). 1.2.1 was published in the
   personal Marketplace on 5 December 2026 (public revision `4c12e53dd6`,
   Marketplace pull request #21) and not submitted; deploying and submitting
-  stay his instructions. Version 1.2.2 (5 December 2026, prepared, not
-  published) makes `README.md` and `SETUP.md` the public listing texts for
+  stay his instructions. Version 1.2.2 (prepared 5 December 2026, published
+  in the personal Marketplace on 6 December 2026, public revision
+  `b673334629`, Marketplace pull request #22, not submitted) makes `README.md` and `SETUP.md` the public listing texts for
   learners and Anthropic's reviewers, names the publisher simply as "enpasos" in the manifest and the README, and
   changes nothing else. Its source is on `main` since pull request #400, and
-  the Marketplace export is pinned to it (source commit `a704ef63d2`). (2) The first
+  the Marketplace export was pinned to it (source commit `a704ef63d2`, pull
+  request #402). Production still serves the 1.2.1 download until he deploys
+  a `main` commit that contains #400. (2) The first
   carousel image shows the opening of upper-stage Mathematics; the Physics
   opening image spells "erklaeren". (3) Evidence for the four shared security
   records (24-hour learning session, separation of OAuth and learning
@@ -1896,9 +1899,9 @@ was submitted, deployed or published.
   `company.name` in `ai/claude/connector-v1/directory-listing.json` keeps the
   full name: it stands outside the shown listing copy and names the
   organization that submits and owns the listing; should the portal show it
-  as the public developer name, it becomes "enpasos". The owner name of the
-  Marketplace export stays as published with 1.2.1, because the release tool
-  pins it, and changes with the next Marketplace publication. (2) The yellow
+  as the public developer name, it becomes "enpasos". The Marketplace
+  names its owner "enpasos" from 1.2.2 on (published 6 December 2026); the
+  published 1.2.1 and 1.2.0 keep the full name in their history. (2) The yellow
   paper-plane icon is his company's own work and its rights lie with enpasos;
   the statement is recorded in `candidate-icon-provenance` (status
   `recorded`), and the portal rendering check stays open. (3) The submission
