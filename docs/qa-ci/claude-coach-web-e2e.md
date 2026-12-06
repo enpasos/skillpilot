@@ -225,6 +225,23 @@ the program:
   context and repeated the same call successfully in the same turn. Any other
   `STALE_STATE` stays unexpected.
 
+The second complete run, `2026-12-06T08-19-44.996Z`, from 08:19 to 09:34 UTC,
+ran with these changes at commit `676a15f17c` with a clean working tree,
+SkillPilot Coach 1.2.2 and production on the same build throughout; no test
+learner was left. `unit-choice-cards-recall` passed 40 of 40 checks, with the
+saved card check identified and the `STALE_STATE` after the card practice
+recovered. The run ended `failed` with eight of nine scenarios passed:
+`plan-subject-switch` failed `tool-succeeded:resume_skillpilot_learning_plan`,
+and the tool coverage missed that tool. The scenario was at fault, not the
+coach. Its simulated learner (persona `strong`) asked in the opening to go on
+with mechanics. After saving the opening, the coach started the next Physics
+goal of the plan by switching to Physics. When the learner then asked to
+continue with the plan, that goal was active, and the server instructions
+forbid a resume while a goal is active. In the first run the coach had called
+the resume tool already in the opening turn. The opening of that scenario now
+uses the persona `orientation`, which closes the opening without asking to
+continue (see [Claude plugin pre-check with a real model](claude-plugin-e2e.md)).
+
 ## How it works
 
 Three parties take part, and each does one thing:

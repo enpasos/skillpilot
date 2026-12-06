@@ -64,10 +64,15 @@ The suite is `ai/claude/plugin-e2e/scenarios.json`.
 | `unit-choice-cards-recall` | In the Linear Algebra course asks for the areas, chooses unit U1, completes its opening, switches to a named goal and masters it, rates cards in the card component, then has the unit's cards checked | Navigation options, focus, active goal, card practice and Verified Recall with its answers and results succeed; exactly two goals are stored as completed, among them the goal the learner named; the backend stores at least one card rating during the card practice, and at least one more card is stored as passed in Verified Recall |
 | `plan-subject-switch` | Has followed learning plans for Mathematics and Physics; after the start asks to switch to Physics, completes the opening there and asks to continue with the plan | A goal image is displayed, the subject is switched and the plan resumed; exactly one goal is stored as completed, not the one active at the start, and the active goal changed |
 
-Four personas are played by a second model call without tools: `strong`,
+Five personas are played by a second model call without tools: `strong`,
 `pressure`, `examinee`, who hands in a complete exam solution in one message,
-and `recall`, who answers card questions. That call sees only what a learner
-would see.
+`orientation`, who completes an opening without asking to continue, and
+`recall`, who answers card questions. That call sees only what a learner
+would see. `plan-subject-switch` uses `orientation` for its opening. With
+`strong`, the learner asked to go on in the opening, the coach started the
+next goal there, and the later request to continue with the plan found that
+goal active, so the plan could not be resumed (run
+`2026-12-06T08-19-44.996Z`).
 
 Checks that apply to every scenario:
 
