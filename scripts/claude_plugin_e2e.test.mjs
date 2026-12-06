@@ -73,6 +73,11 @@ test('the committed suite and configuration are valid and bound to the candidate
   // The suite must cover the happy path, a refusal to store without evidence, the session boundary,
   // and every connector tool and both MCP Apps (an exam, unit and goal choice with cards, two plans).
   for (const id of ['first-session-journey', 'pause-after-start', 'no-result-without-evidence', 'missing-session', 'unknown-session', 'permanent-id-offered', 'direct-exam', 'unit-choice-cards-recall', 'plan-subject-switch']) assert.ok(scenario(id), `Missing scenario ${id}`)
+  // The opening before "Mach bitte mit meinem Lernplan weiter" must not ask to continue: the coach
+  // would start the next goal there, and with an active goal the plan is never resumed (run
+  // 2026-12-06T08-19-44.996Z with the persona strong).
+  assert.equal(scenario('plan-subject-switch').turns.find(turn => turn.id === 'opening').persona, 'orientation')
+  assert.match(suite.personas.orientation, /Sage nicht, dass du weitermachen/u)
 })
 
 test('malformed suites are rejected', () => {
