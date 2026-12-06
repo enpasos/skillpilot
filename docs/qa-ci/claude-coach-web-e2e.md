@@ -193,6 +193,38 @@ subject (`plan-subject-switch`). Besides its status, a run is evidence for
 that record only when its report states `toolCoverage.complete` (see
 [Report](#report)).
 
+The first complete run of the nine scenarios, `2026-12-06T06-13-53.450Z`, on
+6 December 2026 from 06:13 to 08:00 UTC, ended `failed` with eight of nine
+scenarios passed and `toolCoverage.complete` false. It ran at commit
+`82c5eeac84` with a clean working tree, with SkillPilot Coach 1.2.2 installed
+in the account and with production on build
+`2a7e49df824d-2026-12-06T05:58:12.500Z` throughout; no test learner was left.
+The coach did what `unit-choice-cards-recall` asks: it set the unit and the
+named goal, completed the opening and that goal, opened the card component,
+in which one card was rated and stored, and passed the card check, which
+the backend stored. Four checks of that scenario failed for two reasons of
+the program:
+
+- claude.ai displayed the save of the card check as "Used skillpilot: Record
+  Verified Recall Results" and spread its list `results` over numbered fields
+  ("Results 1 card id", "Results 1 passed"). The program knew no such field
+  and did not identify the call (`tools-known`,
+  `tool-succeeded:record_skillpilot_verified_recall_results`, and the missing
+  tool in the coverage). Since its stop condition was never met, the last
+  turn went on: the simulated learner answered the task of the next goal,
+  and the coach stored a third goal where the scenario allows two
+  (`backend-newly-mastered-limit`). The program now reads numbered fields
+  back as the list; with it, every call recorded in this run is identified.
+- The coach's first call after the card practice,
+  `start_skillpilot_verified_recall`, met `STALE_STATE`: the component's
+  rating had raised the state version the coach last read. The coach reloaded
+  the context and repeated the call successfully in the same turn, as the
+  server instructions require (`tools-no-unexpected-errors`). Such an answer
+  is now expected for the first connector call after a card practice, and
+  `stale-state-after-cards-recovered` checks that the coach reloaded the
+  context and repeated the same call successfully in the same turn. Any other
+  `STALE_STATE` stays unexpected.
+
 ## How it works
 
 Three parties take part, and each does one thing:
@@ -229,7 +261,9 @@ top-level fields as displayed (`responseTopLevel`), whether the page shortened
 the response (`responseTruncated`), whether the page marked the call as
 failed (`isError`, `null` when the agent cannot tell), and the tool `name`
 only when the page displays it. The agent never derives a tool name; the
-program does. The agent never uses an entry of Claude Code's `/chrome` menu
+program does. The page may spread a list of the request over numbered fields
+("Results 1 card id", "Results 1 passed"); the program reads them back as the
+list `results`. The agent never uses an entry of Claude Code's `/chrome` menu
 and never installs or reconnects the browser extension.
 
 A `card-practice` action types nothing into the chat. The coach's last answer

@@ -321,6 +321,15 @@ test('a displayed call is told apart by its name, then its request, then its res
   // A displayed name wins, an unknown field fits nothing.
   assert.equal(identify({ label: 'skillpilot · set_skillpilot_focus', request: write }).identifiedBy, 'displayed-name')
   assert.deepEqual(identify({ request: { 'Learning session id': 's', Mystery: 1 } }).candidates, [])
+  // The page spreads a list over numbered fields (run 2026-12-06T06-13-53.450Z): the saved card
+  // check is told apart by its fields and its title in the label, and the list is read back.
+  const recorded = { 'Client request id': 'c', 'Expected state version': 7, 'Grading capability': 'g', Language: 'de', 'Learning session id': 's', 'Results 1 card id': 'k1', 'Results 1 passed': true, 'Results 2 card id': 'k2', 'Results 2 passed': false }
+  assert.deepEqual(identify({ label: 'Used skillpilot: Record Verified Recall Results', request: recorded }), { name: 'record_skillpilot_verified_recall_results', identifiedBy: 'request-fields', candidates: ['record_skillpilot_verified_recall_results'], request: { fields: { clientRequestId: 'c', expectedStateVersion: 7, gradingCapability: 'g', language: 'de', learningSessionId: 's', results: [{ cardId: 'k1', passed: true }, { cardId: 'k2', passed: false }] }, unknown: [] } })
+  assert.deepEqual(technicalRequest({ 'Learning session id': 's', 'Goal ids 1': 'a', 'Goal ids 2': 'b' }, inputs).fields, { learningSessionId: 's', goalIds: ['a', 'b'] })
+  // A numbered field of no input, a list displayed whole beside its entries and mixed entries stay unknown.
+  assert.deepEqual(technicalRequest({ 'Learning session id': 's', 'Mystery 1 card id': 'k' }, inputs).unknown, ['Mystery 1 card id'])
+  assert.deepEqual(technicalRequest({ 'Learning session id': 's', Results: [], 'Results 1 passed': true }, inputs).unknown, ['Results 1 passed'])
+  assert.deepEqual(technicalRequest({ 'Learning session id': 's', 'Results 1': 'k', 'Results 2 passed': true }, inputs).unknown, ['Results 1', 'Results 2 passed'])
   // An activated goal names the goal it activated, also without the field "Redirect".
   assert.deepEqual(identify({ request: write, responseTopLevel: ['Status', 'State version', 'Activated goal id', 'Redirect applied'] }), { name: 'set_skillpilot_active_goal', identifiedBy: 'request-and-result-fields', candidates: ['set_skillpilot_active_goal'], request: { fields: { clientRequestId: 'c', expectedStateVersion: 3, goalId: 'g', learningSessionId: 's' }, unknown: [] } })
   // Three reading tools take the same fields. The coach context shows "Level completion"; the
