@@ -1,0 +1,45 @@
+# Hessen · Physik Oberstufe · Diodenaufgaben
+
+Die acht hessischen Physikansichten mit Oberstufe stellen zwei Aufgaben aus „Halbleiter und Dioden: notwendige Vorbereitung“ (`physics-semiconductor-sekii`) ans Ende von „Dioden“ (`physics-final-diode-sekii`): „Prüfungsaufgabe: Bewegliche Ladungsträger beim Dotieren erklären“ (`a8d99168`) und „Prüfungsaufgabe: Diodenpolung aus einer Kennlinie beurteilen“ (`8670cff6`). Betroffen sind die stufenübergreifenden Ansichten `de-he-gk`, `de-he-lk` (ohne Dauer), `de-he-gk-g8`, `de-he-lk-g8`, `de-he-gk-g9` und `de-he-lk-g9` sowie die Ansichten der reinen Oberstufe `de-he-sekii-gk` und `de-he-sekii-lk`. Der Schritt `author_diode_task_places` des Erzeugers `scripts/generate_hessen_physics_stage_views.py` schreibt den Wechsel; er gilt auch in G8, weil der Erzeuger alle acht Ansichten schreibt. Katalog, Aufgaben, Zieltexte, Kanten, Karten, die hessischen Ansichten der Sekundarstufe I und die Ansichten aller anderen Länder bleiben unverändert. [Referenzorte](reference-place-successor.actual.json) · [K4-Beleg](k4-current-offer.successor.actual.json)
+
+## Warum
+
+Jede der beiden Aufgaben verlangt direkt genau ein Ziel: `a8d99168` das Ziel „Dotierung mit einem einfachen Ladungsträgermodell erklären“ (`9f265f49`), `8670cff6` das Ziel „Durchlass- und Sperrverhalten einer Diode an einer Kennlinie erklären“ (`dc55adac`). Beide Ziele sind in diesen Ansichten Vorbereitungen. Ihr Lernort (`acquisitionPlacement`) liegt in „Dioden“; im Halbleiter-Abschnitt stehen sie nur als Verweis ohne Lernort (`prerequisiteOnly`). Eine Aufgabe gehört an den Ort, an dem gelernt wird, was sie prüft.
+
+## Zahlen und ihre Lesart
+
+Jede Zahl nennt ihre Lesart. **Verfasster Ort** heißt: so steht es in der Ansichtsdatei. **Lernort** heißt: so liest es der Lernpfad des Lernenden nach der Aufgabenregel vom 3. Dezember 2026 (`TaskUnitPlacement` im Backend, `taskUnitPlacement.ts` in der App und im Prüfer der Lerneinheiten).
+
+| Ansichten | „Dioden“: Einträge | „Dioden“: reguläre Ziele | Halbleiter: Einträge | Halbleiter: reguläre Ziele |
+|---|---:|---:|---:|---:|
+| `de-he-gk`, `de-he-lk`, `de-he-gk-g8`, `de-he-lk-g8`, `de-he-gk-g9`, `de-he-lk-g9` | 6 → 8 | 3 → 5 | 4 → 2 | 2 → 0 |
+| `de-he-sekii-gk`, `de-he-sekii-lk` | 9 → 11 | 3 → 5 | 4 → 2 | 2 → 0 |
+
+Alle Zahlen der Tabelle sind **verfasster Ort**. Der Halbleiter-Abschnitt behält Kennung, Bezeichnung und seine zwei Einträge `prerequisiteOnly` (`9f265f49`, `dc55adac`); er trägt kein reguläres Ziel mehr. Die Reihenfolge der Kinder des Felds „Festkörperphysik“ rechnet der Erzeuger aus dem tatsächlichen Bedarf neu: Die Kante „Halbleiter nach Dioden“ entfällt, „Transistor nach Dioden“ bleibt. Jede Ansicht behält ihre Einträge Ziel für Ziel, mit Rolle und Lernort-Merkmal; je Ansicht ändern sich genau zwei Pfade (16 Verweise in acht Ansichten). Keine Abschnittskennung verschwindet.
+
+**Lernort.** Vorher ließ die Aufgabenregel beide Aufgaben im Halbleiter-Abschnitt (`staysNoExaminedGoal`: sie prüfen dort kein reguläres Ziel), und der Abschnitt war nur durch sie eine Lerneinheit. Nachher stehen sie in „Dioden“ (`stays`, Einheit „Dioden“, geprüfte reguläre Ziele: keine; W9 unten). Der Halbleiter-Abschnitt ist keine Lerneinheit mehr; in GK und LK hält er im Lernbaum seine zwei Vorbereitungen.
+
+**Zusammengeführte Ansicht GK+LK (Lernort).** Das Zusammenführen der Kursprofile hält jedes Ziel nur einmal. Dort liegen beide Vorbereitungen mit ihrem Lernort in „Dioden“, und der Halbleiter-Abschnitt hält schon auf dem Ausgangsstand nur die zwei Aufgaben, nach dem Wechsel kein Ziel mehr (der Abschnitt bleibt als leerer Knoten, das Cockpit zeigt ihn nicht). Ein gespeicherter Planblock oder Fokus auf ihm liest sich seit dem vorausgehenden Backend-Commit wie ein Abschnitt, den die Aufgabenregel geleert hat: Der Block behält, was er erfasst hat, die Aufgaben werden unter ihrem eigenen Fokus angeboten, und der gespeicherte Fokus liest sich für Lernpfad und Coach als „Festkörperphysik“. Eine neue Auswahl des Abschnitts enthält nichts; einen Fokus auf ihn lehnt das Backend ab.
+
+**Prüfer der Lerneinheiten** (`validate:learning-units`, Physik in allen 91 Ansichten, **Lernort**): Lerneinheiten 4209 → 4201 (−8, der Halbleiter-Abschnitt in den acht Ansichten); Aufgaben, die in einem Abschnitt mit Verständniszielen bleiben (`stay`), 433 → 449 (+16, zwei Aufgaben in acht Ansichten), davon ohne geprüftes reguläres Ziel (`stayNone`) 16 → 32; Aufgaben ohne geprüftes Ziel oder ohne gemeinsame Einheit (`stray`) 617 → 601 (−16); Befunde der Stufe 2 11175 → 11143, der Stufe 3 24546 → 24530, der Stufe 1 0 → 0. Mathematik und alle anderen Fächer unverändert.
+
+**Fortschrittsanzeige** (`scripts/progress_dashboard.py`, Hessen, **Lernort**: die Anzeige liest die Ansicht, wie das Backend sie für Lernende projiziert, mit der Aufgabenregel; sie verschiebt keine der beiden Aufgaben, vorher nicht und nachher nicht): Physik Oberstufe Aufgaben in der Einheit dessen, was sie prüfen (`placed`), 114 → 116 von 116, Lerneinheiten (`sections`) 98 → 97; Q4 `placed` 24 → 26 von 26, `sections` 27 → 26; Physik gesamt `placed` 150 → 152 von 152, `sections` 128 → 127. Mit der Einheit entfallen ihre englische Bezeichnung und ihr Platz für ein Versprechen (`labels` 21 von 98 → 20 von 97, `promises` 0 von 98 → 0 von 97). Mathematik und die Sekundarstufe I unverändert.
+
+**Mathematikbindung und Zeitlage.** `app/scripts/config/math-foreign-acquisition-demand-v2.json` ändert nur die acht Ansichts-Hashes (`currentPhysicsSourcePins`); keine der beiden Aufgaben hat eine Mathematikvoraussetzung. Die Zeitlage der Mathematikvoraussetzungen der Physik ist zeilengleich (2.146 Zeilen, keine Änderung). Der K4-Beleg der Pfeilprüfung ändert nur die acht Ansichts-Hashes; der Zeiger in `scripts/config/physics-arrow-current-receipts.json` steht auf dem neuen Beleg in diesem Ordner.
+
+## Gespeicherte Lernpläne
+
+Auf dem Ausgangsstand `76021e4942` wurden für zwölf Profile (Sekundarstufe II G9 sowie stufenübergreifend G8, G9 und ohne Dauer, jeweils GK, LK und GK+LK) Planblöcke auf vier Fokusse angelegt, jeweils im Lernbaum und im verfassten Baum: Halbleiter-Abschnitt, „Dioden“, Feld „Festkörperphysik“ und Q4. Alle 96 Blöcke wurden auf dem Ausgangsstand und auf den neuen Ansichten eingespielt und streng verglichen: Laden, Sicherung und Wiederherstellung, unveränderte Bearbeitung, gespeicherte Auswahl, Zielangebot, Fortschrittszähler und ausdrückliche Fortsetzung sind in allen 96 gleich. Der vollständige Vergleich liegt außerhalb des Repositorys (`planvergleich.actual.json`, SHA-256 `5d6c2d29db790ac51a00ab74ea18289d5fee5b9f920c58e5b7a8427263c6dc4f`).
+
+- Eine neue Auswahl von „Dioden“ enthält beide Aufgaben zusätzlich (24 Fälle); Feld und Q4 enthalten dieselbe Menge (48 Fälle). Eine neue Auswahl des Halbleiter-Abschnitts enthält keine der beiden Aufgaben: in GK und LK die zwei Vorbereitungen (16 Fälle), in GK+LK nichts (8 Fälle). Die Auswahl selbst wird nicht abgelehnt; in GK+LK lehnt das Backend einen Fokus auf den leeren Abschnitt und einen neuen Planblock ab, der ihm die Aufgaben zuordnet (Backend-Test).
+- Nach der ausdrücklichen Fortsetzung eines alten Halbleiter-Blocks steht als Fokus die Aufgabe `a8d99168` selbst (24 Fälle), nach der Regel für Ziele, die ein Zuschnitt verschoben hat. Auf dem Ausgangsstand blieb der Abschnitt.
+- Eine gespeicherte aktive Aufgabe `a8d99168` bleibt aktiv; unter dem Fokus „Dioden“ war sie auf dem Ausgangsstand nicht aktiv, weil sie dort nicht lag, und ist es jetzt (24 Fälle).
+- Kursregel der Aufgaben: Kein GK-Block hält eine der 14 Physikaufgaben, die der Grundkurs nicht anbietet; 24 Blöcke in LK und GK+LK halten welche, dort blendet die Regel nichts aus. Die beiden Diodenaufgaben gehören nicht zu den 14.
+
+Die dauerhafte Testvorlage `backend/src/test/resources/fixtures/he-physics-diode-tasks-before-20261206.json` hält 34 dieser Blöcke aus fünf Profilen: alle acht Fälle von Sekundarstufe II G9 GK und LK und von stufenübergreifend G9 GK+LK, dazu jeden Block, dessen Auswahl oder Ziel dort noch fehlt (vier aus stufenübergreifend G8 GK, sechs aus Sekundarstufe II G9 GK+LK). Die übrigen Profile haben dieselben Blöcke und Ziele.
+
+## Offene Punkte
+
+- **W9.** Auch am neuen Ort prüft keine der beiden Aufgaben ein reguläres Ziel ihres Abschnitts; der Prüfer zählt sie unter `stayNone`. Das ist angenommen.
+- **Rolle der beiden Aufgaben.** Beide prüfen nur je eine Vorbereitung, sind in den acht Ansichten aber reguläre Ziele; im Katalog tragen sie neben `GK` und `LK` auch das Merkmal `SekI`. Ob sie in Hessen reguläres Ziel, Vorbereitung oder Wahlerweiterung sind, entscheidet die Quellenrückverfolgung.
+- **Cockpit bei GK+LK.** Der Lernbaum des Cockpits nimmt den leeren Halbleiter-Abschnitt nicht auf, und seine Liste der „nächsten gezeigten Abschnitte darüber“ kennt nur Abschnitte, die die Aufgabenregel leert. Ein gespeicherter Fokus auf diesem Abschnitt wird dort deshalb nicht als „Festkörperphysik“ hervorgehoben. Das Lernen im Chat ist nicht betroffen. Die App bleibt in diesem Paket unverändert.

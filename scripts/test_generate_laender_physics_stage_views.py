@@ -29,6 +29,11 @@ PS_PLACEMENTS = authoring.ROOT / "curricula/DE/Gymnasium/quality/learning-units/
 # Package PS changes the two Hessian cross-stage views of each duration and the lower-stage G9 view.
 PS_VIEWS = {f"curricula/DE/Gymnasium/composition-views/physik/de-he-{name}.view.json" for name in ("gk", "lk", "gk-g9", "lk-g9", "seki-g9")}
 HE_SEKI_G9 = "curricula/DE/Gymnasium/composition-views/physik/de-he-seki-g9.view.json"
+# Package "Diodenaufgaben" (6 December 2026) moves the two semiconductor tasks into "Dioden" in the eight Hessian views
+# with the upper stage. Four of them PS changed; the other four PE changed last.
+DIODE_TASK_PLACEMENTS = QUALITY_LEARNING_UNITS / "physics-he-diode-tasks-2026-12-06/reference-place-successor.actual.json"
+DIODE_TASK_VIEWS = {f"curricula/DE/Gymnasium/composition-views/physik/de-he-{name}.view.json"
+                    for name in ("gk", "lk", "gk-g8", "lk-g8", "gk-g9", "lk-g9", "sekii-gk", "sekii-lk")}
 Q3_PLACEMENTS = authoring.ROOT / "curricula/DE/Gymnasium/quality/learning-units/physics-he-q3-child-structures-2026-12-04/reference-place-successor.actual.json"
 Q2_PLACEMENTS = authoring.ROOT / "curricula/DE/Gymnasium/quality/learning-units/physics-he-q2-child-structures-2026-12-04/reference-place-successor.actual.json"
 V1_VECTOR_GOALS = {
@@ -114,10 +119,19 @@ def replay_hessen_relocation(receipt_path, predecessor_path, current_bytes, expe
 
 
 @functools.cache
+def diode_task_prior_view_bytes():
+    # The four views PS did not change carry the bytes PE bound; their prior bytes pass through PS to PE.
+    pe = {row["path"]: row["currentSha256"] for row in json.loads(PE_PLACEMENTS.read_text())["views"]}
+    return replay_hessen_relocation(DIODE_TASK_PLACEMENTS, PS_PLACEMENTS, {}, DIODE_TASK_VIEWS,
+                                    {path: pe[path] for path in sorted(DIODE_TASK_VIEWS - PS_VIEWS)})
+
+
+@functools.cache
 def ps_prior_view_bytes():
     # The lower-stage G9 view was last changed before the Hessian pilot P1 bound its bytes.
     pilot = {row["path"]: row["currentSourceSha256"] for row in json.loads(HE_P1_PLACEMENTS.read_text())["views"]}
-    return replay_hessen_relocation(PS_PLACEMENTS, PE_PLACEMENTS, {}, PS_VIEWS, {HE_SEKI_G9: pilot[HE_SEKI_G9]})
+    return replay_hessen_relocation(PS_PLACEMENTS, PE_PLACEMENTS, diode_task_prior_view_bytes(), PS_VIEWS,
+                                    {HE_SEKI_G9: pilot[HE_SEKI_G9]})
 
 
 @functools.cache
@@ -713,7 +727,8 @@ class PhysicsStageAuthoring(unittest.TestCase):
     def test_h2_exact_math_preparation_place_successor(self):
         # 84 views replayed by H2 and the lower-stage G9 view passed through from PS with the bytes P1 bound.
         self.assertEqual(len(h2_prior_view_bytes()), 85)
-        self.assertEqual(set(ps_prior_view_bytes()), PS_VIEWS)
+        self.assertEqual(set(diode_task_prior_view_bytes()), DIODE_TASK_VIEWS)
+        self.assertEqual(set(ps_prior_view_bytes()), PS_VIEWS | DIODE_TASK_VIEWS)
         pilot = {row["path"]: row["currentSourceSha256"] for row in json.loads(HE_P1_PLACEMENTS.read_text())["views"]}
         self.assertEqual(hashlib.sha256(h2_prior_view_bytes()[HE_SEKI_G9]).hexdigest(), pilot[HE_SEKI_G9])
 

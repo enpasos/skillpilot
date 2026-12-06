@@ -4714,6 +4714,161 @@ class ClaudeV1CompletionRouteIntegrationTest {
         return historicalSectionPlanSelections("/fixtures/he-physics-ps-before-cut-20261205.json");
     }
 
+    /** The two tasks that moved from "Halbleiter und Dioden: notwendige Vorbereitung" into "Dioden" (6 December 2026). */
+    private static final List<String> DIODE_TASKS = List.of(
+            "a8d99168-62cc-5771-bb5d-9ba833d84193", "8670cff6-fe9c-5f7e-8cba-d170134965a6");
+    /** The two preparations that stay in "Halbleiter und Dioden: notwendige Vorbereitung" in each authored view. */
+    private static final List<String> SEMICONDUCTOR_PREPARATIONS = List.of(
+            "9f265f49-1342-5ba7-9c5d-54e97fdb2f19", "dc55adac-91a5-5cc3-ab47-be008480616f");
+    private static final String DIODE_MERGED_VIEW = "merged:de-he-gym-physics-lk-g9+de-he-gym-physics-gk-g9";
+    private static final String MERGED_SEMICONDUCTOR = "composition:" + DIODE_MERGED_VIEW
+            + ":structure:physics-semiconductor-sekii";
+    private static final String MERGED_SOLID_STATE = "composition:" + DIODE_MERGED_VIEW
+            + ":structure:b034-preserved-rootNodes-0-children-11-children-4-children-6";
+
+    @ParameterizedTest(name = "{0}, {1}, {2}: {3}")
+    @org.junit.jupiter.params.provider.MethodSource("historicalDiodePlanSelections")
+    void hessianDiodeTaskMoveKeepsHistoricalPlanSelections(String stage, String duration, String course, String section,
+                                                           com.fasterxml.jackson.databind.JsonNode capture) throws Exception {
+        // Blocks captured before the two tasks moved from "Halbleiter und Dioden: notwendige Vorbereitung" to the end of
+        // "Dioden" (package "Diodenaufgaben", 6 December 2026): both sections, "Festkörperphysik" and Q4, in the learner
+        // and the authored reading.
+        String physics = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
+        selectHessianMotionUnit(duration, stage, course);
+        var block = replayHistoricalHessianBlock(physics, capture);
+        String target = capture.required("target").asText();
+        boolean semiconductor = section.endsWith("/physics-semiconductor-sekii");
+        var fresh = learners.resolveLearningPlanGoalIds(learnerId, physics, block.focusGoalIds());
+        if (semiconductor) {
+            // A new selection takes the two goals the section keeps as preparations; Grundkurs and Leistungskurs
+            // together keep both at their place under "Dioden", so there the section selects nothing.
+            assertThat(fresh).containsExactlyInAnyOrderElementsOf(
+                    "GK+LK".equals(course) ? List.of() : SEMICONDUCTOR_PREPARATIONS);
+        } else {
+            // "Dioden" gains both tasks; "Festkörperphysik" and Q4 hold them before and after the move.
+            assertThat(fresh).containsAll(DIODE_TASKS);
+            if (section.startsWith("learner/")) {
+                var expected = new java.util.LinkedHashSet<>(block.atomicGoalIds());
+                expected.addAll(DIODE_TASKS);
+                assertThat(fresh).containsExactlyInAnyOrderElementsOf(expected);
+            }
+        }
+        // The course rule of tasks (Product Owner, 5 December 2026) hides the Hessian Physics tasks the Grundkurs does not
+        // offer; the stored block is read without exactly the entries computed here independently.
+        var hidden = hiddenByTheHessianGrundkurs(course,
+                com.skillpilot.backend.service.CourseTaskScopeTestData.HESSIAN_PHYSICS_TASKS_OUTSIDE_GRUNDKURS);
+        assertThat(block.atomicGoalIds().stream().filter(replayCourseExcluded::contains).distinct().sorted().toList())
+                .as("the entries the course rule hides").isEqualTo(
+                        block.atomicGoalIds().stream().filter(hidden::contains).distinct().sorted().toList());
+        var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
+        String offered = offerHistoricalHessianGoal(physics, block, target,
+                HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN, today);
+        assertThat(offered).isEqualTo(target);
+        assertHistoricalPlanProgress(physics, block, target, hidden, today);
+        assertHistoricalHessianResume(offered, today);
+        // A task the section no longer holds is offered under its own focus; every other block keeps its section.
+        assertThat(focus.findByLearner_SkillpilotId(learnerId)).extracting(PlannedGoal::getGoalId)
+                .containsExactly(semiconductor ? target : block.focusGoalIds().getFirst());
+        // A learner who had the first task in progress under this focus keeps it in progress.
+        var stored = learnerRepository.findById(learnerId).orElseThrow();
+        stored.setActiveGoalId(DIODE_TASKS.getFirst());
+        stored.setLearningState(LearningState.TEACHING);
+        learnerRepository.saveAndFlush(stored);
+        assertThat(learners.getCoachLearnerState(learnerId).activeGoal()).isNotNull()
+                .extracting(com.skillpilot.backend.api.FrontierGoal::id).isEqualTo(DIODE_TASKS.getFirst());
+        assertThat(learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(DIODE_TASKS.getFirst());
+    }
+
+    private static java.util.stream.Stream<org.junit.jupiter.params.provider.Arguments> historicalDiodePlanSelections()
+            throws java.io.IOException {
+        return historicalSectionPlanSelections("/fixtures/he-physics-diode-tasks-before-20261206.json");
+    }
+
+    /**
+     * Grundkurs and Leistungskurs together (6 December 2026): once the two tasks moved into "Dioden", the merged view
+     * keeps each of the two preparations of "Halbleiter und Dioden: notwendige Vorbereitung" at its other place under
+     * "Dioden" and leaves the section without a goal, so the learner's tree no longer holds it. A block and a focus
+     * stored on it read like a section the task placement emptied (AGENTS.md §2.4): the plan is not outdated, the block
+     * keeps its captured tasks and offers them under their own focus, and the stored focus stays stored and reads as the
+     * section above, "Festkörperphysik". The block is the one captured on the base commit 76021e4942.
+     */
+    @Test
+    void hessianDiodeMoveReadsABlockOnTheSectionTheCourseMergeEmptiesLikeAnEmptiedSection() throws Exception {
+        String physics = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
+        selectHessianMotionUnit("G9", "CrossStage", "GK+LK");
+        var day = java.time.LocalDate.of(2026, 12, 4);
+        var capture = mapper.createObjectNode();
+        capture.set("block", mapper.valueToTree(new LearnerLearningPlanApi.Block("section", "learning",
+                MERGED_SEMICONDUCTOR, "Halbleiter und Dioden: notwendige Vorbereitung", day, day, null, DIODE_TASKS,
+                List.of(MERGED_SEMICONDUCTOR), true)));
+        capture.put("scopeFingerprint", "sha256:f2bbd2c217f1cdcdb94603217ca8d59076ca9ec50172f94ca89966cdc5ab04b6");
+        // Read, restored from a backup and saved again, the plan is not outdated and the block keeps both tasks.
+        var block = replayHistoricalHessianBlock(physics, capture);
+        assertThat(block.atomicGoalIds()).containsExactlyElementsOf(DIODE_TASKS);
+
+        // The section selects nothing new, also not its preparations, which the merged view holds under "Dioden".
+        assertThat(learners.getLearningPlanFocusAtomicGoalIds(learnerId, physics, List.of(MERGED_SEMICONDUCTOR)))
+                .isNotNull().isEmpty();
+        assertThat(learners.resolveLearningPlanGoalIds(learnerId, physics, List.of(MERGED_SEMICONDUCTOR))).isEmpty();
+        // The stored focus stays stored and reads, for frontier and coach, as the section above that holds a goal.
+        Object service = org.springframework.test.util.AopTestUtils.getUltimateTargetObject(learners);
+        var learner = learnerRepository.findById(learnerId).orElseThrow();
+        Object projection = org.springframework.test.util.ReflectionTestUtils.invokeMethod(service, "getGoalProjection",
+                learner.getSelectedCurriculum(), learner.getPersonalCurriculum());
+        List<String> asRead = org.springframework.test.util.ReflectionTestUtils.invokeMethod(service, "storedFocusAsRead",
+                learner, projection);
+        assertThat(asRead).containsExactly(MERGED_SOLID_STATE);
+        assertThat(learners.getPlannedGoals(learnerId)).containsExactly(MERGED_SEMICONDUCTOR);
+        assertThat(focus.findByLearner_SkillpilotId(learnerId)).extracting(PlannedGoal::getGoalId)
+                .containsExactly(MERGED_SEMICONDUCTOR);
+        var frontier = learners.getUncompactedRichFrontier(learnerId).stream().map(com.skillpilot.backend.api.FrontierGoal::id).toList();
+        assertThat(frontier).isNotEmpty().isEqualTo(learners.getUncompactedRichFrontierForFocus(learnerId,
+                List.of(MERGED_SOLID_STATE)).stream().map(com.skillpilot.backend.api.FrontierGoal::id).toList());
+
+        // Plan navigation offers the captured task under its own focus, and the block keeps its section.
+        var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
+        String target = DIODE_TASKS.getFirst();
+        String offered = offerHistoricalHessianGoal(physics, block, target,
+                HistoricalPlanProgress.TARGET_AND_DEPENDENT_ASSESSMENTS_OPEN, today);
+        assertThat(offered).isEqualTo(target);
+        assertHistoricalPlanProgress(physics, block, target, java.util.Set.of(), today);
+        assertHistoricalHessianResume(offered, today);
+        assertThat(focus.findByLearner_SkillpilotId(learnerId)).extracting(PlannedGoal::getGoalId).containsExactly(target);
+        var plan = learningPlans.getPlan(learnerId, physics, today);
+        assertThat(plan.stale()).isFalse();
+        assertThat(plan.blocks()).singleElement().satisfies(stored -> {
+            assertThat(stored.focusGoalIds()).containsExactly(MERGED_SEMICONDUCTOR);
+            assertThat(stored.atomicGoalIds()).containsExactlyElementsOf(DIODE_TASKS);
+        });
+    }
+
+    /**
+     * Counter-test: a new selection of the section the course merge empties stays refused. A focus on it cannot be set,
+     * a new plan block on it cannot take the two tasks along, while "Dioden" selects them; and a section that no source
+     * view holds still does not resolve.
+     */
+    @Test
+    void hessianDiodeMoveRefusesANewSelectionOfTheSectionTheCourseMergeEmpties() throws Exception {
+        String physics = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
+        String unitFocus = selectHessianMotionUnit("G9", "CrossStage", "GK+LK");
+        assertThat(learners.resolveLearningPlanGoalIds(learnerId, physics, List.of(MERGED_SEMICONDUCTOR))).isEmpty();
+        assertThatThrownBy(() -> learners.setPlannedGoals(learnerId,
+                java.util.Set.of(MERGED_SEMICONDUCTOR))).isInstanceOf(org.springframework.web.server.ResponseStatusException.class);
+        assertThat(focus.findByLearner_SkillpilotId(learnerId)).extracting(PlannedGoal::getGoalId).containsExactly(unitFocus);
+        var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
+        assertThatThrownBy(() -> learningPlans.upsert(learnerId, physics,
+                new LearnerLearningPlanApi.UpsertRequest(0L, "Halbleiter", List.of(new LearnerLearningPlanApi.Block(
+                        "section", "learning", MERGED_SEMICONDUCTOR, "Halbleiter und Dioden", today, today, null,
+                        DIODE_TASKS, List.of(MERGED_SEMICONDUCTOR), true))), today))
+                .isInstanceOf(org.springframework.web.server.ResponseStatusException.class);
+        assertThat(storedPlans.findByLearner_SkillpilotIdAndLandscapeId(learnerId, physics)).isEmpty();
+        String diodes = "composition:" + DIODE_MERGED_VIEW + ":structure:physics-final-diode-sekii";
+        assertThat(learners.resolveLearningPlanGoalIds(learnerId, physics, List.of(diodes)))
+                .containsAll(DIODE_TASKS).containsAll(SEMICONDUCTOR_PREPARATIONS);
+        String unknown = "composition:" + DIODE_MERGED_VIEW + ":structure:no-such-section";
+        assertThat(learners.getLearningPlanFocusAtomicGoalIds(learnerId, physics, List.of(unknown))).isNull();
+    }
+
     private static java.util.stream.Stream<org.junit.jupiter.params.provider.Arguments> historicalSectionPlanSelections(
             String fixturePath) throws java.io.IOException {
         try (var input = ClaudeV1CompletionRouteIntegrationTest.class.getResourceAsStream(fixturePath)) {
@@ -4849,7 +5004,8 @@ class ClaudeV1CompletionRouteIntegrationTest {
         // The course rule of tasks (Product Owner, 5 December 2026): the Grundkurs does not offer the Q3 tasks 9cf020ee,
         // 99e45593, 3c8c4a64 and c83dc2d1, and the goals only they brought into the learning basis leave it with them.
         // The stored block is unchanged; its reading leaves exactly these entries out, as computed here independently.
-        var hidden = hiddenByTheHessianMathematicsGrundkurs(course);
+        var hidden = hiddenByTheHessianGrundkurs(course,
+                com.skillpilot.backend.service.CourseTaskScopeTestData.HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS);
         assertThat(block.atomicGoalIds().stream().filter(replayCourseExcluded::contains).distinct().sorted().toList())
                 .as("the entries the course rule hides").isEqualTo(
                         block.atomicGoalIds().stream().filter(hidden::contains).distinct().sorted().toList());
@@ -4888,13 +5044,13 @@ class ClaudeV1CompletionRouteIntegrationTest {
     }
 
     /**
-     * What the Grundkurs reading of Hessian Mathematics leaves out of the learning basis, computed without the course
-     * rule's code: the hand-written tasks it does not offer
-     * ({@link com.skillpilot.backend.service.CourseTaskScopeTestData#HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS}), a task of
-     * the scope that directly requires one of them, and every goal of the basis without the rule that the remaining
-     * seeds no longer reach once the closure stops at those tasks. Empty for any other course.
+     * What the Grundkurs reading of a Hessian subject leaves out of the learning basis, computed without the course
+     * rule's code: the hand-written tasks it does not offer ({@code tasksOutsideGrundkurs}, from
+     * {@link com.skillpilot.backend.service.CourseTaskScopeTestData}), a task of the scope that directly requires one of
+     * them, and every goal of the basis without the rule that the remaining seeds no longer reach once the closure stops
+     * at those tasks. Empty for any other course.
      */
-    private java.util.Set<String> hiddenByTheHessianMathematicsGrundkurs(String course) {
+    private java.util.Set<String> hiddenByTheHessianGrundkurs(String course, List<String> tasksOutsideGrundkurs) {
         if (!"GK".equals(course)) return java.util.Set.of();
         Object service = org.springframework.test.util.AopTestUtils.getUltimateTargetObject(learners);
         var learner = learnerRepository.findById(learnerId).orElseThrow();
@@ -4907,8 +5063,7 @@ class ClaudeV1CompletionRouteIntegrationTest {
         var canonical = new com.skillpilot.backend.completion.CompletionCanonicalGraphResolver(landscapeDefinitions, mapper)
                 .loadForAtomicSeeds(learner.getSelectedCurriculum(), seeds, Map.of());
         var topology = new CompletionProfileCompiler().normalizePrerequisites(canonical);
-        var notOffered = new java.util.HashSet<>(
-                com.skillpilot.backend.service.CourseTaskScopeTestData.HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS);
+        var notOffered = new java.util.HashSet<>(tasksOutsideGrundkurs);
         for (boolean grew = true; grew; ) {
             grew = false;
             for (String seed : seeds) {

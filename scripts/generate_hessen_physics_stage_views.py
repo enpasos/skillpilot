@@ -2206,9 +2206,71 @@ def author_ps_structure(view):
     return view
 
 
+# Package "Diodenaufgaben" (6 December 2026): two tasks of the semiconductor section examine only a preparation whose
+# learning place (`acquisitionPlacement`) is "Dioden", so they belong at the end of "Dioden". The semiconductor section
+# keeps its ID, label and two preparation entries; it holds no regular target afterwards.
+DIODE_TASKS = (
+    "a8d99168-62cc-5771-bb5d-9ba833d84193",  # Bewegliche Ladungsträger beim Dotieren; examines 9f265f49
+    "8670cff6-fe9c-5f7e-8cba-d170134965a6",  # Diodenpolung aus einer Kennlinie; examines dc55adac
+)
+DIODE_SECTION = "physics-final-diode-sekii"
+SEMICONDUCTOR_SECTION = "physics-semiconductor-sekii"
+
+
+def author_diode_task_places(view):
+    """Move the one target reference of each diode task from the semiconductor section to the end of "Dioden".
+
+    Idempotent: a task already in "Dioden" stays there, and the two tasks always end "Dioden" in the order of
+    `DIODE_TASKS`. Fails closed when a section is missing, the two sections have different parents, or a task has no
+    reference, a reference of another kind or role, a reference outside both sections or more than one reference.
+    The child order of their common field is computed again from actual demand, as for every field without a reviewed
+    order (`author_partial_orders`): the semiconductor section then has no learning atom and needs nothing.
+    """
+    if view["scope"].get("stage") == "SekI":
+        return view
+    name = view["viewId"]
+    structures = [node for node in walk(view["rootNodes"]) if node["kind"] == "structure"]
+    nodes = {node["id"]: node for node in structures}
+    missing = [identifier for identifier in (SEMICONDUCTOR_SECTION, DIODE_SECTION) if identifier not in nodes]
+    if missing:
+        raise ValueError(f"{name}: missing diode task structure {missing}")
+    diode, semiconductor = nodes[DIODE_SECTION], nodes[SEMICONDUCTOR_SECTION]
+    parents = [node for node in structures if any(child is diode or child is semiconductor for child in node["children"])]
+    if len(parents) != 1:
+        raise ValueError(f"{name}: {DIODE_SECTION} and {SEMICONDUCTOR_SECTION} need one common parent")
+    field = parents[0]
+    holders = [{"id": None, "children": view["rootNodes"]}, *structures]
+    for task in DIODE_TASKS:
+        places = [(holder, node) for holder in holders for node in holder["children"] if node.get("goalId") == task]
+        sections = sorted({holder["id"] or "rootNodes" for holder, _ in places})
+        if any(section not in (SEMICONDUCTOR_SECTION, DIODE_SECTION) for section in sections):
+            raise ValueError(f"{name}: diode task {task} at a third place {sections}")
+        if len(sections) == 2:
+            raise ValueError(f"{name}: diode task {task} in both {SEMICONDUCTOR_SECTION} and {DIODE_SECTION}")
+        if len(places) != 1:
+            raise ValueError(f"{name}: diode task {task} needs exactly one reference, found {len(places)}")
+        holder, reference = places[0]
+        if (reference["kind"] != "goalEntry" or reference.get("projectionRole", "target") != "target"
+                or reference.get("acquisitionPlacement")):
+            raise ValueError(f"{name}: diode task {task} has no plain target reference")
+        holder["children"].remove(reference)
+        diode["children"].append(reference)
+    raw = role_atoms(view)["target"]
+    seeds = course_seeds(raw, GOALS, view["scope"])
+    basis = seeds | {required for seed in seeds for required in prerequisites(seed)}
+    groups = [child for child in field["children"] if child["kind"] == "structure"]
+    if len(groups) < 2:
+        field.pop("childOrder", None)
+    else:
+        field["childOrder"], _ = partial_order(groups, lambda node: learning_atoms(node, raw & basis, basis),
+                                               lambda atom: set(GOALS[atom].get("requires", [])), [])
+    return view
+
+
 def complete_authoring(view):
     """Public final source/role/acquisition/order completion used by main."""
-    return author_ps_structure(author_q3_structure(order_unit_entries(complete_force_authoring(q3_generation_input(view), GOALS))))
+    return author_diode_task_places(author_ps_structure(author_q3_structure(order_unit_entries(
+        complete_force_authoring(q3_generation_input(view), GOALS)))))
 
 
 def generate_complete(view):
