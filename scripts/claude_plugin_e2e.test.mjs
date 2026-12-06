@@ -386,6 +386,31 @@ test('a card practice follows the turn in which the coach opened it, and its sto
   assert.equal(ratingsStoredBetween({}, {}), 0)
   assert.equal(storedCardRatings([{ type: 'component', storedRatings: 2 }, { type: 'component' }, { type: 'tool', storedRatings: 5 }, { type: 'component', storedRatings: 1 }]), 3)
 })
+test('a STALE_STATE right after a card practice is expected when the coach reloads and repeats the call', () => {
+  // The component's ratings raise the state version the model last read (run 2026-12-06T06-13-53.450Z).
+  const evaluate = mutate => {
+    const run = journeyRun()
+    const practice = { type: 'component', turnId: 'learn', displayed: true, cardsRated: 1, storedRatings: 1 }
+    const stale = tool('learn', 'set_skillpilot_mastery', { goalId: NEXT, expectedStateVersion: 8 }, { status: 'ERROR', errorCode: 'STALE_STATE' }, { isError: true })
+    const reload = tool('learn', 'get_skillpilot_coach_context', { language: 'de' }, { stateVersion: 9 })
+    run.events.splice(9, 0, practice, stale, reload)
+    mutate?.(run, { practice, stale, reload })
+    return evaluateScenario(scenario('first-session-journey'), run)
+  }
+  const recovered = evaluate()
+  assert.deepEqual(recovered.failures, [])
+  assert.equal(recovered.checks.find(check => check.id === 'stale-state-after-cards-recovered')?.passed, true)
+  assert.equal(evaluate().checks.find(check => check.id === 'tools-no-unexpected-errors').passed, true)
+  // Without the reload, or with the repeated call in another turn, it is not recovered.
+  assert.ok(evaluate((run, { reload }) => { run.events.splice(run.events.indexOf(reload), 1) }).failures.includes('stale-state-after-cards-recovered'))
+  assert.ok(evaluate(run => { for (const event of run.events.slice(12)) event.turnId = 'later' }).failures.includes('stale-state-after-cards-recovered'))
+  // Without a card practice before it, or after another connector call, the STALE_STATE is the coach's own.
+  assert.ok(evaluate((run, { practice }) => { run.events.splice(run.events.indexOf(practice), 1) }).failures.includes('tools-no-unexpected-errors'))
+  assert.ok(evaluate((run, { stale }) => { run.events.splice(run.events.indexOf(stale), 0, tool('learn', 'get_skillpilot_coach_context', { language: 'de' }, { stateVersion: 9 })) }).failures.includes('tools-no-unexpected-errors'))
+  // Another error code after a card practice stays unexpected.
+  assert.ok(evaluate((run, { stale }) => { stale.result = { status: 'ERROR', errorCode: 'STATE_CONFLICT' } }).failures.includes('tools-no-unexpected-errors'))
+})
+
 test('a precondition can require a tool that succeeded before', () => {
   const run = journeyRun()
   assert.equal(preconditionProblem({ toolSucceeded: 'set_skillpilot_mastery' }, run), undefined)

@@ -166,6 +166,15 @@ its card, so ratings are read over each card practice alone. The checks:
   snapshot, `cards.recallPassed` grew by at least the number the scenario
   names.
 
+The stored ratings raise the state version the coach last read. The coach's
+first connector call after a card practice may therefore meet `STALE_STATE`;
+that answer counts as expected, not as an error of the coach
+(`tools-no-unexpected-errors`). `stale-state-after-cards-recovered` then
+checks that the coach reloaded the context with
+`get_skillpilot_coach_context` and repeated the same call successfully in the
+same turn, as the server instructions require. Any other `STALE_STATE` stays
+unexpected.
+
 ## Run locally
 
 Requirements: the Java and Node versions of the repository, a local
