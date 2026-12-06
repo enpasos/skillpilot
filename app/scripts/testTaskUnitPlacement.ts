@@ -630,10 +630,11 @@ for (const stem of ['gk', 'lk', 'gk-g9', 'lk-g9', 'seki-g9']) {
   }
 }
 
-// Package "Diodenaufgaben" (6 December 2026): in the eight Hessian views with the upper stage the two semiconductor tasks
-// are authored at the end of "Dioden", where the preparation each examines (9f265f49, dc55adac) has its learning place.
-// They examine no regular goal there, so the rule keeps them in "Dioden" (`stays`, counted as examining nothing). The
-// semiconductor section keeps its two preparations, holds no regular target and is no unit any more.
+// Package "Diodenaufgaben" (6 December 2026, corrected the same day): in the eight Hessian views with the upper stage the
+// two semiconductor tasks are authored at the end of "Dioden". Each examines one preparation (9f265f49, dc55adac), whose
+// one learning place is the semiconductor section directly before "Dioden". They examine no regular goal, so the rule
+// keeps them in "Dioden" (`stays`, counted as examining nothing). The semiconductor section keeps its two preparations,
+// holds no regular target and is no unit any more.
 for (const stem of ['gk', 'lk', 'gk-g8', 'lk-g8', 'gk-g9', 'lk-g9', 'sekii-gk', 'sekii-lk']) {
   const view = read(`curricula/DE/Gymnasium/composition-views/physik/de-he-${stem}.view.json`) as View
   const projected = projectSourceViewUnitsBoth(physics, view, { graph: catalog, materials })

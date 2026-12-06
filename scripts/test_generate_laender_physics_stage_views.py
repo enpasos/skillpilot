@@ -29,8 +29,9 @@ PS_PLACEMENTS = authoring.ROOT / "curricula/DE/Gymnasium/quality/learning-units/
 # Package PS changes the two Hessian cross-stage views of each duration and the lower-stage G9 view.
 PS_VIEWS = {f"curricula/DE/Gymnasium/composition-views/physik/de-he-{name}.view.json" for name in ("gk", "lk", "gk-g9", "lk-g9", "seki-g9")}
 HE_SEKI_G9 = "curricula/DE/Gymnasium/composition-views/physik/de-he-seki-g9.view.json"
-# Package "Diodenaufgaben" (6 December 2026) moves the two semiconductor tasks into "Dioden" in the eight Hessian views
-# with the upper stage. Four of them PS changed; the other four PE changed last.
+# Package "Diodenaufgaben" (6 December 2026, corrected the same day) moves the two semiconductor tasks into "Dioden" and
+# gives each of the two preparations they examine one place, its learning place in the semiconductor section, in the
+# eight Hessian views with the upper stage. Four of them PS changed; the other four PE changed last.
 DIODE_TASK_PLACEMENTS = QUALITY_LEARNING_UNITS / "physics-he-diode-tasks-2026-12-06/reference-place-successor.actual.json"
 DIODE_TASK_VIEWS = {f"curricula/DE/Gymnasium/composition-views/physik/de-he-{name}.view.json"
                     for name in ("gk", "lk", "gk-g8", "lk-g8", "gk-g9", "lk-g9", "sekii-gk", "sekii-lk")}

@@ -4540,8 +4540,9 @@ const psExpectedPaths = [...q1ExpectedPaths.filter(path => /de-he-(?:gk|lk)(?:-g
   .sort(compareCodePoints)
 assert.equal(psExpectedPaths.length, 5)
 assert.deepEqual(psPlaceReceipt.views.map(row => row.path).sort(compareCodePoints), psExpectedPaths)
-// Replay package "Diodenaufgaben" (6 December 2026) before PS. It moves the two semiconductor tasks into "Dioden" in
-// the eight Hessian views with the upper stage: four of them PS changed last, the other four PE.
+// Replay package "Diodenaufgaben" (6 December 2026, corrected the same day) before PS. It moves the two semiconductor
+// tasks into "Dioden" and gives each of the two preparations they examine one place, its learning place in the
+// semiconductor section, in the eight Hessian views with the upper stage: four of them PS changed last, the other four PE.
 const diodeTaskPlaceReceiptPath = 'curricula/DE/Gymnasium/quality/learning-units/physics-he-diode-tasks-2026-12-06/reference-place-successor.actual.json'
 const diodeTaskPlaceReceipt = readJson<HessenRelocationReceipt>(diodeTaskPlaceReceiptPath)
 assert.equal(diodeTaskPlaceReceipt.predecessorPath, psPlaceReceiptPath)

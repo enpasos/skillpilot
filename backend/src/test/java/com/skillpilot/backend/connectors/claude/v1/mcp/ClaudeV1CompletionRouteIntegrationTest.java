@@ -4717,14 +4717,16 @@ class ClaudeV1CompletionRouteIntegrationTest {
     /** The two tasks that moved from "Halbleiter und Dioden: notwendige Vorbereitung" into "Dioden" (6 December 2026). */
     private static final List<String> DIODE_TASKS = List.of(
             "a8d99168-62cc-5771-bb5d-9ba833d84193", "8670cff6-fe9c-5f7e-8cba-d170134965a6");
-    /** The two preparations that stay in "Halbleiter und Dioden: notwendige Vorbereitung" in each authored view. */
+    /**
+     * The two preparations the tasks examine. Since the correction of 6 December 2026 each has one explicit place in each
+     * authored view, its learning place in "Halbleiter und Dioden: notwendige Vorbereitung", also where the Grundkurs and
+     * Leistungskurs views merge. "Dioden" includes `dc55adac` once more inside the cluster `7f0798cb`.
+     */
     private static final List<String> SEMICONDUCTOR_PREPARATIONS = List.of(
             "9f265f49-1342-5ba7-9c5d-54e97fdb2f19", "dc55adac-91a5-5cc3-ab47-be008480616f");
     private static final String DIODE_MERGED_VIEW = "merged:de-he-gym-physics-lk-g9+de-he-gym-physics-gk-g9";
     private static final String MERGED_SEMICONDUCTOR = "composition:" + DIODE_MERGED_VIEW
             + ":structure:physics-semiconductor-sekii";
-    private static final String MERGED_SOLID_STATE = "composition:" + DIODE_MERGED_VIEW
-            + ":structure:b034-preserved-rootNodes-0-children-11-children-4-children-6";
 
     @ParameterizedTest(name = "{0}, {1}, {2}: {3}")
     @org.junit.jupiter.params.provider.MethodSource("historicalDiodePlanSelections")
@@ -4740,16 +4742,23 @@ class ClaudeV1CompletionRouteIntegrationTest {
         boolean semiconductor = section.endsWith("/physics-semiconductor-sekii");
         var fresh = learners.resolveLearningPlanGoalIds(learnerId, physics, block.focusGoalIds());
         if (semiconductor) {
-            // A new selection takes the two goals the section keeps as preparations; Grundkurs and Leistungskurs
-            // together keep both at their place under "Dioden", so there the section selects nothing.
-            assertThat(fresh).containsExactlyInAnyOrderElementsOf(
-                    "GK+LK".equals(course) ? List.of() : SEMICONDUCTOR_PREPARATIONS);
+            // A new selection takes the two preparations, which have their learning place there, in every course.
+            assertThat(fresh).containsExactlyInAnyOrderElementsOf(SEMICONDUCTOR_PREPARATIONS);
         } else {
             // "Dioden" gains both tasks; "Festkörperphysik" and Q4 hold them before and after the move.
             assertThat(fresh).containsAll(DIODE_TASKS);
+            boolean diodes = section.endsWith("/physics-final-diode-sekii");
+            if (diodes) {
+                // "Dioden" no longer holds `9f265f49`, which has its one place in the semiconductor section; it keeps
+                // `dc55adac` inside the cluster `7f0798cb`.
+                assertThat(block.atomicGoalIds()).containsAll(SEMICONDUCTOR_PREPARATIONS);
+                assertThat(fresh).doesNotContain(SEMICONDUCTOR_PREPARATIONS.getFirst())
+                        .contains(SEMICONDUCTOR_PREPARATIONS.getLast());
+            }
             if (section.startsWith("learner/")) {
                 var expected = new java.util.LinkedHashSet<>(block.atomicGoalIds());
                 expected.addAll(DIODE_TASKS);
+                if (diodes) expected.remove(SEMICONDUCTOR_PREPARATIONS.getFirst());
                 assertThat(fresh).containsExactlyInAnyOrderElementsOf(expected);
             }
         }
@@ -4785,15 +4794,15 @@ class ClaudeV1CompletionRouteIntegrationTest {
     }
 
     /**
-     * Grundkurs and Leistungskurs together (6 December 2026): once the two tasks moved into "Dioden", the merged view
-     * keeps each of the two preparations of "Halbleiter und Dioden: notwendige Vorbereitung" at its other place under
-     * "Dioden" and leaves the section without a goal, so the learner's tree no longer holds it. A block and a focus
-     * stored on it read like a section the task placement emptied (AGENTS.md §2.4): the plan is not outdated, the block
-     * keeps its captured tasks and offers them under their own focus, and the stored focus stays stored and reads as the
-     * section above, "Festkörperphysik". The block is the one captured on the base commit 76021e4942.
+     * Grundkurs and Leistungskurs together (6 December 2026, corrected after the review): each of the two preparations has
+     * one explicit place, its learning place in "Halbleiter und Dioden: notwendige Vorbereitung", so the merged view keeps
+     * the section with both. A block and a focus stored on it before the move read as on any section a cut changed: the
+     * plan is not outdated, the block keeps its captured tasks and offers them under their own focus, a new selection
+     * takes the two preparations, and a new focus and a new block on the section are accepted. No special reading in the
+     * backend. The block is the one captured on the base commit 76021e4942.
      */
     @Test
-    void hessianDiodeMoveReadsABlockOnTheSectionTheCourseMergeEmptiesLikeAnEmptiedSection() throws Exception {
+    void hessianDiodeMoveKeepsTheSemiconductorSectionInTheMergedCourseView() throws Exception {
         String physics = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
         selectHessianMotionUnit("G9", "CrossStage", "GK+LK");
         var day = java.time.LocalDate.of(2026, 12, 4);
@@ -4806,24 +4815,18 @@ class ClaudeV1CompletionRouteIntegrationTest {
         var block = replayHistoricalHessianBlock(physics, capture);
         assertThat(block.atomicGoalIds()).containsExactlyElementsOf(DIODE_TASKS);
 
-        // The section selects nothing new, also not its preparations, which the merged view holds under "Dioden".
+        // The merged view keeps the section with both preparations: a new selection takes them, and the stored focus
+        // stays the section.
         assertThat(learners.getLearningPlanFocusAtomicGoalIds(learnerId, physics, List.of(MERGED_SEMICONDUCTOR)))
-                .isNotNull().isEmpty();
-        assertThat(learners.resolveLearningPlanGoalIds(learnerId, physics, List.of(MERGED_SEMICONDUCTOR))).isEmpty();
-        // The stored focus stays stored and reads, for frontier and coach, as the section above that holds a goal.
-        Object service = org.springframework.test.util.AopTestUtils.getUltimateTargetObject(learners);
-        var learner = learnerRepository.findById(learnerId).orElseThrow();
-        Object projection = org.springframework.test.util.ReflectionTestUtils.invokeMethod(service, "getGoalProjection",
-                learner.getSelectedCurriculum(), learner.getPersonalCurriculum());
-        List<String> asRead = org.springframework.test.util.ReflectionTestUtils.invokeMethod(service, "storedFocusAsRead",
-                learner, projection);
-        assertThat(asRead).containsExactly(MERGED_SOLID_STATE);
+                .containsExactlyInAnyOrderElementsOf(SEMICONDUCTOR_PREPARATIONS);
+        assertThat(learners.resolveLearningPlanGoalIds(learnerId, physics, List.of(MERGED_SEMICONDUCTOR)))
+                .containsExactlyInAnyOrderElementsOf(SEMICONDUCTOR_PREPARATIONS);
         assertThat(learners.getPlannedGoals(learnerId)).containsExactly(MERGED_SEMICONDUCTOR);
-        assertThat(focus.findByLearner_SkillpilotId(learnerId)).extracting(PlannedGoal::getGoalId)
-                .containsExactly(MERGED_SEMICONDUCTOR);
-        var frontier = learners.getUncompactedRichFrontier(learnerId).stream().map(com.skillpilot.backend.api.FrontierGoal::id).toList();
-        assertThat(frontier).isNotEmpty().isEqualTo(learners.getUncompactedRichFrontierForFocus(learnerId,
-                List.of(MERGED_SOLID_STATE)).stream().map(com.skillpilot.backend.api.FrontierGoal::id).toList());
+        // "Dioden" selects both tasks; of the two preparations only `dc55adac`, inside the cluster `7f0798cb`.
+        String diodes = "composition:" + DIODE_MERGED_VIEW + ":structure:physics-final-diode-sekii";
+        assertThat(learners.resolveLearningPlanGoalIds(learnerId, physics, List.of(diodes)))
+                .containsAll(DIODE_TASKS).contains(SEMICONDUCTOR_PREPARATIONS.getLast())
+                .doesNotContain(SEMICONDUCTOR_PREPARATIONS.getFirst());
 
         // Plan navigation offers the captured task under its own focus, and the block keeps its section.
         var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
@@ -4840,33 +4843,86 @@ class ClaudeV1CompletionRouteIntegrationTest {
             assertThat(stored.focusGoalIds()).containsExactly(MERGED_SEMICONDUCTOR);
             assertThat(stored.atomicGoalIds()).containsExactlyElementsOf(DIODE_TASKS);
         });
+
+        // A new focus and a new plan block on the section are accepted (the block spans the current week, so it holds
+        // workdays on any day the test runs).
+        learners.setPlannedGoals(learnerId, java.util.Set.of(MERGED_SEMICONDUCTOR));
+        assertThat(focus.findByLearner_SkillpilotId(learnerId)).extracting(PlannedGoal::getGoalId)
+                .containsExactly(MERGED_SEMICONDUCTOR);
+        var monday = today.with(java.time.DayOfWeek.MONDAY);
+        var renewed = learningPlans.upsert(learnerId, physics, new LearnerLearningPlanApi.UpsertRequest(plan.revision(),
+                "Halbleiter", List.of(new LearnerLearningPlanApi.Block("section", "learning", MERGED_SEMICONDUCTOR,
+                        "Halbleiter und Dioden", monday, monday.plusDays(6), null, SEMICONDUCTOR_PREPARATIONS,
+                        List.of(MERGED_SEMICONDUCTOR), true))), today);
+        assertThat(renewed.stale()).isFalse();
+        // The offer above passed everything the task builds on, `9f265f49` included; the new block keeps the open one.
+        assertThat(masteryRepository.findByLearner_SkillpilotId(learnerId)).extracting(Mastery::getGoalKey)
+                .contains(SEMICONDUCTOR_PREPARATIONS.getFirst()).doesNotContain(SEMICONDUCTOR_PREPARATIONS.getLast());
+        assertThat(renewed.blocks()).singleElement().satisfies(stored ->
+                assertThat(stored.atomicGoalIds()).containsExactly(SEMICONDUCTOR_PREPARATIONS.getLast()));
     }
 
     /**
-     * Counter-test: a new selection of the section the course merge empties stays refused. A focus on it cannot be set,
-     * a new plan block on it cannot take the two tasks along, while "Dioden" selects them; and a section that no source
-     * view holds still does not resolve.
+     * A focus on "Halbleiter und Dioden: notwendige Vorbereitung" stays a Physics focus in Grundkurs, Leistungskurs and
+     * both (review of 6 December 2026): the section holds the two preparations only, no regular target. Once everything
+     * they build on is passed, the frontier offers exactly them, also while the learner follows a Physics plan on the
+     * section and a Mathematics exam is going on; the stored focus, the focus the backup exports and the next goal of the
+     * Physics plan stay Physics.
      */
-    @Test
-    void hessianDiodeMoveRefusesANewSelectionOfTheSectionTheCourseMergeEmpties() throws Exception {
+    @ParameterizedTest
+    @CsvSource({"GK", "LK", "GK+LK"})
+    void hessianSemiconductorFocusStaysAPhysicsFocusDuringAMathematicsExam(String course) throws Exception {
         String physics = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
-        String unitFocus = selectHessianMotionUnit("G9", "CrossStage", "GK+LK");
-        assertThat(learners.resolveLearningPlanGoalIds(learnerId, physics, List.of(MERGED_SEMICONDUCTOR))).isEmpty();
-        assertThatThrownBy(() -> learners.setPlannedGoals(learnerId,
-                java.util.Set.of(MERGED_SEMICONDUCTOR))).isInstanceOf(org.springframework.web.server.ResponseStatusException.class);
-        assertThat(focus.findByLearner_SkillpilotId(learnerId)).extracting(PlannedGoal::getGoalId).containsExactly(unitFocus);
+        learners.chooseLevelCompletion(learnerId, new LevelCompletionActionRequest("leaveProfile", PROFILE, null, null, version()));
+        String section = configurePhysicsTestUnit("G9", "CrossStage", course, "DE-HE", "physics-semiconductor-sekii");
+        Learner learner = learnerRepository.findById(learnerId).orElseThrow();
+        var curriculum = mapper.readValue(learner.getPersonalCurriculum(), com.fasterxml.jackson.databind.node.ObjectNode.class);
+        curriculum.set(MATH, mapper.valueToTree(Map.of("selected", true, "filterId", "LK")));
+        learner.setPersonalCurriculum(mapper.writeValueAsString(curriculum));
+        learner.setAutoPilot(false);
+        learnerRepository.saveAndFlush(learner);
+        learners.setPlannedGoals(learnerId, java.util.Set.of(section));
+        var selected = learners.resolveLearningPlanGoalIds(learnerId, physics, List.of(section));
+        assertThat(selected).containsExactlyInAnyOrderElementsOf(SEMICONDUCTOR_PREPARATIONS);
+        // Everything the two preparations build on is passed.
+        var graph = new CompletionProfileCompiler().normalizePrerequisites(
+                learners.getLearningPlanCompletionContext(learnerId).canonicalGoals());
+        var prior = new java.util.HashSet<String>();
+        for (String goal : SEMICONDUCTOR_PREPARATIONS) prior.addAll(graph.transitivePrerequisites(goal));
+        prior.removeAll(SEMICONDUCTOR_PREPARATIONS);
+        var masteredBy = learnerRepository.findById(learnerId).orElseThrow();
+        masteryRepository.saveAllAndFlush(prior.stream().map(id -> new Mastery(masteredBy, id, 1.0)).toList());
+        java.util.function.Predicate<String> isPhysics = id -> physics.equals(landscapeDefinitions.getLandscapeIdForGoal(id));
+        assertThat(learners.getFrontier(learnerId)).containsExactlyInAnyOrderElementsOf(SEMICONDUCTOR_PREPARATIONS);
+
         var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
-        assertThatThrownBy(() -> learningPlans.upsert(learnerId, physics,
-                new LearnerLearningPlanApi.UpsertRequest(0L, "Halbleiter", List.of(new LearnerLearningPlanApi.Block(
-                        "section", "learning", MERGED_SEMICONDUCTOR, "Halbleiter und Dioden", today, today, null,
-                        DIODE_TASKS, List.of(MERGED_SEMICONDUCTOR), true))), today))
-                .isInstanceOf(org.springframework.web.server.ResponseStatusException.class);
-        assertThat(storedPlans.findByLearner_SkillpilotIdAndLandscapeId(learnerId, physics)).isEmpty();
-        String diodes = "composition:" + DIODE_MERGED_VIEW + ":structure:physics-final-diode-sekii";
-        assertThat(learners.resolveLearningPlanGoalIds(learnerId, physics, List.of(diodes)))
-                .containsAll(DIODE_TASKS).containsAll(SEMICONDUCTOR_PREPARATIONS);
-        String unknown = "composition:" + DIODE_MERGED_VIEW + ":structure:no-such-section";
-        assertThat(learners.getLearningPlanFocusAtomicGoalIds(learnerId, physics, List.of(unknown))).isNull();
+        var monday = today.with(java.time.DayOfWeek.MONDAY);
+        var physicsPlan = learningPlans.upsert(learnerId, physics, new LearnerLearningPlanApi.UpsertRequest(0L, "Halbleiter",
+                List.of(new LearnerLearningPlanApi.Block("section", "learning", section, "Halbleiter", monday,
+                        monday.plusDays(6), null, selected, List.of(section), true))), today);
+        assertThat(physicsPlan.stale()).isFalse();
+        transactions.executeWithoutResult(status -> {
+            var following = learnerRepository.findById(learnerId).orElseThrow();
+            following.setFollowLearningPlans(true);
+            learnerRepository.saveAndFlush(following);
+        });
+        String mathGoal = "2850e8f6-2330-50d3-a577-d519540d9924";
+        var mathPlan = learningPlans.upsert(learnerId, MATH, new LearnerLearningPlanApi.UpsertRequest(0L, "Mathematik mit Klausur", List.of(
+                new LearnerLearningPlanApi.Block("topic", "learning", mathGoal, "Mathematik", monday, monday.plusDays(4),
+                        null, List.of(mathGoal), List.of(mathGoal), true),
+                new LearnerLearningPlanApi.Block("exam", "milestone", null, "Klausur",
+                        null, null, monday.plusDays(10), null, List.of(mathGoal), true))), today);
+        assertThat(mathPlan.learningScope().kind()).isEqualTo("exam");
+        assertThat(mathPlan.learningScope().goalIds()).containsExactly(mathGoal);
+
+        var frontier = learners.getFrontier(learnerId);
+        assertThat(frontier).containsExactlyInAnyOrderElementsOf(SEMICONDUCTOR_PREPARATIONS).allMatch(isPhysics);
+        assertThat(learners.getUncompactedRichFrontier(learnerId)).extracting(com.skillpilot.backend.api.FrontierGoal::id)
+                .containsExactlyInAnyOrderElementsOf(SEMICONDUCTOR_PREPARATIONS);
+        assertThat(learners.getPlannedGoals(learnerId)).containsExactly(section);
+        assertThat(learners.exportLearner(learnerId).data().plannedGoals()).containsExactly(section);
+        assertThat(learningPlans.getPlan(learnerId, physics, today).nextEligibleGoal())
+                .extracting(LearnerLearningPlanApi.NextEligibleGoal::goalId).isEqualTo(SEMICONDUCTOR_PREPARATIONS.getFirst());
     }
 
     private static java.util.stream.Stream<org.junit.jupiter.params.provider.Arguments> historicalSectionPlanSelections(
