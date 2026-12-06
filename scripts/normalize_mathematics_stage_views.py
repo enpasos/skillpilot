@@ -2603,14 +2603,17 @@ class Normalizer:
         section, and a child that would hold only a task or a card deck is refused. Preparations and entries of no
         listed goal stay directly in the section, before the children. A reference whose goals belong to several places
         is refused. Nothing configured is dropped silently: the step refuses a view in which a configured section is
-        missing, a configured goal that is no atomic catalog goal, a configured goal that does not stand below its origin
-        section (the section of its child, for a moved goal the origin its move names, or its destination when the view
-        is already cut) unless the configuration lists it for the view under `notInOrigin`, a goal listed there that
-        does stand in its origin, a move that names no other configured section as origin or whose goals belong to no
-        child of its destination, a regular understanding goal that stays loose in a configured section, a structure
-        below a configured section that the group file does not name, and any change of the view's entries, roles or
-        learning-place flags. A replay first dissolves the children it created earlier, so a second normalization
-        produces the same view. The sibling order then follows from the actual demand (`declare_orders`).
+        missing, a configured goal that is no atomic catalog goal, a goal listed in more than one move, a configured goal
+        that does not stand below its origin section (the section of its child; for a moved goal the origin its move
+        names, or its destination once that destination section holds a child of its own, and then never the other of
+        the two) unless the configuration lists it for the view under `notInOrigin`, a goal listed there that does stand
+        in its origin, a move that names no other configured section as origin or whose goals belong to no child of its
+        destination, a child that stands anywhere but directly below the section the group file names it for, a
+        regular understanding goal that stays loose in a configured section, a structure below a configured section
+        that the group file does not name for it, and any change of the view's entries, roles or learning-place flags.
+        Whether a section is cut is read per section. A replay first dissolves the children it created earlier, so a
+        second normalization produces the same view. The sibling order then follows from the actual demand
+        (`declare_orders`).
         """
         if view['scope'].get('jurisdiction') != 'DE-HE' or view['viewId'] not in self.he_seki_groups['viewIds']:
             return view
@@ -2640,13 +2643,16 @@ class Normalizer:
                         raise ValueError(f'Sek I configuration: {goal} of {child["id"]} is no atomic catalog goal '
                                          'or is listed twice')
                     owners[goal] = child['id']
-        known = set(section_of)
+        # Child IDs count per section: a section dissolves and accepts only the children the group file names for it.
+        own = {section_id: {child['id'] for child in children} for section_id, children in configured.items()}
         moved = {}
         for move in config['moves']:
             if move['origin'] not in configured or move['origin'] == move['destination']:
                 raise ValueError(f'Sek I configuration: move to {move["destination"]} names no other configured '
                                  f'section as origin: {move["origin"]}')
             for goal in move['goalIds']:
+                if goal in moved:
+                    raise ValueError(f'Sek I configuration: {goal} is listed in more than one move')
                 if section_of.get(owners.get(goal)) != move['destination']:
                     raise ValueError(f'Sek I configuration: move of {goal} disagrees with its owning place')
                 moved[goal] = move
@@ -2673,26 +2679,43 @@ class Normalizer:
                     atoms |= atoms_of(child)
             return atoms
 
-        already_cut = any(node['id'] in known for section_id in configured for node in below(sections[section_id]))
+        def placed(nodes, parent):
+            for node in nodes:
+                if node['kind'] == 'structure':
+                    if node['id'] in section_of and parent != section_of[node['id']]:
+                        raise ValueError(f'{self.current_view_id}: Sek I child {node["id"]} stands below {parent}, but '
+                                         f'the group file names it for {section_of[node["id"]]}')
+                    placed(node['children'], node['id'])
+        placed(view['rootNodes'], None)
+        # A section is cut when it holds a child of its own; a moved goal stands in its destination only once that
+        # destination is cut, and before in its origin, never in both.
+        cut = {section_id: any(child['kind'] == 'structure' and child['id'] in own[section_id]
+                               for child in sections[section_id]['children']) for section_id in configured}
         present = {section_id: held(sections[section_id]) for section_id in configured}
         for goal, child_id in owners.items():
             move = moved.get(goal)
-            origins = ([move['origin']] + ([move['destination']] if already_cut else [])
-                       if move else [section_of[child_id]])
-            there = any(goal in present[origin] for origin in origins)
+            if move:
+                origin, other = ((move['destination'], move['origin']) if cut[move['destination']]
+                                 else (move['origin'], move['destination']))
+            else:
+                origin, other = section_of[child_id], None
+            there = goal in present[origin]
             if goal in excepted and there:
                 raise ValueError(f'{self.current_view_id}: Sek I goal {goal} of {child_id} stands in its origin '
-                                 f'{" or ".join(origins)}, but the group file lists it under notInOrigin')
+                                 f'{origin}, but the group file lists it under notInOrigin')
             if goal not in excepted and not there:
                 raise ValueError(f'{self.current_view_id}: Sek I goal {goal} of {child_id} is missing from its '
-                                 f'origin {" or ".join(origins)}')
+                                 f'origin {origin}')
+            if other and goal in present[other]:
+                raise ValueError(f'{self.current_view_id}: Sek I goal {goal} of {child_id} stands in {other}, but '
+                                 f'its move expects it only in {origin}')
         whole = {'children': view['rootNodes']}
         before = Counter(self.q4_entries(whole))
         roles = self.atomic_roles(view['rootNodes'])
 
         def flat(section):
             for entry in section['children']:
-                if entry['kind'] == 'structure' and entry['id'] in known:
+                if entry['kind'] == 'structure' and entry['id'] in own[section['id']]:
                     yield from entry['children']
                 else:
                     yield entry
@@ -2765,7 +2788,7 @@ class Normalizer:
         if Counter(self.q4_entries(whole)) != before or self.atomic_roles(view['rootNodes']) != roles:
             raise ValueError(f'{self.current_view_id}: the Sek I cut changed the entries or atomic roles of the view')
         unnamed = [node['id'] for section_id in configured for node in below(sections[section_id])
-                   if node['id'] not in known]
+                   if node['id'] not in own[section_id]]
         if unnamed:
             raise ValueError(f'{self.current_view_id}: structures below the Sek I sections that the Sek I group file '
                              f'does not name: {unnamed}')

@@ -10,6 +10,60 @@ from generate_mathematics_foreign_acquisition_policy import authored_places, ear
 from normalize_mathematics_stage_views import Normalizer, ROOT, SCHEMA, VIEW_DIR, read, structure
 
 
+def understands(goal):
+    """As atomicGoalKind in app/src/utils/taskUnitPlacement.ts: neither an assessment nor a memory goal (a card deck
+    also by `extendedData.vocabularySource` alone); every other node kind counts as understanding."""
+    kind, semantic = (str(goal.get(key) or '').strip().lower() for key in ('nodeKind', 'semanticKind'))
+    tags = [tag for tag in goal.get('tags', []) if isinstance(tag, str)]
+    if kind == 'exam' or goal.get('examData') is not None or semantic in ('practiceassessment', 'assessment'):
+        return False
+    return not (kind == 'memory' or semantic in ('memory', 'memorization')
+                or isinstance((goal.get('extendedData') or {}).get('vocabularySource'), str)
+                or any(tag.startswith('srs-deck') or tag == 'memorization' for tag in tags))
+
+
+def seki_backward_demands(n, view, configured):
+    """Pairs (earlier child, goal, later child, required goal) of the Sek I sections in the order of the view: a goal of an
+    earlier sibling child that requires, also transitively over the catalog edges, a goal of a later one. Read from the
+    view alone, never from the order of the group file."""
+    cache = {}
+
+    def demanded(atom):
+        if atom not in cache:
+            seen, pending = set(), [atom]
+            while pending:
+                for reference in n.goals.get(pending.pop(), {}).get('requires', []):
+                    for target in {reference.split(':')[-1]} | n.atoms(reference):
+                        if target not in seen:
+                            seen.add(target)
+                            pending.append(target)
+            cache[atom] = seen
+        return cache[atom]
+
+    def held(node):
+        atoms = set()
+        for child in node['children']:
+            atoms |= held(child) if child['kind'] == 'structure' else n.atoms(child['goalId']) if child.get('goalId') else set()
+        return atoms
+
+    def sections(nodes):
+        for node in nodes:
+            if node['kind'] == 'structure':
+                yield node
+                yield from sections(node['children'])
+
+    found = []
+    for section in sections(view['rootNodes']):
+        if section['id'] not in configured:
+            continue
+        children = [(child['id'], held(child)) for child in section['children'] if child['kind'] == 'structure']
+        for index, (earlier, goals) in enumerate(children):
+            for later, others in children[index + 1:]:
+                found += [(earlier, goal[:8], later, target[:8])
+                          for goal in sorted(goals) for target in sorted(demanded(goal) & others)]
+    return found
+
+
 class MathematicsStageViewsTest(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
@@ -1400,13 +1454,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
                     yield child
 
         def understanding(atom):
-            # As atomicGoalKind in app/src/utils/taskUnitPlacement.ts: neither an assessment nor a memory goal.
-            goal = n.goals[atom]
-            tags = [tag for tag in goal.get('tags', []) if isinstance(tag, str)]
-            return not (goal.get('nodeKind') or goal.get('examData') is not None
-                        or str(goal.get('semanticKind') or '').lower() in ('assessment', 'practiceassessment', 'memory',
-                                                                            'memorization')
-                        or any(tag.startswith('srs-deck') or tag == 'memorization' for tag in tags))
+            return understands(n.goals[atom])
 
         def regular(entry, scope):
             return entry.get('projectionRole', 'target') != 'prerequisiteOnly' and any(
@@ -1428,6 +1476,9 @@ class MathematicsStageViewsTest(unittest.TestCase):
                 expected = [key for key in children if key not in missing]
                 self.assertEqual({key for key in by_id if key in children}, set(expected))
                 self.assertEqual(len(expected), 52 if name == 'seki-g9' else 48)
+                # Codex review of MS: no goal of an earlier sibling child requires, also transitively, a goal of a later
+                # one, in the order of the generated view (independent of the list order of the group file).
+                self.assertEqual(seki_backward_demands(n, view, configured), [])
                 for section_id, listed in configured.items():
                     section = by_id[section_id]
                     self.assertEqual(structures(section_id), [child['id'] for child in listed if child['id'] not in missing])
@@ -1485,6 +1536,26 @@ class MathematicsStageViewsTest(unittest.TestCase):
                 finally:
                     if authority is not None:
                         n.authority_views[view['viewId']] = authority
+        # Counter-probe of the order check: with "Rechengesetze" listed before "Grundrechenarten" in 5.1 the generator
+        # builds the swapped order, and the check finds that 191c67db there requires the later 3fde4db5.
+        swapped = copy.deepcopy(config)
+        five_one = swapped['sections']['he-lower-5-g9-5-1']
+        self.assertEqual([child['id'][len('he-lower-5-g9-5-1-'):] for child in five_one[1:3]],
+                         ['basic-operations-integers', 'laws-simple-equations'])
+        five_one[1], five_one[2] = five_one[2], five_one[1]
+        view = read(VIEW_DIR / 'de-he-seki-g9.view.json')
+        authority, groups = n.authority_views.pop(view['viewId'], None), n.he_seki_groups
+        n.he_seki_groups = swapped
+        try:
+            reordered = n.normalize(copy.deepcopy(view))
+        finally:
+            n.he_seki_groups = groups
+            if authority is not None:
+                n.authority_views[view['viewId']] = authority
+        laws, basics = (f'he-lower-5-g9-5-1-{key}' for key in ('laws-simple-equations', 'basic-operations-integers'))
+        self.assertEqual([node['id'] for node in sections(reordered['rootNodes']) if node['id'] in (laws, basics)],
+                         [laws, basics])
+        self.assertIn((laws, '191c67db', basics, '3fde4db5'), seki_backward_demands(n, reordered, configured))
         n.full_view_inputs = saved_inputs
         # The G8 views are not part of the cut.
         for name in ('seki-g8', 'gk-g8', 'lk-g8'):
@@ -1531,13 +1602,14 @@ class MathematicsStageViewsTest(unittest.TestCase):
         def cut_view(name):
             return read(VIEW_DIR / f'de-he-{name}.view.json')
 
-        def pre_cut(name, move_back=True):
-            # The tree before the cut: every child dissolved and, unless told otherwise, the twelve goals back in 10.1
-            # and 10.3, where they stood on e7bf3b467d.
+        def pre_cut(name, move_back=True, keep=()):
+            # The tree before the cut: every child dissolved (except in the sections named in keep) and, unless told
+            # otherwise, the twelve goals back in 10.1 and 10.3, where they stood on e7bf3b467d.
             view = cut_view(name)
             by_id = ids(view)
             for section_id in configured['sections']:
-                by_id[section_id]['children'] = list(entries(by_id[section_id]))
+                if section_id not in keep:
+                    by_id[section_id]['children'] = list(entries(by_id[section_id]))
             if move_back:
                 for move in configured['moves']:
                     back = [entry for entry in by_id[s104]['children']
@@ -1616,6 +1688,32 @@ class MathematicsStageViewsTest(unittest.TestCase):
                                            f'{s102}$')
                     # On a cut view the goal already stands in its destination, so only a pre-cut tree shows its origin.
                     self.assertEqual(normalize(cut_view(name)), cut_view(name))
+                # Codex review of MS, three counter-probes the earlier step let pass. (a) A goal in two moves: an
+                # additional wrong move of a 10.1 goal from 10.2, listed before the right one, was overwritten.
+                reconfigured(lambda config: config['moves'].insert(
+                    0, dict(origin=s102, destination=s104, goalIds=[moved_from_101])))
+                for state, view in (('cut', cut_view(name)), ('pre-cut', pre_cut(name))):
+                    with self.subTest(view=name, case=f'goal in two moves, {state}'):
+                        refused(view, f'Sek I configuration: {moved_from_101} is listed in more than one move$')
+                n.he_seki_groups = configured
+                # (b) Cut is read per section: a cut 5.1 does not let a goal stand in 10.4 before year 10 is cut.
+                with self.subTest(view=name, case='5.1 cut, year 10 not'):
+                    self.assertEqual(normalize(pre_cut(name, keep=('he-lower-5-g9-5-1',))), cut_view(name))
+                    view = pre_cut(name, keep=('he-lower-5-g9-5-1',))
+                    by_id = ids(view)
+                    entry = next(child for child in by_id[s101]['children']
+                                 if child.get('goalId') and moved_from_101 in n.atoms(child['goalId']))
+                    by_id[s101]['children'].remove(entry)
+                    by_id[s104]['children'].append(entry)
+                    refused(view, f'Sek I goal {moved_from_101} of {radian["id"]} is missing from its origin {s101}$')
+                # (c) Child IDs count per section: a child of 5.1 under the ID the group file names for 6.2.
+                foreign = 'he-lower-6-g9-6-2-angles-congruence-similarity'
+                with self.subTest(view=name, case='child under a foreign section'):
+                    view = cut_view(name)
+                    self.assertIn(foreign, ids(view))
+                    ids(view)[first['id']]['id'] = foreign
+                    refused(view, f'Sek I child {foreign} stands below he-lower-5-g9-5-1, but the group file names it '
+                                  'for he-lower-6-g9-6-2$')
                 for origin in (s104, 'j10-g9'):
                     reconfigured(lambda config: config['moves'][0].__setitem__('origin', origin))
                     with self.subTest(view=name, case=f'origin {origin}'):
@@ -1635,8 +1733,9 @@ class MathematicsStageViewsTest(unittest.TestCase):
                 n.he_seki_groups = configured
 
             # A partial reference in a move: the logarithm reference aa334054 holds c19d1f8f and 308f19e2 (W3). Listing
-            # only c19d1f8f in a move from 10.2 is refused.
-            view = cut_view('seki-g9')
+            # only c19d1f8f in a move from 10.2 is refused. The tree before the cut is used, because once 10.4 is cut
+            # the goal would have to stand there already.
+            view = pre_cut('seki-g9')
             reference = next(entry for entry in entries(ids(view)[s102])
                              if entry['goalId'] == 'aa334054-d145-4ece-a796-f5b8159ef76f')
             self.assertEqual(len(n.atoms(reference['goalId'])), 2)
@@ -1704,13 +1803,7 @@ class MathematicsStageViewsTest(unittest.TestCase):
         children = {child['id'] for section in n.he_seki_groups['sections'].values() for child in section}
 
         def understanding(atom):
-            # As atomicGoalKind in app/src/utils/taskUnitPlacement.ts: neither an assessment nor a memory goal.
-            goal = n.goals[atom]
-            tags = [tag for tag in goal.get('tags', []) if isinstance(tag, str)]
-            return not (goal.get('nodeKind') or goal.get('examData') is not None
-                        or str(goal.get('semanticKind') or '').lower() in ('assessment', 'practiceassessment', 'memory',
-                                                                            'memorization')
-                        or any(tag.startswith('srs-deck') or tag == 'memorization' for tag in tags))
+            return understands(n.goals[atom])
 
         def requires(atom):
             return set().union(set(), *(n.atoms(goal.split(':')[-1]) for goal in n.goals[atom].get('requires') or []))
