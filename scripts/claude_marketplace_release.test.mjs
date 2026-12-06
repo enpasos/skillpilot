@@ -534,9 +534,15 @@ test("the Marketplace names its owner enpasos from 1.2.2 on, and the published e
       /marketplace\.json\.owner\.name mismatch/u,
     );
   }
-  // A later version keeps the short name.
+  // A later version keeps the short name; as a new candidate it is not yet published.
   const laterLane = structuredClone(pinnedMarketplaceLane);
   laterLane.plugin.version = "1.3.0";
+  laterLane.activation.state = "prepared_not_published";
+  laterLane.activation.evidence = laterLane.activation.evidence.map(
+    (evidence) => Object.fromEntries(Object.keys(evidence).map(
+      (key) => [key, key === "id" ? evidence.id : key === "status" ? "pending" : null],
+    )),
+  );
   validateClaudeMarketplaceManifest(marketplaceTemplate, laterLane,
     { name: pluginManifest.name, version: "1.3.0" });
   assert.throws(
@@ -1062,7 +1068,7 @@ test("published verification is pinned to the configured repository", () => {
   );
 });
 
-test("pinned 1.2.2 reproduces its export with publication and account evidence pending", () => {
+test("published 1.2.2 reproduces the verified repository tree and awaits real-account acceptance", () => {
   const result = checkClaudeMarketplace({ repositoryRoot });
   assert.equal(result.pluginName, "skillpilot-coach");
   assert.equal(result.version, "1.2.2");
@@ -1081,10 +1087,18 @@ test("pinned 1.2.2 reproduces its export with publication and account evidence p
   assert.equal(currentMarketplaceLane.plugin.version, "1.2.2");
   assert.deepEqual(currentMarketplaceLane.source.publicationFiles,
     previousMarketplaceLane.source.publicationFiles);
-  assert.equal(currentMarketplaceLane.activation.state, "prepared_not_published");
-  assert.equal(currentMarketplaceLane.activation.firstPartyGuideDecision.status, "pending");
-  assert.equal(currentMarketplaceLane.activation.marketplaceUiSwitchAllowed, false);
-  assert.ok(currentMarketplaceLane.activation.evidence.every(({ status }) => status === "pending"));
+  const { activation } = currentMarketplaceLane;
+  assert.equal(activation.state, "published_pending_acceptance");
+  assert.equal(activation.firstPartyGuideDecision.status, "pending");
+  assert.equal(activation.marketplaceUiSwitchAllowed, false);
+  const [repositoryEvidence, ...accountEvidence] = activation.evidence;
+  assert.equal(repositoryEvidence.status, "pass");
+  assert.equal(repositoryEvidence.revision, "b6733346294bbdd05eff9ab2b7c6388c259aed68");
+  assert.equal(repositoryEvidence.treeSha256, result.treeSha256);
+  assert.equal(repositoryEvidence.candidateVersion, result.version);
+  assert.equal(repositoryEvidence.candidateSha256, result.directInstallSha256);
+  assert.equal(repositoryEvidence.verifiedAt, "2026-12-06T00:19:24.099Z");
+  assert.ok(accountEvidence.every(({ status }) => status === "pending"));
 });
 
 test("published 1.2.1 retains its archive, repository revision and pending real-account checks", () => {
