@@ -199,6 +199,9 @@ Lernbasis. Ergebnis: `role-changes.actual.json`.
 - Mit der Kursregel (#398) ist die Zählung gleich (`role-changes-course-rule.actual.json`). Die Kursregel blendet
   keine der 27 Aufgaben aus: 156 Aufgabenplätze in 40 Grundkursansichten und 168 in 40 Leistungskursansichten,
   mit und ohne Regel gleich.
+- Im Backend ist die Kursregel schon in der Basis. Ihre Tests und die gepinnten Zählungen von
+  `LearnerControllerIntegrationTest` (HE GK und LK) sind auf dem neuen Stand grün, ebenso auf einem lokalen
+  Wegwerfzweig aus MA und `feat/kursregel-aufgaben` (`76021e4942`). Die Kombination braucht keine Korrektur.
 - Die Regel „ein Platz je Ziel innerhalb einer Land-Stufe-Familie“ gilt weiter. Die Ansichten sind mit dem Normalisierer
   erzeugt, und seine Prüfungen sind grün (`check:math-duration-composition-views`, Ausschnitte, Kurspaare).
 
@@ -269,6 +272,9 @@ siehe „Offen“.
 - **Hessische Physikansichten:** `generate_hessen_physics_stage_views.py --check` und `--check --duration-views`
   bleiben grün.
 - **Gepinnte Zählungen:** Die Zählungen der Katalogeinheiten (oben) stehen in `AGENTS.md` und `CLAUDE.md`.
+- **Quellbegründungs-Abdeckung** `docs/qa-ci/status/goal-source-rationale-coverage.*`: Der Bericht zählt die
+  `requires`-Relationen des Mathematikkatalogs, jetzt 1.641 statt 1.612. Er ist mit
+  `quality:goal-source-rationale-coverage` neu erzeugt. Lückenliste und Zuordnungsbatch bleiben aktuell.
 - **Fixtures** unter `contracts/composition-view/v1.4/examples/`: unverändert. Sie lesen eigene Kataloge, nicht den
   echten.
 - **Qualitätsstatus** `docs/qa-ci/status/curriculum-quality-status.*`: Der schlanke Arbeitsbaum hat nicht alle Belege
@@ -297,6 +303,11 @@ Die Aufgaben sind `practiceAssessment`, keine `curricularAtomic`-Ziele.
 Eine strenge aktuelle Einzelprüfung nach dem Muster H5 verlangt deshalb kein Gate. Kein Aufgabentext muss sich
 ändern.
 
+Der Bericht des Tiefen-QA-Rollouts (`reportDeepUnderstandingRollout.ts --mode=check`) zeigt für Mathematik und
+Physik keinen Blocker. Im schlanken Arbeitsbaum fehlen Belege der übrigen Fächer. Deshalb scheitert
+`test:deep-understanding-rollout` dort an 134 Biologie-Blockern. Sie gehen auf fehlende Belegdateien zurück, und MA
+ändert nichts an Biologie.
+
 ### Mathematik-Paket v1.3
 
 Neuer Inhaltsdigest `sha256:6616d6285bc3c7ebb956bd95c2df60811933c06eb95e71a61e0125283e318cdc`. Neues
@@ -311,6 +322,14 @@ Umverteilungs-Ledger
   - `scripts/run_curriculum_release_model_conformance.sh`,
   - `app/scripts/buildFullStandaloneCurriculumPackage.ts`,
   - `ProvisionedCurriculumPackageConformanceTest`.
+
+### Gespeicherte Pläne
+
+Die Planwiederholungen der Pakete MQ4 und MS in `ClaudeV1CompletionRouteIntegrationTest` (Vorlagen
+`he-math-{e,q1,q2,q3,q4,seki}-before-cut-*.json`) sind auf dem neuen Stand grün: 765 Mathematikfälle (E 228, Q1 84,
+Q2 72, Q3 129, Q4 126, Sek I 126). Kein gespeicherter Block veraltet durch MA. Die Blöcke enthalten keine der
+27 Aufgaben, denn diese standen vorher im Abschnitt „Abiturprüfung“. Die Fälle, die die Kursregel schon vorher
+unauswertbar machte, bleiben unverändert.
 
 ## Lücken der Musterlösungen (offen für Phase 3)
 

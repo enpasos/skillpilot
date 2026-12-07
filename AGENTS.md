@@ -469,7 +469,10 @@ A1 to D1, named only the subject's opening and would have moved to the end of
 the Einführungsphase (in Hamburg into Q1/Q2, in the two national course views
 into the analysis basics); they now examine nothing and stay in their Abitur
 section in all 24 views that hold them (Hesse, Berlin, Brandenburg, Hamburg
-and the national views). In a merged
+and the national views). Since 7 December 2026 (package MA) they require the
+goals they examine and credit what a pass proves, so the rule places them
+like any other task (record in
+`curricula/DE/Gymnasium/quality/learning-units/mathematics-he-abitur-prerequisites-2026-12-07/`). In a merged
 Grundkurs and Leistungskurs pair a goal that is a regular target in one
 profile is regular, as the backend's merger decides. A task whose section
 holds an understanding goal (its own or below it) stays. Otherwise its unit is
@@ -616,12 +619,15 @@ progress, and an explicit focus on a section of a view that holds the active
 goal decides the card context before a catalog path.
 Measured on the 20 whole catalogs (`validate:learning-units`, configuration
 `catalog:<subject>`, and `CatalogUnitsByRuleTest`, equal in every subject):
-934 units, 730 owning ordinary goals, 252 of them with a task, 134 above
-eight; of 1,059 tasks 32 stay, 197 close the unit above, 802 move and 28 stay
-without an examined goal (27 of them the Mathematics Abitur proposal tasks
-that name only the subject's opening), and none stays in a unit while
-examining nothing; 75 sections and 22 clusters are not shown; 291 second
-places (185 lowest, 106 first). Mathematics,
+933 units, 730 owning ordinary goals, 256 of them with a task, 134 above
+eight; of 1,059 tasks 32 stay, 203 close the unit above, 823 move and 1 (a
+Chemistry task) stays without an examined goal, and none stays in a unit
+while examining nothing; 76 sections and 22 clusters are not shown; 291
+second places (185 lowest, 106 first). These are the counts since package MA
+(7 December 2026), in which the 27 Hessian Mathematics Abitur proposal tasks
+require what they examine; before it they named only the subject's opening
+and stayed without an examined goal (934 units, 252 with a task, 197 close,
+802 move, 28 without an examined goal, 75 sections not shown). Mathematics,
 Physics and Chemistry have a view in every combination of Land and stage, yet
 the backend delivers their catalog to a learner without a stage and, in the
 upper stage and across both stages, to a learner without a stored course
