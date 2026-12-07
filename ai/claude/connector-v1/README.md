@@ -141,8 +141,10 @@ manual test as passed.
    November 2026.
 2. Re-run every tool in a fresh Claude Web connector session using the final
    public endpoint.
-3. Complete the reviewer account and reset procedure through the secure
-   handoff described in `reviewer-access.template.md`.
+3. Reviewer access is no condition of the submission (Product Owner,
+   7 December 2026). When Anthropic asks for test access, hand the reviewer
+   account and its reset over through the secure handoff described in
+   `reviewer-access.template.md`.
 4. Obtain Product, Legal, Security and Operations approval. In particular,
    Legal must approve the connector-specific privacy policy and decide whether
    an English policy is required for the intended audience.

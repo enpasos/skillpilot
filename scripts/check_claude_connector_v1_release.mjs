@@ -60,7 +60,6 @@ const expectedRequiredGates = [
   "first-party-24h-learning-session",
   "permanent-id-and-id-file-nondisclosure",
   "oauth-session-separation",
-  "reviewer-account-and-reset",
   "privacy-and-legal-approval",
   "support-and-security-owner",
   "listing-and-permanent-slug-approval",
@@ -71,13 +70,15 @@ const expectedRequiredGates = [
 ];
 
 // Optional gates and the only status each may have: not_required for a
-// capability the candidate does not claim, recommended for internal operations
-// practice that blocks no submission.
+// capability the candidate does not claim, recommended for work that blocks no
+// submission: internal operations practice, and the reviewer access that
+// Anthropic asks for only after a submission (Product Owner, 7 December 2026).
 const expectedOptionalGates = new Map([
   ["claude-code-client", "not_required"],
   ["allowed-link-uris", "not_required"],
   ["rollback-drill", "recommended"],
   ["load-and-latency", "recommended"],
+  ["reviewer-account-and-reset", "recommended"],
 ]);
 
 const sharedPluginEvidence = new Map([
@@ -1049,6 +1050,32 @@ export function claudeVhostDuplicatedHeaders(vhost) {
   return BACKEND_DUPLICATED_SECURITY_HEADERS.filter((header) => sets(header) && !hides(header));
 }
 
+// The runbook installs the TLS vhost from the server checkout only behind a
+// SHA-256 check, so the digest it names must be the template's: with another
+// digest the step refuses the right file. It never writes the file from the
+// output of a command, because a failed command leaves an empty file that
+// `nginx -t` accepts (7 December 2026).
+const CLAUDE_VHOST_SERVER_PATH =
+  "/home/enpasos/skillpilot/deploy/nginx/skillpilot-claude-endpoint.conf";
+
+export function claudeVhostInstallGuardErrors(runbooks, vhost) {
+  const guard = `${sha256(Buffer.from(vhost, "utf8"))}  ${CLAUDE_VHOST_SERVER_PATH}`;
+  const errors = [];
+  for (const [label, runbook] of Object.entries(runbooks)) {
+    if (!runbook.includes(guard) || !runbook.includes("| sha256sum -c -")) {
+      errors.push(
+        `Claude release runbook (${label}) must install the TLS vhost behind the SHA-256 of its template.`,
+      );
+    }
+    if (/>\s*\S*skillpilot-claude-endpoint\S*\.conf/u.test(runbook)) {
+      errors.push(
+        `Claude release runbook (${label}) must not write the TLS vhost from the output of a command.`,
+      );
+    }
+  }
+  return errors;
+}
+
 export function validateClaudeDistributionClaimSafety(...documents) {
   const publishedText = documents
     .filter((document) => typeof document === "string")
@@ -1138,6 +1165,7 @@ function verifyDocumentationAndEdge(repositoryRoot, check) {
   const guide = readText(repositoryRoot, "docs/deploy/claude-connector-v1-user-guide.md");
   const guideDe = readText(repositoryRoot, "docs/deploy/claude-connector-v1-user-guide.de.md");
   const runbook = readText(repositoryRoot, "docs/deploy/claude-connector-v1-release.md");
+  const runbookDe = readText(repositoryRoot, "docs/deploy/claude-connector-v1-release.de.md");
   const tls = readText(repositoryRoot, "deploy/nginx/skillpilot-claude-endpoint.conf");
   const acme = readText(repositoryRoot, "deploy/nginx/skillpilot-claude-endpoint-acme.conf");
   const contained = readText(repositoryRoot, "deploy/nginx/skillpilot-claude-endpoint-contained.conf");
@@ -1169,6 +1197,9 @@ function verifyDocumentationAndEdge(repositoryRoot, check) {
   check(!tls.includes("mcp-coach-v1"), "Claude vhost must not alias the OpenAI origin.");
   for (const header of claudeVhostDuplicatedHeaders(tls)) {
     check(false, `Claude vhost sends ${header} twice: it sets the header and must hide the backend's copy.`);
+  }
+  for (const error of claudeVhostInstallGuardErrors({ en: runbook, de: runbookDe }, tls)) {
+    check(false, error);
   }
 }
 

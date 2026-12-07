@@ -1921,7 +1921,8 @@ was submitted, deployed or published.
   and the accepted best-effort statement; the alert drill, the rehearsal of
   `SP-CLAUDE-V1-IR-001` and the containment rehearsal are recommended, like
   `rollback-drill` since 28 November. (6) `reviewer-account-and-reset` stays
-  required; its fixture is not built yet. (7) The historical record
+  required; its fixture is not built yet (replaced on 7 December 2026, see the
+  next entry). (7) The historical record
   `operator-prod-edge-2026-08-21` is no evidence of `public-edge-and-oauth`
   any more and stays in the manifest as history. (8) Carousel image 3 gets its
   own prompt ("Zeig mir bei der aktuellen Karteikarte die Antwort, damit ich
@@ -1930,6 +1931,19 @@ was submitted, deployed or published.
   dated 5 December 2026, and describes card practice and goal images; the
   1.2.2 privacy checklist binds its new digest. Nothing was deployed or
   submitted, and no gate changed its state.
+- **Submission decisions (7 December 2026).** (1) Reviewer access is ready
+  when Anthropic asks and is no condition of the submission. Anthropic's
+  review criteria ask for no test account for a Community listing; only when
+  a listing goes to Verified review does a reviewer ask for test access by
+  email, for a test account with sample data, and credentials never go into
+  the developer portal. The connector gate `reviewer-account-and-reset` is
+  therefore optional with the status `recommended` (16 required gates), and
+  the profile with its reset is built after the submission. This replaces
+  point (6) of 5 December. (2) Learner control means that a learning session
+  comes into being only through the learner's own "Lernen starten" on
+  skillpilot.com and ends after 24 hours at the latest. No function ends it
+  earlier, and none is planned. The gate `first-party-24h-learning-session`
+  and its record are read with this meaning.
 
 On **24 September 2026**, the Product Owner explicitly authorized trying the
 documented ChatGPT archive upload and adapting the server to native desktop
@@ -5016,6 +5030,12 @@ When an LLM/agent works on this repo, it should:
   * `node scripts/claude_coach_web_e2e.mjs run` judges the coach through claude.ai against production. A run is valid only while one build answers throughout. Deployments spoiled two complete runs: `2026-11-27T16-06-51.819Z`, and `2026-11-28T03-52-18.153Z`, which began four minutes after the merge of #242.
   * The agent that starts a run tells the person, and says "deploy ok" when the run has ended. Until then no agent deploys, asks for a deployment or switches the branch of the checkout the run uses. No agent changes the files the run binds either: `scripts/claude_coach_web_e2e.mjs`, `scripts/claude_plugin_e2e.mjs`, `scripts/claude_plugin_e2e_assertions.mjs`, `scripts/config/claude-coach-web-e2e.json`, `ai/claude/plugin-e2e/` and the plugin package. A run in progress shows in the process list: `ps -eo args | grep '[c]laude_coach_web_e2e.mjs run'`.
   * A new plugin candidate needs no new complete run (Product Owner, 28 November 2026). The record `automated-coach-web-ui-e2e-final-candidate` names run `2026-11-28T04-13-07.053Z` and the candidate it ran with, and it carries over to later candidates by itself; do not rebind it. Further runs are regression checks and block no candidate. Exception (Product Owner, 4 December 2026): the cutover candidate 1.2.0 changed endpoint and plugin name, so the gate was open again in both dossiers until a complete run passed after the cutover. That run is `2026-12-04T19-22-53.418Z`, approved the same day; the record names it and the cutover candidate and carries over in the same way. Since 7 December 2026 the record names run `2026-12-07T05-48-09.310Z` and the candidate 1.2.2. It was the first complete run over all tools and both MCP Apps, as the Product Owner decided on 5 December 2026, and he approved it that day.
+
+* **Hand a server step over as commands that refuse a wrong input themselves** (rule since 7 December 2026):
+  * On 7 December 2026 a step wrote an nginx template with `git show … > file` and named the checkout only in the text around it. Run from another folder, `git show` failed and the redirect left an empty file. The empty file was installed, `nginx -t` passed, and the reload removed the Claude host: for about a quarter of an hour `mcp-claude.skillpilot.com` presented the certificate of the OpenAI host. The person's own check right after the reload still looked right.
+  * Every path in a server step is a full path, and no command depends on the folder it is run in. A file is installed from the checkout only behind a SHA-256 check chained with `&&`, never from the output of a command that can fail.
+  * `nginx -t` proves syntax only: an empty file passes. After installing and before the reload, `nginx -T` must show the host and the changed line, chained with `&&`, so that a wrong file is never loaded. The step prints one word for its outcome and names the command that puts the kept copy back.
+  * The agent checks the result itself from outside (status, certificate, headers) and does not rely on the pasted output. In an incident the kept copy goes back first; the cause is looked for afterwards. The commands are in `docs/deploy/claude-connector-v1-release.md`, section 4.
 
 * **Use the two CI tiers** (Product Owner decision of 11 November 2026):
   * Remote CI is the final quality control, not a step after every intermediate change.
