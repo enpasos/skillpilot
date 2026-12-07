@@ -782,6 +782,47 @@ for (const [folder, pattern] of [['physik', /^de-he-/], ['mathematik', /^de-he-/
         ? ['stays', 'he-upper-3-q3-1-event-diagrams', 'he-upper-3-q3-1-event-diagrams']
         : ['moves', duration === 'G8' ? 'he-lower-6-exercises' : duration === 'G9' ? 'he-lower-7-exercises' : 'he-lower-10-exercises',
           duration === 'G8' ? 'he-lower-6-g8-6g-3' : 'he-lower-7-g9-7-4'], view.viewId)
+
+      // Q4 cut (package MQ4, 5 December 2026): every Q4 task keeps its authored place in "Übungs- und Prüfungsaufgaben"
+      // and the rule places it on the leaf, section or Themenfeld that holds what it examines. The three Leistungskurs
+      // tasks are absent from the Grundkurs. Without a duration (de-he-gk, de-he-lk) 4c319dfd and 7337049a also examine a
+      // lower-stage goal (647ec09d of Jahrgang 8, d668c22d of Jahrgang 7) and close the subject root (decision W6).
+      // Since the course rule of 5 December 2026 the Grundkurs does not offer 1969d4dc, 4c319dfd, 7337049a, 99b3435a,
+      // a8525adc, b9a501c4, e45a39e5 and f77b9b40 either: each directly requires a goal of the Leistungskurs only
+      // (HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS in CourseTaskScopeTestData), so in the Grundkurs they have no place and
+      // Q4 has no closing task; the Leistungskurs is unchanged.
+      const q4 = (taskId: string) => {
+        const place = learner.taskPlacement!.tasks.get(taskId)
+        return place ? [place.rule, place.sectionId, place.unitId] : null
+      }
+      const exercises = 'he-upper-4-exercises'
+      const moves = (unitId: string) => ['moves', exercises, unitId]
+      const closes = (unitId: string) => ['closesUnitAbove', exercises, unitId]
+      const noDuration = duration === undefined && !upperOnly
+      assert.deepEqual(q4('74e9a588-cd05-5007-a715-f360fdea9989'), lk ? moves('he-upper-4-q4-1-calculus') : null, view.viewId)
+      const lkOnlyQ4 = (place: string[]) => lk ? place : null
+      assert.deepEqual(q4('1969d4dc-2ba6-5c26-ad7c-6e0114ab1fdf'), lkOnlyQ4(closes('sek2-lk')), view.viewId)
+      assert.deepEqual(q4('a8525adc-fad3-53f5-953f-213bd37b09e8'), lkOnlyQ4(moves('he-upper-4-q4-3')), view.viewId)
+      assert.deepEqual(q4('1ff9d055-70cd-52d7-98b1-4338bc1ee59a'), lk ? moves('he-upper-4-q4-3-further-topics') : null, view.viewId)
+      assert.deepEqual(q4('99b3435a-fdda-5d1b-9681-0ae6d7d5bfcd'), lkOnlyQ4(moves('he-upper-4-q4-2-problem-solving')), view.viewId)
+      assert.deepEqual(q4('0c44524c-f617-5076-8acf-729cd5515c14'), moves('he-upper-4-q4-2-modelling'), view.viewId)
+      assert.deepEqual(q4('1fcb56db-5e3f-57da-862d-f3bdf9984af2'), lk ? moves('he-upper-4-q4-2-modelling-comparison') : null, view.viewId)
+      assert.deepEqual(q4('b9a501c4-9d74-5514-b77b-895980b89b1b'), lkOnlyQ4(moves('he-upper-4-q4-2-communication')), view.viewId)
+      // The caterer task (decision W5) requires only 5836c821 and closes C4 in all eight views.
+      assert.deepEqual(q4('3095e125-fbb7-51c6-bf12-ffbb1735b9b7'), moves('he-upper-4-q4-2-modelling-validation'), view.viewId)
+      assert.deepEqual(q4('f77b9b40-6afc-5d9e-821e-79903bbbcb94'), lkOnlyQ4(moves('he-upper-4-q4-2')), view.viewId)
+      assert.deepEqual(q4('4c319dfd-ebb1-504b-a036-c780e1915900'),
+        lkOnlyQ4(noDuration ? closes('math-root') : moves('he-upper-4-q4-2')), view.viewId)
+      assert.deepEqual(q4('7337049a-c85c-5b94-adaa-81dc93528bf8'), lkOnlyQ4(closes(noDuration ? 'math-root' : 'sek2-lk')), view.viewId)
+      assert.deepEqual(q4('e45a39e5-cc9b-577e-a28d-691319410b9a'), lkOnlyQ4(closes('sek2-lk')), view.viewId)
+      // AO (5 December 2026): 9634bfe1 is authored in the E-phase exercises of every view and closes E.4; 0b2c68f9,
+      // which examines only the lower-stage preparation 3e4032bd, stays in the E.1 child on special points of the two
+      // upper-stage views. Neither is a Q4 task any more.
+      assert.deepEqual(q4('9634bfe1-39ea-5428-a042-c3f970f811a3'), ['moves', 'he-upper-0-exercises', 'he-upper-0-e-4'], view.viewId)
+      if (upperOnly) {
+        assert.deepEqual(q4('0b2c68f9-f9d4-57c1-af56-3b7d639f1631'),
+          ['stays', 'he-upper-0-e-1-special-points', 'he-upper-0-e-1-special-points'], view.viewId)
+      }
     }
     views++
   }
