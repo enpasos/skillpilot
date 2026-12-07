@@ -256,6 +256,21 @@ Such a call is now the host's (see [Scenarios and checks](#scenarios-and-checks)
 Read with the new rule, the observations of all three runs hold no
 unidentified SkillPilot call.
 
+The fourth run, `2026-12-07T04-32-24.738Z`, on Monday 7 December 2026 from
+04:32 to 05:39 UTC, ran with these changes at commit `17c3ad0a8b` with a clean
+working tree, SkillPilot Coach 1.2.2 and production on build
+`2a7e49df824d-2026-12-06T05:58:12.500Z`; no test learner was left. It ended
+`failed` with eight of nine scenarios passed. `plan-subject-switch` again
+missed `resume_skillpilot_learning_plan`, and again the scenario was at
+fault. Its plans ran from the day before to twenty days ahead. On the Sunday
+of the first three runs no goal was due in that week. On the Monday each
+subject had one goal due in the current week. After the Physics opening was
+saved, the backend started the due Mathematics goal itself, because a new
+learner has AutoPilot on. When the learner asked to continue with the plan, a
+goal was active, and the coach rightly taught it without a resume. The plans
+now run sixty days, so no goal is due in the current week on any weekday (see
+[Claude plugin pre-check with a real model](claude-plugin-e2e.md)).
+
 ## How it works
 
 Three parties take part, and each does one thing:

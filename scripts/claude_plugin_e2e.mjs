@@ -337,21 +337,20 @@ export class BackendClient {
   }
 
   /**
-   * The route "Kurse planen" of the web app saves with: one plan per subject, each with one block
-   * over the subject's first open goals, from yesterday to twenty days ahead, and plan following on.
-   * The backend takes its own current date for the activation: the block holds it also when
-   * midnight in Berlin passes between this program's clock and the write.
+   * Saved as the route "Kurse planen" of the web app saves: one plan per subject, each with one
+   * block over the subject's first open goals (see planBlockDates), and plan following on. The
+   * backend takes its own current date for the activation: the block holds it also when midnight
+   * in Berlin passes between this program's clock and the write.
    */
   async activateLearningPlans(id, learningPlans, now = new Date()) {
     const base = `/api/ui/learners/${id}`
-    const today = planDate(now)
-    const day = offset => new Date(Date.parse(`${today}T12:00:00Z`) + offset * 86_400_000).toISOString().slice(0, 10)
+    const { startDate, endDate } = planBlockDates(planDate(now))
     const plans = []
     for (const plan of learningPlans) {
       const scope = await this.json('GET', `${base}/planning-scope?landscapeId=${plan.landscapeId}`)
       const goals = (scope?.openAtomicGoalIds ?? []).slice(0, plan.goals)
       assert.equal(goals.length, plan.goals, `The subject ${plan.label} offers ${goals.length} open goals, the profile plans ${plan.goals}`)
-      plans.push({ landscapeId: plan.landscapeId, expectedRevision: 0, planLabel: plan.label, blocks: [{ id: randomUUID(), kind: 'learning', title: plan.label, startDate: day(-1), endDate: day(20), atomicGoalIds: goals }] })
+      plans.push({ landscapeId: plan.landscapeId, expectedRevision: 0, planLabel: plan.label, blocks: [{ id: randomUUID(), kind: 'learning', title: plan.label, startDate, endDate, atomicGoalIds: goals }] })
     }
     const activated = await this.json('POST', `${base}/learning-plans/activate`, { plans })
     const subjects = list => list.map(plan => plan?.landscapeId).sort()
@@ -454,6 +453,20 @@ export class BackendClient {
 /** The date of the learning-plan calendar, which the backend keeps in Europe/Berlin. */
 export function planDate(now = new Date()) {
   return new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit', day: '2-digit' }).format(now)
+}
+
+/**
+ * The block of a test plan: from yesterday to PLAN_BLOCK_LAST_DAY days ahead. The span keeps every
+ * planned goal out of the current week on every weekday, so a passed goal leaves the plan without
+ * due work. With due work and AutoPilot on (the default of a new learner) the backend starts the
+ * next due goal itself after a passed goal, and the plan scenario never reaches
+ * resume_skillpilot_learning_plan: run 2026-12-07T04-32-24.738Z on a Monday, with a block of
+ * twenty days, against the runs of the Sunday before.
+ */
+export const PLAN_BLOCK_LAST_DAY = 60
+export function planBlockDates(today) {
+  const day = offset => new Date(Date.parse(`${today}T12:00:00Z`) + offset * 86_400_000).toISOString().slice(0, 10)
+  return { startDate: day(-1), endDate: day(PLAN_BLOCK_LAST_DAY) }
 }
 
 /** The title and the input field names of each tool, in the form of ai/claude/plugin-e2e/tool-inputs.json. */

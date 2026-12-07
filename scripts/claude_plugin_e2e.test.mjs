@@ -6,7 +6,7 @@ import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import {
   BackendClient, assertCleanAncestors, buildPluginCopy, checkedSources, childEnvironment, compareVersions, createEventCollector,
-  learnerSay, parseRunArguments, planDate, readCandidate, renderTranscript, sanitizeReport, toolInputDifferences, toolInputsOf, validateConfig,
+  PLAN_BLOCK_LAST_DAY, learnerSay, parseRunArguments, planBlockDates, planDate, readCandidate, renderTranscript, sanitizeReport, toolInputDifferences, toolInputsOf, validateConfig,
 } from './claude_plugin_e2e.mjs'
 import {
   APP_ONLY_TOOLS, CARD_PRACTICE, WEB_HOST, cardCounts, cardPracticeOpening, evaluateScenario, preconditionProblem, ratingsStoredBetween, storedCardRatings, summarizeRun, toolCoverage, toolSucceeded, unknownSuiteTools, untilReached, validateSuite,
@@ -630,8 +630,8 @@ test('learning plans are saved the way "Kurse planen" saves them, or the learner
   assert.deepEqual(Object.keys(requests[2].body), ['plans'])
   const { plans } = requests[2].body
   for (const plan of plans) for (const block of plan.blocks) assert.match(block.id, UUID)
-  // One block over the first open goals, from yesterday to twenty days ahead.
-  const block = (title, atomicGoalIds) => ({ kind: 'learning', title, startDate: '2026-12-05', endDate: '2026-12-26', atomicGoalIds })
+  // One block over the first open goals, from yesterday to sixty days ahead (Berlin date: 6 December).
+  const block = (title, atomicGoalIds) => ({ kind: 'learning', title, startDate: '2026-12-05', endDate: '2027-02-04', atomicGoalIds })
   assert.deepEqual(plans.map(plan => ({ ...plan, blocks: plan.blocks.map(({ id, ...rest }) => rest) })), [
     { landscapeId: MATHEMATICS, expectedRevision: 0, planLabel: 'Mathematik', blocks: [block('Mathematik', ['m1', 'm2', 'm3'])] },
     { landscapeId: PHYSICS, expectedRevision: 0, planLabel: 'Physik', blocks: [block('Physik', ['p1'])] },
@@ -705,4 +705,37 @@ test('an error of the CLI is never a message of the simulated learner', async ()
       /Simulated learner failed: Claude Code answered with an error instead of a learner message: Failed to authenticate/u)
     assert.deepEqual(await say(fakeCli('ok', { type: 'result', subtype: 'success', is_error: false, result: ' Hallo ', total_cost_usd: 0.01 })), { text: 'Hallo', costUsd: 0.01 })
   } finally { rmSync(workspace, { recursive: true, force: true }) }
+})
+
+// The first due date of a plan block by the rule of LearnerLearningPlanService (workdays Monday to
+// Friday, goal k due on the first workday at which the rounded cumulative expectation reaches k).
+const firstDueDate = ({ startDate, endDate }, goals) => {
+  const workdays = []
+  for (let time = Date.parse(`${startDate}T12:00:00Z`); time <= Date.parse(`${endDate}T12:00:00Z`); time += 86_400_000) {
+    if (![0, 6].includes(new Date(time).getUTCDay())) workdays.push(new Date(time).toISOString().slice(0, 10))
+  }
+  const ordinal = workdays.findIndex((_, index) => Math.round((goals / workdays.length) * (index + 1) + 1e-9) >= 1)
+  return workdays[ordinal]
+}
+const weekEnd = today => {
+  const date = new Date(`${today}T12:00:00Z`)
+  date.setUTCDate(date.getUTCDate() + ((7 - date.getUTCDay()) % 7))
+  return date.toISOString().slice(0, 10)
+}
+
+// Run 2026-12-07T04-32-24.738Z: on a Monday a block of twenty days made a goal due in the current
+// week, and with AutoPilot on the backend started it after the passed opening, so the plan scenario
+// never reached resume_skillpilot_learning_plan.
+test('no goal of a test plan is due in the current week on any weekday', () => {
+  const suite = JSON.parse(readFileSync(join(root, 'ai/claude/plugin-e2e/scenarios.json'), 'utf8'))
+  const goals = Math.max(...Object.values(suite.learnerProfiles).flatMap(profile => (profile.learningPlans ?? []).map(plan => plan.goals)))
+  assert.ok(goals >= 1)
+  for (let offset = 0; offset < 7; offset++) {
+    const today = new Date(Date.parse('2026-12-07T12:00:00Z') + offset * 86_400_000).toISOString().slice(0, 10)
+    const block = planBlockDates(today)
+    assert.equal(block.startDate, new Date(Date.parse(`${today}T12:00:00Z`) - 86_400_000).toISOString().slice(0, 10))
+    assert.ok(firstDueDate(block, goals) > weekEnd(today), `${today}: the first goal is due on ${firstDueDate(block, goals)}, in the current week`)
+  }
+  assert.ok(PLAN_BLOCK_LAST_DAY >= 20)
+  assert.equal(firstDueDate({ startDate: '2026-12-06', endDate: '2026-12-27' }, 3), '2026-12-09', 'The former block of twenty days made a goal due in the week of Monday 7 December')
 })
