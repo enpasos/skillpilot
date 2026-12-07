@@ -4836,7 +4836,8 @@ class ClaudeV1CompletionRouteIntegrationTest {
         // examines; before (package MS, bd601fde4d) it required only the subject's opening 71cec9fb. A plan stored then
         // could put the task on one day and the point test on a later day, or both into one block in that order. This
         // measures how such a stored plan reads now; the reading rule is unchanged (an open question to the Product
-        // Owner): the plan is outdated, nothing stored is rewritten, and the order with the goal first stays valid.
+        // Owner). Measured: the two-day plan is outdated, the one-block plan stays valid (the order inside a block is
+        // no schedule), nothing stored is rewritten, and the order with the goal first stays valid.
         String task = "5c56c1ee-5440-5455-a9f4-f3fd05ec4dd8";
         String pointTest = "7aa1abee-d6ec-528a-b110-f2260b0cda51";
         learners.chooseLevelCompletion(learnerId, new LevelCompletionActionRequest("leaveProfile", PROFILE, null, null, version()));
@@ -4869,7 +4870,7 @@ class ClaudeV1CompletionRouteIntegrationTest {
         stored = storedPlans.findByLearner_SkillpilotIdAndLandscapeId(learnerId, MATH).orElseThrow();
         stored.setBlocksJson(mapper.writeValueAsString(oneBlock));
         storedPlans.saveAndFlush(stored);
-        assertThat(learningPlans.getPlan(learnerId, MATH, monday).stale()).as("task before its goal in one block").isTrue();
+        assertThat(learningPlans.getPlan(learnerId, MATH, monday).stale()).as("task before its goal in one block").isFalse();
         assertThat(mapper.readValue(storedPlans.findByLearner_SkillpilotIdAndLandscapeId(learnerId, MATH).orElseThrow()
                 .getBlocksJson(), new com.fasterxml.jackson.core.type.TypeReference<List<LearnerLearningPlanApi.Block>>() {}))
                 .as("the read rewrites nothing").isEqualTo(oneBlock);
