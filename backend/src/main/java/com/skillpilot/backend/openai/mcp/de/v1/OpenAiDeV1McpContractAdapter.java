@@ -3251,13 +3251,18 @@ public final class OpenAiDeV1McpContractAdapter {
         OrientationOutlook orientationOutlook = isOrientationGoal(active)
                 ? coachTools.getOrientationOutlook(skillpilotId, communicationLocale(metadata))
                 : null;
-        OpenAiDeCoachContext context = contextProjector.project(
+        // One projection serves the context and its offer; the offer does not depend on how exam images are
+        // projected, which only shapes the active goal's task (review of PR #413).
+        UnifiedLearnerStateResponse projected = contextProjector.projectState(state, communicationLocale(metadata));
+        OpenAiDeCoachContext context = contextProjector.projectProjected(
                 state,
+                projected,
                 plan,
                 coachTools.showGoalVisualizationsInChat(skillpilotId),
                 communicationLocale(metadata),
                 orientationOutlook);
-        CoachGoalOffer offer = goalOffer(skillpilotId, state, metadata);
+        CoachGoalOffer offer = goalOffers.ofProjected(
+                skillpilotId, projected, communicationLocale(metadata), dailyPlanToolsEnabled);
         context = withOfferedGoals(context, offer);
         if (dailyPlanToolsEnabled) {
             context = addLearningPlanContext(skillpilotId, state, metadata, context, offer);

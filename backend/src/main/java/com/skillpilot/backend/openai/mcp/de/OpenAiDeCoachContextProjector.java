@@ -76,7 +76,27 @@ public final class OpenAiDeCoachContextProjector {
             boolean includeGoalVisualization,
             String communicationLocale,
             OrientationOutlook authoritativeOrientationOutlook) {
-        UnifiedLearnerStateResponse state = stateProjection.project(rawState, communicationLocale);
+        return projectProjected(rawState, projectState(rawState, communicationLocale), personalizationPlan,
+                includeGoalVisualization, communicationLocale, authoritativeOrientationOutlook);
+    }
+
+    /** The coach projection of a raw state in the session language, the input of {@link #projectProjected}. */
+    public UnifiedLearnerStateResponse projectState(UnifiedLearnerStateResponse rawState, String communicationLocale) {
+        return stateProjection.project(rawState, communicationLocale);
+    }
+
+    /**
+     * The context of a raw state whose projection {@link #projectState} already built, so a caller that also builds
+     * the goal offer from that projection projects the state once (review of PR #413). The raw state still supplies
+     * the exam task of the active goal.
+     */
+    public OpenAiDeCoachContext projectProjected(
+            UnifiedLearnerStateResponse rawState,
+            UnifiedLearnerStateResponse state,
+            PersonalizationPlan personalizationPlan,
+            boolean includeGoalVisualization,
+            String communicationLocale,
+            OrientationOutlook authoritativeOrientationOutlook) {
         if (state == null) {
             return null;
         }
