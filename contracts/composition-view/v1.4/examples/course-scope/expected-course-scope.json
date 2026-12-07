@@ -1,0 +1,458 @@
+{
+  "description": "Expected learner scopes of the artificial course subject under the course rule for tasks (Product Owner, 5 December 2026): a course offers a task only when everything it requires belongs to the course. Terms: a task is an atomic goal of kind assessment (an exam or a practice assessment, as atomicGoalKind in app/src/utils/taskUnitPlacement.ts and CompletionProfileCompiler.isAssessment read it); an understanding goal, an opening, a card deck and a cluster never are (kinds). The rule applies only to a subject scope cut to exactly one course, a stored GK or LK (singleCourse); both courses, a wildcard and no course leave every task, and so does a scope whose course filter is switched off (the Bavarian Mathematics view). It reads only the task's direct requires, a required cluster as its atomic goals (decision E1), and only those of the task's own subject (decision E6, way a): a requirement of another subject stays a preparation, whatever its course tags say. Whether a goal belongs to the course is the backend course filter's test: its tags and its release level (release.courseLevel), not its applicability; a goal without tags belongs to both courses, and so does one whose tags and release name no course (aufgabeMitReleaseLk is not offered in the Grundkurs, aufgabeMitApplicabilityLk is). A task that directly requires a task the course does not offer is not offered either, up to the fixpoint (aufgabeAufbau); an understanding goal that requires such a task stays a target (verstehenNachUebung), and the task does not come back as its prerequisite. The course is the learner's stored course of the subject, also where the view names none (case gk-neutral: the course-neutral view of a lower stage read by a learner with a stored Grundkurs). Per case: excludedTasks are the tasks the course would have offered as targets and the rule takes out; leftGoals the goals that were in the learning basis only through them; offeredTasks the tasks among the learner's targets; clustersLeavingTargets the clusters that keep no atomic goal in the learning basis and leave the targets (gap 1 of the probe: such a cluster would make the coverage of a new plan unavailable); targets the backend's targets of the learner (the learning basis with the clusters that keep an atomic goal; the foreign requirement is a target of the basis as before). A task that the ordinary course filter already removes (aufgabeNurGk carries the tag GK) is no case of the rule. Nothing is stored for the rule and the rule changes nothing stored, so a change of the course brings every task back. The backend (CourseTaskScopeFixtureTest, through getGoalProjection) and the app (app/scripts/testCourseTaskScopeFixture.ts: the twin app/src/utils/courseTaskScope.ts and the learner reading of the unit validator) assert this one file; the app asserts the cases with a view and the tasks, the backend every field.",
+  "decision": "Product Owner, 5 December 2026; build order KR of the same day (decisions E1 to E6 and gaps 1 and 2) and the coordinator's decisions on the review of the same day (fixpoint, the backend's course membership, the learner's stored course).",
+  "subject": "subject.json",
+  "foreignSubject": "foreign-subject.json",
+  "views": [
+    "course-scope-gk.view.json",
+    "course-scope-lk.view.json",
+    "course-scope-neutral.view.json"
+  ],
+  "goals": {
+    "einstieg": "7fc71c03-3e15-5911-9126-c71105186855",
+    "grund": "d38525ab-029c-5fdc-b65e-5094ae85e3b0",
+    "beide": "af788000-4f43-5f70-b1dd-9211ad19c4cc",
+    "nurGk": "843e1730-f9c6-5aee-94d2-09d5d1ce49ad",
+    "nurLk": "4073e999-d154-54da-a0d9-1eb355f2589f",
+    "buendelGemeinsam": "d311e74a-f906-5b39-b856-9530889bcdd4",
+    "buendelLk": "be075b28-51ab-55c0-b741-0019bbe9dbd4",
+    "buendel": "7b07bc6a-4ce6-5890-b898-b816adb6ec64",
+    "vertiefungLk": "3532ea84-e962-5792-94fe-15a04ac75d18",
+    "vertiefung": "9d2e3f65-23e4-5f56-9f59-5fdca249d59b",
+    "aufgabeGemeinsam": "20e27618-60f7-55ee-b2b8-5244f7fa897e",
+    "aufgabeMitLk": "a5420b62-2d35-5ed1-9718-fae64227591c",
+    "aufgabeBuendel": "0a72c24a-f7d9-58fc-9677-fbec5c4328a5",
+    "aufgabeVertiefung": "1761ddc0-3532-5a12-94f1-984791d9bb9f",
+    "uebungMitLk": "37d22054-12ed-57e0-bf81-b66e4fc38b54",
+    "aufgabeMitGk": "57f2d919-41c8-5e69-af92-d843195dbf57",
+    "aufgabeNurGk": "18e992cf-4353-5723-ac23-d63706ea5852",
+    "aufgabeFremd": "af3c6e72-1f7a-577f-a9e4-8dfb4aa4d7db",
+    "fremdLk": "98dc6b92-059e-5fe9-9e7b-9c1086bed585",
+    "releaseLk": "a36cd3ae-9b1d-5045-bfb9-83a9a8c499e7",
+    "applicabilityLk": "a501149b-6e9d-55a5-a327-e6a73cbe6662",
+    "verstehenNachUebung": "e9189b33-efc8-5c64-820a-352157ba7083",
+    "aufgabeMitReleaseLk": "82eb01eb-06af-5913-8647-7809acadce3f",
+    "aufgabeMitApplicabilityLk": "42f39508-e124-5468-9426-730fab8fd385",
+    "aufgabeAufbau": "1c30f039-e7b2-5ea6-895a-4958ef1107dc"
+  },
+  "singleCourse": [
+    {
+      "filters": [
+        "GK"
+      ],
+      "course": "GK"
+    },
+    {
+      "filters": [
+        "LK"
+      ],
+      "course": "LK"
+    },
+    {
+      "filters": [
+        "DE-HE",
+        "GK"
+      ],
+      "course": "GK"
+    },
+    {
+      "filters": [
+        "GK",
+        "LK"
+      ],
+      "course": null
+    },
+    {
+      "filters": [
+        "GK+LK"
+      ],
+      "course": null
+    },
+    {
+      "filters": [
+        "ALL"
+      ],
+      "course": null
+    },
+    {
+      "filters": [
+        "DE-HE"
+      ],
+      "course": null
+    },
+    {
+      "filters": [],
+      "course": null
+    }
+  ],
+  "kinds": [
+    {
+      "name": "exam by node kind",
+      "goal": {
+        "id": "kind-exam",
+        "contains": [],
+        "nodeKind": "exam"
+      },
+      "task": true
+    },
+    {
+      "name": "exam by exam data",
+      "goal": {
+        "id": "kind-exam-data",
+        "contains": [],
+        "examData": {
+          "taskContent": "Synthetische Aufgabe."
+        }
+      },
+      "task": true
+    },
+    {
+      "name": "practice assessment",
+      "goal": {
+        "id": "kind-practice",
+        "contains": [],
+        "semanticKind": "practiceAssessment"
+      },
+      "task": true
+    },
+    {
+      "name": "assessment",
+      "goal": {
+        "id": "kind-assessment",
+        "contains": [],
+        "semanticKind": "assessment"
+      },
+      "task": true
+    },
+    {
+      "name": "card deck",
+      "goal": {
+        "id": "kind-deck",
+        "contains": [],
+        "nodeKind": "memory",
+        "semanticKind": "memory"
+      },
+      "task": false
+    },
+    {
+      "name": "opening",
+      "goal": {
+        "id": "kind-opening",
+        "contains": [],
+        "semanticKind": "orientation"
+      },
+      "task": false
+    },
+    {
+      "name": "understanding goal",
+      "goal": {
+        "id": "kind-ordinary",
+        "contains": []
+      },
+      "task": false
+    },
+    {
+      "name": "cluster with exam data",
+      "goal": {
+        "id": "kind-cluster",
+        "contains": [
+          "kind-ordinary"
+        ],
+        "nodeKind": "exam"
+      },
+      "task": false
+    }
+  ],
+  "cases": [
+    {
+      "id": "gk",
+      "course": "GK",
+      "filter": "GK",
+      "stage": "SekII",
+      "view": "course-scope-gk",
+      "excludedTasks": [
+        "aufgabeAufbau",
+        "aufgabeBuendel",
+        "aufgabeMitLk",
+        "aufgabeMitReleaseLk",
+        "aufgabeVertiefung",
+        "uebungMitLk"
+      ],
+      "leftGoals": [
+        "buendelLk",
+        "nurLk",
+        "releaseLk",
+        "vertiefungLk"
+      ],
+      "offeredTasks": [
+        "aufgabeFremd",
+        "aufgabeGemeinsam",
+        "aufgabeMitApplicabilityLk",
+        "aufgabeMitGk",
+        "aufgabeNurGk"
+      ],
+      "clustersLeavingTargets": [
+        "vertiefung"
+      ],
+      "targets": [
+        "applicabilityLk",
+        "aufgabeFremd",
+        "aufgabeGemeinsam",
+        "aufgabeMitApplicabilityLk",
+        "aufgabeMitGk",
+        "aufgabeNurGk",
+        "beide",
+        "buendel",
+        "buendelGemeinsam",
+        "einstieg",
+        "fremdLk",
+        "grund",
+        "nurGk",
+        "verstehenNachUebung"
+      ]
+    },
+    {
+      "id": "lk",
+      "course": "LK",
+      "filter": "LK",
+      "stage": "SekII",
+      "view": "course-scope-lk",
+      "excludedTasks": [
+        "aufgabeMitGk"
+      ],
+      "leftGoals": [
+        "nurGk"
+      ],
+      "offeredTasks": [
+        "aufgabeAufbau",
+        "aufgabeBuendel",
+        "aufgabeFremd",
+        "aufgabeGemeinsam",
+        "aufgabeMitApplicabilityLk",
+        "aufgabeMitLk",
+        "aufgabeMitReleaseLk",
+        "aufgabeVertiefung",
+        "uebungMitLk"
+      ],
+      "clustersLeavingTargets": [],
+      "targets": [
+        "applicabilityLk",
+        "aufgabeAufbau",
+        "aufgabeBuendel",
+        "aufgabeFremd",
+        "aufgabeGemeinsam",
+        "aufgabeMitApplicabilityLk",
+        "aufgabeMitLk",
+        "aufgabeMitReleaseLk",
+        "aufgabeVertiefung",
+        "beide",
+        "buendel",
+        "buendelGemeinsam",
+        "buendelLk",
+        "einstieg",
+        "fremdLk",
+        "grund",
+        "nurLk",
+        "releaseLk",
+        "uebungMitLk",
+        "verstehenNachUebung",
+        "vertiefung",
+        "vertiefungLk"
+      ]
+    },
+    {
+      "id": "gk-lk",
+      "course": null,
+      "filter": "GK+LK",
+      "stage": "SekII",
+      "view": "merged:course-scope-lk+course-scope-gk",
+      "excludedTasks": [],
+      "leftGoals": [],
+      "offeredTasks": [
+        "aufgabeAufbau",
+        "aufgabeBuendel",
+        "aufgabeFremd",
+        "aufgabeGemeinsam",
+        "aufgabeMitApplicabilityLk",
+        "aufgabeMitGk",
+        "aufgabeMitLk",
+        "aufgabeMitReleaseLk",
+        "aufgabeNurGk",
+        "aufgabeVertiefung",
+        "uebungMitLk"
+      ],
+      "clustersLeavingTargets": [],
+      "targets": [
+        "applicabilityLk",
+        "aufgabeAufbau",
+        "aufgabeBuendel",
+        "aufgabeFremd",
+        "aufgabeGemeinsam",
+        "aufgabeMitApplicabilityLk",
+        "aufgabeMitGk",
+        "aufgabeMitLk",
+        "aufgabeMitReleaseLk",
+        "aufgabeNurGk",
+        "aufgabeVertiefung",
+        "beide",
+        "buendel",
+        "buendelGemeinsam",
+        "buendelLk",
+        "einstieg",
+        "fremdLk",
+        "grund",
+        "nurGk",
+        "nurLk",
+        "releaseLk",
+        "uebungMitLk",
+        "verstehenNachUebung",
+        "vertiefung",
+        "vertiefungLk"
+      ]
+    },
+    {
+      "id": "no-course",
+      "course": null,
+      "filter": null,
+      "stage": "SekII",
+      "view": null,
+      "excludedTasks": [],
+      "leftGoals": [],
+      "offeredTasks": [
+        "aufgabeAufbau",
+        "aufgabeBuendel",
+        "aufgabeFremd",
+        "aufgabeGemeinsam",
+        "aufgabeMitApplicabilityLk",
+        "aufgabeMitGk",
+        "aufgabeMitLk",
+        "aufgabeMitReleaseLk",
+        "aufgabeNurGk",
+        "aufgabeVertiefung",
+        "uebungMitLk"
+      ],
+      "clustersLeavingTargets": [],
+      "targets": [
+        "applicabilityLk",
+        "aufgabeAufbau",
+        "aufgabeBuendel",
+        "aufgabeFremd",
+        "aufgabeGemeinsam",
+        "aufgabeMitApplicabilityLk",
+        "aufgabeMitGk",
+        "aufgabeMitLk",
+        "aufgabeMitReleaseLk",
+        "aufgabeNurGk",
+        "aufgabeVertiefung",
+        "beide",
+        "buendel",
+        "buendelGemeinsam",
+        "buendelLk",
+        "einstieg",
+        "fremdLk",
+        "grund",
+        "nurGk",
+        "nurLk",
+        "releaseLk",
+        "uebungMitLk",
+        "verstehenNachUebung",
+        "vertiefung",
+        "vertiefungLk"
+      ]
+    },
+    {
+      "id": "gk-catalog",
+      "course": "GK",
+      "filter": "GK",
+      "stage": "CrossStage",
+      "view": null,
+      "excludedTasks": [
+        "aufgabeAufbau",
+        "aufgabeBuendel",
+        "aufgabeMitLk",
+        "aufgabeMitReleaseLk",
+        "aufgabeVertiefung",
+        "uebungMitLk"
+      ],
+      "leftGoals": [
+        "buendelLk",
+        "nurLk",
+        "releaseLk",
+        "vertiefungLk"
+      ],
+      "offeredTasks": [
+        "aufgabeFremd",
+        "aufgabeGemeinsam",
+        "aufgabeMitApplicabilityLk",
+        "aufgabeMitGk",
+        "aufgabeNurGk"
+      ],
+      "clustersLeavingTargets": [
+        "vertiefung"
+      ],
+      "targets": [
+        "applicabilityLk",
+        "aufgabeFremd",
+        "aufgabeGemeinsam",
+        "aufgabeMitApplicabilityLk",
+        "aufgabeMitGk",
+        "aufgabeNurGk",
+        "beide",
+        "buendel",
+        "buendelGemeinsam",
+        "einstieg",
+        "fremdLk",
+        "grund",
+        "nurGk",
+        "verstehenNachUebung"
+      ]
+    },
+    {
+      "id": "gk-neutral",
+      "course": "GK",
+      "filter": "GK",
+      "stage": "SekI",
+      "view": "course-scope-neutral",
+      "excludedTasks": [
+        "aufgabeAufbau",
+        "aufgabeBuendel",
+        "aufgabeMitLk",
+        "aufgabeMitReleaseLk",
+        "aufgabeVertiefung",
+        "uebungMitLk"
+      ],
+      "leftGoals": [
+        "buendelLk",
+        "nurLk",
+        "releaseLk",
+        "vertiefungLk"
+      ],
+      "offeredTasks": [
+        "aufgabeFremd",
+        "aufgabeGemeinsam",
+        "aufgabeMitApplicabilityLk",
+        "aufgabeMitGk",
+        "aufgabeNurGk"
+      ],
+      "clustersLeavingTargets": [
+        "vertiefung"
+      ],
+      "targets": [
+        "applicabilityLk",
+        "aufgabeFremd",
+        "aufgabeGemeinsam",
+        "aufgabeMitApplicabilityLk",
+        "aufgabeMitGk",
+        "aufgabeNurGk",
+        "beide",
+        "buendel",
+        "buendelGemeinsam",
+        "einstieg",
+        "fremdLk",
+        "grund",
+        "nurGk",
+        "verstehenNachUebung"
+      ]
+    }
+  ]
+}

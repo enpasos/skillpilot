@@ -69,6 +69,35 @@ demand. A strict focus whose target waits for a goal outside it leads to the
 broader focus (`setScope`). Nothing stored is rewritten. See the decision at
 the top of `AGENTS.md`.
 
+**A course offers a task only within its course (Product Owner, 5 December
+2026).** For a canonical Gymnasium subject whose stored course is exactly one
+course (GK or LK), also in the lower stage where the backend filters by the
+stored course (Baden-Württemberg and Rhineland-Palatinate Mathematics Sek I), a
+task (exam or practice assessment) whose direct own-subject prerequisites, a
+cluster read as its atomic goals, include a goal of the other course only is
+no goal of the Personal Curriculum: no target, offer, count or demand, and
+goals only it brought in leave the learning basis. A task that directly
+requires such a task is out as well, up to the fixpoint; neither comes back as
+a prerequisite of another goal, and an understanding goal that requires one
+stays. Course membership is the backend filter's (tags and release course
+level, not applicability). A prerequisite of another subject never takes a
+task out; both courses, no course and the Bavarian Mathematics view keep every
+task. One function decides it (`CourseTaskScope` in the backend's
+projection); the app twin `app/src/utils/courseTaskScope.ts` serves the
+learner reading of the unit validator with the learner's stored course, the
+Cockpit follows what the backend delivers, and authored readers (trainer,
+goal books, exports, view checks) keep every task. Both assert
+`contracts/composition-view/v1.4/examples/course-scope`. Coverage of regular
+targets is computed without these tasks. The rule acts only when state is
+read: a passed result stays; a stored active task, focus or bound exam stays
+stored and reads as not active (a focus as the shown section above it); a
+stored plan is read without the entries and a backup import stores it without
+the rule; a card whose counted origins all left is not counted; nothing is
+rewritten. An open personalization (the guided way back to the course
+decision, or the Cockpit write without a saved scope choice, which is every
+canonical course change today) still removes the active goal and focus
+(existing, outside the rule). See the decision at the top of `AGENTS.md`.
+
 **Quality status outside the maturity ladder (Product Owner, 3 December
 2026).** A curriculum the ladder M0–M7 does not cover is experimental, except
 a course built with units that states `learningUnitCoverage: "complete"`: its
@@ -1001,8 +1030,22 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   references). Android chat is deferred. Both checkers run in CI; see
   `AGENTS.md` §0.1. Submission decisions of 5 December 2026: the full legal
   name only where formally required, else "enpasos"; dossiers name the role
-  "Product Owner", never a person; the support gate's drills are recommended
-  and reviewer access stays required (`AGENTS.md` §0.1).
+  "Product Owner", never a person; the support gate's drills are recommended.
+  Decisions of 7 December 2026: reviewer access is ready when Anthropic asks
+  and is no condition of the submission (the connector gate
+  `reviewer-account-and-reset` is optional, 16 required gates; Anthropic asks
+  for test access by email only when a listing goes to Verified review);
+  learner control means that a learning session comes into being only through
+  the learner's own "Lernen starten" and ends after 24 hours at the latest,
+  with no function that ends it earlier (`AGENTS.md` §0.1).
+- **Server steps (7 December 2026)**: a step for the server is a set of
+  commands that refuse a wrong input themselves: full paths, a SHA-256 check
+  chained before `install`, an `nginx -T` check of the host chained before the
+  reload (`nginx -t` passes an empty file), one printed word for the outcome,
+  the way back as a command, and the agent's own check from outside
+  afterwards. An empty file installed from the wrong folder took the Claude
+  endpoint down for about a quarter of an hour that day. See `AGENTS.md` §9
+  and section 4 of `docs/deploy/claude-connector-v1-release.md`.
 - **Claude has one endpoint (3 December 2026)**:
   `https://mcp-claude.skillpilot.com/mcp`, which the repository names since
   the cutover state; the earlier host `mcp-claude-v1.skillpilot.com` is no

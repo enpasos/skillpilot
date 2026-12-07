@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-06",
+  "updatedAt": "2026-12-07",
   "submissionReady": false,
   "statusSemantics": {
     "pass": "Every named evidence ID resolves to an approved record that names the commit it was made with (candidateRevision). An ID with the prefix plugin: names the shared record in the plugin evidence manifest. The connector candidate is the commit production runs at submission; there is no frozen copy (Product Owner, 28 November 2026).",
     "pending": "Required work or approval is still outstanding.",
     "blocked": "The gate cannot proceed until the named dependency is resolved.",
     "not_required": "The capability is deliberately not claimed by this release candidate.",
-    "recommended": "Internal operations practice that is worth doing but blocks no submission."
+    "recommended": "Worth doing but blocks no submission: internal operations practice, and preparation for a request Anthropic makes only after a submission."
   },
   "gates": [
     {
@@ -77,7 +77,7 @@
       "evidence": [
         "plugin:first-party-session-final-plugin-candidate"
       ],
-      "note": "Product Owner, 5 December 2026: evidence is the named backend tests of the Claude lane in the complete green CI of the commit production runs, together with the observations on production (the coach web run and the public edge checks of runbook section 5). The manual MCP Inspector lane of the reviewer test plan is no condition. Expiry after exactly 24 hours is proven by tests only."
+      "note": "Product Owner, 5 December 2026: evidence is the named backend tests of the Claude lane in the complete green CI of the commit production runs, together with the observations on production (the coach web run and the public edge checks of runbook section 5). The manual MCP Inspector lane of the reviewer test plan is no condition. Expiry after exactly 24 hours is proven by tests only. Product Owner, 7 December 2026: learner control means that a learning session comes into being only through the learner's own \"Lernen starten\" on skillpilot.com and ends after 24 hours at the latest; there is no function that ends it earlier, and none is planned."
     },
     {
       "id": "permanent-id-and-id-file-nondisclosure",
@@ -102,10 +102,10 @@
     {
       "id": "reviewer-account-and-reset",
       "owner": "Product/QA",
-      "required": true,
-      "status": "pending",
+      "required": false,
+      "status": "recommended",
       "evidence": [],
-      "note": "Product Owner, 5 December 2026: required. The dedicated adult reviewer profile and its reset (reviewer-access.template.md) are ready before submission, although Anthropic asks for test access only when a listing goes to Verified review. The fixture is not built yet."
+      "note": "Product Owner, 7 December 2026: ready when Anthropic asks, and no condition of the submission. Anthropic's review criteria ask for no test account for a Community listing; only when a listing goes to Verified review does a reviewer ask for test access by email, and credentials never go into the developer portal. The dedicated adult reviewer profile with sample data and its reset (reviewer-access.template.md) are built after the submission. This replaces the decision of 5 December 2026 that the gate is required."
     },
     {
       "id": "privacy-and-legal-approval",

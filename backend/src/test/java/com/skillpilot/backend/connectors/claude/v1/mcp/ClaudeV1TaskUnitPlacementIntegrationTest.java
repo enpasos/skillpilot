@@ -58,7 +58,7 @@ import org.springframework.transaction.support.TransactionTemplate;
  * The rule of 3 December 2026 (a task belongs to the unit of what it examines) in coach chat on the real catalog. A
  * learner who focuses a unit in chat through the published navigation options learns its goals and then the tasks the
  * rule moved into it, which the coach's progress of the unit counts, with AutoPilot off and on: a Hessian Physics Q2
- * topic, a Berlin Mathematics Sek II unit, a merged Grundkurs and Leistungskurs learner (Hessian Mathematics) and a
+ * topic (Leistungskurs), a Berlin Mathematics Sek II unit, a merged Grundkurs and Leistungskurs learner (Hessian Mathematics) and a
  * Hessian Economics learner. The complete selection of the unit in a new learning plan includes the moved tasks. Nothing
  * stored breaks: a plan captured before the rule keeps its goals and can be edited, a stored focus on a section the rule
  * emptied reads as the nearest section above that still holds a goal (nothing is written), a moved task in progress stays
@@ -83,10 +83,18 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
     private static final String HE_PHYSICS_VIEW = "de-he-gym-sekii-physics-gk";
     /** "Übungen Q2" of the Hessian Physics Grundkurs (Sek II view): its tasks move into the Q2 topics, one closes Q2. */
     private static final String EXERCISES_Q2 = "he-physics-topic-9dd7c596-a751-523c-acba-916f73e900a5";
-    /** "Mechanische Wellen" (Q2): two tasks move into its subtree, one at the parent and one at a child in the Grundkurs. */
+    /**
+     * "Mechanische Wellen" (Q2): in the Leistungskurs both its tasks move into it. Since the course rule of 5 December 2026
+     * (a course offers a task only when everything it requires belongs to the course) the Grundkurs offers neither: they
+     * require the Leistungskurs goals "Wellengleichung formulieren", "Phasensprünge bei Reflexion" and "Wellenpakete".
+     */
     private static final String WAVES = "he-physics-topic-dc38c943-11f6-5f4f-945b-67e330814727";
     private static final String WAVES_TASK = "eecb0af8-a45a-51fc-8987-2acb6292ca7f";
     private static final String WAVE_APPLICATION_TASK = "ab2b9c0f-db98-5d20-adee-e46eafe037b4";
+    /** "Harmonische Schwingungen" (Q2): in the Grundkurs the task OSCILLATION_TASK moves into it from EXERCISES_Q2. */
+    private static final String OSCILLATIONS = "physics-q2-harmonic-oscillations";
+    /** "Schwingungsanalyse und Energiebilanz", a task of EXERCISES_Q2 that the Grundkurs offers. */
+    private static final String OSCILLATION_TASK = "1659e056-c7ac-553d-b4d6-467cc5688dd1";
     /** "Aufgaben zu Magnetfeldern und Induktion" under Q2: its one task moves into "Magnetisches Feld" (Q1), it is removed. */
     private static final String EMPTIED_Q2 = "physics-current-magnetic-fields-1969c687";
     private static final String EMPTIED_Q2_TASK = "e0932fef-9e1c-5c95-b00c-7589e76d0e83";
@@ -112,7 +120,7 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
 
     static Stream<Arguments> walks() {
         List<Walk> walks = List.of(
-                new Walk("Hessian Physics Q2 Mechanische Wellen", PHYSICS, "DE-HE", "SekII", "GK", WAVES, true),
+                new Walk("Hessian Physics Q2 Mechanische Wellen", PHYSICS, "DE-HE", "SekII", "LK", WAVES, true),
                 new Walk("Berlin Mathematics Sek II vector operations", MATHEMATICS, "DE-BE", "SekII", "GK",
                         "shared-vector-operations-q2-6b3e75b2-fbfd-51c1-9e02-e9b9f7080d44-sekii-q2", false),
                 new Walk("Hessian Mathematics Sek II GK+LK E.5", MATHEMATICS, "DE-HE", "SekII", "GK+LK", "he-upper-0-e-5", true),
@@ -173,8 +181,7 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
                 .filter(move -> chain(result.view(), move.unit()).contains(walk.node()))
                 .map(TaskUnitPlacement.Placement::taskId).toList();
         if (WAVES.equals(walk.node())) {
-            assertThat(directMoves).containsExactly(WAVES_TASK);
-            assertThat(childGoalIds(result.view(), "physics-q2-wave-applications")).endsWith(WAVE_APPLICATION_TASK);
+            assertThat(directMoves).containsExactly(WAVES_TASK, WAVE_APPLICATION_TASK);
             assertThat(moved).containsExactlyInAnyOrder(WAVES_TASK, WAVE_APPLICATION_TASK);
         }
         assertThat(selection).as("complete selection of %s", walk.node()).containsAll(moved);
@@ -248,14 +255,14 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
     void aPlanCapturedBeforeTheRuleKeepsItsGoalsAndANewSelectionTakesTheMovedTasks() throws Exception {
         createLearner(PHYSICS, "DE-HE", "SekII", "GK", false);
         String exercises = section(EXERCISES_Q2);
-        String waves = section(WAVES);
+        String oscillations = section(OSCILLATIONS);
         String emptied = section(EMPTIED_Q2);
         rule(false);
         List<String> capturedExercises = select(exercises);
-        List<String> capturedWaves = select(waves);
+        List<String> capturedOscillations = select(oscillations);
         List<String> capturedEmptied = select(emptied);
-        assertThat(capturedExercises).contains(WAVES_TASK);
-        assertThat(capturedWaves).doesNotContain(WAVES_TASK);
+        assertThat(capturedExercises).contains(OSCILLATION_TASK);
+        assertThat(capturedOscillations).doesNotContain(OSCILLATION_TASK);
         assertThat(capturedEmptied).isNotEmpty();
         Map<String, List<String>> e1Before = new LinkedHashMap<>();
         for (String node : List.of("physics-e1-motion", "physics-e2-newton-and-conservation",
@@ -263,7 +270,7 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
         LocalDate today = LocalDate.now(ZoneId.of("Europe/Berlin"));
         LocalDate monday = today.with(DayOfWeek.MONDAY);
         var captured = learningPlans.upsert(learnerId, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Q2", List.of(
-                block("waves", waves, monday, capturedWaves),
+                block("oscillations", oscillations, monday, capturedOscillations),
                 block("exercises", exercises, monday.plusWeeks(1), capturedExercises),
                 block("emptied", emptied, monday.plusWeeks(2), capturedEmptied))), today);
 
@@ -277,12 +284,12 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
                 read.blocks()), today);
         assertThat(atomic(edited)).isEqualTo(atomic(captured));
         // A new selection of the unit takes the tasks that moved into it; the task group keeps its closing task only.
-        List<String> newWaves = select(waves);
-        assertThat(newWaves).containsAll(capturedWaves).contains(WAVES_TASK);
-        assertThat(select(exercises)).doesNotContain(WAVES_TASK).isNotEmpty();
+        List<String> newOscillations = select(oscillations);
+        assertThat(newOscillations).containsAll(capturedOscillations).contains(OSCILLATION_TASK);
+        assertThat(select(exercises)).doesNotContain(OSCILLATION_TASK).isNotEmpty();
         var renewed = learningPlans.upsert(learnerId, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(edited.revision(), "Q2",
-                List.of(block("waves", waves, monday, newWaves))), today);
-        assertThat(atomic(renewed).getFirst()).containsExactlyInAnyOrderElementsOf(newWaves);
+                List.of(block("oscillations", oscillations, monday, newOscillations))), today);
+        assertThat(atomic(renewed).getFirst()).containsExactlyInAnyOrderElementsOf(newOscillations);
         // The reviewed cut of E.1 to E.3 selects what it selected before.
         e1Before.forEach((node, goals) -> assertThat(select(section(node))).as(node).containsExactlyInAnyOrderElementsOf(goals));
     }
@@ -321,20 +328,20 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
         // Everything the task needs is passed; the learner focuses the task group and starts the task there.
         structural = invoke(projection(), "structuralGoals");
         Learner learner = learners.findById(learnerId).orElseThrow();
-        masteries.saveAllAndFlush(prerequisites(WAVES_TASK, structural).stream().map(id -> new Mastery(learner, id, 1.0)).toList());
+        masteries.saveAllAndFlush(prerequisites(OSCILLATION_TASK, structural).stream().map(id -> new Mastery(learner, id, 1.0)).toList());
         learnerService.setPlannedGoals(learnerId, Set.of(section(EXERCISES_Q2)));
         newChat();
-        JsonNode before = activate(context(), WAVES_TASK);
-        assertThat(activeId(before)).isEqualTo(WAVES_TASK);
+        JsonNode before = activate(context(), OSCILLATION_TASK);
+        assertThat(activeId(before)).isEqualTo(OSCILLATION_TASK);
 
         rule(true);
         newChat();
         JsonNode after = context();
-        assertThat(activeId(after)).isEqualTo(WAVES_TASK);
+        assertThat(activeId(after)).isEqualTo(OSCILLATION_TASK);
         assertThat(focusIds()).containsExactly(section(EXERCISES_Q2));
         complete(after);
         assertThat(masteries.findByLearner_SkillpilotId(learnerId)).anySatisfy(mastery -> {
-            assertThat(mastery.getGoalKey()).isEqualTo(WAVES_TASK);
+            assertThat(mastery.getGoalKey()).isEqualTo(OSCILLATION_TASK);
             assertThat(mastery.getValue()).isEqualTo(1.0);
         });
     }
@@ -438,7 +445,7 @@ class ClaudeV1TaskUnitPlacementIntegrationTest {
     }
 
     static Stream<Arguments> attempts() {
-        return Stream.of(Arguments.of(EMPTIED_Q2, EMPTIED_Q2_TASK), Arguments.of(EXERCISES_Q2, WAVES_TASK));
+        return Stream.of(Arguments.of(EMPTIED_Q2, EMPTIED_Q2_TASK), Arguments.of(EXERCISES_Q2, OSCILLATION_TASK));
     }
 
     /**

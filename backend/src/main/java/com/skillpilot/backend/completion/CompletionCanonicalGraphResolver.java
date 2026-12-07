@@ -73,11 +73,29 @@ public final class CompletionCanonicalGraphResolver {
     /** Canonical acquisition seeds cannot use the legacy opaque-cluster override. */
     public Map<String, LearningGoal> loadForAtomicSeeds(String curriculumId, Set<String> atomicSeeds,
             Map<String, LearningGoal> supportDefinitions) {
-        return loadForTargets(curriculumId, atomicSeeds, supportDefinitions, true);
+        return loadForTargets(curriculumId, atomicSeeds, supportDefinitions, true, Set.of(), new LinkedHashSet<>());
+    }
+
+    /**
+     * The same graph without the goals in {@code cut}: a requirement or a required cluster's child that names one of
+     * them is left out of the returned copies, and whatever only they required is not loaded. Used for the tasks the
+     * learner's course does not offer (course rule of 5 December 2026): such a task does not come back into a learning
+     * basis as the prerequisite of another goal. {@code cutReached} collects the goals of {@code cut} that were named.
+     */
+    public Map<String, LearningGoal> loadForAtomicSeeds(String curriculumId, Set<String> atomicSeeds,
+            Map<String, LearningGoal> supportDefinitions, Set<String> cut, Set<String> cutReached) {
+        return loadForTargets(curriculumId, atomicSeeds, supportDefinitions, true, cut == null ? Set.of() : cut, cutReached);
     }
 
     private Map<String, LearningGoal> loadForTargets(String curriculumId, Set<String> level2AtomicTargets,
             Map<String, LearningGoal> supportDefinitions, boolean requireCanonicalAtoms) {
+        return loadForTargets(curriculumId, level2AtomicTargets, supportDefinitions, requireCanonicalAtoms, Set.of(),
+                new LinkedHashSet<>());
+    }
+
+    private Map<String, LearningGoal> loadForTargets(String curriculumId, Set<String> level2AtomicTargets,
+            Map<String, LearningGoal> supportDefinitions, boolean requireCanonicalAtoms, Set<String> cut,
+            Set<String> cutReached) {
         if (level2AtomicTargets == null || level2AtomicTargets.isEmpty()) {
             throw new CompletionCompilationException("EMPTY_SCOPE", "Empty Personal Curriculum target set");
         }
@@ -159,11 +177,15 @@ public final class CompletionCanonicalGraphResolver {
                 }
             }
             if (goal.getRequires() != null) for (String ref : goal.getRequires()) {
-                enqueue(resolveOwned(ref, catalog, owners, qualifiedIds), true, full, pending);
+                String required = resolveOwned(ref, catalog, owners, qualifiedIds);
+                if (cut.contains(required)) cutReached.add(required);
+                else enqueue(required, true, full, pending);
             }
             if (includeChildren && !level2AtomicTargets.contains(id) && goal.getContains() != null) {
                 for (String ref : goal.getContains()) {
-                    enqueue(resolveOwned(ref, catalog, owners, qualifiedIds), true, full, pending);
+                    String child = resolveOwned(ref, catalog, owners, qualifiedIds);
+                    if (cut.contains(child)) cutReached.add(child);
+                    else enqueue(child, true, full, pending);
                 }
             }
             for (String parent : parents.getOrDefault(id, Set.of())) enqueue(parent, false, full, pending);
@@ -181,11 +203,16 @@ public final class CompletionCanonicalGraphResolver {
             }
             if (!full.get(id)) children = children.stream().filter(child ->
                     containedGoalCandidates(child, catalog, qualifiedIds).stream().anyMatch(full::containsKey)).toList();
-            copy.setContains(normalizeOwned(children, catalog, owners, qualifiedIds));
-            copy.setRequires(normalizeOwned(goal.getRequires(), catalog, owners, qualifiedIds));
+            copy.setContains(withoutCut(normalizeOwned(children, catalog, owners, qualifiedIds), cut));
+            copy.setRequires(withoutCut(normalizeOwned(goal.getRequires(), catalog, owners, qualifiedIds), cut));
             normalized.put(copy.getId(), copy);
         }
         return normalized;
+    }
+
+    private static List<String> withoutCut(List<String> ids, Set<String> cut) {
+        if (cut.isEmpty() || ids == null || ids.stream().noneMatch(cut::contains)) return ids;
+        return ids.stream().filter(id -> !cut.contains(id)).toList();
     }
 
     private static void index(SkillLandscape landscape, Map<String, List<LearningGoal>> definitions,

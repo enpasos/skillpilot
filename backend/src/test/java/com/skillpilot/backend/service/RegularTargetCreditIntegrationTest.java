@@ -225,8 +225,10 @@ class RegularTargetCreditIntegrationTest {
     /**
      * The reviewer's fault injection: in memory only, an integration goal of the Q phase requires its own cluster, so the
      * coverage of the whole Personal Curriculum cannot be compiled. The independent E.4 unit reads as without the rule:
-     * none of its eighteen regular targets becomes an obligation, its two exams suffice for completion, and one
-     * warning names the scope.
+     * none of its seventeen regular targets becomes an obligation, its two exams suffice for completion, and one
+     * warning names the scope. (Eighteen before the course rule of 5 December 2026: "Exponential- und Potenzfunktionen
+     * asymptotisch vergleichen", 49f9059a, a Leistungskurs goal, was in the Grundkurs basis only as a prerequisite of the
+     * practice task "Funktionenscharen und Ortskurven untersuchen", 1969d4dc, which the Grundkurs no longer offers.)
      */
     @Test
     void aCoverageThatCannotBeCompiledAddsNoObligationToAnIndependentUnit(CapturedOutput output) throws Exception {
@@ -267,7 +269,7 @@ class RegularTargetCreditIntegrationTest {
             Set<String> regularTargets = new TreeSet<>(unit.targetGoalIds());
             regularTargets.removeIf(id -> CompletionProfileCompiler.isAssessment(broken.get(id))
                     || CompletionProfileCompiler.isMemory(broken.get(id)));
-            assertThat(regularTargets).hasSize(18);
+            assertThat(regularTargets).hasSize(17).doesNotContain("49f9059a-876c-5051-8146-d008b5cc691c");
             assertThat(unit.protectedGoalIds()).as("obligations of the unit").isEqualTo(control.protectedGoalIds())
                     .doesNotContainAnyElementsOf(regularTargets);
             assertThat(unit.requiredAssessmentGoalIds()).containsExactlyInAnyOrder(EXPONENTIAL_MODEL_EXAM, EXPONENTIAL_EXAM);

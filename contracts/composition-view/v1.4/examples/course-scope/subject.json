@@ -1,0 +1,587 @@
+{
+  "landscapeId": "cb6f7e6d-92d0-5c5f-8704-6e38ec7d49b3",
+  "frameworkId": "canonical-gymnasium-course-scope-test-subject",
+  "title": "Kursfach",
+  "description": "Synthetisches Fach für den Vertragstest zur Kursregel für Aufgaben (5. Dezember 2026).",
+  "filters": [
+    {
+      "id": "GK",
+      "label": "GK"
+    },
+    {
+      "id": "LK",
+      "label": "LK"
+    }
+  ],
+  "goals": [
+    {
+      "id": "7fc71c03-3e15-5911-9126-c71105186855",
+      "type": "atomic",
+      "title": "Einstieg in das Kursfach",
+      "description": "Die lernende Person kann sagen, was sie im Kursfach lernt und wozu.",
+      "weight": 1,
+      "contains": [],
+      "requires": [],
+      "dimensionTags": {
+        "phase": "Module"
+      },
+      "semanticKind": "orientation"
+    },
+    {
+      "id": "d38525ab-029c-5fdc-b65e-5094ae85e3b0",
+      "type": "atomic",
+      "title": "Grundgröße bestimmen",
+      "description": "Die lernende Person kann die Grundgröße bestimmen.",
+      "weight": 1,
+      "contains": [],
+      "requires": [],
+      "dimensionTags": {
+        "phase": "Module"
+      }
+    },
+    {
+      "id": "af788000-4f43-5f70-b1dd-9211ad19c4cc",
+      "type": "atomic",
+      "title": "Größe beider Kurse bestimmen",
+      "description": "Die lernende Person kann die Größe beider Kurse bestimmen.",
+      "weight": 1,
+      "contains": [],
+      "requires": [],
+      "dimensionTags": {
+        "phase": "Module"
+      },
+      "tags": [
+        "GK",
+        "LK"
+      ]
+    },
+    {
+      "id": "843e1730-f9c6-5aee-94d2-09d5d1ce49ad",
+      "type": "atomic",
+      "title": "Grundkursgröße bestimmen",
+      "description": "Die lernende Person kann die Grundkursgröße bestimmen.",
+      "weight": 1,
+      "contains": [],
+      "requires": [
+        "d38525ab-029c-5fdc-b65e-5094ae85e3b0"
+      ],
+      "dimensionTags": {
+        "phase": "Module"
+      },
+      "tags": [
+        "GK"
+      ]
+    },
+    {
+      "id": "4073e999-d154-54da-a0d9-1eb355f2589f",
+      "type": "atomic",
+      "title": "Leistungskursgröße bestimmen",
+      "description": "Die lernende Person kann die Leistungskursgröße bestimmen.",
+      "weight": 1,
+      "contains": [],
+      "requires": [
+        "d38525ab-029c-5fdc-b65e-5094ae85e3b0"
+      ],
+      "dimensionTags": {
+        "phase": "Module"
+      },
+      "tags": [
+        "LK"
+      ]
+    },
+    {
+      "id": "d311e74a-f906-5b39-b856-9530889bcdd4",
+      "type": "atomic",
+      "title": "Größe im Bündel bestimmen",
+      "description": "Die lernende Person kann die Größe im Bündel bestimmen.",
+      "weight": 1,
+      "contains": [],
+      "requires": [],
+      "dimensionTags": {
+        "phase": "Module"
+      }
+    },
+    {
+      "id": "be075b28-51ab-55c0-b741-0019bbe9dbd4",
+      "type": "atomic",
+      "title": "Vertiefung im Bündel bestimmen",
+      "description": "Die lernende Person kann die Vertiefung im Bündel bestimmen.",
+      "weight": 1,
+      "contains": [],
+      "requires": [],
+      "dimensionTags": {
+        "phase": "Module"
+      },
+      "tags": [
+        "LK"
+      ]
+    },
+    {
+      "id": "7b07bc6a-4ce6-5890-b898-b816adb6ec64",
+      "type": "cluster",
+      "title": "Bündel mit Vertiefung",
+      "description": "Die lernende Person kann die Größen des Bündels bestimmen.",
+      "weight": 1,
+      "contains": [
+        "d311e74a-f906-5b39-b856-9530889bcdd4",
+        "be075b28-51ab-55c0-b741-0019bbe9dbd4"
+      ],
+      "requires": [],
+      "dimensionTags": {
+        "phase": "Module"
+      }
+    },
+    {
+      "id": "3532ea84-e962-5792-94fe-15a04ac75d18",
+      "type": "atomic",
+      "title": "Vertiefung bestimmen",
+      "description": "Die lernende Person kann die Vertiefung bestimmen.",
+      "weight": 1,
+      "contains": [],
+      "requires": [],
+      "dimensionTags": {
+        "phase": "Module"
+      },
+      "tags": [
+        "LK"
+      ]
+    },
+    {
+      "id": "9d2e3f65-23e4-5f56-9f59-5fdca249d59b",
+      "type": "cluster",
+      "title": "Vertiefung des Leistungskurses",
+      "description": "Die lernende Person kann die Vertiefung des Leistungskurses bestimmen.",
+      "weight": 1,
+      "contains": [
+        "3532ea84-e962-5792-94fe-15a04ac75d18"
+      ],
+      "requires": [],
+      "dimensionTags": {
+        "phase": "Module"
+      }
+    },
+    {
+      "id": "a36cd3ae-9b1d-5045-bfb9-83a9a8c499e7",
+      "type": "atomic",
+      "title": "Größe der Leistungskursprüfung bestimmen",
+      "description": "Die lernende Person kann die Größe der Leistungskursprüfung bestimmen.",
+      "weight": 1,
+      "contains": [],
+      "requires": [
+        "d38525ab-029c-5fdc-b65e-5094ae85e3b0"
+      ],
+      "dimensionTags": {
+        "phase": "Module"
+      },
+      "tags": [
+        "Abitur"
+      ],
+      "release": {
+        "courseLevel": "LK"
+      }
+    },
+    {
+      "id": "a501149b-6e9d-55a5-a327-e6a73cbe6662",
+      "type": "atomic",
+      "title": "Größe mit Leistungskursvermerk bestimmen",
+      "description": "Die lernende Person kann die Größe mit Leistungskursvermerk bestimmen.",
+      "weight": 1,
+      "contains": [],
+      "requires": [
+        "d38525ab-029c-5fdc-b65e-5094ae85e3b0"
+      ],
+      "dimensionTags": {
+        "phase": "Module"
+      },
+      "applicability": {
+        "courseProfile": [
+          "LK"
+        ]
+      }
+    },
+    {
+      "id": "20e27618-60f7-55ee-b2b8-5244f7fa897e",
+      "type": "atomic",
+      "title": "Aufgabe zu Grundgröße und Größe beider Kurse",
+      "description": "Die lernende Person kann eine Aufgabe zur Grundgröße und zur Größe beider Kurse lösen.",
+      "weight": 1,
+      "contains": [],
+      "requires": [
+        "d38525ab-029c-5fdc-b65e-5094ae85e3b0",
+        "af788000-4f43-5f70-b1dd-9211ad19c4cc"
+      ],
+      "dimensionTags": {
+        "phase": "Module"
+      },
+      "nodeKind": "exam",
+      "semanticKind": "assessment",
+      "examData": {
+        "coveredGoalIds": [
+          "d38525ab-029c-5fdc-b65e-5094ae85e3b0",
+          "af788000-4f43-5f70-b1dd-9211ad19c4cc"
+        ],
+        "taskContent": "Synthetische Aufgabe.",
+        "solutionContent": "Synthetische Lösung.",
+        "scoring": {
+          "maxPoints": 4,
+          "passingPoints": 3,
+          "steps": [
+            {
+              "id": "a",
+              "points": 4,
+              "description": "Vollständige Lösung"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "a5420b62-2d35-5ed1-9718-fae64227591c",
+      "type": "atomic",
+      "title": "Aufgabe mit Leistungskursgröße",
+      "description": "Die lernende Person kann eine Aufgabe zur Grundgröße und zur Leistungskursgröße lösen.",
+      "weight": 1,
+      "contains": [],
+      "requires": [
+        "d38525ab-029c-5fdc-b65e-5094ae85e3b0",
+        "4073e999-d154-54da-a0d9-1eb355f2589f"
+      ],
+      "dimensionTags": {
+        "phase": "Module"
+      },
+      "nodeKind": "exam",
+      "semanticKind": "assessment",
+      "examData": {
+        "coveredGoalIds": [
+          "d38525ab-029c-5fdc-b65e-5094ae85e3b0",
+          "4073e999-d154-54da-a0d9-1eb355f2589f"
+        ],
+        "taskContent": "Synthetische Aufgabe.",
+        "solutionContent": "Synthetische Lösung.",
+        "scoring": {
+          "maxPoints": 4,
+          "passingPoints": 3,
+          "steps": [
+            {
+              "id": "a",
+              "points": 4,
+              "description": "Vollständige Lösung"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "0a72c24a-f7d9-58fc-9677-fbec5c4328a5",
+      "type": "atomic",
+      "title": "Aufgabe zum Bündel",
+      "description": "Die lernende Person kann eine Aufgabe zum Bündel lösen.",
+      "weight": 1,
+      "contains": [],
+      "requires": [
+        "7b07bc6a-4ce6-5890-b898-b816adb6ec64"
+      ],
+      "dimensionTags": {
+        "phase": "Module"
+      },
+      "nodeKind": "exam",
+      "semanticKind": "assessment",
+      "examData": {
+        "coveredGoalIds": [
+          "7b07bc6a-4ce6-5890-b898-b816adb6ec64"
+        ],
+        "taskContent": "Synthetische Aufgabe.",
+        "solutionContent": "Synthetische Lösung.",
+        "scoring": {
+          "maxPoints": 4,
+          "passingPoints": 3,
+          "steps": [
+            {
+              "id": "a",
+              "points": 4,
+              "description": "Vollständige Lösung"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1761ddc0-3532-5a12-94f1-984791d9bb9f",
+      "type": "atomic",
+      "title": "Aufgabe zur Vertiefung",
+      "description": "Die lernende Person kann eine Aufgabe zur Vertiefung lösen.",
+      "weight": 1,
+      "contains": [],
+      "requires": [
+        "9d2e3f65-23e4-5f56-9f59-5fdca249d59b"
+      ],
+      "dimensionTags": {
+        "phase": "Module"
+      },
+      "nodeKind": "exam",
+      "semanticKind": "assessment",
+      "examData": {
+        "coveredGoalIds": [
+          "9d2e3f65-23e4-5f56-9f59-5fdca249d59b"
+        ],
+        "taskContent": "Synthetische Aufgabe.",
+        "solutionContent": "Synthetische Lösung.",
+        "scoring": {
+          "maxPoints": 4,
+          "passingPoints": 3,
+          "steps": [
+            {
+              "id": "a",
+              "points": 4,
+              "description": "Vollständige Lösung"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "37d22054-12ed-57e0-bf81-b66e4fc38b54",
+      "type": "atomic",
+      "title": "Übung zur Leistungskursgröße",
+      "description": "Die lernende Person kann eine Übung zur Leistungskursgröße bearbeiten.",
+      "weight": 1,
+      "contains": [],
+      "requires": [
+        "4073e999-d154-54da-a0d9-1eb355f2589f"
+      ],
+      "dimensionTags": {
+        "phase": "Module"
+      },
+      "semanticKind": "practiceAssessment"
+    },
+    {
+      "id": "57f2d919-41c8-5e69-af92-d843195dbf57",
+      "type": "atomic",
+      "title": "Aufgabe mit Grundkursgröße",
+      "description": "Die lernende Person kann eine Aufgabe zur Grundkursgröße lösen.",
+      "weight": 1,
+      "contains": [],
+      "requires": [
+        "843e1730-f9c6-5aee-94d2-09d5d1ce49ad"
+      ],
+      "dimensionTags": {
+        "phase": "Module"
+      },
+      "nodeKind": "exam",
+      "semanticKind": "assessment",
+      "examData": {
+        "coveredGoalIds": [
+          "843e1730-f9c6-5aee-94d2-09d5d1ce49ad"
+        ],
+        "taskContent": "Synthetische Aufgabe.",
+        "solutionContent": "Synthetische Lösung.",
+        "scoring": {
+          "maxPoints": 4,
+          "passingPoints": 3,
+          "steps": [
+            {
+              "id": "a",
+              "points": 4,
+              "description": "Vollständige Lösung"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "18e992cf-4353-5723-ac23-d63706ea5852",
+      "type": "atomic",
+      "title": "Grundkursaufgabe",
+      "description": "Die lernende Person kann eine Aufgabe des Grundkurses lösen.",
+      "weight": 1,
+      "contains": [],
+      "requires": [
+        "d38525ab-029c-5fdc-b65e-5094ae85e3b0",
+        "843e1730-f9c6-5aee-94d2-09d5d1ce49ad"
+      ],
+      "dimensionTags": {
+        "phase": "Module"
+      },
+      "tags": [
+        "GK"
+      ],
+      "nodeKind": "exam",
+      "semanticKind": "assessment",
+      "examData": {
+        "coveredGoalIds": [
+          "d38525ab-029c-5fdc-b65e-5094ae85e3b0",
+          "843e1730-f9c6-5aee-94d2-09d5d1ce49ad"
+        ],
+        "taskContent": "Synthetische Aufgabe.",
+        "solutionContent": "Synthetische Lösung.",
+        "scoring": {
+          "maxPoints": 4,
+          "passingPoints": 3,
+          "steps": [
+            {
+              "id": "a",
+              "points": 4,
+              "description": "Vollständige Lösung"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "af3c6e72-1f7a-577f-a9e4-8dfb4aa4d7db",
+      "type": "atomic",
+      "title": "Aufgabe mit fachfremder Vertiefung",
+      "description": "Die lernende Person kann eine Aufgabe zur Grundgröße und zur fremden Vertiefung lösen.",
+      "weight": 1,
+      "contains": [],
+      "requires": [
+        "d38525ab-029c-5fdc-b65e-5094ae85e3b0",
+        "98dc6b92-059e-5fe9-9e7b-9c1086bed585"
+      ],
+      "dimensionTags": {
+        "phase": "Module"
+      },
+      "nodeKind": "exam",
+      "semanticKind": "assessment",
+      "examData": {
+        "coveredGoalIds": [
+          "d38525ab-029c-5fdc-b65e-5094ae85e3b0",
+          "98dc6b92-059e-5fe9-9e7b-9c1086bed585"
+        ],
+        "taskContent": "Synthetische Aufgabe.",
+        "solutionContent": "Synthetische Lösung.",
+        "scoring": {
+          "maxPoints": 4,
+          "passingPoints": 3,
+          "steps": [
+            {
+              "id": "a",
+              "points": 4,
+              "description": "Vollständige Lösung"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "82eb01eb-06af-5913-8647-7809acadce3f",
+      "type": "atomic",
+      "title": "Aufgabe zur Größe der Leistungskursprüfung",
+      "description": "Die lernende Person kann eine Aufgabe zur Größe der Leistungskursprüfung lösen.",
+      "weight": 1,
+      "contains": [],
+      "requires": [
+        "d38525ab-029c-5fdc-b65e-5094ae85e3b0",
+        "a36cd3ae-9b1d-5045-bfb9-83a9a8c499e7"
+      ],
+      "dimensionTags": {
+        "phase": "Module"
+      },
+      "nodeKind": "exam",
+      "semanticKind": "assessment",
+      "examData": {
+        "coveredGoalIds": [
+          "d38525ab-029c-5fdc-b65e-5094ae85e3b0",
+          "a36cd3ae-9b1d-5045-bfb9-83a9a8c499e7"
+        ],
+        "taskContent": "Synthetische Aufgabe.",
+        "solutionContent": "Synthetische Lösung.",
+        "scoring": {
+          "maxPoints": 4,
+          "passingPoints": 3,
+          "steps": [
+            {
+              "id": "a",
+              "points": 4,
+              "description": "Vollständige Lösung"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "42f39508-e124-5468-9426-730fab8fd385",
+      "type": "atomic",
+      "title": "Aufgabe zur Größe mit Leistungskursvermerk",
+      "description": "Die lernende Person kann eine Aufgabe zur Größe mit Leistungskursvermerk lösen.",
+      "weight": 1,
+      "contains": [],
+      "requires": [
+        "d38525ab-029c-5fdc-b65e-5094ae85e3b0",
+        "a501149b-6e9d-55a5-a327-e6a73cbe6662"
+      ],
+      "dimensionTags": {
+        "phase": "Module"
+      },
+      "nodeKind": "exam",
+      "semanticKind": "assessment",
+      "examData": {
+        "coveredGoalIds": [
+          "d38525ab-029c-5fdc-b65e-5094ae85e3b0",
+          "a501149b-6e9d-55a5-a327-e6a73cbe6662"
+        ],
+        "taskContent": "Synthetische Aufgabe.",
+        "solutionContent": "Synthetische Lösung.",
+        "scoring": {
+          "maxPoints": 4,
+          "passingPoints": 3,
+          "steps": [
+            {
+              "id": "a",
+              "points": 4,
+              "description": "Vollständige Lösung"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "1c30f039-e7b2-5ea6-895a-4958ef1107dc",
+      "type": "atomic",
+      "title": "Aufgabe, die auf der Übung zur Leistungskursgröße aufbaut",
+      "description": "Die lernende Person kann eine Aufgabe lösen, die auf der Übung zur Leistungskursgröße aufbaut.",
+      "weight": 1,
+      "contains": [],
+      "requires": [
+        "37d22054-12ed-57e0-bf81-b66e4fc38b54"
+      ],
+      "dimensionTags": {
+        "phase": "Module"
+      },
+      "nodeKind": "exam",
+      "semanticKind": "assessment",
+      "examData": {
+        "coveredGoalIds": [
+          "37d22054-12ed-57e0-bf81-b66e4fc38b54"
+        ],
+        "taskContent": "Synthetische Aufgabe.",
+        "solutionContent": "Synthetische Lösung.",
+        "scoring": {
+          "maxPoints": 4,
+          "passingPoints": 3,
+          "steps": [
+            {
+              "id": "a",
+              "points": 4,
+              "description": "Vollständige Lösung"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": "e9189b33-efc8-5c64-820a-352157ba7083",
+      "type": "atomic",
+      "title": "Größe nach der Übung deuten",
+      "description": "Die lernende Person kann die Leistungskursgröße nach der Übung deuten.",
+      "weight": 1,
+      "contains": [],
+      "requires": [
+        "37d22054-12ed-57e0-bf81-b66e4fc38b54"
+      ],
+      "dimensionTags": {
+        "phase": "Module"
+      }
+    }
+  ]
+}

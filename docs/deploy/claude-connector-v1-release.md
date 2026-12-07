@@ -148,45 +148,111 @@ Expected count: `2`. While the include is missing, the host presents the
 certificate of the first TLS server block, and an HTTPS request to it fails
 with a certificate error.
 
+The running nginx keeps the configuration of its last reload, so a host that
+answers does not prove the include. Confirm the line in the file itself:
+
+```bash
+sudo grep -c '^ *include /etc/nginx/skillpilot-claude-endpoint.conf;' \
+  /etc/nginx/nginx.conf
+```
+
+Expected: `1`. On 7 December 2026 the line was missing in the file while the
+host still answered, and the next reload dropped the host.
+
 The Claude vhost contains exact allowlisted locations and returns `404` for all
 other routes. It must not add a Claude alias to `skillpilot.com` and must not
 alter `mcp-coach-v1.skillpilot.com`.
 
 ### Updating the installed TLS vhost
 
-Since 7 December 2026 the template hides the backend's copies of
+A deployment installs no nginx file, so a changed template is installed by
+hand. Since 7 December 2026 the template hides the backend's copies of
 `X-Content-Type-Options`, `X-Frame-Options` and `Strict-Transport-Security`,
 which nginx sets itself; before, each arrived twice on every route the
-backend answers. A deployment installs no nginx file. On the server, in the
-checkout, write the template out beside the installed file and compare:
+backend answers.
+
+Run the four blocks as written, one after the other. Every path is a full
+path, so no block depends on the folder it is run in, and each block refuses
+a wrong input itself. `nginx -t` proves syntax only. On 7 December 2026 an
+earlier form of this step wrote the template with `git show … > file`; run
+outside the checkout it left an empty file, `nginx -t` accepted it, and the
+reload took the host offline until the kept copy was back.
+
+The template comes from the server checkout `/home/enpasos/skillpilot`, which
+holds it after the deployment of the state that changed it. Do not fetch or
+pull by hand.
+
+1. Keep a copy of the installed file:
+
+   ```bash
+   sudo grep -q 'server_name mcp-claude.skillpilot.com;' \
+        /etc/nginx/skillpilot-claude-endpoint.conf \
+     && sudo cp -p /etc/nginx/skillpilot-claude-endpoint.conf \
+          /var/backups/skillpilot-claude-endpoint.conf.before-update \
+     && echo KEPT || echo NOT_KEPT
+   ```
+
+   Expected: `KEPT`. `NOT_KEPT` means the installed file is not the vhost:
+   stop. A copy kept earlier is then untouched.
+
+2. Install the template only when it is the one this runbook describes:
+
+   ```bash
+   echo "b0cd779781a6e12df76ada0958c63ebd9aac3d5b536a016faa85463adad8978f  /home/enpasos/skillpilot/deploy/nginx/skillpilot-claude-endpoint.conf" \
+     | sha256sum -c - \
+     && sudo install -o root -g root -m 644 \
+          /home/enpasos/skillpilot/deploy/nginx/skillpilot-claude-endpoint.conf \
+          /etc/nginx/skillpilot-claude-endpoint.conf \
+     && echo INSTALLED || echo NOT_INSTALLED
+   ```
+
+   Expected: `INSTALLED`. The digest is that of the template in the state of
+   this runbook; the release check holds the two equal. `NOT_INSTALLED` means
+   the checkout holds another state, and nothing was changed.
+
+3. Reload only when nginx would load the Claude vhost from the installed
+   template:
+
+   ```bash
+   sudo cmp /home/enpasos/skillpilot/deploy/nginx/skillpilot-claude-endpoint.conf \
+        /etc/nginx/skillpilot-claude-endpoint.conf \
+     && test "$(sudo nginx -T 2>/dev/null | grep -c 'ssl_certificate /etc/letsencrypt/live/mcp-claude.skillpilot.com/fullchain.pem;')" = 1 \
+     && sudo nginx -t \
+     && sudo systemctl reload nginx \
+     && echo RELOADED || echo NOT_RELOADED
+   ```
+
+   Expected: `RELOADED`. `NOT_RELOADED` means nginx still runs the earlier
+   configuration: either the installed file differs from the template, or the
+   include line of Section 4 is missing in `/etc/nginx/nginx.conf`, or the
+   syntax check failed.
+
+4. Check the host from outside:
+
+   ```bash
+   curl -sS -o /dev/null -w '%{http_code}\n' https://mcp-claude.skillpilot.com/mcp
+   for h in x-content-type-options x-frame-options strict-transport-security; do
+     printf '%s ' "$h"
+     curl -sS -D - -o /dev/null https://mcp-claude.skillpilot.com/mcp | grep -ci "^$h:"
+   done
+   ```
+
+   Expected: `401`, then each of the three names with `1`. A `2` means nginx
+   still runs the earlier file.
+
+A certificate error or another status in step 4 means the host is down. Put
+the kept copy back first and look for the cause afterwards:
 
 ```bash
-git fetch origin main
-git show origin/main:deploy/nginx/skillpilot-claude-endpoint.conf \
-  > /tmp/skillpilot-claude-endpoint.conf.new
-diff /etc/nginx/skillpilot-claude-endpoint.conf /tmp/skillpilot-claude-endpoint.conf.new
+sudo cp -p /var/backups/skillpilot-claude-endpoint.conf.before-update \
+     /etc/nginx/skillpilot-claude-endpoint.conf \
+  && test "$(sudo nginx -T 2>/dev/null | grep -c 'ssl_certificate /etc/letsencrypt/live/mcp-claude.skillpilot.com/fullchain.pem;')" = 1 \
+  && sudo nginx -t \
+  && sudo systemctl reload nginx \
+  && echo RESTORED || echo NOT_RESTORED
 ```
 
-Expected: only added lines, the comment and the three `proxy_hide_header`
-lines. Stop at any other difference: the installed file is not the template.
-Then keep a copy, install, validate, reload and check:
-
-```bash
-sudo cp -p /etc/nginx/skillpilot-claude-endpoint.conf \
-  /var/backups/skillpilot-claude-endpoint.conf.20261207
-sudo install -o root -g root -m 644 /tmp/skillpilot-claude-endpoint.conf.new \
-  /etc/nginx/skillpilot-claude-endpoint.conf
-sudo nginx -t && sudo systemctl reload nginx
-for h in x-content-type-options x-frame-options strict-transport-security; do
-  printf '%s ' "$h"
-  curl -sS -D - -o /dev/null https://mcp-claude.skillpilot.com/mcp | grep -ci "^$h:"
-done
-```
-
-Expected: each of the three names with `1`. A `2` means nginx still runs the
-earlier file. If `nginx -t` fails, nothing is reloaded; put the copy back with
-`sudo cp -p /var/backups/skillpilot-claude-endpoint.conf.20261207
-/etc/nginx/skillpilot-claude-endpoint.conf`.
+Then repeat step 4; the status must be `401` again.
 
 ## 5. Public edge checks
 
@@ -328,10 +394,11 @@ Only after `node scripts/check_claude_connector_v1_release.mjs
    `ai/claude/connector-v1/directory-listing.json`;
 6. upload sanitized screenshots that show both MCP Apps in their real
    learner-facing states without credentials, capabilities or learner data;
-7. enter no test credentials in the portal. Keep the reviewer package ready:
-   Anthropic asks for test access by email only when a listing goes to
-   Verified review, and the package then goes through the approved secure
-   channel;
+7. enter no test credentials in the portal. Reviewer access is no condition
+   of the submission (Product Owner, 7 December 2026): Anthropic asks for
+   test access by email only when a listing goes to Verified review. The
+   reviewer profile with sample data and its reset are prepared for that
+   request and then go through the approved secure channel;
 8. complete all required policy acknowledgements; and
 9. read the final portal summary before submitting.
 

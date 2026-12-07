@@ -107,6 +107,70 @@ class Counting(unittest.TestCase):
         self.assertEqual(counts["incourse"], [6, 9])  # `both` and `g4` in the Grundkurs, `reverse` in the Leistungskurs
         self.assertEqual(counts["placed"], [4, 4])
 
+    def test_the_course_rule_takes_a_task_out_of_the_open_count_from_the_commit_that_carries_it(self):
+        goals = catalog(g1="goal", g2="goal", g3="goal", g4="goal", both=[], reverse=[], mixed=[], foreign=[])
+        goals["g2"]["tags"], goals["g3"]["tags"], goals["reverse"]["tags"] = ["LK"], ["GK"], ["LK"]
+        maths = {"m1": {"id": "m1", "contains": [], "tags": ["LK"]}}
+        for target, required in {"both": ["g1", "g2"], "reverse": ["g3"], "g4": ["g2"],
+                                 "mixed": ["g1", "m1"], "foreign": ["m1"]}.items():
+            goals[target]["requires"] = required
+        root = structure("root", structure("a", *entries("g1", "g2", "g3", "g4", "both", "reverse", "mixed", "foreign")))
+        lookup = {**maths, **goals}
+
+        def beyond(profile, course_rule):
+            return dashboard.beyond_course(count(goals, root, profile=profile)[1], goals, lookup, course_rule)
+
+        # Without the rule a task beyond its course is open like a goal.
+        self.assertEqual(beyond("GK", False), {"both", "g4", "mixed", "foreign"})
+        # With it, the Grundkurs does not offer `both`, which requires the Leistungskurs goal `g2` of its own subject.
+        # The goal `g4` stays open, and so do the tasks whose goal of the Leistungskurs lies in another subject's
+        # catalog: the rule reads only the task's own subject, and the learner still has to learn that content.
+        self.assertEqual(beyond("GK", True), {"g4", "mixed", "foreign"})
+        self.assertEqual(beyond("LK", False), {"reverse"})
+        self.assertEqual(beyond("LK", True), set())  # the Leistungskurs does not offer `reverse`
+        self.assertEqual(beyond(None, True), set())  # a view without a course has nothing open
+
+        store = Files()
+        catalog_path = dashboard.GYMNASIUM + "canonical/DE_DEU_S_GYM_CANONICAL_X.de.json"
+        store.add(catalog_path, {"landscapeId": "x", "goals": list(goals.values())})
+        for profile in ("GK", "LK"):
+            store.add(dashboard.GYMNASIUM + f"composition-views/x/{profile.lower()}.view.json", {
+                "scope": {"jurisdiction": "DE-HE", "stage": "SekII", "courseProfile": profile}, "rootNodes": [root]})
+        config = {"catalog": "X", "views": "x", "ledger": "x", "mapping": []}
+
+        def incourse(land="DE-HE"):
+            return dashboard.measure_subject(config, store.files, store, "rule.md", foreign=maths,
+                                             course_marker="course.json")[f"{land}/all"]["incourse"]
+
+        self.assertEqual(incourse(), [3, 8])  # `both`, `g4`, `mixed` and `foreign` in the Grundkurs, `reverse` in the other
+        store.add("course.json", None)
+        # The tasks stay in the total, for the course that offers them; only the goal and the foreign tasks stay open.
+        self.assertEqual(incourse(), [5, 8])
+        # The Bavarian Mathematics view has no course filter in the backend, so the rule leaves its tasks alone there.
+        store.documents[catalog_path] = {"landscapeId": dashboard.MATHEMATICS, "goals": list(goals.values())}
+        for profile in ("GK", "LK"):
+            store.documents[dashboard.GYMNASIUM + f"composition-views/x/{profile.lower()}.view.json"]["scope"]["jurisdiction"] = "DE-BY"
+        self.assertEqual(incourse("DE-BY"), [3, 8])
+
+    def test_a_task_that_requires_a_task_the_course_does_not_offer_is_not_offered_either(self):
+        goals = catalog(g1="goal", g2="goal", after="goal", both=[], built=[], further=[])
+        goals["g2"]["tags"] = ["LK"]
+        maths = {"m1": {"id": "m1", "contains": [], "tags": ["LK"]}}
+        for target, required in {"both": ["g1", "g2"], "built": ["both", "m1"], "further": ["built"],
+                                 "after": ["both", "m1"]}.items():
+            goals[target]["requires"] = required
+        root = structure("root", structure("a", *entries("g1", "g2", "after", "both", "built", "further")))
+        lookup = {**maths, **goals}
+        sections = count(goals, root, profile="GK")[1]
+
+        # `both` requires the Leistungskurs goal `g2`; `built` requires `both`, and `further` requires `built`: up to the
+        # fixpoint the Grundkurs offers none of them, as the backend decides (CourseTaskScope.notOffered).
+        self.assertEqual(dashboard.tasks_outside_course(goals, lookup, sections.root.offered), {"both", "built", "further"})
+        # `built` would be open for its Leistungskurs goal of another subject; it is no target of the Grundkurs. The
+        # understanding goal `after` requires the same and stays a target, open for that goal.
+        self.assertEqual(dashboard.beyond_course(sections, goals, lookup, True), {"after"})
+        self.assertEqual(dashboard.beyond_course(sections, goals, lookup, False), {"both", "built", "after"})
+
     def test_a_requirement_of_another_subject_is_read_in_its_own_catalog(self):
         goals = catalog(g1="goal", g2="goal", g3="goal", task=[])
         maths = {"m1": {"id": "m1", "contains": ["m2"]}, "m2": {"id": "m2", "tags": ["LK"], "requires": ["m3"]},
@@ -639,6 +703,29 @@ class PaceAndEta(unittest.TestCase):
         self.assertEqual(three["days"]["early"], 7)  # 70 open at 10 a day, not at the 130 a day that the rule's day suggests
         del plan["kinds"]["closing"]["sinceRules"]
         self.assertLess(dashboard.forecast(log, plan, at(6, 0))[0][1]["days"]["early"], 1)
+
+    def test_a_kind_that_names_its_rule_counts_only_what_moved_after_the_first_commit_with_its_marker(self):
+        def entry(when, done, *rules):
+            return {"time": when, "rules": list(rules),
+                    "counts": {"physik": {"views/all": {"views": [1, 1]}, "x/a": {"incourse": [done, 200]}}}}
+
+        def task(scope, kind):
+            return {"id": scope, "label": scope, "subject": "physik", "scopes": [scope], "kinds": [kind]}
+        plan = {"subjects": {"physik": {}}, "goalKinds": [], "phases": [
+            {"id": "one", "label": "One", "atOnce": True, "tasks": [task("views/all", "views")]},
+            {"id": "two", "label": "Two", "ownPace": True, "tasks": [task("x/a", "incourse")]}],
+            "kinds": {"views": {}, "incourse": {"byOpen": True, "sinceRule": "courseRule"}}}
+        # Before the rule is on main everything that moved was work: 5 and 10 on two days.
+        before = [entry(at(1), 100), entry(at(2), 105), entry(at(3), 115)]
+        self.assertAlmostEqual(dashboard.forecast(before, plan, at(4, 0))[0][1]["days"]["early"], 85 / 7.5)
+        # On 3 December the rule takes 40 tasks out of the open count at once; then 5 a day are done.
+        log = [entry(at(1), 100), entry(at(2), 105), entry(at(3), 145, "courseRule"),
+               *(entry(at(day), 145 + 5 * (day - 3), "courseRule") for day in (4, 5, 6))]
+        two = dashboard.forecast(log, plan, at(7, 0))[0][1]
+        self.assertEqual(two["tasks"][0]["rows"][0]["open"], 40)
+        self.assertEqual(two["days"]["early"], 8)  # 40 open at 5 a day, not at the 12 a day that the rule's day suggests
+        del plan["kinds"]["incourse"]["sinceRule"]
+        self.assertLess(dashboard.forecast(log, plan, at(7, 0))[0][1]["days"]["early"], 4)
 
     def test_a_cut_is_one_step_whatever_number_of_units_it_leaves(self):
         def entry(when, fitting, units):

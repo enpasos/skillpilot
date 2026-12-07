@@ -146,48 +146,115 @@ sudo nginx -T 2>/dev/null | grep -c 'server_name mcp-claude.skillpilot.com;'
 Erwartete Anzahl: `2`. Solange die Include-Zeile fehlt, zeigt der Host das Zertifikat des ersten
 TLS-Server-Blocks, und eine HTTPS-Anfrage an ihn scheitert mit einem Zertifikatsfehler.
 
+Das laufende nginx behält die Konfiguration seines letzten Neuladens; ein Host, der antwortet,
+belegt die Include-Zeile deshalb nicht. Prüfen Sie die Zeile in der Datei selbst:
+
+```bash
+sudo grep -c '^ *include /etc/nginx/skillpilot-claude-endpoint.conf;' \
+  /etc/nginx/nginx.conf
+```
+
+Erwartet: `1`. Am 7. Dezember 2026 fehlte die Zeile in der Datei, während der Host noch
+antwortete, und das nächste Neuladen nahm den Host vom Netz.
+
 Der Claude-vHost enthält exakt per Allowlist freigegebene Locations und liefert für alle
 übrigen Routen `404`. Er darf keinen Claude-Alias zu `skillpilot.com` hinzufügen und darf
 `mcp-coach-v1.skillpilot.com` nicht verändern.
 
 ### Den installierten TLS-vHost aktualisieren
 
-Seit dem 7. Dezember 2026 blendet die Vorlage die Kopien des Backends von
-`X-Content-Type-Options`, `X-Frame-Options` und `Strict-Transport-Security`
-aus, die nginx selbst setzt; vorher kam jeder dieser Header auf jeder Route,
-die das Backend beantwortet, doppelt an. Ein Deployment installiert keine
-nginx-Datei. Schreiben Sie auf dem Server im Checkout die Vorlage neben die
-installierte Datei und vergleichen Sie:
+Ein Deployment installiert keine nginx-Datei; eine geänderte Vorlage wird
+deshalb von Hand installiert. Seit dem 7. Dezember 2026 blendet die Vorlage
+die Kopien des Backends von `X-Content-Type-Options`, `X-Frame-Options` und
+`Strict-Transport-Security` aus, die nginx selbst setzt; vorher kam jeder
+dieser Header auf jeder Route, die das Backend beantwortet, doppelt an.
+
+Führen Sie die vier Blöcke nacheinander so aus, wie sie hier stehen. Jeder
+Pfad ist ein voller Pfad, sodass kein Block vom Ordner abhängt, in dem er
+ausgeführt wird, und jeder Block weist eine falsche Eingabe selbst zurück.
+`nginx -t` prüft nur die Syntax. Am 7. Dezember 2026 schrieb eine frühere
+Fassung dieses Schritts die Vorlage mit `git show … > Datei`; außerhalb des
+Checkouts ausgeführt entstand eine leere Datei, `nginx -t` nahm sie an, und
+das Neuladen nahm den Host vom Netz, bis die gesicherte Kopie zurückgelegt
+war.
+
+Die Vorlage kommt aus dem Server-Checkout `/home/enpasos/skillpilot`, der sie
+nach dem Deployment des Stands enthält, der sie geändert hat. Führen Sie von
+Hand weder `git fetch` noch `git pull` aus.
+
+1. Sichern Sie eine Kopie der installierten Datei:
+
+   ```bash
+   sudo grep -q 'server_name mcp-claude.skillpilot.com;' \
+        /etc/nginx/skillpilot-claude-endpoint.conf \
+     && sudo cp -p /etc/nginx/skillpilot-claude-endpoint.conf \
+          /var/backups/skillpilot-claude-endpoint.conf.before-update \
+     && echo KEPT || echo NOT_KEPT
+   ```
+
+   Erwartet: `KEPT`. `NOT_KEPT` heißt, dass die installierte Datei nicht der
+   vHost ist: anhalten. Eine früher gesicherte Kopie bleibt dann unberührt.
+
+2. Installieren Sie die Vorlage nur, wenn sie die ist, die dieses Runbook
+   beschreibt:
+
+   ```bash
+   echo "b0cd779781a6e12df76ada0958c63ebd9aac3d5b536a016faa85463adad8978f  /home/enpasos/skillpilot/deploy/nginx/skillpilot-claude-endpoint.conf" \
+     | sha256sum -c - \
+     && sudo install -o root -g root -m 644 \
+          /home/enpasos/skillpilot/deploy/nginx/skillpilot-claude-endpoint.conf \
+          /etc/nginx/skillpilot-claude-endpoint.conf \
+     && echo INSTALLED || echo NOT_INSTALLED
+   ```
+
+   Erwartet: `INSTALLED`. Der Hashwert ist der der Vorlage im Stand dieses
+   Runbooks; die Release-Prüfung hält beide gleich. `NOT_INSTALLED` heißt,
+   dass der Checkout einen anderen Stand enthält und nichts geändert wurde.
+
+3. Laden Sie nur neu, wenn nginx den Claude-vHost aus der installierten
+   Vorlage laden würde:
+
+   ```bash
+   sudo cmp /home/enpasos/skillpilot/deploy/nginx/skillpilot-claude-endpoint.conf \
+        /etc/nginx/skillpilot-claude-endpoint.conf \
+     && test "$(sudo nginx -T 2>/dev/null | grep -c 'ssl_certificate /etc/letsencrypt/live/mcp-claude.skillpilot.com/fullchain.pem;')" = 1 \
+     && sudo nginx -t \
+     && sudo systemctl reload nginx \
+     && echo RELOADED || echo NOT_RELOADED
+   ```
+
+   Erwartet: `RELOADED`. `NOT_RELOADED` heißt, dass nginx weiter mit der
+   früheren Konfiguration läuft: Entweder weicht die installierte Datei von
+   der Vorlage ab, oder die Include-Zeile aus Abschnitt 4 fehlt in
+   `/etc/nginx/nginx.conf`, oder die Syntaxprüfung ist gescheitert.
+
+4. Prüfen Sie den Host von außen:
+
+   ```bash
+   curl -sS -o /dev/null -w '%{http_code}\n' https://mcp-claude.skillpilot.com/mcp
+   for h in x-content-type-options x-frame-options strict-transport-security; do
+     printf '%s ' "$h"
+     curl -sS -D - -o /dev/null https://mcp-claude.skillpilot.com/mcp | grep -ci "^$h:"
+   done
+   ```
+
+   Erwartet: `401`, dann jeder der drei Namen mit `1`. Eine `2` heißt, dass
+   nginx noch die frühere Datei verwendet.
+
+Ein Zertifikatsfehler oder ein anderer Status in Schritt 4 heißt, dass der
+Host nicht erreichbar ist. Legen Sie zuerst die gesicherte Kopie zurück und
+suchen Sie die Ursache danach:
 
 ```bash
-git fetch origin main
-git show origin/main:deploy/nginx/skillpilot-claude-endpoint.conf \
-  > /tmp/skillpilot-claude-endpoint.conf.new
-diff /etc/nginx/skillpilot-claude-endpoint.conf /tmp/skillpilot-claude-endpoint.conf.new
+sudo cp -p /var/backups/skillpilot-claude-endpoint.conf.before-update \
+     /etc/nginx/skillpilot-claude-endpoint.conf \
+  && test "$(sudo nginx -T 2>/dev/null | grep -c 'ssl_certificate /etc/letsencrypt/live/mcp-claude.skillpilot.com/fullchain.pem;')" = 1 \
+  && sudo nginx -t \
+  && sudo systemctl reload nginx \
+  && echo RESTORED || echo NOT_RESTORED
 ```
 
-Erwartet: nur hinzugefügte Zeilen, der Kommentar und die drei
-`proxy_hide_header`-Zeilen. Bei jedem anderen Unterschied anhalten: Die
-installierte Datei ist nicht die Vorlage. Dann Kopie sichern, installieren,
-prüfen, neu laden und nachsehen:
-
-```bash
-sudo cp -p /etc/nginx/skillpilot-claude-endpoint.conf \
-  /var/backups/skillpilot-claude-endpoint.conf.20261207
-sudo install -o root -g root -m 644 /tmp/skillpilot-claude-endpoint.conf.new \
-  /etc/nginx/skillpilot-claude-endpoint.conf
-sudo nginx -t && sudo systemctl reload nginx
-for h in x-content-type-options x-frame-options strict-transport-security; do
-  printf '%s ' "$h"
-  curl -sS -D - -o /dev/null https://mcp-claude.skillpilot.com/mcp | grep -ci "^$h:"
-done
-```
-
-Erwartet: jeder der drei Namen mit `1`. Eine `2` heißt, dass nginx noch die
-frühere Datei verwendet. Scheitert `nginx -t`, wird nichts neu geladen; legen
-Sie dann die Kopie zurück mit
-`sudo cp -p /var/backups/skillpilot-claude-endpoint.conf.20261207
-/etc/nginx/skillpilot-claude-endpoint.conf`.
+Wiederholen Sie dann Schritt 4; der Status muss wieder `401` sein.
 
 ## 5. Öffentliche Edge-Prüfungen
 
@@ -330,9 +397,11 @@ Erst nachdem `node scripts/check_claude_connector_v1_release.mjs
    `ai/claude/connector-v1/directory-listing.json`;
 6. laden Sie bereinigte Screenshots hoch, die beide MCP Apps in ihren echten
    lernendenseitigen Zuständen ohne Zugangsdaten, Capabilities oder Lernendendaten zeigen;
-7. tragen Sie keine Testzugangsdaten im Portal ein. Halten Sie das Reviewer-Paket bereit:
-   Anthropic fragt nur dann per E-Mail nach Testzugang, wenn ein Eintrag in die Verified-Prüfung
-   geht; das Paket geht dann über den freigegebenen sicheren Kanal;
+7. tragen Sie keine Testzugangsdaten im Portal ein. Der Reviewer-Zugang ist keine Bedingung
+   der Einreichung (Product Owner, 7. Dezember 2026): Anthropic fragt nur dann per E-Mail nach
+   Testzugang, wenn ein Eintrag in die Verified-Prüfung geht. Das Reviewer-Profil mit
+   Beispieldaten und sein Reset werden für diese Anfrage vorbereitet und gehen dann über den
+   freigegebenen sicheren Kanal;
 8. bestätigen Sie alle erforderlichen Richtlinien-Erklärungen; und
 9. lesen Sie vor dem Absenden die abschließende Portal-Zusammenfassung.
 
