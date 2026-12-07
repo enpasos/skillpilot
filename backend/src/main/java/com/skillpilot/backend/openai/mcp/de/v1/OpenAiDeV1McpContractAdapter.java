@@ -2479,11 +2479,20 @@ public final class OpenAiDeV1McpContractAdapter {
         FrontierGoal currentActiveGoal = activeGoal(current);
         if (currentActiveGoal != null && goalId.equals(currentActiveGoal.id())) {
             // Reconfirming the published active goal (for example a successor AutoPilot already started)
-            // stays an idempotent continuation, as before.
-            return contextMutationResult(skillpilotId, localized(metadata,
+            // stays an idempotent continuation, as before. It changes no learner state (the session coordinator
+            // still advances stateVersion once): a domain write could start the goal's unit opening in its place
+            // (review of PR #413). Only the active goal the context shows counts.
+            coachTools.confirmActiveGoal(skillpilotId, new ActiveGoalRequest(goalId, redirect), current);
+            OpenAiDeCoachContext confirmed = projectContext(skillpilotId, current, metadata);
+            if (confirmed == null || confirmed.activeGoal() == null
+                    || !goalId.equals(confirmed.activeGoal().goalId())) {
+                throw new ResponseStatusException(HttpStatus.CONFLICT,
+                        "The requested learning goal is not offered in the current state. Reload the context and "
+                                + "choose one of its published goals.");
+            }
+            return successResult(localized(metadata,
                             "Aktives Lernziel gespeichert; Folgezustand geladen.",
-                            "Active learning goal saved; successor state loaded."),
-                    coachTools.setActiveGoal(skillpilotId, new ActiveGoalRequest(goalId, redirect)), metadata);
+                            "Active learning goal saved; successor state loaded."), confirmed);
         }
         if (currentActiveGoal != null && !Boolean.TRUE.equals(redirect)) {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
@@ -2825,9 +2834,9 @@ public final class OpenAiDeV1McpContractAdapter {
      * The selected orientation path leads into its first entry only where the learner chooses the next goal
      * (issue #230, aligned with the Claude lane on 7 December 2026): AutoPilot off, no followed learning plan, no
      * completion route and no successor the completion already started. It starts only the path's first goal
-     * among the goals a fresh context at this state offers, through the same write as a selection; if the
-     * backend would start a goal the offer does not list in its place, the completion is a conflict and rolls
-     * back. Where the
+     * among the goals a fresh context at this state offers, through the same write as a selection, and only when
+     * the backend would start exactly that goal (not its unit opening); if another goal starts after all, the
+     * completion is a conflict and rolls back. Where the
      * backend chooses (AutoPilot, the plan handoff, a parked unit entry), its successor or its offered goals
      * stand, as in the Claude lane.
      */
@@ -2845,11 +2854,9 @@ public final class OpenAiDeV1McpContractAdapter {
             return state;
         }
         // In plan mode the canonical handoff owns both the quota stop and any next subject. A motivational
-        // interest must not select extra or unplanned work after that authoritative completion.
-        if (dailyPlanToolsEnabled && projectLearningPlanToday(skillpilotId, state, metadata).followLearningPlans()) {
-            return state;
-        }
-        if (coachTools.usesAutopilot(skillpilotId)) {
+        // interest must not select extra or unplanned work after that authoritative completion. The learner's
+        // stored preferences decide, also in a lane without the plan tools (review of PR #413).
+        if (coachTools.usesAutopilot(skillpilotId) || coachTools.usesManualPlanSelection(skillpilotId)) {
             return state;
         }
         CoachGoalOffer offer = goalOffer(skillpilotId, state, metadata);
@@ -2864,11 +2871,15 @@ public final class OpenAiDeV1McpContractAdapter {
         if (entry == null) {
             return state;
         }
-        String started = coachTools.activateOfferedGoal(skillpilotId, new ActiveGoalRequest(entry.id(), false), state);
-        if (!offer.offers(started)) {
-            // Only a goal the offer lists may start; the completion rolls back with the activation.
-            requireStarted(entry.id(), started);
+        // An entry the backend would replace by its unit opening is not available: the path starts nothing and
+        // the completion stands, as the server instructions say (review of PR #413).
+        String opening = coachTools.getRequiredUnitOpening(skillpilotId, entry.id());
+        if (opening != null && !opening.equals(entry.id())) {
+            return state;
         }
+        String started = coachTools.activateOfferedGoal(skillpilotId, new ActiveGoalRequest(entry.id(), false), state);
+        // Exactly the entry starts; any other goal, offered or not, is a conflict and the completion rolls back.
+        requireStarted(entry.id(), started);
         return coachTools.getLearnerState(skillpilotId);
     }
 

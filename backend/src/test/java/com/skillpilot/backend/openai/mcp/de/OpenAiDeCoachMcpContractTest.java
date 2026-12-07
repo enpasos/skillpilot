@@ -1890,7 +1890,8 @@ class OpenAiDeCoachMcpContractTest {
      * successor stands, and an entry the offer does not list is never started, as in the Claude lane.
      */
     @ParameterizedTest
-    @ValueSource(strings = {"autopilotSuccessor", "autopilotWithoutSuccessor", "entryNotOffered"})
+    @ValueSource(strings = {"autopilotSuccessor", "autopilotWithoutSuccessor", "entryNotOffered",
+            "followedPlanWithoutPlanTools", "entryNeedsItsOpening"})
     void orientationPathStartsNothingWhereTheBackendChoosesOrTheEntryIsNotOffered(String scenario) {
         FrontierGoal orientation = orientationGoal();
         FrontierGoal pathEntry = contentGoal("path-entry", "Wachstum verstehen");
@@ -1898,10 +1899,16 @@ class OpenAiDeCoachMcpContractTest {
         UnifiedLearnerStateResponse before = state("orientActiveGoal", orientation);
         UnifiedLearnerStateResponse successor = switch (scenario) {
             case "autopilotSuccessor" -> state("teachActiveGoal", backendChoice);
-            case "autopilotWithoutSuccessor" -> goalSelectionState(pathEntry, backendChoice);
+            case "autopilotWithoutSuccessor", "followedPlanWithoutPlanTools", "entryNeedsItsOpening" ->
+                    goalSelectionState(pathEntry, backendChoice);
             default -> goalSelectionState(backendChoice);
         };
-        when(coachTools.usesAutopilot(LEARNER_ID)).thenReturn(!"entryNotOffered".equals(scenario));
+        when(coachTools.usesAutopilot(LEARNER_ID)).thenReturn(scenario.startsWith("autopilot"));
+        // The stored plan preference decides, also where the plan tools are off (review of PR #413).
+        when(coachTools.usesManualPlanSelection(LEARNER_ID)).thenReturn("followedPlanWithoutPlanTools".equals(scenario));
+        // An entry the backend would replace by its unit opening starts nothing; the completion stands.
+        when(coachTools.getRequiredUnitOpening(LEARNER_ID, pathEntry.id()))
+                .thenReturn("entryNeedsItsOpening".equals(scenario) ? backendChoice.id() : null);
         when(coachTools.getLearnerState(LEARNER_ID)).thenReturn(before, successor);
         when(coachTools.getOrientationOutlook(LEARNER_ID, "de")).thenReturn(new OrientationOutlook(orientation.id(),
                 List.of(new OrientationOutlook.Path("growth", "Wachstum", "Wachstum erklären", List.of("Natur"),
@@ -1927,6 +1934,39 @@ class OpenAiDeCoachMcpContractTest {
         verify(coachTools, never()).activateOfferedGoal(any(), any(), any());
         verify(coachTools, never()).setActiveGoal(any(), any());
         verify(coachTools, never()).getUncompactedFrontier(any());
+    }
+
+    /**
+     * Exactly the path's entry starts: when the backend starts another goal in its place, the completion is a
+     * conflict even though that goal is offered too (review of PR #413).
+     */
+    @Test
+    void anOrientationEntrySubstitutedByAnotherOfferedGoalIsAConflict() {
+        FrontierGoal orientation = orientationGoal();
+        FrontierGoal pathEntry = contentGoal("path-entry", "Wachstum verstehen");
+        FrontierGoal offeredSubstitute = contentGoal("offered-substitute", "Daten auswerten");
+        UnifiedLearnerStateResponse before = state("orientActiveGoal", orientation);
+        UnifiedLearnerStateResponse successor = goalSelectionState(pathEntry, offeredSubstitute);
+        when(coachTools.getLearnerState(LEARNER_ID)).thenReturn(before, successor);
+        when(coachTools.getOrientationOutlook(LEARNER_ID, "de")).thenReturn(new OrientationOutlook(orientation.id(),
+                List.of(new OrientationOutlook.Path("growth", "Wachstum", "Wachstum erklären", List.of("Natur"),
+                        List.of(new OrientationOutlook.GoalReference(pathEntry.id(), pathEntry.title())),
+                        List.of(pathEntry.id())))));
+        when(coachTools.setMastery(eq(LEARNER_ID), any(MasteryUpdateRequest.class)))
+                .thenReturn(new CoachToolFacade.MasteryResult(CoachToolFacade.MasteryStatus.UPDATED,
+                        new MasteryUpdateResponse(true, orientation.id(), 1.0, successor.frontier(),
+                                successor.nextAllowedActions(), successor.learningState(), successor.activeGoal(),
+                                successor.stateMachine(), successor.goals()), null, null));
+        when(coachTools.activateOfferedGoal(LEARNER_ID, new ActiveGoalRequest(pathEntry.id(), false), successor))
+                .thenReturn(offeredSubstitute.id());
+
+        McpSchema.CallToolResult result = call(OpenAiDeV1McpContractAdapter.SET_MASTERY,
+                masteryArguments(orientation.id(), "growth"));
+
+        assertThat(result.isError()).isTrue();
+        assertThat(objectMapper.valueToTree(result.structuredContent()).path("code").asText())
+                .isEqualTo("STATE_CONFLICT");
+        verify(coachTools).activateOfferedGoal(LEARNER_ID, new ActiveGoalRequest(pathEntry.id(), false), successor);
     }
 
     @Test
@@ -1956,6 +1996,7 @@ class OpenAiDeCoachMcpContractTest {
         when(coachTools.getUncompactedFrontier(LEARNER_ID)).thenReturn(List.of(pathEntry));
         when(coachTools.getLearningPlanTodayStatus(LEARNER_ID, "de"))
                 .thenReturn(planQuotaStatus(anotherSubjectOpen));
+        when(coachTools.usesManualPlanSelection(LEARNER_ID)).thenReturn(true);
         when(coachTools.setMastery(eq(LEARNER_ID), any(MasteryUpdateRequest.class)))
                 .thenReturn(new CoachToolFacade.MasteryResult(CoachToolFacade.MasteryStatus.UPDATED,
                         new MasteryUpdateResponse(true, orientation.id(), 1.0, successor.frontier(),

@@ -606,6 +606,28 @@ public class CoachToolFacade {
         return learnerService.activateGoal(skillpilotId, request.goalId());
     }
 
+    /**
+     * Re-confirms the goal that is active on the locked state: the checks of a selection and no learner-state
+     * write, so the backend never starts another goal (a unit opening) in its place (issue #230, review of
+     * PR #413).
+     */
+    public void confirmActiveGoal(String skillpilotId, ActiveGoalRequest request,
+            UnifiedLearnerStateResponse lockedState) {
+        learnerService.assertWritableLearningSession(skillpilotId);
+        requireOrdinaryNavigation(skillpilotId);
+        requireActiveGoalSelection(lockedState, request);
+    }
+
+    /**
+     * The unit opening that a selection of the goal would start in its place, or null; reads only. The same
+     * decision as {@link #activateOfferedGoal}, so a caller can leave a goal unstarted instead of having it
+     * substituted (issue #230).
+     */
+    public String getRequiredUnitOpening(String skillpilotId, String goalId) {
+        learnerService.assertActiveLearnerRouteAccess(skillpilotId);
+        return learnerService.getRequiredUnitOrientationGoalId(skillpilotId, goalId);
+    }
+
     private void requireActiveGoalSelection(UnifiedLearnerStateResponse state, ActiveGoalRequest request) {
         String requiredAction = state != null && state.stateMachine() != null ? state.stateMachine().requiredAction() : null;
         boolean redirect = Boolean.TRUE.equals(request.redirect());

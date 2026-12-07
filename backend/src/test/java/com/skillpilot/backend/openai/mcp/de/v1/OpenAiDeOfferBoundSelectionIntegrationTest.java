@@ -205,6 +205,41 @@ class OpenAiDeOfferBoundSelectionIntegrationTest {
         assertThat(activeId(context())).isEmpty();
     }
 
+    /**
+     * Re-confirming the shown active goal stays an idempotent success and changes no learner state, also when the
+     * goal waits for its unit opening: the write never starts the opening in its place (review of PR #413).
+     */
+    @Test
+    void reconfirmingTheActiveGoalChangesNothingAndNeverStartsItsOpening() throws Exception {
+        createLearner(false);
+        newChat();
+        focus("Part");
+        // A stored active goal behind the unfinished part opening, as an earlier start may have left it.
+        transactions.executeWithoutResult(status -> {
+            Learner learner = learners.findById(learnerId).orElseThrow();
+            learner.setActiveGoalId(A_GOAL);
+            learner.setLearningState(com.skillpilot.backend.domain.LearningState.TEACHING);
+            learners.saveAndFlush(learner);
+        });
+        assertThat(learnerService.getRequiredUnitOrientationGoalId(learnerId, A_GOAL)).isNotNull().isNotEqualTo(A_GOAL);
+        JsonNode shown = context();
+        assertThat(activeId(shown)).isEqualTo(A_GOAL);
+        Learner before = learners.findById(learnerId).orElseThrow();
+        List<String> focus = learnerService.getPlannedGoals(learnerId);
+        clearInvocations(facade);
+        JsonNode confirmed = read(OpenAiDeV1McpContractAdapter.SET_ACTIVE_GOAL, writeArgs(shown, Map.of("goalId", A_GOAL)));
+        assertThat(activeId(confirmed)).isEqualTo(A_GOAL);
+        Learner after = learners.findById(learnerId).orElseThrow();
+        assertThat(after.getActiveGoalId()).isEqualTo(A_GOAL);
+        // The session coordinator advances stateVersion once for every confirmed write, as before.
+        assertThat(after.getCoachStateRevision()).isEqualTo(before.getCoachStateRevision() + 1);
+        assertThat(after.getPendingUnitEntry()).isEqualTo(before.getPendingUnitEntry());
+        assertThat(learnerService.getPlannedGoals(learnerId)).isEqualTo(focus);
+        verify(facade).confirmActiveGoal(eq(learnerId), any(ActiveGoalRequest.class), any());
+        verify(facade, never()).activateOfferedGoal(eq(learnerId), any(ActiveGoalRequest.class), any());
+        verify(facade, never()).setActiveGoal(eq(learnerId), any(ActiveGoalRequest.class));
+    }
+
     private void assertOfferAndWriteAgree(JsonNode context) throws Exception {
         boolean active = context.path("activeGoal").isObject();
         published.assertEveryPublishedActionIsAccepted(context, navigation("scope", null),
