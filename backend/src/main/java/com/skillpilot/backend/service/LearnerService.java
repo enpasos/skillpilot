@@ -6889,11 +6889,13 @@ public class LearnerService {
             List<String> newProjectedFocusIds = resolveProjectedTargetFocusIds(
                     new ArrayList<>(normalizedTargetIds),
                     projection);
+            // A deliberate focus choice ended the parked unit entry above, so no parked return keeps an opening.
             String invalidationReason = resolveActiveGoalInvalidationReason(
                     learner,
                     projection,
                     newProjectedFocusIds,
-                    newProjectedFocusIds);
+                    newProjectedFocusIds,
+                    null);
             if (invalidationReason != null) {
                 clearPersistedActiveGoal(learner, skillpilotId, invalidationReason);
             }
@@ -8253,11 +8255,16 @@ public class LearnerService {
             }
         }
 
+        // A parked unit entry is bound to the digest of the Personal Curriculum: a backup restored into the same learner
+        // keeps it, a changed personalization ends it, as the next read of the learner state would (issue #372).
+        PendingUnitEntry parkedEntry = parsePersonalCurriculumConfig(learner.getPersonalCurriculum())
+                .equals(parsedProjectedConfig) ? pendingUnitEntry(learner) : null;
         String invalidationReason = resolveActiveGoalInvalidationReason(
                 learner,
                 projection,
                 projectedFocusIds,
-                assessmentFocusChoices(learner, projection, projectedFocusIds));
+                assessmentFocusChoices(learner, projection, projectedFocusIds),
+                parkedEntry);
         if (invalidationReason != null) {
             learner.setActiveGoalId(null);
             learner.setLearningState(LearningState.FRONTIER);
@@ -8269,12 +8276,20 @@ public class LearnerService {
      * change. This rule is shared by direct focus writes and by Level-2
      * personalization revalidation so every mutation observes the same target
      * projection and planned scope.
+     *
+     * <p>A plan transition that starts the opening of a planned goal's unit
+     * parks the return to that goal and stores the goal as the focus. The
+     * opening then stays active outside the focus while the parked return
+     * points to a goal in the projected focus, as the read of the learner
+     * state keeps it (issue #372). {@code parkedEntry} is the parked unit entry
+     * that is still valid after the caller's mutation, or {@code null}.</p>
      */
     private String resolveActiveGoalInvalidationReason(
             Learner learner,
             GoalProjection projection,
             List<String> projectedFocusIds,
-            List<String> assessmentFocusChoices) {
+            List<String> assessmentFocusChoices,
+            PendingUnitEntry parkedEntry) {
         if (learner == null || projection == null) {
             return null;
         }
@@ -8302,7 +8317,10 @@ public class LearnerService {
                 projection);
         Set<String> scope = projection.extensionPreparations().contains(projectedActiveGoalId)
                 ? extensionAwareFocusScope(projection, projectedScopeIds) : null;
-        if (!preservesDirectAssessment(learner, projectedActiveGoalId) && isGoalOutOfPlannedScope(
+        boolean parkedReturnInFocus = parkedEntry != null
+                && Objects.equals(parkedEntry.openingGoalId(), projectedActiveGoalId)
+                && extensionAwareFocusScope(projection, projectedScopeIds).contains(parkedEntry.targetGoalId());
+        if (!preservesDirectAssessment(learner, projectedActiveGoalId) && !parkedReturnInFocus && isGoalOutOfPlannedScope(
                 projectedActiveGoalId,
                 projectedScopeIds,
                 projection.structuralGoals(),
