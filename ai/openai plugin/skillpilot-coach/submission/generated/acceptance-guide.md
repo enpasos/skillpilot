@@ -6,7 +6,7 @@ Automatisch aus den aktuellen Einreichungsquellen erzeugt. Nicht hier bearbeiten
 
 Kandidat: `1.2.2` · MCP-Endpunkt: `https://mcp-openai.skillpilot.com/mcp`
 
-Testsuite-SHA-256: `555dae8f331ca4869ca5522f8b064e4c4b1c703cb112a29d2b011b5d73acc15e`
+Testsuite-SHA-256: `615ed572aacedfa97586e050690e0d867e44c600fa2569a2f45fea2eff6f4426`
 
 Vertrags-SHA-256: `c1d0586b8e70b40a99f363485c347cd7fd00576423083b4a3ffe9aae6e44d99c`
 
@@ -522,7 +522,7 @@ Verbotene Werkzeuge: keine zusätzlichen Verbote.
 - `backend/src/test/java/com/skillpilot/backend/openai/mcp/de/v1/OpenAiDeV11DailyPlanContractTest.java` → `compactSummaryIsTheBackendTextItselfInEveryLanguage` (backend-contract)
 - `backend/src/test/java/com/skillpilot/backend/openai/mcp/de/v1/OpenAiDeV11DailyPlanContractTest.java` → `coveredPeriodTargetPublishesAdvanceWorkAndDoesNotTurnBacklogIntoRequiredWork` (backend-contract)
 - `backend/src/test/java/com/skillpilot/backend/openai/mcp/de/v1/OpenAiDeV11DailyPlanContractTest.java` → `zeroPeriodTargetIsStatedHonestlyAndAdvanceWorkNeverCoversAnotherSubject` (backend-contract)
-- `backend/src/test/java/com/skillpilot/backend/openai/mcp/de/v1/OpenAiDeV11DailyPlanContractTest.java` → `fullContextReadsTodayWithoutAdvancingStateAndSuppressesFutureGoalChoices` (backend-contract)
+- `backend/src/test/java/com/skillpilot/backend/openai/mcp/de/v1/OpenAiDeV11DailyPlanContractTest.java` → `fullContextReadsTodayWithoutAdvancingStateAndKeepsTheOfferedGoalsSelectableBesideResume` (backend-contract)
 - `backend/src/test/java/com/skillpilot/backend/service/LearningPlanDailyProgressTest.java` → `overdueSuccessFillsPeriodQuotaBeforeReducingResidualBacklog` (backend-contract)
 - `backend/src/test/java/com/skillpilot/backend/service/LearningPlanDailyProgressTest.java` → `unrelatedGoalsAndRevokedMasteryReceiveNoCredit` (backend-contract)
 - `backend/src/test/java/com/skillpilot/backend/service/LearningPlanDailyProgressTest.java` → `masteredFuturePlanGoalsCountAsAdvanceWork` (backend-contract)
@@ -700,7 +700,7 @@ Verbotene Werkzeuge: `set_skillpilot_mastery`, `get_skillpilot_navigation`, `set
 
 ### Zugeordnete automatisierte Tests
 
-- `backend/src/test/java/com/skillpilot/backend/openai/mcp/de/v1/OpenAiDeV11DailyPlanContractTest.java` → `fullContextReadsTodayWithoutAdvancingStateAndSuppressesFutureGoalChoices` (backend-contract)
+- `backend/src/test/java/com/skillpilot/backend/openai/mcp/de/v1/OpenAiDeV11DailyPlanContractTest.java` → `fullContextReadsTodayWithoutAdvancingStateAndKeepsTheOfferedGoalsSelectableBesideResume` (backend-contract)
 - `backend/src/test/java/com/skillpilot/backend/openai/mcp/de/v1/OpenAiDeV11DailyPlanContractTest.java` → `currentInstructionsPrioritizeStatusPauseAndSubjectIntentBeforeRendering` (backend-contract)
 
 ## D6: Explicit pause stops all continuation
@@ -738,7 +738,7 @@ Verbotene Werkzeuge: `set_skillpilot_mastery`, `get_skillpilot_navigation`, `set
 
 ### Zugeordnete automatisierte Tests
 
-- `backend/src/test/java/com/skillpilot/backend/openai/mcp/de/v1/OpenAiDeV11DailyPlanContractTest.java` → `fullContextReadsTodayWithoutAdvancingStateAndSuppressesFutureGoalChoices` (backend-contract)
+- `backend/src/test/java/com/skillpilot/backend/openai/mcp/de/v1/OpenAiDeV11DailyPlanContractTest.java` → `fullContextReadsTodayWithoutAdvancingStateAndKeepsTheOfferedGoalsSelectableBesideResume` (backend-contract)
 - `backend/src/test/java/com/skillpilot/backend/openai/mcp/de/v1/OpenAiDeV11DailyPlanContractTest.java` → `currentInstructionsPrioritizeStatusPauseAndSubjectIntentBeforeRendering` (backend-contract)
 
 ## Demo und Einreichung vorbereiten

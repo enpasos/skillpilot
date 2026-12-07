@@ -68,6 +68,8 @@ class OpenAiDeV11DailyPlanContractTest {
     private OpenAiDeV1McpSessionCoordinator sessionCoordinator;
     private OpenAiDeMcpTelemetry telemetry;
     private String sessionLocale;
+    private com.skillpilot.backend.domain.Learner realLearner;
+    private com.skillpilot.backend.repository.OpenAiDeIdempotencyRecordRepository realRequests;
 
     @BeforeEach
     void setUp() {
@@ -499,20 +501,27 @@ class OpenAiDeV11DailyPlanContractTest {
         assertThat(new OpenAiDeProperties().getWorkflowVersion()).isEqualTo("coach@1.1");
     }
 
+    /**
+     * Rule 3 of issue #230 (ChatGPT since 7 December 2026): with AutoPilot on and a followed plan the backend
+     * chooses through resume, and the offered goals stay published and selectable on explicit request.
+     */
     @Test
-    void fullContextReadsTodayWithoutAdvancingStateAndSuppressesFutureGoalChoices() {
+    void fullContextReadsTodayWithoutAdvancingStateAndKeepsTheOfferedGoalsSelectableBesideResume() {
         when(coachTools.getLearningPlanTodayStatus(LEARNER_ID, "de-DE")).thenReturn(availablePlanStatus());
         var response = call(contract(true), OpenAiDeV1McpContractAdapter.GET_CONTEXT, readArguments());
         JsonNode content = objectMapper.valueToTree(response.structuredContent());
         assertThat(response.isError()).isFalse();
         assertThat(content.path("requiredAction").asText()).isEqualTo("resume");
-        assertThat(content.path("frontier")).isEmpty();
-        assertThat(content.path("options")).isEmpty();
+        assertThat(content.path("interactionMode").asText()).isEqualTo("learningPlan");
+        assertThat(content.path("frontier").findValuesAsText("goalId")).containsExactly("goal-1");
+        assertThat(content.path("options").findValuesAsText("id")).containsExactly("goal-1");
         assertThat(content.path("learningPlanToday").path("guidance").path("state").asText())
                 .isEqualTo("resume");
+        assertThat(content.path("learningPlanToday").path("guidance").path("instruction").asText())
+                .contains("unless the learner explicitly names another goal published in frontier or options");
         assertThat(content.path("nextAllowedTools").toString())
-                .contains(OpenAiDeV1McpContractAdapter.RESUME_LEARNING_PLAN)
-                .doesNotContain(OpenAiDeV1McpContractAdapter.SET_ACTIVE_GOAL);
+                .contains(OpenAiDeV1McpContractAdapter.RESUME_LEARNING_PLAN, OpenAiDeV1McpContractAdapter.SET_ACTIVE_GOAL)
+                .doesNotContain(OpenAiDeV1McpContractAdapter.SET_SCOPE);
         verify(coachTools, never()).resumeLearningPlan(any(), any());
         verify(coachTools, never()).switchLearningPlanSubject(any(), any(), any());
         verify(coachTools).getLearnerState(LEARNER_ID);
@@ -557,9 +566,14 @@ class OpenAiDeV11DailyPlanContractTest {
         assertThat(content.path("learningPlanToday").path("guidance").path("state").asText()).isEqualTo(expected);
         assertThat(content.path("learningPlanToday").path("resumeAvailable").asBoolean()).isFalse();
         if (follow) {
-            assertThat(content.path("frontier")).isEmpty();
-            assertThat(content.path("options")).isEmpty();
+            // The plan's guidance owns the next step; the offer stays selectable on explicit request (issue #230).
+            assertThat(content.path("frontier").findValuesAsText("goalId")).containsExactly("goal-1");
+            assertThat(content.path("options").findValuesAsText("id")).containsExactly("goal-1");
             assertThat(content.path("requiredAction").asText()).isEqualTo(expected);
+            // Every state that publishes goals beside its guidance lets a named one be selected, also
+            // "unavailable" (review of PR #413).
+            assertThat(content.path("learningPlanToday").path("guidance").path("instruction").asText())
+                    .contains("frontier or options", "goal the learner");
         }
         verify(coachTools, never()).resumeLearningPlan(any(), any());
     }
@@ -577,42 +591,187 @@ class OpenAiDeV11DailyPlanContractTest {
         assertThat(response.content().toString()).contains("nicht auswertbar").doesNotContain("0/0");
     }
 
+    /**
+     * Rule 2 of issue #230 (ChatGPT since 7 December 2026): with a followed plan and AutoPilot off the options are
+     * the plan choices, the plan's next goal first, and a plain request to continue chooses it through
+     * set_skillpilot_active_goal. Only a published choice starts, through the plan transition.
+     */
     @Test
-    void manualPlanContextOffersRealChoicesAndOnlyTheChosenGoalCanBeSet() {
+    void manualPlanContextOffersThePlansNextGoalFirstAndOnlyAPublishedChoiceCanBeSet() {
         when(coachTools.getLearningPlanTodayStatus(LEARNER_ID, "de-DE")).thenReturn(switchableStatus());
         when(coachTools.getManualCoachPlanGoals(LEARNER_ID, "de-DE")).thenReturn(Optional.of(List.of(
-                new CoachPlanGoal("candidate-one", "Kräfte darstellen", "Physik"),
+                new CoachPlanGoal("goal-physics", "Kräfte darstellen", "Physik", true),
                 new CoachPlanGoal("goal-1", "Brüche addieren", "Mathematik"))));
-        when(coachTools.selectManualCoachPlanGoal(LEARNER_ID, "goal-1"))
-                .thenReturn(activeGoalState("Brüche addieren"));
+        // The learner's stored focus names Mathematics.
+        when(coachTools.getManualCoachSubjectFocus(LEARNER_ID, "de-DE")).thenReturn(Optional.of("Mathematik"));
+        when(coachTools.selectManualCoachPlanGoal(LEARNER_ID, "goal-physics")).thenReturn(physicsGoalState());
         var adapter = contract(true);
         JsonNode context = objectMapper.valueToTree(call(adapter, OpenAiDeV1McpContractAdapter.GET_CONTEXT,
                 readArguments()).structuredContent());
         assertThat(context.path("requiredAction").asText()).isEqualTo("setActiveGoal");
         assertThat(context.path("activeGoal").isMissingNode()).isTrue();
-        assertThat(context.path("options").findValuesAsText("id")).containsExactly("candidate-one", "goal-1");
+        assertThat(context.path("options").findValuesAsText("id")).containsExactly("goal-physics", "goal-1");
         assertThat(context.path("frontier")).isEmpty();
         assertThat(context.path("learningPlanToday").at("/guidance/state").asText()).isEqualTo("chooseGoal");
+        assertThat(context.path("learningPlanToday").at("/guidance/instruction").asText())
+                .contains("the first entry first: it is the learning plan's next goal",
+                        "A plain request to continue, such as 'weiter', chooses the first entry",
+                        "leaves the goal open until the learner chooses",
+                        // An open card step comes before the shortcut (review of PR #413).
+                        "A card step comes first: when cardStep publishes one, follow cardStep.instruction")
+                .doesNotContain("A plain request to continue is not a goal choice");
         assertThat(context.path("learningPlanToday").path("resumeAvailable").asBoolean()).isFalse();
         assertThat(context.path("nextAllowedTools").valueStream().map(JsonNode::asText).toList())
                 .contains(OpenAiDeV1McpContractAdapter.SET_ACTIVE_GOAL)
                 .doesNotContain(OpenAiDeV1McpContractAdapter.RESUME_LEARNING_PLAN);
+        // The stored focus names Mathematics: the learner is in Mathematics, so no switch to it is published,
+        // while Physics stays switchable.
+        assertThat(context.path("learningPlanToday").path("subjects").valueStream()
+                .map(subject -> subject.path("subject").asText() + ":" + subject.path("current").asBoolean() + ":"
+                        + subject.path("canContinue").asBoolean()).toList())
+                .containsExactly("Mathematik:true:false", "Physik:false:true");
         verify(sessionCoordinator, never()).write(any(), any(), anyLong(), any(), any(), any());
 
-        assertThat(call(adapter, OpenAiDeV1McpContractAdapter.RESUME_LEARNING_PLAN, writeArguments()).isError()).isTrue();
         var invented = new java.util.LinkedHashMap<>(writeArguments());
         invented.put("goalId", "not-published");
         assertThat(call(adapter, OpenAiDeV1McpContractAdapter.SET_ACTIVE_GOAL, invented).isError()).isTrue();
-        verify(coachTools, never()).resumeLearningPlan(any(), any());
         verify(coachTools, never()).selectManualCoachPlanGoal(any(), any());
 
-        var chosen = new java.util.LinkedHashMap<>(writeArguments());
-        chosen.put("goalId", "goal-1");
-        var result = call(adapter, OpenAiDeV1McpContractAdapter.SET_ACTIVE_GOAL, chosen);
+        // "weiter": the first entry, the plan's next goal.
+        var weiter = new java.util.LinkedHashMap<>(writeArguments());
+        weiter.put("goalId", "goal-physics");
+        var result = call(adapter, OpenAiDeV1McpContractAdapter.SET_ACTIVE_GOAL, weiter);
+        assertThat(result.isError()).isFalse();
+        assertThat(objectMapper.valueToTree(result.structuredContent()).at("/activeGoal/goalId").asText())
+                .isEqualTo("goal-physics");
+        verify(coachTools).selectManualCoachPlanGoal(LEARNER_ID, "goal-physics");
+        verify(coachTools, never()).setActiveGoal(any(), any());
+        verify(coachTools, never()).activateOfferedGoal(any(), any(), any());
+    }
+
+    /**
+     * A focus across subjects marks no subject as current, even when every choice besides the proposal belongs to
+     * one subject: each subject keeps its switch (review of PR #413).
+     */
+    @Test
+    void aFocusAcrossSubjectsKeepsEverySubjectSwitch() {
+        when(coachTools.getLearningPlanTodayStatus(LEARNER_ID, "de-DE")).thenReturn(switchableStatus());
+        when(coachTools.getManualCoachPlanGoals(LEARNER_ID, "de-DE")).thenReturn(Optional.of(List.of(
+                new CoachPlanGoal("goal-physics", "Kräfte darstellen", "Physik", true),
+                new CoachPlanGoal("goal-1", "Brüche addieren", "Mathematik"))));
+        when(coachTools.getManualCoachSubjectFocus(LEARNER_ID, "de-DE")).thenReturn(Optional.empty());
+        JsonNode context = objectMapper.valueToTree(call(contract(true), OpenAiDeV1McpContractAdapter.GET_CONTEXT,
+                readArguments()).structuredContent());
+        assertThat(context.path("learningPlanToday").path("subjects").valueStream()
+                .map(subject -> subject.path("subject").asText() + ":" + subject.path("current").asBoolean() + ":"
+                        + subject.path("canContinue").asBoolean()).toList())
+                .containsExactly("Mathematik:false:true", "Physik:false:true");
+        assertThat(context.path("nextAllowedTools").valueStream().map(JsonNode::asText).toList())
+                .contains(OpenAiDeV1McpContractAdapter.SWITCH_LEARNING_PLAN_SUBJECT);
+    }
+
+    /** A plan choice whose transition starts another goal is a conflict; its write is not confirmed. */
+    @Test
+    void aPlanChoiceStartsThroughThePlanTransitionAndAnythingElseIsRefused() {
+        useRealSessionCoordinator();
+        when(coachTools.getLearningPlanTodayStatus(LEARNER_ID, "de-DE")).thenReturn(switchableStatus());
+        when(coachTools.getManualCoachPlanGoals(LEARNER_ID, "de-DE")).thenReturn(Optional.of(List.of(
+                new CoachPlanGoal("goal-1", "Brüche addieren", "Mathematik", true))));
+        when(coachTools.selectManualCoachPlanGoal(LEARNER_ID, "goal-1")).thenReturn(physicsGoalState());
+        var adapter = contract(true);
+        var frontierGoal = new java.util.LinkedHashMap<>(writeArguments());
+        frontierGoal.put("goalId", "goal-physics");
+        assertConflict(call(adapter, OpenAiDeV1McpContractAdapter.SET_ACTIVE_GOAL, frontierGoal));
+        verify(coachTools, never()).selectManualCoachPlanGoal(any(), any());
+
+        var substituted = new java.util.LinkedHashMap<>(writeArguments());
+        substituted.put(OpenAiDeV1McpContractAdapter.CLIENT_REQUEST_ID, UUID.randomUUID().toString());
+        substituted.put("goalId", "goal-1");
+        assertConflict(call(adapter, OpenAiDeV1McpContractAdapter.SET_ACTIVE_GOAL, substituted));
+        verify(coachTools).selectManualCoachPlanGoal(LEARNER_ID, "goal-1");
+        verify(coachTools, never()).setActiveGoal(any(), any());
+        verify(coachTools, never()).activateOfferedGoal(any(), any(), any());
+    }
+
+    /** Without a plan proposal the first entry is no plan goal, and a plain request to continue still chooses it. */
+    @Test
+    void manualChoicesWithoutAPlanProposalNameNoPlanGoalAndAPlainContinueChoosesTheFirstEntry() {
+        when(coachTools.getLearningPlanTodayStatus(LEARNER_ID, "de-DE")).thenReturn(switchableStatus());
+        when(coachTools.getManualCoachPlanGoals(LEARNER_ID, "de-DE")).thenReturn(Optional.of(List.of(
+                new CoachPlanGoal("goal-1", "Brüche addieren", "Mathematik"))));
+        JsonNode context = objectMapper.valueToTree(call(contract(true), OpenAiDeV1McpContractAdapter.GET_CONTEXT,
+                readArguments()).structuredContent());
+        assertThat(context.path("learningPlanToday").at("/guidance/state").asText()).isEqualTo("chooseGoal");
+        assertThat(context.path("learningPlanToday").at("/guidance/instruction").asText())
+                .contains("A plain request to continue, such as 'weiter', chooses the first entry")
+                .doesNotContain("it is the learning plan's next goal")
+                .doesNotContainIgnoringCase("a plain request to continue is not a goal choice");
+    }
+
+    /** "weiter" through resume starts the plan's next goal under manual choices, as in the Claude lane. */
+    @Test
+    void resumeUnderManualChoicesStartsThePlansNextGoal() {
+        when(coachTools.getLearningPlanTodayStatus(LEARNER_ID, "de-DE")).thenReturn(availablePlanStatus());
+        when(coachTools.getManualCoachPlanGoals(LEARNER_ID, "de-DE")).thenReturn(Optional.of(List.of(
+                new CoachPlanGoal("goal-physics", "Kräfte darstellen", "Physik", true),
+                new CoachPlanGoal("goal-1", "Brüche addieren", "Mathematik"))));
+        when(coachTools.resumeLearningPlan(LEARNER_ID, "de-DE")).thenReturn(new LearnerLearningPlanApi.TransitionResponse(
+                null, null, "physics", "physics-focus", "goal-physics", true, physicsGoalState()));
+        var result = call(contract(true), OpenAiDeV1McpContractAdapter.RESUME_LEARNING_PLAN, writeArguments());
+        assertThat(result.isError()).isFalse();
+        assertThat(objectMapper.valueToTree(result.structuredContent()).at("/context/activeGoal/goalId").asText())
+                .isEqualTo("goal-physics");
+        verify(coachTools).resumeLearningPlan(LEARNER_ID, "de-DE");
+    }
+
+    /** Rule 1 of issue #230: a goal that a fresh context does not offer is refused before any write. */
+    @Test
+    void aGoalThatIsNotOfferedIsRefusedBeforeAnyWrite() {
+        useRealSessionCoordinator();
+        var arguments = new java.util.LinkedHashMap<>(writeArguments());
+        arguments.put("goalId", "goal-not-offered");
+        assertConflict(call(contract(true), OpenAiDeV1McpContractAdapter.SET_ACTIVE_GOAL, arguments));
+        verify(coachTools, times(1)).getLearnerState(LEARNER_ID);
+        verify(coachTools, never()).setActiveGoal(any(), any());
+        verify(coachTools, never()).activateOfferedGoal(any(), any(), any());
+        verify(coachTools, never()).selectManualCoachPlanGoal(any(), any());
+    }
+
+    /** The backend may start an opening in place of the offered goal: that is a conflict, never a silent switch. */
+    @Test
+    void aSubstitutedActivationIsAConflictAndItsWriteIsNotConfirmed() {
+        useRealSessionCoordinator();
+        when(coachTools.activateOfferedGoal(eq(LEARNER_ID), any(), any())).thenReturn("unit-opening");
+        var arguments = new java.util.LinkedHashMap<>(writeArguments());
+        arguments.put("goalId", "goal-1");
+        assertConflict(call(contract(true), OpenAiDeV1McpContractAdapter.SET_ACTIVE_GOAL, arguments));
+        verify(coachTools).activateOfferedGoal(eq(LEARNER_ID),
+                eq(new com.skillpilot.backend.api.ActiveGoalRequest("goal-1", null)), any());
+        verify(coachTools, times(1)).getLearnerState(LEARNER_ID);
+        verify(coachTools, never()).setActiveGoal(any(), any());
+    }
+
+    /** An offered goal starts through the offer-bound write: one state read before, one successor state after. */
+    @Test
+    void anOfferedGoalStartsThroughTheOfferBoundWrite() {
+        when(coachTools.getLearnerState(LEARNER_ID)).thenReturn(noActiveGoalState(), activeGoalState());
+        when(coachTools.activateOfferedGoal(eq(LEARNER_ID), any(), any())).thenReturn("goal-1");
+        var arguments = new java.util.LinkedHashMap<>(writeArguments());
+        arguments.put("goalId", "goal-1");
+        var result = call(contract(true), OpenAiDeV1McpContractAdapter.SET_ACTIVE_GOAL, arguments);
         assertThat(result.isError()).isFalse();
         assertThat(objectMapper.valueToTree(result.structuredContent()).at("/activeGoal/goalId").asText())
                 .isEqualTo("goal-1");
-        verify(coachTools).selectManualCoachPlanGoal(LEARNER_ID, "goal-1");
+        verify(coachTools, times(2)).getLearnerState(LEARNER_ID);
+        verify(coachTools, never()).setActiveGoal(any(), any());
+    }
+
+    private void assertConflict(McpSchema.CallToolResult result) {
+        assertThat(result.isError()).isTrue();
+        assertThat(objectMapper.<JsonNode>valueToTree(result.structuredContent()).path("code").asText())
+                .isEqualTo("STATE_CONFLICT");
+        assertThat(realLearner.getCoachStateRevision()).as("no revision was confirmed").isEqualTo(7L);
+        verify(realRequests, never()).save(any());
     }
 
     @Test
@@ -628,6 +787,11 @@ class OpenAiDeV11DailyPlanContractTest {
         var result = call(adapter, OpenAiDeV1McpContractAdapter.SWITCH_LEARNING_PLAN_SUBJECT,
                 switchArguments("Physik"));
         assertThat(result.isError()).isFalse();
+        // A named subject leaves the goal open: the learner chooses (issue #230, rule 2).
+        assertThat(objectMapper.valueToTree(result.structuredContent()).path("instruction").asText())
+                .contains("Bestätige den Fachwechsel kurz", "Es ist kein Lernziel aktiv",
+                        "die description jeder Wahl nennt ihr Fach", "set_skillpilot_active_goal")
+                .doesNotContain("nächste Ziel des Lernplans");
         JsonNode context = objectMapper.valueToTree(result.structuredContent()).path("context");
         assertThat(context.path("activeGoal").isMissingNode()).isTrue();
         assertThat(context.path("requiredAction").asText()).isEqualTo("setActiveGoal");
@@ -785,7 +949,9 @@ class OpenAiDeV11DailyPlanContractTest {
         assertThat(today.path("subjects").get(0).path("canContinue").asBoolean()).isTrue();
         assertThat(today.path("resumeAvailable").asBoolean()).isTrue();
         assertThat(content.path("requiredAction").asText()).isEqualTo("complete");
-        assertThat(content.path("frontier")).isEmpty();
+        assertThat(today.path("guidance").path("instruction").asText())
+                .contains("Do not present frontier or options as a new assignment");
+        assertThat(content.path("frontier").findValuesAsText("goalId")).containsExactly("goal-1");
         assertThat(response.content().toString()).contains("Tagesziel erreicht", "1 Lernziel vorgearbeitet");
         verify(coachTools, never()).resumeLearningPlan(any(), any());
     }
@@ -820,7 +986,7 @@ class OpenAiDeV11DailyPlanContractTest {
                 .contains(OpenAiDeV1McpContractAdapter.RESUME_LEARNING_PLAN)).isEqualTo(available);
         assertThat(content.path("nextAllowedTools").toString()
                 .contains(OpenAiDeV1McpContractAdapter.SWITCH_LEARNING_PLAN_SUBJECT)).isEqualTo(available);
-        assertThat(content.path("frontier")).isEmpty();
+        assertThat(content.path("frontier").findValuesAsText("goalId")).containsExactly("goal-1");
         verify(coachTools, never()).resumeLearningPlan(any(), any());
         verify(coachTools, never()).switchLearningPlanSubject(any(), any(), any());
 
@@ -942,7 +1108,8 @@ class OpenAiDeV11DailyPlanContractTest {
                 readArguments()).structuredContent());
         JsonNode plan = context.path("learningPlanToday");
         assertThat(context.path("requiredAction").asText()).isEqualTo(wireState);
-        assertThat(context.path("frontier").isEmpty()).isTrue();
+        // The offer stays selectable on explicit request; the unit guidance starts nothing (issue #230).
+        assertThat(context.path("frontier").findValuesAsText("goalId")).containsExactly("goal-1");
         assertThat(context.path("nextAllowedTools").toString()).doesNotContain(
                 OpenAiDeV1McpContractAdapter.RESUME_LEARNING_PLAN, OpenAiDeV1McpContractAdapter.SWITCH_LEARNING_PLAN_SUBJECT);
         assertThat(plan.path("text").asText()).isEqualTo(status.statusText());
@@ -1068,6 +1235,8 @@ class OpenAiDeV11DailyPlanContractTest {
         var learner = new com.skillpilot.backend.domain.Learner();
         learner.setSkillpilotId(LEARNER_ID);
         learner.setCoachStateRevision(7L);
+        realLearner = learner;
+        realRequests = requests;
         var session = new com.skillpilot.backend.domain.OpenAiDeLearningSession();
         var now = java.time.Instant.parse("2026-09-09T10:00:00Z");
         session.setLearner(learner);

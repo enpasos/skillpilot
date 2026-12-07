@@ -47,8 +47,11 @@ active-goal write of a frontier opening that the default focus covers keeps
 that focus when no focus row is stored, as the Cockpit does; a direct entry
 into a child the frontier does not offer still makes the child the focus
 (22 November decision). Writes that already start a goal with AutoPilot keep
-their paths. Built for Claude; the ChatGPT lane follows in its own package
-(P5), Gemini is unchanged. See the
+their paths. Built for Claude; in the ChatGPT lane this choice waits for
+plugin 1.2.3 (second part of package P5), while the other rules of issue #230
+were built there on 7 December 2026 (PR #413) and are in force from its
+deployment (see the decision of 1 December below);
+Gemini is unchanged. See the
 [coach boundary](docs/concept/runtime-workflows/provider-neutral-coach-boundary.en.md).
 
 ## Product decision of 5 December 2026: a course offers a task only within its course
@@ -828,16 +831,56 @@ learning steps the backend had not offered).
   keeps the reachable frontier; the guidance tells the coach to start the
   plan's proposal unless the learner names another goal.
 
-Built for Claude. The ChatGPT lane follows in its own package (P5); Gemini is
-unchanged (strategy of 27 November 2026). The card step (no unit card practice
-or unit check while an exam or deck goal is active) is a separate package.
+Built for Claude first; Gemini is unchanged (strategy of 27 November 2026).
+The card step (no unit card practice or unit check while an exam or deck goal
+is active) is a separate package.
+
+**The ChatGPT lane follows (built on 7 December 2026, PR #413, package P5,
+first part).** The rules above and the rule of 5 December below were built for
+the ChatGPT lane on 7 December 2026 (PR #413) and are in force there from its
+deployment; only the AutoPilot choice in the read (4 December 2026) waits for
+plugin 1.2.3. One builder (`ai/CoachGoalOffers`) derives the offer
+for both lanes. The ChatGPT context publishes it as `frontier` and goal
+`options`; with a followed plan and AutoPilot off the plan choices are the
+`options`, the plan's next goal first, and `frontier` is empty.
+`get_skillpilot_navigation` with `target=goal` lists the same goals, also
+with `redirect=true` beside an active goal, and so do the unit activities.
+`set_skillpilot_active_goal` checks the offer rebuilt on the state its write
+holds and writes through `CoachToolFacade.activateOfferedGoal`: a goal that is
+not offered is a conflict before a write, and a substituted opening is a
+conflict whose write is rolled back. The proposal is marked by its position
+and the guidance, not by a field, so the strict output schemas of the
+published plugin 1.2.2 stay valid. A plain "weiter" chooses the first entry
+through `set_skillpilot_active_goal`; resume starts the same goal but is not
+published while the learner chooses (`resumeAvailable=false`), so the coach
+has one path. With AutoPilot on and a plan the offered goals stay published
+beside resume, and the resume guidance starts the proposal unless the learner
+names another goal. An orientation path starts its first entry only where the
+learner chooses (AutoPilot off and no followed plan by the learner's stored
+preferences, no successor started), only a goal the offer lists, and only
+when the backend would start exactly that goal and not its unit opening;
+otherwise the completion stands and the backend's successor or the offered
+goals follow. When the choices are those of one subject (a stored
+single-subject focus, or the only subject of the Personal Curriculum), that
+subject is current and gets no switch; a focus across subjects keeps every
+switch. A card step comes before the shortcut of a plain "weiter". Two
+differences stay: re-confirming the goal already shown as active is an
+idempotent success that changes no learner state in the ChatGPT lane (a
+conflict in Claude), and the server instructions and tool descriptions keep the wording
+that the 1.2.2 submission snapshot binds until plugin 1.2.3; the tool results
+and their guidance carry the rules.
 
 **The context of a saved result hides the other goals (5 December 2026).** The
 context that `set_skillpilot_mastery` returns leaves `frontier` empty beside
 the automatic successor, so that the feedback shows no competing goals
 (2 December 2026); a fresh `get_skillpilot_coach_context` lists them. Both
 instructions of that result say so and send the coach to a fresh context when
-the learner names another goal or exam. The instruction after an orientation
+the learner names another goal or exam (in the ChatGPT lane, built on
+7 December 2026 with PR #413 and in force from its deployment,
+`get_skillpilot_navigation` with `target=goal`, with `redirect=true` beside a
+successor, or the current choices of a completion route that owns
+navigation; the frozen server instructions allow no second
+`get_skillpilot_context` in the turn). The instruction after an orientation
 goal lacked the sentence until 5 December 2026: the coach then told a learner
 that a reachable goal could not be started (found by the coach test scenario
 `unit-choice-cards-recall`; `ClaudeV1McpContractTest` holds the sentence). In
