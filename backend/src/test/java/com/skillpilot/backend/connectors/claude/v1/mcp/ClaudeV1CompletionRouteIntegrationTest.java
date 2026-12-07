@@ -4830,6 +4830,51 @@ class ClaudeV1CompletionRouteIntegrationTest {
         return historicalSectionPlanSelections("/fixtures/he-math-q2-before-cut-20261205.json");
     }
 
+    @Test
+    void hessianAbiturTaskPlannedBeforeTheGoalItNowRequiresMakesTheStoredPlanOutdated() throws Exception {
+        // Package MA (7 December 2026): the Hessian Abitur task GK A8 5c56c1ee requires the point test 7aa1abee, which it
+        // examines; before (package MS, bd601fde4d) it required only the subject's opening 71cec9fb. A plan stored then
+        // could put the task on one day and the point test on a later day, or both into one block in that order. This
+        // measures how such a stored plan reads now; the reading rule is unchanged (an open question to the Product
+        // Owner): the plan is outdated, nothing stored is rewritten, and the order with the goal first stays valid.
+        String task = "5c56c1ee-5440-5455-a9f4-f3fd05ec4dd8";
+        String pointTest = "7aa1abee-d6ec-528a-b110-f2260b0cda51";
+        learners.chooseLevelCompletion(learnerId, new LevelCompletionActionRequest("leaveProfile", PROFILE, null, null, version()));
+        configureSubjectTestCurriculum("G9", "SekII", "GK", "DE-HE", MATH);
+        assertThat(learners.getLearningPlanCompletionContext(learnerId).canonicalGoals().get(task).getRequires())
+                .containsExactly(pointTest);
+        var monday = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"))
+                .with(java.time.temporal.TemporalAdjusters.next(java.time.DayOfWeek.MONDAY));
+        var tuesday = monday.plusDays(1);
+        java.util.function.BiFunction<String, java.time.LocalDate, LearnerLearningPlanApi.Block> day = (goal, date) ->
+                new LearnerLearningPlanApi.Block("day-" + goal.substring(0, 8), "learning", goal, "Einzelziel", date, date,
+                        null, List.of(goal), List.of(goal), true);
+
+        // The order the graph asks for now is a valid plan and is stored as submitted.
+        var valid = List.of(day.apply(pointTest, monday), day.apply(task, tuesday));
+        var saved = learningPlans.upsert(learnerId, MATH, new LearnerLearningPlanApi.UpsertRequest(0L, "Lernplan", valid), monday);
+        assertThat(saved.stale()).isFalse();
+        assertThat(saved.blocks()).isEqualTo(valid);
+        var stored = storedPlans.findByLearner_SkillpilotIdAndLandscapeId(learnerId, MATH).orElseThrow();
+
+        // Stored on MS: the task on Monday, the point test on Tuesday.
+        var taskFirst = List.of(day.apply(task, monday), day.apply(pointTest, tuesday));
+        stored.setBlocksJson(mapper.writeValueAsString(taskFirst));
+        storedPlans.saveAndFlush(stored);
+        assertThat(learningPlans.getPlan(learnerId, MATH, monday).stale()).as("task before its goal on two days").isTrue();
+
+        // Stored on MS: one block with the task before the point test.
+        var oneBlock = List.of(new LearnerLearningPlanApi.Block("both", "learning", task, "Zwei Einzelziele", monday, monday,
+                null, List.of(task, pointTest), List.of(task, pointTest), true));
+        stored = storedPlans.findByLearner_SkillpilotIdAndLandscapeId(learnerId, MATH).orElseThrow();
+        stored.setBlocksJson(mapper.writeValueAsString(oneBlock));
+        storedPlans.saveAndFlush(stored);
+        assertThat(learningPlans.getPlan(learnerId, MATH, monday).stale()).as("task before its goal in one block").isTrue();
+        assertThat(mapper.readValue(storedPlans.findByLearner_SkillpilotIdAndLandscapeId(learnerId, MATH).orElseThrow()
+                .getBlocksJson(), new com.fasterxml.jackson.core.type.TypeReference<List<LearnerLearningPlanApi.Block>>() {}))
+                .as("the read rewrites nothing").isEqualTo(oneBlock);
+    }
+
     @ParameterizedTest(name = "{0}, {1}, {2}: {3}")
     @org.junit.jupiter.params.provider.MethodSource("historicalMathQ3PlanSelections")
     void hessianMathQ3CutKeepsHistoricalPlanSelections(String stage, String duration, String course, String section,
