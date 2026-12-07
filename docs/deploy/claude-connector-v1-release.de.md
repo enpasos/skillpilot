@@ -363,7 +363,13 @@ beiden Dossiers wieder offen ist, bis nach der Umschaltung ein vollständiger La
 installiertem SkillPilot Coach 1.2.0 besteht. Der Lauf `2026-12-04T19-22-53.418Z` ist dieser
 Lauf: Er hat an `mcp-claude.skillpilot.com` sechs von sechs Szenarien bestanden, und der Product
 Owner hat ihn am selben Tag angenommen. Das Gate ist in beiden Dossiers wieder erfüllt, und der
-Nachweis gilt wie zuvor für spätere Kandidaten weiter.
+Nachweis gilt wie zuvor für spätere Kandidaten weiter. Am 5. Dezember 2026 hat der Product Owner
+entschieden, dass der Test alle Werkzeuge und beide MCP Apps abdeckt. Der Lauf
+`2026-12-07T05-48-09.310Z` hat das als erster getan. Er lief mit SkillPilot Coach 1.2.2, die
+Produktion lief durchgehend auf dem Build `2a7e49df824d`. Er hat neun von neun Szenarien
+bestanden, alle 15 Connector-Werkzeuge aufgerufen und das Lernzielbild sowie die
+Lernkarten-Komponente genutzt, und kein Testlernender blieb übrig. Der Product Owner hat ihn am
+7. Dezember 2026 angenommen, und der Plugin-Nachweis nennt jetzt diesen Lauf.
 
 Am 5. Dezember 2026 hat der Product Owner entschieden, was außerdem als Nachweis zählt. Die vier
 gemeinsamen Sicherheitsnachweise (24-Stunden-Lernsitzung, Trennung von OAuth und Lernsitzung,
@@ -377,9 +383,9 @@ durch Tests belegt. Der Nachweis für alle Tools und beide MCP Apps im gehostete
 demselben automatisierten Web-Test, der dafür weitere Szenarien erhält (Kartenübung mit Verified
 Recall, eine Prüfung über den Assessment-Direkteinstieg, die Wahl von Bereich und Ziel, den
 Lernplan); der Lauf vom 4. Dezember hat drei Tools und eine App benutzt. Die drei Szenarien gibt es
-seit dem 5. Dezember 2026; sie haben bisher nur in der Vorprüfung ohne Weboberfläche bestanden, ihr
-Lauf über claude.ai steht aus, und ein Lauf ist für diesen Nachweis nur dann ein Beleg, wenn sein
-Bericht `toolCoverage.complete` ausweist. Version 1.2.1 des Plugins
+seit dem 5. Dezember 2026. Ihr erster vollständiger Lauf über claude.ai mit
+`toolCoverage.complete` ist der Lauf `2026-12-07T05-48-09.310Z` (oben). Ein Lauf ist für diesen
+Nachweis nur dann ein Beleg, wenn sein Bericht `toolCoverage.complete` ausweist. Version 1.2.1 des Plugins
 ergänzt das Listing-Icon und die Datenschutz-URL und sonst nichts, sodass der Nachweis dieses
 Laufs für sie weiter gilt.
 

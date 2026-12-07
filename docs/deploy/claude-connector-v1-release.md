@@ -368,7 +368,14 @@ is open again in both dossiers until a complete run passes after the cutover
 with SkillPilot Coach 1.2.0 installed. Run `2026-12-04T19-22-53.418Z` is that
 run: it passed six of six scenarios at `mcp-claude.skillpilot.com`, and the
 Product Owner approved it the same day. The gate passes again in both
-dossiers, and the record carries over to later candidates as before.
+dossiers, and the record carries over to later candidates as before. On
+5 December 2026 the Product Owner decided that the test covers all tools and
+both MCP Apps. Run `2026-12-07T05-48-09.310Z` was the first to do so. It ran
+with SkillPilot Coach 1.2.2, with production on build `2a7e49df824d`
+throughout. It passed nine of nine scenarios, called all 15 connector tools
+and used the goal image and the card component, and no test learner was left.
+The Product Owner approved it on 7 December 2026, and the plugin record now
+names this run.
 
 On 5 December 2026 the Product Owner decided what else counts as evidence.
 The four shared security records (24-hour learning session, separation of
@@ -383,9 +390,9 @@ both MCP Apps on hosted Claude comes from the same automated web test, which
 gets further scenarios for it (card practice with Verified Recall, an exam
 through the assessment shortcut, the choice of area and goal, the learning
 plan); the run of 4 December exercised three tools and one app. The three
-scenarios exist since 5 December 2026 and have passed in the headless
-pre-check only; their run through claude.ai is outstanding, and a run is
-evidence for this record only when its report states
+scenarios exist since 5 December 2026. Their first complete run through
+claude.ai with `toolCoverage.complete` is run `2026-12-07T05-48-09.310Z`
+(above). A run is evidence for this record only when its report states
 `toolCoverage.complete`. Version 1.2.1
 of the plugin adds the listing icon and the privacy URL and nothing else, so
 the record of that run carries over to it.
