@@ -1,24 +1,34 @@
 package com.skillpilot.backend.connectors.claude.v1.mcp;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.skillpilot.backend.ai.ConversationLanguageGuidance;
 import com.skillpilot.backend.ai.ExamAttemptGuidance;
 import com.skillpilot.backend.api.FrontierGoal;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1Contract;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1Properties;
+import com.skillpilot.backend.connectors.claude.v1.ClaudeV1TestFixtures;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1TestProperties;
+import com.skillpilot.backend.connectors.claude.v1.session.ClaudeV1LearningSessionRepository;
 import com.skillpilot.backend.connectors.claude.v1.session.ClaudeV1SessionTokenCodec;
+import com.skillpilot.backend.repository.LearnerRepository;
+import io.modelcontextprotocol.common.McpTransportContext;
 import io.modelcontextprotocol.server.McpStatelessServerFeatures;
 import io.modelcontextprotocol.spec.McpSchema;
 import java.io.InputStream;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
+import java.sql.Timestamp;
+import java.time.Instant;
 import java.util.HexFormat;
+import java.util.LinkedHashMap;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeSet;
+import java.util.UUID;
 import java.util.regex.Matcher;
 import java.util.regex.Pattern;
 import java.util.stream.Collectors;
@@ -29,6 +39,10 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.support.PathMatchingResourcePatternResolver;
+import org.springframework.jdbc.core.JdbcOperations;
+import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.core.authority.SimpleGrantedAuthority;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.context.TestPropertySource;
 
@@ -57,6 +71,21 @@ class ClaudeV1McpContractTest {
 
     @Autowired
     private ClaudeV1Properties properties;
+
+    @Autowired
+    private LearnerRepository learnerRepository;
+
+    @Autowired
+    private ClaudeV1LearningSessionRepository sessionRepository;
+
+    @Autowired
+    private ClaudeV1SessionTokenCodec sessionTokens;
+
+    @Autowired
+    private JdbcOperations jdbc;
+
+    @Autowired
+    private ObjectMapper objectMapper;
 
     private McpSchema.Tool tool(String name) {
         return contractAdapter.toolSpecifications().stream()
@@ -508,6 +537,93 @@ class ClaudeV1McpContractTest {
         assertTrue(instructions.contains(ConversationLanguageGuidance.EN));
         assertTrue(instructions.contains("translated into the conversation language when it is written in another one"));
         assertFalse(instructions.contains("{{"));
+    }
+
+    @Test
+    void serverInstructionsForbidAskingForOrAcceptingAPermanentIdOrIdFile() {
+        String instructions = contractAdapter.serverInstructions().replaceAll("\\s+", " ");
+        assertTrue(instructions.contains("Never ask for or accept a permanent SkillPilot ID, an ID file"));
+        assertTrue(instructions.contains("an ID-file password, a PIN or OAuth credentials in Claude"));
+    }
+
+    /**
+     * A tool call with an expired learning session answers SESSION_EXPIRED, on a read tool and on
+     * a write tool alike, with a fixed message that does not repeat the presented session.
+     */
+    @Test
+    void expiredLearningSessionAnswersSessionExpiredOnReadAndWriteToolsWithoutEchoingIt() throws Exception {
+        ClaudeV1TestFixtures.BoundLearner bound =
+                ClaudeV1TestFixtures.createBoundLearner(learnerRepository, sessionRepository, 5L);
+        assertEquals(1, jdbc.update(
+                "UPDATE claude_v1_learning_session SET expires_at = ? WHERE token_hash = ?",
+                Timestamp.from(Instant.now().minusSeconds(1)),
+                sessionTokens.hash(bound.connectionId())));
+
+        assertSessionError(bound.connectionId(), ClaudeV1ErrorCode.SESSION_EXPIRED);
+    }
+
+    /**
+     * A well-formed but unknown session and a malformed or missing one all answer
+     * LEARNING_SESSION_REQUIRED, never SESSION_EXPIRED, and never repeat what was presented.
+     */
+    @Test
+    void unknownOrMalformedLearningSessionAnswersLearningSessionRequiredWithoutEchoingIt() throws Exception {
+        String unknown = sessionTokens.issue();
+        assertTrue(ClaudeV1SessionTokenCodec.TOKEN_PATTERN.matcher(unknown).matches());
+        assertSessionError(unknown, ClaudeV1ErrorCode.LEARNING_SESSION_REQUIRED);
+        assertSessionError("spc_malformed-session-canary", ClaudeV1ErrorCode.LEARNING_SESSION_REQUIRED);
+        assertSessionError(null, ClaudeV1ErrorCode.LEARNING_SESSION_REQUIRED);
+    }
+
+    private void assertSessionError(String presentedSession, ClaudeV1ErrorCode expected) throws Exception {
+        Map<String, Object> read = new LinkedHashMap<>();
+        Map<String, Object> write = new LinkedHashMap<>(Map.of(
+                "goalId", UUID.randomUUID().toString(),
+                "expectedStateVersion", 5L,
+                "clientRequestId", UUID.randomUUID().toString()));
+        if (presentedSession != null) {
+            read.put("learningSessionId", presentedSession);
+            write.put("learningSessionId", presentedSession);
+        }
+        for (Map.Entry<String, Map<String, Object>> call : List.of(
+                Map.entry(ClaudeV1Contract.TOOL_GET_COACH_CONTEXT, read),
+                Map.entry(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, write))) {
+            String toolName = call.getKey();
+            McpSchema.CallToolResult result = callAsApp(toolName, call.getValue());
+
+            assertEquals(Boolean.TRUE, result.isError(), toolName);
+            String text = ((McpSchema.TextContent) result.content().getFirst()).text();
+            Map<String, Object> payload = objectMapper.readValue(text, new TypeReference<>() {});
+            assertEquals("ERROR", payload.get("status"), toolName);
+            assertEquals(expected.name(), payload.get("errorCode"), toolName);
+            assertEquals(
+                    "Open skillpilot.com and choose Lernen starten to create a new 24-hour learning session.",
+                    payload.get("message"),
+                    toolName);
+            if (presentedSession != null) {
+                assertFalse(text.contains(presentedSession), toolName);
+                assertFalse(String.valueOf(result).contains(presentedSession), toolName);
+            }
+        }
+    }
+
+    private McpSchema.CallToolResult callAsApp(String toolName, Map<String, Object> arguments) {
+        SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(
+                "claude-v1-contract-test-app-" + UUID.randomUUID(),
+                "unused",
+                List.of(
+                        new SimpleGrantedAuthority("SCOPE_" + ClaudeV1Contract.SCOPE_READ),
+                        new SimpleGrantedAuthority("SCOPE_" + ClaudeV1Contract.SCOPE_WRITE))));
+        try {
+            return contractAdapter.toolSpecifications().stream()
+                    .filter(candidate -> toolName.equals(candidate.tool().name()))
+                    .findFirst()
+                    .orElseThrow()
+                    .callHandler()
+                    .apply(McpTransportContext.EMPTY, new McpSchema.CallToolRequest(toolName, arguments));
+        } finally {
+            SecurityContextHolder.clearContext();
+        }
     }
 
     @Test

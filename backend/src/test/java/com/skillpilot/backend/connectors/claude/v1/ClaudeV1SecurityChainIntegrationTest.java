@@ -152,6 +152,24 @@ class ClaudeV1SecurityChainIntegrationTest {
         assertFalse(response.body().contains("https://claude.ai/new?"));
     }
 
+    /** The HTTP body of the first-party launch never carries the permanent skillpilotId. */
+    @Test
+    void firstPartyLaunchBodyNeverCarriesThePermanentLearnerId() throws Exception {
+        String learnerId = ClaudeV1TestFixtures.createBoundLearner(learners, sessions, 2L).learnerId();
+        for (String locale : List.of("de", "en")) {
+            HttpResponse<String> response = send(HttpRequest.newBuilder(uri(
+                            "/api/ui/learners/" + learnerId + "/claude/v1/launch"))
+                    .header("Content-Type", "application/json")
+                    .POST(HttpRequest.BodyPublishers.ofString(
+                            "{\"communicationLocale\":\"" + locale + "\",\"client\":\"web-start\"}"))
+                    .build());
+            assertEquals(200, response.statusCode(), locale);
+            assertTrue(response.body().contains("\"prompt\":"), locale);
+            assertTrue(response.body().contains("\"learningSessionId\":\"spc_"), locale);
+            assertFalse(response.body().contains(learnerId), locale);
+        }
+    }
+
     private HttpResponse<String> sendGet(String path) throws Exception {
         return send(request(path).GET().build());
     }

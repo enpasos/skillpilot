@@ -150,6 +150,45 @@ Der Claude-vHost enthält exakt per Allowlist freigegebene Locations und liefert
 übrigen Routen `404`. Er darf keinen Claude-Alias zu `skillpilot.com` hinzufügen und darf
 `mcp-coach-v1.skillpilot.com` nicht verändern.
 
+### Den installierten TLS-vHost aktualisieren
+
+Seit dem 7. Dezember 2026 blendet die Vorlage die Kopien des Backends von
+`X-Content-Type-Options`, `X-Frame-Options` und `Strict-Transport-Security`
+aus, die nginx selbst setzt; vorher kam jeder dieser Header auf jeder Route,
+die das Backend beantwortet, doppelt an. Ein Deployment installiert keine
+nginx-Datei. Schreiben Sie auf dem Server im Checkout die Vorlage neben die
+installierte Datei und vergleichen Sie:
+
+```bash
+git fetch origin main
+git show origin/main:deploy/nginx/skillpilot-claude-endpoint.conf \
+  > /tmp/skillpilot-claude-endpoint.conf.new
+diff /etc/nginx/skillpilot-claude-endpoint.conf /tmp/skillpilot-claude-endpoint.conf.new
+```
+
+Erwartet: nur hinzugefügte Zeilen, der Kommentar und die drei
+`proxy_hide_header`-Zeilen. Bei jedem anderen Unterschied anhalten: Die
+installierte Datei ist nicht die Vorlage. Dann Kopie sichern, installieren,
+prüfen, neu laden und nachsehen:
+
+```bash
+sudo cp -p /etc/nginx/skillpilot-claude-endpoint.conf \
+  /var/backups/skillpilot-claude-endpoint.conf.20261207
+sudo install -o root -g root -m 644 /tmp/skillpilot-claude-endpoint.conf.new \
+  /etc/nginx/skillpilot-claude-endpoint.conf
+sudo nginx -t && sudo systemctl reload nginx
+for h in x-content-type-options x-frame-options strict-transport-security; do
+  printf '%s ' "$h"
+  curl -sS -D - -o /dev/null https://mcp-claude.skillpilot.com/mcp | grep -ci "^$h:"
+done
+```
+
+Erwartet: jeder der drei Namen mit `1`. Eine `2` heißt, dass nginx noch die
+frühere Datei verwendet. Scheitert `nginx -t`, wird nichts neu geladen; legen
+Sie dann die Kopie zurück mit
+`sudo cp -p /var/backups/skillpilot-claude-endpoint.conf.20261207
+/etc/nginx/skillpilot-claude-endpoint.conf`.
+
 ## 5. Öffentliche Edge-Prüfungen
 
 Führen Sie die öffentlichen Prüfungen von einem autorisierten externen Client aus durch und speichern Sie ausschließlich
@@ -363,7 +402,13 @@ beiden Dossiers wieder offen ist, bis nach der Umschaltung ein vollständiger La
 installiertem SkillPilot Coach 1.2.0 besteht. Der Lauf `2026-12-04T19-22-53.418Z` ist dieser
 Lauf: Er hat an `mcp-claude.skillpilot.com` sechs von sechs Szenarien bestanden, und der Product
 Owner hat ihn am selben Tag angenommen. Das Gate ist in beiden Dossiers wieder erfüllt, und der
-Nachweis gilt wie zuvor für spätere Kandidaten weiter.
+Nachweis gilt wie zuvor für spätere Kandidaten weiter. Am 5. Dezember 2026 hat der Product Owner
+entschieden, dass der Test alle Werkzeuge und beide MCP Apps abdeckt. Der Lauf
+`2026-12-07T05-48-09.310Z` hat das als erster getan. Er lief mit SkillPilot Coach 1.2.2, die
+Produktion lief durchgehend auf dem Build `2a7e49df824d`. Er hat neun von neun Szenarien
+bestanden, alle 15 Connector-Werkzeuge aufgerufen und das Lernzielbild sowie die
+Lernkarten-Komponente genutzt, und kein Testlernender blieb übrig. Der Product Owner hat ihn am
+7. Dezember 2026 angenommen, und der Plugin-Nachweis nennt jetzt diesen Lauf.
 
 Am 5. Dezember 2026 hat der Product Owner entschieden, was außerdem als Nachweis zählt. Die vier
 gemeinsamen Sicherheitsnachweise (24-Stunden-Lernsitzung, Trennung von OAuth und Lernsitzung,
@@ -377,9 +422,9 @@ durch Tests belegt. Der Nachweis für alle Tools und beide MCP Apps im gehostete
 demselben automatisierten Web-Test, der dafür weitere Szenarien erhält (Kartenübung mit Verified
 Recall, eine Prüfung über den Assessment-Direkteinstieg, die Wahl von Bereich und Ziel, den
 Lernplan); der Lauf vom 4. Dezember hat drei Tools und eine App benutzt. Die drei Szenarien gibt es
-seit dem 5. Dezember 2026; sie haben bisher nur in der Vorprüfung ohne Weboberfläche bestanden, ihr
-Lauf über claude.ai steht aus, und ein Lauf ist für diesen Nachweis nur dann ein Beleg, wenn sein
-Bericht `toolCoverage.complete` ausweist. Version 1.2.1 des Plugins
+seit dem 5. Dezember 2026. Ihr erster vollständiger Lauf über claude.ai mit
+`toolCoverage.complete` ist der Lauf `2026-12-07T05-48-09.310Z` (oben). Ein Lauf ist für diesen
+Nachweis nur dann ein Beleg, wenn sein Bericht `toolCoverage.complete` ausweist. Version 1.2.1 des Plugins
 ergänzt das Listing-Icon und die Datenschutz-URL und sonst nichts, sodass der Nachweis dieses
 Laufs für sie weiter gilt.
 

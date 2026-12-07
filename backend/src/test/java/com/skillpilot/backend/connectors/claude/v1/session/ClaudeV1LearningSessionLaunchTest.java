@@ -7,6 +7,7 @@ import static org.junit.jupiter.api.Assertions.assertNotEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1TestFixtures;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1TestProperties;
 import com.skillpilot.backend.connectors.claude.v1.mcp.ClaudeV1CapabilityService;
@@ -40,6 +41,7 @@ class ClaudeV1LearningSessionLaunchTest {
     @Autowired private ClaudeV1CapabilityService capabilities;
     @Autowired private LearnerRepository learners;
     @Autowired private JdbcOperations jdbc;
+    @Autowired private ObjectMapper objectMapper;
 
     @Test
     void firstPartyLaunchCreatesHmacOnlyExactly24HourSessionAndSafePrompt() {
@@ -62,6 +64,28 @@ class ClaudeV1LearningSessionLaunchTest {
         assertEquals(Duration.ofHours(24), Duration.between(persisted.startedAt(), persisted.expiresAt()));
         assertTrue(!persisted.startedAt().isBefore(before));
         assertEquals(launch.expiresAt(), persisted.expiresAt());
+    }
+
+    /**
+     * The permanent skillpilotId never reaches Claude: neither the prompt the learner pastes nor
+     * any other field of the launch response carries it, in both session languages.
+     */
+    @Test
+    void launchResponseAndPromptNeverCarryThePermanentLearnerId() throws Exception {
+        String learnerId = ClaudeV1TestFixtures.createBoundLearner(learners, sessions, 2L).learnerId();
+
+        for (String locale : new String[] {"de", "en"}) {
+            var launch = service.createFirstPartyLaunch(
+                    learnerId,
+                    new ClaudeV1CoachStartRequest(locale, "web-start"));
+
+            assertFalse(launch.prompt().contains(learnerId), locale);
+            assertFalse(launch.webUrl().contains(learnerId), locale);
+            assertFalse(launch.learningSessionId().contains(learnerId), locale);
+            String body = objectMapper.writeValueAsString(launch);
+            assertTrue(body.contains(launch.learningSessionId()), locale);
+            assertFalse(body.contains(learnerId), locale);
+        }
     }
 
     @Test
