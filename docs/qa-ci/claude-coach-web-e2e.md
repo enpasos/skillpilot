@@ -8,6 +8,14 @@ web interface, in which the coach uses the backend on its own. This is that
 test. Both Claude release dossiers carry it as the required gate
 `automated-coach-web-ui-e2e`.
 
+**Status after the evening of 7 December 2026: pull request #421 changed the
+tool descriptions the coach reads, and the Product Owner had the test run
+anew on that build. Run `2026-12-07T22-24-44.457Z` passed all nine scenarios
+with SkillPilot Coach 1.2.2 on production build `4ea5e2ce2b6d`, with
+`toolCoverage.complete`. The record of the gate `automated-coach-web-ui-e2e`
+names this run and waits for his approval; until then the gate is open in
+both dossiers (see the end of this section).**
+
 **Status on 7 December 2026: run `2026-12-07T05-48-09.310Z` passed all nine
 scenarios with SkillPilot Coach 1.2.2, with `toolCoverage.complete`: all 15
 connector tools called and identified, the goal image displayed and a card
@@ -303,6 +311,26 @@ approved the run on 7 December 2026 for the gate
 tools and both MCP Apps is recorded with the same report and waits for his
 approval. The report's SHA-256 is
 `07f74a676d98a1b047e920b5ee2ee0fc05303ee1c0d5f2fca5100cb9a0485c3a`.
+
+The sixth run, `2026-12-07T22-24-44.457Z`, from 22:24 to 23:32 UTC, ran at
+commit `4ea5e2ce2b` with a clean working tree, SkillPilot Coach 1.2.2 and
+production on build `4ea5e2ce2b6d-2026-12-07T22:15:04.200Z` throughout, the
+build with the tool descriptions of pull request #421. The Product Owner had
+it made because that change touches what the coach reads. It ended `passed`
+with nine of nine scenarios and 225 of 225 checks, the same number per
+scenario as the fifth run. Its `toolCoverage` is complete: every one of the
+15 connector tools was called and identified. The goal image was displayed
+eleven times, and one card rating was stored through the card component. No
+call was left undecided, claude.ai refused no call and asked for no
+permission, and no test learner was left. Listed as foreign were claude.ai's
+own calls "Generate a UUID" and "Read memory" and the coach's reading of two
+reference files of the skill. The run took 68 minutes. The report does not
+show which tool list the chats had loaded; they were opened after the
+deployment of 22:15 UTC, and a fresh Claude Code session got all fifteen
+descriptions from claude.ai in the new wording at 23:40 UTC. The run is
+recorded for the gate `automated-coach-web-ui-e2e` and for the hosted
+contract and waits for the Product Owner's approval. The report's SHA-256 is
+`f26790586bfd566d2817fb61e3140f2d8ee9959d97255fc71ca79219de7bc585`.
 
 ## How it works
 

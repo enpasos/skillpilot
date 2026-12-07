@@ -351,7 +351,9 @@ Szenarien bestanden; der Product Owner hat ihn am selben Tag angenommen, und die
 wieder erfüllt. Der Lauf `2026-12-07T05-48-09.310Z` mit dem Kandidaten 1.2.2 hat als erster alle
 Werkzeuge und beide MCP Apps abgedeckt, wie es der Product Owner am 5. Dezember 2026 entschieden
 hat. Er hat neun von neun Szenarien bestanden, der Product Owner hat ihn am 7. Dezember 2026
-angenommen, und der Nachweis nennt jetzt diesen Lauf.
+angenommen, und der Nachweis nannte danach diesen Lauf. Seit jenem Abend nennt der Nachweis den
+Lauf `2026-12-07T22-24-44.457Z` auf dem Produktions-Build mit den gekürzten Tool-Beschreibungen
+(Pull Request #421); er wartet auf seine Annahme.
 
 ## 1.1.13 Veröffentlichung der Assessment-Direkteinstiege
 

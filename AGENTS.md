@@ -1947,6 +1947,21 @@ was submitted, deployed or published.
   3 December 2026 a Claude Code session received about 4,100 of their 31,600
   characters, and Anthropic's documentation does not say what claude.ai
   passes on.
+- A tool description describes the tool (7 December 2026): what it does, when
+  it is used, what it takes and what it returns. It never tells the coach how
+  to behave (what to say or keep private, when to wait, what to offer, which
+  other tool to call next), names no outside source of instructions and holds
+  only printable ASCII. Anthropic's portal makes the submitter acknowledge
+  exactly this, and its review rejects descriptions that do otherwise
+  (`https://claude.com/docs/connectors/building/review-criteria.md`, read on
+  7 December 2026). Rules for the coach stand in the server instructions, the
+  skill or a tool result.
+  `ClaudeV1McpContractTest.toolDescriptionsDescribeTheToolAndCarryNoInstructionOnModelBehaviour`
+  holds every description to it; a change of a description changes the
+  completion contract fingerprint
+  (`ClaudeV1CompletionContractReceiptIntegrationTest.MAIN_CONTRACT_FINGERPRINT`),
+  and after a listing a material change of tool descriptions is notified to
+  Anthropic (Software Directory Policy, 3.H).
 - Open, and the Product Owner's decision: `scripts/deploy.sh` builds in the
   checkout the running server reads. A deployment that changes a runtime
   curriculum file leaves learners without a next goal until the restart
@@ -2222,7 +2237,45 @@ was submitted, deployed or published.
   `PRE_SUBMISSION` until the candidate is frozen for the submission. A
   deployment before the submission means that these seven records are made
   and approved again; until the submission the plugin package and the tool
-  contract of the Claude server stay as they are.
+  contract of the Claude server stay as they are. (13) Late that evening he
+  went through Anthropic's portal for the connector, which has seven steps
+  (server connection, tools, listing, test and launch, data handling,
+  compliance, review). The submission stopped at the fifth of the seven
+  acknowledgements of the compliance step: "Tool descriptions contain no
+  instructions about model behavior, other tools, or external instruction
+  sources, and no hidden or encoded text." Ten tool descriptions told the
+  coach how to behave, and the check of the directory rules made earlier that
+  day had not read them against this sentence. Pull request #421
+  shortened them (rule and contract test in the Claude rules above). Names,
+  titles, schemas, annotations and results are unchanged. The fingerprint of
+  the completion contract changed, so a learning session with a confirmed or
+  pending completion receipt stays paused after the deployment until the
+  learner chooses "Lernen starten" again. He decided that the coach web test
+  is run anew, because the change touches what the coach reads, and that a
+  second CI run of the same code is no reason to wait. He merged #421 and
+  deployed: production runs commit `4ea5e2ce2b6d` (build of 22:15 UTC), which
+  also holds the Q4 cut of Hessian Mathematics (#419). Run
+  `2026-12-07T22-24-44.457Z` on that build passed nine of nine scenarios with
+  all 15 model tools and both MCP Apps and left no learner. At 23:40 UTC a
+  fresh Claude Code session got all fifteen descriptions from claude.ai in
+  the new wording; a session keeps the tool list it loaded at its start, so
+  the report does not show which list the chats of the run had loaded (they
+  were opened after the deployment). The seven records were made again for
+  that commit: CI run 47929736243 ended green at 23:30 UTC, after the
+  deployment; the 112 mapped tests are byte-identical to the bodies read at
+  `87a634291b8e`; between the two commits `backend/src/main` differs only in
+  string literals of the contract adapter. The web gate and the hosted
+  contract were recorded with the new run, so tests, web run and edge checks
+  concern one build. The security logs for `87a634291b8e` had said of the
+  three cases without a session from the first-party start that a backend
+  comparison showed nothing stored; the report holds no such comparison for
+  them (no connector tool, or no writing tool, was called), and the new logs
+  say so. All nine records are `recorded` and wait for his word: open are
+  6 of 14 plugin gates and 11 of 16 connector gates (these nine and the two
+  of the portal). Known and left as it is: every tool carries
+  `destructiveHint: false` (§11), while Anthropic's review criteria ask for
+  `destructiveHint: true` on a tool that modifies data; no acknowledgement of
+  the portal asks for it, and an answer follows a reviewer's objection.
   Formulas in Claude's voice mode can stay unrendered until voice mode is
   switched off and on again; the display is Claude's, he reported it to
   Anthropic from the app, and the FAQ says what helps.
