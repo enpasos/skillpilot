@@ -296,9 +296,16 @@ without a choice, such as the Linear Algebra course. A profile may also name
 `label` and 1 to 10 `goals`. After the setup the test program reads the
 planning scope of each subject and activates one plan per subject through the
 routes the course planning of the web app uses: one learning block over the
-subject's first open goals, from the day before to twenty days after the
+subject's first open goals, from the day before to sixty days after the
 current date in Europe/Berlin. The activation request names no date: the
-backend takes its own current date in Europe/Berlin. The setup fails when a
+backend takes its own current date in Europe/Berlin. The span keeps every
+planned goal out of the current week on every weekday, so a passed goal leaves
+the plan without due work. A goal due in the current week would be started by
+the backend itself after a passed goal, because a new learner has AutoPilot
+on, and `plan-subject-switch` would never need
+`resume_skillpilot_learning_plan`. Until 7 December 2026 the span was twenty
+days, and on a Monday the first goal was due on the Wednesday. A unit test
+holds the span to the backend's rule of due dates for all seven weekdays. The setup fails when a
 subject offers fewer open goals than the profile plans, or when the backend's
 answer does not switch plan following on and name exactly the subjects the
 profile asked for, by their `landscapeId`. When the curriculum changes so
