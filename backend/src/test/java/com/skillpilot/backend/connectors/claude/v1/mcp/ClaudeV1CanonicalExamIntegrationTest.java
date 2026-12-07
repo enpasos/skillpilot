@@ -79,9 +79,9 @@ class ClaudeV1CanonicalExamIntegrationTest {
         assertThat(schema).containsEntry("additionalProperties", false);
         assertThat(tool.description()).contains(
                 "only after a complete learner submission",
-                "Present the task from activeGoal.examData",
+                "The exam task itself is published in activeGoal.examData",
                 "this tool is not needed to start the exam",
-                "never expectedStateVersion, clientRequestId or learner answers");
+                "it accepts no expectedStateVersion, clientRequestId or learner answers");
     }
 
     @Test

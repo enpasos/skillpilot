@@ -210,11 +210,22 @@ class ClaudeV1MasteryContractTest {
                 .findFirst().orElseThrow().tool();
         String description = objectMapper.valueToTree(tool).path("description").asText();
 
+        // The description says what the tool does and takes; how the coach behaves around the
+        // write stands in the server instructions (Anthropic directory rule on tool descriptions).
         assertThat(description).contains(
                 "There is no mastered field",
-                "During coaching and automatic recovery, keep private assessment, tool loading, schema checks and error correction out of spoken and written responses, including Voice",
-                "Never narrate fields, mistakes or retry plans",
-                "Use the loaded schema; follow bounded silent write recovery for returned SkillPilot errors or uncertain invocation");
+                "accepts no model-selected mastery score, learner work or feedback");
+        assertThat(description).doesNotContain(
+                "Never narrate",
+                "keep private assessment",
+                "follow bounded silent write recovery",
+                "may you tell the learner");
+        String instructions = contractAdapter.serverInstructions().replaceAll("\\s+", " ");
+        assertThat(instructions).contains(
+                "corrections private in text and Voice; never narrate them",
+                "bounded silent write-recovery procedure below",
+                "Only after confirmed persistence may you say that the goal is saved",
+                "Never add a mastered field, a model-selected mastery score, learner work or feedback");
     }
 
     @Test

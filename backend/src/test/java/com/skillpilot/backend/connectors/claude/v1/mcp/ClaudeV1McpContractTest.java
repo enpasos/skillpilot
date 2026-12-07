@@ -1133,10 +1133,11 @@ class ClaudeV1McpContractTest {
                 "Do not present a successor task or image until the learner explicitly chooses to continue"));
 
         String renderDescription = tool(ClaudeV1Contract.TOOL_RENDER_GOAL_VISUALIZATION).description();
-        assertTrue(renderDescription.contains("After ordinary or exam mastery feedback, wait for the learner's explicit request to continue"));
+        assertFalse(renderDescription.contains("wait for the learner's explicit request to continue"),
+                "The coaching rule lives in the server instructions, not in the tool description");
         assertTrue(renderDescription.contains("previously unseen goalVisualization.goalId"));
         assertTrue(renderDescription.contains("A repeated pair creates no automatic call"));
-        assertTrue(renderDescription.contains("Never call during feedback, follow-up questions or a pause"));
+        assertTrue(renderDescription.contains("Not for use during feedback, follow-up questions or a pause"));
         assertTrue(renderDescription.contains("only a UI receipt and does not prove host display"));
     }
 
@@ -1269,6 +1270,30 @@ class ClaudeV1McpContractTest {
                 "retry at most once with the current stateVersion and a fresh UUID"));
         assertTrue(normalizedInstructions.contains(
                 "Continue with learning content only after a successful mastery result returns its canonical successor context"));
+    }
+
+    /**
+     * Anthropic's directory asks a submitter to confirm: "Tool descriptions contain no instructions about
+     * model behavior, other tools, or external instruction sources, and no hidden or encoded text." A
+     * description therefore says what its tool does, when it is used and what it takes and returns. How the
+     * coach talks to the learner stands in the server instructions, the tool results and the skill.
+     */
+    @Test
+    void toolDescriptionsDescribeTheToolAndCarryNoInstructionOnModelBehaviour() {
+        Pattern behaviour = Pattern.compile(
+                "\\b(you|your)\\b|silently|narrat|\\bVoice\\b|tell the learner|give feedback|"
+                        + "give the batch|\\boffer\\b|wait for|\\bexplain\\b|continue the learner|"
+                        + "before presenting|keep private|belong in the conversation|then reload|"
+                        + "\\bfollow(?!-up)\\b|\\bignore\\b|system prompt|https?://",
+                Pattern.CASE_INSENSITIVE);
+        for (McpStatelessServerFeatures.SyncToolSpecification specification : contractAdapter.toolSpecifications()) {
+            String description = specification.tool().description();
+            Matcher matcher = behaviour.matcher(description.replace("voice mode", "spoken mode"));
+            assertFalse(matcher.find(), () -> specification.tool().name()
+                    + " tells the model how to behave: \"" + matcher.group() + "\" in: " + description);
+            assertTrue(description.chars().allMatch(character -> character >= 0x20 && character < 0x7f),
+                    () -> specification.tool().name() + " holds a character outside printable ASCII");
+        }
     }
 
     @Test
