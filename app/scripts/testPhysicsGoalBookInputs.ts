@@ -4540,9 +4540,34 @@ const psExpectedPaths = [...q1ExpectedPaths.filter(path => /de-he-(?:gk|lk)(?:-g
   .sort(compareCodePoints)
 assert.equal(psExpectedPaths.length, 5)
 assert.deepEqual(psPlaceReceipt.views.map(row => row.path).sort(compareCodePoints), psExpectedPaths)
+// Replay the course-boundary package KK, case 4 (7 December 2026), before PS. It changes only the `requires` of the
+// star goal 6f896466; the generators then rewrite 15 views (learning places and preparation order) and keep every raw role.
+const kkPlaceReceiptPath = 'curricula/DE/Gymnasium/quality/learning-units/physics-course-boundary-core-2026-12-06/reference-place-successor.actual.json'
+const kkPlaceReceipt = readJson<HessenRelocationReceipt>(kkPlaceReceiptPath)
+assert.equal(kkPlaceReceipt.predecessorPath, psPlaceReceiptPath)
+assert.equal(kkPlaceReceipt.predecessorSha256, sha256(readFileSync(resolve(repoRoot, psPlaceReceiptPath), 'utf8')))
+const kkChangedViewNames = new Set(['de-bw-sekii-lk', 'de-de-gym-sekii-physics-gk', 'de-de-gym-sekii-physics-lk',
+  'de-he-gk-g8', 'de-he-gk-g9', 'de-he-gk', 'de-he-sekii-gk', 'de-he-sekii-lk', 'de-nw-sekii-gk', 'de-st-gk', 'de-st-lk',
+  'de-st-sekii-gk', 'de-st-sekii-lk', 'de-th-sekii-gk', 'de-th-sekii-lk'])
+const kkExpectedPaths = allPhysicsViewPaths.filter(path => kkChangedViewNames.has(path.split('/').at(-1)!.replace(/\.view\.json$/u, '')))
+assert.equal(kkExpectedPaths.length, 15)
+assert.deepEqual(kkPlaceReceipt.views.map(row => row.path).sort(compareCodePoints), kkExpectedPaths)
+const kkPreviousSha = (path: string) => psPlaceReceipt.views.find(item => item.path === path)?.currentSha256
+  ?? pePlaceReceipt.views.find(item => item.path === path)?.currentSha256
+  ?? h2PlaceReceipt.views.find(item => item.path === path)?.currentSha256
+  ?? h1OrPilotSha.get(path)
+const kkPriorRawByPath = new Map<string, string>()
+for (const row of kkPlaceReceipt.views) {
+  const {priorRaw, before, after} = replayHessenRelocation(row, readFileSync(resolve(repoRoot, row.path), 'utf8'),
+    kkPreviousSha(row.path))
+  assert.deepEqual(collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById),
+    collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById), row.path)
+  kkPriorRawByPath.set(row.path, priorRaw)
+}
+const kkPriorOrCurrentRaw = (path: string) => kkPriorRawByPath.get(path) ?? readFileSync(resolve(repoRoot, path), 'utf8')
 const psPriorRawByPath = new Map<string, string>()
 for (const row of psPlaceReceipt.views) {
-  const {priorRaw, before, after} = replayHessenRelocation(row, readFileSync(resolve(repoRoot, row.path), 'utf8'),
+  const {priorRaw, before, after} = replayHessenRelocation(row, kkPriorOrCurrentRaw(row.path),
     row.path === heSekiG9Path ? h1OrPilotSha.get(row.path)
       : pePlaceReceipt.views.find(item => item.path === row.path)?.currentSha256)
   assert.deepEqual(collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById),
@@ -4552,7 +4577,7 @@ for (const row of psPlaceReceipt.views) {
 assert(!pePlaceReceipt.views.some(row => row.path === heSekiG9Path))
 const pePriorRawByPath = new Map<string, string>()
 for (const row of pePlaceReceipt.views) {
-  const {priorRaw, before, after} = replayHessenRelocation(row, psPriorRawByPath.get(row.path) ?? readFileSync(resolve(repoRoot, row.path), 'utf8'),
+  const {priorRaw, before, after} = replayHessenRelocation(row, psPriorRawByPath.get(row.path) ?? kkPriorOrCurrentRaw(row.path),
     q4PlaceReceipt.views.find(item => item.path === row.path)?.currentSha256)
   assert.deepEqual(collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById),
     collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById), row.path)
@@ -4615,7 +4640,7 @@ const h2PriorRawByPath = new Map<string, string>()
 let h2MarkedCount = 0
 let h2UnmarkedCount = 0
 for (const row of h2PlaceReceipt.views) {
-  const raw = q1PriorRawByPath.get(row.path) ?? readFileSync(resolve(repoRoot, row.path), 'utf8')
+  const raw = q1PriorRawByPath.get(row.path) ?? kkPriorOrCurrentRaw(row.path)
   assert.equal(sha256(raw), row.currentSha256)
   assert.equal(row.previousSha256, h1OrPilotSha.get(row.path))
   const lines = raw.match(/[^\n]*\n|[^\n]+$/gu) ?? []
@@ -4650,7 +4675,7 @@ for (const row of h2PlaceReceipt.views) {
 assert.equal(h2MarkedCount, 70)
 assert.equal(h2UnmarkedCount, 90)
 for (const row of h1RoleReceipt.views) {
-  assert.equal(sha256(h2PriorRawByPath.get(row.path) ?? readFileSync(resolve(repoRoot, row.path), 'utf8')), row.currentSha256)
+  assert.equal(sha256(h2PriorRawByPath.get(row.path) ?? kkPriorOrCurrentRaw(row.path)), row.currentSha256)
 }
 type W1AtlasViewRow = (typeof w1VectorAtlas.views)[number]
 // Per frozen view: target and support sets on the goals of the index; each

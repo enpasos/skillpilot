@@ -29,6 +29,13 @@ PS_PLACEMENTS = authoring.ROOT / "curricula/DE/Gymnasium/quality/learning-units/
 # Package PS changes the two Hessian cross-stage views of each duration and the lower-stage G9 view.
 PS_VIEWS = {f"curricula/DE/Gymnasium/composition-views/physik/de-he-{name}.view.json" for name in ("gk", "lk", "gk-g9", "lk-g9", "seki-g9")}
 HE_SEKI_G9 = "curricula/DE/Gymnasium/composition-views/physik/de-he-seki-g9.view.json"
+# Package KK, case 4 (7 December 2026): the star goal 6f896466 requires qualitative fusion and the solar system instead
+# of the Leistungskurs HR diagram. Both generators rewrite 15 views: places and orders only, every raw atom stays.
+KK_PLACEMENTS = authoring.ROOT / "curricula/DE/Gymnasium/quality/learning-units/physics-course-boundary-core-2026-12-06/reference-place-successor.actual.json"
+KK_VIEWS = {f"curricula/DE/Gymnasium/composition-views/physik/{name}.view.json" for name in (
+    "de-bw-sekii-lk", "de-de-gym-sekii-physics-gk", "de-de-gym-sekii-physics-lk", "de-he-gk-g8", "de-he-gk-g9",
+    "de-he-gk", "de-he-sekii-gk", "de-he-sekii-lk", "de-nw-sekii-gk", "de-st-gk", "de-st-lk", "de-st-sekii-gk",
+    "de-st-sekii-lk", "de-th-sekii-gk", "de-th-sekii-lk")}
 Q3_PLACEMENTS = authoring.ROOT / "curricula/DE/Gymnasium/quality/learning-units/physics-he-q3-child-structures-2026-12-04/reference-place-successor.actual.json"
 Q2_PLACEMENTS = authoring.ROOT / "curricula/DE/Gymnasium/quality/learning-units/physics-he-q2-child-structures-2026-12-04/reference-place-successor.actual.json"
 V1_VECTOR_GOALS = {
@@ -114,10 +121,21 @@ def replay_hessen_relocation(receipt_path, predecessor_path, current_bytes, expe
 
 
 @functools.cache
+def kk_prior_view_bytes():
+    # A view PS did not change is pinned by the latest older record that did: PE for the Hessian views, H2 or H1,
+    # and else the Hessian pilot P1, which bound the bytes of all 90 views.
+    pins = {row["path"]: row["currentSourceSha256"] for row in json.loads(HE_P1_PLACEMENTS.read_text())["views"]}
+    for record in (H1_PLACEMENTS, H2_PLACEMENTS, Q1_PLACEMENTS, Q2_PLACEMENTS, Q3_PLACEMENTS, Q4_PLACEMENTS, PE_PLACEMENTS):
+        pins.update({row["path"]: row["currentSha256"] for row in json.loads(record.read_text())["views"]})
+    return replay_hessen_relocation(KK_PLACEMENTS, PS_PLACEMENTS, {}, KK_VIEWS,
+                                    {path: pins[path] for path in KK_VIEWS - PS_VIEWS})
+
+
+@functools.cache
 def ps_prior_view_bytes():
     # The lower-stage G9 view was last changed before the Hessian pilot P1 bound its bytes.
     pilot = {row["path"]: row["currentSourceSha256"] for row in json.loads(HE_P1_PLACEMENTS.read_text())["views"]}
-    return replay_hessen_relocation(PS_PLACEMENTS, PE_PLACEMENTS, {}, PS_VIEWS, {HE_SEKI_G9: pilot[HE_SEKI_G9]})
+    return replay_hessen_relocation(PS_PLACEMENTS, PE_PLACEMENTS, kk_prior_view_bytes(), PS_VIEWS, {HE_SEKI_G9: pilot[HE_SEKI_G9]})
 
 
 @functools.cache
@@ -713,7 +731,8 @@ class PhysicsStageAuthoring(unittest.TestCase):
     def test_h2_exact_math_preparation_place_successor(self):
         # 84 views replayed by H2 and the lower-stage G9 view passed through from PS with the bytes P1 bound.
         self.assertEqual(len(h2_prior_view_bytes()), 85)
-        self.assertEqual(set(ps_prior_view_bytes()), PS_VIEWS)
+        self.assertEqual(len(kk_prior_view_bytes()), 15)
+        self.assertEqual(set(ps_prior_view_bytes()), set(kk_prior_view_bytes()) | PS_VIEWS)
         pilot = {row["path"]: row["currentSourceSha256"] for row in json.loads(HE_P1_PLACEMENTS.read_text())["views"]}
         self.assertEqual(hashlib.sha256(h2_prior_view_bytes()[HE_SEKI_G9]).hexdigest(), pilot[HE_SEKI_G9])
 
