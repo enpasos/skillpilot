@@ -716,16 +716,24 @@ as long as its node IDs stay. A subject plan can be removed on its own
 (`LearnerLearningPlanService.removePlan`, `DELETE …/learning-plans/by-landscape`);
 nothing else changes for the learner, and removing always works, also for an
 outdated plan or one with a unit assignment. Since 7 December 2026 (Product
-Owner) a stored plan also reads without a captured goal that the catalog still
-holds but that has left the learner's current learning scope of the plan's
-subject, whatever the cause (catalog correction, course rule, the learner's own
-change of course or extensions; a change of Land or stage still outdates it),
-and without a block whose goals all left and whose section no longer resolves;
-an unknown goal still outdates the plan, and nothing stored is rewritten. The
-order of a stored plan is checked when it is saved, not when it is read: an
-edit is repaired where the server can and refused only for a conflict the
-stored plan did not already have, a backup import stores the plan as held, and
-only due dates that cannot be computed outdate a plan. See `AGENTS.md` §2.4. Pass marks must be achievable for a learner who has understood
+Owner, with the corrections of the review that day) a stored plan also reads
+without a captured goal that has left the learner's current learning scope of
+the plan's subject but lies within the widest scope of the learner's Land and
+stage (both courses, every extension; `goalsOutsideLearningScope`), whatever
+the cause (course rule, the learner's own change of course or extensions). A
+goal outside that widest scope still outdates the plan: a change of Land or
+stage, and also a catalog correction that takes a goal out of every course of
+the Land and stage. A block is not read only when none of its goals is left
+and none of its foci still resolves; an unknown goal still outdates the plan,
+and nothing stored is rewritten. Every path reads a stored plan alike
+(`LearnerLearningPlanService.runtimePlanBlocks`: current section foci, then
+the goals read away). The order of a stored plan is checked when it is saved,
+not when it is read, in two readings (as it is, and with every paused block
+active): an edit is repaired where the server can and refused only for a
+conflict the stored plan has in neither reading. A backup import stores the
+plan as held, also a plan of which every goal is read away (under the
+learner's curriculum, not as an outdated restore). As far as the order is
+concerned, only due dates that cannot be computed outdate a plan. See `AGENTS.md` §2.4. Pass marks must be achievable for a learner who has understood
 everything and makes occasional small formal errors: a new or revised graded
 assessment has a pass mark of at most 85 percent of its points
 (`scripts/check_exam_pass_marks.py`), and indispensable performances are

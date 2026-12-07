@@ -3000,36 +3000,64 @@ neither fails nor outdates it, and a change of course brings the entries back
 without a migration. See the decision at the top.
 
 **Goals that left the learner's scope, and the order of a stored plan,
-Product Owner decision of 7 December 2026.** A stored plan reads without every
-atomic goal it captured that the catalog still holds but that no longer lies
-in the learner's current learning scope of the plan's subject
+Product Owner decision of 7 December 2026, with the corrections of the review
+of the same day.** A stored plan reads without every atomic goal it captured
+that lies outside the learner's current learning scope of the plan's subject
+but inside the widest learning scope of the learner's Land and stage
 (`LearnerService.goalsOutsideLearningScope`, part of `retiredGoalIds`),
-whatever the cause: a catalog correction, the course rule of tasks or the
-learner's own change of course or extensions. A smaller scope reads goals away
-instead of outdating the plan; a change of Land or stage still outdates it.
-The plan stays valid while the rest carries, and a plan of which nothing is
-left is outdated as before. A block all of whose goals are read away and none
-of whose sections still resolves for the learner
-(`LearnerService.learningPlanFocusResolves`) is not read; a block whose
-section still resolves keeps it. A goal the catalog does not know still
-outdates the plan, the plan of a deselected subject stays history, and a new
-or edited plan cannot select such a goal. The stored blocks, receipts, results
-and fingerprints are not rewritten, and a backup import stores the plan as the
-backup held it, so a goal that comes back into the scope is read again.
+whatever the cause: the course rule of tasks or the learner's own change of
+course or extensions. The widest scope is read from the same projection with
+a copy of the Personal Curriculum in which every subject with a stored course
+takes both courses (`GK+LK`) and every subject whose view offers extensions
+takes all of them (`extensionSelection: "maximum"`); Land, stage and duration
+stay as stored (`widestLearningScopeConfig`). A subject of the upper stage
+without a stored course reads its catalog of the Land and stage, which already
+holds every course and offers no extensions, so it is its own widest scope
+and nothing is read away for it. A goal outside the widest scope is not read
+away: a change of Land or stage outdates a plan that holds a goal of the
+former Land or stage, as before. Limit: a catalog correction that takes a
+goal out of every course of the Land and stage outdates the plan as before
+too. The plan stays valid while the rest carries, and a plan of which nothing
+is left is outdated. A block is not read only when none of its goals is left
+and none of its foci still names something, either because no focus is left
+or because none of the remaining sections resolves for the learner
+(`LearnerService.learningPlanFocusResolves`); a block whose section still
+resolves keeps it, and a block with goals left keeps them. A goal the catalog
+does not know still outdates the plan, the plan of a deselected subject stays
+history, and a new or edited plan cannot select such a goal. Every path reads
+a stored plan alike (`LearnerLearningPlanService.runtimePlanBlocks`): plan
+view, continuation, handoff, activation, exam scope, compatibility, order
+check, fingerprint, progress and backup import first read a section of a view
+the learner no longer has as the same section of the current view
+(`withCurrentSectionFoci`) and then read the goals away; the export and the
+stored blocks, receipts, results and fingerprints are not rewritten. An edit
+checks the goals a block captured against the plan as it reads, so a plan
+that reads valid saves unchanged. A backup import stores the plan as the
+backup held it, so a goal that comes back into the scope is read again; a
+plan that is not evaluable only because all its goals are read away is kept
+as held under the learner's curriculum, not marked as an outdated restore,
+and reads again once its goals are back.
 The order of a stored plan is checked when it is saved, not when it is read: a
 plan whose order a later prerequisite of the catalog contradicts stays valid
 (`LearnerService.isLearningPlanCompatible` asks only that its due dates can be
 computed), and every path that offers one of its goals still asks the
 learner's frontier, so the prerequisite comes first. An edit is repaired where
-the server can, as before (a goal moves only within its block); where it
-cannot, a conflict the stored plan already has in today's reading, its paused
-blocks read as active, refuses nothing and only a new one is refused
-(`LearnerService.storedLearningPlanOrderConflicts`,
-`LearningPlanPrerequisiteScheduleConflictException`); the plan's fingerprint
-follows the same rule. A backup import stores the plan as the backup held it,
-neither repaired nor outdated for its order. Only a schedule whose due dates
-cannot be computed still outdates a plan, when it is read and when it is
-restored.
+the server can, as before (a goal moves only within its block, in a paused
+block as in an active one). The order is read twice
+(`learningPlanOrderConflictsInBothReadings`): as the plan is, and with every
+paused block active, because a pause changes the due dates of the other
+blocks. A conflict the stored plan has in either reading, read as the plan
+view shows it (the section assessment policy of E.1 included), refuses
+nothing; a conflict of the edited plan that the stored plan has in neither
+reading is refused (`LearnerService.storedLearningPlanOrderConflicts`,
+`LearningPlanPrerequisiteScheduleConflictException`), and a new plan keeps
+none. So a pause can neither hide nor carry in a new conflict. The plan's
+fingerprint follows the same rule. A backup import stores the plan as the
+backup held it, neither repaired nor outdated for its order. As far as the
+order is concerned, only a schedule whose due dates cannot be computed
+outdates a plan, when it is read and when it is restored; the other reasons
+above still do. A failure of the server stays one: the fingerprint and the
+progress pass a 5xx on and never read it as a changed curriculum.
 
 **Existing plans after a regrouping, 25 November 2026.** The same decision
 covers goals that a regrouping of the curriculum moves to another section (the
@@ -3217,7 +3245,11 @@ plan of a landscape the catalog no longer has stays in storage and in later
 backups; the plan list does not show it, because no plan can be saved for
 that landscape. The boundary of failures: a client error while the plan is
 read against the curriculum (subject, goals, sections, exam topics, due dates
-that cannot be computed) is an outdated reference. A server error is passed on
+that cannot be computed) is an outdated reference. A plan that cannot be
+evaluated only because all its goals have left the learner's scope within the
+widest scope of the Land and stage is none: it is kept as held under the
+learner's curriculum and reads again once its goals are back (7 December
+2026). A server error is passed on
 and refuses the backup. Kept as outdated as well, because the results come first, are a plan
 that was read and then fails with a client error, and a plan that fails with
 an `IllegalStateException` or `IllegalArgumentException`; the backend logs
