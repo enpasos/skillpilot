@@ -381,7 +381,10 @@ and carried over to 1.1.16. The cutover opened it again (Product Owner,
 4 December 2026), because it ran at the earlier address with the plugin's
 earlier name. Run `2026-12-04T19-22-53.418Z` passed six of six scenarios
 after the cutover with 1.2.0 installed; the Product Owner approved it the
-same day, and that gate passes again.
+same day, and that gate passes again. Run `2026-12-07T05-48-09.310Z`, made
+with the candidate 1.2.2, was the first to cover all tools and both MCP Apps,
+as the Product Owner decided on 5 December 2026. It passed nine of nine
+scenarios, he approved it on 7 December 2026, and the record now names it.
 
 ## 1.1.16 written-test exams and the learner's language
 

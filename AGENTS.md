@@ -1890,7 +1890,13 @@ was submitted, deployed or published.
   evidence for this record only when its report states
   `toolCoverage.complete`: every one of the 15 model tools called and
   identified, and a card rating stored while the cards were rated in the
-  card component (`docs/qa-ci/claude-coach-web-e2e.md`).
+  card component (`docs/qa-ci/claude-coach-web-e2e.md`). Run
+  `2026-12-07T05-48-09.310Z` with 1.2.2 is the first such run: nine of nine
+  scenarios, `toolCoverage.complete`, production on build `2a7e49df824d`
+  throughout. On 7 December 2026 he approved it for the web gate, and its
+  record names this run. The record of the hosted contract
+  (`remote-mcp-contract-final-plugin-candidate`) is `recorded` with the same
+  run and waits for his word.
 - **Submission decisions (5 December 2026).** The Product Owner decided
   further: (1) The full legal name "enpasos - Enterprise Patterns & Solutions
   GmbH" appears only where formally required: the privacy page (controller),
@@ -5008,7 +5014,7 @@ When an LLM/agent works on this repo, it should:
 * **Leave production and the run's files alone while the coach web test runs** (rule since 28 November 2026):
   * `node scripts/claude_coach_web_e2e.mjs run` judges the coach through claude.ai against production. A run is valid only while one build answers throughout. Deployments spoiled two complete runs: `2026-11-27T16-06-51.819Z`, and `2026-11-28T03-52-18.153Z`, which began four minutes after the merge of #242.
   * The agent that starts a run tells the person, and says "deploy ok" when the run has ended. Until then no agent deploys, asks for a deployment or switches the branch of the checkout the run uses. No agent changes the files the run binds either: `scripts/claude_coach_web_e2e.mjs`, `scripts/claude_plugin_e2e.mjs`, `scripts/claude_plugin_e2e_assertions.mjs`, `scripts/config/claude-coach-web-e2e.json`, `ai/claude/plugin-e2e/` and the plugin package. A run in progress shows in the process list: `ps -eo args | grep '[c]laude_coach_web_e2e.mjs run'`.
-  * A new plugin candidate needs no new complete run (Product Owner, 28 November 2026). The record `automated-coach-web-ui-e2e-final-candidate` names run `2026-11-28T04-13-07.053Z` and the candidate it ran with, and it carries over to later candidates by itself; do not rebind it. Further runs are regression checks and block no candidate. Exception (Product Owner, 4 December 2026): the cutover candidate 1.2.0 changed endpoint and plugin name, so the gate was open again in both dossiers until a complete run passed after the cutover. That run is `2026-12-04T19-22-53.418Z`, approved the same day; the record names it and the cutover candidate and carries over in the same way.
+  * A new plugin candidate needs no new complete run (Product Owner, 28 November 2026). The record `automated-coach-web-ui-e2e-final-candidate` names run `2026-11-28T04-13-07.053Z` and the candidate it ran with, and it carries over to later candidates by itself; do not rebind it. Further runs are regression checks and block no candidate. Exception (Product Owner, 4 December 2026): the cutover candidate 1.2.0 changed endpoint and plugin name, so the gate was open again in both dossiers until a complete run passed after the cutover. That run is `2026-12-04T19-22-53.418Z`, approved the same day; the record names it and the cutover candidate and carries over in the same way. Since 7 December 2026 the record names run `2026-12-07T05-48-09.310Z` and the candidate 1.2.2. It was the first complete run over all tools and both MCP Apps, as the Product Owner decided on 5 December 2026, and he approved it that day.
 
 * **Use the two CI tiers** (Product Owner decision of 11 November 2026):
   * Remote CI is the final quality control, not a step after every intermediate change.

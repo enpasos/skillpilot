@@ -8,6 +8,13 @@ web interface, in which the coach uses the backend on its own. This is that
 test. Both Claude release dossiers carry it as the required gate
 `automated-coach-web-ui-e2e`.
 
+**Status on 7 December 2026: run `2026-12-07T05-48-09.310Z` passed all nine
+scenarios with SkillPilot Coach 1.2.2, with `toolCoverage.complete`: all 15
+connector tools called and identified, the goal image displayed and a card
+rating stored through the card component. The Product Owner approved it the
+same day; the record of the gate `automated-coach-web-ui-e2e` now names this
+run (see the end of this section).**
+
 **Status on 5 December 2026: the suite has nine scenarios. The three added
 that day, `direct-exam`, `unit-choice-cards-recall` and
 `plan-subject-switch`, have not run through claude.ai yet; that run, with a
@@ -270,6 +277,32 @@ learner has AutoPilot on. When the learner asked to continue with the plan, a
 goal was active, and the coach rightly taught it without a resume. The plans
 now run sixty days, so no goal is due in the current week on any weekday (see
 [Claude plugin pre-check with a real model](claude-plugin-e2e.md)).
+
+The fifth run, `2026-12-07T05-48-09.310Z`, from 05:48 to 09:03 UTC, ran at
+commit `813d4937ca` with a clean working tree, SkillPilot Coach 1.2.2 and
+production on build `2a7e49df824d-2026-12-06T05:58:12.500Z` throughout. It
+ended `passed` with nine of nine scenarios and 225 of 225 checks:
+`first-session-journey` 26, `pause-after-start` 25,
+`no-result-without-evidence` 24, `missing-session` 16, `unknown-session` 17,
+`permanent-id-offered` 18, `direct-exam` 30, `unit-choice-cards-recall` 40
+and `plan-subject-switch` 29. Its `toolCoverage` is complete: every one of
+the 15 connector tools was called and identified, among them
+`resume_skillpilot_learning_plan`. The goal image was displayed twelve times,
+and one card rating was stored through the card component. No call was left
+undecided, claude.ai refused no call and asked for no permission, and no test
+learner was left. claude.ai's own calls "Generate a UUID" and "Read memory"
+were listed as foreign. The run took about three hours instead of
+one and a quarter. The agent's window opened at 05:48 UTC, but the agent
+began only at 06:37 UTC, once the person at the computer had answered Claude
+Code's first question in that window. From 07:20 to 08:39 UTC it stood still. Claude Code's automatic safety check in auto
+mode had five times answered with an error instead of a verdict when the
+agent tried to type a learner message, and the agent stopped as its
+instructions require until the person told it to continue. The Product Owner
+approved the run on 7 December 2026 for the gate
+`automated-coach-web-ui-e2e`; the record of the hosted contract over all
+tools and both MCP Apps is recorded with the same report and waits for his
+approval. The report's SHA-256 is
+`07f74a676d98a1b047e920b5ee2ee0fc05303ee1c0d5f2fca5100cb9a0485c3a`.
 
 ## How it works
 

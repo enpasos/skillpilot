@@ -345,7 +345,10 @@ automatisierte Coach-Test über die Weboberfläche von Claude hat mit 1.1.15 bes
 an der früheren Adresse und mit dem früheren Namen des Plugins lief. Der Lauf
 `2026-12-04T19-22-53.418Z` hat nach der Umschaltung mit installiertem 1.2.0 sechs von sechs
 Szenarien bestanden; der Product Owner hat ihn am selben Tag angenommen, und dieses Gate ist
-wieder erfüllt.
+wieder erfüllt. Der Lauf `2026-12-07T05-48-09.310Z` mit dem Kandidaten 1.2.2 hat als erster alle
+Werkzeuge und beide MCP Apps abgedeckt, wie es der Product Owner am 5. Dezember 2026 entschieden
+hat. Er hat neun von neun Szenarien bestanden, der Product Owner hat ihn am 7. Dezember 2026
+angenommen, und der Nachweis nennt jetzt diesen Lauf.
 
 ## 1.1.13 Veröffentlichung der Assessment-Direkteinstiege
 

@@ -1019,7 +1019,9 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   gate `automated-coach-web-ui-e2e`, open again in both dossiers after the
   cutover, passes again with run `2026-12-04T19-22-53.418Z` (six of six,
   approved by the Product Owner on 4 December 2026); no record made with a
-  plugin of another name passes it. The cutover is done: deployed and observed on production
+  plugin of another name passes it. Since 7 December 2026 its record names
+  run `2026-12-07T05-48-09.310Z` (nine of nine with 1.2.2, all 15 tools and
+  both MCP Apps, approved by the Product Owner that day). The cutover is done: deployed and observed on production
   on 4 December 2026 (`cutoverState: "done"` with `cutoverObserved`). The
   Cockpit offers the plugin file as the one installation route until the
   Product Owner decides on the Marketplace guide for 1.2.0. Version 1.2.1
