@@ -117,7 +117,9 @@ Der Curriculum-Status wurde im selben schlanken Arbeitsbaum zweimal erzeugt, fü
 
 Physik bleibt M7. Keine Reifestufe, keine Regel und kein Bereich ändert sich.
 
-Die eingecheckte Statusdatei unter `docs/qa-ci/status/` ist nicht neu erzeugt. Im schlanken Baum fehlen Bilder und Belege, deshalb weicht schon der dort erzeugte Ausgangsstand in 126 Zeilen von der eingecheckten Datei ab.
+Die eingecheckten Statusdateien unter `docs/qa-ci/status/` sind nicht im schlanken Baum neu erzeugt, denn dort fehlen Bilder und Belege. Schon der dort erzeugte Ausgangsstand weicht in 126 Zeilen von der eingecheckten Datei ab.
+
+Übertragen ist deshalb nur der Unterschied zwischen den beiden Läufen im schlanken Baum, als Dreiwegeübertragung mit `git merge-file`. Beim Ausgangslauf waren die Bytes des Ausgangsstands eingebunden und die drei neuen Belegordner verborgen. Der Zeitstempel ist wie im Paket MA vor der Übertragung angeglichen. Übertragen sind die vier Zahlen von CQR-001 und der Zeitstempel in allen drei Dateien. Es gab keinen Konflikt. Die Prüfung im vollständigen Baum (CI, „Verify committed curriculum quality status“) steht noch aus.
 
 ## Zurückgestellt: Fälle 6 bis 8
 
