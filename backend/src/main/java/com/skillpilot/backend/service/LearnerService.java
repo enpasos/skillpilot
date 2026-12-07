@@ -267,9 +267,14 @@ public class LearnerService {
     }
 
     private String completionScopeDigest(Learner learner) {
+        return completionScopeDigest(learner, learner.getPersonalCurriculum());
+    }
+
+    /** The digest of the learner's curriculum with the given stored text of the Personal Curriculum. */
+    private static String completionScopeDigest(Learner learner, String personalCurriculum) {
         try {
             byte[] input = (String.valueOf(learner.getSelectedCurriculum()) + "\n"
-                    + String.valueOf(learner.getPersonalCurriculum())).getBytes(java.nio.charset.StandardCharsets.UTF_8);
+                    + String.valueOf(personalCurriculum)).getBytes(java.nio.charset.StandardCharsets.UTF_8);
             return java.util.HexFormat.of().formatHex(java.security.MessageDigest.getInstance("SHA-256").digest(input));
         } catch (java.security.NoSuchAlgorithmException e) { throw new IllegalStateException(e); }
     }
@@ -8185,10 +8190,27 @@ public class LearnerService {
      * while unknown IDs and goals visible solely as {@code prerequisiteOnly}
      * are removed. An unresolved plan cannot retain an active goal. Mastery and
      * skill graph data are not modified.</p>
+     *
+     * <p>The caller stores {@code projectedConfig} as the learner's Personal
+     * Curriculum afterwards, as every personalization write does.</p>
      */
     private void revalidatePlannedGoalsForProjectedScope(
             Learner learner,
             Map<String, Object> projectedConfig) {
+        revalidatePlannedGoalsForProjectedScope(learner, projectedConfig, null);
+    }
+
+    /**
+     * Revalidates against {@code projectedConfig} while the learner keeps
+     * {@code storedPersonalCurriculum} as the stored text of the Personal
+     * Curriculum, as a backup import does; {@code null} means that the caller
+     * stores {@code projectedConfig} as written here. A parked unit entry is
+     * judged against that stored text, as the next read judges it (issue #372).
+     */
+    private void revalidatePlannedGoalsForProjectedScope(
+            Learner learner,
+            Map<String, Object> projectedConfig,
+            String storedPersonalCurriculum) {
         if (learner == null
                 || learner.getSkillpilotId() == null
                 || learner.getSkillpilotId().isBlank()) {
@@ -8255,10 +8277,10 @@ public class LearnerService {
             }
         }
 
-        // A parked unit entry is bound to the digest of the Personal Curriculum: a backup restored into the same learner
-        // keeps it, a changed personalization ends it, as the next read of the learner state would (issue #372).
-        PendingUnitEntry parkedEntry = parsePersonalCurriculumConfig(learner.getPersonalCurriculum())
-                .equals(parsedProjectedConfig) ? pendingUnitEntry(learner) : null;
+        // A parked unit entry is bound to the digest of the stored text of the Personal Curriculum: it counts here as
+        // the next read of the learner state will judge it, after the caller's mutation (issue #372).
+        PendingUnitEntry parkedEntry = pendingUnitEntry(learner,
+                storedPersonalCurriculum == null ? projectedConfigJson : storedPersonalCurriculum);
         String invalidationReason = resolveActiveGoalInvalidationReason(
                 learner,
                 projection,
@@ -9606,11 +9628,19 @@ public class LearnerService {
     }
 
     private PendingUnitEntry pendingUnitEntry(Learner learner) {
+        return pendingUnitEntry(learner, learner.getPersonalCurriculum());
+    }
+
+    /**
+     * The parked unit entry as a read finds it when the learner holds the given stored text of the Personal
+     * Curriculum; {@code null} when the entry is absent or no longer valid.
+     */
+    private PendingUnitEntry pendingUnitEntry(Learner learner, String personalCurriculum) {
         if (learner.getPendingUnitEntry() == null) return null;
         try {
             PendingUnitEntry pending = objectMapper.readValue(learner.getPendingUnitEntry(), PendingUnitEntry.class);
             // A parked entry can name a unit focus by its computed ID (27 November to 1 December 2026).
-            return Objects.equals(pending.curriculumDigest(), completionScopeDigest(learner))
+            return Objects.equals(pending.curriculumDigest(), completionScopeDigest(learner, personalCurriculum))
                     && Objects.equals(translatedUnitIds(pending.focusIds()), translatedUnitIds(getStoredPlannedGoals(learner.getSkillpilotId())))
                     && Objects.equals(pending.completionWorkflow(), learner.getCompletionWorkflow()) ? pending : null;
         } catch (Exception invalid) { return null; }
@@ -17101,9 +17131,11 @@ public class LearnerService {
             }
         }
 
+        // The import keeps the restored Personal Curriculum as stored; the parked unit entry is judged against it.
         revalidatePlannedGoalsForProjectedScope(
                 learner,
-                mutablePersonalCurriculumPayload(learner.getPersonalCurriculum()));
+                mutablePersonalCurriculumPayload(learner.getPersonalCurriculum()),
+                learner.getPersonalCurriculum());
         if (learner.getActiveGoalId() == null || learner.getActiveGoalId().isBlank()) {
             learner.setLearningState(LearningState.FRONTIER);
         }

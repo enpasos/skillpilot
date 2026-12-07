@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.skillpilot.backend.api.LearnerLearningPlanApi;
 import com.skillpilot.backend.api.MasteryUpdateRequest;
+import com.skillpilot.backend.api.PersonalizationPlan;
 import com.skillpilot.backend.domain.Learner;
 import com.skillpilot.backend.domain.Mastery;
 import com.skillpilot.backend.domain.PlannedGoal;
@@ -23,6 +24,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.UUID;
+import java.util.function.Consumer;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.EnumSource;
@@ -36,9 +38,12 @@ import org.springframework.test.util.ReflectionTestUtils;
  * Issue #372: the plan continuation starts the opening of a planned goal's unit first and parks the return to that
  * goal; stored are the opening as the active goal and the goal as the focus. A backup restored into the same learner
  * keeps this unit entry running, with its focus and its parked return, as the read of the learner state keeps it. A
- * focus choice and a changed personalization end the parked return, and with it an opening outside the new focus, as
- * before. Measured as in the issue: Hessian English of the upper stage (a catalog without a view), AutoPilot off, the
- * task {@link #TASK} of the plan open and the subject's opening {@link #OPENING} not passed.
+ * focus choice ends the parked return, and with it the opening outside the new focus, as before. The parked return is
+ * bound to the digest of the stored text of the Personal Curriculum, so a personalization write keeps it exactly when
+ * the text it stores is unchanged, as the next read judges it. Measured as in the issue: Hessian English of the upper
+ * stage (a catalog without a view), AutoPilot off, the task {@link #TASK} of the plan open and the subject's opening
+ * {@link #OPENING} not passed. The subject holds a saved scope choice, so that a Cockpit write of the Personal
+ * Curriculum keeps the personalization complete ({@code SubjectExtensionScope}).
  */
 @SpringBootTest(properties = {
         "spring.datasource.url=jdbc:h2:mem:plan-unit-entry-restore;DB_CLOSE_DELAY=-1;NON_KEYWORDS=VALUE;LOCK_TIMEOUT=30000",
@@ -60,6 +65,17 @@ class PlanUnitEntryRestoreIntegrationTest {
 
     /** The two plan blocks of the issue whose goal the continuation starts under the goal's own focus. */
     enum Block { WITHOUT_SECTION, TWO_SECTIONS }
+
+    /** A new focus without the return, and the same focus as before. */
+    enum Focus {
+        OTHER_UNIT(GROWING_UP), SAME_TASK(TASK);
+
+        final String goalId;
+
+        Focus(String goalId) {
+            this.goalId = goalId;
+        }
+    }
 
     @Autowired LearnerService learnerService;
     @Autowired LearnerLearningPlanService learningPlans;
@@ -85,71 +101,92 @@ class PlanUnitEntryRestoreIntegrationTest {
 
         assertUnitEntryRuns();
         assertThat(learners.findById(learnerId).orElseThrow().getPendingUnitEntry()).isEqualTo(parked);
-        // The read of the learner state agrees and writes nothing.
-        long revision = learners.findById(learnerId).orElseThrow().getCoachStateRevision();
-        assertThat(learnerService.getLearnerState(learnerId).activeGoal().id()).isEqualTo(OPENING);
-        assertThat(learners.findById(learnerId).orElseThrow().getCoachStateRevision()).isEqualTo(revision);
+        assertReadAgrees(OPENING);
         assertUnitEntryRuns();
-
-        // The parked return still works: the confirmed opening leads to the task.
-        learnerService.setMastery(learnerId, new MasteryUpdateRequest(Map.of(OPENING, 1.0), OPENING));
-        assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(TASK);
-        assertThat(focusIds()).containsExactly(TASK);
+        assertParkedReturnLeadsToTheTask();
     }
 
     /**
-     * Counter-test (caller: focus write). A focus choice ends the parked return, as it did before the fix: a new focus
-     * that does not hold the return ends the opening outside it.
+     * Counter-test (caller: focus write). A focus choice ends the parked return, as it did before the fix, and with it
+     * the opening outside the new focus: a focus without the return, and also the same focus on the task again.
      */
-    @Test
-    void aFocusChangeThatLeavesOutTheReturnEndsTheUnitEntryAsBefore() throws Exception {
+    @ParameterizedTest(name = "{0}")
+    @EnumSource(Focus.class)
+    void aFocusChoiceEndsTheUnitEntryAsBefore(Focus focus) throws Exception {
         startUnitEntry(Block.WITHOUT_SECTION);
 
-        learnerService.setPlannedGoals(learnerId, Set.of(GROWING_UP));
+        learnerService.setPlannedGoals(learnerId, Set.of(focus.goalId));
 
         Learner learner = learners.findById(learnerId).orElseThrow();
         assertThat(learner.getActiveGoalId()).isNull();
         assertThat(learner.getPendingUnitEntry()).isNull();
-        assertThat(focusIds()).containsExactly(GROWING_UP);
-        assertThat(learnerService.getLearnerState(learnerId).activeGoal()).isNull();
+        assertThat(focusIds()).containsExactly(focus.goalId);
+        assertReadAgrees(null);
     }
 
     /**
-     * Caller: personalization. The parked return is bound to the digest of the Personal Curriculum, so a changed
-     * personalization ends it. The shared revalidation, which a personalization write runs before it stores the new
-     * Personal Curriculum, therefore ends the opening outside the focus at once, as the next read would, also when the
-     * focus still holds the return; with an unchanged Personal Curriculum it keeps the unit entry, as the import does.
-     * The Cockpit's write of the Personal Curriculum opens the personalization and ends the unit entry as before.
+     * Caller: personalization, through the Cockpit's write of the Personal Curriculum. An unchanged personalization
+     * stores the same text, so the parked return keeps its digest and the unit entry runs on, as the read finds it.
      */
     @Test
-    void aChangedPersonalizationEndsTheUnitEntryAtOnceAndAnUnchangedOneKeepsIt() throws Exception {
+    void anUnchangedPersonalizationSavedInTheCockpitKeepsTheUnitEntry() throws Exception {
         startUnitEntry(Block.WITHOUT_SECTION);
-        Object target = AopTestUtils.getUltimateTargetObject(learnerService);
+        String before = storedText();
 
-        Learner unchanged = learners.findById(learnerId).orElseThrow();
-        ReflectionTestUtils.invokeMethod(target, "revalidatePlannedGoalsForProjectedScope", unchanged,
-                storedConfig(unchanged));
-        assertThat(unchanged.getActiveGoalId()).isEqualTo(OPENING);
+        assertThat(saveInCockpit(config -> { })).as("the Cockpit stores the same text").isEqualTo(before);
 
-        Learner changed = learners.findById(learnerId).orElseThrow();
-        Map<String, Object> withBiology = storedConfig(changed);
-        withBiology.put(BIOLOGY, new LinkedHashMap<>(Map.of("selected", true)));
-        ReflectionTestUtils.invokeMethod(target, "revalidatePlannedGoalsForProjectedScope", changed, withBiology);
-        assertThat(focusIds()).as("the focus still holds the return").containsExactly(TASK);
-        assertThat(changed.getActiveGoalId()).isNull();
-
-        // Nothing of the two revalidations above was stored; the Cockpit's write ends the unit entry.
         assertUnitEntryRuns();
-        Map<String, Object> cockpit = storedConfig(learners.findById(learnerId).orElseThrow());
-        cockpit.remove("__skillpilotPersonalizationFlow");
-        cockpit.put(BIOLOGY, new LinkedHashMap<>(Map.of("selected", true)));
-        learnerService.setPersonalCurriculum(learnerId, cockpit, null, null);
-        assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).isNull();
+        assertReadAgrees(OPENING);
+        assertParkedReturnLeadsToTheTask();
     }
 
-    /** A learner of Hessian English who follows plans, a plan with the task in the given block, and "weiter". */
+    /**
+     * Regression test of the review: the same personalization in another stored text (here the server-managed flow
+     * state first, which the Cockpit write puts last) gives another digest. The read then no longer finds the parked
+     * return, so the write ends the opening outside the focus at once, and the read agrees and writes nothing.
+     */
+    @Test
+    void theSamePersonalizationInAnotherStoredTextEndsTheUnitEntryAtOnceAsTheReadDoes() throws Exception {
+        startUnitEntry(Block.WITHOUT_SECTION, true);
+        String before = storedText();
+
+        String after = saveInCockpit(config -> { });
+
+        assertThat(after).as("another stored text").isNotEqualTo(before);
+        assertThat(mapper.readValue(after, Map.class)).as("the same personalization")
+                .isEqualTo(mapper.readValue(before, Map.class));
+        assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).isNull();
+        assertThat(focusIds()).containsExactly(TASK);
+        assertReadAgrees(null);
+    }
+
+    /**
+     * Caller: personalization, through the Cockpit's write. A changed personalization changes the digest, so the write
+     * ends the opening outside the focus at once, also when the focus still holds the return.
+     */
+    @Test
+    void aChangedPersonalizationEndsTheUnitEntryAtOnce() throws Exception {
+        startUnitEntry(Block.WITHOUT_SECTION);
+
+        saveInCockpit(config -> config.put(BIOLOGY, new LinkedHashMap<>(Map.of("selected", true))));
+
+        assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).isNull();
+        assertThat(focusIds()).as("the focus still holds the return").containsExactly(TASK);
+        assertReadAgrees(null);
+    }
+
     private void startUnitEntry(Block block) throws Exception {
-        createLearner();
+        startUnitEntry(block, false);
+    }
+
+    /**
+     * A learner of Hessian English who follows plans, a plan with the task in the given block, and "weiter". With
+     * {@code flowFirst} the stored text holds the server-managed flow state first, else last, as the service writes it.
+     */
+    private void startUnitEntry(Block block, boolean flowFirst) throws Exception {
+        createLearner(flowFirst);
+        assertThat(learnerService.getPersonalizationPlan(learnerId).stage())
+                .isEqualTo(PersonalizationPlan.Stage.COMPLETE);
         credit(Set.of(TASK));
         LocalDate today = LocalDate.now(ZoneId.of("Europe/Berlin"));
         LocalDate monday = today.with(DayOfWeek.MONDAY);
@@ -179,7 +216,36 @@ class PlanUnitEntryRestoreIntegrationTest {
         assertThat(parked.path("openingGoalId").asText()).isEqualTo(OPENING);
     }
 
-    private void createLearner() throws Exception {
+    /** Confirming the opening leads through the parked return to the task. */
+    private void assertParkedReturnLeadsToTheTask() {
+        learnerService.setMastery(learnerId, new MasteryUpdateRequest(Map.of(OPENING, 1.0), OPENING));
+        assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(TASK);
+        assertThat(focusIds()).containsExactly(TASK);
+    }
+
+    /** The read of the learner state shows the given active goal and writes nothing. */
+    private void assertReadAgrees(String activeGoalId) {
+        long revision = learners.findById(learnerId).orElseThrow().getCoachStateRevision();
+        var active = learnerService.getLearnerState(learnerId).activeGoal();
+        assertThat(active == null ? null : active.id()).as("the read").isEqualTo(activeGoalId);
+        assertThat(learners.findById(learnerId).orElseThrow().getCoachStateRevision()).isEqualTo(revision);
+    }
+
+    /**
+     * The Cockpit's write of the Personal Curriculum, as {@code CourseTaskScopeIntegrationTest#changeCourse} does it: the
+     * stored config without the server-managed flow state, changed by {@code change}. Returns the stored text.
+     */
+    private String saveInCockpit(Consumer<Map<String, Object>> change) throws Exception {
+        Map<String, Object> config = storedConfig(learners.findById(learnerId).orElseThrow());
+        config.remove(CurriculumPersonalizationPlanner.FLOW_STATE_CONFIG_KEY);
+        change.accept(config);
+        learnerService.setPersonalCurriculum(learnerId, config, null, null);
+        assertThat(learnerService.getPersonalizationPlan(learnerId).stage()).as("the personalization stays complete")
+                .isEqualTo(PersonalizationPlan.Stage.COMPLETE);
+        return storedText();
+    }
+
+    private void createLearner(boolean flowFirst) throws Exception {
         learnerId = "plan-unit-entry-" + UUID.randomUUID();
         Learner learner = new Learner();
         learner.setSkillpilotId(learnerId);
@@ -188,13 +254,28 @@ class PlanUnitEntryRestoreIntegrationTest {
         learner.setStrictMode(true);
         learner.setLearningStrategy("SEQUENTIAL");
         learner.setFollowLearningPlans(true);
+        Map<String, Object> root = new LinkedHashMap<>();
+        root.put("selected", true);
+        root.put("filterId", "DE-HE");
+        root.put("stage", "SekII");
+        Map<String, Object> english = new LinkedHashMap<>();
+        english.put("selected", true);
+        english.put(SubjectExtensionScope.KEY, SubjectExtensionScope.storedValue(SubjectExtensionScope.MAXIMUM));
+        Map<String, Object> flow = new LinkedHashMap<>();
+        flow.put("rootLandscapeId", ROOT);
+        flow.put("completedOptionIds", List.of());
+        flow.put("migrationCompleted", true);
         Map<String, Object> config = new LinkedHashMap<>();
-        config.put(ROOT, new LinkedHashMap<>(Map.of("selected", true, "filterId", "DE-HE", "stage", "SekII")));
-        config.put(ENGLISH, new LinkedHashMap<>(Map.of("selected", true)));
-        config.put("__skillpilotPersonalizationFlow", Map.of("rootLandscapeId", ROOT, "completedOptionIds", List.of(),
-                "migrationCompleted", true));
+        if (flowFirst) config.put(CurriculumPersonalizationPlanner.FLOW_STATE_CONFIG_KEY, flow);
+        config.put(ROOT, root);
+        config.put(ENGLISH, english);
+        if (!flowFirst) config.put(CurriculumPersonalizationPlanner.FLOW_STATE_CONFIG_KEY, flow);
         learner.setPersonalCurriculum(mapper.writeValueAsString(config));
         learners.saveAndFlush(learner);
+    }
+
+    private String storedText() {
+        return learners.findById(learnerId).orElseThrow().getPersonalCurriculum();
     }
 
     @SuppressWarnings("unchecked")
