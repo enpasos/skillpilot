@@ -2196,7 +2196,36 @@ was submitted, deployed or published.
   and OAuth and the four security gates, which bind to the commit production
   runs at submission, and the icon check and the acknowledgements, which
   happen in the portal), in the plugin dossier 4 of 14 (the four security
-  gates).
+  gates). (12) In the evening production moved to commit `87a634291b8e`
+  (build of 18:20 UTC), which holds the entries above, the second round of
+  security tests (pull request #416) and the FAQ entry on formulas in
+  Claude's voice mode. He decided that no new coach web run is made before
+  the submission: the record of run `2026-12-07T05-48-09.310Z` carries over.
+  Between its build `2a7e49df824d` and the production commit the code of
+  session creation and expiry, OAuth, the MCP contract adapter, the Origin
+  filter and the request logging is unchanged; of the Claude lane only the
+  context projector changed, in how it obtains the goals it offers. The seven
+  records that bind to the commit production runs were made for that commit:
+  the complete CI of the commit (run 47886963780), the public documentation,
+  the edge with the OAuth metadata, and the four security records. Each security record names its
+  claims, the backend tests that prove them (112 tests in 32 classes, each
+  confirmed by its `PASSED` lines in the job logs of that run) and the
+  observations on production. Each also names what no test asserts: that a
+  successful call of fourteen of the sixteen tools adds no session (code
+  reading), the successful results of four tools and the opaque internal
+  error in the search for the permanent ID, and the framework loggers and the
+  reverse proxy for the logs. He read that list and approved the seven
+  records in one pass (collective approval log, SHA-256 `66bd1e47dee1…`):
+  every gate of the plugin dossier passes (14 of 14), and in the connector
+  dossier 2 of 16 required gates are open, the icon check and the
+  acknowledgements, which happen in the portal. The plugin lifecycle stays
+  `PRE_SUBMISSION` until the candidate is frozen for the submission. A
+  deployment before the submission means that these seven records are made
+  and approved again; until the submission the plugin package and the tool
+  contract of the Claude server stay as they are.
+  Formulas in Claude's voice mode can stay unrendered until voice mode is
+  switched off and on again; the display is Claude's, he reported it to
+  Anthropic from the app, and the FAQ says what helps.
 
 On **24 September 2026**, the Product Owner explicitly authorized trying the
 documented ChatGPT archive upload and adapting the server to native desktop
