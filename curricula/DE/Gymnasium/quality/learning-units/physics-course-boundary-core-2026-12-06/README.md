@@ -125,9 +125,27 @@ Alle 152 Blöcke wurden auf dem Ausgangsstand und auf diesem Stand wieder einges
 Ergebnis:
 
 - Ausgangsstand: 152 von 152 bestehen.
-- Neuer Stand: 152 von 152 bestehen. Alle sechs Felder sind auf beiden Seiten gleich.
+- Neuer Stand mit der Folgekorrektur: 152 von 152 bestehen. Alle sechs Felder sind auf beiden Seiten gleich, und sie sind gleich wie im Lauf vor der Folgekorrektur.
 
-Kein gespeicherter Plan veraltet. [Planvergleich](plan-replay.actual.json)
+Keiner dieser Blöcke veraltet. Mit Fall 4 verlässt kein Ziel die Lernbasis eines hessischen Kurses, deshalb ist das Feld `heldGoalsLeavingScope` des Vergleichs überall leer. Die vier Kondensatorziele, die erst mit Fall 6 den Grundkurs verlassen, sind mit Fall 6 zurückgestellt und hier nicht gezählt. [Planvergleich](plan-replay.actual.json)
+
+Die 152 Blöcke enthalten je einen Abschnitt oder Cluster. Einen Plan aus mehreren fest datierten Blöcken erfassen sie nicht. Dafür gibt es die folgende Messung.
+
+### Gegenbeispiel aus dem Review: Reihenfolge zweier Tage
+
+Ein gespeicherter Plan im hessischen Oberstufen-Grundkurs (`de-he-gym-sekii-physics-gk`, G9) hat zwei fest datierte Einzelzielblöcke: `6f896466` „Sterntypen und Entwicklung“ am 7. Dezember, `50877233` „Kernspaltung und Kernfusion qualitativ beschreiben“ am 8. Dezember. Der Plan ist auf dem Ausgangsstand über den Plandienst des Backends angelegt und gespeichert, dann auf beiden Ständen wieder eingespielt. [Messung](plan-order-measurement.actual.json)
+
+| | Ausgangsstand `20593445cc` | dieser Stand |
+|---|---|---|
+| Anlegen | gültig | – |
+| Lesen am 7. und am 8. Dezember | gültig | **veraltet** |
+| Sicherung und Wiederherstellung | gültig, Blöcke gleich | **veraltet**, Blöcke gleich |
+| Unverändert neu speichern | gültig | **abgelehnt** (`LearningPlanPrerequisiteScheduleConflictException`, 400) |
+| Nächstes planbares Ziel | `a4d4efe1` | keines |
+
+Der Grund: `6f896466` verlangt jetzt `50877233`, liegt aber einen Tag davor. Die Leseregel kann Ziele nicht zwischen fest datierten Blöcken verschieben und liest den Plan als veraltet. Die gespeicherten Blöcke bleiben unverändert. Ein veralteter Plan legt nach der Regel vom 26. November keinen Prüfungsumfang fest, das gewöhnliche Lernen bleibt offen.
+
+Die Leseregel ist nicht geändert. Ob ein gespeicherter Plan gültig bleibt, wenn eine Katalogkorrektur eine Voraussetzung hinzufügt, entscheidet der Product Owner. Die Umsetzung gehört dann ins Paket E.
 
 ## Reifestufen
 
@@ -138,6 +156,8 @@ Physik bleibt M7. Keine Reifestufe, keine Regel und kein Bereich ändert sich.
 Die eingecheckten Statusdateien unter `docs/qa-ci/status/` sind nicht im schlanken Baum neu erzeugt, denn dort fehlen Bilder und Belege. Schon der dort erzeugte Ausgangsstand weicht in 126 Zeilen von der eingecheckten Datei ab.
 
 Übertragen ist deshalb nur der Unterschied zwischen den beiden Läufen im schlanken Baum, als Dreiwegeübertragung mit `git merge-file`. Beim Ausgangslauf waren die Bytes des Ausgangsstands eingebunden und die drei neuen Belegordner verborgen. Der Zeitstempel ist wie im Paket MA vor der Übertragung angeglichen. Übertragen sind die vier Zahlen von CQR-001 und der Zeitstempel in allen drei Dateien. Es gab keinen Konflikt. Die Prüfung im vollständigen Baum (CI, „Verify committed curriculum quality status“) steht noch aus.
+
+Nach der Folgekorrektur ist das Paar auf dieselbe Weise neu erzeugt. Der Ausgangslauf ist bis auf den Zeitstempel gleich wie zuvor. Neu im Unterschied ist nur die Liste der Ziele unter der V9-Bindung: 1229 statt 1230 Einträge, `4a58df57` fehlt. Übertragen ist diese Liste mit dem Zeitstempel, in JSON und in der Zeile „Review binding“ beider Markdown-Dateien, wieder ohne Konflikt. `check:curriculum-maturity-floors` besteht gegen die übertragene Datei.
 
 ## Zurückgestellt: Fälle 6 bis 8
 
