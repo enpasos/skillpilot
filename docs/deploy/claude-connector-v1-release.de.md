@@ -150,6 +150,45 @@ Der Claude-vHost enthält exakt per Allowlist freigegebene Locations und liefert
 übrigen Routen `404`. Er darf keinen Claude-Alias zu `skillpilot.com` hinzufügen und darf
 `mcp-coach-v1.skillpilot.com` nicht verändern.
 
+### Den installierten TLS-vHost aktualisieren
+
+Seit dem 7. Dezember 2026 blendet die Vorlage die Kopien des Backends von
+`X-Content-Type-Options`, `X-Frame-Options` und `Strict-Transport-Security`
+aus, die nginx selbst setzt; vorher kam jeder dieser Header auf jeder Route,
+die das Backend beantwortet, doppelt an. Ein Deployment installiert keine
+nginx-Datei. Schreiben Sie auf dem Server im Checkout die Vorlage neben die
+installierte Datei und vergleichen Sie:
+
+```bash
+git fetch origin main
+git show origin/main:deploy/nginx/skillpilot-claude-endpoint.conf \
+  > /tmp/skillpilot-claude-endpoint.conf.new
+diff /etc/nginx/skillpilot-claude-endpoint.conf /tmp/skillpilot-claude-endpoint.conf.new
+```
+
+Erwartet: nur hinzugefügte Zeilen, der Kommentar und die drei
+`proxy_hide_header`-Zeilen. Bei jedem anderen Unterschied anhalten: Die
+installierte Datei ist nicht die Vorlage. Dann Kopie sichern, installieren,
+prüfen, neu laden und nachsehen:
+
+```bash
+sudo cp -p /etc/nginx/skillpilot-claude-endpoint.conf \
+  /var/backups/skillpilot-claude-endpoint.conf.20261207
+sudo install -o root -g root -m 644 /tmp/skillpilot-claude-endpoint.conf.new \
+  /etc/nginx/skillpilot-claude-endpoint.conf
+sudo nginx -t && sudo systemctl reload nginx
+for h in x-content-type-options x-frame-options strict-transport-security; do
+  printf '%s ' "$h"
+  curl -sS -D - -o /dev/null https://mcp-claude.skillpilot.com/mcp | grep -ci "^$h:"
+done
+```
+
+Erwartet: jeder der drei Namen mit `1`. Eine `2` heißt, dass nginx noch die
+frühere Datei verwendet. Scheitert `nginx -t`, wird nichts neu geladen; legen
+Sie dann die Kopie zurück mit
+`sudo cp -p /var/backups/skillpilot-claude-endpoint.conf.20261207
+/etc/nginx/skillpilot-claude-endpoint.conf`.
+
 ## 5. Öffentliche Edge-Prüfungen
 
 Führen Sie die öffentlichen Prüfungen von einem autorisierten externen Client aus durch und speichern Sie ausschließlich

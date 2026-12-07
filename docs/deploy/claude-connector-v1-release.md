@@ -152,6 +152,42 @@ The Claude vhost contains exact allowlisted locations and returns `404` for all
 other routes. It must not add a Claude alias to `skillpilot.com` and must not
 alter `mcp-coach-v1.skillpilot.com`.
 
+### Updating the installed TLS vhost
+
+Since 7 December 2026 the template hides the backend's copies of
+`X-Content-Type-Options`, `X-Frame-Options` and `Strict-Transport-Security`,
+which nginx sets itself; before, each arrived twice on every route the
+backend answers. A deployment installs no nginx file. On the server, in the
+checkout, write the template out beside the installed file and compare:
+
+```bash
+git fetch origin main
+git show origin/main:deploy/nginx/skillpilot-claude-endpoint.conf \
+  > /tmp/skillpilot-claude-endpoint.conf.new
+diff /etc/nginx/skillpilot-claude-endpoint.conf /tmp/skillpilot-claude-endpoint.conf.new
+```
+
+Expected: only added lines, the comment and the three `proxy_hide_header`
+lines. Stop at any other difference: the installed file is not the template.
+Then keep a copy, install, validate, reload and check:
+
+```bash
+sudo cp -p /etc/nginx/skillpilot-claude-endpoint.conf \
+  /var/backups/skillpilot-claude-endpoint.conf.20261207
+sudo install -o root -g root -m 644 /tmp/skillpilot-claude-endpoint.conf.new \
+  /etc/nginx/skillpilot-claude-endpoint.conf
+sudo nginx -t && sudo systemctl reload nginx
+for h in x-content-type-options x-frame-options strict-transport-security; do
+  printf '%s ' "$h"
+  curl -sS -D - -o /dev/null https://mcp-claude.skillpilot.com/mcp | grep -ci "^$h:"
+done
+```
+
+Expected: each of the three names with `1`. A `2` means nginx still runs the
+earlier file. If `nginx -t` fails, nothing is reloaded; put the copy back with
+`sudo cp -p /var/backups/skillpilot-claude-endpoint.conf.20261207
+/etc/nginx/skillpilot-claude-endpoint.conf`.
+
 ## 5. Public edge checks
 
 Run the public checks from an authorized external client and store only
