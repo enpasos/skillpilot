@@ -17,6 +17,7 @@ import com.skillpilot.backend.repository.LearnerClientStateRepository;
 import com.skillpilot.backend.repository.LearnerRepository;
 import com.skillpilot.backend.repository.MasteryRepository;
 import com.skillpilot.backend.repository.PlannedGoalRepository;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -514,8 +515,9 @@ class PackageCompositionViewConsumerTest {
 
     private static Set<String> compositionSeedAtoms(LearnerService service, SkillLandscape landscape,
             Map<String, LearningGoal> allGoals, Map<String, Map<String, Object>> config) {
+        // No task left the scope by the course rule: the fixture has no course.
         Object projection = ReflectionTestUtils.invokeMethod(service, "applyCompositionViewProjection",
-                LANDSCAPE_ID, allGoals, allGoals, config, List.of(landscape));
+                LANDSCAPE_ID, allGoals, allGoals, config, List.of(landscape), Set.of(), new LinkedHashSet<String>());
         return ReflectionTestUtils.invokeMethod(service, "automaticCompletionTargets",
                 "automatic:personal-curriculum", projection);
     }
