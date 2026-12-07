@@ -646,6 +646,110 @@ class ClaudeV1MasteryContractTest {
                 .isEmpty();
     }
 
+    /**
+     * Reviewer plan: a clientRequestId is bound to its first tool and payload. Reusing it at tool
+     * level with another payload, or for another tool, is a CONFLICT that asks for a fresh UUID; the
+     * canonical write ran once and the stored receipt keeps the first request.
+     */
+    @Test
+    void aRequestIdReusedWithAnotherPayloadOrAnotherToolIsAConflictWithoutASecondWrite() throws Exception {
+        FrontierGoal activeGoal = goal(ACTIVE_GOAL_ID, "content");
+        FrontierGoal backendNext = goal(BACKEND_NEXT_GOAL_ID, "content");
+        when(coachToolFacade.getLearnerState(learnerId))
+                .thenReturn(learnerState(activeGoal, List.of(activeGoal), "teachActiveGoal"));
+        when(coachToolFacade.setMastery(eq(learnerId), any(MasteryUpdateRequest.class)))
+                .thenAnswer(invocation -> {
+                    Learner learner = learnerRepository.findById(learnerId).orElseThrow();
+                    learner.setCoachStateRevision(learner.getCoachStateRevision() + 1);
+                    learnerRepository.save(learner);
+                    return new CoachToolFacade.MasteryResult(
+                            CoachToolFacade.MasteryStatus.UPDATED, successfulUpdate(backendNext), null, null);
+                });
+        String requestId = UUID.randomUUID().toString();
+        assertThat(callMastery(Map.of(), requestId).isError()).isFalse();
+        assertThat(currentStateVersion()).isEqualTo(INITIAL_STATE_VERSION + 1);
+
+        McpSchema.CallToolResult otherPayload = callMastery(Map.of("goalId", COMPETING_GOAL_ID), requestId);
+        McpSchema.CallToolResult otherTool = callTool(ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL, Map.of(
+                "learningSessionId", connectionId,
+                "goalId", ACTIVE_GOAL_ID,
+                "expectedStateVersion", INITIAL_STATE_VERSION + 1,
+                "clientRequestId", requestId));
+
+        for (McpSchema.CallToolResult conflict : List.of(otherPayload, otherTool)) {
+            assertThat(conflict.isError()).isTrue();
+            assertThat(payload(conflict))
+                    .containsOnlyKeys("status", "errorCode", "message")
+                    .containsEntry("errorCode", "CONFLICT")
+                    .hasEntrySatisfying("message", message -> assertThat(message.toString())
+                            .contains("already used with different arguments", "Use a fresh UUID"));
+        }
+        assertThat(currentStateVersion()).isEqualTo(INITIAL_STATE_VERSION + 1);
+        verify(coachToolFacade, times(1)).setMastery(eq(learnerId), any(MasteryUpdateRequest.class));
+        verify(coachToolFacade, never()).activateOfferedGoal(any(), any(), any());
+        verify(coachToolFacade, never()).setActiveGoal(any(), any(ActiveGoalRequest.class));
+        assertThat(idempotencyRepository.findLive(sessionTokens.hash(connectionId), requestId, java.time.Instant.now())
+                .orElseThrow().toolName()).isEqualTo(ClaudeV1Contract.TOOL_SET_MASTERY);
+    }
+
+    /** Reviewer plan: a clientRequestId that is no UUID is refused before any core access or replay row. */
+    @ParameterizedTest
+    @ValueSource(strings = {"not-a-uuid", "1234", "00000000-0000-0000-0000-00000000000g"})
+    void aRequestIdThatIsNoUuidIsRefusedBeforeCoreAccess(String requestId) throws Exception {
+        McpSchema.CallToolResult result = callMastery(Map.of(), requestId);
+
+        assertThat(result.isError()).isTrue();
+        assertThat(payload(result))
+                .containsOnlyKeys("status", "errorCode", "message")
+                .containsEntry("errorCode", "INVALID_INPUT")
+                .containsEntry("message", "clientRequestId must be a UUID.");
+        assertThat(currentStateVersion()).isEqualTo(INITIAL_STATE_VERSION);
+        verify(coachToolFacade, never()).getLearnerState(any());
+        verify(coachToolFacade, never()).setMastery(any(), any());
+        assertThat(jdbc.queryForObject(
+                "SELECT COUNT(*) FROM claude_v1_session_idempotency WHERE token_hash = ?",
+                Integer.class, sessionTokens.hash(connectionId))).isZero();
+    }
+
+    /**
+     * Reviewer plan: an overlong string is refused before any core access and is not repeated. A goal
+     * identifier above 256 characters, any string above 16,384 characters and an overlong optional
+     * capability all answer INVALID_INPUT.
+     */
+    @ParameterizedTest
+    @ValueSource(strings = {"goalId:257", "goalId:16385", "evaluationCapability:16385", "clientRequestId:16385"})
+    void anOverlongStringIsRefusedBeforeCoreAccessWithoutEchoingIt(String fieldAndLength) throws Exception {
+        String field = fieldAndLength.substring(0, fieldAndLength.indexOf(':'));
+        int length = Integer.parseInt(fieldAndLength.substring(fieldAndLength.indexOf(':') + 1));
+        String overlong = "x".repeat(length - "overlong-canary-".length()) + "overlong-canary-";
+        assertThat(overlong).hasSize(length);
+
+        McpSchema.CallToolResult result = "clientRequestId".equals(field)
+                ? callMastery(Map.of(), overlong)
+                : callMastery(Map.of(field, overlong), UUID.randomUUID().toString());
+
+        assertThat(result.isError()).isTrue();
+        assertThat(payload(result))
+                .containsOnlyKeys("status", "errorCode", "message")
+                .containsEntry("errorCode", "INVALID_INPUT")
+                .allSatisfy((key, value) -> assertThat(value.toString()).doesNotContain("overlong-canary", "xxxxxxxx"));
+        assertThat(currentStateVersion()).isEqualTo(INITIAL_STATE_VERSION);
+        verify(coachToolFacade, never()).getLearnerState(any());
+        verify(coachToolFacade, never()).setMastery(any(), any());
+        assertThat(jdbc.queryForObject(
+                "SELECT COUNT(*) FROM claude_v1_session_idempotency WHERE token_hash = ?",
+                Integer.class, sessionTokens.hash(connectionId))).isZero();
+    }
+
+    private McpSchema.CallToolResult callTool(String toolName, Map<String, Object> arguments) {
+        return contractAdapter.toolSpecifications().stream()
+                .filter(candidate -> toolName.equals(candidate.tool().name()))
+                .findFirst()
+                .orElseThrow()
+                .callHandler()
+                .apply(McpTransportContext.EMPTY, new McpSchema.CallToolRequest(toolName, arguments));
+    }
+
     private McpSchema.CallToolResult callCoachContext() {
         var specification = contractAdapter.toolSpecifications().stream()
                 .filter(candidate -> ClaudeV1Contract.TOOL_GET_COACH_CONTEXT.equals(candidate.tool().name()))
