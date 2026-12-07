@@ -1006,8 +1006,10 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   with no function that ends it earlier. The same day he approved the
   connector privacy page and the legal notice, the support round trip with
   the best-effort statement, the directory name, slug, category and tagline,
-  the three use cases and the paired prompts of carousel images 1 and 2 (the
-  description, prerequisites and images still wait); production publishes
+  the three use cases, the description and prerequisites of the connector
+  listing, the listing content of the plugin and the three carousel images
+  with their prompts in a learner's words (the carousel gate waits for his
+  word on the roles Product, QA and Legal); production publishes
   sixteen tools, the fourteen base tools and the two completion tools. The
   offering for Claude is the plugin, skill and connector together: the
   connector without the skill is no offering of SkillPilot, its Directory

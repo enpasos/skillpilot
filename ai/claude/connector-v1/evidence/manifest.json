@@ -144,7 +144,7 @@
       "sha256": "6640e035a08370d71ad338f919da5da8b788ef356f1c000a62c08ead4f4e1036",
       "approvedBy": "product-owner",
       "approvedAt": "2026-12-07",
-      "note": "The long description, the use cases and the screenshots were not put to him with this record. The use cases are approved by listing-use-cases-approval-2026-12-07; the gate listing-and-permanent-slug-approval stays pending until he approves the long description, the prerequisites and the screenshots."
+      "note": "The long description, the use cases and the screenshots were not put to him with this record. The use cases are approved by listing-use-cases-approval-2026-12-07, the long description and the prerequisites by listing-description-approval-2026-12-07; the screenshots belong to the gate mcp-app-carousel."
     },
     {
       "id": "developer-portal-access-2026-12-07",
@@ -156,11 +156,11 @@
       ],
       "candidateContractSha256": null,
       "candidateRevision": "a6975742e26432c666c8a66be972c8df82e657e9",
-      "externalEvidenceId": "local-report:tmp/claude-1.2.2/connector-evidence/developer-portal-access.log (kept outside the repository; 2026-12-07: the Product Owner opened https://claude.ai/directory/manage and showed the page in the session: \"Submissions\", \"Nothing submitted yet\", with the button \"Submit new\"; the screenshot is not stored; nothing was submitted)",
-      "sha256": "c13c05d76365caf33d233f6f135c4324908c6c1b0cb638bd7f33c8616d968467",
+      "externalEvidenceId": "local-report:tmp/claude-1.2.2/connector-evidence/developer-portal-access.log (kept outside the repository; 2026-12-07: the Product Owner opened https://claude.ai/directory/manage and showed the page in the session: \"Submissions\", \"Nothing submitted yet\", with the button \"Submit new\"; he named the plan of the account, Pro, which submits from the own account without a role; the screenshot is not stored; nothing was submitted)",
+      "sha256": "f8fd27730a0db52f0a9475a04c081df85b338c9ea8e9ea5796cbdb2217763ddb",
       "approvedBy": null,
       "approvedAt": null,
-      "note": "Recorded, not approved. Not shown: the plan of the account. Product Owner decision of 5 December 2026: the submission is made with his own paid Claude account."
+      "note": "Recorded, not approved. The plan is the Product Owner's statement, not a trace. Product Owner decision of 5 December 2026: the submission is made with his own paid Claude account."
     },
     {
       "id": "listing-use-cases-approval-2026-12-07",
@@ -176,7 +176,7 @@
       "sha256": "8886170ce73245fa38944c44ad9cd91553a9a27233878ea019950d731224f7a4",
       "approvedBy": "product-owner",
       "approvedAt": "2026-12-07",
-      "note": "The use cases are start a learning session, complete a learning goal and choose the next learning goal; each example prompt is what a learner says, and the first holds a placeholder instead of a session value. A changed use case needs his word again. Not approved by this record: the long description and the prerequisites, which name the SkillPilot Coach plugin since this commit, and the screenshots."
+      "note": "The use cases are start a learning session, complete a learning goal and choose the next learning goal; each example prompt is what a learner says, and the first holds a placeholder instead of a session value. A changed use case needs his word again. The long description and the prerequisites are approved by listing-description-approval-2026-12-07."
     },
     {
       "id": "carousel-paired-prompts-approval-2026-12-07",
@@ -192,7 +192,39 @@
       "sha256": "699bf23be93ddccffc485176c9cfdbc638019a3a103c3508fbb7dfb4ccf3c299",
       "approvedBy": "product-owner",
       "approvedAt": "2026-12-07",
-      "note": "The earlier prompts of images 1 and 2 were instructions for the coach. The prompt of image 3 is unchanged and was not put to him again. Not approved by this record: the three images; the approvals product, qa and legal of the carousel manifest stay pending and the gate mcp-app-carousel with them."
+      "note": "The earlier prompts of images 1 and 2 were instructions for the coach. The prompt of image 3 is unchanged and was put to him with the images (carousel-images-approval-2026-12-07)."
+    },
+    {
+      "id": "listing-description-approval-2026-12-07",
+      "status": "approved",
+      "observedAt": "2026-12-07",
+      "scope": "Product Owner's approval of the long description and the prerequisites of the listing, which name the SkillPilot Coach plugin as the way to use SkillPilot",
+      "gateIds": [
+        "listing-and-permanent-slug-approval"
+      ],
+      "candidateContractSha256": null,
+      "candidateRevision": "8218e523a8898e99a2ef05e0633f29dee74b5211",
+      "externalEvidenceId": "local-report:tmp/claude-1.2.2/connector-evidence/listing-description-approval.log (kept outside the repository; 2026-12-07: the agent put the new sentence of the description and the five prerequisites of ai/claude/connector-v1/directory-listing.json at 8218e523a889 to the Product Owner word for word and he approved them in the session; SHA-256 of the description dd3e496a3ba9, of the prerequisites 3521ac0ff170)",
+      "sha256": "1fb30d3461dd4c5f409c8ff24a31016cacb99d711dea6adc81645185c1d05b1e",
+      "approvedBy": "product-owner",
+      "approvedAt": "2026-12-07",
+      "note": "The rest of the description is the text the file held before; only the sentence on the way in changed. A changed description or prerequisite needs his word again. With this record every text of the listing is approved."
+    },
+    {
+      "id": "carousel-images-approval-2026-12-07",
+      "status": "approved",
+      "observedAt": "2026-12-07",
+      "scope": "Product Owner's approval of the three carousel images with their paired prompts",
+      "gateIds": [
+        "mcp-app-carousel"
+      ],
+      "candidateContractSha256": null,
+      "candidateRevision": "8218e523a8898e99a2ef05e0633f29dee74b5211",
+      "externalEvidenceId": "local-report:tmp/claude-1.2.2/connector-evidence/carousel-images-approval.log (kept outside the repository; 2026-12-07: the Product Owner approved in the session the three images of ai/claude/connector-v1/assets/carousel at 8218e523a889, SHA-256 cf338169d460, 1605a61ced2c and 171319f54907, captured at a1c9c3b602ef from invented data)",
+      "sha256": "f9e3b305532c4679956d8dd16327cd22c210813a0d773167c9dd493e0b6219e1",
+      "approvedBy": "product-owner",
+      "approvedAt": "2026-12-07",
+      "note": "This is the Product Owner's approval. The gate names Product, QA and Legal; whether his word stands for all three was not asked before the record was written, so mcp-app-carousel-final-candidate and the approvals of the carousel manifest stay as they are and the gate stays pending. A changed image needs his word again."
     }
   ]
 }

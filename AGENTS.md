@@ -1982,7 +1982,20 @@ was submitted, deployed or published.
   wording. The same holds for the paired prompts of the carousel: he approved
   "Zeig mir das Bild zu meinem aktuellen Lernziel." and "Ich möchte meine
   Karteikarten üben."; the capture with them gave three byte-identical
-  images, whose approval is open.
+  images. (10) Later the same day he approved the listing content of the
+  plugin, which Anthropic reads from `plugin.json` and the README (name,
+  short description, publisher, privacy URL, licence, icon, README, adults
+  on paid Claude web chat, source repository and folder): the plugin gate
+  `anthropic-plugin-submission-metadata` passes. He approved the long
+  description and the prerequisites of the connector listing, which name the
+  plugin: `listing-and-permanent-slug-approval` passes. He approved the three
+  carousel images; `mcp-app-carousel` stays pending until he says whether his
+  word stands for the roles Product, QA and Legal that gate names. Recorded
+  and not approved: the account has the Pro plan, which submits from the own
+  account without a role, a GitHub account connected on claude.ai may push to
+  the public plugin repository, and the account's plugin page displays
+  v1.2.2. After these entries the connector dossier has 12 of 16 required
+  gates open and the plugin dossier 11 of 14.
 
 On **24 September 2026**, the Product Owner explicitly authorized trying the
 documented ChatGPT archive upload and adapting the server to native desktop
