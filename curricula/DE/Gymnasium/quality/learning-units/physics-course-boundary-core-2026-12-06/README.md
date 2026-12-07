@@ -1,6 +1,6 @@
 # Physik · Kursgrenze im Kern, Fall 4
 
-Das Ziel „Sterntypen und Entwicklung“ (`6f896466`) gehört zu Grund- und Leistungskurs. Bisher verlangte es direkt das Hertzsprung-Russell-Diagramm (`206fe51d`), ein Ziel nur des Leistungskurses. Eine Person im Grundkurs musste dadurch Inhalt des Leistungskurses als Vorbereitung lernen. Dieses Paket ändert nur die `requires` dieses einen Ziels im kanonischen Physikkatalog. Zieltexte, Tags und Ziele bleiben unverändert. Alle Ansichten und Belege sind mit ihren Erzeugern neu erzeugt.
+Das Ziel „Sterntypen und Entwicklung“ (`6f896466`) gehört zu Grund- und Leistungskurs. Bisher verlangte es direkt das Hertzsprung-Russell-Diagramm (`206fe51d`), ein Ziel nur des Leistungskurses. Eine Person im Grundkurs musste dadurch Inhalt des Leistungskurses als Vorbereitung lernen. Dieses Paket ändert die `requires` dieses einen Ziels im kanonischen Physikkatalog. Als Folge streicht es das HR-Diagramm aus der Deckungsangabe einer Klausuraufgabe (Abschnitt „Folgekorrektur“). Zieltexte, Tags und Ziele bleiben unverändert. Alle Ansichten und Belege sind mit ihren Erzeugern neu erzeugt.
 
 Das Paket „Kursgrenze im Kern“ umfasste sieben Fälle. Hier ist nur Fall 4 gebaut. Die Fälle 1 bis 3 sind nicht gebaut, die Fälle 6 bis 8 sind zurückgestellt (Abschnitt „Zurückgestellt“).
 
@@ -18,16 +18,34 @@ Die beiden Lesungen der Beschreibungsprüfung und die Prüfung des Verständnisn
 
 `validate:graph`, `check:transitive-minimality` (0 Befunde) und `validate_schemas.py` laufen grün.
 
+### Folgekorrektur: Deckungsangabe der Q4-Klausuraufgabe
+
+Die Klausuraufgabe „Q4-Klausuraufgaben Physik selbstständig lösen“ (`4a58df57`, GK+LK) führte das HR-Diagramm `206fe51d` in `examData.coveredGoalIds`. Ihr einziger Voraussetzungsweg dorthin lief über `6f896466`. Nach der neuen Kante hätte sie Deckung für ein Ziel beansprucht, das sie weder direkt noch transitiv voraussetzt. Das verletzt die Regel R3.
+
+**Geprüft:** Aufgabentext, Musterlösung und Bewertungsschritte sind allgemein gehalten: Modelle darstellen, Materialdaten auswerten, Ergebnis deuten, Anwendung bewerten. Keiner der Teile verlangt das Einordnen von Sternen nach Leuchtkraft und Temperatur oder das Lesen des HR-Diagramms. Eine unabhängige Prüfung (Codex, nur lesend) kommt zum selben Ergebnis: Die Aufgabe prüft das HR-Diagramm nicht. Die Streichung ist fachlich richtig, eine neue Leistungskurskante wäre unbegründet. [Prüfbeleg](task-coverage-successor.actual.json) · [Prüfpaket](review-packets/4a58df57-f791-502f-8b8d-9ba155e46035.json)
+
+**Geändert:** `206fe51d` ist aus `coveredGoalIds` gestrichen, die Liste hat jetzt 59 statt 60 Einträge. `requires`, Aufgabentext, Musterlösung und Bewertung sind unverändert. Danach liegt jedes atomare Ziel der Deckungsangabe in der Voraussetzungshülle der Aufgabe.
+
+**Neu gebunden ist alles, was am Körper der Aufgabe hängt:**
+
+- **Semantikarten-Ledger:** Fingerabdruck erneuert. Der Pfeilentscheid behält seine Einstufung (nicht erforderlich, andere Darstellung). Er zeigt jetzt auf einen [Nachfolgebeleg](directed-quantity-arrow-task.successor.actual.json), der den neuen Lehr- und Materialvertrag bindet.
+- **K4 und Pfeil-Verbraucher:** neu erzeugt, es ändern sich nur Hashes.
+- **W1:** Der bewertete Aufgabeninhalt hat sich gegenüber dem eingefrorenen W1-Index geändert. `scripts/config/w1-scored-payload-successors.json` nennt dafür den Prüfbeleg.
+- **V9:** Das Register enthält eine Übernahme für die Aufgabe. Sie war bis hierher aktiv. V9 bindet den ganzen Aufgabenkörper, deshalb ist sie jetzt nicht mehr aktiv. Die `requires` sind unverändert die geprüfte reduzierte Liste. Für die Aufgabe gilt nun die aktuelle Prüfung, wie bei jedem geänderten Ziel. Aktiv sind jetzt 94 von 156 Physikeinträgen und 1229 Übernahmen insgesamt, vorher 95 und 1230. Das Register selbst ist unverändert. [V9-Bindung](v9-current-binding.actual.json)
+
+Die Prüfung nennt außerdem das Motivationsziel `70b358bf` („Vom Sand zum Smartphone“, ein Orientierungsziel) als Deckung außerhalb der Voraussetzungshülle. Das war schon auf dem Ausgangsstand so. Diese Korrektur lässt es unverändert.
+
 ## Vorwissen (`knowledge-context --full`)
 
-Für `6f896466` steigt die Zahl der gesicherten Ziele von 3 auf 44.
+Für `6f896466` steigt die Zahl der gesicherten Ziele von 3 auf 44: 43 kommen hinzu, 2 entfallen, netto 41 mehr.
 
 - **Was entfällt:** `206fe51d` HR-Diagramm und `80c232f1` Achsen, Skalen und Einheiten lesen.
-- **Was neu dazukommt:** 41 Ziele, vor allem Mathematik der Mittelstufe über die Kernfusion.
+- **Was neu dazukommt:** 41 Mathematikziele, dazu der Atomaufbau („Kern und Hülle des Atoms qualitativ beschreiben“) und die Kernfusion (`50877233`).
+- **Was bleibt:** das Sonnensystem (`af5dfdbc`). Es war schon vorher gesichert und ist jetzt direkte Voraussetzung.
 
 Gegen den neuen Kontext gelesen sind die Aufgabe und die Ziele, die `6f896466` direkt verlangen:
 
-- **Aufgabe „Q4-Klausuraufgaben Physik selbstständig lösen“ (`4a58df57`):** verliert `206fe51d`. Sie nennt das HR-Diagramm nicht. Kein Befund.
+- **Aufgabe „Q4-Klausuraufgaben Physik selbstständig lösen“ (`4a58df57`):** verliert `206fe51d` aus ihrer Voraussetzungshülle. Ihre Deckungsangabe ist deshalb korrigiert (Abschnitt „Folgekorrektur“).
 - **„Hauptreihenzeiten mit der Masse-Leuchtkraft-Beziehung abschätzen“ (`946ecf7b`, 41 → 46):** verliert das HR-Diagramm. Der Text arbeitet mit der Masse-Leuchtkraft-Beziehung und einem Brennstoffmodell. Den Begriff „Hauptreihe“ braucht er ohne Diagramm. Das ist ein Hinweis, kein Fehler.
 - **`69280706` und `e1b21fe9`:** gewinnen Vorwissen (4 → 45).
 
@@ -59,14 +77,14 @@ Gezählt ist je Ansicht, ob ein Ziel reguläres Ziel (Z), Vorbereitung (V) oder 
 ## Abgeleitete Belege
 
 - **Mathematikbindung** `app/scripts/config/math-foreign-acquisition-demand-v2.json`: mit dem Erzeuger erneuert. 15 Ansichts-Hashes ändern sich, jeder Bedarfsort bleibt.
-- **Semantikarten-Ledger** `physik.semantic-kinds.json`: ein Fingerabdruck ist erneuert (`6f896466`).
+- **Semantikarten-Ledger** `physik.semantic-kinds.json`: zwei Fingerabdrücke sind erneuert (`6f896466`, `4a58df57`). Der Pfeilentscheid von `4a58df57` zeigt auf seinen Nachfolgebeleg.
 - **Pfeilprüfung:** Beim [K4-Beleg](k4-current-offer.successor.actual.json) und bei den [Pfeil-Verbrauchern](arrow-consumers.successor.actual.json) ändern sich nur Hashes. Die Zeiger stehen in `scripts/config/physics-arrow-current-receipts.json`.
 - **[Referenzorte](reference-place-successor.actual.json):** Nachfolger des Belegs der Mittelstufe vom 5. Dezember für 15 Ansichten. Beide Tests spielen die Kette wieder ab (`scripts/test_generate_laender_physics_stage_views.py`, `app/scripts/testPhysicsGoalBookInputs.ts`).
-- **W1-Lesart:** 680/1182/862 Zeilen behalten den Beleg (Physik/Mathematik/Ledger), 347 haben ihn verlassen, 22 sind ungebunden. Keine Zeugenbehauptung bleibt offen.
+- **W1-Lesart:** 679/1182/861 Zeilen behalten den Beleg (Physik/Mathematik/Ledger), 349 haben ihn verlassen, 22 sind ungebunden. Die zwei zusätzlichen sind die Katalog- und die Ledgerzeile der Klausuraufgabe `4a58df57`. Von den bewerteten Aufgabeninhalten sind 238 unverändert, einer hat einen Nachfolgebeleg (die Klausuraufgabe). Keine Zeugenbehauptung bleibt offen.
 
 ## V9, Beschreibung und Verständnisnachweis
 
-**V9.** Das eingefrorene Register (`curricula/DE/Gymnasium/provenance/prerequisite-reduction-proof-registry.json`, SHA-256 `a48b52ca…`) ist unverändert. Es enthält für `6f896466` keinen Übernahmebeleg. Vorher und nachher sind 95 der 156 Physikeinträge aktiv. [V9-Bindung](v9-current-binding.actual.json)
+**V9.** Das eingefrorene Register (`curricula/DE/Gymnasium/provenance/prerequisite-reduction-proof-registry.json`, SHA-256 `a48b52ca…`) ist unverändert. Es enthält für `6f896466` keinen Übernahmebeleg. Die Übernahme der Klausuraufgabe `4a58df57` ist seit der Folgekorrektur nicht mehr aktiv (Abschnitt „Folgekorrektur“). Aktiv sind vorher 95 und nachher 94 der 156 Physikeinträge. [V9-Bindung](v9-current-binding.actual.json)
 
 Nach dem Verfahren von H5 binden die aktuelle Beschreibungsprüfung und der aktuelle Verständnisnachweis den neuen Zielkörper mit seinen neuen Voraussetzungen.
 
@@ -79,7 +97,7 @@ Nach dem Verfahren von H5 binden die aktuelle Beschreibungsprüfung und der aktu
 
 Beide Prüfungen haben 0 blockierende Befunde.
 
-**Vertiefte Prüfung.** Physik ist streng vollständig: 497 von 497 Zielen, ohne Befund. Der Bericht ist in einem schlanken Arbeitsbaum erzeugt. Dort fehlen die Zielbilder von Mathematik, Chemie, Biologie und Wirtschaft, deshalb zeigen diese Fächer zu wenige streng vollständige Ziele. Der Bericht des Ausgangsstands im selben Baum hat für jedes Fach dieselben Zahlen, Ziellisten und Befunde. Aktiv sind vorher und nachher 1230 Übernahmen aus V9. [Vertiefte Prüfung](deep-understanding-current.actual.json)
+**Vertiefte Prüfung.** Physik ist streng vollständig: 497 von 497 Zielen, ohne Befund. Der Bericht ist in einem schlanken Arbeitsbaum erzeugt. Dort fehlen die Zielbilder von Mathematik, Chemie und Wirtschaft, deshalb zeigen diese Fächer zu wenige streng vollständige Ziele. Der Bericht des Ausgangsstands im selben Baum hat für jedes Fach dieselben Zahlen, Ziellisten und Befunde. Er unterscheidet sich nur in den aktiven Übernahmen aus V9: 1230 vorher, 1229 nachher, weil die Übernahme der Klausuraufgabe `4a58df57` entfällt. [Vertiefte Prüfung](deep-understanding-current.actual.json)
 
 ## Gespeicherte Lernpläne
 

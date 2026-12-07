@@ -1,0 +1,48 @@
+{
+  "schemaVersion": 1,
+  "kind": "taskCoverageCorrection",
+  "base": "20593445cc51f0faf0187a98b064b1754e504335",
+  "goalId": "4a58df57-f791-502f-8b8d-9ba155e46035",
+  "title": "Q4-Klausuraufgaben Physik selbstständig lösen",
+  "previousExamDataSha256": "721c18150dc41283e9235cbe5eddcec653057d7ae00e40d4fa104bc41981520c",
+  "currentExamDataSha256": "7bbd93c2ad0c5cf90d13e4f0b2f8c081a35d6a93521b3861575e5ee3c2b06bf2",
+  "rule": "R3: Eine Prüfung beansprucht Deckung nur für Ziele, die sie direkt oder transitiv voraussetzt (AGENTS.md, Abschnitt „Unit validity rules“).",
+  "cause": "Seit Fall 4 verlangt das Sternentwicklungsziel 6f896466 die Ziele 50877233 und af5dfdbc statt 206fe51d. Die Aufgabe führte 206fe51d weiter in examData.coveredGoalIds, ohne Voraussetzungsweg dorthin.",
+  "change": {
+    "requiresUnchanged": true,
+    "coveredGoalIdsRemoved": [
+      "206fe51d-cc78-5422-b139-32cc97eb1c37"
+    ],
+    "coveredGoalIdsAdded": [],
+    "otherFieldsUnchanged": true
+  },
+  "reviewPacket": {
+    "path": "curricula/DE/Gymnasium/quality/learning-units/physics-course-boundary-core-2026-12-06/review-packets/4a58df57-f791-502f-8b8d-9ba155e46035.json",
+    "sha256": "04323ee806b490f16c34ef43e3a411660eb3fc71f91191c8c05acace3a1bd5be"
+  },
+  "reviewPrompt": {
+    "path": "curricula/DE/Gymnasium/quality/learning-units/physics-course-boundary-core-2026-12-06/review-packets/4a58df57-f791-502f-8b8d-9ba155e46035.prompt.txt",
+    "sha256": "92833964521dcca5eae08a0a51b02b1b6e26215e38c41448de451640d9fd798f"
+  },
+  "reviewer": "Codex · unabhängige Prüfung der Deckungsangabe und der V9-Bindung, Physik (GPT-6.2, nur lesend)",
+  "reviewStartedAt": "2026-12-07T12:48:03Z",
+  "reviewedAt": "2026-12-07T12:49:21Z",
+  "review": {
+    "goalId": "4a58df57-f791-502f-8b8d-9ba155e46035",
+    "examinesHrDiagram": false,
+    "removeFromCoverage": true,
+    "reason": "Aufgabentext und Musterlösung verlangen weder das Einordnen von Sternen nach Leuchtkraft und Oberflächentemperatur noch das Deuten der Bereiche des HR-Diagramms. Die 18 BE zum Bestehen sind bereits mit der Darstellung geeigneter Modelle und Größen (8 BE) und der rechnerischen Materialauswertung (10 BE) erreichbar, ohne das HR-Diagramm zu verwenden. Da im aktuellen Katalog auch kein direkter oder transitiver Voraussetzungspfad zum HR-Ziel führt, ist die Streichung nach R3 fachlich richtig und eine neue LK-Kante unbegründet.",
+    "otherCoverageOutsideReach": [
+      "70b358bf-da6d-53ba-8393-51d5c2365b04"
+    ],
+    "v9": {
+      "transferInRegistry": true,
+      "transferActiveNow": false,
+      "requiresEqualReviewedReducedList": true,
+      "findings": "Der aktuelle Aufgabenkörper hat den Digest sha256:caf3ba4825108149295926103cff6daa17c5934c1a40119f6c524cc3a935e69b und weicht damit vom frozenGoalDigest sha256:1cdfb1273b8da89065e6a420805beaeab4240b7c4de4dd941dd5f5be1d13658c ab. Die 40 direkten Voraussetzungen entsprechen einschließlich ihrer Reihenfolge der eingefrorenen reduzierten Liste. Das Registerfeld reviewedFields.requires enthält die 60 Einträge vor der Reduktion. Weil V9 den gesamten Aufgabenkörper bindet, ist die Übernahme für die aktuelle Fassung inaktiv und der frühere Prüfbeleg gilt nicht automatisch für sie."
+    }
+  },
+  "notes": [
+    "otherCoverageOutsideReach nennt das Motivationsziel 70b358bf (Tags Motivation und Orientation). Es liegt schon auf dem Ausgangsstand 20593445cc außerhalb der Voraussetzungshülle der Aufgabe; diese Korrektur lässt es unverändert."
+  ]
+}

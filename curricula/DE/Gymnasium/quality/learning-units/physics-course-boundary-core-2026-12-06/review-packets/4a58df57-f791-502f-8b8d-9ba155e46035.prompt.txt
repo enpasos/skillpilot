@@ -1,0 +1,24 @@
+Du bist ein unabhängiger fachlicher Prüfer für eine Deckungsangabe einer SkillPilot-Klausuraufgabe in Physik und für ihre Bindung im eingefrorenen Register V9. Diese Anfrage kommt von Claude (Opus 5.5), nicht vom Product Owner. Arbeite nur lesend.
+
+Lies vollständig:
+
+1. Prüfpaket: curricula/DE/Gymnasium/quality/learning-units/physics-course-boundary-core-2026-12-06/review-packets/4a58df57-f791-502f-8b8d-9ba155e46035.json
+2. Regel R3 in AGENTS.md (Abschnitt "Unit validity rules", suche nach "R3: an assessment claims coverage"): Eine Prüfung beansprucht Deckung nur für Ziele, die sie direkt oder transitiv voraussetzt.
+3. Register V9 (nur den Eintrag mit "source" "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a:4a58df57-f791-502f-8b8d-9ba155e46035"): curricula/DE/Gymnasium/provenance/prerequisite-reduction-proof-registry.json. Der Eintrag steht auch im Paket unter v9TransferOfTask.
+4. Bei Bedarf den aktuellen Physikkatalog: curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_PHYSIK.de.json
+
+Lage: Die Q4-Klausuraufgabe 4a58df57 ("Q4-Klausuraufgaben Physik selbstständig lösen", Grund- und Leistungskurs) führte in examData.coveredGoalIds das Leistungskursziel 206fe51d (Hertzsprung-Russell-Diagramm). Ihr einziger Voraussetzungsweg dorthin lief über das Sternentwicklungsziel 6f896466. Seit einer Katalogkorrektur verlangt 6f896466 statt 206fe51d die Ziele 50877233 (Kernspaltung und Kernfusion qualitativ) und af5dfdbc (Aufbau des Sonnensystems). Die Aufgabe hat damit keinen Voraussetzungsweg mehr zu 206fe51d. Vorgeschlagen ist, 206fe51d aus coveredGoalIds zu streichen und keine neue Leistungskurskante anzulegen. Sonst ändert sich am Aufgabenkörper nichts (siehe change im Paket).
+
+Prüfe:
+
+A. Prüft die Aufgabe nach Aufgabentext, Musterlösung und Bewertungsschritten das HR-Diagramm (Ziel 206fe51d) tatsächlich, so dass eine Person ohne dieses Ziel die Aufgabe nicht bestehen könnte? Ist das Streichen von 206fe51d aus coveredGoalIds fachlich richtig und mit R3 vereinbar? Halte zusätzlich fest, ob du in coveredGoalIds weitere atomare Ziele siehst, die die Aufgabe nach dem aktuellen Katalog weder direkt noch transitiv voraussetzt (nur feststellen, nichts vorschlagen, was über diese Aufgabe hinausgeht).
+B. V9: Ist der Übernahmebeleg der Aufgabe auf dem aktuellen Aufgabenkörper noch aktiv (frozenGoalDigest gleich dem Digest des aktuellen Körpers)? Die Voraussetzungsliste ist unverändert. Halte fest, ob die aktuelle Voraussetzungsliste weiterhin die im Register geprüfte reduzierte Liste ist und was die nicht mehr aktive Übernahme für die Bindung bedeutet.
+
+Gib als Endantwort ausschließlich ein JSON-Objekt aus, ohne Codezaun und ohne Prosa davor oder danach:
+
+{"goalId": "4a58df57-f791-502f-8b8d-9ba155e46035",
+ "examinesHrDiagram": true oder false,
+ "removeFromCoverage": true oder false,
+ "reason": "<zwei bis vier Sätze auf Deutsch>",
+ "otherCoverageOutsideReach": ["<goal id>", ...],
+ "v9": {"transferInRegistry": true oder false, "transferActiveNow": true oder false, "requiresEqualReviewedReducedList": true oder false, "findings": "<zwei bis vier Sätze auf Deutsch>"}}
