@@ -4826,14 +4826,7 @@ public class LearnerService {
                     org.springframework.http.HttpStatus.CONFLICT,
                     "The current personal curriculum has no learner-facing target projection.");
         }
-        // Planning uses canonical atomic identity; display collapse cannot
-        // replace a cluster's actual learning obligations.
-        List<String> scopeAtomicGoalIds = projection.regularTargetGoalIds().stream()
-                .filter(goalId -> requestedLandscapeId.equals(
-                        landscapeService.getLandscapeIdForGoal(goalId)))
-                .filter(goalId -> isCountedAtomicGoal(
-                        projection.structuralGoals().get(goalId)))
-                .toList();
+        List<String> scopeAtomicGoalIds = planningScopeAtomicGoalIds(projection, requestedLandscapeId);
         if (scopeAtomicGoalIds.isEmpty()) {
             throw new ResponseStatusException(
                     org.springframework.http.HttpStatus.CONFLICT,
@@ -4856,6 +4849,18 @@ public class LearnerService {
                 masteredAtomicGoalCount,
                 openAtomicGoalIds,
                 Instant.now());
+    }
+
+    /**
+     * The learner's current learning scope of one subject, which a plan of that subject may hold: its counted atomic
+     * regular targets. Planning uses canonical atomic identity; display collapse cannot replace a cluster's actual
+     * learning obligations.
+     */
+    private List<String> planningScopeAtomicGoalIds(GoalProjection projection, String landscapeId) {
+        return projection.regularTargetGoalIds().stream()
+                .filter(goalId -> landscapeId.equals(landscapeService.getLandscapeIdForGoal(goalId)))
+                .filter(goalId -> isCountedAtomicGoal(projection.structuralGoals().get(goalId)))
+                .toList();
     }
 
     /** Explicitly selected subjects with targets; foreign prerequisites do not select another subject. */
@@ -4960,17 +4965,54 @@ public class LearnerService {
     }
 
     /**
-     * Catalog retirements, assessments retained only for history in the learner's matched view, and what the course
-     * rule of tasks takes out for the learner ({@link #courseExcludedGoalIds(Learner, String)}). Stored plans omit them
-     * from execution while retaining their original blocks.
+     * Catalog retirements, assessments retained only for history in the learner's matched view, what the course
+     * rule of tasks takes out for the learner ({@link #courseExcludedGoalIds(Learner, String)}), and every other goal of
+     * the subject's catalog that has left the learner's current learning scope
+     * ({@link #goalsOutsideLearningScope(Learner, String)}). Stored plans omit them from execution while retaining their
+     * original blocks.
      */
     Set<String> retiredGoalIds(Learner learner, String landscapeId) {
         Set<String> retired = catalogRetiredGoalIds(learner, landscapeId);
         Set<String> courseExcluded = courseExcludedGoalIds(learner, landscapeId);
-        if (courseExcluded.isEmpty()) return retired;
+        Set<String> outsideScope = goalsOutsideLearningScope(learner, landscapeId);
+        if (courseExcluded.isEmpty() && outsideScope.isEmpty()) return retired;
         Set<String> all = new HashSet<>(retired);
         all.addAll(courseExcluded);
+        all.addAll(outsideScope);
         return all;
+    }
+
+    /**
+     * The atomic goals of the subject's catalog that lie outside the learner's current learning scope of that subject
+     * ({@link #planningScopeAtomicGoalIds}). A stored plan reads a goal it captured as absent once the goal has left
+     * that scope, like a retired goal (Product Owner, 7 December 2026): a catalog correction, the course rule of tasks
+     * or the learner's own choice of course or extensions; the cause plays no part. Blocks, receipts, results and
+     * fingerprints stay as stored. A goal the catalog does not know is not named here and still makes the plan
+     * outdated; a plan of a deselected subject stays history, so nothing is named for it; and a new selection must
+     * still lie in the scope, because saving checks the submitted goals against the scope itself.
+     */
+    Set<String> goalsOutsideLearningScope(Learner learner, String landscapeId) {
+        if (learner == null || landscapeId == null || learner.getSelectedCurriculum() == null
+                || learner.getSelectedCurriculum().isBlank() || !hasCompletedPersonalCurriculum(learner)
+                || !isUnitAssignmentSubjectSelected(learner, landscapeId)) return Set.of();
+        SkillLandscape landscape = landscapeService.getById(landscapeId);
+        if (landscape == null || landscape.getGoals() == null) return Set.of();
+        GoalProjection projection = getGoalProjection(learner.getSelectedCurriculum(), learner.getPersonalCurriculum());
+        if (projection.targetGoalIds().isEmpty()) return Set.of();
+        Set<String> scope = new HashSet<>(planningScopeAtomicGoalIds(projection, landscapeId));
+        // Without any scope the plan cannot be evaluated at all; it reads as before.
+        if (scope.isEmpty()) return Set.of();
+        Set<String> outside = new HashSet<>();
+        for (LearningGoal goal : landscape.getGoals()) {
+            // Only atomic goals: a cluster or section can be a block's focus and is never read away here.
+            if (goal == null || goal.getId() == null || scope.contains(goal.getId())
+                    || "cluster".equals(goal.getType())
+                    || ((goal.getType() == null || goal.getType().isBlank())
+                            && goal.getContains() != null && !goal.getContains().isEmpty())
+                    || !landscapeId.equals(landscapeService.getLandscapeIdForGoal(goal.getId()))) continue;
+            outside.add(goal.getId());
+        }
+        return outside;
     }
 
     /**
@@ -5021,7 +5063,9 @@ public class LearnerService {
      * fingerprints remain capture evidence and are never rewritten by this read.
      * Unplanned additions and content-only edits do not invalidate unchanged
      * blocks. Missing targets, changed foci or prerequisite schedules do. A goal
-     * the catalog has retired does not: the rest of the plan stays valid.
+     * the catalog has retired does not, and neither does a goal of the catalog that
+     * has left the learner's learning scope of the subject (7 December 2026): the
+     * rest of the plan stays valid. A goal the catalog does not know still does.
      */
     @Transactional(readOnly = true)
     public boolean isLearningPlanCompatible(
@@ -16913,9 +16957,14 @@ public class LearnerService {
                 "LEARNING_PLAN_IMPORT"));
     }
 
-    /** The blocks of a restored plan as they apply today, with the scope they were read against. */
+    /**
+     * The blocks of a restored plan as they apply today, with the scope they were read against, and the blocks that
+     * are stored: the same, except that a plan holding goals that have left the learner's learning scope is stored as
+     * the backup held it ({@link #readRestoredLearningPlan}).
+     */
     private record RestoredPlanReading(LearnerPlanningScopeResponse scope,
-            List<LearnerLearningPlanApi.Block> blocks, Map<Set<String>, Set<String>> capturedSelections) { }
+            List<LearnerLearningPlanApi.Block> blocks, Map<Set<String>, Set<String>> capturedSelections,
+            List<LearnerLearningPlanApi.Block> storedBlocks) { }
 
     /**
      * Reads a plan of the backup against today's curriculum: subject, goals, sections, exam topics
@@ -16933,10 +16982,15 @@ public class LearnerService {
         // The import runs without the course rule of tasks, so only the catalog's retirements leave here.
         List<LearnerLearningPlanApi.Block> restorableBlocks = LearnerLearningPlanService.withoutRetiredGoals(
                 portableBlocks, catalogRetiredGoalIds(learner, landscapeId));
-        Map<Set<String>, Set<String>> capturedSelections = learningPlanCapturedSelections(restorableBlocks);
+        // A goal of the catalog that has left the learner's learning scope (7 December 2026) is read as absent, as
+        // in a stored plan. The plan is then stored as the backup held it, as the course rule of tasks keeps it, so a
+        // goal that comes back into the scope is read again. The plan is checked as it reads today.
+        List<LearnerLearningPlanApi.Block> readableBlocks = LearnerLearningPlanService.withoutRetiredGoals(
+                restorableBlocks, goalsOutsideLearningScope(learner, landscapeId));
+        Map<Set<String>, Set<String>> capturedSelections = learningPlanCapturedSelections(readableBlocks);
         List<LearnerLearningPlanApi.Block> normalizedBlocks =
                 LearnerLearningPlanService.normalizeBlocks(
-                        restorableBlocks,
+                        readableBlocks,
                         scope,
                         Set.of(),
                         true);
@@ -16948,7 +17002,11 @@ public class LearnerService {
         normalizedBlocks = orderLearningPlanBlocksByPrerequisites(
                 learner.getSkillpilotId(),
                 normalizedBlocks);
-        return new RestoredPlanReading(scope, normalizedBlocks, capturedSelections);
+        // Stored as held only where the plan reads today exactly as the backup held it without those goals, which a
+        // stored plan needs to stay valid; otherwise the plan is stored as read, as a backup with a retired goal is.
+        boolean keptAsHeld = !readableBlocks.equals(restorableBlocks) && normalizedBlocks.equals(readableBlocks);
+        return new RestoredPlanReading(scope, normalizedBlocks, capturedSelections,
+                keptAsHeld ? restorableBlocks : normalizedBlocks);
     }
 
     /** A plan of the backup that was read against today's curriculum, with its fingerprint. */
@@ -16959,6 +17017,7 @@ public class LearnerService {
         plan.setLearner(learner);
         plan.setLandscapeId(landscapeId);
         plan.setCurriculumId(reading.scope().curriculumId());
+        // The fingerprint records the plan as it reads today.
         plan.setScopeFingerprint(learningPlanFingerprint(
                 learner.getSkillpilotId(),
                 landscapeId,
@@ -16966,7 +17025,7 @@ public class LearnerService {
                 reading.capturedSelections()));
         plan.setRevision(1);
         plan.setPlanLabel(planLabel);
-        plan.setBlocksJson(portableBlocksJson(orderedBlocks));
+        plan.setBlocksJson(portableBlocksJson(reading.storedBlocks()));
         plan.setCapturedAt(reading.scope().capturedAt());
         return plan;
     }

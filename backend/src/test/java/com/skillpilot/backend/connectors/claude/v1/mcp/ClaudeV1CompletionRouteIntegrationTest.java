@@ -4474,10 +4474,14 @@ class ClaudeV1CompletionRouteIntegrationTest {
         // them) and stays valid while the rest carries; when nothing is left it is outdated and the learner saves it
         // anew. The backup restores the block as it held it, and nothing stored changes. A block the rule does not
         // touch, and every block of both courses, reads as captured.
+        // Since 7 December 2026 the same holds for every goal of the catalog that has left the learner's learning scope
+        // for another reason, a catalog correction for example: the planning scope decides what the plan reads.
         replayCourseExcluded = courseExcludedGoalIds(subject);
+        var planningScope = java.util.Set.copyOf(learners.getPlanningScope(learnerId, subject).scopeAtomicGoalIds());
         var expected = captured.stream().map(entry -> new LearnerLearningPlanApi.Block(entry.id(), entry.kind(),
                 entry.goalId(), entry.title(), entry.startDate(), entry.endDate(), entry.date(),
-                entry.atomicGoalIds().stream().filter(id -> !replayCourseExcluded.contains(id)).toList(),
+                entry.atomicGoalIds().stream().filter(id -> !replayCourseExcluded.contains(id)
+                        && planningScope.contains(id)).toList(),
                 entry.goalIds(), entry.active(), entry.unitAssignment())).toList();
         boolean nothingLeft = expected.stream().allMatch(entry -> entry.atomicGoalIds().isEmpty());
         var original = learningPlans.getPlan(learnerId, subject, day);

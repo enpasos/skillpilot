@@ -1,6 +1,7 @@
 package com.skillpilot.backend.service;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -37,6 +38,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.util.AopTestUtils;
 import org.springframework.test.util.ReflectionTestUtils;
+import org.springframework.web.server.ResponseStatusException;
 
 /**
  * The course rule for tasks (Product Owner, 5 December 2026) on the real catalog: a course offers a task only when
@@ -65,6 +67,8 @@ class CourseTaskScopeIntegrationTest {
     /** Two further tasks of "Übungen Q2" that both courses offer. */
     private static final List<String> SHARED_Q2_TASKS = List.of("82feb329-c3bc-58ba-a5b0-6ccdf226dbeb",
             "b15f3e47-6051-5382-aa86-1e4f09e245d5");
+    /** The Hessian Q2 topic "Induktion", a section of the Grundkurs view. */
+    private static final String INDUCTION_SECTION = "he-physics-topic-b2b74d0a-575c-5c6b-8e24-b0b0f32c1126";
     /** The catalog cluster "Übungen Q2". */
     private static final String EXERCISES_Q2 = "9dd7c596-a751-523c-acba-916f73e900a5";
     /** The parts A to D of the Hessian E.1 unit assignment. */
@@ -353,6 +357,159 @@ class CourseTaskScopeIntegrationTest {
         assertThat(read.blocks()).hasSize(3);
     }
 
+    // Product Owner, 7 December 2026: a stored plan reads without every goal of the catalog that has left the learner's
+    // learning scope of the plan's subject, like a retired goal, whatever the cause (a catalog correction, the course
+    // rule, the learner's own course or extension choice). Blocks, receipts, results and fingerprints stay as stored. A
+    // goal the catalog does not know still makes the plan outdated, a deselected subject keeps its plan as history, and
+    // a new selection must still lie in the scope. The tests below stand for a catalog correction: the stored Grundkurs
+    // plan holds an understanding goal that lies outside the Grundkurs today and that neither the catalog retires nor the
+    // course rule takes out, as a plan captured before a correction took it out of the Grundkurs holds it.
+
+    @Test
+    void aStoredPlanReadsWithoutAGoalThatLeftTheLearnersScopeAndStaysValid() throws Exception {
+        String learnerId = learner(PHYSICS, "DE-HE", "SekII", null, "GK");
+        LocalDate today = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        LocalDate monday = today.with(DayOfWeek.MONDAY);
+        String left = goalsOutsideTheGrundkurs(learnerId, 1).getFirst();
+        learningPlans.upsert(learnerId, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Q2", List.of(
+                block("q2", monday, SHARED_Q2_TASKS))), today);
+        List<String> captured = List.of(SHARED_Q2_TASKS.get(0), left, SHARED_Q2_TASKS.get(1));
+        storeCapturedBlocks(learnerId, List.of(block("q2", monday, captured)));
+        List<Object> stored = storedRow(learnerId);
+
+        // The plan view, the compatibility check, the plan list, the status and the frontier read it without the goal.
+        var read = learningPlans.getPlan(learnerId, PHYSICS, today);
+        assertThat(read.stale()).isFalse();
+        assertThat(read.blocks()).singleElement().satisfies(block ->
+                assertThat(block.atomicGoalIds()).containsExactlyElementsOf(SHARED_Q2_TASKS));
+        assertThat(learnerService.isLearningPlanCompatible(learnerId, ROOT, PHYSICS, storedBlocks(learnerId))).isTrue();
+        assertThat(learningPlans.getPlans(learnerId, today).plans()).singleElement()
+                .satisfies(summary -> assertThat(summary.stale()).isFalse());
+        learningPlans.getCoachTodayStatus(learnerId, "de");
+        assertThat(learnerService.getUncompactedRichFrontier(learnerId)).extracting(FrontierGoal::id).doesNotContain(left);
+        assertThat(storedRow(learnerId)).as("no read writes the plan").isEqualTo(stored);
+
+        // A backup holds the block as stored, and its restore keeps it so and reads it without the goal.
+        var backup = learnerService.exportLearner(learnerId);
+        assertThat(mapper.writeValueAsString(backup.data().learningPlans())).contains(left);
+        learnerService.importLearner(learnerId, backup);
+        var row = planRepository.findByLearner_SkillpilotIdAndLandscapeId(learnerId, PHYSICS).orElseThrow();
+        assertThat(row.getCurriculumId()).isEqualTo(ROOT);
+        assertThat(storedBlocks(learnerId).getFirst().atomicGoalIds()).containsExactlyElementsOf(captured);
+        var restored = learningPlans.getPlan(learnerId, PHYSICS, today);
+        assertThat(restored.stale()).isFalse();
+        assertThat(restored.blocks().getFirst().atomicGoalIds()).containsExactlyElementsOf(SHARED_Q2_TASKS);
+
+        // Editing saves what the plan reads; a new selection of the goal is still refused.
+        var edited = learningPlans.upsert(learnerId, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(
+                restored.revision(), "Q2", restored.blocks()), today);
+        assertThat(edited.stale()).isFalse();
+        assertThat(edited.blocks().getFirst().atomicGoalIds()).containsExactlyElementsOf(SHARED_Q2_TASKS);
+        assertThatThrownBy(() -> learningPlans.upsert(learnerId, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(
+                edited.revision(), "Q2", List.of(block("q2", monday, captured))), today))
+                .isInstanceOfSatisfying(ResponseStatusException.class, failure -> {
+                    assertThat(failure.getStatusCode().value()).isEqualTo(400);
+                    assertThat(failure.getReason()).contains("Unknown atomicGoalIds").contains(left);
+                });
+    }
+
+    @Test
+    void aPlanWhoseBlockHeldOnlyGoalsThatLeftTheScopeStaysValidAndContinuesWithTheNextPlannedGoal() throws Exception {
+        String learnerId = learner(PHYSICS, "DE-HE", "SekII", null, "GK");
+        LocalDate today = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        LocalDate monday = today.with(DayOfWeek.MONDAY);
+        List<String> left = goalsOutsideTheGrundkurs(learnerId, 2);
+        String induction = "composition:de-he-gym-sekii-physics-gk:structure:" + INDUCTION_SECTION;
+        List<String> inductionGoals = learnerService.resolveLearningPlanGoalIds(learnerId, PHYSICS, List.of(induction));
+        assertThat(inductionGoals).isNotEmpty().doesNotContainAnyElementsOf(left);
+        learningPlans.upsert(learnerId, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Q2", List.of(
+                block("induction", monday, induction, List.of(inductionGoals.getFirst())),
+                block("q2", monday, SHARED_Q2_TASKS))), today);
+        // The block under "Induktion" had captured only goals that a later correction took out of the Grundkurs.
+        storeCapturedBlocks(learnerId, List.of(block("induction", monday, induction, left),
+                block("q2", monday, SHARED_Q2_TASKS)));
+        List<Object> stored = storedRow(learnerId);
+        // The learner has passed what the two tasks require, so both are open, planned and can be started.
+        Learner learner = learners.findById(learnerId).orElseThrow();
+        var prerequisites = new CompletionProfileCompiler().normalizePrerequisites(
+                learnerService.getLearningPlanCompletionContext(learnerId).canonicalGoals());
+        Set<String> passed = new java.util.LinkedHashSet<>();
+        SHARED_Q2_TASKS.forEach(task -> passed.addAll(prerequisites.transitivePrerequisites(task)));
+        SHARED_Q2_TASKS.forEach(passed::remove);
+        masteries.saveAllAndFlush(passed.stream().map(id -> new Mastery(learner, id, 1.0)).toList());
+        learner.setFollowLearningPlans(true);
+        learners.saveAndFlush(learner);
+
+        var read = learningPlans.getPlan(learnerId, PHYSICS, today);
+        assertThat(read.stale()).isFalse();
+        assertThat(read.blocks()).flatExtracting(LearnerLearningPlanApi.Block::atomicGoalIds)
+                .containsExactlyElementsOf(SHARED_Q2_TASKS);
+        assertThat(learnerService.isLearningPlanCompatible(learnerId, ROOT, PHYSICS, storedBlocks(learnerId))).isTrue();
+        // "weiter": the plan's next goal is the first open planned goal, and the explicit continuation starts it.
+        assertThat(read.nextEligibleGoal()).isNotNull();
+        assertThat(read.nextEligibleGoal().goalId()).isEqualTo(SHARED_Q2_TASKS.getFirst());
+        var resumed = learningPlans.resumeExplicitly(learnerId, new LearnerLearningPlanApi.ReconcileRequest(today));
+        assertThat(resumed.activeGoalId()).isEqualTo(SHARED_Q2_TASKS.getFirst());
+        assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(SHARED_Q2_TASKS.getFirst());
+        // With AutoPilot on, passing it hands over to the next planned goal.
+        learnerService.setPreferences(learnerId, null, true, true);
+        learnerService.setMastery(learnerId, new com.skillpilot.backend.api.MasteryUpdateRequest(
+                Map.of(SHARED_Q2_TASKS.getFirst(), 1.0), SHARED_Q2_TASKS.getFirst()));
+        assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(SHARED_Q2_TASKS.get(1));
+        assertThat(storedRow(learnerId)).as("nothing reads the plan into storage").isEqualTo(stored);
+    }
+
+    @Test
+    void aGoalTheCatalogDoesNotKnowStillMakesAStoredPlanOutdated() throws Exception {
+        String learnerId = learner(PHYSICS, "DE-HE", "SekII", null, "GK");
+        LocalDate today = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        LocalDate monday = today.with(DayOfWeek.MONDAY);
+        String unknown = "00000000-0000-4000-8000-000000071207";
+        assertThat(landscapes.getGoalDefinition(unknown)).isNull();
+        learningPlans.upsert(learnerId, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Q2", List.of(
+                block("q2", monday, SHARED_Q2_TASKS))), today);
+        storeCapturedBlocks(learnerId, List.of(block("q2", monday,
+                List.of(SHARED_Q2_TASKS.get(0), unknown, SHARED_Q2_TASKS.get(1)))));
+        List<Object> stored = storedRow(learnerId);
+
+        assertThat(learningPlans.getPlan(learnerId, PHYSICS, today).stale()).isTrue();
+        assertThat(learnerService.isLearningPlanCompatible(learnerId, ROOT, PHYSICS, storedBlocks(learnerId))).isFalse();
+        assertThat(storedRow(learnerId)).isEqualTo(stored);
+    }
+
+    @Test
+    void aPlanOfADeselectedSubjectStaysHistory() throws Exception {
+        String learnerId = learner(PHYSICS, "DE-HE", "SekII", null, "GK");
+        Learner learner = learners.findById(learnerId).orElseThrow();
+        Map<String, Object> config = mapper.readValue(learner.getPersonalCurriculum(), new TypeReference<>() { });
+        config.put(MATHEMATICS, new LinkedHashMap<>(Map.of("selected", true, "filterId", "GK")));
+        learner.setPersonalCurriculum(mapper.writeValueAsString(config));
+        learners.saveAndFlush(learner);
+        LocalDate today = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        LocalDate monday = today.with(DayOfWeek.MONDAY);
+        String left = goalsOutsideTheGrundkurs(learnerId, 1).getFirst();
+        learningPlans.upsert(learnerId, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Q2", List.of(
+                block("q2", monday, SHARED_Q2_TASKS))), today);
+        List<String> captured = List.of(SHARED_Q2_TASKS.get(0), left, SHARED_Q2_TASKS.get(1));
+        storeCapturedBlocks(learnerId, List.of(block("q2", monday, captured)));
+        assertThat(learnerService.isLearningPlanCompatible(learnerId, ROOT, PHYSICS, storedBlocks(learnerId))).isTrue();
+
+        // The learner deselects Physics: the plan is history, and it reads as stored, not without the goal.
+        Learner deselecting = learners.findById(learnerId).orElseThrow();
+        Map<String, Object> withoutPhysics = mapper.readValue(deselecting.getPersonalCurriculum(), new TypeReference<>() { });
+        withoutPhysics.put(PHYSICS, new LinkedHashMap<>(Map.of("selected", false, "filterId", "GK")));
+        deselecting.setPersonalCurriculum(mapper.writeValueAsString(withoutPhysics));
+        learners.saveAndFlush(deselecting);
+        List<Object> stored = storedRow(learnerId);
+        assertThat(learnerService.getPersonalCurriculumSubjectIds(learnerId)).contains(MATHEMATICS).doesNotContain(PHYSICS);
+        assertThat(learnerService.isLearningPlanCompatible(learnerId, ROOT, PHYSICS, storedBlocks(learnerId))).isFalse();
+        Object service = AopTestUtils.getUltimateTargetObject(learnerService);
+        Set<String> readAway = ReflectionTestUtils.invokeMethod(service, "retiredGoalIds",
+                learners.findById(learnerId).orElseThrow(), PHYSICS);
+        assertThat(readAway).doesNotContain(left);
+        assertThat(storedRow(learnerId)).isEqualTo(stored);
+    }
+
     @Test
     void theCardsOfGoalsThatLeftTheCourseAreNotCountedAndNoCardIsReleasedWithoutLearning() throws Exception {
         String grundkurs = learner(PHYSICS, "DE-HE", "SekII", null, "GK");
@@ -443,9 +600,47 @@ class CourseTaskScopeIntegrationTest {
     }
 
     private static LearnerLearningPlanApi.Block block(String id, LocalDate start, List<String> goals) {
-        String focus = EXERCISES_Q2;
+        return block(id, start, EXERCISES_Q2, goals);
+    }
+
+    private static LearnerLearningPlanApi.Block block(String id, LocalDate start, String focus, List<String> goals) {
         return new LearnerLearningPlanApi.Block(id, "learning", focus, id, start, start.plusDays(6), null, goals,
                 List.of(focus), true);
+    }
+
+    /**
+     * Understanding goals of the Hessian Physics catalog that the Leistungskurs plans and the Grundkurs does not, and that
+     * neither the catalog retires nor the course rule of tasks takes out of the Grundkurs, in ID order.
+     */
+    private List<String> goalsOutsideTheGrundkurs(String grundkurs, int count) throws Exception {
+        Set<String> inGrundkurs = Set.copyOf(learnerService.getPlanningScope(grundkurs, PHYSICS).scopeAtomicGoalIds());
+        Set<String> courseRule = excluded(grundkurs);
+        String leistungskurs = learner(PHYSICS, "DE-HE", "SekII", null, "LK");
+        List<String> chosen = learnerService.getPlanningScope(leistungskurs, PHYSICS).scopeAtomicGoalIds().stream()
+                .filter(id -> !inGrundkurs.contains(id) && !courseRule.contains(id))
+                .filter(id -> {
+                    LearningGoal goal = landscapes.getGoalDefinition(id);
+                    return goal != null && !CourseTaskScope.isTask(goal) && !CompletionProfileCompiler.isMemory(goal)
+                            && (goal.getExtendedData() == null
+                                    || !"excluded".equals(goal.getExtendedData().get("applicabilityProjection")));
+                })
+                .sorted().limit(count).toList();
+        assertThat(chosen).hasSize(count);
+        return chosen;
+    }
+
+    /** Writes blocks into the stored row as a plan captured before its learner's scope changed holds them. */
+    private void storeCapturedBlocks(String learnerId, List<LearnerLearningPlanApi.Block> blocks) throws Exception {
+        var row = planRepository.findByLearner_SkillpilotIdAndLandscapeId(learnerId, PHYSICS).orElseThrow();
+        row.setBlocksJson(mapper.writeValueAsString(blocks));
+        planRepository.saveAndFlush(row);
+    }
+
+    /** Everything the stored plan row holds that a read must not change. */
+    private List<Object> storedRow(String learnerId) {
+        var row = planRepository.findByLearner_SkillpilotIdAndLandscapeId(learnerId, PHYSICS).orElseThrow();
+        return java.util.Arrays.asList(row.getId(), row.getBlocksJson(), row.getRevision(), row.getScopeFingerprint(),
+                row.getCurriculumId(), row.getCapturedAt(), row.getPlanLabel());
     }
 
     private String storedBlocksJson(String learnerId) {
