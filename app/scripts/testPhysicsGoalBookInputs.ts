@@ -4556,15 +4556,39 @@ const kkPreviousSha = (path: string) => psPlaceReceipt.views.find(item => item.p
   ?? pePlaceReceipt.views.find(item => item.path === path)?.currentSha256
   ?? h2PlaceReceipt.views.find(item => item.path === path)?.currentSha256
   ?? h1OrPilotSha.get(path)
+// Replay the course-boundary case 6 (7 December 2026) before KK. It removes the three Leistungskurs prerequisites of
+// the AC circuit goal ef0f2391; the generators then rewrite 63 views (learning places and preparation order) and keep
+// every raw role.
+const k6PlaceReceiptPath = 'curricula/DE/Gymnasium/quality/learning-units/physics-course-boundary-case-6-2026-12-07/reference-place-successor.actual.json'
+const k6PlaceReceipt = readJson<HessenRelocationReceipt>(k6PlaceReceiptPath)
+assert.equal(k6PlaceReceipt.predecessorPath, kkPlaceReceiptPath)
+assert.equal(k6PlaceReceipt.predecessorSha256, sha256(readFileSync(resolve(repoRoot, kkPlaceReceiptPath), 'utf8')))
+const k6UnchangedViewNames = new Set(['de-bw-gk', 'de-bw-lk', 'de-bw-seki', 'de-bw-sekii-gk', 'de-bw-sekii-lk',
+  'de-by-gk', 'de-by-seki', 'de-by-sekii-gk', 'de-de-gym-physics-lk', 'de-de-gym-seki-physics',
+  'de-de-gym-sekii-physics-lk', 'de-he-lk', 'de-he-lk-g8', 'de-he-lk-g9', 'de-he-seki-g8', 'de-he-seki-g9',
+  'de-he-sekii-lk', 'de-hh-lk', 'de-hh-sekii-lk', 'de-ni-lk', 'de-ni-sekii-lk', 'de-nw-lk', 'de-nw-sekii-lk',
+  'de-sl-lk', 'de-sl-sekii-lk', 'de-th-lk', 'de-th-sekii-lk'])
+const k6ExpectedPaths = allPhysicsViewPaths.filter(path => !k6UnchangedViewNames.has(path.split('/').at(-1)!.replace(/\.view\.json$/u, '')))
+assert.equal(k6ExpectedPaths.length, 63)
+assert.deepEqual(k6PlaceReceipt.views.map(row => row.path).sort(compareCodePoints), k6ExpectedPaths)
+const k6PriorRawByPath = new Map<string, string>()
+for (const row of k6PlaceReceipt.views) {
+  const {priorRaw, before, after} = replayHessenRelocation(row, readFileSync(resolve(repoRoot, row.path), 'utf8'),
+    kkPlaceReceipt.views.find(item => item.path === row.path)?.currentSha256 ?? kkPreviousSha(row.path))
+  assert.deepEqual(collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById),
+    collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById), row.path)
+  k6PriorRawByPath.set(row.path, priorRaw)
+}
+const k6PriorOrCurrentRaw = (path: string) => k6PriorRawByPath.get(path) ?? readFileSync(resolve(repoRoot, path), 'utf8')
 const kkPriorRawByPath = new Map<string, string>()
 for (const row of kkPlaceReceipt.views) {
-  const {priorRaw, before, after} = replayHessenRelocation(row, readFileSync(resolve(repoRoot, row.path), 'utf8'),
+  const {priorRaw, before, after} = replayHessenRelocation(row, k6PriorOrCurrentRaw(row.path),
     kkPreviousSha(row.path))
   assert.deepEqual(collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById),
     collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById), row.path)
   kkPriorRawByPath.set(row.path, priorRaw)
 }
-const kkPriorOrCurrentRaw = (path: string) => kkPriorRawByPath.get(path) ?? readFileSync(resolve(repoRoot, path), 'utf8')
+const kkPriorOrCurrentRaw = (path: string) => kkPriorRawByPath.get(path) ?? k6PriorOrCurrentRaw(path)
 const psPriorRawByPath = new Map<string, string>()
 for (const row of psPlaceReceipt.views) {
   const {priorRaw, before, after} = replayHessenRelocation(row, kkPriorOrCurrentRaw(row.path),
