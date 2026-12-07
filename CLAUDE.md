@@ -30,11 +30,12 @@ start, also in the Cockpit). With AutoPilot on, another
 reachable goal stays selectable on request. The context a saved result
 returns leaves `frontier` empty beside the automatic successor; each
 instruction of such a result must send the coach to a fresh context when the
-learner names another goal (5 December 2026). Claude first; since
-7 December 2026 these rules hold in the ChatGPT lane too (offer in `options`
-and `frontier`, the plan's next goal as the first option, a plain "weiter"
-chooses it through `set_skillpilot_active_goal`), and only the AutoPilot
-choice in the read waits for plugin 1.2.3; Gemini unchanged. See the decision
+learner names another goal (5 December 2026). Claude first; in the ChatGPT
+lane these rules were built on 7 December 2026 (PR #413) and are in force
+from its deployment (offer in `options` and `frontier`, the plan's next goal
+as the first option, a plain "weiter" chooses it through
+`set_skillpilot_active_goal`), and only the AutoPilot choice in the read
+waits for plugin 1.2.3; Gemini unchanged. See the decision
 near the top of `AGENTS.md`.
 
 **Learning focus (Product Owner, 3 December 2026).** The course planning
