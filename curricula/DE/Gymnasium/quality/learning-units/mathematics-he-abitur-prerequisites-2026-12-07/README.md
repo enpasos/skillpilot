@@ -1,51 +1,76 @@
 # Paket MA: fachliche Voraussetzungen der 27 hessischen Abituraufgaben in Mathematik
 
-Stand: 7. Dezember 2026. Basis: `bd601fde4d` (Paket MS). Zweig `feat/mathe-he-abitur-voraussetzungen`.
+Stand: 7. Dezember 2026, Korrekturfassung nach dem unabhängigen Review. Basis: `bd601fde4d` (Paket MS). Zweig
+`feat/mathe-he-abitur-voraussetzungen`.
 
 Die 27 hessischen Abitur-Prüfungsvorschläge im Mathematikkatalog (13 Grundkurs, 14 Leistungskurs, Cluster
-`9ad83149` und `464a6024`) verlangten bisher nur die Fach-Eröffnung `71cec9fb` („Warum Mathematik?“). Sie prüften
-für die Einheitenregel nichts und standen außerhalb jeder Einheit. Jetzt verlangen sie, was sie prüfen
-(`requires`), und rechnen an, was ein Bestehen belegt (`examData.coveredGoalIds`).
+`9ad83149` und `464a6024`) verlangten vor MA nur die Fach-Eröffnung `71cec9fb` („Warum Mathematik?“). Sie prüften
+für die Einheitenregel nichts und standen außerhalb jeder Einheit.
 
-Grundlage ist die nur lesend erstellte Zuordnung von Codex (`tmp/ma-handover/codex/antwort-abitur.md`, außerhalb
-des Repositorys). Jede Kante habe ich gegen Aufgabentext und Musterlösung im Katalog geprüft. Die Kanten sind
-fachliche Zuordnungen, keine Quellbehauptung. Die Aufgabenbank
-(`curricula/DE/Gymnasium/input/HE/abi/Mathe/task_bank.json`) bleibt unverändert, ihre `goalRefs` bleiben leer.
-Aufgabentexte und Musterlösungen bleiben unverändert.
+Die erste Fassung von MA (`2cd7a09127` bis `5ada57f464`) gab ihnen 56 fachliche Kanten und 82 Anrechnungen. Das
+unabhängige Review hielt sie für nicht mergefähig. Der Kern: Das Backend liest `examData.coveredGoalIds` nicht. Ein
+Bestehen erlässt die ganze Voraussetzungshülle der Aufgabe (`CompletionApplicationService`, `CompletionEvaluator`,
+`LearnerService.ownDemand`). Eine Kante auf ein gebündeltes Ziel, das die Aufgabe nur zum Teil prüft, nahm damit auch
+die ungeprüften Teile aus der Lernpflicht.
+
+Diese Fassung setzt deshalb die Regeln R1 bis R6 um. Eine Aufgabe verlangt nur noch Ziele, die sie vollständig
+prüft. Grundlage ist die nur lesend erstellte Zuordnung von Codex nach diesen Regeln
+(`tmp/ma-handover/codex/antwort-abitur-2.md`, außerhalb des Repositorys). Ich habe jede Zeile gegen Aufgabentext,
+Musterlösung und Bewertungsschritte geprüft und übernehme sie ohne Abweichung.
+
+Die Kanten sind fachliche Zuordnungen, keine Quellbehauptung. Aufgabentexte, Musterlösungen und die Aufgabenbank
+(`curricula/DE/Gymnasium/input/HE/abi/Mathe/task_bank.json`, ihre `goalRefs` bleiben leer) sind unverändert.
+
+## Regeln R1 bis R6
+
+- **R1 Vollständig geprüft.** Eine Aufgabe verlangt direkt nur atomare Ziele, die sie vollständig prüft.
+  - Vollständig heißt: Jede Teilkompetenz, die die Zielbeschreibung nennt, verlangt mindestens ein Bewertungsschritt.
+    Eine Methode der Musterlösung zählt nur, wenn ein Bewertungsschritt sie verlangt.
+  - Prüft die Aufgabe ein gebündeltes Ziel nur zum Teil, verlangt sie stattdessen das engste Ziel aus dessen
+    Voraussetzungskette, das sie vollständig prüft.
+  - Gibt es keines, entfällt die Kante.
+- **R2 Gewicht.** Die Bestehensgrenze bleibt außer Betracht. Dass ein Bestehen die ganze Voraussetzungshülle erlässt,
+  ist das angenommene Modell für alle Prüfungen.
+- **R3 Hülle.** Was über die Voraussetzungen eines verlangten Ziels erreicht wird, gilt als mitgeprüft. R1 gilt nur für
+  die direkten Kanten.
+- **R4 Form.** Die Kanten sind azyklisch, je Aufgabe transitiv minimal und kurszulässig.
+  - Eine Grundkursaufgabe verlangt nur Ziele mit GK-Tag, und deren Hülle enthält kein reines LK-Ziel.
+  - Die Kursregel (`app/src/utils/courseTaskScope.ts`, `CourseTaskScope` im Backend) blendet keine der 13
+    GK-Aufgaben aus.
+- **R5 Leere Liste.** Bleibt keine Kante, behält die Aufgabe nur die Eröffnung `71cec9fb`. Sie prüft ausdrücklich
+  nichts und hat `coveredGoalIds: []`.
+- **R6 Anrechnung für Lehrkräfte.** `coveredGoalIds` sind die direkten Kanten und die Ziele ihrer Hülle, die die
+  Aufgabe ausdrücklich und vollständig prüft. Das Feld dient nur der Kursplanung der Lehrkräfte
+  (`app/src/utils/coursePlanTopicSelection.ts`). Zur Laufzeit zählt die Hülle aus `requires`.
+
+### Warum Befund 3 nicht umgesetzt ist
+
+Das Review bemängelte, dass die Bestehensgrenzen die Anrechnung nicht sichern. Beispiel: GK A8 ist mit der
+Geradengleichung (3 von 5 BE) bestanden, ohne die Punktprobe.
+
+Nach R2 bleibt das so. Wer mit 60 Prozent besteht, dem erlässt das Bestehen die Voraussetzungshülle. Das ist das
+angenommene Modell für alle Prüfungen des Katalogs, nicht eine Eigenheit dieser 27 Aufgaben. Eine höhere
+Bestehensgrenze oder geänderte offizielle Aufgaben kämen nicht in Frage. Die Antwort auf Befund 3 ist deshalb die
+engere Kantenwahl nach R1, nicht eine andere Grenze.
+
+Dasselbe gilt für frühere Bestehensnachweise: Wer eine der 18 Aufgaben mit Kanten schon bestanden hat, dem erlässt
+das Bestehen jetzt deren Hülle. Es wird keine Mastery geschrieben, der Abschluss ist abgeleitet.
+
 
 ## Änderung im Katalog
 
-- 27 Aufgaben: die Kante auf `71cec9fb` fällt weg, 56 fachliche Kanten kommen hinzu (45 verschiedene Ziele).
-  Mathematik hat damit 1.641 statt 1.612 `requires`-Kanten.
-- 82 Anrechnungen in `examData.coveredGoalIds` bei 26 Aufgaben. Das Feld war vorher bei keiner der 27 Aufgaben
-  gesetzt.
+- 18 Aufgaben verlangen statt `71cec9fb` zusammen 28 fachliche Kanten. Mathematik hat damit 1.622
+  `requires`-Kanten (vor MA 1.612, in der ersten Fassung 1.641).
+- Neun Aufgaben behalten nur `71cec9fb` (R5).
+- Alle 27 Aufgaben haben jetzt das Feld `examData.coveredGoalIds`, die neun ohne Kante mit `[]`. Die 18 übrigen
+  haben zusammen 45 Anrechnungen (erste Fassung: 82). Vor MA war das Feld bei keiner der 27 Aufgaben gesetzt.
 - Sonst ändert sich im Katalog nichts: kein Ziel, kein Text, keine Geltung, keine Kante außerhalb der 27 Aufgaben.
-- `check:transitive-minimality` und `validate:graph` sind grün.
-- Die Änderung je Aufgabe steht in `mathematik-katalogaenderung.actual.json`, jeweils vorher und nachher.
-  Der Generator der Mathematik-Stufenansichten spielt sie für seine geprüften Vorgängerentscheidungen zurück
+- `validate:graph` und `check:transitive-minimality` sind grün.
+- Die Änderung je Aufgabe gegenüber `bd601fde4d` steht in `mathematik-katalogaenderung.actual.json`. Der Generator
+  der Mathematik-Stufenansichten spielt sie für seine geprüften Vorgängerentscheidungen zurück
   (`app/scripts/generateMathDurationCompositionViews.ts`, wie bei H2 bis H6).
-
-### Zwei Ausnahmen aus dem Auftrag
-
-Eine Aufgabe rechnet kein gebündeltes Ziel an, das sie nur zum Teil prüft.
-
-- **GK A9 `64a8a44d`:** `6053aeda` („Erwartungswert, Varianz und Standardabweichung …“) bleibt in `requires`, wird
-  aber nicht angerechnet. Die Aufgabe prüft nur den Erwartungswert. Die Aufgabe hat damit keine Anrechnung. Das
-  Feld `coveredGoalIds` fehlt, wie bei allen Aufgaben des Katalogs ohne Anrechnung.
-- **LK A3 `083079c3`:** `03357e70` („Tests vergleichen und bewerten“) bleibt in `requires`. Angerechnet wird nur
-  `4b58b855` („Fehler 1. und 2. Art deuten“). Fehler zweiter Art und Teststärke prüft die Aufgabe nicht.
-
-### Abweichung von der Codex-Zuordnung (D1)
-
-**GK A1 `65cc2ab6` und LK A1 `57c6506d`:** Die Aufgaben verlangen und rechnen `350fc8b1` an („Monotonie und
-Extremstellen mit der ersten Ableitung untersuchen“), nicht `d5feba00` („Notwendige und hinreichende Bedingungen
-für Extrem- und Wendestellen unterscheiden“).
-
-Grund: Beide Aufgaben unterscheiden Hoch- und Tiefpunkt über den Vorzeichenwechsel der ersten Ableitung.
-`d5feba00` bündelt dazu die Bedingungen mit zweiter und dritter Ableitung für Extrem- und Wendestellen und verlangt
-`b3604df4` („Krümmung und Wendestellen mit der zweiten Ableitung untersuchen“). Die Aufgaben prüfen davon nichts.
-Es gilt dieselbe Regel wie bei den zwei Ausnahmen: kein gebündeltes Ziel anrechnen, das nur zum Teil geprüft wird.
-Als Voraussetzung würde `d5feba00` die zweite und dritte Ableitung vor eine Aufgabe ziehen, die sie nicht braucht.
+- `app/scripts/testTaskUnitPlacement.ts` bindet `requires` und `coveredGoalIds` aller 27 Aufgaben ausdrücklich
+  (Abschnitt 4c, Befund 9). Eine falsche zusätzliche Kante oder Anrechnung lässt den Test scheitern.
 
 ## Die 27 Aufgaben
 
@@ -54,35 +79,35 @@ Als Voraussetzung würde `d5feba00` die zweite und dritte Ableitung vor eine Auf
 `de-he-gym-sekii-math-lk`. „schließt ab“ heißt: Die Aufgabe bleibt in „Prüfungsvorschläge“ unter „Abiturprüfung“ und
 schließt die Oberstufe ab, weil ihre geprüften Ziele in mehreren Halbjahren liegen.
 
-| Aufgabe | ID | Titel | vorher `requires` | nachher `requires` | `coveredGoalIds` | Platz in Hessen (Sek II) |
-|---|---|---|---|---|---|---|
-| GK A1 | `65cc2ab6` | A1 (Analysis, Niveau 1, 5 BE) | `71cec9fb` | `e9ad45b9`, `e9c401b1`, `350fc8b1` | `0b23413e`, `e9ad45b9`, `e9c401b1`, `350fc8b1` | schließt ab „Sekundarstufe II (GK), am Ende“ |
-| GK A2 | `629b1ce0` | A2 (Analysis, Niveau 2 - "Der Deich", 5 BE) | `71cec9fb` | `350fc8b1`, `7c0dee9b`, `e9c401b1`, `70f37fda` | `350fc8b1`, `7c0dee9b`, `e9c401b1`, `70f37fda` | schließt ab „Sekundarstufe II (GK), am Ende“ |
-| GK A3 | `f85d225d` | A3 (Stochastik, Niveau 1, 5 BE) | `71cec9fb` | `d81bc960`, `0408ac7f` | `d81bc960`, `0408ac7f`, `2a1158e5` | wandert nach „Q3.1 Grundlegende Begriffe und Methoden der Stochastik“ |
-| GK A4 | `0c3cd465` | A4 (Lineare Algebra, Niveau 1, 5 BE) | `71cec9fb` | `06de364f` | `06de364f`, `075f1ef2` | wandert nach „Normalenvektor und Koordinatenform einer Ebene“ |
-| GK A5 | `fcb905ce` | A5 (Stochastik, Niveau 1, 5 BE) | `71cec9fb` | `2a1158e5`, `71d1fd4d` | `2a1158e5`, `71d1fd4d` | wandert nach „Baumdiagramme, Ereignisse als Mengen und Vierfeldertafeln“ |
-| GK A6 | `87ce54e8` | A6 (Analysis, Niveau 1, 5 BE) | `71cec9fb` | `350fc8b1` | `b1dcc191`, `845440ce`, `350fc8b1` | wandert nach „Funktionsuntersuchung ganzrationaler Funktionen“ |
-| GK A7 | `341630b3` | A7 (Lineare Algebra, Niveau 2, 5 BE) | `71cec9fb` | `9460c3ff` | `9460c3ff` | wandert nach „Vektoren, Abstände und Skalarprodukt“ |
-| GK A8 | `5c56c1ee` | A8 (Lineare Algebra, Niveau 1, 5 BE) | `71cec9fb` | `7aa1abee` | `525b1da9`, `7aa1abee` | wandert nach „Geraden in Parameterform“ |
-| GK A9 | `64a8a44d` | A9 (Stochastik, Niveau 2, 5 BE) | `71cec9fb` | `6053aeda` | — | wandert nach „Zufallsgrößen und ihre Verteilungen“ |
-| GK B1 | `53de0639` | B1 (Analysis – "Das Algenwachstum", 25 BE) | `71cec9fb` | `886caebc`, `1511b39a`, `fec30a5a`, `848af536` | `c65ecabf`, `886caebc`, `1511b39a`, `fec30a5a`, `d900e0a4`, `848af536` | schließt ab „Sekundarstufe II (GK), am Ende“ |
-| GK B2 | `377e1f12` | B2 (Analysis – "Der Bremstest", 25 BE) | `71cec9fb` | `1511b39a`, `23c8b5f9`, `c1c80b80` | `c65ecabf`, `623cd47f`, `1511b39a`, `23c8b5f9`, `c1c80b80` | schließt ab „Sekundarstufe II (GK), am Ende“ |
-| GK C1 | `3449ecb6` | C1 (Lineare Algebra - "Das Solardach", 15 BE) | `71cec9fb` | `ef1524f1`, `bd3576b8` | `ef1524f1`, `9460c3ff`, `9cc650e0`, `ec6447d1`, `3def350a`, `bd3576b8`, `57b11e9a` | wandert nach „Q2: Analytische Geometrie, Lineare Algebra und Vertiefung der Analysis“ |
-| GK D1 | `c2f6b981` | D1 (Stochastik – "Viren-Screening", 15 BE) | `71cec9fb` | `2a1158e5`, `3e974075`, `9de07e13` | `2a1158e5`, `508292f2`, `3e974075`, `9de07e13` | wandert nach „Q3: Stochastik“ |
-| LK A1 | `57c6506d` | A1 (Analysis, Niveau 1, 5 BE) | `71cec9fb` | `49f9059a`, `350fc8b1`, `0272c501` | `49f9059a`, `350fc8b1`, `0272c501` | wandert nach „Einführungsphase“ |
-| LK A2 | `3a2d5b64` | A2 (Analysis, Niveau 2, 5 BE) | `71cec9fb` | `12f4b957` | `12f4b957`, `a9ed219d`, `b9bbd2a8` | wandert nach „Q1.4 Integrationsmethoden“ |
-| LK A3 | `083079c3` | A3 (Stochastik, Niveau 2, 5 BE) | `71cec9fb` | `03357e70` | `4b58b855` | wandert nach „Fehler erster und zweiter Art, Tests variieren und bewerten“ |
-| LK A4 | `4eaf7b88` | A4 (Lineare Algebra, Niveau 1, 5 BE) | `71cec9fb` | `3def350a`, `57b11e9a` | `3def350a`, `57b11e9a` | wandert nach „Gerade und Ebene: Lage, Schnittpunkt und Winkel“ |
-| LK A5 | `81798ff9` | A5 (Analysis, Niveau 1, 5 BE) | `71cec9fb` | `23589682` | `d0a9e407`, `23589682`, `c65ecabf` | wandert nach „Q1.1 Einführung in die Integralrechnung“ |
-| LK A6 | `8c12d84a` | A6 (Stochastik, Niveau 1, 5 BE) | `71cec9fb` | `c2831918` | `c2831918`, `508292f2` | wandert nach „Bedingte Wahrscheinlichkeit und stochastische Unabhängigkeit“ |
-| LK A7 | `fb48b8f8` | A7 (Analysis, Niveau 2, 5 BE) | `71cec9fb` | `649b673c` | `2afba4a2`, `649b673c` | wandert nach „Integralfunktion und Hauptsatz vertiefen“ |
-| LK A8 | `4a906a0c` | A8 (Lineare Algebra, Niveau 2, 5 BE) | `71cec9fb` | `72dfc164` | `72dfc164` | wandert nach „Vertiefungen zur Vektorrechnung“ |
-| LK A9 | `4e0291cf` | A9 (Lineare Algebra, Niveau 2, 5 BE) | `71cec9fb` | `edaf0bb4` | `edaf0bb4` | wandert nach „Lage zweier Ebenen und Scharen (LK)“ |
-| LK A10 | `0c36723f` | A10 (Stochastik, Niveau 2, 5 BE) | `71cec9fb` | `837b015a` | `837b015a` | wandert nach „Bernoulli-Ketten und Binomialwahrscheinlichkeiten“ |
-| LK B1 | `68a262fc` | B1 (Analysis – "Die Hängebrücke", 30 BE) | `71cec9fb` | `164921f6`, `1511b39a`, `6aed5be9`, `e9114fc2` | `c65ecabf`, `164921f6`, `1511b39a`, `6aed5be9`, `e9114fc2` | schließt ab „Sekundarstufe II (LK), am Ende“ |
-| LK B2 | `5d3fd2c4` | B2 (Analysis – "Wirkstoffkonzentration", 30 BE) | `71cec9fb` | `49f9059a`, `6ca8ad6b`, `b3604df4`, `f4935b24`, `647888d2` | `49f9059a`, `7feaaebd`, `6ca8ad6b`, `b3604df4`, `f4935b24`, `647888d2` | schließt ab „Sekundarstufe II (LK), am Ende“ |
-| LK C1 | `000b2764` | C1 (Lineare Algebra – "Populationsdynamik", 20 BE) | `71cec9fb` | `5e893892`, `8d893e63`, `3d4d510c` | `9bf67cce`, `5e893892`, `10a33d93`, `8d893e63`, `3d4d510c` | wandert nach „Übergangsprozesse und Markov-Ketten“ |
-| LK D1 | `6eb917e6` | D1 (Stochastik – "Viren-Screening & Testgüte", 20 BE) | `71cec9fb` | `2a1158e5`, `3e974075`, `9de07e13` | `2a1158e5`, `508292f2`, `3e974075`, `9de07e13` | wandert nach „Q3: Stochastik“ |
+| Aufgabe | ID | `requires` in `5ada57f464` | `requires` jetzt | `coveredGoalIds` jetzt | Platz in Hessen (Sek II) |
+|---|---|---|---|---|---|
+| GK A1 | `65cc2ab6` | `e9ad45b9`, `e9c401b1`, `350fc8b1` | `e9c401b1` | `e9c401b1` | wandert nach „Funktionsuntersuchung ganzrationaler Funktionen“ (E) |
+| GK A2 | `629b1ce0` | `350fc8b1`, `7c0dee9b`, `e9c401b1`, `70f37fda` | `e9c401b1`, `70f37fda` | `e9c401b1`, `70f37fda`, `623cd47f`, `c65ecabf` | schließt ab „Sekundarstufe II“ |
+| GK A3 | `f85d225d` | `d81bc960`, `0408ac7f` | `71cec9fb` | `[]` | bleibt in „Prüfungsvorschläge“ (prüft kein Ziel vollständig) |
+| GK A4 | `0c3cd465` | `06de364f` | `71cec9fb` | `[]` | bleibt in „Prüfungsvorschläge“ (prüft kein Ziel vollständig) |
+| GK A5 | `fcb905ce` | `2a1158e5`, `71d1fd4d` | `71cec9fb` | `[]` | bleibt in „Prüfungsvorschläge“ (prüft kein Ziel vollständig) |
+| GK A6 | `87ce54e8` | `350fc8b1` | `71cec9fb` | `[]` | bleibt in „Prüfungsvorschläge“ (prüft kein Ziel vollständig) |
+| GK A7 | `341630b3` | `9460c3ff` | `71cec9fb` | `[]` | bleibt in „Prüfungsvorschläge“ (prüft kein Ziel vollständig) |
+| GK A8 | `5c56c1ee` | `7aa1abee` | `7aa1abee` | `7aa1abee` | wandert nach „Geraden in Parameterform“ (Q2.3) |
+| GK A9 | `64a8a44d` | `6053aeda` | `71cec9fb` | `[]` | bleibt in „Prüfungsvorschläge“ (prüft kein Ziel vollständig) |
+| GK B1 | `53de0639` | `886caebc`, `1511b39a`, `fec30a5a`, `848af536` | `886caebc`, `1511b39a` | `886caebc`, `1511b39a`, `c65ecabf` | schließt ab „Sekundarstufe II“ |
+| GK B2 | `377e1f12` | `1511b39a`, `23c8b5f9`, `c1c80b80` | `1511b39a`, `623cd47f` | `1511b39a`, `623cd47f`, `c65ecabf`, `ae20183e` | wandert nach „Einführungsphase“, ans Ende |
+| GK C1 | `3449ecb6` | `ef1524f1`, `bd3576b8` | `ef1524f1`, `bd3576b8` | `ef1524f1`, `bd3576b8`, `3def350a`, `ea4bd128` | wandert nach „Q2: Analytische Geometrie, Lineare Algebra und Vertiefung der Analysis“ |
+| GK D1 | `c2f6b981` | `2a1158e5`, `3e974075`, `9de07e13` | `9de07e13` | `9de07e13`, `e495fa38` | wandert nach „Bernoulli-Ketten und Binomialwahrscheinlichkeiten“ (Q3.2) |
+| LK A1 | `57c6506d` | `49f9059a`, `350fc8b1`, `0272c501` | `49f9059a`, `0272c501` | `49f9059a`, `0272c501`, `c65ecabf` | wandert nach „Einführungsphase“, ans Ende |
+| LK A2 | `3a2d5b64` | `12f4b957` | `12f4b957` | `12f4b957`, `c65ecabf` | wandert nach „Q1.4 Integrationsmethoden“ |
+| LK A3 | `083079c3` | `03357e70` | `d1910e24` | `d1910e24` | wandert nach „Hypothesen und Entscheidungsregel“ (Q3.3) |
+| LK A4 | `4eaf7b88` | `3def350a`, `57b11e9a` | `3def350a` | `3def350a` | wandert nach „Gerade und Ebene: Lage, Schnittpunkt und Winkel“ (Q2.3) |
+| LK A5 | `81798ff9` | `23589682` | `c65ecabf` | `c65ecabf` | wandert nach „Funktionsbegriff, Definitions- und Wertemenge“ (E.1) |
+| LK A6 | `8c12d84a` | `c2831918` | `71cec9fb` | `[]` | bleibt in „Prüfungsvorschläge“ (prüft kein Ziel vollständig) |
+| LK A7 | `fb48b8f8` | `649b673c` | `71cec9fb` | `[]` | bleibt in „Prüfungsvorschläge“ (prüft kein Ziel vollständig) |
+| LK A8 | `4a906a0c` | `72dfc164` | `72dfc164` | `72dfc164` | wandert nach „Vertiefungen zur Vektorrechnung“ (Q2.3) |
+| LK A9 | `4e0291cf` | `edaf0bb4` | `edaf0bb4` | `edaf0bb4` | wandert nach „Lage zweier Ebenen und Scharen (LK)“ (Q2.3) |
+| LK A10 | `0c36723f` | `837b015a` | `71cec9fb` | `[]` | bleibt in „Prüfungsvorschläge“ (prüft kein Ziel vollständig) |
+| LK B1 | `68a262fc` | `164921f6`, `1511b39a`, `6aed5be9`, `e9114fc2` | `164921f6`, `e9114fc2` | `164921f6`, `e9114fc2`, `c65ecabf`, `e7350739`, `e9ad45b9` | schließt ab „Sekundarstufe II“ |
+| LK B2 | `5d3fd2c4` | `49f9059a`, `6ca8ad6b`, `b3604df4`, `f4935b24`, `647888d2` | `49f9059a`, `6ca8ad6b`, `647888d2` | `49f9059a`, `6ca8ad6b`, `647888d2`, `7feaaebd`, `993a14e8` | schließt ab „Sekundarstufe II“ |
+| LK C1 | `000b2764` | `5e893892`, `8d893e63`, `3d4d510c` | `5e893892`, `8d893e63`, `3d4d510c` | `5e893892`, `8d893e63`, `3d4d510c`, `10a33d93`, `6f09c97e` | wandert nach „Übergangsprozesse und Markov-Ketten“ (Q2.4) |
+| LK D1 | `6eb917e6` | `2a1158e5`, `3e974075`, `9de07e13` | `9de07e13` | `9de07e13` | wandert nach „Bernoulli-Ketten und Binomialwahrscheinlichkeiten“ (Q3.2) |
 
 Ziele der Tabelle:
 
@@ -90,8 +115,6 @@ Ziele der Tabelle:
 - `03357e70` Tests vergleichen und bewerten (LK)
 - `0408ac7f` Laplace-Wahrscheinlichkeiten mit Zurücklegen (Binomialmodell)
 - `06de364f` Koordinatenformen von Ebenen zur Orientierung im Raum nutzen
-- `075f1ef2` Punkte und Vektoren im Raum koordinatisieren
-- `0b23413e` Achsenschnittpunkte und Schnittpunkte von Graphen bestimmen
 - `10a33d93` Zustände in Markov-Ketten vorwärts berechnen und deuten
 - `12f4b957` Substitutionsmethode anwenden (LK)
 - `1511b39a` Einfache Extremwertprobleme lösen
@@ -99,15 +122,11 @@ Ziele der Tabelle:
 - `23589682` Transformierte Exponential- und trigonometrische Funktionen integrieren
 - `23c8b5f9` Gesamtbestände und Gesamteffekte aus Änderungsraten oder Randfunktionen ermitteln
 - `2a1158e5` Ereignisse darstellen und Baumdiagramme nutzen
-- `2afba4a2` Integral als Bestand und Flächeninhalt verstehen
 - `350fc8b1` Monotonie und Extremstellen mit der ersten Ableitung untersuchen
 - `3d4d510c` Rückwärtsrechnen in Markov-Ketten auf Zulässigkeit und Eindeutigkeit prüfen
 - `3def350a` Schnittpunkt von Gerade und Ebene berechnen
 - `3e974075` Datenaussagen mit bedingten Wahrscheinlichkeiten kritisch prüfen
 - `49f9059a` Exponential- und Potenzfunktionen asymptotisch vergleichen
-- `4b58b855` Fehler 1. und 2. Art deuten
-- `508292f2` Bedingte Wahrscheinlichkeiten mit Baumdiagrammen und Vierfeldertafeln bestimmen
-- `525b1da9` Geraden und Strecken im Raum in Parameterform darstellen und Parameter deuten
 - `57b11e9a` Schnittwinkel über Richtungs- und Normalenvektoren bestimmen
 - `5e893892` Übergangsprozesse mit Zustands- und Übergangsgraphen beschreiben
 - `6053aeda` Erwartungswert, Varianz und Standardabweichung einfacher diskreter Zufallsgrößen bestimmen
@@ -116,256 +135,340 @@ Ziele der Tabelle:
 - `649b673c` Intervalladditivität und Linearität von Integralen nutzen
 - `6aed5be9` Sekanten-, Tangenten- und Normalensteigungen mit Steigungswinkeln bestimmen
 - `6ca8ad6b` Parameter zur Modellierung von Sachsituationen bestimmen
+- `6f09c97e` Matrix-Vektor-Produkte berechnen
 - `70f37fda` Ergebnis im Kontext deuten
+- `71cec9fb` Warum Mathematik? – Denken, Muster & Zukunft
 - `71d1fd4d` Ereignisse als Mengen verknüpfen
 - `72dfc164` Linearkombinationen von Vektoren bilden und deuten
 - `7aa1abee` Punktprobe bei Geraden und Strecken in Parameterform durchführen
 - `7c0dee9b` Sekanten-, Tangenten- und Normalensteigungen bestimmen
 - `7feaaebd` Extremstellen parameterabhängig untersuchen
 - `837b015a` Wahrscheinlichkeiten in Bernoulli-Ketten berechnen
-- `845440ce` Zusammenhang von f und f′ am Graphen beschreiben
 - `848af536` Exponentielle, begrenzte und logistische Wachstumsmodelle vergleichen
 - `886caebc` Asymptotisches Verhalten von Wachstumsmodellen im Kontext deuten
 - `8d893e63` Stabile Zustände mithilfe von Fixvektoren bestimmen
 - `9460c3ff` Skalarprodukt als Orthogonalitätskriterium nutzen
-- `9bf67cce` Stochastische Übergangsmatrizen für Markov-Ketten prüfen
-- `9cc650e0` Koordinatenform einer Ebene aufstellen und interpretieren
+- `993a14e8` Parameter in Funktionenscharen deuten
 - `9de07e13` Inverse Fragestellungen zu Binomialverteilungen lösen
-- `a9ed219d` Einfache Integrale berechnen
-- `b1dcc191` Ableitung als Steigung im Punkt deuten
+- `ae20183e` Mittlere Änderungsrate berechnen und deuten
 - `b3604df4` Krümmung und Wendestellen mit der zweiten Ableitung untersuchen
-- `b9bbd2a8` Hauptsatz der Differential- und Integralrechnung nutzen
 - `bd3576b8` Sachprobleme mit Geraden und Ebenen modellieren
 - `c1c80b80` Mittelwerte von Funktionen mit Integralen bestimmen und deuten
 - `c2831918` Bedingte und gemeinsame Wahrscheinlichkeiten im Kontext unterscheiden
 - `c65ecabf` Funktionswerte berechnen
-- `d0a9e407` Produkt- und Kettenregel bei Exponentialverknüpfungen anwenden
+- `d1910e24` Argumentationsmuster von Hypothesentests erläutern
 - `d81bc960` Binomialkoeffizienten kombinatorisch deuten und in einfachen Fällen berechnen
-- `d900e0a4` Exponentialgleichungen lösen
+- `e495fa38` Bernoulli-Experimente und -Ketten identifizieren und parametrisieren
+- `e7350739` Parameteruntersuchungen mit Exponentialfunktionen (LK)
 - `e9114fc2` Flächen mit Integralen berechnen
 - `e9ad45b9` Verknüpfungen von Exponential- und ganzrationalen Funktionen untersuchen
 - `e9c401b1` Polynomgleichungen in Funktionsuntersuchungen lösen
-- `ec6447d1` Normalenvektor einer Ebene bestimmen und nutzen
+- `ea4bd128` Ebenengleichung aus geometrischen Bedingungen bestimmen
 - `edaf0bb4` Geradenscharen untersuchen (LK)
 - `ef1524f1` Eigenschaften geometrischer Figuren begründen
 - `f4935b24` Uneigentliche Integrale berechnen (LK)
 - `fec30a5a` Exponentialfunktionen für Wachstums- und Zerfallsvorgänge nutzen
 
-Im Grundkurs wandern 9 der 13 Aufgaben in die Einheit dessen, was sie prüfen. A1, A2, B1 und B2 schließen die
-Oberstufe ab. Im Leistungskurs wandern 12 der 14 Aufgaben, B1 und B2 schließen ab. „Prüfungsvorschläge“ wird in
-keinem Kurs leer und bleibt sichtbar. `app/scripts/testTaskUnitPlacement.ts` (Abschnitt 4b) hält die Grundkursplätze
-fest.
+
+Im Grundkurs wandern fünf Aufgaben in die Einheit dessen, was sie prüfen, A2 und B1 schließen die Oberstufe ab, und
+sechs bleiben ohne geprüftes Ziel in „Prüfungsvorschläge“. Im Leistungskurs wandern elf, B1 und B2 schließen ab, drei
+bleiben. „Prüfungsvorschläge“ wird in keinem Kurs leer. `app/scripts/testTaskUnitPlacement.ts` (Abschnitt 4b) hält
+die Grundkursplätze fest.
+
+### Prüfung der Zeilen
+
+Ich habe jede Zeile gegen Aufgabentext, Musterlösung und Bewertungsschritte gelesen. Dazu habe ich für jede Aufgabe
+die Ziele verglichen, die die erste Fassung in ihrer Hülle hatte und diese Fassung nicht mehr hat. Keines davon prüft
+die Aufgabe nach R1 vollständig. Typische Gründe:
+
+- Die Zielbeschreibung nennt eine Deutung, Darstellung oder Prüfung, die kein Bewertungsschritt verlangt
+  (zum Beispiel `2a1158e5` „Baumdiagramme darstellen“ bei GK A3 und A5, `31be24f0` „durch Ableiten prüfen“ bei GK B2,
+  `c3c057a3` „fachlich einordnen“ bei LK A5).
+- Das Ziel bündelt zwei Fälle, die Aufgabe prüft einen (`350fc8b1` Monotonie und Extrema, `649b673c`
+  Intervalladditivität und Linearität, `6aed5be9` Tangenten- und Normalensteigung).
+
+Alle neuen Hüllen sind Teilmengen der Hüllen der ersten Fassung. Gegenüber `5ada57f464` deckt also keine Aufgabe ein
+Ziel neu ab.
+
+Eine Beobachtung ohne Änderung: GK A8 prüft im ersten Bewertungsschritt (3 BE) vollständig `effe43eb` („Geraden im
+Raum parametrisch darstellen“). Dieses Ziel liegt nicht in der Voraussetzungskette von `7aa1abee` und war auch in der
+ersten Fassung nicht in der Hülle von GK A8. R1 erlaubt die Kante, verlangt sie aber nicht. Ich übernehme die Tabelle
+ohne sie, damit die Korrektur nur verengt. Ob solche zusätzlichen vollständig geprüften Ziele Kanten bekommen sollen,
+ist eine Frage für Phase 3.
+
+### Neun Aufgaben ohne vollständig geprüftes Ziel
+
+GK A3 `f85d225d`, GK A4 `0c3cd465`, GK A5 `fcb905ce`, GK A6 `87ce54e8`, GK A7 `341630b3`, GK A9 `64a8a44d`,
+LK A6 `8c12d84a`, LK A7 `fb48b8f8` und LK A10 `0c36723f` prüfen kein Ziel des Katalogs vollständig. Die Gründe stehen
+je Aufgabe in der Zuordnung von Codex. Kurz:
+
+- GK A3: Faktor 3 und Pfadprodukt, aber keine Deutung des Binomialkoeffizienten und keine Baumdarstellung.
+- GK A4: Spurpunkte und Skizze, aber keine Normalenrichtung und keine Punktprobe. Die Wartezeit auf `ce491ec0`
+  entfällt.
+- GK A5: Pfadprodukte und Gegenwahrscheinlichkeit, aber kein Baum und keine Mengenregeln.
+- GK A6: nur der Schluss von $f'$ auf $f$, nicht die Gegenrichtung und keine Monotonieintervalle.
+- GK A7: Der rechte Winkel lässt sich auch mit dem Satz des Pythagoras bestimmen. Das Skalarprodukt ist kein
+  verlangter Bewertungsschritt.
+- GK A9: Der faire Einsatz folgt aus dem Erwartungswert. Varianz, Standardabweichung und das Einführen einer
+  Zufallsgröße verlangt die Aufgabe nicht.
+- LK A6: Quotient und Deutung, aber keine Unterscheidung der beiden Bedingungsrichtungen und keine Darstellung.
+- LK A7: Symmetrie und Linearität, aber keine Intervallzerlegung.
+- LK A10: Ansatz $1-0{,}75^n>0{,}99$, Modell und Kettenlänge sind vorgegeben.
+
+Feinere Ziele, die diese Aufgaben vollständig prüfen könnten, gehören in Phase 3. Bis dahin bleiben die neun
+Aufgaben in „Prüfungsvorschläge“, und ihr Bestehen erlässt kein Fachziel.
+
+**GK A9 tatsächlich:** Das Feld `coveredGoalIds` ist eine leere Liste `[]`, wie bei den anderen acht Aufgaben ohne
+Kante. Die erste Fassung dieses README sagte fälschlich, das Feld fehle (Befund 10). Weil GK A9 jetzt nur die
+Eröffnung verlangt, erlässt ein Bestehen auch nicht mehr Varianz und Standardabweichung (Befund 4).
+
+### Eigene Bestehenspflicht im Grundkurs
+
+Gemessen in `de-he-gym-sekii-math-gk` und `de-he-gym-sekii-math-lk` mit Kursregel: reguläre gewöhnliche Ziele, die
+keine Aufgabe des Kurses über ihre Voraussetzungshülle abdeckt. Decks sind nicht gezählt; Codex hat sie
+mitgezählt und kommt auf dieselben Zahlen.
+
+| Kurs | reguläre gewöhnliche Ziele | eigene Pflicht vor MA | erste Fassung | jetzt |
+|---|---:|---:|---:|---:|
+| Grundkurs | 409 | 164 | 145 | 153 |
+| Leistungskurs | 519 | 0 | 0 | 0 |
+
+Gegenüber der ersten Fassung erhalten acht Grundkursziele ihre eigene Pflicht zurück: `2713980f`, `6053aeda`,
+`71d1fd4d`, `848af536`, `a9ed219d`, `d711bc18`, `d81bc960` und `e9ad45b9`. Kein Ziel verliert sie neu.
+
+Gegenüber dem Stand vor MA verlieren elf Grundkursziele ihre eigene Bestehenspflicht. Ein Bestehen der genannten
+Aufgabe erlässt sie nach R2 und R3:
+
+| Aufgabe | Ziele |
+|---|---|
+| GK A8 `5c56c1ee` | `7aa1abee` Punktprobe bei Geraden und Strecken in Parameterform durchführen · `525b1da9` Geraden und Strecken im Raum in Parameterform darstellen und Parameter deuten · `27cfa1b3` Lineare Gleichungssysteme in der Analytischen Geometrie systematisch lösen |
+| GK B1 `53de0639` | `886caebc` Asymptotisches Verhalten von Wachstumsmodellen im Kontext deuten · `4ae9e316` Begrenzte Wachstums- und Zerfallsprozesse aus Daten modellieren |
+| GK C1 `3449ecb6` | `bd3576b8` Sachprobleme mit Geraden und Ebenen modellieren · `3def350a` Schnittpunkt von Gerade und Ebene berechnen · `ea4bd128` Ebenengleichung aus geometrischen Bedingungen bestimmen |
+| GK D1 `c2f6b981` | `9de07e13` Inverse Fragestellungen zu Binomialverteilungen lösen · `aa00edfa` Binomialwahrscheinlichkeiten bestimmen und deuten · `9b6f4d7d` Die Formel für Binomialwahrscheinlichkeiten an einem Beispiel begründen |
+
+Keines dieser Ziele war vorher durch ein Deck abgedeckt. Im Leistungskurs deckten die Prüfungen schon vor MA alle
+519 regulären Ziele ab; daran ändert sich nichts. Das Werkzeug der Messung liegt außerhalb des Repositorys
+(`tmp/ma-handover/work2/own_obligation.py`).
+
+Die Wartezeiten aus Befund 8 entfallen: LK A3 wartet nicht mehr auf die Teststärke `82bce6e8`, LK A5 nicht mehr auf
+trigonometrische Ableitungen `58d2f963`, GK A4 nicht mehr auf die Punktprobe `ce491ec0`.
+
+### Frühe Plätze
+
+R1 verlangt nur vollständig geprüfte Ziele. Einige Aufgaben verlangen deshalb nur frühe Ziele, obwohl sie später
+gelerntes Können brauchen. Die Einheitenregel setzt sie an das Ende der Einheit dieser frühen Ziele:
+
+- **LK A5 `81798ff9`** verlangt nur `c65ecabf` („Funktionswerte berechnen“) und wandert ans Ende von
+  „Funktionsbegriff, Definitions- und Wertemenge“ (E.1). Sie braucht Kettenregel und Stammfunktion.
+- **GK B2 `377e1f12`** verlangt `1511b39a` und `623cd47f` und wandert ans Ende der Einführungsphase. Teil 3 braucht
+  das bestimmte Integral.
+- **LK A1 `57c6506d`** verlangt `49f9059a` und `0272c501` und wandert ans Ende der Einführungsphase. Sie braucht die
+  Quotientenregel.
+
+Die Frontier bietet eine solche Aufgabe an, sobald ihre wenigen Voraussetzungen bestanden sind. Ich habe das nicht
+geändert, weil R1 entschieden ist. Es steht unter „Offen“.
+
 
 ## Folgen
 
 ### Einheiten nach Regel auf den Katalogen
 
-Gemessen mit `validate:learning-units` (Konfiguration `catalog:<Fach>`, 20 Kataloge):
+Gemessen mit `validate:learning-units` (Konfiguration `catalog:<Fach>`, 20 Kataloge). App und Backend
+(`CatalogUnitsByRuleTest`) zählen gleich.
 
-| Größe | MS | MA |
-|---|---:|---:|
-| Einheiten | 934 | 933 |
-| davon mit eigener Aufgabe | 252 | 256 |
-| Aufgaben insgesamt | 1.059 | 1.059 |
-| bleiben | 32 | 32 |
-| schließen die Einheit darüber ab | 197 | 203 |
-| wandern | 802 | 823 |
-| bleiben ohne geprüftes Ziel | 28 | 1 |
-| nicht gezeigte Abschnitte | 75 | 76 |
+| Größe | vor MA | erste Fassung | jetzt |
+|---|---:|---:|---:|
+| Einheiten | 934 | 933 | 934 |
+| davon mit eigener Aufgabe | 252 | 256 | 258 |
+| Aufgaben insgesamt | 1.059 | 1.059 | 1.059 |
+| bleiben | 32 | 32 | 32 |
+| schließen die Einheit darüber ab | 197 | 203 | 200 |
+| wandern | 802 | 823 | 817 |
+| bleiben ohne geprüftes Ziel | 28 | 1 | 10 |
+| nicht gezeigte Abschnitte | 75 | 76 | 75 |
 
-Die 27 Abituraufgaben prüfen jetzt etwas. Übrig bleibt eine Chemieaufgabe ohne geprüftes Ziel.
+Ohne geprüftes Ziel bleiben die neun Aufgaben oben und eine Chemieaufgabe. Der Abschnitt „Teil 1: Hilfsmittelfrei
+(LK)“ (`f1786add`), den die erste Fassung leerte, behält LK A6, A7 und A10 und bleibt sichtbar. Die Zählungen stehen
+in `AGENTS.md` und `CLAUDE.md`.
 
-In Mathematik fällt eine Katalogeinheit weg: der Abschnitt „Teil 1: Hilfsmittelfrei (LK)“ (`f1786add`). Alle seine
-zehn Aufgaben wandern, also ist er leer und wird nicht mehr gezeigt. Ein gespeicherter Fokus darauf liest sich wie
-bei jedem geleerten Abschnitt als der nächste gezeigte Abschnitt darüber.
+### Dashboard Phase 2
 
-Befunde der Konfiguration `catalog:mathematik`: Stufe 2 von 172 auf 140, Stufe 3 von 971 auf 944. Stufe 1 bleibt
-bei 0.
+Zeile „placed“ der Mathematik (Aufgaben in einem Abschnitt mit Zielen, gemessen mit `scripts/progress_dashboard.py`
+auf den Commits):
+
+| Ansicht | vor MA | erste Fassung | jetzt |
+|---|---:|---:|---:|
+| DE-HE, alle Stufen | 149/163 | 163/163 | 160/163 |
+| DE-HE, Sek II | 76/90 | 90/90 | 87/90 |
+| DE, alle Stufen | 138/167 | 151/167 | 148/167 |
+| DE-BB, alle Stufen | 128/158 | 141/158 | 138/158 |
+| DE-BE, alle Stufen | 122/154 | 135/154 | 132/154 |
+| DE-HH, alle Stufen | 119/151 | 132/151 | 129/151 |
+
+Das Dashboard zählt in der größten Ansicht eines Landes, in Hessen der des Leistungskurses. Dort fehlen LK A6, A7
+und A10 in „Teil 1: Hilfsmittelfrei (LK)“, einem Abschnitt ohne Ziel. In den hessischen Grundkursansichten stehen GK
+A3 bis A7 und A9 ebenso in „Teil 1: Hilfsmittelfrei“ ohne Ziel; diese Zeile zählt sie nicht.
 
 ### Rollen in den Ansichten
 
-Gezählt mit dem Werkzeug `role_count.py` (außerhalb des Repositorys, `tmp/ma-handover/work/`). Es vergleicht je
-Mathematikansicht die Rollen auf dem MS-Stand und dem neuen Stand: reguläres Ziel, Vorbereitung oder nicht Teil der
-Lernbasis. Ergebnis: `role-changes.actual.json`.
+Gezählt mit `role_count.py` (außerhalb des Repositorys, `tmp/ma-handover/work/`). Es vergleicht je
+Mathematikansicht die Rollen vor MA und jetzt: reguläres Ziel, Vorbereitung oder nicht Teil der Lernbasis. Ergebnis:
+`role-changes.actual.json`.
 
-- 14 Rollenwechsel in 8 Ansichten, alle von „nicht Teil“ zu „Vorbereitung“. Kein Ziel fällt weg, kein reguläres
-  Ziel ändert seine Rolle.
-- `bd3576b8` „Sachprobleme mit Geraden und Ebenen modellieren“ wird Vorbereitung in 8 Ansichten: bundesweit,
-  Brandenburg, Berlin und Hamburg, je die Grundkurs- und die Sek-II-Grundkursansicht. Ein Lernplatz war dort schon
-  angelegt.
-- `c1c80b80` „Mittelwerte von Funktionen mit Integralen bestimmen und deuten“ wird Vorbereitung in 6 Ansichten:
-  Brandenburg, Berlin und Hamburg, je die Grundkurs- und die Sek-II-Grundkursansicht. Es bekommt einen neuen
-  Lernplatz, siehe unten.
-- Mit der Kursregel (#398) ist die Zählung gleich (`role-changes-course-rule.actual.json`). Die Kursregel blendet
-  keine der 27 Aufgaben aus: 156 Aufgabenplätze in 40 Grundkursansichten und 168 in 40 Leistungskursansichten,
-  mit und ohne Regel gleich.
-- Im Backend ist die Kursregel schon in der Basis. Ihre Tests und die gepinnten Zählungen von
-  `LearnerControllerIntegrationTest` (HE GK und LK) sind auf dem neuen Stand grün, ebenso auf einem lokalen
-  Wegwerfzweig aus MA und `feat/kursregel-aufgaben` (`76021e4942`). Die Kombination braucht keine Korrektur.
-- Die Regel „ein Platz je Ziel innerhalb einer Land-Stufe-Familie“ gilt weiter. Die Ansichten sind mit dem Normalisierer
-  erzeugt, und seine Prüfungen sind grün (`check:math-duration-composition-views`, Ausschnitte, Kurspaare).
+- 8 Rollenwechsel in 8 Ansichten, alle von „nicht Teil“ zu „Vorbereitung“. Kein Ziel fällt weg, kein reguläres Ziel
+  ändert seine Rolle.
+- Der einzige Wechsel: `bd3576b8` „Sachprobleme mit Geraden und Ebenen modellieren“ wird Vorbereitung in den
+  Grundkurs- und Sek-II-Grundkursansichten bundesweit, in Brandenburg, Berlin und Hamburg. GK C1 verlangt es, und ein
+  Lernplatz war dort schon angelegt.
+- Die sechs Wechsel von `c1c80b80` der ersten Fassung entfallen, weil GK B2 das Ziel nicht mehr verlangt.
+- Mit der Kursregel ist die Zählung gleich (`role-changes-course-rule.actual.json`).
 
 ### Ansichten und Normalisierer
 
-Die Aufgaben stehen in Berlin, Brandenburg, Hamburg und bundesweit als reguläre Angebote im Abschnitt
-„Abiturprüfung“. Der Normalisierer (`scripts/normalize_mathematics_stage_views.py`) gibt ihnen vorläufig einen
-Phasenplatz (E oder Q). Danach verschiebt er sie nach „Abiturprüfung“.
+Alle Mathematikansichten sind wieder byte-gleich mit dem Stand vor MA. Die Vorbereitungsgruppe „Bestände und
+Mittelwerte“ der ersten Fassung und der Etikett-Pin für `math-layout-sekii-q1` in Brandenburg und Berlin
+(`app/scripts/config/math-single-skill-topic-labels.json`) entfallen.
 
-Mit fachlichen Voraussetzungen zog dieser vorläufige Platz die Q-Voraussetzungen der Aufgaben in die
-Einführungsphase. Folge: ein fehlender Elternabschnitt und 46 Konflikte der Lernfenster.
+Die Korrektur des Normalisierers (`scripts/normalize_mathematics_stage_views.py`, `examination_atoms`) bleibt nötig:
+Ohne sie scheitert er auch mit den engeren Kanten (fehlender Elternabschnitt der ebenen Vektoren in
+`de-be-gym-sekii-math-gk`). Der Phasenplatz einer Prüfungsaufgabe des abschließenden Prüfungsabschnitts ist kein
+Lernplatz. Diese Aufgaben gelten
 
-Korrektur: Der Phasenplatz einer Prüfungsaufgabe ist kein Lernplatz. Die neue Methode `examination_atoms` nennt die
-Aufgaben des abschließenden Prüfungsabschnitts. Diese Aufgaben gelten
 - nicht als Verbraucher, die Voraussetzungen nach vorn ziehen,
 - als Platz in „Abitur“,
 - nicht als Verbraucher beim Gruppieren der Vorbereitungen,
 - nicht beim Sortieren der Themen.
 
-Jede der vier Stellen gibt auf dem MS-Katalog mit den MS-Ansichten dieselben Ansichten wie vorher (0 Unterschiede,
-0 Konflikte, Ausschnitte unverändert). Der neue Test
+Auf dem Stand vor MA gibt der Normalisierer mit der Korrektur dieselben Ansichten wie ohne sie. Der Test
 `test_examination_task_pulls_no_prerequisite_into_an_earlier_phase` in `scripts/test_mathematics_stage_views.py`
-hält das fest.
-
-Neu erzeugt sind die Ansichten `de-bb-gk`, `de-bb-sekii-gk`, `de-be-gk`, `de-be-sekii-gk`, `de-hh-gk` und
-`de-hh-sekii-gk` sowie ihre Sek-I-Ausschnitte `de-bb-seki`, `de-be-seki` und `de-hh-seki`.
-- Sie bekommen in Q1 (Hamburg: Q1–Q2) eine Vorbereitungsgruppe „Bestände und Mittelwerte“ mit `c1c80b80`
-  (`prerequisiteOnly`, `acquisitionPlacement`) und die zugehörige Reihenfolge der Abschnitte.
-- In den Sek-I-Ausschnitten bleibt `c1c80b80` ohne Rolle.
-- Keine Abschnitts-ID fällt weg.
-
-Das Etikett von `math-layout-sekii-q1` in Brandenburg und Berlin wäre sonst nur in der Grundkursansicht mitgewandert.
-Das hätte den Vertrag der Kurspaare verletzt (gleiche Abschnitts-ID, gleiches Etikett). Es ist deshalb in
-`app/scripts/config/math-single-skill-topic-labels.json` mit dem bisherigen Wortlaut festgelegt, wie schon Q3 in
-Brandenburg und Berlin und Q1 in Bayern.
+hält das fest. `check:math-duration-composition-views` ist grün.
 
 ### Geltung (CQR-501)
 
-Der Geltungs-Compiler erweitert ein Ziel auf die Länder eines Ziels, das es verlangt. GK B2 `377e1f12` gilt in 13
-Ländern und verlangt jetzt `c1c80b80`. Deshalb kompiliert `c1c80b80` zehn Länder mehr, als im Katalog stehen
-(BB, BE, HH, MV, NI, NW, RP, SN, ST, TH). Dasselbe gilt für die Aufgabe `0f18f4e2` („Zufluss, Beckeninhalt und
-mittlere Bestände untersuchen“), die ihre Geltung aus ihren Voraussetzungen ableitet.
-
-Das ergab zwei aktive Warnungen APV-203. Mit ihnen fiel Mathematik im neu erzeugten Status von M6 auf M4
-(schlanker Baum; im vollen Baum M7 auf M4).
-
-Die eingetragene Geltung beider Ziele bleibt unverändert. Sie gibt die Länder an, in denen die Quellen das Ziel
-tragen. Die Unterstützung als Voraussetzung ist kein eigenes Lehrplanziel. So sind die früheren Fälle `5518ceb3`,
-`bea0e5a0` und `d3c42193` entschieden.
-
-Die zwei Warnungen sind einzeln angenommen, in `docs/qa-ci/applicability-accepted-warnings.json`, angehängt am Ende.
-Beleg und Messung stehen in `applicability-warnings.actual.json`. Keine Ansicht zeigt eines der beiden Ziele als
-reguläres Ziel außerhalb seiner eingetragenen Länder. `c1c80b80` ist Vorbereitung nur in den Grundkursansichten von
-Brandenburg, Berlin, Hamburg und dem Saarland.
-
-Die Annahme ist eine KI-Prüfung (`ai_review`, ohne menschliche Freigabe). Eine unabhängige zweite Lesung steht aus,
-siehe „Offen“.
+Keine Warnung APV-203 ist aktiv. Die zwei Annahmen der ersten Fassung (`c1c80b80` und `0f18f4e2`) entfallen, weil
+GK B2 `c1c80b80` nicht mehr verlangt. `docs/qa-ci/applicability-accepted-warnings.json` ist wieder gleich dem Stand
+vor MA, und der Beleg `applicability-warnings.actual.json` ist gelöscht. Damit ist auch Befund 6 (falsche Rollen im
+Beleg von `c1c80b80`) gegenstandslos.
 
 ### Gebundene Stellen
 
-- **Semantik-Ledger** `curricula/DE/Gymnasium/quality/release-model/mathematik.semantic-kinds.json`: 27 Fingerabdrücke
-  erneuert, Zählungen unverändert.
+- **Semantik-Ledger** `curricula/DE/Gymnasium/quality/release-model/mathematik.semantic-kinds.json`: Fingerabdrücke
+  der 27 Aufgaben erneuert, Zählungen unverändert.
 - **K4-Pfeilbeleg:** `k4-current-offer.successor.actual.json`. Gegenüber dem Vorgänger ändert sich nur der Hash des
   Mathematikkatalogs. Der Zeiger steht in `scripts/config/physics-arrow-current-receipts.json`.
 - **Physik-Zielbuchtest** `app/scripts/testPhysicsGoalBookInputs.ts`: Der Mathematik-Kanarienvogel für die
-  zielgenaue W1-Lesung war `000b2764` (LK C1). Diese Aufgabe ändert sich jetzt. An ihre Stelle tritt `311ab2f2`
+  zielgenaue W1-Lesung war `000b2764` (LK C1). Diese Aufgabe ändert sich weiterhin. An ihre Stelle tritt `311ab2f2`
   (Klasse 5, Aufgabe 1), ein unveränderter Eintrag mit bewahrtem Beleg.
 - **Hessische Physikansichten:** `generate_hessen_physics_stage_views.py --check` und `--check --duration-views`
   bleiben grün.
-- **Gepinnte Zählungen:** Die Zählungen der Katalogeinheiten (oben) stehen in `AGENTS.md` und `CLAUDE.md`.
-- **Quellbegründungs-Abdeckung** `docs/qa-ci/status/goal-source-rationale-coverage.*`: Der Bericht zählt die
-  `requires`-Relationen des Mathematikkatalogs, jetzt 1.641 statt 1.612. Er ist mit
-  `quality:goal-source-rationale-coverage` neu erzeugt. Lückenliste und Zuordnungsbatch bleiben aktuell.
-- **Fixtures** unter `contracts/composition-view/v1.4/examples/`: unverändert. Sie lesen eigene Kataloge, nicht den
-  echten.
-- **Qualitätsstatus** `docs/qa-ci/status/curriculum-quality-status.*`: Der schlanke Arbeitsbaum hat nicht alle Belege
-  der Tiefen-QA. Ich habe den Status deshalb zweimal im selben Baum erzeugt, mit dem MS-Stand und mit dem neuen
-  Stand. Der Unterschied ist:
-  - die Kantenzahlen (CQR-001),
-  - die Zahl der sichtbaren Ziele je Land in Mathematik (+2 in den zehn Ländern oben),
-  - 16 statt 14 angenommene Warnungen (CQR-501),
-  - 27 Einträge weniger in `prerequisiteReductionProof.affectedGoalIds`.
-
-  Diesen Unterschied habe ich in drei Richtungen auf den eingecheckten Status übertragen, ohne Konflikt. Die
-  Markdown-Fassungen sind daraus mit `generateCurriculumQualityStatus.ts --markdown-from-json` erzeugt. Keine
-  Reifestufe und keine Regel ändert sich: Mathematik und Physik bleiben M7.
+- **Quellbegründungs-Abdeckung** `docs/qa-ci/status/goal-source-rationale-coverage.*`: neu erzeugt, 1.622
+  `requires`-Relationen.
+- **Fixtures** unter `contracts/composition-view/v1.4/examples/`: unverändert.
+- **Qualitätsstatus** `docs/qa-ci/status/curriculum-quality-status.*`: Neu erzeugt als Differenz im selben schlanken
+  Baum (Stand vor MA und dieser Stand, dann nur die Differenz auf den eingecheckten Status von `bd601fde4d`).
+  Gegenüber dem Stand vor MA ändern sich nur die Zahl der `requires`-Relationen (Mathematik 1.612 → 1.622, Wurzel
+  „Gymnasium (DE)“ 11.574 → 11.584) und die Liste der Ziele mit V9-Bindung (1.230 → 1.203, ohne die 27 Aufgaben).
+  Keine Reife ändert sich, Mathematik und Physik bleiben M7. Gegenüber der ersten Fassung fallen die zwei angenommenen
+  Warnungen weg (16 → 14), und die Zahl der sichtbaren Mathematikziele je Land ist wieder die des Stands vor MA.
 
 ### V9 und Beschreibungsprüfung
 
-Alle 27 Aufgaben hatten auf dem MS-Stand einen aktiven Übernahmebeleg im eingefrorenen Register V9 (geprüftes Feld
-`requires`). Geändert sind `requires` und `examData`. Damit verlieren alle 27 ihren aktiven Übernahmebeleg
-(`v9-transfers.actual.json`). Das Register selbst ist unverändert (SHA-256 `a48b52ca…`).
+Alle 27 Aufgaben hatten vor MA einen aktiven Übernahmebeleg im eingefrorenen Register V9. Geändert sind bei 18
+Aufgaben `requires` und `examData`, bei den neun ohne Kante nur `examData` (das ausdrückliche `coveredGoalIds: []`).
+Damit verlieren alle 27 ihren aktiven Übernahmebeleg (`v9-transfers.actual.json`). Das Register selbst ist
+unverändert.
 
-Die Aufgaben sind `practiceAssessment`, keine `curricularAtomic`-Ziele.
-- Sie stehen in keiner Konfiguration des Tiefen-QA-Rollouts.
-- Sie stehen in keiner Batchentscheidung der Beschreibungsprüfung, nur in vollständigen Katalogabzügen.
-- Keine Statusregel ändert sich durch den Verlust.
-
-Eine strenge aktuelle Einzelprüfung nach dem Muster H5 verlangt deshalb kein Gate. Kein Aufgabentext muss sich
-ändern.
-
-Der Bericht des Tiefen-QA-Rollouts (`reportDeepUnderstandingRollout.ts --mode=check`) zeigt für Mathematik und
-Physik keinen Blocker. Im schlanken Arbeitsbaum fehlen Belege der übrigen Fächer. Deshalb scheitert
-`test:deep-understanding-rollout` dort an 134 Biologie-Blockern. Sie gehen auf fehlende Belegdateien zurück, und MA
-ändert nichts an Biologie.
+Die Aufgaben sind `practiceAssessment`, keine `curricularAtomic`-Ziele. Sie stehen in keiner Konfiguration des
+Tiefen-QA-Rollouts und in keiner Batchentscheidung der Beschreibungsprüfung. Keine Statusregel ändert sich durch den
+Verlust, und kein Aufgabentext muss sich ändern.
 
 ### Mathematik-Paket v1.3
 
-Neuer Inhaltsdigest `sha256:6616d6285bc3c7ebb956bd95c2df60811933c06eb95e71a61e0125283e318cdc`. Neues
+Neuer Inhaltsdigest `sha256:80346bbba4e190a702c0be68dfd978e2807b84cdeed4badff5f2db86b95aefb0`. Das
 Umverteilungs-Ledger
-`curricula/DE/Gymnasium/quality/package-redistribution/de-gymnasium-mathematik-v1.3-ma-20261207.review.json`.
+`curricula/DE/Gymnasium/quality/package-redistribution/de-gymnasium-mathematik-v1.3-ma-20261207.review.json`
+ist neu erzeugt, wieder mit dem MS-Ledger als Vorgänger (dessen Inhaltsdigest
+`sha256:1ff4f4fbae734cb8165b0f74837560f29fd757da13d60712f3a41fafd7f5c8bd`).
 
-- Es ist mit `--runtime-v13-candidate` aus dem MS-Ledger erzeugt (Vorgänger
-  `sha256:1ff4f4fbae734cb8165b0f74837560f29fd757da13d60712f3a41fafd7f5c8bd`).
 - Gegenüber dem MS-Ledger ändern sich nur `contentDigest` und `sourceReleaseModel.buildInputsSha256`.
 - Das MS-Ledger ist als Vorgänger gesperrt. Ein neues Erzeugen lehnt der Generator ab.
-- Digest und Pfad sind nachgezogen in:
-  - `scripts/run_curriculum_release_model_conformance.sh`,
-  - `app/scripts/buildFullStandaloneCurriculumPackage.ts`,
-  - `ProvisionedCurriculumPackageConformanceTest`.
+- Der Digest ist nachgezogen in `scripts/run_curriculum_release_model_conformance.sh` und
+  `ProvisionedCurriculumPackageConformanceTest`. Den Pfad nennen außerdem
+  `app/scripts/buildFullStandaloneCurriculumPackage.ts` und
+  `scripts/generate_curriculum_package_redistribution_review.py`.
 
 ### Gespeicherte Pläne
 
-Die Planwiederholungen der Pakete MQ4 und MS in `ClaudeV1CompletionRouteIntegrationTest` (Vorlagen
-`he-math-{e,q1,q2,q3,q4,seki}-before-cut-*.json`) sind auf dem neuen Stand grün: 765 Mathematikfälle (E 228, Q1 84,
-Q2 72, Q3 129, Q4 126, Sek I 126). Kein gespeicherter Block veraltet durch MA. Die Blöcke enthalten keine der
-27 Aufgaben, denn diese standen vorher im Abschnitt „Abiturprüfung“. Die Fälle, die die Kursregel schon vorher
-unauswertbar machte, bleiben unverändert.
+Befund 5, gemessen mit dem neuen Test
+`hessianAbiturTaskPlannedBeforeTheGoalItNowRequiresMakesTheStoredPlanOutdated` in
+`ClaudeV1CompletionRouteIntegrationTest` (Grundkurs, G9, Sek II, Hessen). Ausgangslage: GK A8 `5c56c1ee` verlangt
+jetzt die Punktprobe `7aa1abee`; auf MS verlangte die Aufgabe nur die Eröffnung, ein Plan mit der Aufgabe vor der
+Punktprobe war dort gültig.
+
+| Gespeicherter Plan | Ergebnis beim Lesen |
+|---|---|
+| Punktprobe Montag, GK A8 Dienstag (Reihenfolge des Graphen) | gültig, so gespeichert wie eingereicht |
+| GK A8 Montag, Punktprobe Dienstag (auf MS gültig) | **veraltet** (`stale`): Die Ordnung nach Voraussetzungen (`LearnerService.isLearningPlanCompatible`) lässt ihn nicht unverändert |
+| GK A8 und Punktprobe in einem Block, Aufgabe zuerst (auf MS gültig) | gültig: Die Reihenfolge innerhalb eines Blocks ist kein Termin, die Ordnung lässt ihn unverändert |
+
+Beim Lesen wird nichts umgeschrieben. Ein Plan, der eine der 18 Aufgaben mit Kanten an einem früheren Tag hat als ein
+Ziel ihrer neuen Hülle, wird also veraltet: Das gewöhnliche Lernen bleibt offen, der Plan bleibt als veraltet sichtbar,
+bis die lernende Person ihn neu speichert. Wie viele gespeicherte Pläne das betrifft, ist nicht gemessen; die
+Vorlagen der Planwiederholungen enthalten keine der 27 Aufgaben. Die Leseregel ist unverändert, der Product Owner
+entscheidet (Paket E).
+
+Die Planwiederholungen der Schnitte (`he-math-{e,q1,q2,q3,q4,seki}-before-cut-*.json` in derselben Testklasse) sind
+grün: 955 Fälle für Mathematik und Physik, davon 765 für Mathematik. Kein gespeicherter Block veraltet durch diese
+Fassung. Ein Fall brauchte eine neue Erwartung: Eine neue Auswahl von E.1 in der Lesart der Lernenden des
+Leistungskurses (Sek II, G9) enthält jetzt LK A5 `81798ff9`, weil die Aufgabe dorthin wandert (Frühe Plätze). Der
+gespeicherte Block selbst ist unverändert und bleibt gültig; der Test `mathQ4MovedGoals` führt die Aufgabe als
+hineingewandert.
 
 ## Lücken der Musterlösungen (offen für Phase 3)
 
-Aufgabentexte und Musterlösungen bleiben in diesem Paket unverändert. Die Anrechnungen oben stützen sich nur auf
-das, was die Lösungen tragen.
+Aufgabentexte und Musterlösungen bleiben in diesem Paket unverändert. Die Kanten oben stützen sich nur auf das, was
+die Bewertungsschritte verlangen.
 
 - **LK A1 `57c6506d`:** Der Grenzwert für $x \to 0^+$ wird in der Musterlösung nicht begründet.
-- **LK A8 `4a906a0c`:** Der Halbierungsnachweis der Musterlösung ist zirkulär: Er setzt voraus, was er zeigen soll.
+- **LK A8 `4a906a0c`:** Der Halbierungsnachweis der Musterlösung ist zirkulär. Ihr erster Ansatz setzt die
+  Halbierung schon voraus. Die Kante `72dfc164` bezieht sich auf die Linearkombination.
 - **LK C1 `000b2764`:** Die Musterlösung behauptet die Konvergenz gegen den stabilen Zustand ohne Nachweis. Der
-  Fixvektor belegt nur die Stationarität. Es genügte zum Beispiel die strikte Positivität von $M^2$.
+  Fixvektor belegt nur die Stationarität. Es genügte zum Beispiel die strikte Positivität von $M^2$. Die Kante
+  `8d893e63` bezieht sich auf die Fixverteilung.
+
+## Mehrdeutigkeit in LK D1
+
+LK D1 `6eb917e6`, Teil 4: Die Musterlösung rechnet mit 2.000 nicht infizierten Proben und der
+Falsch-Positiv-Wahrscheinlichkeit $0{,}02$ und erhält $k = 51$. Stammen die 2.000 Proben unabhängig aus der eingangs
+beschriebenen Gesamtpopulation, ist die Wahrscheinlichkeit eines falsch-positiven Ergebnisses $0{,}995 \cdot 0{,}02$,
+und die kleinste Grenze ist $k = 50$. Beide Lesarten prüfen `9de07e13`. Die Kante hängt nicht davon ab; der Wortlaut
+der Aufgabe ist eine Frage für Phase 3.
 
 ## Offen
 
-- **Fall 9** (`79c4cd21` ohne `36e0de23`): nicht in diesem Paket. Streichen nähme `36e0de23` aus den
-  Grundkursumfängen, und gespeicherte Pläne würden veralten. Der Product Owner entscheidet zuerst.
-- **Musterlösungen:** die drei Lücken oben (Phase 3).
-- **Zweite Lesung der Geltungs-Annahmen:** Eine unabhängige Lesung der zwei Annahmen APV-203 (`c1c80b80`,
-  `0f18f4e2`) steht aus, wie sie die Vektorleiter hatte.
-- **Status im vollen Baum:** Der übertragene Status ist im vollen Baum nachzuprüfen
-  (`npm run quality:curriculum-status` und danach `git diff --exit-code -- docs/qa-ci/status`). Das gilt vor allem
-  für CQR-303, das der schlanke Baum nicht bewerten kann.
-- **Aufgabenbank:** Ihre `goalRefs` bleiben leer. Die Kanten sind fachliche Zuordnungen, keine Quellbehauptung.
+- **Frühe Plätze:** LK A5 am Ende von E.1, GK B2 und LK A1 am Ende der Einführungsphase (siehe oben). Ob eine Aufgabe
+  zusätzlich ein spätes Ziel verlangen soll, das sie nicht vollständig prüft, widerspricht R1 und braucht eine
+  Entscheidung.
+- **Gespeicherte Pläne** mit einer der 18 Aufgaben an einem früheren Tag als ein Ziel, das sie jetzt verlangt, werden
+  veraltet (gemessen, siehe oben). Die Leseregel bleibt unverändert, der Product Owner entscheidet (Paket E).
+- **Neun Aufgaben ohne vollständig geprüftes Ziel:** feinere Ziele in Phase 3.
+- **Fall 9** (`79c4cd21` ohne `36e0de23`): nicht in diesem Paket. Der Product Owner entscheidet zuerst.
+- **Musterlösungen** (LK A1, A8, C1) und **LK D1** ($k = 51$ oder $50$): Phase 3.
+- **Status im vollen Baum:** `npm run quality:curriculum-status` und danach
+  `git diff --exit-code -- docs/qa-ci/status`, vor allem für CQR-303 (Befund 7, Merge-Bedingung).
+- **Aufgabenbank:** Ihre `goalRefs` bleiben leer.
 
 ## Dateien
 
 | Datei | SHA-256 | Inhalt |
 |---|---|---|
-| `mathematik-katalogaenderung.actual.json` | `d95224998031e4e7c4fca249fc6a4f28bb3cadcd9b8f0bbdbc251e78d01b1e24` | Änderung je Aufgabe, vorher und nachher, mit den Kataloghashes |
-| `applicability-warnings.actual.json` | `157e5a9e6dda997352d9ca5d4e63460cf8cec094c89d841af76fe3b4e8748616` | Messung und Begründung der zwei angenommenen Warnungen APV-203 |
-| `k4-current-offer.successor.actual.json` | `d0aa64b7509fc65db5409d6bd4d14e6b96c1f3b7eb477c7070796fc29af79ab1` | aktueller K4-Pfeilbeleg |
-| `v9-transfers.actual.json` | `1023b9cdcaed4deaacfca7debce8e79975559d52a968f19cf2c0918dc144d811` | V9-Übernahmebelege der 27 Aufgaben vorher und nachher |
-| `role-changes.actual.json` | `2dd5b0531aa4633056eeb0521b5ebec88165b7ed406836e212cfaeb90f71809b` | Rollenwechsel je Ansicht, MS gegen MA |
-| `role-changes-course-rule.actual.json` | `1952cc45b54a00e85ffd7b0bfb444a12bafed03ed26aeba1233931277b3ed351` | dasselbe mit der Kursregel |
+| `mathematik-katalogaenderung.actual.json` | `ad17e158b25c600e078239018fd77deef8940d6500d7ebaf0649dfcdc7c30ea7` | Änderung je Aufgabe gegenüber `bd601fde4d`, vorher und nachher, mit den Kataloghashes |
+| `k4-current-offer.successor.actual.json` | `ec6d6c231fe58666085868885150c82f6e05d09554d1028dbf46b3b36b30c42f` | aktueller K4-Pfeilbeleg |
+| `v9-transfers.actual.json` | `c0ac29a7b87c53436c4a42aa8cf0024a7de102c3a98c27b700d277489540982c` | V9-Übernahmebelege der 27 Aufgaben vorher und nachher |
+| `role-changes.actual.json` | `447fc44432bf1db62cfce289a156eae45d6f5f8cc2af7db1b7062cda599e456a` | Rollenwechsel je Ansicht, MS gegen MA |
+| `role-changes-course-rule.actual.json` | `4c26e40b428eae2b0bd923e3f302063932f97efb68709eab8aeba16cce0598fc` | dasselbe mit der Kursregel |
 
-Mathematikkatalog nach MA: SHA-256 `519f55b82b342cf3f1c38c0ef6b5b837a553c99d001ae4f1171fbb4d6a0b1f41`. Ohne die
-Schicht der Lerneinheiten: `de789a6aa85e6906936a1bc2a0f9eac6086716e065ea4fba6f7340064a1064df`.
+Mathematikkatalog nach dieser Fassung: SHA-256 `fe8a5030caf96c7298ff899cd0a1a6647fcc1d94cf8157ba11fb81f146e83b55`.
 
 Läufe und Protokolle stehen außerhalb des Repositorys unter `tmp/ma-handover/ci/`. Die Übergabe steht in
 `tmp/ma-handover/uebergabe.md`.
