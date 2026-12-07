@@ -359,25 +359,25 @@ class ClaudeV1PublicRefreshFamilyIntegrationTest {
     }
 
     /**
-     * A tools/call of a tool the server does not publish, with a live session and a full-scope
-     * token, is refused by the protocol layer: no learner data, no facade call, no state change.
+     * A tools/call of a tool the server does not publish, with a live session, arguments a
+     * published read tool would accept and a full-scope token, is refused by the protocol layer
+     * with a JSON-RPC error and no result: no learner data, no facade call, no state change.
      */
     @Test void anUnpublishedToolNameIsRefusedWithoutLearnerDataOrStateChange() throws Exception {
         ClaudeV1TestFixtures.BoundLearner learner = ClaudeV1TestFixtures.createBoundLearner(learners, sessions, 4L);
         String access = connect().path("access_token").asText();
         clearInvocations(facade);
         for (String tool : List.of("set_skillpilot_curriculum", "end_skillpilot_learning_session",
-                "get_skillpilot_context", "get_skillpilot_learner_state", "set_skillpilot_mastery ")) {
+                "get_skillpilot_context", "get_skillpilot_learner_state", "set_skillpilot_mastery ",
+                "GET_SKILLPILOT_COACH_CONTEXT")) {
             HttpResponse<String> response = mcpResponse(access, "tools/call", Map.of("name", tool, "arguments", Map.of(
-                    "learningSessionId", learner.connectionId(), "goalId", UUID.randomUUID().toString(),
-                    "expectedStateVersion", 4, "clientRequestId", UUID.randomUUID().toString(), "language", "de")));
+                    "learningSessionId", learner.connectionId(), "language", "de")));
+            assertEquals(200, response.statusCode(), tool);
             JsonNode body = JSON.readTree(response.body());
-            boolean refused = response.statusCode() >= 400 || body.has("error")
-                    || body.path("result").path("isError").asBoolean();
-            assertTrue(refused, tool + " answered " + response.statusCode());
+            assertTrue(body.has("error"), tool + ": " + response.body());
+            assertFalse(body.has("result"), tool);
             assertFalse(response.body().contains(learner.learnerId()), tool);
             assertFalse(response.body().contains(learner.connectionId()), tool);
-            assertTrue(body.path("result").path("structuredContent").isMissingNode(), tool);
         }
         verifyNoInteractions(facade);
         assertEquals(4L, learners.findById(learner.learnerId()).orElseThrow().getCoachStateRevision());
