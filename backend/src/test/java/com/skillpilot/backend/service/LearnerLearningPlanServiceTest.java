@@ -74,6 +74,41 @@ class LearnerLearningPlanServiceTest {
     }
 
     @Test
+    void aBlockWhoseGoalsAllLeftIsDroppedOnlyWhenNoneOfItsSectionsStillResolves() {
+        // Product Owner, 7 December 2026: a correction can take every goal of a block out of the learner's scope and
+        // remove the section the block captured. That block names nothing any more and is not read, in either order.
+        var day = LocalDate.parse("2026-12-07");
+        var left = java.util.Set.of("x", "y");
+        var vanished = new LearnerLearningPlanApi.Block("vanished", "learning", "gone", "Notwendige Grundlagen",
+                day, day, null, List.of("x", "y"), List.of("gone"), true);
+        var stillThere = new LearnerLearningPlanApi.Block("induction", "learning", "induction", "Induktion",
+                day, day, null, List.of("x"), List.of("induction"), true);
+        var other = new LearnerLearningPlanApi.Block("q2", "learning", "q2", "Q2", day, day, null,
+                List.of("t1", "t2"), List.of("q2"), true);
+        java.util.function.Predicate<String> resolves = focus -> !"gone".equals(focus);
+
+        assertThat(LearnerLearningPlanService.withoutRetiredGoals(List.of(vanished, other), left, resolves))
+                .containsExactly(other);
+        assertThat(LearnerLearningPlanService.withoutRetiredGoals(List.of(other, vanished), left, resolves))
+                .containsExactly(other);
+        // A block whose section still resolves stays with its section, without the goals.
+        assertThat(LearnerLearningPlanService.withoutRetiredGoals(List.of(stillThere, other), left, resolves))
+                .containsExactly(new LearnerLearningPlanApi.Block("induction", "learning", "induction", "Induktion",
+                        day, day, null, List.of(), List.of("induction"), true), other);
+        // A block that still names a goal stays, so its section is checked as before.
+        var mixed = new LearnerLearningPlanApi.Block("mixed", "learning", "gone", "Notwendige Grundlagen",
+                day, day, null, List.of("x", "z"), List.of("gone"), true);
+        assertThat(LearnerLearningPlanService.withoutRetiredGoals(List.of(mixed, other), left, resolves))
+                .containsExactly(new LearnerLearningPlanApi.Block("mixed", "learning", "gone", "Notwendige Grundlagen",
+                        day, day, null, List.of("z"), List.of("gone"), true), other);
+        // Nothing left: the stored plan, which is then outdated as before.
+        assertThat(LearnerLearningPlanService.withoutRetiredGoals(List.of(vanished), left, resolves))
+                .isEqualTo(List.of(vanished));
+        // A reader without the check keeps every block that names a focus.
+        assertThat(LearnerLearningPlanService.withoutRetiredGoals(List.of(vanished, other), left)).hasSize(2);
+    }
+
+    @Test
     void milestoneTopicsNormalizeWithoutAddingScheduledWorkAndSurviveJsonRoundTrip() throws Exception {
         var learning = learningBlock("learning", "2026-09-01", "2026-09-04", List.of("atom-a"));
         var milestone = new LearnerLearningPlanApi.Block("exam", "milestone", "old-topic", "Klausur",

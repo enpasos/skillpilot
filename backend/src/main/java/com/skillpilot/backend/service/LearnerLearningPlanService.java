@@ -3166,17 +3166,29 @@ public class LearnerLearningPlanService {
     static List<LearnerLearningPlanApi.Block> effectivePlanBlocks(LearnerService learners, Learner learner,
             String landscapeId, List<LearnerLearningPlanApi.Block> blocks) {
         return applySectionAssessmentPolicy(learners, learner, landscapeId,
-                withoutRetiredGoals(blocks, learners.retiredGoalIds(learner, landscapeId)), true);
+                withoutRetiredGoals(blocks, learners.retiredGoalIds(learner, landscapeId),
+                        focus -> learners.learningPlanFocusResolves(learner, landscapeId, focus)), true);
+    }
+
+    /** As below, for a reader that keeps every block that names a focus. */
+    static List<LearnerLearningPlanApi.Block> withoutRetiredGoals(
+            List<LearnerLearningPlanApi.Block> stored, Set<String> retired) {
+        return withoutRetiredGoals(stored, retired, focus -> true);
     }
 
     /**
-     * The stored plan as it applies today. A goal the catalog retains only as history leaves the
-     * entries that captured it, and an entry naming nothing else disappears. Unit assignments keep
-     * their own edition binding. A plan of which nothing would be left stays as stored and is then
-     * outdated like any plan with unknown goals. The stored blocks themselves are never rewritten.
+     * The stored plan as it applies today. A goal the catalog retains only as history, or one that has
+     * left the learner's learning scope, leaves the entries that captured it, and an entry naming
+     * nothing else disappears: a block without a focus, and a block none of whose foci still resolves
+     * ({@code focusResolves}, 7 December 2026; a correction can remove the section a block captured
+     * together with all its goals). A block whose section still resolves stays with its section.
+     * Unit assignments keep their own edition binding. A plan of which nothing would be left stays as
+     * stored and is then outdated like any plan with unknown goals. The stored blocks themselves are
+     * never rewritten.
      */
     static List<LearnerLearningPlanApi.Block> withoutRetiredGoals(
-            List<LearnerLearningPlanApi.Block> stored, Set<String> retired) {
+            List<LearnerLearningPlanApi.Block> stored, Set<String> retired,
+            java.util.function.Predicate<String> focusResolves) {
         if (stored == null || retired == null || retired.isEmpty()) return stored;
         List<LearnerLearningPlanApi.Block> current = new ArrayList<>(stored.size());
         boolean changed = false;
@@ -3197,7 +3209,9 @@ public class LearnerLearningPlanService {
             List<String> atoms = block.atomicGoalIds() == null ? null
                     : block.atomicGoalIds().stream().filter(id -> id == null || !retired.contains(id)).toList();
             boolean noRootLeft = retiredRoot && (roots == null ? root == null : roots.isEmpty());
-            boolean onlyRetiredAtoms = retiredAtom && atoms.isEmpty() && block.focusGoalIds().isEmpty();
+            boolean onlyRetiredAtoms = retiredAtom && atoms.isEmpty() && (block.focusGoalIds().isEmpty()
+                    || block.focusGoalIds().stream().filter(id -> id != null && !retired.contains(id))
+                            .noneMatch(focusResolves));
             if (noRootLeft || onlyRetiredAtoms) continue;
             current.add(new LearnerLearningPlanApi.Block(block.id(), block.kind(), root, block.title(),
                     block.startDate(), block.endDate(), block.date(), atoms, roots, block.active(),

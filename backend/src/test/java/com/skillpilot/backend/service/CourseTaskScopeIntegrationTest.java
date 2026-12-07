@@ -444,6 +444,12 @@ class CourseTaskScopeIntegrationTest {
         assertThat(read.stale()).isFalse();
         assertThat(read.blocks()).flatExtracting(LearnerLearningPlanApi.Block::atomicGoalIds)
                 .containsExactlyElementsOf(SHARED_Q2_TASKS);
+        // Its section still exists, so the block stays with its section and without the goals (unlike the next test).
+        assertThat(read.blocks()).anySatisfy(entry -> {
+            assertThat(entry.id()).isEqualTo("induction");
+            assertThat(entry.focusGoalIds()).containsExactly(induction);
+            assertThat(entry.atomicGoalIds()).isEmpty();
+        });
         assertThat(learnerService.isLearningPlanCompatible(learnerId, ROOT, PHYSICS, storedBlocks(learnerId))).isTrue();
         // "weiter": the plan's next goal is the first open planned goal, and the explicit continuation starts it.
         assertThat(read.nextEligibleGoal()).isNotNull();
@@ -457,6 +463,52 @@ class CourseTaskScopeIntegrationTest {
                 Map.of(SHARED_Q2_TASKS.getFirst(), 1.0), SHARED_Q2_TASKS.getFirst()));
         assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).isEqualTo(SHARED_Q2_TASKS.get(1));
         assertThat(storedRow(learnerId)).as("nothing reads the plan into storage").isEqualTo(stored);
+    }
+
+    @Test
+    void aBlockWhoseGoalsAllLeftAndWhoseSectionNoLongerResolvesIsNotReadInEitherOrder() throws Exception {
+        String learnerId = learner(PHYSICS, "DE-HE", "SekII", null, "GK");
+        LocalDate today = LocalDate.now(ZoneId.of("Europe/Berlin"));
+        LocalDate monday = today.with(DayOfWeek.MONDAY);
+        List<String> left = goalsOutsideTheGrundkurs(learnerId, 2);
+        // A section that does not resolve for this learner, like one a catalog correction removed: "Notwendige
+        // Grundlagen" under "Induktion" exists in the cross-stage Grundkurs views only, not in this learner's view.
+        String vanished = "composition:de-he-gym-physics-gk:structure:physics-required-preparation-" + INDUCTION_SECTION;
+        assertThat(learnerService.isLearningPlanCompatible(learnerId, ROOT, PHYSICS, List.of(
+                block("check", monday, List.of(SHARED_Q2_TASKS.getFirst()))))).isTrue();
+        assertThat(learnerService.isLearningPlanCompatible(learnerId, ROOT, PHYSICS, List.of(
+                block("check", monday, vanished, List.of(SHARED_Q2_TASKS.getFirst()))))).isFalse();
+        learningPlans.upsert(learnerId, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Q2", List.of(
+                block("q2", monday, SHARED_Q2_TASKS))), today);
+
+        // The block had captured only goals that a later correction took out of the Grundkurs. It names nothing any
+        // more and is not read, before or after the other block; the plan stays valid, and nothing is written.
+        for (List<LearnerLearningPlanApi.Block> captured : List.of(
+                List.of(block("vanished", monday, vanished, left), block("q2", monday, SHARED_Q2_TASKS)),
+                List.of(block("q2", monday, SHARED_Q2_TASKS), block("vanished", monday, vanished, left)))) {
+            storeCapturedBlocks(learnerId, captured);
+            List<Object> stored = storedRow(learnerId);
+            var read = learningPlans.getPlan(learnerId, PHYSICS, today);
+            assertThat(read.stale()).isFalse();
+            assertThat(read.blocks()).singleElement().satisfies(entry -> {
+                assertThat(entry.id()).isEqualTo("q2");
+                assertThat(entry.atomicGoalIds()).containsExactlyElementsOf(SHARED_Q2_TASKS);
+            });
+            assertThat(learnerService.isLearningPlanCompatible(learnerId, ROOT, PHYSICS, storedBlocks(learnerId))).isTrue();
+            assertThat(storedRow(learnerId)).as("no read writes the plan").isEqualTo(stored);
+        }
+
+        // A backup restores the plan as it held it and reads it the same way.
+        learnerService.importLearner(learnerId, learnerService.exportLearner(learnerId));
+        assertThat(storedBlocks(learnerId)).extracting(LearnerLearningPlanApi.Block::id).containsExactly("q2", "vanished");
+        var restored = learningPlans.getPlan(learnerId, PHYSICS, today);
+        assertThat(restored.stale()).isFalse();
+        assertThat(restored.blocks()).extracting(LearnerLearningPlanApi.Block::id).containsExactly("q2");
+
+        // Of a plan that held only this block nothing is left: it is outdated as before.
+        storeCapturedBlocks(learnerId, List.of(block("vanished", monday, vanished, left)));
+        assertThat(learningPlans.getPlan(learnerId, PHYSICS, today).stale()).isTrue();
+        assertThat(learnerService.isLearningPlanCompatible(learnerId, ROOT, PHYSICS, storedBlocks(learnerId))).isFalse();
     }
 
     @Test

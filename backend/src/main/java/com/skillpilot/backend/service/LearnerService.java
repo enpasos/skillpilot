@@ -5016,6 +5016,40 @@ public class LearnerService {
     }
 
     /**
+     * Whether a focus of a stored plan block still resolves for the learner: it is a valid focus of the subject
+     * ({@link #validateLearningPlanFocus}, which also accepts a section the learner's tree left without a goal), read
+     * as {@link #withCurrentSectionFoci} reads a section of a view the learner no longer has. A block whose goals have
+     * all been read away and none of whose foci resolves names nothing any more and is not read (7 December 2026; a
+     * catalog correction can remove a section together with all its goals). When the projection cannot be read, the
+     * block stays and the ordinary checks of the plan decide.
+     */
+    boolean learningPlanFocusResolves(Learner learner, String landscapeId, String focusGoalId) {
+        if (learner == null || landscapeId == null || focusGoalId == null || focusGoalId.isBlank()
+                || learner.getSelectedCurriculum() == null || learner.getSelectedCurriculum().isBlank()) return true;
+        String requestedLandscapeId = landscapeId.trim();
+        GoalProjection projection;
+        try {
+            projection = getGoalProjection(learner.getSelectedCurriculum(), learner.getPersonalCurriculum());
+        } catch (ResponseStatusException unreadable) {
+            if (unreadable.getStatusCode().is5xxServerError()) throw unreadable;
+            return true;
+        } catch (IllegalStateException | IllegalArgumentException unreadable) {
+            return true;
+        }
+        String focus = isCompositionStructureGoalId(focusGoalId) && compositionViewService != null
+                ? currentSectionFocusId(focusGoalId, requestedLandscapeId, projection) : focusGoalId;
+        try {
+            validateLearningPlanFocus(focus, null, requestedLandscapeId, projection);
+            return true;
+        } catch (ResponseStatusException unresolved) {
+            if (unresolved.getStatusCode().is5xxServerError()) throw unresolved;
+            return false;
+        } catch (IllegalStateException | IllegalArgumentException unreadable) {
+            return true;
+        }
+    }
+
+    /**
      * What the course rule of tasks (5 December 2026, {@link CourseTaskScope}) takes out of the learner's Personal
      * Curriculum while the subject's stored course is one course: the tasks that course does not offer and the goals
      * that were in the learning basis only through them. Nothing is stored for it; a change of course brings them back.
@@ -5076,7 +5110,8 @@ public class LearnerService {
         try {
             Learner learner = getLearner(skillpilotId);
             List<LearnerLearningPlanApi.Block> storedBlocks = LearnerLearningPlanService.withoutRetiredGoals(
-                    capturedBlocks, retiredGoalIds(learner, landscapeId));
+                    capturedBlocks, retiredGoalIds(learner, landscapeId),
+                    focus -> learningPlanFocusResolves(learner, landscapeId, focus));
             // A retained plan for a deselected subject is history, even when
             // some of its atoms remain necessary foundations of another subject.
             if (!isUnitAssignmentSubjectSelected(learner, landscapeId)) return false;
@@ -16980,13 +17015,14 @@ public class LearnerService {
         // catalog retains only as history leave it, and goals a regrouping moved to another
         // section stay in their blocks.
         // The import runs without the course rule of tasks, so only the catalog's retirements leave here.
+        java.util.function.Predicate<String> focusResolves = focus -> learningPlanFocusResolves(learner, landscapeId, focus);
         List<LearnerLearningPlanApi.Block> restorableBlocks = LearnerLearningPlanService.withoutRetiredGoals(
-                portableBlocks, catalogRetiredGoalIds(learner, landscapeId));
+                portableBlocks, catalogRetiredGoalIds(learner, landscapeId), focusResolves);
         // A goal of the catalog that has left the learner's learning scope (7 December 2026) is read as absent, as
         // in a stored plan. The plan is then stored as the backup held it, as the course rule of tasks keeps it, so a
         // goal that comes back into the scope is read again. The plan is checked as it reads today.
         List<LearnerLearningPlanApi.Block> readableBlocks = LearnerLearningPlanService.withoutRetiredGoals(
-                restorableBlocks, goalsOutsideLearningScope(learner, landscapeId));
+                restorableBlocks, goalsOutsideLearningScope(learner, landscapeId), focusResolves);
         Map<Set<String>, Set<String>> capturedSelections = learningPlanCapturedSelections(readableBlocks);
         List<LearnerLearningPlanApi.Block> normalizedBlocks =
                 LearnerLearningPlanService.normalizeBlocks(
