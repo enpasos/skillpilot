@@ -996,8 +996,22 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   references). Android chat is deferred. Both checkers run in CI; see
   `AGENTS.md` §0.1. Submission decisions of 5 December 2026: the full legal
   name only where formally required, else "enpasos"; dossiers name the role
-  "Product Owner", never a person; the support gate's drills are recommended
-  and reviewer access stays required (`AGENTS.md` §0.1).
+  "Product Owner", never a person; the support gate's drills are recommended.
+  Decisions of 7 December 2026: reviewer access is ready when Anthropic asks
+  and is no condition of the submission (the connector gate
+  `reviewer-account-and-reset` is optional, 16 required gates; Anthropic asks
+  for test access by email only when a listing goes to Verified review);
+  learner control means that a learning session comes into being only through
+  the learner's own "Lernen starten" and ends after 24 hours at the latest,
+  with no function that ends it earlier (`AGENTS.md` §0.1).
+- **Server steps (7 December 2026)**: a step for the server is a set of
+  commands that refuse a wrong input themselves: full paths, a SHA-256 check
+  chained before `install`, an `nginx -T` check of the host chained before the
+  reload (`nginx -t` passes an empty file), one printed word for the outcome,
+  the way back as a command, and the agent's own check from outside
+  afterwards. An empty file installed from the wrong folder took the Claude
+  endpoint down for about a quarter of an hour that day. See `AGENTS.md` §9
+  and section 4 of `docs/deploy/claude-connector-v1-release.md`.
 - **Claude has one endpoint (3 December 2026)**:
   `https://mcp-claude.skillpilot.com/mcp`, which the repository names since
   the cutover state; the earlier host `mcp-claude-v1.skillpilot.com` is no

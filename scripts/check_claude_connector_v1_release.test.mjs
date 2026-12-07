@@ -17,6 +17,7 @@ import { fileURLToPath } from "node:url";
 import {
   calculateCandidateContractSha256,
   claudeVhostDuplicatedHeaders,
+  claudeVhostInstallGuardErrors,
   validateClaudeDistributionClaimSafety,
   validateMcpAppCarousel,
   validateClaudeReleaseState,
@@ -155,7 +156,7 @@ test("Claude v1 dossier is a structurally valid pre-submission candidate", () =>
     ),
   );
   assert.equal(result.toolCount, 14);
-  assert.equal(result.requiredGateCount, 17);
+  assert.equal(result.requiredGateCount, 16);
   assert.equal(result.blockers.length, result.requiredPendingCount);
 
   const gates = readJson("ai/claude/connector-v1/release-gates.json");
@@ -468,7 +469,7 @@ test("shared server checks use the one plugin record", () => {
   )));
 
   const foreignShared = readyFixture();
-  foreignShared.gates.gates.find(({ id }) => id === "reviewer-account-and-reset").evidence = [
+  foreignShared.gates.gates.find(({ id }) => id === "privacy-and-legal-approval").evidence = [
     "plugin:automated-coach-web-ui-e2e-final-candidate",
   ];
   result = validateClaudeReleaseState(foreignShared);
@@ -494,6 +495,25 @@ test("operations practice is recommended and blocks no submission", () => {
   assert.ok(result.errors.some((message) => message.includes("Optional gate rollback-drill must be recommended")));
 
   rollback.required = true;
+  result = validateClaudeReleaseState(fixture);
+  assert.ok(result.errors.some((message) => message.includes("Required release gate inventory changed")));
+});
+
+test("reviewer access is prepared for Anthropic's request and blocks no submission", () => {
+  const fixture = readyFixture();
+  const reviewer = fixture.gates.gates.find(({ id }) => id === "reviewer-account-and-reset");
+  assert.equal(reviewer.required, false);
+  assert.equal(reviewer.status, "recommended");
+  assert.deepEqual(reviewer.evidence, []);
+  assert.deepEqual(validateClaudeReleaseState({ ...fixture, submissionReady: true }).errors, []);
+
+  reviewer.status = "pending";
+  let result = validateClaudeReleaseState(fixture);
+  assert.ok(result.errors.some((message) => (
+    message.includes("Optional gate reviewer-account-and-reset must be recommended")
+  )));
+
+  reviewer.required = true;
   result = validateClaudeReleaseState(fixture);
   assert.ok(result.errors.some((message) => message.includes("Required release gate inventory changed")));
 });
@@ -791,4 +811,29 @@ test("the Claude vhost sends each security header once", () => {
     ["X-Content-Type-Options"],
   );
   assert.deepEqual(claudeVhostDuplicatedHeaders("location / {\n    return 404;\n}\n"), []);
+});
+
+test("the runbooks install the Claude vhost only behind the digest of its template", () => {
+  const vhost = readFileSync(
+    resolve(repositoryRoot, "deploy/nginx/skillpilot-claude-endpoint.conf"),
+    "utf8",
+  );
+  const runbooks = {
+    en: readFileSync(resolve(repositoryRoot, "docs/deploy/claude-connector-v1-release.md"), "utf8"),
+    de: readFileSync(resolve(repositoryRoot, "docs/deploy/claude-connector-v1-release.de.md"), "utf8"),
+  };
+  assert.deepEqual(claudeVhostInstallGuardErrors(runbooks, vhost), []);
+
+  // A changed template without its new digest in the runbook: the step would refuse the right file.
+  const changedTemplate = claudeVhostInstallGuardErrors(runbooks, `${vhost}\n# changed\n`);
+  assert.equal(changedTemplate.length, 2);
+  assert.ok(changedTemplate.every((message) => message.includes("behind the SHA-256 of its template")));
+
+  // The form of 7 December 2026: a failed command leaves an empty file that nginx -t accepts.
+  const redirected = {
+    en: `${runbooks.en}\ngit show origin/main:deploy/nginx/skillpilot-claude-endpoint.conf \\\n  > /tmp/skillpilot-claude-endpoint.conf.new\n`,
+  };
+  assert.deepEqual(claudeVhostInstallGuardErrors(redirected, vhost), [
+    "Claude release runbook (en) must not write the TLS vhost from the output of a command.",
+  ]);
 });
