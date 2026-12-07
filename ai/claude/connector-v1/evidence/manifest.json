@@ -52,7 +52,7 @@
     },
     {
       "id": "ci-green-production-87a634291b8e",
-      "status": "recorded",
+      "status": "approved",
       "observedAt": "2026-12-07",
       "scope": "Complete CI of the commit production runs: production build named by https://skillpilot.com/version.json and the CI run of that commit with every job's conclusion",
       "gateIds": [
@@ -62,13 +62,13 @@
       "candidateRevision": "87a634291b8e59fef8eff4a7bf1f774c5fb6c27a",
       "externalEvidenceId": "local-report:tmp/claude-1.2.2/connector-evidence/ci-green-for-submitted-commit-87a634291b8e.log (kept outside the repository; 2026-12-07 19:22 UTC: https://skillpilot.com/version.json names commit 87a634291b8e, buildTime 2026-12-07T18:20:28.096Z, dirty true; CI run 47886963780 (workflow CI, push to main, attempt 1) on that commit completed with conclusion success, 41 of 46 jobs success and 5 skipped, none failed or cancelled)",
       "sha256": "501c6c737319023476c65fce4258cf5ad9f924f93f9ff79072c3b18764b3f4af",
-      "approvedBy": null,
-      "approvedAt": null,
-      "note": "Run https://github.com/enpasos/skillpilot/actions/runs/47886963780 is the complete CI of a push to main. The five skipped jobs are two optional completion performance measurements, the live read-only synthetic of the Claude support suite, and two entries whose same-named job ran successfully under the other assessment workflow. version.json reports dirty: true, as for the build of 6 December 2026. For that build the Product Owner read the server checkout: its local changes were static assets under app/public/ that the build regenerates, and no source file outside app/public/ differed. That reading was not repeated for this build; the deployment procedure is the same. The green CI proves the commit, not the regenerated static assets. This record replaces the one of 6 December 2026 for 2a7e49df824d; a new production commit needs a new record."
+      "approvedBy": "product-owner",
+      "approvedAt": "2026-12-07",
+      "note": "Run https://github.com/enpasos/skillpilot/actions/runs/47886963780 is the complete CI of a push to main. The five skipped jobs are two optional completion performance measurements, the live read-only synthetic of the Claude support suite, and two entries whose same-named job ran successfully under the other assessment workflow. version.json reports dirty: true, as for the build of 6 December 2026. For that build the Product Owner read the server checkout: its local changes were static assets under app/public/ that the build regenerates, and no source file outside app/public/ differed. That reading was not repeated for this build; the deployment procedure is the same. The green CI proves the commit, not the regenerated static assets. This record replaces the one of 6 December 2026 for 2a7e49df824d; a new production commit needs a new record. Approved by the Product Owner on 7 December 2026 with six further records that bind to the production commit, after reading what is not fully proven (collective approval log, SHA-256 66bd1e47dee1)."
     },
     {
       "id": "public-docs-online-2026-12-07",
-      "status": "recorded",
+      "status": "approved",
       "observedAt": "2026-12-07",
       "scope": "Public user guide of the connector (documentationUrl of the listing, with its German edition) and the connector privacy page (privacyPolicyUrl of the listing and of the plugin manifest) answer HTTPS 200",
       "gateIds": [
@@ -78,13 +78,13 @@
       "candidateRevision": "87a634291b8e59fef8eff4a7bf1f774c5fb6c27a",
       "externalEvidenceId": "local-report:tmp/claude-1.2.2/connector-evidence/public-docs-online-87a634291b8e.log (kept outside the repository; 2026-12-07 18:33 UTC, production 87a634291b8e: the user guide https://enpasos.github.io/skillpilot/deploy/claude-connector-v1-user-guide/ and its German edition answer HTTPS 200 with the text of that commit, https://mcp-claude.skillpilot.com/privacy answers HTTPS 200, byte-identical to its source at that commit, no redirect, certificates verified)",
       "sha256": "a2c066e3212c2c522d9a3c7874333af31304784b7ca8b011bc40cc9a2f45357f",
-      "approvedBy": null,
-      "approvedAt": null,
-      "note": "Unauthenticated GET requests only. The log names each URL, status code, time, content type, size and the SHA-256 of the body served; the user guide is served by GitHub Pages, the privacy page by production. The served privacy page (13,110 bytes, \"Stand: 5. Dezember 2026\", SHA-256 2c5ffc4fe04a…) equals backend/src/main/resources/claude-connector-v1/privacy.html at the production commit; it is the page the Product Owner approved on 7 December 2026. The Deploy Docs run 47886963386 of the production commit completed with success, and both served editions of the guide hold the sentence that the connector without the plugin is no offering of SkillPilot, which that commit carries and the build of 6 December did not. This record replaces the one of 6 December 2026 for 2a7e49df824d."
+      "approvedBy": "product-owner",
+      "approvedAt": "2026-12-07",
+      "note": "Unauthenticated GET requests only. The log names each URL, status code, time, content type, size and the SHA-256 of the body served; the user guide is served by GitHub Pages, the privacy page by production. The served privacy page (13,110 bytes, \"Stand: 5. Dezember 2026\", SHA-256 2c5ffc4fe04a…) equals backend/src/main/resources/claude-connector-v1/privacy.html at the production commit; it is the page the Product Owner approved on 7 December 2026. The Deploy Docs run 47886963386 of the production commit completed with success, and both served editions of the guide hold the sentence that the connector without the plugin is no offering of SkillPilot, which that commit carries and the build of 6 December did not. This record replaces the one of 6 December 2026 for 2a7e49df824d. Approved by the Product Owner on 7 December 2026 with six further records that bind to the production commit, after reading what is not fully proven (collective approval log, SHA-256 66bd1e47dee1)."
     },
     {
       "id": "public-edge-and-oauth-2026-12-07",
-      "status": "recorded",
+      "status": "approved",
       "observedAt": "2026-12-07",
       "scope": "Unauthenticated public edge checks of runbook section 5 and section 11.2 step 3 against production: TLS chain and hostname, protected-resource and authorization-server metadata, privacy and documentation, 401 challenge of /mcp, 403 for an untrusted Origin, 404 for retired, unknown, trailing-slash, internal-prefix and main-origin alias routes and for the earlier host, readiness, the OpenAI edge, and the support synthetic",
       "gateIds": [
@@ -94,9 +94,9 @@
       "candidateRevision": "87a634291b8e59fef8eff4a7bf1f774c5fb6c27a",
       "externalEvidenceId": "local-report:tmp/claude-1.2.2/connector-evidence/public-edge-and-oauth-87a634291b8e.log (kept outside the repository; 2026-12-07 18:34 UTC, production 87a634291b8e throughout: runbook section 5 and 11.2 step 3 without credentials, 41 of 41 status checks and 7 of 7 metadata assertions pass, TLS verified; scripts/claude_support_synthetic.mjs verify outcome pass, 8 of 8 checks, plugin 1.2.2)",
       "sha256": "3e26ab00108087afe4c10d54e2437e2190e3d387ddcb275687afdbe5394f7906",
-      "approvedBy": null,
-      "approvedAt": null,
-      "note": "Requests: GET, and an unauthenticated POST of an MCP initialize body to /mcp, refused before any handler; no credentials, no OAuth flow, no learner session. mcp-claude.skillpilot.com presents a Let's Encrypt ECDSA P-256 certificate for exactly that host (valid 2026-12-04 to 2027-03-04). The protected-resource metadata names the resource https://mcp-claude.skillpilot.com/mcp and the user guide; the authorization-server metadata advertises PKCE S256 only and CIMD. /mcp without a token answers 401 with WWW-Authenticate Bearer resource_metadata, also with the allowed Origin https://claude.ai; an untrusted Origin answers 403. The earlier host still presents its own valid certificate, and each of its routes checked answers 404. Side observation without failure: /privacy carries Content-Security-Policy and Referrer-Policy twice (backend and nginx); the doubled Strict-Transport-Security, X-Frame-Options and X-Content-Type-Options of 6 December are gone since the host file of 7 December. The items of section 5 that need a connection or a learner session are not part of this record; they rest on the four security records of the plugin dossier (Product Owner, 5 December 2026). This record replaces the one of 6 December 2026 for 2a7e49df824d."
+      "approvedBy": "product-owner",
+      "approvedAt": "2026-12-07",
+      "note": "Requests: GET, and an unauthenticated POST of an MCP initialize body to /mcp, refused before any handler; no credentials, no OAuth flow, no learner session. mcp-claude.skillpilot.com presents a Let's Encrypt ECDSA P-256 certificate for exactly that host (valid 2026-12-04 to 2027-03-04). The protected-resource metadata names the resource https://mcp-claude.skillpilot.com/mcp and the user guide; the authorization-server metadata advertises PKCE S256 only and CIMD. /mcp without a token answers 401 with WWW-Authenticate Bearer resource_metadata, also with the allowed Origin https://claude.ai; an untrusted Origin answers 403. The earlier host still presents its own valid certificate, and each of its routes checked answers 404. Side observation without failure: /privacy carries Content-Security-Policy and Referrer-Policy twice (backend and nginx); the doubled Strict-Transport-Security, X-Frame-Options and X-Content-Type-Options of 6 December are gone since the host file of 7 December. The items of section 5 that need a connection or a learner session are not part of this record; they rest on the four security records of the plugin dossier (Product Owner, 5 December 2026). This record replaces the one of 6 December 2026 for 2a7e49df824d. Approved by the Product Owner on 7 December 2026 with six further records that bind to the production commit, after reading what is not fully proven (collective approval log, SHA-256 66bd1e47dee1)."
     },
     {
       "id": "privacy-and-legal-approval-2026-12-07",

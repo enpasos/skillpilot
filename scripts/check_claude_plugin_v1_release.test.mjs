@@ -32,7 +32,10 @@ test("checked-in public plugin lane is structurally valid but fail-closed PRE_SU
   assert.equal(result.requiredGateCount, 14);
   assert.equal(result.requiredPendingCount, pendingGateCount);
   assert.equal(result.blockers.length, pendingGateCount);
-  assert.ok(pendingGateCount > 0);
+  // Every gate passes since 7 December 2026. The lane stays PRE_SUBMISSION, and so closed for
+  // submission, until the candidate is frozen for it (submissionReady, baseline, release line).
+  assert.equal(pendingGateCount, 0);
+  assert.equal(gates.submissionReady, false);
   assert.equal(result.pluginVersion, "1.2.2");
 
   const baseline = readJson(repositoryRoot, `${releasePath}/contract-baseline.json`);
@@ -144,17 +147,11 @@ test("the web test was run anew with 1.2.2 over all tools and both MCP Apps", ()
     gates.gates.find(({ id }) => id === "automated-coach-web-ui-e2e").status,
     "pass",
   );
-  // Passed on the Product Owner's word of 7 December 2026: every gate whose evidence does not
-  // depend on the commit production runs at submission. The four security gates have their
-  // records for production commit 87a634291b8e and wait for his word.
+  // Passed on the Product Owner's word of 7 December 2026: every gate, the four security gates
+  // with their records for production commit 87a634291b8e included.
   assert.deepEqual(
     gates.gates.filter(({ status }) => status !== "pass").map(({ id }) => id),
-    [
-      "first-party-24h-learning-session",
-      "oauth-learner-session-separation",
-      "permanent-id-nondisclosure",
-      "negative-replay-origin-redaction",
-    ],
+    [],
   );
   const approval = evidenceEntry(evidence, "privacy-legal-support-final-plugin-candidate");
   assert.match(approval.externalEvidenceId, /^local-report:tmp\/claude-1\.2\.2\/connector-evidence\//u);
@@ -179,8 +176,9 @@ test("the web test was run anew with 1.2.2 over all tools and both MCP Apps", ()
     realClient.id,
   ]);
   const approved = new Set([...packageEvidence, web.id, hosted.id, approval.id]);
-  // Recorded for the commit production runs and not approved yet: the four security records
-  // (named backend tests in the green CI of that commit with the observations on production).
+  // Approved for the commit production runs: the four security records (named backend tests in
+  // the green CI of that commit with the observations on production). A deployment before the
+  // submission needs new records and the Product Owner's word again.
   const securityEvidence = new Set([
     "first-party-session-final-plugin-candidate",
     "oauth-session-separation-final-plugin-candidate",
@@ -189,9 +187,9 @@ test("the web test was run anew with 1.2.2 over all tools and both MCP Apps", ()
   ]);
   for (const entry of evidence.entries) {
     if (securityEvidence.has(entry.id)) {
-      assert.equal(entry.status, "recorded", entry.id);
-      assert.equal(entry.approvedBy, null, entry.id);
-      assert.equal(entry.approvedAt, null, entry.id);
+      assert.equal(entry.status, "approved", entry.id);
+      assert.equal(entry.approvedBy, "product-owner", entry.id);
+      assert.equal(entry.approvedAt, "2026-12-07", entry.id);
       assert.equal(entry.candidateContractSha256, baseline.candidateContractSha256, entry.id);
       assert.equal(entry.candidateRevision, baseline.baseRevision, entry.id);
       assert.match(entry.sha256 ?? "", /^[0-9a-f]{64}$/u, entry.id);

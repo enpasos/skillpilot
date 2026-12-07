@@ -1054,11 +1054,12 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   way to use SkillPilot. A use case or example prompt of a listing is what a
   learner does or says, never an instruction for the coach. In the evening
   production moved to commit `87a634291b8e`; he decided that no new coach web
-  run is made before the submission, and the seven records that bind to the
-  production commit (CI, public documentation, edge and OAuth, four security
-  records with their named backend tests) are recorded for it and wait for
-  his word. A deployment before the submission means recording and approving
-  them again (`AGENTS.md` §0.1).
+  run is made before the submission, and he approved the seven records that
+  bind to the production commit (CI, public documentation, edge and OAuth,
+  four security records with their named backend tests). Open since then:
+  no plugin gate, and 2 of 16 connector gates, which happen in the portal. A
+  deployment before the submission means recording and approving the seven
+  again (`AGENTS.md` §0.1).
 - **Server steps (7 December 2026)**: a step for the server is a set of
   commands that refuse a wrong input themselves: full paths, a SHA-256 check
   chained before `install`, an `nginx -T` check of the host chained before the
