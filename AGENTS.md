@@ -3022,8 +3022,8 @@ plan whose order a later prerequisite of the catalog contradicts stays valid
 computed), and every path that offers one of its goals still asks the
 learner's frontier, so the prerequisite comes first. An edit is repaired where
 the server can, as before (a goal moves only within its block); where it
-cannot, a conflict the stored plan already has in today's reading refuses
-nothing and only a new one is refused
+cannot, a conflict the stored plan already has in today's reading, its paused
+blocks read as active, refuses nothing and only a new one is refused
 (`LearnerService.storedLearningPlanOrderConflicts`,
 `LearningPlanPrerequisiteScheduleConflictException`); the plan's fingerprint
 follows the same rule. A backup import stores the plan as the backup held it,

@@ -6051,8 +6051,10 @@ public class LearnerService {
 
     /**
      * The order conflicts the stored plan already has in today's reading, the reading of
-     * {@link #isLearningPlanCompatible}: an edit or a backup may keep them (Product Owner, 7 December 2026). Empty
-     * when the stored plan cannot be read today, so that every conflict of an edit then counts as new.
+     * {@link #isLearningPlanCompatible}: an edit or a backup may keep them (Product Owner, 7 December 2026). The
+     * paused blocks are read as if active: a pause hides a conflict the plan had only for a while, so taking the
+     * pause back in the same order is no new conflict (coordinator decision of 7 December 2026). Empty when the
+     * stored plan cannot be read today, so that every conflict of an edit then counts as new.
      */
     @Transactional(readOnly = true)
     public Set<List<String>> storedLearningPlanOrderConflicts(
@@ -6063,7 +6065,9 @@ public class LearnerService {
             Learner learner = getLearner(skillpilotId);
             return learningPlanOrderConflicts(skillpilotId, LearnerLearningPlanService.withoutRetiredGoals(
                     capturedBlocks, retiredGoalIds(learner, landscapeId),
-                    focus -> learningPlanFocusResolves(learner, landscapeId, focus)));
+                    focus -> learningPlanFocusResolves(learner, landscapeId, focus)).stream()
+                    .map(block -> block.isActive() ? block : block.withActive(true))
+                    .toList());
         } catch (ResponseStatusException exception) {
             if (exception.getStatusCode().is5xxServerError()) throw exception;
             return Set.of();

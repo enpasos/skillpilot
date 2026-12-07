@@ -1376,18 +1376,27 @@ public class LearnerServiceTest {
         assertThat(storedMathPlanBlocks()).isEqualTo(held);
         assertThat(learnerLearningPlanService.getPlan(learnerId, CANONICAL_MATH_LANDSCAPE_ID, day).stale()).isFalse();
 
-        // A pause saves. Taking the pause back recreates the conflict, which the paused plan does not
-        // have today: under the rule "new means not in today's reading of the stored plan" it is new.
+        // A pause saves. The conflicts the stored plan tolerates are read with its paused blocks
+        // (coordinator decision of 7 December 2026): a pause only hides the conflict the plan had.
         var paused = held.stream().map(block -> block.withActive(false)).toList();
         assertThat(learnerLearningPlanService.upsert(learnerId, CANONICAL_MATH_LANDSCAPE_ID,
                 new LearnerLearningPlanApi.UpsertRequest(storedMathPlan().getRevision(), "Darstellungen", paused),
                 day).stale()).isFalse();
         assertThat(storedMathPlanBlocks()).isEqualTo(paused);
+        assertThat(learnerService.storedLearningPlanOrderConflicts(learnerId, CANONICAL_MATH_LANDSCAPE_ID, paused))
+                .containsExactly(List.of(CANONICAL_CREATE_REPRESENTATION_ID, CANONICAL_CHOOSE_REPRESENTATION_ID));
+        // Counter-probe: taking the pause back with a conflict the stored plan has nowhere is refused.
         long pausedRevision = storedMathPlan().getRevision();
         assertThatThrownBy(() -> learnerLearningPlanService.upsert(learnerId, CANONICAL_MATH_LANDSCAPE_ID,
-                new LearnerLearningPlanApi.UpsertRequest(pausedRevision, "Darstellungen", held), day))
+                new LearnerLearningPlanApi.UpsertRequest(pausedRevision, "Darstellungen", newConflict), day))
                 .isInstanceOf(LearningPlanPrerequisiteScheduleConflictException.class);
+        assertThat(storedMathPlan().getRevision()).isEqualTo(pausedRevision);
         assertThat(storedMathPlanBlocks()).isEqualTo(paused);
+        // Taking the pause back in the same order saves the plan as it was held.
+        var resumedPlan = learnerLearningPlanService.upsert(learnerId, CANONICAL_MATH_LANDSCAPE_ID,
+                new LearnerLearningPlanApi.UpsertRequest(pausedRevision, "Darstellungen", held), day);
+        assertThat(resumedPlan.stale()).isFalse();
+        assertThat(storedMathPlanBlocks()).isEqualTo(held);
     }
 
     /** Counter-probe: a stored plan whose due dates cannot be computed stays outdated when it is read. */
