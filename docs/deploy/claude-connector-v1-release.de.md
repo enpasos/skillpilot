@@ -324,7 +324,10 @@ exakt generierten MCP-App-Manifests. Dadurch kann der Release-Checker die
 Nachweisbindung in einem sauberen CI-Checkout reproduzieren, ohne auf ignorierte
 `dist/`-Dateien angewiesen zu sein. Prüfen Sie die entstehenden drei PNGs und das Manifest, bevor Sie
 die separaten Freigaben durch Product, QA und Legal protokollieren; ein erfolgreicher Skriptlauf
-ersetzt diese Freigaben nicht.
+ersetzt diese Freigaben nicht. Eine Freigabe wird in
+`ai/claude/connector-v1/assets/carousel/approvals.json` unter dem SHA-256 ihres Bildes
+eingetragen, zusammen mit ihrem Nachweis. Das Skript übernimmt sie nur für ein Bild mit
+genau diesem Digest in das Manifest; ein geändertes Bild ist wieder offen.
 
 Folgen Sie dem Testplan im Repository unter
 `ai/claude/connector-v1/reviewer-test-plan.md`. Testen Sie sämtliche vierzehn Basis-Tools und

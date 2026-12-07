@@ -144,76 +144,58 @@ test("the web test was run anew with 1.2.2 over all tools and both MCP Apps", ()
     gates.gates.find(({ id }) => id === "automated-coach-web-ui-e2e").status,
     "pass",
   );
-  // Passed on the Product Owner's word of 7 December 2026: privacy, legal notice, support and
-  // security owner with the round trip through the support mailbox, and the listing content
-  // Anthropic reads from plugin.json and the README.
+  // Passed on the Product Owner's word of 7 December 2026: every gate whose evidence does not
+  // depend on the commit production runs at submission. The four security gates wait for it.
   assert.deepEqual(
-    gates.gates.filter(({ status }) => status === "pass").map(({ id }) => id),
+    gates.gates.filter(({ status }) => status !== "pass").map(({ id }) => id),
     [
-      "automated-coach-web-ui-e2e",
-      "privacy-legal-support-approval",
-      "anthropic-plugin-submission-metadata",
+      "first-party-24h-learning-session",
+      "oauth-learner-session-separation",
+      "permanent-id-nondisclosure",
+      "negative-replay-origin-redaction",
     ],
   );
-  const listingApproval = evidenceEntry(
-    evidence,
-    "anthropic-plugin-submission-metadata-final-candidate",
-  );
-  assert.equal(listingApproval.status, "approved");
-  assert.equal(listingApproval.candidateContractSha256, baseline.candidateContractSha256);
-  assert.equal(listingApproval.candidateRevision, baseline.baseRevision);
-  assert.equal(listingApproval.approvedBy, "product-owner");
-  assert.equal(listingApproval.approvedAt, "2026-12-07");
-  assert.match(listingApproval.externalEvidenceId, /^local-report:tmp\/claude-1\.2\.2\/package-evidence\//u);
-  assert.match(listingApproval.sha256, /^[0-9a-f]{64}$/u);
   const approval = evidenceEntry(evidence, "privacy-legal-support-final-plugin-candidate");
-  assert.equal(approval.status, "approved");
-  assert.equal(approval.approvedBy, "product-owner");
-  assert.equal(approval.approvedAt, "2026-12-07");
   assert.match(approval.externalEvidenceId, /^local-report:tmp\/claude-1\.2\.2\/connector-evidence\//u);
-  assert.match(approval.sha256, /^[0-9a-f]{64}$/u);
-  // The installation route of the web run and the version the account displays are recorded
-  // and wait for his approval.
   const realClient = evidenceEntry(evidence, "paid-web-chat-real-client-final-candidate");
-  assert.equal(realClient.status, "recorded");
-  assert.equal(realClient.approvedBy, null);
   assert.match(realClient.externalEvidenceId, /installed from the personal Marketplace/u);
   assert.match(realClient.externalEvidenceId, /displays v1\.2\.2/u);
-  // The hosted contract over all tools and both MCP Apps comes from the same run (Product
-  // Owner, 5 December 2026, item 4); it is recorded and waits for his approval.
+  // The hosted contract over all tools and both MCP Apps comes from the same run as the web
+  // gate (Product Owner, 5 December 2026, item 4).
   const hosted = evidenceEntry(evidence, "remote-mcp-contract-final-plugin-candidate");
-  assert.equal(hosted.status, "recorded");
-  assert.equal(hosted.candidateContractSha256, baseline.candidateContractSha256);
-  assert.equal(hosted.candidateRevision, baseline.baseRevision);
   assert.equal(hosted.sha256, web.sha256);
   assert.match(hosted.externalEvidenceId, /^local-report:tmp\/claude-coach-web-e2e\/runs\/2026-12-07T05-48-09\.310Z\/report\.json /u);
-  assert.ok(hosted.externalEvidenceId.length <= 500);
-  // The four package checks of 1.2.2, the review of the public source among them, and the
-  // submitter access (plan, portal, GitHub connection) are recorded for its exact candidate
-  // and wait for the Product Owner's approval; every other record is still empty.
-  const recordedPackageChecks = new Set([
+  // Approved for the exact candidate 1.2.2: the web gate and the hosted contract, privacy,
+  // legal notice and support, the listing content, the four package checks with the review
+  // of the public source, the installation in web chat and the submitter access.
+  const packageEvidence = new Set([
     "plugin-package-structural-final-candidate",
     "anthropic-plugin-cli-validation-final-candidate",
     "reproducible-plugin-archive-final-candidate",
     "public-github-source-final-plugin-candidate",
     "anthropic-developer-portal-submitter-access-final-candidate",
+    "anthropic-plugin-submission-metadata-final-candidate",
+    realClient.id,
   ]);
+  const approved = new Set([...packageEvidence, web.id, hosted.id, approval.id]);
   for (const entry of evidence.entries) {
-    if ([web.id, hosted.id, approval.id, realClient.id, listingApproval.id].includes(entry.id)) {
-      if (entry.id === hosted.id) assert.equal(entry.approvedBy, null);
+    if (!approved.has(entry.id)) {
+      // The four security records and the two lifecycle records are still empty.
+      assert.equal(entry.status, "reference_required", entry.id);
+      assert.equal(entry.approvedBy, null, entry.id);
+      assert.equal(entry.approvedAt, null, entry.id);
       continue;
     }
-    if (recordedPackageChecks.has(entry.id)) {
-      assert.equal(entry.status, "recorded", entry.id);
-      assert.equal(entry.candidateContractSha256, baseline.candidateContractSha256, entry.id);
-      assert.equal(entry.candidateRevision, baseline.baseRevision, entry.id);
+    assert.equal(entry.status, "approved", entry.id);
+    assert.equal(entry.approvedBy, "product-owner", entry.id);
+    assert.equal(entry.approvedAt, "2026-12-07", entry.id);
+    assert.equal(entry.candidateContractSha256, baseline.candidateContractSha256, entry.id);
+    assert.equal(entry.candidateRevision, baseline.baseRevision, entry.id);
+    assert.match(entry.sha256 ?? "", /^[0-9a-f]{64}$/u, entry.id);
+    assert.ok((entry.externalEvidenceId ?? "").length <= 500, entry.id);
+    if (packageEvidence.has(entry.id)) {
       assert.match(entry.externalEvidenceId ?? "", /^local-report:tmp\/claude-1\.2\.2\/package-evidence\//u, entry.id);
-      assert.match(entry.sha256 ?? "", /^[0-9a-f]{64}$/u, entry.id);
-    } else {
-      assert.equal(entry.status, "reference_required", entry.id);
     }
-    assert.equal(entry.approvedBy, null, entry.id);
-    assert.equal(entry.approvedAt, null, entry.id);
   }
 });
 
