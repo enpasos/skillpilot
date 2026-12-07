@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path'
 import { test } from 'node:test'
 import {
   FirstPartyClient, ProductionNotReady, advance, agentRunning, checkedWebSources, createRun, decodeJsonFile, exchangeFiles, fabricatePermanentId, finalize,
-  identifyToolCall, labelCarriesTitle, observationEvents, parseRunArguments, readComponentToolInputs, readToolInputs, resolveToolName, summaryLine, technicalRequest, toolsFittingRequest, validateObservation, validateWebConfig, waitForAgent,
+  identifyToolCall, isHostMemoryCall, labelCarriesTitle, observationEvents, parseRunArguments, readComponentToolInputs, readToolInputs, resolveToolName, summaryLine, technicalRequest, toolsFittingRequest, validateObservation, validateWebConfig, waitForAgent,
 } from './claude_coach_web_e2e.mjs'
 import { APP_ONLY_TOOLS, toolSucceeded, validateSuite } from './claude_plugin_e2e_assertions.mjs'
 
@@ -227,6 +227,25 @@ test('tool calls of other connectors are reported, unknown SkillPilot calls fail
   assert.equal(resolveToolName({ name: 'something_else', label: 'Web search' }, sources.toolCatalog), null)
 })
 
+// Run 2026-12-06T09-39-03.801Z: claude.ai read its own memory before the first SkillPilot call, and
+// the label named the topics it read, one of them "SkillPilot".
+test('a memory call of claude.ai is the host\'s, also when it names SkillPilot as a topic', () => {
+  const context = { catalog: sources.toolCatalog, inputs: sources.toolInputs, candidate: sources.candidate }
+  const events = observationEvents(turn({ toolCalls: [
+    { connector: null, label: 'Read memory Learning, SkillPilot, Communication', name: null, request: null, responseFields: null, responsePreview: '', isError: null },
+    { connector: null, label: 'Erinnerung gelesen: SkillPilot', name: null, request: null, responseFields: null, responsePreview: '', isError: null },
+    { connector: 'SkillPilot', label: 'Start Memory Practice', name: null, request: {}, responseFields: {}, responsePreview: null, isError: false },
+    { connector: null, label: 'Start skillpilot memory practice', name: null, request: null, responseFields: null, responsePreview: null, isError: null },
+  ] }), 'start', context)
+  assert.deepEqual(events.filter(event => event.type === 'tool').map(event => [event.source, event.name]), [
+    ['foreign', 'Read memory Learning, SkillPilot, Communication'],
+    ['foreign', 'Erinnerung gelesen: SkillPilot'],
+    ['skillpilot', 'unidentified:Start Memory Practice'],
+    ['skillpilot', 'start_skillpilot_memory_practice'],
+  ])
+  assert.equal(isHostMemoryCall({ connector: 'SkillPilot', label: 'Read memory', name: null }), false, 'A call of the SkillPilot connector stays its own')
+})
+
 // What claude.ai displayed on 27 November 2026: the read call without a tool name and with reworded
 // field names, a row that only says the connector was loaded, and a shortened response.
 const retrieved = (session, extra = {}) => ({
@@ -321,6 +340,15 @@ test('a displayed call is told apart by its name, then its request, then its res
   // A displayed name wins, an unknown field fits nothing.
   assert.equal(identify({ label: 'skillpilot · set_skillpilot_focus', request: write }).identifiedBy, 'displayed-name')
   assert.deepEqual(identify({ request: { 'Learning session id': 's', Mystery: 1 } }).candidates, [])
+  // The page spreads a list over numbered fields (run 2026-12-06T06-13-53.450Z): the saved card
+  // check is told apart by its fields and its title in the label, and the list is read back.
+  const recorded = { 'Client request id': 'c', 'Expected state version': 7, 'Grading capability': 'g', Language: 'de', 'Learning session id': 's', 'Results 1 card id': 'k1', 'Results 1 passed': true, 'Results 2 card id': 'k2', 'Results 2 passed': false }
+  assert.deepEqual(identify({ label: 'Used skillpilot: Record Verified Recall Results', request: recorded }), { name: 'record_skillpilot_verified_recall_results', identifiedBy: 'request-fields', candidates: ['record_skillpilot_verified_recall_results'], request: { fields: { clientRequestId: 'c', expectedStateVersion: 7, gradingCapability: 'g', language: 'de', learningSessionId: 's', results: [{ cardId: 'k1', passed: true }, { cardId: 'k2', passed: false }] }, unknown: [] } })
+  assert.deepEqual(technicalRequest({ 'Learning session id': 's', 'Goal ids 1': 'a', 'Goal ids 2': 'b' }, inputs).fields, { learningSessionId: 's', goalIds: ['a', 'b'] })
+  // A numbered field of no input, a list displayed whole beside its entries and mixed entries stay unknown.
+  assert.deepEqual(technicalRequest({ 'Learning session id': 's', 'Mystery 1 card id': 'k' }, inputs).unknown, ['Mystery 1 card id'])
+  assert.deepEqual(technicalRequest({ 'Learning session id': 's', Results: [], 'Results 1 passed': true }, inputs).unknown, ['Results 1 passed'])
+  assert.deepEqual(technicalRequest({ 'Learning session id': 's', 'Results 1': 'k', 'Results 2 passed': true }, inputs).unknown, ['Results 1', 'Results 2 passed'])
   // An activated goal names the goal it activated, also without the field "Redirect".
   assert.deepEqual(identify({ request: write, responseTopLevel: ['Status', 'State version', 'Activated goal id', 'Redirect applied'] }), { name: 'set_skillpilot_active_goal', identifiedBy: 'request-and-result-fields', candidates: ['set_skillpilot_active_goal'], request: { fields: { clientRequestId: 'c', expectedStateVersion: 3, goalId: 'g', learningSessionId: 's' }, unknown: [] } })
   // Three reading tools take the same fields. The coach context shows "Level completion"; the

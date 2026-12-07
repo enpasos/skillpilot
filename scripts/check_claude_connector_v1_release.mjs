@@ -1035,6 +1035,20 @@ function verifyRepositoryEvidence(repositoryRoot, evidence, check) {
   }
 }
 
+// Headers nginx sets on the Claude vhost that the backend sends as well. A
+// header both send arrives twice unless the vhost hides the backend's copy.
+const BACKEND_DUPLICATED_SECURITY_HEADERS = Object.freeze([
+  "X-Content-Type-Options",
+  "X-Frame-Options",
+  "Strict-Transport-Security",
+]);
+
+export function claudeVhostDuplicatedHeaders(vhost) {
+  const sets = (header) => new RegExp(`^\\s*add_header\\s+${header}\\s`, "imu").test(vhost);
+  const hides = (header) => new RegExp(`^\\s*proxy_hide_header\\s+${header}\\s*;`, "imu").test(vhost);
+  return BACKEND_DUPLICATED_SECURITY_HEADERS.filter((header) => sets(header) && !hides(header));
+}
+
 export function validateClaudeDistributionClaimSafety(...documents) {
   const publishedText = documents
     .filter((document) => typeof document === "string")
@@ -1153,6 +1167,9 @@ function verifyDocumentationAndEdge(repositoryRoot, check) {
     "Claude vhost must not proxy the retired learner-binding surface.",
   );
   check(!tls.includes("mcp-coach-v1"), "Claude vhost must not alias the OpenAI origin.");
+  for (const header of claudeVhostDuplicatedHeaders(tls)) {
+    check(false, `Claude vhost sends ${header} twice: it sets the header and must hide the backend's copy.`);
+  }
 }
 
 // The baseline of 28 September 2026 is a historical record, not a freeze: the

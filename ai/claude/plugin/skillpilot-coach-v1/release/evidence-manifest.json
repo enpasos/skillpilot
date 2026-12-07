@@ -2,10 +2,10 @@
   "schemaVersion": 1,
   "lane": "CLAUDE_PUBLIC_PLUGIN_V1",
   "pluginIdentity": "skillpilot-coach",
-  "pluginVersion": "1.2.1",
-  "candidateContractSha256": "610f9baa9f2160bb83347f451df5e40ce684c335a56995dd402e6a3a9bf8e210",
-  "candidateRevision": "b63462bd983fd7d18a999300535ee31136da124d",
-  "policy": "Store only non-secret evidence references and SHA-256 digests. The records of the package checks (gates plugin-package-structural-check, anthropic-plugin-cli-validation, reproducible-plugin-archive and public-github-source-sanitization) and the submission and publication records bind to this exact candidate digest and revision. Every other record names the candidate digest and revision it was made with, and a service test also the production build in its external reference; it stays valid for later candidates until a change touches what it proves, and a new run of it is a regression check (Product Owner, 28 November 2026; this replaces the rule that no earlier approval transfers). The immutable prior dossiers through 1.2.0 remain under release/history. Plugin submission and publication remain fail-closed until the required records are approved.",
+  "pluginVersion": "1.2.2",
+  "candidateContractSha256": "5ce0850fadaba43ea54254001848cb4d7bef90c0cb7c3fde64855ea74f8789ca",
+  "candidateRevision": "0abc490d82f35ec1ceaeffcf5d78c2a954503850",
+  "policy": "Store only non-secret evidence references and SHA-256 digests. The records of the package checks (gates plugin-package-structural-check, anthropic-plugin-cli-validation, reproducible-plugin-archive and public-github-source-sanitization) and the submission and publication records bind to this exact candidate digest and revision. Every other record names the candidate digest and revision it was made with, and a service test also the production build in its external reference; it stays valid for later candidates until a change touches what it proves, and a new run of it is a regression check (Product Owner, 28 November 2026; this replaces the rule that no earlier approval transfers). The immutable prior dossiers through 1.2.1 remain under release/history. Plugin submission and publication remain fail-closed until the required records are approved.",
   "entries": [
     {
       "id": "plugin-package-structural-final-candidate",
@@ -16,10 +16,10 @@
         "plugin-package-structural-check"
       ],
       "lifecycleStates": [],
-      "candidateContractSha256": "610f9baa9f2160bb83347f451df5e40ce684c335a56995dd402e6a3a9bf8e210",
-      "candidateRevision": "b63462bd983fd7d18a999300535ee31136da124d",
-      "externalEvidenceId": "local-report:tmp/claude-1.2.1/package-evidence/structural-check.log (kept outside the repository; 2026-12-05, checkout d8ef18498fad = origin/main, plugin folder clean: check-package.mjs STRUCTURAL_PASS tools=14, check-package.test.mjs 196 of 196 and build-package.test.mjs 3 of 3 pass; the eight publication files equal the baseline digests and recompute this candidate digest over base revision b63462bd983f with the 144770-byte archive f98e76f6e195)",
-      "sha256": "5111fff0ae89b3ec0b22c25f349ee108ab31393ae470dc7268d2cadf64e2a486",
+      "candidateContractSha256": "5ce0850fadaba43ea54254001848cb4d7bef90c0cb7c3fde64855ea74f8789ca",
+      "candidateRevision": "0abc490d82f35ec1ceaeffcf5d78c2a954503850",
+      "externalEvidenceId": "local-report:tmp/claude-1.2.2/package-evidence/structural-check.log (kept outside the repository; 2026-12-06, export of origin/main 55bfd2829aeb, no checkout touched: check-package.mjs STRUCTURAL_PASS tools=14, check-package.test.mjs 195 of 195 and build-package.test.mjs 3 of 3 pass; the eight publication files equal the baseline digests and recompute this candidate digest over base revision 0abc490d82f3 with the 129874-byte archive ed900468351c)",
+      "sha256": "c5e986b7b0524b968ea62120aa87fc9392ee09d00fdede1db68a1d2fc5b8a67b",
       "approvedBy": null,
       "approvedAt": null
     },
@@ -32,10 +32,10 @@
         "anthropic-plugin-cli-validation"
       ],
       "lifecycleStates": [],
-      "candidateContractSha256": "610f9baa9f2160bb83347f451df5e40ce684c335a56995dd402e6a3a9bf8e210",
-      "candidateRevision": "b63462bd983fd7d18a999300535ee31136da124d",
-      "externalEvidenceId": "local-report:tmp/claude-1.2.1/package-evidence/cli-validation.log (kept outside the repository; 2026-12-05, Claude Code 2.1.332: claude plugin validate --strict passed with no finding on the plugin folder at origin/main d8ef18498fad, on the eight entries extracted from the 144770-byte archive f98e76f6e195, and on the public repository enpasos/skillpilot-claude-marketplace at 4c12e53dd65b, root and plugin folder; its only advice is a README install line)",
-      "sha256": "1dd9bf688e4cab1a333b95fdaf20bb6c96b91689065d34e313b24b39e4ff285e",
+      "candidateContractSha256": "5ce0850fadaba43ea54254001848cb4d7bef90c0cb7c3fde64855ea74f8789ca",
+      "candidateRevision": "0abc490d82f35ec1ceaeffcf5d78c2a954503850",
+      "externalEvidenceId": "local-report:tmp/claude-1.2.2/package-evidence/cli-validation.log (kept outside the repository; 2026-12-06, Claude Code 2.1.332: claude plugin validate --strict passed with no finding on the plugin folder of origin/main 55bfd2829aeb, on the eight entries extracted from the 129874-byte archive ed900468351c, and on the public repository enpasos/skillpilot-claude-marketplace at b6733346294b, root and plugin folder; its only advice is a README install line)",
+      "sha256": "055f85620be8e60e64effbff28caa105a5815cf39f466be433f29639a0a5d876",
       "approvedBy": null,
       "approvedAt": null
     },
@@ -48,26 +48,26 @@
         "reproducible-plugin-archive"
       ],
       "lifecycleStates": [],
-      "candidateContractSha256": "610f9baa9f2160bb83347f451df5e40ce684c335a56995dd402e6a3a9bf8e210",
-      "candidateRevision": "b63462bd983fd7d18a999300535ee31136da124d",
-      "externalEvidenceId": "local-report:tmp/claude-1.2.1/package-evidence/reproducible-archive.log (kept outside the repository; 2026-12-05: four independent builds byte-identical, 144770 bytes, SHA-256 f98e76f6e195b5222711a27016e5a211aec543ff2a5f2755bfe5ddacad55142b, from the plugin folder at origin/main d8ef18498fad, from its eight files taken by git show, from the public Marketplace repository at 4c12e53dd65b, and by the backend publication step with its verify)",
-      "sha256": "6c90ac126d3532cabc0b14fa0d32d6cda8c039549b5eef131ed69a8578b858a5",
+      "candidateContractSha256": "5ce0850fadaba43ea54254001848cb4d7bef90c0cb7c3fde64855ea74f8789ca",
+      "candidateRevision": "0abc490d82f35ec1ceaeffcf5d78c2a954503850",
+      "externalEvidenceId": "local-report:tmp/claude-1.2.2/package-evidence/reproducible-archive.log (kept outside the repository; 2026-12-06: four independent builds byte-identical, 129874 bytes, SHA-256 ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071, from the plugin folder of origin/main 55bfd2829aeb, from its eight files taken by git show, from the public Marketplace repository at b6733346294b, and by the backend publication step with its verify)",
+      "sha256": "e15eb2cf94ae37a02c9b2825ce92e1e1d718d24d96e0cae096da34401338c108",
       "approvedBy": null,
       "approvedAt": null
     },
     {
       "id": "remote-mcp-contract-final-plugin-candidate",
       "kind": "remote-contract-acceptance-record",
-      "status": "reference_required",
+      "status": "recorded",
       "description": "Remote SkillPilot MCP contract acceptance for fourteen base tools, the two optional assessment-completion tools and both MCP Apps.",
       "gateIds": [
         "remote-mcp-contract-fourteen-tools-two-apps"
       ],
       "lifecycleStates": [],
-      "candidateContractSha256": "2cf3a3da519747ae7e22344287c4f9f09c08209dd7c843b8fdb34bf49aa2167c",
-      "candidateRevision": null,
-      "externalEvidenceId": null,
-      "sha256": null,
+      "candidateContractSha256": "5ce0850fadaba43ea54254001848cb4d7bef90c0cb7c3fde64855ea74f8789ca",
+      "candidateRevision": "0abc490d82f35ec1ceaeffcf5d78c2a954503850",
+      "externalEvidenceId": "local-report:tmp/claude-coach-web-e2e/runs/2026-12-07T05-48-09.310Z/report.json (kept outside the repository; coach web run on claude.ai with this candidate, production build 2a7e49df824d-2026-12-06T05:58:12.500Z throughout: toolCoverage complete, all 15 model tools including the two completion tools called and identified, the goal image displayed and one card rating stored through the card component; Product Owner decision of 5 December 2026, item 4)",
+      "sha256": "07f74a676d98a1b047e920b5ee2ee0fc05303ee1c0d5f2fca5100cb9a0485c3a",
       "approvedBy": null,
       "approvedAt": null
     },
@@ -80,12 +80,12 @@
         "automated-coach-web-ui-e2e"
       ],
       "lifecycleStates": [],
-      "candidateContractSha256": "9ae90c58f9726fdc3a4e0118be7b274ac73d797d102c55254cd69b252640359c",
-      "candidateRevision": "cc5c3c546377e620d018cca56b5bb5f6249fcc46",
-      "externalEvidenceId": "local-report:tmp/claude-coach-web-e2e/runs/2026-12-04T19-22-53.418Z/report.json (kept outside the repository; run 2026-12-04T19-22-53.418Z passed, 6 of 6 scenarios, no test learner left; harness commit 2f2c608abd76eb3e7563299763e1b7a546ae9985 with a clean working tree, plugin package equal to this candidate; claude.ai displayed the connector skillpilot and the skill skillpilot-coach; production build 086884aed186-2026-12-04T13:58:10.270Z throughout)",
-      "sha256": "ae4fe71d56ad93a015e295e2e4941064062fb4da9da024a10fcbf9c4232f012b",
+      "candidateContractSha256": "5ce0850fadaba43ea54254001848cb4d7bef90c0cb7c3fde64855ea74f8789ca",
+      "candidateRevision": "0abc490d82f35ec1ceaeffcf5d78c2a954503850",
+      "externalEvidenceId": "local-report:tmp/claude-coach-web-e2e/runs/2026-12-07T05-48-09.310Z/report.json (kept outside the repository; run 2026-12-07T05-48-09.310Z passed, 9 of 9 scenarios, all 15 connector tools and both MCP Apps, no test learner left; harness commit 813d4937ca4559d241fd2aa7e1a4a5ef3a8bae5c with a clean working tree, plugin package equal to this candidate; claude.ai displayed the connector skillpilot and the skill skillpilot-coach; production build 2a7e49df824d-2026-12-06T05:58:12.500Z throughout)",
+      "sha256": "07f74a676d98a1b047e920b5ee2ee0fc05303ee1c0d5f2fca5100cb9a0485c3a",
       "approvedBy": "product-owner",
-      "approvedAt": "2026-12-04"
+      "approvedAt": "2026-12-07"
     },
     {
       "id": "paid-web-chat-real-client-final-candidate",
@@ -208,7 +208,7 @@
         "public-github-source-sanitization"
       ],
       "lifecycleStates": [],
-      "candidateContractSha256": "610f9baa9f2160bb83347f451df5e40ce684c335a56995dd402e6a3a9bf8e210",
+      "candidateContractSha256": "5ce0850fadaba43ea54254001848cb4d7bef90c0cb7c3fde64855ea74f8789ca",
       "candidateRevision": null,
       "externalEvidenceId": null,
       "sha256": null,
@@ -240,7 +240,7 @@
       "lifecycleStates": [
         "SUBMITTED"
       ],
-      "candidateContractSha256": "610f9baa9f2160bb83347f451df5e40ce684c335a56995dd402e6a3a9bf8e210",
+      "candidateContractSha256": "5ce0850fadaba43ea54254001848cb4d7bef90c0cb7c3fde64855ea74f8789ca",
       "candidateRevision": null,
       "externalEvidenceId": null,
       "sha256": null,
@@ -256,7 +256,7 @@
       "lifecycleStates": [
         "PUBLISHED"
       ],
-      "candidateContractSha256": "610f9baa9f2160bb83347f451df5e40ce684c335a56995dd402e6a3a9bf8e210",
+      "candidateContractSha256": "5ce0850fadaba43ea54254001848cb4d7bef90c0cb7c3fde64855ea74f8789ca",
       "candidateRevision": null,
       "externalEvidenceId": null,
       "sha256": null,

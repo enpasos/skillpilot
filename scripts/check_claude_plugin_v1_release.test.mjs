@@ -33,10 +33,10 @@ test("checked-in public plugin lane is structurally valid but fail-closed PRE_SU
   assert.equal(result.requiredPendingCount, pendingGateCount);
   assert.equal(result.blockers.length, pendingGateCount);
   assert.ok(pendingGateCount > 0);
-  assert.equal(result.pluginVersion, "1.2.1");
+  assert.equal(result.pluginVersion, "1.2.2");
 
   const baseline = readJson(repositoryRoot, `${releasePath}/contract-baseline.json`);
-  assert.equal(baseline.pluginVersion, "1.2.1");
+  assert.equal(baseline.pluginVersion, "1.2.2");
   assert.ok(baseline.archive.entries.some(({ packagePath, sha256 }) =>
     packagePath === ".claude-plugin/icon.png"
       && sha256 === "3d46b8a80ef081878bb28bce7915b4d1308a45e75f8771dedcf23aeb2f277052"));
@@ -65,7 +65,15 @@ test("checked-in public plugin lane is structurally valid but fail-closed PRE_SU
   );
 });
 
-test("the published 1.2.0 release dossier remains immutable beside the local 1.2.1 candidate", (t) => {
+test("the published 1.2.1 release dossier remains immutable beside the local 1.2.2 candidate", (t) => {
+  const fixture = createFixture(t);
+  const historicalPath = resolve(fixture, releasePath, "history/1.2.1/evidence-manifest.json");
+  writeFileSync(historicalPath, `${readFileSync(historicalPath, "utf8")}\n`);
+  const result = verifyClaudePluginV1Release({ repositoryRoot: fixture });
+  assert.match(result.errors.join("\n"), /Historical plugin release file changed: 1\.2\.1\/evidence-manifest\.json/u);
+});
+
+test("the published 1.2.0 release dossier remains immutable history", (t) => {
   const fixture = createFixture(t);
   const historicalPath = resolve(fixture, releasePath, "history/1.2.0/evidence-manifest.json");
   writeFileSync(historicalPath, `${readFileSync(historicalPath, "utf8")}\n`);
@@ -97,12 +105,12 @@ test("the published 1.1.14 release dossier remains immutable history", (t) => {
   assert.match(result.errors.join("\n"), /Historical plugin release file changed: 1\.1\.14\/marketplace-publication\.json/u);
 });
 
-test("the web test run anew with the cutover candidate 1.2.0 carries over unchanged to 1.2.1", () => {
-  // A record stays valid until a change touches what it proves. The cutover changed the
-  // endpoint, the plugin's name and the connection, so the gate was open again (Product
-  // Owner, 4 December 2026) until the run of that evening passed with 1.2.0. Version 1.2.1
-  // adds the icon and the privacy URL only: the Skill, its references and the connector
-  // declaration are byte-identical, so the record carries over as it is.
+test("the web test was run anew with 1.2.2 over all tools and both MCP Apps", () => {
+  // A record stays valid until a change touches what it proves. The run made with the
+  // cutover candidate 1.2.0 carried over unchanged to 1.2.1, as the published 1.2.1 dossier
+  // keeps it. The Product Owner decided on 5 December 2026 that the coach web test covers all
+  // tools and both MCP Apps; run 2026-12-07T05-48-09.310Z did so with the candidate 1.2.2,
+  // and he approved it on 7 December 2026.
   const evidence = readJson(repositoryRoot, `${releasePath}/evidence-manifest.json`);
   const baseline = readJson(repositoryRoot, `${releasePath}/contract-baseline.json`);
   const gates = readJson(repositoryRoot, `${releasePath}/release-gates.json`);
@@ -111,24 +119,27 @@ test("the web test run anew with the cutover candidate 1.2.0 carries over unchan
     readJson(repositoryRoot, `${releasePath}/history/1.2.0/evidence-manifest.json`),
     "automated-coach-web-ui-e2e-final-candidate",
   );
+  const carried = evidenceEntry(
+    readJson(repositoryRoot, `${releasePath}/history/1.2.1/evidence-manifest.json`),
+    "automated-coach-web-ui-e2e-final-candidate",
+  );
+  assert.deepEqual(carried, recorded);
+  assert.equal(recorded.candidateContractSha256, madeWith.candidateContractSha256);
   const web = evidenceEntry(evidence, "automated-coach-web-ui-e2e-final-candidate");
-  assert.deepEqual(web, recorded);
   assert.equal(web.status, "approved");
-  assert.equal(web.candidateContractSha256, madeWith.candidateContractSha256);
-  assert.equal(web.candidateRevision, madeWith.baseRevision);
-  assert.notEqual(web.candidateContractSha256, baseline.candidateContractSha256);
-  assert.equal(madeWith.pluginIdentity, baseline.pluginIdentity);
-  const digestOf = (dossier, path) => dossier.files.find((entry) => entry.path === path)?.sha256;
-  for (const path of [
-    `${pluginPath}/.mcp.json`,
-    `${pluginPath}/skills/skillpilot-coach/SKILL.md`,
-    `${pluginPath}/skills/skillpilot-coach/references/task-closure.md`,
-    `${pluginPath}/skills/skillpilot-coach/references/verified-recall.md`,
-  ]) {
-    assert.match(digestOf(baseline, path) ?? "", /^[0-9a-f]{64}$/u, path);
-    assert.equal(digestOf(baseline, path), digestOf(madeWith, path), path);
-  }
-  assert.deepEqual(baseline.remoteContract, madeWith.remoteContract);
+  assert.equal(web.candidateContractSha256, baseline.candidateContractSha256);
+  assert.equal(web.candidateRevision, baseline.baseRevision);
+  assert.match(
+    web.externalEvidenceId,
+    /^local-report:tmp\/claude-coach-web-e2e\/runs\/2026-12-07T05-48-09\.310Z\/report\.json /u,
+  );
+  assert.match(web.externalEvidenceId, /9 of 9 scenarios, all 15 connector tools and both MCP Apps/u);
+  assert.match(web.externalEvidenceId, /production build 2a7e49df824d-2026-12-06T05:58:12\.500Z throughout/u);
+  assert.ok(web.externalEvidenceId.length <= 500);
+  assert.match(web.sha256, /^[0-9a-f]{64}$/u);
+  assert.notEqual(web.sha256, recorded.sha256);
+  assert.equal(web.approvedBy, "product-owner");
+  assert.equal(web.approvedAt, "2026-12-07");
   assert.equal(
     gates.gates.find(({ id }) => id === "automated-coach-web-ui-e2e").status,
     "pass",
@@ -137,15 +148,53 @@ test("the web test run anew with the cutover candidate 1.2.0 carries over unchan
     gates.gates.filter(({ status }) => status === "pass").map(({ id }) => id),
     ["automated-coach-web-ui-e2e"],
   );
-  // Three package checks of 1.2.1 are recorded and wait for the Product Owner's
-  // approval; their gates stay pending. Every other record is still empty.
+  // The hosted contract over all tools and both MCP Apps comes from the same run (Product
+  // Owner, 5 December 2026, item 4); it is recorded and waits for his approval.
+  const hosted = evidenceEntry(evidence, "remote-mcp-contract-final-plugin-candidate");
+  assert.equal(hosted.status, "recorded");
+  assert.equal(hosted.candidateContractSha256, baseline.candidateContractSha256);
+  assert.equal(hosted.candidateRevision, baseline.baseRevision);
+  assert.equal(hosted.sha256, web.sha256);
+  assert.match(hosted.externalEvidenceId, /^local-report:tmp\/claude-coach-web-e2e\/runs\/2026-12-07T05-48-09\.310Z\/report\.json /u);
+  assert.ok(hosted.externalEvidenceId.length <= 500);
+  // The package checks of 1.2.2 are recorded for its exact candidate and wait for the
+  // Product Owner's approval; every other record is still empty.
   const recordedPackageChecks = new Set([
     "plugin-package-structural-final-candidate",
     "anthropic-plugin-cli-validation-final-candidate",
     "reproducible-plugin-archive-final-candidate",
   ]);
   for (const entry of evidence.entries) {
-    if (entry.id === web.id) continue;
+    if (entry.id === web.id || entry.id === hosted.id) {
+      if (entry.id === hosted.id) assert.equal(entry.approvedBy, null);
+      continue;
+    }
+    if (recordedPackageChecks.has(entry.id)) {
+      assert.equal(entry.status, "recorded", entry.id);
+      assert.equal(entry.candidateContractSha256, baseline.candidateContractSha256, entry.id);
+      assert.equal(entry.candidateRevision, baseline.baseRevision, entry.id);
+      assert.match(entry.externalEvidenceId ?? "", /^local-report:tmp\/claude-1\.2\.2\/package-evidence\//u, entry.id);
+      assert.match(entry.sha256 ?? "", /^[0-9a-f]{64}$/u, entry.id);
+    } else {
+      assert.equal(entry.status, "reference_required", entry.id);
+    }
+    assert.equal(entry.approvedBy, null, entry.id);
+    assert.equal(entry.approvedAt, null, entry.id);
+  }
+});
+
+test("the published 1.2.1 dossier keeps its three recorded package checks", () => {
+  // The package checks of 1.2.1 were recorded for its exact candidate and wait for the
+  // Product Owner's approval; the archived dossier keeps them as they were.
+  const evidence = readJson(repositoryRoot, `${releasePath}/history/1.2.1/evidence-manifest.json`);
+  const baseline = readJson(repositoryRoot, `${releasePath}/history/1.2.1/contract-baseline.json`);
+  const recordedPackageChecks = new Set([
+    "plugin-package-structural-final-candidate",
+    "anthropic-plugin-cli-validation-final-candidate",
+    "reproducible-plugin-archive-final-candidate",
+  ]);
+  for (const entry of evidence.entries) {
+    if (entry.id === "automated-coach-web-ui-e2e-final-candidate") continue;
     if (recordedPackageChecks.has(entry.id)) {
       assert.equal(entry.status, "recorded", entry.id);
       assert.equal(entry.candidateContractSha256, baseline.candidateContractSha256, entry.id);
@@ -600,6 +649,7 @@ test("a dossier's candidate digest is reproduced with the archive name of its ow
   for (const [path, archiveName] of [
     [`${releasePath}/history/1.1.16/contract-baseline.json`, "skillpilot-coach-v1.plugin"],
     [`${releasePath}/history/1.2.0/contract-baseline.json`, "skillpilot-coach.plugin"],
+    [`${releasePath}/history/1.2.1/contract-baseline.json`, "skillpilot-coach.plugin"],
     [`${releasePath}/contract-baseline.json`, "skillpilot-coach.plugin"],
   ]) {
     const baseline = readJson(repositoryRoot, path);

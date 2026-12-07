@@ -48,7 +48,8 @@ export async function verifyClaudeSupportSynthetic({
   verifyPublication = verifySupportedPluginPublication,
   timeoutMs = 10_000,
   maximumResponseBytes = 65_536,
-  // The plugin archive is the one larger response: 1.2.1 carries the 512 px icon (144,770 bytes).
+  // The plugin archive is the one larger response: since 1.2.1 it carries the 512 px icon
+  // (1.2.1: 144,770 bytes; 1.2.2: 129,874 bytes).
   maximumPluginArchiveBytes = 1_048_576,
   clock = () => Date.now(),
   checkedAt = () => new Date().toISOString(),
@@ -213,7 +214,7 @@ async function verifySupportedPluginPublication(options) {
     // advances. Its immutable local dossier and retained bytes are the authority.
   }
   try {
-    return await verifyPublicClaudeHistoricalBuildPublication({ ...options, version: "1.2.0" });
+    return await verifyPublicClaudeHistoricalBuildPublication({ ...options, version: "1.2.1" });
   } catch {
     // Backend builds publish the current candidate without rewriting that history.
     // Reproduce its exact index and archive locally; remote metadata is never authority.

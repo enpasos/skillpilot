@@ -16,6 +16,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   calculateCandidateContractSha256,
+  claudeVhostDuplicatedHeaders,
   validateClaudeDistributionClaimSafety,
   validateMcpAppCarousel,
   validateClaudeReleaseState,
@@ -775,3 +776,19 @@ function sha256(value) {
 function readJson(path) {
   return JSON.parse(readFileSync(resolve(repositoryRoot, path), "utf8"));
 }
+
+test("the Claude vhost sends each security header once", () => {
+  const vhost = readFileSync(
+    resolve(repositoryRoot, "deploy/nginx/skillpilot-claude-endpoint.conf"),
+    "utf8",
+  );
+  assert.deepEqual(claudeVhostDuplicatedHeaders(vhost), []);
+  const withoutHiding = vhost.replace(/^\s*proxy_hide_header\s+X-Frame-Options\s*;\n/mu, "");
+  assert.notEqual(withoutHiding, vhost);
+  assert.deepEqual(claudeVhostDuplicatedHeaders(withoutHiding), ["X-Frame-Options"]);
+  assert.deepEqual(
+    claudeVhostDuplicatedHeaders("add_header X-Content-Type-Options \"nosniff\" always;\n"),
+    ["X-Content-Type-Options"],
+  );
+  assert.deepEqual(claudeVhostDuplicatedHeaders("location / {\n    return 404;\n}\n"), []);
+});

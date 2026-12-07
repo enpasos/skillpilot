@@ -1023,7 +1023,10 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   production runs at submission, with no frozen copy and no submission freeze;
   six server checks are recorded once in the plugin dossier (`plugin:`
   references). Android chat is deferred. Both checkers run in CI; see
-  `AGENTS.md` §0.1.
+  `AGENTS.md` §0.1. Submission decisions of 5 December 2026: the full legal
+  name only where formally required, else "enpasos"; dossiers name the role
+  "Product Owner", never a person; the support gate's drills are recommended
+  and reviewer access stays required (`AGENTS.md` §0.1).
 - **Claude has one endpoint (3 December 2026)**:
   `https://mcp-claude.skillpilot.com/mcp`, which the repository names since
   the cutover state; the earlier host `mcp-claude-v1.skillpilot.com` is no
@@ -1045,14 +1048,21 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   gate `automated-coach-web-ui-e2e`, open again in both dossiers after the
   cutover, passes again with run `2026-12-04T19-22-53.418Z` (six of six,
   approved by the Product Owner on 4 December 2026); no record made with a
-  plugin of another name passes it. The cutover is done: deployed and observed on production
+  plugin of another name passes it. Since 7 December 2026 its record names
+  run `2026-12-07T05-48-09.310Z` (nine of nine with 1.2.2, all 15 tools and
+  both MCP Apps, approved by the Product Owner that day). The cutover is done: deployed and observed on production
   on 4 December 2026 (`cutoverState: "done"` with `cutoverObserved`). The
   Cockpit offers the plugin file as the one installation route until the
   Product Owner decides on the Marketplace guide for 1.2.0. Version 1.2.1
   (published in the personal Marketplace on 5 December 2026, public revision
   `4c12e53dd6`, Marketplace pull request #21, not submitted) adds the listing
   icon and `privacyPolicyUrl` and nothing else, because Anthropic takes the listing
-  icon from the plugin folder only at the first save in its portal. The same
+  icon from the plugin folder only at the first save in its portal. Version
+  1.2.2 (published in the personal Marketplace on 6 December 2026, public
+  revision `b673334629`, Marketplace pull request #22, not submitted; the
+  website download is 1.2.2 since the deployment of 6 December 2026) makes README and SETUP
+  public listing texts, names the publisher simply as "enpasos" and changes
+  nothing else. The same
   day he decided what counts as evidence for the security gates (backend
   tests in the green CI of the production commit plus the observations on
   production, no manual MCP Inspector lane) and that the coach web test

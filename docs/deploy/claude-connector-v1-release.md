@@ -152,6 +152,42 @@ The Claude vhost contains exact allowlisted locations and returns `404` for all
 other routes. It must not add a Claude alias to `skillpilot.com` and must not
 alter `mcp-coach-v1.skillpilot.com`.
 
+### Updating the installed TLS vhost
+
+Since 7 December 2026 the template hides the backend's copies of
+`X-Content-Type-Options`, `X-Frame-Options` and `Strict-Transport-Security`,
+which nginx sets itself; before, each arrived twice on every route the
+backend answers. A deployment installs no nginx file. On the server, in the
+checkout, write the template out beside the installed file and compare:
+
+```bash
+git fetch origin main
+git show origin/main:deploy/nginx/skillpilot-claude-endpoint.conf \
+  > /tmp/skillpilot-claude-endpoint.conf.new
+diff /etc/nginx/skillpilot-claude-endpoint.conf /tmp/skillpilot-claude-endpoint.conf.new
+```
+
+Expected: only added lines, the comment and the three `proxy_hide_header`
+lines. Stop at any other difference: the installed file is not the template.
+Then keep a copy, install, validate, reload and check:
+
+```bash
+sudo cp -p /etc/nginx/skillpilot-claude-endpoint.conf \
+  /var/backups/skillpilot-claude-endpoint.conf.20261207
+sudo install -o root -g root -m 644 /tmp/skillpilot-claude-endpoint.conf.new \
+  /etc/nginx/skillpilot-claude-endpoint.conf
+sudo nginx -t && sudo systemctl reload nginx
+for h in x-content-type-options x-frame-options strict-transport-security; do
+  printf '%s ' "$h"
+  curl -sS -D - -o /dev/null https://mcp-claude.skillpilot.com/mcp | grep -ci "^$h:"
+done
+```
+
+Expected: each of the three names with `1`. A `2` means nginx still runs the
+earlier file. If `nginx -t` fails, nothing is reloaded; put the copy back with
+`sudo cp -p /var/backups/skillpilot-claude-endpoint.conf.20261207
+/etc/nginx/skillpilot-claude-endpoint.conf`.
+
 ## 5. Public edge checks
 
 Run the public checks from an authorized external client and store only
@@ -260,9 +296,11 @@ The drill is recommended before submission and blocks none (gate
 
 Do not delete provider tables or use `git reset --hard` as an operational
 rollback. Record timing, operator, observed interruption, results and recovery
-in the external evidence store. The support-readiness gate remains blocked
-until named support, operations and security owners have completed the
-mailbox, alert, containment and recovery drill defined in that runbook.
+in the external evidence store. The gate `support-and-security-owner` requires
+the named owner (the Product Owner), a successful round trip through
+`support@skillpilot.com` and the accepted best-effort statement; the alert,
+revocation and containment drills of that runbook are recommended like this
+one (Product Owner, 5 December 2026).
 
 ## 9. Directory submission
 
@@ -279,7 +317,8 @@ Only after `node scripts/check_claude_connector_v1_release.mjs
    paid plan can submit: on Pro, Max and Ultra from the own account, on Team
    and Enterprise as an Owner, on Enterprise also as a member who holds the
    Directory permission. The listing belongs to the organization it is
-   submitted from;
+   submitted from. SkillPilot submits with the Product Owner's own paid
+   Claude account, financed by enpasos (Product Owner, 5 December 2026);
 2. open the developer portal at `https://claude.ai/directory/manage`, select
    **Submit new**, choose **MCP connector** and record the submission owner;
 3. connect the final public Streamable HTTP server;
@@ -365,7 +404,14 @@ is open again in both dossiers until a complete run passes after the cutover
 with SkillPilot Coach 1.2.0 installed. Run `2026-12-04T19-22-53.418Z` is that
 run: it passed six of six scenarios at `mcp-claude.skillpilot.com`, and the
 Product Owner approved it the same day. The gate passes again in both
-dossiers, and the record carries over to later candidates as before.
+dossiers, and the record carries over to later candidates as before. On
+5 December 2026 the Product Owner decided that the test covers all tools and
+both MCP Apps. Run `2026-12-07T05-48-09.310Z` was the first to do so. It ran
+with SkillPilot Coach 1.2.2, with production on build `2a7e49df824d`
+throughout. It passed nine of nine scenarios, called all 15 connector tools
+and used the goal image and the card component, and no test learner was left.
+The Product Owner approved it on 7 December 2026, and the plugin record now
+names this run.
 
 On 5 December 2026 the Product Owner decided what else counts as evidence.
 The four shared security records (24-hour learning session, separation of
@@ -380,9 +426,9 @@ both MCP Apps on hosted Claude comes from the same automated web test, which
 gets further scenarios for it (card practice with Verified Recall, an exam
 through the assessment shortcut, the choice of area and goal, the learning
 plan); the run of 4 December exercised three tools and one app. The three
-scenarios exist since 5 December 2026 and have passed in the headless
-pre-check only; their run through claude.ai is outstanding, and a run is
-evidence for this record only when its report states
+scenarios exist since 5 December 2026. Their first complete run through
+claude.ai with `toolCoverage.complete` is run `2026-12-07T05-48-09.310Z`
+(above). A run is evidence for this record only when its report states
 `toolCoverage.complete`. Version 1.2.1
 of the plugin adds the listing icon and the privacy URL and nothing else, so
 the record of that run carries over to it.

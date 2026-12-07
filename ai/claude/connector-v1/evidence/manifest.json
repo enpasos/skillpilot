@@ -16,23 +16,23 @@
       "sha256": null,
       "approvedBy": null,
       "approvedAt": null,
-      "note": "The operator supplied a passing terminal transcript for the retired ID-file candidate. It is historical only and must be rerun against the final first-party 24-hour-session candidate before it can become release evidence."
+      "note": "The operator supplied a passing terminal transcript for the retired ID-file candidate. It is historical only. Since 5 December 2026 the gate public-edge-and-oauth no longer names it (Product Owner); public-edge-and-oauth-2026-12-06 is the record for the current candidate, and this entry is kept as history."
     },
     {
       "id": "candidate-icon-provenance",
-      "status": "reference_required",
-      "observedAt": "2026-08-21",
-      "scope": "Technical source and digest of the 512x512 portal icon candidate",
+      "status": "recorded",
+      "observedAt": "2026-12-05",
+      "scope": "Technical source and digest of the 512x512 portal icon candidate and the Product Owner's statement of rights for it",
       "gateIds": [
         "icon-rights-and-portal-asset"
       ],
       "candidateContractSha256": null,
-      "candidateRevision": null,
-      "externalEvidenceId": null,
-      "sha256": null,
+      "candidateRevision": "fd588ad428f02865c80e5f4c00aa11ad07380c8b",
+      "externalEvidenceId": "repository:ai/claude/connector-v1/assets/PROVENANCE.md",
+      "sha256": "25b0077b8debc35b8190cc59713b28251a9d71e1cb4f63abaa40779522e55fe0",
       "approvedBy": null,
       "approvedAt": null,
-      "note": "Technical provenance remains in the repository, but the final candidate digest, portal rendering, trademark rights and explicit Product Owner and Legal approval must be recorded after the candidate is tested."
+      "note": "PROVENANCE.md holds the technical provenance of 2026-08-21 and the Product Owner's statement of rights of 5 December 2026: the yellow paper-plane icon is the own work of his company, and its rights lie with enpasos. The statement covers the asset with SHA-256 3d46b8a80ef081878bb28bce7915b4d1308a45e75f8771dedcf23aeb2f277052 (icon-512.png, byte-identical in the production commit fd588ad428f0 and in the plugin's .claude-plugin/icon.png). The record is recorded, not approved. The check that the icon renders correctly in Anthropic's portal remains open, and the gate icon-rights-and-portal-asset stays pending until it is done and the Product Owner approves the record."
     },
     {
       "id": "mcp-app-carousel-final-candidate",
@@ -51,52 +51,52 @@
       "note": "The repository carousel is reproducible from synthetic authorized-adult fixture data. Product, QA and Legal must approve the final candidate images and record durable evidence that names the commit it was made with before this gate can pass."
     },
     {
-      "id": "ci-green-production-fd588ad428f0",
+      "id": "ci-green-production-2a7e49df824d",
       "status": "recorded",
-      "observedAt": "2026-12-05",
+      "observedAt": "2026-12-06",
       "scope": "Complete CI of the commit production runs: production build named by https://skillpilot.com/version.json and the CI run of that commit with every job's conclusion",
       "gateIds": [
         "ci-green-for-submitted-commit"
       ],
       "candidateContractSha256": null,
-      "candidateRevision": "fd588ad428f02865c80e5f4c00aa11ad07380c8b",
-      "externalEvidenceId": "local-report:tmp/claude-1.2.1/connector-evidence/ci-green-for-submitted-commit.log (kept outside the repository; 2026-12-05 16:44 UTC: https://skillpilot.com/version.json names commit fd588ad428f0, buildTime 2026-12-05T14:17:29.240Z, dirty true; CI run 47528295645 (workflow CI, push to main, attempt 1) on that commit completed with conclusion success, 41 of 46 jobs success and 5 skipped, none failed or cancelled)",
-      "sha256": "86be2375e73aa09131365dd5340b032d20576914816923cc56bc7bad05eb6856",
+      "candidateRevision": "2a7e49df824da9e885b5384d82d42b1e72b3a4ce",
+      "externalEvidenceId": "local-report:tmp/claude-1.2.2/connector-evidence/ci-green-for-submitted-commit.log (kept outside the repository; 2026-12-06 09:23 UTC: https://skillpilot.com/version.json names commit 2a7e49df824d, buildTime 2026-12-06T05:58:12.500Z, dirty true; CI run 47579958991 (workflow CI, push to main, attempt 1) on that commit completed with conclusion success, 41 of 46 jobs success and 5 skipped, none failed or cancelled)",
+      "sha256": "608299acb32e78fc675110f77bf21ef5a9f1f2171d69b4ef0ba9b31800a62e5c",
       "approvedBy": null,
       "approvedAt": null,
-      "note": "Run https://github.com/enpasos/skillpilot/actions/runs/47528295645 is the complete CI of a push to main. The five skipped jobs are two optional completion performance measurements, the live read-only synthetic of the Claude support suite, and two entries whose same-named job ran successfully under the other assessment workflow. version.json reports dirty: true: the server checkout had local changes when the served build was made, and their reason is not known yet. The green CI therefore proves the commit, not those local changes of the served build. A new production commit needs a new record."
+      "note": "Run https://github.com/enpasos/skillpilot/actions/runs/47579958991 is the complete CI of a push to main. The five skipped jobs are two optional completion performance measurements, the live read-only synthetic of the Claude support suite, and two entries whose same-named job ran successfully under the other assessment workflow. version.json reports dirty: true. The Product Owner read the server checkout on 6 December 2026: its local changes are static assets under app/public/ that the build regenerates (re-serialized deck files and the two story pages as tracked changes, generated goal images as untracked files), and no source file outside app/public/ differs. The served code is therefore that of the commit; the green CI proves the commit, not the regenerated static assets. This record replaces the one of 5 December 2026 for fd588ad428f0; a new production commit needs a new record."
     },
     {
-      "id": "public-docs-online-2026-12-05",
+      "id": "public-docs-online-2026-12-06",
       "status": "recorded",
-      "observedAt": "2026-12-05",
+      "observedAt": "2026-12-06",
       "scope": "Public user guide of the connector (documentationUrl of the listing, with its German edition) and the connector privacy page (privacyPolicyUrl of the listing and of the plugin manifest) answer HTTPS 200",
       "gateIds": [
         "public-docs-online"
       ],
       "candidateContractSha256": null,
-      "candidateRevision": "fd588ad428f02865c80e5f4c00aa11ad07380c8b",
-      "externalEvidenceId": "local-report:tmp/claude-1.2.1/connector-evidence/public-docs-online.log (kept outside the repository; 2026-12-05 16:45 UTC, production fd588ad428f0: the user guide https://enpasos.github.io/skillpilot/deploy/claude-connector-v1-user-guide/ and its German edition answer HTTPS 200, https://mcp-claude.skillpilot.com/privacy answers HTTPS 200, no redirect, certificates verified)",
-      "sha256": "37890d62a775e6bc0dbad686cdec229dd9ff10f600011cc5deb2c18f69410734",
+      "candidateRevision": "2a7e49df824da9e885b5384d82d42b1e72b3a4ce",
+      "externalEvidenceId": "local-report:tmp/claude-1.2.2/connector-evidence/public-docs-online.log (kept outside the repository; 2026-12-06 09:23 UTC, production 2a7e49df824d: the user guide https://enpasos.github.io/skillpilot/deploy/claude-connector-v1-user-guide/ and its German edition answer HTTPS 200, https://mcp-claude.skillpilot.com/privacy answers HTTPS 200 with the privacy page of 5 December 2026, byte-identical to its source at the production commit, no redirect, certificates verified)",
+      "sha256": "3d712d9ee8d850c78694c1b351fa91be0e936a59469329146bf6a19f3744eda8",
       "approvedBy": null,
       "approvedAt": null,
-      "note": "Unauthenticated GET requests only. The log names each URL, status code, time, content type, size and the SHA-256 of the body served; the user guide is served by GitHub Pages, the privacy page by production."
+      "note": "Unauthenticated GET requests only. The log names each URL, status code, time, content type, size and the SHA-256 of the body served; the user guide is served by GitHub Pages, the privacy page by production. The served privacy page (13,110 bytes, \"Stand: 5. Dezember 2026\") equals backend/src/main/resources/claude-connector-v1/privacy.html at the production commit. This record replaces the one of 5 December 2026 for fd588ad428f0."
     },
     {
-      "id": "public-edge-and-oauth-2026-12-05",
+      "id": "public-edge-and-oauth-2026-12-06",
       "status": "recorded",
-      "observedAt": "2026-12-05",
+      "observedAt": "2026-12-06",
       "scope": "Unauthenticated public edge checks of runbook section 5 and section 11.2 step 3 against production: TLS chain and hostname, protected-resource and authorization-server metadata, privacy and documentation, 401 challenge of /mcp, 403 for an untrusted Origin, 404 for retired, unknown, trailing-slash, internal-prefix and main-origin alias routes and for the earlier host, readiness, the OpenAI edge, and the support synthetic",
       "gateIds": [
         "public-edge-and-oauth"
       ],
       "candidateContractSha256": null,
-      "candidateRevision": "fd588ad428f02865c80e5f4c00aa11ad07380c8b",
-      "externalEvidenceId": "local-report:tmp/claude-1.2.1/connector-evidence/public-edge-and-oauth.log (kept outside the repository; 2026-12-05 16:47 UTC, production fd588ad428f0 throughout: runbook section 5 and 11.2 step 3 without credentials, 41 of 41 status checks and 7 of 7 metadata assertions pass, TLS verified; scripts/claude_support_synthetic.mjs verify outcome pass, plugin 1.2.1)",
-      "sha256": "baacf9ce96f62392bcedfaecef99bc05932c1d98b1bfd8c599922f46686a0f5d",
+      "candidateRevision": "2a7e49df824da9e885b5384d82d42b1e72b3a4ce",
+      "externalEvidenceId": "local-report:tmp/claude-1.2.2/connector-evidence/public-edge-and-oauth.log (kept outside the repository; 2026-12-06 09:23 UTC, production 2a7e49df824d throughout: runbook section 5 and 11.2 step 3 without credentials, 41 of 41 status checks and 7 of 7 metadata assertions pass, TLS verified; scripts/claude_support_synthetic.mjs verify outcome pass, 8 of 8 checks, plugin 1.2.2)",
+      "sha256": "33245cbd9b4c44313ebfea5aecb07b36a248cb7790b2ec5fdc4f4e6c9675ae98",
       "approvedBy": null,
       "approvedAt": null,
-      "note": "Requests: GET, and an unauthenticated POST of an MCP initialize body to /mcp, refused before any handler; no credentials, no OAuth flow, no learner session. mcp-claude.skillpilot.com presents a Let's Encrypt ECDSA P-256 certificate for exactly that host (valid 2026-12-04 to 2027-03-04). The protected-resource metadata names the resource https://mcp-claude.skillpilot.com/mcp and the user guide; the authorization-server metadata advertises PKCE S256 only and CIMD. /mcp without a token answers 401 with WWW-Authenticate Bearer resource_metadata, also with the allowed Origin https://claude.ai; an untrusted Origin answers 403. The earlier host still presents its own valid certificate, and each of its routes checked answers 404. Side observation without failure: on routes the backend answers, Strict-Transport-Security, X-Frame-Options and X-Content-Type-Options arrive twice (backend and nginx), and /privacy carries two Content-Security-Policy headers. The items of section 5 that need a connection or a learner session (transport-only OAuth, the web start and its handoff URL, refusal of expired, altered and foreign sessions, nondisclosure of the permanent ID) are not part of this record; they rest on the backend tests in the green CI of the production commit and on the coach web run (Product Owner, 5 December 2026). This record succeeds the historical operator-prod-edge-2026-08-21 for the current candidate."
+      "note": "Requests: GET, and an unauthenticated POST of an MCP initialize body to /mcp, refused before any handler; no credentials, no OAuth flow, no learner session. mcp-claude.skillpilot.com presents a Let's Encrypt ECDSA P-256 certificate for exactly that host (valid 2026-12-04 to 2027-03-04). The protected-resource metadata names the resource https://mcp-claude.skillpilot.com/mcp and the user guide; the authorization-server metadata advertises PKCE S256 only and CIMD. /mcp without a token answers 401 with WWW-Authenticate Bearer resource_metadata, also with the allowed Origin https://claude.ai; an untrusted Origin answers 403. The earlier host still presents its own valid certificate, and each of its routes checked answers 404. Side observation without failure: on routes the backend answers, Strict-Transport-Security, X-Frame-Options and X-Content-Type-Options arrive twice (backend and nginx), and /privacy carries two Content-Security-Policy headers. The items of section 5 that need a connection or a learner session (transport-only OAuth, the web start and its handoff URL, refusal of expired, altered and foreign sessions, nondisclosure of the permanent ID) are not part of this record; they rest on the backend tests in the green CI of the production commit and on the coach web run (Product Owner, 5 December 2026). This record succeeds the historical operator-prod-edge-2026-08-21 for the current candidate. It replaces the record of 5 December 2026 for fd588ad428f0."
     }
   ]
 }

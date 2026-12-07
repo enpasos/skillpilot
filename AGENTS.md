@@ -1997,10 +1997,18 @@ was submitted, deployed or published.
   developer portal. Name, endpoint, Skill and references are those of 1.2.0,
   so the web test record carries over. The source of 1.2.1 is on `main` since
   pull request #385, and at his request of the same day the Marketplace export
-  is pinned to it (source commit `f458a3a46b`). 1.2.1 was published in the
+  was pinned to it (source commit `f458a3a46b`). 1.2.1 was published in the
   personal Marketplace on 5 December 2026 (public revision `4c12e53dd6`,
   Marketplace pull request #21) and not submitted; deploying and submitting
-  stay his instructions. (2) The first
+  stay his instructions. Version 1.2.2 (prepared 5 December 2026, published
+  in the personal Marketplace on 6 December 2026, public revision
+  `b673334629`, Marketplace pull request #22, not submitted) makes `README.md` and `SETUP.md` the public listing texts for
+  learners and Anthropic's reviewers, names the publisher simply as "enpasos" in the manifest and the README, and
+  changes nothing else. Its source is on `main` since pull request #400, and
+  the Marketplace export was pinned to it (source commit `a704ef63d2`, pull
+  request #402). Production served the 1.2.1 download until the deployment
+  of 6 December 2026: build `2a7e49df824d` contains #400 and serves 1.2.2
+  (checked on 7 December 2026 at `/api/public/claude/plugins/index.json`). (2) The first
   carousel image shows the opening of upper-stage Mathematics; the Physics
   opening image spells "erklaeren". (3) Evidence for the four shared security
   records (24-hour learning session, separation of OAuth and learning
@@ -2024,7 +2032,45 @@ was submitted, deployed or published.
   evidence for this record only when its report states
   `toolCoverage.complete`: every one of the 15 model tools called and
   identified, and a card rating stored while the cards were rated in the
-  card component (`docs/qa-ci/claude-coach-web-e2e.md`).
+  card component (`docs/qa-ci/claude-coach-web-e2e.md`). Run
+  `2026-12-07T05-48-09.310Z` with 1.2.2 is the first such run: nine of nine
+  scenarios, `toolCoverage.complete`, production on build `2a7e49df824d`
+  throughout. On 7 December 2026 he approved it for the web gate, and its
+  record names this run. The record of the hosted contract
+  (`remote-mcp-contract-final-plugin-candidate`) is `recorded` with the same
+  run and waits for his word.
+- **Submission decisions (5 December 2026).** The Product Owner decided
+  further: (1) The full legal name "enpasos - Enterprise Patterns & Solutions
+  GmbH" appears only where formally required: the privacy page (controller),
+  the legal notice and the company field of Anthropic's portal if it asks for
+  the legal entity; everywhere else the publisher is simply "enpasos".
+  `company.name` in `ai/claude/connector-v1/directory-listing.json` keeps the
+  full name: it stands outside the shown listing copy and names the
+  organization that submits and owns the listing; should the portal show it
+  as the public developer name, it becomes "enpasos". The Marketplace
+  names its owner "enpasos" from 1.2.2 on (published 6 December 2026); the
+  published 1.2.1 and 1.2.0 keep the full name in their history. (2) The yellow
+  paper-plane icon is his company's own work and its rights lie with enpasos;
+  the statement is recorded in `candidate-icon-provenance` (status
+  `recorded`), and the portal rendering check stays open. (3) The submission
+  is made with his own paid Claude account, financed by enpasos. (4) Current
+  dossier files and the support runbooks name the role "Product Owner", not a
+  person, as owner, approver or contact; history and published records stay
+  as they are. (5) He is support, operations and security owner, without a
+  deputy, best effort without an SLA. `support-and-security-owner` requires
+  the named owner, a successful round trip through `support@skillpilot.com`
+  and the accepted best-effort statement; the alert drill, the rehearsal of
+  `SP-CLAUDE-V1-IR-001` and the containment rehearsal are recommended, like
+  `rollback-drill` since 28 November. (6) `reviewer-account-and-reset` stays
+  required; its fixture is not built yet. (7) The historical record
+  `operator-prod-edge-2026-08-21` is no evidence of `public-edge-and-oauth`
+  any more and stays in the manifest as history. (8) Carousel image 3 gets its
+  own prompt ("Zeig mir bei der aktuellen Karteikarte die Antwort, damit ich
+  mich selbst bewerten kann."), also in the capture script. The connector
+  privacy page is titled "SkillPilot für Claude" / "SkillPilot for Claude",
+  dated 5 December 2026, and describes card practice and goal images; the
+  1.2.2 privacy checklist binds its new digest. Nothing was deployed or
+  submitted, and no gate changed its state.
 
 On **24 September 2026**, the Product Owner explicitly authorized trying the
 documented ChatGPT archive upload and adapting the server to native desktop
@@ -5123,7 +5169,7 @@ When an LLM/agent works on this repo, it should:
 * **Leave production and the run's files alone while the coach web test runs** (rule since 28 November 2026):
   * `node scripts/claude_coach_web_e2e.mjs run` judges the coach through claude.ai against production. A run is valid only while one build answers throughout. Deployments spoiled two complete runs: `2026-11-27T16-06-51.819Z`, and `2026-11-28T03-52-18.153Z`, which began four minutes after the merge of #242.
   * The agent that starts a run tells the person, and says "deploy ok" when the run has ended. Until then no agent deploys, asks for a deployment or switches the branch of the checkout the run uses. No agent changes the files the run binds either: `scripts/claude_coach_web_e2e.mjs`, `scripts/claude_plugin_e2e.mjs`, `scripts/claude_plugin_e2e_assertions.mjs`, `scripts/config/claude-coach-web-e2e.json`, `ai/claude/plugin-e2e/` and the plugin package. A run in progress shows in the process list: `ps -eo args | grep '[c]laude_coach_web_e2e.mjs run'`.
-  * A new plugin candidate needs no new complete run (Product Owner, 28 November 2026). The record `automated-coach-web-ui-e2e-final-candidate` names run `2026-11-28T04-13-07.053Z` and the candidate it ran with, and it carries over to later candidates by itself; do not rebind it. Further runs are regression checks and block no candidate. Exception (Product Owner, 4 December 2026): the cutover candidate 1.2.0 changed endpoint and plugin name, so the gate was open again in both dossiers until a complete run passed after the cutover. That run is `2026-12-04T19-22-53.418Z`, approved the same day; the record names it and the cutover candidate and carries over in the same way.
+  * A new plugin candidate needs no new complete run (Product Owner, 28 November 2026). The record `automated-coach-web-ui-e2e-final-candidate` names run `2026-11-28T04-13-07.053Z` and the candidate it ran with, and it carries over to later candidates by itself; do not rebind it. Further runs are regression checks and block no candidate. Exception (Product Owner, 4 December 2026): the cutover candidate 1.2.0 changed endpoint and plugin name, so the gate was open again in both dossiers until a complete run passed after the cutover. That run is `2026-12-04T19-22-53.418Z`, approved the same day; the record names it and the cutover candidate and carries over in the same way. Since 7 December 2026 the record names run `2026-12-07T05-48-09.310Z` and the candidate 1.2.2. It was the first complete run over all tools and both MCP Apps, as the Product Owner decided on 5 December 2026, and he approved it that day.
 
 * **Use the two CI tiers** (Product Owner decision of 11 November 2026):
   * Remote CI is the final quality control, not a step after every intermediate change.

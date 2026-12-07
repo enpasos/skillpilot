@@ -307,7 +307,26 @@ export function evaluateScenario(scenario, run) {
   // Tool errors: every error must be expected by the scenario.
   const allowedErrors = new Set([...(expect.allowedErrorCodes ?? []), ...(expect.requiredErrorCodes ?? [])])
   const errorEvents = connectorTools.filter(event => event.completed === true && event.outcomeUnknown !== true && !toolSucceeded(event))
-  const unexpectedErrors = errorEvents.filter(event => !allowedErrors.has(toolErrorCode(event) ?? 'UNPARSED_TOOL_ERROR'))
+  // A card practice changes the learner state outside the chat: its ratings raise the state version
+  // the model last read, so the model's first connector call after it may meet STALE_STATE. That
+  // answer is expected; the coach must then reload the context, and the same tool must succeed in
+  // the same turn. Any other STALE_STATE is the coach's own.
+  const staleAfterPractice = event => {
+    const at = events.indexOf(event)
+    const practice = events.findLastIndex((other, index) => index < at && other.type === 'component')
+    return toolErrorCode(event) === 'STALE_STATE' && practice >= 0 && !connectorTools.some(other => other !== event && events.indexOf(other) > practice && events.indexOf(other) < at)
+  }
+  const staleAfterPractices = errorEvents.filter(staleAfterPractice)
+  const unexpectedErrors = errorEvents.filter(event => !staleAfterPractices.includes(event) && !allowedErrors.has(toolErrorCode(event) ?? 'UNPARSED_TOOL_ERROR'))
+  if (staleAfterPractices.length) {
+    const recovered = event => {
+      const at = events.indexOf(event)
+      const later = events.slice(at + 1).filter(other => other.type === 'tool' && other.source === 'skillpilot' && other.component !== true && other.turnId === event.turnId)
+      const reload = later.findIndex(other => other.name === CONTEXT && toolSucceeded(other))
+      return reload >= 0 && later.slice(reload + 1).some(other => other.name === event.name && toolSucceeded(other))
+    }
+    check('stale-state-after-cards-recovered', staleAfterPractices.every(recovered), `After the card practice the coach reloaded the context and repeated the call that met STALE_STATE successfully in the same turn: ${staleAfterPractices.map(event => event.name).join(', ')}.`)
+  }
   check('tools-no-unexpected-errors', unexpectedErrors.length === 0, `Unexpected connector errors: ${unique(unexpectedErrors.map(event => `${event.name}:${toolErrorCode(event) ?? 'UNPARSED_TOOL_ERROR'}`)).join(', ') || 'none'}.`)
   for (const code of expect.requiredErrorCodes ?? []) check(`error-observed:${code}`, errorEvents.some(event => toolErrorCode(event) === code), `The connector answered with ${code}.`)
 
