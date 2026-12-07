@@ -130,6 +130,45 @@ class LearnerLearningPlanServiceIntegrationTest {
                 .thenReturn(landscape(PHYSICS_LANDSCAPE_ID, "Physik"));
     }
 
+    // Review of 7 December 2026: a failure of the server stays one; only a client error reads as a changed curriculum.
+    @Test
+    void aServerFailureOfTheFingerprintStaysAServerFailure() {
+        String other = "learner-fingerprint-failure";
+        doCallRealMethod().when(learnerService)
+                .learningPlanFingerprint(eq(other), eq(LANDSCAPE_ID), any(), any(), any());
+        doThrow(new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "down")).when(learnerService)
+                .validateLearningPlanBlockFoci(eq(other), eq(LANDSCAPE_ID), any(), any());
+        assertThatThrownBy(() -> learnerService.learningPlanFingerprint(other, LANDSCAPE_ID, List.of(), Map.of(), Set.of()))
+                .isInstanceOfSatisfying(ResponseStatusException.class, failure ->
+                        assertThat(failure.getStatusCode()).isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR));
+        doThrow(new ResponseStatusException(HttpStatus.BAD_REQUEST, "unknown goal")).when(learnerService)
+                .validateLearningPlanBlockFoci(eq(other), eq(LANDSCAPE_ID), any(), any());
+        assertThatThrownBy(() -> learnerService.learningPlanFingerprint(other, LANDSCAPE_ID, List.of(), Map.of(), Set.of()))
+                .isInstanceOfSatisfying(ResponseStatusException.class, failure ->
+                        assertThat(failure.getStatusCode()).isEqualTo(HttpStatus.CONFLICT));
+    }
+
+    @Test
+    void aServerFailureWhileReadingAPlanForTheProgressStaysAServerFailure() {
+        var plan = new com.skillpilot.backend.domain.LearnerLearningPlan();
+        plan.setLearner(learner);
+        plan.setLandscapeId(LANDSCAPE_ID);
+        plan.setCurriculumId(CURRICULUM_ID);
+        var block = new LearnerLearningPlanApi.Block("a", "learning", null, "A", TODAY, TODAY, null,
+                List.of("atom-a"));
+        doThrow(new ResponseStatusException(HttpStatus.INTERNAL_SERVER_ERROR, "down")).when(learnerService)
+                .isLearningPlanCompatible(eq(LEARNER_ID), any(), eq(LANDSCAPE_ID), any());
+        assertThatThrownBy(() -> LearnerLearningPlanService.planFulfillment(learnerService, learner, List.of(plan),
+                Map.of(), ignored -> List.of(block), ignored -> "Mathematik", null))
+                .isInstanceOfSatisfying(ResponseStatusException.class, failure ->
+                        assertThat(failure.getStatusCode()).isEqualTo(HttpStatus.INTERNAL_SERVER_ERROR));
+        // A plan that cannot be evaluated is no failure of the server: its obligations are invalid, nothing is thrown.
+        doThrow(new IllegalStateException("not evaluable")).when(learnerService)
+                .isLearningPlanCompatible(eq(LEARNER_ID), any(), eq(LANDSCAPE_ID), any());
+        assertThat(LearnerLearningPlanService.planFulfillment(learnerService, learner, List.of(plan),
+                Map.of(), ignored -> List.of(block), ignored -> "Mathematik", null)).isNotNull();
+    }
+
     @Test
     void inactiveGeneralPlanDoesNotConsumeExamPreparationAndReactivationUsesCurrentMastery() throws Exception {
         learner.setFollowLearningPlans(true);

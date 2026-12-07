@@ -109,6 +109,31 @@ class LearnerLearningPlanServiceTest {
     }
 
     @Test
+    void aBlockWhoseFocusLeftStaysWithTheGoalsItHasLeft() {
+        // Review of 7 December 2026: a block is dropped only when none of its goals is left either, also where no
+        // focus is left. Here the block's only focus left the scope, one of its two goals did not.
+        var day = LocalDate.parse("2026-12-07");
+        var left = java.util.Set.of("x");
+        var focusLeft = new LearnerLearningPlanApi.Block("own", "learning", "x", "Eigenes Ziel", day, day, null,
+                List.of("x", "z"), List.of("x"), true);
+        var other = new LearnerLearningPlanApi.Block("q2", "learning", "q2", "Q2", day, day, null,
+                List.of("t1"), List.of("q2"), true);
+
+        assertThat(LearnerLearningPlanService.withoutRetiredGoals(List.of(focusLeft, other), left, focus -> true))
+                .containsExactly(new LearnerLearningPlanApi.Block("own", "learning", null, "Eigenes Ziel", day, day,
+                        null, List.of("z"), List.of(), true), other);
+        // With nothing left of it, it is dropped, and a plan of which nothing is left reads as stored.
+        var allLeft = new LearnerLearningPlanApi.Block("own", "learning", "x", "Eigenes Ziel", day, day, null,
+                List.of("x"), List.of("x"), true);
+        assertThat(LearnerLearningPlanService.withoutRetiredGoals(List.of(allLeft, other), left, focus -> true))
+                .containsExactly(other);
+        assertThat(LearnerLearningPlanService.readsAwayEntirely(List.of(allLeft), left, focus -> true)).isTrue();
+        assertThat(LearnerLearningPlanService.withoutRetiredGoals(List.of(allLeft), left, focus -> true))
+                .containsExactly(allLeft);
+        assertThat(LearnerLearningPlanService.readsAwayEntirely(List.of(focusLeft), left, focus -> true)).isFalse();
+    }
+
+    @Test
     void milestoneTopicsNormalizeWithoutAddingScheduledWorkAndSurviveJsonRoundTrip() throws Exception {
         var learning = learningBlock("learning", "2026-09-01", "2026-09-04", List.of("atom-a"));
         var milestone = new LearnerLearningPlanApi.Block("exam", "milestone", "old-topic", "Klausur",

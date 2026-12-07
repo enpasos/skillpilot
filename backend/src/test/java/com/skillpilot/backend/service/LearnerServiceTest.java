@@ -1423,6 +1423,120 @@ public class LearnerServiceTest {
         assertThat(learnerLearningPlanService.getPlans(learnerId, day).plans()).singleElement()
                 .satisfies(summary -> assertThat(summary.stale()).isTrue());
         assertThat(storedMathPlanBlocks()).isEqualTo(tooLong);
+
+        // A backup with it restores the learning results and keeps the plan as held, marked outdated.
+        var backup = learnerService.exportLearner(learnerId);
+        masteryRepository.deleteById(new MasteryId(learnerId, CANONICAL_MATH_ORIENTATION_ID));
+        learnerService.importLearner(learnerId, backup);
+        assertThat(masteryRepository.findById(new MasteryId(learnerId, CANONICAL_MATH_ORIENTATION_ID))).isPresent();
+        assertThat(storedMathPlan().getCurriculumId()).isEqualTo(LearnerLearningPlan.RESTORED_OUTDATED_CURRICULUM_ID);
+        assertThat(storedMathPlanBlocks()).isEqualTo(tooLong);
+        assertThat(learnerLearningPlanService.getPlans(learnerId, day).plans()).singleElement()
+                .satisfies(summary -> assertThat(summary.stale()).isTrue());
+    }
+
+    /**
+     * Counter-probe of the review of 7 December 2026: the order is checked on saving in two readings, as the plan is
+     * and with every paused block active. Pausing two blocks while reversing their order would carry a new conflict
+     * in once they are active again; it is refused at once.
+     */
+    @Test
+    void pausingTwoBlocksWhileReversingTheirOrderIsRefused() throws Exception {
+        prepareRepresentationLearningPlan();
+        ZoneId berlin = ZoneId.of("Europe/Berlin");
+        LocalDate day = LocalDate.parse("2026-09-02");
+        Clock clock = Clock.fixed(day.atStartOfDay(berlin).toInstant(), berlin);
+        ReflectionTestUtils.setField(learnerLearningPlanService, "clock", clock);
+        ReflectionTestUtils.setField(learnerService, "learningPlanClock", clock);
+        // "create" requires "choose": the valid order holds "choose" first.
+        List<LearnerLearningPlanApi.Block> valid = List.of(
+                new LearnerLearningPlanApi.Block("first", "learning", CANONICAL_REPRESENTATION_CLUSTER_ID,
+                        "Erster Tag", day, day, null, List.of(CANONICAL_CHOOSE_REPRESENTATION_ID),
+                        List.of(CANONICAL_REPRESENTATION_CLUSTER_ID), true),
+                new LearnerLearningPlanApi.Block("second", "learning", CANONICAL_REPRESENTATION_CLUSTER_ID,
+                        "Zweiter Tag", day.plusDays(1), day.plusDays(1), null,
+                        List.of(CANONICAL_CREATE_REPRESENTATION_ID),
+                        List.of(CANONICAL_REPRESENTATION_CLUSTER_ID), true));
+        assertThat(learnerLearningPlanService.upsert(learnerId, CANONICAL_MATH_LANDSCAPE_ID,
+                new LearnerLearningPlanApi.UpsertRequest(storedMathPlan().getRevision(), "Darstellungen", valid),
+                day).stale()).isFalse();
+        assertThat(storedMathPlanBlocks()).isEqualTo(valid);
+
+        List<LearnerLearningPlanApi.Block> reversedAndPaused = List.of(
+                new LearnerLearningPlanApi.Block("first", "learning", CANONICAL_REPRESENTATION_CLUSTER_ID,
+                        "Erster Tag", day, day, null, List.of(CANONICAL_CREATE_REPRESENTATION_ID),
+                        List.of(CANONICAL_REPRESENTATION_CLUSTER_ID), false),
+                new LearnerLearningPlanApi.Block("second", "learning", CANONICAL_REPRESENTATION_CLUSTER_ID,
+                        "Zweiter Tag", day.plusDays(1), day.plusDays(1), null,
+                        List.of(CANONICAL_CHOOSE_REPRESENTATION_ID),
+                        List.of(CANONICAL_REPRESENTATION_CLUSTER_ID), false));
+        long revision = storedMathPlan().getRevision();
+        assertThatThrownBy(() -> learnerLearningPlanService.upsert(learnerId, CANONICAL_MATH_LANDSCAPE_ID,
+                new LearnerLearningPlanApi.UpsertRequest(revision, "Darstellungen", reversedAndPaused), day))
+                .isInstanceOfSatisfying(LearningPlanPrerequisiteScheduleConflictException.class, exception ->
+                        assertThat(exception.getStatusCode()).isEqualTo(org.springframework.http.HttpStatus.BAD_REQUEST));
+        assertThat(storedMathPlan().getRevision()).isEqualTo(revision);
+        assertThat(storedMathPlanBlocks()).isEqualTo(valid);
+
+        // A pause in the same order saves, and so does taking it back.
+        var paused = valid.stream().map(block -> block.withActive(false)).toList();
+        assertThat(learnerLearningPlanService.upsert(learnerId, CANONICAL_MATH_LANDSCAPE_ID,
+                new LearnerLearningPlanApi.UpsertRequest(revision, "Darstellungen", paused), day).stale()).isFalse();
+        assertThat(learnerLearningPlanService.upsert(learnerId, CANONICAL_MATH_LANDSCAPE_ID,
+                new LearnerLearningPlanApi.UpsertRequest(storedMathPlan().getRevision(), "Darstellungen", valid),
+                day).stale()).isFalse();
+        assertThat(storedMathPlanBlocks()).isEqualTo(valid);
+    }
+
+    /**
+     * Counter-probe of the review of 7 December 2026: a pause changes the due dates of the other blocks, so a conflict
+     * can exist in one reading only. Here "choose" lies Monday to Friday and "create", which requires it, Wednesday to
+     * Thursday, with a paused block Monday to Friday. Without the pause "create" is due Wednesday and "choose"
+     * Thursday; with it active "choose" is due Tuesday. The stored plan keeps the conflict of either reading, so it
+     * saves unchanged.
+     */
+    @Test
+    void aStoredConflictThatOnlyThePauseHidesStillLetsThePlanSaveUnchanged() throws Exception {
+        prepareRepresentationLearningPlan();
+        ZoneId berlin = ZoneId.of("Europe/Berlin");
+        LocalDate monday = LocalDate.parse("2026-08-31");
+        Clock clock = Clock.fixed(monday.atStartOfDay(berlin).toInstant(), berlin);
+        ReflectionTestUtils.setField(learnerLearningPlanService, "clock", clock);
+        ReflectionTestUtils.setField(learnerService, "learningPlanClock", clock);
+        var choose = new LearnerLearningPlanApi.Block("a", "learning", CANONICAL_REPRESENTATION_CLUSTER_ID, "A",
+                monday, monday.plusDays(4), null, List.of(CANONICAL_CHOOSE_REPRESENTATION_ID),
+                List.of(CANONICAL_REPRESENTATION_CLUSTER_ID), true);
+        var create = new LearnerLearningPlanApi.Block("b", "learning", CANONICAL_REPRESENTATION_CLUSTER_ID, "B",
+                monday.plusDays(2), monday.plusDays(3), null, List.of(CANONICAL_CREATE_REPRESENTATION_ID),
+                List.of(CANONICAL_REPRESENTATION_CLUSTER_ID), true);
+        // The paused block holds a goal of the scope that the order of the other two does not involve.
+        String unrelated = learnerService.getPlanningScope(learnerId, CANONICAL_MATH_LANDSCAPE_ID)
+                .openAtomicGoalIds().stream().sorted()
+                .filter(id -> !Set.of(CANONICAL_CHOOSE_REPRESENTATION_ID, CANONICAL_CREATE_REPRESENTATION_ID,
+                        CANONICAL_READ_REPRESENTATION_ID).contains(id))
+                .filter(id -> learnerService.learningPlanOrderConflicts(learnerId, List.of(choose,
+                        pausedBlock(id, monday).withActive(true), create)).isEmpty())
+                .findFirst().orElseThrow();
+        // In the order a save stores the blocks: by start date.
+        List<LearnerLearningPlanApi.Block> held = List.of(choose, pausedBlock(unrelated, monday), create);
+        LearnerLearningPlan record = storedMathPlan();
+        record.setBlocksJson(objectMapper.writeValueAsString(held));
+        learnerLearningPlanRepository.saveAndFlush(record);
+        assertThat(learnerService.learningPlanOrderConflicts(learnerId, held))
+                .containsExactly(List.of(CANONICAL_CREATE_REPRESENTATION_ID, CANONICAL_CHOOSE_REPRESENTATION_ID));
+        assertThat(learnerService.storedLearningPlanOrderConflicts(learnerId, CANONICAL_MATH_LANDSCAPE_ID, held))
+                .containsExactly(List.of(CANONICAL_CREATE_REPRESENTATION_ID, CANONICAL_CHOOSE_REPRESENTATION_ID));
+
+        assertThat(learnerLearningPlanService.getPlan(learnerId, CANONICAL_MATH_LANDSCAPE_ID, monday).stale()).isFalse();
+        var saved = learnerLearningPlanService.upsert(learnerId, CANONICAL_MATH_LANDSCAPE_ID,
+                new LearnerLearningPlanApi.UpsertRequest(storedMathPlan().getRevision(), "Darstellungen", held), monday);
+        assertThat(saved.stale()).isFalse();
+        assertThat(storedMathPlanBlocks()).isEqualTo(held);
+    }
+
+    private static LearnerLearningPlanApi.Block pausedBlock(String goalId, LocalDate monday) {
+        return new LearnerLearningPlanApi.Block("c", "learning", null, "C", monday, monday.plusDays(4), null,
+                List.of(goalId), null, false);
     }
 
     private LearnerLearningPlan storedMathPlan() {
