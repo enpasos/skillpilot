@@ -1865,8 +1865,9 @@ was submitted, deployed or published.
   learners and Anthropic's reviewers, names the publisher simply as "enpasos" in the manifest and the README, and
   changes nothing else. Its source is on `main` since pull request #400, and
   the Marketplace export was pinned to it (source commit `a704ef63d2`, pull
-  request #402). Production still serves the 1.2.1 download until he deploys
-  a `main` commit that contains #400. (2) The first
+  request #402). Production served the 1.2.1 download until the deployment
+  of 6 December 2026: build `2a7e49df824d` contains #400 and serves 1.2.2
+  (checked on 7 December 2026 at `/api/public/claude/plugins/index.json`). (2) The first
   carousel image shows the opening of upper-stage Mathematics; the Physics
   opening image spells "erklaeren". (3) Evidence for the four shared security
   records (24-hour learning session, separation of OAuth and learning

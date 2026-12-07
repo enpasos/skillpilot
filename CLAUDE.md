@@ -1031,7 +1031,7 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   icon from the plugin folder only at the first save in its portal. Version
   1.2.2 (published in the personal Marketplace on 6 December 2026, public
   revision `b673334629`, Marketplace pull request #22, not submitted; the
-  website download stays 1.2.1 until a deployment) makes README and SETUP
+  website download is 1.2.2 since the deployment of 6 December 2026) makes README and SETUP
   public listing texts, names the publisher simply as "enpasos" and changes
   nothing else. The same
   day he decided what counts as evidence for the security gates (backend

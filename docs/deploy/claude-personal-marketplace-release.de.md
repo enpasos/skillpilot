@@ -27,8 +27,9 @@ Dateien `README.md` und `SETUP.md` werden die öffentlichen Texte für Lernende 
 Prüfer, bevor das Plugin eingereicht wird. Bis 1.2.1 enthielten beide Dateien auch internen
 Release-Stand, etwa Hinweise zu Kandidat, Gates und Nachweisen, mit dem Lernende nichts anfangen
 können und den ein Eintrag nicht zeigen soll. Version 1.2.2 wurde zuerst vorbereitet und am
-6. Dezember 2026 im persönlichen Marketplace veröffentlicht (unten); der Website-Download trägt
-weiter 1.2.1. Eingereicht wurde nichts.
+6. Dezember 2026 im persönlichen Marketplace veröffentlicht (unten). Seit dem Deployment vom
+6. Dezember 2026 trägt auch der Website-Download 1.2.2 (geprüft am 7. Dezember 2026 unter
+`https://skillpilot.com/api/public/claude/plugins/index.json`). Eingereicht wurde nichts.
 
 Version 1.2.2 ändert die beiden Texte und in `plugin.json` die Version und den Namen des
 Herausgebers, sonst nichts. Der Product Owner hat am selben Tag entschieden, dass das Manifest und
@@ -90,7 +91,9 @@ SkillPilot-`main`, Merge-Commit `e660c0bf69cdf7d704a85d6ff26ae1f321441259`. Die 
 enthält, war erfolgreich. Die Produktion liefert weiterhin SkillPilot-`main`-Commit
 `fd588ad428f02865c80e5f4c00aa11ad07380c8b` aus und damit den Download von 1.2.1; skillpilot.com
 liefert den Download von 1.2.2 erst, wenn der Product Owner einen `main`-Commit ausrollt, der
-Pull Request #400 enthält.
+Pull Request #400 enthält. Seit dem 6. Dezember 2026, 05:58 UTC, führt die Produktion Commit
+`2a7e49df824d` aus und liefert den Download von 1.2.2; der öffentliche Index nannte am
+7. Dezember 2026 `skillpilot-coach-1.2.2.plugin` mit dem SHA-256 `ed900468…a071`.
 
 Der Pull Request im Marketplace, der den Export mit den öffentlichen Texten des Eintrags und dem
 Eigentümernamen „enpasos“ auf 1.2.2 umstellt, wurde am 6. Dezember 2026 mit Head-SHA-Schutz als

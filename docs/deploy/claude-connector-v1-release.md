@@ -390,9 +390,9 @@ both MCP Apps on hosted Claude comes from the same automated web test, which
 gets further scenarios for it (card practice with Verified Recall, an exam
 through the assessment shortcut, the choice of area and goal, the learning
 plan); the run of 4 December exercised three tools and one app. The three
-scenarios exist since 5 December 2026 and have passed in the headless
-pre-check only; their run through claude.ai is outstanding, and a run is
-evidence for this record only when its report states
+scenarios exist since 5 December 2026. Their first complete run through
+claude.ai with `toolCoverage.complete` is run `2026-12-07T05-48-09.310Z`
+(above). A run is evidence for this record only when its report states
 `toolCoverage.complete`. Version 1.2.1
 of the plugin adds the listing icon and the privacy URL and nothing else, so
 the record of that run carries over to it.

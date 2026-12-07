@@ -17,8 +17,8 @@ run (see the end of this section).**
 
 **Status on 5 December 2026: the suite has nine scenarios. The three added
 that day, `direct-exam`, `unit-choice-cards-recall` and
-`plan-subject-switch`, have not run through claude.ai yet; that run, with a
-person at the Windows computer, is outstanding. The last complete run is the
+`plan-subject-switch`, had not run through claude.ai yet; that run followed
+on 7 December 2026 (status above). The last complete run is the
 one of 4 December 2026 with the six scenarios of that time.**
 
 **Status on 4 December 2026: the first complete run after the cutover,

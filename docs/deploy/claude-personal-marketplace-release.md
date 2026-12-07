@@ -23,8 +23,10 @@ for Anthropic's reviewers before the plugin is submitted. Until 1.2.1 both
 files also carried internal release state, such as candidate, gate and
 evidence notes, that a learner cannot use and a listing should not show.
 Version 1.2.2 was prepared first and published in the personal Marketplace on
-6 December 2026 (below); the website download still carries 1.2.1. Nothing
-has been submitted.
+6 December 2026 (below). Since the deployment of 6 December 2026 the website
+download carries 1.2.2 as well (checked on 7 December 2026 at
+`https://skillpilot.com/api/public/claude/plugins/index.json`). Nothing has
+been submitted.
 
 Version 1.2.2 changes the two texts and, in `plugin.json`, the version and
 the publisher's name, and nothing else. The Product Owner decided the same day
@@ -95,7 +97,10 @@ contains pull requests #400 and #402 and also #401, passed. Production still
 serves SkillPilot `main` commit `fd588ad428f02865c80e5f4c00aa11ad07380c8b`
 and with it the 1.2.1 download; skillpilot.com serves the 1.2.2 download only
 after the Product Owner deploys a `main` commit that contains pull request
-#400.
+#400. Production has run commit `2a7e49df824d` since 6 December 2026, 05:58
+UTC, and serves the 1.2.2 download; the public index named
+`skillpilot-coach-1.2.2.plugin` with SHA-256 `ed900468…a071` on 7 December
+2026.
 
 The Marketplace pull request, which moves the export to 1.2.2 with the public
 listing texts and the owner name "enpasos", was squash-merged with a head-SHA
