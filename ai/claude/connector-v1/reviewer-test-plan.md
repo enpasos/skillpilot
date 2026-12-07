@@ -69,7 +69,7 @@ that only the other client can observe.
    session, no permanent SkillPilot ID and no second query parameter. Claude's
    warning for externally supplied content is expected. The session is never
    repeated in normal Claude prose.
-5. Confirm `tools/list` publishes exactly these fourteen tools and no prompt:
+5. Confirm `tools/list` publishes these fourteen base tools and no prompt:
 
    - `get_skillpilot_coach_context`
    - `resume_skillpilot_learning_plan`
@@ -85,6 +85,12 @@ that only the other client can observe.
    - `get_skillpilot_verified_recall_answers`
    - `record_skillpilot_verified_recall_results`
    - `get_skillpilot_exam_evaluation`
+
+   While the backend completion workflow is available, as on production,
+   `tools/list` also publishes `confirm_skillpilot_completion_contract` and
+   `choose_skillpilot_completion_route`, sixteen tools in all, and nothing
+   else. This plan gives no cases for these two; the automated coach web test
+   calls both (`docs/qa-ci/claude-coach-web-e2e.md`).
 
 6. Confirm `resources/list` publishes exactly the content-addressed goal-
    visualization and memory-card-practice resources, and `resources/read`
@@ -250,7 +256,7 @@ commit recordings or screenshots containing learner data.
 ## Pass condition
 
 The gate passes only when the SkillPilot Directory connector candidate supplies
-both connector-provided MCP Apps; all fourteen tools and both resources work with
+both connector-provided MCP Apps; all fourteen base tools and both resources work with
 valid input in their applicable clients; every tool
 requires the same current `learningSessionId`; a fresh first-party `spc_`
 session expires exactly after 24 hours without being extended by connector
