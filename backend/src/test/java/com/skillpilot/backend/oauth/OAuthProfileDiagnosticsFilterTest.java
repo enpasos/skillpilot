@@ -54,6 +54,41 @@ class OAuthProfileDiagnosticsFilterTest {
                         "attacker-correlation-secret", "fake-cookie-secret", "fake-query-secret");
     }
 
+    /**
+     * The full redaction assertion with the Claude label: the token and MCP endpoints of the
+     * Claude lane, a successful and a refused request each, log only the bounded labels and none
+     * of the request's bearer, cookie, client secret, client assertion, learning session, query or
+     * correlation material.
+     */
+    @Test void claudeLabelledProfileLogNeverCopiesRequestMaterial() throws Exception {
+        var cases = java.util.Map.of(
+                "/internal/connectors/claude/v1/oauth2/token", "TOKEN",
+                "/internal/connectors/claude/v1/mcp", "MCP");
+        for (var entry : cases.entrySet()) {
+            for (int status : new int[]{200, 401}) {
+                var response = new MockHttpServletResponse();
+                new OAuthProfileDiagnosticsFilter("claude").doFilter(request(entry.getKey()), response, (req, res) -> {
+                    OAuthProfileDiagnostics.markProfile("claude-cimd-public");
+                    OAuthProfileDiagnostics.markClientAuthMethod(OAuthProfileDiagnostics.ClientAuthMethod.NONE);
+                    response.setStatus(status);
+                });
+                String correlation = response.getHeader(OAuthProfileDiagnosticsFilter.CORRELATION_HEADER);
+                assertThat(UUID.fromString(correlation).toString()).isEqualTo(correlation);
+                ILoggingEvent event = logs.list.getLast();
+                assertThat(event.getLevel()).isEqualTo(status == 200 ? Level.DEBUG : Level.WARN);
+                assertThat(event.getThrowableProxy()).isNull();
+                assertThat(event.getMDCPropertyMap()).isEmpty();
+                String logged = event.getFormattedMessage() + " " + java.util.Arrays.toString(event.getArgumentArray());
+                assertThat(logged).contains("provider=claude", "profile=claude-cimd-public",
+                                "endpoint=" + entry.getValue(), "http_status=" + status, correlation)
+                        .doesNotContain(entry.getKey(), "fake-bearer-secret", "fake-client-secret",
+                                "fake-client-assertion", "fake-learning-session", "attacker-correlation-secret",
+                                "fake-cookie-secret", "fake-query-secret");
+            }
+        }
+        assertThat(logs.list).hasSize(cases.size() * 2);
+    }
+
     @Test void actualHttpDenialWinsOverProfileLabelAndUnknownLabelsAreNotLogged() throws Exception {
         var response = new MockHttpServletResponse();
         new OAuthProfileDiagnosticsFilter("claude").doFilter(request("/internal/connectors/claude/v1/oauth2/token"), response, (req, res) -> {
