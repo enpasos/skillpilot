@@ -570,10 +570,10 @@ class OpenAiDeV11DailyPlanContractTest {
             assertThat(content.path("frontier").findValuesAsText("goalId")).containsExactly("goal-1");
             assertThat(content.path("options").findValuesAsText("id")).containsExactly("goal-1");
             assertThat(content.path("requiredAction").asText()).isEqualTo(expected);
-            if (!"unavailable".equals(expected)) {
-                assertThat(content.path("learningPlanToday").path("guidance").path("instruction").asText())
-                        .contains("frontier or options", "goal the learner");
-            }
+            // Every state that publishes goals beside its guidance lets a named one be selected, also
+            // "unavailable" (review of PR #413).
+            assertThat(content.path("learningPlanToday").path("guidance").path("instruction").asText())
+                    .contains("frontier or options", "goal the learner");
         }
         verify(coachTools, never()).resumeLearningPlan(any(), any());
     }
@@ -602,6 +602,8 @@ class OpenAiDeV11DailyPlanContractTest {
         when(coachTools.getManualCoachPlanGoals(LEARNER_ID, "de-DE")).thenReturn(Optional.of(List.of(
                 new CoachPlanGoal("goal-physics", "Kräfte darstellen", "Physik", true),
                 new CoachPlanGoal("goal-1", "Brüche addieren", "Mathematik"))));
+        // The learner's stored focus names Mathematics.
+        when(coachTools.getManualCoachSubjectFocus(LEARNER_ID, "de-DE")).thenReturn(Optional.of("Mathematik"));
         when(coachTools.selectManualCoachPlanGoal(LEARNER_ID, "goal-physics")).thenReturn(physicsGoalState());
         var adapter = contract(true);
         JsonNode context = objectMapper.valueToTree(call(adapter, OpenAiDeV1McpContractAdapter.GET_CONTEXT,
@@ -614,14 +616,16 @@ class OpenAiDeV11DailyPlanContractTest {
         assertThat(context.path("learningPlanToday").at("/guidance/instruction").asText())
                 .contains("the first entry first: it is the learning plan's next goal",
                         "A plain request to continue, such as 'weiter', chooses the first entry",
-                        "leaves the goal open until the learner chooses")
+                        "leaves the goal open until the learner chooses",
+                        // An open card step comes before the shortcut (review of PR #413).
+                        "A card step comes first: when cardStep publishes one, follow cardStep.instruction")
                 .doesNotContain("A plain request to continue is not a goal choice");
         assertThat(context.path("learningPlanToday").path("resumeAvailable").asBoolean()).isFalse();
         assertThat(context.path("nextAllowedTools").valueStream().map(JsonNode::asText).toList())
                 .contains(OpenAiDeV1McpContractAdapter.SET_ACTIVE_GOAL)
                 .doesNotContain(OpenAiDeV1McpContractAdapter.RESUME_LEARNING_PLAN);
-        // Every choice besides the proposal is a Mathematics goal: the learner is in Mathematics, so no switch to
-        // it is published, while Physics stays switchable (as in the Claude lane).
+        // The stored focus names Mathematics: the learner is in Mathematics, so no switch to it is published,
+        // while Physics stays switchable.
         assertThat(context.path("learningPlanToday").path("subjects").valueStream()
                 .map(subject -> subject.path("subject").asText() + ":" + subject.path("current").asBoolean() + ":"
                         + subject.path("canContinue").asBoolean()).toList())
@@ -643,6 +647,27 @@ class OpenAiDeV11DailyPlanContractTest {
         verify(coachTools).selectManualCoachPlanGoal(LEARNER_ID, "goal-physics");
         verify(coachTools, never()).setActiveGoal(any(), any());
         verify(coachTools, never()).activateOfferedGoal(any(), any(), any());
+    }
+
+    /**
+     * A focus across subjects marks no subject as current, even when every choice besides the proposal belongs to
+     * one subject: each subject keeps its switch (review of PR #413).
+     */
+    @Test
+    void aFocusAcrossSubjectsKeepsEverySubjectSwitch() {
+        when(coachTools.getLearningPlanTodayStatus(LEARNER_ID, "de-DE")).thenReturn(switchableStatus());
+        when(coachTools.getManualCoachPlanGoals(LEARNER_ID, "de-DE")).thenReturn(Optional.of(List.of(
+                new CoachPlanGoal("goal-physics", "Kräfte darstellen", "Physik", true),
+                new CoachPlanGoal("goal-1", "Brüche addieren", "Mathematik"))));
+        when(coachTools.getManualCoachSubjectFocus(LEARNER_ID, "de-DE")).thenReturn(Optional.empty());
+        JsonNode context = objectMapper.valueToTree(call(contract(true), OpenAiDeV1McpContractAdapter.GET_CONTEXT,
+                readArguments()).structuredContent());
+        assertThat(context.path("learningPlanToday").path("subjects").valueStream()
+                .map(subject -> subject.path("subject").asText() + ":" + subject.path("current").asBoolean() + ":"
+                        + subject.path("canContinue").asBoolean()).toList())
+                .containsExactly("Mathematik:false:true", "Physik:false:true");
+        assertThat(context.path("nextAllowedTools").valueStream().map(JsonNode::asText).toList())
+                .contains(OpenAiDeV1McpContractAdapter.SWITCH_LEARNING_PLAN_SUBJECT);
     }
 
     /** A plan choice whose transition starts another goal is a conflict; its write is not confirmed. */

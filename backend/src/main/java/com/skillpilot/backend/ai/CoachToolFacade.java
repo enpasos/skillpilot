@@ -295,6 +295,12 @@ public class CoachToolFacade {
         return requireLearningPlanService().getManualCoachPlanGoals(skillpilotId, locale);
     }
 
+    /** The subject of the learner's stored single-subject focus while the learner chooses from the plan. */
+    public Optional<String> getManualCoachSubjectFocus(String skillpilotId, String locale) {
+        learnerService.assertActiveLearnerRouteAccess(skillpilotId);
+        return requireLearningPlanService().getManualCoachSubjectFocus(skillpilotId, locale);
+    }
+
     public boolean usesManualPlanSelection(String skillpilotId) {
         learnerService.assertActiveLearnerRouteAccess(skillpilotId);
         var learner = learnerService.getLearner(skillpilotId);

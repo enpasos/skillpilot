@@ -3338,8 +3338,9 @@ public final class OpenAiDeV1McpContractAdapter {
             frontier = List.of();
             manualChoice = !options.isEmpty();
             moreManualChoices = choices.size() > MANUAL_GOAL_PAGE_SIZE;
-            today = today.withManualGoalChoice(manualChoice, proposalLeads(choices), choices.stream()
-                    .filter(choice -> !choice.planProposal()).map(CoachPlanGoal::subject).toList());
+            today = today.withManualGoalChoice(manualChoice, proposalLeads(choices), manualChoice
+                    ? coachTools.getManualCoachSubjectFocus(skillpilotId, communicationLocale(metadata)).orElse(null)
+                    : null);
             if (manualChoice && !nextTools.contains(SET_ACTIVE_GOAL)) nextTools.add(SET_ACTIVE_GOAL);
             if (moreManualChoices && !nextTools.contains(GET_NAVIGATION)) nextTools.add(GET_NAVIGATION);
         }

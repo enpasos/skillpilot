@@ -112,18 +112,19 @@ public record OpenAiDeLearningPlanToday(
      * false here, so the published path is the selection (the installed plugin 1.2.2 resumes only under
      * guidance=resume). Resume itself would start the same goal.
      *
-     * <p>When every choice besides the plan's next goal belongs to one subject, the learner is already in that
-     * subject: it is current, and a switch to it would change nothing, so none is published (as in the Claude
-     * lane).</p>
+     * <p>When the choices are those of one subject (the learner's stored single-subject focus, or the only
+     * subject of the Personal Curriculum), the learner is in that subject: it is current, and a switch to it would
+     * change nothing, so none is published. A focus across subjects marks no subject, so each keeps its switch
+     * (review of PR #413; the Claude lane still reads the subject from the choices).</p>
+     *
+     * @param focusSubject the subject label of that one subject, or null
      */
     public OpenAiDeLearningPlanToday withManualGoalChoice(boolean choicesAvailable, boolean proposalFirst,
-            List<String> otherChoiceSubjects) {
-        List<String> choiceSubjects = otherChoiceSubjects == null ? List.of() : otherChoiceSubjects.stream()
-                .map(OpenAiDeLearningPlanToday::safeSubjectLabel).distinct().toList();
+            String focusSubject) {
+        String current = safeSubjectLabel(focusSubject);
         List<Subject> projected = subjects;
-        if (choicesAvailable && choiceSubjects.size() == 1 && choiceSubjects.getFirst() != null) {
-            String chosen = choiceSubjects.getFirst();
-            projected = subjects.stream().map(subject -> chosen.equals(subject.subject())
+        if (choicesAvailable && current != null) {
+            projected = subjects.stream().map(subject -> current.equals(subject.subject())
                     ? new Subject(subject.subject(), true, false, subject.evaluable(), subject.statusDirection(),
                             subject.unitAssignments())
                     : subject).toList();
@@ -150,6 +151,13 @@ public record OpenAiDeLearningPlanToday(
         }
         return List.copyOf(projected);
     }
+
+    /**
+     * A card step at the goal boundary comes before a goal starts, as the server instructions require; the shortcut
+     * of a plain "weiter" does not skip it (review of PR #413).
+     */
+    private static final String CARD_STEP_FIRST = "A card step comes first: when cardStep publishes one, follow "
+            + "cardStep.instruction before any goal starts, also after a plain request to continue. ";
 
     private static Guidance guidance(String state) {
         String instruction = switch (state) {
@@ -181,17 +189,19 @@ public record OpenAiDeLearningPlanToday(
             case "chooseGoal" -> "The learner chooses the next goal. On a learning request, present the goal "
                     + "options in their published order, the first entry first: it is the learning plan's next "
                     + "goal. Then wait for the learner's choice and call set_skillpilot_active_goal with exactly the "
-                    + "chosen id. A plain request to continue, such as 'weiter', chooses the first entry: call "
-                    + "set_skillpilot_active_goal with its id unchanged, without presenting a list. If a named "
+                    + "chosen id. " + CARD_STEP_FIRST + "A plain request to continue, such as 'weiter', chooses the "
+                    + "first entry: call set_skillpilot_active_goal with its id unchanged, without presenting a "
+                    + "list. If a named "
                     + "subject is requested, use its published subject action; it returns that subject's choices "
                     + "and leaves the goal open until the learner chooses. "
                     + "For status-only or pause requests perform no write or unsolicited navigation. "
                     + "Report the plan status by quoting 'text' verbatim.";
             case "chooseGoalWithoutProposal" -> "The learner chooses the next goal. On a learning request, "
                     + "present the goal options in their published order and wait for the learner's choice; then "
-                    + "call set_skillpilot_active_goal with exactly the chosen id. A plain request to continue, "
-                    + "such as 'weiter', chooses the first entry: call set_skillpilot_active_goal with its id "
-                    + "unchanged, without presenting a list. If a named subject is requested, use its published "
+                    + "call set_skillpilot_active_goal with exactly the chosen id. " + CARD_STEP_FIRST + "A plain "
+                    + "request to continue, such as 'weiter', chooses the first entry: call "
+                    + "set_skillpilot_active_goal with its id unchanged, without presenting a list. If a named "
+                    + "subject is requested, use its published "
                     + "subject action; it returns that subject's choices and leaves the goal open until the "
                     + "learner chooses. "
                     + "For status-only or pause requests perform no write or unsolicited navigation. "
@@ -225,8 +235,9 @@ public record OpenAiDeLearningPlanToday(
                     + "substitute status. Learning plans prioritize work and never limit learning within the "
                     + "Personal Curriculum. For an explicit learning request, use published resumeAvailable "
                     + "or canContinue capabilities even if a plan is missing or outdated; the backend selects "
-                    + "an eligible personal target. Any plan correction can be handled separately by the "
-                    + "teacher. Do not send the learner through configuration.";
+                    + "an eligible personal target, or a goal the learner explicitly names from frontier or "
+                    + "options with set_skillpilot_active_goal and its exact id. Any plan correction can be "
+                    + "handled separately by the teacher. Do not send the learner through configuration.";
         };
         // Both choice variants publish the state chooseGoal; only the instruction says whether the plan's
         // next goal leads.
