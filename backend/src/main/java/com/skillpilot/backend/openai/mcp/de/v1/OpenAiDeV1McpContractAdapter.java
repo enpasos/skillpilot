@@ -2674,6 +2674,7 @@ public final class OpenAiDeV1McpContractAdapter {
             state = activateOrientationPathEntry(skillpilotId, state, selectedOrientationPath, metadata);
         }
         OpenAiDeCoachContext successorContext = projectContext(skillpilotId, state, metadata);
+        boolean routeOwnsNavigation = state != null && CompletionRouteChoices.active(state.levelCompletion());
         String successorTitle = successorContext == null || successorContext.activeGoal() == null
                 ? null
                 : successorContext.activeGoal().title();
@@ -2690,25 +2691,28 @@ public final class OpenAiDeV1McpContractAdapter {
                         isOrientationGoal(active) ? localized(metadata,
                                 "Bestätige den vereinbarten Abschluss. Die fachliche Rückmeldung und die "
                                         + "Gelegenheit zu Rückfragen erfolgten vor diesem Speichern im Chat; "
-                                        + "Gesprächsinhalte bleiben dort. " + namedGoalInstruction(metadata)
+                                        + "Gesprächsinhalte bleiben dort. "
+                                        + namedGoalInstruction(metadata, routeOwnsNavigation)
                                         + "Beginne den Nachfolger nur bei "
                                         + "vereinbartem Weitergehen. Keine Antwort vor seiner Aktivierung zählt "
                                         + "als Evidenz für das neue Lernziel.",
                                 "Acknowledge the agreed closure. Subject feedback and the chance to ask questions "
                                         + "preceded this save in the chat, where conversation content stays. "
-                                        + namedGoalInstruction(metadata) + "Begin "
+                                        + namedGoalInstruction(metadata, routeOwnsNavigation) + "Begin "
                                         + "the successor only if continuing was agreed. No answer from before its "
                                         + "activation counts as evidence for the new learning goal.")
                                 : localized(metadata,
                                         "Der Erfolg ist gespeichert. Gib jetzt konkrete fachliche Rückmeldung, bei "
                                                 + "Prüfungen die vollständige kriteriumsbezogene Bewertung und Punktzahl. "
-                                                + completionContinuationInstruction(successorTitle, metadata)
+                                                + completionContinuationInstruction(
+                                                        successorTitle, routeOwnsNavigation, metadata)
                                                 + "Zeige im Rückmeldungsturn keine Nachfolgeraufgabe und kein Lernbild. "
                                                 + "Respektiere eine Pause. Gesprächsinhalte bleiben im Chat. Keine Antwort "
                                                 + "vor der Aktivierung des Nachfolgers zählt als Evidenz für dessen Lernziel.",
                                         "Success is saved. Now give concrete subject feedback, including the full "
                                                 + "criterion-by-criterion evaluation and score for an exam. "
-                                                + completionContinuationInstruction(successorTitle, metadata)
+                                                + completionContinuationInstruction(
+                                                        successorTitle, routeOwnsNavigation, metadata)
                                                 + "Do not show a successor task "
                                                 + "or image in this feedback turn. Respect a pause. Conversation content "
                                                 + "stays in chat. No answer before the successor's activation counts as "
@@ -2758,22 +2762,41 @@ public final class OpenAiDeV1McpContractAdapter {
     /**
      * The context a mastery write returns publishes no other goal beside the automatic successor (its frontier is
      * empty). A goal or exam the learner names is therefore looked up first, before the successor is named or its
-     * image rendered (5 December 2026 for Claude; ChatGPT since 7 December 2026).
+     * image rendered (5 December 2026 for Claude; ChatGPT built on 7 December 2026). The lookup is the navigation
+     * read the server instructions permit in the same turn, not a second context read; where a completion route owns
+     * navigation, its own current choices take the place of that read (review of PR #413).
      */
-    private String namedGoalInstruction(OpenAiDeV1SessionMetadata metadata) {
+    private String namedGoalInstruction(OpenAiDeV1SessionMetadata metadata, boolean routeOwnsNavigation) {
+        if (routeOwnsNavigation) {
+            return localized(metadata,
+                    "Nennt die lernende Person ein anderes Lernziel oder eine Prüfung, auch in der Antwort mit dem "
+                            + "Nachweis, geht dieser Wunsch dem Angebot eines Nachfolgeziels vor: Der gewählte "
+                            + "Abschlussweg führt die Navigation, wähle also nur unter seinen aktuellen "
+                            + "Auswahlmöglichkeiten im Folgezustand (levelCompletion) mit " + CHOOSE_COMPLETION_ROUTE
+                            + "; ein anderes Ziel ist erst erreichbar, wenn die lernende Person den Abschlussweg "
+                            + "bewusst im Cockpit verlässt. Nenne vorher kein Nachfolgeziel und rufe kein Lernbild ab. ",
+                    "If the learner names another goal or exam, including in the answer that supplied the evidence, "
+                            + "that request takes precedence over offering a successor: the selected completion route "
+                            + "owns navigation, so choose only among its current choices in the successor context "
+                            + "(levelCompletion) with " + CHOOSE_COMPLETION_ROUTE + "; another goal is reachable only "
+                            + "after the learner deliberately leaves the route in the Cockpit. Do not name the "
+                            + "successor or render its image before that. ");
+        }
         return localized(metadata,
                 "Nennt die lernende Person ein anderes Lernziel oder eine Prüfung, auch in der Antwort mit dem "
-                        + "Nachweis, rufe zuerst " + GET_NAVIGATION + " mit target=goal und redirect=true auf "
-                        + "(ohne aktives Nachfolgeziel " + GET_CONTEXT + ") und verwende nur dessen frische "
-                        + "Auswahl; nenne vorher kein Nachfolgeziel und rufe kein Lernbild ab. ",
+                        + "Nachweis, geht dieser Wunsch dem Angebot eines Nachfolgeziels vor: Rufe zuerst "
+                        + GET_NAVIGATION + " mit target=goal auf, mit redirect=true, wenn ein Nachfolgeziel aktiv "
+                        + "ist, und verwende nur dessen frische Auswahl; nenne vorher kein Nachfolgeziel und rufe "
+                        + "kein Lernbild ab. ",
                 "If the learner names another goal or exam, including in the answer that supplied the evidence, "
-                        + "first call " + GET_NAVIGATION + " with target=goal and redirect=true (" + GET_CONTEXT
-                        + " when no successor is active) and use only its fresh choices; do not name the "
-                        + "successor or render its image before that. ");
+                        + "that request takes precedence over offering a successor: first call " + GET_NAVIGATION
+                        + " with target=goal, with redirect=true when a successor is active, and use only its fresh "
+                        + "choices; do not name the successor or render its image before that. ");
     }
 
     private String completionContinuationInstruction(
             String successorTitle,
+            boolean routeOwnsNavigation,
             OpenAiDeV1SessionMetadata metadata) {
         if (successorTitle == null || successorTitle.isBlank()) {
             return localized(metadata,
@@ -2784,9 +2807,10 @@ public final class OpenAiDeV1McpContractAdapter {
                     "No successor goal is active. Unless the learner asks to pause or end, invite questions "
                             + "and follow only the completion or "
                             + "learning-plan guidance or published options in the successor context; never "
-                            + "invent a next topic. Wait for the answer. ") + namedGoalInstruction(metadata);
+                            + "invent a next topic. Wait for the answer. ")
+                + namedGoalInstruction(metadata, routeOwnsNavigation);
         }
-        return namedGoalInstruction(metadata) + localized(metadata,
+        return namedGoalInstruction(metadata, routeOwnsNavigation) + localized(metadata,
                 "Andernfalls biete, sofern keine Pause und kein Ende gewünscht ist, nach der Rückmeldung konkret an: "
                         + "Als Nächstes ist „" + successorTitle
                         + "“ vorgesehen. Frage, ob dazu weitergegangen werden soll oder noch eine Rückfrage "

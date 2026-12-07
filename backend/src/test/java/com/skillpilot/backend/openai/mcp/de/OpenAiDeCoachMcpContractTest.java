@@ -1691,7 +1691,11 @@ class OpenAiDeCoachMcpContractTest {
         // goal or exam the learner names is looked up first, before the successor is named or its image rendered.
         String handoff = payload.completionHandoff().instruction();
         assertThat(handoff).contains("Nennt die lernende Person ein anderes Lernziel oder eine Prüfung",
-                "rufe zuerst get_skillpilot_navigation mit target=goal und redirect=true auf");
+                "geht dieser Wunsch dem Angebot eines Nachfolgeziels vor",
+                "Rufe zuerst get_skillpilot_navigation mit target=goal auf, mit redirect=true, wenn ein "
+                        + "Nachfolgeziel aktiv ist")
+                // The frozen server instructions permit no second context read in the turn (review of PR #413).
+                .doesNotContain(OpenAiDeV1McpContractAdapter.GET_CONTEXT, "choose_skillpilot_completion_route");
         assertThat(handoff.indexOf("redirect=true")).isLessThan(handoff.indexOf(successor.title()));
         assertThat(payload.completionHandoff().instruction())
                 .contains("Der Erfolg ist gespeichert", "Gib jetzt konkrete fachliche Rückmeldung",
@@ -1798,7 +1802,9 @@ class OpenAiDeCoachMcpContractTest {
                         ? "Nennt die lernende Person ein anderes Lernziel oder eine Prüfung"
                         : "If the learner names another goal or exam";
                 assertThat(instruction).contains(namedGoal, "get_skillpilot_navigation", "redirect=true",
-                        "get_skillpilot_context");
+                                locale.equals("de") ? "geht dieser Wunsch dem Angebot eines Nachfolgeziels vor"
+                                        : "takes precedence over offering a successor")
+                        .doesNotContain(OpenAiDeV1McpContractAdapter.GET_CONTEXT);
                 if (activeSuccessor) {
                     assertThat(instruction.indexOf(namedGoal)).isLessThan(instruction.indexOf(next.title()));
                     assertThat(payload.context().frontier()).isEmpty();
@@ -1807,6 +1813,47 @@ class OpenAiDeCoachMcpContractTest {
             }
         }
         verify(coachTools, never()).setActiveGoal(any(), any());
+    }
+
+    /**
+     * Where a selected completion route owns navigation after the save, the navigation read refuses target=goal;
+     * a named goal then goes to the route's current choices instead (review of PR #413).
+     */
+    @Test
+    void aNamedGoalBesideACompletionRouteGoesToTheRouteChoices() {
+        useCurrentContract();
+        FrontierGoal completed = contentGoal("completed-goal", "Energieversorgung fachlich bewerten");
+        FrontierGoal next = contentGoal("route-goal", "Aggregatzustandsänderungen im Teilchenmodell");
+        UnifiedLearnerStateResponse before = state("teachActiveGoal", completed);
+        UnifiedLearnerStateResponse base = state("teachActiveGoal", next);
+        var route = new com.skillpilot.backend.api.LevelCompletionResponse("valid", null, "private-profile",
+                null, "private-generation", 0, Map.of(), null, 0, 0, 0, 0, 0, 0, List.of(), List.of(),
+                List.of(), "required", false, null, List.of());
+        assertThat(com.skillpilot.backend.completion.CompletionRouteChoices.active(route)).isTrue();
+        UnifiedLearnerStateResponse after = new UnifiedLearnerStateResponse(base.skillpilotId(), base.curriculum(),
+                base.frontier(), base.goals(), base.nextAllowedActions(), base.activeFilters(), base.copySources(),
+                base.learningState(), base.activeGoal(), base.stateMachine(), route);
+        for (String locale : List.of("de", "en")) {
+            sessionCommunicationLocale = locale;
+            when(coachTools.getLearnerState(LEARNER_ID)).thenReturn(before, after);
+            when(coachTools.setMastery(eq(LEARNER_ID), any(MasteryUpdateRequest.class)))
+                    .thenReturn(new CoachToolFacade.MasteryResult(CoachToolFacade.MasteryStatus.UPDATED,
+                            new MasteryUpdateResponse(true, completed.id(), 1.0, after.frontier(),
+                                    after.nextAllowedActions(), after.learningState(), after.activeGoal(),
+                                    after.stateMachine(), after.goals()), null, null));
+
+            McpSchema.CallToolResult result = call(
+                    OpenAiDeV1McpContractAdapter.SET_MASTERY, masteryArguments(completed.id()));
+
+            assertThat(result.isError()).isFalse();
+            String instruction = structured(result, OpenAiDeV1McpContractAdapter.MasteryToolResult.class)
+                    .completionHandoff().instruction();
+            assertThat(instruction).contains(locale.equals("de")
+                            ? "Nennt die lernende Person ein anderes Lernziel oder eine Prüfung"
+                            : "If the learner names another goal or exam",
+                    OpenAiDeV1McpContractAdapter.CHOOSE_COMPLETION_ROUTE, "levelCompletion", "Cockpit")
+                    .doesNotContain(OpenAiDeV1McpContractAdapter.GET_NAVIGATION, OpenAiDeV1McpContractAdapter.GET_CONTEXT);
+        }
     }
 
     /**
