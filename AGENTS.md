@@ -2979,8 +2979,9 @@ nothing else is not shown. The stored blocks, the receipts and the mastery
 are kept unchanged, and nothing is pointed at another edition. A plan of
 which nothing else is left is outdated as before. A new or edited plan cannot
 select a retired goal. Unit assignments keep their own edition binding. Goals
-that leave a plan because the learner changed the Personal Curriculum still
-make it outdated. A stored active goal that is no longer visible to the
+that leave the learner's scope are read away in the same way, also when the
+learner changed the Personal Curriculum (Product Owner decision of 7 December
+2026 below). A stored active goal that is no longer visible to the
 learner counts as no active goal in the coach context (25 November 2026): the
 coach offers the frontier and describes the focused unit as usual, and the
 stored id stays until the learner chooses the next goal.
@@ -2997,6 +2998,38 @@ not apply the rule at all: it checks and stores the plan as the backup held it
 the plan's fingerprint records that reading; so a block of only dropped tasks
 neither fails nor outdates it, and a change of course brings the entries back
 without a migration. See the decision at the top.
+
+**Goals that left the learner's scope, and the order of a stored plan,
+Product Owner decision of 7 December 2026.** A stored plan reads without every
+atomic goal it captured that the catalog still holds but that no longer lies
+in the learner's current learning scope of the plan's subject
+(`LearnerService.goalsOutsideLearningScope`, part of `retiredGoalIds`),
+whatever the cause: a catalog correction, the course rule of tasks or the
+learner's own change of course or extensions. A smaller scope reads goals away
+instead of outdating the plan; a change of Land or stage still outdates it.
+The plan stays valid while the rest carries, and a plan of which nothing is
+left is outdated as before. A block all of whose goals are read away and none
+of whose sections still resolves for the learner
+(`LearnerService.learningPlanFocusResolves`) is not read; a block whose
+section still resolves keeps it. A goal the catalog does not know still
+outdates the plan, the plan of a deselected subject stays history, and a new
+or edited plan cannot select such a goal. The stored blocks, receipts, results
+and fingerprints are not rewritten, and a backup import stores the plan as the
+backup held it, so a goal that comes back into the scope is read again.
+The order of a stored plan is checked when it is saved, not when it is read: a
+plan whose order a later prerequisite of the catalog contradicts stays valid
+(`LearnerService.isLearningPlanCompatible` asks only that its due dates can be
+computed), and every path that offers one of its goals still asks the
+learner's frontier, so the prerequisite comes first. An edit is repaired where
+the server can, as before (a goal moves only within its block); where it
+cannot, a conflict the stored plan already has in today's reading refuses
+nothing and only a new one is refused
+(`LearnerService.storedLearningPlanOrderConflicts`,
+`LearningPlanPrerequisiteScheduleConflictException`); the plan's fingerprint
+follows the same rule. A backup import stores the plan as the backup held it,
+neither repaired nor outdated for its order. Only a schedule whose due dates
+cannot be computed still outdates a plan, when it is read and when it is
+restored.
 
 **Existing plans after a regrouping, 25 November 2026.** The same decision
 covers goals that a regrouping of the curriculum moves to another section (the
@@ -3183,9 +3216,9 @@ normalized form, and a plan whose only block is an exam day is kept too. The
 plan of a landscape the catalog no longer has stays in storage and in later
 backups; the plan list does not show it, because no plan can be saved for
 that landscape. The boundary of failures: a client error while the plan is
-read against the curriculum (subject, goals, sections, exam topics, block
-order) is an outdated reference. A server error is passed on and refuses the
-backup. Kept as outdated as well, because the results come first, are a plan
+read against the curriculum (subject, goals, sections, exam topics, due dates
+that cannot be computed) is an outdated reference. A server error is passed on
+and refuses the backup. Kept as outdated as well, because the results come first, are a plan
 that was read and then fails with a client error, and a plan that fails with
 an `IllegalStateException` or `IllegalArgumentException`; the backend logs
 these as unexpected failures with their cause, not as outdated references.
