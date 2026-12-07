@@ -56,7 +56,7 @@ class ClaudeV1CompletionContractReceiptIntegrationTest {
      * of the coach. That change keeps it, so sessions confirmed or pending before it keep their receipt (review
      * finding 1). A deliberate change of the server instructions or tool definitions replaces this pin.
      */
-    private static final String MAIN_CONTRACT_FINGERPRINT = "0f1ed6c2c1bb4b986d9eaba643a47141ecccb3151f3d05bedc8a99b20932fa4a";
+    private static final String MAIN_CONTRACT_FINGERPRINT = "50c2cbdfa0cf23e53fa23c8f6e252a80d0d337b30e052e033ee06d84c606bcfd";
     @Autowired ClaudeV1McpContractAdapter adapter;
     @Autowired ClaudeV1CompletionContractRegistry contract;
     @Autowired CompletionProfileCatalog catalog;

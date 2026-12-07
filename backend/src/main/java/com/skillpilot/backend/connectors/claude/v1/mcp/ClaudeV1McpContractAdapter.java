@@ -686,6 +686,8 @@ public class ClaudeV1McpContractAdapter {
                 tool after an explicit not_known or known rating. Ordinary coach dialogue must never
                 reveal, answer or rate these cards and must never call the review tool. Reviewing a
                 card changes only its repetition schedule; it never changes mastery or the active goal.
+                Offer unit cards when a learner wants to recall a concept; on assent open the activity.
+                On return, continue the learner's open question at the current goal; explain a gap if asked.
 
                 Verified recall: call start_skillpilot_verified_recall, for the active memory goal
                 without practiceScopeId or expectedStateVersion and for the unit card check with the
@@ -789,10 +791,10 @@ public class ClaudeV1McpContractAdapter {
                 "Get SkillPilot Coach Context",
                 "Loads the connected learner's current learning context: today's additive workload "
                         + "across every current subject plan, curriculum, active goal, available next goals "
-                        + "and progress. Call before coaching and after any conflict. "
+                        + "and progress. Use it before coaching starts and after any conflict response. "
                         + "Reads only; it never changes learner state."
-                        + (completionEnabled ? " Copy a published nextPage or previousPage from choicePagination "
-                                + "as completionChoicePage to browse more choices." : ""),
+                        + (completionEnabled ? " completionChoicePage takes a nextPage or previousPage value "
+                                + "published in choicePagination and returns that page of choices." : ""),
                 objectSchema(List.of(), completionEnabled
                         ? Map.of(ARG_LANGUAGE, languageSchema(), ARG_COMPLETION_CHOICE_PAGE, COMPLETION_CHOICE_PAGE_SCHEMA)
                         : Map.of(ARG_LANGUAGE, languageSchema())),
@@ -805,10 +807,10 @@ public class ClaudeV1McpContractAdapter {
                 "Selects the authoritative next prerequisite-safe unmastered target across all current subjects when no "
                         + "learning goal is active. The server chooses the date, plan, subject and goal; when the learner "
                         + "chooses (guidance.state=chooseGoal), a plain request to continue chooses this plan's next goal. "
-                        + "Use with resumeAvailable=true; automatic continuation requires guidance.state=resume. "
-                        + "For complete, blocked or unavailable, require an explicit learner request to continue "
-                        + "learning, catch up or learn a subject. A specific subject "
-                        + "request takes priority, and status-only or pause requests do not start a goal. "
+                        + "Available with resumeAvailable=true. Automatic continuation requires guidance.state=resume; "
+                        + "with complete, blocked or unavailable it is used only on an explicit learner request to "
+                        + "continue learning, catch up or learn a subject. Not for a request that names a specific "
+                        + "subject, a status-only question or a pause. "
                         + "Returns a fresh complete coach context and advances learner state.",
                 objectSchema(
                         List.of(ARG_EXPECTED_STATE_VERSION, ARG_CLIENT_REQUEST_ID),
@@ -822,13 +824,14 @@ public class ClaudeV1McpContractAdapter {
         tools.add(tool(
                 ClaudeV1Contract.TOOL_SWITCH_LEARNING_PLAN_SUBJECT,
                 "Switch SkillPilot Learning Plan Subject",
-                "Switches an explicit learner request to exactly one localized subject name copied "
+                "Switches on an explicit learner request to exactly one subject. Its subject argument is the "
+                        + "localized subject name copied "
                         + "from a newest learningPlanToday.subjects entry with canContinue=true and current=false. "
-                        + "Everyday names may identify an unambiguous published subject; copy its exact label. "
+                        + "An everyday name may identify an unambiguous published subject, whose exact label is passed. "
                         + "An already current subject needs no switch write. The server resolves the "
                         + "current subject and selects its next prerequisite-safe unmastered target, including "
                         + "explicit extra beyond the calendar or quota; this parks an "
-                        + "unfinished previous goal without marking it complete. Never pass any plan, "
+                        + "unfinished previous goal without marking it complete. The tool accepts no plan, "
                         + "landscape, focus or goal identifier. Returns a fresh complete coach context.",
                 objectSchema(
                         List.of(ARG_SUBJECT, ARG_EXPECTED_STATE_VERSION, ARG_CLIENT_REQUEST_ID),
@@ -843,12 +846,11 @@ public class ClaudeV1McpContractAdapter {
         tools.add(uiTool(
                 ClaudeV1Contract.TOOL_RENDER_GOAL_VISUALIZATION,
                 "Display the learning-goal image",
-                "Presentation step only when beginning or resuming teaching. After ordinary or exam "
-                        + "mastery feedback, wait for the learner's explicit request to continue; orientation "
-                        + "and Verified Recall retain their own closure rules. For every previously unseen "
-                        + "goalVisualization.goalId and top-level stateVersion pair published by the newest "
-                        + "context, copy that pair to goalId and expectedStateVersion before presenting the "
-                        + "next learning content. Never call during feedback, follow-up questions or a pause. "
+                "Displays the server-approved image of one learning goal in a dedicated component. "
+                        + "A presentation step for the beginning or resumption of teaching, when the newest "
+                        + "context publishes goalVisualization: goalId and expectedStateVersion take a previously unseen "
+                        + "goalVisualization.goalId and top-level stateVersion pair, copied unchanged. "
+                        + "Not for use during feedback, follow-up questions or a pause. "
                         + "A repeated pair "
                         + "creates no automatic call. This server-approved image remains supplementary in every "
                         + "interaction mode, including voice mode, and never carries a task. The result is only "
@@ -870,8 +872,7 @@ public class ClaudeV1McpContractAdapter {
                 "Learn with flashcards",
                 "Starts normal spaced-repetition practice for the confirmed active memory goal or a published "
                         + "unitPractice action with its exact goalId and practiceScopeId. "
-                        + "Offer unit cards when a learner wants to recall a concept. On assent open the activity. "
-                        + "On return, continue the learner's open question at the current goal; explain a gap if asked. "
+                        + "Used when the learner asks for flashcard practice or accepts the cards of a unit. "
                         + "Private cards are delivered only to the dedicated component. This is not a mastery check.",
                 objectSchema(
                         List.of(ARG_GOAL_ID, ARG_EXPECTED_STATE_VERSION),
@@ -966,22 +967,16 @@ public class ClaudeV1McpContractAdapter {
                 "Set Mastery",
                 "Records mastery for the active atomic goal. For an exam goal this additionally requires the "
                         + "evaluationCapability from get_skillpilot_exam_evaluation and an earnedPoints value that "
-                        + "reaches passingPoints. For ordinary competencies, call immediately after sufficient "
-                        + "evidence; for exams, call immediately after a final passing evaluation. No separate "
+                        + "reaches passingPoints. Used for ordinary competencies immediately after sufficient "
+                        + "evidence and for exams immediately after a final passing evaluation; no separate "
                         + "closure agreement is required for these goals. A failed exam attempt is not written "
-                        + "and may be retried. A task solution alone does not justify goal mastery. Only after "
-                        + "a successful write may you tell the learner it was saved. Give feedback and ask "
-                        + "about questions or continuation before presenting any next content. Orientation "
-                        + "retains its separate learner-accepted closure rule. Send only structured completion and "
-                        + "concurrency data: learningSessionId, goalId, expectedStateVersion, clientRequestId, "
+                        + "and may be retried. A task solution alone does not justify goal mastery. Orientation "
+                        + "retains its separate learner-accepted closure rule. Inputs are structured completion and "
+                        + "concurrency data only: learningSessionId, goalId, expectedStateVersion, clientRequestId, "
                         + "and optional language for ordinary or orientation completion. For a passing exam, "
-                        + "also send evaluationCapability and earnedPoints. There is no mastered field; do "
-                        + "not add one, a model-selected mastery score, learner work or feedback. The backend "
-                        + "records binary completion. During coaching and automatic recovery, keep private assessment, "
-                        + "tool loading, schema checks and error correction out of spoken and written responses, "
-                        + "including Voice. Never narrate fields, mistakes or retry plans. Use the loaded schema; "
-                        + "follow bounded silent write recovery for returned SkillPilot errors or uncertain invocation. "
-                        + "Only learner-facing coaching and confirmed outcomes belong in the conversation. "
+                        + "also send evaluationCapability and earnedPoints. There is no mastered field, and the tool "
+                        + "accepts no model-selected mastery score, learner work or feedback. The backend "
+                        + "records binary completion and returns the successor context. "
                         + "Writes learner state and advances the state revision.",
                 objectSchema(
                         List.of(
@@ -1039,10 +1034,10 @@ public class ClaudeV1McpContractAdapter {
                 "Record Verified Recall Results",
                 "Submits one complete, ordered assessment for every card of the graded batch. Missing, extra, "
                         + "reordered or foreign cards are rejected without any partial write. Returns the canonical "
-                        + "next recall continuation and writes learner state. Before calling, give the batch's "
-                        + "feedback, offer questions or closure, and wait for the learner's agreement; the call "
-                        + "may complete mastery or expose the next batch. Send only each cardId and passed "
-                        + "boolean; learner answers and feedback stay in the conversation.",
+                        + "next recall continuation and writes learner state. Used only after the learner agreed to "
+                        + "close the batch following its feedback; the call "
+                        + "may complete mastery or expose the next batch. Inputs are only each cardId and passed "
+                        + "boolean; learner answers and feedback are not accepted.",
                 objectSchema(
                         List.of(ARG_GRADING_CAPABILITY, ARG_RESULTS, ARG_EXPECTED_STATE_VERSION, ARG_CLIENT_REQUEST_ID),
                         Map.of(
@@ -1067,9 +1062,9 @@ public class ClaudeV1McpContractAdapter {
                 "Releases sample solution, scoring rubric and passing threshold for the active exam goal, plus the "
                         + "evaluationCapability needed to save exam mastery. Call only after a complete learner "
                         + "submission is present in the current conversation, including any spoken or written "
-                        + "response. Present the task from activeGoal.examData; this tool is not needed to start "
-                        + "the exam. Reads only: send learningSessionId and goalId, optionally language; "
-                        + "never expectedStateVersion, clientRequestId or learner answers.",
+                        + "response. The exam task itself is published in activeGoal.examData; this tool is not needed "
+                        + "to start the exam. Reads only: inputs are learningSessionId and goalId, optionally language; "
+                        + "it accepts no expectedStateVersion, clientRequestId or learner answers.",
                 objectSchema(
                         List.of(ARG_GOAL_ID),
                         Map.of(
@@ -1082,9 +1077,11 @@ public class ClaudeV1McpContractAdapter {
             tools.add(tool(
                     ClaudeV1CompletionContractRegistry.TOOL_CONFIRM,
                     "Confirm SkillPilot Completion Contract",
-                    "Silently acknowledges the server-generated receiptCapability from the newest coach context. "
-                            + "Copies that opaque capability unchanged with the same learningSessionId, then reloads context. "
-                            + "Changes only session metadata, never learner choices, mastery or revision. "
+                    "Acknowledges the server-generated receiptCapability that the newest coach context publishes "
+                            + "as pending: a technical contract receipt, not a learner decision. Inputs are that opaque "
+                            + "capability, copied unchanged, and the same learningSessionId. "
+                            + "Changes only session metadata, never learner choices, mastery or revision; the next coach "
+                            + "context reports the contract as confirmed. "
                             + "No additional learner consent, claimed version, fingerprint or score is accepted.",
                     objectSchema(List.of(ARG_RECEIPT_CAPABILITY), Map.of(
                             ARG_RECEIPT_CAPABILITY, Map.of("type", "string", "minLength", 1, "maxLength", 16384),
@@ -1094,10 +1091,10 @@ public class ClaudeV1McpContractAdapter {
                     TOOL_CHOOSE_COMPLETION_ROUTE,
                     "Choose SkillPilot Completion Route",
                     "Accepts exactly one choice copied from the newest context.levelCompletion.choices "
-                            + "after the learner explicitly selects it. Copy its published completionChoicePage when browsing later pages. Chooses a current learning section, starts "
+                            + "after the learner explicitly selects it; a choice of a later page is passed with its published completionChoicePage. Chooses a current learning section, starts "
                             + "its direct assessment in this authenticated session, requests support or "
                             + "voluntary learning, pauses neutrally, or returns to regular learning. "
-                            + "Never send goal identifiers, prerequisite bypasses, answers, scores or failure status. "
+                            + "The tool accepts no goal identifiers, prerequisite bypasses, answers, scores or failure status. "
                             + "Returns the authoritative successor context; does not itself write mastery.",
                     objectSchema(List.of(ARG_CHOICE, ARG_EXPECTED_STATE_VERSION, ARG_CLIENT_REQUEST_ID),
                             Map.of(ARG_CHOICE, Map.of("type", "string", "minLength", 1, "maxLength", 512),
