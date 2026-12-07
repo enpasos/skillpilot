@@ -1995,7 +1995,24 @@ was submitted, deployed or published.
   account without a role, a GitHub account connected on claude.ai may push to
   the public plugin repository, and the account's plugin page displays
   v1.2.2. After these entries the connector dossier has 12 of 16 required
-  gates open and the plugin dossier 11 of 14.
+  gates open and the plugin dossier 11 of 14. (11) Still the same day he
+  stated that his approval of the carousel images stands for the roles
+  Product, QA and Legal: `mcp-app-carousel` passes. The approvals are kept
+  per image digest in `assets/carousel/approvals.json`, and the capture
+  script writes them into the manifest only for an image with exactly that
+  digest, so a changed image is pending again. He approved eight recorded
+  records in one pass, after reading one line on each (collective approval
+  log, SHA-256 `b0280f4d4be7…`): the package check, Anthropic's validation,
+  the reproducible archive, the hosted contract of run
+  `2026-12-07T05-48-09.310Z`, the installation in web chat, the review of the
+  public source and the submitter access of the plugin, and the portal access
+  of the connector. The two portal records and the displayed version and
+  plan rest on his own statements. Open after these entries: in the
+  connector dossier 9 of 16 required gates (CI, public documentation, edge
+  and OAuth and the four security gates, which bind to the commit production
+  runs at submission, and the icon check and the acknowledgements, which
+  happen in the portal), in the plugin dossier 4 of 14 (the four security
+  gates).
 
 On **24 September 2026**, the Product Owner explicitly authorized trying the
 documented ChatGPT archive upload and adapting the server to native desktop

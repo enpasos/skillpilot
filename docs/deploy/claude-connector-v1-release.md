@@ -322,7 +322,11 @@ the exact generated MCP App manifest. This lets the release checker reproduce
 the evidence binding in a clean CI checkout without relying on ignored
 `dist/` files. Review the resulting three PNGs and manifest before recording
 the separate Product, QA and Legal approvals; a successful script run does not
-replace those approvals.
+replace those approvals. An approval is recorded in
+`ai/claude/connector-v1/assets/carousel/approvals.json` under the SHA-256 of
+its image, together with its evidence record. The script writes it into the
+manifest only for an image with exactly that digest, so a changed image is
+pending again.
 
 Follow the repository test plan at
 `ai/claude/connector-v1/reviewer-test-plan.md`. Exercise all fourteen base tools and

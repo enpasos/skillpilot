@@ -198,23 +198,46 @@ test("Claude MCP App carousel is reproducible, private and approval-gated", () =
     manifest,
     appManifest,
   }), []);
-  assert.ok(validateMcpAppCarousel({
+  // The Product Owner approved the three images for the roles Product, QA and Legal on
+  // 7 December 2026; the capture script takes the approvals from approvals.json, which
+  // names each approved image by its SHA-256.
+  assert.deepEqual(validateMcpAppCarousel({
     repositoryRoot,
     manifest,
     appManifest,
     submissionReady: true,
-  }).some((error) => error.includes("Product, QA and Legal approval")));
-
-  const approved = structuredClone(manifest);
-  for (const asset of approved.assets) {
-    asset.approvals = { product: "approved", qa: "approved", legal: "approved" };
-  }
-  assert.deepEqual(validateMcpAppCarousel({
-    repositoryRoot,
-    manifest: approved,
-    appManifest,
-    submissionReady: true,
   }), []);
+  const recordedApprovals = readJson(
+    "ai/claude/connector-v1/assets/carousel/approvals.json",
+  );
+  assert.deepEqual(
+    recordedApprovals.approvals.map(({ sha256 }) => sha256),
+    manifest.assets.map(({ sha256 }) => sha256),
+  );
+  for (const asset of manifest.assets) {
+    assert.deepEqual(
+      asset.approvals,
+      { product: "approved", qa: "approved", legal: "approved" },
+      asset.id,
+    );
+  }
+
+  // One missing approval blocks the submission.
+  for (const role of ["product", "qa", "legal"]) {
+    const pending = structuredClone(manifest);
+    pending.assets[1].approvals[role] = "pending";
+    assert.deepEqual(validateMcpAppCarousel({
+      repositoryRoot,
+      manifest: pending,
+      appManifest,
+    }), []);
+    assert.ok(validateMcpAppCarousel({
+      repositoryRoot,
+      manifest: pending,
+      appManifest,
+      submissionReady: true,
+    }).some((error) => error.includes("Product, QA and Legal approval")), role);
+  }
 
   for (const [name, mutate, expected] of [
     [

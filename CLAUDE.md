@@ -1007,9 +1007,12 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   connector privacy page and the legal notice, the support round trip with
   the best-effort statement, the directory name, slug, category and tagline,
   the three use cases, the description and prerequisites of the connector
-  listing, the listing content of the plugin and the three carousel images
-  with their prompts in a learner's words (the carousel gate waits for his
-  word on the roles Product, QA and Legal); production publishes
+  listing, the listing content of the plugin, the three carousel images with
+  their prompts in a learner's words, for the roles Product, QA and Legal
+  (approvals per image digest in `assets/carousel/approvals.json`), and eight
+  recorded records in one pass. Open since then: 9 of 16 connector gates
+  (seven bind to the commit production runs at submission, two happen in the
+  portal) and 4 of 14 plugin gates (the four security gates). Production publishes
   sixteen tools, the fourteen base tools and the two completion tools. The
   offering for Claude is the plugin, skill and connector together: the
   connector without the skill is no offering of SkillPilot, its Directory
