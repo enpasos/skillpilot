@@ -87,9 +87,7 @@ try {
       locale: "de-DE",
       toolName: "render_skillpilot_goal_visualization",
       resource: goalResource,
-      pairedPrompt:
-        "Nutze SkillPilot, lade meinen aktuellen Lernkontext und zeige mir die "
-        + "freigegebene Lernzielvisualisierung für mein aktives Ziel. Ändere nichts.",
+      pairedPrompt: "Zeig mir das Bild zu meinem aktuellen Lernziel.",
       interaction: "initial MCP App response",
     }));
   } finally {
@@ -112,9 +110,7 @@ try {
       locale: "de-DE",
       toolName: "start_skillpilot_memory_practice",
       resource: memoryResource,
-      pairedPrompt:
-        "Starte die normale SkillPilot-Karteikartenübung für mein aktives "
-        + "Lernkartenziel. Verwende keinen Verified Recall und ändere keine Meisterung.",
+      pairedPrompt: "Ich möchte meine Karteikarten üben.",
       interaction: "initial MCP App response",
     }));
 

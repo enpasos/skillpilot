@@ -325,7 +325,7 @@ the separate Product, QA and Legal approvals; a successful script run does not
 replace those approvals.
 
 Follow the repository test plan at
-`ai/claude/connector-v1/reviewer-test-plan.md`. Exercise all fourteen tools and
+`ai/claude/connector-v1/reviewer-test-plan.md`. Exercise all fourteen base tools and
 both content-addressed MCP Apps resources in a
 fresh Claude.ai connector session started only through
 `https://skillpilot.com/`. Confirm that every tool, including the
@@ -339,7 +339,9 @@ claim until its own acceptance evidence exists.
 Since 5 December 2026 this manual plan is no condition of a release gate
 (Section 10): the automated coach web test exercises the tools and both MCP
 Apps, and the security rules rest on backend tests and the observations on
-production. The plan is kept for a Verified review by Anthropic.
+production. The plan is kept for a Verified review by Anthropic. It gives no
+cases for the two completion tools, which production publishes beside the
+fourteen base tools; the automated coach web test calls both.
 
 ## 8. Rollback drill
 
@@ -388,8 +390,11 @@ Only after `node scripts/check_claude_connector_v1_release.mjs
 2. open the developer portal at `https://claude.ai/directory/manage`, select
    **Submit new**, choose **MCP connector** and record the submission owner;
 3. connect the final public Streamable HTTP server;
-4. compare the live tool catalogue with the fourteen tools of the listing and
-   confirm that the portal flags no tool for a missing title or annotation;
+4. compare the live tool catalogue with the dossier and confirm that the
+   portal flags no tool for a missing title or annotation. The catalogue holds
+   the fourteen base tools and, while the backend completion workflow is
+   available, `confirm_skillpilot_completion_contract` and
+   `choose_skillpilot_completion_route`: sixteen tools on production;
 5. copy the reviewed listing and use-case values from
    `ai/claude/connector-v1/directory-listing.json`;
 6. upload sanitized screenshots that show both MCP Apps in their real
@@ -413,7 +418,7 @@ the Product Owner.
 
 The package at `ai/claude/plugin/skillpilot-coach-v1/` bundles the reusable SkillPilot coaching
 Skill with one declaration for the same remote connector; the connector remains
-the sole owner of all fourteen tools and both MCP Apps UIs. The plugin is
+the sole owner of all tools and both MCP Apps UIs. The plugin is
 published as SkillPilot Coach (`skillpilot-coach`) from version 1.2.0 on and was
 SkillPilot Coach v1 (`skillpilot-coach-v1`) up to 1.1.16; the folder keeps its
 path. It contains no hooks or subagents. It does not claim Claude Desktop Chat or Cowork
@@ -435,9 +440,13 @@ update verification. While its activation state is
 `prepared_not_published`, the current direct-install guide remains the
 first-party route.
 
-The Connectors Directory submission in Section 9 remains a separate
-connector-only listing. It neither
+The Connectors Directory submission in Section 9 lists the connector alone.
+It neither
 contains the coaching Skill nor gates personal-marketplace publication. The
+connector without the plugin is no offering of SkillPilot (Product Owner,
+7 December 2026); the listing exists because Anthropic asks for every remote
+MCP server to be submitted as a connector, and its description and
+prerequisites name the plugin as the way to use SkillPilot. The
 plugin listing is a second submission through the same developer portal
 (**Plugin bundle**) and a separate external action. Anthropic recommends
 submitting the server as an MCP connector first, then the plugin bundle that
@@ -515,7 +524,7 @@ Before submitting the plugin:
    with the current Claude CLI;
 3. run `node --test scripts/claude_marketplace_release.test.mjs` and
    `node scripts/claude_marketplace_release.mjs check`;
-4. test direct upload/install, OAuth, first-party start, all fourteen tools and both MCP
+4. test direct upload/install, OAuth, first-party start, all tools and both MCP
    Apps in paid Claude Web chat;
 5. verify that Claude quotes the backend-formulated `learningPlanToday.text`
    verbatim, matching the SkillPilot cockpit, for both the day and the week

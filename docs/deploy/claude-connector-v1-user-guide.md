@@ -32,7 +32,7 @@ file nor its password.
 
 The plugin provides the reusable SkillPilot coaching Skill and declares the same
 remote connector in paid Claude Web chat. The remote
-connector supplies all fourteen SkillPilot tools and both interactive UIs for
+connector supplies all SkillPilot tools and both interactive UIs for
 learning-goal images and flashcard practice. SkillPilot Coach contains no
 hooks or subagents and makes no claim of Desktop Chat or Cowork plugin support.
 Additional surfaces require separate acceptance evidence and a later reviewed
@@ -51,9 +51,11 @@ example “switch to Physics.” Every valid subject plan still applies; the
 connector changes only the current learning subject and continues the
 backend-selected due goal there.
 
-The Connectors Directory remains a separate connector-only listing. It is not
-a prerequisite for plugin submission
-and does not add the coaching Skill. The plugin and Directory entry may coexist
+SkillPilot is used with the plugin, which holds the coaching Skill and the
+connector. The entry in the Connectors Directory lists the connector alone,
+because Anthropic asks for every remote MCP server to be listed there; it does
+not add the coaching Skill, and the connector without the plugin is no offering
+of SkillPilot. The plugin and Directory entry may coexist
 when both reference `https://mcp-claude.skillpilot.com/mcp`; Claude exposes
 one SkillPilot tool set for that shared server. Do not add a separate manual
 custom connector with the same URL when either route already supplies it.

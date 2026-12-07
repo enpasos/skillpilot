@@ -97,6 +97,134 @@
       "approvedBy": null,
       "approvedAt": null,
       "note": "Requests: GET, and an unauthenticated POST of an MCP initialize body to /mcp, refused before any handler; no credentials, no OAuth flow, no learner session. mcp-claude.skillpilot.com presents a Let's Encrypt ECDSA P-256 certificate for exactly that host (valid 2026-12-04 to 2027-03-04). The protected-resource metadata names the resource https://mcp-claude.skillpilot.com/mcp and the user guide; the authorization-server metadata advertises PKCE S256 only and CIMD. /mcp without a token answers 401 with WWW-Authenticate Bearer resource_metadata, also with the allowed Origin https://claude.ai; an untrusted Origin answers 403. The earlier host still presents its own valid certificate, and each of its routes checked answers 404. Side observation without failure: on routes the backend answers, Strict-Transport-Security, X-Frame-Options and X-Content-Type-Options arrive twice (backend and nginx), and /privacy carries two Content-Security-Policy headers. The items of section 5 that need a connection or a learner session (transport-only OAuth, the web start and its handoff URL, refusal of expired, altered and foreign sessions, nondisclosure of the permanent ID) are not part of this record; they rest on the backend tests in the green CI of the production commit and on the coach web run (Product Owner, 5 December 2026). This record succeeds the historical operator-prod-edge-2026-08-21 for the current candidate. It replaces the record of 5 December 2026 for fd588ad428f0."
+    },
+    {
+      "id": "privacy-and-legal-approval-2026-12-07",
+      "status": "approved",
+      "observedAt": "2026-12-07",
+      "scope": "Product Owner's approval of the connector privacy page and of the legal notice of skillpilot.com, as production served them",
+      "gateIds": [
+        "privacy-and-legal-approval"
+      ],
+      "candidateContractSha256": null,
+      "candidateRevision": "a6975742e26432c666c8a66be972c8df82e657e9",
+      "externalEvidenceId": "local-report:tmp/claude-1.2.2/connector-evidence/privacy-and-legal-approval.log (kept outside the repository; 2026-12-07, production a6975742e264: https://mcp-claude.skillpilot.com/privacy served with SHA-256 2c5ffc4fe04a, equal to its source at the production commit, dated 5 December 2026, German and English; the legal notice at https://skillpilot.com/imprint and /legal; the Product Owner read both and approved them in the session)",
+      "sha256": "39d11c9cbe3e56585c06b5a7149fc2cbebb344ca97eb44780e25939e99a40899",
+      "approvedBy": "product-owner",
+      "approvedAt": "2026-12-07",
+      "note": "The approval is the Product Owner's word in the session of 7 December 2026 and names no change. It covers the page with this digest; a changed privacy page needs his word again. It is not a legal opinion of a third party."
+    },
+    {
+      "id": "support-owner-round-trip-2026-12-07",
+      "status": "approved",
+      "observedAt": "2026-12-07",
+      "scope": "Named support, operations and security owner, a round trip through the support mailbox and the accepted best-effort statement",
+      "gateIds": [
+        "support-and-security-owner"
+      ],
+      "candidateContractSha256": null,
+      "candidateRevision": "a6975742e26432c666c8a66be972c8df82e657e9",
+      "externalEvidenceId": "local-report:tmp/claude-1.2.2/connector-evidence/support-round-trip.log (kept outside the repository; 2026-12-07: a test mail from an outside address to support@skillpilot.com was answered from the support mailbox, reply dated 7 Dec 2026 15:13:31 +0100 and forwarded into the session; the Product Owner, owner since 5 December 2026, gave his word that support is best effort without a promised response time)",
+      "sha256": "aebb924839d3463c698392902b7d52d889f1835685fe8a2f6a1e9a5b91b2ebaa",
+      "approvedBy": "product-owner",
+      "approvedAt": "2026-12-07",
+      "note": "The record rests on the forwarded reply and the Product Owner's statement, not on mail server logs; the mail and the outside address are not stored. The alert drill, the rehearsal of SP-CLAUDE-V1-IR-001 and the containment rehearsal stay recommended and are not part of this record."
+    },
+    {
+      "id": "listing-identity-approval-2026-12-07",
+      "status": "approved",
+      "observedAt": "2026-12-07",
+      "scope": "Product Owner's approval of the directory name, the permanent slug, the category and the tagline of the listing",
+      "gateIds": [
+        "listing-and-permanent-slug-approval"
+      ],
+      "candidateContractSha256": null,
+      "candidateRevision": "a6975742e26432c666c8a66be972c8df82e657e9",
+      "externalEvidenceId": "local-report:tmp/claude-1.2.2/connector-evidence/listing-approval.log (kept outside the repository; 2026-12-07: the Product Owner approved in the session the name SkillPilot, the permanent slug skillpilot, the category Education and the tagline \"Personal learning paths and progress with Claude\" of ai/claude/connector-v1/directory-listing.json at a6975742e264, SHA-256 of the file named in the log)",
+      "sha256": "6640e035a08370d71ad338f919da5da8b788ef356f1c000a62c08ead4f4e1036",
+      "approvedBy": "product-owner",
+      "approvedAt": "2026-12-07",
+      "note": "The long description, the use cases and the screenshots were not put to him with this record. The use cases are approved by listing-use-cases-approval-2026-12-07, the long description and the prerequisites by listing-description-approval-2026-12-07; the screenshots belong to the gate mcp-app-carousel."
+    },
+    {
+      "id": "developer-portal-access-2026-12-07",
+      "status": "recorded",
+      "observedAt": "2026-12-07",
+      "scope": "The developer portal offers a new submission to the account that shall submit",
+      "gateIds": [
+        "developer-portal-submitter-access"
+      ],
+      "candidateContractSha256": null,
+      "candidateRevision": "a6975742e26432c666c8a66be972c8df82e657e9",
+      "externalEvidenceId": "local-report:tmp/claude-1.2.2/connector-evidence/developer-portal-access.log (kept outside the repository; 2026-12-07: the Product Owner opened https://claude.ai/directory/manage and showed the page in the session: \"Submissions\", \"Nothing submitted yet\", with the button \"Submit new\"; he named the plan of the account, Pro, which submits from the own account without a role; the screenshot is not stored; nothing was submitted)",
+      "sha256": "f8fd27730a0db52f0a9475a04c081df85b338c9ea8e9ea5796cbdb2217763ddb",
+      "approvedBy": null,
+      "approvedAt": null,
+      "note": "Recorded, not approved. The plan is the Product Owner's statement, not a trace. Product Owner decision of 5 December 2026: the submission is made with his own paid Claude account."
+    },
+    {
+      "id": "listing-use-cases-approval-2026-12-07",
+      "status": "approved",
+      "observedAt": "2026-12-07",
+      "scope": "Product Owner's approval of the three use cases of the listing with their example prompts",
+      "gateIds": [
+        "listing-and-permanent-slug-approval"
+      ],
+      "candidateContractSha256": null,
+      "candidateRevision": "a1c9c3b602ef094f0f69384d529c6cdd920fa672",
+      "externalEvidenceId": "local-report:tmp/claude-1.2.2/connector-evidence/use-cases-approval.log (kept outside the repository; 2026-12-07: the Product Owner named the three typical use cases, the agent put the exact wording of useCases in ai/claude/connector-v1/directory-listing.json to him and he approved it in the session; SHA-256 of the useCases array 3af55abe44dd, method named in the log)",
+      "sha256": "8886170ce73245fa38944c44ad9cd91553a9a27233878ea019950d731224f7a4",
+      "approvedBy": "product-owner",
+      "approvedAt": "2026-12-07",
+      "note": "The use cases are start a learning session, complete a learning goal and choose the next learning goal; each example prompt is what a learner says, and the first holds a placeholder instead of a session value. A changed use case needs his word again. The long description and the prerequisites are approved by listing-description-approval-2026-12-07."
+    },
+    {
+      "id": "carousel-paired-prompts-approval-2026-12-07",
+      "status": "approved",
+      "observedAt": "2026-12-07",
+      "scope": "Product Owner's approval of the paired prompts of carousel images 1 and 2 in a learner's words",
+      "gateIds": [
+        "mcp-app-carousel"
+      ],
+      "candidateContractSha256": null,
+      "candidateRevision": "a1c9c3b602ef094f0f69384d529c6cdd920fa672",
+      "externalEvidenceId": "local-report:tmp/claude-1.2.2/connector-evidence/carousel-paired-prompts-approval.log (kept outside the repository; 2026-12-07: the Product Owner approved in the session the prompts \"Zeig mir das Bild zu meinem aktuellen Lernziel.\" and \"Ich möchte meine Karteikarten üben.\"; the capture was repeated at a1c9c3b602ef and gave three byte-identical images)",
+      "sha256": "699bf23be93ddccffc485176c9cfdbc638019a3a103c3508fbb7dfb4ccf3c299",
+      "approvedBy": "product-owner",
+      "approvedAt": "2026-12-07",
+      "note": "The earlier prompts of images 1 and 2 were instructions for the coach. The prompt of image 3 is unchanged and was put to him with the images (carousel-images-approval-2026-12-07)."
+    },
+    {
+      "id": "listing-description-approval-2026-12-07",
+      "status": "approved",
+      "observedAt": "2026-12-07",
+      "scope": "Product Owner's approval of the long description and the prerequisites of the listing, which name the SkillPilot Coach plugin as the way to use SkillPilot",
+      "gateIds": [
+        "listing-and-permanent-slug-approval"
+      ],
+      "candidateContractSha256": null,
+      "candidateRevision": "8218e523a8898e99a2ef05e0633f29dee74b5211",
+      "externalEvidenceId": "local-report:tmp/claude-1.2.2/connector-evidence/listing-description-approval.log (kept outside the repository; 2026-12-07: the agent put the new sentence of the description and the five prerequisites of ai/claude/connector-v1/directory-listing.json at 8218e523a889 to the Product Owner word for word and he approved them in the session; SHA-256 of the description dd3e496a3ba9, of the prerequisites 3521ac0ff170)",
+      "sha256": "1fb30d3461dd4c5f409c8ff24a31016cacb99d711dea6adc81645185c1d05b1e",
+      "approvedBy": "product-owner",
+      "approvedAt": "2026-12-07",
+      "note": "The rest of the description is the text the file held before; only the sentence on the way in changed. A changed description or prerequisite needs his word again. With this record every text of the listing is approved."
+    },
+    {
+      "id": "carousel-images-approval-2026-12-07",
+      "status": "approved",
+      "observedAt": "2026-12-07",
+      "scope": "Product Owner's approval of the three carousel images with their paired prompts",
+      "gateIds": [
+        "mcp-app-carousel"
+      ],
+      "candidateContractSha256": null,
+      "candidateRevision": "8218e523a8898e99a2ef05e0633f29dee74b5211",
+      "externalEvidenceId": "local-report:tmp/claude-1.2.2/connector-evidence/carousel-images-approval.log (kept outside the repository; 2026-12-07: the Product Owner approved in the session the three images of ai/claude/connector-v1/assets/carousel at 8218e523a889, SHA-256 cf338169d460, 1605a61ced2c and 171319f54907, captured at a1c9c3b602ef from invented data)",
+      "sha256": "f9e3b305532c4679956d8dd16327cd22c210813a0d773167c9dd493e0b6219e1",
+      "approvedBy": "product-owner",
+      "approvedAt": "2026-12-07",
+      "note": "This is the Product Owner's approval. The gate names Product, QA and Legal; whether his word stands for all three was not asked before the record was written, so mcp-app-carousel-final-candidate and the approvals of the carousel manifest stay as they are and the gate stays pending. A changed image needs his word again."
     }
   ]
 }

@@ -42,15 +42,20 @@ Directory claim until that client has its own recorded acceptance run.
 - The public SkillPilot plugin is the preferred complete installation for
   eligible paid Claude Web chat users. It bundles the coaching Skill with a
   declaration for this same remote connector; the connector continues to own
-  the fourteen SkillPilot tools and both MCP Apps UIs. This v1 plugin makes no
+  the SkillPilot tools and both MCP Apps UIs. This v1 plugin makes no
   claim of Claude Desktop Chat or Cowork support.
-- The Connectors Directory entry is a separate connector-only listing. It
-  provides the same fourteen tools and two UIs after OAuth, but not the
-  coaching Skill. Both listings are submitted through Anthropic's developer
-  portal at `https://claude.ai/directory/manage` from any paid Claude plan
-  (read on 27 November 2026). Directory publication is not a technical
-  prerequisite for the plugin; Anthropic recommends submitting the connector
-  first, then the plugin bundle, and pairing both listings.
+- The Connectors Directory entry lists the connector alone. It provides the
+  same tools and two UIs after OAuth, but not the coaching Skill. The
+  connector without the plugin is no offering of SkillPilot, although it works
+  technically (Product Owner, 7 December 2026): the listing exists because
+  Anthropic asks for it ("If you have a remote MCP server, always submit it as
+  an MCP connector, even when a plugin you're submitting already references
+  it", read on 7 December 2026), and its description and prerequisites name
+  the plugin as the way to use SkillPilot. Both listings are submitted through
+  Anthropic's developer portal at `https://claude.ai/directory/manage` from
+  any paid Claude plan, the connector first, then the plugin bundle, and the
+  two are paired. Directory publication is not a technical prerequisite for
+  the plugin.
 - The plugin and published Directory entry may coexist when both reference
   `https://mcp-claude.skillpilot.com/mcp`; Claude exposes one SkillPilot tool
   set for that shared server. Do not add a separate manual custom SkillPilot
@@ -66,9 +71,12 @@ Directory claim until that client has its own recorded acceptance run.
   visualization and private normal flashcard practice; no `ui/open-link`
 - Previously advertised hash URIs remain passively readable with their exact
   bytes after a compatible UI update; tools bind only the two current URIs
-- Tool surface: exactly fourteen purpose-built learning tools, including
+- Tool surface: exactly fourteen purpose-built base learning tools, including
   backend-authorized automatic learning-plan resume, explicit switching among
-  current valid subject plans and one app-only card-review tool
+  current valid subject plans and one app-only card-review tool. While the
+  backend completion workflow is available, as on production, the connector
+  also publishes `confirm_skillpilot_completion_contract` and
+  `choose_skillpilot_completion_route`: sixteen tools in all
 
 The version-neutral `skillpilot` slug is a candidate until the Product Owner
 confirms it in the portal. Anthropic makes the slug permanent on publication.

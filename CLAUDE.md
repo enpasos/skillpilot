@@ -1037,7 +1037,20 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   for test access by email only when a listing goes to Verified review);
   learner control means that a learning session comes into being only through
   the learner's own "Lernen starten" and ends after 24 hours at the latest,
-  with no function that ends it earlier (`AGENTS.md` §0.1).
+  with no function that ends it earlier. The same day he approved the
+  connector privacy page and the legal notice, the support round trip with
+  the best-effort statement, the directory name, slug, category and tagline,
+  the three use cases, the description and prerequisites of the connector
+  listing, the listing content of the plugin and the three carousel images
+  with their prompts in a learner's words (the carousel gate waits for his
+  word on the roles Product, QA and Legal); production publishes
+  sixteen tools, the fourteen base tools and the two completion tools. The
+  offering for Claude is the plugin, skill and connector together: the
+  connector without the skill is no offering of SkillPilot, its Directory
+  listing exists because Anthropic asks for it and names the plugin as the
+  way to use SkillPilot. A use case or example prompt of a listing is what a
+  learner does or says, never an instruction for the coach (`AGENTS.md`
+  §0.1).
 - **Server steps (7 December 2026)**: a step for the server is a set of
   commands that refuse a wrong input themselves: full paths, a SHA-256 check
   chained before `install`, an `nginx -T` check of the host chained before the

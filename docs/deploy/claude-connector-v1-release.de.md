@@ -327,7 +327,7 @@ die separaten Freigaben durch Product, QA und Legal protokollieren; ein erfolgre
 ersetzt diese Freigaben nicht.
 
 Folgen Sie dem Testplan im Repository unter
-`ai/claude/connector-v1/reviewer-test-plan.md`. Testen Sie sämtliche vierzehn Tools und
+`ai/claude/connector-v1/reviewer-test-plan.md`. Testen Sie sämtliche vierzehn Basis-Tools und
 beide inhaltsadressierten MCP-Apps-Ressourcen in einer
 frischen Claude.ai-Connector-Sitzung, die ausschließlich über
 `https://skillpilot.com/` gestartet wurde. Bestätigen Sie, dass jedes Tool – einschließlich des
@@ -341,7 +341,9 @@ solange dafür kein eigener Abnahmenachweis vorliegt.
 Seit dem 5. Dezember 2026 ist dieser manuelle Plan keine Bedingung eines Release-Gates mehr
 (Abschnitt 10): Der automatisierte Coach-Test über die Weboberfläche benutzt die Tools und beide
 MCP Apps, und die Sicherheitsregeln stützen sich auf Backend-Tests und die Beobachtungen auf der
-Produktion. Der Plan bleibt für eine Verified-Prüfung durch Anthropic erhalten.
+Produktion. Der Plan bleibt für eine Verified-Prüfung durch Anthropic erhalten. Er enthält keine
+Fälle für die beiden Abschluss-Tools, die die Produktion neben den vierzehn Basis-Tools
+veröffentlicht; der automatisierte Coach-Test über die Weboberfläche ruft beide auf.
 
 ## 8. Rollback-Übung
 
@@ -391,8 +393,11 @@ Erst nachdem `node scripts/check_claude_connector_v1_release.mjs
    **Submit new** und dann **MCP connector** und halten Sie die für die Einreichung
    verantwortliche Person fest;
 3. verbinden Sie den finalen öffentlichen Streamable-HTTP-Server;
-4. vergleichen Sie den Live-Toolkatalog mit den vierzehn Tools des Listings und bestätigen Sie,
-   dass das Portal kein Tool wegen fehlendem Titel oder fehlender Annotation markiert;
+4. vergleichen Sie den Live-Toolkatalog mit dem Dossier und bestätigen Sie, dass das Portal
+   kein Tool wegen fehlendem Titel oder fehlender Annotation markiert. Der Katalog enthält die
+   vierzehn Basis-Tools und, solange der Abschluss-Workflow des Backends verfügbar ist,
+   `confirm_skillpilot_completion_contract` und `choose_skillpilot_completion_route`: in der
+   Produktion sechzehn Tools;
 5. übernehmen Sie die geprüften Listing- und Use-Case-Werte aus
    `ai/claude/connector-v1/directory-listing.json`;
 6. laden Sie bereinigte Screenshots hoch, die beide MCP Apps in ihren echten
@@ -416,7 +421,7 @@ vom Product Owner geprüft und protokolliert wurde.
 
 Das Paket unter `ai/claude/plugin/skillpilot-coach-v1/` bündelt den wiederverwendbaren SkillPilot-Coaching-Skill
 mit einer Deklaration für denselben Remote-Connector; der Connector bleibt
-alleiniger Eigentümer aller vierzehn Tools und beider MCP-Apps-UIs. Das Plugin wird ab
+alleiniger Eigentümer aller Tools und beider MCP-Apps-UIs. Das Plugin wird ab
 Version 1.2.0 als SkillPilot Coach (`skillpilot-coach`) veröffentlicht und hieß bis 1.1.16
 SkillPilot Coach v1 (`skillpilot-coach-v1`); der Ordner behält seinen Pfad. Es
 enthält weder Hooks noch Subagents. Es erhebt keinen Anspruch auf Unterstützung von Claude Desktop Chat oder Cowork.
@@ -438,9 +443,13 @@ Update-Verifikationen. Solange ihr Aktivierungszustand
 `prepared_not_published` lautet, bleibt die aktuelle Direktinstallations-Anleitung der
 Erstpartei-Weg.
 
-Die Einreichung im Connectors Directory in Abschnitt 9 bleibt ein eigener,
-reiner Connector-Eintrag. Sie enthält weder
+Die Einreichung im Connectors Directory in Abschnitt 9 führt den Konnektor
+allein. Sie enthält weder
 den Coaching-Skill noch blockiert sie die Veröffentlichung im persönlichen Marketplace.
+Der Konnektor ohne das Plugin ist kein Angebot von SkillPilot (Product Owner,
+7. Dezember 2026); den Eintrag gibt es, weil Anthropic jeden entfernten MCP-Server
+auch als Konnektor eingereicht haben möchte, und seine Beschreibung und seine
+Voraussetzungen nennen das Plugin als den Weg, SkillPilot zu nutzen.
 Der Plugin-Eintrag ist eine zweite Einreichung über dasselbe Entwicklerportal
 (**Plugin bundle**) und ein separater externer Vorgang. Anthropic empfiehlt, zuerst den Server
 als MCP-Konnektor einzureichen, danach das Plugin-Bundle mit derselben URL, und beide Einträge
@@ -510,7 +519,7 @@ Vor dem Einreichen des Plugins:
    mit der aktuellen Claude-CLI ausführen;
 3. `node --test scripts/claude_marketplace_release.test.mjs` und
    `node scripts/claude_marketplace_release.mjs check` ausführen;
-4. direkten Upload bzw. direkte Installation, OAuth, Erstpartei-Start, sämtliche vierzehn Tools und beide MCP
+4. direkten Upload bzw. direkte Installation, OAuth, Erstpartei-Start, sämtliche Tools und beide MCP
    Apps im kostenpflichtigen Claude-Web-Chat testen;
 5. prüfen, dass Claude das vom Backend formulierte Feld `learningPlanToday.text`
    sowohl auf Tages- als auch auf Wochenbasis wortgetreu und übereinstimmend mit dem SkillPilot-Cockpit wiedergibt,

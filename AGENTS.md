@@ -2127,7 +2127,59 @@ was submitted, deployed or published.
   comes into being only through the learner's own "Lernen starten" on
   skillpilot.com and ends after 24 hours at the latest. No function ends it
   earlier, and none is planned. The gate `first-party-24h-learning-session`
-  and its record are read with this meaning.
+  and its record are read with this meaning. (3) He read the connector
+  privacy page (SHA-256 `2c5ffc4fe04a…`, dated 5 December 2026, German and
+  English) and the legal notice of skillpilot.com and approved both:
+  `privacy-and-legal-approval` passes; a changed privacy page needs his word
+  again. (4) A round trip through `support@skillpilot.com` worked and he gave
+  his word for best-effort support: `support-and-security-owner` passes, and
+  with (3) the plugin gate `privacy-legal-support-approval`. (5) He approved
+  the directory name "SkillPilot", the permanent slug `skillpilot`
+  (`slugApproved: true`), the category "Education" and the tagline; the long
+  description and the screenshots still wait for his word, so
+  `listing-and-permanent-slug-approval` stays pending. (6) Recorded and not
+  approved: the developer portal offers "Submit new" to his account (the plan
+  is still to be named), the plugin of the coach web run is installed from
+  the personal Marketplace, and the review of the public Marketplace
+  repository found no credentials, sessions, learner data or protected
+  answers. (7) Production publishes sixteen tools: the fourteen base tools
+  and, while the completion workflow is available, the two completion tools.
+  Runbooks, README, test plan and user guides say so; gate and record IDs
+  keep "fourteen" in their names. After these entries the connector dossier
+  has 13 of 16 required gates open and the plugin dossier 12 of 14. (8) The
+  offering for Claude is the plugin SkillPilot Coach, the coaching skill and
+  the connector together. The skill without the connector is not intended,
+  and the connector without the skill is no offering of SkillPilot, although
+  it works technically. The start prompt therefore keeps naming the skill.
+  The connector is still submitted to the Connectors Directory, first and
+  paired with the plugin, because Anthropic asks for it ("If you have a remote
+  MCP server, always submit it as an MCP connector, even when a plugin you're
+  submitting already references it", read on 7 December 2026) and no field
+  hides a listed connector; the listing's description and prerequisites name
+  the plugin as the way to use SkillPilot, and that wording waits for his
+  word. (9) A use case of the listing is something a learner does, and its
+  example prompt is what a learner says, never an instruction for the coach.
+  He named the three use cases (start a learning session with the start
+  prompt and a placeholder for the session value; complete a learning goal
+  with the learner's last piece of evidence; choose the next learning goal,
+  with AutoPilot off, among the goals the coach named) and approved their
+  wording. The same holds for the paired prompts of the carousel: he approved
+  "Zeig mir das Bild zu meinem aktuellen Lernziel." and "Ich möchte meine
+  Karteikarten üben."; the capture with them gave three byte-identical
+  images. (10) Later the same day he approved the listing content of the
+  plugin, which Anthropic reads from `plugin.json` and the README (name,
+  short description, publisher, privacy URL, licence, icon, README, adults
+  on paid Claude web chat, source repository and folder): the plugin gate
+  `anthropic-plugin-submission-metadata` passes. He approved the long
+  description and the prerequisites of the connector listing, which name the
+  plugin: `listing-and-permanent-slug-approval` passes. He approved the three
+  carousel images; `mcp-app-carousel` stays pending until he says whether his
+  word stands for the roles Product, QA and Legal that gate names. Recorded
+  and not approved: the account has the Pro plan, which submits from the own
+  account without a role, a GitHub account connected on claude.ai may push to
+  the public plugin repository, and the account's plugin page displays
+  v1.2.2. After these entries the connector dossier has 12 of 16 required
+  gates open and the plugin dossier 11 of 14.
 
 On **24 September 2026**, the Product Owner explicitly authorized trying the
 documented ChatGPT archive upload and adapting the server to native desktop
