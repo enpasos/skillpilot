@@ -6,7 +6,12 @@ import static org.mockito.Mockito.when;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1Contract;
+import com.skillpilot.backend.connectors.claude.v1.ClaudeV1TestFixtures;
 import com.skillpilot.backend.connectors.claude.v1.ClaudeV1TestProperties;
+import com.skillpilot.backend.connectors.claude.v1.session.ClaudeV1LearningSession;
+import com.skillpilot.backend.connectors.claude.v1.session.ClaudeV1LearningSessionRepository;
+import com.skillpilot.backend.connectors.claude.v1.session.ClaudeV1SessionTokenCodec;
+import com.skillpilot.backend.repository.LearnerRepository;
 import java.net.URI;
 import java.net.URLDecoder;
 import java.net.URLEncoder;
@@ -60,6 +65,9 @@ class ClaudeV1PublicRefreshFamilyIntegrationTest {
     @Autowired @Qualifier("claudeV1OpaqueTokenIntrospector") OpaqueTokenIntrospector introspector;
     @Autowired @Qualifier("claudeV1AuthorizationService") org.springframework.security.oauth2.server.authorization.OAuth2AuthorizationService authorizations;
     @Autowired org.springframework.jdbc.core.JdbcOperations jdbc;
+    @Autowired LearnerRepository learners;
+    @Autowired ClaudeV1LearningSessionRepository sessions;
+    @Autowired ClaudeV1SessionTokenCodec sessionTokens;
 
     @BeforeEach void metadataFixture() {
         when(cimd.isVerifiedClientId(CLIENT)).thenReturn(true);
@@ -185,6 +193,30 @@ class ClaudeV1PublicRefreshFamilyIntegrationTest {
                 java.sql.Timestamp.from(java.time.Instant.now().minusSeconds(60)), authorization.getId());
         assertInvalidGrant(post(ClaudeV1Contract.INTERNAL_TOKEN_PATH, Map.of("grant_type", "authorization_code", "client_id", CLIENT,
                 "code", code, "code_verifier", VERIFIER, "redirect_uri", CALLBACK, "resource", RESOURCE)));
+    }
+
+    /**
+     * OAuth only authorizes the connection: a refresh-token grant renews the app tokens and leaves
+     * every 24-hour learning session exactly as "Lernen starten" created it (AGENTS.md, privacy:
+     * never extended by OAuth refresh). The revocation case is in ClaudeV1OAuthFlowIntegrationTest.
+     */
+    @Test void refreshTokenGrantNeverExtendsOrRestartsALearningSession() throws Exception {
+        ClaudeV1TestFixtures.BoundLearner learner = ClaudeV1TestFixtures.createBoundLearner(learners, sessions, 4L);
+        String sessionHash = sessionTokens.hash(learner.connectionId());
+        ClaudeV1LearningSession before = sessions.findByTokenHash(sessionHash).orElseThrow();
+
+        JsonNode issued = connect();
+        HttpResponse<String> rotated = refresh(issued.path("refresh_token").asText(), CLIENT);
+        assertEquals(200, rotated.statusCode(), rotated.body());
+        JsonNode renewed = JSON.readTree(rotated.body());
+        assertNotEquals(issued.path("access_token").asText(), renewed.path("access_token").asText());
+        HttpResponse<String> rotatedAgain = refresh(renewed.path("refresh_token").asText(), CLIENT);
+        assertEquals(200, rotatedAgain.statusCode(), rotatedAgain.body());
+
+        ClaudeV1LearningSession after = sessions.findByTokenHash(sessionHash).orElseThrow();
+        assertEquals(before.startedAt(), after.startedAt());
+        assertEquals(before.expiresAt(), after.expiresAt());
+        assertEquals(before, after);
     }
 
     private JsonNode connect() throws Exception {
