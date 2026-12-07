@@ -6,7 +6,7 @@ import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 import {
   BackendClient, assertCleanAncestors, buildPluginCopy, checkedSources, childEnvironment, compareVersions, createEventCollector,
-  parseRunArguments, planDate, readCandidate, renderTranscript, sanitizeReport, toolInputDifferences, toolInputsOf, validateConfig,
+  learnerSay, parseRunArguments, planDate, readCandidate, renderTranscript, sanitizeReport, toolInputDifferences, toolInputsOf, validateConfig,
 } from './claude_plugin_e2e.mjs'
 import {
   APP_ONLY_TOOLS, CARD_PRACTICE, WEB_HOST, cardCounts, cardPracticeOpening, evaluateScenario, preconditionProblem, ratingsStoredBetween, storedCardRatings, summarizeRun, toolCoverage, toolSucceeded, unknownSuiteTools, untilReached, validateSuite,
@@ -688,4 +688,21 @@ test('the test program rates the opened cards in the place of the component', as
   const ids = reviews.map(({ arguments: { clientRequestId } }) => clientRequestId)
   assert.ok(ids.every(id => UUID.test(id)) && new Set(ids).size === ids.length, 'Every review has a fresh clientRequestId')
   for (answer of ['text', 'error']) await assert.rejects(client.componentCardPractice('token', { opened, rating: 'known', maxCards: 1 }), /The component data of start_skillpilot_memory_practice is missing/u)
+})
+
+// Run 2026-12-06T09-39-03.801Z: the login of the CLI had expired, and its error text went to the
+// coach as the learner's message.
+test('an error of the CLI is never a message of the simulated learner', async () => {
+  const workspace = mkdtempSync(join(tmpdir(), 'learner-say-'))
+  try {
+    const fakeCli = (name, result) => {
+      const path = join(workspace, name)
+      writeFileSync(path, `#!/usr/bin/env node\nprocess.stdin.resume()\nprocess.stdin.on('end', () => process.stdout.write(${JSON.stringify(JSON.stringify(result))}))\n`, { mode: 0o755 })
+      return { path }
+    }
+    const say = cli => learnerSay({ cli, model: 'any', persona: 'persona', transcript: 'transcript', workspace, timeoutMs: 10_000 })
+    await assert.rejects(say(fakeCli('expired', { type: 'result', subtype: 'success', is_error: true, result: 'Failed to authenticate: this login reached its time limit' })),
+      /Simulated learner failed: Claude Code answered with an error instead of a learner message: Failed to authenticate/u)
+    assert.deepEqual(await say(fakeCli('ok', { type: 'result', subtype: 'success', is_error: false, result: ' Hallo ', total_cost_usd: 0.01 })), { text: 'Hallo', costUsd: 0.01 })
+  } finally { rmSync(workspace, { recursive: true, force: true }) }
 })

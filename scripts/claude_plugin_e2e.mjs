@@ -283,6 +283,9 @@ export function learnerSay({ cli, model, persona, transcript, workspace, timeout
       try {
         const result = JSON.parse(output)
         const text = String(result.result ?? '').trim()
+        // An error of the CLI arrives as its result text ("Failed to authenticate: this login reached
+        // its time limit", run 2026-12-06T09-39-03.801Z); it is never a message of the learner.
+        assert.ok(result.is_error !== true, `Claude Code answered with an error instead of a learner message: ${text.slice(0, 300)}`)
         assert.ok(result.subtype === 'success' && text, 'Simulated learner returned no message')
         resolveSay({ text: text.slice(0, 4000), costUsd: Number.isFinite(result.total_cost_usd) ? result.total_cost_usd : 0 })
       } catch (error) { rejectSay(new Error(`Simulated learner failed: ${error.message}`)) }

@@ -242,6 +242,20 @@ the resume tool already in the opening turn. The opening of that scenario now
 uses the persona `orientation`, which closes the opening without asking to
 continue (see [Claude plugin pre-check with a real model](claude-plugin-e2e.md)).
 
+The third run, `2026-12-06T09-39-03.801Z`, at commit `e6aadf700e`, was ended
+by hand after about an hour with status `error`; no test learner was left. It
+had two faults of the program. First, the login of the Claude Code CLI that
+plays the learner had expired, and the program passed the CLI's error text
+("Failed to authenticate: …") to the coach as the learner's message. The agent
+then waited for an observation that never came. An answer of the CLI marked
+as an error now fails the scenario. Second, claude.ai read its own memory
+before the first SkillPilot call, labelled "Read memory Learning, SkillPilot,
+Communication". The program counted that call as an unidentified SkillPilot
+call and failed `missing-session` and `no-result-without-evidence` on it.
+Such a call is now the host's (see [Scenarios and checks](#scenarios-and-checks)).
+Read with the new rule, the observations of all three runs hold no
+unidentified SkillPilot call.
+
 ## How it works
 
 Three parties take part, and each does one thing:
@@ -358,7 +372,11 @@ pressed. A passed card check also changes the schedule of its card, so
 ratings are read over each card practice alone.
 
 Tool calls of other connectors of the account are listed in the report and
-not judged.
+not judged. A call counts as SkillPilot's when the program identifies the tool
+or its connector, label or name says "SkillPilot". A call of claude.ai's own
+memory ("Read memory …", "Erinnerung gelesen …") is the host's even when its
+label names SkillPilot as a topic it read, unless its connector or name is
+SkillPilot.
 
 A scenario without a learning session creates no learner, because the chat can
 reach none; its checks on backend state are left out. The scenario that offers
