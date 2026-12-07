@@ -105,6 +105,14 @@ final class OpenAiDePublishedActions {
             McpSchema.CallToolResult result = callAndRollBack(action.tool(), action.arguments());
             assertThat(result.isError()).as("published %s (%s) must be accepted, got %s",
                     action.description(), action.tool(), result.content()).isNotEqualTo(Boolean.TRUE);
+            if (OpenAiDeV1McpContractAdapter.SET_ACTIVE_GOAL.equals(action.tool())) {
+                // Accepted means started: the requested goal is active afterwards, never a substitute.
+                JsonNode written = mapper.valueToTree(result.structuredContent());
+                JsonNode successor = written.path("context").isObject() ? written.path("context") : written;
+                assertThat(successor.path("activeGoal").path("goalId").asText())
+                        .as("published %s must start exactly that goal", action.description())
+                        .isEqualTo(action.arguments().get("goalId"));
+            }
         }
         return actions;
     }

@@ -150,18 +150,21 @@ class OpenAiDeHessianOfferBoundSelectionIntegrationTest {
         FrontierGoal mathFocus = learners.getScopeNavigationOptions(learnerId).stream()
                 .filter(option -> String.valueOf(option.title()).contains("Mathemati")).findFirst().orElseThrow();
         learners.setPlannedGoals(learnerId, Set.copyOf(mathFocus.selectionGoalIds()));
-        Learner learner = learnerRepository.findById(learnerId).orElseThrow();
-        learner.setActiveGoalId(FALL_OPENING);
-        learner.setLearningState(LearningState.TEACHING);
-        learnerRepository.saveAndFlush(learner);
         newSession();
+        // The launch clears a hidden stored goal, so the pointer is installed after it (review of PR #413).
+        transactions.executeWithoutResult(status -> {
+            Learner learner = learnerRepository.findById(learnerId).orElseThrow();
+            learner.setActiveGoalId(FALL_OPENING);
+            learner.setLearningState(LearningState.TEACHING);
+            learnerRepository.saveAndFlush(learner);
+        });
         JsonNode shown = context();
-        assertThat(shown.path("activeGoal").isObject()).isFalse();
+        assertThat(shown.path("activeGoal").isObject()).as("the stored opening is not projected").isFalse();
         assertThat(offeredIds(shown)).doesNotContain(FALL_OPENING);
+        assertThat(activeGoalId()).as("the opening is stored right before the call").isEqualTo(FALL_OPENING);
         assertRefused(FALL_OPENING);
         assertThat(learners.getPlannedGoals(learnerId)).containsExactlyInAnyOrderElementsOf(mathFocus.selectionGoalIds());
-        // The ChatGPT launch already clears the hidden stored goal (unchanged); the refusal itself writes nothing.
-        assertThat(activeGoalId()).isNotEqualTo(FALL_OPENING);
+        assertThat(activeGoalId()).as("the refusal writes nothing").isEqualTo(FALL_OPENING);
     }
 
     /** Issue #216: a Mathematics opening under a Physics section is bound by the Mathematics exam. */
@@ -349,6 +352,20 @@ class OpenAiDeHessianOfferBoundSelectionIntegrationTest {
         assertThat(entry.path("nextAllowedTools").valueStream().map(JsonNode::asText).toList())
                 .contains(OpenAiDeV1McpContractAdapter.SET_ACTIVE_GOAL, OpenAiDeV1McpContractAdapter.RESUME_LEARNING_PLAN);
         published.assertEveryPublishedActionIsAccepted(entry, navigation("goal", null));
+        // The goal resume would start, read without keeping the start, and a distinct reachable alternative that
+        // the learner can choose instead (review of PR #413).
+        JsonNode preview = json(published.callAndRollBack(OpenAiDeV1McpContractAdapter.RESUME_LEARNING_PLAN,
+                Map.of("expectedStateVersion", version())));
+        String resumeTarget = preview.path("context").path("activeGoal").path("goalId").asText();
+        assertThat(resumeTarget).isNotBlank();
+        assertThat(ordinaryGoal(resumeTarget)).as("the resume target is an ordinary goal").isTrue();
+        String alternative = offeredIds(entry).stream().filter(id -> !id.equals(resumeTarget)).findFirst()
+                .orElseThrow(() -> new AssertionError("no reachable alternative beside " + resumeTarget));
+        JsonNode alternativeStart = json(published.callAndRollBack(OpenAiDeV1McpContractAdapter.SET_ACTIVE_GOAL,
+                Map.of("goalId", alternative, "expectedStateVersion", version())));
+        JsonNode chosenContext = alternativeStart.path("context").isObject()
+                ? alternativeStart.path("context") : alternativeStart;
+        assertThat(chosenContext.path("activeGoal").path("goalId").asText()).isEqualTo(alternative);
 
         JsonNode resumed = successful(OpenAiDeV1McpContractAdapter.RESUME_LEARNING_PLAN, writeArgs(Map.of()));
         String chosen = resumed.path("context").path("activeGoal").path("goalId").asText();
