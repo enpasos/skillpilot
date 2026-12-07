@@ -3,6 +3,8 @@ package com.skillpilot.backend.openai.mcp.de.v1;
 import com.fasterxml.jackson.annotation.JsonInclude;
 import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.ObjectMapper;
+import com.skillpilot.backend.ai.CoachGoalOffer;
+import com.skillpilot.backend.ai.CoachGoalOffers;
 import com.skillpilot.backend.ai.CoachStateProjection;
 import com.skillpilot.backend.ai.CoachToolFacade;
 import com.skillpilot.backend.ai.ConversationLanguageGuidance;
@@ -66,7 +68,6 @@ import java.util.List;
 import java.util.Locale;
 import java.util.Map;
 import java.util.Objects;
-import java.util.Optional;
 import java.util.Set;
 import java.util.UUID;
 import java.util.function.Supplier;
@@ -210,6 +211,7 @@ public final class OpenAiDeV1McpContractAdapter {
     private final OpenAiDeV1McpSessionCoordinator sessionCoordinator;
     private final OpenAiDeCoachContextProjector contextProjector;
     private final CoachUnitProjection unitProjection;
+    private final CoachGoalOffers goalOffers;
     private final String sessionStartUrl;
     private final byte[] capabilitySecret;
     private final boolean dailyPlanToolsEnabled;
@@ -240,6 +242,7 @@ public final class OpenAiDeV1McpContractAdapter {
                 publicBaseUrl,
                 serverBuild);
         this.unitProjection = new CoachUnitProjection(coachTools, contextProjector::cockpitUrl);
+        this.goalOffers = new CoachGoalOffers(stateProjection, coachTools);
         this.sessionStartUrl = normalizePublicBaseUrl(publicBaseUrl);
         this.capabilitySecret = signingSecret.getBytes(StandardCharsets.UTF_8);
         this.dailyPlanToolsEnabled = dailyPlanToolsEnabled;
@@ -302,6 +305,7 @@ public final class OpenAiDeV1McpContractAdapter {
         this.sessionCoordinator = null;
         this.contextProjector = new OpenAiDeCoachContextProjector(stateProjection, publicBaseUrl);
         this.unitProjection = new CoachUnitProjection(coachTools, contextProjector::cockpitUrl);
+        this.goalOffers = new CoachGoalOffers(stateProjection, coachTools);
         this.sessionStartUrl = normalizePublicBaseUrl(publicBaseUrl);
         this.capabilitySecret =
                 "skillpilot-memory-practice-test-secret".getBytes(StandardCharsets.UTF_8);
@@ -1460,8 +1464,10 @@ public final class OpenAiDeV1McpContractAdapter {
         UnifiedLearnerStateResponse before = coachTools.getLearnerState(skillpilotId);
         requireWebFirstContextConfigured(before);
         OpenAiDeLearningPlanToday today = projectLearningPlanToday(skillpilotId, before, metadata);
-        if (CompletionRouteChoices.active(before.levelCompletion()) || activeGoal(before) != null || !today.resumeAvailable()
-                || manualPlanGoals(skillpilotId, before, metadata).isPresent()) {
+        // With AutoPilot off and a followed plan the learner chooses, and a plain request to continue chooses
+        // the plan's next goal: resume starts exactly that goal, as the selection of the first plan choice
+        // does (Product Owner, 1 December 2026; issue #230).
+        if (CompletionRouteChoices.active(before.levelCompletion()) || activeGoal(before) != null || !today.resumeAvailable()) {
             throw new ResponseStatusException(HttpStatus.CONFLICT,
                     "No learning-plan target can currently be resumed. Keep the current goal unchanged.");
         }
@@ -1487,16 +1493,44 @@ public final class OpenAiDeV1McpContractAdapter {
                 : coachTools.switchLearningPlanSubject(skillpilotId, communicationLocale(metadata), subject);
         if (transition != null && transition.changed() && transition.state() != null
                 && transition.activeGoalId() == null && activeGoal(transition.state()) == null) {
-            OpenAiDeCoachContext selected = projectContext(skillpilotId, transition.state(), metadata);
+            OfferedContext offered = projectOfferedContext(skillpilotId, transition.state(), metadata, 1);
+            OpenAiDeCoachContext selected = offered.context();
             if (selected != null && "setActiveGoal".equals(selected.requiredAction()) && !selected.options().isEmpty()) {
-                String instruction = localized(metadata,
-                        "Biete die Lernziele des gewählten Fachs an und warte auf die konkrete Wahl.",
-                        "Offer the learning goals for the chosen subject and wait for the exact choice.");
+                String instruction = subjectChoiceInstruction(metadata,
+                        offered.offer().learnerChoosesFromPlan() && proposalLeads(offered.offer().planChoices()));
                 return successResult(instruction, new LearningPlanResumeResult("switched", true, selected, instruction));
             }
             throw new ResponseStatusException(HttpStatus.CONFLICT, "No current goal choices for the chosen subject.");
         }
         return learningPlanTransitionResult(skillpilotId, transition, "switched", metadata);
+    }
+
+    /**
+     * A named subject becomes the focus and leaves the goal open (Product Owner, 1 December 2026): the learner
+     * chooses among the returned choices. Each choice names its subject in its description; when the plan's
+     * next goal leads, a plain request to continue chooses it.
+     */
+    private String subjectChoiceInstruction(OpenAiDeV1SessionMetadata metadata, boolean proposalLeads) {
+        String first = proposalLeads
+                ? localized(metadata,
+                        " Der erste Eintrag ist das nächste Ziel des Lernplans; eine bloße Bitte um Fortsetzung wie "
+                                + "„weiter“ wählt ihn. Eine bloße Bitte, mit dem gewählten Fach zu beginnen, wählt "
+                                + "dessen ersten aufgeführten Eintrag.",
+                        " The first entry is the learning plan's next goal; a plain request to continue, such as "
+                                + "\"weiter\", chooses it. A plain request to start the chosen subject chooses its "
+                                + "first listed entry.")
+                : localized(metadata,
+                        " Eine bloße Bitte, mit dem gewählten Fach zu beginnen, wählt dessen ersten aufgeführten Eintrag.",
+                        " A plain request to start the chosen subject chooses its first listed entry.");
+        return localized(metadata,
+                "Bestätige den Fachwechsel kurz. Es ist kein Lernziel aktiv: Biete die Lernziele aus options in "
+                        + "ihrer Reihenfolge an und warte auf die Wahl; die description jeder Wahl nennt ihr Fach. "
+                        + "Rufe dann set_skillpilot_active_goal mit genau der gewählten ID auf." + first
+                        + " Beginne Inhalt und Lernbild erst, wenn das Lernziel bestätigt ist.",
+                "Confirm the subject change briefly. No goal is active: present the goals in options in their "
+                        + "order and wait for the learner's choice; each choice's description names its subject. "
+                        + "Then call set_skillpilot_active_goal with exactly the chosen id." + first
+                        + " Begin content and image only after the goal is confirmed.");
     }
 
     private McpSchema.CallToolResult learningPlanTransitionResult(
@@ -2288,10 +2322,10 @@ public final class OpenAiDeV1McpContractAdapter {
                 }
             }
             case "goal" -> {
-                var manual = dailyPlanToolsEnabled ? manualPlanGoals(skillpilotId, rawState, metadata)
-                        : Optional.<List<CoachPlanGoal>>empty();
-                if (manual.isPresent()) {
-                    return manualGoalNavigation(manual.get(), choicePage == null ? 1 : choicePage, metadata);
+                // The same offer as the context's choices and the write's check (issue #230).
+                CoachGoalOffer offer = goalOffer(skillpilotId, rawState, metadata);
+                if (offer.learnerChoosesFromPlan()) {
+                    return manualGoalNavigation(offer.planChoices(), choicePage == null ? 1 : choicePage, metadata);
                 }
                 if (choicePage != null) throw new IllegalArgumentException("No manual goal choices are available.");
                 String currentRequiredAction = rawState.stateMachine() == null
@@ -2302,17 +2336,9 @@ public final class OpenAiDeV1McpContractAdapter {
                             ? "teachActiveGoal"
                             : currentRequiredAction;
                 } else {
-                    List<FrontierGoal> source = rawState.frontier();
-                    if ((source == null || source.isEmpty()) && rawState.stateMachine() != null) {
-                        source = rawState.stateMachine().goalOptions();
-                    }
-                    List<FrontierGoal> candidates = contextProjector.projectNavigationGoals(
-                            source, communicationLocale(metadata));
-                    List<FrontierGoal> atomic = candidates.stream()
-                            .filter(goal -> "atomic".equals(goal.type()))
-                            .filter(goal -> currentActiveGoal == null
-                                    || !Objects.equals(goal.id(), currentActiveGoal.id()))
-                            .toList();
+                    // The offer's atomic frontier goals without the active goal, in the session language.
+                    List<FrontierGoal> atomic = offer.route() == CoachGoalOffer.Route.FRONTIER
+                            ? offer.frontierGoals() : List.of();
                     if (!atomic.isEmpty()) {
                         requiredAction = "setActiveGoal";
                     } else if (currentActiveGoal != null) {
@@ -2448,25 +2474,59 @@ public final class OpenAiDeV1McpContractAdapter {
             OpenAiDeV1SessionMetadata metadata) {
         String goalId = requiredString(arguments, "goalId");
         Boolean redirect = optionalBoolean(arguments, "redirect");
-        if (dailyPlanToolsEnabled) {
-            UnifiedLearnerStateResponse before = coachTools.getLearnerState(skillpilotId);
-            Optional<List<CoachPlanGoal>> choices = manualPlanGoals(skillpilotId, before, metadata);
-            if (choices.isPresent()) {
-                if (choices.get().stream().noneMatch(choice -> goalId.equals(choice.goalId()))) {
-                    throw new ResponseStatusException(HttpStatus.CONFLICT, "Choose one of the published learning-plan goals.");
-                }
-                return contextMutationResult(skillpilotId, localized(metadata,
-                        "Gewähltes Lernziel gespeichert.", "Selected learning goal saved."),
-                        coachTools.selectManualCoachPlanGoal(skillpilotId, goalId), metadata);
-            }
+        // One read of the coach state; in a write it runs under the session and learner lock.
+        UnifiedLearnerStateResponse current = coachTools.getLearnerState(skillpilotId);
+        FrontierGoal currentActiveGoal = activeGoal(current);
+        if (currentActiveGoal != null && goalId.equals(currentActiveGoal.id())) {
+            // Reconfirming the published active goal (for example a successor AutoPilot already started)
+            // stays an idempotent continuation, as before.
+            return contextMutationResult(skillpilotId, localized(metadata,
+                            "Aktives Lernziel gespeichert; Folgezustand geladen.",
+                            "Active learning goal saved; successor state loaded."),
+                    coachTools.setActiveGoal(skillpilotId, new ActiveGoalRequest(goalId, redirect)), metadata);
         }
+        if (currentActiveGoal != null && !Boolean.TRUE.equals(redirect)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "A different learning goal is already active. Change it only after an explicit learner request, "
+                            + "with redirect=true.");
+        }
+        // Issue #230: only a goal that a fresh context at this state offers starts, checked on the state read
+        // above and before anything is written. The same function publishes the context's choices and the
+        // navigation's goal list.
+        CoachGoalOffer offer = goalOffer(skillpilotId, current, metadata);
+        if (!offer.offers(goalId)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "The requested learning goal is not offered in the current state. Reload the context and "
+                            + "choose one of its published goals.");
+        }
+        if (offer.learnerChoosesFromPlan()) {
+            UnifiedLearnerStateResponse selected = coachTools.selectManualCoachPlanGoal(skillpilotId, goalId);
+            FrontierGoal started = activeGoal(selected);
+            requireStarted(goalId, started == null ? null : started.id());
+            return contextMutationResult(skillpilotId, localized(metadata,
+                    "Gewähltes Lernziel gespeichert.", "Selected learning goal saved."), selected, metadata);
+        }
+        String activated = coachTools.activateOfferedGoal(skillpilotId, new ActiveGoalRequest(goalId, redirect), current);
+        requireStarted(goalId, activated);
         return contextMutationResult(
                 skillpilotId,
                 localized(metadata,
                         "Aktives Lernziel gespeichert; Folgezustand geladen.",
                         "Active learning goal saved; successor state loaded."),
-                coachTools.setActiveGoal(skillpilotId, new ActiveGoalRequest(goalId, redirect)),
+                coachTools.getLearnerState(skillpilotId),
                 metadata);
+    }
+
+    /**
+     * The backend may start a unit opening in place of the requested goal. That is not the offered step: the
+     * write is a conflict, its transaction rolls back and the coach reloads the offer (issue #230).
+     */
+    private static void requireStarted(String goalId, String startedGoalId) {
+        if (!goalId.equals(startedGoalId)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT,
+                    "The requested learning goal cannot be started directly in the current state. Reload the "
+                            + "context and follow its current action.");
+        }
     }
 
     private McpSchema.CallToolResult setMastery(
@@ -2601,16 +2661,8 @@ public final class OpenAiDeV1McpContractAdapter {
                     metadata);
         }
         UnifiedLearnerStateResponse state = coachTools.getLearnerState(skillpilotId);
-        if (result.status() == CoachToolFacade.MasteryStatus.UPDATED && selectedOrientationPath != null
-                && (!dailyPlanToolsEnabled
-                        || !projectLearningPlanToday(skillpilotId, state, metadata).followLearningPlans())) {
-            // In plan mode the canonical handoff owns both the quota stop and
-            // any next subject. A motivational interest must not select extra
-            // or unplanned work after that authoritative completion.
-            state = activateFirstAvailableOrientationPathGoal(
-                    skillpilotId,
-                    state,
-                    selectedOrientationPath);
+        if (result.status() == CoachToolFacade.MasteryStatus.UPDATED && selectedOrientationPath != null) {
+            state = activateOrientationPathEntry(skillpilotId, state, selectedOrientationPath, metadata);
         }
         OpenAiDeCoachContext successorContext = projectContext(skillpilotId, state, metadata);
         String successorTitle = successorContext == null || successorContext.activeGoal() == null
@@ -2629,11 +2681,13 @@ public final class OpenAiDeV1McpContractAdapter {
                         isOrientationGoal(active) ? localized(metadata,
                                 "Bestätige den vereinbarten Abschluss. Die fachliche Rückmeldung und die "
                                         + "Gelegenheit zu Rückfragen erfolgten vor diesem Speichern im Chat; "
-                                        + "Gesprächsinhalte bleiben dort. Beginne den Nachfolger nur bei "
+                                        + "Gesprächsinhalte bleiben dort. " + namedGoalInstruction(metadata)
+                                        + "Beginne den Nachfolger nur bei "
                                         + "vereinbartem Weitergehen. Keine Antwort vor seiner Aktivierung zählt "
                                         + "als Evidenz für das neue Lernziel.",
                                 "Acknowledge the agreed closure. Subject feedback and the chance to ask questions "
-                                        + "preceded this save in the chat, where conversation content stays. Begin "
+                                        + "preceded this save in the chat, where conversation content stays. "
+                                        + namedGoalInstruction(metadata) + "Begin "
                                         + "the successor only if continuing was agreed. No answer from before its "
                                         + "activation counts as evidence for the new learning goal.")
                                 : localized(metadata,
@@ -2692,6 +2746,23 @@ public final class OpenAiDeV1McpContractAdapter {
                 response);
     }
 
+    /**
+     * The context a mastery write returns publishes no other goal beside the automatic successor (its frontier is
+     * empty). A goal or exam the learner names is therefore looked up first, before the successor is named or its
+     * image rendered (5 December 2026 for Claude; ChatGPT since 7 December 2026).
+     */
+    private String namedGoalInstruction(OpenAiDeV1SessionMetadata metadata) {
+        return localized(metadata,
+                "Nennt die lernende Person ein anderes Lernziel oder eine Prüfung, auch in der Antwort mit dem "
+                        + "Nachweis, rufe zuerst " + GET_NAVIGATION + " mit target=goal und redirect=true auf "
+                        + "(ohne aktives Nachfolgeziel " + GET_CONTEXT + ") und verwende nur dessen frische "
+                        + "Auswahl; nenne vorher kein Nachfolgeziel und rufe kein Lernbild ab. ",
+                "If the learner names another goal or exam, including in the answer that supplied the evidence, "
+                        + "first call " + GET_NAVIGATION + " with target=goal and redirect=true (" + GET_CONTEXT
+                        + " when no successor is active) and use only its fresh choices; do not name the "
+                        + "successor or render its image before that. ");
+    }
+
     private String completionContinuationInstruction(
             String successorTitle,
             OpenAiDeV1SessionMetadata metadata) {
@@ -2704,16 +2775,16 @@ public final class OpenAiDeV1McpContractAdapter {
                     "No successor goal is active. Unless the learner asks to pause or end, invite questions "
                             + "and follow only the completion or "
                             + "learning-plan guidance or published options in the successor context; never "
-                            + "invent a next topic. Wait for the answer. ");
+                            + "invent a next topic. Wait for the answer. ") + namedGoalInstruction(metadata);
         }
-        return localized(metadata,
-                "Sofern keine Pause und kein Ende gewünscht ist, biete nach der Rückmeldung konkret an: "
+        return namedGoalInstruction(metadata) + localized(metadata,
+                "Andernfalls biete, sofern keine Pause und kein Ende gewünscht ist, nach der Rückmeldung konkret an: "
                         + "Als Nächstes ist „" + successorTitle
                         + "“ vorgesehen. Frage, ob dazu weitergegangen werden soll oder noch eine Rückfrage "
                         + "zum abgeschlossenen Ziel besteht, und warte auf die Antwort. Frage nicht offen, "
                         + "welches Thema als Nächstes gewünscht ist. Der Titel ist ein Angebot; beginne Inhalt "
                         + "und Lernbild erst nach Zustimmung zum Weitergehen. ",
-                "Unless the learner asks to pause or end, after the feedback offer the selected next topic "
+                "Otherwise, unless the learner asks to pause or end, after the feedback offer the selected next topic "
                         + "explicitly: “" + successorTitle
                         + "”. Ask whether to continue with it or discuss a question about the completed goal, "
                         + "and wait for the answer. Do not ask which topic the learner wants next. The title "
@@ -2750,29 +2821,55 @@ public final class OpenAiDeV1McpContractAdapter {
         return BigDecimal.valueOf(value).stripTrailingZeros().toPlainString();
     }
 
-    private UnifiedLearnerStateResponse activateFirstAvailableOrientationPathGoal(
+    /**
+     * The selected orientation path leads into its first entry only where the learner chooses the next goal
+     * (issue #230, aligned with the Claude lane on 7 December 2026): AutoPilot off, no followed learning plan, no
+     * completion route and no successor the completion already started. It starts only the path's first goal
+     * among the goals a fresh context at this state offers, through the same write as a selection; if the
+     * backend would start a goal the offer does not list in its place, the completion is a conflict and rolls
+     * back. Where the
+     * backend chooses (AutoPilot, the plan handoff, a parked unit entry), its successor or its offered goals
+     * stand, as in the Claude lane.
+     */
+    private UnifiedLearnerStateResponse activateOrientationPathEntry(
             String skillpilotId,
             UnifiedLearnerStateResponse state,
-            OrientationOutlook.Path selectedPath) {
+            OrientationOutlook.Path selectedPath,
+            OpenAiDeV1SessionMetadata metadata) {
         if (state == null || selectedPath.relatedGoalIds() == null || selectedPath.relatedGoalIds().isEmpty()) {
             throw new ResponseStatusException(
                     HttpStatus.CONFLICT,
                     "Selected orientation path has no reviewed learning-goal entry.");
         }
+        if (activeGoal(state) != null || CompletionRouteChoices.active(state.levelCompletion())) {
+            return state;
+        }
+        // In plan mode the canonical handoff owns both the quota stop and any next subject. A motivational
+        // interest must not select extra or unplanned work after that authoritative completion.
+        if (dailyPlanToolsEnabled && projectLearningPlanToday(skillpilotId, state, metadata).followLearningPlans()) {
+            return state;
+        }
+        if (coachTools.usesAutopilot(skillpilotId)) {
+            return state;
+        }
+        CoachGoalOffer offer = goalOffer(skillpilotId, state, metadata);
+        if (offer.route() != CoachGoalOffer.Route.FRONTIER) {
+            return state;
+        }
         Set<String> relatedGoalIds = new LinkedHashSet<>(selectedPath.relatedGoalIds());
-        List<FrontierGoal> candidates = coachTools.getUncompactedFrontier(skillpilotId);
-        FrontierGoal selectedGoal = candidates.stream()
-                .filter(Objects::nonNull)
-                .filter(goal -> "atomic".equals(goal.type()))
+        FrontierGoal entry = offer.frontierGoals().stream()
                 .filter(goal -> relatedGoalIds.contains(goal.id()))
                 .findFirst()
                 .orElse(null);
-        if (selectedGoal == null) {
+        if (entry == null) {
             return state;
         }
-        return coachTools.setActiveGoal(
-                skillpilotId,
-                new ActiveGoalRequest(selectedGoal.id(), false));
+        String started = coachTools.activateOfferedGoal(skillpilotId, new ActiveGoalRequest(entry.id(), false), state);
+        if (!offer.offers(started)) {
+            // Only a goal the offer lists may start; the completion rolls back with the activation.
+            requireStarted(entry.id(), started);
+        }
+        return coachTools.getLearnerState(skillpilotId);
     }
 
     private McpSchema.CallToolResult startRecall(
@@ -3090,6 +3187,22 @@ public final class OpenAiDeV1McpContractAdapter {
             UnifiedLearnerStateResponse state,
             OpenAiDeV1SessionMetadata metadata,
             int choicePage) {
+        return projectOfferedContext(skillpilotId, state, metadata, choicePage).context();
+    }
+
+    /** A projected context with the goal offer it publishes (issue #230). */
+    private record OfferedContext(OpenAiDeCoachContext context, CoachGoalOffer offer) { }
+
+    /**
+     * Projects the full context and publishes its goal choices from the shared offer (issue #230): the same
+     * function checks a selection in {@link #setActiveGoal}, so every published goal is accepted there and
+     * nothing else is.
+     */
+    private OfferedContext projectOfferedContext(
+            String skillpilotId,
+            UnifiedLearnerStateResponse state,
+            OpenAiDeV1SessionMetadata metadata,
+            int choicePage) {
         requireWebFirstContextConfigured(state);
         PersonalizationPlan plan =
                 state != null
@@ -3109,18 +3222,21 @@ public final class OpenAiDeV1McpContractAdapter {
                 coachTools.showGoalVisualizationsInChat(skillpilotId),
                 communicationLocale(metadata),
                 orientationOutlook);
+        CoachGoalOffer offer = goalOffer(skillpilotId, state, metadata);
+        context = withOfferedGoals(context, offer);
         if (dailyPlanToolsEnabled) {
-            context = addLearningPlanContext(skillpilotId, state, metadata, context);
+            context = addLearningPlanContext(skillpilotId, state, metadata, context, offer);
         }
         if (!completionEnabled) {
-            return dailyPlanToolsEnabled ? addUnitContext(skillpilotId, state, metadata, context, choicePage) : context;
+            return new OfferedContext(dailyPlanToolsEnabled
+                    ? addUnitContext(skillpilotId, state, metadata, context, choicePage, offer) : context, offer);
         }
         LevelCompletionResponse completion = state.levelCompletion();
         String language = completionLanguage(metadata);
         CompletionRouteChoices.Page page = CompletionRouteChoices.OPENAI.page(completion, language, choicePage);
-        context = addUnitContext(skillpilotId, state, metadata, context, choicePage);
+        context = addUnitContext(skillpilotId, state, metadata, context, choicePage, offer);
         if (completion == null) {
-            return context;
+            return new OfferedContext(context, offer);
         }
         boolean ownsNavigation = CompletionRouteChoices.active(completion);
         List<String> nextTools = new ArrayList<>(context.nextAllowedTools());
@@ -3131,35 +3247,66 @@ public final class OpenAiDeV1McpContractAdapter {
         if (!page.choices().isEmpty()) {
             nextTools.add(CHOOSE_COMPLETION_ROUTE);
         }
-        return context.withCompletion(CompletionRouteChoices.OPENAI.project(completion, language, page), null,
-                ownsNavigation, List.copyOf(nextTools));
+        return new OfferedContext(context.withCompletion(CompletionRouteChoices.OPENAI.project(completion, language, page), null,
+                ownsNavigation, List.copyOf(nextTools)), offer);
+    }
+
+    /** The offer of a fresh context at a state already read (under the learner lock in a write). */
+    private CoachGoalOffer goalOffer(String skillpilotId, UnifiedLearnerStateResponse state,
+            OpenAiDeV1SessionMetadata metadata) {
+        return goalOffers.at(skillpilotId, state, communicationLocale(metadata), dailyPlanToolsEnabled);
+    }
+
+    /**
+     * Where the context offers a goal choice (no active goal, requiredAction=setActiveGoal), its frontier and
+     * goal options are exactly the offer's frontier goals. Beside an active goal the context publishes no
+     * choice; get_skillpilot_navigation with target=goal and redirect=true lists the same offer.
+     */
+    private OpenAiDeCoachContext withOfferedGoals(OpenAiDeCoachContext context, CoachGoalOffer offer) {
+        if (context == null || context.activeGoal() != null || !"setActiveGoal".equals(context.requiredAction())) {
+            return context;
+        }
+        List<FrontierGoal> goals = offer.route() == CoachGoalOffer.Route.FRONTIER ? offer.frontierGoals() : List.of();
+        List<OpenAiDeCoachContext.Option> options = new ArrayList<>();
+        for (FrontierGoal goal : goals) add(options, contextProjector.goalOption(goal, "goal"));
+        return context.withGoalChoices(List.copyOf(options), contextProjector.frontierGoals(goals));
     }
 
     private OpenAiDeCoachContext addLearningPlanContext(
             String skillpilotId,
             UnifiedLearnerStateResponse state,
             OpenAiDeV1SessionMetadata metadata,
-            OpenAiDeCoachContext context) {
+            OpenAiDeCoachContext context,
+            CoachGoalOffer offer) {
         OpenAiDeLearningPlanToday today = projectLearningPlanToday(skillpilotId, state, metadata);
         boolean guidedPlan = today.followLearningPlans();
         boolean awaitingPlan = guidedPlan && activeGoal(state) == null;
         List<String> nextTools = new ArrayList<>(context.nextAllowedTools());
-        List<OpenAiDeCoachContext.Option> options = guidedPlan ? List.of() : context.options();
-        List<OpenAiDeCoachContext.Goal> frontier = guidedPlan ? List.of() : context.frontier();
+        // Plans prioritize work and never limit learning (issue #230): while plans are followed the offer
+        // stays published, so a goal the learner explicitly names can be selected. Scope changes and other
+        // choices stay with the plan's guidance.
+        List<OpenAiDeCoachContext.Option> options = !guidedPlan ? context.options() : awaitingPlan
+                ? context.options().stream().filter(option -> "goal".equals(option.kind())).toList()
+                : List.of();
+        List<OpenAiDeCoachContext.Goal> frontier = guidedPlan && !awaitingPlan ? List.of() : context.frontier();
         boolean manualChoice = false;
         boolean moreManualChoices = false;
         if (guidedPlan) {
             nextTools.remove(SET_SCOPE);
-            nextTools.remove(SET_ACTIVE_GOAL);
-            var manual = manualPlanGoals(skillpilotId, state, metadata);
-            if (manual.isPresent()) {
-                options = manual.get().stream().limit(MANUAL_GOAL_PAGE_SIZE).map(this::manualPlanOption).toList();
-                manualChoice = !options.isEmpty();
-                moreManualChoices = manual.get().size() > MANUAL_GOAL_PAGE_SIZE;
-                today = today.withManualGoalChoice(manualChoice);
-                if (manualChoice) nextTools.add(SET_ACTIVE_GOAL);
-                if (moreManualChoices && !nextTools.contains(GET_NAVIGATION)) nextTools.add(GET_NAVIGATION);
-            }
+            if (options.isEmpty() && frontier.isEmpty()) nextTools.remove(SET_ACTIVE_GOAL);
+        }
+        if (offer.learnerChoosesFromPlan()) {
+            // AutoPilot off with a followed plan: the learner chooses among the plan choices, the plan's
+            // next goal first (Product Owner, 1 December 2026).
+            List<CoachPlanGoal> choices = offer.planChoices();
+            options = choices.stream().limit(MANUAL_GOAL_PAGE_SIZE).map(this::manualPlanOption).toList();
+            frontier = List.of();
+            manualChoice = !options.isEmpty();
+            moreManualChoices = choices.size() > MANUAL_GOAL_PAGE_SIZE;
+            today = today.withManualGoalChoice(manualChoice, proposalLeads(choices), choices.stream()
+                    .filter(choice -> !choice.planProposal()).map(CoachPlanGoal::subject).toList());
+            if (manualChoice && !nextTools.contains(SET_ACTIVE_GOAL)) nextTools.add(SET_ACTIVE_GOAL);
+            if (moreManualChoices && !nextTools.contains(GET_NAVIGATION)) nextTools.add(GET_NAVIGATION);
         }
         if (today.resumeAvailable()) nextTools.add(RESUME_LEARNING_PLAN);
         if (today.subjects().stream().anyMatch(subject -> !subject.current() && subject.canContinue())) {
@@ -3179,12 +3326,9 @@ public final class OpenAiDeV1McpContractAdapter {
                 instruction, today);
     }
 
-    private Optional<List<CoachPlanGoal>> manualPlanGoals(String skillpilotId, UnifiedLearnerStateResponse state,
-            OpenAiDeV1SessionMetadata metadata) {
-        if (state == null || activeGoal(state) != null || CompletionRouteChoices.active(state.levelCompletion())) {
-            return Optional.empty();
-        }
-        return coachTools.getManualCoachPlanGoals(skillpilotId, communicationLocale(metadata));
+    /** The plan's next goal leads the plan choices: what a plain request to continue chooses. */
+    private static boolean proposalLeads(List<CoachPlanGoal> choices) {
+        return !choices.isEmpty() && choices.getFirst().planProposal();
     }
 
     private OpenAiDeCoachContext.Option manualPlanOption(CoachPlanGoal goal) {
@@ -3216,7 +3360,7 @@ public final class OpenAiDeV1McpContractAdapter {
     }
 
     private OpenAiDeCoachContext addUnitContext(String skillpilotId, UnifiedLearnerStateResponse state,
-            OpenAiDeV1SessionMetadata metadata, OpenAiDeCoachContext context, int pageNumber) {
+            OpenAiDeV1SessionMetadata metadata, OpenAiDeCoachContext context, int pageNumber, CoachGoalOffer offer) {
         if (metadata == null) return context;
         FrontierGoal active = activeGoal(state);
         String language = communicationLocale(metadata);
@@ -3227,9 +3371,10 @@ public final class OpenAiDeV1McpContractAdapter {
                 && List.of("getFrontier", "setActiveGoal", "setScope").contains(context.requiredAction());
         Map<String, Object> detail = null;
         if (focused || (active != null && "atomic".equals(active.type()))) {
-            Set<String> frontier = route || guided ? Set.of() : context.frontier().stream()
-                    .filter(goal -> "atomic".equals(goal.type()) && (active == null || !active.id().equals(goal.goalId())))
-                    .map(OpenAiDeCoachContext.Goal::goalId).collect(java.util.stream.Collectors.toSet());
+            // The offer's eligible goals, as in every lane: a unit activity on the offer gets its selection
+            // action, also beside an active goal (then with redirect=true), and the write accepts it (issue #230).
+            Set<String> frontier = offer.route() == CoachGoalOffer.Route.FRONTIER
+                    ? Set.copyOf(offer.goalIds()) : Set.of();
             detail = unitProjection.projectActiveGoalContext(skillpilotId, version, language, state.curriculum(),
                     active, frontier, !route && (!guided || active != null), guided,
                     active != null && !isOrientationGoal(active) && !isMemoryGoal(active),

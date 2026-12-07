@@ -77,6 +77,8 @@ import java.util.function.Function;
 import java.util.stream.Stream;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
+import org.junit.jupiter.params.ParameterizedTest;
+import org.junit.jupiter.params.provider.ValueSource;
 import org.mockito.ArgumentCaptor;
 import org.springframework.http.HttpStatus;
 import org.springframework.security.access.AccessDeniedException;
@@ -1685,6 +1687,12 @@ class OpenAiDeCoachMcpContractTest {
         assertThat(objectMapper.valueToTree(payload.completionHandoff()).has("workFeedback")).isFalse();
         assertThat(objectMapper.valueToTree(payload.completionHandoff()).has("outcomeFeedback")).isFalse();
         assertThat(payload.completionHandoff().successorGoalTitle()).isEqualTo(successor.title());
+        // Issue #230, rule 5 (ChatGPT since 7 December 2026): the frontier stays empty beside the successor, so a
+        // goal or exam the learner names is looked up first, before the successor is named or its image rendered.
+        String handoff = payload.completionHandoff().instruction();
+        assertThat(handoff).contains("Nennt die lernende Person ein anderes Lernziel oder eine Prüfung",
+                "rufe zuerst get_skillpilot_navigation mit target=goal und redirect=true auf");
+        assertThat(handoff.indexOf("redirect=true")).isLessThan(handoff.indexOf(successor.title()));
         assertThat(payload.completionHandoff().instruction())
                 .contains("Der Erfolg ist gespeichert", "Gib jetzt konkrete fachliche Rückmeldung",
                         "warte auf die Antwort", "keine Nachfolgeraufgabe und kein Lernbild",
@@ -1785,11 +1793,26 @@ class OpenAiDeCoachMcpContractTest {
                 assertThat(instruction).contains(locale.equals("de")
                         ? "keine Nachfolgeraufgabe und kein Lernbild"
                         : "Do not show a successor task or image in this feedback turn");
+                // Rule 5 of issue #230 in both locales and both cases.
+                String namedGoal = locale.equals("de")
+                        ? "Nennt die lernende Person ein anderes Lernziel oder eine Prüfung"
+                        : "If the learner names another goal or exam";
+                assertThat(instruction).contains(namedGoal, "get_skillpilot_navigation", "redirect=true",
+                        "get_skillpilot_context");
+                if (activeSuccessor) {
+                    assertThat(instruction.indexOf(namedGoal)).isLessThan(instruction.indexOf(next.title()));
+                    assertThat(payload.context().frontier()).isEmpty();
+                    assertThat(payload.context().options()).isEmpty();
+                }
             }
         }
         verify(coachTools, never()).setActiveGoal(any(), any());
     }
 
+    /**
+     * The selected path leads into its first offered goal where the learner chooses (AutoPilot off, no followed
+     * plan): through the offer-bound activation, never from the uncompacted frontier (issue #230, 7 December 2026).
+     */
     @Test
     void orientationCompletionActivatesTheFirstAvailableGoalFromTheSelectedAuthoritativePath() {
         FrontierGoal orientation = orientationGoal();
@@ -1830,20 +1853,19 @@ class OpenAiDeCoachMcpContractTest {
                 successor.stateMachine(),
                 successor.goals());
 
-        when(coachTools.getLearnerState(LEARNER_ID)).thenReturn(before, successor);
+        when(coachTools.getLearnerState(LEARNER_ID)).thenReturn(before, successor, activated);
         when(coachTools.getOrientationOutlook(LEARNER_ID, "de")).thenReturn(outlook);
-        when(coachTools.getUncompactedFrontier(LEARNER_ID))
-                .thenReturn(List.of(unrelatedEntry, selectedEntry));
         when(coachTools.setMastery(eq(LEARNER_ID), any(MasteryUpdateRequest.class)))
                 .thenReturn(new CoachToolFacade.MasteryResult(
                         CoachToolFacade.MasteryStatus.UPDATED,
                         update,
                         null,
                         null));
-        when(coachTools.setActiveGoal(
+        when(coachTools.activateOfferedGoal(
                         LEARNER_ID,
-                        new ActiveGoalRequest(selectedEntry.id(), false)))
-                .thenReturn(activated);
+                        new ActiveGoalRequest(selectedEntry.id(), false),
+                        successor))
+                .thenReturn(selectedEntry.id());
 
         McpSchema.CallToolResult result = call(
                 OpenAiDeV1McpContractAdapter.SET_MASTERY,
@@ -1853,9 +1875,58 @@ class OpenAiDeCoachMcpContractTest {
         OpenAiDeV1McpContractAdapter.MasteryToolResult payload =
                 structured(result, OpenAiDeV1McpContractAdapter.MasteryToolResult.class);
         assertThat(payload.context().activeGoal().goalId()).isEqualTo(selectedEntry.id());
-        verify(coachTools).setActiveGoal(
+        assertThat(payload.completionHandoff().instruction())
+                .contains("Nennt die lernende Person ein anderes Lernziel oder eine Prüfung");
+        verify(coachTools).activateOfferedGoal(
                 LEARNER_ID,
-                new ActiveGoalRequest(selectedEntry.id(), false));
+                new ActiveGoalRequest(selectedEntry.id(), false),
+                successor);
+        verify(coachTools, never()).setActiveGoal(any(), any());
+        verify(coachTools, never()).getUncompactedFrontier(any());
+    }
+
+    /**
+     * Where the backend chooses, the path starts nothing (issue #230, 7 December 2026): with AutoPilot on its
+     * successor stands, and an entry the offer does not list is never started, as in the Claude lane.
+     */
+    @ParameterizedTest
+    @ValueSource(strings = {"autopilotSuccessor", "autopilotWithoutSuccessor", "entryNotOffered"})
+    void orientationPathStartsNothingWhereTheBackendChoosesOrTheEntryIsNotOffered(String scenario) {
+        FrontierGoal orientation = orientationGoal();
+        FrontierGoal pathEntry = contentGoal("path-entry", "Wachstum verstehen");
+        FrontierGoal backendChoice = contentGoal("backend-choice", "Daten auswerten");
+        UnifiedLearnerStateResponse before = state("orientActiveGoal", orientation);
+        UnifiedLearnerStateResponse successor = switch (scenario) {
+            case "autopilotSuccessor" -> state("teachActiveGoal", backendChoice);
+            case "autopilotWithoutSuccessor" -> goalSelectionState(pathEntry, backendChoice);
+            default -> goalSelectionState(backendChoice);
+        };
+        when(coachTools.usesAutopilot(LEARNER_ID)).thenReturn(!"entryNotOffered".equals(scenario));
+        when(coachTools.getLearnerState(LEARNER_ID)).thenReturn(before, successor);
+        when(coachTools.getOrientationOutlook(LEARNER_ID, "de")).thenReturn(new OrientationOutlook(orientation.id(),
+                List.of(new OrientationOutlook.Path("growth", "Wachstum", "Wachstum erklären", List.of("Natur"),
+                        List.of(new OrientationOutlook.GoalReference(pathEntry.id(), pathEntry.title())),
+                        List.of(pathEntry.id())))));
+        when(coachTools.getUncompactedFrontier(LEARNER_ID)).thenReturn(List.of(pathEntry));
+        when(coachTools.setMastery(eq(LEARNER_ID), any(MasteryUpdateRequest.class)))
+                .thenReturn(new CoachToolFacade.MasteryResult(CoachToolFacade.MasteryStatus.UPDATED,
+                        new MasteryUpdateResponse(true, orientation.id(), 1.0, successor.frontier(),
+                                successor.nextAllowedActions(), successor.learningState(), successor.activeGoal(),
+                                successor.stateMachine(), successor.goals()), null, null));
+
+        McpSchema.CallToolResult result = call(OpenAiDeV1McpContractAdapter.SET_MASTERY,
+                masteryArguments(orientation.id(), "growth"));
+
+        assertThat(result.isError()).isFalse();
+        var payload = structured(result, OpenAiDeV1McpContractAdapter.MasteryToolResult.class);
+        if ("autopilotSuccessor".equals(scenario)) {
+            assertThat(payload.context().activeGoal().goalId()).isEqualTo(backendChoice.id());
+        } else {
+            assertThat(payload.context().activeGoal()).isNull();
+        }
+        verify(coachTools, never()).activateOfferedGoal(any(), any(), any());
+        verify(coachTools, never()).setActiveGoal(any(), any());
+        verify(coachTools, never()).getUncompactedFrontier(any());
     }
 
     @Test
@@ -1904,9 +1975,12 @@ class OpenAiDeCoachMcpContractTest {
             assertThat(payload.context().activeGoal()).isNull();
             assertThat(payload.context().goalVisualization()).isNull();
             assertThat(payload.context().requiredAction()).isEqualTo("complete");
-            assertThat(payload.context().options()).isEmpty();
+            // The offer stays selectable on explicit request; the path starts nothing in plan mode (issue #230).
+            assertThat(payload.context().options()).extracting(OpenAiDeCoachContext.Option::id)
+                    .containsExactly(pathEntry.id());
         }
         verify(coachTools, never()).setActiveGoal(any(), any());
+        verify(coachTools, never()).activateOfferedGoal(any(), any(), any());
         verify(coachTools, never()).getUncompactedFrontier(any());
     }
 
@@ -2996,7 +3070,8 @@ class OpenAiDeCoachMcpContractTest {
                 .contains("3 Lernziele im Rückstand");
         assertThat(receipt.context().activeGoal()).isNull();
         assertThat(receipt.context().goalVisualization()).isNull();
-        assertThat(receipt.context().options()).isEmpty();
+        // The offer stays selectable on explicit request; nothing starts (issue #230).
+        assertThat(receipt.context().options()).extracting(OpenAiDeCoachContext.Option::id).containsExactly("future");
         assertThat(receipt.context().instruction()).isNull();
         assertThat(receipt.context().requiredAction()).isNull();
         verify(coachTools, never()).setActiveGoal(any(), any());

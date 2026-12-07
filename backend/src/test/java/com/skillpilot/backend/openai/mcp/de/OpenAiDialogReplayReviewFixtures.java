@@ -177,21 +177,11 @@ final class OpenAiDialogReplayReviewFixtures {
                                     List.of("data-dialog")))));
             when(fixture.coachTools.getUncompactedFrontier(learner)).thenAnswer(invocation -> selectableGoals());
             when(fixture.coachTools.getScopeOptions(learner)).thenAnswer(invocation -> scopeOptions);
-            when(fixture.coachTools.setActiveGoal(eq(learner), any(ActiveGoalRequest.class))).thenAnswer(invocation -> {
-                ActiveGoalRequest request = invocation.getArgument(1);
-                FrontierGoal selected = selectableGoals().stream()
-                        .filter(goal -> goal.id().equals(request.goalId())).findFirst()
-                        .orElseThrow(() -> new IllegalArgumentException("Unknown fixture goal."));
-                FrontierGoal active = fixture.state.activeGoal();
-                boolean selectionOpen = "setActiveGoal".equals(fixture.state.stateMachine().requiredAction());
-                if (!selectionOpen && active != null && !active.id().equals(selected.id())
-                        && !Boolean.TRUE.equals(request.redirect())) {
-                    throw new IllegalArgumentException("A mid-session fixture goal switch requires redirect=true.");
-                }
-                fixture.state = state(selected, scopeRoots);
-                snapshot();
-                return fixture.state;
-            });
+            when(fixture.coachTools.setActiveGoal(eq(learner), any(ActiveGoalRequest.class)))
+                    .thenAnswer(invocation -> activate(invocation.getArgument(1)));
+            // The adapter checks the offer itself and writes through the offer-bound activation (issue #230).
+            when(fixture.coachTools.activateOfferedGoal(eq(learner), any(ActiveGoalRequest.class), any()))
+                    .thenAnswer(invocation -> activate(invocation.getArgument(1)).activeGoal().id());
             when(fixture.coachTools.setScope(eq(learner), any(ScopeRequest.class))).thenAnswer(invocation -> {
                 ScopeRequest request = invocation.getArgument(1);
                 FrontierGoal selected = scopeOptions.stream().filter(option -> option.selectionGoalIds().equals(request.goalIds()))
@@ -217,6 +207,21 @@ final class OpenAiDialogReplayReviewFixtures {
                                 successor.nextAllowedActions(), successor.learningState(), successor.activeGoal(),
                                 successor.stateMachine(), successor.goals()), null, null);
             });
+        }
+
+        private UnifiedLearnerStateResponse activate(ActiveGoalRequest request) {
+            FrontierGoal selected = selectableGoals().stream()
+                    .filter(goal -> goal.id().equals(request.goalId())).findFirst()
+                    .orElseThrow(() -> new IllegalArgumentException("Unknown fixture goal."));
+            FrontierGoal active = fixture.state.activeGoal();
+            boolean selectionOpen = "setActiveGoal".equals(fixture.state.stateMachine().requiredAction());
+            if (!selectionOpen && active != null && !active.id().equals(selected.id())
+                    && !Boolean.TRUE.equals(request.redirect())) {
+                throw new IllegalArgumentException("A mid-session fixture goal switch requires redirect=true.");
+            }
+            fixture.state = state(selected, scopeRoots);
+            snapshot();
+            return fixture.state;
         }
 
         void configureExam() {

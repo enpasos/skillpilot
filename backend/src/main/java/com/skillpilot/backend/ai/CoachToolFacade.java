@@ -302,6 +302,12 @@ public class CoachToolFacade {
                 && !Boolean.TRUE.equals(learner.getAutoPilot());
     }
 
+    /** Whether the backend chooses the next frontier goal (AutoPilot on) rather than the learner. */
+    public boolean usesAutopilot(String skillpilotId) {
+        learnerService.assertActiveLearnerRouteAccess(skillpilotId);
+        return Boolean.TRUE.equals(learnerService.getLearner(skillpilotId).getAutoPilot());
+    }
+
     public UnifiedLearnerStateResponse selectManualCoachPlanGoal(String skillpilotId, String goalId) {
         learnerService.assertWritableLearningSession(skillpilotId);
         requireOrdinaryNavigation(skillpilotId);
