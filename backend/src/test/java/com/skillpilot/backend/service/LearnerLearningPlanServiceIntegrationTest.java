@@ -111,10 +111,10 @@ class LearnerLearningPlanServiceIntegrationTest {
                         PHYSICS_LANDSCAPE_ID,
                         List.of("atom-p", "atom-q"),
                         List.of("atom-p", "atom-q")));
-        when(learnerService.learningPlanFingerprint(eq(LEARNER_ID), eq(LANDSCAPE_ID), any(), any()))
+        when(learnerService.learningPlanFingerprint(eq(LEARNER_ID), eq(LANDSCAPE_ID), any(), any(), any()))
                 .thenAnswer(invocation -> LearnerLearningPlanService.scopeFingerprint(
                         learnerService.getPlanningScope(LEARNER_ID, LANDSCAPE_ID)));
-        when(learnerService.learningPlanFingerprint(eq(LEARNER_ID), eq(PHYSICS_LANDSCAPE_ID), any(), any()))
+        when(learnerService.learningPlanFingerprint(eq(LEARNER_ID), eq(PHYSICS_LANDSCAPE_ID), any(), any(), any()))
                 .thenAnswer(invocation -> LearnerLearningPlanService.scopeFingerprint(
                         learnerService.getPlanningScope(LEARNER_ID, PHYSICS_LANDSCAPE_ID)));
         when(learnerService.orderLearningPlanBlocksByPrerequisites(eq(LEARNER_ID), any()))
@@ -322,7 +322,7 @@ class LearnerLearningPlanServiceIntegrationTest {
         when(learnerService.isUnitAssignmentSubjectSelected(learner, extension)).thenReturn(true);
         when(learnerService.getPlanningScope(LEARNER_ID, extension))
                 .thenReturn(scopeFor(extension, List.of("atom-a", "atom-b"), List.of("atom-a", "atom-b")));
-        when(learnerService.learningPlanFingerprint(eq(LEARNER_ID), eq(extension), any(), any())).thenReturn("extension");
+        when(learnerService.learningPlanFingerprint(eq(LEARNER_ID), eq(extension), any(), any(), any())).thenReturn("extension");
         service.upsert(LEARNER_ID, LANDSCAPE_ID,
                 new LearnerLearningPlanApi.UpsertRequest(0L, "Earlier", List.of(
                         learning("earlier", "2026-09-03", "2026-09-03", "atom-a"))), TODAY);
@@ -415,7 +415,7 @@ class LearnerLearningPlanServiceIntegrationTest {
         when(learnerService.isUnitAssignmentSubjectSelected(learner, extension)).thenReturn(true);
         when(learnerService.getPlanningScope(LEARNER_ID, extension))
                 .thenReturn(scopeFor(extension, List.of("atom-b"), List.of("atom-b")));
-        when(learnerService.learningPlanFingerprint(eq(LEARNER_ID), eq(extension), any(), any()))
+        when(learnerService.learningPlanFingerprint(eq(LEARNER_ID), eq(extension), any(), any(), any()))
                 .thenReturn("extension");
         when(learnerService.getUncompactedRichFrontierForFocus(LEARNER_ID, List.of("block-focus")))
                 .thenReturn(List.of(frontier("atom-a")));
@@ -669,8 +669,13 @@ class LearnerLearningPlanServiceIntegrationTest {
         assertThat(learner.getLastActivityAt()).isEqualTo(CAPTURED_AT);
     }
 
+    /**
+     * The order of a stored plan is checked when it is saved, not when it is read (Product Owner,
+     * 7 December 2026): a current prerequisite that would reorder the stored goals leaves the plan
+     * valid and unrepaired. An invalid focus still makes it outdated, and neither read repairs it.
+     */
     @Test
-    void currentPrerequisiteReorderOrInvalidFocusDoesNotSilentlyRepairAStoredPlan() {
+    void currentPrerequisiteReorderKeepsAStoredPlanValidAndInvalidFocusDoesNotSilentlyRepairIt() {
         var created = service.upsert(LEARNER_ID, LANDSCAPE_ID,
                 new LearnerLearningPlanApi.UpsertRequest(0L, "Original plan", List.of(
                         learning("block", "2026-09-01", "2026-09-04", "atom-a", "atom-b"))), TODAY);
@@ -680,7 +685,15 @@ class LearnerLearningPlanServiceIntegrationTest {
                 .thenReturn(List.of(learning("block", "2026-09-01", "2026-09-04", "atom-b", "atom-a")));
         clearInvocations(learnerService, eventPublisher);
 
-        assertStoredPlanCannotDriveLearning(created);
+        var reordered = service.getPlan(LEARNER_ID, LANDSCAPE_ID, TODAY);
+        assertThat(reordered.stale()).isFalse();
+        assertThat(reordered.blocks()).singleElement()
+                .satisfies(block -> assertThat(block.atomicGoalIds()).containsExactly("atom-a", "atom-b"));
+        assertThat(service.getPlans(LEARNER_ID, TODAY).plans()).singleElement()
+                .satisfies(summary -> assertThat(summary.stale()).isFalse());
+        verify(learnerService, never()).orderLearningPlanBlocksByPrerequisites(any(), any());
+        assertThat(planRepository.findById(created.planId()).orElseThrow().getBlocksJson())
+                .isEqualTo(originalBlocks);
         when(learnerService.orderLearningPlanBlocksByPrerequisites(eq(LEARNER_ID), any()))
                 .thenAnswer(invocation -> invocation.getArgument(1));
         doThrow(new ResponseStatusException(HttpStatus.CONFLICT, "Focus is outside the subject target"))
@@ -2310,7 +2323,7 @@ class LearnerLearningPlanServiceIntegrationTest {
         when(learnerService.getPlanningScope(LEARNER_ID, secondMathLandscape))
                 .thenReturn(scopeFor(secondMathLandscape,
                         List.of("atom-m1", "atom-m2"), List.of("atom-m1", "atom-m2")));
-        when(learnerService.learningPlanFingerprint(eq(LEARNER_ID), eq(secondMathLandscape), any(), any()))
+        when(learnerService.learningPlanFingerprint(eq(LEARNER_ID), eq(secondMathLandscape), any(), any(), any()))
                 .thenAnswer(invocation -> LearnerLearningPlanService.scopeFingerprint(
                         learnerService.getPlanningScope(LEARNER_ID, secondMathLandscape)));
         when(landscapeService.getById(secondMathLandscape))
@@ -2387,7 +2400,7 @@ class LearnerLearningPlanServiceIntegrationTest {
         when(learnerService.getPlanningScope(LEARNER_ID, secondMathLandscape))
                 .thenReturn(scopeFor(secondMathLandscape,
                         List.of("atom-a", "atom-m1"), List.of("atom-a", "atom-m1")));
-        when(learnerService.learningPlanFingerprint(eq(LEARNER_ID), eq(secondMathLandscape), any(), any()))
+        when(learnerService.learningPlanFingerprint(eq(LEARNER_ID), eq(secondMathLandscape), any(), any(), any()))
                 .thenAnswer(invocation -> LearnerLearningPlanService.scopeFingerprint(
                         learnerService.getPlanningScope(LEARNER_ID, secondMathLandscape)));
         when(landscapeService.getById(secondMathLandscape))

@@ -1276,6 +1276,157 @@ public class LearnerServiceTest {
     }
 
     /**
+     * The order of a stored plan is checked when it is saved, not when it is read (Product Owner,
+     * 7 December 2026). The pattern is the measurement of case 4 of the course boundary, where the
+     * first day holds {@code 6f896466} and the second {@code 50877233}, which a correction of the
+     * catalog made a prerequisite of the first: here "create" on the first day requires "choose" on
+     * the second. Such a plan reads as valid, every offer starts with the prerequisite, an unchanged
+     * save, a pause and a backup keep it as held, and an edit is refused only for a new conflict.
+     */
+    @Test
+    void aStoredPlanWhoseOrderALaterPrerequisiteContradictsStaysValidAndOffersThePrerequisiteFirst()
+            throws Exception {
+        prepareRepresentationLearningPlan();
+        ZoneId berlin = ZoneId.of("Europe/Berlin");
+        LocalDate day = LocalDate.parse("2026-09-02");
+        Clock clock = Clock.fixed(day.atStartOfDay(berlin).toInstant(), berlin);
+        ReflectionTestUtils.setField(learnerLearningPlanService, "clock", clock);
+        ReflectionTestUtils.setField(learnerService, "learningPlanClock", clock);
+        List<LearnerLearningPlanApi.Block> held = List.of(
+                new LearnerLearningPlanApi.Block("first", "learning", CANONICAL_REPRESENTATION_CLUSTER_ID,
+                        "Erster Tag", day, day, null, List.of(CANONICAL_CREATE_REPRESENTATION_ID),
+                        List.of(CANONICAL_REPRESENTATION_CLUSTER_ID), true),
+                new LearnerLearningPlanApi.Block("second", "learning", CANONICAL_REPRESENTATION_CLUSTER_ID,
+                        "Zweiter Tag", day.plusDays(1), day.plusDays(1), null,
+                        List.of(CANONICAL_CHOOSE_REPRESENTATION_ID),
+                        List.of(CANONICAL_REPRESENTATION_CLUSTER_ID), true));
+        // The plan as it was saved before the catalog let "create" require "choose".
+        LearnerLearningPlan record = learnerLearningPlanRepository
+                .findByLearner_SkillpilotIdAndLandscapeId(learnerId, CANONICAL_MATH_LANDSCAPE_ID).orElseThrow();
+        record.setBlocksJson(objectMapper.writeValueAsString(held));
+        learnerLearningPlanRepository.saveAndFlush(record);
+        assertThat(learnerService.learningPlanOrderConflicts(learnerId, held))
+                .containsExactly(List.of(CANONICAL_CREATE_REPRESENTATION_ID, CANONICAL_CHOOSE_REPRESENTATION_ID));
+        assertThatThrownBy(() -> learnerService.orderLearningPlanBlocksByPrerequisites(learnerId, held))
+                .isInstanceOf(LearningPlanPrerequisiteScheduleConflictException.class);
+
+        // It reads as valid and as held, and every offer starts with the prerequisite.
+        learnerService.setPreferences(learnerId, "SEQUENTIAL", false, null, null, true);
+        var read = learnerLearningPlanService.getPlan(learnerId, CANONICAL_MATH_LANDSCAPE_ID, day);
+        assertThat(read.stale()).isFalse();
+        assertThat(read.blocks()).extracting(LearnerLearningPlanApi.Block::atomicGoalIds).containsExactly(
+                List.of(CANONICAL_CREATE_REPRESENTATION_ID), List.of(CANONICAL_CHOOSE_REPRESENTATION_ID));
+        assertThat(learnerLearningPlanService.getPlans(learnerId, day).plans()).singleElement()
+                .satisfies(summary -> assertThat(summary.stale()).isFalse());
+        assertThat(read.nextEligibleGoal()).isNotNull()
+                .extracting(LearnerLearningPlanApi.NextEligibleGoal::goalId)
+                .isEqualTo(CANONICAL_CHOOSE_REPRESENTATION_ID);
+        assertThat(learnerLearningPlanService.getManualCoachPlanGoals(learnerId, "de")).hasValueSatisfying(choices ->
+                assertThat(choices.getFirst()).satisfies(first -> {
+                    assertThat(first.goalId()).isEqualTo(CANONICAL_CHOOSE_REPRESENTATION_ID);
+                    assertThat(first.planProposal()).isTrue();
+                }));
+        var resumed = learnerLearningPlanService.resumeExplicitly(
+                learnerId, new LearnerLearningPlanApi.ReconcileRequest(day));
+        assertThat(resumed.state().activeGoal().id()).isEqualTo(CANONICAL_CHOOSE_REPRESENTATION_ID);
+
+        // An unchanged save keeps the plan as held.
+        var saved = learnerLearningPlanService.upsert(learnerId, CANONICAL_MATH_LANDSCAPE_ID,
+                new LearnerLearningPlanApi.UpsertRequest(storedMathPlan().getRevision(), "Darstellungen", held), day);
+        assertThat(saved.stale()).isFalse();
+        assertThat(storedMathPlanBlocks()).isEqualTo(held);
+        var backup = learnerService.exportLearner(learnerId);
+
+        // An edit that adds a goal the server can order is repaired as before, the old conflict kept.
+        var repairable = List.of(
+                new LearnerLearningPlanApi.Block("first", "learning", CANONICAL_REPRESENTATION_CLUSTER_ID,
+                        "Erster Tag", day.minusDays(1), day, null,
+                        List.of(CANONICAL_READ_REPRESENTATION_ID, CANONICAL_CREATE_REPRESENTATION_ID),
+                        List.of(CANONICAL_REPRESENTATION_CLUSTER_ID), true),
+                held.get(1));
+        assertThat(learnerLearningPlanService.upsert(learnerId, CANONICAL_MATH_LANDSCAPE_ID,
+                new LearnerLearningPlanApi.UpsertRequest(storedMathPlan().getRevision(), "Darstellungen", repairable),
+                day).stale()).isFalse();
+        assertThat(storedMathPlanBlocks()).extracting(LearnerLearningPlanApi.Block::atomicGoalIds).containsExactly(
+                List.of(CANONICAL_CREATE_REPRESENTATION_ID, CANONICAL_READ_REPRESENTATION_ID),
+                List.of(CANONICAL_CHOOSE_REPRESENTATION_ID));
+
+        // An edit with a new conflict that no order inside the blocks repairs is refused, and nothing is written.
+        long revisionBeforeRefusal = storedMathPlan().getRevision();
+        String blocksBeforeRefusal = storedMathPlan().getBlocksJson();
+        var newConflict = List.of(
+                new LearnerLearningPlanApi.Block("first", "learning", CANONICAL_REPRESENTATION_CLUSTER_ID,
+                        "Erster Tag", day, day, null, List.of(CANONICAL_READ_REPRESENTATION_ID),
+                        List.of(CANONICAL_REPRESENTATION_CLUSTER_ID), true),
+                new LearnerLearningPlanApi.Block("second", "learning", CANONICAL_REPRESENTATION_CLUSTER_ID,
+                        "Zweiter Tag", day.plusDays(1), day.plusDays(1), null,
+                        List.of(CANONICAL_CHOOSE_REPRESENTATION_ID, CANONICAL_CREATE_REPRESENTATION_ID),
+                        List.of(CANONICAL_REPRESENTATION_CLUSTER_ID), true));
+        assertThatThrownBy(() -> learnerLearningPlanService.upsert(learnerId, CANONICAL_MATH_LANDSCAPE_ID,
+                new LearnerLearningPlanApi.UpsertRequest(revisionBeforeRefusal, "Darstellungen", newConflict), day))
+                .isInstanceOfSatisfying(LearningPlanPrerequisiteScheduleConflictException.class, exception ->
+                        assertThat(exception.getStatusCode()).isEqualTo(org.springframework.http.HttpStatus.BAD_REQUEST));
+        assertThat(storedMathPlan().getRevision()).isEqualTo(revisionBeforeRefusal);
+        assertThat(storedMathPlan().getBlocksJson()).isEqualTo(blocksBeforeRefusal);
+
+        // A backup restores the plan as it held it, valid and not outdated.
+        learnerService.importLearner(learnerId, backup);
+        assertThat(storedMathPlan().getCurriculumId())
+                .isNotEqualTo(LearnerLearningPlan.RESTORED_OUTDATED_CURRICULUM_ID);
+        assertThat(storedMathPlanBlocks()).isEqualTo(held);
+        assertThat(learnerLearningPlanService.getPlan(learnerId, CANONICAL_MATH_LANDSCAPE_ID, day).stale()).isFalse();
+
+        // A pause saves. Taking the pause back recreates the conflict, which the paused plan does not
+        // have today: under the rule "new means not in today's reading of the stored plan" it is new.
+        var paused = held.stream().map(block -> block.withActive(false)).toList();
+        assertThat(learnerLearningPlanService.upsert(learnerId, CANONICAL_MATH_LANDSCAPE_ID,
+                new LearnerLearningPlanApi.UpsertRequest(storedMathPlan().getRevision(), "Darstellungen", paused),
+                day).stale()).isFalse();
+        assertThat(storedMathPlanBlocks()).isEqualTo(paused);
+        long pausedRevision = storedMathPlan().getRevision();
+        assertThatThrownBy(() -> learnerLearningPlanService.upsert(learnerId, CANONICAL_MATH_LANDSCAPE_ID,
+                new LearnerLearningPlanApi.UpsertRequest(pausedRevision, "Darstellungen", held), day))
+                .isInstanceOf(LearningPlanPrerequisiteScheduleConflictException.class);
+        assertThat(storedMathPlanBlocks()).isEqualTo(paused);
+    }
+
+    /** Counter-probe: a stored plan whose due dates cannot be computed stays outdated when it is read. */
+    @Test
+    void aStoredPlanWhoseScheduleCannotBeComputedStaysOutdated() throws Exception {
+        prepareRepresentationLearningPlan();
+        LocalDate day = LocalDate.parse("2026-09-02");
+        // More active workdays than the schedule check computes (1,000), in an order that has no conflict.
+        List<LearnerLearningPlanApi.Block> tooLong = List.of(
+                new LearnerLearningPlanApi.Block("long", "learning", CANONICAL_REPRESENTATION_CLUSTER_ID,
+                        "Zu lang", day, day.plusDays(1_500), null,
+                        List.of(CANONICAL_CHOOSE_REPRESENTATION_ID, CANONICAL_CREATE_REPRESENTATION_ID),
+                        List.of(CANONICAL_REPRESENTATION_CLUSTER_ID), true));
+        LearnerLearningPlan record = storedMathPlan();
+        record.setBlocksJson(objectMapper.writeValueAsString(tooLong));
+        learnerLearningPlanRepository.saveAndFlush(record);
+        var scope = learnerService.getPlanningScope(learnerId, CANONICAL_MATH_LANDSCAPE_ID);
+        assertThat(LearnerLearningPlanService.normalizeBlocks(tooLong, scope, Set.of(), true)).isEqualTo(tooLong);
+        assertThatThrownBy(() -> learnerService.requireComputableLearningPlanSchedule(tooLong))
+                .isInstanceOf(LearningPlanPrerequisiteScheduleConflictException.class);
+
+        assertThat(learnerService.isLearningPlanCompatible(
+                learnerId, record.getCurriculumId(), CANONICAL_MATH_LANDSCAPE_ID, tooLong)).isFalse();
+        assertThat(learnerLearningPlanService.getPlans(learnerId, day).plans()).singleElement()
+                .satisfies(summary -> assertThat(summary.stale()).isTrue());
+        assertThat(storedMathPlanBlocks()).isEqualTo(tooLong);
+    }
+
+    private LearnerLearningPlan storedMathPlan() {
+        return learnerLearningPlanRepository
+                .findByLearner_SkillpilotIdAndLandscapeId(learnerId, CANONICAL_MATH_LANDSCAPE_ID).orElseThrow();
+    }
+
+    private List<LearnerLearningPlanApi.Block> storedMathPlanBlocks() throws Exception {
+        return objectMapper.readValue(storedMathPlan().getBlocksJson(),
+                new com.fasterxml.jackson.core.type.TypeReference<>() { });
+    }
+
+    /**
      * The handoff after a passed goal starts the plan's next goal only with AutoPilot on; with it off
      * the learner chooses (Product Owner, 1 December 2026, issue #230).
      */
@@ -1926,7 +2077,7 @@ public class LearnerServiceTest {
     }
 
     @Test
-    void currentPlanCompatibilityRejectsInvalidAtomsFocusAndPrerequisiteOrder() throws Exception {
+    void currentPlanCompatibilityRejectsInvalidAtomsAndFocusButNotPrerequisiteOrder() throws Exception {
         prepareRepresentationLearningPlan();
         LearnerLearningPlan plan = learnerLearningPlanRepository
                 .findByLearner_SkillpilotIdAndLandscapeId(learnerId, CANONICAL_MATH_LANDSCAPE_ID).orElseThrow();
@@ -1936,14 +2087,23 @@ public class LearnerServiceTest {
         assertThat(learnerService.isLearningPlanCompatible(
                 learnerId, "different-curriculum", plan.getLandscapeId(), blocks)).isFalse();
         for (List<String> invalidAtoms : List.of(
-                List.of("unknown-goal"), List.of(CANONICAL_REPRESENTATION_CLUSTER_ID),
-                List.of(CANONICAL_CREATE_REPRESENTATION_ID, CANONICAL_CHOOSE_REPRESENTATION_ID))) {
+                List.of("unknown-goal"), List.of(CANONICAL_REPRESENTATION_CLUSTER_ID))) {
             var changed = new com.skillpilot.backend.api.LearnerLearningPlanApi.Block(
                     original.id(), original.kind(), original.goalId(), original.title(), original.startDate(),
                     original.endDate(), original.date(), invalidAtoms);
             assertThat(learnerService.isLearningPlanCompatible(
                     learnerId, plan.getCurriculumId(), plan.getLandscapeId(), List.of(changed))).isFalse();
         }
+        // The order of a stored plan is checked when it is saved, not when it is read (Product
+        // Owner, 7 December 2026): a dependent stored before its prerequisite leaves it valid.
+        var reversed = new com.skillpilot.backend.api.LearnerLearningPlanApi.Block(
+                original.id(), original.kind(), original.goalId(), original.title(), original.startDate(),
+                original.endDate(), original.date(),
+                List.of(CANONICAL_CREATE_REPRESENTATION_ID, CANONICAL_CHOOSE_REPRESENTATION_ID));
+        assertThat(learnerService.learningPlanOrderConflicts(learnerId, List.of(reversed)))
+                .containsExactly(List.of(CANONICAL_CREATE_REPRESENTATION_ID, CANONICAL_CHOOSE_REPRESENTATION_ID));
+        assertThat(learnerService.isLearningPlanCompatible(
+                learnerId, plan.getCurriculumId(), plan.getLandscapeId(), List.of(reversed))).isTrue();
         // A single goal used as the focus of another goal is damage, never the trace of a
         // regrouping: one goal has no content that a new cut could move away.
         var wrongFocus = new com.skillpilot.backend.api.LearnerLearningPlanApi.Block(

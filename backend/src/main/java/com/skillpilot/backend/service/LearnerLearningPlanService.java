@@ -1711,14 +1711,30 @@ public class LearnerLearningPlanService {
         Map<Set<String>, Set<String>> capturedSelections =
                 LearnerService.learningPlanCapturedSelections(existingBlocks);
         learners.validateLearningPlanBlockFoci(skillpilotId, landscapeId, normalizedBlocks, capturedSelections);
-        normalizedBlocks = learners.orderLearningPlanBlocksByPrerequisites(
-                skillpilotId,
-                normalizedBlocks);
+        // The order is checked when a plan is saved, and the server repairs it where it can. Where it cannot, an order
+        // conflict the stored plan already had in today's reading refuses nothing, for example after a correction of
+        // the catalog added a prerequisite; only a new conflict does (Product Owner, 7 December 2026).
+        Set<List<String>> toleratedConflicts = Set.of();
+        try {
+            normalizedBlocks = learners.orderLearningPlanBlocksByPrerequisites(
+                    skillpilotId,
+                    normalizedBlocks);
+        } catch (LearningPlanPrerequisiteScheduleConflictException conflict) {
+            if (existing.isPresent()) {
+                toleratedConflicts = learners.storedLearningPlanOrderConflicts(skillpilotId, landscapeId, existingBlocks);
+            }
+            if (toleratedConflicts.isEmpty()) throw conflict;
+            normalizedBlocks = learners.orderLearningPlanBlocksByPrerequisites(
+                    skillpilotId,
+                    normalizedBlocks,
+                    toleratedConflicts);
+        }
         String fingerprint = learners.learningPlanFingerprint(
                 skillpilotId,
                 landscapeId,
                 normalizedBlocks,
-                capturedSelections);
+                capturedSelections,
+                toleratedConflicts);
         return new PreparedPlan(
                 learner,
                 landscapeId,
