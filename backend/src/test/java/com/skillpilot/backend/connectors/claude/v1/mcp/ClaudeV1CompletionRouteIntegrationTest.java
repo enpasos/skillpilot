@@ -5121,7 +5121,13 @@ class ClaudeV1CompletionRouteIntegrationTest {
                 if (upperLk) out.add(vertex);
                 if (upperGk && !learner) in.add(exponential);
             }
-            case "he-upper-0-e-1", "he-upper-0-e-1-special-points" -> in.add(vertex);
+            case "he-upper-0-e-1" -> {
+                in.add(vertex);
+                // Package MA (7 December 2026): the Abitur task LK A5 81798ff9 requires only c65ecabf, the goal it
+                // examines completely, and the task rule moves it to the end of the E.1 child of that goal.
+                if (learner && upperLk) in.add("81798ff9-cba0-5962-a95f-f930b543d606");
+            }
+            case "he-upper-0-e-1-special-points" -> in.add(vertex);
             default -> { }
         }
         return Map.entry(List.copyOf(out), List.copyOf(in));
