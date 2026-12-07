@@ -510,6 +510,126 @@ class ClaudeV1PublicRefreshFamilyIntegrationTest {
         }
     }
 
+    /**
+     * Over HTTP the MCP SDK checks the published input schema before the adapter
+     * ({@code io.modelcontextprotocol.util.ToolInputValidator}; the server's validator is
+     * {@code io.modelcontextprotocol.json.schema.jackson3.DefaultJsonSchemaValidator} on networknt
+     * json-schema-validator). Its message is both the error text the client sees and a WARN line
+     * of the server log, so it must not repeat a presented value. Each call below is refused by
+     * the schema and carries one value that must not come back: (a) the permanent ID as session,
+     * (b) a canary in an unknown field, (c) a canary of the wrong type in a required string field
+     * and in a required integer field, (d) an overlong string starting with a canary (in a field
+     * whose schema has a maximum length; set_skillpilot_active_goal's goalId has none, there the
+     * adapter enforces it), (e) a
+     * session of the right prefix with a 44-character canary body, (f) a canary in an enum field.
+     * None of them, nor the permanent ID or the live session, appears in the HTTP response or in
+     * the validator's log; no call reaches the facade or changes state.
+     */
+    @Test void aCallTheInputSchemaRefusesNeitherReturnsNorLogsThePresentedValues() throws Exception {
+        ClaudeV1TestFixtures.BoundLearner learner = ClaudeV1TestFixtures.createBoundLearner(learners, sessions, 4L);
+        String live = learner.connectionId();
+        String access = connect().path("access_token").asText();
+        String marker = UUID.randomUUID().toString().replace("-", "");
+        String unknownFieldCanary = "canaryUnknownField" + marker;
+        long numberCanary = 7_319_468_250_913L;
+        String integerFieldCanary = "canaryIntegerField" + marker;
+        String overlongCanary = "canaryOverlong" + marker;
+        String sessionBodyCanary = ("canarySessionBody" + marker + "AAAAAAAAAAAAAAAAAAAAAAAAAAAA").substring(0, 44);
+        String enumCanary = "canaryEnum" + marker;
+        String ratingCanary = "canaryRating" + marker;
+        String goalId = UUID.randomUUID().toString();
+
+        record Shape(String label, String tool, Map<String, Object> arguments, String presented) { }
+        Map<String, Object> activeGoal = Map.of("learningSessionId", live, "goalId", goalId,
+                "expectedStateVersion", 4, "clientRequestId", UUID.randomUUID().toString(), "language", "de");
+        List<Shape> shapes = List.of(
+                new Shape("a permanent ID as session", ClaudeV1Contract.TOOL_GET_COACH_CONTEXT,
+                        Map.of("learningSessionId", learner.learnerId(), "language", "de"), learner.learnerId()),
+                new Shape("b unknown field", ClaudeV1Contract.TOOL_GET_COACH_CONTEXT,
+                        Map.of("learningSessionId", live, "language", "de", "workFeedback", unknownFieldCanary),
+                        unknownFieldCanary),
+                new Shape("c number for a string", ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL,
+                        with(activeGoal, "goalId", numberCanary), Long.toString(numberCanary)),
+                new Shape("c string for an integer", ClaudeV1Contract.TOOL_SET_ACTIVE_GOAL,
+                        with(activeGoal, "expectedStateVersion", integerFieldCanary), integerFieldCanary),
+                new Shape("d overlong string", ClaudeV1Contract.TOOL_RENDER_GOAL_VISUALIZATION,
+                        Map.of("learningSessionId", live, "goalId", overlongCanary + "x".repeat(300),
+                                "expectedStateVersion", 4, "language", "de"), overlongCanary),
+                new Shape("e session with a 44-character body", ClaudeV1Contract.TOOL_GET_COACH_CONTEXT,
+                        Map.of("learningSessionId", ClaudeV1SessionTokenCodec.TOKEN_PREFIX + sessionBodyCanary,
+                                "language", "de"), sessionBodyCanary),
+                new Shape("f enum language", ClaudeV1Contract.TOOL_GET_COACH_CONTEXT,
+                        Map.of("learningSessionId", live, "language", enumCanary), enumCanary),
+                new Shape("f enum rating", ClaudeV1Contract.TOOL_REVIEW_MEMORY_PRACTICE_CARD,
+                        Map.of("learningSessionId", live, "goalId", goalId, "cardId", UUID.randomUUID().toString(),
+                                "reviewCapability", "syntheticReviewCapability", "rating", ratingCanary,
+                                "expectedStateVersion", 4, "clientRequestId", UUID.randomUUID().toString(),
+                                "language", "de"), ratingCanary));
+
+        Logger validatorLogger = (Logger) LoggerFactory.getLogger("io.modelcontextprotocol.util.ToolInputValidator");
+        ListAppender<ILoggingEvent> validatorLog = new ListAppender<>();
+        validatorLog.start();
+        Level previousLevel = validatorLogger.getLevel();
+        validatorLogger.setLevel(Level.TRACE);
+        validatorLogger.addAppender(validatorLog);
+        int sessionRows = sessionRows();
+        clearInvocations(facade);
+        try {
+            for (Shape shape : shapes) {
+                int eventsBefore = validatorLog.list.size();
+                HttpResponse<String> response = mcpResponse(access, "tools/call",
+                        Map.of("name", shape.tool(), "arguments", shape.arguments()));
+                assertEquals(200, response.statusCode(), shape.label());
+                JsonNode result = JSON.readTree(response.body()).path("result");
+                assertTrue(result.path("isError").asBoolean(), shape.label());
+                assertTrue(result.path("structuredContent").isMissingNode() || result.path("structuredContent").isNull(),
+                        shape.label());
+                String text = result.path("content").path(0).path("text").asText();
+                assertTrue(text.startsWith("Tool (" + shape.tool() + ") input validation failed"),
+                        shape.label() + ": the input schema refused the call");
+                System.out.println("Schema refusal, " + shape.label() + ": " + text
+                        .replace(shape.presented(), "<presented value>")
+                        .replace(learner.learnerId(), "<permanent ID>").replace(live, "<live session>"));
+                List<ILoggingEvent> logged = List.copyOf(validatorLog.list.subList(eventsBefore, validatorLog.list.size()));
+                assertFalse(logged.isEmpty(), shape.label() + ": the validator logged the refusal");
+                for (String value : List.of(shape.presented(), learner.learnerId(), live)) {
+                    assertFalse(response.body().contains(value), shape.label() + ": the response repeats a presented value");
+                    for (ILoggingEvent event : logged) {
+                        assertFalse(loggedText(event).contains(value),
+                                shape.label() + ": the validator log repeats a presented value");
+                    }
+                }
+            }
+        } finally {
+            validatorLogger.detachAppender(validatorLog);
+            validatorLogger.setLevel(previousLevel);
+        }
+        assertTrue(validatorLog.list.size() >= shapes.size());
+        verifyNoInteractions(facade);
+        assertEquals(4L, learners.findById(learner.learnerId()).orElseThrow().getCoachStateRevision());
+        assertEquals(sessionRows, sessionRows());
+        assertEquals(0, jdbc.queryForObject("SELECT COUNT(*) FROM claude_v1_session_idempotency WHERE token_hash = ?",
+                Integer.class, sessionTokens.hash(live)));
+    }
+
+    private static Map<String, Object> with(Map<String, Object> arguments, String key, Object value) {
+        Map<String, Object> changed = new LinkedHashMap<>(arguments);
+        changed.put(key, value);
+        return changed;
+    }
+
+    private static String loggedText(ILoggingEvent event) {
+        StringBuilder text = new StringBuilder(event.getFormattedMessage()).append(' ')
+                .append(event.getMessage()).append(' ')
+                .append(Arrays.toString(event.getArgumentArray())).append(' ')
+                .append(event.getMDCPropertyMap()).append(' ')
+                .append(event.getKeyValuePairs());
+        for (var thrown = event.getThrowableProxy(); thrown != null; thrown = thrown.getCause()) {
+            text.append(' ').append(thrown.getClassName()).append(' ').append(thrown.getMessage());
+        }
+        return text.toString();
+    }
+
     private int sessionRows() {
         return jdbc.queryForObject("SELECT COUNT(*) FROM claude_v1_learning_session", Integer.class);
     }
