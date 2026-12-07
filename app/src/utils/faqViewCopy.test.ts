@@ -53,6 +53,16 @@ for (const [copy, image, flashcard, voiceOff, reload, voiceOn] of [
   const positions = [voiceOff, reload, voiceOn].map(step => guidance.indexOf(step))
   assert(positions.every(position => position >= 0) && positions[0] < positions[1] && positions[1] < positions[2], 'Claude voice workaround keeps the off, reload, on sequence')
 }
+for (const [copy, rawText, toggle, renderer, reported, fallback] of [
+  [de, 'Rohtext', 'kurz aus und wieder ein', 'übernimmt Claude', 'an Anthropic gemeldet', 'im Textchat fortfahren'],
+  [en, 'raw text', 'off and on again', 'Claude renders the formulas', 'reported this behavior to Anthropic', 'continue in text chat'],
+] as const) {
+  const guidance = paragraphs(copy, 'claude', 'claude-voice-formulas')
+  assert(guidance.includes(rawText) && guidance.includes(toggle), 'Claude voice FAQ names raw formulas and the off-and-on workaround')
+  assert(guidance.includes(renderer) && guidance.includes(reported), 'formula display belongs to Claude and is reported to Anthropic')
+  assert(guidance.includes(fallback), 'text chat remains the fallback when formulas stay unrendered')
+}
+assert(JSON.stringify(ids(section(de, 'claude').questions)) === JSON.stringify(['claude-start', 'claude-app', 'claude-voice', 'claude-voice-formulas', 'continue-on-phone']), 'the formula entry follows the voice mode entry')
 assert(paragraphs(de, 'claude', 'continue-on-phone').includes('denselben bestehenden Chat') && paragraphs(en, 'claude', 'continue-on-phone').includes('same existing chat'), 'device switching keeps the existing Claude chat')
 assert(paragraphs(de, 'claude', 'continue-on-phone').includes('24 Stunden') && paragraphs(en, 'claude', 'continue-on-phone').includes('24 hours'), 'cross-device continuation respects session validity')
 assert(de.recommendation.paragraphs.some(item => item.includes('Git-Marketplace')) && en.recommendation.paragraphs.some(item => item.includes('Git marketplace')), 'the authorized ChatGPT desktop beta is visible alongside Claude')
