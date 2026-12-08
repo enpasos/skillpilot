@@ -72,12 +72,11 @@ class ClaudeV1CompletionRouteIntegrationTest {
     private static final String PROFILE = "automatic:personal-curriculum";
     private static final String MOTION_OPENING = "a4d4efe1-7d30-526b-ac9c-806113da4363";
     /**
-     * Since #428 (8 December 2026) the Grundkurs offers the Q4 tasks b585ff81 and f532c772: they no longer require a
-     * Leistungskurs goal that none of their parts examines. b585ff81 brings its preparation d05a146f into the Grundkurs
-     * learning basis.
+     * Since #428 (8 December 2026) the Grundkurs offers the Q4 task f532c772 "Relativitaet und Raumzeit": it no longer
+     * requires a Leistungskurs goal that none of its parts examines. The quantum task b585ff81 stays out of the
+     * Grundkurs: its own tags name the Leistungskurs only.
      */
-    private static final List<String> Q4_GRUNDKURS_SINCE_428 = List.of("b585ff81-6332-5d11-ae63-ee6a9928c00d",
-            "f532c772-7b6e-59aa-ad65-e0eeafc3767f", "d05a146f-7fcd-56ae-b9b9-b54203328579");
+    private static final String RELATIVITY_TASK_GRUNDKURS_SINCE_428 = "f532c772-7b6e-59aa-ad65-e0eeafc3767f";
     private static final String FALL_OPENING = "b4e95dce-8537-5e38-8aa6-0d9cfaa2b19e";
     // Since 3 December 2026 the task b4175564 belongs to the topic it examines, "Magnetisches Feld" in
     // Q1; its task-only section "Aufgaben zu Magnetfeldern und Induktion" stays without a goal, so a new
@@ -4702,13 +4701,7 @@ class ClaudeV1CompletionRouteIntegrationTest {
             // original learning state the block is complete, and continuation goes on beyond it to the fallback the
             // capture records for a complete block (see "-children-6" above).
             assertThat(historicalTargetCreditedInTheCourse(block, target)).as("only the course rule credits it").isTrue();
-            // Since #428 (8 December 2026) the Grundkurs offers b585ff81 again, which this block captured before the
-            // course rule: the replay passes it with the block, the learning state is further along, and the plan
-            // continues beyond the complete block with the first goal the Personal Curriculum then offers, no longer
-            // with the E.1 opening.
-            String beyond = block.atomicGoalIds().stream().anyMatch(Q4_GRUNDKURS_SINCE_428::contains)
-                    ? firstPersonalCurriculumGoal(physics, target) : MOTION_OPENING;
-            assertThat(offered).isEqualTo(beyond);
+            assertThat(offered).isEqualTo(MOTION_OPENING);
             assertContinuationBeyondTheBlock(block, target, offered, today);
             return;
         }
@@ -4716,14 +4709,6 @@ class ClaudeV1CompletionRouteIntegrationTest {
         // placement has emptied (PR #373; the capture of two such blocks records the earlier fallback).
         assertThat(offered).isEqualTo(target);
         assertHistoricalHessianResume(offered, today);
-    }
-
-    /** The first goal the learner's Personal Curriculum offers beyond the plan (atomic, not voluntary, not credited). */
-    private String firstPersonalCurriculumGoal(String subject, String target) {
-        return learners.getPersonalCurriculumSubjectFrontier(learnerId, subject).stream()
-                .filter(goal -> "atomic".equals(goal.type()) && !goal.voluntaryStudy() && !goal.id().equals(target)
-                        && !historicalTargetWaived(goal.id()))
-                .findFirst().orElseThrow().id();
     }
 
     private static java.util.stream.Stream<org.junit.jupiter.params.provider.Arguments> historicalQ4PlanSelections()
@@ -4824,8 +4809,10 @@ class ClaudeV1CompletionRouteIntegrationTest {
                 var expected = new java.util.LinkedHashSet<>(block.atomicGoalIds());
                 expected.addAll(DIODE_TASKS);
                 if (diodes) expected.remove(SEMICONDUCTOR_PREPARATIONS.getFirst());
-                // A new selection of Q4 in the Grundkurs also takes what #428 brought into the course.
-                if ("GK".equals(course) && section.endsWith("/physics-q4")) expected.addAll(Q4_GRUNDKURS_SINCE_428);
+                // A new selection of Q4 in the Grundkurs also takes the relativity task #428 brought into the course.
+                if ("GK".equals(course) && section.endsWith("/physics-q4")) {
+                    expected.add(RELATIVITY_TASK_GRUNDKURS_SINCE_428);
+                }
                 assertThat(fresh).containsExactlyInAnyOrderElementsOf(expected);
             }
         }

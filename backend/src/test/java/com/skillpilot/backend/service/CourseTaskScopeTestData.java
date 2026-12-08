@@ -24,15 +24,18 @@ public final class CourseTaskScopeTestData {
 
     /**
      * The tasks of Hessian upper-stage Physics the Grundkurs does not offer. Since #428 (8 December 2026) ab2b9c0f,
-     * b585ff81, eecb0af8 and f532c772 are no longer among them: they no longer require a Leistungskurs goal that none
-     * of their parts examines.
+     * eecb0af8 and f532c772 are no longer among them: they no longer require a Leistungskurs goal that none of their
+     * parts examines. b585ff81 stays out: its parts examine the energies in the infinite potential well, the probability
+     * reading of the wave function and the position-momentum uncertainty, which the Hessian Kerncurriculum assigns to the
+     * Leistungskurs (Q4.1), so since #428 its own tags name the Leistungskurs only.
      */
     public static final List<String> HESSIAN_PHYSICS_TASKS_OUTSIDE_GRUNDKURS = List.of(
             "0f5346d6-de1b-5e38-aaba-68db205e594b", "15cb40f1-e2d3-5754-9e7b-e8888fe78340",
             "22bdd29e-00d3-5d43-97d6-8b442b8bfc8c", "36d5b915-1cb8-5a05-b64a-5f9497a33d1f",
             "4a58df57-f791-502f-8b8d-9ba155e46035", "4daef009-6425-526a-8574-4fa75f28f946",
             "50328a4f-91e8-5c8b-8d61-8f9c98a5cddf", "5a5bc118-4420-5bb7-94c3-67837f2ce0dd",
-            "a3e22e70-6629-5c74-a8ae-a8c4f55c72a0", "a94f9b05-ecb1-5a13-8364-44c1c98be8e4");
+            "a3e22e70-6629-5c74-a8ae-a8c4f55c72a0", "a94f9b05-ecb1-5a13-8364-44c1c98be8e4",
+            "b585ff81-6332-5d11-ae63-ee6a9928c00d");
 
     private CourseTaskScopeTestData() {
     }

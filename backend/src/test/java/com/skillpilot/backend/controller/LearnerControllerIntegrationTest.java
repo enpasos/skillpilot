@@ -862,11 +862,11 @@ public class LearnerControllerIntegrationTest {
         // Hessian goal, was retired for all Länder on 25 Nov 2026 (221 before). 209 since the course rule of
         // 5 December 2026 (a course offers a task only when everything it requires belongs to the course): eleven
         // of the fourteen tasks this Grundkurs no longer offers, because each requires a Leistungskurs goal, were
-        // among them. 213 since #428 (8 December 2026): the Grundkurs offers four of those eleven tasks again,
-        // ab2b9c0f, b585ff81, eecb0af8 and f532c772, which no longer require a Leistungskurs goal that none of their
-        // parts examines.
+        // among them. 212 since #428 (8 December 2026): the Grundkurs offers three of those eleven tasks again,
+        // ab2b9c0f, eecb0af8 and f532c772, which no longer require a Leistungskurs goal that none of their parts
+        // examines; b585ff81 stays out, its own tags name the Leistungskurs only.
         assertThat(hessenLegacyEquivalentTopicIds(projection.seedAtomicGoalIds(), CANONICAL_PHYSICS_ROOT_ID))
-                .hasSize(213).doesNotContain("a9562b05-c54d-5635-9244-3f7dd24a8642")
+                .hasSize(212).doesNotContain("a9562b05-c54d-5635-9244-3f7dd24a8642")
                 .doesNotContainAnyElementsOf(CourseTaskScopeTestData.HESSIAN_PHYSICS_TASKS_OUTSIDE_GRUNDKURS);
         long expectedTopicGoals = hessenLegacyEquivalentTopicIds(projection.expectedLearningGoalIds(), CANONICAL_PHYSICS_ROOT_ID).size();
 
