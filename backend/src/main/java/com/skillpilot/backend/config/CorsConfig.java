@@ -47,10 +47,14 @@ public class CorsConfig {
                         .allowCredentials(false)
                         .maxAge(3600);
 
-                // Browser review credentials and bearer tokens stay on the page's origin.
+                // The review entrance is called by its own page. Like every other
+                // application route it accepts the configured first-party origins,
+                // which lets the local dev server reach it, but never a credential,
+                // and only the two methods and two headers the page sends.
                 registry.addMapping("/api/ui/review/**")
-                        .allowedOrigins()
+                        .allowedOrigins(origins)
                         .allowedMethods("GET", "POST")
+                        .allowedHeaders("Authorization", "Content-Type")
                         .allowCredentials(false);
 
                 registry.addMapping("/**")

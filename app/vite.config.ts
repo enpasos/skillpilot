@@ -3234,8 +3234,6 @@ export default defineConfig(({ mode }) => {
     ],
     server: {
       proxy: {
-        // The loopback review login verifies the browser's Origin against Host.
-        ...(useLocalApiProxy ? { '/api/ui/review/': { target: apiTarget, changeOrigin: false } } : {}),
         '/api': {
           target: apiTarget,
           changeOrigin: true,

@@ -142,8 +142,8 @@ def save_environment(path, action, entrance, username, hashed):
 
 
 def request(method, route, body=None, token=None):
-    # A browser sends its own origin with these calls. Send it as well, so that a proxy
-    # which makes the backend read the page's requests as cross-origin fails this check.
+    # A browser sends its own origin with these calls. Send it as well, so that this
+    # check fails if the backend ever refuses the page's own origin.
     headers = {"Accept": "application/json", "Origin": "https://" + REVIEW_HOST}
     if body is not None:
         headers["Content-Type"] = "application/json"
