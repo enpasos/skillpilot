@@ -1024,8 +1024,29 @@ holds of a learner's requests, the hoster's snapshots, the retention wording
 of the privacy notice, host acceptance on the deployed candidate with the
 demo recording, and the attestations in the portal. The terms and imprint
 addresses (`/legal`, `/imprint`) answer a client without JavaScript with the
-empty app shell, unlike `/privacy`; static pages with the same text are
-planned.
+empty app shell, unlike `/privacy`.
+
+That evening the Product Owner decided nine open points, following Claude's
+recommendations. (1) The system journal gets a time limit of 30 days for the
+whole machine (a journald drop-in with `MaxRetentionSec=30day` and
+`MaxFileSec=1day`); the step is prepared as commands for him and not yet run.
+(2) The age boundary of the ChatGPT lane is OpenAI's own: at least 13 or the
+higher minimum age of the learner's country, and under 18 with the permission
+of a parent or guardian. The ChatGPT start already asks for it; a paragraph in
+the terms follows with the next terms version, together with the sentences on
+the inactivity period. (3) The privacy notice names the retention periods of
+backups and logs and describes the review entrance, and it goes online before
+the submission; a changed privacy notice asks no learner for a new acceptance,
+a new terms version asks every learner. (4) If the nginx access log holds a
+learner's ID in the request path, access logging is switched off for
+`/api/ui/learners/`. (5) Snapshots of the hoster are a fact to learn; their
+period goes into the text of (3). (6) An entry "Kartenübung fortsetzen" in the
+Cockpit is built only as a fallback, and only if the run in the desktop client
+shows the need (§7.2). (7) Host acceptance and the demo recording follow the
+correction of the flashcard component. (8) Claude plugin 1.2.3 with the
+missing listing fields is prepared and published only after Anthropic's
+decision. (9) Static pages for `/legal` and `/imprint` are not built now. The
+wording of (2) and (3) waits for his approval; nothing of it is online.
 
 **The context of a saved result hides the other goals (5 December 2026).** The
 context that `set_skillpilot_mastery` returns leaves `frontier` empty beside
@@ -5314,6 +5335,25 @@ Interpretation:
   with an open microphone, where every coach reply or repeated start call can
   take the card out of the learner's view. Keeping the card visible is a matter
   of the component and its host, not of this rule.
+* The component keeps a running practice usable while the conversation goes on
+  (8 December 2026). The Codex client hides the component whenever its place in
+  the thread disappears, which voice causes each time the coach speaks; the
+  instance and its state survive, and after five minutes out of view it is
+  built anew from the original result (finding from the client's own code, see
+  `ai/openai app/README.md`; not yet observed in the desktop client). Therefore:
+  one control "Im Blick behalten" / "Keep in view" asks the host, on the
+  learner's click only, for a display mode beside the conversation (`pip` where
+  offered, else `fullscreen`, in the Codex client a tab in the side panel) and
+  offers the way back; a rebuilt component restores card, side, ratings and
+  progress from the host's widget state in every order of delivery and writes
+  no state before the learner acts; and when the server refuses a rating
+  because the card is no longer due (private result marker
+  `_meta.skillpilotMemoryCardError = "CARD_NOT_DUE"`, ChatGPT lane only) or the
+  state version is stale, the component records nothing, says so and reads the
+  due cards once. The host is never recognised by its name. A changed component
+  is a new content-addressed resource: the start tool's resource URI and the
+  advertised contract fingerprint change with it, and its predecessor stays
+  served byte for byte.
 * Normal in-chat card practice and strict Verified Recall are separate modes.
   Only Verified Recall can supply the hard, no-help evidence used by the
   memory-goal mastery rule. Completing today's due cards must not be described

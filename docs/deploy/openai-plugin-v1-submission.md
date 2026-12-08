@@ -56,13 +56,32 @@ Beobachtung und kein aufgezeichneter Nachweis:
 - Das Protokoll des Backends im Systemjournal hat keine zeitliche Grenze. Sein
   ältester Eintrag stammt vom 16. Oktober 2026.
 
-Offen sind eine zeitliche Grenze für das Systemjournal, was das
-Zugriffsprotokoll von nginx von den Anfragen einer Lernperson enthält, die
-Snapshots des Hosters, der Wortlaut zur Aufbewahrung in der
-Datenschutzerklärung, die Altersgrenzen und die rechtlichen Bestätigungen im
-Portal. Auch das Deployment des Prüf-Logins, seine Einrichtung und Prüfung,
-Hostabnahme, Demoaufnahme, Portalprüfung, Einreichung und Veröffentlichung
-stehen aus.
+Der Product Owner hat am Abend des 8. Dezember 2026 entschieden:
+
+- Das Systemjournal erhält eine zeitliche Grenze von 30 Tagen für die ganze
+  Maschine. Der Schritt ist für ihn vorbereitet und noch nicht ausgeführt.
+- Die Altersgrenze der ChatGPT-Spur ist die von OpenAI: mindestens 13 Jahre
+  oder das höhere Mindestalter des Landes der Lernperson, unter 18 mit der
+  Erlaubnis eines Elternteils oder einer erziehungsberechtigten Person. Der
+  ChatGPT-Start fragt das bereits ab. Ein Absatz in den Nutzungsbedingungen
+  folgt mit deren nächster Version.
+- Die Datenschutzerklärung nennt die Aufbewahrungsfristen der Sicherungskopien
+  und Protokolle und beschreibt den Prüfzugang. Sie geht vor der Einreichung
+  online.
+- Enthält das Zugriffsprotokoll von nginx die ID einer Lernperson im Pfad der
+  Anfrage, wird die Zugriffsprotokollierung für `/api/ui/learners/`
+  abgeschaltet.
+- Die Frist der Snapshots des Hosters, falls es welche gibt, kommt in den Text
+  zur Aufbewahrung.
+- Hostabnahme und Demoaufnahme folgen auf die Korrektur der
+  Karteikarten-Komponente (Pull Request #440).
+
+Offen sind der Serverschritt für das Systemjournal, was das Zugriffsprotokoll
+von nginx von den Anfragen einer Lernperson enthält, ob der Hoster Snapshots
+anlegt, die Freigabe des Wortlauts zu Aufbewahrung und Alter durch den Product
+Owner und die rechtlichen Bestätigungen im Portal. Auch das Deployment des
+Prüf-Logins, seine Einrichtung und Prüfung, Hostabnahme, Demoaufnahme,
+Portalprüfung, Einreichung und Veröffentlichung stehen aus.
 
 Der dauerhafte Name ist **SkillPilot Coach**; der exakte MCP-Endpunkt ist
 `https://mcp-openai.skillpilot.com/mcp`. Identität und Endpunkt bleiben über

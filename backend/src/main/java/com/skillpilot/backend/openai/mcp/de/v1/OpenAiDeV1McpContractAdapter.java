@@ -45,6 +45,7 @@ import com.skillpilot.backend.openai.mcp.de.OpenAiDeCoachContextProjector;
 import com.skillpilot.backend.openai.mcp.de.OpenAiDeCoachIdentityResolver;
 import com.skillpilot.backend.openai.mcp.de.OpenAiDeMcpTelemetry;
 import com.skillpilot.backend.service.CoachAutopilotChoiceRequest;
+import com.skillpilot.backend.service.LearnerService;
 import com.skillpilot.backend.service.StoredUnitIds;
 import com.skillpilot.backend.service.OpenAiDeLearningSessionRequiredException;
 import com.skillpilot.backend.service.LearnerLearningPlanService.CoachPlanGoal;
@@ -3558,7 +3559,17 @@ public final class OpenAiDeV1McpContractAdapter {
             OpenAiDeV1SessionMetadata metadata) {
         int status = exception.getStatusCode().value();
         if (status == 409) {
-            return conflictResult(metadata);
+            McpSchema.CallToolResult conflict = conflictResult(metadata);
+            if (REVIEW_MEMORY_PRACTICE_CARD.equals(toolName)
+                    && LearnerService.MEMORY_PRACTICE_CARD_NOT_DUE_REASON.equals(exception.getReason())) {
+                return McpSchema.CallToolResult.builder()
+                        .isError(true)
+                        .content(conflict.content())
+                        .structuredContent(conflict.structuredContent())
+                        .meta(Map.of("skillpilotMemoryCardError", "CARD_NOT_DUE"))
+                        .build();
+            }
+            return conflict;
         }
         if (status == 401) {
             telemetry.recordOperational(Event.UNAUTHORIZED);

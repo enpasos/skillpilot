@@ -1,4 +1,5 @@
 import css from "./memory-card-practice.css";
+import type { McpUiDisplayMode, McpUiHostContext } from "@modelcontextprotocol/ext-apps";
 import { renderMemoryCardContent } from "./memory-card-content";
 import {
   MemoryCardPracticeBridge,
@@ -13,6 +14,7 @@ import {
   createMemoryCardStartArguments,
   createMemoryCardReviewArguments,
   memoryCardPracticeFromToolResult,
+  memoryCardPracticeConflict,
   memoryCardReviewReceiptFromToolResult,
   type MemoryCardPractice,
   type MemoryCardReviewArguments,
@@ -25,6 +27,8 @@ type OpenAiCompatibilityWindow = Window & {
     toolOutput?: unknown;
     widgetState?: unknown;
     setWidgetState?: (state: unknown) => void;
+    displayMode?: McpUiDisplayMode;
+    requestDisplayMode?: (params: { mode: McpUiDisplayMode }) => Promise<{ mode: McpUiDisplayMode } | void>;
   };
 };
 
@@ -33,11 +37,14 @@ type OpenAiSetGlobalsEvent = CustomEvent<{
     toolResponseMetadata?: unknown;
     toolOutput?: unknown;
     widgetState?: unknown;
+    displayMode?: McpUiDisplayMode;
   };
 }>;
 
 type Copy = {
   appTitle: string;
+  keepInView: string;
+  backToChat: string;
   goalLabel: string;
   progress: (due: number, total: number) => string;
   front: string;
@@ -48,6 +55,8 @@ type Copy = {
   known: string;
   ratedNotKnown: string;
   ratedKnown: string;
+  cardNotDue: string;
+  practiceChanged: string;
   previous: string;
   next: string;
   batchComplete: string;
@@ -82,6 +91,8 @@ type MemoryCardPracticeWidgetState = {
 const COPY: Record<"de" | "en", Copy> = {
   de: {
     appTitle: "Karteikarten lernen",
+    keepInView: "Im Blick behalten",
+    backToChat: "Zurück in den Chat",
     goalLabel: "Lernziel",
     progress: (due, total) => `Heute noch: ${due} von ${total}`,
     front: "Vorderseite",
@@ -92,6 +103,8 @@ const COPY: Record<"de" | "en", Copy> = {
     known: "Gewusst",
     ratedNotKnown: "Bewertet: Noch nicht gewusst",
     ratedKnown: "Bewertet: Gewusst",
+    cardNotDue: "Die eben gezeigte Karte ist nicht mehr fällig; es wurde nichts gespeichert. Es geht mit den fälligen Karten weiter.",
+    practiceChanged: "Der Lernstand hat sich geändert; die Bewertung wurde nicht gespeichert. Es geht mit den fälligen Karten weiter.",
     previous: "Zurück",
     next: "Weiter",
     batchComplete: "Dieser Stapel ist bewertet.",
@@ -112,6 +125,8 @@ const COPY: Record<"de" | "en", Copy> = {
   },
   en: {
     appTitle: "Learn with flashcards",
+    keepInView: "Keep in view",
+    backToChat: "Back to the chat",
     goalLabel: "Learning goal",
     progress: (due, total) => `Due today: ${due} of ${total}`,
     front: "Front",
@@ -122,6 +137,8 @@ const COPY: Record<"de" | "en", Copy> = {
     known: "Got it",
     ratedNotKnown: "Rated: Not yet",
     ratedKnown: "Rated: Got it",
+    cardNotDue: "The card just shown is no longer due; nothing was saved. Practice continues with the cards that are due.",
+    practiceChanged: "Your learning state has changed; the rating was not saved. Practice continues with the cards that are due.",
     previous: "Previous",
     next: "Next",
     batchComplete: "This batch is rated.",
@@ -154,16 +171,27 @@ if (!rootElement) throw new Error("Missing memory-card practice root");
 const root: HTMLElement = rootElement;
 const compatibilityWindow = window as OpenAiCompatibilityWindow;
 const gate = new MemoryCardSubmissionGate();
-const bridge = new MemoryCardPracticeBridge(applyToolResult);
+const displaySlot = element("div", "display-mode-slot");
+const displayButton = button("", "button display-mode-button");
+displayButton.addEventListener("click", () => void changeDisplayMode());
+const bridge = new MemoryCardPracticeBridge(applyToolResult, receiveDisplayContext);
+
+let hasHostContext = false;
+let hostDisplayMode: McpUiDisplayMode | undefined;
+let compatibilityMode = compatibilityWindow.openai?.displayMode;
+let availableDisplayModes: McpUiDisplayMode[] = [];
 
 let practice: MemoryCardPractice | undefined;
 let activeCardIndex = 0;
 let answerRevealed = false;
 let pendingReview: MemoryCardReviewArguments | undefined;
 let pendingBatchRequest: MemoryCardStartArguments | undefined;
+let reviewNotice: string | undefined;
 let keyboardEnabled = false;
 let cardRatings = new Map<string, MemoryCardRating>();
 let batchStartStateVersion = 0;
+let bootstrapWidgetState: unknown;
+let locallyChanged = false;
 let bootstrapTimer: number | undefined = window.setTimeout(
   () => renderError(undefined, COPY.en),
   BOOTSTRAP_TIMEOUT_MS
@@ -172,20 +200,10 @@ let bootstrapTimer: number | undefined = window.setTimeout(
 window.addEventListener(
   "openai:set_globals",
   (event) => {
-    const globals = (event as OpenAiSetGlobalsEvent).detail?.globals;
-    if (!globals) return;
-    if (
-      globals.toolResponseMetadata === undefined &&
-      globals.toolOutput === undefined
-    ) {
-      if (
-        globals.widgetState !== undefined &&
-        practice &&
-        restoreSafeWidgetState(globals.widgetState, practice)
-      ) {
-        renderPractice(practice);
-      }
-      return;
+    const globals = (event as OpenAiSetGlobalsEvent).detail?.globals ?? {};
+    if (globals.displayMode !== undefined) {
+      compatibilityMode = globals.displayMode;
+      updateDisplayControl();
     }
     acceptToolResult(
       globals.toolResponseMetadata,
@@ -216,16 +234,24 @@ function applyToolResult(result: MemoryCardPracticeToolResult): void {
 function acceptToolResult(
   result: unknown,
   stateVersionSource?: unknown,
-  widgetStateSource?: unknown
+  widgetStateSource = compatibilityWindow.openai?.widgetState
 ): void {
   if (pendingReview || pendingBatchRequest) return;
-  const next = memoryCardPracticeFromToolResult(result, {
+  const next = result === undefined ? undefined : memoryCardPracticeFromToolResult(result, {
     stateVersionSource,
     allowMetadataStateVersion: practice === undefined
   });
-  if (!next) return;
-  if (practice && next.expectedStateVersion <= practice.expectedStateVersion) return;
-  adoptPractice(next, widgetStateSource);
+  if (next && (!practice || next.expectedStateVersion > practice.expectedStateVersion)) {
+    reviewNotice = undefined;
+    adoptPractice(next, widgetStateSource ?? bootstrapWidgetState);
+    bootstrapWidgetState = undefined;
+  } else if (practice) {
+    // Both channels can deliver the same batch. Its second delivery may be
+    // the first one with the stored state, including in a globals-only event.
+    if (restoreSafeWidgetState(widgetStateSource, practice)) renderPractice(practice);
+  } else if (widgetStateSource !== undefined) {
+    bootstrapWidgetState = widgetStateSource;
+  }
 }
 
 function adoptPractice(next: MemoryCardPractice, widgetStateSource?: unknown): void {
@@ -237,9 +263,9 @@ function adoptPractice(next: MemoryCardPractice, widgetStateSource?: unknown): v
   pendingReview = undefined;
   pendingBatchRequest = undefined;
   cardRatings = new Map();
+  locallyChanged = false;
   restoreSafeWidgetState(widgetStateSource, next);
   document.documentElement.lang = next.communicationLocale;
-  persistSafeWidgetState();
   renderPractice(practice);
 }
 
@@ -252,7 +278,7 @@ function renderPractice(current: MemoryCardPractice): void {
   }
 
   keyboardEnabled = true;
-  const shell = practiceShell(current, copy);
+  const shell = practiceShell(current, copy, true);
   const stage = element("div", "card-stage");
   const previous = navigationButton(
     copy.previous,
@@ -378,6 +404,7 @@ async function submitReview(args: MemoryCardReviewArguments, copy: Copy): Promis
   // Set this only after acquiring the single-flight gate. A stale second click
   // must not replace the idempotency key used by a possible retry.
   pendingReview = args;
+  reviewNotice = undefined;
   renderBusy(practice, copy);
 
   try {
@@ -386,7 +413,16 @@ async function submitReview(args: MemoryCardReviewArguments, copy: Copy): Promis
       REVIEW_TIMEOUT_MS
     );
     if (!gate.isCurrent(generation)) return;
-    if (result.isError === true) throw new Error("tool-error");
+    if (result.isError === true) {
+      const conflict = memoryCardPracticeConflict(result);
+      if (!conflict || !practice) throw new Error("tool-error");
+      reviewNotice = conflict.reason === "card-not-due" ? copy.cardNotDue : copy.practiceChanged;
+      const reload = { ...createMemoryCardStartArguments(practice), expectedStateVersion: conflict.stateVersion };
+      pendingReview = undefined;
+      gate.finish(generation);
+      void loadNextBatch(reload, copy);
+      return;
+    }
     const receipt = memoryCardReviewReceiptFromToolResult(result);
     const current = practice;
     if (!receipt) throw new Error("missing-review-receipt");
@@ -429,7 +465,14 @@ async function loadNextBatch(
       REVIEW_TIMEOUT_MS
     );
     if (!gate.isCurrent(generation)) return;
-    if (result.isError === true) throw new Error("tool-error");
+    if (result.isError === true) {
+      // If the state changed again, only the learner's retry may read the next version.
+      const conflict = memoryCardPracticeConflict(result);
+      if (conflict?.reason === "stale-version") {
+        pendingBatchRequest = { ...args, expectedStateVersion: conflict.stateVersion };
+      }
+      throw new Error("tool-error");
+    }
     const next = memoryCardPracticeFromToolResult(result, {
       allowMetadataStateVersion: false
     });
@@ -438,6 +481,7 @@ async function loadNextBatch(
       throw new Error("batch-goal-mismatch");
     }
     adoptPractice(next);
+    persistSafeWidgetState();
   } catch {
     if (gate.isCurrent(generation)) renderError(practice, copy, true);
   } finally {
@@ -536,7 +580,7 @@ function renderStatus(
   isError: boolean
 ): void {
   keyboardEnabled = false;
-  const shell = practiceShell(current, copy);
+  const shell = practiceShell(current, copy, !isError);
   const panel = element("section", `status-panel${isError ? " status-error" : ""}`);
   panel.setAttribute("role", isError ? "alert" : "status");
   const title = document.createElement("h2");
@@ -548,7 +592,7 @@ function renderStatus(
   root.replaceChildren(shell);
 }
 
-function practiceShell(current: MemoryCardPractice, copy: Copy): HTMLElement {
+function practiceShell(current: MemoryCardPractice, copy: Copy, withDisplayControl = false): HTMLElement {
   const shell = element("article", "practice-shell");
   const header = element("header", "practice-header");
   const eyebrow = element("p", "eyebrow");
@@ -568,9 +612,77 @@ function practiceShell(current: MemoryCardPractice, copy: Copy): HTMLElement {
     : Math.min(100, (current.progress.scheduled / current.progress.total) * 100);
   value.style.width = `${percent}%`;
   track.append(value);
-  header.append(eyebrow, title, progressCopy, track);
+  const headerRow = element("div", "practice-header-row");
+  headerRow.append(eyebrow);
+  if (withDisplayControl) {
+    headerRow.append(displaySlot);
+    updateDisplayControl();
+  }
+  header.append(headerRow, title, progressCopy, track);
   shell.append(header);
+  if (reviewNotice) {
+    const notice = element("p", "status-copy");
+    notice.setAttribute("role", "status");
+    notice.textContent = reviewNotice;
+    shell.append(notice);
+  }
   return shell;
+}
+
+function receiveDisplayContext(context: McpUiHostContext): void {
+  hasHostContext = true;
+  if (context.availableDisplayModes !== undefined) availableDisplayModes = context.availableDisplayModes;
+  if (context.displayMode !== undefined) hostDisplayMode = context.displayMode;
+  updateDisplayControl();
+}
+
+function nextDisplayMode(): McpUiDisplayMode | undefined {
+  const mode = hostDisplayMode ?? compatibilityMode ?? compatibilityWindow.openai?.displayMode;
+  if (mode === "inline") {
+    if (availableDisplayModes.includes("pip")) return "pip";
+    if (availableDisplayModes.includes("fullscreen")) return "fullscreen";
+  } else if ((mode === "pip" || mode === "fullscreen") &&
+             (hasHostContext || compatibilityWindow.openai?.requestDisplayMode)) {
+    return "inline";
+  }
+}
+
+function updateDisplayControl(): void {
+  const mode = nextDisplayMode();
+  if (!practice || !mode) {
+    displaySlot.replaceChildren();
+    return;
+  }
+  const copy = COPY[practice.communicationLocale];
+  displayButton.textContent = mode === "inline" ? copy.backToChat : copy.keepInView;
+  if (!displaySlot.children.length) displaySlot.append(displayButton);
+}
+
+async function changeDisplayMode(): Promise<void> {
+  const mode = nextDisplayMode();
+  if (!mode) return;
+  try {
+    if (hasHostContext) {
+      try {
+        hostDisplayMode = await bridge.requestDisplayMode(mode);
+        updateDisplayControl();
+        return;
+      } catch (error) {
+        // Only a missing JSON-RPC method permits a second path. A refusal is final.
+        if (objectRecord(error)?.code !== -32601) return;
+      }
+    }
+    const globals = compatibilityWindow.openai;
+    const reply = await globals?.requestDisplayMode?.({ mode });
+    const actualMode = reply?.mode ?? globals?.displayMode;
+    if (actualMode) {
+      hostDisplayMode = undefined;
+      compatibilityMode = actualMode;
+      updateDisplayControl();
+    }
+  } catch {
+    // The host can decline a presentation change while the card remains usable.
+  }
 }
 
 function cardSide(labelText: string, textContent: string): HTMLElement {
@@ -608,6 +720,7 @@ function navigationButton(
 function flipCard(): void {
   const current = practice;
   if (!keyboardEnabled || !current?.cardBatch.cards[activeCardIndex]) return;
+  reviewNotice = undefined;
   answerRevealed = !answerRevealed;
   persistSafeWidgetState();
   renderPractice(current);
@@ -618,6 +731,7 @@ function navigateCard(offset: -1 | 1): void {
   if (!keyboardEnabled || !current) return;
   const nextIndex = activeCardIndex + offset;
   if (nextIndex < 0 || nextIndex >= current.cardBatch.cards.length) return;
+  reviewNotice = undefined;
   activeCardIndex = nextIndex;
   answerRevealed = false;
   persistSafeWidgetState();
@@ -691,6 +805,7 @@ async function openCockpit(url: string): Promise<void> {
 function persistSafeWidgetState(): void {
   const current = practice;
   if (!current) return;
+  locallyChanged = true;
   try {
     const state: MemoryCardPracticeWidgetState = {
       version: 1,
@@ -725,6 +840,7 @@ function restoreSafeWidgetState(
     candidate.batchStartStateVersion !== batchStartStateVersion ||
     !isNonNegativeInteger(candidate.expectedStateVersion) ||
     candidate.expectedStateVersion < current.expectedStateVersion ||
+    (locallyChanged && candidate.expectedStateVersion === current.expectedStateVersion) ||
     !isNonNegativeInteger(candidate.activeCardIndex) ||
     candidate.activeCardIndex >= current.cardBatch.cards.length ||
     typeof candidate.answerRevealed !== "boolean" ||
@@ -752,6 +868,16 @@ function restoreSafeWidgetState(
     restoredRatings.set(card.id, rating);
   }
 
+  // Repeated snapshots must leave the focused control attached to the DOM.
+  if (
+    candidate.expectedStateVersion === current.expectedStateVersion &&
+    candidate.activeCardIndex === activeCardIndex &&
+    candidate.answerRevealed === answerRevealed &&
+    progress.due === current.progress.due &&
+    progress.scheduled === current.progress.scheduled &&
+    current.cardBatch.cards.every(card => restoredRatings.get(card.id) === cardRatings.get(card.id))
+  ) return false;
+
   practice = {
     ...current,
     expectedStateVersion: candidate.expectedStateVersion,
@@ -761,9 +887,16 @@ function restoreSafeWidgetState(
       total: progress.total
     }
   };
-  activeCardIndex = candidate.activeCardIndex;
-  answerRevealed = candidate.answerRevealed;
+  if (locallyChanged) {
+    // The learner already browsed this batch. Keep that position, side and
+    // any confirmed local ratings while recovering the newer server progress.
+    for (const [id, rating] of cardRatings) restoredRatings.set(id, rating);
+  } else {
+    activeCardIndex = candidate.activeCardIndex;
+    answerRevealed = candidate.answerRevealed;
+  }
   cardRatings = restoredRatings;
+  if (locallyChanged) persistSafeWidgetState();
   return true;
 }
 

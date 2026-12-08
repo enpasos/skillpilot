@@ -113,6 +113,56 @@ it does not show the goal text or cockpit link. Bare MCP `ImageContent` is not
 used as a visibility contract. Eligibility is derived from SkillPilot session
 state and is not gated by `openai/userAgent` or another client-surface hint.
 
+## Flashcard practice
+
+The flashcard component is the second MCP Apps UI resource, built from
+`widget/src/memory-card-practice-main.ts` and bound to
+`start_skillpilot_memory_practice`. Three properties keep a running practice
+usable while the conversation goes on (8 December 2026):
+
+- **Keep in view.** On a loaded practice the component shows one control,
+  "Im Blick behalten" / "Keep in view", while the host lists a display mode
+  that stays visible beside the conversation. A click asks the host for `pip`
+  where it is offered and for `fullscreen` otherwise; the same place then
+  offers "Zurück in den Chat" / "Back to the chat". The component requests
+  nothing without the learner's click, follows the mode the host grants, and
+  does not look at the host's name.
+- **Rebuilt instance.** A host may hide the iframe and build it anew later. The
+  component restores card, side, ratings, progress and state version from the
+  host's widget state whether the tool result arrives through the
+  `window.openai` globals, through `openai:set_globals` or as an MCP Apps
+  notification, and it writes no state before the learner acts. The state holds
+  no card text, no learning session value and no review capability.
+- **Refused rating.** When the server refuses a rating because the card is no
+  longer due (private result marker
+  `_meta.skillpilotMemoryCardError = "CARD_NOT_DUE"`) or because the state
+  version is stale, the component records nothing, says so, and reads the due
+  cards once at the version the refusal names. Only a successful receipt
+  records a rating.
+
+### What the Codex client does with the component
+
+Read on 8 December 2026 from the webview bundle of the Codex VS Code extension
+26.51201, which the desktop client shares; not observed in the running desktop
+client.
+
+- The thread is a virtualized list. In voice it is rebuilt as a timeline whose
+  segments are split and moved while the coach speaks. The component's anchor
+  disappears then, and the host sets the iframe to `display:none`. The instance
+  and its widget state stay alive.
+- After five minutes without a visible anchor the iframe is destroyed. When
+  the anchor is back, a new iframe gets the original tool result with `_meta`
+  and the stored widget state, through the globals and as MCP Apps
+  notifications.
+- The widget state is kept in memory only for local Codex threads: it is gone
+  after a restart of the app.
+- The host offers `inline` and `fullscreen` and refuses `pip`. `fullscreen` is
+  a tab in the side panel beside the thread: the same iframe, outside the
+  virtualized list, never destroyed for being off-screen.
+
+Whether that side panel stays visible in the desktop client's voice
+presentation is settled only by a run in the real client.
+
 ## Product plugin source
 
 The installable V1 plugin source is maintained at

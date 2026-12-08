@@ -3946,8 +3946,8 @@ public class LearnerServiceTest {
                                 SEK1_CORE_FORMULAS_FLASHCARDS_ID,
                                 firstCardId,
                                 "known")))
-                .isInstanceOf(ResponseStatusException.class)
-                .hasMessageContaining("not due");
+                .isInstanceOfSatisfying(ResponseStatusException.class, failure ->
+                        assertThat(failure.getReason()).isEqualTo(LearnerService.MEMORY_PRACTICE_CARD_NOT_DUE_REASON));
     }
 
     @Test
@@ -4135,7 +4135,8 @@ public class LearnerServiceTest {
         assertThat(afterRemoval.progress()).isEqualTo(new com.skillpilot.backend.api.MemoryPracticeProgress(2, 0, 2));
         assertThatThrownBy(() -> learnerService.reviewMemoryPracticeCard(learnerId, "de",
                 new MemoryPracticeReviewRequest(PHYSICS_E_PHASE_DECK_ID, "physics_e_cov_010", "known", unit)))
-                .isInstanceOf(ResponseStatusException.class).hasMessageContaining("not due");
+                .isInstanceOfSatisfying(ResponseStatusException.class, failure ->
+                        assertThat(failure.getReason()).isEqualTo(LearnerService.MEMORY_PRACTICE_CARD_NOT_DUE_REASON));
         assertThat(learnerService.getMastery(learnerId).getOrDefault(PHYSICS_E_PHASE_DECK_ID, 0.0)).isZero();
 
         // The check is proposed only once every open card of the context was known twice.
