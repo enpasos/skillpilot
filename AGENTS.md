@@ -5292,7 +5292,15 @@ Interpretation:
   local operations and must not call a tool or write learner state. The model
   starts the component exactly once; after a bounded batch has been reviewed,
   only the component may call the start tool again with the newest state version
-  to load the next due batch.
+  to load the next due batch. Since 8 December 2026 the start result with cards
+  hands the practice over in its text: the coach replies with at most one short
+  sentence and waits; thinking aloud, a pause or silence asks for nothing (no
+  tool call, no card, no rating); an explicit question is answered briefly with
+  the practice left open; the cards are opened again only on the learner's
+  explicit request. It stands in the result because it must hold at once, also
+  with an open microphone, where every coach reply or repeated start call can
+  take the card out of the learner's view. Keeping the card visible is a matter
+  of the component and its host, not of this rule.
 * Normal in-chat card practice and strict Verified Recall are separate modes.
   Only Verified Recall can supply the hard, no-help evidence used by the
   memory-goal mastery rule. Completing today's due cards must not be described

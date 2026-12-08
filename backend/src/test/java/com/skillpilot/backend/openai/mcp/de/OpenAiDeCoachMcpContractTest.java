@@ -2409,6 +2409,10 @@ class OpenAiDeCoachMcpContractTest {
                         "card-public-id",
                         "card-second")
                 .contains("Karteikartenlernen")
+                // The handover: from here on the coach waits, and thinking aloud asks for nothing.
+                .contains("antworte mit höchstens einem kurzen Satz und warte dann",
+                        "Lautes Denken", "kein Auftrag", "rufe dann kein Werkzeug auf",
+                        "nur dann erneut, wenn die lernende Person ausdrücklich darum bittet")
                 .doesNotContain("beherrscht", "Mastery gespeichert");
         Map<String, Object> component = memoryPracticeComponent(result);
         assertThat(component)
@@ -2504,7 +2508,9 @@ class OpenAiDeCoachMcpContractTest {
                         "PRIVATE NEXT FRONT",
                         "PRIVATE NEXT BACK",
                         "card-next",
-                        "beherrscht");
+                        "beherrscht",
+                        // A rating comes from the component; only the start result hands the practice over.
+                        "warte dann");
         Map<String, Object> component = memoryPracticeComponent(result);
         assertThat(component)
                 .containsEntry(OpenAiDeV1McpContractAdapter.LEARNING_SESSION_ID, LEARNING_SESSION_ID)
