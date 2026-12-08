@@ -9,7 +9,8 @@ Version 1.2.0 was published in the personal Marketplace on 4 December 2026,
 under the plugin's new name. Version 1.2.1, which adds the plugin icon, was
 published there on 5 December 2026. Version 1.2.2, whose README and setup
 guide are the public listing texts, is published there since 6 December 2026;
-it is not submitted (next section).
+it was submitted to Anthropic from that revision on 8 December 2026 (next
+section).
 Claude Code installation from the public source and the manual updates from
 1.2.0 to 1.2.1 and from 1.2.1 to 1.2.2 have been verified, and what an installation of the earlier plugin shows
 after the Marketplace update has been observed there. Acceptance in a learner’s
@@ -128,7 +129,20 @@ eight installed files matched the files of the export byte for byte. This
 proves the explicit CLI update route, not automatic delivery or a learning
 flow in Claude Web.
 
-Version 1.2.2 is published in the personal Marketplace and not submitted. The
+Version 1.2.2 is published in the personal Marketplace. On 8 December 2026 the
+Product Owner submitted it to Anthropic's directory from the public revision
+`b673334629` (folder `plugins/skillpilot-coach`, branch `main`); the listing is
+in review. The directory tracks that branch, looks for new commits about every
+six hours and scans each, and "Auto-publish passing versions" is on by his
+decision. **A merge to `main` of the public Marketplace repository is
+therefore the publication of a plugin version in the directory.** A version
+that shall be tried through the coach first is installed from a branch of
+that repository. The directory read the listing from `plugin.json` and the
+README when the submission was created, so a new plugin names every listing
+field (`displayName`, `supportUrl`, `documentationUrl`, the icon) in its
+manifest before its first submission.
+
+The
 release record marks it as `published_pending_acceptance`; only the public
 repository evidence passes. The first-party guide decision and the
 real-account checks remain pending, as do the package checks of 1.2.2 and the
@@ -144,7 +158,9 @@ local preparation of version 1.2.1. The reason is a rule of Anthropic's
 validator: `claude plugin validate --strict` of Claude Code 2.1.332 passes
 1.2.0, warns `ICON_MISSING`, notes `PRIVACY_URL_MISSING` and says that an icon
 in the plugin folder becomes the listing icon only once, the first time the
-plugin is saved or submitted in the developer portal. Version 1.2.1 was
+plugin is saved or submitted in the developer portal. (8 December 2026 showed
+that the icon of a submitted plugin can be replaced on the portal's tab
+"Listing"; the new icon then waits for Anthropic's review.) Version 1.2.1 was
 prepared first and published in the personal Marketplace the same day
 (below). Nothing has been submitted.
 
