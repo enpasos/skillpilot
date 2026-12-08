@@ -56,6 +56,10 @@ class RequestLoggingFilterTest {
                     "/api/ui/learners/learner-42/%63ontent-selection",
                     "/api/ui/learners/learner-42/content%2Dmaterials",
                     "/api/ui/learners/learner-42/content-selection%3Bparameter=ignored",
+                    "/api/ui/review/sign-in",
+                    "/api/ui/%72eview/sign-in",
+                    "/api/ui/review;parameter=ignored/sign-in",
+                    "/api/ui/review/cases",
                     "/api/ui/learners/learner-42/content-selection%invalid"
             }) {
                 for (int status : new int[] {200, 400, 500}) {

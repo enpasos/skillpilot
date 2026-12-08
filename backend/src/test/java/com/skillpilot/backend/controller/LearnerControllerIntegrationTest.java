@@ -22,6 +22,7 @@ import com.skillpilot.backend.repository.PlannedGoalRepository;
 import com.skillpilot.backend.service.CurriculaService;
 import com.skillpilot.backend.service.CompositionViewService;
 import com.skillpilot.backend.service.CanonicalPrerequisiteTestContext;
+import com.skillpilot.backend.service.CourseTaskScopeTestData;
 import com.skillpilot.backend.landscape.LandscapeService;
 import com.skillpilot.backend.landscape.LearningGoal;
 import com.skillpilot.backend.landscape.SkillLandscape;
@@ -850,16 +851,6 @@ public class LearnerControllerIntegrationTest {
         assertThat(response.champion().totalTopicGoals()).isGreaterThan(2);
     }
 
-    /** The tasks of Hessian upper-stage Physics the Grundkurs does not offer (course rule of 5 December 2026). */
-    private static final List<String> HESSIAN_PHYSICS_TASKS_OUTSIDE_GRUNDKURS = List.of(
-            "0f5346d6-de1b-5e38-aaba-68db205e594b", "15cb40f1-e2d3-5754-9e7b-e8888fe78340",
-            "22bdd29e-00d3-5d43-97d6-8b442b8bfc8c", "36d5b915-1cb8-5a05-b64a-5f9497a33d1f",
-            "4a58df57-f791-502f-8b8d-9ba155e46035", "4daef009-6425-526a-8574-4fa75f28f946",
-            "50328a4f-91e8-5c8b-8d61-8f9c98a5cddf", "5a5bc118-4420-5bb7-94c3-67837f2ce0dd",
-            "a3e22e70-6629-5c74-a8ae-a8c4f55c72a0", "a94f9b05-ecb1-5a13-8364-44c1c98be8e4",
-            "ab2b9c0f-db98-5d20-adee-e46eafe037b4", "b585ff81-6332-5d11-ae63-ee6a9928c00d",
-            "eecb0af8-a45a-51fc-8987-2acb6292ca7f", "f532c772-7b6e-59aa-ad65-e0eeafc3767f");
-
     @Test
     void registerChampionUsesLearnerFacingLegacyEquivalentPhysicsTotalsForHessenView() {
         Learner learner = learnerRepository.findById(learnerId).orElseThrow();
@@ -874,7 +865,7 @@ public class LearnerControllerIntegrationTest {
         // among them.
         assertThat(hessenLegacyEquivalentTopicIds(projection.seedAtomicGoalIds(), CANONICAL_PHYSICS_ROOT_ID))
                 .hasSize(209).doesNotContain("a9562b05-c54d-5635-9244-3f7dd24a8642")
-                .doesNotContainAnyElementsOf(HESSIAN_PHYSICS_TASKS_OUTSIDE_GRUNDKURS);
+                .doesNotContainAnyElementsOf(CourseTaskScopeTestData.HESSIAN_PHYSICS_TASKS_OUTSIDE_GRUNDKURS);
         long expectedTopicGoals = hessenLegacyEquivalentTopicIds(projection.expectedLearningGoalIds(), CANONICAL_PHYSICS_ROOT_ID).size();
 
         masteryRepository.save(new Mastery(learner, LEGACY_PHYSICS_DIAGRAMS_ID, 1.0));

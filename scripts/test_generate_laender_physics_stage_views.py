@@ -36,6 +36,13 @@ KK_VIEWS = {f"curricula/DE/Gymnasium/composition-views/physik/{name}.view.json" 
     "de-bw-sekii-lk", "de-de-gym-sekii-physics-gk", "de-de-gym-sekii-physics-lk", "de-he-gk-g8", "de-he-gk-g9",
     "de-he-gk", "de-he-sekii-gk", "de-he-sekii-lk", "de-nw-sekii-gk", "de-st-gk", "de-st-lk", "de-st-sekii-gk",
     "de-st-sekii-lk", "de-th-sekii-gk", "de-th-sekii-lk")}
+# Package "Diodenaufgaben" (6 December 2026, corrected the same day, re-chained on case 6 on 8 December 2026) moves the
+# two semiconductor tasks into "Dioden" and gives each of the two preparations they examine one place, its learning
+# place in the semiconductor section, in the eight Hessian views with the upper stage. Case 6 changed four of them last,
+# KK the Leistungskurs view of the upper stage, PS two and PE one of the other three.
+DIODE_TASK_PLACEMENTS = QUALITY_LEARNING_UNITS / "physics-he-diode-tasks-2026-12-06/reference-place-successor.actual.json"
+DIODE_TASK_VIEWS = {f"curricula/DE/Gymnasium/composition-views/physik/de-he-{name}.view.json"
+                    for name in ("gk", "lk", "gk-g8", "lk-g8", "gk-g9", "lk-g9", "sekii-gk", "sekii-lk")}
 Q3_PLACEMENTS = authoring.ROOT / "curricula/DE/Gymnasium/quality/learning-units/physics-he-q3-child-structures-2026-12-04/reference-place-successor.actual.json"
 # Course-boundary case 6 (7 December 2026): the AC circuit goal ef0f2391 drops its three Leistungskurs prerequisites.
 # Both generators rewrite 63 views: places and orders only, every raw atom stays. These 27 views keep their bytes.
@@ -130,6 +137,18 @@ def replay_hessen_relocation(receipt_path, predecessor_path, current_bytes, expe
 
 
 @functools.cache
+def diode_task_prior_view_bytes():
+    # A view case 6 did not change is pinned by the latest older record that did: KK for the upper-stage Leistungskurs
+    # view, PS or PE for the three cross-stage Leistungskurs views.
+    pins = {}
+    for record in (PE_PLACEMENTS, PS_PLACEMENTS, KK_PLACEMENTS):
+        pins.update({row["path"]: row["currentSha256"] for row in json.loads(record.read_text())["views"]})
+    k6 = {row["path"] for row in json.loads(K6_PLACEMENTS.read_text())["views"]}
+    return replay_hessen_relocation(DIODE_TASK_PLACEMENTS, K6_PLACEMENTS, {}, DIODE_TASK_VIEWS,
+                                    {path: pins[path] for path in sorted(DIODE_TASK_VIEWS - k6)})
+
+
+@functools.cache
 def k6_prior_view_bytes():
     # A view KK did not change is pinned by the latest older record that did: PS or PE for the Hessian views, H2 or
     # H1, and else the Hessian pilot P1, which bound the bytes of all 90 views.
@@ -139,7 +158,8 @@ def k6_prior_view_bytes():
     for record in (H1_PLACEMENTS, H2_PLACEMENTS, Q1_PLACEMENTS, Q2_PLACEMENTS, Q3_PLACEMENTS, Q4_PLACEMENTS, PE_PLACEMENTS,
                    PS_PLACEMENTS):
         pins.update({row["path"]: row["currentSha256"] for row in json.loads(record.read_text())["views"]})
-    return replay_hessen_relocation(K6_PLACEMENTS, KK_PLACEMENTS, {}, expected,
+    # Case 6 replays its views from the bytes the diode package left; the four diode views it did not change pass on.
+    return replay_hessen_relocation(K6_PLACEMENTS, KK_PLACEMENTS, diode_task_prior_view_bytes(), expected,
                                     {path: pins[path] for path in expected - KK_VIEWS})
 
 
@@ -754,9 +774,11 @@ class PhysicsStageAuthoring(unittest.TestCase):
     def test_h2_exact_math_preparation_place_successor(self):
         # 84 views replayed by H2 and the lower-stage G9 view passed through from PS with the bytes P1 bound.
         self.assertEqual(len(h2_prior_view_bytes()), 85)
-        # KK replays its 15 views from the bytes case 6 left; 11 of them case 6 changed too.
-        self.assertEqual(len(k6_prior_view_bytes()), 63)
-        self.assertEqual(len(kk_prior_view_bytes()), 67)
+        self.assertEqual(set(diode_task_prior_view_bytes()), DIODE_TASK_VIEWS)
+        # Case 6 replays its 63 views from the bytes the diode package left and passes on the four diode views it did not
+        # change; KK replays its 15 views from the bytes case 6 left; 11 of them case 6 changed too.
+        self.assertEqual(len(k6_prior_view_bytes()), 67)
+        self.assertEqual(len(kk_prior_view_bytes()), 70)
         self.assertEqual(set(ps_prior_view_bytes()), set(kk_prior_view_bytes()) | PS_VIEWS)
         pilot = {row["path"]: row["currentSourceSha256"] for row in json.loads(HE_P1_PLACEMENTS.read_text())["views"]}
         self.assertEqual(hashlib.sha256(h2_prior_view_bytes()[HE_SEKI_G9]).hexdigest(), pilot[HE_SEKI_G9])

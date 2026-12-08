@@ -37,6 +37,11 @@ public class DeckResourceService {
     private volatile String indexedRoot = "";
     private volatile Map<String, byte[]> pinnedDecks;
 
+    /** Whether the decks cannot change while the application runs: one package generation, or pinned bytes. */
+    public boolean runtimeGenerationFixed() {
+        return packageResourceState != null || pinnedDecks != null;
+    }
+
     /** Keep deck bytes in the same immutable repository generation as landscapes and mappings. */
     public void pinRuntimeGeneration() throws IOException {
         if (packageResourceState != null) return;

@@ -1,6 +1,6 @@
-import { StrictMode } from 'react'
+import { lazy, StrictMode, Suspense } from 'react'
 import { createRoot } from 'react-dom/client'
-import { BrowserRouter } from 'react-router-dom'
+import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { registerSW } from 'virtual:pwa-register'
 import 'katex/dist/katex.min.css'
 import './index.css'
@@ -13,6 +13,8 @@ import { ThemeProvider } from './contexts/ThemeContext'
 import { LanguageProvider } from './contexts/LanguageContext'
 
 const routerBase = (import.meta.env.BASE_URL || '/').replace(/\/+$/, '')
+
+const ReviewView = import.meta.env.MODE === 'package-consumer' ? null : lazy(() => import('./views/ReviewView'))
 
 installModuleLoadRecovery()
 
@@ -50,12 +52,15 @@ if (params.get('auth_success')) {
 
 createRoot(document.getElementById('root')!).render(
   <BrowserRouter basename={routerBase}>
-    <LanguageProvider>
-      <ThemeProvider>
-        <StrictMode>
-          <App />
-        </StrictMode>
-      </ThemeProvider>
-    </LanguageProvider>
+    <ThemeProvider>
+      <StrictMode>
+        <Routes>
+          {ReviewView && <Route path="/review/:caseId?" element={
+            <LanguageProvider defaultLanguage="en"><Suspense fallback={null}><ReviewView /></Suspense></LanguageProvider>
+          } />}
+          <Route path="*" element={<LanguageProvider><App /></LanguageProvider>} />
+        </Routes>
+      </StrictMode>
+    </ThemeProvider>
   </BrowserRouter>,
 )

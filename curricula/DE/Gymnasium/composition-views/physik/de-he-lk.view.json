@@ -4452,22 +4452,30 @@
                     },
                     {
                       "kind": "structure",
-                      "id": "physics-final-diode-sekii",
-                      "label": "Dioden",
-                      "labelEn": "Diodes",
+                      "id": "physics-semiconductor-sekii",
+                      "label": "Halbleiter und Dioden: notwendige Vorbereitung",
+                      "labelEn": "Semiconductors and Diodes: Necessary Preparation",
                       "children": [
-                        {
-                          "kind": "goalEntry",
-                          "goalId": "dc55adac-91a5-5cc3-ab47-be008480616f",
-                          "projectionRole": "prerequisiteOnly",
-                          "acquisitionPlacement": true
-                        },
                         {
                           "kind": "goalEntry",
                           "goalId": "9f265f49-1342-5ba7-9c5d-54e97fdb2f19",
                           "projectionRole": "prerequisiteOnly",
                           "acquisitionPlacement": true
                         },
+                        {
+                          "kind": "goalEntry",
+                          "goalId": "dc55adac-91a5-5cc3-ab47-be008480616f",
+                          "projectionRole": "prerequisiteOnly",
+                          "acquisitionPlacement": true
+                        }
+                      ]
+                    },
+                    {
+                      "kind": "structure",
+                      "id": "physics-final-diode-sekii",
+                      "label": "Dioden",
+                      "labelEn": "Diodes",
+                      "children": [
                         {
                           "kind": "canonicalSubtree",
                           "goalId": "7f0798cb-5966-5dcb-beb3-84f637ab6139",
@@ -4486,6 +4494,16 @@
                         {
                           "kind": "goalEntry",
                           "goalId": "3b586f2a-60e2-5019-aa08-6a47616a1f1f",
+                          "projectionRole": "target"
+                        },
+                        {
+                          "kind": "goalEntry",
+                          "goalId": "a8d99168-62cc-5771-bb5d-9ba833d84193",
+                          "projectionRole": "target"
+                        },
+                        {
+                          "kind": "goalEntry",
+                          "goalId": "8670cff6-fe9c-5f7e-8cba-d170134965a6",
                           "projectionRole": "target"
                         }
                       ]
@@ -4508,44 +4526,16 @@
                           "goalId": "af50bb9a-fd7b-50f5-9698-48c4efe99032"
                         }
                       ]
-                    },
-                    {
-                      "kind": "structure",
-                      "id": "physics-semiconductor-sekii",
-                      "label": "Halbleiter und Dioden: notwendige Vorbereitung",
-                      "labelEn": "Semiconductors and Diodes: Necessary Preparation",
-                      "children": [
-                        {
-                          "kind": "goalEntry",
-                          "goalId": "9f265f49-1342-5ba7-9c5d-54e97fdb2f19",
-                          "projectionRole": "prerequisiteOnly"
-                        },
-                        {
-                          "kind": "goalEntry",
-                          "goalId": "a8d99168-62cc-5771-bb5d-9ba833d84193",
-                          "projectionRole": "target"
-                        },
-                        {
-                          "kind": "goalEntry",
-                          "goalId": "dc55adac-91a5-5cc3-ab47-be008480616f",
-                          "projectionRole": "prerequisiteOnly"
-                        },
-                        {
-                          "kind": "goalEntry",
-                          "goalId": "8670cff6-fe9c-5f7e-8cba-d170134965a6",
-                          "projectionRole": "target"
-                        }
-                      ]
                     }
                   ],
                   "childOrder": {
                     "after": [
                       {
-                        "unit": "physics-b034-transistor",
-                        "after": "physics-final-diode-sekii"
+                        "unit": "physics-final-diode-sekii",
+                        "after": "physics-semiconductor-sekii"
                       },
                       {
-                        "unit": "physics-semiconductor-sekii",
+                        "unit": "physics-b034-transistor",
                         "after": "physics-final-diode-sekii"
                       }
                     ]

@@ -5,6 +5,7 @@ import { existsSync, lstatSync, mkdirSync, readFileSync, statSync, writeFileSync
 import { dirname, relative, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
+import { validateReviewRecipes } from './lib/openai_review_recipes.mjs'
 import { OPENAI_PLUGIN_INSTALL_FILES } from './lib/openai_plugin_install_files.mjs'
 import { readTrackedInventory } from './lib/reproducible_plugin_archive.mjs'
 import { createReproduciblePluginZip } from './lib/reproducible_plugin_zip.mjs'
@@ -472,7 +473,7 @@ function generateAcceptanceMaterials(suite, draft, preparation) {
     [
       '1. Lokale Tests/CI und `node scripts/openai_plugin_release.mjs verify` prüfen. Nur der reproduzierbare Snapshot bindet auch Skill- und UI-Bytes; nach Änderungen neu vorbereiten und betroffene Abnahmen wiederholen. Nach separater Rollout-Freigabe den tatsächlich laufenden Kandidaten und seine Sicherheitseinstellungen prüfen; ein lokaler Draft ersetzt keinen Rollout.',
       '2. Die Entwicklungsverbindung in ChatGPT aktualisieren und die aktuellen Skill-Anweisungen installieren/importieren. Genau das vollständige Paket prüfen, nicht nur einzelne MCP-Werkzeuge.',
-      '3. Für Fälle mit Lernstand den vorbereiteten Testzugang und die angegebenen Beispieldaten verwenden. Die prüfende Person startet die Lernsitzung selbst auf skillpilot.com. Der Zugangsweg ist offen und muss ohne weitere Einrichtung erprobt werden.',
+      '3. Der Review-Login für P1 bis P5 ist implementiert. Vor der Einreichung richtet der Product Owner den Zugang auf dem Server ein und prüft die Anmeldung von außen. Die prüfende Person meldet sich auf https://skillpilot.com/review an, bereitet ein neues Beispiel für den gewählten Fall vor und wählt selbst „Start learning“. Sie kopiert die vollständige Startnachricht und sendet sie in einem neuen Chat mit SkillPilot Coach. Für N1 bis N3 braucht sie kein Beispiel.',
       '4. Zuerst P1, P2, D1, D3, D5 und D6 als kurzen Einstieg prüfen; anschließend alle Fälle vollständig durchführen. Jeder Fall behält seinen eigenen Ausgangszustand und seine vollständige Turn-Reihenfolge.',
       '5. Nur bereinigte Aufzeichnungen behalten. Keine OAuth-Werte, permanenten Lernenden-IDs, echten Sessionwerte, versteckten Lösungen oder signierten URLs in öffentliche Dateien, Git oder CI-Artefakte kopieren.',
     ].join('\n'),
@@ -649,6 +650,9 @@ export function main(argv = process.argv.slice(2)) {
   const manifest = readJson(manifestPath)
   const suitePath = resolve(submission, 'review-cases.json')
   const suite = readJson(suitePath)
+  const recipesPath = resolve(submission, 'review-recipes.json')
+  const recipes = readJson(recipesPath)
+  validateReviewRecipes(recipes, suite)
   const contractPath = resolve(options.contract ?? resolve(root, 'contracts/drafts/openai', manifest.name, `${manifest.version}-SNAPSHOT/contract/contract.json`))
   const snapshotPluginPath = resolve(dirname(contractPath), '../plugin.json')
   assert.ok(existsSync(snapshotPluginPath), 'Contract requires its adjacent exported plugin.json version binding')
@@ -665,7 +669,7 @@ export function main(argv = process.argv.slice(2)) {
   const mcpPath = resolve(plugin, '.mcp.json')
   const metadataPath = resolve(submission, 'portal-metadata.json')
   const reasonsPath = resolve(submission, 'annotation-justifications.json')
-  const result = generateSubmission({ manifest, justifications: readJson(reasonsPath), mcp: readJson(mcpPath), contract: readJson(contractPath), suite, metadata: readJson(metadataPath), bindings: { justificationsPath: sourcePath(reasonsPath), contractPath: sourcePath(contractPath), suitePath: sourcePath(suitePath), manifestPath: sourcePath(manifestPath), metadataPath: sourcePath(metadataPath), snapshotManifestPath: sourcePath(snapshotManifestPath), snapshotManifestSha256: digest(readFileSync(snapshotManifestPath, 'utf8')) } })
+  const result = generateSubmission({ manifest, justifications: readJson(reasonsPath), mcp: readJson(mcpPath), contract: readJson(contractPath), suite, metadata: readJson(metadataPath), bindings: { recipesPath: sourcePath(recipesPath), recipesSha256: digest(recipes), justificationsPath: sourcePath(reasonsPath), contractPath: sourcePath(contractPath), suitePath: sourcePath(suitePath), manifestPath: sourcePath(manifestPath), metadataPath: sourcePath(metadataPath), snapshotManifestPath: sourcePath(snapshotManifestPath), snapshotManifestSha256: digest(readFileSync(snapshotManifestPath, 'utf8')) } })
   validateExecutionMappings(suite)
   if (command === 'validate-trace') {
     assert.ok(options.trace, '--trace is required')

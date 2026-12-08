@@ -217,7 +217,7 @@ test("prepares the six review learners through first-party setup before their or
     request.pathname.startsWith(`/api/ui/learners/${fixtures.environment[key]}/`));
   assert.deepEqual(requestsFor(review.p1SkillpilotId).map((request) => [request.pathname.split("/").at(-1), request.body]), [
     ["curriculum", { curriculumId: "3bdc6a37-9468-50ab-aee4-0a6180db477b" }],
-    ["preferences", { autoPilot: true, followLearningPlans: false }],
+    ["preferences", { autoPilot: true, learningStrategy: "SEQUENTIAL", followLearningPlans: false, showGoalVisualizationsInChat: true }],
   ]);
   const activeGoalRequests = mock.requests.filter((request) => (
     request.method === "POST" && request.pathname.endsWith("/active-goal")
@@ -226,8 +226,8 @@ test("prepares the six review learners through first-party setup before their or
     [{ goalId: ORIENTATION_GOAL_ID }, { goalId: "53de0639-c08b-53dc-8f70-9b519b7ecbbd" }]);
   const physics = requestsFor(review.p3SkillpilotId);
   const focus = requestsFor(review.p5SkillpilotId);
-  assert.deepEqual(physics[1]?.body, { autoPilot: false, followLearningPlans: false, showGoalVisualizationsInChat: false });
-  assert.deepEqual(focus[1]?.body, { autoPilot: false, followLearningPlans: false });
+  assert.deepEqual(physics[1]?.body, { autoPilot: false, learningStrategy: "SEQUENTIAL", followLearningPlans: false, showGoalVisualizationsInChat: false });
+  assert.deepEqual(focus[1]?.body, { autoPilot: false, learningStrategy: "SEQUENTIAL", followLearningPlans: false, showGoalVisualizationsInChat: true });
   const cardLearnerOptions = physics.filter((request) => request.pathname.endsWith("/personalization-options"))
     .map((request) => (request.body as { optionId: string }).optionId);
   assert.ok(cardLearnerOptions.includes("physics-lk"));

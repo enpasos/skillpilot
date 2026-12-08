@@ -30,6 +30,7 @@ class CorsConfigTest {
                 .containsExactly(
                         "/api/public/openai/review/**",
                         "/assets/goal-visualizations/**",
+                        "/api/ui/review/**",
                         "/**");
 
         CorsConfiguration visualization = mappings.get("/assets/goal-visualizations/**");
@@ -158,6 +159,37 @@ class CorsConfigTest {
         assertThat(application).isNotNull();
         assertThat(processor.processRequest(application, apiRequest, apiResponse)).isFalse();
         assertThat(apiResponse.getStatus()).isEqualTo(HttpServletResponse.SC_FORBIDDEN);
+    }
+
+    @Test
+    void reviewAccessAllowsOnlyFirstPartyOriginsAndNeverACredential() throws Exception {
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.setCorsConfigurations(mappings());
+        var processor = new DefaultCorsProcessor();
+        var foreignRequest = preflight("/api/ui/review/sign-in", "https://example.org", "POST", "Content-Type");
+        var policy = source.getCorsConfiguration(foreignRequest);
+        assertThat(policy.getAllowCredentials()).isFalse();
+        assertThat(policy.getAllowedMethods()).containsExactly("GET", "POST");
+        assertThat(policy.getAllowedHeaders()).containsExactly("Authorization", "Content-Type");
+        var foreignResponse = new MockHttpServletResponse();
+        assertThat(processor.processRequest(policy, foreignRequest, foreignResponse)).isFalse();
+        assertThat(foreignResponse.getStatus()).isEqualTo(HttpServletResponse.SC_FORBIDDEN);
+        assertThat(processor.processRequest(policy,
+                request("GET", "/api/ui/review/cases", "https://example.org"), new MockHttpServletResponse())).isFalse();
+
+        // The configured first-party origin of the local dev server may call it, without credentials.
+        var firstParty = preflight("/api/ui/review/sign-in", "http://localhost:5173", "POST", "Content-Type");
+        var firstPartyResponse = new MockHttpServletResponse();
+        assertThat(processor.processRequest(policy, firstParty, firstPartyResponse)).isTrue();
+        assertThat(firstPartyResponse.getHeader(HttpHeaders.ACCESS_CONTROL_ALLOW_ORIGIN)).isEqualTo("http://localhost:5173");
+        assertThat(firstPartyResponse.getHeader(HttpHeaders.ACCESS_CONTROL_ALLOW_CREDENTIALS)).isNull();
+        assertThat(processor.processRequest(policy,
+                preflight("/api/ui/review/cases", "http://localhost:5173", "GET", "X-Other"),
+                new MockHttpServletResponse())).isFalse();
+
+        // The page's own requests are no cross-origin requests at all.
+        var sameOrigin = request("POST", "/api/ui/review/sign-in", "http://localhost");
+        assertThat(processor.processRequest(policy, sameOrigin, new MockHttpServletResponse())).isTrue();
     }
 
     private static Map<String, CorsConfiguration> mappings() {
