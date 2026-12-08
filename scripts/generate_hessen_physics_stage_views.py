@@ -13,7 +13,7 @@ import argparse
 import copy
 import hashlib
 import json
-from functools import cache
+from functools import cache, wraps
 from pathlib import Path
 from generate_physics_partial_orders import partial_order, acquisition_placements, contextual_targets, course_seeds
 from generate_physics_arrow_places import apply_arrow_places, with_arrow_places
@@ -1985,6 +1985,7 @@ def duration_outputs():
     outputs = []
     for profile in ("gk", "lk"):
         current = json.loads((DIRECTORY / f"de-he-{profile}.view.json").read_text())
+        diode_places(current)
         g8, report = generate_g8(current)
         repeated, _ = generate_g8(g8)
         if repeated != g8:
@@ -2206,9 +2207,142 @@ def author_ps_structure(view):
     return view
 
 
+# Package "Diodenaufgaben" (6 December 2026, corrected the same day): the two tasks of the semiconductor section examine
+# exactly the two preparations of that section (a8d99168 -> 9f265f49, 8670cff6 -> dc55adac). The tasks end "Dioden";
+# each preparation has one explicit place, in the semiconductor section, which is its learning place
+# (`acquisitionPlacement`), so that section keeps both preparations also where the Grundkurs and Leistungskurs views
+# merge; it stands directly before "Dioden", whose goals and tasks need the preparations.
+DIODE_TASKS = (
+    "a8d99168-62cc-5771-bb5d-9ba833d84193",  # Bewegliche Ladungsträger beim Dotieren; examines 9f265f49
+    "8670cff6-fe9c-5f7e-8cba-d170134965a6",  # Diodenpolung aus einer Kennlinie; examines dc55adac
+)
+DIODE_PREPARATIONS = (
+    "9f265f49-1342-5ba7-9c5d-54e97fdb2f19",  # Dotierung mit einem einfachen Ladungsträgermodell erklären
+    "dc55adac-91a5-5cc3-ab47-be008480616f",  # Durchlass- und Sperrverhalten einer Diode an einer Kennlinie erklären
+)
+DIODE_SECTION = "physics-final-diode-sekii"
+SEMICONDUCTOR_SECTION = "physics-semiconductor-sekii"
+SOLID_STATE_FIELD = "Festkörperphysik"
+
+
+def diode_places(view):
+    """Check the diode tasks and their preparations in a generator input or output, before any step touches it.
+
+    Returns (field, semiconductor section, diode section), or None for a view of the lower stage. Accepted are exactly
+    the former form (tasks in the semiconductor section; each preparation in "Dioden" with its learning place and once
+    more in the semiconductor section without it) and the new form (tasks at the end of "Dioden"; each preparation
+    once, in the semiconductor section with its learning place), and their mixtures; everything else fails closed:
+    a missing section, sections not both directly under "Festkörperphysik", a task at a third place, in both sections
+    or referenced more than once, or a preparation at any other place.
+    """
+    if view["scope"].get("stage") == "SekI":
+        return None
+    name = view["viewId"]
+    holders = [{"kind": "structure", "id": None, "label": None, "children": view["rootNodes"]},
+               *(node for node in walk(view["rootNodes"]) if node["kind"] == "structure")]
+    nodes = {holder["id"]: holder for holder in holders if holder["id"] is not None}
+    missing = [identifier for identifier in (SEMICONDUCTOR_SECTION, DIODE_SECTION) if identifier not in nodes]
+    if missing:
+        raise ValueError(f"{name}: missing diode task structure {missing}")
+    diode, semiconductor = nodes[DIODE_SECTION], nodes[SEMICONDUCTOR_SECTION]
+    parents = [next((holder for holder in holders if any(child is section for child in holder["children"])), None)
+               for section in (semiconductor, diode)]
+    if parents[0] is not parents[1] or parents[0]["label"] != SOLID_STATE_FIELD:
+        raise ValueError(f"{name}: {SEMICONDUCTOR_SECTION} and {DIODE_SECTION} need the common parent {SOLID_STATE_FIELD}")
+    def places(goal_id):
+        return [(holder["id"] or "rootNodes", node) for holder in holders for node in holder["children"]
+                if node["kind"] != "structure" and goal_id in (node.get("goalId"), node.get("canonicalGoalId"))]
+    for task in DIODE_TASKS:
+        found = places(task)
+        sections = sorted({section for section, _ in found})
+        if any(section not in (SEMICONDUCTOR_SECTION, DIODE_SECTION) for section in sections):
+            raise ValueError(f"{name}: diode task {task} at a third place {sections}")
+        if len(sections) == 2:
+            raise ValueError(f"{name}: diode task {task} in both {SEMICONDUCTOR_SECTION} and {DIODE_SECTION}")
+        if len(found) != 1:
+            raise ValueError(f"{name}: diode task {task} needs exactly one reference, found {len(found)}")
+        reference = found[0][1]
+        if (reference["kind"] != "goalEntry" or reference.get("projectionRole", "target") != "target"
+                or reference.get("acquisitionPlacement")):
+            raise ValueError(f"{name}: diode task {task} has no plain target reference")
+    for preparation in DIODE_PREPARATIONS:
+        found = sorted((section, node["kind"], node.get("projectionRole", "target"), node.get("acquisitionPlacement") is True)
+                       for section, node in places(preparation))
+        former = [(DIODE_SECTION, "goalEntry", "prerequisiteOnly", True),
+                  (SEMICONDUCTOR_SECTION, "goalEntry", "prerequisiteOnly", False)]
+        if found not in (former, [(SEMICONDUCTOR_SECTION, "goalEntry", "prerequisiteOnly", True)]):
+            raise ValueError(f"{name}: diode preparation {preparation} at unexpected places {found}")
+    return parents[0], semiconductor, diode
+
+
+def author_diode_task_places(view):
+    """Give the diode tasks and their two preparations their places (see `diode_places`). Idempotent.
+
+    The tasks end "Dioden" in the order of `DIODE_TASKS`; the preparation entries in "Dioden" go, the ones in the
+    semiconductor section carry the learning place, and that section stands directly before "Dioden". The child order
+    of the field is computed again from actual demand, as for every field without a reviewed order
+    (`author_partial_orders`): "Dioden" after the semiconductor section, "Transistorschaltungen" after "Dioden".
+    """
+    found = diode_places(view)
+    if found is None:
+        return view
+    field, semiconductor, diode = found
+    for task in DIODE_TASKS:
+        holder = semiconductor if any(node.get("goalId") == task for node in semiconductor["children"]) else diode
+        reference = next(node for node in holder["children"] if node.get("goalId") == task)
+        holder["children"].remove(reference)
+        diode["children"].append(reference)
+    diode["children"] = [node for node in diode["children"] if node.get("goalId") not in DIODE_PREPARATIONS]
+    for node in semiconductor["children"]:
+        if node.get("goalId") in DIODE_PREPARATIONS:
+            node["acquisitionPlacement"] = True
+    field["children"].remove(semiconductor)
+    field["children"].insert(field["children"].index(diode), semiconductor)
+    raw = role_atoms(view)["target"]
+    seeds = course_seeds(raw, GOALS, view["scope"])
+    basis = seeds | {required for seed in seeds for required in prerequisites(seed)}
+    groups = [child for child in field["children"] if child["kind"] == "structure"]
+    if len(groups) < 2:
+        field.pop("childOrder", None)
+    else:
+        field["childOrder"], _ = partial_order(groups, lambda node: learning_atoms(node, raw & basis, basis),
+                                               lambda atom: set(GOALS[atom].get("requires", [])), [])
+    diode_places(view)
+    return view
+
+
+def diode_generation_input(view):
+    """Check a generation input (`diode_places`) and hand the step the semiconductor entries without learning place.
+
+    `acquisition_placements` takes every marked preparation out, places it again beside its first consumer and drops a
+    section it leaves empty, so a second run on the new form would lose the semiconductor section. Unmarked, as in the
+    former form, its two entries stay where they are; `author_diode_task_places` marks them again at the end.
+    """
+    if diode_places(view) is None:
+        return view
+    view = copy.deepcopy(view)
+    for node in diode_places(view)[1]["children"]:
+        if node.get("goalId") in DIODE_PREPARATIONS:
+            node.pop("acquisitionPlacement", None)
+    return view
+
+
+def with_diode_generation_input(step):
+    @wraps(step)
+    def wrapped(view, *args, **kwargs):
+        return step(diode_generation_input(view), *args, **kwargs)
+    return wrapped
+
+
+generate = with_diode_generation_input(generate)
+generate_g8 = with_diode_generation_input(generate_g8)
+
+
 def complete_authoring(view):
     """Public final source/role/acquisition/order completion used by main."""
-    return author_ps_structure(author_q3_structure(order_unit_entries(complete_force_authoring(q3_generation_input(view), GOALS))))
+    diode_places(view)
+    return author_diode_task_places(author_ps_structure(author_q3_structure(order_unit_entries(
+        complete_force_authoring(q3_generation_input(view), GOALS)))))
 
 
 def generate_complete(view):

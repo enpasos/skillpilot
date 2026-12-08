@@ -630,6 +630,30 @@ for (const stem of ['gk', 'lk', 'gk-g9', 'lk-g9', 'seki-g9']) {
   }
 }
 
+// Package "Diodenaufgaben" (6 December 2026, corrected the same day): in the eight Hessian views with the upper stage the
+// two semiconductor tasks are authored at the end of "Dioden". Each examines one preparation (9f265f49, dc55adac), whose
+// one learning place is the semiconductor section directly before "Dioden". They examine no regular goal, so the rule
+// keeps them in "Dioden" (`stays`, counted as examining nothing). The semiconductor section keeps its two preparations,
+// holds no regular target and is no unit any more.
+for (const stem of ['gk', 'lk', 'gk-g8', 'lk-g8', 'gk-g9', 'lk-g9', 'sekii-gk', 'sekii-lk']) {
+  const view = read(`curricula/DE/Gymnasium/composition-views/physik/de-he-${stem}.view.json`) as View
+  const projected = projectSourceViewUnitsBoth(physics, view, { graph: catalog, materials })
+  const placement = projected.learner.taskPlacement!
+  const diodes = 'physics-final-diode-sekii'
+  for (const taskId of ['a8d99168-62cc-5771-bb5d-9ba833d84193', '8670cff6-fe9c-5f7e-8cba-d170134965a6']) {
+    const place = placement.tasks.get(taskId)
+    assert(place, `${view.viewId}/${taskId}`)
+    assert.deepEqual([place.rule, place.sectionId, place.unitId, place.examinedGoalIds], ['stays', diodes, diodes, []], `${view.viewId}/${taskId}`)
+    for (const reading of [projected.learner, projected.authored]) {
+      assert.deepEqual(reading.units.filter(unit => unit.ownGoalIds.includes(taskId)).map(unit => unit.id), [diodes], `${view.viewId}/${taskId}`)
+    }
+  }
+  for (const reading of [projected.learner, projected.authored]) {
+    assert(reading.units.some(unit => unit.id === diodes), `${view.viewId}: Dioden is a unit`)
+    assert(!reading.units.some(unit => unit.id === 'physics-semiconductor-sekii'), `${view.viewId}: the semiconductor section is no unit`)
+  }
+}
+
 // The Cockpit's sorted tree of the real view: in every unit that takes moved tasks they come last, in their authored order.
 {
   const { placed, shown } = learnerTree(physicsView, physics, materials)

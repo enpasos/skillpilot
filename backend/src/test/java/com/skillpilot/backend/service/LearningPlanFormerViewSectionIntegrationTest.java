@@ -37,6 +37,14 @@ class LearningPlanFormerViewSectionIntegrationTest {
     static final String CURRENT_SECTION = "composition:" + CURRENT_VIEW + ":structure:physics-sekii-gk-lk";
     static final String FORMER_SECTION = "composition:" + FORMER_VIEW + ":structure:physics-sekii-gk-lk";
     static final ZoneId BERLIN = ZoneId.of("Europe/Berlin");
+    static final String CURRENT_SEMICONDUCTOR = "composition:" + CURRENT_VIEW + ":structure:physics-semiconductor-sekii";
+    static final String FORMER_SEMICONDUCTOR = "composition:" + FORMER_VIEW + ":structure:physics-semiconductor-sekii";
+    /** The two tasks that moved from the semiconductor section into "Dioden" (6 December 2026). */
+    static final List<String> DIODE_TASKS = List.of(
+            "a8d99168-62cc-5771-bb5d-9ba833d84193", "8670cff6-fe9c-5f7e-8cba-d170134965a6");
+    /** The two preparations with their one learning place in the semiconductor section. */
+    static final List<String> SEMICONDUCTOR_PREPARATIONS = List.of(
+            "9f265f49-1342-5ba7-9c5d-54e97fdb2f19", "dc55adac-91a5-5cc3-ab47-be008480616f");
 
     @Autowired LearnerService learners;
     @Autowired LearnerLearningPlanService plans;
@@ -93,6 +101,42 @@ class LearningPlanFormerViewSectionIntegrationTest {
 
         assertThat(read.stale()).isTrue();
         assertThat(read.blocks()).extracting(LearnerLearningPlanApi.Block::goalId).containsExactly(unknown);
+    }
+
+    /**
+     * Package "Diodenaufgaben" (6 December 2026, corrected after the review): a block on "Halbleiter und Dioden: notwendige
+     * Vorbereitung" captured under the former view without a duration model, holding the two tasks that section held
+     * then, reads as the same section of today's G9 view. The merged view keeps the section with its two preparations,
+     * so the plan is not outdated and the block keeps what it captured; reading writes nothing.
+     */
+    @Test
+    void aSemiconductorBlockOfTheFormerViewReadsAsTheSameSectionAfterTheDiodeMove() throws Exception {
+        String id = learner();
+        LocalDate day = LocalDate.now(BERLIN);
+        var saved = plans.upsert(id, PHYSICS, new LearnerLearningPlanApi.UpsertRequest(0L, "Physik", List.of(
+                new LearnerLearningPlanApi.Block("halbleiter", "learning", CURRENT_SEMICONDUCTOR, "Halbleiter und Dioden",
+                        day, day.plusDays(6), null, SEMICONDUCTOR_PREPARATIONS, List.of(CURRENT_SEMICONDUCTOR), true))), day);
+        assertThat(saved.stale()).isFalse();
+        // The block as captured before the move: the former view and the two tasks.
+        LearnerLearningPlan stored = planRepository.findByLearner_SkillpilotIdAndLandscapeId(id, PHYSICS).orElseThrow();
+        String captured = stored.getBlocksJson().replace(CURRENT_SEMICONDUCTOR, FORMER_SEMICONDUCTOR)
+                .replace(json.writeValueAsString(SEMICONDUCTOR_PREPARATIONS), json.writeValueAsString(DIODE_TASKS));
+        assertThat(captured).doesNotContain(CURRENT_SEMICONDUCTOR).contains(DIODE_TASKS.getFirst())
+                .doesNotContain(SEMICONDUCTOR_PREPARATIONS.getFirst());
+        stored.setBlocksJson(captured);
+        planRepository.saveAndFlush(stored);
+
+        var read = plans.getPlan(id, PHYSICS, day);
+
+        assertThat(read.stale()).isFalse();
+        assertThat(read.blocks()).singleElement().satisfies(block -> {
+            assertThat(block.goalId()).isEqualTo(CURRENT_SEMICONDUCTOR);
+            assertThat(block.focusGoalIds()).containsExactly(CURRENT_SEMICONDUCTOR);
+            assertThat(block.atomicGoalIds()).containsExactlyElementsOf(DIODE_TASKS);
+        });
+        assertThat(plans.getPlans(id, day).plans()).singleElement()
+                .satisfies(summary -> assertThat(summary.stale()).isFalse());
+        assertThat(storedBlocks(id)).isEqualTo(captured);
     }
 
     private LearnerLearningPlanApi.UpsertRequest request(long expectedRevision, String section, LocalDate day) {

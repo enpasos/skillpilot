@@ -4571,15 +4571,35 @@ const k6UnchangedViewNames = new Set(['de-bw-gk', 'de-bw-lk', 'de-bw-seki', 'de-
 const k6ExpectedPaths = allPhysicsViewPaths.filter(path => !k6UnchangedViewNames.has(path.split('/').at(-1)!.replace(/\.view\.json$/u, '')))
 assert.equal(k6ExpectedPaths.length, 63)
 assert.deepEqual(k6PlaceReceipt.views.map(row => row.path).sort(compareCodePoints), k6ExpectedPaths)
+// Replay package "Diodenaufgaben" (6 December 2026, corrected the same day, re-chained on case 6 on 8 December 2026)
+// before case 6. It moves the two semiconductor tasks into "Dioden" and gives each of the two preparations they examine
+// one place, its learning place in the semiconductor section, in the eight Hessian views with the upper stage: case 6
+// changed four of them last, KK the upper-stage Leistungskurs view, PS or PE the other three.
+const diodeTaskPlaceReceiptPath = 'curricula/DE/Gymnasium/quality/learning-units/physics-he-diode-tasks-2026-12-06/reference-place-successor.actual.json'
+const diodeTaskPlaceReceipt = readJson<HessenRelocationReceipt>(diodeTaskPlaceReceiptPath)
+assert.equal(diodeTaskPlaceReceipt.predecessorPath, k6PlaceReceiptPath)
+assert.equal(diodeTaskPlaceReceipt.predecessorSha256, sha256(readFileSync(resolve(repoRoot, k6PlaceReceiptPath), 'utf8')))
+assert.deepEqual(diodeTaskPlaceReceipt.views.map(row => row.path).sort(compareCodePoints), q1ExpectedPaths)
+const diodeTaskPriorRawByPath = new Map<string, string>()
+for (const row of diodeTaskPlaceReceipt.views) {
+  const {priorRaw, before, after} = replayHessenRelocation(row, readFileSync(resolve(repoRoot, row.path), 'utf8'),
+    k6PlaceReceipt.views.find(item => item.path === row.path)?.currentSha256
+      ?? kkPlaceReceipt.views.find(item => item.path === row.path)?.currentSha256 ?? kkPreviousSha(row.path))
+  assert.deepEqual(collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById),
+    collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById), row.path)
+  diodeTaskPriorRawByPath.set(row.path, priorRaw)
+}
+assert.equal(diodeTaskPlaceReceipt.views.filter(row => k6ExpectedPaths.includes(row.path)).length, 4)
+const diodeTaskPriorOrCurrentRaw = (path: string) => diodeTaskPriorRawByPath.get(path) ?? readFileSync(resolve(repoRoot, path), 'utf8')
 const k6PriorRawByPath = new Map<string, string>()
 for (const row of k6PlaceReceipt.views) {
-  const {priorRaw, before, after} = replayHessenRelocation(row, readFileSync(resolve(repoRoot, row.path), 'utf8'),
+  const {priorRaw, before, after} = replayHessenRelocation(row, diodeTaskPriorOrCurrentRaw(row.path),
     kkPlaceReceipt.views.find(item => item.path === row.path)?.currentSha256 ?? kkPreviousSha(row.path))
   assert.deepEqual(collectCompositionProjectionRoleGoalIds(before.rootNodes, rawStagePreparationById),
     collectCompositionProjectionRoleGoalIds(after.rootNodes, rawStagePreparationById), row.path)
   k6PriorRawByPath.set(row.path, priorRaw)
 }
-const k6PriorOrCurrentRaw = (path: string) => k6PriorRawByPath.get(path) ?? readFileSync(resolve(repoRoot, path), 'utf8')
+const k6PriorOrCurrentRaw = (path: string) => k6PriorRawByPath.get(path) ?? diodeTaskPriorOrCurrentRaw(path)
 const kkPriorRawByPath = new Map<string, string>()
 for (const row of kkPlaceReceipt.views) {
   const {priorRaw, before, after} = replayHessenRelocation(row, k6PriorOrCurrentRaw(row.path),
