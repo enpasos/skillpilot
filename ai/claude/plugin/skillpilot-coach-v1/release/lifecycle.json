@@ -3,7 +3,7 @@
   "lane": "CLAUDE_PUBLIC_PLUGIN_V1",
   "pluginIdentity": "skillpilot-coach",
   "pluginVersion": "1.2.2",
-  "state": "PRE_SUBMISSION",
+  "state": "SUBMITTED",
   "submissionTarget": "ANTHROPIC_DIRECTORY_DEVELOPER_PORTAL",
   "connectorDirectoryDependency": "none",
   "supportedSurfaces": [
@@ -40,13 +40,13 @@
     ]
   },
   "externalStateEvidence": {
-    "submissionEvidenceId": null,
+    "submissionEvidenceId": "anthropic-plugin-submission-receipt",
     "publicationEvidenceId": null
   },
   "releaseLine": {
     "major": 1,
     "version": "1.2.2",
-    "status": "pre_submission_candidate",
+    "status": "frozen_for_submission",
     "compatibilityPolicy": "Version 1.2.2 replaces README.md and SETUP.md with public listing texts for learners and for Anthropic's reviewers, names the publisher in the manifest simply as enpasos and changes nothing else: the icon, the manifest apart from its version and the publisher's name, the Skill, its references and the connector declaration are those of 1.2.1, so 1.2.2 is the same plugin skillpilot-coach at the same endpoint. Version 1.2.1 added the SkillPilot icon at the conventional path .claude-plugin/icon.png (the connector's 512 px icon, byte for byte; the manifest names no icon) and the manifest field privacyPolicyUrl naming https://mcp-claude.skillpilot.com/privacy. Version 1.2.0 changed the published name to skillpilot-coach and the connector address to the one permanent endpoint; Claude does not update an installed skillpilot-coach-v1 to it. The coaching rules are those of 1.1.16: an exam runs like a written test, and the coach speaks the learner's language and translates learning content of another language faithfully. The release retains learning-unit context, scoped assessment choices, the fourteen base tools, optional completion tools, session isolation and binary mastery. Historical Connector Directory evidence and published 1.2.1 and earlier bytes are retained. Package checks bind to this candidate; service tests and approvals carry over until a change touches what they prove, and the automated coach test through Claude's web interface, passed with 1.2.0, carries over because the Skill and the connector declaration are unchanged. Android chat is deferred (Product Owner, 28 November 2026)."
   },
   "stateTransitions": [
@@ -90,6 +90,11 @@
       "approvedBy": "product-owner",
       "scope": "Claude has one endpoint, https://mcp-claude.skillpilot.com/mcp. No second endpoint and no listing per version is created; the neutral host replaces mcp-claude-v1.skillpilot.com in one cutover before the submission, and the plugin follows with the version-neutral identity skillpilot-coach.",
       "supersedes": "The major-line model of the earlier breakingChangePolicy."
+    },
+    {
+      "approvedAt": "2026-12-08",
+      "approvedBy": "product-owner",
+      "scope": "The Product Owner submitted the plugin bundle skillpilot-coach 1.2.2 in Anthropic's developer portal from the public Marketplace repository (path plugins/skillpilot-coach, branch main at b673334629) and approved the submission record. Decided at the submission: \"Auto-publish passing versions\" stays on, because the aim is to get one publication through to the end, to keep developing and not to let the published listing stay on a very old state; a merge to main of the public Marketplace repository is therefore the publication of a version, and a version that shall be tried through the coach first is installed from a branch. The data-handling question on personal data (names, e-mails, addresses) is answered \"No\": SkillPilot holds a learning record under a random identifier and none of these; no skill sends data to a service other than the declared connector; the question how long data received from Claude is kept is answered \"Longer\"; the plugin is not intended for users under 18. The contact is his own account address. He replaced the imported filled icon in the portal with the outlined amber paper plane (connector record portal-listing-icon-2026-12-08). Known and open: the portal read the listing when the submission was created, so the display name reads \"Skillpilot Coach\" and support and documentation are empty until version 1.2.3 names displayName, supportUrl and documentationUrl."
     }
   ]
 }
