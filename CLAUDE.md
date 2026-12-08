@@ -715,7 +715,25 @@ nothing is written on read): a view may get a new ID without a plan migration
 as long as its node IDs stay. A subject plan can be removed on its own
 (`LearnerLearningPlanService.removePlan`, `DELETE …/learning-plans/by-landscape`);
 nothing else changes for the learner, and removing always works, also for an
-outdated plan or one with a unit assignment. See `AGENTS.md` §2.4. Pass marks must be achievable for a learner who has understood
+outdated plan or one with a unit assignment. Since 7 December 2026 (Product
+Owner, with the corrections of the review that day) a stored plan also reads
+without a captured goal that has left the learner's current learning scope of
+the plan's subject but lies within the widest scope of the learner's Land and
+stage (both courses, every extension; `goalsOutsideLearningScope`), whatever
+the cause (course rule, the learner's own change of course or extensions). A
+goal outside that widest scope still outdates the plan: a change of Land or
+stage, and also a catalog correction that takes a goal out of every course of
+the Land and stage. A block is not read only when none of its goals is left
+and none of its foci still resolves; an unknown goal still outdates the plan,
+and nothing stored is rewritten. Every path reads a stored plan alike
+(`LearnerLearningPlanService.runtimePlanBlocks`: current section foci, then
+the goals read away). The order of a stored plan is checked when it is saved,
+not when it is read, in two readings (as it is, and with every paused block
+active): an edit is repaired where the server can and refused only for a
+conflict the stored plan has in neither reading. A backup import stores the
+plan as held, also a plan of which every goal is read away (under the
+learner's curriculum, not as an outdated restore). As far as the order is
+concerned, only due dates that cannot be computed outdate a plan. See `AGENTS.md` §2.4. Pass marks must be achievable for a learner who has understood
 everything and makes occasional small formal errors: a new or revised graded
 assessment has a pass mark of at most 85 percent of its points
 (`scripts/check_exam_pass_marks.py`), and indispensable performances are
@@ -1066,9 +1084,11 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   shortened them, and he had the coach web test run anew on that build.
   Production runs commit `4ea5e2ce2b6d` since 22:15 UTC; run
   `2026-12-07T22-24-44.457Z` passed nine of nine on it with all 15 tools and
-  both MCP Apps. The seven records, the web gate and the hosted contract are
-  recorded for that commit and wait for his word: open are 6 of 14 plugin
-  gates and 11 of 16 connector gates (these nine and the two of the portal).
+  both MCP Apps. The seven records, the web gate and the hosted contract were
+  recorded for that commit, and he approved the nine on 8 December 2026:
+  open are no plugin gate and 2 of 16 connector gates, which happen in the
+  portal. A deployment before the submission still means recording and
+  approving the seven again.
 - **A tool description describes the tool (7 December 2026)**: what it does,
   when it is used, what it takes and returns; never how the coach behaves, no
   outside source of instructions, printable ASCII only. Rules for the coach
@@ -1111,7 +1131,7 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   run `2026-12-07T05-48-09.310Z` (nine of nine with 1.2.2, all 15 tools and
   both MCP Apps, approved by the Product Owner that day), and since the
   evening of that day run `2026-12-07T22-24-44.457Z` on the build with the
-  shortened tool descriptions (recorded, waiting for his word). The cutover is done: deployed and observed on production
+  shortened tool descriptions (approved by him on 8 December 2026). The cutover is done: deployed and observed on production
   on 4 December 2026 (`cutoverState: "done"` with `cutoverObserved`). The
   Cockpit offers the plugin file as the one installation route until the
   Product Owner decides on the Marketplace guide for 1.2.0. Version 1.2.1

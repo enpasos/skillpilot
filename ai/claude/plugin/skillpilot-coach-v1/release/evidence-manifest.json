@@ -58,7 +58,7 @@
     {
       "id": "remote-mcp-contract-final-plugin-candidate",
       "kind": "remote-contract-acceptance-record",
-      "status": "recorded",
+      "status": "approved",
       "description": "Remote SkillPilot MCP contract acceptance for fourteen base tools, the two optional assessment-completion tools and both MCP Apps.",
       "gateIds": [
         "remote-mcp-contract-fourteen-tools-two-apps"
@@ -68,13 +68,13 @@
       "candidateRevision": "0abc490d82f35ec1ceaeffcf5d78c2a954503850",
       "externalEvidenceId": "local-report:tmp/claude-coach-web-e2e/runs/2026-12-07T22-24-44.457Z/report.json (kept outside the repository; coach web run on claude.ai with this candidate, production build 4ea5e2ce2b6d-2026-12-07T22:15:04.200Z throughout: toolCoverage complete, all 15 model tools including the two completion tools called and identified, the goal image displayed and one card rating stored through the card component; Product Owner decision of 5 December 2026, item 4)",
       "sha256": "f26790586bfd566d2817fb61e3140f2d8ee9959d97255fc71ca79219de7bc585",
-      "approvedBy": null,
-      "approvedAt": null
+      "approvedBy": "product-owner",
+      "approvedAt": "2026-12-08"
     },
     {
       "id": "automated-coach-web-ui-e2e-final-candidate",
       "kind": "automated-web-ui-acceptance-record",
-      "status": "recorded",
+      "status": "approved",
       "description": "Sanitized report reference for a complete passed automated run against the coach through Claude's web interface with a plugin candidate installed (the record names which), in which the coach used the backend on its own (Product Owner requirement of 2026-11-27, executable with Claude Opus 5.5, local run sufficient). A headless run of scripts/claude_plugin_e2e.mjs against a local backend does not satisfy this record.",
       "gateIds": [
         "automated-coach-web-ui-e2e"
@@ -84,8 +84,8 @@
       "candidateRevision": "0abc490d82f35ec1ceaeffcf5d78c2a954503850",
       "externalEvidenceId": "local-report:tmp/claude-coach-web-e2e/runs/2026-12-07T22-24-44.457Z/report.json (kept outside the repository; run 2026-12-07T22-24-44.457Z passed, 9 of 9 scenarios, all 15 connector tools and both MCP Apps, no test learner left; harness commit 4ea5e2ce2b6ddec72fca1ff36c91c970a18da81f with a clean working tree, plugin package equal to this candidate; claude.ai displayed the connector skillpilot and the skill skillpilot-coach; production build 4ea5e2ce2b6d-2026-12-07T22:15:04.200Z throughout)",
       "sha256": "f26790586bfd566d2817fb61e3140f2d8ee9959d97255fc71ca79219de7bc585",
-      "approvedBy": null,
-      "approvedAt": null
+      "approvedBy": "product-owner",
+      "approvedAt": "2026-12-08"
     },
     {
       "id": "paid-web-chat-real-client-final-candidate",
@@ -106,7 +106,7 @@
     {
       "id": "first-party-session-final-plugin-candidate",
       "kind": "security-acceptance-record",
-      "status": "recorded",
+      "status": "approved",
       "description": "First-party 24-hour learning-session creation, expiry and learner-control acceptance.",
       "gateIds": [
         "first-party-24h-learning-session"
@@ -116,13 +116,13 @@
       "candidateRevision": "0abc490d82f35ec1ceaeffcf5d78c2a954503850",
       "externalEvidenceId": "local-report:tmp/claude-1.2.2/connector-evidence/security-first-party-session-4ea5e2ce2b6d.log (kept outside the repository; production commit 4ea5e2ce2b6d, CI run 47929736243 green: 22 backend tests: a session arises only from the first-party start, lasts exactly 24 hours and has no early end; on production: web run 2026-12-07T22-24-44.457Z on the same build and the edge checks; 7 of 8 claims covered, 1 partly)",
       "sha256": "5b83c9f2fcd0fca19d03c7d0a87c042228269992c619e2c4f6fab988ac29934e",
-      "approvedBy": null,
-      "approvedAt": null
+      "approvedBy": "product-owner",
+      "approvedAt": "2026-12-08"
     },
     {
       "id": "oauth-session-separation-final-plugin-candidate",
       "kind": "security-acceptance-record",
-      "status": "recorded",
+      "status": "approved",
       "description": "OAuth transport identity and first-party learner-session separation acceptance.",
       "gateIds": [
         "oauth-learner-session-separation"
@@ -132,13 +132,13 @@
       "candidateRevision": "0abc490d82f35ec1ceaeffcf5d78c2a954503850",
       "externalEvidenceId": "local-report:tmp/claude-1.2.2/connector-evidence/security-oauth-session-separation-4ea5e2ce2b6d.log (kept outside the repository; production commit 4ea5e2ce2b6d, CI run 47929736243 green: 22 backend tests: OAuth authorizes only the connection, the learner comes from the Claude session alone, foreign sessions and tokens are refused; on production: web run 2026-12-07T22-24-44.457Z on the same build and the edge checks; 7 of 7 claims covered)",
       "sha256": "2a953170ed867116f8df0e887751c5c177cefc04fd2ff936370fcdbaaf8aebcb",
-      "approvedBy": null,
-      "approvedAt": null
+      "approvedBy": "product-owner",
+      "approvedAt": "2026-12-08"
     },
     {
       "id": "permanent-id-nondisclosure-final-plugin-candidate",
       "kind": "security-acceptance-record",
-      "status": "recorded",
+      "status": "approved",
       "description": "Permanent SkillPilot-ID and retired ID-file nondisclosure acceptance.",
       "gateIds": [
         "permanent-id-nondisclosure"
@@ -148,13 +148,13 @@
       "candidateRevision": "0abc490d82f35ec1ceaeffcf5d78c2a954503850",
       "externalEvidenceId": "local-report:tmp/claude-1.2.2/connector-evidence/security-permanent-id-nondisclosure-4ea5e2ce2b6d.log (kept outside the repository; production commit 4ea5e2ce2b6d, CI run 47929736243 green: 29 backend tests: the permanent ID is in no launch response, prompt, tool result, error or captured log; retired ID-file routes answer 404; on production: web run 2026-12-07T22-24-44.457Z on the same build and the edge checks; 4 of 7 claims covered, 3 partly)",
       "sha256": "769142743d023d51d1431b7897829ad1925c46a9cd380a4c1b7bff5976e9a001",
-      "approvedBy": null,
-      "approvedAt": null
+      "approvedBy": "product-owner",
+      "approvedAt": "2026-12-08"
     },
     {
       "id": "negative-replay-origin-redaction-final-plugin-candidate",
       "kind": "adversarial-security-record",
-      "status": "recorded",
+      "status": "approved",
       "description": "Negative, replay, origin-enforcement, secret-redaction and log-redaction acceptance.",
       "gateIds": [
         "negative-replay-origin-redaction"
@@ -164,8 +164,8 @@
       "candidateRevision": "0abc490d82f35ec1ceaeffcf5d78c2a954503850",
       "externalEvidenceId": "local-report:tmp/claude-1.2.2/connector-evidence/security-negative-replay-origin-redaction-4ea5e2ce2b6d.log (kept outside the repository; production commit 4ea5e2ce2b6d, CI run 47929736243 green: 71 backend tests on refused sessions, capabilities, tools, arguments, replays, Origins, scopes and on redaction; on production: web run 2026-12-07T22-24-44.457Z on the same build and the edge checks; 18 of 19 claims covered, 1 partly)",
       "sha256": "b4b74def8fa435712aaef1a2835d2e6beb3092d3ebc3a721641f8437cd7bc198",
-      "approvedBy": null,
-      "approvedAt": null
+      "approvedBy": "product-owner",
+      "approvedAt": "2026-12-08"
     },
     {
       "id": "privacy-legal-support-final-plugin-candidate",
