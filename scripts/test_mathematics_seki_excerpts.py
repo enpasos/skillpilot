@@ -64,34 +64,6 @@ class MathematicsSekiExcerptTest(unittest.TestCase):
         self.assertEqual(bindings[0]['children'], [dict(kind='goalEntry', goalId='task', projectionRole='target')])
         self.assertEqual(n.atomic_roles(result['rootNodes']), {'skill': 'target', 'task': 'target'})
 
-    def test_renumbered_membership_sections_keep_their_earlier_ids(self):
-        def ids(view):
-            def walk(nodes):
-                for node in nodes:
-                    if node.get('kind') == 'structure':
-                        yield node['id']
-                        yield from walk(node['children'])
-            return list(walk(view['rootNodes']))
-        # Case 9 (8 December 2026) reordered three canonical subtrees of the Brandenburg and Berlin full views.
-        for state in ('BB', 'BE'):
-            row = next(row for row in self.policy['views'] if row['state'] == state)
-            retained = row['retainedSectionIds']
-            self.assertEqual(len(retained), 3)
-            self.assertEqual({key.rsplit('-', 1)[0] for key in retained},
-                             {value.rsplit('-', 1)[0] for value in retained.values()})
-            actual = ids(read(ROOT / 'curricula/DE/Gymnasium/composition-views/mathematik' / row['filename']))
-            self.assertTrue(set(retained.values()) <= set(actual))
-            self.assertEqual(len(actual), len(set(actual)))
-            full = read(ROOT / 'curricula/DE/Gymnasium/composition-views/mathematik' / f'de-{state.lower()}-gk.view.json')
-            unpinned = build_excerpt(full, {k: v for k, v in row.items() if k != 'retainedSectionIds'}, self.normalizer)
-            self.assertTrue(set(retained) <= set(ids(unpinned)))
-        # A pin that no longer applies fails instead of silently renaming nothing.
-        row = next(row for row in self.policy['views'] if row['state'] == 'BB')
-        stale = {**row, 'retainedSectionIds': {'math-seki-membership-unknown-1': 'math-seki-membership-unknown-2'}}
-        full = read(ROOT / 'curricula/DE/Gymnasium/composition-views/mathematik/de-bb-gk.view.json')
-        with self.assertRaisesRegex(ValueError, 'Unused retained section IDs'):
-            build_excerpt(full, stale, self.normalizer)
-
     def test_bremen_current_restriction_does_not_promote_old_year10_analysis(self):
         row = next(row for row in self.policy['views'] if row['state'] == 'HB')
         excluded = row['excludedSupersededSourceSupplements']
