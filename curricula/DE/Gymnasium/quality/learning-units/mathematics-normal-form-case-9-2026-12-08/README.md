@@ -19,8 +19,9 @@ und der Text eines Ziels.
 - `36e0de23` ist „Normalenform und Hessesche Normalenform einer Ebene anwenden (LK)“, nur `LK`.
 - `68d4faef` ist „Abstand zweier Punkte im Raum berechnen“, `8cb5c712` „Punkte an Ebenen spiegeln“, `effe43eb`
   „Geraden im Raum parametrisch darstellen“.
-- `2f8a3a90` erreicht `68d4faef` jetzt über `79c4cd21`. Die direkte Kante entfällt, weil die Relation transitiv
-  minimal bleiben muss.
+- `2f8a3a90` erreicht `68d4faef` jetzt über `79c4cd21`. Die direkte Kante entfällt allein deshalb, weil die
+  Relation transitiv minimal bleiben muss. Fachlich trägt sie nichts: Keine Teilaufgabe berechnet einen Abstand
+  zweier Punkte.
 - Mathematik behält 1.616 `requires`-Relationen und 1.317 Ziele.
 
 **Text von `79c4cd21`.** Vorher: „Die lernende Person kann ein Lotfußpunktverfahren erarbeiten und anwenden, um den
@@ -61,9 +62,11 @@ Ebenen mithilfe von Parametergleichungen und Ebenengleichungen berechnen und die
   `24174bba` → `effe43eb` in die Hülle von `baf7276f`; deshalb ersetzt `effe43eb` die Kante. Der Zwilling `3def350a`
   „Schnittpunkt von Gerade und Ebene berechnen“ verlangt genau `effe43eb` und `ea4bd128`. Eine Kante auf `24174bba`
   gibt es nach Entscheidung des Koordinators nicht.
-- Die Klausuraufgabe `2f8a3a90` prüft die Normalenform (Teilaufgabe 3: „Stellen Sie die Ebene $E$ in Hessescher
-  Normalenform dar.“), und ihr `examData.coveredGoalIds` nennt `36e0de23` schon. Ohne diese Kante würde `36e0de23` in
-  allen 40 Leistungskurssichten eine eigene Bestehenspflicht (Regel vom 3. Dezember 2026).
+- Die Klausuraufgabe `2f8a3a90` prüft das Aufstellen der Hesseschen Normalenform (Teilaufgabe 3: „Stellen Sie die
+  Ebene $E$ in Hessescher Normalenform dar.“), und ihr `examData.coveredGoalIds` nennt `36e0de23` schon. Deutung und
+  Abstandsberechnung prüft sie nicht; die Kante ist deshalb nur eine teilweise Prüfung (eigener Abschnitt unten). Ohne
+  diese Kante würde `36e0de23` in allen 40 Leistungskurssichten eine eigene Bestehenspflicht (Regel vom 3. Dezember
+  2026).
 
 **Die hessische Quelle.** Extraktion
 `curricula/DE/Gymnasium/input/HE/upper-secondary/source-extraction/DE_HE_MATHEMATIK_SEKII_KC2024.source-extraction.json`,
@@ -90,6 +93,29 @@ BW 1 in der Sek I und 1 in der Oberstufe, HE 1).
 - `baf7276f` 19 → 15. Es fallen `36e0de23`, `fac75b4a`, `57b11e9a` und `24174bba` weg; Abstand, Winkel und
   Lagebeziehung braucht der Text nicht.
 - `2f8a3a90` unverändert 100.
+
+## Teilweise geprüft
+
+Die neue Direktkante `2f8a3a90 → 36e0de23` weist nur einen Teil des Ziels nach (Befund 1 der unabhängigen Prüfung,
+gpt-6.2-sol, nur lesend). `36e0de23` verlangt, die Normalenform einschließlich Hessescher Normalenform aufzustellen,
+zu interpretieren und für Abstandsberechnungen zu nutzen. Teilaufgabe 3 prüft nur das Aufstellen der Hesseschen
+Normalenform. Interpretation und Abstandsberechnung prüft keine Teilaufgabe. Das bleibt hinter der
+Vollständigkeitsregel R1 aus Paket MA zurück, und der Eintrag in `examData.coveredGoalIds` ersetzt keinen
+Prüfungsnachweis.
+
+Die Kante bleibt nach Entscheidung des Koordinators:
+
+- Die Hülle von `2f8a3a90` ist vor und nach Fall 9 gleich (102 Ziele). Die Anrechnung ist also nicht größer als auf
+  der Basis. Eine bisher indirekte Anrechnung steht jetzt als direkte Kante da.
+- Nur `2f8a3a90` verlangt `36e0de23`. Ohne die Kante hätte das Ziel keinen Weg von einer abschließenden Aufgabe, und
+  Mathematik Sek II fiele an GVR-012.
+- Teilaufgabe 3 zu erweitern wäre ein neuer Anerkennungsanspruch. Dafür verlangt die Graph Definition eine
+  überarbeitete Ausgabe mit eigener Aufgaben-ID, wie bei der Klausur zum waagrechten Wurf. Das ist für dieses Paket
+  zu groß.
+
+**Folgearbeit:** eine überarbeitete Ausgabe von `2f8a3a90` mit eigener ID, in der Teilaufgabe 3 zusätzlich den
+Abstand des Punktes $P$ von der Ebene $E$ mit der Hesseschen Normalenform berechnet und das Vorzeichen deutet. Sie
+gehört zur Klasse von Issue #437 (Aufgaben, die Ziele anrechnen, die sie nicht prüfen).
 
 ## Rollen und Sichten
 
@@ -176,7 +202,7 @@ zählt die einzelnen Sichten und den Katalog getrennt; zusammengeführte GK+LK-K
   zusammengeführte Konfigurationen. Stufe 3 der Sichten: −262 `LU-R1` und +4 `opening` (in den zusammengeführten
   Konfigurationen weitere −250 und +4). Der Katalogbefund zu `24174bba` bleibt.
 
-**Aufgabe `2f8a3a90`.** Sie prüft jetzt `68d4faef` nicht mehr direkt. In 48 der 76 Leistungskurskonfigurationen
+**Aufgabe `2f8a3a90`.** Sie verlangt `68d4faef` nicht mehr direkt. In 48 der 76 Leistungskurskonfigurationen
 liegt sie deshalb in einer tieferen Einheit:
 
 - 40 Konfigurationen: vorher schloss sie die Einheit darüber ab, jetzt wandert sie ans Ende der Einheit, die alle
@@ -211,8 +237,9 @@ im schlanken Arbeitsbaum fehlen.
   `current_after_revision`.
 - Zwei Nachfolgeeinträge im Rollout ersetzen die alten Indizes (`description-successors.actual.json`).
 - Eine zweite Lesung des ersten Stapels auf dem neuen Text (79c4cd21 keep ×2, baf7276f revise ×2) hatte dieselbe
-  Stapel-ID wie der erste Stapel und wurde für keine Resolution verwendet; ihre Rohdaten liegen mit Hash in
-  `description-successors.actual.json`.
+  Stapel-ID wie der erste Stapel und wurde für keine Resolution verwendet. `description-successors.actual.json` hält
+  Pfade, Hashes und Entscheidungen dieser Lesungen fest, nicht die Rohdaten selbst; diese liegen außerhalb des
+  Repositorys unter `tmp/m9-handover/codex-d2/`.
 
 **P (Verständnisnachweise).** Vorschlag gpt-6.2-sol, unabhängige Prüfung gpt-6.2-astra; jede Prüfung bindet ihre
 tatsächliche Eingabe über `revisionCheckSha256`.
@@ -224,8 +251,9 @@ tatsächliche Eingabe über `revisionCheckSha256`.
   ($k:\vec X=(2,1,-1)+s(1,2,-3)$, $G:x+y+z=2$). Prüfung: `accept_with_corrections`; die Korrekturen lassen den
   Rechenweg offen (kein vorgeschriebenes Einsetzen), wie es der Zieltext tut. Gespeichert ist das korrigierte Profil,
   wie in Fall 6.
-- Vier Retained-Konfigurationen halten die übrigen Zeilen der beiden früheren Eigentümer bytegleich (4 aus
-  `retained-2`, 1 aus `retained-01048eaf0c7dd555`). Die native P-Prüfung meldet 0 blockierende Befunde.
+- Zwei Retained-Konfigurationen halten die übrigen Zeilen der beiden früheren Eigentümer bytegleich (4 aus
+  `retained-2`, 1 aus `retained-01048eaf0c7dd555`); dazu kommen die zwei aktuellen Konfigurationen der beiden Ziele.
+  Die native P-Prüfung der vier Konfigurationen meldet 0 blockierende Befunde.
 
 **A/M.** `79c4cd21` atomar, keine Merkkarte nötig; frische Fingerabdrücke in beiden Ledgern, 810 Zeilen unverändert.
 Prüfer gpt-6.2-astra, nur lesend (`goal-evidence/2026-12-08/math-normalenform-fall9-AM/`).
@@ -233,8 +261,9 @@ Prüfer gpt-6.2-astra, nur lesend (`goal-evidence/2026-12-08/math-normalenform-f
 **V9.** Das Register ist unverändert (`a48b52ca…`). Aktive Mathematik-Transfers 423 → 421: `baf7276f` und
 `2f8a3a90` verlieren ihren Transfer, `79c4cd21` hatte keinen, `68d4faef` und `36e0de23` bleiben aktiv
 (`v9-transfers.actual.json`). Die strenge Prüfung auf dem aktuellen Stand (gpt-6.2-astra) besteht für keines der drei
-geänderten Ziele, aus Gründen, die vor Fall 9 liegen (`v9-current-binding.actual.json`, offene Punkte unten). Kein
-Tor liest diese strenge Prüfung.
+geänderten Ziele (`v9-current-binding.actual.json`, offene Punkte unten). Die Befunde dieser Prüfung liegen vor
+Fall 9. Nicht so die neue Direktkante `2f8a3a90 → 36e0de23`: Sie ist selbst eine Lücke nach R1 (Abschnitt
+„Teilweise geprüft“). Kein Tor liest diese strenge Prüfung.
 
 ## Mathematik-Paket v1.3 und Veröffentlichungskette
 
@@ -367,16 +396,18 @@ die lange Laufzeit.
 
 ## Offene Punkte
 
-1. **V9-Befunde vor Fall 9** (strenge Prüfung auf dem aktuellen Stand, gpt-6.2-astra):
+1. **V9-Befunde der strengen Prüfung** (aktueller Stand, gpt-6.2-astra; die Befunde liegen vor Fall 9):
    - `79c4cd21`: Die Spiegelung (`8cb5c712`) nutzt das Verfahren nicht; der Schnitt der Lotgeraden mit der Ebene
      (`3def350a` oder `baf7276f`) ist über keine direkte Voraussetzung erreichbar.
    - `baf7276f`: „Lineare Gleichungen systematisch lösen“ (`325771e1`) ist nicht erreichbar; `fa02cf14` und
      `d76766a5` überschneiden sich.
    - `2f8a3a90`: neun der zwölf direkten Voraussetzungen prüft keine Teilaufgabe.
-2. **Text von `baf7276f`:** Drei der vier Lesungen wollten ihn schärfen. Er bleibt nach Entscheidung des Koordinators.
-3. **Bayern:** zwei Befunde `boardOrder` in den zusammengeführten GK+LK-Konfigurationen (oben). Sie lösen sich, wenn die
+2. **Teilweise geprüft:** `2f8a3a90 → 36e0de23` prüft nur das Aufstellen der Hesseschen Normalenform (R1-Lücke
+   durch Fall 9). Folgearbeit: überarbeitete Ausgabe von `2f8a3a90` mit eigener ID (Abschnitt oben, Klasse #437).
+3. **Text von `baf7276f`:** Drei der vier Lesungen wollten ihn schärfen. Er bleibt nach Entscheidung des Koordinators.
+4. **Bayern:** zwei Befunde `boardOrder` in den zusammengeführten GK+LK-Konfigurationen (oben). Sie lösen sich, wenn die
    Grundkurssicht `79c4cd21` hinter `68d4faef` stellt oder die Zusammenführung die Leistungskursfolge übernimmt.
-4. **Hessen:** `he-upper-2-q2-3` hat jetzt ein eigenes Ziel (die Klausuraufgabe) und keine eigene Eröffnung
+5. **Hessen:** `he-upper-2-q2-3` hat jetzt ein eigenes Ziel (die Klausuraufgabe) und keine eigene Eröffnung
    (8 Befunde `opening`, Stufe 3).
 
 ## Dateien
