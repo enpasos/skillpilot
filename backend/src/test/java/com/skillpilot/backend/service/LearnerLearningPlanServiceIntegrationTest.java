@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyBoolean;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.Mockito.doAnswer;
 import static org.mockito.Mockito.doCallRealMethod;
 import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.clearInvocations;
@@ -119,8 +120,13 @@ class LearnerLearningPlanServiceIntegrationTest {
                         learnerService.getPlanningScope(LEARNER_ID, PHYSICS_LANDSCAPE_ID)));
         when(learnerService.orderLearningPlanBlocksByPrerequisites(eq(LEARNER_ID), any()))
                 .thenAnswer(invocation -> invocation.getArgument(1));
-        doCallRealMethod().when(learnerService).isLearningPlanCompatible(
+        // The real check, evaluated anew on every call: these scenarios change stubbed inputs within one transaction,
+        // which the reuse of issue #212 would not see (it is tested in LearningPlanCompatibilityCacheIntegrationTest).
+        doCallRealMethod().when(learnerService).evaluateLearningPlanCompatibility(
                 eq(LEARNER_ID), any(), any(), any());
+        doAnswer(invocation -> learnerService.evaluateLearningPlanCompatibility(invocation.getArgument(0),
+                invocation.getArgument(1), invocation.getArgument(2), invocation.getArgument(3)))
+                .when(learnerService).isLearningPlanCompatible(eq(LEARNER_ID), any(), any(), any());
         // The content of a block's sections is unknown to these scenarios: the section decides. A mock's
         // default empty set would read as a section the learner's tree left without a goal.
         when(learnerService.getLearningPlanFocusAtomicGoalIds(any(), any(), any())).thenReturn(null);

@@ -134,6 +134,14 @@ public class LandscapeService {
     private static final long RELOAD_CHECK_INTERVAL_MS = 2000L;
     private volatile boolean runtimeGenerationPinned;
 
+    /**
+     * Whether the landscapes cannot change while the application runs: one package generation, or the repository
+     * files pinned at start. Otherwise {@code ensureFresh} may reload them, also within one transaction.
+     */
+    public boolean runtimeGenerationFixed() {
+        return packageBacked || runtimeGenerationPinned;
+    }
+
     public void pinRuntimeGeneration() {
         if (packageBacked) return;
         synchronized (reloadLock) {
