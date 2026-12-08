@@ -524,8 +524,8 @@ hat die Tool-Beschreibungen geändert, die der Coach liest; deshalb ließ er den
 Abend auf diesem Build neu laufen: Der Lauf `2026-12-07T22-24-44.457Z` hat, während die Produktion
 durchgehend auf dem Build `4ea5e2ce2b6d` lief, neun von neun Szenarien mit allen
 15 Connector-Werkzeugen und beiden MCP Apps bestanden, und kein Testlernender blieb übrig. Der
-Plugin-Nachweis nennt jetzt diesen Lauf und wartet auf seine Annahme; bis dahin ist das Gate in
-beiden Dossiers offen.
+Plugin-Nachweis nennt diesen Lauf, und der Product Owner hat ihn am 8. Dezember 2026 angenommen;
+das Gate ist in beiden Dossiers erfüllt.
 
 Am 5. Dezember 2026 hat der Product Owner entschieden, was außerdem als Nachweis zählt. Die vier
 gemeinsamen Sicherheitsnachweise (24-Stunden-Lernsitzung, Trennung von OAuth und Lernsitzung,

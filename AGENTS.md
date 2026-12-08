@@ -2095,8 +2095,9 @@ was submitted, deployed or published.
   scenarios, `toolCoverage.complete`, production on build `2a7e49df824d`
   throughout. On 7 December 2026 he approved it for the web gate, and its
   record names this run. The record of the hosted contract
-  (`remote-mcp-contract-final-plugin-candidate`) is `recorded` with the same
-  run and waits for his word.
+  (`remote-mcp-contract-final-plugin-candidate`) named the same run and he
+  approved it that day as well. Since the evening of 7 December both records
+  name run `2026-12-07T22-24-44.457Z` (item (13) of the entry of 7 December).
 - **Submission decisions (5 December 2026).** The Product Owner decided
   further: (1) The full legal name "enpasos - Enterprise Patterns & Solutions
   GmbH" appears only where formally required: the privacy page (controller),
@@ -2270,9 +2271,17 @@ was submitted, deployed or published.
   three cases without a session from the first-party start that a backend
   comparison showed nothing stored; the report holds no such comparison for
   them (no connector tool, or no writing tool, was called), and the new logs
-  say so. All nine records are `recorded` and wait for his word: open are
-  6 of 14 plugin gates and 11 of 16 connector gates (these nine and the two
-  of the portal). Known and left as it is: every tool carries
+  say so. All nine records were `recorded` (pull request #424). On
+  8 December 2026 he read the result with the list of what is not fully
+  proven (the tool list the chats of the web run had loaded, the deployment
+  before the end of the commit's CI, `dirty: true`, and the three limits of
+  the security records named before) and approved the nine in one pass
+  (collective approval log outside the repository, SHA-256
+  `76fa57324f9a74752742979f5087130ca28a926faf196ef8e511173d92876266`). Open since
+  then: no plugin gate, and 2 of 16 connector gates, which happen in the
+  portal. A deployment before the submission still means recording and
+  approving the seven records of the production commit again. Known and left
+  as it is: every tool carries
   `destructiveHint: false` (§11), while Anthropic's review criteria ask for
   `destructiveHint: true` on a tool that modifies data; no acknowledgement of
   the portal asks for it, and an answer follows a reviewer's objection.

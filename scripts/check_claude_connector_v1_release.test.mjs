@@ -177,10 +177,10 @@ test("Claude v1 dossier is a structurally valid pre-submission candidate", () =>
   // The run of 28 November was made at the earlier endpoint, and the cutover touched what
   // it proves; the gate passed again with the run of 4 December 2026 at the one endpoint.
   // Pull request #421 changed the tool descriptions the coach reads, so the Product Owner had
-  // the web test run anew on that build (7 December 2026). The run is recorded; the gate is
-  // open until he approves the record.
+  // the web test run anew on that build (7 December 2026). He approved the record on
+  // 8 December 2026, and the gate passes again.
   const web = gates.gates.find(({ id }) => id === "automated-coach-web-ui-e2e");
-  assert.equal(web.status, "pending");
+  assert.equal(web.status, "pass");
   assert.deepEqual(web.evidence, ["plugin:automated-coach-web-ui-e2e-final-candidate"]);
   assert.equal(
     gates.gates.some(({ id }) => (
