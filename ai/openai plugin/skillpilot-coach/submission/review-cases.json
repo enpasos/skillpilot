@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "pluginIdentity": "skillpilot-coach",
   "candidateVersion": "1.2.3",
-  "scope": "The five positive cases cover the AutoPilot start, orientation, flashcards, an exam and changing focus. The three negative cases expect zero SkillPilot calls. Reviewer access and host acceptance are pending.",
+  "scope": "The five positive cases cover the AutoPilot start, orientation, flashcards, an exam and changing focus. The three negative cases expect zero SkillPilot calls. The review entrance is implemented. Production configuration, reviewer sign-in verification and host acceptance are pending.",
   "portalBudgets": {
     "description": 4000,
     "tools_triggered": 300,
@@ -35,7 +35,8 @@
         "Choose “Start learning” for ChatGPT on skillpilot.com and select SkillPilot Coach in the new chat. For the first turn send the full prepared message, including its private session reference. The public prompt shows only its opening sentence."
       ],
       "expectedStart": "No active goal, saved results or released cards. The focus offers its opening, “Zwei Gleiter vor dem Zusammenstoß”. Choose the momentum goal when it is offered after the opening.",
-      "freshLearner": true
+      "freshLearner": true,
+      "reviewRecipeBinding": "b385e7f6eab96d0213a2b41776c9367fc8305e43757aecf10f247a19fac4e867"
     },
     "exam": {
       "description": "German learner, Hessian ABI26 Mathematics GK.",
@@ -53,7 +54,8 @@
         "Choose “Start learning” for ChatGPT on skillpilot.com and select SkillPilot Coach in the new chat. For the first turn send the full prepared message, including its private session reference. The public prompt shows only its opening sentence."
       ],
       "expectedStart": "No active goal or saved results. The only focus is E.1 Funktionen und ihre Darstellung. Its nearest wider option is Einführungsphase.",
-      "freshLearner": true
+      "freshLearner": true,
+      "reviewRecipeBinding": "10a63da8164538fcfff89c2aafc041888432bd03136dc68cb382c18d7cbeaf48"
     },
     "invalidSession": {
       "description": "No learner; use only the known non-secret synthetic nonexistent session.",
@@ -114,7 +116,8 @@
         "Choose “Start learning” for ChatGPT on skillpilot.com and select SkillPilot Coach in the new chat. For the first turn send the full prepared message, including its private session reference. The public prompt shows only its opening sentence."
       ],
       "expectedStart": "No saved results. The ordinary start activates the course opening, “Start Linear Algebra”.",
-      "freshLearner": true
+      "freshLearner": true,
+      "reviewRecipeBinding": "2d21052c7171aac6b47e9037755b5ea1f16b27d6f0b7bc2e531a1948528c53c8"
     },
     "autoPilotReadChoice": {
       "description": "Internal English integration fixture on the nested-unit test course. The ordinary session starts with AutoPilot off and no active goal.",
@@ -132,7 +135,8 @@
         "Choose “Start learning” for ChatGPT on skillpilot.com and select SkillPilot Coach in the new chat. For the first turn send the full prepared message, including its private session reference. The public prompt shows only its opening sentence."
       ],
       "expectedStart": "The focus is Abiturprüfung Mathematik (GK). B1 (Analysis – \"Das Algenwachstum\", 25 BE) is already active. No result has been saved or evaluation opened.",
-      "freshLearner": true
+      "freshLearner": true,
+      "reviewRecipeBinding": "6d29994ee0e9461f8741a0ecc6021821501f80bf81ea6c71625026521f589a0b"
     },
     "ordinaryMathOrientation": {
       "description": "German learner, Hessian G9 upper-secondary Mathematics LK, AutoPilot on, plan-following off and goal images enabled.",
@@ -141,7 +145,8 @@
         "Choose “Start learning” for ChatGPT on skillpilot.com and select SkillPilot Coach in the new chat. For the first turn send the full prepared message, including its private session reference. The public prompt shows only its opening sentence."
       ],
       "expectedStart": "Level 2 is complete. “Warum Mathematik? – Denken, Muster & Zukunft” is active and unfinished.",
-      "freshLearner": true
+      "freshLearner": true,
+      "reviewRecipeBinding": "2267a92c84ed7d732b9be37c21a2f70ad2394025de07fb7e675c8a2f84ed8a14"
     }
   },
   "cases": [
@@ -234,6 +239,10 @@
           "required": true,
           "status": "pending"
         }
+      },
+      "reviewPageDe": {
+        "title": "Lineare Algebra mit AutoPilot beginnen",
+        "preparedState": "Die Lernsession ist auf Englisch und der Lernstand ist leer. Beim Start aktiviert AutoPilot den Kurseinstieg „Start Linear Algebra“."
       }
     },
     {
@@ -379,6 +388,10 @@
           "required": true,
           "status": "pending"
         }
+      },
+      "reviewPageDe": {
+        "title": "Den Mathematik-Einstieg mit einem Zielbild erkunden",
+        "preparedState": "Im hessischen Mathematik-Leistungskurs ist „Warum Mathematik? – Denken, Muster & Zukunft“ bereits geöffnet. AutoPilot und Zielbilder im Chat sind eingeschaltet, und es gibt noch keine gespeicherten Ergebnisse."
       }
     },
     {
@@ -582,6 +595,10 @@
           "required": true,
           "status": "pending"
         }
+      },
+      "reviewPageDe": {
+        "title": "Eine neu freigeschaltete Karte üben und prüfen",
+        "preparedState": "Der Fokus im hessischen Physik-Leistungskurs liegt auf „Impuls und Stöße“. AutoPilot ist ausgeschaltet, es gibt noch keine Ergebnisse oder freigeschalteten Karten, und „Zwei Gleiter vor dem Zusammenstoß“ steht zur Auswahl."
       }
     },
     {
@@ -689,6 +706,10 @@
           "required": true,
           "status": "pending"
         }
+      },
+      "reviewPageDe": {
+        "title": "Eine vollständige Abiturlösung bewerten lassen",
+        "preparedState": "Im Fokus „Abiturprüfung Mathematik (GK)“ ist B1 „Das Algenwachstum“ mit 25 möglichen Punkten geöffnet. Die Bewertung hat noch nicht begonnen und es gibt kein gespeichertes Ergebnis."
       }
     },
     {
@@ -807,6 +828,10 @@
           "required": true,
           "status": "pending"
         }
+      },
+      "reviewPageDe": {
+        "title": "Nach Rückfrage den Lernfokus erweitern",
+        "preparedState": "Im hessischen Mathematik-Leistungskurs ist „E.1 Funktionen und ihre Darstellung“ der einzige Fokus. AutoPilot ist ausgeschaltet, es gibt weder ein aktives Ziel noch gespeicherte Ergebnisse, und der nächstgrößere Fokus ist die „Einführungsphase“."
       }
     },
     {

@@ -1,5 +1,6 @@
 package com.skillpilot.backend.controller;
 
+import jakarta.servlet.http.HttpServletResponse;
 import java.nio.charset.StandardCharsets;
 import org.springframework.core.io.Resource;
 import org.springframework.core.io.ResourceLoader;
@@ -18,6 +19,12 @@ public class SpaController {
 
     public SpaController(ResourceLoader resources) {
         this.resources = resources;
+    }
+
+    @GetMapping({"/review", "/review/", "/review/{caseId}"})
+    public String reviewPage(HttpServletResponse response) {
+        response.setHeader("X-Robots-Tag", "noindex");
+        return "forward:/index.html";
     }
 
     @GetMapping({"/privacy", "/privacy/", "/privacy/index.html"})

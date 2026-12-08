@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from 'react'
 import { Bot, ExternalLink, KeyRound } from 'lucide-react'
 import type { OpenAiMcpStartResponse } from '../coachVariants/openAiMcp/request'
+import { useLanguage } from '../contexts/LanguageContext'
 import { useTranslation } from '../hooks/useTranslation'
 import { buildChatGptDesktopLocalChatUrl, CHATGPT_DESKTOP_SETUP_GUIDE_PATH } from '../utils/chatGptDesktopBeta'
 
 interface Props {
+  webHandoff?: boolean
   onPrepare: () => Promise<OpenAiMcpStartResponse | null>
 }
 
@@ -19,7 +21,9 @@ interface Handoff {
  * click creates the learning session and opens the local chat in ChatGPT
  * Desktop with the start message already in its draft.
  */
-export function ChatGptDesktopStart({ onPrepare }: Props) {
+export function ChatGptDesktopStart({ onPrepare, webHandoff = false }: Props) {
+  const { language } = useLanguage()
+  const english = language === 'en'
   const copy = useTranslation().startPage.login.chatGptDesktop
   const [handoff, setHandoff] = useState<Handoff | null>(null)
   const [busy, setBusy] = useState(false)
@@ -42,7 +46,7 @@ export function ChatGptDesktopStart({ onPrepare }: Props) {
       setHandoff(session && {
         learningSessionId: session.learningSessionId,
         prompt: session.prompt,
-        chatUrl: buildChatGptDesktopLocalChatUrl(session.prompt),
+        chatUrl: webHandoff ? '' : buildChatGptDesktopLocalChatUrl(session.prompt),
       })
     } catch {
       // Never put a session capability or backend response in logs or error copy.
@@ -72,6 +76,37 @@ export function ChatGptDesktopStart({ onPrepare }: Props) {
       promptField.current?.select()
     }
   }
+
+  const promptControl = handoff && <>
+    <label className="mt-2 block text-text-primary">
+      {copy.promptLabel}
+      <textarea ref={promptField} readOnly value={handoff.prompt} rows={3}
+        className="mt-1 w-full rounded border border-border-color bg-white p-2 dark:bg-slate-950" />
+    </label>
+    <button type="button" onClick={() => void copyPrompt()}
+      className="mt-2 min-h-10 rounded-full border border-border-color bg-white px-4 py-2 font-semibold text-text-primary dark:bg-slate-900">
+      {copied ? copy.promptCopied : copy.copyPrompt}
+    </button>
+  </>
+
+  if (webHandoff) return (
+    <section className="space-y-4">
+      <button type="button" onClick={() => void start()} disabled={busy}
+        className="rounded-full bg-sky-700 px-5 py-3 font-semibold text-white disabled:opacity-50">
+        {busy ? copy.starting : english ? 'Start learning' : 'Lernen starten'}
+      </button>
+      {failed && <p role="alert">{english ? 'The learning session could not be started.' : 'Die Lernsession konnte nicht gestartet werden.'}</p>}
+      {handoff && <div aria-live="polite" className="rounded-xl border border-border-color p-4">
+        <h3 className="font-semibold">{english ? 'Send the first message in ChatGPT' : 'Die erste Nachricht in ChatGPT senden'}</h3>
+        <ol className="my-3 list-decimal space-y-1 pl-5">
+          <li><a href="https://chatgpt.com/" target="_blank" rel="noopener noreferrer" className="underline">{english ? 'Open a new ChatGPT chat.' : 'Öffne einen neuen Chat in ChatGPT.'}</a></li>
+          <li>{english ? 'Choose SkillPilot Coach.' : 'Wähle SkillPilot Coach.'}</li>
+          <li>{english ? 'Copy the entire message below, paste it into the chat and press Send.' : 'Kopiere die vollständige Nachricht unten, füge sie in den Chat ein und wähle Senden.'}</li>
+        </ol>
+        {promptControl}
+      </div>}
+    </section>
+  )
 
   // Same shape as the Claude start: one-time setup first, then the one primary action.
   return (
@@ -115,15 +150,7 @@ export function ChatGptDesktopStart({ onPrepare }: Props) {
             <details data-testid="chatgpt-desktop-fallback" className="text-xs text-text-secondary">
               <summary className="cursor-pointer font-semibold text-text-primary">{copy.fallbackTitle}</summary>
               <p className="mt-2 leading-relaxed">{copy.fallbackHint}</p>
-              <label className="mt-2 block text-text-primary">
-                {copy.promptLabel}
-                <textarea ref={promptField} readOnly value={handoff.prompt} rows={3}
-                  className="mt-1 w-full rounded border border-border-color bg-white p-2 dark:bg-slate-950" />
-              </label>
-              <button type="button" onClick={() => void copyPrompt()}
-                className="mt-2 min-h-10 rounded-full border border-border-color bg-white px-4 py-2 font-semibold text-text-primary dark:bg-slate-900">
-                {copied ? copy.promptCopied : copy.copyPrompt}
-              </button>
+              {promptControl}
             </details>
           </div>}
         </div>

@@ -12,6 +12,7 @@ import com.skillpilot.backend.completion.CompletionProfileCompiler;
 import com.skillpilot.backend.domain.Learner;
 import com.skillpilot.backend.domain.LearningState;
 import com.skillpilot.backend.domain.Mastery;
+import com.skillpilot.backend.openai.mcp.de.ReviewSample;
 import com.skillpilot.backend.repository.LearnerRepository;
 import com.skillpilot.backend.repository.MasteryRepository;
 import com.skillpilot.backend.service.CompositionViewService;
@@ -39,6 +40,7 @@ import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.boot.test.web.server.LocalServerPort;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -52,7 +54,7 @@ import org.springframework.transaction.support.TransactionTemplate;
  * with AutoPilot on the offered goals stay selectable beside resume, and the context a passed goal returns keeps
  * the frontier empty beside the successor and sends a named goal to a fresh choice.
  */
-@SpringBootTest(properties = {
+@SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT, properties = {
         "spring.datasource.url=jdbc:h2:mem:openai-hessian-offer-bound;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE;NON_KEYWORDS=VALUE",
         "skillpilot.openai.coach.v1.enabled=true", "skillpilot.openai.coach.v1.writes-enabled=true",
         "skillpilot.openai.coach.v1.oauth.enabled=true", "skillpilot.openai.coach.v1.mcp.enabled=true",
@@ -74,6 +76,7 @@ class OpenAiDeHessianOfferBoundSelectionIntegrationTest {
     private static final String UNKNOWN = "00000000-0000-4000-8000-000000000230";
     private static final String NAMED_GOAL_DE = "Nennt die lernende Person ein anderes Lernziel oder eine Prüfung";
 
+    @LocalServerPort int port;
     @Autowired OpenAiDeV1McpContractAdapter adapter;
     @Autowired OpenAiDeCoachConnectionService sessions;
     @Autowired LearnerService learners;
@@ -92,17 +95,15 @@ class OpenAiDeHessianOfferBoundSelectionIntegrationTest {
 
     @Test
     void p1OrdinaryEnglishStartTeachesLinearAlgebraAndReturnsTheActiveSuccessor() throws Exception {
-        String course = "3bdc6a37-9468-50ab-aee4-0a6180db477b";
         String opening = "836fcf37-e661-5eeb-926c-b53ae0227ef4";
         String successorId = "af04325b-61dd-5b5a-a156-27483f60ec4d";
-        learnerId = learners.createLearner().getSkillpilotId();
-        learners.setCurriculumFromPublicCatalog(learnerId, course);
-        learners.setPreferences(learnerId, null, true, null, null, false);
-        assertThat(learners.getPersonalizationPlan(learnerId).required()).isFalse();
+        ReviewSample sample = ReviewSample.prepare("P1", port, mapper);
+        learnerId = sample.learnerId();
         assertThat(masteryRepository.findByLearner_SkillpilotId(learnerId)).isEmpty();
         assertThat(activeGoalId()).isNull();
 
-        launchSession("en");
+        session = sample.startLearning();
+        authenticateSession();
         assertThat(activeGoalId()).isEqualTo(opening);
         JsonNode pending = context();
         assertThat(pending.at("/completionContract/status").asText()).isEqualTo("pending");
@@ -536,6 +537,10 @@ class OpenAiDeHessianOfferBoundSelectionIntegrationTest {
     private void launchSession(String locale) throws Exception {
         session = sessions.createFirstPartyLaunch(learnerId,
                 new OpenAiDeCoachStartRequest(locale, "web-start", null, true, null)).learningSessionId();
+        authenticateSession();
+    }
+
+    private void authenticateSession() {
         SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(session, null, List.of(
                 new SimpleGrantedAuthority("SCOPE_" + OpenAiDeV1McpContractAdapter.READ_SCOPE),
                 new SimpleGrantedAuthority("SCOPE_" + OpenAiDeV1McpContractAdapter.WRITE_SCOPE))));

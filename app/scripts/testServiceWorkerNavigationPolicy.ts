@@ -20,6 +20,8 @@ const networkOnlyNavigations = [
   '/api/openai/v1/oauth2/token',
   '/internal/openai/v1/mcp',
   '/api/ui/learners/example',
+  '/review',
+  '/review/P1',
   '/learner?l=example-focus',
   '/learner/example-goal',
   '/learner/example-goal?l=example-focus',

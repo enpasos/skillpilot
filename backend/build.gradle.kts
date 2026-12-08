@@ -239,6 +239,10 @@ sourceSets.main.get().resources.exclude("claude-plugin-publication/**")
 
 tasks.processResources {
     dependsOn(generateClaudePluginPublication)
+    from("../ai/openai plugin/skillpilot-coach/submission") {
+        include("review-cases.json", "review-recipes.json")
+        into("review")
+    }
     from(claudePublicationResources) {
         into("claude-plugin-publication")
     }
