@@ -922,14 +922,27 @@ coach says so, does not repeat it on its own and offers to save again when
 the learner wants to (skill, policy and server instructions). A successful
 read restarts the 365-day inactivity period; that is the service's
 bookkeeping of use and stands in no tool description, and the privacy page is
-to say it (wording proposed; the Product Owner approves legal text).
+to say it. This holds in the ChatGPT lane only (found on 8 December 2026 when
+the approved wording was checked against every lane): the Claude connector v1
+and the Gemini beta set the learner's `lastActivityAt` at the start of a
+learning session and leave it unchanged on every read and write in chat, while
+the published privacy notice counts every valid coach call with a successful
+result. The approved sentences are therefore not published; the Product Owner
+decides between wording that names the lanes and a backend that records the
+activity in every lane. A statement about all coaches is checked in every
+lane before it is published.
 
 The package names the issuer's authorization and token URLs in `.mcp.json`
 (OpenAI asks for them besides discovery), carries the Feather and Lucide
 notices for its icon (`assets/LISTING-ICON.md`, an install file), names the
 publisher "enpasos" and has listing and picker texts in a learner's words;
-these texts and the review cases are proposals until the Product Owner
-approves them. The review suite has five positive and three negative portal
+the Product Owner approved these texts and the eight portal cases on
+8 December 2026, together with the privacy and terms wording in two parts:
+the sentences on the inactivity period (held, see above) and the fourteen
+sentences that call the plugin available in OpenAI's public directory, which
+are true only from the publication on and wait in
+`submission/approved-directory-wording.md` for that day, with a new terms
+version. The review suite has five positive and three negative portal
 cases and eleven internal ones. The three negatives call no SkillPilot tool
 (an unrelated question, permanent credentials offered in chat, a change of
 the Personal Curriculum asked for in chat) and the earlier ones continue as
@@ -957,12 +970,27 @@ session can no longer be graded in its old chat and no new chat can take it
 over (the old chat says how to end the attempt in the Cockpit or to wait for
 the session to expire); the Product Owner chooses the time of that deployment
 knowing this, and the installed plugin 1.2.2 gets the host's questions before
-a write from then on. Open, and shown as open in the dossier: reviewer access
-(OpenAI asks for a demo account with sample data that works at once;
-SkillPilot has no password accounts, and the Product Owner has not chosen the
-route), host acceptance on the deployed candidate with the demo recording,
-the facts of the OpenAI account (verified business, a project without EU data
-residency, countries), and the retention periods of logs and backups.
+a write from then on. Reviewer access (OpenAI asks for a demo account with
+sample data that works at once; SkillPilot has no password accounts) is
+decided since 8 December 2026 and not built yet: a review login on
+skillpilot.com in its small form. The server checks a username and a password
+that the Product Owner sets on the server and enters only in the portal; the
+page prepares a fresh sample learner for the chosen case in the reviewer's
+browser with the web app's own first-party calls, the reviewer chooses "Start
+learning" personally, and "start this case again" deletes the sample and
+makes a new one. A sample is an ordinary learner: no registry, no scheduled
+deletion, no seeded result, and one left behind counts in the public
+statistics and falls under the 365-day rule. The larger form (server-side
+samples with their own deletion, samples with stored results for a Claude
+Verified review) is not built. The Product Owner looked at the OpenAI
+Platform the same day and reported: business verification approved, the
+draft's developer "enpasos GmbH", the organization's one project with global
+data residency, a 1.2.1 draft in the portal. Open, and shown as open in the
+dossier: the countries, the retention periods of logs and backups, host
+acceptance on the deployed candidate with the demo recording, and the
+attestations in the portal. The terms and imprint addresses (`/legal`,
+`/imprint`) answer a client without JavaScript with the empty app shell,
+unlike `/privacy`; static pages with the same text are planned.
 
 **The context of a saved result hides the other goals (5 December 2026).** The
 context that `set_skillpilot_mastery` returns leaves `frontier` empty beside

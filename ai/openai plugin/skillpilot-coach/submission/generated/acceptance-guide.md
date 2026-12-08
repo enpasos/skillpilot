@@ -1066,15 +1066,16 @@ Für eine aktuelle Demo aus den bestandenen Fällen den Einstieg, Bild/Unterrich
 
 - [ ] Roll out and verify the actual current candidate at the source-defined public MCP endpoint before a fresh portal scan; a local export does not update production.
 - [ ] Build and audit the complete current-candidate submission ZIP, select Upload new or existing plugin, and upload it through With MCP. Do not reuse a development integration ID or OAuth client from a previous export.
-- [ ] Inspect imported Metadata & Skills, review cases and release notes. Resolve automated package/skill findings by updating the source and uploading a new complete ZIP; an MCP rescan does not update packaged skills.
+- [ ] Compare the imported listing, skill picker texts and eight portal cases (P1–P5, N1–N3) with the 1.2.3 texts approved by the Product Owner on 8 December 2026. Inspect the release notes and resolve any package or skill findings through a new complete ZIP.
 - [ ] Connect the one declared public MCP server, inspect the package-imported OAuth configuration, complete domain verification and authentication, and resolve MCP setup/tool-scan findings. Never weaken client-profile or learner-session checks.
-- [ ] Open: the Product Owner must choose and verify immediately usable reviewer access to prepared sample learners. SkillPilot has no password accounts. Reviewers must need no signup, configuration, MFA or private network. Keep access details in secure portal fields.
+- [ ] Open: build, configure and verify the reviewer access the Product Owner chose on 8 December 2026: a review login on skillpilot.com whose page prepares a fresh sample learner for the chosen case. Reviewers must need no signup, configuration, MFA or private network. Keep access details in secure portal fields.
 - [ ] Open: after deployment, run the review cases on Desktop, web and a real mobile client. For each host record its version and approval settings, whether it prompts before a write, and the result of allowing or cancelling. Verify the persisted rating from the flashcard component.
 - [ ] Open: record the deployed 1.2.3 learner journey and verify that reviewers can play the recording. Keep the candidate demo URL empty until then.
-- [ ] Open: the Product Owner must verify the business identity and an eligible project without EU data residency, decide supported countries, and approve the listing, age boundaries and legal attestations.
+- [ ] The Product Owner observed on 8 December 2026 that the organization's business verification is approved and that its project has global data residency. Open: choose the supported countries, decide age boundaries and complete the legal attestations in the portal.
 - [ ] Open: the operator must confirm log and backup retention periods for the Product Owner’s privacy review.
 - [ ] Inspect ZIP-managed test cases in Review information; edit their source and upload again to change them. Where a saved portal export is available, audit it locally against the worksheet and check remaining settings directly.
-- [ ] Approval, submission and publication are external actions; none is performed or inferred by this generator.
+- [ ] Keep the four activity insertions approved by the Product Owner on 8 December 2026 on hold pending resolution of the Claude v1 and Gemini beta activity differences. Apply the fourteen approved directory replacements after observing public directory publication, with a new terms version and effective date.
+- [ ] Submission requires explicit authorization. OpenAI review and publication remain separate external steps.
 
 Den frisch gespeicherten Portalexport ausschließlich lokal mit `node scripts/openai_plugin_submission.mjs audit-export --export tmp/<lauf>/portal-export.json` vergleichen. Das Roh-JSON kann Geheimnisse enthalten: weder committen noch als CI-Artefakt hochladen. Starter Prompt und nicht exportierte Portalangaben zusätzlich direkt kontrollieren.
 

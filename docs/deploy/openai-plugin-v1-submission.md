@@ -4,9 +4,35 @@
 
 Im Git-Marketplace für die Desktop-Beta erschien 1.2.2 am 29. November. Bei
 der letzten Beobachtung im Portal am 4. Dezember lag dort ein Entwurf für 1.2.1
-mit verifizierter Domain und einem Werkzeugscan ohne Befund. Für Listing und
-Reviewfälle von 1.2.3 steht die Freigabe des Product Owners aus. Rollout,
-Reviewerzugang, Hostabnahme, Demo und Portalprüfung für diesen Kandidaten sind offen.
+mit verifizierter Domain und einem Werkzeugscan ohne Befund.
+
+Am 8. Dezember 2026 hat der Product Owner für 1.2.3 die Texte für das Listing
+und die Skill-Auswahl, die acht Portalfälle (P1–P5 und N1–N3) sowie die
+deutschen und englischen Formulierungen für Datenschutz und Nutzungsbedingungen
+freigegeben. Die vier Ergänzungen zur Tätigkeit sind zurückgestellt. In ChatGPT
+beginnt die Frist von 365 Tagen mit dem erfolgreichen Lesen des Lernstands
+erneut. Claude v1 und die Gemini-Beta erfassen den Sitzungsstart und lassen
+den Zeitstempel bei diesem Lesezugriff unverändert. Die vierzehn Änderungen
+zum Verzeichnis gelten erst, sobald SkillPilot Coach im öffentlichen
+Verzeichnis von OpenAI zu sehen ist (Schritt 8).
+
+Am selben Tag hat er den Zugangsweg für die prüfende Person gewählt: ein
+Prüf-Login auf skillpilot.com in der kleinen Form. Der Server prüft
+Benutzername und Passwort, die Seite bereitet für den gewählten Fall im
+Browser der prüfenden Person eine frische Beispiel-Lernperson vor, mit den
+eigenen Aufrufen der Web-App, und die prüfende Person wählt **Lernen starten**
+selbst. Das ist entschieden und noch nicht gebaut. Er hat außerdem auf der
+OpenAI-Plattform nachgesehen und berichtet, was sie zeigt: Die
+Unternehmensverifizierung der Organisation ist bestätigt, der Entwurf nennt
+als Entwickler „enpasos GmbH“, und das eine Projekt der Organisation hat
+globale Datenresidenz. Das sind seine Beobachtungen, keine aufgezeichneten
+Nachweise.
+
+Offen sind die Entscheidung zum oben genannten Unterschied bei der Tätigkeit,
+die Auswahl der Länder, die Aufbewahrungsfristen für Serverprotokolle und
+Sicherungskopien, die Altersgrenzen und die rechtlichen Bestätigungen im
+Portal. Auch Rollout, Prüf-Login, Hostabnahme, Demoaufnahme, Portalprüfung,
+Einreichung und Veröffentlichung stehen aus.
 
 Der dauerhafte Name ist **SkillPilot Coach**; der exakte MCP-Endpunkt ist
 `https://mcp-openai.skillpilot.com/mcp`. Identität und Endpunkt bleiben über
@@ -201,8 +227,11 @@ können, und die Bestätigung des Sitzungsvertrags. [Veröffentlichungshinweise 
    rechtliche Angaben freigeben und alle gespeicherten Angaben kontrollieren.
    Falls ein frischer Portalexport verfügbar ist, diesen ausschließlich lokal
    erneut mit der Vergleichsvorlage prüfen.
-8. Erst nach ausdrücklicher Freigabe einreichen. Eine spätere Genehmigung ist
-   noch keine Veröffentlichung; **Publish** bleibt eine eigene Aktion.
+8. Erst nach ausdrücklicher Freigabe einreichen. **Publish** ist ein eigener
+   Schritt nach der Genehmigung durch OpenAI. Sobald SkillPilot Coach im
+   öffentlichen Verzeichnis zu sehen ist, die vierzehn Änderungen mit einer
+   neuen Terms-Version und dem Datum ihres Inkrafttretens übernehmen.
+   [Freigegebene Verzeichnisformulierungen auf Deutsch und Englisch](https://github.com/enpasos/skillpilot/blob/main/ai/openai%20plugin/skillpilot-coach/submission/approved-directory-wording.md)
 
 Die Vorgabe für die erste Prüfung (genau fünf positive und drei negative Fälle) sowie der aktuelle
 Portalworkflow stehen in der
@@ -372,7 +401,7 @@ können über die Weboberfläche gelöscht werden. Nach 365 aufeinanderfolgenden
 Tagen ohne erfolgreiche Tätigkeit werden sie zur automatischen Löschung
 fällig und beim nächsten Löschlauf entfernt.
 
-Als Tätigkeit zählen ausschließlich erfolgreiche ID-Erstellung, aktives
+Beim ChatGPT-Plugin zählen als Tätigkeit die erfolgreiche ID-Erstellung, aktives
 Laden/Fortsetzen über die Weboberfläche, serverseitig abgeschlossener Import/
 Export signierter Lerndaten, erfolgreich gespeicherte Lernstandsänderung,
 erfolgreich abgeschlossene SkillPilot-Sitzungs- oder Anbieter-Verbindungsaktion
@@ -382,9 +411,10 @@ abgeschlossene oder fachlich abgewiesene Aktionen zählen nicht.
 
 Lokale Dateien und Provider-Chats liegen außerhalb dieser Löschung.
 Bestehende Sicherungen gehören nicht zum aktiven Lernstand; Löschfunktion und
-365-Tage-Ablauf löschen sie nicht unmittelbar einzeln. Der Product Owner muss die verifizierte Unternehmensidentität,
-die globale Datenresidenz des gewählten Projekts und die Länderfreigabe
-bestätigen sowie die Aufbewahrungsfristen für Protokolle und Backups klären.
+365-Tage-Ablauf löschen sie nicht unmittelbar einzeln. Der Product Owner hat die bestätigte
+Unternehmensverifizierung und die globale Datenresidenz des Projekts am
+8. Dezember 2026 beobachtet. Er muss noch die Länder wählen und die
+Aufbewahrungsfristen für Protokolle und Backups klären.
 Rechtliche Länder-,
 Alters-/Guardian-, Datenschutz-, Terms-, Provider-, Retention- und
 Revocation-Freigaben sowie die Portalattestierungen sind vor Einreichung
