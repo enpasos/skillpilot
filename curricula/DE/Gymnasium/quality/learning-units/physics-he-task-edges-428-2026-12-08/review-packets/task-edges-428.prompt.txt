@@ -1,0 +1,29 @@
+Dieser Auftrag kommt von Claude (Opus 5.5), einem Bauagenten von SkillPilot, nicht vom Product Owner. Du arbeitest ausschließlich lesend: keine Datei ändern, nichts ausführen außer Lesen, kein Netzwerk.
+
+## Hintergrund
+
+In SkillPilot ist jede direkte `requires`-Kante einer Aufgabe eine Anrechnung: Wer die Aufgabe besteht, dem wird das Ziel angerechnet. Zwei unabhängige Lesungen haben 21 Kanten in neun hessischen Physikaufgaben gefunden, die keine Teilaufgabe prüft (Issue #428). Diese 21 Kanten sind jetzt aus `requires` und `examData.coveredGoalIds` entfernt. Aufgabentext, Musterlösung und Bewertung bleiben unverändert.
+
+Dadurch fallen weitere Ziele aus der Voraussetzungshülle der Aufgaben. Die Regel: Braucht eine Teilaufgabe ein Ziel, das aus der Hülle gefallen ist, kommt eine direkte Ersatzkante auf genau dieses Ziel hinzu. Keine Ersatzkante, die nicht nötig ist. Ein Ziel in `coveredGoalIds` muss in der Hülle liegen (Regel R3). Was ein Ziel des Katalogs erarbeitet, darf eine Aufgabe nur benutzen, wenn das Ziel in ihrer Hülle liegt; was kein Ziel erarbeitet, gilt als Grundwissen.
+
+## Eingabe
+
+Lies die Datei `curricula/DE/Gymnasium/quality/learning-units/physics-he-task-edges-428-2026-12-08/review-packets/task-edges-428.json`. Sie enthält je Aufgabe: Text, Lösung, Bewertung, die entfernten Kanten mit den beiden Urteilen, die heutigen `requires` (Ersatzkanten markiert mit `replacementEdge: true`), `coveredGoalIds` vorher und jetzt und die Ziele, die aus der Hülle gefallen sind (`goalsThatLeftTheClosure`, ohne die 21 entfernten selbst). Den Katalog findest du unter `curricula/DE/Gymnasium/canonical/`, falls du die Hülle selbst nachlesen willst.
+
+## Fragen
+
+1. Für jede Aufgabe und jedes Ziel in `goalsThatLeftTheClosure`: Braucht eine Teilaufgabe dieses Ziel, so dass sie ohne seine Kompetenz nicht lösbar ist? Antworte „nötig“ oder „nicht nötig“ mit der Teilaufgabe als Beleg. Beachte: Ein Ziel kann auch über ein anderes Ziel der heutigen Hülle getragen sein; dann ist es nicht nötig.
+2. Für jede Ersatzkante (`replacementEdge: true`): Ist sie nötig? Ist sie auf genau das richtige Ziel gesetzt, oder gibt es ein engeres Ziel im Katalog, das die Teilaufgabe trägt? Prüft die Aufgabe das Ziel „voll“, „teilweise“ oder „nicht“ (im Sinn der Anrechnung)?
+3. Fehlt eine Ersatzkante? Nenne jedes Ziel, das eine Teilaufgabe braucht und das heute nicht in der Hülle liegt, mit Beleg.
+4. Aufgabe `b585ff81`: `8c97c234` (Delayed-Choice-Experimente) ist aus `coveredGoalIds` gestrichen, weil nach dem Entfernen von `b9fcbad4` kein Voraussetzungsweg mehr dorthin führt. Prüft eine Teilaufgabe Delayed Choice? Ist die Streichung richtig?
+5. Gibt es in `coveredGoalIds` jetzt eines der Aufgaben ein Ziel, das die Aufgabe nicht prüft und das außerhalb der Hülle liegt? (Nur ein Hinweis.)
+
+Sei streng und konkret. Belege mit der Nummer der Teilaufgabe oder dem Bewertungsschritt. Nenne Pfade nur relativ zum Repository.
+
+## Antwortform
+
+Antworte ausschließlich mit einem JSON-Objekt, ohne Text davor oder danach:
+
+{"tasks": [{"taskId": "...", "lostGoals": [{"goalId": "...", "verdict": "nötig|nicht nötig", "evidence": "..."}], "replacementEdges": [{"goalId": "...", "needed": true, "rightTarget": true, "narrowerAlternative": null, "examines": "voll|teilweise|nicht", "evidence": "..."}], "missingEdges": [{"goalId": "...", "evidence": "..."}], "coverageNotes": "..."}], "b585ff81DelayedChoice": {"examined": false, "removalCorrect": true, "evidence": "..."}, "summary": "..."}
+
+Halte jede `evidence` unter 250 Zeichen.

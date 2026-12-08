@@ -1,0 +1,578 @@
+{
+  "schemaVersion": 1,
+  "kind": "taskEdgeCorrection",
+  "issue": 428,
+  "base": "d6ad494b36ba6485a2501af795f563b80f7c35b2",
+  "rule": "Eine direkte requires-Kante einer Aufgabe ist eine Anrechnung: Wer die Aufgabe besteht, dem wird das Ziel angerechnet. Die 21 Kanten, die keine Teilaufgabe prüft, verlassen requires und examData.coveredGoalIds. Fällt dadurch ein Ziel aus der Voraussetzungshülle, das eine Teilaufgabe braucht, kommt eine direkte Kante auf genau dieses Ziel hinzu; sonst keine. Ein Ziel in examData.coveredGoalIds liegt in der Voraussetzungshülle (R3).",
+  "reviewPacket": {
+    "path": "curricula/DE/Gymnasium/quality/learning-units/physics-he-task-edges-428-2026-12-08/review-packets/task-edges-428.json",
+    "sha256": "40cdbf21f8476a7e211f64f3a199003eb7046fd19981bb9b8f25441f38f041b0"
+  },
+  "reviewPrompt": {
+    "path": "curricula/DE/Gymnasium/quality/learning-units/physics-he-task-edges-428-2026-12-08/review-packets/task-edges-428.prompt.txt",
+    "sha256": "92e798ec82bec3c2333c0bf3de18a7e23eafa1eae609a5fcade6dd52324dd365"
+  },
+  "reviewAnswer": {
+    "path": "curricula/DE/Gymnasium/quality/learning-units/physics-he-task-edges-428-2026-12-08/review-packets/task-edges-428.answer.json",
+    "sha256": "4150c03331e57eff66c91eab5ad8e5ec578d2184f63b285de21e98a83321dced"
+  },
+  "reviewer": "Codex · unabhängige Prüfung der Ersatzkanten und der Voraussetzungshülle, Physik (gpt-6.2-astra, nur lesend)",
+  "reviewStartedAt": "2026-12-08T15:11:51Z",
+  "reviewedAt": "2026-12-08T15:19:40Z",
+  "decisionsAfterReview": [
+    {
+      "taskId": "f532c772-7b6e-59aa-ad65-e0eeafc3767f",
+      "goalId": "6596405a-9728-41df-9163-53670ec2a937",
+      "decision": "nicht gesetzt",
+      "reason": "Die Prüfung fand die Kante auf das Potenzgesetzziel entbehrlich: Nr. 1 und 2 rechnen mit Zahlen in Zehnerpotenzschreibweise, nicht mit algebraischen Potenzgesetzen. 26f668a0 (negative Zehnerpotenzen) und e331a425 (große Zahlen mit Zehnerpotenzen) bleiben über a6469c01 in der Hülle. Mit der Kante verlassen außerdem 2c4830e6, 5bba4ec2, f08d06dc und fd860da9 die Hülle; dieselben vier Ziele hat die Prüfung bei ab2b9c0f, das $v = \\lambda f$ ebenso in drei Richtungen mit gegebenen Zahlen umstellt, als nicht nötig beurteilt."
+    }
+  ],
+  "preExistingFindings": [
+    {
+      "taskId": "ab2b9c0f-db98-5d20-adee-e46eafe037b4",
+      "goalId": "f06c581a-7157-584e-a692-99bcd613cff9",
+      "finding": "Nr. 4 (Schritt s4) braucht den Schritt von der Obertonstruktur zur Klangfarbe; das Ziel lag schon auf dem Ausgangsstand nicht in der Hülle. Offener Punkt, nicht Teil dieses Pakets."
+    },
+    {
+      "taskId": "f532c772-7b6e-59aa-ad65-e0eeafc3767f",
+      "goalId": "37bf2eb6-75a0-44c1-a988-ca0e203cb072",
+      "finding": "Nr. 2 (Schritt s2) wählt $t = s/c$ selbst; das Geschwindigkeitsziel lag schon auf dem Ausgangsstand nicht in der Hülle. Offener Punkt, nicht Teil dieses Pakets."
+    },
+    {
+      "taskId": "be6d4895-65ab-545b-8df9-84e5a308a5e3",
+      "goalId": "5a1b3cb2-c0e6-4372-9c57-f33675cffc9b",
+      "finding": "examData.coveredGoalIds nennt die Cluster-ID des dritten Newtonschen Axioms; sie liegt nicht in der Hülle, ihre beiden atomaren Ziele liegen darin und stehen einzeln in der Liste. R3 gilt für atomare Ziele; der Eintrag steht schon auf dem Ausgangsstand. Unverändert."
+    }
+  ],
+  "tasks": [
+    {
+      "goalId": "22bdd29e-00d3-5d43-97d6-8b442b8bfc8c",
+      "title": "Photonenmodell und Fotoeffekt",
+      "previousExamDataSha256": "b11b5a2dabe522b52f3ec0ccaeaf08d120a2aea104e048631f36921b362f711a",
+      "currentExamDataSha256": "1a9fe29a2c69b33a7c84d3c2841b9a146803180a3316d623e52818498e95f8a6",
+      "change": {
+        "requiresRemoved": [
+          {
+            "goalId": "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6",
+            "title": "Wie funktionieren Solarzellen und Lichtsensoren?",
+            "firstReading": {
+              "verdict": "nicht",
+              "evidence": "Nr. 4 prüft die Materialwahl über Photonenergie und Austrittsarbeit. Keine Teilaufgabe fragt nach der Funktionsweise von Solarzellen oder Lichtsensoren oder nach offenen Fragen."
+            },
+            "secondReading": {
+              "verdict": "nicht",
+              "evidence": "Nr. 4 prüft die Materialeignung anhand der Austrittsarbeit. Weder die Funktionsidee von Solarzellen und Lichtsensoren noch offene Fragen werden verlangt."
+            }
+          }
+        ],
+        "requiresAdded": [],
+        "coveredGoalIdsRemoved": [
+          "f75c494c-5723-5cd8-8ec9-dc3d8ec7eca6"
+        ],
+        "coveredGoalIdsAdded": [],
+        "otherFieldsUnchanged": true
+      },
+      "closureSize": {
+        "before": 104,
+        "now": 103
+      },
+      "reviewOfLostGoals": {
+        "count": 0,
+        "needed": []
+      }
+    },
+    {
+      "goalId": "36d5b915-1cb8-5a05-b64a-5f9497a33d1f",
+      "title": "Interferenz, Beugung und optische Instrumente",
+      "previousExamDataSha256": "616bc17f3dab5454d0b78e177c13c8a32b41c13a07495bee04076748037ef617",
+      "currentExamDataSha256": "fc07ebddc86145d4105f7d9148165797481bbb0c780d88843f5147282eec784d",
+      "change": {
+        "requiresRemoved": [
+          {
+            "goalId": "4c919da9-157a-5a14-a725-f7343975c9ab",
+            "title": "Stehende elektromagnetische Wellen",
+            "firstReading": {
+              "verdict": "nicht",
+              "evidence": "Nr. 1–4 untersuchen Doppelspalt, Gitter und Mikroskop. Kein Schritt verlangt gegenläufige Wellen, ortsfeste Knoten und Bäuche oder die Randbedingungen eines Resonators."
+            },
+            "secondReading": {
+              "verdict": "nicht",
+              "evidence": "Keine Teilaufgabe verlangt die Erklärung gegenläufiger Wellen, fester Knoten und Bäuche oder der Randbedingungen eines Resonators."
+            }
+          },
+          {
+            "goalId": "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+            "title": "Interferometer verstehen",
+            "firstReading": {
+              "verdict": "nicht",
+              "evidence": "Nr. 1 berechnet den Abstand der Doppelspaltmaxima. Kein Schritt verlangt den Aufbau eines Interferometers oder eine Wegdifferenz aus einer Änderung des Interferenzsignals."
+            },
+            "secondReading": {
+              "verdict": "nicht",
+              "evidence": "Keine Teilaufgabe verlangt die Erklärung eines Interferometers oder die Bestimmung optischer Weglängenunterschiede aus Interferenzsignalen."
+            }
+          },
+          {
+            "goalId": "0693f68f-1bd4-50a9-ba2b-af95b1c949ee",
+            "title": "Dispersion elektromagnetischer Wellen",
+            "firstReading": {
+              "verdict": "nicht",
+              "evidence": "Nr. 2 bestimmt einen Beugungswinkel am Gitter. Keine Teilaufgabe fragt nach der Frequenzabhängigkeit von Brechzahl, Phasengeschwindigkeit oder Brechung in einem Medium."
+            },
+            "secondReading": {
+              "verdict": "nicht",
+              "evidence": "Nr. 2 behandelt Gitterbeugung. Keine Teilaufgabe prüft die Frequenzabhängigkeit von Brechzahl oder Phasengeschwindigkeit in einem Medium."
+            }
+          }
+        ],
+        "requiresAdded": [],
+        "coveredGoalIdsRemoved": [
+          "4c919da9-157a-5a14-a725-f7343975c9ab",
+          "d1e26b52-78a7-5f3b-ac9f-97f3e62d7db1",
+          "0693f68f-1bd4-50a9-ba2b-af95b1c949ee"
+        ],
+        "coveredGoalIdsAdded": [],
+        "otherFieldsUnchanged": true
+      },
+      "closureSize": {
+        "before": 141,
+        "now": 130
+      },
+      "reviewOfLostGoals": {
+        "count": 8,
+        "needed": []
+      }
+    },
+    {
+      "goalId": "4daef009-6425-526a-8574-4fa75f28f946",
+      "title": "Radioaktivitaet, Zerfall und Strahlenschutz",
+      "previousExamDataSha256": "fc69025f5656c5e2bc43b455b243a7bb93ddaf578074029dc7e8e01f1ead7ed6",
+      "currentExamDataSha256": "3588ba33b25c56ed7d373d72926da2a88d71a0f75b918f734bb26492b52e5bd4",
+      "change": {
+        "requiresRemoved": [
+          {
+            "goalId": "3b50255a-6b01-578b-8f5c-4383536a3221",
+            "title": "Zerfallsreihen analysieren",
+            "firstReading": {
+              "verdict": "nicht",
+              "evidence": "Nr. 1–2 berechnen Aktivität und verbleibenden Kernanteil. Es gibt keine Nuklidfolge, deren Übergänge anhand von Massen- und Kernladungszahl zu prüfen wären."
+            },
+            "secondReading": {
+              "verdict": "nicht",
+              "evidence": "Nr. 1–2 verlangen Aktivität und Restkernanteil. Keine Zerfallsreihe, Änderung von Massen- oder Kernladungszahl oder Nuklidkonsistenz wird geprüft."
+            }
+          },
+          {
+            "goalId": "7e719cc2-0866-5267-a252-e7e7ac0d03f1",
+            "title": "Kernenergieoptionen mit physikalischen Kriterien bewerten",
+            "firstReading": {
+              "verdict": "nicht",
+              "evidence": "Nr. 3–4 bewerten Abschirmung und Schutz bei der Lagerung eines Klinikpräparats. Keine Teilaufgabe verlangt einen Vergleich von Optionen der Kernenergienutzung."
+            },
+            "secondReading": {
+              "verdict": "nicht",
+              "evidence": "Keine Teilaufgabe vergleicht oder bewertet Optionen der Kernenergienutzung. Gegenstand sind radioaktiver Zerfall und Strahlenschutz im Krankenhaus."
+            }
+          }
+        ],
+        "requiresAdded": [],
+        "coveredGoalIdsRemoved": [
+          "3b50255a-6b01-578b-8f5c-4383536a3221",
+          "7e719cc2-0866-5267-a252-e7e7ac0d03f1"
+        ],
+        "coveredGoalIdsAdded": [],
+        "otherFieldsUnchanged": true
+      },
+      "closureSize": {
+        "before": 64,
+        "now": 59
+      },
+      "reviewOfLostGoals": {
+        "count": 3,
+        "needed": []
+      }
+    },
+    {
+      "goalId": "72649cf5-893c-5f03-88bd-a2497171d434",
+      "title": "Energie, Impuls und Stöße",
+      "previousExamDataSha256": "558249d82a54c80a605260d42c2f2cac7e34f002c92e3e2fdb03db3d68e2ddff",
+      "currentExamDataSha256": "ac0b5abfbb0941d76075e2d293c96ae2a0269a12607ae7abc4a302b6619ad7e8",
+      "change": {
+        "requiresRemoved": [
+          {
+            "goalId": "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
+            "title": "Elastische Stöße im Schwerpunktsystem analysieren",
+            "firstReading": {
+              "verdict": "nicht",
+              "evidence": "Nr. 1–2 behandeln einen vollständig inelastischen Stoß, Nr. 3–4 das Abbremsen. Kein Teil verlangt einen elastischen Stoß im Schwerpunktsystem oder die Rücktransformation ins Laborsystem."
+            },
+            "secondReading": {
+              "verdict": "nicht",
+              "evidence": "Nr. 1–2 behandeln einen vollständig inelastischen Stoß; Nr. 3–4 Bremskräfte. Kein elastischer Stoß und keine Transformation ins oder aus dem Schwerpunktsystem."
+            }
+          }
+        ],
+        "requiresAdded": [
+          {
+            "goalId": "7eeff2de-6015-49a6-a96e-a488d886dc9f",
+            "title": "Kinetische Energie",
+            "neededBy": "Nr. 2 (7 BE, Schritt s2) berechnet die kinetische Energie beider Wagen vor und nach dem Stoß und den Energieverlust.",
+            "review": {
+              "needed": true,
+              "rightTarget": true,
+              "examines": "teilweise",
+              "evidence": "Nr. 2/s2 verlangt zweimal ½mv² und den Verlust von 1,125 J. Das Ziel zum inelastischen Stoß trägt nur die qualitative Energieumwandlung. Eine Erklärung der Abhängigkeit von m und v fehlt. Ohne s2 sind 18 von 25 BE erreichbar."
+            }
+          }
+        ],
+        "coveredGoalIdsRemoved": [
+          "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2"
+        ],
+        "coveredGoalIdsAdded": [],
+        "otherFieldsUnchanged": true
+      },
+      "closureSize": {
+        "before": 92,
+        "now": 90
+      },
+      "reviewOfLostGoals": {
+        "count": 1,
+        "needed": []
+      }
+    },
+    {
+      "goalId": "ab2b9c0f-db98-5d20-adee-e46eafe037b4",
+      "title": "Interferenz, stehende Wellen und Musikinstrumente",
+      "previousExamDataSha256": "b1694734b2b0b0499c1970b4898b0155aee93cbfa254ae8594a17109eef30024",
+      "currentExamDataSha256": "a964a567834e78922c2f018e55ade402dab2cf434f9823dca74fbc51cfa0947d",
+      "change": {
+        "requiresRemoved": [
+          {
+            "goalId": "215f5558-562c-5686-b649-931f324c7983",
+            "title": "Phasensprünge bei Reflexion",
+            "firstReading": {
+              "verdict": "nicht",
+              "evidence": "Nr. 2 prüft die Wegdifferenz zweier Quellen. Für Nr. 1 und 3 reicht λ₁ = 2L. Kein Schritt fordert die Erklärung oder mathematische Beschreibung des Phasensprungs am festen und losen Ende."
+            },
+            "secondReading": {
+              "verdict": "nicht",
+              "evidence": "Nr. 2 bestimmt die Interferenzlage aus dem Gangunterschied. Keine Teilaufgabe verlangt Phasensprünge bei Reflexion am festen oder losen Ende."
+            }
+          },
+          {
+            "goalId": "1c430e0a-b63e-5729-8715-a96a5a68740f",
+            "title": "Wellenpakete",
+            "firstReading": {
+              "verdict": "nicht",
+              "evidence": "Nr. 1–4 prüfen Saiten- und Rohrmoden, Zwei-Quellen-Interferenz und Klang. Weder die Bewegung einer Hüllkurve noch ihre dispersive Verbreiterung kommt vor."
+            },
+            "secondReading": {
+              "verdict": "nicht",
+              "evidence": "Keine Teilaufgabe behandelt Wellenpakete, Hüllkurven, Gruppengeschwindigkeit oder die durch Dispersion verursachte Formveränderung."
+            }
+          }
+        ],
+        "requiresAdded": [
+          {
+            "goalId": "cb0ced6d-b7c1-5b7d-9922-8c394f6030e8",
+            "title": "Harmonische Wellen über ihre Kenngrößen beschreiben",
+            "neededBy": "Nr. 1 bis 3 rechnen mit $v = \\lambda f$ in drei Richtungen (Wellengeschwindigkeit, Wellenlänge, Frequenz).",
+            "review": {
+              "needed": true,
+              "rightTarget": true,
+              "examines": "teilweise",
+              "evidence": "Nr. 1–3 verlangen v = λf in drei Rechenrichtungen. Das Instrumentenziel trägt die Randbedingungen. Weder die Begründung von v = λf noch die Unterscheidung von Phasengeschwindigkeit und lokaler Bewegung wird geprüft."
+            }
+          }
+        ],
+        "coveredGoalIdsRemoved": [
+          "215f5558-562c-5686-b649-931f324c7983",
+          "1c430e0a-b63e-5729-8715-a96a5a68740f"
+        ],
+        "coveredGoalIdsAdded": [],
+        "otherFieldsUnchanged": true
+      },
+      "closureSize": {
+        "before": 122,
+        "now": 81
+      },
+      "reviewOfLostGoals": {
+        "count": 39,
+        "needed": []
+      }
+    },
+    {
+      "goalId": "b585ff81-6332-5d11-ae63-ee6a9928c00d",
+      "title": "Quantenobjekte, Unbestimmtheit und Messproblem",
+      "previousExamDataSha256": "bc806a8247f323cd2d4014ca05aee12e582c6983f4702b09dad9a43d25f77783",
+      "currentExamDataSha256": "2c1c9b2166780a738a9c8ac7a6d3d2b66ecfaad5bc6e4944199a9a07b4997d44",
+      "change": {
+        "requiresRemoved": [
+          {
+            "goalId": "ef6d5067-96b0-5388-87dd-5ac4e6a3e313",
+            "title": "Grenzen des Potentialtopf-Modells",
+            "firstReading": {
+              "verdict": "nicht",
+              "evidence": "Nr. 1–2 nutzen den Kasten für Energien und Wahrscheinlichkeiten. Kein Schritt vergleicht die Kastenwände mit dem Coulomb-Potential oder fragt nach Grenzen des Kastenmodells für Atome."
+            },
+            "secondReading": {
+              "verdict": "nicht",
+              "evidence": "Nr. 1–2 verwenden das Kastenmodell. Kein Vergleich mit dem atomaren Coulomb-Potential und keine Beurteilung der Aussagegrenzen für Atome werden verlangt."
+            }
+          },
+          {
+            "goalId": "aef1e312-6a0c-5323-9202-c22ae84086f2",
+            "title": "Koinzidenznachweis einzelner Photonen",
+            "firstReading": {
+              "verdict": "nicht",
+              "evidence": "Nr. 4 behandelt einzelne Trefferorte. Kein Schritt verlangt einen Strahlteiler mit zwei Detektoren oder die Deutung unterdrückter gleichzeitiger Nachweise."
+            },
+            "secondReading": {
+              "verdict": "nicht",
+              "evidence": "Nr. 2 und 4 behandeln einzelne Treffer und Wahrscheinlichkeiten allgemein. Keine Frage zu Einzelphotonen, Strahlteilern oder Koinzidenzmessungen."
+            }
+          },
+          {
+            "goalId": "48e3d6c2-00bf-5afd-8846-ba3dbd01e96d",
+            "title": "Antimaterie und Paarvernichtung",
+            "firstReading": {
+              "verdict": "nicht",
+              "evidence": "Nr. 1–4 prüfen Kastenenergien, Wahrscheinlichkeitsdeutung, Unbestimmtheit und Messproblem. Keine Teilaufgabe fragt nach Positronen, Vernichtungsphotonen oder dem PET-Signal."
+            },
+            "secondReading": {
+              "verdict": "nicht",
+              "evidence": "Keine Teilaufgabe verlangt Kenntnisse über Positronen, Paarvernichtung, die dabei entstehenden Photonen oder PET."
+            }
+          },
+          {
+            "goalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+            "title": "Lokalität und Verschränkung einordnen",
+            "firstReading": {
+              "verdict": "nicht",
+              "evidence": "Nr. 3 fragt nach Orts-Impuls-Unbestimmtheit, Nr. 4 nach einzelnen Trefferorten. Räumlich getrennte korrelierte Messungen, lokale realistische Modelle und Signalübertragung kommen nicht vor."
+            },
+            "secondReading": {
+              "verdict": "nicht",
+              "evidence": "Keine Teilaufgabe fragt nach Verschränkung, räumlich getrennten Messungen, Grenzen lokal realistischer Modelle oder überlichtschneller Signalübertragung."
+            }
+          }
+        ],
+        "requiresAdded": [],
+        "coveredGoalIdsRemoved": [
+          "ef6d5067-96b0-5388-87dd-5ac4e6a3e313",
+          "8c97c234-a932-5e84-aed5-237b4e2a8336",
+          "aef1e312-6a0c-5323-9202-c22ae84086f2",
+          "48e3d6c2-00bf-5afd-8846-ba3dbd01e96d",
+          "b9fcbad4-a855-54b7-8017-4caac1e2ffb7"
+        ],
+        "coveredGoalIdsAdded": [],
+        "otherFieldsUnchanged": true
+      },
+      "closureSize": {
+        "before": 154,
+        "now": 143
+      },
+      "reviewOfLostGoals": {
+        "count": 7,
+        "needed": []
+      }
+    },
+    {
+      "goalId": "be6d4895-65ab-545b-8df9-84e5a308a5e3",
+      "title": "Grundlagenaufgaben zu Newton, Energie und Impuls lösen",
+      "previousExamDataSha256": "be1148a4c1e948e5fb260a9ff9f3b33417ed78835b576457fa4dec3c5f8cf415",
+      "currentExamDataSha256": "be1432301e6dac3d1df06115ccc8629c45b65f3269fa379cd409f7ce20f48ea7",
+      "change": {
+        "requiresRemoved": [
+          {
+            "goalId": "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
+            "title": "Elastische Stöße im Schwerpunktsystem analysieren",
+            "firstReading": {
+              "verdict": "nicht",
+              "evidence": "Nr. 3A lässt sich wie in der Musterlösung durch Geschwindigkeitstausch gleicher Massen im Labor lösen. Weder Wechsel ins Schwerpunktsystem noch Relativgeschwindigkeiten oder Rücktransformation zählen."
+            },
+            "secondReading": {
+              "verdict": "nicht",
+              "evidence": "Nr. 3A löst einen elastischen Stoß gleicher Massen direkt im Laborsystem. Die Analyse im Schwerpunktsystem, Relativgeschwindigkeiten und Rücktransformation fehlen."
+            }
+          }
+        ],
+        "requiresAdded": [
+          {
+            "goalId": "d168ae5d-f36f-4ad4-b070-d5931f8d70d1",
+            "title": "Elastische Stöße",
+            "neededBy": "Nr. 3, Fall A (8 BE, Schritt s3): elastischer Stoß gleicher Massen mit Geschwindigkeitstausch und Vergleich der kinetischen Energien.",
+            "review": {
+              "needed": true,
+              "rightTarget": true,
+              "examines": "teilweise",
+              "evidence": "Nr. 3/s3 prüft Geschwindigkeitstausch und Energievergleich gegenüber dem haftenden Stoß. Für gleiche Massen genügt die Sonderregel. Die Musterlösung verlangt keine Bestimmung aus beiden Erhaltungssätzen. Ohne s3 sind 22 von 30 BE erreichbar."
+            }
+          }
+        ],
+        "coveredGoalIdsRemoved": [
+          "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2"
+        ],
+        "coveredGoalIdsAdded": [],
+        "otherFieldsUnchanged": true
+      },
+      "closureSize": {
+        "before": 98,
+        "now": 97
+      },
+      "reviewOfLostGoals": {
+        "count": 0,
+        "needed": []
+      }
+    },
+    {
+      "goalId": "eecb0af8-a45a-51fc-8987-2acb6292ca7f",
+      "title": "Wellenphaenomene, Ultraschall und Wellengleichung",
+      "previousExamDataSha256": "19fac254d730856e28c6ea5c95022bd19e3ac4ca16014ecfc60f8a0d11c3377c",
+      "currentExamDataSha256": "153541ef088ec50baa0b7bacf350b51378ea080a1247955a358339075794fbf2",
+      "change": {
+        "requiresRemoved": [
+          {
+            "goalId": "e160acb4-5b88-509e-8055-2653df420c65",
+            "title": "Wellengleichung formulieren",
+            "firstReading": {
+              "verdict": "nicht",
+              "evidence": "Teil 3 bewertet die Berechnung von λ und den Zusammenhang v = λf. Keine Teilaufgabe verlangt, eine harmonische Wellenfunktion y(x,t) aufzustellen oder ihre Parameter zu deuten."
+            },
+            "secondReading": {
+              "verdict": "nicht",
+              "evidence": "Nr. 3 prüft nur v = λf. Keine harmonische Orts-Zeit-Wellenfunktion wird aufgestellt oder hinsichtlich Amplitude, Phase und Ausbreitungsrichtung gedeutet."
+            }
+          },
+          {
+            "goalId": "68020906-e615-462e-a56f-dd1ccc14b8d7",
+            "title": "Longitudinal- und Transversalwellen unterscheiden",
+            "firstReading": {
+              "verdict": "nicht",
+              "evidence": "In den Teilen 1–5 muss niemand Schwingungs- und Ausbreitungsrichtung vergleichen oder eine Welle anhand dieses Kriteriums als longitudinal oder transversal einordnen."
+            },
+            "secondReading": {
+              "verdict": "nicht",
+              "evidence": "Keine Teilaufgabe verlangt die Unterscheidung der Schwingungsrichtung relativ zur Ausbreitungsrichtung oder eine darauf beruhende Zuordnung von Beispielen."
+            }
+          }
+        ],
+        "requiresAdded": [],
+        "coveredGoalIdsRemoved": [
+          "e160acb4-5b88-509e-8055-2653df420c65",
+          "68020906-e615-462e-a56f-dd1ccc14b8d7"
+        ],
+        "coveredGoalIdsAdded": [],
+        "otherFieldsUnchanged": true
+      },
+      "closureSize": {
+        "before": 91,
+        "now": 80
+      },
+      "reviewOfLostGoals": {
+        "count": 9,
+        "needed": []
+      }
+    },
+    {
+      "goalId": "f532c772-7b6e-59aa-ad65-e0eeafc3767f",
+      "title": "Relativitaet und Raumzeit",
+      "previousExamDataSha256": "e4c2f5354e7ab54cea3ac3c53118b9de19fc6d657eded6ff9fd4da6f0eb938e8",
+      "currentExamDataSha256": "5ae0a9429d16250b467eaa50258db258fff244870df532de714372a1fe475e97",
+      "change": {
+        "requiresRemoved": [
+          {
+            "goalId": "6ebb6182-f221-5f4c-b112-4ac72b104321",
+            "title": "Minkowski-Diagramme nutzen",
+            "firstReading": {
+              "verdict": "nicht",
+              "evidence": "Für die Zeitdilatation in Teil 1 genügt die Näherungsformel. Kein Teil verlangt ein Minkowski-Diagramm oder eine Aussage zu Weltlinien oder Gleichzeitigkeit."
+            },
+            "secondReading": {
+              "verdict": "nicht",
+              "evidence": "Keine Teilaufgabe verlangt ein Minkowski-Diagramm, Weltlinien oder eine geometrische Betrachtung der Gleichzeitigkeit."
+            }
+          },
+          {
+            "goalId": "57ec031c-9a91-5331-81a7-6ef900f7c63e",
+            "title": "Lorentztransformationen anwenden",
+            "firstReading": {
+              "verdict": "nicht",
+              "evidence": "Teil 1 berechnet nur die Gangabweichung der Borduhr. Kein Bewertungsschritt verlangt, Orts- und Zeitkoordinaten eines Ereignisses in ein anderes Inertialsystem umzurechnen."
+            },
+            "secondReading": {
+              "verdict": "nicht",
+              "evidence": "Nr. 1 verwendet eine Näherungsformel für die Zeitdilatation. Keine Teilaufgabe verlangt die Transformation von Raum- und Zeitkoordinaten zwischen Inertialsystemen."
+            }
+          },
+          {
+            "goalId": "79da5c34-86b2-5c10-9726-9de886ccef7d",
+            "title": "Geschwindigkeitsabhängige „relativistische Masse“ herleiten und einordnen",
+            "firstReading": {
+              "verdict": "nicht",
+              "evidence": "Teil 1–4 behandeln Uhren, Signallaufzeit und Ortungsfehler. Keine Teilaufgabe verlangt eine Herleitung der relativistischen Masse oder ihre Einordnung anhand von Ruhemasse, Energie und Impuls."
+            },
+            "secondReading": {
+              "verdict": "nicht",
+              "evidence": "Keine Teilaufgabe behandelt relativistische Masse, invariante Ruhemasse oder die Geschwindigkeitsabhängigkeit von Energie und Impuls."
+            }
+          },
+          {
+            "goalId": "14d99a65-8d58-5647-88ab-02137b96d55b",
+            "title": "Allgemeine Relativitätstheorie (Qualitativ)",
+            "firstReading": {
+              "verdict": "nicht",
+              "evidence": "Für Teil 3 genügt der Einfluss der Gravitation auf den Uhrengang. Kein Schritt verlangt, Gravitation durch Raumzeitgeometrie zu erklären oder Schwarze Löcher über den Ereignishorizont einzuordnen."
+            },
+            "secondReading": {
+              "verdict": "nicht",
+              "evidence": "Nr. 3 fragt nach dem gravitativen Einfluss auf GPS-Uhren. Weder die Erklärung der Gravitation durch Raumzeitgeometrie noch Schwarze Löcher und Ereignishorizonte werden geprüft."
+            }
+          },
+          {
+            "goalId": "a08e33db-d821-457b-86dd-870e7648c5f4",
+            "title": "Einstein-Synchronisation erläutern",
+            "firstReading": {
+              "verdict": "nicht",
+              "evidence": "Teil 2 bewertet die einfache Signallaufzeit s/c. Kein Teil verlangt, zwei ruhende Uhren mit Hin- und Rücksignalen zu synchronisieren oder damit Gleichzeitigkeit zu definieren."
+            },
+            "secondReading": {
+              "verdict": "nicht",
+              "evidence": "Nr. 2 berechnet eine einfache Signallaufzeit. Keine Teilaufgabe verlangt Uhrensynchronisation durch Hin- und Rücksignale oder die Definition der Gleichzeitigkeit."
+            }
+          }
+        ],
+        "requiresAdded": [
+          {
+            "goalId": "a6469c01-6ca3-5eb2-a82c-94f3d0560b32",
+            "title": "Termwerte durch Einsetzen berechnen",
+            "neededBy": "Nr. 1 (Schritt s1) und Nr. 2 (Schritt s2) setzen konkrete Größenwerte in $\\frac12 (v/c)^2 \\Delta t_0$ und $s/c$ ein und berechnen die Termwerte; über dieses Ziel bleiben die Zehnerpotenzziele 26f668a0 und e331a425 in der Hülle.",
+            "review": {
+              "needed": true,
+              "rightTarget": true,
+              "examines": "voll",
+              "evidence": "Nr. 1/s1 und Nr. 2/s2 verlangen, konkrete Größenwerte in ½(v/c)²Δt₀ und s/c einzusetzen und die Termwerte auszurechnen. Die Musterlösung weist in beiden Fällen Ansatz, Einsetzung und Ergebnis aus."
+            }
+          }
+        ],
+        "coveredGoalIdsRemoved": [
+          "6ebb6182-f221-5f4c-b112-4ac72b104321",
+          "57ec031c-9a91-5331-81a7-6ef900f7c63e",
+          "79da5c34-86b2-5c10-9726-9de886ccef7d",
+          "14d99a65-8d58-5647-88ab-02137b96d55b",
+          "a08e33db-d821-457b-86dd-870e7648c5f4"
+        ],
+        "coveredGoalIdsAdded": [],
+        "otherFieldsUnchanged": true
+      },
+      "closureSize": {
+        "before": 61,
+        "now": 42
+      },
+      "reviewOfLostGoals": {
+        "count": 9,
+        "needed": []
+      }
+    }
+  ]
+}
