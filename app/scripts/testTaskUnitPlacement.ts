@@ -476,9 +476,11 @@ for (const profile of ['gk', 'lk'] as const) {
     assert.equal(projected.authored.units.find(unit => unit.id === source)?.parentUnitId, stage, view.viewId)
     // The course rule of 5 December 2026: the Grundkurs offers none of these tasks, as each requires a Leistungskurs goal;
     // its learner reading leaves them out, so the placement rule places them nowhere there. Since #428 (8 December 2026)
-    // the quantum task b585ff81 no longer requires one, and the Grundkurs offers it.
+    // the quantum task b585ff81 no longer requires one, but its own tags name the Leistungskurs only (its parts examine
+    // Leistungskurs content of Q4.1), so the course filter leaves it out of the Grundkurs before the rule.
     const outsideGrundkurs = new Set(['a94f9b05-ecb1-5a13-8364-44c1c98be8e4', '36d5b915-1cb8-5a05-b64a-5f9497a33d1f',
-      '22bdd29e-00d3-5d43-97d6-8b442b8bfc8c', '4daef009-6425-526a-8574-4fa75f28f946', '5a5bc118-4420-5bb7-94c3-67837f2ce0dd'])
+      '22bdd29e-00d3-5d43-97d6-8b442b8bfc8c', '4daef009-6425-526a-8574-4fa75f28f946', '5a5bc118-4420-5bb7-94c3-67837f2ce0dd',
+      'b585ff81-6332-5d11-ae63-ee6a9928c00d'])
     // Both directions: the exoplanet task f61c424e requires the Grundkurs goals 49bb609a and 6dca3b0a, so the
     // Leistungskurs does not offer it (in Hesse the backend did not offer it before either, through the Land filter).
     const outsideLeistungskurs = new Set(['f61c424e-f091-5f9d-9d58-c1bd29733fc8'])
