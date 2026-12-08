@@ -250,7 +250,7 @@ Die bestehende primäre Registrierung behält ihre Revision.
 
 | Rolle | ChatGPT V1 | Claude V1 |
 | --- | --- | --- |
-| Öffentliche MCP-Resource / Token-Audience | `https://mcp-coach-v1.skillpilot.com/mcp` | `https://mcp-claude.skillpilot.com/mcp` |
+| Öffentliche MCP-Resource / Token-Audience | `https://mcp-openai.skillpilot.com/mcp` (der frühere Host `mcp-coach-v1.skillpilot.com` antwortet seit dem Cutover mit `404`) | `https://mcp-claude.skillpilot.com/mcp` |
 | Protected-Resource-Metadaten | MCP-Origin + `/.well-known/oauth-protected-resource/mcp` | MCP-Origin + `/.well-known/oauth-protected-resource/mcp` |
 | AS-Issuer | `https://skillpilot.com/api/openai/v1` | `https://mcp-claude.skillpilot.com` |
 | AS-Discovery | `https://skillpilot.com/.well-known/oauth-authorization-server/api/openai/v1` | MCP-Origin + `/.well-known/oauth-authorization-server` |

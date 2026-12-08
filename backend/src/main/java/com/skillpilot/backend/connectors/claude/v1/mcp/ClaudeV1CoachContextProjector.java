@@ -2,6 +2,7 @@ package com.skillpilot.backend.connectors.claude.v1.mcp;
 
 import com.skillpilot.backend.ai.AssessmentShortcutDiscovery;
 import com.skillpilot.backend.ai.CoachGoalOffer;
+import com.skillpilot.backend.ai.CoachGoalOffers;
 import com.skillpilot.backend.ai.ExamAttemptGuidance;
 import com.skillpilot.backend.completion.CompletionRouteChoices;
 import com.skillpilot.backend.ai.CoachStateProjection;
@@ -85,6 +86,7 @@ public class ClaudeV1CoachContextProjector {
     private final CoachToolFacade coachToolFacade;
     private final String publicBaseUrl;
     private final CoachUnitProjection unitProjection;
+    private final CoachGoalOffers goalOffers;
 
     ClaudeV1CoachContextProjector(
             CoachStateProjection coachStateProjection,
@@ -101,6 +103,7 @@ public class ClaudeV1CoachContextProjector {
         this.coachToolFacade = Objects.requireNonNull(coachToolFacade, "coachToolFacade");
         this.publicBaseUrl = normalizePublicBaseUrl(publicBaseUrl);
         this.unitProjection = new CoachUnitProjection(coachToolFacade, this::cockpitUrl);
+        this.goalOffers = new CoachGoalOffers(coachStateProjection, coachToolFacade);
     }
 
     /**
@@ -319,18 +322,12 @@ public class ClaudeV1CoachContextProjector {
      * lock: what {@code frontier} would publish now (issue #230). It reads no further coach state.
      */
     CoachGoalOffer goalOffer(String skillpilotId, UnifiedLearnerStateResponse rawState, String language) {
-        UnifiedLearnerStateResponse projectedState = coachStateProjection.project(rawState, language, CoachStateProjection.ExamImages.INLINE);
-        if (projectedState == null) return CoachGoalOffer.of(null, null, true, null);
-        boolean completionRoute = CompletionRouteChoices.active(projectedState.levelCompletion());
-        FrontierGoal activeGoal = completionRoute && !CompletionRouteChoices.CLAUDE.supported()
-                ? null : projectedState.activeGoal();
-        return goalOffer(skillpilotId, projectedState, activeGoal, completionRoute, language);
+        return goalOffers.at(skillpilotId, rawState, language, true);
     }
 
     private CoachGoalOffer goalOffer(String skillpilotId, UnifiedLearnerStateResponse projectedState,
             FrontierGoal activeGoal, boolean completionRoute, String language) {
-        return CoachGoalOffer.of(projectedState, activeGoal, completionRoute,
-                () -> coachToolFacade.getManualCoachPlanGoals(skillpilotId, language));
+        return goalOffers.of(skillpilotId, projectedState, activeGoal, completionRoute, language, true);
     }
 
     /** An offered frontier goal; the backend's AutoPilot choice carries {@code autopilotChoice=true}. */

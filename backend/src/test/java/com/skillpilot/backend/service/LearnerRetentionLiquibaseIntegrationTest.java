@@ -39,6 +39,8 @@ class LearnerRetentionLiquibaseIntegrationTest {
     private static final String REJECTED_ID = "retention-rejected";
     private static final String CLAUDE_SUBJECT = "retention-claude-subject";
     private static final String APP_OAUTH_PRINCIPAL = "openai-v1-app-principal";
+    private static final String CLAUDE_V1_DELETED_ID = "claude-v1-deleted-learner";
+    private static final String CLAUDE_V1_OTHER_ID = "claude-v1-other-learner";
 
     @Autowired
     private LearnerRepository learners;
@@ -135,6 +137,35 @@ class LearnerRetentionLiquibaseIntegrationTest {
                 .isInstanceOf(DataIntegrityViolationException.class);
     }
 
+    /**
+     * The learner deletion behind {@code DELETE /api/ui/learners/{skillpilotId}} removes every
+     * Claude v1 learning session of that learner, with its exact-once receipts, through the
+     * foreign keys of migration 024 ({@code ON DELETE CASCADE}); another learner's session stays.
+     */
+    @Test
+    void confirmedDeletionRemovesTheLearnersClaudeV1LearningSessionsAndKeepsAnotherLearners() {
+        Instant now = Instant.now();
+        learners.saveAndFlush(learner(CLAUDE_V1_DELETED_ID, now));
+        learners.saveAndFlush(learner(CLAUDE_V1_OTHER_ID, now));
+        insertClaudeV1Session("claude-v1-deleted-live", CLAUDE_V1_DELETED_ID, now, now.plusSeconds(86_400));
+        insertClaudeV1Session("claude-v1-deleted-expired", CLAUDE_V1_DELETED_ID,
+                now.minusSeconds(90_000), now.minusSeconds(3_600));
+        insertClaudeV1Session("claude-v1-other-live", CLAUDE_V1_OTHER_ID, now, now.plusSeconds(86_400));
+        insertClaudeV1Receipt("claude-v1-deleted-live", now);
+        insertClaudeV1Receipt("claude-v1-other-live", now);
+
+        lifecycle.deleteConfirmed(CLAUDE_V1_DELETED_ID, CLAUDE_V1_DELETED_ID);
+
+        assertThat(learners.existsById(CLAUDE_V1_DELETED_ID)).isFalse();
+        assertThat(count("claude_v1_learning_session", "learner_id", CLAUDE_V1_DELETED_ID)).isZero();
+        assertThat(count("claude_v1_session_idempotency", "token_hash", "claude-v1-deleted-live")).isZero();
+
+        assertThat(learners.existsById(CLAUDE_V1_OTHER_ID)).isTrue();
+        assertThat(count("claude_v1_learning_session", "learner_id", CLAUDE_V1_OTHER_ID)).isOne();
+        assertThat(count("claude_v1_learning_session", "token_hash", "claude-v1-other-live")).isOne();
+        assertThat(count("claude_v1_session_idempotency", "token_hash", "claude-v1-other-live")).isOne();
+    }
+
     @Test
     void rejectedDomainResultRollsBackStateMutationAndRetentionActivity() {
         Instant lastActivityAt = Instant.parse("2026-01-01T00:00:00Z");
@@ -172,6 +203,23 @@ class LearnerRetentionLiquibaseIntegrationTest {
         learner.setSkillpilotId(id);
         learner.setLastActivityAt(lastActivityAt);
         return learner;
+    }
+
+    private void insertClaudeV1Session(String tokenHash, String learnerId, Instant startedAt, Instant expiresAt) {
+        jdbc.update(
+                "INSERT INTO claude_v1_learning_session "
+                        + "(token_hash, learner_id, started_at, expires_at, communication_locale, state_version) "
+                        + "VALUES (?, ?, ?, ?, ?, ?)",
+                tokenHash, learnerId, Timestamp.from(startedAt), Timestamp.from(expiresAt), "de", 0L);
+    }
+
+    private void insertClaudeV1Receipt(String tokenHash, Instant now) {
+        jdbc.update(
+                "INSERT INTO claude_v1_session_idempotency "
+                        + "(token_hash, client_request_id, tool_name, request_hash, response_payload, "
+                        + "state_version, created_at, expires_at) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                tokenHash, "00000000-0000-4000-8000-000000000001", "set_skillpilot_focus",
+                "0".repeat(64), "{}", 1L, Timestamp.from(now), Timestamp.from(now.plusSeconds(600)));
     }
 
     private void insertAuthorization(String id, String principal) {

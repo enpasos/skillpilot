@@ -295,11 +295,23 @@ public class CoachToolFacade {
         return requireLearningPlanService().getManualCoachPlanGoals(skillpilotId, locale);
     }
 
+    /** The subject of the learner's stored single-subject focus while the learner chooses from the plan. */
+    public Optional<String> getManualCoachSubjectFocus(String skillpilotId, String locale) {
+        learnerService.assertActiveLearnerRouteAccess(skillpilotId);
+        return requireLearningPlanService().getManualCoachSubjectFocus(skillpilotId, locale);
+    }
+
     public boolean usesManualPlanSelection(String skillpilotId) {
         learnerService.assertActiveLearnerRouteAccess(skillpilotId);
         var learner = learnerService.getLearner(skillpilotId);
         return com.skillpilot.backend.completion.CompletionNavigationPolicy.followsPlans(learner)
                 && !Boolean.TRUE.equals(learner.getAutoPilot());
+    }
+
+    /** Whether the backend chooses the next frontier goal (AutoPilot on) rather than the learner. */
+    public boolean usesAutopilot(String skillpilotId) {
+        learnerService.assertActiveLearnerRouteAccess(skillpilotId);
+        return Boolean.TRUE.equals(learnerService.getLearner(skillpilotId).getAutoPilot());
     }
 
     public UnifiedLearnerStateResponse selectManualCoachPlanGoal(String skillpilotId, String goalId) {
@@ -598,6 +610,28 @@ public class CoachToolFacade {
         requireOrdinaryNavigation(skillpilotId);
         requireActiveGoalSelection(lockedState, request);
         return learnerService.activateGoal(skillpilotId, request.goalId());
+    }
+
+    /**
+     * Re-confirms the goal that is active on the locked state: the checks of a selection and no learner-state
+     * write, so the backend never starts another goal (a unit opening) in its place (issue #230, review of
+     * PR #413).
+     */
+    public void confirmActiveGoal(String skillpilotId, ActiveGoalRequest request,
+            UnifiedLearnerStateResponse lockedState) {
+        learnerService.assertWritableLearningSession(skillpilotId);
+        requireOrdinaryNavigation(skillpilotId);
+        requireActiveGoalSelection(lockedState, request);
+    }
+
+    /**
+     * The unit opening that a selection of the goal would start in its place, or null; reads only. The same
+     * decision as {@link #activateOfferedGoal}, so a caller can leave a goal unstarted instead of having it
+     * substituted (issue #230).
+     */
+    public String getRequiredUnitOpening(String skillpilotId, String goalId) {
+        learnerService.assertActiveLearnerRouteAccess(skillpilotId);
+        return learnerService.getRequiredUnitOrientationGoalId(skillpilotId, goalId);
     }
 
     private void requireActiveGoalSelection(UnifiedLearnerStateResponse state, ActiveGoalRequest request) {

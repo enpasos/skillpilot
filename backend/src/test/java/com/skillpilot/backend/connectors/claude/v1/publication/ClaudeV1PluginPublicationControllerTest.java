@@ -67,27 +67,34 @@ class ClaudeV1PluginPublicationControllerTest {
     }
 
     /**
-     * The build keeps the published 1.2.0 archive beside the current candidate, so the version
-     * cannot be bound to other bytes; the backend serves only the archive its index names.
+     * The build keeps the published 1.2.0 and 1.2.1 archives beside the current candidate, so a
+     * version cannot be bound to other bytes; the backend serves only the archive its index names.
      */
     @Test
     void retainsThePublishedArchiveInTheGeneratedClasspathWithoutServingIt() throws Exception {
-        String publishedDigest = "01dda76db9e6fa64a1e95154208321febb6869ef5c86d9a1a94721ee33a64f2f";
-        String publishedPath = PLUGIN_ID + "/1.2.0/sha256-" + publishedDigest + "/" + PLUGIN_ID + "-1.2.0.plugin";
+        String[][] publishedArchives = {
+            {"1.2.0", "01dda76db9e6fa64a1e95154208321febb6869ef5c86d9a1a94721ee33a64f2f", "51740"},
+            {"1.2.1", "f98e76f6e195b5222711a27016e5a211aec543ff2a5f2755bfe5ddacad55142b", "144770"},
+        };
         DefaultResourceLoader loader = new DefaultResourceLoader();
-        byte[] retained = loader.getResource(ClaudeV1PluginPublicationController.DEFAULT_RESOURCE_ROOT + publishedPath)
-                .getContentAsByteArray();
-        assertEquals(51740, retained.length);
-        assertEquals(publishedDigest, sha256(retained));
-
         ObjectMapper mapper = new ObjectMapper();
         var plugin = mapper.readTree(loader.getResource(ClaudeV1PluginPublicationController.DEFAULT_INDEX_LOCATION)
                 .getContentAsByteArray()).path("plugins").get(0);
-        assertNotEquals("1.2.0", plugin.path("version").asText());
         MockMvc mvc = MockMvcBuilders.standaloneSetup(
                 new ClaudeV1PluginPublicationController(loader, mapper)).build();
-        mvc.perform(get(ClaudeV1PluginPublicationController.PUBLIC_BASE_PATH + "/" + publishedPath))
-                .andExpect(status().isNotFound());
+        for (String[] published : publishedArchives) {
+            String version = published[0];
+            String publishedDigest = published[1];
+            String publishedPath = PLUGIN_ID + "/" + version + "/sha256-" + publishedDigest + "/"
+                    + PLUGIN_ID + "-" + version + ".plugin";
+            byte[] retained = loader.getResource(ClaudeV1PluginPublicationController.DEFAULT_RESOURCE_ROOT + publishedPath)
+                    .getContentAsByteArray();
+            assertEquals(Integer.parseInt(published[2]), retained.length);
+            assertEquals(publishedDigest, sha256(retained));
+            assertNotEquals(version, plugin.path("version").asText());
+            mvc.perform(get(ClaudeV1PluginPublicationController.PUBLIC_BASE_PATH + "/" + publishedPath))
+                    .andExpect(status().isNotFound());
+        }
     }
 
     @Test

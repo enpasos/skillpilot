@@ -12,8 +12,8 @@
 | Field | Value |
 | --- | --- |
 | Drill status | `pending` |
-| Candidate version | `1.2.1` |
-| Candidate SHA-256 | `f98e76f6e195b5222711a27016e5a211aec543ff2a5f2755bfe5ddacad55142b` |
+| Candidate version | `1.2.2` |
+| Candidate SHA-256 | `ed900468351c76ffa06bb4ddcdf7ff086c7a6c68b462ab0e6d3e28cf8887a071` |
 | Source commit (40 characters) | `UNASSIGNED - BLOCKING` |
 | Remote marketplace revision (40 characters) | `NOT YET AVAILABLE - PREPUBLICATION`; replace in later activation evidence |
 | Marketplace tree SHA-256 | `UNASSIGNED - BLOCKING` |
@@ -25,10 +25,10 @@
 
 | Field | Value |
 | --- | --- |
-| Accountable support owner | Dr. Matthias Unverzagt |
+| Accountable support owner | Product Owner |
 | Backup support owner | `NOT APPLICABLE`; no backup assigned |
-| Operations owner | Dr. Matthias Unverzagt |
-| Security owner | Dr. Matthias Unverzagt |
+| Operations owner | Product Owner |
+| Security owner | Product Owner |
 | Covered support hours | No fixed staffed window; best effort; no guaranteed SLA |
 | Approved internal response objectives | Best effort; on discovery of a security or privacy incident, pause promotion and contain the connector as necessary as soon as practicable |
 | Best-effort monitoring boundary | Product Owner accepted on 2026-09-03: no host-side per-operation email monitor and no real-time detection or SLA claim; the production deployment must not include a related SMTP credential |
@@ -84,7 +84,7 @@ check. The personal-marketplace beta has no proactive per-operation monitor,
 real-time detection promise or SLA. This template neither satisfies nor
 duplicates the separate exact-client acceptance gate.
 
-The 1.2.1 exact-client gate remains `pending` until a fresh Marketplace or
+The 1.2.2 exact-client gate remains `pending` until a fresh Marketplace or
 explicit exact-candidate install on the controlled Web and Android Voice
 clients independently completes the daily-plan, automatic-resume and
 orientation scenarios. No earlier package or evidence satisfies this gate.
@@ -281,18 +281,18 @@ restricted procedure.
 
 | Scenario | Responder | Outcome | Evidence reference |
 | --- | --- | --- | --- |
-| Primary responder end-to-end triage | Dr. Matthias Unverzagt | `pending` | `UNASSIGNED - BLOCKING` |
-| Single-owner contingency rehearsal | Dr. Matthias Unverzagt | `pending` | `UNASSIGNED - BLOCKING` |
+| Primary responder end-to-end triage | Product Owner | `pending` | `UNASSIGNED - BLOCKING` |
+| Single-owner contingency rehearsal | Product Owner | `pending` | `UNASSIGNED - BLOCKING` |
 
 ## Sign-Off
 
-| Role | Name | Decision | Canonical UTC timestamp | Evidence reference |
+| Role | Held by | Decision | Canonical UTC timestamp | Evidence reference |
 | --- | --- | --- | --- | --- |
-| Support owner | Dr. Matthias Unverzagt | `pending` | `UNASSIGNED - BLOCKING` | `UNASSIGNED - BLOCKING` |
+| Support owner | Product Owner | `pending` | `UNASSIGNED - BLOCKING` | `UNASSIGNED - BLOCKING` |
 | Assigned backup support owner | `NOT APPLICABLE` | `not_applicable` | `NOT APPLICABLE` | `NOT APPLICABLE` |
-| Operations owner | Dr. Matthias Unverzagt | `pending` | `UNASSIGNED - BLOCKING` | `UNASSIGNED - BLOCKING` |
-| Security owner | Dr. Matthias Unverzagt | `pending` | `UNASSIGNED - BLOCKING` | `UNASSIGNED - BLOCKING` |
-| Product Owner | Dr. Matthias Unverzagt | `pending` | `UNASSIGNED - BLOCKING` | `UNASSIGNED - BLOCKING` |
+| Operations owner | Product Owner | `pending` | `UNASSIGNED - BLOCKING` | `UNASSIGNED - BLOCKING` |
+| Security owner | Product Owner | `pending` | `UNASSIGNED - BLOCKING` | `UNASSIGNED - BLOCKING` |
+| Product Owner | Product Owner | `pending` | `UNASSIGNED - BLOCKING` | `UNASSIGNED - BLOCKING` |
 
 ## Data-Minimization Check
 

@@ -927,7 +927,7 @@ function validateClaudePrivacyNotice(html) {
     "no more than one hour",
     "no more than 30 days",
     "OAuth revocation endpoint",
-    "enpasos – Enterprise Patterns &amp; Solutions GmbH",
+    "enpasos - Enterprise Patterns &amp; Solutions GmbH",
     "support@skillpilot.com",
   ];
   for (const marker of requiredMarkers) {

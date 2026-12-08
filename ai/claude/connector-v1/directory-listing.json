@@ -12,7 +12,7 @@
   "listing": {
     "name": "SkillPilot",
     "tagline": "Personal learning paths and progress with Claude",
-    "description": "SkillPilot lets Claude work with your personal learning path without receiving your permanent SkillPilot ID. Claude can load your curriculum and current goal, suggest next steps, coach you through exercises, and record completed goals. Dedicated components can display an approved learning-goal image and run private normal flashcard practice; strict Verified Recall and exam workflows remain separate. Connect SkillPilot once from Claude's Connectors Directory through OAuth, then start every learning session at https://skillpilot.com/. SkillPilot creates an opaque session beginning with spc_ that is valid for exactly 24 hours; the permanent ID remains inside SkillPilot. Connector OAuth may keep the technical connection active but neither contains nor selects learner identity. SkillPilot receives only the connector requests needed for these actions, not your entire Claude chat or Claude memory. Corrections or withdrawals of completion for ordinary goals remain available in the SkillPilot Cockpit. Claude is instructed to wait for your complete answer before requesting protected answers or evaluation. For adults aged 18 or older.",
+    "description": "SkillPilot lets Claude work with your personal learning path without receiving your permanent SkillPilot ID. Claude can load your curriculum and current goal, suggest next steps, coach you through exercises, and record completed goals. Dedicated components can display an approved learning-goal image and run private normal flashcard practice; strict Verified Recall and exam workflows remain separate. SkillPilot is used with the SkillPilot Coach plugin, which holds the coaching skill and this connector: install the plugin, connect SkillPilot once through OAuth, then start every learning session at https://skillpilot.com/. SkillPilot creates an opaque session beginning with spc_ that is valid for exactly 24 hours; the permanent ID remains inside SkillPilot. Connector OAuth may keep the technical connection active but neither contains nor selects learner identity. SkillPilot receives only the connector requests needed for these actions, not your entire Claude chat or Claude memory. Corrections or withdrawals of completion for ordinary goals remain available in the SkillPilot Cockpit. Claude is instructed to wait for your complete answer before requesting protected answers or evaluation. For adults aged 18 or older.",
     "categories": [
       "Education"
     ],
@@ -26,23 +26,24 @@
   },
   "useCases": [
     {
+      "title": "Start a learning session",
+      "description": "The learner chooses \"Lernen starten\" at https://skillpilot.com/. SkillPilot creates a learning session that is valid for 24 hours and opens Claude with the start prompt already filled in, including the session value that begins with spc_. The learner only sends it. Claude then loads the learner's Personal Curriculum, focus and active goal and continues the learning there. This reads data.",
+      "examplePrompt": "Use the SkillPilot Coach skill and continue with my current SkillPilot learning context.\nlearningSessionId: spc_..."
+    },
+    {
+      "title": "Complete a learning goal",
+      "description": "The learner works on the active goal in the conversation. The message that completes it is the learner's own work: the last answer, calculation or explanation that shows the goal is reached. What it is follows from the goal and the conversation; the example belongs to a goal on inertia. Claude checks the work and only then records the goal as completed. This writes data. Completion is not a grade, and the learner can withdraw it for an ordinary goal in the SkillPilot Cockpit.",
+      "examplePrompt": "The puck keeps gliding at constant speed because no resultant force acts on it. A force is needed to change its motion, not to keep it moving."
+    },
+    {
       "title": "Choose the next learning goal",
-      "description": "Load the learner's current focus, prerequisites and available learning goals, then explain and choose a sensible next goal.",
-      "examplePrompt": "Use SkillPilot to load my current learning context and help me choose the next sensible learning goal."
-    },
-    {
-      "title": "Learn and record verified progress",
-      "description": "Claude coaches the active goal and is instructed to record it as completed only after checking suitable work. Completion is not a grade. Correct or withdraw it later in the SkillPilot Cockpit.",
-      "examplePrompt": "Help me work on my active SkillPilot goal. Check my understanding before recording any progress."
-    },
-    {
-      "title": "Run guided recall and exam workflows",
-      "description": "Claude presents the complete SkillPilot recall batch or exam task and is instructed to wait for the learner's complete response before requesting protected answers or evaluation.",
-      "examplePrompt": "Start verified recall for my active SkillPilot memory goal and wait for all my answers before grading."
+      "description": "With AutoPilot off the learner chooses the next goal. Claude names the goals SkillPilot currently offers, with a learning plan its next goal first, and the learner picks one of them. SkillPilot starts exactly that goal. With AutoPilot on SkillPilot chooses the next goal, and the learner can still ask for another goal it offers. This reads and writes data.",
+      "examplePrompt": "I'd like to continue with force, mass and acceleration."
     }
   ],
   "prerequisites": [
-    "A Claude account that can use connectors",
+    "A paid Claude plan, which the SkillPilot Coach plugin needs",
+    "The SkillPilot Coach plugin for Claude, which holds the coaching skill and this connector",
     "An existing SkillPilot learning profile",
     "A fresh learning session started at https://skillpilot.com/",
     "Age 18 or older"

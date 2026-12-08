@@ -24,15 +24,15 @@ test("validates the checked-in Claude plugin package", () => {
   assert.deepEqual(validateClaudePluginPackage(packageRoot), { errors: [], toolCount: 14 });
 });
 
-test("rejects a replacement candidate version other than 1.2.1", () => {
+test("rejects a replacement candidate version other than 1.2.2", () => {
   withPackageCopy((root) => {
     mutate(root, ".claude-plugin/plugin.json", (value) => value.replace(
+      '"version": "1.2.2"',
       '"version": "1.2.1"',
-      '"version": "1.2.0"',
     ));
     assert.match(
       validateClaudePluginPackage(root).errors.join("\n"),
-      /replacement candidate must be version 1\.2\.1/u,
+      /replacement candidate must be version 1\.2\.2/u,
     );
   });
 });
@@ -471,113 +471,125 @@ test("rejects provider-internal subject or orientation selection identifiers", (
 test("rejects loss of same-server coexistence and custom-connector boundaries", () => {
   withPackageCopy((root) => {
     mutate(root, "SETUP.md", (value) => value.replace(
-      /A plugin and Directory installation that reference this exact remote MCP URL may coexist;\s+Claude exposes one set of tools for the shared server/u,
-      "Plugin and Directory installations can never coexist",
+      /both may stay;\s+Claude exposes one set of tools for the shared server/u,
+      "they can never coexist",
     ));
     assert.match(
       validateClaudePluginPackage(root).errors.join("\n"),
       /same-server plugin and Directory coexistence/u,
     );
   });
-});
-
-test("rejects conflation of historical observations with 1.2.1 acceptance", () => {
   withPackageCopy((root) => {
     mutate(root, "SETUP.md", (value) => value.replace(
-      /Earlier packages were\s+observed in paid Claude Web chat and, after account-level direct installation\s+on Claude Pro, in the native Claude app on Android/u,
-      "The 1.1.7 package already passed every exact-client check",
+      /so do not add its address\s+again as a custom connector/u,
+      "so also add its address as a custom connector",
     ));
     assert.match(
       validateClaudePluginPackage(root).errors.join("\n"),
-      /distinguish historical observations from pending 1\.2\.1 exact-candidate acceptance/u,
+      /preventing redundant manual custom connections/u,
     );
   });
 });
 
-test("rejects expansion beyond the paid Claude Web publication scope", () => {
-  withPackageCopy((root) => {
-    mutate(root, "SETUP.md", (value) => value.replace(
-      /The publication scope is limited to eligible paid Claude Chat on the Web\./u,
-      "SkillPilot Coach is supported everywhere.",
-    ));
-    assert.match(
-      validateClaudePluginPackage(root).errors.join("\n"),
-      /keep the publication scope limited to eligible paid Claude Web chat and keep Claude Pro Android chat deferred/u,
-    );
-  });
-});
-
-test("rejects claiming Claude Pro Android chat while it is deferred", () => {
-  for (const [file, deferral, claim, error] of [
-    ["SETUP.md", /Claude Pro Android chat after account-level installation is deferred/u,
-      "Claude Pro Android chat after account-level installation is supported",
-      /keep Claude Pro Android chat deferred/u],
-    ["README.md", /Claude Pro Android chat remains the goal but is deferred: it is not claimed\s+for the first submission/u,
-      "Claude Pro Android chat is supported",
-      /README.md must state the paid Web direct-install boundary, the deferred Android chat/u],
+test("rejects internal release state in the public README and setup guide", () => {
+  for (const [file, appended, found] of [
+    ["README.md", "Version 1.2.2 is the current replacement candidate.", "candidate"],
+    ["README.md", "This version is local and unpublished.", "unpublished"],
+    ["SETUP.md", "The release gates of this version are pending.", "release gates"],
+    ["SETUP.md", "The Product Owner approved this text.", "Product Owner"],
+    ["README.md", "Its candidate digest is recorded in the dossier.", "candidate"],
+    ["SETUP.md", "Nothing has been submitted.", "Nothing has been submitted"],
+    ["README.md", "Maintainers run the package checks.", "Maintainers"],
   ]) {
     withPackageCopy((root) => {
-      mutate(root, file, (value) => value.replace(deferral, claim));
-      assert.match(validateClaudePluginPackage(root).errors.join("\n"), error);
+      mutate(root, file, (value) => `${value}\n${appended}\n`);
+      const errors = validateClaudePluginPackage(root).errors.join("\n");
+      assert.match(errors, new RegExp(`${file.replace(".", "\\.")} is a public listing text`, "u"), appended);
+      assert.ok(errors.includes(`(found "${found}")`), `${appended}: ${errors}`);
     });
   }
 });
 
-test("rejects loss of the public README release boundary", () => {
-  withPackageCopy((root) => {
-    mutate(root, "README.md", (value) => value.replace(
-      /Its product scope is limited to eligible paid\s+Claude Chat on the Web\./u,
-      "It is available on every Claude surface.",
-    ));
-    assert.match(
-      validateClaudePluginPackage(root).errors.join("\n"),
-      /README.md must state the paid Web direct-install boundary/u,
-    );
-  });
-});
-
-test("rejects loss of the independent Connector Directory lane", () => {
-  withPackageCopy((root) => {
-    mutate(root, "SETUP.md", (value) => value.replace(
-      /The Connectors Directory remains\s+a separate connector-only distribution route; its release gates do not gate\s+plugin submission/u,
-      "The Connectors Directory submission is required before plugin submission",
-    ));
-    assert.match(
-      validateClaudePluginPackage(root).errors.join("\n"),
-      /independent Connector Directory lane/u,
-    );
-  });
-});
-
-test("rejects restoring the retired Team or Enterprise publisher gate", () => {
-  for (const [file, original, replacement, error] of [
-    ["SETUP.md", /The earlier\s+Team\/Enterprise publisher requirement no longer applies/u,
-      "Its Team/Enterprise publisher gate applies to submission",
-      /name Anthropic's developer portal as the submission route/u],
-    ["SETUP.md", /where any paid Claude plan can submit:/u,
-      "where only Team or Enterprise can submit:",
-      /name Anthropic's developer portal as the submission route/u],
-    ["README.md", /where any paid Claude plan can submit;\s+nothing has been submitted/u,
-      "where only Team or Enterprise can submit",
-      /the developer-portal submission route/u],
+test("rejects a setup guide that loses the audience, the paid plan or the start in Claude on the web", () => {
+  for (const [original, replacement] of [
+    [/SkillPilot Coach is for adult learners aged 18 or older/u, "SkillPilot Coach is for every learner"],
+    [/You need a paid Claude plan that allows plugins and\s+connectors/u, "You need any Claude plan"],
+    [/SkillPilot starts every learning session in Claude on the web\./u, "SkillPilot Coach is supported everywhere."],
   ]) {
     withPackageCopy((root) => {
-      mutate(root, file, (value) => value.replace(original, replacement));
-      assert.match(validateClaudePluginPackage(root).errors.join("\n"), error);
+      mutate(root, "SETUP.md", (value) => value.replace(original, replacement));
+      assert.match(
+        validateClaudePluginPackage(root).errors.join("\n"),
+        /SETUP\.md must name the adult audience, the paid Claude plan and the start in Claude on the web/u,
+      );
     });
   }
 });
 
-test("rejects Claude Free, iOS or Android in-app installation claims", () => {
+test("names the button that starts a Claude learning session as the Cockpit shows it", () => {
+  const locales = ["en", "de"].map((language) => readFileSync(
+    resolve(packageRoot, `../../../../app/src/locales/${language}.ts`), "utf8"));
+  assert.match(locales[0], /claudeStart: "Start learning with Claude",/u);
+  assert.match(locales[1], /claudeStart: "Lernen mit Claude starten",/u);
+  for (const file of ["README.md", "SETUP.md"]) {
+    withPackageCopy((root) => {
+      mutate(root, file, (value) => value.replaceAll("Start learning with Claude", "Mit Claude starten"));
+      assert.match(validateClaudePluginPackage(root).errors.join("\n"),
+        file === "README.md" ? /README\.md must state what the coach does/u : /SETUP\.md must name the button/u);
+    });
+  }
+});
+
+test("rejects a README that loses what the coach does, who it is for or the step for SkillPilot Coach v1", () => {
+  for (const [original, replacement] of [
+    [/SkillPilot, not Claude, decides and stores your\s+progress/u, "Claude decides your progress"],
+    [/It never invents goals, tasks or\s+results/u, "It may estimate results"],
+    [/SkillPilot Coach is for adult learners aged 18 or older/u, "SkillPilot Coach is for every learner"],
+    [/The permanent SkillPilot ID\s+remains inside SkillPilot and never reaches Claude/u, "Claude may receive the SkillPilot ID"],
+    [/Remove\s+SkillPilot Coach v1, install SkillPilot Coach/u, "Keep SkillPilot Coach v1 and install SkillPilot Coach"],
+    [/Apache-2\.0/u, "a license"],
+  ]) {
+    withPackageCopy((root) => {
+      mutate(root, "README.md", (value) => value.replace(original, replacement));
+      assert.match(
+        validateClaudePluginPackage(root).errors.join("\n"),
+        /README\.md must state what the coach does, who it is for, what it needs, how to start/u,
+      );
+    });
+  }
+});
+
+test("names the publisher simply as enpasos in the manifest and the public texts", () => {
+  // The full legal name stays on the legal pages (Product Owner, 5 December 2026).
+  const manifest = JSON.parse(readFileSync(resolve(packageRoot, ".claude-plugin/plugin.json"), "utf8"));
+  assert.equal(manifest.author.name, "enpasos");
+
+  for (const author of ["enpasos GmbH", "enpasos - Enterprise Patterns & Solutions GmbH"]) {
+    withPackageCopy((root) => {
+      mutate(root, ".claude-plugin/plugin.json", (value) => value.replace('"name": "enpasos"', `"name": "${author}"`));
+      assert.match(validateClaudePluginPackage(root).errors.join("\n"), /Plugin author must be "enpasos"/u);
+    });
+  }
+  withPackageCopy((root) => {
+    mutate(root, "README.md", (value) => value.replace("published by enpasos under", "published by enpasos GmbH under"));
+    const errors = validateClaudePluginPackage(root).errors.join("\n");
+    assert.match(errors, /README\.md must name the publisher simply as "enpasos"/u);
+    assert.match(errors, /README\.md must state what the coach does/u);
+  });
+  withPackageCopy((root) => {
+    mutate(root, "SETUP.md", (value) => `${value}\nSkillPilot is published by enpasos - Enterprise Patterns & Solutions GmbH.\n`);
+    assert.match(validateClaudePluginPackage(root).errors.join("\n"),
+      /SETUP\.md must name the publisher simply as "enpasos"/u);
+  });
+});
+
+test("rejects a Claude Free claim", () => {
   withPackageCopy((root) => {
     mutate(root, "SETUP.md", (value) => value
-      .replace("The plugin is not available on Claude Free", "The plugin is available on Claude Free")
-      .replace("does not claim iOS plugin support", "claims iOS plugin support")
-      .replace("installation from inside the Android app", "installation nowhere"));
-    assert.match(
-      validateClaudePluginPackage(root).errors.join("\n"),
-      /reject Claude Free, iOS and Android in-app installation claims/u,
-    );
+      .replace("The plugin is not available on Claude Free", "The plugin is available on Claude Free"));
+    const errors = validateClaudePluginPackage(root).errors.join("\n");
+    assert.match(errors, /SETUP\.md must reject a Claude Free claim/u);
+    assert.match(errors, /forbidden contradictory Claude distribution claim: Claude Free availability/u);
   });
 });
 
