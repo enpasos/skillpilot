@@ -4844,14 +4844,7 @@ public class LearnerService {
                     org.springframework.http.HttpStatus.CONFLICT,
                     "The current personal curriculum has no learner-facing target projection.");
         }
-        // Planning uses canonical atomic identity; display collapse cannot
-        // replace a cluster's actual learning obligations.
-        List<String> scopeAtomicGoalIds = projection.regularTargetGoalIds().stream()
-                .filter(goalId -> requestedLandscapeId.equals(
-                        landscapeService.getLandscapeIdForGoal(goalId)))
-                .filter(goalId -> isCountedAtomicGoal(
-                        projection.structuralGoals().get(goalId)))
-                .toList();
+        List<String> scopeAtomicGoalIds = planningScopeAtomicGoalIds(projection, requestedLandscapeId);
         if (scopeAtomicGoalIds.isEmpty()) {
             throw new ResponseStatusException(
                     org.springframework.http.HttpStatus.CONFLICT,
@@ -4874,6 +4867,18 @@ public class LearnerService {
                 masteredAtomicGoalCount,
                 openAtomicGoalIds,
                 Instant.now());
+    }
+
+    /**
+     * The learner's current learning scope of one subject, which a plan of that subject may hold: its counted atomic
+     * regular targets. Planning uses canonical atomic identity; display collapse cannot replace a cluster's actual
+     * learning obligations.
+     */
+    private List<String> planningScopeAtomicGoalIds(GoalProjection projection, String landscapeId) {
+        return projection.regularTargetGoalIds().stream()
+                .filter(goalId -> landscapeId.equals(landscapeService.getLandscapeIdForGoal(goalId)))
+                .filter(goalId -> isCountedAtomicGoal(projection.structuralGoals().get(goalId)))
+                .toList();
     }
 
     /** Explicitly selected subjects with targets; foreign prerequisites do not select another subject. */
@@ -4978,17 +4983,129 @@ public class LearnerService {
     }
 
     /**
-     * Catalog retirements, assessments retained only for history in the learner's matched view, and what the course
-     * rule of tasks takes out for the learner ({@link #courseExcludedGoalIds(Learner, String)}). Stored plans omit them
-     * from execution while retaining their original blocks.
+     * Catalog retirements, assessments retained only for history in the learner's matched view, what the course
+     * rule of tasks takes out for the learner ({@link #courseExcludedGoalIds(Learner, String)}), and every other goal of
+     * the subject that has left the learner's current learning scope within the widest scope of the Land and stage
+     * ({@link #goalsOutsideLearningScope(Learner, String)}). Stored plans omit them from execution while retaining their
+     * original blocks.
      */
     Set<String> retiredGoalIds(Learner learner, String landscapeId) {
         Set<String> retired = catalogRetiredGoalIds(learner, landscapeId);
         Set<String> courseExcluded = courseExcludedGoalIds(learner, landscapeId);
-        if (courseExcluded.isEmpty()) return retired;
+        Set<String> outsideScope = goalsOutsideLearningScope(learner, landscapeId);
+        if (courseExcluded.isEmpty() && outsideScope.isEmpty()) return retired;
         Set<String> all = new HashSet<>(retired);
         all.addAll(courseExcluded);
+        all.addAll(outsideScope);
         return all;
+    }
+
+    /**
+     * The atomic goals of the subject that lie outside the learner's current learning scope of that subject
+     * ({@link #planningScopeAtomicGoalIds}) but inside the widest learning scope of the learner's Land and stage
+     * ({@link #widestLearningScopeConfig}). A stored plan reads such a goal it captured as absent, like a retired goal
+     * (Product Owner, 7 December 2026, with the frame of the review of the same day): a change of course or extensions,
+     * or the course rule of tasks; the cause plays no part. Blocks, receipts, results and fingerprints stay as stored.
+     * A goal outside the widest scope is not named: a plan that holds it reads outdated as before, which is how a
+     * change of Land or stage reads, and so does a catalog correction that takes a goal out of every course of the
+     * Land and stage. A goal the catalog does not know is not named either; a plan of a deselected subject stays
+     * history, so nothing is named for it; and a new selection must still lie in the scope, because saving checks the
+     * submitted goals against the scope itself.
+     */
+    Set<String> goalsOutsideLearningScope(Learner learner, String landscapeId) {
+        if (learner == null || landscapeId == null || learner.getSelectedCurriculum() == null
+                || learner.getSelectedCurriculum().isBlank() || !hasCompletedPersonalCurriculum(learner)
+                || !isUnitAssignmentSubjectSelected(learner, landscapeId)) return Set.of();
+        GoalProjection projection = getGoalProjection(learner.getSelectedCurriculum(), learner.getPersonalCurriculum());
+        if (projection.targetGoalIds().isEmpty()) return Set.of();
+        Set<String> scope = new HashSet<>(planningScopeAtomicGoalIds(projection, landscapeId));
+        // Without any scope the plan cannot be evaluated at all; it reads as before.
+        if (scope.isEmpty()) return Set.of();
+        String widestConfig = widestLearningScopeConfig(learner, projection);
+        // Nothing to widen: the current scope is the widest one of the Land and stage.
+        if (widestConfig == null) return Set.of();
+        GoalProjection widest;
+        try {
+            widest = getGoalProjection(learner.getSelectedCurriculum(), widestConfig);
+        } catch (IllegalArgumentException | IllegalStateException e) {
+            // A widest scope that cannot be built reads nothing away; the plan reads as before.
+            return Set.of();
+        }
+        Set<String> outside = new HashSet<>();
+        for (String goalId : planningScopeAtomicGoalIds(widest, landscapeId)) {
+            if (!scope.contains(goalId)) outside.add(goalId);
+        }
+        return outside;
+    }
+
+    /**
+     * The stored Personal Curriculum with the widest learning scope of the learner's Land and stage: every subject
+     * with a stored course takes both courses ({@code GK+LK}), and every subject whose view offers extensions, or whose
+     * course was widened, takes all of them ({@code extensionSelection: "maximum"}). Land, stage, duration, the
+     * selected subjects and everything else stay as stored. Null when nothing widens. A subject of the upper stage
+     * without a stored course has no view and reads its catalog of the Land and stage, which already holds the goals of
+     * every course and offers no extensions; it is therefore already widest, and a catalog correction that takes a
+     * goal out of it makes a plan outdated as before.
+     */
+    private String widestLearningScopeConfig(Learner learner, GoalProjection projection) {
+        Map<String, Map<String, Object>> config = parsePersonalCurriculumConfig(learner.getPersonalCurriculum());
+        if (config.isEmpty()) return null;
+        Set<String> subjectsWithExtensions = projection.learnerViews().values().stream()
+                .filter(CompositionViewExtensions::supports)
+                .map(view -> readString(view.get("landscapeId")))
+                .filter(Objects::nonNull)
+                .collect(Collectors.toSet());
+        Map<String, Object> widest = new LinkedHashMap<>();
+        boolean widened = false;
+        for (Map.Entry<String, Map<String, Object>> entry : config.entrySet()) {
+            Map<String, Object> settings = new LinkedHashMap<>(entry.getValue());
+            if (!entry.getKey().equals(learner.getSelectedCurriculum())) {
+                String course = settings.get("filterId") instanceof String filterId
+                        ? normalizeCourseProfileScope(filterId) : null;
+                boolean courseWidened = course != null && !COMBINED_COURSE_FILTER_ID.equals(course);
+                if (courseWidened) settings.put("filterId", COMBINED_COURSE_FILTER_ID);
+                boolean extensionsWidened = (courseWidened || subjectsWithExtensions.contains(entry.getKey()))
+                        && !SubjectExtensionScope.MAXIMUM.equals(settings.get(SubjectExtensionScope.KEY));
+                if (extensionsWidened) settings.put(SubjectExtensionScope.KEY, SubjectExtensionScope.MAXIMUM);
+                widened |= courseWidened || extensionsWidened;
+            }
+            widest.put(entry.getKey(), settings);
+        }
+        return widened ? writePersonalCurriculumConfig(widest) : null;
+    }
+
+    /**
+     * Whether a focus of a stored plan block still resolves for the learner: it is a valid focus of the subject
+     * ({@link #validateLearningPlanFocus}, which also accepts a section the learner's tree left without a goal), read
+     * as {@link #withCurrentSectionFoci} reads a section of a view the learner no longer has. A block whose goals have
+     * all been read away and none of whose foci resolves names nothing any more and is not read (7 December 2026; a
+     * catalog correction can remove a section together with all its goals). When the projection cannot be read, the
+     * block stays and the ordinary checks of the plan decide.
+     */
+    boolean learningPlanFocusResolves(Learner learner, String landscapeId, String focusGoalId) {
+        if (learner == null || landscapeId == null || focusGoalId == null || focusGoalId.isBlank()
+                || learner.getSelectedCurriculum() == null || learner.getSelectedCurriculum().isBlank()) return true;
+        String requestedLandscapeId = landscapeId.trim();
+        GoalProjection projection;
+        try {
+            projection = getGoalProjection(learner.getSelectedCurriculum(), learner.getPersonalCurriculum());
+        } catch (ResponseStatusException unreadable) {
+            if (unreadable.getStatusCode().is5xxServerError()) throw unreadable;
+            return true;
+        } catch (IllegalStateException | IllegalArgumentException unreadable) {
+            return true;
+        }
+        String focus = isCompositionStructureGoalId(focusGoalId) && compositionViewService != null
+                ? currentSectionFocusId(focusGoalId, requestedLandscapeId, projection) : focusGoalId;
+        try {
+            validateLearningPlanFocus(focus, null, requestedLandscapeId, projection);
+            return true;
+        } catch (ResponseStatusException unresolved) {
+            if (unresolved.getStatusCode().is5xxServerError()) throw unresolved;
+            return false;
+        } catch (IllegalStateException | IllegalArgumentException unreadable) {
+            return true;
+        }
     }
 
     /**
@@ -5038,8 +5155,16 @@ public class LearnerService {
      * Checks current executability, not historical graph identity. Stored v2
      * fingerprints remain capture evidence and are never rewritten by this read.
      * Unplanned additions and content-only edits do not invalidate unchanged
-     * blocks. Missing targets, changed foci or prerequisite schedules do. A goal
-     * the catalog has retired does not: the rest of the plan stays valid.
+     * blocks. Missing targets or changed foci do, and so does a schedule whose due
+     * dates cannot be computed. A goal the catalog has retired does not, and neither
+     * does a goal that has left the learner's learning scope of the subject within the
+     * widest scope of the learner's Land and stage (7 December 2026): the rest of the
+     * plan stays valid. A goal the catalog does not know still does, and so does a goal
+     * outside that widest scope. The blocks are read as every path reads them
+     * ({@link LearnerLearningPlanService#runtimePlanBlocks}). The order of the plan's goals is checked when a plan is
+     * saved, not when it is read (Product Owner, 7 December 2026): a stored plan whose
+     * order a later prerequisite of the catalog contradicts stays valid, and every path
+     * that offers one of its goals still asks the learner's frontier.
      */
     @Transactional(readOnly = true)
     public boolean isLearningPlanCompatible(
@@ -5049,8 +5174,8 @@ public class LearnerService {
             List<LearnerLearningPlanApi.Block> capturedBlocks) {
         try {
             Learner learner = getLearner(skillpilotId);
-            List<LearnerLearningPlanApi.Block> storedBlocks = LearnerLearningPlanService.withoutRetiredGoals(
-                    capturedBlocks, retiredGoalIds(learner, landscapeId));
+            List<LearnerLearningPlanApi.Block> storedBlocks =
+                    LearnerLearningPlanService.runtimePlanBlocks(this, learner, landscapeId, capturedBlocks);
             // A retained plan for a deselected subject is history, even when
             // some of its atoms remain necessary foundations of another subject.
             if (!isUnitAssignmentSubjectSelected(learner, landscapeId)) return false;
@@ -5070,7 +5195,8 @@ public class LearnerService {
             validateLearningPlanBlockFoci(skillpilotId, landscapeId, storedBlocks,
                     learningPlanCapturedSelections(storedBlocks));
             validateLearningPlanCurrentGraph(skillpilotId, storedBlocks);
-            return orderLearningPlanBlocksByPrerequisites(skillpilotId, storedBlocks).equals(storedBlocks);
+            requireComputableLearningPlanSchedule(storedBlocks);
+            return true;
         } catch (ResponseStatusException exception) {
             if (exception.getStatusCode().is5xxServerError()) {
                 throw exception;
@@ -5217,14 +5343,30 @@ public class LearnerService {
             String landscapeId,
             List<LearnerLearningPlanApi.Block> blocks,
             Map<Set<String>, Set<String>> capturedSelections) {
+        return learningPlanFingerprint(skillpilotId, landscapeId, blocks, capturedSelections, Set.of());
+    }
+
+    /**
+     * As above, for blocks that may keep order conflicts the stored plan already had
+     * ({@code toleratedConflicts}, see {@link #storedLearningPlanOrderConflicts}); every other conflict of the
+     * blocks' order with today's prerequisites, in either reading of
+     * {@link #learningPlanOrderConflictsInBothReadings}, still refuses the fingerprint. A failure of the server stays
+     * one (5xx); only a client error reads as a changed curriculum (409).
+     */
+    @Transactional(readOnly = true)
+    public String learningPlanFingerprint(
+            String skillpilotId,
+            String landscapeId,
+            List<LearnerLearningPlanApi.Block> blocks,
+            Map<Set<String>, Set<String>> capturedSelections,
+            Set<List<String>> toleratedConflicts) {
         List<LearnerLearningPlanApi.Block> effectiveBlocks = blocks == null
                 ? Collections.emptyList()
                 : List.copyOf(blocks);
         try {
             validateLearningPlanBlockFoci(skillpilotId, landscapeId, effectiveBlocks, capturedSelections);
-            List<LearnerLearningPlanApi.Block> currentOrder =
-                    orderLearningPlanBlocksByPrerequisites(skillpilotId, effectiveBlocks);
-            if (!currentOrder.equals(effectiveBlocks)) {
+            if (!(toleratedConflicts == null ? Set.<List<String>>of() : toleratedConflicts)
+                    .containsAll(learningPlanOrderConflictsInBothReadings(skillpilotId, effectiveBlocks))) {
                 throw new IllegalStateException(
                         "The current prerequisite graph changes the stored plan order");
             }
@@ -5272,7 +5414,13 @@ public class LearnerService {
                     projection.structuralGoals(),
                     effectiveBlocks,
                     focusTargetIds);
-        } catch (ResponseStatusException | IllegalStateException exception) {
+        } catch (ResponseStatusException exception) {
+            // A failure of the server is no change of the curriculum.
+            if (exception.getStatusCode().is5xxServerError()) throw exception;
+            throw new ResponseStatusException(
+                    org.springframework.http.HttpStatus.CONFLICT,
+                    "The personal curriculum or learning graph changed after this plan was captured");
+        } catch (IllegalStateException exception) {
             throw new ResponseStatusException(
                     org.springframework.http.HttpStatus.CONFLICT,
                     "The personal curriculum or learning graph changed after this plan was captured");
@@ -5916,14 +6064,186 @@ public class LearnerService {
      * Keeps an already valid plan order and otherwise repairs prerequisite
      * scheduling across the whole subject plan. Atoms never leave their
      * submitted block; only their positions inside that block may change.
+     * A caller that edits a stored plan handles the conflict
+     * ({@code LearnerLearningPlanService.preparePlan}), so it does not mark that
+     * caller's transaction for rollback.
+     */
+    @Transactional(readOnly = true, noRollbackFor = LearningPlanPrerequisiteScheduleConflictException.class)
+    public List<LearnerLearningPlanApi.Block> orderLearningPlanBlocksByPrerequisites(
+            String skillpilotId,
+            List<LearnerLearningPlanApi.Block> blocks) {
+        return orderLearningPlanBlocksByPrerequisites(skillpilotId, blocks, Set.of());
+    }
+
+    /**
+     * As above for an edit of a stored plan (Product Owner, 7 December 2026): it repairs as above where it can, and
+     * where it cannot, an order conflict the stored plan already had today ({@code toleratedConflicts}, see
+     * {@link #storedLearningPlanOrderConflicts}) refuses nothing; only a new conflict does. The order is checked in
+     * two readings ({@link #learningPlanOrderConflictsInBothReadings}): as submitted, and with every paused block
+     * active, so that a pause can neither hide a new conflict nor carry one in. The repair moves a goal only inside its
+     * block, in a paused block as in an active one.
      */
     @Transactional(readOnly = true)
     public List<LearnerLearningPlanApi.Block> orderLearningPlanBlocksByPrerequisites(
             String skillpilotId,
-            List<LearnerLearningPlanApi.Block> blocks) {
+            List<LearnerLearningPlanApi.Block> blocks,
+            Set<List<String>> toleratedConflicts) {
         if (blocks == null || blocks.isEmpty()) {
             return blocks == null ? List.of() : List.copyOf(blocks);
         }
+        Set<List<String>> tolerated = toleratedConflicts == null ? Set.of() : toleratedConflicts;
+        List<LearnerLearningPlanApi.Block> ordered = repairLearningPlanOrder(
+                blocks, learningPlanPrerequisitesByDependent(skillpilotId, blocks), tolerated);
+        ordered = withPausedBlocksInOrder(skillpilotId, ordered, tolerated);
+        if (!tolerated.containsAll(learningPlanOrderConflictsInBothReadings(skillpilotId, ordered))) {
+            throw new LearningPlanPrerequisiteScheduleConflictException();
+        }
+        return ordered;
+    }
+
+    /** The repair of the active blocks; a tolerated conflict is left where the order cannot be repaired otherwise. */
+    private List<LearnerLearningPlanApi.Block> repairLearningPlanOrder(
+            List<LearnerLearningPlanApi.Block> blocks,
+            Map<String, LinkedHashSet<String>> prerequisitesByDependent,
+            Set<List<String>> toleratedConflicts) {
+        try {
+            return orderLearningPlanBlocksForPrerequisites(blocks, prerequisitesByDependent);
+        } catch (LearningPlanPrerequisiteScheduleConflictException conflict) {
+            if (toleratedConflicts.isEmpty()) throw conflict;
+            Map<String, LinkedHashSet<String>> withoutTolerated = new LinkedHashMap<>();
+            prerequisitesByDependent.forEach((dependentId, prerequisiteIds) -> {
+                LinkedHashSet<String> kept = new LinkedHashSet<>(prerequisiteIds);
+                kept.removeIf(prerequisiteId -> toleratedConflicts.contains(List.of(dependentId, prerequisiteId)));
+                withoutTolerated.put(dependentId, kept);
+            });
+            return orderLearningPlanBlocksForPrerequisites(blocks, withoutTolerated);
+        }
+    }
+
+    /**
+     * The paused blocks with their goals in the order the plan needs once they are active again: the repair of the
+     * reading with every block active, of which only the order inside each paused block is taken. The active blocks
+     * keep their order, and every block keeps its goals. Unchanged where that repair finds no order; the check of
+     * both readings then decides.
+     */
+    private List<LearnerLearningPlanApi.Block> withPausedBlocksInOrder(
+            String skillpilotId,
+            List<LearnerLearningPlanApi.Block> blocks,
+            Set<List<String>> toleratedConflicts) {
+        if (blocks.stream().noneMatch(block -> block != null && !block.isActive() && block.isAtomicLearning())) {
+            return blocks;
+        }
+        List<LearnerLearningPlanApi.Block> allActive = allBlocksActive(blocks);
+        List<LearnerLearningPlanApi.Block> repaired;
+        try {
+            repaired = repairLearningPlanOrder(
+                    allActive, learningPlanPrerequisitesByDependent(skillpilotId, allActive), toleratedConflicts);
+        } catch (LearningPlanPrerequisiteScheduleConflictException noOrder) {
+            return blocks;
+        }
+        if (repaired.size() != blocks.size()) return blocks;
+        List<LearnerLearningPlanApi.Block> result = new ArrayList<>(blocks);
+        for (int i = 0; i < blocks.size(); i++) {
+            LearnerLearningPlanApi.Block block = blocks.get(i);
+            List<String> atoms = repaired.get(i).atomicGoalIds();
+            if (block == null || block.isActive() || !block.isAtomicLearning() || block.atomicGoalIds() == null
+                    || atoms == null || !new HashSet<>(atoms).equals(new HashSet<>(block.atomicGoalIds()))) continue;
+            result.set(i, new LearnerLearningPlanApi.Block(block.id(), block.kind(), block.goalId(), block.title(),
+                    block.startDate(), block.endDate(), block.date(), List.copyOf(atoms), block.goalIds(),
+                    block.active(), block.unitAssignment()));
+        }
+        return List.copyOf(result);
+    }
+
+    private static List<LearnerLearningPlanApi.Block> allBlocksActive(List<LearnerLearningPlanApi.Block> blocks) {
+        return blocks.stream().map(block -> block == null || block.isActive() ? block : block.withActive(true)).toList();
+    }
+
+    /**
+     * The order conflicts of a plan with today's prerequisites: each pair {@code [dependent, prerequisite]} of active
+     * goals of the plan whose prerequisite is due after the goal that requires it. Throws as a save does when the
+     * plan's due dates cannot be computed.
+     */
+    @Transactional(readOnly = true)
+    public Set<List<String>> learningPlanOrderConflicts(
+            String skillpilotId,
+            List<LearnerLearningPlanApi.Block> blocks) {
+        if (blocks == null || blocks.isEmpty()) return Set.of();
+        return learningPlanOrderConflicts(blocks, learningPlanPrerequisitesByDependent(skillpilotId, blocks));
+    }
+
+    /**
+     * The order conflicts of a plan in its two readings (7 December 2026): as it is, and with every paused block
+     * active. A pause changes the due dates of the other blocks, so a conflict can exist in only one of them. Throws
+     * as a save does when the due dates of the plan as it is cannot be computed; the reading with every block active
+     * adds nothing where its due dates cannot be computed, since a paused block was never checked for that.
+     */
+    @Transactional(readOnly = true, noRollbackFor = LearningPlanPrerequisiteScheduleConflictException.class)
+    public Set<List<String>> learningPlanOrderConflictsInBothReadings(
+            String skillpilotId,
+            List<LearnerLearningPlanApi.Block> blocks) {
+        if (blocks == null || blocks.isEmpty()) return Set.of();
+        Set<List<String>> conflicts = new HashSet<>(learningPlanOrderConflicts(skillpilotId, blocks));
+        if (blocks.stream().anyMatch(block -> block != null && !block.isActive() && block.isAtomicLearning())) {
+            try {
+                conflicts.addAll(learningPlanOrderConflicts(skillpilotId, allBlocksActive(blocks)));
+            } catch (LearningPlanPrerequisiteScheduleConflictException notComputable) {
+                // The paused blocks add no conflict whose due dates cannot be computed.
+            }
+        }
+        return Set.copyOf(conflicts);
+    }
+
+    /**
+     * The order conflicts the stored plan already has in today's reading, the effective reading of a plan that the
+     * plan view shows ({@link LearnerLearningPlanService#effectivePlanBlocks}), in both readings
+     * ({@link #learningPlanOrderConflictsInBothReadings}): an edit may keep them (Product Owner, 7 December 2026).
+     * Empty when the stored plan cannot be read today, so that every conflict of an edit then counts as new.
+     */
+    @Transactional(readOnly = true)
+    public Set<List<String>> storedLearningPlanOrderConflicts(
+            String skillpilotId,
+            String landscapeId,
+            List<LearnerLearningPlanApi.Block> capturedBlocks) {
+        try {
+            Learner learner = getLearner(skillpilotId);
+            return learningPlanOrderConflictsInBothReadings(skillpilotId,
+                    LearnerLearningPlanService.effectivePlanBlocks(this, learner, landscapeId, capturedBlocks));
+        } catch (ResponseStatusException exception) {
+            if (exception.getStatusCode().is5xxServerError()) throw exception;
+            return Set.of();
+        } catch (IllegalStateException | IllegalArgumentException | NullPointerException exception) {
+            return Set.of();
+        }
+    }
+
+    /**
+     * Throws as a save does when the plan's due dates cannot be computed within the bounds of the schedule check
+     * (dates, workday bound, the schedule itself); asks nothing about prerequisites.
+     */
+    void requireComputableLearningPlanSchedule(List<LearnerLearningPlanApi.Block> blocks) {
+        if (blocks == null || blocks.isEmpty()) return;
+        learningPlanOrderConflicts(blocks, Map.of());
+    }
+
+    private Set<List<String>> learningPlanOrderConflicts(
+            List<LearnerLearningPlanApi.Block> blocks,
+            Map<String, ? extends Collection<String>> submittedPrerequisitesByDependent) {
+        Map<String, LinkedHashSet<String>> prerequisitesByDependent =
+                plannedPrerequisitesByDependent(blocks, submittedPrerequisitesByDependent);
+        return learningPlanScheduleCheck(
+                blocks,
+                prerequisitesByDependent,
+                learningPlanActiveWorkdays(blocks),
+                new LearningPlanScheduleCheckBudget()).violations().stream()
+                .map(violation -> List.of(violation.dependentId(), violation.prerequisiteId()))
+                .collect(Collectors.toUnmodifiableSet());
+    }
+
+    /** Today's direct prerequisites between the active goals of the plan, a cluster read as its goals. */
+    private Map<String, LinkedHashSet<String>> learningPlanPrerequisitesByDependent(
+            String skillpilotId,
+            List<LearnerLearningPlanApi.Block> blocks) {
         Learner learner = getLearner(skillpilotId);
         String curriculumId = learner.getSelectedCurriculum();
         if (curriculumId == null || curriculumId.isBlank()) {
@@ -5941,24 +6261,21 @@ public class LearnerService {
                 .filter(block -> block.atomicGoalIds() != null)
                 .flatMap(block -> block.atomicGoalIds().stream())
                 .toList();
-        Map<String, LinkedHashSet<String>> prerequisitesByDependent =
-                planPrerequisitesByDependent(
-                        submittedAtoms,
-                        structuralGoals,
-                        effectiveRequires);
-        return orderLearningPlanBlocksForPrerequisites(blocks, prerequisitesByDependent);
+        return planPrerequisitesByDependent(
+                submittedAtoms,
+                structuralGoals,
+                effectiveRequires);
     }
 
-    /** Core fixed-block scheduler, package-visible for focused graph regressions. */
-    List<LearnerLearningPlanApi.Block> orderLearningPlanBlocksForPrerequisites(
+    /** The submitted prerequisites restricted to pairs of two different active goals of the plan. */
+    private static Map<String, LinkedHashSet<String>> plannedPrerequisitesByDependent(
             List<LearnerLearningPlanApi.Block> blocks,
             Map<String, ? extends Collection<String>> submittedPrerequisitesByDependent) {
-        List<String> submittedAtoms = blocks.stream()
+        LinkedHashSet<String> planAtoms = blocks.stream()
                 .filter(block -> block.isActive() && block.isAtomicLearning())
                 .filter(block -> block.atomicGoalIds() != null)
                 .flatMap(block -> block.atomicGoalIds().stream())
-                .toList();
-        LinkedHashSet<String> planAtoms = new LinkedHashSet<>(submittedAtoms);
+                .collect(Collectors.toCollection(LinkedHashSet::new));
         Map<String, LinkedHashSet<String>> prerequisitesByDependent = new LinkedHashMap<>();
         for (String dependentId : planAtoms) {
             LinkedHashSet<String> plannedPrerequisites = new LinkedHashSet<>();
@@ -5974,6 +6291,20 @@ public class LearnerService {
             }
             prerequisitesByDependent.put(dependentId, plannedPrerequisites);
         }
+        return prerequisitesByDependent;
+    }
+
+    /** Core fixed-block scheduler, package-visible for focused graph regressions. */
+    List<LearnerLearningPlanApi.Block> orderLearningPlanBlocksForPrerequisites(
+            List<LearnerLearningPlanApi.Block> blocks,
+            Map<String, ? extends Collection<String>> submittedPrerequisitesByDependent) {
+        List<String> submittedAtoms = blocks.stream()
+                .filter(block -> block.isActive() && block.isAtomicLearning())
+                .filter(block -> block.atomicGoalIds() != null)
+                .flatMap(block -> block.atomicGoalIds().stream())
+                .toList();
+        Map<String, LinkedHashSet<String>> prerequisitesByDependent =
+                plannedPrerequisitesByDependent(blocks, submittedPrerequisitesByDependent);
         List<String> topologicalOrder = stablePlanTopologicalOrder(
                 submittedAtoms,
                 prerequisitesByDependent);
@@ -16974,14 +17305,20 @@ public class LearnerService {
                 "LEARNING_PLAN_IMPORT"));
     }
 
-    /** The blocks of a restored plan as they apply today, with the scope they were read against. */
+    /**
+     * The blocks of a restored plan as they apply today, with the scope they were read against, and the blocks that
+     * are stored: the same, except that a plan the runtime reading changes is stored as the backup held it
+     * ({@link #readRestoredLearningPlan}). A plan of which the runtime reading leaves nothing is stored as held and
+     * reads outdated ({@code readAwayEntirely}).
+     */
     private record RestoredPlanReading(LearnerPlanningScopeResponse scope,
-            List<LearnerLearningPlanApi.Block> blocks, Map<Set<String>, Set<String>> capturedSelections) { }
+            List<LearnerLearningPlanApi.Block> blocks, Map<Set<String>, Set<String>> capturedSelections,
+            List<LearnerLearningPlanApi.Block> storedBlocks, boolean readAwayEntirely) { }
 
     /**
      * Reads a plan of the backup against today's curriculum: subject, goals, sections, exam topics
-     * and the order its blocks need for today's prerequisites. A client error here means that the
-     * plan no longer fits the curriculum.
+     * and a schedule whose due dates can be computed. A client error here means that the plan no
+     * longer fits the curriculum.
      */
     private RestoredPlanReading readRestoredLearningPlan(Learner learner, String landscapeId,
             List<LearnerLearningPlanApi.Block> portableBlocks) {
@@ -16992,12 +17329,30 @@ public class LearnerService {
         // catalog retains only as history leave it, and goals a regrouping moved to another
         // section stay in their blocks.
         // The import runs without the course rule of tasks, so only the catalog's retirements leave here.
+        java.util.function.Predicate<String> focusResolves = focus -> learningPlanFocusResolves(learner, landscapeId, focus);
         List<LearnerLearningPlanApi.Block> restorableBlocks = LearnerLearningPlanService.withoutRetiredGoals(
-                portableBlocks, catalogRetiredGoalIds(learner, landscapeId));
-        Map<Set<String>, Set<String>> capturedSelections = learningPlanCapturedSelections(restorableBlocks);
+                portableBlocks, catalogRetiredGoalIds(learner, landscapeId), focusResolves);
+        // Then as every path reads a stored plan (7 December 2026): a section of a view the learner no longer has
+        // reads as the same section of the current view, and a goal that has left the learner's learning scope is
+        // read as absent. The plan is then stored as the backup held it, as the course rule of tasks keeps it, so a
+        // goal that comes back into the scope is read again. The plan is checked as it reads today.
+        List<LearnerLearningPlanApi.Block> currentBlocks =
+                LearnerLearningPlanService.currentSectionFoci(this, learner, landscapeId, restorableBlocks);
+        Set<String> outsideScope = goalsOutsideLearningScope(learner, landscapeId);
+        if (LearnerLearningPlanService.readsAwayEntirely(currentBlocks, outsideScope, focusResolves)) {
+            // Every goal has left the learner's scope within the widest scope of the Land and stage: the plan is kept
+            // as held under the learner's curriculum and reads outdated until its goals come back, as a stored plan
+            // does. Only a plan that is well formed and whose due dates can be computed is kept so.
+            LearnerLearningPlanService.requireWellFormedBlocks(landscapeId, restorableBlocks);
+            requireComputableLearningPlanSchedule(restorableBlocks);
+            return new RestoredPlanReading(scope, List.of(), Map.of(), restorableBlocks, true);
+        }
+        List<LearnerLearningPlanApi.Block> readableBlocks = LearnerLearningPlanService.withoutRetiredGoals(
+                currentBlocks, outsideScope, focusResolves);
+        Map<Set<String>, Set<String>> capturedSelections = learningPlanCapturedSelections(readableBlocks);
         List<LearnerLearningPlanApi.Block> normalizedBlocks =
                 LearnerLearningPlanService.normalizeBlocks(
-                        restorableBlocks,
+                        readableBlocks,
                         scope,
                         Set.of(),
                         true);
@@ -17006,30 +17361,50 @@ public class LearnerService {
                 landscapeId,
                 normalizedBlocks,
                 capturedSelections);
-        normalizedBlocks = orderLearningPlanBlocksByPrerequisites(
-                learner.getSkillpilotId(),
-                normalizedBlocks);
-        return new RestoredPlanReading(scope, normalizedBlocks, capturedSelections);
+        // The order of the plan's goals is not repaired and refuses nothing here: a backup holds a plan that was
+        // saved, and its order is checked on saving only (Product Owner, 7 December 2026). Only a schedule whose due
+        // dates cannot be computed leaves the plan outdated.
+        requireComputableLearningPlanSchedule(normalizedBlocks);
+        // Stored as held only where the plan reads today exactly as the runtime reading of what the backup held,
+        // which a stored plan needs to stay valid; otherwise the plan is stored as read, as a backup with a retired
+        // goal is.
+        boolean keptAsHeld = !readableBlocks.equals(restorableBlocks) && normalizedBlocks.equals(readableBlocks);
+        return new RestoredPlanReading(scope, normalizedBlocks, capturedSelections,
+                keptAsHeld ? restorableBlocks : normalizedBlocks, false);
     }
 
     /** A plan of the backup that was read against today's curriculum, with its fingerprint. */
     private LearnerLearningPlan restoredCurrentLearningPlan(Learner learner, String landscapeId, String planLabel,
             RestoredPlanReading reading) {
-        List<LearnerLearningPlanApi.Block> orderedBlocks = reading.blocks();
+        List<LearnerLearningPlanApi.Block> readBlocks = reading.blocks();
         LearnerLearningPlan plan = new LearnerLearningPlan();
         plan.setLearner(learner);
         plan.setLandscapeId(landscapeId);
         plan.setCurriculumId(reading.scope().curriculumId());
-        plan.setScopeFingerprint(learningPlanFingerprint(
-                learner.getSkillpilotId(),
-                landscapeId,
-                orderedBlocks,
-                reading.capturedSelections()));
+        String blocksJson = portableBlocksJson(reading.storedBlocks());
+        // The fingerprint records the plan as it reads today, with the order conflicts it holds. A plan that reads
+        // nothing today records the digest of the kept blocks, as an outdated one does.
+        plan.setScopeFingerprint(reading.readAwayEntirely() ? learningPlanBlocksDigest(blocksJson)
+                : learningPlanFingerprint(
+                        learner.getSkillpilotId(),
+                        landscapeId,
+                        readBlocks,
+                        reading.capturedSelections(),
+                        learningPlanOrderConflictsInBothReadings(learner.getSkillpilotId(), readBlocks)));
         plan.setRevision(1);
         plan.setPlanLabel(planLabel);
-        plan.setBlocksJson(portableBlocksJson(orderedBlocks));
+        plan.setBlocksJson(blocksJson);
         plan.setCapturedAt(reading.scope().capturedAt());
         return plan;
+    }
+
+    private static String learningPlanBlocksDigest(String blocksJson) {
+        try {
+            return "sha256:" + java.util.HexFormat.of().formatHex(
+                    java.security.MessageDigest.getInstance("SHA-256").digest(blocksJson.getBytes(StandardCharsets.UTF_8)));
+        } catch (java.security.NoSuchAlgorithmException exception) {
+            throw new IllegalStateException("SHA-256 is unavailable", exception);
+        }
     }
 
     /**
@@ -17055,12 +17430,7 @@ public class LearnerService {
         plan.setLearner(learner);
         plan.setLandscapeId(landscapeId);
         plan.setCurriculumId(LearnerLearningPlan.RESTORED_OUTDATED_CURRICULUM_ID);
-        try {
-            plan.setScopeFingerprint("sha256:" + java.util.HexFormat.of().formatHex(
-                    java.security.MessageDigest.getInstance("SHA-256").digest(blocksJson.getBytes(StandardCharsets.UTF_8))));
-        } catch (java.security.NoSuchAlgorithmException exception) {
-            throw new IllegalStateException("SHA-256 is unavailable", exception);
-        }
+        plan.setScopeFingerprint(learningPlanBlocksDigest(blocksJson));
         plan.setRevision(1);
         plan.setPlanLabel(planLabel);
         plan.setBlocksJson(blocksJson);
