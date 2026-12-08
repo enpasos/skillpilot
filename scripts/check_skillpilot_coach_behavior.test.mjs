@@ -23,6 +23,17 @@ test("current instructions distinguish ordinary/exam success from orientation an
   assert.doesNotThrow(() => assertCurrentCoachBehavior(source));
 });
 
+test("the published 1.2.2 manual menu cannot override the AutoPilot choice in either instruction file", () => {
+  for (const [field, section] of [
+    ["skill", "## Current-turn workflow"],
+    ["policy", "## 3. Decision cycle and learning controls"],
+  ]) {
+    const oldRule = "When the backend does not activate a frontier goal, offer the published eligible goals and wait for the learner to choose, even if there is one.";
+    assert.throws(() => assertCurrentCoachBehavior(changed(field, section, section + "\n\n" + oldRule)),
+      /unconditional goal menu/u);
+  }
+});
+
 test("current package and live instructions separate implicit completion from prerequisite mastery", () => {
   assert.doesNotThrow(() => assertCurrentCompletionBehavior(completionSource));
 });

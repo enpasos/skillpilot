@@ -3,11 +3,13 @@ package com.skillpilot.backend.openai.mcp.de;
 import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 
+import com.fasterxml.jackson.core.type.TypeReference;
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import com.fasterxml.jackson.databind.node.ObjectNode;
 import com.skillpilot.backend.api.OrientationOutlook;
 import com.skillpilot.backend.api.LearnerLearningPlanApi;
+import com.skillpilot.backend.completion.CompletionProfileCatalog;
 import com.skillpilot.backend.completion.PersonalCurriculumLearningScope;
 import com.skillpilot.backend.domain.Learner;
 import com.skillpilot.backend.domain.LearningState;
@@ -29,7 +31,9 @@ import com.skillpilot.backend.openai.mcp.de.v1.OpenAiDeV1SessionStateException;
 import com.skillpilot.backend.service.LearnerService;
 import com.skillpilot.backend.service.LearnerLearningPlanService;
 import com.skillpilot.backend.service.CompositionViewService;
+import io.modelcontextprotocol.json.schema.jackson3.DefaultJsonSchemaValidator;
 import io.modelcontextprotocol.spec.McpSchema;
+import java.io.IOException;
 import java.net.CookieManager;
 import java.net.CookiePolicy;
 import java.net.URI;
@@ -169,6 +173,9 @@ class OpenAiDeCoachEndToEndIntegrationTest {
     private LearnerService learnerService;
 
     @Autowired
+    private CompletionProfileCatalog completionProfiles;
+
+    @Autowired
     private LearnerLearningPlanService learningPlanService;
 
     @Autowired
@@ -195,6 +202,9 @@ class OpenAiDeCoachEndToEndIntegrationTest {
 
     private HttpClient browser;
     private final Map<String, Long> observedSessionVersions = new HashMap<>();
+    private final Map<String, Map<String, Object>> installedOutputSchemas = new HashMap<>();
+    private final DefaultJsonSchemaValidator schemaValidator = new DefaultJsonSchemaValidator();
+    private String installedFingerprint;
 
     @DynamicPropertySource
     static void secureOpenAiDeProperties(DynamicPropertyRegistry registry) {
@@ -202,7 +212,14 @@ class OpenAiDeCoachEndToEndIntegrationTest {
     }
 
     @BeforeEach
-    void setUp() {
+    void setUp() throws IOException {
+        JsonNode installedContract = objectMapper.readTree(Path.of(
+                "../contracts/drafts/openai/skillpilot-coach/1.2.2-SNAPSHOT/contract/contract.json").toFile());
+        installedFingerprint = installedContract.required("contractSha256").asText();
+        for (JsonNode tool : installedContract.required("tools")) {
+            installedOutputSchemas.put(tool.required("name").asText(),
+                    objectMapper.convertValue(tool.required("outputSchema"), new TypeReference<>() {}));
+        }
         observedSessionVersions.clear();
         String nativeId = com.skillpilot.backend.openai.de.OpenAiDeProperties.OAuth.NativeCimd.CLIENT_ID;
         String nativeRedirect = com.skillpilot.backend.openai.de.OpenAiDeProperties.OAuth.NativeCimd.REDIRECT_URI;
@@ -567,7 +584,7 @@ class OpenAiDeCoachEndToEndIntegrationTest {
                 {"jsonrpc":"2.0","id":1,"method":"tools/list","params":{}}
                 """);
         assertMcpPayloadDoesNotExposeIdentity(tools, applicationSubject);
-        assertSubmissionToolContract(accessToken, tools);
+        assertCandidateToolContract(accessToken, tools);
         assertThat(toolNames(tools))
                 .hasSize(16)
                 .contains(
@@ -623,12 +640,7 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         assertThat(bootstrapTool.path("title").asText())
                 .isEqualTo("Start or continue the SkillPilot learning coach");
         assertThat(bootstrapTool.path("description").asText())
-                .contains("Required to start or refresh a SkillPilot coaching turn")
-                .contains("unless this turn already has a successful state-changing result")
-                .contains("one-hour remaining-lifetime guard")
-                .contains("Do not call it redundantly after such a fresh mutation successor")
-                .contains("generic advice", "self-created curriculum", "invented goals")
-                .contains("general subject questions unrelated to SkillPilot");
+                .contains("learning context", "learningSessionId", "one hour");
         JsonNode bootstrapInputSchema = bootstrapTool.path("inputSchema");
         assertThat(bootstrapInputSchema
                         .path("properties")
@@ -656,9 +668,7 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         assertThat(memoryPracticeTool.path("_meta").path("openai/outputTemplate").asText())
                 .isEqualTo(OpenAiDeV1ContractMetadata.MEMORY_CARD_PRACTICE_RESOURCE_URI);
         assertThat(memoryPracticeTool.path("description").asText())
-                .contains("immediate next action")
-                .contains("Do not infer that the component is unavailable")
-                .contains("do not substitute a Cockpit link before attempting this call");
+                .contains("practiceScopeId", "private to the component", "no rating or mastery");
 
         HttpResponse<String> resources = postMcp(accessToken, """
                 {"jsonrpc":"2.0","id":"resources-1","method":"resources/list","params":{}}
@@ -1651,6 +1661,22 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         assertThat(started.path("context").path("nextAllowedTools").valueStream().map(JsonNode::asText).toList())
                 .contains(chooseTool).doesNotContain(OpenAiDeV1McpContractAdapter.SET_ACTIVE_GOAL);
 
+        // A deployment changes the receipt fingerprint while the exam still belongs to the old session.
+        String workflow = learnerRepository.findById(PERMANENT_SKILLPILOT_ID).orElseThrow().getCompletionWorkflow();
+        String binding = objectMapper.readTree(workflow).at("/directAssessment/sessionBinding").asText();
+        var owner = learningSessionRepository.findById(binding).orElseThrow();
+        String confirmedStamp = owner.getCompletionContract();
+        owner.setCompletionContract("confirmed:" + git122CompletionDigest());
+        learningSessionRepository.saveAndFlush(owner);
+        JsonNode interrupted = successfulTool(accessToken, 227, contextTool, "{}", sessionId);
+        assertThat(interrupted.path("requiredAction").asText()).isEqualTo("completionUnavailable");
+        assertThat(interrupted.path("completionContract").has("receiptCapability")).isFalse();
+        assertThat(interrupted.has("activeGoal")).isFalse();
+        assertThat(interrupted.path("instruction").asText())
+                .contains("an diese Sitzung gebunden", "Prüfung beenden und pausieren", "ursprüngliche Lernsitzung abläuft");
+        assertThat(interrupted.path("stateVersion")).isEqualTo(started.path("stateVersion"));
+        assertToolError(callTool(accessToken, 228, confirmTool, receiptArguments, sessionId), "STATE_CONFLICT");
+
         HttpResponse<String> launch = postJson(
                 "/api/ui/learners/" + encode(PERMANENT_SKILLPILOT_ID) + "/openai/v1/launch",
                 """
@@ -1673,6 +1699,13 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         String pause = objectMapper.createObjectNode().put("choice", "Prüfung beenden und pausieren").toString();
         assertToolError(callTool(accessToken, 221, chooseTool, pause, otherSessionId), "INVALID_INPUT");
 
+        assertThat(foreignContext.path("levelCompletion").path("notice").asText()).contains("anderen Coach-Sitzung");
+        assertThat(learnerRepository.findById(PERMANENT_SKILLPILOT_ID).orElseThrow().getCompletionWorkflow())
+                .isEqualTo(workflow);
+        assertThat(learnerService.getMastery(PERMANENT_SKILLPILOT_ID)).isEqualTo(mastery);
+        // Restore the fixture to exercise the supported owner's neutral exit and grading below.
+        owner.setCompletionContract(confirmedStamp);
+        learningSessionRepository.saveAndFlush(owner);
         JsonNode paused = successfulTool(accessToken, 222, chooseTool, pause, sessionId).path("context");
         assertThat(paused.path("activeGoal").isMissingNode()).isTrue();
         assertThat(paused.path("levelCompletion").path("paused").asBoolean()).isTrue();
@@ -1814,6 +1847,40 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         assertThat(after.path("curriculum")).isEqualTo(before.path("curriculum"));
         assertThat(persistedScopeGoalIds()).containsExactly(E_PHASE_SCOPE_ID);
         assertThat(learnerService.getMastery(PERMANENT_SKILLPILOT_ID)).isEqualTo(mastery);
+    }
+
+    @Test
+    void runningSessionWithTheGit122ReceiptKeepsItsExpiryAndOrdinaryGoalSelection() throws Exception {
+        String token = authorizeReviewClient(false, CLIENT_ID, CALLBACK).path("access_token").asText();
+        String session = startReviewSession("contract-cutover");
+        learnerService.setPreferences(PERMANENT_SKILLPILOT_ID, null, true, null);
+        var stored = learningSessionRepository.findAll().getFirst();
+        Instant expires = stored.getExpiresAt();
+        String historicalDigest = git122CompletionDigest();
+        assertThat(stored.getCompletionContract()).isNotEqualTo("pending:" + historicalDigest);
+        for (String prefix : List.of("pending:", "confirmed:")) {
+            stored.setCompletionContract(prefix + historicalDigest);
+            learningSessionRepository.saveAndFlush(stored);
+            JsonNode context = successfulTool(token, 430, OpenAiDeV1McpContractAdapter.GET_CONTEXT, "{}", session);
+            assertThat(context.has("completionContract")).isFalse();
+            assertThat(context.required("instruction").asText()).contains("AutoPilot hat goalId=");
+            assertThat(context.has("activeGoal")).isFalse();
+            assertThat(context.path("nextAllowedTools").valueStream().map(JsonNode::asText))
+                    .doesNotContain(OpenAiDeV1McpContractAdapter.CHOOSE_COMPLETION_ROUTE);
+        }
+        JsonNode options = successfulTool(token, 431, OpenAiDeV1McpContractAdapter.GET_NAVIGATION,
+                "{\"target\":\"goal\"}", session);
+        String goalId = options.required("options").get(0).required("id").asText();
+        JsonNode successor = successfulTool(token, 432, OpenAiDeV1McpContractAdapter.SET_ACTIVE_GOAL,
+                objectMapper.createObjectNode().put("goalId", goalId).toString(), session);
+        assertThat(successor.at("/activeGoal/goalId").asText()).isEqualTo(goalId);
+        assertThat(learningSessionRepository.findById(stored.getTokenHash()).orElseThrow().getExpiresAt())
+                .isEqualTo(expires);
+    }
+
+    private String git122CompletionDigest() throws Exception {
+        return HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(
+                (installedFingerprint + "\0" + completionProfiles.generation()).getBytes(StandardCharsets.UTF_8)));
     }
 
     private String startReviewSession(String caseId) throws Exception {
@@ -2093,9 +2160,14 @@ class OpenAiDeCoachEndToEndIntegrationTest {
                         id,
                         toolName,
                         objectMapper.writeValueAsString(objectArguments)));
-        JsonNode structuredContent = objectMapper.readTree(response.body())
-                .path("result")
-                .path("structuredContent");
+        JsonNode toolResult = objectMapper.readTree(response.body()).path("result");
+        JsonNode structuredContent = toolResult.path("structuredContent");
+        if (toolResult.isObject() && !toolResult.path("isError").asBoolean()) {
+            var validation = schemaValidator.validate(installedOutputSchemas.get(toolName),
+                    objectMapper.convertValue(toolResult.required("structuredContent"), Object.class));
+            assertThat(validation.valid()).as("Git plugin 1.2.2 schema for %s: %s", toolName,
+                    validation.errorMessage()).isTrue();
+        }
         if (structuredContent.path("stateVersion").canConvertToLong()) {
             observedSessionVersions.put(
                     learningSessionId,
@@ -2232,14 +2304,18 @@ class OpenAiDeCoachEndToEndIntegrationTest {
                 """.formatted(CURRICULUM_ID, MATHEMATICS_CURRICULUM_ID, CURRICULUM_ID);
     }
 
-    private void assertSubmissionToolContract(String accessToken, HttpResponse<String> response) throws Exception {
+    private void assertCandidateToolContract(String accessToken, HttpResponse<String> response) throws Exception {
         Path root = Path.of("..");
-        JsonNode submission = objectMapper.readTree(root.resolve(
-                "ai/openai plugin/skillpilot-coach/submission/generated/submission-package.json").toFile());
-        JsonNode bindings = submission.required("sourceBindings");
-        JsonNode contract = objectMapper.readTree(root.resolve(bindings.required("contractPath").textValue()).toFile());
+        Path contractPath = Path.of("contracts/drafts/openai/skillpilot-coach",
+                OpenAiDeV1ContractMetadata.PLUGIN_VERSION + "-SNAPSHOT", "contract/contract.json");
+        JsonNode contract = objectMapper.readTree(root.resolve(contractPath).toFile());
         String archive = System.getenv("SKILLPILOT_OPENAI_TEST_ZIP");
         if (archive != null) {
+            JsonNode submission = objectMapper.readTree(root.resolve(
+                    "ai/openai plugin/skillpilot-coach/submission/generated/submission-package.json").toFile());
+            assertThat(Path.of(submission.required("sourceBindings").required("contractPath").textValue()))
+                    .as("contract bound to the submission ZIP").isEqualTo(contractPath);
+            assertThat(submission.required("pluginIdentity")).isEqualTo(contract.required("pluginIdentity"));
             byte[] bytes = Files.readAllBytes(Path.of(archive));
             assertThat(HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(bytes)))
                     .as("submission ZIP used for the learner journey").isEqualTo(submission.required("archiveSha256").textValue());
@@ -2252,7 +2328,7 @@ class OpenAiDeCoachEndToEndIntegrationTest {
                 """);
         assertThat(initialize.statusCode()).isEqualTo(200);
         JsonNode discovered = objectMapper.readTree(initialize.body()).required("result");
-        assertThat(discovered.required("serverInfo").required("name")).isEqualTo(submission.required("pluginIdentity"));
+        assertThat(discovered.required("serverInfo").required("name")).isEqualTo(contract.required("pluginIdentity"));
         assertThat(discovered.required("instructions").textValue().stripTrailing())
                 .isEqualTo(contract.required("serverInstructions").textValue().stripTrailing());
 

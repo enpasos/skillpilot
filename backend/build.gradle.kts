@@ -160,6 +160,9 @@ tasks.test {
     inputs.file(openAiCandidateContract).withPropertyName("openAiCoachV1CandidateContract")
         .withPathSensitivity(PathSensitivity.RELATIVE)
     inputs.file(layout.projectDirectory.file(
+        "../contracts/drafts/openai/skillpilot-coach/1.2.2-SNAPSHOT/contract/contract.json"
+    )).withPropertyName("openAiInstalledGit122Contract").withPathSensitivity(PathSensitivity.RELATIVE)
+    inputs.file(layout.projectDirectory.file(
         "../ai/openai plugin/skillpilot-coach/submission/generated/submission-package.json"
     )).withPropertyName("openAiSubmissionPackage").withPathSensitivity(PathSensitivity.RELATIVE)
     providers.environmentVariable("SKILLPILOT_OPENAI_TEST_ZIP").orNull?.let { archive ->

@@ -277,7 +277,7 @@ class OpenAiDeV11DailyPlanContractTest {
         McpSchema.Tool subject = spec(enabled,
                 OpenAiDeV1McpContractAdapter.SWITCH_LEARNING_PLAN_SUBJECT).tool();
         assertThat(subject.annotations().readOnlyHint()).isFalse();
-        assertThat(subject.annotations().destructiveHint()).isFalse();
+        assertThat(subject.annotations().destructiveHint()).isTrue();
         assertThat(subject.annotations().idempotentHint()).isTrue();
         assertThat(subject.inputSchema().get("required")).isEqualTo(List.of(
                 "subject",
@@ -289,7 +289,7 @@ class OpenAiDeV11DailyPlanContractTest {
                 enabled,
                 OpenAiDeV1McpContractAdapter.RESUME_LEARNING_PLAN).tool();
         assertThat(resume.annotations().readOnlyHint()).isFalse();
-        assertThat(resume.annotations().destructiveHint()).isFalse();
+        assertThat(resume.annotations().destructiveHint()).isTrue();
         assertThat(resume.annotations().idempotentHint()).isTrue();
         assertThat(resume.inputSchema().get("required"))
                 .isEqualTo(List.of(
@@ -535,8 +535,6 @@ class OpenAiDeV11DailyPlanContractTest {
                 .contains("only a short acknowledgement", "Neither permits an unsolicited visualization",
                         "Resolve an explicit subject request before rendering the old active goal",
                         "These intent checks override automatic goal/renderer/mode steps");
-        assertThat(spec(adapter, OpenAiDeV1McpContractAdapter.RENDER_GOAL_VISUALIZATION).tool().description())
-                .startsWith("Do not render for status-only questions or pauses.");
         when(coachTools.getLearnerState(LEARNER_ID)).thenReturn(activeGoalState());
         when(coachTools.getLearningPlanTodayStatus(LEARNER_ID, "de-DE")).thenReturn(switchableStatus());
         var result = call(adapter, OpenAiDeV1McpContractAdapter.GET_CONTEXT, readArguments());

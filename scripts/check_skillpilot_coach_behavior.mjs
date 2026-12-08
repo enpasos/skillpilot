@@ -81,6 +81,18 @@ export function assertCurrentCoachBehavior({ skill, policy }) {
   const orientation = section(policy, "4. Motivation and orientation");
   const memory = section(policy, "6. Memory practice and verified recall");
 
+  for (const source of [workflow, section(policy, "3. Decision cycle and learning controls")]) {
+    assert.doesNotMatch(source,
+      /When the backend does not activate a frontier goal, offer the published eligible goals and wait/iu,
+      "The old unconditional goal menu would override an AutoPilot choice on a read.");
+    requireRules(source, [
+      [/AutoPilot's chosen [^.]+[\s\S]+pending completion receipt and reload[\s\S]+card step[\s\S]+declines the check[\s\S]+`set_skillpilot_active_goal`/iu,
+        "AutoPilot activation must follow the pending receipt and card step, including a declined check."],
+      [/without listing goals or asking for confirmation[\s\S]+(?:another offered goal|eligible alternative takes precedence)/iu,
+        "An AutoPilot start must preserve an explicitly requested alternative."],
+    ]);
+  }
+
   requireRules(preparation, [[/Exams are fully specified[\s\S]+need no separate skill or reference-file lookup/u,
     "Exam startup must not depend on loading another instruction file."]]);
   requireRules(workflow, [

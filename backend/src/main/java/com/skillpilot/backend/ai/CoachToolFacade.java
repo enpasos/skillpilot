@@ -241,6 +241,11 @@ public class CoachToolFacade {
         return learnerService.supportsCompletionWorkflow();
     }
 
+    public boolean hasLiveDirectAssessmentInCallingSession(String skillpilotId) {
+        learnerService.assertActiveLearnerRouteAccess(skillpilotId);
+        return learnerService.hasLiveDirectAssessmentInCallingSession(skillpilotId);
+    }
+
     /** Provider adapters resolve an exact published choice before calling this boundary. */
     public UnifiedLearnerStateResponse chooseLevelCompletion(String skillpilotId,
             com.skillpilot.backend.api.LevelCompletionActionRequest request) {
