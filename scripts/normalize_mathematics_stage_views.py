@@ -513,10 +513,17 @@ class Normalizer:
                         self.placements[atom] = place
         for stage, nodes in stage_nodes.items():
             visit(nodes, stage)
+        # An examination task of the closing examination unit is moved behind
+        # every instructional phase (restore_selected_examination_unit). Its
+        # provisional phase place is no learning place, so it pulls none of the
+        # goals it requires into an earlier phase.
+        examination = self.examination_atoms(view['scope'])
         changed = True
         while changed:
             changed = False
             for dependent in sorted(self.placements):
+                if dependent in examination:
+                    continue
                 place = self.placements[dependent]
                 for required in sorted(self.prerequisite_closure(dependent)):
                     previous = self.placements.get(required)
@@ -896,13 +903,16 @@ class Normalizer:
             self.prerequisite_cache = {}
             self.acquisition_repairs = []
         self.declare_orders(view, report_conflicts=False)
+        # A task of the closing examination unit is no consumer topic: it is
+        # moved behind every instructional phase later.
+        examination = self.examination_atoms(view['scope'])
         def atoms(node):
             if node['kind'] == 'structure':
                 return set().union(*(atoms(child) for child in node['children'])) if node['children'] else set()
             if node.get('projectionRole') == 'prerequisiteOnly':
                 return {node['goalId']} & self.order_learning if node.get('acquisitionPlacement') else set()
             values = self.atoms(node['goalId']) if node['kind'] == 'canonicalSubtree' else {node['goalId']}
-            return values & self.order_targets
+            return (values & self.order_targets) - examination
         def visit(parent, trail):
             if parent['kind'] != 'structure':
                 return
@@ -1707,6 +1717,11 @@ class Normalizer:
                     for atom in atoms & authored_targets & set(paths):
                         seed_places.setdefault(atom, (stage, unit))
         visit(view['rootNodes'])
+        # An examination task of the closing examination unit is moved behind
+        # every instructional phase later (restore_selected_examination_unit);
+        # its demand is that unit, not the phase it provisionally sits in.
+        for atom in self.examination_atoms(view['scope']) & set(seed_places):
+            seed_places[atom] = ('SekII', 'Abitur')
         # A prerequisite may serve several consumers. Its place must precede
         # the earliest actual consumer, not whichever seed UUID BFS saw first.
         # Propagate this bound through intermediate prerequisites as well.
@@ -1867,15 +1882,20 @@ class Normalizer:
         if any(after.get(g) != role for g, role in roles.items()) or any(role != 'prerequisiteOnly' for g, role in after.items() if g not in roles):
             raise ValueError(f'Acquisition placement changed source roles: {view["viewId"]}')
 
+    def examination_atoms(self, scope):
+        """Atoms of the closing examination unit in the scopes that keep one."""
+        state = scope.get('jurisdiction', 'DE-DE')
+        if not (state in {'DE-BB', 'DE-BE', 'DE-HB', 'DE-HH'} and scope.get('stage') != 'SekI'
+                or state == 'DE-DE' and scope.get('stage') == 'SekII'):
+            return set()
+        return self.atoms('9ad83149-3cb7-5b87-a617-3eae3715a50c') | self.atoms(
+            '464a6024-a2f8-53b4-84e0-d7b9df22a0b1')
+
     def restore_selected_examination_unit(self, view):
         """Keep existing examination offers separate from instructional phases."""
-        scope = view['scope']
-        state = scope.get('jurisdiction', 'DE-DE')
-        if not (state in {'DE-BB', 'DE-BE', 'DE-HB', 'DE-HH'} and scope['stage'] != 'SekI'
-                or state == 'DE-DE' and scope['stage'] == 'SekII'):
+        examination_atoms = self.examination_atoms(view['scope'])
+        if not examination_atoms:
             return
-        examination_atoms = self.atoms('9ad83149-3cb7-5b87-a617-3eae3715a50c') | self.atoms(
-            '464a6024-a2f8-53b4-84e0-d7b9df22a0b1')
         before = self.atomic_roles(view['rootNodes'])
         selected = examination_atoms & {g for g, role in before.items() if role == 'target'}
         if not selected:
@@ -2900,8 +2920,12 @@ class Normalizer:
         self.repair_reviewed_intermediate_refs(view)
         self.repair_reviewed_stage_topic_refs(view)
         self.clean_redundant_wrappers(view)
+        # Tasks of the closing examination unit follow every instructional
+        # phase (restore_selected_examination_unit); what they require does
+        # not order the instructional topics.
+        examination = self.examination_atoms(view['scope'])
         for node in view['rootNodes']:
-            self.sort_topics(node, {g for g, role in before_roles.items() if role == 'target'})
+            self.sort_topics(node, {g for g, role in before_roles.items() if role == 'target'} - examination)
         self.group_reviewed_topic_hierarchy(view)
         self.restore_selected_examination_unit(view)
         self.declare_orders(view)

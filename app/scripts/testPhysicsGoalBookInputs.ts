@@ -2861,17 +2861,25 @@ for (const goalId of [spectrumTransferGoalId, ...spectrumTransferMathPreparation
 }
 assert.deepEqual((spectrumTransferAssessment.examData as { coveredGoalIds: string[] }).coveredGoalIds,
   [spectrumTransferGoalId], 'necessary Mathematics preparation must not become assessment coverage')
-const mathFixtureGoal = rawMathLandscape.goals.find(({ id }) => id === '000b2764-c5d9-5521-b39e-fc15a4aa72e2')
+// The canary is a task whose frozen V9 review binds a reviewed value that differs from the current raw goal only
+// in `requires`. Until 7 December 2026 it was the Hessian Abitur task LK C1 (`000b2764`); since its prerequisites
+// name what it examines, that task left the frozen proof, and the grade 5 task 1 serves instead.
+const mathFixtureGoal = rawMathLandscape.goals.find(({ id }) => id === '311ab2f2-3364-5166-ac22-3ef01419fee4')
 assert(mathFixtureGoal, 'known mathematics source-fingerprint fixture is missing')
 const mathFixtureKey = `${String(rawMathLandscape.landscapeId)}:${String(mathFixtureGoal.id)}`
 const reviewedMathFixtureGoal = reviewBindingGoal(prerequisiteReductionContext, mathFixtureKey, mathFixtureGoal)
 assert.equal(
   sourceFingerprint(reviewedMathFixtureGoal, fingerprintContract),
-  'sha256:3f3ae251b2b2d66a0dc22eb0ec76584c9c3b5902a0ea9376aae5f3accc5a1d0a',
+  'sha256:a5e9fa3583f999bb23e3858d36a0e6f35e8caf106e672deec4bb9031889e5afc',
   'semantic-kind source-fingerprint implementation drifted from the reviewed mathematics fixture',
 )
-assert.deepEqual(reviewedMathFixtureGoal.requires, [])
-assert.deepEqual(mathFixtureGoal.requires, ['71cec9fb-3751-4d61-8b34-c5adbbf6e5f2'])
+assert.deepEqual(reviewedMathFixtureGoal.requires, [
+  '1a25ef44-f310-4c23-9ba8-44baec60d3b0', '191c67db-44a8-4f63-994a-d85e8e301194', 'fe07241a-b779-5f35-a82d-7aa51ae74f42',
+  '9ef6c4fa-b97a-5d7a-86c1-96690f02d916', 'd825f7ce-e19b-594a-8181-eff199c21d93',
+])
+assert.deepEqual(mathFixtureGoal.requires, [
+  '1a25ef44-f310-4c23-9ba8-44baec60d3b0', '191c67db-44a8-4f63-994a-d85e8e301194', 'fe07241a-b779-5f35-a82d-7aa51ae74f42',
+])
 assert.deepEqual({ ...reviewedMathFixtureGoal, requires: mathFixtureGoal.requires }, mathFixtureGoal,
   'the reviewed Math canary differs only by the certified raw prerequisite materialization')
 assert.notEqual(

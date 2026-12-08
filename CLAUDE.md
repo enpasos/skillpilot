@@ -624,8 +624,12 @@ version 3 (`catalogs`, `staysExaminingNothing`). The backend half is built:
 card scope, coach; a cluster's containment is read in that tree, so a cluster
 left without a goal selects nothing new, is never offered and a stored focus
 on it reads as the nearest shown cluster above), and app and backend count the same in every
-subject (934 units, of 1,059 tasks 32 stay, 197 close the unit above, 802
-move, 28 examine nothing). Fixture:
+subject (934 units, of 1,059 tasks 32 stay, 200 close the unit above, 809
+move, 18 examine nothing; since 7 December 2026 10 of the 27 Hessian
+Mathematics Abitur tasks require the goals they examine completely, the other
+seventeen keep only the opening: nine examine no goal completely, and eight
+would otherwise land before content they need in a view that holds them).
+Fixture:
 `contracts/composition-view/v1.4/examples/catalog-units`,
 asserted by both. See the decision at the top of `AGENTS.md`.
 
