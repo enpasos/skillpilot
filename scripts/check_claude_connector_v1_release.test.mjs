@@ -146,20 +146,70 @@ test("Claude distribution validators reject append-only contradictory claims", (
   }
 });
 
-test("Claude v1 dossier is a structurally valid pre-submission candidate", () => {
+test("Claude v1 dossier is structurally valid and SUBMITTED", () => {
   const result = verifyClaudeConnectorV1Release({ repositoryRoot });
 
   assert.deepEqual(result.errors, []);
-  assert.ok(
-    ["PRE_SUBMISSION", "READY_FOR_SUBMISSION", "SUBMITTED", "PUBLISHED"].includes(
-      result.lifecycleState,
-    ),
-  );
+  // The Product Owner submitted the connector listing in Anthropic's developer portal on
+  // 8 December 2026 and approved the submission records the same morning.
+  assert.equal(result.lifecycleState, "SUBMITTED");
   assert.equal(result.toolCount, 14);
   assert.equal(result.requiredGateCount, 16);
-  assert.equal(result.blockers.length, result.requiredPendingCount);
+  assert.equal(result.requiredPendingCount, 0);
+  assert.deepEqual(result.blockers, []);
 
   const gates = readJson("ai/claude/connector-v1/release-gates.json");
+  assert.equal(gates.submissionReady, true);
+  const lifecycle = readJson("ai/claude/connector-v1/release/lifecycle.json");
+  assert.equal(lifecycle.majorLines[0].status, "submitted");
+  assert.deepEqual(lifecycle.externalStateEvidence, {
+    submissionEvidenceId: "anthropic-connector-submission-2026-12-08",
+    publicationEvidenceId: null,
+  });
+  // The candidate is the commit production ran at the submission. The three records of the
+  // portal rest on what he showed and stated in the session; no receipt of Anthropic exists.
+  const manifest = readJson("ai/claude/connector-v1/evidence/manifest.json");
+  const record = (id) => manifest.entries.find((entry) => entry.id === id);
+  for (const id of [
+    "portal-listing-icon-2026-12-08",
+    "portal-compliance-acknowledgements-2026-12-08",
+    "anthropic-connector-submission-2026-12-08",
+  ]) {
+    const entry = record(id);
+    assert.ok(entry, id);
+    assert.equal(entry.status, "approved", id);
+    assert.equal(entry.approvedBy, "product-owner", id);
+    assert.equal(entry.approvedAt, "2026-12-08", id);
+    assert.equal(entry.candidateRevision, "4ea5e2ce2b6ddec72fca1ff36c91c970a18da81f", id);
+    assert.match(
+      entry.externalEvidenceId,
+      /^local-report:tmp\/claude-1\.2\.2\/connector-evidence\/portal-submissions-2026-12-08\.log, section/u,
+      id,
+    );
+    assert.ok(entry.externalEvidenceId.length <= 500, id);
+  }
+  assert.deepEqual(record("anthropic-connector-submission-2026-12-08").lifecycleStates, ["SUBMITTED"]);
+  // The listing icon is the outlined paper plane, a drawing of Feather that lucide-react
+  // carries: not own work. The statement of rights of 5 December covers the earlier filled
+  // asset only, whose record stays as history and passes no gate.
+  const iconGate = gates.gates.find(({ id }) => id === "icon-rights-and-portal-asset");
+  assert.equal(iconGate.status, "pass");
+  assert.deepEqual(iconGate.evidence, ["portal-listing-icon-2026-12-08"]);
+  assert.match(record("portal-listing-icon-2026-12-08").note, /not the company's own work/u);
+  assert.equal(record("candidate-icon-provenance").status, "recorded");
+  assert.equal(
+    createHash("sha256")
+      .update(readFileSync(resolve(repositoryRoot, "ai/claude/connector-v1/assets/listing-icon-512.png")))
+      .digest("hex"),
+    "726583b7be97b9d9793cf2e35b4fbd6054dba8fcc20dd22597cd45e726b1d478",
+  );
+  const listingIcon = readFileSync(
+    resolve(repositoryRoot, "ai/claude/connector-v1/assets/LISTING-ICON.md"),
+    "utf8",
+  );
+  assert.match(listingIcon, /Copyright \(c\) 2013-2023 Cole Bemis/u);
+  assert.match(listingIcon, /ISC License/u);
+  assert.match(listingIcon, /726583b7be97b9d9793cf2e35b4fbd6054dba8fcc20dd22597cd45e726b1d478/u);
   for (const retired of [
     "openai-review-freeze",
     "openai-production-differential",
@@ -177,10 +227,10 @@ test("Claude v1 dossier is a structurally valid pre-submission candidate", () =>
   // The run of 28 November was made at the earlier endpoint, and the cutover touched what
   // it proves; the gate passed again with the run of 4 December 2026 at the one endpoint.
   // Pull request #421 changed the tool descriptions the coach reads, so the Product Owner had
-  // the web test run anew on that build (7 December 2026). The run is recorded; the gate is
-  // open until he approves the record.
+  // the web test run anew on that build (7 December 2026). He approved the record on
+  // 8 December 2026, and the gate passes again.
   const web = gates.gates.find(({ id }) => id === "automated-coach-web-ui-e2e");
-  assert.equal(web.status, "pending");
+  assert.equal(web.status, "pass");
   assert.deepEqual(web.evidence, ["plugin:automated-coach-web-ui-e2e-final-candidate"]);
   assert.equal(
     gates.gates.some(({ id }) => (

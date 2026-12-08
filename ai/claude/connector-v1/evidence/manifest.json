@@ -32,7 +32,7 @@
       "sha256": "25b0077b8debc35b8190cc59713b28251a9d71e1cb4f63abaa40779522e55fe0",
       "approvedBy": null,
       "approvedAt": null,
-      "note": "PROVENANCE.md holds the technical provenance of 2026-08-21 and the Product Owner's statement of rights of 5 December 2026: the yellow paper-plane icon is the own work of his company, and its rights lie with enpasos. The statement covers the asset with SHA-256 3d46b8a80ef081878bb28bce7915b4d1308a45e75f8771dedcf23aeb2f277052 (icon-512.png, byte-identical in the production commit fd588ad428f0 and in the plugin's .claude-plugin/icon.png). The record is recorded, not approved. The check that the icon renders correctly in Anthropic's portal remains open, and the gate icon-rights-and-portal-asset stays pending until it is done and the Product Owner approves the record."
+      "note": "PROVENANCE.md holds the technical provenance of 2026-08-21 and the Product Owner's statement of rights of 5 December 2026: the yellow paper-plane icon is the own work of his company, and its rights lie with enpasos. The statement covers the filled asset with SHA-256 3d46b8a80ef081878bb28bce7915b4d1308a45e75f8771dedcf23aeb2f277052 (icon-512.png, also the .claude-plugin/icon.png of plugin 1.2.2) and nothing else. The record is recorded, not approved, and is kept as history: since 8 December 2026 no listing shows this asset. The connector form got no icon and shows the one the server serves; the plugin listing imported this file and the Product Owner replaced it in the portal the same morning. The gate icon-rights-and-portal-asset rests on portal-listing-icon-2026-12-08. PROVENANCE.md is the state of 5 December and is not rewritten, because this record binds its bytes."
     },
     {
       "id": "mcp-app-carousel-final-candidate",
@@ -52,7 +52,7 @@
     },
     {
       "id": "ci-green-production-4ea5e2ce2b6d",
-      "status": "recorded",
+      "status": "approved",
       "observedAt": "2026-12-07",
       "scope": "Complete CI of the commit production runs: production build named by https://skillpilot.com/version.json and the CI run of that commit with every job's conclusion",
       "gateIds": [
@@ -62,13 +62,13 @@
       "candidateRevision": "4ea5e2ce2b6ddec72fca1ff36c91c970a18da81f",
       "externalEvidenceId": "local-report:tmp/claude-1.2.2/connector-evidence/ci-green-for-submitted-commit-4ea5e2ce2b6d.log (kept outside the repository; 2026-12-07 23:35 UTC: https://skillpilot.com/version.json names commit 4ea5e2ce2b6d, buildTime 2026-12-07T22:15:04.200Z, dirty true; CI run 47929736243 (workflow CI, push to main, attempt 1) on that commit completed with conclusion success, 41 of 46 jobs success and 5 skipped, none failed or cancelled)",
       "sha256": "4e0c26b0eba8de03bdde5dcbcd5cf28ec565e9a8c2f0f39adc844af421ba364d",
-      "approvedBy": null,
-      "approvedAt": null,
+      "approvedBy": "product-owner",
+      "approvedAt": "2026-12-08",
       "note": "Run https://github.com/enpasos/skillpilot/actions/runs/47929736243 is the complete CI of a push to main. The five skipped jobs are two optional completion performance measurements, the live read-only synthetic of the Claude support suite, and two entries whose same-named job ran successfully under the other assessment workflow. Production was built from the commit at 22:15 UTC, before this run ended green at 23:30 UTC; the checks of pull request #421 on its final head were still running at the merge and ended green at 23:27 UTC. version.json reports dirty: true, as for the builds of 6 and 7 December 2026; the Product Owner's reading of the server checkout was made for the build of 6 December and not repeated. The green CI proves the commit, not the regenerated static assets. This record replaces the one of 7 December 2026 for 87a634291b8e; a new production commit needs a new record."
     },
     {
       "id": "public-docs-online-4ea5e2ce2b6d",
-      "status": "recorded",
+      "status": "approved",
       "observedAt": "2026-12-07",
       "scope": "Public user guide of the connector (documentationUrl of the listing, with its German edition) and the connector privacy page (privacyPolicyUrl of the listing and of the plugin manifest) answer HTTPS 200",
       "gateIds": [
@@ -78,13 +78,13 @@
       "candidateRevision": "4ea5e2ce2b6ddec72fca1ff36c91c970a18da81f",
       "externalEvidenceId": "local-report:tmp/claude-1.2.2/connector-evidence/public-docs-online-4ea5e2ce2b6d.log (kept outside the repository; 2026-12-07 23:35 UTC, production 4ea5e2ce2b6d: the user guide https://enpasos.github.io/skillpilot/deploy/claude-connector-v1-user-guide/ and its German edition answer HTTPS 200 with the text of that commit, https://mcp-claude.skillpilot.com/privacy answers HTTPS 200, byte-identical to its source at that commit, no redirect, certificates verified)",
       "sha256": "7be9060668d1299a023d2aad4deaeaa5cffc0a6220c99716a631d566981d3822",
-      "approvedBy": null,
-      "approvedAt": null,
+      "approvedBy": "product-owner",
+      "approvedAt": "2026-12-08",
       "note": "Unauthenticated GET requests only. The log names each URL, status code, time, content type, size and the SHA-256 of the body served; the user guide is served by GitHub Pages, the privacy page by production. The served privacy page (13,110 bytes, \"Stand: 5. Dezember 2026\", SHA-256 2c5ffc4fe04a…) equals backend/src/main/resources/claude-connector-v1/privacy.html at the production commit; it is the page the Product Owner approved on 7 December 2026. The Deploy Docs run 47929736071 of the production commit completed with success, and both served editions of the guide hold the sentence that the connector without the plugin is no offering of SkillPilot. This record replaces the one of 7 December 2026 for 87a634291b8e."
     },
     {
       "id": "public-edge-and-oauth-4ea5e2ce2b6d",
-      "status": "recorded",
+      "status": "approved",
       "observedAt": "2026-12-07",
       "scope": "Unauthenticated public edge checks of runbook section 5 and section 11.2 step 3 against production: TLS chain and hostname, protected-resource and authorization-server metadata, privacy and documentation, 401 challenge of /mcp, 403 for an untrusted Origin, 404 for retired, unknown, trailing-slash, internal-prefix and main-origin alias routes and for the earlier host, readiness, the OpenAI edge, and the support synthetic",
       "gateIds": [
@@ -94,8 +94,8 @@
       "candidateRevision": "4ea5e2ce2b6ddec72fca1ff36c91c970a18da81f",
       "externalEvidenceId": "local-report:tmp/claude-1.2.2/connector-evidence/public-edge-and-oauth-4ea5e2ce2b6d.log (kept outside the repository; 2026-12-07 23:35 UTC, production 4ea5e2ce2b6d throughout: runbook section 5 and 11.2 step 3 without credentials, 41 of 41 status checks and 7 of 7 metadata assertions pass, TLS verified; scripts/claude_support_synthetic.mjs verify outcome pass, 8 of 8 checks, plugin 1.2.2)",
       "sha256": "434d2f59f2e2cda4e8e1a3315bc7f56fdbde1043556c3d190be66318fa14ba3e",
-      "approvedBy": null,
-      "approvedAt": null,
+      "approvedBy": "product-owner",
+      "approvedAt": "2026-12-08",
       "note": "Requests: GET, and an unauthenticated POST of an MCP initialize body to /mcp, refused before any handler; no credentials, no OAuth flow, no learner session. mcp-claude.skillpilot.com presents a Let's Encrypt ECDSA P-256 certificate for exactly that host (valid 2026-12-04 to 2027-03-04). The protected-resource metadata names the resource https://mcp-claude.skillpilot.com/mcp and the user guide; the authorization-server metadata advertises PKCE S256 only and CIMD. /mcp without a token answers 401 with WWW-Authenticate Bearer resource_metadata, also with the allowed Origin https://claude.ai; an untrusted Origin answers 403. The earlier host still presents its own valid certificate, and each of its routes checked answers 404. Side observation without failure: /privacy carries Content-Security-Policy and Referrer-Policy twice (backend and nginx). The items of section 5 that need a connection or a learner session are not part of this record; they rest on the four security records of the plugin dossier (Product Owner, 5 December 2026). This record replaces the one of 7 December 2026 for 87a634291b8e."
     },
     {
@@ -225,6 +225,55 @@
       "approvedBy": "product-owner",
       "approvedAt": "2026-12-07",
       "note": "This is the Product Owner's approval of the three images. He stated the same day that it stands for the roles Product, QA and Legal the gate names (mcp-app-carousel-final-candidate). A changed image needs his word again."
+    },
+    {
+      "id": "portal-listing-icon-2026-12-08",
+      "status": "approved",
+      "observedAt": "2026-12-08",
+      "scope": "The icon both listings show in Anthropic's portal, with its origin and its licences",
+      "gateIds": [
+        "icon-rights-and-portal-asset"
+      ],
+      "candidateContractSha256": null,
+      "candidateRevision": "4ea5e2ce2b6ddec72fca1ff36c91c970a18da81f",
+      "externalEvidenceId": "local-report:tmp/claude-1.2.2/connector-evidence/portal-submissions-2026-12-08.log, section 3 (kept outside the repository; 2026-12-08: the connector listing shows the icon the server serves, the outlined amber paper plane, and the Product Owner confirmed it; the plugin listing had imported the earlier filled icon, and he replaced it in the portal with ai/claude/connector-v1/assets/listing-icon-512.png, SHA-256 726583b7be97; that icon waits for Anthropic's review)",
+      "sha256": "fa725db93cae1b405f3b71ff4d9b801afbfe20061f12ebac9293f8ff3294aff5",
+      "approvedBy": "product-owner",
+      "approvedAt": "2026-12-08",
+      "note": "Approved by the Product Owner on 8 December 2026 with the submission records (collective approval log, SHA-256 49923a429174). The drawing is the icon \"send\" of Feather (MIT License) as lucide-react carries it (ISC License), coloured amber; it is not the company's own work. LISTING-ICON.md beside the asset holds its origin, both licences and their notices; the plugin package carries the notice from version 1.2.3 on, which also replaces the filled icon in the plugin folder. That he uploaded the file is his statement, not a trace. Whether Anthropic accepts the icon is not known."
+    },
+    {
+      "id": "portal-compliance-acknowledgements-2026-12-08",
+      "status": "approved",
+      "observedAt": "2026-12-08",
+      "scope": "The seven acknowledgements of Anthropic's connector form, as the Product Owner ticked them at the submission",
+      "gateIds": [
+        "portal-compliance-acknowledgements"
+      ],
+      "candidateContractSha256": null,
+      "candidateRevision": "4ea5e2ce2b6ddec72fca1ff36c91c970a18da81f",
+      "externalEvidenceId": "local-report:tmp/claude-1.2.2/connector-evidence/portal-submissions-2026-12-08.log, section 1.4 (kept outside the repository; 2026-12-08: the Product Owner showed step 6 \"Compliance\" of the connector form with all seven acknowledgements ticked, in the portal's wording, and the review step named \"Policies acknowledged: All 7\"; production ran build 4ea5e2ce2b6d-2026-12-07T22:15:04.200Z; the screenshot is not stored)",
+      "sha256": "fa725db93cae1b405f3b71ff4d9b801afbfe20061f12ebac9293f8ff3294aff5",
+      "approvedBy": "product-owner",
+      "approvedAt": "2026-12-08",
+      "note": "Approved by the Product Owner on 8 December 2026 with the submission records (collective approval log, SHA-256 49923a429174). The acknowledgement on tool descriptions rests on the contract test ClaudeV1McpContractTest in the green CI of the production commit and on the description of set_skillpilot_mastery that the portal had captured, compared with the adapter at 4ea5e2ce2b6d (tool-descriptions-delivered-4ea5e2ce2b6d.log, SHA-256 b47207e2ae30). Known and left as it is: every tool carries destructiveHint false, while Anthropic's review criteria ask for true on tools that change data; no acknowledgement asks for it."
+    },
+    {
+      "id": "anthropic-connector-submission-2026-12-08",
+      "status": "approved",
+      "observedAt": "2026-12-08",
+      "scope": "Submission of the connector listing in Anthropic's developer portal at the commit production ran",
+      "gateIds": [],
+      "lifecycleStates": [
+        "SUBMITTED"
+      ],
+      "candidateContractSha256": null,
+      "candidateRevision": "4ea5e2ce2b6ddec72fca1ff36c91c970a18da81f",
+      "externalEvidenceId": "local-report:tmp/claude-1.2.2/connector-evidence/portal-submissions-2026-12-08.log, sections 1.5 to 1.7 (kept outside the repository; 2026-12-08, about 05:04Z: the Product Owner submitted the connector in https://claude.ai/directory/manage and showed the page of the submission: \"SkillPilot\", \"MCP server\", status \"In review\"; 16 tools captured; production ran build 4ea5e2ce2b6d-2026-12-07T22:15:04.200Z; the portal showed no identifier)",
+      "sha256": "fa725db93cae1b405f3b71ff4d9b801afbfe20061f12ebac9293f8ff3294aff5",
+      "approvedBy": "product-owner",
+      "approvedAt": "2026-12-08",
+      "note": "Approved by the Product Owner on 8 December 2026 with the submission records (collective approval log, SHA-256 49923a429174). The candidate is the commit production ran at the submission, 4ea5e2ce2b6d. The submission is his own action in his account: the record rests on what he showed and stated in the session, and no receipt or identifier of Anthropic exists. The time is that of his message. The note for the reviewers he entered is his statement; the proposed text stands in the log."
     }
   ]
 }

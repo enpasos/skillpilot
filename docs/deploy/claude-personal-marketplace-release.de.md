@@ -8,8 +8,8 @@ einen von Anthropic kuratierten oder von Anthropic verifizierten Eintrag. Versio
 4. Dezember 2026 im öffentlichen persönlichen Marketplace veröffentlicht, unter dem neuen Namen
 des Plugins. Version 1.2.1, die das Icon des Plugins ergänzt, wurde dort am 5. Dezember 2026
 veröffentlicht. Version 1.2.2, deren README und Einrichtungsanleitung die öffentlichen Texte des
-Eintrags sind, ist dort seit dem 6. Dezember 2026 veröffentlicht; eingereicht ist sie nicht
-(nächster Abschnitt).
+Eintrags sind, ist dort seit dem 6. Dezember 2026 veröffentlicht; sie wurde am 8. Dezember 2026
+von diesem Stand aus bei Anthropic eingereicht (nächster Abschnitt).
 Die Installation mit Claude Code
 aus der öffentlichen Quelle und die manuellen Aktualisierungen von 1.2.0 auf 1.2.1 und von 1.2.1
 auf 1.2.2 sind geprüft, und dort wurde
@@ -117,7 +117,19 @@ Das Plugin blieb aktiviert und mit demselben Endpunkt. Alle acht installierten D
 bytegleich mit den Dateien des Exports überein. Das belegt den ausdrücklichen CLI-Weg der
 Aktualisierung, nicht eine automatische Auslieferung oder einen Lernablauf in Claude Web.
 
-Version 1.2.2 ist im persönlichen Marketplace veröffentlicht und nicht eingereicht. Der
+Version 1.2.2 ist im persönlichen Marketplace veröffentlicht. Am 8. Dezember 2026 hat der
+Product Owner sie aus der öffentlichen Revision `b673334629` (Ordner `plugins/skillpilot-coach`,
+Branch `main`) in Anthropics Verzeichnis eingereicht; der Eintrag ist in Prüfung. Das Verzeichnis
+verfolgt diesen Branch, sieht etwa alle sechs Stunden nach neuen Commits und prüft jeden, und
+„Auto-publish passing versions“ ist nach seiner Entscheidung eingeschaltet. **Ein Merge nach
+`main` des öffentlichen Marketplace-Repositorys ist damit die Veröffentlichung einer
+Plugin-Version im Verzeichnis.** Eine Version, die zuerst über den Coach erprobt werden soll, wird
+aus einem Branch dieses Repositorys installiert. Das Verzeichnis hat den Eintrag beim Anlegen der
+Einreichung aus `plugin.json` und der README gelesen; ein neues Plugin nennt deshalb jedes Feld
+des Eintrags (`displayName`, `supportUrl`, `documentationUrl`, das Icon) in seinem Manifest, bevor
+es zum ersten Mal eingereicht wird.
+
+Der
 Release-Eintrag führt sie als `published_pending_acceptance`; nur der Nachweis des öffentlichen
 Repositorys ist bestanden. Die Entscheidung zur Anleitung auf der Website und die Prüfungen in
 echten Konten stehen aus, ebenso die Paketprüfungen von 1.2.2 und die Prüfung der öffentlichen
@@ -133,6 +145,8 @@ Version 1.2.1 freigegeben. Der Grund ist eine Regel von Anthropics Validator:
 `claude plugin validate --strict` aus Claude Code 2.1.332 lässt 1.2.0 bestehen, warnt mit
 `ICON_MISSING`, vermerkt `PRIVACY_URL_MISSING` und sagt, dass ein Icon im Plugin-Ordner nur einmal
 zum Icon des Eintrags wird: beim ersten Speichern oder Einreichen des Plugins im Entwicklerportal.
+(Am 8. Dezember 2026 hat sich gezeigt, dass das Icon eines eingereichten Plugins im Portal im
+Reiter „Listing“ ersetzt werden kann; das neue Icon wartet dann auf Anthropics Prüfung.)
 Version 1.2.1 wurde zuerst vorbereitet und am selben Tag im persönlichen Marketplace
 veröffentlicht (unten). Eingereicht wurde nichts.
 
@@ -353,7 +367,7 @@ Werkzeuge und beide MCP Apps abgedeckt, wie es der Product Owner am 5. Dezember 
 hat. Er hat neun von neun Szenarien bestanden, der Product Owner hat ihn am 7. Dezember 2026
 angenommen, und der Nachweis nannte danach diesen Lauf. Seit jenem Abend nennt der Nachweis den
 Lauf `2026-12-07T22-24-44.457Z` auf dem Produktions-Build mit den gekürzten Tool-Beschreibungen
-(Pull Request #421); er wartet auf seine Annahme.
+(Pull Request #421); der Product Owner hat ihn am 8. Dezember 2026 angenommen.
 
 ## 1.1.13 Veröffentlichung der Assessment-Direkteinstiege
 

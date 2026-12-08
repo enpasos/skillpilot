@@ -192,6 +192,8 @@ public class LearnerLearningPlanService {
                 }
                 obligationsBySubject.computeIfAbsent(subject, ignored -> new LinkedHashSet<>()).addAll(obligations);
             } catch (RuntimeException e) {
+                // A failure of the server is passed on; only a plan that cannot be evaluated has invalid obligations.
+                if (e instanceof ResponseStatusException status && status.getStatusCode().is5xxServerError()) throw e;
                 invalidObligations.add(plan.getLandscapeId());
             }
         }
@@ -1707,18 +1709,37 @@ public class LearnerLearningPlanService {
                 blocks -> applySectionAssessmentPolicy(learners, learner, landscapeId, blocks, false), true);
         // Editing keeps a goal the stored plan had captured in a block with the same sections,
         // also where a regrouping moved it out of them. A newly selected goal and a block with
-        // other sections are checked strictly.
-        Map<Set<String>, Set<String>> capturedSelections =
-                LearnerService.learningPlanCapturedSelections(existingBlocks);
+        // other sections are checked strictly. The captured selections are those of the plan as it
+        // reads today (7 December 2026), so that a plan that reads valid can be saved unchanged.
+        Map<Set<String>, Set<String>> capturedSelections = LearnerService.learningPlanCapturedSelections(
+                runtimePlanBlocks(learners, learner, landscapeId, existingBlocks));
         learners.validateLearningPlanBlockFoci(skillpilotId, landscapeId, normalizedBlocks, capturedSelections);
-        normalizedBlocks = learners.orderLearningPlanBlocksByPrerequisites(
-                skillpilotId,
-                normalizedBlocks);
+        // The order is checked when a plan is saved, and the server repairs it where it can. Where it cannot, an order
+        // conflict the stored plan already had in today's reading refuses nothing, for example after a correction of
+        // the catalog added a prerequisite; only a new conflict does (Product Owner, 7 December 2026). Both plans are
+        // read twice, as they are and with every paused block active, so a pause neither hides nor carries in a
+        // conflict; a new plan has no conflict to keep.
+        Set<List<String>> toleratedConflicts = Set.of();
+        try {
+            normalizedBlocks = learners.orderLearningPlanBlocksByPrerequisites(
+                    skillpilotId,
+                    normalizedBlocks);
+        } catch (LearningPlanPrerequisiteScheduleConflictException conflict) {
+            if (existing.isPresent()) {
+                toleratedConflicts = learners.storedLearningPlanOrderConflicts(skillpilotId, landscapeId, existingBlocks);
+            }
+            if (toleratedConflicts.isEmpty()) throw conflict;
+            normalizedBlocks = learners.orderLearningPlanBlocksByPrerequisites(
+                    skillpilotId,
+                    normalizedBlocks,
+                    toleratedConflicts);
+        }
         String fingerprint = learners.learningPlanFingerprint(
                 skillpilotId,
                 landscapeId,
                 normalizedBlocks,
-                capturedSelections);
+                capturedSelections,
+                toleratedConflicts);
         return new PreparedPlan(
                 learner,
                 landscapeId,
@@ -3157,26 +3178,75 @@ public class LearnerLearningPlanService {
 
     private List<LearnerLearningPlanApi.Block> withCurrentSectionFoci(Learner learner, String landscapeId,
             List<LearnerLearningPlanApi.Block> blocks) {
+        return currentSectionFoci(learners, learner, landscapeId, blocks);
+    }
+
+    /** {@link LearnerService#withCurrentSectionFoci}, which never adds or drops a block. */
+    static List<LearnerLearningPlanApi.Block> currentSectionFoci(LearnerService learners, Learner learner,
+            String landscapeId, List<LearnerLearningPlanApi.Block> blocks) {
         if (blocks == null) return null;
         List<LearnerLearningPlanApi.Block> current = learners.withCurrentSectionFoci(learner, landscapeId, blocks);
-        // The translation never adds or drops a block.
         return current == null || current.size() != blocks.size() ? blocks : current;
     }
 
+    /**
+     * The one reading of stored blocks at run time (7 December 2026), shared by the plan view, the continuation, the
+     * handoff, the activation, the exam scope, the compatibility check, the order check, the fingerprint, the progress
+     * and the backup import: a section of a view the learner no longer has reads as the same section of the current
+     * view ({@link LearnerService#withCurrentSectionFoci}), and then the goals that are retired or have left the
+     * learner's scope are read away ({@link #withoutRetiredGoals}). The stored blocks and the export stay as stored.
+     */
+    static List<LearnerLearningPlanApi.Block> runtimePlanBlocks(LearnerService learners, Learner learner,
+            String landscapeId, List<LearnerLearningPlanApi.Block> blocks) {
+        return withoutRetiredGoals(currentSectionFoci(learners, learner, landscapeId, blocks),
+                learners.retiredGoalIds(learner, landscapeId),
+                focus -> learners.learningPlanFocusResolves(learner, landscapeId, focus));
+    }
+
+    /** The runtime reading ({@link #runtimePlanBlocks}) with the section assessment policy of the plan view. */
     static List<LearnerLearningPlanApi.Block> effectivePlanBlocks(LearnerService learners, Learner learner,
             String landscapeId, List<LearnerLearningPlanApi.Block> blocks) {
         return applySectionAssessmentPolicy(learners, learner, landscapeId,
-                withoutRetiredGoals(blocks, learners.retiredGoalIds(learner, landscapeId)), true);
+                runtimePlanBlocks(learners, learner, landscapeId, blocks), true);
+    }
+
+    /** As below, for a reader that keeps every block that names a focus. */
+    static List<LearnerLearningPlanApi.Block> withoutRetiredGoals(
+            List<LearnerLearningPlanApi.Block> stored, Set<String> retired) {
+        return withoutRetiredGoals(stored, retired, focus -> true);
     }
 
     /**
-     * The stored plan as it applies today. A goal the catalog retains only as history leaves the
-     * entries that captured it, and an entry naming nothing else disappears. Unit assignments keep
-     * their own edition binding. A plan of which nothing would be left stays as stored and is then
+     * The stored plan as it applies today. A goal the catalog retains only as history, or one that has
+     * left the learner's learning scope, leaves the entries that captured it. A block disappears only
+     * when none of its goals is left and none of its foci still names something: no focus is left, or
+     * none of the remaining foci resolves ({@code focusResolves}, 7 December 2026; a correction can
+     * remove the section a block captured together with all its goals). A block whose section still
+     * resolves stays with its section, and a block with goals left stays with them. Unit assignments
+     * keep their own edition binding. A plan of which nothing would be left stays as stored and is then
      * outdated like any plan with unknown goals. The stored blocks themselves are never rewritten.
      */
     static List<LearnerLearningPlanApi.Block> withoutRetiredGoals(
-            List<LearnerLearningPlanApi.Block> stored, Set<String> retired) {
+            List<LearnerLearningPlanApi.Block> stored, Set<String> retired,
+            java.util.function.Predicate<String> focusResolves) {
+        List<LearnerLearningPlanApi.Block> current = withoutRetiredGoalsOrNothing(stored, retired, focusResolves);
+        return current == null || current.isEmpty() ? stored : current;
+    }
+
+    /**
+     * Whether the goals that are retired or have left the learner's scope take every block of the plan with them, so
+     * that the plan reads as stored and outdated ({@link #withoutRetiredGoals}).
+     */
+    static boolean readsAwayEntirely(List<LearnerLearningPlanApi.Block> stored, Set<String> retired,
+            java.util.function.Predicate<String> focusResolves) {
+        List<LearnerLearningPlanApi.Block> current = withoutRetiredGoalsOrNothing(stored, retired, focusResolves);
+        return stored != null && !stored.isEmpty() && current != null && current.isEmpty();
+    }
+
+    /** As {@link #withoutRetiredGoals}, but empty where nothing would be left. */
+    private static List<LearnerLearningPlanApi.Block> withoutRetiredGoalsOrNothing(
+            List<LearnerLearningPlanApi.Block> stored, Set<String> retired,
+            java.util.function.Predicate<String> focusResolves) {
         if (stored == null || retired == null || retired.isEmpty()) return stored;
         List<LearnerLearningPlanApi.Block> current = new ArrayList<>(stored.size());
         boolean changed = false;
@@ -3196,14 +3266,17 @@ public class LearnerLearningPlanService {
                     : roots == null || roots.isEmpty() ? null : roots.getFirst();
             List<String> atoms = block.atomicGoalIds() == null ? null
                     : block.atomicGoalIds().stream().filter(id -> id == null || !retired.contains(id)).toList();
-            boolean noRootLeft = retiredRoot && (roots == null ? root == null : roots.isEmpty());
-            boolean onlyRetiredAtoms = retiredAtom && atoms.isEmpty() && block.focusGoalIds().isEmpty();
+            boolean noRootLeft = retiredRoot && (roots == null ? root == null : roots.isEmpty())
+                    && (atoms == null || atoms.isEmpty());
+            boolean onlyRetiredAtoms = retiredAtom && atoms.isEmpty() && (block.focusGoalIds().isEmpty()
+                    || block.focusGoalIds().stream().filter(id -> id != null && !retired.contains(id))
+                            .noneMatch(focusResolves));
             if (noRootLeft || onlyRetiredAtoms) continue;
             current.add(new LearnerLearningPlanApi.Block(block.id(), block.kind(), root, block.title(),
                     block.startDate(), block.endDate(), block.date(), atoms, roots, block.active(),
                     block.unitAssignment()));
         }
-        return changed && !current.isEmpty() ? java.util.Collections.unmodifiableList(current) : stored;
+        return changed ? java.util.Collections.unmodifiableList(current) : stored;
     }
 
     private static List<LearnerLearningPlanApi.Block> applySectionAssessmentPolicy(LearnerService learners,

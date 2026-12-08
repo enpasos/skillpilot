@@ -13,8 +13,8 @@ tool descriptions the coach reads, and the Product Owner had the test run
 anew on that build. Run `2026-12-07T22-24-44.457Z` passed all nine scenarios
 with SkillPilot Coach 1.2.2 on production build `4ea5e2ce2b6d`, with
 `toolCoverage.complete`. The record of the gate `automated-coach-web-ui-e2e`
-names this run and waits for his approval; until then the gate is open in
-both dossiers (see the end of this section).**
+names this run, and he approved it on 8 December 2026; the gate passes in
+the plugin and in the connector dossier (see the end of this section).**
 
 **Status on 7 December 2026: run `2026-12-07T05-48-09.310Z` passed all nine
 scenarios with SkillPilot Coach 1.2.2, with `toolCoverage.complete`: all 15
@@ -328,8 +328,9 @@ reference files of the skill. The run took 68 minutes. The report does not
 show which tool list the chats had loaded; they were opened after the
 deployment of 22:15 UTC, and a fresh Claude Code session got all fifteen
 descriptions from claude.ai in the new wording at 23:40 UTC. The run is
-recorded for the gate `automated-coach-web-ui-e2e` and for the hosted
-contract and waits for the Product Owner's approval. The report's SHA-256 is
+the record of the gate `automated-coach-web-ui-e2e` and of the hosted
+contract; the Product Owner approved both on 8 December 2026. The report's
+SHA-256 is
 `f26790586bfd566d2817fb61e3140f2d8ee9959d97255fc71ca79219de7bc585`.
 
 ## How it works

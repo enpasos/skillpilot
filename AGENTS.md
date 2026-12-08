@@ -2052,7 +2052,9 @@ was submitted, deployed or published.
   plane, byte-identical to `ai/claude/connector-v1/assets/icon-512.png`) and
   the manifest field `privacyPolicyUrl`, because Anthropic's validator takes
   the listing icon from the plugin folder only at the first save in the
-  developer portal. Name, endpoint, Skill and references are those of 1.2.0,
+  developer portal (corrected on 8 December 2026: the icon of a submitted
+  plugin can be replaced on the portal's tab "Listing", see below). Name,
+  endpoint, Skill and references are those of 1.2.0,
   so the web test record carries over. The source of 1.2.1 is on `main` since
   pull request #385, and at his request of the same day the Marketplace export
   was pinned to it (source commit `f458a3a46b`). 1.2.1 was published in the
@@ -2060,7 +2062,8 @@ was submitted, deployed or published.
   Marketplace pull request #21) and not submitted; deploying and submitting
   stay his instructions. Version 1.2.2 (prepared 5 December 2026, published
   in the personal Marketplace on 6 December 2026, public revision
-  `b673334629`, Marketplace pull request #22, not submitted) makes `README.md` and `SETUP.md` the public listing texts for
+  `b673334629`, Marketplace pull request #22, submitted to Anthropic from that
+  revision on 8 December 2026) makes `README.md` and `SETUP.md` the public listing texts for
   learners and Anthropic's reviewers, names the publisher simply as "enpasos" in the manifest and the README, and
   changes nothing else. Its source is on `main` since pull request #400, and
   the Marketplace export was pinned to it (source commit `a704ef63d2`, pull
@@ -2095,8 +2098,9 @@ was submitted, deployed or published.
   scenarios, `toolCoverage.complete`, production on build `2a7e49df824d`
   throughout. On 7 December 2026 he approved it for the web gate, and its
   record names this run. The record of the hosted contract
-  (`remote-mcp-contract-final-plugin-candidate`) is `recorded` with the same
-  run and waits for his word.
+  (`remote-mcp-contract-final-plugin-candidate`) named the same run and he
+  approved it that day as well. Since the evening of 7 December both records
+  name run `2026-12-07T22-24-44.457Z` (item (13) of the entry of 7 December).
 - **Submission decisions (5 December 2026).** The Product Owner decided
   further: (1) The full legal name "enpasos - Enterprise Patterns & Solutions
   GmbH" appears only where formally required: the privacy page (controller),
@@ -2270,15 +2274,111 @@ was submitted, deployed or published.
   three cases without a session from the first-party start that a backend
   comparison showed nothing stored; the report holds no such comparison for
   them (no connector tool, or no writing tool, was called), and the new logs
-  say so. All nine records are `recorded` and wait for his word: open are
-  6 of 14 plugin gates and 11 of 16 connector gates (these nine and the two
-  of the portal). Known and left as it is: every tool carries
+  say so. All nine records were `recorded` (pull request #424). On
+  8 December 2026 he read the result with the list of what is not fully
+  proven (the tool list the chats of the web run had loaded, the deployment
+  before the end of the commit's CI, `dirty: true`, and the three limits of
+  the security records named before) and approved the nine in one pass
+  (collective approval log outside the repository, SHA-256
+  `76fa57324f9a74752742979f5087130ca28a926faf196ef8e511173d92876266`). Open since
+  then: no plugin gate, and 2 of 16 connector gates, which happen in the
+  portal. A deployment before the submission still means recording and
+  approving the seven records of the production commit again. Known and left
+  as it is: every tool carries
   `destructiveHint: false` (§11), while Anthropic's review criteria ask for
   `destructiveHint: true` on a tool that modifies data; no acknowledgement of
   the portal asks for it, and an answer follows a reviewer's objection.
   Formulas in Claude's voice mode can stay unrendered until voice mode is
   switched off and on again; the display is Claude's, he reported it to
   Anthropic from the app, and the FAQ says what helps.
+- **Both submissions are made (8 December 2026).** The Product Owner
+  submitted the connector and the plugin bundle in Anthropic's developer
+  portal with his own account, each step shown in the working session. Both
+  lifecycles are `SUBMITTED`; the connector candidate is production commit
+  `4ea5e2ce2b6d`, the plugin candidate is 1.2.2 at the public Marketplace
+  revision `b673334629`. (1) Connector, about 05:04 UTC: he began the form
+  anew, and step 2 showed the tool list of that build with the shortened
+  descriptions (16 tools captured). The form got no icon; the listing shows
+  the icon the server serves. All seven acknowledgements are ticked. The note
+  for the reviewers says that SkillPilot is used through the plugin
+  `skillpilot-coach`, that every tool needs a learning session the learner
+  starts on skillpilot.com, and that a prepared learning profile is provided
+  on request through `support@skillpilot.com`. The contact of both
+  submissions is his own account address. Status "In review"; Anthropic
+  writes to the contact when it needs something. (2) Plugin, about
+  05:26 UTC. The form has six steps: Source, Content, Listing, Data handling,
+  Compliance, Review and submit. The source is the folder
+  `plugins/skillpilot-coach` of the public Marketplace repository on its
+  default branch; the directory looks for new commits there about every six
+  hours and scans each. He decided that "Auto-publish passing versions"
+  stays on: the aim is to get one publication through to the end, to keep
+  developing, and not to let the published listing stay on a very old state.
+  **A merge to `main` of the public Marketplace repository is therefore the
+  publication of a version**; a version that shall be tried through the
+  coach first is installed from a branch. The portal matches a plugin's
+  remote server against the directory by itself (shown as "Unregistered"
+  while the connector is not live) and has no step that pairs plugin and
+  connector. The data-handling answers: personal data (names, e-mails,
+  addresses) "No", because SkillPilot holds a learning record under a random
+  identifier and none of these (his decision; the agent had recommended
+  "Reads and stores" and withdrew it); no skill sends data to another
+  service; retention "Longer"; not intended for users under 18. Four
+  acknowledgements are ticked. The security scan passed within minutes;
+  status "In review". (3) **The portal reads a plugin's listing from
+  `plugin.json` and the README when the submission is created**, and later
+  versions do not change it there, except that display name and short
+  description follow the live version. Missing in 1.2.2 and therefore in the
+  listing: `displayName` (the portal shows "Skillpilot Coach"), `supportUrl`
+  and `documentationUrl`. A plugin names every listing field in its manifest
+  before its first submission. (4) The listing icon. The plugin listing
+  imported the filled yellow paper plane of the plugin folder, which is no
+  longer the icon in use; he replaced it on the portal's tab "Listing" with
+  the outlined amber paper plane
+  (`ai/claude/connector-v1/assets/listing-icon-512.png`), which waits for
+  Anthropic's review. This corrects the sentence of 5 December that the
+  portal takes the icon only at the first save: the icon of a submitted
+  plugin can be replaced there. The outlined drawing is the icon "send" of
+  Feather (MIT License) as lucide-react carries it (ISC License), coloured
+  amber, and not the company's own work; his statement of rights of
+  5 December covers the filled asset only. Origin, both licence texts and
+  the notice stand in `ai/claude/connector-v1/assets/LISTING-ICON.md`
+  (`LICENSING.md` is not changed for it: package redistribution reviews and
+  other evidence name its digest); no acknowledgement of either form states
+  an authorship.
+  The agent had checked on 5 December only that the plugin's icon file equals
+  the dossier's asset. **A listing asset is checked against what is in use
+  (the favicon, the icon the server serves), not only against the dossier.**
+  (5) Records. Three connector records (listing icon, acknowledgements,
+  submission) and the plugin's submission record rest on what he showed and
+  stated; the portal issues no receipt and showed no identifier, and the
+  screenshots are not stored. He approved them with one word (collective
+  approval log outside the repository, SHA-256
+  `49923a429174486938b76d30f9709f4fb679d470d535f17e609c289217118ee7`). All
+  16 required connector gates and all 14 plugin gates pass. (6) Since the
+  submission production may move on: the rule that a deployment means
+  recording the seven records again held only before it. A change of a Claude
+  tool name or description during the review is collected into one
+  deployment and reported to Anthropic (the agent's working rule, reported to
+  him). (7) Open: plugin 1.2.3 with `displayName` "SkillPilot Coach",
+  `supportUrl`, `documentationUrl`, the outlined icon in the plugin folder
+  and its licence notice in the package, published only on his word; the
+  prepared learning profile for reviewers that the note promises
+  (`ai/claude/connector-v1/reviewer-access.template.md`). Not known: whether
+  Anthropic accepts the replaced icon, and whether a new commit in the
+  tracked branch restarts a review that is running.
+- **Codex prepares the ChatGPT submission under Claude's direction (Product
+  Owner, 8 December 2026).** Codex carries out every task that prepares the
+  submission of the ChatGPT plugin to OpenAI; Claude directs it, reviews each
+  result and brings it to `main`. The ChatGPT plugin runs in the Codex chat
+  of the desktop app, so Codex can load it in its own host. Publication in
+  the Git marketplace, deployment, the OpenAI account and the portal stay the
+  Product Owner's steps. The lessons of the Claude submission bind this work:
+  tool descriptions describe the tool and are read with the annotations
+  against the provider's review criteria before a submission, every listing
+  field stands in the plugin manifest before the first submission, a listing
+  asset is the one in use and carries its licence notice, and a use case is
+  what a learner says. Task prompts and reports are kept outside the
+  repository under `tmp/chatgpt-submission/`.
 
 On **24 September 2026**, the Product Owner explicitly authorized trying the
 documented ChatGPT archive upload and adapting the server to native desktop
@@ -3032,8 +3132,9 @@ nothing else is not shown. The stored blocks, the receipts and the mastery
 are kept unchanged, and nothing is pointed at another edition. A plan of
 which nothing else is left is outdated as before. A new or edited plan cannot
 select a retired goal. Unit assignments keep their own edition binding. Goals
-that leave a plan because the learner changed the Personal Curriculum still
-make it outdated. A stored active goal that is no longer visible to the
+that leave the learner's scope are read away in the same way, also when the
+learner changed the Personal Curriculum (Product Owner decision of 7 December
+2026 below). A stored active goal that is no longer visible to the
 learner counts as no active goal in the coach context (25 November 2026): the
 coach offers the frontier and describes the focused unit as usual, and the
 stored id stays until the learner chooses the next goal.
@@ -3050,6 +3151,66 @@ not apply the rule at all: it checks and stores the plan as the backup held it
 the plan's fingerprint records that reading; so a block of only dropped tasks
 neither fails nor outdates it, and a change of course brings the entries back
 without a migration. See the decision at the top.
+
+**Goals that left the learner's scope, and the order of a stored plan,
+Product Owner decision of 7 December 2026, with the corrections of the review
+of the same day.** A stored plan reads without every atomic goal it captured
+that lies outside the learner's current learning scope of the plan's subject
+but inside the widest learning scope of the learner's Land and stage
+(`LearnerService.goalsOutsideLearningScope`, part of `retiredGoalIds`),
+whatever the cause: the course rule of tasks or the learner's own change of
+course or extensions. The widest scope is read from the same projection with
+a copy of the Personal Curriculum in which every subject with a stored course
+takes both courses (`GK+LK`) and every subject whose view offers extensions
+takes all of them (`extensionSelection: "maximum"`); Land, stage and duration
+stay as stored (`widestLearningScopeConfig`). A subject of the upper stage
+without a stored course reads its catalog of the Land and stage, which already
+holds every course and offers no extensions, so it is its own widest scope
+and nothing is read away for it. A goal outside the widest scope is not read
+away: a change of Land or stage outdates a plan that holds a goal of the
+former Land or stage, as before. Limit: a catalog correction that takes a
+goal out of every course of the Land and stage outdates the plan as before
+too. The plan stays valid while the rest carries, and a plan of which nothing
+is left is outdated. A block is not read only when none of its goals is left
+and none of its foci still names something, either because no focus is left
+or because none of the remaining sections resolves for the learner
+(`LearnerService.learningPlanFocusResolves`); a block whose section still
+resolves keeps it, and a block with goals left keeps them. A goal the catalog
+does not know still outdates the plan, the plan of a deselected subject stays
+history, and a new or edited plan cannot select such a goal. Every path reads
+a stored plan alike (`LearnerLearningPlanService.runtimePlanBlocks`): plan
+view, continuation, handoff, activation, exam scope, compatibility, order
+check, fingerprint, progress and backup import first read a section of a view
+the learner no longer has as the same section of the current view
+(`withCurrentSectionFoci`) and then read the goals away; the export and the
+stored blocks, receipts, results and fingerprints are not rewritten. An edit
+checks the goals a block captured against the plan as it reads, so a plan
+that reads valid saves unchanged. A backup import stores the plan as the
+backup held it, so a goal that comes back into the scope is read again; a
+plan that is not evaluable only because all its goals are read away is kept
+as held under the learner's curriculum, not marked as an outdated restore,
+and reads again once its goals are back.
+The order of a stored plan is checked when it is saved, not when it is read: a
+plan whose order a later prerequisite of the catalog contradicts stays valid
+(`LearnerService.isLearningPlanCompatible` asks only that its due dates can be
+computed), and every path that offers one of its goals still asks the
+learner's frontier, so the prerequisite comes first. An edit is repaired where
+the server can, as before (a goal moves only within its block, in a paused
+block as in an active one). The order is read twice
+(`learningPlanOrderConflictsInBothReadings`): as the plan is, and with every
+paused block active, because a pause changes the due dates of the other
+blocks. A conflict the stored plan has in either reading, read as the plan
+view shows it (the section assessment policy of E.1 included), refuses
+nothing; a conflict of the edited plan that the stored plan has in neither
+reading is refused (`LearnerService.storedLearningPlanOrderConflicts`,
+`LearningPlanPrerequisiteScheduleConflictException`), and a new plan keeps
+none. So a pause can neither hide nor carry in a new conflict. The plan's
+fingerprint follows the same rule. A backup import stores the plan as the
+backup held it, neither repaired nor outdated for its order. As far as the
+order is concerned, only a schedule whose due dates cannot be computed
+outdates a plan, when it is read and when it is restored; the other reasons
+above still do. A failure of the server stays one: the fingerprint and the
+progress pass a 5xx on and never read it as a changed curriculum.
 
 **Existing plans after a regrouping, 25 November 2026.** The same decision
 covers goals that a regrouping of the curriculum moves to another section (the
@@ -3236,9 +3397,13 @@ normalized form, and a plan whose only block is an exam day is kept too. The
 plan of a landscape the catalog no longer has stays in storage and in later
 backups; the plan list does not show it, because no plan can be saved for
 that landscape. The boundary of failures: a client error while the plan is
-read against the curriculum (subject, goals, sections, exam topics, block
-order) is an outdated reference. A server error is passed on and refuses the
-backup. Kept as outdated as well, because the results come first, are a plan
+read against the curriculum (subject, goals, sections, exam topics, due dates
+that cannot be computed) is an outdated reference. A plan that cannot be
+evaluated only because all its goals have left the learner's scope within the
+widest scope of the Land and stage is none: it is kept as held under the
+learner's curriculum and reads again once its goals are back (7 December
+2026). A server error is passed on
+and refuses the backup. Kept as outdated as well, because the results come first, are a plan
 that was read and then fails with a client error, and a plan that fails with
 an `IllegalStateException` or `IllegalArgumentException`; the backend logs
 these as unexpected failures with their cause, not as outdated references.

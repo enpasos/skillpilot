@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "state": "PRE_SUBMISSION",
+  "state": "SUBMITTED",
   "productOwnerUnfreeze": {
     "approvedAt": "2026-08-23",
     "approvedBy": "product-owner",
@@ -12,7 +12,7 @@
     ]
   },
   "externalStateEvidence": {
-    "submissionEvidenceId": null,
+    "submissionEvidenceId": "anthropic-connector-submission-2026-12-08",
     "publicationEvidenceId": null
   },
   "candidate": {
@@ -46,8 +46,8 @@
     {
       "major": 1,
       "endpoint": "https://mcp-claude.skillpilot.com/mcp",
-      "status": "pre_submission_candidate_rebuild",
-      "compatibilityPolicy": "The Product Owner may still change the pre-submission candidate. The server keeps every tool that a published skill names for as long as that plugin version names the endpoint the server serves; the backend contract test holds this. There is no submission freeze (Product Owner, 28 November 2026) and no second endpoint (Product Owner, 3 December 2026). The number 1 names the internal adapter and no public version."
+      "status": "submitted",
+      "compatibilityPolicy": "Submitted to Anthropic on 8 December 2026 at production commit 4ea5e2ce2b6d; the listing is in review. From the submission on the breaking-change process below applies. The server keeps every tool that a published skill names for as long as that plugin version names the endpoint the server serves; the backend contract test holds this. There is no submission freeze (Product Owner, 28 November 2026) and no second endpoint (Product Owner, 3 December 2026): production may move on during the review, and a change of a tool name or description is collected and reported to Anthropic. The number 1 names the internal adapter and no public version."
     }
   ],
   "breakingChangeProcessAppliesAfter": "submission",
@@ -86,6 +86,11 @@
       "approvedAt": "2026-11-28",
       "approvedBy": "product-owner",
       "scope": "Remove release brakes that protect nothing for the Anthropic submission. The gates openai-review-freeze, openai-production-differential and mcp-inspector-all-fourteen-tools-two-resources are gone; claude-contract-tests, full-backend-suite and release-package-validation became ci-green-for-submitted-commit; rollback-drill and the load and latency part of load-latency-and-log-redaction are recommended, and log redaction moved to negative-and-replay-cases. The candidate is the commit production runs at submission, there is no submission freeze, and six server checks use the plugin record. The ChatGPT acceptance is no step before the Claude submission."
+    },
+    {
+      "approvedAt": "2026-12-08",
+      "approvedBy": "product-owner",
+      "scope": "The Product Owner submitted the connector listing in Anthropic's developer portal with his own account and approved the submission records. Decided at the submission: the contact for both submissions is his own account address; the note for the reviewers says that SkillPilot is used through the plugin skillpilot-coach, that every tool needs a learning session the learner starts on skillpilot.com, and that a prepared learning profile is provided on request through support@skillpilot.com; the listing icon is the outlined amber paper plane. The pause on deployments before the submission ended with it."
     }
   ]
 }
