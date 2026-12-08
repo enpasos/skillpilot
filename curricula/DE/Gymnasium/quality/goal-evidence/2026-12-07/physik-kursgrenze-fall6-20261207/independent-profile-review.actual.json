@@ -1,0 +1,36 @@
+[
+  {
+    "goalId": "ef0f2391-fd8e-5ae3-ae86-7adcdd833c7a",
+    "decision": "accept_with_corrections",
+    "revisionCheckSha256": "sha256:1c2c5464e7ae2e14c092648c92aa8b87fcbd1f0a7dfdf9f1177ac03ffbd94e3f",
+    "reviewInputFingerprint": "sha256:7f413a1c6d098b156d16846af70d501d90a1ffb908c9310af609c6ce0020fb99",
+    "profileFingerprint": "sha256:cfdbc4ec1af44abb73c7b0e3dd25f35da550db3b144f1673ff8015bdcbacae9a",
+    "reviewedAt": "2026-12-07T22:27:14Z",
+    "reviewer": "Codex · unabhängige P-Prüfung, Physik (Prüfung gpt-6.2-astra, nur lesend)",
+    "reason": "Beide Fälle decken die aktuelle Zielbeschreibung ab und sind mit den gegebenen Bauteilgleichungen, der Kettenregel und dem Vorwissen zu Zeigerdiagrammen lösbar. Die Frequenzverdopplung prüft eine unmittelbare Folgerung aus dem jeweils hergeleiteten Amplitudenverhältnis. Für den Archetyp „procedure“ fehlt eine ausdrücklich geforderte Leistung: Bisher ist die passende Gleichung in jedem Fall bereits ausgewählt, sodass die lernende Person ihre Wahl des Verfahrens nicht begründen muss.",
+    "corrections": [
+      "Die erste beobachtbare Leistung erfasst ausdrücklich die Wahl der passenden gegebenen Bauteilgleichung und die Begründung, welcher Verlauf abzuleiten ist.",
+      "Im Kondensatorfall stehen beide Gleichungen zur Wahl, und die erwartete Antwort begründet die Ableitung der Spannung mit deren Änderungsrate als bestimmender Größe für den Strom.",
+      "Im Spulenfall stehen beide Gleichungen zur Wahl, und die erwartete Antwort begründet die Ableitung des Stroms mit dessen Änderungsrate als bestimmender Größe für die Spannung."
+    ],
+    "caseReviews": [
+      {
+        "caseId": "capacitive-current",
+        "reason": "Akzeptiert: Aus der Ableitung der Spannung folgen eine Stromamplitude von $20\\,\\mathrm{mA}$, ein Stromvorlauf um $90^\\circ$ und ein Verhältnis von Spannungs- zu Stromamplitude von $100\\,\\Omega$. Die Darstellung im Zeigerdiagramm und die Vorhersage von $40\\,\\mathrm{mA}$ bei doppelter Frequenz prüfen unterschiedliche Folgerungen derselben Herleitung. Die Korrektur macht zusätzlich beobachtbar, warum die lernende Person den Spannungsverlauf ableitet."
+      },
+      {
+        "caseId": "inductive-voltage",
+        "reason": "Akzeptiert: Die Ableitung des Stroms ergibt eine Spannungsamplitude von $1\\,\\mathrm{V}$, aus der Phasenlage folgt ein Nachlauf des Stroms um $90^\\circ$. Bei fester Spannungsamplitude verdoppelt sich das Amplitudenverhältnis von $100\\,\\Omega$ auf $200\\,\\Omega$, sodass die Stromamplitude auf $5\\,\\mathrm{mA}$ sinkt. Die Korrektur macht zusätzlich beobachtbar, warum hier der Stromverlauf abzuleiten ist."
+      }
+    ],
+    "proposal": {
+      "packetSha256": "sha256:0e764079b432ab1ab76708eab51b812f9d5731c3d88a5927dd3840d3bde61266",
+      "reviewer": "Codex · P- und V9-Erstprüfung, Physik (gpt-6.2-sol, nur lesend)",
+      "reviewedAt": "2026-12-07T22:23:45Z",
+      "decisionOnPreviousProfile": "reject",
+      "reason": "Die differenziellen Herleitungen, die Phasenbeziehungen und die Vorhersagen bei Frequenzänderungen sind fachlich richtig und mit dem gesicherten Vorwissen nachvollziehbar. Das Profil fordert jedoch beim Kondensator ausdrücklich nur das reziproke Amplitudenverhältnis und sichert in beiden Fällen die Darstellung der Amplituden im Zeigerdiagramm nicht hinreichend ab. Zudem verlangt es mit der eigenständigen Angabe der passiven Bezugsrichtung und insbesondere der Abgrenzung gegenüber einer entgegengesetzt orientierten induzierten EMK Leistungen, die über die neue Zielbeschreibung hinausgehen. Archetyp, Abdeckungsstruktur und die grundlegende Variation zwischen Kondensator und Spule sind dagegen tragfähig.",
+      "profileChangeNeeded": true
+    },
+    "profileChangeNeeded": false
+  }
+]
