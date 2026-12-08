@@ -453,6 +453,51 @@ publication are external Anthropic actions. Do not mark this repository
 `PUBLISHED` until the actual directory state has been verified and recorded by
 the Product Owner.
 
+### The submissions of 8 December 2026
+
+The Product Owner submitted the connector and the plugin bundle that day. Both
+are in review, and both dossiers are `SUBMITTED`. What the portal showed, for
+the next submission:
+
+- **Connector.** After submitting, the page of the listing shows the status
+  ("In review", then "Live") and the tabs Overview, Usage, Tools, Edit, Review
+  and Settings. The portal shows no identifier of the submission and issues
+  no receipt; Anthropic writes to the primary contact. A form without an icon
+  shows the icon the server serves.
+- **Plugin.** The form has six steps: Source, Content, Listing, Data handling,
+  Compliance, Review and submit. The source is a folder of a public
+  repository on its default branch. The directory then tracks that branch: it
+  looks for new commits about every six hours and scans each. "Auto-publish
+  passing versions" is on, as the Product Owner decided, so a merge to `main`
+  of the public Marketplace repository is the publication of a version.
+- **The plugin listing is read once.** Name, description, author, the
+  addresses and the icon come from `plugin.json`, the README and the plugin
+  folder when the submission is created. Later versions change only the
+  display name and the short description, with the live version. The portal
+  names the manifest fields `displayName`, `supportUrl`, `documentationUrl`
+  and `termsOfServiceUrl`; `privacyPolicyUrl` is read as well. The icon can
+  be replaced on the tab "Listing" (square PNG or JPEG, 512 to 2048 pixels,
+  up to 10 MB) and then waits for review.
+- **The portal matches plugin and connector.** The step "Content" lists the
+  remote servers a plugin connects to and matches them against the
+  directory; a server is shown as "Unregistered" while its connector is not
+  live. No step pairs the two.
+- **Data handling of the plugin form** asks four questions: personal data
+  (names, e-mails, addresses), data sent to a service other than the declared
+  connectors, how long data received from Claude is kept, and whether the
+  plugin is intended for users under 18. SkillPilot answered "No", "No",
+  "Longer" and "No": it holds a learning record under a random identifier and
+  no names, e-mail addresses or postal addresses.
+- **The plugin form asks for four acknowledgements:** agreement to the
+  Software Directory Terms and the Directory Policy, that the privacy policy
+  accurately describes the data the plugin handles, that the plugin does not
+  exfiltrate credentials or execute code outside its declared MCP servers,
+  and that Anthropic may contact the named address.
+- **Listing icon.** Both listings show the outlined amber paper plane. Its
+  origin and licences stand in
+  `ai/claude/connector-v1/assets/LISTING-ICON.md`. Check a listing asset
+  against what is in use, not only against the dossier.
+
 ## 10. Plugin pilot, personal marketplace and curated publication
 
 The package at `ai/claude/plugin/skillpilot-coach-v1/` bundles the reusable SkillPilot coaching

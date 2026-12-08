@@ -1067,10 +1067,34 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   Production runs commit `4ea5e2ce2b6d` since 22:15 UTC; run
   `2026-12-07T22-24-44.457Z` passed nine of nine on it with all 15 tools and
   both MCP Apps. The seven records, the web gate and the hosted contract were
-  recorded for that commit, and he approved the nine on 8 December 2026:
-  open are no plugin gate and 2 of 16 connector gates, which happen in the
-  portal. A deployment before the submission still means recording and
-  approving the seven again.
+  recorded for that commit, and he approved the nine on 8 December 2026.
+- **Both Claude submissions are made (8 December 2026)**: the Product Owner
+  submitted the connector (production commit `4ea5e2ce2b6d`) and the plugin
+  bundle 1.2.2 (public Marketplace revision `b673334629`) in Anthropic's
+  portal; both are "In review" and both lifecycles are `SUBMITTED`, with all
+  gates passed and the submission records approved by him. Production may
+  move on again; a change of a Claude tool name or description during the
+  review is collected and reported to Anthropic. "Auto-publish passing
+  versions" is on (his decision): **a merge to `main` of the public
+  Marketplace repository is the publication of a plugin version**, and a
+  version to be tried first is installed from a branch. The portal reads a
+  plugin's listing from `plugin.json` and the README when the submission is
+  created, so every listing field stands in the manifest before a first
+  submission; 1.2.2 lacks `displayName`, `supportUrl` and `documentationUrl`
+  (plugin 1.2.3, open). The listing icon is the outlined amber paper plane
+  (`ai/claude/connector-v1/assets/listing-icon-512.png`), the icon "send" of
+  Feather (MIT) as lucide-react carries it (ISC), not own work; its notice
+  stands in `LISTING-ICON.md` beside it. A listing asset is checked against
+  what is in use, not only against the dossier.
+  See `AGENTS.md` §0.1.
+- **Codex prepares the ChatGPT submission under Claude's direction (Product
+  Owner, 8 December 2026)**: Codex carries out the preparation tasks, Claude
+  directs, reviews and brings each result to `main`; publication, deployment,
+  the OpenAI account and the portal stay the Product Owner's steps. The
+  lessons of the Claude submission bind it (tool descriptions and annotations
+  read against the review criteria, listing fields in the manifest, the icon
+  in use with its notice, use cases in a learner's words). See `AGENTS.md`
+  §0.1.
 - **A tool description describes the tool (7 December 2026)**: what it does,
   when it is used, what it takes and returns; never how the coach behaves, no
   outside source of instructions, printable ASCII only. Rules for the coach
@@ -1120,9 +1144,11 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   (published in the personal Marketplace on 5 December 2026, public revision
   `4c12e53dd6`, Marketplace pull request #21, not submitted) adds the listing
   icon and `privacyPolicyUrl` and nothing else, because Anthropic takes the listing
-  icon from the plugin folder only at the first save in its portal. Version
+  icon from the plugin folder only at the first save in its portal (the icon
+  of a submitted plugin can be replaced on the portal's tab "Listing"). Version
   1.2.2 (published in the personal Marketplace on 6 December 2026, public
-  revision `b673334629`, Marketplace pull request #22, not submitted; the
+  revision `b673334629`, Marketplace pull request #22, submitted to Anthropic
+  on 8 December 2026; the
   website download is 1.2.2 since the deployment of 6 December 2026) makes README and SETUP
   public listing texts, names the publisher simply as "enpasos" and changes
   nothing else. The same

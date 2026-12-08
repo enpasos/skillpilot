@@ -2052,7 +2052,9 @@ was submitted, deployed or published.
   plane, byte-identical to `ai/claude/connector-v1/assets/icon-512.png`) and
   the manifest field `privacyPolicyUrl`, because Anthropic's validator takes
   the listing icon from the plugin folder only at the first save in the
-  developer portal. Name, endpoint, Skill and references are those of 1.2.0,
+  developer portal (corrected on 8 December 2026: the icon of a submitted
+  plugin can be replaced on the portal's tab "Listing", see below). Name,
+  endpoint, Skill and references are those of 1.2.0,
   so the web test record carries over. The source of 1.2.1 is on `main` since
   pull request #385, and at his request of the same day the Marketplace export
   was pinned to it (source commit `f458a3a46b`). 1.2.1 was published in the
@@ -2060,7 +2062,8 @@ was submitted, deployed or published.
   Marketplace pull request #21) and not submitted; deploying and submitting
   stay his instructions. Version 1.2.2 (prepared 5 December 2026, published
   in the personal Marketplace on 6 December 2026, public revision
-  `b673334629`, Marketplace pull request #22, not submitted) makes `README.md` and `SETUP.md` the public listing texts for
+  `b673334629`, Marketplace pull request #22, submitted to Anthropic from that
+  revision on 8 December 2026) makes `README.md` and `SETUP.md` the public listing texts for
   learners and Anthropic's reviewers, names the publisher simply as "enpasos" in the manifest and the README, and
   changes nothing else. Its source is on `main` since pull request #400, and
   the Marketplace export was pinned to it (source commit `a704ef63d2`, pull
@@ -2288,6 +2291,94 @@ was submitted, deployed or published.
   Formulas in Claude's voice mode can stay unrendered until voice mode is
   switched off and on again; the display is Claude's, he reported it to
   Anthropic from the app, and the FAQ says what helps.
+- **Both submissions are made (8 December 2026).** The Product Owner
+  submitted the connector and the plugin bundle in Anthropic's developer
+  portal with his own account, each step shown in the working session. Both
+  lifecycles are `SUBMITTED`; the connector candidate is production commit
+  `4ea5e2ce2b6d`, the plugin candidate is 1.2.2 at the public Marketplace
+  revision `b673334629`. (1) Connector, about 05:04 UTC: he began the form
+  anew, and step 2 showed the tool list of that build with the shortened
+  descriptions (16 tools captured). The form got no icon; the listing shows
+  the icon the server serves. All seven acknowledgements are ticked. The note
+  for the reviewers says that SkillPilot is used through the plugin
+  `skillpilot-coach`, that every tool needs a learning session the learner
+  starts on skillpilot.com, and that a prepared learning profile is provided
+  on request through `support@skillpilot.com`. The contact of both
+  submissions is his own account address. Status "In review"; Anthropic
+  writes to the contact when it needs something. (2) Plugin, about
+  05:26 UTC. The form has six steps: Source, Content, Listing, Data handling,
+  Compliance, Review and submit. The source is the folder
+  `plugins/skillpilot-coach` of the public Marketplace repository on its
+  default branch; the directory looks for new commits there about every six
+  hours and scans each. He decided that "Auto-publish passing versions"
+  stays on: the aim is to get one publication through to the end, to keep
+  developing, and not to let the published listing stay on a very old state.
+  **A merge to `main` of the public Marketplace repository is therefore the
+  publication of a version**; a version that shall be tried through the
+  coach first is installed from a branch. The portal matches a plugin's
+  remote server against the directory by itself (shown as "Unregistered"
+  while the connector is not live) and has no step that pairs plugin and
+  connector. The data-handling answers: personal data (names, e-mails,
+  addresses) "No", because SkillPilot holds a learning record under a random
+  identifier and none of these (his decision; the agent had recommended
+  "Reads and stores" and withdrew it); no skill sends data to another
+  service; retention "Longer"; not intended for users under 18. Four
+  acknowledgements are ticked. The security scan passed within minutes;
+  status "In review". (3) **The portal reads a plugin's listing from
+  `plugin.json` and the README when the submission is created**, and later
+  versions do not change it there, except that display name and short
+  description follow the live version. Missing in 1.2.2 and therefore in the
+  listing: `displayName` (the portal shows "Skillpilot Coach"), `supportUrl`
+  and `documentationUrl`. A plugin names every listing field in its manifest
+  before its first submission. (4) The listing icon. The plugin listing
+  imported the filled yellow paper plane of the plugin folder, which is no
+  longer the icon in use; he replaced it on the portal's tab "Listing" with
+  the outlined amber paper plane
+  (`ai/claude/connector-v1/assets/listing-icon-512.png`), which waits for
+  Anthropic's review. This corrects the sentence of 5 December that the
+  portal takes the icon only at the first save: the icon of a submitted
+  plugin can be replaced there. The outlined drawing is the icon "send" of
+  Feather (MIT License) as lucide-react carries it (ISC License), coloured
+  amber, and not the company's own work; his statement of rights of
+  5 December covers the filled asset only. Origin, both licence texts and
+  the notice stand in `ai/claude/connector-v1/assets/LISTING-ICON.md`
+  (`LICENSING.md` is not changed for it: package redistribution reviews and
+  other evidence name its digest); no acknowledgement of either form states
+  an authorship.
+  The agent had checked on 5 December only that the plugin's icon file equals
+  the dossier's asset. **A listing asset is checked against what is in use
+  (the favicon, the icon the server serves), not only against the dossier.**
+  (5) Records. Three connector records (listing icon, acknowledgements,
+  submission) and the plugin's submission record rest on what he showed and
+  stated; the portal issues no receipt and showed no identifier, and the
+  screenshots are not stored. He approved them with one word (collective
+  approval log outside the repository, SHA-256
+  `49923a429174486938b76d30f9709f4fb679d470d535f17e609c289217118ee7`). All
+  16 required connector gates and all 14 plugin gates pass. (6) Since the
+  submission production may move on: the rule that a deployment means
+  recording the seven records again held only before it. A change of a Claude
+  tool name or description during the review is collected into one
+  deployment and reported to Anthropic (the agent's working rule, reported to
+  him). (7) Open: plugin 1.2.3 with `displayName` "SkillPilot Coach",
+  `supportUrl`, `documentationUrl`, the outlined icon in the plugin folder
+  and its licence notice in the package, published only on his word; the
+  prepared learning profile for reviewers that the note promises
+  (`ai/claude/connector-v1/reviewer-access.template.md`). Not known: whether
+  Anthropic accepts the replaced icon, and whether a new commit in the
+  tracked branch restarts a review that is running.
+- **Codex prepares the ChatGPT submission under Claude's direction (Product
+  Owner, 8 December 2026).** Codex carries out every task that prepares the
+  submission of the ChatGPT plugin to OpenAI; Claude directs it, reviews each
+  result and brings it to `main`. The ChatGPT plugin runs in the Codex chat
+  of the desktop app, so Codex can load it in its own host. Publication in
+  the Git marketplace, deployment, the OpenAI account and the portal stay the
+  Product Owner's steps. The lessons of the Claude submission bind this work:
+  tool descriptions describe the tool and are read with the annotations
+  against the provider's review criteria before a submission, every listing
+  field stands in the plugin manifest before the first submission, a listing
+  asset is the one in use and carries its licence notice, and a use case is
+  what a learner says. Task prompts and reports are kept outside the
+  repository under `tmp/chatgpt-submission/`.
 
 On **24 September 2026**, the Product Owner explicitly authorized trying the
 documented ChatGPT archive upload and adapting the server to native desktop
