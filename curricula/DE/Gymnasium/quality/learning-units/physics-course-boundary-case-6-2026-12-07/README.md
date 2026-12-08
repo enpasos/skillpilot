@@ -43,8 +43,10 @@ Für `ef0f2391` sind auf dem Ausgangsstand `22987edff2` 132 Ziele gesichert, auf
 
 Gezählt ist je Ansicht, ob ein Ziel reguläres Ziel (Z), Vorbereitung (V) oder nicht Teil der Lernbasis (∅) ist. Grundlage sind die erzeugten Ansichten, so wie das Backend sie projiziert. [Zählung ohne Kursregel](role-changes.actual.json) · [Zählung mit der Kursregel](role-changes-course-rule.actual.json)
 
-- **Ohne Kursregel** (Projektion von `main`): **128 Rollen in 32 Ansichten**, alle V → ∅. Es sind `330808f6`, `38e0ff49`, `73b309ed` und `e3bce51c` in je 32 Grundkursansichten: alle Länder außer Baden-Württemberg und Bayern, dazu die bundesweite Familie. In Hessen sind es `de-he-gk`, `de-he-gk-g8`, `de-he-gk-g9` und `de-he-sekii-gk`.
-- **Mit der Kursregel** (Pull Request #398, noch nicht auf `main`: eine Aufgabe gehört nur zum Kurs, wenn alles, was sie verlangt, zum Kurs gehört): **192 Rollen in denselben 32 Ansichten**, alle V → ∅. Dazu kommen `09f2cdbd` (Physik) und `ae5010cc` (Mathematik) in je 32 Ansichten.
+- **Ohne Kursregel** (Projektion vor Pull Request #398): **128 Rollen in 32 Ansichten**, alle V → ∅. Es sind `330808f6`, `38e0ff49`, `73b309ed` und `e3bce51c` in je 32 Grundkursansichten: alle Länder außer Baden-Württemberg und Bayern, dazu die bundesweite Familie. In Hessen sind es `de-he-gk`, `de-he-gk-g8`, `de-he-gk-g9` und `de-he-sekii-gk`.
+- **Mit der Kursregel** (Pull Request #398: eine Aufgabe gehört nur zum Kurs, wenn alles, was sie verlangt, zum Kurs gehört): **192 Rollen in denselben 32 Ansichten**, alle V → ∅. Dazu kommen `09f2cdbd` (Physik) und `ae5010cc` (Mathematik) in je 32 Ansichten. Die Kursregel ist über die Merges von `main` (`0c60f9ba5e`, `f5b74c3f7a`, `3de28afb5c`) auch in diesem Zweig; so liest das Backend dieses Zweigs die Ansichten.
+
+Beide Zählungen gelten unverändert auf dem gemergten Stand: `main` ändert seit der Merge-Basis weder einen Katalog noch eine Physikansicht noch die Zuordnungen, und die Funktionen des Dashboards, die die Zählung nutzt, sind dieselben.
 
 ## Ansichten
 
@@ -131,7 +133,9 @@ Das Ergebnis ist Block für Block dasselbe wie bei den Fällen 6 bis 8 zusammen 
 
 Mit E liest der Plan in 56 bestehenden Grundkursblöcken außerdem 1 bis 59 weitere Ziele aus. Eines davon, `09f2cdbd`, verlässt den Grundkurs erst mit Fall 6 unter der Kursregel aus #398. Die übrigen 58 nimmt die Kursregel schon auf dem Ausgangsstand heraus. Das ist eine Wirkung von E, nicht von Fall 6, denn der Vergleichslauf des Ausgangsstands lief ohne E.
 
-**Hessischer Q2-Schnitttest** (`hessianQ2CutKeepsHistoricalPlanSelections`, elf Blöcke aus `backend/src/test/resources/fixtures/he-physics-q2-before-cut-20261204.json`): ohne E und mit E je 10 von 11. Rot ist beide Male `GK,preparation`, der Block „Notwendige Grundlagen“ mit dem Ziel `e3bce51c`. Ohne E wird er als veraltet gelesen, mit E scheitert die Prüfung des Fokus nach der Wiederherstellung, aus demselben Grund wie die sechs Blöcke oben.
+**Auf dem gemergten Stand mit E** (`94300b1cd6`, E mit #426 auf `main`): Die 152 Blöcke sind mit dem Backend dieses Zweigs noch einmal eingespielt, nun mit E in seiner endgültigen Fassung. 146 bestehen. Gegenüber dem Lauf „Fall 6 mit E“ oben ist das Block für Block dasselbe: dieselben ausgelesenen Ziele in allen 152 Blöcken, dieselben verglichenen Felder. Die sechs Blöcke „Notwendige Grundlagen“ bestehen jetzt Wiedergabe, Sicherung und Fokusprüfung nach D4. Nur der anschließende Messschritt `resolveLearningPlanGoalIds` auf ihren Abschnitt antwortet mit 400, denn den Abschnitt gibt es nicht mehr. Der Testfall des Zweigs ruft diesen Schritt nach D4 nicht mehr auf.
+
+**Hessischer Q2-Schnitttest** (`hessianQ2CutKeepsHistoricalPlanSelections`, elf Blöcke aus `backend/src/test/resources/fixtures/he-physics-q2-before-cut-20261204.json`): ohne E und mit E je 10 von 11. Rot ist beide Male `GK,preparation`, der Block „Notwendige Grundlagen“ mit dem Ziel `e3bce51c`. Ohne E wird er als veraltet gelesen, mit E scheitert die Prüfung des Fokus nach der Wiederherstellung, aus demselben Grund wie die sechs Blöcke oben. Auf dem gemergten Stand mit E und der D4-Anpassung (Abschnitt „Entscheidung D4“) sind es 11 von 11.
 
 **Ein aktives Ziel außerhalb eines Plans.** Hat eine lernende Person im Grundkurs eines der vier Kondensatorziele als aktives Ziel, kann es beim nächsten Aufruf der Frontier entfallen, auch ohne Plan (`backend/src/main/java/com/skillpilot/backend/service/LearnerService.java`, um Zeile 11108). Das ist nicht gemessen.
 
@@ -147,7 +151,7 @@ Der Koordinator hat am 7. Dezember 2026 Möglichkeit A gewählt: Der Abschnitt b
 
 Dieselbe Regel gilt für die vier `physics-context-acquisition-…`-Abschnitte in `de-sl-sekii-gk` und `de-de-gym-sekii-physics-gk` (Abschnitt „Ansichten“); gemessen ist nur Hessen.
 
-Der Testfall `GK,preparation` wird erst angepasst, wenn E auf `main` ist. Dann erwartet er: Der Plan ist veraltet, nach der Wiederherstellung steht der Standardfokus `bf980fff` (Physik), und die gespeicherten Blöcke bleiben unverändert.
+E ist mit #426 auf `main` und über den dritten Merge in diesem Zweig. Danach ist der Testfall `GK,preparation` in `hessianQ2CutKeepsHistoricalPlanSelections` angepasst. Der Plan ist vor und nach dem Einspielen der Sicherung veraltet. Danach steht der Standardfokus `bf980fff` (Physik), die gespeicherten Blöcke bleiben unverändert, und der Fall endet dort. Der geteilte Helfer `replayHistoricalHessianBlock` erwartet einen ersetzten Fokus nur, wenn `LearnerService.learningPlanFocusResolves` für den gespeicherten Abschnitt `false` meldet. Jede andere Wiedergabe behält ihren Fokus wie bisher.
 
 ## Reifestufen
 
@@ -163,9 +167,11 @@ Reifestufen, Regeln und Geltungsbereiche bleiben gleich. **Physik bleibt M7.**
 
 Die eingecheckten Dateien stammen aus einem anderen Lauf. Vor dem Zusammenführen wurde deshalb nur der Zeitstempel des Ausgangslaufs auf den eingecheckten gesetzt. Danach liefen alle drei Dateien ohne Konflikt durch.
 
+Nach jedem der drei Merges von `main` (`0c60f9ba5e`, `f5b74c3f7a`, `3de28afb5c`) ist die Statusdatei im schlanken Baum noch einmal erzeugt. Sie gleicht jeweils der Erzeugung vor dem Merge bis auf den Zeitstempel. `main` hat die drei Dateien seit der Merge-Basis nicht geändert; sie bleiben deshalb, wie sie sind.
+
 ## Läufe
 
-Alle Läufe liefen im schlanken Arbeitsbaum auf dem Stand dieses Zweigs.
+Alle Läufe liefen im schlanken Arbeitsbaum, zuerst auf dem Stand vor den Merges von `main` (`93ce669fde`), dann auf den gemergten Ständen `1de177a1a7` und `94300b1cd6` (Unterabschnitt „Gemergter Stand“).
 
 **Curriculum-Schritte** (82; Logs außerhalb des Repositorys unter `tmp/kk-handover/ci/logs-k6/`): 80 grün, 2 rot.
 
@@ -176,6 +182,32 @@ Alle Läufe liefen im schlanken Arbeitsbaum auf dem Stand dieses Zweigs.
 
 **Backend:** `ClaudeV1CompletionRouteIntegrationTest` und 17 weitere Klassen, die Katalog, Ansichten und Pläne lesen, ohne E und mit E. Rot ist außer den Messfällen der Planwiedergabe nur `hessianQ2CutKeepsHistoricalPlanSelections` mit `GK,preparation` (Abschnitt „Gespeicherte Lernpläne“). Alle übrigen Tests der 18 Klassen sind grün, mit E auch `LearnerControllerIntegrationTest` (39 von 39). Ein voller Backendlauf ist nicht gemacht. Die Messmethoden gehören nicht zum Zweig.
 
+### Gemergter Stand
+
+`main` ist dreimal als Merge-Commit hereingeholt: `0c60f9ba5e` (MQ4, #420, #421, #424 und die Kursregel #398) in `dbe3ea210b`, dann `f5b74c3f7a` (#422, Gliederung der hessischen Mathematik-Mittelstufe) in `1de177a1a7`, dann `3de28afb5c` (E #426, #423, #425) in `94300b1cd6`. Alle drei Merges liefen ohne Konflikt. Der dritte ändert keine Datei unter `curricula/`. `main` ändert seit der Merge-Basis weder einen Katalog noch eine Physikansicht noch die Zuordnungen. Die Bindung `app/scripts/config/math-foreign-acquisition-demand-v2.json` ist auf `1de177a1a7` mit ihrem Erzeuger `scripts/generate_mathematics_foreign_acquisition_policy.py` neu erzeugt und bytegleich.
+
+**Curriculum-Schritte** (82; Logs unter `tmp/kk-handover/ci/logs-k6m/`): 81 grün. Rot ist nur das Artefakt `test:deep-understanding-rollout` („mathematik must retain M7“). `test:goal-book-pipeline` lief diesmal mit Umgebung und ist grün.
+
+**Backend auf `1de177a1a7`:** `ClaudeV1CompletionRouteIntegrationTest` mit der Planmessung, die 17 Klassen und sieben Klassen, die `main` geändert hat und die Physik lesen. 24 der 25 Klassen sind grün. Die Route-Klasse lief neben den Curriculum-Schritten und kippte ab dem 42. Messfall. Jeder Plan meldete dort „coverage unavailable“, danach scheiterte jedes `@BeforeEach` mit dem Status „unavailable“ (1057 Folgefälle).
+
+Die Ursache: Der Schritt `test:stage-plan-materialization` legt mit `app/scripts/testCompositionViewEditorWrites.ts` kurz einen Ordner `.editor-write-test-*` im echten `curricula/DE/Gymnasium/composition-views` an. `CompletionProfileCatalog.verifyPinnedGeneration` prüft alle zwei Sekunden die Menge der Laufzeitdateien unter `curricula/`. Sieht es eine Änderung, schaltet es den Abschlusskatalog bis zum Ende der JVM ab. Das ist eine Störung durch den gleichzeitigen Lauf, kein Fehler von Fall 6 und keiner der Merges. Ein Backendlauf läuft deshalb nie neben den Curriculum-Schritten im selben Arbeitsbaum.
+
+**Backend auf `94300b1cd6` mit der D4-Anpassung**, allein ohne Curriculum-Schritte. Gelaufen sind `ClaudeV1CompletionRouteIntegrationTest` mit der Planmessung sowie die Klassen, die die Merges berühren oder gespeicherte Pläne lesen:
+
+- `CourseTaskScopeIntegrationTest`
+- `LearnerLearningPlanServiceIntegrationTest`
+- `LearnerLearningPlanServiceTest`
+- `LearnerServiceTest`
+- `PlanUnitEntryRestoreIntegrationTest`
+- `LearnerControllerIntegrationTest`
+- `LearningPlanFormerViewSectionIntegrationTest`
+- `LearnerPlanningScopeServiceTest`
+- `CoachSubjectContinuationIntegrationTest`
+
+Alle Tests des Zweigs sind grün, auch `hessianQ2CutKeepsHistoricalPlanSelections` mit 11 von 11. Rot sind nur sechs Fälle der Planmessung (Abschnitt „Gespeicherte Lernpläne“). Die Messmethode gehört nicht zum Zweig.
+
 ## Dashboard
 
 `p2-he-ph-2` (Hessen, Oberstufe), gemessen mit den Funktionen von `scripts/progress_dashboard.py` auf `22987edff2` und auf dem Commit dieses Pakets: `incourse` steigt von 474 auf 475 von 505. `placed` 114/116, `sized` 67/68, `ordered` 24/24 und `family` 505/505 bleiben. Der Zähler sieht nur direkte Kanten; die vollständige Hülle ist oben im Abschnitt „Katalogänderung“ geprüft.
+
+Das Dashboard von `main` wendet seit #398 die Kursregel an. Mit diesem Code gemessen hat `main` 487 von 505 und der gemergte Stand 489, nach beiden Merges gleich (`0c60f9ba5e` und `dbe3ea210b`, `f5b74c3f7a` und `1de177a1a7`). Der dritte Merge ändert weder eine Curriculum-Datei noch das Dashboard. Über alle Physikansichten verlassen genau zwei Ziele die Liste „über den Kurs hinaus“: `ef0f2391` (Fall 6) und `6f896466` „Sterntypen und Entwicklung“. Das zweite ist Fall 4 (`0f0df0b44f`); er liegt in der Basis dieses Zweigs und ist noch nicht auf `main`. Die übrigen Zähler bleiben.
