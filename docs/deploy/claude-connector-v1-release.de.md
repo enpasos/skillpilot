@@ -400,7 +400,10 @@ Erst nachdem `node scripts/check_claude_connector_v1_release.mjs
    kein Tool wegen fehlendem Titel oder fehlender Annotation markiert. Der Katalog enthält die
    vierzehn Basis-Tools und, solange der Abschluss-Workflow des Backends verfügbar ist,
    `confirm_skillpilot_completion_contract` und `choose_skillpilot_completion_route`: in der
-   Produktion sechzehn Tools;
+   Produktion sechzehn Tools. Lesen Sie die Beschreibungen, die das Portal zeigt: Es muss der
+   Wortlaut des Commits sein, den die Produktion ausführt. Eine Claude-Sitzung behält die
+   Tool-Liste, die sie bei ihrem Start geladen hat; verbinden Sie nach einem Deployment neu, wenn
+   ein früherer Wortlaut erscheint;
 5. übernehmen Sie die geprüften Listing- und Use-Case-Werte aus
    `ai/claude/connector-v1/directory-listing.json`;
 6. laden Sie bereinigte Screenshots hoch, die beide MCP Apps in ihren echten
@@ -410,8 +413,35 @@ Erst nachdem `node scripts/check_claude_connector_v1_release.mjs
    Testzugang, wenn ein Eintrag in die Verified-Prüfung geht. Das Reviewer-Profil mit
    Beispieldaten und sein Reset werden für diese Anfrage vorbereitet und gehen dann über den
    freigegebenen sicheren Kanal;
-8. bestätigen Sie alle erforderlichen Richtlinien-Erklärungen; und
+8. bestätigen Sie alle erforderlichen Richtlinien-Erklärungen, jede nur, wenn sie für den Commit
+   zutrifft, den die Produktion ausführt (Liste unten); und
 9. lesen Sie vor dem Absenden die abschließende Portal-Zusammenfassung.
+
+Am 7. Dezember 2026 hatte das Formular des Portals für einen Konnektor sieben Schritte:
+Serververbindung, Tools, Listing, Test und Start, Umgang mit Daten, Compliance und Prüfung. Der
+Schritt Compliance verlangte sieben Erklärungen, alle verpflichtend:
+
+1. "I have read and understand the MCP Directory developer guidelines."
+2. "My server calls our own first-party APIs (or APIs we legitimately proxy with permission)."
+3. "My MCP server does not transfer money, cryptocurrency, or other financial assets on a user's
+   behalf."
+4. "My MCP server does not use AI models to generate images, video, or audio."
+5. "Tool descriptions contain no instructions about model behavior, other tools, or external
+   instruction sources, and no hidden or encoded text."
+6. "My MCP server does not collect conversation data beyond what is needed for its function."
+7. "Public documentation for this MCP server will be live by the publish date."
+
+Die Einreichung dieses Tages endete an der fünften: Zehn Tool-Beschreibungen sagten dem Coach, wie
+er sich verhalten soll. Seit Pull Request #421 sagt eine Tool-Beschreibung, was das Tool tut, wann
+es benutzt wird, was es entgegennimmt und was es zurückgibt, und
+`ClaudeV1McpContractTest.toolDescriptionsDescribeTheToolAndCarryNoInstructionOnModelBehaviour`
+hält jede Beschreibung daran fest. Die sechste stützt sich auf die Regel, dass kein Chattext ins
+Backend fließt, die siebte auf den Nachweis des Gates `public-docs-online`. Die Prüfkriterien von
+Anthropic (`https://claude.com/docs/connectors/building/review-criteria.md`) verlangen außerdem
+`destructiveHint: true` für ein Tool, das Daten ändert; jedes SkillPilot-Tool trägt
+`destructiveHint: false` aus dem Grund, den Abschnitt 8.3 des
+[Connector-Konzepts](claude-connector-v1-concept.md) nennt, keine Erklärung fragt danach, und eine
+Antwort folgt auf den Einwand eines Prüfers.
 
 Anthropic prüft die Einreichung automatisch und listet sie standardmäßig als
 **Community**-Konnektor. Das Etikett **Verified** lässt sich nicht beantragen; es folgt nur aus
@@ -489,7 +519,13 @@ entschieden, dass der Test alle Werkzeuge und beide MCP Apps abdeckt. Der Lauf
 Produktion lief durchgehend auf dem Build `2a7e49df824d`. Er hat neun von neun Szenarien
 bestanden, alle 15 Connector-Werkzeuge aufgerufen und das Lernzielbild sowie die
 Lernkarten-Komponente genutzt, und kein Testlernender blieb übrig. Der Product Owner hat ihn am
-7. Dezember 2026 angenommen, und der Plugin-Nachweis nennt jetzt diesen Lauf.
+7. Dezember 2026 angenommen, und der Plugin-Nachweis nannte danach diesen Lauf. Pull Request #421
+hat die Tool-Beschreibungen geändert, die der Coach liest; deshalb ließ er den Test am selben
+Abend auf diesem Build neu laufen: Der Lauf `2026-12-07T22-24-44.457Z` hat, während die Produktion
+durchgehend auf dem Build `4ea5e2ce2b6d` lief, neun von neun Szenarien mit allen
+15 Connector-Werkzeugen und beiden MCP Apps bestanden, und kein Testlernender blieb übrig. Der
+Plugin-Nachweis nennt jetzt diesen Lauf und wartet auf seine Annahme; bis dahin ist das Gate in
+beiden Dossiers offen.
 
 Am 5. Dezember 2026 hat der Product Owner entschieden, was außerdem als Nachweis zählt. Die vier
 gemeinsamen Sicherheitsnachweise (24-Stunden-Lernsitzung, Trennung von OAuth und Lernsitzung,

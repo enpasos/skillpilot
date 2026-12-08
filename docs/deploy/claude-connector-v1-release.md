@@ -398,7 +398,10 @@ Only after `node scripts/check_claude_connector_v1_release.mjs
    portal flags no tool for a missing title or annotation. The catalogue holds
    the fourteen base tools and, while the backend completion workflow is
    available, `confirm_skillpilot_completion_contract` and
-   `choose_skillpilot_completion_route`: sixteen tools on production;
+   `choose_skillpilot_completion_route`: sixteen tools on production. Read
+   the descriptions the portal shows: they must be the wording of the commit
+   production runs. A Claude session keeps the tool list it loaded at its
+   start, so after a deployment connect anew if an earlier wording appears;
 5. copy the reviewed listing and use-case values from
    `ai/claude/connector-v1/directory-listing.json`;
 6. upload sanitized screenshots that show both MCP Apps in their real
@@ -408,8 +411,40 @@ Only after `node scripts/check_claude_connector_v1_release.mjs
    test access by email only when a listing goes to Verified review. The
    reviewer profile with sample data and its reset are prepared for that
    request and then go through the approved secure channel;
-8. complete all required policy acknowledgements; and
+8. complete all required policy acknowledgements, each only if it is true
+   for the commit production runs (list below); and
 9. read the final portal summary before submitting.
+
+On 7 December 2026 the portal's form for a connector had seven steps: server
+connection, tools, listing, test and launch, data handling, compliance and
+review. Its compliance step asked for seven acknowledgements, all required:
+
+1. "I have read and understand the MCP Directory developer guidelines."
+2. "My server calls our own first-party APIs (or APIs we legitimately proxy
+   with permission)."
+3. "My MCP server does not transfer money, cryptocurrency, or other financial
+   assets on a user's behalf."
+4. "My MCP server does not use AI models to generate images, video, or
+   audio."
+5. "Tool descriptions contain no instructions about model behavior, other
+   tools, or external instruction sources, and no hidden or encoded text."
+6. "My MCP server does not collect conversation data beyond what is needed
+   for its function."
+7. "Public documentation for this MCP server will be live by the publish
+   date."
+
+The submission of that day stopped at the fifth: ten tool descriptions told
+the coach how to behave. Since pull request #421 a tool description says what
+the tool does, when it is used, what it takes and what it returns, and
+`ClaudeV1McpContractTest.toolDescriptionsDescribeTheToolAndCarryNoInstructionOnModelBehaviour`
+holds every description to that. The sixth rests on the rule that no chat
+prose flows into the backend, the seventh on the record of the gate
+`public-docs-online`. Anthropic's review criteria
+(`https://claude.com/docs/connectors/building/review-criteria.md`) also ask
+for `destructiveHint: true` on a tool that modifies data; every SkillPilot
+tool carries `destructiveHint: false` for the reason given in Section 8.3 of
+the [connector concept](claude-connector-v1-concept.md), no acknowledgement
+asks for it, and an answer follows a reviewer's objection.
 
 Anthropic scans the submission automatically and by default lists it as a
 **Community** connector. The **Verified** label cannot be applied for; it
@@ -490,8 +525,13 @@ both MCP Apps. Run `2026-12-07T05-48-09.310Z` was the first to do so. It ran
 with SkillPilot Coach 1.2.2, with production on build `2a7e49df824d`
 throughout. It passed nine of nine scenarios, called all 15 connector tools
 and used the goal image and the card component, and no test learner was left.
-The Product Owner approved it on 7 December 2026, and the plugin record now
-names this run.
+The Product Owner approved it on 7 December 2026, and the plugin record then
+named this run. Pull request #421 changed the tool descriptions the coach
+reads, so he had the test run anew on that build the same evening: run
+`2026-12-07T22-24-44.457Z`, with production on build `4ea5e2ce2b6d`
+throughout, passed nine of nine scenarios with all 15 connector tools and
+both MCP Apps and left no test learner. The plugin record names this run now
+and waits for his approval; until then the gate is open in both dossiers.
 
 On 5 December 2026 the Product Owner decided what else counts as evidence.
 The four shared security records (24-hour learning session, separation of
