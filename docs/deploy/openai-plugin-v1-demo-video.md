@@ -17,10 +17,11 @@ Fünf Kapitel zeigen ausschließlich ChatGPT im Webbrowser:
 
 | Kapitel | Sichtbarer Nachweis |
 | --- | --- |
-| P1/P2 | In getrennten Starts aus SkillPilot das von AutoPilot gewählte Ziel ohne Auswahlliste beginnen, dann die Orientierung mit persönlicher Rückfrage und Lernzielbild zeigen. |
-| P3 | In Physik „Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen“ abschließen, die freigegebene Karte im Kartenfenster aufdecken und bewerten. Den neuen Wiederholungstermin prüfen. Anschließend die Kartenprüfung anfordern und dem Speichern des Ergebnisses zustimmen. |
+| P1 | Englische Sitzung im Kurs zur linearen Algebra starten. „Start Linear Algebra“ ist bereits aktiv. Nach der gesonderten Abschlussbestätigung den Wechsel zu „Start the vector refresher“ zeigen. |
+| P2 | In einer neuen deutschen Sitzung den Einstieg in die Mathematik-Oberstufe mit persönlicher Rückfrage und Lernzielbild zeigen. |
+| P3 | Mit Fokus auf „Impuls und Stöße“ und ausgeschaltetem AutoPilot den Einstieg „Zwei Gleiter vor dem Zusammenstoß“ und danach „Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen“ abschließen. Die eine freigegebene Karte aufdecken, mit „Gewusst“ bewerten und anschließend die Kartenprüfung mit getrennter Abschlussbestätigung zeigen. |
 | P4 | Abgabe einer Prüfungsantwort und vollständige Bewertung |
-| P5 | In der hessischen Mathematikansicht die „Einführungsphase“ als übergeordneten Fokus für „E.1 Funktionen und ihre Darstellung“ anzeigen lassen und erst nach Zustimmung dorthin wechseln. |
+| P5 | Ohne aktives Ziel in der hessischen Mathematikansicht die „Einführungsphase“ als übergeordneten Fokus für „E.1 Funktionen und ihre Darstellung“ anzeigen lassen und erst nach Zustimmung dorthin wechseln. |
 | D1 | Gemeinsamer Tagesplan für Mathematik und Physik, Weiterlernen und ausdrücklicher Fachwechsel |
 
 Der reguläre SkillPilot-Knopf „Lernen mit ChatGPT starten“ öffnet die
@@ -84,8 +85,9 @@ oder Zugangsdaten selbst bitte nicht mitteilen.
 - `review-build` erstellt frische, wegwerfbare Testlernstände über die normalen
   Web-APIs. Die aufgezeichnete Weboberfläche erzeugt jeweils die Lernsession.
   Erst deren unveränderte Startnachricht wird an ChatGPT gesendet. Die
-  vorhandene Vorlage deckt den neuen AutoPilot-Fall P1 noch nicht ab.
-  Diese Szene mit dem vorbereiteten P1-Lernstand gesondert aufnehmen.
+  Aufnahmevorlage enthält fünf Kapitel. Für die zusätzliche P1-Szene den eigenen
+  vorbereiteten Lernstand wählen und die Sitzung auf Englisch starten. P3 und
+  P5 mit den Lernschritten aus der aktuellen Fallbeschreibung aufnehmen.
 - Die Pipeline zeichnet den echten Browser auf, maskiert geschützte Angaben,
   prüft sichtbare Ergebnisse und erstellt englischen Sprechertext, Untertitel
   und MP4. Sprechertext und Sprachausgabe verbrauchen API-Guthaben.

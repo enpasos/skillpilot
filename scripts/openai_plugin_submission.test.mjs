@@ -31,7 +31,7 @@ test('all portal and internal cases validate without asserting model acceptance'
   const { draft, preparation } = generateSubmission(input)
   assert.equal(draft.test_cases.length, 5)
   assert.equal(draft.negative_test_cases.length, 3)
-  assert.equal(preparation.internalCaseIds.length, 10)
+  assert.equal(preparation.internalCaseIds.length, 11)
   assert.equal(preparation.state, 'PREPARED_NOT_SUBMITTED')
   assert.equal(preparation.evidence.chatgptWebAcceptance, 'pending')
   assert.equal(draft.status, undefined)
@@ -46,6 +46,7 @@ test('all portal and internal cases validate without asserting model acceptance'
     for (const step of suite.fixtures[testCase.fixture].steps) assert.ok(row.description.includes(step))
     for (const turn of testCase.turns.filter(entry => entry.kind === 'ui')) assert.ok(row.description.includes(turn.text))
     if (testCase.kind === 'negative') assert.equal(row.tools_triggered, 'No SkillPilot tool calls.')
+    else assert.deepEqual(row.tools_triggered.split(/, |\n/u), testCase.tools.required)
   }
   assert.match(draft.test_cases[2].user_prompt, /Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen/u)
 })

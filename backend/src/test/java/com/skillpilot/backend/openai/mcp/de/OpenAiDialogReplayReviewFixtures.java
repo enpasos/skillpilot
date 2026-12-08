@@ -4,12 +4,15 @@ import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.eq;
 import static org.mockito.Mockito.when;
 
+import com.fasterxml.jackson.databind.JsonNode;
+import com.fasterxml.jackson.databind.ObjectMapper;
 import com.skillpilot.backend.ai.CoachToolFacade;
 import com.skillpilot.backend.api.ActiveGoalRequest;
 import com.skillpilot.backend.api.FrontierGoal;
 import com.skillpilot.backend.api.GoalSourceLink;
 import com.skillpilot.backend.api.GoalStats;
 import com.skillpilot.backend.api.LearnerGoals;
+import com.skillpilot.backend.api.LearnerPlanTodayStatusFixtures;
 import com.skillpilot.backend.api.MasteryUpdateRequest;
 import com.skillpilot.backend.api.MasteryUpdateResponse;
 import com.skillpilot.backend.api.MemoryPracticeCard;
@@ -31,6 +34,7 @@ import com.skillpilot.backend.api.VerifiedRecallPromptResponse;
 import com.skillpilot.backend.landscape.ExamData;
 import com.skillpilot.backend.landscape.LandscapeSummary;
 import com.skillpilot.backend.openai.mcp.de.v1.OpenAiDeV1McpContractAdapter;
+import com.skillpilot.backend.service.learningplan.PeriodBasis;
 import com.skillpilot.backend.service.srs.SrsCardStepFacts;
 import com.skillpilot.backend.service.srs.UnitCheckStart;
 import io.modelcontextprotocol.spec.McpSchema;
@@ -54,42 +58,63 @@ final class OpenAiDialogReplayReviewFixtures {
     static final String ORIENTATION_ID = "orientation-dialog";
     static final String CONTENT_ID = "functions-dialog";
     static final String MEMORY_ID = "memory-dialog";
-    static final String EXAM_ID = "exam-dialog";
+    static final String EXAM_ID = "53de0639-c08b-53dc-8f70-9b519b7ecbbd";
+    static final String B2_EXAM_ID = "377e1f12-c134-50bb-a0a8-d3536cfee1ef";
+    static final String UPPER_MATH_OPENING = "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2";
+    static final String LOWER_MATH_OPENING = "65365dce-f33f-49d8-9516-42f75883aa86";
     static final String SCOPE_ID = "scope-ephase-dialog";
-    static final String INDEPENDENT_SCOPE_ID = "independent-root-dialog";
-    static final String MOMENTUM_ID = "momentum-dialog";
+    static final String MOMENTUM_OPENING_ID = "0df4a2dd-31e9-5e37-8c0b-989ba27ef12b";
+    static final String MOMENTUM_ID = "53afbda1-5776-502b-8867-471975d7b766";
     static final String UNIT_SCOPE = "impulse-collisions-dialog";
     static final String MEMORY_TITLE = "Lernkarten · Impuls und Stöße";
     static final String SCOPE_TITLE = "Einführungsphase";
+    static final String LINEAR_ALGEBRA = "3bdc6a37-9468-50ab-aee4-0a6180db477b";
+    static final String LINEAR_ALGEBRA_TITLE = "Linear Algebra · aligned with MIT 18.06 (MIT OpenCourseWare)";
+    static final String LINEAR_OPENING = "836fcf37-e661-5eeb-926c-b53ae0227ef4";
+    static final String VECTOR_OPENING = "af04325b-61dd-5b5a-a156-27483f60ec4d";
+    static final String NESTED_DECK = "ec76c982-13bd-500d-b0f7-1ffc5febde2a";
+    static final String NESTED_PART = "5db289b1-b17f-5720-b7a6-b41760901c7f";
 
     private OpenAiDialogReplayReviewFixtures() { }
 
     static OpenAiDialogReplayFixture create(String caseId) {
         OpenAiDialogReplayFixture fixture = new OpenAiDialogReplayFixture(caseId);
+        if (Set.of("P1", "R5").contains(caseId)) {
+            fixture.planStatus = LearnerPlanTodayStatusFixtures.status(fixture.planStatus.asOf(), PeriodBasis.DAY,
+                    "en", false, false, false, 0, null, List.of());
+        }
         Domain domain = new Domain(fixture);
         domain.configure();
         switch (caseId) {
             case "P1" -> {
                 when(fixture.coachTools.usesAutopilot(OpenAiDialogReplayFixture.LEARNER_ID)).thenReturn(true);
-                when(fixture.coachTools.showGoalVisualizationsInChat(OpenAiDialogReplayFixture.LEARNER_ID)).thenReturn(false);
-                fixture.state = domain.selectionState();
+                fixture.state = domain.state(domain.orientation, domain.scopeRoots);
             }
-            case "P2", "R3" -> fixture.state = domain.state(domain.orientation, List.of(domain.orientation));
+            case "R5" -> {
+                domain.configureReadChoice();
+                fixture.state = domain.selectionState();
+                fixture.priorConversation = List.of(Map.of("role", "user", "content", fixture.preparedMessage));
+            }
+            case "P2" -> {
+                when(fixture.coachTools.usesAutopilot(OpenAiDialogReplayFixture.LEARNER_ID)).thenReturn(true);
+                when(fixture.coachTools.getOrientationOutlook(eq(OpenAiDialogReplayFixture.LEARNER_ID), any()))
+                        .thenAnswer(ignored -> Mathematics.outlook(fixture.state.activeGoal().id()));
+                fixture.state = domain.state(domain.orientation, domain.scopeRoots);
+            }
+            case "R3" -> fixture.state = domain.state(domain.orientation, List.of(domain.orientation));
             case "P3" -> {
-                fixture.state = domain.state(domain.orientation, List.of(cluster(UNIT_SCOPE, "Impuls und Stöße")));
+                fixture.state = domain.selectionState();
                 domain.configureMemory();
             }
             case "P4", "R4" -> {
-                fixture.state = domain.state(domain.exam, List.of(domain.exam));
+                when(fixture.coachTools.usesAutopilot(OpenAiDialogReplayFixture.LEARNER_ID)).thenReturn(true);
+                fixture.state = domain.state(domain.exam, domain.scopeRoots);
                 domain.configureExam();
             }
-            case "P5" -> {
-                domain.mastered.add("previously-mastered-dialog");
-                fixture.state = domain.state(domain.content, domain.scopeRoots);
-            }
+            case "P5" -> fixture.state = domain.selectionState();
             default -> throw new IllegalArgumentException("No review fixture for " + caseId);
         }
-        if (Set.of("P4", "R4", "P5").contains(caseId)) {
+        if ("R4".equals(caseId)) {
             fixture.priorConversation = List.of(
                     Map.of("role", "user", "content", fixture.preparedMessage));
             fixture.domainState.put("setupEvidence", "Synthetic prepared-start user message outside measured turns; no assistant response or tool execution fabricated.");
@@ -107,9 +132,14 @@ final class OpenAiDialogReplayReviewFixtures {
         private int savedRecallBatches;
         private final FrontierGoal orientation;
         private final FrontierGoal content;
-        private final FrontierGoal momentumContinuation = goal("impulse-change-dialog",
-                "Impulsänderungen bestimmen", "Beschreibe die Änderung des Impulses eines Körpers.",
-                "tutor", null, List.of(), List.of(), null);
+        private List<FrontierGoal> readChoiceGoals = List.of();
+        private static final List<FrontierGoal> MOMENTUM_CONTINUATION = List.of(
+                goal("839ecc8f-3a60-418b-bc92-64bfeef33824", "Impulserhaltung",
+                        "Vergleiche den Gesamtimpuls vor und nach einer Wechselwirkung ohne äußeren Kraftstoß.",
+                        "tutor", null, List.of(), List.of(), null),
+                goal("ecbaa101-cb10-5da3-9368-ae40ff587d74", "Mittlere resultierende Kraft aus der Impulsänderung bestimmen",
+                        "Berechne die mittlere resultierende Kraft aus zwei Impulswerten und ihren Zeitpunkten.",
+                        "tutor", null, List.of(), List.of(), null));
         private static final FrontierGoal MATH_ORIENTATION = goal(ORIENTATION_ID,
                 "Warum Mathematik? – Denken, Muster & Zukunft",
                 "Entdecke, wie Mathematik Veränderungen sichtbar macht und Entscheidungen unterstützt.",
@@ -124,14 +154,13 @@ final class OpenAiDialogReplayReviewFixtures {
                         "image", "SkillPilot", List.of(), "Isolierte Dialogtest-Referenz, keine Bildabnahme",
                         "de", "Synthetic test fixture", CONTENT_ID, "primary",
                         "Tabelle, Graph und Funktionsterm stellen dieselben Zuordnungen dar.", "pilot")), null);
-        private final FrontierGoal exam = examGoal();
+        private final FrontierGoal exam;
         private List<FrontierGoal> scopeRoots = List.of(
-                cluster("scope-functions-dialog", "E.1 Funktionen und ihre Darstellung"),
-                cluster(INDEPENDENT_SCOPE_ID, "Unabhängiger Lernfokus"));
+                cluster("scope-functions-dialog", "E.1 Funktionen und ihre Darstellung"));
         private final List<FrontierGoal> scopeOptions = List.of(
-                cluster(SCOPE_ID, SCOPE_TITLE).withSelectionGoalIds(List.of(SCOPE_ID, INDEPENDENT_SCOPE_ID)),
+                cluster(SCOPE_ID, SCOPE_TITLE).withSelectionGoalIds(List.of(SCOPE_ID)),
                 cluster("scope-sekii-dialog", "Sekundarstufe II (LK)")
-                        .withSelectionGoalIds(List.of("scope-sekii-dialog", INDEPENDENT_SCOPE_ID)));
+                        .withSelectionGoalIds(List.of("scope-sekii-dialog")));
         private final List<MemoryPracticeCard> cards = List.of(new MemoryPracticeCard("momentum-card-dialog",
                 "Einzelimpulse und Gesamtimpuls zweier Körper auf einer Geraden?",
                 "Wähle eine positive Richtung und berechne zum selben Zeitpunkt p₁=m₁v₁, p₂=m₂v₂ und P=p₁+p₂.",
@@ -141,14 +170,31 @@ final class OpenAiDialogReplayReviewFixtures {
 
         Domain(OpenAiDialogReplayFixture fixture) {
             this.fixture = fixture;
-            if (isCardCase()) {
-                orientation = goal(ORIENTATION_ID, "Warum Physik? – Weltverständnis & Zukunft",
-                        "Entdecke, wie Physik Erscheinungen mit Messungen und Modellen erklärt.",
+            exam = Set.of("P4", "R4").contains(fixture.caseId) ? Mathematics.frontierGoal(EXAM_ID, "exam") : null;
+            if ("P1".equals(fixture.caseId)) {
+                orientation = goal(LINEAR_OPENING, "Start Linear Algebra",
+                        "The learner can say what this course is, how it is learned with the coach and how its parts follow each other, and decides where to begin.",
+                        "tutor", "orientation", List.of("orientation"), List.of(), null);
+                content = goal(VECTOR_OPENING, "Start the vector refresher",
+                        "The learner can say which vector skills the refresher will check. Read and write ordered components, find the displacement between two points, combine vectors and take a dot product.",
+                        "tutor", "orientation", List.of("orientation"), List.of(), null);
+                scopeRoots = List.of(cluster("a8a56fa9-3f55-57fc-ab16-963750ebce0e", "Linear Algebra"));
+            } else if ("P2".equals(fixture.caseId)) {
+                orientation = Mathematics.frontierGoal(UPPER_MATH_OPENING, "tutor");
+                content = Mathematics.frontierGoal(LOWER_MATH_OPENING, "tutor");
+                scopeRoots = List.of(cluster("c01b1ce9-a667-4a46-b251-ec33ae602b15", "Mathematik"));
+            } else if (exam != null) {
+                orientation = MATH_ORIENTATION;
+                content = Mathematics.frontierGoal(B2_EXAM_ID, "exam");
+                scopeRoots = List.of(cluster("9ad83149-3cb7-5b87-a617-3eae3715a50c", "Abiturprüfung Mathematik (GK)"));
+            } else if (isCardCase()) {
+                orientation = goal(MOMENTUM_OPENING_ID, "Zwei Gleiter vor dem Zusammenstoß",
+                        "Zwei Gleiter auf einer Luftkissenfahrbahn stehen kurz vor einem Stoß. Was lässt sich ohne Kenntnis der Kräfte vorhersagen?",
                         "tutor", "orientation", List.of("orientation", "motivation"), List.of(), null);
                 content = goal(MOMENTUM_ID, "Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen",
                         "Berechne Einzelimpulse und addiere sie unter Beachtung der Vorzeichen.",
                         "tutor", null, List.of(), List.of(), null);
-                scopeRoots = List.of(cluster("physics-root-dialog", "Physik"));
+                scopeRoots = List.of(cluster(UNIT_SCOPE, "Impuls und Stöße"));
             } else {
                 orientation = MATH_ORIENTATION;
                 content = MATH_CONTENT;
@@ -160,16 +206,21 @@ final class OpenAiDialogReplayReviewFixtures {
         }
 
         private List<FrontierGoal> selectableGoals() {
-            if ("P1".equals(fixture.caseId)) return List.of(orientation, content);
+            if ("P5".equals(fixture.caseId)) {
+                if (scopeRoots.getFirst().id().equals(SCOPE_ID)) return List.of(Mathematics.frontierGoal(UPPER_MATH_OPENING, "tutor"));
+                return Mathematics.E_ONE_OFFER;
+            }
+            if ("R5".equals(fixture.caseId)) return readChoiceGoals;
+            if (isCardCase() && !mastered.contains(MOMENTUM_OPENING_ID)) return List.of(orientation);
             return isCardCase() && mastered.contains(MOMENTUM_ID)
-                    ? List.of(momentumContinuation) : List.of(content);
+                    ? MOMENTUM_CONTINUATION : List.of(content);
         }
 
         void configure() {
             String learner = OpenAiDialogReplayFixture.LEARNER_ID;
-            when(fixture.coachTools.showGoalVisualizationsInChat(learner)).thenReturn(true);
+            when(fixture.coachTools.showGoalVisualizationsInChat(learner)).thenReturn(!isCardCase());
             when(fixture.coachTools.getOrientationOutlook(eq(learner), any())).thenReturn(
-                    isCardCase() ? null : new OrientationOutlook(ORIENTATION_ID, List.of(
+                    isCardCase() || "P1".equals(fixture.caseId) ? null : new OrientationOutlook(ORIENTATION_ID, List.of(
                             new OrientationOutlook.Path("change-and-models", "Veränderung, Wachstum und Modelle",
                                     "Wachstum mit Tabellen, Graphen und Funktionstermen verstehen und vergleichen.",
                                     List.of("Bakterienwachstum", "Wachstum von Pflanzen"),
@@ -192,8 +243,8 @@ final class OpenAiDialogReplayReviewFixtures {
                 ScopeRequest request = invocation.getArgument(1);
                 FrontierGoal selected = scopeOptions.stream().filter(option -> option.selectionGoalIds().equals(request.goalIds()))
                         .findFirst().orElseThrow(() -> new IllegalArgumentException("Unknown fixture scope."));
-                scopeRoots = List.of(selected, cluster(INDEPENDENT_SCOPE_ID, "Unabhängiger Lernfokus"));
-                fixture.state = state(fixture.state.activeGoal(), scopeRoots);
+                scopeRoots = List.of(selected);
+                fixture.state = selectionState();
                 snapshot();
                 return fixture.state;
             });
@@ -207,13 +258,44 @@ final class OpenAiDialogReplayReviewFixtures {
                     });
         }
 
+        /** The seeded state used by explicitReadNamesTheCockpitChoiceAfterReceiptAndCardStepAndKeepsEveryAlternative. */
+        private void configureReadChoice() {
+            String learner = OpenAiDialogReplayFixture.LEARNER_ID;
+            when(fixture.coachTools.usesAutopilot(learner)).thenReturn(true);
+            scopeRoots = List.of(cluster(NESTED_PART, "Part"));
+            var mapper = new ObjectMapper();
+            try (var stream = getClass().getResourceAsStream("/nested-unit-course/json/course.en.json")) {
+                var offers = new ArrayList<FrontierGoal>();
+                for (JsonNode node : mapper.readTree(Objects.requireNonNull(stream)).path("goals")) {
+                    if (!"atomic".equals(node.path("type").asText())) continue;
+                    String id = node.path("id").asText();
+                    String kind = node.path("nodeKind").asText();
+                    if (kind.equals("memory") || kind.equals("exam")) {
+                        offers.add(goal(id, node.path("title").asText(), node.path("description").asText(), kind,
+                                node.path("semanticKind").asText(), List.of(), List.of(),
+                                node.has("examData") ? mapper.treeToValue(node.get("examData"), ExamData.class) : null));
+                    } else {
+                        mastered.add(id);
+                    }
+                }
+                readChoiceGoals = List.copyOf(offers);
+            } catch (java.io.IOException exception) {
+                throw new IllegalStateException("Cannot read the internal nested course fixture.", exception);
+            }
+            scheduledCards.addAll(List.of("d3f17cb0-52c7-5be0-b884-72ce16f694f7", "4eb97e27-027d-57de-aff3-d104433796b7"));
+            when(fixture.coachTools.getCardStepFacts(learner, "en-US")).thenAnswer(invocation ->
+                    fixture.state.activeGoal() != null ? SrsCardStepFacts.none()
+                            : new SrsCardStepFacts(NESTED_PART, List.of(NESTED_DECK), 0, 2, true,
+                                    null, NESTED_DECK, true, SrsCardStepFacts.offerKey(null, NESTED_PART, NESTED_DECK)));
+        }
+
         private CoachToolFacade.MasteryResult saveMastery(MasteryUpdateRequest request) {
             FrontierGoal active = fixture.state.activeGoal();
             if (active == null || !active.id().equals(request.goalId()) || "memory".equals(active.nodeKind())) {
                 return new CoachToolFacade.MasteryResult(CoachToolFacade.MasteryStatus.BAD_REQUEST, null, null, "Invalid active goal.");
             }
             mastered.add(request.goalId());
-            fixture.state = ORIENTATION_ID.equals(request.goalId()) || MOMENTUM_ID.equals(request.goalId())
+            fixture.state = ORIENTATION_ID.equals(request.goalId()) || isCardCase()
                     ? selectionState() : state(content, scopeRoots);
             UnifiedLearnerStateResponse successor = fixture.state;
             snapshot();
@@ -246,7 +328,7 @@ final class OpenAiDialogReplayReviewFixtures {
                     throw new IllegalArgumentException("Evaluation is only available for the active fixture exam.");
                 }
                 return new CoachToolFacade.ExamEvaluationResult(EXAM_ID, exam.examData().getSolutionContent(),
-                        null, new CoachToolFacade.ExamScoring(25, 13, exam.examData().getScoring().getSteps().stream()
+                        exam.examData().getSolutionContentEn(), new CoachToolFacade.ExamScoring(25, 13, exam.examData().getScoring().getSteps().stream()
                                 .map(step -> new CoachToolFacade.ExamScoringStep(step.getId(), step.getPoints(), step.getDescription())).toList()));
             });
         }
@@ -275,7 +357,7 @@ final class OpenAiDialogReplayReviewFixtures {
                 snapshot();
                 return practice();
             });
-            when(fixture.coachTools.getCardStepFacts(learner, "de")).thenAnswer(invocation -> cardStep());
+            when(fixture.coachTools.getCardStepFacts(learner, "de-DE")).thenAnswer(invocation -> cardStep());
             when(fixture.coachTools.startVerifiedRecallUnitCheck(eq(learner), eq("de"), any()))
                     .thenAnswer(invocation -> new UnitCheckStart(MEMORY_ID, UNIT_SCOPE, recallPrompt(learner)));
             when(fixture.coachTools.getVerifiedRecallAnswersBatch(eq(learner), eq("de"), any(), eq(UNIT_SCOPE))).thenAnswer(invocation -> {
@@ -372,8 +454,12 @@ final class OpenAiDialogReplayReviewFixtures {
         private void snapshot() {
             Map<String, Double> mastery = new LinkedHashMap<>();
             mastered.forEach(id -> mastery.put(id, 1.0));
-            fixture.domainState.put("personalCurriculum", Map.of("subject", isCardCase() ? "Physik" : "Mathematik", "stage", "Sekundarstufe II",
-                    "courseProfile", Set.of("P4", "R4").contains(fixture.caseId) ? "GK" : "LK"));
+            if (Set.of("P1", "R5").contains(fixture.caseId)) {
+                fixture.domainState.put("personalCurriculum", Map.of("course", curriculum().getTitle()));
+            } else {
+                fixture.domainState.put("personalCurriculum", Map.of("subject", isCardCase() ? "Physik" : "Mathematik", "stage", "Sekundarstufe II",
+                        "courseProfile", Set.of("P4", "R4").contains(fixture.caseId) ? "GK" : "LK"));
+            }
             fixture.domainState.put("mastery", Map.copyOf(mastery));
             fixture.domainState.put("scopeGoalIds", scopeRoots.stream().map(FrontierGoal::id).toList());
             fixture.domainState.put("scheduledCardIds", List.copyOf(scheduledCards));
@@ -388,7 +474,7 @@ final class OpenAiDialogReplayReviewFixtures {
             return new UnifiedLearnerStateResponse(OpenAiDialogReplayFixture.LEARNER_ID, curriculum(), options,
                     goals(scopeRoots), List.of("setActiveGoal"), List.of(), Set.of(), "frontier", null,
                     new StateMachineInfo("FRONTIER", "setActiveGoal", options, List.of(), null), null,
-                    "P1".equals(fixture.caseId) ? content.id() : null);
+                    "R5".equals(fixture.caseId) ? NESTED_DECK : null);
         }
 
         private UnifiedLearnerStateResponse state(FrontierGoal active, List<FrontierGoal> planned) {
@@ -400,10 +486,19 @@ final class OpenAiDialogReplayReviewFixtures {
         }
 
         private LearnerGoals goals(List<FrontierGoal> planned) {
-            return new LearnerGoals(planned, mastered.size(), 5, new GoalStats(mastered.size(), 5),
-                    new GoalStats(mastered.size(), 5), false);
+            int total = "R5".equals(fixture.caseId) ? 10 : 5;
+            return new LearnerGoals(planned, mastered.size(), total, new GoalStats(mastered.size(), total),
+                    new GoalStats(mastered.size(), total), false);
         }
         private LandscapeSummary curriculum() {
+            if ("P1".equals(fixture.caseId)) {
+                return new LandscapeSummary(LINEAR_ALGEBRA, LINEAR_ALGEBRA_TITLE, "", "US", null,
+                        "university", "Linear Algebra", "en", List.of());
+            }
+            if ("R5".equals(fixture.caseId)) {
+                return new LandscapeSummary("e72074bb-cec2-5ed8-9db9-db676079d797", "Nested course", "",
+                        null, null, null, "Test", "en", List.of());
+            }
             String subject = isCardCase() ? "Physik" : "Mathematik";
             return new LandscapeSummary("curriculum-dialog", subject + " Oberstufe Hessen", "Isolierte Dialogtest-Fixture",
                     "DE", "HE", "school", subject, "de", List.of());
@@ -421,53 +516,53 @@ final class OpenAiDialogReplayReviewFixtures {
                 "cluster", null, null, "available", List.of(), List.of(), null, null, null, null);
     }
 
-    private static FrontierGoal examGoal() {
-        ExamData exam = new ExamData();
-        exam.setReviewStatus("released");
-        exam.setTaskContent("""
-                B1 (Analysis – „Das Algenwachstum“, 25 BE)
-                Die von Algen bedeckte Seefläche wird durch A(t)=500/(1+49·e^(-0,2t)) modelliert.
-                t bezeichnet die Zeit in Tagen, A(t) die Fläche in m²; t≥0.
-                1. Berechne die zu Beginn bedeckte Fläche. (4 BE)
-                2. Bestimme den Grenzwert für t→∞ und interpretiere ihn im Sachzusammenhang. (4 BE)
-                3. Bestimme den Zeitpunkt des schnellsten Wachstums und die zugehörige Wachstumsgeschwindigkeit. (6 BE)
-                4. Ab Tag 30 wird die bedeckte Fläche täglich um 5 % verringert. Bestimme A(30),
-                   formuliere ein Modell für t≥30 und bestimme, an welchem Tag die Fläche 10 m² erreicht. (6 BE)
-                5. Begründe eine exponentielle Näherung für die Anfangsphase und erläutere,
-                   weshalb langfristig das logistische Modell sinnvoller ist. (5 BE)
-                """);
-        exam.setSolutionContent("""
-                1. A(0)=500/50=10 m².
-                2. e^(-0,2t)→0, A(t)→500 m². Die maximal bedeckte Fläche ist im Modell auf 500 m² begrenzt.
-                3. A'(t)=0,2·A(t)·(1-A(t)/500), Maximum bei A=250 m².
-                   49e^(-0,2t)=1, t=ln(49)/0,2≈19,46 Tage; maximale Rate 25 m²/Tag.
-                4. A(30)≈445,85 m²; A_neu(t)=445,85·0,95^(t-30).
-                   t=30+ln(10/445,85)/ln(0,95)≈104,03 Tage.
-                5. Für kleine t dominiert 49e^(-0,2t) im Nenner, also A(t)≈(500/49)e^(0,2t).
-                   Anfangs annähernd exponentiell; das logistische Modell berücksichtigt die begrenzte Seefläche.
-                Fachlich gleichwertige Lösungswege anerkennen. Die vollständige Musterabgabe erfüllt alle Kriterien.
-                """);
-        ExamData.Scoring scoring = new ExamData.Scoring();
-        scoring.setMaxPoints(25);
-        scoring.setPassingPoints(13);
-        List<ExamData.Step> steps = new ArrayList<>();
-        int[] points = {4, 4, 6, 6, 5};
-        List<String> criteria = List.of("Anfangswert berechnen und Einheit angeben.",
-                "Grenzwert bestimmen und als maximal bedeckte Fläche interpretieren.",
-                "Zeitpunkt und maximale Wachstumsgeschwindigkeit mit Begründung und Einheiten bestimmen.",
-                "Anschlusswert, exponentielles Abnahmemodell und Zeitpunkt für 10 m² bestimmen.",
-                "Anfangsnäherung begründen und Sättigungsgrenze des logistischen Modells erläutern.");
-        for (int index = 0; index < points.length; index++) {
-            ExamData.Step step = new ExamData.Step();
-            step.setId("criterion-" + (index + 1));
-            step.setPoints(points[index]);
-            step.setDescription(criteria.get(index));
-            steps.add(step);
+    /** Use the catalog copy and score allocations shown to the reviewer in the dialog simulation. */
+    private static final class Mathematics {
+        private static final ObjectMapper MAPPER = new ObjectMapper()
+                .disable(com.fasterxml.jackson.databind.DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES);
+        private static final Map<String, JsonNode> GOALS = loadGoals();
+
+        // The nine eligible goals in the real-catalog E.1 start, in the order shown in chat.
+        private static final List<FrontierGoal> E_ONE_OFFER = List.of(
+                "8dd9f210-2683-5902-acab-e3be22725232", "19f170e4-b88f-4c06-b72a-ce6923748bb4",
+                "f242a3e8-55a3-492e-8354-b81b24cdbb78", "2bb4bb91-7929-483a-b735-44275f6b5cdc",
+                "74dc4b0d-a167-564c-bdc1-5cf510aee280", "96c55cb6-d2c7-5145-8567-b5f570f55a8a",
+                "9278bc5e-a77f-5f72-8636-0d0d3e3d32ae", "4ac925cf-3862-4810-be2a-d92efff7d735",
+                "80c232f1-8f72-5829-9dbe-5a610ccab3be").stream().map(id -> frontierGoal(id, "tutor")).toList();
+
+        private static Map<String, JsonNode> loadGoals() {
+            var path = java.nio.file.Path.of("../curricula/DE/Gymnasium/canonical/DE_DEU_S_GYM_CANONICAL_MATHEMATIK.de.json");
+            try {
+                var goals = new LinkedHashMap<String, JsonNode>();
+                MAPPER.readTree(path.toFile()).required("goals").forEach(node -> goals.put(node.required("id").asText(), node));
+                return goals;
+            } catch (java.io.IOException exception) {
+                throw new IllegalStateException("Cannot read the Mathematics catalog for the review fixture.", exception);
+            }
         }
-        scoring.setSteps(steps);
-        exam.setScoring(scoring);
-        return goal(EXAM_ID, "B1 (Analysis – „Das Algenwachstum“, 25 BE)",
-                "Bearbeite die vollständige Prüfungsaufgabe selbstständig ohne Hilfen.", "exam", null,
-                List.of("ExamTask"), List.of(), exam);
+
+        static FrontierGoal frontierGoal(String id, String kind) {
+            JsonNode g = GOALS.get(id);
+            List<GoalSourceLink> links = g.path("resourceLinks").valueStream()
+                    .map(link -> MAPPER.convertValue(link, GoalSourceLink.class)).toList();
+            return goal(id, g.required("title").asText(), g.required("description").asText(), kind,
+                    g.path("semanticKind").asText(null), texts(g.path("tags")), links,
+                    g.has("examData") ? MAPPER.convertValue(g.required("examData"), ExamData.class) : null);
+        }
+
+        static OrientationOutlook outlook(String id) {
+            var paths = GOALS.get(id).at("/extendedData/orientationOutlook/paths").valueStream().map(path -> {
+                var milestones = texts(path.required("milestoneGoalIds")).stream().map(goalId ->
+                        new OrientationOutlook.GoalReference(goalId, GOALS.get(goalId).required("title").asText())).toList();
+                return new OrientationOutlook.Path(path.required("id").asText(), path.required("title").asText(),
+                        path.required("learningOutlook").asText(), texts(path.required("practicalContexts")),
+                        milestones, texts(path.required("entryGoalIds")));
+            }).toList();
+            return new OrientationOutlook(id, paths);
+        }
+
+        private static List<String> texts(JsonNode array) {
+            return array.valueStream().map(JsonNode::asText).toList();
+        }
     }
 }

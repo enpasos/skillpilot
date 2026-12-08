@@ -1,7 +1,7 @@
 # Current submission sources and evidence
 
 The active source is `review-cases.json`: five positive portal cases, three
-negative portal cases, four internal handoff/recovery cases, and six internal
+negative portal cases, five internal start and recovery cases, and six internal
 daily-plan/status/pause cases. `portal-metadata.json` contains public metadata
 and open manual steps. `annotation-justifications.json` supplies one reason
 for each tool and hint, checked against the exported values and rendered in
@@ -69,7 +69,7 @@ verification, portal connection/scans, secure reviewer access and legal
 attestations remain external steps in every locally generated report.
 
 The generated [acceptance guide](generated/acceptance-guide.md) presents all
-eighteen cases with their complete fixture setup, ordered turns, tool rules,
+nineteen cases with their complete fixture setup, ordered turns, tool rules,
 semantic assertions and automated test mappings. Start there for the real
 ChatGPT run. The accompanying trace template intentionally contains **no
 observed events or approvals** and fails trace validation until actual,
@@ -142,7 +142,7 @@ A trace JSON contains:
   traces after regenerating the candidate;
 - `layer`: `backend-fixture`, `model-replay`, `chatgpt-desktop`, `chatgpt-web`, `chatgpt-ios`, or
   `chatgpt-android`; a mock must never be labeled as a real host;
-- `cases`: exactly all P1–P5, N1–N3, R1–R4 and D1–D6, each with `id` and ordered
+- `cases`: exactly all P1–P5, N1–N3, R1–R5 and D1–D6, each with `id` and ordered
   `events`; missing or unknown cases fail;
 - events have a unique non-secret `id` and `kind` (`user`, `assistant`, `tool`,
   `ui`). User/UI events carry the authored `turnId`, in the exact source order;

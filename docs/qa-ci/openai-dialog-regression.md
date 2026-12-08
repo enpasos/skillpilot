@@ -60,7 +60,7 @@ tatsächliche Bildanzeige und Voice bleiben eigene Hostprüfungen.
 
 ## Zweck und Grenzen
 
-Die 18 Fälle aus der aktuellen `review-cases.json` können zusätzlich zu den
+Die 19 Fälle aus der aktuellen `review-cases.json` können zusätzlich zu den
 Backend- und Komponententests als echte API-Dialoge ausgeführt werden. Dies ist ein
 dauerhafter Regressionstest vor und nach der Einreichung. Die Produktionsanwendung
 verwendet diesen Testzugang nicht.
@@ -144,7 +144,7 @@ lockern, damit ein aktueller Lauf grün wird.
 ## Kosten und GitHub Actions
 
 `scripts/config/openai-dialog-eval.json` begrenzt derzeit einen Durchlauf aller
-18 Fälle auf maximal 160 Anfragen, acht Anfragen pro Dialogturn, 4096
+19 Fälle auf maximal 160 Anfragen, acht Anfragen pro Dialogturn, 4096
 Ausgabetokens pro Anfrage und **10 USD konservativ geschätzten Verbrauch pro
 Lauf**. Vor jeder Anfrage wird ihr maximaler Verbrauch reserviert. Bei
 unbekanntem Verbrauch bleibt die Reservierung bestehen und der API-Client

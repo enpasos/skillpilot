@@ -890,7 +890,13 @@ reloads, follows the newest card step and then starts the chosen goal with
 `set_skillpilot_active_goal`, without a list or a second confirmation; a
 declined card check leads to that goal, and a learner who names another
 offered goal gets that one. A card check that ends at an open goal choice
-sends the coach to a fresh context when AutoPilot is on.
+sends the coach to a fresh context when AutoPilot is on. An ordinary start
+with AutoPilot on has activated the choice before the first message, because
+the launch reads the state with its side effects
+(`OpenAiDeCoachConnectionService.prepareLaunchState`); the read names a
+choice only where a session later has no goal in progress, for example after
+a passed goal whose successor due unit cards defer
+(`anOrdinarySessionCanReadAnAutopilotChoiceAtAUnitCardBoundary`).
 
 The sixteen tool descriptions describe the tool, as in the Claude lane:
 printable ASCII, with purpose, inputs, outputs, limits and effects
@@ -924,11 +930,24 @@ notices for its icon (`assets/LISTING-ICON.md`, an install file), names the
 publisher "enpasos" and has listing and picker texts in a learner's words;
 these texts and the review cases are proposals until the Product Owner
 approves them. The review suite has five positive and three negative portal
-cases and ten internal ones. The three negatives call no SkillPilot tool (an
-unrelated question, permanent credentials offered in chat, a change of the
-Personal Curriculum asked for in chat), the earlier ones continue as R1 to
-R4, and P1 is the AutoPilot start; setup stands in a case's description and
-its prompt holds only the learner's messages.
+cases and eleven internal ones. The three negatives call no SkillPilot tool
+(an unrelated question, permanent credentials offered in chat, a change of
+the Personal Curriculum asked for in chat) and the earlier ones continue as
+R1 to R4; setup stands in a case's description and its prompt holds only the
+learner's messages. A positive portal case is what a reviewer really gets
+(correction of the same day, after the study of reviewer access showed two
+cases that no reviewer could have reproduced): its starting state is prepared
+with first-party means and is described as the ordinary "Start learning"
+leaves it, every goal the learner names is offered at that moment, and a
+real-catalog test named in the case starts through the ordinary launch and
+makes the same tool calls, the pending session receipt included. P1 is the
+ordinary AutoPilot start in English on the Linear Algebra course: the start
+has activated the course opening, and after the learner's separate closing
+reply and one save the coach begins the successor that the result returns,
+without a list. The read choice is the internal case R5. P3 starts with the
+focus on the momentum unit of E.2 and AutoPilot off (the unit's opening, the
+momentum goal, two saves, one released card); under the subject focus the
+same goal needs four saves, which a test keeps.
 `submission/annotation-justifications.json` holds one reason per tool and
 hint. The published marketplace mirror is unchanged, so the validator that an
 export ships lives in `scripts/lib/openai_marketplace_validator.mjs`. The

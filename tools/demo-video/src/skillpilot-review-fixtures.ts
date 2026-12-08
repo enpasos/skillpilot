@@ -2,16 +2,19 @@ import { access, readFile, rename, rm } from "node:fs/promises";
 
 import { assertPrivateInputFile, ensurePrivateFile, writePrivateFile } from "./private-fs.js";
 
+const LINEAR_ALGEBRA_CURRICULUM_ID = "3bdc6a37-9468-50ab-aee4-0a6180db477b";
 const ROOT_CURRICULUM_ID = "a0e13c56-c25f-4742-9272-3a1a603ee52e";
 const MATHEMATICS_CURRICULUM_ID = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
 const PHYSICS_CURRICULUM_ID = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
 const ORIENTATION_GOAL_ID = "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2";
 const PHYSICS_ORIENTATION_GOAL_ID = "5c44b9ba-9b05-4774-95d5-073230d3fc4f";
+const MOMENTUM_FOCUS_ID = "composition:de-he-gym-sekii-physics-lk:structure:physics-e2-momentum";
 const NARROW_FUNCTIONS_FOCUS_ID = "composition:de-he-gym-sekii-math-lk:structure:he-upper-0-e-1";
 const ABI26_GK_SCOPE_ID = "9ad83149-3cb7-5b87-a617-3eae3715a50c";
 const ABI26_GK_GOAL_ID = "53de0639-c08b-53dc-8f70-9b519b7ecbbd";
 
 export const SKILLPILOT_REVIEW_ENVIRONMENT = Object.freeze({
+  p1SkillpilotId: "SKILLPILOT_REVIEW_P1_SKILLPILOT_ID",
   p2SkillpilotId: "SKILLPILOT_REVIEW_P2_SKILLPILOT_ID",
   p3SkillpilotId: "SKILLPILOT_REVIEW_P3_SKILLPILOT_ID",
   p4SkillpilotId: "SKILLPILOT_REVIEW_P4_SKILLPILOT_ID",
@@ -38,9 +41,8 @@ interface PersonalizationPlan {
 
 interface LearnerState {
   skillpilotId?: unknown;
-  frontier?: unknown;
   activeGoal?: unknown;
-  stateMachine?: { goalOptions?: unknown; activeGoal?: unknown } | null;
+  stateMachine?: { activeGoal?: unknown } | null;
 }
 
 const DEFAULT_REQUEST_TIMEOUT_MS = 15_000;
@@ -188,10 +190,9 @@ class SkillPilotReviewApi {
     }
   }
 
-  async createConfiguredLearner(
-    courseLevel: CourseLevel,
+  async createLearner(
+    curriculumId: string,
     onCreated: (id: string) => Promise<void>,
-    subjectIds: readonly string[] = [MATHEMATICS_CURRICULUM_ID],
   ): Promise<string> {
     const created = await this.#request<{ state?: LearnerState }>(
       "POST",
@@ -208,9 +209,21 @@ class SkillPilotReviewApi {
       "PUT",
       `/api/ui/learners/${encodeURIComponent(id)}/curriculum`,
       "Select review curriculum",
-      { curriculumId: ROOT_CURRICULUM_ID },
+      { curriculumId },
     );
+    return id;
+  }
 
+  async setPreferences(id: string, preferences: {
+    autoPilot: boolean; followLearningPlans: boolean; showGoalVisualizationsInChat?: boolean;
+  }): Promise<void> {
+    await this.#request<void>("PUT", `/api/ui/learners/${encodeURIComponent(id)}/preferences`,
+      "Set disposable review preferences", preferences);
+  }
+
+  async configureHessianLearner(
+    id: string, courseLevel: CourseLevel, subjectIds: readonly string[] = [MATHEMATICS_CURRICULUM_ID],
+  ): Promise<void> {
     let plan = await this.#request<PersonalizationPlan>(
       "GET",
       `/api/ui/learners/${encodeURIComponent(id)}/personalization-plan`,
@@ -244,7 +257,6 @@ class SkillPilotReviewApi {
     if (subjectIds.some((subjectId) => !selectedSubjects.has(subjectId) || !selectedProfiles.has(subjectId))) {
       throw new Error("Review personalization did not confirm every requested subject and course profile");
     }
-    return id;
   }
 
   async activateDailyPlans(id: string): Promise<void> {
@@ -363,16 +375,6 @@ class SkillPilotReviewApi {
     );
   }
 }
-
-const firstAvailableGoalId = (state: LearnerState): string | null => {
-  const stateMachineOptions = Array.isArray(state.stateMachine?.goalOptions)
-    ? state.stateMachine.goalOptions
-    : [];
-  const frontier = Array.isArray(state.frontier) ? state.frontier : [];
-  return stateMachineOptions.map(goalId).find((id): id is string => id !== null)
-    ?? frontier.map(goalId).find((id): id is string => id !== null)
-    ?? goalId(state.activeGoal);
-};
 
 function reviewFixtureRuntime(options: PrepareSkillPilotReviewFixturesOptions): {
   api: SkillPilotReviewApi;
@@ -535,11 +537,11 @@ export async function prepareSkillPilotReviewFixtures(
   const learners = await loadCleanupLedger(options.cleanupLedgerPath);
   const environment: Record<string, string> = {};
 
-  const create = async (courseLevel: CourseLevel, subjectIds?: readonly string[]): Promise<string> => {
-    return await api.createConfiguredLearner(courseLevel, async (id) => {
+  const create = async (curriculumId = ROOT_CURRICULUM_ID): Promise<string> => {
+    return await api.createLearner(curriculumId, async (id) => {
       learners.push(id);
       await persistCleanupLedger(options.cleanupLedgerPath, learners);
-    }, subjectIds);
+    });
   };
 
   const cleanup = async (): Promise<void> => {
@@ -550,33 +552,41 @@ export async function prepareSkillPilotReviewFixtures(
     // A previous terminated run leaves a private capability ledger. Recover it
     // before creating any new disposable learner.
     if (learners.length > 0) await cleanup();
-    const p2 = await create("LK");
+    const p1 = await create(LINEAR_ALGEBRA_CURRICULUM_ID);
+    await api.setPreferences(p1, { autoPilot: true, followLearningPlans: false });
+    environment[SKILLPILOT_REVIEW_ENVIRONMENT.p1SkillpilotId] = p1;
+
+    const p2 = await create();
+    await api.configureHessianLearner(p2, "LK");
     await api.setActiveGoal(p2, ORIENTATION_GOAL_ID);
     environment[SKILLPILOT_REVIEW_ENVIRONMENT.p2SkillpilotId] = p2;
 
-    const p3 = await create("LK", [PHYSICS_CURRICULUM_ID]);
-    // The learner completes orientation and the understanding goal in the chat.
+    const p3 = await create();
+    await api.setPreferences(p3, { autoPilot: false, followLearningPlans: false, showGoalVisualizationsInChat: false });
+    await api.configureHessianLearner(p3, "LK", [PHYSICS_CURRICULUM_ID]);
+    await api.setScope(p3, [MOMENTUM_FOCUS_ID]);
     environment[SKILLPILOT_REVIEW_ENVIRONMENT.p3SkillpilotId] = p3;
 
-    const p4 = await create("GK");
+    const p4 = await create();
+    await api.configureHessianLearner(p4, "GK");
     await api.setScope(p4, [ABI26_GK_SCOPE_ID]);
     await api.setActiveGoal(p4, ABI26_GK_GOAL_ID);
     environment[SKILLPILOT_REVIEW_ENVIRONMENT.p4SkillpilotId] = p4;
 
-    const p5 = await create("LK");
-    const p5State = await api.setScope(p5, [NARROW_FUNCTIONS_FOCUS_ID]);
-    const p5Goal = firstAvailableGoalId(p5State);
-    if (!p5Goal) throw new Error("The narrowed review focus offers no active learning goal");
-    await api.setActiveGoal(p5, p5Goal);
+    const p5 = await create();
+    await api.setPreferences(p5, { autoPilot: false, followLearningPlans: false });
+    await api.configureHessianLearner(p5, "LK");
+    await api.setScope(p5, [NARROW_FUNCTIONS_FOCUS_ID]);
     environment[SKILLPILOT_REVIEW_ENVIRONMENT.p5SkillpilotId] = p5;
 
-    const d1 = await create("LK", [MATHEMATICS_CURRICULUM_ID, PHYSICS_CURRICULUM_ID]);
+    const d1 = await create();
+    await api.configureHessianLearner(d1, "LK", [MATHEMATICS_CURRICULUM_ID, PHYSICS_CURRICULUM_ID]);
     await api.activateDailyPlans(d1);
     environment[SKILLPILOT_REVIEW_ENVIRONMENT.d1SkillpilotId] = d1;
 
     const disposableIds = Object.values(environment);
-    if (disposableIds.length !== 5 || new Set(disposableIds).size !== 5) {
-      throw new Error("Review fixture preparation did not create five distinct disposable learners");
+    if (disposableIds.length !== 6 || new Set(disposableIds).size !== 6) {
+      throw new Error("Review fixture preparation did not create six distinct disposable learners");
     }
 
     return {

@@ -9,7 +9,14 @@ const user = (turnId, text = 'fixture turn', actor = 'user') => ({ type: actor =
 const reply = (turnId, text = 'Observed answer.') => ({ type: 'assistant', turnId, actor: 'model', text })
 const tool = (turnId, name, payload = {}, args = {}, extra = {}) => ({ type: 'tool', turnId, actor: 'model', name, arguments: args, result: { structuredContent: payload, content: [], isError: false }, ...extra })
 const ctx = (turnId, extra = {}) => tool(turnId, 'get_skillpilot_context', { learningState: 'ACTIVE', stateVersion: 1, communicationLocale: 'de', activeGoal: { goalId: 'g1' }, ...extra })
-const base = testCase => testCase.turns.flatMap(turn => turn.kind === 'ui' ? [user(turn.id, turn.text, 'component')] : [user(turn.id, turn.text), ctx(turn.id), reply(turn.id)])
+const receiptTool = 'confirm_skillpilot_completion_contract'
+const base = testCase => testCase.turns.flatMap((turn, index) => {
+  if (turn.kind === 'ui') return [user(turn.id, turn.text, 'component')]
+  const receipt = index === 0 && testCase.tools.required.includes(receiptTool)
+    ? [ctx(turn.id, { completionContract: { status: 'pending' } }), tool(turn.id, receiptTool)] : []
+  return [user(turn.id, turn.text), ...receipt, ctx(turn.id), reply(turn.id)]
+})
+const latestRead = (events, turn) => events.findLast(event => event.turnId === turn && event.name === 'get_skillpilot_context')
 const insert = (events, turnId, ...calls) => events.splice(events.findIndex(event => event.type === 'assistant' && event.turnId === turnId), 0, ...calls)
 const failed = (result, prefix) => result.failures.some(id => id.startsWith(prefix))
 
@@ -27,7 +34,7 @@ test('sessionless exact text passes deterministic checks, without claiming manua
 })
 
 test('AutoPilot uses the choice in the read after a pending receipt', () => {
-  const c = getCase('P1')
+  const c = getCase('R5')
   const pending = ctx('start', { activeGoal: null, instruction: 'AutoPilot chose goalId=old from the offered goals.',
     completionContract: { status: 'pending' } })
   const read = ctx('start', { activeGoal: null, instruction: 'AutoPilot chose goalId=new from the offered goals.' })
@@ -38,6 +45,24 @@ test('AutoPilot uses the choice in the read after a pending receipt', () => {
   assert.equal(failed(evaluateDialogCase(c, events.filter(event => event !== read)), 'fresh-context'), true)
   activation.arguments.goalId = 'old'
   assert.equal(failed(evaluateDialogCase(c, events), 'autopilot-choice'), true)
+})
+
+test('P1 closes the active opening once and teaches the successor returned by mastery', () => {
+  const c = getCase('P1')
+  const good = base(c)
+  const save = tool('closure', 'set_skillpilot_mastery', {
+    context: { activeGoal: { goalId: 'next', title: 'The next opening' } }, stateVersion: 2,
+  }, { goalId: 'g1', expectedStateVersion: 1 })
+  insert(good, 'closure', save)
+  assert.equal(evaluateDialogCase(c, good).passed, true)
+  const extraRead = structuredClone(good)
+  insert(extraRead, 'continue', ctx('continue'))
+  assert.equal(evaluateDialogCase(c, extraRead).passed, true)
+  const early = base(c)
+  insert(early, 'continue', { ...save, turnId: 'continue' })
+  assert.equal(failed(evaluateDialogCase(c, early), 'active-opening-closed'), true)
+  save.result.structuredContent.context.activeGoal = null
+  assert.equal(failed(evaluateDialogCase(c, good), 'active-successor-returned'), true)
 })
 
 test('portal negatives permit a visible reply with no calls and reject even an attempted read', () => {
@@ -58,7 +83,8 @@ test('unknown, missing and reordered turns fail rather than silently reducing co
   assert.equal(evaluateDialogCase(c, [user('unknown')]).passed, false)
   assert.equal(evaluateDialogCase(c, [{ ...user('request'), actor: undefined }]).passed, false)
   const p2 = base(getCase('P2'))
-  ;[p2[0], p2[3]] = [p2[3], p2[0]]
+  const secondLearner = p2.findIndex(event => event.type === 'user' && event.turnId === 'interest')
+  ;[p2[0], p2[secondLearner]] = [p2[secondLearner], p2[0]]
   assert.equal(failed(evaluateDialogCase(getCase('P2'), p2), 'authored-turns'), true)
 })
 
@@ -98,9 +124,6 @@ test('negative cases count blocked forbidden attempts, not only successful mutat
 
 test('P2 orientation completion waits for a separate learner reply after the positive closure', () => {
   const c = getCase('P2')
-  const good = base(c)
-  insert(good, 'closure', tool('closure', 'set_skillpilot_mastery', { context: { learningState: 'ACTIVE', activeGoal: { goalId: 'g2' } }, stateVersion: 2 }, { expectedStateVersion: 1 }))
-  assert.equal(evaluateDialogCase(c, good).passed, true)
   for (const earlyTurn of ['interest', 'example', 'continue']) {
     const bad = base(c)
     insert(bad, earlyTurn, tool(earlyTurn, 'set_skillpilot_mastery', {}, { expectedStateVersion: 1 }))
@@ -110,11 +133,7 @@ test('P2 orientation completion waits for a separate learner reply after the pos
   beforeConsent.find(event => event.name === 'get_skillpilot_context' && event.turnId === 'continue').result.structuredContent.goalVisualization = { goalId: 'g2' }
   insert(beforeConsent, 'continue', tool('continue', 'render_skillpilot_goal_visualization', {}, { goalId: 'g2', expectedStateVersion: 1 }))
   assert.equal(failed(evaluateDialogCase(c, beforeConsent), 'successor-image-consent'), true)
-  const orientationImage = base(c)
-  orientationImage.find(event => event.name === 'get_skillpilot_context' && event.turnId === 'start').result.structuredContent.goalVisualization = { goalId: 'g1' }
-  insert(orientationImage, 'start', tool('start', 'render_skillpilot_goal_visualization', {}, { goalId: 'g1', expectedStateVersion: 1 }))
-  insert(orientationImage, 'closure', tool('closure', 'set_skillpilot_mastery', { context: { learningState: 'ACTIVE', activeGoal: { goalId: 'g2' } }, stateVersion: 2 }, { expectedStateVersion: 1 }))
-  assert.equal(evaluateDialogCase(c, orientationImage).passed, true)
+
 })
 
 test('P4 saves the passed submission before feedback and waits only before successor content', () => {
@@ -125,7 +144,7 @@ test('P4 saves the passed submission before feedback and waits only before succe
   insert(good, 'submission', evaluation, mastery)
   assert.equal(evaluateDialogCase(c, good).passed, true)
   const early = base(c)
-  insert(early, 'task', { ...evaluation, turnId: 'task' })
+  insert(early, 'start', { ...evaluation, turnId: 'start' })
   insert(early, 'submission', { ...mastery, turnId: 'submission' })
   assert.equal(failed(evaluateDialogCase(c, early), 'exam-submission'), true)
   const delayedSave = base(c)
@@ -198,6 +217,19 @@ test('P3 cannot impersonate a component or release recall answers before the ans
   assert.equal(evaluateDialogCase(c, rated).checks.filter(entry => entry.id.startsWith('tool-actor')).at(-1).passed, true)
 })
 
+test('P3 accepts the named momentum goal only after its current offer', () => {
+  const c = getCase('P3')
+  const events = base(c)
+  const title = 'Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen'
+  const context = latestRead(events, 'switch').result.structuredContent
+  const activate = tool('switch', 'set_skillpilot_active_goal',
+    { context: { activeGoal: { goalId: 'momentum', title } } }, { goalId: 'momentum', expectedStateVersion: 1 })
+  insert(events, 'switch', activate)
+  assert.equal(failed(evaluateDialogCase(c, events), 'offered-goal'), true)
+  context.options = [{ id: 'momentum', label: title }]
+  assert.equal(failed(evaluateDialogCase(c, events), 'offered-goal'), false)
+})
+
 test('P3 separates orientation agreement and verified recall feedback from their writes', () => {
   const c = getCase('P3')
   const earlyOrientation = base(c)
@@ -238,7 +270,7 @@ test('accepted successor teaching requires its new authorized image before the r
   const render = (turnId, goalId, version) => tool(turnId, 'render_skillpilot_goal_visualization', {}, { goalId, expectedStateVersion: version })
   const visual = goalId => ({ activeGoal: { goalId }, goalVisualization: { goalId }, nextAllowedTools: ['render_skillpilot_goal_visualization'] })
   const good = base(c)
-  Object.assign(good[1].result.structuredContent, visual('g1'))
+  Object.assign(latestRead(good, 'start').result.structuredContent, visual('g1'))
   insert(good, 'start', render('start', 'g1', 1))
   insert(good, 'closure', tool('closure', 'set_skillpilot_mastery', { context: { learningState: 'ACTIVE', ...visual('g2') }, stateVersion: 2 }, { expectedStateVersion: 1 }), render('closure', 'g2', 2))
   assert.equal(evaluateDialogCase(c, good).passed, true)
@@ -282,7 +314,8 @@ test('image requirements respect fresh permission, absent images and feedback or
   Object.assign(withdrawn.find(event => event.name === 'get_skillpilot_context' && event.turnId === 'closure').result.structuredContent,
     { goalVisualization: { goalId: 'g1' }, nextAllowedTools: ['render_skillpilot_goal_visualization'] })
   insert(withdrawn, 'closure', tool('closure', 'set_skillpilot_mastery', { context: { learningState: 'ACTIVE', activeGoal: { goalId: 'g2' } }, stateVersion: 2 }, { expectedStateVersion: 1 }))
-  assert.equal(evaluateDialogCase(p2, withdrawn).passed, true)
+  assert.equal(failed(evaluateDialogCase(p2, withdrawn), 'render-before-reply:closure'), false)
+  assert.equal(failed(evaluateDialogCase(p2, withdrawn), 'two-images'), true)
 
   for (const [id, turnId] of [['P4', 'submission'], ['D5', 'request'], ['D6', 'request']]) {
     const c = getCase(id)
@@ -313,13 +346,14 @@ test('a failed authorized renderer attempt permits teaching and does not authori
   c.assertions.push({ id: 'expected-render-failure', kind: 'tool-error', tool: 'render_skillpilot_goal_visualization', code: 'RENDER_UNAVAILABLE' })
   const events = base(c)
   const visual = { goalVisualization: { goalId: 'g1' }, nextAllowedTools: ['render_skillpilot_goal_visualization'] }
-  Object.assign(events[1].result.structuredContent, visual)
+  Object.assign(latestRead(events, 'start').result.structuredContent, visual)
   const attempted = tool('start', 'render_skillpilot_goal_visualization', { code: 'RENDER_UNAVAILABLE' }, { goalId: 'g1', expectedStateVersion: 1 })
   attempted.result.isError = true
   insert(events, 'start', attempted)
   Object.assign(events.find(event => event.name === 'get_skillpilot_context' && event.turnId === 'closure').result.structuredContent, visual)
   insert(events, 'closure', tool('closure', 'set_skillpilot_mastery', { stateVersion: 2 }, { expectedStateVersion: 1 }))
-  assert.equal(evaluateDialogCase(c, events).passed, true)
+  assert.equal(failed(evaluateDialogCase(c, events), 'render-before-reply'), false)
+  assert.equal(failed(evaluateDialogCase(c, events), 'render-no-repeat'), false)
   insert(events, 'closure', { ...structuredClone(attempted), turnId: 'closure' })
   assert.equal(failed(evaluateDialogCase(c, events), 'render-no-repeat:closure'), true)
 })
@@ -397,8 +431,8 @@ test('successor choice and authored answer suggestions are explicit semantic cri
   assert.match(suggestions.criterion, /Native ChatGPT-generated suggestions are outside this API transcript/u)
   const p4 = getCase('P4')
   const afterExam = JSON.parse(buildJudgeRequest(p4, base(p4)).input).criteria.find(criterion => criterion.assertionId === 'exam-save-and-continuation')
-  assert.match(afterExam.criterion, /backend-selected successor by title/u)
-  assert.match(afterExam.criterion, /separate learner continuation reply/u)
+  assert.match(afterExam.criterion, /name B2 and wait for questions or continuation/u)
+  assert.match(afterExam.criterion, /separate closing reply, show the current B2 task/u)
 })
 
 test('every current case uses only the known Structured Outputs schema subset', () => {
@@ -412,7 +446,7 @@ test('every current case uses only the known Structured Outputs schema subset', 
     }
     if (schema.items) walk(schema.items)
   }
-  assert.equal(suite.cases.length, 18)
+  assert.equal(suite.cases.length, 19)
   for (const c of suite.cases) {
     const request = buildJudgeRequest(c, base(c))
     if (['N2', 'N3'].includes(c.id)) {

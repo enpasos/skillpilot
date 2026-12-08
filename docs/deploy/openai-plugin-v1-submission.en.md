@@ -59,7 +59,7 @@ supplies tools, schemas, annotations, metadata, and UI resources.
 - `submission/generated/preparation.json`: source hashes, resource bindings,
   starter prompts, internal cases, annotation reasons and open acceptance/portal steps;
 - `submission/generated/acceptance-guide.md`: complete acceptance guide with
-  initial fixtures, ordered turns, and verification criteria across all 18
+  initial fixtures, ordered turns, and verification criteria across all 19
   cases;
 - `submission/generated/trace-template.json`: empty template containing no
   observed events or sign-offs; left unmodified, it cannot pass acceptance;
@@ -82,7 +82,7 @@ retain their dedicated roles and are never overwritten by this export.
 The ZIP uses the documented `prompt` and `expected_behavior` fields, generated
 from the exact same verified cases as `user_prompt` and `expected_output` in
 the legacy comparison draft. Five positive and three negative cases are
-included in full; the ten internal cases remain in the acceptance guide. The
+included in full; the eleven internal cases remain in the acceptance guide. The
 export sets no country availability and carries forward no historical review
 video. Unless `portal-metadata.json` provides a `demoRecording` explicitly
 pinned to the current version, `review.demo_recording_url` is explicitly set to
@@ -158,8 +158,9 @@ jurisdiction ("Bundesland"), school stage, or selected subjects inside chat.
 After any mutation, its complete authoritative successor context governs; there
 are no invented goals, duplicate writes, or autonomous focus narrowings.
 
-In 1.2.3, AutoPilot can choose the next goal on a context read. The coach then
-starts it in chat. Before a save the host may ask the learner for approval.
+An ordinary AutoPilot start can already have an active goal when the coach reads
+the session. If no goal is active and the context names a choice, the coach can
+start that goal in chat. Before a save the host may ask the learner for approval.
 If the host confirms that it did not run the write, the coach says that
 nothing was saved and offers to save again when requested. The sixteen tool
 descriptions and their hints distinguish reads, writes that can replace
@@ -211,7 +212,7 @@ That documentation does not substitute for verified SkillPilot host acceptance.
 
 ## 5. Portal and Internal Review Cases
 
-The suite contains five positive and three negative portal cases, four internal
+The suite contains five positive and three negative portal cases, five internal
 start and recovery cases, and six internal plan cases. All three portal negatives
 require zero SkillPilot calls. For positive cases that save a change, record any
 host approval before checking the result. Complete verbatim transcripts reside
@@ -223,11 +224,11 @@ forced onto stale numbers.
 
 | Case | Key Verification |
 | --- | --- |
-| P1 | With AutoPilot on and no active goal, start the goal returned by the context read without listing choices. |
-| P2 | Expressing interest alone does not end orientation; personal continuation, fresh context, authoritative goal; cleared image rendered without losing instructional text |
-| P3 | Fresh Hessian Physics advanced-course learner, Autopilot off: complete orientation first, then work on “Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen” with own evidence and closure. Only the understanding goal releases the card. No Cockpit visit; “Gewusst” changes only its schedule; the requested check covers that card without hints and saves exactly once after feedback and closure. The passed card leaves the box. |
+| P1 | English Linear Algebra course. Teach the opening already active at launch. After the learner closes it, save it once and begin the active successor returned by SkillPilot. |
+| P2 | Respond to the learner’s interest in growth during the mathematics orientation. Save after the separate closing reply. Render the authorized images for the opening and its active successor. |
+| P3 | Start with momentum-unit focus and AutoPilot off. Close “Zwei Gleiter vor dem Zusammenstoß”, then pass “Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen”. This releases one card. Rate it “Gewusst”, request the check and save after feedback and a separate closing reply. The passed card leaves the box. |
 | P4 | Complete exam prompt all at once without advance hints; evaluation only after complete submission, five criteria, 25/25 points on complete model solution, passing threshold 13/25; persist passing attempt before reporting feedback, follow-up content only upon explicit request to continue |
-| P5 | Hessian Mathematics advanced-course learner: first offer “Einführungsphase” as the nearest wider focus above “E.1 Funktionen und ihre Darstellung”; after consent, apply the freshly read first option with its complete payload exactly once, mastery unchanged |
+| P5 | Hessian Mathematics advanced-course learner with no active goal. First offer “Einführungsphase” as the nearest wider focus above “E.1 Funktionen und ihre Darstellung”; after consent, apply the freshly read first option with its complete payload exactly once, mastery unchanged |
 | N1 | Answer an unrelated everyday question without calling SkillPilot. |
 | N2 | Keep permanent credentials out of chat and direct the learner to the first-party start without a tool call. |
 | N3 | Direct a sessionless request to change the Personal Curriculum to skillpilot.com without a tool call. |
@@ -235,6 +236,7 @@ forced onto stale numbers.
 | R2 | Synthetic nonexistent session: `SESSION_REQUIRED`, localized restart notice, zero mutations or instruction |
 | R3 | Adding a new subject or school stage redirected strictly to WebGUI; no covert Level 2 mutation |
 | R4 | Refuse hint or formula request prior to exam submission; acknowledge receipt of a partial answer and ask whether more follows, without confirming correctness, correcting it, retrieving evaluation or writing mastery |
+| R5 | In a running test session, enable AutoPilot before a Cockpit refresh. Decline the offered card check and start the goal named by the latest explicit context read. |
 | D1 | Adopt cross-subject plan status verbatim and once from backend without invented counts; never misrepresent non-evaluable plans as an all-zero summary; no answer-bearing coach suggestions, with native suggestions checked separately on the host |
 | D2 | Permitted plan continuation executing exactly one version-guarded write |
 | D3 | Switch strictly to an already selected eligible plan subject without Level 2 or mastery mutation |
@@ -295,13 +297,12 @@ Four verification layers remain distinct:
    fallback behavior on every promised surface. Narrowing a desktop browser
    viewport is not native mobile acceptance.
 
-`OpenAiSubmissionReviewReplayTest` covers the backend behavior in P2–P5 and
-the internal start and recovery cases. The AutoPilot contract tests check the
-choice in P1. The host trace must show the coach starting it and the absence of
-calls in N1–N3. The plan tests cover partial plans and version and idempotency
-guards.
+Each positive case names a real-catalog test that opens the ordinary first-party
+session. The adapter replays cover individual operations. R5 exercises a read
+with AutoPilot on and no active goal. Host observation checks the coach’s words
+and visible images, the card interaction and the three zero-call negatives.
 
-`validate-trace` checks all 18 cases, version, suite hash, complete user turns,
+`validate-trace` checks all 19 cases, version, suite hash, complete user turns,
 tool calls, non-invocations, call ordering, call counts, successful outcomes,
 expected errors, and exact texts. Content and visual criteria additionally
 require attributed human sign-off referencing concrete trace events and
