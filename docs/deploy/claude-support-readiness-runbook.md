@@ -37,15 +37,26 @@ the SHA-256 of each final bundle.
 | Responsibility | Current value | Readiness requirement |
 | --- | --- | --- |
 | Public intake | `support@skillpilot.com` | Mailbox round trip, access by the accountable responder and every assigned backup, and the current account-security or explicitly accepted residual-risk decision must be evidenced in the restricted store. |
-| Accountable support owner | Dr. Matthias Unverzagt (also Product Owner) | Owns intake and incident declaration. |
+| Accountable support owner | Product Owner (also operations and security owner) | Owns intake and incident declaration. |
 | Backup support owner | None; Product Owner accepted the single-owner risk | Pause active public promotion during an unmonitored absence; the repository and existing installations need not be disabled solely because the owner is absent. |
-| Operations owner | Dr. Matthias Unverzagt | Authorized to execute connector containment and recovery. |
-| Security owner | Dr. Matthias Unverzagt | Owns credential, token and learner-session incidents. |
+| Operations owner | Product Owner | Authorized to execute connector containment and recovery. |
+| Security owner | Product Owner | Owns credential, token and learner-session incidents. |
 | Covered support hours | No fixed staffed window; best effort; no guaranteed SLA | Active public promotion pauses during an unmonitored absence. |
 | Internal response objectives | Best effort; no guaranteed response time | On discovery of a security or privacy incident, pause promotion and contain the connector as necessary as soon as practicable. |
 | Workflow alert route | Accountable owner's private GitHub notification route | The private delivery address stays only in restricted evidence; delivery and acknowledgement still require a drill. |
 | Authenticated-tool detection | `BEST-EFFORT REACTIVE BETA - ACCEPTED` | There is no host-side per-operation email monitor and no real-time detection or SLA claim. Signals are the best-effort scheduled public synthetic, the configured GitHub workflow-failure notification route, support reports and targeted inspection of the provider-bounded operation-error record. |
-| Restricted revocation procedure | `SP-CLAUDE-V1-IR-001` version `1.0.0` (`draft`; isolated rehearsal and approval still blocking) | The operations and security owner is Dr. Matthias Unverzagt. The reviewed one-shot source and tests are [`scripts/claude_v1_revoke.py`](https://github.com/enpasos/skillpilot/blob/main/scripts/claude_v1_revoke.py) and [`scripts/test_claude_v1_revoke.py`](https://github.com/enpasos/skillpilot/blob/main/scripts/test_claude_v1_revoke.py). Keep incident-specific commands, access details and evidence only in the approved restricted evidence store; never commit secrets or live values. |
+| Restricted revocation procedure | `SP-CLAUDE-V1-IR-001` version `1.0.0` (`draft`; isolated rehearsal and approval still blocking) | The operations and security owner is the Product Owner. The reviewed one-shot source and tests are [`scripts/claude_v1_revoke.py`](https://github.com/enpasos/skillpilot/blob/main/scripts/claude_v1_revoke.py) and [`scripts/test_claude_v1_revoke.py`](https://github.com/enpasos/skillpilot/blob/main/scripts/test_claude_v1_revoke.py). Keep incident-specific commands, access details and evidence only in the approved restricted evidence store; never commit secrets or live values. |
+
+For the Directory submission the Product Owner decided on 5 December 2026:
+he is support, operations and security owner, without a deputy, best effort
+without an SLA. The connector gate `support-and-security-owner` requires the
+named owner (the role Product Owner), a successful round trip through
+`support@skillpilot.com` and the accepted best-effort statement. The workflow
+alert drill, the rehearsal of `SP-CLAUDE-V1-IR-001` and the containment
+rehearsal of this runbook are recommended and block no Directory submission,
+like the connector rollback drill since 28 November 2026. The minimum pass
+criteria at the end of this runbook still govern the support-readiness blocker
+of the personal-marketplace lane.
 
 The supported product boundary is the one documented in the
 [Claude connector user guide](claude-connector-v1-user-guide.md) and the
@@ -63,11 +74,11 @@ the unauthenticated MCP challenge.
 
 During a backend rollout, the publication check accepts the exact immutable
 checked-in publication, the explicitly selected already published build
-**1.2.0**, or the current publication reproduced locally with the backend's
+**1.2.1**, or the current publication reproduced locally with the backend's
 deterministic build generator. The historical build is verified against its
 immutable archived dossier, recorded publication binding and retained archive;
 its expected index is reconstructed from local release metadata. Preparing
-**1.2.1** therefore does not require that successor to be deployed already.
+**1.2.2** therefore does not require that successor to be deployed already.
 The connector checks go to the host the served plugin names: the earlier host
 for a version below 1.2.0, the one endpoint from 1.2.0 on. A website and a
 connector of different states therefore never pass together.

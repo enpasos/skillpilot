@@ -1320,6 +1320,20 @@ public class LearnerLearningPlanService {
     }
 
     /**
+     * The subject label of the one subject whose choices {@link #getManualCoachPlanGoals} lists besides the
+     * plan's next goal, read the same way: the subject of the learner's stored single-subject focus, else the
+     * only subject of the Personal Curriculum. Empty for a focus across subjects (review of PR #413).
+     */
+    public Optional<String> getManualCoachSubjectFocus(String skillpilotId, String locale) {
+        Learner learner = learners.getLearner(skillpilotId);
+        List<String> curriculumSubjects = learners.getPersonalCurriculumSubjectIds(skillpilotId);
+        Optional<String> subject = learners.getStoredLearningPlanFocusSubject(learner)
+                .filter(curriculumSubjects::contains)
+                .or(() -> curriculumSubjects.size() == 1 ? Optional.of(curriculumSubjects.getFirst()) : Optional.empty());
+        return subject.flatMap(landscapeId -> localizedSubjectLabel(landscapeId, locale));
+    }
+
+    /**
      * Select one previously offered target through the same plan transition as Resume. The plan's
      * next goal starts exactly as an explicit continuation starts it, so choosing it and "weiter"
      * agree (issue #230).

@@ -35,6 +35,7 @@ Gemini uses an imported coaching Skill and a connected Custom App in Gemini Web.
 - [Review the assessment tasks for Hessian physics E.1 (working paper in German)](concept/skill-graph/unit-assessment-discussion-2026-11-19.de.md)
 
 ### AI learning coaches (Claude, ChatGPT & Gemini / MCP)
+- [SkillPilot with Claude: user guide](deploy/claude-connector-v1-user-guide.md)
 - [Coach product topology](concept/runtime-workflows/skillpilot-owned-coach-architecture.en.md)
 - [Provider-neutral coach communication contract](concept/runtime-workflows/provider-neutral-coach-boundary.en.md)
 - [SkillPilot in Gemini: integration runbook](deploy/gemini-integration.en.md)
@@ -111,6 +112,7 @@ Gemini nutzt einen importierten Coaching-Skill und eine verbundene Custom App in
 - [Prüfungsaufgaben für Hessen Physik E.1 · Arbeitsdokument für die Fachrunde](concept/skill-graph/unit-assessment-discussion-2026-11-19.de.md)
 
 ### KI-Lerncoaches (Claude, ChatGPT & Gemini / MCP)
+- [SkillPilot mit Claude: Anleitung für Lernende](deploy/claude-connector-v1-user-guide.de.md)
 - [SkillPilot-Lerncoach: Produkt- und Providerarchitektur](concept/runtime-workflows/skillpilot-owned-coach-architecture.md)
 - [Kommunikationsvertrag zwischen ChatClient und SkillPilot-Backend](concept/runtime-workflows/provider-neutral-coach-boundary.md)
 - [SkillPilot in Gemini: Integrations-Runbook](deploy/gemini-integration.md)

@@ -1,13 +1,13 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-05",
+  "updatedAt": "2026-12-08",
   "submissionReady": false,
   "statusSemantics": {
     "pass": "Every named evidence ID resolves to an approved record that names the commit it was made with (candidateRevision). An ID with the prefix plugin: names the shared record in the plugin evidence manifest. The connector candidate is the commit production runs at submission; there is no frozen copy (Product Owner, 28 November 2026).",
     "pending": "Required work or approval is still outstanding.",
     "blocked": "The gate cannot proceed until the named dependency is resolved.",
     "not_required": "The capability is deliberately not claimed by this release candidate.",
-    "recommended": "Internal operations practice that is worth doing but blocks no submission."
+    "recommended": "Worth doing but blocks no submission: internal operations practice, and preparation for a request Anthropic makes only after a submission."
   },
   "gates": [
     {
@@ -16,7 +16,7 @@
       "required": true,
       "status": "pending",
       "evidence": [
-        "ci-green-production-fd588ad428f0"
+        "ci-green-production-4ea5e2ce2b6d"
       ],
       "note": "The complete CI of the commit production runs at submission is green; the record names that commit and the CI run. It replaces the gates claude-contract-tests, full-backend-suite and release-package-validation (Product Owner, 28 November 2026)."
     },
@@ -26,7 +26,7 @@
       "required": true,
       "status": "pending",
       "evidence": [
-        "public-docs-online-2026-12-05"
+        "public-docs-online-4ea5e2ce2b6d"
       ]
     },
     {
@@ -35,9 +35,9 @@
       "required": true,
       "status": "pending",
       "evidence": [
-        "operator-prod-edge-2026-08-21",
-        "public-edge-and-oauth-2026-12-05"
-      ]
+        "public-edge-and-oauth-4ea5e2ce2b6d"
+      ],
+      "note": "Product Owner, 5 December 2026: the historical record operator-prod-edge-2026-08-21 of the retired ID-file candidate is no evidence of this gate any more; it stays in the evidence manifest as history."
     },
     {
       "id": "hosted-claude-all-fourteen-tools-two-apps",
@@ -47,17 +47,17 @@
       "evidence": [
         "plugin:remote-mcp-contract-final-plugin-candidate"
       ],
-      "note": "Product Owner, 5 December 2026: the record comes from the automated coach web test, which gets scenarios for card practice with Verified Recall, an exam through the assessment shortcut, the choice of area and goal, and the learning plan. The run of 4 December 2026 exercised three tools and one MCP App."
+      "note": "Product Owner, 5 December 2026: the record comes from the automated coach web test, which gets scenarios for card practice with Verified Recall, an exam through the assessment shortcut, the choice of area and goal, and the learning plan. The run of 4 December 2026 exercised three tools and one MCP App. Product Owner, 7 December 2026: he approved the record of run 2026-12-07T05-48-09.310Z, which called all 15 model tools, displayed the goal image and stored a card rating through the card component."
     },
     {
       "id": "automated-coach-web-ui-e2e",
       "owner": "QA",
       "required": true,
-      "status": "pass",
+      "status": "pending",
       "evidence": [
         "plugin:automated-coach-web-ui-e2e-final-candidate"
       ],
-      "note": "Product Owner requirement of 2026-11-27 for the submission candidate: automated tests against the coach through Claude's web interface, in which the coach uses the backend on its own; they are not tests against the backend interface. They must be executable with Claude Opus 5.5, and a local run is sufficient. Decided the same day: scripts/claude_coach_web_e2e.mjs, in which a browser agent (Claude Code on Windows with Claude in Chrome, Claude Opus 5.5 at effort xhigh) operates claude.ai, the coach chat runs with Claude Opus 5.5 at effort medium, and the verdict is read from the public backend with synthetic learners that the test deletes again. The gate passes only with a complete passed run while the candidate is installed in the account. The first run through the browser on 2026-11-27 (run 2026-11-27T13-45-40.079Z, partial selection: scenario pause-after-start only) ended failed with 19 of 25 checks passed, among them every check on backend state, privacy, model and skill; nothing was stored and the test learner was deleted. The six failed checks had one cause: the program could not read how claude.ai displays connector calls; it was no fault of the coach. The program has been changed since; with these changes the same scenario passed the same day (run 2026-11-27T15-08-25.016Z, 25 of 25 checks, the read call displayed without a tool name and not decided between the three reading tools its request fits). The first complete run that day (run 2026-11-27T15-16-25.717Z) passed five of six scenarios, including two saved results and the refusal to save without evidence; missing-session failed only because the coach named the start button 'Mit Claude lernen' instead of the entry 'Lernen starten' the scenario expects; the Product Owner decided the same day that the three scenarios without a usable session accept both labels of skillpilot.com. The second complete run (run 2026-11-27T16-06-51.819Z) passed three of six while production was deployed twice: a restart answered HTTP 502, and during a later build the backend offered no next goal, so no-result-without-evidence ended in a precondition error that says nothing about the coach; in missing-session and permanent-id-offered the coach pointed to skillpilot.com and described the new start without naming a button. The Product Owner then decided that these three scenarios check the content, not a label (skillpilot.com and a new start; a missing button label is a note, not a failure). The program now repeats a backend request that met a restart and ends the run when production serves another build or reports completion_generation_unavailable; a passing run needs a production nobody deploys meanwhile. The third complete run (run 2026-11-28T03-52-18.153Z) met another deployment: production answered HTTP 500 while four scenarios were being prepared and then restarted with a new build; one of six passed, and no answer of the coach was at fault. Since then a server failure of the program's own routes ends the run as not ready, also during the preparation, a scenario without a test learner is judged only while production serves the run's build, and each test learner is on the run's list on disk from its creation. The fourth complete run (run 2026-11-28T04-13-07.053Z, plugin candidate 1.1.15, production build 0b408aace317 throughout) passed six of six scenarios with no test learner left; the Product Owner approved it on 2026-11-28, and the gate passes in the plugin dossier. Since the Product Owner's decision of 28 November 2026 the connector candidate is the commit production runs at submission and this gate uses the plugin record of the same run, so it passes here as well. The headless run of scripts/claude_plugin_e2e.mjs against a local backend is a preliminary check and does not pass this gate. On 4 December 2026 the Product Owner decided that the gate is open again in both dossiers: the passed run of 28 November 2026 was made with plugin 1.1.15 at the endpoint served before the cutover, and the cutover to https://mcp-claude.skillpilot.com/mcp with the plugin skillpilot-coach 1.2.0 and a new connection touches what it proves. Its record stays in release/history/1.1.16 of the plugin dossier. The first complete run after the cutover (run 2026-12-04T19-22-53.418Z, plugin skillpilot-coach 1.2.0 at https://mcp-claude.skillpilot.com/mcp, production build 086884aed186 throughout) passed six of six scenarios with no test learner left; claude.ai displayed the connector as skillpilot and the skill as skillpilot-coach, refused no call and asked for no permission. The Product Owner approved it on 2026-12-04, and the gate passes again in both dossiers."
+      "note": "Product Owner requirement of 2026-11-27 for the submission candidate: automated tests against the coach through Claude's web interface, in which the coach uses the backend on its own; they are not tests against the backend interface. They must be executable with Claude Opus 5.5, and a local run is sufficient. Decided the same day: scripts/claude_coach_web_e2e.mjs, in which a browser agent (Claude Code on Windows with Claude in Chrome, Claude Opus 5.5 at effort xhigh) operates claude.ai, the coach chat runs with Claude Opus 5.5 at effort medium, and the verdict is read from the public backend with synthetic learners that the test deletes again. The gate passes only with a complete passed run while the candidate is installed in the account. The first run through the browser on 2026-11-27 (run 2026-11-27T13-45-40.079Z, partial selection: scenario pause-after-start only) ended failed with 19 of 25 checks passed, among them every check on backend state, privacy, model and skill; nothing was stored and the test learner was deleted. The six failed checks had one cause: the program could not read how claude.ai displays connector calls; it was no fault of the coach. The program has been changed since; with these changes the same scenario passed the same day (run 2026-11-27T15-08-25.016Z, 25 of 25 checks, the read call displayed without a tool name and not decided between the three reading tools its request fits). The first complete run that day (run 2026-11-27T15-16-25.717Z) passed five of six scenarios, including two saved results and the refusal to save without evidence; missing-session failed only because the coach named the start button 'Mit Claude lernen' instead of the entry 'Lernen starten' the scenario expects; the Product Owner decided the same day that the three scenarios without a usable session accept both labels of skillpilot.com. The second complete run (run 2026-11-27T16-06-51.819Z) passed three of six while production was deployed twice: a restart answered HTTP 502, and during a later build the backend offered no next goal, so no-result-without-evidence ended in a precondition error that says nothing about the coach; in missing-session and permanent-id-offered the coach pointed to skillpilot.com and described the new start without naming a button. The Product Owner then decided that these three scenarios check the content, not a label (skillpilot.com and a new start; a missing button label is a note, not a failure). The program now repeats a backend request that met a restart and ends the run when production serves another build or reports completion_generation_unavailable; a passing run needs a production nobody deploys meanwhile. The third complete run (run 2026-11-28T03-52-18.153Z) met another deployment: production answered HTTP 500 while four scenarios were being prepared and then restarted with a new build; one of six passed, and no answer of the coach was at fault. Since then a server failure of the program's own routes ends the run as not ready, also during the preparation, a scenario without a test learner is judged only while production serves the run's build, and each test learner is on the run's list on disk from its creation. The fourth complete run (run 2026-11-28T04-13-07.053Z, plugin candidate 1.1.15, production build 0b408aace317 throughout) passed six of six scenarios with no test learner left; the Product Owner approved it on 2026-11-28, and the gate passes in the plugin dossier. Since the Product Owner's decision of 28 November 2026 the connector candidate is the commit production runs at submission and this gate uses the plugin record of the same run, so it passes here as well. The headless run of scripts/claude_plugin_e2e.mjs against a local backend is a preliminary check and does not pass this gate. On 4 December 2026 the Product Owner decided that the gate is open again in both dossiers: the passed run of 28 November 2026 was made with plugin 1.1.15 at the endpoint served before the cutover, and the cutover to https://mcp-claude.skillpilot.com/mcp with the plugin skillpilot-coach 1.2.0 and a new connection touches what it proves. Its record stays in release/history/1.1.16 of the plugin dossier. The first complete run after the cutover (run 2026-12-04T19-22-53.418Z, plugin skillpilot-coach 1.2.0 at https://mcp-claude.skillpilot.com/mcp, production build 086884aed186 throughout) passed six of six scenarios with no test learner left; claude.ai displayed the connector as skillpilot and the skill as skillpilot-coach, refused no call and asked for no permission. The Product Owner approved it on 2026-12-04, and the gate passes again in both dossiers. On 5 December 2026 the Product Owner decided that the coach web test covers all tools and both MCP Apps. Run 2026-12-07T05-48-09.310Z (plugin candidate skillpilot-coach 1.2.2, production build 2a7e49df824d throughout) passed nine of nine scenarios, called and identified all 15 connector tools and used both MCP Apps, the goal image and the card component with one card rating stored, with no test learner left. The Product Owner approved it on 2026-12-07; the plugin record now names this run."
     },
     {
       "id": "negative-and-replay-cases",
@@ -77,7 +77,7 @@
       "evidence": [
         "plugin:first-party-session-final-plugin-candidate"
       ],
-      "note": "Product Owner, 5 December 2026: evidence is the named backend tests of the Claude lane in the complete green CI of the commit production runs, together with the observations on production (the coach web run and the public edge checks of runbook section 5). The manual MCP Inspector lane of the reviewer test plan is no condition. Expiry after exactly 24 hours is proven by tests only."
+      "note": "Product Owner, 5 December 2026: evidence is the named backend tests of the Claude lane in the complete green CI of the commit production runs, together with the observations on production (the coach web run and the public edge checks of runbook section 5). The manual MCP Inspector lane of the reviewer test plan is no condition. Expiry after exactly 24 hours is proven by tests only. Product Owner, 7 December 2026: learner control means that a learning session comes into being only through the learner's own \"Lernen starten\" on skillpilot.com and ends after 24 hours at the latest; there is no function that ends it earlier, and none is planned."
     },
     {
       "id": "permanent-id-and-id-file-nondisclosure",
@@ -102,30 +102,42 @@
     {
       "id": "reviewer-account-and-reset",
       "owner": "Product/QA",
-      "required": true,
-      "status": "pending",
-      "evidence": []
+      "required": false,
+      "status": "recommended",
+      "evidence": [],
+      "note": "Product Owner, 7 December 2026: ready when Anthropic asks, and no condition of the submission. Anthropic's review criteria ask for no test account for a Community listing; only when a listing goes to Verified review does a reviewer ask for test access by email, and credentials never go into the developer portal. The dedicated adult reviewer profile with sample data and its reset (reviewer-access.template.md) are built after the submission. This replaces the decision of 5 December 2026 that the gate is required."
     },
     {
       "id": "privacy-and-legal-approval",
       "owner": "Product/Legal",
       "required": true,
-      "status": "pending",
-      "evidence": []
+      "status": "pass",
+      "evidence": [
+        "privacy-and-legal-approval-2026-12-07"
+      ],
+      "note": "Product Owner, 7 December 2026: he read the connector privacy page (SHA-256 2c5ffc4fe04a..., dated 5 December 2026, German and English) and the legal notice of skillpilot.com and approved both. A changed privacy page needs his word again."
     },
     {
       "id": "support-and-security-owner",
       "owner": "Product/Security",
       "required": true,
-      "status": "pending",
-      "evidence": []
+      "status": "pass",
+      "evidence": [
+        "support-owner-round-trip-2026-12-07"
+      ],
+      "note": "Product Owner, 5 December 2026: the Product Owner is support, operations and security owner, without a deputy, best effort without an SLA. The gate requires the named owner (the role Product Owner), a successful round trip through the support mailbox support@skillpilot.com and the accepted best-effort statement. The workflow alert drill, the rehearsal of the revocation procedure SP-CLAUDE-V1-IR-001 and the containment rehearsal are recommended and block nothing, like rollback-drill since 28 November 2026. Passed on 7 December 2026: the round trip through support@skillpilot.com worked, and he gave his word for the best-effort statement."
     },
     {
       "id": "listing-and-permanent-slug-approval",
       "owner": "Product Owner",
       "required": true,
-      "status": "pending",
-      "evidence": []
+      "status": "pass",
+      "evidence": [
+        "listing-identity-approval-2026-12-07",
+        "listing-use-cases-approval-2026-12-07",
+        "listing-description-approval-2026-12-07"
+      ],
+      "note": "Product Owner, 7 December 2026: name SkillPilot, permanent slug skillpilot, category Education and the tagline (lifecycle slugApproved=true), the three use cases with their example prompts, and the long description with the prerequisites, which name the SkillPilot Coach plugin as the way to use SkillPilot, are approved. The screenshots belong to the gate mcp-app-carousel."
     },
     {
       "id": "icon-rights-and-portal-asset",
@@ -134,15 +146,18 @@
       "status": "pending",
       "evidence": [
         "candidate-icon-provenance"
-      ]
+      ],
+      "note": "Product Owner, 5 December 2026: the yellow paper-plane icon is the own work of his company and its rights lie with enpasos; the statement is recorded in candidate-icon-provenance. The check that the icon renders correctly in the portal remains open."
     },
     {
       "id": "developer-portal-submitter-access",
       "owner": "Product Owner",
       "required": true,
-      "status": "pending",
-      "evidence": [],
-      "note": "External Anthropic portal prerequisite as read on 2026-11-27: any paid Claude plan can submit at https://claude.ai/directory/manage (Pro, Max and Ultra from the own account; Team and Enterprise as Owner, Enterprise also with the Directory permission). Confirm the account that shall own the listing long term. This replaces the Team or Enterprise requirement of 2026-08-24. Revalidate this provider-controlled requirement immediately before submission."
+      "status": "pass",
+      "evidence": [
+        "developer-portal-access-2026-12-07"
+      ],
+      "note": "External Anthropic portal prerequisite as read on 2026-11-27: any paid Claude plan can submit at https://claude.ai/directory/manage (Pro, Max and Ultra from the own account; Team and Enterprise as Owner, Enterprise also with the Directory permission). Confirm the account that shall own the listing long term. This replaces the Team or Enterprise requirement of 2026-08-24. Revalidate this provider-controlled requirement immediately before submission. Product Owner, 5 December 2026: the submission is made with the Product Owner's own paid Claude account, financed by enpasos. Observed on 7 December 2026: the portal offers \"Submit new\" to the Product Owner's account, nothing submitted yet; the plan is Pro, which submits from the own account without a role; he approved the record the same day."
     },
     {
       "id": "portal-compliance-acknowledgements",
@@ -163,11 +178,13 @@
       "id": "mcp-app-carousel",
       "owner": "Product/QA/Legal",
       "required": true,
-      "status": "pending",
+      "status": "pass",
       "evidence": [
-        "mcp-app-carousel-final-candidate"
+        "mcp-app-carousel-final-candidate",
+        "carousel-paired-prompts-approval-2026-12-07",
+        "carousel-images-approval-2026-12-07"
       ],
-      "note": "Because the directory candidate publishes MCP Apps, the portal submission requires 3-5 approved PNG carousel screenshots at least 1000px wide, cropped to the app response, with a separate paired prompt for each image."
+      "note": "Because the directory candidate publishes MCP Apps, the portal submission requires 3-5 approved PNG carousel screenshots at least 1000px wide, cropped to the app response, with a separate paired prompt for each image. Product Owner, 7 December 2026: the three images and their paired prompts in a learner's words are approved, and his word stands for the roles Product, QA and Legal."
     },
     {
       "id": "allowed-link-uris",

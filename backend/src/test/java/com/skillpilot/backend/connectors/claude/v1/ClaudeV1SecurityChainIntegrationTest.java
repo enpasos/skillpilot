@@ -135,6 +135,49 @@ class ClaudeV1SecurityChainIntegrationTest {
         assertEquals(404, sendGet(retiredConnectPath + "/bind").statusCode());
     }
 
+    /**
+     * The retired binding routes stay gone in every spelling a client might try: with a trailing
+     * slash, and with POST, the method the binding flow used to write with.
+     */
+    @Test
+    void retiredBindingRoutesAnswer404AlsoWithATrailingSlashAndWithPost() throws Exception {
+        String retiredConnectPath = ClaudeV1Contract.INTERNAL_BASE_PATH + "/connect";
+        assertEquals(404, sendGet(retiredConnectPath + "/").statusCode());
+        for (String path : List.of(retiredConnectPath, retiredConnectPath + "/",
+                retiredConnectPath + "/details", retiredConnectPath + "/bind")) {
+            HttpResponse<String> response = send(request(path)
+                    .header("Content-Type", "application/x-www-form-urlencoded")
+                    .POST(HttpRequest.BodyPublishers.ofString("skillpilotId=synthetic&code=synthetic"))
+                    .build());
+            assertEquals(404, response.statusCode(), "POST " + path);
+        }
+    }
+
+    /**
+     * A credential of the Gemini operator gateway, well formed for that gateway, opens nothing at
+     * the Claude endpoint: the Claude chain treats it as an unknown bearer token.
+     */
+    @Test
+    void aGeminiGatewayCredentialIsRejectedAtTheClaudeEndpoint() throws Exception {
+        String payload = java.util.Base64.getUrlEncoder().withoutPadding().encodeToString(
+                "{\"aud\":\"https://mcp-gemini-v1.skillpilot.com/mcp\",\"exp\":4102444800}"
+                        .getBytes(java.nio.charset.StandardCharsets.UTF_8));
+        String credential = "sgw1." + payload + "." + "0123456789abcdef".repeat(4);
+        assertTrue(("Bearer " + credential).matches("Bearer sgw1\\.[A-Za-z0-9_-]{1,2048}\\.[a-f0-9]{64}"));
+        HttpResponse<String> response = send(request(ClaudeV1Contract.INTERNAL_MCP_PATH)
+                .header("Authorization", "Bearer " + credential)
+                .header("Content-Type", "application/json")
+                .header("Accept", "application/json, text/event-stream")
+                .POST(HttpRequest.BodyPublishers.ofString(
+                        "{\"jsonrpc\":\"2.0\",\"id\":1,\"method\":\"tools/list\"}"))
+                .build());
+        assertEquals(401, response.statusCode(), response.body());
+        assertTrue(response.headers().firstValue("Cache-Control").orElse("").contains("no-store"));
+        assertTrue(response.headers().firstValue("WWW-Authenticate").orElse("").contains("invalid_token"));
+        assertFalse(response.body().contains("get_skillpilot_coach_context"));
+        assertFalse(response.body().contains(credential));
+    }
+
     @Test
     void firstPartyLaunchReturnsNoStoreAndNeverPlacesTokenInClaudeUrl() throws Exception {
         String learnerId = ClaudeV1TestFixtures.createBoundLearner(learners, sessions, 2L).learnerId();
@@ -150,6 +193,24 @@ class ClaudeV1SecurityChainIntegrationTest {
         assertTrue(response.body().contains("\"learningSessionId\":\"spc_"));
         assertTrue(response.body().contains("\"webUrl\":\"https://claude.ai/new\""));
         assertFalse(response.body().contains("https://claude.ai/new?"));
+    }
+
+    /** The HTTP body of the first-party launch never carries the permanent skillpilotId. */
+    @Test
+    void firstPartyLaunchBodyNeverCarriesThePermanentLearnerId() throws Exception {
+        String learnerId = ClaudeV1TestFixtures.createBoundLearner(learners, sessions, 2L).learnerId();
+        for (String locale : List.of("de", "en")) {
+            HttpResponse<String> response = send(HttpRequest.newBuilder(uri(
+                            "/api/ui/learners/" + learnerId + "/claude/v1/launch"))
+                    .header("Content-Type", "application/json")
+                    .POST(HttpRequest.BodyPublishers.ofString(
+                            "{\"communicationLocale\":\"" + locale + "\",\"client\":\"web-start\"}"))
+                    .build());
+            assertEquals(200, response.statusCode(), locale);
+            assertTrue(response.body().contains("\"prompt\":"), locale);
+            assertTrue(response.body().contains("\"learningSessionId\":\"spc_"), locale);
+            assertFalse(response.body().contains(learnerId), locale);
+        }
     }
 
     private HttpResponse<String> sendGet(String path) throws Exception {

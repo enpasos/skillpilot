@@ -99,6 +99,73 @@ class RequestLoggingFilterTest {
         }
     }
 
+    /**
+     * The real Claude v1 routes, onto which nginx maps the public {@code /mcp} and
+     * {@code /oauth2/*} paths of the Claude host ({@code ClaudeV1Contract.INTERNAL_*_PATH}): a
+     * learningSessionId, a bearer token and a client secret reach neither the operational log nor
+     * the AI trace, whatever the status.
+     */
+    @Test
+    void claudeV1McpAndOAuthRoutesNeverLogSessionIdsBearerTokensOrClientSecrets() throws Exception {
+        String sessionId = "spc_claudeV1SessionCanary0123456789abcdefghijklmnopq";
+        String bearer = "claude-v1-bearer-canary";
+        String clientSecret = "claude-v1-client-secret-canary";
+        String refreshToken = "claude-v1-refresh-token-canary";
+        String mcpBody = """
+                {"jsonrpc":"2.0","id":1,"method":"tools/call","params":{"name":"get_skillpilot_coach_context",
+                 "arguments":{"learningSessionId":"%s"}}}
+                """.formatted(sessionId);
+        String tokenBody = "grant_type=refresh_token&refresh_token=" + refreshToken
+                + "&client_id=skillpilot-claude-custom&client_secret=" + clientSecret
+                + "&learningSessionId=" + sessionId;
+
+        ReflectionTestUtils.setField(filter, "aiTraceEnabled", true);
+        ReflectionTestUtils.setField(filter, "aiTracePath", traceDirectory.resolve("ai-trace.jsonl").toString());
+        ReflectionTestUtils.setField(filter, "aiTraceMaxBodyChars", 50000);
+        Logger logger = (Logger) LoggerFactory.getLogger(RequestLoggingFilter.class);
+        Level previousLevel = logger.getLevel();
+        ListAppender<ILoggingEvent> appender = new ListAppender<>();
+        appender.start();
+        logger.addAppender(appender);
+        logger.setLevel(Level.DEBUG);
+        try {
+            for (String[] route : new String[][] {
+                    {"/internal/connectors/claude/v1/mcp", "application/json", mcpBody},
+                    {"/internal/connectors/claude/v1/oauth2/token", "application/x-www-form-urlencoded", tokenBody},
+                    {"/internal/connectors/claude/v1/oauth2/revoke", "application/x-www-form-urlencoded", tokenBody}
+            }) {
+                String path = route[0];
+                for (int status : new int[] {200, 400, 500}) {
+                    MockHttpServletRequest request = new MockHttpServletRequest("POST", path);
+                    request.setContentType(route[1]);
+                    request.addHeader("Authorization", "Bearer " + bearer);
+                    request.setContent(route[2].getBytes(StandardCharsets.UTF_8));
+                    MockHttpServletResponse response = new MockHttpServletResponse();
+
+                    filter.doFilter(request, response, (forwardedRequest, forwardedResponse) -> {
+                        assertThat(forwardedRequest).as(path).isSameAs(request);
+                        assertThat(forwardedResponse).as(path).isSameAs(response);
+                        forwardedRequest.getInputStream().readAllBytes();
+                        ((HttpServletResponse) forwardedResponse).setStatus(status);
+                        forwardedResponse.getWriter().write(
+                                "{\"learningSessionId\":\"" + sessionId + "\",\"access_token\":\"" + bearer + "\"}");
+                    });
+
+                    assertThat(response.getStatus()).as(path).isEqualTo(status);
+                }
+            }
+
+            assertThat(appender.list).isEmpty();
+            try (var files = Files.list(traceDirectory)) {
+                assertThat(files.toList()).isEmpty();
+            }
+        } finally {
+            logger.detachAppender(appender);
+            logger.setLevel(previousLevel);
+            appender.stop();
+        }
+    }
+
     @Test
     void actionRegressionRouteBypassesTheGeneralCachingAndRedactingLogger() throws Exception {
         MockHttpServletRequest request = new MockHttpServletRequest(

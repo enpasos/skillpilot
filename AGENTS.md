@@ -47,8 +47,11 @@ active-goal write of a frontier opening that the default focus covers keeps
 that focus when no focus row is stored, as the Cockpit does; a direct entry
 into a child the frontier does not offer still makes the child the focus
 (22 November decision). Writes that already start a goal with AutoPilot keep
-their paths. Built for Claude; the ChatGPT lane follows in its own package
-(P5), Gemini is unchanged. See the
+their paths. Built for Claude; in the ChatGPT lane this choice waits for
+plugin 1.2.3 (second part of package P5), while the other rules of issue #230
+were built there on 7 December 2026 (PR #413) and are in force from its
+deployment (see the decision of 1 December below);
+Gemini is unchanged. See the
 [coach boundary](docs/concept/runtime-workflows/provider-neutral-coach-boundary.en.md).
 
 ## Product decision of 5 December 2026: a course offers a task only within its course
@@ -839,16 +842,56 @@ learning steps the backend had not offered).
   keeps the reachable frontier; the guidance tells the coach to start the
   plan's proposal unless the learner names another goal.
 
-Built for Claude. The ChatGPT lane follows in its own package (P5); Gemini is
-unchanged (strategy of 27 November 2026). The card step (no unit card practice
-or unit check while an exam or deck goal is active) is a separate package.
+Built for Claude first; Gemini is unchanged (strategy of 27 November 2026).
+The card step (no unit card practice or unit check while an exam or deck goal
+is active) is a separate package.
+
+**The ChatGPT lane follows (built on 7 December 2026, PR #413, package P5,
+first part).** The rules above and the rule of 5 December below were built for
+the ChatGPT lane on 7 December 2026 (PR #413) and are in force there from its
+deployment; only the AutoPilot choice in the read (4 December 2026) waits for
+plugin 1.2.3. One builder (`ai/CoachGoalOffers`) derives the offer
+for both lanes. The ChatGPT context publishes it as `frontier` and goal
+`options`; with a followed plan and AutoPilot off the plan choices are the
+`options`, the plan's next goal first, and `frontier` is empty.
+`get_skillpilot_navigation` with `target=goal` lists the same goals, also
+with `redirect=true` beside an active goal, and so do the unit activities.
+`set_skillpilot_active_goal` checks the offer rebuilt on the state its write
+holds and writes through `CoachToolFacade.activateOfferedGoal`: a goal that is
+not offered is a conflict before a write, and a substituted opening is a
+conflict whose write is rolled back. The proposal is marked by its position
+and the guidance, not by a field, so the strict output schemas of the
+published plugin 1.2.2 stay valid. A plain "weiter" chooses the first entry
+through `set_skillpilot_active_goal`; resume starts the same goal but is not
+published while the learner chooses (`resumeAvailable=false`), so the coach
+has one path. With AutoPilot on and a plan the offered goals stay published
+beside resume, and the resume guidance starts the proposal unless the learner
+names another goal. An orientation path starts its first entry only where the
+learner chooses (AutoPilot off and no followed plan by the learner's stored
+preferences, no successor started), only a goal the offer lists, and only
+when the backend would start exactly that goal and not its unit opening;
+otherwise the completion stands and the backend's successor or the offered
+goals follow. When the choices are those of one subject (a stored
+single-subject focus, or the only subject of the Personal Curriculum), that
+subject is current and gets no switch; a focus across subjects keeps every
+switch. A card step comes before the shortcut of a plain "weiter". Two
+differences stay: re-confirming the goal already shown as active is an
+idempotent success that changes no learner state in the ChatGPT lane (a
+conflict in Claude), and the server instructions and tool descriptions keep the wording
+that the 1.2.2 submission snapshot binds until plugin 1.2.3; the tool results
+and their guidance carry the rules.
 
 **The context of a saved result hides the other goals (5 December 2026).** The
 context that `set_skillpilot_mastery` returns leaves `frontier` empty beside
 the automatic successor, so that the feedback shows no competing goals
 (2 December 2026); a fresh `get_skillpilot_coach_context` lists them. Both
 instructions of that result say so and send the coach to a fresh context when
-the learner names another goal or exam. The instruction after an orientation
+the learner names another goal or exam (in the ChatGPT lane, built on
+7 December 2026 with PR #413 and in force from its deployment,
+`get_skillpilot_navigation` with `target=goal`, with `redirect=true` beside a
+successor, or the current choices of a completion route that owns
+navigation; the frozen server instructions allow no second
+`get_skillpilot_context` in the turn). The instruction after an orientation
 goal lacked the sentence until 5 December 2026: the coach then told a learner
 that a reachable goal could not be started (found by the coach test scenario
 `unit-choice-cards-recall`; `ClaudeV1McpContractTest` holds the sentence). In
@@ -1915,6 +1958,21 @@ was submitted, deployed or published.
   3 December 2026 a Claude Code session received about 4,100 of their 31,600
   characters, and Anthropic's documentation does not say what claude.ai
   passes on.
+- A tool description describes the tool (7 December 2026): what it does, when
+  it is used, what it takes and what it returns. It never tells the coach how
+  to behave (what to say or keep private, when to wait, what to offer, which
+  other tool to call next), names no outside source of instructions and holds
+  only printable ASCII. Anthropic's portal makes the submitter acknowledge
+  exactly this, and its review rejects descriptions that do otherwise
+  (`https://claude.com/docs/connectors/building/review-criteria.md`, read on
+  7 December 2026). Rules for the coach stand in the server instructions, the
+  skill or a tool result.
+  `ClaudeV1McpContractTest.toolDescriptionsDescribeTheToolAndCarryNoInstructionOnModelBehaviour`
+  holds every description to it; a change of a description changes the
+  completion contract fingerprint
+  (`ClaudeV1CompletionContractReceiptIntegrationTest.MAIN_CONTRACT_FINGERPRINT`),
+  and after a listing a material change of tool descriptions is notified to
+  Anthropic (Software Directory Policy, 3.H).
 - Open, and the Product Owner's decision: `scripts/deploy.sh` builds in the
   checkout the running server reads. A deployment that changes a runtime
   curriculum file leaves learners without a next goal until the restart
@@ -2008,10 +2066,18 @@ was submitted, deployed or published.
   developer portal. Name, endpoint, Skill and references are those of 1.2.0,
   so the web test record carries over. The source of 1.2.1 is on `main` since
   pull request #385, and at his request of the same day the Marketplace export
-  is pinned to it (source commit `f458a3a46b`). 1.2.1 was published in the
+  was pinned to it (source commit `f458a3a46b`). 1.2.1 was published in the
   personal Marketplace on 5 December 2026 (public revision `4c12e53dd6`,
   Marketplace pull request #21) and not submitted; deploying and submitting
-  stay his instructions. (2) The first
+  stay his instructions. Version 1.2.2 (prepared 5 December 2026, published
+  in the personal Marketplace on 6 December 2026, public revision
+  `b673334629`, Marketplace pull request #22, not submitted) makes `README.md` and `SETUP.md` the public listing texts for
+  learners and Anthropic's reviewers, names the publisher simply as "enpasos" in the manifest and the README, and
+  changes nothing else. Its source is on `main` since pull request #400, and
+  the Marketplace export was pinned to it (source commit `a704ef63d2`, pull
+  request #402). Production served the 1.2.1 download until the deployment
+  of 6 December 2026: build `2a7e49df824d` contains #400 and serves 1.2.2
+  (checked on 7 December 2026 at `/api/public/claude/plugins/index.json`). (2) The first
   carousel image shows the opening of upper-stage Mathematics; the Physics
   opening image spells "erklaeren". (3) Evidence for the four shared security
   records (24-hour learning session, separation of OAuth and learning
@@ -2035,7 +2101,195 @@ was submitted, deployed or published.
   evidence for this record only when its report states
   `toolCoverage.complete`: every one of the 15 model tools called and
   identified, and a card rating stored while the cards were rated in the
-  card component (`docs/qa-ci/claude-coach-web-e2e.md`).
+  card component (`docs/qa-ci/claude-coach-web-e2e.md`). Run
+  `2026-12-07T05-48-09.310Z` with 1.2.2 is the first such run: nine of nine
+  scenarios, `toolCoverage.complete`, production on build `2a7e49df824d`
+  throughout. On 7 December 2026 he approved it for the web gate, and its
+  record names this run. The record of the hosted contract
+  (`remote-mcp-contract-final-plugin-candidate`) is `recorded` with the same
+  run and waits for his word.
+- **Submission decisions (5 December 2026).** The Product Owner decided
+  further: (1) The full legal name "enpasos - Enterprise Patterns & Solutions
+  GmbH" appears only where formally required: the privacy page (controller),
+  the legal notice and the company field of Anthropic's portal if it asks for
+  the legal entity; everywhere else the publisher is simply "enpasos".
+  `company.name` in `ai/claude/connector-v1/directory-listing.json` keeps the
+  full name: it stands outside the shown listing copy and names the
+  organization that submits and owns the listing; should the portal show it
+  as the public developer name, it becomes "enpasos". The Marketplace
+  names its owner "enpasos" from 1.2.2 on (published 6 December 2026); the
+  published 1.2.1 and 1.2.0 keep the full name in their history. (2) The yellow
+  paper-plane icon is his company's own work and its rights lie with enpasos;
+  the statement is recorded in `candidate-icon-provenance` (status
+  `recorded`), and the portal rendering check stays open. (3) The submission
+  is made with his own paid Claude account, financed by enpasos. (4) Current
+  dossier files and the support runbooks name the role "Product Owner", not a
+  person, as owner, approver or contact; history and published records stay
+  as they are. (5) He is support, operations and security owner, without a
+  deputy, best effort without an SLA. `support-and-security-owner` requires
+  the named owner, a successful round trip through `support@skillpilot.com`
+  and the accepted best-effort statement; the alert drill, the rehearsal of
+  `SP-CLAUDE-V1-IR-001` and the containment rehearsal are recommended, like
+  `rollback-drill` since 28 November. (6) `reviewer-account-and-reset` stays
+  required; its fixture is not built yet (replaced on 7 December 2026, see the
+  next entry). (7) The historical record
+  `operator-prod-edge-2026-08-21` is no evidence of `public-edge-and-oauth`
+  any more and stays in the manifest as history. (8) Carousel image 3 gets its
+  own prompt ("Zeig mir bei der aktuellen Karteikarte die Antwort, damit ich
+  mich selbst bewerten kann."), also in the capture script. The connector
+  privacy page is titled "SkillPilot für Claude" / "SkillPilot for Claude",
+  dated 5 December 2026, and describes card practice and goal images; the
+  1.2.2 privacy checklist binds its new digest. Nothing was deployed or
+  submitted, and no gate changed its state.
+- **Submission decisions (7 December 2026).** (1) Reviewer access is ready
+  when Anthropic asks and is no condition of the submission. Anthropic's
+  review criteria ask for no test account for a Community listing; only when
+  a listing goes to Verified review does a reviewer ask for test access by
+  email, for a test account with sample data, and credentials never go into
+  the developer portal. The connector gate `reviewer-account-and-reset` is
+  therefore optional with the status `recommended` (16 required gates), and
+  the profile with its reset is built after the submission. This replaces
+  point (6) of 5 December. (2) Learner control means that a learning session
+  comes into being only through the learner's own "Lernen starten" on
+  skillpilot.com and ends after 24 hours at the latest. No function ends it
+  earlier, and none is planned. The gate `first-party-24h-learning-session`
+  and its record are read with this meaning. (3) He read the connector
+  privacy page (SHA-256 `2c5ffc4fe04a…`, dated 5 December 2026, German and
+  English) and the legal notice of skillpilot.com and approved both:
+  `privacy-and-legal-approval` passes; a changed privacy page needs his word
+  again. (4) A round trip through `support@skillpilot.com` worked and he gave
+  his word for best-effort support: `support-and-security-owner` passes, and
+  with (3) the plugin gate `privacy-legal-support-approval`. (5) He approved
+  the directory name "SkillPilot", the permanent slug `skillpilot`
+  (`slugApproved: true`), the category "Education" and the tagline; the long
+  description and the screenshots still wait for his word, so
+  `listing-and-permanent-slug-approval` stays pending. (6) Recorded and not
+  approved: the developer portal offers "Submit new" to his account (the plan
+  is still to be named), the plugin of the coach web run is installed from
+  the personal Marketplace, and the review of the public Marketplace
+  repository found no credentials, sessions, learner data or protected
+  answers. (7) Production publishes sixteen tools: the fourteen base tools
+  and, while the completion workflow is available, the two completion tools.
+  Runbooks, README, test plan and user guides say so; gate and record IDs
+  keep "fourteen" in their names. After these entries the connector dossier
+  has 13 of 16 required gates open and the plugin dossier 12 of 14. (8) The
+  offering for Claude is the plugin SkillPilot Coach, the coaching skill and
+  the connector together. The skill without the connector is not intended,
+  and the connector without the skill is no offering of SkillPilot, although
+  it works technically. The start prompt therefore keeps naming the skill.
+  The connector is still submitted to the Connectors Directory, first and
+  paired with the plugin, because Anthropic asks for it ("If you have a remote
+  MCP server, always submit it as an MCP connector, even when a plugin you're
+  submitting already references it", read on 7 December 2026) and no field
+  hides a listed connector; the listing's description and prerequisites name
+  the plugin as the way to use SkillPilot, and that wording waits for his
+  word. (9) A use case of the listing is something a learner does, and its
+  example prompt is what a learner says, never an instruction for the coach.
+  He named the three use cases (start a learning session with the start
+  prompt and a placeholder for the session value; complete a learning goal
+  with the learner's last piece of evidence; choose the next learning goal,
+  with AutoPilot off, among the goals the coach named) and approved their
+  wording. The same holds for the paired prompts of the carousel: he approved
+  "Zeig mir das Bild zu meinem aktuellen Lernziel." and "Ich möchte meine
+  Karteikarten üben."; the capture with them gave three byte-identical
+  images. (10) Later the same day he approved the listing content of the
+  plugin, which Anthropic reads from `plugin.json` and the README (name,
+  short description, publisher, privacy URL, licence, icon, README, adults
+  on paid Claude web chat, source repository and folder): the plugin gate
+  `anthropic-plugin-submission-metadata` passes. He approved the long
+  description and the prerequisites of the connector listing, which name the
+  plugin: `listing-and-permanent-slug-approval` passes. He approved the three
+  carousel images; `mcp-app-carousel` stays pending until he says whether his
+  word stands for the roles Product, QA and Legal that gate names. Recorded
+  and not approved: the account has the Pro plan, which submits from the own
+  account without a role, a GitHub account connected on claude.ai may push to
+  the public plugin repository, and the account's plugin page displays
+  v1.2.2. After these entries the connector dossier has 12 of 16 required
+  gates open and the plugin dossier 11 of 14. (11) Still the same day he
+  stated that his approval of the carousel images stands for the roles
+  Product, QA and Legal: `mcp-app-carousel` passes. The approvals are kept
+  per image digest in `assets/carousel/approvals.json`, and the capture
+  script writes them into the manifest only for an image with exactly that
+  digest, so a changed image is pending again. He approved eight recorded
+  records in one pass, after reading one line on each (collective approval
+  log, SHA-256 `b0280f4d4be7…`): the package check, Anthropic's validation,
+  the reproducible archive, the hosted contract of run
+  `2026-12-07T05-48-09.310Z`, the installation in web chat, the review of the
+  public source and the submitter access of the plugin, and the portal access
+  of the connector. The two portal records and the displayed version and
+  plan rest on his own statements. Open after these entries: in the
+  connector dossier 9 of 16 required gates (CI, public documentation, edge
+  and OAuth and the four security gates, which bind to the commit production
+  runs at submission, and the icon check and the acknowledgements, which
+  happen in the portal), in the plugin dossier 4 of 14 (the four security
+  gates). (12) In the evening production moved to commit `87a634291b8e`
+  (build of 18:20 UTC), which holds the entries above, the second round of
+  security tests (pull request #416) and the FAQ entry on formulas in
+  Claude's voice mode. He decided that no new coach web run is made before
+  the submission: the record of run `2026-12-07T05-48-09.310Z` carries over.
+  Between its build `2a7e49df824d` and the production commit the code of
+  session creation and expiry, OAuth, the MCP contract adapter, the Origin
+  filter and the request logging is unchanged; of the Claude lane only the
+  context projector changed, in how it obtains the goals it offers. The seven
+  records that bind to the commit production runs were made for that commit:
+  the complete CI of the commit (run 47886963780), the public documentation,
+  the edge with the OAuth metadata, and the four security records. Each security record names its
+  claims, the backend tests that prove them (112 tests in 32 classes, each
+  confirmed by its `PASSED` lines in the job logs of that run) and the
+  observations on production. Each also names what no test asserts: that a
+  successful call of fourteen of the sixteen tools adds no session (code
+  reading), the successful results of four tools and the opaque internal
+  error in the search for the permanent ID, and the framework loggers and the
+  reverse proxy for the logs. He read that list and approved the seven
+  records in one pass (collective approval log, SHA-256 `66bd1e47dee1…`):
+  every gate of the plugin dossier passes (14 of 14), and in the connector
+  dossier 2 of 16 required gates are open, the icon check and the
+  acknowledgements, which happen in the portal. The plugin lifecycle stays
+  `PRE_SUBMISSION` until the candidate is frozen for the submission. A
+  deployment before the submission means that these seven records are made
+  and approved again; until the submission the plugin package and the tool
+  contract of the Claude server stay as they are. (13) Late that evening he
+  went through Anthropic's portal for the connector, which has seven steps
+  (server connection, tools, listing, test and launch, data handling,
+  compliance, review). The submission stopped at the fifth of the seven
+  acknowledgements of the compliance step: "Tool descriptions contain no
+  instructions about model behavior, other tools, or external instruction
+  sources, and no hidden or encoded text." Ten tool descriptions told the
+  coach how to behave, and the check of the directory rules made earlier that
+  day had not read them against this sentence. Pull request #421
+  shortened them (rule and contract test in the Claude rules above). Names,
+  titles, schemas, annotations and results are unchanged. The fingerprint of
+  the completion contract changed, so a learning session with a confirmed or
+  pending completion receipt stays paused after the deployment until the
+  learner chooses "Lernen starten" again. He decided that the coach web test
+  is run anew, because the change touches what the coach reads, and that a
+  second CI run of the same code is no reason to wait. He merged #421 and
+  deployed: production runs commit `4ea5e2ce2b6d` (build of 22:15 UTC), which
+  also holds the Q4 cut of Hessian Mathematics (#419). Run
+  `2026-12-07T22-24-44.457Z` on that build passed nine of nine scenarios with
+  all 15 model tools and both MCP Apps and left no learner. At 23:40 UTC a
+  fresh Claude Code session got all fifteen descriptions from claude.ai in
+  the new wording; a session keeps the tool list it loaded at its start, so
+  the report does not show which list the chats of the run had loaded (they
+  were opened after the deployment). The seven records were made again for
+  that commit: CI run 47929736243 ended green at 23:30 UTC, after the
+  deployment; the 112 mapped tests are byte-identical to the bodies read at
+  `87a634291b8e`; between the two commits `backend/src/main` differs only in
+  string literals of the contract adapter. The web gate and the hosted
+  contract were recorded with the new run, so tests, web run and edge checks
+  concern one build. The security logs for `87a634291b8e` had said of the
+  three cases without a session from the first-party start that a backend
+  comparison showed nothing stored; the report holds no such comparison for
+  them (no connector tool, or no writing tool, was called), and the new logs
+  say so. All nine records are `recorded` and wait for his word: open are
+  6 of 14 plugin gates and 11 of 16 connector gates (these nine and the two
+  of the portal). Known and left as it is: every tool carries
+  `destructiveHint: false` (§11), while Anthropic's review criteria ask for
+  `destructiveHint: true` on a tool that modifies data; no acknowledgement of
+  the portal asks for it, and an answer follows a reviewer's objection.
+  Formulas in Claude's voice mode can stay unrendered until voice mode is
+  switched off and on again; the display is Claude's, he reported it to
+  Anthropic from the app, and the FAQ says what helps.
 
 On **24 September 2026**, the Product Owner explicitly authorized trying the
 documented ChatGPT archive upload and adapting the server to native desktop
@@ -5134,7 +5388,13 @@ When an LLM/agent works on this repo, it should:
 * **Leave production and the run's files alone while the coach web test runs** (rule since 28 November 2026):
   * `node scripts/claude_coach_web_e2e.mjs run` judges the coach through claude.ai against production. A run is valid only while one build answers throughout. Deployments spoiled two complete runs: `2026-11-27T16-06-51.819Z`, and `2026-11-28T03-52-18.153Z`, which began four minutes after the merge of #242.
   * The agent that starts a run tells the person, and says "deploy ok" when the run has ended. Until then no agent deploys, asks for a deployment or switches the branch of the checkout the run uses. No agent changes the files the run binds either: `scripts/claude_coach_web_e2e.mjs`, `scripts/claude_plugin_e2e.mjs`, `scripts/claude_plugin_e2e_assertions.mjs`, `scripts/config/claude-coach-web-e2e.json`, `ai/claude/plugin-e2e/` and the plugin package. A run in progress shows in the process list: `ps -eo args | grep '[c]laude_coach_web_e2e.mjs run'`.
-  * A new plugin candidate needs no new complete run (Product Owner, 28 November 2026). The record `automated-coach-web-ui-e2e-final-candidate` names run `2026-11-28T04-13-07.053Z` and the candidate it ran with, and it carries over to later candidates by itself; do not rebind it. Further runs are regression checks and block no candidate. Exception (Product Owner, 4 December 2026): the cutover candidate 1.2.0 changed endpoint and plugin name, so the gate was open again in both dossiers until a complete run passed after the cutover. That run is `2026-12-04T19-22-53.418Z`, approved the same day; the record names it and the cutover candidate and carries over in the same way.
+  * A new plugin candidate needs no new complete run (Product Owner, 28 November 2026). The record `automated-coach-web-ui-e2e-final-candidate` names run `2026-11-28T04-13-07.053Z` and the candidate it ran with, and it carries over to later candidates by itself; do not rebind it. Further runs are regression checks and block no candidate. Exception (Product Owner, 4 December 2026): the cutover candidate 1.2.0 changed endpoint and plugin name, so the gate was open again in both dossiers until a complete run passed after the cutover. That run is `2026-12-04T19-22-53.418Z`, approved the same day; the record names it and the cutover candidate and carries over in the same way. Since 7 December 2026 the record names run `2026-12-07T05-48-09.310Z` and the candidate 1.2.2. It was the first complete run over all tools and both MCP Apps, as the Product Owner decided on 5 December 2026, and he approved it that day.
+
+* **Hand a server step over as commands that refuse a wrong input themselves** (rule since 7 December 2026):
+  * On 7 December 2026 a step wrote an nginx template with `git show … > file` and named the checkout only in the text around it. Run from another folder, `git show` failed and the redirect left an empty file. The empty file was installed, `nginx -t` passed, and the reload removed the Claude host: for about a quarter of an hour `mcp-claude.skillpilot.com` presented the certificate of the OpenAI host. The person's own check right after the reload still looked right.
+  * Every path in a server step is a full path, and no command depends on the folder it is run in. A file is installed from the checkout only behind a SHA-256 check chained with `&&`, never from the output of a command that can fail.
+  * `nginx -t` proves syntax only: an empty file passes. After installing and before the reload, `nginx -T` must show the host and the changed line, chained with `&&`, so that a wrong file is never loaded. The step prints one word for its outcome and names the command that puts the kept copy back.
+  * The agent checks the result itself from outside (status, certificate, headers) and does not rely on the pasted output. In an incident the kept copy goes back first; the cause is looked for afterwards. The commands are in `docs/deploy/claude-connector-v1-release.md`, section 4.
 
 * **Use the two CI tiers** (Product Owner decision of 11 November 2026):
   * Remote CI is the final quality control, not a step after every intermediate change.

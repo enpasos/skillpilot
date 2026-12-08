@@ -16,6 +16,8 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   calculateCandidateContractSha256,
+  claudeVhostDuplicatedHeaders,
+  claudeVhostInstallGuardErrors,
   validateClaudeDistributionClaimSafety,
   validateMcpAppCarousel,
   validateClaudeReleaseState,
@@ -154,7 +156,7 @@ test("Claude v1 dossier is a structurally valid pre-submission candidate", () =>
     ),
   );
   assert.equal(result.toolCount, 14);
-  assert.equal(result.requiredGateCount, 17);
+  assert.equal(result.requiredGateCount, 16);
   assert.equal(result.blockers.length, result.requiredPendingCount);
 
   const gates = readJson("ai/claude/connector-v1/release-gates.json");
@@ -173,9 +175,12 @@ test("Claude v1 dossier is a structurally valid pre-submission candidate", () =>
     ({ id }) => id === "hosted-claude-all-fourteen-tools-two-apps",
   ));
   // The run of 28 November was made at the earlier endpoint, and the cutover touched what
-  // it proves. The gate passes again with the run of 4 December 2026 at the one endpoint.
+  // it proves; the gate passed again with the run of 4 December 2026 at the one endpoint.
+  // Pull request #421 changed the tool descriptions the coach reads, so the Product Owner had
+  // the web test run anew on that build (7 December 2026). The run is recorded; the gate is
+  // open until he approves the record.
   const web = gates.gates.find(({ id }) => id === "automated-coach-web-ui-e2e");
-  assert.equal(web.status, "pass");
+  assert.equal(web.status, "pending");
   assert.deepEqual(web.evidence, ["plugin:automated-coach-web-ui-e2e-final-candidate"]);
   assert.equal(
     gates.gates.some(({ id }) => (
@@ -196,23 +201,46 @@ test("Claude MCP App carousel is reproducible, private and approval-gated", () =
     manifest,
     appManifest,
   }), []);
-  assert.ok(validateMcpAppCarousel({
+  // The Product Owner approved the three images for the roles Product, QA and Legal on
+  // 7 December 2026; the capture script takes the approvals from approvals.json, which
+  // names each approved image by its SHA-256.
+  assert.deepEqual(validateMcpAppCarousel({
     repositoryRoot,
     manifest,
     appManifest,
     submissionReady: true,
-  }).some((error) => error.includes("Product, QA and Legal approval")));
-
-  const approved = structuredClone(manifest);
-  for (const asset of approved.assets) {
-    asset.approvals = { product: "approved", qa: "approved", legal: "approved" };
-  }
-  assert.deepEqual(validateMcpAppCarousel({
-    repositoryRoot,
-    manifest: approved,
-    appManifest,
-    submissionReady: true,
   }), []);
+  const recordedApprovals = readJson(
+    "ai/claude/connector-v1/assets/carousel/approvals.json",
+  );
+  assert.deepEqual(
+    recordedApprovals.approvals.map(({ sha256 }) => sha256),
+    manifest.assets.map(({ sha256 }) => sha256),
+  );
+  for (const asset of manifest.assets) {
+    assert.deepEqual(
+      asset.approvals,
+      { product: "approved", qa: "approved", legal: "approved" },
+      asset.id,
+    );
+  }
+
+  // One missing approval blocks the submission.
+  for (const role of ["product", "qa", "legal"]) {
+    const pending = structuredClone(manifest);
+    pending.assets[1].approvals[role] = "pending";
+    assert.deepEqual(validateMcpAppCarousel({
+      repositoryRoot,
+      manifest: pending,
+      appManifest,
+    }), []);
+    assert.ok(validateMcpAppCarousel({
+      repositoryRoot,
+      manifest: pending,
+      appManifest,
+      submissionReady: true,
+    }).some((error) => error.includes("Product, QA and Legal approval")), role);
+  }
 
   for (const [name, mutate, expected] of [
     [
@@ -467,7 +495,7 @@ test("shared server checks use the one plugin record", () => {
   )));
 
   const foreignShared = readyFixture();
-  foreignShared.gates.gates.find(({ id }) => id === "reviewer-account-and-reset").evidence = [
+  foreignShared.gates.gates.find(({ id }) => id === "privacy-and-legal-approval").evidence = [
     "plugin:automated-coach-web-ui-e2e-final-candidate",
   ];
   result = validateClaudeReleaseState(foreignShared);
@@ -493,6 +521,25 @@ test("operations practice is recommended and blocks no submission", () => {
   assert.ok(result.errors.some((message) => message.includes("Optional gate rollback-drill must be recommended")));
 
   rollback.required = true;
+  result = validateClaudeReleaseState(fixture);
+  assert.ok(result.errors.some((message) => message.includes("Required release gate inventory changed")));
+});
+
+test("reviewer access is prepared for Anthropic's request and blocks no submission", () => {
+  const fixture = readyFixture();
+  const reviewer = fixture.gates.gates.find(({ id }) => id === "reviewer-account-and-reset");
+  assert.equal(reviewer.required, false);
+  assert.equal(reviewer.status, "recommended");
+  assert.deepEqual(reviewer.evidence, []);
+  assert.deepEqual(validateClaudeReleaseState({ ...fixture, submissionReady: true }).errors, []);
+
+  reviewer.status = "pending";
+  let result = validateClaudeReleaseState(fixture);
+  assert.ok(result.errors.some((message) => (
+    message.includes("Optional gate reviewer-account-and-reset must be recommended")
+  )));
+
+  reviewer.required = true;
   result = validateClaudeReleaseState(fixture);
   assert.ok(result.errors.some((message) => message.includes("Required release gate inventory changed")));
 });
@@ -775,3 +822,44 @@ function sha256(value) {
 function readJson(path) {
   return JSON.parse(readFileSync(resolve(repositoryRoot, path), "utf8"));
 }
+
+test("the Claude vhost sends each security header once", () => {
+  const vhost = readFileSync(
+    resolve(repositoryRoot, "deploy/nginx/skillpilot-claude-endpoint.conf"),
+    "utf8",
+  );
+  assert.deepEqual(claudeVhostDuplicatedHeaders(vhost), []);
+  const withoutHiding = vhost.replace(/^\s*proxy_hide_header\s+X-Frame-Options\s*;\n/mu, "");
+  assert.notEqual(withoutHiding, vhost);
+  assert.deepEqual(claudeVhostDuplicatedHeaders(withoutHiding), ["X-Frame-Options"]);
+  assert.deepEqual(
+    claudeVhostDuplicatedHeaders("add_header X-Content-Type-Options \"nosniff\" always;\n"),
+    ["X-Content-Type-Options"],
+  );
+  assert.deepEqual(claudeVhostDuplicatedHeaders("location / {\n    return 404;\n}\n"), []);
+});
+
+test("the runbooks install the Claude vhost only behind the digest of its template", () => {
+  const vhost = readFileSync(
+    resolve(repositoryRoot, "deploy/nginx/skillpilot-claude-endpoint.conf"),
+    "utf8",
+  );
+  const runbooks = {
+    en: readFileSync(resolve(repositoryRoot, "docs/deploy/claude-connector-v1-release.md"), "utf8"),
+    de: readFileSync(resolve(repositoryRoot, "docs/deploy/claude-connector-v1-release.de.md"), "utf8"),
+  };
+  assert.deepEqual(claudeVhostInstallGuardErrors(runbooks, vhost), []);
+
+  // A changed template without its new digest in the runbook: the step would refuse the right file.
+  const changedTemplate = claudeVhostInstallGuardErrors(runbooks, `${vhost}\n# changed\n`);
+  assert.equal(changedTemplate.length, 2);
+  assert.ok(changedTemplate.every((message) => message.includes("behind the SHA-256 of its template")));
+
+  // The form of 7 December 2026: a failed command leaves an empty file that nginx -t accepts.
+  const redirected = {
+    en: `${runbooks.en}\ngit show origin/main:deploy/nginx/skillpilot-claude-endpoint.conf \\\n  > /tmp/skillpilot-claude-endpoint.conf.new\n`,
+  };
+  assert.deepEqual(claudeVhostInstallGuardErrors(redirected, vhost), [
+    "Claude release runbook (en) must not write the TLS vhost from the output of a command.",
+  ]);
+});

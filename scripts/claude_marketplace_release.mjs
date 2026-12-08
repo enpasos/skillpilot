@@ -47,10 +47,15 @@ const expectedExternalEvidence = [
   "uploaded-plugin-migration-and-marketplace-refresh",
 ];
 const expectedRepositoryName = "skillpilot-claude-marketplace";
-// Pin the Marketplace export to the exact committed 1.2.1 source.
-const canonicalSourceRevision = "f458a3a46b25a93199282b7c161089b424fe1ac5";
-const canonicalSourceTreeSha256 = "f9ff45e85891ef64df8566c0f9dac7598db813f0a922a68c16d13e5253987fce";
-const pinnedTemplateVersion = "1.2.1";
+// Pin the Marketplace export to the exact committed 1.2.2 source.
+const canonicalSourceRevision = "a704ef63d26b09fd2d97c5e41bd739fa0e2ffe83";
+const canonicalSourceTreeSha256 = "ae398740be6e1aaf4fb87f70c89ed73c9a9f99a01ac221234cdd070ce0e3193a";
+const pinnedTemplateVersion = "1.2.2";
+// The Marketplace names its owner simply "enpasos" from the 1.2.2 export on (Product Owner
+// decision of 5 December 2026); the exports published up to 1.2.1 keep the full name.
+const firstShortOwnerNameVersion = [1, 2, 2];
+const shortOwnerName = "enpasos";
+const fullOwnerName = "enpasos - Enterprise Patterns & Solutions GmbH";
 const legacyInstructionVersions = new Set([
   "1.0.2", "1.0.3", "1.0.4", "1.1.0", "1.1.1", "1.1.2", "1.1.3", "1.1.4",
 ]);
@@ -115,6 +120,17 @@ function publicationFilesOfVersion(version) {
   return claudePluginIdOfVersion(version) === earlierClaudePluginId
     ? earlierNamePublicationFiles
     : publicationFiles;
+}
+
+function marketplaceOwnerNameOfVersion(version) {
+  assertSemanticVersion(version, "Marketplace plugin version");
+  const parts = version.split(".").map(Number);
+  for (const [index, first] of firstShortOwnerNameVersion.entries()) {
+    if (parts[index] !== first) {
+      return parts[index] > first ? shortOwnerName : fullOwnerName;
+    }
+  }
+  return shortOwnerName;
 }
 
 export function loadClaudeMarketplaceLane(
@@ -486,7 +502,7 @@ export function validateClaudeMarketplaceManifest(
   );
   assertEqual(
     marketplace.owner.name,
-    "enpasos - Enterprise Patterns & Solutions GmbH",
+    marketplaceOwnerNameOfVersion(lane.plugin.version),
     "marketplace.json.owner.name",
   );
   assertEqual(
@@ -1096,7 +1112,7 @@ export function validateClaudeMarketplaceWorkflow(
     'const { publicationFiles } = await import(pathToFileURL(resolve(canonicalRoot, "check-package.mjs")));',
     'const baseline = JSON.parse(readFileSync(resolve(canonicalRoot, "release/contract-baseline.json"), "utf8"));',
     `assert.equal(baseline.pluginVersion, "${lane.plugin.version}", "Pinned dossier version");`,
-    'assert.equal(baseline.archive.bytes, 144770, "Pinned dossier archive bytes");',
+    'assert.equal(baseline.archive.bytes, 129874, "Pinned dossier archive bytes");',
     `assert.equal(baseline.archive.sha256, "${lane.plugin.directInstallSha256}", "Pinned dossier archive digest");`,
     'assert.deepEqual([...publicationFiles].sort(), baseline.archive.entries.map(({ packagePath }) => packagePath).sort(), "Pinned dossier inventory");',
     'assert.ok(!stat.isSymbolicLink(), `Symlink forbidden: ${path}`);',

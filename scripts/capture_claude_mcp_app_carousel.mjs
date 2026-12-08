@@ -13,6 +13,7 @@ const carouselRoot = resolve(
   "ai/claude/connector-v1/assets/carousel",
 );
 const carouselManifestPath = resolve(carouselRoot, "manifest.json");
+const carouselApprovalsPath = resolve(carouselRoot, "approvals.json");
 const sourceAppManifestPath = resolve(carouselRoot, "source-app-manifest.json");
 const publicImageUrl =
   "https://skillpilot.com/assets/goal-visualizations/mathematik/"
@@ -54,6 +55,7 @@ const memoryHtml = await readFile(
 );
 
 await mkdir(carouselRoot, { recursive: true });
+const approvalsBySha256 = await readApprovals();
 await verifySourceResource(goalResource, "goal-visualization.html");
 await verifySourceResource(memoryResource, "memory-card-practice.html");
 await writeFile(sourceAppManifestPath, appManifestBytes);
@@ -87,9 +89,7 @@ try {
       locale: "de-DE",
       toolName: "render_skillpilot_goal_visualization",
       resource: goalResource,
-      pairedPrompt:
-        "Nutze SkillPilot, lade meinen aktuellen Lernkontext und zeige mir die "
-        + "freigegebene Lernzielvisualisierung für mein aktives Ziel. Ändere nichts.",
+      pairedPrompt: "Zeig mir das Bild zu meinem aktuellen Lernziel.",
       interaction: "initial MCP App response",
     }));
   } finally {
@@ -112,9 +112,7 @@ try {
       locale: "de-DE",
       toolName: "start_skillpilot_memory_practice",
       resource: memoryResource,
-      pairedPrompt:
-        "Starte die normale SkillPilot-Karteikartenübung für mein aktives "
-        + "Lernkartenziel. Verwende keinen Verified Recall und ändere keine Meisterung.",
+      pairedPrompt: "Ich möchte meine Karteikarten üben.",
       interaction: "initial MCP App response",
     }));
 
@@ -129,8 +127,8 @@ try {
       toolName: "start_skillpilot_memory_practice",
       resource: memoryResource,
       pairedPrompt:
-        "Starte die normale SkillPilot-Karteikartenübung für mein aktives "
-        + "Lernkartenziel. Verwende keinen Verified Recall und ändere keine Meisterung.",
+        "Zeig mir bei der aktuellen Karteikarte die Antwort, damit ich mich "
+        + "selbst bewerten kann.",
       interaction: "learner selected Antwort zeigen inside the MCP App",
     }));
   } finally {
@@ -166,8 +164,11 @@ for (const record of records) {
     `Captured ${record.path} ${record.width}x${record.height} sha256=${record.sha256}`,
   );
 }
+const approvedCount = records.filter((record) => (
+  Object.values(record.approvals).every((state) => state === "approved")
+)).length;
 console.log(
-  "Captured three sanitized Claude MCP App carousel candidates; approvals remain pending.",
+  `Captured three sanitized Claude MCP App carousel candidates; ${approvedCount} of ${records.length} carry all three approvals of approvals.json.`,
 );
 
 async function openMcpApp({ browser, html, toolResult, imageRoute }) {
@@ -324,12 +325,45 @@ async function capture({
       oauthValuesExcluded: true,
       protectedAnswersExcluded: true,
     },
-    approvals: {
-      product: "pending",
-      qa: "pending",
-      legal: "pending",
-    },
+    approvals: approvalsFor(sha256(bytes)),
   };
+}
+
+// An approval belongs to the exact bytes of an image. approvals.json names the
+// approved images by SHA-256; an image with another digest is pending again.
+async function readApprovals() {
+  let recorded;
+  try {
+    recorded = JSON.parse(await readFile(carouselApprovalsPath, "utf8"));
+  } catch (error) {
+    if (error?.code === "ENOENT") return new Map();
+    throw error;
+  }
+  if (recorded?.schemaVersion !== 1 || !Array.isArray(recorded.approvals)) {
+    throw new Error("Carousel approvals.json needs schemaVersion 1 and an approvals list.");
+  }
+  const bySha256 = new Map();
+  for (const entry of recorded.approvals) {
+    const states = [entry?.product, entry?.qa, entry?.legal];
+    if (
+      !/^[0-9a-f]{64}$/u.test(entry?.sha256 ?? "")
+      || bySha256.has(entry.sha256)
+      || !states.every((state) => state === "pending" || state === "approved")
+    ) {
+      throw new Error("Carousel approvals.json has an invalid or repeated entry.");
+    }
+    bySha256.set(entry.sha256, {
+      product: entry.product,
+      qa: entry.qa,
+      legal: entry.legal,
+    });
+  }
+  return bySha256;
+}
+
+function approvalsFor(imageSha256) {
+  return approvalsBySha256.get(imageSha256)
+    ?? { product: "pending", qa: "pending", legal: "pending" };
 }
 
 function resourceForTool(manifest, toolName) {

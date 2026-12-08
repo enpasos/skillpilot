@@ -32,11 +32,17 @@ test("checked-in public plugin lane is structurally valid but fail-closed PRE_SU
   assert.equal(result.requiredGateCount, 14);
   assert.equal(result.requiredPendingCount, pendingGateCount);
   assert.equal(result.blockers.length, pendingGateCount);
-  assert.ok(pendingGateCount > 0);
-  assert.equal(result.pluginVersion, "1.2.1");
+  // Every gate passed on 7 December 2026 for production commit 87a634291b8e. Production moved
+  // to 4ea5e2ce2b6d that evening (tool descriptions, pull request #421): the four security
+  // records, the web run and the hosted contract are recorded anew for it and wait for the
+  // Product Owner's word. The lane stays PRE_SUBMISSION until the candidate is frozen for the
+  // submission (submissionReady, baseline, release line).
+  assert.equal(pendingGateCount, 6);
+  assert.equal(gates.submissionReady, false);
+  assert.equal(result.pluginVersion, "1.2.2");
 
   const baseline = readJson(repositoryRoot, `${releasePath}/contract-baseline.json`);
-  assert.equal(baseline.pluginVersion, "1.2.1");
+  assert.equal(baseline.pluginVersion, "1.2.2");
   assert.ok(baseline.archive.entries.some(({ packagePath, sha256 }) =>
     packagePath === ".claude-plugin/icon.png"
       && sha256 === "3d46b8a80ef081878bb28bce7915b4d1308a45e75f8771dedcf23aeb2f277052"));
@@ -65,7 +71,15 @@ test("checked-in public plugin lane is structurally valid but fail-closed PRE_SU
   );
 });
 
-test("the published 1.2.0 release dossier remains immutable beside the local 1.2.1 candidate", (t) => {
+test("the published 1.2.1 release dossier remains immutable beside the local 1.2.2 candidate", (t) => {
+  const fixture = createFixture(t);
+  const historicalPath = resolve(fixture, releasePath, "history/1.2.1/evidence-manifest.json");
+  writeFileSync(historicalPath, `${readFileSync(historicalPath, "utf8")}\n`);
+  const result = verifyClaudePluginV1Release({ repositoryRoot: fixture });
+  assert.match(result.errors.join("\n"), /Historical plugin release file changed: 1\.2\.1\/evidence-manifest\.json/u);
+});
+
+test("the published 1.2.0 release dossier remains immutable history", (t) => {
   const fixture = createFixture(t);
   const historicalPath = resolve(fixture, releasePath, "history/1.2.0/evidence-manifest.json");
   writeFileSync(historicalPath, `${readFileSync(historicalPath, "utf8")}\n`);
@@ -97,12 +111,15 @@ test("the published 1.1.14 release dossier remains immutable history", (t) => {
   assert.match(result.errors.join("\n"), /Historical plugin release file changed: 1\.1\.14\/marketplace-publication\.json/u);
 });
 
-test("the web test run anew with the cutover candidate 1.2.0 carries over unchanged to 1.2.1", () => {
-  // A record stays valid until a change touches what it proves. The cutover changed the
-  // endpoint, the plugin's name and the connection, so the gate was open again (Product
-  // Owner, 4 December 2026) until the run of that evening passed with 1.2.0. Version 1.2.1
-  // adds the icon and the privacy URL only: the Skill, its references and the connector
-  // declaration are byte-identical, so the record carries over as it is.
+test("the web test was run anew with 1.2.2 on the build with the shortened tool descriptions", () => {
+  // A record stays valid until a change touches what it proves. The run made with the
+  // cutover candidate 1.2.0 carried over unchanged to 1.2.1, as the published 1.2.1 dossier
+  // keeps it. The Product Owner decided on 5 December 2026 that the coach web test covers all
+  // tools and both MCP Apps; run 2026-12-07T05-48-09.310Z did so with the candidate 1.2.2 on
+  // build 2a7e49df824d, and he approved it on 7 December 2026. Pull request #421 then changed
+  // the tool descriptions the coach reads, and he had the test run anew on that build: run
+  // 2026-12-07T22-24-44.457Z on production commit 4ea5e2ce2b6d. It is recorded and waits for
+  // his word, as do the four security records for that commit.
   const evidence = readJson(repositoryRoot, `${releasePath}/evidence-manifest.json`);
   const baseline = readJson(repositoryRoot, `${releasePath}/contract-baseline.json`);
   const gates = readJson(repositoryRoot, `${releasePath}/release-gates.json`);
@@ -111,41 +128,119 @@ test("the web test run anew with the cutover candidate 1.2.0 carries over unchan
     readJson(repositoryRoot, `${releasePath}/history/1.2.0/evidence-manifest.json`),
     "automated-coach-web-ui-e2e-final-candidate",
   );
+  const carried = evidenceEntry(
+    readJson(repositoryRoot, `${releasePath}/history/1.2.1/evidence-manifest.json`),
+    "automated-coach-web-ui-e2e-final-candidate",
+  );
+  assert.deepEqual(carried, recorded);
+  assert.equal(recorded.candidateContractSha256, madeWith.candidateContractSha256);
   const web = evidenceEntry(evidence, "automated-coach-web-ui-e2e-final-candidate");
-  assert.deepEqual(web, recorded);
-  assert.equal(web.status, "approved");
-  assert.equal(web.candidateContractSha256, madeWith.candidateContractSha256);
-  assert.equal(web.candidateRevision, madeWith.baseRevision);
-  assert.notEqual(web.candidateContractSha256, baseline.candidateContractSha256);
-  assert.equal(madeWith.pluginIdentity, baseline.pluginIdentity);
-  const digestOf = (dossier, path) => dossier.files.find((entry) => entry.path === path)?.sha256;
-  for (const path of [
-    `${pluginPath}/.mcp.json`,
-    `${pluginPath}/skills/skillpilot-coach/SKILL.md`,
-    `${pluginPath}/skills/skillpilot-coach/references/task-closure.md`,
-    `${pluginPath}/skills/skillpilot-coach/references/verified-recall.md`,
-  ]) {
-    assert.match(digestOf(baseline, path) ?? "", /^[0-9a-f]{64}$/u, path);
-    assert.equal(digestOf(baseline, path), digestOf(madeWith, path), path);
+  assert.match(
+    web.externalEvidenceId,
+    /^local-report:tmp\/claude-coach-web-e2e\/runs\/2026-12-07T22-24-44\.457Z\/report\.json /u,
+  );
+  assert.match(web.externalEvidenceId, /9 of 9 scenarios, all 15 connector tools and both MCP Apps/u);
+  assert.match(web.externalEvidenceId, /harness commit 4ea5e2ce2b6ddec72fca1ff36c91c970a18da81f with a clean working tree/u);
+  assert.match(web.externalEvidenceId, /production build 4ea5e2ce2b6d-2026-12-07T22:15:04\.200Z throughout/u);
+  assert.notEqual(web.sha256, recorded.sha256);
+  // The hosted contract over all tools and both MCP Apps comes from the same run as the web
+  // gate (Product Owner, 5 December 2026, item 4).
+  const hosted = evidenceEntry(evidence, "remote-mcp-contract-final-plugin-candidate");
+  assert.equal(hosted.sha256, web.sha256);
+  assert.match(hosted.externalEvidenceId, /^local-report:tmp\/claude-coach-web-e2e\/runs\/2026-12-07T22-24-44\.457Z\/report\.json /u);
+  assert.match(hosted.externalEvidenceId, /production build 4ea5e2ce2b6d-2026-12-07T22:15:04\.200Z throughout/u);
+  const approval = evidenceEntry(evidence, "privacy-legal-support-final-plugin-candidate");
+  assert.match(approval.externalEvidenceId, /^local-report:tmp\/claude-1\.2\.2\/connector-evidence\//u);
+  const realClient = evidenceEntry(evidence, "paid-web-chat-real-client-final-candidate");
+  assert.match(realClient.externalEvidenceId, /installed from the personal Marketplace/u);
+  assert.match(realClient.externalEvidenceId, /displays v1\.2\.2/u);
+  // Approved for the exact candidate 1.2.2 and untouched by the new production commit: privacy,
+  // legal notice and support, the listing content, the four package checks with the review of
+  // the public source, the installation in web chat and the submitter access.
+  const packageEvidence = new Set([
+    "plugin-package-structural-final-candidate",
+    "anthropic-plugin-cli-validation-final-candidate",
+    "reproducible-plugin-archive-final-candidate",
+    "public-github-source-final-plugin-candidate",
+    "anthropic-developer-portal-submitter-access-final-candidate",
+    "anthropic-plugin-submission-metadata-final-candidate",
+    realClient.id,
+  ]);
+  const approved = new Set([...packageEvidence, approval.id]);
+  // Recorded for the commit production runs and waiting for the Product Owner's word: the web
+  // run with the hosted contract, and the four security records (named backend tests in the
+  // green CI of that commit with the observations on production, the web run on the same
+  // build). A deployment before the submission needs new records and his word again.
+  const securityEvidence = new Set([
+    "first-party-session-final-plugin-candidate",
+    "oauth-session-separation-final-plugin-candidate",
+    "permanent-id-nondisclosure-final-plugin-candidate",
+    "negative-replay-origin-redaction-final-plugin-candidate",
+  ]);
+  const recordedAnew = new Set([...securityEvidence, web.id, hosted.id]);
+  for (const entry of evidence.entries) {
+    if (recordedAnew.has(entry.id)) {
+      assert.equal(entry.status, "recorded", entry.id);
+      assert.equal(entry.approvedBy, null, entry.id);
+      assert.equal(entry.approvedAt, null, entry.id);
+      assert.equal(entry.candidateContractSha256, baseline.candidateContractSha256, entry.id);
+      assert.equal(entry.candidateRevision, baseline.baseRevision, entry.id);
+      assert.match(entry.sha256 ?? "", /^[0-9a-f]{64}$/u, entry.id);
+      assert.ok(entry.externalEvidenceId.length <= 500, entry.id);
+      if (securityEvidence.has(entry.id)) {
+        assert.match(
+          entry.externalEvidenceId ?? "",
+          /^local-report:tmp\/claude-1\.2\.2\/connector-evidence\/security-[a-z0-9-]+-4ea5e2ce2b6d\.log \(kept outside the repository; production commit 4ea5e2ce2b6d, CI run 47929736243 green: \d+ backend tests/u,
+          entry.id,
+        );
+        assert.match(entry.externalEvidenceId, /web run 2026-12-07T22-24-44\.457Z on the same build/u, entry.id);
+      }
+      continue;
+    }
+    if (!approved.has(entry.id)) {
+      // The two lifecycle records are still empty.
+      assert.equal(entry.status, "reference_required", entry.id);
+      assert.equal(entry.approvedBy, null, entry.id);
+      assert.equal(entry.approvedAt, null, entry.id);
+      continue;
+    }
+    assert.equal(entry.status, "approved", entry.id);
+    assert.equal(entry.approvedBy, "product-owner", entry.id);
+    assert.equal(entry.approvedAt, "2026-12-07", entry.id);
+    assert.equal(entry.candidateContractSha256, baseline.candidateContractSha256, entry.id);
+    assert.equal(entry.candidateRevision, baseline.baseRevision, entry.id);
+    assert.match(entry.sha256 ?? "", /^[0-9a-f]{64}$/u, entry.id);
+    assert.ok((entry.externalEvidenceId ?? "").length <= 500, entry.id);
+    if (packageEvidence.has(entry.id)) {
+      assert.match(entry.externalEvidenceId ?? "", /^local-report:tmp\/claude-1\.2\.2\/package-evidence\//u, entry.id);
+    }
   }
-  assert.deepEqual(baseline.remoteContract, madeWith.remoteContract);
-  assert.equal(
-    gates.gates.find(({ id }) => id === "automated-coach-web-ui-e2e").status,
-    "pass",
-  );
+  // Open until his word: exactly the six gates these records carry.
   assert.deepEqual(
-    gates.gates.filter(({ status }) => status === "pass").map(({ id }) => id),
-    ["automated-coach-web-ui-e2e"],
+    gates.gates.filter(({ status }) => status !== "pass").map(({ id, status }) => `${id}:${status}`),
+    [
+      "remote-mcp-contract-fourteen-tools-two-apps:pending",
+      "automated-coach-web-ui-e2e:pending",
+      "first-party-24h-learning-session:pending",
+      "oauth-learner-session-separation:pending",
+      "permanent-id-nondisclosure:pending",
+      "negative-replay-origin-redaction:pending",
+    ],
   );
-  // Three package checks of 1.2.1 are recorded and wait for the Product Owner's
-  // approval; their gates stay pending. Every other record is still empty.
+});
+
+test("the published 1.2.1 dossier keeps its three recorded package checks", () => {
+  // The package checks of 1.2.1 were recorded for its exact candidate and wait for the
+  // Product Owner's approval; the archived dossier keeps them as they were.
+  const evidence = readJson(repositoryRoot, `${releasePath}/history/1.2.1/evidence-manifest.json`);
+  const baseline = readJson(repositoryRoot, `${releasePath}/history/1.2.1/contract-baseline.json`);
   const recordedPackageChecks = new Set([
     "plugin-package-structural-final-candidate",
     "anthropic-plugin-cli-validation-final-candidate",
     "reproducible-plugin-archive-final-candidate",
   ]);
   for (const entry of evidence.entries) {
-    if (entry.id === web.id) continue;
+    if (entry.id === "automated-coach-web-ui-e2e-final-candidate") continue;
     if (recordedPackageChecks.has(entry.id)) {
       assert.equal(entry.status, "recorded", entry.id);
       assert.equal(entry.candidateContractSha256, baseline.candidateContractSha256, entry.id);
@@ -600,6 +695,7 @@ test("a dossier's candidate digest is reproduced with the archive name of its ow
   for (const [path, archiveName] of [
     [`${releasePath}/history/1.1.16/contract-baseline.json`, "skillpilot-coach-v1.plugin"],
     [`${releasePath}/history/1.2.0/contract-baseline.json`, "skillpilot-coach.plugin"],
+    [`${releasePath}/history/1.2.1/contract-baseline.json`, "skillpilot-coach.plugin"],
     [`${releasePath}/contract-baseline.json`, "skillpilot-coach.plugin"],
   ]) {
     const baseline = readJson(repositoryRoot, path);

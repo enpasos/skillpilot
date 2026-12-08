@@ -84,6 +84,14 @@ const germanCopy: FaqViewCopy = {
           ],
         },
         {
+          id: 'claude-voice-formulas',
+          question: 'Was mache ich, wenn Formeln im Voice Mode nicht richtig angezeigt werden?',
+          paragraphs: [
+            'Im Voice Mode kann es vorkommen, dass Claude Formeln als Rohtext anzeigt, zum Beispiel mit Dollarzeichen und Backslashes. Schalte Voice Mode dann kurz aus und wieder ein. Nach unseren bisherigen Erfahrungen werden die Formeln danach richtig dargestellt.',
+            'Die Darstellung der Formeln im Chat übernimmt Claude. Wir haben das Verhalten an Anthropic gemeldet. Falls das Aus- und Einschalten nicht hilft, kannst du im Textchat fortfahren.',
+          ],
+        },
+        {
           id: 'continue-on-phone',
           question: 'Kann ich einen Claude-Chat am Handy fortsetzen?',
           paragraphs: [
@@ -305,6 +313,14 @@ const englishCopy: FaqViewCopy = {
             'Yes. Voice mode works in the ongoing Claude beta. The spoken response occasionally pauses; wait briefly when this happens. In our experience so far, Claude then resumes speaking.',
             'If an image or flashcard does not appear in voice mode, this workaround currently helps: briefly turn voice mode off and reload the same chat. Once the image or flashcard is visible, you can turn voice mode back on.',
             'If it does not resume, you can continue in text chat. Check the SkillPilot cockpit to see whether a learning goal was saved – a spoken success message alone does not confirm that.',
+          ],
+        },
+        {
+          id: 'claude-voice-formulas',
+          question: 'What can I do if formulas are not displayed correctly in voice mode?',
+          paragraphs: [
+            'In voice mode, Claude may show formulas as raw text, for example with dollar signs and backslashes. When this happens, briefly turn voice mode off and on again. In our experience so far, the formulas are then displayed correctly.',
+            'Claude renders the formulas in the chat. We have reported this behavior to Anthropic. If turning voice mode off and on again does not help, you can continue in text chat.',
           ],
         },
         {

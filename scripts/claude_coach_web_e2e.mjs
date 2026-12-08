@@ -253,6 +253,11 @@ export function validateObservation(kind, raw, action = {}) {
 
 const normalize = text => text.toLowerCase().replace(/[^a-z0-9]+/gu, '_').replace(/^_+|_+$/gu, '')
 const namesSkillPilot = text => /skill[\s_-]*pilot/iu.test(text)
+// claude.ai's own memory tool names the topics it read in its label ("Read memory Learning,
+// SkillPilot, Communication", run 2026-12-06T09-39-03.801Z): such a call is the host's, whatever
+// topic it names. "Start Memory Practice" of SkillPilot is no memory tool of the host.
+const HOST_MEMORY_LABEL = /^\s*(?:(?:read|searched|search|viewed|view|updated|update|edited|edit|saved|save|wrote|write)\s+memor(?:y|ies)\b(?!\s+practice)|erinnerung(?:en)?\s+(?:gelesen|durchsucht|gesucht|aktualisiert|gespeichert|bearbeitet)\b)/iu
+export const isHostMemoryCall = call => typeof call?.label === 'string' && HOST_MEMORY_LABEL.test(call.label) && !namesSkillPilot(`${call.connector ?? ''} ${call.name ?? ''}`)
 // The plugin and skill names a skill block spells out, as "skillpilot-coach-v1" in
 // "Skill geladen skillpilot-coach-v1 (skillpilot-coach-v1)".
 const namedCoachIds = text => text.toLowerCase().match(/skillpilot-coach(?:-[a-z0-9]+)*/gu) ?? []
@@ -270,20 +275,44 @@ export function resolveToolName(call, catalog) {
 }
 
 const squash = text => text.toLowerCase().replace(/[^a-z0-9]+/gu, '')
+// "card id" as "cardId": the page rewords the fields of a list entry the same way as a field.
+const camelWords = text => text.trim().split(/\s+/u).map((word, index) => (index ? word.charAt(0).toUpperCase() + word.slice(1) : word.toLowerCase())).join('')
+// The page spreads a list over numbered fields: "Results 1 card id" and "Results 1 passed" for the
+// first entry of `results`, "Goal ids 2" for the second entry of a list of values.
+const LIST_ENTRY = /^(.+?)\s+(\d{1,3})(?:\s+(.+))?$/u
 const technicalNames = (fields, names) => {
   const known = new Map(names.map(name => [squash(name), name]))
   const mapped = {}
   const unknown = []
+  const lists = new Map()
   for (const [key, value] of Object.entries(fields)) {
     const name = known.get(squash(key))
-    if (name === undefined) { unknown.push(key); mapped[key] = value } else mapped[name] = value
+    if (name !== undefined) { mapped[name] = value; continue }
+    const entry = LIST_ENTRY.exec(key)
+    const list = entry && Number(entry[2]) >= 1 ? known.get(squash(entry[1])) : undefined
+    if (list === undefined) { unknown.push(key); mapped[key] = value; continue }
+    if (!lists.has(list)) lists.set(list, [])
+    lists.get(list).push({ index: Number(entry[2]) - 1, field: entry[3] === undefined ? null : camelWords(entry[3]), value, key })
+  }
+  for (const [name, parts] of lists) {
+    // A list the page also displays whole, or entries that are partly values and partly objects,
+    // cannot be read back: their fields stay unknown.
+    const objects = parts.every(part => part.field !== null)
+    if (name in mapped || !(objects || parts.every(part => part.field === null))) { for (const part of parts) { unknown.push(part.key); mapped[part.key] = part.value } continue }
+    const entries = []
+    for (const part of parts) {
+      if (objects) entries[part.index] = { ...(entries[part.index] ?? {}), [part.field]: part.value }
+      else entries[part.index] = part.value
+    }
+    mapped[name] = Array.from(entries, item => item ?? null)
   }
   return { fields: mapped, unknown }
 }
 
 /**
  * The displayed request with the connector's own field names. The page may reword a name
- * ("Learning session id"); a field that fits no input of any tool is returned in `unknown`.
+ * ("Learning session id") and spread a list over numbered fields ("Results 1 card id"), which are
+ * read back as the list; a field that fits no input of any tool is returned in `unknown`.
  */
 export function technicalRequest(request, inputs) {
   return technicalNames(request, Object.values(inputs).flatMap(entry => [...entry.required, ...entry.optional]))
@@ -353,7 +382,7 @@ export function observationEvents(observation, turnId, { catalog, inputs, candid
     // tool takes fields that no tool of the model has.
     const ownTool = component ? identifyToolCall(call, { catalog: [], inputs: componentInputs }) : null
     const identity = ownTool?.name ? ownTool : identifyToolCall(call, { catalog, inputs })
-    const own = identity.name !== null || namesSkillPilot(`${call.connector ?? ''} ${call.label} ${call.name ?? ''}`)
+    const own = identity.name !== null || (!isHostMemoryCall(call) && namesSkillPilot(`${call.connector ?? ''} ${call.label} ${call.name ?? ''}`))
     const preview = typeof call.responsePreview === 'string' ? call.responsePreview : ''
     const result = isObject(call.responseFields) ? Object.fromEntries(Object.entries(technicalNames(call.responseFields, RESULT_FIELDS).fields).filter(([key]) => RESULT_FIELDS.includes(key))) : {}
     // An error the page displays must not be lost because a field was not copied. The page shows
