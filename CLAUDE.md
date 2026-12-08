@@ -1066,9 +1066,11 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   shortened them, and he had the coach web test run anew on that build.
   Production runs commit `4ea5e2ce2b6d` since 22:15 UTC; run
   `2026-12-07T22-24-44.457Z` passed nine of nine on it with all 15 tools and
-  both MCP Apps. The seven records, the web gate and the hosted contract are
-  recorded for that commit and wait for his word: open are 6 of 14 plugin
-  gates and 11 of 16 connector gates (these nine and the two of the portal).
+  both MCP Apps. The seven records, the web gate and the hosted contract were
+  recorded for that commit, and he approved the nine on 8 December 2026:
+  open are no plugin gate and 2 of 16 connector gates, which happen in the
+  portal. A deployment before the submission still means recording and
+  approving the seven again.
 - **A tool description describes the tool (7 December 2026)**: what it does,
   when it is used, what it takes and returns; never how the coach behaves, no
   outside source of instructions, printable ASCII only. Rules for the coach
@@ -1111,7 +1113,7 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   run `2026-12-07T05-48-09.310Z` (nine of nine with 1.2.2, all 15 tools and
   both MCP Apps, approved by the Product Owner that day), and since the
   evening of that day run `2026-12-07T22-24-44.457Z` on the build with the
-  shortened tool descriptions (recorded, waiting for his word). The cutover is done: deployed and observed on production
+  shortened tool descriptions (approved by him on 8 December 2026). The cutover is done: deployed and observed on production
   on 4 December 2026 (`cutoverState: "done"` with `cutoverObserved`). The
   Cockpit offers the plugin file as the one installation route until the
   Product Owner decides on the Marketplace guide for 1.2.0. Version 1.2.1
