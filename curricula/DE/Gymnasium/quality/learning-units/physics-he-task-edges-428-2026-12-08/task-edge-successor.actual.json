@@ -3,7 +3,7 @@
   "kind": "taskEdgeCorrection",
   "issue": 428,
   "base": "d6ad494b36ba6485a2501af795f563b80f7c35b2",
-  "rule": "Eine direkte requires-Kante einer Aufgabe ist eine Anrechnung: Wer die Aufgabe besteht, dem wird das Ziel angerechnet. Die 21 Kanten, die keine Teilaufgabe prüft, verlassen requires und examData.coveredGoalIds. Fällt dadurch ein Ziel aus der Voraussetzungshülle, das eine Teilaufgabe braucht, kommt eine direkte Kante auf genau dieses Ziel hinzu; sonst keine. Ein Ziel in examData.coveredGoalIds liegt in der Voraussetzungshülle (R3).",
+  "rule": "Eine direkte requires-Kante einer Aufgabe ist eine Anrechnung: Wer die Aufgabe besteht, dem wird das Ziel angerechnet. Die Lesungen fanden 21 Kanten, die keine Teilaufgabe prüft; 18 davon verlassen requires und examData.coveredGoalIds, drei bleiben als ausgewiesene Ausnahme (retainedEdges). Fällt dadurch ein Ziel aus der Voraussetzungshülle, das eine Teilaufgabe braucht, kommt eine direkte Kante auf genau dieses Ziel hinzu; sonst keine. Ein Ziel in examData.coveredGoalIds liegt in der Voraussetzungshülle (R3).",
   "reviewPacket": {
     "path": "curricula/DE/Gymnasium/quality/learning-units/physics-he-task-edges-428-2026-12-08/review-packets/task-edges-428.json",
     "sha256": "40cdbf21f8476a7e211f64f3a199003eb7046fd19981bb9b8f25441f38f041b0"
@@ -19,12 +19,53 @@
   "reviewer": "Codex · unabhängige Prüfung der Ersatzkanten und der Voraussetzungshülle, Physik (gpt-6.2-astra, nur lesend)",
   "reviewStartedAt": "2026-12-08T15:11:51Z",
   "reviewedAt": "2026-12-08T15:19:40Z",
+  "retainedEdges": [
+    {
+      "taskId": "b585ff81-6332-5d11-ae63-ee6a9928c00d",
+      "goalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
+      "title": "Lokalität und Verschränkung einordnen",
+      "decision": "bleibt in requires und examData.coveredGoalIds bis zur eigenen Aufgabe (Folgepaket K428b)",
+      "decidedBy": "Koordinator (Claude), 8. Dezember 2026, Variante A; keine Entscheidung des Product Owners",
+      "reason": "CQR-102 und GVR-012 (Bereich canonical-physics-sek2) verlangen für jedes reguläre Ziel einen direkten atomaren Weg von einer Endaufgabe. Ohne diese Kante führt keiner zum Ziel, und keine Aufgabe des Katalogs prüft es.",
+      "readings": "Beide Lesungen von #428 beurteilen die Kante als nicht geprüft."
+    },
+    {
+      "taskId": "be6d4895-65ab-545b-8df9-84e5a308a5e3",
+      "goalId": "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
+      "title": "Elastische Stöße im Schwerpunktsystem analysieren",
+      "decision": "bleibt in requires und examData.coveredGoalIds bis zur eigenen Aufgabe (Folgepaket K428b)",
+      "decidedBy": "Koordinator (Claude), 8. Dezember 2026, Variante A; keine Entscheidung des Product Owners",
+      "reason": "CQR-102 und GVR-012 (Bereich canonical-physics-sek2) verlangen für jedes reguläre Ziel einen direkten atomaren Weg von einer Endaufgabe. Ohne diese Kante führt keiner zum Ziel, und keine Aufgabe des Katalogs prüft es.",
+      "readings": "Beide Lesungen von #428 beurteilen die Kante als nicht geprüft."
+    },
+    {
+      "taskId": "eecb0af8-a45a-51fc-8987-2acb6292ca7f",
+      "goalId": "68020906-e615-462e-a56f-dd1ccc14b8d7",
+      "title": "Longitudinal- und Transversalwellen unterscheiden",
+      "decision": "bleibt in requires und examData.coveredGoalIds bis zur eigenen Aufgabe (Folgepaket K428b)",
+      "decidedBy": "Koordinator (Claude), 8. Dezember 2026, Variante A; keine Entscheidung des Product Owners",
+      "reason": "CQR-102 und GVR-012 (Bereich canonical-physics-sek2) verlangen für jedes reguläre Ziel einen direkten atomaren Weg von einer Endaufgabe. Ohne diese Kante führt keiner zum Ziel, und keine Aufgabe des Katalogs prüft es.",
+      "readings": "Beide Lesungen von #428 beurteilen die Kante als nicht geprüft."
+    }
+  ],
   "decisionsAfterReview": [
     {
       "taskId": "f532c772-7b6e-59aa-ad65-e0eeafc3767f",
       "goalId": "6596405a-9728-41df-9163-53670ec2a937",
       "decision": "nicht gesetzt",
       "reason": "Die Prüfung fand die Kante auf das Potenzgesetzziel entbehrlich: Nr. 1 und 2 rechnen mit Zahlen in Zehnerpotenzschreibweise, nicht mit algebraischen Potenzgesetzen. 26f668a0 (negative Zehnerpotenzen) und e331a425 (große Zahlen mit Zehnerpotenzen) bleiben über a6469c01 in der Hülle. Mit der Kante verlassen außerdem 2c4830e6, 5bba4ec2, f08d06dc und fd860da9 die Hülle; dieselben vier Ziele hat die Prüfung bei ab2b9c0f, das $v = \\lambda f$ ebenso in drei Richtungen mit gegebenen Zahlen umstellt, als nicht nötig beurteilt."
+    },
+    {
+      "taskId": "be6d4895-65ab-545b-8df9-84e5a308a5e3",
+      "goalId": "d168ae5d-f36f-4ad4-b070-d5931f8d70d1",
+      "decision": "nicht gesetzt",
+      "reason": "Die Prüfung hielt die Ersatzkante für nötig, solange d30fd37b entfernt war. Mit der zurückbehaltenen Kante auf d30fd37b, das d168ae5d direkt verlangt, liegt d168ae5d wieder in der Hülle; die Kante wäre transitiv redundant. be6d4895 ist damit unverändert gegenüber dem Ausgangsstand."
+    },
+    {
+      "taskId": "b585ff81-6332-5d11-ae63-ee6a9928c00d",
+      "goalId": "8c97c234-a932-5e84-aed5-237b4e2a8336",
+      "decision": "aus examData.coveredGoalIds gestrichen",
+      "reason": "Keine Teilaufgabe prüft Delayed Choice (diese Prüfung: examined false, removalCorrect true; ebenso die unabhängige Prüfung des Pakets KK2). Mit der zurückbehaltenen Kante auf b9fcbad4 liegt 8c97c234 wieder in der Hülle, R3 erzwingt die Streichung also nicht mehr; sie bleibt, weil eine Deckungsangabe ohne Prüfung das Ziel ohne eigene Pflicht ließe."
     }
   ],
   "preExistingFindings": [
@@ -76,8 +117,10 @@
         "before": 104,
         "now": 103
       },
+      "goalsThatLeftTheClosure": [],
       "reviewOfLostGoals": {
-        "count": 0,
+        "reviewed": 0,
+        "judgedWithAnotherTask": [],
         "needed": []
       }
     },
@@ -138,8 +181,19 @@
         "before": 141,
         "now": 130
       },
+      "goalsThatLeftTheClosure": [
+        "549269d3-1aef-5c55-9640-ee2a8e2ee9a1",
+        "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d",
+        "85157cf0-7f68-5aea-b375-0f9797008cc9",
+        "bbef7cf2-90fa-59fa-a115-8b651aab9231",
+        "cb0ced6d-b7c1-5b7d-9922-8c394f6030e8",
+        "cdf49335-cebf-54b4-9f52-50d5badabe2f",
+        "d5772db3-120c-5c37-ab46-2336d02236b0",
+        "d716a35e-e422-5aba-b39a-f2e22f1e1e74"
+      ],
       "reviewOfLostGoals": {
-        "count": 8,
+        "reviewed": 8,
+        "judgedWithAnotherTask": [],
         "needed": []
       }
     },
@@ -187,8 +241,14 @@
         "before": 64,
         "now": 59
       },
+      "goalsThatLeftTheClosure": [
+        "50877233-7abf-54df-b347-6d3224678fc9",
+        "7d78da7f-6af5-440a-9d6b-6cab4bee8dd2",
+        "979e0d0d-8933-4ace-814f-f28060ad280f"
+      ],
       "reviewOfLostGoals": {
-        "count": 3,
+        "reviewed": 3,
+        "judgedWithAnotherTask": [],
         "needed": []
       }
     },
@@ -235,8 +295,12 @@
         "before": 92,
         "now": 90
       },
+      "goalsThatLeftTheClosure": [
+        "d168ae5d-f36f-4ad4-b070-d5931f8d70d1"
+      ],
       "reviewOfLostGoals": {
-        "count": 1,
+        "reviewed": 1,
+        "judgedWithAnotherTask": [],
         "needed": []
       }
     },
@@ -296,8 +360,50 @@
         "before": 122,
         "now": 81
       },
+      "goalsThatLeftTheClosure": [
+        "02013455-72a0-5213-9509-ed77f7ede62b",
+        "199fe2ed-2576-4611-b8de-fd56fb9f78fc",
+        "2411b2e9-75d7-5e8f-8eb4-f37c4ac555c2",
+        "26f668a0-6425-5466-9cf7-6295dd189005",
+        "28b3a12f-aa7a-5c2a-92c7-6d64fa543ee5",
+        "2c4830e6-a8d5-48d0-9202-3b7d18a419c2",
+        "339a7bf5-f1df-5d5a-9ec4-41f471f0c111",
+        "3401d95d-2191-5929-ac78-4de51d71a6be",
+        "3e4032bd-4d8c-4e72-bfdd-64a34df053c9",
+        "44cb7404-114e-5b14-b33a-ddee41952d46",
+        "58d2f963-4fb9-550d-a832-f5ac60808900",
+        "5bba4ec2-3781-4624-8b62-e24b38f7f76e",
+        "5bced7dc-6557-4af1-9e70-d87f850d3b7f",
+        "6596405a-9728-41df-9163-53670ec2a937",
+        "7156558c-57f1-4372-9ba7-0640c3f7cb3a",
+        "7bff61c1-1a69-4991-97de-0cff764f507e",
+        "7dea79d2-67f2-4d92-b6cc-ad1b953dca3d",
+        "858113c5-e53b-57bb-b01f-ba95c3ddcb6f",
+        "8d30d241-0247-48ac-83d3-4e0de61584d3",
+        "9023226b-fc17-412b-807c-2bb45cd551d5",
+        "9f2fc0d1-e1e7-4051-ba70-87ba1dd8dd1c",
+        "a1c79897-6ded-57f8-bee1-2d365a5083c9",
+        "a8c42ee9-2898-4247-819f-c235032ac78a",
+        "ae20183e-92b5-5521-b8e0-9a8662cf51f5",
+        "b42bdfcc-3db7-5697-8b3e-69e50962ca86",
+        "bbef7cf2-90fa-59fa-a115-8b651aab9231",
+        "c9112f89-ffaf-40f3-af1f-86a04b5ad4ee",
+        "cdf49335-cebf-54b4-9f52-50d5badabe2f",
+        "d658e26a-e351-4bca-824e-f346deaa87c5",
+        "e28e906e-e4f4-5cb1-b4b1-9bdc67d2ef32",
+        "e322310f-f33a-485d-bc23-2412a6b8fa12",
+        "e331a425-e9c6-46eb-89cb-dedf72857974",
+        "ea8e3dfb-7fd7-5d49-ae07-01864e6aa464",
+        "ec9f2ed4-c9e6-5fb3-a073-75b53127e55d",
+        "eda3a298-4965-525e-878d-f05b9e2d4503",
+        "f08d06dc-139d-5fd2-892c-8cc919b1e4fc",
+        "f6b13b8e-1ecd-5420-905d-21290aa996a6",
+        "f8704a7b-e93d-4e32-b0f9-1b171545fe28",
+        "fd860da9-73ba-47cd-a1a8-452424915a80"
+      ],
       "reviewOfLostGoals": {
-        "count": 39,
+        "reviewed": 39,
+        "judgedWithAnotherTask": [],
         "needed": []
       }
     },
@@ -305,7 +411,7 @@
       "goalId": "b585ff81-6332-5d11-ae63-ee6a9928c00d",
       "title": "Quantenobjekte, Unbestimmtheit und Messproblem",
       "previousExamDataSha256": "bc806a8247f323cd2d4014ca05aee12e582c6983f4702b09dad9a43d25f77783",
-      "currentExamDataSha256": "2c1c9b2166780a738a9c8ac7a6d3d2b66ecfaad5bc6e4944199a9a07b4997d44",
+      "currentExamDataSha256": "428a0b180ea81fcbc6f6cb3a3618006e4acfd1d046456c029f796d46364ec452",
       "change": {
         "requiresRemoved": [
           {
@@ -343,18 +449,6 @@
               "verdict": "nicht",
               "evidence": "Keine Teilaufgabe verlangt Kenntnisse über Positronen, Paarvernichtung, die dabei entstehenden Photonen oder PET."
             }
-          },
-          {
-            "goalId": "b9fcbad4-a855-54b7-8017-4caac1e2ffb7",
-            "title": "Lokalität und Verschränkung einordnen",
-            "firstReading": {
-              "verdict": "nicht",
-              "evidence": "Nr. 3 fragt nach Orts-Impuls-Unbestimmtheit, Nr. 4 nach einzelnen Trefferorten. Räumlich getrennte korrelierte Messungen, lokale realistische Modelle und Signalübertragung kommen nicht vor."
-            },
-            "secondReading": {
-              "verdict": "nicht",
-              "evidence": "Keine Teilaufgabe fragt nach Verschränkung, räumlich getrennten Messungen, Grenzen lokal realistischer Modelle oder überlichtschneller Signalübertragung."
-            }
           }
         ],
         "requiresAdded": [],
@@ -362,66 +456,24 @@
           "ef6d5067-96b0-5388-87dd-5ac4e6a3e313",
           "8c97c234-a932-5e84-aed5-237b4e2a8336",
           "aef1e312-6a0c-5323-9202-c22ae84086f2",
-          "48e3d6c2-00bf-5afd-8846-ba3dbd01e96d",
-          "b9fcbad4-a855-54b7-8017-4caac1e2ffb7"
+          "48e3d6c2-00bf-5afd-8846-ba3dbd01e96d"
         ],
         "coveredGoalIdsAdded": [],
         "otherFieldsUnchanged": true
       },
       "closureSize": {
         "before": 154,
-        "now": 143
+        "now": 147
       },
+      "goalsThatLeftTheClosure": [
+        "53afbda1-5776-502b-8867-471975d7b766",
+        "839ecc8f-3a60-418b-bc92-64bfeef33824",
+        "a0aaedcb-41f8-4891-af77-a69a76b8c10d",
+        "ad984bb6-e225-432a-952d-d83cda40b7f8"
+      ],
       "reviewOfLostGoals": {
-        "count": 7,
-        "needed": []
-      }
-    },
-    {
-      "goalId": "be6d4895-65ab-545b-8df9-84e5a308a5e3",
-      "title": "Grundlagenaufgaben zu Newton, Energie und Impuls lösen",
-      "previousExamDataSha256": "be1148a4c1e948e5fb260a9ff9f3b33417ed78835b576457fa4dec3c5f8cf415",
-      "currentExamDataSha256": "be1432301e6dac3d1df06115ccc8629c45b65f3269fa379cd409f7ce20f48ea7",
-      "change": {
-        "requiresRemoved": [
-          {
-            "goalId": "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2",
-            "title": "Elastische Stöße im Schwerpunktsystem analysieren",
-            "firstReading": {
-              "verdict": "nicht",
-              "evidence": "Nr. 3A lässt sich wie in der Musterlösung durch Geschwindigkeitstausch gleicher Massen im Labor lösen. Weder Wechsel ins Schwerpunktsystem noch Relativgeschwindigkeiten oder Rücktransformation zählen."
-            },
-            "secondReading": {
-              "verdict": "nicht",
-              "evidence": "Nr. 3A löst einen elastischen Stoß gleicher Massen direkt im Laborsystem. Die Analyse im Schwerpunktsystem, Relativgeschwindigkeiten und Rücktransformation fehlen."
-            }
-          }
-        ],
-        "requiresAdded": [
-          {
-            "goalId": "d168ae5d-f36f-4ad4-b070-d5931f8d70d1",
-            "title": "Elastische Stöße",
-            "neededBy": "Nr. 3, Fall A (8 BE, Schritt s3): elastischer Stoß gleicher Massen mit Geschwindigkeitstausch und Vergleich der kinetischen Energien.",
-            "review": {
-              "needed": true,
-              "rightTarget": true,
-              "examines": "teilweise",
-              "evidence": "Nr. 3/s3 prüft Geschwindigkeitstausch und Energievergleich gegenüber dem haftenden Stoß. Für gleiche Massen genügt die Sonderregel. Die Musterlösung verlangt keine Bestimmung aus beiden Erhaltungssätzen. Ohne s3 sind 22 von 30 BE erreichbar."
-            }
-          }
-        ],
-        "coveredGoalIdsRemoved": [
-          "d30fd37b-1f05-44e3-a40a-4c5a88fa28c2"
-        ],
-        "coveredGoalIdsAdded": [],
-        "otherFieldsUnchanged": true
-      },
-      "closureSize": {
-        "before": 98,
-        "now": 97
-      },
-      "reviewOfLostGoals": {
-        "count": 0,
+        "reviewed": 4,
+        "judgedWithAnotherTask": [],
         "needed": []
       }
     },
@@ -429,7 +481,7 @@
       "goalId": "eecb0af8-a45a-51fc-8987-2acb6292ca7f",
       "title": "Wellenphaenomene, Ultraschall und Wellengleichung",
       "previousExamDataSha256": "19fac254d730856e28c6ea5c95022bd19e3ac4ca16014ecfc60f8a0d11c3377c",
-      "currentExamDataSha256": "153541ef088ec50baa0b7bacf350b51378ea080a1247955a358339075794fbf2",
+      "currentExamDataSha256": "f56f9e3683318b40d5ad07fe8d5a2b7906ca2399fde2d8364b38c579433702c8",
       "change": {
         "requiresRemoved": [
           {
@@ -443,34 +495,33 @@
               "verdict": "nicht",
               "evidence": "Nr. 3 prüft nur v = λf. Keine harmonische Orts-Zeit-Wellenfunktion wird aufgestellt oder hinsichtlich Amplitude, Phase und Ausbreitungsrichtung gedeutet."
             }
-          },
-          {
-            "goalId": "68020906-e615-462e-a56f-dd1ccc14b8d7",
-            "title": "Longitudinal- und Transversalwellen unterscheiden",
-            "firstReading": {
-              "verdict": "nicht",
-              "evidence": "In den Teilen 1–5 muss niemand Schwingungs- und Ausbreitungsrichtung vergleichen oder eine Welle anhand dieses Kriteriums als longitudinal oder transversal einordnen."
-            },
-            "secondReading": {
-              "verdict": "nicht",
-              "evidence": "Keine Teilaufgabe verlangt die Unterscheidung der Schwingungsrichtung relativ zur Ausbreitungsrichtung oder eine darauf beruhende Zuordnung von Beispielen."
-            }
           }
         ],
         "requiresAdded": [],
         "coveredGoalIdsRemoved": [
-          "e160acb4-5b88-509e-8055-2653df420c65",
-          "68020906-e615-462e-a56f-dd1ccc14b8d7"
+          "e160acb4-5b88-509e-8055-2653df420c65"
         ],
         "coveredGoalIdsAdded": [],
         "otherFieldsUnchanged": true
       },
       "closureSize": {
         "before": 91,
-        "now": 80
+        "now": 81
       },
+      "goalsThatLeftTheClosure": [
+        "302a857d-ad71-4bdf-81f3-851c95aeefe1",
+        "53b47494-ec60-4128-840d-2a4c4bab6d32",
+        "7f11ffe0-7c43-4507-9101-50374a60b0e8",
+        "82597dfb-0ec6-4a77-abaf-e1d6bdd12041",
+        "895a60ea-606a-4e77-a5af-ecc13d68e8fb",
+        "8d30d241-0247-48ac-83d3-4e0de61584d3",
+        "97b3232d-b89f-48b8-9fa1-7a25a1bdbb3d",
+        "a6c8db0a-a8a2-46bf-af04-d73d69d6c8b1",
+        "c8818eae-0c4d-4fa1-9085-04a9c95a668b"
+      ],
       "reviewOfLostGoals": {
-        "count": 9,
+        "reviewed": 9,
+        "judgedWithAnotherTask": [],
         "needed": []
       }
     },
@@ -569,8 +620,31 @@
         "before": 61,
         "now": 42
       },
+      "goalsThatLeftTheClosure": [
+        "25593605-5e13-55cc-9a05-8f3d737e15e9",
+        "2c4830e6-a8d5-48d0-9202-3b7d18a419c2",
+        "594f7f21-6b8a-531c-8424-5f1dcbaf0f23",
+        "5bba4ec2-3781-4624-8b62-e24b38f7f76e",
+        "5ea765ac-c279-551a-8a94-a07da2381e5b",
+        "6596405a-9728-41df-9163-53670ec2a937",
+        "80c232f1-8f72-5829-9dbe-5a610ccab3be",
+        "9c328f68-41ed-55dd-9e02-34414a6246f2",
+        "a42f91a4-0d21-5aa9-ae11-f48be6f2e431",
+        "ae67bcf1-f3ee-50d6-9a12-25a159dff659",
+        "eb0ffdea-c12d-56df-b7e8-c0297d2f8aff",
+        "f08d06dc-139d-5fd2-892c-8cc919b1e4fc",
+        "f8704a7b-e93d-4e32-b0f9-1b171545fe28",
+        "fd860da9-73ba-47cd-a1a8-452424915a80"
+      ],
       "reviewOfLostGoals": {
-        "count": 9,
+        "reviewed": 9,
+        "judgedWithAnotherTask": [
+          "2c4830e6-a8d5-48d0-9202-3b7d18a419c2",
+          "5bba4ec2-3781-4624-8b62-e24b38f7f76e",
+          "6596405a-9728-41df-9163-53670ec2a937",
+          "f08d06dc-139d-5fd2-892c-8cc919b1e4fc",
+          "fd860da9-73ba-47cd-a1a8-452424915a80"
+        ],
         "needed": []
       }
     }
