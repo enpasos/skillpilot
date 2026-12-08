@@ -862,9 +862,11 @@ public class LearnerControllerIntegrationTest {
         // Hessian goal, was retired for all Länder on 25 Nov 2026 (221 before). 209 since the course rule of
         // 5 December 2026 (a course offers a task only when everything it requires belongs to the course): eleven
         // of the fourteen tasks this Grundkurs no longer offers, because each requires a Leistungskurs goal, were
-        // among them.
+        // among them. 213 since #428 (8 December 2026): the Grundkurs offers four of those eleven tasks again,
+        // ab2b9c0f, b585ff81, eecb0af8 and f532c772, which no longer require a Leistungskurs goal that none of their
+        // parts examines.
         assertThat(hessenLegacyEquivalentTopicIds(projection.seedAtomicGoalIds(), CANONICAL_PHYSICS_ROOT_ID))
-                .hasSize(209).doesNotContain("a9562b05-c54d-5635-9244-3f7dd24a8642")
+                .hasSize(213).doesNotContain("a9562b05-c54d-5635-9244-3f7dd24a8642")
                 .doesNotContainAnyElementsOf(CourseTaskScopeTestData.HESSIAN_PHYSICS_TASKS_OUTSIDE_GRUNDKURS);
         long expectedTopicGoals = hessenLegacyEquivalentTopicIds(projection.expectedLearningGoalIds(), CANONICAL_PHYSICS_ROOT_ID).size();
 
@@ -1778,7 +1780,7 @@ public class LearnerControllerIntegrationTest {
                 "4daef009-6425-526a-8574-4fa75f28f946"); // Q4: Radioaktivitaet
         // Since the course rule of 5 December 2026 (a course offers a task only when everything it requires belongs
         // to the course) the Grundkurs offers neither the Q3 nor the Q4 task: they require the Leistungskurs goals
-        // "Fotoeffekt-Daten auswerten" and "Zerfallsreihen analysieren" with "Strahlendosis und Schutz".
+        // "Fotoeffekt-Daten auswerten" and "Strahlendosis und Schutz" ("Zerfallsreihen analysieren" until #428).
         Set<String> leistungskursPracticeTasks = Set.of(
                 "22bdd29e-00d3-5d43-97d6-8b442b8bfc8c", "4daef009-6425-526a-8574-4fa75f28f946");
 
@@ -1837,8 +1839,9 @@ public class LearnerControllerIntegrationTest {
         String q4Root = "85bbad98-2f48-5d64-85c4-ab6cf67f24c2";
         // "Prüfungsaufgabe: Halbleiter im Bändermodell deuten", a target of this view's Q4 exercises. Until the course
         // rule of 5 December 2026 this test used "Radioaktivitaet, Zerfall und Strahlenschutz" (4daef009), which
-        // requires the Leistungskurs goals "Zerfallsreihen analysieren" and "Strahlendosis und Schutz": a course
-        // offers a task only when everything it requires belongs to the course, so this Grundkurs no longer offers it.
+        // requires the Leistungskurs goal "Strahlendosis und Schutz" (and "Zerfallsreihen analysieren" until #428): a
+        // course offers a task only when everything it requires belongs to the course, so this Grundkurs no longer
+        // offers it.
         String q4Task = "1abfd5ef-1f42-5b71-8c9a-80c0a6b0322e";
         String radioactivityTask = "4daef009-6425-526a-8574-4fa75f28f946";
         String sekOneDiodeTask = "c61b2a69-b5cd-5785-bb04-5d6bca53b218";
