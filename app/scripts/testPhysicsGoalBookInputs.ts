@@ -5310,7 +5310,32 @@ assert.equal(w1VectorMeasured.metric, w1VectorImportMetric)
 assert.deepEqual([w1VectorMeasured.countBefore, w1VectorMeasured.countAfter, w1VectorMeasured.otherMetricCount],
   [210, 208, 50])
 assert.equal(Object.keys(w1VectorMeasured.metricsAfter).length, 51)
-for (const [metric, value] of Object.entries(w1VectorMeasured.metricsAfter)) {
+// #428 (8 December 2026): the quantum task b585ff81 names the Leistungskurs only, so the national cross-stage
+// Grundkurs views no longer give it as a target that the lower-stage authority excludes; one count of the lane moves.
+const k428RoutePath = 'curricula/DE/Gymnasium/quality/learning-units/physics-he-task-edges-428-2026-12-08/physics-sek1-route-metrics.successor.actual.json'
+const k428Route = readJson<{
+  schemaVersion: number; kind: string; predecessor: EvidenceFile; scopeId: string; ruleId: string
+  ruleStatusBeforeAfter: string[]; metricsBefore: Record<string, number>; metricsAfter: Record<string, number>
+  changedMetrics: Array<{ metric: string; before: number; after: number }>
+  cause: { goalId: string; tagsBefore: string[]; tagsAfter: string[] }
+}>(k428RoutePath)
+assert.equal(k428Route.schemaVersion, 1)
+assert.equal(k428Route.kind, 'contentSuccessor')
+assert.deepEqual(k428Route.predecessor, { path: w1VectorRoutePath, sha256: sha256(readFileSync(resolve(repoRoot, w1VectorRoutePath), 'utf8')) })
+assert.equal(k428Route.scopeId, physicsSekIRouteScope.scopeId)
+assert.equal(k428Route.ruleId, 'CQR-104')
+assert.deepEqual(k428Route.ruleStatusBeforeAfter, ['pass', 'pass'])
+assert.deepEqual(k428Route.metricsBefore, w1VectorMeasured.metricsAfter)
+assert.deepEqual(Object.keys(k428Route.metricsAfter).sort(compareCodePoints), Object.keys(k428Route.metricsBefore).sort(compareCodePoints))
+assert.deepEqual(k428Route.changedMetrics, Object.keys(k428Route.metricsBefore)
+  .filter(metric => k428Route.metricsBefore[metric] !== k428Route.metricsAfter[metric])
+  .map(metric => ({ metric, before: k428Route.metricsBefore[metric], after: k428Route.metricsAfter[metric] })))
+assert.deepEqual(k428Route.changedMetrics, [
+  { metric: 'nationalTargetAtomicGoalOccurrencesExcludedByJurisdictionStageAuthority', before: 13714, after: 13698 }])
+assert.equal(k428Route.cause.goalId, 'b585ff81-6332-5d11-ae63-ee6a9928c00d')
+assert.deepEqual(rawGoalById.get(k428Route.cause.goalId)?.tags, k428Route.cause.tagsAfter)
+assert.deepEqual(k428Route.cause.tagsBefore, ['GK', ...k428Route.cause.tagsAfter])
+for (const [metric, value] of Object.entries(k428Route.metricsAfter)) {
   assert.equal(routeMetrics[metric], value, `Current lower-stage W1 route metric ${metric}`)
 }
 
@@ -5385,6 +5410,20 @@ for (const id of w1VectorRoute.learnerEffects.catalogGoalsRetained) assert(mathG
 
 const legacyRouteProfile = routeProfileDefinitions.find(profile => profile.profileId === 'canonical-physics-sek1')!
 const currentRouteProfile = createRouteProfiles(repoRoot).find(profile => profile.profileId === legacyRouteProfile.profileId)!
+{
+  // #428: the tag alone moves the count. Measured with GK back in the tags of b585ff81 (in memory), the lane differs
+  // from the current catalog in exactly the recorded metric, by exactly the recorded values.
+  const cqr104 = (landscape: SkillLandscape) => evaluateRouteProfile(landscape, currentRouteProfile, applicabilityCompilation)
+    .rules.find(rule => rule.id === 'CQR-104')!.metrics ?? {}
+  const withGrundkurs = structuredClone(rawLandscape) as unknown as SkillLandscape
+  const quantumTask = withGrundkurs.goals.find(goal => goal.id === k428Route.cause.goalId)!
+  quantumTask.tags = [...k428Route.cause.tagsBefore]
+  const measuredNow = cqr104(rawLandscape as unknown as SkillLandscape)
+  const measuredWithGrundkurs = cqr104(withGrundkurs)
+  assert.deepEqual(Object.keys(measuredNow).sort(compareCodePoints), Object.keys(measuredWithGrundkurs).sort(compareCodePoints))
+  assert.deepEqual(Object.keys(measuredNow).filter(metric => measuredNow[metric] !== measuredWithGrundkurs[metric])
+    .map(metric => ({ metric, before: measuredWithGrundkurs[metric], after: measuredNow[metric] })), k428Route.changedMetrics)
+}
 const currentPhysics = rawLandscape as unknown as SkillLandscape
 const currentSekIIProfile = createRouteProfiles(repoRoot).find(profile => profile.profileId === 'canonical-physics-sek2')!
 const currentTerminalRelease = evaluateRouteProfile(currentPhysics, currentSekIIProfile, applicabilityCompilation)
