@@ -4,13 +4,12 @@ Die Aufnahmevorbereitung ist automatisierbar; eine echte Aufnahme in ChatGPT
 und die abschließende menschliche Freigabe bleiben eigene Nachweise.
 Das historische Video für 1.0.0 wird weder überschrieben noch wiederverwendet.
 
-Stand am 28. November 2026 ist **1.2.1** im Git-Marketplace und im
-offiziellen Portalentwurf. Für die Windows-Desktop-Beta ist ein Lernabschluss
-im lokalen Codex-Textchat mit anschließendem Auslesen des gespeicherten
-Lernstands dokumentiert. Für die geplante Webaufnahme braucht es einen neuen
-Chat im Browser, in dem der vollständige Coach aktiv ist und mit einem
-eigenen Testlernstand speichern darf. Der Werkzeugscan im Portal ist abgeschlossen.
-Die Aufnahme für diese Version steht aus.
+Für den lokalen Kandidaten **1.2.3** stehen Rollout, Hostabnahme und Aufnahme
+aus. Die Git-Beta erschien am 29. November als 1.2.2. Bei der letzten
+Portalbeobachtung am 4. Dezember lag dort ein Entwurf für 1.2.1.
+Für die Aufnahme braucht es den ausgerollten Kandidaten, einen frischen Webchat
+mit Schreibberechtigung und die vorbereiteten Beispieldaten der Reviewfälle.
+Den Zugangsweg für die prüfende Person legt der Product Owner noch fest.
 
 ## Inhalt
 
@@ -18,8 +17,8 @@ Fünf Kapitel zeigen ausschließlich ChatGPT im Webbrowser:
 
 | Kapitel | Sichtbarer Nachweis |
 | --- | --- |
-| P2 | Start aus SkillPilot, persönlicher Lernkontext, Orientierung und Lernzielvisualisierung |
-| P3 | In Physik „Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen“ abschließen, die freigegebene Karte im Kartenfenster aufdecken und bewerten. Anschließend die Kartenprüfung anfordern und dem Speichern des Ergebnisses zustimmen. |
+| P1/P2 | In getrennten Starts aus SkillPilot das von AutoPilot gewählte Ziel ohne Auswahlliste beginnen, dann die Orientierung mit persönlicher Rückfrage und Lernzielbild zeigen. |
+| P3 | In Physik „Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen“ abschließen, die freigegebene Karte im Kartenfenster aufdecken und bewerten. Den neuen Wiederholungstermin prüfen. Anschließend die Kartenprüfung anfordern und dem Speichern des Ergebnisses zustimmen. |
 | P4 | Abgabe einer Prüfungsantwort und vollständige Bewertung |
 | P5 | In der hessischen Mathematikansicht die „Einführungsphase“ als übergeordneten Fokus für „E.1 Funktionen und ihre Darstellung“ anzeigen lassen und erst nach Zustimmung dorthin wechseln. |
 | D1 | Gemeinsamer Tagesplan für Mathematik und Physik, Weiterlernen und ausdrücklicher Fachwechsel |
@@ -27,14 +26,20 @@ Fünf Kapitel zeigen ausschließlich ChatGPT im Webbrowser:
 Der reguläre SkillPilot-Knopf „Lernen mit ChatGPT starten“ öffnet die
 Desktop-App. Für einen bereits eingerichteten Web-Testchat lässt sich die
 frisch vorbereitete Startnachricht im manuellen Start von SkillPilot kopieren
-und mit ausgewähltem Coach senden. Die Web-Aufnahmevorlage enthält noch
-Selektoren des früheren Webstarts. Vor einer Aufnahme diesen Übergang im
-Aufnahmeprofil erproben und die Selektoren auf den belegten Ablauf abstimmen.
+und mit ausgewähltem Coach senden. Die Web-Aufnahmevorlage nennt im Titel
+und im Sprecherauftrag noch 1.2.1 und enthält Selektoren des früheren
+Webstarts. Für die Aufnahme Titel und Sprecherauftrag auf 1.2.3 setzen,
+den Übergang im Aufnahmeprofil erproben und die Selektoren auf den belegten Ablauf abstimmen.
 Die Startnachricht während der Aufnahme ausblenden.
 
 Bei der Probe für P3 den Titel des eingebetteten Kartenfensters am tatsächlichen
 ChatGPT-Client prüfen. Der Aufnahmelauf muss „Antwort zeigen“ und „Gewusst“
-in der sichtbaren Karte betätigen können.
+in der sichtbaren Karte betätigen können. Vor einem Schreibzugriff die
+tatsächliche Hostabfrage festhalten, falls sie erscheint. In einem eigenen
+Versuch die Freigabe abbrechen und prüfen, ob der Coach korrekt sagt, dass
+nichts gespeichert wurde, und auf den Wunsch nach einem neuen Versuch wartet.
+Für Desktop, Web und ein echtes Mobilgerät jeweils erfassen, ob auch die
+Bewertung im Kartenfenster gespeichert wird.
 
 Das letzte Kapitel zeigt die Abläufe D1/D3 aus der aktuellen Testsuite sowie
 das Weiterlernen am aktiven Planziel. Es belegt nicht den separaten D2-Sonderfall
@@ -78,7 +83,9 @@ oder Zugangsdaten selbst bitte nicht mitteilen.
   Offene Testlernstände eines früher abgebrochenen Laufs werden zuvor gelöscht.
 - `review-build` erstellt frische, wegwerfbare Testlernstände über die normalen
   Web-APIs. Die aufgezeichnete Weboberfläche erzeugt jeweils die Lernsession.
-  Erst deren unveränderte Startnachricht wird an ChatGPT gesendet.
+  Erst deren unveränderte Startnachricht wird an ChatGPT gesendet. Die
+  vorhandene Vorlage deckt den neuen AutoPilot-Fall P1 noch nicht ab.
+  Diese Szene mit dem vorbereiteten P1-Lernstand gesondert aufnehmen.
 - Die Pipeline zeichnet den echten Browser auf, maskiert geschützte Angaben,
   prüft sichtbare Ergebnisse und erstellt englischen Sprechertext, Untertitel
   und MP4. Sprechertext und Sprachausgabe verbrauchen API-Guthaben.

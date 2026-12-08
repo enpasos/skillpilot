@@ -34,7 +34,7 @@ import {
   createReproducibleTrackedArchive,
   pluginInstallBundleArchiveName,
 } from "./lib/reproducible_plugin_archive.mjs";
-import { assertOpenAiPluginReleaseMutationAllowed } from "./check_openai_plugin_review_freeze.mjs";
+import { assertOpenAiPluginReleaseMutationAllowed, validateOpenAiPluginReleaseCommand } from "./check_openai_plugin_review_freeze.mjs";
 
 const fixturePath = fileURLToPath(
   new URL(
@@ -47,6 +47,9 @@ const releaseScriptPath = fileURLToPath(
   new URL("./openai_plugin_release.mjs", import.meta.url),
 );
 const repositoryRoot = fileURLToPath(new URL("../", import.meta.url));
+
+const currentManifest = JSON.parse(readFileSync(resolve(repositoryRoot, "ai/openai plugin/skillpilot-coach/.codex-plugin/plugin.json"), "utf8"));
+const currentRelease = { repositoryRoot, pluginIdentity: currentManifest.name, pluginVersion: currentManifest.version };
 
 test("successor preparation preserves existing release archives", () => {
   const options = { repositoryRoot, pluginIdentity: "skillpilot-coach-v1", command: "prepare" };
@@ -105,21 +108,10 @@ test("release preflight preserves memory resource hashes and rejects active rete
 });
 
 test("development authorization does not grant publication permission", () => {
-  const result = spawnSync(
-    process.execPath,
-    [
-      releaseScriptPath,
-      "record-published",
-      "--confirm-openai-published",
-      "--confirm-mtls-enforced-and-verified",
-    ],
-    { cwd: repositoryRoot, encoding: "utf8", stdio: "pipe" },
-  );
-  assert.notEqual(result.status, 0);
-  assert.match(
-    `${result.stdout}\n${result.stderr}`,
-    /Actual OpenAI publication and separate publication-recording authorization/u,
-  );
+  assert.throws(() => validateOpenAiPluginReleaseCommand(
+    ["record-published", "--confirm-openai-published", "--confirm-mtls-enforced-and-verified"],
+    currentRelease,
+  ), /Actual OpenAI publication and separate publication-recording authorization/u);
 });
 
 test("published registration requires portal and enforced mTLS attestations", () => {
@@ -138,13 +130,10 @@ test("published registration requires portal and enforced mTLS attestations", ()
     },
   ];
   for (const { flags, expected } of cases) {
-    const result = spawnSync(
-      process.execPath,
-      [releaseScriptPath, "record-published", ...flags],
-      { cwd: repositoryRoot, encoding: "utf8", stdio: "pipe" },
-    );
-    assert.notEqual(result.status, 0);
-    assert.match(`${result.stdout}\n${result.stderr}`, expected);
+    assert.throws(() => validateOpenAiPluginReleaseCommand(
+      ["record-published", ...flags],
+      currentRelease,
+    ), expected);
   }
 });
 

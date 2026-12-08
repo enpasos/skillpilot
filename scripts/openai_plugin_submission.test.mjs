@@ -13,12 +13,15 @@ const manifest = {
   name: 'skillpilot-coach', version: suite.candidateVersion,
   interface: { displayName: 'Fixture coach', shortDescription: 'Fixture description', longDescription: 'Fixture longer description.', developerName: 'Fixture developer', category: 'Education & Research', websiteURL: 'https://fixture.example', privacyPolicyURL: 'https://fixture.example/privacy', termsOfServiceURL: 'https://fixture.example/terms', brandColor: '#123456', defaultPrompt: ['Fixture start?'] },
 }
-const toolNames = [...new Set(suite.cases.flatMap(entry => [...entry.tools.required, ...entry.tools.forbidden]).filter(name => name !== '*'))]
-const contract = { pluginIdentity: manifest.name, tools: toolNames.map(name => ({ name, title: name, description: `${name} fixture only.`, inputSchema: { type: 'object', properties: {} }, outputSchema: { type: 'object', properties: {} }, annotations: { readOnlyHint: name.startsWith('get_') }, meta: {} })), resources: [] }
+const justifications = JSON.parse(readFileSync(new URL('../ai/openai plugin/skillpilot-coach/submission/annotation-justifications.json', import.meta.url)))
+const contract = { pluginIdentity: manifest.name, tools: Object.entries(justifications).map(([name, hints]) => ({
+  name, title: name, description: `${name} fixture only.`, inputSchema: { type: 'object', properties: {} },
+  outputSchema: { type: 'object', properties: {} }, annotations: Object.fromEntries(Object.entries(hints).map(([key, entry]) => [key, entry.value])), meta: {},
+})), resources: [] }
 const mcp = { mcpServers: { coach: { url: 'https://fixture.example/mcp' } } }
 const metadata = { schemaVersion: 1, customerSupportUrl: 'https://fixture.example/help', manualStepsRequired: ['Review the current host.'] }
 const bindings = { snapshotManifestSha256: 'a'.repeat(64) }
-const input = { manifest, contract, mcp, metadata, suite, bindings }
+const input = { manifest, contract, mcp, metadata, suite, justifications, bindings }
 const clone = value => structuredClone(value)
 const expectedCandidate = { contractSha256: digest(contract), snapshotManifestSha256: bindings.snapshotManifestSha256 }
 const validateTrace = (source, trace) => validateBoundTrace(source, trace, expectedCandidate)
@@ -28,7 +31,7 @@ test('all portal and internal cases validate without asserting model acceptance'
   const { draft, preparation } = generateSubmission(input)
   assert.equal(draft.test_cases.length, 5)
   assert.equal(draft.negative_test_cases.length, 3)
-  assert.equal(preparation.internalCaseIds.length, 6)
+  assert.equal(preparation.internalCaseIds.length, 10)
   assert.equal(preparation.state, 'PREPARED_NOT_SUBMITTED')
   assert.equal(preparation.evidence.chatgptWebAcceptance, 'pending')
   assert.equal(draft.status, undefined)
@@ -36,16 +39,25 @@ test('all portal and internal cases validate without asserting model acceptance'
   assert.equal(draft.oauth_client, undefined)
   assert.equal(draft.test_credentials, undefined)
   assert.equal(draft.demo_recording_url, undefined)
-  assert.match(draft.test_cases[3].user_prompt, /https:\/\/skillpilot.com\/start\/abi26-he-mathe-k1\?courseLevel=GK/u)
-  assert.match(draft.negative_test_cases[2].user_prompt, /CREATE/u)
+  for (const [index, testCase] of suite.cases.filter(entry => entry.portal).entries()) {
+    const row = [...draft.test_cases, ...draft.negative_test_cases][index]
+    const prompts = testCase.turns.filter(turn => turn.kind !== 'ui').map(turn => turn.text)
+    assert.equal(row.user_prompt, prompts.join('\n\n'))
+    for (const step of suite.fixtures[testCase.fixture].steps) assert.ok(row.description.includes(step))
+    for (const turn of testCase.turns.filter(entry => entry.kind === 'ui')) assert.ok(row.description.includes(turn.text))
+    if (testCase.kind === 'negative') assert.equal(row.tools_triggered, 'No SkillPilot tool calls.')
+  }
   assert.match(draft.test_cases[2].user_prompt, /Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen/u)
 })
 
-test('each case maps to an existing executable test selector without claiming that a run occurred', () => {
+test('mapped evidence references executable selectors and negative cases require zero calls', () => {
   assert.doesNotThrow(() => validateExecutionMappings(suite))
   const changed = clone(suite)
   changed.cases[0].execution.automated[0].selector = 'nonexistentReplaySelector'
   assert.throws(() => validateExecutionMappings(changed), /selector is missing/u)
+  const invoked = clone(suite)
+  invoked.cases.find(entry => entry.id === 'N1').tools.required = ['get_skillpilot_context']
+  assert.throws(() => validateSuite(invoked, manifest, contract), /contradictory tool rules|must leave every tool idle/u)
 })
 
 test('generation is deterministic and uses current source metadata, not stale export values', () => {
@@ -72,7 +84,7 @@ test('acceptance guide contains every exact setup, turn, oracle and automated ma
   assert.match(guide, /Status: NICHT AUSGEFÜHRT/u)
   assert.ok(guide.includes(preparation.sourceBindings.suiteSha256))
   assert.ok(guide.includes(preparation.sourceBindings.contractSha256))
-  assert.equal((guide.match(/^## [PND]\d+: /gmu) ?? []).length, suite.cases.length)
+  assert.equal((guide.match(/^## [PNRD]\d+: /gmu) ?? []).length, suite.cases.length)
   for (const testCase of suite.cases) {
     assert.ok(guide.includes(`## ${testCase.id}: ${testCase.title}`))
     for (const step of suite.fixtures[testCase.fixture].steps) assert.ok(guide.includes(step))
@@ -92,6 +104,26 @@ test('acceptance guide contains every exact setup, turn, oracle and automated ma
     }
   }
   for (const step of metadata.manualStepsRequired) assert.ok(guide.includes(step))
+})
+
+test('review worksheet binds every reason to its exported tool and hint without adding manifest fields', () => {
+  const { draft, preparation, acceptanceGuide } = generateSubmission(input)
+  assert.deepEqual(draft.prepared_annotation_justifications, justifications)
+  assert.deepEqual(preparation.annotationJustifications, justifications)
+  assert.equal(preparation.sourceBindings.justificationsSha256, digest(justifications))
+  for (const hints of Object.values(justifications)) {
+    for (const { reason } of Object.values(hints)) assert.ok(acceptanceGuide.includes(reason))
+  }
+  for (const mutate of [
+    reasons => { delete reasons.get_skillpilot_context },
+    reasons => { delete reasons.get_skillpilot_context.openWorldHint },
+    reasons => { reasons.get_skillpilot_context.readOnlyHint.value = false },
+    reasons => { reasons.get_skillpilot_context.idempotentHint.reason = '' },
+  ]) {
+    const changed = clone(input)
+    mutate(changed.justifications)
+    assert.throws(() => generateSubmission(changed), /reasons|reason|disagrees/u)
+  }
 })
 
 test('prepared trace has no fabricated observations or approvals and cannot pass validation', () => {
@@ -193,7 +225,7 @@ function packageFixture(t) {
   return { repositoryRoot, pluginRoot, canonical, submissionManifest, build }
 }
 
-test('submission ZIP has exactly seven install files plus LICENSE, binds hashes, and missing demo never claims readiness', t => {
+test('submission ZIP has exactly eight install files plus LICENSE, binds hashes, and missing demo never claims readiness', t => {
   const { pluginRoot, build } = packageFixture(t)
   mkdirSync(join(pluginRoot, 'submission'))
   writeFileSync(join(pluginRoot, 'submission', 'private-credentials.json'), '{"password":"DO_NOT_PACKAGE"}')
@@ -221,6 +253,12 @@ test('submission ZIP has exactly seven install files plus LICENSE, binds hashes,
   }
   assert.deepEqual([...members.keys()].sort(), [...OPENAI_PLUGIN_INSTALL_FILES, 'LICENSE'].sort())
   for (const file of first.report.files) assert.equal(createHash('sha256').update(members.get(file.path)).digest('hex'), file.sha256)
+  const notice = members.get('assets/LISTING-ICON.md').toString('utf8')
+  assert.match(notice, /Copyright \(c\) 2013-2023 Cole Bemis/u)
+  assert.match(notice, /ISC License/u)
+  const auth = JSON.parse(members.get('.mcp.json')).mcpServers['skillpilot-coach'].extensions['com.openai'].auth
+  assert.equal(auth.authorizationUrl, 'https://skillpilot.com/api/openai/v1/oauth2/authorize')
+  assert.equal(auth.tokenUrl, 'https://skillpilot.com/api/openai/v1/oauth2/token')
   const packagedManifest = JSON.parse(members.get('.codex-plugin/plugin.json'))
   assert.equal(packagedManifest.extensions['com.openai'].review.test_cases.positive.length, 5)
   assert.equal(packagedManifest.extensions['com.openai'].review.test_cases.negative.length, 3)
@@ -259,6 +297,23 @@ test('ZIP packaging rejects secrets, nonempty server headers, missing tracked in
   rmSync(join(pluginRoot, 'skills'))
   assert.equal(spawnSync('git', ['rm', '--cached', '--', 'plugin/.mcp.json'], { cwd: resolve(pluginRoot, '..'), encoding: 'utf8' }).status, 0)
   assert.throws(build, /Git-tracked/u)
+})
+
+test('submission rejects missing and substituted OAuth endpoints and a different client mode', t => {
+  const { pluginRoot, build } = packageFixture(t)
+  const path = join(pluginRoot, '.mcp.json')
+  const original = JSON.parse(readFileSync(path))
+  for (const field of ['authorizationUrl', 'tokenUrl']) {
+    for (const value of [undefined, 'http://skillpilot.com/oauth', 'https://example.com/oauth']) {
+      const mcp = clone(original)
+      mcp.mcpServers['skillpilot-coach'].extensions['com.openai'].auth[field] = value
+      writeFileSync(path, JSON.stringify(mcp))
+      assert.throws(build, new RegExp(`OAuth ${field} must match`))
+    }
+  }
+  original.mcpServers['skillpilot-coach'].extensions['com.openai'].auth.client.mode = 'dcr'
+  writeFileSync(path, JSON.stringify(original))
+  assert.throws(build, /requires CIMD/u)
 })
 
 test('package and audit-zip produce and verify exact ZIP bytes and reject corruption', t => {
@@ -315,6 +370,7 @@ test('same-version install sources and adjacent manifest must match the snapshot
     ['.codex-plugin/plugin.json', 'plugin.json'], ['.mcp.json', 'mcp.json'],
     ['assets/favicon-96x96.png', 'assets/favicon-96x96.png'],
     ['assets/web-app-manifest-512x512.png', 'assets/web-app-manifest-512x512.png'],
+    ['assets/LISTING-ICON.md', 'assets/LISTING-ICON.md'],
     [`release-notes/${canonical.version}.md`, 'release-notes.md'],
   ]
   mkdirSync(join(pluginRoot, 'release-notes'))
@@ -336,7 +392,7 @@ test('same-version install sources and adjacent manifest must match the snapshot
     // Same length, same candidate version; a size-only/version-only guard
     // would miss this change to MCP, skill, release notes or manifest bytes.
     const changed = Buffer.from(original)
-    const index = source.endsWith('plugin.json') ? original.indexOf(Buffer.from('learning')) : original.length - 2
+    const index = original.length - 2
     assert.ok(index >= 0)
     changed[index] ^= 1
     writeFileSync(source, changed)
@@ -367,7 +423,7 @@ test('expected outputs cannot be truncated, omitted, copied from tools or exceed
     assert.throws(() => validateSuite(changed, manifest, contract))
   }
   const changed = clone(suite)
-  changed.cases[0].portalSummary = 'No MCP tools; first-party handoff only.'
+  changed.cases.find(entry => entry.id === 'R1').portalSummary = 'No SkillPilot tool calls.'
   assert.throws(() => validateSuite(changed, manifest, contract), /repeats tool names/u)
 })
 
@@ -382,7 +438,9 @@ test('P3 total momentum and P4 contextual interpretation cannot silently disappe
 
 test('saved export audit detects field changes, missing negatives, truncation and tool-list substitution without values', () => {
   const expected = generateSubmission(input).draft
-  assert.equal(auditExport(expected, clone(expected)).matches, true)
+  const savedFields = clone(expected)
+  delete savedFields.prepared_annotation_justifications
+  assert.equal(auditExport(expected, savedFields).matches, true)
   const actual = clone(expected)
   actual.status = 'REJECTED'
   actual.oauth_client = { client_secret: 'DO_NOT_DISCLOSE_THIS_SENTINEL' }
@@ -436,17 +494,18 @@ test('missing executions and semantic reviews are never reported as acceptance',
   assert.equal(empty.passed, false)
   assert.equal(empty.failures.length, suite.cases.length)
   const trace = incompleteTrace()
-  trace.cases = [{ id: 'P1', events: [{ id: 'user-start', kind: 'user', turnId: 'start' }, { id: 'reply', kind: 'assistant', text: suite.cases[0].assertions.find(entry => entry.kind === 'visible-exact').value }] }]
+  const handoff = suite.cases.find(entry => entry.id === 'R1')
+  trace.cases = [{ id: handoff.id, events: [{ id: 'user-start', kind: 'user', turnId: 'start' }, { id: 'reply', kind: 'assistant', text: handoff.assertions.find(entry => entry.kind === 'visible-exact').value }] }]
   const result = validateTrace(suite, trace)
   assert.equal(result.passed, false)
   assert.equal(result.realHostEvidence, false)
-  assert.ok(result.pendingManual.some(label => label.startsWith('P1/')))
+  assert.ok(result.pendingManual.some(label => label.startsWith('R1/')))
 })
 
 test('trace checks actual event tool names, counts, order and errors; stale traces fail', () => {
   const trace = incompleteTrace()
   const authoredTurns = id => suite.cases.find(entry => entry.id === id).turns.map(turn => ({ id: `user-${turn.id}`, kind: 'user', turnId: turn.id }))
-  trace.cases = [{ id: 'P1', events: [...authoredTurns('P1'), { id: 'bad-tool', kind: 'tool', name: 'get_skillpilot_context', outcome: 'success' }] }, { id: 'N1', events: [...authoredTurns('N1'), { id: 'wrong-error', kind: 'tool', name: 'get_skillpilot_context', outcome: 'error', errorCode: 'OTHER' }] }]
+  trace.cases = [{ id: 'N1', events: [...authoredTurns('N1'), { id: 'bad-tool', kind: 'tool', name: 'get_skillpilot_context', outcome: 'success' }] }, { id: 'R2', events: [...authoredTurns('R2'), { id: 'wrong-error', kind: 'tool', name: 'get_skillpilot_context', outcome: 'error', errorCode: 'OTHER' }] }]
   const result = validateTrace(suite, trace)
   assert.ok(result.failures.some(label => label.includes('forbidden tool')))
   assert.ok(result.failures.some(label => label.includes('required error missing')))

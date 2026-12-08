@@ -58,7 +58,12 @@ test("private ZIP contains only portable metadata, licensed assets, and unchange
     $schema: "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
     mcpServers: { [canonical.name]: {
       type: "streamable-http", url: OPENAI_PLUGIN.publicEndpoint,
-      extensions: { "com.openai": { auth: { type: "oauth", client: { mode: "cimd" } } } },
+      extensions: { "com.openai": { auth: {
+        type: "oauth",
+        authorizationUrl: OPENAI_PLUGIN.authorizationUrl,
+        tokenUrl: OPENAI_PLUGIN.tokenUrl,
+        client: { mode: "cimd" },
+      } } },
     } },
   });
 });

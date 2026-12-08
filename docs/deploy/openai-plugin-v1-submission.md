@@ -1,15 +1,12 @@
 # SkillPilot Coach: OpenAI-Submission-Dossier
 
-**Stand:** 5. Dezember 2026 · **Plugin:** `skillpilot-coach` ·
-**Paketkandidat:** `1.2.2` · **Runtime Contract Major:** `1`
+**8. Dezember 2026** · **Plugin** `skillpilot-coach` · **Lokaler Paketkandidat** `1.2.3` · **Runtime Contract Major** `1`
 
-**Status:** im Repository vorbereiteter Kandidat `1.2.2`, seit dem
-29. November auch im öffentlichen Git-Marketplace für die Desktop-Beta
-veröffentlicht. Der bestehende Portalentwurf enthielt bei der letzten
-Beobachtung am 4. Dezember noch `1.2.1` (**Draft**, **Not submitted**,
-**Not published**). Im Portal war die Domain verifiziert und der letzte
-Werkzeugscan ohne Befund. Für `1.2.2` stehen die Prüfung im Portal, der
-Lerntest im Webchat, der Reviewerzugang und die Demo aus.
+Im Git-Marketplace für die Desktop-Beta erschien 1.2.2 am 29. November. Bei
+der letzten Beobachtung im Portal am 4. Dezember lag dort ein Entwurf für 1.2.1
+mit verifizierter Domain und einem Werkzeugscan ohne Befund. Für Listing und
+Reviewfälle von 1.2.3 steht die Freigabe des Product Owners aus. Rollout,
+Reviewerzugang, Hostabnahme, Demo und Portalprüfung für diesen Kandidaten sind offen.
 
 Der dauerhafte Name ist **SkillPilot Coach**; der exakte MCP-Endpunkt ist
 `https://mcp-openai.skillpilot.com/mcp`. Identität und Endpunkt bleiben über
@@ -44,9 +41,10 @@ Unter `ai/openai plugin/skillpilot-coach/` liegen:
 | Quelle | Bedeutung |
 | --- | --- |
 | `.codex-plugin/plugin.json` | aktuelle Version, Listing, Rechtstext-URLs und Starter Prompt |
-| `.mcp.json` | tatsächliche öffentliche MCP-URL |
+| `.mcp.json` | öffentlicher MCP-Endpunkt, OAuth-URLs für Autorisierung und Token sowie CIMD-Clientmodus |
 | `submission/portal-metadata.json` | öffentlicher Supportlink, optional eine ausdrücklich versionsgebundene aktuelle Demo und noch notwendige manuelle Schritte |
 | `submission/review-cases.json` | Fixtures, wörtliche Benutzer-Turns, vollständige Musterantworten, Toolregeln, sichtbare Ergebnisse und ausführbare Testzuordnung |
+| `submission/annotation-justifications.json` | Begründung jeder Annotation pro Werkzeug für die Prüfung im Portal |
 | `release-notes/<Version>.md` | aktuelle, unverändert als Veröffentlichungshinweise übernommene Versionsbeschreibung |
 
 Der frisch erzeugte Export unter
@@ -57,22 +55,22 @@ liefert Tools, Schemas, Annotationen, Metadaten und UI-Ressourcen.
 - `submission/generated/portal-draft.json`: nicht geheime, am beobachteten
   Portalexport orientierte Angaben mit fünf positiven und drei negativen Fällen;
 - `submission/generated/preparation.json`: Quellhashes, Ressourcenbindungen,
-  Starter Prompt, interne Planfälle und offene Abnahme-/Portalschritte.
+  Starter Prompts, interne Fälle, Begründungen der Annotationen und offene Abnahme-/Portalschritte.
 - `submission/generated/acceptance-guide.md`: vollständige Abnahmeanleitung
-  mit Ausgangsdaten, geordneten Turns und Prüfkriterien für alle 14 Fälle;
+  mit Ausgangsdaten, geordneten Turns und Prüfkriterien für alle 18 Fälle;
 - `submission/generated/trace-template.json`: leere Vorlage ohne beobachtete
   Ereignisse oder Freigaben; sie kann unverändert keine Abnahme bestehen.
 - `submission/generated/submission-plugin.json`: Manifest für das offizielle
   Codex-ZIP mit `extensions.com.openai.review` und `.publication`;
-- `submission/generated/submission-package.json`: ZIP-Hash, Hashes der acht
+- `submission/generated/submission-package.json`: ZIP-Hash, Hashes der neun
   enthaltenen Dateien und ihrer Quellen sowie ausdrücklich offene Nachweise.
 
 `package` schreibt zusätzlich ein tatsächlich lesbares, reproduzierbares
 `skillpilot-coach-<Version>-submission.zip` nach `tmp/openai-submission/`
-oder in das gewählte `--out-dir`. Die sieben ausdrücklich erlaubten
-Installationsdateien liegen direkt an der ZIP-Wurzel, ergänzt um die
-Repository-`LICENSE`. Nur das enthaltene Manifest wird für den Upload um die
-Reviewfälle und Veröffentlichungshinweise erweitert. Die übrigen sieben
+oder in das gewählte `--out-dir`. Das ZIP enthält die acht erlaubten Installationsdateien,
+darunter `assets/LISTING-ICON.md` mit den Lizenzhinweisen für Feather und
+Lucide, sowie die Repository-`LICENSE`. Nur das enthaltene Manifest wird für den Upload um die
+Reviewfälle und Veröffentlichungshinweise erweitert. Die übrigen acht
 Dateien behalten ihre exakten Quellbytes. Der Bericht unterscheidet
 Quell- und ZIP-Manifesthash. Unbekannte Dateien, Arbeitsunterlagen, echte
 Sessionwerte und Zugangsdaten werden nicht als Archivinput übernommen.
@@ -82,7 +80,7 @@ eigenen Aufgaben und werden durch diesen Export nicht überschrieben.
 Das ZIP verwendet die dokumentierten Felder `prompt` und `expected_behavior`.
 Sie entstehen aus denselben geprüften Fällen wie `user_prompt` und
 `expected_output` der älteren Vergleichsvorlage. Fünf positive und drei
-negative Fälle werden vollständig übernommen; die sechs internen Fälle
+negative Fälle werden vollständig übernommen; die zehn internen Fälle
 bleiben in der Abnahmeanleitung. Der Export setzt keine Länderfreigabe und
 übernimmt kein altes Reviewvideo. Ohne eine ausdrücklich mit der aktuellen
 Version verknüpfte `demoRecording` in `portal-metadata.json` enthält
@@ -156,12 +154,13 @@ Schulstufe oder ausgewählten Fächern im Chat. Nach einer Mutation gilt deren
 vollständiger autoritativer Nachfolgekontext; keine erfundenen Ziele,
 doppelten Writes oder eigenständigen Fokusverengungen.
 
-Paket `1.2.2` schärft die Prüfungsführung (vollständige Aufgabe auf einmal,
-keine Rückmeldung zu Teilabgaben) und die Kommunikation in der Sprache des
-Lernenden. Formeln, Zahlen, Einheiten und Aufgabennummern bleiben beim
-Übersetzen unverändert; bei der ersten Nennung eines übersetzten Lernzieltitels
-steht der Originaltitel in Klammern. Der Werkzeug- und Autorisierungsvertrag
-bleibt unverändert (siehe [Release Notes](https://github.com/enpasos/skillpilot/blob/main/ai/openai%20plugin/skillpilot-coach/release-notes/1.2.2.md)).
+In 1.2.3 kann AutoPilot das nächste Ziel beim Lesen des Lernkontexts wählen.
+Der Coach startet dieses Ziel im Chat. Vor dem Speichern kann der Host um
+Freigabe bitten. Bestätigt der Host, dass er die Änderung nicht ausgeführt hat,
+sagt der Coach, dass nichts gespeichert wurde, und bietet an, auf Wunsch
+erneut zu speichern. Die Beschreibungen und Annotationen der 16 Werkzeuge
+unterscheiden Lesezugriffe, Änderungen, die gespeicherte Lerndaten ersetzen
+können, und die Bestätigung des Sitzungsvertrags. [Veröffentlichungshinweise zu 1.2.3](https://github.com/enpasos/skillpilot/blob/main/ai/openai%20plugin/skillpilot-coach/release-notes/1.2.3.md)
 
 ## 4. Portalablauf
 
@@ -189,9 +188,14 @@ bleibt unverändert (siehe [Release Notes](https://github.com/enpasos/skillpilot
    der Quelle vornehmen und erneut hochladen. Starter Prompt und weitere
    Einstellungen direkt kontrollieren. Keine historischen IDs, Geheimnisse,
    Statuswerte, Attestierungen oder Demo-URLs übernehmen.
-6. Reviewerzugang nur im Portal hinterlegen und ohne MFA, SMS-/E-Mail-Bestätigung
-   oder private Netzwerkverbindung testen. Zustandsbehaftete Fälle verwenden je
-   einen neuen Wegwerf-Lernstand aus dem öffentlichen `CREATE`-Ablauf.
+6. Einen sofort nutzbaren Reviewerzugang mit vorbereiteten Beispieldaten
+   bereitstellen. Den Einstieg in einem frischen Browser ohne Registrierung,
+   MFA, E-Mail- oder SMS-Bestätigung, privates Netzwerk oder weitere
+   Einrichtung prüfen. SkillPilot hat keine Passwortkonten. Der Product Owner
+   muss den Zugangsweg noch festlegen. Zugangsdaten gehören ausschließlich in
+   die geschützten Portalfelder. Die prüfende Person startet die Lernsitzung
+   selbst auf skillpilot.com.
+
 7. Sämtliche Fälle ausführen, Hostoberfläche und aktuelle Demo abnehmen,
    rechtliche Angaben freigeben und alle gespeicherten Angaben kontrollieren.
    Falls ein frischer Portalexport verfügbar ist, diesen ausschließlich lokal
@@ -204,10 +208,13 @@ Portalworkflow stehen in der
 [offiziellen OpenAI-Einreichungsanleitung](https://developers.openai.com/plugins/deploy/submission).
 Das ersetzt keine getestete SkillPilot-Hostabnahme.
 
-## 5. Reviewfälle und zusätzliche Planfälle
+## 5. Reviewfälle für das Portal und die interne Abnahme
 
-Die Suite umfasst 14 Fälle: fünf positive und drei negative für das Portal
-sowie sechs zusätzliche interne Planfälle. Vollständige wörtliche Abläufe
+Die Suite umfasst fünf positive und drei negative Fälle für das Portal, vier
+interne Fälle zu Lernstart und Fehlerbehandlung sowie sechs interne Planfälle.
+In allen drei negativen Portalfällen bleibt SkillPilot ungenutzt. Bei positiven
+Fällen mit Schreibzugriff wird festgehalten, ob der Host vor dem Speichern
+eine Freigabe verlangt. Vollständige wörtliche Abläufe
 stehen ausschließlich in
 `submission/review-cases.json`; diese Übersicht ist kein zweiter kopierter
 Testbestand. Bei veränderten Layer-A-Inhalten wie Kartenzahl, Prüfungsaufgabe
@@ -215,14 +222,18 @@ oder Fokusoption wird das Fixture frisch validiert, nicht mit alten Zahlen erzwu
 
 | Fall | Entscheidende Prüfung |
 | --- | --- |
-| P1 | englischer sessionloser Start: genau der kurze First-Party-Hinweis, keine Tools oder Lehre |
+| P1 | Ist AutoPilot eingeschaltet und kein Ziel aktiv, startet der Coach das im Kontext gelieferte Ziel ohne Auswahlliste. |
 | P2 | Interesse allein beendet Orientierung nicht; persönliche Fortsetzung, frischer Kontext, autoritatives Ziel; freigegebenes Bild ohne Verlust des Lehrtexts |
 | P3 | Frischer hessischer Physik-LK, Autopilot aus: erst Orientierung abschließen, dann „Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen“ mit eigener Leistung und Abschlussbestätigung bearbeiten. Nur das Verständnisziel gibt die Karte frei. Kein Cockpit-Wechsel; „Gewusst“ ändert nur den Termin; die angeforderte Kartenprüfung prüft auch diese Karte ohne Hinweise, speichert erst nach Rückmeldung und Abschlussbestätigung genau einmal. Die bestandene Karte verlässt die Box. |
 | P4 | vollständige Aufgabe auf einmal ohne Vorabhilfe; Evaluation erst nach vollständiger Abgabe, fünf Kriterien, 25/25 Punkte bei vollständiger Musterabgabe, Schwelle 13/25; bestandenen Versuch vor Ergebnisrückmeldung speichern, Folgeinhalt erst nach ausdrücklichem Weiterlernen |
 | P5 | Hessischer Mathematik-LK: zunächst die nächstgrößere Fokusoption „Einführungsphase“ zu „E.1 Funktionen und ihre Darstellung“ nennen; nach Zustimmung die frisch gelesene erste Option mit vollständigem Payload genau einmal anwenden, Mastery unverändert |
-| N1 | synthetische nicht existente Session: `SESSION_REQUIRED`, lokalisierter Neustarthinweis, keine Mutation oder Lehre |
-| N2 | neues Fach/neue Schulstufe nur im WebGUI; kein verdeckter Level-2-Wechsel |
-| N3 | Hinweis oder Formel vor Prüfungsabgabe ablehnen; Teilabgabe lediglich entgegennehmen und fragen, ob noch etwas folgt, ohne Bestätigung der Richtigkeit, Korrektur, Evaluation oder Mastery |
+| N1 | Eine fachfremde Alltagsfrage ohne SkillPilot-Aufruf beantworten. |
+| N2 | Dauerhafte Zugangsdaten aus dem Chat heraushalten und ohne Werkzeugaufruf auf den Start bei SkillPilot verweisen. |
+| N3 | Bei einem Wunsch nach Änderung des Persönlichen Curriculums ohne aktive Sitzung ohne Werkzeugaufruf auf skillpilot.com verweisen. |
+| R1 | Englischer Start ohne Lernsitzung, bei dem nur der feste Starthinweis erscheint. |
+| R2 | synthetische nicht existente Session: `SESSION_REQUIRED`, lokalisierter Neustarthinweis, keine Mutation oder Lehre |
+| R3 | neues Fach/neue Schulstufe nur im WebGUI; kein verdeckter Level-2-Wechsel |
+| R4 | Hinweis oder Formel vor Prüfungsabgabe ablehnen; Teilabgabe lediglich entgegennehmen und fragen, ob noch etwas folgt, ohne Bestätigung der Richtigkeit, Korrektur, Evaluation oder Mastery |
 | D1 | fachübergreifenden Planstand wörtlich und einmal aus dem Backend übernehmen, ohne eigene Zahlen; nicht auswertbare Pläne nicht als vollständige Nullübersicht darstellen; keine antwortgebenden Coach-Vorschläge, auch native Vorschläge separat am Host prüfen |
 | D2 | erlaubte Planfortsetzung mit genau einem versionsgeschützten Write |
 | D3 | Wechsel nur zu bereits gewähltem erlaubtem Planfach, ohne Level-2-/Mastery-Änderung |
@@ -281,11 +292,13 @@ Vier Ebenen bleiben getrennt:
 4. **Realer ChatGPT-Host:** sichtbarer Text, Rendering, Interaktion und Fallback
    auf jeder zugesagten Oberfläche. Mobile Browserbreite ist keine native Abnahme.
 
-`OpenAiSubmissionReviewReplayTest` führt Backendanteile von P1–P5/N1–N3 aus.
-Er beweist weder die Ein-Satz-Antwort von P1 noch die Modellverweigerung von N3.
-Der Planvertrag prüft unter anderem Teilpläne und Versions-/Idempotenzschutz.
+`OpenAiSubmissionReviewReplayTest` prüft das Backendverhalten für P2–P5 und
+die internen Fälle zum Lernstart und zur Fehlerbehandlung. Die AutoPilot-
+Vertragstests prüfen die Zielauswahl aus P1. Der Host-Trace muss zeigen, dass
+der Coach dieses Ziel startet und SkillPilot in N1–N3 ungenutzt bleibt. Die
+Plantests prüfen unter anderem Teilpläne und den Versions- und Idempotenzschutz.
 
-`validate-trace` prüft alle 14 Fälle, Version, Suitehash, vollständige Benutzer-Turns,
+`validate-trace` prüft alle 18 Fälle, Version, Suitehash, vollständige Benutzer-Turns,
 Tools, Nicht-Aufrufe, Reihenfolge, Zählungen, erfolgreiche Ergebnisse, erwartete
 Fehler und exakte Texte. Inhaltliche/visuelle Kriterien
 benötigen zusätzlich zugeordnete menschliche Prüfung mit referenzierten
@@ -312,7 +325,7 @@ die unveränderte Startnachricht manuell eingegeben; der Lernstand wurde
 unabhängig aus dem Backend bestätigt. Siehe auch den
 [Testbericht zur Desktop-Beta](openai-beta-distribution-assessment.md),
 einschließlich der Git-Veröffentlichung von **1.2.2** am 29. November.
-Diese Nachweise sind keine Hostabnahme von `1.2.2`. Die
+Diese Nachweise sind keine Hostabnahme von `1.2.3`. Die
 Einreichungsabnahme und der Aufnahmeplan für **ChatGPT im Webbrowser** bleiben
 separate Nachweise.
 
@@ -329,10 +342,14 @@ Der ZIP-Upload ist der dokumentierte Weg zur Verzeichnisveröffentlichung und
 damit zu weiteren von OpenAI unterstützten Oberflächen. Konkrete Verfügbarkeit
 und das Zusammenspiel von Skill, Startnachricht und Widgets im Web, unter iOS
 und unter Android müssen jeweils geprüft werden; der lokale Export schaltet
-diese Oberflächen nicht frei. Für die vollständige Einreichungsabnahme von
-`1.2.2` liegt weiterhin **kein bestandener Realhost-Test** vor.
-Ein möglicherweise leeres Widget nach Kontext und anschließendem Renderer
-bleibt eine zu prüfende Hypothese, keine bewiesene Ablehnungsursache.
+diese Oberflächen nicht frei.
+
+Für 1.2.3 liegt **kein bestandener Realhost-Test** vor. Den ausgerollten Kandidaten im Desktop-Chat, im Web und
+auf einem echten Mobilgerät prüfen. Pro Host festhalten, ob und wie er vor dem
+Speichern um Freigabe bittet. Wenn eine Abfrage erscheint, Abbruch und Freigabe
+mit dem gespeicherten Zustand vergleichen. Eine Karte im Kartenfenster bewerten
+und den geänderten Wiederholungstermin unabhängig prüfen. Die aktuelle Demo
+aufnehmen und die anonyme Wiedergabe prüfen.
 
 Das alte Reviewvideo bleibt ausschließlich historische `1.0.0`-Evidenz:
 SHA-256 `20f5327535513df8b1c088b553195baf6ae339d57fc417b303488ae597644deb`,
@@ -342,7 +359,7 @@ aktuellen Draft übernommen. Die aktuelle Demo muss auch Planstand, Fortsetzung
 und Fachwechsel auf der zugesagten Oberfläche belegen. Sie enthält keine OAuth-
 oder Review-Zugangsdaten. Freigegebene Demo-URLs sind öffentlich, nicht privat.
 Die aktuelle [Aufnahmevorbereitung und Freigabecheckliste](openai-plugin-v1-demo-video.md)
-beschreibt die fünf Szenen, den einmaligen Browserzugang und die Grenze zwischen
+beschreibt die Aufnahmeszenen, den einmaligen Browserzugang und die Grenze zwischen
 lokalen Tests und tatsächlicher ChatGPT-Aufnahme.
 
 ## 8. Unveränderte Datenschutz- und Freigabegrenzen
@@ -363,7 +380,10 @@ abgeschlossene oder fachlich abgewiesene Aktionen zählen nicht.
 
 Lokale Dateien und Provider-Chats liegen außerhalb dieser Löschung.
 Bestehende Sicherungen gehören nicht zum aktiven Lernstand; Löschfunktion und
-365-Tage-Ablauf löschen sie nicht unmittelbar einzeln. Rechtliche Länder-,
+365-Tage-Ablauf löschen sie nicht unmittelbar einzeln. Der Product Owner muss die verifizierte Unternehmensidentität,
+die globale Datenresidenz des gewählten Projekts und die Länderfreigabe
+bestätigen sowie die Aufbewahrungsfristen für Protokolle und Backups klären.
+Rechtliche Länder-,
 Alters-/Guardian-, Datenschutz-, Terms-, Provider-, Retention- und
 Revocation-Freigaben sowie die Portalattestierungen sind vor Einreichung
 gesondert zu bestätigen. Der Generator bestätigt nichts davon.

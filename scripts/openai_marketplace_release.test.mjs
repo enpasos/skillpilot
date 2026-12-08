@@ -7,7 +7,7 @@ import test from "node:test";
 import { buildMarketplaceFiles, prepareMarketplace, repositoryRoot, verifyMarketplace } from "./openai_marketplace_release.mjs";
 import { OPENAI_PLUGIN } from "./lib/openai_plugin_config.mjs";
 import { OPENAI_PLUGIN_INSTALL_FILES, openAiPluginInstallFiles } from "./lib/openai_plugin_install_files.mjs";
-import { acceptance, endpoint, identity, json, listFiles, templateFiles, validateMarketplace } from "../ai/openai-marketplace/skillpilot-chatgpt-marketplace/validate.mjs";
+import { acceptance, endpoint, identity, json, listFiles, templateFiles, validateMarketplace } from "./lib/openai_marketplace_validator.mjs";
 
 const canonical = "ai/openai plugin/skillpilot-coach";
 const templates = "ai/openai-marketplace/skillpilot-chatgpt-marketplace";
@@ -20,7 +20,8 @@ function fixture(t) {
   t.after(() => rmSync(base, { recursive: true, force: true }));
   const root = resolve(base, "source");
   mkdirSync(root);
-  for (const path of ["LICENSE", ...OPENAI_PLUGIN_INSTALL_FILES.map(path => `${canonical}/${path}`), ...templateFiles.map(path => `${templates}/${path}`)]) {
+  const manifest = JSON.parse(readFileSync(resolve(repositoryRoot, canonical, ".codex-plugin/plugin.json")));
+  for (const path of ["LICENSE", "scripts/lib/openai_marketplace_validator.mjs", `${canonical}/release-notes/${manifest.version}.md`, ...OPENAI_PLUGIN_INSTALL_FILES.map(path => `${canonical}/${path}`), ...templateFiles.map(path => `${templates}/${path}`)]) {
     put(root, path, readFileSync(resolve(repositoryRoot, path)));
   }
   for (const args of [["init", "--quiet"], ["add", "--", canonical]]) {
@@ -33,10 +34,13 @@ function fixture(t) {
 test("marketplace uses the portal allowlist while preserving historical archive behavior", () => {
   assert.equal(identity, OPENAI_PLUGIN.identity);
   assert.equal(endpoint, OPENAI_PLUGIN.publicEndpoint);
-  assert.equal(OPENAI_PLUGIN_INSTALL_FILES.length, 7);
+  assert.equal(OPENAI_PLUGIN_INSTALL_FILES.length, 8);
   assert.deepEqual(openAiPluginInstallFiles({}), [...OPENAI_PLUGIN_INSTALL_FILES]);
   assert.equal(openAiPluginInstallFiles({ apps: "./.app.json" })[2], ".app.json");
   const files = buildMarketplaceFiles();
+  const notice = files.get(`plugins/${identity}/assets/LISTING-ICON.md`).toString("utf8");
+  assert.match(notice, /Copyright \(c\) 2013-2023 Cole Bemis/);
+  assert.match(notice, /ISC License/);
   for (const path of OPENAI_PLUGIN_INSTALL_FILES) {
     assert.ok(files.get(`plugins/${identity}/${path}`).equals(readFileSync(resolve(repositoryRoot, canonical, path))));
   }
@@ -55,6 +59,28 @@ test("two exports are byte-identical, independently executable, and claim no hos
   mkdirSync(resolve(output, ".git"));
   put(output, ".git/config", "test checkout metadata");
   validateMarketplace(output);
+});
+
+test("candidate export keeps historical versions and does not duplicate a published release entry", t => {
+  const { root } = fixture(t);
+  const readmePath = resolve(root, templates, "README.md");
+  const historyPath = resolve(root, templates, "CHANGELOG.md");
+  const priorVersion = readFileSync(historyPath, "utf8").match(/^## SkillPilot Coach (\d+\.\d+\.\d+)/mu)[1];
+  const historical = `Archived observation for SkillPilot Coach ${priorVersion}.\n`;
+  writeFileSync(readmePath, readFileSync(readmePath, "utf8") + historical);
+  const first = buildMarketplaceFiles(root);
+  const version = JSON.parse(first.get(`plugins/${identity}/.codex-plugin/plugin.json`)).version;
+  const readme = first.get("README.md").toString("utf8");
+  assert.ok(readme.includes(`Diese Anleitung gilt für **SkillPilot Coach ${version}**`));
+  assert.ok(readme.includes(`**Version ${version}**`));
+  assert.ok(readme.includes(`Die Host-Prüfung für ${version} steht aus.`));
+  assert.ok(readme.includes(`Coach ${version}** installiert und verbunden ist`));
+  assert.ok(readme.includes(historical));
+  writeFileSync(readmePath, first.get("README.md"));
+  writeFileSync(historyPath, first.get("CHANGELOG.md"));
+  const repeated = buildMarketplaceFiles(root);
+  assert.deepEqual(repeated.get("CHANGELOG.md"), first.get("CHANGELOG.md"));
+  assert.deepEqual(repeated.get("README.md"), first.get("README.md"));
 });
 
 test("private, ignored and review source files never enter the export", t => {

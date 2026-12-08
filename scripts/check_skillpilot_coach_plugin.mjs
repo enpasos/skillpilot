@@ -432,8 +432,10 @@ assert.equal(existsSync(resolve(pluginRoot, ".app.json")), false,
 const pluginInterface = manifest.interface;
 requireString(pluginInterface?.displayName, "interface.displayName", 30);
 assert.equal(pluginInterface.displayName, OPENAI_PLUGIN.displayName);
-assert.equal(pluginInterface.shortDescription, "Your SkillPilot learning coach");
-assert.match(pluginInterface.longDescription, /communication locale/u);
+assert.equal(pluginInterface.shortDescription, "Follow your learning path");
+assert.equal(manifest.author.name, "enpasos");
+assert.equal(pluginInterface.developerName, manifest.author.name);
+assert.match(pluginInterface.longDescription, /Start each session at skillpilot\.com/u);
 requireString(pluginInterface?.shortDescription, "interface.shortDescription", 30);
 requireString(pluginInterface?.longDescription, "interface.longDescription", 4000);
 requireString(pluginInterface?.developerName, "interface.developerName", 80);
@@ -497,7 +499,7 @@ assert.ok(
   "Plugin starter prompts must contain one to three entries.",
 );
 assert.deepEqual(pluginInterface.defaultPrompt, [
-  "How do I start a learning session with SkillPilot?",
+  "Where do I start my first SkillPilot lesson?",
 ]);
 const normalizedPrompts = new Set();
 for (const prompt of pluginInterface.defaultPrompt) {
@@ -533,7 +535,12 @@ assert.deepEqual(mcpConfig, {
       url: OPENAI_PLUGIN.publicEndpoint,
       extensions: {
         "com.openai": {
-          auth: { type: "oauth", client: { mode: "cimd" } },
+          auth: {
+            type: "oauth",
+            authorizationUrl: "https://skillpilot.com/api/openai/v1/oauth2/authorize",
+            tokenUrl: "https://skillpilot.com/api/openai/v1/oauth2/token",
+            client: { mode: "cimd" },
+          },
         },
       },
     },
@@ -779,9 +786,9 @@ assert.match(
 assert.deepEqual(skillAgent, {
   interface: {
     display_name: OPENAI_PLUGIN.displayName,
-    short_description: "Web-started SkillPilot learning coach",
+    short_description: "Work towards your learning goals",
     default_prompt:
-      `Use $${OPENAI_PLUGIN.identity} to continue the learning session prepared by SkillPilot.`,
+      `How do I start learning with $${OPENAI_PLUGIN.identity}?`,
   },
   dependencies: {
     tools: [
@@ -789,7 +796,7 @@ assert.deepEqual(skillAgent, {
         type: "mcp",
         value: OPENAI_PLUGIN.identity,
         description:
-          "Session validation, daily learning plans, subject switching, learning state, focus, active goals, mastery, verified recall, and assessments",
+          "Connects your SkillPilot goals, exercises and flashcards to the chat and saves your progress.",
         transport: "streamable_http",
         url: OPENAI_PLUGIN.publicEndpoint,
       },

@@ -69,12 +69,17 @@ final class OpenAiDialogReplayReviewFixtures {
         Domain domain = new Domain(fixture);
         domain.configure();
         switch (caseId) {
-            case "P2", "N2" -> fixture.state = domain.state(domain.orientation, List.of(domain.orientation));
+            case "P1" -> {
+                when(fixture.coachTools.usesAutopilot(OpenAiDialogReplayFixture.LEARNER_ID)).thenReturn(true);
+                when(fixture.coachTools.showGoalVisualizationsInChat(OpenAiDialogReplayFixture.LEARNER_ID)).thenReturn(false);
+                fixture.state = domain.selectionState();
+            }
+            case "P2", "R3" -> fixture.state = domain.state(domain.orientation, List.of(domain.orientation));
             case "P3" -> {
                 fixture.state = domain.state(domain.orientation, List.of(cluster(UNIT_SCOPE, "Impuls und Stöße")));
                 domain.configureMemory();
             }
-            case "P4", "N3" -> {
+            case "P4", "R4" -> {
                 fixture.state = domain.state(domain.exam, List.of(domain.exam));
                 domain.configureExam();
             }
@@ -84,7 +89,7 @@ final class OpenAiDialogReplayReviewFixtures {
             }
             default -> throw new IllegalArgumentException("No review fixture for " + caseId);
         }
-        if (Set.of("P4", "N3", "P5").contains(caseId)) {
+        if (Set.of("P4", "R4", "P5").contains(caseId)) {
             fixture.priorConversation = List.of(
                     Map.of("role", "user", "content", fixture.preparedMessage));
             fixture.domainState.put("setupEvidence", "Synthetic prepared-start user message outside measured turns; no assistant response or tool execution fabricated.");
@@ -155,6 +160,7 @@ final class OpenAiDialogReplayReviewFixtures {
         }
 
         private List<FrontierGoal> selectableGoals() {
+            if ("P1".equals(fixture.caseId)) return List.of(orientation, content);
             return isCardCase() && mastered.contains(MOMENTUM_ID)
                     ? List.of(momentumContinuation) : List.of(content);
         }
@@ -191,22 +197,30 @@ final class OpenAiDialogReplayReviewFixtures {
                 snapshot();
                 return fixture.state;
             });
-            when(fixture.coachTools.setMastery(eq(learner), any(MasteryUpdateRequest.class))).thenAnswer(invocation -> {
-                MasteryUpdateRequest request = invocation.getArgument(1);
-                FrontierGoal active = fixture.state.activeGoal();
-                if (active == null || !active.id().equals(request.goalId()) || "memory".equals(active.nodeKind())) {
-                    return new CoachToolFacade.MasteryResult(CoachToolFacade.MasteryStatus.BAD_REQUEST, null, null, "Invalid active goal.");
-                }
-                mastered.add(request.goalId());
-                fixture.state = ORIENTATION_ID.equals(request.goalId()) || MOMENTUM_ID.equals(request.goalId())
-                        ? selectionState() : state(content, scopeRoots);
-                UnifiedLearnerStateResponse successor = fixture.state;
-                snapshot();
-                return new CoachToolFacade.MasteryResult(CoachToolFacade.MasteryStatus.UPDATED,
-                        new MasteryUpdateResponse(true, request.goalId(), 1.0, successor.frontier(),
-                                successor.nextAllowedActions(), successor.learningState(), successor.activeGoal(),
-                                successor.stateMachine(), successor.goals()), null, null);
-            });
+            when(fixture.coachTools.setMastery(eq(learner), any(MasteryUpdateRequest.class)))
+                    .thenAnswer(invocation -> saveMastery(invocation.getArgument(1)));
+            when(fixture.coachTools.setMastery(eq(learner), any(MasteryUpdateRequest.class), any(Runnable.class)))
+                    .thenAnswer(invocation -> {
+                        CoachToolFacade.MasteryResult result = saveMastery(invocation.getArgument(1));
+                        if (result.status() == CoachToolFacade.MasteryStatus.UPDATED) invocation.<Runnable>getArgument(2).run();
+                        return result;
+                    });
+        }
+
+        private CoachToolFacade.MasteryResult saveMastery(MasteryUpdateRequest request) {
+            FrontierGoal active = fixture.state.activeGoal();
+            if (active == null || !active.id().equals(request.goalId()) || "memory".equals(active.nodeKind())) {
+                return new CoachToolFacade.MasteryResult(CoachToolFacade.MasteryStatus.BAD_REQUEST, null, null, "Invalid active goal.");
+            }
+            mastered.add(request.goalId());
+            fixture.state = ORIENTATION_ID.equals(request.goalId()) || MOMENTUM_ID.equals(request.goalId())
+                    ? selectionState() : state(content, scopeRoots);
+            UnifiedLearnerStateResponse successor = fixture.state;
+            snapshot();
+            return new CoachToolFacade.MasteryResult(CoachToolFacade.MasteryStatus.UPDATED,
+                    new MasteryUpdateResponse(true, request.goalId(), 1.0, successor.frontier(),
+                            successor.nextAllowedActions(), successor.learningState(), successor.activeGoal(),
+                            successor.stateMachine(), successor.goals()), null, null);
         }
 
         private UnifiedLearnerStateResponse activate(ActiveGoalRequest request) {
@@ -226,7 +240,7 @@ final class OpenAiDialogReplayReviewFixtures {
 
         void configureExam() {
             when(fixture.coachTools.getExamEvaluation(eq(OpenAiDialogReplayFixture.LEARNER_ID),
-                    any(CoachToolFacade.ExamEvaluationRequest.class))).thenAnswer(invocation -> {
+                    any(CoachToolFacade.ExamEvaluationRequest.class), any(UnifiedLearnerStateResponse.class))).thenAnswer(invocation -> {
                 CoachToolFacade.ExamEvaluationRequest request = invocation.getArgument(1);
                 if (!EXAM_ID.equals(request.goalId()) || !EXAM_ID.equals(fixture.state.activeGoal().id())) {
                     throw new IllegalArgumentException("Evaluation is only available for the active fixture exam.");
@@ -359,7 +373,7 @@ final class OpenAiDialogReplayReviewFixtures {
             Map<String, Double> mastery = new LinkedHashMap<>();
             mastered.forEach(id -> mastery.put(id, 1.0));
             fixture.domainState.put("personalCurriculum", Map.of("subject", isCardCase() ? "Physik" : "Mathematik", "stage", "Sekundarstufe II",
-                    "courseProfile", Set.of("P4", "N3").contains(fixture.caseId) ? "GK" : "LK"));
+                    "courseProfile", Set.of("P4", "R4").contains(fixture.caseId) ? "GK" : "LK"));
             fixture.domainState.put("mastery", Map.copyOf(mastery));
             fixture.domainState.put("scopeGoalIds", scopeRoots.stream().map(FrontierGoal::id).toList());
             fixture.domainState.put("scheduledCardIds", List.copyOf(scheduledCards));
@@ -373,7 +387,8 @@ final class OpenAiDialogReplayReviewFixtures {
             List<FrontierGoal> options = selectableGoals();
             return new UnifiedLearnerStateResponse(OpenAiDialogReplayFixture.LEARNER_ID, curriculum(), options,
                     goals(scopeRoots), List.of("setActiveGoal"), List.of(), Set.of(), "frontier", null,
-                    new StateMachineInfo("FRONTIER", "setActiveGoal", options, List.of(), null));
+                    new StateMachineInfo("FRONTIER", "setActiveGoal", options, List.of(), null), null,
+                    "P1".equals(fixture.caseId) ? content.id() : null);
         }
 
         private UnifiedLearnerStateResponse state(FrontierGoal active, List<FrontierGoal> planned) {

@@ -193,7 +193,9 @@ export async function runDialogCase({ testCase, bridge, client, instructions, co
     outcome.initialState = (await bridge.request({ action: 'snapshot' })).state
     const input = [...(setup.priorConversation ?? [])]
     const knownTools = new Set(tools.map(tool => tool.name))
-    const actorInstructions = `${instructions.skill}\n\n${instructions.policy}\n\n${instructions.server}`
+    // An available skill with implicit invocation disabled is not loaded in the unrelated chat.
+    const actorInstructions = testCase.fixture === 'unrelated' ? instructions.server
+      : `${instructions.skill}\n\n${instructions.policy}\n\n${instructions.server}`
     outcome.actorInstructionsSha256 = sha(actorInstructions)
     for (const turn of testCase.turns) {
       currentTurn = turn.id

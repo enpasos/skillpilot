@@ -18,7 +18,7 @@ import java.util.Set;
  */
 public final class OpenAiDialogReplayHarness {
     private static final ObjectMapper JSON = new ObjectMapper();
-    private static final Set<String> DAILY_CASES = Set.of("P1", "N1", "D1", "D2", "D3", "D4", "D5", "D6");
+    private static final Set<String> DAILY_CASES = Set.of("N1", "N2", "N3", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6");
     private OpenAiDialogReplayFixture fixture;
 
     public static void main(String[] args) throws Exception {

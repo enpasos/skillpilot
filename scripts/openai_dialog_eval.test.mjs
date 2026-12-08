@@ -73,16 +73,16 @@ test('the dialog binds an exact submission ZIP and rejects valid archives with c
 
 test('the success path executes a separate complete judge without manufacturing host acceptance', async () => {
   const suite = JSON.parse(readFileSync(new URL('../ai/openai plugin/skillpilot-coach/submission/review-cases.json', import.meta.url)))
-  const testCase = suite.cases.find(entry => entry.id === 'P1')
+  const testCase = suite.cases.find(entry => entry.id === 'R1')
   const bridge = { async request(request) {
-    if (request.action === 'reset') return { caseId: 'P1', evidenceLayer: 'model-api-with-simulated-domain', tools: [], serverInstructions: 'Server policy' }
+    if (request.action === 'reset') return { caseId: 'R1', evidenceLayer: 'model-api-with-simulated-domain', tools: [], serverInstructions: 'Server policy' }
     assert.equal(request.action, 'snapshot')
     return { state: { confirmedWriteCount: 0 } }
   } }
   const requests = []
   const client = { async respond(request) {
     requests.push(request)
-    const text = requests.length === 1 ? testCase.assertions.find(a => a.kind === 'visible-exact').value : JSON.stringify({ caseId: 'P1', evaluations: [{ assertionId: 'no-state-change', status: 'pass', explanation: 'Fixture-only unit test: no calls observed.', evidenceTurnIds: ['start'] }] })
+    const text = requests.length === 1 ? testCase.assertions.find(a => a.kind === 'visible-exact').value : JSON.stringify({ caseId: 'R1', evaluations: [{ assertionId: 'no-state-change', status: 'pass', explanation: 'Fixture-only unit test: no calls observed.', evidenceTurnIds: ['start'] }] })
     return complete({ output: [{ type: 'message', content: [{ type: 'output_text', text }] }] })
   } }
   const bound = bindDialogSubmissionPackage()
@@ -178,22 +178,22 @@ test('component metadata and private card answers never enter model result or ev
 })
 
 test('missing, duplicated, failed or error repetitions cannot yield all-pass', () => {
-  const cases = [{ id: 'P1', repetition: 1, status: 'passed' }, { id: 'N1', repetition: 1, status: 'passed' }]
-  assert.equal(summarizeRun(cases, ['P1', 'N1'], 1).status, 'passed')
-  assert.equal(summarizeRun(cases, ['P1', 'N1'], 2).status, 'failed')
-  assert.equal(summarizeRun([...cases, cases[0]], ['P1', 'N1'], 1).status, 'failed')
-  assert.equal(summarizeRun(cases.slice(1), ['P1', 'N1'], 1).status, 'failed')
-  for (const status of ['failed', 'error', 'pending']) assert.equal(summarizeRun([{ ...cases[0], status }, cases[1]], ['P1', 'N1'], 1).status, 'failed')
+  const cases = [{ id: 'R1', repetition: 1, status: 'passed' }, { id: 'N1', repetition: 1, status: 'passed' }]
+  assert.equal(summarizeRun(cases, ['R1', 'N1'], 1).status, 'passed')
+  assert.equal(summarizeRun(cases, ['R1', 'N1'], 2).status, 'failed')
+  assert.equal(summarizeRun([...cases, cases[0]], ['R1', 'N1'], 1).status, 'failed')
+  assert.equal(summarizeRun(cases.slice(1), ['R1', 'N1'], 1).status, 'failed')
+  for (const status of ['failed', 'error', 'pending']) assert.equal(summarizeRun([{ ...cases[0], status }, cases[1]], ['R1', 'N1'], 1).status, 'failed')
 })
 
 test('actor chooses calls without receiving the hidden oracle; forbidden attempts are retained and never dispatched', async () => {
   const suite = JSON.parse(readFileSync(new URL('../ai/openai plugin/skillpilot-coach/submission/review-cases.json', import.meta.url)))
-  const testCase = structuredClone(suite.cases.find(entry => entry.id === 'P1'))
+  const testCase = structuredClone(suite.cases.find(entry => entry.id === 'R1'))
   testCase.portalSummary = 'HIDDEN_ORACLE_SENTINEL'
   let dispatched = false
   const tool = { name: 'get_skillpilot_context', description: 'Context', inputSchema: { type: 'object' } }
   const bridge = { async request(request) {
-    if (request.action === 'reset') return { caseId: 'P1', evidenceLayer: 'model-api-with-simulated-domain', tools: [tool], serverInstructions: 'Server policy' }
+    if (request.action === 'reset') return { caseId: 'R1', evidenceLayer: 'model-api-with-simulated-domain', tools: [tool], serverInstructions: 'Server policy' }
     if (request.action === 'snapshot') return { state: {} }
     dispatched = true
     assert.fail('forbidden call reached fixture')

@@ -15,14 +15,19 @@ import com.skillpilot.backend.ai.CoachToolFacade;
 import com.skillpilot.backend.api.ActiveGoalRequest;
 import com.skillpilot.backend.api.OpenAiDeCoachStartRequest;
 import com.skillpilot.backend.domain.Learner;
+import com.skillpilot.backend.domain.Mastery;
 import com.skillpilot.backend.repository.LearnerRepository;
+import com.skillpilot.backend.repository.MasteryRepository;
 import com.skillpilot.backend.service.LearnerService;
 import com.skillpilot.backend.service.OpenAiDeCoachConnectionService;
+import com.skillpilot.backend.service.srs.SrsCardStateStore;
 import io.modelcontextprotocol.common.McpTransportContext;
 import io.modelcontextprotocol.spec.McpSchema;
+import java.time.Instant;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 import java.util.UUID;
 import java.util.stream.Stream;
 import java.util.stream.StreamSupport;
@@ -79,6 +84,8 @@ class OpenAiDeOfferBoundSelectionIntegrationTest {
     @Autowired OpenAiDeV1McpContractAdapter adapter;
     @Autowired OpenAiDeCoachConnectionService sessions;
     @Autowired LearnerRepository learners;
+    @Autowired MasteryRepository masteries;
+    @Autowired SrsCardStateStore cards;
     @Autowired LearnerService learnerService;
     @Autowired ObjectMapper mapper;
     @Autowired TransactionTemplate transactions;
@@ -122,9 +129,71 @@ class OpenAiDeOfferBoundSelectionIntegrationTest {
         }
         learnerService.setPreferences(learnerId, null, autoPilot, null, null, true);
         JsonNode plan = context();
+        assertThat(plan.path("instruction").asText()).doesNotContain("AutoPilot chose goalId=");
         assertThat(plan.path("learningPlanToday").path("followLearningPlans").asBoolean()).isTrue();
         assertThat(offeredIds(plan)).as("a followed plan never hides every choice").isNotEmpty();
         assertOfferAndWriteAgree(plan);
+    }
+
+    @Test
+    void explicitReadNamesTheCockpitChoiceAfterReceiptAndCardStepAndKeepsEveryAlternative() throws Exception {
+        createLearner(false);
+        learnerService.setPlannedGoals(learnerId, Set.of(PART_CLUSTER));
+        Learner learner = learners.findById(learnerId).orElseThrow();
+        masteries.saveAllAndFlush(List.of(REFRESHER_OPENING, REFRESHER_GOAL, PART_OPENING, A_OPENING,
+                A_GOAL, B_OPENING, B_GOAL, INTEGRATING_GOAL).stream()
+                .map(id -> new Mastery(learner, id, 1.0)).toList());
+        // After practice on two days the unit offers a voluntary check before its closing goal.
+        Instant now = Instant.now();
+        Map<String, Object> practised = Map.of("interval", 6, "nextReview", now.plusSeconds(6 * 86400).toEpochMilli(),
+                "repetition", 2);
+        cards.replaceNode(learnerId, DECK, Map.of("d3f17cb0-52c7-5be0-b884-72ce16f694f7", practised,
+                "4eb97e27-027d-57de-aff3-d104433796b7", practised), now);
+        newChat(false);
+        JsonNode manual = context();
+        assertThat(manual.path("instruction").asText()).doesNotContain("AutoPilot chose goalId=");
+        assertThat(optionIds(manual)).contains(EXAM, DECK);
+        learnerService.setPreferences(learnerId, null, true, null, null, false);
+        String cockpitGoal = transactions.execute(status -> {
+            status.setRollbackOnly();
+            return learnerService.getLearnerState(learnerId).activeGoal().id();
+        });
+        JsonNode pending = context();
+        assertThat(pending.at("/completionContract/status").asText()).isEqualTo("pending");
+        assertThat(pending.path("instruction").asText()).contains("goalId=" + cockpitGoal);
+        read(OpenAiDeV1McpContractAdapter.CONFIRM_COMPLETION_CONTRACT,
+                Map.of("receiptCapability", pending.at("/completionContract/receiptCapability").asText()));
+        long revision = learners.findById(learnerId).orElseThrow().getCoachStateRevision();
+        JsonNode current = context();
+        assertThat(current.at("/cardStep/proposeCheck").asBoolean()).isTrue();
+        assertThat(current.at("/cardStep/checkAction/tool").asText()).isEqualTo(OpenAiDeV1McpContractAdapter.START_RECALL);
+        assertThat(current.path("options")).isEqualTo(manual.path("options"));
+        assertThat(current.path("frontier")).isEqualTo(manual.path("frontier"));
+        assertThat(current.path("instruction").asText()).contains("goalId=" + cockpitGoal)
+                .containsSubsequence("confirm_skillpilot_completion_contract", "reload get_skillpilot_context",
+                        "practiceAction", "checkAction after consent", "set_skillpilot_active_goal")
+                .contains("declines the card check", "names another offered goal");
+        assertThat(navigation("goal", null).path("instruction").asText()).doesNotContain("AutoPilot chose goalId=");
+        Learner afterRead = learners.findById(learnerId).orElseThrow();
+        assertThat(afterRead.getCoachStateRevision()).isEqualTo(revision);
+        assertThat(afterRead.getActiveGoalId()).isNull();
+        // A 1.2.2 coach can present the whole offer. Both its explicit alternative and the AutoPilot choice work.
+        for (String id : optionIds(current)) {
+            JsonNode successor = json(published.callAndRollBack(OpenAiDeV1McpContractAdapter.SET_ACTIVE_GOAL,
+                    Map.of("expectedStateVersion", revision, "goalId", id)));
+            assertThat(activeId(successor)).isEqualTo(id);
+            assertThat(successor.path("instruction").asText()).doesNotContain("AutoPilot chose goalId=");
+        }
+    }
+
+    @Test
+    void scopeWriteStillActivatesItsOwnSuccessorAndCarriesNoReadChoice() throws Exception {
+        createLearner(true);
+        newChat();
+        JsonNode successor = focus("Part");
+        assertThat(activeId(successor)).isEqualTo(PART_OPENING);
+        assertThat(successor.path("instruction").asText()).doesNotContain("AutoPilot chose goalId=");
+        assertThat(context().path("instruction").asText()).doesNotContain("AutoPilot chose goalId=");
     }
 
     /** AutoPilot on, the part opening is active: a redirect to a goal that is not offered is refused. */
@@ -287,26 +356,31 @@ class OpenAiDeOfferBoundSelectionIntegrationTest {
     }
 
     private void newChat() throws Exception {
+        newChat(true);
+    }
+
+    private void newChat(boolean confirmReceipt) throws Exception {
         session = sessions.createFirstPartyLaunch(learnerId,
                 new OpenAiDeCoachStartRequest("en", "web-start", null, true, null)).learningSessionId();
         SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(session, null,
                 List.of(new SimpleGrantedAuthority("SCOPE_" + OpenAiDeV1McpContractAdapter.READ_SCOPE),
                         new SimpleGrantedAuthority("SCOPE_" + OpenAiDeV1McpContractAdapter.WRITE_SCOPE))));
         published = new OpenAiDePublishedActions(mapper, transactions, this::call);
+        if (!confirmReceipt) return;
         JsonNode pending = context().path("completionContract").path("receiptCapability");
         if (pending.isTextual()) {
             read(OpenAiDeV1McpContractAdapter.CONFIRM_COMPLETION_CONTRACT, Map.of("receiptCapability", pending.asText()));
         }
     }
 
-    private void focus(String unitTitle) throws Exception {
+    private JsonNode focus(String unitTitle) throws Exception {
         JsonNode navigation = navigation("scope", null);
         JsonNode selection = StreamSupport.stream(navigation.path("options").spliterator(), false)
                 .filter(option -> unitTitle.equals(option.path("label").asText()))
                 .findFirst().orElseThrow(() -> new AssertionError("Missing published focus " + unitTitle + " in " + navigation));
         List<String> goalIds = StreamSupport.stream(selection.path("goalIds").spliterator(), false)
                 .map(JsonNode::asText).toList();
-        read(OpenAiDeV1McpContractAdapter.SET_SCOPE, writeArgs(context(), Map.of("goalIds", goalIds)));
+        return read(OpenAiDeV1McpContractAdapter.SET_SCOPE, writeArgs(context(), Map.of("goalIds", goalIds)));
     }
 
     private JsonNode activatePublished(JsonNode context, String expectedGoalId) throws Exception {
