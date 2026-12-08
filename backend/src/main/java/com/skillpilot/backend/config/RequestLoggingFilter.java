@@ -100,7 +100,7 @@ public class RequestLoggingFilter extends OncePerRequestFilter {
                 || isCoachResultBoundary(requestUri)
                 // Optional material preferences are private learner configuration.
                 // Also protect rejected/unknown body fields.
-                || isContentConfigurationBoundary(requestUri)
+                || isPrivateUiBoundary(requestUri)
                 // OAuth token, authorization and revocation requests use form bodies.
                 // Do not pass those credentials through the general JSON body logger.
                 || requestUri.startsWith("/api/claude/oauth")
@@ -165,13 +165,14 @@ public class RequestLoggingFilter extends OncePerRequestFilter {
                 + "(?:visible/)?(?:mastery|verified-recall/result)(?:/.*)?");
     }
 
-    private static boolean isContentConfigurationBoundary(String requestUri) {
+    private static boolean isPrivateUiBoundary(String requestUri) {
         try {
             // MVC matches decoded path segments; percent encoding must not turn
             // rejected private input into a generic request/response body log.
             String path = org.springframework.web.util.UriUtils.decode(requestUri, StandardCharsets.UTF_8)
                     .replaceAll(";[^/]*", "");
-            return path.matches("/api/ui/learners/[^/]+/content-(?:selection|materials)(?:/.*)?");
+            return path.startsWith("/api/ui/review/")
+                    || path.matches("/api/ui/learners/[^/]+/content-(?:selection|materials)(?:/.*)?");
         } catch (IllegalArgumentException malformedPath) {
             // Let routing reject it, without retaining a potentially private body.
             return true;

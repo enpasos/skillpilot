@@ -84,8 +84,13 @@ from `tmp/`. The artifact is a worksheet, not a passed host test or submission.
 
 Each portal case puts its sample learner, starting state and component actions
 in the description. Its prompt contains only the learner’s messages in order.
-Prepared learners must be immediately usable. The Product Owner still needs
-to choose and verify the reviewer access route. The export audit compares our authored fields, including both duplicated tool
+The first-party review login prepares fresh learners from `review-recipes.json`.
+The recorder and all five real-catalog tests use that file too. Each fixture's
+`reviewRecipeBinding` binds the case ID, titles, setup steps, descriptions, expected start and recipe.
+After checking a changed setup or description against the first Coach context,
+use `reviewRecipeBinding()` in `scripts/lib/openai_review_recipes.mjs` to update
+the binding. The Product Owner configures and verifies the deployed entrance
+before supplying credentials in the portal's secure fields. The export audit compares our authored fields, including both duplicated tool
 catalog locations, schemas, metadata and test texts. Prepared annotation reasons
 are for manual use if requested; the audit does not assume a portal export field
 for them. It emits only paths and

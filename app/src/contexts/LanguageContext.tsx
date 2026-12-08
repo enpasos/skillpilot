@@ -10,16 +10,21 @@ interface LanguageContextType {
 
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
-export const LanguageProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-    const [language, setLanguage] = useState<Language>(() => {
+export const LanguageProvider: React.FC<{ children: React.ReactNode; defaultLanguage?: Language }> = ({ children, defaultLanguage = 'de' }) => {
+    const [language, updateLanguage] = useState<Language>(() => {
         const saved = localStorage.getItem('skillpilot_lang');
-        return (saved === 'en' || saved === 'de') ? saved : 'de';
+        return (saved === 'en' || saved === 'de') ? saved : defaultLanguage;
     });
 
     useEffect(() => {
-        localStorage.setItem('skillpilot_lang', language);
+        if (defaultLanguage === 'de') localStorage.setItem('skillpilot_lang', language);
         document.documentElement.lang = language;
-    }, [language]);
+    }, [defaultLanguage, language]);
+
+    const setLanguage = (choice: Language) => {
+        localStorage.setItem('skillpilot_lang', choice);
+        updateLanguage(choice);
+    };
 
     return (
         <LanguageContext.Provider value={{ language, setLanguage }}>

@@ -629,6 +629,10 @@ jobs:
         run: npm run test:skillpilot-id-file
       - name: Test session setup
         run: npm run test:session-setup
+      - name: Test review login, sample preparation and operator commands
+        run: |
+          npm run test:review-login
+          python3 -B ../scripts/test_review_login.py
       - name: Test public FAQ copy
         run: npm run test:faq
       - name: Test public landing page and overview
