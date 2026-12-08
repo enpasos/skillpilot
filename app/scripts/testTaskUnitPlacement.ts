@@ -648,10 +648,11 @@ for (const stem of ['gk', 'lk', 'gk-g9', 'lk-g9', 'seki-g9']) {
 // 2026). Until 7 December 2026 the thirteen Abitur proposal tasks A1 to D1 required only the subject's opening "Warum
 // Mathematik?" (71cec9fb), so they examined nothing and stayed in "Prüfungsvorschläge" under "Abiturprüfung". Since then
 // a task directly requires only the goals it examines completely (package MA, rules R1 to R7): a task whose goals lie in
-// one topic moves to the end of that topic, the two tasks whose goals span the upper stage close it, and the eight tasks
-// that keep only the opening stay: six examine no goal completely, and A1 and B2 would land before content they need
+// one topic moves to the end of that topic, the two tasks whose goals span the upper stage close it, and the nine tasks
+// that keep only the opening stay: six examine no goal completely, and A1, B2 and C1 would land before content they need
 // (A1 in E.3 before the product rule with the exponential function, B2 at the end of the Einführungsphase before the
-// integral), so R7 withholds their edges. Both sections stay shown.
+// integral, C1 in ten Grundkurs views of other Länder before the learning place of bd3576b8), so R7 withholds their
+// edges. Both sections stay shown.
 {
   const mathView = read('curricula/DE/Gymnasium/composition-views/mathematik/de-he-sekii-gk.view.json') as View
   const math = landscapes.find(landscape => landscape.landscapeId === mathView.landscapeId)!
@@ -679,7 +680,7 @@ for (const stem of ['gk', 'lk', 'gk-g9', 'lk-g9', 'seki-g9']) {
     '64a8a44d-d45b-5296-8123-834b4f88d6da': ['staysNoExaminedGoal', null],
     '53de0639-c08b-53dc-8f70-9b519b7ecbbd': ['closesUnitAbove', 'sek2-gk'],
     '377e1f12-c134-50bb-a0a8-d3536cfee1ef': ['staysNoExaminedGoal', null],
-    '3449ecb6-7f5b-5ff2-b058-7eb6ca09ea39': ['moves', 'q2'],
+    '3449ecb6-7f5b-5ff2-b058-7eb6ca09ea39': ['staysNoExaminedGoal', null],
     'c2f6b981-f832-52ab-aa20-5e816eb33e64': ['moves', 'he-upper-3-q3-2-bernoulli'],
   }
   assert.deepEqual([...proposals].sort(), Object.keys(expected).sort(), 'the thirteen proposal tasks')
@@ -691,22 +692,23 @@ for (const stem of ['gk', 'lk', 'gk-g9', 'lk-g9', 'seki-g9']) {
       `${taskId}: it examines exactly what it requires besides the opening`)
   }
   assert.deepEqual(mathPlacement.removedUnitIds.filter(id => id === 'abitur' || id === 'he-upper-5-abitur-tasks'), [], 'the Abitur sections are not emptied')
-  // The Cockpit's tree shows both sections; the proposals keep the two closing tasks and the eight that examine nothing.
+  // The Cockpit's tree shows both sections; the proposals keep the two closing tasks and the nine that examine nothing.
   const staying = proposals.filter(id => expected[id][0] !== 'moves')
   const { placed, goals, shown } = learnerTree(mathView, math, materials)
   const abiturSection = sectionGoalId(mathView.viewId, 'abitur'), proposalSection = sectionGoalId(mathView.viewId, 'he-upper-5-abitur-tasks')
   assert(goals.has(abiturSection) && goals.has(proposalSection), 'the Cockpit shows "Abiturprüfung" and "Prüfungsvorschläge"')
   assert((shown.get(abiturSection) ?? []).includes(proposalSection), '"Prüfungsvorschläge" stays under "Abiturprüfung"')
-  assert.deepEqual([...shown.get(proposalSection) ?? []].sort(), [...staying].sort(), 'the proposals keep the ten tasks that do not move')
+  assert.deepEqual([...shown.get(proposalSection) ?? []].sort(), [...staying].sort(), 'the proposals keep the eleven tasks that do not move')
   assert.deepEqual([...placed.placements.get(mathView.viewId)!.movedInto.values()].flat().filter(id => proposals.includes(id)).sort(),
-    proposals.filter(id => !staying.includes(id)).sort(), 'the other three proposal tasks move in the Cockpit as well')
+    proposals.filter(id => !staying.includes(id)).sort(), 'the other two proposal tasks move in the Cockpit as well')
 }
 
 // 4c. The 27 Hessian Abitur proposal tasks (13 GK, 14 LK): their direct requires and the teachers' credit
 // examData.coveredGoalIds, bound explicitly (package MA, rules R1 to R7 in
 // curricula/DE/Gymnasium/quality/learning-units/mathematics-he-abitur-prerequisites-2026-12-07/README.md). A task requires
 // only goals it examines completely; one that examines none keeps only the opening and credits nothing, and so does one
-// that these edges would place before content it needs (R7: GK A1, GK B2, LK A1, LK A3, LK A5, LK C1).
+// that these edges would place before content it needs in any view that holds it (R7: GK A1, GK B2, GK C1, LK A1, LK A3,
+// LK A5, LK B1, LK C1).
 {
   const math = landscapes.find(landscape => landscape.landscapeId === '68a8ac50-f5f5-4e24-8aa9-5e408ca01ced')!
   const mathGoals = new Map(math.goals.map(goal => [goal.id, goal]))
@@ -733,8 +735,8 @@ for (const stem of ['gk', 'lk', 'gk-g9', 'lk-g9', 'seki-g9']) {
       ['886caebc-a042-4a94-91f9-6dc184203c42', '1511b39a-4094-5450-a755-4a3ad3339733', 'c65ecabf-d00b-4e2d-99ae-b64692325ffb']],
     '377e1f12-c134-50bb-a0a8-d3536cfee1ef': ['GK B2', ['71cec9fb-3751-4d61-8b34-c5adbbf6e5f2'],
       []],
-    '3449ecb6-7f5b-5ff2-b058-7eb6ca09ea39': ['GK C1', ['ef1524f1-0b2f-59f7-a001-5ab3e3dececb', 'bd3576b8-f4e5-542a-a8a2-74524d9cee21'],
-      ['ef1524f1-0b2f-59f7-a001-5ab3e3dececb', 'bd3576b8-f4e5-542a-a8a2-74524d9cee21', '3def350a-c01c-51c3-be74-b3de20ee53e1', 'ea4bd128-17ab-5a8b-ae98-29552d774fb0']],
+    '3449ecb6-7f5b-5ff2-b058-7eb6ca09ea39': ['GK C1', ['71cec9fb-3751-4d61-8b34-c5adbbf6e5f2'],
+      []],
     'c2f6b981-f832-52ab-aa20-5e816eb33e64': ['GK D1', ['9de07e13-6a5f-5b49-a6d4-0decefb95784'],
       ['9de07e13-6a5f-5b49-a6d4-0decefb95784', 'e495fa38-b198-5280-a405-9e41cafd6d17']],
     '57c6506d-5412-5dc9-9d41-32d860f02a08': ['LK A1', ['71cec9fb-3751-4d61-8b34-c5adbbf6e5f2'],
@@ -757,8 +759,8 @@ for (const stem of ['gk', 'lk', 'gk-g9', 'lk-g9', 'seki-g9']) {
       ['edaf0bb4-e12e-5a6c-b484-91124ba209f3']],
     '0c36723f-0de5-5bdb-8f07-3e67405c855e': ['LK A10', ['71cec9fb-3751-4d61-8b34-c5adbbf6e5f2'],
       []],
-    '68a262fc-43f4-5d23-af30-853870bfd45b': ['LK B1', ['164921f6-3bf7-5efc-a438-ea4759dca9ef', 'e9114fc2-1a87-5ef5-8fa3-7ee4c9bbe0dd'],
-      ['164921f6-3bf7-5efc-a438-ea4759dca9ef', 'e9114fc2-1a87-5ef5-8fa3-7ee4c9bbe0dd', 'c65ecabf-d00b-4e2d-99ae-b64692325ffb', 'e7350739-c89f-5c7b-b4d1-717d6a767298', 'e9ad45b9-c0d2-5804-b6bf-79e5ce041d2c']],
+    '68a262fc-43f4-5d23-af30-853870bfd45b': ['LK B1', ['71cec9fb-3751-4d61-8b34-c5adbbf6e5f2'],
+      []],
     '5d3fd2c4-7c7e-569e-ae02-75486573f3cc': ['LK B2', ['49f9059a-876c-5051-8146-d008b5cc691c', '6ca8ad6b-a770-5d5e-9f91-7211c54c45b0', '647888d2-8e23-52b2-a2ec-fad3f31cb1a6'],
       ['49f9059a-876c-5051-8146-d008b5cc691c', '6ca8ad6b-a770-5d5e-9f91-7211c54c45b0', '647888d2-8e23-52b2-a2ec-fad3f31cb1a6', '7feaaebd-cc8d-522b-8b3a-ea22675c65dd', '993a14e8-60f0-5764-9340-b2447a5fa84b']],
     '000b2764-c5d9-5521-b39e-fc15a4aa72e2': ['LK C1', ['71cec9fb-3751-4d61-8b34-c5adbbf6e5f2'],
