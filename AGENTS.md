@@ -3781,7 +3781,9 @@ its official place. The Q4 cut moved no goal to another half-year. Antimatter
 and pair annihilation (`48e3d6c2`, Leistungskurs) stays in Q4.1, in
 "Unbestimmtheit und Messung": the task `b585ff81` examines it and closes Q4.1
 in both courses, and a move to "Elementarteilchen und Standardmodell" would
-have put that closing behind the elective fields in the Leistungskurs.
+have put that closing behind the elective fields in the Leistungskurs. Since
+#428 (8 December 2026) `b585ff81` no longer requires `48e3d6c2`, which none of
+its parts examines; the goal stays in Q4.1.
 
 Rules for every cut of the Qualifikationsphase:
 
@@ -3813,7 +3815,10 @@ Rules for every cut of the Qualifikationsphase:
   three of its tasks (`a94f9b05`, and in the Leistungskurs `23530be9` and
   `2c3f9ee1`) examine goals that now lie in Q4. The two nuclear tasks
   `4daef009` and `5a5bc118` examine goals of both nuclear children and close
-  "Kernphysik".
+  "Kernphysik". Since #428 (8 December 2026) `4daef009` no longer requires
+  `3b50255a` and `7e719cc2`, which none of its parts examines; without the
+  nuclear-energy goal of the other child it moves into "Radioaktive Strahlung
+  und Zerfallsgesetze".
 - **A group without a Hessian source row stays pure.** A group boundary is not
   moved to give a group a task of its own when that puts a goal with a Hessian
   row of its own into a group that otherwise has none; such a group can become
