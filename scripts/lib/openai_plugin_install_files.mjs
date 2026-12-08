@@ -10,6 +10,7 @@ export const OPENAI_PLUGIN_INSTALL_FILES = Object.freeze([
   `${OPENAI_PLUGIN.skillPath}/references/coaching-policy.md`,
   "assets/favicon-96x96.png",
   "assets/web-app-manifest-512x512.png",
+  "assets/LISTING-ICON.md",
 ]);
 
 export function openAiPluginInstallFiles(manifest) {

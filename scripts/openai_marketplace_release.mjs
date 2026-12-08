@@ -9,7 +9,7 @@ import {
   acceptance, catalogFile, identity, json, marketplaceName, packageDigest,
   payloadFiles, pluginFiles, sha256, templateFiles, validateCatalog,
   validateMarketplace, validatePlugin,
-} from "../ai/openai-marketplace/skillpilot-chatgpt-marketplace/validate.mjs";
+} from "./lib/openai_marketplace_validator.mjs";
 
 export const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const sourceRelative = OPENAI_PLUGIN.sourcePath;
@@ -36,11 +36,30 @@ export function buildMarketplaceFiles(root = repositoryRoot) {
     assert.ok(tracked.has(path), `Install file must be Git-tracked: ${path}`);
     files.set(`plugins/${identity}/${path}`, regularFile(sourceRoot, path));
   }
-  for (const path of templateFiles) files.set(path, regularFile(templates, path));
+  for (const path of templateFiles) {
+    const bytes = path === "validate.mjs"
+      ? regularFile(root, "scripts/lib/openai_marketplace_validator.mjs")
+      : regularFile(templates, path);
+    files.set(path, bytes);
+  }
   files.set("LICENSE", regularFile(root, "LICENSE"));
   validateCatalog(JSON.parse(files.get(catalogFile)));
   const manifest = JSON.parse(files.get(`plugins/${identity}/.codex-plugin/plugin.json`));
   validatePlugin(manifest, JSON.parse(files.get(`plugins/${identity}/.mcp.json`)));
+  const changelog = files.get("CHANGELOG.md").toString("utf8");
+  const templateVersion = /^## SkillPilot Coach (\d+\.\d+\.\d+)\b/mu.exec(changelog)?.[1];
+  assert.ok(templateVersion, "Marketplace changelog needs a versioned release heading");
+  if (manifest.version !== templateVersion) {
+    // Update the install instructions without changing historical test versions in the beta notes.
+    const readme = files.get("README.md").toString("utf8").replace(
+      /(Diese Anleitung gilt für \*\*SkillPilot Coach |\*\*Version |Die Host-Prüfung für |Sobald \*\*SkillPilot\s+Coach )(\d+\.\d+\.\d+)(?=\*\*| steht aus\.)/gu,
+      (match, label, version) => version === templateVersion ? label + manifest.version : match,
+    );
+    files.set("README.md", Buffer.from(readme));
+    const releaseNotes = regularFile(sourceRoot, `release-notes/${manifest.version}.md`).toString("utf8").trim();
+    const entry = releaseNotes.replace(/^# /u, "## ");
+    files.set("CHANGELOG.md", Buffer.from(changelog.replace("# Changelog\n", `# Changelog\n\n${entry}\n`)));
+  }
   assert.deepEqual([...files.keys()].sort(), payloadFiles);
   const inventory = Object.fromEntries([...files.entries()].sort(([a], [b]) => a < b ? -1 : a > b ? 1 : 0)
     .map(([path, bytes]) => [path, { bytes: bytes.length, sha256: sha256(bytes) }]));

@@ -47,10 +47,12 @@ active-goal write of a frontier opening that the default focus covers keeps
 that focus when no focus row is stored, as the Cockpit does; a direct entry
 into a child the frontier does not offer still makes the child the focus
 (22 November decision). Writes that already start a goal with AutoPilot keep
-their paths. Built for Claude; in the ChatGPT lane this choice waits for
-plugin 1.2.3 (second part of package P5), while the other rules of issue #230
+their paths. Built for Claude; in the ChatGPT lane the choice was built on
+8 December 2026 with plugin 1.2.3 (second part of package P5) and is in force
+from the deployment of that backend, while the other rules of issue #230
 were built there on 7 December 2026 (PR #413) and are in force from its
-deployment (see the decision of 1 December below);
+deployment (see the decision of 1 December below and "ChatGPT Coach 1.2.3"
+there);
 Gemini is unchanged. See the
 [coach boundary](docs/concept/runtime-workflows/provider-neutral-coach-boundary.en.md).
 
@@ -849,8 +851,9 @@ is active) is a separate package.
 **The ChatGPT lane follows (built on 7 December 2026, PR #413, package P5,
 first part).** The rules above and the rule of 5 December below were built for
 the ChatGPT lane on 7 December 2026 (PR #413) and are in force there from its
-deployment; only the AutoPilot choice in the read (4 December 2026) waits for
-plugin 1.2.3. One builder (`ai/CoachGoalOffers`) derives the offer
+deployment; the AutoPilot choice in the read (4 December 2026) followed on
+8 December 2026 with plugin 1.2.3 (next paragraph). One builder
+(`ai/CoachGoalOffers`) derives the offer
 for both lanes. The ChatGPT context publishes it as `frontier` and goal
 `options`; with a followed plan and AutoPilot off the plan choices are the
 `options`, the plan's next goal first, and `frontier` is empty.
@@ -877,9 +880,100 @@ subject is current and gets no switch; a focus across subjects keeps every
 switch. A card step comes before the shortcut of a plain "weiter". Two
 differences stay: re-confirming the goal already shown as active is an
 idempotent success that changes no learner state in the ChatGPT lane (a
-conflict in Claude), and the server instructions and tool descriptions keep the wording
-that the 1.2.2 submission snapshot binds until plugin 1.2.3; the tool results
-and their guidance carry the rules.
+conflict in Claude), and until the backend of plugin 1.2.3 is deployed the
+server instructions and tool descriptions keep the wording that the 1.2.2
+submission snapshot binds; the tool results and their guidance carry the
+rules.
+
+**ChatGPT Coach 1.2.3 (8 December 2026; prepared by Codex under Claude's
+direction, decided by Claude under the Product Owner's standing approval and
+reported to him; a candidate that is not deployed, not published and not
+submitted).** The explicit `get_skillpilot_context` read asks the shared
+function for the AutoPilot choice under the conditions of the Claude lane
+(Personal Curriculum complete, AutoPilot on, no goal in progress, no followed
+plan, a learner without any plan included, no completion route). The strict
+output schemas of the installed plugin 1.2.2 take no new field, so the
+localized `instruction` of the context names the chosen goal ID; the offer,
+its order and the accepted IDs are unchanged, and navigation reads and the
+contexts that writes return ask for no choice. On a learning start or an
+agreed continuation the coach confirms a pending completion contract and
+reloads, follows the newest card step and then starts the chosen goal with
+`set_skillpilot_active_goal`, without a list or a second confirmation; a
+declined card check leads to that goal, and a learner who names another
+offered goal gets that one. A card check that ends at an open goal choice
+sends the coach to a fresh context when AutoPilot is on. An ordinary start
+with AutoPilot on has activated the choice before the first message, because
+the launch reads the state with its side effects
+(`OpenAiDeCoachConnectionService.prepareLaunchState`); the read names a
+choice only where a session later has no goal in progress, for example after
+a passed goal whose successor due unit cards defer
+(`anOrdinarySessionCanReadAnAutopilotChoiceAtAUnitCardBoundary`).
+
+The sixteen tool descriptions describe the tool, as in the Claude lane:
+printable ASCII, with purpose, inputs, outputs, limits and effects
+(`OpenAiDeCoachMcpContractTest` holds each to it). The rules they carried
+stand in the server instructions, the skill and the tool results; a context
+with a goal image carries its rendering rule. The annotations follow each
+tool's effect, because OpenAI's guideline 6.3 allows `destructiveHint: false`
+only for additive writes: seven reads, one acknowledgement of the session
+contract, and eight writes that replace or reset stored state with
+`destructiveHint: true` (scope, active goal, mastery, recall results, card
+rating, completion route, plan resume, subject switch). The Claude lane keeps
+`destructiveHint: false` (§11). The lanes differ on purpose, because the
+hosts do: Claude's host refused a destructive call, while Codex (source of
+release 0.174.0, read on 8 December 2026) runs a plugin's MCP server in the
+mode that follows the annotations. It asks the learner before a destructive
+write ("Allow" for one call, "Allow for this session", "Cancel"; no lasting
+choice for a plugin's server), asks nothing when the destructive and the
+open-world hint are both false, and sends the flashcard component's own
+rating call past that question. What the desktop app, the web and a mobile
+client really show belongs to the host acceptance, and the Product Owner can
+turn the classification back. A write the host did not run saved nothing: the
+coach says so, does not repeat it on its own and offers to save again when
+the learner wants to (skill, policy and server instructions). A successful
+read restarts the 365-day inactivity period; that is the service's
+bookkeeping of use and stands in no tool description, and the privacy page is
+to say it (wording proposed; the Product Owner approves legal text).
+
+The package names the issuer's authorization and token URLs in `.mcp.json`
+(OpenAI asks for them besides discovery), carries the Feather and Lucide
+notices for its icon (`assets/LISTING-ICON.md`, an install file), names the
+publisher "enpasos" and has listing and picker texts in a learner's words;
+these texts and the review cases are proposals until the Product Owner
+approves them. The review suite has five positive and three negative portal
+cases and eleven internal ones. The three negatives call no SkillPilot tool
+(an unrelated question, permanent credentials offered in chat, a change of
+the Personal Curriculum asked for in chat) and the earlier ones continue as
+R1 to R4; setup stands in a case's description and its prompt holds only the
+learner's messages. A positive portal case is what a reviewer really gets
+(correction of the same day, after the study of reviewer access showed two
+cases that no reviewer could have reproduced): its starting state is prepared
+with first-party means and is described as the ordinary "Start learning"
+leaves it, every goal the learner names is offered at that moment, and a
+real-catalog test named in the case starts through the ordinary launch and
+makes the same tool calls, the pending session receipt included. P1 is the
+ordinary AutoPilot start in English on the Linear Algebra course: the start
+has activated the course opening, and after the learner's separate closing
+reply and one save the coach begins the successor that the result returns,
+without a list. The read choice is the internal case R5. P3 starts with the
+focus on the momentum unit of E.2 and AutoPilot off (the unit's opening, the
+momentum goal, two saves, one released card); under the subject focus the
+same goal needs four saves, which a test keeps.
+`submission/annotation-justifications.json` holds one reason per tool and
+hint. The published marketplace mirror is unchanged, so the validator that an
+export ships lives in `scripts/lib/openai_marketplace_validator.mjs`. The
+contract fingerprint changes from `7815630c…` to `db88d55d…`: ordinary
+learning sessions continue, while a direct exam in progress in a ChatGPT
+session can no longer be graded in its old chat and no new chat can take it
+over (the old chat says how to end the attempt in the Cockpit or to wait for
+the session to expire); the Product Owner chooses the time of that deployment
+knowing this, and the installed plugin 1.2.2 gets the host's questions before
+a write from then on. Open, and shown as open in the dossier: reviewer access
+(OpenAI asks for a demo account with sample data that works at once;
+SkillPilot has no password accounts, and the Product Owner has not chosen the
+route), host acceptance on the deployed candidate with the demo recording,
+the facts of the OpenAI account (verified business, a project without EU data
+residency, countries), and the retention periods of logs and backups.
 
 **The context of a saved result hides the other goals (5 December 2026).** The
 context that `set_skillpilot_mastery` returns leaves `frontier` empty beside
@@ -2063,7 +2157,9 @@ was submitted, deployed or published.
   plane, byte-identical to `ai/claude/connector-v1/assets/icon-512.png`) and
   the manifest field `privacyPolicyUrl`, because Anthropic's validator takes
   the listing icon from the plugin folder only at the first save in the
-  developer portal. Name, endpoint, Skill and references are those of 1.2.0,
+  developer portal (corrected on 8 December 2026: the icon of a submitted
+  plugin can be replaced on the portal's tab "Listing", see below). Name,
+  endpoint, Skill and references are those of 1.2.0,
   so the web test record carries over. The source of 1.2.1 is on `main` since
   pull request #385, and at his request of the same day the Marketplace export
   was pinned to it (source commit `f458a3a46b`). 1.2.1 was published in the
@@ -2071,7 +2167,8 @@ was submitted, deployed or published.
   Marketplace pull request #21) and not submitted; deploying and submitting
   stay his instructions. Version 1.2.2 (prepared 5 December 2026, published
   in the personal Marketplace on 6 December 2026, public revision
-  `b673334629`, Marketplace pull request #22, not submitted) makes `README.md` and `SETUP.md` the public listing texts for
+  `b673334629`, Marketplace pull request #22, submitted to Anthropic from that
+  revision on 8 December 2026) makes `README.md` and `SETUP.md` the public listing texts for
   learners and Anthropic's reviewers, names the publisher simply as "enpasos" in the manifest and the README, and
   changes nothing else. Its source is on `main` since pull request #400, and
   the Marketplace export was pinned to it (source commit `a704ef63d2`, pull
@@ -2299,6 +2396,94 @@ was submitted, deployed or published.
   Formulas in Claude's voice mode can stay unrendered until voice mode is
   switched off and on again; the display is Claude's, he reported it to
   Anthropic from the app, and the FAQ says what helps.
+- **Both submissions are made (8 December 2026).** The Product Owner
+  submitted the connector and the plugin bundle in Anthropic's developer
+  portal with his own account, each step shown in the working session. Both
+  lifecycles are `SUBMITTED`; the connector candidate is production commit
+  `4ea5e2ce2b6d`, the plugin candidate is 1.2.2 at the public Marketplace
+  revision `b673334629`. (1) Connector, about 05:04 UTC: he began the form
+  anew, and step 2 showed the tool list of that build with the shortened
+  descriptions (16 tools captured). The form got no icon; the listing shows
+  the icon the server serves. All seven acknowledgements are ticked. The note
+  for the reviewers says that SkillPilot is used through the plugin
+  `skillpilot-coach`, that every tool needs a learning session the learner
+  starts on skillpilot.com, and that a prepared learning profile is provided
+  on request through `support@skillpilot.com`. The contact of both
+  submissions is his own account address. Status "In review"; Anthropic
+  writes to the contact when it needs something. (2) Plugin, about
+  05:26 UTC. The form has six steps: Source, Content, Listing, Data handling,
+  Compliance, Review and submit. The source is the folder
+  `plugins/skillpilot-coach` of the public Marketplace repository on its
+  default branch; the directory looks for new commits there about every six
+  hours and scans each. He decided that "Auto-publish passing versions"
+  stays on: the aim is to get one publication through to the end, to keep
+  developing, and not to let the published listing stay on a very old state.
+  **A merge to `main` of the public Marketplace repository is therefore the
+  publication of a version**; a version that shall be tried through the
+  coach first is installed from a branch. The portal matches a plugin's
+  remote server against the directory by itself (shown as "Unregistered"
+  while the connector is not live) and has no step that pairs plugin and
+  connector. The data-handling answers: personal data (names, e-mails,
+  addresses) "No", because SkillPilot holds a learning record under a random
+  identifier and none of these (his decision; the agent had recommended
+  "Reads and stores" and withdrew it); no skill sends data to another
+  service; retention "Longer"; not intended for users under 18. Four
+  acknowledgements are ticked. The security scan passed within minutes;
+  status "In review". (3) **The portal reads a plugin's listing from
+  `plugin.json` and the README when the submission is created**, and later
+  versions do not change it there, except that display name and short
+  description follow the live version. Missing in 1.2.2 and therefore in the
+  listing: `displayName` (the portal shows "Skillpilot Coach"), `supportUrl`
+  and `documentationUrl`. A plugin names every listing field in its manifest
+  before its first submission. (4) The listing icon. The plugin listing
+  imported the filled yellow paper plane of the plugin folder, which is no
+  longer the icon in use; he replaced it on the portal's tab "Listing" with
+  the outlined amber paper plane
+  (`ai/claude/connector-v1/assets/listing-icon-512.png`), which waits for
+  Anthropic's review. This corrects the sentence of 5 December that the
+  portal takes the icon only at the first save: the icon of a submitted
+  plugin can be replaced there. The outlined drawing is the icon "send" of
+  Feather (MIT License) as lucide-react carries it (ISC License), coloured
+  amber, and not the company's own work; his statement of rights of
+  5 December covers the filled asset only. Origin, both licence texts and
+  the notice stand in `ai/claude/connector-v1/assets/LISTING-ICON.md`
+  (`LICENSING.md` is not changed for it: package redistribution reviews and
+  other evidence name its digest); no acknowledgement of either form states
+  an authorship.
+  The agent had checked on 5 December only that the plugin's icon file equals
+  the dossier's asset. **A listing asset is checked against what is in use
+  (the favicon, the icon the server serves), not only against the dossier.**
+  (5) Records. Three connector records (listing icon, acknowledgements,
+  submission) and the plugin's submission record rest on what he showed and
+  stated; the portal issues no receipt and showed no identifier, and the
+  screenshots are not stored. He approved them with one word (collective
+  approval log outside the repository, SHA-256
+  `49923a429174486938b76d30f9709f4fb679d470d535f17e609c289217118ee7`). All
+  16 required connector gates and all 14 plugin gates pass. (6) Since the
+  submission production may move on: the rule that a deployment means
+  recording the seven records again held only before it. A change of a Claude
+  tool name or description during the review is collected into one
+  deployment and reported to Anthropic (the agent's working rule, reported to
+  him). (7) Open: plugin 1.2.3 with `displayName` "SkillPilot Coach",
+  `supportUrl`, `documentationUrl`, the outlined icon in the plugin folder
+  and its licence notice in the package, published only on his word; the
+  prepared learning profile for reviewers that the note promises
+  (`ai/claude/connector-v1/reviewer-access.template.md`). Not known: whether
+  Anthropic accepts the replaced icon, and whether a new commit in the
+  tracked branch restarts a review that is running.
+- **Codex prepares the ChatGPT submission under Claude's direction (Product
+  Owner, 8 December 2026).** Codex carries out every task that prepares the
+  submission of the ChatGPT plugin to OpenAI; Claude directs it, reviews each
+  result and brings it to `main`. The ChatGPT plugin runs in the Codex chat
+  of the desktop app, so Codex can load it in its own host. Publication in
+  the Git marketplace, deployment, the OpenAI account and the portal stay the
+  Product Owner's steps. The lessons of the Claude submission bind this work:
+  tool descriptions describe the tool and are read with the annotations
+  against the provider's review criteria before a submission, every listing
+  field stands in the plugin manifest before the first submission, a listing
+  asset is the one in use and carries its licence notice, and a use case is
+  what a learner says. Task prompts and reports are kept outside the
+  repository under `tmp/chatgpt-submission/`.
 
 On **24 September 2026**, the Product Owner explicitly authorized trying the
 documented ChatGPT archive upload and adapting the server to native desktop
@@ -4995,7 +5180,7 @@ Interpretation:
   route that owns navigation still wins. The context is the learner's explicit
   unit focus when the active goal lies inside it, otherwise the innermost
   learner-facing unit on the active goal's unit path that has cards. Due cards
-  of earlier units outside that context are an open point of issue #85.
+  of earlier units outside that context are an open point of issue #192.
 * Card state is stored as one row per learner, deck goal node and card in
   `learner_card_state`; a practice rating or a recall result changes only the
   rows of the cards concerned. `learner_client_state` is the untouched fallback
@@ -6272,7 +6457,9 @@ LLM/learning-coach prompts should reinforce that:
   until the learner asked for the save in the chat. No coach tool deletes
   learner data; mark a tool destructive only if it does. A standing request to
   save in the prepared start message was tested in the real host and did not
-  help. Details:
+  help. The ChatGPT lane differs since plugin 1.2.3, because its host asks
+  the learner where Claude's refused (see "ChatGPT Coach 1.2.3" in the
+  product decision of 1 December 2026 near the top). Details:
   `docs/deploy/claude-connector-v1-concept.md`, section 8.3.
 
 ---
@@ -6546,7 +6733,7 @@ provider policy and product review explicitly permit it.
 - **Deployment:** `npm --prefix app run deploy:assets` (part of `prepare:runtime-assets` and therefore of `npm --prefix app run build`) copies the registered canonical decks to `app/public/data/` and `backend/src/main/resources/static/data/`. A new canonical deck must be registered in `scripts/deploy_curriculum_decks.ts`; that script covers only the canonical Gymnasium deck directory.
 - **Development:** Edit the source deck and rerun the deployment step; never edit the deployed copies.
 - **Source format 2 (23 November 2026):** A canonical Gymnasium source deck carries `schemaVersion: 2`, and every card names its understanding goals in `originGoalIds`. The contract is `contracts/memory-deck/v2/`; `python3 scripts/validate_schemas.py` validates every deck against it. `npm --prefix app run sync:memory-deck-origins` writes the field from the kept records of the active card-review ledgers, and `check:memory-deck-origins` verifies it. The memory-card review check fails when a card's field differs from its kept record. Never write an understanding goal into a deck by hand that the ledger does not hold.
-- **Card tags `goal:<id>`:** They remain on the Physics and Chemistry cards as a checked mirror of `originGoalIds`, because removing them changes the card fingerprints of the review ledgers. The field is authoritative; a tag that does not mirror it fails the review check. Removing the tags is an open point of issue #85.
+- **Card tags `goal:<id>`:** They remain on the Physics and Chemistry cards as a checked mirror of `originGoalIds`, because removing them changes the card fingerprints of the review ledgers. The field is authoritative; a tag that does not mirror it fails the review check. Removing the tags is an open point of issue #192.
 - **Packages:** The closed package deck schema (`contracts/curriculum-package/v1/card-deck.schema.json`) has no such field. The release-model compiler drops `schemaVersion` and `originGoalIds` on purpose, so published package contents stay byte-identical; a package carries the reviewed relation in `lanes.memoryCards.activeCardDecisions`. The ordinary subject export keeps the field.
 
 ---

@@ -133,6 +133,25 @@ const expectedNeutralReleaseAuthorization = Object.freeze({
   "externalDeploymentAllowed": false
 });
 
+// Read-only preflight shared by the CLI and the publication-guard tests.
+export function validateOpenAiPluginReleaseCommand([command, ...flags], release) {
+  if (!["candidate", "prepare", "verify", "record-published"].includes(command)) {
+    throw new Error(
+      "Usage: node scripts/openai_plugin_release.mjs <candidate|prepare|verify|record-published> [--confirm-openai-published] [--confirm-mtls-enforced-and-verified]",
+    );
+  }
+  if (command === "record-published") {
+    assert.ok(flags.includes("--confirm-openai-published"),
+      "record-published requires --confirm-openai-published after the OpenAI portal publication has actually completed.");
+    assert.ok(flags.includes("--confirm-mtls-enforced-and-verified"),
+      "record-published requires --confirm-mtls-enforced-and-verified after the enforce-mode production edge and a real ChatGPT VERIFIED call have been confirmed.");
+  }
+  if (command === "prepare" || command === "record-published") {
+    assertOpenAiPluginReleaseMutationAllowed({ ...release, command });
+  }
+  return command;
+}
+
 export function assertOpenAiPluginReleaseMutationAllowed({
   repositoryRoot = defaultRepositoryRoot, pluginIdentity, pluginVersion, command,
 }) {

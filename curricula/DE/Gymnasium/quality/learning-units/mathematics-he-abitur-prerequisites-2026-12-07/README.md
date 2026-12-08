@@ -1,7 +1,8 @@
 # Paket MA: fachliche Voraussetzungen der 27 hessischen Abituraufgaben in Mathematik
 
 Stand: 7. Dezember 2026, Korrekturfassung nach dem unabhängigen Review, ergänzt um Regel R7 (seit dem 8. Dezember in allen Ansichten). Basis: `bd601fde4d` (Paket MS), mit `main` zusammengeführt
-bis `3de28afb5c` (Paket E). Zweig `feat/mathe-he-abitur-voraussetzungen`.
+bis `cdad75d685` (Paket E und Physik-Kursgrenze Fall 4 und 6, #430). Zweig
+`feat/mathe-he-abitur-voraussetzungen`.
 
 Die 27 hessischen Abitur-Prüfungsvorschläge im Mathematikkatalog (13 Grundkurs, 14 Leistungskurs, Cluster
 `9ad83149` und `464a6024`) verlangten vor MA nur die Fach-Eröffnung `71cec9fb` („Warum Mathematik?“). Sie prüften
@@ -413,8 +414,11 @@ Beleg von `c1c80b80`) gegenstandslos.
 
 - **Semantik-Ledger** `curricula/DE/Gymnasium/quality/release-model/mathematik.semantic-kinds.json`: Fingerabdrücke
   der 27 Aufgaben erneuert (die acht Aufgaben nach R7 noch einmal), Zählungen unverändert.
-- **K4-Pfeilbeleg:** `k4-current-offer.successor.actual.json`. Gegenüber dem Vorgänger ändert sich nur der Hash des
-  Mathematikkatalogs. Der Zeiger steht in `scripts/config/physics-arrow-current-receipts.json`.
+- **K4-Pfeilbeleg:** `k4-current-offer.successor.actual.json`, neu erzeugt auf dem Stand nach der Zusammenführung mit
+  `cdad75d685`. Vorgänger ist der Beleg von Fall 6 der Physik-Kursgrenze (#430,
+  `physics-course-boundary-case-6-2026-12-07/`); gegenüber ihm ändert sich nur der Hash des Mathematikkatalogs. Der
+  Beleg der Pfeil-Konsumenten von Fall 6 bleibt gültig und unverändert. Die Zeiger stehen in
+  `scripts/config/physics-arrow-current-receipts.json`: Konsumenten auf Fall 6, K4 auf diesen Ordner.
 - **Physik-Zielbuchtest** `app/scripts/testPhysicsGoalBookInputs.ts`: Der Mathematik-Kanarienvogel für die
   zielgenaue W1-Lesung war `000b2764` (LK C1). Diese Aufgabe ändert sich weiterhin. An ihre Stelle tritt `311ab2f2`
   (Klasse 5, Aufgabe 1), ein unveränderter Eintrag mit bewahrtem Beleg.
@@ -424,9 +428,10 @@ Beleg von `c1c80b80`) gegenstandslos.
   `requires`-Relationen.
 - **Fixtures** unter `contracts/composition-view/v1.4/examples/`: unverändert.
 - **Qualitätsstatus** `docs/qa-ci/status/curriculum-quality-status.*`: Neu erzeugt als Differenz im selben schlanken
-  Baum (Stand vor MA und dieser Stand, dann nur die Differenz auf den eingecheckten Status von `bd601fde4d`).
-  Gegenüber dem Stand vor MA ändern sich nur die Zahl der `requires`-Relationen (Mathematik 1.612 → 1.616, Wurzel
-  „Gymnasium (DE)“ 11.574 → 11.578) und die Liste der Ziele mit V9-Bindung (1.230 → 1.203, ohne die 27 Aufgaben).
+  Baum (frische Basis auf `main` `cdad75d685` und der zusammengeführte Stand, dann nur die Differenz auf den
+  eingecheckten Status von `main`). Gegenüber `main` ändern sich nur die Zahl der `requires`-Relationen (Mathematik
+  1.612 → 1.616, Wurzel „Gymnasium (DE)“ 11.572 → 11.576) und die Liste der Ziele mit V9-Bindung (1.228 → 1.201,
+  ohne die 27 Aufgaben).
   Keine Reife ändert sich, Mathematik und Physik bleiben M7. Gegenüber der ersten Fassung fallen die zwei angenommenen
   Warnungen weg (16 → 14), und die Zahl der sichtbaren Mathematikziele je Land ist wieder die des Stands vor MA.
 
@@ -529,7 +534,7 @@ der Aufgabe ist eine Frage für Phase 3.
 | Datei | SHA-256 | Inhalt |
 |---|---|---|
 | `mathematik-katalogaenderung.actual.json` | `49e92e0b66bbcdb1089f7e2f3994d679905788e36e2bcd7e399c19f4d8f331b8` | Änderung je Aufgabe gegenüber `bd601fde4d`, vorher und nachher, mit den Kataloghashes |
-| `k4-current-offer.successor.actual.json` | `77a682379d537a08ff92c08c1bc012e49614fce68829df961e8196ba2957b91c` | aktueller K4-Pfeilbeleg |
+| `k4-current-offer.successor.actual.json` | `17e9612bb65feddb52e8a83ae8b8221025c8896d75ebb560d543419840faeb74` | aktueller K4-Pfeilbeleg |
 | `v9-transfers.actual.json` | `c160ca6e839a52c24f0cb79202872b8159ffe959a75c9873b81fbe1b252001d0` | V9-Übernahmebelege der 27 Aufgaben vorher und nachher |
 | `role-changes.actual.json` | `2911749145afcabd82fd1053024e3f8c83ced7a4749f772a0bb67f6e597bad82` | Rollenwechsel je Ansicht, MS gegen MA |
 | `role-changes-course-rule.actual.json` | `355cc8171e1a4ae8a16bfb7745b9a60cc19fd77fb0e05524fdd7335087a51d59` | dasselbe mit der Kursregel |

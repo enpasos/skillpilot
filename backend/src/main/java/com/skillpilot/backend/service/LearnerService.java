@@ -331,8 +331,21 @@ public class LearnerService {
                 && Objects.equals(goalId, workflow.directAssessment().goalId());
     }
 
+    /** A paused coach may identify its own live attempt for recovery guidance, without gaining write authority. */
+    @Transactional(readOnly = true)
+    public boolean hasLiveDirectAssessmentInCallingSession(String skillpilotId) {
+        Learner learner = getLearner(skillpilotId);
+        CompletionWorkflowState workflow = completionWorkflow(learner);
+        return sameAssessmentSession(CompletionCallContext.current(), workflow)
+                && currentDirectAssessmentBinding(learner, workflow);
+    }
+
     private boolean ownsDirectAssessment(CompletionCallContext call, CompletionWorkflowState workflow) {
-        return call != null && call.supported() && workflow != null && workflow.directAssessment() != null
+        return call != null && call.supported() && sameAssessmentSession(call, workflow);
+    }
+
+    private boolean sameAssessmentSession(CompletionCallContext call, CompletionWorkflowState workflow) {
+        return call != null && workflow != null && workflow.directAssessment() != null
                 && Objects.equals(call.provider(), workflow.directAssessment().provider())
                 && Objects.equals(call.sessionBinding(), workflow.directAssessment().sessionBinding());
     }
@@ -11708,7 +11721,7 @@ public class LearnerService {
                     publishTransitionEvents);
         } else if (!allowSideEffects && !followingLearningPlans && !completionOwnsNavigation
                 && CoachAutopilotChoiceRequest.current() != null) {
-            // Only the Claude coach's context read asks. It activates nothing; it carries the goal the Cockpit read would
+            // Only an explicit coach context read asks. It activates nothing; it carries the goal the Cockpit read would
             // activate here, chosen by the same function on the same frontier, so the coach can start it in chat
             // (4 December 2026). Every other read takes the base path.
             autopilotChoiceGoalId = coachAutopilotChoice(
@@ -12219,7 +12232,7 @@ public class LearnerService {
     }
 
     /**
-     * The AutoPilot choice of the Claude coach's context read (review of 4 December 2026). The card decision reads the
+     * The AutoPilot choice of an explicit coach context read (review of 4 December 2026). The card decision reads the
      * focus and the active goal the Cockpit read has after its normalization: no active goal (the choice is made only
      * without one, and a stale stored goal counts as cleared) and the stored focus or, without one, the default focus
      * the Cockpit read stores (finding 2). The card data is read in its own read-only transaction, so a failing optional

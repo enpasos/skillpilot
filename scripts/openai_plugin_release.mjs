@@ -34,7 +34,7 @@ import {
   createReproducibleTrackedArchive,
   pluginInstallBundleArchiveName,
 } from "./lib/reproducible_plugin_archive.mjs";
-import { assertOpenAiPluginReleaseMutationAllowed } from "./check_openai_plugin_review_freeze.mjs";
+import { validateOpenAiPluginReleaseCommand } from "./check_openai_plugin_review_freeze.mjs";
 import { openAiPluginInstallFiles } from "./lib/openai_plugin_install_files.mjs";
 
 const repositoryRoot = resolve(dirname(fileURLToPath(import.meta.url)), "..");
@@ -194,36 +194,9 @@ const uiArtifactSource = (releasePath) => {
   return undefined;
 };
 
-const command = process.argv[2];
-if (!new Set(["candidate", "prepare", "verify", "record-published"]).has(command)) {
-  throw new Error(
-    "Usage: node scripts/openai_plugin_release.mjs <candidate|prepare|verify|record-published> [--confirm-openai-published] [--confirm-mtls-enforced-and-verified]",
-  );
-}
-if (
-  command === "record-published" &&
-  !process.argv.includes("--confirm-openai-published")
-) {
-  throw new Error(
-    "record-published requires --confirm-openai-published after the OpenAI portal publication has actually completed.",
-  );
-}
-if (
-  command === "record-published" &&
-  !process.argv.includes("--confirm-mtls-enforced-and-verified")
-) {
-  throw new Error(
-    "record-published requires --confirm-mtls-enforced-and-verified after the enforce-mode production edge and a real ChatGPT VERIFIED call have been confirmed.",
-  );
-}
-if (command === "prepare" || command === "record-published") {
-  assertOpenAiPluginReleaseMutationAllowed({
-    repositoryRoot,
-    pluginIdentity: line.pluginIdentity,
-    pluginVersion: manifest.version,
-    command,
-  });
-}
+const command = validateOpenAiPluginReleaseCommand(process.argv.slice(2), {
+  repositoryRoot, pluginIdentity: line.pluginIdentity, pluginVersion: manifest.version,
+});
 
 mkdirSync(tmpRoot, { recursive: true });
 const workRoot = mkdtempSync(resolve(tmpRoot, "openai-plugin-release-v1-"));

@@ -12,10 +12,11 @@ The previously deployed custom-connector candidate passed an initial
 real-Claude smoke test. On 23 August 2026 the Product Owner explicitly
 unfroze **Claude v1 only** so the still-pre-submission candidate can be rebuilt
 around first-party 24-hour learner sessions. Old ID-file evidence is historical
-and cannot approve the rebuilt candidate. This dossier remains
-`PRE_SUBMISSION`; it is not submission-ready until every required item in
-`release-gates.json` is `pass` against the final candidate and the strict
-readiness check succeeds.
+and cannot approve the rebuilt candidate. Since 8 December 2026 this dossier
+is `SUBMITTED`: the Product Owner submitted the listing in Anthropic's
+developer portal at production commit `4ea5e2ce2b6d`, every required item in
+`release-gates.json` is `pass`, and the listing is in review. The listing
+icon and its licences are described in `assets/LISTING-ICON.md`.
 
 The current connector-only Directory candidate deliberately claims Claude.ai
 only. Claude Code support exists in the implementation but is outside that

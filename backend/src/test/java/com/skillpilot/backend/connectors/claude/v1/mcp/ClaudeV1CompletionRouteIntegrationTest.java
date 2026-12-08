@@ -4363,20 +4363,29 @@ class ClaudeV1CompletionRouteIntegrationTest {
             capture = mapper.readTree(input).required("cases").required(topic + "-" + course);
         }
         var block = replayHistoricalHessianBlock(physics, capture);
+        if ("preparation".equals(topic)) {
+            // Course-boundary case 6 (decision D4 of 7 December 2026): the four capacitor goals of the section
+            // "Notwendige Grundlagen" are no Grundkurs preparation any more, and the three cross-stage Grundkurs views
+            // lose the section. Nothing of the block is left: the plan is outdated before and after the backup import,
+            // the import stores the block as captured (asserted in the replay) and the focus is the subject's default
+            // focus. No goal of the block is offered.
+            var day = block.startDate();
+            assertThat(learningPlans.getPlan(learnerId, physics, day).stale()).isTrue();
+            assertThat(focus.findByLearner_SkillpilotId(learnerId)).extracting(PlannedGoal::getGoalId)
+                    .containsExactly("bf980fff-b62b-4ea4-a20d-31681a7ad785");
+            return;
+        }
         String target = switch (topic) {
             case "exercises" -> "82feb329-c3bc-58ba-a5b0-6ccdf226dbeb";
             case "single" -> "e0932fef-9e1c-5c95-b00c-7589e76d0e83";
             case "waves" -> "d5772db3-120c-5c37-ab46-2336d02236b0";
             case "induction" -> "fdcd5faf-f9bf-4fa9-87f4-4e22d8d3387c";
             case "currentExercises" -> "dbe230d5-31e1-5fca-8e11-2226821952ff";
-            case "preparation" -> "e3bce51c-cfeb-4706-b95e-a22b76e7dd73";
             default -> throw new IllegalArgumentException(topic);
         };
         var current = learners.resolveLearningPlanGoalIds(learnerId, physics, block.focusGoalIds());
         if ("single".equals(topic)) {
             assertThat(current).isEmpty();
-        } else if (crossStage) {
-            assertThat(current).containsExactlyElementsOf(block.atomicGoalIds());
         }
 
         var today = java.time.LocalDate.now(java.time.ZoneId.of("Europe/Berlin"));
@@ -4491,6 +4500,11 @@ class ClaudeV1CompletionRouteIntegrationTest {
         var original = learningPlans.getPlan(learnerId, subject, day);
         assertThat(original.stale()).isEqualTo(outdated);
         if (!outdated) assertThat(original.blocks()).isEqualTo(expected);
+        // A correction can remove the section a block captured together with all its goals (course-boundary case 6,
+        // decision D4 of 7 December 2026). Then the backup import replaces the stored focus by the subject's default
+        // focus, as it does for every focus the projection no longer knows; every other replay keeps its focus.
+        String storedFocus = block.focusGoalIds().getFirst();
+        boolean focusResolves = learningPlanFocusResolves(subject, storedFocus);
 
         learners.importLearner(learnerId, learners.exportLearner(learnerId));
         var restored = learningPlans.getPlan(learnerId, subject, day);
@@ -4500,8 +4514,14 @@ class ClaudeV1CompletionRouteIntegrationTest {
                 .orElseThrow().getBlocksJson(), new com.fasterxml.jackson.core.type.TypeReference<
                         List<LearnerLearningPlanApi.Block>>() {})).as("the restored row holds the block as captured")
                 .isEqualTo(captured);
-        assertThat(focus.findByLearner_SkillpilotId(learnerId)).extracting(PlannedGoal::getGoalId)
-                .containsExactly(block.focusGoalIds().getFirst());
+        if (focusResolves) {
+            assertThat(focus.findByLearner_SkillpilotId(learnerId)).extracting(PlannedGoal::getGoalId)
+                    .containsExactly(storedFocus);
+        } else {
+            assertThat(nothingLeft).as("a gone section leaves nothing of its block").isTrue();
+            assertThat(focus.findByLearner_SkillpilotId(learnerId)).extracting(PlannedGoal::getGoalId)
+                    .hasSize(1).doesNotContain(storedFocus);
+        }
         if (nothingLeft) return block;
         var edited = learningPlans.upsert(learnerId, subject, new LearnerLearningPlanApi.UpsertRequest(
                 restored.revision(), "Weiterlernen", restored.blocks()), day);
@@ -4519,6 +4539,14 @@ class ClaudeV1CompletionRouteIntegrationTest {
         java.util.Set<String> outside = org.springframework.test.util.ReflectionTestUtils.invokeMethod(service,
                 "goalsOutsideLearningScope", learnerRepository.findById(learnerId).orElseThrow(), subject);
         return outside == null ? java.util.Set.of() : java.util.Set.copyOf(outside);
+    }
+
+    /** Whether a stored plan focus still resolves for the replay's learner ({@code LearnerService}, 7 December 2026). */
+    private boolean learningPlanFocusResolves(String subject, String focusGoalId) {
+        Object service = org.springframework.test.util.AopTestUtils.getUltimateTargetObject(learners);
+        Boolean resolves = org.springframework.test.util.ReflectionTestUtils.invokeMethod(service,
+                "learningPlanFocusResolves", learnerRepository.findById(learnerId).orElseThrow(), subject, focusGoalId);
+        return !Boolean.FALSE.equals(resolves);
     }
 
     private java.util.Set<String> courseExcludedGoalIds(String subject) {

@@ -450,6 +450,46 @@ Vorgänge bei Anthropic. Markieren Sie
 dieses Repository erst dann als `PUBLISHED`, wenn der tatsächliche Directory-Zustand
 vom Product Owner geprüft und protokolliert wurde.
 
+### Die Einreichungen vom 8. Dezember 2026
+
+Der Product Owner hat an diesem Tag den Konnektor und das Plugin-Bundle eingereicht. Beide sind in
+Prüfung, und beide Dossiers stehen auf `SUBMITTED`. Was das Portal gezeigt hat, für die nächste
+Einreichung:
+
+- **Konnektor.** Nach dem Einreichen zeigt die Seite des Eintrags den Status („In review“, danach
+  „Live“) und die Reiter Overview, Usage, Tools, Edit, Review und Settings. Das Portal zeigt keine
+  Kennung der Einreichung und stellt keine Quittung aus; Anthropic schreibt an den
+  Hauptkontakt. Ein Formular ohne Icon zeigt das Icon, das der Server ausliefert.
+- **Plugin.** Das Formular hat sechs Schritte: Source, Content, Listing, Data handling,
+  Compliance, Review and submit. Die Quelle ist ein Ordner eines öffentlichen Repositorys auf
+  dessen Standard-Branch. Das Verzeichnis verfolgt danach diesen Branch: Es sieht etwa alle sechs
+  Stunden nach neuen Commits und prüft jeden. „Auto-publish passing versions“ ist eingeschaltet,
+  wie der Product Owner entschieden hat; ein Merge nach `main` des öffentlichen
+  Marketplace-Repositorys ist damit die Veröffentlichung einer Version.
+- **Der Eintrag des Plugins wird einmal gelesen.** Name, Beschreibung, Autor, die Adressen und das
+  Icon kommen beim Anlegen der Einreichung aus `plugin.json`, der README und dem Plugin-Ordner.
+  Spätere Versionen ändern nur den Anzeigenamen und die Kurzbeschreibung, mit der Live-Version.
+  Das Portal nennt die Manifest-Felder `displayName`, `supportUrl`, `documentationUrl` und
+  `termsOfServiceUrl`; `privacyPolicyUrl` wird ebenfalls gelesen. Das Icon lässt sich im Reiter
+  „Listing“ ersetzen (quadratisches PNG oder JPEG, 512 bis 2048 Pixel, bis 10 MB) und wartet dann
+  auf die Prüfung.
+- **Das Portal ordnet Plugin und Konnektor zu.** Der Schritt „Content“ führt die entfernten Server
+  auf, mit denen sich ein Plugin verbindet, und gleicht sie mit dem Verzeichnis ab; ein Server
+  erscheint als „Unregistered“, solange sein Konnektor nicht live ist. Kein Schritt verknüpft die
+  beiden.
+- **Die Datenangaben des Plugin-Formulars** sind vier Fragen: personenbezogene Daten (Namen,
+  E-Mail-Adressen, Anschriften), Daten an einen anderen Dienst als die erklärten Konnektoren, wie
+  lange von Claude erhaltene Daten aufbewahrt werden, und ob das Plugin für Nutzer unter 18
+  gedacht ist. SkillPilot hat „No“, „No“, „Longer“ und „No“ geantwortet: Es hält einen Lernstand
+  unter einer zufälligen Kennung und keine Namen, E-Mail-Adressen oder Anschriften.
+- **Das Plugin-Formular verlangt vier Erklärungen:** die Zustimmung zu den Software Directory
+  Terms und der Directory Policy, dass die Datenschutzerklärung die Daten des Plugins zutreffend
+  beschreibt, dass das Plugin keine Zugangsdaten abzieht und keinen Code außerhalb seiner
+  erklärten MCP-Server ausführt, und dass Anthropic die genannte Adresse anschreiben darf.
+- **Listing-Icon.** Beide Einträge zeigen den umrissenen bernsteinfarbenen Papierflieger. Herkunft
+  und Lizenzen stehen in `ai/claude/connector-v1/assets/LISTING-ICON.md`. Prüfen Sie ein Bild
+  eines Eintrags gegen das, was tatsächlich verwendet wird, nicht nur gegen das Dossier.
+
 ## 10. Plugin-Pilot, persönlicher Marketplace und kuratierte Veröffentlichung
 
 Das Paket unter `ai/claude/plugin/skillpilot-coach-v1/` bündelt den wiederverwendbaren SkillPilot-Coaching-Skill

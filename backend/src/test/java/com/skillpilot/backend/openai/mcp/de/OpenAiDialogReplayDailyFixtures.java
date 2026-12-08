@@ -24,12 +24,12 @@ final class OpenAiDialogReplayDailyFixtures {
     private OpenAiDialogReplayDailyFixtures() {}
 
     static OpenAiDialogReplayFixture create(String caseId) {
-        if (!Set.of("P1", "N1", "D1", "D2", "D3", "D4", "D5", "D6").contains(caseId)) {
+        if (!Set.of("N1", "N2", "N3", "R1", "R2", "D1", "D2", "D3", "D4", "D5", "D6").contains(caseId)) {
             throw new IllegalArgumentException("Unsupported daily fixture");
         }
         var fixture = new OpenAiDialogReplayFixture(caseId);
         fixture.state = state("Mathematik", !Set.of("D2", "D4").contains(caseId));
-        if (Set.of("P1", "N1").contains(caseId)) {
+        if (Set.of("N1", "N2", "N3", "R1", "R2").contains(caseId)) {
             fixture.sessionValid = false;
             fixture.preparedMessage = "";
             fixture.state = null;

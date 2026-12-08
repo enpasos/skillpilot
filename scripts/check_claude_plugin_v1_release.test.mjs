@@ -22,26 +22,41 @@ const pluginPath = "ai/claude/plugin/skillpilot-coach-v1";
 const releasePath = `${pluginPath}/release`;
 const connectorBaselinePath = "ai/claude/connector-v1/release/contract-baseline.json";
 
-test("checked-in public plugin lane is structurally valid but fail-closed PRE_SUBMISSION", () => {
+test("checked-in public plugin lane is SUBMITTED with the Product Owner's approved submission record", () => {
   const result = verifyClaudePluginV1Release({ repositoryRoot });
   const gates = readJson(repositoryRoot, `${releasePath}/release-gates.json`);
   const pendingGateCount = gates.gates.filter(({ status }) => status !== "pass").length;
 
   assert.deepEqual(result.errors, []);
-  assert.equal(result.lifecycleState, "PRE_SUBMISSION");
+  assert.equal(result.lifecycleState, "SUBMITTED");
   assert.equal(result.requiredGateCount, 14);
   assert.equal(result.requiredPendingCount, pendingGateCount);
   assert.equal(result.blockers.length, pendingGateCount);
   // Every gate passed on 7 December 2026 for production commit 87a634291b8e. Production moved
   // to 4ea5e2ce2b6d that evening (tool descriptions, pull request #421): the four security
   // records, the web run and the hosted contract were recorded anew for it, and he approved
-  // them on 8 December 2026: every gate passes again. The lane stays PRE_SUBMISSION until the
-  // candidate is frozen for the submission (submissionReady, baseline, release line).
+  // them on 8 December 2026. That morning he submitted the plugin bundle 1.2.2 in Anthropic's
+  // developer portal from the public Marketplace repository and approved the submission
+  // record: the candidate is frozen for the submission (submissionReady, baseline, release
+  // line), and the lane is SUBMITTED.
   assert.equal(pendingGateCount, 0);
-  assert.equal(gates.submissionReady, false);
+  assert.equal(gates.submissionReady, true);
   assert.equal(result.pluginVersion, "1.2.2");
 
+  const lifecycle = readJson(repositoryRoot, `${releasePath}/lifecycle.json`);
+  assert.equal(lifecycle.releaseLine.status, "frozen_for_submission");
+  assert.deepEqual(lifecycle.externalStateEvidence, {
+    submissionEvidenceId: "anthropic-plugin-submission-receipt",
+    publicationEvidenceId: null,
+  });
+  // He decided at the submission that passing versions are published automatically.
+  assert.ok(lifecycle.productOwnerReleaseDecisions.some((decision) =>
+    decision.approvedAt === "2026-12-08"
+      && decision.approvedBy === "product-owner"
+      && /Auto-publish passing versions/u.test(decision.scope)));
+
   const baseline = readJson(repositoryRoot, `${releasePath}/contract-baseline.json`);
+  assert.equal(baseline.state, "FROZEN_FOR_SUBMISSION");
   assert.equal(baseline.pluginVersion, "1.2.2");
   assert.ok(baseline.archive.entries.some(({ packagePath, sha256 }) =>
     packagePath === ".claude-plugin/icon.png"
@@ -54,7 +69,6 @@ test("checked-in public plugin lane is structurally valid but fail-closed PRE_SU
   assert.ok(baseline.remoteContract.tools.includes("resume_skillpilot_learning_plan"));
   assert.ok(baseline.remoteContract.tools.includes("switch_skillpilot_learning_plan_subject"));
 
-  assert.equal(gates.submissionReady, false);
   assert.equal(gates.connectorDirectoryDependency, "none");
   assert.equal(
     gates.gates.some(({ id }) => /(?:team|enterprise|directory|permanent-slug)/iu.test(id)),
@@ -67,7 +81,7 @@ test("checked-in public plugin lane is structurally valid but fail-closed PRE_SU
   });
   assert.match(
     attemptedSubmission.errors.join("\n"),
-    /Expected plugin lifecycle READY_FOR_SUBMISSION, found PRE_SUBMISSION/u,
+    /Expected plugin lifecycle READY_FOR_SUBMISSION, found SUBMITTED/u,
   );
 });
 
@@ -197,8 +211,29 @@ test("the web test was run anew with 1.2.2 on the build with the shortened tool 
       }
       continue;
     }
+    if (entry.id === "anthropic-plugin-submission-receipt") {
+      // The submission of 8 December 2026: his own action in the portal, shown in the
+      // session and approved by him. The portal issues no receipt and showed no identifier.
+      assert.equal(entry.kind, "external-lifecycle-record");
+      assert.deepEqual(entry.lifecycleStates, ["SUBMITTED"]);
+      assert.equal(entry.status, "approved");
+      assert.equal(entry.approvedBy, "product-owner");
+      assert.equal(entry.approvedAt, "2026-12-08");
+      assert.equal(entry.candidateContractSha256, baseline.candidateContractSha256);
+      assert.equal(entry.candidateRevision, baseline.baseRevision);
+      assert.match(entry.sha256 ?? "", /^[0-9a-f]{64}$/u);
+      assert.ok(entry.externalEvidenceId.length <= 500);
+      assert.match(
+        entry.externalEvidenceId,
+        /^local-report:tmp\/claude-1\.2\.2\/connector-evidence\/portal-submissions-2026-12-08\.log, section 2 /u,
+      );
+      assert.match(entry.externalEvidenceId, /enpasos\/skillpilot-claude-marketplace, path plugins\/skillpilot-coach, main @ b673334/u);
+      assert.match(entry.description, /The portal issues no receipt and showed no identifier/u);
+      continue;
+    }
     if (!approved.has(entry.id)) {
-      // The two lifecycle records are still empty.
+      // The publication record is still empty.
+      assert.equal(entry.id, "anthropic-plugin-publication-record");
       assert.equal(entry.status, "reference_required", entry.id);
       assert.equal(entry.approvedBy, null, entry.id);
       assert.equal(entry.approvedAt, null, entry.id);
@@ -935,7 +970,38 @@ function createFixture(t) {
   mkdirSync(dirname(connectorBaselineDestination), { recursive: true });
   cpSync(resolve(repositoryRoot, connectorBaselinePath), connectorBaselineDestination);
   t.after(() => rmSync(fixture, { recursive: true, force: true }));
+  returnToPreSubmission(fixture);
   return fixture;
+}
+
+// The checked-in lane is SUBMITTED since 8 December 2026. The fixtures of these tests start
+// from the state before the submission, so that every transition is still exercised: the
+// candidate is not frozen, nothing names the submission, and its record is empty.
+function returnToPreSubmission(repository) {
+  const baseline = readJson(repository, `${releasePath}/contract-baseline.json`);
+  const gates = readJson(repository, `${releasePath}/release-gates.json`);
+  const lifecycle = readJson(repository, `${releasePath}/lifecycle.json`);
+  const evidence = readJson(repository, `${releasePath}/evidence-manifest.json`);
+
+  baseline.state = "PRE_SUBMISSION_CANDIDATE";
+  gates.submissionReady = false;
+  lifecycle.state = "PRE_SUBMISSION";
+  lifecycle.releaseLine.status = "pre_submission_candidate";
+  lifecycle.externalStateEvidence.submissionEvidenceId = null;
+  lifecycle.externalStateEvidence.publicationEvidenceId = null;
+  for (const entry of evidence.entries.filter(({ kind }) => kind === "external-lifecycle-record")) {
+    entry.status = "reference_required";
+    entry.candidateRevision = null;
+    entry.externalEvidenceId = null;
+    entry.sha256 = null;
+    entry.approvedBy = null;
+    entry.approvedAt = null;
+  }
+
+  writeJson(repository, `${releasePath}/contract-baseline.json`, baseline);
+  writeJson(repository, `${releasePath}/release-gates.json`, gates);
+  writeJson(repository, `${releasePath}/lifecycle.json`, lifecycle);
+  writeJson(repository, `${releasePath}/evidence-manifest.json`, evidence);
 }
 
 function promoteAllPluginGates(repository, lifecycleState) {

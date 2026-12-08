@@ -3,7 +3,7 @@ package com.skillpilot.backend.openai.mcp.de;
 import org.junit.jupiter.api.Test;
 
 /**
- * Executable backend portions of the eight portal cases on the current 1.1 contract.
+ * Adapter-level checks for the positive portal journeys and internal recovery cases.
  * Reuses real adapter/tool/capability assertions with isolated domain fixtures.
  * This does not simulate a model, OAuth host UI, visible chat wording, or native ChatGPT widgets.
  */
@@ -16,6 +16,12 @@ class OpenAiSubmissionReviewReplayTest {
         return fixture;
     }
 
+    @Test
+    void p1OrdinaryAutoPilotStartAndContinuation() throws Exception {
+        fixture().masteryContinuesTheAutoActivatedSuccessorWithoutPublishingAnotherGoalChoice();
+    }
+
+    // Historical selectors remain bound to the internal recovery cases R1–R4.
     @Test
     void p1SessionlessStart() {
         fixture().missingLearningSessionReturnsSessionRequiredBeforeResolvingIdentity();
@@ -48,7 +54,7 @@ class OpenAiSubmissionReviewReplayTest {
     @Test
     void p4CompleteExamAssessment() {
         // The dialog case evaluates the full submission before feedback and saves
-        // mastery only after the separate learner closure turn.
+        // the passing result before feedback. The learner chooses when to continue.
         fixture().examMasteryRequiresEvaluationCapabilityAndAtLeastThePassingScore();
     }
 
