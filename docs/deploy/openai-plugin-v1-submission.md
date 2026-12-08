@@ -12,27 +12,57 @@ deutschen und englischen Formulierungen für Datenschutz und Nutzungsbedingungen
 freigegeben. Die vier Ergänzungen zur Tätigkeit sind zurückgestellt. In ChatGPT
 beginnt die Frist von 365 Tagen mit dem erfolgreichen Lesen des Lernstands
 erneut. Claude v1 und die Gemini-Beta erfassen den Sitzungsstart und lassen
-den Zeitstempel bei diesem Lesezugriff unverändert. Die vierzehn Änderungen
-zum Verzeichnis gelten erst, sobald SkillPilot Coach im öffentlichen
-Verzeichnis von OpenAI zu sehen ist (Schritt 8).
+den Zeitstempel bei diesem Lesezugriff unverändert. Er hat am selben Tag für
+eine Regel in allen Lanes entschieden: Jeder erfolgreiche Coach-Aufruf lässt
+die Frist neu beginnen. Solange Anthropic den Connector prüft, ändert sich in
+der Claude-Lane nichts. Die Angleichung des Claude-Connectors und der
+Gemini-Beta wird deshalb nach der Entscheidung von Anthropic gebaut, und die
+vier Ergänzungen gehen mit deren Deployment online, zusammen mit dem
+freigegebenen Aktualisierungssatz der Kurzfassung der Nutzungsbedingungen
+(„Diese Fassung erläutert, wann die Nutzung des Coaches die Inaktivitätsfrist
+neu beginnen lässt.“). Die Einreichung bei OpenAI wartet nicht darauf. Die
+vierzehn Änderungen zum Verzeichnis gelten erst, sobald SkillPilot Coach im
+öffentlichen Verzeichnis von OpenAI zu sehen ist (Schritt 8).
 
 Am selben Tag hat er den Zugangsweg für die prüfende Person gewählt: ein
 Prüf-Login auf skillpilot.com in der kleinen Form. Der Server prüft
 Benutzername und Passwort, die Seite bereitet für den gewählten Fall im
 Browser der prüfenden Person eine frische Beispiel-Lernperson vor, mit den
 eigenen Aufrufen der Web-App, und die prüfende Person wählt **Lernen starten**
-selbst. Das ist entschieden und noch nicht gebaut. Er hat außerdem auf der
+selbst. Der Zugang ist lokal implementiert. Die Einrichtung und Prüfung auf dem Produktionsserver stehen aus. Er hat außerdem auf der
 OpenAI-Plattform nachgesehen und berichtet, was sie zeigt: Die
 Unternehmensverifizierung der Organisation ist bestätigt, der Entwurf nennt
 als Entwickler „enpasos GmbH“, und das eine Projekt der Organisation hat
 globale Datenresidenz. Das sind seine Beobachtungen, keine aufgezeichneten
 Nachweise.
 
-Offen sind die Entscheidung zum oben genannten Unterschied bei der Tätigkeit,
-die Auswahl der Länder, die Aufbewahrungsfristen für Serverprotokolle und
-Sicherungskopien, die Altersgrenzen und die rechtlichen Bestätigungen im
-Portal. Auch Rollout, Prüf-Login, Hostabnahme, Demoaufnahme, Portalprüfung,
-Einreichung und Veröffentlichung stehen aus.
+Am 8. Dezember 2026 hat er keine Einschränkung der Länder festgelegt; das
+Paket nennt keine Länderliste. Die Produktion läuft seit dem Nachmittag
+dieses Tages auf Commit `cdad75d6851c` (gelesen aus
+`https://skillpilot.com/version.json`). Er enthält das Backend für 1.2.3 und
+noch nicht das Prüf-Login.
+
+Aufbewahrung, wie der Server sie am 8. Dezember 2026 zeigte, nach einer nur
+lesenden Ausgabe, die der Product Owner eingefügt hat; das ist seine
+Beobachtung und kein aufgezeichneter Nachweis:
+
+- Datenbank-Dumps werden täglich entfernt, sobald sie 31 Tage alt sind. Diese
+  Löschung hat er am selben Tag eingerichtet
+  ([Datenbank-Backup](deployment.de.md#datenbank-backup)).
+- Das Zugriffs- und das Fehlerprotokoll von nginx behalten zehn tägliche
+  Rotationen.
+- Das PostgreSQL-Protokoll behält sieben Wochentagsdateien und protokolliert
+  keine Anweisungen.
+- Das Protokoll des Backends im Systemjournal hat keine zeitliche Grenze. Sein
+  ältester Eintrag stammt vom 16. Oktober 2026.
+
+Offen sind eine zeitliche Grenze für das Systemjournal, was das
+Zugriffsprotokoll von nginx von den Anfragen einer Lernperson enthält, die
+Snapshots des Hosters, der Wortlaut zur Aufbewahrung in der
+Datenschutzerklärung, die Altersgrenzen und die rechtlichen Bestätigungen im
+Portal. Auch das Deployment des Prüf-Logins, seine Einrichtung und Prüfung,
+Hostabnahme, Demoaufnahme, Portalprüfung, Einreichung und Veröffentlichung
+stehen aus.
 
 Der dauerhafte Name ist **SkillPilot Coach**; der exakte MCP-Endpunkt ist
 `https://mcp-openai.skillpilot.com/mcp`. Identität und Endpunkt bleiben über
@@ -215,13 +245,18 @@ können, und die Bestätigung des Sitzungsvertrags. [Veröffentlichungshinweise 
    der Quelle vornehmen und erneut hochladen. Starter Prompt und weitere
    Einstellungen direkt kontrollieren. Keine historischen IDs, Geheimnisse,
    Statuswerte, Attestierungen oder Demo-URLs übernehmen.
-6. Einen sofort nutzbaren Reviewerzugang mit vorbereiteten Beispieldaten
-   bereitstellen. Den Einstieg in einem frischen Browser ohne Registrierung,
-   MFA, E-Mail- oder SMS-Bestätigung, privates Netzwerk oder weitere
-   Einrichtung prüfen. SkillPilot hat keine Passwortkonten. Der Product Owner
-   muss den Zugangsweg noch festlegen. Zugangsdaten gehören ausschließlich in
-   die geschützten Portalfelder. Die prüfende Person startet die Lernsitzung
-   selbst auf skillpilot.com.
+6. Den Prüfzugang einrichten und in einem frischen Browser prüfen. Unter
+   **Review details** die folgenden vier Felder ausfüllen. Die beiden
+   Zugangsdaten trägt der Product Owner persönlich in die geschützten
+   Portalfelder ein. Der englische Text ist zum Einfügen bestimmt.
+   [Betriebsanleitung](review-login.md)
+
+   | Feld | Portaleintrag |
+   |---|---|
+   | Login URL | `https://skillpilot.com/review` |
+   | Username | `<Vom Product Owner eingerichteter Benutzername, nur im geschützten OpenAI-Feld Username>` |
+   | Password | `<Prüfpasswort des Product Owners, nur im geschützten OpenAI-Feld Password>` |
+   | Sign-in steps | Open https://skillpilot.com/review and sign in with the username and password from these review details. Choose the positive case you are testing, select Prepare this sample, and check its starting state. Accept the terms if prompted. Choose Start learning yourself, then confirm ChatGPT eligibility if prompted. Copy the complete prepared message. Open a new ChatGPT chat, choose SkillPilot Coach, paste the message and send it. A learning session ends after 24 hours at the latest. To repeat a case with fresh data, choose Start this case again. The three negative cases start in a fresh chat and need no sample. |
 
 7. Sämtliche Fälle ausführen, Hostoberfläche und aktuelle Demo abnehmen,
    rechtliche Angaben freigeben und alle gespeicherten Angaben kontrollieren.
@@ -413,8 +448,9 @@ Lokale Dateien und Provider-Chats liegen außerhalb dieser Löschung.
 Bestehende Sicherungen gehören nicht zum aktiven Lernstand; Löschfunktion und
 365-Tage-Ablauf löschen sie nicht unmittelbar einzeln. Der Product Owner hat die bestätigte
 Unternehmensverifizierung und die globale Datenresidenz des Projekts am
-8. Dezember 2026 beobachtet. Er muss noch die Länder wählen und die
-Aufbewahrungsfristen für Protokolle und Backups klären.
+8. Dezember 2026 beobachtet. Er hat am selben Tag keine Einschränkung der Länder
+festgelegt. Die Aufbewahrungsfristen für Protokolle und Backups sind wie oben
+beschrieben beobachtet und stehen noch nicht in der Datenschutzerklärung.
 Rechtliche Länder-,
 Alters-/Guardian-, Datenschutz-, Terms-, Provider-, Retention- und
 Revocation-Freigaben sowie die Portalattestierungen sind vor Einreichung

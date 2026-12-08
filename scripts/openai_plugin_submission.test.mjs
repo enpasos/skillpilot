@@ -6,9 +6,25 @@ import { createHash } from 'node:crypto'
 import { fileURLToPath } from 'node:url'
 import { test } from 'node:test'
 import { assertNoSecrets, auditExport, buildSubmissionZip, digest, generateSubmission, generateSubmissionPackageManifest, main, validateExecutionMappings, validateSubmissionSnapshotSources, validateSuite, validateTrace as validateBoundTrace } from './openai_plugin_submission.mjs'
+import { validateReviewRecipes } from './lib/openai_review_recipes.mjs'
 import { OPENAI_PLUGIN_INSTALL_FILES } from './lib/openai_plugin_install_files.mjs'
 
+const temporaryRoot = process.env.TMPDIR || fileURLToPath(new URL('../tmp/', import.meta.url))
 const suite = JSON.parse(readFileSync(new URL('../ai/openai plugin/skillpilot-coach/submission/review-cases.json', import.meta.url)))
+const recipes = JSON.parse(readFileSync(new URL('../ai/openai plugin/skillpilot-coach/submission/review-recipes.json', import.meta.url)))
+
+test('the five executable review recipes stay bound to the approved fixture wording', () => {
+  validateReviewRecipes(recipes, suite)
+  const altered = structuredClone(recipes)
+  altered.P1.preferences.autoPilot = false
+  assert.throws(() => validateReviewRecipes(altered, suite), /P1 preparation/u)
+  const reworded = structuredClone(suite)
+  reworded.fixtures.focus.expectedStart = 'There is a saved result.'
+  assert.throws(() => validateReviewRecipes(recipes, reworded), /P5 preparation/u)
+  altered.P1.skillpilotId = 'existing learner'
+  assert.throws(() => validateReviewRecipes(altered, suite), /P1/u)
+})
+
 const manifest = {
   name: 'skillpilot-coach', version: suite.candidateVersion,
   interface: { displayName: 'Fixture coach', shortDescription: 'Fixture description', longDescription: 'Fixture longer description.', developerName: 'Fixture developer', category: 'Education & Research', websiteURL: 'https://fixture.example', privacyPolicyURL: 'https://fixture.example/privacy', termsOfServiceURL: 'https://fixture.example/terms', brandColor: '#123456', defaultPrompt: ['Fixture start?'] },
@@ -153,7 +169,6 @@ test('prepared trace has no fabricated observations or approvals and cannot pass
 })
 
 test('prepare and check bind all six prepared files and detect modified operator materials', t => {
-  const temporaryRoot = fileURLToPath(new URL('../tmp/', import.meta.url))
   mkdirSync(temporaryRoot, { recursive: true })
   const output = mkdtempSync(join(temporaryRoot, 'openai-submission-test-'))
   t.after(() => rmSync(output, { recursive: true, force: true }))
@@ -205,7 +220,6 @@ test('submission manifest imports reviewed cases and current release notes using
 })
 
 function packageFixture(t) {
-  const temporaryRoot = fileURLToPath(new URL('../tmp/', import.meta.url))
   mkdirSync(temporaryRoot, { recursive: true })
   const repositoryRoot = mkdtempSync(join(temporaryRoot, 'openai-zip-test-'))
   t.after(() => rmSync(repositoryRoot, { recursive: true, force: true }))
@@ -318,7 +332,6 @@ test('submission rejects missing and substituted OAuth endpoints and a different
 })
 
 test('package and audit-zip produce and verify exact ZIP bytes and reject corruption', t => {
-  const temporaryRoot = fileURLToPath(new URL('../tmp/', import.meta.url))
   mkdirSync(temporaryRoot, { recursive: true })
   const output = mkdtempSync(join(temporaryRoot, 'openai-zip-cli-test-'))
   t.after(() => rmSync(output, { recursive: true, force: true }))
@@ -333,7 +346,6 @@ test('package and audit-zip produce and verify exact ZIP bytes and reject corrup
 })
 
 test('alternate contract input must match its adjacent candidate snapshot bytes and identity', t => {
-  const temporaryRoot = fileURLToPath(new URL('../tmp/', import.meta.url))
   mkdirSync(temporaryRoot, { recursive: true })
   const output = mkdtempSync(join(temporaryRoot, 'openai-contract-binding-test-'))
   t.after(() => rmSync(output, { recursive: true, force: true }))

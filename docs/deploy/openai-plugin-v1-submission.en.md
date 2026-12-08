@@ -11,23 +11,47 @@ picker texts, the eight portal cases (P1–P5 and N1–N3), and the German and
 English privacy and terms wording. The four activity insertions are on hold:
 a successful context read restarts the 365-day period in ChatGPT, while Claude
 v1 and the Gemini beta record the session start and leave the timestamp
-unchanged on that read. The fourteen directory replacements are reserved for
+unchanged on that read. He decided the same day for one rule in every lane:
+every successful coach call restarts the period. Nothing in the Claude lane
+changes while Anthropic reviews the connector. The alignment of the Claude
+connector and the Gemini beta is therefore built after Anthropic's decision,
+and the four insertions go online with its deployment, together with the
+approved update sentence of the terms summary ("This version explains when
+using the coach restarts the inactivity period."). The ChatGPT submission does
+not wait for it. The fourteen directory replacements are reserved for
 observed publication in OpenAI’s public directory (step 8).
 
 The same day he chose the reviewer access route: a review login on
 skillpilot.com in its small form. The server checks a username and a
 password, the page prepares a fresh sample learner for the chosen case in the
 reviewer's browser with the web app's own first-party calls, and the reviewer
-chooses **Start learning** personally. It is decided and not yet built. He
+chooses **Start learning** personally. It is implemented locally. Production configuration and verification are pending. He
 also looked at the OpenAI Platform and reported what it shows: the business
 verification of the organization is approved, the draft names the developer
 "enpasos GmbH", and the organization's one project has global data residency.
 These are his observations, not recorded traces.
 
-Still open are the decision on the activity difference above, the supported
-countries, the server-log and backup retention periods, age boundaries and the
-portal legal attestations. Deployment, the review login, host acceptance, the
-demo recording, portal checks, submission and publication also remain open.
+He set no country restriction on 8 December 2026; the package names no
+country list. Production runs commit `cdad75d6851c` since that afternoon (read
+from `https://skillpilot.com/version.json`). It holds the 1.2.3 backend and
+not yet the review login.
+
+Retention as the server showed it on 8 December 2026, from read-only output
+the Product Owner pasted, which is his observation and no recorded trace:
+
+- Database dumps are removed every day once they are 31 days old. He installed
+  that removal the same day ([Database backup](deployment.md#database-backup)).
+- The nginx access and error logs keep ten daily rotations.
+- The PostgreSQL log keeps seven weekday files and logs no statements.
+- The backend's log in the system journal has no time limit. Its oldest entry
+  dates from 16 October 2026.
+
+Still open are a time limit for the system journal, what the nginx access log
+holds of a learner's requests, the hoster's snapshots, the retention wording
+of the privacy notice, age boundaries and the portal legal attestations. The
+deployment of the review login, its configuration and verification, host
+acceptance, the demo recording, portal checks, submission and publication also
+remain open.
 
 The permanent display name is **SkillPilot Coach**; the exact MCP endpoint is
 `https://mcp-openai.skillpilot.com/mcp`. Both identity and endpoint remain
@@ -213,12 +237,17 @@ learning state, and the session receipt. [1.2.3 release notes](https://github.co
    re-upload. Verify the starter prompt and remaining settings directly in the
    portal. Never carry over historical IDs, secrets, status flags,
    attestations, or demo URLs.
-6. Provide immediately usable reviewer access to prepared sample data and
-   rehearse the start from a clean browser without registration, MFA, emailed or
-   texted codes, private network access or extra setup. SkillPilot has no
-   password accounts. The Product Owner still needs to choose the access route.
-   Put any reviewer credentials only in the portal's secure fields.
-   The reviewer starts the learning session on skillpilot.com.
+6. Configure the review entrance and verify it from a clean browser. Enter the
+   following four fields under **Review details**. The Product Owner supplies
+   the two real values directly in OpenAI’s secure fields.
+   [Operator commands](review-login.md)
+
+   | Field | Portal entry |
+   |---|---|
+   | Login URL | `https://skillpilot.com/review` |
+   | Username | `<Product Owner’s configured review username, entered only in OpenAI’s secure Username field>` |
+   | Password | `<Product Owner’s review password, entered only in OpenAI’s secure Password field>` |
+   | Sign-in steps | Open https://skillpilot.com/review and sign in with the username and password from these review details. Choose the positive case you are testing, select Prepare this sample, and check its starting state. Accept the terms if prompted. Choose Start learning yourself, then confirm ChatGPT eligibility if prompted. Copy the complete prepared message. Open a new ChatGPT chat, choose SkillPilot Coach, paste the message and send it. A learning session ends after 24 hours at the latest. To repeat a case with fresh data, choose Start this case again. The three negative cases start in a fresh chat and need no sample. |
 
 7. Run every test case, sign off on the host UI and current demo, approve legal
    disclosures, and double-check all saved portal fields. If a fresh portal
@@ -405,8 +434,9 @@ Local files and third-party provider chats lie outside this deletion scope.
 Existing backups are not part of active learner state; neither manual deletion
 nor the 365-day expiration purges individual records from backups immediately.
 The Product Owner observed the approved business verification and the
-project's global residency on 8 December 2026. He still needs to choose the
-countries and establish the log and backup retention periods. Legal sign-offs covering country availability, age/guardian rules, privacy
+project's global residency on 8 December 2026. He set no country restriction the same day. The
+log and backup retention periods are observed as described at the top and not
+yet stated in the privacy notice. Legal sign-offs covering country availability, age/guardian rules, privacy
 policy, terms of use, provider compliance, retention, and revocation—along with
 all portal attestations—must be confirmed separately prior to submission. The
 generator confirms none of them.

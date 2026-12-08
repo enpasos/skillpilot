@@ -47,6 +47,12 @@ public class CorsConfig {
                         .allowCredentials(false)
                         .maxAge(3600);
 
+                // Browser review credentials and bearer tokens stay on the page's origin.
+                registry.addMapping("/api/ui/review/**")
+                        .allowedOrigins()
+                        .allowedMethods("GET", "POST")
+                        .allowCredentials(false);
+
                 registry.addMapping("/**")
                         .allowedOrigins(origins)
                         .allowedMethods("GET", "POST", "PUT", "DELETE", "OPTIONS", "HEAD")

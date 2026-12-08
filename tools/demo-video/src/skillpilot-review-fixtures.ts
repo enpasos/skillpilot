@@ -2,16 +2,11 @@ import { access, readFile, rename, rm } from "node:fs/promises";
 
 import { assertPrivateInputFile, ensurePrivateFile, writePrivateFile } from "./private-fs.js";
 
-const LINEAR_ALGEBRA_CURRICULUM_ID = "3bdc6a37-9468-50ab-aee4-0a6180db477b";
 const ROOT_CURRICULUM_ID = "a0e13c56-c25f-4742-9272-3a1a603ee52e";
 const MATHEMATICS_CURRICULUM_ID = "68a8ac50-f5f5-4e24-8aa9-5e408ca01ced";
 const PHYSICS_CURRICULUM_ID = "7f6fc60c-9fcc-4cc2-b07e-f897a1d0338a";
 const ORIENTATION_GOAL_ID = "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2";
 const PHYSICS_ORIENTATION_GOAL_ID = "5c44b9ba-9b05-4774-95d5-073230d3fc4f";
-const MOMENTUM_FOCUS_ID = "composition:de-he-gym-sekii-physics-lk:structure:physics-e2-momentum";
-const NARROW_FUNCTIONS_FOCUS_ID = "composition:de-he-gym-sekii-math-lk:structure:he-upper-0-e-1";
-const ABI26_GK_SCOPE_ID = "9ad83149-3cb7-5b87-a617-3eae3715a50c";
-const ABI26_GK_GOAL_ID = "53de0639-c08b-53dc-8f70-9b519b7ecbbd";
 
 export const SKILLPILOT_REVIEW_ENVIRONMENT = Object.freeze({
   p1SkillpilotId: "SKILLPILOT_REVIEW_P1_SKILLPILOT_ID",
@@ -23,6 +18,39 @@ export const SKILLPILOT_REVIEW_ENVIRONMENT = Object.freeze({
 });
 
 type CourseLevel = "GK" | "LK";
+
+interface ReviewPersonalization {
+  jurisdiction: string;
+  durationModel: string;
+  stage: string;
+  subjectId: string;
+  course: CourseLevel;
+}
+
+interface ReviewRecipe {
+  curriculumId: string;
+  personalization: ReviewPersonalization | null;
+  preferences: {
+    autoPilot: boolean;
+    learningStrategy: "SEQUENTIAL";
+    followLearningPlans: boolean;
+    showGoalVisualizationsInChat: boolean;
+  };
+  scopeGoalIds: string[];
+  activeGoalId: string | null;
+}
+
+const reviewCaseKeys = {
+  P1: "p1SkillpilotId", P2: "p2SkillpilotId", P3: "p3SkillpilotId",
+  P4: "p4SkillpilotId", P5: "p5SkillpilotId",
+} as const;
+
+async function readPortalRecipes(): Promise<Record<keyof typeof reviewCaseKeys, ReviewRecipe>> {
+  // Both the TypeScript entry point and the compiled dist/src CLI run from this checkout.
+  const repo = new URL(import.meta.url.includes("/demo-video/dist/src/") ? "../../../../" : "../../../", import.meta.url);
+  const source = new URL("ai/openai plugin/skillpilot-coach/submission/review-recipes.json", repo);
+  return JSON.parse(await readFile(source, "utf8"));
+}
 
 interface PersonalizationOption {
   optionId?: unknown;
@@ -99,24 +127,25 @@ const normalizeBaseUrl = (raw: string): URL => {
 
 const findOption = (
   plan: PersonalizationPlan,
-  courseLevel: CourseLevel,
+  curriculumId: string,
+  selection: Omit<ReviewPersonalization, "subjectId">,
   subjectIds: readonly string[],
 ): PersonalizationOption | undefined => {
   const options = asOptions(plan.options);
   return options.find((option) => (
     option.kind === "VALUE"
-    && option.landscapeId === ROOT_CURRICULUM_ID
-    && option.filterId === "DE-HE"
+    && option.landscapeId === curriculumId
+    && option.filterId === selection.jurisdiction
   ))
     ?? options.find((option) => (
       option.kind === "SCOPE_VALUE"
       && option.scopeKey === "durationModel"
-      && option.scopeValue === "G9"
+      && option.scopeValue === selection.durationModel
     ))
     ?? options.find((option) => (
       option.kind === "SCOPE_VALUE"
       && option.scopeKey === "stage"
-      && option.scopeValue === "SekII"
+      && option.scopeValue === selection.stage
     ))
     ?? options.find((option) => (
       option.kind === "VALUE"
@@ -127,7 +156,7 @@ const findOption = (
     ?? options.find((option) => (
       option.kind === "VALUE"
       && subjectIds.includes(String(option.landscapeId))
-      && option.filterId === courseLevel
+      && option.filterId === selection.course
     ));
 };
 
@@ -221,8 +250,8 @@ class SkillPilotReviewApi {
       "Set disposable review preferences", preferences);
   }
 
-  async configureHessianLearner(
-    id: string, courseLevel: CourseLevel, subjectIds: readonly string[] = [MATHEMATICS_CURRICULUM_ID],
+  async configureSubjects(
+    id: string, curriculumId: string, selection: Omit<ReviewPersonalization, "subjectId">, subjectIds: readonly string[],
   ): Promise<void> {
     let plan = await this.#request<PersonalizationPlan>(
       "GET",
@@ -235,7 +264,7 @@ class SkillPilotReviewApi {
       if (plan.stage === "INVALID") {
         throw new Error("Review personalization plan is invalid");
       }
-      const option = findOption(plan, courseLevel, subjectIds);
+      const option = findOption(plan, curriculumId, selection, subjectIds);
       const optionId = asString(option?.optionId);
       if (!optionId) {
         throw new Error("Expected current review personalization option is unavailable");
@@ -248,7 +277,7 @@ class SkillPilotReviewApi {
       );
       if (option?.kind === "VALUE" && subjectIds.includes(String(option.landscapeId))) {
         if (option.filterId === null) selectedSubjects.add(String(option.landscapeId));
-        if (option.filterId === courseLevel) selectedProfiles.add(String(option.landscapeId));
+        if (option.filterId === selection.course) selectedProfiles.add(String(option.landscapeId));
       }
     }
     if (plan.stage !== "COMPLETE") {
@@ -552,35 +581,23 @@ export async function prepareSkillPilotReviewFixtures(
     // A previous terminated run leaves a private capability ledger. Recover it
     // before creating any new disposable learner.
     if (learners.length > 0) await cleanup();
-    const p1 = await create(LINEAR_ALGEBRA_CURRICULUM_ID);
-    await api.setPreferences(p1, { autoPilot: true, followLearningPlans: false });
-    environment[SKILLPILOT_REVIEW_ENVIRONMENT.p1SkillpilotId] = p1;
-
-    const p2 = await create();
-    await api.configureHessianLearner(p2, "LK");
-    await api.setActiveGoal(p2, ORIENTATION_GOAL_ID);
-    environment[SKILLPILOT_REVIEW_ENVIRONMENT.p2SkillpilotId] = p2;
-
-    const p3 = await create();
-    await api.setPreferences(p3, { autoPilot: false, followLearningPlans: false, showGoalVisualizationsInChat: false });
-    await api.configureHessianLearner(p3, "LK", [PHYSICS_CURRICULUM_ID]);
-    await api.setScope(p3, [MOMENTUM_FOCUS_ID]);
-    environment[SKILLPILOT_REVIEW_ENVIRONMENT.p3SkillpilotId] = p3;
-
-    const p4 = await create();
-    await api.configureHessianLearner(p4, "GK");
-    await api.setScope(p4, [ABI26_GK_SCOPE_ID]);
-    await api.setActiveGoal(p4, ABI26_GK_GOAL_ID);
-    environment[SKILLPILOT_REVIEW_ENVIRONMENT.p4SkillpilotId] = p4;
-
-    const p5 = await create();
-    await api.setPreferences(p5, { autoPilot: false, followLearningPlans: false });
-    await api.configureHessianLearner(p5, "LK");
-    await api.setScope(p5, [NARROW_FUNCTIONS_FOCUS_ID]);
-    environment[SKILLPILOT_REVIEW_ENVIRONMENT.p5SkillpilotId] = p5;
+    const recipes = await readPortalRecipes();
+    for (const caseId of Object.keys(reviewCaseKeys) as (keyof typeof reviewCaseKeys)[]) {
+      const recipe = recipes[caseId];
+      const id = await create(recipe.curriculumId);
+      await api.setPreferences(id, recipe.preferences);
+      if (recipe.personalization) {
+        await api.configureSubjects(id, recipe.curriculumId, recipe.personalization, [recipe.personalization.subjectId]);
+      }
+      if (recipe.scopeGoalIds.length) await api.setScope(id, recipe.scopeGoalIds);
+      if (recipe.activeGoalId) await api.setActiveGoal(id, recipe.activeGoalId);
+      environment[SKILLPILOT_REVIEW_ENVIRONMENT[reviewCaseKeys[caseId]]] = id;
+    }
 
     const d1 = await create();
-    await api.configureHessianLearner(d1, "LK", [MATHEMATICS_CURRICULUM_ID, PHYSICS_CURRICULUM_ID]);
+    await api.configureSubjects(d1, ROOT_CURRICULUM_ID, {
+      jurisdiction: "DE-HE", durationModel: "G9", stage: "SekII", course: "LK",
+    }, [MATHEMATICS_CURRICULUM_ID, PHYSICS_CURRICULUM_ID]);
     await api.activateDailyPlans(d1);
     environment[SKILLPILOT_REVIEW_ENVIRONMENT.d1SkillpilotId] = d1;
 

@@ -6,7 +6,7 @@ Automatisch aus den aktuellen Einreichungsquellen erzeugt. Nicht hier bearbeiten
 
 Kandidat: `1.2.3` · MCP-Endpunkt: `https://mcp-openai.skillpilot.com/mcp`
 
-Testsuite-SHA-256: `ac38e0fc97f7f07dacd59e58524873214af7490eb20eff169263fb060174f4f9`
+Testsuite-SHA-256: `0deacfb94ea7b5f871100f081d3eadffe8aa8f59e2646dedfdbd43192716e7a1`
 
 Vertrags-SHA-256: `9a657f006d14f62fb81ba29451a80d0168eefd5f6776d4925029a7347f8eb715`
 
@@ -16,7 +16,7 @@ Paket-Snapshot-SHA-256: `7e3949068fa68910ccf58306096974767681f9efe5dbac47fd8b3c2
 
 1. Lokale Tests/CI und `node scripts/openai_plugin_release.mjs verify` prüfen. Nur der reproduzierbare Snapshot bindet auch Skill- und UI-Bytes; nach Änderungen neu vorbereiten und betroffene Abnahmen wiederholen. Nach separater Rollout-Freigabe den tatsächlich laufenden Kandidaten und seine Sicherheitseinstellungen prüfen; ein lokaler Draft ersetzt keinen Rollout.
 2. Die Entwicklungsverbindung in ChatGPT aktualisieren und die aktuellen Skill-Anweisungen installieren/importieren. Genau das vollständige Paket prüfen, nicht nur einzelne MCP-Werkzeuge.
-3. Für Fälle mit Lernstand den vorbereiteten Testzugang und die angegebenen Beispieldaten verwenden. Die prüfende Person startet die Lernsitzung selbst auf skillpilot.com. Der Zugangsweg ist offen und muss ohne weitere Einrichtung erprobt werden.
+3. Der Review-Login für P1 bis P5 ist implementiert. Vor der Einreichung richtet der Product Owner den Zugang auf dem Server ein und prüft die Anmeldung von außen. Die prüfende Person meldet sich auf https://skillpilot.com/review an, bereitet ein neues Beispiel für den gewählten Fall vor und wählt selbst „Start learning“. Sie kopiert die vollständige Startnachricht und sendet sie in einem neuen Chat mit SkillPilot Coach. Für N1 bis N3 braucht sie kein Beispiel.
 4. Zuerst P1, P2, D1, D3, D5 und D6 als kurzen Einstieg prüfen; anschließend alle Fälle vollständig durchführen. Jeder Fall behält seinen eigenen Ausgangszustand und seine vollständige Turn-Reihenfolge.
 5. Nur bereinigte Aufzeichnungen behalten. Keine OAuth-Werte, permanenten Lernenden-IDs, echten Sessionwerte, versteckten Lösungen oder signierten URLs in öffentliche Dateien, Git oder CI-Artefakte kopieren.
 
@@ -1068,13 +1068,17 @@ Für eine aktuelle Demo aus den bestandenen Fällen den Einstieg, Bild/Unterrich
 - [ ] Build and audit the complete current-candidate submission ZIP, select Upload new or existing plugin, and upload it through With MCP. Do not reuse a development integration ID or OAuth client from a previous export.
 - [ ] Compare the imported listing, skill picker texts and eight portal cases (P1–P5, N1–N3) with the 1.2.3 texts approved by the Product Owner on 8 December 2026. Inspect the release notes and resolve any package or skill findings through a new complete ZIP.
 - [ ] Connect the one declared public MCP server, inspect the package-imported OAuth configuration, complete domain verification and authentication, and resolve MCP setup/tool-scan findings. Never weaken client-profile or learner-session checks.
-- [ ] Open: build, configure and verify the reviewer access the Product Owner chose on 8 December 2026: a review login on skillpilot.com whose page prepares a fresh sample learner for the chosen case. Reviewers must need no signup, configuration, MFA or private network. Keep access details in secure portal fields.
+- [ ] The small first-party review login is implemented. Deploy it, configure the OpenAI entrance, verify it externally and rehearse a positive case from a clean browser before entering reviewer details.
+- [ ] Login URL: https://skillpilot.com/review
+- [ ] Username: <Product Owner’s configured review username, entered only in OpenAI’s secure Username field>
+- [ ] Password: <Product Owner’s review password, entered only in OpenAI’s secure Password field>
+- [ ] Sign-in steps: Open https://skillpilot.com/review and sign in with the username and password from these review details. Choose the positive case you are testing, select Prepare this sample, and check its starting state. Accept the terms if prompted. Choose Start learning yourself, then confirm ChatGPT eligibility if prompted. Copy the complete prepared message. Open a new ChatGPT chat, choose SkillPilot Coach, paste the message and send it. A learning session ends after 24 hours at the latest. To repeat a case with fresh data, choose Start this case again. The three negative cases start in a fresh chat and need no sample.
 - [ ] Open: after deployment, run the review cases on Desktop, web and a real mobile client. For each host record its version and approval settings, whether it prompts before a write, and the result of allowing or cancelling. Verify the persisted rating from the flashcard component.
 - [ ] Open: record the deployed 1.2.3 learner journey and verify that reviewers can play the recording. Keep the candidate demo URL empty until then.
-- [ ] The Product Owner observed on 8 December 2026 that the organization's business verification is approved and that its project has global data residency. Open: choose the supported countries, decide age boundaries and complete the legal attestations in the portal.
-- [ ] Open: the operator must confirm log and backup retention periods for the Product Owner’s privacy review.
+- [ ] The Product Owner observed on 8 December 2026 that the organization's business verification is approved and that its project has global data residency. He set no country restriction the same day; the package names no country list. Open: decide age boundaries and complete the legal attestations in the portal.
+- [ ] The Product Owner read the retention of dumps and logs on the server on 8 December 2026 and installed the daily removal of database dumps. Open: a time limit for the system journal, the hoster's snapshots and the retention wording of the privacy notice.
 - [ ] Inspect ZIP-managed test cases in Review information; edit their source and upload again to change them. Where a saved portal export is available, audit it locally against the worksheet and check remaining settings directly.
-- [ ] Keep the four activity insertions approved by the Product Owner on 8 December 2026 on hold pending resolution of the Claude v1 and Gemini beta activity differences. Apply the fourteen approved directory replacements after observing public directory publication, with a new terms version and effective date.
+- [ ] Keep the four activity insertions approved by the Product Owner on 8 December 2026 on hold. He decided that day for one rule in every lane (every successful coach call restarts the period); it is built for the Claude connector and the Gemini beta after Anthropic's decision on the connector, and the insertions go online with that deployment. The submission does not wait for it. Apply the fourteen approved directory replacements after observing public directory publication, with a new terms version and effective date.
 - [ ] Submission requires explicit authorization. OpenAI review and publication remain separate external steps.
 
 Den frisch gespeicherten Portalexport ausschließlich lokal mit `node scripts/openai_plugin_submission.mjs audit-export --export tmp/<lauf>/portal-export.json` vergleichen. Das Roh-JSON kann Geheimnisse enthalten: weder committen noch als CI-Artefakt hochladen. Starter Prompt und nicht exportierte Portalangaben zusätzlich direkt kontrollieren.

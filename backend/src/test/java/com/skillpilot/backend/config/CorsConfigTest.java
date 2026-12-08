@@ -30,6 +30,7 @@ class CorsConfigTest {
                 .containsExactly(
                         "/api/public/openai/review/**",
                         "/assets/goal-visualizations/**",
+                        "/api/ui/review/**",
                         "/**");
 
         CorsConfiguration visualization = mappings.get("/assets/goal-visualizations/**");
@@ -158,6 +159,19 @@ class CorsConfigTest {
         assertThat(application).isNotNull();
         assertThat(processor.processRequest(application, apiRequest, apiResponse)).isFalse();
         assertThat(apiResponse.getStatus()).isEqualTo(HttpServletResponse.SC_FORBIDDEN);
+    }
+
+    @Test
+    void reviewAccessAllowsOnlyThePageOriginEvenWhenAnOriginCanReadTheOrdinaryUi() throws Exception {
+        UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+        source.setCorsConfigurations(mappings());
+        var foreignRequest = preflight("/api/ui/review/sign-in", "http://localhost:5173", "POST", "Content-Type");
+        var policy = source.getCorsConfiguration(foreignRequest);
+        assertThat(policy.getAllowCredentials()).isFalse();
+        var processor = new DefaultCorsProcessor();
+        assertThat(processor.processRequest(policy, foreignRequest, new MockHttpServletResponse())).isFalse();
+        var sameOrigin = request("POST", "/api/ui/review/sign-in", "http://localhost");
+        assertThat(processor.processRequest(policy, sameOrigin, new MockHttpServletResponse())).isTrue();
     }
 
     private static Map<String, CorsConfiguration> mappings() {
