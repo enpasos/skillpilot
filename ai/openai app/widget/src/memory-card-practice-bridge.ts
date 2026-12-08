@@ -1,4 +1,4 @@
-import { App, PostMessageTransport } from "@modelcontextprotocol/ext-apps";
+import { App, PostMessageTransport, type McpUiDisplayMode, type McpUiHostContext } from "@modelcontextprotocol/ext-apps";
 
 export type MemoryCardPracticeToolResult = {
   structuredContent?: unknown;
@@ -13,11 +13,12 @@ export class MemoryCardPracticeBridge {
 
   constructor(
     onToolResult: (result: MemoryCardPracticeToolResult) => void,
+    onHostContext: (context: McpUiHostContext) => void,
     target: Window = window.parent
   ) {
     this.app = new App(
       { name: "skillpilot-memory-card-practice", version: "1.0.0" },
-      {},
+      { availableDisplayModes: ["inline", "fullscreen", "pip"] },
       { autoResize: true, strict: true }
     );
     // Register before connect so a fast host cannot deliver the initial result
@@ -25,7 +26,15 @@ export class MemoryCardPracticeBridge {
     this.app.ontoolresult = (result) => {
       onToolResult(result as MemoryCardPracticeToolResult);
     };
-    this.ready = this.app.connect(new PostMessageTransport(target, target));
+    this.app.addEventListener("hostcontextchanged", onHostContext);
+    this.ready = this.app.connect(new PostMessageTransport(target, target)).then(() => {
+      onHostContext(this.app.getHostContext() ?? {});
+    });
+  }
+
+  async requestDisplayMode(mode: McpUiDisplayMode): Promise<McpUiDisplayMode> {
+    await this.ready;
+    return (await this.app.requestDisplayMode({ mode })).mode;
   }
 
   async callTool(

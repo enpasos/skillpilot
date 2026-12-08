@@ -5301,6 +5301,25 @@ Interpretation:
   with an open microphone, where every coach reply or repeated start call can
   take the card out of the learner's view. Keeping the card visible is a matter
   of the component and its host, not of this rule.
+* The component keeps a running practice usable while the conversation goes on
+  (8 December 2026). The Codex client hides the component whenever its place in
+  the thread disappears, which voice causes each time the coach speaks; the
+  instance and its state survive, and after five minutes out of view it is
+  built anew from the original result (finding from the client's own code, see
+  `ai/openai app/README.md`; not yet observed in the desktop client). Therefore:
+  one control "Im Blick behalten" / "Keep in view" asks the host, on the
+  learner's click only, for a display mode beside the conversation (`pip` where
+  offered, else `fullscreen`, in the Codex client a tab in the side panel) and
+  offers the way back; a rebuilt component restores card, side, ratings and
+  progress from the host's widget state in every order of delivery and writes
+  no state before the learner acts; and when the server refuses a rating
+  because the card is no longer due (private result marker
+  `_meta.skillpilotMemoryCardError = "CARD_NOT_DUE"`, ChatGPT lane only) or the
+  state version is stale, the component records nothing, says so and reads the
+  due cards once. The host is never recognised by its name. A changed component
+  is a new content-addressed resource: the start tool's resource URI and the
+  advertised contract fingerprint change with it, and its predecessor stays
+  served byte for byte.
 * Normal in-chat card practice and strict Verified Recall are separate modes.
   Only Verified Recall can supply the hard, no-help evidence used by the
   memory-goal mastery rule. Completing today's due cards must not be described

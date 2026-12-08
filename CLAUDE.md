@@ -1155,6 +1155,19 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   retention wording of the privacy notice, host acceptance with the demo
   recording, the portal attestations. See "ChatGPT Coach 1.2.3" in
   `AGENTS.md`.
+- **ChatGPT flashcard practice stays usable while the conversation goes on
+  (8 December 2026)**: the start result hands the practice over (the coach
+  replies with at most one short sentence and waits; thinking aloud or silence
+  asks for nothing). The Codex client hides the component whenever its place
+  in the thread disappears, which voice causes each time the coach speaks
+  (read from the client's code, not yet observed in the desktop client). The
+  component therefore offers "Im Blick behalten" / "Keep in view" (a display
+  mode beside the conversation, only on the learner's click), restores card,
+  side and ratings after a rebuild without writing state first, and after a
+  refused rating reads the due cards once. Only a successful receipt records a
+  rating. A changed component is a new content-addressed resource and changes
+  the advertised contract fingerprint. Open: the run in the real desktop client
+  with voice. See §7.2 of `AGENTS.md` and `ai/openai app/README.md`.
 - **A tool description describes the tool (7 December 2026)**: what it does,
   when it is used, what it takes and returns; never how the coach behaves, no
   outside source of instructions, printable ASCII only. Rules for the coach
