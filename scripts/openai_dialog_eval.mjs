@@ -214,6 +214,9 @@ export async function runDialogCase({ testCase, bridge, client, instructions, co
       }
       const text = turn.kind === 'prepared-start' ? setup.preparedMessage : turn.text
       assert.ok(typeof text === 'string' && text.trim(), 'Prepared fixture message is missing')
+      if (turn.kind === 'prepared-start' && testCase.portal) {
+        assert.equal(text.split('\n', 1)[0], turn.text, 'Fixture launch must match the portal start in the session language.')
+      }
       events.push({ type: 'user', actor: 'user', turnId: turn.id, text })
       input.push({ role: 'user', content: text })
       let ended = false

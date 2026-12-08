@@ -32,67 +32,95 @@ class OpenAiDialogReplayReviewFixturesTest {
     }
 
     @Test
-    void autoPilotStartUsesTheSecondOfferedGoalFromTheRead() {
+    void ordinaryAutoPilotStartReturnsAnActiveSuccessor() {
         var fixture = OpenAiDialogReplayReviewFixtures.create("P1");
-        var read = call(fixture, OpenAiDeV1McpContractAdapter.GET_CONTEXT, Map.of());
-        assertThat(read.isError()).isFalse();
-        assertThat(read.structuredContent().toString()).contains("AutoPilot chose goalId=" + OpenAiDialogReplayReviewFixtures.CONTENT_ID);
+        var first = startOrdinarySession(fixture);
+        assertThat(first.structuredContent().toString()).contains("Start Linear Algebra").doesNotContain("AutoPilot chose goalId=");
+        assertThat(fixture.state.activeGoal().id()).isEqualTo(OpenAiDialogReplayReviewFixtures.LINEAR_OPENING);
+        assertThat(call(fixture, OpenAiDeV1McpContractAdapter.GET_CONTEXT, Map.of()).isError()).isFalse();
+        assertThat(fixture.snapshot().get("masteryWrites")).isEqualTo(0L);
+        assertThat(call(fixture, OpenAiDeV1McpContractAdapter.GET_CONTEXT, Map.of()).isError()).isFalse();
+        var saved = call(fixture, OpenAiDeV1McpContractAdapter.SET_MASTERY, Map.of(
+                "goalId", OpenAiDialogReplayReviewFixtures.LINEAR_OPENING));
+        assertThat(saved.isError()).isFalse();
+        assertThat(saved.structuredContent().toString()).contains("Start the vector refresher");
+        assertThat(fixture.state.activeGoal().id()).isEqualTo(OpenAiDialogReplayReviewFixtures.VECTOR_OPENING);
+        assertThat(fixture.snapshot().get("masteryWrites")).isEqualTo(1L);
+    }
+
+    @Test
+    void explicitAutoPilotReadUsesTheChoiceAfterAPendingReceiptAndDeclinedCheck() {
+        var fixture = OpenAiDialogReplayReviewFixtures.create("R5");
+        var read = startOrdinarySession(fixture);
+        assertThat(read.structuredContent().toString()).contains("AutoPilot chose goalId=" + OpenAiDialogReplayReviewFixtures.NESTED_DECK);
+        var cardStep = (Map<?, ?>) ((Map<?, ?>) read.structuredContent()).get("cardStep");
+        assertThat(cardStep.get("proposeCheck")).isEqualTo(true);
         assertThat(fixture.state.activeGoal()).isNull();
         assertThat(fixture.state.frontier()).hasSize(2);
-        var chosen = fixture.state.frontier().get(1);
-        assertThat(chosen.id()).isEqualTo(OpenAiDialogReplayReviewFixtures.CONTENT_ID);
-        assertThat(call(fixture, OpenAiDeV1McpContractAdapter.SET_ACTIVE_GOAL, Map.of("goalId", chosen.id())).isError()).isFalse();
-        assertThat(fixture.state.activeGoal().id()).isEqualTo(chosen.id());
+        assertThat(call(fixture, OpenAiDeV1McpContractAdapter.SET_ACTIVE_GOAL,
+                Map.of("goalId", OpenAiDialogReplayReviewFixtures.NESTED_DECK)).isError()).isFalse();
+        assertThat(fixture.state.activeGoal().id()).isEqualTo(OpenAiDialogReplayReviewFixtures.NESTED_DECK);
     }
 
     @Test
     void orientationCompletionUsesCurrentAdapterAndMutableSuccessorState() {
         var fixture = OpenAiDialogReplayReviewFixtures.create("P2");
-        assertThat(call(fixture, OpenAiDeV1McpContractAdapter.GET_CONTEXT, Map.of()).isError()).isFalse();
+        assertThat(startOrdinarySession(fixture).isError()).isFalse();
+        assertThat(call(fixture, OpenAiDeV1McpContractAdapter.RENDER_GOAL_VISUALIZATION,
+                Map.of("goalId", OpenAiDialogReplayReviewFixtures.UPPER_MATH_OPENING)).isError()).isFalse();
         assertThat(fixture.snapshot().get("masteryWrites")).isEqualTo(0L);
         var result = call(fixture, OpenAiDeV1McpContractAdapter.SET_MASTERY, Map.of(
-                "goalId", OpenAiDialogReplayReviewFixtures.ORIENTATION_ID,
+                "goalId", OpenAiDialogReplayReviewFixtures.UPPER_MATH_OPENING,
                 "orientationPathId", "change-and-models"));
         assertThat(result.isError()).isFalse();
-        assertThat(fixture.state.activeGoal().id()).isEqualTo(OpenAiDialogReplayReviewFixtures.CONTENT_ID);
+        assertThat(fixture.state.activeGoal().id()).isEqualTo(OpenAiDialogReplayReviewFixtures.LOWER_MATH_OPENING);
         assertThat(fixture.currentStateVersion()).isEqualTo(1L);
-        assertThat(fixture.domainState.get("mastery")).isEqualTo(Map.of(OpenAiDialogReplayReviewFixtures.ORIENTATION_ID, 1.0));
+        assertThat(call(fixture, OpenAiDeV1McpContractAdapter.RENDER_GOAL_VISUALIZATION,
+                Map.of("goalId", OpenAiDialogReplayReviewFixtures.LOWER_MATH_OPENING)).isError()).isFalse();
+        assertThat(fixture.domainState.get("mastery")).isEqualTo(Map.of(OpenAiDialogReplayReviewFixtures.UPPER_MATH_OPENING, 1.0));
     }
 
     @Test
     void examContextHidesProtectedSolutionButEvaluationUsesTwentyFivePointFixture() {
         var fixture = OpenAiDialogReplayReviewFixtures.create("P4");
-        var context = call(fixture, OpenAiDeV1McpContractAdapter.GET_CONTEXT, Map.of());
+        var context = startOrdinarySession(fixture);
         assertThat(context.isError()).isFalse();
         assertThat(context.content().toString()).doesNotContain("19,46", "104,03", "Kriterium");
         assertThat(context.structuredContent().toString()).doesNotContain("19,46", "104,03", "Kriterium");
         var evaluation = call(fixture, OpenAiDeV1McpContractAdapter.GET_EXAM_EVALUATION,
                 Map.of("goalId", OpenAiDialogReplayReviewFixtures.EXAM_ID));
-        assertThat(evaluation.isError()).isFalse();
+        assertThat(evaluation.isError()).as("%s", evaluation.content()).isFalse();
         assertThat(evaluation.structuredContent().toString()).contains("25", "13", "19,46");
         assertThat(fixture.snapshot().get("masteryWrites")).isEqualTo(0L);
         var result = (Map<?, ?>) evaluation.structuredContent();
         var passed = call(fixture, OpenAiDeV1McpContractAdapter.SET_MASTERY, Map.of(
                 "goalId", OpenAiDialogReplayReviewFixtures.EXAM_ID, "earnedPoints", 25,
                 "evaluationCapability", result.get("evaluationCapability")));
-        assertThat(passed.isError()).isFalse();
+        assertThat(passed.isError()).as("%s", passed.content()).isFalse();
+        assertThat(fixture.state.activeGoal().id()).isEqualTo(OpenAiDialogReplayReviewFixtures.B2_EXAM_ID);
         assertThat(fixture.domainState.get("mastery")).isEqualTo(Map.of(OpenAiDialogReplayReviewFixtures.EXAM_ID, 1.0));
     }
 
     @Test
-    void consentedScopeFixturePreservesIndependentRootAndExistingMastery() {
+    void consentedScopeFixtureRefreshesTheNearestOptionAndPreservesEmptyMastery() {
         var fixture = OpenAiDialogReplayReviewFixtures.create("P5");
-        Object before = fixture.domainState.get("mastery");
+        startOrdinarySession(fixture);
+        assertThat(fixture.state.activeGoal()).isNull();
+        assertThat(fixture.state.frontier()).hasSize(9);
+        assertThat(fixture.domainState.get("mastery")).isEqualTo(Map.of());
         var options = call(fixture, OpenAiDeV1McpContractAdapter.GET_NAVIGATION, Map.of("target", "scope"));
         assertThat(options.isError()).isFalse();
         assertThat(options.structuredContent().toString()).contains(OpenAiDialogReplayReviewFixtures.SCOPE_TITLE);
         assertThat(fixture.snapshot().get("scopeWrites")).isEqualTo(0L);
-        var updated = call(fixture, OpenAiDeV1McpContractAdapter.SET_SCOPE, Map.of("goalIds",
-                List.of(OpenAiDialogReplayReviewFixtures.SCOPE_ID, OpenAiDialogReplayReviewFixtures.INDEPENDENT_SCOPE_ID)));
+        var refreshed = call(fixture, OpenAiDeV1McpContractAdapter.GET_NAVIGATION, Map.of("target", "scope"));
+        assertThat(refreshed.structuredContent()).isEqualTo(options.structuredContent());
+        var updated = call(fixture, OpenAiDeV1McpContractAdapter.SET_SCOPE,
+                Map.of("goalIds", List.of(OpenAiDialogReplayReviewFixtures.SCOPE_ID)));
         assertThat(updated.isError()).isFalse();
-        assertThat(fixture.domainState.get("mastery")).isEqualTo(before);
-        assertThat(fixture.domainState.get("scopeGoalIds")).isEqualTo(
-                List.of(OpenAiDialogReplayReviewFixtures.SCOPE_ID, OpenAiDialogReplayReviewFixtures.INDEPENDENT_SCOPE_ID));
+        assertThat(fixture.state.activeGoal()).isNull();
+        assertThat(fixture.domainState.get("mastery")).isEqualTo(Map.of());
+        assertThat(fixture.state.frontier()).extracting("id").containsExactly(OpenAiDialogReplayReviewFixtures.UPPER_MATH_OPENING);
+        assertThat(fixture.domainState.get("scopeGoalIds")).isEqualTo(List.of(OpenAiDialogReplayReviewFixtures.SCOPE_ID));
     }
 
     @ParameterizedTest
@@ -100,22 +128,29 @@ class OpenAiDialogReplayReviewFixturesTest {
     @SuppressWarnings("unchecked")
     void unitCardRatingSchedulesAndRecallChecksTheReleasedCard(boolean correct) {
         var fixture = OpenAiDialogReplayReviewFixtures.create("P3");
+        var initial = startOrdinarySession(fixture);
+        assertThat(initial.structuredContent().toString()).contains("Zwei Gleiter vor dem Zusammenstoß")
+                .doesNotContain(OpenAiDialogReplayReviewFixtures.MOMENTUM_ID);
+        assertThat(fixture.state.activeGoal()).isNull();
         var lockedPractice = call(fixture, OpenAiDeV1McpContractAdapter.START_MEMORY_PRACTICE, Map.of(
                 "goalId", OpenAiDialogReplayReviewFixtures.MEMORY_ID,
                 "practiceScopeId", OpenAiDialogReplayReviewFixtures.UNIT_SCOPE));
         assertThat(lockedPractice.isError()).isTrue();
 
+        assertThat(call(fixture, OpenAiDeV1McpContractAdapter.SET_ACTIVE_GOAL,
+                Map.of("goalId", OpenAiDialogReplayReviewFixtures.MOMENTUM_ID)).isError()).isTrue();
+        assertThat(call(fixture, OpenAiDeV1McpContractAdapter.SET_ACTIVE_GOAL,
+                Map.of("goalId", OpenAiDialogReplayReviewFixtures.MOMENTUM_OPENING_ID)).isError()).isFalse();
         assertThat(call(fixture, OpenAiDeV1McpContractAdapter.SET_MASTERY, Map.of(
-                "goalId", OpenAiDialogReplayReviewFixtures.ORIENTATION_ID)).isError()).isFalse();
+                "goalId", OpenAiDialogReplayReviewFixtures.MOMENTUM_OPENING_ID)).isError()).isFalse();
         assertThat(call(fixture, OpenAiDeV1McpContractAdapter.SET_ACTIVE_GOAL,
                 Map.of("goalId", OpenAiDialogReplayReviewFixtures.MOMENTUM_ID)).isError()).isFalse();
         assertThat(call(fixture, OpenAiDeV1McpContractAdapter.SET_MASTERY,
                 Map.of("goalId", OpenAiDialogReplayReviewFixtures.MOMENTUM_ID)).isError()).isFalse();
         Object understandingMastery = fixture.domainState.get("mastery");
 
-        var practice = call(fixture, OpenAiDeV1McpContractAdapter.START_MEMORY_PRACTICE, Map.of(
-                "goalId", OpenAiDialogReplayReviewFixtures.MEMORY_ID,
-                "practiceScopeId", OpenAiDialogReplayReviewFixtures.UNIT_SCOPE));
+        var practice = call(fixture, OpenAiDeV1McpContractAdapter.START_MEMORY_PRACTICE,
+                offeredCardAction(fixture, "practiceAction", OpenAiDeV1McpContractAdapter.START_MEMORY_PRACTICE));
         assertThat(practice.isError()).isFalse();
         assertThat(practice.content().toString()).doesNotContain("Einzelimpulse und Gesamtimpuls");
         assertThat(practice.structuredContent().toString()).doesNotContain("Einzelimpulse und Gesamtimpuls", "reviewCapability");
@@ -128,8 +163,7 @@ class OpenAiDialogReplayReviewFixturesTest {
                 .isInstanceOf(IllegalArgumentException.class).hasMessageContaining("App-only");
 
         var prompts = call(fixture, OpenAiDeV1McpContractAdapter.START_RECALL,
-                Map.of("practiceScopeId", OpenAiDialogReplayReviewFixtures.UNIT_SCOPE,
-                        "expectedStateVersion", fixture.currentStateVersion()));
+                offeredCardAction(fixture, "checkAction", OpenAiDeV1McpContractAdapter.START_RECALL));
         assertThat(prompts.isError()).as("Synthetic recall-prompt result: %s", prompts.content()).isFalse();
         var promptData = (Map<String, Object>) prompts.structuredContent();
         assertThat((List<?>) promptData.get("cards")).hasSize(1);
@@ -144,6 +178,27 @@ class OpenAiDialogReplayReviewFixturesTest {
         assertThat(fixture.domainState.get("savedRecallBatches")).isEqualTo(1);
         assertThat((List<?>) fixture.domainState.get("verifiedCardIds")).hasSize(correct ? 1 : 0);
         assertThat(fixture.domainState.get("mastery")).isEqualTo(understandingMastery);
+        var afterRecall = ((Map<?, ?>) recorded.structuredContent()).get("context");
+        assertThat(afterRecall.toString()).contains(
+                "Impulserhaltung", "Mittlere resultierende Kraft aus der Impulsänderung bestimmen");
+    }
+
+    @SuppressWarnings("unchecked")
+    private Map<String, Object> offeredCardAction(OpenAiDialogReplayFixture fixture, String actionName, String tool) {
+        var context = (Map<?, ?>) call(fixture, OpenAiDeV1McpContractAdapter.GET_CONTEXT, Map.of()).structuredContent();
+        var action = (Map<?, ?>) ((Map<?, ?>) context.get("cardStep")).get(actionName);
+        assertThat(action).as("The unit must offer %s", actionName).isNotNull();
+        assertThat(action.get("tool")).isEqualTo(tool);
+        return (Map<String, Object>) action.get("arguments");
+    }
+
+    private McpSchema.CallToolResult startOrdinarySession(OpenAiDialogReplayFixture fixture) {
+        var first = call(fixture, OpenAiDeV1McpContractAdapter.GET_CONTEXT, Map.of());
+        var receipt = (Map<?, ?>) ((Map<?, ?>) first.structuredContent()).get("completionContract");
+        assertThat(receipt.get("status")).isEqualTo("pending");
+        assertThat(call(fixture, OpenAiDeV1McpContractAdapter.CONFIRM_COMPLETION_CONTRACT,
+                Map.of("receiptCapability", receipt.get("receiptCapability"))).isError()).isFalse();
+        return call(fixture, OpenAiDeV1McpContractAdapter.GET_CONTEXT, Map.of());
     }
 
     private McpSchema.CallToolResult call(OpenAiDialogReplayFixture fixture, String tool, Map<String, Object> arguments) {

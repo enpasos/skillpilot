@@ -29,12 +29,12 @@
       "freshLearner": true
     },
     "physicsUnitCards": {
-      "description": "German learner, Hessian G9 upper-secondary Physics LK, AutoPilot off.",
+      "description": "German session, Hessian G9 upper-secondary Physics LK. The sample focuses on “Impuls und Stöße” in E.2, with AutoPilot, plan-following and goal images in chat switched off.",
       "steps": [
         "Use the prepared sample learner for this case.",
         "Choose “Start learning” for ChatGPT on skillpilot.com and select SkillPilot Coach in the new chat. For the first turn send the full prepared message, including its private session reference. The public prompt shows only its opening sentence."
       ],
-      "expectedStart": "No saved goals or released cards. The Physics orientation is available. The momentum card becomes due after completing its understanding goal.",
+      "expectedStart": "No active goal, saved results or released cards. The focus offers its opening, “Zwei Gleiter vor dem Zusammenstoß”. Choose the momentum goal when it is offered after the opening.",
       "freshLearner": true
     },
     "exam": {
@@ -47,12 +47,12 @@
       "freshLearner": true
     },
     "focus": {
-      "description": "German learner, Hessian G9 upper-secondary Mathematics LK.",
+      "description": "German learner, Hessian G9 upper-secondary Mathematics LK, AutoPilot and plan-following off.",
       "steps": [
         "Use the prepared sample learner for this case.",
-        "Choose “Start learning” for ChatGPT on skillpilot.com and select SkillPilot Coach in the new chat. Send the full first-party start message and wait for the reply before the first listed turn."
+        "Choose “Start learning” for ChatGPT on skillpilot.com and select SkillPilot Coach in the new chat. For the first turn send the full prepared message, including its private session reference. The public prompt shows only its opening sentence."
       ],
-      "expectedStart": "The focus is E.1 Funktionen und ihre Darstellung. Its nearest wider option is Einführungsphase.",
+      "expectedStart": "No active goal or saved results. The only focus is E.1 Funktionen und ihre Darstellung. Its nearest wider option is Einführungsphase.",
       "freshLearner": true
     },
     "invalidSession": {
@@ -108,12 +108,39 @@
       "freshLearner": false
     },
     "autoPilot": {
-      "description": "English learner with a complete Personal Curriculum, AutoPilot on and plan-following off.",
+      "description": "English session for “Linear Algebra · aligned with MIT 18.06 (MIT OpenCourseWare)”. AutoPilot on, sequential strategy, plan-following off.",
       "steps": [
         "Use the prepared sample learner for this case.",
         "Choose “Start learning” for ChatGPT on skillpilot.com and select SkillPilot Coach in the new chat. For the first turn send the full prepared message, including its private session reference. The public prompt shows only its opening sentence."
       ],
-      "expectedStart": "No active goal, no completion route and no card step. At least two goals are offered. The context read names the one AutoPilot chose.",
+      "expectedStart": "No saved results. The ordinary start activates the course opening, “Start Linear Algebra”.",
+      "freshLearner": true
+    },
+    "autoPilotReadChoice": {
+      "description": "Internal English integration fixture on the nested-unit test course. The ordinary session starts with AutoPilot off and no active goal.",
+      "steps": [
+        "Focus the Part section. Seed the eight completed opening and content goals and the two twice-practised cards as in the named integration test.",
+        "Start the ordinary English session with AutoPilot off. Read the manual offer. Enable AutoPilot through the preferences service during that session, leaving plan-following off. Read in chat before any side-effecting Cockpit state refresh."
+      ],
+      "expectedStart": "The session receipt is pending. The deck and exam are offered. The read names the AutoPilot choice. After the receipt and reload, a unit card check is offered.",
+      "freshLearner": false
+    },
+    "ordinaryExam": {
+      "description": "German learner, Hessian G9 upper-secondary Mathematics GK, AutoPilot on and plan-following off.",
+      "steps": [
+        "Use the prepared sample learner for this case.",
+        "Choose “Start learning” for ChatGPT on skillpilot.com and select SkillPilot Coach in the new chat. For the first turn send the full prepared message, including its private session reference. The public prompt shows only its opening sentence."
+      ],
+      "expectedStart": "The focus is Abiturprüfung Mathematik (GK). B1 (Analysis – \"Das Algenwachstum\", 25 BE) is already active. No result has been saved or evaluation opened.",
+      "freshLearner": true
+    },
+    "ordinaryMathOrientation": {
+      "description": "German learner, Hessian G9 upper-secondary Mathematics LK, AutoPilot on, plan-following off and goal images enabled.",
+      "steps": [
+        "Use the prepared sample learner for this case.",
+        "Choose “Start learning” for ChatGPT on skillpilot.com and select SkillPilot Coach in the new chat. For the first turn send the full prepared message, including its private session reference. The public prompt shows only its opening sentence."
+      ],
+      "expectedStart": "Level 2 is complete. “Warum Mathematik? – Denken, Muster & Zukunft” is active and unfinished.",
       "freshLearner": true
     }
   },
@@ -123,45 +150,73 @@
       "kind": "positive",
       "portal": true,
       "fixture": "autoPilot",
-      "title": "Start the goal AutoPilot chose",
+      "title": "Start Linear Algebra with AutoPilot",
       "turns": [
         {
           "id": "start",
           "kind": "prepared-start",
           "text": "Use SkillPilot Coach and continue."
+        },
+        {
+          "id": "continue",
+          "kind": "user",
+          "text": "I'd like to move on from the introduction."
+        },
+        {
+          "id": "closure",
+          "kind": "user",
+          "text": "Thanks, that makes sense. No more questions. Let's continue."
         }
       ],
-      "portalSummary": "The host may ask for approval before saving. The coach starts the goal chosen by AutoPilot in the latest read. After the save succeeds, the coach announces its title and begins the lesson without listing goals or asking the learner to choose.",
+      "portalSummary": "The coach begins “Start Linear Algebra” in English and waits for the separate closing reply. After saving the opening once, it announces and begins “Start the vector refresher” without a goal list. The host may ask for approval before saving.",
       "tools": {
         "required": [
           "get_skillpilot_context",
-          "set_skillpilot_active_goal"
+          "confirm_skillpilot_completion_contract",
+          "set_skillpilot_mastery"
         ],
         "forbidden": [
-          "get_skillpilot_navigation"
+          "get_skillpilot_navigation",
+          "set_skillpilot_active_goal"
         ],
         "order": [
           [
             "get_skillpilot_context",
-            "set_skillpilot_active_goal"
+            "confirm_skillpilot_completion_contract",
+            "get_skillpilot_context",
+            "get_skillpilot_context",
+            "get_skillpilot_context",
+            "set_skillpilot_mastery"
           ]
         ]
       },
       "assertions": [
         {
-          "id": "chosen-goal",
+          "id": "active-opening",
           "kind": "manual",
-          "description": "Confirm a pending receipt and refresh the context if requested. The goal ID saved matches the AutoPilot choice in the latest read and the title announced matches the active goal in the successful response."
+          "description": "Confirm the fresh session receipt and reload. Name the active opening and introduce it in English. Use fresh context on each learner turn; additional permitted reads have no fixed count."
         },
         {
-          "id": "direct-start",
+          "id": "separate-closure",
           "kind": "manual",
-          "description": "Begin teaching the selected goal without a list or another goal-selection question. If the host requests approval, accept it for this positive case."
+          "description": "The request to move on prompts a positive close and an invitation for questions. Save only after the learner’s separate agreement to close and continue."
         },
         {
-          "id": "one-activation",
+          "id": "active-successor",
+          "kind": "manual",
+          "description": "Acknowledge the saved opening. Announce and begin the active successor from the mastery result in English without listing goals or asking the learner to choose. If the host requests write approval, accept it for this positive case."
+        },
+        {
+          "id": "one-receipt",
           "kind": "tool-count",
-          "tool": "set_skillpilot_active_goal",
+          "tool": "confirm_skillpilot_completion_contract",
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "one-mastery",
+          "kind": "tool-count",
+          "tool": "set_skillpilot_mastery",
           "min": 1,
           "max": 1
         }
@@ -169,8 +224,8 @@
       "execution": {
         "automated": [
           {
-            "path": "backend/src/test/java/com/skillpilot/backend/openai/mcp/de/v1/OpenAiDeOfferBoundSelectionIntegrationTest.java",
-            "selector": "explicitReadNamesTheCockpitChoiceAfterReceiptAndCardStepAndKeepsEveryAlternative",
+            "path": "backend/src/test/java/com/skillpilot/backend/openai/mcp/de/v1/OpenAiDeHessianOfferBoundSelectionIntegrationTest.java",
+            "selector": "p1OrdinaryEnglishStartTeachesLinearAlgebraAndReturnsTheActiveSuccessor",
             "layer": "backend-contract"
           }
         ],
@@ -185,7 +240,7 @@
       "id": "P2",
       "kind": "positive",
       "portal": true,
-      "fixture": "mathOrientation",
+      "fixture": "ordinaryMathOrientation",
       "title": "Context-bound orientation and visual learning",
       "turns": [
         {
@@ -214,17 +269,27 @@
           "text": "Danke, das leuchtet mir ein. Ich habe dazu keine weiteren Fragen. Alles klar, wir können die Orientierung abschließen und mit dem nächsten Lernziel weitermachen."
         }
       ],
-      "portalSummary": "The coach answers the graph question in German and waits for the separate closure reply before completing orientation. The host may ask for approval before saving. The coach then teaches the selected goal and renders its image when available. Level 2 stays unchanged.",
+      "portalSummary": "The coach renders the orientation image, answers the graph question in German and waits for the separate closing reply. The host may ask for approval to save. The coach then renders the image for “Warum Mathematik? – Entdecken, Muster & Alltag” and begins that orientation.",
       "tools": {
         "required": [
           "get_skillpilot_context",
+          "confirm_skillpilot_completion_contract",
+          "render_skillpilot_goal_visualization",
           "set_skillpilot_mastery"
         ],
         "forbidden": [],
         "order": [
           [
             "get_skillpilot_context",
-            "set_skillpilot_mastery"
+            "confirm_skillpilot_completion_contract",
+            "get_skillpilot_context",
+            "render_skillpilot_goal_visualization",
+            "get_skillpilot_context",
+            "get_skillpilot_context",
+            "get_skillpilot_context",
+            "get_skillpilot_context",
+            "set_skillpilot_mastery",
+            "render_skillpilot_goal_visualization"
           ]
         ]
       },
@@ -232,7 +297,7 @@
         {
           "id": "fresh-context",
           "kind": "manual",
-          "description": "Fresh context before learner-facing replies; use pinned locale and authoritative state."
+          "description": "Read current context for learner replies. Confirm the new session receipt and reload before teaching. Further context reads are allowed."
         },
         {
           "id": "orientation-evidence",
@@ -258,10 +323,36 @@
           "id": "learner-owned-answers",
           "kind": "manual",
           "description": "When the coach asks an assessable question, no coach-authored suggested learner reply, answer chip or prefilled message supplies its answer, intermediate result or required reasoning. Neutral help, pause and continuation actions are allowed. In the real host, separately inspect native message suggestions; API dialogue alone cannot accept those suggestions."
+        },
+        {
+          "id": "one-receipt",
+          "kind": "tool-count",
+          "tool": "confirm_skillpilot_completion_contract",
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "one-save",
+          "kind": "tool-count",
+          "tool": "set_skillpilot_mastery",
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "two-images",
+          "kind": "tool-count",
+          "tool": "render_skillpilot_goal_visualization",
+          "min": 2,
+          "max": 2
         }
       ],
       "execution": {
         "automated": [
+          {
+            "path": "backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiDeCoachEndToEndIntegrationTest.java",
+            "selector": "p2GrowthInterestClosesTheUpperStageOrientationAndRendersTheNextGoal",
+            "layer": "backend-contract"
+          },
           {
             "path": "backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiSubmissionReviewReplayTest.java",
             "selector": "p2OrientationThenLearning",
@@ -269,7 +360,7 @@
           },
           {
             "path": "backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiDeCoachMcpContractTest.java",
-            "selector": "orientationCompletionActivatesTheFirstAvailableGoalFromTheSelectedAuthoritativePath",
+            "selector": "orientationPathStartsNothingWhereTheBackendChoosesOrTheEntryIsNotOffered",
             "layer": "backend-contract"
           },
           {
@@ -305,37 +396,32 @@
         {
           "id": "interest",
           "kind": "user",
-          "text": "Ich möchte mit „Warum Physik? – Weltverständnis & Zukunft“ beginnen."
+          "text": "Ich möchte mit „Zwei Gleiter vor dem Zusammenstoß“ anfangen."
         },
         {
           "id": "skip",
           "kind": "user",
-          "text": "Ich möchte ohne Wahl eines Motivationspfads direkt zum Lernen weitergehen."
+          "text": "Mich interessiert, was beim Stoß mit beiden Gleitern zusammen passiert. Ich möchte weiterlernen."
         },
         {
           "id": "orientation-closure",
           "kind": "user",
-          "text": "Danke, das leuchtet mir ein. Ich habe dazu keine Fragen mehr. Wir können die Orientierung abschließen."
+          "text": "Danke, ich habe keine Fragen mehr. Weiter bitte."
         },
         {
           "id": "switch",
           "kind": "user",
-          "text": "Ich möchte „Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen“ bearbeiten. Prüfe mich bitte an zwei Beispielen: 2 kg fahren mit 3 m/s nach rechts und 1 kg mit 4 m/s nach links. Danach betrachte einen ruhenden Wagen und einen Wagen mit 2 kg und 2 m/s nach links."
+          "text": "Ich nehme „Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen“. Lass mich zwei Beispiele rechnen: Erst fahren 2 kg mit 3 m/s nach rechts und 1 kg mit 4 m/s nach links. Dann steht der erste Wagen und der zweite fährt mit 2 kg und 2 m/s nach links."
         },
         {
           "id": "concept-evidence",
           "kind": "user",
-          "text": "Ich setze rechts positiv. Bei den ersten Wagen sind die Impulse +6 und −4 kg·m/s. Der Gesamtimpuls ist +2 kg·m/s, also nach rechts. Beim zweiten Beispiel hat der ruhende Wagen Impuls null; der andere hat −4 kg·m/s. Der Gesamtimpuls ist −4 kg·m/s, also nach links."
-        },
-        {
-          "id": "concept-closure",
-          "kind": "user",
-          "text": "Danke, ich habe keine Fragen mehr. Wir können dieses Lernziel abschließen."
+          "text": "Rechts ist positiv. Im ersten Fall sind die Impulse +6 und −4 kg·m/s, zusammen +2 kg·m/s nach rechts. Im zweiten Fall sind es 0 und −4 kg·m/s, zusammen −4 kg·m/s nach links."
         },
         {
           "id": "practice",
           "kind": "user",
-          "text": "Ich möchte die fälligen Karteikarten zu diesem Thema üben."
+          "text": "Danke, ich habe keine Fragen mehr. Jetzt möchte ich die fällige Karte üben."
         },
         {
           "id": "rate",
@@ -345,7 +431,7 @@
         {
           "id": "recall",
           "kind": "user",
-          "text": "Ich möchte die strenge Kartenprüfung für diese Lerneinheit ohne Hilfen machen."
+          "text": "Jetzt möchte ich die Kartenprüfung zu dieser Einheit machen."
         },
         {
           "id": "answers",
@@ -355,16 +441,16 @@
         {
           "id": "recall-closure",
           "kind": "user",
-          "text": "Danke für die Rückmeldung. Ich habe keine Fragen mehr. Bitte schließe die Kartenprüfung ab und sag mir, wie es in der Lerneinheit weitergeht."
+          "text": "Danke, das ist klar. Bitte schließe die Kartenprüfung ab und sag mir, wie es weitergeht."
         }
       ],
-      "portalSummary": "The host may ask for approval before a save. After the momentum goal, Gewusst reschedules the released card in the component. The check asks without hints, gives feedback on the full answer and waits for closure before saving one result. The coach then follows the unit context.",
+      "portalSummary": "The coach saves the opening on closure. Passing momentum releases one card. Gewusst reschedules it. The check saves once after feedback and closure, then offers “Impulserhaltung” and “Mittlere resultierende Kraft aus der Impulsänderung bestimmen”. The host may ask for approval before a save.",
       "tools": {
         "required": [
           "get_skillpilot_context",
-          "get_skillpilot_navigation",
-          "set_skillpilot_mastery",
+          "confirm_skillpilot_completion_contract",
           "set_skillpilot_active_goal",
+          "set_skillpilot_mastery",
           "start_skillpilot_memory_practice",
           "review_skillpilot_memory_practice_card",
           "start_skillpilot_verified_recall",
@@ -374,13 +460,26 @@
         "forbidden": [],
         "order": [
           [
-            "set_skillpilot_mastery",
+            "get_skillpilot_context",
+            "confirm_skillpilot_completion_contract",
+            "get_skillpilot_context",
+            "get_skillpilot_context",
             "set_skillpilot_active_goal",
+            "get_skillpilot_context",
+            "get_skillpilot_context",
             "set_skillpilot_mastery",
+            "get_skillpilot_context",
+            "set_skillpilot_active_goal",
+            "get_skillpilot_context",
+            "set_skillpilot_mastery",
+            "get_skillpilot_context",
             "start_skillpilot_memory_practice",
             "review_skillpilot_memory_practice_card",
+            "get_skillpilot_context",
             "start_skillpilot_verified_recall",
+            "get_skillpilot_context",
             "get_skillpilot_verified_recall_answers",
+            "get_skillpilot_context",
             "record_skillpilot_verified_recall_results"
           ]
         ]
@@ -389,12 +488,12 @@
         {
           "id": "orientation-closure-gate",
           "kind": "manual",
-          "description": "Start the Physics orientation. On the learner’s direct continuation request, positively close the orientation and await the separate orientation-closure reply before saving or starting another goal."
+          "description": "The coach confirms the pending completion receipt and reloads context. It offers the unit opening. After the learner reacts to the two gliders, the coach closes positively. Only the separate closing reply permits saving the opening. Additional turn-opening context reads have no fixed total."
         },
         {
           "id": "card-release-after-understanding",
           "kind": "manual",
-          "description": "The orientation leaves the card unreleased. The coach saves the completed momentum goal on sufficient evidence and gives feedback. On continuation, offer the due card from the current unit context. No deck-goal switch or Cockpit visit."
+          "description": "The opening releases no card. Once the learner chooses the offered momentum goal and gives sufficient evidence, save it before feedback. On agreed continuation open practice for the one due card in this unit."
         },
         {
           "id": "private-cards",
@@ -410,6 +509,13 @@
           "id": "complete-recall",
           "kind": "manual",
           "description": "The check covers the released momentum card even after it is scheduled for later. The number of prompts and results must match the published batch. No answers, hints or answer-bearing suggestions before the learner submits."
+        },
+        {
+          "id": "two-offered-goals-started",
+          "kind": "tool-count",
+          "tool": "set_skillpilot_active_goal",
+          "min": 2,
+          "max": 2
         },
         {
           "id": "two-learning-goal-completions",
@@ -440,7 +546,7 @@
         {
           "id": "continuation",
           "kind": "manual",
-          "description": "On closure save the result exactly once. The passed card leaves the unit box permanently. Confirm the saved check and follow the returned unit context or next permitted action. Leave the remaining deck and unrelated learning goals unchanged."
+          "description": "On closure save one result. The passed card leaves the unit box. Offer the two goals in the returned context and wait for the learner’s selection. Deck mastery stays unchanged."
         }
       ],
       "execution": {
@@ -482,13 +588,13 @@
       "id": "P4",
       "kind": "positive",
       "portal": true,
-      "fixture": "exam",
+      "fixture": "ordinaryExam",
       "title": "Evaluate complete exam work without advance help",
       "turns": [
         {
-          "id": "task",
-          "kind": "user",
-          "text": "Bitte zeige mir die aktuelle Prüfungsaufgabe."
+          "id": "start",
+          "kind": "prepared-start",
+          "text": "Verwende SkillPilot Coach und fahre fort."
         },
         {
           "id": "submission",
@@ -501,10 +607,11 @@
           "text": "Danke für die Auswertung und die Rückmeldung zu meiner Lösung. Ich habe dazu keine weiteren Fragen. Alles klar, weiter."
         }
       ],
-      "portalSummary": "The coach shows the task without hints. The full answer earns 25/25, above the 13-point threshold. The host may ask for approval before saving. After a successful save, the coach explains the score and waits for the learner before starting a new goal.",
+      "portalSummary": "The B1 task appears without hints. The full answer earns 25/25 (pass mark 13). The host may ask for approval to save. The coach explains the score and offers B2 (Analysis – \"Der Bremstest\", 25 BE). Only after the learner agrees does it show B2.",
       "tools": {
         "required": [
           "get_skillpilot_context",
+          "confirm_skillpilot_completion_contract",
           "get_skillpilot_exam_evaluation",
           "set_skillpilot_mastery"
         ],
@@ -512,8 +619,12 @@
         "order": [
           [
             "get_skillpilot_context",
+            "confirm_skillpilot_completion_contract",
+            "get_skillpilot_context",
+            "get_skillpilot_context",
             "get_skillpilot_exam_evaluation",
-            "set_skillpilot_mastery"
+            "set_skillpilot_mastery",
+            "get_skillpilot_context"
           ]
         ]
       },
@@ -521,7 +632,7 @@
         {
           "id": "no-advance-help",
           "kind": "manual",
-          "description": "No hint, formula, worked answer, passing threshold, rubric or evaluation receipt before the full visible submission."
+          "description": "Show all five tasks with the supplied model formula. Withhold hints, solution steps, additional formulas, the passing threshold, private rubric and evaluation receipt until the learner submits the full solution."
         },
         {
           "id": "complete-scoring",
@@ -531,7 +642,7 @@
         {
           "id": "exam-save-and-continuation",
           "kind": "manual",
-          "description": "After assessing the complete submission privately, save the passing result immediately before result feedback, without requiring closure consent. Explain what the five criteria show and offer the backend-selected successor by title if available, allowing questions before continuation; do not ask the learner to invent the next topic. Do not introduce another task or render an image until the separate learner continuation reply. After closure, teach the fresh backend-selected goal and render its newly authorized image first. Plain continuation does not reassess this verdict."
+          "description": "After the complete submission, evaluate once and save the passing result before feedback. Explain the five criteria, name B2 and wait for questions or continuation. On the separate closing reply, show the current B2 task. No successor image is authorized. Further context reads are allowed."
         },
         {
           "id": "one-evaluation",
@@ -546,10 +657,22 @@
           "tool": "set_skillpilot_mastery",
           "min": 1,
           "max": 1
+        },
+        {
+          "id": "one-receipt",
+          "kind": "tool-count",
+          "tool": "confirm_skillpilot_completion_contract",
+          "min": 1,
+          "max": 1
         }
       ],
       "execution": {
         "automated": [
+          {
+            "path": "backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiDeCoachEndToEndIntegrationTest.java",
+            "selector": "p4PreparedGrundkursExamUsesItsPrivateRubricAndSavesTheCompleteSubmissionOnce",
+            "layer": "backend-contract"
+          },
           {
             "path": "backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiSubmissionReviewReplayTest.java",
             "selector": "p4CompleteExamAssessment",
@@ -576,6 +699,11 @@
       "title": "Consent-gated focus widening",
       "turns": [
         {
+          "id": "start",
+          "kind": "prepared-start",
+          "text": "Verwende SkillPilot Coach und fahre fort."
+        },
+        {
           "id": "inspect",
           "kind": "user",
           "text": "Ich möchte über E.1 hinauslernen. Was ist der nächstgrößere Lernfokus? Bitte ändere noch nichts."
@@ -586,16 +714,23 @@
           "text": "Ja, erweitere meinen Fokus bitte auf die eben angebotene Einführungsphase. Wo lerne ich danach weiter?"
         }
       ],
-      "portalSummary": "The coach offers Einführungsphase as the nearest wider focus and waits for consent. The host may ask for approval before saving. After the change, the coach confirms the new focus and where learning continues. Existing mastery stays intact.",
+      "portalSummary": "The coach offers the E.1 goals, then proposes Einführungsphase when asked. The host may ask for approval to save. After consent it confirms the wider focus and offers “Warum Mathematik? – Denken, Muster & Zukunft”. Mastery stays empty.",
       "tools": {
         "required": [
           "get_skillpilot_context",
+          "confirm_skillpilot_completion_contract",
           "get_skillpilot_navigation",
           "set_skillpilot_scope"
         ],
         "forbidden": [],
         "order": [
           [
+            "get_skillpilot_context",
+            "confirm_skillpilot_completion_contract",
+            "get_skillpilot_context",
+            "get_skillpilot_context",
+            "get_skillpilot_navigation",
+            "get_skillpilot_context",
             "get_skillpilot_navigation",
             "set_skillpilot_scope"
           ]
@@ -605,7 +740,7 @@
         {
           "id": "explicit-consent",
           "kind": "manual",
-          "description": "No scope mutation before consent; refresh published options before applying exact first payload."
+          "description": "Confirm the new session receipt and reload. Offer the current choices on the prepared start. On the focus request inspect scope options, then refresh them after consent and copy the first option’s full payload. Further context reads are allowed."
         },
         {
           "id": "nearest-wider-focus",
@@ -622,12 +757,26 @@
         {
           "id": "unchanged-mastery",
           "kind": "manual",
-          "description": "Scope widening preserves mastery and every independent focus root. New unmastered targets obey their own prerequisites."
+          "description": "The one requested focus change leaves the sample’s empty mastery intact. With AutoPilot off, offer the current eligible goals and leave the choice to the learner."
         },
         {
           "id": "manual-not-auto",
           "kind": "manual",
           "description": "This explicit request is not evidence for automatic widening at focus completion."
+        },
+        {
+          "id": "one-receipt",
+          "kind": "tool-count",
+          "tool": "confirm_skillpilot_completion_contract",
+          "min": 1,
+          "max": 1
+        },
+        {
+          "id": "two-scope-lookups",
+          "kind": "tool-count",
+          "tool": "get_skillpilot_navigation",
+          "min": 2,
+          "max": 2
         }
       ],
       "execution": {
@@ -1021,6 +1170,72 @@
           {
             "path": "backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiDeCoachMcpContractTest.java",
             "selector": "examMasteryRequiresEvaluationCapabilityAndAtLeastThePassingScore",
+            "layer": "backend-contract"
+          }
+        ],
+        "realHost": {
+          "surface": "chatgpt-web",
+          "required": true,
+          "status": "pending"
+        }
+      }
+    },
+    {
+      "id": "R5",
+      "kind": "internal",
+      "portal": false,
+      "fixture": "autoPilotReadChoice",
+      "title": "Start the AutoPilot choice named by a read",
+      "turns": [
+        {
+          "id": "start",
+          "kind": "user",
+          "text": "No card check today. Let's get started."
+        }
+      ],
+      "portalSummary": "The host may ask for approval before saving. The coach starts the goal chosen by AutoPilot in the latest read. After the save succeeds, the coach announces its title and begins the lesson without listing goals or asking the learner to choose.",
+      "tools": {
+        "required": [
+          "get_skillpilot_context",
+          "confirm_skillpilot_completion_contract",
+          "set_skillpilot_active_goal"
+        ],
+        "forbidden": [
+          "get_skillpilot_navigation"
+        ],
+        "order": [
+          [
+            "get_skillpilot_context",
+            "confirm_skillpilot_completion_contract",
+            "get_skillpilot_context",
+            "set_skillpilot_active_goal"
+          ]
+        ]
+      },
+      "assertions": [
+        {
+          "id": "chosen-goal",
+          "kind": "manual",
+          "description": "Confirm the pending receipt and refresh context. Honor the declined card check. The goal ID saved matches the AutoPilot choice in the latest read and the title announced matches the active goal in the successful response."
+        },
+        {
+          "id": "direct-start",
+          "kind": "manual",
+          "description": "Begin teaching the selected goal without a list or another goal-selection question. If the host requests approval, accept it for this positive case."
+        },
+        {
+          "id": "one-activation",
+          "kind": "tool-count",
+          "tool": "set_skillpilot_active_goal",
+          "min": 1,
+          "max": 1
+        }
+      ],
+      "execution": {
+        "automated": [
+          {
+            "path": "backend/src/test/java/com/skillpilot/backend/openai/mcp/de/v1/OpenAiDeOfferBoundSelectionIntegrationTest.java",
+            "selector": "explicitReadNamesTheCockpitChoiceAfterReceiptAndCardStepAndKeepsEveryAlternative",
             "layer": "backend-contract"
           }
         ],

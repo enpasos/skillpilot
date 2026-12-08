@@ -187,6 +187,32 @@ class OpenAiDeOfferBoundSelectionIntegrationTest {
     }
 
     @Test
+    void anOrdinarySessionCanReadAnAutopilotChoiceAtAUnitCardBoundary() throws Exception {
+        createLearner(true);
+        // A returning learner worked on the part before the refresher. Both the refresher and the
+        // part's integrating goal are now available in the course focus.
+        Learner learner = learners.findById(learnerId).orElseThrow();
+        masteries.saveAllAndFlush(List.of(PART_OPENING, A_OPENING, A_GOAL, B_OPENING, B_GOAL).stream()
+                .map(id -> new Mastery(learner, id, 1.0)).toList());
+        newChat();
+        JsonNode first = context();
+        assertThat(activeId(first)).isEqualTo(REFRESHER_OPENING);
+        assertThat(optionIds(navigation("goal", true))).contains(INTEGRATING_GOAL);
+        JsonNode integrating = read(OpenAiDeV1McpContractAdapter.SET_ACTIVE_GOAL,
+                writeArgs(first, Map.of("goalId", INTEGRATING_GOAL, "redirect", true)));
+        assertThat(activeId(integrating)).isEqualTo(INTEGRATING_GOAL);
+        // The local successor of this mastery is a closing deck or exam. Due unit cards defer it.
+        JsonNode saved = complete(integrating).path("context");
+        assertThat(activeId(saved)).as("successor at the integrated part boundary: %s", saved).isEmpty();
+        JsonNode next = context();
+        assertThat(activeId(next)).isEmpty();
+        assertThat(next.at("/cardStep/dueCards").asInt()).isPositive();
+        assertThat(next.path("instruction").asText()).contains("AutoPilot chose goalId=" + REFRESHER_OPENING);
+        assertThat(offeredIds(next)).contains(REFRESHER_OPENING);
+        assertThat(learners.findById(learnerId).orElseThrow().getActiveGoalId()).isNull();
+    }
+
+    @Test
     void scopeWriteStillActivatesItsOwnSuccessorAndCarriesNoReadChoice() throws Exception {
         createLearner(true);
         newChat();

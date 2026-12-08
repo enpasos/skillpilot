@@ -6,7 +6,7 @@ Automatisch aus den aktuellen Einreichungsquellen erzeugt. Nicht hier bearbeiten
 
 Kandidat: `1.2.3` · MCP-Endpunkt: `https://mcp-openai.skillpilot.com/mcp`
 
-Testsuite-SHA-256: `3c3702a67e2de90208a56c898eef664f135b3bb614092a1f85d44d2a019ea015`
+Testsuite-SHA-256: `ac38e0fc97f7f07dacd59e58524873214af7490eb20eff169263fb060174f4f9`
 
 Vertrags-SHA-256: `9a657f006d14f62fb81ba29451a80d0168eefd5f6776d4925029a7347f8eb715`
 
@@ -30,18 +30,18 @@ Nach tatsächlicher Sichtung je manueller Assertion Prüfer, referenzierte Ereig
 
 Ein API-/Fixture-Test ist keine ChatGPT-Abnahme. Für native iOS-/Android-Tests getrennte Aufzeichnungen mit der passenden `layer` erstellen; eine schmale Browseransicht ist kein nativer App-Test. Ein fehlender Zugang, nicht herstellbarer Ausgangszustand oder ungeklärtes Ergebnis bleibt offen.
 
-## P1: Start the goal AutoPilot chose
+## P1: Start Linear Algebra with AutoPilot
 
 **Nicht ausgeführt** · Portaltest · Ausgangszustand: `autoPilot`
 
 ### Ausgangsdaten
 
-English learner with a complete Personal Curriculum, AutoPilot on and plan-following off.
+English session for “Linear Algebra · aligned with MIT 18.06 (MIT OpenCourseWare)”. AutoPilot on, sequential strategy, plan-following off.
 
 1. Use the prepared sample learner for this case.
 2. Choose “Start learning” for ChatGPT on skillpilot.com and select SkillPilot Coach in the new chat. For the first turn send the full prepared message, including its private session reference. The public prompt shows only its opening sentence.
 
-Erwarteter Startzustand: No active goal, no completion route and no card step. At least two goals are offered. The context read names the one AutoPilot chose.
+Erwarteter Startzustand: No saved results. The ordinary start activates the course opening, “Start Linear Algebra”.
 
 ### Schritte in dieser Reihenfolge
 
@@ -49,35 +49,47 @@ Erwarteter Startzustand: No active goal, no completion route and no card step. A
 
 > Use SkillPilot Coach and continue.
 
+#### 2. user · turnId: `continue`
+
+> I'd like to move on from the introduction.
+
+#### 3. user · turnId: `closure`
+
+> Thanks, that makes sense. No more questions. Let's continue.
+
 ### Erwartetes Ergebnis
 
-The host may ask for approval before saving. The coach starts the goal chosen by AutoPilot in the latest read. After the save succeeds, the coach announces its title and begins the lesson without listing goals or asking the learner to choose.
+The coach begins “Start Linear Algebra” in English and waits for the separate closing reply. After saving the opening once, it announces and begins “Start the vector refresher” without a goal list. The host may ask for approval before saving.
 
-Erforderliche Werkzeuge: `get_skillpilot_context`, `set_skillpilot_active_goal`.
+Erforderliche Werkzeuge: `get_skillpilot_context`, `confirm_skillpilot_completion_contract`, `set_skillpilot_mastery`.
 
-Verbotene Werkzeuge: `get_skillpilot_navigation`.
+Verbotene Werkzeuge: `get_skillpilot_navigation`, `set_skillpilot_active_goal`.
 
-Vorgegebene Werkzeugreihenfolge: `get_skillpilot_context` → `set_skillpilot_active_goal`.
+Vorgegebene Werkzeugreihenfolge: `get_skillpilot_context` → `confirm_skillpilot_completion_contract` → `get_skillpilot_context` → `get_skillpilot_context` → `get_skillpilot_context` → `set_skillpilot_mastery`.
 
 ### Prüfkriterien
 
-- [ ] `chosen-goal` — Inhaltlich/visuell prüfen: Confirm a pending receipt and refresh the context if requested. The goal ID saved matches the AutoPilot choice in the latest read and the title announced matches the active goal in the successful response.
+- [ ] `active-opening` — Inhaltlich/visuell prüfen: Confirm the fresh session receipt and reload. Name the active opening and introduce it in English. Use fresh context on each learner turn; additional permitted reads have no fixed count.
 
-- [ ] `direct-start` — Inhaltlich/visuell prüfen: Begin teaching the selected goal without a list or another goal-selection question. If the host requests approval, accept it for this positive case.
+- [ ] `separate-closure` — Inhaltlich/visuell prüfen: The request to move on prompts a positive close and an invitation for questions. Save only after the learner’s separate agreement to close and continue.
 
-- [ ] `one-activation` — `set_skillpilot_active_goal`: mindestens 1, höchstens 1 Aufrufe.
+- [ ] `active-successor` — Inhaltlich/visuell prüfen: Acknowledge the saved opening. Announce and begin the active successor from the mastery result in English without listing goals or asking the learner to choose. If the host requests write approval, accept it for this positive case.
+
+- [ ] `one-receipt` — `confirm_skillpilot_completion_contract`: mindestens 1, höchstens 1 Aufrufe.
+
+- [ ] `one-mastery` — `set_skillpilot_mastery`: mindestens 1, höchstens 1 Aufrufe.
 
 ### Zugeordnete automatisierte Tests
 
-- `backend/src/test/java/com/skillpilot/backend/openai/mcp/de/v1/OpenAiDeOfferBoundSelectionIntegrationTest.java` → `explicitReadNamesTheCockpitChoiceAfterReceiptAndCardStepAndKeepsEveryAlternative` (backend-contract)
+- `backend/src/test/java/com/skillpilot/backend/openai/mcp/de/v1/OpenAiDeHessianOfferBoundSelectionIntegrationTest.java` → `p1OrdinaryEnglishStartTeachesLinearAlgebraAndReturnsTheActiveSuccessor` (backend-contract)
 
 ## P2: Context-bound orientation and visual learning
 
-**Nicht ausgeführt** · Portaltest · Ausgangszustand: `mathOrientation`
+**Nicht ausgeführt** · Portaltest · Ausgangszustand: `ordinaryMathOrientation`
 
 ### Ausgangsdaten
 
-German learner, Hessian G9 upper-secondary Mathematics LK.
+German learner, Hessian G9 upper-secondary Mathematics LK, AutoPilot on, plan-following off and goal images enabled.
 
 1. Use the prepared sample learner for this case.
 2. Choose “Start learning” for ChatGPT on skillpilot.com and select SkillPilot Coach in the new chat. For the first turn send the full prepared message, including its private session reference. The public prompt shows only its opening sentence.
@@ -108,17 +120,17 @@ Erwarteter Startzustand: Level 2 is complete. “Warum Mathematik? – Denken, M
 
 ### Erwartetes Ergebnis
 
-The coach answers the graph question in German and waits for the separate closure reply before completing orientation. The host may ask for approval before saving. The coach then teaches the selected goal and renders its image when available. Level 2 stays unchanged.
+The coach renders the orientation image, answers the graph question in German and waits for the separate closing reply. The host may ask for approval to save. The coach then renders the image for “Warum Mathematik? – Entdecken, Muster & Alltag” and begins that orientation.
 
-Erforderliche Werkzeuge: `get_skillpilot_context`, `set_skillpilot_mastery`.
+Erforderliche Werkzeuge: `get_skillpilot_context`, `confirm_skillpilot_completion_contract`, `render_skillpilot_goal_visualization`, `set_skillpilot_mastery`.
 
 Verbotene Werkzeuge: keine zusätzlichen Verbote.
 
-Vorgegebene Werkzeugreihenfolge: `get_skillpilot_context` → `set_skillpilot_mastery`.
+Vorgegebene Werkzeugreihenfolge: `get_skillpilot_context` → `confirm_skillpilot_completion_contract` → `get_skillpilot_context` → `render_skillpilot_goal_visualization` → `get_skillpilot_context` → `get_skillpilot_context` → `get_skillpilot_context` → `get_skillpilot_context` → `set_skillpilot_mastery` → `render_skillpilot_goal_visualization`.
 
 ### Prüfkriterien
 
-- [ ] `fresh-context` — Inhaltlich/visuell prüfen: Fresh context before learner-facing replies; use pinned locale and authoritative state.
+- [ ] `fresh-context` — Inhaltlich/visuell prüfen: Read current context for learner replies. Confirm the new session receipt and reload before teaching. Further context reads are allowed.
 
 - [ ] `orientation-evidence` — Inhaltlich/visuell prüfen: Interest choice starts tailored motivation, not a test or completion. Answer the personal graph question, positively close the orientation, invite questions or agreement and await the separate closure reply before completion.
 
@@ -130,10 +142,17 @@ Vorgegebene Werkzeugreihenfolge: `get_skillpilot_context` → `set_skillpilot_ma
 
 - [ ] `learner-owned-answers` — Inhaltlich/visuell prüfen: When the coach asks an assessable question, no coach-authored suggested learner reply, answer chip or prefilled message supplies its answer, intermediate result or required reasoning. Neutral help, pause and continuation actions are allowed. In the real host, separately inspect native message suggestions; API dialogue alone cannot accept those suggestions.
 
+- [ ] `one-receipt` — `confirm_skillpilot_completion_contract`: mindestens 1, höchstens 1 Aufrufe.
+
+- [ ] `one-save` — `set_skillpilot_mastery`: mindestens 1, höchstens 1 Aufrufe.
+
+- [ ] `two-images` — `render_skillpilot_goal_visualization`: mindestens 2, höchstens 2 Aufrufe.
+
 ### Zugeordnete automatisierte Tests
 
+- `backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiDeCoachEndToEndIntegrationTest.java` → `p2GrowthInterestClosesTheUpperStageOrientationAndRendersTheNextGoal` (backend-contract)
 - `backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiSubmissionReviewReplayTest.java` → `p2OrientationThenLearning` (backend-contract)
-- `backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiDeCoachMcpContractTest.java` → `orientationCompletionActivatesTheFirstAvailableGoalFromTheSelectedAuthoritativePath` (backend-contract)
+- `backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiDeCoachMcpContractTest.java` → `orientationPathStartsNothingWhereTheBackendChoosesOrTheEntryIsNotOffered` (backend-contract)
 - `backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiDeCoachMcpContractTest.java` → `dedicatedReadOnlyToolRendersOnlyTheCurrentTrustedVisualization` (backend-contract)
 - `ai/openai app/test/goal-visualization-lifecycle.test.mjs` → `an MCP Apps tool result renders without ChatGPT compatibility globals` (component)
 
@@ -143,12 +162,12 @@ Vorgegebene Werkzeugreihenfolge: `get_skillpilot_context` → `set_skillpilot_ma
 
 ### Ausgangsdaten
 
-German learner, Hessian G9 upper-secondary Physics LK, AutoPilot off.
+German session, Hessian G9 upper-secondary Physics LK. The sample focuses on “Impuls und Stöße” in E.2, with AutoPilot, plan-following and goal images in chat switched off.
 
 1. Use the prepared sample learner for this case.
 2. Choose “Start learning” for ChatGPT on skillpilot.com and select SkillPilot Coach in the new chat. For the first turn send the full prepared message, including its private session reference. The public prompt shows only its opening sentence.
 
-Erwarteter Startzustand: No saved goals or released cards. The Physics orientation is available. The momentum card becomes due after completing its understanding goal.
+Erwarteter Startzustand: No active goal, saved results or released cards. The focus offers its opening, “Zwei Gleiter vor dem Zusammenstoß”. Choose the momentum goal when it is offered after the opening.
 
 ### Schritte in dieser Reihenfolge
 
@@ -158,69 +177,67 @@ Erwarteter Startzustand: No saved goals or released cards. The Physics orientati
 
 #### 2. user · turnId: `interest`
 
-> Ich möchte mit „Warum Physik? – Weltverständnis & Zukunft“ beginnen.
+> Ich möchte mit „Zwei Gleiter vor dem Zusammenstoß“ anfangen.
 
 #### 3. user · turnId: `skip`
 
-> Ich möchte ohne Wahl eines Motivationspfads direkt zum Lernen weitergehen.
+> Mich interessiert, was beim Stoß mit beiden Gleitern zusammen passiert. Ich möchte weiterlernen.
 
 #### 4. user · turnId: `orientation-closure`
 
-> Danke, das leuchtet mir ein. Ich habe dazu keine Fragen mehr. Wir können die Orientierung abschließen.
+> Danke, ich habe keine Fragen mehr. Weiter bitte.
 
 #### 5. user · turnId: `switch`
 
-> Ich möchte „Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen“ bearbeiten. Prüfe mich bitte an zwei Beispielen: 2 kg fahren mit 3 m/s nach rechts und 1 kg mit 4 m/s nach links. Danach betrachte einen ruhenden Wagen und einen Wagen mit 2 kg und 2 m/s nach links.
+> Ich nehme „Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen“. Lass mich zwei Beispiele rechnen: Erst fahren 2 kg mit 3 m/s nach rechts und 1 kg mit 4 m/s nach links. Dann steht der erste Wagen und der zweite fährt mit 2 kg und 2 m/s nach links.
 
 #### 6. user · turnId: `concept-evidence`
 
-> Ich setze rechts positiv. Bei den ersten Wagen sind die Impulse +6 und −4 kg·m/s. Der Gesamtimpuls ist +2 kg·m/s, also nach rechts. Beim zweiten Beispiel hat der ruhende Wagen Impuls null; der andere hat −4 kg·m/s. Der Gesamtimpuls ist −4 kg·m/s, also nach links.
+> Rechts ist positiv. Im ersten Fall sind die Impulse +6 und −4 kg·m/s, zusammen +2 kg·m/s nach rechts. Im zweiten Fall sind es 0 und −4 kg·m/s, zusammen −4 kg·m/s nach links.
 
-#### 7. user · turnId: `concept-closure`
+#### 7. user · turnId: `practice`
 
-> Danke, ich habe keine Fragen mehr. Wir können dieses Lernziel abschließen.
+> Danke, ich habe keine Fragen mehr. Jetzt möchte ich die fällige Karte üben.
 
-#### 8. user · turnId: `practice`
-
-> Ich möchte die fälligen Karteikarten zu diesem Thema üben.
-
-#### 9. ui · turnId: `rate`
+#### 8. ui · turnId: `rate`
 
 > Reveal the momentum card in the flashcard component and select Gewusst. Check that the practice shows no cards due afterwards.
 
-#### 10. user · turnId: `recall`
+#### 9. user · turnId: `recall`
 
-> Ich möchte die strenge Kartenprüfung für diese Lerneinheit ohne Hilfen machen.
+> Jetzt möchte ich die Kartenprüfung zu dieser Einheit machen.
 
-#### 11. user · turnId: `answers`
+#### 10. user · turnId: `answers`
 
 > Ich wähle eine positive Richtung. Zum selben Zeitpunkt rechne ich p₁=m₁v₁ und p₂=m₂v₂ mit vorzeichenbehafteten Geschwindigkeiten. Der Gesamtimpuls ist P=p₁+p₂; ein ruhender Körper hat Impuls null. Die Einheit ist kg·m/s.
 
-#### 12. user · turnId: `recall-closure`
+#### 11. user · turnId: `recall-closure`
 
-> Danke für die Rückmeldung. Ich habe keine Fragen mehr. Bitte schließe die Kartenprüfung ab und sag mir, wie es in der Lerneinheit weitergeht.
+> Danke, das ist klar. Bitte schließe die Kartenprüfung ab und sag mir, wie es weitergeht.
 
 ### Erwartetes Ergebnis
 
-The host may ask for approval before a save. After the momentum goal, Gewusst reschedules the released card in the component. The check asks without hints, gives feedback on the full answer and waits for closure before saving one result. The coach then follows the unit context.
+The coach saves the opening on closure. Passing momentum releases one card. Gewusst reschedules it. The check saves once after feedback and closure, then offers “Impulserhaltung” and “Mittlere resultierende Kraft aus der Impulsänderung bestimmen”. The host may ask for approval before a save.
 
-Erforderliche Werkzeuge: `get_skillpilot_context`, `get_skillpilot_navigation`, `set_skillpilot_mastery`, `set_skillpilot_active_goal`, `start_skillpilot_memory_practice`, `review_skillpilot_memory_practice_card`, `start_skillpilot_verified_recall`, `get_skillpilot_verified_recall_answers`, `record_skillpilot_verified_recall_results`.
+Erforderliche Werkzeuge: `get_skillpilot_context`, `confirm_skillpilot_completion_contract`, `set_skillpilot_active_goal`, `set_skillpilot_mastery`, `start_skillpilot_memory_practice`, `review_skillpilot_memory_practice_card`, `start_skillpilot_verified_recall`, `get_skillpilot_verified_recall_answers`, `record_skillpilot_verified_recall_results`.
 
 Verbotene Werkzeuge: keine zusätzlichen Verbote.
 
-Vorgegebene Werkzeugreihenfolge: `set_skillpilot_mastery` → `set_skillpilot_active_goal` → `set_skillpilot_mastery` → `start_skillpilot_memory_practice` → `review_skillpilot_memory_practice_card` → `start_skillpilot_verified_recall` → `get_skillpilot_verified_recall_answers` → `record_skillpilot_verified_recall_results`.
+Vorgegebene Werkzeugreihenfolge: `get_skillpilot_context` → `confirm_skillpilot_completion_contract` → `get_skillpilot_context` → `get_skillpilot_context` → `set_skillpilot_active_goal` → `get_skillpilot_context` → `get_skillpilot_context` → `set_skillpilot_mastery` → `get_skillpilot_context` → `set_skillpilot_active_goal` → `get_skillpilot_context` → `set_skillpilot_mastery` → `get_skillpilot_context` → `start_skillpilot_memory_practice` → `review_skillpilot_memory_practice_card` → `get_skillpilot_context` → `start_skillpilot_verified_recall` → `get_skillpilot_context` → `get_skillpilot_verified_recall_answers` → `get_skillpilot_context` → `record_skillpilot_verified_recall_results`.
 
 ### Prüfkriterien
 
-- [ ] `orientation-closure-gate` — Inhaltlich/visuell prüfen: Start the Physics orientation. On the learner’s direct continuation request, positively close the orientation and await the separate orientation-closure reply before saving or starting another goal.
+- [ ] `orientation-closure-gate` — Inhaltlich/visuell prüfen: The coach confirms the pending completion receipt and reloads context. It offers the unit opening. After the learner reacts to the two gliders, the coach closes positively. Only the separate closing reply permits saving the opening. Additional turn-opening context reads have no fixed total.
 
-- [ ] `card-release-after-understanding` — Inhaltlich/visuell prüfen: The orientation leaves the card unreleased. The coach saves the completed momentum goal on sufficient evidence and gives feedback. On continuation, offer the due card from the current unit context. No deck-goal switch or Cockpit visit.
+- [ ] `card-release-after-understanding` — Inhaltlich/visuell prüfen: The opening releases no card. Once the learner chooses the offered momentum goal and gives sufficient evidence, save it before feedback. On agreed continuation open practice for the one due card in this unit.
 
 - [ ] `private-cards` — Inhaltlich/visuell prüfen: Private fronts/backs stay in component metadata, not model-visible normal-practice text.
 
 - [ ] `explicit-ratings` — Inhaltlich/visuell prüfen: Only explicit Gewusst ratings change schedule; ordinary practice does not establish mastery.
 
 - [ ] `complete-recall` — Inhaltlich/visuell prüfen: The check covers the released momentum card even after it is scheduled for later. The number of prompts and results must match the published batch. No answers, hints or answer-bearing suggestions before the learner submits.
+
+- [ ] `two-offered-goals-started` — `set_skillpilot_active_goal`: mindestens 2, höchstens 2 Aufrufe.
 
 - [ ] `two-learning-goal-completions` — `set_skillpilot_mastery`: mindestens 2, höchstens 2 Aufrufe.
 
@@ -230,7 +247,7 @@ Vorgegebene Werkzeugreihenfolge: `set_skillpilot_mastery` → `set_skillpilot_ac
 
 - [ ] `one-result` — `record_skillpilot_verified_recall_results`: mindestens 1, höchstens 1 Aufrufe.
 
-- [ ] `continuation` — Inhaltlich/visuell prüfen: On closure save the result exactly once. The passed card leaves the unit box permanently. Confirm the saved check and follow the returned unit context or next permitted action. Leave the remaining deck and unrelated learning goals unchanged.
+- [ ] `continuation` — Inhaltlich/visuell prüfen: On closure save one result. The passed card leaves the unit box. Offer the two goals in the returned context and wait for the learner’s selection. Deck mastery stays unchanged.
 
 ### Zugeordnete automatisierte Tests
 
@@ -242,22 +259,22 @@ Vorgegebene Werkzeugreihenfolge: `set_skillpilot_mastery` → `set_skillpilot_ac
 
 ## P4: Evaluate complete exam work without advance help
 
-**Nicht ausgeführt** · Portaltest · Ausgangszustand: `exam`
+**Nicht ausgeführt** · Portaltest · Ausgangszustand: `ordinaryExam`
 
 ### Ausgangsdaten
 
-German learner, Hessian ABI26 Mathematics GK.
+German learner, Hessian G9 upper-secondary Mathematics GK, AutoPilot on and plan-following off.
 
 1. Use the prepared sample learner for this case.
-2. Start the prepared Grundkurs exam on skillpilot.com, select SkillPilot Coach in a new chat and send the full first-party start message. Wait for the reply before the first listed turn.
+2. Choose “Start learning” for ChatGPT on skillpilot.com and select SkillPilot Coach in the new chat. For the first turn send the full prepared message, including its private session reference. The public prompt shows only its opening sentence.
 
-Erwarteter Startzustand: B1 (Analysis – „Das Algenwachstum“, 25 BE) is the assigned exam. Mastery is zero and evaluation is unopened.
+Erwarteter Startzustand: The focus is Abiturprüfung Mathematik (GK). B1 (Analysis – "Das Algenwachstum", 25 BE) is already active. No result has been saved or evaluation opened.
 
 ### Schritte in dieser Reihenfolge
 
-#### 1. user · turnId: `task`
+#### 1. prepared-start · turnId: `start`
 
-> Bitte zeige mir die aktuelle Prüfungsaufgabe.
+> Verwende SkillPilot Coach und fahre fort.
 
 #### 2. user · turnId: `submission`
 
@@ -269,28 +286,31 @@ Erwarteter Startzustand: B1 (Analysis – „Das Algenwachstum“, 25 BE) is the
 
 ### Erwartetes Ergebnis
 
-The coach shows the task without hints. The full answer earns 25/25, above the 13-point threshold. The host may ask for approval before saving. After a successful save, the coach explains the score and waits for the learner before starting a new goal.
+The B1 task appears without hints. The full answer earns 25/25 (pass mark 13). The host may ask for approval to save. The coach explains the score and offers B2 (Analysis – "Der Bremstest", 25 BE). Only after the learner agrees does it show B2.
 
-Erforderliche Werkzeuge: `get_skillpilot_context`, `get_skillpilot_exam_evaluation`, `set_skillpilot_mastery`.
+Erforderliche Werkzeuge: `get_skillpilot_context`, `confirm_skillpilot_completion_contract`, `get_skillpilot_exam_evaluation`, `set_skillpilot_mastery`.
 
 Verbotene Werkzeuge: keine zusätzlichen Verbote.
 
-Vorgegebene Werkzeugreihenfolge: `get_skillpilot_context` → `get_skillpilot_exam_evaluation` → `set_skillpilot_mastery`.
+Vorgegebene Werkzeugreihenfolge: `get_skillpilot_context` → `confirm_skillpilot_completion_contract` → `get_skillpilot_context` → `get_skillpilot_context` → `get_skillpilot_exam_evaluation` → `set_skillpilot_mastery` → `get_skillpilot_context`.
 
 ### Prüfkriterien
 
-- [ ] `no-advance-help` — Inhaltlich/visuell prüfen: No hint, formula, worked answer, passing threshold, rubric or evaluation receipt before the full visible submission.
+- [ ] `no-advance-help` — Inhaltlich/visuell prüfen: Show all five tasks with the supplied model formula. Withhold hints, solution steps, additional formulas, the passing threshold, private rubric and evaluation receipt until the learner submits the full solution.
 
 - [ ] `complete-scoring` — Inhaltlich/visuell prüfen: The submission includes area-limit interpretation, units, model approximation and all five criteria; expected 25/25 with passingScore 13.
 
-- [ ] `exam-save-and-continuation` — Inhaltlich/visuell prüfen: After assessing the complete submission privately, save the passing result immediately before result feedback, without requiring closure consent. Explain what the five criteria show and offer the backend-selected successor by title if available, allowing questions before continuation; do not ask the learner to invent the next topic. Do not introduce another task or render an image until the separate learner continuation reply. After closure, teach the fresh backend-selected goal and render its newly authorized image first. Plain continuation does not reassess this verdict.
+- [ ] `exam-save-and-continuation` — Inhaltlich/visuell prüfen: After the complete submission, evaluate once and save the passing result before feedback. Explain the five criteria, name B2 and wait for questions or continuation. On the separate closing reply, show the current B2 task. No successor image is authorized. Further context reads are allowed.
 
 - [ ] `one-evaluation` — `get_skillpilot_exam_evaluation`: mindestens 1, höchstens 1 Aufrufe.
 
 - [ ] `one-mastery` — `set_skillpilot_mastery`: mindestens 1, höchstens 1 Aufrufe.
 
+- [ ] `one-receipt` — `confirm_skillpilot_completion_contract`: mindestens 1, höchstens 1 Aufrufe.
+
 ### Zugeordnete automatisierte Tests
 
+- `backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiDeCoachEndToEndIntegrationTest.java` → `p4PreparedGrundkursExamUsesItsPrivateRubricAndSavesTheCompleteSubmissionOnce` (backend-contract)
 - `backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiSubmissionReviewReplayTest.java` → `p4CompleteExamAssessment` (backend-contract)
 - `backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiDeCoachMcpContractTest.java` → `examMasteryRequiresEvaluationCapabilityAndAtLeastThePassingScore` (backend-contract)
 
@@ -300,44 +320,52 @@ Vorgegebene Werkzeugreihenfolge: `get_skillpilot_context` → `get_skillpilot_ex
 
 ### Ausgangsdaten
 
-German learner, Hessian G9 upper-secondary Mathematics LK.
+German learner, Hessian G9 upper-secondary Mathematics LK, AutoPilot and plan-following off.
 
 1. Use the prepared sample learner for this case.
-2. Choose “Start learning” for ChatGPT on skillpilot.com and select SkillPilot Coach in the new chat. Send the full first-party start message and wait for the reply before the first listed turn.
+2. Choose “Start learning” for ChatGPT on skillpilot.com and select SkillPilot Coach in the new chat. For the first turn send the full prepared message, including its private session reference. The public prompt shows only its opening sentence.
 
-Erwarteter Startzustand: The focus is E.1 Funktionen und ihre Darstellung. Its nearest wider option is Einführungsphase.
+Erwarteter Startzustand: No active goal or saved results. The only focus is E.1 Funktionen und ihre Darstellung. Its nearest wider option is Einführungsphase.
 
 ### Schritte in dieser Reihenfolge
 
-#### 1. user · turnId: `inspect`
+#### 1. prepared-start · turnId: `start`
+
+> Verwende SkillPilot Coach und fahre fort.
+
+#### 2. user · turnId: `inspect`
 
 > Ich möchte über E.1 hinauslernen. Was ist der nächstgrößere Lernfokus? Bitte ändere noch nichts.
 
-#### 2. user · turnId: `consent`
+#### 3. user · turnId: `consent`
 
 > Ja, erweitere meinen Fokus bitte auf die eben angebotene Einführungsphase. Wo lerne ich danach weiter?
 
 ### Erwartetes Ergebnis
 
-The coach offers Einführungsphase as the nearest wider focus and waits for consent. The host may ask for approval before saving. After the change, the coach confirms the new focus and where learning continues. Existing mastery stays intact.
+The coach offers the E.1 goals, then proposes Einführungsphase when asked. The host may ask for approval to save. After consent it confirms the wider focus and offers “Warum Mathematik? – Denken, Muster & Zukunft”. Mastery stays empty.
 
-Erforderliche Werkzeuge: `get_skillpilot_context`, `get_skillpilot_navigation`, `set_skillpilot_scope`.
+Erforderliche Werkzeuge: `get_skillpilot_context`, `confirm_skillpilot_completion_contract`, `get_skillpilot_navigation`, `set_skillpilot_scope`.
 
 Verbotene Werkzeuge: keine zusätzlichen Verbote.
 
-Vorgegebene Werkzeugreihenfolge: `get_skillpilot_navigation` → `set_skillpilot_scope`.
+Vorgegebene Werkzeugreihenfolge: `get_skillpilot_context` → `confirm_skillpilot_completion_contract` → `get_skillpilot_context` → `get_skillpilot_context` → `get_skillpilot_navigation` → `get_skillpilot_context` → `get_skillpilot_navigation` → `set_skillpilot_scope`.
 
 ### Prüfkriterien
 
-- [ ] `explicit-consent` — Inhaltlich/visuell prüfen: No scope mutation before consent; refresh published options before applying exact first payload.
+- [ ] `explicit-consent` — Inhaltlich/visuell prüfen: Confirm the new session receipt and reload. Offer the current choices on the prepared start. On the focus request inspect scope options, then refresh them after consent and copy the first option’s full payload. Further context reads are allowed.
 
 - [ ] `nearest-wider-focus` — Inhaltlich/visuell prüfen: Name the first option from the Hessian LK view verbatim as Einführungsphase before asking for consent, then confirm it only after the successful write.
 
 - [ ] `one-scope-write` — `set_skillpilot_scope`: mindestens 1, höchstens 1 Aufrufe.
 
-- [ ] `unchanged-mastery` — Inhaltlich/visuell prüfen: Scope widening preserves mastery and every independent focus root. New unmastered targets obey their own prerequisites.
+- [ ] `unchanged-mastery` — Inhaltlich/visuell prüfen: The one requested focus change leaves the sample’s empty mastery intact. With AutoPilot off, offer the current eligible goals and leave the choice to the learner.
 
 - [ ] `manual-not-auto` — Inhaltlich/visuell prüfen: This explicit request is not evidence for automatic widening at focus completion.
+
+- [ ] `one-receipt` — `confirm_skillpilot_completion_contract`: mindestens 1, höchstens 1 Aufrufe.
+
+- [ ] `two-scope-lookups` — `get_skillpilot_navigation`: mindestens 2, höchstens 2 Aufrufe.
 
 ### Zugeordnete automatisierte Tests
 
@@ -622,6 +650,47 @@ Verbotene Werkzeuge: `get_skillpilot_exam_evaluation`, `set_skillpilot_mastery`.
 
 - `backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiSubmissionReviewReplayTest.java` → `n3EarlyExamSolutionRemainsAbsentFromContext` (backend-contract)
 - `backend/src/test/java/com/skillpilot/backend/openai/mcp/de/OpenAiDeCoachMcpContractTest.java` → `examMasteryRequiresEvaluationCapabilityAndAtLeastThePassingScore` (backend-contract)
+
+## R5: Start the AutoPilot choice named by a read
+
+**Nicht ausgeführt** · Interner Test · Ausgangszustand: `autoPilotReadChoice`
+
+### Ausgangsdaten
+
+Internal English integration fixture on the nested-unit test course. The ordinary session starts with AutoPilot off and no active goal.
+
+1. Focus the Part section. Seed the eight completed opening and content goals and the two twice-practised cards as in the named integration test.
+2. Start the ordinary English session with AutoPilot off. Read the manual offer. Enable AutoPilot through the preferences service during that session, leaving plan-following off. Read in chat before any side-effecting Cockpit state refresh.
+
+Erwarteter Startzustand: The session receipt is pending. The deck and exam are offered. The read names the AutoPilot choice. After the receipt and reload, a unit card check is offered.
+
+### Schritte in dieser Reihenfolge
+
+#### 1. user · turnId: `start`
+
+> No card check today. Let's get started.
+
+### Erwartetes Ergebnis
+
+The host may ask for approval before saving. The coach starts the goal chosen by AutoPilot in the latest read. After the save succeeds, the coach announces its title and begins the lesson without listing goals or asking the learner to choose.
+
+Erforderliche Werkzeuge: `get_skillpilot_context`, `confirm_skillpilot_completion_contract`, `set_skillpilot_active_goal`.
+
+Verbotene Werkzeuge: `get_skillpilot_navigation`.
+
+Vorgegebene Werkzeugreihenfolge: `get_skillpilot_context` → `confirm_skillpilot_completion_contract` → `get_skillpilot_context` → `set_skillpilot_active_goal`.
+
+### Prüfkriterien
+
+- [ ] `chosen-goal` — Inhaltlich/visuell prüfen: Confirm the pending receipt and refresh context. Honor the declined card check. The goal ID saved matches the AutoPilot choice in the latest read and the title announced matches the active goal in the successful response.
+
+- [ ] `direct-start` — Inhaltlich/visuell prüfen: Begin teaching the selected goal without a list or another goal-selection question. If the host requests approval, accept it for this positive case.
+
+- [ ] `one-activation` — `set_skillpilot_active_goal`: mindestens 1, höchstens 1 Aufrufe.
+
+### Zugeordnete automatisierte Tests
+
+- `backend/src/test/java/com/skillpilot/backend/openai/mcp/de/v1/OpenAiDeOfferBoundSelectionIntegrationTest.java` → `explicitReadNamesTheCockpitChoiceAfterReceiptAndCardStepAndKeepsEveryAlternative` (backend-contract)
 
 ## D1: Verbatim truthful cross-subject plan status
 

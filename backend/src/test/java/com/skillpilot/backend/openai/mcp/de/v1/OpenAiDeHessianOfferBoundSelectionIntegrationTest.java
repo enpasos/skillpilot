@@ -90,6 +90,49 @@ class OpenAiDeHessianOfferBoundSelectionIntegrationTest {
 
     @AfterEach void clearAuthentication() { SecurityContextHolder.clearContext(); }
 
+    @Test
+    void p1OrdinaryEnglishStartTeachesLinearAlgebraAndReturnsTheActiveSuccessor() throws Exception {
+        String course = "3bdc6a37-9468-50ab-aee4-0a6180db477b";
+        String opening = "836fcf37-e661-5eeb-926c-b53ae0227ef4";
+        String successorId = "af04325b-61dd-5b5a-a156-27483f60ec4d";
+        learnerId = learners.createLearner().getSkillpilotId();
+        learners.setCurriculumFromPublicCatalog(learnerId, course);
+        learners.setPreferences(learnerId, null, true, null, null, false);
+        assertThat(learners.getPersonalizationPlan(learnerId).required()).isFalse();
+        assertThat(masteryRepository.findByLearner_SkillpilotId(learnerId)).isEmpty();
+        assertThat(activeGoalId()).isNull();
+
+        launchSession("en");
+        assertThat(activeGoalId()).isEqualTo(opening);
+        JsonNode pending = context();
+        assertThat(pending.at("/completionContract/status").asText()).isEqualTo("pending");
+        successful(OpenAiDeV1McpContractAdapter.CONFIRM_COMPLETION_CONTRACT,
+                Map.of("receiptCapability", pending.at("/completionContract/receiptCapability").asText()));
+        JsonNode first = context();
+        assertThat(first.path("interactionMode").asText()).isEqualTo("orientation");
+        assertThat(first.at("/activeGoal/goalId").asText()).isEqualTo(opening);
+        assertThat(first.at("/activeGoal/title").asText()).isEqualTo("Start Linear Algebra");
+        assertThat(first.path("goalVisualization").isObject()).isFalse();
+
+        // The learner responds to the opening. The coach closes positively and waits for a separate reply.
+        assertThat(context().at("/activeGoal/goalId").asText()).isEqualTo(opening);
+        assertThat(masteryRepository.findByLearner_SkillpilotId(learnerId)).isEmpty();
+        JsonNode closing = context();
+        assertThat(closing.at("/activeGoal/goalId").asText()).isEqualTo(opening);
+        JsonNode saved = successful(OpenAiDeV1McpContractAdapter.SET_MASTERY, writeArgs(Map.of("goalId", opening)));
+        assertThat(masteryRepository.findByLearner_SkillpilotId(learnerId)).singleElement().satisfies(row -> {
+            assertThat(row.getGoalKey()).isEqualTo(opening);
+            assertThat(row.getValue()).isEqualTo(1.0);
+        });
+        JsonNode successor = saved.path("context");
+        assertThat(successor.at("/activeGoal/goalId").asText())
+                .as("active successor: %s", successor.path("activeGoal")).isEqualTo(successorId);
+        assertThat(successor.at("/activeGoal/title").asText()).isEqualTo("Start the vector refresher");
+        assertThat(activeGoalId()).isEqualTo(successorId);
+        assertThat(successor.path("goalVisualization").isObject()).isFalse();
+        assertThat(optionIds(successor)).isEmpty();
+    }
+
     /** E.1 focused, both openings done, no plans. The write accepts exactly the offer. */
     @Test
     void hessianE1StartsExactlyWhatItOffers() throws Exception {
@@ -483,16 +526,20 @@ class OpenAiDeHessianOfferBoundSelectionIntegrationTest {
     }
 
     private void newSession() throws Exception {
-        session = sessions.createFirstPartyLaunch(learnerId,
-                new OpenAiDeCoachStartRequest("de", "web-start", null, true, null)).learningSessionId();
-        SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(session, null, List.of(
-                new SimpleGrantedAuthority("SCOPE_" + OpenAiDeV1McpContractAdapter.READ_SCOPE),
-                new SimpleGrantedAuthority("SCOPE_" + OpenAiDeV1McpContractAdapter.WRITE_SCOPE))));
-        published = new OpenAiDePublishedActions(mapper, transactions, this::call);
+        launchSession("de");
         JsonNode pending = context().path("completionContract").path("receiptCapability");
         if (pending.isTextual()) {
             successful(OpenAiDeV1McpContractAdapter.CONFIRM_COMPLETION_CONTRACT, Map.of("receiptCapability", pending.asText()));
         }
+    }
+
+    private void launchSession(String locale) throws Exception {
+        session = sessions.createFirstPartyLaunch(learnerId,
+                new OpenAiDeCoachStartRequest(locale, "web-start", null, true, null)).learningSessionId();
+        SecurityContextHolder.getContext().setAuthentication(new UsernamePasswordAuthenticationToken(session, null, List.of(
+                new SimpleGrantedAuthority("SCOPE_" + OpenAiDeV1McpContractAdapter.READ_SCOPE),
+                new SimpleGrantedAuthority("SCOPE_" + OpenAiDeV1McpContractAdapter.WRITE_SCOPE))));
+        published = new OpenAiDePublishedActions(mapper, transactions, this::call);
     }
 
     private String activeGoalId() { return learnerRepository.findById(learnerId).orElseThrow().getActiveGoalId(); }

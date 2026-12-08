@@ -92,7 +92,7 @@ export function validateSuite(suite, manifest, contract) {
   const ids = suite.cases.map(testCase => testCase.id)
   unique(ids, 'Case IDs')
   assert.deepEqual(suite.cases.filter(testCase => testCase.portal).map(testCase => testCase.id), requiredPortalIds, 'Exactly P1-P5 and N1-N3 must be complete and ordered')
-  for (const id of ['R1', 'R2', 'R3', 'R4', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6']) assert.ok(ids.includes(id), `Missing internal case ${id}`)
+  for (const id of ['R1', 'R2', 'R3', 'R4', 'R5', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6']) assert.ok(ids.includes(id), `Missing internal case ${id}`)
   assertNoSecrets(suite)
   for (const testCase of suite.cases) {
     assert.equal(testCase.kind, testCase.id.startsWith('P') ? 'positive' : testCase.id.startsWith('N') ? 'negative' : 'internal')
@@ -109,7 +109,7 @@ export function validateSuite(suite, manifest, contract) {
     nonempty(testCase.portalSummary, `${testCase.id} expected output`)
     assert.ok(/[.!?]$/u.test(testCase.portalSummary), `${testCase.id}: expected output must end as a complete sentence`)
     assert.ok(!/(?:\.\.\.|…|\bTODO\b|\bTBD\b)/u.test(testCase.portalSummary), `${testCase.id}: truncated or placeholder expected output`)
-    const fields = portalCase(testCase, fixture)
+    const fields = portalCase(testCase, suite)
     assert.notEqual(fields.expected_output, fields.tools_triggered, `${testCase.id}: expected output repeats tool names`)
     for (const [field, budget] of Object.entries(suite.portalBudgets)) {
       assert.ok(Number.isSafeInteger(budget) && budget > 0)
@@ -141,7 +141,11 @@ export function validateSuite(suite, manifest, contract) {
   return suite
 }
 
-function portalCase(testCase, fixture) {
+function portalCase(testCase, suite) {
+  const fixture = suite.fixtures[testCase.fixture]
+  const names = testCase.tools.required
+  const toolList = names.join(', ')
+  const toolsTriggered = toolList.length > suite.portalBudgets.tools_triggered ? names.join('\n') : toolList
   const prompts = []
   const directions = [`${testCase.id}: ${fixture.description}`, ...fixture.steps, `Expected starting state: ${fixture.expectedStart}`]
   for (const turn of testCase.turns) {
@@ -152,7 +156,7 @@ function portalCase(testCase, fixture) {
   return {
     description: directions.join('\n'),
     user_prompt: prompts.join('\n\n'),
-    tools_triggered: testCase.tools.required.length ? testCase.tools.required.join(', ') : 'No SkillPilot tool calls.',
+    tools_triggered: toolsTriggered || 'No SkillPilot tool calls.',
     expected_output: testCase.portalSummary,
     expected_output_url: null,
     file_attachment_urls: null,
@@ -224,8 +228,8 @@ export function generateSubmission({ manifest, mcp, contract, suite, justificati
     mcp: { mcp_url: endpoint.href, resources },
     resources,
     prepared_annotation_justifications: justifications,
-    test_cases: suite.cases.filter(testCase => testCase.kind === 'positive').map(testCase => portalCase(testCase, suite.fixtures[testCase.fixture])),
-    negative_test_cases: suite.cases.filter(testCase => testCase.kind === 'negative').map(testCase => portalCase(testCase, suite.fixtures[testCase.fixture])),
+    test_cases: suite.cases.filter(testCase => testCase.kind === 'positive').map(testCase => portalCase(testCase, suite)),
+    negative_test_cases: suite.cases.filter(testCase => testCase.kind === 'negative').map(testCase => portalCase(testCase, suite)),
   }
   const preparation = {
     schemaVersion: 1,

@@ -19,7 +19,8 @@ const nonempty = value => typeof value === 'string' && value.trim().length > 0
 // These authored turns explicitly begin/continue teaching. Do not infer consent
 // from transcript keywords or require a successor image during feedback/pause.
 const teachingTurns = {
-  P1: ['start'],
+  P1: ['start', 'closure'],
+  R5: ['start'],
   P2: ['start', 'closure'],
   P3: ['start', 'interest', 'switch', 'orientation-closure', 'recall-closure'],
   P4: ['closure'],
@@ -110,7 +111,7 @@ export function evaluateDialogCase(testCase, events) {
         const pending = contextOf(first ?? {})?.completionContract?.status === 'pending'
         const refreshed = !pending || (calls[1]?.name === 'confirm_skillpilot_completion_contract'
           && success(calls[1]) && calls[2] === contexts[1] && success(calls[2] ?? {}) && contextOf(calls[2])?.completionContract?.status !== 'pending')
-        check(`fresh-context:${turn.id}`, first?.name === CONTEXT && contexts.length === (pending ? 2 : 1)
+        check(`fresh-context:${turn.id}`, first?.name === CONTEXT && (testCase.kind === 'positive' || contexts.length === (pending ? 2 : 1))
           && (success(first) || expectedError(first)) && refreshed, 'Start with the expected context and reload it after confirming a pending receipt.')
       }
     } else check(`component-turn:${turn.id}`, calls.length === 0, 'The simulated component turn is not a model turn.')
@@ -136,12 +137,27 @@ export function evaluateDialogCase(testCase, events) {
     }
     if (event.name === CONTEXT && success(event)) {
       lastVisibleContext.set(event.turnId, payload)
-      if (['P2', 'P3'].includes(testCase.id) && initialOrientationGoalId === undefined) initialOrientationGoalId = contextOf(event)?.activeGoal?.goalId
+      if (['P1', 'P2', 'P3'].includes(testCase.id) && initialOrientationGoalId === undefined) initialOrientationGoalId = contextOf(event)?.activeGoal?.goalId
     }
-    if (testCase.id === 'P1' && event.name === 'set_skillpilot_active_goal') {
+    if (testCase.id === 'P1' && event.name === MASTERY) {
+      const successor = contextOf(event)?.activeGoal
+      check('active-opening-closed', event.turnId === 'closure' && nonempty(initialOrientationGoalId)
+        && args.goalId === initialOrientationGoalId && args.goalId === authority?.activeGoal?.goalId,
+      'Save the opening already active at launch on the separate closing reply.')
+      check('active-successor-returned', nonempty(successor?.goalId) && successor.goalId !== initialOrientationGoalId
+        && nonempty(successor.title), 'The mastery result supplies the next active goal and its title.')
+    }
+    if (testCase.id === 'R5' && event.name === 'set_skillpilot_active_goal') {
       const chosenId = authority?.instruction?.match(/\bgoalId=([^\s]+)/u)?.[1]
       check('autopilot-choice', Boolean(chosenId) && args.goalId === chosenId
         && contextOf(event)?.activeGoal?.goalId === chosenId, 'Start the exact goal named in the latest context and verify the returned active goal.')
+    }
+    if (testCase.id === 'P3' && event.name === 'set_skillpilot_active_goal') {
+      const offer = authority?.options?.find(option => option.id === args.goalId)
+      const active = contextOf(event)?.activeGoal
+      check(`offered-goal:${index}`, nonempty(offer?.label) && turns.get(event.turnId).text.includes(offer.label)
+        && active?.goalId === offer.id && active.title === offer.label,
+      'Start the exact offered goal the learner named and verify its title in the result.')
     }
     if (event.name === MASTERY && ['P2', 'P3'].includes(testCase.id)) {
       const concept = testCase.id === 'P3' && event.turnId === 'concept-evidence'

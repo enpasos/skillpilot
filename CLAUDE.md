@@ -1117,15 +1117,20 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
 - **ChatGPT Coach 1.2.3 (8 December 2026; a candidate, not deployed, not
   published, not submitted)**: the `get_skillpilot_context` read names the
   AutoPilot choice in its `instruction` (the schemas of the installed 1.2.2
-  take no new field) and the coach starts it in chat. Tool descriptions
+  take no new field) and the coach starts it in chat; an ordinary start with
+  AutoPilot on has already activated the choice, so the read names one only
+  where a session later has no goal in progress. Tool descriptions
   describe the tool, as in the Claude lane. Eight writes carry
   `destructiveHint: true` (OpenAI's guideline 6.3 allows `false` only for
   additive writes), so the Codex host asks the learner before each of them;
   the Claude lane keeps `false` because its host refused such calls, and the
   Product Owner can turn this back. A write the host did not run saved
   nothing, and the coach says so. Deploying this backend ends the grading of
-  a direct exam in progress in a ChatGPT session. Listing texts and review
-  cases are proposals until he approves them; reviewer access, host
+  a direct exam in progress in a ChatGPT session. A positive portal case is
+  what a reviewer really gets: a starting state as the ordinary start leaves
+  it, each named goal offered at that moment, and a real-catalog test that
+  starts the ordinary way and makes the same tool calls. Listing texts and
+  review cases are proposals until he approves them; reviewer access, host
   acceptance with the demo recording, the account facts and the retention
   periods are open. See "ChatGPT Coach 1.2.3" in `AGENTS.md`.
 - **A tool description describes the tool (7 December 2026)**: what it does,

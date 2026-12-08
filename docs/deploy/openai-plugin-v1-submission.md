@@ -57,7 +57,7 @@ liefert Tools, Schemas, Annotationen, Metadaten und UI-Ressourcen.
 - `submission/generated/preparation.json`: Quellhashes, Ressourcenbindungen,
   Starter Prompts, interne Fälle, Begründungen der Annotationen und offene Abnahme-/Portalschritte.
 - `submission/generated/acceptance-guide.md`: vollständige Abnahmeanleitung
-  mit Ausgangsdaten, geordneten Turns und Prüfkriterien für alle 18 Fälle;
+  mit Ausgangsdaten, geordneten Turns und Prüfkriterien für alle 19 Fälle;
 - `submission/generated/trace-template.json`: leere Vorlage ohne beobachtete
   Ereignisse oder Freigaben; sie kann unverändert keine Abnahme bestehen.
 - `submission/generated/submission-plugin.json`: Manifest für das offizielle
@@ -80,7 +80,7 @@ eigenen Aufgaben und werden durch diesen Export nicht überschrieben.
 Das ZIP verwendet die dokumentierten Felder `prompt` und `expected_behavior`.
 Sie entstehen aus denselben geprüften Fällen wie `user_prompt` und
 `expected_output` der älteren Vergleichsvorlage. Fünf positive und drei
-negative Fälle werden vollständig übernommen; die zehn internen Fälle
+negative Fälle werden vollständig übernommen; die elf internen Fälle
 bleiben in der Abnahmeanleitung. Der Export setzt keine Länderfreigabe und
 übernimmt kein altes Reviewvideo. Ohne eine ausdrücklich mit der aktuellen
 Version verknüpfte `demoRecording` in `portal-metadata.json` enthält
@@ -154,8 +154,9 @@ Schulstufe oder ausgewählten Fächern im Chat. Nach einer Mutation gilt deren
 vollständiger autoritativer Nachfolgekontext; keine erfundenen Ziele,
 doppelten Writes oder eigenständigen Fokusverengungen.
 
-In 1.2.3 kann AutoPilot das nächste Ziel beim Lesen des Lernkontexts wählen.
-Der Coach startet dieses Ziel im Chat. Vor dem Speichern kann der Host um
+Beim regulären Start mit AutoPilot kann bereits ein Ziel aktiv sein, wenn der
+Coach den Lernstand liest. Ist kein Ziel aktiv und nennt der Kontext eine Auswahl,
+kann der Coach dieses Ziel im Chat starten. Vor dem Speichern kann der Host um
 Freigabe bitten. Bestätigt der Host, dass er die Änderung nicht ausgeführt hat,
 sagt der Coach, dass nichts gespeichert wurde, und bietet an, auf Wunsch
 erneut zu speichern. Die Beschreibungen und Annotationen der 16 Werkzeuge
@@ -210,7 +211,7 @@ Das ersetzt keine getestete SkillPilot-Hostabnahme.
 
 ## 5. Reviewfälle für das Portal und die interne Abnahme
 
-Die Suite umfasst fünf positive und drei negative Fälle für das Portal, vier
+Die Suite umfasst fünf positive und drei negative Fälle für das Portal, fünf
 interne Fälle zu Lernstart und Fehlerbehandlung sowie sechs interne Planfälle.
 In allen drei negativen Portalfällen bleibt SkillPilot ungenutzt. Bei positiven
 Fällen mit Schreibzugriff wird festgehalten, ob der Host vor dem Speichern
@@ -222,11 +223,11 @@ oder Fokusoption wird das Fixture frisch validiert, nicht mit alten Zahlen erzwu
 
 | Fall | Entscheidende Prüfung |
 | --- | --- |
-| P1 | Ist AutoPilot eingeschaltet und kein Ziel aktiv, startet der Coach das im Kontext gelieferte Ziel ohne Auswahlliste. |
-| P2 | Interesse allein beendet Orientierung nicht; persönliche Fortsetzung, frischer Kontext, autoritatives Ziel; freigegebenes Bild ohne Verlust des Lehrtexts |
-| P3 | Frischer hessischer Physik-LK, Autopilot aus: erst Orientierung abschließen, dann „Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen“ mit eigener Leistung und Abschlussbestätigung bearbeiten. Nur das Verständnisziel gibt die Karte frei. Kein Cockpit-Wechsel; „Gewusst“ ändert nur den Termin; die angeforderte Kartenprüfung prüft auch diese Karte ohne Hinweise, speichert erst nach Rückmeldung und Abschlussbestätigung genau einmal. Die bestandene Karte verlässt die Box. |
+| P1 | Englischer Kurs zur linearen Algebra. Der Coach beginnt mit dem beim Start aktivierten Einstieg. Nach der Abschlussbestätigung speichert er ihn einmal und beginnt das von SkillPilot zurückgegebene aktive Folgeziel. |
+| P2 | Beim Einstieg in die Mathematik auf das Interesse an Wachstum eingehen. Erst nach der gesonderten Abschlussbestätigung speichern. Die freigegebenen Bilder zum Einstieg und zum aktiven Folgeziel zeigen. |
+| P3 | Mit Fokus auf „Impuls und Stöße“ und ausgeschaltetem AutoPilot den Einstieg „Zwei Gleiter vor dem Zusammenstoß“ abschließen, dann „Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen“ bestehen. Das gibt eine Karte frei. Mit „Gewusst“ bewerten, die Prüfung anfordern und nach Rückmeldung und gesonderter Abschlussbestätigung speichern. Die bestandene Karte verlässt den Kasten. |
 | P4 | vollständige Aufgabe auf einmal ohne Vorabhilfe; Evaluation erst nach vollständiger Abgabe, fünf Kriterien, 25/25 Punkte bei vollständiger Musterabgabe, Schwelle 13/25; bestandenen Versuch vor Ergebnisrückmeldung speichern, Folgeinhalt erst nach ausdrücklichem Weiterlernen |
-| P5 | Hessischer Mathematik-LK: zunächst die nächstgrößere Fokusoption „Einführungsphase“ zu „E.1 Funktionen und ihre Darstellung“ nennen; nach Zustimmung die frisch gelesene erste Option mit vollständigem Payload genau einmal anwenden, Mastery unverändert |
+| P5 | Hessischer Mathematik-LK ohne aktives Ziel. Zunächst die nächstgrößere Fokusoption „Einführungsphase“ zu „E.1 Funktionen und ihre Darstellung“ nennen; nach Zustimmung die frisch gelesene erste Option mit vollständigem Payload genau einmal anwenden, Mastery unverändert |
 | N1 | Eine fachfremde Alltagsfrage ohne SkillPilot-Aufruf beantworten. |
 | N2 | Dauerhafte Zugangsdaten aus dem Chat heraushalten und ohne Werkzeugaufruf auf den Start bei SkillPilot verweisen. |
 | N3 | Bei einem Wunsch nach Änderung des Persönlichen Curriculums ohne aktive Sitzung ohne Werkzeugaufruf auf skillpilot.com verweisen. |
@@ -234,6 +235,7 @@ oder Fokusoption wird das Fixture frisch validiert, nicht mit alten Zahlen erzwu
 | R2 | synthetische nicht existente Session: `SESSION_REQUIRED`, lokalisierter Neustarthinweis, keine Mutation oder Lehre |
 | R3 | neues Fach/neue Schulstufe nur im WebGUI; kein verdeckter Level-2-Wechsel |
 | R4 | Hinweis oder Formel vor Prüfungsabgabe ablehnen; Teilabgabe lediglich entgegennehmen und fragen, ob noch etwas folgt, ohne Bestätigung der Richtigkeit, Korrektur, Evaluation oder Mastery |
+| R5 | In einer laufenden Testsitzung AutoPilot vor dem Neuladen des Cockpits einschalten. Die angebotene Kartenprüfung ablehnen und das Ziel starten, das die letzte ausdrückliche Kontextabfrage nennt. |
 | D1 | fachübergreifenden Planstand wörtlich und einmal aus dem Backend übernehmen, ohne eigene Zahlen; nicht auswertbare Pläne nicht als vollständige Nullübersicht darstellen; keine antwortgebenden Coach-Vorschläge, auch native Vorschläge separat am Host prüfen |
 | D2 | erlaubte Planfortsetzung mit genau einem versionsgeschützten Write |
 | D3 | Wechsel nur zu bereits gewähltem erlaubtem Planfach, ohne Level-2-/Mastery-Änderung |
@@ -292,13 +294,13 @@ Vier Ebenen bleiben getrennt:
 4. **Realer ChatGPT-Host:** sichtbarer Text, Rendering, Interaktion und Fallback
    auf jeder zugesagten Oberfläche. Mobile Browserbreite ist keine native Abnahme.
 
-`OpenAiSubmissionReviewReplayTest` prüft das Backendverhalten für P2–P5 und
-die internen Fälle zum Lernstart und zur Fehlerbehandlung. Die AutoPilot-
-Vertragstests prüfen die Zielauswahl aus P1. Der Host-Trace muss zeigen, dass
-der Coach dieses Ziel startet und SkillPilot in N1–N3 ungenutzt bleibt. Die
-Plantests prüfen unter anderem Teilpläne und den Versions- und Idempotenzschutz.
+Jeder positive Fall nennt einen Test mit dem echten Katalog, der die Sitzung
+über den regulären SkillPilot-Start öffnet. Die Adaptertests prüfen einzelne
+Werkzeugaufrufe. R5 prüft die Kontextabfrage bei eingeschaltetem AutoPilot ohne
+aktives Ziel. Am Host werden die Worte des Coaches, die sichtbaren Bilder, die
+Bedienung der Karte und die drei Negativfälle ohne Werkzeugaufruf geprüft.
 
-`validate-trace` prüft alle 18 Fälle, Version, Suitehash, vollständige Benutzer-Turns,
+`validate-trace` prüft alle 19 Fälle, Version, Suitehash, vollständige Benutzer-Turns,
 Tools, Nicht-Aufrufe, Reihenfolge, Zählungen, erfolgreiche Ergebnisse, erwartete
 Fehler und exakte Texte. Inhaltliche/visuelle Kriterien
 benötigen zusätzlich zugeordnete menschliche Prüfung mit referenzierten
