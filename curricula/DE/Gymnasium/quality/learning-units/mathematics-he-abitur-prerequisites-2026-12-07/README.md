@@ -1,6 +1,6 @@
 # Paket MA: fachliche Voraussetzungen der 27 hessischen Abituraufgaben in Mathematik
 
-Stand: 7. Dezember 2026, Korrekturfassung nach dem unabhängigen Review, ergänzt um Regel R7. Basis: `bd601fde4d` (Paket MS). Zweig
+Stand: 7. Dezember 2026, Korrekturfassung nach dem unabhängigen Review, ergänzt um Regel R7 (seit dem 8. Dezember in allen Ansichten). Basis: `bd601fde4d` (Paket MS). Zweig
 `feat/mathe-he-abitur-voraussetzungen`.
 
 Die 27 hessischen Abitur-Prüfungsvorschläge im Mathematikkatalog (13 Grundkurs, 14 Leistungskurs, Cluster
@@ -49,9 +49,9 @@ Die Kanten sind fachliche Zuordnungen, keine Quellbehauptung. Aufgabentexte, Mus
   geprüften Ziele und was die Musterlösung benutzt.
   - Sonst bleibt sie auf dem Stand von R5: nur `71cec9fb`, `coveredGoalIds: []`. Sie bleibt dann nach Regel 3 der
     Einheitenregel in „Prüfungsvorschläge“.
-  - R7 gilt für alle sechs betroffenen Aufgaben gleich, ohne Ausnahme: GK A1, GK B2, LK A1, LK A3, LK A5 und LK C1.
-    Gemessen sind die Plätze in den acht hessischen Ansichten; das Urteil ist in allen vier Ansichten eines Kurses
-    gleich.
+  - R7 gilt in jeder Ansicht, die die Aufgabe führt, nicht nur in Hessen, und ohne Ausnahme. Betroffen sind acht
+    Aufgaben: GK A1, GK B2, GK C1, LK A1, LK A3, LK A5, LK B1 und LK C1. Gemessen in allen 28 Ansichten, die
+    Abituraufgaben führen (8 hessische, 20 aus Brandenburg, Berlin, Bremen, Hamburg und bundesweit).
 
 ### Warum Befund 3 nicht umgesetzt ist
 
@@ -63,17 +63,17 @@ angenommene Modell für alle Prüfungen des Katalogs, nicht eine Eigenheit diese
 Bestehensgrenze oder geänderte offizielle Aufgaben kämen nicht in Frage. Die Antwort auf Befund 3 ist deshalb die
 engere Kantenwahl nach R1, nicht eine andere Grenze.
 
-Dasselbe gilt für frühere Bestehensnachweise: Wer eine der 12 Aufgaben mit Kanten schon bestanden hat, dem erlässt
+Dasselbe gilt für frühere Bestehensnachweise: Wer eine der 10 Aufgaben mit Kanten schon bestanden hat, dem erlässt
 das Bestehen jetzt deren Hülle. Es wird keine Mastery geschrieben, der Abschluss ist abgeleitet.
 
 
 ## Änderung im Katalog
 
-- 12 Aufgaben verlangen statt `71cec9fb` zusammen 18 fachliche Kanten. Mathematik hat damit 1.618
-  `requires`-Kanten (vor MA 1.612, in der ersten Fassung 1.641, vor R7 1.622).
-- Fünfzehn Aufgaben behalten nur `71cec9fb`: neun nach R5, sechs nach R7.
-- Alle 27 Aufgaben haben jetzt das Feld `examData.coveredGoalIds`, die fünfzehn ohne Kante mit `[]`. Die zwölf
-  übrigen haben zusammen 30 Anrechnungen (vor R7 45, erste Fassung 82). Vor MA war das Feld bei keiner der 27
+- 10 Aufgaben verlangen statt `71cec9fb` zusammen 14 fachliche Kanten. Mathematik hat damit 1.616
+  `requires`-Kanten (vor MA 1.612, in der ersten Fassung 1.641, vor R7 1.622, mit R7 nur in Hessen 1.618).
+- Siebzehn Aufgaben behalten nur `71cec9fb`: neun nach R5, acht nach R7.
+- Alle 27 Aufgaben haben jetzt das Feld `examData.coveredGoalIds`, die siebzehn ohne Kante mit `[]`. Die zehn
+  übrigen haben zusammen 21 Anrechnungen (vor R7 45, erste Fassung 82). Vor MA war das Feld bei keiner der 27
   Aufgaben gesetzt.
 - Sonst ändert sich im Katalog nichts: kein Ziel, kein Text, keine Geltung, keine Kante außerhalb der 27 Aufgaben.
 - `validate:graph` und `check:transitive-minimality` sind grün.
@@ -103,7 +103,7 @@ schließt die Oberstufe ab, weil ihre geprüften Ziele in mehreren Halbjahren li
 | GK A9 | `64a8a44d` | `6053aeda` | `71cec9fb` | `[]` | bleibt in „Prüfungsvorschläge“ (prüft kein Ziel vollständig) |
 | GK B1 | `53de0639` | `886caebc`, `1511b39a`, `fec30a5a`, `848af536` | `886caebc`, `1511b39a` | `886caebc`, `1511b39a`, `c65ecabf` | schließt ab „Sekundarstufe II“ |
 | GK B2 | `377e1f12` | `1511b39a`, `23c8b5f9`, `c1c80b80` | `71cec9fb` | `[]` | bleibt in „Prüfungsvorschläge“ (R7) |
-| GK C1 | `3449ecb6` | `ef1524f1`, `bd3576b8` | `ef1524f1`, `bd3576b8` | `ef1524f1`, `bd3576b8`, `3def350a`, `ea4bd128` | wandert nach „Q2: Analytische Geometrie, Lineare Algebra und Vertiefung der Analysis“ |
+| GK C1 | `3449ecb6` | `ef1524f1`, `bd3576b8` | `71cec9fb` | `[]` | bleibt in „Prüfungsvorschläge“ (R7) |
 | GK D1 | `c2f6b981` | `2a1158e5`, `3e974075`, `9de07e13` | `9de07e13` | `9de07e13`, `e495fa38` | wandert nach „Bernoulli-Ketten und Binomialwahrscheinlichkeiten“ (Q3.2) |
 | LK A1 | `57c6506d` | `49f9059a`, `350fc8b1`, `0272c501` | `71cec9fb` | `[]` | bleibt in „Prüfungsvorschläge“ (R7) |
 | LK A2 | `3a2d5b64` | `12f4b957` | `12f4b957` | `12f4b957`, `c65ecabf` | wandert nach „Q1.4 Integrationsmethoden“ |
@@ -115,7 +115,7 @@ schließt die Oberstufe ab, weil ihre geprüften Ziele in mehreren Halbjahren li
 | LK A8 | `4a906a0c` | `72dfc164` | `72dfc164` | `72dfc164` | wandert nach „Vertiefungen zur Vektorrechnung“ (Q2.3) |
 | LK A9 | `4e0291cf` | `edaf0bb4` | `edaf0bb4` | `edaf0bb4` | wandert nach „Lage zweier Ebenen und Scharen (LK)“ (Q2.3) |
 | LK A10 | `0c36723f` | `837b015a` | `71cec9fb` | `[]` | bleibt in „Prüfungsvorschläge“ (prüft kein Ziel vollständig) |
-| LK B1 | `68a262fc` | `164921f6`, `1511b39a`, `6aed5be9`, `e9114fc2` | `164921f6`, `e9114fc2` | `164921f6`, `e9114fc2`, `c65ecabf`, `e7350739`, `e9ad45b9` | schließt ab „Sekundarstufe II“ |
+| LK B1 | `68a262fc` | `164921f6`, `1511b39a`, `6aed5be9`, `e9114fc2` | `71cec9fb` | `[]` | bleibt in „Prüfungsvorschläge“ (R7) |
 | LK B2 | `5d3fd2c4` | `49f9059a`, `6ca8ad6b`, `b3604df4`, `f4935b24`, `647888d2` | `49f9059a`, `6ca8ad6b`, `647888d2` | `49f9059a`, `6ca8ad6b`, `647888d2`, `7feaaebd`, `993a14e8` | schließt ab „Sekundarstufe II“ |
 | LK C1 | `000b2764` | `5e893892`, `8d893e63`, `3d4d510c` | `71cec9fb` | `[]` | bleibt in „Prüfungsvorschläge“ (R7) |
 | LK D1 | `6eb917e6` | `2a1158e5`, `3e974075`, `9de07e13` | `9de07e13` | `9de07e13` | wandert nach „Bernoulli-Ketten und Binomialwahrscheinlichkeiten“ (Q3.2) |
@@ -190,10 +190,11 @@ Ziele der Tabelle:
 - `fec30a5a` Exponentialfunktionen für Wachstums- und Zerfallsvorgänge nutzen
 
 
-Im Grundkurs wandern drei Aufgaben (A8, C1, D1) in die Einheit dessen, was sie prüfen, A2 und B1 schließen die
-Oberstufe ab, und acht bleiben ohne geprüftes Ziel in „Prüfungsvorschläge“. Im Leistungskurs wandern fünf (A2, A4, A8,
-A9, D1), B1 und B2 schließen ab, sieben bleiben. Vor R7 waren es im Grundkurs fünf, zwei und sechs, im Leistungskurs
-neun, zwei und drei; die frühere Fassung dieses README nannte im Leistungskurs fälschlich elf wandernde Aufgaben.
+Im Grundkurs wandern zwei Aufgaben (A8, D1) in die Einheit dessen, was sie prüfen, A2 und B1 schließen die
+Oberstufe ab, und neun bleiben ohne geprüftes Ziel in „Prüfungsvorschläge“. Im Leistungskurs wandern fünf (A2, A4,
+A8, A9, D1), B2 schließt ab, acht bleiben. Vor R7 waren es im Grundkurs fünf, zwei und sechs, im Leistungskurs neun,
+zwei und drei; mit R7 nur in Hessen drei, zwei und acht bzw. fünf, zwei und sieben. Eine frühere Fassung dieses
+README nannte im Leistungskurs vor R7 fälschlich elf wandernde Aufgaben.
 „Prüfungsvorschläge“ wird in keinem Kurs leer. `app/scripts/testTaskUnitPlacement.ts` (Abschnitt 4b) hält
 die Grundkursplätze fest.
 
@@ -244,7 +245,7 @@ Aufgaben in „Prüfungsvorschläge“, und ihr Bestehen erlässt kein Fachziel.
 Kante. Die erste Fassung dieses README sagte fälschlich, das Feld fehle (Befund 10). Weil GK A9 jetzt nur die
 Eröffnung verlangt, erlässt ein Bestehen auch nicht mehr Varianz und Standardabweichung (Befund 4).
 
-### Sechs Aufgaben nach R7
+### Acht Aufgaben nach R7
 
 Diese Aufgaben prüfen Ziele vollständig, landeten mit diesen Kanten aber vor Inhalt, den sie brauchen. Nach R7
 verlangen sie nur `71cec9fb` und haben `coveredGoalIds: []`. Zurückgehalten sind die vollständig geprüften Ziele der
@@ -258,9 +259,22 @@ Kanten und die Anrechnungen aus deren Hülle:
 | LK A3 `083079c3` | `d1910e24` | – | Q3.3 › „Hypothesen und Entscheidungsregel“ | Fehler erster und zweiter Art `4b58b855` im nächsten Kind von Q3.3 |
 | LK A5 `81798ff9` | `c65ecabf` | – | E.1 › „Funktionsbegriff, Definitions- und Wertemenge“ | Ableitung und Stammfunktion von $e^{2x-1}$: `d0a9e407` (E.4), Kettenregel `ae5010cc`, `23589682` (Q1.1) |
 | LK C1 `000b2764` | `5e893892`, `8d893e63`, `3d4d510c` | `10a33d93`, `6f09c97e` | Q2.4 › „Übergangsprozesse und Markov-Ketten“ | Grenzverhalten mit Matrizen `e4656e83` und das spätere Kind „Matrixpotenzen und Grenzverhalten (LK)“ `0de1e45c` in Q2.4 |
+| GK C1 `3449ecb6` | `ef1524f1`, `bd3576b8` | `3def350a`, `ea4bd128` | in zehn Grundkursansichten anderer Länder am Ende von „Körper, Flächen und Volumen im Raum“ (in Hessen am Ende von Q2, ohne Befund) | Der Lernplatz der verlangten Vorbereitung `bd3576b8` liegt im selben Halbjahr später in „Übungen“, ebenso der von `3def350a` (außer in Bremen) und in den bundesweiten, Bremer und Hamburger Ansichten der des teilweise geprüften `57b11e9a` |
+| LK B1 `68a262fc` | `164921f6`, `e9114fc2` | `c65ecabf`, `e7350739`, `e9ad45b9` | in sechs Leistungskursansichten (bundesweit, Bremen, Hamburg) am Ende von „Integralrechnung und Differenzialgleichungen“ (in Hessen schloss sie die Oberstufe ab) | Die Kettenregel `ae5010cc`, die die Musterlösung benutzt, liegt dort später in „Vertiefung der Analysis“ |
 
-Zusammen sind das 10 Kanten und 15 Anrechnungen. Ein Bestehen dieser Aufgaben erlässt jetzt nur noch die Eröffnung;
-vorher erließ es GK A1 67, GK B2 40, LK A1 40, LK A3 4, LK A5 30 und LK C1 8 atomare Ziele.
+Zusammen sind das 14 Kanten und 24 Anrechnungen. Ein Bestehen dieser Aufgaben erlässt jetzt nur noch die Eröffnung;
+vorher erließ es GK A1 67, GK B2 40, LK A1 40, LK A3 4, LK A5 30, LK C1 8, GK C1 23 und LK B1 51 atomare Ziele.
+
+R7 galt zuerst nur an den hessischen Plätzen (GK A1 bis LK C1 in der Tabelle). GK C1 und LK B1 kamen am
+8. Dezember dazu, als R7 für jede Ansicht entschieden wurde, die die Aufgabe führt. Ein kleinerer Eingriff hilft
+dort nicht (gemessen, außerhalb des Repositorys in `tmp/ma-handover/work4/`):
+
+- GK C1 nur ohne `bd3576b8`: In den vier hessischen Grundkursansichten wanderte sie neu nach „Ebene Figuren:
+  Eigenschaften …“, vor `bd3576b8`, `3def350a` und `ea4bd128`, die sie vollständig prüft, und vor drei weitere
+  benötigte Ziele. In den zehn anderen bliebe sie vor `bd3576b8`.
+- LK B1: Keine Kante führt über die Kettenregel `ae5010cc`; sie liegt in keiner der beiden Hüllen und ist nur Methode
+  der Musterlösung. Mit nur `164921f6` läge sie in sechs Ansichten vor der Kettenregel, mit nur `e9114fc2` in zehn vor
+  der Kettenregel und in zwölf vor Zielen, die sie vollständig prüft.
 
 LK A3 und LK C1 kämen mit einer Kante auf `4b58b855` bzw. `e4656e83` an den richtigen Platz, ein Kind später. Diese
 Ziele prüfen sie aber nur zum Teil, und R1 lässt solche Kanten nicht zu.
@@ -271,25 +285,25 @@ Gemessen in `de-he-gym-sekii-math-gk` und `de-he-gym-sekii-math-lk` mit Kursrege
 keine Aufgabe des Kurses über ihre Voraussetzungshülle abdeckt. Decks sind nicht gezählt; Codex hat sie
 mitgezählt und kommt auf dieselben Zahlen.
 
-| Kurs | reguläre gewöhnliche Ziele | eigene Pflicht vor MA | erste Fassung | vor R7 | jetzt |
-|---|---:|---:|---:|---:|---:|
-| Grundkurs | 409 | 164 | 145 | 153 | 153 |
-| Leistungskurs | 519 | 0 | 0 | 0 | 0 |
+| Kurs | reguläre gewöhnliche Ziele | eigene Pflicht vor MA | erste Fassung | vor R7 | R7 nur in Hessen | jetzt |
+|---|---:|---:|---:|---:|---:|---:|
+| Grundkurs | 409 | 164 | 145 | 153 | 153 | 156 |
+| Leistungskurs | 519 | 0 | 0 | 0 | 0 | 0 |
 
-R7 ändert daran nichts: Kein Ziel erhält eine eigene Bestehenspflicht zurück, weil andere Aufgaben die Ziele der sechs
-Aufgaben über ihre Hülle abdecken.
+R7 nur in Hessen änderte daran nichts, weil andere Aufgaben die Ziele der sechs Aufgaben über ihre Hülle abdecken.
+R7 in allen Ansichten gibt drei Grundkurszielen ihre eigene Pflicht zurück, wie vor MA: `bd3576b8`, `3def350a` und
+`ea4bd128`. Nur GK C1 deckte sie ab. Im Leistungskurs bleibt die eigene Pflicht bei 0.
 
 Gegenüber der ersten Fassung erhalten acht Grundkursziele ihre eigene Pflicht zurück: `2713980f`, `6053aeda`,
 `71d1fd4d`, `848af536`, `a9ed219d`, `d711bc18`, `d81bc960` und `e9ad45b9`. Kein Ziel verliert sie neu.
 
-Gegenüber dem Stand vor MA verlieren elf Grundkursziele ihre eigene Bestehenspflicht. Ein Bestehen der genannten
+Gegenüber dem Stand vor MA verlieren acht Grundkursziele ihre eigene Bestehenspflicht. Ein Bestehen der genannten
 Aufgabe erlässt sie nach R2 und R3:
 
 | Aufgabe | Ziele |
 |---|---|
 | GK A8 `5c56c1ee` | `7aa1abee` Punktprobe bei Geraden und Strecken in Parameterform durchführen · `525b1da9` Geraden und Strecken im Raum in Parameterform darstellen und Parameter deuten · `27cfa1b3` Lineare Gleichungssysteme in der Analytischen Geometrie systematisch lösen |
 | GK B1 `53de0639` | `886caebc` Asymptotisches Verhalten von Wachstumsmodellen im Kontext deuten · `4ae9e316` Begrenzte Wachstums- und Zerfallsprozesse aus Daten modellieren |
-| GK C1 `3449ecb6` | `bd3576b8` Sachprobleme mit Geraden und Ebenen modellieren · `3def350a` Schnittpunkt von Gerade und Ebene berechnen · `ea4bd128` Ebenengleichung aus geometrischen Bedingungen bestimmen |
 | GK D1 `c2f6b981` | `9de07e13` Inverse Fragestellungen zu Binomialverteilungen lösen · `aa00edfa` Binomialwahrscheinlichkeiten bestimmen und deuten · `9b6f4d7d` Die Formel für Binomialwahrscheinlichkeiten an einem Beispiel begründen |
 
 Keines dieser Ziele war vorher durch ein Deck abgedeckt. Im Leistungskurs deckten die Prüfungen schon vor MA alle
@@ -301,29 +315,15 @@ trigonometrische Ableitungen `58d2f963`, GK A4 nicht mehr auf die Punktprobe `ce
 
 ### Frühe Plätze
 
-R1 verlangt nur vollständig geprüfte Ziele. Mit diesen Kanten allein setzte die Einheitenregel sechs Aufgaben vor
-Inhalt, den sie brauchen (Tabelle oben). R7 hält sie in „Prüfungsvorschläge“. Danach liegt in den acht hessischen
-Ansichten keine der zwölf Aufgaben mit Kanten vor benötigtem Inhalt. Gemessen mit `early-places.mts` und
-`prep-order.py` (außerhalb des Repositorys, `tmp/ma-handover/analyse/`); die zweite Probe vergleicht auch den
-Lernplatz einer Vorbereitung, die der Baum der Lernenden nicht einordnet.
+R1 verlangt nur vollständig geprüfte Ziele. Mit diesen Kanten allein setzte die Einheitenregel acht Aufgaben in
+mindestens einer Ansicht vor Inhalt, den sie brauchen (Tabelle oben). R7 hält sie im Abiturabschnitt. Danach liegt in
+keiner der 28 Ansichten, die Abituraufgaben führen, eine der zehn Aufgaben mit Kanten vor benötigtem Inhalt.
+Gemessen mit `early-places.mts` und `prep-order.py` (außerhalb des Repositorys, `tmp/ma-handover/analyse/` und
+`tmp/ma-handover/work4/`); die zweite Probe vergleicht auch den Lernplatz einer Vorbereitung, die der Baum der
+Lernenden nicht einordnet. Eine frühere Fassung dieses README nannte für GK C1 fälschlich zwölf statt zehn
+Grundkursansichten anderer Länder.
 
-In den 20 Ansichten anderer Länder, die die Aufgaben als reguläre Ziele führen (Brandenburg, Berlin, bundesweit,
-Bremen, Hamburg; je Grund- und Leistungskurs, stufenübergreifend und Sek II), liegen zwei der zwölf noch vor
-benötigtem Inhalt:
-
-- **GK C1 `3449ecb6`** in allen zwölf Grundkursansichten: Sie wandert ans Ende von „Körper, Flächen und Volumen im
-  Raum“. Der Lernplatz der Vorbereitung `bd3576b8`, die sie direkt verlangt, liegt im selben Halbjahr später in
-  „Übungen“. Dasselbe gilt für die Anrechnung `3def350a` (außer in Bremen) und in den bundesweiten, Bremer und
-  Hamburger Ansichten für das teilweise geprüfte `57b11e9a`.
-- **LK B1 `68a262fc`** in sechs Leistungskursansichten (bundesweit, Bremen, Hamburg): Sie wandert ans Ende von
-  „Integralrechnung und Differenzialgleichungen“. Die Kettenregel `ae5010cc`, die ihre Musterlösung benutzt, liegt
-  dort später in „Vertiefung der Analysis“.
-
-In Hessen wandert GK C1 ans Ende von Q2, und LK B1 schließt die Oberstufe ab. R7 ist an den hessischen Plätzen
-entschieden; die beiden Funde bleiben offen. Die sechs Aufgaben nach R7 stehen in allen 20 Ansichten im
-Abiturabschnitt.
-
-Die Frontier bietet eine Aufgabe an, sobald ihre direkten Voraussetzungen bestanden sind, die fünfzehn Aufgaben ohne
+Die Frontier bietet eine Aufgabe an, sobald ihre direkten Voraussetzungen bestanden sind, die siebzehn Aufgaben ohne
 Kante also schon nach der Eröffnung. Für alle 27 war das schon auf `main` so.
 
 
@@ -334,19 +334,19 @@ Kante also schon nach der Eröffnung. Für alle 27 war das schon auf `main` so.
 Gemessen mit `validate:learning-units` (Konfiguration `catalog:<Fach>`, 20 Kataloge). App und Backend
 (`CatalogUnitsByRuleTest`) zählen gleich.
 
-| Größe | vor MA | erste Fassung | vor R7 | jetzt |
-|---|---:|---:|---:|---:|
-| Einheiten | 934 | 933 | 934 | 934 |
-| davon mit eigener Aufgabe | 252 | 256 | 258 | 256 |
-| Aufgaben insgesamt | 1.059 | 1.059 | 1.059 | 1.059 |
-| bleiben | 32 | 32 | 32 | 32 |
-| schließen die Einheit darüber ab | 197 | 203 | 200 | 200 |
-| wandern | 802 | 823 | 817 | 811 |
-| bleiben ohne geprüftes Ziel | 28 | 1 | 10 | 16 |
-| nicht gezeigte Abschnitte | 75 | 76 | 75 | 75 |
+| Größe | vor MA | erste Fassung | vor R7 | R7 nur in Hessen | jetzt |
+|---|---:|---:|---:|---:|---:|
+| Einheiten | 934 | 933 | 934 | 934 | 934 |
+| davon mit eigener Aufgabe | 252 | 256 | 258 | 256 | 256 |
+| Aufgaben insgesamt | 1.059 | 1.059 | 1.059 | 1.059 | 1.059 |
+| bleiben | 32 | 32 | 32 | 32 | 32 |
+| schließen die Einheit darüber ab | 197 | 203 | 200 | 200 | 200 |
+| wandern | 802 | 823 | 817 | 811 | 809 |
+| bleiben ohne geprüftes Ziel | 28 | 1 | 10 | 16 | 18 |
+| nicht gezeigte Abschnitte | 75 | 76 | 75 | 75 | 75 |
 
-Ohne geprüftes Ziel bleiben die fünfzehn Aufgaben ohne Kante und eine Chemieaufgabe. Im Katalog nach Regel wanderten
-alle sechs Aufgaben nach R7 vorher. Der Abschnitt „Teil 1: Hilfsmittelfrei
+Ohne geprüftes Ziel bleiben die siebzehn Aufgaben ohne Kante und eine Chemieaufgabe. Im Katalog nach Regel wanderten
+alle acht Aufgaben nach R7 vorher. Der Abschnitt „Teil 1: Hilfsmittelfrei
 (LK)“ (`f1786add`), den die erste Fassung leerte, behält LK A6, A7 und A10 und bleibt sichtbar. Die Zählungen stehen
 in `AGENTS.md` und `CLAUDE.md`.
 
@@ -355,34 +355,32 @@ in `AGENTS.md` und `CLAUDE.md`.
 Zeile „placed“ der Mathematik (Aufgaben in einem Abschnitt mit Zielen, gemessen mit `scripts/progress_dashboard.py`
 auf den Commits):
 
-| Ansicht | vor MA | erste Fassung | vor R7 | jetzt |
-|---|---:|---:|---:|---:|
-| DE-HE, alle Stufen | 149/163 | 163/163 | 160/163 | 156/163 |
-| DE-HE, Sek II | 76/90 | 90/90 | 87/90 | 83/90 |
-| DE, alle Stufen | 138/167 | 151/167 | 148/167 | 144/167 |
-| DE-BB, alle Stufen | 128/158 | 141/158 | 138/158 | 134/158 |
-| DE-BE, alle Stufen | 122/154 | 135/154 | 132/154 | 128/154 |
-| DE-HH, alle Stufen | 119/151 | 132/151 | 129/151 | 125/151 |
+| Ansicht | vor MA | erste Fassung | vor R7 | R7 nur in Hessen | jetzt |
+|---|---:|---:|---:|---:|---:|
+| DE-HE, alle Stufen | 149/163 | 163/163 | 160/163 | 156/163 | 155/163 |
+| DE-HE, Sek II | 76/90 | 90/90 | 87/90 | 83/90 | 82/90 |
+| DE, alle Stufen | 138/167 | 151/167 | 148/167 | 144/167 | 143/167 |
+| DE-BB, alle Stufen | 128/158 | 141/158 | 138/158 | 134/158 | 133/158 |
+| DE-BE, alle Stufen | 122/154 | 135/154 | 132/154 | 128/154 | 127/154 |
+| DE-HH, alle Stufen | 119/151 | 132/151 | 129/151 | 125/151 | 124/151 |
 
 Das Dashboard zählt in der größten Ansicht eines Landes, in Hessen der des Leistungskurses. Dort fehlen LK A6, A7
-und A10 in „Teil 1: Hilfsmittelfrei (LK)“, einem Abschnitt ohne Ziel, und seit R7 auch LK A1, A3, A5 und C1, die im
+und A10 in „Teil 1: Hilfsmittelfrei (LK)“, einem Abschnitt ohne Ziel, und seit R7 auch LK A1, A3, A5, B1 und C1, die im
 Abiturabschnitt bleiben. Bremen (105/118) ändert sich nicht. In den hessischen Grundkursansichten stehen GK
 A3 bis A7 und A9 ebenso in „Teil 1: Hilfsmittelfrei“ ohne Ziel; diese Zeile zählt sie nicht.
 
 ### Rollen in den Ansichten
 
 Gezählt mit `role_count.py` (außerhalb des Repositorys, `tmp/ma-handover/work/`). Es vergleicht je
-Mathematikansicht die Rollen vor MA und jetzt: reguläres Ziel, Vorbereitung oder nicht Teil der Lernbasis. Ergebnis:
-`role-changes.actual.json`.
+Mathematikansicht die Rollen vor MA (`bd601fde4d`) und jetzt: reguläres Ziel, Vorbereitung oder nicht Teil der
+Lernbasis. Ergebnis: `role-changes.actual.json`, mit der Kursregel `role-changes-course-rule.actual.json`.
 
-- 8 Rollenwechsel in 8 Ansichten, alle von „nicht Teil“ zu „Vorbereitung“. Kein Ziel fällt weg, kein reguläres Ziel
-  ändert seine Rolle.
-- Der einzige Wechsel: `bd3576b8` „Sachprobleme mit Geraden und Ebenen modellieren“ wird Vorbereitung in den
-  Grundkurs- und Sek-II-Grundkursansichten bundesweit, in Brandenburg, Berlin und Hamburg. GK C1 verlangt es, und ein
-  Lernplatz war dort schon angelegt.
-- Die sechs Wechsel von `c1c80b80` der ersten Fassung entfallen, weil GK B2 das Ziel nicht mehr verlangt.
-- Mit der Kursregel ist die Zählung gleich (`role-changes-course-rule.actual.json`).
-- R7 ändert keine Rolle. Beide Belege sind neu gezählt und unverändert.
+- Jetzt ändert sich keine Rolle, mit und ohne Kursregel. Gegen den gemergten Stand von `main` (`0c60f9ba5e`) ist
+  das Ergebnis dasselbe.
+- Mit R7 nur in Hessen wurde `bd3576b8` „Sachprobleme mit Geraden und Ebenen modellieren“ in 8 Ansichten
+  Vorbereitung (Grund- und Sek-II-Grundkurs bundesweit, in Brandenburg, Berlin und Hamburg), weil GK C1 es verlangte.
+  R7 in allen Ansichten nimmt diese 8 Rollenwechsel in 8 Ansichten zurück.
+- Die sechs Wechsel von `c1c80b80` der ersten Fassung entfielen schon mit der Korrektur.
 
 ### Ansichten und Normalisierer
 
@@ -414,7 +412,7 @@ Beleg von `c1c80b80`) gegenstandslos.
 ### Gebundene Stellen
 
 - **Semantik-Ledger** `curricula/DE/Gymnasium/quality/release-model/mathematik.semantic-kinds.json`: Fingerabdrücke
-  der 27 Aufgaben erneuert (die sechs Aufgaben nach R7 noch einmal), Zählungen unverändert.
+  der 27 Aufgaben erneuert (die acht Aufgaben nach R7 noch einmal), Zählungen unverändert.
 - **K4-Pfeilbeleg:** `k4-current-offer.successor.actual.json`. Gegenüber dem Vorgänger ändert sich nur der Hash des
   Mathematikkatalogs. Der Zeiger steht in `scripts/config/physics-arrow-current-receipts.json`.
 - **Physik-Zielbuchtest** `app/scripts/testPhysicsGoalBookInputs.ts`: Der Mathematik-Kanarienvogel für die
@@ -422,20 +420,20 @@ Beleg von `c1c80b80`) gegenstandslos.
   (Klasse 5, Aufgabe 1), ein unveränderter Eintrag mit bewahrtem Beleg.
 - **Hessische Physikansichten:** `generate_hessen_physics_stage_views.py --check` und `--check --duration-views`
   bleiben grün.
-- **Quellbegründungs-Abdeckung** `docs/qa-ci/status/goal-source-rationale-coverage.*`: neu erzeugt, 1.618
+- **Quellbegründungs-Abdeckung** `docs/qa-ci/status/goal-source-rationale-coverage.*`: neu erzeugt, 1.616
   `requires`-Relationen.
 - **Fixtures** unter `contracts/composition-view/v1.4/examples/`: unverändert.
 - **Qualitätsstatus** `docs/qa-ci/status/curriculum-quality-status.*`: Neu erzeugt als Differenz im selben schlanken
   Baum (Stand vor MA und dieser Stand, dann nur die Differenz auf den eingecheckten Status von `bd601fde4d`).
-  Gegenüber dem Stand vor MA ändern sich nur die Zahl der `requires`-Relationen (Mathematik 1.612 → 1.618, Wurzel
-  „Gymnasium (DE)“ 11.574 → 11.580) und die Liste der Ziele mit V9-Bindung (1.230 → 1.203, ohne die 27 Aufgaben).
+  Gegenüber dem Stand vor MA ändern sich nur die Zahl der `requires`-Relationen (Mathematik 1.612 → 1.616, Wurzel
+  „Gymnasium (DE)“ 11.574 → 11.578) und die Liste der Ziele mit V9-Bindung (1.230 → 1.203, ohne die 27 Aufgaben).
   Keine Reife ändert sich, Mathematik und Physik bleiben M7. Gegenüber der ersten Fassung fallen die zwei angenommenen
   Warnungen weg (16 → 14), und die Zahl der sichtbaren Mathematikziele je Land ist wieder die des Stands vor MA.
 
 ### V9 und Beschreibungsprüfung
 
-Alle 27 Aufgaben hatten vor MA einen aktiven Übernahmebeleg im eingefrorenen Register V9. Geändert sind bei 12
-Aufgaben `requires` und `examData`, bei den fünfzehn ohne Kante nur `examData` (das ausdrückliche
+Alle 27 Aufgaben hatten vor MA einen aktiven Übernahmebeleg im eingefrorenen Register V9. Geändert sind bei 10
+Aufgaben `requires` und `examData`, bei den siebzehn ohne Kante nur `examData` (das ausdrückliche
 `coveredGoalIds: []`).
 Damit verlieren alle 27 ihren aktiven Übernahmebeleg (`v9-transfers.actual.json`). Das Register selbst ist
 unverändert.
@@ -446,7 +444,7 @@ Verlust, und kein Aufgabentext muss sich ändern.
 
 ### Mathematik-Paket v1.3
 
-Neuer Inhaltsdigest `sha256:b659d9f3942067b84a027123573c2bf66cd5c2a27250ab10bad93e34447eb1d0`. Das
+Neuer Inhaltsdigest `sha256:176f707144333ad6927333575363c3b6ffeb1cb1cb31582d11ed91db38a38a25`. Das
 Umverteilungs-Ledger
 `curricula/DE/Gymnasium/quality/package-redistribution/de-gymnasium-mathematik-v1.3-ma-20261207.review.json`
 ist neu erzeugt, wieder mit dem MS-Ledger als Vorgänger (dessen Inhaltsdigest
@@ -473,7 +471,7 @@ Punktprobe war dort gültig.
 | GK A8 Montag, Punktprobe Dienstag (auf MS gültig) | **veraltet** (`stale`): Die Ordnung nach Voraussetzungen (`LearnerService.isLearningPlanCompatible`) lässt ihn nicht unverändert |
 | GK A8 und Punktprobe in einem Block, Aufgabe zuerst (auf MS gültig) | gültig: Die Reihenfolge innerhalb eines Blocks ist kein Termin, die Ordnung lässt ihn unverändert |
 
-Beim Lesen wird nichts umgeschrieben. Ein Plan, der eine der 12 Aufgaben mit Kanten an einem früheren Tag hat als ein
+Beim Lesen wird nichts umgeschrieben. Ein Plan, der eine der 10 Aufgaben mit Kanten an einem früheren Tag hat als ein
 Ziel ihrer neuen Hülle, wird also veraltet: Das gewöhnliche Lernen bleibt offen, der Plan bleibt als veraltet sichtbar,
 bis die lernende Person ihn neu speichert. Wie viele gespeicherte Pläne das betrifft, ist nicht gemessen; die
 Vorlagen der Planwiederholungen enthalten keine der 27 Aufgaben. Die Leseregel ist unverändert, der Product Owner
@@ -513,14 +511,13 @@ der Aufgabe ist eine Frage für Phase 3.
   „Prüfungsvorschläge“ würde nach Regel 1 der Einheitenregel alle 27 im Abiturabschnitt halten; eine Probe im
   Speicher bestätigt das für alle acht hessischen Ansichten. Für Hessen gibt es einen Beleg im Abiturerlass (§19.2,
   §19.3, Operatorenliste; `curricula/DE/Gymnasium/input/HE/abi/Mathe/la26_abiturerlass_mathe.txt`). Danach können die
-  nach R7 zurückgehaltenen Kanten wiederkommen. Das ist ein eigenes Inhaltspaket, nicht MA.
-- **Frontier:** Sie bietet die Aufgaben mit wenigen frühen Kanten weiter früh an, die fünfzehn ohne Kante nach der
+  nach R7 zurückgehaltenen Kanten wiederkommen, ebenso nach einer Korrektur der Ansichten anderer Länder. Das ist
+  ein eigenes Inhaltspaket, nicht MA.
+- **Frontier:** Sie bietet die Aufgaben mit wenigen frühen Kanten weiter früh an, die siebzehn ohne Kante nach der
   Eröffnung. Für alle 27 war das schon auf `main` so.
-- **Andere Länder:** GK C1 in zwölf Grundkursansichten und LK B1 in sechs Leistungskursansichten liegen noch vor
-  benötigtem Inhalt (siehe „Frühe Plätze“).
-- **Gespeicherte Pläne** mit einer der 12 Aufgaben an einem früheren Tag als ein Ziel, das sie jetzt verlangt, werden
+- **Gespeicherte Pläne** mit einer der 10 Aufgaben an einem früheren Tag als ein Ziel, das sie jetzt verlangt, werden
   veraltet (gemessen, siehe oben). Die Leseregel bleibt unverändert, der Product Owner entscheidet (Paket E).
-- **Fünfzehn Aufgaben ohne Kante:** neun ohne vollständig geprüftes Ziel (feinere Ziele in Phase 3), sechs nach R7.
+- **Siebzehn Aufgaben ohne Kante:** neun ohne vollständig geprüftes Ziel (feinere Ziele in Phase 3), acht nach R7.
 - **Fall 9** (`79c4cd21` ohne `36e0de23`): nicht in diesem Paket. Der Product Owner entscheidet zuerst.
 - **Musterlösungen** (LK A1, A8, C1) und **LK D1** ($k = 51$ oder $50$): Phase 3.
 - **Status im vollen Baum:** `npm run quality:curriculum-status` und danach
@@ -531,13 +528,13 @@ der Aufgabe ist eine Frage für Phase 3.
 
 | Datei | SHA-256 | Inhalt |
 |---|---|---|
-| `mathematik-katalogaenderung.actual.json` | `09971c2dc394e6ccc3582efdcd69202d27d87155e45763edcb29bf76df23d68e` | Änderung je Aufgabe gegenüber `bd601fde4d`, vorher und nachher, mit den Kataloghashes |
-| `k4-current-offer.successor.actual.json` | `65516a2a9427dd44ac96570ea6b68c6c15dfea2be1bd20f88a761279895fef58` | aktueller K4-Pfeilbeleg |
-| `v9-transfers.actual.json` | `6fdb04c19eac95cafb0283e7d89431dd160f2e6e731ad84da83ef2f9cecda720` | V9-Übernahmebelege der 27 Aufgaben vorher und nachher |
-| `role-changes.actual.json` | `447fc44432bf1db62cfce289a156eae45d6f5f8cc2af7db1b7062cda599e456a` | Rollenwechsel je Ansicht, MS gegen MA |
-| `role-changes-course-rule.actual.json` | `4c26e40b428eae2b0bd923e3f302063932f97efb68709eab8aeba16cce0598fc` | dasselbe mit der Kursregel |
+| `mathematik-katalogaenderung.actual.json` | `49e92e0b66bbcdb1089f7e2f3994d679905788e36e2bcd7e399c19f4d8f331b8` | Änderung je Aufgabe gegenüber `bd601fde4d`, vorher und nachher, mit den Kataloghashes |
+| `k4-current-offer.successor.actual.json` | `77a682379d537a08ff92c08c1bc012e49614fce68829df961e8196ba2957b91c` | aktueller K4-Pfeilbeleg |
+| `v9-transfers.actual.json` | `c160ca6e839a52c24f0cb79202872b8159ffe959a75c9873b81fbe1b252001d0` | V9-Übernahmebelege der 27 Aufgaben vorher und nachher |
+| `role-changes.actual.json` | `2911749145afcabd82fd1053024e3f8c83ced7a4749f772a0bb67f6e597bad82` | Rollenwechsel je Ansicht, MS gegen MA |
+| `role-changes-course-rule.actual.json` | `355cc8171e1a4ae8a16bfb7745b9a60cc19fd77fb0e05524fdd7335087a51d59` | dasselbe mit der Kursregel |
 
-Mathematikkatalog nach dieser Fassung: SHA-256 `e3db7b566ba61b1d5f007f18e06f45b3b05e1ac7e351b102c595a905341efdfc`.
+Mathematikkatalog nach dieser Fassung: SHA-256 `0777dbcb8bd13807a1969eb60d3c6e7383c43b0ef2e48c962a0a39584d81540b`.
 
 Läufe und Protokolle stehen außerhalb des Repositorys unter `tmp/ma-handover/ci/`. Die Übergabe steht in
 `tmp/ma-handover/uebergabe.md`.
