@@ -15,6 +15,33 @@ from normalize_mathematics_stage_views import Normalizer, ROOT, VIEW_DIR, encode
 POLICY = ROOT / 'app/scripts/config/math-seki-source-membership.json'
 
 
+def retain_section_ids(excerpt, retained):
+    """Keep the earlier ID of a section whose running suffix a catalog change renumbered.
+
+    The suffix of `math-seki-membership-<goal>-<n>` counts the canonical subtrees in the order of the full view, so a
+    change of that order renumbers sections that did not change. A stored plan or focus may name a section, and no
+    section ID disappears (rule of the cuts), so the policy pins the earlier ID of each renumbered section
+    (`retainedSectionIds`, computed ID -> kept ID). Every pin must apply, and the IDs of the excerpt stay unique.
+    """
+    used, ids = set(), []
+
+    def walk(nodes):
+        for node in nodes:
+            if node.get('kind') != 'structure':
+                continue
+            if node['id'] in retained:
+                used.add(node['id'])
+                node['id'] = retained[node['id']]
+            ids.append(node['id'])
+            walk(node['children'])
+
+    walk(excerpt['rootNodes'])
+    if used != set(retained):
+        raise ValueError(f'Unused retained section IDs in {excerpt["viewId"]}: {sorted(set(retained) - used)}')
+    if len(ids) != len(set(ids)):
+        raise ValueError(f'Duplicate section IDs in {excerpt["viewId"]}')
+
+
 def build_excerpt(full_view, membership, normalizer):
     seeds = set(membership['seedAtomicGoalIds'])
     seen = set()
@@ -106,6 +133,7 @@ def build_excerpt(full_view, membership, normalizer):
     # The full normalization pipeline also owns reviewed cuts, hierarchy and
     # presentation cleanup. A private shortened copy would drift on replay.
     excerpt = normalizer.normalize(excerpt)
+    retain_section_ids(excerpt, membership.get('retainedSectionIds', {}))
     seeds |= normalizer.planar_vector_targets(excerpt['viewId'])
     actual = {g for g, role in normalizer.atomic_roles(excerpt['rootNodes']).items() if role == 'target'}
     if actual != seeds:
