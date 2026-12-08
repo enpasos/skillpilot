@@ -19,8 +19,8 @@ const deTeacherSupervisionText = de.sections.find(section => section.title.inclu
 const enTeacherSupervisionText = en.sections.find(section => section.title.includes('Existing SkillPilot ID'))
   ?.paragraphs.join(' ') ?? ''
 
-assert(de.effectiveDate.includes('6. Oktober 2026'), 'German privacy copy carries the current revision date')
-assert(en.effectiveDate.includes('October 6, 2026'), 'English privacy copy carries the current revision date')
+assert(de.effectiveDate.includes('9. Dezember 2026'), 'German privacy copy carries the current revision date')
+assert(en.effectiveDate.includes('December 9, 2026'), 'English privacy copy carries the current revision date')
 assert(
   deTeacherSupervisionText.includes('Klassennamen')
     && deTeacherSupervisionText.includes('Namen oder Alias')
@@ -243,9 +243,27 @@ assert(
   'access proof does not solicit bearer secrets and profile deletion is not misrepresented as feedback deletion',
 )
 assert(
-  deRetentionText.includes('noch nicht ausgewiesen')
-    && enRetentionText.includes('have not yet been specified'),
-  'unknown production log and backup periods stay transparent rather than copying repository defaults',
+  deRetentionText.includes('Sicherungskopien und das Protokoll der Anwendung nach höchstens 35 Tagen')
+    && deRetentionText.includes('die Protokolle des Webservers nach höchstens 14 Tagen')
+    && deRetentionText.includes('das Protokoll der Datenbank nach höchstens 7 Tagen')
+    && enRetentionText.includes('backups and the application log after at most 35 days')
+    && enRetentionText.includes('the web server logs after at most 14 days')
+    && enRetentionText.includes('the database log after at most 7 days')
+    && !deRetentionText.includes('noch nicht ausgewiesen')
+    && !enRetentionText.includes('have not yet been specified'),
+  'log and backup periods are named as observed on the production server on 8 December 2026',
+)
+assert(
+  deRetentionText.includes('noch bis zu 35 Tage in einer Sicherungskopie')
+    && enRetentionText.includes('remain in a backup for up to 35 days'),
+  'a deleted learning profile is not presented as gone from backups at once',
+)
+assert(
+  JSON.stringify(de).includes('Am Prüfzugang prüfen wir Benutzername und Passwort')
+    && JSON.stringify(de).includes('mit einem geheimen Schlüssel berechneten Prüfwert')
+    && JSON.stringify(en).includes('At the review entrance, we check the supplied username and password')
+    && JSON.stringify(en).includes('represented by a keyed digest'),
+  'the review entrance names its sign-in check and its attempt limit by keyed IP digest',
 )
 assert(
   JSON.stringify(de).includes('Einwilligung erlaubt keine zweckfremden Auswertungen')
