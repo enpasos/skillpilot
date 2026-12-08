@@ -442,8 +442,9 @@ for (const [sectionId, phase] of [['he-physics-topic-9dd7c596-a751-523c-acba-916
   const tasks = tasksOf(sectionId)
   const rules = new Set(tasks.map(([, place]) => place.rule))
   // Since the course rule of 5 December 2026 (src/utils/courseTaskScope.ts) the Q3 and Q4 groups of the Grundkurs have no
-  // closing task: their exams (a94f9b05, 4a58df57) and the Q4 tasks 15cb40f1 and f532c772 require Leistungskurs goals
-  // and are no tasks of the Grundkurs; their other tasks still move.
+  // closing task: their exams (a94f9b05, 4a58df57) and the Q4 task 15cb40f1 require Leistungskurs goals and are no
+  // tasks of the Grundkurs; their other tasks still move. Since #428 (8 December 2026) the Q4 task f532c772 requires no
+  // Leistungskurs goal any more and moves into the relativity postulates in both courses.
   const closes = sectionId === 'he-physics-topic-9dd7c596-a751-523c-acba-916f73e900a5'
   assert(rules.has('moves') && rules.has('closesUnitAbove') === closes, `${sectionId}: tasks move${closes ? ' and close' : ''}`)
   for (const [taskId, place] of tasks) {
@@ -474,10 +475,10 @@ for (const profile of ['gk', 'lk'] as const) {
     const stage = `physics-sekii-${profile}`
     assert.equal(projected.authored.units.find(unit => unit.id === source)?.parentUnitId, stage, view.viewId)
     // The course rule of 5 December 2026: the Grundkurs offers none of these tasks, as each requires a Leistungskurs goal;
-    // its learner reading leaves them out, so the placement rule places them nowhere there.
+    // its learner reading leaves them out, so the placement rule places them nowhere there. Since #428 (8 December 2026)
+    // the quantum task b585ff81 no longer requires one, and the Grundkurs offers it.
     const outsideGrundkurs = new Set(['a94f9b05-ecb1-5a13-8364-44c1c98be8e4', '36d5b915-1cb8-5a05-b64a-5f9497a33d1f',
-      '22bdd29e-00d3-5d43-97d6-8b442b8bfc8c', '4daef009-6425-526a-8574-4fa75f28f946', '5a5bc118-4420-5bb7-94c3-67837f2ce0dd',
-      'b585ff81-6332-5d11-ae63-ee6a9928c00d'])
+      '22bdd29e-00d3-5d43-97d6-8b442b8bfc8c', '4daef009-6425-526a-8574-4fa75f28f946', '5a5bc118-4420-5bb7-94c3-67837f2ce0dd'])
     // Both directions: the exoplanet task f61c424e requires the Grundkurs goals 49bb609a and 6dca3b0a, so the
     // Leistungskurs does not offer it (in Hesse the backend did not offer it before either, through the Land filter).
     const outsideLeistungskurs = new Set(['f61c424e-f091-5f9d-9d58-c1bd29733fc8'])
@@ -506,7 +507,9 @@ for (const profile of ['gk', 'lk'] as const) {
     const upperOnly = stem.startsWith('sekii-')
     const q4Source = upperOnly ? 'physics-b034-assessments' : 'he-physics-topic-85bbad98-2f48-5d64-85c4-ab6cf67f24c2'
     const nuclear = upperOnly ? 'b034-preserved-rootNodes-0-children-13-children-3' : 'b034-preserved-rootNodes-0-children-11-children-4-children-3'
-    for (const taskId of ['4daef009-6425-526a-8574-4fa75f28f946', '5a5bc118-4420-5bb7-94c3-67837f2ce0dd'].filter(offered)) {
+    // Since #428 (8 December 2026) the radioactivity task 4daef009 examines only goals of the radioactive decay and moves
+    // there; the nuclear task 5a5bc118 still examines goals of both nuclear children and moves to their parent.
+    for (const taskId of ['5a5bc118-4420-5bb7-94c3-67837f2ce0dd'].filter(offered)) {
       const place = placement.tasks.get(taskId)!
       assert.deepEqual([place.rule, place.sectionId, place.unitId], ['moves', q4Source, nuclear], view.viewId + '/' + taskId)
     }
@@ -519,9 +522,9 @@ for (const profile of ['gk', 'lk'] as const) {
       'physics-q4-potential-well': profile === 'lk' ? ['2f8d4250-66c5-54e9-abb8-80735dc408d2'] : [],
       'physics-q4-uncertainty': [],
       'physics-q4-quantum-worldview': [],
-      'physics-q4-radioactive-decay': [],
+      'physics-q4-radioactive-decay': ['4daef009-6425-526a-8574-4fa75f28f946'],
       [upperOnly ? 'physics-b034-nuclear' : 'physics-b034-nuclear-sekii']: [],
-      'physics-q4-relativity-postulates': [],
+      'physics-q4-relativity-postulates': ['f532c772-7b6e-59aa-ad65-e0eeafc3767f'],
       'physics-q4-lorentz-energy': [],
       'physics-q4-solar-system': ['b34f3e03-bbe7-5ede-941c-3f26c9b07bb8', '14cc61c4-4909-5671-b1ee-930a02cb9f51'],
       'physics-q4-cosmology': ['2874902d-eccd-513e-ab60-98892497911d', 'c518e9dc-8514-5fde-9811-19caa85cfb1a', 'c77d28e5-a03e-5518-8c3a-55e9e9a2cea3', 'b3b365f4-4988-57d5-97cd-5d8446483ef7', '50521f0d-71b1-51cf-b30d-650e3abf3036'],
