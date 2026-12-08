@@ -4,9 +4,30 @@
 
 The desktop Git marketplace released 1.2.2 on 29 November. The last portal
 observation on 4 December showed a 1.2.1 draft with a verified domain and a
-tool scan without findings. The 1.2.3 listing and review cases await Product
-Owner approval. Deployment, reviewer access, host acceptance, the demo and
-portal validation for this candidate are open.
+tool scan without findings.
+
+On 8 December 2026 the Product Owner approved the 1.2.3 listing and skill
+picker texts, the eight portal cases (P1–P5 and N1–N3), and the German and
+English privacy and terms wording. The four activity insertions are on hold:
+a successful context read restarts the 365-day period in ChatGPT, while Claude
+v1 and the Gemini beta record the session start and leave the timestamp
+unchanged on that read. The fourteen directory replacements are reserved for
+observed publication in OpenAI’s public directory (step 8).
+
+The same day he chose the reviewer access route: a review login on
+skillpilot.com in its small form. The server checks a username and a
+password, the page prepares a fresh sample learner for the chosen case in the
+reviewer's browser with the web app's own first-party calls, and the reviewer
+chooses **Start learning** personally. It is decided and not yet built. He
+also looked at the OpenAI Platform and reported what it shows: the business
+verification of the organization is approved, the draft names the developer
+"enpasos GmbH", and the organization's one project has global data residency.
+These are his observations, not recorded traces.
+
+Still open are the decision on the activity difference above, the supported
+countries, the server-log and backup retention periods, age boundaries and the
+portal legal attestations. Deployment, the review login, host acceptance, the
+demo recording, portal checks, submission and publication also remain open.
 
 The permanent display name is **SkillPilot Coach**; the exact MCP endpoint is
 `https://mcp-openai.skillpilot.com/mcp`. Both identity and endpoint remain
@@ -202,8 +223,10 @@ learning state, and the session receipt. [1.2.3 release notes](https://github.co
 7. Run every test case, sign off on the host UI and current demo, approve legal
    disclosures, and double-check all saved portal fields. If a fresh portal
    export is available, audit it strictly locally against the comparison draft.
-8. Submit only upon explicit authorization. A subsequent approval is not yet
-   publication; **Publish** remains a separate action.
+8. Submit only upon explicit authorization. **Publish** is a separate action
+   after OpenAI approval. Once the public directory shows SkillPilot Coach,
+   apply the fourteen replacements with a new terms version and effective date.
+   [Approved German and English directory wording](https://github.com/enpasos/skillpilot/blob/main/ai/openai%20plugin/skillpilot-coach/submission/approved-directory-wording.md)
 
 The initial review requirement of exactly five positive and three negative cases as well as
 the current portal workflow are documented in the
@@ -370,7 +393,7 @@ deleted via the web interface. After 365 consecutive days without a qualifying
 successful activity, they become eligible for automatic deletion and are purged
 on the next cleanup run.
 
-Qualifying activity consists exclusively of successful ID creation, active
+In the ChatGPT plugin lane, qualifying activity includes successful ID creation, active
 profile loading/resumption via the web interface, server-completed
 import/export of signed learner data, a successfully persisted learner-state
 mutation, a successfully completed SkillPilot session or provider-connection
@@ -381,9 +404,9 @@ openings, and incomplete or functionally rejected actions do not count.
 Local files and third-party provider chats lie outside this deletion scope.
 Existing backups are not part of active learner state; neither manual deletion
 nor the 365-day expiration purges individual records from backups immediately.
-The Product Owner still needs to verify the business identity, confirm that
-the selected project uses global residency, choose the countries and establish
-the log and backup retention periods. Legal sign-offs covering country availability, age/guardian rules, privacy
+The Product Owner observed the approved business verification and the
+project's global residency on 8 December 2026. He still needs to choose the
+countries and establish the log and backup retention periods. Legal sign-offs covering country availability, age/guardian rules, privacy
 policy, terms of use, provider compliance, retention, and revocation—along with
 all portal attestations—must be confirmed separately prior to submission. The
 generator confirms none of them.

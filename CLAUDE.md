@@ -1129,10 +1129,24 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   a direct exam in progress in a ChatGPT session. A positive portal case is
   what a reviewer really gets: a starting state as the ordinary start leaves
   it, each named goal offered at that moment, and a real-catalog test that
-  starts the ordinary way and makes the same tool calls. Listing texts and
-  review cases are proposals until he approves them; reviewer access, host
-  acceptance with the demo recording, the account facts and the retention
-  periods are open. See "ChatGPT Coach 1.2.3" in `AGENTS.md`.
+  starts the ordinary way and makes the same tool calls. He approved the
+  listing and picker texts, the eight portal cases and the privacy and terms
+  wording on 8 December 2026. Of that wording the directory sentences wait
+  for the day OpenAI publishes the plugin
+  (`submission/approved-directory-wording.md`), and the sentences on the
+  inactivity period are held: only the ChatGPT lane restarts the 365-day
+  period on a coach call, the Claude connector and the Gemini beta only at
+  the start of a learning session, and he decides between lane-specific
+  wording and one rule in the backend. A statement about all coaches is
+  checked in every lane before it is published. Reviewer access is decided
+  and not built: a review login on skillpilot.com in its small form (the
+  server checks username and password, the page prepares a fresh sample
+  learner in the reviewer's browser with first-party calls, the reviewer
+  starts learning personally; no sample registry, no seeded result). He
+  reported the account facts (business verification approved, the project's
+  residency global). Open: countries, retention periods of logs and backups,
+  host acceptance with the demo recording, the portal attestations. See
+  "ChatGPT Coach 1.2.3" in `AGENTS.md`.
 - **A tool description describes the tool (7 December 2026)**: what it does,
   when it is used, what it takes and returns; never how the coach behaves, no
   outside source of instructions, printable ASCII only. Rules for the coach
