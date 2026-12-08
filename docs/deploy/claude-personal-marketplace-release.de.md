@@ -353,7 +353,7 @@ Werkzeuge und beide MCP Apps abgedeckt, wie es der Product Owner am 5. Dezember 
 hat. Er hat neun von neun Szenarien bestanden, der Product Owner hat ihn am 7. Dezember 2026
 angenommen, und der Nachweis nannte danach diesen Lauf. Seit jenem Abend nennt der Nachweis den
 Lauf `2026-12-07T22-24-44.457Z` auf dem Produktions-Build mit den gekürzten Tool-Beschreibungen
-(Pull Request #421); er wartet auf seine Annahme.
+(Pull Request #421); der Product Owner hat ihn am 8. Dezember 2026 angenommen.
 
 ## 1.1.13 Veröffentlichung der Assessment-Direkteinstiege
 

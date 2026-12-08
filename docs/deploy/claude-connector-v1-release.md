@@ -530,8 +530,8 @@ named this run. Pull request #421 changed the tool descriptions the coach
 reads, so he had the test run anew on that build the same evening: run
 `2026-12-07T22-24-44.457Z`, with production on build `4ea5e2ce2b6d`
 throughout, passed nine of nine scenarios with all 15 connector tools and
-both MCP Apps and left no test learner. The plugin record names this run now
-and waits for his approval; until then the gate is open in both dossiers.
+both MCP Apps and left no test learner. The plugin record names this run,
+and he approved it on 8 December 2026; the gate passes in both dossiers.
 
 On 5 December 2026 the Product Owner decided what else counts as evidence.
 The four shared security records (24-hour learning session, separation of

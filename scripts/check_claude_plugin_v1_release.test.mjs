@@ -34,10 +34,10 @@ test("checked-in public plugin lane is structurally valid but fail-closed PRE_SU
   assert.equal(result.blockers.length, pendingGateCount);
   // Every gate passed on 7 December 2026 for production commit 87a634291b8e. Production moved
   // to 4ea5e2ce2b6d that evening (tool descriptions, pull request #421): the four security
-  // records, the web run and the hosted contract are recorded anew for it and wait for the
-  // Product Owner's word. The lane stays PRE_SUBMISSION until the candidate is frozen for the
-  // submission (submissionReady, baseline, release line).
-  assert.equal(pendingGateCount, 6);
+  // records, the web run and the hosted contract were recorded anew for it, and he approved
+  // them on 8 December 2026: every gate passes again. The lane stays PRE_SUBMISSION until the
+  // candidate is frozen for the submission (submissionReady, baseline, release line).
+  assert.equal(pendingGateCount, 0);
   assert.equal(gates.submissionReady, false);
   assert.equal(result.pluginVersion, "1.2.2");
 
@@ -118,8 +118,8 @@ test("the web test was run anew with 1.2.2 on the build with the shortened tool 
   // tools and both MCP Apps; run 2026-12-07T05-48-09.310Z did so with the candidate 1.2.2 on
   // build 2a7e49df824d, and he approved it on 7 December 2026. Pull request #421 then changed
   // the tool descriptions the coach reads, and he had the test run anew on that build: run
-  // 2026-12-07T22-24-44.457Z on production commit 4ea5e2ce2b6d. It is recorded and waits for
-  // his word, as do the four security records for that commit.
+  // 2026-12-07T22-24-44.457Z on production commit 4ea5e2ce2b6d. He approved it on
+  // 8 December 2026, with the four security records for that commit.
   const evidence = readJson(repositoryRoot, `${releasePath}/evidence-manifest.json`);
   const baseline = readJson(repositoryRoot, `${releasePath}/contract-baseline.json`);
   const gates = readJson(repositoryRoot, `${releasePath}/release-gates.json`);
@@ -167,22 +167,22 @@ test("the web test was run anew with 1.2.2 on the build with the shortened tool 
     realClient.id,
   ]);
   const approved = new Set([...packageEvidence, approval.id]);
-  // Recorded for the commit production runs and waiting for the Product Owner's word: the web
-  // run with the hosted contract, and the four security records (named backend tests in the
-  // green CI of that commit with the observations on production, the web run on the same
-  // build). A deployment before the submission needs new records and his word again.
+  // Approved on 8 December 2026 for the commit production runs: the web run with the hosted
+  // contract, and the four security records (named backend tests in the green CI of that
+  // commit with the observations on production, the web run on the same build). A deployment
+  // before the submission needs new records and the Product Owner's word again.
   const securityEvidence = new Set([
     "first-party-session-final-plugin-candidate",
     "oauth-session-separation-final-plugin-candidate",
     "permanent-id-nondisclosure-final-plugin-candidate",
     "negative-replay-origin-redaction-final-plugin-candidate",
   ]);
-  const recordedAnew = new Set([...securityEvidence, web.id, hosted.id]);
+  const approvedAnew = new Set([...securityEvidence, web.id, hosted.id]);
   for (const entry of evidence.entries) {
-    if (recordedAnew.has(entry.id)) {
-      assert.equal(entry.status, "recorded", entry.id);
-      assert.equal(entry.approvedBy, null, entry.id);
-      assert.equal(entry.approvedAt, null, entry.id);
+    if (approvedAnew.has(entry.id)) {
+      assert.equal(entry.status, "approved", entry.id);
+      assert.equal(entry.approvedBy, "product-owner", entry.id);
+      assert.equal(entry.approvedAt, "2026-12-08", entry.id);
       assert.equal(entry.candidateContractSha256, baseline.candidateContractSha256, entry.id);
       assert.equal(entry.candidateRevision, baseline.baseRevision, entry.id);
       assert.match(entry.sha256 ?? "", /^[0-9a-f]{64}$/u, entry.id);
@@ -215,17 +215,11 @@ test("the web test was run anew with 1.2.2 on the build with the shortened tool 
       assert.match(entry.externalEvidenceId ?? "", /^local-report:tmp\/claude-1\.2\.2\/package-evidence\//u, entry.id);
     }
   }
-  // Open until his word: exactly the six gates these records carry.
+  // Passed on the Product Owner's word of 8 December 2026: every gate, the six these records
+  // carry included.
   assert.deepEqual(
     gates.gates.filter(({ status }) => status !== "pass").map(({ id, status }) => `${id}:${status}`),
-    [
-      "remote-mcp-contract-fourteen-tools-two-apps:pending",
-      "automated-coach-web-ui-e2e:pending",
-      "first-party-24h-learning-session:pending",
-      "oauth-learner-session-separation:pending",
-      "permanent-id-nondisclosure:pending",
-      "negative-replay-origin-redaction:pending",
-    ],
+    [],
   );
 });
 
