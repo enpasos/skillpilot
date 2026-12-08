@@ -392,7 +392,7 @@ as the Product Owner decided on 5 December 2026. It passed nine of nine
 scenarios, he approved it on 7 December 2026, and the record then named it.
 Since that evening the record names run `2026-12-07T22-24-44.457Z`, made on
 the production build with the shortened tool descriptions (pull request
-#421); it waits for his approval.
+#421); he approved it on 8 December 2026.
 
 ## 1.1.16 written-test exams and the learner's language
 
