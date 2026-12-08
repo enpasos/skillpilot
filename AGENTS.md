@@ -474,11 +474,13 @@ A1 to D1, named only the subject's opening and would have moved to the end of
 the Einführungsphase (in Hamburg into Q1/Q2, in the two national course views
 into the analysis basics); they now examine nothing and stay in their Abitur
 section in all 24 views that hold them (Hesse, Berlin, Brandenburg, Hamburg
-and the national views). Since 7 December 2026 (package MA) each directly
-requires only the goals it examines completely and credits to teachers what a
-pass proves, so the rule places the eighteen that examine such a goal like any
-other task; the nine that examine none keep only the opening and stay (record
-in
+and the national views). Since 7 December 2026 (package MA) a task directly
+requires only goals it examines completely, and only where these edges place
+it after the content it needs in every view that holds it (rule R7); it
+credits to teachers what a pass proves. So the rule places the ten that
+require what they examine like any other task, and the other seventeen keep
+only the opening and stay: nine examine no goal completely, and eight would
+otherwise land before content they need (record in
 `curricula/DE/Gymnasium/quality/learning-units/mathematics-he-abitur-prerequisites-2026-12-07/`). In a merged
 Grundkurs and Leistungskurs pair a goal that is a regular target in one
 profile is regular, as the backend's merger decides. A task whose section
