@@ -1,7 +1,7 @@
 # Paket MA: fachliche Voraussetzungen der 27 hessischen Abituraufgaben in Mathematik
 
-Stand: 7. Dezember 2026, Korrekturfassung nach dem unabhängigen Review, ergänzt um Regel R7 (seit dem 8. Dezember in allen Ansichten). Basis: `bd601fde4d` (Paket MS). Zweig
-`feat/mathe-he-abitur-voraussetzungen`.
+Stand: 7. Dezember 2026, Korrekturfassung nach dem unabhängigen Review, ergänzt um Regel R7 (seit dem 8. Dezember in allen Ansichten). Basis: `bd601fde4d` (Paket MS), mit `main` zusammengeführt
+bis `3de28afb5c` (Paket E). Zweig `feat/mathe-he-abitur-voraussetzungen`.
 
 Die 27 hessischen Abitur-Prüfungsvorschläge im Mathematikkatalog (13 Grundkurs, 14 Leistungskurs, Cluster
 `9ad83149` und `464a6024`) verlangten vor MA nur die Fach-Eröffnung `71cec9fb` („Warum Mathematik?“). Sie prüften
@@ -460,7 +460,7 @@ ist neu erzeugt, wieder mit dem MS-Ledger als Vorgänger (dessen Inhaltsdigest
 ### Gespeicherte Pläne
 
 Befund 5, gemessen mit dem neuen Test
-`hessianAbiturTaskPlannedBeforeTheGoalItNowRequiresMakesTheStoredPlanOutdated` in
+`hessianAbiturTaskPlannedBeforeTheGoalItNowRequiresKeepsTheStoredPlanValid` in
 `ClaudeV1CompletionRouteIntegrationTest` (Grundkurs, G9, Sek II, Hessen). Ausgangslage: GK A8 `5c56c1ee` verlangt
 jetzt die Punktprobe `7aa1abee`; auf MS verlangte die Aufgabe nur die Eröffnung, ein Plan mit der Aufgabe vor der
 Punktprobe war dort gültig.
@@ -468,14 +468,16 @@ Punktprobe war dort gültig.
 | Gespeicherter Plan | Ergebnis beim Lesen |
 |---|---|
 | Punktprobe Montag, GK A8 Dienstag (Reihenfolge des Graphen) | gültig, so gespeichert wie eingereicht |
-| GK A8 Montag, Punktprobe Dienstag (auf MS gültig) | **veraltet** (`stale`): Die Ordnung nach Voraussetzungen (`LearnerService.isLearningPlanCompatible`) lässt ihn nicht unverändert |
+| GK A8 Montag, Punktprobe Dienstag (auf MS gültig) | gültig, liest sich wie gespeichert; der Plan bietet die Aufgabe nicht vor der Punktprobe an |
 | GK A8 und Punktprobe in einem Block, Aufgabe zuerst (auf MS gültig) | gültig: Die Reihenfolge innerhalb eines Blocks ist kein Termin, die Ordnung lässt ihn unverändert |
 
-Beim Lesen wird nichts umgeschrieben. Ein Plan, der eine der 10 Aufgaben mit Kanten an einem früheren Tag hat als ein
-Ziel ihrer neuen Hülle, wird also veraltet: Das gewöhnliche Lernen bleibt offen, der Plan bleibt als veraltet sichtbar,
-bis die lernende Person ihn neu speichert. Wie viele gespeicherte Pläne das betrifft, ist nicht gemessen; die
-Vorlagen der Planwiederholungen enthalten keine der 27 Aufgaben. Die Leseregel ist unverändert, der Product Owner
-entscheidet (Paket E).
+Beim Lesen wird nichts umgeschrieben. Seit der Entscheidung des Product Owners vom 7. Dezember 2026 (Paket E, #426)
+prüft der Server die Reihenfolge eines gespeicherten Plans beim Speichern, nicht beim Lesen. Ein Plan, der eine der
+10 Aufgaben mit Kanten an einem früheren Tag hat als ein Ziel ihrer neuen Hülle, bleibt also gültig. Jeder Weg, der
+ein Planziel anbietet, fragt die Frontier, und die bietet das Ziel vor der Aufgabe an. Eine Bearbeitung behält diesen
+Konflikt; abgelehnt wird nur ein neuer, den der Server nicht ordnen kann. Vor der Zusammenführung mit Paket E maß der
+Test für den Plan über zwei Tage „veraltet“. Wie viele gespeicherte Pläne eine solche Reihenfolge haben, ist nicht
+gemessen; die Vorlagen der Planwiederholungen enthalten keine der 27 Aufgaben.
 
 Die Planwiederholungen der Schnitte (`he-math-{e,q1,q2,q3,q4,seki}-before-cut-*.json` in derselben Testklasse) sind
 grün: 955 Fälle für Mathematik und Physik, davon 765 für Mathematik. Kein gespeicherter Block veraltet durch diese
@@ -515,8 +517,6 @@ der Aufgabe ist eine Frage für Phase 3.
   ein eigenes Inhaltspaket, nicht MA.
 - **Frontier:** Sie bietet die Aufgaben mit wenigen frühen Kanten weiter früh an, die siebzehn ohne Kante nach der
   Eröffnung. Für alle 27 war das schon auf `main` so.
-- **Gespeicherte Pläne** mit einer der 10 Aufgaben an einem früheren Tag als ein Ziel, das sie jetzt verlangt, werden
-  veraltet (gemessen, siehe oben). Die Leseregel bleibt unverändert, der Product Owner entscheidet (Paket E).
 - **Siebzehn Aufgaben ohne Kante:** neun ohne vollständig geprüftes Ziel (feinere Ziele in Phase 3), acht nach R7.
 - **Fall 9** (`79c4cd21` ohne `36e0de23`): nicht in diesem Paket. Der Product Owner entscheidet zuerst.
 - **Musterlösungen** (LK A1, A8, C1) und **LK D1** ($k = 51$ oder $50$): Phase 3.

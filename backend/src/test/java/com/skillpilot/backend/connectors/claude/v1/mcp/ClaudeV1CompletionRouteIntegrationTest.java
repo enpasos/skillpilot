@@ -4847,13 +4847,13 @@ class ClaudeV1CompletionRouteIntegrationTest {
     }
 
     @Test
-    void hessianAbiturTaskPlannedBeforeTheGoalItNowRequiresMakesTheStoredPlanOutdated() throws Exception {
+    void hessianAbiturTaskPlannedBeforeTheGoalItNowRequiresKeepsTheStoredPlanValid() throws Exception {
         // Package MA (7 December 2026): the Hessian Abitur task GK A8 5c56c1ee requires the point test 7aa1abee, which it
         // examines; before (package MS, bd601fde4d) it required only the subject's opening 71cec9fb. A plan stored then
-        // could put the task on one day and the point test on a later day, or both into one block in that order. This
-        // measures how such a stored plan reads now; the reading rule is unchanged (an open question to the Product
-        // Owner). Measured: the two-day plan is outdated, the one-block plan stays valid (the order inside a block is
-        // no schedule), nothing stored is rewritten, and the order with the goal first stays valid.
+        // could put the task on one day and the point test on a later day, or both into one block in that order. Since
+        // the Product Owner decision of 7 December 2026 (package E) the order of a stored plan is checked when it is
+        // saved, not when it is read: both stored plans stay valid and read as stored, nothing stored is rewritten, the
+        // plan offers the task only after the point test, and the order with the goal first is saved as submitted.
         String task = "5c56c1ee-5440-5455-a9f4-f3fd05ec4dd8";
         String pointTest = "7aa1abee-d6ec-528a-b110-f2260b0cda51";
         learners.chooseLevelCompletion(learnerId, new LevelCompletionActionRequest("leaveProfile", PROFILE, null, null, version()));
@@ -4878,7 +4878,16 @@ class ClaudeV1CompletionRouteIntegrationTest {
         var taskFirst = List.of(day.apply(task, monday), day.apply(pointTest, tuesday));
         stored.setBlocksJson(mapper.writeValueAsString(taskFirst));
         storedPlans.saveAndFlush(stored);
-        assertThat(learningPlans.getPlan(learnerId, MATH, monday).stale()).as("task before its goal on two days").isTrue();
+        var read = learningPlans.getPlan(learnerId, MATH, monday);
+        assertThat(read.stale()).as("task before its goal on two days").isFalse();
+        assertThat(read.blocks()).extracting(LearnerLearningPlanApi.Block::atomicGoalIds)
+                .as("read as stored").containsExactly(List.of(task), List.of(pointTest));
+        var next = read.nextEligibleGoal();
+        assertThat(next == null ? null : next.goalId()).as("the plan offers the task only after its goal")
+                .isNotEqualTo(task);
+        assertThat(mapper.readValue(storedPlans.findByLearner_SkillpilotIdAndLandscapeId(learnerId, MATH).orElseThrow()
+                .getBlocksJson(), new com.fasterxml.jackson.core.type.TypeReference<List<LearnerLearningPlanApi.Block>>() {}))
+                .as("the read rewrites nothing").isEqualTo(taskFirst);
 
         // Stored on MS: one block with the task before the point test.
         var oneBlock = List.of(new LearnerLearningPlanApi.Block("both", "learning", task, "Zwei Einzelziele", monday, monday,
