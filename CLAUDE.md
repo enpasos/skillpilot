@@ -1151,8 +1151,17 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   the entrance off). He reported the account facts (business verification
   approved, the project's residency global) and set no country restriction.
   A daily `cron` entry on the server removes database dumps older than 30
-  days. Open: a time limit for the backend's log in the system journal, the
-  retention wording of the privacy notice, host acceptance with the demo
+  days. That evening he decided nine open points: the system journal gets a
+  30-day limit (step prepared, not yet run); the age boundary of the ChatGPT
+  lane is OpenAI's own (from 13, under 18 with a parent's permission), with a
+  paragraph in the next terms version; the privacy notice names the retention
+  periods and the review entrance before the submission; the nginx access log
+  is switched off for `/api/ui/learners/` if it holds a learner's ID; the
+  hoster's snapshot period goes into that text; a Cockpit entry to continue
+  card practice only as a fallback; host acceptance and the demo recording
+  after the flashcard correction; Claude plugin 1.2.3 published only after
+  Anthropic's decision; no static `/legal` and `/imprint` pages now. Open: his
+  approval of the wording, the server steps, host acceptance with the demo
   recording, the portal attestations. See "ChatGPT Coach 1.2.3" in
   `AGENTS.md`.
 - **ChatGPT flashcard practice stays usable while the conversation goes on

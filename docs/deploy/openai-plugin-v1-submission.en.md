@@ -46,12 +46,29 @@ the Product Owner pasted, which is his observation and no recorded trace:
 - The backend's log in the system journal has no time limit. Its oldest entry
   dates from 16 October 2026.
 
-Still open are a time limit for the system journal, what the nginx access log
-holds of a learner's requests, the hoster's snapshots, the retention wording
-of the privacy notice, age boundaries and the portal legal attestations. The
-deployment of the review login, its configuration and verification, host
-acceptance, the demo recording, portal checks, submission and publication also
-remain open.
+The Product Owner decided on the evening of 8 December 2026:
+
+- The system journal gets a time limit of 30 days for the whole machine. The
+  step is prepared for him and not yet run.
+- The age boundary of the ChatGPT lane is OpenAI's own: at least 13 or the
+  higher minimum age of the learner's country, and under 18 with the
+  permission of a parent or guardian. The ChatGPT start already asks for it. A
+  paragraph in the terms follows with the next terms version.
+- The privacy notice names the retention periods of backups and logs and
+  describes the review entrance. It goes online before the submission.
+- If the nginx access log holds a learner's ID in the request path, access
+  logging is switched off for `/api/ui/learners/`.
+- The period of the hoster's snapshots, if there are any, goes into the
+  retention text.
+- Host acceptance and the demo recording follow the correction of the
+  flashcard component (pull request #440).
+
+Still open are the server step for the system journal, what the nginx access
+log holds of a learner's requests, whether the hoster takes snapshots, the
+Product Owner's approval of the retention and age wording, and the portal
+legal attestations. The deployment of the review login, its configuration and
+verification, host acceptance, the demo recording, portal checks, submission
+and publication also remain open.
 
 The permanent display name is **SkillPilot Coach**; the exact MCP endpoint is
 `https://mcp-openai.skillpilot.com/mcp`. Both identity and endpoint remain
