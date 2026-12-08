@@ -389,7 +389,10 @@ after the cutover with 1.2.0 installed; the Product Owner approved it the
 same day, and that gate passes again. Run `2026-12-07T05-48-09.310Z`, made
 with the candidate 1.2.2, was the first to cover all tools and both MCP Apps,
 as the Product Owner decided on 5 December 2026. It passed nine of nine
-scenarios, he approved it on 7 December 2026, and the record now names it.
+scenarios, he approved it on 7 December 2026, and the record then named it.
+Since that evening the record names run `2026-12-07T22-24-44.457Z`, made on
+the production build with the shortened tool descriptions (pull request
+#421); it waits for his approval.
 
 ## 1.1.16 written-test exams and the learner's language
 
