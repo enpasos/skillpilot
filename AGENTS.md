@@ -5075,7 +5075,7 @@ Interpretation:
   route that owns navigation still wins. The context is the learner's explicit
   unit focus when the active goal lies inside it, otherwise the innermost
   learner-facing unit on the active goal's unit path that has cards. Due cards
-  of earlier units outside that context are an open point of issue #85.
+  of earlier units outside that context are an open point of issue #192.
 * Card state is stored as one row per learner, deck goal node and card in
   `learner_card_state`; a practice rating or a recall result changes only the
   rows of the cards concerned. `learner_client_state` is the untouched fallback
@@ -6626,7 +6626,7 @@ provider policy and product review explicitly permit it.
 - **Deployment:** `npm --prefix app run deploy:assets` (part of `prepare:runtime-assets` and therefore of `npm --prefix app run build`) copies the registered canonical decks to `app/public/data/` and `backend/src/main/resources/static/data/`. A new canonical deck must be registered in `scripts/deploy_curriculum_decks.ts`; that script covers only the canonical Gymnasium deck directory.
 - **Development:** Edit the source deck and rerun the deployment step; never edit the deployed copies.
 - **Source format 2 (23 November 2026):** A canonical Gymnasium source deck carries `schemaVersion: 2`, and every card names its understanding goals in `originGoalIds`. The contract is `contracts/memory-deck/v2/`; `python3 scripts/validate_schemas.py` validates every deck against it. `npm --prefix app run sync:memory-deck-origins` writes the field from the kept records of the active card-review ledgers, and `check:memory-deck-origins` verifies it. The memory-card review check fails when a card's field differs from its kept record. Never write an understanding goal into a deck by hand that the ledger does not hold.
-- **Card tags `goal:<id>`:** They remain on the Physics and Chemistry cards as a checked mirror of `originGoalIds`, because removing them changes the card fingerprints of the review ledgers. The field is authoritative; a tag that does not mirror it fails the review check. Removing the tags is an open point of issue #85.
+- **Card tags `goal:<id>`:** They remain on the Physics and Chemistry cards as a checked mirror of `originGoalIds`, because removing them changes the card fingerprints of the review ledgers. The field is authoritative; a tag that does not mirror it fails the review check. Removing the tags is an open point of issue #192.
 - **Packages:** The closed package deck schema (`contracts/curriculum-package/v1/card-deck.schema.json`) has no such field. The release-model compiler drops `schemaVersion` and `originGoalIds` on purpose, so published package contents stay byte-identical; a package carries the reviewed relation in `lanes.memoryCards.activeCardDecisions`. The ordinary subject export keeps the field.
 
 ---
