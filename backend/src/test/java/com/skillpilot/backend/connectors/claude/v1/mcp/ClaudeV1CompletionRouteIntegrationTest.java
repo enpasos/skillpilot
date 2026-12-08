@@ -5199,7 +5199,8 @@ class ClaudeV1CompletionRouteIntegrationTest {
         // Q4.2 (33 in the learner reading without a duration, where 4c319dfd is an exercise), 2 and 1 of Q4.3, 2 and 8
         // of the exercises (3 in the learner reading without a duration). The Leistungskurs and both courses read
         // exactly as before.
-        var hidden = hiddenByTheHessianMathematicsGrundkurs(course);
+        var hidden = hiddenByTheHessianGrundkurs(course,
+                com.skillpilot.backend.service.CourseTaskScopeTestData.HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS);
         assertThat(block.atomicGoalIds().stream().filter(replayCourseExcluded::contains).distinct().sorted().toList())
                 .as("the entries the course rule hides").isEqualTo(
                         block.atomicGoalIds().stream().filter(hidden::contains).distinct().sorted().toList());
@@ -5324,7 +5325,8 @@ class ClaudeV1CompletionRouteIntegrationTest {
         // HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS, and the Grundkurs selections captured before the cut already left out
         // the goals only those tasks bring in (four of the school year 7 and one of the school year 8 for G9). The
         // check stays as in the Q3 and Q4 replays, computed independently.
-        var hidden = hiddenByTheHessianMathematicsGrundkurs(course);
+        var hidden = hiddenByTheHessianGrundkurs(course,
+                com.skillpilot.backend.service.CourseTaskScopeTestData.HESSIAN_MATH_TASKS_OUTSIDE_GRUNDKURS);
         assertThat(block.atomicGoalIds().stream().filter(replayCourseExcluded::contains).distinct().sorted().toList())
                 .as("the entries the course rule hides").isEqualTo(
                         block.atomicGoalIds().stream().filter(hidden::contains).distinct().sorted().toList());
