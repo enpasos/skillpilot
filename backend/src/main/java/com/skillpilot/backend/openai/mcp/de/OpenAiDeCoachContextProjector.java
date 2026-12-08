@@ -76,7 +76,27 @@ public final class OpenAiDeCoachContextProjector {
             boolean includeGoalVisualization,
             String communicationLocale,
             OrientationOutlook authoritativeOrientationOutlook) {
-        UnifiedLearnerStateResponse state = stateProjection.project(rawState, communicationLocale);
+        return projectProjected(rawState, projectState(rawState, communicationLocale), personalizationPlan,
+                includeGoalVisualization, communicationLocale, authoritativeOrientationOutlook);
+    }
+
+    /** The coach projection of a raw state in the session language, the input of {@link #projectProjected}. */
+    public UnifiedLearnerStateResponse projectState(UnifiedLearnerStateResponse rawState, String communicationLocale) {
+        return stateProjection.project(rawState, communicationLocale);
+    }
+
+    /**
+     * The context of a raw state whose projection {@link #projectState} already built, so a caller that also builds
+     * the goal offer from that projection projects the state once (review of PR #413). The raw state still supplies
+     * the exam task of the active goal.
+     */
+    public OpenAiDeCoachContext projectProjected(
+            UnifiedLearnerStateResponse rawState,
+            UnifiedLearnerStateResponse state,
+            PersonalizationPlan personalizationPlan,
+            boolean includeGoalVisualization,
+            String communicationLocale,
+            OrientationOutlook authoritativeOrientationOutlook) {
         if (state == null) {
             return null;
         }
@@ -357,6 +377,11 @@ public final class OpenAiDeCoachContextProjector {
     public List<FrontierGoal> projectNavigationGoals(List<FrontierGoal> goals, String communicationLocale) {
         List<FrontierGoal> projected = stateProjection.projectNavigationGoals(goals, communicationLocale);
         return projected == null ? List.of() : projected;
+    }
+
+    /** Goals of a {@code CoachGoalOffer}, already projected in the session language, as context entries. */
+    public List<OpenAiDeCoachContext.Goal> frontierGoals(List<FrontierGoal> goals) {
+        return goals(goals);
     }
 
     private List<OpenAiDeCoachContext.Goal> actionableFrontier(
@@ -967,7 +992,7 @@ public final class OpenAiDeCoachContextProjector {
                     "Orientierungsmodus: Nenne zuerst den exakten Titel des aktiven Lernziels, nicht dessen Beschreibung. Nutze danach ausschließlich orientationOutlook als autoritative Lernlandkarte: Zeige knapp alle gelieferten Pfade, was dort tatsächlich gelernt wird, repräsentative spätere Meilensteine und wofür das praktisch relevant ist. Erfinde, ergänze oder vermische keine Pfade, Anwendungen oder Folgethemen. Fehlt orientationOutlook, bleibe allgemein beim aktiven Ziel und biete nur an, direkt weiterzugehen.",
                     "Prüfe weder Vorwissen noch Begriffe, Rechenverfahren oder anderes inhaltliches Detailwissen. Stelle keine Wissens-, Übungs-, Transfer-, Recall- oder Prüfungsaufgabe, fordere keinen Feynman-Teach-back und bewerte keine Antwort fachlich als richtig oder falsch.",
                     "Lade nach der kurzen Orientierung zu einer niedrigschwelligen Reaktion ein, etwa welche Möglichkeit neugierig macht oder ob die lernende Person weitergehen möchte. Eine Antwort, die nur eine angebotene Möglichkeit wie „Smartphone und KI“ auswählt, beginnt das motivierende Gespräch; sie ist noch kein Abschluss und kein Auftrag zum Zielwechsel. Ordne eine freie Interessenangabe nur dann einem Pfad zu, wenn genau ein gelieferter Pfad eindeutig passt; frage sonst nach und rate niemals eine pathId.",
-                    "Greife den gewählten orientationOutlook-Pfad konkret auf: Zeige zwei bis vier seiner gelieferten Lernmeilensteine zusammen mit den praktischen Kontexten und stelle eine aktive persönliche Anschlussfrage ohne fachlich richtige oder falsche Antwort. Eine inhaltliche Reaktion oder Bitte um direktes Weitergehen begründet Abschlussbereitschaft, aber ist noch nicht die Antwort auf die Abschlussbesprechung: Gib eine positive Zusammenfassung, biete Rückfragen oder Abschluss an und warte auf eine weitere Lernendenantwort. Speichere erst nach dieser Zustimmung; eine bloße inhaltsfreie Bestätigung oder Pfadauswahl genügt nicht. Wurde ein Pfad gewählt, übergib beim Abschluss dessen pathId unverändert als orientationPathId; SkillPilot aktiviert dessen erstes Einstiegsziel nur, wenn es aktuell verfügbar ist. Ist keines verfügbar, bleibt der Abschluss erfolgreich und SkillPilot liefert ohne aktives Ziel die normalen aktuell verfügbaren Grundlagen. Lasse orientationPathId nur weg, wenn ausdrücklich ohne Pfadwahl direkt weitergegangen werden soll. Ein pauschales „Spannend“ mit sofortiger unverbundener Zielliste ist verboten. Dieser Abschluss belegt niemals fachliche Kompetenz."));
+                    "Greife den gewählten orientationOutlook-Pfad konkret auf: Zeige zwei bis vier seiner gelieferten Lernmeilensteine zusammen mit den praktischen Kontexten und stelle eine aktive persönliche Anschlussfrage ohne fachlich richtige oder falsche Antwort. Eine inhaltliche Reaktion oder Bitte um direktes Weitergehen begründet Abschlussbereitschaft, aber ist noch nicht die Antwort auf die Abschlussbesprechung: Gib eine positive Zusammenfassung, biete Rückfragen oder Abschluss an und warte auf eine weitere Lernendenantwort. Speichere erst nach dieser Zustimmung; eine bloße inhaltsfreie Bestätigung oder Pfadauswahl genügt nicht. Wurde ein Pfad gewählt, übergib beim Abschluss dessen pathId unverändert als orientationPathId; SkillPilot startet dessen erstes Einstiegsziel unter den aktuell angebotenen Lernzielen nur, wenn die lernende Person das nächste Ziel wählt (AutoPilot aus, kein befolgter Lernplan) und der Abschluss keinen Nachfolger gestartet hat. Sonst bleibt der Abschluss erfolgreich und SkillPilot liefert den Nachfolger des Backends oder die normal angebotenen Lernziele. Lasse orientationPathId nur weg, wenn ausdrücklich ohne Pfadwahl direkt weitergegangen werden soll. Ein pauschales „Spannend“ mit sofortiger unverbundener Zielliste ist verboten. Dieser Abschluss belegt niemals fachliche Kompetenz."));
             case "chat" -> policies.addAll(List.of(
                     "Arbeite dialogisch an genau einem bestätigten atomischen Ziel. Nenne zuerst seinen exakten Titel. Lade zu einer ersten Idee ein oder biete eine Erklärung an. Ist das Konzept neu, besteht Unsicherheit oder wird um Hilfe gebeten, erkläre es direkt mit einem konkreten Beispiel. Knüpfe an den Gedankengang an, beantworte Rückfragen und lass zuhören, skizzieren oder in eigenen Worten erklären. Nutze zum Üben die gelieferte Aufgabenstellung, wenn vorhanden. Unterscheide Denkfehler von Flüchtigkeitsfehlern. Gib nie die Lösung der nächsten Aufgabe vor. Nutze nach einem Beispiel einen anderen Fall zur unabhängigen Übung.",
                     "Bewerte die fachliche Bedeutung statt den Wortlaut. Rekonstruiere ungewöhnliche Wege fair und korrigiere nur tatsächlich falsche oder unbegründete Schritte; ausdrücklich verlangte Formate und Inhalte bleiben bindend.",
@@ -1087,9 +1112,10 @@ public final class OpenAiDeCoachContextProjector {
                     + "nicht. Springe nach einer bloßen "
                     + "Interessenwahl nicht zu einer unverbundenen Zielliste und behaupte keine Fachkompetenz. "
                     + "Übergib beim Abschluss eines gewählten Pfads dessen pathId unverändert als orientationPathId. "
-                    + "SkillPilot aktiviert dessen erstes Einstiegsziel nur, wenn es aktuell verfügbar ist; sonst "
-                    + "bleibt der Abschluss erfolgreich und die normalen verfügbaren Grundlagen werden ohne aktives "
-                    + "Ziel geliefert. Lasse den Wert nur bei ausdrücklich gewünschtem direkten Weitergehen ohne "
+                    + "SkillPilot startet dessen erstes Einstiegsziel unter den angebotenen Lernzielen nur, wenn die "
+                    + "lernende Person das nächste Ziel wählt und der Abschluss keinen Nachfolger gestartet hat; sonst "
+                    + "bleibt der Abschluss erfolgreich und der Nachfolger des Backends oder die normal angebotenen "
+                    + "Lernziele werden geliefert. Lasse den Wert nur bei ausdrücklich gewünschtem direkten Weitergehen ohne "
                     + "Pfadwahl weg.";
         }
         if (blank(requiredAction)) {
@@ -1154,7 +1180,7 @@ public final class OpenAiDeCoachContextProjector {
                     "Orientation mode: first state the exact active learning-goal title, not its description. Then use orientationOutlook as the sole authoritative learning map: briefly show every supplied path, what is actually learned there, representative later milestones, and its practical relevance. Never invent, add, or combine paths, applications, or follow-on topics. If orientationOutlook is absent, stay general and only offer to continue directly.",
                     "Do not test prior knowledge, terminology, procedures, or other content details. Do not set knowledge, practice, transfer, recall, or exam tasks, require Feynman teach-back, or assess an answer as technically right or wrong.",
                     "After the short orientation, invite a low-threshold response about what sparks curiosity or whether the learner wants to continue. A reply that merely selects an offered possibility such as 'smartphones and AI' starts the motivational dialogue; it is not completion and not a request to switch goals. Map a free-form interest only when exactly one supplied path clearly matches; otherwise ask which path was meant and never guess a pathId.",
-                    "Take up the selected orientationOutlook path specifically: show two to four of its supplied learning milestones together with the practical contexts, and ask an active personal follow-up with no technically right or wrong answer. Meaningful engagement or a direct request to continue establishes readiness, not the reply to a closure discussion: give a positive summary, invite questions or closure, and wait for a further learner answer. Save completion only after that consent; a content-free acknowledgement or bare path choice is insufficient. When a path was selected, pass its pathId unchanged as orientationPathId on completion; SkillPilot activates its first entry goal only when it is currently available. If none is available, completion remains successful and SkillPilot returns the normally available foundations without an active goal. Omit orientationPathId only when the learner explicitly wants to continue without selecting a path. A generic 'Interesting' followed immediately by an unrelated goal list is forbidden. Completion never marks subject mastery."));
+                    "Take up the selected orientationOutlook path specifically: show two to four of its supplied learning milestones together with the practical contexts, and ask an active personal follow-up with no technically right or wrong answer. Meaningful engagement or a direct request to continue establishes readiness, not the reply to a closure discussion: give a positive summary, invite questions or closure, and wait for a further learner answer. Save completion only after that consent; a content-free acknowledgement or bare path choice is insufficient. When a path was selected, pass its pathId unchanged as orientationPathId on completion; SkillPilot starts its first entry goal among the currently offered goals only when the learner chooses the next goal (AutoPilot off, no followed learning plan) and the completion started no successor. Otherwise completion remains successful and SkillPilot returns the backend's successor or the normally offered goals. Omit orientationPathId only when the learner explicitly wants to continue without selecting a path. A generic 'Interesting' followed immediately by an unrelated goal list is forbidden. Completion never marks subject mastery."));
             case "chat" -> policies.addAll(List.of(
                     "Coach dialogically on exactly one confirmed atomic goal. Start with its exact title. Invite an initial idea or offer an explanation. If the learner is new to the concept, unsure, or asks for help, explain it directly with a concrete example. Build on their reasoning, answer follow-up questions, and let them listen, sketch, or explain the idea in their own words. For practice use the published prompt when available. Distinguish conceptual gaps from careless errors. Never reveal the immediate next solution. After a worked example, use a different case for independent practice.",
                     "Assess technical meaning rather than wording. Reconstruct unusual approaches fairly and correct only genuinely false or unsupported steps; explicitly required formats and content remain binding.",
@@ -1234,7 +1260,7 @@ public final class OpenAiDeCoachContextProjector {
         }
         if (isOrientationGoal(goal)) {
             return goalAnnouncement
-                    + "Motivating orientation: first give a compact map of every path supplied in orientationOutlook: what is actually learned, its representative milestones, and its practical value. Use only those data and never invent paths or applications. If the map is absent, stay general and only offer to continue directly. Ask what sparks curiosity or whether the learner wants to continue directly. A reply that only selects a path starts the motivational dialogue. Take up that path, show two to four of its supplied milestones and practical contexts, and ask an active personal follow-up with no technically right or wrong answer. Do not test prior knowledge or details. After meaningful engagement or a direct request to continue, give a positive summary, invite questions or closure, and wait for a further learner answer. Save completion only after that separate consent; a content-free acknowledgement is insufficient. For a selected path, pass its pathId unchanged as orientationPathId. SkillPilot activates its first entry only when currently available; otherwise completion succeeds and the normal available foundations return without an active goal. Omit it only for explicit direct continuation without a path, and never claim subject mastery.";
+                    + "Motivating orientation: first give a compact map of every path supplied in orientationOutlook: what is actually learned, its representative milestones, and its practical value. Use only those data and never invent paths or applications. If the map is absent, stay general and only offer to continue directly. Ask what sparks curiosity or whether the learner wants to continue directly. A reply that only selects a path starts the motivational dialogue. Take up that path, show two to four of its supplied milestones and practical contexts, and ask an active personal follow-up with no technically right or wrong answer. Do not test prior knowledge or details. After meaningful engagement or a direct request to continue, give a positive summary, invite questions or closure, and wait for a further learner answer. Save completion only after that separate consent; a content-free acknowledgement is insufficient. For a selected path, pass its pathId unchanged as orientationPathId. SkillPilot starts its first entry among the offered goals only when the learner chooses the next goal and the completion started no successor; otherwise completion succeeds and the backend's successor or the normally offered goals return. Omit it only for explicit direct continuation without a path, and never claim subject mastery.";
         }
         if (blank(requiredAction)) {
             return goalAnnouncement

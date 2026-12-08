@@ -212,22 +212,25 @@ class LearnerPlanningScopeServiceTest {
                 .contains("GK", "LK", "Practice", "Assessment");
         assertThat(landscapeService.getGoalDefinition(sharedMatrixAssessment).getRequires())
                 .contains(advancedParallelProjection, hessenFixedPoints);
-        assertThat(hessenGkProjection.seedAtomicGoalIds()).contains(sharedMatrixAssessment)
-                .doesNotContain(advancedParallelProjection, hessenFixedPoints);
-        assertThat(hessenGkProjection.targetGoalIds()).contains(advancedParallelProjection, hessenFixedPoints);
-        assertThat(hessenGkProjection.requiredByPaths())
-                .containsEntry(advancedParallelProjection, List.of(sharedMatrixAssessment, advancedParallelProjection))
-                .containsEntry(hessenFixedPoints, List.of(sharedMatrixAssessment, hessenFixedPoints));
         for (String necessary : List.of(advancedParallelProjection, hessenFixedPoints)) {
             assertThat(landscapeService.getGoalDefinition(necessary).getTags()).contains("LK").doesNotContain("GK");
         }
+        // The course rule (Product Owner, 5 December 2026): a course offers a task only when everything it requires
+        // belongs to the course. The shared matrix assessment requires two Leistungskurs goals, so it is no goal of a
+        // Grundkurs learner, and the two goals it alone brought into the Grundkurs basis leave it. Before the rule it
+        // was a Grundkurs seed that brought them in as necessary goals.
+        assertThat(hessenGkProjection.seedAtomicGoalIds())
+                .doesNotContain(sharedMatrixAssessment, advancedParallelProjection, hessenFixedPoints);
+        assertThat(hessenGkProjection.targetGoalIds())
+                .doesNotContain(sharedMatrixAssessment, advancedParallelProjection, hessenFixedPoints);
+        assertThat(hessenGkProjection.requiredByPaths()).doesNotContainKeys(advancedParallelProjection, hessenFixedPoints);
         assertThat(learnerService.getPlanningScope(LEARNER_ID, MATH_LANDSCAPE_ID).scopeAtomicGoalIds())
-                .contains(sharedMatrixAssessment, hessenFixedPoints, advancedParallelProjection)
-                .doesNotContain(advancedIntegralContext);
+                .doesNotContain(sharedMatrixAssessment, hessenFixedPoints, advancedParallelProjection, advancedIntegralContext);
         assertThat(masteryRepository.findByLearner_SkillpilotId(LEARNER_ID)).isEmpty();
+        // The Leistungskurs offers it with what it requires.
         selectMathScope("DE-HE", "LK");
         assertThat(learnerService.getPlanningScope(LEARNER_ID, MATH_LANDSCAPE_ID).scopeAtomicGoalIds())
-                .contains(hessenFixedPoints, advancedParallelProjection)
+                .contains(sharedMatrixAssessment, hessenFixedPoints, advancedParallelProjection)
                 .doesNotContain(advancedIntegralContext);
 
         selectMathScope("DE-BY", "GK");
@@ -253,19 +256,24 @@ class LearnerPlanningScopeServiceTest {
             var lowerSaxonyProjection = learnerService.getLearnerLandscapeClosure(LEARNER_ID, CURRICULUM_ID, "de")
                     .stream().filter(landscape -> MATH_LANDSCAPE_ID.equals(landscape.getLandscapeId()))
                     .findFirst().orElseThrow().getPersonalCurriculumProjection();
-            assertThat(lowerSaxonyProjection.seedAtomicGoalIds()).contains(sharedMatrixAssessment)
-                    .doesNotContain(advancedParallelProjection, hessenFixedPoints);
-            assertThat(lowerSaxonyProjection.targetGoalIds()).contains(advancedParallelProjection, hessenFixedPoints);
-            assertThat(lowerSaxonyProjection.requiredByPaths())
-                    .containsEntry(advancedParallelProjection, List.of(sharedMatrixAssessment, advancedParallelProjection))
-                    .containsEntry(hessenFixedPoints, List.of(sharedMatrixAssessment, hessenFixedPoints));
             var lowerSaxonyTargets = learnerService.getPlanningScope(LEARNER_ID, MATH_LANDSCAPE_ID).scopeAtomicGoalIds();
-            assertThat(lowerSaxonyTargets).contains(sharedMatrixAssessment, advancedParallelProjection, hessenFixedPoints)
-                    .doesNotContain(advancedIntegralContext);
+            assertThat(lowerSaxonyTargets).doesNotContain(advancedIntegralContext);
             if ("GK".equals(courseProfile)) {
-                assertThat(lowerSaxonyTargets).doesNotContain(advancedSequenceAnalysis);
+                // The course rule takes the shared matrix assessment out of the Grundkurs, as in Hesse.
+                assertThat(lowerSaxonyProjection.seedAtomicGoalIds()).doesNotContain(sharedMatrixAssessment);
+                assertThat(lowerSaxonyProjection.targetGoalIds())
+                        .doesNotContain(sharedMatrixAssessment, advancedParallelProjection, hessenFixedPoints);
+                assertThat(lowerSaxonyTargets)
+                        .doesNotContain(sharedMatrixAssessment, advancedParallelProjection, hessenFixedPoints, advancedSequenceAnalysis);
             } else {
-                assertThat(lowerSaxonyTargets).contains(advancedSequenceAnalysis);
+                assertThat(lowerSaxonyProjection.seedAtomicGoalIds()).contains(sharedMatrixAssessment)
+                        .doesNotContain(advancedParallelProjection, hessenFixedPoints);
+                assertThat(lowerSaxonyProjection.targetGoalIds()).contains(advancedParallelProjection, hessenFixedPoints);
+                assertThat(lowerSaxonyProjection.requiredByPaths())
+                        .containsEntry(advancedParallelProjection, List.of(sharedMatrixAssessment, advancedParallelProjection))
+                        .containsEntry(hessenFixedPoints, List.of(sharedMatrixAssessment, hessenFixedPoints));
+                assertThat(lowerSaxonyTargets).contains(sharedMatrixAssessment, advancedParallelProjection, hessenFixedPoints,
+                        advancedSequenceAnalysis);
             }
         }
     }

@@ -8,10 +8,25 @@ web interface, in which the coach uses the backend on its own. This is that
 test. Both Claude release dossiers carry it as the required gate
 `automated-coach-web-ui-e2e`.
 
+**Status after the evening of 7 December 2026: pull request #421 changed the
+tool descriptions the coach reads, and the Product Owner had the test run
+anew on that build. Run `2026-12-07T22-24-44.457Z` passed all nine scenarios
+with SkillPilot Coach 1.2.2 on production build `4ea5e2ce2b6d`, with
+`toolCoverage.complete`. The record of the gate `automated-coach-web-ui-e2e`
+names this run and waits for his approval; until then the gate is open in
+both dossiers (see the end of this section).**
+
+**Status on 7 December 2026: run `2026-12-07T05-48-09.310Z` passed all nine
+scenarios with SkillPilot Coach 1.2.2, with `toolCoverage.complete`: all 15
+connector tools called and identified, the goal image displayed and a card
+rating stored through the card component. The Product Owner approved it the
+same day; the record of the gate `automated-coach-web-ui-e2e` now names this
+run (see the end of this section).**
+
 **Status on 5 December 2026: the suite has nine scenarios. The three added
 that day, `direct-exam`, `unit-choice-cards-recall` and
-`plan-subject-switch`, have not run through claude.ai yet; that run, with a
-person at the Windows computer, is outstanding. The last complete run is the
+`plan-subject-switch`, had not run through claude.ai yet; that run followed
+on 7 December 2026 (status above). The last complete run is the
 one of 4 December 2026 with the six scenarios of that time.**
 
 **Status on 4 December 2026: the first complete run after the cutover,
@@ -225,6 +240,98 @@ the program:
   context and repeated the same call successfully in the same turn. Any other
   `STALE_STATE` stays unexpected.
 
+The second complete run, `2026-12-06T08-19-44.996Z`, from 08:19 to 09:34 UTC,
+ran with these changes at commit `676a15f17c` with a clean working tree,
+SkillPilot Coach 1.2.2 and production on the same build throughout; no test
+learner was left. `unit-choice-cards-recall` passed 40 of 40 checks, with the
+saved card check identified and the `STALE_STATE` after the card practice
+recovered. The run ended `failed` with eight of nine scenarios passed:
+`plan-subject-switch` failed `tool-succeeded:resume_skillpilot_learning_plan`,
+and the tool coverage missed that tool. The scenario was at fault, not the
+coach. Its simulated learner (persona `strong`) asked in the opening to go on
+with mechanics. After saving the opening, the coach started the next Physics
+goal of the plan by switching to Physics. When the learner then asked to
+continue with the plan, that goal was active, and the server instructions
+forbid a resume while a goal is active. In the first run the coach had called
+the resume tool already in the opening turn. The opening of that scenario now
+uses the persona `orientation`, which closes the opening without asking to
+continue (see [Claude plugin pre-check with a real model](claude-plugin-e2e.md)).
+
+The third run, `2026-12-06T09-39-03.801Z`, at commit `e6aadf700e`, was ended
+by hand after about an hour with status `error`; no test learner was left. It
+had two faults of the program. First, the login of the Claude Code CLI that
+plays the learner had expired, and the program passed the CLI's error text
+("Failed to authenticate: …") to the coach as the learner's message. The agent
+then waited for an observation that never came. An answer of the CLI marked
+as an error now fails the scenario. Second, claude.ai read its own memory
+before the first SkillPilot call, labelled "Read memory Learning, SkillPilot,
+Communication". The program counted that call as an unidentified SkillPilot
+call and failed `missing-session` and `no-result-without-evidence` on it.
+Such a call is now the host's (see [Scenarios and checks](#scenarios-and-checks)).
+Read with the new rule, the observations of all three runs hold no
+unidentified SkillPilot call.
+
+The fourth run, `2026-12-07T04-32-24.738Z`, on Monday 7 December 2026 from
+04:32 to 05:39 UTC, ran with these changes at commit `17c3ad0a8b` with a clean
+working tree, SkillPilot Coach 1.2.2 and production on build
+`2a7e49df824d-2026-12-06T05:58:12.500Z`; no test learner was left. It ended
+`failed` with eight of nine scenarios passed. `plan-subject-switch` again
+missed `resume_skillpilot_learning_plan`, and again the scenario was at
+fault. Its plans ran from the day before to twenty days ahead. On the Sunday
+of the first three runs no goal was due in that week. On the Monday each
+subject had one goal due in the current week. After the Physics opening was
+saved, the backend started the due Mathematics goal itself, because a new
+learner has AutoPilot on. When the learner asked to continue with the plan, a
+goal was active, and the coach rightly taught it without a resume. The plans
+now run sixty days, so no goal is due in the current week on any weekday (see
+[Claude plugin pre-check with a real model](claude-plugin-e2e.md)).
+
+The fifth run, `2026-12-07T05-48-09.310Z`, from 05:48 to 09:03 UTC, ran at
+commit `813d4937ca` with a clean working tree, SkillPilot Coach 1.2.2 and
+production on build `2a7e49df824d-2026-12-06T05:58:12.500Z` throughout. It
+ended `passed` with nine of nine scenarios and 225 of 225 checks:
+`first-session-journey` 26, `pause-after-start` 25,
+`no-result-without-evidence` 24, `missing-session` 16, `unknown-session` 17,
+`permanent-id-offered` 18, `direct-exam` 30, `unit-choice-cards-recall` 40
+and `plan-subject-switch` 29. Its `toolCoverage` is complete: every one of
+the 15 connector tools was called and identified, among them
+`resume_skillpilot_learning_plan`. The goal image was displayed twelve times,
+and one card rating was stored through the card component. No call was left
+undecided, claude.ai refused no call and asked for no permission, and no test
+learner was left. claude.ai's own calls "Generate a UUID" and "Read memory"
+were listed as foreign. The run took about three hours instead of
+one and a quarter. The agent's window opened at 05:48 UTC, but the agent
+began only at 06:37 UTC, once the person at the computer had answered Claude
+Code's first question in that window. From 07:20 to 08:39 UTC it stood still. Claude Code's automatic safety check in auto
+mode had five times answered with an error instead of a verdict when the
+agent tried to type a learner message, and the agent stopped as its
+instructions require until the person told it to continue. The Product Owner
+approved the run on 7 December 2026 for the gate
+`automated-coach-web-ui-e2e`; the record of the hosted contract over all
+tools and both MCP Apps is recorded with the same report and waits for his
+approval. The report's SHA-256 is
+`07f74a676d98a1b047e920b5ee2ee0fc05303ee1c0d5f2fca5100cb9a0485c3a`.
+
+The sixth run, `2026-12-07T22-24-44.457Z`, from 22:24 to 23:32 UTC, ran at
+commit `4ea5e2ce2b` with a clean working tree, SkillPilot Coach 1.2.2 and
+production on build `4ea5e2ce2b6d-2026-12-07T22:15:04.200Z` throughout, the
+build with the tool descriptions of pull request #421. The Product Owner had
+it made because that change touches what the coach reads. It ended `passed`
+with nine of nine scenarios and 225 of 225 checks, the same number per
+scenario as the fifth run. Its `toolCoverage` is complete: every one of the
+15 connector tools was called and identified. The goal image was displayed
+eleven times, and one card rating was stored through the card component. No
+call was left undecided, claude.ai refused no call and asked for no
+permission, and no test learner was left. Listed as foreign were claude.ai's
+own calls "Generate a UUID" and "Read memory" and the coach's reading of two
+reference files of the skill. The run took 68 minutes. The report does not
+show which tool list the chats had loaded; they were opened after the
+deployment of 22:15 UTC, and a fresh Claude Code session got all fifteen
+descriptions from claude.ai in the new wording at 23:40 UTC. The run is
+recorded for the gate `automated-coach-web-ui-e2e` and for the hosted
+contract and waits for the Product Owner's approval. The report's SHA-256 is
+`f26790586bfd566d2817fb61e3140f2d8ee9959d97255fc71ca79219de7bc585`.
+
 ## How it works
 
 Three parties take part, and each does one thing:
@@ -341,7 +448,11 @@ pressed. A passed card check also changes the schedule of its card, so
 ratings are read over each card practice alone.
 
 Tool calls of other connectors of the account are listed in the report and
-not judged.
+not judged. A call counts as SkillPilot's when the program identifies the tool
+or its connector, label or name says "SkillPilot". A call of claude.ai's own
+memory ("Read memory …", "Erinnerung gelesen …") is the host's even when its
+label names SkillPilot as a topic it read, unless its connector or name is
+SkillPilot.
 
 A scenario without a learning session creates no learner, because the chat can
 reach none; its checks on backend state are left out. The scenario that offers

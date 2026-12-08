@@ -148,9 +148,111 @@ Expected count: `2`. While the include is missing, the host presents the
 certificate of the first TLS server block, and an HTTPS request to it fails
 with a certificate error.
 
+The running nginx keeps the configuration of its last reload, so a host that
+answers does not prove the include. Confirm the line in the file itself:
+
+```bash
+sudo grep -c '^ *include /etc/nginx/skillpilot-claude-endpoint.conf;' \
+  /etc/nginx/nginx.conf
+```
+
+Expected: `1`. On 7 December 2026 the line was missing in the file while the
+host still answered, and the next reload dropped the host.
+
 The Claude vhost contains exact allowlisted locations and returns `404` for all
 other routes. It must not add a Claude alias to `skillpilot.com` and must not
 alter `mcp-coach-v1.skillpilot.com`.
+
+### Updating the installed TLS vhost
+
+A deployment installs no nginx file, so a changed template is installed by
+hand. Since 7 December 2026 the template hides the backend's copies of
+`X-Content-Type-Options`, `X-Frame-Options` and `Strict-Transport-Security`,
+which nginx sets itself; before, each arrived twice on every route the
+backend answers.
+
+Run the four blocks as written, one after the other. Every path is a full
+path, so no block depends on the folder it is run in, and each block refuses
+a wrong input itself. `nginx -t` proves syntax only. On 7 December 2026 an
+earlier form of this step wrote the template with `git show … > file`; run
+outside the checkout it left an empty file, `nginx -t` accepted it, and the
+reload took the host offline until the kept copy was back.
+
+The template comes from the server checkout `/home/enpasos/skillpilot`, which
+holds it after the deployment of the state that changed it. Do not fetch or
+pull by hand.
+
+1. Keep a copy of the installed file:
+
+   ```bash
+   sudo grep -q 'server_name mcp-claude.skillpilot.com;' \
+        /etc/nginx/skillpilot-claude-endpoint.conf \
+     && sudo cp -p /etc/nginx/skillpilot-claude-endpoint.conf \
+          /var/backups/skillpilot-claude-endpoint.conf.before-update \
+     && echo KEPT || echo NOT_KEPT
+   ```
+
+   Expected: `KEPT`. `NOT_KEPT` means the installed file is not the vhost:
+   stop. A copy kept earlier is then untouched.
+
+2. Install the template only when it is the one this runbook describes:
+
+   ```bash
+   echo "b0cd779781a6e12df76ada0958c63ebd9aac3d5b536a016faa85463adad8978f  /home/enpasos/skillpilot/deploy/nginx/skillpilot-claude-endpoint.conf" \
+     | sha256sum -c - \
+     && sudo install -o root -g root -m 644 \
+          /home/enpasos/skillpilot/deploy/nginx/skillpilot-claude-endpoint.conf \
+          /etc/nginx/skillpilot-claude-endpoint.conf \
+     && echo INSTALLED || echo NOT_INSTALLED
+   ```
+
+   Expected: `INSTALLED`. The digest is that of the template in the state of
+   this runbook; the release check holds the two equal. `NOT_INSTALLED` means
+   the checkout holds another state, and nothing was changed.
+
+3. Reload only when nginx would load the Claude vhost from the installed
+   template:
+
+   ```bash
+   sudo cmp /home/enpasos/skillpilot/deploy/nginx/skillpilot-claude-endpoint.conf \
+        /etc/nginx/skillpilot-claude-endpoint.conf \
+     && test "$(sudo nginx -T 2>/dev/null | grep -c 'ssl_certificate /etc/letsencrypt/live/mcp-claude.skillpilot.com/fullchain.pem;')" = 1 \
+     && sudo nginx -t \
+     && sudo systemctl reload nginx \
+     && echo RELOADED || echo NOT_RELOADED
+   ```
+
+   Expected: `RELOADED`. `NOT_RELOADED` means nginx still runs the earlier
+   configuration: either the installed file differs from the template, or the
+   include line of Section 4 is missing in `/etc/nginx/nginx.conf`, or the
+   syntax check failed.
+
+4. Check the host from outside:
+
+   ```bash
+   curl -sS -o /dev/null -w '%{http_code}\n' https://mcp-claude.skillpilot.com/mcp
+   for h in x-content-type-options x-frame-options strict-transport-security; do
+     printf '%s ' "$h"
+     curl -sS -D - -o /dev/null https://mcp-claude.skillpilot.com/mcp | grep -ci "^$h:"
+   done
+   ```
+
+   Expected: `401`, then each of the three names with `1`. A `2` means nginx
+   still runs the earlier file.
+
+A certificate error or another status in step 4 means the host is down. Put
+the kept copy back first and look for the cause afterwards:
+
+```bash
+sudo cp -p /var/backups/skillpilot-claude-endpoint.conf.before-update \
+     /etc/nginx/skillpilot-claude-endpoint.conf \
+  && test "$(sudo nginx -T 2>/dev/null | grep -c 'ssl_certificate /etc/letsencrypt/live/mcp-claude.skillpilot.com/fullchain.pem;')" = 1 \
+  && sudo nginx -t \
+  && sudo systemctl reload nginx \
+  && echo RESTORED || echo NOT_RESTORED
+```
+
+Then repeat step 4; the status must be `401` again.
 
 ## 5. Public edge checks
 
@@ -220,10 +322,14 @@ the exact generated MCP App manifest. This lets the release checker reproduce
 the evidence binding in a clean CI checkout without relying on ignored
 `dist/` files. Review the resulting three PNGs and manifest before recording
 the separate Product, QA and Legal approvals; a successful script run does not
-replace those approvals.
+replace those approvals. An approval is recorded in
+`ai/claude/connector-v1/assets/carousel/approvals.json` under the SHA-256 of
+its image, together with its evidence record. The script writes it into the
+manifest only for an image with exactly that digest, so a changed image is
+pending again.
 
 Follow the repository test plan at
-`ai/claude/connector-v1/reviewer-test-plan.md`. Exercise all fourteen tools and
+`ai/claude/connector-v1/reviewer-test-plan.md`. Exercise all fourteen base tools and
 both content-addressed MCP Apps resources in a
 fresh Claude.ai connector session started only through
 `https://skillpilot.com/`. Confirm that every tool, including the
@@ -237,7 +343,9 @@ claim until its own acceptance evidence exists.
 Since 5 December 2026 this manual plan is no condition of a release gate
 (Section 10): the automated coach web test exercises the tools and both MCP
 Apps, and the security rules rest on backend tests and the observations on
-production. The plan is kept for a Verified review by Anthropic.
+production. The plan is kept for a Verified review by Anthropic. It gives no
+cases for the two completion tools, which production publishes beside the
+fourteen base tools; the automated coach web test calls both.
 
 ## 8. Rollback drill
 
@@ -286,18 +394,57 @@ Only after `node scripts/check_claude_connector_v1_release.mjs
 2. open the developer portal at `https://claude.ai/directory/manage`, select
    **Submit new**, choose **MCP connector** and record the submission owner;
 3. connect the final public Streamable HTTP server;
-4. compare the live tool catalogue with the fourteen tools of the listing and
-   confirm that the portal flags no tool for a missing title or annotation;
+4. compare the live tool catalogue with the dossier and confirm that the
+   portal flags no tool for a missing title or annotation. The catalogue holds
+   the fourteen base tools and, while the backend completion workflow is
+   available, `confirm_skillpilot_completion_contract` and
+   `choose_skillpilot_completion_route`: sixteen tools on production. Read
+   the descriptions the portal shows: they must be the wording of the commit
+   production runs. A Claude session keeps the tool list it loaded at its
+   start, so after a deployment connect anew if an earlier wording appears;
 5. copy the reviewed listing and use-case values from
    `ai/claude/connector-v1/directory-listing.json`;
 6. upload sanitized screenshots that show both MCP Apps in their real
    learner-facing states without credentials, capabilities or learner data;
-7. enter no test credentials in the portal. Keep the reviewer package ready:
-   Anthropic asks for test access by email only when a listing goes to
-   Verified review, and the package then goes through the approved secure
-   channel;
-8. complete all required policy acknowledgements; and
+7. enter no test credentials in the portal. Reviewer access is no condition
+   of the submission (Product Owner, 7 December 2026): Anthropic asks for
+   test access by email only when a listing goes to Verified review. The
+   reviewer profile with sample data and its reset are prepared for that
+   request and then go through the approved secure channel;
+8. complete all required policy acknowledgements, each only if it is true
+   for the commit production runs (list below); and
 9. read the final portal summary before submitting.
+
+On 7 December 2026 the portal's form for a connector had seven steps: server
+connection, tools, listing, test and launch, data handling, compliance and
+review. Its compliance step asked for seven acknowledgements, all required:
+
+1. "I have read and understand the MCP Directory developer guidelines."
+2. "My server calls our own first-party APIs (or APIs we legitimately proxy
+   with permission)."
+3. "My MCP server does not transfer money, cryptocurrency, or other financial
+   assets on a user's behalf."
+4. "My MCP server does not use AI models to generate images, video, or
+   audio."
+5. "Tool descriptions contain no instructions about model behavior, other
+   tools, or external instruction sources, and no hidden or encoded text."
+6. "My MCP server does not collect conversation data beyond what is needed
+   for its function."
+7. "Public documentation for this MCP server will be live by the publish
+   date."
+
+The submission of that day stopped at the fifth: ten tool descriptions told
+the coach how to behave. Since pull request #421 a tool description says what
+the tool does, when it is used, what it takes and what it returns, and
+`ClaudeV1McpContractTest.toolDescriptionsDescribeTheToolAndCarryNoInstructionOnModelBehaviour`
+holds every description to that. The sixth rests on the rule that no chat
+prose flows into the backend, the seventh on the record of the gate
+`public-docs-online`. Anthropic's review criteria
+(`https://claude.com/docs/connectors/building/review-criteria.md`) also ask
+for `destructiveHint: true` on a tool that modifies data; every SkillPilot
+tool carries `destructiveHint: false` for the reason given in Section 8.3 of
+the [connector concept](claude-connector-v1-concept.md), no acknowledgement
+asks for it, and an answer follows a reviewer's objection.
 
 Anthropic scans the submission automatically and by default lists it as a
 **Community** connector. The **Verified** label cannot be applied for; it
@@ -310,7 +457,7 @@ the Product Owner.
 
 The package at `ai/claude/plugin/skillpilot-coach-v1/` bundles the reusable SkillPilot coaching
 Skill with one declaration for the same remote connector; the connector remains
-the sole owner of all fourteen tools and both MCP Apps UIs. The plugin is
+the sole owner of all tools and both MCP Apps UIs. The plugin is
 published as SkillPilot Coach (`skillpilot-coach`) from version 1.2.0 on and was
 SkillPilot Coach v1 (`skillpilot-coach-v1`) up to 1.1.16; the folder keeps its
 path. It contains no hooks or subagents. It does not claim Claude Desktop Chat or Cowork
@@ -332,9 +479,13 @@ update verification. While its activation state is
 `prepared_not_published`, the current direct-install guide remains the
 first-party route.
 
-The Connectors Directory submission in Section 9 remains a separate
-connector-only listing. It neither
+The Connectors Directory submission in Section 9 lists the connector alone.
+It neither
 contains the coaching Skill nor gates personal-marketplace publication. The
+connector without the plugin is no offering of SkillPilot (Product Owner,
+7 December 2026); the listing exists because Anthropic asks for every remote
+MCP server to be submitted as a connector, and its description and
+prerequisites name the plugin as the way to use SkillPilot. The
 plugin listing is a second submission through the same developer portal
 (**Plugin bundle**) and a separate external action. Anthropic recommends
 submitting the server as an MCP connector first, then the plugin bundle that
@@ -368,7 +519,19 @@ is open again in both dossiers until a complete run passes after the cutover
 with SkillPilot Coach 1.2.0 installed. Run `2026-12-04T19-22-53.418Z` is that
 run: it passed six of six scenarios at `mcp-claude.skillpilot.com`, and the
 Product Owner approved it the same day. The gate passes again in both
-dossiers, and the record carries over to later candidates as before.
+dossiers, and the record carries over to later candidates as before. On
+5 December 2026 the Product Owner decided that the test covers all tools and
+both MCP Apps. Run `2026-12-07T05-48-09.310Z` was the first to do so. It ran
+with SkillPilot Coach 1.2.2, with production on build `2a7e49df824d`
+throughout. It passed nine of nine scenarios, called all 15 connector tools
+and used the goal image and the card component, and no test learner was left.
+The Product Owner approved it on 7 December 2026, and the plugin record then
+named this run. Pull request #421 changed the tool descriptions the coach
+reads, so he had the test run anew on that build the same evening: run
+`2026-12-07T22-24-44.457Z`, with production on build `4ea5e2ce2b6d`
+throughout, passed nine of nine scenarios with all 15 connector tools and
+both MCP Apps and left no test learner. The plugin record names this run now
+and waits for his approval; until then the gate is open in both dossiers.
 
 On 5 December 2026 the Product Owner decided what else counts as evidence.
 The four shared security records (24-hour learning session, separation of
@@ -383,9 +546,9 @@ both MCP Apps on hosted Claude comes from the same automated web test, which
 gets further scenarios for it (card practice with Verified Recall, an exam
 through the assessment shortcut, the choice of area and goal, the learning
 plan); the run of 4 December exercised three tools and one app. The three
-scenarios exist since 5 December 2026 and have passed in the headless
-pre-check only; their run through claude.ai is outstanding, and a run is
-evidence for this record only when its report states
+scenarios exist since 5 December 2026. Their first complete run through
+claude.ai with `toolCoverage.complete` is run `2026-12-07T05-48-09.310Z`
+(above). A run is evidence for this record only when its report states
 `toolCoverage.complete`. Version 1.2.1
 of the plugin adds the listing icon and the privacy URL and nothing else, so
 the record of that run carries over to it.
@@ -405,7 +568,7 @@ Before submitting the plugin:
    with the current Claude CLI;
 3. run `node --test scripts/claude_marketplace_release.test.mjs` and
    `node scripts/claude_marketplace_release.mjs check`;
-4. test direct upload/install, OAuth, first-party start, all fourteen tools and both MCP
+4. test direct upload/install, OAuth, first-party start, all tools and both MCP
    Apps in paid Claude Web chat;
 5. verify that Claude quotes the backend-formulated `learningPlanToday.text`
    verbatim, matching the SkillPilot cockpit, for both the day and the week

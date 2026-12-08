@@ -34,7 +34,7 @@ ID-Datei noch ihr Passwort.
 
 Das Plugin stellt den wiederverwendbaren SkillPilot-Coaching-Skill bereit und
 deklariert denselben entfernten Konnektor für bezahlten Claude Web-Chat. Der
-entfernte Konnektor liefert alle vierzehn
+entfernte Konnektor liefert alle
 SkillPilot-Werkzeuge und beide interaktiven Oberflächen für Lernzielbilder und
 Karteikarten. SkillPilot Coach enthält keine Hooks oder Subagents und sagt
 keine Plugin-Unterstützung für Desktop-Chat oder Cowork zu. Zusätzliche
@@ -53,9 +53,11 @@ wechseln, zum Beispiel „Wechsle zu Physik“. Alle gültigen Fachpläne gelten
 weiter; der Konnektor wechselt nur das aktuelle Lernfach und setzt dort mit dem
 vom Backend gewählten fälligen Ziel fort.
 
-Das Connectors Directory bleibt ein eigener Eintrag nur für den Konnektor. Es
-ist keine Voraussetzung
-für die Plugin-Einreichung und enthält nicht den Coaching-Skill. Plugin und
+SkillPilot wird mit dem Plugin genutzt, das den Coaching-Skill und den
+Konnektor enthält. Der Eintrag im Connectors Directory führt den Konnektor
+allein, weil Anthropic jeden entfernten MCP-Server dort gelistet haben möchte;
+er enthält nicht den Coaching-Skill, und der Konnektor ohne das Plugin ist kein
+Angebot von SkillPilot. Plugin und
 Directory-Eintrag dürfen gleichzeitig bestehen, wenn beide
 `https://mcp-claude.skillpilot.com/mcp` verwenden; Claude zeigt für diesen
 gemeinsamen Server einen SkillPilot-Werkzeugsatz. Lege keinen zusätzlichen

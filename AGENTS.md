@@ -47,9 +47,149 @@ active-goal write of a frontier opening that the default focus covers keeps
 that focus when no focus row is stored, as the Cockpit does; a direct entry
 into a child the frontier does not offer still makes the child the focus
 (22 November decision). Writes that already start a goal with AutoPilot keep
-their paths. Built for Claude; the ChatGPT lane follows in its own package
-(P5), Gemini is unchanged. See the
+their paths. Built for Claude; in the ChatGPT lane this choice waits for
+plugin 1.2.3 (second part of package P5), while the other rules of issue #230
+were built there on 7 December 2026 (PR #413) and are in force from its
+deployment (see the decision of 1 December below);
+Gemini is unchanged. See the
 [coach boundary](docs/concept/runtime-workflows/provider-neutral-coach-boundary.en.md).
+
+## Product decision of 5 December 2026: a course offers a task only within its course
+
+On **5 December 2026** the Product Owner decided: a course offers a task only
+when everything it requires belongs to the course. Built in package KR on the
+coordinator's decisions E1 to E6 of the same day and his decisions on the
+independent review of the same evening. Guideline of that review: the rule
+acts only when state is read; no read, personalization or import path deletes
+or devalues stored state because a task is not offered in the current course.
+
+- **Whom it affects.** A subject scope cut to exactly one course, a stored
+  `GK` or `LK`. The course is the learner's stored course of the subject,
+  not the view's: the rule acts in the lower stage too, wherever a `GK` or
+  `LK` is stored and the backend already filters the subject by course. With
+  a stored `GK`, the course-neutral Mathematics Sek I views of
+  Baden-Württemberg and Rhineland-Palatinate lose four tasks each. Both
+  courses (`GK+LK`, `ALL`), no stored course and the Bavarian Mathematics
+  view, whose course filter is switched off, keep every task.
+- **Which task.** An atomic assessment, an exam or a practice assessment
+  (`CompletionProfileCompiler.isAssessment`); an understanding goal, an
+  opening and a card deck never are. It is out when one of its direct
+  `requires` of its own subject, a required cluster read as its atomic goals
+  (E1), belongs only to the other course by the backend course filter's test
+  (`matchesCourseFilter`: tags and release course level, not applicability).
+  Both directions count, a Grundkurs task with a goal of the Leistungskurs
+  only and the reverse. A task that directly requires a task taken out is
+  taken out as well, up to the fixpoint (`CourseTaskScope.notOffered`); this
+  reads only direct requirements and so keeps E1. A requirement of another
+  subject never takes a task out; it stays a preparation as before (E6,
+  way a).
+- **What "not offered" means.** The task is no goal of the learner's Personal
+  Curriculum: no target, no offer (frontier, plan continuation, handoff,
+  activation, navigation, resume, new plan selection, learning focus), no
+  count and no demand. It does not come back as a prerequisite of another
+  goal: the closure of the learning basis is cut at it
+  (`CompletionCanonicalGraphResolver.loadForAtomicSeeds` with the cut). An
+  understanding goal that requires such a task stays a target; its
+  requirement on the task is dropped from the learner's graph. The goals that
+  were in the learning basis only through such tasks leave it with them. A
+  catalog cluster that keeps no atomic goal in the learning basis leaves the
+  targets; before, it made the coverage of a new plan unavailable (409 in
+  Hessian Physics GK).
+- **One function decides.** `CourseTaskScope` in the backend, called once in
+  the course filter of `LearnerService.projectGoals`; the projection carries
+  what it took out (`courseExcludedGoalIds`). The app's twin
+  `app/src/utils/courseTaskScope.ts` takes the same course membership
+  (`goalInCourse`) and the same fixpoint; it serves the tools that rebuild a
+  learner's scope from the authored view, today the learner reading of the
+  unit validator (`app/scripts/lib/viewLearningUnits.ts`), which reads a
+  course-neutral view also under a stored `GK` and `LK` (73 readings with a
+  stored `GK` differ from the view's own and are validated, none with a
+  level 1 finding; none with `LK` differs). The Cockpit follows
+  the backend's delivery, which holds no such task. Trainer, Explorer, goal
+  books, exports, packages, `validate:composition-views` and the quality
+  gates keep reading the authored view. Both sides assert the fixture
+  `contracts/composition-view/v1.4/examples/course-scope`
+  (`CourseTaskScopeFixtureTest`, `app/scripts/testCourseTaskScopeFixture.ts`),
+  with one case each for the course membership by release level, for the
+  stored course on a course-neutral view and for the fixpoint.
+- **Coverage.** The coverage of the rule of 3 December 2026 is computed
+  without such a task, so a regular target that only it covered becomes an
+  obligation of its own. Measured with the probe prototype, whose exclusions
+  equal those of the build in all 370 measured scopes: 158 to 162 new own
+  obligations in the Hessian Mathematics GK views, 48 or 49 in Physics GK,
+  none in LK.
+- **Stored state.** Nothing is stored for the rule, and the rule changes
+  nothing stored; a change of course brings the tasks back (E4).
+  - A passed result stays and is shown.
+  - A stored active task the rule hides reads as not active (frontier, coach
+    context) and stays stored: through every read, the plan's automatic
+    reconciliation and a personalization write that leaves the
+    personalization complete (E2); it reads as active again once the course
+    offers it. An explicit continuation of the plan and the learner's manual
+    choices in chat pass over it and offer the next goal; only the goal then
+    chosen replaces it. A directly bound exam the rule hides keeps its stored
+    active goal and its binding.
+  - A stored focus on such a task stays stored and reads as the nearest
+    shown section above it, like a focus on a section the task placement
+    emptied (decision R1 of 3 December 2026).
+  - A stored plan reads without the dropped entries, which join the retired
+    goals of stored plans, and stays valid while the rest carries; a plan of
+    which nothing is left is unevaluable (visible as outdated, ordinary
+    learning open). The stored blocks are not rewritten. A backup import
+    checks and stores the plan without the course rule, as the backup held
+    it, so a block of only dropped tasks neither fails the import nor
+    outdates the plan; the rule applies when the plan is read (E3).
+  - A card whose origins counted in the scope all left with dropped tasks is
+    not counted and never released, also when a further origin lay outside
+    the scope before (two German cards, `german_rhetoric_media_language_007`
+    and `german_literary_forms_007`); a card with another counted origin
+    keeps it. No card state is rewritten, and every deck keeps a counted
+    card.
+  - The coach responses carry no new field (E5).
+- **Open, outside the rule.** An open personalization removes the active goal
+  and the focus whatever a course offers (`!valid || required` in the
+  revalidation of `LearnerService`, existing). A course change through the
+  guided personalization (back to the course decision) always passes such a
+  state, and so does the Cockpit's write of the Personal Curriculum for a
+  learner without a saved subject scope choice, because that write drops
+  the completed flow. No canonical view offers elective extensions today, so
+  every course change of a canonical Gymnasium learner takes one of these
+  ways; E2 holds for the reads, the plan paths and a personalization write
+  that stays complete (tested through the Cockpit write of a learner with a
+  saved scope choice). Any change of the Personal Curriculum also ends a
+  directly bound exam (`persistPersonalCurriculum`, existing).
+- **Measured on 5 December 2026** (build measurement, 370 scopes: every course
+  view and every catalog scope with a stored course of Mathematics, Physics,
+  Chemistry, Biology and Economics, plus Hessian controls). 106 scopes lose
+  tasks, 96 tasks in all; no dropped goal stays in a learning basis or among
+  the visible goals. Hesse: Mathematics GK 18 tasks (77 to 82 goals leave the
+  basis), Physics GK 14 (66), Chemistry GK 4, German GK 11, History GK 11, the
+  Biology catalog GK 12; no LK view and no `GK+LK` or course-free control loses
+  anything. Ten decks lose cards in 74 scopes (150 pairs of scope and deck),
+  at most half of a deck; none is left without a counted card. After the
+  review fixes, measured again over 390 scopes (the same 370 and every other
+  canonical subject's catalog nationally under each course): on the 370
+  scopes 106 lose 100 tasks; the only change is the national Computer
+  Science GK view, 12 to 16 tasks, because no task comes back as a
+  prerequisite. The national catalogs add Chinese GK 6, English GK 10, Music
+  GK 9 and Spanish GK 6 (110 scopes and 131 tasks in all). The fixpoint takes
+  out no further task in any of the 390 scopes today. 25 understanding goals
+  require a task taken out and stay targets: 19 in the national Computer
+  Science GK view, 6 in the Chinese GK catalog. With the card rule of the
+  review 13 decks lose cards in 75 scopes (153 pairs), at most half of a
+  deck, none without a counted card.
+- **Dashboard.** From the commit that carries the shared fixture (the plan's
+  `courseRule.marker`), the count of goals and tasks in the scope of their
+  course no longer counts such a task as open, since its course does not
+  offer it; a goal still counts, and so does a task whose prerequisite of the
+  other course lies in another subject. It takes the same fixpoint as the
+  backend (`tasks_outside_course`). The pace of that count starts at the
+  same commit (`"sinceRule": "courseRule"`), because the tasks the rule takes
+  out at once are no work. Hessian upper stage on main `02cdf837ca` against
+  this change: Physics 32 to 18 open (all 18 goals), Mathematics 19 to 1; the
+  14 and 18 tasks that leave the count are the ones the backend takes out of
+  the Grundkurs. The national Computer Science GK view: 16 tasks leave the
+  count, the same 16 the backend takes out.
 
 ## Decision of 4 December 2026: the Cockpit follows the stored course
 
@@ -158,6 +298,10 @@ its 308 regular targets were waived at the start.
   Personal Curriculum covers. The automatic completion, the frontier,
   `scope_completed`, the completion route tools and the plan completion
   (`getLearningPlanCompletionContext`) read the same obligations.
+- Since the course rule of 5 December 2026 (decision at the top) the coverage
+  is computed without the tasks the learner's one course does not offer: they
+  are no goals of the Personal Curriculum. A regular target that only such a
+  task covered is an obligation of its own.
 - A strict focus whose open target waits for an open target of the Personal
   Curriculum outside the focus is not complete and offers nothing to start; the
   backend leads to the broader focus (`requiredAction=setScope` with its
@@ -687,16 +831,56 @@ learning steps the backend had not offered).
   keeps the reachable frontier; the guidance tells the coach to start the
   plan's proposal unless the learner names another goal.
 
-Built for Claude. The ChatGPT lane follows in its own package (P5); Gemini is
-unchanged (strategy of 27 November 2026). The card step (no unit card practice
-or unit check while an exam or deck goal is active) is a separate package.
+Built for Claude first; Gemini is unchanged (strategy of 27 November 2026).
+The card step (no unit card practice or unit check while an exam or deck goal
+is active) is a separate package.
+
+**The ChatGPT lane follows (built on 7 December 2026, PR #413, package P5,
+first part).** The rules above and the rule of 5 December below were built for
+the ChatGPT lane on 7 December 2026 (PR #413) and are in force there from its
+deployment; only the AutoPilot choice in the read (4 December 2026) waits for
+plugin 1.2.3. One builder (`ai/CoachGoalOffers`) derives the offer
+for both lanes. The ChatGPT context publishes it as `frontier` and goal
+`options`; with a followed plan and AutoPilot off the plan choices are the
+`options`, the plan's next goal first, and `frontier` is empty.
+`get_skillpilot_navigation` with `target=goal` lists the same goals, also
+with `redirect=true` beside an active goal, and so do the unit activities.
+`set_skillpilot_active_goal` checks the offer rebuilt on the state its write
+holds and writes through `CoachToolFacade.activateOfferedGoal`: a goal that is
+not offered is a conflict before a write, and a substituted opening is a
+conflict whose write is rolled back. The proposal is marked by its position
+and the guidance, not by a field, so the strict output schemas of the
+published plugin 1.2.2 stay valid. A plain "weiter" chooses the first entry
+through `set_skillpilot_active_goal`; resume starts the same goal but is not
+published while the learner chooses (`resumeAvailable=false`), so the coach
+has one path. With AutoPilot on and a plan the offered goals stay published
+beside resume, and the resume guidance starts the proposal unless the learner
+names another goal. An orientation path starts its first entry only where the
+learner chooses (AutoPilot off and no followed plan by the learner's stored
+preferences, no successor started), only a goal the offer lists, and only
+when the backend would start exactly that goal and not its unit opening;
+otherwise the completion stands and the backend's successor or the offered
+goals follow. When the choices are those of one subject (a stored
+single-subject focus, or the only subject of the Personal Curriculum), that
+subject is current and gets no switch; a focus across subjects keeps every
+switch. A card step comes before the shortcut of a plain "weiter". Two
+differences stay: re-confirming the goal already shown as active is an
+idempotent success that changes no learner state in the ChatGPT lane (a
+conflict in Claude), and the server instructions and tool descriptions keep the wording
+that the 1.2.2 submission snapshot binds until plugin 1.2.3; the tool results
+and their guidance carry the rules.
 
 **The context of a saved result hides the other goals (5 December 2026).** The
 context that `set_skillpilot_mastery` returns leaves `frontier` empty beside
 the automatic successor, so that the feedback shows no competing goals
 (2 December 2026); a fresh `get_skillpilot_coach_context` lists them. Both
 instructions of that result say so and send the coach to a fresh context when
-the learner names another goal or exam. The instruction after an orientation
+the learner names another goal or exam (in the ChatGPT lane, built on
+7 December 2026 with PR #413 and in force from its deployment,
+`get_skillpilot_navigation` with `target=goal`, with `redirect=true` beside a
+successor, or the current choices of a completion route that owns
+navigation; the frozen server instructions allow no second
+`get_skillpilot_context` in the turn). The instruction after an orientation
 goal lacked the sentence until 5 December 2026: the coach then told a learner
 that a reachable goal could not be started (found by the coach test scenario
 `unit-choice-cards-recall`; `ClaudeV1McpContractTest` holds the sentence). In
@@ -1763,6 +1947,21 @@ was submitted, deployed or published.
   3 December 2026 a Claude Code session received about 4,100 of their 31,600
   characters, and Anthropic's documentation does not say what claude.ai
   passes on.
+- A tool description describes the tool (7 December 2026): what it does, when
+  it is used, what it takes and what it returns. It never tells the coach how
+  to behave (what to say or keep private, when to wait, what to offer, which
+  other tool to call next), names no outside source of instructions and holds
+  only printable ASCII. Anthropic's portal makes the submitter acknowledge
+  exactly this, and its review rejects descriptions that do otherwise
+  (`https://claude.com/docs/connectors/building/review-criteria.md`, read on
+  7 December 2026). Rules for the coach stand in the server instructions, the
+  skill or a tool result.
+  `ClaudeV1McpContractTest.toolDescriptionsDescribeTheToolAndCarryNoInstructionOnModelBehaviour`
+  holds every description to it; a change of a description changes the
+  completion contract fingerprint
+  (`ClaudeV1CompletionContractReceiptIntegrationTest.MAIN_CONTRACT_FINGERPRINT`),
+  and after a listing a material change of tool descriptions is notified to
+  Anthropic (Software Directory Policy, 3.H).
 - Open, and the Product Owner's decision: `scripts/deploy.sh` builds in the
   checkout the running server reads. A deployment that changes a runtime
   curriculum file leaves learners without a next goal until the restart
@@ -1865,8 +2064,9 @@ was submitted, deployed or published.
   learners and Anthropic's reviewers, names the publisher simply as "enpasos" in the manifest and the README, and
   changes nothing else. Its source is on `main` since pull request #400, and
   the Marketplace export was pinned to it (source commit `a704ef63d2`, pull
-  request #402). Production still serves the 1.2.1 download until he deploys
-  a `main` commit that contains #400. (2) The first
+  request #402). Production served the 1.2.1 download until the deployment
+  of 6 December 2026: build `2a7e49df824d` contains #400 and serves 1.2.2
+  (checked on 7 December 2026 at `/api/public/claude/plugins/index.json`). (2) The first
   carousel image shows the opening of upper-stage Mathematics; the Physics
   opening image spells "erklaeren". (3) Evidence for the four shared security
   records (24-hour learning session, separation of OAuth and learning
@@ -1890,7 +2090,13 @@ was submitted, deployed or published.
   evidence for this record only when its report states
   `toolCoverage.complete`: every one of the 15 model tools called and
   identified, and a card rating stored while the cards were rated in the
-  card component (`docs/qa-ci/claude-coach-web-e2e.md`).
+  card component (`docs/qa-ci/claude-coach-web-e2e.md`). Run
+  `2026-12-07T05-48-09.310Z` with 1.2.2 is the first such run: nine of nine
+  scenarios, `toolCoverage.complete`, production on build `2a7e49df824d`
+  throughout. On 7 December 2026 he approved it for the web gate, and its
+  record names this run. The record of the hosted contract
+  (`remote-mcp-contract-final-plugin-candidate`) is `recorded` with the same
+  run and waits for his word.
 - **Submission decisions (5 December 2026).** The Product Owner decided
   further: (1) The full legal name "enpasos - Enterprise Patterns & Solutions
   GmbH" appears only where formally required: the privacy page (controller),
@@ -1914,7 +2120,8 @@ was submitted, deployed or published.
   and the accepted best-effort statement; the alert drill, the rehearsal of
   `SP-CLAUDE-V1-IR-001` and the containment rehearsal are recommended, like
   `rollback-drill` since 28 November. (6) `reviewer-account-and-reset` stays
-  required; its fixture is not built yet. (7) The historical record
+  required; its fixture is not built yet (replaced on 7 December 2026, see the
+  next entry). (7) The historical record
   `operator-prod-edge-2026-08-21` is no evidence of `public-edge-and-oauth`
   any more and stays in the manifest as history. (8) Carousel image 3 gets its
   own prompt ("Zeig mir bei der aktuellen Karteikarte die Antwort, damit ich
@@ -1923,6 +2130,155 @@ was submitted, deployed or published.
   dated 5 December 2026, and describes card practice and goal images; the
   1.2.2 privacy checklist binds its new digest. Nothing was deployed or
   submitted, and no gate changed its state.
+- **Submission decisions (7 December 2026).** (1) Reviewer access is ready
+  when Anthropic asks and is no condition of the submission. Anthropic's
+  review criteria ask for no test account for a Community listing; only when
+  a listing goes to Verified review does a reviewer ask for test access by
+  email, for a test account with sample data, and credentials never go into
+  the developer portal. The connector gate `reviewer-account-and-reset` is
+  therefore optional with the status `recommended` (16 required gates), and
+  the profile with its reset is built after the submission. This replaces
+  point (6) of 5 December. (2) Learner control means that a learning session
+  comes into being only through the learner's own "Lernen starten" on
+  skillpilot.com and ends after 24 hours at the latest. No function ends it
+  earlier, and none is planned. The gate `first-party-24h-learning-session`
+  and its record are read with this meaning. (3) He read the connector
+  privacy page (SHA-256 `2c5ffc4fe04a…`, dated 5 December 2026, German and
+  English) and the legal notice of skillpilot.com and approved both:
+  `privacy-and-legal-approval` passes; a changed privacy page needs his word
+  again. (4) A round trip through `support@skillpilot.com` worked and he gave
+  his word for best-effort support: `support-and-security-owner` passes, and
+  with (3) the plugin gate `privacy-legal-support-approval`. (5) He approved
+  the directory name "SkillPilot", the permanent slug `skillpilot`
+  (`slugApproved: true`), the category "Education" and the tagline; the long
+  description and the screenshots still wait for his word, so
+  `listing-and-permanent-slug-approval` stays pending. (6) Recorded and not
+  approved: the developer portal offers "Submit new" to his account (the plan
+  is still to be named), the plugin of the coach web run is installed from
+  the personal Marketplace, and the review of the public Marketplace
+  repository found no credentials, sessions, learner data or protected
+  answers. (7) Production publishes sixteen tools: the fourteen base tools
+  and, while the completion workflow is available, the two completion tools.
+  Runbooks, README, test plan and user guides say so; gate and record IDs
+  keep "fourteen" in their names. After these entries the connector dossier
+  has 13 of 16 required gates open and the plugin dossier 12 of 14. (8) The
+  offering for Claude is the plugin SkillPilot Coach, the coaching skill and
+  the connector together. The skill without the connector is not intended,
+  and the connector without the skill is no offering of SkillPilot, although
+  it works technically. The start prompt therefore keeps naming the skill.
+  The connector is still submitted to the Connectors Directory, first and
+  paired with the plugin, because Anthropic asks for it ("If you have a remote
+  MCP server, always submit it as an MCP connector, even when a plugin you're
+  submitting already references it", read on 7 December 2026) and no field
+  hides a listed connector; the listing's description and prerequisites name
+  the plugin as the way to use SkillPilot, and that wording waits for his
+  word. (9) A use case of the listing is something a learner does, and its
+  example prompt is what a learner says, never an instruction for the coach.
+  He named the three use cases (start a learning session with the start
+  prompt and a placeholder for the session value; complete a learning goal
+  with the learner's last piece of evidence; choose the next learning goal,
+  with AutoPilot off, among the goals the coach named) and approved their
+  wording. The same holds for the paired prompts of the carousel: he approved
+  "Zeig mir das Bild zu meinem aktuellen Lernziel." and "Ich möchte meine
+  Karteikarten üben."; the capture with them gave three byte-identical
+  images. (10) Later the same day he approved the listing content of the
+  plugin, which Anthropic reads from `plugin.json` and the README (name,
+  short description, publisher, privacy URL, licence, icon, README, adults
+  on paid Claude web chat, source repository and folder): the plugin gate
+  `anthropic-plugin-submission-metadata` passes. He approved the long
+  description and the prerequisites of the connector listing, which name the
+  plugin: `listing-and-permanent-slug-approval` passes. He approved the three
+  carousel images; `mcp-app-carousel` stays pending until he says whether his
+  word stands for the roles Product, QA and Legal that gate names. Recorded
+  and not approved: the account has the Pro plan, which submits from the own
+  account without a role, a GitHub account connected on claude.ai may push to
+  the public plugin repository, and the account's plugin page displays
+  v1.2.2. After these entries the connector dossier has 12 of 16 required
+  gates open and the plugin dossier 11 of 14. (11) Still the same day he
+  stated that his approval of the carousel images stands for the roles
+  Product, QA and Legal: `mcp-app-carousel` passes. The approvals are kept
+  per image digest in `assets/carousel/approvals.json`, and the capture
+  script writes them into the manifest only for an image with exactly that
+  digest, so a changed image is pending again. He approved eight recorded
+  records in one pass, after reading one line on each (collective approval
+  log, SHA-256 `b0280f4d4be7…`): the package check, Anthropic's validation,
+  the reproducible archive, the hosted contract of run
+  `2026-12-07T05-48-09.310Z`, the installation in web chat, the review of the
+  public source and the submitter access of the plugin, and the portal access
+  of the connector. The two portal records and the displayed version and
+  plan rest on his own statements. Open after these entries: in the
+  connector dossier 9 of 16 required gates (CI, public documentation, edge
+  and OAuth and the four security gates, which bind to the commit production
+  runs at submission, and the icon check and the acknowledgements, which
+  happen in the portal), in the plugin dossier 4 of 14 (the four security
+  gates). (12) In the evening production moved to commit `87a634291b8e`
+  (build of 18:20 UTC), which holds the entries above, the second round of
+  security tests (pull request #416) and the FAQ entry on formulas in
+  Claude's voice mode. He decided that no new coach web run is made before
+  the submission: the record of run `2026-12-07T05-48-09.310Z` carries over.
+  Between its build `2a7e49df824d` and the production commit the code of
+  session creation and expiry, OAuth, the MCP contract adapter, the Origin
+  filter and the request logging is unchanged; of the Claude lane only the
+  context projector changed, in how it obtains the goals it offers. The seven
+  records that bind to the commit production runs were made for that commit:
+  the complete CI of the commit (run 47886963780), the public documentation,
+  the edge with the OAuth metadata, and the four security records. Each security record names its
+  claims, the backend tests that prove them (112 tests in 32 classes, each
+  confirmed by its `PASSED` lines in the job logs of that run) and the
+  observations on production. Each also names what no test asserts: that a
+  successful call of fourteen of the sixteen tools adds no session (code
+  reading), the successful results of four tools and the opaque internal
+  error in the search for the permanent ID, and the framework loggers and the
+  reverse proxy for the logs. He read that list and approved the seven
+  records in one pass (collective approval log, SHA-256 `66bd1e47dee1…`):
+  every gate of the plugin dossier passes (14 of 14), and in the connector
+  dossier 2 of 16 required gates are open, the icon check and the
+  acknowledgements, which happen in the portal. The plugin lifecycle stays
+  `PRE_SUBMISSION` until the candidate is frozen for the submission. A
+  deployment before the submission means that these seven records are made
+  and approved again; until the submission the plugin package and the tool
+  contract of the Claude server stay as they are. (13) Late that evening he
+  went through Anthropic's portal for the connector, which has seven steps
+  (server connection, tools, listing, test and launch, data handling,
+  compliance, review). The submission stopped at the fifth of the seven
+  acknowledgements of the compliance step: "Tool descriptions contain no
+  instructions about model behavior, other tools, or external instruction
+  sources, and no hidden or encoded text." Ten tool descriptions told the
+  coach how to behave, and the check of the directory rules made earlier that
+  day had not read them against this sentence. Pull request #421
+  shortened them (rule and contract test in the Claude rules above). Names,
+  titles, schemas, annotations and results are unchanged. The fingerprint of
+  the completion contract changed, so a learning session with a confirmed or
+  pending completion receipt stays paused after the deployment until the
+  learner chooses "Lernen starten" again. He decided that the coach web test
+  is run anew, because the change touches what the coach reads, and that a
+  second CI run of the same code is no reason to wait. He merged #421 and
+  deployed: production runs commit `4ea5e2ce2b6d` (build of 22:15 UTC), which
+  also holds the Q4 cut of Hessian Mathematics (#419). Run
+  `2026-12-07T22-24-44.457Z` on that build passed nine of nine scenarios with
+  all 15 model tools and both MCP Apps and left no learner. At 23:40 UTC a
+  fresh Claude Code session got all fifteen descriptions from claude.ai in
+  the new wording; a session keeps the tool list it loaded at its start, so
+  the report does not show which list the chats of the run had loaded (they
+  were opened after the deployment). The seven records were made again for
+  that commit: CI run 47929736243 ended green at 23:30 UTC, after the
+  deployment; the 112 mapped tests are byte-identical to the bodies read at
+  `87a634291b8e`; between the two commits `backend/src/main` differs only in
+  string literals of the contract adapter. The web gate and the hosted
+  contract were recorded with the new run, so tests, web run and edge checks
+  concern one build. The security logs for `87a634291b8e` had said of the
+  three cases without a session from the first-party start that a backend
+  comparison showed nothing stored; the report holds no such comparison for
+  them (no connector tool, or no writing tool, was called), and the new logs
+  say so. All nine records are `recorded` and wait for his word: open are
+  6 of 14 plugin gates and 11 of 16 connector gates (these nine and the two
+  of the portal). Known and left as it is: every tool carries
+  `destructiveHint: false` (§11), while Anthropic's review criteria ask for
+  `destructiveHint: true` on a tool that modifies data; no acknowledgement of
+  the portal asks for it, and an answer follows a reviewer's objection.
+  Formulas in Claude's voice mode can stay unrendered until voice mode is
+  switched off and on again; the display is Claude's, he reported it to
+  Anthropic from the app, and the FAQ says what helps.
 
 On **24 September 2026**, the Product Owner explicitly authorized trying the
 documented ChatGPT archive upload and adapting the server to native desktop
@@ -2681,6 +3037,19 @@ make it outdated. A stored active goal that is no longer visible to the
 learner counts as no active goal in the coach context (25 November 2026): the
 coach offers the frontier and describes the focused unit as usual, and the
 stored id stays until the learner chooses the next goal.
+
+**Tasks outside the learner's course, 5 December 2026.** The tasks that the
+course rule takes out of a learner's Personal Curriculum, and the goals that
+left the learning basis with them (`LearnerService.courseExcludedGoalIds`),
+join the retired goals of stored plans (`retiredGoalIds`): a stored plan
+reads without them and stays valid while the rest carries, and a plan of
+which nothing is left is unevaluable (outdated, ordinary learning open). The
+stored blocks are not rewritten. Unlike a retired goal, a backup import does
+not apply the rule at all: it checks and stores the plan as the backup held it
+(`LearnerService.withoutCourseRuleOfTasks`, part of the projection key), and
+the plan's fingerprint records that reading; so a block of only dropped tasks
+neither fails nor outdates it, and a change of course brings the entries back
+without a migration. See the decision at the top.
 
 **Existing plans after a regrouping, 25 November 2026.** The same decision
 covers goals that a regrouping of the curriculum moves to another section (the
@@ -5008,7 +5377,13 @@ When an LLM/agent works on this repo, it should:
 * **Leave production and the run's files alone while the coach web test runs** (rule since 28 November 2026):
   * `node scripts/claude_coach_web_e2e.mjs run` judges the coach through claude.ai against production. A run is valid only while one build answers throughout. Deployments spoiled two complete runs: `2026-11-27T16-06-51.819Z`, and `2026-11-28T03-52-18.153Z`, which began four minutes after the merge of #242.
   * The agent that starts a run tells the person, and says "deploy ok" when the run has ended. Until then no agent deploys, asks for a deployment or switches the branch of the checkout the run uses. No agent changes the files the run binds either: `scripts/claude_coach_web_e2e.mjs`, `scripts/claude_plugin_e2e.mjs`, `scripts/claude_plugin_e2e_assertions.mjs`, `scripts/config/claude-coach-web-e2e.json`, `ai/claude/plugin-e2e/` and the plugin package. A run in progress shows in the process list: `ps -eo args | grep '[c]laude_coach_web_e2e.mjs run'`.
-  * A new plugin candidate needs no new complete run (Product Owner, 28 November 2026). The record `automated-coach-web-ui-e2e-final-candidate` names run `2026-11-28T04-13-07.053Z` and the candidate it ran with, and it carries over to later candidates by itself; do not rebind it. Further runs are regression checks and block no candidate. Exception (Product Owner, 4 December 2026): the cutover candidate 1.2.0 changed endpoint and plugin name, so the gate was open again in both dossiers until a complete run passed after the cutover. That run is `2026-12-04T19-22-53.418Z`, approved the same day; the record names it and the cutover candidate and carries over in the same way.
+  * A new plugin candidate needs no new complete run (Product Owner, 28 November 2026). The record `automated-coach-web-ui-e2e-final-candidate` names run `2026-11-28T04-13-07.053Z` and the candidate it ran with, and it carries over to later candidates by itself; do not rebind it. Further runs are regression checks and block no candidate. Exception (Product Owner, 4 December 2026): the cutover candidate 1.2.0 changed endpoint and plugin name, so the gate was open again in both dossiers until a complete run passed after the cutover. That run is `2026-12-04T19-22-53.418Z`, approved the same day; the record names it and the cutover candidate and carries over in the same way. Since 7 December 2026 the record names run `2026-12-07T05-48-09.310Z` and the candidate 1.2.2. It was the first complete run over all tools and both MCP Apps, as the Product Owner decided on 5 December 2026, and he approved it that day.
+
+* **Hand a server step over as commands that refuse a wrong input themselves** (rule since 7 December 2026):
+  * On 7 December 2026 a step wrote an nginx template with `git show … > file` and named the checkout only in the text around it. Run from another folder, `git show` failed and the redirect left an empty file. The empty file was installed, `nginx -t` passed, and the reload removed the Claude host: for about a quarter of an hour `mcp-claude.skillpilot.com` presented the certificate of the OpenAI host. The person's own check right after the reload still looked right.
+  * Every path in a server step is a full path, and no command depends on the folder it is run in. A file is installed from the checkout only behind a SHA-256 check chained with `&&`, never from the output of a command that can fail.
+  * `nginx -t` proves syntax only: an empty file passes. After installing and before the reload, `nginx -T` must show the host and the changed line, chained with `&&`, so that a wrong file is never loaded. The step prints one word for its outcome and names the command that puts the kept copy back.
+  * The agent checks the result itself from outside (status, certificate, headers) and does not rely on the pasted output. In an incident the kept copy goes back first; the cause is looked for afterwards. The commands are in `docs/deploy/claude-connector-v1-release.md`, section 4.
 
 * **Use the two CI tiers** (Product Owner decision of 11 November 2026):
   * Remote CI is the final quality control, not a step after every intermediate change.

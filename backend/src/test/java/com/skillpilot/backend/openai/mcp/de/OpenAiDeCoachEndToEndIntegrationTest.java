@@ -1581,7 +1581,11 @@ class OpenAiDeCoachEndToEndIntegrationTest {
                 assertThat(status.path("options").size()).isGreaterThan(1);
                 List<String> options = status.path("options").findValuesAsText("id");
                 if (withSchedule) assertThat(options).contains(scheduledGoal);
-                assertToolError(callTool(accessToken, 302, resumeTool, "{}", sessionId), "STATE_CONFLICT");
+                // The learner chooses through set_skillpilot_active_goal; resume, which would start the plan's
+                // next goal (issue #230, ChatGPT since 7 December 2026), is not published here.
+                assertThat(status.at("/learningPlanToday/resumeAvailable").asBoolean()).isFalse();
+                assertThat(status.path("nextAllowedTools").valueStream().map(JsonNode::asText).toList())
+                        .doesNotContain(resumeTool).contains(chooseTool);
                 var invalid = objectMapper.createObjectNode().put("goalId", "not-a-published-goal");
                 assertToolError(callTool(accessToken, 303, chooseTool, invalid.toString(), sessionId), "STATE_CONFLICT");
                 var after = learnerRepository.findById(PERMANENT_SKILLPILOT_ID).orElseThrow();

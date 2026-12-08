@@ -1320,6 +1320,20 @@ public class LearnerLearningPlanService {
     }
 
     /**
+     * The subject label of the one subject whose choices {@link #getManualCoachPlanGoals} lists besides the
+     * plan's next goal, read the same way: the subject of the learner's stored single-subject focus, else the
+     * only subject of the Personal Curriculum. Empty for a focus across subjects (review of PR #413).
+     */
+    public Optional<String> getManualCoachSubjectFocus(String skillpilotId, String locale) {
+        Learner learner = learners.getLearner(skillpilotId);
+        List<String> curriculumSubjects = learners.getPersonalCurriculumSubjectIds(skillpilotId);
+        Optional<String> subject = learners.getStoredLearningPlanFocusSubject(learner)
+                .filter(curriculumSubjects::contains)
+                .or(() -> curriculumSubjects.size() == 1 ? Optional.of(curriculumSubjects.getFirst()) : Optional.empty());
+        return subject.flatMap(landscapeId -> localizedSubjectLabel(landscapeId, locale));
+    }
+
+    /**
      * Select one previously offered target through the same plan transition as Resume. The plan's
      * next goal starts exactly as an explicit continuation starts it, so choosing it and "weiter"
      * agree (issue #230).
@@ -1381,8 +1395,11 @@ public class LearnerLearningPlanService {
         }
         Map<String, Double> mastery = learners.getMastery(skillpilotId);
         String activeId = learner.getActiveGoalId();
+        // A stored active task that the course rule hides reads as not active: the choices skip it
+        // instead of waiting for it (Product Owner, 5 December 2026).
         if (namedLandscape == null && activeId != null && !activeId.isBlank()
-                && mastery.getOrDefault(activeId, 0.0) < MASTERY_THRESHOLD) return Optional.empty();
+                && mastery.getOrDefault(activeId, 0.0) < MASTERY_THRESHOLD
+                && !learners.storedGoalHiddenByCourse(learner, activeId)) return Optional.empty();
         List<LearnerLearningPlan> currentPlans = plans.findByLearner_SkillpilotIdOrderByLandscapeIdAsc(skillpilotId);
         LocalDate asOf = LocalDate.now(clock.withZone(PLAN_ZONE));
         List<String> curriculumSubjects = learners.getPersonalCurriculumSubjectIds(skillpilotId);
@@ -1490,10 +1507,17 @@ public class LearnerLearningPlanService {
         Learner learner = learners.getLearner(skillpilotId);
         String previousActiveGoalId = learner.getActiveGoalId();
         Map<String, Double> mastery = learners.getMastery(skillpilotId);
+        // A stored active task that the course rule hides reads as not active. An explicit continuation
+        // skips it instead of waiting for it; the automatic reconciliation leaves it stored and starts
+        // nothing, and no path parks it (Product Owner, 5 December 2026).
+        boolean activeHiddenByCourse = previousActiveGoalId != null && !previousActiveGoalId.isBlank()
+                && learners.storedGoalHiddenByCourse(learner, previousActiveGoalId);
 
         if (!com.skillpilot.backend.completion.CompletionNavigationPolicy.followsPlans(learner)
+                || (activeHiddenByCourse && !allowExtra)
                 || (previousActiveGoalId != null
                         && !previousActiveGoalId.isBlank()
+                        && !activeHiddenByCourse
                         && mastery.getOrDefault(previousActiveGoalId, 0.0) < MASTERY_THRESHOLD)) {
             return new LearnerLearningPlanApi.TransitionResponse(
                     null,
@@ -1523,7 +1547,8 @@ public class LearnerLearningPlanService {
         } else {
             selected = firstCandidateAcrossPlans(skillpilotId, currentPlans, asOf, mastery, false, false, true, fulfillment);
         }
-        boolean parkedCompletedPointer = previousActiveGoalId != null && !previousActiveGoalId.isBlank();
+        boolean parkedCompletedPointer = previousActiveGoalId != null && !previousActiveGoalId.isBlank()
+                && !activeHiddenByCourse;
         if (selected.isEmpty()) {
             if (allowExtra) {
                 for (LearnerLearningPlan plan : currentPlans) {

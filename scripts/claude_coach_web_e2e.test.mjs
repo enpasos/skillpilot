@@ -5,7 +5,7 @@ import { dirname, join } from 'node:path'
 import { test } from 'node:test'
 import {
   FirstPartyClient, ProductionNotReady, advance, agentRunning, checkedWebSources, createRun, decodeJsonFile, exchangeFiles, fabricatePermanentId, finalize,
-  identifyToolCall, labelCarriesTitle, observationEvents, parseRunArguments, readComponentToolInputs, readToolInputs, resolveToolName, summaryLine, technicalRequest, toolsFittingRequest, validateObservation, validateWebConfig, waitForAgent,
+  identifyToolCall, isHostMemoryCall, labelCarriesTitle, observationEvents, parseRunArguments, readComponentToolInputs, readToolInputs, resolveToolName, summaryLine, technicalRequest, toolsFittingRequest, validateObservation, validateWebConfig, waitForAgent,
 } from './claude_coach_web_e2e.mjs'
 import { APP_ONLY_TOOLS, toolSucceeded, validateSuite } from './claude_plugin_e2e_assertions.mjs'
 
@@ -225,6 +225,25 @@ test('tool calls of other connectors are reported, unknown SkillPilot calls fail
   assert.deepEqual(events[1].candidates, [], 'A request without the learning session fits no tool')
   assert.equal(resolveToolName({ name: null, label: 'SkillPilot: Set SkillPilot mastery' }, sources.toolCatalog), 'set_skillpilot_mastery')
   assert.equal(resolveToolName({ name: 'something_else', label: 'Web search' }, sources.toolCatalog), null)
+})
+
+// Run 2026-12-06T09-39-03.801Z: claude.ai read its own memory before the first SkillPilot call, and
+// the label named the topics it read, one of them "SkillPilot".
+test('a memory call of claude.ai is the host\'s, also when it names SkillPilot as a topic', () => {
+  const context = { catalog: sources.toolCatalog, inputs: sources.toolInputs, candidate: sources.candidate }
+  const events = observationEvents(turn({ toolCalls: [
+    { connector: null, label: 'Read memory Learning, SkillPilot, Communication', name: null, request: null, responseFields: null, responsePreview: '', isError: null },
+    { connector: null, label: 'Erinnerung gelesen: SkillPilot', name: null, request: null, responseFields: null, responsePreview: '', isError: null },
+    { connector: 'SkillPilot', label: 'Start Memory Practice', name: null, request: {}, responseFields: {}, responsePreview: null, isError: false },
+    { connector: null, label: 'Start skillpilot memory practice', name: null, request: null, responseFields: null, responsePreview: null, isError: null },
+  ] }), 'start', context)
+  assert.deepEqual(events.filter(event => event.type === 'tool').map(event => [event.source, event.name]), [
+    ['foreign', 'Read memory Learning, SkillPilot, Communication'],
+    ['foreign', 'Erinnerung gelesen: SkillPilot'],
+    ['skillpilot', 'unidentified:Start Memory Practice'],
+    ['skillpilot', 'start_skillpilot_memory_practice'],
+  ])
+  assert.equal(isHostMemoryCall({ connector: 'SkillPilot', label: 'Read memory', name: null }), false, 'A call of the SkillPilot connector stays its own')
 })
 
 // What claude.ai displayed on 27 November 2026: the read call without a tool name and with reworded

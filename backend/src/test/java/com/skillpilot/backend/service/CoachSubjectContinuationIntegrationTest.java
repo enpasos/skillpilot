@@ -246,11 +246,14 @@ class CoachSubjectContinuationIntegrationTest {
         JsonNode before = context(session);
         JsonNode today = before.path("learningPlanToday");
         assertThat(today.path("subjects").findValuesAsText("subject")).containsExactly("Physik");
-        if (manualClaude(session)) {
-            // Claude with AutoPilot off already offers the goals of Physics to choose from, so Physics is
-            // current and needs no switch (Product Owner, 1 December 2026, issue #230).
+        if (manualClaude(session) || manualOpenAi(session)) {
+            // With AutoPilot off the coach already offers the goals of Physics to choose from, so Physics is
+            // current and needs no switch (Product Owner, 1 December 2026, issue #230; ChatGPT since
+            // 7 December 2026, where the choices are the goal options and their description names the subject).
             assertThat(today.path("subjects").get(0).path("current").asBoolean()).isTrue();
-            assertThat(before.path("frontier").findValuesAsText("subject")).isNotEmpty().allMatch("Physik"::equals);
+            assertThat(today.path("subjects").get(0).path("canContinue").asBoolean()).isFalse();
+            assertThat(manualClaude(session) ? before.path("frontier").findValuesAsText("subject")
+                    : before.path("options").findValuesAsText("description")).isNotEmpty().allMatch("Physik"::equals);
         } else {
             assertThat(today.path("subjects").get(0).path("canContinue").asBoolean()).isTrue();
         }
@@ -325,12 +328,15 @@ class CoachSubjectContinuationIntegrationTest {
         }
         assertManualChoices(session, current);
         assertThat(current.path("options").findValuesAsText("description")).isNotEmpty().allMatch("Physik"::equals);
-        long revision = current.path("stateVersion").asLong();
-        var focus = learners.getPlannedGoals(session.learner());
-        assertThat(call(session, "resume_skillpilot_learning_plan", Map.of("expectedStateVersion", revision), true).isError()).isTrue();
-        assertThat(version(session.learner())).isEqualTo(revision);
-        assertThat(learners.getPlannedGoals(session.learner())).isEqualTo(focus);
-        assertThat(repository.findById(session.learner()).orElseThrow().getActiveGoalId()).isNull();
+        // The options are the plan choices in their order, the plan's next goal first (issue #230, rule 2 in
+        // the ChatGPT lane since 7 December 2026): a plain "weiter" chooses the first entry.
+        var choices = plans.getManualCoachPlanGoals(session.learner(), "de-DE").orElseThrow();
+        assertThat(current.path("options").findValuesAsText("id"))
+                .startsWith(choices.getFirst().goalId());
+        if (choices.getFirst().planProposal()) {
+            assertThat(current.path("learningPlanToday").path("guidance").path("instruction").asText())
+                    .contains("the first entry first: it is the learning plan's next goal");
+        }
         chooseFirstPublishedGoal(session, current, preferredGoal);
     }
 

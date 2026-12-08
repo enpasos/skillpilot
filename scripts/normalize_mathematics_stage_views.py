@@ -10,7 +10,7 @@ editorial placement. Run --check to enforce normalization, --write to apply it.
 from __future__ import annotations
 
 import argparse
-from collections import defaultdict
+from collections import Counter, defaultdict
 from copy import deepcopy
 import hashlib
 import json
@@ -44,6 +44,7 @@ class Normalizer:
         self.he_q1_analysis = read(self.root / 'app/scripts/config/math-he-q1-analysis-groups.json')
         self.he_q2_groups = read(self.root / 'app/scripts/config/math-he-q2-groups.json')
         self.he_q3_groups = read(self.root / 'app/scripts/config/math-he-q3-groups.json')
+        self.he_q4_groups = read(self.root / 'app/scripts/config/math-he-q4-groups.json')
         self.math_atoms = set()
         for path in (self.root / 'curricula/DE/Gymnasium/canonical').glob('*.json'):
             goals = read(path).get('goals', [])
@@ -2167,6 +2168,7 @@ class Normalizer:
         self.group_he_q1_analysis(contents)
         self.group_he_q2(view, contents)
         self.group_he_q3(view, contents)
+        self.group_he_q4(view, contents)
         self.declare_orders(view)
         return view
 
@@ -2408,6 +2410,185 @@ class Normalizer:
             field['children'] = retained[field_id] + loose[field_id] + ordered(field_id) + [
                 structure(child['id'], child['label'], built[child['id']])
                 for child in children if child['parentId'] == field_id and child['id'] in built]
+
+    def group_he_q4(self, view, sections):
+        """Group the Hessian Q4 Themenfelder into their reviewed children, Q4.2 in two levels, and move goals to Q4.3.
+
+        Applies only to the eight Hessian views with the upper stage named in the configuration, after the Q3 step.
+        Q4.1 and Q4.3 get leaves directly; Q4.2 gets the sections A to G and under them their leaves. Every entry of the
+        three Themenfelder goes to the leaf that owns its goals. A leaf is created only where it holds a regular
+        understanding goal of the view's course (a task or a card deck alone creates none); otherwise its entries stay
+        loose in its Themenfeld. A section is created only where one of its leaves is. Preparations stay directly in
+        their Themenfeld, and an entry of no listed goal stays where it is. The listed catalog cluster (a5f07620, a
+        whole Leistungskurs subtree of Q4.2) is opened into one explicit atom reference per atom; any other reference
+        whose goals belong to several leaves is refused. The step refuses a view whose semester, Themenfelder or
+        exercises are missing or not where the cut expects them, and a configuration whose section or leaf names no
+        Themenfeld or section as its parent. Nothing configured is dropped silently: every goal of a leaf must stand in
+        the view below its origin Themenfeld (the one of its leaf, for a moved goal the origin the move names, or its
+        destination when the view is already cut), and after the step no structure below the semester may carry an ID
+        the configuration does not name. A replay first dissolves the sections and leaves it created earlier, so a
+        second normalization produces the same structure.
+        """
+        config = self.he_q4_groups
+        if view['viewId'] not in config['viewIds']:
+            return
+        scope = view['scope']
+        fields = config['fields']
+        semester, exercises = config['semester'], config['exercises']
+        if semester not in sections:
+            raise ValueError(f'{self.current_view_id}: Q4 semester missing: {semester}')
+        direct = {entry['id']: entry for entry in sections[semester]['children'] if entry['kind'] == 'structure'}
+        missing = [field_id for field_id in fields if field_id not in direct]
+        if missing:
+            raise ValueError(f'{self.current_view_id}: Q4 Themenfeld missing: {missing}')
+        if exercises not in direct or not direct[exercises]['children']:
+            raise ValueError(f'{self.current_view_id}: Q4 exercises missing: {exercises}')
+        groups = config['sections']
+        children = config['children']
+        field_of = {}
+        for group in groups:
+            if group['parentId'] not in fields:
+                raise ValueError(f'Q4 configuration: section {group["id"]} names no Themenfeld as parent')
+            field_of[group['id']] = group['parentId']
+        for child in children:
+            if child['parentId'] in fields:
+                field_of[child['id']] = child['parentId']
+            elif child['parentId'] in field_of and child['parentId'] not in {c['id'] for c in children}:
+                field_of[child['id']] = field_of[child['parentId']]
+            else:
+                raise ValueError(f'Q4 configuration: child {child["id"]} names no Themenfeld or section as parent')
+        owners = {goal: child['id'] for child in children for goal in child['goalIds']}
+        rank = {child['id']: {goal: i for i, goal in enumerate(child['goalIds'])} for child in children}
+        moved = {}
+        for move in config['moves']:
+            if field_of.get(owners.get(move['goalId'])) != move['destination']:
+                raise ValueError(f'Q4 configuration: move of {move["goalId"]} disagrees with its owning place')
+            if move['origin'] not in fields or move['origin'] == move['destination']:
+                raise ValueError(f'Q4 configuration: move of {move["goalId"]} names no other Themenfeld as origin')
+            moved[move['goalId']] = move
+        known = set(field_of)
+        named = {semester, exercises, *fields, *known}
+        atomized = set(config['atomizedClusters'])
+
+        def below(node):
+            for child in node['children']:
+                if child['kind'] == 'structure':
+                    yield child
+                    yield from below(child)
+
+        def held(node):
+            # Every atom referenced anywhere below a node, preparations and unnamed structures included.
+            atoms = set()
+            for child in node['children']:
+                if child['kind'] == 'structure':
+                    atoms |= held(child)
+                elif child.get('goalId'):
+                    atoms |= self.atoms(child['goalId']) if child['kind'] == 'canonicalSubtree' else {child['goalId']}
+            return atoms
+
+        already_cut = any(node['id'] in known for field_id in fields for node in below(sections[field_id]))
+        present = {field_id: held(sections[field_id]) for field_id in fields}
+        for child in children:
+            for goal in child['goalIds']:
+                move = moved.get(goal)
+                origins = ([move['origin']] + ([move['destination']] if already_cut else [])
+                           if move else [field_of[child['id']]])
+                if not any(goal in present[origin] for origin in origins):
+                    raise ValueError(f'{self.current_view_id}: Q4 goal {goal} of {child["id"]} is missing from its '
+                                     f'origin {" or ".join(origins)}')
+        before = Counter(self.q4_entries(sections[semester]))
+        roles = self.atomic_roles(view['rootNodes'])
+        retained = defaultdict(list)
+        collected = defaultdict(list)
+
+        def atoms_of(entry):
+            return self.atoms(entry['goalId']) if entry['kind'] == 'canonicalSubtree' else {entry['goalId']}
+
+        def catalog_atoms(goal_id):
+            # The atoms of a catalog cluster in catalog order, for a deterministic replay.
+            goal = self.goals[goal_id]
+            if not goal.get('contains'):
+                return [goal_id]
+            ordered = []
+            for inner in goal['contains']:
+                ordered.extend(atom for atom in catalog_atoms(inner.split(':')[-1]) if atom not in ordered)
+            return ordered
+
+        def collect(entry, home):
+            if entry['kind'] == 'structure':
+                if entry['id'] in known:
+                    for inner in entry['children']:
+                        collect(inner, home)
+                else:
+                    retained[home].append(entry)
+                return
+            if not entry.get('goalId') or entry.get('projectionRole') == 'prerequisiteOnly':
+                retained[home].append(entry)
+                return
+            atoms = atoms_of(entry)
+            destinations = {owners.get(atom) for atom in atoms}
+            if len(destinations) != 1:
+                if entry['kind'] == 'canonicalSubtree' and entry['goalId'] in atomized and set(entry) == {'kind', 'goalId'}:
+                    for atom in catalog_atoms(entry['goalId']):
+                        collect(dict(kind='goalEntry', goalId=atom), home)
+                    return
+                raise ValueError(f'{self.current_view_id}: mixed reference in Q4 groups: {entry["goalId"]}')
+            destination = destinations.pop()
+            if destination is None:
+                retained[home].append(entry)
+            else:
+                collected[destination].append((min(rank[destination][atom] for atom in atoms), entry))
+
+        for field_id in fields:
+            for entry in sections[field_id]['children']:
+                collect(entry, field_id)
+
+        def understanding(atom):
+            # As atomicGoalKind in app/src/utils/taskUnitPlacement.ts: neither an assessment nor a memory goal.
+            goal = self.goals[atom]
+            kind, semantic = (str(goal.get(key) or '').strip().lower() for key in ('nodeKind', 'semanticKind'))
+            tags = [tag for tag in goal.get('tags', []) if isinstance(tag, str)]
+            if kind == 'exam' or goal.get('examData') is not None or semantic in ('practiceassessment', 'assessment'):
+                return False
+            return not (kind == 'memory' or semantic in ('memory', 'memorization')
+                        or isinstance((goal.get('extendedData') or {}).get('vocabularySource'), str)
+                        or any(tag.startswith('srs-deck') or tag == 'memorization' for tag in tags))
+
+        def regular(entry):
+            return entry.get('projectionRole', 'target') != 'prerequisiteOnly' and any(
+                understanding(atom) and self.goal_applies(atom, scope) for atom in atoms_of(entry))
+
+        built = {}
+        loose = defaultdict(list)
+        for child in children:
+            entries = [entry for _, entry in sorted(collected[child['id']], key=lambda pair: pair[0])]
+            if any(regular(entry) for entry in entries):
+                built[child['id']] = structure(child['id'], child['label'], entries)
+            else:
+                loose[field_of[child['id']]].extend(entries)
+        for group in groups:
+            leaves = [built.pop(child['id']) for child in children if child['parentId'] == group['id'] and child['id'] in built]
+            if leaves:
+                built[group['id']] = structure(group['id'], group['label'], leaves)
+        for field_id in fields:
+            sections[field_id]['children'] = retained[field_id] + loose[field_id] + [
+                built[node['id']] for node in groups + children
+                if node['parentId'] == field_id and node['id'] in built]
+        if Counter(self.q4_entries(sections[semester])) != before or self.atomic_roles(view['rootNodes']) != roles:
+            raise ValueError(f'{self.current_view_id}: the Q4 cut changed the entries or atomic roles of Q4')
+        unnamed = [node['id'] for node in below(sections[semester]) if node['id'] not in named]
+        if unnamed:
+            raise ValueError(f'{self.current_view_id}: structures below Q4 that the Q4 group file does not name: {unnamed}')
+
+    def q4_entries(self, node):
+        """Each atom of the entries below a section with its role and learning-place flag (a multiset)."""
+        for entry in node['children']:
+            if entry['kind'] == 'structure':
+                yield from self.q4_entries(entry)
+                continue
+            atoms = self.atoms(entry['goalId']) if entry['kind'] == 'canonicalSubtree' else {entry['goalId']}
+            for atom in sorted(atoms):
+                yield atom, entry.get('projectionRole', 'target'), entry.get('acquisitionPlacement') is True
 
     def normalize(self, value):
         self.current_view_id = value['viewId']

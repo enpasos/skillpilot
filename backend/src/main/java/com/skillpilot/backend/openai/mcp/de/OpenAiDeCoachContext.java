@@ -46,6 +46,15 @@ public record OpenAiDeCoachContext(
                 null, null, null, null, null);
     }
 
+    /** The same context with the goal choices of the shared offer (issue #230). */
+    public OpenAiDeCoachContext withGoalChoices(List<Option> goalOptions, List<Goal> goalFrontier) {
+        return new OpenAiDeCoachContext(learningState, requiredAction, interactionMode, curriculum, orientation,
+                orientationOutlook, activeGoal, goalOptions, curriculumCatalog, personalizationHistory, decision,
+                goalFrontier, resources, goalVisualization, nextAllowedTools, progress, completion, policies,
+                instruction, learningPlanToday, levelCompletion, completionContract, activeGoalContext,
+                focusedUnitContext, cardStep);
+    }
+
     public OpenAiDeCoachContext withUnits(Map<String, Object> goalDetail, Map<String, Object> focusedDetail,
             Map<String, Object> cards, List<String> nextTools) {
         return new OpenAiDeCoachContext(learningState, requiredAction, interactionMode, curriculum, orientation,

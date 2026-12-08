@@ -253,6 +253,11 @@ export function validateObservation(kind, raw, action = {}) {
 
 const normalize = text => text.toLowerCase().replace(/[^a-z0-9]+/gu, '_').replace(/^_+|_+$/gu, '')
 const namesSkillPilot = text => /skill[\s_-]*pilot/iu.test(text)
+// claude.ai's own memory tool names the topics it read in its label ("Read memory Learning,
+// SkillPilot, Communication", run 2026-12-06T09-39-03.801Z): such a call is the host's, whatever
+// topic it names. "Start Memory Practice" of SkillPilot is no memory tool of the host.
+const HOST_MEMORY_LABEL = /^\s*(?:(?:read|searched|search|viewed|view|updated|update|edited|edit|saved|save|wrote|write)\s+memor(?:y|ies)\b(?!\s+practice)|erinnerung(?:en)?\s+(?:gelesen|durchsucht|gesucht|aktualisiert|gespeichert|bearbeitet)\b)/iu
+export const isHostMemoryCall = call => typeof call?.label === 'string' && HOST_MEMORY_LABEL.test(call.label) && !namesSkillPilot(`${call.connector ?? ''} ${call.name ?? ''}`)
 // The plugin and skill names a skill block spells out, as "skillpilot-coach-v1" in
 // "Skill geladen skillpilot-coach-v1 (skillpilot-coach-v1)".
 const namedCoachIds = text => text.toLowerCase().match(/skillpilot-coach(?:-[a-z0-9]+)*/gu) ?? []
@@ -377,7 +382,7 @@ export function observationEvents(observation, turnId, { catalog, inputs, candid
     // tool takes fields that no tool of the model has.
     const ownTool = component ? identifyToolCall(call, { catalog: [], inputs: componentInputs }) : null
     const identity = ownTool?.name ? ownTool : identifyToolCall(call, { catalog, inputs })
-    const own = identity.name !== null || namesSkillPilot(`${call.connector ?? ''} ${call.label} ${call.name ?? ''}`)
+    const own = identity.name !== null || (!isHostMemoryCall(call) && namesSkillPilot(`${call.connector ?? ''} ${call.label} ${call.name ?? ''}`))
     const preview = typeof call.responsePreview === 'string' ? call.responsePreview : ''
     const result = isObject(call.responseFields) ? Object.fromEntries(Object.entries(technicalNames(call.responseFields, RESULT_FIELDS).fields).filter(([key]) => RESULT_FIELDS.includes(key))) : {}
     // An error the page displays must not be lost because a field was not copied. The page shows
