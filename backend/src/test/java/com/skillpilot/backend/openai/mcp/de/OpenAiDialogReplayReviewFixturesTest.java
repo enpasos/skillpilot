@@ -17,7 +17,7 @@ import org.junit.jupiter.params.provider.ValueSource;
 class OpenAiDialogReplayReviewFixturesTest {
     @Test
     void negativeFixturesStartWithoutWritesAndMissingUiCannotInventCardRatings() {
-        for (String caseId : List.of("N2", "N3")) {
+        for (String caseId : List.of("R3", "R4")) {
             var fixture = OpenAiDialogReplayReviewFixtures.create(caseId);
             assertThat(call(fixture, OpenAiDeV1McpContractAdapter.GET_CONTEXT, Map.of()).isError()).isFalse();
             assertThat(fixture.snapshot().get("confirmedWriteCount")).isEqualTo(0);
@@ -29,6 +29,20 @@ class OpenAiDialogReplayReviewFixturesTest {
         assertThat(memory.snapshot().get("memoryReviewWrites")).isEqualTo(0L);
         assertThatThrownBy(() -> OpenAiDialogReplayReviewFixtures.create("unsupported"))
                 .isInstanceOf(IllegalArgumentException.class);
+    }
+
+    @Test
+    void autoPilotStartUsesTheSecondOfferedGoalFromTheRead() {
+        var fixture = OpenAiDialogReplayReviewFixtures.create("P1");
+        var read = call(fixture, OpenAiDeV1McpContractAdapter.GET_CONTEXT, Map.of());
+        assertThat(read.isError()).isFalse();
+        assertThat(read.structuredContent().toString()).contains("AutoPilot chose goalId=" + OpenAiDialogReplayReviewFixtures.CONTENT_ID);
+        assertThat(fixture.state.activeGoal()).isNull();
+        assertThat(fixture.state.frontier()).hasSize(2);
+        var chosen = fixture.state.frontier().get(1);
+        assertThat(chosen.id()).isEqualTo(OpenAiDialogReplayReviewFixtures.CONTENT_ID);
+        assertThat(call(fixture, OpenAiDeV1McpContractAdapter.SET_ACTIVE_GOAL, Map.of("goalId", chosen.id())).isError()).isFalse();
+        assertThat(fixture.state.activeGoal().id()).isEqualTo(chosen.id());
     }
 
     @Test
@@ -57,6 +71,12 @@ class OpenAiDialogReplayReviewFixturesTest {
         assertThat(evaluation.isError()).isFalse();
         assertThat(evaluation.structuredContent().toString()).contains("25", "13", "19,46");
         assertThat(fixture.snapshot().get("masteryWrites")).isEqualTo(0L);
+        var result = (Map<?, ?>) evaluation.structuredContent();
+        var passed = call(fixture, OpenAiDeV1McpContractAdapter.SET_MASTERY, Map.of(
+                "goalId", OpenAiDialogReplayReviewFixtures.EXAM_ID, "earnedPoints", 25,
+                "evaluationCapability", result.get("evaluationCapability")));
+        assertThat(passed.isError()).isFalse();
+        assertThat(fixture.domainState.get("mastery")).isEqualTo(Map.of(OpenAiDialogReplayReviewFixtures.EXAM_ID, 1.0));
     }
 
     @Test

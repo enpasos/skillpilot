@@ -7,4 +7,6 @@ export const OPENAI_PLUGIN = Object.freeze({
   skillPath: "skills/skillpilot-coach",
   candidatePath: "ai/openai candidates/skillpilot-coach",
   publicEndpoint: "https://mcp-openai.skillpilot.com/mcp",
+  authorizationUrl: "https://skillpilot.com/api/openai/v1/oauth2/authorize",
+  tokenUrl: "https://skillpilot.com/api/openai/v1/oauth2/token",
 });

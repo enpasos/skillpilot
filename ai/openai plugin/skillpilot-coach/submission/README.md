@@ -1,8 +1,11 @@
 # Current submission sources and evidence
 
 The active source is `review-cases.json`: five positive portal cases, three
-negative portal cases, and six additional daily-plan/status/pause cases. `portal-metadata.json`
-contains only public metadata and pending manual steps. The current manifest,
+negative portal cases, four internal handoff/recovery cases, and six internal
+daily-plan/status/pause cases. `portal-metadata.json` contains public metadata
+and open manual steps. `annotation-justifications.json` supplies one reason
+for each tool and hint, checked against the exported values and rendered in
+the portal worksheet, preparation record and acceptance guide. The current manifest,
 MCP endpoint and exported contract supply all corresponding release fields.
 
 The generated worksheet JSON is a non-secret **prepared draft**, not an accepted or
@@ -23,7 +26,7 @@ node --test scripts/reproducible_plugin_zip.test.mjs
 node scripts/openai_plugin_submission.mjs prepare
 node scripts/openai_plugin_submission.mjs check
 node scripts/openai_plugin_submission.mjs package --out-dir tmp/openai-submission
-node scripts/openai_plugin_submission.mjs audit-zip --zip tmp/openai-submission/skillpilot-coach-1.2.2-submission.zip
+node scripts/openai_plugin_submission.mjs audit-zip --zip tmp/openai-submission/skillpilot-coach-1.2.3-submission.zip
 node scripts/openai_plugin_submission.mjs audit-export --export /exact/local/path/export.json
 node scripts/openai_plugin_submission.mjs validate-trace --trace /exact/local/path/trace.json
 ```
@@ -41,7 +44,8 @@ sources, including the skill bundle and UI bytes.
 
 `package` writes the same six files plus the actual deterministic ZIP to the
 chosen output directory (default `tmp/openai-submission/`). It contains exactly
-the seven allowlisted install files and the repository's Apache-2.0 `LICENSE`,
+the eight allowlisted install files (including the icon notices) and the
+repository's Apache-2.0 `LICENSE`,
 with a single plugin root at the ZIP root. The submission manifest derives
 `extensions.com.openai.review.test_cases` from the reviewed source cases, using
 the documented `prompt` and `expected_behavior` names. It derives
@@ -65,7 +69,7 @@ verification, portal connection/scans, secure reviewer access and legal
 attestations remain external steps in every locally generated report.
 
 The generated [acceptance guide](generated/acceptance-guide.md) presents all
-fourteen cases with their complete fixture setup, ordered turns, tool rules,
+eighteen cases with their complete fixture setup, ordered turns, tool rules,
 semantic assertions and automated test mappings. Start there for the real
 ChatGPT run. The accompanying trace template intentionally contains **no
 observed events or approvals** and fails trace validation until actual,
@@ -78,9 +82,13 @@ ZIP/report artifacts. It does not upload actual
 traces, recordings, credentials, private portal exports or arbitrary files
 from `tmp/`. The artifact is a worksheet, not a passed host test or submission.
 
-Generated portal prompts include complete actionable fixture setup and all
-ordered turns. The export audit compares our authored fields, including both duplicated tool
-catalog locations, schemas, metadata and test texts. It emits only paths and
+Each portal case puts its sample learner, starting state and component actions
+in the description. Its prompt contains only the learner’s messages in order.
+Prepared learners must be immediately usable. The Product Owner still needs
+to choose and verify the reviewer access route. The export audit compares our authored fields, including both duplicated tool
+catalog locations, schemas, metadata and test texts. Prepared annotation reasons
+are for manual use if requested; the audit does not assume a portal export field
+for them. It emits only paths and
 defect classes, never export values. Additional private fields are not copied.
 The legacy observed export has no top-level starter-prompt field; that prompt
 is also packaged in the manifest and must be checked in the portal. Review
@@ -103,17 +111,18 @@ and [submission errors](https://developers.openai.com/plugins/deploy/submission-
 ## What automated execution proves
 
 The separate [automatic API dialog runner](../../../../docs/qa-ci/openai-dialog-regression.md)
-executes all fourteen authored cases with the current skill and model-visible
+executes the authored cases with the current skill and model-visible
 tool catalog against the real adapter with isolated simulated domain state.
 It combines deterministic checks with independent semantic model evaluation,
 uses a dedicated test-only API key and bounded usage, and emits a version-bound
 report. It never manufactures human reviews or marks host acceptance complete.
 The dedicated GitHub workflow supports manual and explicitly enabled daily runs.
 
-Each case names concrete backend/component tests. Those tests execute the real
+Cases that involve adapter or component behavior name concrete tests for that behavior.
+The three portal negatives require a host to demonstrate zero SkillPilot calls. Those tests execute the real
 adapter and state/capability code against controlled fixtures. Their actual test
 reports prove those assertions, not the model's choice of tool or visible text.
-For example, backend N3 verifies that ordinary exam context contains no protected
+For example, the backend test mapped to R4 verifies that ordinary exam context contains no protected
 solution; it does not prove that ChatGPT refuses a learner's premature hint.
 
 `validate-trace` validates a **previously recorded** sanitized execution. It does
@@ -131,16 +140,16 @@ A trace JSON contains:
   and a non-secret `runId`; both candidate hashes must match the current
   preparation, so same-version contract, skill or UI updates invalidate old
   traces after regenerating the candidate;
-- `layer`: `backend-fixture`, `model-replay`, `chatgpt-web`, `chatgpt-ios`, or
+- `layer`: `backend-fixture`, `model-replay`, `chatgpt-desktop`, `chatgpt-web`, `chatgpt-ios`, or
   `chatgpt-android`; a mock must never be labeled as a real host;
-- `cases`: exactly all P1–P5, N1–N3 and D1–D6, each with `id` and ordered
+- `cases`: exactly all P1–P5, N1–N3, R1–R4 and D1–D6, each with `id` and ordered
   `events`; missing or unknown cases fail;
 - events have a unique non-secret `id` and `kind` (`user`, `assistant`, `tool`,
   `ui`). User/UI events carry the authored `turnId`, in the exact source order;
   prepared-start content is redacted, never copied. Text events may contain
   `text`; tool events have `name` and explicit `outcome: "success"` or `"error"`.
   Error events require `errorCode`; any error not explicitly expected by the case
-  fails, and a required operation needs success (except N1's expected error).
+  fails, and a required operation needs success (except R2's expected error).
   Do not include raw input/output blobs, real learning sessions,
   permanent learner IDs, OAuth tokens, signed URLs or hidden answer payloads;
 - `manualReviews` per case associate `assertionId`, `status: "passed"`,

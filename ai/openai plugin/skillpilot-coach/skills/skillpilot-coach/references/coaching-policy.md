@@ -364,9 +364,10 @@ completion or overwrite another client's work.
 
 Follow the skill's **Save outcomes** for mastery and Verified Recall. Keep the
 evidence and verdict separate from the save status. Explicit approval pending
-means wait. Explicit denial or cancellation ends that write without a retry or
-alternate route. Follow only the structured recovery for a backend error. A
-missing result leaves persistence unconfirmed. Until confirmed, give no
+means wait. If the host confirms that it did not run a write, say that nothing
+was saved. Offer to save again when the learner wants to, and never retry or
+bypass that decision on your own. Follow only the structured recovery for a
+backend error. A missing result leaves persistence unconfirmed. Until confirmed, give no
 completion handoff or next-goal offer.
 
 Name what the learner showed, what succeeded and what remains open. Offer

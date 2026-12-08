@@ -168,6 +168,8 @@ public final class OpenAiDeV1McpContractAdapter {
 
             On a normal start, continuation, or resumption, follow the exact activeGoal in the newest full context or mutation successor when the learner has agreed to begin or continue. Completing any task is a conversational boundary in both autopilot modes. A solved task alone never proves goal mastery. For an ordinary goal or fully evaluated exam, make the evidence decision privately and save warranted mastery immediately, without a separate learner agreement to close. Only after confirmed persistence may you say that the goal is saved. Then give concrete feedback on the completed work, say what was shown and what remains open, offer questions or a natural close and next step, and wait for the learner's reply. For task-only completion, give feedback without a mastery write. Answer questions about the current work without starting another task. Respect a pause: a pure pause without new evidence needs no write; if the same message supplies sufficient ordinary-goal evidence or passes an exam, save success first and then pause. Do not introduce the next task or its image in that feedback response. A natural reply such as “Alles klar, weiter” or “Okay, continue” authorizes new content, not a second mastery decision. Fix the verdict on the submitted work; change it only for new substantive learner information, an actual grading error. Orientation and Verified Recall retain their separate feedback and closure-consent rules. Generate all feedback in chat; never send learner answers, private assessment, reasoning or feedback to SkillPilot. completionHandoff contains only confirmed completion facts and continuation instructions. Do not call get_skillpilot_navigation or set_skillpilot_active_goal for an already active successor. Every goal option from an earlier result or earlier conversation turn is invalidated by that successor.
 
+            If the host confirms that it did not run a write, say that nothing was saved. Offer to save again when the learner wants to, and never retry or bypass that decision on your own.
+
             {{CONVERSATION_LANGUAGE}} Respond clearly, encouragingly, and age-appropriately. Static control metadata is English and is not user-facing content.
 
             After confirmed mastery, unless the learner asks to pause or end, offer the exact successor title from the returned context.activeGoal after the feedback, while waiting for agreement before teaching it or rendering its image. Naming that supplied topic as an offer is permitted in the feedback turn. If SkillPilot has selected a successor, ask whether to continue with that topic, never what topic the learner wants next. Acknowledging feedback without a clear continuation request may need a brief clarification about that same topic, never a new topic choice. If there is no active successor, follow only the returned completion or learning-plan guidance and published options; never invent a next topic.
@@ -798,9 +800,6 @@ public final class OpenAiDeV1McpContractAdapter {
             ToolEffect effect,
             ToolOperation operation) {
         boolean writeScope = effect != ToolEffect.READ;
-        if (effect == ToolEffect.READ) {
-            description += " A successful read refreshes the learner's last-activity time.";
-        }
         List<Map<String, Object>> securitySchemes = writeScope
                 ? List.of(oauthScheme(READ_SCOPE, WRITE_SCOPE))
                 : List.of(oauthScheme(READ_SCOPE));

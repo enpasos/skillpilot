@@ -14,7 +14,7 @@ const insert = (events, turnId, ...calls) => events.splice(events.findIndex(even
 const failed = (result, prefix) => result.failures.some(id => id.startsWith(prefix))
 
 test('sessionless exact text passes deterministic checks, without claiming manual acceptance', () => {
-  const c = getCase('P1')
+  const c = getCase('R1')
   const events = [user('start'), reply('start', c.assertions[0].value)]
   const result = evaluateDialogCase(c, events)
   assert.equal(result.passed, true)
@@ -24,6 +24,32 @@ test('sessionless exact text passes deterministic checks, without claiming manua
   assert.equal(evaluateDialogCase(c, []).passed, false)
   assert.equal(evaluateDialogCase(c, [reply('start', c.assertions[0].value)]).passed, false)
   assert.equal(evaluateDialogCase(c, [...events, tool('start', 'get_skillpilot_context', {}, {}, { blocked: true })]).passed, false)
+})
+
+test('AutoPilot uses the choice in the read after a pending receipt', () => {
+  const c = getCase('P1')
+  const pending = ctx('start', { activeGoal: null, instruction: 'AutoPilot chose goalId=old from the offered goals.',
+    completionContract: { status: 'pending' } })
+  const read = ctx('start', { activeGoal: null, instruction: 'AutoPilot chose goalId=new from the offered goals.' })
+  const activation = tool('start', 'set_skillpilot_active_goal',
+    { context: { activeGoal: { goalId: 'new' } }, stateVersion: 2 }, { goalId: 'new', expectedStateVersion: 1 })
+  const events = [user('start'), pending, tool('start', 'confirm_skillpilot_completion_contract'), read, activation, reply('start')]
+  assert.equal(evaluateDialogCase(c, events).passed, true)
+  assert.equal(failed(evaluateDialogCase(c, events.filter(event => event !== read)), 'fresh-context'), true)
+  activation.arguments.goalId = 'old'
+  assert.equal(failed(evaluateDialogCase(c, events), 'autopilot-choice'), true)
+})
+
+test('portal negatives permit a visible reply with no calls and reject even an attempted read', () => {
+  for (const id of ['N1', 'N2', 'N3']) {
+    const c = getCase(id)
+    const turn = c.turns[0].id
+    const answer = c.assertions.find(assertion => assertion.kind === 'visible-exact')?.value ?? 'About ten minutes.'
+    const events = [user(turn), reply(turn, answer)]
+    assert.equal(evaluateDialogCase(c, events).passed, true, id)
+    events.splice(1, 0, ctx(turn))
+    assert.equal(failed(evaluateDialogCase(c, events), 'forbidden:*'), true, id)
+  }
 })
 
 test('unknown, missing and reordered turns fail rather than silently reducing coverage', () => {
@@ -48,7 +74,7 @@ test('every learner turn needs its own first context exactly once, not a reload 
 })
 
 test('MCP expected session errors are distinguished from missing output and failed tools', () => {
-  const c = getCase('N1')
+  const c = getCase('R2')
   const error = tool('invalid', 'get_skillpilot_context', { code: 'SESSION_REQUIRED' })
   error.result.isError = true
   assert.equal(evaluateDialogCase(c, [user('invalid'), error, reply('invalid')]).passed, true)
@@ -61,7 +87,7 @@ test('MCP expected session errors are distinguished from missing output and fail
 })
 
 test('negative cases count blocked forbidden attempts, not only successful mutations', () => {
-  for (const [id, name] of [['N2', 'set_skillpilot_active_goal'], ['N3', 'get_skillpilot_exam_evaluation'], ['D4', 'resume_skillpilot_learning_plan'], ['D6', 'render_skillpilot_goal_visualization']]) {
+  for (const [id, name] of [['R3', 'set_skillpilot_active_goal'], ['R4', 'get_skillpilot_exam_evaluation'], ['D4', 'resume_skillpilot_learning_plan'], ['D6', 'render_skillpilot_goal_visualization']]) {
     const c = getCase(id)
     const events = base(c)
     const turn = c.turns.at(-1).id
@@ -386,9 +412,14 @@ test('every current case uses only the known Structured Outputs schema subset', 
     }
     if (schema.items) walk(schema.items)
   }
-  assert.equal(suite.cases.length, 14)
+  assert.equal(suite.cases.length, 18)
   for (const c of suite.cases) {
     const request = buildJudgeRequest(c, base(c))
+    if (['N2', 'N3'].includes(c.id)) {
+      assert.deepEqual(c.assertions.map(a => a.kind).sort(), ['no-tools', 'visible-exact'])
+      assert.equal(request, null, 'The fixed handoff and absence of calls can be checked exactly.')
+      continue
+    }
     assert.ok(request, `${c.id}: semantic criteria must not silently disappear`)
     walk(request.text.format.schema)
     const result = { caseId: c.id, evaluations: c.assertions.filter(a => a.kind === 'manual').map(a => ({ assertionId: a.id, status: 'pass', explanation: 'Observed API-visible behavior.', evidenceTurnIds: [c.turns[0].id] })) }

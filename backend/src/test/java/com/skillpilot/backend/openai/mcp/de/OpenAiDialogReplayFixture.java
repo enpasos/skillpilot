@@ -89,7 +89,10 @@ public final class OpenAiDialogReplayFixture {
         session.setStateSchemaVersion(1);
         session.setWorkflowVersion(OpenAiDeV1ContractMetadata.WORKFLOW_VERSION);
         session.setCurriculumRevision("synthetic-dialog-curriculum-v1");
-        session.setCommunicationLocale("de-DE");
+        session.setCommunicationLocale("P1".equals(caseId) ? "en-US" : "de-DE");
+        if ("P1".equals(caseId)) {
+            preparedMessage = "Use SkillPilot Coach and continue.\nlearningSessionId: " + SESSION_ID;
+        }
         session.setVerifiedRecallBatchSize(10);
         var sessions = mock(OpenAiDeLearningSessionRepository.class);
         var learners = mock(LearnerRepository.class);
@@ -125,6 +128,7 @@ public final class OpenAiDialogReplayFixture {
         when(coachTools.getLearningPlanTodayStatus(eq(LEARNER_ID), any()))
                 .thenAnswer(invocation -> planStatus);
         when(coachTools.showGoalVisualizationsInChat(LEARNER_ID)).thenReturn(true);
+        when(coachTools.supportsCompletionWorkflow()).thenReturn(true);
         var coordinator = new OpenAiDeV1McpSessionCoordinator(
                 sessions, learners, requests, new OpenAiDeProperties(), revisions, SIGNING_SECRET);
         contract = new OpenAiDeV1McpContractAdapter(

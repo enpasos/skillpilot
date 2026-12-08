@@ -730,13 +730,15 @@ class OpenAiDeCoachMcpContractTest {
         assertThat(bootstrap.title()).isEqualTo("Start or continue the SkillPilot learning coach");
         assertThat(bootstrap.description())
                 .contains("configured learning context and communication locale for the start or continuation",
-                        "learningSessionId", "at least one hour", "refreshes the learner's last-activity time");
+                        "learningSessionId", "at least one hour");
         assertThat(contract.serverInstructions())
                 .contains("One successful get_skillpilot_context satisfies this requirement for the whole assistant turn",
                         "A successful state-changing tool result that contains its full successor context",
                         "Without either successful full result, provide no subject-matter communication",
                         "generic advice, an invented curriculum, or an invented learning path",
-                        "Leave SkillPilot tools idle for unrelated general tutoring");
+                        "Leave SkillPilot tools idle for unrelated general tutoring",
+                        "If the host confirms that it did not run a write, say that nothing was saved",
+                        "Offer to save again when the learner wants to, and never retry or bypass that decision on your own");
         assertThat(bootstrap.inputSchema())
                 .containsEntry("type", "object")
                 .containsEntry("additionalProperties", false);

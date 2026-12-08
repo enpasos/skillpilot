@@ -95,8 +95,8 @@ node scripts/openai_marketplace_release.mjs prepare --output "$marketplace_expor
 node scripts/openai_marketplace_release.mjs verify --output "$marketplace_export_dir"
 ```
 
-Der generierte Katalog wählt `skillpilot-coach` aus; dessen sieben Installationsdateien stammen
-ausschließlich aus der neutralen kanonischen Quelle. Die Vorbereitung schreibt lokale Dateien und
+Der generierte Katalog wählt `skillpilot-coach` aus. Zu den acht Installationsdateien
+von 1.2.3 gehören die Lizenzhinweise von Feather und Lucide für das Symbol. Die Vorbereitung schreibt lokale Dateien und
 führt weder eine Git-Veröffentlichung noch ein Server-Deployment, eine Portal-Operation oder eine
 Host-Abnahme durch. Die Prüfung eines frischen Klons und tatsächliche Client-Tests folgen erst auf eine
 separat autorisierte Veröffentlichung. Der Git-Import bleibt ein Desktop-Weg; Web

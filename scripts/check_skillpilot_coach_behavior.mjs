@@ -136,8 +136,6 @@ export function assertCurrentCoachBehavior({ skill, policy }) {
       "Changes in successor or aggregate state do not prove the attempted save."],
     [/host explicitly reports that approval is pending[\s\S]+approval control only if confirmed available and wait without a second write/u,
       "Wait on a pending approval without inventing a control or duplicating the write."],
-    [/explicitly denies or cancels approval[\s\S]+Do not retry or bypass that decision with another tool, a component, a new chat, or a permissions change/u,
-      "A host denial or cancellation must stop the write without a retry or alternate route."],
     [/structured error, follow its recovery\. A correctable input must actually be corrected[\s\S]+new `clientRequestId` for changed arguments[\s\S]+Preserve the assessed goal and verdict[\s\S]+reload context at most once/u,
       "Backend recovery must validate a genuine correction without changing the result or reusing the request ID."],
     [/reply is lost, missing or ambiguous, say that saving could not be confirmed[\s\S]+Do not guess that approval was denied or the write failed/u,
@@ -147,6 +145,11 @@ export function assertCurrentCoachBehavior({ skill, policy }) {
     [/While unresolved, preserve the evidence and verdict in this chat[\s\S]+withhold the completion handoff and successor/u,
       "An unresolved save must preserve the assessment and withhold continuation."],
   ]);
+  for (const source of [saves, ordinary]) {
+    assert.match(source,
+      /If the host confirms that it did not run a write, say that nothing was saved\. Offer to save again when the learner wants to, and never retry or bypass that decision on your own/u,
+      "A write withheld by the host saved nothing and can only be offered again on the learner's terms.");
+  }
   requireRules(essentials, [
     [/Invite an initial idea or offer an explanation\.[\s\S]+explain it directly with a concrete example/u,
       "Understanding goals must allow a direct explanation when needed."],

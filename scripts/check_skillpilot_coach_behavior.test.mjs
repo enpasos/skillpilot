@@ -121,8 +121,6 @@ test("unconfirmed saves distinguish approval, rejection and ambiguous transport"
       "or aggregate progress confirms the save", /aggregate state do not prove/u],
     [/approval control only if confirmed available and wait without a second write/u,
       "approval control even if unavailable and send a second write", /pending approval without inventing/u],
-    [/Do not retry or bypass that decision with another\s+tool/u,
-      "Retry that decision with another tool", /denial or cancellation must stop/u],
     ["A correctable input must actually be corrected",
       "Every error can be retried unchanged", /validate a genuine correction/u],
     ["new `clientRequestId` for changed",
@@ -135,6 +133,15 @@ test("unconfirmed saves distinguish approval, rejection and ambiguous transport"
       /unresolved save must preserve/u],
   ]) {
     assert.throws(() => assertCurrentCoachBehavior(changed("skill", before, after)), reason);
+  }
+});
+
+test("the skill and policy handle a write the host did not run", () => {
+  for (const source of ["skill", "policy"]) {
+    for (const before of [/say that nothing\s+was\s+saved/u, "Offer to save again when the learner wants to",
+      /never retry or\s+bypass that decision on your own/u]) {
+      assert.throws(() => assertCurrentCoachBehavior(changed(source, before, "")), /write withheld by the host/u);
+    }
   }
 });
 

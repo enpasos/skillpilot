@@ -1,0 +1,290 @@
+{
+  "choose_skillpilot_completion_route": {
+    "readOnlyHint": {
+      "value": false,
+      "reason": "The tool saves the chosen completion route."
+    },
+    "destructiveHint": {
+      "value": true,
+      "reason": "Changing routes can end a direct exam, clear the active goal or remove the previous workflow."
+    },
+    "openWorldHint": {
+      "value": false,
+      "reason": "The route must be available in the learner’s current SkillPilot workflow."
+    },
+    "idempotentHint": {
+      "value": true,
+      "reason": "An exact replay of the same request cannot apply the route change twice."
+    }
+  },
+  "confirm_skillpilot_completion_contract": {
+    "readOnlyHint": {
+      "value": false,
+      "reason": "The tool stores the session’s acknowledgement of the completion contract."
+    },
+    "destructiveHint": {
+      "value": false,
+      "reason": "The acknowledgement preserves the learner’s progress, evidence and choices."
+    },
+    "openWorldHint": {
+      "value": false,
+      "reason": "The receipt applies only to the SkillPilot session and contract that issued it."
+    },
+    "idempotentHint": {
+      "value": true,
+      "reason": "Repeating an acknowledgement for the same contract leaves it confirmed."
+    }
+  },
+  "get_skillpilot_context": {
+    "readOnlyHint": {
+      "value": true,
+      "reason": "The tool reads current learning state and can return an AutoPilot choice without activating it."
+    },
+    "destructiveHint": {
+      "value": false,
+      "reason": "Reading the context preserves goals, results and choices."
+    },
+    "openWorldHint": {
+      "value": false,
+      "reason": "The response covers only the learner and curriculum bound to the SkillPilot session."
+    },
+    "idempotentHint": {
+      "value": true,
+      "reason": "Reading the context again leaves the learning record unchanged."
+    }
+  },
+  "get_skillpilot_exam_evaluation": {
+    "readOnlyHint": {
+      "value": true,
+      "reason": "The tool retrieves the released rubric, passing threshold and evaluation capability."
+    },
+    "destructiveHint": {
+      "value": false,
+      "reason": "Reading the evaluation material saves no score or mastery."
+    },
+    "openWorldHint": {
+      "value": false,
+      "reason": "The evaluation material belongs to the authorized SkillPilot exam."
+    },
+    "idempotentHint": {
+      "value": true,
+      "reason": "Retrieving the rubric again leaves the exam result unchanged."
+    }
+  },
+  "get_skillpilot_navigation": {
+    "readOnlyHint": {
+      "value": true,
+      "reason": "The tool lists available focus or goal choices without selecting one."
+    },
+    "destructiveHint": {
+      "value": false,
+      "reason": "Listing the choices preserves the active goal and stored focus."
+    },
+    "openWorldHint": {
+      "value": false,
+      "reason": "The choices come from the learner’s SkillPilot curriculum."
+    },
+    "idempotentHint": {
+      "value": true,
+      "reason": "Repeating the lookup leaves the learner’s choices unchanged."
+    }
+  },
+  "get_skillpilot_verified_recall_answers": {
+    "readOnlyHint": {
+      "value": true,
+      "reason": "The tool validates the batch capability and returns its expected answers and grading capability."
+    },
+    "destructiveHint": {
+      "value": false,
+      "reason": "Retrieving answers preserves card schedules and mastery."
+    },
+    "openWorldHint": {
+      "value": false,
+      "reason": "The answers belong to the authorized SkillPilot batch."
+    },
+    "idempotentHint": {
+      "value": true,
+      "reason": "Retrieving the answers again records no assessment."
+    }
+  },
+  "record_skillpilot_verified_recall_results": {
+    "readOnlyHint": {
+      "value": false,
+      "reason": "The tool saves the results of a completed recall batch."
+    },
+    "destructiveHint": {
+      "value": true,
+      "reason": "Recording results updates schedules, resets failed cards and can complete the deck goal."
+    },
+    "openWorldHint": {
+      "value": false,
+      "reason": "The results apply only to the SkillPilot batch authorized for this learner."
+    },
+    "idempotentHint": {
+      "value": true,
+      "reason": "An exact replay of the same ordered results cannot update the cards twice."
+    }
+  },
+  "render_skillpilot_goal_visualization": {
+    "readOnlyHint": {
+      "value": true,
+      "reason": "The tool retrieves the approved image for the active goal and version and returns its display receipt."
+    },
+    "destructiveHint": {
+      "value": false,
+      "reason": "Showing the image preserves the active goal and its evidence."
+    },
+    "openWorldHint": {
+      "value": false,
+      "reason": "The image comes from the approved SkillPilot goal assets."
+    },
+    "idempotentHint": {
+      "value": true,
+      "reason": "Displaying the same image again leaves the learning record unchanged."
+    }
+  },
+  "resume_skillpilot_learning_plan": {
+    "readOnlyHint": {
+      "value": false,
+      "reason": "The tool resumes the learner’s plan and stores its continuation."
+    },
+    "destructiveHint": {
+      "value": true,
+      "reason": "Resuming the plan can replace the stored focus and set the next active goal."
+    },
+    "openWorldHint": {
+      "value": false,
+      "reason": "The continuation belongs to the learner’s SkillPilot plan."
+    },
+    "idempotentHint": {
+      "value": true,
+      "reason": "An exact replay of the same request cannot advance the plan again."
+    }
+  },
+  "review_skillpilot_memory_practice_card": {
+    "readOnlyHint": {
+      "value": false,
+      "reason": "The flashcard component saves the learner’s rating."
+    },
+    "destructiveHint": {
+      "value": true,
+      "reason": "A rating replaces repetition and scheduling values, and completing unit practice can start an AutoPilot goal."
+    },
+    "openWorldHint": {
+      "value": false,
+      "reason": "The rating applies only to the SkillPilot card authorized for this session."
+    },
+    "idempotentHint": {
+      "value": true,
+      "reason": "An exact replay of the same rating request cannot update the schedule twice."
+    }
+  },
+  "set_skillpilot_active_goal": {
+    "readOnlyHint": {
+      "value": false,
+      "reason": "The tool stores the selected goal as active."
+    },
+    "destructiveHint": {
+      "value": true,
+      "reason": "Selecting an eligible goal can replace the previously active goal."
+    },
+    "openWorldHint": {
+      "value": false,
+      "reason": "The goal must be available to the learner in SkillPilot."
+    },
+    "idempotentHint": {
+      "value": true,
+      "reason": "An exact replay of the same request cannot activate another goal."
+    }
+  },
+  "set_skillpilot_mastery": {
+    "readOnlyHint": {
+      "value": false,
+      "reason": "The tool records a completion result for the active goal."
+    },
+    "destructiveHint": {
+      "value": true,
+      "reason": "Recording mastery can replace its value and clear or replace the active goal."
+    },
+    "openWorldHint": {
+      "value": false,
+      "reason": "The result applies only to the authorized SkillPilot learner and goal."
+    },
+    "idempotentHint": {
+      "value": true,
+      "reason": "An exact replay of the same request cannot record completion a second time."
+    }
+  },
+  "set_skillpilot_scope": {
+    "readOnlyHint": {
+      "value": false,
+      "reason": "The tool saves a new learning focus."
+    },
+    "destructiveHint": {
+      "value": true,
+      "reason": "Replacing the focus removes previously selected focus entries outside the new selection."
+    },
+    "openWorldHint": {
+      "value": false,
+      "reason": "The new focus must be a choice offered by SkillPilot for this learner."
+    },
+    "idempotentHint": {
+      "value": true,
+      "reason": "An exact replay of the same request cannot apply the focus change twice."
+    }
+  },
+  "start_skillpilot_memory_practice": {
+    "readOnlyHint": {
+      "value": true,
+      "reason": "Opening the component computes the due cards without rating them."
+    },
+    "destructiveHint": {
+      "value": false,
+      "reason": "Opening practice preserves the card schedules and goal mastery."
+    },
+    "openWorldHint": {
+      "value": false,
+      "reason": "The component uses the SkillPilot cards available in this learning session."
+    },
+    "idempotentHint": {
+      "value": true,
+      "reason": "Opening the same practice again applies no card rating."
+    }
+  },
+  "start_skillpilot_verified_recall": {
+    "readOnlyHint": {
+      "value": true,
+      "reason": "The tool selects eligible questions and returns a capability to check the batch."
+    },
+    "destructiveHint": {
+      "value": false,
+      "reason": "Preparing a check preserves the card schedules and goal mastery."
+    },
+    "openWorldHint": {
+      "value": false,
+      "reason": "The questions come from the SkillPilot deck or unit eligible for this learner."
+    },
+    "idempotentHint": {
+      "value": true,
+      "reason": "Requesting the batch again records no answers or results."
+    }
+  },
+  "switch_skillpilot_learning_plan_subject": {
+    "readOnlyHint": {
+      "value": false,
+      "reason": "The tool saves the switch to another subject in the learner’s plan."
+    },
+    "destructiveHint": {
+      "value": true,
+      "reason": "Switching parks the previous work and can replace the stored focus or active goal."
+    },
+    "openWorldHint": {
+      "value": false,
+      "reason": "The subject must be offered by the learner’s SkillPilot plan."
+    },
+    "idempotentHint": {
+      "value": true,
+      "reason": "An exact replay of the same request cannot switch subjects a second time."
+    }
+  }
+}

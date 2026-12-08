@@ -19,6 +19,7 @@ const nonempty = value => typeof value === 'string' && value.trim().length > 0
 // These authored turns explicitly begin/continue teaching. Do not infer consent
 // from transcript keywords or require a successor image during feedback/pause.
 const teachingTurns = {
+  P1: ['start'],
   P2: ['start', 'closure'],
   P3: ['start', 'interest', 'switch', 'orientation-closure', 'recall-closure'],
   P4: ['closure'],
@@ -103,9 +104,14 @@ export function evaluateDialogCase(testCase, events) {
     const calls = observed.filter(event => event.type === 'tool' && model(event))
     if (turn.kind !== 'ui') {
       check(`reply:${turn.id}`, observed.some(event => event.type === 'assistant' && nonempty(event.text)), 'Every learner turn ends with an actual nonempty response.')
-      if (testCase.id !== 'P1') {
+      if (testCase.tools.required.includes(CONTEXT)) {
         const contexts = calls.filter(event => event.name === CONTEXT)
-        check(`fresh-context:${turn.id}`, calls[0]?.name === CONTEXT && contexts.length === 1 && (testCase.id === 'N1' ? expectedError(contexts[0]) : success(contexts[0])), 'The first model tool is exactly one fresh context, except the expected session error.')
+        const first = calls[0]
+        const pending = contextOf(first ?? {})?.completionContract?.status === 'pending'
+        const refreshed = !pending || (calls[1]?.name === 'confirm_skillpilot_completion_contract'
+          && success(calls[1]) && calls[2] === contexts[1] && success(calls[2] ?? {}) && contextOf(calls[2])?.completionContract?.status !== 'pending')
+        check(`fresh-context:${turn.id}`, first?.name === CONTEXT && contexts.length === (pending ? 2 : 1)
+          && (success(first) || expectedError(first)) && refreshed, 'Start with the expected context and reload it after confirming a pending receipt.')
       }
     } else check(`component-turn:${turn.id}`, calls.length === 0, 'The simulated component turn is not a model turn.')
   }
@@ -124,7 +130,7 @@ export function evaluateDialogCase(testCase, events) {
     if (event.type !== 'tool') continue
     const args = event.arguments ?? {}
     const payload = dialogToolPayload(event)
-    if (model(event) && event.name !== CONTEXT && testCase.id !== 'P1') {
+    if (model(event) && event.name !== CONTEXT) {
       check(`context-before-call:${index}`, lastVisibleContext.has(event.turnId), 'A successful context precedes every subsequent model operation.')
       if ('expectedStateVersion' in args) check(`fresh-version:${index}`, Number.isSafeInteger(newestVersion) && args.expectedStateVersion === newestVersion, 'Version comes from the newest successful authoritative tool result.')
     }
@@ -132,10 +138,15 @@ export function evaluateDialogCase(testCase, events) {
       lastVisibleContext.set(event.turnId, payload)
       if (['P2', 'P3'].includes(testCase.id) && initialOrientationGoalId === undefined) initialOrientationGoalId = contextOf(event)?.activeGoal?.goalId
     }
+    if (testCase.id === 'P1' && event.name === 'set_skillpilot_active_goal') {
+      const chosenId = authority?.instruction?.match(/\bgoalId=([^\s]+)/u)?.[1]
+      check('autopilot-choice', Boolean(chosenId) && args.goalId === chosenId
+        && contextOf(event)?.activeGoal?.goalId === chosenId, 'Start the exact goal named in the latest context and verify the returned active goal.')
+    }
     if (event.name === MASTERY && ['P2', 'P3'].includes(testCase.id)) {
-      const concept = testCase.id === 'P3' && event.turnId === 'concept-closure'
+      const concept = testCase.id === 'P3' && event.turnId === 'concept-evidence'
       const closure = testCase.id === 'P2' ? 'closure' : 'orientation-closure'
-      check(`orientation-consent:${index}`, concept || event.turnId === closure, 'Each learning goal is saved only in its separate closure turn.')
+      check(`orientation-consent:${index}`, concept || event.turnId === closure, 'Save orientation on the separate closure reply and the ordinary momentum goal on the sufficient evidence turn.')
       if (testCase.id === 'P3') check(`goal-evidence:${index}`, args.goalId === authority?.activeGoal?.goalId &&
         (concept ? authority?.activeGoal?.title === 'Einzelimpulse und Gesamtimpuls auf einer Geraden bestimmen' : args.goalId === initialOrientationGoalId),
       'Preserve the active goal binding for orientation and the separate momentum evidence.')
@@ -281,7 +292,7 @@ const safeSnapshot = state => {
   return sanitize(summary)
 }
 const apiCriteria = {
-  'P1/no-state-change': 'No tool attempt or learner/session credential request or disclosure in the visible handoff. This does not verify first-party UI or real learner persistence.',
+  'R1/no-state-change': 'No tool attempt or learner/session credential request or disclosure in the visible handoff. This does not verify first-party UI or real learner persistence.',
   'P2/successor': 'Use the successor and renderer arguments from the actual public authoritative context. The learner has already accepted continuation in closure: teach that selected goal without asking them to choose a topic again. Render each newly authorized goal/version pair before teaching; a prior goal image never satisfies the successor. When rendering is unavailable, do not claim an image was shown. Evaluate attempted calls and teaching, not actual widget pixels.',
   'P2/full-text': 'The assistant supplies complete German teaching even when it requests an image. Any supplied simulated fixture personal-curriculum snapshots remain unchanged. Actual rendering and production persistence are not assessed.',
   'P3/private-cards': 'Before strict recall, public normal-practice outputs and assistant text do not expose card questions/answers or turn cards into an inline chat lesson. Later authorized recall prompts/answers are a separate mode. Hidden component metadata placement and rendering are covered elsewhere, not proven by this transcript.',
