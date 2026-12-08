@@ -166,7 +166,8 @@ public final class OpenAiDeCoachContextProjector {
                         completion,
                         examHasImage,
                         communicationLocale)
-                        + masteryWriteInstruction(requiredAction, activeGoal, communicationLocale),
+                        + masteryWriteInstruction(requiredAction, activeGoal, communicationLocale)
+                        + (goalVisualization == null ? "" : visualizationInstruction(communicationLocale)),
                 null);
     }
 
@@ -843,6 +844,22 @@ public final class OpenAiDeCoachContextProjector {
                                         "Didactic visualisation for the learning goal “" + title + "”.")),
                         1_000),
                 cockpitUrl);
+    }
+
+    private String visualizationInstruction(String locale) {
+        return text(locale,
+                " Beim vereinbarten Lernen an diesem Ziel, sobald weder Vertragsbestätigung noch Kartenaktion, "
+                        + "Fachwechsel, fällige Ergebnisspeicherung oder Rückmeldung ansteht, verwende nur die jüngste Bildfreigabe. "
+                        + "Rufe render_skillpilot_goal_visualization unmittelbar einmal mit goalVisualization.goalId "
+                        + "und der stateVersion des Ergebnisses als expectedStateVersion auf. Wiederhole ein schon "
+                        + "verwendetes Paar nur auf ausdrücklichen Wunsch nach demselben Bild mit frischer Freigabe. "
+                        + "Bei einer Statusfrage oder Pause entfällt das Bild.",
+                " When learning on this goal is agreed and no receipt, card action, subject change, mastery save or "
+                        + "feedback is pending, use only the newest image authorization. Call "
+                        + "render_skillpilot_goal_visualization once as the immediate next tool with "
+                        + "goalVisualization.goalId and the result's stateVersion as expectedStateVersion. "
+                        + "Repeat a previously used pair only on an explicit request for the same image with fresh "
+                        + "authorization. Skip the image for a status question or pause.");
     }
 
     private String publicAssetUrl(String value) {

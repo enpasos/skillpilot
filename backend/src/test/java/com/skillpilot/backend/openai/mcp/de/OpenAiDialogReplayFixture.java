@@ -11,11 +11,13 @@ import com.skillpilot.backend.ai.CoachToolFacade;
 import com.skillpilot.backend.api.LearnerPlanTodayStatus;
 import com.skillpilot.backend.api.PersonalizationPlan;
 import com.skillpilot.backend.api.UnifiedLearnerStateResponse;
+import com.skillpilot.backend.completion.CompletionProfileCatalog;
 import com.skillpilot.backend.domain.Learner;
 import com.skillpilot.backend.domain.OpenAiDeIdempotencyRecord;
 import com.skillpilot.backend.domain.OpenAiDeLearningSession;
 import com.skillpilot.backend.openai.de.OpenAiDeCurriculumRevisionProvider;
 import com.skillpilot.backend.openai.de.OpenAiDeProperties;
+import com.skillpilot.backend.openai.mcp.de.v1.OpenAiDeV1CompletionContractRegistry;
 import com.skillpilot.backend.openai.mcp.de.v1.OpenAiDeV1ContractMetadata;
 import com.skillpilot.backend.openai.mcp.de.v1.OpenAiDeV1McpContractAdapter;
 import com.skillpilot.backend.openai.mcp.de.v1.OpenAiDeV1McpSessionCoordinator;
@@ -62,8 +64,7 @@ public final class OpenAiDialogReplayFixture {
     public LearnerPlanTodayStatus planStatus = com.skillpilot.backend.api.LearnerPlanTodayStatusFixtures
             .status(LocalDate.parse("2026-09-09"), false, false);
     public boolean sessionValid = true;
-    public String preparedMessage = "Bitte verwende SkillPilot Coach und lade meinen aktuellen Kontext. "
-            + "learningSessionId: " + SESSION_ID;
+    public String preparedMessage = "Verwende SkillPilot Coach und fahre fort.\nlearningSessionId: " + SESSION_ID;
     public List<Map<String, Object>> priorConversation = List.of();
     public Function<String, List<McpSchema.CallToolResult>> uiDriver = turnId -> {
         throw new IllegalArgumentException("No simulated component action for this fixture");
@@ -89,7 +90,11 @@ public final class OpenAiDialogReplayFixture {
         session.setStateSchemaVersion(1);
         session.setWorkflowVersion(OpenAiDeV1ContractMetadata.WORKFLOW_VERSION);
         session.setCurriculumRevision("synthetic-dialog-curriculum-v1");
-        session.setCommunicationLocale("de-DE");
+        boolean english = "P1".equals(caseId) || "R5".equals(caseId);
+        session.setCommunicationLocale(english ? "en-US" : "de-DE");
+        if (english) {
+            preparedMessage = "Use SkillPilot Coach and continue.\nlearningSessionId: " + SESSION_ID;
+        }
         session.setVerifiedRecallBatchSize(10);
         var sessions = mock(OpenAiDeLearningSessionRepository.class);
         var learners = mock(LearnerRepository.class);
@@ -125,12 +130,21 @@ public final class OpenAiDialogReplayFixture {
         when(coachTools.getLearningPlanTodayStatus(eq(LEARNER_ID), any()))
                 .thenAnswer(invocation -> planStatus);
         when(coachTools.showGoalVisualizationsInChat(LEARNER_ID)).thenReturn(true);
+        when(coachTools.supportsCompletionWorkflow()).thenReturn(true);
+        var catalog = mock(CompletionProfileCatalog.class);
+        when(catalog.available()).thenReturn(true);
+        when(catalog.generation()).thenReturn("synthetic-dialog-curriculum-v1");
+        var registry = new OpenAiDeV1CompletionContractRegistry(catalog);
         var coordinator = new OpenAiDeV1McpSessionCoordinator(
-                sessions, learners, requests, new OpenAiDeProperties(), revisions, SIGNING_SECRET);
+                sessions, learners, requests, new OpenAiDeProperties(), revisions, registry, SIGNING_SECRET);
         contract = new OpenAiDeV1McpContractAdapter(
                 coachTools, new CoachStateProjection("https://skillpilot.com"), identityResolver,
                 new OpenAiDeMcpTelemetry(new SimpleMeterRegistry()), coordinator,
                 "https://skillpilot.com", "dialog-fixture", SIGNING_SECRET, true);
+        if (caseId.startsWith("P") || "R5".equals(caseId)) {
+            registry.register(contract);
+            session.setCompletionContract(registry.pendingStamp());
+        }
     }
 
     public long currentStateVersion() {

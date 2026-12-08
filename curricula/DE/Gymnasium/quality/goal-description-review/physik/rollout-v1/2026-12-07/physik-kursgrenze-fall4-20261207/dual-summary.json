@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "validationContract": "goal-description-dual-round-v1",
+  "automaticAcceptance": false,
+  "bundleFingerprint": "sha256:32f21a1d2064a651baed3280ed64a26ba10abe849429aecd6134565bab00be6e",
+  "reviewInputFingerprint": "sha256:8fd6301a6766bff8d44533b276b8b7a7e08d020d7941592256270fc14abc17a8",
+  "goalCount": 1,
+  "rounds": {
+    "first": {
+      "campaignId": "physik-kursgrenze-fall4-20261207-a",
+      "roundId": "physik-kursgrenze-fall4-20261207-first-pass-a",
+      "independenceGroupId": "physik-kursgrenze-fall4-20261207-independent-a",
+      "runIds": [
+        "physik-kursgrenze-fall4-20261207-first-pass-a-codex-reading"
+      ],
+      "providers": [
+        "OpenAI"
+      ],
+      "modelIdentities": [
+        "OpenAI::GPT-6.2::(unspecified-version)"
+      ]
+    },
+    "second": {
+      "campaignId": "physik-kursgrenze-fall4-20261207-b",
+      "roundId": "physik-kursgrenze-fall4-20261207-first-pass-b",
+      "independenceGroupId": "physik-kursgrenze-fall4-20261207-independent-b",
+      "runIds": [
+        "physik-kursgrenze-fall4-20261207-first-pass-b-codex-reading"
+      ],
+      "providers": [
+        "OpenAI"
+      ],
+      "modelIdentities": [
+        "OpenAI::GPT-6.2::(unspecified-version)"
+      ]
+    }
+  },
+  "diversity": {
+    "policy": "report_only",
+    "sharedProviders": [
+      "OpenAI"
+    ],
+    "sharedModelIdentities": [
+      "OpenAI::GPT-6.2::(unspecified-version)"
+    ],
+    "distinctProviderOrModel": false,
+    "policySatisfied": true
+  },
+  "counts": {
+    "exactAgreement": 0,
+    "disagreement": 1,
+    "unavailable": 0,
+    "requiresSynthesis": 1
+  },
+  "goals": [
+    {
+      "goalId": "6f896466-e0ec-5f8d-82ad-2890433c82ba",
+      "firstRecordId": "physik-kursgrenze-fall4-20261207-first-pass-a-codex-reading.6f896466-e0ec-5f8d-82ad-2890433c82ba",
+      "secondRecordId": "physik-kursgrenze-fall4-20261207-first-pass-b-codex-reading.6f896466-e0ec-5f8d-82ad-2890433c82ba",
+      "firstRunId": "physik-kursgrenze-fall4-20261207-first-pass-a-codex-reading",
+      "secondRunId": "physik-kursgrenze-fall4-20261207-first-pass-b-codex-reading",
+      "firstDecision": "keep",
+      "secondDecision": "keep",
+      "agreement": "disagreement",
+      "disagreementFields": [
+        "understandingEvidence",
+        "rationale"
+      ],
+      "requiresSynthesis": true,
+      "automaticAcceptance": false
+    }
+  ]
+}

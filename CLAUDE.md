@@ -34,9 +34,10 @@ learner names another goal (5 December 2026). Claude first; in the ChatGPT
 lane these rules were built on 7 December 2026 (PR #413) and are in force
 from its deployment (offer in `options` and `frontier`, the plan's next goal
 as the first option, a plain "weiter" chooses it through
-`set_skillpilot_active_goal`), and only the AutoPilot choice in the read
-waits for plugin 1.2.3; Gemini unchanged. See the decision
-near the top of `AGENTS.md`.
+`set_skillpilot_active_goal`); the AutoPilot choice in the read followed
+on 8 December 2026 with plugin 1.2.3 and is in force from the deployment of
+its backend (the context's `instruction` names the chosen goal); Gemini
+unchanged. See the decision near the top of `AGENTS.md`.
 
 **Learning focus (Product Owner, 3 December 2026).** The course planning
 has no "exam preparation" any more: a trainer sets a learning focus
@@ -1113,6 +1114,25 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   read against the review criteria, listing fields in the manifest, the icon
   in use with its notice, use cases in a learner's words). See `AGENTS.md`
   §0.1.
+- **ChatGPT Coach 1.2.3 (8 December 2026; a candidate, not deployed, not
+  published, not submitted)**: the `get_skillpilot_context` read names the
+  AutoPilot choice in its `instruction` (the schemas of the installed 1.2.2
+  take no new field) and the coach starts it in chat; an ordinary start with
+  AutoPilot on has already activated the choice, so the read names one only
+  where a session later has no goal in progress. Tool descriptions
+  describe the tool, as in the Claude lane. Eight writes carry
+  `destructiveHint: true` (OpenAI's guideline 6.3 allows `false` only for
+  additive writes), so the Codex host asks the learner before each of them;
+  the Claude lane keeps `false` because its host refused such calls, and the
+  Product Owner can turn this back. A write the host did not run saved
+  nothing, and the coach says so. Deploying this backend ends the grading of
+  a direct exam in progress in a ChatGPT session. A positive portal case is
+  what a reviewer really gets: a starting state as the ordinary start leaves
+  it, each named goal offered at that moment, and a real-catalog test that
+  starts the ordinary way and makes the same tool calls. Listing texts and
+  review cases are proposals until he approves them; reviewer access, host
+  acceptance with the demo recording, the account facts and the retention
+  periods are open. See "ChatGPT Coach 1.2.3" in `AGENTS.md`.
 - **A tool description describes the tool (7 December 2026)**: what it does,
   when it is used, what it takes and returns; never how the coach behaves, no
   outside source of instructions, printable ASCII only. Rules for the coach

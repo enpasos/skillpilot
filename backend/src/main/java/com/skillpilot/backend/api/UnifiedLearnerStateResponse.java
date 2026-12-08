@@ -11,8 +11,8 @@ import java.util.Set;
  * @param autopilotChoiceGoalId only in a coach read, which activates nothing: the frontier goal that AutoPilot
  *        would start in this state, chosen by the same function and on the same frontier as the Cockpit read that
  *        activates it (4 December 2026); null when AutoPilot is off, a goal is in progress, a learning plan is
- *        followed, a completion route owns navigation or AutoPilot would choose nothing. Never serialized: the
- *        Cockpit, the legacy session API and the ChatGPT and Gemini lanes do not publish it.
+ *        followed, a completion route owns navigation or AutoPilot would choose nothing. Never serialized directly.
+ *        The Claude and ChatGPT context reads project the choice through their respective public contracts.
  */
 public record UnifiedLearnerStateResponse(
         String skillpilotId,

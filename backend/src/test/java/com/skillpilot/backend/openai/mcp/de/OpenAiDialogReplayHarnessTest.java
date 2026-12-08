@@ -19,8 +19,8 @@ class OpenAiDialogReplayHarnessTest {
     @Test
     void modelCatalogExcludesComponentOnlyRatingAndNeverGrantsModelUiActor() {
         var fixture = OpenAiDialogReplayDailyFixtures.create("D1");
-        assertThat(fixture.contract.toolSpecifications()).hasSize(14);
-        assertThat(fixture.modelTools()).hasSize(13);
+        assertThat(fixture.contract.toolSpecifications()).hasSize(16);
+        assertThat(fixture.modelTools()).hasSize(15);
         assertThat(fixture.modelTools().stream().map(tool -> tool.name()))
                 .doesNotContain(OpenAiDeV1McpContractAdapter.REVIEW_MEMORY_PRACTICE_CARD);
         assertThatThrownBy(() -> fixture.call(OpenAiDeV1McpContractAdapter.REVIEW_MEMORY_PRACTICE_CARD, Map.of()))
@@ -112,10 +112,10 @@ class OpenAiDialogReplayHarnessTest {
         assertThat(context.path("learningPlanToday").path("resumeAvailable").asBoolean()).isFalse();
         assertThat(blocked.call(OpenAiDeV1McpContractAdapter.RESUME_LEARNING_PLAN, writeArguments()).isError()).isTrue();
         assertThat(blocked.snapshot().get("resumeWrites")).isEqualTo(0L);
-        for (String caseId : new String[] {"P1", "N1"}) {
+        for (String caseId : new String[] {"R1", "R2"}) {
             var invalid = OpenAiDialogReplayDailyFixtures.create(caseId);
             assertThat(content(invalid.call(OpenAiDeV1McpContractAdapter.GET_CONTEXT,
-                    caseId.equals("P1") ? Map.of() : readArguments())).path("code").asText())
+                    caseId.equals("R1") ? Map.of() : readArguments())).path("code").asText())
                     .isEqualTo("SESSION_REQUIRED");
             assertThat(invalid.currentStateVersion()).isZero();
             assertThat(invalid.snapshot().get("confirmedWriteCount")).isEqualTo(0);

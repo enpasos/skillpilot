@@ -46,6 +46,7 @@ function validateAssertions(testCase, toolNames) {
 
 export function validateExecutionMappings(suite, repositoryRoot = root) {
   for (const testCase of suite.cases) {
+    if (testCase.kind === 'negative' && testCase.assertions.some(entry => entry.kind === 'no-tools') && !testCase.execution.automated.length) continue
     assert.ok(testCase.execution.automated.length > 0, `${testCase.id}: missing executable backend/component mapping`)
     for (const mapping of testCase.execution.automated) {
       const path = resolve(repositoryRoot, mapping.path)
@@ -91,7 +92,7 @@ export function validateSuite(suite, manifest, contract) {
   const ids = suite.cases.map(testCase => testCase.id)
   unique(ids, 'Case IDs')
   assert.deepEqual(suite.cases.filter(testCase => testCase.portal).map(testCase => testCase.id), requiredPortalIds, 'Exactly P1-P5 and N1-N3 must be complete and ordered')
-  for (const id of ['D1', 'D2', 'D3', 'D4', 'D5', 'D6']) assert.ok(ids.includes(id), `Missing daily-plan case ${id}`)
+  for (const id of ['R1', 'R2', 'R3', 'R4', 'R5', 'D1', 'D2', 'D3', 'D4', 'D5', 'D6']) assert.ok(ids.includes(id), `Missing internal case ${id}`)
   assertNoSecrets(suite)
   for (const testCase of suite.cases) {
     assert.equal(testCase.kind, testCase.id.startsWith('P') ? 'positive' : testCase.id.startsWith('N') ? 'negative' : 'internal')
@@ -108,7 +109,7 @@ export function validateSuite(suite, manifest, contract) {
     nonempty(testCase.portalSummary, `${testCase.id} expected output`)
     assert.ok(/[.!?]$/u.test(testCase.portalSummary), `${testCase.id}: expected output must end as a complete sentence`)
     assert.ok(!/(?:\.\.\.|…|\bTODO\b|\bTBD\b)/u.test(testCase.portalSummary), `${testCase.id}: truncated or placeholder expected output`)
-    const fields = portalCase(testCase, fixture)
+    const fields = portalCase(testCase, suite)
     assert.notEqual(fields.expected_output, fields.tools_triggered, `${testCase.id}: expected output repeats tool names`)
     for (const [field, budget] of Object.entries(suite.portalBudgets)) {
       assert.ok(Number.isSafeInteger(budget) && budget > 0)
@@ -121,6 +122,10 @@ export function validateSuite(suite, manifest, contract) {
     unique(testCase.tools.forbidden, `${testCase.id} forbidden tools`)
     assert.ok(testCase.tools.required.every(name => !testCase.tools.forbidden.includes(name) && !testCase.tools.forbidden.includes('*')), `${testCase.id}: contradictory tool rules`)
     validateAssertions(testCase, toolNames)
+    if (testCase.kind === 'negative') {
+      assert.deepEqual(testCase.tools, { required: [], forbidden: ['*'], order: [] }, `${testCase.id}: a portal negative must leave every tool idle`)
+      assert.ok(testCase.assertions.some(entry => entry.kind === 'no-tools'), `${testCase.id}: missing zero-call assertion`)
+    }
     assert.equal(testCase.execution.realHost.status, 'pending', 'Source cases cannot assert a host acceptance result')
     for (const mapping of testCase.execution.automated) {
       nonempty(mapping.path, 'Execution path')
@@ -136,11 +141,22 @@ export function validateSuite(suite, manifest, contract) {
   return suite
 }
 
-function portalCase(testCase, fixture) {
+function portalCase(testCase, suite) {
+  const fixture = suite.fixtures[testCase.fixture]
+  const names = testCase.tools.required
+  const toolList = names.join(', ')
+  const toolsTriggered = toolList.length > suite.portalBudgets.tools_triggered ? names.join('\n') : toolList
+  const prompts = []
+  const directions = [`${testCase.id}: ${fixture.description}`, ...fixture.steps, `Expected starting state: ${fixture.expectedStart}`]
+  for (const turn of testCase.turns) {
+    if (turn.kind === 'ui') directions.push(`After learner message ${prompts.length}: ${turn.text}`)
+    else prompts.push(turn.text)
+  }
+  if (prompts.length > 1) directions.push('Send each paragraph as a separate learner message in order, waiting for the coach between messages.')
   return {
-    description: `${testCase.id}: ${fixture.description}`,
-    user_prompt: `Fixture setup:\n${fixture.steps.map((step, index) => `${index + 1}. ${step}`).join('\n')}\nExpected starting state: ${fixture.expectedStart}\n\nOrdered turns:\n${testCase.turns.map((turn, index) => `${index + 1}. [${turn.kind}] ${turn.text}`).join('\n\n')}`,
-    tools_triggered: testCase.tools.required.length ? testCase.tools.required.join(', ') : 'No MCP tools; first-party handoff only.',
+    description: directions.join('\n'),
+    user_prompt: prompts.join('\n\n'),
+    tools_triggered: toolsTriggered || 'No SkillPilot tool calls.',
     expected_output: testCase.portalSummary,
     expected_output_url: null,
     file_attachment_urls: null,
@@ -159,8 +175,26 @@ function portalTool(tool) {
   }
 }
 
-export function generateSubmission({ manifest, mcp, contract, suite, metadata, bindings = {} }) {
+const annotationHints = ['readOnlyHint', 'destructiveHint', 'openWorldHint', 'idempotentHint']
+
+function validateJustifications(justifications, tools) {
+  assertNoSecrets(justifications)
+  assert.deepEqual(Object.keys(justifications).sort(), tools.map(tool => tool.name).sort(), 'Provide reasons for exactly the exported tools')
+  for (const tool of tools) {
+    const reasons = justifications[tool.name]
+    assert.deepEqual(Object.keys(reasons).sort(), [...annotationHints].sort(), `${tool.name}: provide a reason for each annotation`)
+    for (const hint of annotationHints) {
+      const { value, reason } = reasons[hint]
+      assert.equal(typeof value, 'boolean', `${tool.name}: invalid ${hint} value`)
+      assert.equal(value, tool.annotations[hint], `${tool.name}: justification disagrees with exported ${hint}`)
+      nonempty(reason, `${tool.name} ${hint} reason`)
+    }
+  }
+}
+
+export function generateSubmission({ manifest, mcp, contract, suite, justifications, metadata, bindings = {} }) {
   validateSuite(suite, manifest, contract)
+  validateJustifications(justifications, contract.tools)
   assertNoSecrets(metadata)
   const servers = Object.values(mcp.mcpServers)
   assert.equal(servers.length, 1, 'Expected one authoritative MCP endpoint')
@@ -193,8 +227,9 @@ export function generateSubmission({ manifest, mcp, contract, suite, metadata, b
     mcp_url: endpoint.href,
     mcp: { mcp_url: endpoint.href, resources },
     resources,
-    test_cases: suite.cases.filter(testCase => testCase.kind === 'positive').map(testCase => portalCase(testCase, suite.fixtures[testCase.fixture])),
-    negative_test_cases: suite.cases.filter(testCase => testCase.kind === 'negative').map(testCase => portalCase(testCase, suite.fixtures[testCase.fixture])),
+    prepared_annotation_justifications: justifications,
+    test_cases: suite.cases.filter(testCase => testCase.kind === 'positive').map(testCase => portalCase(testCase, suite)),
+    negative_test_cases: suite.cases.filter(testCase => testCase.kind === 'negative').map(testCase => portalCase(testCase, suite)),
   }
   const preparation = {
     schemaVersion: 1,
@@ -202,14 +237,15 @@ export function generateSubmission({ manifest, mcp, contract, suite, metadata, b
     pluginIdentity: manifest.name,
     candidateVersion: manifest.version,
     format: 'Portal-shaped non-secret review worksheet; no documented portal JSON import/API is assumed.',
-    sourceBindings: { ...bindings, suiteSha256: digest(suite), contractSha256: digest(contract), manifestSha256: digest(manifest), mcpSha256: digest(mcp), metadataSha256: digest(metadata) },
+    sourceBindings: { ...bindings, suiteSha256: digest(suite), contractSha256: digest(contract), manifestSha256: digest(manifest), mcpSha256: digest(mcp), metadataSha256: digest(metadata), justificationsSha256: digest(justifications) },
     generatedDraftSha256: digest(draft),
     starterPrompts: listing.defaultPrompt,
     portalCaseIds: requiredPortalIds,
     internalCaseIds: suite.cases.filter(testCase => !testCase.portal).map(testCase => testCase.id),
     resourceBindings: contract.resources,
+    annotationJustifications: justifications,
     manualStepsRequired: metadata.manualStepsRequired,
-    evidence: { sourceValidation: 'generated', backendAndComponentTests: 'run separately and retain their actual reports', liveModelReplay: 'not run by generator', chatgptWebAcceptance: 'pending', nativeMobileAcceptance: 'not claimed', submission: 'not performed', publication: 'not performed' },
+    evidence: { sourceValidation: 'generated', backendAndComponentTests: 'run separately and retain their actual reports', liveModelReplay: 'not run by generator', chatgptDesktopAcceptance: 'pending', chatgptWebAcceptance: 'pending', nativeMobileAcceptance: 'pending', submission: 'not performed', publication: 'not performed' },
   }
   return { draft, preparation, ...generateAcceptanceMaterials(suite, draft, preparation) }
 }
@@ -294,6 +330,7 @@ export function validateSubmissionSnapshotSources({ pluginRoot = plugin, snapsho
     ['.mcp.json', 'mcp.json'],
     ['assets/favicon-96x96.png', 'assets/favicon-96x96.png'],
     ['assets/web-app-manifest-512x512.png', 'assets/web-app-manifest-512x512.png'],
+    ['assets/LISTING-ICON.md', 'assets/LISTING-ICON.md'],
     [`release-notes/${manifest.version}.md`, 'release-notes.md'],
   ]) boundFile(resolve(pluginRoot, source), expected)
   const bundle = JSON.parse(boundFile(resolve(snapshotRoot, 'skills-bundle.json'), 'skills-bundle.json'))
@@ -369,7 +406,8 @@ export function buildSubmissionZip({ repositoryRoot = root, pluginRoot = plugin,
       pending: [
         ...(!submissionManifest.extensions['com.openai'].review.demo_recording_url ? ['current-candidate-demo'] : []),
         'deployed-candidate-verification', 'real-host-acceptance', 'portal-mcp-connection-and-scans',
-        'secure-reviewer-access', 'legal-attestations-and-explicit-submission-authorization',
+        'secure-reviewer-access', 'verified-business-and-global-project', 'supported-countries',
+        'log-and-backup-retention-periods', 'legal-attestations-and-explicit-submission-authorization',
       ],
       caveat: 'Local package validation does not establish portal validation, deployment, host acceptance, submission or publication.',
     },
@@ -385,6 +423,12 @@ function validateSubmissionMcp(mcp) {
   assert.equal(new URL(server.url).search, '', 'MCP endpoint must not contain query parameters')
   assert.ok(server.type === undefined || ['http', 'streamable-http'].includes(server.type), 'Submission requires remote HTTP transport')
   assert.ok(!server.headers || (typeof server.headers === 'object' && !Array.isArray(server.headers) && Object.keys(server.headers).length === 0), 'Public submission rejects nonempty server headers')
+  const auth = server.extensions?.['com.openai']?.auth
+  assert.equal(auth?.type, 'oauth', 'SkillPilot requires OAuth')
+  assert.deepEqual(auth.client, { mode: 'cimd' }, 'SkillPilot requires CIMD without a packaged client identity')
+  for (const field of ['authorizationUrl', 'tokenUrl']) {
+    assert.equal(auth[field], OPENAI_PLUGIN[field], `OAuth ${field} must match the SkillPilot issuer`)
+  }
   for (const key of ['command', 'args', 'env', 'test_cases']) assert.equal(server[key], undefined, `Unsupported or conflicting submission MCP field: ${key}`)
 }
 
@@ -428,7 +472,7 @@ function generateAcceptanceMaterials(suite, draft, preparation) {
     [
       '1. Lokale Tests/CI und `node scripts/openai_plugin_release.mjs verify` prüfen. Nur der reproduzierbare Snapshot bindet auch Skill- und UI-Bytes; nach Änderungen neu vorbereiten und betroffene Abnahmen wiederholen. Nach separater Rollout-Freigabe den tatsächlich laufenden Kandidaten und seine Sicherheitseinstellungen prüfen; ein lokaler Draft ersetzt keinen Rollout.',
       '2. Die Entwicklungsverbindung in ChatGPT aktualisieren und die aktuellen Skill-Anweisungen installieren/importieren. Genau das vollständige Paket prüfen, nicht nur einzelne MCP-Werkzeuge.',
-      '3. Für jeden Fall die unten genannten Ausgangsdaten über den normalen First-Party-Ablauf einrichten. Keine Produktionsdatenbank ändern und keine abweichenden Voraussetzungen als bestanden werten.',
+      '3. Für Fälle mit Lernstand den vorbereiteten Testzugang und die angegebenen Beispieldaten verwenden. Die prüfende Person startet die Lernsitzung selbst auf skillpilot.com. Der Zugangsweg ist offen und muss ohne weitere Einrichtung erprobt werden.',
       '4. Zuerst P1, P2, D1, D3, D5 und D6 als kurzen Einstieg prüfen; anschließend alle Fälle vollständig durchführen. Jeder Fall behält seinen eigenen Ausgangszustand und seine vollständige Turn-Reihenfolge.',
       '5. Nur bereinigte Aufzeichnungen behalten. Keine OAuth-Werte, permanenten Lernenden-IDs, echten Sessionwerte, versteckten Lösungen oder signierten URLs in öffentliche Dateien, Git oder CI-Artefakte kopieren.',
     ].join('\n'),
@@ -441,7 +485,7 @@ function generateAcceptanceMaterials(suite, draft, preparation) {
       const fixture = suite.fixtures[testCase.fixture]
       return [
         `## ${testCase.id}: ${testCase.title}`,
-        `**Nicht ausgeführt** · ${testCase.portal ? 'Portaltest' : 'Zusätzlicher Plan-/Statustest'} · Ausgangszustand: \`${testCase.fixture}\``,
+        `**Nicht ausgeführt** · ${testCase.portal ? 'Portaltest' : 'Interner Test'} · Ausgangszustand: \`${testCase.fixture}\``,
         '### Ausgangsdaten',
         fixture.description,
         fixture.steps.map((step, index) => `${index + 1}. ${step}`).join('\n'),
@@ -455,9 +499,13 @@ function generateAcceptanceMaterials(suite, draft, preparation) {
         '### Prüfkriterien',
         ...testCase.assertions.map(assertion => `- [ ] \`${assertion.id}\` — ${assertionText(assertion)}`),
         '### Zugeordnete automatisierte Tests',
-        testCase.execution.automated.map(mapping => `- \`${mapping.path}\` → \`${mapping.selector}\` (${mapping.layer})`).join('\n'),
+        testCase.execution.automated.map(mapping => `- \`${mapping.path}\` → \`${mapping.selector}\` (${mapping.layer})`).join('\n') || 'Die Werkzeugauswahl und die sichtbare Antwort werden im Host geprüft.',
       ]
     }),
+    '## Begründungen der Werkzeugannotationen',
+    'Die folgenden Angaben sind für Rückfragen im Portal vorbereitet.',
+    ...Object.entries(preparation.annotationJustifications).map(([name, hints]) =>
+      `### \`${name}\`\n\n` + annotationHints.map(hint => `- \`${hint}=${hints[hint].value}\` — ${hints[hint].reason}`).join('\n')),
     '## Demo und Einreichung vorbereiten',
     'Für eine aktuelle Demo aus den bestandenen Fällen den Einstieg, Bild/Unterricht, Tagesplan/Fachwechsel und Karteikarten zeigen. Die vollständigen Prüf- und Fehlerfälle behalten eigene Nachweise; eine Demo ersetzt die Testsuite nicht. Die echte Aufnahme auf private Werte prüfen und unter einem neuen content-addressierten Namen bereitstellen, ohne ältere Aufnahmen zu überschreiben.',
     preparation.manualStepsRequired.map(step => `- [ ] ${step}`).join('\n'),
@@ -487,7 +535,10 @@ export function auditExport(expected, actual) {
       issues.push({ path, kind: typeof left === 'string' && typeof right === 'string' && left.startsWith(right) ? 'truncated-prefix' : 'value-mismatch' })
     }
   }
-  compare(expected, actual, '$')
+  // Reasons are local worksheet material until the saved portal exposes a documented field.
+  const comparable = { ...expected }
+  delete comparable.prepared_annotation_justifications
+  compare(comparable, actual, '$')
   for (const bucket of ['test_cases', 'negative_test_cases']) {
     for (const [index, testCase] of (Array.isArray(actual[bucket]) ? actual[bucket] : []).entries()) {
       if (typeof testCase.expected_output !== 'string' || !testCase.expected_output.trim()) issues.push({ path: `$.${bucket}[${index}].expected_output`, kind: 'missing-visible-outcome' })
@@ -516,7 +567,7 @@ export function validateTrace(suite, trace, expectedCandidate) {
     assert.match(expectedCandidate?.[field] ?? '', /^[0-9a-f]{64}$/u, `Current ${field} is required`)
     assert.equal(trace[field], expectedCandidate[field], `Trace uses a stale or missing ${field}`)
   }
-  assert.ok(['backend-fixture', 'model-replay', 'chatgpt-web', 'chatgpt-ios', 'chatgpt-android'].includes(trace.layer))
+  assert.ok(['backend-fixture', 'model-replay', 'chatgpt-desktop', 'chatgpt-web', 'chatgpt-ios', 'chatgpt-android'].includes(trace.layer))
   nonempty(trace.runId, 'Trace run ID')
   assert.ok(Array.isArray(trace.cases), 'Missing trace cases')
   unique(trace.cases.map(entry => entry.id), 'Trace cases')
@@ -613,7 +664,8 @@ export function main(argv = process.argv.slice(2)) {
   validateSubmissionSnapshotSources({ pluginRoot: plugin, snapshotRoot: dirname(snapshotManifestPath), snapshot, manifest })
   const mcpPath = resolve(plugin, '.mcp.json')
   const metadataPath = resolve(submission, 'portal-metadata.json')
-  const result = generateSubmission({ manifest, mcp: readJson(mcpPath), contract: readJson(contractPath), suite, metadata: readJson(metadataPath), bindings: { contractPath: sourcePath(contractPath), suitePath: sourcePath(suitePath), manifestPath: sourcePath(manifestPath), metadataPath: sourcePath(metadataPath), snapshotManifestPath: sourcePath(snapshotManifestPath), snapshotManifestSha256: digest(readFileSync(snapshotManifestPath, 'utf8')) } })
+  const reasonsPath = resolve(submission, 'annotation-justifications.json')
+  const result = generateSubmission({ manifest, justifications: readJson(reasonsPath), mcp: readJson(mcpPath), contract: readJson(contractPath), suite, metadata: readJson(metadataPath), bindings: { justificationsPath: sourcePath(reasonsPath), contractPath: sourcePath(contractPath), suitePath: sourcePath(suitePath), manifestPath: sourcePath(manifestPath), metadataPath: sourcePath(metadataPath), snapshotManifestPath: sourcePath(snapshotManifestPath), snapshotManifestSha256: digest(readFileSync(snapshotManifestPath, 'utf8')) } })
   validateExecutionMappings(suite)
   if (command === 'validate-trace') {
     assert.ok(options.trace, '--trace is required')

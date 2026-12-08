@@ -47,10 +47,12 @@ active-goal write of a frontier opening that the default focus covers keeps
 that focus when no focus row is stored, as the Cockpit does; a direct entry
 into a child the frontier does not offer still makes the child the focus
 (22 November decision). Writes that already start a goal with AutoPilot keep
-their paths. Built for Claude; in the ChatGPT lane this choice waits for
-plugin 1.2.3 (second part of package P5), while the other rules of issue #230
+their paths. Built for Claude; in the ChatGPT lane the choice was built on
+8 December 2026 with plugin 1.2.3 (second part of package P5) and is in force
+from the deployment of that backend, while the other rules of issue #230
 were built there on 7 December 2026 (PR #413) and are in force from its
-deployment (see the decision of 1 December below);
+deployment (see the decision of 1 December below and "ChatGPT Coach 1.2.3"
+there);
 Gemini is unchanged. See the
 [coach boundary](docs/concept/runtime-workflows/provider-neutral-coach-boundary.en.md).
 
@@ -838,8 +840,9 @@ is active) is a separate package.
 **The ChatGPT lane follows (built on 7 December 2026, PR #413, package P5,
 first part).** The rules above and the rule of 5 December below were built for
 the ChatGPT lane on 7 December 2026 (PR #413) and are in force there from its
-deployment; only the AutoPilot choice in the read (4 December 2026) waits for
-plugin 1.2.3. One builder (`ai/CoachGoalOffers`) derives the offer
+deployment; the AutoPilot choice in the read (4 December 2026) followed on
+8 December 2026 with plugin 1.2.3 (next paragraph). One builder
+(`ai/CoachGoalOffers`) derives the offer
 for both lanes. The ChatGPT context publishes it as `frontier` and goal
 `options`; with a followed plan and AutoPilot off the plan choices are the
 `options`, the plan's next goal first, and `frontier` is empty.
@@ -866,9 +869,100 @@ subject is current and gets no switch; a focus across subjects keeps every
 switch. A card step comes before the shortcut of a plain "weiter". Two
 differences stay: re-confirming the goal already shown as active is an
 idempotent success that changes no learner state in the ChatGPT lane (a
-conflict in Claude), and the server instructions and tool descriptions keep the wording
-that the 1.2.2 submission snapshot binds until plugin 1.2.3; the tool results
-and their guidance carry the rules.
+conflict in Claude), and until the backend of plugin 1.2.3 is deployed the
+server instructions and tool descriptions keep the wording that the 1.2.2
+submission snapshot binds; the tool results and their guidance carry the
+rules.
+
+**ChatGPT Coach 1.2.3 (8 December 2026; prepared by Codex under Claude's
+direction, decided by Claude under the Product Owner's standing approval and
+reported to him; a candidate that is not deployed, not published and not
+submitted).** The explicit `get_skillpilot_context` read asks the shared
+function for the AutoPilot choice under the conditions of the Claude lane
+(Personal Curriculum complete, AutoPilot on, no goal in progress, no followed
+plan, a learner without any plan included, no completion route). The strict
+output schemas of the installed plugin 1.2.2 take no new field, so the
+localized `instruction` of the context names the chosen goal ID; the offer,
+its order and the accepted IDs are unchanged, and navigation reads and the
+contexts that writes return ask for no choice. On a learning start or an
+agreed continuation the coach confirms a pending completion contract and
+reloads, follows the newest card step and then starts the chosen goal with
+`set_skillpilot_active_goal`, without a list or a second confirmation; a
+declined card check leads to that goal, and a learner who names another
+offered goal gets that one. A card check that ends at an open goal choice
+sends the coach to a fresh context when AutoPilot is on. An ordinary start
+with AutoPilot on has activated the choice before the first message, because
+the launch reads the state with its side effects
+(`OpenAiDeCoachConnectionService.prepareLaunchState`); the read names a
+choice only where a session later has no goal in progress, for example after
+a passed goal whose successor due unit cards defer
+(`anOrdinarySessionCanReadAnAutopilotChoiceAtAUnitCardBoundary`).
+
+The sixteen tool descriptions describe the tool, as in the Claude lane:
+printable ASCII, with purpose, inputs, outputs, limits and effects
+(`OpenAiDeCoachMcpContractTest` holds each to it). The rules they carried
+stand in the server instructions, the skill and the tool results; a context
+with a goal image carries its rendering rule. The annotations follow each
+tool's effect, because OpenAI's guideline 6.3 allows `destructiveHint: false`
+only for additive writes: seven reads, one acknowledgement of the session
+contract, and eight writes that replace or reset stored state with
+`destructiveHint: true` (scope, active goal, mastery, recall results, card
+rating, completion route, plan resume, subject switch). The Claude lane keeps
+`destructiveHint: false` (§11). The lanes differ on purpose, because the
+hosts do: Claude's host refused a destructive call, while Codex (source of
+release 0.174.0, read on 8 December 2026) runs a plugin's MCP server in the
+mode that follows the annotations. It asks the learner before a destructive
+write ("Allow" for one call, "Allow for this session", "Cancel"; no lasting
+choice for a plugin's server), asks nothing when the destructive and the
+open-world hint are both false, and sends the flashcard component's own
+rating call past that question. What the desktop app, the web and a mobile
+client really show belongs to the host acceptance, and the Product Owner can
+turn the classification back. A write the host did not run saved nothing: the
+coach says so, does not repeat it on its own and offers to save again when
+the learner wants to (skill, policy and server instructions). A successful
+read restarts the 365-day inactivity period; that is the service's
+bookkeeping of use and stands in no tool description, and the privacy page is
+to say it (wording proposed; the Product Owner approves legal text).
+
+The package names the issuer's authorization and token URLs in `.mcp.json`
+(OpenAI asks for them besides discovery), carries the Feather and Lucide
+notices for its icon (`assets/LISTING-ICON.md`, an install file), names the
+publisher "enpasos" and has listing and picker texts in a learner's words;
+these texts and the review cases are proposals until the Product Owner
+approves them. The review suite has five positive and three negative portal
+cases and eleven internal ones. The three negatives call no SkillPilot tool
+(an unrelated question, permanent credentials offered in chat, a change of
+the Personal Curriculum asked for in chat) and the earlier ones continue as
+R1 to R4; setup stands in a case's description and its prompt holds only the
+learner's messages. A positive portal case is what a reviewer really gets
+(correction of the same day, after the study of reviewer access showed two
+cases that no reviewer could have reproduced): its starting state is prepared
+with first-party means and is described as the ordinary "Start learning"
+leaves it, every goal the learner names is offered at that moment, and a
+real-catalog test named in the case starts through the ordinary launch and
+makes the same tool calls, the pending session receipt included. P1 is the
+ordinary AutoPilot start in English on the Linear Algebra course: the start
+has activated the course opening, and after the learner's separate closing
+reply and one save the coach begins the successor that the result returns,
+without a list. The read choice is the internal case R5. P3 starts with the
+focus on the momentum unit of E.2 and AutoPilot off (the unit's opening, the
+momentum goal, two saves, one released card); under the subject focus the
+same goal needs four saves, which a test keeps.
+`submission/annotation-justifications.json` holds one reason per tool and
+hint. The published marketplace mirror is unchanged, so the validator that an
+export ships lives in `scripts/lib/openai_marketplace_validator.mjs`. The
+contract fingerprint changes from `7815630c…` to `db88d55d…`: ordinary
+learning sessions continue, while a direct exam in progress in a ChatGPT
+session can no longer be graded in its old chat and no new chat can take it
+over (the old chat says how to end the attempt in the Cockpit or to wait for
+the session to expire); the Product Owner chooses the time of that deployment
+knowing this, and the installed plugin 1.2.2 gets the host's questions before
+a write from then on. Open, and shown as open in the dossier: reviewer access
+(OpenAI asks for a demo account with sample data that works at once;
+SkillPilot has no password accounts, and the Product Owner has not chosen the
+route), host acceptance on the deployed candidate with the demo recording,
+the facts of the OpenAI account (verified business, a project without EU data
+residency, countries), and the retention periods of logs and backups.
 
 **The context of a saved result hides the other goals (5 December 2026).** The
 context that `set_skillpilot_mastery` returns leaves `frontier` empty beside
@@ -5075,7 +5169,7 @@ Interpretation:
   route that owns navigation still wins. The context is the learner's explicit
   unit focus when the active goal lies inside it, otherwise the innermost
   learner-facing unit on the active goal's unit path that has cards. Due cards
-  of earlier units outside that context are an open point of issue #85.
+  of earlier units outside that context are an open point of issue #192.
 * Card state is stored as one row per learner, deck goal node and card in
   `learner_card_state`; a practice rating or a recall result changes only the
   rows of the cards concerned. `learner_client_state` is the untouched fallback
@@ -6352,7 +6446,9 @@ LLM/learning-coach prompts should reinforce that:
   until the learner asked for the save in the chat. No coach tool deletes
   learner data; mark a tool destructive only if it does. A standing request to
   save in the prepared start message was tested in the real host and did not
-  help. Details:
+  help. The ChatGPT lane differs since plugin 1.2.3, because its host asks
+  the learner where Claude's refused (see "ChatGPT Coach 1.2.3" in the
+  product decision of 1 December 2026 near the top). Details:
   `docs/deploy/claude-connector-v1-concept.md`, section 8.3.
 
 ---
@@ -6626,7 +6722,7 @@ provider policy and product review explicitly permit it.
 - **Deployment:** `npm --prefix app run deploy:assets` (part of `prepare:runtime-assets` and therefore of `npm --prefix app run build`) copies the registered canonical decks to `app/public/data/` and `backend/src/main/resources/static/data/`. A new canonical deck must be registered in `scripts/deploy_curriculum_decks.ts`; that script covers only the canonical Gymnasium deck directory.
 - **Development:** Edit the source deck and rerun the deployment step; never edit the deployed copies.
 - **Source format 2 (23 November 2026):** A canonical Gymnasium source deck carries `schemaVersion: 2`, and every card names its understanding goals in `originGoalIds`. The contract is `contracts/memory-deck/v2/`; `python3 scripts/validate_schemas.py` validates every deck against it. `npm --prefix app run sync:memory-deck-origins` writes the field from the kept records of the active card-review ledgers, and `check:memory-deck-origins` verifies it. The memory-card review check fails when a card's field differs from its kept record. Never write an understanding goal into a deck by hand that the ledger does not hold.
-- **Card tags `goal:<id>`:** They remain on the Physics and Chemistry cards as a checked mirror of `originGoalIds`, because removing them changes the card fingerprints of the review ledgers. The field is authoritative; a tag that does not mirror it fails the review check. Removing the tags is an open point of issue #85.
+- **Card tags `goal:<id>`:** They remain on the Physics and Chemistry cards as a checked mirror of `originGoalIds`, because removing them changes the card fingerprints of the review ledgers. The field is authoritative; a tag that does not mirror it fails the review check. Removing the tags is an open point of issue #192.
 - **Packages:** The closed package deck schema (`contracts/curriculum-package/v1/card-deck.schema.json`) has no such field. The release-model compiler drops `schemaVersion` and `originGoalIds` on purpose, so published package contents stay byte-identical; a package carries the reviewed relation in `lanes.memoryCards.activeCardDecisions`. The ordinary subject export keeps the field.
 
 ---

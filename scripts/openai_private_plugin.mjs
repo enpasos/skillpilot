@@ -69,7 +69,12 @@ export function buildPrivatePluginZip({ repositoryRoot = root, appId } = {}) {
   const server = {
     type: transport,
     url: OPENAI_PLUGIN.publicEndpoint,
-    extensions: { "com.openai": { auth: { type: "oauth", client: { mode: "cimd" } } } },
+    extensions: { "com.openai": { auth: {
+      type: "oauth",
+      authorizationUrl: OPENAI_PLUGIN.authorizationUrl,
+      tokenUrl: OPENAI_PLUGIN.tokenUrl,
+      client: { mode: "cimd" },
+    } } },
   };
   assert.ok(isDeepStrictEqual(mcp, { mcpServers: { [name]: server } }),
     "Expected only the protected SkillPilot MCP endpoint and OAuth/CIMD metadata");

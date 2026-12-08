@@ -131,7 +131,9 @@ const createMockReviewApi = (options: MockReviewApiOptions = {}) => {
     // Spring's void curriculum endpoint returns HTTP 200 with an empty body in
     // production. The fixture client must accept that successful response
     // without weakening JSON validation for endpoints that return content.
-    if (method === "PUT" && suffix === "/curriculum") return new Response(null, { status: 200 });
+    if (method === "PUT" && ["/curriculum", "/preferences"].includes(suffix)) {
+      return new Response(null, { status: 200 });
+    }
     if (method === "GET" && suffix === "/personalization-plan") {
       return jsonResponse(personalizationPlan(personalizationSteps.get(id) ?? 0));
     }
@@ -191,57 +193,48 @@ const createMockReviewApi = (options: MockReviewApiOptions = {}) => {
   return { fetchImpl, requests, createdIds, deletedIds };
 };
 
-test("prepares five disposable video learners only through normal public learner routes", async () => {
+test("prepares the six review learners through first-party setup before their ordinary starts", async () => {
   const mock = createMockReviewApi();
   const fixtures = await prepareSkillPilotReviewFixtures({
     baseUrl: "https://skillpilot.example",
     fetchImpl: mock.fetchImpl,
   });
 
-  assert.equal(fixtures.learnerCount, 5);
-  assert.deepEqual(mock.createdIds, [
-    "sps_review_00000001",
-    "sps_review_00000002",
-    "sps_review_00000003",
-    "sps_review_00000004",
-    "sps_review_00000005",
-  ]);
-  assert.equal(
-    fixtures.environment[SKILLPILOT_REVIEW_ENVIRONMENT.p2SkillpilotId],
-    mock.createdIds[0],
-  );
+  assert.equal(fixtures.learnerCount, 6);
+  assert.equal(new Set(mock.createdIds).size, 6);
+  const review = SKILLPILOT_REVIEW_ENVIRONMENT;
   assert.deepEqual(
-    [
-      fixtures.environment[SKILLPILOT_REVIEW_ENVIRONMENT.p2SkillpilotId],
-      fixtures.environment[SKILLPILOT_REVIEW_ENVIRONMENT.p3SkillpilotId],
-      fixtures.environment[SKILLPILOT_REVIEW_ENVIRONMENT.p4SkillpilotId],
-      fixtures.environment[SKILLPILOT_REVIEW_ENVIRONMENT.p5SkillpilotId],
-      fixtures.environment[SKILLPILOT_REVIEW_ENVIRONMENT.d1SkillpilotId],
-    ],
+    [review.p1SkillpilotId, review.p2SkillpilotId, review.p3SkillpilotId, review.p4SkillpilotId,
+      review.p5SkillpilotId, review.d1SkillpilotId].map((key) => fixtures.environment[key]),
     mock.createdIds,
-  );
-  assert.equal(
-    mock.requests.filter((request) => request.method === "POST" && request.pathname === "/api/ui/learners").length,
-    5,
   );
   assert.equal(
     mock.requests.filter((request) => request.method === "POST" && request.pathname.endsWith("/openai/v1/launch")).length,
     0,
-    "fixture preparation must never mint a learning session outside the recorded WebGUI flow",
+    "only the reviewer starts a ChatGPT session",
   );
+  const requestsFor = (key: string) => mock.requests.filter((request) =>
+    request.pathname.startsWith(`/api/ui/learners/${fixtures.environment[key]}/`));
+  assert.deepEqual(requestsFor(review.p1SkillpilotId).map((request) => [request.pathname.split("/").at(-1), request.body]), [
+    ["curriculum", { curriculumId: "3bdc6a37-9468-50ab-aee4-0a6180db477b" }],
+    ["preferences", { autoPilot: true, followLearningPlans: false }],
+  ]);
   const activeGoalRequests = mock.requests.filter((request) => (
     request.method === "POST" && request.pathname.endsWith("/active-goal")
   ));
-  assert.deepEqual(activeGoalRequests[0]?.body, { goalId: ORIENTATION_GOAL_ID });
-  assert.ok(activeGoalRequests.every((request) => !request.pathname.includes(mock.createdIds[1]!)),
-    "The Physics review learner chooses orientation and the understanding goal in chat");
-  const cardLearnerOptions = mock.requests.filter((request) =>
-    request.pathname.includes(mock.createdIds[1]!) && request.pathname.endsWith("/personalization-options"))
+  assert.deepEqual(activeGoalRequests.map((request) => request.body),
+    [{ goalId: ORIENTATION_GOAL_ID }, { goalId: "53de0639-c08b-53dc-8f70-9b519b7ecbbd" }]);
+  const physics = requestsFor(review.p3SkillpilotId);
+  const focus = requestsFor(review.p5SkillpilotId);
+  assert.deepEqual(physics[1]?.body, { autoPilot: false, followLearningPlans: false, showGoalVisualizationsInChat: false });
+  assert.deepEqual(focus[1]?.body, { autoPilot: false, followLearningPlans: false });
+  const cardLearnerOptions = physics.filter((request) => request.pathname.endsWith("/personalization-options"))
     .map((request) => (request.body as { optionId: string }).optionId);
   assert.ok(cardLearnerOptions.includes("physics-lk"));
   assert.ok(!cardLearnerOptions.includes("subject-mathematics"));
-  assert.deepEqual(mock.requests.find((request) =>
-    request.pathname.includes(mock.createdIds[3]!) && request.pathname.endsWith("/scope"))?.body,
+  assert.deepEqual(physics.at(-1)?.body,
+    { goalIds: ["composition:de-he-gym-sekii-physics-lk:structure:physics-e2-momentum"] });
+  assert.deepEqual(focus.at(-1)?.body,
     { goalIds: ["composition:de-he-gym-sekii-math-lk:structure:he-upper-0-e-1"] });
   assert.ok(
     activeGoalRequests.every((request) => (
@@ -322,11 +315,11 @@ test("weekend preparation uses overdue Friday goals without changing the current
   await fixtures.cleanup();
 });
 
-test("daily-plan activation failure cleans all five disposable learners", async () => {
+test("daily-plan activation failure cleans all six disposable learners", async () => {
   const mock = createMockReviewApi({ failRequest: (request) => request.pathname.endsWith("/learning-plans/activate") });
   await assert.rejects(prepareSkillPilotReviewFixtures({ fetchImpl: mock.fetchImpl }),
     /Activate disposable review subject plans failed/u);
-  assert.equal(mock.createdIds.length, 5);
+  assert.equal(mock.createdIds.length, 6);
   assert.deepEqual(mock.deletedIds, [...mock.createdIds].reverse());
 });
 
@@ -396,7 +389,7 @@ test("retries failed deletes and retains only pending learner IDs for a later cl
     fixtures.cleanup(),
     /Failed to delete 1 disposable review learner\(s\); 1 cleanup operation\(s\) remain pending/u,
   );
-  assert.equal(mock.deletedIds.length, 4);
+  assert.equal(mock.deletedIds.length, 5);
   assert.ok(!mock.deletedIds.includes(pendingId));
   assert.equal(
     mock.requests.filter((request) => (
@@ -409,7 +402,7 @@ test("retries failed deletes and retains only pending learner IDs for a later cl
 
   rejectPendingDelete = false;
   await fixtures.cleanup();
-  assert.equal(mock.deletedIds.length, 5);
+  assert.equal(mock.deletedIds.length, 6);
   assert.equal(mock.deletedIds.filter((id) => id === pendingId).length, 1);
   const deleteRequestsAfterRecovery = mock.requests.filter((request) => request.method === "DELETE").length;
 
@@ -449,7 +442,7 @@ test("recovers a private cleanup ledger before creating a new review generation"
     const activeLedger = JSON.parse(await readFile(ledgerPath, "utf8")) as {
       skillpilotIds: string[];
     };
-    assert.equal(activeLedger.skillpilotIds.length, 5);
+    assert.equal(activeLedger.skillpilotIds.length, 6);
     assert.ok(!activeLedger.skillpilotIds.includes(previousId));
 
     await fixtures.cleanup();

@@ -29,13 +29,30 @@ PS_PLACEMENTS = authoring.ROOT / "curricula/DE/Gymnasium/quality/learning-units/
 # Package PS changes the two Hessian cross-stage views of each duration and the lower-stage G9 view.
 PS_VIEWS = {f"curricula/DE/Gymnasium/composition-views/physik/de-he-{name}.view.json" for name in ("gk", "lk", "gk-g9", "lk-g9", "seki-g9")}
 HE_SEKI_G9 = "curricula/DE/Gymnasium/composition-views/physik/de-he-seki-g9.view.json"
-# Package "Diodenaufgaben" (6 December 2026, corrected the same day) moves the two semiconductor tasks into "Dioden" and
-# gives each of the two preparations they examine one place, its learning place in the semiconductor section, in the
-# eight Hessian views with the upper stage. Four of them PS changed; the other four PE changed last.
+# Package KK, case 4 (7 December 2026): the star goal 6f896466 requires qualitative fusion and the solar system instead
+# of the Leistungskurs HR diagram. Both generators rewrite 15 views: places and orders only, every raw atom stays.
+KK_PLACEMENTS = authoring.ROOT / "curricula/DE/Gymnasium/quality/learning-units/physics-course-boundary-core-2026-12-06/reference-place-successor.actual.json"
+KK_VIEWS = {f"curricula/DE/Gymnasium/composition-views/physik/{name}.view.json" for name in (
+    "de-bw-sekii-lk", "de-de-gym-sekii-physics-gk", "de-de-gym-sekii-physics-lk", "de-he-gk-g8", "de-he-gk-g9",
+    "de-he-gk", "de-he-sekii-gk", "de-he-sekii-lk", "de-nw-sekii-gk", "de-st-gk", "de-st-lk", "de-st-sekii-gk",
+    "de-st-sekii-lk", "de-th-sekii-gk", "de-th-sekii-lk")}
+# Package "Diodenaufgaben" (6 December 2026, corrected the same day, re-chained on case 6 on 8 December 2026) moves the
+# two semiconductor tasks into "Dioden" and gives each of the two preparations they examine one place, its learning
+# place in the semiconductor section, in the eight Hessian views with the upper stage. Case 6 changed four of them last,
+# KK the Leistungskurs view of the upper stage, PS two and PE one of the other three.
 DIODE_TASK_PLACEMENTS = QUALITY_LEARNING_UNITS / "physics-he-diode-tasks-2026-12-06/reference-place-successor.actual.json"
 DIODE_TASK_VIEWS = {f"curricula/DE/Gymnasium/composition-views/physik/de-he-{name}.view.json"
                     for name in ("gk", "lk", "gk-g8", "lk-g8", "gk-g9", "lk-g9", "sekii-gk", "sekii-lk")}
 Q3_PLACEMENTS = authoring.ROOT / "curricula/DE/Gymnasium/quality/learning-units/physics-he-q3-child-structures-2026-12-04/reference-place-successor.actual.json"
+# Course-boundary case 6 (7 December 2026): the AC circuit goal ef0f2391 drops its three Leistungskurs prerequisites.
+# Both generators rewrite 63 views: places and orders only, every raw atom stays. These 27 views keep their bytes.
+K6_PLACEMENTS = authoring.ROOT / "curricula/DE/Gymnasium/quality/learning-units/physics-course-boundary-case-6-2026-12-07/reference-place-successor.actual.json"
+K6_UNCHANGED = {f"curricula/DE/Gymnasium/composition-views/physik/{name}.view.json" for name in (
+    "de-bw-gk", "de-bw-lk", "de-bw-seki", "de-bw-sekii-gk", "de-bw-sekii-lk", "de-by-gk", "de-by-seki",
+    "de-by-sekii-gk", "de-de-gym-physics-lk", "de-de-gym-seki-physics", "de-de-gym-sekii-physics-lk", "de-he-lk",
+    "de-he-lk-g8", "de-he-lk-g9", "de-he-seki-g8", "de-he-seki-g9", "de-he-sekii-lk", "de-hh-lk", "de-hh-sekii-lk",
+    "de-ni-lk", "de-ni-sekii-lk", "de-nw-lk", "de-nw-sekii-lk", "de-sl-lk", "de-sl-sekii-lk", "de-th-lk",
+    "de-th-sekii-lk",)}
 Q2_PLACEMENTS = authoring.ROOT / "curricula/DE/Gymnasium/quality/learning-units/physics-he-q2-child-structures-2026-12-04/reference-place-successor.actual.json"
 V1_VECTOR_GOALS = {
     "06194412-59dc-5768-96e0-71ca206b473c",
@@ -121,18 +138,47 @@ def replay_hessen_relocation(receipt_path, predecessor_path, current_bytes, expe
 
 @functools.cache
 def diode_task_prior_view_bytes():
-    # The four views PS did not change carry the bytes PE bound; their prior bytes pass through PS to PE.
-    pe = {row["path"]: row["currentSha256"] for row in json.loads(PE_PLACEMENTS.read_text())["views"]}
-    return replay_hessen_relocation(DIODE_TASK_PLACEMENTS, PS_PLACEMENTS, {}, DIODE_TASK_VIEWS,
-                                    {path: pe[path] for path in sorted(DIODE_TASK_VIEWS - PS_VIEWS)})
+    # A view case 6 did not change is pinned by the latest older record that did: KK for the upper-stage Leistungskurs
+    # view, PS or PE for the three cross-stage Leistungskurs views.
+    pins = {}
+    for record in (PE_PLACEMENTS, PS_PLACEMENTS, KK_PLACEMENTS):
+        pins.update({row["path"]: row["currentSha256"] for row in json.loads(record.read_text())["views"]})
+    k6 = {row["path"] for row in json.loads(K6_PLACEMENTS.read_text())["views"]}
+    return replay_hessen_relocation(DIODE_TASK_PLACEMENTS, K6_PLACEMENTS, {}, DIODE_TASK_VIEWS,
+                                    {path: pins[path] for path in sorted(DIODE_TASK_VIEWS - k6)})
+
+
+@functools.cache
+def k6_prior_view_bytes():
+    # A view KK did not change is pinned by the latest older record that did: PS or PE for the Hessian views, H2 or
+    # H1, and else the Hessian pilot P1, which bound the bytes of all 90 views.
+    expected = {str(path.relative_to(authoring.ROOT)) for path in authoring.DIRECTORY.glob("*.view.json")} - K6_UNCHANGED
+    assert len(expected) == 63
+    pins = {row["path"]: row["currentSourceSha256"] for row in json.loads(HE_P1_PLACEMENTS.read_text())["views"]}
+    for record in (H1_PLACEMENTS, H2_PLACEMENTS, Q1_PLACEMENTS, Q2_PLACEMENTS, Q3_PLACEMENTS, Q4_PLACEMENTS, PE_PLACEMENTS,
+                   PS_PLACEMENTS):
+        pins.update({row["path"]: row["currentSha256"] for row in json.loads(record.read_text())["views"]})
+    # Case 6 replays its views from the bytes the diode package left; the four diode views it did not change pass on.
+    return replay_hessen_relocation(K6_PLACEMENTS, KK_PLACEMENTS, diode_task_prior_view_bytes(), expected,
+                                    {path: pins[path] for path in expected - KK_VIEWS})
+
+
+@functools.cache
+def kk_prior_view_bytes():
+    # A view PS did not change is pinned by the latest older record that did: PE for the Hessian views, H2 or H1,
+    # and else the Hessian pilot P1, which bound the bytes of all 90 views.
+    pins = {row["path"]: row["currentSourceSha256"] for row in json.loads(HE_P1_PLACEMENTS.read_text())["views"]}
+    for record in (H1_PLACEMENTS, H2_PLACEMENTS, Q1_PLACEMENTS, Q2_PLACEMENTS, Q3_PLACEMENTS, Q4_PLACEMENTS, PE_PLACEMENTS):
+        pins.update({row["path"]: row["currentSha256"] for row in json.loads(record.read_text())["views"]})
+    return replay_hessen_relocation(KK_PLACEMENTS, PS_PLACEMENTS, k6_prior_view_bytes(), KK_VIEWS,
+                                    {path: pins[path] for path in KK_VIEWS - PS_VIEWS})
 
 
 @functools.cache
 def ps_prior_view_bytes():
     # The lower-stage G9 view was last changed before the Hessian pilot P1 bound its bytes.
     pilot = {row["path"]: row["currentSourceSha256"] for row in json.loads(HE_P1_PLACEMENTS.read_text())["views"]}
-    return replay_hessen_relocation(PS_PLACEMENTS, PE_PLACEMENTS, diode_task_prior_view_bytes(), PS_VIEWS,
-                                    {HE_SEKI_G9: pilot[HE_SEKI_G9]})
+    return replay_hessen_relocation(PS_PLACEMENTS, PE_PLACEMENTS, kk_prior_view_bytes(), PS_VIEWS, {HE_SEKI_G9: pilot[HE_SEKI_G9]})
 
 
 @functools.cache
@@ -729,7 +775,11 @@ class PhysicsStageAuthoring(unittest.TestCase):
         # 84 views replayed by H2 and the lower-stage G9 view passed through from PS with the bytes P1 bound.
         self.assertEqual(len(h2_prior_view_bytes()), 85)
         self.assertEqual(set(diode_task_prior_view_bytes()), DIODE_TASK_VIEWS)
-        self.assertEqual(set(ps_prior_view_bytes()), PS_VIEWS | DIODE_TASK_VIEWS)
+        # Case 6 replays its 63 views from the bytes the diode package left and passes on the four diode views it did not
+        # change; KK replays its 15 views from the bytes case 6 left; 11 of them case 6 changed too.
+        self.assertEqual(len(k6_prior_view_bytes()), 67)
+        self.assertEqual(len(kk_prior_view_bytes()), 70)
+        self.assertEqual(set(ps_prior_view_bytes()), set(kk_prior_view_bytes()) | PS_VIEWS)
         pilot = {row["path"]: row["currentSourceSha256"] for row in json.loads(HE_P1_PLACEMENTS.read_text())["views"]}
         self.assertEqual(hashlib.sha256(h2_prior_view_bytes()[HE_SEKI_G9]).hexdigest(), pilot[HE_SEKI_G9])
 
@@ -1193,22 +1243,29 @@ class PhysicsStageAuthoring(unittest.TestCase):
         self.assertIn(next(a for a in authoring.graph.GOALS if a.startswith("ae5010cc")), authoring.graph.prerequisites(consumer))
         # Needed LK intermediates have a real GK consumer unit. Their empty
         # singleton shells must not survive when the merged LK target wins.
-        needed = {"e3bce51c-cfeb-4706-b95e-a22b76e7dd73", "73b309ed-1aab-5778-8494-d9b65f5a352b",
-                  "38e0ff49-f132-44c8-b17a-73dada5344db", "330808f6-789a-583d-86df-e271a7683d8b",
-                  "09f2cdbd-64e0-55d2-ada7-1190f4fd50df"}
+        # Since the course-boundary case 6 (7 December 2026) the AC circuit
+        # goal ef0f2391 no longer requires three LK capacitor goals, so they
+        # and the goal e3bce51c they need leave the GK learning basis and the
+        # GK Q2 board; in the LK they stay targets in Q1.
+        needed = {"09f2cdbd-64e0-55d2-ada7-1190f4fd50df"}
+        released = {"e3bce51c-cfeb-4706-b95e-a22b76e7dd73", "73b309ed-1aab-5778-8494-d9b65f5a352b",
+                    "38e0ff49-f132-44c8-b17a-73dada5344db", "330808f6-789a-583d-86df-e271a7683d8b"}
         upper_gk = self.views["de-he-sekii-gk.view.json"]
         upper_raw = authoring.graph.role_atoms(upper_gk)["target"]
         upper_seeds = course_seeds(upper_raw, authoring.graph.GOALS, upper_gk["scope"])
         upper_learning = upper_seeds | {p for s in upper_seeds for p in authoring.graph.prerequisites(s)}
         self.assertTrue(needed <= upper_raw & upper_learning)
-        self.assertFalse(needed & upper_seeds)
+        self.assertTrue(released <= upper_raw)
+        self.assertFalse(released & upper_learning)
+        self.assertFalse((needed | released) & upper_seeds)
         q2 = authoring.Author(upper_gk).find("physics-q2")[2]
         self.assertFalse(any(n.get("id", "").startswith("physics-context-acquisition-") for n in q2["children"]))
         self.assertTrue(needed <= authoring.canonical_visible_atoms(q2))
+        self.assertFalse(released & authoring.canonical_visible_atoms(q2))
         upper_lk = self.views["de-he-sekii-lk.view.json"]
         lk_seeds = course_seeds(authoring.graph.role_atoms(upper_lk)["target"], authoring.graph.GOALS, upper_lk["scope"])
-        self.assertTrue(needed <= lk_seeds)
-        self.assertTrue(needed <= authoring.canonical_visible_atoms(authoring.Author(upper_lk).find("physics-q1")[2]))
+        self.assertTrue(needed | released <= lk_seeds)
+        self.assertTrue(needed | released <= authoring.canonical_visible_atoms(authoring.Author(upper_lk).find("physics-q1")[2]))
 
     def test_needed_filtered_intermediate_keeps_its_target_payload_at_the_real_consumer(self):
         goals = {"gk": {"title": "Applicable consumer", "tags": ["GK"], "requires": ["lk"]},
