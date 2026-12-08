@@ -876,8 +876,8 @@ rules.
 
 **ChatGPT Coach 1.2.3 (8 December 2026; prepared by Codex under Claude's
 direction, decided by Claude under the Product Owner's standing approval and
-reported to him; a candidate that is not deployed, not published and not
-submitted).** The explicit `get_skillpilot_context` read asks the shared
+reported to him; its backend runs on production since 8 December 2026,
+commit `cdad75d6851c`; the plugin is not published and not submitted).** The explicit `get_skillpilot_context` read asks the shared
 function for the AutoPilot choice under the conditions of the Claude lane
 (Personal Curriculum complete, AutoPilot on, no goal in progress, no followed
 plan, a learner without any plan included, no completion route). The strict
@@ -927,10 +927,18 @@ the approved wording was checked against every lane): the Claude connector v1
 and the Gemini beta set the learner's `lastActivityAt` at the start of a
 learning session and leave it unchanged on every read and write in chat, while
 the published privacy notice counts every valid coach call with a successful
-result. The approved sentences are therefore not published; the Product Owner
-decides between wording that names the lanes and a backend that records the
-activity in every lane. A statement about all coaches is checked in every
-lane before it is published.
+result. The approved sentences are therefore not published. The Product Owner
+decided on 8 December 2026 for one rule: every successful coach call restarts
+the period, in every lane. Nothing in the Claude lane changes while Anthropic
+reviews the connector, so the alignment of the Claude connector and the Gemini
+beta is built after Anthropic's decision, with tests, and the approved
+sentences go online with its deployment, together with the approved update
+sentence of the terms summary ("Diese Fassung erläutert, wann die Nutzung des
+Coaches die Inaktivitätsfrist neu beginnen lässt."). The ChatGPT submission
+does not wait for it. The activity is written in the tool call's own
+transaction or after its commit, never in a second transaction while the
+learner lock is held, and a failure of that write never fails the call. A
+statement about all coaches is checked in every lane before it is published.
 
 The package names the issuer's authorization and token URLs in `.mcp.json`
 (OpenAI asks for them besides discovery), carries the Feather and Lucide
@@ -972,25 +980,39 @@ the session to expire); the Product Owner chooses the time of that deployment
 knowing this, and the installed plugin 1.2.2 gets the host's questions before
 a write from then on. Reviewer access (OpenAI asks for a demo account with
 sample data that works at once; SkillPilot has no password accounts) is
-decided since 8 December 2026 and not built yet: a review login on
-skillpilot.com in its small form. The server checks a username and a password
-that the Product Owner sets on the server and enters only in the portal; the
-page prepares a fresh sample learner for the chosen case in the reviewer's
-browser with the web app's own first-party calls, the reviewer chooses "Start
-learning" personally, and "start this case again" deletes the sample and
-makes a new one. A sample is an ordinary learner: no registry, no scheduled
-deletion, no seeded result, and one left behind counts in the public
-statistics and falls under the 365-day rule. The larger form (server-side
-samples with their own deletion, samples with stored results for a Claude
-Verified review) is not built. The Product Owner looked at the OpenAI
+decided and built since 8 December 2026, and neither deployed nor configured
+yet: a review login on skillpilot.com in its small form (page `/review` and
+`/review/<case>`, API `/api/ui/review/`, package
+`com.skillpilot.backend.review`). The server checks a username and a password
+that the Product Owner sets on the server and enters only in the portal
+(`scripts/review_login.py`, steps in `docs/deploy/review-login.md`; no agent
+sees them); the page prepares a fresh sample learner for the chosen case in
+the reviewer's browser with the web app's own first-party calls, the reviewer
+chooses "Start learning" personally, and "start this case again" deletes the
+sample and makes a new one. A sample is an ordinary learner: no registry, no
+scheduled deletion, no seeded result, and one left behind counts in the
+public statistics and falls under the 365-day rule. The entrance is off
+without configuration (the API answers 404), and a broken configuration
+switches only the entrance off: the backend still starts. One file holds the
+five preparations (`submission/review-recipes.json`); the page, the demo
+recorder and the five real-catalog tests read it, and each fixture's
+`reviewRecipeBinding` binds a recipe to its reviewer wording. The larger form
+(server-side samples with their own deletion, samples with stored results for
+a Claude Verified review) is not built. The Product Owner looked at the OpenAI
 Platform the same day and reported: business verification approved, the
 draft's developer "enpasos GmbH", the organization's one project with global
-data residency, a 1.2.1 draft in the portal. Open, and shown as open in the
-dossier: the countries, the retention periods of logs and backups, host
-acceptance on the deployed candidate with the demo recording, and the
-attestations in the portal. The terms and imprint addresses (`/legal`,
-`/imprint`) answer a client without JavaScript with the empty app shell,
-unlike `/privacy`; static pages with the same text are planned.
+data residency, a 1.2.1 draft in the portal. He set no country restriction.
+He read the retention on the server and installed a daily removal of database
+dumps older than 30 days (`docs/deploy/deployment.md`, "Database backup"):
+nginx logs keep ten daily rotations, the PostgreSQL log seven weekday files,
+and the backend's log in the system journal has no time limit yet. Open, and
+shown as open in the dossier: that time limit, what the nginx access log
+holds of a learner's requests, the hoster's snapshots, the retention wording
+of the privacy notice, host acceptance on the deployed candidate with the
+demo recording, and the attestations in the portal. The terms and imprint
+addresses (`/legal`, `/imprint`) answer a client without JavaScript with the
+empty app shell, unlike `/privacy`; static pages with the same text are
+planned.
 
 **The context of a saved result hides the other goals (5 December 2026).** The
 context that `set_skillpilot_mastery` returns leaves `frontier` empty beside

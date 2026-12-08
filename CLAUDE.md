@@ -1114,8 +1114,8 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   read against the review criteria, listing fields in the manifest, the icon
   in use with its notice, use cases in a learner's words). See `AGENTS.md`
   §0.1.
-- **ChatGPT Coach 1.2.3 (8 December 2026; a candidate, not deployed, not
-  published, not submitted)**: the `get_skillpilot_context` read names the
+- **ChatGPT Coach 1.2.3 (8 December 2026; its backend runs on production
+  since that day, commit `cdad75d6851c`; not published, not submitted)**: the `get_skillpilot_context` read names the
   AutoPilot choice in its `instruction` (the schemas of the installed 1.2.2
   take no new field) and the coach starts it in chat; an ordinary start with
   AutoPilot on has already activated the choice, so the read names one only
@@ -1136,17 +1136,25 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   (`submission/approved-directory-wording.md`), and the sentences on the
   inactivity period are held: only the ChatGPT lane restarts the 365-day
   period on a coach call, the Claude connector and the Gemini beta only at
-  the start of a learning session, and he decides between lane-specific
-  wording and one rule in the backend. A statement about all coaches is
-  checked in every lane before it is published. Reviewer access is decided
-  and not built: a review login on skillpilot.com in its small form (the
-  server checks username and password, the page prepares a fresh sample
-  learner in the reviewer's browser with first-party calls, the reviewer
-  starts learning personally; no sample registry, no seeded result). He
-  reported the account facts (business verification approved, the project's
-  residency global). Open: countries, retention periods of logs and backups,
-  host acceptance with the demo recording, the portal attestations. See
-  "ChatGPT Coach 1.2.3" in `AGENTS.md`.
+  the start of a learning session. He decided on 8 December 2026 for one
+  rule (every successful coach call restarts the period in every lane);
+  nothing in the Claude lane changes while Anthropic reviews, so it is built
+  for Claude and Gemini after Anthropic's decision and the sentences go
+  online with it. A statement about all coaches is checked in every lane
+  before it is published. Reviewer access is built, and neither deployed nor
+  configured: a review login on skillpilot.com in its small form (page
+  `/review`; the server checks username and password, which the Product Owner
+  sets with `scripts/review_login.py` and no agent sees; the page prepares a
+  fresh sample learner in the reviewer's browser with first-party calls from
+  `submission/review-recipes.json`, the reviewer starts learning personally;
+  no sample registry, no seeded result; a broken configuration switches only
+  the entrance off). He reported the account facts (business verification
+  approved, the project's residency global) and set no country restriction.
+  A daily `cron` entry on the server removes database dumps older than 30
+  days. Open: a time limit for the backend's log in the system journal, the
+  retention wording of the privacy notice, host acceptance with the demo
+  recording, the portal attestations. See "ChatGPT Coach 1.2.3" in
+  `AGENTS.md`.
 - **A tool description describes the tool (7 December 2026)**: what it does,
   when it is used, what it takes and returns; never how the coach behaves, no
   outside source of instructions, printable ASCII only. Rules for the coach
