@@ -5158,8 +5158,9 @@ public class LearnerService {
      * curriculum and the stored text of the Personal Curriculum (Land, stage, subjects, course, extensions), the reading
      * of a backup without the course rule of tasks, and the plan's curriculum, subject and stored blocks. A write in the
      * same transaction that changes one of them gives another key and so a new check. Results, cards, the focus, the
-     * active goal, the completion route and the learner's settings are no inputs of the check, and the catalog stays
-     * the same within a transaction, as for the projections the check reads.</p>
+     * active goal, the completion route and the learner's settings are no inputs of the check. The answer is reused
+     * only while the catalog's generation is fixed ({@link #catalogGenerationFixed()}); otherwise every call is
+     * evaluated anew, as before.</p>
      */
     @Transactional(readOnly = true)
     public boolean isLearningPlanCompatible(
@@ -5168,7 +5169,7 @@ public class LearnerService {
             String landscapeId,
             List<LearnerLearningPlanApi.Block> capturedBlocks) {
         ProjectionComputationCache cache = transactionProjectionCache();
-        PlanCompatibilityKey key = cache == null ? null
+        PlanCompatibilityKey key = cache == null || !catalogGenerationFixed() ? null
                 : planCompatibilityKey(skillpilotId, capturedCurriculumId, landscapeId, capturedBlocks);
         if (key == null) {
             return evaluateLearningPlanCompatibility(skillpilotId, capturedCurriculumId, landscapeId, capturedBlocks);
@@ -5182,8 +5183,19 @@ public class LearnerService {
     }
 
     /**
-     * Everything {@link #evaluateLearningPlanCompatibility} reads that can change while the application runs (issue
-     * #212). The blocks are a copy that nobody can change afterwards.
+     * Whether the catalog the check reads cannot change while the application runs: the landscapes (read directly, for
+     * example the subject of a goal), the goal mappings they are built with and the decks the learner's results read,
+     * each one package generation or pinned at start. In the repository mode without the completion system nothing is
+     * pinned and a changed file is reloaded at once, also within one transaction (review of issue #212).
+     */
+    private boolean catalogGenerationFixed() {
+        return landscapeService.runtimeGenerationFixed() && goalMappingService.runtimeGenerationFixed()
+                && deckResourceService.runtimeGenerationFixed();
+    }
+
+    /**
+     * Everything {@link #evaluateLearningPlanCompatibility} reads that can change while the application runs with a
+     * fixed catalog (issue #212). The blocks are a copy that nobody can change afterwards.
      */
     private record PlanCompatibilityKey(String skillpilotId, String selectedCurriculum, String personalCurriculum,
             boolean withoutCourseRuleOfTasks, String capturedCurriculumId, String landscapeId,

@@ -63,6 +63,11 @@ public class GoalMappingService {
 
     private volatile boolean runtimeGenerationPinned;
 
+    /** Whether the mappings cannot change while the application runs: one package generation, or pinned files. */
+    public boolean runtimeGenerationFixed() {
+        return packageBacked || runtimeGenerationPinned;
+    }
+
     public void pinRuntimeGeneration() {
         if (packageBacked) return;
         synchronized (reloadLock) {

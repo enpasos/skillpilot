@@ -80,6 +80,11 @@ class LearningPlanCompatibilityCacheIntegrationTest {
     private static final String EXERCISES_Q2 = "9dd7c596-a751-523c-acba-916f73e900a5";
     private static final List<String> SHARED_Q2_TASKS = List.of("82feb329-c3bc-58ba-a5b0-6ccdf226dbeb",
             "b15f3e47-6051-5382-aa86-1e4f09e245d5");
+    /** Two tasks of "Übungen Q2" that require Leistungskurs goals: the course rule takes them out of the Grundkurs. */
+    private static final List<String> WAVE_TASKS = List.of("eecb0af8-a45a-51fc-8987-2acb6292ca7f",
+            "ab2b9c0f-db98-5d20-adee-e46eafe037b4");
+    /** A goal the catalog does not know. */
+    private static final String UNKNOWN_GOAL = "00000000-0000-4000-8000-000000071208";
 
     @MockitoSpyBean LearnerService learners;
     @Autowired LearnerLearningPlanService learningPlans;
@@ -134,6 +139,8 @@ class LearningPlanCompatibilityCacheIntegrationTest {
         LocalDate monday = LocalDate.now(ZoneId.of("Europe/Berlin")).with(DayOfWeek.MONDAY);
         save(learner, List.of(block("q2", monday, SHARED_Q2_TASKS)));
         var blocks = storedBlocks(learner);
+        // The test profile pins the catalog at start, as production does with the completion system.
+        assertThat(landscapes.runtimeGenerationFixed()).isTrue();
 
         inOneTransaction(() -> {
             reset();
@@ -155,6 +162,54 @@ class LearningPlanCompatibilityCacheIntegrationTest {
         assertThat(learners.isLearningPlanCompatible(learner, ROOT, PHYSICS, blocks)).isTrue();
         assertThat(learners.isLearningPlanCompatible(learner, ROOT, PHYSICS, blocks)).isTrue();
         assertThat(evaluations.get()).as("no reuse across transactions").isEqualTo(2);
+    }
+
+    @Test
+    void aCallerThatChangesItsBlocksAfterACheckDoesNotChangeALaterAnswer() throws Exception {
+        String learner = learner("GK");
+        LocalDate monday = LocalDate.now(ZoneId.of("Europe/Berlin")).with(DayOfWeek.MONDAY);
+        save(learner, List.of(block("q2", monday, SHARED_Q2_TASKS)));
+        inOneTransaction(() -> {
+            List<String> goals = new ArrayList<>(SHARED_Q2_TASKS);
+            List<LearnerLearningPlanApi.Block> blocks = new ArrayList<>(List.of(block("q2", monday, goals)));
+            reset();
+            assertThat(learners.isLearningPlanCompatible(learner, ROOT, PHYSICS, blocks)).isTrue();
+            // The caller changes the goals of its block and its list of blocks after the check.
+            goals.add(UNKNOWN_GOAL);
+            assertThat(learners.isLearningPlanCompatible(learner, ROOT, PHYSICS, blocks)).isFalse()
+                    .isEqualTo(evaluated(learner, ROOT, PHYSICS, blocks));
+            goals.remove(UNKNOWN_GOAL);
+            blocks.add(block("more", monday.plusDays(7), List.of(UNKNOWN_GOAL)));
+            assertThat(learners.isLearningPlanCompatible(learner, ROOT, PHYSICS, blocks)).isFalse()
+                    .isEqualTo(evaluated(learner, ROOT, PHYSICS, blocks));
+            blocks.removeLast();
+            // Back as they were at the first check: the answer kept for them is still the one of that check.
+            int before = evaluations.get();
+            assertThat(learners.isLearningPlanCompatible(learner, ROOT, PHYSICS, blocks)).isTrue();
+            assertThat(evaluations.get()).isEqualTo(before);
+        });
+    }
+
+    @Test
+    void theReadingWithoutTheCourseRuleOfTasksIsAnotherCheck() throws Exception {
+        // A Grundkurs plan as a backup holds it: with the course rule nothing of it is left, so it is not evaluable;
+        // the import checks it without the rule (CourseTaskScopeIntegrationTest).
+        String learner = learner("GK");
+        LocalDate monday = LocalDate.now(ZoneId.of("Europe/Berlin")).with(DayOfWeek.MONDAY);
+        save(learner, List.of(block("q2", monday, SHARED_Q2_TASKS)));
+        storeBlocks(learner, List.of(block("waves", monday, WAVE_TASKS)));
+        var blocks = storedBlocks(learner);
+        inOneTransaction(() -> {
+            reset();
+            for (int repeat = 0; repeat < 2; repeat++) {
+                assertThat(learners.isLearningPlanCompatible(learner, ROOT, PHYSICS, blocks)).isFalse();
+                assertThat(LearnerService.withoutCourseRuleOfTasks(
+                        () -> learners.isLearningPlanCompatible(learner, ROOT, PHYSICS, blocks))).isTrue();
+            }
+            assertThat(evaluations.get()).as("one check per reading").isEqualTo(2);
+            assertThat(evaluated(learner, ROOT, PHYSICS, blocks)).isFalse();
+            assertThat(LearnerService.withoutCourseRuleOfTasks(() -> evaluated(learner, ROOT, PHYSICS, blocks))).isTrue();
+        });
     }
 
     @Test
