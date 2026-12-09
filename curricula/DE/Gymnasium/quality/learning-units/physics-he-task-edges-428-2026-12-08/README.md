@@ -209,7 +209,29 @@ Gemessen nach der Nachbesserung; Variante A hatte im Grundkurs fünf Ziele mehr 
 
 ## Läufe
 
-Alle Läufe am 8. Dezember 2026 im schlanken Arbeitsbaum. „Ausgangsstand im selben Baum“ heißt: die Bytes von `d6ad494b36` aller geänderten Dateien schreibgeschützt über den Arbeitsbaum gelegt und den Ordner dieses Belegs ausgeblendet.
+Alle Läufe im schlanken Arbeitsbaum, am 8. Dezember 2026 und nach dem Einmischen von `main` am 9. Dezember 2026. „Ausgangsstand im selben Baum“ heißt: die Bytes von `d6ad494b36` aller geänderten Dateien schreibgeschützt über den Arbeitsbaum gelegt und den Ordner dieses Belegs ausgeblendet.
+
+### Nach dem Einmischen von main
+
+Am 9. Dezember 2026 auf dem Merge `5e5febdfda` mit `main` auf `07d9d1e4f2` (Paket MA, #438, und die Kartenübung in ChatGPT, #440). Dieses Paket landet nach MA und erzeugt deshalb neu, was beide ändern:
+
+- **K4-Pfeilbeleg** ([K4-Beleg](k4-current-offer.successor.actual.json)): auf dem Merge-Stand neu erzeugt. Gegenüber dem Stand vor dem Merge ändert sich nur der Hash des Mathematikkatalogs (`0777dbcb…`, der Katalog nach MA). Der Beleg der Pfeilverbraucher bleibt unverändert. Beide Zeiger in `scripts/config/physics-arrow-current-receipts.json` zeigen auf diesen Ordner.
+- **Reifestatus** `docs/qa-ci/status/`: die Dateien von `main` und der Unterschied zweier Erzeugungen im selben schlanken Baum, einmal mit den Bytes von `main` für die 37 geänderten Dateien und ohne diesen Ordner, einmal auf dem Merge-Stand. Der Unterschied ist genau der dieses Pakets: Sieben Physikaufgaben verlassen die V9-Bindungsliste; alle Fächer zählen 11561 statt 11576 Kanten und 188 statt 187 Verweise in andere Kataloge, die Physik 1697 statt 1712 und 171 statt 170; `CQR-104` in `canonical-physics-sek1` zählt 13698 statt 13714. Die aus der JSON-Datei neu gerenderten Markdown-Dateien sind bytegleich. Was `--check` im schlanken Baum als veraltet meldet, ist auf `main` und auf dem Merge-Stand zeilengleich (124 Zeilen JSON, 12 Zeilen Markdown); es kommt also nur vom schlanken Baum.
+- **Katalogsicht** (`validate:learning-units`, Konfigurationen `catalog:<subject>`): 934 Einheiten, 257 davon mit Aufgabe; von 1059 Aufgaben schließen 199 die Einheit darüber ab, 810 rücken (`main`: 256, 200 und 809). Der Unterschied ist die eine Physikaufgabe dieses Pakets. `AGENTS.md` und `CLAUDE.md` nennen die neuen Zahlen.
+- **W1** (`test:physics-goal-book-inputs`): Physik 670 und Ledger 852 Zeilen mit Beleg wie vor dem Merge; Mathematik 1155 statt 1182 durch MA, deshalb verlassen 394 statt 367 Zeilen den Beleg.
+
+| Lauf | Ergebnis |
+|---|---|
+| 89 Schritte (dieselben wie nach der Nachbesserung) | 85 bestanden. Nr. 44 `test:deep-understanding-rollout`, Nr. 83 `check:docs-links` und Nr. 84 `check:terminology` scheitern wie auf dem Ausgangsstand, mit denselben Befunden (dieselbe Assertion zu fehlenden Mathematik-Zielbildern, dieselben 771 Verweise, dieselben Terminologiebefunde in Dateien außerhalb dieses Pakets). Nr. 88 meldet den Status im schlanken Baum als veraltet (siehe oben); die Untergrenzen bestehen gegen `origin/main`. |
+| darunter `generate_laender_physics_stage_views.py --check` und die beiden hessischen Prüfungen | bestanden: 80 Ansichten; 4 und 6 hessische Ansichten |
+| darunter `validate:graph`, `check:transitive-minimality` | bestanden: 549 Landschaften; Physik 1697 Kanten, 0 Befunde |
+| darunter `validate:composition-views`, `validate:learning-units` | bestanden: 387 Ansichten, 0 Fehler, 2576 Warnungen; 0 Befunde der Stufe 1 |
+| darunter `test:physics-goal-book-inputs`, `test:learning-unit-contracts`, `testTaskUnitPlacement`, `test:physics-assessment-projection` | bestanden; 64 Ansichten, 4516 Übungsaufgabenpaare, 512 Abiturpaare |
+| darunter `quality:curriculum-status:check` (Untergrenzen), `check:curriculum-maturity-floors` | Untergrenzen bestanden: 21 Lehrpläne, 12 Bereiche; Physik bleibt M7 |
+| Gradle, 17 Klassen in einem Lauf: die 16 Klassen von Variante A ohne `ClaudeV1CompletionRouteIntegrationTest`, dazu `LearnerServiceTest` und `ProvisionedCurriculumPackageConformanceTest` (beide von `main` geändert) | 607 Tests, 0 fehlgeschlagen, 2 übersprungen (`ProvisionedCurriculumPackageConformanceTest` braucht den Paketspeicher der repositoryweiten Konformität; eine Messmethode von `TaskUnitPlacementCatalogTest` ist abgeschaltet); Protokoll sha256 `7eaa68ce6c2eb51b8a6122e5dec8e30741ddd7e43af79fe52248bbb32d53bbf1` |
+| Gradle `ClaudeV1CompletionRouteIntegrationTest`, allein | 1225 Tests bestanden, 0 übersprungen (vor dem Merge 1236 mit den zwölf Fällen der Planmessung; dazu kommt der Test aus MA); Protokoll sha256 `ea47d4adfac283fb508d3489ca42e2dc0309c9f82570f0cd091f794ab499a97e` |
+
+`ClaudeV1CompletionRouteIntegrationTest` lief zuerst mit im Lauf der 17 Klassen, parallel zu den Curriculum-Schritten. Dabei scheiterten 967 seiner Tests mit `unavailable`: Ein Schritt hatte eine Ansichtsdatei unter `curricula/` angefasst, und `CompletionProfileCatalog` schaltet die Abschlussberechnung ab, sobald sich eine gepinnte Curriculum-Datei ändert. Deshalb lief die Klasse danach allein, ohne parallele Schritte.
 
 ### Nach der Nachbesserung
 
