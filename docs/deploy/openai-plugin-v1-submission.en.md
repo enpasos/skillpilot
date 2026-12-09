@@ -419,6 +419,13 @@ Where a prompt appears, check cancellation and approval against the stored
 state. Rate a card in the component and independently verify that its schedule
 changed. Record the current demo and verify anonymous playback.
 
+Two checks in voice mode belong to it (Product Owner, 8 and 9 December 2026).
+Flashcards: the second card's back stays operable through speech and a coach
+answer, and after a rebuild or reopening card, side and ratings match. Formulas:
+have a system of equations set as a task, then have a transformation
+explained; every spoken formula is set in the chat as soon as the coach uses
+it, and the two equations stand one below the other.
+
 The old review video remains strictly historical `1.0.0` evidence: SHA-256
 `20f5327535513df8b1c088b553195baf6ae339d57fc417b303488ae597644deb`,
 11,104,503 bytes, H.264/AAC, 1920 × 1080, 329.110 seconds. Its

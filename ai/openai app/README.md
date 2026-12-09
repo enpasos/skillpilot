@@ -163,6 +163,30 @@ client.
 Whether that side panel stays visible in the desktop client's voice
 presentation is settled only by a run in the real client.
 
+### Voice in the Codex client
+
+Read on 9 December 2026 from the same extension; not observed in the running
+client. The client can replace the prompts named here remotely.
+
+- Voice runs two models. A speech model talks and has two tools: hand a
+  request to the agent, or stay silent. The ordinary agent works behind it in
+  the same thread. Only the agent sees the skill, the MCP server instructions
+  and the tool results.
+- The speech model cannot write into the thread. Its only visible text is the
+  transcript of what it said. It receives the agent's answer as text and says
+  the key point in its own words, so a formula in that answer reaches the chat
+  as spoken words.
+- When voice starts in an existing thread, the client tells the agent how to
+  display exact Markdown during voice. A message written that way appears at
+  once as its own block and is rendered like an ordinary answer, mathematics
+  included.
+- Mathematics is set between `\(` and `\)`, between `\[` and `\]`, between
+  double dollar signs and in a `math` code fence. Text between single dollar
+  signs is not set.
+- A skill body is read by the agent when it decides to use the skill; the text
+  of a tool result reaches it with that result. A rule that must hold in every
+  turn therefore also stands in the context result (`policies`).
+
 ## Product plugin source
 
 The installable V1 plugin source is maintained at

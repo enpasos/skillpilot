@@ -41,6 +41,10 @@ import org.springframework.test.context.ActiveProfiles;
  * the refresher goal, which nothing of the course covers, as pending instead of waived ({@code no_remaining_demand}).
  * The ChatGPT and Gemini contexts of all five learners are unchanged from the recording on main.</p>
  *
+ * <p>A second recorded value moved on 9 December 2026: every ChatGPT context carries one more policy, the rule that
+ * a formula used in a spoken conversation also stands in the chat ({@code FormulaDisplayGuidance}, Product Owner,
+ * 9 December 2026). Nothing else of the five ChatGPT contexts changed, and the Gemini contexts are unchanged.</p>
+ *
  * <p>Excluded from the comparison: calendar dates (the plan status names today's date and week), which the
  * normalization replaces, and the build-stamped visualization URL of the OpenAI lane ({@code ?v=<build>}): the
  * projector is built here without a server build, as the recording was. To record anew, run with
