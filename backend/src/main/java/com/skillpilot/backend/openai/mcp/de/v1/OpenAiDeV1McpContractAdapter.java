@@ -1667,15 +1667,23 @@ public final class OpenAiDeV1McpContractAdapter {
     // The start result hands the practice over to the component. What the coach does from then on must hold at
     // once, also where the host passes on only part of the server instructions, so it stands in this result: an
     // open microphone turns thinking aloud into a turn, and every coach reply or repeated start call takes the
-    // card out of the learner's view.
+    // card out of the learner's view. In voice the host hides the component altogether (observed by the Product
+    // Owner in the desktop client on 9 December 2026; the control "Keep in view" did not help there), so in a
+    // spoken conversation the one sentence tells the learner to turn voice off for the practice.
     private static final String MEMORY_PRACTICE_HANDOVER_DE =
             "Die lernende Person übt dort jetzt allein: antworte mit höchstens einem kurzen Satz und warte dann. "
+                    + "Im gesprochenen Gespräch (Sprachmodus) sagt dieser eine Satz, dass die Karten am Bildschirm "
+                    + "bedient werden und dass die lernende Person dafür den Sprachmodus ausschaltet, weil er die "
+                    + "Kartenansicht ausblenden kann; danach kann sie ihn wieder einschalten. "
                     + "Lautes Denken, ein Selbstgespräch, eine Pause oder Stille ist kein Auftrag: rufe dann kein "
                     + "Werkzeug auf, zeige oder nenne keine Karte und speichere keine Bewertung. Beantworte eine "
                     + "ausdrückliche Frage kurz und lass die Übung offen. Öffne die Karteikarten nur dann erneut, "
                     + "wenn die lernende Person ausdrücklich darum bittet.";
     private static final String MEMORY_PRACTICE_HANDOVER_EN =
-            "The learner now practises there alone: reply with at most one short sentence, then wait. Thinking "
+            "The learner now practises there alone: reply with at most one short sentence, then wait. In a "
+                    + "spoken conversation (voice mode) this one sentence says that the cards are used on the screen "
+                    + "and that the learner turns voice mode off for it, because voice mode can hide the card view; "
+                    + "afterwards the learner can turn it on again. Thinking "
                     + "aloud, self-talk, a pause or silence asks for nothing: call no tool then, show or name no "
                     + "card and record no rating. Answer an explicit question briefly and leave the practice open. "
                     + "Open the flashcards again only when the learner explicitly asks for that.";

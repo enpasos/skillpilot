@@ -134,6 +134,14 @@ const germanCopy: FaqViewCopy = {
             'Weitere Lernfunktionen und das Fortsetzen einer Lernsession prüfen wir für ChatGPT vor der Veröffentlichung gesondert. Die Erfahrungen mit der Claude-App und deren Voice Mode gelten weiterhin für Claude.',
           ],
         },
+        {
+          id: 'chatgpt-voice-flashcards',
+          question: 'Warum verschwinden die Lernkarten in ChatGPT im Voice Mode?',
+          paragraphs: [
+            'Im Voice Mode kann ChatGPT Desktop die Lernkarten ausblenden, während das Gespräch läuft. Das liegt an der Darstellung eines gesprochenen Gesprächs in ChatGPT; SkillPilot kann es derzeit nicht verhindern.',
+            'Schalte Voice Mode für die Kartenübung aus und übe die Lernkarten am Bildschirm. Was du schon bewertet hast, bleibt gespeichert. Danach kannst du Voice Mode wieder einschalten und mit dem Coach weiterlernen.',
+          ],
+        },
       ],
     },
     {
@@ -364,6 +372,14 @@ const englishCopy: FaqViewCopy = {
           paragraphs: [
             'Start the current Windows beta in a local Codex text chat. Learning with voice mode and an initial learning image were tried in an earlier Work test. We are still checking the image sequence. Testing the current version in Work, the browser and the mobile app is separate.',
             'We will separately check further learning features and session continuation for ChatGPT before publication. The experience with the Claude app and its voice mode still applies to Claude.',
+          ],
+        },
+        {
+          id: 'chatgpt-voice-flashcards',
+          question: 'Why do the flashcards disappear in ChatGPT in voice mode?',
+          paragraphs: [
+            'In voice mode, ChatGPT Desktop can hide the flashcards while the conversation is running. This comes from the way ChatGPT shows a spoken conversation; SkillPilot cannot currently prevent it.',
+            'Turn voice mode off for flashcard practice and practise the flashcards on the screen. What you have already rated stays saved. Afterwards you can turn voice mode back on and continue learning with the coach.',
           ],
         },
       ],

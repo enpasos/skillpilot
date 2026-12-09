@@ -498,7 +498,8 @@ for (const profile of ['gk', 'lk'] as const) {
     }
     const own: Record<string, string[]> = {
       'physics-q3-electromagnetic-light': ['7e2017d0-e76e-559c-bace-d5d7809a241f'],
-      'physics-q3-light-interference': ['caf8fc1e-83d5-5aaf-8863-0f7d4948ace5', '90f8f0dc-d919-54a2-a487-93547706e40e', ...(profile === 'lk' ? ['e1abfda1-f1c4-5b32-a6bd-da605698bf73'] : ['36d5b915-1cb8-5a05-b64a-5f9497a33d1f'])],
+      // KK3 (a): the own Leistungskurs task 28c24066 examines only c71315c1 and moves to the end of its child.
+      'physics-q3-light-interference': ['caf8fc1e-83d5-5aaf-8863-0f7d4948ace5', '90f8f0dc-d919-54a2-a487-93547706e40e', ...(profile === 'lk' ? ['e1abfda1-f1c4-5b32-a6bd-da605698bf73', '28c24066-77e9-5e41-8aee-5b6d4b67cb05'] : ['36d5b915-1cb8-5a05-b64a-5f9497a33d1f'])],
       'physics-q3-optical-applications': [],
       'he-physics-topic-9fd26b99-b790-5efd-8858-c7e6c20b005e': ['22bdd29e-00d3-5d43-97d6-8b442b8bfc8c'],
       'physics-q3-bohr-energy-levels': ['d0eb16e9-9a52-5237-baca-ad5a14a4c59b'],

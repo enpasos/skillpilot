@@ -25,7 +25,7 @@ The same day he chose the reviewer access route: a review login on
 skillpilot.com in its small form. The server checks a username and a
 password, the page prepares a fresh sample learner for the chosen case in the
 reviewer's browser with the web app's own first-party calls, and the reviewer
-chooses **Start learning** personally. It is implemented locally. Production configuration and verification are pending. He
+chooses **Start learning** personally. It was implemented locally that day; the production configuration followed on 9 December 2026 (below). He
 also looked at the OpenAI Platform and reported what it shows: the business
 verification of the organization is approved, the draft names the developer
 "enpasos GmbH", and the organization's one project has global data residency.
@@ -35,6 +35,22 @@ He set no country restriction on 8 December 2026; the package names no
 country list. Production runs commit `cdad75d6851c` since that afternoon (read
 from `https://skillpilot.com/version.json`). It holds the 1.2.3 backend and
 not yet the review login.
+
+On 9 December 2026 the Product Owner set up the review entrance on the
+production server, which ran commit `3afb98816b6a`: the operator program
+printed `configured`, and after the restart the status read from outside was
+`on`. His sign-in check with the credentials (`verify openai`) is not recorded
+here. The same day two automated checks ran against production with synthetic
+sample learners that were deleted again
+([OpenAI portal cases on production](../qa-ci/openai-portal-cases-on-production.md)).
+The review page's own sample logic prepared, repeated, renewed and deleted the
+samples of P1 to P5. A real model then played the eight portal cases through
+the Codex CLI with the coach instructions of the submission ZIP (SHA-256
+`92695ee709306def5326eb8989937710e0148a8b4332a33d4022f6d3b328687d`) and made
+the tool calls of the case file, in their order, in every case. This is a
+model replay (layer 3 in section 6): it shows nothing visible, skips the card
+rating in P3 and installs no plugin, so the acceptance in the real ChatGPT
+client remains open.
 
 Retention as the server showed it on 8 December 2026, from read-only output
 the Product Owner pasted, which is his observation and no recorded trace:
@@ -425,6 +441,16 @@ answer, and after a rebuild or reopening card, side and ratings match. Formulas:
 have a system of equations set as a task, then have a transformation
 explained; every spoken formula is set in the chat as soon as the coach uses
 it, and the two equations stand one below the other.
+
+The flashcard check was not met in the Product Owner's run of 9 December 2026
+in the desktop client (his report, no recorded trace): with voice on the card
+view disappeared again, "Keep in view" did not keep it usable, and the cards
+were properly visible only after he turned voice off. A workaround is built
+since that day: in a spoken conversation the coach says that the cards are
+used on the screen and that the learner turns voice off for the practice, and
+the FAQ of the web app says the same. Whether the acceptance check becomes
+this workaround (the coach names it, practice with voice off works and keeps
+the ratings) is the Product Owner's decision.
 
 The old review video remains strictly historical `1.0.0` evidence: SHA-256
 `20f5327535513df8b1c088b553195baf6ae339d57fc417b303488ae597644deb`,

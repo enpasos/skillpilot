@@ -160,8 +160,16 @@ client.
   a tab in the side panel beside the thread: the same iframe, outside the
   virtualized list, never destroyed for being off-screen.
 
-Whether that side panel stays visible in the desktop client's voice
-presentation is settled only by a run in the real client.
+Observed by the Product Owner in the desktop client on 9 December 2026 (his
+report, no recorded trace): with voice on, the card view disappeared again,
+"Keep in view" did not keep it usable, and the cards were properly visible
+only after he turned voice off. The side panel therefore does not solve
+practice during voice. Since that day the start result tells the coach what
+its one sentence says in a spoken conversation: the cards are used on the
+screen and the learner turns voice off for the practice and can turn it on
+again afterwards. The FAQ of the web app carries the same advice (entry
+`chatgpt-voice-flashcards`). Whether "Keep in view" helps in a written
+conversation is not observed yet.
 
 ### Voice in the Codex client
 

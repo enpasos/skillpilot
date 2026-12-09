@@ -934,6 +934,12 @@ node --test scripts/claude_coach_web_e2e.test.mjs && node scripts/claude_coach_w
 node scripts/claude_coach_web_e2e.mjs run          # needs the one-time setup on Windows and a person at the computer
 # While a run is in progress nobody deploys, switches the checkout's branch or changes
 # the files the run binds; its agent says "deploy ok" at the end (AGENTS.md §9).
+
+# ChatGPT submission: the review samples and the eight portal cases against production, the cases with a
+# real model through the Codex CLI (synthetic sample learners, deleted again; shows nothing visible; needs
+# the CLI's one-time OAuth sign-in by the Product Owner). See docs/qa-ci/openai-portal-cases-on-production.md
+npm --prefix app run check:openai-review-samples -- https://skillpilot.com    # no model, no sign-in
+npm --prefix app run run:openai-portal-cases -- https://skillpilot.com tmp/openai-submission/skillpilot-coach-<version>-submission.zip
 ```
 
 Commits follow Conventional Commits where a scope is meaningful
@@ -1155,8 +1161,8 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   nothing in the Claude lane changes while Anthropic reviews, so it is built
   for Claude and Gemini after Anthropic's decision and the sentences go
   online with it. A statement about all coaches is checked in every lane
-  before it is published. Reviewer access is built, and neither deployed nor
-  configured: a review login on skillpilot.com in its small form (page
+  before it is published. Reviewer access is built, deployed, and configured on
+  production since 9 December 2026: a review login on skillpilot.com in its small form (page
   `/review`; the server checks username and password, which the Product Owner
   sets with `scripts/review_login.py` and no agent sees; the page prepares a
   fresh sample learner in the reviewer's browser with first-party calls from
@@ -1189,8 +1195,15 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   side and ratings after a rebuild without writing state first, and after a
   refused rating reads the due cards once. Only a successful receipt records a
   rating. A changed component is a new content-addressed resource and changes
-  the advertised contract fingerprint. Open: the run in the real desktop client
-  with voice. See §7.2 of `AGENTS.md` and `ai/openai app/README.md`.
+  the advertised contract fingerprint. The Product Owner's run in the desktop
+  client with voice on 9 December 2026 (his report): the card view disappeared
+  again and "Keep in view" did not help; the cards were properly visible only
+  with voice off. Since that day the start result has the coach say, in a
+  spoken conversation, that the cards are used on the screen and that the
+  learner turns voice off for the practice, and the FAQ carries the same
+  advice. Practice during voice is not solved; cards by conversation in voice
+  are proposed and not decided. See §7.2 of `AGENTS.md` and
+  `ai/openai app/README.md`.
 - **A formula stays readable in a spoken conversation (Product Owner,
   9 December 2026)**: as soon as the coach uses a formula in voice mode it
   also stands in the chat as set mathematics (a short one inside a sentence, a

@@ -29,7 +29,7 @@ Prüf-Login auf skillpilot.com in der kleinen Form. Der Server prüft
 Benutzername und Passwort, die Seite bereitet für den gewählten Fall im
 Browser der prüfenden Person eine frische Beispiel-Lernperson vor, mit den
 eigenen Aufrufen der Web-App, und die prüfende Person wählt **Lernen starten**
-selbst. Der Zugang ist lokal implementiert. Die Einrichtung und Prüfung auf dem Produktionsserver stehen aus. Er hat außerdem auf der
+selbst. Der Zugang war an diesem Tag lokal implementiert; die Einrichtung auf dem Produktionsserver folgte am 9. Dezember 2026 (unten). Er hat außerdem auf der
 OpenAI-Plattform nachgesehen und berichtet, was sie zeigt: Die
 Unternehmensverifizierung der Organisation ist bestätigt, der Entwurf nennt
 als Entwickler „enpasos GmbH“, und das eine Projekt der Organisation hat
@@ -41,6 +41,24 @@ Paket nennt keine Länderliste. Die Produktion läuft seit dem Nachmittag
 dieses Tages auf Commit `cdad75d6851c` (gelesen aus
 `https://skillpilot.com/version.json`). Er enthält das Backend für 1.2.3 und
 noch nicht das Prüf-Login.
+
+Am 9. Dezember 2026 hat der Product Owner den Prüfzugang auf dem
+Produktionsserver eingerichtet, der auf Commit `3afb98816b6a` lief: Das
+Betriebsprogramm gab `configured` aus, und nach dem Neustart lautete der von
+außen gelesene Status `on`. Seine Anmeldeprüfung mit den Zugangsdaten
+(`verify openai`) ist hier nicht festgehalten. Am selben Tag liefen zwei
+automatische Prüfungen gegen die Produktion, mit synthetischen
+Beispiel-Lernpersonen, die wieder gelöscht wurden
+([OpenAI-Portalfälle auf der Produktion](../qa-ci/openai-portal-cases-on-production.md)).
+Die eigene Beispiel-Logik der Prüfseite hat die Beispiele für P1 bis P5
+vorbereitet, wiederholt, erneuert und gelöscht. Danach hat ein echtes Modell
+die acht Portalfälle über die Codex CLI durchgespielt, mit den
+Coach-Anweisungen des Einreichungs-ZIP (SHA-256
+`92695ee709306def5326eb8989937710e0148a8b4332a33d4022f6d3b328687d`), und in
+jedem Fall die Werkzeugaufrufe der Falldatei in deren Reihenfolge gemacht.
+Das ist ein Modell-Replay (Ebene 3 in Abschnitt 6): Es zeigt nichts
+Sichtbares, überspringt die Kartenbewertung in P3 und installiert kein
+Plugin; die Abnahme im echten ChatGPT-Client bleibt offen.
 
 Aufbewahrung, wie der Server sie am 8. Dezember 2026 zeigte, nach einer nur
 lesenden Ausgabe, die der Product Owner eingefügt hat; das ist seine
@@ -443,6 +461,17 @@ oder erneuten Öffnen stimmen Karte, Seite und Bewertungen. Formeln: zuerst ein
 Gleichungssystem als Aufgabe stellen lassen, dann eine Umformung erklären
 lassen; jede gesprochene Formel steht gesetzt im Chat, sobald der Coach sie
 verwendet, und die beiden Gleichungen stehen untereinander.
+
+Die Karteikarten-Prüfung war im Lauf des Product Owners vom 9. Dezember 2026
+im Desktop-Client nicht erfüllt (sein Bericht, keine aufgezeichnete Spur): Im
+Sprachmodus verschwand die Kartenansicht wieder, „Im Blick behalten“ hielt sie
+nicht bedienbar, und richtig sichtbar waren die Karten erst nach dem
+Ausschalten des Sprachmodus. Seit diesem Tag gibt es eine Umgehung: Im
+gesprochenen Gespräch sagt der Coach, dass die Karten am Bildschirm bedient
+werden und die lernende Person dafür den Sprachmodus ausschaltet, und die FAQ
+der Web-App sagt dasselbe. Ob die Abnahmeprüfung zu dieser Umgehung wird (der
+Coach nennt sie, das Üben ohne Sprachmodus funktioniert und behält die
+Bewertungen), entscheidet der Product Owner.
 
 Das alte Reviewvideo bleibt ausschließlich historische `1.0.0`-Evidenz:
 SHA-256 `20f5327535513df8b1c088b553195baf6ae339d57fc417b303488ae597644deb`,

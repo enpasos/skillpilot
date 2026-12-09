@@ -1045,8 +1045,8 @@ the session to expire); the Product Owner chooses the time of that deployment
 knowing this, and the installed plugin 1.2.2 gets the host's questions before
 a write from then on. Reviewer access (OpenAI asks for a demo account with
 sample data that works at once; SkillPilot has no password accounts) is
-decided and built since 8 December 2026, and neither deployed nor configured
-yet: a review login on skillpilot.com in its small form (page `/review` and
+decided and built since 8 December 2026, deployed, and configured on
+production by the Product Owner on 9 December 2026: a review login on skillpilot.com in its small form (page `/review` and
 `/review/<case>`, API `/api/ui/review/`, package
 `com.skillpilot.backend.review`). The server checks a username and a password
 that the Product Owner sets on the server and enters only in the portal
@@ -1063,7 +1063,18 @@ five preparations (`submission/review-recipes.json`); the page, the demo
 recorder and the five real-catalog tests read it, and each fixture's
 `reviewRecipeBinding` binds a recipe to its reviewer wording. The larger form
 (server-side samples with their own deletion, samples with stored results for
-a Claude Verified review) is not built. The Product Owner looked at the OpenAI
+a Claude Verified review) is not built. Two tools run the entrance's cases
+against a live origin (`docs/qa-ci/openai-portal-cases-on-production.md`,
+9 December 2026): `check:openai-review-samples` prepares, repeats, renews and
+deletes the samples of P1 to P5 with the review page's own code, and
+`run:openai-portal-cases` plays the eight portal cases with a real model
+through the Codex CLI, which reaches the coach endpoint by its own OAuth
+sign-in (the Product Owner's click, once), and compares the tool calls with
+the case file. Both use synthetic learners and delete them; the case runner
+is a model replay that shows nothing visible, skips the card rating of P3 and
+installs no plugin, so it replaces no host acceptance. That day both passed
+on production (eight of eight cases, each in the tool order of the case
+file). The Product Owner looked at the OpenAI
 Platform the same day and reported: business verification approved, the
 draft's developer "enpasos GmbH", the organization's one project with global
 data residency, a 1.2.1 draft in the portal. He set no country restriction.
@@ -5396,13 +5407,23 @@ Interpretation:
   explicit request. It stands in the result because it must hold at once, also
   with an open microphone, where every coach reply or repeated start call can
   take the card out of the learner's view. Keeping the card visible is a matter
-  of the component and its host, not of this rule.
+  of the component and its host, not of this rule. Since 9 December 2026 the
+  same text says what the one sentence holds in a spoken conversation: the
+  cards are used on the screen, and the learner turns voice mode off for the
+  practice and can turn it on again afterwards (`OpenAiDeCoachMcpContractTest`
+  holds it). The reason is the Product Owner's run of that day in the desktop
+  client, his report and no recorded trace: with voice on the card view
+  disappeared again, "Keep in view" did not keep it usable, and the cards were
+  properly visible only with voice off. The FAQ of the web app carries the
+  advice for learners (`chatgpt-voice-flashcards` in
+  `app/src/utils/faqViewCopy.ts`).
 * The component keeps a running practice usable while the conversation goes on
   (8 December 2026). The Codex client hides the component whenever its place in
   the thread disappears, which voice causes each time the coach speaks; the
   instance and its state survive, and after five minutes out of view it is
   built anew from the original result (finding from the client's own code, see
-  `ai/openai app/README.md`; not yet observed in the desktop client). Therefore:
+  `ai/openai app/README.md`; that the view disappears in voice was observed in
+  the desktop client on 9 December 2026). Therefore:
   one control "Im Blick behalten" / "Keep in view" asks the host, on the
   learner's click only, for a display mode beside the conversation (`pip` where
   offered, else `fullscreen`, in the Codex client a tab in the side panel) and
