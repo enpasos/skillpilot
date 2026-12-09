@@ -225,6 +225,46 @@ Die 28 Klassen mit der Zahl ihrer Tests: `HessianMathUpperStagePlanReplayIntegra
 
 Auf Variante A3 liefen außerdem die Schritte von `run_ci.sh curriculum` ohne Installationen (48 min). 82 von 93 ausgeführten Schritten bestanden. Elf scheiterten nur im schlanken Baum, weil Dateien fehlen, die dieses Paket nicht berührt: Dokumentationsquellen, gebaute Laufzeitdateien, archivierte Originalbilder, `bwrap` und Audiodateien. Auf A4 liefen davon die Schritte erneut, die den Mathematikkatalog, die Ansichten, die Statusseiten oder das Paket lesen (oben). Auf A3 lief ein Gradle-Lauf versehentlich gleichzeitig mit dem Gradle-Test des Konformitätslaufs, ein anderer neben den Curriculum-Schritten. `test:stage-plan-materialization` legt kurz eine Datei in `curricula/DE/Gymnasium/composition-views` an, und der Katalog der Abschlussprofile ist danach für die laufende JVM nicht mehr verfügbar. Auf A4 hielt der Konformitätslauf die Gradle-Sperre selbst, und Gradle lief erst nach allen Node-Schritten.
 
+### Nach dem Merge mit `main` (LK B1)
+
+`main` mit LK B1 (#453, `5c9616d304`), KK3 a (#450) und den OpenAI-Änderungen (#449, #452) ist mit einem Merge-Commit eingemischt. Konflikte gab es in den Bindungen, die LK B1 und dieses Paket beide auf Fall 9 verkettet hatten, in erzeugten Dateien, im K4-Zeiger, in `AGENTS.md`, `CLAUDE.md` und in der Management Summary. Der Mathematikkatalog ließ sich ohne Konflikt vereinigen: LK B1 ändert nur `68a262fc`, dieses Paket nur seine 13 Aufgaben. Die Kette ist jetzt linear, Fall 9 → LK B1 → #437:
+
+- Der [Änderungsbeleg](mathematik-katalogaenderung.actual.json) hat den Katalog mit LK B1 als Vorgänger (roh `668e4a70…`, ohne Lerneinheiten `794cefc7…`) und bindet den vereinigten Katalog (roh `d0fd7560…`, ohne Lerneinheiten `e2bf7f17…`). Die 13 Änderungen sind dieselben.
+- Der Erzeuger der Stufenansichten spielt zuerst #437, dann LK B1, dann Fall 9 und die früheren Pakete zurück.
+- Das Weitergabeprotokoll hat das Protokoll von LK B1 als gesperrten Vorgänger. Der Inhaltsdigest ist `sha256:604aa9048ce496fee46b7e47967d4d7fffc1f65a73e6579c8fb1cbea4e2bb190`.
+- Der K4-Beleg unterscheidet sich von dem von LK B1 nur im Hash des Mathematikkatalogs. Der Zeiger der Pfeilverbraucher bleibt beim Beleg von KK3 a.
+
+Auf dem vereinigten Stand nachgerechnet, mit den Werkzeugen der Variante A4 (außerhalb des Repositorys):
+
+| Größe | Ergebnis |
+|---|---|
+| Überdeckung | gleich: Ohne alle 79 Kanten fehlt 102 Zielen der Weg (101 der Sek II, eines der Sek I). Jede der 79 Kanten schließt dieselben Ziele wieder an wie auf `8d6ba8ba89`. Die 56 Kanten bleiben erzwungen. |
+| Hüllen der 27 Aufgaben | gleich; kein Ziel verlangt LK B1 |
+| Rollen und eigene Pflichten | gleich: Ziele, Vorbereitungen und die Aufgaben, die die Kursregel herausnimmt, in allen 100 Ansichten; 286 Paare in 80 Ansichten (11 482 → 11 768 gegenüber `main` mit LK B1) |
+| Seeds und Lernmengen | 128 Bereiche, 0 Abweichungen gegen `5c9616d304` |
+| V9 | 413 statt 421 von 520 Übertragungen der Mathematik aktiv |
+| Kanten | Mathematik 1600 statt 1617, Wurzel „Gymnasium (DE)“ 11 546 statt 11 563 |
+| Einheiten nach Regel | 934 Einheiten, 259 mit Aufgabe; von 1060 Aufgaben bleiben 32, 198 schließen ab, 813 wandern, 17 ohne geprüftes Ziel |
+
+Läufe im schlanken Arbeitsbaum auf dem Merge, mit Node 20 und Java 25.0.2 (Corretto):
+
+| Lauf | Dauer | Ergebnis |
+|---|---:|---|
+| `validate:graph` | 8 s | bestanden: 549 Landschaften |
+| `check:transitive-minimality` | 1 s | bestanden: Mathematik 1600 Kanten, 0 Befunde |
+| `check:math-duration-composition-views` | 67 s | bestanden, keine Ansicht geändert; die verkettete Rückspielung läuft durch |
+| `validate:composition-views` | 467 s | bestanden: 387 Ansichten, 0 Fehler, 2576 Warnungen |
+| `validate:learning-units`, `testTaskUnitPlacement.ts`, `test:learning-unit-contracts` | 49 s, 5 s, 70 s | bestanden, 0 Befunde der Stufe 1 |
+| `check:goal-source-rationale-coverage`, `quality:curriculum-status:check` | 1 s, 253 s | bestanden: 21 Kataloge, 12 Bereiche |
+| CI-Schritt „Verify committed curriculum quality status“ | 285 s | bestanden: `quality:curriculum-status` erzeugt den eingecheckten Stand bytegleich, `check:curriculum-maturity-floors -- --base-ref origin/main` besteht, keine unverfolgte Statusdatei |
+| `validate_schemas.py` | 59 s | bestanden: 54 048 Dateien |
+| Weitergabeprotokoll `--check`, `generate_curriculum_package_v13_contracts.py --check`, `check_exam_pass_marks.py`, `validate_goal_ids_uuid.py` | je höchstens 3 s | bestanden |
+| `check:he-math-duration-projection`, `test:knowledge-context`, `check:learning-unit-assessments`, `check:memory-deck-origins`, `quality:memory-card-review:check:all` | je höchstens 5 s | bestanden |
+| `run_curriculum_release_model_conformance.sh` mit `SKILLPILOT_FULL_PACKAGE_CONFORMANCE=true` | 2196 s | Bis auf eine Prüfung bestanden, wie vor dem Merge: Modellprüfung, Weitergabeprotokoll mit Selbsttest, Quellprüfung, Vollpaketprüfung mit dem Inhaltsdigest `sha256:604aa904…`, Bereitstellung und `ProvisionedCurriculumPackageConformanceTest` (1 Test, keiner übersprungen). Nur der hermetische Verbrauchertest lief nicht, weil hier `bwrap` fehlt. Die Dauer enthält die Wartezeit auf die Gradle-Sperre eines anderen Arbeitsbaums. Protokoll sha256 `e6cb21955e4a1841d3fc58f4c8ffa1f7a0ac096e2d3f3ee5b846a5f721b65acd` |
+| Gradle, 29 Klassen (die 28 von oben und `OpenAiDeCoachConnectionServiceTest` aus LK B1) | 54 min | bestanden: 1396 Tests, 1392 bestanden, keiner gescheitert, 4 übersprungen (dieselben wie vor dem Merge). `HessianMathUpperStagePlanReplayIntegrationTest` 640, `HessianMathLowerStagePlanReplayIntegrationTest` 126, `CourseTaskScopeIntegrationTest` 26, `LearningPlanCompatibilityCacheIntegrationTest` 10, `LearnerControllerIntegrationTest` 39, die Klassen der Aufgabenorte und Katalogeinheiten und die beiden Statusklassen auf dem neu erzeugten Status. Gradle lief ohne Daemon, unter der Sperre und nach allen Node-Schritten. Protokoll sha256 `eb790c6e3cbe93b19adabf2ded19c8422bf809725afdba5dc5654f1c5c753d0f` |
+
+Im schlanken Arbeitsbaum scheitern `check:terminology`, `check:docs-indexes`, `check:generated-doc-notices` und `check:generated-status-registry`, weil Dateien fehlen, die dieses Paket nicht berührt (`docs/quickstart/`, `docs/whitepaper/`, ältere Belege unter `goal-evidence/`).
+
 ## Pflichten danach
 
 - K437b: eigene Aufgaben für die 102 Ziele, danach die 56 Kanten heraus (Abschnitt [Bleibt bis zur eigenen Aufgabe](#bleibt-bis-zur-eigenen-aufgabe)).
