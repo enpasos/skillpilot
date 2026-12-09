@@ -56,6 +56,50 @@ there);
 Gemini is unchanged. See the
 [coach boundary](docs/concept/runtime-workflows/provider-neutral-coach-boundary.en.md).
 
+## Product decision of 9 December 2026: a formula stays readable in a spoken conversation
+
+In his voice test of the ChatGPT lane the Product Owner saw a system of
+equations only as the transcript of speech ("x plus y gleich zwei"), which a
+learner cannot follow; the same system was readable once the coach put it into
+the chat as a formula block. He decided on **9 December 2026**:
+
+1. **The rule.** As soon as the coach uses a formula in voice mode, it also
+   stands in the chat as set mathematics, whatever the context: a task, an
+   explanation, a hint, a calculation step, a solution or feedback. A short
+   formula may stand inside a written sentence. A system of equations or a
+   transformation in several steps is one connected block with one line per
+   equation or step. What is spoken may name the operators in words. The rule
+   changes how a formula is shown, never what the coach may reveal or when.
+2. **One source.** `ai/FormulaDisplayGuidance` holds the wording in German and
+   English. The ChatGPT lane states it in three places, because a rule that
+   must hold at once belongs in a tool result: as a policy of every context
+   (`OpenAiDeCoachContextProjector`, beside the delimiter policy), in the
+   server instructions, and in the skill of plugin 1.2.3. The policy reaches a
+   session with the installed 1.2.2 as well; the `policies` list has no fixed
+   length. The rule names no host and none of its mechanisms. No tool,
+   description, annotation, schema or UI resource changes, but the server
+   instructions belong to the advertised contract: its fingerprint changes,
+   and after the deployment a ChatGPT learning session with a completion
+   receipt may ask for a new "Lernen starten".
+3. **Why speech alone cannot show it** (read on 9 December 2026 from the
+   Codex extension 26.51201, not observed in the running client). In voice two
+   models work: a speech model talks, and the ordinary agent behind it does the
+   work. Only the agent sees the skill, the server instructions and the tool
+   results, and only the agent can write into the chat. The speech model gets
+   the agent's answer as text and says it in its own words; the chat shows the
+   transcript of that speech. The client tells the agent, when voice starts,
+   how to display exact Markdown during voice; such a message is rendered like
+   an ordinary answer, mathematics included. The rule therefore asks the coach
+   to use the means its host gives it. In that client a formula between single
+   dollar signs is not set at all, which the delimiter policy already avoids.
+4. **Claude and Gemini are unchanged.** Nothing in the Claude lane changes
+   while Anthropic reviews; the Claude coach gets the rule after Anthropic's
+   decision, from the same source. No work on Gemini.
+5. **Acceptance** is the Product Owner's run in voice mode: have a system of
+   equations set as a task, then have a transformation explained. Every spoken
+   formula is set in the chat as soon as the coach uses it, and the two
+   equations of the system stand one below the other. It is open.
+
 ## Product decision of 5 December 2026: a course offers a task only within its course
 
 On **5 December 2026** the Product Owner decided: a course offers a task only

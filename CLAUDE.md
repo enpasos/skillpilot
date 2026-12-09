@@ -1181,6 +1181,17 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   rating. A changed component is a new content-addressed resource and changes
   the advertised contract fingerprint. Open: the run in the real desktop client
   with voice. See §7.2 of `AGENTS.md` and `ai/openai app/README.md`.
+- **A formula stays readable in a spoken conversation (Product Owner,
+  9 December 2026)**: as soon as the coach uses a formula in voice mode it
+  also stands in the chat as set mathematics (a short one inside a sentence, a
+  system of equations or a transformation as one block with one line per
+  equation or step); what is spoken may name the operators in words. One
+  source, `ai/FormulaDisplayGuidance`; the ChatGPT lane states it as a policy
+  of every context, in the server instructions and in the skill of plugin
+  1.2.3. In the Codex client a speech model speaks and only the agent behind
+  it can write into the chat, so speech alone shows words (read from the
+  client's code). Claude follows after Anthropic's decision. Open: his run in
+  voice mode. See the decision at the top of `AGENTS.md`.
 - **A tool description describes the tool (7 December 2026)**: what it does,
   when it is used, what it takes and returns; never how the coach behaves, no
   outside source of instructions, printable ASCII only. Rules for the coach
