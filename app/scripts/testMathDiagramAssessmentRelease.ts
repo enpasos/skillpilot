@@ -104,7 +104,8 @@ assert(parent)
 assert.deepEqual(parent.contains,[...originalParent.contains,...expected.map(([,id])=>id)])
 assert.equal(parent.weight,13)
 const semantic=read<{ counts: { curricularAtomic: number }; decisions: { goalId: string; semanticKind: string }[] }>('curricula/DE/Gymnasium/quality/release-model/mathematik.semantic-kinds.json')
-// The four reviewed planar vector goals raise the curricular total from 807 to 811.
-assert.equal(semantic.counts.curricularAtomic, 811, 'Unexpected number of curricular Mathematics goals')
+// The four reviewed planar vector goals raise the curricular total from 807 to 811,
+// and the second-derivative extremum goal d2b8f4e7 of 9 December 2026 to 812.
+assert.equal(semantic.counts.curricularAtomic, 812, 'Unexpected number of curricular Mathematics goals')
 for(const [,id] of expected)assert.equal(semantic.decisions.find(d=>d.goalId===id)?.semanticKind,'practiceAssessment')
 console.log('Math diagram assessment release guards passed: exact approved content/assets, essential scoring, task/solution separation and narrow Task5 correction.')

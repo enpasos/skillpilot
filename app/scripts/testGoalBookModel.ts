@@ -1317,7 +1317,7 @@ for (const id of MATH_ATLAS_PREPARATION_ONLY_GOAL_IDS) {
   assert.ok(preparedInAtlasSources.has(id), `${id} must have a preparation role in an atlas source view`)
 }
 const mathAtlasPageIds = nationalAtlas.pages.map(({ goalId }) => goalId)
-assert.equal(nationalAtlas.book.pageCount, 809)
+assert.equal(nationalAtlas.book.pageCount, 810)
 assert.equal(mathAtlasPageIds.length, nationalAtlas.book.pageCount)
 assert.equal(new Set(mathAtlasPageIds).size, mathAtlasPageIds.length)
 assert.deepEqual(
