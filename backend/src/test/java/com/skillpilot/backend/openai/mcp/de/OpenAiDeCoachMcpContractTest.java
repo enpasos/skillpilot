@@ -18,6 +18,7 @@ import com.skillpilot.backend.ai.CoachStateProjection;
 import com.skillpilot.backend.ai.ConversationLanguageGuidance;
 import com.skillpilot.backend.ai.ExamAttemptGuidance;
 import com.skillpilot.backend.ai.FormulaDisplayGuidance;
+import com.skillpilot.backend.ai.OrientationPurposeGuidance;
 import com.skillpilot.backend.ai.CoachToolFacade;
 import com.skillpilot.backend.api.ActiveGoalRequest;
 import com.skillpilot.backend.api.FrontierGoal;
@@ -1319,6 +1320,33 @@ class OpenAiDeCoachMcpContractTest {
                 .doesNotContain("::");
     }
 
+    /**
+     * An orientation shows what the part it opens is about and sparks interest; its entries are topic areas that are
+     * all learned, never paths the learner chooses (Product Owner, 9 December 2026).
+     */
+    @Test
+    void serverInstructionsPresentWhatAnOrientationShowsAsTopicAreasThatAreAllLearned() {
+        assertThat(contract.serverInstructions())
+                .contains("When interactionMode=orientation, do not conduct a subject-matter assessment. "
+                        + OrientationPurposeGuidance.EN + " After the exact goal-title sentence")
+                .doesNotContain("{{ORIENTATION_PURPOSE}}")
+                .doesNotContain("learning map", "selected path", "supplied path", "path choice",
+                        "without selecting a path");
+        assertThat(OrientationPurposeGuidance.EN)
+                .contains("it shows what the part of the curriculum that this goal opens")
+                .contains("are the topic areas of that one part, not alternatives: all of them belong to it and "
+                        + "will be learned; none is chosen or dropped")
+                .contains("never paths, learning paths, routes, tracks or directions")
+                .contains("never present it as a decision about the way ahead")
+                .contains("Only the completion of the orientation is saved")
+                .doesNotContainIgnoringCase("chatgpt");
+        assertThat(OrientationPurposeGuidance.DE)
+                .contains("Alle gehören dazu und werden gelernt, keiner wird gewählt oder abgewählt")
+                .contains("nie Pfade, Lernpfade, Wege, Richtungen oder Schwerpunkte")
+                .contains("Stelle sie nie als Entscheidung über den weiteren Lernweg dar")
+                .contains("Gespeichert wird allein, dass die Orientierung abgeschlossen ist");
+    }
+
     @Test
     void serverInstructionsRunAnExamAsOneAttemptAndSpeakTheLearnersLanguage() {
         assertThat(contract.serverInstructions())
@@ -1396,19 +1424,19 @@ class OpenAiDeCoachMcpContractTest {
                 .contains("stay on the same active goal")
                 .contains("correction and fresh evidence")
                 .contains("interactionMode=orientation")
-                .contains("orientationOutlook as the sole authoritative map")
-                .contains("present every supplied path")
+                .contains("orientationOutlook as the sole authoritative overview of the material ahead")
+                .contains("present every supplied topic area (the entries of paths)")
                 .contains("what the learner will actually learn")
                 .contains("representative later milestones")
                 .contains("practically useful")
-                .contains("Do not invent, add, merge, or substitute paths")
-                .contains("merely names one path starts the motivational dialogue")
+                .contains("Do not invent, add, merge, or substitute topic areas")
+                .contains("merely names one topic area starts the motivational dialogue")
                 .contains("not completion evidence")
                 .contains("one active personal follow-up")
                 .contains("Meaningful engagement with the tailored follow-up or an explicit request to skip onward "
                         + "supplies an orientation completion basis, not the final closure reply")
                 .contains("wait for the learner's next answer before saving")
-                .contains("pass its exact pathId unchanged as orientationPathId")
+                .contains("pass the exact pathId of that entry unchanged as orientationPathId")
                 .contains("unrelated next-goal options is forbidden")
                 .contains("Do not test prior knowledge")
                 .contains("completion marker and never certifies subject mastery")
@@ -1472,12 +1500,12 @@ class OpenAiDeCoachMcpContractTest {
                 .contains("never claim it was durably stored");
 
         assertThat(contract.serverInstructions())
-                .contains("use orientationOutlook as the sole authoritative map",
-                        "A reply that merely names one path starts the motivational dialogue",
-                        "Take up that exact path, connect two to four of its supplied milestones",
+                .contains("use orientationOutlook as the sole authoritative overview",
+                        "A reply that merely names one topic area starts the motivational dialogue",
+                        "Take up that exact topic area, connect two to four of its supplied milestones",
                         "ask one active personal follow-up", "Meaningful engagement with the tailored follow-up",
                         "wait for the learner's next answer before saving",
-                        "pass its exact pathId unchanged as orientationPathId",
+                        "pass the exact pathId of that entry unchanged as orientationPathId",
                         "Do not test prior knowledge", "never certifies subject mastery",
                         "at least two independent checks or genuine multi-step transfer",
                         "form a pair from that context's goalVisualization.goalId",
@@ -1855,6 +1883,11 @@ class OpenAiDeCoachMcpContractTest {
                 assertThat(instruction).contains(locale.equals("de")
                         ? "keine Nachfolgeraufgabe und kein Lernbild"
                         : "Do not show a successor task or image in this feedback turn");
+                // The orientation reminder belongs to the result of an orientation completion only.
+                assertThat(instruction)
+                        .doesNotContain(OrientationPurposeGuidance.AFTER_COMPLETION_DE,
+                                OrientationPurposeGuidance.AFTER_COMPLETION_EN)
+                        .doesNotContain("Themenbereich", "topic area");
                 // Rule 5 of issue #230 in both locales and both cases.
                 String namedGoal = locale.equals("de")
                         ? "Nennt die lernende Person ein anderes Lernziel oder eine Prüfung"
@@ -1981,7 +2014,9 @@ class OpenAiDeCoachMcpContractTest {
                 structured(result, OpenAiDeV1McpContractAdapter.MasteryToolResult.class);
         assertThat(payload.context().activeGoal().goalId()).isEqualTo(selectedEntry.id());
         assertThat(payload.completionHandoff().instruction())
-                .contains("Nennt die lernende Person ein anderes Lernziel oder eine Prüfung");
+                .contains("Nennt die lernende Person ein anderes Lernziel oder eine Prüfung")
+                // The entry that starts is no choice of a direction (Product Owner, 9 December 2026).
+                .contains(OrientationPurposeGuidance.AFTER_COMPLETION_DE);
         verify(coachTools).activateOfferedGoal(
                 LEARNER_ID,
                 new ActiveGoalRequest(selectedEntry.id(), false),
@@ -2191,6 +2226,45 @@ class OpenAiDeCoachMcpContractTest {
         verify(coachTools, never()).setActiveGoal(any(), any());
     }
 
+    /**
+     * The result of an orientation completion reminds the coach that only the completion is saved, no choice and no
+     * direction, in the session's language (Product Owner, 9 December 2026); an ordinary completion does not carry
+     * it ({@link #completionOfferNamesOnlyAnActiveSuccessorInBothLocales}).
+     */
+    @Test
+    void orientationCompletionSavesNoChoiceOfADirectionInBothLocales() {
+        useCurrentContract();
+        FrontierGoal orientation = orientationGoal();
+        FrontierGoal entry = contentGoal("first-entry", "Funktionen und Modelle verstehen");
+        UnifiedLearnerStateResponse before = state("orientActiveGoal", orientation);
+        UnifiedLearnerStateResponse after = goalSelectionState(entry);
+        for (String locale : List.of("de", "en")) {
+            sessionCommunicationLocale = locale;
+            when(coachTools.getLearnerState(LEARNER_ID)).thenReturn(before, after);
+            when(coachTools.setMastery(eq(LEARNER_ID), any(MasteryUpdateRequest.class)))
+                    .thenReturn(new CoachToolFacade.MasteryResult(CoachToolFacade.MasteryStatus.UPDATED,
+                            new MasteryUpdateResponse(true, orientation.id(), 1.0, after.frontier(),
+                                    after.nextAllowedActions(), after.learningState(), after.activeGoal(),
+                                    after.stateMachine(), after.goals()), null, null));
+
+            McpSchema.CallToolResult result = call(
+                    OpenAiDeV1McpContractAdapter.SET_MASTERY, masteryArguments(orientation.id()));
+
+            assertThat(result.isError()).isFalse();
+            String instruction = structured(result, OpenAiDeV1McpContractAdapter.MasteryToolResult.class)
+                    .completionHandoff().instruction();
+            boolean german = locale.equals("de");
+            assertThat(instruction)
+                    .contains(german ? "Bestätige den vereinbarten Abschluss" : "Acknowledge the agreed closure")
+                    .contains(german ? OrientationPurposeGuidance.AFTER_COMPLETION_DE
+                            : OrientationPurposeGuidance.AFTER_COMPLETION_EN)
+                    .doesNotContain(german ? OrientationPurposeGuidance.AFTER_COMPLETION_EN
+                            : OrientationPurposeGuidance.AFTER_COMPLETION_DE);
+        }
+        verify(coachTools, never()).setActiveGoal(any(), any());
+        verify(coachTools, never()).activateOfferedGoal(any(), any(), any());
+    }
+
     @Test
     void anOrientationOptionCannotBeSavedAsAnActiveGoal() {
         FrontierGoal orientation = orientationGoal();
@@ -2327,7 +2401,9 @@ class OpenAiDeCoachMcpContractTest {
                 masteryArguments(orientation.id(), "invented-path"));
 
         assertThat(result.isError()).isTrue();
-        assertThat(result.content().toString()).contains("gehört nicht zur aktuellen Lernlandkarte");
+        assertThat(result.content().toString())
+                .contains("Der genannte Themenbereich gehört nicht zum aktuellen Überblick der Orientierung.")
+                .doesNotContain("Lernlandkarte", "Motivationspfad");
         verify(coachTools, never()).setMastery(any(), any());
         verify(coachTools, never()).setActiveGoal(any(), any());
     }

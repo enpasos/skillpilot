@@ -4,6 +4,7 @@ import com.skillpilot.backend.ai.AssessmentShortcutDiscovery;
 import com.skillpilot.backend.ai.CoachGoalOffer;
 import com.skillpilot.backend.ai.CoachGoalOffers;
 import com.skillpilot.backend.ai.ExamAttemptGuidance;
+import com.skillpilot.backend.ai.OrientationPurposeGuidance;
 import com.skillpilot.backend.completion.CompletionRouteChoices;
 import com.skillpilot.backend.ai.CoachStateProjection;
 import com.skillpilot.backend.service.CoachAutopilotChoiceRequest;
@@ -282,7 +283,8 @@ public class ClaudeV1CoachContextProjector {
         if (isOrientationGoal(activeGoal)) {
             Map<String, Object> orientationOutlook = projectOrientationOutlook(
                     coachToolFacade.getOrientationOutlook(skillpilotId, language),
-                    activeGoal.id());
+                    activeGoal.id(),
+                    language);
             if (orientationOutlook != null) {
                 context.put("orientationOutlook", orientationOutlook);
             }
@@ -793,13 +795,20 @@ public class ClaudeV1CoachContextProjector {
         return coachStateProjection.projectReleasedEvaluationContent(content);
     }
 
-    private Map<String, Object> projectOrientationOutlook(OrientationOutlook outlook, String activeGoalId) {
+    private Map<String, Object> projectOrientationOutlook(
+            OrientationOutlook outlook, String activeGoalId, String language) {
         if (outlook == null
                 || !Objects.equals(activeGoalId, outlook.orientationGoalId())
                 || outlook.paths() == null) {
             return null;
         }
         Map<String, Object> projected = new LinkedHashMap<>();
+        // Product Owner, 9 December 2026: the entries are the topic areas of what the goal opens, all of them
+        // learned, and no direction a learner chooses. The rule stands before the entries in this result, where
+        // it holds at once and for every published skill; the context has no declared output schema, so no tool
+        // definition and no contract fingerprint changes.
+        boolean english = language != null && language.toLowerCase(java.util.Locale.ROOT).startsWith("en");
+        projected.put("instruction", english ? OrientationPurposeGuidance.EN : OrientationPurposeGuidance.DE);
         projected.put("paths", outlook.paths().stream()
                 .filter(Objects::nonNull)
                 .map(path -> {

@@ -8,9 +8,9 @@ Kandidat: `1.2.3` · MCP-Endpunkt: `https://mcp-openai.skillpilot.com/mcp`
 
 Testsuite-SHA-256: `0deacfb94ea7b5f871100f081d3eadffe8aa8f59e2646dedfdbd43192716e7a1`
 
-Vertrags-SHA-256: `cf48c5c693b92ae0750a5b8b0c8176ca1611501f941e3a0172bf94f1e9f300de`
+Vertrags-SHA-256: `2ac1e50e3a9922ef7a48c18a93bd7605549b088ecb67ead75fcf0545597efbd5`
 
-Paket-Snapshot-SHA-256: `2c382fdb5a60e6a287895c66e88d5e7b7e76ac3fd5aa2d262961728c33d2f371`
+Paket-Snapshot-SHA-256: `476c01b5f72f02b514bb7228e3cddce8edef2f68de23a497bae07d151971fe5d`
 
 ## Vorbereitung
 

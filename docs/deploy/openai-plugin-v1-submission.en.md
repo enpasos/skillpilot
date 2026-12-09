@@ -52,6 +52,21 @@ model replay (layer 3 in section 6): it shows nothing visible, skips the card
 rating in P3 and installs no plugin, so the acceptance in the real ChatGPT
 client remains open.
 
+In his check of P2 in the ChatGPT client that day the Product Owner found the
+goal image in order, and he saw the coach present the outlook of the
+orientation as learning paths to choose from. He decided that an orientation
+shows what a unit is about and fixes no direction (decision at the top of
+`AGENTS.md`). The skill and the coaching policy of the candidate changed with
+that rule, so the submission ZIP is a new one, SHA-256
+`c1724de7f14fcf454b399b482c46ff0d02f8897f4507b0779397f97be026e2d4`. The
+package checks ran again on it. The eight portal cases of the morning were
+played with the previous ZIP. With the new ZIP the case runner played P1 and
+P2 against production the same day, which still ran the previous backend:
+both passed with the tool calls of the case file, and in P2 the coach wrote
+"Drei spannende Themenbereiche erwarten dich". All eight are played again
+once production runs the backend that carries the same wording. His check of
+the flashcard in P3 is not reported yet.
+
 Retention as the server showed it on 8 December 2026, from read-only output
 the Product Owner pasted, which is his observation and no recorded trace:
 

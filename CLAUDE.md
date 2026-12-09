@@ -1214,6 +1214,25 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   it can write into the chat, so speech alone shows words (read from the
   client's code). Claude follows after Anthropic's decision. Open: his run in
   voice mode. See the decision at the top of `AGENTS.md`.
+- **An orientation shows what a unit is about and fixes no direction
+  (Product Owner, 9 December 2026)**: an orientation goal conveys what the
+  part of the curriculum it opens is about and what that is good for, and it
+  sparks interest; it never gives the impression that the learner picks a
+  direction that is then pursued for good. The entries of the outlook
+  (`paths` in the data) are topic areas ("Themenbereiche") that are all
+  learned: the coach never calls them paths, routes or directions toward the
+  learner and never says that a choice or direction was saved. Only the
+  completion is stored; in the ChatGPT lane the `pathId` still starts the
+  first offered goal of that entry once, where the learner chooses the next
+  goal. One source, `ai/OrientationPurposeGuidance`. The ChatGPT lane states
+  it in every orientation context, in the completion result, in the server
+  instructions and in the skill of plugin 1.2.3 (new submission ZIP). The
+  Claude lane states it in the orientation context only
+  (`orientationOutlook.instruction`), a tool result that changes no tool
+  definition, server instruction or contract fingerprint; its server
+  instructions and skill follow with Claude plugin 1.2.3. Open: his look at
+  an orientation in both clients after the deployment. See the decision at
+  the top of `AGENTS.md`.
 - **A tool description describes the tool (7 December 2026)**: what it does,
   when it is used, what it takes and returns; never how the coach behaves, no
   outside source of instructions, printable ASCII only. Rules for the coach

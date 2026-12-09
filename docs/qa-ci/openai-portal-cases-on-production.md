@@ -213,6 +213,14 @@ themselves ran the same day on the same production commit: the sample check
 passed for P1, and the case runner passed N2 and P5 in the tool order of the
 case file and removed both CLI sessions.
 
+Later that day the skill and the coaching policy of the candidate changed
+(an orientation presents topic areas and fixes no direction), which made a
+new submission ZIP, SHA-256
+`c1724de7f14fcf454b399b482c46ff0d02f8897f4507b0779397f97be026e2d4`. On the
+same production commit the case runner passed P1 and P2 with it, in the tool
+order of the case file. All eight cases are due again once production runs
+the backend that carries the same wording.
+
 ## Related documents
 
 - [Automated OpenAI dialog regression (DE)](openai-dialog-regression.md):

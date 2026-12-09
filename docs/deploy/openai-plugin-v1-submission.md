@@ -60,6 +60,23 @@ Das ist ein Modell-Replay (Ebene 3 in Abschnitt 6): Es zeigt nichts
 Sichtbares, überspringt die Kartenbewertung in P3 und installiert kein
 Plugin; die Abnahme im echten ChatGPT-Client bleibt offen.
 
+Bei seiner Prüfung von P2 im ChatGPT-Client fand der Product Owner an diesem
+Tag das Lernbild in Ordnung, und er sah, dass der Coach den Ausblick der
+Orientierung als Lernpfade zur Auswahl vorstellte. Er entschied, dass eine
+Orientierung zeigt, worum es in einer Einheit geht, und keine Richtung
+festlegt (Entscheidung am Anfang von `AGENTS.md`). Mit dieser Regel haben
+sich der Skill und die Coaching-Regeln des Kandidaten geändert, das
+Einreichungs-ZIP ist deshalb ein neues, SHA-256
+`c1724de7f14fcf454b399b482c46ff0d02f8897f4507b0779397f97be026e2d4`. Die
+Paketprüfungen sind darauf erneut gelaufen. Die acht Portalfälle des
+Vormittags wurden mit dem vorherigen ZIP gespielt. Mit dem neuen ZIP hat ein
+echtes Modell am selben Tag P1 und P2 über die Codex CLI gegen die Produktion
+gespielt, auf der noch das vorherige Backend lief: Beide bestanden mit den
+Werkzeugaufrufen der Falldatei, und in P2 schrieb der Coach „Drei spannende
+Themenbereiche erwarten dich“. Alle acht werden erneut gespielt, sobald auf der Produktion
+das Backend mit demselben Wortlaut läuft. Seine Prüfung der Karteikarte in P3
+ist noch nicht berichtet.
+
 Aufbewahrung, wie der Server sie am 8. Dezember 2026 zeigte, nach einer nur
 lesenden Ausgabe, die der Product Owner eingefügt hat; das ist seine
 Beobachtung und kein aufgezeichneter Nachweis:
