@@ -5,21 +5,23 @@
   "candidateVersion": "1.2.3",
   "format": "Portal-shaped non-secret review worksheet; no documented portal JSON import/API is assumed.",
   "sourceBindings": {
+    "recipesPath": "ai/openai plugin/skillpilot-coach/submission/review-recipes.json",
+    "recipesSha256": "17f16a5b68a84c3953a68057b6743120c63d44206e90d09f20883c312dec985e",
     "justificationsPath": "ai/openai plugin/skillpilot-coach/submission/annotation-justifications.json",
     "contractPath": "contracts/drafts/openai/skillpilot-coach/1.2.3-SNAPSHOT/contract/contract.json",
     "suitePath": "ai/openai plugin/skillpilot-coach/submission/review-cases.json",
     "manifestPath": "ai/openai plugin/skillpilot-coach/.codex-plugin/plugin.json",
     "metadataPath": "ai/openai plugin/skillpilot-coach/submission/portal-metadata.json",
     "snapshotManifestPath": "contracts/drafts/openai/skillpilot-coach/1.2.3-SNAPSHOT/snapshot-manifest.json",
-    "snapshotManifestSha256": "7e3949068fa68910ccf58306096974767681f9efe5dbac47fd8b3c255cc611fe",
-    "suiteSha256": "ac38e0fc97f7f07dacd59e58524873214af7490eb20eff169263fb060174f4f9",
-    "contractSha256": "9a657f006d14f62fb81ba29451a80d0168eefd5f6776d4925029a7347f8eb715",
+    "snapshotManifestSha256": "160b8a70a107085a9380e23a637fc9e998237ca059e4d56cd365e8e22f78e56d",
+    "suiteSha256": "0deacfb94ea7b5f871100f081d3eadffe8aa8f59e2646dedfdbd43192716e7a1",
+    "contractSha256": "d8cbbab1a97da91c1bc6b7ea2da1e6d350a0cc3ce07e1d855f19f8fa5879016f",
     "manifestSha256": "5c34f59d9db811302f5c9ebb875fa6b114bcd78ddf5729747b584a7df11b043e",
     "mcpSha256": "c829bb6d416d2a6fb31533e5698af0fa5ea6d11b3a36b92e28bcf2bc291a2b5a",
-    "metadataSha256": "57d9d614b8de2f8ce711723217d49f06216b8e099c9587a5371a47d70657c831",
+    "metadataSha256": "68e3c81433c7ee5e8ad6c8348690985fbcc9609aa0fdaacca8ff7729e2583772",
     "justificationsSha256": "e80a2af81be18531919a32ae78384874772991e10c3ccab4b56c1a0697c51431"
   },
-  "generatedDraftSha256": "f9b3810f6b732606d2f578a017a9ce05b0e826d4a5dd8b711e9333f44bfe7d43",
+  "generatedDraftSha256": "b94b19c007b52f93e0999d397539aae8063270f20ae551d5ce0774b0f503b891",
   "starterPrompts": [
     "Where do I start my first SkillPilot lesson?"
   ],
@@ -545,6 +547,34 @@
       "mimeType": "text/html;profile=mcp-app",
       "name": "skillpilot-memory-card-practice-v1-current",
       "title": "SkillPilot flashcard learning",
+      "uri": "ui://skillpilot/coach/v1/sha256-f96bbd79c5dbfc93763ff3df688c9f1d84fc5eb93325ae6d5cbc01f9488d1cf0/memory-card-practice.html"
+    },
+    {
+      "description": "Interactive, private flashcard practice for the active memory goal or a learning unit.",
+      "icons": [],
+      "meta": {
+        "openai/widgetCSP": {
+          "redirect_domains": [
+            "https://skillpilot.com"
+          ],
+          "resource_domains": []
+        },
+        "openai/widgetDescription": "Interactive SkillPilot flashcard learning for the active memory goal or a learning unit.",
+        "openai/widgetDomain": "https://mcp-openai.skillpilot.com",
+        "openai/widgetPrefersBorder": true,
+        "ui": {
+          "csp": {
+            "redirectDomains": [
+              "https://skillpilot.com"
+            ]
+          },
+          "domain": "https://mcp-openai.skillpilot.com",
+          "prefersBorder": true
+        }
+      },
+      "mimeType": "text/html;profile=mcp-app",
+      "name": "skillpilot-memory-card-practice-v1-retained-fb2957bf",
+      "title": "SkillPilot flashcard learning",
       "uri": "ui://skillpilot/coach/v1/sha256-fb2957bf97ff084d8b7efc66b44b6e78c30d98e73e4272f4462ec5239a000b6f/memory-card-practice.html"
     }
   ],
@@ -841,15 +871,20 @@
   "manualStepsRequired": [
     "Roll out and verify the actual current candidate at the source-defined public MCP endpoint before a fresh portal scan; a local export does not update production.",
     "Build and audit the complete current-candidate submission ZIP, select Upload new or existing plugin, and upload it through With MCP. Do not reuse a development integration ID or OAuth client from a previous export.",
-    "Inspect imported Metadata & Skills, review cases and release notes. Resolve automated package/skill findings by updating the source and uploading a new complete ZIP; an MCP rescan does not update packaged skills.",
+    "Compare the imported listing, skill picker texts and eight portal cases (P1–P5, N1–N3) with the 1.2.3 texts approved by the Product Owner on 8 December 2026. Inspect the release notes and resolve any package or skill findings through a new complete ZIP.",
     "Connect the one declared public MCP server, inspect the package-imported OAuth configuration, complete domain verification and authentication, and resolve MCP setup/tool-scan findings. Never weaken client-profile or learner-session checks.",
-    "Open: the Product Owner must choose and verify immediately usable reviewer access to prepared sample learners. SkillPilot has no password accounts. Reviewers must need no signup, configuration, MFA or private network. Keep access details in secure portal fields.",
+    "The small first-party review login is implemented. Deploy it, configure the OpenAI entrance, verify it externally and rehearse a positive case from a clean browser before entering reviewer details.",
+    "Login URL: https://skillpilot.com/review",
+    "Username: <Product Owner’s configured review username, entered only in OpenAI’s secure Username field>",
+    "Password: <Product Owner’s review password, entered only in OpenAI’s secure Password field>",
+    "Sign-in steps: Open https://skillpilot.com/review and sign in with the username and password from these review details. Choose the positive case you are testing, select Prepare this sample, and check its starting state. Accept the terms if prompted. Choose Start learning yourself, then confirm ChatGPT eligibility if prompted. Copy the complete prepared message. Open a new ChatGPT chat, choose SkillPilot Coach, paste the message and send it. A learning session ends after 24 hours at the latest. To repeat a case with fresh data, choose Start this case again. The three negative cases start in a fresh chat and need no sample.",
     "Open: after deployment, run the review cases on Desktop, web and a real mobile client. For each host record its version and approval settings, whether it prompts before a write, and the result of allowing or cancelling. Verify the persisted rating from the flashcard component.",
     "Open: record the deployed 1.2.3 learner journey and verify that reviewers can play the recording. Keep the candidate demo URL empty until then.",
-    "Open: the Product Owner must verify the business identity and an eligible project without EU data residency, decide supported countries, and approve the listing, age boundaries and legal attestations.",
-    "Open: the operator must confirm log and backup retention periods for the Product Owner’s privacy review.",
+    "The Product Owner observed on 8 December 2026 that the organization's business verification is approved and that its project has global data residency. He set no country restriction the same day; the package names no country list. Open: decide age boundaries and complete the legal attestations in the portal.",
+    "The Product Owner read the retention of dumps and logs on the server on 8 December 2026 and installed the daily removal of database dumps. Open: a time limit for the system journal, the hoster's snapshots and the retention wording of the privacy notice.",
     "Inspect ZIP-managed test cases in Review information; edit their source and upload again to change them. Where a saved portal export is available, audit it locally against the worksheet and check remaining settings directly.",
-    "Approval, submission and publication are external actions; none is performed or inferred by this generator."
+    "Keep the four activity insertions approved by the Product Owner on 8 December 2026 on hold. He decided that day for one rule in every lane (every successful coach call restarts the period); it is built for the Claude connector and the Gemini beta after Anthropic's decision on the connector, and the insertions go online with that deployment. The submission does not wait for it. Apply the fourteen approved directory replacements after observing public directory publication, with a new terms version and effective date.",
+    "Submission requires explicit authorization. OpenAI review and publication remain separate external steps."
   ],
   "evidence": {
     "sourceValidation": "generated",

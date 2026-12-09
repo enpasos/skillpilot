@@ -14,6 +14,7 @@ export const serviceWorkerNavigationFallbackDenylist = [
   /^\/api(?:\/|$)/,
   /^\/internal(?:\/|$)/,
   /^\/learner(?:\/|\?|$)/,
+  /^\/review(?:\/|\?|$)/,
   /^\/quickstart(?:\/|\?|$)/,
   /^\/learning-map(?:\/|\?|$)/,
   /^\/coaching(?:\/|\?|$)/,

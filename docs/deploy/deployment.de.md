@@ -434,6 +434,53 @@ den Server lesen kann.
   Warnung aus. Diese Option existiert für Notfälle, in denen die Datenbank selbst für
   `pg_dump` nicht erreichbar ist; der Produktionseinstiegspunkt setzt sie niemals.
 
+**Tägliche Löschung alter Dumps.** `scripts/backup_db.sh` entfernt alte Dumps
+nur, wenn ein Deployment läuft; ohne Deployments bliebe ein Dump also länger
+als 30 Tage liegen. Ein `cron`-Eintrag des deployenden Benutzers entfernt
+deshalb täglich um 03:17 Uhr alle Dumps, die 31 Tage oder älter sind,
+unabhängig davon, ob deployt wird. Ein Dump lebt dann höchstens knapp 32 Tage.
+Der Eintrag wird einmal je Server als der deployende Benutzer eingerichtet:
+
+```bash
+(
+umask 077
+D="$HOME/skillpilot-db-backups"
+P='*_20??-??-??_??-??-??.sql'
+M='# skillpilot-dump-prune'
+F=/usr/bin/find; C=/usr/bin/crontab
+[ -x "$F" ] && [ -x "$C" ] || { echo "ABBRUCH: $F oder $C fehlt"; exit 1; }
+[ -d "$D" ] && [ ! -L "$D" ] || { echo "ABBRUCH: $D fehlt - bitte als der Benutzer ausfuehren, der deployt"; exit 1; }
+case "$D" in *[^A-Za-z0-9/_.-]*) echo "ABBRUCH: Sonderzeichen im Pfad $D"; exit 1;; esac
+n="$("$F" "$D" -maxdepth 1 -type f -name "$P" | wc -l)"
+[ "$n" -ge 1 ] || { echo "ABBRUCH: kein Dump in $D"; exit 1; }
+systemctl is-active --quiet cron || systemctl is-active --quiet crond || { echo "ABBRUCH: der cron-Dienst laeuft nicht"; exit 1; }
+old="$("$C" -l 2>&1)"; rc=$?
+if [ "$rc" -ne 0 ]; then
+  case "$old" in *"no crontab for"*) old="";; *) echo "ABBRUCH: crontab nicht lesbar"; exit 1;; esac
+fi
+printf '%s\n' "$old" > "$HOME/crontab-vor-dump-loeschung.txt"
+L="17 3 * * * $F $D -maxdepth 1 -type f -name '$P' -mtime +30 -delete $M"
+{ [ -n "$old" ] && printf '%s\n' "$old" | grep -vF "$M"; printf '%s\n' "$L"; } | "$C" - || { echo "ABBRUCH: crontab nicht geschrieben"; exit 1; }
+[ "$("$C" -l | grep -cFx "$L")" = 1 ] || { echo "FEHLER: Zeile steht nicht genau einmal in der crontab"; exit 1; }
+echo "Dumps: $n, davon aelter als 30 Tage: $("$F" "$D" -maxdepth 1 -type f -name "$P" -mtime +30 | wc -l)"
+echo "EINGERICHTET"
+)
+```
+
+Der Block schreibt nichts, wenn das Dump-Verzeichnis fehlt oder keinen Dump
+enthält, wenn `cron` nicht läuft oder wenn die crontab nicht lesbar ist. Er
+behält jede andere crontab-Zeile, legt die bisherige crontab in
+`~/crontab-vor-dump-loeschung.txt` ab und gibt die Zahl der Dumps und
+`EINGERICHTET` aus. Ein erneuter Lauf ersetzt die eigene Zeile. Auf dem
+Produktionsserver hat der Product Owner den Eintrag am 8. Dezember 2026
+eingerichtet und 100 Dumps gemeldet, keinen älter als 30 Tage. So wird der
+Eintrag wieder entfernt:
+
+```bash
+( C=/usr/bin/crontab; M='# skillpilot-dump-prune'; old="$("$C" -l)" || { echo "ABBRUCH: crontab nicht lesbar"; exit 1; }
+  printf '%s\n' "$old" | grep -vF "$M" | "$C" - ; "$C" -l | grep -qF "$M" && echo "FEHLER: Zeile steht noch in der crontab" || echo "ENTFERNT" )
+```
+
 **Wiederherstellung (Restore)** in eine leere Datenbank derselben PostgreSQL-Hauptversion bei
 gestopptem Backend:
 

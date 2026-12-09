@@ -45,6 +45,7 @@ import com.skillpilot.backend.openai.mcp.de.OpenAiDeCoachContextProjector;
 import com.skillpilot.backend.openai.mcp.de.OpenAiDeCoachIdentityResolver;
 import com.skillpilot.backend.openai.mcp.de.OpenAiDeMcpTelemetry;
 import com.skillpilot.backend.service.CoachAutopilotChoiceRequest;
+import com.skillpilot.backend.service.LearnerService;
 import com.skillpilot.backend.service.StoredUnitIds;
 import com.skillpilot.backend.service.OpenAiDeLearningSessionRequiredException;
 import com.skillpilot.backend.service.LearnerLearningPlanService.CoachPlanGoal;
@@ -1661,6 +1662,22 @@ public final class OpenAiDeV1McpContractAdapter {
                         "instruction", conflictInstruction));
     }
 
+    // The start result hands the practice over to the component. What the coach does from then on must hold at
+    // once, also where the host passes on only part of the server instructions, so it stands in this result: an
+    // open microphone turns thinking aloud into a turn, and every coach reply or repeated start call takes the
+    // card out of the learner's view.
+    private static final String MEMORY_PRACTICE_HANDOVER_DE =
+            "Die lernende Person übt dort jetzt allein: antworte mit höchstens einem kurzen Satz und warte dann. "
+                    + "Lautes Denken, ein Selbstgespräch, eine Pause oder Stille ist kein Auftrag: rufe dann kein "
+                    + "Werkzeug auf, zeige oder nenne keine Karte und speichere keine Bewertung. Beantworte eine "
+                    + "ausdrückliche Frage kurz und lass die Übung offen. Öffne die Karteikarten nur dann erneut, "
+                    + "wenn die lernende Person ausdrücklich darum bittet.";
+    private static final String MEMORY_PRACTICE_HANDOVER_EN =
+            "The learner now practises there alone: reply with at most one short sentence, then wait. Thinking "
+                    + "aloud, self-talk, a pause or silence asks for nothing: call no tool then, show or name no "
+                    + "card and record no rating. Answer an explicit question briefly and leave the practice open. "
+                    + "Open the flashcards again only when the learner explicitly asks for that.";
+
     private McpSchema.CallToolResult memoryPracticeResult(
             MemoryPracticeResponse response,
             String cockpitUrl,
@@ -1728,6 +1745,12 @@ public final class OpenAiDeV1McpContractAdapter {
                                 "Für heute sind keine Karteikarten mehr fällig. Das Lernkartenziel wurde dadurch "
                                         + "nicht als beherrscht markiert.",
                                 "No more flashcards are due today. This did not mark the memory goal as mastered.")
+                        : includePrivateBatch
+                        ? localized(metadata,
+                                "Karteikartenlernen in der eigenen Komponente bereitgestellt. "
+                                        + MEMORY_PRACTICE_HANDOVER_DE,
+                                "Flashcard learning provided in its dedicated component. "
+                                        + MEMORY_PRACTICE_HANDOVER_EN)
                         : localized(metadata,
                                 "Karteikartenlernen in der eigenen Komponente bereitgestellt.",
                                 "Flashcard learning provided in its dedicated component."),
@@ -3536,7 +3559,17 @@ public final class OpenAiDeV1McpContractAdapter {
             OpenAiDeV1SessionMetadata metadata) {
         int status = exception.getStatusCode().value();
         if (status == 409) {
-            return conflictResult(metadata);
+            McpSchema.CallToolResult conflict = conflictResult(metadata);
+            if (REVIEW_MEMORY_PRACTICE_CARD.equals(toolName)
+                    && LearnerService.MEMORY_PRACTICE_CARD_NOT_DUE_REASON.equals(exception.getReason())) {
+                return McpSchema.CallToolResult.builder()
+                        .isError(true)
+                        .content(conflict.content())
+                        .structuredContent(conflict.structuredContent())
+                        .meta(Map.of("skillpilotMemoryCardError", "CARD_NOT_DUE"))
+                        .build();
+            }
+            return conflict;
         }
         if (status == 401) {
             telemetry.recordOperational(Event.UNAUTHORIZED);

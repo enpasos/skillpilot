@@ -676,10 +676,12 @@ Before treating that template as release evidence:
    syncing changes back.
 3. Calibrate only the external ChatGPT locator variables against the current
    UI; SkillPilot's own selectors/accessible labels are repository-owned.
-4. Let `review-build` create one fresh disposable learner for each P2–P5 and D1 video
-   chapter through the public first-party endpoints. It prepares the normal
-   reviewed state, then records every launch through the real SkillPilot
-   WebGUI. Each click creates that chapter's fresh 24-hour learning session and
+4. `review-build` creates a fresh learner for each positive portal case P1–P5
+   from [the review sample recipes](../../ai/openai%20plugin/skillpilot-coach/submission/review-recipes.json).
+   It also prepares D1, the separate two-subject plan used by the video. All six
+   preparations use public first-party endpoints. The recording launches the
+   chapters in the selected blueprint through the SkillPilot WebGUI. Each click
+   creates that chapter's fresh learning session, lasting up to 24 hours, and
    passes its prepared message to ChatGPT through the product URL. The fixture
    code never creates a learning session or constructs a ChatGPT start URL.
    After the run it deletes every learner ID that the public CREATE endpoint

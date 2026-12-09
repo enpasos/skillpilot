@@ -191,7 +191,7 @@ public class GoalFeedbackPublicProtectionFilter extends OncePerRequestFilter {
      * and X-Forwarded-For is ignored completely. Missing, duplicate or invalid
      * X-Real-IP values fail closed to the raw transport peer's shared bucket.
      */
-    private static String rateLimitClient(HttpServletRequest request) {
+    public static String rateLimitClient(HttpServletRequest request) {
         HttpServletRequest rawRequest = RawHttpServletRequest.unwrap(request);
         if (rawRequest == null) {
             return null;

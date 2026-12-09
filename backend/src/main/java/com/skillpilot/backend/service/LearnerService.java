@@ -140,6 +140,7 @@ import org.springframework.core.io.Resource;
 @Service
 public class LearnerService {
 
+    public static final String MEMORY_PRACTICE_CARD_NOT_DUE_REASON = "Card is not due for memory practice.";
     private static final int MEMORY_PRACTICE_BATCH_LIMIT = 20;
     private static final double PLANNING_SCOPE_MASTERY_THRESHOLD = Mastery.LEGACY_MASTERED_THRESHOLD;
 
@@ -2529,7 +2530,7 @@ public class LearnerService {
         if (!SrsCardSelection.due(card, context.states().get(card.id()), context.release(), reviewedAt)) {
             throw new ResponseStatusException(
                     org.springframework.http.HttpStatus.CONFLICT,
-                    "Card is not due for memory practice.");
+                    MEMORY_PRACTICE_CARD_NOT_DUE_REASON);
         }
 
         Map<String, Object> cardState = requireCardStateStore().updateCards(skillpilotId, context.goal().getId(),
@@ -5165,9 +5166,88 @@ public class LearnerService {
      * saved, not when it is read (Product Owner, 7 December 2026): a stored plan whose
      * order a later prerequisite of the catalog contradicts stays valid, and every path
      * that offers one of its goals still asks the learner's frontier.
+     *
+     * <p>One call of the coach asks this many times for the same plan (issue #212). Within one transaction the answer
+     * is therefore reused for exactly the same inputs ({@link PlanCompatibilityKey}): the learner, the selected
+     * curriculum and the stored text of the Personal Curriculum (Land, stage, subjects, course, extensions), the reading
+     * of a backup without the course rule of tasks, and the plan's curriculum, subject and stored blocks. A write in the
+     * same transaction that changes one of them gives another key and so a new check. Results, cards, the focus, the
+     * active goal, the completion route and the learner's settings are no inputs of the check. The answer is reused
+     * only while the catalog's generation is fixed ({@link #catalogGenerationFixed()}); otherwise every call is
+     * evaluated anew, as before.</p>
      */
     @Transactional(readOnly = true)
     public boolean isLearningPlanCompatible(
+            String skillpilotId,
+            String capturedCurriculumId,
+            String landscapeId,
+            List<LearnerLearningPlanApi.Block> capturedBlocks) {
+        ProjectionComputationCache cache = transactionProjectionCache();
+        PlanCompatibilityKey key = cache == null || !catalogGenerationFixed() ? null
+                : planCompatibilityKey(skillpilotId, capturedCurriculumId, landscapeId, capturedBlocks);
+        if (key == null) {
+            return evaluateLearningPlanCompatibility(skillpilotId, capturedCurriculumId, landscapeId, capturedBlocks);
+        }
+        Boolean known = cache.planCompatibility.get(key);
+        if (known != null) return known;
+        boolean compatible = evaluateLearningPlanCompatibility(
+                skillpilotId, capturedCurriculumId, landscapeId, capturedBlocks);
+        cache.planCompatibility.put(key, compatible);
+        return compatible;
+    }
+
+    /**
+     * Whether the catalog the check reads cannot change while the application runs: the landscapes (read directly, for
+     * example the subject of a goal), the goal mappings they are built with and the decks the learner's results read,
+     * each one package generation or pinned at start. In the repository mode without the completion system nothing is
+     * pinned and a changed file is reloaded at once, also within one transaction (review of issue #212).
+     */
+    private boolean catalogGenerationFixed() {
+        return landscapeService.runtimeGenerationFixed() && goalMappingService.runtimeGenerationFixed()
+                && deckResourceService.runtimeGenerationFixed();
+    }
+
+    /**
+     * Everything {@link #evaluateLearningPlanCompatibility} reads that can change while the application runs with a
+     * fixed catalog (issue #212). The blocks are a copy that nobody can change afterwards.
+     */
+    private record PlanCompatibilityKey(String skillpilotId, String selectedCurriculum, String personalCurriculum,
+            boolean withoutCourseRuleOfTasks, String capturedCurriculumId, String landscapeId,
+            List<LearnerLearningPlanApi.Block> blocks) { }
+
+    /**
+     * The key of a check, or null when there is no learner or no blocks to name: that check is not reused, and the
+     * check itself answers as before. The learner is read as the check reads it.
+     */
+    private PlanCompatibilityKey planCompatibilityKey(String skillpilotId, String capturedCurriculumId,
+            String landscapeId, List<LearnerLearningPlanApi.Block> capturedBlocks) {
+        if (skillpilotId == null || capturedBlocks == null) return null;
+        Learner learner;
+        try {
+            learner = getLearner(skillpilotId);
+        } catch (ResponseStatusException missing) {
+            return null;
+        }
+        List<LearnerLearningPlanApi.Block> blocks = new ArrayList<>(capturedBlocks.size());
+        for (LearnerLearningPlanApi.Block block : capturedBlocks) {
+            blocks.add(block == null ? null : new LearnerLearningPlanApi.Block(block.id(), block.kind(), block.goalId(),
+                    block.title(), block.startDate(), block.endDate(), block.date(), unchangeableCopy(block.atomicGoalIds()),
+                    unchangeableCopy(block.goalIds()), block.active(), block.unitAssignment()));
+        }
+        return new PlanCompatibilityKey(skillpilotId, learner.getSelectedCurriculum(), learner.getPersonalCurriculum(),
+                WITHOUT_COURSE_RULE_OF_TASKS.get(), capturedCurriculumId, landscapeId,
+                Collections.unmodifiableList(blocks));
+    }
+
+    private static List<String> unchangeableCopy(List<String> values) {
+        return values == null ? null : Collections.unmodifiableList(new ArrayList<>(values));
+    }
+
+    /**
+     * The check of {@link #isLearningPlanCompatible} itself, evaluated anew on every call. A test that mocks this
+     * service and wants the real check without the reuse lets this method run its real code.
+     */
+    boolean evaluateLearningPlanCompatibility(
             String skillpilotId,
             String capturedCurriculumId,
             String landscapeId,
@@ -14424,6 +14504,9 @@ public class LearnerService {
      * suspension for REQUIRES_NEW; it stores no learner/mastery/session state.
      * Configuration changes create another exact key, and completion discards
      * all results. No request or transaction can reuse a preceding one's cache.
+     * The compatibility of a stored plan is kept under every input it reads
+     * ({@link PlanCompatibilityKey}), the learner's stored curriculum text
+     * included, so a write within the transaction gives another key.
      */
     private static final class ProjectionComputationCache implements TransactionSynchronization {
         private final LearnerService owner;
@@ -14432,6 +14515,7 @@ public class LearnerService {
                 new java.util.IdentityHashMap<>();
         private final Map<CurriculumConfigurationKey, PersonalizationPlan> personalizationPlans = new HashMap<>();
         private final Map<OfferingScopeKey, Optional<Map<String, String>>> offeringScopes = new HashMap<>();
+        private final Map<PlanCompatibilityKey, Boolean> planCompatibility = new HashMap<>();
 
         private ProjectionComputationCache(LearnerService owner) {
             this.owner = owner;
@@ -14443,6 +14527,7 @@ public class LearnerService {
             legacySourceGoalIds.clear();
             personalizationPlans.clear();
             offeringScopes.clear();
+            planCompatibility.clear();
         }
     }
 

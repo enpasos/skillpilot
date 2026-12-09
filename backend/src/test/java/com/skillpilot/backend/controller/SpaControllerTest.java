@@ -2,6 +2,7 @@ package com.skillpilot.backend.controller;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.forwardedUrl;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.header;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 import org.junit.jupiter.api.BeforeEach;
@@ -17,6 +18,16 @@ class SpaControllerTest {
     @BeforeEach
     void setUp() {
         mockMvc = MockMvcBuilders.standaloneSetup(new SpaController(new DefaultResourceLoader())).build();
+    }
+
+    @Test
+    void reviewLoginAndCaseLinksAreUnindexedSpaRoutes() throws Exception {
+        for (String path : new String[]{"/review", "/review/P3"}) {
+            mockMvc.perform(get(path))
+                    .andExpect(status().isOk())
+                    .andExpect(header().string("X-Robots-Tag", "noindex"))
+                    .andExpect(forwardedUrl("/index.html"));
+        }
     }
 
     @Test

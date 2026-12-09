@@ -1778,12 +1778,10 @@ class OpenAiDeCoachEndToEndIntegrationTest {
 
     @Test
     void p3FreshPhysicsLearnerPractisesAndChecksTheReleasedUnitCard() throws Exception {
-        String token = prepareFreshPhysicsLearner();
-        HttpResponse<String> narrow = postJson("/api/ui/learners/" + encode(PERMANENT_SKILLPILOT_ID) + "/scope",
-                scopeArguments(List.of(MOMENTUM_FOCUS_ID)), Map.of());
-        assertThat(narrow.statusCode()).withFailMessage(narrow.body()).isEqualTo(200);
-        String session = startReviewSession("p3");
-        assertThat(persistedScopeGoalIds()).containsExactly(MOMENTUM_FOCUS_ID);
+        ReviewSample sample = ReviewSample.prepare("P3", port, objectMapper);
+        String token = authorizeReviewClient(false, CLIENT_ID, CALLBACK).required("access_token").asText();
+        String session = sample.startLearning();
+        assertThat(persistedScopeGoalIds(sample.learnerId())).containsExactly(MOMENTUM_FOCUS_ID);
         JsonNode initial = readReviewStartContext(token, session);
         assertThat(initial.has("activeGoal")).as("initial context: %s", initial).isFalse();
         assertThat(initial.path("cardStep").path("dueCards").asInt()).isZero();
@@ -1796,7 +1794,7 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         // Interest in the gliders closes the opening positively. Only the next learner reply saves it.
         JsonNode reaction = successfulTool(token, 403, OpenAiDeV1McpContractAdapter.GET_CONTEXT, "{}", session);
         assertThat(reaction.at("/activeGoal/goalId").asText()).isEqualTo(MOMENTUM_OPENING_ID);
-        assertThat(masteryRepository.findByLearner_SkillpilotId(PERMANENT_SKILLPILOT_ID)).isEmpty();
+        assertThat(masteryRepository.findByLearner_SkillpilotId(sample.learnerId())).isEmpty();
         successfulTool(token, 404, OpenAiDeV1McpContractAdapter.GET_CONTEXT, "{}", session);
         JsonNode afterOpening = successfulTool(token, 405, OpenAiDeV1McpContractAdapter.SET_MASTERY,
                 objectMapper.createObjectNode().put("goalId", MOMENTUM_OPENING_ID).toString(), session).path("context");
@@ -1826,18 +1824,29 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         assertThat(cards.get(0).path("id").asText()).isEqualTo("physics_e_cov_092");
         assertThat(cards.get(0).path("front").asText()).contains("Einzelimpulse und Gesamtimpuls");
         assertThat(practice.path("structuredContent").toString()).doesNotContain("Einzelimpulse und Gesamtimpuls", "reviewCapability");
-        Map<String, Double> previousMastery = learnerService.getMastery(PERMANENT_SKILLPILOT_ID);
+        Map<String, Double> previousMastery = learnerService.getMastery(sample.learnerId());
         JsonNode card = cards.get(0);
-        successfulTool(token, 408, OpenAiDeV1McpContractAdapter.REVIEW_MEMORY_PRACTICE_CARD,
-                objectMapper.createObjectNode().put("goalId", practiceAction.at("/arguments/goalId").asText())
-                        .put("cardId", card.path("id").asText())
-                        .put("reviewCapability", card.path("reviewCapability").asText())
-                        .put("rating", "known").toString(), session);
+        String reviewTool = OpenAiDeV1McpContractAdapter.REVIEW_MEMORY_PRACTICE_CARD;
+        String reviewArguments = objectMapper.createObjectNode().put("goalId", practiceAction.at("/arguments/goalId").asText())
+                .put("cardId", card.path("id").asText()).put("reviewCapability", card.path("reviewCapability").asText())
+                .put("rating", "known").toString();
+        long ratedVersion = successfulTool(token, 408, reviewTool, reviewArguments, session).required("stateVersion").asLong();
+        // callTool supplies the current revision and a fresh clientRequestId for each rating.
+        JsonNode refused = result(callTool(token, 4081, reviewTool, reviewArguments, session), true);
+        assertThat(refused.at("/structuredContent/code").asText()).isEqualTo("STATE_CONFLICT");
+        assertThat(refused.at("/_meta/skillpilotMemoryCardError").asText()).isEqualTo("CARD_NOT_DUE");
+        assertThat(refused.at("/structuredContent/stateVersion").asLong(-1)).isEqualTo(ratedVersion);
+        ObjectNode reload = practiceAction.required("arguments").deepCopy();
+        reload.put("expectedStateVersion", ratedVersion);
+        JsonNode refreshed = result(callTool(token, 4082, practiceAction.required("tool").asText(), reload.toString(), session));
+        assertThat(refreshed.at("/structuredContent/stateVersion").asLong(-1)).isEqualTo(ratedVersion);
+        assertThat(refreshed.at("/structuredContent/completed").asBoolean()).isTrue();
+        assertThat(refreshed.required("_meta").required("skillpilotMemoryCard").required("cardBatch").required("cards")).isEmpty();
         JsonNode afterPractice = successfulTool(token, 409, OpenAiDeV1McpContractAdapter.GET_CONTEXT, "{}", session);
         assertThat(afterPractice.at("/cardStep/dueCards").asInt(-1)).isZero();
         assertThat(afterPractice.at("/cardStep/boxCards").asInt()).isEqualTo(1);
         assertThat(afterPractice.at("/cardStep/proposeCheck").asBoolean()).isFalse();
-        assertThat(learnerService.getMastery(PERMANENT_SKILLPILOT_ID)).isEqualTo(previousMastery);
+        assertThat(learnerService.getMastery(sample.learnerId())).isEqualTo(previousMastery);
 
         JsonNode checkAction = afterPractice.at("/cardStep/checkAction");
         assertThat(checkAction.path("tool").asText()).isEqualTo(OpenAiDeV1McpContractAdapter.START_RECALL);
@@ -1863,7 +1872,7 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         assertThat(receipt.path("passedAssessments").asInt()).isEqualTo(1);
         assertThat(receipt.path("masterySaved").asBoolean()).isFalse();
         assertThat(receipt.at("/continuation/action").asText()).isEqualTo("returnToUnitContext");
-        assertThat(learnerService.getMastery(PERMANENT_SKILLPILOT_ID)).isEqualTo(previousMastery);
+        assertThat(learnerService.getMastery(sample.learnerId())).isEqualTo(previousMastery);
         assertThat(receipt.at("/continuation/consentRequired").asBoolean()).isTrue();
         JsonNode afterRecall = receipt.required("context");
         assertThat(afterRecall.path("options").findValuesAsText("label")).containsExactly(
@@ -1890,18 +1899,16 @@ class OpenAiDeCoachEndToEndIntegrationTest {
     void p2GrowthInterestClosesTheUpperStageOrientationAndRendersTheNextGoal() throws Exception {
         String orientation = "71cec9fb-3751-4d61-8b34-c5adbbf6e5f2";
         String foundation = "65365dce-f33f-49d8-9516-42f75883aa86";
-        prepareReviewAutoPilot();
-        configureHessianReviewSubject(MATHEMATICS_CURRICULUM_ID, "LK");
-        prepareReviewActiveGoal(orientation);
+        ReviewSample sample = ReviewSample.prepare("P2", port, objectMapper);
         String token = authorizeReviewClient(false, CLIENT_ID, CALLBACK).required("access_token").asText();
-        String session = startReviewSession("p2");
+        String session = sample.startLearning();
         JsonNode start = readReviewStartContext(token, session);
         assertThat(start.at("/activeGoal/goalId").asText()).isEqualTo(orientation);
         assertThat(start.at("/orientationOutlook/paths").valueStream()
                 .filter(path -> "change-and-models".equals(path.path("pathId").asText()))
                 .map(path -> path.path("title").asText()).toList())
                 .containsExactly("Veränderung, Wachstum und Modelle");
-        assertThat(masteryRepository.findByLearner_SkillpilotId(PERMANENT_SKILLPILOT_ID)).isEmpty();
+        assertThat(masteryRepository.findByLearner_SkillpilotId(sample.learnerId())).isEmpty();
         renderReviewGoal(token, session, start, start.required("stateVersion").asLong());
 
         // The interest, example, graph question and separate closing reply each start from fresh context.
@@ -1914,7 +1921,7 @@ class OpenAiDeCoachEndToEndIntegrationTest {
                 objectMapper.createObjectNode().put("goalId", orientation)
                         .put("orientationPathId", "change-and-models").toString(), session);
         JsonNode successor = saved.required("context");
-        assertThat(masteryRepository.findByLearner_SkillpilotId(PERMANENT_SKILLPILOT_ID))
+        assertThat(masteryRepository.findByLearner_SkillpilotId(sample.learnerId()))
                 .singleElement().satisfies(row -> assertThat(row.getId().getGoalKey()).isEqualTo(orientation));
         assertThat(successor.at("/activeGoal/goalId").asText()).as("successor: %s", successor)
                 .isEqualTo(foundation);
@@ -1925,22 +1932,16 @@ class OpenAiDeCoachEndToEndIntegrationTest {
     void p4PreparedGrundkursExamUsesItsPrivateRubricAndSavesTheCompleteSubmissionOnce() throws Exception {
         String examId = "53de0639-c08b-53dc-8f70-9b519b7ecbbd";
         String examFocus = "9ad83149-3cb7-5b87-a617-3eae3715a50c";
-        prepareReviewAutoPilot();
-        configureHessianReviewSubject(MATHEMATICS_CURRICULUM_ID, "GK");
-        HttpResponse<String> scope = postJson("/api/ui/learners/" + PERMANENT_SKILLPILOT_ID + "/scope",
-                scopeArguments(List.of(examFocus)), Map.of());
-        assertThat(scope.statusCode()).withFailMessage(scope.body()).isEqualTo(200);
-        prepareReviewActiveGoal(examId);
-
+        ReviewSample sample = ReviewSample.prepare("P4", port, objectMapper);
         String token = authorizeReviewClient(false, CLIENT_ID, CALLBACK).required("access_token").asText();
-        String session = startReviewSession("p4");
+        String session = sample.startLearning();
         JsonNode start = readReviewStartContext(token, session);
-        assertThat(persistedScopeGoalIds()).containsExactly(examFocus);
+        assertThat(persistedScopeGoalIds(sample.learnerId())).containsExactly(examFocus);
         assertThat(start.at("/activeGoal/goalId").asText()).isEqualTo(examId);
         assertThat(start.at("/activeGoal/exam/taskContent").asText()).contains("Algenteppich", "Anfangszustand");
         assertThat(start.findValue("solutionContent")).isNull();
         assertThat(start.findValue("evaluationCapability")).isNull();
-        assertThat(masteryRepository.findByLearner_SkillpilotId(PERMANENT_SKILLPILOT_ID)).isEmpty();
+        assertThat(masteryRepository.findByLearner_SkillpilotId(sample.learnerId())).isEmpty();
 
         // The protected rubric opens only on the complete five-part submission.
         successfulTool(token, 461, OpenAiDeV1McpContractAdapter.GET_CONTEXT, "{}", session);
@@ -1955,7 +1956,7 @@ class OpenAiDeCoachEndToEndIntegrationTest {
                         .put("evaluationCapability", evaluation.required("evaluationCapability").asText()).toString(),
                 session);
         assertThat(saved.at("/completionHandoff/earnedPoints").asInt()).isEqualTo(25);
-        assertThat(learnerService.getMastery(PERMANENT_SKILLPILOT_ID)).containsEntry(examId, 1.0);
+        assertThat(learnerService.getMastery(sample.learnerId())).containsEntry(examId, 1.0);
         // Result feedback and the learner's subsequent agreement precede any successor teaching.
         JsonNode continued = successfulTool(token, 464, OpenAiDeV1McpContractAdapter.GET_CONTEXT, "{}", session);
         assertThat(continued.at("/activeGoal/goalId").asText()).isEqualTo("377e1f12-c134-50bb-a0a8-d3536cfee1ef");
@@ -1964,19 +1965,6 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         assertThat(saved.at("/completionHandoff/successorGoalTitle")).isEqualTo(continued.at("/activeGoal/title"));
         assertThat(continued.at("/activeGoal/exam/taskContent").asText()).isNotBlank();
         assertThat(continued.has("goalVisualization")).isFalse();
-    }
-
-    private void prepareReviewAutoPilot() throws Exception {
-        HttpResponse<String> preferences = putJson("/api/ui/learners/" + PERMANENT_SKILLPILOT_ID + "/preferences",
-                "{\"autoPilot\":true,\"learningStrategy\":\"SEQUENTIAL\",\"followLearningPlans\":false}");
-        assertThat(preferences.statusCode()).withFailMessage(preferences.body()).isBetween(200, 204);
-    }
-
-    private void prepareReviewActiveGoal(String goalId) throws Exception {
-        HttpResponse<String> active = postJson("/api/ui/learners/" + PERMANENT_SKILLPILOT_ID + "/active-goal",
-                objectMapper.createObjectNode().put("goalId", goalId).toString(), Map.of());
-        assertThat(active.statusCode()).withFailMessage(active.body()).isEqualTo(200);
-        assertThat(objectMapper.readTree(active.body()).at("/activeGoal/id").asText()).isEqualTo(goalId);
     }
 
     private void renderReviewGoal(String token, String session, JsonNode context, long revision) throws Exception {
@@ -1990,20 +1978,15 @@ class OpenAiDeCoachEndToEndIntegrationTest {
 
     @Test
     void p5FreshHessianMathematicsLearnerCanWidenFromEOneToThePublishedParent() throws Exception {
-        learnerService.setPreferences(PERMANENT_SKILLPILOT_ID, "SEQUENTIAL", false, null, null, false);
-        configureHessianReviewSubject(MATHEMATICS_CURRICULUM_ID, "LK");
-        // The reviewer chooses E.1 as the initial focus in the first-party setup.
-        HttpResponse<String> narrow = postJson("/api/ui/learners/" + encode(PERMANENT_SKILLPILOT_ID) + "/scope",
-                scopeArguments(List.of(E_ONE_FOCUS_ID)), Map.of());
-        assertThat(narrow.statusCode()).withFailMessage(narrow.body()).isEqualTo(200);
-        assertThat(persistedScopeGoalIds()).containsExactly(E_ONE_FOCUS_ID);
+        ReviewSample sample = ReviewSample.prepare("P5", port, objectMapper);
+        assertThat(persistedScopeGoalIds(sample.learnerId())).containsExactly(E_ONE_FOCUS_ID);
         String token = authorizeReviewClient(false, CLIENT_ID, CALLBACK).path("access_token").asText();
-        String session = startReviewSession("p5");
+        String session = sample.startLearning();
         JsonNode before = readReviewStartContext(token, session);
         assertThat(before.hasNonNull("activeGoal")).isFalse();
         assertThat(before.required("frontier")).hasSize(9);
-        Map<String, Double> mastery = learnerService.getMastery(PERMANENT_SKILLPILOT_ID);
-        assertThat(masteryRepository.findByLearner_SkillpilotId(PERMANENT_SKILLPILOT_ID)).isEmpty();
+        Map<String, Double> mastery = learnerService.getMastery(sample.learnerId());
+        assertThat(masteryRepository.findByLearner_SkillpilotId(sample.learnerId())).isEmpty();
 
         String target = "{\"target\":\"scope\"}";
         successfulTool(token, 420, OpenAiDeV1McpContractAdapter.GET_CONTEXT, "{}", session);
@@ -2011,8 +1994,8 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         JsonNode nearest = options.path("options").get(0);
         assertThat(nearest.path("label").asText()).isEqualTo("Einführungsphase");
         assertThat(optionGoalIds(nearest)).containsExactly(E_PHASE_SCOPE_ID);
-        assertThat(persistedScopeGoalIds()).containsExactly(E_ONE_FOCUS_ID);
-        assertThat(learnerService.getMastery(PERMANENT_SKILLPILOT_ID)).isEqualTo(mastery);
+        assertThat(persistedScopeGoalIds(sample.learnerId())).containsExactly(E_ONE_FOCUS_ID);
+        assertThat(learnerService.getMastery(sample.learnerId())).isEqualTo(mastery);
 
         successfulTool(token, 424, OpenAiDeV1McpContractAdapter.GET_CONTEXT, "{}", session);
         JsonNode refreshed = successfulTool(token, 422, OpenAiDeV1McpContractAdapter.GET_NAVIGATION, target, session);
@@ -2022,8 +2005,8 @@ class OpenAiDeCoachEndToEndIntegrationTest {
         assertThat(after.hasNonNull("activeGoal")).isFalse();
         assertThat(after.path("frontier").findValuesAsText("title")).containsExactly("Warum Mathematik? – Denken, Muster & Zukunft");
         assertThat(after.path("curriculum")).isEqualTo(before.path("curriculum"));
-        assertThat(persistedScopeGoalIds()).containsExactly(E_PHASE_SCOPE_ID);
-        assertThat(learnerService.getMastery(PERMANENT_SKILLPILOT_ID)).isEqualTo(mastery);
+        assertThat(persistedScopeGoalIds(sample.learnerId())).containsExactly(E_PHASE_SCOPE_ID);
+        assertThat(learnerService.getMastery(sample.learnerId())).isEqualTo(mastery);
     }
 
     @Test
@@ -2466,10 +2449,13 @@ class OpenAiDeCoachEndToEndIntegrationTest {
     }
 
     private List<String> persistedScopeGoalIds() {
+        return persistedScopeGoalIds(PERMANENT_SKILLPILOT_ID);
+    }
+
+    private List<String> persistedScopeGoalIds(String learnerId) {
         return jdbcOperations.queryForList(
                 "SELECT goal_id FROM planned_goal WHERE skillpilot_id = ? ORDER BY goal_id",
-                String.class,
-                PERMANENT_SKILLPILOT_ID);
+                String.class, learnerId);
     }
 
     private String configuredPersonalCurriculum() {

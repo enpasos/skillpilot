@@ -1118,8 +1118,8 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   read against the review criteria, listing fields in the manifest, the icon
   in use with its notice, use cases in a learner's words). See `AGENTS.md`
   §0.1.
-- **ChatGPT Coach 1.2.3 (8 December 2026; a candidate, not deployed, not
-  published, not submitted)**: the `get_skillpilot_context` read names the
+- **ChatGPT Coach 1.2.3 (8 December 2026; its backend runs on production
+  since that day, commit `cdad75d6851c`; not published, not submitted)**: the `get_skillpilot_context` read names the
   AutoPilot choice in its `instruction` (the schemas of the installed 1.2.2
   take no new field) and the coach starts it in chat; an ordinary start with
   AutoPilot on has already activated the choice, so the read names one only
@@ -1133,10 +1133,54 @@ read its last runs and run `./run_ci.sh owl` and `./run_ci.sh package`
   a direct exam in progress in a ChatGPT session. A positive portal case is
   what a reviewer really gets: a starting state as the ordinary start leaves
   it, each named goal offered at that moment, and a real-catalog test that
-  starts the ordinary way and makes the same tool calls. Listing texts and
-  review cases are proposals until he approves them; reviewer access, host
-  acceptance with the demo recording, the account facts and the retention
-  periods are open. See "ChatGPT Coach 1.2.3" in `AGENTS.md`.
+  starts the ordinary way and makes the same tool calls. He approved the
+  listing and picker texts, the eight portal cases and the privacy and terms
+  wording on 8 December 2026. Of that wording the directory sentences wait
+  for the day OpenAI publishes the plugin
+  (`submission/approved-directory-wording.md`), and the sentences on the
+  inactivity period are held: only the ChatGPT lane restarts the 365-day
+  period on a coach call, the Claude connector and the Gemini beta only at
+  the start of a learning session. He decided on 8 December 2026 for one
+  rule (every successful coach call restarts the period in every lane);
+  nothing in the Claude lane changes while Anthropic reviews, so it is built
+  for Claude and Gemini after Anthropic's decision and the sentences go
+  online with it. A statement about all coaches is checked in every lane
+  before it is published. Reviewer access is built, and neither deployed nor
+  configured: a review login on skillpilot.com in its small form (page
+  `/review`; the server checks username and password, which the Product Owner
+  sets with `scripts/review_login.py` and no agent sees; the page prepares a
+  fresh sample learner in the reviewer's browser with first-party calls from
+  `submission/review-recipes.json`, the reviewer starts learning personally;
+  no sample registry, no seeded result; a broken configuration switches only
+  the entrance off). He reported the account facts (business verification
+  approved, the project's residency global) and set no country restriction.
+  A daily `cron` entry on the server removes database dumps older than 30
+  days. That evening he decided nine open points: the system journal gets a
+  30-day limit (step prepared, not yet run); the age boundary of the ChatGPT
+  lane is OpenAI's own (from 13, under 18 with a parent's permission), with a
+  paragraph in the next terms version; the privacy notice names the retention
+  periods and the review entrance before the submission; the nginx access log
+  is switched off for `/api/ui/learners/` if it holds a learner's ID; the
+  hoster's snapshot period goes into that text; a Cockpit entry to continue
+  card practice only as a fallback; host acceptance and the demo recording
+  after the flashcard correction; Claude plugin 1.2.3 published only after
+  Anthropic's decision; no static `/legal` and `/imprint` pages now. Open: his
+  approval of the wording, the server steps, host acceptance with the demo
+  recording, the portal attestations. See "ChatGPT Coach 1.2.3" in
+  `AGENTS.md`.
+- **ChatGPT flashcard practice stays usable while the conversation goes on
+  (8 December 2026)**: the start result hands the practice over (the coach
+  replies with at most one short sentence and waits; thinking aloud or silence
+  asks for nothing). The Codex client hides the component whenever its place
+  in the thread disappears, which voice causes each time the coach speaks
+  (read from the client's code, not yet observed in the desktop client). The
+  component therefore offers "Im Blick behalten" / "Keep in view" (a display
+  mode beside the conversation, only on the learner's click), restores card,
+  side and ratings after a rebuild without writing state first, and after a
+  refused rating reads the due cards once. Only a successful receipt records a
+  rating. A changed component is a new content-addressed resource and changes
+  the advertised contract fingerprint. Open: the run in the real desktop client
+  with voice. See §7.2 of `AGENTS.md` and `ai/openai app/README.md`.
 - **A tool description describes the tool (7 December 2026)**: what it does,
   when it is used, what it takes and returns; never how the coach behaves, no
   outside source of instructions, printable ASCII only. Rules for the coach

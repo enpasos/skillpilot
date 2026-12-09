@@ -1013,6 +1013,160 @@ class HessenPhysicsEPhasePlacement(unittest.TestCase):
                 repaired, _ = generator.generate_complete(mutated)
                 self.assertEqual(repaired, current)
 
+    DIODE_TASK_VIEWS = tuple(f"de-he-{name}.view.json" for name in (
+        "gk", "lk", "gk-g8", "lk-g8", "gk-g9", "lk-g9", "sekii-gk", "sekii-lk"))
+    # The one goal each diode task requires and examines: a preparation of the semiconductor section.
+    DIODE_TASK_PREPARATIONS = {
+        "a8d99168-62cc-5771-bb5d-9ba833d84193": "9f265f49-1342-5ba7-9c5d-54e97fdb2f19",
+        "8670cff6-fe9c-5f7e-8cba-d170134965a6": "dc55adac-91a5-5cc3-ab47-be008480616f",
+    }
+    DIODE_FIELD_ORDER = {"after": [
+        {"unit": "physics-final-diode-sekii", "after": "physics-semiconductor-sekii"},
+        {"unit": "physics-b034-transistor", "after": "physics-final-diode-sekii"}]}
+
+    @staticmethod
+    def diode_field(view, diode):
+        return next(node for node in generator.walk(view["rootNodes"]) if node["kind"] == "structure"
+                    and any(child is diode for child in node["children"]))
+
+    def test_diode_tasks_close_diodes_and_each_preparation_has_one_learning_place_before_them(self):
+        # Package "Diodenaufgaben" (6 December 2026, corrected the same day): in the eight Hessian views with the upper
+        # stage the two tasks are the last children of "Dioden". Each examines one preparation; that preparation has
+        # one explicit place, in the semiconductor section, as its learning place, so the section keeps both also where
+        # Grundkurs and Leistungskurs merge. The section stands directly before "Dioden" and holds no regular target.
+        self.assertEqual(tuple(self.DIODE_TASK_PREPARATIONS), generator.DIODE_TASKS)
+        self.assertEqual(tuple(self.DIODE_TASK_PREPARATIONS.values()), generator.DIODE_PREPARATIONS)
+        for task, preparation in self.DIODE_TASK_PREPARATIONS.items():
+            self.assertEqual(generator.GOALS[task].get("requires"), [preparation])
+            self.assertTrue(generator.GOALS[task].get("examData"))
+        for name in self.DIODE_TASK_VIEWS:
+            with self.subTest(view=name):
+                view = json.loads((generator.DIRECTORY / name).read_text())
+                diode = find(view, generator.DIODE_SECTION)
+                semiconductor = find(view, generator.SEMICONDUCTOR_SECTION)
+                self.assertEqual(diode["label"], "Dioden")
+                self.assertEqual(diode["children"][-2:], [
+                    {"kind": "goalEntry", "goalId": task, "projectionRole": "target"} for task in generator.DIODE_TASKS])
+                self.assertEqual(semiconductor["label"], "Halbleiter und Dioden: notwendige Vorbereitung")
+                self.assertEqual(semiconductor["children"], [
+                    {"kind": "goalEntry", "goalId": preparation, "projectionRole": "prerequisiteOnly",
+                     "acquisitionPlacement": True} for preparation in generator.DIODE_PREPARATIONS])
+                self.assertEqual(generator.role_atoms({"rootNodes": [semiconductor]})["target"], set())
+                references = Counter(node["goalId"] for node in generator.walk(view["rootNodes"])
+                                     if node.get("goalId") in (*generator.DIODE_TASKS, *generator.DIODE_PREPARATIONS))
+                self.assertEqual(references, Counter((*generator.DIODE_TASKS, *generator.DIODE_PREPARATIONS)))
+                field = self.diode_field(view, diode)
+                self.assertEqual(field["label"], "Festkörperphysik")
+                sections = [child["id"] for child in field["children"] if child["kind"] == "structure"]
+                self.assertEqual(sections.index(generator.DIODE_SECTION), sections.index(generator.SEMICONDUCTOR_SECTION) + 1)
+                self.assertEqual(field["childOrder"], self.DIODE_FIELD_ORDER)
+                self.assertEqual(generator.diode_places(view), (field, semiconductor, diode))
+
+    def former_diode_form(self, view, tasks=None, preparations=None, order=True):
+        """The form of 76021e4942 for the given tasks and preparations: tasks in the semiconductor section, each
+        preparation in "Dioden" with its learning place and in the semiconductor section without it, the section after
+        "Transistorschaltungen" and its former child order."""
+        diode = find(view, generator.DIODE_SECTION)
+        semiconductor = find(view, generator.SEMICONDUCTOR_SECTION)
+        for task in generator.DIODE_TASKS if tasks is None else tasks:
+            reference = next(node for node in diode["children"] if node.get("goalId") == task)
+            diode["children"].remove(reference)
+            semiconductor["children"].insert(1, reference)
+        for preparation in reversed(generator.DIODE_PREPARATIONS if preparations is None else preparations):
+            next(node for node in semiconductor["children"] if node.get("goalId") == preparation).pop("acquisitionPlacement")
+            diode["children"].insert(0, {"kind": "goalEntry", "goalId": preparation, "projectionRole": "prerequisiteOnly",
+                                         "acquisitionPlacement": True})
+        if order:
+            field = self.diode_field(view, diode)
+            field["children"].remove(semiconductor)
+            field["children"].append(semiconductor)
+            field["childOrder"] = {"after": [{"unit": "physics-b034-transistor", "after": generator.DIODE_SECTION}]}
+        return view
+
+    def test_diode_step_restores_the_former_form_through_the_whole_generator(self):
+        # The former form of the base, wholly or in parts, comes back as the current views: through `generate_complete`
+        # for the four input files and through `complete_authoring` for the four derived duration views.
+        variants = {"all": {}, "first task": {"tasks": generator.DIODE_TASKS[:1], "preparations": (), "order": False},
+                    "second task": {"tasks": generator.DIODE_TASKS[1:], "preparations": (), "order": False},
+                    "preparations": {"tasks": (), "preparations": generator.DIODE_PREPARATIONS, "order": False},
+                    "one preparation and order": {"tasks": (), "preparations": generator.DIODE_PREPARATIONS[1:]}}
+        for name in self.DIODE_TASK_VIEWS:
+            current = json.loads((generator.DIRECTORY / name).read_text())
+            for variant, arguments in variants.items():
+                with self.subTest(view=name, variant=variant):
+                    mutated = self.former_diode_form(copy.deepcopy(current), **arguments)
+                    self.assertNotEqual(mutated, current)
+                    if name in generator.FILES:
+                        repaired, _ = generator.generate_complete(mutated)
+                    else:
+                        repaired = generator.complete_authoring(mutated)
+                    self.assertEqual(repaired, current)
+
+    def test_diode_step_fails_closed_before_any_step_touches_the_input(self):
+        task, other = generator.DIODE_TASKS
+        doping, junction = generator.DIODE_PREPARATIONS
+        def reference(section, goal=task):
+            return next(node for node in section["children"] if node.get("goalId") == goal)
+        def drop(view, identifier):
+            for node in generator.walk(view["rootNodes"]):
+                if node["kind"] == "structure":
+                    node["children"] = [child for child in node["children"] if child.get("id") != identifier]
+        def entry(goal, **fields):
+            return {"kind": "goalEntry", "goalId": goal, "projectionRole": "prerequisiteOnly", **fields}
+        cases = {
+            "missing diode task structure \\['physics-semiconductor-sekii'\\]":
+                lambda view, diode, semiconductor: drop(view, generator.SEMICONDUCTOR_SECTION),
+            "missing diode task structure \\['physics-final-diode-sekii'\\]":
+                lambda view, diode, semiconductor: drop(view, generator.DIODE_SECTION),
+            "need the common parent Festkörperphysik":
+                lambda view, diode, semiconductor: (drop(view, generator.SEMICONDUCTOR_SECTION),
+                                                    find(view, "physics-q4")["children"].append(semiconductor)),
+            "need the common parent Festkörperphysik ":
+                lambda view, diode, semiconductor: (drop(view, generator.SEMICONDUCTOR_SECTION),
+                                                    view["rootNodes"].append(semiconductor)),
+            f"diode task {task} at a third place \\['physics-final-diode-sekii', 'physics-q4'\\]":
+                lambda view, diode, semiconductor: find(view, "physics-q4")["children"].append(copy.deepcopy(reference(diode))),
+            # A copy that an earlier step (E.2) would remove silently is refused before that step runs.
+            f"diode task {task} at a third place \\['physics-e2-inertia', 'physics-final-diode-sekii'\\]":
+                lambda view, diode, semiconductor: find(view, "physics-e2-inertia")["children"].append(copy.deepcopy(reference(diode))),
+            f"diode task {task} at a third place \\['rootNodes'\\]":
+                lambda view, diode, semiconductor: view["rootNodes"].append(diode["children"].pop(diode["children"].index(reference(diode)))),
+            f"diode task {task} in both physics-semiconductor-sekii and physics-final-diode-sekii":
+                lambda view, diode, semiconductor: semiconductor["children"].append(copy.deepcopy(reference(diode))),
+            f"diode task {task} needs exactly one reference, found 2":
+                lambda view, diode, semiconductor: diode["children"].append(copy.deepcopy(reference(diode))),
+            f"diode task {other} needs exactly one reference, found 0":
+                lambda view, diode, semiconductor: diode["children"].remove(reference(diode, other)),
+            f"diode task {task} has no plain target reference":
+                lambda view, diode, semiconductor: reference(diode).update(projectionRole="prerequisiteOnly"),
+            f"diode preparation {doping} at unexpected places":
+                lambda view, diode, semiconductor: find(view, "physics-q4")["children"].append(entry(doping)),
+            f"diode preparation {junction} at unexpected places ":
+                lambda view, diode, semiconductor: reference(semiconductor, junction).pop("acquisitionPlacement"),
+            f"diode preparation {doping} at unexpected places  ":
+                lambda view, diode, semiconductor: diode["children"].insert(0, entry(doping, acquisitionPlacement=True)),
+            f"diode preparation {junction} at unexpected places   ":
+                lambda view, diode, semiconductor: semiconductor["children"].remove(reference(semiconductor, junction)),
+        }
+        for name in ("de-he-gk.view.json", "de-he-sekii-gk.view.json", "de-he-lk-g9.view.json"):
+            original = json.loads((generator.DIRECTORY / name).read_text())
+            for message, change in cases.items():
+                if "physics-e2-inertia" in message and not any(node.get("id") == "physics-e2-inertia"
+                                                               for node in generator.walk(original["rootNodes"])):
+                    continue
+                with self.subTest(view=name, message=message.strip()):
+                    view = copy.deepcopy(original)
+                    change(view, find(view, generator.DIODE_SECTION), find(view, generator.SEMICONDUCTOR_SECTION))
+                    with self.assertRaisesRegex(ValueError, message.strip()):
+                        if name in generator.FILES:
+                            generator.generate_complete(view)
+                        else:
+                            generator.complete_authoring(view)
+        # Lower-stage views hold neither section nor task and pass unchanged.
+        seki = json.loads((generator.DIRECTORY / "de-he-seki-g9.view.json").read_text())
+        self.assertIsNone(generator.diode_places(seki))
+        self.assertEqual(generator.author_diode_task_places(copy.deepcopy(seki)), seki)
+
     def test_all_he_thematic_parents_are_partial_and_srt_has_no_invented_q4_predecessor(self):
         views = list(self.views.values()) + [view for _, view, _ in generator.duration_outputs()]
         # Q1 editorial progression approved on 4 December: these two
