@@ -1,6 +1,8 @@
 # Fall 9: die Normalenform einer Ebene als Voraussetzung zweier Grundkursziele
 
-Stand: 8. Dezember 2026. Basis: `a188d1ad94` (Paket MA, Zweig `feat/mathe-he-abitur-voraussetzungen`, PR #438).
+Stand: 8. Dezember 2026, ergänzt am 9. Dezember. Basis: `a188d1ad94` (Paket MA, Zweig
+`feat/mathe-he-abitur-voraussetzungen`, PR #438). Am 9. Dezember mit `main` zusammengeführt bis `07d9d1e4f2` (MA #438
+gemergt, hessische Diodenaufgaben #435, #439, #440); was das berührt, steht unter „Nach dem Merge mit `main`“.
 Zweig `fix/mathe-normalenform-fall-9`. Grundlage ist die Analyse in `tmp/m9-handover/analyse.md` (außerhalb des
 Repositorys). Die Entscheidungen zu Text, vierter Kante, Profilen und Prüfungen hat der Koordinator (Claude) am
 8. Dezember 2026 getroffen, nicht der Product Owner. Alle Zahlen hier sind auf der MA-Basis gemessen.
@@ -283,7 +285,10 @@ Fall 9. Nicht so die neue Direktkante `2f8a3a90 → 36e0de23`: Sie ist selbst ei
 - **Semantik-Ledger** `mathematik.semantic-kinds.json`: Fingerabdrücke erneuert, Entscheidungen unverändert.
 - **Visualisierungs-QA** `mathematik.qa.json`: Beschreibung von `79c4cd21` neu übernommen.
 - **K4-Pfeilbeleg** `k4-current-offer.successor.actual.json`: neu erzeugt; es ändert sich nur der Hash des
-  Mathematikkatalogs. Der Konsumentenbeleg von Fall 6 bleibt gültig.
+  Mathematikkatalogs. Der Konsumentenbeleg von Fall 6 bleibt gültig. Nach dem Merge mit `main` ist der Beleg auf dem
+  zusammengeführten Stand noch einmal erzeugt: Er trägt jetzt die Physik der Diodenaufgaben (#435) und unterscheidet
+  sich vom MA-Beleg auf `main` nur im Hash des Mathematikkatalogs. Der Zeiger
+  `scripts/config/physics-arrow-current-receipts.json` nennt für K4 diesen Ordner, für die Konsumenten weiter Fall 6.
 - **Physik:** Keine Physiksicht enthält eines der Ziele.
 - **Quellbegründungen:** Der neue Text von `79c4cd21` machte die beiden Mathematikberichte veraltet. Neu erzeugt in
   der Reihenfolge der Kette, mit den festgehaltenen MEM-Antworten als Replay (`--mem-replay`): `math-public`,
@@ -333,6 +338,37 @@ erlaubt keinen Zugriff auf Produktion.
 ## Läufe
 
 Protokolle außerhalb des Repositorys unter `tmp/m9-handover/ci/`.
+
+### Nach dem Merge mit `main` (9. Dezember 2026)
+
+Merge von `main` `07d9d1e4f2` mit einem Merge-Commit, ohne Konflikt. Seit der Basis brachte `main` die hessischen
+Diodenaufgaben (#435, über den Merge von MA), #439 und #440. Neu erzeugt ist nur der K4-Pfeilbeleg (oben unter
+„Gebundene Stellen“). Alles andere ist auf dem zusammengeführten Stand aktuell:
+
+- **Qualitätsstatus:** frischer Basislauf des schlanken Status auf `07d9d1e4f2` und ein Lauf auf dem zusammengeführten
+  Stand im selben Arbeitsbaum, der Unterschied auf den Status von `main` übertragen (2 Pfade, 0 Konflikte: Liste der
+  aktiven Transfers und Pfad des M-Berichts). Das Ergebnis ist bis auf den Zeitstempel gleich dem Status dieses
+  Zweigs; er bleibt unverändert. Mathematik bleibt M7.
+- **Ansichten:** `generateMathDurationCompositionViews.ts --check`, `normalize_mathematics_stage_views.py --check`
+  (mit dem Bedarf der Physik aus `main`) und `generate_mathematics_seki_excerpts.py --check` zeigen 0 Unterschiede.
+- **Curriculum-Schritte** (`ci/steps/r4.tsv`): 87 grün, 6 rot, 5 nicht gelaufen. Die sechs roten sind dieselben
+  Umgebungsfehler des schlanken Baums wie im Lauf vorher, mit gleicher Ausgabe (813 fehlende Linkziele, 822
+  Blocker im Tiefenverständnis, 2.612 Meldungen der KI-Transparenz). Grün unter anderem `validate:graph`,
+  `check:transitive-minimality`, `validate:composition-views`, `validate:learning-units`,
+  `check:curriculum-maturity-floors -- --base-ref origin/main`, die Quellbegründungen,
+  `check:generated-status-registry` und `git diff --exit-code -- docs/qa-ci/status`.
+- **Konformität** (`FULL=false`, `ci/r4/step77-conformance.log`): grün, Inhaltsdigest unverändert
+  `sha256:fa14fb17…`.
+- **Backend**, 14 Klassen in einem Gradle-Lauf (`ci/r4/gradle/`): 466 Tests, 0 Fehler, 3 übersprungen wie vorgesehen
+  (Paketspeicher der vollen Konformität, zwei Messungen mit Umgebungsvariable). Darunter
+  `LearnerControllerIntegrationTest` 39/39, `CourseTaskScopeIntegrationTest` 26/26, `LearnerServiceTest` 150/150 und
+  die neuen Klassen aus `main` zum Zwischenspeicher der Planprüfung. `ClaudeV1CompletionRouteIntegrationTest` lief
+  lokal nicht noch einmal; ihn prüft die CI des Pull Requests.
+- Hinweis: Der Sparse-Checkout des Arbeitsbaums nahm die Belegordner unter `goal-evidence/2026-12-08/` nach einem
+  Zweigwechsel nicht wieder auf. Ein erster Konformitätslauf brach daran ab. Danach ist der Ordner im Sparse-Muster,
+  und alle Läufe oben liefen mit allen Dateien.
+
+### Vor dem Merge (8. Dezember 2026)
 
 - **Curriculum-Schritte von `run_ci.sh curriculum`** einzeln auf dem Endstand (`ci/steps/r3.tsv`), ohne Netz,
   `npm ci` und `pip install`: 84 grün, 9 rot, 5 nicht gelaufen. Drei der roten waren echt und sind behoben:
@@ -416,7 +452,7 @@ die lange Laufzeit.
 |---|---|---|---|
 | `quality/learning-units/mathematics-normal-form-case-9-2026-12-08/deep-understanding-current.actual.json` | Tiefenverständnis jetzt gegen Basis, Transfers 1.201 → 1.199 | 3.427 | `4271a821377cf73851faae8af5a351ff7f8d61d1e40a3c56ba70be94519f94e8` |
 | `quality/learning-units/mathematics-normal-form-case-9-2026-12-08/description-successors.actual.json` | D-Nachfolgen der zwei Ziele und alle sechs Rohlesungen mit Hash | 4.623 | `2b04c4f1df2020ef1f7864fda9d6d1f403866efc6cfb045eb9c3f08ecf6789b2` |
-| `quality/learning-units/mathematics-normal-form-case-9-2026-12-08/k4-current-offer.successor.actual.json` | K4-Pfeilbeleg mit dem neuen Kataloghash | 65.424 | `3536ee7618a4ba08ab3b0705b919c91d3277fc7d29123e02776a6b07174c3d01` |
+| `quality/learning-units/mathematics-normal-form-case-9-2026-12-08/k4-current-offer.successor.actual.json` | K4-Pfeilbeleg mit dem neuen Kataloghash, erzeugt auf dem Stand nach dem Merge mit `main` `07d9d1e4f2` | 65.424 | `9ac0723b8187c5d6cfe61b0998fcf58b947503a3c8e31fefb725579ca3841dd1` |
 | `quality/learning-units/mathematics-normal-form-case-9-2026-12-08/mathematik-katalogaenderung.actual.json` | geprüfte Felder der drei Ziele vorher/nachher, Kataloghashes (Replay im Generator) | 7.522 | `dd910bc957dcb85ad7c5b3e551d216bcc42ffc229fae573cea614d58d261d694` |
 | `quality/learning-units/mathematics-normal-form-case-9-2026-12-08/role-changes.actual.json` | Rollen Z/V/∅ je Sicht, 40 Wechsel | 7.506 | `b02f69e9df145c5719552b5c6c6ebe7d02a3a8b724900d3f14b0a8d7f7eaa13e` |
 | `quality/learning-units/mathematics-normal-form-case-9-2026-12-08/v9-current-binding.actual.json` | strenge V9-Prüfung der drei geänderten Ziele mit Befunden | 5.533 | `81262607cf5cb52ef5a33102180485fb96d4f3dd5850455709272adf046ca138` |
