@@ -166,7 +166,32 @@ Der Digest ist nachgezogen in `scripts/run_curriculum_release_model_conformance.
 
 ## Läufe
 
-Werden mit der Übergabe nachgetragen.
+Alle Läufe auf dem Zweig nach der Umsetzung auf `3afb98816b` (`main` mit #444), im schlanken Arbeitsbaum.
+
+- **Schnellprüfungen:** `testTaskUnitPlacement.ts`, `validate:graph`, `check:transitive-minimality`,
+  `check:goal-source-rationale-coverage`, `check:math-duration-composition-views` (alle drei Ansichtserzeuger,
+  keine Ansicht ändert sich) und `validate:learning-units` grün.
+- **Qualitätsstatus:** Der ganze Schritt „Verify committed curriculum quality status“ ist grün:
+  `quality:curriculum-status` erzeugt den eingecheckten Stand bytegleich, `check:curriculum-maturity-floors` gegen
+  `origin/main` besteht, keine unverfolgte Statusdatei. Keine Reifestufe und kein Pin ändert sich; die Mathematik
+  bleibt M7.
+- **Paketkonformität:** `scripts/run_curriculum_release_model_conformance.sh` besteht mit dem Digest
+  `sha256:30e6e86b…`.
+- **Backend:** 15 Klassen mit 870 Tests, ohne Fehler: `ProvisionedCurriculumPackageConformanceTest`,
+  `TaskUnitPlacementTest`, `TaskUnitPlacementCatalogTest`, `TaskUnitPlacementFixtureTest`, `CatalogUnitsByRuleTest`,
+  `ClaudeV1TaskUnitPlacementIntegrationTest`, `ClaudeV1CatalogUnitWalkthroughIntegrationTest`,
+  `ClaudeV1CatalogUnitReviewFindingsIntegrationTest`, `ClaudeV1ChildUnitNavigationIntegrationTest`,
+  `InlineExamImageProjectionTest`, `OpenAiDeCoachConnectionServiceTest`,
+  `HessianMathUpperStagePlanReplayIntegrationTest` (640), `LearnerControllerIntegrationTest`,
+  `CourseTaskScopeIntegrationTest`, `RegularTargetCreditIntegrationTest`.
+- **Curriculum-Schritte der CI:** 110 von 115 gelaufen, 105 grün. Rot sind nur Umgebungsfehler des schlanken
+  Arbeitsbaums: `check:docs-links` (Ziele außerhalb des Arbeitsbaums), `check:goal-visualization-assets`,
+  `check:goal-source-rationales:build-artifact` und `check_ai_transparency_inventory.mjs` (keine gebaute Anwendung
+  unter `backend/src/main/resources/static`) sowie die Selbstprüfung von `run_package_consumer_smoke.py` (kein
+  `bwrap`). Nicht gelaufen: der volle Status (ersetzt durch den Verify-Schritt), `prepare:runtime-assets`,
+  `build:application`, `pip install` und die Konformität (getrennt gelaufen, oben).
+- **Dokumentation:** `check:generated-doc-notices`, `check:generated-status-registry`, `check:docs-indexes` und
+  `check:terminology` grün.
 
 ## Offene Punkte
 
